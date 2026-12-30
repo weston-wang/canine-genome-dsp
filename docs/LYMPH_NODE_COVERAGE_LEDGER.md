@@ -72,21 +72,21 @@ that have never been measured hold.
 |---|---|---|
 | antigen-presentation loss (MHC-II low, B2M, CD58) | **not covered** | added as escape 12: defeats checkpoint blockade and non-CAR T cells; not a CAR or an antibody |
 | MGMT repair of nitrosoureas | **not covered** | added as escape 13; matters only if lomustine is a closing agent |
-| rejection of a mouse-derived CAR (canine anti-mouse antibody) | already listed as a gap ("not modelled", `LYMPHOMA_STATUS.md`) | now **measured** (PMID 32002286, 35898541); carried as a duration cap, not a lineage |
+| rejection of a mouse-derived CAR (canine anti-mouse antibody) | already listed as a gap ("not modelled", `LYMPH_NODE_STATUS.md`) | now **measured** (PMID 32002286, 35898541); carried as a duration cap, not a lineage |
 | founder prevalence of escape lesions (TP53 25.6%, TRAF3 58.1%, FBXW7 30.2%, POT1 30.2%; PMID 39922874, 39134766) | **not covered** | TP53 and BCR/NF-kB escapes are kept in the set to close even at an early-detection burden |
-| CNS sanctuary | already covered (`LYMPHOMA_DURABLE_RESPONSE.md` §5) | re-tested under the clock; result changes (§5 here) |
+| CNS sanctuary | already covered (`LYMPH_NODE_DURABLE_RESPONSE.md` §5) | re-tested under the clock; result changes (§5 here) |
 | second cancers after cure | already covered (§7) | unchanged; 4 of 6 long-term survivors died of another cancer, 3 osteosarcoma (PMID 21320018) |
 | host endothelial efflux ("blood-tumour barrier", 3 dogs, PMID 33518631) | variant of P-gp | same rule: non-substrate agents are unaffected |
 | chemotherapy-selected stem-like cells (PMID 30238600) | variant of the persister | same escape |
 | clonal evolution / subclones | supply model behind the seeding rates | no paired canine diagnosis-vs-relapse sequencing exists; human only (PMID 25123191) |
-| eye, testis, marrow-niche sanctuaries; breed effects | "unscoped" in `LYMPHOMA_STATUS.md` | no canine mechanistic data found; one testis-to-brain case (PMID 37265807). Still unscoped |
+| eye, testis, marrow-niche sanctuaries; breed effects | "unscoped" in `LYMPH_NODE_STATUS.md` | no canine mechanistic data found; one testis-to-brain case (PMID 37265807). Still unscoped |
 | genomic-instability predictors of CAR-T failure | not covered | human only (PMID 35476848); not modelled |
 
 Existence evidence for each modelled escape is in the ledgers in §6.
 
 ## 2. What was rebuilt, against the HS reference (rule 3)
 
-The inventory is in `LYMPHOMA_STATUS.md`. What this pass added:
+The inventory is in `LYMPH_NODE_STATUS.md`. What this pass added:
 
 | HS component | here |
 |---|---|
@@ -389,7 +389,7 @@ Persister sweep (margin, then whether every lineage clears) over awake fraction 
 - Persister awake fraction f, retained tolerance r and switching rate are unmeasured in canine lymphoma.
 - Genotype-tiered choice of agents (HS `genotype_tiered_durability.py`), delivery routes such as focused
   ultrasound, human-vs-dog target conservation, and per-combination prior art (HS `PRIOR_ART_COMBINATIONS.md`)
-  were not built; see the inventory in `LYMPHOMA_STATUS.md`.
+  were not built; see the inventory in `LYMPH_NODE_STATUS.md`.
 
 ## 9. What single measurements would move ASSUMED to measured, cheapest first
 

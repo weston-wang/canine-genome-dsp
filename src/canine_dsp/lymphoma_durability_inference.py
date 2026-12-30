@@ -7,7 +7,7 @@ it holds when the durability mechanism clears the bar with margin, and it degrad
 late-relapse tail (from rare late-emerging drug resistance, not antigen loss) exactly at the bar.
 
 Every figure is recomputed from the engine by tests/test_lymphoma_inference_and_toxicity.py.
-See docs/LYMPHOMA_DURABLE_RESPONSE.md section 8.
+See docs/LYMPH_NODE_DURABLE_RESPONSE.md section 8.
 """
 
 import numpy as np

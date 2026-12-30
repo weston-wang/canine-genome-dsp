@@ -4,7 +4,7 @@ Routes 1-3 (chemoresistance) are closed by any CD20 effector by construction; ro
 loss) is closable with a tandem construct (see `lymphoma_gap_closure`). This module handles the
 three that were left OPEN: the CNS sanctuary (5), immunotherapy failure without antigen loss (6),
 and the treatment-related mortality of the curative consolidation (7) -- plus the T-cell case, which
-is harder on both the bar and the antigen. See docs/LYMPHOMA_DURABLE_RESPONSE.md.
+is harder on both the bar and the antigen. See docs/LYMPH_NODE_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

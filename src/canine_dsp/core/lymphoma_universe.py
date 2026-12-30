@@ -10,7 +10,7 @@ WHAT IS AND IS NOT HERE.
  * UNIVERSE_ESCAPES: escapes the audit found that have a defeat set the model can express. Rates are the
    catalogue's conventions (mutation 1e-8, phenotypic 1e-7), NOT measurements. Escapes with no expressible
    mechanism (unattributed cross-resistance, host and logistic modifiers, therapy-induced second cancers,
-   eye/testis compartments) are listed in docs/LYMPHOMA_UNIVERSE.md as OUTSIDE the model.
+   eye/testis compartments) are listed in docs/LYMPH_NODE_UNIVERSE.md as OUTSIDE the model.
  * `TAGS`: which existing agents each new escape defeats. Applied in `core/lymphoma_grounded._ground`; a tag
    only matters against an escape that carries the same tag, so earlier results are unchanged.
  * `universe_agents`: only agents whose potency can be graded at the user's bar (a measured clinical outcome

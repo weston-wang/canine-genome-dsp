@@ -1,12 +1,12 @@
 # Long-course intrathecal / intraventricular methotrexate: is 30-45 doses over 12-16 months tolerable? (agent notes, 2026-11-01)
 
-Question (from `LYMPHOMA_STATUS.md` 2026-10-31 / `LYMPHOMA_UNIVERSE.md` M.3-M.4): the B-cell brain closure at verdinexor's 0.09
+Question (from `LYMPH_NODE_STATUS.md` 2026-10-31 / `LYMPH_NODE_UNIVERSE.md` M.3-M.4): the B-cell brain closure at verdinexor's 0.09
 brain-reach floor needs **29-45 intrathecal methotrexate doses** (every 10-14 d, 2.5 mg flat, CSF port or tap) plus one 23.4 Gy course.
 `failing()` returns exactly this item, graded ASSUMED ("no canine series beyond 28 doses, no written human transfer yet").
 Bar (CLAUDE.md): real data OR a rigorous model; a cross-species transfer is acceptable if justified in writing.
 
 ## 0. Record check (done before searching; rule 1)
-Searched: `LYMPHOMA_UNIVERSE.md` J/K/M, `LYMPHOMA_STATUS.md`, `SWEEP_nm600_itmtx.md`, `SWEEP_itmtx2.md`, `SWEEP_rt2.md`,
+Searched: `LYMPH_NODE_UNIVERSE.md` J/K/M, `LYMPH_NODE_STATUS.md`, `SWEEP_nm600_itmtx.md`, `SWEEP_itmtx2.md`, `SWEEP_rt2.md`,
 `SWEEP_regional.md`, `SWEEP_exists.md`, `SWEEP_cnsregimens.md`, `SWEEP_brain_access.md`, research_notes (grep by PMID and keyword).
 **ALREADY IN RECORD (not re-reported as new):** Peyrl 25017328 (98 children, 5,472 Ommaya instillations, median 36/reservoir, max 280,
 1 infection); Obbens-type 9347977 (120 LM pts, median 46 administrations+punctures/pt, leukoencephalopathy 1.7%, reservoir surgery 6%);
@@ -142,7 +142,7 @@ Not MEASURED for methotrexate in dogs (no canine IT-MTX series beyond single dos
 1. **Procedural cumulative mortality, not the drug.** If every dose needs general anaesthesia plus a cisternal puncture, compounding the
    record's per-event figures gives (my arithmetic, 1-(1-p)^n): puncture major complication 0.146% (40526210) -> 4.3% at 30 doses,
    6.4% at 45; anaesthesia 0.11% healthy (9657167) -> 3.2% / 4.8%; 0.5% sick-dog rate (18658000) -> 14% / 20%; **combined 7.4-17.7% at
-   30 doses and 10.9-25.3% at 45.** This is larger than the "few percent" in `LYMPHOMA_UNIVERSE.md` K.5/K.6 (which counted the 13 RT
+   30 doses and 10.9-25.3% at 45.** This is larger than the "few percent" in `LYMPH_NODE_UNIVERSE.md` K.5/K.6 (which counted the 13 RT
    anaesthetics plus 12-20 IT doses). The transfer holds only if most doses go through a port under sedation or without anaesthesia;
    whether the 20-month canine series used anaesthesia per IT-C dose is UNVERIFIED. If ports fail early (they did: 35717448 switched all
    dogs to cisternal injection between doses 7 and 23; West 24694254: 67% lumbar patency at 30 d), the course becomes 20-40 anaesthetised

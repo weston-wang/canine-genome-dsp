@@ -22,11 +22,11 @@ sweep, see section 4), TRANSFER (human or other species, with stated basis), OUT
 
 ## 1. Record check (CLAUDE.md rule 1): what was already covered vs new
 
-Read: `docs/LYMPHOMA_STATUS.md`, `docs/LYMPHOMA_COVERAGE_LEDGER.md` (origin/claude/duplicate-codex-prefix-branch-lt1qh6), grep of docs/src.
+Read: `docs/LYMPH_NODE_STATUS.md`, `docs/LYMPH_NODE_COVERAGE_LEDGER.md` (origin/claude/duplicate-codex-prefix-branch-lt1qh6), grep of docs/src.
 
 | item | status | where |
 |---|---|---|
-| anti-CD20 antibody (PMID 38662527, 41742528), CD20 CAR-T (32002286), tandem CAR-T (42480604), PD-1/CD28 switch CAR-T (39314237 as catalogue entry), verdinexor (40872651, 30143046), venetoclax (36433867), acalabrutinib (27434128), HCQ+dox dog trial (24991836), valspodar RCT (28357033) | already covered | LYMPHOMA_COVERAGE_LEDGER.md sections 3-5 |
+| anti-CD20 antibody (PMID 38662527, 41742528), CD20 CAR-T (32002286), tandem CAR-T (42480604), PD-1/CD28 switch CAR-T (39314237 as catalogue entry), verdinexor (40872651, 30143046), venetoclax (36433867), acalabrutinib (27434128), HCQ+dox dog trial (24991836), valspodar RCT (28357033) | already covered | LYMPH_NODE_COVERAGE_LEDGER.md sections 3-5 |
 | anti-PD-1/PD-L1 | already covered but as ASSUMED 0.040/day "melanoma transfer"; **new dog lymphoma data contradict it** (section 2.1) | ledger line 128 |
 | CD52 antibody | only the non-existent "CD5/CD52-directed cellular effector" is in the catalogue; a CD52 **antibody** is not. STATUS.md line 159 lists "CD52/ADC/bispecific/proteasome/HDAC sweep" as not done | not covered |
 | PI3Kd, JAK1, HDACi, proteasome inhibitor, CDK9, CD47, oncolytic virus, adoptive T cells, NK, IL-15, 211At-RIT, plerixafor, ATR/PARP/BET/EZH2/BCL6 | not in catalogue (grep for RV1001, panobinostat, oclacitinib, CD47, flavopiridol, bortezomib, vorinostat, gilvetmab, EZH2, masitinib, plerixafor, VSV, astatine returned nothing) | not covered |

@@ -26,8 +26,8 @@ zanubrutinib 0.43 (numbers = CNS access factor in the catalogue).
 | venetoclax | yes, access 0.0074 | **MEASURED-NEGATIVE** for B-cell (canine B-cell EC50 288 +- 700 uM); CSF/plasma 0.74% (39286959). |
 | rabacfosadine | yes, access 0.05 | ASSUMED; CSF access NOT FOUND; resting cells 127x less sensitive (18451250). |
 | intrathecal cytarabine | yes | ASSUMED. |
-| temozolomide | no | LYMPHOMA_UNIVERSE row A "EVALUATED, EXCLUDED": canine rescue responses 14-130 d, "no exposure-derived kill; P-gp status unverified"; SWEEP_nongated B: NCI-60 GI50 84/>100/78 uM "far above CSF levels: not a closer". Canine TMZ+anthracycline rescue n=63 (17696856) in SWEEP_modalities. |
-| procarbazine | no | LYMPHOMA_UNIVERSE I.4 lead only ("dCK-independent; 50 dogs on a continuous regimen, CSF not found"). |
+| temozolomide | no | LYMPH_NODE_UNIVERSE row A "EVALUATED, EXCLUDED": canine rescue responses 14-130 d, "no exposure-derived kill; P-gp status unverified"; SWEEP_nongated B: NCI-60 GI50 84/>100/78 uM "far above CSF levels: not a closer". Canine TMZ+anthracycline rescue n=63 (17696856) in SWEEP_modalities. |
+| procarbazine | no | LYMPH_NODE_UNIVERSE I.4 lead only ("dCK-independent; 50 dogs on a continuous regimen, CSF not found"). |
 | carmustine | no | NCI-60 33/14/19 uM, no P-gp cross-resistance 1.1x (SWEEP_nongated B); canine PK NOT FOUND (SWEEP_cnsregimens s8); BCNU-thiotepa is the human ASCT conditioning (in record as OUTCOME). |
 | ibrutinib | no | SWEEP_cnsregimens s4, SWEEP_inhibitors_partial C: canine CLBL-1 IC50 1.3 uM (34884478); human PCNSL ORR 74%, median PFS 4.5 mo (38995739); mouse Abcb1 KO brain:plasma 4.5x (30247919); "detectable in CSF" (31279304) but CSF NUMBER NOT FOUND. Excluded in UNIVERSE as "responses last months". |
 | zanubrutinib | IN POOL, access 0.43 | CSF/free plasma 42.7 +- 27.7% (35004280). Kill grade TRANSFER (human BCR-dependent lines); canine CLBL-1 is BCR-independent for ibrutinib. |
@@ -195,9 +195,9 @@ not a proof that none exists: hydroxyurea, bendamustine, melphalan and busulfan-
   contrast-ENHANCING tumour (2 pts) vs NON-ENHANCING tissue (2 pts). Brain ECF Cmax 380/407 uM (enhancing) vs **22/24 uM (non-enhancing)**;
   AUC_ECF/AUC_plasma 0.281/0.305 vs **0.032/0.094**; ECF >2 uM "for 20-26 h in both regions"; MTX 54-59% bound (so non-enhancing
   **Kp,uu ~0.07-0.21**, my arithmetic). n=4 evaluable; glioma, not lymphoma (indirect: same barrier phenotype is the point of the proxy).
-- This is the first barrier-intact (non-enhancing) concentration for any lymphoma agent; the record (LYMPHOMA_UNIVERSE l.305, SWEEP_outside_model
+- This is the first barrier-intact (non-enhancing) concentration for any lymphoma agent; the record (LYMPH_NODE_UNIVERSE l.305, SWEEP_outside_model
   item 5) says none exists -> that statement is now superseded for MTX (glioma tissue).
-- Potency: canine MTX IC50 2-3 nM (secondary citation, flagged in LYMPHOMA_STATUS l.298); CL-1 most sensitive (28992489 [REC]). 22 uM is
+- Potency: canine MTX IC50 2-3 nM (secondary citation, flagged in LYMPH_NODE_STATUS l.298); CL-1 most sensitive (28992489 [REC]). 22 uM is
   ~10^4 x that, for ~1 day per dose -> kill of CYCLING cells in the non-enhancing edge is not exposure-limited.
 - Limits: S-phase-specific (division-gated) -> does not reach E5 dormant cells; defeated by **E9** (RFC loss; RFC promoter methylation in
   30% of PCNSL, 15327516 [REC]); MTX is a weak BCRP/MRP substrate (not re-verified). Dog: 12 g/m2 with leucovorin rescue and urine

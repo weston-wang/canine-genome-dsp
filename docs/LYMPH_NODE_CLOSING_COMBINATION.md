@@ -1,12 +1,12 @@
 # Lymphoma: the combination that closes every modelled escape
 
-> **QUALIFICATION (2026-09-30, added after the user's objection; see `LYMPHOMA_STATUS.md`).** The result
+> **QUALIFICATION (2026-09-30, added after the user's objection; see `LYMPH_NODE_STATUS.md`).** The result
 > below is closure **within a catalogue of 26 agent entries and 14 escapes**, and that candidate universe was
 > not systematically enumerated. It has no vaccine and no separate stem-cell / transplant mechanism, and the
 > escape list had not been independently audited. The user's objection: "I don't get how you can claim the goal
 > is completed when even I know vaccine should be part of the equation, and maybe even stem cell. Go back and
 > be thorough." The goal is therefore **not** met as stated; the programs below are an interim result. The
-> full-universe sweep and independent escape audit are done: see `LYMPHOMA_UNIVERSE.md` section C. **Under the widened set none of the programs below closes**; read this file as the first-pass result only.
+> full-universe sweep and independent escape audit are done: see `LYMPH_NODE_UNIVERSE.md` section C. **Under the widened set none of the programs below closes**; read this file as the first-pass result only.
 
 **Goal, in the user's words:** "We started with a goal of finding combo therapy that closes every
 possibility. Go find it." Standard: "make sure every mechanism and every escape is closed by either real
@@ -18,7 +18,7 @@ and no input was tuned to force closure.
 **Strength of every claim below: MODELLED.** Nothing here has been shown in a dog. The user has said they
 know that ("I'm not asking if it's been demonstrated, I know it's not.").
 
-Method: the HS-branch machinery, rebuilt (see `LYMPHOMA_STATUS.md` inventory): derived potency,
+Method: the HS-branch machinery, rebuilt (see `LYMPH_NODE_STATUS.md` inventory): derived potency,
 organ-axis toxicity budgets, treatment clock, two-state dormancy, fault-tolerance tests. Reproduce with
 `program_report(label)` in `src/canine_dsp/lymphoma_coverage_ledger.py`; the search is
 `core/lymphoma_grounded.search` restricted to sound grades.

@@ -2,13 +2,13 @@
 Tools: PubMed via eutils helper scratchpad/pms.sh, pmsum.sh (abstracts fetched this session).
 
 ## Record read first
-- LYMPHOMA_UNIVERSE.md F, G; SWEEP_hct_model.md (full), SWEEP_stemcell.md (grep).
+- LYMPH_NODE_UNIVERSE.md F, G; SWEEP_hct_model.md (full), SWEEP_stemcell.md (grep).
 - [REC] allo K_graft 2.6 e-folds, 166 d window, gross 0.106/d (SWEEP_hct_model s2.5-2.6, s7.1); "credit after window: none by default; late-relapse hazard bound 0.18/yr upper 95%, point 0" (s7.1 row, s2.8).
-- [REC] chimerism: >95% donor within 2 wk 12/12 (35789057 s4.2); Lupu case >=58 wk (16506937); RIC 2 Gy durable 5/6 (12931117); 16/17 DLA-identical GVHD-free (22945, 1977; SWEEP_outside_model l.70). "12/19" in LYMPHOMA_UNIVERSE l.304.
+- [REC] chimerism: >95% donor within 2 wk 12/12 (35789057 s4.2); Lupu case >=58 wk (16506937); RIC 2 Gy durable 5/6 (12931117); 16/17 DLA-identical GVHD-free (22945, 1977; SWEEP_outside_model l.70). "12/19" in LYMPH_NODE_UNIVERSE l.304.
 - [REC] human DLI responses: DLBCL 60% (18684698), PTCL 66% (21904377), FL 77% (20606089); dog DLI: no outcome series (SWEEP_hct_model s4, s7.4, s8).
 - [REC] CNS: SCNSL allo n=20, relapse 25% (34293518); CNS access 0.5 derived; T cells in CSF NOT FOUND; one PCNSL allo; IELSG30 late extranodal (38181782).
 - [REC] quiescent: low-proliferation human tumours (FL 20107156, CLL) TRANSFER; direct assay NOT FOUND (s3.1, s8). MHC-loss refs 25371177, 30380364, 19641204, 42348822.
-- [REC] NK dogs: 42461253 (3 dogs, solid tumour), 37852175 iNKT >=78 d, 33225057 CD94 NK haplo (SWEEP_stemcell l.220); canine NK phenotype 27933061 (SWEEP_exists l.91); CD52 Ab AT-005 null RCT 36329876 + target-binding doubt (SWEEP_pk s8); IL-15 canine: nothing found (LYMPHOMA_STATUS l.107); autologous T-cell add-back OUTCOME 34950726; Texas A&M AKC (SWEEP_near_future_cell l.30).
+- [REC] NK dogs: 42461253 (3 dogs, solid tumour), 37852175 iNKT >=78 d, 33225057 CD94 NK haplo (SWEEP_stemcell l.220); canine NK phenotype 27933061 (SWEEP_exists l.91); CD52 Ab AT-005 null RCT 36329876 + target-binding doubt (SWEEP_pk s8); IL-15 canine: nothing found (LYMPH_NODE_STATUS l.107); autologous T-cell add-back OUTCOME 34950726; Texas A&M AKC (SWEEP_near_future_cell l.30).
 - [REC] late-hazard bound: 8 dogs x 2.1 y = 16.8 dog-y, 0 events -> <0.18/yr (s2.8); human FL RIC relapse 8% at 52 mo (20107156).
 
 ## Findings (human, late relapse / plateau)

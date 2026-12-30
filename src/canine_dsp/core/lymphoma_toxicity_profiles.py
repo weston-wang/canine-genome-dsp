@@ -13,7 +13,7 @@ none identified, which is a statement about the evidence and NOT a safety claim.
 (core/lymphoma_horizon.py) runs strictly on the first and reports separately what needs the second.
 
 Every citation below was opened by a literature agent this session and the sentence quoted; the
-PMIDs are the same ones listed in docs/LYMPHOMA_STATUS.md. Items a search could not find are NOT
+PMIDs are the same ones listed in docs/LYMPH_NODE_STATUS.md. Items a search could not find are NOT
 filled in from memory -- they are left `measured_in_dogs=False` and the note says NOT FOUND.
 """
 

@@ -204,7 +204,7 @@ def test_escape_confirmation_matrix_every_row_closed_with_three_covering_agents(
 
 
 def test_existing_agent_programs_close_the_b_cell_body_and_leave_exactly_the_named_gaps():
-    """Programs built only from agents that exist today (docs/LYMPHOMA_UNIVERSE.md section F)."""
+    """Programs built only from agents that exist today (docs/LYMPH_NODE_UNIVERSE.md section F)."""
     from canine_dsp.core.lymphoma_catalogue import CNS as _CNS, SYSTEMIC as _SYS
     from canine_dsp.lymphoma_joint import EXISTING_PROGRAMS, clock_table
     b = clock_table("B", EXISTING_PROGRAMS["B"])

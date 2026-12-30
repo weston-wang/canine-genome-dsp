@@ -8,7 +8,7 @@ Bar quoted (CLAUDE.md r2/r11): "real data OR a rigorous model", transfer OK if j
 - PMID 37756055 (nimustine+pred, 2 dogs): in record (SWEEP_cnsregimens).
 - PMID 1742843 (IV ara-C dog CSF:plasma 0.62), 37670479 (oral ocfosfate CSF), 40526210 (CSF tap complications), 26415563 (MSC IT/IA in dogs): in record.
 - Ommaya/ventricular reservoir in dogs with lymphoma: record says NOT FOUND (SWEEP_regional s10).
-- FUS and CED: LYMPHOMA_STATUS.md l.105-106 lists "focused-ultrasound / convection-enhanced delivery" as "Not built (flagged skips)". HS branch has brain_*/intraarterial_route.py (skipped for lymphoma: no analogue). So FUS/CED/IA = flagged skip, NEVER SWEPT. This sweep is the first.
+- FUS and CED: LYMPH_NODE_STATUS.md l.105-106 lists "focused-ultrasound / convection-enhanced delivery" as "Not built (flagged skips)". HS branch has brain_*/intraarterial_route.py (skipped for lymphoma: no analogue). So FUS/CED/IA = flagged skip, NEVER SWEPT. This sweep is the first.
 - Not in record (grep zero): PMC10507905 / Front Vet Sci 2023 IT MTX+ara-C case; 19451444 Angelov BBBD; 28912896 O'Reilly dog FUS; 20488958/18447717 canine CED; Purdue/VT trials.
 
 ## (1) FOCUSED ULTRASOUND BBB opening
@@ -72,7 +72,7 @@ Bar quoted (CLAUDE.md r2/r11): "real data OR a rigorous model", transfer OK if j
 ## Human BBBD data extra: PMC9953868 (Finland, 25 first-line PCNSL, MATRix x1 then IA MTX 2.5 g/m2 + carboplatin 200 mg/m2 after 25% mannitol): CR 88%, 2-y OS/PFS 81% per-protocol (67.1%/70.3% in the other snippet = probably ITT; UNRESOLVED), median FU 30 mo, TRM 8%. PMC11537517: osmotic opening ~10x permeability to small molecules, largely reversed within ~10 min (abstract-level). The '50-100-fold' figure is a secondary citation in Calimeri review (UNVERIFIED).
 
 ## READING FOR THE MODEL (my inference; not a finding from data)
-- Per LYMPHOMA_UNIVERSE I.4/F, the T-cell brain stays open because E2 (dCK loss) and E5 (dormant, pump-armoured) are not reached by any division-gated agent EVEN at full access; raising access for doxorubicin/vincristine/cyclophosphamide/MTX lifts bulk kill, not E5. Access lifts matter for the NON-gated agents: verdinexor, HCQ, romidepsin (P-gp substrate: BBB opening does not remove pump), prednisolone (E1 defeats), antibodies (anti-CD20 irrelevant to T; a T-cell antibody does not exist in dogs), thiotepa (access already ~1). So test in the model: set CNS access to 0.3-1.0 for those agents and see if E5 closes; do not assume.
+- Per LYMPH_NODE_UNIVERSE I.4/F, the T-cell brain stays open because E2 (dCK loss) and E5 (dormant, pump-armoured) are not reached by any division-gated agent EVEN at full access; raising access for doxorubicin/vincristine/cyclophosphamide/MTX lifts bulk kill, not E5. Access lifts matter for the NON-gated agents: verdinexor, HCQ, romidepsin (P-gp substrate: BBB opening does not remove pump), prednisolone (E1 defeats), antibodies (anti-CD20 irrelevant to T; a T-cell antibody does not exist in dogs), thiotepa (access already ~1). So test in the model: set CNS access to 0.3-1.0 for those agents and see if E5 closes; do not assume.
 - Rule 11 check: items already graded PASSES/TRANSFERRED in wrongly_reported_as_gaps() were NOT re-listed as open here; I did not execute standard_audit (the task was a literature sweep, not a status question).
 
 ## FINAL TABLE

@@ -3,7 +3,7 @@
 Mirrors `hsa_gap_closure` for lymphoma. The immunotherapy achievability analysis leaves a potency
 gap: a CD20 effector only reaches durable response at or above the ~0.090/day bar, and no completed
 canine trial has measured that a real CD20 CAR-T gets there. This module records the three ways the
-gap closes, each recomputed from the engine by tests. See docs/LYMPHOMA_DURABLE_RESPONSE.md.
+gap closes, each recomputed from the engine by tests. See docs/LYMPH_NODE_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

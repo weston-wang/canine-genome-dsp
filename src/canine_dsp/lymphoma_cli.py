@@ -1,6 +1,6 @@
 """CLI demos for the canine lymphoma durable-response analysis. Each writes CSV tracks, a
 machine-readable summary.json, and a plot. Mirrors hsa_cli's structure. See
-docs/LYMPHOMA_DURABLE_RESPONSE.md. Nothing here is a treatment recommendation; potency and growth
+docs/LYMPH_NODE_DURABLE_RESPONSE.md. Nothing here is a treatment recommendation; potency and growth
 constants are illustrative and swept.
 """
 

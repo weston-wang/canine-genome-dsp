@@ -223,7 +223,7 @@ duration-capped kill, however intense, does not clear a bar that persists for a 
 
 ## 5. Closing the open routes
 
-> **Qualified 2026-09-30 (see `LYMPHOMA_COVERAGE_LEDGER.md` §5 and §7).** The CNS closure below assumes an
+> **Qualified 2026-09-30 (see `LYMPH_NODE_COVERAGE_LEDGER.md` §5 and §7).** The CNS closure below assumes an
 > effector that persists for years. Measured canine CAR-T persistence is about 14 to 50 days (anti-mouse
 > antibodies, PMID 32002286, 35898541). Under the treatment clock the sanctuary is open at every
 > evidence grade; for B-cell the model clears it only with the trial-stage CD20 CAR-T plus two radiation
@@ -416,7 +416,7 @@ allows — not any one of them traded away.
 
 > **Qualified 2026-09-30.** "Closed two ways" for P-gp (below) means: effector construction, and drug-side
 > reversal in vitro. A canine randomised trial of valspodar + doxorubicin (n = 20, PMID 28357033) showed no
-> survival difference. The ledger here graded mechanisms; the rebuilt ledger (`LYMPHOMA_COVERAGE_LEDGER.md`
+> survival difference. The ledger here graded mechanisms; the rebuilt ledger (`LYMPH_NODE_COVERAGE_LEDGER.md`
 > §6) grades each escape by the strength of the *potency* that closes it and adds two escapes
 > (antigen-presentation loss, MGMT repair).
 
@@ -442,7 +442,7 @@ PMID 33961622) — though reversal raises normal-tissue exposure, so it is not f
 > B-cell regimen is unchanged (+0.2297) and clears by day 52; the T-cell one is over budget on marrow and
 > falls to +0.177. The "three filters" statement that no conventional cytotoxic survives the persister
 > filter no longer holds (a division-gated agent counts f times its kill). See
-> `LYMPHOMA_COVERAGE_LEDGER.md` §5 to §7.
+> `LYMPH_NODE_COVERAGE_LEDGER.md` §5 to §7.
 
 
 Sections 1–9 enumerated escape routes in prose and asserted their closures. That is how the same

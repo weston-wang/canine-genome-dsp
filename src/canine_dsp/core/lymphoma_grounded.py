@@ -29,7 +29,7 @@ WHAT IS DIFFERENT FROM v1, EACH ITEM TRACEABLE TO AN HS COMPONENT
 
 WHAT IT CANNOT DO. Potencies that are ASSUMED are still assumed; the search says how many a regimen
 rests on. Toxicity budgets are ordinal judgements, not predictions. The clock is mean-field. See
-docs/LYMPHOMA_STATUS.md and docs/LYMPHOMA_COVERAGE_LEDGER.md for the accounting.
+docs/LYMPH_NODE_STATUS.md and docs/LYMPH_NODE_COVERAGE_LEDGER.md for the accounting.
 """
 
 from __future__ import annotations
@@ -268,7 +268,7 @@ def _new_agents(compartment: str, immunophenotype: str) -> tuple:
                        "2127 d vs T-cell 292 d (PMID 40088118).",
               potency_evidence="OUTCOME: remission fractions measured; no kill rate.",
               note="A one-time consolidation with REAL multi-year remission data. See the model-conflict "
-                   "note in docs/LYMPHOMA_STATUS.md."),
+                   "note in docs/LYMPH_NODE_STATUS.md."),
     ]
     # Cytarabine by CRI: kill computed per compartment from the MEASURED plasma or CSF steady state, so
     # access is 1.0 here (the CSF:plasma ratio 0.62 is inside the concentration, not a multiplier).

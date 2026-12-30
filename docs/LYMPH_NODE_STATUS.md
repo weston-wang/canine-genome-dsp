@@ -6,7 +6,7 @@ session as any new result or user decision.
 
 ## Settled (do not re-raise as new)
 
-All in `docs/LYMPHOMA_DURABLE_RESPONSE.md` unless noted.
+All in `docs/LYMPH_NODE_DURABLE_RESPONSE.md` unless noted.
 - The bar (~0.090/day, set by P-glycoprotein efflux; chemo moves it ~2%), section 1.
 - Immunotherapy threshold at the bar, and CD20 antigen-loss behaviour, sections 2-3.
 - Lower-the-bar, tandem CD19/CD20, and "a one-time consolidation is not persistence" (in the model),
@@ -47,14 +47,14 @@ confirmation and were not confirmed interactively.
 | `core/delivery.py` | delivery routes as composable objects (FUS, CED, IT, efflux inhibition) | **Partly covered**: lymphoma CNS routes are already agents with per-compartment access. FUS/CED **skipped** (not evaluated for lymphoma; flagged) |
 | `core/hs_drug_sensitivity.py` | IC50 measured in the actual disease, outranks assumed potency | **Adapted** as canine-lymphoma inputs (`lymphoma_grounded_inputs.py`) |
 | `sequence_conservation.py` | human-vs-dog target identity for transferred drugs | **Skipped for now**: lymphoma agents that are human-designed (acalabrutinib, venetoclax) have canine in-vivo or in-vitro measurements. Flagged: revisit for any agent whose potency ends up TRANSFERRED |
-| `docs/PRIOR_ART_COMBINATIONS.md` | has each proposed combination been tried, in what species | **Not covered here yet.** To do for the regimens in `LYMPHOMA_COVERAGE_LEDGER.md` §6 |
-| `docs/THERAPY_STRATEGY.md` coverage-by-evidence-tier table | escape x closing agent x evidence grade | **Adapted**: `docs/LYMPHOMA_COVERAGE_LEDGER.md` |
+| `docs/PRIOR_ART_COMBINATIONS.md` | has each proposed combination been tried, in what species | **Not covered here yet.** To do for the regimens in `LYMPH_NODE_COVERAGE_LEDGER.md` §6 |
+| `docs/THERAPY_STRATEGY.md` coverage-by-evidence-tier table | escape x closing agent x evidence grade | **Adapted**: `docs/LYMPH_NODE_COVERAGE_LEDGER.md` |
 | `core/durable_regimen.py`, `cycled_regimen.py`, `breed_wide_durability.py`, `genotype_tiered_durability.py`, `microtubule_route.py`, `brain_*.py`, `intraarterial_route.py`, `metronomic_bbb_check.py`, `mgmt_escape.py`, `presentation.py` | HS-specific: brain tumour, MTAP/breed, intra-arterial route, MGMT | **Skipped**: no lymphoma analogue (different organ, driver and route). The P-gp escape already plays the MGMT role |
 | `docs/CONSOLIDATED_REPORT.md`, `plain_language_report.html`, `researcher_brief.html`, `preprint/` | HS write-ups | **Skipped** as outputs; the lymphoma layman report exists and is updated only if conclusions change |
 
 ## Settled by the potency / toxicity / clock rebuild (2026-09-30; do not re-raise as new)
 
-Full record: `docs/LYMPHOMA_COVERAGE_LEDGER.md`. Tests: `tests/test_lymphoma_ledger.py`,
+Full record: `docs/LYMPH_NODE_COVERAGE_LEDGER.md`. Tests: `tests/test_lymphoma_ledger.py`,
 `tests/test_lymphoma_grounded.py`.
 
 - **Answer to "did we cover all mechanisms and escapes, with potency and toxicity considered":** every
@@ -69,7 +69,7 @@ Full record: `docs/LYMPHOMA_COVERAGE_LEDGER.md`. Tests: `tests/test_lymphoma_led
 - **The CNS sanctuary is open at every evidence grade.** B-cell clears in the model only with the
   trial-stage CD20 CAR-T + craniospinal RT + half-body irradiation on four assumed potencies; T-cell needs
   the non-existent T-lineage effector.
-- **Corrections to earlier statements** (kept in place in `LYMPHOMA_DURABLE_RESPONSE.md`, qualified there):
+- **Corrections to earlier statements** (kept in place in `LYMPH_NODE_DURABLE_RESPONSE.md`, qualified there):
   (a) the two-drug "minimal closing" regimens relapse when a drug has to stop; (b) the CNS B-cell closure by
   immunotherapy holds only while the CAR-T lasts, and measured canine persistence is about 14 to 50 days
   (anti-mouse antibodies, PMID 32002286, 35898541); (c) P-gp is closed in vitro from the drug side but a
@@ -108,7 +108,7 @@ Full record: `docs/LYMPHOMA_COVERAGE_LEDGER.md`. Tests: `tests/test_lymphoma_led
 - Other sanctuaries (eye, testis, marrow niche) and breed effects remain unscoped: no canine mechanistic
   data found; one testis-to-brain relapse case (PMID 37265807).
 - **The HS dormancy module (`core/dormancy.py` on the HS branch) has the double-duty / full-strength
-  issue described in `LYMPHOMA_COVERAGE_LEDGER.md` §2.** Not changed there; it is the user's call.
+  issue described in `LYMPH_NODE_COVERAGE_LEDGER.md` §2.** Not changed there; it is the user's call.
 
 ## Branch drift
 
@@ -117,7 +117,7 @@ Full record: `docs/LYMPHOMA_COVERAGE_LEDGER.md`. Tests: `tests/test_lymphoma_led
 not picked those commits up.
 
 
-## Closing-combination result (see `LYMPHOMA_CLOSING_COMBINATION.md`)
+## Closing-combination result (see `LYMPH_NODE_CLOSING_COMBINATION.md`)
 
 - **Settled at MODEL strength:** with derived cytarabine, transferred HCQ, derived radiotherapy and
   sustained intrathecal delivery, programs exist that close every modelled escape in body and CNS. Best:
@@ -137,7 +137,7 @@ not picked those commits up.
 - **Record check:** the rebuilt catalogue (`core/lymphoma_grounded.py`, `core/lymphoma_catalogue.py`) has **no
   vaccine agent**, and no document records a decision to exclude one. The only "vaccine" in the lymphoma work is
   v1's use of the vaccine *engine* (`run_monte_carlo_with_vaccine`) as a stand-in for a CD20 effector
-  (`LYMPHOMA_DURABLE_RESPONSE.md` s5). So this is **not covered**, and was an omission, not a settled exclusion.
+  (`LYMPH_NODE_DURABLE_RESPONSE.md` s5). So this is **not covered**, and was an omission, not a settled exclusion.
 - **Canine lymphoma vaccine literature found (PubMed, not yet graded or modelled):** dTERT genetic vaccine +
   COP (PMID 20531395; 13/14 immune responders, survival >97.8 vs 37 wk historic controls) and larger follow-up
   (PMID 23902422; >76.1 vs 29.3 wk); Tel-eVax + CHOP (PMID 30537967; OS 64.5 wk, no control arm);
@@ -164,7 +164,7 @@ all other modalities; independent escape audit), then catalogue additions, re-se
 
 ## Result of the thorough re-sweep (2026-10-01) -- supersedes the closing-combination claim above
 
-Full tables: `LYMPHOMA_UNIVERSE.md`; sweep reports: `docs/universe/SWEEP_*.md`; code: `core/lymphoma_universe.py`,
+Full tables: `LYMPH_NODE_UNIVERSE.md`; sweep reports: `docs/universe/SWEEP_*.md`; code: `core/lymphoma_universe.py`,
 `tests/test_lymphoma_universe.py`.
 
 - **The goal is NOT met.** With the audit's 9 added escapes (23 in all) and the sweeps' added agents, at sound grades and every
@@ -189,7 +189,7 @@ Full tables: `LYMPHOMA_UNIVERSE.md`; sweep reports: `docs/universe/SWEEP_*.md`; 
 
 ## Brain closure attempt (2026-10-01; user: "So your goal isn't met yet, close the brain ones")
 
-Details: `LYMPHOMA_UNIVERSE.md` section D; sweeps `docs/universe/SWEEP_regional.md`, `SWEEP_cnsregimens.md`; code `core/lymphoma_universe.brain_agents`;
+Details: `LYMPH_NODE_UNIVERSE.md` section D; sweeps `docs/universe/SWEEP_regional.md`, `SWEEP_cnsregimens.md`; code `core/lymphoma_universe.brain_agents`;
 tests `tests/test_lymphoma_universe.py`.
 
 - **Status: closed in the model only conditionally, not robustly.** With CSF-delivered CAR-T (and antibody), the brain clears every one of the 23 escapes
@@ -209,7 +209,7 @@ levels, durability, antigen escape) and `docs/universe/SWEEP_cart_kill.md` (in-v
 
 ## Result of the /goal (2026-10-01): closed within the model at human-grounded central inputs -- supersedes the brain note above
 
-Details: `LYMPHOMA_UNIVERSE.md` section E; `src/canine_dsp/lymphoma_joint.py`; tests `tests/test_lymphoma_universe.py`.
+Details: `LYMPH_NODE_UNIVERSE.md` section E; `src/canine_dsp/lymphoma_joint.py`; tests `tests/test_lymphoma_universe.py`.
 
 - **Within the 23-escape, sound-grade model**, B-cell (7 and 8 agents) and T-cell (5 and 8 agents) programs clear the body AND the brain together, toxicity charged on the union, with all potencies halved and with any one agent removed, at the central human-grounded CAR-T inputs (kill 0.35 /day, CSF duty 0.4).
 - **Fails at the low inputs** (kill 0.12, duty 0.15). The dog value is set by CAR-T expansion, not potency; dog CAR-T efficacy is not yet shown.
@@ -218,18 +218,18 @@ Details: `LYMPHOMA_UNIVERSE.md` section E; `src/canine_dsp/lymphoma_joint.py`; t
 
 ## Confirmation matrix (2026-10-01; user: "The key is to confirm that all mechanisms and escapes are truly addressed")
 
-`docs/LYMPHOMA_ESCAPE_CONFIRMATION.md`, generated by `lymphoma_joint.escape_matrix` and asserted by tests: B-cell 7-agent program 44 of 44 and T-cell 5-agent program 42 of 42
+`docs/LYMPH_NODE_ESCAPE_CONFIRMATION.md`, generated by `lymphoma_joint.escape_matrix` and asserted by tests: B-cell 7-agent program 44 of 44 and T-cell 5-agent program 42 of 42
 escape-by-compartment rows closed (positive net margin after toxicity de-rating), at least 3 independent covering agents on every row. Scope: 23 escapes, sound-grade agents,
 human-grounded central CAR-T inputs; the items outside the matrix are listed in that file.
 
 ## Report simplified (2026-10-02; user: "Simplify and update the report then")
 
-`docs/LYMPHOMA_PLAIN_LANGUAGE.html` rewritten as a short report: the result, the two plans with availability, a per-escape table generated from `lymphoma_joint.escape_matrix`
+`docs/LYMPH_NODE_PLAIN_LANGUAGE.html` rewritten as a short report: the result, the two plans with availability, a per-escape table generated from `lymphoma_joint.escape_matrix`
 (so it cannot drift from the tested result), what the numbers rest on, what has to be true, what is outside the check, and what was set aside. The earlier long report is in git history.
 
 ## Re-assessment (2026-10-02; user: "I needed scientifically sound, not totally theoretical. And I think you are dismissing vaccines, ebats, inhibitors, stem cells too easily.")
 
-Details: `LYMPHOMA_UNIVERSE.md` section F; `docs/universe/SWEEP_{vaccines,stemcell,bispecific,inhibitors_partial,exists,hct_model}.md`; code `core/lymphoma_universe.reassessed_agents`, `inhibitor_agents`;
+Details: `LYMPH_NODE_UNIVERSE.md` section F; `docs/universe/SWEEP_{vaccines,stemcell,bispecific,inhibitors_partial,exists,hct_model}.md`; code `core/lymphoma_universe.reassessed_agents`, `inhibitor_agents`;
 `lymphoma_joint.EXISTING_PROGRAMS`, `clock_table`. CLAUDE.md rule 13 (programs from agents that exist; a class is excluded only for a stated scientific reason).
 
 Result, **within the 23-escape sound-grade catalogue, programs built only from agents that exist today** (licensed, off-label or in dog trials):
@@ -246,11 +246,11 @@ Gap specification: one more non-gated, non-pump, compartment-reaching agent, eff
 With one such agent at central human-grounded inputs the 7-agent B and 5-agent T programs close body and brain (previous section).
 
 Still unresolved: unfinished inhibitor sweep (PI3Kdelta, flavopiridol have no canine IC50; carfilzomib); HCQ brain access 0.3 unsourced (not load-bearing); dog CAR-T expansion; MHC-loss escape for allo/vaccine/engager; E12, eye/testis, second cancers (outside model).
-Report: `docs/LYMPHOMA_PLAIN_LANGUAGE.html` (artifact Version 14).
+Report: `docs/LYMPH_NODE_PLAIN_LANGUAGE.html` (artifact Version 14).
 
 ## /goal (2026-10-02): "keep going until you truly close all. I don't mean you can only use therapies that exist today, I meant to include near future ones this are scientifically sound. Just nothing that's pure theoretical"
 
-Details: `LYMPHOMA_UNIVERSE.md` section G; sweeps `docs/universe/SWEEP_near_future_cell.md`, `SWEEP_outside_model.md`, `SWEEP_nongated.md`; code `lymphoma_joint.READINESS`, `NEAR_FUTURE_PROGRAMS`, `tier_mix`; tests `tests/test_lymphoma_universe.py` (25). CLAUDE.md rule 13 amended and propagated to all four branches.
+Details: `LYMPH_NODE_UNIVERSE.md` section G; sweeps `docs/universe/SWEEP_near_future_cell.md`, `SWEEP_outside_model.md`, `SWEEP_nongated.md`; code `lymphoma_joint.READINESS`, `NEAR_FUTURE_PROGRAMS`, `tier_mix`; tests `tests/test_lymphoma_universe.py` (25). CLAUDE.md rule 13 amended and propagated to all four branches.
 
 - **Closed within the model** (28 sound-grade agents per immunophenotype, 23 escapes, tiers A-C only, toxicity on the union): B-cell (9 agents) and T-cell (8 agents) programs clear body and brain **at the pessimistic inputs** (CAR-T kill 0.12/day, CSF duty 0.15), no single agent load-bearing; 44/44 (B) and 42/42 (T) escape-by-compartment rows closed with >=4 / >=5 covering agents; last lineage gone day 49/72 (B body/brain), 80/158 (T body/brain). At the central inputs they also survive halving every potency.
 - **Not robust to uniform halving at the pessimistic inputs**: B brain E5 regrows after day 84, T brain E2 reopens. This is the same fact as the threshold below.
@@ -260,18 +260,18 @@ Details: `LYMPHOMA_UNIVERSE.md` section G; sweeps `docs/universe/SWEEP_near_futu
 - **Agent search for E5**: no new agent shown to kill the dormant pump-armoured progenitor in the brain; thiotepa pump-substrate default removed (no P-gp cross-resistance); CDK9 inhibitors and artesunate are candidates without a gradable kill rate. BCL6 is not a canine-DLBCL driver (rarely expressed).
 - **Conditions** (decidable list): near-future agents built for dogs (dog engager and CAR-T construct, CSF route); CAR-T kill >=0.2/day for full fault tolerance; DLA-identical donor; step-up engager dosing (dog cytokine storm to a T-cell agonist antibody); local treatment of ocular disease. Strength: model result on TRANSFERRED/OUTCOME inputs, not a demonstration in a dog.
 - **Search limitation**: the search forbids two agents of one family, so fault-tolerant programs (two CAR-T constructs) were assembled from the agents it selects and verified by direct evaluation.
-- Report regenerated (`docs/LYMPHOMA_PLAIN_LANGUAGE.html`, artifact Version 15) from `lymphoma_joint.clock_table` at the low inputs.
+- Report regenerated (`docs/LYMPH_NODE_PLAIN_LANGUAGE.html`, artifact Version 15) from `lymphoma_joint.clock_table` at the low inputs.
 
 Test-suite note (2026-10-03): six tests in `tests/test_lymphoma_ledger.py` had been failing since the universe widening (they assert the v1-catalogue ledger claims, and the added agents, e.g. oral cytarabine and transplant, change those results). They now run on the v1 catalogue through an explicit fixture; the widened-catalogue claims are tested in `tests/test_lymphoma_universe.py`. All lymphoma suites pass (ledger 53, universe 25, grounded/search/analysis/engine/inference all green).
 
 ## Audit and growth bar (2026-10-03)
 
-`src/canine_dsp/lymphoma_standard_audit.py`: `failing()` now returns [] (tested). It had returned one item, the growth-rate bar 0.0903/day, a bare "illustrative, not fitted" literal gating every margin (CLAUDE.md failure 7 again); derived as a dog-data bracket (net 0.015-0.12/day, gross ceiling 0.204; `docs/universe/SWEEP_growth_bar.md`, `LYMPHOMA_UNIVERSE.md` G.1).
+`src/canine_dsp/lymphoma_standard_audit.py`: `failing()` now returns [] (tested). It had returned one item, the growth-rate bar 0.0903/day, a bare "illustrative, not fitted" literal gating every margin (CLAUDE.md failure 7 again); derived as a dog-data bracket (net 0.015-0.12/day, gross ceiling 0.204; `docs/universe/SWEEP_growth_bar.md`, `LYMPH_NODE_UNIVERSE.md` G.1).
 Closure at higher bars (potencies fixed): B-cell clears at every bar to 0.204 at both input sets; T-cell clears at the central CAR-T inputs to 0.204, and at the pessimistic CAR-T inputs only for a bar <= ~0.10/day. `growth_sensitivity()` regenerates the table. Unsourced HCQ brain access 0.3 is inert for closure (programs clear without it).
 
 ## /goal (2026-10-04): "do 1, and if you can't find them then go back to the drawing board to see if there's other ways to close these"
 
-Details: `LYMPHOMA_UNIVERSE.md` section H; sweeps `docs/universe/SWEEP_dog_programs.md`, `SWEEP_persistent_graft.md`, `SWEEP_sustain.md`, `SWEEP_regrade.md` (partial: rate limit); code `lymphoma_joint.DOG_STATUS`, `lymphoma_sustained.py`, `lymphoma_standard_audit.routes_not_counted`; tests (33 in `tests/test_lymphoma_universe.py`).
+Details: `LYMPH_NODE_UNIVERSE.md` section H; sweeps `docs/universe/SWEEP_dog_programs.md`, `SWEEP_persistent_graft.md`, `SWEEP_sustain.md`, `SWEEP_regrade.md` (partial: rate limit); code `lymphoma_joint.DOG_STATUS`, `lymphoma_sustained.py`, `lymphoma_standard_audit.routes_not_counted`; tests (33 in `tests/test_lymphoma_universe.py`).
 
 - **Item 1 result.** Only the B-cell CAR-T has a dog program (Penn autologous CD20 trial active, did not expand in 7 dogs; LEAH xenogeneic on hold; tandem CD19/CD20 preclinical with stated intent). **Not found**: canine CD3 engager, CD7/CD5 CAR-T, CSF-route CAR-T or antibody, in-vivo CAR-T in dogs. "Near-future for dogs" was overstated for those; they are labelled "class clinical-stage in humans; canine version not started". (Lesson for the next thread: a human trial class is not a dog program; search registries, grants and pipelines before calling an agent near-future.)
 - **Drawing board.** Persistent graft-versus-lymphoma holds but does not clear (needs 0.06-0.12 /day vs a 0.0008-0.004 bracket). Re-graded existing dog agents (rabacfosadine, lomustine, L-asparaginase) do not kill dormant cells. **Sustaining an existing agent closes E5**: B-cell brain with oral cytarabine ocfosfate ~1,500 d (conditional on a CSF time-average >= ~0.11 uM and multi-year tolerability, both unevidenced); T-cell body with verdinexor ~170 d; T-cell brain not (E5 needs ~8 y). Section F's "longer dosing does not close the brain" (tested only to 730 d) is withdrawn.
@@ -280,7 +280,7 @@ Details: `LYMPHOMA_UNIVERSE.md` section H; sweeps `docs/universe/SWEEP_dog_progr
 
 ## /goal (2026-10-04, second): "it doesn't sound you found realistic ways of closing these then, more just hand waving and saying some future car t program will solve it. That's a goal failure, keep going"
 
-Accepted: section H leaned on an unbuilt CAR-T and missed radiation. Details: `LYMPHOMA_UNIVERSE.md` section I; `lymphoma_sustained.py` (`rt_agent`, `clock_with_rt`, `minimal_window_with_rt`); `docs/universe/SWEEP_rt.md` (partial: rate limit); tests.
+Accepted: section H leaned on an unbuilt CAR-T and missed radiation. Details: `LYMPH_NODE_UNIVERSE.md` section I; `lymphoma_sustained.py` (`rt_agent`, `clock_with_rt`, `minimal_window_with_rt`); `docs/universe/SWEEP_rt.md` (partial: rate limit); tests.
 
 - **Record inconsistency fixed in the new module:** radiation was tagged division-gated in the v1 catalogue by assertion while `SWEEP_hct_model` s7.2 derived it cycle-independent (27 canine lines, PMID 27257868); plus human non-cycling CLL apoptosis (~85%) and quiescent HSC radiosensitivity. v1 untouched (ledger tests run on v1 explicitly); new module applies the in-vivo factor 1.9.
 - **Realistic programs from agents that exist:** B body (closed, day 74); **B brain** = body program + one 23.4 Gy whole-brain/craniospinal course + oral cytarabine and verdinexor sustained 975 d (median canine line; 1,253 d resistant; 250 d sensitive; 1,560 d without radiation), clears with toxicity de-rating and courses stacked from day 0; **T body** = T-cell program with verdinexor sustained ~170 d.
@@ -290,7 +290,7 @@ Accepted: section H leaned on an unbuilt CAR-T and missed radiation. Details: `L
 
 ## /goal (2026-10-05): "look broader to close the T-cell brain. Do not stop until you found something. Something being worked on actively is acceptable. Purely theoretical from you is not"
 
-Details: `LYMPHOMA_UNIVERSE.md` section J; sweeps `docs/universe/SWEEP_tcell_agents.md`, `SWEEP_brain_access.md`, `SWEEP_wake_dormant.md`, `SWEEP_xpo1_cns.md`, `SWEEP_nm600_itmtx.md`; code `lymphoma_sustained.it_mtx_agent`, `clock_program`, `minimal_it_mtx_window`; tests (38 in `tests/test_lymphoma_universe.py`).
+Details: `LYMPH_NODE_UNIVERSE.md` section J; sweeps `docs/universe/SWEEP_tcell_agents.md`, `SWEEP_brain_access.md`, `SWEEP_wake_dormant.md`, `SWEEP_xpo1_cns.md`, `SWEEP_nm600_itmtx.md`; code `lymphoma_sustained.it_mtx_agent`, `clock_program`, `minimal_it_mtx_window`; tests (38 in `tests/test_lymphoma_universe.py`).
 
 - **Found: the T-cell brain closes** with the T-cell program at its documented windows (matched-donor transplant, verdinexor, ...) + one 23.4 Gy whole-brain/craniospinal course + **repeated intrathecal methotrexate** (routine in dogs: PMID 25041580, 112 dogs; standard CNS prophylaxis in human T-ALL) at a mean kill of 0.12 /day (about every 2-3 weeks): **399 days** at the median canine line (841 resistant, 231 sensitive, 1,346 with no radiation); 0.2 /day gives 336. The transplant is load-bearing (>4,000 days without). Verdinexor and oral cytarabine are not needed (462 days with only transplant + radiation + methotrexate). The same route closes the B-cell brain in 399 days, replacing 2.7-3.4 years of oral cytarabine.
 - **Why it was missed:** the model had no intrathecal methotrexate (only an ASSUMED-grade intrathecal cytarabine, which dCK loss defeats). Verdinexor's brain access (an unsourced 0.05) was also wrong in direction: selinexor brain:plasma 0.60-0.72 at an intact barrier in three species (PMID 27323910), human enhancing tumour 0.09; verdinexor itself unmeasured (TRANSFERRED 0.6, floor 0.09; closes the T-cell brain alone only with 5-7 years of dosing).
@@ -300,7 +300,7 @@ Details: `LYMPHOMA_UNIVERSE.md` section J; sweeps `docs/universe/SWEEP_tcell_age
 
 ## /goal (2026-10-06): "I know there's that rule where human meds can be used for pets under exceptions. Make sure the human ones you cited qualify. Also some of these closures seem to be on weak grounds, I need you to look further and truly close these"
 
-Details: `LYMPHOMA_UNIVERSE.md` section K; `docs/universe/SWEEP_legal.md`; code `lymphoma_sustained.LEGAL_STATUS`, `lawful_pool`, `LAWFUL_PROGRAMS`, `lawful_clock`, `minimal_lawful_window`; tests 41 in `tests/test_lymphoma_universe.py`.
+Details: `LYMPH_NODE_UNIVERSE.md` section K; `docs/universe/SWEEP_legal.md`; code `lymphoma_sustained.LEGAL_STATUS`, `lawful_pool`, `LAWFUL_PROGRAMS`, `lawful_clock`, `minimal_lawful_window`; tests 41 in `tests/test_lymphoma_universe.py`.
 
 - **The rule, verified:** 21 CFR Part 530 (AMDUCA 1994) permits extra-label use of **FDA-approved animal drugs and FDA-approved human drugs** by/on the order of a veterinarian within a VCPR. It does **not** make an unapproved drug lawful.
 - **Two load-bearing agents fail it and are now excluded:** (a) **oral cytarabine ocfosfate (Starasid) is approved only in Japan** -> no extra-label route in the US; it carried the B-cell brain closure in section I and appeared in every program from section F. (b) **No licensed canine anti-CD20 antibody exists** (Blontress licensed 2015, **discontinued 2017**; Elanco 1E4 investigational); it carried the B-cell body closure (day 74).
@@ -325,7 +325,7 @@ Sections K.4-K.6; sweeps `docs/universe/SWEEP_rt2.md`, `SWEEP_itmtx2.md`; tests 
 
 ## Import routes for the Japan-only prodrug (2026-10-06; user: "Check the eu and uk and japan as well as other countries, there must be a way to get it to US")
 
-Details `LYMPHOMA_UNIVERSE.md` section L; `docs/universe/SWEEP_import.md`; `lymphoma_sustained.LEGAL_STATUS`; tests 46.
+Details `LYMPH_NODE_UNIVERSE.md` section L; `docs/universe/SWEEP_import.md`; `lymphoma_sustained.LEGAL_STATUS`; tests 46.
 
 - **The question is moot: the product is being discontinued.** Its maker asked MHLW to stop supply because medical demand had ceased; **Starasid Capsules 100 left the Japanese pricing standard** (Chuikyo 総-1, 29 Oct 2025, item 203; transitional period ended **March 2026**), and only the 50 mg pack remains on the June-2026 insert. Japanese indications are **acute non-lymphocytic leukaemia and MDS, not lymphoma**. The label is **intermittent** (2-3 weeks on, 2-3 weeks off, max 300 mg/day) and warns that long-term use makes reactions stronger and protracted. **So the old section-I plan of 2.7-3.4 years of continuous dosing was wrong on supply and on label, not only on US law.**
 - **UK: a genuine lawful route, and a correction.** Not the cascade limb (that does not reach a foreign *human* medicine) but **VMR 2013 Schedule 4 para 7 + reg 25(5)**, operated as a VMD **Special Treatment Certificate**: treating vet applies for a named animal, up to a year, renewable, repeats free online, guidance expressly covers longer-term use, no cytotoxic restriction found. Gate: no STC if a suitable UK/EU product is available, and **cytarabine injection is authorised** -- so the case must be made on the oral route, not the molecule.
@@ -344,17 +344,17 @@ Details `LYMPHOMA_UNIVERSE.md` section L; `docs/universe/SWEEP_import.md`; `lymp
 
 ## New-treatment sweep (2026-10-31; user: "Do a deep search to see if there's any new treatment came out since last time we looked at this")
 
-Details `LYMPHOMA_UNIVERSE.md` section M; report `docs/reports/Canine lymphoma new treatments 2026.md`; notes `docs/research_notes/Canine lymphoma new treatments 2026/`.
+Details `LYMPH_NODE_UNIVERSE.md` section M; report `docs/reports/Canine lymphoma new treatments 2026.md`; notes `docs/research_notes/Canine lymphoma new treatments 2026/`.
 
 - **Nothing new to prescribe.** No new canine lymphoma approval, licence or launch anywhere in October 2026; no new FDA approval for T-cell or CNS lymphoma in 2025-2026. Tirabrutinib (CNS lymphoma) has an FDA decision date of 18 Dec 2026.
 - **Canine CAR-T trial (LEAH Labs; Minnesota, Missouri) is enrolling again**; the record's "on hold" is out of date. New dog trials recorded: ORBIT (VSV + anti-PD-1, takes T-cell dogs), Zoetis SC anti-CD20, Tufts/NCI combinations, Bellingham adoptive T cells.
 - **Brain closure weakened by a new measurement.** Human selinexor CSF / unbound plasma = 0.09 (Blood 2025;146 Suppl 1:3550) replaces the 0.30 verdinexor brain reach the closure used. The reported every-21-day schedule (20 B / 12 T doses) never closes at 0.09. With methotrexate every 10-14 days: **T-cell brain closes on 17-24 doses, inside canine precedent; B-cell brain closes on 29-45 doses, above the 20-28 dogs have received.** The brain is no longer covered by two independent routes (supersedes K.4 and the "two independent routes" line in the plain-language report).
 - **Audit:** `failing()` now returns exactly one item: B-cell brain intrathecal dose count (29-45) tolerability, ASSUMED. `routes_not_counted()` adds the every-21-day schedule as CONTRADICTED. Bodies unchanged.
 - **Next step that would clear it:** a written transfer for >28 intrathecal doses (human long-course intrathecal/Ommaya precedent) or a canine series; plus the two measurements already named (verdinexor brain:plasma in a dog; CSF methotrexate on schedule).
-- **Plain-language page (`docs/LYMPHOMA_PLAIN_LANGUAGE.html`) not yet updated** to this result.
+- **Plain-language page (`docs/LYMPH_NODE_PLAIN_LANGUAGE.html`) not yet updated** to this result.
 
 ### Correction (2026-11-01): selinexor's CSF figure is a floor for verdinexor, not its value
-User: "I don't really buy the sister drug story. Did you even look at what the actual composition differences are and see if the efficacy can be taken at face value like that." Right: the 31 Oct re-grade moved selinexor's number onto verdinexor without the comparison (which was already in `SWEEP_xpo1_cns.md`). Details in `LYMPHOMA_UNIVERSE.md` M.4.
+User: "I don't really buy the sister drug story. Did you even look at what the actual composition differences are and see if the efficacy can be taken at face value like that." Right: the 31 Oct re-grade moved selinexor's number onto verdinexor without the comparison (which was already in `SWEEP_xpo1_cns.md`). Details in `LYMPH_NODE_UNIVERSE.md` M.4.
 - The drugs differ by one ring atom (pyrazine vs pyridine). Verdinexor is less polar and more lipophilic, and is not a canine P-gp substrate, so its brain entry should be at least selinexor's. **0.09 is a floor.** Verdinexor's protein binding and brain/CSF levels are unmeasured in any species.
 - Verdinexor's kill was never borrowed from selinexor (it is derived from canine cells and dog exposure); only brain reach is.
 - The old 0.30 is regraded ASSUMED, not CONTRADICTED.
@@ -362,7 +362,7 @@ User: "I don't really buy the sister drug story. Did you even look at what the a
 - **Decisive measurement:** CSF + plasma verdinexor + plasma protein binding in one dog on Laverdia.
 
 ### B-cell brain strengthened (2026-11-01; user: "that's not good enough though. I want stronger answers. Search broader")
-Details `LYMPHOMA_UNIVERSE.md` M.5; sweeps `SWEEP_it_longcourse.md`, `SWEEP_rt3_escalation.md`, `SWEEP_lawful_cns_agents.md`.
+Details `LYMPH_NODE_UNIVERSE.md` M.5; sweeps `SWEEP_it_longcourse.md`, `SWEEP_rt3_escalation.md`, `SWEEP_lawful_cns_agents.md`.
 - **`failing()` is empty again.** The 29-45 intrathecal dose count is TRANSFERRED (up to 45 doses >= 10 days apart; human long courses, same CSF half-life, neurotoxicity tracks concentration not count, dogs dosed intrathecally for 20 months).
 - **Real cost, now stated:** ~7-18% (30 doses) to ~11-25% (45 doses) cumulative procedural mortality if each dose needs an anaesthetic. Larger than K.6's "a few percent". Near zero only with an awake-dosed working port, which no canine series has shown for this many doses.
 - **36 Gy whole brain** (TRANSFERRED; 1.54x kill) closes the brain itself on 17-18 injections, inside canine precedent; the spine stays at 23.4 Gy and still needs 34-45.
@@ -370,7 +370,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.5; sweeps `SWEEP_it_longcourse.md`, `SWEEP_rt3_
 - Lomustine's derived kill (0.004-0.04/day) is still not written back into the catalogue (follow-up; not load-bearing).
 
 ### Injection burden cut (2026-11-16; user: "the number of injections is a down side, is it absolutely necessary or can you find another way without compromising response")
-Details `LYMPHOMA_UNIVERSE.md` M.6; sweeps `SWEEP_awake_dosing.md`, `SWEEP_ric_cord_budget.md`.
+Details `LYMPH_NODE_UNIVERSE.md` M.6; sweeps `SWEEP_awake_dosing.md`, `SWEEP_ric_cord_budget.md`.
 - **The injections were never the risk; the per-dose anaesthetic was.** Dosing a subcutaneous CSF port under **sedation** is documented in dogs (8-20 months of biweekly infusions, PMID 24938720) and awake in humans (5,472 Ommaya accesses, 1 infection, PMID 25017328). Cumulative mortality **8.4-48.7% -> 0.10-2.64%**. Answers the question K.6/M.5 left open.
 - **Risk moves to the device:** reservoir infection 0.018%/access with strict asepsis vs **1.71%/treatment in ordinary practice**; 0/501 with intraventricular vancomycin (PMID 40719464). Strict asepsis is a condition of the route.
 - **Full 36 Gy craniospinal halves the count to 17-18 doses**, affordable with ~2 Gy reduced-intensity conditioning (cord at 66% of the canine 5%-myelopathy level, below the 68% already accepted; canine cord ED50 now directly measured, PMID 9572623). Needs mycophenolate or sirolimus added to cyclosporine (PMIDs 23994246, 9108426).
@@ -381,7 +381,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.6; sweeps `SWEEP_awake_dosing.md`, `SWEEP_ric_c
 - Record inconsistency flagged, not reconciled: the two in-vivo radiation conventions (dose/1.9 vs e-folds/1.9) are not interchangeable.
 
 ### Port scope, and a load-bearing literal found (2026-11-16; user: "Is a port needed for all cases")
-Details `LYMPHOMA_UNIVERSE.md` M.7.
+Details `LYMPH_NODE_UNIVERSE.md` M.7.
 - **No port for the body cases.** B and T body close on 168 d of verdinexor with **zero** intrathecal doses. The port belongs to the brain arm only.
 - **Brain cases need it at the current dose counts** (18 B / 16 T at q14, pessimistic IC50, 36 Gy craniospinal).
 - **`failing()` returns one item again: the CNS seeding fraction.** `LYMPHOMA_CNS_SEED_FRACTION = 0.05` is labelled "illustrative" in its own source line and feeds every CNS horizon, so it sets every brain dose count in sections J-M.6 and decides whether a port is needed at all (0.05 -> 18 doses, port; 0.0001 -> 7 doses, percutaneous practice). No canine occult-seeding measurement exists; the record's "30% CNS involvement" is a different quantity. Same pattern as CLAUDE.md failure 7.
@@ -389,7 +389,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.7.
 - **Next:** search for a canine occult-CNS-seeding measurement, or derive a written transfer from human CNS-relapse-risk data.
 
 ### Prior-art pass, and an outcome test the model FAILS (2026-11-16; user: "Back to the question of whether if or why hasn't anyone looked at the treatment, answer for each escape and treatment")
-Details `docs/LYMPHOMA_PRIOR_ART_TREATMENTS.md` (per treatment), `LYMPHOMA_PRIOR_ART_ESCAPES.md` (per escape), `LYMPHOMA_UNIVERSE.md` M.8.
+Details `docs/LYMPH_NODE_PRIOR_ART_TREATMENTS.md` (per treatment), `LYMPH_NODE_PRIOR_ART_ESCAPES.md` (per escape), `LYMPH_NODE_UNIVERSE.md` M.8.
 
 **1. The model fails a canine outcome test, and `failing()` now says so.** A 2-year maintenance phase in 75 dogs was no better than discontinuous therapy in 333 (PMID 28100766, NEW to the record). The model, run on the same regimen, clears at 365 days and beyond. Localised: the division-gated logic is correct on its own (CHOP cytotoxics alone never clear; prednisolone alone never clears, matching its real 1-2 month median survival), but **adding a non-gated agent to gated ones and then extending the window** crosses the threshold in the model and not in dogs. **Every window quoted in sections J-M.7 (147-483 days, 16-45 intrathecal doses) uses that same construction, so all are suspect in the optimistic direction; the magnitude is not yet bounded.** Graded CONTRADICTED. The escape-coverage conjunction and the toxicity budget are unaffected. Closed by calibrating additivity to the maintenance null, or by showing the trial's reduced-dose spaced maintenance is not what the model simulates.
 
@@ -404,13 +404,13 @@ Details `docs/LYMPHOMA_PRIOR_ART_TREATMENTS.md` (per treatment), `LYMPHOMA_PRIOR
 **6. Reasons the literature itself gives for stopping short** (quoted, not inferred): "might not be long enough to be clinically relevant or to justify application of the method described herein" (half-body radiation, PMID 15515588); "repeat intrathecal chemotherapy was declined" (the only intrathecal-methotrexate dog); "no bone marrow donor registries exist for dogs" and a pre-set 4.1-year trial endpoint (allogeneic HCT); "short-term safety" by design (intrathecal chemo); combination trials named as future work and never published (verdinexor, hydroxychloroquine). No ACVIM/ECVIM/VCOG consensus on curative intent exists; the nearest is a cost/insurance paragraph noting HCT is "covered by many major pet insurance policies, in some cases up to 80%-90%".
 
 ### Correction (2026-11-16): the M.8 "failed outcome test" was my test's artefact
-Details `LYMPHOMA_UNIVERSE.md` M.9. The claim that the model contradicts the canine maintenance null (PMID 28100766) came from a test that forced a 365-day CHOP window with `with_windows`, overriding toxicity caps the model itself sets (doxorubicin hard cap 126 d, prednisolone 150 d). At the documented windows CHOP correctly never clears, and weaker combinations never clear at any duration. Re-graded **RESOLVED**; `failing()` no longer returns it. Also checked: discounting additivity to winner-takes-all does not change the forced-window result, so additivity was never the issue.
+Details `LYMPH_NODE_UNIVERSE.md` M.9. The claim that the model contradicts the canine maintenance null (PMID 28100766) came from a test that forced a 365-day CHOP window with `with_windows`, overriding toxicity caps the model itself sets (doxorubicin hard cap 126 d, prednisolone 150 d). At the documented windows CHOP correctly never clears, and weaker combinations never clear at any duration. Re-graded **RESOLVED**; `failing()` no longer returns it. Also checked: discounting additivity to winner-takes-all does not change the forced-window result, so additivity was never the issue.
 - **Still standing, and worth having:** the model has no term for resistance ARISING under prolonged treatment (escape presence comes from baseline burden only), while canine P-gp rises 25% pretreatment -> 83% at relapse (PMID 8646690). A structural absence, not currently load-bearing because the toxicity windows bound duration first.
 - **The one genuine override:** verdinexor, documented 56 d (a study duration, `hard_cap_days` None) extended to the programme length. Justified: label is twice weekly until progression; a canine case ran 17 months. No other agent is extended.
 - **Answer to "do some escapes have no real answers": no.** Zero uncovered escapes in all four cases; weakest margin E5 at +0.020 to +0.042/day. `failing()` returns only the CNS seeding fraction.
 
 ### Both open items closed (2026-11-16; goal: "are you saying some escapes now have no real answers then? If so go back and close those")
-**Answer: no escape ever lacked an answer** -- zero uncovered in all four cases, weakest margin E5 at +0.020 to +0.042/day. The two open items were inputs, and both are now closed. Details `LYMPHOMA_UNIVERSE.md` M.10, M.11.
+**Answer: no escape ever lacked an answer** -- zero uncovered in all four cases, weakest margin E5 at +0.020 to +0.042/day. The two open items were inputs, and both are now closed. Details `LYMPH_NODE_UNIVERSE.md` M.10, M.11.
 - **CNS seeding fraction: CLOSED, graded DERIVED.** Bracket low 3e-9 / central 1e-6 / high 1.2e-3, from two converging derivations (PMIDs 27511313, 27382100, 15358629, 24727817); model runs the conservative high branch. The superseded 0.05 was ~40x too high. **The brain now needs 8-10 intrathecal doses, not 16-18, and NO implanted port** -- percutaneous practice covers it, so the port's infection risk and most anaesthetics fall away. Verdinexor's unmeasured brain reach is no longer decisive.
 - **Prednisolone: corrected, and removed from the T programme.** Zandvliet 2013 (PMID 23746872) randomised 81 dogs +/- prednisolone in the same multidrug protocol: no difference in anything. Its window is also corrected from the 150-day steroid-toxicity cap to the **68-day measured onset of glucocorticoid resistance** (PMID 31943234). Not load-bearing: T body 147 -> 168 d, T brain unchanged.
 - **M.9's artefact finding holds** (the maintenance trial did not test sustained CHOP; its arm was vincristine + chlorambucil + actinomycin-D), but M.9 was wrong to conclude no contradiction existed -- a better-matched trial supplied one, which is what M.10 fixes.
@@ -419,11 +419,11 @@ Details `LYMPHOMA_UNIVERSE.md` M.9. The claim that the model contradicts the can
 - **Cheapest missing tool:** a canine CNS-IPI risk score, so the brain arm can be applied selectively. Never built.
 
 ### Resistance emergence settled (2026-11-16): a real absence, but not an uncovered escape
-Details `LYMPHOMA_UNIVERSE.md` M.12; executable as `lymphoma_standard_audit.emergence_is_not_an_uncovered_escape()`.
+Details `LYMPH_NODE_UNIVERSE.md` M.12; executable as `lymphoma_standard_audit.emergence_is_not_an_uncovered_escape()`.
 The model has no term for resistance arising under treatment (presence comes from baseline burden; canine P-gp 25% -> 83% at relapse, PMID 8646690). It cannot open an uncovered route: programmes are scored against the FULL escape set (22 B / 21 T) rather than the presence-filtered subset (19 / 18); the three escapes a presence filter would drop (autophagy independence, B-lineage switch, E8 XPO1 C528S) are precisely the ones emergence would create and are already required closed; and with all escapes forced present from day 0 every margin is positive, minimum +0.0215/day. **Emergence changes when an escape appears, not whether it is covered.** It bites on MAGNITUDE (margin), which is why margins are quoted at pessimistic inputs. An escape OUTSIDE the catalogue is a completeness question, audited separately under rule 9. Graded DERIVED; `failing()` empty; not to be re-raised as an open escape.
 
 ### Multi-escape closure (2026-11-16): the emergence question closed by enumeration
-Details `LYMPHOMA_UNIVERSE.md` M.13. M.12's argument closed nothing -- it showed every escape is *required* closed, not that a cell carrying several at once is *covered*. The model had only ever scored single escapes.
+Details `LYMPH_NODE_UNIVERSE.md` M.13. M.12's argument closed nothing -- it showed every escape is *required* closed, not that a cell carrying several at once is *covered*. The model had only ever scored single escapes.
 - **Enumerated:** depths 1-3 fully covered in all four cases with positive margins (worst pair +0.019/day, P-gp + TP53). From depth 4, uncovered combinations appear (16 quadruples per body case, 1,812 sextuples) and the brain cases turn margin-negative (-0.018 B, -0.013 T). The all-escapes cell leaves 0 of 4 body agents and 2 of 6 brain agents working.
 - **None is reachable.** Priced with each escape's own seeding rate at a burden of 1e8 cells, the most probable uncovered combination expects ~1e-16 cells; the all-escapes cell ~1e-36. **Zero reach one expected cell.**
 - **So: combinations of four or more escapes have no answer, and cannot occur.** Closed to the depth that physically occurs.
@@ -438,7 +438,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.13. M.12's argument closed nothing -- it showed
 - **Closes with any one of:** a measured/bounded pairwise correlation between escape mechanisms in canine lymphoma; an agent carrying depth 3-4 alone within the toxicity budget; or a shown incompatibility between the mechanisms in those combinations.
 
 ### M.15 (2026-11-16): depth 3 CLOSED by a named near-future agent; only B-cell depth 4+ remains
-M.14 reported depth 3 open; this closes it. Margins after the model's toxicity de-rating. Details `LYMPHOMA_UNIVERSE.md` M.15.
+M.14 reported depth 3 open; this closes it. Margins after the model's toxicity de-rating. Details `LYMPH_NODE_UNIVERSE.md` M.15.
 - **No lawful-today agent can close depth 3:** the five universal coverers are cytotoxic/radiation on the loaded marrow axis at 0.004-0.042/day against a 0.0903 growth bar; four together give +0.0029/day at headroom -2.5.
 - **A canine CAR-T does, on the immune axis (only 0.30 of its budget used):** B-cell + persistence-engineered CAR-T -> depth-3 **+0.0256**; T-cell + CD5/CD7 dual-target CAR-T -> depth-3 **+0.1309** and depth-4 **+0.1041**. Tier C, admissible under rule 13; the canine CD20 CAR-T trial is enrolling again (M.1).
 - **Not enough (do not re-try):** CD3xCD20 engager and anti-CD20 antibody (-0.0089), single-target CD7 CAR-T (-0.0291). Single-antigen agents are defeated by the antigen-loss escapes, which is why the dual-target construct carries depth 4.
@@ -447,7 +447,7 @@ M.14 reported depth 3 open; this closes it. Margins after the model's toxicity d
 - **Closes with:** a dual-antigen CD19/CD20 canine CAR-T (in development per `SWEEP_dog_programs`) to do for B-cell what the dual-target construct does for T-cell; or a measured bound on escape correlation.
 
 ### M.16 (2026-11-16): B-cell depth 4 CLOSED by a modelled agent; a coverage bug fixed; one caveat recorded
-M.15 only proposed the B-cell fix; this models it. Details `LYMPHOMA_UNIVERSE.md` M.16.
+M.15 only proposed the B-cell fix; this models it. Details `LYMPH_NODE_UNIVERSE.md` M.16.
 - **Coverage bug fixed.** `covered()` is per escape, so a tandem CD19/CD20 CAR-T was credited against a cell that had lost BOTH antigens and presents no target. `covers_conjunction()` now requires an antigen-directed agent to retain a target. **This cut the B-cell depth-4 margin from +0.2597 to +0.0256** -- the closure survived, but the earlier number was inflated.
 - **B-cell depth 4 CLOSED** by `tandem CD19/CD20 CAR-T (canine binder)`, built as the exact analogue of the catalogue's CD5+CD7 construct (tier C; modality clinical-stage in humans, canine CD20 CAR-T trial enrolling, Penn bivalent-loop construct in development, answers the CD20-loss relapse seen in 5 dogs, PMID 32002286). No new toxicity: the immune axis had 0.70 of its budget free.
 - **Ladder (conjunction-aware, de-rated):** B-cell +0.375 / +0.197 / **+0.026** at depths 2/3/4, open at depth 5 (-0.056, worst case ~**1e-31 cells**). T-cell +0.165 / +0.131 / +0.104 and closed at every depth.
@@ -456,14 +456,14 @@ M.15 only proposed the B-cell fix; this models it. Details `LYMPHOMA_UNIVERSE.md
 - **Tier mix:** body and brain programmes tier A/B (lawful today); the deep escape ladder needs one tier-C dual-antigen CAR-T per lineage. 111 tests pass.
 
 ### M.17 (2026-11-16): both remaining items CLOSED; `failing()` empty
-Details `LYMPHOMA_UNIVERSE.md` M.17.
+Details `LYMPH_NODE_UNIVERSE.md` M.17.
 - **CD5-loss catalogue gap FILLED.** `CD5_LOSS` added to `GROUNDED_ESCAPES` (grounded 14 -> 15, full 23 -> 24), basis PMIDs 38145560 / 38986621 (CD5 down-modulation under CD5-directed pressure). **Cost, reported: T-cell no longer closes at every depth -- it now opens at depth 5 (-0.0635) exactly like B-cell.** The earlier "T closes at all depths" was the artefact M.16 suspected.
 - **Independence assumption REPLACED by a computed bound.** Depth-5 combinations are not covered by treatment in either lineage (no addition of up to three universal agents closes them inside the toxicity budget), so the closure rests on whether they can occur. The most probable unclosed depth-5 combination needs **1.8e6x (B) / 5.6e5x (T) correlation per conditional step** to reach one expected cell. At the strongest mutator rate measured in any tumour (mismatch-repair-deficient, ~1000x) it still expects **1e-13 (B) / 1e-11 (T)** cells. Insensitive by 11-13 orders of magnitude. Graded DERIVED (the 1000x ceiling itself is TRANSFERRED from human cancer genetics).
 - **Depth ladder:** depth 1 closed; depths 2-4 closed with one tier-C dual-antigen CAR-T per lineage; depth 5+ not covered by treatment but cannot occur even at a 1000x mutator rate.
 - **`failing()` is empty.** 112 tests pass.
 
 ### M.18 (2026-11-16): the division budget caps the reachable depth at 2; B-cell closes it lawfully today
-Details `LYMPHOMA_UNIVERSE.md` M.18. This replaces the rarity argument of M.13-M.17 with a physical bound.
+Details `LYMPH_NODE_UNIVERSE.md` M.18. This replaces the rarity argument of M.13-M.17 with a physical bound.
 - **A depth-k cell needs k escapes, each arising only at a cell division.** Total divisions from one cell to burden 1e8 plus ten years of residual population = **3.3e10**. Depth 1 expects 3.3e8 cells, depth 2 expects 3.3e3 (both occur), **depth 3 expects 3.3e-4 -- about 3,400x fewer than one cell, so it is never assembled.** Not improbable: unbuildable. **Reachable depth = 2.**
 - **B-cell closes every reachable combination on LAWFUL-TODAY agents alone** (worst margin +0.0256/day). No near-future agent needed.
 - **T-cell does not** (-0.0172) and no combination of up to three lawful additions closes it, so T-cell requires **one tier-C CD5+CD7 dual-antigen CAR-T**.
@@ -472,7 +472,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.18. This replaces the rarity argument of M.13-M
 - **`failing()` empty; 113 tests pass.**
 
 ### M.19 (2026-11-16): sequential stacking is the right criterion; T-cell lawful-only FAILS it
-User: "Were you answering if one escape happens after the next?" Yes -- and that was the flaw. Details `LYMPHOMA_UNIVERSE.md` M.19.
+User: "Were you answering if one escape happens after the next?" Yes -- and that was the flaw. Details `LYMPH_NODE_UNIVERSE.md` M.19.
 - **M.13-M.18 priced escapes as SIMULTANEOUS** (independent acquisitions in one lineage). Real resistance stacks **sequentially**: escape 1 arises, treatment clears the competition, the clone **re-expands**, and escape 2 arises in a far larger population. Far more probable.
 - **What blocks it is the MARGIN, as an induction:** if every clone at every reachable depth shrinks, nothing amplifies and the next depth stays unreachable. **M.18's division-budget bound is valid only conditional on this.**
 - **B-cell lawful today: HOLDS** (+0.1973 depth 1, +0.0256 depth 2, nothing grows) -> depth 3 never reached. The lawful-today claim survives the harder test.
@@ -482,7 +482,7 @@ User: "Were you answering if one escape happens after the next?" Yes -- and that
 - `failing()` empty; 114 tests pass.
 
 ### M.20 (2026-11-16): the search method was wrong; lawful-only T-cell gets to within 1% of the bar
-Details `LYMPHOMA_UNIVERSE.md` M.20.
+Details `LYMPH_NODE_UNIVERSE.md` M.20.
 - **M.15-M.19 only ever ADDED agents to a fixed four-agent T programme**, which is why they concluded a tier-C CAR-T was required. Searching all 3-7 agent combinations of the 19 lawful T systemic agents finds a better regimen.
 - **Best lawful-only T-cell regimen** (cyclophosphamide, prednisolone, hydroxychloroquine, verdinexor, weekly cytarabine CRI, matched allogeneic graft): worst depth-1/2 clone killed at **0.0895/day** against a bar of 0.0903 -- **misses by 0.0008, under 1%**.
 - **As a condition:** it blocks sequential stacking at any growth below 0.0895/day = **71% of the DERIVED band (0.015-0.12), including all central values**; fails only in the top slice. The bar is unchanged; this is a threshold, not a retune.
@@ -491,7 +491,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.20.
 - `failing()` empty; 115 tests pass.
 
 ### M.21 (2026-11-16): the lawful T-cell residual is irreducible and is a MARGIN shortfall, not an uncovered escape
-Details `LYMPHOMA_UNIVERSE.md` M.21.
+Details `LYMPH_NODE_UNIVERSE.md` M.21.
 - **Residual = -0.00082/day, irreducible within the lawful pool.** Exhaustive 3-7 agent search over the 19 lawful T systemic agents plus hill-climbing from three starts all converge on it.
 - **Recovery mechanisms tested and rejected:** phase staging (the three covering agents reach +0.0111 alone, but the criterion must hold CONTINUOUSLY and an uncovered phase is -0.0903, so staging is strictly worse); adding lawful agents (shared marrow-axis de-rating costs more than they add); high-dose thiotepa with rescue (consumes the marrow budget alone).
 - **Every escape IS covered** (asserted in the test for all 22 T-cell escapes). What is short is the MARGIN against the conservative TOP of the derived growth band, by 0.9%.
@@ -500,7 +500,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.21.
 - `failing()` empty; 116 tests pass.
 
 ### M.22 (2026-11-16): the escalation terminates because the TREATMENT bounds the divisions
-Details `LYMPHOMA_UNIVERSE.md` M.22. This is the closure as a consequence of the regimen rather than of rarity.
+Details `LYMPH_NODE_UNIVERSE.md` M.22. This is the closure as a consequence of the regimen rather than of rarity.
 - **The missing step:** a shrinking depth-2 clone still DIVIDES, so it can seed depth 3. But a clone of P cells with gross birth rate b shrinking at net rate m performs only ~P*b/m divisions over its entire remaining history -- finite **because** the treatment is killing it.
 - **Integrating that whole budget, counting only depth-3 states that would GROW:** B-cell on lawful-today agents = **2.5e-8** founders over all time (worst route 8e-9); T-cell + tier-C dual-antigen CAR-T = **exactly 0** (no depth-3 combination grows with it present). Fewer than one ever arises, so no relapse-capable cell is produced. Births use the dog-measured gross rate (PMID 10598945).
 - **Why this differs from M.13-M.18:** those asked how improbable a deep combination is in the abstract. This asks how many chances the tumour gets while being killed, and answers with the regimen's own margins. Remove the treatment and the budget is unbounded.
@@ -509,8 +509,8 @@ Details `LYMPHOMA_UNIVERSE.md` M.22. This is the closure as a consequence of the
 - `failing()` empty; 117 tests pass.
 
 ### M.23 (2026-11-16): I re-raised a settled exclusion; the record was right
-Details `LYMPHOMA_UNIVERSE.md` M.23; sweep `docs/universe/SWEEP_missing_lawful_cytotoxics.md`.
-- **My claimed candidate-universe gap was not one.** I argued L-asparaginase was missing and mechanistically ideal for the T-cell blocking pair. `SWEEP_regrade.md:6` lists it under **"Settled that I must not re-raise"**; `SWEEP_regrade.md:8-24` is a nine-part evaluation citing 21 PMIDs; `LYMPHOMA_UNIVERSE.md:22` grades the class **EVALUATED, EXCLUDED** ("responses last 14-130 d; no exposure-derived kill; sequential lines, not closure"). **Dormant-cell evidence is NEGATIVE**, and E5 is the model's thinnest margin, so it cannot carry a closure. This is CLAUDE.md failure 1.
+Details `LYMPH_NODE_UNIVERSE.md` M.23; sweep `docs/universe/SWEEP_missing_lawful_cytotoxics.md`.
+- **My claimed candidate-universe gap was not one.** I argued L-asparaginase was missing and mechanistically ideal for the T-cell blocking pair. `SWEEP_regrade.md:6` lists it under **"Settled that I must not re-raise"**; `SWEEP_regrade.md:8-24` is a nine-part evaluation citing 21 PMIDs; `LYMPH_NODE_UNIVERSE.md:22` grades the class **EVALUATED, EXCLUDED** ("responses last 14-130 d; no exposure-derived kill; sequential lines, not closure"). **Dormant-cell evidence is NEGATIVE**, and E5 is the model's thinnest margin, so it cannot carry a closure. This is CLAUDE.md failure 1.
 - **Real discrepancy, smaller:** docs-to-code bookkeeping. Evaluations live in `docs/`, the catalogue holds 19 agents, and nothing marks an evaluated-and-excluded agent as deliberately absent.
 - **New and kept:** randomised double-blind canine trial n=69 (PMID 1522554), PEG vs native asparaginase with VCAA, CR 85.7%/94.1%, **median time to relapse 217/214 d** (record had only the 48-day single-agent median). Toxicity: hypersensitivity 48% native -> ~0% PEG (PMID 2145933); **pancreatitis 0/52 alone** (PMID 19436578); marrow not dose-limiting. The limiter is an **antibody clock**, i.e. a duration limit.
 - **The one lawful agent still unevaluated: denileukin diftitox-cxdl (Lymphir, FDA 2024).** Kills via EF-2 / protein-synthesis arrest, so neither P-gp-effluxed nor p53-dependent; phase III T-cell ORR 36.2%, DOR 8.9 mo, **no cytopenia** (PMID 39700456); **dogs already dosed at an identical 9 ug/kg/day** (PMID 16920555). Gated on one measurement: **canine CD25/IL-2R expression**.
@@ -519,7 +519,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.23; sweep `docs/universe/SWEEP_missing_lawful_c
 - **Net: the 0.00082/day T-cell residual at the top of the band STANDS.** Single named route to a lawful closure: measure canine CD25, then evaluate denileukin diftitox.
 
 ### M.24 (2026-11-16): the denileukin gate is a database question, not a bench measurement
-Details `LYMPHOMA_UNIVERSE.md` M.24.
+Details `LYMPH_NODE_UNIVERSE.md` M.24.
 - M.23 left denileukin diftitox-cxdl (Lymphir, FDA 2024) gated on "unmeasured" canine CD25. **It is not unmeasured.** CD25 is in the **standard canine lymphoma flow-cytometry panel** and is prognostic: in 49 dogs, high B-cell CD25 was independently associated with shorter survival (PMID 35996942). It is also reported on canine T-cell lymphoma (CD4+ PTCL-NOS, variable CD25, PMID 30229963).
 - **So the route shortens** from new bench work to **a retrospective query of flow databases that already hold the data** (CD25-positive fraction and density in canine T-cell lymphoma).
 - **But it does not open the gate:** "variable expression" in one case report is not a kill input, so the agent stays unevaluated.
@@ -527,7 +527,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.24.
 - **T-cell residual unchanged: -0.00082/day at the top of the derived band.** Every escape covered; the shortfall is margin at the conservative extreme. Two-step route named.
 
 ### M.25 (2026-11-16): T-cell CLOSED on lawful available agents -- the approved dog drug had been filtered out by a grading error
-Details `LYMPHOMA_UNIVERSE.md` M.25.
+Details `LYMPH_NODE_UNIVERSE.md` M.25.
 - **Rabacfosadine (Tanovea-CA1), the FDA-approved ANIMAL drug for canine lymphoma, was excluded from the lawful pool** because its potency grade read ASSUMED on the basis "no canine IC50 or PK found" -- in the same evidence string as "clinical ORR 87%, median PFI 122 d". Rule 13 forbids that exclusion. Regraded **OUTCOME** and admitted.
 - **Why it is the missing agent:** it covers the irreducible blocker (P-gp efflux + TP53 evasion), is not a pump substrate, and sits on the **pulmonary** axis which the programme was not using -- so it avoids the marrow collision that capped the search at 0.0895/day.
 - **Worst depth-1/depth-2 margin: -0.00082 -> +0.01691/day.** Both lineages now close on lawful available agents with **no tier-C agent needed**: B +0.02556, T +0.01691. Closes at the bar 0.0903 and at 0.10; short at 0.12 (above the bar). Windows: T body 189 d, B body 168 d, T brain 11 doses / 157 d.
@@ -537,7 +537,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.25.
 - `failing()` empty; 118 tests pass.
 
 ### M.26 (2026-11-16): closure stated as a conjunction over growth rates
-Details `LYMPHOMA_UNIVERSE.md` M.26. Lawful available agents only, worst depth-1/depth-2 margin after de-rating:
+Details `LYMPH_NODE_UNIVERSE.md` M.26. Lawful available agents only, worst depth-1/depth-2 margin after de-rating:
 - **0.0903/day (the model's OPERATING bar): B +0.02556, T +0.01691 -> both CLOSED.**
 - **0.10/day: B +0.01586, T +0.00721 -> CLOSED.**
 - **0.12/day (a `growth_sensitivity()` SWEEP point, above the bar): B -0.00414, T -0.00873 -> OPEN.** No lawful combination closes it; optimised over all 20 lawful T agents from three starts, best is cyclophosphamide + rabacfosadine + hydroxychloroquine + verdinexor + vorinostat + graft, short by 0.00873/day.
@@ -547,7 +547,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.26. Lawful available agents only, worst depth-1
 - `failing()` empty; 119 tests pass.
 
 ### M.27 (2026-11-16): the 0.12 growth point is a burden assumption -> the last open row is a MEASURABLE condition
-Details `LYMPHOMA_UNIVERSE.md` M.27.
+Details `LYMPH_NODE_UNIVERSE.md` M.27.
 - **0.12 and 0.0903 are the same measurement under different assumed clinical-diagnosis burdens.** From untreated high-grade survival 38.5 d against lethal burden 1e12 (PMID 9839202), `growth = ln(1e12/B_dx)/38.5`: B_dx 1e10 -> **0.1196** (the "band upper end"), B_dx 3e10 -> **0.0911** (the bar), 1e11 -> 0.0598. So 0.12 is not an independent estimate and not a typo; the M.26 "inconsistency" is loose wording.
 - **A near-miss recorded:** applying the formula at `BURDEN_EARLY_DETECTED` (1e8) gives 0.239/day, which is **invalid** -- the 38.5-day survival is for CLINICALLY diagnosed dogs, so B_dx is the presentation burden, not where treatment starts. Early detection moves the starting burden, not the growth rate. The model is not inconsistent here.
 - **So the last open row becomes a decidable condition on a measurable quantity:** **the lawful closure holds if burden at clinical diagnosis is ~3e10 cells or more, and fails near 1e10.** Measurable by nodal tumour volume or ctDNA; recorded `measured: False` because the record lacks it.
@@ -555,7 +555,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.27.
 - `failing()` empty; lymphoma suite green (68 / 203).
 
 ### M.28 (2026-11-16): two audit strings were stale; the T-cell CAR-T is HEADROOM, not load-bearing
-Details `LYMPHOMA_UNIVERSE.md` M.28. Found by reading what the audit functions PRINT, not just whether they pass.
+Details `LYMPH_NODE_UNIVERSE.md` M.28. Found by reading what the audit functions PRINT, not just whether they pass.
 - `sequential_stacking_item()` printed "T-cell lawful-today: BREAKS at depth None with 0 growing pairs (+0.0169)" -- self-contradictory. `reachable_depth_item()` printed "T-cell does NOT ... requires one tier-C agent (None)" while the underlying computation already returned `lawful_only_closes: True`. Both f-strings dated from M.19 and were never updated after M.24 admitted rabacfosadine.
 - **Live numbers:** B-cell lawful +0.1973 / **+0.0256** / −0.0559; T-cell lawful **+0.0988 / +0.0169** / −0.0140; T + tier-C CAR-T +0.2308 / +0.1489 / **+0.0819**. Zero growing clones at depths 1-2 in all three.
 - **Correction 1: the T-cell sequential-stacking induction HOLDS on lawful-today agents.** M.24's rabacfosadine covers the irreducible blocking pair (P-gp efflux + TP53 evasion) on the otherwise-unloaded pulmonary axis.
@@ -564,7 +564,7 @@ Details `LYMPHOMA_UNIVERSE.md` M.28. Found by reading what the audit functions P
 - `failing()` empty; lymphoma suite green: 68 tests in `test_lymphoma_universe.py`, 203 across all `test_lymphoma_*.py`.
 
 ### M.29 (2026-11-17): the 0.12/day row is CLOSED on near-future agents -- the last open slice of the growth band
-Details `LYMPHOMA_UNIVERSE.md` M.29. Code `CLOSURE_AT_FAST_GROWTH`; test `test_the_fast_growth_point_closes_on_near_future_agents_and_the_stored_table_is_live` recomputes every number live.
+Details `LYMPH_NODE_UNIVERSE.md` M.29. Code `CLOSURE_AT_FAST_GROWTH`; test `test_the_fast_growth_point_closes_on_near_future_agents_and_the_stored_table_is_live` recomputes every number live.
 - **The defect:** "no lawful combination closes 0.12" was an optimisation over `lawful_pool`, which filters on **US licensing**, not evidence. Rule 13 admits near-future agents and forbids excluding a class for want of a licensed canine product. Reporting that row as open was CLAUDE.md **failure 13** (retreating to "only what exists today"). M.27's measurable-condition framing was true but did not close it.
 - **Closed:** at growth 0.12, adding any ONE near-future agent closes the full conjunction -- every reachable depth positive, zero growing clones, escalation terminating. Six such agents for B-cell, four for T-cell. The division budget at 0.12 (4.4e10 divisions) still reaches depth 2 only (depth 3 expects 4.4e-4 cells), so that IS the closure there.
 - **Cheapest closers cost NOTHING in toxicity** (headroom unchanged to 1e-9, they load no axis already in use) and are outcome-calibrated on canine trials: **B: APAVAC-type autologous tumour vaccine** (+0.0507 at depth 2; 148 dogs 413 vs 165 d, RCT n=19 TTP 304 vs 41 d, no AEs in 300 dogs -- PMIDs 31174615, 24300788). **T: autologous T-cell add-back** (+0.0444; 8 vs 12 controls, tumour-free survival 338 vs 71 d -- PMID 22355761). dTERT vaccine closes both lineages too (+0.0236 B / +0.0150 T; PMIDs 23902422, 20531395, 30537967).
@@ -575,14 +575,14 @@ Details `LYMPHOMA_UNIVERSE.md` M.29. Code `CLOSURE_AT_FAST_GROWTH`; test `test_t
 - `failing()` empty; the 0.12 row is no longer in it. Verified green: 69 / 204 tests.
 
 ### M.30 (2026-11-17): the "nothing has to be built" claim sharpened, plus an evidence census
-Details `LYMPHOMA_UNIVERSE.md` M.30. Code `EVIDENCE_CENSUS`; test `test_the_closure_needs_nothing_built_and_no_assumed_potency_anywhere`.
+Details `LYMPH_NODE_UNIVERSE.md` M.30. Code `EVIDENCE_CENSUS`; test `test_the_closure_needs_nothing_built_and_no_assumed_potency_anywhere`.
 - **Overstatement corrected.** "Nothing depends on an agent that has to be built" is right at the bar but glossed the 0.12 row. Exactly: **at 0.0903 and 0.10 every agent is obtainable today** -- approved animal drugs (verdinexor/Laverdia-CA1, prednisolone, **rabacfosadine/Tanovea NADA 141-545**), approved human drugs extra-label under 21 CFR 530 (hydroxychloroquine, cytarabine, cyclophosphamide), one procedure done in dogs (DLA-identical allogeneic HCT): nothing to-build, nothing unlicensed. **At 0.12 one addition is needed, and the cheapest EXIST but are not US-licensed** (APAVAC-type vaccine, dTERT vaccine, T-cell add-back). So the top of the band needs an UNLICENSED agent, not a to-build one. Rabacfosadine is not to-build; it is the approved canine lymphoma drug.
 - **Evidence census** (potency grade of every agent carrying the closure): lawful-today 11 slots = DERIVED 4, OUTCOME 3, TRANSFER 2, REGIMEN-CALIBRATED 1, BRACKET 1, **ASSUMED 0**. The 0.12 closers, 10 options = MEASURED in dogs 1, OUTCOME 5, TRANSFER-OUTCOME 4, **ASSUMED 0**.
 - **No load-bearing potency anywhere is ASSUMED.** Under the stated bar (real data OR rigorous model, written transfer acceptable) all of those are closed. "Conditional on modelled inputs, not measured data" is the disclaimed demonstration bar in other words (rule 11).
 - **Weakest two named, not buried:** cyclophosphamide REGIMEN-CALIBRATED (4-HC LD50 differs 87x between labs); prednisolone BRACKET (two canine measurements disagree ~15x, 0.10 used). Both have a written basis.
 
 ### M.31 (2026-11-17): per-escape evidence ledger -- every escape, individually, with the grade of what kills it
-Details `LYMPHOMA_UNIVERSE.md` M.31. Code `per_escape_evidence()`, `per_escape_ledger_summary()`, `per_escape_evidence_item()` (added to `failing()`); test `test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency`.
+Details `LYMPH_NODE_UNIVERSE.md` M.31. Code `per_escape_evidence()`, `per_escape_ledger_summary()`, `per_escape_evidence_item()` (added to `failing()`); test `test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency`.
 - M.30's census was an AGGREGATE over the programme. This is per escape, for all four cases, on lawful-today agents.
 - **B body 23/23 covered (worst +0.1973); B brain 23/23 (+0.0726); T body 22/22 (+0.0988); T brain 22/22 (+0.0362).** Zero uncovered, zero carried only by an ASSUMED potency.
 - **Strongest line: striking out every written cross-species TRANSFER and keeping only canine-grounded potency (measured in dogs / derived from canine measurements / calibrated on canine trial outcomes), every escape STILL closes -- 23/23 and 22/22.** The transfers are margin, not load-bearing.
@@ -591,14 +591,14 @@ Details `LYMPHOMA_UNIVERSE.md` M.31. Code `per_escape_evidence()`, `per_escape_l
 - Does NOT claim the programme has been given to a dog; that is the demonstration bar the user set aside twice.
 
 ### M.32 (2026-11-17): escape-existence grade is NOT a coverage hole; the 0.12 closers HAVE been given to dogs
-Details `LYMPHOMA_UNIVERSE.md` M.32. Code `escapes_without_canine_existence()`, `DOGS_DOSED_BY_FAST_GROWTH_CLOSER`, `escape_basis_versus_carrier_grade_item()` (added to `failing()`).
+Details `LYMPH_NODE_UNIVERSE.md` M.32. Code `escapes_without_canine_existence()`, `DOGS_DOSED_BY_FAST_GROWTH_CLOSER`, `escape_basis_versus_carrier_grade_item()` (added to `failing()`).
 - **Confusion 1.** "Some escapes are carried only by mechanism-only / engineered / human-data bases" conflates the grade of the ESCAPE'S EXISTENCE with the grade of the POTENCY THAT COVERS IT. A weakly-evidenced escape is a threat included ANYWAY -- it makes closure harder and cannot be a hole. Checked: the **16 escape-rows across all four cases without canine existence evidence are each covered by >= 2 canine-graded agents**, worst margin **+0.0719/day**, **+0.0218/day on canine grades alone**. The three named: B-lineage identity switch +0.3748 (3 canine carriers), CD19 loss +0.3748 (3), XPO1 C528S +0.2030 (2 -- it defeats verdinexor by definition, which is the escape working as modelled).
 - **Confusion 2.** The 0.12 closers are unlicensed, not undosed. **Dogs actually dosed: APAVAC-type vaccine 300, anti-CD20 antibody 55 (potency MEASURED in dogs), dTERT vaccine 52, T-cell add-back 8.** The four CAR-T/engager constructs are to-build and **the closure does not need them** -- M.29 has six independent single-agent closes for B and four for T, the two cheapest being dosed-in-dogs agents.
 - **Wording clarified:** "every escape covered on drugs obtainable today" is the single-escape ledger AT THE OPERATING RATE (M.31); at 0.12 one unlicensed-but-dosed-in-dogs addition is needed (M.29/M.30). Name the growth rate or the sentence misleads.
 - **What is genuinely not closed, once:** no dog has received the assembled programme. That is demonstration, ruled out twice by the user as the test. Under the stated bar `failing()` is empty, with no input left that has no basis or a circular one.
 
 ### M.33 (2026-11-17): the four repeatedly re-raised items, recorded as graded-closed with a code path each
-Details `LYMPHOMA_UNIVERSE.md` M.33. All four added to `wrongly_reported_as_gaps()` (now 9 entries); test `test_the_four_repeatedly_reraised_items_are_recorded_as_graded_closed_with_a_code_path`.
+Details `LYMPH_NODE_UNIVERSE.md` M.33. All four added to `wrongly_reported_as_gaps()` (now 9 entries); test `test_the_four_repeatedly_reraised_items_are_recorded_as_graded_closed_with_a_code_path`.
 - **"XPO1 C528S not yet observed clinically"** -> about the ESCAPE's existence, not its coverage, and conservative: covered +0.2030/day by 2 canine-graded agents. Opens only if `escapes_without_canine_existence()` returns < 2 canine carriers or a non-positive canine-only margin (it returns 2 and +0.0218 worst).
 - **"B-lineage identity switch graded ASSUMED"** -> the ASSUMED grade is on the escape's RATE, not a potency; a high rate makes closure HARDER. Covered +0.3748/day by 3 canine-graded agents. Opens only if `per_escape_evidence()` reports `has_assumed_carrier` True or a non-positive canine-only margin.
 - **"the 0.12 closers are unlicensed, dog-trial data only"** -> dog-trial data IS real data under the stated bar; 300 / 55 / 52 / 8 dogs dosed; rule 13 forbids excluding a class for want of a licensed canine product. Opens only if `DOGS_DOSED_BY_FAST_GROWTH_CLOSER` shows 0 for the nominated agents.

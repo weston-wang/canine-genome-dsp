@@ -1,7 +1,7 @@
 # SWEEP: additivity under sustained dosing — what the maintenance trial tested, and what the combination rule should be
 
 Resolves the `CONTRADICTED` item in `lymphoma_standard_audit.sustained_additivity_item()`
-(`src/canine_dsp/lymphoma_standard_audit.py:129-151`) and `docs/LYMPHOMA_STATUS.md:394`.
+(`src/canine_dsp/lymphoma_standard_audit.py:129-151`) and `docs/LYMPH_NODE_STATUS.md:394`.
 
 **Success criterion, quoted (CLAUDE.md):** "real data **or a rigorous model**", with a cross-species /
 disease / class transfer acceptable "if the transfer is justified in writing", graded MEASURED /
@@ -19,7 +19,7 @@ Three separate things are true, and only the first was in the status doc:
    **vincristine + chlorambucil + actinomycin-D**, containing **no doxorubicin, no cyclophosphamide, no
    prednisolone and no L-asparaginase**. So the trial refutes *spaced maintenance with three partly
    different drugs*, not *sustained full-dose CHOP*. The contradiction as written in
-   `LYMPHOMA_STATUS.md:394` is **partly an artefact of comparing different things**.
+   `LYMPH_NODE_STATUS.md:394` is **partly an artefact of comparing different things**.
 
 2. **But the model is still wrong, and a better-matched canine trial proves it.** Zandvliet 2013
    (PMID 23746872) is a **prospective randomised trial, 81 dogs, same multidrug protocol, prednisolone
@@ -58,8 +58,8 @@ thrombocytopenia at diagnosis (P=0.019), stage (P=0.009), substage b at relapse 
 Conclusion as published: "This study supports the use of a discontinuous protocol for canine
 multicentric lymphoma."
 
-**ALREADY IN RECORD** as a citation and a conclusion: `docs/LYMPHOMA_PRIOR_ART_TREATMENTS.md:559-563`,
-`docs/LYMPHOMA_STATUS.md:394`, `src/canine_dsp/lymphoma_standard_audit.py:147-151`.
+**ALREADY IN RECORD** as a citation and a conclusion: `docs/LYMPH_NODE_PRIOR_ART_TREATMENTS.md:559-563`,
+`docs/LYMPH_NODE_STATUS.md:394`, `src/canine_dsp/lymphoma_standard_audit.py:147-151`.
 **NEW:** the *drug composition of the maintenance arm*, the per-arm 6-month/1-year/2-year survival
 rates, and the multivariate factor list. The record cited the paper's conclusion without recording
 which drugs the maintenance phase contained — which is the fact that decides the question.
@@ -207,7 +207,7 @@ Burden/clearance conventions as in `docs/universe/SWEEP_growth_bar.md`; growth b
 |---|---|---|---|---|---|---|
 | **A1** | **Prednisolone alone, median OS** | **50 d** (95% CI 41-59) | **109** | Rassnick 2021 CLASS trial, *JAVMA*, PMID 34125606 | MEASURED, dog | **ALREADY IN RECORD** `SWEEP_growth_bar.md:28` (row B2) |
 | **A2** | **Prednisolone's marginal effect ON TOP of a multidrug cytotoxic protocol** | **ZERO** — CR 75%, disease-free period 176 d, rescue CR 45%/133 d, **OS 283 d**, adverse events: all "similar for both groups" | **81**, **prospective randomised** | Zandvliet 2013, *Vet J* 197(3):656-61, PMID 23746872, [DOI](https://doi.org/10.1016/j.tvjl.2013.04.022) | **MEASURED, dog, randomised** | **ALREADY IN RECORD** `SWEEP_regional.md:297` — **but recorded only as a CNS/regional-delivery note ("glucocorticoid adds little systemically"), never connected to the additivity defect.** Connecting it is NEW. |
-| **A3** | **Time to clinical prednisolone resistance** | **median 68 d (range 7-348)**; NR3C1-α mRNA fell in **6/6** high-grade cases (p=.031); "resistance develops rapidly and essentially universally" | 7 | PMID 31943234 | MEASURED, dog | **ALREADY IN RECORD** `SWEEP_escapes.md:65` (escape **E1**), `SWEEP_regional.md:65`, `LYMPHOMA_PRIOR_ART_ESCAPES.md:392` |
+| **A3** | **Time to clinical prednisolone resistance** | **median 68 d (range 7-348)**; NR3C1-α mRNA fell in **6/6** high-grade cases (p=.031); "resistance develops rapidly and essentially universally" | 7 | PMID 31943234 | MEASURED, dog | **ALREADY IN RECORD** `SWEEP_escapes.md:65` (escape **E1**), `SWEEP_regional.md:65`, `LYMPH_NODE_PRIOR_ART_ESCAPES.md:392` |
 | **A4** | **Doxorubicin + prednisone (near single-agent), high-grade B-cell** | ORR **84%**; median **PFS 147 d**, **OS 182 d**; **1-year survival 23%** | **33** (31 evaluable) | Al-Nadaf 2018, *BMC Vet Res* 14:356, PMID 30458771, [DOI](https://doi.org/10.1186/s12917-018-1688-5) | MEASURED, dog | **NEW** |
 | **A5** | **Single-agent doxorubicin, 3 cycles then nothing, vs COP + maintenance** | **no significant difference** in first-remission length or survival (P>0.05) | **38** vs 67 | Hahn 1992, PMID 1548624, [DOI](https://doi.org/10.1111/j.1939-1676.1992.tb00979.x) | MEASURED, dog | **NEW** |
 | **A6** | **Full CHOP, 19-week, median** | CR **89.5%**, **PFS 245 d**, **OS 347 d** | 47 (both arms) | Vos 2019, PMID 31140707, [DOI](https://doi.org/10.1111/vco.12465) | MEASURED, dog | **NEW** |
@@ -265,7 +265,7 @@ multidrug protocol with no change in CR rate, disease-free period, survival or t
 **A discount factor is the wrong instrument.** The verdict is invariant from α=1.0 to α=0.1 and flips
 only at α=0 exactly. Any positive margin clears a seeded lineage quickly, so the model is
 near-insensitive to the *magnitude* of summed kill and hypersensitive to its *sign* — which is why
-calibrating α against outcomes cannot work, and why `LYMPHOMA_STATUS.md:394`'s proposed fix
+calibrating α against outcomes cannot work, and why `LYMPH_NODE_STATUS.md:394`'s proposed fix
 ("calibrating the additivity against the maintenance null") would not have closed this.
 
 ### The recommended rule — two parts
@@ -364,9 +364,9 @@ rate that does NOT scale with the number of drugs.** The project's rule is the o
 
 | model | combination rule it assumes | quantitative detail |
 |---|---|---|
-| **Bozic et al., *eLife* 2013**, PMID **23805382**, [DOI 10.7554/eLife.00747](https://doi.org/10.7554/eLife.00747) (full text read; the record cites the DOI at `LYMPHOMA_PRIOR_ART_ESCAPES.md:630` but **not the PMID, and not the rule**) | **Strict highest-single-agent.** Quoted from Materials and methods: "During the treatment phase, **all cell types that are sensitive to one or more drugs have birth rate b′ and death rate d′**; fully resistant cells maintain the pretreatment birth and death rates." **A cell sensitive to BOTH drugs declines at exactly the same rate as a cell sensitive to only ONE.** All combination benefit is on the resistance axis. | b=0.14/day (7-day division), d=0.13, net **+0.01/day** pretreatment; treated sensitive cells decline at **b′−d′ = −0.03/day** median (10th-90th pct −0.01 to −0.07), from 68 lesions in 20 vemurafenib-treated melanoma patients; µ≈1e-9; ~50 resistance mutations per drug. Eradication probability given in closed form as a product of four independent no-resistant-lineage probabilities. |
-| **Komarova & Wodarz, *PNAS* 2005**, PMID 15980154, [DOI](https://doi.org/10.1073/pnas.0501870102) | Resistance-axis independence; counts independent mutational routes. No kill-rate summation. | "a combination of **three** targeted drugs with different specificities might overcome the problem of resistance"; resistance "arises mainly before the start of treatment". **ALREADY IN RECORD** `LYMPHOMA_PRIOR_ART_ESCAPES.md:627`, `LYMPHOMA_UNIVERSE.md:690` |
-| **Saputra et al., *Cancer Res* 2018**, PMID 29686021, [DOI](https://doi.org/10.1158/0008-5472.CAN-17-1201) | Explicit pharmacodynamic interaction term, swept from antagonistic to synergistic **at matched initial efficacy** | "At **equal initial efficacy, antagonistic combinations suppressed singly-resistant clones better than synergistic ones**", because synergistic combinations are "inherently fragile toward the development of single resistance". **ALREADY IN RECORD** `LYMPHOMA_PRIOR_ART_ESCAPES.md:628` |
+| **Bozic et al., *eLife* 2013**, PMID **23805382**, [DOI 10.7554/eLife.00747](https://doi.org/10.7554/eLife.00747) (full text read; the record cites the DOI at `LYMPH_NODE_PRIOR_ART_ESCAPES.md:630` but **not the PMID, and not the rule**) | **Strict highest-single-agent.** Quoted from Materials and methods: "During the treatment phase, **all cell types that are sensitive to one or more drugs have birth rate b′ and death rate d′**; fully resistant cells maintain the pretreatment birth and death rates." **A cell sensitive to BOTH drugs declines at exactly the same rate as a cell sensitive to only ONE.** All combination benefit is on the resistance axis. | b=0.14/day (7-day division), d=0.13, net **+0.01/day** pretreatment; treated sensitive cells decline at **b′−d′ = −0.03/day** median (10th-90th pct −0.01 to −0.07), from 68 lesions in 20 vemurafenib-treated melanoma patients; µ≈1e-9; ~50 resistance mutations per drug. Eradication probability given in closed form as a product of four independent no-resistant-lineage probabilities. |
+| **Komarova & Wodarz, *PNAS* 2005**, PMID 15980154, [DOI](https://doi.org/10.1073/pnas.0501870102) | Resistance-axis independence; counts independent mutational routes. No kill-rate summation. | "a combination of **three** targeted drugs with different specificities might overcome the problem of resistance"; resistance "arises mainly before the start of treatment". **ALREADY IN RECORD** `LYMPH_NODE_PRIOR_ART_ESCAPES.md:627`, `LYMPH_NODE_UNIVERSE.md:690` |
+| **Saputra et al., *Cancer Res* 2018**, PMID 29686021, [DOI](https://doi.org/10.1158/0008-5472.CAN-17-1201) | Explicit pharmacodynamic interaction term, swept from antagonistic to synergistic **at matched initial efficacy** | "At **equal initial efficacy, antagonistic combinations suppressed singly-resistant clones better than synergistic ones**", because synergistic combinations are "inherently fragile toward the development of single resistance". **ALREADY IN RECORD** `LYMPH_NODE_PRIOR_ART_ESCAPES.md:628` |
 | **Palmer & Sorger, *Cell* 2017**, PMID 29245013 | **Highest single agent** with a correlation parameter ρ | ρ = **0.28 ± 0.20** measured in PDX; clinical combination outcomes across 5 tumour types indistinguishable from the ρ-parameterised independence prediction; synergy models >1000x less probable by AIC. **NEW** |
 
 **Published kill-rate models fitted to CANINE lymphoma outcomes: none found.** Searched PubMed for

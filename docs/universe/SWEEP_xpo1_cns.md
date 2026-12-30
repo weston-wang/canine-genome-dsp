@@ -1,6 +1,6 @@
 # agent_xpo1: verdinexor / XPO1-class CNS exposure sweep (2026-10-05)
 ## Already in record (read first)
-- LYMPHOMA_UNIVERSE F/I, SWEEP_sustain, SWEEP_inhibitors_partial F, SWEEP_outside_model: verdinexor brain Kp NOT FOUND; selinexor GBM resected tumour 105.4 nM (PMID 34728525, BBB disrupted); mouse "excellent brain penetration" (PMID 25366336 abstract wording); selinexor label "not a substrate of P-gp, BCRP"; 13-wk beagle study (testis/thymus); 17 mo single dog (39235783); PRs 246/354 d; ORR 37% n=58, T-cell 71% (30143046); IC50 89.8-418 nM (40872651).
+- LYMPH_NODE_UNIVERSE F/I, SWEEP_sustain, SWEEP_inhibitors_partial F, SWEEP_outside_model: verdinexor brain Kp NOT FOUND; selinexor GBM resected tumour 105.4 nM (PMID 34728525, BBB disrupted); mouse "excellent brain penetration" (PMID 25366336 abstract wording); selinexor label "not a substrate of P-gp, BCRP"; 13-wk beagle study (testis/thymus); 17 mo single dog (39235783); PRs 246/354 d; ORR 37% n=58, T-cell 71% (30143046); IC50 89.8-418 nM (40872651).
 ## FDA FOI Laverdia NADA 141-614 (2025-12-18) re-read from lav.txt (scratchpad; downloaded from animaldrugsatfda.fda.gov/.../downloadFoi/17795)
 - NEW detail: NO tissue distribution / brain / BBB / P-gp data in the FOI (grep for brain, CNS, distribution, glycoprotein, tissue: only organ weights relative to brain weight).
 - Plasma t1/2 4-6 h (cites Sadowski 2018); fed bioavailability 3-5x fasted.

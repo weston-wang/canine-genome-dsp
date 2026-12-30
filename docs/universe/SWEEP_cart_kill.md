@@ -10,7 +10,7 @@ Method. Every PMID below was fetched back from PubMed: titles/journals/DOIs by M
 
 Grades used: MEASURED (in the target species/disease), TRANSFERRED (other species/disease, transfer justified), MODEL (rigorous model fit to data, parameters weakly identified), ASSUMED (no basis).
 
-Repo context checked first: `docs/LYMPHOMA_STATUS.md` records CD20 CAR-T = 0.12 /day ASSUMED, canine persistence "about 14 to 50 days", CNS access 0.5 ASSUMED, and the two launched sweeps (`SWEEP_cart_human`, `SWEEP_cart_kill`). This report is the kill/dog/dosing half. Nothing here contradicts the recorded 14-50 day dog persistence; it is corroborated (section D).
+Repo context checked first: `docs/LYMPH_NODE_STATUS.md` records CD20 CAR-T = 0.12 /day ASSUMED, canine persistence "about 14 to 50 days", CNS access 0.5 ASSUMED, and the two launched sweeps (`SWEEP_cart_human`, `SWEEP_cart_kill`). This report is the kill/dog/dosing half. Nothing here contradicts the recorded 14-50 day dog persistence; it is corroborated (section D).
 
 ---
 

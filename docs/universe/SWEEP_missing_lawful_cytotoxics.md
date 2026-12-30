@@ -25,11 +25,11 @@ evaluation in the record already:
 | `docs/universe/SWEEP_regrade.md:8-24` | **A full dedicated regrade section, "## 1. L-ASPARAGINASE / PEG-ASPARAGINASE"**, with sub-parts (a) potency (b) exposure (c) kill k (d) division (e) pump (f) CSF/brain (g) dCK (h) escapes (i) toxicity axis, and a GRADE line. It already contains PMIDs 3567863, 2145933, 27086733, 17338160, 19678892, 24033105, 23738234, 35781075, 24934864, 6895481, 34170389, 8485807, 14724653, 34863941, 23365669, 17380207, 34614505, 22961784, 8324873, 10334545, 31523835. |
 | `docs/universe/SWEEP_regrade.md:6` | An explicit **"Settled that I must not re-raise"** list naming L-asp: no benefit as COP add-on (15995158), anti-asp antibodies (23253146), human CSF Asn 5.3 → ≤1.5 µM (24702187). |
 | `docs/universe/SWEEP_inhibitors_partial.md:247` | Prior evaluation with mechanism, canine evidence, resistance, P-gp status, CNS, and an explicit kill-rate verdict. |
-| `docs/LYMPHOMA_UNIVERSE.md:22` | Candidate-universe row: graded **EVALUATED, EXCLUDED** ("no exposure-derived kill; P-gp status unverified"). |
-| `docs/LYMPHOMA_UNIVERSE.md:356`, `:402` | Re-grade result recorded: "enzyme, not pumped, depletes CSF asparagine in humans, but kill is cytostatic-then-apoptotic and dormant-cell evidence is negative; outcome-only rate 0.03-0.05 /day". |
-| `docs/LYMPHOMA_STATUS.md:277` | Same conclusion carried into status. |
+| `docs/LYMPH_NODE_UNIVERSE.md:22` | Candidate-universe row: graded **EVALUATED, EXCLUDED** ("no exposure-derived kill; P-gp status unverified"). |
+| `docs/LYMPH_NODE_UNIVERSE.md:356`, `:402` | Re-grade result recorded: "enzyme, not pumped, depletes CSF asparagine in humans, but kill is cytostatic-then-apoptotic and dormant-cell evidence is negative; outcome-only rate 0.03-0.05 /day". |
+| `docs/LYMPH_NODE_STATUS.md:277` | Same conclusion carried into status. |
 | `docs/universe/SWEEP_growth_bar.md:25` | PMID 17338160 used as growth-bar anchor C2. |
-| `docs/LYMPHOMA_UNIVERSE.md:70` | Asparaginase named as escape lineage E13-E19, "OUTSIDE MODEL as separate lineages". |
+| `docs/LYMPH_NODE_UNIVERSE.md:70` | Asparaginase named as escape lineage E13-E19, "OUTSIDE MODEL as separate lineages". |
 
 **What IS a real gap, and the only one:** the *code* catalogue
 `src/canine_dsp/core/lymphoma_catalogue.py` (19 `Agent(...)` constructions, lines 132-289) contains
@@ -43,15 +43,15 @@ Per-drug record status (file:line), established by grep before any search:
 
 | drug | status |
 |---|---|
-| L-asparaginase / PEG-asp | **ALREADY IN RECORD, fully evaluated** — `SWEEP_regrade.md:8-24`; `SWEEP_inhibitors_partial.md:247`; `LYMPHOMA_UNIVERSE.md:22,70,356,402`; `LYMPHOMA_STATUS.md:277`; `SWEEP_growth_bar.md:25` |
-| mitoxantrone | **PARTLY IN RECORD** — `LYMPHOMA_UNIVERSE.md:22`; mitox+DTIC `SWEEP_modalities.md:123,177`; P-gp "not verified" `SWEEP_modalities.md:206` |
-| actinomycin-D / dactinomycin | **PARTLY IN RECORD** — `LYMPHOMA_UNIVERSE.md:22,723`; `SWEEP_modalities.md:177,206`; `SWEEP_additivity_calibration.md:19,49,83,389`; `LYMPHOMA_STATUS.md:416` |
-| melphalan | **ALREADY IN RECORD with numbers** — `SWEEP_nongated.md:30,55,57` (NCI-60 GI50, Evomela PK, partial MDR 2.4x); `LYMPHOMA_UNIVERSE.md:22` |
-| dacarbazine | **PARTLY IN RECORD** — `SWEEP_modalities.md:122,206`; `LYMPHOMA_UNIVERSE.md:22` |
-| chlorambucil | **PARTLY IN RECORD** — CSF 0.1 ng/mL `SWEEP_exists.md:113`, `SWEEP_regrade.md:45`; maintenance arm `LYMPHOMA_UNIVERSE.md:723` |
+| L-asparaginase / PEG-asp | **ALREADY IN RECORD, fully evaluated** — `SWEEP_regrade.md:8-24`; `SWEEP_inhibitors_partial.md:247`; `LYMPH_NODE_UNIVERSE.md:22,70,356,402`; `LYMPH_NODE_STATUS.md:277`; `SWEEP_growth_bar.md:25` |
+| mitoxantrone | **PARTLY IN RECORD** — `LYMPH_NODE_UNIVERSE.md:22`; mitox+DTIC `SWEEP_modalities.md:123,177`; P-gp "not verified" `SWEEP_modalities.md:206` |
+| actinomycin-D / dactinomycin | **PARTLY IN RECORD** — `LYMPH_NODE_UNIVERSE.md:22,723`; `SWEEP_modalities.md:177,206`; `SWEEP_additivity_calibration.md:19,49,83,389`; `LYMPH_NODE_STATUS.md:416` |
+| melphalan | **ALREADY IN RECORD with numbers** — `SWEEP_nongated.md:30,55,57` (NCI-60 GI50, Evomela PK, partial MDR 2.4x); `LYMPH_NODE_UNIVERSE.md:22` |
+| dacarbazine | **PARTLY IN RECORD** — `SWEEP_modalities.md:122,206`; `LYMPH_NODE_UNIVERSE.md:22` |
+| chlorambucil | **PARTLY IN RECORD** — CSF 0.1 ng/mL `SWEEP_exists.md:113`, `SWEEP_regrade.md:45`; maintenance arm `LYMPH_NODE_UNIVERSE.md:723` |
 | procarbazine | **ALREADY IN RECORD, evaluated** — `SWEEP_lawful_cns_agents.md:100-112` (label CNS text, 6 canine protocol PMIDs, escapes, kill verdict) |
-| hydroxyurea | **IN RECORD as a named lead** — `LYMPHOMA_UNIVERSE.md:359,402`; `SWEEP_lawful_cns_agents.md:180`; `SWEEP_cnsregimens.md:116` |
-| bendamustine | **IN RECORD, lymphodepletion only** — `LYMPHOMA_UNIVERSE.md:686`; `SWEEP_near_future_cell.md:22,160,171`; quiescence "not found" `SWEEP_outside_model.md:130` |
+| hydroxyurea | **IN RECORD as a named lead** — `LYMPH_NODE_UNIVERSE.md:359,402`; `SWEEP_lawful_cns_agents.md:180`; `SWEEP_cnsregimens.md:116` |
+| bendamustine | **IN RECORD, lymphodepletion only** — `LYMPH_NODE_UNIVERSE.md:686`; `SWEEP_near_future_cell.md:22,160,171`; quiescence "not found" `SWEEP_outside_model.md:130` |
 | carboplatin | **IN RECORD only as IA-BBBD adjunct** — `SWEEP_brain_access.md:18,72,82`. Canine lymphoma efficacy: NOT in record → **NEW below** |
 | cisplatin | **IN RECORD only as a dCK-cross-resistance comparator** — `SWEEP_pk.md:155`. Canine lymphoma: NOT in record → **NEW** |
 | etoposide | **IN RECORD only as intrathecal dog PK** — `SWEEP_regional.md:66,109,147,224` (PMID 1517797). Oral/systemic canine PK → **NEW** |
@@ -198,7 +198,7 @@ mechanism is instead **ASNS re-expression** (below), which is a genuinely differ
 ### Does it kill non-dividing (quiescent) cells?
 
 **No. The evidence is negative, and this is already the record's settled conclusion — do not re-open it.**
-`SWEEP_regrade.md:11` part (d) and `LYMPHOMA_UNIVERSE.md:356,402`:
+`SWEEP_regrade.md:11` part (d) and `LYMPH_NODE_UNIVERSE.md:356,402`:
 
 - Cytostatic first, then apoptosis (PMID 8485807); TEL/AML1 leukaemic cells arrest in cell cycle (PMID
   14724653).
@@ -282,7 +282,7 @@ not as a product-identical claim.
   let a kill rate be derived:** (i) a canine-lymphoma dose-response in IU/mL with a time axis, (ii) the
   canine serum/CSF asparagine-vs-time curve at a stated dose, (iii) a kill-vs-duration-of-depletion
   relation. **Only an OUTCOME rate is available**, and the record already carries it as **0.03-0.05 /day**
-  (`LYMPHOMA_UNIVERSE.md:356`). **I am not estimating a new one.** The new 217-day randomised CR-relapse
+  (`LYMPH_NODE_UNIVERSE.md:356`). **I am not estimating a new one.** The new 217-day randomised CR-relapse
   figure (PMID 1522554) is a **combination** outcome and must not be attributed to asparaginase alone.
 
 ### Verdict for the catalogue
@@ -468,7 +468,7 @@ organ dose.
 - In the 408-dog maintenance trial the maintenance arm was **vincristine + chlorambucil + actinomycin-D**
   (no doxorubicin, cyclophosphamide or prednisolone), at **chlorambucil alternating with vincristine
   0.5-0.7 mg/m² IV q15d**, over a 2-year total treatment duration. PMID **28100766**. **[REC —
-  `LYMPHOMA_UNIVERSE.md:723`, `SWEEP_additivity_calibration.md:19,49,83,389`; this is load-bearing for
+  `LYMPH_NODE_UNIVERSE.md:723`, `SWEEP_additivity_calibration.md:19,49,83,389`; this is load-bearing for
   M.9/M.10 and must not be re-derived]**
 - **Dose-limiting axis: MARROW, with a notable additional RENAL/TUBULAR axis in another species.**
   Myelosuppression (chiefly thrombocytopenia) is the classical DLT; **canine incidence figures: NOT
@@ -514,7 +514,7 @@ unchanged: partial MDR + marrow axis + wrong stem-cell subset. Fails (a) partly 
   lymphodepletion in dogs (**11 dogs piloted**) precisely because **"inability to use Cy/Flu regimens ...
   in canine CAR-T trials ... due to hematological toxicity and the subsequent requirement of transfusions
   that is difficult to meet in the veterinary clinics"**; **no result found**. PMIDs **38573683**
-  (PMC11147717, review Table 3), **42480604**, **42969556**. **[REC — `LYMPHOMA_UNIVERSE.md:686`,
+  (PMC11147717, review Table 3), **42480604**, **42969556**. **[REC — `LYMPH_NODE_UNIVERSE.md:686`,
   `SWEEP_near_future_cell.md:22,160,171`]**
 - **Dose-limiting axis: MARROW** (that is the entire reason it is being trialled as a lymphodepletant,
   and the reason Cy/Flu was abandoned). **Canine incidence: NOT FOUND.**
@@ -574,7 +574,7 @@ unchanged: partial MDR + marrow axis + wrong stem-cell subset. Fails (a) partly 
   undeliverable, independent of the P-gp and p53 failures.**
 
 ### 6c. Hydroxyurea
-- **Record status: a NAMED LEAD, not an evaluated agent** — `LYMPHOMA_UNIVERSE.md:359` ("hydroxyurea
+- **Record status: a NAMED LEAD, not an evaluated agent** — `LYMPH_NODE_UNIVERSE.md:359` ("hydroxyurea
   (dCK-independent; dog on continuous dosing ≥448 days; CSF penetration not found)") and `:402`;
   `SWEEP_lawful_cns_agents.md:180` flags it as **not re-assessed**. **[REC]**
 - **Canine lymphoma efficacy: NOT FOUND.** My PubMed queries (hydroxyurea + dogs + leukemia/lymphoma;
@@ -699,7 +699,7 @@ routes. **Caveat that must travel with it: it does NOT kill dormant cells (settl
 limiter is an antibody clock, not an organ dose.**
 
 **2. DENILEUKIN DIFTITOX-cxdl (Lymphir), FDA-approved 2024 — the strongest NEW candidate, and already
-flagged in the record as "lawful but never evaluated" (`LYMPHOMA_UNIVERSE.md:591`).**
+flagged in the record as "lawful but never evaluated" (`LYMPH_NODE_UNIVERSE.md:591`).**
 - Mechanism: diphtheria-toxin fragments A/B fused to human IL-2; the toxin ADP-ribosylates elongation
   factor 2 and **arrests protein synthesis** — the *same* death mode as asparaginase, and likewise not a
   DNA-damage/p53 route. (a) **PASS** — a fusion protein entering by IL-2-receptor-mediated endocytosis is
@@ -711,7 +711,7 @@ flagged in the record as "lawful but never evaluated" (`LYMPHOMA_UNIVERSE.md:591
 - Efficacy: **ORR 36.2% (95% CI 25.0-48.7), CR 8.7%, median DOR 8.9 months, median TTR 1.4 months**;
   84.4% had decreased skin tumour burden. PMID **39700456**, PMC11949209,
   [DOI](https://doi.org/10.1200/JCO-24-01549). **This is T-cell lymphoma — the model's hard case.**
-  Record also notes human ORR ~16% in PTCL (`LYMPHOMA_UNIVERSE.md:591`).
+  Record also notes human ORR ~16% in PTCL (`LYMPH_NODE_UNIVERSE.md:591`).
 - **It has a canine dose already, at the same mg/kg as the human label — this is the key transfer.**
   6 dogs given **denileukin diftitox 9 µg/kg/day IV** on days 2,4,5,7,8,10 post-transplant with
   methotrexate (PMID **16920555**, [DOI](https://doi.org/10.1016/j.bbmt.2006.05.005)); and a **single
@@ -761,12 +761,12 @@ and (b) fails (p53-dependent). **Rejected.**
 
 | candidate | fails on | evidence |
 |---|---|---|
-| Bortezomib / proteasome inhibitors | **(a)** — record: "**pump substrates** (panobinostat, bortezomib)", entered at k 0.048/day, "below the bar everywhere" | `LYMPHOMA_UNIVERSE.md:26,124` [REC] |
-| Romidepsin | **(a)** — a well-known ABCB1 substrate; record groups it with "pump substrates or division-gated" | `LYMPHOMA_UNIVERSE.md:220` [REC] |
-| Panobinostat | **(a)** — "P-gp and BCRP substrate" | `LYMPHOMA_UNIVERSE.md:26` [REC] |
-| Vorinostat | **(c)/potency** — not a pump substrate, but k 0.026, "sub-bar" | `LYMPHOMA_UNIVERSE.md:26,124` [REC] |
+| Bortezomib / proteasome inhibitors | **(a)** — record: "**pump substrates** (panobinostat, bortezomib)", entered at k 0.048/day, "below the bar everywhere" | `LYMPH_NODE_UNIVERSE.md:26,124` [REC] |
+| Romidepsin | **(a)** — a well-known ABCB1 substrate; record groups it with "pump substrates or division-gated" | `LYMPH_NODE_UNIVERSE.md:220` [REC] |
+| Panobinostat | **(a)** — "P-gp and BCRP substrate" | `LYMPH_NODE_UNIVERSE.md:26` [REC] |
+| Vorinostat | **(c)/potency** — not a pump substrate, but k 0.026, "sub-bar" | `LYMPH_NODE_UNIVERSE.md:26,124` [REC] |
 | Brentuximab vedotin / PBD ADCs | **(a)** — MMAE is a P-gp substrate; PBD payloads effluxed by ABCG2 | `SWEEP_tcell_agents.md:5`, `SWEEP_nongated.md:71` [REC] |
-| Venetoclax | **(b)** — it IS the apoptosis/BCL2 axis, so it is p53/apoptosis-machinery-dependent by definition | `LYMPHOMA_UNIVERSE.md:224` [REC] |
+| Venetoclax | **(b)** — it IS the apoptosis/BCL2 axis, so it is p53/apoptosis-machinery-dependent by definition | `LYMPH_NODE_UNIVERSE.md:224` [REC] |
 | Vincristine, vinblastine, etoposide, mitoxantrone, actinomycin-D | **(a)** — canonical ABCB1 (or BCRP) substrates | above |
 | Glucocorticoids | **(a)** — dexamethasone is an ABCB1 substrate; and already in the catalogue on the steroid-class axis | `lymphoma_catalogue.py:145` |
 | Duvelisib / idelalisib / RV1001 | **(a)** — "P-gp/BCRP; dog TTP 21-25 d" | `SWEEP_tcell_agents.md:5` [REC] |

@@ -1,6 +1,6 @@
 """Closing the dormant-progenitor escape (E5) with agents that exist today, by SUSTAINING them.
 
-Background (docs/LYMPHOMA_UNIVERSE.md section H). The model's `sustainable_days` for each agent is the longest exposure documented
+Background (docs/LYMPH_NODE_UNIVERSE.md section H). The model's `sustainable_days` for each agent is the longest exposure documented
 in dogs or humans (oral cytarabine ocfosfate 84 d, verdinexor 56 d, ...). E5 is a dormant, pump-armoured progenitor that wakes slowly and
 is killed only once awake, so it is cleared by a pump-independent agent that is simply PRESENT for long enough, not by a stronger one.
 The earlier statement (section F) that "longer dosing does not close the brain" was tested only to 730 days; the clock needs about
@@ -65,11 +65,11 @@ def minimal_window(ip: str, prefixes, comp: str, profile: str, *, lo: int = 100,
     return hi
 
 
-#: Existing-agent programs (docs/LYMPHOMA_UNIVERSE.md section F); the sustained variants only extend the named agent's window.
+#: Existing-agent programs (docs/LYMPH_NODE_UNIVERSE.md section F); the sustained variants only extend the named agent's window.
 EXISTING = J.EXISTING_PROGRAMS
 
 
-# --- radiation as a cycle-independent agent (docs/LYMPHOMA_UNIVERSE.md section I) ----------------------------------------------------
+# --- radiation as a cycle-independent agent (docs/LYMPH_NODE_UNIVERSE.md section I) ----------------------------------------------------
 #: The v1 catalogue tags every radiation entry "division-gated" by assertion ("TRANSFER (radiobiology)", no citation). The record's own
 #: derivation says the opposite for lymphoid cells: SF2 in 27 canine lines does not correlate with S-phase fraction or doubling time
 #: (PMID 27257868; SWEEP_hct_model s7.2: "Division gating: no ... DERIVED"); circulating CLL cells, which are non-cycling, die by
@@ -129,7 +129,7 @@ def minimal_window_with_rt(ip: str, prefixes, comp: str, efolds: float, *, lo: i
     return hi
 
 
-# --- intrathecal methotrexate (docs/LYMPHOMA_UNIVERSE.md section J) -----------------------------------------------------------------------
+# --- intrathecal methotrexate (docs/LYMPH_NODE_UNIVERSE.md section J) -----------------------------------------------------------------------
 from .core.lymphoma_toxicity import Organ as _O, ToxicityProfile as _P            # noqa: E402
 from .core.regimen import Agent as _Agent, Axis as _Axis, Layer as _Layer          # noqa: E402
 
@@ -191,7 +191,7 @@ def minimal_it_mtx_window(ip: str, prefixes, comp: str, *, rt_efolds: float = 0.
     return hi
 
 
-# --- lawful availability for a pet dog (docs/LYMPHOMA_UNIVERSE.md section K) ---------------------------------------------------------
+# --- lawful availability for a pet dog (docs/LYMPH_NODE_UNIVERSE.md section K) ---------------------------------------------------------
 # US framework (21 CFR Part 530, from AMDUCA 1994): extra-label use is permitted for FDA-APPROVED new animal drugs and FDA-APPROVED
 # human drugs, by or on the lawful order of a licensed veterinarian within a valid veterinarian-client-patient relationship. It does NOT
 # make an unapproved drug lawful, so a drug approved only in a foreign country has no extra-label route. That single rule removes two
@@ -273,7 +273,7 @@ def lawful_pool(ip: str, comp: str) -> dict:
     return out
 
 
-#: Closing programs rebuilt from lawful agents only (docs/LYMPHOMA_UNIVERSE.md section K). Verdinexor is sustained (on-label continuous
+#: Closing programs rebuilt from lawful agents only (docs/LYMPH_NODE_UNIVERSE.md section K). Verdinexor is sustained (on-label continuous
 #: twice-weekly dosing); the brain adds one 23.4 Gy course and repeated intrathecal methotrexate.
 LAWFUL_PROGRAMS = {
     "B": ("hydroxychloroquine", "verdinexor", "allogeneic DLA", "cytarabine CRI (q7d)"),

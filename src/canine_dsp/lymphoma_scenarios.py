@@ -8,7 +8,7 @@ prednisone). CHOP puts almost every dog into complete remission, and almost ever
 question this module asks is the same one the histiocytic-sarcoma and hemangiosarcoma pipelines
 asked: what carries a *lasting* remission, what per-day growth rate ("the bar") must be out-killed
 to prevent relapse, how the disease escapes, and what closes each escape route -- with the explicit
-target of cure or 10-year durability. See docs/LYMPHOMA_DURABLE_RESPONSE.md.
+target of cure or 10-year durability. See docs/LYMPH_NODE_DURABLE_RESPONSE.md.
 
 What is real here, and better grounded than in the HSA module, is the *resistance biology*: the
 dominant relapse mechanism in canine lymphoma -- P-glycoprotein (ABCB1/MDR1) drug efflux -- is a

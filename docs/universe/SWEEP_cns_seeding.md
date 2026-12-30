@@ -3,7 +3,7 @@
 2026-11-16. Task: the one item `lymphoma_standard_audit.failing()` returns. `lymphoma_scenarios.py:250` and
 `core/lymphoma_grounded.py:377` carry `0.05` with the source-line comment "illustrative fraction of
 pre-treatment burden seeding the CNS". It feeds `lymphoma_grounded.evaluate(..., cns_fraction=)` into every CNS
-horizon and so sets every brain dose count in `LYMPHOMA_UNIVERSE.md` §J–M.6 (0.05 → 18 doses + implanted CSF
+horizon and so sets every brain dose count in `LYMPH_NODE_UNIVERSE.md` §J–M.6 (0.05 → 18 doses + implanted CSF
 port; 0.0001 → 7 doses, within ordinary percutaneous practice: 112 dogs, PMID 25041580).
 
 **Success criteria quoted (CLAUDE.md rule 2).** "make sure every mechanism and every escape is closed by either
@@ -21,20 +21,20 @@ All literature below retrieved via PubMed and web search; DOI links given per so
 
 | item | status |
 |---|---|
-| **Where "30% CNS involvement" at `LYMPHOMA_DURABLE_RESPONSE.md:242` came from** | **ALREADY IN RECORD, and UNSOURCED.** It is `lymphoma_scenarios.LYMPHOMA_CNS_INVOLVEMENT_PROB_SWEEP = [0.0, 0.15, 0.30]` (`lymphoma_scenarios.py:249`). The dictionary immediately above it states its own grade: `"involvement_note": "... the involvement probability is swept, not asserted."` (`lymphoma_scenarios.py:239-241`). So the 30% is a sweep endpoint, **not a literature figure**, and it is a *different quantity* from the seeding fraction (share of dogs, not share of burden). It coincidentally lands near the "nearly 30%" in a canine review (§1) but that review's 30% has a different denominator again (intracranial tumours, not lymphoma patients) — the agreement is accidental. |
-| PMID 6547126 (Couto 1984, 8 dogs, IT cytarabine + craniospinal RT in 4) | ALREADY IN RECORD — `LYMPHOMA_UNIVERSE.md` §M.8, `SWEEP_rt2.md`, `SWEEP_it_longcourse.md` |
-| PMID 27511313 (Sisó, Vet Pathol 2017, 37 necropsied dogs) | **Paper ALREADY IN RECORD** (`SWEEP_regional.md:113,226`, `SWEEP_brain_access.md:36`, `LYMPHOMA_UNIVERSE.md:157`) **but only for its ANATOMY finding** (meningeal/perivascular/periventricular DLBCL pattern; CSF >64 cells/µL). **Its prevalence sentence — 4% primary / 5–12% secondary of all canine NHL — is NEW to the record** and is the single most relevant canine number for this task. |
+| **Where "30% CNS involvement" at `LYMPH_NODE_DURABLE_RESPONSE.md:242` came from** | **ALREADY IN RECORD, and UNSOURCED.** It is `lymphoma_scenarios.LYMPHOMA_CNS_INVOLVEMENT_PROB_SWEEP = [0.0, 0.15, 0.30]` (`lymphoma_scenarios.py:249`). The dictionary immediately above it states its own grade: `"involvement_note": "... the involvement probability is swept, not asserted."` (`lymphoma_scenarios.py:239-241`). So the 30% is a sweep endpoint, **not a literature figure**, and it is a *different quantity* from the seeding fraction (share of dogs, not share of burden). It coincidentally lands near the "nearly 30%" in a canine review (§1) but that review's 30% has a different denominator again (intracranial tumours, not lymphoma patients) — the agreement is accidental. |
+| PMID 6547126 (Couto 1984, 8 dogs, IT cytarabine + craniospinal RT in 4) | ALREADY IN RECORD — `LYMPH_NODE_UNIVERSE.md` §M.8, `SWEEP_rt2.md`, `SWEEP_it_longcourse.md` |
+| PMID 27511313 (Sisó, Vet Pathol 2017, 37 necropsied dogs) | **Paper ALREADY IN RECORD** (`SWEEP_regional.md:113,226`, `SWEEP_brain_access.md:36`, `LYMPH_NODE_UNIVERSE.md:157`) **but only for its ANATOMY finding** (meningeal/perivascular/periventricular DLBCL pattern; CSF >64 cells/µL). **Its prevalence sentence — 4% primary / 5–12% secondary of all canine NHL — is NEW to the record** and is the single most relevant canine number for this task. |
 | PMID 22210944 (3 dogs, CNS relapse during chemotherapy) | ALREADY IN RECORD — `SWEEP_regional.md:231`, `SWEEP_exists.md:107`, `SWEEP_cnsregimens.md:8`, cited in `core/lymphoma_grounded.py` |
 | PMID 33769594 (choroid plexus, 5 dogs, 4/5 CSF diagnostic) | ALREADY IN RECORD — `SWEEP_regional.md:114,229`, `SWEEP_exists.md:109` |
 | PMID 36899719 (Fonti 2023, 45 canine nervous-system lymphomas) | ALREADY IN RECORD — `SWEEP_exists.md:108`, `SWEEP_cnsregimens.md:208`, `SWEEP_brain_access.md:36` |
-| PMID 30022475 (LaRue, CNS lymphoma 18 dogs, MST 171 d) | ALREADY IN RECORD — `LYMPHOMA_UNIVERSE.md:417`, `SWEEP_brain_access.md:36` |
-| PMID 31769013 (CEOP + cytarabine CRI, n=26 with BM or CNS involvement) | ALREADY IN RECORD — `LYMPHOMA_PRIOR_ART_TREATMENTS.md:113`, `SWEEP_exists.md:41` |
+| PMID 30022475 (LaRue, CNS lymphoma 18 dogs, MST 171 d) | ALREADY IN RECORD — `LYMPH_NODE_UNIVERSE.md:417`, `SWEEP_brain_access.md:36` |
+| PMID 31769013 (CEOP + cytarabine CRI, n=26 with BM or CNS involvement) | ALREADY IN RECORD — `LYMPH_NODE_PRIOR_ART_TREATMENTS.md:113`, `SWEEP_exists.md:41` |
 | PMID 40526210 (11 major complications in 7,545 canine CSF collections, 0.15%) | ALREADY IN RECORD — `SWEEP_regional.md:233`. Used here for the cost of a *diagnostic* tap (§5) |
-| PMIDs 31657981, 19694717 (TT16 / paediatric ALL: 13–27 IT doses, no cranial RT, CNS relapse 1.5%; T-phenotype HR 5.15) | ALREADY IN RECORD — `LYMPHOMA_UNIVERSE.md:417,497,524`. The T-lineage anchor; reused here, not re-presented as new |
+| PMIDs 31657981, 19694717 (TT16 / paediatric ALL: 13–27 IT doses, no cranial RT, CNS relapse 1.5%; T-phenotype HR 5.15) | ALREADY IN RECORD — `LYMPH_NODE_UNIVERSE.md:417,497,524`. The T-lineage anchor; reused here, not re-presented as new |
 | PMID 18466167 (CEPSAF canine anaesthetic mortality 0.05% / 1.33%) | ALREADY IN RECORD — §M.6 |
 | PMID 38497149 (human HD-MTX CNS prophylaxis RR 0.54, no survival benefit, GRADE low) | ALREADY IN RECORD — §M.8 |
-| PMID 40400509 (CAR-T alone, 59% CNS relapse by 24 months) | ALREADY IN RECORD — `LYMPHOMA_UNIVERSE.md:191` |
-| "no canine occult-CNS-seeding measurement exists" | ALREADY IN RECORD as the open item — `LYMPHOMA_STATUS.md:387`, `LYMPHOMA_UNIVERSE.md:664-673`, `LYMPHOMA_PRIOR_ART_ESCAPES.md:572-578` |
+| PMID 40400509 (CAR-T alone, 59% CNS relapse by 24 months) | ALREADY IN RECORD — `LYMPH_NODE_UNIVERSE.md:191` |
+| "no canine occult-CNS-seeding measurement exists" | ALREADY IN RECORD as the open item — `LYMPH_NODE_STATUS.md:387`, `LYMPH_NODE_UNIVERSE.md:664-673`, `LYMPH_NODE_PRIOR_ART_ESCAPES.md:572-578` |
 | **NEW** | PMID 16734106; PMID 34101197; PMID 27382100 (CNS-IPI); PMID 15358629 (Hegde); PMID 24727817 (Wilson); doi 10.1111/j.1939-1676.2007.0002.x (Snyder 2008); doi 10.1292/jvms.19-0486 (Kishimoto 2020); doi 10.3389/fonc.2022.874462 (Czech PTCL registry); doi 10.1055/s-0042-1743507 (lymphoblastic lymphoma); CSU Clinical Hematopathology Laboratory prices and CSF PARR cell-number requirement |
 
 ---
@@ -168,7 +168,7 @@ version of the right quantity; it is **Route 3's within-dog overt value (10⁻²
 describes a dog with more than a cubic centimetre of CNS lymphoma while the whole-body burden is only 10⁸ cells.
 That combination does not occur: it is arithmetically inconsistent with the early-detection premise.
 
-Consequence, read off the record's own sensitivity table (`LYMPHOMA_UNIVERSE.md` §M.7):
+Consequence, read off the record's own sensitivity table (`LYMPH_NODE_UNIVERSE.md` §M.7):
 
 | f | B-cell brain doses | T-cell brain doses | device | where this f sits |
 |---|---|---|---|---|
@@ -192,7 +192,7 @@ Three cautions, so this is not read as a closure that was tuned into existence:
 2. **The conservative ceiling should be kept as a reported branch, not deleted.** Every dose count quoted in
    §J–M.6 was computed at 0.05 and is a valid *upper* bound. The honest restatement is "18 doses at the
    retained ceiling, ~10 at the high branch, ≤7 at the central branch", not "7 doses".
-3. **The direction of the correction is now known, which it was not before.** `LYMPHOMA_UNIVERSE.md:675`
+3. **The direction of the correction is now known, which it was not before.** `LYMPH_NODE_UNIVERSE.md:675`
    says "The direction of the error is unknown, because the literal could be too high or too low." It is
    **too high**, by three to five orders of magnitude.
 

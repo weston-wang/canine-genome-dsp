@@ -15,7 +15,7 @@ needs -- because the interaction differs by agent, and the difference is the poi
     the cure (modelled in lymphoma_open_route_closure.TRANSPLANT_TRM).
 
 Every numeric figure is recomputed from the engine by tests/test_lymphoma_inference_and_toxicity.py.
-See docs/LYMPHOMA_DURABLE_RESPONSE.md section 9. All PMIDs verified against PubMed.
+See docs/LYMPH_NODE_DURABLE_RESPONSE.md section 9. All PMIDs verified against PubMed.
 """
 
 # Per-agent toxicity ledger. Real, cited, and paired with the potency role so the trade-off is

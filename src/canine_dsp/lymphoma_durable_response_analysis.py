@@ -5,7 +5,7 @@ hemangiosarcoma pipelines asked: what per-day growth rate ("the bar") a lasting 
 out-kill, whether that bar is achievable, which escape routes survive, and what closes each one --
 with the stated target of cure or 10-year durability. It reuses `lymphoma_scenarios`' presets and
 real anchors and the shared Monte Carlo engine in `mapk_resistance`, adding nothing new to either.
-See docs/LYMPHOMA_DURABLE_RESPONSE.md.
+See docs/LYMPH_NODE_DURABLE_RESPONSE.md.
 
 Every numeric figure below is recomputed from the engine by tests in
 `tests/test_lymphoma_durable_response_analysis.py`. Nothing here is a treatment recommendation, and

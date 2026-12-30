@@ -1,9 +1,9 @@
 # Can 29-45 intrathecal methotrexate doses be given to a dog WITHOUT a general anaesthetic each time? (agent notes, 2026-11-16)
 
-Question (from `SWEEP_it_longcourse.md` (c)-1 and `LYMPHOMA_UNIVERSE.md` lines 630/634): the B-cell brain closure needs **29-45 intrathecal
+Question (from `SWEEP_it_longcourse.md` (c)-1 and `LYMPH_NODE_UNIVERSE.md` lines 630/634): the B-cell brain closure needs **29-45 intrathecal
 methotrexate doses**. The drug side is **TRANSFERRED** (`SWEEP_it_longcourse.md` (b)). The residual is **procedural**: if every dose needs a
-general anaesthetic plus a puncture, cumulative mortality is ~7-18% at 30 doses and ~11-25% at 45 (`LYMPHOMA_UNIVERSE.md:630`). The record
-already names the deciding measurement: *"whether a canine ventricular port can be dosed awake for 30+ doses"* (`LYMPHOMA_UNIVERSE.md:634`).
+general anaesthetic plus a puncture, cumulative mortality is ~7-18% at 30 doses and ~11-25% at 45 (`LYMPH_NODE_UNIVERSE.md:630`). The record
+already names the deciding measurement: *"whether a canine ventricular port can be dosed awake for 30+ doses"* (`LYMPH_NODE_UNIVERSE.md:634`).
 This sweep answers that, plus the depot / fewer-events alternative.
 
 Bar (CLAUDE.md): real data **or** a rigorous model; a cross-species / cross-disease transfer is acceptable if justified in writing (rule 11,
@@ -12,7 +12,7 @@ standing standards). Absence of canine data is not a reason to exclude an option
 ## 0. Record check (done before searching; rules 1 and 10)
 
 Searched by keyword and by PMID: `docs/universe/SWEEP_it_longcourse.md`, `SWEEP_itmtx2.md`, `SWEEP_nm600_itmtx.md`, `SWEEP_regional.md`,
-`SWEEP_rt2.md`, `SWEEP_brain_access.md`, `SWEEP_exists.md`, `SWEEP_cnsregimens.md`, `docs/LYMPHOMA_UNIVERSE.md`, `docs/LYMPHOMA_STATUS.md`,
+`SWEEP_rt2.md`, `SWEEP_brain_access.md`, `SWEEP_exists.md`, `SWEEP_cnsregimens.md`, `docs/LYMPH_NODE_UNIVERSE.md`, `docs/LYMPH_NODE_STATUS.md`,
 `docs/research_notes/`, and `src/`.
 
 **ALREADY IN RECORD — not re-reported as new:**
@@ -23,7 +23,7 @@ Searched by keyword and by PMID: `docs/universe/SWEEP_it_longcourse.md`, `SWEEP_
 | Vuillemenot 2014 PMID 25257657 + Katz 2014 PMC4263309: TPP1-null Dachshunds, ICV + IT-L catheters to **subcutaneous titanium ports**, every other week, ~20-28 doses over 8-11 months; 2 dogs euthanised for meningitis + obstructive hydrocephalus; catheters occluded/migrated | `SWEEP_itmtx2.md:125`; `SWEEP_it_longcourse.md:17` |
 | West 2014 PMID 24694254: chronic lumbar intrathecal catheter + vascular access port **"in conscious dogs"**; patency 67% >30 d (first surgery), 86% with repair/replacement | `SWEEP_itmtx2.md:126` (the word "conscious" is already there) |
 | Ellinwood 2022 PMID 35717448: MPS IIIB dogs, ICV + IT-L catheters, QOW up to 20 months (~43 doses); all administrations switched to isovolumetric **IT-cervical** injection between doses 7 and 23; anaesthesia per IT-C dose **UNVERIFIED** | `SWEEP_it_longcourse.md:38` |
-| Dickson 2007 PMID 17321776: 19 dogs, 4 cisternal injections, 1 fatal brainstem haemorrhage | `SWEEP_it_longcourse.md:17`, `LYMPHOMA_UNIVERSE.md:526` |
+| Dickson 2007 PMID 17321776: 19 dogs, 4 cisternal injections, 1 fatal brainstem haemorrhage | `SWEEP_it_longcourse.md:17`, `LYMPH_NODE_UNIVERSE.md:526` |
 | King 2017 PMID 27832416: MPS IIIA dogs, repeated cisternal/lumbar bolus **vs SynchroMed II pump** | `SWEEP_it_longcourse.md:47` ("route precedent only") |
 | Genoni PMID 25041580 / Lyseight PMC10507905 (37732143): canine IT dose = 100 mg ara-C + **2.5 mg MTX** flat, cisternal puncture, 1 mL CSF withdrawn, **"under GA"** | `SWEEP_itmtx2.md:31` |
 | Bleyer 1978 PMID 638249: 12 mg/m² single doses vs 1 mg q12h x6; **neurotoxicity 7/10 vs 1/8 (p<0.05) at equal efficacy**; toxicity tracks CSF concentration and cumulative dose | `SWEEP_it_longcourse.md:28` and (b)-3 |
@@ -32,7 +32,7 @@ Searched by keyword and by PMID: `docs/universe/SWEEP_it_longcourse.md`, `SWEEP_
 | Canine anaesthetic mortality **0.1-0.2% healthy / 0.5-2% sick** (PMID 18658000, Brodbelt 2008 Vet J review) and **0.11% death, 2.1% complications in 8,087 dogs** (PMID 9657167, Dyson 1998); ASA 3-5 raises complication odds 2.5x | `SWEEP_rt2.md:96` |
 | **Per-tap** Ommaya infection: historical 10.25% of 322 patients = **1.71% of 1,932 treatments**; **0% in 0/501 treatments** with 10 mg intraventricular vancomycin co-administered (PMID 40719464). H-port vs Ommaya infection 14/152 vs 12/89 (PMID 38061763) | `SWEEP_regional.md:102, 250-251` |
 | DepoCyt (liposomal cytarabine) randomised trial PMID 10506606: **50 mg q2wk vs free ara-C 50 mg 2x/wk**, response 71% vs 15% (P=.006), all vs 53% completed induction, dexamethasone 4 mg bid d1-5 each cycle, AEs headache + arachnoiditis | `SWEEP_regional.md:74, 213`; cited in `lymphoma_grounded_inputs.py:317` |
-| Depot cytarabine as a **modality**: EVALUATED, EXCLUDED — division-gated and dCK-dependent, cannot close the quiescent-progenitor escape E2 | `LYMPHOMA_UNIVERSE.md:144` |
+| Depot cytarabine as a **modality**: EVALUATED, EXCLUDED — division-gated and dCK-dependent, cannot close the quiescent-progenitor escape E2 | `LYMPH_NODE_UNIVERSE.md:144` |
 
 Everything below marked **NEW** was not in the record by PMID, DOI or keyword.
 
@@ -119,7 +119,7 @@ arithmetic; "mortality" for the anaesthetic term, "major complication" for the p
 | **Target route:** port awake or sedated for all 45 doses; GA only for implantation + 1 expected revision | **2** | **0.10%** | 0.22% | **2.64%** |
 | same, implantation + 2 revisions | 3 | 0.15% | 0.33% | 3.94% |
 
-So the transfer supports replacing **~7-18% (30 doses) / ~11-25% (45 doses)**, as `LYMPHOMA_UNIVERSE.md:630` states it, with **0.10-2.64%** —
+So the transfer supports replacing **~7-18% (30 doses) / ~11-25% (45 doses)**, as `LYMPH_NODE_UNIVERSE.md:630` states it, with **0.10-2.64%** —
 roughly a **20- to 80-fold reduction in the anaesthetic term**, and it moves the dominant risk from anaesthesia to **the device**.
 Note the CEPSAF numbers widen the bracket at both ends: the healthy-dog figure is half what the record compounded (so the optimistic case is
 better than recorded), and the measured sick-dog figure of 1.33% is worse than the 0.5% the record used (so GA-per-dose is worse than
@@ -165,7 +165,7 @@ single-catheter CSF port exists (**NOT FOUND**).
 
 | option | does it cut dosing events at equal exposure? | obtainable? | tier (rule 13) | verdict |
 |---|---|---|---|---|
-| **Liposomal cytarabine (DepoCyt / DepoCyte)** | **Yes, proven 4-fold**: 50 mg once every 2 weeks vs free ara-C 50 mg twice weekly, with response **71% vs 15%** and **100% vs 53%** completing induction (PMID 10506606, record). PK: free ara-C in CSF falls biexponentially, initial t½ 9.4 h and terminal **141 ± 23 h** in one published study, vs the FDA label's terminal range **5.9-82.4 h** — the two do not agree and I could not resolve which is right (**UNVERIFIED**); both are >> free ara-C's 3.4 h | **No.** US production ended **June 2017** (Pacira board decision; persistent **technical/manufacturing** problems specific to the DepoCyt process; notified regulators 29 June 2017; ~2.6% of 2016 revenue, ~$5M charge — SEC FY2017 10-K and trade press). **EU marketing authorisation withdrawn 10 July 2018** at the holder's request, for **commercial reasons** (EMA EPAR). No source states a safety rationale; "not safety" is consistent with the sources but **not stated by them** | — | **The principle is proven; the agent is gone.** And it is the wrong drug for this model anyway: depot cytarabine is **already EVALUATED and EXCLUDED** in `LYMPHOMA_UNIVERSE.md:144` on mechanism (division-gated, dCK-dependent, cannot close escape E2). Nothing changes |
+| **Liposomal cytarabine (DepoCyt / DepoCyte)** | **Yes, proven 4-fold**: 50 mg once every 2 weeks vs free ara-C 50 mg twice weekly, with response **71% vs 15%** and **100% vs 53%** completing induction (PMID 10506606, record). PK: free ara-C in CSF falls biexponentially, initial t½ 9.4 h and terminal **141 ± 23 h** in one published study, vs the FDA label's terminal range **5.9-82.4 h** — the two do not agree and I could not resolve which is right (**UNVERIFIED**); both are >> free ara-C's 3.4 h | **No.** US production ended **June 2017** (Pacira board decision; persistent **technical/manufacturing** problems specific to the DepoCyt process; notified regulators 29 June 2017; ~2.6% of 2016 revenue, ~$5M charge — SEC FY2017 10-K and trade press). **EU marketing authorisation withdrawn 10 July 2018** at the holder's request, for **commercial reasons** (EMA EPAR). No source states a safety rationale; "not safety" is consistent with the sources but **not stated by them** | — | **The principle is proven; the agent is gone.** And it is the wrong drug for this model anyway: depot cytarabine is **already EVALUATED and EXCLUDED** in `LYMPH_NODE_UNIVERSE.md:144` on mechanism (division-gated, dCK-dependent, cannot close escape E2). Nothing changes |
 | **Depot / sustained-release intrathecal METHOTREXATE** (liposomal, DepoFoam, hydrogel, polymer, extended-release) | would be the ideal answer | **NOT FOUND.** No product, no clinical trial, and no preclinical formulation located. PubMed searches for liposomal/sustained-release intrathecal methotrexate and for DepoFoam methotrexate return nothing relevant; web search for 2024-2026 depot CSF formulations returns only repeated-dose Ommaya trials (e.g. intrathecal pemetrexed NCT05289908, thiotepa/MTX NCT06543992) | **THEORETICAL** | **Does not exist; cannot count** (rule 13: no clinical evidence of the mechanism anywhere). This is the single formulation that would collapse the whole problem, and nobody has made it |
 | **Implanted intrathecal pump (SynchroMed-type)** | **Yes in principle** — converts n punctures into 1 implantation plus percutaneous **refills** (themselves awake-compatible port taps). **But** the only canine head-to-head says continuous **under-performs** bolus: in MPS IIIA dogs, SynchroMed II continuous spinal infusion reduced primary substrate but was "**not as efficacious as repeated cisternal or spinal CSF bolus**", with less secondary-substrate reduction in deep cerebral cortex and "little impact on microgliosis" (PMID 27832416). Beagle 28-day continuous lumbar infusions are well established (Yaksh; record) | **Yes** — SynchroMed is a marketed human device and has been implanted in dogs (27832416) | **exists-today (device) / NEAR-FUTURE (for methotrexate in a dog)** | **The only dose-event-sparing route that actually exists.** Two caveats, both real: (1) the canine comparison favours bolus for brain-tissue effect; (2) for methotrexate specifically a continuous low concentration is the wrong exposure shape — a flat level is exactly the "C x T" arm that Bleyer found equi-effective but it is also a *sustained* level, and sustained CSF concentration is one of the two things neurotoxicity tracked (638249). A pump is worth modelling as a **lumbar/spinal-compartment** option, not as a brain option (record: lumbar-to-cisternal ratio ~1:0.017) |
 | **Convection-enhanced delivery** | **No.** CED drives drug through an intraparenchymal cannula into a focal mass; it needs stereotactic cannula placement and anaesthesia per infusion, and it does not dose the CSF axis. I did **not** search the canine CED literature in depth this pass (declared) | n/a | n/a | **Not applicable to this problem.** It changes *where* drug goes, not *how many* CSF dosing events are needed |
@@ -189,7 +189,7 @@ single-catheter CSF port exists (**NOT FOUND**).
    route not forbidden by Bleyer. The problem is item 2 of table (c): **no methotrexate depot exists.**
 5. **Consequence.** The number of dosing events, 29-45, is **not negotiable by pharmacology**. It is negotiable only by (i) making each event
    cheap — the awake/sedated port of section (b); (ii) raising brain radiation to 36 Gy, which the record already shows cuts the **brain**
-   requirement to 17-18 injections while leaving the **spinal** sub-compartment at 34-45 (`LYMPHOMA_UNIVERSE.md:631`); or (iii) a pump for the
+   requirement to 17-18 injections while leaving the **spinal** sub-compartment at 34-45 (`LYMPH_NODE_UNIVERSE.md:631`); or (iii) a pump for the
    spinal compartment only.
 
 ## (e) What would make each of these fail

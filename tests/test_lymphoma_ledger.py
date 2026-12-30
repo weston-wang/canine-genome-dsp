@@ -1,4 +1,4 @@
-"""Re-derives the numbers recorded in docs/LYMPHOMA_COVERAGE_LEDGER.md and docs/LYMPHOMA_STATUS.md
+"""Re-derives the numbers recorded in docs/LYMPH_NODE_COVERAGE_LEDGER.md and docs/LYMPH_NODE_STATUS.md
 from the grounded model. Deterministic; no Monte Carlo. Each test states the claim it protects."""
 import pytest
 
@@ -19,7 +19,7 @@ B, T = "B", "T"
 @pytest.fixture(autouse=True)
 def _v1_catalogue(monkeypatch):
     """These tests protect the ledger's claims, which were derived on the v1 catalogue (before the universe widening of
-    docs/LYMPHOMA_UNIVERSE.md added vaccines, transplant, engagers, inhibitors, oral cytarabine and the brain agents). The
+    docs/LYMPH_NODE_UNIVERSE.md added vaccines, transplant, engagers, inhibitors, oral cytarabine and the brain agents). The
     widened catalogue has its own tests in test_lymphoma_universe.py, and its results supersede these claims there."""
     from canine_dsp.core import lymphoma_universe as U
     orig = G.grounded_agents

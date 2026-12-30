@@ -1,6 +1,6 @@
 # New human treatments for CNS lymphoma (PCNSL, SCNSL, CNS prophylaxis), Jan 2025 to 31 Oct 2026, with path-to-dog assessment
 
-Scope and method. Searched 31 Oct 2026: PubMed (entry date 1 Sep to 31 Oct 2026 for "central nervous system lymphoma", 119 hits, the first 40 titles screened; plus targeted 2025-2026 queries on BTK inhibitors, IMiDs/CELMoDs, CSF concentrations, bispecifics, CAR-T, intrathecal pemetrexed, focused ultrasound), web search (FDA/sponsor releases, ASH 2025 abstracts, ClinicalTrials.gov, EU CTIS). Record check: case-insensitive grep of docs/LYMPHOMA_UNIVERSE.md, LYMPHOMA_STATUS.md, LYMPHOMA_DURABLE_RESPONSE.md and docs/universe/*.md for each drug name, PMID and NCT number. "Post-sweep" = dated on or after 1 Oct 2026 (the project's last sweeps ran 1-6 Oct 2026). Evidence strength is shown in square brackets.
+Scope and method. Searched 31 Oct 2026: PubMed (entry date 1 Sep to 31 Oct 2026 for "central nervous system lymphoma", 119 hits, the first 40 titles screened; plus targeted 2025-2026 queries on BTK inhibitors, IMiDs/CELMoDs, CSF concentrations, bispecifics, CAR-T, intrathecal pemetrexed, focused ultrasound), web search (FDA/sponsor releases, ASH 2025 abstracts, ClinicalTrials.gov, EU CTIS). Record check: case-insensitive grep of docs/LYMPH_NODE_UNIVERSE.md, LYMPH_NODE_STATUS.md, LYMPH_NODE_DURABLE_RESPONSE.md and docs/universe/*.md for each drug name, PMID and NCT number. "Post-sweep" = dated on or after 1 Oct 2026 (the project's last sweeps ran 1-6 Oct 2026). Evidence strength is shown in square brackets.
 
 Limits: the ASH abstract site (ashpublications.org) returned HTTP 403, so the ASH 2025 abstracts were read only through secondary sources. ASH 2026 abstracts were not found online as of 31 Oct 2026. EMA CHMP minutes and the PMDA list were not checked directly.
 
@@ -19,7 +19,7 @@ No new drug was approved for PCNSL by the FDA between Jan 2025 and 31 Oct 2026. 
 
 ### Inferences
 - Tirabrutinib is the only near-term event that would change what a US vet can lawfully prescribe for the CNS. If the FDA approves it on or around 18 Dec 2026, extra-label use under 21 CFR 530 becomes lawful (the drug would be FDA-approved). It is not lawful before then.
-- On the human data, tirabrutinib alone behaves like the other BTK inhibitors: responses last months, not years (median PFS 6 months). It would at best be an additional CNS-active maintenance or bridging agent, not a closer. This matches the record's verdict that BTK inhibitors are "EVALUATED, EXCLUDED as closers" (LYMPHOMA_UNIVERSE.md:145).
+- On the human data, tirabrutinib alone behaves like the other BTK inhibitors: responses last months, not years (median PFS 6 months). It would at best be an additional CNS-active maintenance or bridging agent, not a closer. This matches the record's verdict that BTK inhibitors are "EVALUATED, EXCLUDED as closers" (LYMPH_NODE_UNIVERSE.md:145).
 - The axi-cel label change confirms that IV CD19 CAR-T is now an FDA-sanctioned human CNS treatment. For the dog model it only strengthens the case for a canine CAR-T; it creates no lawful product for dogs.
 
 ### Gaps
@@ -51,12 +51,12 @@ No new drug was approved for PCNSL by the FDA between Jan 2025 and 31 Oct 2026. 
   - No iberdomide or mezigdomide CNS-lymphoma study was found.
   - **NOT IN RECORD** (no golcadomide or iberdomide hits).
 - **BTK-inhibitor maintenance** (retrospective, PMID 41770393): **ALREADY IN RECORD** (SWEEP_cnsregimens.md:83).
-- **Acalabrutinib pilot in R/R PCNSL/SCNSL (NCT04548648, UNC)**: a web-search result said results were posted in June 2026, but the results tab returned no data when fetched — [ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT04548648). Acalabrutinib is **ALREADY IN RECORD** (LYMPHOMA_STATUS.md:49,96, in the model). NCT04548648 is NOT IN RECORD.
+- **Acalabrutinib pilot in R/R PCNSL/SCNSL (NCT04548648, UNC)**: a web-search result said results were posted in June 2026, but the results tab returned no data when fetched — [ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT04548648). Acalabrutinib is **ALREADY IN RECORD** (LYMPH_NODE_STATUS.md:49,96, in the model). NCT04548648 is NOT IN RECORD.
 
 ### Inferences
 - The consistent signal is that BTK inhibitors (or IMiDs) added to HD-MTX-based induction raise CR rates by about 10-20 points. That is induction intensification, not new evidence of durable (5-10-year) CNS cure. Follow-up is mostly 1-2 years. The record's existing judgement (BTKi / lenalidomide as non-closers) is not overturned.
 - For the dog: zanubrutinib (FDA-approved; human corrected CSF/free-plasma ratio about 43%; canine toxicology already in the record) is the lawful BTK inhibitor with the best CNS-penetration data. The MSZ regimen is a direct human template for the project's XPO1 + BTK idea (verdinexor + acalabrutinib or zanubrutinib). Orelabrutinib, despite its CSF data, is not FDA-approved and is therefore not lawful extra-label for a US vet.
-- BTK is targeted in dogs already: the record lists acalabrutinib with canine in-vivo measurements (LYMPHOMA_STATUS.md:49), so BTK-inhibitor activity on canine BTK is not the blocker. Penetration into the CNS of the specific agent is.
+- BTK is targeted in dogs already: the record lists acalabrutinib with canine in-vivo measurements (LYMPH_NODE_STATUS.md:49), so BTK-inhibitor activity on canine BTK is not the blocker. Penetration into the CNS of the specific agent is.
 
 ### Gaps
 - Primary ASH 2025 abstracts (LOC-R01, ZANA, MSZ, POR/ROM, OPF) could not be opened (HTTP 403). The numbers come from one secondary review (PMID 41957790), which has internal inconsistencies, noted above.
@@ -193,7 +193,7 @@ Of everything new in the window, the only items a US vet can lawfully use now, w
 ### Cited Findings
 | Item | Human strength (window) | FDA status (extra-label lawful for a US vet?) | Canine data / target | Record status |
 |---|---|---|---|---|
-| Tirabrutinib | phase 2 pivotal (PROSPECT ORR 67%, median PFS 6 mo) — [OncLive](https://www.onclive.com/view/fda-accepts-nda-for-tirabrutinib-in-relapsed-refractory-pcnsl) | NDA under review, PDUFA 18 Dec 2026: **not yet** | none found; BTK targetable in dogs (acalabrutinib in model, LYMPHOMA_STATUS.md:49) | drug ALREADY IN RECORD (SWEEP_cnsregimens.md:82); US NDA NOT IN RECORD |
+| Tirabrutinib | phase 2 pivotal (PROSPECT ORR 67%, median PFS 6 mo) — [OncLive](https://www.onclive.com/view/fda-accepts-nda-for-tirabrutinib-in-relapsed-refractory-pcnsl) | NDA under review, PDUFA 18 Dec 2026: **not yet** | none found; BTK targetable in dogs (acalabrutinib in model, LYMPH_NODE_STATUS.md:49) | drug ALREADY IN RECORD (SWEEP_cnsregimens.md:82); US NDA NOT IN RECORD |
 | Axi-cel PCNSL label | FDA label change Feb 2026; phase 1 n=18, CR 67% — [Gilead](https://www.gilead.com/news/news-details/2026/fda-approves-label-update-for-kites-yescarta-for-relapsedrefractory-primary-central-nervous-system-lymphoma) | approved, but an autologous human product: **no practical path** | n/a (canine CAR-T needed) | label change NOT IN RECORD |
 | Zanubrutinib combos (ZANA, MSZ) | phase 2 (CR about 90%, 2-yr PFS 82.8%) — [PMC13064001](https://pmc.ncbi.nlm.nih.gov/articles/PMC13064001/) | **yes** (Brukinsa) | dog toxicology to 15x human AUC (record, PMID 32484067) | drug ALREADY IN RECORD; trials NOT IN RECORD |
 | Selinexor human CSF about 0.6% | phase 2 correlative — [PMC13064001](https://pmc.ncbi.nlm.nih.gov/articles/PMC13064001/) | selinexor yes (Xpovio); verdinexor (dog product) per record | verdinexor CNS unmeasured | **NOT IN RECORD; record lists it as a gap (SWEEP_xpo1_cns.md:52)** |

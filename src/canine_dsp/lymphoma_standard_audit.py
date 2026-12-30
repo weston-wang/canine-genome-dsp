@@ -999,7 +999,7 @@ def _retired_escape_independence_item() -> Item:
     itself fails in the body cases; neither can be fixed within the toxicity budget (see multi_escape_item). The claim that
     they do not matter rests entirely on treating escapes as INDEPENDENT, which makes the most probable of them ~1e-16 expected cells
     at a burden of 1e8. That independence has no measurement behind it in canine lymphoma: no paired diagnosis-versus-relapse
-    sequencing exists (already recorded in LYMPHOMA_COVERAGE_LEDGER), so there is no bound on whether a mutator phenotype or one
+    sequencing exists (already recorded in LYMPH_NODE_COVERAGE_LEDGER), so there is no bound on whether a mutator phenotype or one
     escape raising another's rate makes these combinations orders of magnitude commoner. Under CLAUDE.md rule 11 this is genuinely
     open: a number with no basis at all that is load-bearing for a closure claim. It is not an "unmeasured in the dog" complaint --
     a written transfer would close it, and none exists.
@@ -1044,7 +1044,7 @@ def wrongly_reported_as_gaps() -> list:
         Item("no drug level in gadolinium-non-enhancing lymphoma", "TRANSFERRED", True,
              "the rule-14 proxy was searched; no lymphoma measurement exists; one exists for high-dose IV methotrexate in human glioma "
              "(non-enhancing tissue 22-24 uM peak, unbound ratio ~0.07-0.21, PMID 18787762; SWEEP_lawful_cns_agents.md); access factors are "
-             "transferred from CSF/plasma and trial data (docs/LYMPHOMA_UNIVERSE.md section G)"),
+             "transferred from CSF/plasma and trial data (docs/LYMPH_NODE_UNIVERSE.md section G)"),
         Item("no canine engager exists", "TRANSFERRED", True,
              "class is licensed or late-stage in humans; potency 0.16/day TRANSFER-OUTCOME; the B-cell program closes without CAR-T on it and "
              "clears without it at CAR-T kill >= 0.08/day"),
@@ -1118,7 +1118,7 @@ def growth_sensitivity(growths=(0.0903, 0.12, 0.15, 0.204)) -> list:
 
 def routes_not_counted() -> list:
     """Closure routes found by the drawing-board pass that carry an ASSUMED input and are therefore NOT counted as closing anything
-    (docs/LYMPHOMA_UNIVERSE.md section H). `failing()` covers the inputs of the counted programs; this lists what was set aside and why."""
+    (docs/LYMPH_NODE_UNIVERSE.md section H). `failing()` covers the inputs of the counted programs; this lists what was set aside and why."""
     return [
         Item("B-cell brain by sustaining oral cytarabine ~1,500 days", "ASSUMED", False,
              "needs a CSF time-average >= ~0.11 uM (measured troughs 0.04-0.27 uM; time-average 0.3-1.4 uM is derived, never measured) and "

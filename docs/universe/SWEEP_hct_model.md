@@ -1,7 +1,7 @@
 # Transplant (HCT) as a scientifically sound model input: canine multicentric lymphoma
 
 STATUS: COMPLETE (sections 1-10). Arithmetic: scratchpad/poisson.py (cure-model numbers; run it to reproduce section 2).
-Sources: PubMed MCP (metadata fetched this session for every PMID listed; "FT" = PMC full text read; "abs" = abstract only). Web items labelled WEB. Nothing cited from memory. Per CLAUDE.md rule 1 the existing record (docs/universe/SWEEP_stemcell.md, SWEEP_cnsregimens.md, LYMPHOMA_STATUS.md) was read first; items already there are marked "already in record".
+Sources: PubMed MCP (metadata fetched this session for every PMID listed; "FT" = PMC full text read; "abs" = abstract only). Web items labelled WEB. Nothing cited from memory. Per CLAUDE.md rule 1 the existing record (docs/universe/SWEEP_stemcell.md, SWEEP_cnsregimens.md, LYMPH_NODE_STATUS.md) was read first; items already there are marked "already in record".
 
 User's bar, verbatim: "make sure every mechanism and every escape is closed by either real data or rigorous model, potency, toxicity etc all need to be considered"; "looking for 10+ years of durability"; "assuming early detection"; "I'm okay with no specific data but if scientifically sound" (transfer allowed if justified in writing, graded TRANSFER; no-basis = ASSUMED). Latest: "I needed scientifically sound, not totally theoretical. And I think you are dismissing vaccines, ebats, inhibitors, stem cells too easily." Graded against exactly this; "not demonstrated in dogs" is not a finding.
 
@@ -89,7 +89,7 @@ Assumptions (stated): (A1) clonogens independent and homogeneous (a resistant su
 Read-out in plain terms: after the auto program the mean number of surviving clonogens per dog is about 1.0 (0.5-1.7); after DLA-identical allo it is about 0.12 (0.003-0.66). Chemotherapy alone leaves about 3 (2-5).
 
 ### 2.3 Absolute effective kill K = ln N - ln mu (burden is a range)
-Burden N: clinical stage III-V multicentric lymphoma 1e11 cells (the repo's calibration burden, docs/LYMPHOMA_COVERAGE_LEDGER.md s7); early-detection burden 1e9 (1 cm^3 ~ 1e9 cells; assumption, user: "assuming early detection"); after clinical CR the PARR/flow-undetectable residual is 1e6-1e9 (ASSUMED range; no canine MRD series found, section 8). Whole-program K from diagnosis:
+Burden N: clinical stage III-V multicentric lymphoma 1e11 cells (the repo's calibration burden, docs/LYMPH_NODE_COVERAGE_LEDGER.md s7); early-detection burden 1e9 (1 cm^3 ~ 1e9 cells; assumption, user: "assuming early detection"); after clinical CR the PARR/flow-undetectable residual is 1e6-1e9 (ASSUMED range; no canine MRD series found, section 8). Whole-program K from diagnosis:
 
 | N at diagnosis | chemo alone (mu 3.12) | auto TBI-HCT (mu 1.02) | allo DLA-identical (mu 0.118) |
 |---|---|---|---|

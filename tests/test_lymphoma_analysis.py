@@ -1,5 +1,5 @@
 """Monte Carlo recomputes for the canine-lymphoma durable-response analysis. Every figure quoted in
-the analysis modules and docs/LYMPHOMA_DURABLE_RESPONSE.md is reproduced here from the engine at the
+the analysis modules and docs/LYMPH_NODE_DURABLE_RESPONSE.md is reproduced here from the engine at the
 same trials=300, seed=7 it was recorded at. Tolerances are loose enough to absorb platform Monte
 Carlo jitter and tight enough that the qualitative claims (thresholds, crossings) are real."""
 import numpy as np

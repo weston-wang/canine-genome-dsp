@@ -16,11 +16,11 @@ persistence, treatment clock and toxicity budgets.
 **Tier labels used:** `DOG` = measured in dogs (canine lymphoma unless stated). `HUMAN` = human or mouse, to be transferred with a written basis. `THEORY` = mechanism plausible, no verified data in either species found here.
 Verification: every PMID/DOI below was fetched from PubMed (PubMed MCP for some; NCBI E-utilities, same records, for compact pulls). "(A)" = abstract read. "(T)" = title/metadata only, so the claim is limited to what the title says. No PMID is cited from memory.
 
-**Record check (rule 1), what I read:** `docs/LYMPHOMA_STATUS.md`, `LYMPHOMA_COVERAGE_LEDGER.md`, `LYMPHOMA_CLOSING_COMBINATION.md`, `core/lymphoma_catalogue.py`, `core/lymphoma_grounded.py` (partly), and `git grep` across all 5 remote branches (branch tip `3d568c0`). Findings:
-- **Already covered (where):** CNS sanctuary (`LYMPHOMA_DURABLE_RESPONSE.md` s5); second cancers after cure (s7; PMID 21320018); CAR-T anti-mouse rejection (PMID 32002286, 35898541); "clonal evolution: no paired canine diagnosis-vs-relapse sequencing exists" (COVERAGE_LEDGER s1); chemo-selected stem-like cells PMID 30238600 filed as "a variant of the persister" (LEDGER s1); eye/testis/marrow-niche sanctuaries flagged **unscoped, no canine mechanistic data found** (STATUS "Known gaps"); founder lesions TP53 25.6% / TRAF3 58.1% / FBXW7 / POT1 (LEDGER s1).
+**Record check (rule 1), what I read:** `docs/LYMPH_NODE_STATUS.md`, `LYMPH_NODE_COVERAGE_LEDGER.md`, `LYMPH_NODE_CLOSING_COMBINATION.md`, `core/lymphoma_catalogue.py`, `core/lymphoma_grounded.py` (partly), and `git grep` across all 5 remote branches (branch tip `3d568c0`). Findings:
+- **Already covered (where):** CNS sanctuary (`LYMPH_NODE_DURABLE_RESPONSE.md` s5); second cancers after cure (s7; PMID 21320018); CAR-T anti-mouse rejection (PMID 32002286, 35898541); "clonal evolution: no paired canine diagnosis-vs-relapse sequencing exists" (COVERAGE_LEDGER s1); chemo-selected stem-like cells PMID 30238600 filed as "a variant of the persister" (LEDGER s1); eye/testis/marrow-niche sanctuaries flagged **unscoped, no canine mechanistic data found** (STATUS "Known gaps"); founder lesions TP53 25.6% / TRAF3 58.1% / FBXW7 / POT1 (LEDGER s1).
 - **Identified as a gap but no evidence gathered:** "glucocorticoid-receptor loss and cytarabine dCK loss are not separate escapes" (STATUS, "Correction (2026-09-30)"). This audit supplies the evidence (E1, E2 below).
 - **Not covered anywhere (grep of all branches, lymphoma files):** NR3C1, TOP2A/topoisomerase, C528S, MCL1/BCL-xL, CAM-DR/stromal adhesion, CD47/SIRPa, lymphoid progenitor cells, asparaginase/ASNS, RFC/antifolate, MDR1-mutant dogs, per-pump substrate flags.
-- `LYMPHOMA_UNIVERSE.md` does not exist yet (CLOSING_COMBINATION.md says "when written").
+- `LYMPH_NODE_UNIVERSE.md` does not exist yet (CLOSING_COMBINATION.md says "when written").
 - bioRxiv: the MCP server has no keyword search (category/date only). I did not scan it systematically. One PubMed-indexed preprint surfaced (39131379, liquid biopsy). Section 4 lists this as a limit.
 
 ---
@@ -81,7 +81,7 @@ Vocabulary follows `core/regimen.py` (Escape `axis`, `layer`, `defeats`; Agent `
 
 ### Table C: which new escapes re-open existing programs (each agent is load-bearing per CLOSING_COMBINATION.md caveat 2)
 
-| Program (from `LYMPHOMA_CLOSING_COMBINATION.md` / STATUS) | New single-lesion escapes that remove a member agent | Note |
+| Program (from `LYMPH_NODE_CLOSING_COMBINATION.md` / STATUS) | New single-lesion escapes that remove a member agent | Note |
 |---|---|---|
 | B-cell closing: HCQ + verdinexor + continuous IT cytarabine + anti-CD20 | E8 (verdinexor), E2 (IT cytarabine), E7/E10/CD20-loss (antibody), E5 (HCQ is a flagged P-gp substrate, so E5 defeats it) | E2 removes the CNS arm alone. |
 | Anchored B: doxorubicin + anti-CD20 + verdinexor | **E3** (doxorubicin), E8, E7, E10 | E3 is the first doxorubicin failure that is not a pump. |

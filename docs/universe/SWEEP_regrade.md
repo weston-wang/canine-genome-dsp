@@ -2,7 +2,7 @@
 Bar (user, verbatim from CLAUDE.md): "real data OR a rigorous model"; transfer acceptable if justified in writing; near-future allowed; no pure-theory.
 k = ln(1 + C_free/IC50_free)/assay_days. Labels: [REC] already in record (where); [NEW].
 Record check done: SWEEP_nongated (thiotepa, busulfan, treosulfan, melphalan, carmustine/lomustine NCI-60, TMZ, cladribine, CDK9, artesunate, ATO, ONC201 all REC),
-SWEEP_inhibitors_partial s.M (rabacfosadine, toceranib, masitinib, L-asp: REC with numbers), SWEEP_exists (lomustine outcome, CSF chlorambucil), LYMPHOMA_UNIVERSE A (actD, DTIC, mitox, TMZ, melphalan, L-asp: EXCLUDED because "no exposure-derived kill; P-gp unverified").
+SWEEP_inhibitors_partial s.M (rabacfosadine, toceranib, masitinib, L-asp: REC with numbers), SWEEP_exists (lomustine outcome, CSF chlorambucil), LYMPH_NODE_UNIVERSE A (actD, DTIC, mitox, TMZ, melphalan, L-asp: EXCLUDED because "no exposure-derived kill; P-gp unverified").
 Settled that I must not re-raise: L-asp no benefit as COP add-on (15995158), anti-asp antibodies (23253146), human CSF asn 5.3->=<1.5 uM (24702187), rabacfosadine: ADAL pathway no dCK step, resting cells spared (18451250,19417014), dog RCT 34952995.
 
 ## 1. L-ASPARAGINASE / PEG-ASPARAGINASE  (record: EVALUATED, EXCLUDED; s.M of SWEEP_inhibitors_partial gives only no-benefit-as-CHOP-add-on, ADA, human CSF 24702187)

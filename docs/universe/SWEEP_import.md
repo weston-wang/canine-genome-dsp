@@ -1,5 +1,5 @@
 # Cross-jurisdiction import routes for cytarabine ocfosfate (Starasid) for a pet dog
-2026-10-06. Builds on `docs/universe/SWEEP_legal.md` (US extra-label pass) and `docs/LYMPHOMA_UNIVERSE.md` section K.
+2026-10-06. Builds on `docs/universe/SWEEP_legal.md` (US extra-label pass) and `docs/LYMPH_NODE_UNIVERSE.md` section K.
 Status markers: **VERIFIED** = operative text read on the primary regulator/legislation site and quoted;
 **SECONDARY** = read on a reliable non-primary site; **INFERRED** = my reasoning from verified text, not stated by the regulator.
 
@@ -178,7 +178,7 @@ Under Japan's Pharmaceutical Affairs Act a human drug used in an animal would it
 
 ### 1.4 The dog PK paper
 PMID 37670479 (J Vet Intern Med) used oral cytarabine ocfosfate in **4 healthy dogs for 7 daily doses** — already in the repo record
-(`docs/LYMPHOMA_UNIVERSE.md` §G, H.3). It is the only canine exposure data and it is 7 days, not years. Already covered; not new.
+(`docs/LYMPH_NODE_UNIVERSE.md` §G, H.3). It is the only canine exposure data and it is 7 days, not years. Already covered; not new.
 
 ---
 
@@ -244,7 +244,7 @@ DOI https://doi.org/10.1111/j.1751-0813.2003.tb11423.x . An 8-year-old female Sh
 ocfosfate, a prodrug of cytosine arabinoside, and appeared to recover." Authors at the Department of Veterinary Internal Medicine,
 Tokyo University of Agriculture and Technology, Japan.
 **This is documented Japanese veterinary clinical use of Starasid in a pet dog** — one case, 2003, no dose in the abstract.
-It is the only clinical (as opposed to PK) canine use found. **NOT previously in `docs/LYMPHOMA_UNIVERSE.md`** (which cites only
+It is the only clinical (as opposed to PK) canine use found. **NOT previously in `docs/LYMPH_NODE_UNIVERSE.md`** (which cites only
 PMID 37670479). Searched PubMed for `"cytarabine ocfosfate" AND (dog OR dogs OR canine OR veterinary)`: exactly 3 hits —
 37670479 (the UC Davis PK study), 15084010 (this case report), 8379682 (a 1993 Japanese review, preclinical dog data).
 
@@ -483,7 +483,7 @@ recorded.
 
 ### 6.2 Is the Japanese prodrug necessary, or only more convenient?
 
-**Already answered in the record, and the answer is "not necessary".** `docs/LYMPHOMA_UNIVERSE.md` §K.2 rebuilt all four programs
+**Already answered in the record, and the answer is "not necessary".** `docs/LYMPH_NODE_UNIVERSE.md` §K.2 rebuilt all four programs
 from lawful agents only, after removing cytarabine ocfosfate and the anti-CD20 antibody, and **all four still close** — the B-cell and
 T-cell brains close on hydroxychloroquine + verdinexor + matched-donor transplant + **cytarabine infusion** + 23.4 Gy + repeated
 **intrathecal methotrexate**. Ocfosfate is in none of the lawful programs. So this sweep does not reopen a closure; it answers a

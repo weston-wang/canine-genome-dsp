@@ -5,7 +5,7 @@ site. This file answers four questions the record does not hold: **(i)** is the 
 lymphoma, naive versus relapsed; **(ii)** has any treatment been chosen deliberately to counter it **in dogs**;
 **(iii)** has it been deliberately countered in **human lymphoma practice** (the transfer anchor); **(iv)** can a
 practising veterinary oncologist measure it today. It is the lymphoma analogue of the HS branch's
-`docs/PRIOR_ART_COMBINATIONS.md`, which `LYMPHOMA_STATUS.md` line 50 lists as "Not covered here yet".
+`docs/PRIOR_ART_COMBINATIONS.md`, which `LYMPH_NODE_STATUS.md` line 50 lists as "Not covered here yet".
 
 ## 0. Bar, record check, method
 
@@ -20,19 +20,19 @@ practising veterinary oncologist measure it today. It is the lymphoma analogue o
 
 **Record check (rule 1). Read in full before searching:** `docs/universe/SWEEP_escapes.md` (the independent
 escape audit, 157 lines, which already holds the DOG / HUMAN / THEORY evidence tier per escape),
-`docs/LYMPHOMA_COVERAGE_LEDGER.md`, `docs/LYMPHOMA_UNIVERSE.md`, `docs/LYMPHOMA_STATUS.md`, plus `git grep` of
+`docs/LYMPH_NODE_COVERAGE_LEDGER.md`, `docs/LYMPH_NODE_UNIVERSE.md`, `docs/LYMPH_NODE_STATUS.md`, plus `git grep` of
 all four branches for `assay|flow cytometr|immunohistochem|commercial|PARR|valspodar|verapamil|prior art`.
 Result of that grep: **the record holds no "has anyone treated it" and no "is it assayable" information for any
-escape.** The one exception is the valspodar trial (`LYMPHOMA_COVERAGE_LEDGER.md:204`,
-`LYMPHOMA_STATUS.md:76`). So every row below is labelled on the measurement side (ALREADY IN RECORD, with
+escape.** The one exception is the valspodar trial (`LYMPH_NODE_COVERAGE_LEDGER.md:204`,
+`LYMPH_NODE_STATUS.md:76`). So every row below is labelled on the measurement side (ALREADY IN RECORD, with
 file:line) and on the prior-art side (almost always NEW).
 
 **Row index into the record**, so no row is re-raised as new evidence:
 | escape | measurement already in record at |
 |---|---|
-| 1-14 (the original list) | `docs/universe/SWEEP_escapes.md:99`-`:112` (one numbered paragraph each); `docs/LYMPHOMA_COVERAGE_LEDGER.md:272`-`:282` |
-| E1-E10 (the audit's additions) | `docs/universe/SWEEP_escapes.md:34`-`:43` (Table A); `docs/LYMPHOMA_UNIVERSE.md:58`-`:67` |
-| CNS sanctuary | `docs/LYMPHOMA_STATUS.md:14`, `:387`; `docs/LYMPHOMA_UNIVERSE.md` sections D-M |
+| 1-14 (the original list) | `docs/universe/SWEEP_escapes.md:99`-`:112` (one numbered paragraph each); `docs/LYMPH_NODE_COVERAGE_LEDGER.md:272`-`:282` |
+| E1-E10 (the audit's additions) | `docs/universe/SWEEP_escapes.md:34`-`:43` (Table A); `docs/LYMPH_NODE_UNIVERSE.md:58`-`:67` |
+| CNS sanctuary | `docs/LYMPH_NODE_STATUS.md:14`, `:387`; `docs/LYMPH_NODE_UNIVERSE.md` sections D-M |
 
 **Verification.** Every PMID below was fetched from PubMed in this session unless marked
 "(record)" (carried from `SWEEP_escapes.md`'s verified list, not re-fetched) or "(web)" (vendor or news source,
@@ -60,9 +60,9 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
 - **Treated deliberately in dogs?** **Yes, once, in a randomised trial, and it failed.** **PMID 28357033**
   ([DOI](https://doi.org/10.12688/f1000research.6055.3)): valspodar (PSC833, a selective ABCB1 inhibitor) 7.5
   mg/kg twice daily for 5 days neoadjuvant, then 5 doxorubicin doses; 20 dogs, double-blind, placebo-controlled;
-  no difference in event-free or overall survival. Already in record at `LYMPHOMA_COVERAGE_LEDGER.md:204`.
+  no difference in event-free or overall survival. Already in record at `LYMPH_NODE_COVERAGE_LEDGER.md:204`.
   Also in dogs: a P-gp / TGF-beta-inhibitor chemosensitiser is listed as "trial in dogs, MECHANISM, no kill rate"
-  (`LYMPHOMA_COVERAGE_LEDGER.md:132`). In vitro only: verapamil and fumitremorgin C failed to shift the canine
+  (`LYMPH_NODE_COVERAGE_LEDGER.md:132`). In vitro only: verapamil and fumitremorgin C failed to shift the canine
   side population (PMID 23820219, record).
 - **Countered in human lymphoma practice?** **Attempted across two decades and abandoned.** **PMID 20716770**
   (ECOG 3999, *Blood* 2010, [DOI](https://doi.org/10.1182/blood-2010-04-277269)): zosuquidar 550 mg vs placebo
@@ -140,7 +140,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   CD20-targeting second-generation canine CAR T cells -- "Specific selection pressure on CD20+ tumors was
   observed following CAR T cell therapy, culminating in antigen escape and emergence of CD20-[negative]
   disease"; CAR loss was associated with canine anti-mouse antibodies. The record has this PMID for "exons 4 and
-  5 absent" (`LYMPHOMA_STATUS.md:81`); the **selection-pressure-to-escape sequence is NEW here.** Confirmed and
+  5 absent" (`LYMPH_NODE_STATUS.md:81`); the **selection-pressure-to-escape sequence is NEW here.** Confirmed and
   extended by **NEW PMID 42480604** (Peng 2026, *Mol Cancer Ther*,
   [DOI](https://doi.org/10.1158/1535-7163.MCT-26-0365)): "We previously reported CD20 loss in canine DLBCL
   patients treated with CD20-specific CAR T cells, consistent with mechanisms of antigen escape in humans", and
@@ -154,7 +154,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   lymphoma**, two-dose regimens to 90 mg/m2, no dose-limiting toxicity, lymphocytes 880 -> 310 cells/uL, IL-6
   5.32 -> 1.33 pg/mL, nodal shrinkage in 8/11, "to support further evaluation of bendamustine as a
   preconditioning agent before autologous canine CAR T-cell infusion". This postdates the record's 2026-10-31
-  new-treatment sweep (`LYMPHOMA_STATUS.md:345`) and is **NEW**. Separately, the best canine anti-CD20 result is
+  new-treatment sweep (`LYMPH_NODE_STATUS.md:345`) and is **NEW**. Separately, the best canine anti-CD20 result is
   **PMID 41742528** (record, re-fetched): afucosylated chimeric anti-canine CD20 (4E1-7-B_f) + CHOP in 13 dogs
   -- 13/13 complete response, median time to CR 3 weeks, median PFS 340 d (95% CI 87-417), OS 458 d, 1- and
   2-year survival 69.2% and 38.9%, B-cell depletion >200 d in most dogs. Afucosylation is deliberate Fc
@@ -172,7 +172,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   therapy are loss of CD20 expression and evasion of treatment by sanctuary in the CNS."
 - **Why the canine counter is still preclinical.** Stated: "there is no clinically available canine CAR-T cell
   therapy" (PMID 32329214, [DOI](https://doi.org/10.1111/vco.12602)); no licensed canine CD19 or CD79b agent
-  exists; the canine CD20 antibody Blontress was licensed in 2015 and discontinued in 2017 (`LYMPHOMA_STATUS.md:306`).
+  exists; the canine CD20 antibody Blontress was licensed in 2015 and discontinued in 2017 (`LYMPH_NODE_STATUS.md:306`).
 - **Assayable in practice today?** **Yes.** CD20 immunohistochemistry on canine tissue is routine at commercial
   veterinary diagnostic laboratories -- PMID 33000710 ([DOI](https://doi.org/10.1177/1040638720963132)) and
   PMID 36552451 ([DOI](https://doi.org/10.3390/ani12243531)) both run CD3/CD20/PAX5/CD79acy panels through
@@ -232,7 +232,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   not measured. Ledger grades it "MEASURED expression only" (`:278`).
 - **Treated deliberately in dogs?** **None found.** The project's own exposure sweep records that PI3K-delta
   inhibitors have no canine IC50 and therefore no kill rate (`docs/universe/SWEEP_pk.md`,
-  `LYMPHOMA_STATUS.md:186`).
+  `LYMPH_NODE_STATUS.md:186`).
 - **Countered in human lymphoma practice?** **Tried, licensed, then withdrawn.** The PI3K-delta inhibitor class
   (idelalisib, duvelisib, copanlisib, umbralisib) obtained lymphoma indications and the indications were then
   withdrawn or restricted on benefit-risk grounds, so there is **no routine PI3K-directed practice in DLBCL**. I
@@ -249,12 +249,12 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   high ALDH** -- the closest canine naive-versus-selected comparison, but in vitro. No canine measurement of a
   quiescent fraction, of a Ki67-negative residual clone in tissue, or of persister switching kinetics. The
   model's awake fraction f, retained tolerance r and switching rate are unmeasured in canine lymphoma
-  (`LYMPHOMA_STATUS.md:104`). The audit's dissent -- that 30238600 is a hierarchy, not a persister -- is already
+  (`LYMPH_NODE_STATUS.md:104`). The audit's dissent -- that 30238600 is a hierarchy, not a persister -- is already
   recorded (`SWEEP_escapes.md:106`).
 - **Treated deliberately in dogs?** **None found.** No dog with lymphoma has been given an agent chosen for a
   dormant or drug-tolerant state. Hydroxychloroquine, the model's non-division-gated candidate, has never been
   given to a dog with lymphoma and its canine-lymphoma IC50 has not been measured
-  (`LYMPHOMA_COVERAGE_LEDGER.md:396`).
+  (`LYMPH_NODE_COVERAGE_LEDGER.md:396`).
 - **Countered in human lymphoma practice?** **Not deliberately.** The nearest practices -- maintenance rituximab
   in follicular lymphoma, continuous BTK-inhibitor dosing in CLL, fixed-duration deep-remission strategies --
   are chosen for relapse risk, not because a persister population was measured. Human lymphoma persisters are
@@ -290,7 +290,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   from Merck Animal Health, 6 mg/kg q28d or 10 mg/kg q14d, multi-institutional open-label; **15 dogs with stage
   III-V lymphoma had no objective responses**, against 20% (95% CI 7-41) in 25 melanoma dogs and 46% (27-67) in
   26 mast-cell-tumour dogs; serious adverse events in 3/51 (5.9%). The record states the finding
-  (`LYMPHOMA_STATUS.md:184`, "anti-PD-1 has no responses in 15 lymphoma dogs"); **the trial citation is NEW.**
+  (`LYMPH_NODE_STATUS.md:184`, "anti-PD-1 has no responses in 15 lymphoma dogs"); **the trial citation is NEW.**
   Context: 39042399 ([DOI](https://doi.org/10.1158/1078-0432.CCR-23-2266)) reviews the wider canine
   checkpoint-inhibitor and vaccine effort.
 - **Countered in human lymphoma practice?** **Yes, but only in two subtypes.** PD-1 blockade is standard in
@@ -337,7 +337,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   found.
 - **Treated deliberately in dogs?** **None found.** No dog has been assigned or denied a therapy because of its
   MHC status. The point is live for this project because its allogeneic-transplant, vaccine and engager arms are
-  all MHC-dependent and are listed as reopened by MHC loss (`LYMPHOMA_STATUS.md:248`, `:259`).
+  all MHC-dependent and are listed as reopened by MHC loss (`LYMPH_NODE_STATUS.md:248`, `:259`).
 - **Countered in human lymphoma practice?** **Yes, by design rather than by measurement.** The whole T-cell
   engager class (glofitamab, mosunetuzumab, epcoritamab) and CAR T cells are **MHC-independent effectors**, and
   that independence is the stated reason they are preferred over approaches needing intact antigen presentation.
@@ -373,7 +373,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   CD3-12, CD5, CD21, CD79acy, CD56, CD14, CD4, CD8). Aberrant T-lineage antigen expression in canine lymphoma is
   reported generally (17981339, record) but not CD7 loss. No canine CD7 reagent or trial found.
 - **Treated deliberately in dogs?** **None found.** No CD7-directed agent exists for dogs; the record's own
-  search concluded "Not found: canine CD3 engager, CD7/CD5 CAR-T" (`LYMPHOMA_STATUS.md:276`).
+  search concluded "Not found: canine CD3 engager, CD7/CD5 CAR-T" (`LYMPH_NODE_STATUS.md:276`).
 - **Countered in human lymphoma practice?** **Yes, in two deliberate ways.** CD7 CAR T cells are in clinical use
   for T-ALL/lymphoblastic lymphoma: **PMID 37674391** ([DOI](https://doi.org/10.1080/10428194.2023.2254428)), 14
   patients with t(8;14) T-ALL/LBL -- all 7 given chemotherapy or transplant alone died, median OS 3 months,
@@ -449,7 +449,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   [DOI](https://doi.org/10.1111/vcp.12805)) -- label as indirect, different disease.
 - **Treated deliberately in dogs?** **None found. Measured, never treated.** Venetoclax has not been given to
   dogs with lymphoma in any published trial; the canine data are ex vivo (36433867), and the model's T-cell
-  venetoclax exposure is second-hand with an unmeasured free fraction (`LYMPHOMA_STATUS.md:99`).
+  venetoclax exposure is second-hand with an unmeasured free fraction (`LYMPH_NODE_STATUS.md:99`).
 - **Countered in human lymphoma practice?** **Yes -- the most directly mechanism-driven practice in the table.**
   Venetoclax combinations are standard (venetoclax + obinutuzumab in CLL), and in DLBCL venetoclax enters ViPOR
   **specifically as the BCL2 arm** of a five-agent pathway-targeting regimen (38899693). BH3 profiling is used in
@@ -475,7 +475,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   PMID 30238600 (record): CHOP selection up-regulates stem-cell markers, spheroid formation and ALDH -- a
   naive-versus-selected comparison. PMIDs 23167606 and 23820219 (record): the side population is ABCB1/ABCG2-high
   and was **not** reduced by verapamil or fumitremorgin C. ALREADY IN RECORD (`SWEEP_escapes.md:38`;
-  `LYMPHOMA_UNIVERSE.md:62`).
+  `LYMPH_NODE_UNIVERSE.md:62`).
 - **Treated deliberately in dogs?** **Yes -- and this is the single most informative piece of prior art in the
   whole table.** PMID 28357033's **primary endpoint was literally the reduction of CD34/CD117/CD133 lymphoma
   progenitor cells**: 20 dogs, double-blinded, placebo-controlled, neoadjuvant valspodar then doxorubicin, with
@@ -484,13 +484,13 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   peripheral blood, nor in event-free survival or overall survival." So the escape the project's closure turns on
   has already been attacked deliberately in a randomised canine trial, and the attack **did not move the cell
   population it was aimed at**. That is prior art, not a model result, and it is the strongest external support
-  for the record's conclusion that E5 is the hard escape (`LYMPHOMA_STATUS.md:174`, `:238`).
+  for the record's conclusion that E5 is the hard escape (`LYMPH_NODE_STATUS.md:174`, `:238`).
 - **Countered in human lymphoma practice?** **No.** There is no lymphoid-progenitor-directed agent in human
   lymphoma practice. The nearest analogue is allogeneic transplant as cell replacement, which is given for
   disease risk, never because a progenitor population was measured.
 - **Why the canine attempt stopped.** Reasons stated in the sources: ABCB1 inhibition did not deplete the
   population (28357033) and neither verapamil nor fumitremorgin C shifted the side population (23820219). No
-  agent is known to kill it. The project's own agent search reached the same place (`LYMPHOMA_STATUS.md:260`).
+  agent is known to kill it. The project's own agent search reached the same place (`LYMPH_NODE_STATUS.md:260`).
 - **Assayable in practice today?** **Partly -- and more than the record implies.** **CD34 is in the routine canine
   lymphoma flow panel** (paired with class II MHC in the standard eight-tube panel; web), CD34 positivity is
   reported on commercial canine flow reports, and it carries prognostic weight. So a practising oncologist can
@@ -572,7 +572,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
 - **Measured in dogs?** **Overt involvement yes; occult seeding no -- and the record's own open item is exactly
   this.** PMID 6547126 (Couto 1984, *JAVMA*): 8 dogs with CNS lymphosarcoma, seizures and multifocal signs;
   cerebrospinal fluid showed high white-cell counts with abnormal lymphoid cells in **all 8** and high protein in
-  5. `LYMPHOMA_STATUS.md:387` records that `LYMPHOMA_CNS_SEED_FRACTION = 0.05` is labelled "illustrative" in its
+  5. `LYMPH_NODE_STATUS.md:387` records that `LYMPHOMA_CNS_SEED_FRACTION = 0.05` is labelled "illustrative" in its
   own source line, that **no canine occult-seeding measurement exists**, and that the record's "30% CNS
   involvement" is a different quantity. Nothing found in this pass changes that; **no canine prospective study of
   occult CNS seeding was found.**
@@ -580,7 +580,7 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   only ever for established disease.** PMID 6547126: 4 of the 8 dogs received systemic chemotherapy **plus
   intrathecal cytosine arabinoside plus craniospinal irradiation**, "resulting in marked improvement of the
   clinical signs" (1984; no doses, no follow-up -- this is the "one 4-dog 1984 report" of
-  `LYMPHOMA_STATUS.md:324`, now with its PMID). PMID 25041580: intrathecal cytarabine alone or with methotrexate
+  `LYMPH_NODE_STATUS.md:324`, now with its PMID). PMID 25041580: intrathecal cytarabine alone or with methotrexate
   in **112 dogs and 8 cats** with brain or spinal disease, with one generalized tonic-clonic seizure in 120
   animals during anaesthetic recovery, responsive to diazepam; "intrathecal administration ... is a safe
   procedure in dogs and cats". **No canine CNS *prophylaxis* study was found** -- nobody has given a dog
@@ -595,11 +595,11 @@ does not mean the thing is absent from the literature. Sources: PubMed (NCBI); D
   for death; risk of bias "serious", GRADE quality "low"; conclusion: "HD-MTX does not prevent or, at best, only
   slightly reduces the risk of CNS relapse and confers no survival benefit." The *working* anchor is paediatric,
   not adult: in TT16, 598 children received 13-27 intrathecal doses each with no cranial irradiation and CNS
-  relapse was 1.5% (`LYMPHOMA_STATUS.md` K.5). CNS sanctuary is also named as a resistance mechanism in its own
+  relapse was 1.5% (`LYMPH_NODE_STATUS.md` K.5). CNS sanctuary is also named as a resistance mechanism in its own
   right by a human regimen report (36093297).
 - **Why no canine prophylaxis.** **No reason stated in the literature.** Facts in the sources that bear on it:
   canine CNS relapse incidence has not been quantified prospectively; intrathecal dosing in dogs needs anaesthesia
-  or an implanted port (`LYMPHOMA_STATUS.md:374`); and cerebrospinal-fluid cytology is not part of routine
+  or an implanted port (`LYMPH_NODE_STATUS.md:374`); and cerebrospinal-fluid cytology is not part of routine
   staging.
 - **Assayable in practice today?** **Partly, and only once suspected.** Cerebrospinal-fluid collection with
   cytology is available in referral practice and is what both canine series rest on (6547126, 25041580), and MRI
@@ -625,7 +625,7 @@ The closest precedents, and exactly what each covered:
 |---|---|---|---|
 | **ViPOR** -- PMID 38899693, [DOI](https://doi.org/10.1056/NEJMoa2401532) (Melani 2024, *NEJM*); editorial PMID 38899699 "ViPOR's Venom -- Rationally Targeting DLBCL with Precision" | The closest **clinical** precedent. Phase 1b-2, single centre. Framed in its own abstract as "whether targeting multiple survival pathways may be curative in DLBCL is unknown" | **Four or five survival pathways** chosen by mechanism: BCR signalling (ibrutinib, lenalidomide, prednisone), BCL2 (venetoclax), innate immune effector (obinutuzumab). 6 cycles x 21 days, fixed duration. 48 evaluable DLBCL: response 54%, complete 38%, complete responses exclusively in non-GCB and high-grade MYC/BCL2-rearranged disease; circulating tumour DNA undetectable in 33% at end of therapy; 2-year PFS 34%, OS 36% at 40 months' follow-up | **Pathways, not relapse mechanisms.** No efflux, no antigen loss or antigen density, no sanctuary site, no quiescent or progenitor compartment, no antigen-presentation loss, no toxicity-budget ledger, no per-escape coverage claim. It does not state a catalogue size or claim any escape is closed |
 | **Komarova & Wodarz** -- PMID 15980154, [DOI](https://doi.org/10.1073/pnas.0501870102) (*PNAS* 2005); review PMID 16154360 | The **count** argument, and the precedent that predates Bozic/Nowak eLife 2013 | A stochastic framework on measurable parameters (turnover rate, mutant generation rate). Two results this project rests on implicitly: resistance "arises mainly before the start of treatment", and for chronic myeloid leukaemia "a combination of **three** targeted drugs with different specificities might overcome the problem of resistance" | Counts independent mutational routes; **does not enumerate mechanisms**, has no compartments, no potency or toxicity, and is single-driver |
-| **Saputra et al.** -- PMID 29686021, [DOI](https://doi.org/10.1158/0008-5472.CAN-17-1201) (*Cancer Res* 2018) | The precedent that **bears directly on this project's known weakness**, and the one I would read next | Simulated sensitive, singly-resistant and fully-resistant pools under two-drug combinations. At **equal initial efficacy, antagonistic combinations suppressed singly-resistant clones better than synergistic ones**, because synergistic combinations are "inherently fragile toward the development of single resistance" -- "proefficacy" versus "antiresistance" strategies | Two drugs, one abstract resistance axis, no mechanism catalogue. But it names in the literature the same object as the record's recurring "every agent is load-bearing / no redundancy" weakness (`LYMPHOMA_STATUS.md:137`, `:236`) |
+| **Saputra et al.** -- PMID 29686021, [DOI](https://doi.org/10.1158/0008-5472.CAN-17-1201) (*Cancer Res* 2018) | The precedent that **bears directly on this project's known weakness**, and the one I would read next | Simulated sensitive, singly-resistant and fully-resistant pools under two-drug combinations. At **equal initial efficacy, antagonistic combinations suppressed singly-resistant clones better than synergistic ones**, because synergistic combinations are "inherently fragile toward the development of single resistance" -- "proefficacy" versus "antiresistance" strategies | Two drugs, one abstract resistance axis, no mechanism catalogue. But it names in the literature the same object as the record's recurring "every agent is load-bearing / no redundancy" weakness (`LYMPH_NODE_STATUS.md:137`, `:236`) |
 | **Adaptive / evolutionary therapy** (Gatenby, Zhang; prostate) | A different design goal | Containment by dose modulation, retaining sensitive cells to compete with resistant ones; clinical proof-of-principle in metastatic castrate-resistant prostate cancer | Explicitly **not closure**. Not a precedent for "every escape closed", and not applied to lymphoma |
 | **Bozic/Nowak eLife 2013**, [DOI](https://doi.org/10.7554/eLife.00747) | Already known to this project; listed for completeness | Evolutionary dynamics under targeted combination therapy | As above: mutation-count, no mechanism catalogue |
 
@@ -719,7 +719,7 @@ RFC, CD47, CD19, occult CNS seeding.
 **The asymmetry worth recording.** The escapes a veterinary oncologist can see are not the escapes that decide
 the model's closure. Class II MHC, CD34, CD20, TP53 and TRAF3 are purchasable; E5's conjunction, the persister
 state, dCK, XPO1 C528S and occult CNS seeding are not -- and E5 and the CNS seeding fraction are precisely the
-two items the record identifies as carrying the brain arm (`LYMPHOMA_STATUS.md:238`, `:387`). An escape nobody
+two items the record identifies as carrying the brain arm (`LYMPH_NODE_STATUS.md:238`, `:387`). An escape nobody
 can measure is one nobody treats, and the converse also holds here: the one escape that **has** been measured
 and attacked in a randomised canine trial (E5, in 28357033) is the one the model also finds hardest. Nothing in
 this file is an input to a closure claim, and nothing in it changes a grade: it is the prior-art column the

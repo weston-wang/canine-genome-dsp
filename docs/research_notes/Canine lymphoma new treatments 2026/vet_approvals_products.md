@@ -14,7 +14,7 @@ Laverdia (verdinexor, NADA 141-614) moved from conditional to full approval. Thi
   - **Status and sponsor:** FDA full approval for "to treat dogs with lymphoma" (all lymphoma, with no B/T restriction stated). Sponsor is Anivive Lifesciences.
   - **Pathway:** Conditional approval in Jan 2021 under the Minor Use/Minor Species pathway. That conditional approval was renewed four times before full approval. The FDA CVM update is dated 16 Jan 2026 and says FDA "recently granted" the approval — [FDA CVM update](https://www.fda.gov/animal-veterinary/cvm-updates/fda-grants-full-approval-first-oral-treatment-lymphoma-dogs).
   - **US use:** Lawful now as an on-label approved animal drug.
-  - **Record:** ALREADY IN RECORD (`docs/LYMPHOMA_STATUS.md:307`; `docs/universe/SWEEP_legal.md:19`; `src/canine_dsp/lymphoma_sustained.py:205`).
+  - **Record:** ALREADY IN RECORD (`docs/LYMPH_NODE_STATUS.md:307`; `docs/universe/SWEEP_legal.md:19`; `src/canine_dsp/lymphoma_sustained.py:205`).
 - **Date conflict for the Laverdia approval.**
   - Anivive's PR Newswire release announcing the full approval is dated 26 Jun 2026 and gives no approval date — [PR Newswire](https://www.prnewswire.com/news-releases/anivive-lifesciences-announces-fda-approval-of-laverdia-the-first-oral-treatment-of-its-kind-for-canine-lymphoma-302811840.html).
   - The project's own record holds the FOI summary dated 2025-12-18 (`docs/universe/SWEEP_xpo1_cns.md:4`).
@@ -58,7 +58,7 @@ I found no new, conditional or withdrawn USDA licence for a lymphoma-indicated c
   - **Lymphoma data:** None published or announced.
   - **Record:** ALREADY IN RECORD as a program, but its USDA status is marked "UNVERIFIED" (`docs/universe/SWEEP_dog_programs.md:73`). The verification is new.
 - **Merial/Boehringer canine lymphoma DNA vaccine (xenogeneic murine CD20).** Conditional USDA licence in 2015 for large B-cell lymphoma in remission. I found no 2025-2026 change in status. The current-availability source is a secondary summary (AAHA via search snippet) — [AAHA 2026 guidelines](https://www.aaha.org/resources/2026-aaha-oncology-guidelines-for-dogs-and-cats/section-2-whats-new-in-veterinary-oncology/). Record: ALREADY IN RECORD (`docs/universe/SWEEP_dog_programs.md:62`).
-- **Blontress (AT-004).** Discontinued 2017. I found no revival. Record: ALREADY IN RECORD (`docs/LYMPHOMA_UNIVERSE.md:451`; `docs/universe/SWEEP_legal.md:29`).
+- **Blontress (AT-004).** Discontinued 2017. I found no revival. Record: ALREADY IN RECORD (`docs/LYMPH_NODE_UNIVERSE.md:451`; `docs/universe/SWEEP_legal.md:29`).
 - **Elanco anti-CD20 (1E4-cIgGB; patent name K9LO-133).**
   - Patents assigned to Elanco US describe a chimeric canine anti-CD20 for B-cell NHL — [Justia US 10941206](https://patents.justia.com/patent/10941206).
   - I found no 2025-2026 regulatory filing, conditional licence or launch.
@@ -89,7 +89,7 @@ None of the companies named or found has a lymphoma product at approval or launc
   - Regimen: chemotherapy + an unnamed anti-CD20 antibody + one of KPT-9274, RV1001 or TAK-981. More than 70 dogs enrolled.
   - News of 11 Feb 2026 reports one dog in remission 5 years after diagnosis (TAK-981 arm) — [Tufts news](https://vet.tufts.edu/news-events/news/german-shepherd-clinical-trial-still-remission-five-years-after-lymphoma-diagnosis).
   - Status: completed or ongoing academic trial. Single anecdote; no regulatory status.
-  - Record: RV1001 ALREADY IN RECORD (`docs/LYMPHOMA_UNIVERSE.md:25`). TAK-981 (subasumstat), KPT-9274 and this Tufts trial are NOT IN RECORD (grep returned nothing).
+  - Record: RV1001 ALREADY IN RECORD (`docs/LYMPH_NODE_UNIVERSE.md:25`). TAK-981 (subasumstat), KPT-9274 and this Tufts trial are NOT IN RECORD (grep returned nothing).
 - **Penn tandem CD19/CD20 canine CAR-T (Atherton/Mason).**
   - Preclinical; an AKC-CHF grant ran Feb 2024 to Jan 2026 — [AKC-CHF 3194](https://www.akcchf.org/research/research-portfolio/3194.html).
   - Record: ALREADY IN RECORD (`docs/universe/SWEEP_dog_programs.md:6-7`; PMID 42480604).
@@ -150,12 +150,12 @@ I found no new veterinary radiopharmaceutical approval, and no canine lymphoma r
 
 | Item | Date | Regulator | Status | Label / indication | US vet can use now? | Post-sweep? | Record |
 |---|---|---|---|---|---|---|---|
-| Laverdia (verdinexor) NADA 141-614 | FOI 2025-12-18; FDA announcement 2026-01-16; Anivive PR 2026-06-26 | FDA CVM | Full approval (from 2021 MUMS conditional) | Lymphoma in dogs | Yes, on-label | No | ALREADY (`LYMPHOMA_STATUS.md:307`; `SWEEP_legal.md:19`); date inconsistent at `SWEEP_dog_programs.md:65` |
+| Laverdia (verdinexor) NADA 141-614 | FOI 2025-12-18; FDA announcement 2026-01-16; Anivive PR 2026-06-26 | FDA CVM | Full approval (from 2021 MUMS conditional) | Lymphoma in dogs | Yes, on-label | No | ALREADY (`LYMPH_NODE_STATUS.md:307`; `SWEEP_legal.md:19`); date inconsistent at `SWEEP_dog_programs.md:65` |
 | Laverdia US commercial availability | 2026-09-23 | — (Dechra launch) | Marketed | as above | Yes | No (just before) | NOT IN RECORD (launch) |
 | Laverdia ex-US filings | 2026-06-26 | AU/BR/CA/EU/JP/UK | Announced intent | — | n/a | No | NOT IN RECORD |
 | Tanovea (rabacfosadine) NADA 141-545 | no change found | FDA CVM | Full (2021) | Lymphoma in dogs | Yes | No | ALREADY (`SWEEP_legal.md:26`) |
 | ELIAS Cancer Immunotherapy | 2025-03-19 | USDA CVB | Full approval, autologous prescription product | Osteosarcoma (company says other cancers allowed) | Legally yes under the APP framework; no lymphoma data | No | ALREADY as program (`SWEEP_dog_programs.md:73`, marked UNVERIFIED); USDA status now verified |
-| Blontress | — | USDA | Discontinued 2017 | B-cell lymphoma | No | No | ALREADY (`LYMPHOMA_UNIVERSE.md:451`) |
+| Blontress | — | USDA | Discontinued 2017 | B-cell lymphoma | No | No | ALREADY (`LYMPH_NODE_UNIVERSE.md:451`) |
 | Elanco 1E4 / K9LO-133 anti-CD20 | no change | — | Investigational | B-cell | No | No | ALREADY (`SWEEP_exists.md:63`) |
 | UGA oral IVP, large B-cell, field trial | undated, OPEN | — | In trial | — | Only via trial enrolment | Unknown | NOT IN RECORD (likely BI705564, `SWEEP_tcell_agents.md:37`) |
 | Tufts anti-CD20 + TAK-981 / KPT-9274 / RV1001 | news 2026-02-11 | — | Academic trial | DLBCL | Only via trial | No | RV1001 ALREADY; TAK-981, KPT-9274 NOT IN RECORD |

@@ -14,7 +14,7 @@ User's bar, quoted verbatim: "real data OR a rigorous/scientifically sound model
 
 ## 0a. Record check (CLAUDE.md rule 1): already covered vs new
 
-Already recorded in `docs/LYMPHOMA_STATUS.md` (branch `claude/duplicate-codex-prefix-branch-lt1qh6`), not new: dTERT 20531395 (13/14 responders, >97.8 vs 37 wk), 23902422 (>76.1 vs 29.3 wk), Tel-eVax 30537967 (OS 64.5 wk, no control), hGM-CSF CLDC negative 19754780, DC lysate no DTH 17917377, reviews 41006003 and 26545847; the statement that vaccine is an omission, not a settled exclusion.
+Already recorded in `docs/LYMPH_NODE_STATUS.md` (branch `claude/duplicate-codex-prefix-branch-lt1qh6`), not new: dTERT 20531395 (13/14 responders, >97.8 vs 37 wk), 23902422 (>76.1 vs 29.3 wk), Tel-eVax 30537967 (OS 64.5 wk, no control), hGM-CSF CLDC negative 19754780, DC lysate no DTH 17917377, reviews 41006003 and 26545847; the statement that vaccine is an omission, not a settled exclusion.
 New in this sweep (not in the record): the PFS null in 23902422; Tel-eVax 94% dead at up to 277 wk; APAVAC RCT and 300-dog series with 1/2/3-year survival and the flat tail; CD40-B control-arm durable fraction; LMI microbeads; TERT biology in dog and human B cells; human idiotype/DC/in-situ/neoantigen data; historic-control failure cases; kill-rate transfer logic; list of searches with no hits.
 
 ## 1. Platform-by-platform

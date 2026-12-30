@@ -9,7 +9,7 @@ Status: COMPLETE (written progressively, final 2026-10-01). All 127 PMIDs cited 
 - "keep going by more research or modeling to fully close every mechanism and escape then. I know car t has human results for CNS"
 - Not asked: "demonstrated in dogs" (user knows it is unmet; not reported as a finding).
 
-Record check (CLAUDE.md rule 1): `docs/LYMPHOMA_STATUS.md` on origin/claude/duplicate-codex-prefix-branch-lt1qh6 lists CAR-T properties as ASSUMED ("CD20 CAR-T in vivo" potency, CNS access, CSF persistence) and canine CAR-T persistence 14-50 days (PMID 32002286, 35898541). No human CAR-T numbers are recorded there. So everything below is "not covered" in the record.
+Record check (CLAUDE.md rule 1): `docs/LYMPH_NODE_STATUS.md` on origin/claude/duplicate-codex-prefix-branch-lt1qh6 lists CAR-T properties as ASSUMED ("CD20 CAR-T in vivo" potency, CNS access, CSF persistence) and canine CAR-T persistence 14-50 days (PMID 32002286, 35898541). No human CAR-T numbers are recorded there. So everything below is "not covered" in the record.
 
 Search note: the PubMed MCP maps the bare string "CAR T" to an author tag and returns 0; use "CAR-T" or "chimeric antigen receptor".
 

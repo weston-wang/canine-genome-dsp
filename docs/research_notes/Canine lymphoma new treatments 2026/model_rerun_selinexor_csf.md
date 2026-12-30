@@ -42,7 +42,7 @@ test was run, so it needed BOTH inputs.
 | 2.5 nM (canine, secondary citation) | 14 d | 409 d = 29 doses | 231 d = 16 doses | 567 d = 40 | 241 d = 17 |
 
 Canine precedent for repeated intrathecal dosing: subcutaneous CSF ports dosed every other week for 8-11 months, 20-28 doses
-(already in the record, `LYMPHOMA_UNIVERSE.md` K.6).
+(already in the record, `LYMPH_NODE_UNIVERSE.md` K.6).
 
 - **T-cell brain: still closes inside canine precedent** at every IC50: 24 doses every 10 days at the pessimistic IC50,
   17 doses every 14 days at the central one. Verdinexor's brain reach no longer matters for it (same window at access 0).

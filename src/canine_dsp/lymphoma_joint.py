@@ -90,7 +90,7 @@ def joint_report(ip: str, prefixes, *, kill: float = CENTRAL["kill"], duty: floa
             "margins": margins}
 
 
-#: The B-cell programs found by the search at the central human-grounded inputs (see docs/LYMPHOMA_UNIVERSE.md section E).
+#: The B-cell programs found by the search at the central human-grounded inputs (see docs/LYMPH_NODE_UNIVERSE.md section E).
 B_PROGRAMS = {
     "B-cell, 7 agents": ("anti-CD20 monoclonal antibody", "hydroxychloroquine", "persistence-engineered",
                          "autologous tumour vaccine", "panobinostat", "continuous intrathecal",
@@ -163,7 +163,7 @@ def clock_table(ip: str, prefixes, *, kill: float = CENTRAL["kill"], duty: float
     return out
 
 
-#: Programs built only from agents that exist today (licensed, off-label, or in dog trials; docs/LYMPHOMA_UNIVERSE.md section F).
+#: Programs built only from agents that exist today (licensed, off-label, or in dog trials; docs/LYMPH_NODE_UNIVERSE.md section F).
 EXISTING_PROGRAMS = {
     "B": ("anti-CD20 monoclonal antibody", "hydroxychloroquine", "verdinexor", "allogeneic DLA", "cytarabine ocfosfate"),
     "T": ("prednisolone (glucocorticoid)", "hydroxychloroquine", "verdinexor", "allogeneic DLA", "cytarabine ocfosfate",
@@ -198,7 +198,7 @@ READINESS = {
 }
 
 #: The programs that close body AND brain at the LOW (pessimistic) human-grounded inputs, found by direct evaluation and by the
-#: exhaustive brain search (docs/LYMPHOMA_UNIVERSE.md section G). The redundancy is deliberate: two independent antigen-directed
+#: exhaustive brain search (docs/LYMPH_NODE_UNIVERSE.md section G). The redundancy is deliberate: two independent antigen-directed
 #: routes (antibody + CAR-T + engager for B) so that no single agent is load-bearing.
 NEAR_FUTURE_PROGRAMS = {
     "B": ("anti-CD20 monoclonal antibody", "anti-CD20 monoclonal antibody, intra", "hydroxychloroquine", "verdinexor",
@@ -233,7 +233,7 @@ DOG_STATUS = {
     "continuous intrathecal": ("practice", "intrathecal cytarabine/methotrexate used clinically in dogs; no continuous-infusion data"),
 }
 
-#: B-cell program using only agents that exist for dogs or have a dog program (no engager, no CSF route): see docs/LYMPHOMA_UNIVERSE.md section H.
+#: B-cell program using only agents that exist for dogs or have a dog program (no engager, no CSF route): see docs/LYMPH_NODE_UNIVERSE.md section H.
 DOG_PROGRAM_PROGRAMS = {
     "B": ("anti-CD20 monoclonal antibody", "hydroxychloroquine", "verdinexor", "allogeneic DLA", "cytarabine ocfosfate", "persistence-engineered"),
 }

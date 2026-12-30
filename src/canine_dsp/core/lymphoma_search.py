@@ -5,7 +5,7 @@ This is the search the object model was built for. Coverage is DERIVED from mech
 delivery is priced per compartment, and the combination is SEARCHED rather than proposed. Every
 table here is re-derived by tests/test_lymphoma_search.py rather than pinned as prose.
 
-See docs/LYMPHOMA_DURABLE_RESPONSE.md section 11.
+See docs/LYMPH_NODE_DURABLE_RESPONSE.md section 11.
 """
 
 from __future__ import annotations

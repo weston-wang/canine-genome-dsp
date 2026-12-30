@@ -14,7 +14,7 @@ down**. It is graded TRANSFERRED or DERIVED, never MEASURED.
 Evidence from other tumours (meningioma, glioma, nasal), other species and the systemic TBI setting is labelled indirect.
 
 ## 0. Record check (what was already there, and where)
-- ALREADY IN RECORD (`SWEEP_rt2.md` Q1.1-Q1.4, `LYMPHOMA_UNIVERSE.md` K.5): the canine focal brain standard of 40 Gy / 10 x 4 Gy
+- ALREADY IN RECORD (`SWEEP_rt2.md` Q1.1-Q1.4, `LYMPH_NODE_UNIVERSE.md` K.5): the canine focal brain standard of 40 Gy / 10 x 4 Gy
   (PMIDs 42304866, 41420297, 35775129), 50 Gy / 20 x 2.5 Gy (41588441), and 35-52.5 Gy at 2.5-4 Gy per fraction (16355679). No severe
   late toxicity was seen in these series. The record also has the canine dose-volume constraints Brain-GTV V32Gy <= 13 cm^3 and
   whole-brain gEUD <= 30 Gy (41420297), and the comparison "23.4 Gy = 44.5 Gy2 BED = 37-40% of the dog routine". On the cord it has

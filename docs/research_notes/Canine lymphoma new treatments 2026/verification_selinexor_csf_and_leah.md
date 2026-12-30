@@ -4,7 +4,7 @@ Access date for every web source below: **2026-10-31** unless stated. Pages fetc
 
 **What the record already held (checked before searching):**
 - `docs/universe/SWEEP_xpo1_cns.md` line 52 listed "selinexor CSF concentrations" as **Not found**. It records selinexor total brain:plasma of 0.60-0.72 in mouse, rat and monkey (PMID 27323910), human enhancing-GBM resected tumour 0.09 (PMID 34728525), and the rodent microdialysis methods paper PMID 40286321, which reports no Kp,uu.
-- `docs/universe/SWEEP_dog_programs.md` lines 12 and 30, and `docs/LYMPHOMA_UNIVERSE.md` line 340: the UMN (Henson) xenogeneic CD20 CAR-T page read **ON HOLD** on 2026-10-04, and the Missouri "LEAH xCAR-T" page also read **ON HOLD** on 2026-10-04.
+- `docs/universe/SWEEP_dog_programs.md` lines 12 and 30, and `docs/LYMPH_NODE_UNIVERSE.md` line 340: the UMN (Henson) xenogeneic CD20 CAR-T page read **ON HOLD** on 2026-10-04, and the Missouri "LEAH xCAR-T" page also read **ON HOLD** on 2026-10-04.
 
 Both findings below **update** those records. The selinexor CSF number is new to the record; the trial status has changed.
 

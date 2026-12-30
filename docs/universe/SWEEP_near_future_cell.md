@@ -3,7 +3,7 @@
 Date 2026-10-02. Task: agent_nearfuture_cell. Written incrementally (partial output is valid).
 Readiness: A licensed/available for dogs; B clinical-stage in dogs; C clinical-stage in humans with a stated path to dogs; D preclinical only; E no evidence of mechanism.
 Bar (user, CLAUDE.md): "real data OR a rigorous model"; transfer from another species acceptable if justified in writing; near-future therapies allowed if human and/or canine clinical-stage evidence exists. "No dog data" is NOT counted as a gap.
-Labels: "already in record (where)" vs "NEW". Record = docs/LYMPHOMA_UNIVERSE.md sections E, F; docs/universe/SWEEP_cart_human.md, SWEEP_cart_kill.md, SWEEP_bispecific.md (and SWEEP_hct_model.md, SWEEP_regional.md, SWEEP_exists.md where cited).
+Labels: "already in record (where)" vs "NEW". Record = docs/LYMPH_NODE_UNIVERSE.md sections E, F; docs/universe/SWEEP_cart_human.md, SWEEP_cart_kill.md, SWEEP_bispecific.md (and SWEEP_hct_model.md, SWEEP_regional.md, SWEEP_exists.md where cited).
 Method note: PubMed via MCP and NCBI E-utilities (abstract text read); PMC full text where stated; web pages where stated (grade WEB = not peer reviewed). Shared scratchpad: other agents overwrite generic helper names, so my helpers are in scratchpad/nfc/.
 
 ---------------------------------------------------------------------

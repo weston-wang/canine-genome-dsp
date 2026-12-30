@@ -9,9 +9,9 @@ No files in the repo were changed or committed.
 User's bar, verbatim: "real data OR a rigorous/scientifically sound model; a transferred input (other species/disease/class mechanism) is acceptable IF the transfer is justified in writing. Unsupported numbers are just 'assumed'." Also "assuming early detection", "10+ years of durability". Graded against exactly that. I do not grade against "demonstrated in dogs".
 
 Record check (`origin/claude/duplicate-codex-prefix-branch-lt1qh6`, docs + src):
-- ALREADY COVERED: TBI+transplant as one OUTCOME-graded entry (`LYMPHOMA_COVERAGE_LEDGER.md` l.133); PMIDs 22882500, 24467413, 34950726, 38695516 and TRM as a competing hazard (`LYMPHOMA_DURABLE_RESPONSE.md` s5 route 7, s6); radiation potency DERIVED by LQ from canine lymphoid-line SF2/SF5 (PMID 27257868; `lymphoma_grounded_inputs.py` RT_SURVIVAL); chemo-selected stem-like cells as a variant of the persister (PMID 30238600, 23820219; ledger l.80); half-body irradiation (PMID 19627472, 42525883); CD20 CAR-T persistence 14-50 d (PMID 35898541).
+- ALREADY COVERED: TBI+transplant as one OUTCOME-graded entry (`LYMPH_NODE_COVERAGE_LEDGER.md` l.133); PMIDs 22882500, 24467413, 34950726, 38695516 and TRM as a competing hazard (`LYMPH_NODE_DURABLE_RESPONSE.md` s5 route 7, s6); radiation potency DERIVED by LQ from canine lymphoid-line SF2/SF5 (PMID 27257868; `lymphoma_grounded_inputs.py` RT_SURVIVAL); chemo-selected stem-like cells as a variant of the persister (PMID 30238600, 23820219; ledger l.80); half-body irradiation (PMID 19627472, 42525883); CD20 CAR-T persistence 14-50 d (PMID 35898541).
 - NOT COVERED (new here): allogeneic DLA-identical HCT outcome (PMID 35789057); the canine lymphoid-progenitor paper (PMID 21777289); TBI dose-escalation showing no relapse benefit (PMID 3887690, 3901841); radiation-chimera second-cancer risk (PMID 6355021); human AATT allo-vs-auto data (PMID 39270145); MSC / iPSC / NK / iNKT status in dogs; 211At anti-CD45 conditioning; GVHD in dog haplo-HCT.
-- CORRECTION to the record: `LYMPHOMA_DURABLE_RESPONSE.md` s3 says Gareau 2021 "reached their cure fraction by adding adoptive T-cell therapy" and the layman page says "the immune step is what carries it". The paper itself concludes the opposite: ACT "does not provide a clinical benefit over CHOP chemotherapy and autoPBHSCT alone" (DFI 199.5 vs 565 d, p=0.567; OS 752 vs 531 d, p=0.72; historical n=15; no randomisation). The 40% (4/10) is a cure fraction of the transplant cohort, not evidence that ACT contributes. Full text read.
+- CORRECTION to the record: `LYMPH_NODE_DURABLE_RESPONSE.md` s3 says Gareau 2021 "reached their cure fraction by adding adoptive T-cell therapy" and the layman page says "the immune step is what carries it". The paper itself concludes the opposite: ACT "does not provide a clinical benefit over CHOP chemotherapy and autoPBHSCT alone" (DFI 199.5 vs 565 d, p=0.567; OS 752 vs 531 d, p=0.72; historical n=15; no randomisation). The 40% (4/10) is a cure fraction of the transplant cohort, not evidence that ACT contributes. Full text read.
 
 ## 1. Bottom line (strength stated per item)
 
@@ -256,7 +256,7 @@ Dormancy: TBI and alloreactive T cells are the only stem-cell-linked mechanisms 
 ## 10. Suggested follow-up (for the user's decision, not done)
 
 1. Add `allogeneic DLA-identical HCT (2 x 4 Gy)` as a separate catalogue object with outcome-only grade, persistence unlimited, mismatch/MHC escapes left open. Do not call it closure.
-2. Correct the Gareau/ACT sentence in `LYMPHOMA_DURABLE_RESPONSE.md` and the layman page.
+2. Correct the Gareau/ACT sentence in `LYMPH_NODE_DURABLE_RESPONSE.md` and the layman page.
 3. Change the TBI agent: pulse form (not 14-day rate) and a cap on credited kill above about 10 Gy; state the failed-LQ check in the ledger.
 4. Add modern TRM (7%; 8-13%) and a second-cancer hazard for long horizons (5x relative risk in dogs, PMID 6355021).
 5. Ask the NCSU group (not literature) for 5- and 10-year status of the first-remission alloHCT and autoHCT cohorts; that is the only way to replace the 2-year definition.

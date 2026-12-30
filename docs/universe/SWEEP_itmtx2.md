@@ -1,5 +1,5 @@
 # IT-MTX derivation sweep 2 (agent notes, 2026-10-06) -- extends docs/universe/SWEEP_nm600_itmtx.md
-Record check basis: SWEEP_nm600_itmtx.md sections B + DERIVATION; LYMPHOMA_UNIVERSE.md J.2/J.3, K.2/K.3.
+Record check basis: SWEEP_nm600_itmtx.md sections B + DERIVATION; LYMPH_NODE_UNIVERSE.md J.2/J.3, K.2/K.3.
 Already in record: 28992489 (title/abstract only, NO numbers), 31561563 (secondary 2-3 nM), 6109397 (ID50 118/122/28 nM),
 581360 (dog cisternal t1/2 5.20 h), 25041580 (112 dogs safety), 37732143 (dog IT case, 2.5 mg MTX), 2809687 (human intra-Ommaya),
 9347977, 38416167, 31657981, 39269476, 9920857, 36230611, 25017328, 32989105.

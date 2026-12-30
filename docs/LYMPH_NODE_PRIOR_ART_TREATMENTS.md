@@ -9,8 +9,8 @@ project record. Where a paper is quoted, the quote is from the abstract or the P
 statements are labelled WEB.
 
 **Record check (CLAUDE.md rule 1).** Every row below is labelled **ALREADY IN RECORD (file:line)** or **NEW**. The files
-grepped were `docs/LYMPHOMA_UNIVERSE.md`, `docs/LYMPHOMA_STATUS.md`, `docs/LYMPHOMA_COVERAGE_LEDGER.md`,
-`docs/LYMPHOMA_DURABLE_RESPONSE.md`, `docs/universe/*.md`, `docs/research_notes/**`, `docs/reports/**` and `src/`.
+grepped were `docs/LYMPH_NODE_UNIVERSE.md`, `docs/LYMPH_NODE_STATUS.md`, `docs/LYMPH_NODE_COVERAGE_LEDGER.md`,
+`docs/LYMPH_NODE_DURABLE_RESPONSE.md`, `docs/universe/*.md`, `docs/research_notes/**`, `docs/reports/**` and `src/`.
 Grep was by PMID **and** by keyword, per rule 10.
 
 **Success criteria this document is graded against (user's words, verbatim).** "make sure every mechanism and every
@@ -95,7 +95,7 @@ failure as a single agent.**
   PO q24h × 7 d then 20 mg/m² q24h. "**Median overall survival time was 50 days (95% CI, 41 to 59 days)**"; survival
   associated with substage and immunophenotype; "**No variables were predictive of long-term (> 120 days) survival.**"
   PMID 34125606, [doi 10.2460/javma.259.1.62](https://doi.org/10.2460/javma.259.1.62).
-  **ALREADY IN RECORD** (`docs/universe/SWEEP_growth_bar.md:23`; `docs/LYMPHOMA_UNIVERSE.md:317`).
+  **ALREADY IN RECORD** (`docs/universe/SWEEP_growth_bar.md:23`; `docs/LYMPH_NODE_UNIVERSE.md:317`).
 - 992-dog pathology cohort with treatment stratified as "absence of treatment, chemotherapy with or without
   hydroxydaunorubicin, and **only prednisone**"; prednisone-only medians are not broken out in the abstract.
   PMID 23444036, [doi 10.1177/0300985813478210](https://doi.org/10.1177/0300985813478210). **NEW**.
@@ -113,7 +113,7 @@ every canine CHOP-type backbone.**
 | prednisolone + **cytarabine CRI** | CEOP (cyclophosphamide, epirubicin, vincristine, **prednisolone**) + a single cytarabine CRI, dogs with BM or CNS involvement. PMID 31769013, [doi 10.1111/avj.12895](https://doi.org/10.1111/avj.12895) | **n = 26** | toxicity study: GI toxicity 65.3%, grade III/IV 19.2%; neutropenia 34.6%; no efficacy endpoint reported | **ALREADY IN RECORD** (`docs/universe/SWEEP_exists.md:41`, `SWEEP_cnsregimens.md:143`) |
 | prednisolone + **cytarabine 5-day CRI** | VCAA ± ara-C 150 mg/m²/day IV CRI × 5 consecutive days, stage V (BM-involved) lymphoma: CR 8/9 (ara-C) vs 2/8 (p < 0.01); **median survival 243 d (73–635) vs 72.5 d (6–174), p < 0.001**. PMID 19178667, [doi 10.1111/j.1476-5829.2007.00141.x](https://doi.org/10.1111/j.1476-5829.2007.00141.x) | **n = 17** | the strongest canine evidence that adding cytarabine CRI to a multi-agent backbone helps. (VCAA = vincristine, cyclophosphamide, adriamycin, asparaginase; prednisolone is part of the protocol family but the abstract does not itemise it — flagged as not fully verified) | **NEW** |
 | prednisolone + **intrathecal cytarabine + intrathecal methotrexate** | one dog: modified L-LOP (includes prednisolone) + systemic cytarabine, then IT cytarabine + methotrexate in the cisterna magna with **systemic dexamethasone**. PMID 37732143, [doi 10.3389/fvets.2023.1209935](https://doi.org/10.3389/fvets.2023.1209935) | **n = 1** | CNS remission 3.5 weeks; euthanised 9 weeks after diagnosis | **ALREADY IN RECORD** (`docs/universe/SWEEP_exists.md:106`, `SWEEP_itmtx2.md:4`) |
-| prednisolone + **half-body RT (head in field)** | L-CHOP (**P = prednisone**) + low-dose-rate sequential HBRT. PMID 42525883, [doi 10.1093/jvimsj/aalag144](https://doi.org/10.1093/jvimsj/aalag144) | **n = 75 vs 115 controls** | PFS 532 d vs 296 d; OS 752 d vs 457 d (p < .0001) | **ALREADY IN RECORD** (`docs/LYMPHOMA_STATUS.md`; `SWEEP_exists.md:120`) |
+| prednisolone + **half-body RT (head in field)** | L-CHOP (**P = prednisone**) + low-dose-rate sequential HBRT. PMID 42525883, [doi 10.1093/jvimsj/aalag144](https://doi.org/10.1093/jvimsj/aalag144) | **n = 75 vs 115 controls** | PFS 532 d vs 296 d; OS 752 d vs 457 d (p < .0001) | **ALREADY IN RECORD** (`docs/LYMPH_NODE_STATUS.md`; `SWEEP_exists.md:120`) |
 | prednisolone + **half-body RT** (second protocol) | CHOP or MOPP + 4 Gy × 2 cranial then 4 Gy × 2 caudal. PMID 40088118, [doi 10.1111/vco.13050](https://doi.org/10.1111/vco.13050) | **n = 14 vs 11** | median PFI 1143 d vs 316 d; median ST 1924 d vs 566 d | **ALREADY IN RECORD** (`SWEEP_rt2.md`, `SWEEP_exists.md:122`) |
 | prednisolone + **allogeneic DLA-identical HCT** | induction was "multiagent chemotherapy such as CHOP" before alloHCT; conditioning itself was TBI + cyclosporine, no prednisolone. PMID 35789057, [doi 10.1111/vco.12847](https://doi.org/10.1111/vco.12847) | n = 15 | prednisolone is pre-transplant induction only, not concurrent | **ALREADY IN RECORD** (`SWEEP_hct_model.md:19`) |
 | prednisolone + **verdinexor** | permitted adjunct in two verdinexor studies (see §1) | n ≤ 8 reported | not analysed separately | **NEW** |
@@ -160,7 +160,7 @@ intrathecal methotrexate.**
 - cytarabine CRI + prednisolone-containing multi-agent chemotherapy: PMIDs 19178667 and 31769013 above.
 - cytarabine (IT, not CRI) + **intrathecal methotrexate**: PMID 25041580 (112 dogs + 8 cats, "cytosine arabinoside
   alone or in combination with methotrexate", one generalised seizure in 120 animals) and PMID 37732143 (n = 1).
-  **ALREADY IN RECORD** (`docs/LYMPHOMA_STATUS.md`; `SWEEP_itmtx2.md:72`, `:4`).
+  **ALREADY IN RECORD** (`docs/LYMPH_NODE_STATUS.md`; `SWEEP_itmtx2.md:72`, `:4`).
 - cytarabine CRI + **half-body or whole-brain RT**: **NOT FOUND**. **NEW (negative)**.
 - cytarabine CRI + **verdinexor / hydroxychloroquine / romidepsin / allogeneic HCT**: **NOT FOUND** in dogs.
   (Cytarabine is not part of any published canine transplant conditioning; canine conditioning is TBI, high-dose
@@ -252,7 +252,7 @@ route are **extra-label** (preservative-free product required). **NEW**.
   "HCQ alone was well tolerated with only mild lethargy and gastrointestinal-related adverse events. The **overall
   response rate (ORR) for dogs with lymphoma was 93.3%**, with **median progression-free interval (PFI) of 5 mo.**
   Pharmacokinetic analysis revealed a **100-fold increase in HCQ in tumors compared with plasma.**"
-  **ALREADY IN RECORD** (`docs/universe/SWEEP_modalities.md:29`; `docs/LYMPHOMA_COVERAGE_LEDGER.md:129`).
+  **ALREADY IN RECORD** (`docs/universe/SWEEP_modalities.md:29`; `docs/LYMPH_NODE_COVERAGE_LEDGER.md:129`).
 
 **Combination with the other seven — NONE.** The published canine combination is **HCQ + doxorubicin**, and doxorubicin
 is not one of the eight. No canine publication pairs HCQ with verdinexor, prednisolone, cytarabine, intrathecal
@@ -312,7 +312,7 @@ increase and QT signal. **NEW — and this is the single most consequential new 
 programme**, because it is a species-specific, mechanism-level objection to the romidepsin arm that the record's
 transfer derivation does not account for. It is recorded here as prior art; what it implies for the model is for the
 model's own grading to decide (the record already notes romidepsin is "**Not load-bearing (checked)**",
-`docs/LYMPHOMA_STATUS.md:309`, so no closure currently rests on it).
+`docs/LYMPH_NODE_STATUS.md:309`, so no closure currently rests on it).
 
 **Lawful status for a US vet: FDA-approved human drug, extra-label.** The relapsed/refractory PTCL indication was
 withdrawn in 2021–22 after Ro-CHOP missed its endpoint, but romidepsin remains approved and marketed for **cutaneous**
@@ -657,4 +657,4 @@ dog-measured CSF volume and dog-measured t½, `SWEEP_itmtx2.md:76-118`), the rad
 line radiosensitivity with a transferred in-vivo factor, `SWEEP_hct_model.md:255-258`), and the allograft effect
 (OUTCOME-calibrated from the 15-dog plateau, `SWEEP_hct_model.md:229-246`). The one item in this document that is new
 *evidence against* a component rather than absence of evidence is the canine cardiotoxicity history of romidepsin, and
-the record already records romidepsin as not load-bearing (`docs/LYMPHOMA_STATUS.md:309`).
+the record already records romidepsin as not load-bearing (`docs/LYMPH_NODE_STATUS.md:309`).
