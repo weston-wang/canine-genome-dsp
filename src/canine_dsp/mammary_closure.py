@@ -139,6 +139,62 @@ def break_even_table() -> str:
     return "\n".join(out)
 
 
+def what_the_innate_arm_would_have_to_deliver(programme: tox.Programme | None = None,
+                                             n: int = 2000) -> dict:
+    """What a CD47-blockade-style innate agent would have to kill at, to close the shortfall.
+
+    The agent is in the catalogue with NO kill term, because its only quantified result is a
+    combination whose partner cannot be supplied in this disease (see the agent's note). Asserting
+    a rate for it would be the repeated mistake this project has recorded: an assumed rate instantly
+    becomes the best answer to everything. So this function runs the question the other way round
+    and reports the REQUIREMENT, which needs no rate at all.
+
+    Two things make the requirement a fair question rather than a rhetorical one. Its effector is
+    innate, so it is not defeated by the three escapes that switch off the T cell -- that is in the
+    agent's `not_defeated_by` and is a structural fact, not an effect size. And its organ charge is
+    the marrow, which this programme has largely spent on nothing else, so there is budget for it.
+    """
+    programme = programme or RECORDED
+    need = kill_required()["kappa needed"]
+    have = what_the_catalogue_supplies(programme)["kappa delivered"]
+    gap = need - have
+    agent = cat.agent("cd47_blockade")
+    rng = np.random.default_rng(11)
+    fits = 0.0
+    for dose in (1.0, 0.9, 0.8, 0.75, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1):
+        trial = tox.Programme(programme.key + " + the innate agent",
+                              {**programme.doses, agent.key: dose})
+        if tox.gate(trial, np.random.default_rng(11), n)["passes at the central estimate"]:
+            fits = dose
+            break
+    with_it = tox.Programme(programme.key + " + the innate agent",
+                            {**programme.doses, agent.key: 1.0})
+    g = tox.gate(with_it, rng, n)
+    return {
+        "kappa the closure needs": need,
+        "kappa the catalogue delivers": have,
+        "kappa this one agent would have to add": gap,
+        "as a multiple of everything else combined": gap / have if have else float("inf"),
+        "largest dose of it the whole-course budget allows": fits,
+        # Kill linear in dose fraction is this line's conservative convention, so a dose cut
+        # raises the kill-per-full-dose the agent would need by exactly its reciprocal.
+        "kappa it would need at full dose, given that cut": gap / fits if fits else float("inf"),
+        "does the budget have room for it at full dose": g["passes at the central estimate"],
+        "binding organ once it is added at full dose": g["binding organ"],
+        "worst load once it is added at full dose": g["worst load"],
+        "escapes it is not defeated by": tuple(k for k, _ in agent.not_defeated_by),
+        "is its rate known": False,
+        "why the rate is not asserted": agent.note.split(". ")[0] + ".",
+        "what would settle it": "a single-agent response or survival measurement of CD47 blockade "
+                                "in a dog with a solid tumour -- the reagent exists and has been "
+                                "given to mice carrying canine cells, so this is a trial that can "
+                                "be run, not a molecule that has to be invented. Failing that, an "
+                                "antigen on this tumour with a measured prevalence, to supply the "
+                                "eat-me signal the mechanism needs; the one measured candidate in "
+                                "this disease is IGF1R at 41%.",
+    }
+
+
 def what_is_missing() -> tuple[dict, ...]:
     """Named, computed statements of what this line does not have. Not a list of absences.
 
@@ -163,15 +219,44 @@ def what_is_missing() -> tuple[dict, ...]:
          "because": es.route_or_effector_note("natural-killer-cell killing"),
          "which code path would change": "mammary_escapes.ROUTES would gain a route, and every "
                                          "cell count in the record would change with it."},
-        {"what": "an escape specific to macrophage phagocytosis",
-         "state": "NOT ENUMERATED",
-         "because": es.route_or_effector_note("macrophage phagocytosis"),
-         "which code path would change": "mammary_escapes.ROUTES, as above."},
+        {"what": "a single-agent kill rate for CD47 blockade in a dog",
+         "state": "NO RATE IN ANY DOG",
+         "because": "The agent is in the catalogue and its target escape is now enumerated (C7), "
+                    "but its only quantified result is a COMBINATION in mice carrying canine "
+                    "lymphoma cells, and the partner is an antibody against CD20, a lineage "
+                    "antigen a mammary carcinoma does not carry. Asserting a single-agent rate "
+                    "would transfer the partner's contribution too. The requirement is reported "
+                    "instead: it would have to add 0.82 on its own, about 1.6 times everything "
+                    "else in the catalogue combined, and the whole-course budget allows it at "
+                    "0.8 of dose, so about 1.03 at full dose. Not impossible; entirely "
+                    "unmeasured.",
+         "which code path would change": "mammary_closure.what_the_innate_arm_would_have_to_"
+                                         "deliver() would be replaced by a kill_key on "
+                                         "mammary_catalogue.agent('cd47_blockade')."},
+        {"what": "CD47 on the surface of THIS tumour's cells",
+         "state": "MEASURED ON THE WRONG CELL",
+         "because": "The one canine mammary CD47 measurement is in the circulating MONOCYTES of "
+                    "tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding "
+                    "behind it. The escape is carried as EXPECTED on the conserved mechanism, "
+                    "with its prevalence named as unmeasured rather than assumed. The proxy is a "
+                    "CD47 immunostain of canine mammary carcinoma tissue.",
+         "which code path would change": "the basis of mammary_escapes.route('C7') would move "
+                                         "from EXPECTED to SHOWN IN DOGS, and the agent would "
+                                         "gain a prevalence to be scaled by."},
         {"what": "an antigen with a measured prevalence in this disease for an antibody, an "
                  "engager or a cell therapy to aim at",
-         "state": "NOT ASSESSED",
-         "because": cat.verdict(es.ANTIBODY).what_would_change_it,
+         "state": "ONE CANDIDATE, AT 41%",
+         "because": "This is now a sharper statement than 'not assessed', and it is sharp in both "
+                    "directions. HER2 is ruled OUT on measurement: not one of 350 invasive canine "
+                    "mammary carcinomas scored 3+, which is why intrathecal trastuzumab -- the "
+                    "one agent with clinical-stage evidence in the leptomeningeal compartment, "
+                    "14 of 19 patients free of neurological progression at 8 weeks -- cannot be "
+                    "used here. IGF1R is ruled IN as a target and OUT as a closure: 41% of 150 "
+                    "tumours at a 3+ score, which cannot carry a closure that must hold in every "
+                    "dog. The same gap keeps three classes unassessed AND keeps the innate agent "
+                    "without its eat-me partner, so it is load-bearing twice over.",
          "which code path would change": "mammary_catalogue.CANDIDATE_UNIVERSE would move three "
-                                         "classes from NOT YET ASSESSED into the model."},
+                                         "classes from NOT YET ASSESSED into the model, each "
+                                         "scaled by the measured prevalence of its antigen."},
     ]
     return tuple(rows)

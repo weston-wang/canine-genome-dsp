@@ -110,6 +110,11 @@ class Route:
     direction: str = ""                    # required when basis is EXPECTED
     unread_canine_records: tuple[str, ...] = ()   # PubMed ids a search found; not read
     found_by_second_enumeration: bool = False
+    # Set when the route came from the THIRD enumeration -- the audit against the ways a cell can
+    # be killed -- rather than from the literature or the blind re-derivation. Such a route is not
+    # expected to appear in the second list, and the validator accepts it on that ground alone, so
+    # that a frame is never retro-fitted to make the lists agree.
+    found_by_effector_audit: bool = False
     note: str = ""
 
 
@@ -335,6 +340,28 @@ ROUTES: tuple[Route, ...] = (
           direction="from human breast cancer; applies to established deposits more than to "
                     "single cells",
           found_by_second_enumeration=True),
+    Route("C7", "the cell tells the macrophage not to eat it", CELL, IMMUNE,
+          "a surface protein, CD47, is read by the macrophage as a do-not-eat-me signal. The "
+          "macrophage can be present, activated and touching the cell and still not swallow it. "
+          "This is the escape that the general 'macrophages here are suppressive' route does not "
+          "describe: the suppression is on the tumour's surface, not in the macrophage.",
+          EXPECTED, ALL_OCCUPIED, ("antibody or antibody-drug conjugate",
+                                   "vaccine or other active immunotherapy",
+                                   "checkpoint or cytokine agent"),
+          ("weiskopf2016", "lee2025cd47"),
+          direction="The axis is conserved in the dog and functional: canine CD47 was antagonised "
+                    "by engineered SIRP-alpha variants and canine cancer cells were then "
+                    "phagocytosed in vitro. WHAT IS NOT MEASURED is CD47 on the surface of THIS "
+                    "tumour. The one canine mammary measurement that exists is CD47 on the "
+                    "CIRCULATING MONOCYTES of tumour-bearing dogs, which is a different cell "
+                    "making a different claim -- a monocyte displaying CD47 is not a tumour cell "
+                    "hiding behind it. Carried as EXPECTED on the conserved mechanism, with the "
+                    "prevalence on this tumour named as unmeasured rather than assumed.",
+          note="Found by the third enumeration, against the ways a cell can be killed, after the "
+               "effector audit named CD47 as the proxy to search for macrophage phagocytosis. "
+               "Searching the proxy is what produced it; searching the concept had produced "
+               "nothing for two enumerations.",
+          found_by_effector_audit=True),
     # =========================================================================== E. THE DOG DIES
     Route("E1", "a bone deposit breaks, hurts or paralyses", DOG, EVENT,
           "of dogs with a bone deposit from a solid cancer, 83% died of a fracture, pain or "
@@ -590,9 +617,17 @@ def validate() -> None:
             route(k)
     # and the reverse: every route is reached from the second list, or the two lists disagree
     reached = {k for it in SECOND_ENUMERATION for k in it.maps_to}
-    unreached = [r.key for r in ROUTES if r.key not in reached]
+    unreached = [r.key for r in ROUTES
+                 if r.key not in reached and not r.found_by_effector_audit]
     if unreached:
         raise ValueError(f"routes the independent enumeration never arrives at: {unreached}")
+    # A route credited to the third enumeration must name the effector it was found against, so
+    # that the claim is checkable rather than a label.
+    for r in ROUTES:
+        if r.found_by_effector_audit and not any(
+                r.key in e.routes for e in EFFECTORS):
+            raise ValueError(f"route {r.key!r} says the effector audit found it, but no effector "
+                             f"lists it")
 
 
 def counts() -> dict:
@@ -729,13 +764,14 @@ EFFECTORS: tuple[Effector, ...] = (
              "cell destroys it", ("B6", "B7", "C3")),
     Effector("complement lysis", "antibody fixes complement and the membrane is punched",
              ("B6", "B7", "C5")),
-    Effector("macrophage phagocytosis", "a macrophage eats the cell", ("C3",),
-             no_specific_escape_enumerated="The only route against it is the general one that "
-             "macrophages in this tumour are already suppressive. The mechanism-specific escape, "
-             "a surface signal that tells the macrophage not to eat (CD47 is the known one), is "
-             "not enumerated. Proxy to search: CD47 immunohistochemistry in canine mammary "
-             "carcinoma. Relevant because every macrophage study this line holds counts how MANY "
-             "macrophages are present, never whether they CAN eat."),
+    # RESOLVED by searching the proxy. The gap this effector named -- "every macrophage study
+    # this line holds counts how MANY macrophages are present, never whether they CAN eat" -- was
+    # filled by searching CD47 rather than the concept, which produced route C7 and an agent class
+    # the catalogue did not hold. What is STILL unmeasured is CD47 on this tumour's own cells: the
+    # one canine mammary CD47 measurement is in circulating monocytes, a different cell. That is
+    # recorded on C7's direction, not here, because it is a fact about the escape's prevalence and
+    # not about whether the escape is enumerated.
+    Effector("macrophage phagocytosis", "a macrophage eats the cell", ("C3", "C7")),
     Effector("local ablation", "the tumour is cut out", ("A1", "A3", "A5", "A9")),
     Effector("radiation", "ionising damage inside a defined volume",
              ("A5", "B3", "B9", "B10", "B11", "S1")),

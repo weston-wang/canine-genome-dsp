@@ -545,6 +545,49 @@ SOURCES: dict[str, Source] = {s.key: s for s in (
        "odds", "dog", "any surgical procedure"),
 
     # --------------------------------------------------------------------- human, for transfers
+    _s("weiskopf2016",
+       "Weiskopf K, Anderson KL, Ito D, et al. Cancer Immunol Res 2016;4:1072-1087",
+       "27856424", "10.1158/2326-6066.CIR-16-0105",
+       "the canine CD47/SIRP-alpha axis: conserved biochemically and functionally, engineered "
+       "high-affinity SIRP-alpha variants antagonise canine CD47 and drive phagocytosis of canine "
+       "cancer cells in vitro; Fc fusions single-agent active, and curative in 100% of mice, in a "
+       "MOUSE XENOGRAFT of canine lymphoma when combined with a canine anti-CD20 antibody",
+       "dog molecule, mouse host", "canine diffuse large B-cell lymphoma"),
+    _s("lee2025cd47",
+       "Lee JW, Lee D, Shin KJ, Son KH, Cho JY. Sci Rep 2025;15:23404",
+       "40603956", "10.1038/s41598-025-06296-z",
+       "chromatin accessibility in peripheral blood mononuclear cells of dogs with mammary "
+       "tumours (Seoul National University): CEBPD-bound peaks raise CD47 and MAP4K4 "
+       "transcription IN MONOCYTES, not on the tumour cell",
+       "dog", THIS_DISEASE),
+    _s("abadie2018",
+       "Abadie J, Nguyen F, Loussouarn D, et al. Breast Cancer Res Treat 2018;167:459-468",
+       "29063312", "10.1007/s10549-017-4542-8",
+       "350 bitches with invasive mammary carcinoma and 2-year follow-up, immunophenotyped to the "
+       "human classifications: NO HER2-overexpressing tumour (3+ score) in the whole cohort; "
+       "triple-negative 76%",
+       "dog", THIS_DISEASE),
+    _s("jaillardon2015",
+       "Jaillardon L, Abadie J, Godard T, et al. BMC Cancer 2015;15:664",
+       "26449867", "10.1186/s12885-015-1670-6",
+       "150 bitches with canine mammary carcinoma and 2-year follow-up: IGF1R overexpressed "
+       "(3+ score) in 41%, of which 76% triple-negative; associated with shorter survival",
+       "dog", THIS_DISEASE),
+    _s("oberkampf2023",
+       "Oberkampf F, Gutierrez M, Trabelsi Grati O, et al. Neuro Oncol 2023;25:365-374",
+       "35868630", "10.1093/neuonc/noac180",
+       "phase II of INTRATHECAL trastuzumab 150 mg weekly in 19 patients with HER2-positive "
+       "breast cancer and leptomeningeal metastasis: 14 of 19 free of neurological progression at "
+       "8 weeks, median leptomeningeal progression-free survival 5.9 months, no toxicity above "
+       "grade 3",
+       "human", "HER2-positive breast cancer with leptomeningeal metastasis"),
+    _s("lee2017itchemo",
+       "Lee YC, Hsieh CC, Chuang JP, Li CY. Curr Probl Cancer 2017;41:355-370",
+       "28779849", "10.1016/j.currproblcancer.2017.07.001",
+       "pooled analysis of 34 patients from 32 studies of leptomeningeal breast cancer, "
+       "EXCLUDING intrathecal trastuzumab: intrathecal CHEMOTHERAPY was not associated with "
+       "overall survival; only an imaging response was",
+       "human", "breast cancer with leptomeningeal metastasis"),
     _s("ebctcg2015bis",
        "Early Breast Cancer Trialists' Collaborative Group. Lancet 2015;386:1353-1361",
        "26211824", "10.1016/S0140-6736(15)60908-4",

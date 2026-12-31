@@ -251,3 +251,69 @@ def test_a_row_whose_access_arguments_differ_must_say_which_one_it_is_scored_at(
     assert bundled, "at least the operated field and the meninges are bundled this way"
     for s in bundled:
         assert s.scored_at in s.access_arguments
+
+
+# ----------------------------------------------- the third enumeration, run a second time
+def test_the_macrophage_gap_the_audit_named_was_closed_by_searching_its_proxy():
+    """The audit named CD47 as the proxy; searching it produced a route and an agent."""
+    a = es.effector_audit()
+    assert "macrophage phagocytosis" not in a["covered only by general routes"]
+    r = es.route("C7")
+    assert r.found_by_effector_audit
+    assert "C7" in next(e.routes for e in es.EFFECTORS if e.name == "macrophage phagocytosis")
+
+
+def test_a_third_enumeration_route_must_be_claimed_by_an_effector():
+    orig = es.ROUTES
+    bogus = es.Route("Z9", "a route that claims a provenance it does not have", es.CELL,
+                     es.IMMUNE, "nothing", es.EXPECTED, es.ALL_OCCUPIED,
+                     ("checkpoint or cytokine agent",),
+                     direction="x", found_by_effector_audit=True)
+    try:
+        object.__setattr__(es, "ROUTES", orig + (bogus,))
+        with pytest.raises(ValueError, match="no effector lists it"):
+            es.validate()
+    finally:
+        object.__setattr__(es, "ROUTES", orig)
+
+
+def test_the_escape_names_the_cell_its_one_canine_measurement_is_about():
+    """CD47 on a monocyte is not CD47 on a tumour cell, and the route must say so."""
+    r = es.route("C7")
+    assert "MONOCYTES" in r.direction
+    assert "unmeasured" in r.direction or "not measured" in r.direction.lower()
+
+
+# -------------------------------------------------------------------- the innate agent
+def test_the_innate_agent_is_in_the_catalogue_and_carries_no_invented_rate():
+    a = cat.agent("cd47_blockade")
+    assert a.tier == cat.NEAR_FUTURE
+    assert a.kill_kind == cat.NO_KILL_TERM and not a.kill_key
+    assert a.harms, "it still has to be charged for its own mechanism's cost"
+    assert dict(a.not_defeated_by).keys() >= {"C1", "C2", "C4"}
+
+
+def test_the_requirement_is_reported_instead_of_a_rate():
+    r = cl.what_the_innate_arm_would_have_to_deliver(n=400)
+    assert r["is its rate known"] is False
+    assert r["kappa this one agent would have to add"] > r["kappa the catalogue delivers"]
+    assert not r["does the budget have room for it at full dose"]
+    assert 0 < r["largest dose of it the whole-course budget allows"] < 1.0
+    assert (r["kappa it would need at full dose, given that cut"]
+            > r["kappa this one agent would have to add"])
+
+
+# ------------------------------------------------------- targets, and what is really absent
+def test_the_her2_rationale_is_refused_on_a_measured_absence_of_the_target():
+    p = LEDGER.get("prevalence.her2_3plus_in_this_disease", "test")
+    assert p.grade == "MEASURED" and p.value == (0, 350)
+    assert "HER2" in cat.agent("lapatinib").note
+    assert not any(a.cls == es.ANTIBODY for a in cat.AGENTS), (
+        "no antibody class agent may be in the programme while this disease has no measured "
+        "antigen for one")
+
+
+def test_the_brain_figure_is_held_as_a_ceiling_not_a_measurement_of_the_state_at_issue():
+    i = LEDGER.get("access.lapatinib_in_resected_brain_tumour", "test")
+    assert "CEILING" in i.direction
+    assert "enhanc" in i.direction.lower(), "the proxy for an intact barrier must be named"

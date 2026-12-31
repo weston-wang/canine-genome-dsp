@@ -283,7 +283,11 @@ def test_every_occupied_site_is_scored_by_some_route():
 
 def test_the_second_enumeration_maps_both_ways():
     reached = {k for it in es.SECOND_ENUMERATION for k in it.maps_to}
-    assert reached == {r.key for r in es.ROUTES}
+    # A route found by the THIRD enumeration is not expected in the second list: retro-fitting a
+    # frame to it would make the two lists agree by editing one of them.
+    third = {r.key for r in es.ROUTES if r.found_by_effector_audit}
+    assert third, "the effector audit has produced at least one route and the test should see it"
+    assert reached == {r.key for r in es.ROUTES} - third
     for it in es.SECOND_ENUMERATION:
         assert bool(it.maps_to) != bool(it.why_not)
 

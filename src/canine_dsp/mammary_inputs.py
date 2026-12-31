@@ -639,17 +639,31 @@ LEDGER.add(
     Input("access.lapatinib_in_resected_brain_tumour", "concentration of lapatinib measured in "
           "surgically resected brain metastases of this tumour type, micromolar",
           ACCESS, TRANSFERRED, ("morikawa2015",), "range", (1.0, 6.5),
-          direction="A MEASUREMENT IN THE COMPARTMENT AT ISSUE, in human tissue. Four patients "
+          direction="A MEASUREMENT IN THE TISSUE, in human patients, but NOT in the state this "
+                    "line treats, and the difference runs against the programme. Four patients "
                     "with breast cancer brain metastases took lapatinib 1250 mg and the drug was "
-                    "assayed in the resected deposit: median 1.0 to 6.5 micromolar, with a "
-                    "tissue-to-serum ratio spanning 0.19 to 9.8. The tumour type is the human "
-                    "counterpart of this disease and the dose is the human dose, so what "
-                    "transfers to a dog is the FACT of penetration and the order of magnitude, "
-                    "not the exact figure; the species difference in clearance pushes in an "
-                    "unknown direction and the range is kept wide for it.",
-          note="This is the entry that keeps the brain row from resting on a rodent ratio. It is "
-               "read against the next input, not on its own: a concentration means nothing "
-               "without the concentration that kills."),
+                    "assayed in the RESECTED deposit: median 1.0 to 6.5 micromolar, tissue-to-"
+                    "serum 0.19 to 9.8. A deposit large enough to resect is one that enhances "
+                    "with gadolinium, and enhancement IS the barrier already broken -- the same "
+                    "objection this line raised against the shunted-children platinum figure, and "
+                    "it applies to this figure too. The dog treated here carries a micrometastasis "
+                    "behind an INTACT barrier, so this is a CEILING for the state at issue, not a "
+                    "measurement of it. Other differences: the tumour type is the human "
+                    "counterpart of this disease and the dose is the human dose, so what transfers "
+                    "is the FACT of penetration and the order of magnitude; the species difference "
+                    "in clearance pushes in an unknown direction and the range is kept wide for "
+                    "it.",
+          note="CORRECTED, against the programme. It was first written as a measurement in the "
+               "compartment at issue, which overstated it: the compartment at issue is tumour "
+               "behind an unbroken barrier and a resected metastasis is not that. The proxy that "
+               "WOULD settle it is a concentration in gadolinium-NON-ENHANCING tumour, which is "
+               "what an intact barrier looks like on a scan; this cohort does not report its "
+               "assays split by enhancement, and no such split was found for lapatinib. The entry "
+               "still earns its place by keeping the brain row off a rodent ratio, and it is read "
+               "against the next input, never alone: a concentration means nothing without the "
+               "concentration that kills. Since the brain row is OPEN either way, the correction "
+               "changes the reason rather than the verdict -- which is the only reason it is safe "
+               "to state so plainly."),
     Input("access.lapatinib_ic50_canine_mammary_cells", "lapatinib concentration that halves "
           "proliferation of canine mammary carcinoma cells, micromolar", EFFICACY, TRANSFERRED,
           ("leisfilho2021",), "range", (0.1, 3.0),
@@ -838,6 +852,24 @@ LEDGER.add(
 )
 
 
+LEDGER.add(Input(
+    "harm.cd47_blockade_anaemia",
+    "share of dogs with a serious drop in red cells per 28-day cycle of CD47 blockade",
+    HARM, CLASS_ASSUMPTION, ("weiskopf2016",), "count", (1, 6), event_kind=SERIOUS,
+    about=THIS_DISEASE,
+    direction="CD47 is carried by the dog's own RED CELLS as well as by tumour cells, so blocking "
+              "it costs red cells by the drug's own mechanism and not as an off-target surprise. "
+              "No rate exists in any dog: the canine reagent has been given only to mice carrying "
+              "canine tumour cells. Charged at the class maximum-tolerated-dose convention this "
+              "line uses whenever no anchor exists in any species, which is one serious event in "
+              "six per cycle on the 3+3 rule.",
+    note="Charged to the MARROW axis rather than to a new red-cell axis, because the marrow is "
+         "where the replacement has to come from and the marrow is already this line's binding "
+         "organ for every cytotoxic. That makes the charge COMPETE with the chemotherapy instead "
+         "of sitting beside it, which is the honest arrangement. Labelled a class assumption, not "
+         "a measurement.",
+))
+
 LEDGER.add(
     Input("harm.cox2_kidney_serious", "share of dogs with a serious renal event on firocoxib "
           "given daily for a year", HARM, MEASURED_OTHER_DOGS, ("autefage2011",), "count",
@@ -858,4 +890,47 @@ LEDGER.add(
                "dogs, for longer than this programme runs. The class charge put 0.41 on the "
                "kidney and failed the gate; the measured anchor puts the row where the evidence "
                "does. A class assumption is the fallback, not the safe default."),
+)
+
+# ============================================================== what a targeted agent can aim at
+# Rule 13 forbids excluding a class for having no canine data. It does NOT forbid excluding one
+# for having no TARGET, and that is a different and much stronger reason. These two rows are the
+# measured prevalences this line has, and they decide which targeted classes can be built at all.
+LEDGER.add(
+    Input("prevalence.her2_3plus_in_this_disease",
+          "share of invasive canine mammary carcinomas scoring 3+ for HER2",
+          OCCUPANCY, MEASURED, ("abadie2018",), "count", (0, 350),
+          about=THIS_DISEASE,
+          direction="Zero of 350, in the cohort this line already uses for its stage strata and "
+                    "its receptor mix, immunophenotyped to the human classifications with "
+                    "two-year follow-up. The Jeffreys posterior over a zero numerator still "
+                    "charges about 0.14%, which is the honest treatment and is still, for "
+                    "practical purposes, no target.",
+          note="THIS IS WHY NO ANTI-HER2 ANTIBODY IS IN THE PROGRAMME, and the reason is a "
+               "measured absence of the target rather than an absence of canine data. It matters "
+               "most at the leptomeningeal row: intrathecal trastuzumab is the one agent with "
+               "clinical-stage evidence in exactly that compartment -- phase II, 150 mg weekly, "
+               "14 of 19 patients free of neurological progression at 8 weeks, nothing above "
+               "grade 3 -- and it is useless here, because the dog has no HER2 to bind. The "
+               "DELIVERY half of that result still transfers and is kept: putting an antibody "
+               "into the fluid makes the barrier irrelevant for the fluid compartment, so the "
+               "leptomeningeal row is not finally an access problem. What is missing is a "
+               "molecule to put in."),
+)
+LEDGER.add(
+    Input("prevalence.igf1r_3plus_in_this_disease",
+          "share of canine mammary carcinomas overexpressing IGF1R at a 3+ score",
+          OCCUPANCY, MEASURED, ("jaillardon2015",), "count", (62, 150),
+          about=THIS_DISEASE,
+          direction="41% of 150 bitches with two-year follow-up, scored by the same system used "
+                    "for HER2 in breast cancer; 76% of the positive tumours were triple-negative, "
+                    "which is the subgroup 76% of this disease falls into, and overexpression "
+                    "predicted shorter survival. Measured in this disease, so no transfer is "
+                    "needed.",
+          note="THE TARGET THAT IS ACTUALLY THERE, where HER2 is not. It is recorded and NOT "
+               "built on, for a stated reason rather than for want of data: 41% cannot carry a "
+               "closure that has to hold in every dog, the same arithmetic that ruled out a "
+               "15%-prevalence target on a sibling line. It is the strongest lead for an "
+               "antibody, an engager or a conjugate in this disease and it is the first thing a "
+               "later pass should cost out."),
 )

@@ -209,15 +209,25 @@ AGENTS: tuple[Agent, ...] = (
                  (GUT, "harm.lapatinib_serious", _METASTATIC)),
           days=365,
           not_defeated_by=(("S1", "the only agent on this line whose concentration has been "
-                            "measured inside a deposit behind an intact barrier, in resected "
-                            "brain metastases of this tumour type, and the figure stands above "
-                            "the concentration that halves proliferation of this disease's own "
-                            "cells"),),
+                            "measured inside a brain deposit of this tumour type at all, and the "
+                            "figure stands above the concentration that halves proliferation of "
+                            "this disease's own cells -- but the deposit was resected, so the "
+                            "figure is a CEILING for a micrometastasis behind an unbroken "
+                            "barrier, and the row is open either way"),),
           what_it_is="An oral dual EGFR/HER2 tyrosine kinase inhibitor, given to 15 dogs with "
                      "metastatic mammary carcinoma in the Korean series and active against every "
                      "canine mammary carcinoma culture tested.",
           note="The brain row's agent. Its kill is read as a concentration against a potency, not "
-               "as a survival ratio, because the survival series had no control arm."),
+               "as a survival ratio, because the survival series had no control arm. IT IS NOT "
+               "HERE ON A HER2 RATIONALE, and the record should not let anyone read it that way: "
+               "in the largest cohort of this disease with two-year follow-up, 350 bitches, NOT "
+               "ONE tumour scored 3+ for HER2 (Abadie 2018), and 76% were triple-negative. A "
+               "HER2-directed argument therefore has almost no target in this disease. What keeps "
+               "the drug in the catalogue is the OTHER half of its mechanism and a measurement "
+               "that does not depend on receptor status: it halves proliferation of four primary "
+               "and two paired metastatic canine mammary carcinoma cultures at 0.1 to 3.0 "
+               "micromolar. See inputs 'prevalence.her2_3plus_in_this_disease' for the figure that "
+               "forced this note."),
     Agent("toceranib", "toceranib phosphate", es.ANTIANGIOGENIC, EXISTS_TODAY, "small molecule",
           KAPPA, "kill.cytotoxic_adjuvant",
           harms=((GUT, "harm.toceranib_serious"), (MARROW, "harm.toceranib_serious")),
@@ -283,6 +293,36 @@ AGENTS: tuple[Agent, ...] = (
           note="NEAR FUTURE rather than today because the antibody is not licensed and has not "
                "been given for this tumour, not because its effect is unmeasured: it is measured, "
                "in dogs, in another tumour, and transferred downward."),
+    Agent("cd47_blockade", "engineered high-affinity SIRP-alpha blocking canine CD47",
+          es.CHECKPOINT, NEAR_FUTURE, "engineered Fc fusion protein", NO_KILL_TERM, "",
+          harms=((MARROW, "harm.cd47_blockade_anaemia"),), days=90,
+          not_defeated_by=(
+              ("C1", "it needs no T cell, so a tumour that has stopped presenting antigen to T "
+                     "cells is still edible"),
+              ("C2", "the macrophage is the effector, so T-cell exhaustion does not reach it"),
+              ("C4", "losing MHC class I removes the T-cell target and does not remove the "
+                     "phagocytic one"),
+          ),
+          what_it_is="The canine CD47/SIRP-alpha axis was shown to be conserved biochemically and "
+                     "functionally; engineered high-affinity SIRP-alpha variants antagonise canine "
+                     "CD47 and drive phagocytosis of canine cancer cells in vitro. As Fc fusions "
+                     "they were single-agent active in mice carrying canine lymphoma, and curative "
+                     "in 100% of those mice when combined with a canine antibody against CD20.",
+          note="CARRIES NO KILL TERM, AND THE REASON IS NOT ABSENT CANINE DATA. The 100% figure is "
+               "a COMBINATION result and half the combination cannot be supplied here: the partner "
+               "is an antibody against a lineage antigen (CD20) that a mammary carcinoma does not "
+               "carry, and no antibody against this tumour has a measured antigen prevalence -- "
+               "which is the same gap that keeps three classes unassessed, so that gap is now "
+               "load-bearing in two places. The mechanism needs an eat-me signal as well as the "
+               "removal of a do-not-eat-me signal, so transferring the combination's effect to a "
+               "single agent would be transferring the partner's contribution too, which rule 15 "
+               "forbids. The single-agent xenograft effect has no rate this line can read. So the "
+               "agent is IN the catalogue, its target escape is enumerated as C7, and the closure "
+               "reports what it WOULD have to deliver rather than asserting what it does: see "
+               "mammary_closure.what_the_innate_arm_would_have_to_deliver(). Its value is "
+               "structural and is recorded in not_defeated_by: it is the only agent here whose "
+               "effector is innate, so it is the only one not defeated by the three escapes that "
+               "turn off the T cell."),
     # -------------------------------------------------------------------------------- transplant
     Agent("high_dose_with_graft", "high-dose chemotherapy with autologous peripheral-blood stem "
           "cell support", es.TRANSPLANT, NEAR_FUTURE, "procedure", HAZARD_RATIO,
