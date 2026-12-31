@@ -180,6 +180,11 @@ CANDIDATES: tuple[Candidate, ...] = (
     Candidate("engineered T cells aimed at HER2", "cell_therapy", NEAR_FUTURE,
               "dog T cells carrying the receptor killed dog tumour cells in the laboratory.",
               "Mata 2014, PMID 25198528, doi 10.1097/CJI.0000000000000052."),
+    Candidate("T cells grown from the dog's own tumour", "cell_therapy", NEAR_FUTURE,
+              "grown from dog tumours of this type although few T cells were in them; some of the "
+              "products recognised the dog's own tumour cells. The approach is effective in people "
+              "with one skin cancer. Not yet given to dogs.",
+              "Foos 2026, PMID 42212155, doi 10.3389/fimmu.2026.1810955."),
     Candidate("natural killer cells", "cell_therapy", EXISTS_TODAY,
               "the dog's own cells injected into the tumour after radiation: 5 of 10 dogs free of "
               "spread at six months. Donor cells by vein were tolerated by 3 dogs with advanced "
@@ -369,6 +374,9 @@ def validate() -> dict:
             raise UnknownName(f"SEARCHED_AND_EMPTY names an unknown class {key!r}")
         if members(key):
             raise UnknownName(f"{key} is recorded as empty but has members")
+    for key in CLASSES:
+        if not members(key) and key not in SEARCHED_AND_EMPTY:
+            raise UnknownName(f"{key} has no member and no recorded search")
     names = [c.name for c in CANDIDATES]
     if len(set(names)) != len(names):
         raise UnknownName("two candidates share a name")

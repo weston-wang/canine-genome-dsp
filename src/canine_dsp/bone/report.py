@@ -1,0 +1,391 @@
+"""The computed blocks of docs/BONE_STATUS.md, rendered from the Bone modules.
+
+Nothing in the status document's tables is typed by hand. Each block sits between a pair of marker
+comments and is produced here; tools/bone_status.py writes them in, and a test fails when the
+document and the package disagree. A count that appears in the document therefore cannot drift
+away from the code that defines it.
+
+Sources are printed as links: a PubMed ID to its PubMed record and a DOI to the publisher.
+"""
+
+from __future__ import annotations
+
+import re
+
+from . import candidates as cu
+from . import escapes as el
+from . import inheritance as inh
+from . import sites as st
+
+# The lookarounds make linkify() idempotent, so the prose of the record can be run through it
+# as safely as a freshly generated table.
+_PMID = re.compile(r"(?<!\[)PMID (\d+)(?!\]\()")
+_PMCID = re.compile(r"(?<!\[)PMCID (PMC\d+)(?!\]\()")
+_DOI = re.compile(r"(?<!\[)doi (10\.\d{4,9}/[^\s,;]+)")
+
+# Symbols of the route-by-site grid.
+GRID_SYMBOLS = {
+    el.NOT_YET_SCORED: "?",
+    el.CLOSED: "C",
+    el.PARTIALLY_CLOSED: "P",
+    el.OPEN: "O",
+}
+GRID_NOT_A_CELL = "."
+
+
+def linkify(text: str) -> str:
+    """Turn every PubMed ID and DOI in a source string into a link."""
+
+    def doi(m: re.Match) -> str:
+        raw = m.group(1)
+        if raw.endswith("](") or "](<https://doi.org/" in raw:
+            return m.group(0)                      # already a link
+        tail = ""
+        while raw and (raw[-1] in ".)" and not (raw[-1] == ")" and raw.count("(") >= raw.count(")"))):
+            tail = raw[-1] + tail
+            raw = raw[:-1]
+        return f"[doi {raw}](<https://doi.org/{raw}>){tail}"
+
+    text = _DOI.sub(doi, text)
+    text = _PMID.sub(lambda m: f"[PMID {m.group(1)}](https://pubmed.ncbi.nlm.nih.gov/{m.group(1)}/)",
+                     text)
+    text = _PMCID.sub(
+        lambda m: f"[PMCID {m.group(1)}](https://pmc.ncbi.nlm.nih.gov/articles/{m.group(1)}/)", text)
+    return text
+
+
+def _cell(text: str) -> str:
+    return " ".join(str(text).split()).replace("|", "/")
+
+
+def _table(header: tuple[str, ...], rows: list[tuple]) -> str:
+    out = ["| " + " | ".join(header) + " |", "|" + "|".join(" --- " for _ in header) + "|"]
+    for r in rows:
+        if len(r) != len(header):
+            raise ValueError(f"row has {len(r)} cells, header has {len(header)}")
+        out.append("| " + " | ".join(_cell(c) for c in r) + " |")
+    return "\n".join(out) + "\n"
+
+
+def number(escape: el.Escape) -> str:
+    """R1.. for cell routes, N1.. for new tumours, D1.. for death modes, in ledger order."""
+    letter = {el.CELL_ROUTE: "R", el.NEW_TUMOUR: "N", el.DEATH_MODE: "D"}[escape.kind]
+    same = [e.key for e in el.of_kind(escape.kind)]
+    return f"{letter}{same.index(escape.key) + 1}"
+
+
+def _where(escape: el.Escape) -> str:
+    if isinstance(escape.where, str):
+        return escape.where
+    if not escape.where:
+        return "not tied to a site"
+    return "; ".join(s.value for s in escape.where)
+
+
+# -------------------------------------------------------------------------------------------------
+def summary() -> str:
+    sh, eh, ch = st.headline(), el.headline(), cu.headline()
+    c = eh["conjunction"]
+    lines = [
+        f"Computed from the package. **Verdict: {c['verdict']}.**",
+        "",
+        f"- Site table: {sh['rows']} rows. {sh['occupied_and_not_yet_scored']} occupied and not "
+        f"yet scored, {sh['not_shown_occupied']} not shown occupied, {sh['not_applicable']} not "
+        f"applicable, {sh['out_of_scope']} out of scope, {sh['closed']} closed.",
+        f"- Escape ledger: {eh['entries']} entries. {eh['cell_routes']} cell routes, "
+        f"{eh['new_tumour_entries']} new-tumour entries, {eh['death_modes']} death modes.",
+        f"- Route-by-site grid: {c['cells']} cells, {c['cells_by_mark'][el.CLOSED]} closed, "
+        f"{c['cells_by_mark'][el.NOT_YET_SCORED]} not yet scored.",
+        f"- Treatment candidates: {ch['candidates']} in {ch['classes']} classes "
+        f"({ch['by_tier'][cu.EXISTS_TODAY]} exist today, {ch['by_tier'][cu.NEAR_FUTURE]} "
+        f"near-future, {ch['by_tier'][cu.THEORETICAL]} theoretical and therefore never counted). "
+        f"{ch['with_a_negative_result_on_record']} already carry a negative result. "
+        f"{ch['scored']} scored.",
+        f"- Numbers carried over from another disease line: "
+        f"{len(inh.NUMBERS_FROM_OTHER_LINES)}.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def scope() -> str:
+    lines = ["The case every finding is scoped to:", ""]
+    for k, v in st.CASE.items():
+        lines.append(f"- **{k[0].upper() + k[1:]}:** {v}.")
+    lines += ["", "Presentations ruled out as different problems (their own mark, OUT OF SCOPE), "
+                  "kept in the table so the exclusion is a decision on the page:", ""]
+    for r in st.SITE_ROWS:
+        if r.mark == st.OUT_OF_SCOPE:
+            lines.append(f"- {r.site.value[0].upper() + r.site.value[1:]}: "
+                         f"{r.how_often.rstrip('.')} ({linkify(r.evidence).rstrip('.')}).")
+    return "\n".join(lines) + "\n"
+
+
+def escapes() -> str:
+    out = []
+    titles = {
+        el.CELL_ROUTE: "Cell routes: a cell of this tumour survives what was done to it",
+        el.NEW_TUMOUR: "New tumours: a tumour that was not there when treatment stopped",
+        el.DEATH_MODE: "Death modes: the dog is harmed or lost without a surviving cell being "
+                       "the whole story",
+    }
+    for kind in el.KINDS:
+        out.append(f"**{titles[kind]}**\n")
+        rows = [(number(e), e.name, e.cls, el.strength(e), _where(e), e.defeats)
+                for e in el.of_kind(kind)]
+        out.append(_table(("No.", "Escape", "Class of failure", "Strongest evidence",
+                           "Where it operates", "What it gets past"), rows))
+    return "\n".join(out)
+
+
+def escape_evidence() -> str:
+    out = []
+    for e in el.ESCAPES:
+        out.append(f"**{number(e)}. {e.name}.** Status: {e.status}.")
+        out.append("")
+        for ev in e.evidence:
+            tag = ev.measured_in if ev.shows_it_exists else f"context only, {ev.measured_in}"
+            out.append(f"- {ev.what} *{tag}.* {linkify(ev.source)}")
+        if e.classes_to_test:
+            names = ", ".join(cu.CLASSES[c][0] for c in e.classes_to_test)
+            out.append(f"- To be tested against it in the closing work: {names}.")
+        out.append("")
+    return "\n".join(out)
+
+
+def sites() -> str:
+    out = []
+    for group in st.GROUPS:
+        rows = [(r.site.value, r.mark, r.grade,
+                 r.how_often + (f" *Exists {r.exists}.*" if r.exists != st.EXISTS_ALWAYS else ""),
+                 r.how_it_kills, linkify(r.evidence))
+                for r in st.SITE_ROWS if r.group == group]
+        out.append(f"**{group[0].upper() + group[1:]}**\n")
+        out.append(_table(("Site", "Mark", "Evidence that the tumour gets there",
+                           "How often", "What it does there", "Source"), rows))
+    return "\n".join(out)
+
+
+def literature_map() -> str:
+    lit = st.every_documented_site_is_enumerated()
+    rows = [(src, name, "; ".join(s.value for s in sites_))
+            for name, src, sites_ in st.LITERATURE_SITES]
+    head = (f"{lit['literature_entries']} site names as the sources record them, mapped to "
+            f"{lit['rows_reached']} rows. {lit['entries_that_bundle_more_than_one_row']} of the "
+            f"names cover more than one row, which is where a source recorded two compartments "
+            f"together.\n\n")
+    not_rows = "\n".join(f"- {name}: {why}." for name, why in st.CONSIDERED_AND_NOT_ENUMERATED)
+    return (head + _table(("Source", "Site as the source names it", "Row or rows it maps to"), rows)
+            + "\nConsidered and not given a row:\n\n" + not_rows + "\n")
+
+
+def grid() -> str:
+    routes = el.of_kind(el.CELL_ROUTE)
+    occupied = st.occupied_sites()
+    applies = {e.key: set(el.applies_at(e)) for e in routes}
+    header = ("Site",) + tuple(number(e) for e in routes)
+    rows = []
+    for s in occupied:
+        row = [s.value]
+        for e in routes:
+            row.append(GRID_SYMBOLS[el.cell_status(e.key, s)] if s in applies[e.key]
+                       else GRID_NOT_A_CELL)
+        rows.append(tuple(row))
+    c = el.conjunction()
+    legend = (f"{c['cells']} cells. `?` not yet scored, `C` closed, `P` partially closed, "
+              f"`O` open, `.` the route does not operate at that site. Counts today: "
+              + ", ".join(f"{m} {n}" for m, n in c["cells_by_mark"].items()) + ".\n\n")
+    key = "\n".join(f"- {number(e)}: {e.name}" for e in routes)
+    return legend + _table(header, rows) + "\nRoutes:\n\n" + key + "\n"
+
+
+def coupled_organs() -> str:
+    occ = set(st.occupied_sites())
+    rows = []
+    for c in st.COUPLED_ORGANS:
+        held = [s.value for s in c.tumour_rows if s in occ]
+        rows.append((c.organ, "; ".join(held) if held else "none: injured, never occupied",
+                     c.what_injures_it, linkify(c.evidence)))
+    head = ("Organs that are both a place the tumour sits and an organ the treatment injures. "
+            f"{len(st.organs_to_draw_jointly())} of the {len(st.COUPLED_ORGANS)} are both, and "
+            "for those the kill and the harm must be drawn together in any sweep.\n\n")
+    return head + _table(("Organ", "Tumour rows it holds", "What injures it, with the measured rate",
+                          "Source"), rows)
+
+
+def candidates() -> str:
+    out = []
+    cov = cu.rule_9_coverage()
+    out.append("Every entry is NOT YET SCORED. \"Negative on record\" means a controlled result "
+               "in dogs with this disease has already come back without benefit, and says how "
+               "that comparison was made.\n")
+    for key, (name, need) in cu.CLASSES.items():
+        title = f"**{name[0].upper() + name[1:]}**"
+        if need:
+            title += f" (answers the standing list's \"{need}\")"
+        out.append(title + "\n")
+        members = cu.members(key)
+        if not members:
+            out.append(f"No member. {cu.SEARCHED_AND_EMPTY[key]}\n")
+            continue
+        rows = [(c.name, c.tier, c.what_is_known, c.negative_basis or "no", linkify(c.evidence))
+                for c in members]
+        out.append(_table(("Candidate", "Tier", "What has been measured", "Negative on record",
+                           "Source"), rows))
+    out.append("Named in the 2025 consensus guideline and not read at a primary source this "
+               "pass: " + "; ".join(cu.NAMED_IN_A_SECONDARY_SOURCE_ONLY) + ".\n")
+    out.append("Delivery routes searched once with nothing found in dogs with this disease: "
+               + "; ".join(cu.DELIVERY_ROUTES_SEARCHED_AND_EMPTY) + ".\n")
+    lines = [f"- {need}: {v['members']} candidates"
+             + (" (class searched and empty)" if v["searched_and_empty"] else "")
+             for need, v in cov.items()]
+    out.append("Coverage of the standing minimum list of treatment classes:\n\n"
+               + "\n".join(lines) + "\n")
+    return "\n".join(out)
+
+
+def audit() -> str:
+    a = el.universe_audit()
+    p2 = el.every_occupied_site_has_a_route()
+    p3 = el.every_negative_teaches_something()
+    p4 = el.every_effector_has_a_route()
+    out = ["Four passes that do not depend on each other. Each has a guard in the code that "
+           "raises if the pass finds something the ledger does not hold.\n",
+           f"**Pass 1, by class of mechanism.** {a['classes']} classes written down before the "
+           "disease literature was read; every one has at least one entry.\n"]
+    rows = [(c, el.ESCAPE_CLASSES[c], len(keys),
+             ", ".join(number(el.by_key(k)) for k in keys))
+            for c, keys in a["by_class"].items()]
+    out.append(_table(("Class of failure", "What it means", "Entries", "Which"), rows))
+    out.append(f"**Pass 2, by where the disease was found.** Each of the {len(p2)} occupied "
+               f"sites is reached by between {min(p2.values())} and {max(p2.values())} cell "
+               "routes; none is reached by none.\n")
+    out.append(f"**Pass 3, by what each failed trial teaches.** {p3['negatives']} negative "
+               "results on record, each pointing at the escape it is evidence for:\n")
+    rows = [(name, "; ".join(f"{number(el.by_key(k))} {el.by_key(k).name}" for k in keys))
+            for name, keys in el.WHAT_EACH_NEGATIVE_TEACHES.items()]
+    out.append(_table(("Treatment that did not work", "Escape it points at"), rows))
+    out.append("**Looked at and not given an entry of their own:**\n")
+    out.append("\n".join(f"- {n[0].upper() + n[1:]}: {why}" for n, why in
+                         el.CONSIDERED_AND_NOT_ENTERED) + "\n")
+    out.append("**Searched in dogs with this case, nothing found:**\n")
+    out.append("\n".join(f"- {s[0].upper() + s[1:]}." for s in el.SEARCHED_AND_NOTHING_FOUND)
+               + "\n")
+    out.append(f"**Pass 4, by the way a treatment kills a cell.** {p4['ways_of_killing']} "
+               "distinct ways of killing a cell, each audited against the ledger. This pass "
+               "starts from the treatment rather than from the disease, and on this line it "
+               "found a route that the other three had missed: nothing in the ledger stood "
+               "against a natural killer cell, because the row above it was built from what is "
+               "known about T cells. The row that closes it is measured in dogs with this "
+               "tumour. Ways of killing with no route against them: "
+               + (", ".join(p4["with_no_route_against_them"])
+                  if p4["with_no_route_against_them"] else "none")
+               + ". Routes no way of killing reaches: "
+               + (", ".join(p4["routes_no_effector_reaches"])
+                  if p4["routes_no_effector_reaches"] else "none")
+               + ". What this pass does NOT answer is whether a route defeats a way of killing "
+               "outright or only blunts it; that is a kill rate, and it belongs to the closing "
+               "work.\n")
+    rows = [(name, el.EFFECTORS[name],
+             ", ".join(number(el.by_key(k)) for k in el.EFFECTOR_ROUTES[name]) or "none")
+            for name in el.EFFECTORS]
+    out.append(_table(("Way of killing a cell", "How it kills", "Routes that blunt it"), rows))
+    transfers = [e for e in el.ESCAPES if el.rests_only_on_a_transfer(e)]
+    out.append("**Entries that rest only on a transfer from another species:** "
+               + ("; ".join(f"{number(e)} {e.name} ({el.strength(e)})" for e in transfers)
+                  if transfers else "none") + ".\n")
+    return "\n".join(out)
+
+
+def access_arguments() -> str:
+    out = st.rows_bundling_two_access_arguments()
+    head = ("A row is bundled when two access arguments share a label, not only when two organs "
+            "do. The guard raises on a row whose barrier LABEL joins two arguments with \"or\" "
+            "and that is not resolved below; it raised three times while this table was written, "
+            f"and each time the row it named was really carrying two arguments. {out['rows_audited']} "
+            f"rows audited, {out['split_into_rows']} split into separate rows, "
+            f"{out['resolved_another_way']} resolved another way. This is an audit of the rows "
+            "where two arguments were visible on a second reading, not a proof that no other row "
+            "bundles: that needs a measured access figure per row, which is the closing work.\n\n")
+    rows = [(site.name, "; ".join(args), resolution)
+            for site, args, resolution in st.ACCESS_ARGUMENTS]
+    return head + _table(("Row", "The two arguments under its name", "How it is resolved"), rows)
+
+
+def gates() -> str:
+    rows = [(what, linkify(known)) for what, known in el.MAY_NOT_BECOME_A_GATE]
+    return ("None of these may become a branch that waits for a test. Each is carried as a "
+            "spread to be swept in the closing work.\n\n"
+            + _table(("The split", "What is known of its spread"), rows))
+
+
+def structural_facts() -> str:
+    out = []
+    for f in el.STRUCTURAL_FACTS:
+        out.append(f"**{f.name}.** {f.statement} *Consequence:* {f.consequence} "
+                   f"Source: {linkify(f.evidence)}\n")
+    return "\n".join(out)
+
+
+def inheritance() -> str:
+    counts = inh.validate()
+    audit_ = inh.source_audit()
+    head = (f"Branched from `{inh.BRANCHED_FROM}`. Numbers carried from another line: "
+            f"{len(inh.NUMBERS_FROM_OTHER_LINES)}. The {audit_['modules']} modules of the "
+            f"subpackage import only "
+            + ", ".join(f"`{m}`" for m in audit_["imports_seen"]) + " and each other.\n\n"
+            + ", ".join(f"{n} {s}" for s, n in counts.items() if n) + ".\n\n")
+    rows = [(name, status, where or "") for name, status, where in inh.MACHINERY]
+    tail = "\nFigures held on the main branch for this disease, re-read at source and not loaded:\n\n"
+    tail += "\n".join(f"- {what}: {verdict} ({linkify(src)})"
+                      for what, src, verdict in inh.MAIN_BRANCH_FIGURES_RECHECKED) + "\n"
+    out = head + _table(("Component of the reference method", "Status here",
+                         "Where it lives, or why it waits"), rows) + tail
+    out += ("\nThe branch arrived holding the donor line's whole disease analysis, because a branch "
+            f"carries files. {sum(int(n) for _, n, _ in inh.REMOVED)} files were removed. The rule: "
+            "a file goes if its subject is one tumour's analysis, and stays if it is generic "
+            "machinery or species-level tooling. Nothing removed was ever a dependency here, "
+            "because no module of this subpackage may import from outside it.\n\n")
+    out += _table(("Removed", "Files", "Why"),
+                  [(what, n, why) for what, n, why in inh.REMOVED])
+    out += ("\nKept on purpose. These are the calls that could be argued the other way, so they are "
+            "stated rather than left to a reader to infer.\n\n")
+    out += _table(("Kept", "Why it counts as shared, not donor-specific"),
+                  list(inh.KEPT_ON_PURPOSE))
+    return out
+
+
+def unread() -> str:
+    rows = [(w["what"], w["why"], w["consequence"]) for w in st.WHAT_COULD_NOT_BE_READ]
+    out = _table(("What could not be read", "Why", "Consequence"), [
+        (linkify(a), b, c) for a, b, c in rows])
+    out += "\nFigures that are not in the abstract of the paper cited and were read in its full text:\n\n"
+    out += "\n".join(f"- {linkify(src)}: {what}." for src, what in st.FIGURES_READ_IN_FULL_TEXT)
+    return out + "\n"
+
+
+def blocks() -> dict[str, str]:
+    """Block name -> Markdown. The names are the marker names in docs/BONE_STATUS.md.
+
+    Every body goes through linkify() here, so no renderer can emit a source as plain text.
+    """
+    return {name: linkify(body) for name, body in _bodies().items()}
+
+
+def _bodies() -> dict[str, str]:
+    return {
+        "summary": summary(),
+        "scope": scope(),
+        "escapes": escapes(),
+        "escape-evidence": escape_evidence(),
+        "sites": sites(),
+        "literature-map": literature_map(),
+        "grid": grid(),
+        "coupled-organs": coupled_organs(),
+        "access-arguments": access_arguments(),
+        "candidates": candidates(),
+        "audit": audit(),
+        "gates": gates(),
+        "structural-facts": structural_facts(),
+        "inheritance": inheritance(),
+        "unread": unread(),
+    }

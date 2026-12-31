@@ -1,0 +1,1199 @@
+# Bone line: status
+
+Branch `project/bone`. Started 2026-12-31 from `project/spleen` at commit `e2f49a1`.
+
+This file is an append-only dated record with the current answer kept at the top. The tables
+between marker comments are computed: `PYTHONPATH=src python3 tools/bone_status.py` rewrites them
+from the package `src/canine_dsp/bone`, and `tests/test_bone_status.py` fails when they are stale.
+
+In this record the disease is called "this tumour" or "this disease". Papers are cited by first
+author, year and PubMed ID or DOI, and every ID is a link. The literature figures were retrieved
+from PubMed unless a line says otherwise.
+
+## Current answer: read this first
+
+**As of 2026-12-31, first entry.** The case is fixed, every site and every escape is enumerated
+and written out cell by cell, and no treatment has been scored. Nothing below is a verdict on a
+treatment. The closing work, meaning the combination that closes each cell and that the dog
+survives, is the next entry.
+
+The branch was cut from the Spleen line for its method, which also brought that line's whole
+disease analysis along as files. That is off the branch: 103 files, listed with a reason each
+under "What was taken off the branch". Only machinery was kept, and no module of this line can
+read another line's numbers in any case.
+
+<!-- summary:begin -->
+Computed from the package. **Verdict: NOT CLOSED: nothing has been scored yet.**
+
+- Site table: 37 rows. 30 occupied and not yet scored, 2 not shown occupied, 1 not applicable, 4 out of scope, 0 closed.
+- Escape ledger: 35 entries. 22 cell routes, 2 new-tumour entries, 11 death modes.
+- Route-by-site grid: 485 cells, 0 closed, 485 not yet scored.
+- Treatment candidates: 51 in 19 classes (40 exist today, 9 near-future, 2 theoretical and therefore never counted). 10 already carry a negative result. 0 scored.
+- Numbers carried over from another disease line: 0.
+<!-- summary:end -->
+
+What the measured figures already say, before any model:
+
+- **Local control is not the kill problem.** With amputation and nothing else, median survival
+  was 19.2 weeks in 162 dogs, and 72.5% died of spread that was already under way.
+- **Standard care buys months, and its variations buy nothing more.** Amputation with carboplatin
+  puts median survival at about nine to eleven months. No chemotherapy protocol beat another in
+  470 dogs, and ten controlled additions or variations have come back without benefit. Each of
+  the ten is recorded with the escape it is evidence for.
+- **Chemotherapy changes where the disease comes back.** Under cisplatin more dogs were lost to
+  deposits in bone (9 of 19) than in lung (5 of 19), and bone is the second most common site at
+  necropsy. So the grid has to be scored under each programme, not once.
+- **Keeping the limb is a real option and is not free.** It adds a row that amputation does not
+  have: regrowth in up to a quarter of dogs, a broken bone in 41% after focused radiation, and
+  infection in 68% to 78% after an implant.
+- **The immune system can hold this disease, and that is measured.** Two randomised trials of a
+  scavenger-cell activator lengthened survival, and the same drug did nothing when it was given
+  during chemotherapy instead of after it. Immune treatment is not a speculative class here, and
+  its timing is a constraint.
+- **Ten years is longer than the natural life left to the dog.** Median age at diagnosis is 8.3
+  years and life expectancy at birth is 11.5 years for large dogs. As on the other lines, a
+  programme will be scored against natural lifespan, with ten years kept as the conservative
+  stand-in for cure.
+
+Three things in the enumeration that a reader might not expect:
+
+- Two rows of the site table exist under only one way of treating the limb: the amputation bed,
+  and the kept limb.
+- Ten of the thirty occupied rows are occupied "by bundling". The source recorded two compartments
+  as one category (heart muscle with the heart sac, brain with its coverings, skin with the tissue
+  under it), and both rows are carried rather than one being dropped.
+- One cell route, the tumour hiding its flags from T cells, rests only on human figures, and the
+  two human series disagree (6% against 52% to 88%). It is carried as a bounded unknown to be
+  swept, not as a number.
+
+What could not be read is listed at the end of the entry. The one that matters is the per-dog
+site table of the 83-dog necropsy series.
+
+No pull request exists for this branch, on purpose. The line branches stay independent of `main`
+by a standing decision (pull requests 3, 4 and 5 were closed unmerged for that reason), so the
+absence of one here is not an oversight.
+
+---
+
+## 2026-12-31. The case, the escape routes and the site table
+
+### The standard this entry is graded against
+
+The standing standards, in the user's words as the working agreements record them:
+
+- "make sure every mechanism and every escape is closed by either real data or rigorous model,
+  potency, toxicity etc all need to be considered"
+- "looking for 10+ years of durability"
+- "assuming early detection"
+- "I'm okay with no specific data but if scientifically sound"
+- "include near future ones that are scientifically sound. Just nothing that's pure theoretical"
+
+And for the new lines: "keep it uniform with the other 3 lines we have, and again close all
+escapes".
+
+Standing rules added since, all applied here: nothing is gated on a test being run; the harm
+limit is a hard gate over the whole course; removing the eye is not an accepted closure; a bounded
+unknown gets a stated prior and a sweep; the literature is searched in Asian languages as well as
+English; a route that does not close is searched across axes, not only across drugs.
+
+This entry answers only the first half of that standard: is every mechanism, every escape and
+every site written down. It makes no claim about closure, and the code says so
+(`bone.escapes.conjunction()` returns "NOT CLOSED: nothing has been scored yet").
+
+### Why this branch starts from the Spleen line, and what it does not take from it
+
+The Spleen line is the nearest in shape. An operation comes first, its risk is paid on day zero,
+the whole survival curve is scored rather than one late point, and a programme has to clear the
+disease and stop because no drug can run for ten years inside the harm limit. Its working rules,
+its test patterns and its page pattern are taken.
+
+Its numbers are not, and cannot be by accident. The older modules bind their disease constants
+when they are imported, so this line lives in its own subpackage, `src/canine_dsp/bone/`, which
+imports no module of another line and opens no file. `bone.inheritance.source_audit()` raises if
+that changes, and a test proves the guard fires.
+
+One figure the Spleen line uses about this disease was re-read at its source instead of being
+carried: amputation alone, 134 days in 162 dogs. The number is right. The Spleen line cites it
+through a later paper that quotes it; the primary source is Spodnick 1992, which is what this
+line cites.
+
+Two things argue against a straight copy of the Spleen machinery. There the diseased organ leaves
+at the first operation in every arm. Here the local treatment is itself a choice, amputation or
+one of several ways of keeping the limb, and the choice changes which rows exist. And there one
+site table could be scored once. Here chemotherapy moves the failure from lung towards bone, so
+the grid has to be scored under each programme.
+
+### What was taken off the branch, and what only machinery means here
+
+A branch carries files, so cutting this one from the Spleen line brought that line's entire
+disease analysis with it: 45 modules, 44 tests, a 63 KB ledger, a 167 KB report, a diagram, and
+about 2,100 lines of narrative in the README. None of it was ever reachable from this line's
+code, but a reader of this branch could have taken a figure from it, or believed that disease had
+been analysed here. It is gone, 103 files, listed below with a reason each.
+
+Two things in that list are worth saying out loud. The first is that **removing it removed no
+machinery that this line uses.** On the older lines the machinery and the disease live in the
+same file: the harm limit, the optimiser and the site table are inside modules that also hold one
+tumour's kill rates. So the machinery could not be imported here, and it was not; it was carried
+as a method, re-implemented inside `src/canine_dsp/bone/`, and every component of the reference
+is inventoried above as ported, adapted, new, or waiting for the closing work. The table of
+removals is a statement about files, not about capability.
+
+The second is where the line between shared and donor-specific actually falls, because it is a
+judgement and not a rule that reads itself. What stays is the base engine from `main`, plus
+tooling that is generic (a structure reader, a gene-symbol resolver) or species-level rather than
+disease-level (the dog MHC binding predictor). What goes is anything whose subject is one
+tumour's analysis. The awkward cases are modules that are generic engines carrying another
+tumour as their worked example, and a preset table that five tests of kept engines import. Those
+stay, and the reason is recorded against each one rather than left for a reader to reconstruct.
+
+One thing the shared base already holds is worth flagging rather than hiding: `main` carries two
+benchmark documents and two trial cohorts for **this** line's disease, a 152-dog and a 157-dog
+cohort. They are not the donor's, and they are not inherited here either. They are a source to
+re-read at origin, like any other.
+
+<!-- inheritance:begin -->
+Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 6 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `pathlib`, `re` and each other.
+
+14 ported, 6 adapted, 2 new on this line, 9 not yet: belongs to the closing work, 1 not applicable yet.
+
+| Component of the reference method | Status here | Where it lives, or why it waits |
+| --- | --- | --- |
+| one compartment per row in the site table | ported | bone.sites.Site, 37 rows |
+| marks cover every row exactly once, so an absent row cannot read as closed | adapted | bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on the row and in MARK_SETS, and the two are compared |
+| OUT OF SCOPE as its own mark, separate from N/A | ported | bone.sites, four rows |
+| a reach table that must declare every row, each 'reaches' with a written basis | ported | bone.sites.validate_reach_is_explicit. The table is EMPTY: the guard is in place before the first treatment is typed |
+| every site the literature names must have a row | new on this line | bone.sites.every_documented_site_is_enumerated |
+| the case stated and every finding scoped to it | ported | bone.sites.CASE |
+| patient taken as neutered and otherwise healthy | ported | bone.sites, row GONADS marked N/A with the measured neuter rate |
+| removing the eye is not an accepted closure | ported | bone.sites row EYE and bone.escapes entry painful_eye |
+| organs that are both a tumour site and a harm budget, to be drawn together | adapted | bone.sites.COUPLED_ORGANS declares them; the joint draw itself is closing work |
+| harms charged to the organ injured, not to the mechanism | ported | bone.sites.COUPLED_ORGANS names organs only |
+| independent audit of the escape list | adapted | bone.escapes: three passes, each with a guard that raises (by class, by site, by what each failed trial teaches). The second and third are new |
+| strength of evidence kept separate: measured, transferred, derived, assumed | adapted | bone.escapes.strength computes it from what each figure was measured in, instead of a typed grade |
+| the headline is a decidable conjunction, never odds | ported | bone.escapes.conjunction. It decides nothing yet: every cell is NOT YET SCORED |
+| candidate universe listed class by class before any search for a programme | ported | bone.candidates, 19 classes |
+| tiers: exists today, near-future, theoretical | adapted | bone.candidates.closure_eligible reads the tier. On the reference line no function did |
+| measured negatives kept so they are not re-proposed | new on this line | bone.candidates.measured_negatives, tied to the escapes they point at |
+| nothing gated on a test being run | ported | bone.escapes.MAY_NOT_BECOME_A_GATE lists the splits that must be swept, with what is known of each spread |
+| natural lifespan as the ceiling, ten years as a conservative stand-in for cure | ported | bone.escapes entry natural_lifespan, on life-table figures sourced for this population |
+| every new constraint verified to bind, and an unrecognised name raising | ported | tests/test_bone_*.py break each table on purpose and expect the guard to raise |
+| current answer at the top of an append-only record | ported | docs/BONE_STATUS.md |
+| tables generated from code, with the generator committed | ported | bone.report and tools/bone_status.py; a test fails when the document is stale |
+| citation-subject check: the paper cited is about the thing claimed | adapted | run by hand this pass and recorded in docs/BONE_STATUS.md. It is not a committed test because it reads the abstracts, which are not this project's to republish |
+| sourced kill rates, growth rate and access figures | not yet: belongs to the closing work | no rate is typed anywhere |
+| whole-course harm limit as a hard gate, loads derived from trial event counts | not yet: belongs to the closing work | the organs are declared; no load is typed |
+| treatment mortality per episode, and net survival over the whole curve against standard care | not yet: belongs to the closing work | the comparator figures are recorded; the curve is not built |
+| a procedure charged once, a drug charged per session | not yet: belongs to the closing work | belongs to the toxicity ledger. It matters more on this line than on any other, because the operation at the start is charged once and the drugs after it per cycle |
+| chance-constrained optimisation and shadow prices | not yet: belongs to the closing work | needs doses and loads, which do not exist yet. The lesson carried with it: a shadow price prices the margin, not the verdict |
+| one-parameter sweep of how treatments add | not yet: belongs to the closing work | needs two scored treatments to add. The lesson carried with it: state whether the closure depends on them adding, because on two older lines it does |
+| stated prior and Monte Carlo sweep over each bounded unknown, dominant unknown named | not yet: belongs to the closing work | the unknowns are listed in bone.escapes.MAY_NOT_BECOME_A_GATE |
+| verdicts reported across a state rather than at one mixture | not yet: belongs to the closing work | no verdict exists |
+| route-to-closure diagram generated from code | not yet: belongs to the closing work | there is no closure to draw; the generator will be committed with it |
+| disclosure of a stale layer | not applicable yet | nothing has been superseded yet |
+
+Figures held on the main branch for this disease, re-read at source and not loaded:
+
+- standard care: relapse at a median of 180 days, death at 282 days: matches the abstract (LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>))
+- standard care with sirolimus: 204 and 280 days: matches the abstract (LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>))
+
+The branch arrived holding the donor line's whole disease analysis, because a branch carries files. 103 files were removed. The rule: a file goes if its subject is one tumour's analysis, and stays if it is generic machinery or species-level tooling. Nothing removed was ever a dependency here, because no module of this subpackage may import from outside it.
+
+| Removed | Files | Why |
+| --- | --- | --- |
+| the donor line's own modules, src/canine_dsp/hsa_*.py | 45 | its disease analysis: kill rates, toxicity loads, conditions, optimiser runs and audits, all for another tumour |
+| their tests, tests/test_hsa_*.py | 44 | they test the removed modules. They also took about half an hour to run, which is why a suite on this branch is now the Bone tests plus the shared ones |
+| the donor line's records, docs/SPLEEN_STATUS.md and docs/SPLEEN_DURABLE_RESPONSE.md | 2 | its settled-results ledger and its full report, 63 KB and 167 KB of another tumour |
+| its cross-reading of the 22-disease platform, docs/platform_view/ | 1 | written about that tumour, from a branch that is not this one |
+| its diagram, the generator that drew it and its test, tools/spleen_flow* | 6 | the picture is of that tumour's routes. This line will generate its own from its own code |
+| a third line's disease modules, histiocytic_origin.py and histiocytic_cli.py | 3 | they came with the branch from an older lineage. Same reason: a driver landscape and a command line for another tumour, with its test |
+| the older lineage's answer assembler, endurance_answer_cli.py | 2 | it answers 'is a durable response achievable' for that tumour by assembling its constants. An answer, not machinery, with its test |
+| EDITED, NOT REMOVED: the donor narrative in README.md, 2,398 lines down to main's 295 | 0 | roughly 2,100 lines of conclusions about two other tumours. Restored from main rather than edited, so what is left is the shared base's own description |
+| EDITED, NOT REMOVED: the subcommands that ran the removed code, src/canine_dsp/cli.py | 0 | eight of the donor's and two of the older lineage's, with their dispatch. The rest of the shared command line is untouched |
+
+Kept on purpose. These are the calls that could be argued the other way, so they are stated rather than left to a reader to infer.
+
+| Kept | Why it counts as shared, not donor-specific |
+| --- | --- |
+| the generic clonal-escape engine, mapk_resistance.py, and its preset table, mapk_scenarios.py | the engine is machinery and the presets are what five tests of KEPT engines exercise it with. The presets name other tumours; they are illustrations, and no Bone module may read them. Removing them would have meant rewriting five shared modules to strip a figure this line cannot reach |
+| pharmacology.py, single_patient.py, antigen_convergence.py, mutational_supply.py | each is a generic argument or bridge that cites a tumour as its worked example. One carries a lomustine constant for another line's disease. They stay as machinery, and this line sources its own numbers |
+| alphafold.py, dla_binding.py, uniprot.py and their command lines | species-level or database tooling with no disease in them at all |
+| comments in five kept modules that name a removed file | they record a method lesson, for instance that a constant in the removed module had been recentred against a real outcome. They assert no figure. Editing them would add drift to files this branch shares with the others, which is the cost the naming rule exists to avoid |
+| the osteo benchmark documents and data rows that main already carries | main's base holds two documents and two trial cohorts for THIS line's disease, including a 152-dog and a 157-dog cohort. They are not the donor's, they are the shared base's, and they are a source this line checks rather than inherits |
+| one data row for another line's cell lines in data/sources.csv | an index row pointing at a public dataset, cited by a kept module's context. A pointer, not a result |
+<!-- inheritance:end -->
+
+### The case
+
+<!-- scope:begin -->
+The case every finding is scoped to:
+
+- **The tumour:** a single high-grade primary tumour of a limb bone.
+- **Spread:** none visible on staging, which is the standing assumption of early detection.
+- **The patient:** an otherwise healthy, neutered, large or giant breed dog.
+- **Age:** median 8.3 years, range 1.4 to 15.6 (Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>)).
+- **The limb:** treated either by amputation or by a limb-sparing method; both are carried, because they leave different rows behind.
+
+Presentations ruled out as different problems (their own mark, OUT OF SCOPE), kept in the table so the exclusion is a decision on the page:
+
+- A primary in the skull, jaw, spine, ribs or pelvis: a tumour starting in the trunk is more often already spread at diagnosis than one in a forelimb (odds ratio 3.28) (Diessner 2019, [PMID 31006987](https://pubmed.ncbi.nlm.nih.gov/31006987/), [doi 10.1002/cam4.2177](<https://doi.org/10.1002/cam4.2177>)).
+- A primary outside the skeleton: case reports only (for example a primary in the liver, or in a great vein) (Tremolada 2023, [PMID 37808103](https://pubmed.ncbi.nlm.nih.gov/37808103/); Kim 2026, [PMID 42522410](https://pubmed.ncbi.nlm.nih.gov/42522410/)).
+- The surface variants of this tumour: rare and slower: one reported dog lived 849 days from first presentation with lung spread (Samuels 2021, [PMID 34504888](https://pubmed.ncbi.nlm.nih.gov/34504888/), [doi 10.3389/fvets.2021.715908](<https://doi.org/10.3389/fvets.2021.715908>)).
+- Visible spread, or more than one bone, at diagnosis: excluded by the standing assumption of early detection. Lung spread was definite on CT in 2 of 39 dogs at staging; nodes were positive in 4.4%; such dogs lived a median of 76 days (Talbott 2017, [PMID 27906470](https://pubmed.ncbi.nlm.nih.gov/27906470/), [doi 10.1111/vsu.12579](<https://doi.org/10.1111/vsu.12579>); Hillers 2005, [PMID 15844430](https://pubmed.ncbi.nlm.nih.gov/15844430/); Boston 2006, [PMID 16784383](https://pubmed.ncbi.nlm.nih.gov/16784383/), [doi 10.2460/javma.228.12.1905](<https://doi.org/10.2460/javma.228.12.1905>)).
+<!-- scope:end -->
+
+### Escape routes
+
+Three kinds of entry are kept apart because different things close them. A cell route is closed
+by killing or removing the cell wherever it sits. A new tumour is not touched by clearing the
+first one. A death mode is the damage done by a deposit where it sits, by the treatment, or by
+time.
+
+<!-- escapes:begin -->
+**Cell routes: a cell of this tumour survives what was done to it**
+
+| No. | Escape | Class of failure | Strongest evidence | Where it operates | What it gets past |
+| --- | --- | --- | --- | --- | --- |
+| R1 | It has already spread when the limb is treated | already spread | measured in dogs with this disease | every occupied site outside the limb | every treatment aimed at the limb alone: amputation, limb-sparing surgery, radiation. |
+| R2 | Tumour cells keep circulating through treatment | already spread | measured in dogs with this disease | blood (tumour cells in circulation) | removing the primary, and a fixed course of chemotherapy. |
+| R3 | Cells the standard drugs never kill | not killed | measured in dogs with this disease | every occupied site | platinum and anthracycline chemotherapy, however it is scheduled or combined. |
+| R4 | Cells that become resistant under treatment | learns | measured in dog tumour cells in the laboratory | every occupied site | a drug that worked at first, and other drugs expelled by the same pump. |
+| R5 | A stem-like fraction that chemotherapy spares | not killed | measured in dog tumour cells in the laboratory | every occupied site | chemotherapy, which shrinks the bulk and leaves the cells that can regrow it. |
+| R6 | Cells that sit quiet and wake after treatment has stopped | waits | measured in dogs with this disease | every occupied site outside the limb | any course of treatment that ends. On this project the whole-course harm limit forces every course to end, so this route and that limit pull against each other. |
+| R7 | Deposits in bone outlast deposits in lung | protected by its surroundings | measured in dogs with this disease | other bones (ribs, pelvis, long bones); vertebra and the space around the spinal cord; bone marrow away from the primary | chemotherapy that holds the lung disease back, and bone-protecting drugs on their own. |
+| R8 | Regrowth in the limb when the limb is kept | out of reach | measured in dogs with this disease | the primary tumour inside the limb bone; soft tissue around the primary; marrow cavity of the same bone beyond the visible tumour; across the hip joint into the pelvis; the kept limb after limb-sparing surgery or radiation | limb-sparing surgery, focused radiation and heating in place of amputation. |
+| R9 | Deposits behind the brain and eye barriers | out of reach | measured in dogs with this disease | brain tissue; coverings of the brain (meninges); eye | drugs that do not cross from blood into the brain or the eye. Removing the eye is not an accepted answer on this project. |
+| R10 | Spread through the lymph nodes | already spread | measured in dogs with this disease | regional lymph node; distant lymph nodes | an operation that leaves the node behind, and staging that reads the dog as clear. |
+| R11 | Many different clones in one dog | differs | measured in dogs with this disease | every occupied site | any treatment that depends on one feature being present in every cell. |
+| R12 | The target is missing on some of the cells | differs | measured in dogs with this disease | every occupied site | antibodies, engineered cells and vaccines aimed at a single target. |
+| R13 | A blocked growth signal has a spare | spare pathway | measured in dogs with this disease | every occupied site | a drug that blocks one growth pathway. |
+| R14 | No immune cells inside the tumour | unseen by immunity | measured in dogs with this disease | every occupied site | checkpoint antibodies and vaccines, which need T cells to be in the tumour already. |
+| R15 | Brakes on the immune cells that are there | unseen by immunity | measured in dogs with this disease | every occupied site | vaccines and cell therapies given without releasing the brakes. |
+| R16 | The tumour stops showing its flags to T cells | unseen by immunity | measured in people with the same tumour | every occupied site | everything that works through T cells recognising the tumour: vaccines, checkpoint antibodies, T cells grown from the tumour. It does not defeat natural killer cells, engineered receptors, antibodies or scavenger-cell activators. |
+| R17 | The tumour does not give the natural killer cell its trigger | unseen by immunity | measured in dogs with this disease | every occupied site | killer cells given as a treatment, and anything that relies on them, including the natural killer arm of an antibody. It is NOT defeated by the loss of the flag that T cells read: losing that flag should make the cell MORE visible to a killer cell, which is why the two are separate rows and why neither alone closes immunity. |
+| R18 | The dog's own scavenger cells are recruited to help the tumour | unseen by immunity | measured in dogs with this disease | every occupied site | immune treatments, by preparing the lung before the tumour cells arrive. |
+| R19 | Surgery and chemotherapy blunt the immune attack | unseen by immunity | measured in dogs with this disease | every occupied site | an immune treatment given at the wrong moment, and a gap left open after surgery. |
+| R20 | Machinery for surviving arrival in the lung | protected by its surroundings | measured in dogs with this disease | lung tissue | the lung's own clearing of arriving tumour cells. |
+| R21 | Low oxygen and new blood vessels | protected by its surroundings | measured in dogs with this disease | every occupied site | radiation, which needs oxygen to work, and any drug that has to arrive by blood. |
+| R22 | The cell changes what it feeds on | fuel | measured in dogs with this disease | every occupied site | a treatment that starves the tumour of one fuel. |
+
+**New tumours: a tumour that was not there when treatment stopped**
+
+| No. | Escape | Class of failure | Strongest evidence | Where it operates | What it gets past |
+| --- | --- | --- | --- | --- | --- |
+| N1 | A new primary tumour in another bone | a new tumour | measured in dogs with this disease | other bones (ribs, pelvis, long bones); vertebra and the space around the spinal cord | any programme that clears the first tumour and then stops. |
+| N2 | A different cancer | a new tumour | measured in dogs with this disease | not tied to a site | nothing aimed at this tumour touches it. It counts against the horizon all the same. |
+
+**Death modes: the dog is harmed or lost without a surviving cell being the whole story**
+
+| No. | Escape | Class of failure | Strongest evidence | Where it operates | What it gets past |
+| --- | --- | --- | --- | --- | --- |
+| D1 | Pain and fracture at the primary | harm from the disease | measured in dogs with this disease | the primary tumour inside the limb bone; the kept limb after limb-sparing surgery or radiation | every plan that keeps the limb: the bone can fail even where the tumour is dead. |
+| D2 | Breathing failure from deposits in the lung | harm from the disease | measured in dogs with this disease | lung tissue; lining of the chest (pleura) | it is the usual way the disease kills. |
+| D3 | Fracture and spinal cord pressure from deposits in other bones | harm from the disease | measured in dogs with this disease | other bones (ribs, pelvis, long bones); vertebra and the space around the spinal cord | a dog that has already lost a limb cannot spare another. |
+| D4 | Rhythm failure and fluid around the heart | harm from the disease | measured in dogs with this disease | heart muscle; heart sac (pericardium) | sudden death from a small deposit in the wrong place. |
+| D5 | Failure or bleeding of an abdominal organ | harm from the disease | measured in dogs with this disease | kidney; liver; spleen; wall of the intestine | fast once found, and easy to miss if only the chest is followed. |
+| D6 | Seizures and loss of function from deposits in the brain | harm from the disease | measured in dogs with this disease | brain tissue; coverings of the brain (meninges) | rare, breed-linked, and behind a barrier. |
+| D7 | A painful, blind eye | harm from the disease | measured in dogs with this disease | eye | removing the eye is not accepted, so the deposit has to be treated in place. |
+| D8 | Painful swelling of the legs driven by lung deposits | harm from the disease | measured in dogs with this disease | lung tissue | pain that drug treatment of the lung disease does not quickly relieve. |
+| D9 | Harm from the drugs and the radiation | harm from the treatment | measured in dogs with this disease | not tied to a site | a programme that controls the tumour and injures the dog. Charged over the whole course, organ by organ, in the closing work. |
+| D10 | Harm from the operation, and a dog that cannot manage on three legs | harm from the treatment | measured in dogs with this disease | not tied to a site | the day-zero cost of local control, which differs between amputation and each limb-sparing method and has to be charged to the arm that pays it. |
+| D11 | The dog's natural lifespan | the clock | measured in dogs with this disease | not tied to a site | a ten-year horizon. Ten years from a diagnosis at 8.3 is 18.3 years of age, which very few large dogs reach with no cancer at all. As on the other lines, ten years is kept as a conservative stand-in for cure, and the dog's natural lifespan is the ceiling a programme is scored against. |
+<!-- escapes:end -->
+
+#### How the escape list was audited
+
+<!-- audit:begin -->
+Four passes that do not depend on each other. Each has a guard in the code that raises if the pass finds something the ledger does not hold.
+
+**Pass 1, by class of mechanism.** 14 classes written down before the disease literature was read; every one has at least one entry.
+
+| Class of failure | What it means | Entries | Which |
+| --- | --- | --- | --- |
+| already spread | the disease is somewhere else before treatment starts | 3 | R1, R2, R10 |
+| out of reach | the cell sits where the treatment does not go | 2 | R8, R9 |
+| not killed | the treatment arrives and the cell survives it from the start | 2 | R3, R5 |
+| learns | the cell becomes resistant while it is being treated | 1 | R4 |
+| waits | the cell is not dividing when the treatment is given and wakes later | 1 | R6 |
+| differs | the cells in one dog are not all alike | 2 | R11, R12 |
+| spare pathway | the signal that was blocked has a second route | 1 | R13 |
+| unseen by immunity | the immune system does not see the cell or cannot act on it | 6 | R14, R15, R16, R17, R18, R19 |
+| protected by its surroundings | the tissue around the cell protects it | 3 | R7, R20, R21 |
+| fuel | the cell changes what it feeds on | 1 | R22 |
+| a new tumour | a tumour that was not there before | 2 | N1, N2 |
+| harm from the disease | damage done by a deposit where it sits | 8 | D1, D2, D3, D4, D5, D6, D7, D8 |
+| harm from the treatment | damage done by the operation, the drugs or the radiation | 2 | D9, D10 |
+| the clock | the dog's natural lifespan | 1 | D11 |
+
+**Pass 2, by where the disease was found.** Each of the 30 occupied sites is reached by between 15 and 17 cell routes; none is reached by none.
+
+**Pass 3, by what each failed trial teaches.** 10 negative results on record, each pointing at the escape it is evidence for:
+
+| Treatment that did not work | Escape it points at |
+| --- | --- |
+| carboplatin alternating with doxorubicin | R3 Cells the standard drugs never kill |
+| carboplatin with gemcitabine | R3 Cells the standard drugs never kill |
+| carboplatin as one infusion under the skin | R3 Cells the standard drugs never kill |
+| daily low-dose cyclophosphamide after carboplatin | R6 Cells that sit quiet and wake after treatment has stopped; R21 Low oxygen and new blood vessels; D9 Harm from the drugs and the radiation |
+| sirolimus added to standard care | R13 A blocked growth signal has a spare |
+| toceranib | R13 A blocked growth signal has a spare; R21 Low oxygen and new blood vessels |
+| live bacterial vaccine carrying HER2 | R12 The target is missing on some of the cells; R16 The tumour stops showing its flags to T cells |
+| inhaled interleukin-15, added to amputation and chemotherapy | R19 Surgery and chemotherapy blunt the immune attack; R14 No immune cells inside the tumour; R17 The tumour does not give the natural killer cell its trigger |
+| dog adenovirus built to multiply in bone-forming cells | R12 The target is missing on some of the cells; R1 It has already spread when the limb is treated |
+| pamidronate | R7 Deposits in bone outlast deposits in lung |
+
+**Looked at and not given an entry of their own:**
+
+- How the tumour keeps its chromosome ends long: measured (enzyme-based in 73% of 67 tumours, the other mechanism in 10 of 50) and carried as evidence under 'the target is missing on some of the cells'. It becomes a route of its own only if a treatment aimed at one mechanism is proposed.
+- How well the cell repairs damage to its DNA: not searched as a separate item; it is one of the mechanisms inside 'cells the standard drugs never kill' and will be sourced with the kill rates.
+- Seeding of tumour along a biopsy track or a surgical wound: not searched this pass. It matters only when the limb is kept and belongs with the limb-sparing axis of the closing work.
+
+**Searched in dogs with this case, nothing found:**
+
+- Tumour cells in the marrow of dogs with this case (the route is carried on human figures).
+- Loss of the flag-showing molecule in dogs with this tumour (carried on human figures).
+- Regrowth in the amputation bed after the whole limb is removed.
+
+**Pass 4, by the way a treatment kills a cell.** 19 distinct ways of killing a cell, each audited against the ledger. This pass starts from the treatment rather than from the disease, and on this line it found a route that the other three had missed: nothing in the ledger stood against a natural killer cell, because the row above it was built from what is known about T cells. The row that closes it is measured in dogs with this tumour. Ways of killing with no route against them: none. Routes no way of killing reaches: none. What this pass does NOT answer is whether a route defeats a way of killing outright or only blunts it; that is a kill rate, and it belongs to the closing work.
+
+| Way of killing a cell | How it kills | Routes that blunt it |
+| --- | --- | --- |
+| T cell reading a flag | kills a cell that shows a tumour fragment on the molecule T cells read | R16, R14, R15, R19, R18, R11 |
+| natural killer cell | kills a cell that shows stress triggers, or that has LOST that molecule | R17, R14, R15, R19 |
+| scavenger cell eating the cell | engulfs a cell that is marked, unless the cell says do not eat me | R18, R14 |
+| antibody calling in killer cells | an antibody on the surface recruits the dog's own killers | R12, R17, R11 |
+| complement | an antibody on the surface punches holes in the membrane | R12, R11 |
+| cytokine waking the lymphocytes | a signalling protein raises the activity of whatever killers are present | R14, R15, R19, R17 |
+| breaking both strands of DNA | platinum, radiation and radionuclides damage DNA past repair | R3, R4, R5, R6, R21, R7, R9, R11 |
+| poisoning the enzyme that unwinds DNA | anthracyclines trap the enzyme and break the strand | R3, R4, R6, R7 |
+| blocking the machinery of division | spindle and division-checkpoint drugs kill a cell as it divides | R6, R5, R3 |
+| blocking a signal the cell depends on | a kinase inhibitor removes a growth or survival signal | R12, R13, R11, R4 |
+| forcing the cell to kill itself | a drug releases the cell's own death programme directly | R4, R11 |
+| blocking the export of the cell's own brakes | traps tumour-suppressor proteins in the nucleus | R4, R9 |
+| starving a dependency the cell cannot make | removes a building block the cell cannot synthesise | R22 |
+| taking away the bone the tumour feeds on | blocks the bone-dissolving cells the tumour recruits | R7, R20 |
+| cutting the cell out | the operation removes the tissue the cells are in | R1, R8, R10, R2 |
+| heating or freezing the cell | ablation destroys the tissue in a defined volume | R1, R8 |
+| a virus multiplying inside the cell | an engineered virus bursts the cell and shows it to immunity | R12, R1, R19 |
+| stopping the cell dividing without killing it | differentiation and arrest agents hold rather than clear | R6, R5 |
+| cutting off the blood supply | removes oxygen and nutrients from the tissue | R21, R1 |
+
+**Entries that rest only on a transfer from another species:** R16 The tumour stops showing its flags to T cells (measured in people with the same tumour).
+<!-- audit:end -->
+
+#### Evidence for each entry
+
+Each line says what was measured and in what: dogs with this disease, dog tumour cells in a dish,
+people with the same tumour, or mice. An entry's strength is the strongest of those, computed.
+
+<!-- escape-evidence:begin -->
+**R1. It has already spread when the limb is treated.** Status: NOT YET SCORED.
+
+- With amputation and nothing else, 72.5% of 162 dogs died of spread; median survival 19.2 weeks; 11.5% alive at one year and 2.0% at two. *measured in dogs with this disease.* Spodnick 1992, [PMID 1577656](https://pubmed.ncbi.nlm.nih.gov/1577656/)
+- Deposits too small to see were found in the lungs of 2 of 10 dogs that had no visible spread. The authors expected more than 90% and found 20%. *measured in dogs with this disease.* Kerboeuf 2021, [PMID 34732227](https://pubmed.ncbi.nlm.nih.gov/34732227/), [doi 10.1186/s13028-021-00608-9](<https://doi.org/10.1186/s13028-021-00608-9>)
+- At staging, whole-body CT showed definite lung spread in 2 of 39 dogs, and a scan that reads metabolism found bone lesions that CT had missed in 10 of 66. *measured in dogs with this disease.* Talbott 2017, [PMID 27906470](https://pubmed.ncbi.nlm.nih.gov/27906470/), [doi 10.1111/vsu.12579](<https://doi.org/10.1111/vsu.12579>); Brody 2022, [PMID 35166445](https://pubmed.ncbi.nlm.nih.gov/35166445/), [doi 10.1111/vco.12805](<https://doi.org/10.1111/vco.12805>)
+- To be tested against it in the closing work: chemotherapy, targeted drugs, vaccines, cell therapies, checkpoint antibodies and immune signalling proteins, activators of the body's scavenger cells, viruses that infect tumour cells, radioactive drugs, drugs aimed at the dog's own cells that help the tumour, putting a drug where the disease is.
+
+**R2. Tumour cells keep circulating through treatment.** Status: NOT YET SCORED.
+
+- In 3 of 3 dogs followed, tumour cells were counted in the blood before amputation (more than 100 per million white cells), were still found during chemotherapy, and rose to as many as 4,000 per million within 4 weeks of relapse or death. *measured in dogs with this disease.* Wright 2019, [PMID 31282052](https://pubmed.ncbi.nlm.nih.gov/31282052/), [doi 10.1002/cyto.a.23847](<https://doi.org/10.1002/cyto.a.23847>)
+- In people, tumour cells were found in the blood of 4 of 49 and in the marrow of 31 of 49. *measured in people with the same tumour.* Bruland 2005, [PMID 16000559](https://pubmed.ncbi.nlm.nih.gov/16000559/), [doi 10.1158/1078-0432.CCR-05-0165](<https://doi.org/10.1158/1078-0432.CCR-05-0165>)
+- To be tested against it in the closing work: chemotherapy, cell therapies, activators of the body's scavenger cells, drugs aimed at the dog's own cells that help the tumour, antibodies and antibody-drug conjugates.
+
+**R3. Cells the standard drugs never kill.** Status: NOT YET SCORED.
+
+- With amputation and carboplatin, the largest randomised trial still saw relapse at a median of 180 days and death at 282 days. *measured in dogs with this disease.* LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>)
+- In 470 dogs no carboplatin or doxorubicin protocol lowered the risk of spread or death compared with the others. *measured in dogs with this disease.* Selmic 2014, [PMID 24512451](https://pubmed.ncbi.nlm.nih.gov/24512451/), [doi 10.1111/jvim.12313](<https://doi.org/10.1111/jvim.12313>)
+- A gene-expression test meant to predict which dogs would respond to carboplatin or doxorubicin did not predict relapse or survival when tested prospectively. *measured in dogs with this disease.* Gustafson 2021, [PMID 34263337](https://pubmed.ncbi.nlm.nih.gov/34263337/), [doi 10.1007/s00280-021-04325-y](<https://doi.org/10.1007/s00280-021-04325-y>)
+- In visible spread, a different chemotherapy drug shrank the disease in 2 of 17 dogs. *measured in dogs with this disease.* Batschinski 2014, [PMID 22985083](https://pubmed.ncbi.nlm.nih.gov/22985083/), [doi 10.1111/j.1476-5829.2012.00355.x](<https://doi.org/10.1111/j.1476-5829.2012.00355.x>)
+- To be tested against it in the closing work: chemotherapy, targeted drugs, antibodies and antibody-drug conjugates, cell therapies, vaccines, activators of the body's scavenger cells, viruses that infect tumour cells, radioactive drugs, starving the tumour of a fuel, drugs aimed at how genes are switched on and off.
+
+**R4. Cells that become resistant under treatment.** Status: NOT YET SCORED.
+
+- Exposing dog tumour cells to doxorubicin switched on the pump that expels the drug; the cells then held less doxorubicin and were less sensitive to a second drug. *measured in dog tumour cells in the laboratory.* Mealey 1998, [PMID 9585065](https://pubmed.ncbi.nlm.nih.gov/9585065/), [doi 10.1016/s0304-3835(98)00004-4](<https://doi.org/10.1016/s0304-3835(98)00004-4>)
+- Small particles shed by carboplatin-resistant dog tumour cells passed the resistance to sensitive cells. *measured in dog tumour cells in the laboratory.* Weinman 2021, [PMID 33933069](https://pubmed.ncbi.nlm.nih.gov/33933069/), [doi 10.1186/s12935-021-01943-7](<https://doi.org/10.1186/s12935-021-01943-7>)
+- Repeated carboplatin exposure drove dog tumour cells into a more mobile, invasive state as resistance rose. *measured in dog tumour cells in the laboratory.* Hodge 2023, [PMID 36980828](https://pubmed.ncbi.nlm.nih.gov/36980828/), [doi 10.3390/genes14030558](<https://doi.org/10.3390/genes14030558>)
+- Dog tumour cells resisted a class of cell-division inhibitors; drug pumps explained only a small part of it. *measured in dog tumour cells in the laboratory.* Cannon 2015, [PMID 23410058](https://pubmed.ncbi.nlm.nih.gov/23410058/), [doi 10.1111/vco.12018](<https://doi.org/10.1111/vco.12018>)
+- To be tested against it in the closing work: chemotherapy, targeted drugs, cell therapies, vaccines, activators of the body's scavenger cells, putting a drug where the disease is.
+
+**R5. A stem-like fraction that chemotherapy spares.** Status: NOT YET SCORED.
+
+- Dog tumour cell lines contain cells that form free-floating colonies and carry embryonic stem-cell markers. *measured in dog tumour cells in the laboratory.* Wilson 2008, [PMID 17851099](https://pubmed.ncbi.nlm.nih.gov/17851099/), [doi 10.1016/j.tvjl.2007.07.025](<https://doi.org/10.1016/j.tvjl.2007.07.025>)
+- Stem-like cells were grown from primary dog tumours; a diabetes drug slowed them. *measured in dog tumour cells in the laboratory.* Gatti 2016, [PMID 27506084](https://pubmed.ncbi.nlm.nih.gov/27506084/)
+- High sugar levels pushed dog tumour stem-like cells to maintain themselves through a sugar-tagging pathway; silencing its enzyme slowed tumours in mice. *measured in dog tumour cells in the laboratory.* Wang 2026, [PMID 42587769](https://pubmed.ncbi.nlm.nih.gov/42587769/), [doi 10.3390/cells15151359](<https://doi.org/10.3390/cells15151359>)
+- To be tested against it in the closing work: starving the tumour of a fuel, drugs aimed at how genes are switched on and off, cell therapies, vaccines, targeted drugs.
+
+**R6. Cells that sit quiet and wake after treatment has stopped.** Status: NOT YET SCORED.
+
+- Of 90 dogs still alive a year after diagnosis, 49 (54%) went on to develop spread; median survival beyond the year was 243 days, range 1 to 1,899. *measured in dogs with this disease.* Culp 2014, [PMID 25356715](https://pubmed.ncbi.nlm.nih.gov/25356715/), [doi 10.2460/javma.245.10.1141](<https://doi.org/10.2460/javma.245.10.1141>)
+- In people with no visible spread, tumour cells were already in the marrow of 15 of 28 at diagnosis; 4 of those relapsed against none of 10 without them. *measured in people with the same tumour.* Bruland 2005, [PMID 16000559](https://pubmed.ncbi.nlm.nih.gov/16000559/), [doi 10.1158/1078-0432.CCR-05-0165](<https://doi.org/10.1158/1078-0432.CCR-05-0165>)
+- To be tested against it in the closing work: vaccines, cell therapies, activators of the body's scavenger cells, checkpoint antibodies and immune signalling proteins, drugs aimed at the dog's own cells that help the tumour, starving the tumour of a fuel.
+
+**R7. Deposits in bone outlast deposits in lung.** Status: NOT YET SCORED.
+
+- Under cisplatin after surgery, 9 of 19 dogs were put to sleep for deposits in bone and 5 for deposits in lung; the share lost to bone was significantly higher than in dogs given no chemotherapy. *measured in dogs with this disease.* Berg 1992, [PMID 1639715](https://pubmed.ncbi.nlm.nih.gov/1639715/)
+- At necropsy bone was the second most common site, in about 40% of dogs with spread, and 13 of 71 had spread mainly to bone. *measured in dogs with this disease.* Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>)
+- Adding a bone-protecting drug to carboplatin changed neither relapse nor survival. *measured in dogs with this disease.* Kozicki 2015, [PMID 23663234](https://pubmed.ncbi.nlm.nih.gov/23663234/), [doi 10.1111/vco.12040](<https://doi.org/10.1111/vco.12040>)
+- To be tested against it in the closing work: radioactive drugs, radiation from outside the body, drugs that act on bone, cell therapies, activators of the body's scavenger cells, destroying a deposit in place.
+
+**R8. Regrowth in the limb when the limb is kept.** Status: NOT YET SCORED.
+
+- Regrowth in the kept limb in 24% of 45 dogs with a metal implant, in 2 of 27 limbs and 4 of 18 limbs with two bone-transfer techniques. *measured in dogs with this disease.* Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/), [doi 10.1111/vsu.12423](<https://doi.org/10.1111/vsu.12423>); Seguin 2017, [PMID 28792618](https://pubmed.ncbi.nlm.nih.gov/28792618/), [doi 10.1111/vsu.12698](<https://doi.org/10.1111/vsu.12698>); Seguin 2019, [PMID 30467870](https://pubmed.ncbi.nlm.nih.gov/30467870/), [doi 10.1111/vsu.13132](<https://doi.org/10.1111/vsu.13132>)
+- Whether the surgeon got all of it decided regrowth, spread and survival in 17 dogs with upper-arm tumours. *measured in dogs with this disease.* Kuntz 1998, [PMID 9749511](https://pubmed.ncbi.nlm.nih.gov/9749511/), [doi 10.1111/j.1532-950x.1998.tb00150.x](<https://doi.org/10.1111/j.1532-950x.1998.tb00150.x>)
+- Imaging read the tumour as shorter than it was in some limbs. *measured in dogs with this disease.* Davis 2002, [PMID 11990963](https://pubmed.ncbi.nlm.nih.gov/11990963/), [doi 10.2460/javma.2002.220.1171](<https://doi.org/10.2460/javma.2002.220.1171>)
+- Microwave heating killed between 30% and 90% of the primary, never all of it. *measured in dogs with this disease.* Salyer 2020, [PMID 32697356](https://pubmed.ncbi.nlm.nih.gov/32697356/), [doi 10.1111/vsu.13491](<https://doi.org/10.1111/vsu.13491>)
+- To be tested against it in the closing work: surgery on the primary and on deposits, radiation from outside the body, putting a drug where the disease is, destroying a deposit in place, drugs that act on bone.
+
+**R9. Deposits behind the brain and eye barriers.** Status: NOT YET SCORED.
+
+- Brain deposits in 7% of Rottweilers against 0% of other breeds. *measured in dogs with this disease.* McNeill 2007, [PMID 19754792](https://pubmed.ncbi.nlm.nih.gov/19754792/), [doi 10.1111/j.1476-5829.2006.00116.x](<https://doi.org/10.1111/j.1476-5829.2006.00116.x>)
+- One dog's deposit in the eye appeared months before spread anywhere else. *measured in dogs with this disease.* Yoshikawa 2008, [PMID 18772558](https://pubmed.ncbi.nlm.nih.gov/18772558/), [doi 10.1292/jvms.70.825](<https://doi.org/10.1292/jvms.70.825>)
+- To be tested against it in the closing work: putting a drug where the disease is, radiation from outside the body, chemotherapy, targeted drugs, cell therapies.
+
+**R10. Spread through the lymph nodes.** Status: NOT YET SCORED.
+
+- The regional node held tumour in 10 of 228 dogs at amputation; those dogs relapsed at a median of 48 days against 238, and died at 59 days against 318. *measured in dogs with this disease.* Hillers 2005, [PMID 15844430](https://pubmed.ncbi.nlm.nih.gov/15844430/), [doi 10.2460/javma.2005.226.1364](<https://doi.org/10.2460/javma.2005.226.1364>)
+- To be tested against it in the closing work: surgery on the primary and on deposits, radiation from outside the body, chemotherapy, vaccines, cell therapies.
+
+**R11. Many different clones in one dog.** Status: NOT YET SCORED.
+
+- Dog tumours have few single-letter mutations (median 1.98 per million letters, with a trend to more in deposits than in the primary) and heavily rearranged chromosomes; the main guardian gene is altered in 71%. *measured in dogs with this disease.* Gardner 2019, [PMID 31341965](https://pubmed.ncbi.nlm.nih.gov/31341965/), [doi 10.1038/s42003-019-0487-2](<https://doi.org/10.1038/s42003-019-0487-2>)
+- Somatic variants per tumour ranged from 145 to 2,697 across 26 samples. *measured in dogs with this disease.* Das 2021, [PMID 34635775](https://pubmed.ncbi.nlm.nih.gov/34635775/), [doi 10.1038/s42003-021-02683-0](<https://doi.org/10.1038/s42003-021-02683-0>)
+- All eight dog tumour cell lines showed fused chromosome ends, a sign of ongoing chromosome instability. *measured in dog tumour cells in the laboratory.* Maeda 2012, [PMID 22916246](https://pubmed.ncbi.nlm.nih.gov/22916246/), [doi 10.1371/journal.pone.0043355](<https://doi.org/10.1371/journal.pone.0043355>)
+- To be tested against it in the closing work: chemotherapy, radioactive drugs, activators of the body's scavenger cells, viruses that infect tumour cells, cell therapies, vaccines.
+
+**R12. The target is missing on some of the cells.** Status: NOT YET SCORED.
+
+- A vaccine against one surface protein looked promising in 18 dogs and gave no significant gain in the larger follow-up. *measured in dogs with this disease.* Mason 2016, [PMID 26994144](https://pubmed.ncbi.nlm.nih.gov/26994144/), [doi 10.1158/1078-0432.CCR-16-0088](<https://doi.org/10.1158/1078-0432.CCR-16-0088>); Mason 2025, [PMID 39955616](https://pubmed.ncbi.nlm.nih.gov/39955616/), [doi 10.1016/j.ymthe.2025.02.023](<https://doi.org/10.1016/j.ymthe.2025.02.023>)
+- A homing receptor was present in 8 of 11 primaries and only 2 of 8 lung deposits, so a deposit need not carry what its primary carries. *measured in dogs with this disease.* Fan 2008, [PMID 18466248](https://pubmed.ncbi.nlm.nih.gov/18466248/), [doi 10.1111/j.1939-1676.2008.0089.x](<https://doi.org/10.1111/j.1939-1676.2008.0089.x>)
+- Two different ways of keeping chromosome ends long are in use: one enzyme-based in 73% of 67 tumours, the other in 10 of 50. *measured in dogs with this disease.* Kow 2008, [PMID 18761602](https://pubmed.ncbi.nlm.nih.gov/18761602/), [doi 10.1111/j.1939-1676.2008.0175.x](<https://doi.org/10.1111/j.1939-1676.2008.0175.x>); Bicanova 2021, [PMID 33211388](https://pubmed.ncbi.nlm.nih.gov/33211388/), [doi 10.1111/vco.12665](<https://doi.org/10.1111/vco.12665>)
+- A surface protein used as a cell-therapy target is on most dog tumours, not all. *measured in dogs with this disease.* Cao 2024, [PMID 38554158](https://pubmed.ncbi.nlm.nih.gov/38554158/), [doi 10.1007/s00262-024-03642-4](<https://doi.org/10.1007/s00262-024-03642-4>)
+- To be tested against it in the closing work: cell therapies, antibodies and antibody-drug conjugates, antibodies that bring T cells to the tumour, vaccines, activators of the body's scavenger cells, chemotherapy.
+
+**R13. A blocked growth signal has a spare.** Status: NOT YET SCORED.
+
+- Blocking one growth-control pathway added nothing to standard care in 324 dogs. *measured in dogs with this disease.* LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>)
+- A multi-kinase inhibitor given as maintenance added nothing in 126 dogs. *measured in dogs with this disease.* London 2015, [PMID 25923466](https://pubmed.ncbi.nlm.nih.gov/25923466/), [doi 10.1371/journal.pone.0124889](<https://doi.org/10.1371/journal.pone.0124889>)
+- Two separate growth pathways carry mutations, one in 37% of tumours and the other in 17%. *measured in dogs with this disease.* Gardner 2019, [PMID 31341965](https://pubmed.ncbi.nlm.nih.gov/31341965/), [doi 10.1038/s42003-019-0487-2](<https://doi.org/10.1038/s42003-019-0487-2>)
+- To be tested against it in the closing work: targeted drugs, chemotherapy, drugs aimed at how genes are switched on and off, starving the tumour of a fuel.
+
+**R14. No immune cells inside the tumour.** Status: NOT YET SCORED.
+
+- Dog tumours fall into three types by their surroundings, one of them an immune desert; the same three types are found in people and predict their outcome. *measured in dogs with this disease.* Patkar 2024, [PMID 39412757](https://pubmed.ncbi.nlm.nih.gov/39412757/), [doi 10.1158/1078-0432.CCR-24-1854](<https://doi.org/10.1158/1078-0432.CCR-24-1854>)
+- T cells were plentiful around dog tumours and rare inside them. *measured in dogs with this disease.* Cascio 2021, [PMID 33387703](https://pubmed.ncbi.nlm.nih.gov/33387703/), [doi 10.1016/j.vetimm.2020.110169](<https://doi.org/10.1016/j.vetimm.2020.110169>)
+- Immune-related genes are expressed at low levels in dog tumours. *measured in dogs with this disease.* Gardner 2019, [PMID 31341965](https://pubmed.ncbi.nlm.nih.gov/31341965/), [doi 10.1038/s42003-019-0487-2](<https://doi.org/10.1038/s42003-019-0487-2>)
+- To be tested against it in the closing work: cell therapies, viruses that infect tumour cells, activators of the body's scavenger cells, radiation from outside the body, checkpoint antibodies and immune signalling proteins, antibodies that bring T cells to the tumour.
+
+**R15. Brakes on the immune cells that are there.** Status: NOT YET SCORED.
+
+- Dogs with this disease had fewer killer T cells and more regulatory T cells in the blood than healthy dogs, and a low ratio of the two went with shorter survival. *measured in dogs with this disease.* Biller 2010, [PMID 20666983](https://pubmed.ncbi.nlm.nih.gov/20666983/), [doi 10.1111/j.1939-1676.2010.0557.x](<https://doi.org/10.1111/j.1939-1676.2010.0557.x>)
+- Three brake signals are displayed by dog tumours, at higher levels in deposits than in primaries. *measured in dogs with this disease.* Cascio 2021, [PMID 33387703](https://pubmed.ncbi.nlm.nih.gov/33387703/), [doi 10.1016/j.vetimm.2020.110169](<https://doi.org/10.1016/j.vetimm.2020.110169>)
+- To be tested against it in the closing work: checkpoint antibodies and immune signalling proteins, cell therapies, chemotherapy.
+
+**R16. The tumour stops showing its flags to T cells.** Status: NOT YET SCORED.
+
+- In people, the molecule that shows tumour fragments to T cells was lost or reduced in 13 of 25 primaries and 7 of 8 deposits. *measured in people with the same tumour.* Tsukahara 2006, [PMID 16995877](https://pubmed.ncbi.nlm.nih.gov/16995877/), [doi 10.1111/j.1349-7006.2006.00317.x](<https://doi.org/10.1111/j.1349-7006.2006.00317.x>)
+- A second human series found it negative or weak in only 6% and patchy in 38%, with no difference between stages. The two series disagree, so the share is a bounded unknown to be swept, not a number. *measured in people with the same tumour.* Sundara 2017, [PMID 27853827](https://pubmed.ncbi.nlm.nih.gov/27853827/), [doi 10.1007/s00262-016-1925-3](<https://doi.org/10.1007/s00262-016-1925-3>)
+- Not measured in dogs with this tumour (searched). In the dog, T cells grown from tumours do depend on that molecule to recognise their target. *context only, measured in dog tumour cells in the laboratory.* Foos 2026, [PMID 42212155](https://pubmed.ncbi.nlm.nih.gov/42212155/), [doi 10.3389/fimmu.2026.1810955](<https://doi.org/10.3389/fimmu.2026.1810955>)
+- To be tested against it in the closing work: cell therapies, activators of the body's scavenger cells, antibodies and antibody-drug conjugates, drugs aimed at how genes are switched on and off, radiation from outside the body.
+
+**R17. The tumour does not give the natural killer cell its trigger.** Status: NOT YET SCORED.
+
+- In untreated tumours of this type in dogs, the gene for the natural killer cell's main activating receptor was expressed at low absolute level, alongside low CD3 and CD8. In the same programme, radiation of the tumour sensitised it to killer cells given into the lesion, which is the other side of the same finding: the trigger can be restored. *measured in dogs with this disease.* Judge 2020, [PMID 32084139](https://pubmed.ncbi.nlm.nih.gov/32084139/), [doi 10.1371/journal.pone.0224775](<https://doi.org/10.1371/journal.pone.0224775>)
+- To be tested against it in the closing work: cell therapies, activators of the body's scavenger cells, radiation from outside the body, checkpoint antibodies and immune signalling proteins.
+
+**R18. The dog's own scavenger cells are recruited to help the tumour.** Status: NOT YET SCORED.
+
+- Dog tumour cells release a signal that draws in circulating scavenger cells; a blood-pressure drug blocked it at ten times its usual dose. *measured in dogs with this disease.* Regan 2022, [PMID 34580111](https://pubmed.ncbi.nlm.nih.gov/34580111/), [doi 10.1158/1078-0432.CCR-21-2105](<https://doi.org/10.1158/1078-0432.CCR-21-2105>)
+- Before any deposit forms, the lungs of dogs with this disease already hold more scavenger and marrow-derived cells than healthy lungs. *measured in dogs with this disease.* Kerboeuf 2025, [PMID 39526499](https://pubmed.ncbi.nlm.nih.gov/39526499/), [doi 10.1111/vco.13026](<https://doi.org/10.1111/vco.13026>)
+- A low count of circulating scavenger cells before treatment went with later relapse. *measured in dogs with this disease.* Das 2021, [PMID 34635775](https://pubmed.ncbi.nlm.nih.gov/34635775/), [doi 10.1038/s42003-021-02683-0](<https://doi.org/10.1038/s42003-021-02683-0>)
+- DIRECTION WARNING. Inside the primary the opposite holds: more scavenger cells went with LONGER time to relapse and longer survival in two series. A drug that simply removes these cells could do harm. *measured in dogs with this disease.* Withers 2019, [PMID 30156029](https://pubmed.ncbi.nlm.nih.gov/30156029/), [doi 10.1111/vco.12444](<https://doi.org/10.1111/vco.12444>); Chamel 2026, [PMID 41474225](https://pubmed.ncbi.nlm.nih.gov/41474225/), [doi 10.1111/vco.70039](<https://doi.org/10.1111/vco.70039>)
+- To be tested against it in the closing work: drugs aimed at the dog's own cells that help the tumour, activators of the body's scavenger cells, checkpoint antibodies and immune signalling proteins.
+
+**R19. Surgery and chemotherapy blunt the immune attack.** Status: NOT YET SCORED.
+
+- The killing power of blood immune cells fell after surgery and again after chemotherapy, by 18.2 points (plus or minus 16.1) from start to end of treatment; the dogs in which it rose lived longer. *measured in dogs with this disease.* Rebhun 2025, [PMID 41209004](https://pubmed.ncbi.nlm.nih.gov/41209004/), [doi 10.3389/fimmu.2025.1672790](<https://doi.org/10.3389/fimmu.2025.1672790>)
+- A scavenger-cell activator lengthened survival when given after chemotherapy (14.4 against 9.8 months) and did nothing when given during it (64 dogs). *measured in dogs with this disease.* Kurzman 1995, [PMID 9815961](https://pubmed.ncbi.nlm.nih.gov/9815961/)
+- Starting chemotherapy within 5 days of amputation went with later progression (375 against 202 days) and longer survival (445 against 239 days). *measured in dogs with this disease.* Marconato 2021, [PMID 34516257](https://pubmed.ncbi.nlm.nih.gov/34516257/), [doi 10.2460/javma.259.7.749](<https://doi.org/10.2460/javma.259.7.749>)
+- To be tested against it in the closing work: activators of the body's scavenger cells, vaccines, cell therapies, checkpoint antibodies and immune signalling proteins, chemotherapy.
+
+**R20. Machinery for surviving arrival in the lung.** Status: NOT YET SCORED.
+
+- A death signal the lung uses against arriving cells was lower in lung deposits than in the primary; inhaled chemotherapy brought it back. *measured in dogs with this disease.* Rodriguez 2010, [PMID 19803732](https://pubmed.ncbi.nlm.nih.gov/19803732/), [doi 10.1089/jamp.2009.0773](<https://doi.org/10.1089/jamp.2009.0773>)
+- A protein linking the cell's surface to its skeleton gave tumour cells an early survival advantage on reaching the lung in mice, and high levels in dog tumours went with early spread. *measured in dogs with this disease.* Khanna 2004, [PMID 14704791](https://pubmed.ncbi.nlm.nih.gov/14704791/), [doi 10.1038/nm982](<https://doi.org/10.1038/nm982>)
+- To be tested against it in the closing work: putting a drug where the disease is, drugs aimed at the dog's own cells that help the tumour, checkpoint antibodies and immune signalling proteins, activators of the body's scavenger cells.
+
+**R21. Low oxygen and new blood vessels.** Status: NOT YET SCORED.
+
+- Low oxygen was found in one of two dog tumours of this type that were scanned. *measured in dogs with this disease.* Bruehlmeier 2005, [PMID 16229439](https://pubmed.ncbi.nlm.nih.gov/16229439/), [doi 10.1111/j.1740-8261.2005.00065.x](<https://doi.org/10.1111/j.1740-8261.2005.00065.x>)
+- High levels of the signal that grows new vessels went with earlier relapse. *measured in dogs with this disease.* Gola 2024, [PMID 39595235](https://pubmed.ncbi.nlm.nih.gov/39595235/), [doi 10.3390/ani14223181](<https://doi.org/10.3390/ani14223181>)
+- A drug that blocks that signal's receptor added nothing as maintenance. *measured in dogs with this disease.* London 2015, [PMID 25923466](https://pubmed.ncbi.nlm.nih.gov/25923466/), [doi 10.1371/journal.pone.0124889](<https://doi.org/10.1371/journal.pone.0124889>)
+- To be tested against it in the closing work: radiation from outside the body, targeted drugs, drugs aimed at the dog's own cells that help the tumour, destroying a deposit in place.
+
+**R22. The cell changes what it feeds on.** Status: NOT YET SCORED.
+
+- The main sugar transporter was present in 27 of 44 dog tumours and did not track with outcome. *measured in dogs with this disease.* Petty 2008, [PMID 19178673](https://pubmed.ncbi.nlm.nih.gov/19178673/), [doi 10.1111/j.1476-5829.2007.00155.x](<https://doi.org/10.1111/j.1476-5829.2007.00155.x>)
+- Dog tumour cells that were better at re-forming colonies had switched on fat-making genes; others had switched on fat-burning genes. *measured in dog tumour cells in the laboratory.* Kim 2018, [PMID 29152836](https://pubmed.ncbi.nlm.nih.gov/29152836/), [doi 10.1111/vco.12368](<https://doi.org/10.1111/vco.12368>)
+- High sugar levels supported the stem-like cells of dog tumours. *measured in dog tumour cells in the laboratory.* Wang 2026, [PMID 42587769](https://pubmed.ncbi.nlm.nih.gov/42587769/), [doi 10.3390/cells15151359](<https://doi.org/10.3390/cells15151359>)
+- To be tested against it in the closing work: starving the tumour of a fuel.
+
+**N1. A new primary tumour in another bone.** Status: NOT YET SCORED.
+
+- X-ray surveys of the whole skeleton found another unsuspected tumour site in 7.1% of 42 dogs with primary bone tumours, and tumours in several bones at once made up 9.5% of cases. *measured in dogs with this disease.* LaRue 1986, [PMID 3457000](https://pubmed.ncbi.nlm.nih.gov/3457000/)
+- In one large breed, bone sarcoma was diagnosed in 12.6% of 683 dogs during follow-up. Those neutered before one year of age had about a one in four lifetime risk and were 3.8 times (males) and 3.1 times (females) as likely to develop it as dogs left entire. *measured in dogs with this disease.* Cooley 2002, [PMID 12433723](https://pubmed.ncbi.nlm.nih.gov/12433723/)
+- A new bone lesion cannot be told apart from a deposit on the necropsy data: an older series records them together as 'skeletal sites or second primary bone lesions'. *read in a secondary source.* Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), as quoted in Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/)
+- To be tested against it in the closing work: vaccines, drugs that act on bone, surgery on the primary and on deposits, radiation from outside the body.
+
+**N2. A different cancer.** Status: NOT YET SCORED.
+
+- A second, unrelated cancer was found at necropsy in 10 of 83 dogs (12%). *measured in dogs with this disease.* Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>)
+- At staging, 12 of 71 dogs had findings highly suspicious for or confirmed as a second malignancy. *measured in dogs with this disease.* Crooks 2021, [PMID 33629412](https://pubmed.ncbi.nlm.nih.gov/33629412/), [doi 10.1111/vru.12959](<https://doi.org/10.1111/vru.12959>)
+
+**D1. Pain and fracture at the primary.** Status: NOT YET SCORED.
+
+- After focused radiation instead of surgery the bone broke in 41% of 123 dogs, and in 23%, 35% and 57% by how much bone the scan showed destroyed. *measured in dogs with this disease.* Martin 2021, [PMID 33403752](https://pubmed.ncbi.nlm.nih.gov/33403752/), [doi 10.1111/vco.12674](<https://doi.org/10.1111/vco.12674>); Martin 2022, [PMID 34672060](https://pubmed.ncbi.nlm.nih.gov/34672060/), [doi 10.1111/vru.13033](<https://doi.org/10.1111/vru.13033>)
+- With palliative radiation alone, median survival was 109 to 119 days in 165 dogs. *measured in dogs with this disease.* Ringdahl-Mayland 2022, [PMID 35619604](https://pubmed.ncbi.nlm.nih.gov/35619604/), [doi 10.3389/fvets.2022.892297](<https://doi.org/10.3389/fvets.2022.892297>)
+- To be tested against it in the closing work: surgery on the primary and on deposits, drugs that act on bone, radiation from outside the body, destroying a deposit in place.
+
+**D2. Breathing failure from deposits in the lung.** Status: NOT YET SCORED.
+
+- The lungs were the first site of visible spread in 60.8% of 162 dogs treated by amputation alone, and 54 of the 71 dogs with spread at necropsy had lung deposits. *measured in dogs with this disease.* Spodnick 1992, [PMID 1577656](https://pubmed.ncbi.nlm.nih.gov/1577656/); Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>)
+- Dogs already showing spread at diagnosis lived a median of 76 days. *measured in dogs with this disease.* Boston 2006, [PMID 16784383](https://pubmed.ncbi.nlm.nih.gov/16784383/), [doi 10.2460/javma.228.12.1905](<https://doi.org/10.2460/javma.228.12.1905>)
+- To be tested against it in the closing work: surgery on the primary and on deposits, destroying a deposit in place, putting a drug where the disease is, checkpoint antibodies and immune signalling proteins.
+
+**D3. Fracture and spinal cord pressure from deposits in other bones.** Status: NOT YET SCORED.
+
+- 9 of 19 dogs on chemotherapy were put to sleep for deposits in bone. *measured in dogs with this disease.* Berg 1992, [PMID 1639715](https://pubmed.ncbi.nlm.nih.gov/1639715/)
+- Radiation to a deposit in a vertebra gave pain control for a median of 77 days and survival of 139 days in 9 dogs. *measured in dogs with this disease.* Swift 2018, [PMID 29181871](https://pubmed.ncbi.nlm.nih.gov/29181871/), [doi 10.1111/vco.12362](<https://doi.org/10.1111/vco.12362>)
+- To be tested against it in the closing work: radiation from outside the body, drugs that act on bone, radioactive drugs, surgery on the primary and on deposits.
+
+**D4. Rhythm failure and fluid around the heart.** Status: NOT YET SCORED.
+
+- The heart was the fifth most common site at necropsy, and 3 of 26 dogs with spread in a second series had heart deposits. *measured in dogs with this disease.* Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>)
+
+**D5. Failure or bleeding of an abdominal organ.** Status: NOT YET SCORED.
+
+- Kidney and liver were the third and fourth most common sites at necropsy. *measured in dogs with this disease.* Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>)
+- Six dogs with liver deposits lived a mean of 35 days after they were found; three had no lung deposits. *measured in dogs with this disease.* Cesario 2016, [PMID 27113987](https://pubmed.ncbi.nlm.nih.gov/27113987/), [doi 10.1111/avj.12435](<https://doi.org/10.1111/avj.12435>)
+
+**D6. Seizures and loss of function from deposits in the brain.** Status: NOT YET SCORED.
+
+- Brain deposits in 7% of Rottweilers against 0% of other breeds. *measured in dogs with this disease.* McNeill 2007, [PMID 19754792](https://pubmed.ncbi.nlm.nih.gov/19754792/), [doi 10.1111/j.1476-5829.2006.00116.x](<https://doi.org/10.1111/j.1476-5829.2006.00116.x>)
+- To be tested against it in the closing work: radiation from outside the body, putting a drug where the disease is.
+
+**D7. A painful, blind eye.** Status: NOT YET SCORED.
+
+- One reported dog. *measured in dogs with this disease.* Yoshikawa 2008, [PMID 18772558](https://pubmed.ncbi.nlm.nih.gov/18772558/), [doi 10.1292/jvms.70.825](<https://doi.org/10.1292/jvms.70.825>)
+- To be tested against it in the closing work: radiation from outside the body, putting a drug where the disease is.
+
+**D8. Painful swelling of the legs driven by lung deposits.** Status: NOT YET SCORED.
+
+- Seen in 2 of 54 dogs with lung deposits; in one reported dog it resolved after the lung deposit was destroyed. *measured in dogs with this disease.* Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>); Mazzaccari 2017, [PMID 28940654](https://pubmed.ncbi.nlm.nih.gov/28940654/), [doi 10.1111/vsu.12723](<https://doi.org/10.1111/vsu.12723>)
+- To be tested against it in the closing work: destroying a deposit in place, surgery on the primary and on deposits.
+
+**D9. Harm from the drugs and the radiation.** Status: NOT YET SCORED.
+
+- Low white cell counts limited the dose of carboplatin. *measured in dogs with this disease.* Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), [doi 10.1111/j.1939-1676.1996.tb02031.x](<https://doi.org/10.1111/j.1939-1676.1996.tb02031.x>)
+- Side effects of any grade in 48.4% of dogs on six doses of carboplatin and 60.8% to 75.8% on the other protocols. *measured in dogs with this disease.* Selmic 2014, [PMID 24512451](https://pubmed.ncbi.nlm.nih.gov/24512451/), [doi 10.1111/jvim.12313](<https://doi.org/10.1111/jvim.12313>)
+- 3 of 45 dogs admitted to hospital for gut signs; no deaths from chemotherapy. *measured in dogs with this disease.* Santamaria 2019, [PMID 31298641](https://pubmed.ncbi.nlm.nih.gov/31298641/), [doi 10.2460/javma.255.3.345](<https://doi.org/10.2460/javma.255.3.345>)
+- A checkpoint antibody: grade 4 fall in platelets in 1 of 12 dogs. *measured in dogs with this disease.* Maekawa 2023, [PMID 37792729](https://pubmed.ncbi.nlm.nih.gov/37792729/), [doi 10.1371/journal.pone.0291727](<https://doi.org/10.1371/journal.pone.0291727>)
+- A live bacterial vaccine: the vaccine strain was grown from 4 of 49 dogs. *measured in dogs with this disease.* Musser 2021, [PMID 32729979](https://pubmed.ncbi.nlm.nih.gov/32729979/), [doi 10.1111/vco.12642](<https://doi.org/10.1111/vco.12642>)
+- Daily low-dose cyclophosphamide: stopped for bladder inflammation in 11 of 19 dogs. *measured in dogs with this disease.* Matsuyama 2018, [PMID 29772973](https://pubmed.ncbi.nlm.nih.gov/29772973/), [doi 10.2460/javma.252.11.1377](<https://doi.org/10.2460/javma.252.11.1377>)
+
+**D10. Harm from the operation, and a dog that cannot manage on three legs.** Status: NOT YET SCORED.
+
+- Limb-sparing with a metal implant: infection in 78% of 45 dogs and in 68% of 47; implant problems in 36%. *measured in dogs with this disease.* Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/), [doi 10.1111/vsu.12423](<https://doi.org/10.1111/vsu.12423>); Lascelles 2005, [PMID 16252138](https://pubmed.ncbi.nlm.nih.gov/16252138/), [doi 10.1245/ASO.2005.01.011](<https://doi.org/10.1245/ASO.2005.01.011>)
+- 31 dogs needed the limb removed after a limb-sparing operation, most often for regrowth or infection. *measured in dogs with this disease.* Wustefeld-Janssens 2020, [PMID 31177624](https://pubmed.ncbi.nlm.nih.gov/31177624/), [doi 10.1111/vco.12513](<https://doi.org/10.1111/vco.12513>)
+- Amputation is advised against in dogs whose other limbs have a nerve disorder that affects walking or a significant orthopaedic problem; the same guideline reports good mobility after amputation even in large and giant dogs. The death rate of the amputation itself was NOT read this pass. *read in a secondary source.* 2025 consensus guideline, [PMID 41059462](https://pubmed.ncbi.nlm.nih.gov/41059462/), [doi 10.3389/fvets.2025.1633593](<https://doi.org/10.3389/fvets.2025.1633593>)
+
+**D11. The dog's natural lifespan.** Status: NOT YET SCORED.
+
+- Median age at diagnosis 8.3 years (83 dogs) and 8.2 years (90 dogs). *measured in dogs with this disease.* Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>); Culp 2014, [PMID 25356715](https://pubmed.ncbi.nlm.nih.gov/25356715/), [doi 10.2460/javma.245.10.1141](<https://doi.org/10.2460/javma.245.10.1141>)
+- Life expectancy at birth is 11.51 years for large dogs and 9.51 for giant dogs; a dog of any size alive at 8 has 5.94 more years on average. *measured in dogs in general.* Montoya 2023, [PMID 36896289](https://pubmed.ncbi.nlm.nih.gov/36896289/), [doi 10.3389/fvets.2023.1082102](<https://doi.org/10.3389/fvets.2023.1082102>)
+- From the same life table, 15.1% of ALL dogs alive at 8 reach 17 (13,204 of 87,205). Large and giant dogs do worse than that, so 15.1% is a ceiling for them. *derived from measured figures.* derived from Montoya 2023, [PMID 36896289](https://pubmed.ncbi.nlm.nih.gov/36896289/), [doi 10.3389/fvets.2023.1082102](<https://doi.org/10.3389/fvets.2023.1082102>)
+<!-- escape-evidence:end -->
+
+### Site table
+
+One compartment per row. Every row carries exactly one mark, and the code raises if a row has two
+or none, so an absent site cannot read as closed. The marks before scoring are: NOT YET SCORED
+(the tumour gets there and no closing work has been done), NOT SHOWN OCCUPIED (searched, and
+nothing puts this disease there in its own right), N/A (the patient does not have the
+compartment) and OUT OF SCOPE (a different presentation with its own course).
+
+"Bundled in the source" means the source recorded two compartments as one category. Both rows are
+then carried as occupied, because the mistake in the other direction deletes a row.
+
+<!-- sites:begin -->
+**The limb**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| the primary tumour inside the limb bone | NOT YET SCORED | measured | every dog in the case. In 83 dogs examined after death the primary was in the lower forearm bone in 32, upper arm 20, lower shin 14, lower thigh 7, ulna 3, upper shin 2, other 5. | pain, then a break through the weakened bone. Removing it does not by itself prolong life: see the structural facts in bone.escapes. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>) (necropsy of 83 dogs from two multi-centre trials). |
+| soft tissue around the primary | NOT YET SCORED | measured, read in a secondary source | a usual feature on X-ray (new bone and swelling pushing into the soft tissue beside the bone); no count read. | pain and swelling; it is the tissue a limb-sparing operation has to cut around. | 2025 consensus guideline, [PMID 41059462](https://pubmed.ncbi.nlm.nih.gov/41059462/), [doi 10.3389/fvets.2025.1633593](<https://doi.org/10.3389/fvets.2025.1633593>) (secondary); one dog, with tumours in several bones, whose X-rays showed new bone forming in the soft tissue beside the bone: Aguado 2014, [PMID 24993506](https://pubmed.ncbi.nlm.nih.gov/24993506/), [doi 10.1016/j.morpho.2014.05.002](<https://doi.org/10.1016/j.morpho.2014.05.002>). |
+| marrow cavity of the same bone beyond the visible tumour | NOT YET SCORED | measured | imaging read the tumour as shorter than it was in some limbs: X-ray underestimated the length substantially in 1 limb and slightly in another, and CT in 1. | tumour left in the bone when the limb is kept; the authors tie underestimated length to incomplete removal and regrowth. | Davis 2002, [PMID 11990963](https://pubmed.ncbi.nlm.nih.gov/11990963/), [doi 10.2460/javma.2002.220.1171](<https://doi.org/10.2460/javma.2002.220.1171>). |
+| across the hip joint into the pelvis | NOT YET SCORED | measured, read in a secondary source | the one stated exception to the rule that this tumour does not cross joints: from the head of the thigh bone into the hip socket. No count read. | tumour left in the pelvis after a standard amputation; the guideline calls for part of the pelvis to be removed when this is present. | 2025 consensus guideline, [PMID 41059462](https://pubmed.ncbi.nlm.nih.gov/41059462/), [doi 10.3389/fvets.2025.1633593](<https://doi.org/10.3389/fvets.2025.1633593>) (secondary). |
+| the amputation bed | NOT SHOWN OCCUPIED | not applicable | no report found. Searched PubMed for regrowth in the amputation bed after the whole limb is removed: no series and no case. *Exists only if the limb is amputated.* | none shown. | search recorded in docs/BONE_STATUS.md. The whole tumour-bearing bone leaves with the limb: the guideline places the cut at or above the shoulder for a forelimb, at the hip for a thigh-bone tumour, and in the upper thigh or at the hip for a tumour below the knee (2025 consensus guideline, [PMID 41059462](https://pubmed.ncbi.nlm.nih.gov/41059462/), [doi 10.3389/fvets.2025.1633593](<https://doi.org/10.3389/fvets.2025.1633593>)). |
+| the kept limb after limb-sparing surgery or radiation | NOT YET SCORED | measured | regrowth in the kept limb in 24% of 45 dogs with a metal implant; up to 28% in earlier series; 2 of 27 limbs and 4 of 18 limbs with two bone-transfer techniques. After focused radiation instead of surgery the bone broke in 41% of 123 dogs. *Exists only if the limb is kept.* | pain, fracture, infection of the implant, and a second operation to remove the limb. | Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/), [doi 10.1111/vsu.12423](<https://doi.org/10.1111/vsu.12423>); Withrow 2004, [PMID 15231525](https://pubmed.ncbi.nlm.nih.gov/15231525/), [doi 10.1245/ASO.2004.10.008](<https://doi.org/10.1245/ASO.2004.10.008>); Seguin 2017, [PMID 28792618](https://pubmed.ncbi.nlm.nih.gov/28792618/), [doi 10.1111/vsu.12698](<https://doi.org/10.1111/vsu.12698>); Seguin 2019, [PMID 30467870](https://pubmed.ncbi.nlm.nih.gov/30467870/), [doi 10.1111/vsu.13132](<https://doi.org/10.1111/vsu.13132>); Martin 2021, [PMID 33403752](https://pubmed.ncbi.nlm.nih.gov/33403752/), [doi 10.1111/vco.12674](<https://doi.org/10.1111/vco.12674>). |
+
+**Regional and blood**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| regional lymph node | NOT YET SCORED | measured | 10 of 228 dogs (4.4%) at amputation; 7 of the 26 dogs with spread in a Brazilian necropsy series. | a marker of fast disease: time to relapse 48 days against 238 without it. | Hillers 2005, [PMID 15844430](https://pubmed.ncbi.nlm.nih.gov/15844430/), [doi 10.2460/javma.2005.226.1364](<https://doi.org/10.2460/javma.2005.226.1364>); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>). |
+| blood (tumour cells in circulation) | NOT YET SCORED | measured | tumour cells counted in the blood of 3 of 3 dogs before amputation, still present during chemotherapy, and rising in the 4 weeks before visible relapse or death. | it is the road to every other row, not a place the dog dies from. | Wright 2019, [PMID 31282052](https://pubmed.ncbi.nlm.nih.gov/31282052/), [doi 10.1002/cyto.a.23847](<https://doi.org/10.1002/cyto.a.23847>) (three dogs). |
+
+**Chest**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| lung tissue | NOT YET SCORED | measured | 54 of the 71 dogs that had spread at necropsy; the first site of relapse in 60.8% of 162 dogs treated by amputation alone; 24 of 26 in the Brazilian series. | breathing failure. This is the usual way the disease kills. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>); Spodnick 1992, [PMID 1577656](https://pubmed.ncbi.nlm.nih.gov/1577656/); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>). |
+| lining of the chest (pleura) | NOT YET SCORED | bundled in the source | recorded as one category with the mediastinum in the 83-dog necropsy series (count not read); one dog with tumour cells in chest fluid and nodules on the lining. | fluid around the lungs. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Mesquita 2017, [PMID 28370186](https://pubmed.ncbi.nlm.nih.gov/28370186/), [doi 10.1111/vcp.12474](<https://doi.org/10.1111/vcp.12474>) (primary in the shoulder blade). |
+| mediastinum (the space between the lungs) | NOT YET SCORED | bundled in the source | recorded as one category with the chest lining in the 83-dog necropsy series; count not read. | pressure on the airways and great vessels. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>). |
+| heart muscle | NOT YET SCORED | bundled in the source | the heart is the fifth most common site in the 83-dog necropsy series, recorded together with the heart sac; 3 of 26 dogs with spread in the Brazilian series. | rhythm failure. One dog (primary not shown to be in a limb) presented in complete heart block from a deposit in the conducting tissue: Moy-Trigilio 2026, [PMID 41720066](https://pubmed.ncbi.nlm.nih.gov/41720066/). | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>). |
+| heart sac (pericardium) | NOT YET SCORED | bundled in the source | recorded together with heart muscle in the 83-dog necropsy series; no separate count. | fluid squeezing the heart. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>). |
+| diaphragm | NOT YET SCORED | measured | its own category in the 83-dog necropsy series (count not read); 1 of 26 in the Brazilian series. | not usually the cause of death; a sign of wide spread. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>). |
+
+**Abdomen**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| kidney | NOT YET SCORED | measured | third most common site in the 83-dog necropsy series; 3 of 5 necropsied dogs with skin deposits; 2 of 26 in the Brazilian series. | kidney failure, and it is the organ several of the candidate drugs injure. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Parachini-Winter 2019, [PMID 31294875](https://pubmed.ncbi.nlm.nih.gov/31294875/), [doi 10.1111/jvim.15557](<https://doi.org/10.1111/jvim.15557>); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>). |
+| liver | NOT YET SCORED | measured | fourth most common site in the 83-dog necropsy series; in a 6-dog series, 3 had liver deposits with no lung deposits, and death followed a mean of 35 days after they were found. | liver failure or bleeding; fast once it is found. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Cesario 2016, [PMID 27113987](https://pubmed.ncbi.nlm.nih.gov/27113987/), [doi 10.1111/avj.12435](<https://doi.org/10.1111/avj.12435>). |
+| spleen | NOT YET SCORED | measured | one necropsied dog with a forearm primary; also named among abdominal sites in an older 48-dog series as quoted by the 83-dog paper. | bleeding into the abdomen. | Gorman 2006, [PMID 16967427](https://pubmed.ncbi.nlm.nih.gov/16967427/), [doi 10.1111/j.1939-165x.2006.tb00149.x](<https://doi.org/10.1111/j.1939-165x.2006.tb00149.x>); Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), as quoted in Silver 2023 (secondary). |
+| adrenal gland | NOT YET SCORED | measured | 1 of 26 dogs with spread in the Brazilian series, which pools limb and non-limb primaries about five to one. | none specific shown. | Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>) (found only by the Portuguese search). |
+| omentum and mesentery | NOT YET SCORED | bundled in the source | inside the 'abdominal cavity' category of the 83-dog necropsy series (count not read); mesentery in 1 of 26 in the Brazilian series. | none specific shown. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>). |
+| wall of the intestine | NOT YET SCORED | bundled in the source | inside the 'abdominal cavity' category of the 83-dog necropsy series (count not read); one reported dog with a deposit in the small intestine and peritonitis. | perforation of the bowel. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Collicutt 2015, [PMID 25932932](https://pubmed.ncbi.nlm.nih.gov/25932932/), [doi 10.2460/javma.246.10.1071](<https://doi.org/10.2460/javma.246.10.1071>) (title only: the record has no abstract). |
+| pancreas | NOT SHOWN OCCUPIED | not applicable | one dog only, and indirect: the tumour was 'suggestive' of this type and no limb primary was shown. | none shown for this case. | Moy-Trigilio 2026, [PMID 41720066](https://pubmed.ncbi.nlm.nih.gov/41720066/), [doi 10.1016/j.jvc.2026.01.008](<https://doi.org/10.1016/j.jvc.2026.01.008>). |
+| distant lymph nodes | NOT YET SCORED | bundled in the source | lymph nodes are one category in the 83-dog necropsy series, not split into regional and distant; 1 of 5 necropsied dogs with skin deposits. | none specific shown. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Parachini-Winter 2019, [PMID 31294875](https://pubmed.ncbi.nlm.nih.gov/31294875/). |
+
+**Skeleton**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| other bones (ribs, pelvis, long bones) | NOT YET SCORED | measured | second most common site: about 40% of the dogs with spread had new bone sites, and 13 of 71 had spread mainly to bone. A scan that reads metabolism found bone lesions suspicious for spread in 10 of 66 dogs at staging that whole-body CT did not show. | pain and fracture in a dog that has already lost a limb. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>); Brody 2022, [PMID 35166445](https://pubmed.ncbi.nlm.nih.gov/35166445/), [doi 10.1111/vco.12805](<https://doi.org/10.1111/vco.12805>). A new bone lesion cannot be told apart from a second primary on these data. |
+| vertebra and the space around the spinal cord | NOT YET SCORED | measured | named among the bone sites in the 83-dog necropsy series; 3 dogs with spread to a vertebra in a 9-dog radiation series; one dog left unable to walk, weak in all four legs, by a deposit in a neck vertebra. | pressure on the spinal cord: pain, then paralysis. The cord beside it limits the radiation dose. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Swift 2018, [PMID 29181871](https://pubmed.ncbi.nlm.nih.gov/29181871/), [doi 10.1111/vco.12362](<https://doi.org/10.1111/vco.12362>); Selmic 2017, [PMID 27841678](https://pubmed.ncbi.nlm.nih.gov/27841678/), [doi 10.5326/JAAHA-MS-6359](<https://doi.org/10.5326/JAAHA-MS-6359>). |
+| bone marrow away from the primary | NOT YET SCORED | transferred from another population | not looked for in dogs with this case (searched, nothing found). In people with the same tumour and no visible spread, tumour cells were in the marrow of 15 of 28 (54%) at diagnosis. One dog with disease in many bones at once had marrow masses. | a reservoir for late relapse; and the organ that limits the dose of most chemotherapy. | Bruland 2005, [PMID 16000559](https://pubmed.ncbi.nlm.nih.gov/16000559/), [doi 10.1158/1078-0432.CCR-05-0165](<https://doi.org/10.1158/1078-0432.CCR-05-0165>) (people); Lee 2017, Korean J Vet Res 57(1):59-61 (one dog, many bones at once, so indirect). DIRECTION of the transfer: the dog's disease spreads earlier and faster than the human one and its blood carries more tumour cells, so the human figure is carried as a floor. |
+
+**Nervous system and eye**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| brain tissue | NOT YET SCORED | measured | 7% of Rottweilers against 0% of other breeds in a 258-dog review; 1 of 26 in the Brazilian series; 1 of 5 necropsied dogs with skin deposits. | seizures and loss of function. | McNeill 2007, [PMID 19754792](https://pubmed.ncbi.nlm.nih.gov/19754792/), [doi 10.1111/j.1476-5829.2006.00116.x](<https://doi.org/10.1111/j.1476-5829.2006.00116.x>); Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>); Parachini-Winter 2019, [PMID 31294875](https://pubmed.ncbi.nlm.nih.gov/31294875/). |
+| coverings of the brain (meninges) | NOT YET SCORED | bundled in the source | recorded together with brain tissue in the 83-dog necropsy series; no separate count. | as for the brain. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>). |
+| eye | NOT YET SCORED | measured | one dog: a deposit in the front of the eye appeared months before spread anywhere else and was first read as a different tumour. | a painful blind eye. Removing the eye is not an accepted closure on this project, so this row has to close by treatment. | Yoshikawa 2008, [PMID 18772558](https://pubmed.ncbi.nlm.nih.gov/18772558/), [doi 10.1292/jvms.70.825](<https://doi.org/10.1292/jvms.70.825>). |
+
+**Skin, muscle and mouth**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| skin | NOT YET SCORED | bundled in the source | 20 dogs reported with deposits in or under the skin, recorded as one group. Median survival after they appeared was 55 days: 94 with surgery and chemotherapy, 64 with chemotherapy alone, 11 with neither. 17 of the 20 also developed lung spread. | a sign of wide spread; ulceration. | Parachini-Winter 2019, [PMID 31294875](https://pubmed.ncbi.nlm.nih.gov/31294875/), [doi 10.1111/jvim.15557](<https://doi.org/10.1111/jvim.15557>). |
+| tissue under the skin | NOT YET SCORED | bundled in the source | recorded with skin in the 20-dog series and in the 83-dog necropsy series; 6.5% of dogs in an older series as quoted by the 83-dog paper. | as for skin. | Parachini-Winter 2019, [PMID 31294875](https://pubmed.ncbi.nlm.nih.gov/31294875/); Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), as quoted in Silver 2023 (secondary). |
+| muscle and body wall | NOT YET SCORED | measured | body wall inside the 'abdominal cavity' category of the 83-dog necropsy series; one necropsied dog with deposits in thigh and shoulder soft tissue; 36 dogs with soft-tissue spread outside the lung, who lived as long as dogs with lung or bone spread (250 against 270 days). | none specific shown. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Gorman 2006, [PMID 16967427](https://pubmed.ncbi.nlm.nih.gov/16967427/); Fontes 2024, [PMCID PMC11411482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411482/) ([PMID 39355701](https://pubmed.ncbi.nlm.nih.gov/39355701/)). |
+| mouth | NOT YET SCORED | measured | its own category in the 83-dog necropsy series; count not read. | pain and difficulty eating. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>). |
+
+**Not a site of this case**
+
+| Site | Mark | Evidence that the tumour gets there | How often | What it does there | Source |
+| --- | --- | --- | --- | --- | --- |
+| testis or ovary | N/A | not applicable | the patient is neutered by the project's own patient model; 82 of 83 necropsied dogs and 80.9% of 744 dogs with this disease were neutered. | not applicable. | Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/); Tuohy 2019, [PMID 31887114](https://pubmed.ncbi.nlm.nih.gov/31887114/), [doi 10.1371/journal.pone.0223243](<https://doi.org/10.1371/journal.pone.0223243>). |
+| a primary in the skull, jaw, spine, ribs or pelvis | OUT OF SCOPE | not applicable | a tumour starting in the trunk is more often already spread at diagnosis than one in a forelimb (odds ratio 3.28). | its own course; not modelled here. | Diessner 2019, [PMID 31006987](https://pubmed.ncbi.nlm.nih.gov/31006987/), [doi 10.1002/cam4.2177](<https://doi.org/10.1002/cam4.2177>). |
+| a primary outside the skeleton | OUT OF SCOPE | not applicable | case reports only (for example a primary in the liver, or in a great vein). | its own course; not modelled here. | Tremolada 2023, [PMID 37808103](https://pubmed.ncbi.nlm.nih.gov/37808103/); Kim 2026, [PMID 42522410](https://pubmed.ncbi.nlm.nih.gov/42522410/). |
+| the surface variants of this tumour | OUT OF SCOPE | not applicable | rare and slower: one reported dog lived 849 days from first presentation with lung spread. | its own course; not modelled here. | Samuels 2021, [PMID 34504888](https://pubmed.ncbi.nlm.nih.gov/34504888/), [doi 10.3389/fvets.2021.715908](<https://doi.org/10.3389/fvets.2021.715908>). |
+| visible spread, or more than one bone, at diagnosis | OUT OF SCOPE | not applicable | excluded by the standing assumption of early detection. Lung spread was definite on CT in 2 of 39 dogs at staging; nodes were positive in 4.4%; such dogs lived a median of 76 days. | its own course; not modelled here. | Talbott 2017, [PMID 27906470](https://pubmed.ncbi.nlm.nih.gov/27906470/), [doi 10.1111/vsu.12579](<https://doi.org/10.1111/vsu.12579>); Hillers 2005, [PMID 15844430](https://pubmed.ncbi.nlm.nih.gov/15844430/); Boston 2006, [PMID 16784383](https://pubmed.ncbi.nlm.nih.gov/16784383/), [doi 10.2460/javma.228.12.1905](<https://doi.org/10.2460/javma.228.12.1905>). |
+<!-- sites:end -->
+
+#### Site names as the sources record them
+
+A site that a necropsy series or a case report names, and that has no row, raises in the code.
+
+<!-- literature-map:begin -->
+46 site names as the sources record them, mapped to 30 rows. 15 of the names cover more than one row, which is where a source recorded two compartments together.
+
+| Source | Site as the source names it | Row or rows it maps to |
+| --- | --- | --- |
+| Silver 2023 | lung parenchyma | lung tissue |
+| Silver 2023 | thoracic cavity (pleura, mediastinum) | lining of the chest (pleura); mediastinum (the space between the lungs) |
+| Silver 2023 | abdominal cavity (abdominal wall, omentum, mesentery, intestinal serosa) | muscle and body wall; omentum and mesentery; wall of the intestine |
+| Silver 2023 | diaphragm | diaphragm |
+| Silver 2023 | lymph nodes | regional lymph node; distant lymph nodes |
+| Silver 2023 | skin / subcutis | skin; tissue under the skin |
+| Silver 2023 | oral cavity | mouth |
+| Silver 2023 | heart (pericardium and cardiac structures) | heart muscle; heart sac (pericardium) |
+| Silver 2023 | brain (meninges and parenchyma) | brain tissue; coverings of the brain (meninges) |
+| Silver 2023 | bone (ribs, vertebrae, pelvis, long bones) | other bones (ribs, pelvis, long bones); vertebra and the space around the spinal cord |
+| Silver 2023 | kidney | kidney |
+| Silver 2023 | liver | liver |
+| Trost 2012 | lung | lung tissue |
+| Trost 2012 | regional lymph nodes | regional lymph node |
+| Trost 2012 | heart | heart muscle; heart sac (pericardium) |
+| Trost 2012 | bone | other bones (ribs, pelvis, long bones) |
+| Trost 2012 | liver | liver |
+| Trost 2012 | kidney | kidney |
+| Trost 2012 | adrenal gland | adrenal gland |
+| Trost 2012 | mesentery | omentum and mesentery |
+| Trost 2012 | diaphragm | diaphragm |
+| Trost 2012 | brain | brain tissue; coverings of the brain (meninges) |
+| Bergman 1996 via Silver 2023 | liver, spleen, kidney, lymph nodes (intra-abdominal) | liver; spleen; kidney; distant lymph nodes |
+| Bergman 1996 via Silver 2023 | subcutaneous | tissue under the skin |
+| Bergman 1996 via Silver 2023 | skeletal sites or second primary bone lesions | other bones (ribs, pelvis, long bones) |
+| Spodnick 1992 | lungs | lung tissue |
+| Spodnick 1992 | skeleton | other bones (ribs, pelvis, long bones) |
+| Hillers 2005 | regional lymph node | regional lymph node |
+| Cesario 2016 | liver | liver |
+| Parachini-Winter 2019 | cutaneous or subcutaneous | skin; tissue under the skin |
+| Parachini-Winter 2019 | lung, kidney, skin, liver, brain, lymph node (necropsy) | lung tissue; kidney; skin; liver; brain tissue; distant lymph nodes |
+| Gorman 2006 | lungs, spleen, ribs, thigh soft tissue, interscapular region | lung tissue; spleen; other bones (ribs, pelvis, long bones); muscle and body wall |
+| Yoshikawa 2008 | anterior chamber of the eye | eye |
+| Swift 2018 | vertebra | vertebra and the space around the spinal cord |
+| Selmic 2017 | C7 vertebra, ischium, liver | vertebra and the space around the spinal cord; other bones (ribs, pelvis, long bones); liver |
+| Mesquita 2017 | pleural fluid and pleural nodules | lining of the chest (pleura) |
+| Collicutt 2015 | jejunum | wall of the intestine |
+| McNeill 2007 | brain (Rottweilers) | brain tissue |
+| Wright 2019 | circulating tumour cells | blood (tumour cells in circulation) |
+| Mitchell 2016 | kept limb: local recurrence | the kept limb after limb-sparing surgery or radiation |
+| Davis 2002 | tumour length beyond the imaged margin | marrow cavity of the same bone beyond the visible tumour |
+| 2025 consensus guideline | acetabulum via the round ligament | across the hip joint into the pelvis |
+| 2025 consensus guideline | sunburst pattern into local soft tissues | soft tissue around the primary |
+| Lee 2017 | bone marrow of the limbs (disease in many bones at once) | bone marrow away from the primary |
+| Bruland 2005 | bone marrow (people, no visible spread) | bone marrow away from the primary |
+| Moy-Trigilio 2026 | pericardium, myocardium, rib, kidneys, pancreas, mesentery (primary not shown in a limb) | heart sac (pericardium); heart muscle; other bones (ribs, pelvis, long bones); kidney; pancreas; omentum and mesentery |
+
+Considered and not given a row:
+
+- spinal cord tissue itself: no report found; the cord is injured by pressure from the vertebra row, not by a deposit inside it.
+- fluid around the brain and cord: no report found in the dog for this case.
+- free surface of the abdominal cavity: no report found for a limb primary; the abdominal deposits recorded are solid ones on the omentum, mesentery, bowel and body wall, which have rows.
+- thyroid, bladder, prostate, mammary tissue: no report found.
+<!-- literature-map:end -->
+
+#### Organs that are both a tumour site and a harm budget
+
+<!-- coupled-organs:begin -->
+Organs that are both a place the tumour sits and an organ the treatment injures. 8 of the 9 are both, and for those the kill and the harm must be drawn together in any sweep.
+
+| Organ | Tumour rows it holds | What injures it, with the measured rate | Source |
+| --- | --- | --- | --- |
+| bone marrow | bone marrow away from the primary; marrow cavity of the same bone beyond the visible tumour | platinum chemotherapy (low white cells were the dose-limiting harm in two studies); a checkpoint antibody (1 of 12 dogs with a grade 4 fall in platelets); bone-seeking and targeted radioactive agents. | Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/); Wouda 2018, [PMID 28799187](https://pubmed.ncbi.nlm.nih.gov/28799187/), [doi 10.1111/vco.12332](<https://doi.org/10.1111/vco.12332>); Maekawa 2023, [PMID 37792729](https://pubmed.ncbi.nlm.nih.gov/37792729/), [doi 10.1371/journal.pone.0291727](<https://doi.org/10.1371/journal.pone.0291727>); Magee 2021, [PMID 34383787](https://pubmed.ncbi.nlm.nih.gov/34383787/). |
+| kidney | kidney | a bone-protecting drug (8 episodes of raised kidney values in 95 dogs given 166 doses; the drug was not confirmed as the cause in any); cisplatin, whose kidney harm rate was NOT read this pass. | Brewer 2022, [PMID 34859920](https://pubmed.ncbi.nlm.nih.gov/34859920/), [doi 10.1111/jvim.16335](<https://doi.org/10.1111/jvim.16335>). |
+| heart | heart muscle; heart sac (pericardium) | doxorubicin. Its heart harm rate in these breeds was NOT read this pass. | to be sourced in the closing work; no figure is carried. |
+| lung | lung tissue; lining of the chest (pleura) | inhaled doxorubicin (inflammation and scarring of the lung in some dogs); radiation to the chest. | Hershey 1999, [PMID 10499645](https://pubmed.ncbi.nlm.nih.gov/10499645/). |
+| the bone of the kept limb | the kept limb after limb-sparing surgery or radiation | focused radiation (fracture in 41% of 123 dogs; 37% in a second series, 83% with small daily doses against 30% with large spaced doses); implants (infection in 78% of 45 and 68% of 47). | Martin 2021, [PMID 33403752](https://pubmed.ncbi.nlm.nih.gov/33403752/); Norquest 2022, [PMID 35263506](https://pubmed.ncbi.nlm.nih.gov/35263506/), [doi 10.1002/vms3.782](<https://doi.org/10.1002/vms3.782>); Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/); Lascelles 2005, [PMID 16252138](https://pubmed.ncbi.nlm.nih.gov/16252138/), [doi 10.1245/ASO.2005.01.011](<https://doi.org/10.1245/ASO.2005.01.011>). |
+| spinal cord | vertebra and the space around the spinal cord | radiation to a vertebra: the cord beside it is the structure that limits the dose. | Swift 2018, [PMID 29181871](https://pubmed.ncbi.nlm.nih.gov/29181871/), [doi 10.1111/vco.12362](<https://doi.org/10.1111/vco.12362>). |
+| gut | wall of the intestine | chemotherapy (3 of 45 dogs admitted to hospital for gut signs after carboplatin); a kinase inhibitor (more diarrhoea than control; 8 dogs withdrawn for side effects against 1). | Santamaria 2019, [PMID 31298641](https://pubmed.ncbi.nlm.nih.gov/31298641/), [doi 10.2460/javma.255.3.345](<https://doi.org/10.2460/javma.255.3.345>); London 2015, [PMID 25923466](https://pubmed.ncbi.nlm.nih.gov/25923466/), [doi 10.1371/journal.pone.0124889](<https://doi.org/10.1371/journal.pone.0124889>). |
+| liver | liver | a checkpoint antibody (1 of 12 dogs with a grade 3 rise in a liver enzyme). | Maekawa 2023, [PMID 37792729](https://pubmed.ncbi.nlm.nih.gov/37792729/). |
+| bladder | none: injured, never occupied | daily low-dose cyclophosphamide: stopped for bladder inflammation in 11 of 19 dogs (58%). Injured, never occupied. | Matsuyama 2018, [PMID 29772973](https://pubmed.ncbi.nlm.nih.gov/29772973/), [doi 10.2460/javma.252.11.1377](<https://doi.org/10.2460/javma.252.11.1377>). |
+<!-- coupled-organs:end -->
+
+#### Two access arguments under one name
+
+<!-- access-arguments:begin -->
+A row is bundled when two access arguments share a label, not only when two organs do. The guard raises on a row whose barrier LABEL joins two arguments with "or" and that is not resolved below; it raised three times while this table was written, and each time the row it named was really carrying two arguments. 9 rows audited, 0 split into separate rows, 9 resolved another way. This is an audit of the rows where two arguments were visible on a second reading, not a proof that no other row bundles: that needs a measured access figure per row, which is the closing work.
+
+| Row | The two arguments under its name | How it is resolved |
+| --- | --- | --- |
+| KEPT_LIMB | a surgical bed, where the vessels were cut and the implant sits; an irradiated field, where the vessels are still there but the bone is dying | NOT SPLIT, resolved by the programme axis. These are two programmes, not two places: the same limb is left behind by an operation or by radiation, and this line already scores the grid under each programme. So a verdict for this row is only readable with the programme named, and a verdict that does not name one is not a verdict. The failure modes differ in kind, which is the evidence that the arguments are two: regrowth 24% of 45 dogs and implant infection after surgery, against the bone breaking in 41% of 123 dogs after radiation. |
+| AMPUTATION_BED | a surgical bed at the stump, where the vessels were cut; an irradiated field, which this row would have only if a programme irradiated the stump | NOT SPLIT: only the first argument applies as the case is stated. The row shares its barrier label with the kept limb, which is how the audit found it, and the row is not shown occupied in any series read. If a programme irradiates the stump, this row is re-read, because then the second argument applies and its evidence is the kept limb's. |
+| EYE | the front of the eye, behind the barrier between blood and the fluid in it; the back of the eye, behind the barrier between blood and the retina | NOT SPLIT, and this is the weakest of the resolutions. The two barriers are different tissues with different leakiness, and the row carries one of them. It is kept as one row because the recorded disease in this site is a deposit in the vascular coat rather than in the fluid, so the retinal argument is the binding one; the row is scored on that argument and the other is not available to flatter it. Removing the eye is not an option on this project, so the row has to close on access. |
+| PLEURA | a deposit sitting on the lining, which a drug reaches through the blood; cells free in the fluid of the cavity, which a drug reaches only if it crosses into the fluid, or if it is put there | NOT SPLIT, and the distinction is kept as a condition on the verdict instead: a closure for this row has to say which of the two it covers, because a treatment given into a cavity controls a surface without clearing what is behind it. The same label is carried by the sac around the heart and by the abdominal lining, for the same reason, and the resolution is the same for all three. |
+| PERICARDIUM | a deposit on the sac around the heart, reached through the blood; cells free in the fluid inside the sac | NOT SPLIT: as for the chest lining. This row is also one of the coupled organs, so the harm of treating it is charged to the same organ as the deposit. |
+| OMENTUM_MESENTERY | a deposit on the abdominal lining, reached through the blood; cells free in abdominal fluid | NOT SPLIT: as for the chest lining. The evidence for occupancy here is bundled in its source with other abdominal sites, which is a separate weakness recorded in the row. |
+| PRIMARY | a viable rim with its own blood supply, where the tumour is growing; a poorly perfused centre, mineralised and under pressure, where a drug arrives last | NOT SPLIT, and it is the row most likely to need splitting in the closing work. One access figure for this row would be an average over both, and the centre is where a surviving cell would sit. The reach table is empty on purpose, so nothing has been claimed over the average yet; when a reach figure is entered for this row it has to say which part it was measured in. |
+| MARROW | the marrow sinusoids, which are open and where a drug arrives easily; the bone-lining niche, where a resting cell can sit against mineral | NOT SPLIT. The two arguments point opposite ways, so the row cannot be closed on the open one: this row is also the organ with the tightest harm budget, and the only row in the table whose occupancy is transferred rather than measured in this disease. |
+| LUNG | a deposit large enough to have its own blood supply; a single cell in a capillary, before it has one | NOT SPLIT. Both are reached by the same two routes, blood and airway, so the arguments do not disagree about access. They disagree about what a treatment has to do, which is a kill-rate question and belongs to the closing work. |
+<!-- access-arguments:end -->
+
+### Route-by-site grid
+
+Every cell route at every site where it operates. This is the list the closing work has to
+answer, cell by cell. Routes that operate everywhere add cells automatically when a site is added.
+
+<!-- grid:begin -->
+485 cells. `?` not yet scored, `C` closed, `P` partially closed, `O` open, `.` the route does not operate at that site. Counts today: NOT YET SCORED 485, CLOSED 0, PARTIALLY CLOSED 0, OPEN 0.
+
+| Site | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | R13 | R14 | R15 | R16 | R17 | R18 | R19 | R20 | R21 | R22 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| the primary tumour inside the limb bone | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| soft tissue around the primary | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| marrow cavity of the same bone beyond the visible tumour | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| across the hip joint into the pelvis | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| the kept limb after limb-sparing surgery or radiation | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| regional lymph node | ? | . | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| blood (tumour cells in circulation) | ? | ? | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| lung tissue | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| lining of the chest (pleura) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| mediastinum (the space between the lungs) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| heart muscle | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| heart sac (pericardium) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| diaphragm | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| kidney | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| liver | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| spleen | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| adrenal gland | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| omentum and mesentery | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| wall of the intestine | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| distant lymph nodes | ? | . | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| other bones (ribs, pelvis, long bones) | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| vertebra and the space around the spinal cord | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| bone marrow away from the primary | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| brain tissue | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| coverings of the brain (meninges) | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| eye | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| skin | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| tissue under the skin | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| muscle and body wall | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| mouth | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+
+Routes:
+
+- R1: It has already spread when the limb is treated
+- R2: Tumour cells keep circulating through treatment
+- R3: Cells the standard drugs never kill
+- R4: Cells that become resistant under treatment
+- R5: A stem-like fraction that chemotherapy spares
+- R6: Cells that sit quiet and wake after treatment has stopped
+- R7: Deposits in bone outlast deposits in lung
+- R8: Regrowth in the limb when the limb is kept
+- R9: Deposits behind the brain and eye barriers
+- R10: Spread through the lymph nodes
+- R11: Many different clones in one dog
+- R12: The target is missing on some of the cells
+- R13: A blocked growth signal has a spare
+- R14: No immune cells inside the tumour
+- R15: Brakes on the immune cells that are there
+- R16: The tumour stops showing its flags to T cells
+- R17: The tumour does not give the natural killer cell its trigger
+- R18: The dog's own scavenger cells are recruited to help the tumour
+- R19: Surgery and chemotherapy blunt the immune attack
+- R20: Machinery for surviving arrival in the lung
+- R21: Low oxygen and new blood vessels
+- R22: The cell changes what it feeds on
+<!-- grid:end -->
+
+### Facts that shape the closing work
+
+These are not escapes. They are constraints on how any answer has to be built.
+
+<!-- structural-facts:begin -->
+**A site that responds is not a site that is clear, and in bone it is hardest to tell.** Where the limb is kept, the local treatment succeeds by every measure a clinician can see and the tumour still comes back in the field: regrowth in up to 28% of dogs across the earlier series, 24% of 45 dogs with a metal implant, and 2 of 8 dogs in a small graft series. In the 80-dog randomised trial of a drug-releasing implant at the site, the only thing that predicted local failure once the other factors were weighed was whether the removal had been complete. Disease-free limb salvage in a prospective comparison of two techniques was 70%, against 85% of limbs kept. After focused radiation rather than surgery the bone broke in 41% of 123 dogs, which is a treated lesion that cannot be read on an image. *Consequence:* Every verdict on this line asks whether a site CLEARS, never whether it responds. For the limb that means the question is completeness of removal, not shrinkage, and an image of a treated bone lesion is the weakest evidence in the table: mineral that is dying and mineral that holds tumour look alike. A sibling line measured the same thing in another disease with a randomised comparison, 76% against 21% complete response and one-year disease-free 23.8% against 7.7%, with local failure 70% in the better arm. Source: Withrow 2004, [PMID 15231525](https://pubmed.ncbi.nlm.nih.gov/15231525/), [doi 10.1245/ASO.2004.10.008](<https://doi.org/10.1245/ASO.2004.10.008>); Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/), [doi 10.1111/vsu.12423](<https://doi.org/10.1111/vsu.12423>); Hodge 2011, [PMID 21311080](https://pubmed.ncbi.nlm.nih.gov/21311080/), [doi 10.5326/JAAHA-MS-5504](<https://doi.org/10.5326/JAAHA-MS-5504>); Liptak 2006, [PMID 16911152](https://pubmed.ncbi.nlm.nih.gov/16911152/), [doi 10.1111/j.1532-950X.2006.00185.x](<https://doi.org/10.1111/j.1532-950X.2006.00185.x>); Martin 2021, [PMID 33403752](https://pubmed.ncbi.nlm.nih.gov/33403752/), [doi 10.1111/vco.12674](<https://doi.org/10.1111/vco.12674>).
+
+**Removing the primary does not by itself lengthen life.** With amputation and nothing else, median survival was 19.2 weeks (134 days) in 162 dogs, and 72.5% died of spread that was already under way. *Consequence:* Local control is a comfort and fracture problem. The kill problem is everywhere else. Source: Spodnick 1992, [PMID 1577656](https://pubmed.ncbi.nlm.nih.gov/1577656/). Another line of this project cites the same figure through a later paper that quotes it (Barnard 2007, [PMID 17571994](https://pubmed.ncbi.nlm.nih.gov/17571994/)); the primary source is the one given here.
+
+**What standard care achieves.** Amputation with carboplatin: relapse at a median of 180 days and death at 282 days in the standard arm of the 324-dog randomised trial; 291 and 284 days across 470 dogs; 257 and 321 days in 48 dogs; relapse at 425 days in one arm of a 50-dog randomised trial. *Consequence:* The comparator is a whole survival curve, not one median, and it is fixed in the closing work. The series disagree by more than a factor of two on time to relapse. Source: LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>); Selmic 2014, [PMID 24512451](https://pubmed.ncbi.nlm.nih.gov/24512451/), [doi 10.1111/jvim.12313](<https://doi.org/10.1111/jvim.12313>); Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), [doi 10.1111/j.1939-1676.1996.tb02031.x](<https://doi.org/10.1111/j.1939-1676.1996.tb02031.x>); Skorupski 2016, [PMID 24118677](https://pubmed.ncbi.nlm.nih.gov/24118677/), [doi 10.1111/vco.12069](<https://doi.org/10.1111/vco.12069>).
+
+**The two ways of treating the limb give two different site tables.** Amputation removes the whole bone and leaves an amputation bed in which no regrowth has been reported. Keeping the limb leaves a row that regrows in up to a quarter of dogs, breaks in 41% after focused radiation, and is infected in 68% to 78% after an implant. *Consequence:* Limb-sparing is a real axis and is not free: it adds rows and day-zero costs that amputation does not have, and amputation has costs limb-sparing does not. Source: bone.sites, rows AMPUTATION_BED and KEPT_LIMB, with the sources given there.
+
+**The immune system can hold this disease, and this is measured.** A scavenger-cell activator lengthened survival in two randomised trials (222 against 77 days; 14.4 against 9.8 months). Dogs whose limb-sparing implant became infected were less than half as likely to die (hazard ratio 0.446), and lived 685 against 289 days in a second series. Without any chemotherapy, a vaccine-and-T-cell programme left 5 dogs alive past 730 days. *Consequence:* Immune treatments are not a speculative class here. Their timing against chemotherapy is itself measured and has to be respected. Source: MacEwen 1989, [PMID 2733037](https://pubmed.ncbi.nlm.nih.gov/2733037/), [doi 10.1093/jnci/81.12.935](<https://doi.org/10.1093/jnci/81.12.935>); Kurzman 1995, [PMID 9815961](https://pubmed.ncbi.nlm.nih.gov/9815961/); Lascelles 2005, [PMID 16252138](https://pubmed.ncbi.nlm.nih.gov/16252138/), [doi 10.1245/ASO.2005.01.011](<https://doi.org/10.1245/ASO.2005.01.011>); Liptak 2006, [PMID 16911152](https://pubmed.ncbi.nlm.nih.gov/16911152/), [doi 10.1111/j.1532-950X.2006.00185.x](<https://doi.org/10.1111/j.1532-950X.2006.00185.x>); Flesner 2020, [PMID 32649801](https://pubmed.ncbi.nlm.nih.gov/32649801/), [doi 10.1111/jvim.15852](<https://doi.org/10.1111/jvim.15852>).
+
+**Ten years is longer than the natural life left to the dog.** Median age at diagnosis is 8.3 years; life expectancy at birth is 11.51 years for large dogs and 9.51 for giant dogs. *Consequence:* A programme is scored against the dog's natural lifespan, with ten years kept as the conservative stand-in for cure. Source: Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/), [doi 10.1111/vco.12927](<https://doi.org/10.1111/vco.12927>); Montoya 2023, [PMID 36896289](https://pubmed.ncbi.nlm.nih.gov/36896289/), [doi 10.3389/fvets.2023.1082102](<https://doi.org/10.3389/fvets.2023.1082102>).
+<!-- structural-facts:end -->
+
+#### Splits that may not become test-gated branches
+
+<!-- gates:begin -->
+None of these may become a branch that waits for a test. Each is carried as a spread to be swept in the closing work.
+
+| The split | What is known of its spread |
+| --- | --- |
+| whether the regional lymph node holds tumour | 10 of 228 dogs (Hillers 2005, [PMID 15844430](https://pubmed.ncbi.nlm.nih.gov/15844430/)) |
+| whether a given surface target is on the tumour | 'most' tumours for one target (Cao 2024, [PMID 38554158](https://pubmed.ncbi.nlm.nih.gov/38554158/)); 8 of 11 primaries and 2 of 8 lung deposits for another (Fan 2008, [PMID 18466248](https://pubmed.ncbi.nlm.nih.gov/18466248/)) |
+| which of the three immune types the tumour is | three types (Patkar 2024, [PMID 39412757](https://pubmed.ncbi.nlm.nih.gov/39412757/)); shares not read this pass |
+| whether the tumour still shows its flags to T cells | between 6% and 88% affected in two human series that disagree (Sundara 2017, [PMID 27853827](https://pubmed.ncbi.nlm.nih.gov/27853827/); Tsukahara 2006, [PMID 16995877](https://pubmed.ncbi.nlm.nih.gov/16995877/)) |
+| whether the tumour will respond to chemotherapy | a predictor built for this failed prospectively (Gustafson 2021, [PMID 34263337](https://pubmed.ncbi.nlm.nih.gov/34263337/)) |
+| which way the tumour keeps its chromosome ends long | 73% of 67 one way (Kow 2008, [PMID 18761602](https://pubmed.ncbi.nlm.nih.gov/18761602/)); 10 of 50 the other (Bicanova 2021, [PMID 33211388](https://pubmed.ncbi.nlm.nih.gov/33211388/)) |
+<!-- gates:end -->
+
+### Treatment candidates, listed before any is scored
+
+The list a search for a programme will draw on, class by class, so that the result can be stated
+as "within this catalogue". A class with no member is still a class: it stays in the list with
+what was searched.
+
+<!-- candidates:begin -->
+Every entry is NOT YET SCORED. "Negative on record" means a controlled result in dogs with this disease has already come back without benefit, and says how that comparison was made.
+
+**Surgery on the primary and on deposits**
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| amputation of the limb | exists today | alone, median survival 19.2 weeks in 162 dogs; 72.5% died of spread; 11.5% alive at one year and 2.0% at two. | no | Spodnick 1992, [PMID 1577656](https://pubmed.ncbi.nlm.nih.gov/1577656/). |
+| limb-sparing surgery with an implant or graft | exists today | survival like amputation with chemotherapy (median 289 days in 45 dogs); regrowth in the limb 24%, infection 78%, implant problems 36%. 31 of 192 dogs later needed the limb removed. | no | Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/), [doi 10.1111/vsu.12423](<https://doi.org/10.1111/vsu.12423>); Wustefeld-Janssens 2020, [PMID 31177624](https://pubmed.ncbi.nlm.nih.gov/31177624/), [doi 10.1111/vco.12513](<https://doi.org/10.1111/vco.12513>). |
+| removal of lung deposits | exists today | 36 dogs: relapse-free for a median 128 days afterwards when the first relapse came 300 days or more after diagnosis, 58 days when it came sooner; 95 days with one or two nodules, 53 with three or more. | no | O'Brien 1993, [PMID 8511842](https://pubmed.ncbi.nlm.nih.gov/8511842/), [doi 10.1111/j.1532-950x.1993.tb01682.x](<https://doi.org/10.1111/j.1532-950x.1993.tb01682.x>). |
+
+**Chemotherapy** (answers the standing list's "cytotoxics")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| carboplatin, six doses, after amputation | exists today | time to relapse 425 days in one arm of a 50-dog randomised trial; 180 days, with survival 282 days, in the standard arm of the largest randomised trial. | no | Skorupski 2016, [PMID 24118677](https://pubmed.ncbi.nlm.nih.gov/24118677/), [doi 10.1111/vco.12069](<https://doi.org/10.1111/vco.12069>); LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>). |
+| carboplatin alternating with doxorubicin | exists today | WORSE than carboplatin alone: time to relapse 135 against 425 days (P = 0.04). | randomised trial | Skorupski 2016, [PMID 24118677](https://pubmed.ncbi.nlm.nih.gov/24118677/), [doi 10.1111/vco.12069](<https://doi.org/10.1111/vco.12069>). |
+| carboplatin with gemcitabine | exists today | time to relapse 203 days, survival 279 days; the authors judge it no better than carboplatin alone. | single group, no control | McMahon 2011, [PMID 21488959](https://pubmed.ncbi.nlm.nih.gov/21488959/), [doi 10.1111/j.1939-1676.2011.0697.x](<https://doi.org/10.1111/j.1939-1676.2011.0697.x>). |
+| carboplatin as one infusion under the skin | exists today | survival 196 days in 45 dogs, which the authors call similar to amputation alone. | single group, no control | Santamaria 2019, [PMID 31298641](https://pubmed.ncbi.nlm.nih.gov/31298641/), [doi 10.2460/javma.255.3.345](<https://doi.org/10.2460/javma.255.3.345>). |
+| cisplatin, four doses, after amputation | exists today | survival 9.8 months in the placebo arm of a randomised trial; 13 of 14 died of spread. | no | Kurzman 1995, [PMID 9815961](https://pubmed.ncbi.nlm.nih.gov/9815961/). |
+| ifosfamide for visible spread | exists today | 2 of 17 dogs responded; survival 95 days from the first dose. | no | Batschinski 2014, [PMID 22985083](https://pubmed.ncbi.nlm.nih.gov/22985083/), [doi 10.1111/j.1476-5829.2012.00355.x](<https://doi.org/10.1111/j.1476-5829.2012.00355.x>). |
+| daily low-dose cyclophosphamide after carboplatin | exists today | no gain in time to progression or survival; stopped for bladder inflammation in 11 of 19 dogs. | compared with dogs treated at the same centres | Matsuyama 2018, [PMID 29772973](https://pubmed.ncbi.nlm.nih.gov/29772973/), [doi 10.2460/javma.252.11.1377](<https://doi.org/10.2460/javma.252.11.1377>). |
+| trabectedin | near-future | a licensed human sarcoma drug; cells of this tumour from dogs were more sensitive to it in the laboratory than human ones. Not given to dogs with this disease. | no | Kono 2026, [PMID 42725488](https://pubmed.ncbi.nlm.nih.gov/42725488/), [doi 10.1111/cas.70524](<https://doi.org/10.1111/cas.70524>). |
+
+**Targeted drugs** (answers the standing list's "targeted drugs")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| sirolimus added to standard care | exists today | no gain: time to relapse 204 against 180 days, survival 280 against 282. | randomised trial | LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>). |
+| toceranib | exists today | no gain as maintenance in 126 dogs (time to relapse 233 against 215 days); in visible lung spread it shrank nothing and held 3 of 17. | randomised trial | London 2015, [PMID 25923466](https://pubmed.ncbi.nlm.nih.gov/25923466/), [doi 10.1371/journal.pone.0124889](<https://doi.org/10.1371/journal.pone.0124889>); Laver 2018, [PMID 28621057](https://pubmed.ncbi.nlm.nih.gov/28621057/), [doi 10.1111/vco.12328](<https://doi.org/10.1111/vco.12328>). |
+| auranofin added to standard care | exists today | 40 dogs against 26 earlier controls: longer survival (P = 0.036), all of it in male dogs; 10 dogs (25%) alive without measurable disease at 806 to 1,525 days. | no | Endo-Munoz 2020, [PMID 31441983](https://pubmed.ncbi.nlm.nih.gov/31441983/), [doi 10.1111/vco.12533](<https://doi.org/10.1111/vco.12533>). |
+| dasatinib | exists today | a licensed human drug; it reduced survival and invasion of dog tumour cells in the laboratory. No outcome in dogs read. | no | Marley 2015, [PMID 26310368](https://pubmed.ncbi.nlm.nih.gov/26310368/), [doi 10.1016/j.tranon.2015.03.006](<https://doi.org/10.1016/j.tranon.2015.03.006>). |
+
+**Antibodies and antibody-drug conjugates** (answers the standing list's "antibodies and ADCs")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| trastuzumab emtansine (an antibody carrying a toxin, aimed at HER2) | near-future | slowed dog tumours growing in mice; the plain antibody without the toxin did not. A licensed human drug, not given to dogs with this disease. | no | Sakai 2025, [PMID 40128930](https://pubmed.ncbi.nlm.nih.gov/40128930/), [doi 10.1292/jvms.24-0201](<https://doi.org/10.1292/jvms.24-0201>). |
+
+**Antibodies that bring T cells to the tumour** (answers the standing list's "bispecifics")
+
+No member. searched PubMed for bispecific antibodies in this tumour in the dog: nothing. To be assessed by transfer from the human work on the same targets.
+
+**Cell therapies** (answers the standing list's "cell therapies")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| vaccine from the dog's own tumour, then its own activated T cells, then interleukin-2 | exists today | given WITHOUT chemotherapy after amputation: time to relapse 213 days, survival 415 days, 5 dogs alive past 730 days. | no | Flesner 2020, [PMID 32649801](https://pubmed.ncbi.nlm.nih.gov/32649801/), [doi 10.1111/jvim.15852](<https://doi.org/10.1111/jvim.15852>). |
+| engineered T cells aimed at B7-H3, carrying a homing receptor | near-future | cleared dog tumours in most mice; the same cells without the homing receptor did little. Most dog tumours carry the target and normal dog tissues tested did not. | no | Cao 2024, [PMID 38554158](https://pubmed.ncbi.nlm.nih.gov/38554158/), [doi 10.1007/s00262-024-03642-4](<https://doi.org/10.1007/s00262-024-03642-4>). |
+| donor engineered killer cells aimed at B7-H3 | near-future | a trial in dogs with lung spread is open at a veterinary school; no result has been posted. Laboratory killing shown for a related product. | no | University of Pennsylvania trial page, read 2026-12-31; De Maria 2025, [PMID 40944715](https://pubmed.ncbi.nlm.nih.gov/40944715/), [doi 10.1007/s00262-025-04163-4](<https://doi.org/10.1007/s00262-025-04163-4>). |
+| engineered T cells aimed at HER2 | near-future | dog T cells carrying the receptor killed dog tumour cells in the laboratory. | no | Mata 2014, [PMID 25198528](https://pubmed.ncbi.nlm.nih.gov/25198528/), [doi 10.1097/CJI.0000000000000052](<https://doi.org/10.1097/CJI.0000000000000052>). |
+| T cells grown from the dog's own tumour | near-future | grown from dog tumours of this type although few T cells were in them; some of the products recognised the dog's own tumour cells. The approach is effective in people with one skin cancer. Not yet given to dogs. | no | Foos 2026, [PMID 42212155](https://pubmed.ncbi.nlm.nih.gov/42212155/), [doi 10.3389/fimmu.2026.1810955](<https://doi.org/10.3389/fimmu.2026.1810955>). |
+| natural killer cells | exists today | the dog's own cells injected into the tumour after radiation: 5 of 10 dogs free of spread at six months. Donor cells by vein were tolerated by 3 dogs with advanced solid tumours. | no | Canter 2017, [PMID 29254507](https://pubmed.ncbi.nlm.nih.gov/29254507/), [doi 10.1186/s40425-017-0305-7](<https://doi.org/10.1186/s40425-017-0305-7>); Weisnicht 2026, [PMID 42461253](https://pubmed.ncbi.nlm.nih.gov/42461253/), [doi 10.1111/vco.70091](<https://doi.org/10.1111/vco.70091>). |
+
+**Marrow or stem-cell transplant** (answers the standing list's "stem-cell and marrow transplant")
+
+No member. searched PubMed for marrow or stem-cell transplant and for high-dose chemotherapy with rescue in this tumour in the dog: nothing.
+
+**Vaccines** (answers the standing list's "vaccines and other active immunotherapy")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| live bacterial vaccine carrying HER2 | exists today | promising in 18 dogs against earlier controls, then NO significant gain in the larger follow-up; 4 of 49 dogs were infected by the vaccine strain. | compared with a historical control | Mason 2016, [PMID 26994144](https://pubmed.ncbi.nlm.nih.gov/26994144/), [doi 10.1158/1078-0432.CCR-16-0088](<https://doi.org/10.1158/1078-0432.CCR-16-0088>); Mason 2025, [PMID 39955616](https://pubmed.ncbi.nlm.nih.gov/39955616/), [doi 10.1016/j.ymthe.2025.02.023](<https://doi.org/10.1016/j.ymthe.2025.02.023>); Musser 2021, [PMID 32729979](https://pubmed.ncbi.nlm.nih.gov/32729979/), [doi 10.1111/vco.12642](<https://doi.org/10.1111/vco.12642>). |
+| peptide vaccine made from bacteria-infected tumour cells | exists today | 20 vaccinated dogs against 34 earlier ones on standard care: time to spread 308 against 240 days, tumour-specific survival 621 against 278 days. Not randomised. | no | Marconato 2022, [PMID 35267655](https://pubmed.ncbi.nlm.nih.gov/35267655/), [doi 10.3390/cancers14051347](<https://doi.org/10.3390/cancers14051347>). |
+| peptide vaccine against EGFR and HER2 | exists today | dogs made antibodies that bound both targets, and shrinkage at sites of spread is shown; no count was read. | no | Doyle 2021, [PMID 34419682](https://pubmed.ncbi.nlm.nih.gov/34419682/), [doi 10.1016/j.tranon.2021.101205](<https://doi.org/10.1016/j.tranon.2021.101205>). |
+
+**Checkpoint antibodies and immune signalling proteins** (answers the standing list's "checkpoint and cytokine agents")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| antibody against PD-L1 | exists today | a partial response in 1 of the 2 dogs with this tumour among 12 treated; 1 of 12 had a grade 4 fall in platelets and 1 a grade 3 rise in a liver enzyme. | no | Maekawa 2023, [PMID 37792729](https://pubmed.ncbi.nlm.nih.gov/37792729/), [doi 10.1371/journal.pone.0291727](<https://doi.org/10.1371/journal.pone.0291727>). |
+| inhaled interleukin-15, for visible lung spread | exists today | of 18 dogs, one complete response lasting over a year, one partial, five stable. | no | Rebhun 2022, [PMID 35680383](https://pubmed.ncbi.nlm.nih.gov/35680383/), [doi 10.1136/jitc-2022-004493](<https://doi.org/10.1136/jitc-2022-004493>). |
+| inhaled interleukin-15, added to amputation and chemotherapy | exists today | WORSE than the historical control for both relapse-free and overall survival; the trial was stopped. | compared with a historical control | Rebhun 2025, [PMID 41209004](https://pubmed.ncbi.nlm.nih.gov/41209004/), [doi 10.3389/fimmu.2025.1672790](<https://doi.org/10.3389/fimmu.2025.1672790>). |
+| inhaled interleukin-2 in liposomes | near-future | complete disappearance of lung deposits in 2 of 4 dogs with this tumour, lasting more than 12 and more than 20 months. | no | Khanna 1997, [PMID 9083164](https://pubmed.ncbi.nlm.nih.gov/9083164/). |
+| interleukin-2 gene in liposomes, by vein | near-future | 3 of 20 dogs with chemotherapy-resistant lung spread had partial or complete regression. | no | Dow 2005, [PMID 16076252](https://pubmed.ncbi.nlm.nih.gov/16076252/), [doi 10.1089/hum.2005.16.937](<https://doi.org/10.1089/hum.2005.16.937>). |
+
+**Activators of the body's scavenger cells** (answers the standing list's "vaccines and other active immunotherapy")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| macrophage activator in liposomes (L-MTP-PE) | exists today | three randomised trials. After amputation alone: 222 against 77 days (14 and 13 dogs). After cisplatin: 14.4 against 9.8 months (25 dogs). Given DURING cisplatin: no gain (64 dogs). | no | MacEwen 1989, [PMID 2733037](https://pubmed.ncbi.nlm.nih.gov/2733037/), [doi 10.1093/jnci/81.12.935](<https://doi.org/10.1093/jnci/81.12.935>); Kurzman 1995, [PMID 9815961](https://pubmed.ncbi.nlm.nih.gov/9815961/). |
+
+**Viruses that infect tumour cells**
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| virus carrying interferon, by vein before surgery | exists today | about 35% long-term survivors, a larger share than in two comparison groups. | no | Makielski 2023, [PMID 37965295](https://pubmed.ncbi.nlm.nih.gov/37965295/), [doi 10.1016/j.omto.2023.100736](<https://doi.org/10.1016/j.omto.2023.100736>). |
+| dog adenovirus built to multiply in bone-forming cells | exists today | 11 dogs; no apparent gain in survival. | single group, no control | Agarwal 2021, [PMID 33615011](https://pubmed.ncbi.nlm.nih.gov/33615011/), [doi 10.1016/j.heliyon.2021.e06210](<https://doi.org/10.1016/j.heliyon.2021.e06210>). |
+
+**Radiation from outside the body** (answers the standing list's "radiation")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| focused radiation to the primary instead of surgery | exists today | survival 233 days in 123 dogs, with fracture in 41%; with chemotherapy 350 days against 147 for ordinary palliative radiation with chemotherapy. | no | Martin 2021, [PMID 33403752](https://pubmed.ncbi.nlm.nih.gov/33403752/), [doi 10.1111/vco.12674](<https://doi.org/10.1111/vco.12674>); Nolan 2020, [PMID 32048435](https://pubmed.ncbi.nlm.nih.gov/32048435/), [doi 10.1111/vco.12576](<https://doi.org/10.1111/vco.12576>). |
+| palliative radiation to the primary | exists today | survival 119 days with a bone-protecting drug and 109 without, in 165 dogs. | no | Ringdahl-Mayland 2022, [PMID 35619604](https://pubmed.ncbi.nlm.nih.gov/35619604/), [doi 10.3389/fvets.2022.892297](<https://doi.org/10.3389/fvets.2022.892297>). |
+| focused radiation to a deposit in a vertebra | exists today | 9 dogs: survival 139 days, pain control 77 days. | no | Swift 2018, [PMID 29181871](https://pubmed.ncbi.nlm.nih.gov/29181871/), [doi 10.1111/vco.12362](<https://doi.org/10.1111/vco.12362>). |
+
+**Radioactive drugs** (answers the standing list's "radiation")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| bone-seeking samarium-153 | exists today | survival 100 days in 35 dogs; 150 days in 15 dogs, none cured. | no | Barnard 2007, [PMID 17571994](https://pubmed.ncbi.nlm.nih.gov/17571994/), [doi 10.2460/javma.230.12.1877](<https://doi.org/10.2460/javma.230.12.1877>); Aas 1999, [PMID 10541356](https://pubmed.ncbi.nlm.nih.gov/10541356/). |
+| targeted radioactive drug with radiation and an immune protein in the tumour | near-future | tolerated in dogs with only mild side effects; the tumour took up at least twice the marrow dose in 4 of 5. No outcome measured. | no | Magee 2021, [PMID 34383787](https://pubmed.ncbi.nlm.nih.gov/34383787/), [doi 10.1371/journal.pone.0255798](<https://doi.org/10.1371/journal.pone.0255798>). |
+
+**Drugs that act on bone**
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| pamidronate | exists today | pain relief past four months in 12 of 43 dogs. Added to palliative care it did not lengthen pain relief (76 against 75 days, 50 dogs); added to carboplatin it changed neither relapse nor survival. | randomised trial | Fan 2007, [PMID 17552447](https://pubmed.ncbi.nlm.nih.gov/17552447/); Fan 2009, [PMID 19175734](https://pubmed.ncbi.nlm.nih.gov/19175734/), [doi 10.1111/j.1939-1676.2008.0221.x](<https://doi.org/10.1111/j.1939-1676.2008.0221.x>); Kozicki 2015, [PMID 23663234](https://pubmed.ncbi.nlm.nih.gov/23663234/), [doi 10.1111/vco.12040](<https://doi.org/10.1111/vco.12040>). |
+| zoledronate | exists today | with radiation, no fracture in 7 dogs against 37% overall in that series; raised kidney values on 8 occasions in 95 dogs. | no | Norquest 2022, [PMID 35263506](https://pubmed.ncbi.nlm.nih.gov/35263506/), [doi 10.1002/vms3.782](<https://doi.org/10.1002/vms3.782>); Brewer 2022, [PMID 34859920](https://pubmed.ncbi.nlm.nih.gov/34859920/), [doi 10.1111/jvim.16335](<https://doi.org/10.1111/jvim.16335>). |
+
+**Destroying a deposit in place**
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| focused ultrasound that breaks the tumour up (histotripsy) | exists today | 9 dogs treated with the limb kept; pain fell in 4 of the 6 followed. | no | Vickers 2026, [PMID 41872305](https://pubmed.ncbi.nlm.nih.gov/41872305/), [doi 10.1038/s41598-026-42319-z](<https://doi.org/10.1038/s41598-026-42319-z>). |
+| microwave heating of the primary | exists today | 6 dogs: between 30% and 90% of the tumour killed (median 55%). | no | Salyer 2020, [PMID 32697356](https://pubmed.ncbi.nlm.nih.gov/32697356/), [doi 10.1111/vsu.13491](<https://doi.org/10.1111/vsu.13491>). |
+| microwave heating of a lung deposit | exists today | feasible in 3 reported dogs; they died 19, 82 and 136 days later. | no | Dornbusch 2020, [PMID 32521058](https://pubmed.ncbi.nlm.nih.gov/32521058/), [doi 10.1111/vsu.13469](<https://doi.org/10.1111/vsu.13469>); Mazzaccari 2017, [PMID 28940654](https://pubmed.ncbi.nlm.nih.gov/28940654/), [doi 10.1111/vsu.12723](<https://doi.org/10.1111/vsu.12723>). |
+
+**Putting a drug where the disease is** (answers the standing list's "sanctuary-site delivery")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| inhaled gemcitabine | exists today | 20 dogs: dead tissue in the lung deposits and return of a death signal the deposits had lost. No survival figure. | no | Rodriguez 2010, [PMID 19803732](https://pubmed.ncbi.nlm.nih.gov/19803732/), [doi 10.1089/jamp.2009.0773](<https://doi.org/10.1089/jamp.2009.0773>). |
+| inhaled doxorubicin or paclitaxel | exists today | responses in 4 of 18 and 2 of 15 dogs with lung tumours, including three with this tumour that had failed chemotherapy by vein; lung scarring with doxorubicin. | no | Hershey 1999, [PMID 10499645](https://pubmed.ncbi.nlm.nih.gov/10499645/). |
+| cisplatin into the limb artery, with radiation, before limb-sparing surgery | exists today | regrowth in the limb within a year in about 8% at 32 Gy or more against 50% at 28 Gy or less. | no | Withrow 1993, [PMID 8453572](https://pubmed.ncbi.nlm.nih.gov/8453572/). |
+| cisplatin-releasing implant left in the surgical bed | exists today | 80 dogs, randomised: regrowth 53.5% less likely, which did not reach significance (P = 0.071). | no | Withrow 2004, [PMID 15231525](https://pubmed.ncbi.nlm.nih.gov/15231525/), [doi 10.1245/ASO.2004.10.008](<https://doi.org/10.1245/ASO.2004.10.008>). |
+
+**Drugs aimed at the dog's own cells that help the tumour**
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| losartan at ten times the blood-pressure dose, with toceranib | exists today | benefit (shrinkage or stable disease) in 50% of 28 dogs with visible lung spread. | no | Regan 2022, [PMID 34580111](https://pubmed.ncbi.nlm.nih.gov/34580111/), [doi 10.1158/1078-0432.CCR-21-2105](<https://doi.org/10.1158/1078-0432.CCR-21-2105>). |
+| blockers of ezrin, a protein the cells need to survive on arrival in the lung | theoretical | mouse work only. | no | Khanna 2004, [PMID 14704791](https://pubmed.ncbi.nlm.nih.gov/14704791/), [doi 10.1038/nm982](<https://doi.org/10.1038/nm982>); Celik 2016, [PMID 27137931](https://pubmed.ncbi.nlm.nih.gov/27137931/), [doi 10.1074/jbc.M116.718189](<https://doi.org/10.1074/jbc.M116.718189>). |
+
+**Starving the tumour of a fuel**
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| metformin | exists today | slowed the stem-like cells of dog tumours in the laboratory. Nothing in dogs. | no | Gatti 2016, [PMID 27506084](https://pubmed.ncbi.nlm.nih.gov/27506084/). |
+| blocking the sugar-tagging enzyme the stem-like cells rely on | theoretical | silencing the enzyme slowed tumours in mice. No drug. | no | Wang 2026, [PMID 42587769](https://pubmed.ncbi.nlm.nih.gov/42587769/), [doi 10.3390/cells15151359](<https://doi.org/10.3390/cells15151359>). |
+
+**Drugs aimed at how genes are switched on and off**
+
+No member. one gene of this kind is altered in 42% of tumours (Gardner 2019, [PMID 31341965](https://pubmed.ncbi.nlm.nih.gov/31341965/)), and no drug against it has been tested in dogs. Note that 'epigenetic' names a field, not a drug class: any agent entered here must be checked against its own target.
+
+Named in the 2025 consensus guideline and not read at a primary source this pass: a DNA vaccine against CSPG4; a licensed dog antibody against PD-1; OX40 activators; an antibody against nerve growth factor, for bone pain; radiation with carboplatin.
+
+Delivery routes searched once with nothing found in dogs with this disease: isolated perfusion of the limb; electric pulses with chemotherapy (one modelling paper); heat, light-activated drugs, neutron capture.
+
+Coverage of the standing minimum list of treatment classes:
+
+- cytotoxics: 8 candidates
+- targeted drugs: 4 candidates
+- antibodies and ADCs: 1 candidates
+- bispecifics: 0 candidates (class searched and empty)
+- cell therapies: 6 candidates
+- stem-cell and marrow transplant: 0 candidates (class searched and empty)
+- vaccines and other active immunotherapy: 4 candidates
+- checkpoint and cytokine agents: 5 candidates
+- radiation: 5 candidates
+- sanctuary-site delivery: 4 candidates
+<!-- candidates:end -->
+
+### Languages searched
+
+Eight. English (PubMed and the web). Japanese, Chinese and Korean, two web queries each, on sites
+and limb-sparing and on immune treatment and lung spread. German, French, Italian and Portuguese,
+one web query each. Spanish was not searched separately. One Russian-language paper turned up in
+PubMed with no abstract and was not read.
+
+What each added beyond the English record:
+
+- Portuguese: the Brazilian necropsy series, which is the only source for the adrenal gland as a
+  site and gives counts for ten sites; and a second Brazilian series of 50 dogs that adds none.
+- Korean: the one dog with marrow deposits. It was found through the Chinese-language search.
+- Japanese: the laboratory work on an antibody carrying a toxin; an owner information sheet from
+  a veterinary school that restates the standard-care figures and was not used as a source; and
+  a grant report on a checkpoint antibody whose clinical data turned out to be for a different
+  tumour and were not used.
+- German: one literature dissertation, no new site.
+- French and Italian: nothing beyond the English record. Chinese: reviews of the English
+  literature, nothing beyond it.
+
+### Axes searched
+
+Sites and how often each is occupied. Standard care and its variations. Local control: amputation,
+four limb-sparing methods, focused radiation, palliative radiation, radioactive drugs, heat and
+ultrasound ablation. Mechanism classes: genetic, immune, resistance, the lung and bone
+surroundings, stem-like cells, low oxygen, fuel. Delivery: inhaled chemotherapy and inhaled immune
+proteins, drug into the limb artery, a drug-releasing implant in the surgical bed; isolated
+perfusion of the limb was searched and nothing was found. Engineered constructs: engineered T
+cells and killer cells, T cells grown from the tumour, an antibody carrying a toxin, vaccines,
+viruses. Transplant: searched, nothing found. Dose and schedule were searched only as far as the
+timing facts recorded above. The deeper work on each axis belongs to the closing entry.
+
+### How the figures were checked
+
+Every PubMed ID cited in the package was resolved to its record, and the first author and year
+were compared with the citation typed here. None pointed at a different paper.
+
+Every number typed beside a citation was then compared with the abstract of the paper cited.
+Those not in the abstract were traced to the full text of the same paper, listed under "What
+could not be read" below, or are sums of figures that are in the abstract.
+
+That check corrected five statements before they were committed: a claim about skin deposits not
+responding to treatment that the abstract does not support, a lifetime risk that was really a
+share diagnosed during follow-up, a cell-therapy safety figure that was for dogs with other
+tumours, a skeletal survey described more narrowly than the paper describes it, and one escape
+whose strength was being read off a context line instead of off the evidence that it exists. A
+second read of the qualitative claims corrected three wordings.
+
+The check is not a committed test, because it reads the abstracts, and those are not this
+project's to republish.
+
+### What could not be read
+
+<!-- unread:begin -->
+| What could not be read | Why | Consequence |
+| --- | --- | --- |
+| Supplemental Table 1 of Silver 2023 ([PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/)), the per-dog list of sites | the fetch service refused the file twice on a rate limit of its own; not a refusal by the publisher | counts for every site other than lung are missing from that series, and a site named ONLY in that table would not be in this enumeration. The paper's abstract says 20 sites and its results say 18. |
+| three Japanese-language database records on this disease | the pages came back empty to the fetch tool | unknown; the Japanese evidence used here comes from other sources |
+| Mitin 1998, [PMID 9825148](https://pubmed.ncbi.nlm.nih.gov/9825148/) (Russian), on preventing lung spread | the record has no abstract | not used |
+| size-specific rows of the life table in Montoya 2023 ([PMID 36896289](https://pubmed.ncbi.nlm.nih.gov/36896289/)) | they are in a supplement; the main text and its all-dog table were read | the natural-lifespan ceiling is stated for all dogs and labelled as a ceiling for large breeds |
+
+Figures that are not in the abstract of the paper cited and were read in its full text:
+
+- Silver 2023, [PMID 37592810](https://pubmed.ncbi.nlm.nih.gov/37592810/): the counts for lung, the share with new bone sites, the bone-predominant group, the categories recorded together, the primary sites, the age, the neuter status, the two dogs with limb swelling.
+- Trost 2012, [doi 10.1590/S0100-736X2012001200018](<https://doi.org/10.1590/S0100-736X2012001200018>): every site count (the paper is not indexed in PubMed).
+- Parachini-Winter 2019, [PMID 31294875](https://pubmed.ncbi.nlm.nih.gov/31294875/): the sites found in the 5 necropsied dogs; read through a summarising fetch of the full text, so these five counts are the least directly checked figures in the table.
+- Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/): the necropsy sites, read as quoted in Silver 2023, not in the original.
+- Montoya 2023, [PMID 36896289](https://pubmed.ncbi.nlm.nih.gov/36896289/): the life-table figures.
+- 2025 consensus guideline, [PMID 41059462](https://pubmed.ncbi.nlm.nih.gov/41059462/): the statements on joints, the acetabulum, amputation level and contraindications.
+- Lee 2017, Korean J Vet Res 57(1):59-61: the marrow finding (not indexed in PubMed).
+<!-- unread:end -->
+
+### Three checks brought in from the other lines, and what each one found here
+
+These came from sibling lines of this project while this line was still enumerating, which is the
+cheapest moment to apply them. Each is now a guard in the code rather than a habit, so it holds
+for the closing work too.
+
+**The escapes were audited against the ways of killing a cell, not only against the literature.**
+The first three passes all start from the disease. A fourth, starting from the treatment, asks of
+each distinct way of killing a cell which recorded route blunts it. It found a hole the other
+three could not: nothing in the ledger stood against a natural killer cell, because the row next
+to it had been built from what is known about T cells, and that row says in its own text that it
+does not defeat a killer cell. The route that closes the hole is measured in dogs with this
+tumour, and it is the cleaner kind of finding because it cuts both ways: in untreated tumours the
+gene for the killer cell's main activating receptor sits at low absolute level, and in the same
+programme radiating the lesion sensitised it to killer cells given into it. Nineteen ways of
+killing are now audited, none without a route against it and no route unreached. What the pass
+does not settle is whether a route defeats a way of killing outright or merely blunts it; that is
+a kill rate and it belongs to the closing work.
+
+**The site rows were checked for two access arguments hiding under one name.** A row is bundled
+when two barrier classes or two access arguments share a label, not only when two organs do, and
+an anatomical name is where it hides. The guard raises on a row whose barrier label joins two
+arguments with "or" and that is not resolved in writing. It raised three times, and each time the
+row it named really was carrying two arguments: the kept limb, which is a surgical bed in one
+programme and a dying irradiated field in the other; the amputation bed, which shares that label
+and for which only the surgical argument applies as the case is stated; and the three linings,
+where a deposit on the surface and cells free in the fluid are reached in different ways. Nine
+rows are resolved in writing and none was split, because in each case the two arguments are
+separated by something the line already has, the programme axis or a condition on the verdict.
+Two of the resolutions are weak and say so: the eye carries one of its two barriers, and the
+primary is an average over a viable rim and a poorly perfused centre, which is why the reach
+table stays empty until a figure can name which part it was measured in.
+
+**A site that responds is not a site that is clear.** This is on the record as a structural fact
+now, and for a bone line it bites harder than most, because the place where clearance is hardest
+to read is a treated bone lesion on an image. Where the limb is kept, local treatment succeeds by
+everything a clinician can see and the tumour still returns in the field in up to 28% of dogs,
+and the only thing that predicted local failure in the 80-dog randomised trial, once the other
+factors were weighed, was whether the removal had been complete. So the question this line asks of
+every row is whether it clears, and for the limb that means completeness, not shrinkage.
+
+### Not yet sourced
+
+These are inputs the closing work needs and this entry did not read. They are work to do, not
+findings.
+
+- The death rate of amputation itself, and of each limb-sparing operation.
+- The kidney harm rate of cisplatin and the heart harm rate of doxorubicin in these breeds.
+- A growth rate for this tumour.
+- The shares of the three immune types.
+- The one- and two-year survival rates of the standard arm of the largest randomised trial, which
+  are in its full text and not its abstract.

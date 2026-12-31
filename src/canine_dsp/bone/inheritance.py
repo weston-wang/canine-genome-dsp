@@ -98,9 +98,15 @@ MACHINERY: tuple[tuple[str, str, str], ...] = (
      "the organs are declared; no load is typed"),
     ("treatment mortality per episode, and net survival over the whole curve against standard "
      "care", NOT_YET, "the comparator figures are recorded; the curve is not built"),
-    ("a procedure charged once, a drug charged per session", NOT_YET, ""),
-    ("chance-constrained optimisation and shadow prices", NOT_YET, ""),
-    ("one-parameter sweep of how treatments add", NOT_YET, ""),
+    ("a procedure charged once, a drug charged per session", NOT_YET,
+     "belongs to the toxicity ledger. It matters more on this line than on any other, because "
+     "the operation at the start is charged once and the drugs after it per cycle"),
+    ("chance-constrained optimisation and shadow prices", NOT_YET,
+     "needs doses and loads, which do not exist yet. The lesson carried with it: a shadow price "
+     "prices the margin, not the verdict"),
+    ("one-parameter sweep of how treatments add", NOT_YET,
+     "needs two scored treatments to add. The lesson carried with it: state whether the closure "
+     "depends on them adding, because on two older lines it does"),
     ("stated prior and Monte Carlo sweep over each bounded unknown, dominant unknown named",
      NOT_YET, "the unknowns are listed in bone.escapes.MAY_NOT_BECOME_A_GATE"),
     ("verdicts reported across a state rather than at one mixture", NOT_YET, "no verdict exists"),
@@ -119,10 +125,81 @@ MAIN_BRANCH_FIGURES_RECHECKED = (
 )
 
 
+# WHAT WAS REMOVED FROM THE BRANCH, AND WHAT WAS KEPT.
+#
+# This branch was cut from the Spleen line to inherit its METHOD, and a branch carries files, so
+# it arrived holding that line's whole disease analysis as well. A reader of this branch could
+# otherwise take a figure from it, or believe that disease was analysed here. The rule applied:
+#
+#   a file goes if its subject is one tumour's analysis; it stays if it is generic machinery or
+#   species-level tooling, even where a comment in it cites a tumour as an example.
+#
+# No Bone module could have imported any of it in any case -- source_audit() forbids an import
+# from outside this subpackage -- so nothing below was a dependency. The machinery was carried as
+# a method, re-implemented here and inventoried in MACHINERY above, never as a shared import.
+REMOVED: tuple[tuple[str, str, str], ...] = (
+    # (what, how many files, why)
+    ("the donor line's own modules, src/canine_dsp/hsa_*.py", "45",
+     "its disease analysis: kill rates, toxicity loads, conditions, optimiser runs and audits, "
+     "all for another tumour"),
+    ("their tests, tests/test_hsa_*.py", "44",
+     "they test the removed modules. They also took about half an hour to run, which is why a "
+     "suite on this branch is now the Bone tests plus the shared ones"),
+    ("the donor line's records, docs/SPLEEN_STATUS.md and docs/SPLEEN_DURABLE_RESPONSE.md", "2",
+     "its settled-results ledger and its full report, 63 KB and 167 KB of another tumour"),
+    ("its cross-reading of the 22-disease platform, docs/platform_view/", "1",
+     "written about that tumour, from a branch that is not this one"),
+    ("its diagram, the generator that drew it and its test, tools/spleen_flow*", "6",
+     "the picture is of that tumour's routes. This line will generate its own from its own code"),
+    ("a third line's disease modules, histiocytic_origin.py and histiocytic_cli.py", "3",
+     "they came with the branch from an older lineage. Same reason: a driver landscape and a "
+     "command line for another tumour, with its test"),
+    ("the older lineage's answer assembler, endurance_answer_cli.py", "2",
+     "it answers 'is a durable response achievable' for that tumour by assembling its constants. "
+     "An answer, not machinery, with its test"),
+    ("EDITED, NOT REMOVED: the donor narrative in README.md, 2,398 lines down to main's 295", "0",
+     "roughly 2,100 lines of conclusions about two other tumours. Restored from main rather than "
+     "edited, so what is left is the shared base's own description"),
+    ("EDITED, NOT REMOVED: the subcommands that ran the removed code, src/canine_dsp/cli.py", "0",
+     "eight of the donor's and two of the older lineage's, with their dispatch. The rest of the "
+     "shared command line is untouched"),
+)
+
+# Judgement calls worth stating, because they are the ones that could be argued either way.
+KEPT_ON_PURPOSE: tuple[tuple[str, str], ...] = (
+    ("the generic clonal-escape engine, mapk_resistance.py, and its preset table, "
+     "mapk_scenarios.py",
+     "the engine is machinery and the presets are what five tests of KEPT engines exercise it "
+     "with. The presets name other tumours; they are illustrations, and no Bone module may read "
+     "them. Removing them would have meant rewriting five shared modules to strip a figure this "
+     "line cannot reach"),
+    ("pharmacology.py, single_patient.py, antigen_convergence.py, mutational_supply.py",
+     "each is a generic argument or bridge that cites a tumour as its worked example. One carries "
+     "a lomustine constant for another line's disease. They stay as machinery, and this line "
+     "sources its own numbers"),
+    ("alphafold.py, dla_binding.py, uniprot.py and their command lines",
+     "species-level or database tooling with no disease in them at all"),
+    ("comments in five kept modules that name a removed file",
+     "they record a method lesson, for instance that a constant in the removed module had been "
+     "recentred against a real outcome. They assert no figure. Editing them would add drift to "
+     "files this branch shares with the others, which is the cost the naming rule exists to avoid"),
+    ("the osteo benchmark documents and data rows that main already carries",
+     "main's base holds two documents and two trial cohorts for THIS line's disease, including a "
+     "152-dog and a 157-dog cohort. They are not the donor's, they are the shared base's, and "
+     "they are a source this line checks rather than inherits"),
+    ("one data row for another line's cell lines in data/sources.csv",
+     "an index row pointing at a public dataset, cited by a kept module's context. A pointer, "
+     "not a result"),
+)
+
+
 def validate() -> dict:
-    for name, status, _ in MACHINERY:
+    for name, status, note in MACHINERY:
         if status not in STATUSES:
             raise UnknownName(f"{name}: unknown status {status!r}")
+        if not name or not note:
+            # Rule 3: a component listed without a reason is not an inventory entry.
+            raise UnknownName(f"{name or '(unnamed)'}: listed {status} with no reason given")
     return {s: sum(1 for _, st, _ in MACHINERY if st == s) for s in STATUSES}
 
 
@@ -170,5 +247,6 @@ def findings() -> dict:
         "branched_from": BRANCHED_FROM,
         "numbers_from_other_lines": len(NUMBERS_FROM_OTHER_LINES),
         "machinery": validate(),
+        "files_removed": sum(int(n) for _, n, _ in REMOVED),
         "source_audit": source_audit(),
     }

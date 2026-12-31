@@ -26,6 +26,10 @@ that do not depend on each other, and a guard for each:
   3. BY WHAT EACH FAILED TRIAL TEACHES. A controlled treatment that did not work is direct
      evidence that some escape exists. Every negative result recorded in bone.candidates must
      point at an entry here. every_negative_teaches_something() raises otherwise.
+  4. BY THE WAY A TREATMENT KILLS A CELL. The first three start from the disease; this one starts
+     from the treatment and asks, for each distinct way of killing a cell, which route blunts it.
+     every_effector_has_a_route() raises if a way of killing was never audited, and reports the
+     ones with no route against them as leads for the closing search.
 
 STRENGTH OF EVIDENCE is computed, never typed: each entry lists what was measured and IN WHAT
 (dogs with this disease, dog tumour cells in a dish, people, mice), and strength() returns the
@@ -360,6 +364,20 @@ ESCAPES: tuple[Escape, ...] = (
         "engineered receptors, antibodies or scavenger-cell activators.",
         ("cell_therapy", "innate_activator", "antibody_adc", "epigenetic", "radiation")),
     Escape(
+        "nk_trigger_missing", "The tumour does not give the natural killer cell its trigger",
+        CELL_ROUTE, "unseen by immunity", EVERY_OCCUPIED_SITE,
+        (E("In untreated tumours of this type in dogs, the gene for the natural killer cell's "
+           "main activating receptor was expressed at low absolute level, alongside low CD3 and "
+           "CD8. In the same programme, radiation of the tumour sensitised it to killer cells "
+           "given into the lesion, which is the other side of the same finding: the trigger can "
+           "be restored.",
+           "Judge 2020, PMID 32084139, doi 10.1371/journal.pone.0224775", IN_DOGS),),
+        "killer cells given as a treatment, and anything that relies on them, including the "
+        "natural killer arm of an antibody. It is NOT defeated by the loss of the flag that T "
+        "cells read: losing that flag should make the cell MORE visible to a killer cell, which "
+        "is why the two are separate rows and why neither alone closes immunity.",
+        ("cell_therapy", "innate_activator", "radiation", "checkpoint_cytokine")),
+    Escape(
         "helper_scavengers", "The dog's own scavenger cells are recruited to help the tumour",
         CELL_ROUTE, "unseen by immunity", EVERY_OCCUPIED_SITE,
         (E("Dog tumour cells release a signal that draws in circulating scavenger cells; a "
@@ -562,8 +580,10 @@ ESCAPES: tuple[Escape, ...] = (
          E("31 dogs needed the limb removed after a limb-sparing operation, most often for "
            "regrowth or infection.",
            "Wustefeld-Janssens 2020, PMID 31177624, doi 10.1111/vco.12513", IN_DOGS),
-         E("Amputation is advised against in dogs with nerve or joint disease in the other "
-           "limbs. The death rate of the amputation itself was NOT read this pass.",
+         E("Amputation is advised against in dogs whose other limbs have a nerve disorder that "
+           "affects walking or a significant orthopaedic problem; the same guideline reports "
+           "good mobility after amputation even in large and giant dogs. The death rate of the "
+           "amputation itself was NOT read this pass.",
            "2025 consensus guideline, PMID 41059462, doi 10.3389/fvets.2025.1633593", SECONDARY)),
         "the day-zero cost of local control, which differs between amputation and each "
         "limb-sparing method and has to be charged to the arm that pays it.",
@@ -710,7 +730,7 @@ WHAT_EACH_NEGATIVE_TEACHES: dict[str, tuple[str, ...]] = {
     "toceranib": ("spare_pathway", "low_oxygen"),
     "live bacterial vaccine carrying HER2": ("target_missing", "hidden_flags"),
     "inhaled interleukin-15, added to amputation and chemotherapy": (
-        "treatment_blunts_immunity", "immune_desert"),
+        "treatment_blunts_immunity", "immune_desert", "nk_trigger_missing"),
     "dog adenovirus built to multiply in bone-forming cells": ("target_missing",
                                                                "spread_before_treatment"),
     "pamidronate": ("bone_shelter",),
@@ -731,6 +751,100 @@ def every_negative_teaches_something() -> dict:
     if unexplained:
         raise EscapeUniverseIncomplete(f"negative results that point at no escape: {unexplained}")
     return {"negatives": len(negatives)}
+
+
+# ---------------------------------------------------------------------------------------------
+# PASS 4: BY THE WAY A TREATMENT KILLS A CELL.
+#
+# The first three passes start from the disease. This one starts from the treatment, and it was
+# added because a sibling line of this project found a hole that the other three cannot find: its
+# ledger had no route against the natural killer cell at all, because the ledger had been built
+# from the literature on T cells. Enumerating the EFFECTORS -- the distinct ways a treatment can
+# kill a cell -- and asking which route blunts each one is a different cut through the same space.
+#
+# It found the same hole here. The T-cell row says in its own text that it does not defeat a
+# killer cell, and nothing else did either; the row above it, measured in dogs with this tumour,
+# is the result. An effector with no route against it is NOT hidden: it is reported as a lead for
+# the closing search, because it names a way of killing this tumour has no recorded defence to.
+EFFECTORS: dict[str, str] = {
+    "T cell reading a flag": "kills a cell that shows a tumour fragment on the molecule T cells read",
+    "natural killer cell": "kills a cell that shows stress triggers, or that has LOST that molecule",
+    "scavenger cell eating the cell": "engulfs a cell that is marked, unless the cell says do not eat me",
+    "antibody calling in killer cells": "an antibody on the surface recruits the dog's own killers",
+    "complement": "an antibody on the surface punches holes in the membrane",
+    "cytokine waking the lymphocytes": "a signalling protein raises the activity of whatever killers are present",
+    "breaking both strands of DNA": "platinum, radiation and radionuclides damage DNA past repair",
+    "poisoning the enzyme that unwinds DNA": "anthracyclines trap the enzyme and break the strand",
+    "blocking the machinery of division": "spindle and division-checkpoint drugs kill a cell as it divides",
+    "blocking a signal the cell depends on": "a kinase inhibitor removes a growth or survival signal",
+    "forcing the cell to kill itself": "a drug releases the cell's own death programme directly",
+    "blocking the export of the cell's own brakes": "traps tumour-suppressor proteins in the nucleus",
+    "starving a dependency the cell cannot make": "removes a building block the cell cannot synthesise",
+    "taking away the bone the tumour feeds on": "blocks the bone-dissolving cells the tumour recruits",
+    "cutting the cell out": "the operation removes the tissue the cells are in",
+    "heating or freezing the cell": "ablation destroys the tissue in a defined volume",
+    "a virus multiplying inside the cell": "an engineered virus bursts the cell and shows it to immunity",
+    "stopping the cell dividing without killing it": "differentiation and arrest agents hold rather than clear",
+    "cutting off the blood supply": "removes oxygen and nutrients from the tissue",
+}
+
+# Which recorded routes blunt or defeat each effector. Empty means: searched this pass and no
+# route in the ledger defeats it, which is a lead, not an omission.
+EFFECTOR_ROUTES: dict[str, tuple[str, ...]] = {
+    "T cell reading a flag": ("hidden_flags", "immune_desert", "immune_brakes",
+                              "treatment_blunts_immunity", "helper_scavengers", "many_clones"),
+    "natural killer cell": ("nk_trigger_missing", "immune_desert", "immune_brakes",
+                            "treatment_blunts_immunity"),
+    "scavenger cell eating the cell": ("helper_scavengers", "immune_desert"),
+    "antibody calling in killer cells": ("target_missing", "nk_trigger_missing", "many_clones"),
+    "complement": ("target_missing", "many_clones"),
+    "cytokine waking the lymphocytes": ("immune_desert", "immune_brakes",
+                                        "treatment_blunts_immunity", "nk_trigger_missing"),
+    "breaking both strands of DNA": ("not_killed_by_standard_drugs", "acquired_resistance",
+                                     "stem_like_cells", "dormancy", "low_oxygen", "bone_shelter",
+                                     "barrier_sanctuary", "many_clones"),
+    "poisoning the enzyme that unwinds DNA": ("not_killed_by_standard_drugs",
+                                              "acquired_resistance", "dormancy", "bone_shelter"),
+    "blocking the machinery of division": ("dormancy", "stem_like_cells",
+                                           "not_killed_by_standard_drugs"),
+    "blocking a signal the cell depends on": ("target_missing", "spare_pathway", "many_clones",
+                                             "acquired_resistance"),
+    "forcing the cell to kill itself": ("acquired_resistance", "many_clones"),
+    "blocking the export of the cell's own brakes": ("acquired_resistance", "barrier_sanctuary"),
+    "starving a dependency the cell cannot make": ("fuel_switch",),
+    "taking away the bone the tumour feeds on": ("bone_shelter", "lung_settling"),
+    "cutting the cell out": ("spread_before_treatment", "kept_limb_regrowth", "lymphatic_spread",
+                             "cells_in_blood"),
+    "heating or freezing the cell": ("spread_before_treatment", "kept_limb_regrowth"),
+    "a virus multiplying inside the cell": ("target_missing", "spread_before_treatment",
+                                            "treatment_blunts_immunity"),
+    "stopping the cell dividing without killing it": ("dormancy", "stem_like_cells"),
+    "cutting off the blood supply": ("low_oxygen", "spread_before_treatment"),
+}
+
+
+def every_effector_has_a_route() -> dict:
+    """Pass 4. Raise if a way of killing was never audited; report the ones with no route.
+
+    A missing effector is a hole in the audit and raises. An effector that was audited and has
+    no route against it is a LEAD: the ledger records no way this tumour survives that kind of
+    killing, so it is where the closing search should start.
+    """
+    validate()
+    for name in EFFECTOR_ROUTES:
+        if name not in EFFECTORS:
+            raise UnknownName(f"{name!r} is not a listed way of killing a cell")
+        for key in EFFECTOR_ROUTES[name]:
+            by_key(key)
+    missing = sorted(set(EFFECTORS) - set(EFFECTOR_ROUTES))
+    if missing:
+        raise EscapeUniverseIncomplete(f"ways of killing never audited against the ledger: {missing}")
+    leads = tuple(sorted(n for n, keys in EFFECTOR_ROUTES.items() if not keys))
+    covered = {n: len(keys) for n, keys in EFFECTOR_ROUTES.items() if keys}
+    unused = sorted({e.key for e in of_kind(CELL_ROUTE)}
+                    - {k for keys in EFFECTOR_ROUTES.values() for k in keys})
+    return {"ways_of_killing": len(EFFECTORS), "routes_against_each": covered,
+            "with_no_route_against_them": leads, "routes_no_effector_reaches": tuple(unused)}
 
 
 # Looked at and deliberately NOT given an entry of their own, with the reason.
@@ -766,7 +880,8 @@ MAY_NOT_BECOME_A_GATE = (
     ("which of the three immune types the tumour is", "three types (Patkar 2024, PMID 39412757); "
                                                       "shares not read this pass"),
     ("whether the tumour still shows its flags to T cells",
-     "between 6% and 88% affected in two human series that disagree (PMID 27853827, 16995877)"),
+     "between 6% and 88% affected in two human series that disagree (Sundara 2017, "
+     "PMID 27853827; Tsukahara 2006, PMID 16995877)"),
     ("whether the tumour will respond to chemotherapy",
      "a predictor built for this failed prospectively (Gustafson 2021, PMID 34263337)"),
     ("which way the tumour keeps its chromosome ends long",
@@ -787,6 +902,27 @@ class StructuralFact:
 
 
 STRUCTURAL_FACTS: tuple[StructuralFact, ...] = (
+    StructuralFact(
+        "A site that responds is not a site that is clear, and in bone it is hardest to tell",
+        "Where the limb is kept, the local treatment succeeds by every measure a clinician can "
+        "see and the tumour still comes back in the field: regrowth in up to 28% of dogs across "
+        "the earlier series, 24% of 45 dogs with a metal implant, and 2 of 8 dogs in a small "
+        "graft series. In the 80-dog randomised trial of a drug-releasing implant at the site, "
+        "the only thing that predicted local failure once the other factors were weighed was "
+        "whether the removal had been complete. Disease-free limb salvage in a prospective "
+        "comparison of two techniques was 70%, against 85% of limbs kept. After focused radiation "
+        "rather than surgery the bone broke in 41% of 123 dogs, which is a treated lesion that "
+        "cannot be read on an image.",
+        "Withrow 2004, PMID 15231525, doi 10.1245/ASO.2004.10.008; Mitchell 2016, PMID 26731595, "
+        "doi 10.1111/vsu.12423; Hodge 2011, PMID 21311080, doi 10.5326/JAAHA-MS-5504; Liptak "
+        "2006, PMID 16911152, doi 10.1111/j.1532-950X.2006.00185.x; Martin 2021, PMID 33403752, "
+        "doi 10.1111/vco.12674.",
+        "Every verdict on this line asks whether a site CLEARS, never whether it responds. For "
+        "the limb that means the question is completeness of removal, not shrinkage, and an "
+        "image of a treated bone lesion is the weakest evidence in the table: mineral that is "
+        "dying and mineral that holds tumour look alike. A sibling line measured the same thing "
+        "in another disease with a randomised comparison, 76% against 21% complete response and "
+        "one-year disease-free 23.8% against 7.7%, with local failure 70% in the better arm."),
     StructuralFact(
         "Removing the primary does not by itself lengthen life",
         "With amputation and nothing else, median survival was 19.2 weeks (134 days) in 162 "
@@ -939,4 +1075,5 @@ def findings() -> dict:
         "pass_1_classes": universe_audit(),
         "pass_2_sites": every_occupied_site_has_a_route(),
         "pass_3_negatives": every_negative_teaches_something(),
+        "pass_4_effectors": every_effector_has_a_route(),
     }

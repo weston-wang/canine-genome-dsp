@@ -219,8 +219,8 @@ SITE_ROWS: tuple[SiteRow, ...] = (
         "a usual feature on X-ray (new bone and swelling pushing into the soft tissue beside the "
         "bone); no count read.",
         "2025 consensus guideline, PMID 41059462, doi 10.3389/fvets.2025.1633593 (secondary); one "
-        "dog with spread into soft tissue shown on micro-CT, Aguado 2014, PMID 24993506, "
-        "doi 10.1016/j.morpho.2014.05.002.",
+        "dog, with tumours in several bones, whose X-rays showed new bone forming in the soft "
+        "tissue beside the bone: Aguado 2014, PMID 24993506, doi 10.1016/j.morpho.2014.05.002.",
         "pain and swelling; it is the tissue a limb-sparing operation has to cut around."),
     SiteRow(
         Site.SAME_BONE_CAVITY, "the limb", "marrow", NOT_YET_SCORED, MEASURED,
@@ -241,8 +241,10 @@ SITE_ROWS: tuple[SiteRow, ...] = (
         NO_GRADE,
         "no report found. Searched PubMed for regrowth in the amputation bed after the whole "
         "limb is removed: no series and no case.",
-        "search recorded in docs/BONE_STATUS.md. The whole bone leaves with the limb (amputation "
-        "is through the shoulder or the hip: 2025 consensus guideline, PMID 41059462).",
+        "search recorded in docs/BONE_STATUS.md. The whole tumour-bearing bone leaves with the "
+        "limb: the guideline places the cut at or above the shoulder for a forelimb, at the hip "
+        "for a thigh-bone tumour, and in the upper thigh or at the hip for a tumour below the "
+        "knee (2025 consensus guideline, PMID 41059462, doi 10.3389/fvets.2025.1633593).",
         "none shown.", EXISTS_IF_AMPUTATED),
     SiteRow(
         Site.KEPT_LIMB, "the limb", "surgical or radiation field", NOT_YET_SCORED, MEASURED,
@@ -374,8 +376,8 @@ SITE_ROWS: tuple[SiteRow, ...] = (
     SiteRow(
         Site.VERTEBRA, "skeleton", "mineral", NOT_YET_SCORED, MEASURED,
         "named among the bone sites in the 83-dog necropsy series; 3 dogs with spread to a "
-        "vertebra in a 9-dog radiation series; one dog paralysed in all four legs by a deposit "
-        "in a neck vertebra.",
+        "vertebra in a 9-dog radiation series; one dog left unable to walk, weak in all four "
+        "legs, by a deposit in a neck vertebra.",
         "Silver 2023, PMID 37592810; Swift 2018, PMID 29181871, doi 10.1111/vco.12362; Selmic "
         "2017, PMID 27841678, doi 10.5326/JAAHA-MS-6359.",
         "pressure on the spinal cord: pain, then paralysis. The cord beside it limits the "
@@ -882,6 +884,109 @@ def organs_to_draw_jointly() -> tuple[str, ...]:
 _ID = re.compile(r"PMID \d+|PMCID PMC\d+|doi 10\.\d{4,9}/\S+|Korean J Vet Res")
 
 
+# ---------------------------------------------------------------------------------------------
+# TWO ACCESS ARGUMENTS UNDER ONE NAME.
+#
+# Added after a sibling line of this project found its one blocking row to be an anatomical name
+# with three different access arguments under it and none of them measured. The lesson is that a
+# row is bundled when two BARRIER CLASSES or two ACCESS ARGUMENTS share a label, not only when
+# two organs do, and that an anatomical name is where it hides.
+#
+# This is an audit of the rows where two arguments were visible on a second reading, with the
+# resolution for each. It is not a proof that no other row bundles: that would need a measured
+# access figure per row, which is the closing work. A row whose barrier label joins two arguments
+# with "or" must appear here, and that much is enforced.
+ACCESS_ARGUMENTS: tuple[tuple[Site, tuple[str, ...], str], ...] = (
+    (Site.KEPT_LIMB,
+     ("a surgical bed, where the vessels were cut and the implant sits",
+      "an irradiated field, where the vessels are still there but the bone is dying"),
+     "NOT SPLIT, resolved by the programme axis. These are two programmes, not two places: the "
+     "same limb is left behind by an operation or by radiation, and this line already scores the "
+     "grid under each programme. So a verdict for this row is only readable with the programme "
+     "named, and a verdict that does not name one is not a verdict. The failure modes differ in "
+     "kind, which is the evidence that the arguments are two: regrowth 24% of 45 dogs and implant "
+     "infection after surgery, against the bone breaking in 41% of 123 dogs after radiation."),
+    (Site.AMPUTATION_BED,
+     ("a surgical bed at the stump, where the vessels were cut",
+      "an irradiated field, which this row would have only if a programme irradiated the stump"),
+     "NOT SPLIT: only the first argument applies as the case is stated. The row shares its "
+     "barrier label with the kept limb, which is how the audit found it, and the row is not shown "
+     "occupied in any series read. If a programme irradiates the stump, this row is re-read, "
+     "because then the second argument applies and its evidence is the kept limb's."),
+    (Site.EYE,
+     ("the front of the eye, behind the barrier between blood and the fluid in it",
+      "the back of the eye, behind the barrier between blood and the retina"),
+     "NOT SPLIT, and this is the weakest of the resolutions. The two barriers are different "
+     "tissues with different leakiness, and the row carries one of them. It is kept as one row "
+     "because the recorded disease in this site is a deposit in the vascular coat rather than in "
+     "the fluid, so the retinal argument is the binding one; the row is scored on that argument "
+     "and the other is not available to flatter it. Removing the eye is not an option on this "
+     "project, so the row has to close on access."),
+    (Site.PLEURA,
+     ("a deposit sitting on the lining, which a drug reaches through the blood",
+      "cells free in the fluid of the cavity, which a drug reaches only if it crosses into the "
+      "fluid, or if it is put there"),
+     "NOT SPLIT, and the distinction is kept as a condition on the verdict instead: a closure for "
+     "this row has to say which of the two it covers, because a treatment given into a cavity "
+     "controls a surface without clearing what is behind it. The same label is carried by the "
+     "sac around the heart and by the abdominal lining, for the same reason, and the resolution "
+     "is the same for all three."),
+    (Site.PERICARDIUM,
+     ("a deposit on the sac around the heart, reached through the blood",
+      "cells free in the fluid inside the sac"),
+     "NOT SPLIT: as for the chest lining. This row is also one of the coupled organs, so the "
+     "harm of treating it is charged to the same organ as the deposit."),
+    (Site.OMENTUM_MESENTERY,
+     ("a deposit on the abdominal lining, reached through the blood",
+      "cells free in abdominal fluid"),
+     "NOT SPLIT: as for the chest lining. The evidence for occupancy here is bundled in its "
+     "source with other abdominal sites, which is a separate weakness recorded in the row."),
+    (Site.PRIMARY,
+     ("a viable rim with its own blood supply, where the tumour is growing",
+      "a poorly perfused centre, mineralised and under pressure, where a drug arrives last"),
+     "NOT SPLIT, and it is the row most likely to need splitting in the closing work. One access "
+     "figure for this row would be an average over both, and the centre is where a surviving cell "
+     "would sit. The reach table is empty on purpose, so nothing has been claimed over the "
+     "average yet; when a reach figure is entered for this row it has to say which part it was "
+     "measured in."),
+    (Site.MARROW,
+     ("the marrow sinusoids, which are open and where a drug arrives easily",
+      "the bone-lining niche, where a resting cell can sit against mineral"),
+     "NOT SPLIT. The two arguments point opposite ways, so the row cannot be closed on the open "
+     "one: this row is also the organ with the tightest harm budget, and the only row in the "
+     "table whose occupancy is transferred rather than measured in this disease."),
+    (Site.LUNG,
+     ("a deposit large enough to have its own blood supply",
+      "a single cell in a capillary, before it has one"),
+     "NOT SPLIT. Both are reached by the same two routes, blood and airway, so the arguments do "
+     "not disagree about access. They disagree about what a treatment has to do, which is a "
+     "kill-rate question and belongs to the closing work."),
+)
+
+
+def rows_bundling_two_access_arguments() -> dict:
+    """Raise if a row's barrier LABEL joins two arguments with "or" and is not resolved here.
+
+    The test is on the label, not on the class description: a description lists what the class
+    covers ("soft tissue or an organ with an ordinary blood supply"), which is one argument about
+    several tissues, while a label that says "or" is two arguments wearing one name.
+    """
+    resolved = {site for site, _, _ in ACCESS_ARGUMENTS}
+    for site, arguments, resolution in ACCESS_ARGUMENTS:
+        site_named(site.name)
+        if len(arguments) < 2 or not resolution:
+            raise SiteNotDeclared(f"{site.name} is listed as bundled without two arguments and a "
+                                  "resolution")
+    for r in SITE_ROWS:
+        if " or " in r.barrier and r.site not in resolved:
+            raise SiteNotDeclared(
+                f"{r.site.name} carries a barrier label that joins two access arguments with "
+                f"'or' ({r.barrier!r}) and is not resolved in ACCESS_ARGUMENTS")
+    return {"rows_audited": len(ACCESS_ARGUMENTS),
+            "split_into_rows": 0,
+            "resolved_another_way": len(ACCESS_ARGUMENTS)}
+
+
 def rows_without_a_traceable_source() -> tuple[str, ...]:
     """Occupied rows whose evidence names no PubMed ID, DOI or journal reference."""
     return tuple(r.site.name for r in SITE_ROWS
@@ -894,6 +999,7 @@ def findings() -> dict:
         "headline": headline(),
         "literature": every_documented_site_is_enumerated(),
         "reach": validate_reach_is_explicit(),
+        "two_access_arguments_under_one_name": rows_bundling_two_access_arguments(),
         "organs_to_draw_jointly": organs_to_draw_jointly(),
         "rows_without_a_traceable_source": rows_without_a_traceable_source(),
         "could_not_be_read": tuple(w["what"] for w in WHAT_COULD_NOT_BE_READ),
