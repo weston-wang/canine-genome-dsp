@@ -35,6 +35,20 @@ them moved, three of them against the programme.** Newest first:
    honestly the verdict's DIRECTION survives every shape; the MARGIN falls from ahead by 1.24 points
    at the worst curve point to **ahead by 0.09 of a point**. This is now the first item in
    `failing()`. See B.17.
+5. **The organ gate reads an agent's declared organ list, not the harm table, and a declared organ
+   with no count is charged the class at its maximum tolerated dose — 0.82 to 0.999 over a course,
+   outside the budget at any dose.** Six agents are kept out of the search by that anchor rather than
+   by evidence. None of them would change a verdict: four carry no kill, and the two that look like
+   the catalogue's largest kills carry **negative** increments against the screened comparator. The
+   count stays 438 of 561 with 4 open and clearance stays 0 of 442 with them added. Named in
+   `wrongly_reported_as_gaps()`, not open. See B.20.
+6. **The radiation kill is derived from a three-day organoid VIABILITY readout, not a clonogenic one,
+   and all 73 of the cells closed on a kill alone rest on it.** A viability assay against a growing
+   control cannot separate killing from stopped division. Under a clinical-only reading the kill-closed
+   count falls from **73 to 0** — but the reported 438 of 561 with 4 open does **not** move, because the
+   arrest term lowers the bar to 0.00116/day and the short course's own clinical rate clears it 4.2x
+   over. Where it bites is the clearance share: "clears the primary in 53.5% of the measured range" is a
+   viability-derived claim about killing every last cell. Now the first item in `failing()`. See B.21.
 
 **2026-12-31, second verdict. This supersedes the first one, and two of its headline claims were
 wrong.** Read this block before answering any "is it covered" question; run
@@ -1101,9 +1115,175 @@ load is compared **directly** against it rather than divided by it. The only 0.5
 Jeffreys priors and the probit slope range. Nothing to report at one in three, because that is the
 value in force.
 
+Recorded on the face of the record, because "load" names two different quantities on different lines
+and only one of them is this one: here a load is `1 - exp(-rate x days)`, the **compounded
+probability of at least one serious event in that organ over the whole course**, with the agents on
+one organ combined as independent claimants (the chance of no event is the product of each agent's
+chance of no event). It is NOT a rate divided by a cap, and it is not a per-phase figure. So 0.145
+means a 14.5% chance that the worst-loaded organ has at least one serious event at some point in the
+whole course, against a stated tolerance of 33%, and the comparison `load <= BUDGET` is between two
+probabilities of the same kind.
+
 **The metabolic class is one class and it is the right one.** Another line found a substrate
 dependency and a pathway rewiring sharing a class and therefore an escape set, which is wrong because
 a dependency never has to arrive and a rewiring can be bypassed by the cell's own regulation. Here
 `Axis.METABOLIC` carries exactly two agents, pegylated arginine deiminase and pegylated arginase,
 both of them substrate-starvation agents, and exactly one route defeats it (A8, ASS1 re-expression at
 progression). No rewiring agent is sharing the class.
+
+## B.20 The declaration list is the whole gate (2026-12-31)
+
+Asked whether any delivery channel or the radiation course has an organ axis with no entry at all,
+and whether any transfer is held on the wrong severity axis. Both halves were swept over all 48 harm
+entries and all 24 agents. The answer is that the hole another line found **cannot occur on a
+declared organ here**, and that the real exposure is one level up, in which organs an agent declares.
+
+**The fallback chain, and it runs the conservative way.** `daily_hazard` tries three things in order:
+a graded count in that organ, giving a posterior; failing that an ANY-GRADE count used as a
+**ceiling**, labelled in the return as over-charging rather than under-charging, because every
+serious event is also an any-grade event; failing that the drug class at its maximum tolerated dose,
+labelled a class assumption. So a declared organ with no entry is not charged zero. Over a course of
+months it is charged **0.82 to 0.999** at the 90th percentile, which is outside the 0.33 budget at
+any dose. The soft-tissue fault — an agent charged nothing and competing for free — is structurally
+impossible on an organ the agent declares.
+
+**But the gate reads the declaration list, not the harm table.** `programme_load` iterates the
+agent's declared organs and `continue`s on every organ not in that tuple, charging it nothing. The
+three handlings are far apart. Taking nk_transfer's own 120-day course: declared and carrying its own
+zero-event count in 10 dogs, **0.124**; declared with no count, so the class anchor fires, **0.902**;
+not declared at all, **0.000**. Under-declaring is therefore worth everything, and declaring without a
+count is fatal at any dose. Nothing in the model checks a declaration list against the adverse-event
+table of the trial the agent's kill came from.
+
+**Twenty declared-but-unentered pairs, and what each one is.** One is a false positive: radiation's
+bladder-and-urethra load comes from its own dose-response over six canine series, not from a `_harm`
+row, and is graded DERIVED at 0.337 — the figure already on this record. Of the nineteen on the class
+anchor, **nine** belong to agents with no cohort anywhere in any organ (vemurafenib, mitoxantrone,
+carboplatin, excision, egf_toxin, sirpa_fc), where the anchor is the only thing there is to charge
+and using it is correct handling rather than a default. **Ten** belong to agents that do have a cohort
+of their own, and there the anchor is a choice. Bounded by recomputing that axis as a zero-event
+count in the agent's own cohort — a sensitivity bound, NOT a claim that those trials watched those
+organs — **six agents cross back inside the budget**: anti-PD-L1 (0.969 to 0.104, n=12), doxorubicin
+(0.824 to 0.038, n=34), folate-tubulysin (0.902 to 0.047, n=28), the HER2 conjugate (0.969 to 0.013,
+n=107), the nectin-4 conjugate (0.969 to 0.029, n=45) and the MEK inhibitor (0.999 to 0.071, n=18).
+Arginase does not cross (0.912 to 0.648), because its cohort is one donor, which this record already
+carries as not scorable. `bladder_toxicity.what_the_class_anchor_excludes`.
+
+**It is named and it is not load-bearing, which is why it is not listed as open.** Four of the six
+carry no kill rate at all, so admitting them moves no number. The two that appeared to carry the
+catalogue's largest kills carry the opposite: doxorubicin at **-0.0122/day** and folate-tubulysin at
+**-0.0115/day** are *negative* increments against the screened comparator arm, floored at zero by the
+`k > 0` test, so they are the two worst performers in the catalogue against this cohort, not the best.
+Added to the reported programme at full dose, singly and together, the conjunction stays **438 of 561
+closed with 4 open** and clearance stays **0 of 442**, under kills-add (best cell 4.430 logs) and
+under winner-takes-all (2.470) alike. The class anchor excludes six agents and none of them would
+change a verdict.
+
+**The reverse direction found two entries that are never read.** `lapatinib x gut` (no serious gut
+event in either arm, 9,724 dog-days) and `electrochemotherapy x kidney` (one dog with urine in the
+abdomen, dead at five days, 1 of 24) both sit in the harm table on organs their agent does not
+declare, so the gate skips them. The lapatinib row is a zero, so reading it would ADD a rule-of-three
+charge; not reading it under-charges by that bound, and lapatinib is inert in this programme anyway.
+The electrochemotherapy row is a death already carried in the death ledger at 1 of 24 per poration
+session, so leaving it out of the organ gate avoids double-counting it — but it is **mis-filed**, by
+this project's own rule that a harm is charged to the organ it injured: urine in the abdomen is a
+bladder-and-urethra injury, which that agent does declare, not a kidney one. Disclosed rather than
+silently moved, because moving it would charge the same death twice.
+
+**Severity axes.** Three agent-organ pairs have no severe entry at all (chlorambucil x marrow,
+intravesical mitomycin x bladder and urethra, MEK inhibitor x kidney). All three are `NO_COUNT`
+rather than a recorded mild event, so they route to the ceiling or the anchor above rather than being
+read as a measured zero. No transfer is held on the wrong severity axis.
+
+## B.21 The radiation kill is a dish reading, and 73 of the closed cells rest on it (2026-12-31)
+
+Against a **growing** control, complete arrest alone halves a dish signal in about one doubling time.
+So a short viability assay cannot by itself show that an agent kills rather than stops division; what
+argues for killing is the class mechanism, which is an inference and has to be labelled as one. A
+clonogenic survival figure escapes that. The usual reply — that a radiation survival curve is
+clonogenic by construction — **is not true of this line's input.**
+`radiation.sensitivity_spread` states its own unit: *"Gy, range across dogs of the single dose halving
+organoid **viability**"*, read at three days. Both radiation agents derive their kill from it, and the
+definitive course has **no response arm at all**, so for that agent the dish is the only derivation
+there is.
+
+**The two routes are 19.2x apart.** Dose x organoid sensitivity at the 5th percentile gives
+**0.0932/day**; the short course's own clinical response counts give **0.00486/day**.
+
+**The split is sharp, and it was answerable only because the hold/kill decomposition was already
+published.** Of the 438 cells the reported programme closes, 73 survive without the arrest term, and
+**all 73 are closed by radiation** — no other agent closes a single cell on a kill alone. Under a
+clinical-only reading, where radiation subtracts only what a measured shrinkage in dogs supports,
+that count falls to **ZERO**. Recomputed, not argued:
+
+| reading | closed, with the arrest term | kill-closed, without it |
+|---|---|---|
+| as reported, dose x organoid viability at p05 | 438 of 561, 4 open | **73** |
+| clinical only, the short course's rate transferred up as a floor | **438 of 561, 4 open** | **0** |
+| strictest, the definitive course given nothing | 389 of 561, 53 open | 0 |
+
+**What does not move is the headline, and the reason is the arrest term.** The reported count stays
+438 with 4 open under the clinical-only reading, because the arrest term lowers the growth bar to
+0.00116/day and the short course's own **clinical** rate clears that bar 4.2x over with no help from
+the dish. The middle row is the defensible one: the definitive course is 57 Gy in 20 fractions against
+the short course's 27 Gy in 10, the same modality in the same disease at the same site, so under rule
+15 the lower dose's measured rate transfers up as a **floor** with the direction stated. The strictest
+row refuses even that, which would mean a higher dose cannot be credited with a lower dose's measured
+effect.
+
+**Where it genuinely bites is clearance.** `who_clears` reads the same organoid spread as a cut on the
+dog, so "the definitive course clears the primary in 53.5% of the measured range, and a distant
+deposit in 62%" is a **viability-derived claim about killing every last cell** — and clearance is the
+one claim that cannot be made from a readout that confuses a dead cell with a resting one. That share
+is what is now graded as failing, the first item in `failing()`; the conjunction is not. What would
+settle it is a clonogenic or colony-forming figure for these organoids at the doses in the spread, or
+any published readout in which the signal falls **below** its starting value.
+`bladder_closure.does_the_kill_rest_on_a_viability_readout` recomputes all three readings.
+
+## B.22 The forbidden-readout list, adopted as the default (2026-12-31)
+
+B.21 reported three readings side by side and left the permissive one as the default. That was the
+wrong default. A model should produce the conservative answer unless a cytotoxic figure exists,
+rather than leave a reader to pick between readings. So the rule is now applied by a table rather
+than argued in prose, in `bladder_kinetics.ENDPOINTS` and
+`what_endpoint_each_kill_rests_on()`.
+
+**The rule.** An endpoint is admissible for **holding** — the rate-against-growth test — or for
+**holding and clearing** both. A viability readout at a fixed hour is admissible for holding only,
+because complete arrest alone halves a dish signal in about one doubling time against a growing
+control. A clinical objective response share is the same problem one level up: a mass that stops
+growing and a mass that is being emptied both read as stable disease or better. Clonogenic survival
+and a true LC50 are admissible for both, because both count cells that cannot divide again. This is
+a property of the ENDPOINT, never of the agent.
+
+**Applied to this catalogue, the answer is bleak and it is worth stating plainly.** Twenty-six
+catalogued kills, **none** of them on a cytotoxic endpoint. The radiation rates rest on the organoid
+dose halving viability at three days; every drug rate rests on a clinical objective response share
+fitted from CR/PR/SD/PD counts. This line was the one best placed to have a permitted figure, because
+an organoid sensitivity measurement *can* be clonogenic — but this one is not: its own unit says
+*viability*. So every clearing figure here is **conditional on a cytotoxic measurement that does not
+yet exist**, and `clears_the_burden` returning zero of 442 is now a result of construction rather than
+of arithmetic that happened to come out short. Holding is untouched, because the rate-against-growth
+test is precisely the question these endpoints can answer, and this line already keeps arrest and kill
+in separate terms.
+
+**Two guards fixed in the same pass, both about a proof going stale.**
+
+A test that reads stored numbers passes over the change it exists to catch. The register entry for the
+radiation alpha/beta prior carried the figures proving it inert, and its test string-matched them. It
+was already drifting: recomputed, the share clearing the primary is 0.533 at 10–20, **0.538** at the
+5–15 in force, 0.541 at a fixed 8 and 0.544 at 3–10, against a stored "0.532 to 0.538 … 0.534 at a
+fixed 8". The conclusion held — about one point across a wide change of range — but the numbers did
+not. `kinetics.ALPHA_BETA` is now a swept parameter rather than a literal in two function bodies, and
+the test **recomputes** the shares and fails if the span ever exceeds three points or the value in
+force moves off 0.538. A stored proof of inertness is how a guard becomes the thing that hides a
+drift.
+
+An aleatory spread and an epistemic prior are different quantities. The clearance share pools them in
+one draw: the organoid sensitivity spread is **aleatory**, a measured spread over dogs, while
+alpha/beta is **epistemic**, a prior over a ratio nobody has measured in this tumour. So "54% of dogs
+clear" is partly a statement about dogs and partly about our ignorance. Measured rather than assumed
+small, the pooling is worth **0.23 of a point** (0.5383 pooled against 0.5405 at alpha/beta fixed),
+because the epistemic half is the inert one. Named, not rebuilt. Separately checked and clean: nothing
+in this line multiplies that share by an epistemic share — it is consumed verbatim in one place and
+printed in another — and a test now holds that.

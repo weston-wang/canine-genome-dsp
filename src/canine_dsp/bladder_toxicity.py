@@ -327,6 +327,76 @@ def the_gate_bites(n: int = 20_000) -> dict:
             "the_gate_is_consulted": True}
 
 
+def what_the_class_anchor_excludes(n: int = 20_000) -> dict:
+    """Which agents are kept out of the search by a class anchor rather than by evidence.
+
+    ``programme_load`` charges every organ an agent DECLARES and skips every organ it does not,
+    so the declaration list is the whole gate. Three handlings and they are far apart: a declared
+    organ carrying the agent's own zero-event count is charged a rule-of-three hazard; a declared
+    organ with NO count is charged the class at its maximum tolerated dose, which over a course
+    of months runs to 0.8-1.0 and puts the agent outside the budget at any dose; an organ the
+    agent does not declare is charged nothing at all. So under-declaring is worth everything and
+    declaring without a count is fatal.
+
+    The anchor is the right default where nobody looked, and its direction is to OVER-charge, so
+    nothing this gate has closed can be inflated by it. What it can do is hide a programme. This
+    function bounds that: for an agent that HAS a cohort of its own, it recomputes the unentered
+    axis as a zero-event count in that cohort and reports whether the agent crosses back inside
+    the budget. That is a SENSITIVITY BOUND, not a correction -- it is not asserted here that
+    those trials watched those organs and saw nothing; the bound says whether reading the sources
+    would change an answer, and so whether it is worth doing.
+    """
+    import canine_dsp.bladder_programme as _P
+    charged = {(h.agent, h.organ) for h in G.HARMS}
+    own = {}
+    for h in G.HARMS:
+        if h.dogs:
+            own[h.agent] = max(own.get(h.agent, 0), h.dogs)
+    rows, anchor_is_the_only_option, bounded = [], [], []
+    for key, ag in G.AGENTS.items():
+        for organ in ag.organs:
+            if (key, organ) in charged:
+                continue
+            days = _P.DEFAULT_DAYS.get(key, 365.0)
+            as_is = whole_course_load(key, organ, days, 1.0, n=n)
+            row = {"agent": key, "organ": organ, "days": days,
+                   "as_is_p90": round(as_is["p90"], 3), "as_is_kind": as_is["kind"],
+                   "as_is_fits": bool(as_is["p90"] <= BUDGET)}
+            if as_is["kind"] != E.Kind.CLASS_ASSUMPTION.value:
+                row["note"] = ("not the anchor: this agent's load comes from another path, so the "
+                               "missing row is not a missing charge")
+                rows.append(row)
+                continue
+            dogs = own.get(key)
+            if not dogs:
+                row["note"] = ("no cohort anywhere for this agent, so the class anchor is the only "
+                               "thing there is to charge -- correct handling, not a default")
+                anchor_is_the_only_option.append(f"{key} x {organ}")
+            else:
+                rng = np.random.default_rng(37)
+                whole = rng.beta(0.5, dogs + 0.5, size=n)
+                draws = -np.log(np.clip(1.0 - whole, 1e-12, 1.0)) / days
+                load = 1.0 - np.exp(-draws * days)
+                p90 = float(np.quantile(load, 0.90))
+                row["bound_p90"] = round(p90, 3)
+                row["bound_dogs"] = dogs
+                row["bound_fits"] = bool(p90 <= BUDGET)
+                row["crosses_back"] = bool(p90 <= BUDGET < as_is["p90"])
+                bounded.append(row)
+            rows.append(row)
+    crossing = sorted({r["agent"] for r in bounded if r["crosses_back"]})
+    return {"declared_but_unentered": len(rows), "rows": rows,
+            "on_the_class_anchor": sum(1 for r in rows
+                                       if r["as_is_kind"] == E.Kind.CLASS_ASSUMPTION.value),
+            "anchor_is_the_only_option": anchor_is_the_only_option,
+            "bounded_against_their_own_cohort": len(bounded),
+            "agents_that_cross_back_inside_the_budget": crossing,
+            "direction": "the class anchor OVER-charges, so it cannot have inflated a closure; "
+                         "what it can do is keep an agent out of the search",
+            "this_is_a_bound": "the zero-event recomputation is a sensitivity bound, NOT a claim "
+                               "that those trials reported no event in those organs"}
+
+
 def validate(n: int = 10_000) -> dict:
     try:
         programme_load({"cox": 1.0}, "the bladder")
@@ -340,4 +410,5 @@ def validate(n: int = 10_000) -> dict:
             "unknown_organ_raises": raised,
             "ten_year_holding": no_agent_can_hold_for_ten_years(n=min(n, 8_000)),
             "gate_bites": the_gate_bites(n=min(n, 8_000)),
-            "radiation_at_57gy_20f": round(radiation_late_harm(111.2, n=n)["median"], 3)}
+            "radiation_at_57gy_20f": round(radiation_late_harm(111.2, n=n)["median"], 3),
+            "class_anchor_exclusions": what_the_class_anchor_excludes(n=min(n, 8_000))}

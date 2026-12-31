@@ -674,6 +674,77 @@ def emergence_is_secondary() -> dict:
             "where_the_share_belongs": "beside each verdict, as its robustness"}
 
 
+VIABILITY_DERIVED = ("radiation", "radiation_definitive")
+THE_SHORT_COURSE_ARM = "radiation_27gy"
+
+
+def does_the_kill_rest_on_a_viability_readout(st: "State | None" = None,
+                                              programme: dict[str, float] | None = None) -> dict:
+    """Which closures rest on a dish signal that cannot tell a kill from a stopped division.
+
+    In a readout against a GROWING control, complete arrest alone halves the signal in about one
+    doubling time, so a short viability assay cannot by itself show killing rather than arrest;
+    what argues for killing is the class mechanism, which is an inference. A clonogenic survival
+    figure escapes that, a viability halving dose does not. This line's radiation kill is derived
+    from ``radiation.sensitivity_spread``, whose unit is stated as "the single dose halving
+    organoid VIABILITY" -- so it does NOT escape, and the common claim that a radiation survival
+    curve is clonogenic by construction is not true of this input.
+
+    What follows is computed rather than argued. The definitive course has no response arm at all,
+    so a clinical-only reading has to transfer the short course's own rate up to it; dose is
+    monotone in the same modality, disease and site, so under rule 15 that transfer is a FLOOR and
+    the direction is stated. The STRICTEST reading refuses even that and gives the definitive
+    course nothing.
+    """
+    from . import bladder_programme as _P
+    st = st or State(S.Sex.MALE, True, True, False, True, True)
+    programme = programme or _P.REPORTED_PROGRAMME
+    short = K.incremental_kill(THE_SHORT_COURSE_ARM, n=4_000)["kill_per_day"]
+    no_arrest = {k: v for k, v in programme.items() if k not in K.ARREST_ARMS}
+    readings = {
+        "as_reported": None,
+        "clinical_only": {k: max(0.0, short) for k in VIABILITY_DERIVED},
+        "strictest_no_transfer": {"radiation": max(0.0, short), "radiation_definitive": 0.0},
+    }
+    out = {}
+    for name, cache in readings.items():
+        with_arrest = conjunction(programme, st, cache=dict(cache) if cache else None)
+        without = conjunction(no_arrest, st, cache=dict(cache) if cache else None)
+        out[name] = {"closed_with_the_arrest_term": with_arrest["closed"],
+                     "open_with_the_arrest_term": with_arrest["open"],
+                     "kill_closed_without_the_arrest_term": without["closed"],
+                     "growth_bar_with_arrest": round(with_arrest["growth"], 5),
+                     "growth_bar_without": round(without["growth"], 5)}
+    rate_as_reported = _kill_of("radiation_definitive", {})
+    return {
+        "the_input": E.FACTS["radiation.sensitivity_spread"].unit,
+        "it_is_a_viability_readout": "viability" in E.FACTS["radiation.sensitivity_spread"].unit,
+        "readout_days": E.value("assay.viability_readout_days"),
+        "which_agents_derive_their_kill_from_it": list(VIABILITY_DERIVED),
+        "the_definitive_course_has_no_response_arm": not G.agent("radiation_definitive").arms,
+        "rate_from_the_dish_per_day": round(rate_as_reported, 5),
+        "rate_from_the_clinical_response_counts_per_day": round(short, 5),
+        "the_dish_route_is_larger_by": round(rate_as_reported / short, 1) if short > 0 else None,
+        "readings": out,
+        "what_moves": ("the KILL-CLOSED count falls from "
+                       f"{out['as_reported']['kill_closed_without_the_arrest_term']} to "
+                       f"{out['clinical_only']['kill_closed_without_the_arrest_term']} -- every cell "
+                       "this programme closes on a kill alone rests on the dish reading"),
+        "what_does_not_move": ("the reported count stays "
+                               f"{out['clinical_only']['closed_with_the_arrest_term']} of 561 with "
+                               f"{out['clinical_only']['open_with_the_arrest_term']} open, because "
+                               "the arrest term lowers the bar to "
+                               f"{out['clinical_only']['growth_bar_with_arrest']}/day and the short "
+                               "course's own CLINICAL rate clears that bar without any help from "
+                               "the dish"),
+        "where_it_does_bite": ("the clearance shares -- who_clears reads the same organoid spread "
+                               "as a cut on the dog, so 'definitive clears the primary in 53.5% of "
+                               "the measured range' is a VIABILITY-derived claim about killing "
+                               "every last cell, which is the one claim that needs a clonogenic "
+                               "figure"),
+    }
+
+
 def validate() -> dict:
     programme = {"cox": 1.0, "lapatinib": 1.0, "anti_ccr4": 1.0, "tace": 1.0, "radiation": 1.0,
                  "intravesical_mitomycin": 1.0, "vinblastine": 1.0}
@@ -708,6 +779,7 @@ def validate() -> dict:
             "states_scored": len(states) if hasattr(states, "__len__") else bool(states),
             "marks_cover_every_cell_exactly_once": True,
             "how_many_cells_are_only_held": how_many_cells_are_only_held(),
+            "kill_rests_on_a_viability_readout": does_the_kill_rest_on_a_viability_readout(),
             "who_the_programme_closes": who_the_programme_closes(n=3_000),
             "what_the_inert_agent_would_have_to_be_worth": what_the_inert_agent_would_have_to_be_worth()}
 

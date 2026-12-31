@@ -33,6 +33,31 @@ OPEN = "OPEN"
 # Genuinely open: no basis at all, or a basis that is circular, tuned or contradicted.
 # ---------------------------------------------------------------------------------------------
 _FAILING: dict[str, tuple[str, str, str]] = {
+    "THE RADIATION KILL IS DERIVED FROM A VIABILITY READOUT, AND CLEARANCE IS THE ONE CLAIM THAT NEEDS A CLONOGENIC ONE": (
+        "the wrong assay for the claim it carries",
+        "Against a GROWING control, complete arrest alone halves a dish signal in about one doubling "
+        "time, so a short viability assay cannot by itself distinguish killing from stopped division; "
+        "what argues for killing is the class mechanism, which is an inference. The common reply that "
+        "a radiation survival curve is clonogenic by construction is NOT true of this input: "
+        "radiation.sensitivity_spread states its own unit as 'the single dose halving organoid "
+        "VIABILITY', read at three days, and both radiation agents derive their kill from it. The "
+        "definitive course has NO response arm at all, so the dish is its only derivation, at "
+        "0.0932/day against 0.0049/day from the short course's own clinical response counts -- the "
+        "dish route is 19.2x larger. Computed rather than argued, and the split is sharp: of the 73 "
+        "cells this programme closes on a KILL alone, 73 rest on the dish, and under a clinical-only "
+        "reading that count falls to ZERO. The reported 438 of 561 with 4 open does NOT move, because "
+        "the arrest term lowers the bar to 0.00116/day and the short course's clinical rate clears "
+        "that bar 4.2x over without any help from the dish. Where it bites is CLEARANCE: who_clears "
+        "reads the same organoid spread as a cut on the dog, so 'the definitive course clears the "
+        "primary in 53.5% of the measured range' is a viability-derived claim about killing every "
+        "last cell. That share is the thing graded as failing here, not the conjunction. What would "
+        "settle it is a clonogenic-survival or colony-forming figure for these organoids, or any "
+        "readout showing signal BELOW baseline. closure.does_the_kill_rest_on_a_viability_readout "
+        "recomputes all three readings.",
+        "a clonogenic-survival or colony-forming assay for these organoids at the doses in the "
+        "spread, or any published readout in which the signal falls BELOW its starting value, "
+        "either of which separates killing from stopped division where a three-day viability "
+        "halving dose cannot"),
     "THE COMPARATOR CURVE'S SHAPE COMES FROM A DIFFERENT COHORT THAN ITS MEDIAN": (
         "contradicted by the arm's own data",
         "The net-survival layer -- where the owner's constraint that the treatment must not kill the "
@@ -150,6 +175,21 @@ _PASSING: dict[str, tuple[str, str]] = {
         "still short. closure.what_the_inert_agent_would_have_to_be_worth reports the thresholds. "
         "Removing it is a judgement about harm, not about closure: the worst organ load is 0.145 "
         "with or without it, so the budget does not bind either way."),
+    "AN ORGAN AXIS CHARGED THE CLASS ANCHOR RATHER THAN THE AGENT'S OWN COHORT": (
+        "DERIVED",
+        "NAMED AND NOT LOAD-BEARING, which rule 11 says is not a gap. The gate reads an agent's "
+        "DECLARED organ list, so a declared organ with no harm entry is charged the class at its "
+        "maximum tolerated dose (0.82-0.999 over a course, outside the budget at any dose) while an "
+        "undeclared one is charged nothing. Nineteen pairs ride that anchor; nine belong to agents "
+        "with no cohort anywhere, where it is the only thing there is to charge. Of the ten that do "
+        "have a cohort, SIX agents cross back inside the budget when the axis is bounded as a "
+        "zero-event count in their own cohort. None of the six changes a verdict: four carry no kill "
+        "at all, and the two that look like the catalogue's largest kills carry NEGATIVE increments "
+        "against the screened comparator (-0.0122 and -0.0115 per day), floored at zero. Added at "
+        "full dose, singly and together, the conjunction stays 438 of 561 with 4 open and clearance "
+        "stays 0 of 442, under kills-add and winner-takes-all alike. The anchor OVER-charges, so it "
+        "cannot have inflated a closure; it can only keep an agent out, and here it keeps out no "
+        "agent that would matter. toxicity.what_the_class_anchor_excludes reports the bound."),
     "ACCESS TO THE BRAIN": (
         "MEASURED",
         "ANSWERED BY ITS PROXY, and it may never be re-raised as 'no agent has a measured level in "

@@ -887,11 +887,24 @@ def test_the_alpha_beta_literal_in_the_deciding_input_is_named_and_shown_inert()
     says an input that exists and decides nothing is not a gap -- but it has to be NAMED, so that a
     change which makes it load-bearing is caught rather than inherited.
     """
-    from canine_dsp import bladder_programme as PR
+    from canine_dsp import bladder_kinetics as KI, bladder_programme as PR
     entry = [v for k, v in PR.SCORING_LITERALS.items() if "alpha/beta" in k]
     assert entry, "the literal must be named in the scoring-literal register"
     assert "INERT" in entry[0]["direction"]
-    assert "0.53" in entry[0]["status"], "the register must carry the numbers that showed it inert"
+    # RECOMPUTED, not string-matched. A test that reads the stored proof passes over exactly the
+    # change it exists to catch: if a later edit makes this literal load-bearing, the stored
+    # numbers still read as a proof. So the shares are recalculated here and the entry fails if
+    # the literal starts to decide something.
+    shares = {ab: KI.who_clears(57.0, 20, 8.04, n=60_000, alpha_beta=ab)["share_cleared"]
+              for ab in ((5.0, 15.0), (3.0, 10.0), (10.0, 20.0), (8.0, 8.0))}
+    span = max(shares.values()) - min(shares.values())
+    assert span < 0.03, (
+        f"the alpha/beta prior is no longer inert: the share clearing the primary spans "
+        f"{span:.3f} across {shares} -- it now decides something and must be sourced or swept in "
+        f"the verdict, not merely named in the register")
+    assert abs(shares[KI.ALPHA_BETA] - 0.538) < 0.01, (
+        f"the share at the range in force has drifted to {shares[KI.ALPHA_BETA]:.4f}; the register "
+        f"entry quotes 0.538 and must be rewritten from the recomputation")
 
 
 def test_an_arrest_is_bounded_by_one_and_no_kill_here_is_derived_from_a_survival_time():
@@ -1106,3 +1119,112 @@ def test_the_metabolic_class_holds_only_substrate_dependencies():
     for key in on_it:
         assert "starves" in G.agent(key).name, (key, G.agent(key).name)
     assert [k for k, r in X.ROUTES.items() if X.Axis.METABOLIC in r.defeats]
+
+
+def test_a_declared_organ_with_no_count_is_charged_the_class_anchor_and_not_zero():
+    """The soft-tissue fault, tested as impossible on a DECLARED organ.
+
+    An agent charged nothing competes for free. Here the fallback chain is graded count ->
+    any-grade ceiling -> class at MTD, so the floor on a declared organ is the anchor, never zero.
+    """
+    from canine_dsp import bladder_agents as G, bladder_toxicity as TX, bladder_evidence as E
+    charged = {(h.agent, h.organ) for h in G.HARMS}
+    unentered = [(k, o) for k, a in G.AGENTS.items() for o in a.organs if (k, o) not in charged]
+    assert unentered, "the test is vacuous if every declared organ carries a count"
+    for key, organ in unentered:
+        got = TX.whole_course_load(key, organ, 120.0, 1.0, n=2000)
+        assert got["p90"] > 0.0, f"{key} x {organ} is charged nothing on a declared organ"
+        assert got["kind"] in (E.Kind.CLASS_ASSUMPTION.value, E.Kind.TRANSFERRED.value,
+                               E.Kind.DERIVED.value), got["kind"]
+
+
+def test_the_class_anchor_excludes_no_agent_that_would_change_a_verdict():
+    """Rule 11: an input that exists and decides nothing is named, not listed as open.
+
+    Six agents cross back inside the budget when their unentered axis is bounded against their own
+    cohort. The claim on the record is that none of them moves the conjunction or the clearance,
+    so this fails if one ever does.
+    """
+    from canine_dsp import (bladder_closure as C, bladder_programme as P, bladder_sites as SI,
+                            bladder_toxicity as TX)
+    bound = TX.what_the_class_anchor_excludes(n=4000)
+    crossing = bound["agents_that_cross_back_inside_the_budget"]
+    assert crossing, "the bound is vacuous if the anchor excludes nobody"
+    assert bound["anchor_is_the_only_option"], (
+        "some pairs must have no cohort at all, or the anchor is never the only option")
+    st = C.State(SI.Sex.MALE, True, True, False, True, True)
+    for q in (1.0, C.WINNER_TAKES_ALL):
+        base = C.conjunction(P.REPORTED_PROGRAMME, st, q=q)
+        for key in crossing:
+            if key not in P.EVERY_AGENT:
+                continue
+            with_it = dict(P.REPORTED_PROGRAMME)
+            with_it[key] = 1.0
+            got = C.conjunction(with_it, st, q=q)
+            assert got["closed"] == base["closed"] and got["open"] == base["open"], (
+                f"{key} changes the conjunction at q={q}: {got['closed']}/{got['open']} against "
+                f"{base['closed']}/{base['open']} -- the record says the class anchor excludes no "
+                f"agent that would change a verdict, and that is no longer true")
+
+
+def test_a_negative_incremental_kill_is_floored_and_not_read_as_a_kill():
+    """doxorubicin and folate-tubulysin are the catalogue's WORST arms against this comparator.
+
+    Their rates are large and negative. Read without the sign they look like the two best kills in
+    the catalogue, which is how this was nearly reported. The conjunction floors them at zero.
+    """
+    from canine_dsp import bladder_kinetics as K
+    cat = K.the_catalogue()
+    for key in ("doxorubicin", "folate_tubulysin"):
+        rate = cat[key]["kill_per_day"]
+        assert rate < 0.0, f"{key} is no longer a negative increment ({rate}); B.20 must be re-read"
+    assert cat["sorafenib"]["kill_per_day"] > 0.0, (
+        "the sign convention has flipped: a positive kill_per_day must mean kill ADDED")
+
+
+def test_no_kill_in_this_catalogue_rests_on_a_cytotoxic_endpoint():
+    """The conservative reading is the DEFAULT, not an alternative offered beside a permissive one.
+
+    A viability readout at a fixed hour and an objective response share both confuse a dead cell
+    with a resting one, so they are admissible for HOLDING and never for CLEARING. If a clonogenic
+    or LC50 figure is ever added, this test fails and the clearing claims may be re-read -- which
+    is the right direction for it to fail in.
+    """
+    from canine_dsp import bladder_kinetics as K
+    got = K.what_endpoint_each_kill_rests_on()
+    assert got["agents_classified"] >= 20, got["agents_classified"]
+    assert not got["any_kill_may_support_a_clearing_claim"], (
+        f"a cytotoxic endpoint has appeared ({got['agents_with_a_cytotoxic_endpoint']}): the "
+        f"clearing figures are no longer conditional and B.21/B.22 must be re-read")
+    assert "viability" in got["the_radiation_endpoint_is_stated_in_its_own_unit"]
+    clears = K.who_clears(57.0, 20, 8.04, n=20_000)
+    assert clears["may_support_a_clearing_claim"] is False, (
+        "the clearance share must carry its own endpoint condition, not rely on prose elsewhere")
+
+
+def test_the_aleatory_share_over_dogs_is_never_multiplied_by_an_epistemic_share():
+    """A spread over DOGS and a prior over OUR ignorance are different quantities.
+
+    Multiplying them gives a number that is neither, and a percentage over a resistance fold is not
+    a share at all. This line's clearance share is consumed verbatim in one place and printed in
+    another; nothing multiplies it. The pooling that DOES happen -- the sensitivity spread and the
+    alpha/beta prior drawn together -- is measured here rather than assumed small.
+    """
+    import pathlib
+    import re
+    from canine_dsp import bladder_kinetics as K
+    root = pathlib.Path(__file__).resolve().parent.parent
+    offenders = []
+    for path in list((root / "src" / "canine_dsp").glob("bladder_*.py")) + \
+            list((root / "tools").glob("bladder_*.py")):
+        for num, line in enumerate(path.read_text().splitlines(), 1):
+            if "share_cleared" not in line or "def " in line:
+                continue
+            if re.search(r"share_cleared\s*\]?\s*\*|\*\s*[a-z_]*\[?.share_cleared", line):
+                offenders.append(f"{path.name}:{num}")
+    assert not offenders, f"an aleatory share is being multiplied: {offenders}"
+    pooled = K.who_clears(57.0, 20, 8.04, n=60_000)["share_cleared"]
+    fixed = K.who_clears(57.0, 20, 8.04, n=60_000, alpha_beta=(8.0, 8.0))["share_cleared"]
+    assert abs(pooled - fixed) < 0.02, (
+        f"pooling the epistemic alpha/beta prior into the aleatory spread now costs "
+        f"{abs(pooled - fixed):.3f}; the two must be reported apart")

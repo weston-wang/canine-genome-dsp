@@ -224,9 +224,13 @@ SCORING_LITERALS = {
                      "than sourced",
         "status": "NOT IN THE LEDGER. It sits in the deciding input of the clearance "
                   "verdict, so it was tested rather than argued about: the share of the "
-                  "measured sensitivity spread that clears the primary moves from 0.532 to "
-                  "0.538 as the range is shifted to 3-10 or 10-20, and is 0.534 at a fixed "
-                  "8. A future change that makes it load-bearing should fail this entry."},
+                  "measured sensitivity spread that clears the primary spans about ONE "
+                  "POINT across a wide change of the range (0.533 at 10-20, 0.538 at the "
+                  "5-15 in force, 0.541 at a fixed 8, 0.544 at 3-10). Those figures are "
+                  "RECOMPUTED by the test that guards this entry, not compared against this "
+                  "string: a stored proof of inertness goes stale silently, which is how a "
+                  "guard becomes the thing that hides a drift. kinetics.ALPHA_BETA is a swept "
+                  "parameter so that the recomputation is possible at all."},
     "systemic control is 0.8 of local control": {
         "direction": "AGAINST the programme (lowers the benefit)",
         "status": "NOT IN THE LEDGER. A judgement that a route closed at the primary is worth more "

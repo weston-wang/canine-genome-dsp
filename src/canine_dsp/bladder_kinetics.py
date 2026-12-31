@@ -243,8 +243,72 @@ def the_radiation_protocol(key: str = RADIATION_AS_COSTED) -> dict:
             "pointer": E.SOURCES[src].pointer()}
 
 
+# The ratio alpha/beta for this tumour is NOT measured, and it sits inside the input that decides
+# the clearance verdict. It is carried as a prior and named in programme.SCORING_LITERALS as tested
+# and inert; it is a parameter here, not a literal in two function bodies, so that the inertness can
+# be RECOMPUTED rather than compared against a stored string.
+# WHICH READOUTS MAY SUPPORT WHICH CLAIM. Against a GROWING control, complete arrest alone halves a
+# dish signal in about one doubling time, so a viability readout at a fixed hour cannot separate a
+# dead cell from a resting one; an objective response is the same problem one level up, since a mass
+# that stops growing and a mass that is being emptied both read as stable disease or better. Those
+# endpoints are admissible for HOLDING -- the rate-against-growth test, where arrest is exactly what
+# is being asked about -- and never for CLEARING, which is a claim about the last cell. Clonogenic
+# survival and a true LC50 are admissible for both, because both count cells that cannot divide
+# again. This is a property of the ENDPOINT, not of the agent, and it is applied by this table
+# rather than argued in prose.
+FOR_HOLDING_ONLY = "cytostatic-ambiguous: admissible for holding, never for clearing"
+FOR_BOTH = "cytotoxic: counts cells that cannot divide again"
+
+ENDPOINTS = {
+    "organoid dose halving viability at a fixed day": FOR_HOLDING_ONLY,
+    "clinical objective response share (CR/PR/SD/PD)": FOR_HOLDING_ONLY,
+    "clonogenic survival or colony formation": FOR_BOTH,
+    "LC50 against a non-growing control": FOR_BOTH,
+}
+
+
+def what_endpoint_each_kill_rests_on() -> dict:
+    """Every kill in the catalogue, classified by the endpoint its evidence actually used.
+
+    The conservative answer is the DEFAULT here rather than an alternative offered beside a
+    permissive one: a clearing claim is reported only where a cytotoxic endpoint exists, and this
+    function says whether any does. On this line none does, which is why clears_the_burden returns
+    zero by construction and not by arithmetic that happened to come out short.
+    """
+    radiation = "organoid dose halving viability at a fixed day"
+    drugs = "clinical objective response share (CR/PR/SD/PD)"
+    per_agent = {}
+    for key, row in the_catalogue().items():
+        if row.get("kill_per_day") is None:
+            continue
+        ep = radiation if "radiation" in key else drugs
+        per_agent[key] = {"endpoint": ep, "admissible_for": ENDPOINTS[ep]}
+    permitted = sorted(k for k, v in per_agent.items() if v["admissible_for"] == FOR_BOTH)
+    return {
+        "endpoints_in_use": sorted({v["endpoint"] for v in per_agent.values()}),
+        "agents_classified": len(per_agent),
+        "agents_with_a_cytotoxic_endpoint": permitted,
+        "any_kill_may_support_a_clearing_claim": bool(permitted),
+        "the_radiation_endpoint_is_stated_in_its_own_unit":
+            E.FACTS["radiation.sensitivity_spread"].unit,
+        "readout_days": E.value("assay.viability_readout_days"),
+        "consequence": ("NO kill in this catalogue rests on a cytotoxic endpoint, so every clearing "
+                        "figure here is conditional on a cytotoxic measurement that does not yet "
+                        "exist. Holding is unaffected: the rate-against-growth test is precisely "
+                        "the question these endpoints can answer, and this line keeps arrest and "
+                        "kill in separate terms already."),
+        "what_would_change_it": ("a clonogenic-survival or colony-forming figure for these "
+                                 "organoids at the doses in the measured spread, or any readout in "
+                                 "which the signal falls BELOW its starting value"),
+    }
+
+
+ALPHA_BETA = (5.0, 15.0)
+
+
 def who_clears(dose_gy: float, fractions: int, logs_needed: float,
-               n: int = 200_000, seed: int = 23) -> dict:
+               n: int = 200_000, seed: int = 23,
+               alpha_beta: tuple[float, float] = None) -> dict:
     """Which dogs a radiation course clears, as a threshold on the dog's own radiosensitivity.
 
     The sensitivity spread here is MEASURED -- the dose halving viability runs 0.55 to 7.6 Gy across
@@ -254,13 +318,26 @@ def who_clears(dose_gy: float, fractions: int, logs_needed: float,
     """
     lo, hi = E.value("radiation.sensitivity_spread")
     rng = np.random.default_rng(seed)
-    ab = rng.uniform(5.0, 15.0, size=n)
+    ab = rng.uniform(*(alpha_beta or ALPHA_BETA), size=n)
     d_half = np.exp(rng.uniform(np.log(lo), np.log(hi), size=n))
     alpha = np.log(2.0) / (d_half + d_half ** 2 / ab)
     log10_kill = alpha * dose_gy * (1.0 + (dose_gy / fractions) / ab) / np.log(10.0)
     ok = log10_kill >= logs_needed
     thresh = float(np.max(d_half[ok])) if ok.any() else float("nan")
+    # WHAT KIND OF UNCERTAINTY THIS SHARE IS. d_half is ALEATORY -- a spread over dogs, measured --
+    # while ab is EPISTEMIC, a prior over a ratio nobody has measured in this tumour. They are drawn
+    # in the same Monte Carlo, so the share pools the two. It reads as "the fraction of dogs that
+    # clear" and part of its width is ignorance rather than variation between dogs. That pooling is
+    # worth 0.2 of a point here, because the epistemic half is inert (see
+    # what_endpoint_each_kill_rests_on and the alpha/beta entry in programme.SCORING_LITERALS), and
+    # it is named rather than rebuilt. Nothing multiplies this share by an epistemic share; a test
+    # holds that.
+    endpoint = "organoid dose halving viability at a fixed day"
     return {"dose_gy": dose_gy, "fractions": fractions, "logs_needed": logs_needed,
+            "endpoint": endpoint, "endpoint_admissible_for": ENDPOINTS[endpoint],
+            "may_support_a_clearing_claim": ENDPOINTS[endpoint] == FOR_BOTH,
+            "uncertainty_kind": "ALEATORY over dogs (the sensitivity spread), POOLED with an "
+                                "EPISTEMIC prior over alpha/beta in the same draw",
             "share_cleared": float(ok.mean()),
             "sensitivity_threshold_gy": thresh,
             "measured_spread_gy": (lo, hi),
@@ -273,7 +350,8 @@ def who_clears(dose_gy: float, fractions: int, logs_needed: float,
             "pointer": E.SOURCES["long2026"].pointer()}
 
 
-def radiation_kill(dose_gy: float, fractions: int, n: int = 100_000, seed: int = 17) -> dict:
+def radiation_kill(dose_gy: float, fractions: int, n: int = 100_000, seed: int = 17,
+                   alpha_beta: tuple[float, float] = None) -> dict:
     """Cells killed by a course of radiation, from the canine sensitivity spread.
 
     The sensitivity measured in organoids grown from these tumours spans more than tenfold between
@@ -284,7 +362,7 @@ def radiation_kill(dose_gy: float, fractions: int, n: int = 100_000, seed: int =
     lo, hi = E.value("radiation.sensitivity_spread")
     rng = np.random.default_rng(seed)
     # alpha from the single dose that halves viability: ln2 = alpha*D + beta*D^2, beta = alpha/ab
-    ab = rng.uniform(5.0, 15.0, size=n)
+    ab = rng.uniform(*(alpha_beta or ALPHA_BETA), size=n)
     d_half = np.exp(rng.uniform(np.log(lo), np.log(hi), size=n))
     alpha = np.log(2.0) / (d_half + d_half ** 2 / ab)
     d = dose_gy / fractions
