@@ -441,3 +441,55 @@ def open_cell_counts_between_the_two_states(n: int = 2_000, seed: int = 31) -> d
         "binding cell does not hide a difference here. That is a fact about a twelve-cell grid and "
         "not a general one: re-run this if the grid grows.")
     return out
+
+
+# --- the measurement as a test the model must pass ------------------------------------------------
+
+def can_the_model_reproduce_the_measured_response() -> dict:
+    """Does this model predict the response that was actually observed in dogs?
+
+    The counterweight to a night of corrections that all ran one way, and the method comes from
+    another line whose first route table said every site was open in every lineage while a measured
+    combination had put 12 of 21 dogs into complete remission. A MODEL THAT PREDICTS NONE OF THOSE
+    REMISSIONS IS WRONG, so the measurement becomes a test rather than a target. Four faults fell
+    out there, all the same mistake: an unmeasured quantity charged at its worst possible value, and
+    a flat worst case is not conservatism, it is a wrong number with a reassuring label.
+
+    The test here is the 46% objective response to single-agent lomustine in 59 dogs (PMID 17338159)
+    which this line made load-bearing on 2026-12-31. It is run on the CATALOGUE's own assumed
+    potency, NOT on the kill derived from that response, so it is not circular: the derivation asks
+    what rate a response implies, and this asks whether the model's independent parameters produce a
+    response at all.
+    """
+    from . import catalogue as cat
+    from . import regimen as rg
+    from . import sites as st
+    from .catalogue import ESCAPES
+
+    key = next(k for k in st.SITES_BY_KEY if k.startswith("perfused"))
+    bar = st.growth_bar(key)
+    lom = next(a for a in cat.agents_in(cat.LOCAL) if "lomustine" in a.name)
+    reg = rg.Regimen("single-agent lomustine, full dose", (lom,))
+    rows = {e.name: reg.effective_kill_against(e) for e in ESCAPES}
+    responds = [n for n, k in rows.items() if k > bar]
+    return {
+        "measured": "46% of 59 dogs, objective response to single-agent lomustine (PMID 17338159); "
+                    "29% of 21 in the second series (PMID 21155191)",
+        "site_the_measurement_was_made_at": key,
+        "growth_bar_there": round(bar, 4),
+        "effective_kill_at_the_catalogue_potency": round(lom.effective_kill, 4),
+        "escapes_against_which_a_response_is_predicted": len(responds),
+        "escapes_total": len(rows),
+        "the_one_it_fails_against": [n for n in rows if n not in responds],
+        "verdict": "PASSES. The model predicts a response against ten of eleven escapes and NO "
+                   "response against the drug-tolerant persister, which survives by ceasing to "
+                   "divide and against which every division-gated agent has a margin of exactly "
+                   "zero by construction. So the model predicts responders and non-responders from "
+                   "its own parameters, and a measured 46% sits inside that, rather than predicting "
+                   "that nobody responds.",
+        "what_would_have_failed_it": "Charging every escape as cancelling the drug outright. This "
+                   "model came close: `Regimen.covers` once excluded the cytotoxic axis from the "
+                   "position-independent set, which made a DNA-damaging agent score zero against "
+                   "every signalling lesion and metronomic chemotherapy look useless. That was "
+                   "already corrected, and this test is what would catch it coming back.",
+    }

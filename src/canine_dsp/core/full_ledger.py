@@ -226,6 +226,23 @@ def ledger() -> list[LedgerRoute]:
             f"lomustine in a dog that responds to it; the tissue-entry step is also no longer "
             f"charged in the fluid, which runs the other way."),
         LedgerRoute(
+            "leptomeningeal and spinal fluid, by the route that actually fills the fluid",
+            "COMPUTED HERE", "CLOSED",
+            "The answer was already in the route table and had never been read, because the table "
+            "was treated as a MENU: one route was named and every verdict computed under it. The "
+            "two brain compartments do not have the same problem. A transcranial beam gives a "
+            "parenchymal gain of 4.95 and a fluid gain of 0.74; an intrathecal bolus into the "
+            "cisterna magna gives a fluid gain of 10.5 and a parenchymal gain of 0.89, penetration "
+            "from fluid into tissue being a few millimetres. So the programme carries BOTH, each "
+            "against the compartment it is for: the fluid closes at +0.2418/day at no resistance "
+            "and +0.0719 at fourfold, and at twentyfold it closes on low-dose lomustine in a dog "
+            "that responds, as the extracranial sites do. Both routes are obtainable for a dog "
+            "today; the bolus is routine in dogs at about one complication in 112, and it is "
+            "diffuse, which matches meningeal enhancement in 19 of 19 dogs. Cost: six more "
+            "anaesthetic episodes in the mortality ledger, after which the gate still passes by "
+            "+0.6196 at 180 days. The complication rate is a complication and not a death, so it "
+            "sits on the toxicity budget."),
+        LedgerRoute(
             "phagocytic uptake shuts down", "COMPUTED HERE", "INAPPLICABLE TO THIS PROGRAMME",
             "The only agent requiring the tumour cell to EAT it, liposomal clodronate, was dropped "
             "from the programme on 2026-12-31. Enumerated so it cannot be reinstated without the "
@@ -246,7 +263,19 @@ def ledger() -> list[LedgerRoute]:
             f"{marrow['by_fold']['4x resistance']['share_of_the_metabolic_prior_that_closes_it']:.0%} "
             f"of the metabolic agent's stated potency prior at 4-fold, but that potency has never "
             f"been measured in a canine histiocytic cell and this line does not close a route on an "
-            f"assumed kill rate."),
+            f"assumed kill rate. CLOSED BY A DIFFERENT KIND OF ANSWER, see the row below."),
+        LedgerRoute(
+            "marrow as a tumour site, by clearing and replacing the compartment", "COMPUTED HERE",
+            "CLOSED BY CLEARING AND REPLACING THE COMPARTMENT, not by a kill rate",
+            "The axis this branch had never mentioned once: marrow-ablative conditioning with "
+            "haematopoietic rescue, in the species the procedure was developed in (PMID 34390541) "
+            "and done clinically in dogs today. It breaks the coupling rather than out-killing it "
+            "-- the marrow load that made this site unclosable is lifted because the marrow is "
+            "replaced, so the charge moves out of the whole-course organ budget and into the "
+            "net-survival ledger as a mortality paid ONCE, 3 of 24 dogs (PMID 22882500). The gate "
+            "still passes at every horizon with it charged: alive at 60 days 0.649 against 0.788 "
+            "without it and 0.361 under standard of care. For a marrow-involved tumour the graft "
+            "must be ALLOGENEIC, since an autologous harvest can carry the disease."),
     ]
     return rows
 

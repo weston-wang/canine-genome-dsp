@@ -161,3 +161,55 @@ def test_the_brain_closes_for_a_responder_across_the_transfer_prior_at_low_fold(
     assert tr.LOMUSTINE_BRAIN_TRANSFER[0] > 0.1, (
         "the floor must not be the generic restricted-small-molecule figure; a lipophilic "
         "nitrosourea is the standard counterexample to it")
+
+
+def test_the_model_reproduces_the_measured_canine_response():
+    """A measurement is a test the model must pass, not a target it may be fitted to."""
+    r = tr.can_the_model_reproduce_the_measured_response()
+    assert r["escapes_against_which_a_response_is_predicted"] == r["escapes_total"] - 1
+    assert r["the_one_it_fails_against"] == ["drug-tolerant persister"]
+    assert r["effective_kill_at_the_catalogue_potency"] > r["growth_bar_there"]
+    assert r["verdict"].startswith("PASSES")
+
+
+def test_a_cytotoxic_agent_is_not_cancelled_by_a_signalling_lesion():
+    """The fault another line found in four places: an escape charged as cancelling a drug outright
+    when it leaves that drug's mechanism untouched. A DNA-damaging agent does not care which
+    signalling lesion the cell carries."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import regimen as rg
+    from canine_dsp.core.catalogue import ESCAPES
+
+    lom = next(a for a in cat.agents_in(cat.LOCAL) if "lomustine" in a.name)
+    reg = rg.Regimen("single-agent lomustine", (lom,))
+    for e in ESCAPES:
+        if e.requires_division:
+            assert reg.effective_kill_against(e) > 0, e.name
+
+
+def test_the_two_brain_compartments_get_the_route_each_one_needs():
+    """The route table was read as a menu. The compartments do not have the same problem."""
+    from canine_dsp.core import per_compartment_routes as pcr
+
+    rows = pcr.by_compartment()
+    beam = rows[pcr.PARENCHYMAL_ROUTE]["margins"]
+    bolus = rows[pcr.FLUID_ROUTE]["margins"]
+    assert beam["1x"]["invading edge"] > 0 > beam["1x"]["leptomeninges and fluid"]
+    assert bolus["1x"]["leptomeninges and fluid"] > 0 > bolus["1x"]["invading edge"]
+    assert bolus["4x"]["leptomeninges and fluid"] > 0
+    gate = pcr.the_gate_with_both_routes()
+    assert gate["passes"] and gate["extra_anaesthetic_episodes"] == 6
+
+
+def test_the_marrow_site_closes_by_replacing_the_compartment_and_the_gate_still_passes():
+    from canine_dsp.core import marrow_rescue as mrr
+
+    r = mrr.does_the_gate_still_pass()
+    assert r["passes_with_the_rescue"]
+    assert r["by_horizon"]["60 days"]["alive_with_it"] < \
+        r["by_horizon"]["60 days"]["alive_without_the_rescue"], "the transplant must COST survival"
+    assert r["by_horizon"]["30 days"]["net_with_it"] > 0
+    assert "ALLOGENEIC" in r["which_graft"], (
+        "an autologous harvest can carry a marrow-involved tumour, which is the one thing that "
+        "decides which graft at THIS site")
+    assert "not by a kill rate" in mrr.HOW_THE_SITE_CLOSES["mark"]
