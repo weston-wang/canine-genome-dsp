@@ -153,6 +153,15 @@ _LEDGER = (
        "Transferred from dogs with other tumours as a FLOOR, because this disease injures the gut by itself."),
     _h("masitinib_liver", "masitinib", "liver", "treatment", "whole course", "reversible laboratory change",
        "masitinib_liver_enzyme_rise"),
+    _h("masitinib_gut", "masitinib", "gut", "treatment", "whole course", "severe clinical event",
+       "masitinib_vomiting", estimate_of="severe gut event",
+       note="CHARGED WHOLE AS A CEILING BECAUSE THE GRADE IS NOT REPORTED. Toceranib's gut rows take the grade "
+            "three or four subset; this trial gives only 'vomiting in 6'. With no severe subset to take, the "
+            "whole share is charged and labelled a ceiling, which errs against the programme. Before this row "
+            "masitinib carried two rows and cost the budget NOTHING, because both were graded reversible "
+            "laboratory changes and the budget counts serious kinds only -- so it passed the "
+            "is-every-agent-charged guard while being free. That guard asks whether a row EXISTS, not whether "
+            "any row COUNTS."),
     _h("masitinib_kidney", "masitinib", "kidney", "treatment", "whole course", "reversible laboratory change",
        "masitinib_protein_losing_kidney_change",
        "Every case within one month, none azotaemic, none fatal, and both dogs taken off the drug improved."),
@@ -529,3 +538,44 @@ def every_agent_is_charged_or_excused() -> dict:
             "excused_without_a_reason": excused_without_a_reason,
             "excused_but_carrying_a_kill": carrying_a_kill,
             "passes": not silent and not orphan and not excused_without_a_reason and not carrying_a_kill}
+
+
+def agents_charged_but_costing_the_budget_nothing() -> dict:
+    """Agents that pass `every_agent_is_charged_or_excused()` and still cost the organ budget nothing.
+
+    THE GUARD ASKS WHETHER A ROW EXISTS, NOT WHETHER ANY ROW COUNTS. The budget counts SERIOUS kinds only -- death,
+    organ failure, severe clinical event -- so an agent whose every row is a reversible laboratory change, a
+    symptomless lesion or an expected local reaction is charged on paper and free in the arithmetic.
+
+    That is not automatically a defect: an agent with only mild measured harms genuinely should cost a
+    serious-event budget nothing. It becomes a defect when a figure that WOULD have counted was never made a row,
+    which is what happened here. Masitinib carried exactly two rows, both reversible laboratory changes, and its
+    trial's vomiting in 6 of 39 sat unread inside the note on a pooled any-event figure. Charging it took the gut
+    axis from 0.0654 to 0.2895 of a 0.33 budget -- so the agent that takes the blood-borne cell past the bar in a
+    lesion-bearing dog had been entering the budget free.
+
+    Reported as a COUNT with the rows, so the next agent added cannot repeat it quietly.
+    """
+    from .agents import AGENTS
+
+    out = {}
+    for key, a in sorted(AGENTS.items()):
+        rows = [h for h in LEDGER.values() if h.key.startswith(key + "_") or h.key == key]
+        if not rows:
+            continue
+        serious = [h for h in rows if h.kind in SERIOUS_KINDS]
+        if not serious:
+            out[key] = {"rows": sorted((h.key, h.organ, h.kind) for h in rows),
+                        "serious_rows": 0,
+                        "carries_a_kill": not a.kill_is_assumed}
+    return {
+        "agents_charged_but_free_on_the_budget": out,
+        "how_many": len(out),
+        "serious_kinds": list(SERIOUS_KINDS),
+        "why_this_is_not_the_same_as_uncharged": (
+            "`every_agent_is_charged_or_excused()` passes for every one of these: each has rows. The budget sees "
+            "none of them, because none is of a serious kind."),
+        "the_question_to_ask_of_each": (
+            "is there a measured figure for this agent that WOULD have counted and was never made a row? For "
+            "masitinib there was, in a note."),
+    }

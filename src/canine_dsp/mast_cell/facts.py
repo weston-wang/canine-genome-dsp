@@ -428,6 +428,15 @@ transferred("toceranib_grade_three_or_four_gut_event_reduced_dose", 0 / 40, _E, 
 _frac("masitinib_any_adverse_event", 25, 39, "grant2016", _E,
       note="Liver enzyme rise in 9 and vomiting in 6 were the commonest.")
 _frac("masitinib_liver_enzyme_rise", 9, 39, "grant2016", _E, note="A laboratory change, not an injury.")
+_frac("masitinib_vomiting", 6, 39, "grant2016", _E,
+      note="THE NUMBER WAS IN A NOTE AND NO HARM ROW READ IT. It sat inside the note on "
+           "`masitinib_any_adverse_event` (25 of 39), which is itself charged nowhere because charging a pooled "
+           "any-event figure whole would double-count the liver row. The grade IS NOT REPORTED, so unlike "
+           "toceranib -- whose gut rows are keyed on the grade three or four subset -- there is no severe subset "
+           "to take. It is therefore charged WHOLE as a severe clinical event and labelled a CEILING on the "
+           "severe share, which is the reading that errs against the programme. The agent it belongs to is the "
+           "one that takes the blood-borne cell past the bar in a lesion-bearing dog, so it is the last agent "
+           "that should enter the budget free.")
 transferred("masitinib_protein_losing_kidney_change", 4 / 22, _E, "kuijlaars2021",
             from_population=_OTHER_TUMOUR_DOG, direction="either way", k=4, n=22,
             kind="share of dogs that became protein-losing",

@@ -1065,3 +1065,36 @@ def test_no_extreme_is_selected_in_the_unsafe_direction(programme):
             assert row["selection"].startswith("minimum"), row
             assert row["effect"] == "UNDER-CREDITS", row
     assert len(out["selections"]) >= 4
+
+
+def test_no_agent_is_charged_on_paper_and_free_on_the_budget():
+    """The is-every-agent-charged guard asks whether a row EXISTS, not whether any row COUNTS. The budget counts
+    serious kinds only, so an agent whose every row is a reversible laboratory change is charged on paper and free
+    in the arithmetic. Masitinib was: two rows, both lab changes, while its trial's vomiting in 6 of 39 sat unread
+    inside the note on a pooled any-event figure. It is the agent that takes the blood-borne cell past the bar in a
+    lesion-bearing dog, so it was the last one that should have entered the budget free."""
+    out = harm.agents_charged_but_costing_the_budget_nothing()
+    assert out["how_many"] == 0, out["agents_charged_but_free_on_the_budget"]
+
+
+def test_that_guard_bites_when_an_agents_only_serious_row_is_removed():
+    """Verified rather than asserted: without the row that was added, masitinib must reappear. Otherwise the clean
+    result above is indistinguishable from a function that returns nothing."""
+    row = harm.LEDGER.pop("masitinib_gut")
+    try:
+        out = harm.agents_charged_but_costing_the_budget_nothing()
+        assert "masitinib" in out["agents_charged_but_free_on_the_budget"], out
+    finally:
+        harm.LEDGER["masitinib_gut"] = row
+    assert harm.agents_charged_but_costing_the_budget_nothing()["how_many"] == 0, "not restored"
+
+
+def test_the_kinase_inhibitor_now_costs_the_gut_and_the_headroom_is_nearly_spent(programme):
+    """What charging it did, as a result rather than a claim. The disease already injures the gut by itself, so
+    this axis carries a disease row and a treatment row together."""
+    with_kinase = dict(programme)
+    with_kinase["masitinib"] = 1.0
+    totals = closure.survivable(with_kinase)["totals"]
+    assert totals["gut"] > closure.survivable(programme)["totals"]["gut"], "the charge must move the gut axis"
+    assert totals["gut"] < 0.33 + 1e-9, (
+        "if the gut now breaks its own budget the lesion-bearing-dog result must be re-reported, not just noted")
