@@ -73,6 +73,46 @@ def _cell(value: object, width: int = 0) -> str:
     return text
 
 
+def _evidence_lines(evidence: object, indent: str = "  ") -> Iterator[str]:
+    """Render a Claim's evidence IN FULL, caveats first.
+
+    This used to be ``_cell(evidence, 400)``, which truncated the repr at 400 characters.
+    That was biased by construction and not merely lossy: a ``Claim`` repr puts the
+    favourable ``statement`` first and ``provenance.source``, ``provenance.note``,
+    ``load_bearing`` and ``tags`` last, so a fixed-width cut kept the claim and dropped the
+    caveat every time -- including ``tags=('often_misreported',)``, which is the package's
+    OWN warning that a claim is commonly misreported. Thirteen evidence strings across the
+    three dossiers were affected, losing up to 708 characters each.
+
+    So nothing is truncated here, and the fields that qualify a claim are surfaced BEFORE
+    the claim rather than after it.
+    """
+    if not dc.is_dataclass(evidence):
+        yield f"{indent}- evidence: {evidence!s}"
+        return
+
+    values = dict(_fields(evidence))
+    tags = values.get("tags") or ()
+    if tags:
+        yield f"{indent}- **flagged by this package: {', '.join(str(t) for t in tags)}**"
+    if values.get("load_bearing"):
+        yield f"{indent}- **load-bearing**: this claim is relied on, not merely recorded."
+
+    prov = values.get("provenance")
+    if prov is not None and dc.is_dataclass(prov):
+        pv = dict(_fields(prov))
+        grade = pv.get("grade")
+        grade_text = getattr(grade, "value", grade)
+        yield f"{indent}- grade: {grade_text}"
+        for field in ("source", "note", "transfer_direction", "scope", "scope_basis",
+                      "transferred_value", "transferred_from"):
+            value = pv.get(field)
+            if value not in (None, "", ()):
+                yield f"{indent}- {field.replace('_', ' ')}: {value}"
+    if values.get("statement"):
+        yield f"{indent}- claim: {values['statement']}"
+
+
 def _modules_naming(key: str) -> list[str]:
     """Every escape submodule that names this disease key as a string literal."""
     out = []
@@ -271,7 +311,7 @@ def _routes(key: str) -> Iterator[str]:
             yield f"  - mechanism: {r.mechanism}"
             yield f"  - source: {r.source}"
             if c.evidence:
-                yield f"  - evidence: {_cell(c.evidence, 400)}"
+                yield from _evidence_lines(c.evidence)
             if c.sites_open:
                 yield f"  - sites still open: {', '.join(map(str, c.sites_open))}"
         yield ""
