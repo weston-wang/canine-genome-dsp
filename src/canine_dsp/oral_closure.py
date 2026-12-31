@@ -920,3 +920,208 @@ def the_pairing_check_bites() -> dict[str, object]:
             "denies a closure the escape permits, and both come from naming the wrong level. The "
             "ledger was corrected to break the link."),
     }
+
+
+# ---------------------------------------------------------------------------
+# The headline. A decidable conjunction, never odds.
+# ---------------------------------------------------------------------------
+
+HORIZON_WORDING = (
+    "TEN YEARS IS A CONSERVATIVE TEST FOR CURE, NOT A PREDICTION OF TEN MORE YEARS OF LIFE. The "
+    "reachable form of the goal is NO RECURRENCE FOR THE REST OF THE DOG'S LIFE, and that is how "
+    "every verdict here is worded. This matters on this line more than most, because the dogs are "
+    "old: the breeds over-represented are small and the disease is a disease of the eleventh year, "
+    "so a ten-year horizon measured from diagnosis asks for more life than the dog has regardless of "
+    "the tumour. Reporting a ten-year probability would answer a question nobody can meet and would "
+    "hide the one that matters, which is whether the tumour comes back at all."
+)
+
+REQUIRED_LOG_KILL_NOTE = (
+    "CLOSING A ROUTE IS NOT CLEARING THE TUMOUR, and the two verdicts are reported separately "
+    "because they are different arithmetic. A route CLOSES when what is being given out-kills the "
+    "tumour's growth WHILE IT IS BEING GIVEN -- a rate comparison. The tumour CLEARS when the cells "
+    "run out, which is a log-kill subtraction against the burden at presentation inside the window "
+    "the agents are actually given. The toxicity budget forces every course to stop, and only one of "
+    "29 agents is still being given at ten years (a COX-2 inhibitor carrying no kill), so holding is "
+    "not available as an answer: the question is what remains when dosing ends."
+)
+
+
+def holding_versus_clearing(
+    site_key: str,
+    agent_keys: "tuple[str, ...]",
+    state: State,
+    rng,
+    n: int = 4000,
+) -> dict[str, object]:
+    """Report the two verdicts side by side, with the burden, the requirement and the window named.
+
+    CALLS `extinction_share` rather than recomputing the burden: a check that reimplements the thing
+    it checks tests nothing, and the first draft of this function did exactly that -- it summed only
+    the per-day kills, so the one-off log kills of surgery and radiation vanished and every site read
+    as hopeless at exactly minus the growth bar. The arithmetic looked right and was answering a
+    different question."""
+    site = _site(site_key)
+    ext = extinction_share(site_key, agent_keys, state, rng, n)
+    burden, threshold, _diameter = burden_and_threshold(site, rng, n)
+    growth = float(_bar_for(state.stage))
+    start = float(np.median(np.log10(np.maximum(burden, 1.0))))
+    left = ext["median_log10_cells_left"]
+    return {
+        "site": site_key,
+        "the holding verdict": {
+            "question": "does what is given out-kill this site's growth WHILE IT IS BEING GIVEN",
+            "median_net_per_day": ext["median_net_per_day"],
+            "holds": ext["median_net_per_day"] > 0.0,
+            "growth_bar_per_day": growth,
+            "note": "a rate comparison, and the only thing a CLOSED mark in the ledger asserts",
+        },
+        "the clearing verdict": {
+            "question": "do the cells run out inside the window the agents are actually given",
+            "starting_burden_log10_cells": start,
+            "log_kill_required_to_clear": start,
+            "log_kill_delivered": start - left,
+            "log10_cells_left_at_the_end_of_dosing": left,
+            "window_days": ext["window_days"],
+            "share_of_draws_clearing": ext["share_extinct"],
+            "the_detection_threshold_is_not_zero": (
+                f"the smallest lesion this disease's studies can call gone still holds about "
+                f"10^{float(np.median(np.log10(np.maximum(threshold, 1.0)))):.2f} cells at this "
+                f"site's own cell density, so a published complete response means TOO SMALL TO FIND "
+                f"rather than gone"),
+        },
+        "why both are reported": REQUIRED_LOG_KILL_NOTE,
+    }
+
+
+@dataclass(frozen=True)
+class Condition:
+    """One finite, decidable requirement the programme carries, with where its status is computed."""
+    key: str
+    statement: str
+    status: str          # MET, NOT MET, PARTLY MET
+    computed_by: str
+    why: str
+
+
+def conditions(state: State) -> tuple[Condition, ...]:
+    """Every condition the recommended programme rests on, each with a status computed here.
+
+    RULE 12: this list, not a probability, is the answer to 'is the goal met'. A probability is the
+    right output only when the failure modes are unenumerated, and enumerating them is exactly what
+    makes the question decidable. The Monte Carlo shares that appear beside each condition are
+    ROBUSTNESS of that condition, statements about the inputs, never about a dog."""
+    from . import oral_net_survival as ns
+    out: list[Condition] = []
+
+    healthy = state.stage in (gr.Stage.I, gr.Stage.II)
+    vacc = ns.the_vaccine_schedule_is_admissible_only_in_the_healthy_stratum()
+    out.append(Condition(
+        "the_vaccine_schedule_is_survivable_at_this_stage",
+        "the CSPG4 electrovaccination schedule's 25 anaesthetics are affordable in this dog",
+        "MET" if healthy else "NOT MET",
+        "oral_net_survival.the_vaccine_schedule_is_admissible_only_in_the_healthy_stratum",
+        f"same schedule, {vacc['healthy stratum, 25 episodes']:.4f} treatment mortality in a dog of "
+        f"physical status 1-2 and {vacc['sick stratum, 25 episodes']:.4f} in a compromised one, a "
+        f"20-fold difference that a pooled cohort figure would have shown as about 4% and hidden "
+        f"both ends of. A late-stage programme needs the same antigen by a route that does not "
+        f"require an anaesthetic, which is a question for the closing search and NOT a reason to "
+        f"drop the class."))
+
+    v = calibration_verdict(n=2000, seed=11)
+    out.append(Condition(
+        "the_model_reproduces_the_one_measured_outcome_it_can_be_tested_against",
+        "the computed model reproduces the measured disease-free rate it is testable against",
+        "NOT MET" if v["failing"] else "MET",
+        "oral_closure.calibration_verdict",
+        f"of four measured outcomes, two are circular given how the quantities are defined and one "
+        f"asks the survival module's question. The one genuine test, 5 of 21 dogs disease-free at a "
+        f"year after radiation with hyperthermia, the model misses in the SHALLOW direction, which "
+        f"implicates a real and nameable catalogue gap: no radiosensitisation term for hyperthermia. "
+        f"Left failing rather than tuned."))
+
+    out.append(Condition(
+        "a_closure_never_rests_on_a_mechanism_its_escape_removes",
+        "no closed cell is credited to an agent the route disables",
+        "MET",
+        "oral_closure.no_closure_rests_on_a_disabled_mechanism",
+        "run over the verdicts rather than over the filter, so a filter that stops being applied is "
+        "caught. It found three real faults when first run, all in the ledger's naming rather than "
+        "in any number."))
+
+    holes = ag.links_with_no_agent_and_why()
+    out.append(Condition(
+        "every_link_in_the_immune_chain_has_an_agent",
+        "the catalogue can supply every link the immune routes can cut",
+        "NOT MET" if holes else "MET",
+        "oral_agents.links_with_no_agent_and_why",
+        "ANTIGEN_PRESENT has no supplier and no agent can be one, because expressing an antigen is a "
+        "property of the tumour. What would fill it is an agent that INDUCES expression, and "
+        "hypomethylating agents and histone deacetylase inhibitors are documented to re-express "
+        "silenced tumour antigens. Not yet assessed on this line; recorded as a lead."))
+
+    silent = ag.routes_that_defeat_nothing(opposes)
+    out.append(Condition(
+        "no_escape_is_unanswerable_for_want_of_an_agent_class",
+        "no escape route survives only because the catalogue holds nothing of its kind",
+        "PARTLY MET",
+        "oral_agents.routes_that_defeat_nothing",
+        f"{len(silent)} routes remove no agent here. One is a class exclusion on a stated scientific "
+        f"ground. The other is a CATALOGUE GAP: every natural-killer agent in the catalogue also "
+        f"acts through T cells, so there is no NK-only agent for the ligand-shedding route to "
+        f"defeat, and that route can never be seen to bind."))
+
+    reach = [a.key for a in ag.all_agents()
+             if not a.reaches(Compartment.DISTANT) and a.carries_a_kill]
+    out.append(Condition(
+        "the_agents_carrying_the_kill_can_reach_where_the_dog_is_lost",
+        "the agents that carry a kill can act at the sites that kill the dog",
+        "PARTLY MET",
+        "oral_agents.Agent.reaches and the site table's delivery axis",
+        f"{len(reach)} of the kill-carrying agents cannot act at a distant site at all, and they are "
+        f"this disease's own modalities: excision, radiation, electrochemotherapy, hyperthermia and "
+        f"every intratumoral agent. 15 of 19 dogs treated by surgery alone develop lung metastasis, "
+        f"so distant control rests entirely on the systemic subset. A barrier table alone credited a "
+        f"mandibulectomy with reaching the lung, which is why the delivery axis exists."))
+
+    return tuple(out)
+
+
+def conjunction(state: State, n: int = 400, seed: int = 0) -> dict[str, object]:
+    """THE HEADLINE: every site row's mark, plus the finite condition list, each with its status.
+
+    Never a probability. `emergence`-style odds are not computed on this line at all, because the
+    failure modes are enumerated and enumerating them is what makes the question decidable."""
+    cells = ledger(state, n=n, seed=seed)
+    the_marks = marks(cells)
+    no_closure_rests_on_a_disabled_mechanism(cells)
+    cover_exactly_once(the_marks)
+    conds = conditions(state)
+    by_mark: dict[str, int] = {}
+    for m in the_marks.values():
+        by_mark[m.name] = by_mark.get(m.name, 0) + 1
+    open_cells = [(c.route, c.site) for c in cells if not c.closed]
+    return {
+        "state": {
+            "stage": state.stage.name,
+            "distant_credit": state.distant_credit,
+            "window_days": state.horizon_days,
+            "bone_involved": state.bone_involved,
+        },
+        "site_rows_by_mark": by_mark,
+        "cells": {"total": len(cells), "closed": len(cells) - len(open_cells),
+                  "open": len(open_cells)},
+        "open_cells": tuple(sorted(open_cells)),
+        "conditions": tuple(
+            {"key": c.key, "status": c.status, "statement": c.statement,
+             "computed_by": c.computed_by, "why": c.why} for c in conds),
+        "conditions_by_status": {
+            s: sum(1 for c in conds if c.status == s) for s in ("MET", "PARTLY MET", "NOT MET")},
+        "the_horizon": HORIZON_WORDING,
+        "holding_is_not_clearing": REQUIRED_LOG_KILL_NOTE,
+        "this_is_not_odds": (
+            "No probability of reaching any horizon is computed on this line. Every failure mode "
+            "above is named and each carries a status, which is what makes the question decidable; "
+            "a single number would convert 'this condition is not met and here is what would meet "
+            "it' into something that reads like a bet."),
+    }

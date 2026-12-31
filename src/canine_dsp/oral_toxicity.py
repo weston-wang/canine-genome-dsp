@@ -86,6 +86,12 @@ class Per(str, Enum):
 class Charge:
     """One agent's cost to one organ, as a probability in one stated unit."""
     agent: str
+    """FREE TEXT, and that is the defect this field now carries a warning about. Until 2026-12-31
+    this was the ONLY link between a charge and an agent, so the two tables held the same thing under
+    different names -- 'wide excision of the primary' here against 'wide surgical excision of the
+    primary, with bone margins' in the catalogue -- and NOTHING CROSS-CHECKED THEM. A check for
+    kill-carrying agents with no harm entry reported 28 of 29, which was a name mismatch wearing the
+    clothes of a finding. `agent_key` is the real link; this stays for the human reader."""
     organ: Organ
     per: Per
     rate: ev.Input
@@ -99,6 +105,11 @@ class Charge:
     """>1 where the charge is higher in a dog whose tumour has invaded the jaw. Drawn from the SAME
     number as the jaw-bone tumour site, never independently."""
     note: str = ""
+    agent_key: str = ""
+    """The catalogue key, checked against `oral_agents.AGENT_BY_KEY` by `charges_are_keyed()`. Empty
+    only where the charge is not an agent, such as the anaesthetic episode that several agents each
+    incur. Declared LAST so that adding it could not silently rebind a positional argument, which is
+    its own small version of the fault it fixes."""
 
     def __post_init__(self):
         if not isinstance(self.organ, Organ):
@@ -226,7 +237,8 @@ CHARGES: tuple[Charge, ...] = (
            dose_responsive=False, multiplied_by_bone_involvement=1.0,
            note="Prior radiotherapy or chemotherapy triples the odds of this exact complication "
                 "(OR 3.0, 95% CI 1.3-7.2, 459 dogs), which is why the programme's sequencing is "
-                "scored and not assumed."),
+                "scored and not assumed.",
+           agent_key="wide_excision"),
     Charge("wide excision of the primary", Organ.CIRCULATION, Per.OPERATION,
            _rate("transfusion_requiring_bleed_per_jaw_operation",
                  "probability of surgical bleeding needing a transfusion, per jaw resection",
@@ -242,7 +254,8 @@ CHARGES: tuple[Charge, ...] = (
                  note="Rule-15 direction: a programme built today would use the piezoelectric or "
                       "transfacial technique, so the true charge sits at the low end; the ceiling "
                       "is kept because the technique is a choice the programme has to state."),
-           dose_responsive=False),
+           dose_responsive=False,
+           agent_key="wide_excision"),
 
     # ---- radiotherapy, this disease's own protocol ----------------------------------------------
     Charge("radiotherapy 6 Gy x 6", Organ.JAW, Per.RADIATION_COURSE,
@@ -257,7 +270,8 @@ CHARGES: tuple[Charge, ...] = (
                       "tumour, so it is a ceiling on the mixed population and not this line's rate."),
            dose_responsive=False, multiplied_by_bone_involvement=2.0,
            note="THE COUPLED ROW. The multiple is drawn from BONE_RAISES_JAW_HARM using the same "
-                "bone-involvement draw that occupies the jaw-bone tumour site."),
+                "bone-involvement draw that occupies the jaw-bone tumour site.",
+           agent_key="radiotherapy_6x6"),
     Charge("radiotherapy 6 Gy x 6", Organ.MUCOSA, Per.RADIATION_COURSE,
            _rate("severe_acute_mucosal_toxicity_per_course",
                  "probability of a severe acute reaction in an organ at risk in the field",
@@ -268,7 +282,8 @@ CHARGES: tuple[Charge, ...] = (
                       "rather than this line alone, so it is indirect for this disease; kept "
                       "because it is the only severe-acute count with a denominator, and the "
                       "direction is unknown rather than flattering."),
-           dose_responsive=False),
+           dose_responsive=False,
+           agent_key="radiotherapy_6x6"),
 
     # ---- the anaesthetics every local measure needs ----------------------------------------------
     Charge("anaesthesia", Organ.LUNG, Per.ANAESTHETIC,
@@ -281,7 +296,8 @@ CHARGES: tuple[Charge, ...] = (
                       "twenty-five times. A radiotherapy centre that changed its anaesthetic "
                       "procedures measured a REDUCED pneumonia risk afterwards, so this rate is a "
                       "ceiling for a programme built today."),
-           dose_responsive=False),
+           dose_responsive=False,
+           agent_key=""),
     Charge("anaesthesia", Organ.CIRCULATION, Per.ANAESTHETIC,
            _rate("anaesthetic_death_per_episode",
                  "probability of death attributable to the anaesthetic, per episode",
@@ -298,7 +314,8 @@ CHARGES: tuple[Charge, ...] = (
                  population="593 episodes in this line, against 98,036 dogs in the enquiry",
                  note="Also in the mortality ledger. Two gates, one fact: a reduced drug dose cannot "
                       "undo a death, so it is capped here AND netted against the disease there."),
-           dose_responsive=False),
+           dose_responsive=False,
+           agent_key=""),
 
     # ---- the checkpoint antibody ------------------------------------------------------------------
     Charge("caninised anti-PD-1 antibody", Organ.IMMUNE, Per.COURSE,
@@ -311,7 +328,8 @@ CHARGES: tuple[Charge, ...] = (
                       "40% figure in the abstract is ANY grade and must not be charged here, "
                       "because the budget is on serious events and mixing the two kinds is what "
                       "this gate refuses."),
-           dose_responsive=False),
+           dose_responsive=False,
+           agent_key="anti_pd1_antibody"),
     Charge("caninised anti-PD-1 antibody", Organ.CIRCULATION, Per.COURSE,
            _rate("serious_infusion_event_per_antibody_course",
                  "probability of anaphylaxis, hypotension or tumour haemorrhage over a course",
@@ -321,7 +339,8 @@ CHARGES: tuple[Charge, ...] = (
                  note="A different failure from immune-mediated organ injury and charged to a "
                       "different organ, so the two are scored as independent events rather than "
                       "combined."),
-           dose_responsive=False),
+           dose_responsive=False,
+           agent_key="anti_pd1_antibody"),
 
     # ---- cytotoxic chemotherapy ----------------------------------------------------------------
     Charge("carboplatin with concurrent radiotherapy", Organ.MARROW, Per.COURSE,
@@ -354,7 +373,8 @@ CHARGES: tuple[Charge, ...] = (
            dose_responsive=True, anchor_dose_fraction=0.67,
            note="The cited cohort's median carboplatin dose was 200 mg/m2 against a usual 300, so "
                 "the anchor sits at about two thirds of a full dose and a programme giving the full "
-                "dose is charged UPWARD from it by the probit rather than at the published figure."),
+                "dose is charged UPWARD from it by the probit rather than at the published figure.",
+           agent_key="carboplatin"),
     Charge("carboplatin with concurrent radiotherapy", Organ.GUT, Per.COURSE,
            _rate("grade3plus_gut_event_per_concurrent_course",
                  "probability of a grade 3 or worse gastrointestinal event over a course of "
@@ -364,7 +384,8 @@ CHARGES: tuple[Charge, ...] = (
                  population="65 dogs on radiotherapy with concurrent carboplatin, 62 assessable",
                  note="Grade 3, 4 OR 5: one of the six events was fatal, so this count already "
                       "contains a death and the mortality ledger must not add the same dog twice."),
-           dose_responsive=True, anchor_dose_fraction=0.67),
+           dose_responsive=True, anchor_dose_fraction=0.67,
+           agent_key="carboplatin"),
     Charge("temozolomide", Organ.LIVER, Per.CYCLE,
            _rate("temozolomide_dose_limiting_per_cycle",
                  "probability of a dose-limiting hepatic event per 5-day course at the canine "
@@ -381,7 +402,8 @@ CHARGES: tuple[Charge, ...] = (
                  note="Graded DERIVED and not CLASS ASSUMPTION because the escalation was run in "
                       "this species and the dose it fixed is the dose charged. The same posterior "
                       "arrives by two different routes and the grades are not interchangeable."),
-           dose_responsive=True),
+           dose_responsive=True,
+           agent_key="temozolomide"),
     Charge("temozolomide", Organ.MARROW, Per.CYCLE,
            _rate("temozolomide_dose_limiting_marrow_per_cycle",
                  "probability of a dose-limiting marrow event per 5-day course at the canine "
@@ -392,7 +414,8 @@ CHARGES: tuple[Charge, ...] = (
                             "design-derived posterior as the liver.",
                  sources=("32510792",),
                  population="33 dogs with advanced solid tumours on a canine dose-escalation trial"),
-           dose_responsive=True),
+           dose_responsive=True,
+           agent_key="temozolomide"),
 
     # ---- local measures -------------------------------------------------------------------------
     Charge("electrochemotherapy", Organ.MUCOSA, Per.SESSION,
@@ -408,7 +431,39 @@ CHARGES: tuple[Charge, ...] = (
                       "and the direction is stated here rather than quietly assumed."),
            dose_responsive=False,
            note="Charged per session, median 1.5 sessions in this disease's largest cohort, 62% one "
-                "and 7% three. Each session is also an anaesthetic episode and is charged there too."),
+                "and 7% three. Each session is also an anaesthetic episode and is charged there too.",
+           agent_key="electrochemotherapy"),
+
+    # THE VACCINE'S OWN HARM, added 2026-12-31 after the unpriced-agent check refused to report the
+    # vaccine programme at all. The figures were in THE SAME TWO PAPERS AS THE KILL, and in the
+    # larger trial safety and immunogenicity were the PRIMARY objectives while efficacy was secondary
+    # -- so this was never a missing measurement, only an unasked question. 25 anaesthetic episodes
+    # had been priced to four decimal places beside a drug charged nothing.
+    Charge("CSPG4 DNA vaccine by electroporation", Organ.IMMUNE, Per.COURSE,
+           _rate("autoimmune_event_per_cspg4_vaccination_course",
+                 "probability of a clinically relevant systemic event over the vaccination course",
+                 ev.beta_from_count(0, 94), Grade.DERIVED,
+                 sources=("24874834", "35580930"), subject=("this-disease", "cspg4-vaccine"),
+                 note="ZERO EVENTS OVER 94 DOGS, carried as a Jeffreys posterior and NOT as zero: 14 "
+                      "dogs electrovaccinated monthly for 6 to 20 months with no clinically relevant "
+                      "local or systemic side effects (PMID 24874834), and 80 dogs in a prospective "
+                      "trial whose PRIMARY objectives were safety and immunogenicity, reported safe "
+                      "(PMID 35580930). The mechanism makes the organ the right one rather than a "
+                      "default: CSPG4 is carried by normal PERICYTES, so a vaccine against it could "
+                      "in principle injure vessels, and 94 dogs measuring no such event IS the "
+                      "evidence that it does not at this dose. 0 of 94 enters at about 0.5%, with "
+                      "its 95% upper near 2%, which is what the denominator supports and no lower.",
+                 derivation="Jeffreys posterior Beta(0.5, 94.5) on 0 events in 94 dogs, pooling the "
+                            "14-dog and 80-dog trials of the same vaccine in this disease. A zero "
+                            "count is carried as the posterior its denominator supports, never as "
+                            "zero: reading absent as zero is how an agent carrying a kill comes to "
+                            "cost nothing."),
+           dose_responsive=False,
+           note="Per COURSE, not per dose: the cited denominator is dogs vaccinated, not injections, "
+                "so compounding it over 25 administrations would be the per-cycle compounding fault "
+                "this project has now found on five lines. The ANAESTHETIC of each session is a "
+                "separate charge with a genuinely per-episode denominator, and it stays per episode.",
+           agent_key="cspg4_electrovaccination"),
 )
 
 
@@ -638,3 +693,72 @@ def summary() -> dict:
         "gate_bites": verify_the_gate_bites(),
         "coupling": coupling_changes_the_answer(),
     }
+
+
+# ---------------------------------------------------------------------------
+# An agent carrying a kill and no harm entry. ABSENT IS NOT ZERO.
+# ---------------------------------------------------------------------------
+
+def charges_are_keyed() -> dict[str, int]:
+    """Every charge names a real catalogue agent, or declares that it is not an agent.
+
+    THE FAULT THIS CLOSES: the charge table and the agent catalogue held the same agents under
+    different prose names and nothing compared them, so a check for unpriced agents reported 28 of 29
+    -- a keying mismatch wearing the clothes of a finding. An unrecognised key now raises."""
+    from .oral_agents import AGENT_BY_KEY
+    unknown = sorted({c.agent_key for c in CHARGES
+                      if c.agent_key and c.agent_key not in AGENT_BY_KEY})
+    if unknown:
+        raise ToxicityError(
+            f"these charges name an agent the catalogue does not hold: {unknown}. A charge keyed to "
+            f"nothing is charged to nothing")
+    return {"charges": len(CHARGES),
+            "distinct_agents_charged": len({c.agent_key for c in CHARGES if c.agent_key}),
+            "charges_that_are_not_an_agent": sum(1 for c in CHARGES if not c.agent_key)}
+
+
+UNPRICED_AND_WHY: dict[str, str] = {}
+"""Kill-carrying agents with no harm entry, each with the reason. Empty is the only acceptable
+end state; until then every entry is a visible debt, never a zero."""
+
+
+def agents_carrying_a_kill_with_no_harm_entry() -> dict[str, str]:
+    """List every agent that contributes a kill and is charged nothing, with its tier.
+
+    AN UNPRICED AGENT IS NOT A FREE AGENT. Another line of this project reversed its own headline on
+    exactly this: the agent carrying almost all of its depth had no harm entry, and the figures were
+    in THE SAME PAPER as the kill, toxicity having been that trial's primary endpoint. Charged, its
+    treatment mortality went from 0.8% to 13% and the programme fell behind standard care. The shape
+    of the mistake is that careful pricing elsewhere makes an unpriced agent easy to miss -- and this
+    line priced 25 anaesthetic episodes to four decimal places while leaving the drug beside them
+    uncharged.
+    """
+    from .oral_agents import AGENT_BY_KEY, all_agents
+    priced = {c.agent_key for c in CHARGES if c.agent_key}
+    out: dict[str, str] = {}
+    for a in all_agents():
+        kills = (a.kill_per_day is not None or a.time_ratio is not None
+                 or a.total_log10_kill is not None or a.responder_fraction is not None)
+        if kills and a.key not in priced:
+            out[a.key] = f"{a.tier.name}: {a.name}"
+    return out
+
+
+def no_reported_programme_rests_on_an_unpriced_agent(
+    agent_keys: "tuple[str, ...]",
+) -> tuple[str, ...]:
+    """Raise if a programme about to be reported contains a kill-carrying agent charged nothing.
+
+    THE GATE IS ON WHAT IS REPORTED, not on the catalogue: an agent that nothing has scored yet is a
+    debt, an agent inside a verdict is a false verdict. This is the distinction another line put as
+    'latent is not absent' -- the unpriced agents are real and reachable, so they are listed by
+    `agents_carrying_a_kill_with_no_harm_entry` rather than described as something this line does not
+    do, and they are refused the moment a verdict would rest on one."""
+    unpriced = agents_carrying_a_kill_with_no_harm_entry()
+    inside = tuple(k for k in agent_keys if k in unpriced)
+    if inside:
+        raise ToxicityError(
+            f"this programme would be reported with {len(inside)} agent(s) that carry a kill and are "
+            f"charged no harm at all: {inside}. Absent is not zero. Either price them or report the "
+            f"programme as unscored")
+    return inside

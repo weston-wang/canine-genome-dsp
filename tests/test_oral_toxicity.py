@@ -171,3 +171,50 @@ def test_loads_are_finite_everywhere():
     for c in tox.CHARGES:
         d = c.rate.draw(np.random.default_rng(4), 2_000)
         assert np.all(np.isfinite(tox.load(np.clip(d, 0, 1 - 1e-9)))), c.rate.name
+
+
+# ---------------------------------------------------------------------------
+# An agent carrying a kill and charged nothing. Absent is not zero.
+# ---------------------------------------------------------------------------
+
+def test_every_charge_names_a_real_catalogue_agent():
+    r = tox.charges_are_keyed()
+    assert r["charges"] == len(tox.CHARGES)
+    assert r["distinct_agents_charged"] >= 7
+
+
+def test_an_unrecognised_agent_key_raises():
+    from dataclasses import replace
+    bad = replace(tox.CHARGES[0], agent_key="a_drug_that_does_not_exist")
+    real = tox.CHARGES
+    try:
+        tox.CHARGES = real + (bad,)
+        with pytest.raises(tox.ToxicityError, match="the catalogue does not hold"):
+            tox.charges_are_keyed()
+    finally:
+        tox.CHARGES = real
+
+
+def test_unpriced_kill_carrying_agents_are_listed_not_treated_as_free():
+    unpriced = tox.agents_carrying_a_kill_with_no_harm_entry()
+    # A real and visible debt, not a claim that this line has no such agents.
+    assert len(unpriced) > 0
+    assert all(": " in v for v in unpriced.values())
+
+
+def test_a_reported_programme_may_not_contain_an_unpriced_agent():
+    from canine_dsp import oral_closure as cl
+    assert tox.no_reported_programme_rests_on_an_unpriced_agent(cl.STANDARD_CARE_AGENTS) == ()
+    assert tox.no_reported_programme_rests_on_an_unpriced_agent(cl.VACCINE_PROGRAMME) == ()
+    with pytest.raises(tox.ToxicityError, match="Absent is not zero"):
+        tox.no_reported_programme_rests_on_an_unpriced_agent(cl.HYPERTHERMIA_ARM)
+
+
+def test_the_vaccines_own_harm_is_charged_from_its_own_trials():
+    c = next(c for c in tox.CHARGES if c.agent_key == "cspg4_electrovaccination")
+    assert c.per is tox.Per.COURSE, "the denominator is dogs vaccinated, not injections"
+    assert set(c.rate.sources) == {"24874834", "35580930"}
+    # A zero count enters at the posterior its denominator supports, never at zero.
+    assert c.rate.dist.median > 0.0
+    assert c.rate.dist.quantile(0.95) < 0.05
+    assert "ZERO EVENTS OVER 94 DOGS" in c.rate.note
