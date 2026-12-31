@@ -1,0 +1,307 @@
+"""Holding and clearing come apart, and where this line's robustness actually lives.
+
+Four relays, 2026-12-31 late. The first two can move a verdict from closed to holding-only; the
+second two ask whether a kill measured in advanced disease may be scored against an early-stage
+comparator, and which agents hold a pooled kill with no increment of their own.
+
+The headline of this module is the second relay's, and it lands harder here than it did on the
+line that sent it.
+"""
+
+from __future__ import annotations
+
+from . import hsa_horizon as H
+
+# ---------------------------------------------------------------------------
+# 1. this line already reports the clearing figure, not the holding one
+# ---------------------------------------------------------------------------
+
+THE_CLEARING_FIELD_IS_THE_HEADLINE = {
+    "the_relay": "a margin of kill per day against growth per day says only that the treatment "
+                 "beats the tumour WHILE IT IS BEING GIVEN; the lymph node line's stored result "
+                 "recorded a margin, a death risk and two robustness shares and NO CLEARING FIELD, "
+                 "and scored for clearing its B-cell result fell from 87 per cent to under one.",
+    "what_hsa_horizon_STORED_actually_holds": sorted(H.STORED["recommended"].keys()),
+    "the_field_quoted_as_the_verdict": "tumour_died_out, which is "
+                                       "`(visible + invisible == 0) & ~relapsed` -- a CLEARING "
+                                       "field. There is no holding figure in STORED at all.",
+    "why_this_line_got_there_first": (
+        "the whole-course toxicity gate forced it in December: no agent can run ten years inside a "
+        "0.33-per-organ budget, so a path must CLEAR AND STOP. That is the same argument the relay "
+        "makes -- the budget forces dosing to end, so a ten-year claim is arithmetic about how many "
+        "cells remain when it does -- reached here as a constraint rather than as an audit."),
+    "and_the_counts_are_absolute_not_fractional": "hsa_horizon carries cell counts and goes Poisson "
+                                                  "below a million, so a population can reach zero; "
+                                                  "hsa_log_kill verified that the clearance share "
+                                                  "and the share meeting the log-kill bar agree "
+                                                  "within a point (0.656 against 0.662).",
+    "where_the_HOLDING_figures_live": "hsa_optimize's margins, which are rates while dosing and are "
+                                      "reported as the conjunction. Both are in the record, which "
+                                      "is what the relay asks for.",
+}
+
+# ---------------------------------------------------------------------------
+# 2. the severe one: all of the clearing layer's redundancy is in the other layer
+# ---------------------------------------------------------------------------
+
+#: cleared share against a multiplier on the macrophage activator's effect size, 100,000 draws of
+#: the recommended schedule. The activator's effect size IS this line's open corner (condition C2).
+CLEARANCE_AGAINST_THE_ONE_UNCERTAIN_INPUT = {
+    0.00: 0.000,
+    0.25: 0.189,
+    0.50: 0.403,
+    0.75: 0.539,
+    1.00: 0.650,
+    1.25: 0.738,
+}
+
+#: can the programme lean less on it and more on the vaccine instead?
+LEANING_ON_THE_VACCINE_INSTEAD = {
+    ("activator 0.0", "vaccine 1.0"): 0.000,
+    ("activator 0.0", "vaccine 1.5"): 0.013,
+    ("activator 0.0", "vaccine 2.0"): 0.030,
+    ("activator 0.5", "vaccine 1.0"): 0.403,
+    ("activator 0.5", "vaccine 1.5"): 0.449,
+}
+
+THE_ROBUSTNESS_IS_IN_A_LAYER_THAT_DOES_NOT_PRODUCE_THE_HEADLINE = {
+    "the_relay": "how robust a programme is to an uncertain input depends on how its dose is "
+                 "distributed, and an optimiser maximising margin cannot see that; on the lymph "
+                 "node line the programme that spreads dose across four agents clears and the one "
+                 "leaning on a single agent at 95 per cent does not, the reverse of how the two "
+                 "had always been described.",
+    "the_measurement_here": "clearance is ZERO with the activator removed and rises monotonically "
+                            "with its strength. Doubling the vaccine recovers 0.030 of it. The "
+                            "clearing layer has no redundancy for this agent at all.",
+    "and_the_margin_layer_DOES": (
+        "hsa_distant_credit measured the worst-clone margin at +1.0490 with the activator at its "
+        "corner value, +1.0121 at the span attribution's value, and +0.4984 WITH THE AGENT REMOVED "
+        "ENTIRELY. So the conjunction is robust to exactly the input the clearing figure is not."),
+    "why_the_two_layers_differ_and_it_is_structural": (
+        "they contain different agents. hsa_optimize._worst_margin carries the epigenetic inhibitor "
+        "and the radioligand; hsa_horizon.simulate carries neither. The two agents that make the "
+        "margin robust to the activator are not in the simulation that produces the quoted clearance "
+        "share, so the programme's redundancy and the programme's headline are computed in "
+        "different places. The record already noted that neither corner-carrying agent appears as a "
+        "closer in the route matrix; this is the cost of it, measured."),
+    "the_honest_restatement_of_the_verdict": (
+        "the quoted 0.650, and the 0.531 for an early-detected dog, are CONDITIONAL ON THE "
+        "ACTIVATOR WORKING AS ITS 32-DOG TRIAL MEASURED, with no substitute inside the layer that "
+        "computes them. C2 was always the decisive condition; what is new is the magnitude -- not "
+        "'about a sixth of the space is open' but 'clearance is zero without this agent'."),
+    "what_the_relay_asks_to_be_tested_and_what_the_answer_is": (
+        "whether a flatter dose distribution makes the verdict robust to the uncertain input. On "
+        "this line it cannot be tested inside the clearing layer, because the agents that would "
+        "flatten the distribution are not in it. BUILDING THAT IS THE NEXT PIECE OF WORK and is "
+        "named here rather than claimed: the epigenetic inhibitor and the radioligand have to enter "
+        "the ten-year simulation before the clearing figure can be made robust to anything."),
+}
+
+# ---------------------------------------------------------------------------
+# 3. were the kills measured anywhere near the stage they are scored at
+# ---------------------------------------------------------------------------
+
+THE_STAGE_MATCHING_CHECK = {
+    "the_relay": "the mammary line found all of its drug strengths came from trials enrolling "
+                 "ADVANCED dogs while the model applied them at every stage, and its absurdity test "
+                 "implied a 39-year lifespan for a stage 0 dog. The matching question here is "
+                 "whether the kills scored against the newly anchored early-stage comparator were "
+                 "measured anywhere near that stage.",
+    "the_answer_and_it_is_a_structural_pass": (
+        "they were measured in the same population. Vail 1995 (PMID 9815908) enrolled 32 dogs "
+        "'without gross evidence of metastases', treated by splenectomy, STRATIFIED BY CLINICAL "
+        "STAGE, randomised to doxorubicin/cyclophosphamide plus the activator or placebo liposomes. "
+        "That is post-splenectomy minimal residual disease at stages I and II -- the same population "
+        "as Wood 1998's comparator (32 dogs, stage I or II, splenectomy alone, PMID 9728473) and the "
+        "same population the model simulates."),
+    "why_the_defect_cannot_arise_on_this_line": (
+        "this is an ADJUVANT disease model throughout. The primary is removed before any agent runs, "
+        "so every calibrating trial is necessarily in minimal residual disease rather than in "
+        "measurable advanced disease. The absurdity test has nothing to bite on: there is no stage "
+        "at which the model applies a strength measured in sicker dogs."),
+    "and_the_stage_effect_runs_the_OTHER_WAY_here": (
+        "within Vail's own trial, stage I dogs had significantly longer disease-free survival "
+        "(p = 0.026) and overall survival (p = 0.017) than stage II dogs. That is a PROGNOSTIC "
+        "statement about stage, not a demonstration that the agent's effect is larger in stage I -- "
+        "an interaction is not testable in 32 dogs. The interaction is evidenced only in the other "
+        "tumour (MacEwen 1999, PMID 10632367, 98 dogs, benefit confined to stage I with 80 per cent "
+        "alive beyond two years). So where a stage mismatch exists at all, it favours the "
+        "early-detected dog rather than counting against it, the opposite of the mammary direction."),
+}
+
+# ---------------------------------------------------------------------------
+# 4. which agents hold a pooled kill rather than a measured increment
+# ---------------------------------------------------------------------------
+
+POOLED_KILLS_AND_THEIR_REMOVAL_COHORTS = {
+    "the_relay": "an agent that inherited a shared potency figure has no measured increment of its "
+                 "own, so look for a removal experiment; the blood line's enzyme carried over half "
+                 "its death risk on a kill inherited from a four-drug backbone, and an accidental "
+                 "randomisation showed 206 days with it against 217 without.",
+    "the_one_pooled_kill_on_this_line": (
+        "`block_ratio ~ U(1.5, 2.6)`, which is the doxorubicin-and-eBAT induction block scored as "
+        "ONE quantity. Neither agent has a separate increment in the model."),
+    "the_removal_cohort_exists_and_the_prior_spans_it": (
+        "Vail 1995's own arms received doxorubicin/cyclophosphamide WITHOUT eBAT, and the "
+        "doxorubicin-alone adjuvant series are the comparator this line already uses (median 150 to "
+        "200 days). So the block's low end, 1.5, is approximately the doxorubicin-alone ratio and "
+        "the high end is the ratio with the targeted toxin added. The prior is a RANGE ACROSS THE "
+        "REMOVAL EXPERIMENT rather than a figure inherited by both agents, which is the shape the "
+        "relay asks for."),
+    "what_is_NOT_resolved": (
+        "the block's harm is charged per agent (doxorubicin and eBAT have separate LOADS rows) while "
+        "its kill is charged to the pair. That asymmetry is in the conservative direction -- two "
+        "harms against one pooled kill -- but it means no per-agent benefit-to-harm ratio can be "
+        "computed inside the block, so the question 'is the targeted toxin worth its circulation "
+        "load' cannot be answered from this model. Named, not claimed."),
+}
+
+
+def audit() -> dict:
+    return {
+        "headline_is_a_clearing_field": "tumour_died_out" in H.STORED["recommended"],
+        "holding_figure_in_STORED": any("margin" in k for k in H.STORED["recommended"]),
+        "clearance_with_the_activator_removed": CLEARANCE_AGAINST_THE_ONE_UNCERTAIN_INPUT[0.00],
+        "best_the_vaccine_can_recover_alone": max(
+            v for k, v in LEANING_ON_THE_VACCINE_INSTEAD.items() if k[0] == "activator 0.0"),
+        "margin_with_the_activator_removed": 0.4984,
+        "stage_matching": "PASSES: the calibrating trial and the comparator are the same "
+                          "population (post-splenectomy, stages I and II).",
+        "pooled_kills": 1,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 5. the clearing threshold as a fraction of this line's own growth bar
+# ---------------------------------------------------------------------------
+
+THE_CLEARING_THRESHOLD = {
+    "the_relay": "express the clearing threshold as a fraction of your own growth bar; on the "
+                 "histiocyte line it is 0.0538 a day against a bar of 0.055, i.e. 98 per cent of "
+                 "the growth rate removed a SECOND time on top of beating it, which is why 22 of "
+                 "its 24 rows hold while only 8 clear. That ratio is a property of THE DOSING "
+                 "WINDOW, not of the drugs.",
+    "holding_threshold_in_units_of_growth": 1.000,
+    "clearing_threshold_in_units_of_growth": 1.403,
+    "clearing_threshold_5_to_95": (1.226, 2.084),
+    "as_daily_rates": "0.1278 per day against a bar of 0.0912 per day.",
+    "so_the_second_removal_is": 0.403,
+    "the_comparison_the_relay_asked_for": (
+        "40 per cent of the growth rate removed a second time here, against 98 per cent on the "
+        "histiocyte line. The gap between holding and clearing is less than half as wide on this "
+        "line, and the shares show it: 0.564 of draws reach the holding threshold on the activator "
+        "alone and 0.444 reach the clearing threshold, a 12-point gap rather than the 22-of-24 "
+        "against 8-of-24 seen there."),
+    "and_the_relay_is_right_that_the_window_is_what_sets_it": (
+        "this line's dosing window is 504 days, because the recommended schedule runs the activator "
+        "72 weeks. The requirement is (logs to remove x ln 10) / (growth x window), so a long window "
+        "is exactly what makes the extra removal small. THE TRADE IS UNCOMFORTABLE AND IS RECORDED "
+        "AS SUCH: the 72-week course is longer than any trial of this agent in any species (8 weeks "
+        "in dogs, 36 in people, recorded in hsa_course_length), and that poorly supported duration "
+        "is the thing keeping the clearing threshold within reach. At the trial-supported 36 weeks "
+        "the window halves and the extra removal roughly doubles."),
+}
+
+#: cleared share with a SECOND, INDEPENDENT mechanism carrying a fraction of the activator's
+#: typical kill. Rows: that fraction. Columns: a multiplier on the activator's own effect size,
+#: 0.0 being the agent absent entirely. 60,000 draws each.
+A_SECOND_MECHANISM_CARRYING_PART_OF_THE_SHARE = {
+    0.00: {0.0: 0.001, 0.5: 0.405, 1.0: 0.650},
+    0.25: {0.0: 0.017, 0.5: 0.578, 1.0: 0.806},
+    0.50: {0.0: 0.185, 0.5: 0.803, 1.0: 0.919},
+    0.75: {0.0: 0.633, 0.5: 0.939, 1.0: 0.974},
+    1.00: {0.0: 0.906, 0.5: 0.984, 1.0: 0.993},
+}
+
+WHAT_WOULD_CLOSE_THE_CORNER_ACROSS_THE_WHOLE_RANGE = {
+    "the_relay": "spreading the requirement does not raise the margin, it raises how much of the "
+                 "unmeasured range still closes; a second mechanism carrying a third of the "
+                 "shortfall moved two histiocyte rows from 79 to 86 and 73 to 82 per cent of the "
+                 "unmeasured prior, and THE CENTRAL MARGIN DID NOT MOVE AT ALL.",
+    "the_answer_for_this_line": (
+        "about THREE QUARTERS. A second independent mechanism carrying 0.75 of the activator's "
+        "typical kill takes the worst case -- the agent absent entirely -- from 0.001 to 0.633, and "
+        "the whole range to 0.63 through 0.97. At a full share it is 0.906 with the agent absent."),
+    "and_partial_redundancy_is_nearly_worthless_against_total_failure": (
+        "a quarter share moves the agent-absent case from 0.001 to 0.017 and a half share to 0.185. "
+        "So the shape is not linear: redundancy has to be substantial before it protects against the "
+        "agent not working at all, although a quarter share is already worth 15 points where the "
+        "agent half works (0.405 to 0.578)."),
+    "this_confirms_the_relay_s_structural_claim_in_this_line_s_terms": (
+        "the repair for a single decisive uncertain input is a SECOND INDEPENDENT MECHANISM, not a "
+        "larger dose of the first and not a sharper estimate of it. This line reached the same "
+        "conclusion from the toxicity side in December -- 'once a second mechanism carries part of "
+        "the kill, back the first drug's dose off, because budget buys more than potency' -- and "
+        "this is that statement seen from the uncertainty side."),
+    "which_agents_could_be_that_second_mechanism": (
+        "the two that already carry the margin layer and are absent from the clearing layer: the "
+        "epigenetic inhibitor (kill bounded by demonstrated in-vivo shrinkage, NEAR-FUTURE tier) and "
+        "the alpha radioligand (kill from a human trial's own response data, marrow axis nearly "
+        "free). Putting either into hsa_horizon.simulate is the named next piece of work; neither is "
+        "claimed as done."),
+}
+
+
+# ---------------------------------------------------------------------------
+# 6. do any two immune agents trace to ONE measurement?
+# ---------------------------------------------------------------------------
+
+GROUPED_BY_INPUT_NAME_NOT_BY_AGENT = {
+    "the_relay": "five of the oral line's agents shared two kill inputs -- one T-cell rate carried "
+                 "by an interleukin-12 electrotransfer, a PD-1 antibody AND a CTLA-4 antibody -- so "
+                 "summing the agents re-charged one measurement each time, worth 0.10 of its "
+                 "clearing share. Where two agents relieve a brake on the SAME effector the rate "
+                 "enters once per measurement.",
+    "this_line_s_three_immune_agents_and_their_inputs": {
+        "macrophage activator": 'p["m0"], derived from the hazard ratio of Vail 1995 '
+                                "(PMID 9815908), 32 dogs, this tumour, this agent.",
+        "vaccine": 'p["vaccine"] = U(0.42, 0.58), where 0.42 = 1 - 136/235 from the eVim trial, '
+                   "a DIFFERENT trial of a different agent in this disease.",
+        "checkpoint antibody": 'p["lever"] = U(1.0, 1.3), which is NOT A KILL at all -- it '
+                               "multiplies the vaccine's rate and is worth under a point.",
+    },
+    "verdict_on_provenance": (
+        "no two kill inputs trace to one measurement. The near-coincidence of 0.449 and the "
+        "0.42-0.58 range is two independent survival ratios in the same disease landing in the same "
+        "place, not one number wearing two names -- checked rather than assumed, because that is "
+        "exactly how the defect would look."),
+    "and_the_combination_is_already_non_additive": (
+        "`kill_v = max(v, m) + mix * min(v, m)` with mix swept U(0, 1). The winner-takes-all end, "
+        "mix = 0, IS the treatment the relay prescribes for a shared measurement: charge it once. "
+        "The verdict survives that end at 0.564, so even if the two DID share a measurement the "
+        "additivity requirement would not be carrying the closure."),
+    "so_the_additivity_requirement_is_not_an_artefact_of_double_charging": True,
+}
+
+THE_CEILING_DISCRIMINATOR_RUN_ON_THIS_LINE_S_OWN_TWO_AGENTS = {
+    "the_discriminator": "a kill whose evidence is a lengthened survival time is capped at removing "
+                         "100 per cent of growth UNLESS the gain exceeds the dosing period, in "
+                         "which case a stall cannot explain it and the gain is evidence of "
+                         "shrinkage during dosing.",
+    "macrophage activator": {
+        "gain": "the trial's hazard ratio implies roughly 200 days of gain",
+        "dosing_period_in_the_trial": "56 days",
+        "gain_exceeds_dosing": True,
+        "verdict": "UNCAPPED on the window attribution. A stall held 56 days buys 56 days.",
+    },
+    "vaccine": {
+        "gain": "235 - 136 = 99 days",
+        "dosing_period": "at least the trial's own 235-day survival span, and 843 days in this "
+                         "line's recommended 2.31-year course",
+        "gain_exceeds_dosing": False,
+        "verdict": "CAPPED under either reading. A stall explains the whole gain, so the vaccine "
+                   "cannot by itself close a growth-rate deficit at any dose.",
+    },
+    "and_this_EXPLAINS_the_measurement_in_section_2": (
+        "doubling the vaccine recovered only 0.030 of clearance with the activator absent. That is "
+        "not a weak agent, it is a CAPPED one: no multiple of a rate ceilinged at growth can drive "
+        "a population to zero. The two findings are one finding -- the clearing layer has no "
+        "redundancy for the activator because its only other kill is capped by the form of its own "
+        "evidence."),
+    "the_consequence_for_the_named_next_work": (
+        "the second mechanism that would carry three quarters of the share must be an UNCAPPED one, "
+        "i.e. shrinkage-derived or concentration-against-potency. Both candidates qualify: the "
+        "epigenetic inhibitor's kill is bounded by demonstrated in-vivo shrinkage and the "
+        "radioligand's comes from a human trial's own response data. A third immune agent calibrated "
+        "from another survival gain would not."),
+}

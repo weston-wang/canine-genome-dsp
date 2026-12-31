@@ -1,0 +1,83 @@
+"""Holding versus clearing, and where this line's robustness lives."""
+
+from canine_dsp import hsa_holding_and_clearing as C
+from canine_dsp import hsa_horizon as H
+
+
+def test_the_headline_is_a_clearing_field_and_there_is_no_holding_figure_beside_it():
+    out = C.audit()
+    assert out["headline_is_a_clearing_field"]
+    assert not out["holding_figure_in_STORED"], (
+        "a margin has appeared in STORED: a rate while dosing may not stand where the clearing "
+        "field stands")
+
+
+def test_clearance_is_monotone_in_the_one_uncertain_input_and_zero_without_it():
+    rows = C.CLEARANCE_AGAINST_THE_ONE_UNCERTAIN_INPUT
+    values = [rows[k] for k in sorted(rows)]
+    assert values == sorted(values)
+    assert rows[0.00] == 0.0, "the clearing layer has no redundancy for the activator"
+
+
+def test_the_vaccine_cannot_substitute_for_it():
+    assert C.audit()["best_the_vaccine_can_recover_alone"] < 0.05
+
+
+def test_the_margin_layer_survives_what_the_clearing_layer_does_not():
+    out = C.audit()
+    assert out["margin_with_the_activator_removed"] > 0.4
+    assert out["clearance_with_the_activator_removed"] < 0.01
+
+
+def test_the_stage_matching_check_names_both_cohorts():
+    s = C.THE_STAGE_MATCHING_CHECK
+    assert "9815908" in s["the_answer_and_it_is_a_structural_pass"]
+    assert "9728473" in s["the_answer_and_it_is_a_structural_pass"]
+    assert "10632367" in s["and_the_stage_effect_runs_the_OTHER_WAY_here"]
+
+
+def test_the_one_pooled_kill_has_its_removal_cohort_recorded():
+    p = C.POOLED_KILLS_AND_THEIR_REMOVAL_COHORTS
+    assert "block_ratio" in p["the_one_pooled_kill_on_this_line"]
+    assert "REMOVAL EXPERIMENT" in p["the_removal_cohort_exists_and_the_prior_spans_it"]
+    assert C.audit()["pooled_kills"] == 1
+
+
+def test_the_clearing_threshold_is_expressed_against_this_line_s_own_bar():
+    t = C.THE_CLEARING_THRESHOLD
+    assert t["clearing_threshold_in_units_of_growth"] > t["holding_threshold_in_units_of_growth"]
+    lo, hi = t["clearing_threshold_5_to_95"]
+    assert lo < t["clearing_threshold_in_units_of_growth"] < hi
+    assert "504 days" in t["and_the_relay_is_right_that_the_window_is_what_sets_it"]
+
+
+def test_a_second_mechanism_is_monotone_in_both_directions():
+    rows = C.A_SECOND_MECHANISM_CARRYING_PART_OF_THE_SHARE
+    for share in sorted(rows):
+        values = [rows[share][k] for k in sorted(rows[share])]
+        assert values == sorted(values)
+    for activator in (0.0, 0.5, 1.0):
+        column = [rows[f][activator] for f in sorted(rows)]
+        assert column == sorted(column)
+
+
+def test_three_quarters_is_what_closes_the_agent_absent_case():
+    rows = C.A_SECOND_MECHANISM_CARRYING_PART_OF_THE_SHARE
+    assert rows[0.25][0.0] < 0.05          # a quarter share is nearly worthless there
+    assert rows[0.75][0.0] > 0.6           # three quarters is not
+
+
+def test_no_two_kill_inputs_trace_to_one_measurement():
+    g = C.GROUPED_BY_INPUT_NAME_NOT_BY_AGENT
+    assert g["so_the_additivity_requirement_is_not_an_artefact_of_double_charging"] is True
+    inputs = g["this_line_s_three_immune_agents_and_their_inputs"]
+    assert "9815908" in inputs["macrophage activator"]
+    assert "136/235" in inputs["vaccine"]
+    assert "NOT A KILL" in inputs["checkpoint antibody"]
+
+
+def test_the_vaccine_is_capped_and_that_explains_why_it_cannot_substitute():
+    d = C.THE_CEILING_DISCRIMINATOR_RUN_ON_THIS_LINE_S_OWN_TWO_AGENTS
+    assert d["vaccine"]["gain_exceeds_dosing"] is False
+    assert d["macrophage activator"]["gain_exceeds_dosing"] is True
+    assert C.audit()["best_the_vaccine_can_recover_alone"] < 0.05

@@ -4787,3 +4787,69 @@ say which of its width is ignorance about one dog and which is variation across 
 line's priors mix the two (growth from a cohort spread, the activator's hazard ratio from a trial's
 sampling distribution). Named, not wired in, because separating them changes what every figure in
 the record means.
+
+## Holding versus clearing, and where this line's robustness actually lives (2026-12-31)
+
+Module `hsa_holding_and_clearing` (11 tests). The most consequential pass of the night.
+
+**The clearing field is already the headline.** `hsa_horizon.STORED` carries `tumour_died_out`,
+which is `(visible + invisible == 0) & ~relapsed`, and holds no margin at all. This line reached
+that in December by constraint rather than by audit: the whole-course toxicity gate means no agent
+can run ten years inside the budget, so a path must clear and stop. The holding figures live in
+`hsa_optimize`'s margins and are reported as the conjunction, so both are in the record.
+
+**But all of the programme's redundancy is in the layer that does not produce the headline, and
+that is the severe finding.** Clearance against a multiplier on the macrophage activator's effect
+size: **0.000 / 0.189 / 0.403 / 0.539 / 0.650 / 0.738** at 0, 0.25, 0.5, 0.75, 1.0, 1.25. Clearance
+is **zero with the agent removed**. Doubling the vaccine recovers 0.030. Meanwhile the worst-clone
+margin is **+0.4984 with the same agent removed entirely**, because `_worst_margin` carries the
+epigenetic inhibitor and the radioligand and `simulate` carries neither. The two agents that make
+the margin robust to the activator are not in the simulation that produces the quoted clearance
+share. C2 was always the decisive condition; the magnitude is new, and it is not "a sixth of the
+space is open" but "clearance is zero without this agent".
+
+**The clearing threshold, against this line's own bar.** Holding needs 1.000 of growth removed;
+clearing needs **1.403** (5–95%: 1.226–2.084), i.e. 0.1278/day against a bar of 0.0912/day, so 40%
+of the growth rate removed a second time, against the histiocyte line's 98%. Holding share 0.564
+and clearing share 0.444 on the activator alone, a 12-point gap. The ratio is set by the dosing
+window, as relayed, and **the trade is uncomfortable**: this line's 504-day window is what keeps the
+extra removal small, and that 72-week course is longer than any trial of the agent in any species.
+At the trial-supported 36 weeks the window halves and the extra removal roughly doubles.
+
+**What would close the corner across the whole range: about three quarters.** A second independent
+mechanism carrying 0.75 of the activator's typical kill takes the agent-absent case from 0.001 to
+**0.633** and the whole range to 0.63–0.97; a full share gives 0.906. A quarter share is nearly
+worthless against total failure (0.017) though worth 15 points where the agent half works. So the
+repair is a second independent mechanism, not more dose and not a sharper estimate — which is this
+line's own December finding ("once a second mechanism carries part of the kill, back the first
+drug's dose off") seen from the uncertainty side instead of the toxicity side.
+
+**No two kill inputs trace to one measurement, checked rather than assumed.** The activator's rate
+is Vail 1995's hazard ratio (PMID 9815908), the vaccine's is `1 - 136/235` from the eVim trial, and
+the checkpoint antibody is not a kill at all. The near-coincidence of 0.449 with the 0.42–0.58 range
+is two independent survival ratios landing in the same place. And the combination is already
+non-additive, with the winner-takes-all end of the `mix` sweep being exactly the charge-it-once
+treatment; the verdict survives there at 0.564, so the additivity requirement is not an artefact of
+double charging.
+
+**The ceiling discriminator, run on this line's own two immune agents, and it explains the
+redundancy result.** The activator's gain exceeds its 56-day dosing window, so a stall cannot
+explain it and its kill is **uncapped**. The vaccine's gain is 99 days against a dosing period of at
+least 235, so a stall explains all of it and its kill is **capped** at removing 100% of growth. That
+is why doubling it recovered 0.030: no multiple of a ceilinged rate can drive a population to zero.
+The two findings are one finding. It also constrains the named next work — the second mechanism must
+be shrinkage-derived or concentration-against-potency, which both candidates are, and a third immune
+agent calibrated from another survival gain would not be.
+
+**Stage matching passes structurally.** The activator's calibrating trial enrolled 32 dogs "without
+gross evidence of metastases" after splenectomy, stratified by clinical stage (PMID 9815908) — the
+same population as the newly anchored comparator (PMID 9728473) and the same population the model
+simulates. This is an adjuvant disease model throughout, so there is no stage at which a strength
+measured in sicker dogs is applied. Within Vail's trial stage I dogs outlived stage II (p = 0.017),
+which is prognostic rather than an interaction; the interaction is evidenced only in the other
+tumour. So where a stage mismatch exists it favours the early-detected dog.
+
+**One pooled kill.** `block_ratio ~ U(1.5, 2.6)` scores doxorubicin and eBAT as one quantity. A
+removal cohort exists and the prior spans it: the low end is approximately the doxorubicin-alone
+ratio. Unresolved: harm is charged per agent while kill is charged to the pair, so no per-agent
+benefit-to-harm ratio can be computed inside the block.
