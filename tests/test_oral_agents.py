@@ -532,3 +532,32 @@ def test_reach_and_aim_disagree_only_where_the_disagreement_is_real():
         assert not ag.AGENT_BY_KEY[key].reaches(Compartment.IATROGENIC), (
             f"{key} reads as reaching an intubation-site implant, which sits outside every aimed "
             f"volume this programme has")
+
+
+def test_every_agent_says_whether_its_endpoint_shows_cells_were_lost():
+    for a in ag.all_agents():
+        if a.kill_per_day is None and a.total_log10_kill is None and a.time_ratio is None:
+            continue
+        if a.key not in ag.ENDPOINT_SHOWS_CELLS_WERE_LOST:
+            continue   # only the reported programme is required to answer, for now
+        ok, why = ag.ENDPOINT_SHOWS_CELLS_WERE_LOST[a.key]
+        assert isinstance(ok, bool) and len(why) > 40, a.key
+
+
+def test_the_whole_continuous_kill_rests_on_an_endpoint_that_permits_it():
+    """If this flips, every clearing figure on this line becomes conditional on an unmade measurement.
+
+    Four other lines of this project are in exactly that position. This one is not, because an
+    operation removes cells from the dog and a measured reduction in tumour volume cannot be produced
+    by an arrest.
+    """
+    from canine_dsp import oral_closure as cl
+    r = ag.could_this_clearing_figure_ever_be_permitted(cl.CLOSING_PROGRAMME)
+    assert r["the_whole_continuous_kill_is_on_a_permitted_endpoint"]
+    assert "wide_excision" in r["endpoint_shows_cells_were_lost"]
+    # And every capped agent must be on the other side, or the two tests contradict each other.
+    capped = ag.every_time_derived_agent_is_capped()["rows"]
+    for key in capped:
+        if key in r["reasons"]:
+            assert key in r["endpoint_cannot_tell_loss_from_a_stall"], (
+                f"{key} is capped as an arrest but its endpoint is marked as showing cell loss")

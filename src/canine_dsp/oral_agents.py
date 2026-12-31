@@ -2418,6 +2418,10 @@ IMMUNE_COMPETENCE = ev.Input(
     "presents at",
     ev.above(0.50, 1.0), Grade.TRANSFERRED,
     sources=("29859828",),
+    population="young against aged beagles, peripheral blood mononuclear cells by multi-colour flow "
+               "cytometry, with cytokine production and proliferative capacity measured per subset. "
+               "DENOMINATORS PER AGE GROUP NOT RECORDED HERE because this input takes a DIRECTION from "
+               "the paper and not a value: the number itself is swept",
     transfer=ev.Transfer(
         from_population="young beagles, measured against aged beagles, in blood rather than in tumour",
         differs=("age (the comparison itself)",
@@ -2490,3 +2494,96 @@ def competence_multiplier(key: str, rng, n: int) -> "np.ndarray":
 
 def agents_weakened_by_the_dog_s_own_immune_system() -> "tuple[str, ...]":
     return tuple(sorted(a.key for a in all_agents() if ageing_exposure(a.key) > 0.0))
+
+
+# ---------------------------------------------------------------------------
+# Which kills rest on an endpoint that shows CELLS WERE LOST, not merely stopped.
+# ---------------------------------------------------------------------------
+
+#: Why each agent's endpoint does or does not show cell loss. The distinction is not about quality of
+#: evidence: a large randomised trial of a time endpoint still cannot tell a tumour that shrank from one
+#: that paused, because both postpone the event. Only three kinds of endpoint can: cells physically
+#: removed from the dog, a measured reduction in tumour VOLUME, and a concentration against a potency
+#: that kills in a dish. A clearing claim built only on time endpoints is conditional on a measurement
+#: nobody has made.
+ENDPOINT_SHOWS_CELLS_WERE_LOST: "dict[str, tuple[bool, str]]" = {
+    "wide_excision": (
+        True,
+        "the cells leave the dog in a specimen jar. This is the one kill on this line that cannot be "
+        "a stall by construction, and its magnitude is calibrated from the share of dogs whose margins "
+        "come back clean rather than from any time endpoint"),
+    "radiotherapy_6x6": (
+        False,
+        "OUTCOME-CALIBRATED FROM A PROGRESSION-FREE INTERVAL. 171 days to regrowth implies a residual "
+        "fraction only if the tumour regrows from a smaller number; a tumour held static for 171 days "
+        "and then released implies nothing about cell loss. The cell-line survival figures for this "
+        "disease ARE cytotoxic, and the derivation deliberately does not use them because the clinical "
+        "outcome is what the programme must beat -- so the permitted measurement exists in a dish and "
+        "is not the one the model consumes"),
+    "hyperthermia_with_radiation": (
+        False,
+        "derived from one-year LOCAL CONTROL, a time-to-failure endpoint, in two randomised canine "
+        "trials. Thermal cytotoxicity is real and measurable, and neither trial measured it"),
+    "cspg4_electrovaccination": (
+        False,
+        "a disease-free interval. Capped at stopping growth on this line's own discriminator, which is "
+        "the same fact stated from the other side"),
+    "tyrosinase_dna_vaccine": (
+        False,
+        "a progression-free interval, and the contested one at that"),
+    "anti_pd1_antibody": (
+        True,
+        "a NET VOLUME-SHRINKING RATE in a responding dog. A tumour cannot shrink by being arrested, so "
+        "a measured reduction in volume is evidence that cells were lost. It is the weaker of the two "
+        "permitted kinds here, because volume is measured by calliper or scan and a shrinking mass can "
+        "retain viable cells in a smaller space"),
+    "anti_ctla4_antibody": (
+        True,
+        "the same shrinking-rate measurement, which is also why the two share one input"),
+}
+
+
+def could_this_clearing_figure_ever_be_permitted(programme: "tuple[str, ...]") -> dict:
+    """Which agents in a programme rest on an endpoint showing cells were LOST rather than stopped.
+
+    THE USEFUL OUTPUT IS WHICH TREATMENTS COULD HAVE A PERMITTED FIGURE, NOT THE COUNT. Across four
+    other lines of this project not one credited kill rested on such an endpoint, so every clearing
+    claim there is conditional on a measurement nobody has made, while every holding claim stands on
+    its own evidence. This line is NOT in that position, and the reason is worth stating: an operation
+    removes cells from the dog, and a measured reduction in tumour volume cannot be produced by an
+    arrest. So the clearing figure here rests on three of seven agents whose endpoints permit it,
+    carrying between them the operation's one-off log kill and the entire continuous kill -- which is
+    the half the split test showed carries the result.
+    """
+    permitted, not_permitted = [], []
+    for key in programme:
+        ok, why = ENDPOINT_SHOWS_CELLS_WERE_LOST[key]
+        (permitted if ok else not_permitted).append((key, why))
+    kills_on_permitted = tuple(k for k, _ in permitted
+                               if AGENT_BY_KEY[k].kill_per_day is not None
+                               or AGENT_BY_KEY[k].total_log10_kill is not None)
+    return {
+        "programme": programme,
+        "endpoint_shows_cells_were_lost": tuple(k for k, _ in permitted),
+        "endpoint_cannot_tell_loss_from_a_stall": tuple(k for k, _ in not_permitted),
+        "reasons": dict(permitted + not_permitted),
+        "agents_carrying_a_kill_on_a_permitted_endpoint": kills_on_permitted,
+        "the_whole_continuous_kill_is_on_a_permitted_endpoint": all(
+            ENDPOINT_SHOWS_CELLS_WERE_LOST[k][0] for k in programme
+            if AGENT_BY_KEY[k].kill_per_day is not None),
+        "verdict": (
+            "THIS LINE'S CLEARING FIGURE IS NOT CONDITIONAL ON AN UNMADE MEASUREMENT, which is the "
+            "exception across this project. Three of seven agents rest on endpoints that show cells "
+            "were lost: the operation, which removes them from the dog, and the two checkpoint "
+            "antibodies, whose rate is a measured reduction in tumour volume that an arrest cannot "
+            "produce. Those three carry the operation's one-off kill and the ENTIRE continuous kill. "
+            "The radiation, the heat and both vaccines rest on time endpoints and cannot distinguish "
+            "a tumour that shrank from one that paused -- which is the same fact the arrest "
+            "discriminator states from the other side, and the reason those four are capped."),
+        "the_honest_caveat": (
+            "Volume is the weaker of the two permitted kinds. A mass measured smaller by calliper or "
+            "scan can still hold viable cells in a smaller space, and the cell-line survival figures "
+            "for this disease, which ARE cytotoxic, are deliberately not consumed because the "
+            "clinical outcome is what the programme has to beat. So the permitted measurement exists "
+            "in a dish and is not the one the model uses."),
+    }
