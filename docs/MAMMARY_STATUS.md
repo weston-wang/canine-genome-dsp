@@ -2359,3 +2359,23 @@ safer still: `T` is **cancer-specific** survival, so competing deaths are alread
 **fitted exponential component** — the dogs the operation did not cure — so the cure plateau is out too.
 This answers the question entry 30 left open: of the two numbers, the kills were read off the wrong one
 and the growth bar is read off the right one.
+
+**Addendum to the thirtieth entry (2026-12-31) — the direction was questioned and the algebra settles it.**
+A relay read the rule backwards, as "a comparator too short to contain a tail has no tail to remove, so
+it is exactly where the correction does NOT bite". The algebra says the opposite, and it is one line.
+Removing a tail of fraction *f* multiplies an arm by (1−*f*). If **both** arms shrink,
+κ = 1 − T₀(1−f)/(T(1−f)) = 1 − T₀/T — **the (1−f) cancels exactly**, so a tail in both arms is harmless.
+The correction bites only when one arm shrinks and the other cannot, which is precisely the case of a
+**short comparator** against a long treated arm. The relay's own anchor supports this rather than
+contradicting it: a dog dead at 44 days has no room for a tail while a long-surviving dog spends 58% of
+its time after relapse, and that asymmetry *is* the mechanism. The accompanying claim that "the
+correction bit on the agent whose figure came from the longer-surviving cohort" is contradicted by the
+numbers — the COX-2 figure has both the shorter comparator (63 against 579 days) and the shorter treated
+arm (570 against 788). **The record stands as written.**
+
+One genuine limitation did surface, and it runs toward the programme. The cancellation is exact only if
+the tail is the same *fraction* of each arm; since the tail grows with the survival, a treated arm
+living 788 days plausibly spends a larger share after relapse than a comparator living 579, in which
+case the vaccine's kill also falls, by less than the COX-2 figure. Applying one fraction to both arms is
+the neutral choice and is therefore slightly generous to the vaccine. No same-dogs pair exists in this
+disease to resolve it, so it is stated on the face of the code rather than swept into the figure.

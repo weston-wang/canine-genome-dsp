@@ -399,6 +399,13 @@ def what_the_post_relapse_tail_does(tail: float = 0.58) -> dict:
         # factor to one in exactly that case. 63 days from surgery to death leaves no room for a
         # disease-free interval plus a post-relapse course, so only the treated arm is shortened.
         short = t0 < 120.0
+        # ONE LIMITATION OF THIS TREATMENT, AND IT RUNS TOWARD THE PROGRAMME. The cancellation in
+        # the both-arms-long case is exact only if the tail is the SAME FRACTION of each arm. The
+        # tail grows with the survival, so a treated arm living 788 days plausibly spends a larger
+        # fraction after relapse than a comparator living 579. If so the vaccine's kill also falls,
+        # by less than the COX-2 figure. Applying one fraction to both arms is the neutral choice
+        # and is therefore slightly generous to the vaccine; no same-dogs pair exists here to
+        # resolve it, so it is stated rather than swept into the figure.
         t0_dfi = t0 if short else t0 * (1.0 - tail)
         t1_dfi = t1 * (1.0 - tail)
         off_relapse = max(0.0, 1.0 - t0_dfi / t1_dfi)
