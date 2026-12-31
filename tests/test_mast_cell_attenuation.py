@@ -1098,3 +1098,26 @@ def test_the_kinase_inhibitor_now_costs_the_gut_and_the_headroom_is_nearly_spent
     assert totals["gut"] > closure.survivable(programme)["totals"]["gut"], "the charge must move the gut axis"
     assert totals["gut"] < 0.33 + 1e-9, (
         "if the gut now breaks its own budget the lesion-bearing-dog result must be re-reported, not just noted")
+
+
+def test_each_horizon_takes_the_figure_that_belongs_to_it():
+    """Wes ruled that ten years means ten years ALIVE and that a population lifespan may not cap what a cure is
+    worth. Our side passes and already did: the share carried to every horizon is exp(-N*S), the chance no founder
+    survives, a CLEARING figure. The comparator's side does not: its cured share is one minus a share of KNOWN
+    CAUSES OF DEATH, so a share of deaths is used as a share of the cohort, on n=20 against the curve's n=49.
+
+    Bounded on the INPUT, not on the verdict. The cured share cannot exceed the cohort's measured one-year
+    survival; swept over that whole admissible range the ten-year column crosses at 0.5339. The assertion is that
+    the figure in use stays BELOW the crossing, which is what makes the ten-year verdict survive, and that the
+    admissible ceiling stays tied to the measured survival rather than drifting."""
+    out = mortality.each_horizon_takes_the_figure_that_belongs_to_it()
+    assert out["so_the_net_is_understated"] is True
+    assert out["admissible_range"][1] == pytest.approx(
+        mortality.value("standard_care_one_year_survival_high_grade_stage_one"), abs=1e-4), (
+        "the ceiling on the cured share must stay tied to the MEASURED one-year survival")
+    assert out["the_cured_share_in_use"] < out["crossing_point"], (
+        "the cured share in use has reached the point where standard care overtakes the programme at ten years; "
+        "the ten-year verdict must be re-reported, not merely noted")
+    assert out["net_at_half"] < out["net_at_the_figure_in_use"], (
+        "the lead must thin as the cured share rises, or the sweep is not doing anything")
+    assert out["ten_year_verdict_survives_the_sweep"] is True

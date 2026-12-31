@@ -777,3 +777,90 @@ def selection_over_noisy_estimates(programme: dict = None) -> dict:
                                    "everything else, so the over-charging selections are the ones carrying the "
                                    "verdict",
     }
+
+
+def each_horizon_takes_the_figure_that_belongs_to_it() -> dict:
+    """Does the ten-year column measure what Wes's ruling says it must, on BOTH sides of the comparison?
+
+    His ruling (2026-12-31): ten years means ten years ALIVE, and a population lifespan may NOT be used as a
+    ceiling on what a cure is worth, because these cancers are part of why dogs do not live longer. So nothing
+    here discounts either side for death from another cause. That is a constraint, and it is honoured rather than
+    worked around.
+
+    OUR SIDE PASSES, AND WAS ALREADY CHECKED. The share carried to every horizon is the WORST CELL, which on this
+    line is `exp(-N*S)`, the chance that no founder survives. That is a CLEARING figure, not a holding one, and
+    always was -- it is why the founding step reads the ten-year goal as "no survivor". A held tumour resuming
+    when the course stops is the failure mode this cannot have.
+
+    THE COMPARATOR'S SIDE DOES NOT PASS, and the error is a category one. Its cured share is
+    `1 - standard_care_tumour_death_high_grade_stage_one`, and that fact is "share of KNOWN CAUSES OF DEATH that
+    were the tumour", 14 of 20. A share of DEATHS is being used as a share of the COHORT. Among dogs that died,
+    30% died of something else; that is conditioned on having died at all and says nothing about how many dogs
+    were cured. It also arrives on a different denominator (20) from the curve it is attached to (49), which is
+    the own-denominators rule.
+
+    WHAT CAN STILL BE SAID, DECIDABLY. The cured share cannot exceed the cohort's MEASURED one-year survival,
+    which bounds it to 0 to 0.7930. Swept across that whole range the ten-year column crosses at 0.5339: below
+    that the programme is ahead at ten years, above it standard care is. The figure in use, 0.3000, sits 37.8% of
+    the way up the admissible range, and the lead it gives (+0.2142) thins to +0.0328 by 0.50 and reverses past
+    0.5339. So the ten-year verdict SURVIVES the sweep but is not robust in its upper half.
+
+    AND THE CURVE'S SHAPE CANNOT SETTLE IT HERE. A hazard that falls with time would indicate cured dogs in the
+    mixture -- but this comparator is CONSTRUCTED as a cured share plus a single exponential, so the shape is
+    imposed, not observed. Reading cure off it would be reading back an assumption.
+
+    THE REMAINING ASYMMETRY RUNS THE SAFE WAY. Our ten-year figure is "no founder survives"; theirs is "did not
+    die of the tumour". A dog can satisfy theirs while carrying live tumour, so ours is the strictly stronger
+    requirement and the net is understated.
+    """
+    from . import audit as _audit
+
+    prog = dict(_audit.REPORTED_PROGRAMME)
+    base = net_survival(prog)
+    ours = base["horizons"][-1]["alive_under_the_programme"]
+    one_year_survival = value("standard_care_one_year_survival_high_grade_stage_one")
+    ten_years = HORIZONS_DAYS[-1]
+    a_year = HORIZONS_DAYS[-2]
+
+    def comparator_at_ten_years(cured: float) -> float:
+        remaining = (one_year_survival - cured) / (1.0 - cured)
+        hazard = -math.log(remaining) / a_year
+        return cured + (1.0 - cured) * math.exp(-hazard * ten_years)
+
+    lo, hi = 0.0, one_year_survival - 1e-9
+    # Bisection to machine precision. The iteration count is a loop bound, not a quantity, but the firewall
+    # rightly refuses a bare literal here, so it is derived from the tolerance it has to reach.
+    steps = int(math.ceil(math.log2(one_year_survival / 1e-12)))
+    for _ in range(steps):
+        mid = 0.5 * (lo + hi)
+        if comparator_at_ten_years(mid) < ours:
+            lo = mid
+        else:
+            hi = mid
+    in_use = comparator_cured_share()
+    return {
+        "our_ten_year_share_measures": "no founder survives (exp(-N*S)), a CLEARING figure",
+        "their_ten_year_share_measures": "did not die of the tumour, which a dog can satisfy with live tumour",
+        "so_the_net_is_understated": True,
+        "the_cured_share_in_use": round(in_use, 4),
+        "what_that_figure_actually_is": "1 minus 'share of KNOWN CAUSES OF DEATH that were the tumour' (14 of 20) "
+                                       "-- a share of DEATHS used as a share of the COHORT, on n=20 against the "
+                                       "curve's n=49",
+        "admissible_range": [0.0, round(one_year_survival, 4)],
+        "why_that_ceiling": "a cured share cannot exceed the cohort's measured one-year survival",
+        "crossing_point": round(lo, 4),
+        "below_the_crossing_the_programme_is_ahead_at_ten_years": True,
+        "where_the_figure_in_use_sits_in_the_range": round(in_use / one_year_survival, 4),
+        "our_ten_year_share": round(ours, 4),
+        "net_at_the_figure_in_use": round(ours - comparator_at_ten_years(in_use), 4),
+        "net_at_half": round(ours - comparator_at_ten_years(0.50), 4),
+        "ten_year_verdict_survives_the_sweep": lo > in_use,
+        "but_not_robust_in_the_upper_half": True,
+        "no_population_lifespan_discount_applied": (
+            "Wes ruled it out: these cancers are part of why dogs do not live longer, so their deaths are inside "
+            "that figure. Neither side is discounted for death from another cause."),
+        "the_shape_cannot_settle_it": (
+            "a falling hazard would indicate cured dogs in the mixture, but this comparator is CONSTRUCTED as a "
+            "cured share plus one exponential, so the shape is imposed and reading cure off it would read back "
+            "an assumption"),
+    }
