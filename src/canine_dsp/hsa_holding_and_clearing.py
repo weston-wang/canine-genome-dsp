@@ -367,3 +367,28 @@ THE_TWO_CANDIDATES_CLASSIFIED = {
         "already carries, so a 0.75 share would not be the oral line's double charge. The objection "
         "that stands is the evidence kind, not shared provenance."),
 }
+
+
+# ---------------------------------------------------------------------------
+# 8. the toxicity cap, checked against the standing instruction
+# ---------------------------------------------------------------------------
+
+THE_CAP_IS_THE_ONE_WES_SET = {
+    "the_relay": "the lymph node line's organ axis counts as fully spent at an event rate of 50 per "
+                 "cent, while this project's standing instruction is ONE SERIOUS EVENT IN THREE, and "
+                 "the coded value is the more generous of the two and sits under every margin.",
+    "this_line_s_value": 0.33,
+    "where": "hsa_optimize.BUDGET, hsa_toxicity.BUDGET and hsa_horizon.BUDGET, all three at 0.33.",
+    "verdict": "PASSES. The breach is absent here; the cap is the instruction. Pinned by a test so "
+               "that a later change to any of the three has to be deliberate.",
+    "and_the_conversion_does_not_hide_a_second_divisor": (
+        "a load on this line is a PROBABILITY of a serious event over the course, "
+        "`1 - (1 - rate) ** (days / 28)`, compared against 0.33. A measured rate is not divided by a "
+        "separate cap constant, so there is no second place for a more generous value to sit."),
+    "the_0_5_that_does_appear_and_what_it_is": (
+        "`rng.uniform(0.0, 0.5)` for harm rows with no event count, and the matching 'swept 0-0.5' "
+        "note on the lomustine marrow row. That is the top of a sweep over an UNMEASURED RATE, not a "
+        "cap -- a different quantity. It is already on this line's record as the retired flat method "
+        "that stays live for the 240-schedule search, and as generous relative to the "
+        "class-at-MTD anchor of 0.25 that replaced it elsewhere."),
+}

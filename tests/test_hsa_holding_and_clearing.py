@@ -91,3 +91,12 @@ def test_neither_candidate_second_mechanism_qualifies_as_derived_today():
     assert c["epigenetic inhibitor (KDM2B / GSK-J4)"]["kind"] == "RESPONSE-DERIVED"
     assert "NEITHER DOES" in C.THREE_KINDS_OF_EVIDENCE_NOT_TWO[
         "and_it_overturns_what_this_module_said_an_hour_ago"]
+
+
+def test_the_toxicity_cap_is_one_serious_event_in_three_in_every_module():
+    from canine_dsp import hsa_optimize, hsa_toxicity
+    for module in (hsa_optimize, hsa_toxicity, H):
+        assert module.BUDGET == 0.33, (
+            f"{module.__name__}.BUDGET is {module.BUDGET}: the project's standing instruction is "
+            "one serious event in three, and a looser cap sits under every margin")
+    assert C.THE_CAP_IS_THE_ONE_WES_SET["this_line_s_value"] == 0.33

@@ -4877,3 +4877,12 @@ against achievable unbound exposure for the inhibitor, which is the method the h
 shared-measurement objection does *not* apply to either candidate: one acts on DNA repair inside the
 tumour cell and the other is ionising radiation, so neither traces to an effector measurement the
 activator carries. The objection that stands is the kind of evidence, not its provenance.
+
+### The toxicity cap, checked (2026-12-31)
+
+`hsa_optimize.BUDGET`, `hsa_toxicity.BUDGET` and `hsa_horizon.BUDGET` are all **0.33**, so this line
+uses the cap Wes set rather than the looser 0.5 found elsewhere, and the loads are probabilities of a
+serious event over the course compared against it rather than rates divided by a separate constant —
+there is no second place for a more generous value to sit. Pinned by a test. The 0.5 that does appear
+is the top of a sweep over an unmeasured event rate (the lomustine marrow row and the uncounted-row
+sweep), which is a different quantity and already on the record as the retired flat method.
