@@ -655,6 +655,10 @@ class Input:
     applies_to: tuple[str, ...] = ("all",)
     direction: str = ""             # required for every transfer and every class assumption
     bound: str = ""                 # "floor" | "ceiling" | "" (two-sided)
+    # For a HARM rate: how many days the published rate already covers. The toxicity engine
+    # compounds a per-cycle rate over the course; a rate that already covers a year must not be
+    # compounded over thirteen cycles of itself. 0 means "per 28-day cycle", the default.
+    period_days: int = 0
     event_kind: str = ""            # required for role == HARM
     derivation: str = ""            # required for grade == DERIVED
     note: str = ""

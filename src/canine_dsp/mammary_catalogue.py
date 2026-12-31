@@ -86,6 +86,11 @@ class Agent:
     # borrowed from sicker dogs is visible here and not only in the ledger.
     harms: tuple[tuple[str, ...], ...] = ()
     days: int = 0                       # days of the course it runs for
+    # General anaesthetics this agent needs. A radiation COURSE is not one episode: a dog is
+    # anaesthetised for every fraction. An agent given during another agent's operation declares 0
+    # and says so, so that the same anaesthetic is never charged twice either.
+    anaesthetic_episodes: int = 0
+    episodes_key: str = ""              # a ledger key where the count is itself an input
     only_at_sites: tuple[str, ...] = ()          # a local agent acts only where it is put
     only_in_stages: tuple[str, ...] = ()
     # (route key, why it is exempt) or (route key, why, sites the exemption is limited to).
@@ -185,7 +190,7 @@ AGENTS: tuple[Agent, ...] = (
           "procedure", ONE_OFF, "surgery.log_kill_complete_margin",
           harms=((WHOLE_DOG, "harm.operative_death"), (WHOLE_DOG,
                  "harm.anaesthetic_death_per_episode"), (SKIN, "harm.wound_complication")),
-          days=1,
+          days=1, anaesthetic_episodes=1,
           only_at_sites=("operated field", "remaining glands, same side",
                          "glands of the other side", "skin lymph vessels over the chain",
                          "superficial inguinal node", "axillary node", "sternal node"),
@@ -199,7 +204,7 @@ AGENTS: tuple[Agent, ...] = (
           es.RADIATION, EXISTS_TODAY, "procedure", HAZARD_RATIO, "kill.radiation_node_positive",
           harms=((SKIN, "harm.radiation_field_serious"), (LUNG, "harm.radiation_field_serious"),
                  (WHOLE_DOG, "harm.anaesthetic_death_per_episode")),
-          days=21, only_in_stages=("stage IIIA", "stage IIIB"),
+          days=21, episodes_key="procedure.radiation_fractions", only_in_stages=("stage IIIA", "stage IIIB"),
           only_at_sites=("operated field", "remaining glands, same side",
                          "skin lymph vessels over the chain", "superficial inguinal node",
                          "axillary node", "sternal node"),
@@ -365,7 +370,7 @@ AGENTS: tuple[Agent, ...] = (
           "kill.high_dose_with_stem_cell_support",
           harms=((WHOLE_DOG, "harm.transplant_death"), (MARROW, "harm.transplant_death"),
                  (GUT, "harm.cytotoxic_gut_per_cycle")),
-          days=30,
+          days=30, anaesthetic_episodes=2,
           what_it_is="Apheresis of CD34+ cells after high-dose cyclophosphamide and G-CSF, then "
                      "myeloablative treatment and reinfusion. Performed in 39 dogs with lymphoma "
                      "at a veterinary teaching hospital, so the procedure exists in this species.",

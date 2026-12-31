@@ -85,6 +85,17 @@ def draw_shared(rng: np.random.Generator, n: int = 20000) -> Draw:
     )
 
 
+def _not_cured_by_the_operation(rng: np.random.Generator, n: int, stage: str) -> np.ndarray:
+    """Which drawn dogs still carry disease after a complete excision, at this stratum's own rate.
+
+    The cure fraction is the one the net-survival half already fits from this disease's published
+    cancer-specific survival, so the two halves now read the same number instead of disagreeing.
+    """
+    from canine_dsp import mammary_net_survival as _ns
+    pi = float(_ns.SURGERY_ALONE[stage].cure_fraction)
+    return rng.random(n) >= pi
+
+
 def access_at(agent: cat.Agent, site_key: str, rng: np.random.Generator, n: int) -> np.ndarray:
     """How much of the agent reaches that site, relative to a freely perfused one."""
     s = st.site(site_key)
@@ -160,21 +171,60 @@ def _one_off_logs(agent: cat.Agent, rng: np.random.Generator, n: int) -> np.ndar
 #: brain or marrow. Access to those sites is measured, separately and per barrier class -- but
 #: access and response are two different halves of distant credit, and until now they were treated
 #: alike: access was scaled per site and the RESPONSE was carried over whole.
-DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED = (
-    "bone", "bone marrow", "brain substance", "linings of the brain and cord, and their fluid",
-    "eye, uveal tract", "heart", "joint lining", "adrenal gland", "kidney", "urinary bladder",
-    "skeletal muscle", "spleen", "liver", "lung", "intestine", "pleural space", "blood",
-    "distant skin and the fat under it",
-)
+#: Agents whose one-off log-kill is ALREADY inside `nh.residual_burden_log10`, and must therefore
+#: not be applied to it a second time. See the note where this is enforced.
+ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN = ("mastectomy",)
+
+#: The site each agent's kill or access figure WAS MEASURED AT. `WHOLE_DOG_CALIBRATION` means the
+#: figure is a whole-dog outcome in an adjuvant arm after a complete operation -- the endpoint
+#: counts the dog, and the way a dog in that arm fails IS distant disease, so a distant shortfall
+#: is already inside the number and must not be charged again.
+#:
+#: WHY THIS REPLACED A BLANKET DISCOUNT. The first version of this check halved the credit at
+#: every distant site for every agent. That is wrong in both directions at once: it charges the
+#: whole-dog calibrations a discount their own trials already contain, and it lets a genuinely
+#: site-specific figure travel to a different compartment at only half price. The question is not
+#: whether a site is distant. It is whether THE SITE THE NUMBER WAS MEASURED AT IS THE SITE IT IS
+#: BEING CREDITED AT.
+WHOLE_DOG_CALIBRATION = "the whole dog, in an adjuvant arm after a complete operation"
+
+KILL_MEASURED_AT = {
+    "mastectomy": "operated field",
+    "bed_gene_transfer": "operated field",
+    "chest_wall_radiation": "operated field",
+    "zoledronate": "bone",
+    # Resected human brain metastases. Already a CEILING (a deposit big enough to resect enhances
+    # with gadolinium, and enhancement is the barrier already broken); on top of that it is a
+    # measurement in brain SUBSTANCE and says nothing about the coverings, the fluid, bone or any
+    # perfused organ, which is where this agent was being credited at full strength.
+    "lapatinib": "brain substance",
+}
+
+
+def measurement_site_of(agent_key: str) -> str:
+    """Where this agent's figure was measured. Unlisted agents are whole-dog calibrations."""
+    return KILL_MEASURED_AT.get(agent_key, WHOLE_DOG_CALIBRATION)
+
+
+def crosses_compartments(agent_key: str, site_key: str) -> tuple[bool, str]:
+    """Is this agent's figure being credited somewhere other than where it was measured?"""
+    at = measurement_site_of(agent_key)
+    if at == WHOLE_DOG_CALIBRATION:
+        return False, ("calibrated on whole-dog survival in an arm whose failure mode IS distant "
+                       "disease, so the distant shortfall is already inside the calibration and "
+                       "charging it again would charge it twice")
+    if at == site_key:
+        return False, f"credited at {site_key!r}, the site it was measured at"
+    return True, f"measured at {at!r} and credited at {site_key!r}"
 
 
 def _kill_profile(programme: tox.Programme, site_key: str, rng: np.random.Generator,
                   d: Draw, defeated: tuple[str, ...], stage: str,
-                  distant_credit: float = 1.0,
+                  cross_compartment_credit: float = 1.0,
                   ) -> tuple[np.ndarray, np.ndarray, dict, int]:
     """Per-agent effective kappa at this site, the one-off logs, and the course length.
 
-    `distant_credit` scales the RESPONSE half of the credit at a site where no trial on this
+    `cross_compartment_credit` scales the RESPONSE half of the credit at a site where no trial on this
     disease measured a response, leaving the access half as measured. 1.0 is the reading this line
     has used throughout; 0.5 is the reading a sibling line adopted after finding the same fault,
     and it can only make a verdict worse here, never better.
@@ -196,11 +246,21 @@ def _kill_profile(programme: tox.Programme, site_key: str, rng: np.random.Genera
         # The RESPONSE half of distant credit. Access is already in `acc`, measured per barrier
         # class; this is the separate question of whether the agent's measured EFFECT was ever
         # measured against a deposit at this site, and for every distant site it was not.
-        response = (distant_credit
-                    if site_key in DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED else 1.0)
+        crosses, _ = crosses_compartments(a.key, site_key)
+        response = cross_compartment_credit if crosses else 1.0
         k = _kappa(a, rng, n, d) * acc * fraction * response
         kappas[key] = (k, a.days)
         logs = _one_off_logs(a, rng, n) * acc * response
+        if a.key in ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN:
+            # THE OPERATION WAS BEING CREDITED TWICE. The starting burden is, in its own words,
+            # "the number of tumour cells left in the dog AFTER an operation that the pathologist
+            # calls complete" -- it is a post-operative quantity, derived from post-operative
+            # cohorts. Subtracting the operation's own log-kill from it again removes 3 to 6
+            # further natural logs that the burden has already accounted for. The input is kept
+            # and still readable, because it is what distinguishes a complete margin from an
+            # incomplete one and that matters for the comparator; it simply may not be spent
+            # twice on the same burden.
+            logs = np.zeros(n)
         oneoff += logs
         contributions[key] = float(np.median(k)) if float(np.median(k)) else float(
             np.median(logs))
@@ -209,7 +269,7 @@ def _kill_profile(programme: tox.Programme, site_key: str, rng: np.random.Genera
 
 def burden_path(programme: tox.Programme, site_key: str, rng: np.random.Generator, d: Draw,
                 defeated: tuple[str, ...] = (), stage: str = "stage IIIB", step: int = 7,
-                horizon: int = 0, distant_credit: float = 1.0) -> dict:
+                horizon: int = 0, cross_compartment_credit: float = 1.0) -> dict:
     """Follow ln(burden) through the course, day block by day block.
 
     WHY NOT JUST EVALUATE AT THE END. Agents stop at different times, so the burden reaches its
@@ -218,8 +278,19 @@ def burden_path(programme: tox.Programme, site_key: str, rng: np.random.Generato
     would also miss one that cleared it and let it grow back.
     """
     kappas, oneoff, contributions, T = _kill_profile(
-        programme, site_key, rng, d, defeated, stage, distant_credit)
+        programme, site_key, rng, d, defeated, stage, cross_compartment_credit)
     horizon = horizon or T
+    # WHO IS BEING ASKED ABOUT. The two halves of this model used to contradict each other: the
+    # net-survival half fits a cure fraction of 78% in stage 0, while this half charged EVERY dog
+    # a residual burden of at least a thousand cells, with no mass at zero. A dog cannot be both
+    # cured by the operation and carrying a million cells. Charging every dog the residual is the
+    # worst-possible value of a quantity nobody measured, and it predicts universal recurrence in
+    # a disease whose measured local recurrence under surgery alone is 76 of 350.
+    #
+    # The clearing question therefore applies TO THE DOGS THE OPERATION DID NOT CURE. The verdict
+    # for them is unchanged -- their arithmetic is the same arithmetic -- but it is now scoped to
+    # them, which is both honest and more useful than a verdict about a dog most of them are not.
+    needs_clearing = _not_cured_by_the_operation(rng, d.n, stage)
     ln_n = d.burden_log10 * np.log(10.0) - oneoff          # one-off kills land at the start
     lowest = ln_n.copy()
     start = ln_n.copy()
@@ -232,14 +303,16 @@ def burden_path(programme: tox.Programme, site_key: str, rng: np.random.Generato
         ln_n = ln_n + d.growth * step * (1.0 - rate)
         lowest = np.minimum(lowest, ln_n)
         ever_fell |= ln_n < start - 1e-9
-    return {"lowest ln burden": lowest, "final ln burden": ln_n, "ever fell": ever_fell,
+    return {"needs clearing at all": needs_clearing,
+            "share the operation already cured": float(1.0 - needs_clearing.mean()),
+            "lowest ln burden": lowest, "final ln burden": ln_n, "ever fell": ever_fell,
             "contributions": contributions, "course days": T, "start ln burden": start}
 
 
 def margin(programme: tox.Programme, site_key: str, rng: np.random.Generator,
            d: Draw | None = None, defeated: tuple[str, ...] = (),
            stage: str = "stage IIIB", horizon: int = 0,
-           distant_credit: float = 1.0) -> dict:
+           cross_compartment_credit: float = 1.0) -> dict:
     """The computed margin at one site, with the named agent classes defeated.
 
     The margin is the number of natural logs by which the burden passes below one cell at its
@@ -248,7 +321,7 @@ def margin(programme: tox.Programme, site_key: str, rng: np.random.Generator,
     """
     d = d or draw_shared(rng)
     path = burden_path(programme, site_key, rng, d, defeated, stage, horizon=horizon,
-                       distant_credit=distant_credit)
+                       cross_compartment_credit=cross_compartment_credit)
     lowest, start = path["lowest ln burden"], path["start ln burden"]
     cleared = lowest <= 0.0
     m = -lowest / np.maximum(start, 1e-9)

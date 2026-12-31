@@ -14,7 +14,7 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, sixth entry)
+## Current answer — read this first (2026-12-31, eighth entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
@@ -35,6 +35,26 @@ most of its dogs had not reached two years when its event counts were taken, whi
 cohorts are two-year outcome series. Counting events at a short horizon against events at a long
 one credits a delay as a prevention. Correcting it halves the credit and takes every cell below the
 threshold. **695 of 695 cells are now OPEN.**
+
+**Five audits were run against this line's code in entry 8, handed over from the sibling lines.
+Three found a real fault here. The largest: the operation was being credited twice** — the starting
+burden is measured *after* a complete excision and the operation's own 3-to-6 log kill was then
+subtracted from it again, worth 4.49 natural logs. **One moved in the programme's favour**, the only
+one that has: a whole-year harm rate was being compounded thirteen times over its own year, so the
+dose cuts this line reported as forced by the budget were an artefact. They are kept anyway, now as
+a stated choice — raising them buys 4% of the gap and spends the headroom the one innate-effector
+agent needs. **Two were latent rather than live** (anaesthetic episodes per radiation fraction, and
+treatment mortality averaged instead of conditioned by stage): both are real in the machinery and
+neither is reached by the programme actually scored, and the record says which. **None of the five
+moves the verdict**, because every cell was already open.
+
+**The stage asymmetry now has its other half.** 87% of any added harm in stage 0 lands on dogs the
+operation already cured, against 12% in stage IIIA — and how much harm there is to spend is itself
+stage-dependent, running the opposite way (0.42% treatment mortality in stage 0 against 7.52% in
+stage IIIB, where one pooled figure read 0.64% for all five). Together: a programme carrying a
+radiation course must clear **13.8% of uncured dogs in stage 0 to pay for itself, against 0.6% in
+stage IIIA.** The stratum where the operation cures most dogs is the hardest one to justify adding
+anything to, even though its own treatment mortality is the lowest.
 
 What the programme still achieves, and the record keeps these apart from closure:
 
@@ -622,10 +642,10 @@ first, which is *why* added harm there lands on dogs who were never going to die
 | stratum | share of any harm that buys nothing | share of the uncured dogs a treatment killing 1 dog in 10 must cure, just to break even |
 |---|---|---|
 | stage 0 | 87% | impossible: more than all of them |
-| stage I | 39% | 90% |
+| stage I | 39% | 91% |
 | stage II | 31% | 60% |
-| stage IIIA | 12% | 13% |
-| stage IIIB | 29% | 7% |
+| stage IIIA | 12% | 14% |
+| stage IIIB | 29% | 8% |
 <!-- END GENERATED: stage asymmetry -->
 
 Verified to reject: a programme adding the stem-cell-supported high-dose arm fails stage 0, where
@@ -644,7 +664,7 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | route-by-site cells | 695 |
 | cells open | 695 |
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
-| toxicity budget | 0.20 of 0.33 on the gut, passes: True |
+| toxicity budget | 0.12 of 0.33 on the skin and the wound, passes: True |
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0009 |
 | kill the arithmetic needs | 1.33 times the growth rate, sustained |
 | kill the catalogue delivers | 0.43 |
@@ -1071,3 +1091,214 @@ is the conservative choice, and the thing that would be wrong is to imply they b
 `exemptions_are_inert()` states it as a fact — how many there are, that nothing consumes them,
 which code path would, and which way the omission cuts — rather than leaving it to be discovered
 again.
+
+## Entry 8 — five audits from the sibling lines; one fault was real and large, one moved the programme's way (2026-12-31)
+
+Five checks were handed over from the mast cell, oral and soft tissue lines. Every one was run
+against this line's code rather than against its prose. Three found a real fault here, one came
+back clean with the protection verified, and one was latent — present in the machinery but not
+reached by the programme this line actually scores. The distinction matters and is kept on the
+face of each item, because "we do not do that" and "we would do that the moment we scored a
+different programme" are different states.
+
+**1. The operation was credited twice. Real, and the largest of the five.** The starting burden is,
+in its own words, "the number of tumour cells left in the dog **after** an operation that the
+pathologist calls complete" — a post-operative quantity, derived from post-operative cohorts. The
+mastectomy's own log-kill, 3 to 6 natural logs for a complete margin, was then subtracted from it
+again inside the burden curve. Removing the double count raises the starting burden at the operated
+field from 8.20 to 12.69 natural logs: **the operation was worth 4.49 natural logs and was being
+paid for twice.** No cell changes state, because every cell was already open after entry 6, and the
+burden never falls at any point in the course either way — which is the kill identity again, not a
+coincidence: with a delivered kill below growth the curve has no downward leg to find. The input is
+kept and still readable, because the complete-versus-incomplete margin difference is real and
+matters for the comparator; it simply may not be spent twice on the same burden.
+
+**2. A whole-year harm rate was compounded over its own cycles. Real, and it moves in the
+programme's favour — the only audit on this line that does.** The COX-2 gut rate is two of 39 dogs
+withdrawn **over 52 weeks**. The toxicity engine compounds a per-cycle rate across the course, and
+was raising that year's rate to the thirteenth power — the same year counted thirteen times. The
+same fault sat on the kidney row. A harm input now declares the period its published rate covers
+and the engine compounds over periods, not cycles. The gut load falls from 0.196 to 0.120 and the
+binding organ moves off the gut altogether.
+
+**Consequence, and it is a choice this line now has to make rather than a limit it is under.** The
+dose fractions were reported as "the largest pair that fits". They were an artefact of this fault:
+corrected, the budget allows firocoxib at full dose and lapatinib at three quarters. The doses are
+kept at three quarters and a half anyway, for two reasons that have nothing to do with the budget
+forcing them. Raising them buys 0.036 of kill against a shortfall of 0.865 — four per cent of the
+gap — while taking the gut load from 0.12 to 0.32, which is 96% of the ceiling and close enough
+that the gate's own verdict flips between random seeds at small sample sizes. And that headroom is
+the only room any closing agent has: the one agent here whose effector is innate needs the marrow
+and gut budget a dose raise would spend. Margin traded against confidence, and the margin on offer
+is 4% of the gap.
+
+**3. Anaesthetic episodes were undercounted. Real in the machinery, latent in the programme.** One
+episode was charged for any programme. A canine radiation course is anaesthetised once per
+fraction, so a programme containing it needs as many episodes as it has fractions. The count is now
+derived from the agents rather than passed in: the recorded programme genuinely needs one, because
+its only procedure is the operation, which is why this fault never bit here; a programme with the
+hypofractionated course needs six, and its treatment mortality goes from zero to 0.65%. Found while
+checking it: those four canine radiation dogs had **inflammatory** mammary carcinoma, a presentation
+this line puts outside its case. The agent's effect size is transferred from 1,314 women, so
+nothing load-bearing rests on the wrong presentation — but the technique is described from a cohort
+the line does not cover, and the record now says so.
+
+**4. Treatment mortality was averaged where it should be conditioned. Real in the machinery,
+latent in the programme.** The cited cohort stratifies 98,036 anaesthetised dogs by physical status
+and the two bands differ 27-fold: 0.05% in healthy dogs (ASA 1-2) against 1.33% in sick ones (ASA
+3-5). One figure was carried for all five strata. Conditioned, a programme with a radiation course
+costs 0.42% in stage 0 and **7.52% in stage IIIB**, where the pooled figure read 0.64% — a
+twelve-fold understatement for the dogs who most need treating.
+
+**This is the same finding as this line's stage-0 result, seen from the other end, and the two are
+now stated together.** A treatment cannot tell a cured dog from an uncured one, so part of its harm
+buys nothing: 87% of it in stage 0, 12% in stage IIIA. How much harm there is to buy nothing with is
+itself stage-dependent, and it runs the opposite way. Put together, the break-even kill for a
+programme carrying a radiation course is **13.8% of uncured dogs in stage 0 against 0.6% in stage
+IIIA** — the stratum where the operation cures most dogs is the hardest stratum to justify adding
+anything to, even though its own treatment mortality is the lowest of the five. The recorded
+programme carries no treatment mortality at all (one anaesthetic, no death rows beyond the
+netted-out operation), so its break-even is zero everywhere and the net-survival gate passes in all
+five strata.
+
+**5. An agent credited with a kill for longer than it is given. Clean, and the protection is
+verified rather than assumed.** Every agent's contribution is already pro-rated by its dosing window
+over the course: firocoxib carries 180 of 540 days, lapatinib 365, the depot one. Nothing is
+credited past the end of the course. The vaccine, which carries 73% of the delivered kill, is dosed
+to 540 days on its own published schedule, so its window is not overstated — the ten-year question
+for it was answered separately in entry 6, where the outcome reading was cut to a ceiling because
+only 13 of 36 dogs had reached two years.
+
+**A correction to the previous entry's own check.** Entry 7 discounted the response half of the
+credit at every distant site for every agent, and reported the shortfall widening from 0.900 to
+1.115. That was wrong in both directions at once: it charged the whole-dog calibrations a distant
+shortfall their own trials already contain, and it let a genuinely compartment-specific figure
+travel to a different compartment at only half price. The question is not whether a site is distant;
+it is **whether the site a number was measured at is the site it is being credited at**. Charged per
+agent, the discount is inert for every whole-dog adjuvant calibration here and bites on exactly one
+agent — the kinase inhibitor, whose figure comes from resected brain deposits and was being credited
+at bone, the linings and every perfused organ at full strength. The shortfall moves 0.900 to 0.914.
+The smallness is the finding: **a discount that moves a headline a long way is a reason to check
+what it is being applied to.**
+
+### Where the line stands after the five
+
+Unchanged, and the reason is unchanged: 44 routes across the sites give 695 cells, **695 open on
+both readings, none closed on either.** Clearing a site needs a sustained kill of 1.330 times
+growth; the catalogue delivers 0.430; the shortfall is 0.900, or 0.914 charging the one figure that
+travels. The toxicity gate passes with the binding organ at 0.120 of its budget. Net survival is
+ahead of surgery alone at every checkpoint in all five strata. Three sites are open for reasons of
+their own: bone, brain substance, and the linings of the brain and cord.
+
+## Entry 9 — the model is calibrated against this disease's own results, and the two halves were contradicting each other (2026-12-31)
+
+The blood line found its route table reading "open everywhere" while a combination inside it had
+put 12 of 21 dogs into complete remission, and treated that disagreement as a **fault in the model**
+rather than as a finding to publish. This line's headline — none of 695 cells closes — is the same
+shape, so the same test was built here: **this disease's measured results, as tests the model must
+pass, each read as the range its own denominator supports.**
+
+**It found a real contradiction, and it was inside this line's own machinery.** The net-survival
+half fits a cure fraction of **78.1% in stage 0** from this disease's published cancer-specific
+survival. The clearing half charged **every dog** a residual burden of at least a thousand cells,
+with no mass at zero at all. A dog cannot be both cured by the operation and carrying a million
+cells. Charging every dog the residual is the worst possible value of a quantity nobody measured,
+and it predicts that every dog recurs, in a disease whose measured local recurrence under surgery
+alone is 76 of 350. The clearing question now applies **to the dogs the operation did not cure**,
+at each stratum's own fitted rate.
+
+**What this changes, and what it does not.** The arithmetic for an uncured dog is untouched: she
+still needs 1.330 times growth and still gets 0.430. Nothing was tuned, and a test asserts the
+shortfall did not move. What changes is who the verdict is about. "Nothing closes" was a statement
+about a dog that the model's own other half says 78% of stage-0 dogs are not.
+
+| calibration test | measured range | model | |
+|---|---|---|---|
+| local recurrence, surgery alone, stage 0 | 17.6–26.3% (76 of 350) | 21.9% | passes |
+| local recurrence, the vaccine arm | 1.6–22.5% (2 of 26) | 21.5% | passes, at the very top |
+| the two halves agree on who the operation cured | 76.1–80.1% | 78.7% | passes |
+| **the model reproduces the DIFFERENCE between the arms** | **5–30%** | **0.5%** | **FAILS** |
+
+**The first pass is worth more than it looks.** The cure fraction was fitted to cancer-specific
+*survival*; that it then reproduces the local recurrence *proportion*, a different measurement in a
+different cohort, is an independent check rather than a tautology.
+
+**The fourth test fails and is left failing.** The second test passes only because two events in 26
+dogs support an interval reaching 22.5%. Ask instead whether the model reproduces the *difference*
+the trial measured between the arms and it has nothing to say: 0.5% against a measured 5–30%. The
+cause is structural and is named in the code — **the clearing half asks a binary question**, cleared
+or not, so a kill below 1.0 times growth never clears anybody and a drug that slows the disease
+registers as exactly zero. The trial measures the slowing. The benefit this programme does buy
+lives in the outcome column, which entry 6 cut to a ceiling on its horizon. That is a real
+limitation of this model and it belongs on the record as a failing test rather than in prose.
+
+**One check from the sibling lines came back clean on the same pass.** Outright cancellation — a
+route zeroing an agent's kill where the biology is that it weakens it — **is present in this code**
+(`mammary_model._kill_profile` sets the contribution to zero when a route defeats the agent's
+class) **and is not load-bearing for the verdict.** The undefeated programme delivers 0.430 against
+a requirement of 1.330, and the undefeated programme is the upper bound on every cell, so no change
+to how resistance is modelled can close one. It is recorded rather than repaired because it will
+matter the moment the delivered kill rises, and because saying "we do that, and here is why it
+changes nothing" is a different claim from "we do not do that".
+
+### Still owed on this line
+
+Re-reading this line's own citations for *interventions* rather than numbers — a sibling line found
+a limb-sparing operation measured in 19 dogs inside a paper it had already cited for something else.
+The Portuguese necropsy series and the intrathecal antibody literature are the likeliest to pay here
+and cost nothing already not spent.
+
+## Entry 10 — the calibration tests of entry 9 were comparing different arms, and arm-matched the model fails threefold (2026-12-31)
+
+**Entry 9's first two tests are withdrawn.** They compared a **stage 0** prediction against a
+recurrence proportion measured in a 350-dog cohort spanning **every stage**, and they passed on a
+numerical coincidence: the stage-0 uncured share (21.9%) and the all-stage local recurrence share
+(21.7%) happened to land within half a point of each other. Two unrelated quantities. A test that
+compares a prediction for one arm with a measurement from another is not a weak test, it is a lying
+one, and this one lied in the direction of making the model look calibrated.
+
+Every anchor now names the arm it anchors — the stratum, the operation, and whether adjuvant
+treatment was given — and the comparison raises rather than proceeds when they do not match. The
+stage distribution was fetched from the line's own cited source so that a mixed anchor can be met by
+a prediction mixed over the same strata: 89, 81, 79, 79 and 105 of the same 433 bitches whose
+per-stage outcomes this line already uses, so weights and outcomes come from one cohort.
+
+| calibration test, arm-matched | measured range | model | |
+|---|---|---|---|
+| local recurrence, surgery alone, mixed over the strata | 17.6–26.3% (76 of 350) | **77.6%** | **FAILS** |
+| local recurrence, the treated arm, mixed over the strata | 1.6–22.5% (2 of 26) | **77.4%** | **FAILS** |
+| the two halves agree on who the operation cured | 76.1–80.1% | 78.2% | passes |
+| the model reproduces the DIFFERENCE between the arms | 5–30% | **0.1%** | **FAILS** |
+
+**The cause is named and it is one input.** The cure fraction is **0.000 in stages I, II and IIIA**,
+which alone contributes 0.553 of the 0.776 predicted. It is zero because the two-parameter mixture
+cannot fit those strata's published pairs (entry 3 recorded that as a useful failure), and the code
+then set it to zero. **That is the worst possible value of an unmeasured quantity, which is the
+exact fault the sibling lines sent over, one level deeper than where entry 9 found it.** A stage-I
+dog with 86% alive and cancer-free at one year and a median cancer-specific survival of 1,720 days
+cannot have a zero cure fraction against a measured all-stage recurrence of 22%. The failure of a
+two-parameter fit is not evidence that the plateau is zero.
+
+**The comparator's survival curve is NOT wrong, and that was checked rather than assumed**, because
+a sibling line warned that an error can understate standard care and so flatter nothing while
+escaping every check that hunts for programme-flattering inputs. This line's whole stage-0 argument
+is a comparison against surgery alone, so the comparator got the same scrutiny. The fitted curves
+reproduce every published point: stage I 0.863 against 0.86 and a median of 1,720 against 1,720;
+stage II 0.807 against 0.76 and 1,181 against 1,181; stage IIIA 0.483 against 0.45 and 349 against
+348. The net-survival gate reads that curve and is unaffected.
+
+**The direction cuts both ways and the record says so.** In the clearing half a zero plateau makes
+the task look harder, so it runs *against* the programme. In the stage-asymmetry argument it runs
+*for* it: the share of added harm that buys nothing is computed partly from the plateau, so a
+plateau that is too low understates that share in stages I, II and IIIA — the 39%, 31% and 12%
+figures are floors, and the true asymmetry in those three strata is worse than reported.
+
+**What does not move.** The shortfall. An uncured dog still needs 1.330 times growth and still gets
+0.430, and a test asserts that the calibration work did not touch it. Nothing was tuned.
+
+### The named next step, which is not done
+
+Derive a cure fraction for stages I, II and IIIA from the measured recurrence rather than from a
+mixture fit that fails, and re-run all four tests. Until that is done the three failing tests stand
+on the record as failures with their cause named, which is this line's rule: a fix goes to the input
+that is wrong, with the reason written down, or the failure stands.

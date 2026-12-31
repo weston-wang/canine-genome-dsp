@@ -420,23 +420,56 @@ def test_the_plain_language_report_reproduces_from_the_code():
 
 
 # ------------------------------------- distant credit, and exemptions that must not travel
-def test_halving_the_unmeasured_half_of_distant_credit_widens_the_gap():
-    r = cl.the_shortfall_at_both_distant_readings()
-    whole, half = r["whole distant credit"], r["half distant credit"]
+def test_charging_a_figure_that_travels_widens_the_gap_but_only_a_little():
+    """And the SMALLNESS is the finding. An earlier version of this check discounted every agent
+    at every distant site and moved the shortfall 0.900 -> 1.115; that was charging the whole-dog
+    calibrations a distant shortfall their own trials already contain. Charged per agent, only the
+    one compartment-specific figure in the programme takes it, and it is a small contributor, so
+    the gap barely moves. A discount that moves a headline a long way is a reason to check what it
+    is being applied to."""
+    r = cl.the_shortfall_at_both_cross_compartment_readings()
+    whole, half = r["figure travels whole"], r["figure travels at half"]
     assert half["kappa delivered"] < whole["kappa delivered"]
     assert half["shortfall"] > whole["shortfall"]
-    assert half["shortfall"] > r["kappa the closure needs"] * 0.75, (
-        "at the conservative reading the gap should exceed most of the whole requirement")
+    assert half["shortfall"] - whole["shortfall"] < 0.05, (
+        "only the compartment-specific figure may take this charge, so the move must be small")
 
 
-def test_the_response_half_is_discounted_only_where_no_trial_measured_one():
-    d = mm.draw_shared(np.random.default_rng(7), 600)
-    local = [mm.margin(cl.RECORDED, "operated field", np.random.default_rng(7), d,
-                       distant_credit=x)["margin"] for x in (1.0, 0.5)]
-    assert local[0] == local[1] or "operated field" in \
-        mm.DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED
-    for s in ("bone", "brain substance", "lung"):
-        assert s in mm.DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED
+def test_the_discount_names_the_site_each_figure_was_measured_at():
+    """Per agent, not per site. A blanket distant discount charges the whole-dog calibrations a
+    shortfall their own trials already contain, and lets a site-specific figure travel at half
+    price. The question is whether the measurement site IS the credited site."""
+    # a whole-dog adjuvant calibration: inert everywhere, including the distant sites
+    for site in ("operated field", "bone", "lung", "brain substance"):
+        crosses, why = mm.crosses_compartments("cytokine_vaccine", site)
+        assert not crosses and "already inside the calibration" in why
+    # a figure measured in one compartment: inert there, charged everywhere else
+    crosses, why = mm.crosses_compartments("lapatinib", "brain substance")
+    assert not crosses and "the site it was measured at" in why
+    for site in ("bone", "lung", "the linings of the brain and cord, and their fluid"):
+        crosses, why = mm.crosses_compartments("lapatinib", site)
+        assert crosses and "measured at 'brain substance'" in why
+
+
+def test_the_discount_moves_the_agent_it_should_and_not_the_others():
+    d = mm.draw_shared(np.random.default_rng(7), 800)
+    def lapatinib_at(site, credit):
+        c = mm.margin(cl.RECORDED, site, np.random.default_rng(7), d,
+                      cross_compartment_credit=credit)["contributions"]
+        return float(c["lapatinib"])
+
+    def vaccine_at(site, credit):
+        c = mm.margin(cl.RECORDED, site, np.random.default_rng(7), d,
+                      cross_compartment_credit=credit)["contributions"]
+        return float(c["cytokine_vaccine"])
+
+    # the compartment-specific figure, credited away from its compartment: charged
+    assert lapatinib_at("lung", 0.5) < lapatinib_at("lung", 1.0)
+    # the same figure at the compartment it was measured in: untouched
+    assert lapatinib_at("brain substance", 0.5) == lapatinib_at("brain substance", 1.0)
+    # a whole-dog calibration anywhere: untouched, because its own trial already contains this
+    for site in ("lung", "bone", "brain substance"):
+        assert vaccine_at(site, 0.5) == vaccine_at(site, 1.0)
 
 
 def test_an_exemption_resting_on_a_measurement_must_name_the_sites_it_was_measured_in():
@@ -462,3 +495,106 @@ def test_the_record_says_plainly_that_the_exemptions_are_inert():
     assert r["which code path would consume them"]
     assert "AGAINST the programme" in r["direction of leaving them inert"], (
         "leaving an exemption uncredited must be the conservative direction, and must say so")
+
+
+# --------------------------------------------------------- the three faults the siblings reported
+def test_the_operation_is_not_credited_twice():
+    """The starting burden IS a post-operative quantity -- its own words are "the number of
+    tumour cells left in the dog AFTER an operation that the pathologist calls complete" -- so the
+    operation's log-kill must not be subtracted from it again."""
+    assert "mastectomy" in mm.ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN
+    burden = LEDGER.get("nh.residual_burden_log10", "test")
+    assert "after an operation" in burden.what, (
+        "if this input stops being post-operative, the exclusion above stops being correct")
+    d = mm.draw_shared(np.random.default_rng(5), 1500)
+    kept = mm.ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN
+    try:
+        mm.ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN = ()
+        twice = mm.burden_path(cl.RECORDED, "operated field", np.random.default_rng(5), d, (),
+                               "stage IIIB")
+    finally:
+        mm.ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN = kept
+    once = mm.burden_path(cl.RECORDED, "operated field", np.random.default_rng(5), d, (),
+                          "stage IIIB")
+    gap = float(np.median(once["start ln burden"]) - np.median(twice["start ln burden"]))
+    assert 3.0 <= gap <= 6.0, (
+        f"the double count was worth {gap:.2f} natural logs, which should sit inside the "
+        f"complete-margin input's own 3-to-6 range")
+
+
+def test_a_whole_course_harm_rate_is_not_compounded_over_its_own_cycles():
+    """Two of 39 dogs withdrawn OVER 52 WEEKS is not two of 39 per 28-day cycle. Raised to the
+    thirteenth power it became a different number by an order of magnitude."""
+    for key in ("harm.firocoxib_gut_withdrawal", "harm.cox2_kidney_serious"):
+        assert LEDGER.get(key, "test").period_days == 364
+    rate = np.full(2000, 0.0625)
+    as_a_year = float(np.median(tox._whole_course(rate, 365, 364)))
+    as_a_cycle = float(np.median(tox._whole_course(rate, 365, 0)))
+    assert as_a_year < 0.08 and as_a_cycle > 0.5, (
+        "the same published rate must not read as 6% over a year and 56% over the same year")
+
+
+def test_a_radiation_course_is_anaesthetised_once_per_fraction():
+    """A dog cannot be asked to lie still. One episode for a whole course undercounts the
+    course's mortality by every fraction after the first."""
+    assert float(np.median(ns.anaesthetic_episodes_of(cl.RECORDED,
+                                                      np.random.default_rng(1), 500))) == 1.0, (
+        "the recorded programme's only procedure is the operation, so one episode is correct "
+        "for IT -- which is why this fault was latent here rather than live")
+    with_rt = tox.Programme("with radiation",
+                            {**cl.RECORDED.doses, "chest_wall_radiation": 1.0})
+    eps = float(np.median(ns.anaesthetic_episodes_of(with_rt, np.random.default_rng(1), 500)))
+    assert eps >= 5.0, f"a hypofractionated course needs its fractions charged, got {eps}"
+    worse = float(np.median(ns.treatment_mortality(with_rt, np.random.default_rng(1), 3000)))
+    same = float(np.median(ns.treatment_mortality(cl.RECORDED, np.random.default_rng(1), 3000)))
+    assert worse > same
+
+
+def test_the_doses_are_now_a_choice_and_the_record_says_which():
+    """Correcting the compounding is the one audit on this line that moves in the programme's
+    favour: the budget now allows full dose and three quarters. The doses are kept low anyway,
+    and the note has to say that this is a choice rather than a limit -- a reader who sees the
+    old wording would think the budget still forces it."""
+    assert "NOW A CHOICE" in cl.RECORDED.note
+    raised = tox.Programme("raised", {**cl.RECORDED.doses, "firocoxib": 1.0, "lapatinib": 0.75})
+    assert tox.gate(raised, np.random.default_rng(11), 20000)["passes at the central estimate"], (
+        "the raise must actually be allowed, or keeping the doses low is not a choice")
+    # and what the raise buys is negligible against the gap
+    bought = (cl.what_the_catalogue_supplies(raised)["kappa delivered"]
+              - cl.what_the_catalogue_supplies(cl.RECORDED)["kappa delivered"])
+    gap = cl.kill_required()["kappa needed"] - cl.what_the_catalogue_supplies()["kappa delivered"]
+    assert 0 < bought < 0.05 * gap, (
+        f"the raise buys {bought:.3f} against a gap of {gap:.3f}; if that ratio ever changes the "
+        f"choice has to be revisited")
+    # the headroom it would spend is the room the closing agent needs
+    assert cl.what_the_innate_arm_would_have_to_deliver(
+        n=2000)["largest dose of it the whole-course budget allows"] > 0.0
+
+
+def test_treatment_mortality_is_conditioned_by_stage_not_averaged():
+    """The cited cohort splits 98,036 dogs by physical status and the bands differ 27-fold. One
+    population figure overcharges the early strata and undercharges the late one, and the late
+    one is where the dogs who most need treatment are."""
+    with_rt = tox.Programme("with radiation",
+                            {**cl.RECORDED.doses, "chest_wall_radiation": 1.0})
+    by_stage = {s: float(np.median(ns.treatment_mortality(
+        with_rt, np.random.default_rng(1), 4000, stage=s)))
+        for s in ("stage 0", "stage IIIA", "stage IIIB")}
+    assert by_stage["stage 0"] < by_stage["stage IIIA"] < by_stage["stage IIIB"]
+    assert by_stage["stage IIIB"] > 10 * by_stage["stage 0"], (
+        "the whole point is that the spread is large; if it collapses, check the bands")
+    pooled = float(np.median(ns.treatment_mortality(with_rt, np.random.default_rng(1), 4000)))
+    assert by_stage["stage IIIB"] > pooled, "a pooled figure must not flatter the sickest stratum"
+
+
+def test_the_stage_asymmetry_and_the_conditioned_harm_are_the_same_finding():
+    """Stated together, because they are two ends of one mechanism: a treatment cannot tell a
+    cured dog from an uncured one, so part of its harm buys nothing -- and how much harm there is
+    to buy nothing with is itself stage-dependent."""
+    with_rt = tox.Programme("with radiation",
+                            {**cl.RECORDED.doses, "chest_wall_radiation": 1.0})
+    need = {s: ns.kill_needed_to_break_even(with_rt, s, n=2500)
+            for s in ("stage 0", "stage I", "stage IIIA")}
+    assert need["stage 0"] > need["stage I"] > need["stage IIIA"], (
+        "the stratum where the operation cures most dogs must be the hardest to justify a "
+        "treatment in, even though its own treatment mortality is the lowest")

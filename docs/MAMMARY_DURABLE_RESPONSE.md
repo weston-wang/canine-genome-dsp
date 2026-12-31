@@ -40,7 +40,7 @@ Three sites stay open whichever reading you use: **adrenal gland, axillary node,
 
 ## What the treatment costs, and who pays it
 
-Toxicity is a hard limit over the whole course, not per phase: no more than one serious event in three per organ. The recorded programme spends **0.20 of 0.33** on the gut, its binding organ. Every agent in the catalogue at full dose fails it.
+Toxicity is a hard limit over the whole course, not per phase: no more than one serious event in three per organ. The recorded programme spends **0.12 of 0.33** on the skin and the wound, its binding organ. Every agent in the catalogue at full dose fails it.
 
 Then the harder question: does the treatment leave the dog better off than the operation alone? Scored against surgery alone at six points across the curve, in each of five stages, the programme is ahead everywhere — by +0.0009 at worst and +0.0499 at best.
 
@@ -49,10 +49,10 @@ Then the harder question: does the treatment leave the dog better off than the o
 | stratum | share of any harm that buys nothing | share of the uncured dogs a treatment killing 1 dog in 10 must cure, just to break even |
 |---|---|---|
 | stage 0 | 87% | impossible: more than all of them |
-| stage I | 39% | 90% |
+| stage I | 39% | 91% |
 | stage II | 31% | 60% |
-| stage IIIA | 12% | 13% |
-| stage IIIB | 29% | 7% |
+| stage IIIA | 12% | 14% |
+| stage IIIB | 29% | 8% |
 
 In the earliest stage, nearly nine-tenths of any harm an added treatment causes lands on dogs the operation had already cured — and a treatment that kills one dog in ten would have to cure *more than all* of the remaining uncured dogs to break even. It cannot pay for itself at any level of effectiveness. In the most advanced stage the same treatment pays for itself by curing 7%. This is why the programme is deliberately light early and why the gate is applied per stage.
 
@@ -78,15 +78,15 @@ That last row is the useful one. The thing standing between this programme and a
 
 ## How much of this rests on real measurements
 
-131 separate numbers go into the model, from 87 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
+139 separate numbers go into the model, from 87 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
 
 | grade | meaning | count |
 |---|---|---|
-| measured | measured in this disease, in dogs | 92 |
-| measured other dogs | measured in dogs, in another disease or setting | 10 |
+| measured | measured in this disease, in dogs | 97 |
+| measured other dogs | measured in dogs, in another disease or setting | 12 |
 | derived | worked out from other measured numbers | 12 |
 | transferred | carried across from another species, disease or drug class, with the direction of the transfer written down | 10 |
-| class assumption | no anchor exists in any species, so the drug class at its maximum tolerated dose is charged, labelled as an assumption | 7 |
+| class assumption | no anchor exists in any species, so the drug class at its maximum tolerated dose is charged, labelled as an assumption | 8 |
 
 The enumeration behind it: **41 sites** (30 of them places this disease actually goes), **44 escape routes** found three independent ways, and **15 classes of treatment** of which 10 are in the model, 1 excluded on a stated scientific ground and 4 honestly not yet assessed. 13 named agents: 10 that exist today, 3 near-future, **0 theoretical**.
 

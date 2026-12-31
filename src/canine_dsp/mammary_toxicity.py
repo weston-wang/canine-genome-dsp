@@ -66,10 +66,19 @@ def _rate_at_dose(full_rate: np.ndarray, fraction: float, slope: np.ndarray) -> 
     return np.asarray(norm.cdf(z))
 
 
-def _whole_course(rate_per_cycle: np.ndarray, days: int) -> np.ndarray:
-    """One minus the chance of getting through every cycle without the event."""
-    cycles = max(days, 1) / CYCLE_DAYS
-    return 1.0 - (1.0 - np.clip(rate_per_cycle, 0.0, 1.0)) ** cycles
+def _whole_course(rate: np.ndarray, days: int, period_days: int = 0) -> np.ndarray:
+    """One minus the chance of getting through the whole course without the event.
+
+    `period_days` is how long the PUBLISHED rate already covers; 0 means one 28-day cycle, which
+    is the convention for a per-cycle figure. A RATE THAT ALREADY COVERS THE WHOLE COURSE MUST NOT
+    BE COMPOUNDED OVER ITS OWN CYCLES -- a year-long withdrawal rate raised to the thirteenth
+    power is not a two-year risk, it is the same risk counted thirteen times. Where the course is
+    longer than the published period the rate is still compounded, but only over the number of
+    PERIODS the course contains, which is the honest extrapolation.
+    """
+    per = period_days if period_days > 0 else CYCLE_DAYS
+    periods = max(days, 1) / per
+    return 1.0 - (1.0 - np.clip(rate, 0.0, 1.0)) ** periods
 
 
 def organ_loads(programme: Programme, rng: np.random.Generator, n: int = 20000,
@@ -94,7 +103,8 @@ def organ_loads(programme: Programme, rng: np.random.Generator, n: int = 20000,
             full = inp.draw(rng, n)
             rate = full if f >= 1.0 else _rate_at_dose(full, f, slope)
             # survivors of one organ's insult compound across agents
-            loads[organ] = 1.0 - (1.0 - loads[organ]) * (1.0 - _whole_course(rate, a.days))
+            loads[organ] = 1.0 - (1.0 - loads[organ]) * (
+                1.0 - _whole_course(rate, a.days, inp.period_days))
     return loads
 
 

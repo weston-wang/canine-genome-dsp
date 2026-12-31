@@ -35,13 +35,20 @@ RECORDED = tox.Programme(
      "firocoxib": 0.75, "lapatinib": 0.5},
     note="Every member exists today and every member has been given to a dog. The two agents with "
          "the largest measured effects in this disease are in it; the cytotoxics are not, because "
-         "their measured kill here is near zero while their marrow and gut charges are real. THE "
-         "TWO DOSE FRACTIONS ARE NOT A PREFERENCE: at full dose the pair breaks the gut budget "
-         "(0.79 against 0.33), because firocoxib runs for 180 days and lapatinib for 365 and both "
-         "are charged on the gut. Three quarters and a half is the largest pair that fits, at a "
-         "gut load of 0.19. Varying either one alone returns zero, because the other at full dose "
-         "already breaks the budget by itself -- which is the shape of a budget that binds on a "
-         "shared organ rather than on either drug.")
+         "their measured kill here is near zero while their marrow and gut charges are real. "
+         "THE TWO DOSE FRACTIONS ARE NOW A CHOICE, AND THEY WERE NOT ALWAYS. This line first "
+         "reported them as the largest pair the budget allowed, at a gut load of 0.19. That was "
+         "an artefact: the COX-2 gut rate -- two of 39 dogs withdrawn OVER 52 WEEKS -- was being "
+         "compounded as though it were a per-cycle rate, thirteen times over its own year. "
+         "Corrected, the budget allows full dose and three quarters, which is the only audit on "
+         "this line that moves in the programme's favour. The doses are kept low anyway, on two "
+         "grounds that have nothing to do with the budget forcing them. First, raising them buys "
+         "0.036 of kill against a shortfall of 0.865, which is nothing, while taking the gut load "
+         "from 0.12 to 0.32 -- 96% of the ceiling, close enough that the gate's own verdict flips "
+         "between random seeds at small sample sizes. Second, that headroom is the only room any "
+         "closing agent has: the one agent in this catalogue whose effector is innate needs the "
+         "marrow and gut budget that a dose raise spends. Margin against confidence, and the "
+         "margin on offer is 4% of the gap.")
 
 
 def kill_required(burden_log10: float = 6.0, course_days: int = 540) -> dict:
@@ -54,17 +61,17 @@ def kill_required(burden_log10: float = 6.0, course_days: int = 540) -> dict:
 
 def what_the_catalogue_supplies(programme: tox.Programme | None = None,
                                 site_key: str = "lung",
-                                distant_credit: float = 1.0) -> dict:
+                                cross_compartment_credit: float = 1.0) -> dict:
     """The average kill the programme actually delivers at a freely perfused site.
 
-    `distant_credit` scales the response half of the credit at a site where no trial on this
+    `cross_compartment_credit` scales the response half of the credit at a site where no trial on this
     disease measured a response. See mammary_model for why access and response are two halves.
     """
     programme = programme or RECORDED
     rng = np.random.default_rng(11)
     d = mm.draw_shared(rng, 8000)
     kappas, _oneoff, _c, T = mm._kill_profile(programme, site_key, rng, d, (), "stage IIIB",
-                                              distant_credit)
+                                              cross_compartment_credit)
     weighted = sum(float(np.median(k)) * min(days, T) / T for k, days in kappas.values())
     return {"site": site_key, "course days": T, "kappa delivered": weighted,
             "per agent": {k: round(float(np.median(v[0])) * min(v[1], T) / T, 3)
@@ -145,7 +152,7 @@ def break_even_table() -> str:
     return "\n".join(out)
 
 
-def the_shortfall_at_both_distant_readings() -> dict:
+def the_shortfall_at_both_cross_compartment_readings() -> dict:
     """The gap under the whole and the halved reading of distant credit. Asked for, not implied.
 
     Every kill rate on this line was measured in a trial whose endpoint was the survival of a dog
@@ -158,8 +165,8 @@ def the_shortfall_at_both_distant_readings() -> dict:
     """
     need = kill_required()["kappa needed"]
     out = {"kappa the closure needs": need}
-    for label, dc in (("whole distant credit", 1.0), ("half distant credit", 0.5)):
-        have = what_the_catalogue_supplies(distant_credit=dc)["kappa delivered"]
+    for label, dc in (("figure travels whole", 1.0), ("figure travels at half", 0.5)):
+        have = what_the_catalogue_supplies(cross_compartment_credit=dc)["kappa delivered"]
         out[label] = {"kappa delivered": have, "shortfall": need - have,
                       "as a multiple of what is delivered": (need - have) / have if have else
                       float("inf")}

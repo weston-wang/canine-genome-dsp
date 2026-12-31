@@ -498,6 +498,89 @@ LEDGER.add(
 # is the drug class at its maximum tolerated dose, labelled CLASS_ASSUMPTION, never a flat sweep.
 # =================================================================================================
 LEDGER.add(
+    # A CANINE RADIATION FRACTION IS AN ANAESTHETIC. A dog cannot be asked to lie still, so every
+    # fraction is a separate general anaesthetic, and the course's anaesthetic risk is paid once
+    # per fraction rather than once per course. Charging one episode for a whole course, which is
+    # what this line did until it was checked, undercounts the course's mortality by the number of
+    # fractions minus one.
+    Input("procedure.radiation_fractions", "general anaesthetics needed to deliver the "
+          "hypofractionated course, which is one per fraction", OCCUPANCY, CLASS_ASSUMPTION,
+          (), "range", (4.0, 6.0),
+          direction="The cited canine cohort (Rossi 2018) does not state its fractionation in the "
+                    "abstract, so this is the CANINE HYPOFRACTIONATED CONVENTION rather than that "
+                    "protocol's own number: weekly fractions over four to six weeks. It is "
+                    "labelled a class assumption for that reason. It is NOT the human "
+                    "twenty-five-fraction schedule the effect size is transferred from, which "
+                    "would be far worse here; the direction of that mismatch is recorded against "
+                    "the effect size, not against this count. SCOPE NOTE, found while checking "
+                    "this: those four dogs had INFLAMMATORY mammary carcinoma, a presentation "
+                    "this line puts outside its case. The agent's effect size does not come from "
+                    "them -- it is transferred from 1,314 women -- so nothing load-bearing rests "
+                    "on the wrong presentation, but the technique is described from a cohort the "
+                    "line does not cover and the record should say so.",
+          ),
+    # CONDITIONED BY STAGE, NOT AVERAGED. The cited cohort stratifies 98,036 anaesthetised dogs
+    # by physical status and the two bands differ 27-fold: 0.05% in healthy dogs (ASA 1-2, 95% CI
+    # 0.04-0.07) against 1.33% in sick ones (ASA 3-5, 95% CI 1.07-1.60). One figure for every
+    # stratum hides both ends, and it hides them in the direction that matters here: the whole
+    # stage-0 finding is that added harm lands on dogs the operation already cured, so the harm
+    # has to be the harm THAT STAGE's dog actually runs. The band the all-dog figure sits in
+    # (0.17%) is three times the healthy figure and an eighth of the sick one, so it overcharges
+    # the early strata and undercharges the late one.
+    # THE STAGE DISTRIBUTION, so that a mixed-cohort anchor can be met by a mixed prediction
+    # instead of by a single stratum's. Without it, comparing a stage-0 prediction with an
+    # all-stage recurrence proportion passes or fails on a coincidence. Counts out of the same
+    # 433 bitches whose per-stage outcomes this line already uses, so the weights and the
+    # outcomes come from one cohort rather than two.
+    Input("prevalence.stage_0", "share of operable invasive mammary carcinomas presenting at "
+          "stage 0 (in situ)", OCCUPANCY, MEASURED, ("chocteau2019",), "count", (89, 433),
+          about="mammary carcinoma",
+          direction="Counted in the cohort this line takes its per-stage outcomes from: "
+                    "89 of 433.",
+          ),
+    Input("prevalence.stage_i", "share of operable invasive mammary carcinomas presenting at "
+          "stage I", OCCUPANCY, MEASURED, ("chocteau2019",), "count", (81, 433),
+          about="mammary carcinoma",
+          direction="Counted in the cohort this line takes its per-stage outcomes from: "
+                    "81 of 433.",
+          ),
+    Input("prevalence.stage_ii", "share of operable invasive mammary carcinomas presenting at "
+          "stage II", OCCUPANCY, MEASURED, ("chocteau2019",), "count", (79, 433),
+          about="mammary carcinoma",
+          direction="Counted in the cohort this line takes its per-stage outcomes from: "
+                    "79 of 433.",
+          ),
+    Input("prevalence.stage_iiia", "share of operable invasive mammary carcinomas presenting at "
+          "stage IIIA", OCCUPANCY, MEASURED, ("chocteau2019",), "count", (79, 433),
+          about="mammary carcinoma",
+          direction="Counted in the cohort this line takes its per-stage outcomes from: "
+                    "79 of 433.",
+          ),
+    Input("prevalence.stage_iiib", "share of operable invasive mammary carcinomas presenting at "
+          "stage IIIB", OCCUPANCY, MEASURED, ("chocteau2019",), "count", (105, 433),
+          about="mammary carcinoma",
+          direction="Counted in the cohort this line takes its per-stage outcomes from: "
+                    "105 of 433.",
+          ),
+    Input("harm.anaesthetic_death_early_stage", "share of anaesthetic episodes followed by an "
+          "anaesthetic-related death within 48 hours, in a dog well enough to be ASA 1-2",
+          HARM, MEASURED_OTHER_DOGS, ("brodbelt2008",), "range", (0.0004, 0.0007),
+          event_kind=DEATH, about="any surgical procedure",
+          direction="The published healthy-dog band, 0.05% (95% CI 0.04-0.07). A dog with an "
+                    "operable mammary mass, no distant disease and no other illness is ASA 1-2 on "
+                    "the cohort's own definition, so this is the band and not a transfer. Carried "
+                    "for stages 0, I and II.",
+          ),
+    Input("harm.anaesthetic_death_late_stage", "share of anaesthetic episodes followed by an "
+          "anaesthetic-related death within 48 hours, in a dog sick enough to be ASA 3-5",
+          HARM, MEASURED_OTHER_DOGS, ("brodbelt2008",), "range", (0.0107, 0.0160),
+          event_kind=DEATH, about="any surgical procedure",
+          direction="The published sick-dog band, 1.33% (95% CI 1.07-1.60). Carried for stage "
+                    "IIIB, whose dogs have extensive, often ulcerated local disease and 68% "
+                    "cancer death within the first year -- not a well dog having a lump removed. "
+                    "Stage IIIA draws between the two bands, because regional node involvement "
+                    "does not by itself make a dog systemically unwell.",
+          ),
     Input("harm.anaesthetic_death_per_episode", "share of anaesthetic episodes followed by an "
           "anaesthetic-related death within 48 hours, for this patient",
           HARM, DERIVED, ("brodbelt2008", "brodbelt2008b"), "range", (0.0005, 0.0017),
@@ -548,8 +631,12 @@ LEDGER.add(
           note="5.2% in the paper's own words."),
     Input("harm.firocoxib_gut_withdrawal", "share of dogs withdrawn for gastrointestinal side "
           "effects on firocoxib 5 mg/kg daily for a year", HARM, MEASURED_OTHER_DOGS,
-          ("autefage2011",), "count", (2, 39), event_kind=SERIOUS,
-          direction="Measured over 52 weeks in 39 dogs with osteoarthritis, which is the right "
+          ("autefage2011",), "count", (2, 39), event_kind=SERIOUS, period_days=364,
+          direction="A WHOLE-YEAR RATE, which is why period_days is set: two of 39 dogs were "
+                    "withdrawn over 52 weeks, not two of 39 per 28-day cycle, and compounding it "
+                    "over thirteen cycles of itself would be counting the same year thirteen "
+                    "times. Measured over 52 weeks in 39 dogs with osteoarthritis, which is the "
+                    "right "
                     "DURATION for an adjuvant course and the wrong disease. Direction unclear "
                     "and therefore treated as unfavourable: a dog on chemotherapy has a gut "
                     "already under insult, so the rate here is more likely a floor than a "
@@ -887,8 +974,8 @@ LEDGER.add(Input(
 LEDGER.add(
     Input("harm.cox2_kidney_serious", "share of dogs with a serious renal event on firocoxib "
           "given daily for a year", HARM, MEASURED_OTHER_DOGS, ("autefage2011",), "count",
-          (0, 39), event_kind=SERIOUS,
-          direction="Measured in 39 dogs on firocoxib 5 mg/kg daily for 52 weeks: two dogs were "
+          (0, 39), event_kind=SERIOUS, period_days=364,
+          direction="A WHOLE-YEAR RATE; see period_days. Measured in 39 dogs on firocoxib 5 mg/kg daily for 52 weeks: two dogs were "
                     "withdrawn and both for gastrointestinal signs, none for the kidney. The dogs "
                     "had osteoarthritis rather than cancer and took no other nephrotoxic drug, so "
                     "this is a FLOOR for a dog also receiving a kinase inhibitor; the ledger "

@@ -121,8 +121,41 @@ def other_cause_survival(stage: str, t: float | np.ndarray) -> float | np.ndarra
 
 
 # ------------------------------------------------------------------------- what a programme costs
+def anaesthetic_episodes_of(programme: tox.Programme, rng: np.random.Generator | None = None,
+                            n: int = 1) -> np.ndarray:
+    """How many general anaesthetics this programme actually needs.
+
+    DERIVED FROM THE AGENTS, NOT PASSED IN. The default used to be one episode for any programme,
+    which is right only for a programme whose single procedure is the operation. A canine
+    radiation course is anaesthetised ONCE PER FRACTION, so a programme containing it needs as
+    many episodes as it has fractions; charging one undercounts the course's mortality by every
+    fraction after the first. An agent given during another agent's operation declares zero.
+    """
+    rng = rng or np.random.default_rng(0)
+    total = np.zeros(n)
+    for a in programme.agents():
+        if a.episodes_key:
+            total = total + np.round(LEDGER.get(
+                a.episodes_key, consumer=f"net survival:{a.key}").draw(rng, n))
+        else:
+            total = total + a.anaesthetic_episodes
+    return total
+
+
+#: Which anaesthetic-risk band each stratum's dog belongs in. A late-stage dog is not an
+#: early-stage dog having the same operation; the cohort's own ASA split says so, 27-fold.
+ANAESTHETIC_BAND_BY_STAGE = {
+    "stage 0": "harm.anaesthetic_death_early_stage",
+    "stage I": "harm.anaesthetic_death_early_stage",
+    "stage II": "harm.anaesthetic_death_early_stage",
+    "stage IIIA": "harm.anaesthetic_death_per_episode",   # between the bands, by the all-dog figure
+    "stage IIIB": "harm.anaesthetic_death_late_stage",
+}
+
+
 def treatment_mortality(programme: tox.Programme, rng: np.random.Generator, n: int,
-                        anaesthetic_episodes: int = 1) -> np.ndarray:
+                        anaesthetic_episodes: int | None = None,
+                        stage: str | None = None) -> np.ndarray:
     """Per-dog chance of dying OF THE TREATMENT, decomposed per episode and per agent.
 
     The operation's own rows are excluded here when `netted_out` is true, because every arm has
@@ -135,11 +168,24 @@ def treatment_mortality(programme: tox.Programme, rng: np.random.Generator, n: i
         inp = LEDGER.get(ledger_key, consumer=f"net survival:{agent_key}")
         p = np.clip(inp.draw(rng, n), 0.0, 1.0)
         survive *= (1.0 - p) ** times
-    extra = max(anaesthetic_episodes - 1, 0)      # the first is the operation's own
-    if extra:
-        p = np.clip(LEDGER.get("harm.anaesthetic_death_per_episode",
-                               "net survival:extra episodes").draw(rng, n), 0.0, 1.0)
-        survive *= (1.0 - p) ** extra
+    if stage is not None:
+        key = ANAESTHETIC_BAND_BY_STAGE[stage]
+        # read with the subject the cohort actually studied: these bands are from 98,036 dogs
+        # having ANY surgical procedure, so they are a transfer and the guard must see that
+        band = LEDGER.get(key, consumer=f"net survival:{stage}",
+                          about=("mammary carcinoma"
+                                 if key == "harm.anaesthetic_death_per_episode"
+                                 else "any surgical procedure"))
+    else:
+        band = LEDGER.get("harm.anaesthetic_death_per_episode", "net survival:extra episodes")
+    if anaesthetic_episodes is None:
+        episodes = anaesthetic_episodes_of(programme, rng, n)
+    else:
+        episodes = np.full(n, float(anaesthetic_episodes))
+    extra = np.maximum(episodes - 1.0, 0.0)       # the first is the operation's own
+    if float(np.max(extra)) > 0.0:
+        p = np.clip(band.draw(rng, n), 0.0, 1.0)
+        survive = survive * (1.0 - p) ** extra
     return 1.0 - survive
 
 
@@ -225,7 +271,7 @@ def harm_paid_by_already_cured(stage: str) -> float:
 
 def gate(programme: tox.Programme, stage: str, programme_kill: float,
          rng: np.random.Generator | None = None, n: int = 20000,
-         anaesthetic_episodes: int = 1) -> dict:
+         anaesthetic_episodes: int | None = None) -> dict:
     """Net survival against surgery alone, at every checkpoint, for one stratum."""
     rng = rng or np.random.default_rng(314159)
     m = treatment_mortality(programme, rng, n, anaesthetic_episodes)
@@ -258,7 +304,7 @@ def gate(programme: tox.Programme, stage: str, programme_kill: float,
 
 def kill_needed_to_break_even(programme: tox.Programme, stage: str, day: int = 365,
                               rng: np.random.Generator | None = None, n: int = 4000,
-                              anaesthetic_episodes: int = 1) -> float:
+                              anaesthetic_episodes: int | None = None) -> float:
     """The share of uncured dogs a programme must cure merely to pay for its own harm.
 
     This is the quantity that makes the stratum difference concrete. It rises as the cure fraction
@@ -266,7 +312,7 @@ def kill_needed_to_break_even(programme: tox.Programme, stage: str, day: int = 3
     both and can only earn it back from one.
     """
     rng = rng or np.random.default_rng(2718)
-    m = float(np.median(treatment_mortality(programme, rng, n, anaesthetic_episodes)))
+    m = float(np.median(treatment_mortality(programme, rng, n, anaesthetic_episodes, stage)))
     s = SURGERY_ALONE[stage]
     soc = float(s.cancer_survival(day))
     lo, hi = 0.0, 1.0
@@ -280,7 +326,7 @@ def kill_needed_to_break_even(programme: tox.Programme, stage: str, day: int = 3
 
 
 def by_stage(programme: tox.Programme, programme_kill: float,
-             anaesthetic_episodes: int = 1) -> dict:
+             anaesthetic_episodes: int | None = None) -> dict:
     rng = np.random.default_rng(161803)
     return {s: gate(programme, s, programme_kill, rng, 8000, anaesthetic_episodes)
             for s in mi.STAGES}
