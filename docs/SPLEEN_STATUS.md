@@ -2039,3 +2039,63 @@ local control (pericardiocentesis, subtotal and total pericardectomy, resection)
 re-searched, settled earlier on measured grounds; engineered constructs not applicable as
 posed. Languages: English, Chinese (the herbal haemostatic is a Chinese preparation, its canine
 work published in English), German (the romiplostim work is from Berlin, published in English).
+
+### Second pass the same day: the Japanese and Korean cover, and the one-off rule applied backwards
+
+Two follow-ups, both warranted. The first pass searched English, Chinese and German and the
+standing instruction asks for Japanese and Korean at minimum.
+
+**Japanese, local procedure: found, and it is better than what was recorded.** Right
+atrioventricular patch graft reconstruction with expanded polytetrafluoroethylene after complete
+resection of the right auricle, established in four healthy beagles, and one client-owned golden
+retriever presenting with **recurrent cardiac tamponade** from this tumour had the reconstruction
+followed by resection of the mass and survived **434 days** (Aoki 2019, Azabu University, PMID
+31433222). That is longer than the 175-day median pericardectomy with resection gives, in the
+presentation where the bleeding condition actually bites. It is one dog, so it is an existence
+proof for the technique and not a rate. The catch travels in the same paper: that dog had more
+severe arrhythmia than the healthy beagles and needed antiarrhythmic treatment for three days.
+
+**The charge on the heart-sac operation is corrected, and it is the arrhythmia that does it.**
+Ventricular fibrillation during pericardectomy: 16 dogs collected across institutions, 12 by
+thoracoscopy, and **14 of the 16 died intraoperatively**, with fibrillation apparently starting
+during electrosurgical use in 8 of 15 where the timing was clear and arrhythmias preceding it in
+7 of 16 (Raleigh 2022, PMID 35257394). This is a complication series accrued by a listserve
+request, so it has **no denominator and cannot give a rate**, and quoting 14 of 16 as a mortality
+would be the error the paper's own design forbids. What it does give is the existence of a
+usually-fatal mode and a stated mitigation: judicious electrosurgery, particularly in dogs
+already arrhythmic. C8's heart leg stays **closed**, because the mechanism of closure is
+unchanged and the alternative was measured to do nothing, but the charge is now carried as a
+point estimate from one series of 23 with a named fatal mode of unknown frequency, not as a
+bounded 13%.
+
+**Japanese, marrow axis:** functional platelets from canine induced pluripotent stem cells, with
+CD41/61-positive platelets that bind fibrinogen on activation and show normal ultrastructure
+(Nishimura 2013, Osaka Prefecture University, PMID 23409943). The parts are demonstrated in the
+dog but only in vitro, with no in-vivo transfusion and no dose, so under rule 13 it does not
+count toward closure. One real point: an autologous product would not inherit the association
+that disqualifies allogeneic blood products here. It still changes nothing, because the whole
+marrow-protection lever is worth under half a point.
+
+**Korean:** searched for a local procedure and for pericardial disease in this tumour, and found
+nothing bearing on either. The one canine pericardial-effusion report from a Korean group is a
+carcinoma of unknown primary and reports a course, not a procedure (Kang 2019, Konkuk
+University, PMID 31656531, no DOI). Recorded as searched and empty rather than as not searched.
+
+**The one-off rule applied backwards.** Four items were disqualified or bounded on procedural
+risk; each was rechecked for whether its charge is really paid per session.
+
+| item | scored | correct? | re-scored |
+|---|---|---|---|
+| chemoembolization of a dominant bed | per session, 0.138 / 0.103 | right as a closure route, wrong as a salvage | **moves** |
+| second cycle of the targeted toxin | per cycle, circulation 0.36 | right, and the same-disease trial agrees | no change |
+| intracavitary chemotherapy | per instillation | right, and it was bounded on efficacy anyway | no change |
+| splenectomy | once | right, and it is the precedent | no change |
+
+Exactly one moves. As a closure route chemoembolization must supply 540 days from beads that
+elute over 56, so it is intrinsically repeated and the per-session charge is correct. In the
+salvage use the record already carries, for one-bed-dominant relapse, it is given **once**, and
+one session at 0.138 and 0.103 is the same order as the operation that closes the heart sac and
+fits inside the budget with room. So that use is now affordable on the arithmetic rather than
+merely noted, with 0.103 still a ceiling for adjuvant use. The closure verdict is unchanged, and
+nothing disqualified on a per-session charge turns out to have been a one-off in the use it was
+disqualified for.

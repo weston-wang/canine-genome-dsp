@@ -391,3 +391,133 @@ LANGUAGES_SEARCHED_THIS_PASS = (
     "canine work is published in English)", "German (the romiplostim work is from Berlin, "
     "published in English)",
 )
+
+
+# ---------------------------------------------------------------------------
+# SECOND PASS, same day. Two follow-ups: finish the language cover the standing instruction
+# asks for, and apply the one-off-versus-per-session rule to everything this line
+# disqualified on procedural risk.
+# ---------------------------------------------------------------------------
+
+JAPANESE_AND_KOREAN_PASS = {
+    "why_it_was_needed": "the first pass searched English, Chinese and German. The standing "
+                         "instruction asks for Japanese and Korean at minimum, and Japanese "
+                         "veterinary oncology has already produced the only canine report of a "
+                         "local procedure in this tumour on this line, so the omission was not "
+                         "a formality.",
+    "japanese_local_procedure_FOUND_AND_IT_IS_BETTER_THAN_WHAT_WAS_RECORDED": {
+        "finding": "right atrioventricular patch graft reconstruction with expanded "
+                   "polytetrafluoroethylene, after complete resection of the right auricle. "
+                   "The technique was established in four healthy beagles, and one client-owned "
+                   "golden retriever with RECURRENT CARDIAC TAMPONADE from this tumour had the "
+                   "reconstruction followed by resection of the cardiac mass and survived 434 "
+                   "DAYS (Aoki 2019, Azabu University, PMID 31433222, 10.5326/JAAHA-MS-6943).",
+        "why_it_matters": "434 days in a dog presenting with recurrent tamponade is longer than "
+                          "the 175-day median that pericardectomy with resection gives, and it "
+                          "is the presentation where the bleeding condition actually bites. It "
+                          "is one dog, so it is an existence proof for the technique and not a "
+                          "rate: recorded as a CEILING-tier result, which under rule 13 is "
+                          "exists-today in technique with a single in-disease case.",
+        "the_catch_is_in_the_same_paper": "that dog had more severe arrhythmia than the healthy "
+                                          "beagles and needed transient antiarrhythmic treatment "
+                                          "for three days, which lines up with the fatal mode "
+                                          "found below.",
+    },
+    "japanese_marrow_axis": {
+        "finding": "functional platelets generated from canine induced pluripotent stem cells: "
+                   "mature megakaryocytes with hyperploidy releasing CD41/61-positive platelets "
+                   "that bind fibrinogen on activation by adenosine diphosphate or thrombin and "
+                   "show the same ultrastructure as peripheral platelets (Nishimura 2013, Osaka "
+                   "Prefecture University, PMID 23409943, 10.1089/scd.2012.0701).",
+        "tier": "the parts are demonstrated IN THE DOG but only in vitro. There is no in-vivo "
+                "canine transfusion of such platelets and no dose, so under rule 13 it sits at "
+                "the theoretical end and does NOT count toward closure.",
+        "one_real_point_it_does_make": "an autologous product is not an allogeneic one, so it "
+                                       "would not inherit the association that disqualifies "
+                                       "allogeneic blood products in this disease. That is a "
+                                       "genuine distinction and it still changes nothing, "
+                                       "because the whole marrow-protection lever is worth "
+                                       "under half a point.",
+    },
+    "korean": "searched for a local procedure and for pericardial disease in this tumour. "
+              "Nothing bearing on either: the one canine pericardial-effusion report found from "
+              "a Korean group is a carcinoma of unknown primary, not this tumour, and reports a "
+              "course rather than a procedure (Kang 2019, Konkuk University, PMID 31656531, no "
+              "DOI). Recorded as searched and empty rather than as not searched.",
+}
+
+C8_HEART_SAC_CHARGE_CORRECTED = {
+    "what_changed": "the 13% figure stands as a point estimate but it is NOT a bounded rate, "
+                    "and the Japanese and Korean pass turned up the fatal mode behind it.",
+    "the_fatal_mode": "ventricular fibrillation during pericardectomy. 16 dogs collected across "
+                      "institutions, 12 by thoracoscopy, and 14 OF THE 16 DIED "
+                      "INTRAOPERATIVELY. Fibrillation appeared to start during electrosurgical "
+                      "use in 8 of 15 dogs in which the timing was clear, and cardiac "
+                      "arrhythmias preceded it in 7 of 16 (Raleigh 2022, PMID 35257394, "
+                      "10.1111/vsu.13795).",
+    "how_it_must_be_read": "this is a case series of a complication, accrued by a request posted "
+                           "to subspecialty societies, so it HAS NO DENOMINATOR and cannot give "
+                           "a rate. It does two things that a rate would not: it shows the "
+                           "complication exists and that it is usually fatal when it happens, "
+                           "and it names a mitigation the operation can be run under -- "
+                           "judicious electrosurgery, particularly in dogs already showing "
+                           "arrhythmias. Quoting 14 of 16 as a mortality would be the error the "
+                           "paper's own design forbids.",
+    "effect_on_the_grade": "C8's heart leg stays CLOSED, because the mechanism of closure is "
+                           "unchanged and the alternative was measured to do nothing. What "
+                           "changes is the honesty of the charge: it is a point estimate from "
+                           "one series of 23 with a named fatal mode whose frequency is "
+                           "unknown, not a bounded 13%. Anywhere this line quotes the charge it "
+                           "should carry that qualification.",
+    "it_does_not_reopen_the_drug_axis": "the controlled negative in this exact compartment is "
+                                        "unaffected by how risky the operation is. A worse "
+                                        "charge on the operation does not make a drug that "
+                                        "changed nothing work.",
+}
+
+ONE_OFF_VERSUS_PER_SESSION_RESCORE = {
+    "the_rule": "the whole-course budget charges a hazard paid ONCE differently from the same "
+                "hazard paid every session. A one-time procedure that deletes a compartment can "
+                "carry a number that the same figure repeated would never justify. This came "
+                "out of the pericardectomy result and it has to be applied backwards to "
+                "everything disqualified on procedural risk.",
+    "items_checked": (
+        {"item": "chemoembolization of a dominant arterial bed",
+         "how_it_was_scored": "PER SESSION, at 0.138 grade 3 and 0.103 fatal, which caps it at "
+                              "2 sessions inside the 0.33 budget (PMID 33955600).",
+         "is_that_right": "RIGHT AS A CLOSURE ROUTE, WRONG AS A SALVAGE. As a closure route it "
+                          "has to supply 540 days of exposure from beads that elute over 56, so "
+                          "it is intrinsically repeated and the per-session charge is correct. "
+                          "But the record already carries it as a salvage option for "
+                          "one-bed-dominant relapse, and in that use it is given ONCE.",
+         "rescored": "one session costs 0.138 and 0.103 once, the same order as the operation "
+                     "that closes the heart sac, and it fits inside the budget with room. So "
+                     "the salvage use is now AFFORDABLE ON THE ARITHMETIC rather than merely "
+                     "noted, and the rule-15 direction recorded earlier makes 0.103 a ceiling "
+                     "for adjuvant use, since both deaths followed embolizing a large "
+                     "non-resectable liver tumour. The closure verdict is unchanged."},
+        {"item": "a second cycle of the targeted toxin",
+         "how_it_was_scored": "per cycle, excluded on a circulation load of 0.36.",
+         "is_that_right": "RIGHT. It is a drug given in cycles, not a procedure, and the "
+                          "same-disease trial of three cycles at a reduced interval measured "
+                          "greater toxicity and no benefit against a single cycle (PMID "
+                          "32187827). Per-cycle is the correct accounting and the evidence "
+                          "agrees with it.",
+         "rescored": "no change."},
+        {"item": "intracavitary chemotherapy",
+         "how_it_was_scored": "per instillation; bounded as controlling a surface rather than "
+                              "clearing disease (PMIDs 19754772, 34647420).",
+         "is_that_right": "RIGHT. The modality is repeated instillation by construction, and it "
+                          "was bounded on efficacy rather than disqualified on procedural risk, "
+                          "so the rule does not apply to it.",
+         "rescored": "no change."},
+        {"item": "splenectomy",
+         "how_it_was_scored": "paid once, and already inside the programme.",
+         "is_that_right": "RIGHT, and it is the precedent the rule generalises from.",
+         "rescored": "no change."},
+    ),
+    "net": "exactly one item moves, and it moves in a use the record had already flagged rather "
+           "than in the closure programme. Nothing that was disqualified on a per-session "
+           "charge turns out to have been a one-off in the use it was disqualified for. The "
+           "generalisation is sound and the ledger was, on this point, already right.",
+}

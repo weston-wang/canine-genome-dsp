@@ -89,3 +89,39 @@ def test_every_condition_reworked_here_records_what_changed():
     for k, v in c.conditions_after_this_pass().items():
         assert v["was"] and v["now"] and v["change"] and v["closing_path"]
         assert v["was"] != v["now"], k
+
+
+def test_the_language_pass_records_the_korean_search_as_empty_not_as_skipped():
+    k = c.JAPANESE_AND_KOREAN_PASS["korean"]
+    assert "searched and empty" in k
+
+
+def test_the_japanese_local_procedure_is_carried_as_one_dog_not_as_a_rate():
+    j = c.JAPANESE_AND_KOREAN_PASS[
+        "japanese_local_procedure_FOUND_AND_IT_IS_BETTER_THAN_WHAT_WAS_RECORDED"]
+    assert "434" in j["finding"]
+    assert "one dog" in j["why_it_matters"] and "not a rate" in j["why_it_matters"]
+    # the paper's own counter-evidence has to travel with it
+    assert "arrhythmia" in j["the_catch_is_in_the_same_paper"]
+
+
+def test_the_fatal_mode_is_recorded_without_being_quoted_as_a_rate():
+    ch = c.C8_HEART_SAC_CHARGE_CORRECTED
+    assert "14 OF THE 16" in ch["the_fatal_mode"]
+    assert "NO DENOMINATOR" in ch["how_it_must_be_read"]
+    assert "forbids" in ch["how_it_must_be_read"]
+    # and the grade does not flip on a complication series
+    assert "stays CLOSED" in ch["effect_on_the_grade"]
+
+
+def test_every_item_disqualified_on_procedural_risk_was_rechecked():
+    r_ = c.ONE_OFF_VERSUS_PER_SESSION_RESCORE
+    items = r_["items_checked"]
+    assert len(items) >= 4
+    for it in items:
+        assert it["how_it_was_scored"] and it["is_that_right"] and it["rescored"]
+    # exactly one moves, and it moves outside the closure programme
+    moved = [it for it in items if it["rescored"] != "no change."]
+    assert len(moved) == 1
+    assert "chemoembolization" in moved[0]["item"]
+    assert "closure verdict is unchanged" in moved[0]["rescored"]
