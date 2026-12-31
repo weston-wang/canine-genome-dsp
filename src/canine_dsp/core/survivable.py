@@ -115,7 +115,12 @@ LOADS: dict[str, tuple[Load, ...]] = {
     ),
     "dordaviprone 625 mg weekly": (
         _m(Organ.MARROW, 1 - (1 - 0.07) * (1 - 0.015), "measured in people",
-           "MODEYSO label, n=376: grade 3/4 lymphocytes decreased 7%, neutrophils 1.5%."),
+           "MODEYSO label, n=376: grade 3/4 lymphocytes decreased 7%, neutrophils 1.5%. WHAT THE "
+           "MODEL CONSUMES IS 0.084, NOT EITHER FIGURE: the two are DIFFERENT toxicities, so they "
+           "are combined as independent events, 1-(1-0.07)(1-0.015). Contrast the abemaciclib row, "
+           "which SUMS its two figures because grade 3 and grade 4 of the SAME toxicity are "
+           "mutually exclusive categories of one event. Both rules are right for their own case and "
+           "neither was stated until 2026-12-31."),
         _m(Organ.HEPATIC, 0.024, "measured in people", "MODEYSO label: grade 3/4 ALT 2.4%."),
         _m(Organ.GI, 0.027, "measured in people", "MODEYSO label: grade 3/4 vomiting 2.7%."),
         _m(Organ.CARDIAC, 0.012, "measured in people",
@@ -123,7 +128,10 @@ LOADS: dict[str, tuple[Load, ...]] = {
     ),
     "abemaciclib 150 mg BID": (
         _m(Organ.MARROW, 0.187, "measured in people",
-           "VERZENIO label, monarchE: grade 3 neutrophils decreased 18%, grade 4 0.7%."),
+           "VERZENIO label, monarchE: grade 3 neutrophils decreased 18%, grade 4 0.7%. The model "
+           "consumes 0.187, their SUM, because grade 3 and grade 4 of one toxicity are mutually "
+           "exclusive categories of the same event; combining them as independent would give "
+           "0.1857 and would be the wrong rule here."),
         _m(Organ.GI, 0.08, "measured in people", "VERZENIO label, monarchE: grade 3 diarrhoea 8%."),
         _m(Organ.HEPATIC, 0.025, "measured in people", "VERZENIO label, monarchE: grade 3 ALT 2.5%."),
     ),
@@ -164,8 +172,11 @@ LOADS: dict[str, tuple[Load, ...]] = {
     "niraparib, individualised dose": (
         Load(Organ.MARROW, 0.23, 1 - (1 - 0.22) * (1 - 0.23) * (1 - 0.15), "measured in people",
              "ZEJULA label, PRIMA, individualised starting dose: grade 3+ thrombocytopenia 22%, "
-             "anaemia 23%, neutropenia 15%. Low end is the largest single rate; high end treats "
-             "the three as separate patients."),
+             "anaemia 23%, neutropenia 15%. NEITHER END IS A PUBLISHED FIGURE and both are stated "
+             "here: the low end 0.23 is the largest single rate, on the assumption that the same "
+             "patients account for the other two, and the high end 0.49 is 1-(1-0.22)(1-0.23)"
+             "(1-0.15), which treats the three as independent. The truth is between them, which is "
+             "why the row is a range rather than a point."),
         _m(Organ.SKIN_VASCULAR, 0.06, "measured in people", "ZEJULA label: grade 3-4 hypertension 6%."),
     ),
     "PRMT5 inhibitor (TNG456)": (

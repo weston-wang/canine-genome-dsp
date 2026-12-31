@@ -131,6 +131,13 @@ def _beta(rng: random.Random, k: float, n: float) -> float:
     return x / (x + y)
 
 
+#: WHAT EVERY EPISODE ROW BELOW STATES AND WHAT THE MODEL CONSUMES ARE NOT THE SAME NUMBER, and the
+#: difference is here rather than buried in each row. A row states a published numerator over a
+#: published denominator, such as 21 of 160. What `treatment_death` consumes is a draw from the
+#: JEFFREYS POSTERIOR on that pair, Beta(k+0.5, n-k+0.5), multiplied by the row's own `conditioning`
+#: range. The posterior matters most where the numerator is zero: 0 of 24 does not enter as 0, it
+#: enters with a mean near 2%, which OVER-charges a drug with no attributable death anywhere. Each
+#: row's `conditioning` states its own multiplier and why.
 #: The programme of record: resection, then a fractionated radiation course, then the drug phase with
 #: one sonication per drug cycle. Anaesthesia is counted ONCE PER EPISODE and the surgical figure is
 #: NOT double-charged with it, because a 30-day post-operative death rate already contains the
@@ -238,6 +245,11 @@ HARM_TABLE_CATEGORY_AUDIT = {
 #: the tumour. The paper pools 3 to 5 and does not separate them, so that share cannot be derived:
 #: the band is kept whole and the range runs from the all-dogs rate to the full sick-band rate.
 ANAESTHETIC_RATE_RANGE = (0.0017, 0.0133)
+#: WHAT THE MODEL CONSUMES: a LOG-UNIFORM draw across this range, not the range's midpoint and not
+#: a uniform draw, because the ends are an order of magnitude apart and a uniform draw over them
+#: would put most of its mass near the sick end. The ends are the published grade-stratified rates
+#: themselves; no rate between them is published, which is why the draw is over the interval rather
+#: than from a posterior.
 ANAESTHETIC_SOURCE = "98,036 dogs, stratified by physical status (PMID 18466167)"
 
 #: Marizomib has no attributable mortality and cannot acquire one: its phase 3 added it to an existing

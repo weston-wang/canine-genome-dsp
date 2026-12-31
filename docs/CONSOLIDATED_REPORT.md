@@ -2467,6 +2467,58 @@ rate per injection. Any check keyed to the figure alone reports the wrong record
 right ones, which is why the test requires the words identifying the claim within 240 characters of
 the figure before it asks for the pointer.
 
+## 0ad. What the record states against what the code consumes
+
+A citation check asks whether a source exists and is on topic. The pointer test in 0ac asks whether
+that source sits in the same record as the figure. **Both pass on a record that states a measured
+rate while the model consumes that rate transformed**, because the record and the code disagree while
+both look sourced. This line has more transformation between a published figure and a consumed one
+than any other on this project, which is exactly why an undocumented divergence would be invisible
+here. `tests/core/test_stated_against_consumed.py` compares them and fails when they differ without
+the transformation being stated in the same record. It found three things, with **no wrong numbers
+anywhere**.
+
+### The figure every extracranial site rests on was two undocumented choices
+
+The record illustrated the unbound exposure as **2,119 x 0.05**, the paper's mean at the midpoint
+free fraction. What the code consumes is the **geometric mean of the range at the low free fraction**,
+2,484 x 0.03, which is 10.51 nM against the record's 14.95 nM. Both choices are defensible and each
+is now stated: an AUC is log-normal, so the geometric mean of its range is the central estimate and
+the arithmetic mean sits below the middle of its own range, as it does here; and the low free
+fraction under-states peripheral exposure rather than over-stating it. **They pull in opposite
+directions and the pair is conservative on net by about a third**, but the record had been showing
+only the second of them, and nothing said the first was happening at all.
+
+### Two combination rules for two-figure toxicity rows, both right, neither stated
+
+Three toxicity rows combine more than one published figure, and they do it two different ways.
+Dordaviprone's marrow row states 7% and 1.5% and consumes **0.084**, combining them as independent
+events because they are different toxicities. Abemaciclib's states 18% and 0.7% and consumes
+**0.187**, their sum, because grade 3 and grade 4 of one toxicity are mutually exclusive categories
+of the same event. Niraparib's range has **neither end published**: the low end is the largest single
+rate and the high end treats three toxicities as independent. Each rule is correct for its own case
+and none of them was written down. The structural check is an AST walk rather than a list of rows:
+any rate written as arithmetic rather than as a literal must name the rule it used.
+
+### A divisor of the kill rate with no record at all
+
+`CYTOTOXIC_ASSAY_DAYS = (1.0, 2.0)` divides the proteasome inhibitor's kill rate, so it is a factor
+of two on every margin that drug carries, and the module said nothing about it. Re-reading the source
+settled it: viability was read by MTT and by intracellular ATP at **24 and 48 hours** in both lines
+with one IC50 tabulated per line (PubMed, [PMID 39204194](https://doi.org/10.3390/ph17081089)), so
+sweeping the divisor over both timepoints is right. **It was sourced and unrecorded**, which is the
+nearest thing here to the lymph node line's record that explains a derivation the model does not use.
+
+### Two transformations that apply to every row, now stated where they happen
+
+Each toxicity row states a grade 3-or-worse **rate** and the model consumes a **load**,
+`ln(1-p)/ln(1-1/3)`. Each mortality episode states a numerator over a denominator and the model
+consumes a **Jeffreys posterior draw times that row's conditioning range**, which matters most where
+the numerator is zero: 0 of 24 enters at about 2% rather than at nothing. And the anaesthetic rate is
+drawn **log-uniformly** across its range, because its ends are an order of magnitude apart and a
+uniform draw would put most of its mass near the sick end. All three belong to the module rather than
+to each row, and all three are now stated in the module.
+
 ## 1. The verdict
 
 **Current, 31 December 2026.** The table that stood here is superseded on three counts and is quoted

@@ -26,6 +26,12 @@ Three steps, each with its own uncertainty.
      occupancy the IC50 produced. That reference occupancy is not measured either, so it is swept
      from 0.3 to 0.8. Proportionality is a judgement; the true relation may be steeper.
 
+     THE DIVISOR IS assay_days AND IT IS LOAD-BEARING, so it is stated here rather than left in
+     the constant: the cytotoxic source read viability by MTT and by intracellular ATP at 24 AND
+     48 hours and tabulates one IC50 per line (PMID 39204194), so the model sweeps the divisor
+     over BOTH timepoints, 1.0 to 2.0 days. It had no record of any kind until 2026-12-31, which
+     is how a factor of two sat in the kill rate with nothing saying where it came from.
+
 WHAT THIS CHANGES
 
 It makes the SCHEDULE a variable rather than an assumption. The trial's weekly infusions are
@@ -41,6 +47,9 @@ import random
 PEAK_OCCUPANCY = (0.30, 0.60)
 RECOVERY_HALF_LIFE_DAYS = (0.5, 3.0)
 REFERENCE_OCCUPANCY_AT_IC50 = (0.3, 0.8)
+#: The assay length the IC50 is read over, which divides the kill rate. SOURCED, not assumed:
+#: viability was measured at 24 and 48 hours in both lines and one IC50 is tabulated per line
+#: (PMID 39204194), so both timepoints are swept rather than one being picked.
 CYTOTOXIC_ASSAY_DAYS = (1.0, 2.0)
 
 #: Dosing day patterns within a 28-day cycle.

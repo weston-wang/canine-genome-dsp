@@ -233,6 +233,15 @@ register()
 # ------------------------------------------------------------------- the kill term, site by site
 
 #: Dog plasma AUC over 24 h after one oral dose, ng.h/mL, median and reported spread (PMID 37701529).
+#: Dog plasma AUC over 24 hours by oral dose, as (mean, low, high) in ng.h/mL (PMID 37701529).
+#: WHAT THE MODEL CONSUMES IS NOT THE MEAN. _mebendazole_unbound_nM takes the GEOMETRIC MEAN OF THE
+#: RANGE, sqrt(low x high) = 2,484 at 100 mg/kg against the stated mean of 2,119, because an AUC is
+#: log-normally distributed and the geometric mean is its central estimate; the arithmetic mean of a
+#: right-skewed quantity sits below the middle of its own range, as it does here. It then takes the
+#: LOW end of the free fraction, 0.03, not the 0.05 midpoint. Stated plainly because the two choices
+#: pull in opposite directions and the record used to show only the second: 2,484 x 0.03 gives 10.51
+#: nM unbound, against 14.95 nM from the stated mean at the midpoint fraction, so the pair is
+#: CONSERVATIVE on net, by about a third.
 MEBENDAZOLE_DOG_PLASMA_AUC24 = {100: (2119.0, 1876.0, 3288.0), 200: (3115.0, 1559.0, 4972.0)}
 #: Unbound fraction in plasma. Mebendazole is reported at roughly 95% bound; the figure is carried as
 #: a range and the LOW end of the free fraction is the one used, which under-states peripheral
@@ -241,7 +250,9 @@ MEBENDAZOLE_FREE_FRACTION = (0.03, 0.07)
 
 THE_FREE_FRACTION_CHECK = (
     "Unbound plasma AUC at 100 mg/kg is 2,119 x 0.05 = about 106 ng.h/mL against a spinal-fluid AUC "
-    "of 87. The paper's own 'relative bioavailability in CSF vs plasma of 4 to 10%' is therefore very "
+    "of 87 -- an ILLUSTRATION at the stated mean and the midpoint fraction, and NOT what the model "
+    "consumes, which is the geometric mean of the range at the low fraction, 2,484 x 0.03, giving "
+    "10.51 nM unbound against 14.95 nM here. The paper's own 'relative bioavailability in CSF vs plasma of 4 to 10%' is therefore very "
     "nearly just the free fraction, which is what a protein-poor compartment at equilibrium should "
     "show (both figures PMID 37701529). Two consequences: the spinal fluid is not a sanctuary against this drug, and a perfused "
     "extra-cranial site gets about 1.8 times the unbound exposure the leptomeningeal verdict rests "

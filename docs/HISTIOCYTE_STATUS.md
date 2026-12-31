@@ -5148,3 +5148,29 @@ figure before it demands the pointer.
 
 994 tests pass; the one failure and 13 collection errors are pre-existing missing-dependency ones
 (scipy, matplotlib, torch).
+
+
+## 2026-12-31, last: stated against consumed
+
+THIRD KIND OF CHECK, after the citation pass (does a source exist and is it on topic) and the pointer
+test (is it in the same record): DOES THE RECORD'S NUMBER EQUAL THE NUMBER THE CODE CONSUMES, and
+where it does not, is the transformation stated in the same record? Both earlier checks pass on a
+record that states a measured rate while the model consumes it transformed.
+tests/core/test_stated_against_consumed.py. NO WRONG NUMBERS FOUND; three undocumented divergences:
+1. THE FIGURE EVERY EXTRACRANIAL SITE RESTS ON. Record illustrated 2,119 x 0.05 (mean, midpoint free
+fraction); code consumes the GEOMETRIC MEAN OF THE RANGE at the LOW fraction, 2,484 x 0.03 = 10.51 nM
+vs 14.95. Both defensible (an AUC is log-normal, so the geometric mean of its range is the central
+estimate; the low fraction under-states exposure), they pull OPPOSITE ways, net conservative by about
+a third - and only the second was on the record.
+2. TWO COMBINATION RULES FOR TWO-FIGURE TOXICITY ROWS, both right, neither stated: independent events
+for two DIFFERENT toxicities (dordaviprone 7% and 1.5% -> 0.084), a SUM for grade 3 and grade 4 of ONE
+toxicity (abemaciclib 18% and 0.7% -> 0.187), and niraparib where NEITHER END IS PUBLISHED. Checked
+structurally by AST: any rate written as arithmetic rather than a literal must name its rule.
+3. A KILL-RATE DIVISOR WITH NO RECORD AT ALL: CYTOTOXIC_ASSAY_DAYS = (1.0, 2.0), a factor of two on
+every marizomib margin. Re-reading the source settled it - viability read at 24 AND 48 h, one IC50
+per line (PMID 39204194) - so it was SOURCED AND UNRECORDED.
+ALSO NOW STATED AT MODULE LEVEL, since they apply to every row: rate -> load is ln(1-p)/ln(1-1/3);
+each mortality episode states k of n and the model consumes a JEFFREYS POSTERIOR draw times that
+row's conditioning (0 of 24 enters at ~2%, not at zero); the anaesthetic rate is drawn LOG-UNIFORMLY
+because its ends are an order of magnitude apart.
+584 core tests pass.
