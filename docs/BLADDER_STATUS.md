@@ -1287,3 +1287,42 @@ small, the pooling is worth **0.23 of a point** (0.5383 pooled against 0.5405 at
 because the epistemic half is the inert one. Named, not rebuilt. Separately checked and clean: nothing
 in this line multiplies that share by an epistemic share — it is consumed verbatim in one place and
 printed in another — and a test now holds that.
+
+## B.23 Two checks on how the sweeps were compared, both passed (2026-12-31)
+
+**Is the dog re-selected under a sweep?** The defect is a penalty that *improves* a result, which a
+penalty cannot do; the cause is an escape set chosen adaptively against whatever programme is being
+scored, so weakening the drugs picks a different worst-case dog and the two figures compared come
+from two different dogs. **This line does not select that way.** `conjunction` iterates the full
+fixed route table against a `State` passed in, and the corner question was already settled in the
+other direction — `bladder_corner.the_corner_is_a_rate_not_a_state` found it a property of one
+number rather than a kind of dog. There is no cheapest-set search over escapes here.
+
+**The signature is still worth a guard, because this line has had one confirmed instance.** B.14's
+HER2-low dog closed **455 cells against 438** for the dog carrying the target — an absent target
+closing *more* — which is exactly non-monotonicity, found and fixed. So every lever is now swept in
+the direction it is meant to act, and a test fails on any that misbehaves:
+
+| lever | expected | measured |
+|---|---|---|
+| dose x0.25 → x1.00 | closed must not fall | 419 → 424 → 438 → 438 |
+| distant credit 0 → 1 | closed must not fall | 236 → 430 → 430 → 438 → 438 |
+| additivity q 1 → 50 (stricter) | closed must not rise | 438 → 438 → 438 → 438 |
+| removing any one agent | closed must not rise | 438 / 438 / 438 / 424 / 389 / 73 |
+| radiation reading, stricter | closed must not rise | 438 → 438 → 389 |
+| killer-cell floor 0 → 0.005 | share must rise | 0.484 → 0.508 → **0.564** → 0.637 |
+
+All six behave. The last row also settles the pair quoted earlier tonight: 49% at a floor of zero and
+56% at the old floor of 0.0029 are the same monotone curve read at two points, not two different
+dogs.
+
+**Was each harmlessness claim tested over a programme the literal reaches?** Three such claims exist
+and all three are covered. The alpha/beta register entry was tested through `who_clears(57 Gy, 20
+fractions)`, and the reported programme contains that course. The HER2 agent's inertness was swept
+over the reported programme, which contains it. The third was **weaker than it read, and is now
+stronger**: "the class anchor excludes no agent that would change a verdict" was tested by adding
+each excluded agent to the *reported* programme, which leaves open whether admitting them would let
+the 4,500-programme search pick a different programme entirely. It cannot, and the reason is
+structural rather than programme-specific: every one of the six contributes a kill of **exactly
+zero** at every cell, so no combination anywhere can gain from them. That is what the claim actually
+rests on, and it is now the thing asserted.

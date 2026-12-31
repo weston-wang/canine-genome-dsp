@@ -1228,3 +1228,65 @@ def test_the_aleatory_share_over_dogs_is_never_multiplied_by_an_epistemic_share(
     assert abs(pooled - fixed) < 0.02, (
         f"pooling the epistemic alpha/beta prior into the aleatory spread now costs "
         f"{abs(pooled - fixed):.3f}; the two must be reported apart")
+
+
+def test_every_penalty_is_weakly_monotone_in_the_direction_it_is_meant_to_act():
+    """The blood line's defect class: a penalty that IMPROVES a result compares two different dogs.
+
+    That happens when the escape set is chosen adaptively against whatever programme is being
+    scored, so weakening the drugs selects a different worst-case dog. This line does not do that --
+    conjunction() iterates the full fixed route table against a State passed in, and the corner was
+    already shown to be a rate rather than a kind of dog -- but the SIGNATURE is worth a guard,
+    because this line has had one confirmed instance (the HER2-low dog closing 455 against 438,
+    B.14). Every lever is checked here in the direction it is supposed to act.
+    """
+    from canine_dsp import bladder_closure as C, bladder_programme as P, bladder_sites as SI
+    st = C.State(SI.Sex.MALE, True, True, False, True, True)
+    base = P.REPORTED_PROGRAMME
+
+    def closed(**kw):
+        return C.conjunction(kw.pop("programme", base), st, **kw)["closed"]
+
+    # More dose cannot close fewer cells.
+    doses = [closed(programme={k: (v if k == "cox" else min(1.0, v * f / 0.75))
+                               for k, v in base.items()}) for f in (0.25, 0.5, 0.75, 1.0)]
+    assert doses == sorted(doses), f"closed count falls as dose rises: {doses}"
+    # More credit at a distant site cannot close fewer cells.
+    credits = [closed(distant_credit=c) for c in (0.0, 0.25, 0.5, 0.75, 1.0)]
+    assert credits == sorted(credits), f"closed count falls as distant credit rises: {credits}"
+    # A stricter additivity reading cannot close MORE cells.
+    qs = [closed(q=q) for q in (1.0, 2.0, 5.0, 50.0)]
+    assert qs == sorted(qs, reverse=True), f"a stricter additivity reading closes more: {qs}"
+    # Taking an agent away cannot close more cells.
+    full = closed()
+    for key in base:
+        fewer = closed(programme={a: v for a, v in base.items() if a != key})
+        assert fewer <= full, f"removing {key} CLOSES MORE ({fewer} against {full})"
+    # A stricter reading of the radiation evidence cannot close more cells.
+    readings = [closed(),
+                closed(cache={"radiation": 0.00486, "radiation_definitive": 0.00486}),
+                closed(cache={"radiation": 0.00486, "radiation_definitive": 0.0})]
+    assert readings == sorted(readings, reverse=True), (
+        f"a stricter radiation reading closes more: {readings}")
+
+
+def test_the_class_anchor_claim_holds_over_every_programme_and_not_just_the_reported_one():
+    """A harmlessness claim scored over a programme that does not contain its subject is a fact
+    about the check, not about the model.
+
+    "The class anchor excludes no agent that would change a verdict" was tested by adding each
+    excluded agent to the REPORTED programme. That leaves open whether admitting them would let the
+    search pick a DIFFERENT programme. It cannot, for a structural reason rather than a
+    programme-specific one: every one of them contributes a kill of exactly zero at every cell, so
+    no combination anywhere can gain from them. This asserts the structural fact, which is what the
+    claim actually rests on.
+    """
+    from canine_dsp import bladder_closure as C, bladder_toxicity as TX
+    crossing = TX.what_the_class_anchor_excludes(n=4000)[
+        "agents_that_cross_back_inside_the_budget"]
+    assert crossing
+    for key in crossing:
+        assert C._kill_of(key, {}) == 0.0, (
+            f"{key} now carries a kill, so 'the class anchor excludes no agent that would change a "
+            f"verdict' is no longer structural and must be re-tested over the SEARCH, not over the "
+            f"reported programme")
