@@ -485,9 +485,20 @@ STORED = {
             "cleared at competence 0.50": 0.498,
             "cleared as swept U(0.5, 1.0)": 0.577,
             "macrophage sensitivity 0.0 / 0.5 / 1.0, swept competence": (0.630, 0.577, 0.516),
-            "what_this_replaces": "the 0.650 quoted before immune ageing was moved out of the "
-                                  "escape matrix and into the patient model. Quote 0.50 to 0.65 "
-                                  "across host competence, or 0.577 as swept.",
+            # WITHDRAWN 2026-12-31 as a figure to quote. 0.577 is the product of an ALEATORY share
+            # (how dogs differ) and an EPISTEMIC one (how sure we are of the agents), and those do
+            # not multiply: the product describes no population that exists. Wes's standing
+            # reporting rule separates them -- a verdict is a discrete result at the central
+            # estimate and a swept share is reported beside it as ROBUSTNESS OF THE INPUTS, never
+            # as a statement about a dog. So the pair below replaces it.
+            "DO_NOT_QUOTE_THE_BLENDED_FIGURE": 0.577,
+            "share_of_dogs_that_clear_at_central_beliefs": 0.755,
+            "share_of_dogs_as_a_count": "about 3 dogs in every 4",
+            "confidence_in_the_inputs_for_a_central_dog": 0.601,
+            "what_this_replaces": "the 0.650 quoted before immune ageing entered the patient model, "
+                                  "and the 0.577 that replaced it. Quote the PAIR: about 3 dogs in "
+                                  "4 clear at central beliefs, with 0.601 confidence in the inputs "
+                                  "behind that.",
         },
         "quote_this_instead_of_the_single_figure": "0.48 to 0.66 across the growth strata, with an "
                                                    "early-detected dog at the low end (was 0.53 to "

@@ -1,4 +1,21 @@
-# HSA status — settled results, known gaps, and the published record
+# Spleen line status
+
+## READ THIS FIRST (2026-12-31, latest)
+
+**The whole clearing claim on this line turns on one number for one agent.** Every clearing figure
+rests on a cytotoxic *magnitude* for the macrophage activator, which nobody has measured. Not a
+search, not a new agent, not a larger dose: one number, and the assay that would produce it has
+already been run in the right species and the right cell type (canine tissue macrophages lysing
+canine tumour cells, PMID 10850295) without a number being attached. Three independent arguments
+converged on it in one night — the ceiling on a survival-derived kill, the three-kind evidence
+taxonomy, and the forbidden-readout list as a default in code. It would have to beat **1.403 of the
+growth rate**, which this line has computed.
+
+**The figure to quote is a pair, not one number.** About **3 dogs in every 4** clear at central
+beliefs (0.755), with **0.601** confidence in the inputs behind that for a central dog. The blended
+0.577 is **withdrawn**: it multiplied a spread over dogs by a spread over our own uncertainty, and
+those do not multiply. 0.650 and 0.651 are superseded. Holding is unaffected throughout — 143 closed
+cells and a worst-clone margin of +0.4984 with the activator removed entirely.
 
 Branch-specific state for `project/spleen` (formerly `claude/codex-branch-audit-clfeiz`). Working agreements live in `CLAUDE.md`;
 the full reasoning lives in `docs/SPLEEN_DURABLE_RESPONSE.md`. This file exists so the next thread does

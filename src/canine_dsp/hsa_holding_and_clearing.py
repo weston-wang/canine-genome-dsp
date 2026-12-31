@@ -705,3 +705,70 @@ THE_PUBLISHED_FIGURE_MIXES_TWO_KINDS_OF_UNCERTAINTY = {
                         "headline, because changing which number is the headline is a reporting "
                         "decision for Wes rather than a modelling one.",
 }
+
+
+# ---------------------------------------------------------------------------
+# 15. the blended figure is withdrawn, on Wes's own reporting rule
+# ---------------------------------------------------------------------------
+
+THE_BLENDED_FIGURE_IS_WITHDRAWN = {
+    "the_decision_and_who_made_it": (
+        "I put the choice to Wes and did not wait for him, because his STANDING reporting rule "
+        "already settles it. In his own words he asked why a verdict was in percentages and whether "
+        "it should be discrete routes; the rule that came out of that is that a verdict is a "
+        "discrete route-by-site result AT THE CENTRAL ESTIMATE, with a swept share reported "
+        "separately as ROBUSTNESS of that verdict -- a statement about the inputs and never about a "
+        "dog. Recorded here as my reading of his rule rather than as an answer from him."),
+    "so_0_577_goes_away_entirely": (
+        "it is the product of an aleatory share and an epistemic one, and those do not multiply: "
+        "the product describes no population that exists. That it understates the share of dogs by "
+        "18 points is a consequence of multiplying two things that do not multiply, not a "
+        "calibration worth preserving."),
+    "what_replaces_it_two_numbers_on_two_axes": {
+        "with the verdict, as a property of the patient population":
+            "about 3 dogs in every 4 clear at central beliefs (0.755).",
+        "beside it, as robustness of the inputs":
+            "0.601 confidence in the inputs behind that result for a central dog.",
+    },
+    "as_a_count_rather_than_a_percentage": "3 in 4, which is the form his rule asks for where one "
+                                          "can be given.",
+}
+
+THE_WHOLE_CLEARING_CLAIM_TURNS_ON_ONE_NUMBER_FOR_ONE_AGENT = {
+    "the_statement_to_read_first": (
+        "every clearing claim on this line rests on ONE missing measurement: a cytotoxic MAGNITUDE "
+        "for the macrophage activator. Not a search, not a new agent, not more dose -- one number "
+        "for one agent, and the assay that would produce it has already been run in the right "
+        "species and the right cell type."),
+    "three_independent_arguments_converged_on_it_tonight": {
+        "the ceiling rule": "a kill whose evidence is a lengthened survival time is capped at "
+                            "removing the whole growth rate, so the activator's magnitude is "
+                            "licensed only by the window argument.",
+        "the three-kind taxonomy": "time-derived and response-derived evidence license no depth of "
+                                   "kill; only concentration against potency does.",
+        "the forbidden-readout list": "the same conclusion as a DEFAULT in code: none of the six "
+                                      "kills rests on a permitted endpoint.",
+    },
+    "why_this_line_is_closest_of_the_three_that_landed_here": (
+        "the activator already has the right KIND of assay, in dogs, in tissue macrophages, against "
+        "canine tumour cells (PMID 10850295), with no number attached; and its benefit outlasting "
+        "its dosing period independently establishes shrinkage rather than a stall. The histiocyte "
+        "line went to a clearing count of zero on this list and the soft tissue line has no element "
+        "touching either permitted readout. THE CONVERGENCE OF THREE LINES ON ONE MISSING NUMBER IS "
+        "THE FINDING, and it is more useful than a conditional share."),
+    "what_the_number_would_have_to_be": (
+        "a lysis or clonogenic figure for activated canine tissue macrophages against this tumour's "
+        "cells, expressed per day so it can be divided by the growth rate. The clearing threshold it "
+        "would have to beat is 1.403 of growth, which this line has already computed."),
+}
+
+THE_PERMITTED_MEASUREMENT_ACROSS_THE_LINES = {
+    "the_discriminator_to_apply_elsewhere": (
+        "VIABILITY AT A FIXED HOUR IS FORBIDDEN; clonogenic survival or a lethal concentration is "
+        "permitted. The difference is whether the readout counts cells that can still divide. A "
+        "viability assay at 48 or 72 hours cannot distinguish a cell that is dead from one that has "
+        "stopped cycling, which is exactly the arrest-versus-kill confusion one level down."),
+    "not_checked_here": "the bladder line's organoid endpoint is that line's own work on its own "
+                        "branch, and this line does not read another line's branch. Flagged with the "
+                        "discriminator so whoever holds it can apply it in one step.",
+}

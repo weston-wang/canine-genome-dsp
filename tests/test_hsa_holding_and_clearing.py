@@ -184,3 +184,19 @@ def test_the_two_kinds_of_uncertainty_are_split_and_both_numbers_recorded():
         "both swept together, what is published today"]
     assert "immune_competence" in " ".join(d["the_split_on_this_line"][
         "aleatory, properties of the dog"])
+
+
+def test_the_blended_figure_is_withdrawn_and_the_pair_replaces_it():
+    stored = H.STORED["recommended"]["host_immune_competence"]
+    assert stored["DO_NOT_QUOTE_THE_BLENDED_FIGURE"] == 0.577
+    assert stored["share_of_dogs_that_clear_at_central_beliefs"] == 0.755
+    assert stored["confidence_in_the_inputs_for_a_central_dog"] == 0.601
+    assert "3 dogs in" in stored["share_of_dogs_as_a_count"]
+    w = C.THE_BLENDED_FIGURE_IS_WITHDRAWN
+    assert "do not multiply" in w["so_0_577_goes_away_entirely"]
+
+
+def test_the_one_missing_number_is_named_with_its_three_arguments():
+    t = C.THE_WHOLE_CLEARING_CLAIM_TURNS_ON_ONE_NUMBER_FOR_ONE_AGENT
+    assert len(t["three_independent_arguments_converged_on_it_tonight"]) == 3
+    assert "1.403" in t["what_the_number_would_have_to_be"]
