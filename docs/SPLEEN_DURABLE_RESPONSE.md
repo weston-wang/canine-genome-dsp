@@ -1,6 +1,8 @@
 # Durable response in canine hemangiosarcoma
 
-> **Current numbers live in `docs/SPLEEN_STATUS.md`, block "Current record".** This document is the full reasoning as it was built up; where a figure here differs from that block (the 0.0225/day requirement, the 4.9x-6.3x headroom, "no input fails"), the block is current.
+> **Current numbers live in `docs/SPLEEN_STATUS.md`, block "Current answer — read this first (2026-12-31)".** This document is the full reasoning as it was built up; where a figure here differs from that block (the 0.0225/day requirement, the 4.9x-6.3x headroom, "no input fails"), the block is current.
+>
+> **Three things in this document are superseded wholesale as of 2026-12-31 and are not corrected in place.** (1) Every **margin** here is about 0.25 of a growth unit optimistic, because the closing agent's kill prior sat on its own demonstrated-shrinkage bound; nothing crosses zero when re-centred, but no margin here is the current figure. (2) Every **"6 sites" or "15 routes"** statement predates the enumeration audit: two sites this disease occupies were absent rather than closed, and four rows bundled two organs each. It is 16 routes × 12 sites, with 30 cells marked NOT SHOWN OCCUPIED. (3) Every **mortality** figure here predates the net-survival gate: the 0.05 cap and the 0.0933 bound are both superseded by a computed whole-course figure of 0.3463 decomposed into seven per-episode risks.
 
 What carries a lasting remission, how the tumour escapes, what closes each escape route, and what
 10-year control would actually require.

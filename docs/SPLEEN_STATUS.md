@@ -10,12 +10,135 @@ adjuvant setting, ten-year horizon, assuming early detection. Evidence from anot
 in the narrative document.
 
 Last full literature sweep: **2026-09-30 / 10-01**; completed re-sweep 2026-10-31.
-Last independent coverage verification: **2026-12-30** (section near the end; read it before
-answering "is everything covered").
+Last independent coverage verification: **2026-12-30**, **re-cut 2026-12-31** when the site
+enumeration itself was audited (two sites were absent rather than closed, four rows bundled two
+organs each). Read the "Current answer" block below before answering "is everything covered"; the
+2026-12-30 verification section near the end is correct about routes and **out of date about
+sites**.
 
 ---
 
-## Current record — read this first (2026-12-30)
+## Current answer — read this first (2026-12-31)
+
+This file is a dated ledger; later sections correct earlier ones. **This block is the current state.
+Where any earlier section disagrees with it, including the 2026-12-30 block below, this block wins.**
+Nothing is deleted; superseded statements are marked superseded where they stand.
+
+### The verdict, as a conjunction and never as odds (rule 12)
+
+**16 routes × 12 anatomical sites. Nothing is OPEN. 5 cells are PARTIALLY CLOSED. 30 cells are NOT
+SHOWN OCCUPIED, and those are not evidence of closure.** Marks: 143 CLOSED, 5 PARTIALLY CLOSED, 0
+OPEN, 14 NOT APPLICABLE, 30 NOT SHOWN OCCUPIED. Quote `hsa_deterministic_closure.conjunction()`,
+whose `marks` key reports exactly this; never quote a single share.
+
+| site | occupied? | route 5 (bleeding) | route 16 (skeletal event) |
+|---|---|---|---|
+| spleen (resected) | yes | CLOSED (screening makes it elective) | N/A |
+| liver | yes | N/A | N/A |
+| lung | yes | N/A | N/A |
+| peritoneal cavity (free surface) | yes | N/A | N/A |
+| omentum / mesentery (solid deposit) | yes | N/A | N/A |
+| right atrium / myocardium (deposit) | yes | **PARTIAL** | N/A |
+| pericardial space (closed cavity) | yes | **PARTIAL** | N/A |
+| central nervous system | yes | **PARTIAL** | N/A |
+| skeletal muscle (intramuscular) | yes | **PARTIAL** | N/A |
+| subcutis (palpable) | **NOT SHOWN** | — | — |
+| mineralised bone (lytic lesion) | yes | N/A | **PARTIAL** |
+| marrow (dose-limiting organ) | **NOT SHOWN** | — | — |
+
+Eight of those rows are new or re-cut tonight. Six sites were enumerated before 2026-12-31; **muscle
+and bone were absent rather than closed**, and an absent site reads as closed, so every earlier "15
+routes × 6 sites, no cell open" in this file is a statement about six compartments. Four further rows
+bundled two organs with different access arguments and were split. See the sections dated 2026-12-31.
+
+### Where the two sites that are not shown occupied come from
+
+**Marrow** is in the enumeration because it is the **dose-limiting organ**, not because the tumour is
+shown to be there; the canine cohort documents lytic lesions of humeri and vertebrae, not marrow
+infiltration. **Subcutis** is not shown occupied as a metastasis of a splenic primary. While those
+rows were bundled with muscle and bone, their cells read CLOSED, which credited the programme with
+reaching a deposit nobody has shown exists.
+
+### Bone closes by PREVENTION, and its cell is left PARTIAL on purpose
+
+A skeletal-related event is a way for the **dog** to die, not for a cell to survive: 83% of dogs with
+bone metastasis from a solid cancer died of one (PMID 37186237). It is therefore scored in the
+net-survival calculation, not as a route. **It closes because the deposit is prevented, at 0.66% of
+dogs (0.23–1.39%)** — a bone micrometastasis is cleared by the systemic programme for the same reason
+and in the same share of the space as a liver or lung one, because bone has the least access problem
+of any site here. **The ledger cell stays PARTIALLY CLOSED deliberately**, because the residual rests
+on a share nobody has measured; calling it closed on a derived residual is failure 4. The anti-RANKL
+antibody is filed as a **death-mode mitigation inside the survival calculation**, not as a route
+closure. What would move the cell to CLOSED is a measured share of dogs with a bone deposit at
+splenectomy — a staging question, not a drug question. **Superseded the same day: the 8.79% this line
+first reported for this route assumed disease control twice over in opposite directions.**
+
+### Treatment mortality is COMPUTED and the gate is net survival, not a cap
+
+The old `MORTALITY_CAP` of 0.05 and the 0.0933 bound are both superseded: nothing compared them, and
+the bound was a statement about cohort size. **Whole-course treatment mortality is 0.3463** (10–90%:
+0.282–0.465) under the otherwise-healthy patient model, decomposed into seven per-episode risks each
+with its own denominator — not one cohort average. The old bound omitted both operations.
+
+**The gate is net survival against a comparator.** Alive at 540 days: 0.004 untreated, 0.051 standard
+of care, 0.612 programme; net **+0.607 / +0.561**. The control band says which comparator can
+demonstrate anything: against doing nothing the gate flips at **2%** disease control, against standard
+of care at **12%**. The programme delivers 96.4%, so **the mortality gate does not bind for this
+programme and binds only below 12% control**.
+
+### The early-curve failure, and how it was closed
+
+Scored across the whole curve rather than at one endpoint, the programme was **behind standard care
+for the first three months** — 8 points worse at 30 days. Cause was structural: it clears and stops,
+so two operations are paid up front while benefit accrues over 18 months. It splits by dog: without
+pericardial involvement the programme is ahead at every point; **with it, the heart operation's 15% is
+paid on day zero**.
+
+**Closed by moving when the charge falls, not by making it smaller.** Decompress on day zero by
+thoracoscopic pericardial window or percutaneous balloon pericardiotomy (0 deaths in 21 dogs pooled,
+PMIDs 24106985 and 12322703, labelled a class pooling), run the programme, and **defer the resection
+to day 90–120**. With both arms charged their own surgery: net **+0.150 at 30 days**, +0.291 at 90,
++0.314 at 180, +0.500 at 365, +0.577 at 540, +0.677 at ten years. **No point fails.** Two caveats
+travel with it: the drop from 0.887 to 0.727 between 90 and 180 days *is* the deferred resection being
+paid, and the window's own 30-day neoplastic median was **not** borrowed.
+
+Two self-corrections made this work, both against the programme: standard care was being compared on
+disease-free interval (126 days) rather than median survival (150–200), and **every arm including doing
+nothing contains the splenectomy**, so it nets out of both sides.
+
+### Every margin in the earlier sections is about a quarter of a growth unit optimistic
+
+The closing agent's kill prior sat **on its own demonstrated-shrinkage bound**, so half its mass lay
+above the bound. Re-centred (`EPI_KILL_AT_FULL_DOSE` 1.75 → 1.25; sweep U(1.0, 2.5) → U(0, 2.5)):
+corner 0.9929 → **0.9636**; worst clone at the chance-constrained dose 0.8502 → **0.7582**; margin
+after re-filing 1.1142 → **0.9307**; marrow shadow price 1.13 → **0.91**. **Nothing crosses zero**
+(lowest 0.653) and no route, cell or condition changes grade. **Any margin quoted in a section dated
+before 2026-12-31 should be read as about 0.25 too high.** An earlier conclusion is overturned by
+this: the closing agent's potency ranked *last* of five inputs only because the prior sat on its own
+bound; re-centred it ranks second.
+
+The marrow is also now scored **once**, as a single organ the disease, the drugs and any deposit
+share: the disease's own consumption takes **20% of the binding budget**, margin 0.931 → **0.895**.
+Across the state rather than at one mixture, the margin runs 0.931 → 0.608 as marrow consumption goes
+from nothing to 95%, with **no failure point**, because the budget buys the closing agent's dose and
+the deciding clone shrinks at +0.568 with none of that agent.
+
+### Conditions
+
+3 MET, 3 NOT MET, 2 PARTIAL, 0 UNKNOWN; nothing without an answer. The decisive one is still **C2**,
+whether the macrophage activator is as strong as its own 32-dog trial measured (boundary ≈ 0.59).
+Read `hsa_routes.verdict()`, not `hsa_deterministic_closure.failing_conditions()`, which is a
+declared stale layer.
+
+---
+
+## Superseded — the previous current-record block (2026-12-30)
+
+**Everything in the block below is superseded by the block above where the two differ.** It is kept
+because the reasoning behind programme D and the whole-course toxicity limit is still the live
+reasoning, and because deleting a superseded statement hides that it was ever made.
+
+## Current record (2026-12-30)
 
 This file is a dated ledger; later sections correct earlier ones. This block is the current state.
 Where an earlier section disagrees with it, this block wins.
@@ -86,6 +209,11 @@ Everything else in the dated sections stands as written.
 | Route 8 closure: compartment is ~1,300 cells needing 7.2 logs; doxorubicin (3.1–5.1) + one early eBAT cycle (5.2–7.8) gives **0.830**, the no-blind-spot baseline, at four seeds | §3h |
 | Route 8 has a closure under **either** branch of genetic-versus-tolerant-state | §3h |
 | **Bleeding is the binding constraint**, not the cancer: ~0.53 unscreened against ~0.85 screened | §5 |
+
+**Superseded in the rows above (2026-12-31):** every margin and ten-year share in this table was
+computed with the closing agent's kill prior sitting on its own bound, so each is about 0.25 of a
+growth unit optimistic; and every "6 sites" or "15 routes" statement anywhere in this file predates
+the enumeration audit. See the "Current answer" block at the top.
 
 ## Corrections already recorded — do not re-discover
 
@@ -3488,3 +3616,37 @@ and it is the kind that can be wired in without tuning anything.
 
 **1,197 passed, 1 failed** against `927f317` (26m 45s). The one failure is the guard above, and it
 fired correctly. Re-run of the affected file after the fix: 15 passed.
+
+---
+
+## Reports brought to tonight's position (2026-12-31)
+
+Wes: "Ok make sure the reports are updated". Two deliverables, both done.
+
+**1. This file.** The block at the top is now "Current answer — read this first (2026-12-31)" and states
+tonight's position as the current answer: the 16 × 12 conjunction with all three marks, the two sites that
+were absent rather than closed, the two that are not shown occupied and why, bone closing by prevention with
+its cell deliberately left partial, the computed whole-course mortality and the net-survival gate with its
+control band, the early-curve failure and the day-zero fix, and the re-centred kill prior with the warning
+that every margin in an earlier section is about 0.25 of a growth unit optimistic. **Nothing was deleted.**
+The previous current-record block (2026-12-30) is kept under a heading that says it is superseded, the
+"Settled" table carries a superseded note naming what in it is stale and why, and
+`docs/SPLEEN_DURABLE_RESPONSE.md` now names the three things in it that are superseded wholesale
+(margins, the six-site/15-route counts, and every mortality figure).
+
+**2. The flow page**, rebuilt to the current numbers in the shared six-section format and published as a new
+version of the existing page (not a second page): https://claude.ai/artifact/VQvfLuFnhMPiupmGQnQPUN
+
+**The generator is committed this time**, which is the part that failed twice before. `tools/spleen_flow_page.py`
+plus `tools/spleen_flow/{style.css,map.svg,tail.html}` are the whole page; `tools/spleen_flow/index.html` is the
+snapshot as published. Every load-bearing figure on the page is computed by importing the package and calling
+its own functions (`conjunction()`, `validate_reach_is_explicit()`, `does_prevention_close_it()`,
+`net_survival_with_the_corrected_skeletal_term()`, `the_marrow_drawn_together()`) and is asserted against the
+page's prose, so a model change that moves a figure **fails the build instead of leaving the page stale**.
+`tests/test_spleen_flow_page.py` (4 tests) checks that the generator reproduces the snapshot byte for byte,
+that a flipped site occupancy raises rather than regenerating quietly, and that the page keeps the organ label.
+
+The one set of figures the generator does **not** compute is the corner table (about 49% cleared, about 56%
+and about 92% with the radioligand), because its own generating code was never kept; those are carried forward
+by arithmetic and are labelled as such on the page itself, in `CARRIED_FORWARD`. Rebuilding that code remains
+the most valuable unbuilt thing on this line.
