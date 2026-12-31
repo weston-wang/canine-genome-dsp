@@ -1480,12 +1480,20 @@ i.e. whole-course death at or below **0.1694**:
 | graft's own death risk | worst horizon | whole-course death |
 |---|---|---|
 | 0.300 — zero-event ceiling on ten dogs | **−0.1431** | 0.3429 |
-| 0.240 | −0.0967 | 0.2865 |
-| 0.180 | −0.0503 | 0.2302 |
+| 0.240 | −0.0966 | 0.2865 |
+| 0.180 | −0.0502 | 0.2302 |
 | **0.1152 — the crossover** | **0.0000** | **0.1694** |
+| 0.120 | −0.0037 | 0.1739 |
 | 0.100 — point estimate counting the volvulus | +0.0118 | 0.1551 |
-| 0.060 | +0.0196 | 0.1176 |
+| 0.060 | +0.0428 | 0.1176 |
 | 0.000 | +0.0892 | 0.0612 |
+
+Every rung above except the crossover and the 0.100 point estimate is a row of the ladder
+`what_graft_mortality_the_gate_allows()` generates from the input's own range. **Three of them were
+first written into this document by hand and two of those were wrong** — 0.060 read +0.0196 against a
+true +0.0428, and a 0.120 rung that the ladder does contain was missing — so the table was replaced
+with the function's own output. A hand-written table beside a function that computes it is this
+project's oldest defect and it reappeared here within one section of being named.
 
 The crossover sits **between** the two readings and nearer the point estimate. So the question this
 line owes an answer to is not whether the graft works — the same cohort reports eight of ten past
