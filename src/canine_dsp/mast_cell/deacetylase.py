@@ -182,6 +182,17 @@ def can_it_reach_its_own_concentration() -> dict:
         "accumulation_credited": "none",
         "the_licensed_member_needs_micromolar": licensed,
         "fold_the_licensed_member_is_short_by": round(licensed / ic50, 1),
+        "the_endpoint_this_margin_is_measured_against": (
+            "CYTOSTATIC-LEANING. The IC50 is the concentration halving cell VIABILITY, a metabolic readout of the "
+            "population, so this margin says the drug can reach a concentration at which the tumour stops "
+            "growing. Its direction is the honest one -- a viability assay registers death later than a clonogenic "
+            "assay would, so it understates survivors rather than overstating them -- but its maximum effect is "
+            "still the loss of growth, not a log kill. See `endpoints.py`."),
+        "the_cytotoxic_position": (
+            "Apoptosis with caspase 3/7 activation is measured in canine mast cell lines, in NORMAL canine mast "
+            "cells and in PRIMARY canine malignant mast cells, which is the strongest cytotoxic evidence in this "
+            "catalogue -- and it is reported at NO STATED CONCENTRATION in any of the three. So the mechanism is "
+            "shown and its potency is not, and there is nothing to compare a plasma level against."),
         "what_is_not_claimed": (
             "No kill rate. A concentration that halves a cultured population over 48 hours is not logs per day, "
             "and no dog has taken this compound in any disease, so no canine response or freedom-from-disease "

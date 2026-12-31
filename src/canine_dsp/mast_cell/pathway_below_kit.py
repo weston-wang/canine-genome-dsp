@@ -106,6 +106,16 @@ def can_it_reach_its_own_concentration() -> dict:
                               "cells from three dogs, APOPTOSIS measured rather than growth inhibition alone, and "
                               "its limiting organs (marrow, nervous system, gut) are not the two this programme "
                               "has already spent.",
+        "the_endpoint_this_margin_is_measured_against": (
+            "CYTOSTATIC. The IC50 is tritiated thymidine uptake over 48 hours, by the paper's own footnote, and "
+            "its table is titled 'Effects ... on proliferation'. So this margin says the drug can reach a "
+            "concentration at which the tumour STOPS GROWING, not one at which it is cleared -- and `arrest.py` "
+            "has already shown that an arrest multiplies the growth rate and can never drive it below zero, so it "
+            "cannot reach a goal read off clearance. See `endpoints.py`."),
+        "the_cytotoxic_position": (
+            "Apoptosis was a SEPARATE experiment reporting only the interval tested, 0.1 to 7.5 micromolar for the "
+            "JAK2 drugs. Fedratinib's peak plasma of 2.8 sits INSIDE that interval, so killing was observed "
+            "somewhere in a range it reaches. That is not a margin and must not be read as one."),
         "what_is_not_claimed": "No kill rate. A 48-hour thymidine IC50 is not logs per day, and a rate entering "
                                "this catalogue on an assumption became the best answer to almost every route the "
                                "one time it was tried. It is swept, and what would replace the sweep is a response "

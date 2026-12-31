@@ -1142,3 +1142,29 @@ transferred("ar42_grade_four_psychosis", 1.0 / 17.0, Q.RATIO, "collier2021", fro
 transferred("ar42_death_attributed_to_treatment", 0.0, Q.RATIO, "collier2021", from_population=_HUMAN,
             direction="either way", justification=_HUMAN_EXPOSURE, kind="death attributed to treatment, in a person",
             k=0, n=17, note="Zero of 17. A zero over 17 is a statement about seventeen people, not about safety.")
+
+
+# =====================================================================================================================
+# THE CYTOTOXIC CONCENTRATIONS, as distinct from the cytostatic ones above (added 2026-12-31 after a sibling line
+# showed that re-deriving an agent from a PROLIFERATION assay lands back under the growth-rate cap). Keller 2018
+# measured apoptosis in a SEPARATE experiment from its IC50s, by Annexin V with propidium iodide or DAPI, and
+# reports only the CONCENTRATION RANGE TESTED, not a concentration-response. So there is a cytotoxic range and no
+# LC50 anywhere in this literature. Registered as a RANGE the drug was shown to kill somewhere inside, which is
+# weaker than a potency and is labelled as such.
+# =====================================================================================================================
+_APO = ("range of concentrations over which apoptosis was induced in canine mast cell tumour lines; the paper gives "
+        "no concentration-response, so this is the interval tested and not a potency")
+_APO_WHY = ("Apoptosis in cultured canine mast cell tumour cells, carried to the dog. It is the CYTOTOXIC endpoint "
+            "and so the one that bears on clearance, but it is reported only as the interval over which killing "
+            "was seen, so it cannot be read as the concentration that kills a given share of cells.")
+transferred("apoptosis_range_low_for_the_jak_inhibitors_micromolar", 0.1, Q.RATIO, "keller2018",
+            from_population=_CANINE_LINE, direction="either way", justification=_APO_WHY, kind=_APO)
+transferred("apoptosis_range_high_for_the_jak_inhibitors_micromolar", 7.5, Q.RATIO, "keller2018",
+            from_population=_CANINE_LINE, direction="either way", justification=_APO_WHY, kind=_APO)
+transferred("apoptosis_range_low_for_the_stat_inhibitors_micromolar", 5.0, Q.RATIO, "keller2018",
+            from_population=_CANINE_LINE, direction="either way", justification=_APO_WHY, kind=_APO,
+            note="The paper states that HIGHER concentrations were needed to induce apoptosis with the STAT5 "
+                 "blockers than with the JAK2 inhibitors, and that both were effective only at very high "
+                 "concentrations.")
+transferred("apoptosis_range_high_for_the_stat_inhibitors_micromolar", 75.0, Q.RATIO, "keller2018",
+            from_population=_CANINE_LINE, direction="either way", justification=_APO_WHY, kind=_APO)

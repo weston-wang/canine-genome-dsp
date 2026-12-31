@@ -9,10 +9,11 @@ import math
 
 import pytest
 
-from canine_dsp.mast_cell import (arrest, audit, closure, deacetylase, harm, kinase_stratum, mortality,
+from canine_dsp.mast_cell import (arrest, audit, closure, deacetylase, endpoints, harm, kinase_stratum, mortality,
                                    pathway_below_kit, sweep)
 from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
+from canine_dsp.mast_cell.sources import SOURCES
 from canine_dsp.mast_cell.evidence import fact, value
 from canine_dsp.mast_cell.sites import SITES
 
@@ -669,3 +670,85 @@ def test_no_closure_on_this_line_rests_on_an_arrest():
     from canine_dsp.mast_cell.agents import AGENTS as _A
     assert [k for k, a in _A.items() if getattr(a, "stable_fact", None)] == []
     assert "contributes zero" in arrest.the_verdict_on_arrest()["is_arrest_credited_today"]
+
+
+# =====================================================================================================================
+# THE ENDPOINT (2026-12-31). A cytostatic assay cannot license a kill, however well the drug reaches.
+# =====================================================================================================================
+
+
+def test_both_reach_claims_declare_the_endpoint_they_rest_on():
+    """Caught by a sibling line: re-deriving an agent from a PROLIFERATION assay lands back under the growth-rate
+    cap, because a cytostatic endpoint's maximum effect is total arrest. Both of this line's new classes reported
+    reach against an IC50, and both of those IC50s are cytostatic by the papers' own methods."""
+    w = endpoints.which_claims_rest_on_a_cytostatic_number()
+    assert w["how_many_rest_on_a_cytostatic_number"] == len(w["claims"]) == 2
+    assert w["how_many_have_a_cytotoxic_figure"] == 0
+    # And the re-scoping must be in the modules themselves, not only in the audit that found it.
+    for r in (pathway_below_kit.can_it_reach_its_own_concentration(),
+              deacetylase.can_it_reach_its_own_concentration()):
+        assert "CYTOSTATIC" in r["the_endpoint_this_margin_is_measured_against"].upper()
+        assert r["the_cytotoxic_position"]
+
+
+def test_a_cytostatic_number_is_capped_at_the_growth_rate_and_cannot_clear():
+    """The mechanical argument, tied to the figure it is capped at, so the cap cannot drift from the growth bar."""
+    from canine_dsp.mast_cell import kinetics
+    c = endpoints.the_cytostatic_ceiling()
+    assert c["growth_bar_per_day"] == kinetics.growth_bar_for_the_model()
+    assert "%0.5f" % kinetics.growth_bar_for_the_model() in c["the_most_a_cytostatic_number_can_license"]
+    assert "never drive it below zero" in c["why_that_cannot_clear"]
+
+
+def test_every_assay_behind_a_potency_names_what_it_reads():
+    """A figure's endpoint is a property of the assay, so it is recorded per SOURCE and quoted from the paper."""
+    for key, a in endpoints.WHAT_EACH_ASSAY_MEASURES.items():
+        assert key in SOURCES, key
+        assert a["endpoint"] in ("cytostatic", "cytostatic-leaning", "cytotoxic, qualitative"), a["endpoint"]
+        assert a["the_paper_s_own_words"], key
+        assert a["separate_cytotoxic_experiment"], key
+
+
+def test_what_is_missing_is_a_measurement_and_it_is_named_as_an_experiment():
+    """Rule 11's line: an absence is only reportable when it is a number with no basis. Here the basis exists
+    qualitatively and the gap is one concentration-response, so it is named with what it would and would not buy."""
+    s = endpoints.what_would_settle_it()
+    assert "clonogenic" in s["the_measurement"] or "LC50" in s["the_measurement"]
+    assert "would not license" in " ".join(s.keys()).replace("_", " ")
+    assert s["the_honest_order"][0].startswith("a cytotoxic")
+    assert len(s["the_honest_order"]) == 3
+
+
+def test_no_clinical_depth_counts_stable_disease_in_its_numerator():
+    """The clinical half of the endpoint question, and the half that decides this line's verdict. A response rate
+    that counts STABLE DISEASE ("clinical benefit", "disease control") bundles cells-removed with growth-stopped
+    and reads the whole thing as a kill; a median time to progression is the same error in another form. Checked
+    rather than assumed, because the evidence-kind field is declared and a declared field can be wrong."""
+    r = endpoints.the_clinical_endpoint_behind_every_depth()
+    assert r["facts_naming_an_arrest_endpoint_inside_a_depth"] == [], \
+        r["facts_naming_an_arrest_endpoint_inside_a_depth"]
+    assert r["depths_resting_on_an_arrest_endpoint"] == []
+    assert r["the_strict_reading_changes_nothing_here"] is True
+    assert r["facts_checked"] > 0, "the check must actually read some facts"
+    # The agent that decides the one closable compartment must be shrinkage-derived, or that verdict falls.
+    kinds = r["how_many_of_each_clinical_endpoint"]
+    assert kinds.get("shrinkage", 0) >= 10 and "stable disease" not in kinds
+
+
+def test_the_arrest_words_would_be_caught_if_one_appeared():
+    """A guard that cannot fail is not a guard. Plant each word and confirm the check reports it."""
+    from canine_dsp.mast_cell.evidence import FACTS
+    from canine_dsp.mast_cell.agents import AGENTS
+    victim = next(n for a in AGENTS.values()
+                  for n in (a.complete_response_fact, a.partial_or_overall_fact, a.stable_fact)
+                  if isinstance(n, str) and n in FACTS)
+    f = FACTS[victim]
+    was = f.note
+    try:
+        object.__setattr__(f, "note", (was or "") + " median time to progression")
+        r = endpoints.the_clinical_endpoint_behind_every_depth()
+        assert r["facts_naming_an_arrest_endpoint_inside_a_depth"], "the guard did not fire on a planted word"
+        assert r["the_strict_reading_changes_nothing_here"] is False
+    finally:
+        object.__setattr__(f, "note", was)
+    assert endpoints.the_clinical_endpoint_behind_every_depth()["the_strict_reading_changes_nothing_here"]

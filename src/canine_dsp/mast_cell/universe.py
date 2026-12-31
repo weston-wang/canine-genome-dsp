@@ -116,7 +116,7 @@ _C = (
                    "confirmed in the dog: phosphorylated STAT5 in neoplastic cells of 9 of 9 canine tumours by "
                    "immunohistochemistry, at every grade, plus phosphorylated JAK2 in two canine lines and growth "
                    "inhibition in primary cells from three dogs. SIX AGENTS TESTED, AND ONLY THREE CAN REACH THEIR "
-                   "CANINE IC50 AT A CLINICAL DOSE -- see pathway_below_kit.can_it_reach_its_own_concentration(). "
+                   "CANINE IC50 AT A CLINICAL DOSE -- see pathway_below_kit.can_it_reach_its_own_concentration(). THAT IC50 IS CYTOSTATIC (tritiated thymidine uptake), so the margin is reach to a concentration that STOPS GROWTH, not one that clears; apoptosis was a separate experiment reporting only the interval 0.1-7.5 uM, which the lead reaches into. See endpoints.py. "
                    "Lead is fedratinib; the two LICENSED agents cannot reach, which inverts the paper's own "
                    "rank-order of potency, and the reported synergy all involves one of them."),
     Candidate("chaperone_inhibitor", "Targeted drug", "HSP90 inhibitor", "near future", "evidence in hand",
@@ -134,7 +134,7 @@ _C = (
                    "concentration on PLASMA ALONE at the recommended human dose, crediting none of the 1.59-to-"
                    "53.4-fold accumulation measured in tumour tissue cut out of patients. NO DOG HAS TAKEN IT, "
                    "the licensed member of the class is five times weaker, and part of its harm lands on the one "
-                   "organ this programme has overspent. See deacetylase.py."),
+                   "organ this programme has overspent. THE IC50 IS A VIABILITY READOUT, so that margin is reach to a concentration that stops growth; apoptosis with caspase 3/7 is measured in primary canine malignant mast cells at NO STATED CONCENTRATION, so the mechanism is shown and its potency is not. See deacetylase.py and endpoints.py."),
     Candidate("metabolic_dependency", "Targeted drug", "Depriving the cell of a nutrient it cannot make",
               "near future", "not yet searched",
               note="The axis two other lines found missing from their catalogues; named here so it is not missing again."),
