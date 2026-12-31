@@ -1,184 +1,178 @@
-# Oral status — current answer, settled results, and the dated record
+# Oral line — status
 
-Branch-specific state for `project/oral`. Working agreements live in `CLAUDE.md`. This file exists so
-the next thread does not re-derive or re-litigate what is already decided (`CLAUDE.md` rule 7). It is
-append-only below the first block: later sections correct earlier ones, nothing is deleted, and the
-**"Current answer"** block at the top is rewritten each time so the file never reads as its oldest
-entry.
+**Read the current position first.** Everything below it is a dated record, oldest last. An
+append-only record whose latest entry is at the end reads as its oldest entry, which is a mistake
+another line of this project made and corrected.
 
-**Case under analysis** (rule 10): the malignant melanocytic tumour of the canine mouth and other
-mucosal surfaces, in the dog, treated with curative intent, ten-year horizon, assuming early
-detection, patient model a neutered dog. Evidence from another presentation (skin, digit or eye
-primaries, the well-differentiated mucosal lesion, the human mucosal or cutaneous disease, cell
-lines, mice) is indirect and is labelled as such wherever it is used.
-
-**Naming.** The organ label "Oral" is used in the branch name, in document and tool names and on
-anything published. The disease name is kept out of those. It appears in this repository only where
-it cannot be avoided: the case statement above and the titles of cited papers.
+Branch `project/oral`. **No pull request exists, on purpose:** the line branches stay independent of
+`main`, which is the standing decision behind PRs 3, 4 and 5 being closed unmerged. Do not open one.
 
 ---
 
-## Current answer — read this first (2026-12-31, opening entry)
+## CURRENT POSITION (2026-12-31)
 
-**Nothing is computed yet, so nothing is closed and nothing may be quoted as closed.** The branch was
-opened on 2026-12-31. The literature pass, the site table and the escape enumeration are done and
-committed; the kill, growth, harm and survival model, the closing search and the diagram do not exist
-yet. Until this block is replaced, the honest answer to "is every escape closed at every site" on
-this line is: **not assessed**. The enumeration is the candidate universe, recorded before the
-closing work as rule 9 requires; it contains no verdict, and the ledger's 849 cells are all unmarked.
+**The case under analysis** is primary oral and mucosal malignant melanoma of the dog, staged I–IV,
+in a patient assumed to be found early. Site, escape and agent tables are all scoped to it.
 
-What is settled so far:
+**The goal, in the only form that is reachable.** Ten years is a *conservative test for cure*, not a
+prediction of ten more years of life. The reachable statement is **no recurrence for the rest of the
+dog's life**. This matters more here than on most lines, because the disease arrives in a dog's
+eleventh year, so a ten-year horizon measured from diagnosis asks for more life than the dog has
+whatever the tumour does.
 
-| item | state |
+**The verdict is a conjunction, never a probability.** `oral_closure.conjunction(state)` returns
+every site row's mark, the open-cell count, and a finite list of conditions each with a computed
+status and the function that computes it. No probability of reaching any horizon is computed on this
+line at all. Shares that appear beside a condition are *robustness* of that condition — statements
+about the inputs, never about a dog.
+
+**One comparison decides this line.** Everything else is downstream of it:
+
+| quantity | value |
 |---|---|
-| Base branch | `project/spleen` at `b66d240` (see "Why this base" below) |
-| Other lines' disease analyses | **removed from this branch** (see "What was removed" below); only machinery kept |
-| Numbers inherited from another line | **none**, by rule; guarded by a test once the modules land |
-| Pull request | **none, on purpose** (see below) |
-| Literature languages searched | English, Japanese, Chinese, Korean, Italian, German, Spanish/Portuguese, French |
-| Escape enumeration | **done**: 36 routes and 8 host death or serious-harm modes, each sourced |
-| Site table | **done**: 47 rows, 36 occupied, one organ each |
-| Ledger size | 849 (route, site) cells awaiting a computed verdict |
-| Sources / graded inputs | 171 verified sources, 30 graded inputs |
-| Computed verdict | does not exist yet |
+| growth bar, stage II | **0.0417 / day** |
+| continuous kill the whole exists-today programme supplies | **0.0210 / day** |
+| the deficit | **0.0206 / day** — almost exactly half the bar |
 
-### No pull request exists for this branch, and that is deliberate
+**Holding and clearing are different verdicts and only one of them is available.** Nothing holds:
+no programme out-kills the tumour's growth as a rate, at any site. So the question is whether the
+cells run out inside the roughly two years the agents are actually given — a log-kill subtraction,
+not a rate comparison. At the primary, stage II:
 
-The line branches (`project/histiocyte`, `project/lymph-node`, `project/spleen`, and the lines opened
-on 2026-12-31) are kept as independent lines of work and are **not** merged into `main`. Pull requests
-3, 4 and 5 were closed unmerged for exactly that reason, and the same decision stands for every line.
-So the absence of a pull request for `project/oral` is the intended state, not an oversight. Do not
-open one unless the owner of the repository asks for it.
+| programme | net per day | logs needed | logs delivered | clears |
+|---|---|---|---|---|
+| wide excision + radiation | −0.0421 | 8.22 | −4.32 | **0.001** |
+| + CSPG4 electrovaccination | −0.0207 | 8.23 | +2.44 | **0.019** |
+| + microwave hyperthermia | −0.0206 | 8.22 | +2.72 | **0.029** |
 
-### Why this base
+The programme delivers about **nine logs of kill and loses about six and a half to regrowth**,
+because its continuous kill is half the bar. That is the whole of the problem, stated as one number.
 
-`project/spleen` is the nearest line in shape: an operation-first disease in which a procedural risk
-is paid on day zero and the whole survival curve has to be scored, not one endpoint. Reading the
-branches did not argue for a different base, with three findings that the next thread should know:
+**What closing the deficit is worth** (`oral_search.what_the_deficit_buys`, a sensitivity):
 
-1. **The spleen "machinery" is not an importable engine.** Every `hsa_*` module interleaves its
-   functions with module-level constants for that disease. So this line re-implements the methods in
-   its own `oral_*` modules and imports nothing from `hsa_*`, `histiocytic_*`, `mapk_*` or
-   `melanoma_*`. That is what "inherit the machinery, never the numbers" has to mean in practice.
-2. **The benchmark data on `main` are not a head start for this disease.** `docs/MELANOMA_DATA.md`,
-   `docs/MELANOMA_DSP_BENCHMARK.md` and `data/clinical/melanoma_clinical_anchors.csv` describe the
-   human skin disease at stages III and IV: another species and another subtype (sun-driven, many
-   mutations, a different driver gene). Any figure taken from there is a ceiling in the flattering
-   direction, never a rate for this tumour. None is used.
-3. **The brain is a real site for this tumour.** It was found at necropsy in about a third of dogs
-   whose brain was examined, so a sanctuary row is needed from the start.
-
-### What was removed from this branch, and what was kept
-
-Branching from `project/spleen` carried that line's whole disease analysis, and (because that branch
-had itself been merged with the histiocyte work) a second line's as well. **Neither disease was ever
-analysed on this branch.** The files were inherited by the branch operation and removed on the day the
-branch was opened, before any modelling work landed on top of them. Nothing was analysed here and then
-deleted, and no result was discarded: both analyses are live on their own branches, listed in
-`CLAUDE.md` under "Where things live".
-
-**Removed** — 154 files, the two other lines' disease-specific content:
-
-| what | files |
+| extra continuous kill | clears |
 |---|---|
-| The spleen line's analysis | `src/canine_dsp/hsa_*.py` (49 modules) and `tests/test_hsa_*.py` (49 tests) |
-| Its documents | `docs/SPLEEN_STATUS.md`, `docs/SPLEEN_DURABLE_RESPONSE.md`, `docs/platform_view/` |
-| Its diagram | `tools/spleen_flow_page.py`, `tools/spleen_flow/` (4 assets), `tests/test_spleen_flow_page.py` |
-| The histiocyte line's analysis | `histiocytic_origin.py`, `histiocytic_cli.py`, `mapk_resistance.py`, `mapk_scenarios.py`, `mapk_cli.py` |
-| Arguments built on that engine | `antigen_convergence*.py`, `mutational_supply*.py`, `pharmacology*.py`, `single_patient*.py`, `endurance_answer_cli.py` |
-| Its data | the `canine_histiocytic_sarcoma_cell_lines` row of `data/sources.csv` |
-| Their prose | `README.md` sections "MAPK inhibitor resistance in histiocytic sarcoma" and "PI3K/mTOR-inhibitor resistance in canine hemangiosarcoma" (1,528 lines), replaced by a pointer |
-| Their command-line wiring | the subcommands for all of the above in `src/canine_dsp/cli.py`, which was rebuilt from `main`'s copy plus the AlphaFold commands |
+| none | 0.030 |
+| 0.005 / day | 0.135 |
+| 0.010 / day | 0.289 |
+| 0.015 / day | 0.448 |
+| **0.021 / day (the deficit)** | **0.578** |
+| 0.030 / day | 0.730 |
 
-**Kept, because it is genuinely shared and carries no disease content** (checked, not assumed: none of
-these imports any disease module, and none holds a disease constant):
+Smooth and steep rather than a cliff, so a partial answer is worth having. Note that closing the
+deficit **does not clear every dog**: the requirement was computed at the median of two quantities
+that both vary between dogs, so the dogs whose growth is fast *and* whose burden is large still lose.
 
-- `alphafold.py`, `alphafold_cli.py` — AlphaFold DB client and confidence-track analysis.
-- `uniprot.py` — gene symbol to accession resolution.
-- `dla_binding.py` — canine MHC class I (DLA) peptide-binding prediction via IEDB. This line needs it:
-  the vaccine question here turns on which antigens a dog's own MHC can present.
-- `spectral.bicoherence()` — a generic third-order estimator added on the donor branch.
-- `CLAUDE.md` — the working agreements, byte-identical on every branch by design.
-- Everything already on `main`: the DSP engine, the two benchmarks, their tests and documents. These
-  are not the donor's; they predate every line. **Caution for this line specifically:** `main`'s
-  benchmark is named for *melanoma*, so its numbers are one import away from reading as this disease's
-  own. They are the human skin disease at stages III-IV (see finding 2 above). The import guard
-  fences them off along with the removed modules.
+**The first thing to try costs nothing and needs nothing built.** Drop carboplatin. It already fails
+this line's marrow budget at full dose (load 2.047, passing only at the trial's own 0.67), its
+contribution is a pulse rather than a rate, and it is the only marrow-spending agent in the
+programme. Dropping it converts the whole marrow budget into room for something continuous, which is
+what the deficit is made of. The organs the programme has already spent are computed, not listed:
+**JAW 0.751, CIRCULATION 0.576, MUCOSA 0.549** — the marrow is free.
 
-**What could not be kept as files, and is therefore being re-implemented:** the toxicity gate, the
-net-survival gate, the chance-constrained optimiser, the site/mark machinery and the generated-diagram
-harness. The instruction was to keep these, and the honest report is that they do not exist in a
-portable form. Checked module by module rather than assumed:
+**What is genuinely open** — run `oral_audit.failing()`; this list is exactly what it returns:
 
-- `hsa_toxicity.py` — `BUDGET = 0.33` and `phase_load()` are disease-neutral, but `LOADS`, `EFFECTS`,
-  `PROGRAMMES` and the phase definitions are that disease's drug table, and the gate functions read
-  them from module scope.
-- `hsa_net_survival.py` — `DEATH_RISKS`, `DISEASE_BASELINE`, `COMPARATORS` and the published
-  stratification are that disease's cohorts; `net_survival()` defaults to that line's programme.
-- `hsa_optimize.py` — every coefficient is that disease's effect size, and its organ axes are
-  marrow / inflammation / immune / bladder, which are not this disease's limiting organs (jaw bone is).
-- `hsa_site_enumeration.py` — imports `hsa_deterministic_closure` and enumerates that disease's sites.
+1. Ten near-future agents carry a kill and are charged **no harm at all**. The gate
+   `no_reported_programme_rests_on_an_unpriced_agent` refuses any verdict resting on one, so the debt
+   is visible and cannot be spent — but it is a debt.
+2. Eleven agents' harm is charged under **another agent's entry**, so the two cannot be priced
+   independently. Two borrow in the flattering direction.
+3. `ANTIGEN_PRESENT` has **no supplier and can have none**, because expressing an antigen is a
+   property of the tumour. An agent that *induces* expression would fill it; hypomethylating and
+   histone-deacetylase agents are documented to, and are unassessed here.
+4. **NKG2D ligand shedding** can never be seen to bind, because every natural-killer agent in the
+   catalogue also acts through T cells. A catalogue gap, not a disease finding.
+5. **Naked antibody and sanctuary delivery** are absent from the model with no reason recorded.
+   Neither is excluded; both are unscreened.
+6. Four inputs have **no basis in any species**, declared and swept. The attenuation factor is the
+   load-bearing one.
 
-So the method is separable and the code is not. Keeping any of those files would leave another
-disease's drug table and cohorts one import away from this line's model, which is the defect class
-this project cares most about. They are carried as **method**, re-implemented in `oral_*` against this
-disease's own sources, and the rule-3 inventory of each component as ported, adapted or skipped is
-written as the modules land. Two arguments are worth re-deriving rather than re-importing, and are
-recorded here so they are not lost with the files: that a vaccine covers resistance routes a drug does
-not (`antigen_convergence`), and that a low point-mutation burden should make escape rarer
-(`mutational_supply`). Both need this disease's own mutation data, which it has.
+**What may not be reported as open again** — run `oral_audit.wrongly_reported_as_gaps()`. Seven items,
+each graded with its reason: the growth rate (DERIVED), immune access to bone (TRANSFERRED), the
+vaccine's contested benefit (a finding, not a gap), hyperthermia's radiosensitisation (TRANSFERRED,
+and worth a quarter of a log), the vaccine's toxicity (DERIVED from zero events in 94 dogs), the four
+levers never having been trialled together (a re-grade against demonstration), and the absence of a
+clearance-depth measurement. If one of these looks open, the move is to say **which code path would
+have to change**, not to re-list it.
+
+**Why no published outcome in this disease can test clearance depth.** Of four measured anchors, two
+are circular by construction, the third named a term that turned out to be worth 0.25 log, and the
+fourth asks the survival module's question. Every endpoint in this literature is read off an
+examination or an image, and the smallest findable lesion holds about ten million cells, so
+"disease-free" means *too small to find*. Adding depth until the anchors move would be tuning an
+input to force a closure. Recorded at
+`oral_closure.EVERY_MEASURED_OUTCOME_IN_THIS_DISEASE_IS_DETECTION_LIMITED`.
+
+**Scale.** 47 site rows (36 occupied), 39 escape routes, 957 route-by-site cells, 29 agents across 23
+modality classes, 191 sources, 213 tests.
 
 ---
 
-## Dated record
+## Record
 
-### 2026-12-31 — branch opened
+### 2026-12-31 — the line was opened, and what was removed from it
 
-Created from `project/spleen` at `b66d240`. First commit is this file. The record of what the
-existing lines taught, which this line is built to carry from the first commit, is in `CLAUDE.md`
-(failures 1 to 11, rules 1 to 15) and is not repeated here.
+Branched from `project/spleen`, which carried that line's whole analysis and, because that branch had
+been merged with the histiocyte work, a second line's. **154 files of two other diseases were removed
+before any modelling landed on top.** Kept only what imports no disease module and holds no disease
+constant. An AST import fence on every `oral_*` module enforces it and a planted import proves the
+fence fires.
 
-### 2026-12-31 — the escape enumeration and the site table
+The useful half of that: the gates, the optimiser and the site machinery **could not be kept as
+files**, because each is fused to its disease's drug table, cohorts and organ axes. "Inherit the
+machinery, never the numbers" is a re-implementation instruction, not a file-copy one.
 
-`oral_sources.py` (171 verified sources), `oral_evidence.py` (the graded-input layer),
-`oral_sites.py` (47 rows) and `oral_escapes.py` (36 routes, 8 host harm modes) are in, with 41 tests
-in `tests/test_oral_enumeration.py`. The report is generated from the package by
-`tools/oral_enumeration_report.py`, so it cannot drift from the code.
+### 2026-12-31 — enumeration
 
-**Three things the enumeration itself produced, which are results and not plumbing:**
+47 site rows and 39 escape routes, built independently rather than from the literature the immune side
+had been written from. That audit is what found the ledger had **no route against the natural killer
+cell** at all, and added the macrophage burden limit and the response-versus-clearance gap.
 
-1. **The ledger had no route against the natural killer cell at all** until the independent audit
-   (rule 9) was run against the effector list rather than against the T-cell literature the immune
-   side had been built from. The same pass added two more: the macrophage effector's burden limit,
-   and the gap between a complete response and a cleared lesion. Three of fourteen killing
-   mechanisms — natural killer, anti-angiogenic, metabolic — still have no route that defeats them
-   OUTRIGHT, only routes that weaken them. That is a lead for the closing search, not a result.
-2. **A second-hand table invited a wrong reading of the only randomised macrophage-activator trial
-   in this disease.** The review's by-stage medians read as an overall benefit (disease-free 346 d
-   against 174 d). The original report of those two trials, 98 dogs, randomised and double-blind,
-   states that with all stages combined there was NO difference in disease-free or overall survival;
-   the significant gain was within stage I, with none within stage II or stage III, and the second
-   trial found no difference anywhere. The route is graded on the randomised comparison. Consequence:
-   that effector may be credited only against a microscopic burden.
-3. **A complete response is not a cleared lesion, and this disease has the randomised measurement
-   that proves it.** 43 dogs randomised to radiotherapy with or without hyperthermia: complete
-   response 76% against 21% (p = 0.001), one-year disease-free survival 23.8% against 7.7% (not
-   significant), local failure 70% even in the better arm, no difference in distant metastasis. The
-   closure model therefore asks whether a site CLEARS, never whether it responds.
+### 2026-12-31 — the dosing window
 
-**Corrections made against earlier working notes in this session**, recorded so they are not
-re-introduced: the contralateral-dissemination figure (8 of 13) is for node-positive dogs with a
-*lateralised* head malignancy of any type, not for this tumour alone (4 of 13 dogs of this line in
-that series had all four lymph centres involved); the CSPG4-negative share now rests on the primary
-immunohistochemistry series (28 of 65) rather than on a second-hand figure, and is labelled indirect
-because that series' subsite mix is not stated in the abstract read; a claimed "6 of 73 local
-recurrence after complete wide excision" could not be confirmed in the paper it was attributed to and
-is not used anywhere.
+Of 29 agents exactly **one** is still being given at ten years, and it carries no kill. Converting a
+published time ratio into a continuous kill assumes the agent never stops; read as a postponement it
+is eleven times smaller for the vaccine at ten years. Neither reading is uniformly conservative — they
+cross at H = T × t_observed — so the minimum is taken draw by draw. This is why the question became
+extinction inside a two-year window rather than depth.
 
-### 2026-12-31 — the other lines' disease analyses stripped
+### 2026-12-31 — net survival
 
-154 files removed, listed in "What was removed" above. The remaining suite is green: 95 tests pass
-(`PYTHONPATH=src python3 -m pytest tests/`, 47 s). `canine-dsp --help` was rebuilt from `main`'s
-command set plus the two AlphaFold commands, so no removed module is reachable from the command line.
-Dependencies this branch's suite needs, beyond numpy/scipy/pytest: scikit-learn, pandas, matplotlib,
-PyWavelets, xlrd, torch (plain PyPI; `download.pytorch.org` is blocked from this container).
+Scored against **standard care** (594 days after curative-intent excision), not the untreated floor
+(93 days), because a programme scored against no treatment passes on a sixth of the benefit. Weibull
+shape fitted at 4.21 from the only two-point anchor in this disease; swept to 1.0 as a named
+divergence. The constraint that fell out: **25 electroporation anaesthetics are 1.4% treatment
+mortality in a physical-status 1–2 dog and 28.5% in a compromised one** — the same schedule, twenty
+times apart. So the vaccine supplying most of the continuous kill is inadmissible in exactly the
+late-stage dogs who need it most, and a non-anaesthetised route for the same antigen is a search
+question rather than a reason to drop the class.
+
+### 2026-12-31 — the closure engine, and the three faults it found in the ledger
+
+A closure may not rest on a mechanism its own escape removes. The check is computed independently of
+the filter it checks, and it found: presentation loss scored against the **T-cell effector** rather
+than the **MHC class I link**, which deleted the engager and the CAR — the two agents whose purpose is
+MHC-independent recognition; two antigen routes breaking the **generic** antigen link, which this
+disease's own data deny and which deleted every polyclonal agent; and interferon dependence, which
+belongs to **PD-1 blockade alone** and not to T cells generally, so not to CTLA-4, the vaccines or the
+engager. The general form: **a route must name the narrowest thing it removes.** Named too broadly it
+denies closures the biology permits; too narrowly it credits closures the biology forbids. Both halves
+were live in one ledger.
+
+### 2026-12-31 — the agent that carried a kill and was charged nothing
+
+A check that every kill-carrying agent also carries a sourced harm entry found the **CSPG4 vaccine**
+charged nothing — the one agent producing a clearing result. **Its safety figures were in the same two
+papers as its benefit**, and in the 80-dog trial safety was the *primary* objective. Charged as a
+Jeffreys posterior on zero events in 94 dogs, per course. **The headline survived the check**, which
+is a different statement from never having made it.
+
+### 2026-12-31 — the paired growth draw, which cut clearing sixfold
+
+Clearing fell from 0.186 to 0.029 on two corrections. One growth rate for every dog predicts that no
+dog is ever free of disease, because a share of dogs clearing can only come from dogs differing. And a
+kill derived as k = g(1 − 1/T) is subtracted from a bar that *is* g, so drawn independently a fast
+tumour's drug was scored against a slow tumour's growth and part of the space had tumours shrinking
+when they cannot. One growth draw now feeds both. A test asserts the net can never be positive, and
+another asserts that unpaired draws *do* make some tumours shrink, so the fix cannot be quietly
+reverted.

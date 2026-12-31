@@ -99,3 +99,15 @@ def test_the_first_thing_to_try_needs_no_new_agent():
     s = se.screen()
     assert s["the_one_that_needs_no_new_agent"] in s["by_verdict"]["SUPPLIES_IT"]
     assert "marrow" in s["why_that_one_is_first"].lower()
+
+
+def test_closing_the_deficit_does_not_clear_every_dog():
+    r = se.what_the_deficit_buys(n=2000)
+    rows = r["rows"]
+    shares = [row["share_clearing"] for row in rows]
+    assert shares == sorted(shares), "more kill must never clear fewer dogs"
+    assert shares[0] < 0.10
+    # Meeting the bar at the median dog loses the dogs whose growth and burden are both high.
+    at_the_deficit = next(row for row in rows
+                          if abs(row["extra_continuous_kill_per_day"] - 0.021) < 1e-9)
+    assert 0.35 < at_the_deficit["share_clearing"] < 0.80

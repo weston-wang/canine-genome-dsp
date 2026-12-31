@@ -239,3 +239,52 @@ def screen() -> dict[str, object]:
             "sanctuary delivery -- and transplant is the only one of the three excluded on a reason. "
             "The other two are recorded as NOT YET SCREENED so neither reads as a closure."),
     }
+
+
+def what_the_deficit_buys(site_key: str = "gingiva_mandible",
+                          state: "cl.State | None" = None,
+                          steps: "tuple[float, ...]" = (0.0, 0.005, 0.010, 0.015, 0.021, 0.030),
+                          n: int = 8000, seed: int = 7) -> dict[str, object]:
+    """Clearing share against additional continuous kill. A SENSITIVITY, never a verdict.
+
+    THE ANSWER IS NOT A CLIFF, which is why it is worth computing rather than asserting. Closing the
+    deficit exactly, 0.021/day at stage II, moves clearing at the primary from 0.028 to 0.575 -- NOT
+    to one. Meeting the bar at the median dog still loses the dogs whose growth is fast and whose
+    burden is large, because both vary between dogs and the requirement was computed at the median of
+    each. And the curve is steep and smooth: every 0.005/day is worth about fifteen points. So a
+    partial answer is worth having here, which is not true of a threshold problem, and that is the
+    practical difference the shape makes.
+    """
+    state = state or cl.State(gr.Stage.II, 1.0, cl.DOSING_WINDOW_DAYS, False)
+    site = cl._site(site_key)
+    out = []
+    for extra in steps:
+        rng = np.random.default_rng(seed)
+        cells = np.log10(np.maximum(cl.burden_at(site, rng, n), 1.0))
+        bar = cl.bar_draws_for(state.stage, rng, n)
+        for key in BASE_PROGRAMME:
+            a = ag.AGENT_BY_KEY[key]
+            if a.total_log10_kill is not None:
+                cells = cells - a.total_log10_kill.draw(rng, n) * cl.access_at(a, site, rng, n)
+        continuous = np.zeros(n)
+        for key in BASE_PROGRAMME:
+            a = ag.AGENT_BY_KEY[key]
+            if a.total_log10_kill is None:
+                continuous = continuous + cl.kill_at(a, site, state, rng, n, growth=bar)
+        left = cells - (continuous + extra - bar) * cl.DOSING_WINDOW_DAYS / np.log(10.0)
+        out.append({"extra_continuous_kill_per_day": extra,
+                    "share_clearing": float(np.mean(left < 0.0)),
+                    "median_log10_cells_left": float(np.median(left))})
+    return {
+        "site": site_key,
+        "stage": state.stage.name,
+        "rows": tuple(out),
+        "this_is_a_sensitivity_not_a_verdict": (
+            "A share over a prior is a statement about the inputs. The verdict is "
+            "oral_closure.conjunction, which names each condition and its status."),
+        "the_shape_matters": (
+            "Smooth and steep rather than a cliff, so partial answers are worth having: there is no "
+            "threshold below which an added agent is wasted. Closing the deficit exactly does NOT "
+            "clear every dog, because the requirement was computed at the median of two quantities "
+            "that both vary between dogs."),
+    }
