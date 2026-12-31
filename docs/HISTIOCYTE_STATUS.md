@@ -32,6 +32,23 @@ permanently, and the dog survives the treatment.** Not ten years alive, and not 
 swept space. How long the dog then lives belongs to the anti-ageing side of his question, which
 is also why age is not an input to this search at all.
 
+* **THE BRAIN: 0 OF ITS 2 COMPARTMENTS REACH ZERO, RE-SCORED
+  BY AN AUDIT OF EVERY BRAIN ROW AGAINST THE COMMIT HISTORY (commit 1161dd8).** Every change of
+  mark in the history has a commit and a reason; none was lost. But the re-closure of 30 and 31
+  December rested on two delivery credits that this line's own rules do not support. Brain
+  tissue read +0.0926/day because the ultrasound gain multiplied an
+  oral daily drug every day of the course, while six sessions are paid for and the barrier is
+  open for 0.16% of the course (PMID 37142373, full text);
+  and the tissue level credited was above the unbound plasma level, which opening a barrier
+  cannot exceed. Re-scored it reads -0.0076/day against
+  0.0538 needed: NOT HELD. The spinal fluid read
+  +0.2418/day because a pulsed injection was averaged before a
+  logarithmic kill; pulse by pulse it reads +0.0688/day against
+  0.0745, 8% to 69% short across the cells-lost
+  share, and the drug credited has no injectable form on record. The lesson for the route: a
+  barrier-opening route pays only for a drug that does not already cross.
+  8 other paths still carry the first scoring and are
+  named in `delivery_budget.STILL_ON_THE_FIRST_SCORING`; no verdict above reads them.
 * **6 of the 24 site rows remove the disease ON THE
   PERMISSIVE READING**, and **0 on the strict one.** BOTH COUNTS STAND AND
   NEITHER MAY BE QUOTED ALONE. All six permissive rows are dogs responding to the standard
@@ -6205,3 +6222,20 @@ Rows outside the 22 computed ones that bear on the brain: tubulin-side resistanc
 3. *Spinal fluid: the injected drug is not named, and the kill is taken on an averaged concentration.* The 10.5 gain multiplies mebendazole's level; the route's own record says "no agent in this programme has canine intrathecal safety data", and no intrathecal form of that drug appears anywhere in this branch. The gain is 150-fold for 7% of the time averaged into 10.5-fold all the time, but kill rises with the logarithm of concentration, so the average overstates it: taken pulse by pulse the row reads +0.062 to +0.074/day against the 0.0745/day it needs, not +0.2418.
 
 **Consequence if the three are applied:** neither brain compartment reaches zero on agents in hand. Brain tissue would be open for want of depth, and the delivery question becomes which agent the route is carrying, since a barrier-opening route pays only for a drug that does not already cross.
+
+---
+
+## 2026-12-31 23:55 UTC. The two brain rows re-scored in code
+
+The three unsupported credits found by the audit above are now removed where the verdicts are computed. `delivery_budget.time_averaged_log_effect` is the one place a route's gain meets the oral daily drug, and `full_ledger.margin_with_potency_penalty` and `route_verdict` both read it; `as_first_scored=True` reproduces every figure reported before.
+
+| Row, at no resistance | As first scored | Re-scored | Needed to reach zero | Reads |
+|---|---|---|---|---|
+| Brain tissue, under the beam | +0.0926/day | -0.0076/day | 0.0538/day | OPEN, not held |
+| Spinal fluid, by injection | +0.2418/day | +0.0688/day (0.0229 at a 58% cells-lost share) | 0.0745/day | OPEN, 8% to 69% short |
+
+**Why each is open, which decides the next search.** Brain tissue is reachable and not deep enough: the drug's level there is the dog's measured spinal-fluid level times a tissue-entry step, and at that level it kills more slowly than the tumour grows. The beam is open for 0.16% of the course and could not lift tissue above the unbound plasma level if it were open all the time. The spinal fluid is not deep enough either, and its route has no agent in hand: PubMed returns no report of mebendazole given into the spinal fluid in any species.
+
+**What this does to the other work.** The stop-then-kill axis (16de930) no longer closes brain tissue: it raises the cells-lost share to 1.0 at most and the row is short at 1.0, so the second drug's brain exposure is not the question. The then-and-now page now reads 0 rows reaching zero, 34 open, 12 that do not apply. The delivery question is now which agent the route carries: a barrier-opening route pays for a drug that does not cross on its own and is given at each session, which is how its 5.9-fold figure was measured.
+
+**Not yet re-scored, and named:** eight paths in `delivery_budget.STILL_ON_THE_FIRST_SCORING` (the 95.3% and 93.9% survivability shares, the optimiser's objective, the additivity sweep). No verdict reads them. The lever left in hand is the oral dose: the dog's spinal-fluid level at 200 mg/kg is about three times that at 100 mg/kg (PMID 37701529), against the liver budget, and that is the next thing to solve. 754 core tests pass; seven tests that pinned the withdrawn closure were rewritten to assert the reason.

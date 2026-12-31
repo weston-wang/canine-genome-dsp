@@ -323,6 +323,79 @@ WHY_THE_OLD_ANSWER_WAS_RIGHT_THEN = (
 )
 
 
+THE_GAIN_IS_NOT_A_CONSTANT = (
+    "Found by the brain-row audit of 2026-12-31, commit 1161dd8. The route's gain was applied to the "
+    "oral daily drug's level as a constant, every day of a 278-day course. Three things are wrong "
+    "with that, each on this line's own record. (1) DUTY: a536081 gave the ultrasound route duty "
+    "1.0 because the implanted device is re-sonicated at each cycle of an INFUSED drug, and 8c7283d "
+    "states that a drug cycle benefits only if it has its own sonication. Mebendazole is dosed every "
+    "day and the programme pays for six sessions. The barrier is restored within about an hour "
+    "(PMID 37142373, full text). (2) CEILING: dd50693 established that the spinal-fluid level is the "
+    "unbound plasma level. Opening tight junctions lets tissue equilibrate with unbound plasma and "
+    "cannot exceed it, so the tissue level is capped at the spinal-fluid level; the 5.9-fold figure "
+    "is carboplatin moving from 2% to 12% of plasma, far below equilibrium. (3) AVERAGING: an "
+    "intrathecal bolus gives a high level for a small share of the time, and kill rises with the "
+    "logarithm of concentration, so averaging the concentration first overstates the kill."
+)
+
+#: Hours the barrier stays open after one sonication. Low end: 'most of BBB integrity is restored
+#: within the first hour' (PMID 37142373, full text). High end: the same paper did not characterise
+#: the decay beyond 150 minutes. A measured window, swept between its two stated ends.
+BARRIER_OPEN_HOURS = (1.0, 2.5)
+
+#: Sonication sessions the programme pays for (net_survival charges six) and the course length.
+SESSIONS_PAID_FOR = 6
+COURSE_DAYS = 278
+
+
+def share_of_the_course_the_barrier_is_open(hours: float | None = None) -> float:
+    """Sessions paid for, times how long each opening lasts, over the whole course."""
+    h = sum(BARRIER_OPEN_HOURS) / 2 if hours is None else hours
+    return SESSIONS_PAID_FOR * h / (COURSE_DAYS * 24.0)
+
+
+#: Paths that still multiply the oral daily drug's level by a route gain as a constant. Each is a
+#: Monte Carlo share or an optimiser objective, not a route verdict; every verdict reads
+#: `time_averaged_log_effect`. Listed so the gap is on the record until each is re-scored, and
+#: `current_position` reports the count.
+STILL_ON_THE_FIRST_SCORING: dict[str, str] = {
+    "delivery_budget.regate_with_route": "the 95.3% closes-and-survivable share of section 0h",
+    "delivery_budget.penetrant_agent_discount": "the 83.7% to 95.2% discounted-gain sweep",
+    "delivery_budget._partial_proteasome_gain": "the partial-exposure sweep for the second agent",
+    "delivery_budget.with_the_procedure_charged": "the 93.9% share with the procedure charged",
+    "delivery_budget.ultrasound_on_both_agents": "the both-agents comparison",
+    "delivery_budget._convection": "the convection-enhanced comparison's ultrasound arm",
+    "optimise._kill": "the optimiser's objective, which grants the gain per session over six cycles",
+    "interaction_and_states": "the additivity sweep's kill term",
+}
+
+
+def time_averaged_log_effect(route, oral_nM: float, ic50: float, in_the_fluid: bool,
+                             entry: float, gain: float, hours: float | None = None) -> float:
+    """ln(1 + C/IC50) for an ORAL DAILY drug, averaged over the course, under `route`.
+
+    The oral drug is at `oral_nM * entry` all the time. What a route adds is added for the share of
+    the time it acts, and the logarithm is taken BEFORE the average, never after.
+
+    * A route that OPENS THE BARRIER (it does not spare the local nervous system) raises the tissue
+      level toward the spinal-fluid level, which is the unbound plasma level, and no further, for
+      the share of the course the barrier is open.
+    * Any other route with a duty below one delivers `gain / duty` for that share of the time.
+    * In the fluid under a barrier-opening route the figure is left as db3c418 set it.
+    """
+    base = math.log(1 + oral_nM * entry / ic50)
+    opens_the_barrier = Organ.CNS_LOCAL in route.does_not_spare
+    if opens_the_barrier and not in_the_fluid:
+        while_open = min(1.0, max(entry, gain * entry))
+        covered = share_of_the_course_the_barrier_is_open(hours)
+        return covered * math.log(1 + oral_nM * while_open / ic50) + (1.0 - covered) * base
+    duty = route.duty
+    if duty >= 1.0 or gain <= duty:
+        return math.log(1 + oral_nM * gain * entry / ic50)
+    peak = gain / duty
+    return duty * math.log(1 + oral_nM * peak * entry / ic50) + (1.0 - duty) * base
+
+
 def penetrant_agent_discount(n: int = 6_000) -> list[dict]:
     """The 5.9-fold figure was measured for CARBOPLATIN, which barely crosses on its own.
 

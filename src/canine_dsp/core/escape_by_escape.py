@@ -45,11 +45,14 @@ DROPPED = "the drug that did this job was dropped from the programme"
 RESPONSE = "the standard chemotherapy's kill was a measure of shrinkage, and no test says which dog responds"
 RULING = "a ban that was never given was removed, and the option was re-scored against the new bar"
 RELABEL = "it was counted as a closure when it is really 'this does not apply'"
+DELIVERY = ("the delivery credit did not hold: the barrier is open for about an hour per session, "
+            "and the main drug already crosses it")
 UNCHANGED = "nothing changed"
 
 # what kind of problem the gap is
 TOO_SHALLOW = "the treatment works there but the course ends before the last cell is gone"
 NOTHING_REACHES = "nothing in the current set of drugs can do this job"
+NOT_HELD = "the drug arrives, but at the level that arrives it kills more slowly than the cancer grows"
 NO_GAP = "no gap"
 
 
@@ -57,15 +60,19 @@ def _need(logs: float) -> float:
     return logs * math.log(10) / WINDOW_DAYS
 
 
-def brain(compartment: str, fold: float, share: float) -> dict:
-    """One brain row under the route that serves it, with `share` of mebendazole's kill counted."""
+def brain(compartment: str, fold: float, share: float, as_first_scored: bool = False) -> dict:
+    """One brain row under the route that serves it, with `share` of mebendazole's kill counted.
+
+    `as_first_scored` gives the row as it read before the brain-row audit, with the route's gain
+    applied as a constant on the oral daily drug; see delivery_budget.THE_GAIN_IS_NOT_A_CONSTANT."""
     site, route, logs = ((PARENCHYMA, pcr.PARENCHYMAL_ROUTE, LOGS_AFTER_THE_OPERATION)
                          if compartment == "tissue" else
                          (LEPTOMENINGEAL, pcr.FLUID_ROUTE, LOGS_WITHOUT_AN_OPERATION))
     original = fl.ROUTE
     try:
         fl.ROUTE = route
-        m = fl.margin_with_potency_penalty(fold, site, mebendazole_share=share)
+        m = fl.margin_with_potency_penalty(fold, site, mebendazole_share=share,
+                                           as_first_scored=as_first_scored)
     finally:
         fl.ROUTE = original
     need = _need(logs)
@@ -82,7 +89,11 @@ def body(site_key: str, fold: float, share: float) -> dict:
 
 def crossover_share() -> float:
     """The share of mebendazole's kill that must be cell death for brain tissue to reach zero.
-    Solved, not sampled: the margin is linear in the share on the routes that set the minimum."""
+    Solved, not sampled: the margin is linear in the share on the routes that set the minimum.
+
+    ABOVE 1.0 MEANS NO SHARE IS ENOUGH. Since the brain-row audit (commit 1161dd8) removed the
+    delivery credit that did not hold, that is what it returns: even if every cell the drug stops
+    dies, brain tissue does not reach zero. As first scored the figure was 0.708."""
     hi, lo = brain("tissue", 1.0, 1.0), brain("tissue", 1.0, 0.5)
     slope = (hi["margin"] - lo["margin"]) / 0.5
     return 1.0 - (hi["margin"] - hi["need"]) / slope
@@ -159,14 +170,22 @@ def entries() -> list[Entry]:
     need = _need(LOGS_AFTER_THE_OPERATION)
     floor = tocd.the_strict_reading_term_by_term()["floor_with_the_agent_excluded"]
     best_body = [max(body(k, 1.0, s)["margin"] for k in SITES_SCORED) for s in SHARES]
-    tissue_now = (f"In the brain tissue next to where the mass was removed: {_both_ways(tissue)} "
-                  f"In the fluid around the brain and spine, reached by injecting into that fluid: "
-                  f"zero is reached on day {fluid[0]['day']:.0f} to {fluid[2]['day']:.0f} at every "
-                  f"share. Both at no resistance to the main drug.")
-    tissue_gap = (f"Brain tissue only, and only if less than {crossover_share():.0%} of the main drug's "
-                  f"effect is real cell death: {tissue[2]['short']:.0%} short at the low end. The "
-                  f"missing measurement is what share of the cells that drug stops actually die, in "
-                  f"dog cells of this cancer.")
+    was = [brain("tissue", 1.0, s, as_first_scored=True) for s in SHARES]
+    tissue_now = (f"Open in both parts of the brain. In the brain tissue next to where the mass was "
+                  f"removed the drugs do not even keep pace with growth: {tissue[0]['margin']:+.4f} "
+                  f"per day if all of the main drug's effect is cell death, "
+                  f"{tissue[2]['margin']:+.4f} if 58% of it is. In the fluid around the brain and "
+                  f"spine, with the main drug injected into the fluid, the cancer is pushed back but "
+                  f"zero is not reached: {fluid[0]['short']:.0%} to {fluid[2]['short']:.0%} short, "
+                  f"and no injectable form of that drug exists. Both at no resistance.")
+    tissue_gap = (f"Brain tissue needs {need:.3f} per day of real cell kill and has "
+                  f"{tissue[0]['margin']:+.4f} at best, so more than the whole requirement is "
+                  f"missing. The earlier answer ({was[0]['margin']:+.4f} per day) credited the "
+                  f"ultrasound beam with raising the main drug about fivefold every day of the "
+                  f"course. The beam opens the barrier for about an hour, six times, and that drug "
+                  f"already crosses the barrier, so opening it adds almost nothing. What is missing "
+                  f"is a drug strong enough at the level that reaches brain tissue, or a drug that "
+                  f"does not cross on its own, which is the kind the beam really helps.")
     out: list[Entry] = []
     for ledger, plain, what in _REWIRING:
         persister = "persister" in ledger
@@ -179,13 +198,16 @@ def entries() -> list[Entry]:
             "The treatment did not rely on the thing this trick defeats. The two main drugs kill by "
             "other means, and together they out-paced the cancer's growth in brain tissue while "
             "being given. That is holding, not removing.",
-            ZERO_IF, tissue_now, f"{BAR}; {SHARE}; {ROUTE}",
+            OPEN, tissue_now, f"{DELIVERY}; {BAR}; {ROUTE}",
             "The trick still buys the cancer nothing, because neither main drug works through what "
-            "it changes. What changed is the question: not 'do the drugs out-pace growth' but 'does "
-            "the last cell die before the course ends'. The fluid row moved from open to reaching "
-            "zero because it is now scored under the injection into the fluid, not the ultrasound "
-            "beam, which does not reach the fluid.",
-            tissue_gap, TOO_SHALLOW))
+            "it changes. Two things changed. The question became 'does the last cell die before "
+            "the course ends', not 'do the drugs out-pace growth'. And an audit of the brain rows "
+            "against the project's history found that the earlier brain answer rested on two "
+            "delivery credits that do not hold: the ultrasound gain was counted every day while "
+            "six one-hour sessions were paid for, and the injection into the fluid was credited to "
+            "a drug with no injectable form, with its strength averaged in a way that overstates "
+            "the kill.",
+            tissue_gap, NOT_HELD))
 
     E = out.append
     E(Entry(("tumour-microenvironment-mediated protection",), "Being sheltered by its neighbours",
@@ -204,10 +226,11 @@ def entries() -> list[Entry]:
             "the drugs bite less. In practice this is the same as going quiet to wait.",
             "Closed, described as the most secure row on the page.",
             "The main drug is given continuously and was assumed to work on resting cells too.",
-            ZERO_IF, "Same answer as the 'going quiet' row, since it is the same thing. " + _both_ways(tissue),
-            f"{BAR}; {SHARE}",
-            "The bar moved from holding to reaching zero, and the main drug's effect is partly "
-            "stopping cells and partly killing them.", tissue_gap, TOO_SHALLOW))
+            OPEN, "Same answer as the 'going quiet' row, since it is the same thing: open in brain "
+                  f"tissue, {tissue[0]['margin']:+.4f} per day against growth at best.",
+            f"{DELIVERY}; {BAR}",
+            "The bar moved from holding to reaching zero, and the delivery credit that held the "
+            "brain tissue row did not survive the audit.", tissue_gap, NOT_HELD))
     E(Entry(("mitotic slippage / apoptotic-threshold shift",), "Slipping out of a blocked division alive",
             "The main drug jams cells in the middle of dividing. Some cells slip out of the jam "
             "without dividing and without dying.",
@@ -241,18 +264,21 @@ def entries() -> list[Entry]:
             "only in small amounts.",
             "Closed.", "A focused ultrasound beam, no implant, opens the barrier in the treated "
                        "volume and raises drug there about fivefold; its risk was charged.",
-            ZERO_IF, _both_ways(tissue) + " The fluid, which the beam does not reach, is covered by "
-                     "the injection into the fluid.", f"{BAR}; {SHARE}",
-            "Delivery still works. The bar moved from holding to reaching zero.", tissue_gap,
-            TOO_SHALLOW))
+            OPEN, f"Open. With the beam credited only for the hours the barrier is open, brain "
+                  f"tissue reads {tissue[0]['margin']:+.4f} per day against growth.",
+            f"{DELIVERY}; {BAR}",
+            "This is the row the audit changed most. The fivefold figure was measured for a drug "
+            "that barely crosses the barrier and is infused at each session. The main drug here is "
+            "a daily tablet that already crosses: its level in the dog's spinal fluid equals the "
+            "free level in blood, and opening a barrier cannot push tissue above that.", tissue_gap,
+            NOT_HELD))
     E(Entry(("intratumour heterogeneity / polyclonality",), "Being many different cancers at once",
             "The tumour is a mix of cell families that differ, so a treatment that kills most of "
             "them can leave one family standing.",
             "Closed.", "A reporting rule, not a medicine: every figure quoted was the worst case "
                        "across the families.",
-            OPEN, "Open wherever one family is resistant to the main drug. A family at no "
-                  "resistance reaches zero as in the rows above; a family four times resistant "
-                  "does not.", RELABEL,
+            OPEN, "Open wherever one family is resistant to the main drug and, since the audit of "
+                  "the brain rows, open in brain tissue for a family at no resistance too.", RELABEL,
             "Quoting the worst case is honest reporting, but it is not a closure, and the worst "
             "case here is an open row.",
             f"The same as the resistance rows: about {need - tissue4['margin']:.3f} per day missing "
@@ -344,19 +370,24 @@ def entries() -> list[Entry]:
             "Cancer cells float in and line the fluid spaces, which the ultrasound beam does not "
             "treat.",
             "Open.", "The beam had wrongly been credited with its full effect in the fluid.",
-            OPEN, "Open under the beam alone, as before. Answered by the next row.", UNCHANGED,
-            "Nothing changed.", "Covered by the injection route below.", NO_GAP))
+            OPEN, "Open under the beam alone, as before. The next row no longer answers it.",
+            UNCHANGED, "Nothing changed in this row.", "The same gap as the next row.",
+            TOO_SHALLOW))
     E(Entry(("leptomeningeal and spinal fluid, by the route that actually fills the fluid",), "Seeding the fluid around the brain and spine (by injection into the fluid)",
             "The same cells, treated by injecting drug directly into the fluid.",
             "Closed.", "Injection into the fluid raises drug there about tenfold; it out-paced "
                        "growth by a wide margin.",
-            ZERO, f"Reaches zero on day {fluid[0]['day']:.0f} to {fluid[2]['day']:.0f} at every "
-                  f"share, at no resistance. At fourfold resistance it does not: "
-                  f"{fluid4[0]['short']:.0%} to {fluid4[2]['short']:.0%} short.", BAR,
-            "It was strong enough to pass the stricter bar as well. This is the one row that was "
-            "closed then and is closed now on every reading.",
-            "None at no resistance. The drug's strength comes from dog brain-tumour cells of "
-            "another kind, not from this cancer's cells.", NO_GAP))
+            OPEN, f"Open. The cancer in the fluid is pushed back but zero is not reached: "
+                  f"{fluid[0]['short']:.0%} short if all of the main drug's effect is cell death, "
+                  f"{fluid[2]['short']:.0%} short if 58% is. At fourfold resistance "
+                  f"{fluid4[0]['short']:.0%} to {fluid4[2]['short']:.0%} short.", DELIVERY,
+            "The tenfold figure was a high level for about 7% of the time averaged into a "
+            "moderate level all the time. Kill rises much more slowly than concentration, so the "
+            "average overstated it. And the drug credited is the daily tablet: no form of it for "
+            "injection into the spinal fluid is reported in any species.",
+            f"About {fluid[0]['need'] - fluid[0]['margin']:.3f} per day at best, plus an injectable "
+            f"drug to carry it. A drug that is routinely injected into the spinal fluid of dogs "
+            f"and kills this cancer's cells would close it.", TOO_SHALLOW))
     E(Entry(("phagocytic uptake shuts down",), "Refusing to swallow a drug that must be eaten",
             "One drug only works if the cancer cell swallows it. The cell stops swallowing.",
             "Does not apply: that drug was dropped.", "The drug is not in the programme.",
@@ -434,9 +465,9 @@ def per_row() -> list[dict]:
             out.append({"row": e.ledger_rows[0], "now": e.now, "cause": e.cause.split("; ")[0]})
             continue
         tissue_row, fluid_row = e.ledger_rows
-        out.append({"row": tissue_row, "now": ZERO_IF, "cause": SHARE})
+        out.append({"row": tissue_row, "now": OPEN, "cause": DELIVERY})
         held_then = "persister" in fluid_row
-        out.append({"row": fluid_row, "now": ZERO, "cause": UNCHANGED if held_then else ROUTE})
+        out.append({"row": fluid_row, "now": OPEN, "cause": BAR if held_then else UNCHANGED})
     return out
 
 

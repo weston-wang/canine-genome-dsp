@@ -59,8 +59,12 @@ def _central_kill(route_name: str, lineage_sd: float, site: str = cat.PARENCHYMA
         _mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * ba.central()   # NO barrier discount: see brain_access
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * 10 ** (0.0 * lineage_sd)
     _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
-    csf = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * gain
-    kill += math.log(1 + csf * kp / ic50) / 3.0
+    oral = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000
+    in_the_fluid = site == cat.LEPTOMENINGEAL
+    # The gain is not a constant on an oral daily drug: delivery_budget.THE_GAIN_IS_NOT_A_CONSTANT.
+    # The tissue-entry step does not apply in the fluid, where the drug is measured.
+    kill += db.time_averaged_log_effect(
+        route, oral, ic50, in_the_fluid, 1.0 if in_the_fluid else kp, gain) / 3.0
     return kill
 
 
@@ -104,7 +108,8 @@ def robustness(route_name: str, n: int = 6_000, seed: int = 7,
         csf = math.exp(rng.uniform(math.log(lo), math.log(hi))) / 24.0 / pm.MEBENDAZOLE_MW * 1000
         other = pri["other_agents_scale"].draw(rng)
         for site_name, site in SITES.items():
-            kill = base + math.log(1 + csf * gains[site] * kp / ic50) / 3.0
+            kill = base + db.time_averaged_log_effect(
+                route, csf, ic50, site == cat.LEPTOMENINGEAL, kp, gains[site]) / 3.0
             for escape, m in zip(ESCAPES, bl._margins(site, kill, 0.0, cat.GROWTH_PER_DAY, other)):
                 if m > 0:
                     holds[(site_name, escape.name)] += 1

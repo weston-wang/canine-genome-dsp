@@ -42,8 +42,12 @@ ROUTE = "transcranial focused ultrasound, volumetric, no implant"
 
 def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
                                 mar_access: float | None = None,
-                                mebendazole_share: float = 1.0) -> float:
+                                mebendazole_share: float = 1.0,
+                                as_first_scored: bool = False) -> float:
     """Central-estimate worst margin with the target's IC50 raised by `fold`.
+
+    `as_first_scored` reproduces the margin as every commit before the brain-row audit computed it:
+    the route's gain as a constant multiplier on the oral drug's level, every day of the course.
 
     `mebendazole_share` is the share of that agent's kill counted as cells lost; 1.0 is the model
     as it stood. See the_objective_cannot_see_depth.SHARE_OF_MEBENDAZOLE_KILL_THAT_IS_CELLS_LOST.
@@ -67,6 +71,9 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
     # charging it to enter tissue would be charging a step the compartment does not require. That
     # correction runs the other way, in the fluid row's favour, and both are applied.
     csf_to_tissue = 1.0 if in_the_fluid else rv._mid((0.31, 1.0))
+    # CORRECTED 2026-12-31 by the brain-row audit (docs/HISTIOCYTE_STATUS.md, commit 1161dd8).
+    # See delivery_budget.THE_GAIN_IS_NOT_A_CONSTANT for the three reasons; `as_first_scored=True` reproduces
+    # the figures every earlier commit reports.
     from . import pulsed_kill as pulsed
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
@@ -75,8 +82,12 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * marizomib_access
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * fold
     _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
-    csf = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * gain
-    kill += mebendazole_share * math.log(1 + csf * csf_to_tissue / ic50) / 3.0
+    oral = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000
+    if as_first_scored:
+        kill += mebendazole_share * math.log(1 + oral * gain * csf_to_tissue / ic50) / 3.0
+    else:
+        kill += mebendazole_share * db.time_averaged_log_effect(
+            route, oral, ic50, in_the_fluid, csf_to_tissue, gain) / 3.0
     from . import buildable as bl
     return min(bl._margins(site, kill, 0.0, cat.GROWTH_PER_DAY, 1.0))
 

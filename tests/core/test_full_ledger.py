@@ -14,8 +14,15 @@ def test_the_margin_survives_only_the_LOW_resistance_range_on_the_measured_recov
     a reduced dose in the dogs that respond to it, which is a state of the dog and not a parameter,
     so it belongs in `target_resynthesis` rather than here.
     """
+    # NARROWED AGAIN by the brain-row audit (commit 1161dd8). Folds 1 and 2 held only as first
+    # scored, with the ultrasound gain multiplying an oral daily drug every day of the course. With
+    # the gain confined to the hours the barrier is open the edge is not held even at no resistance.
     for fold in (1, 2):
-        assert fl.margin_with_potency_penalty(fold, PARENCHYMA) > 0, fold
+        assert fl.margin_with_potency_penalty(fold, PARENCHYMA, as_first_scored=True) > 0, fold
+        assert fl.margin_with_potency_penalty(fold, PARENCHYMA) < 0, fold
+    # and the cause is the gain, not the drug: fold moves the two readings the same way
+    assert (fl.margin_with_potency_penalty(1, PARENCHYMA)
+            > fl.margin_with_potency_penalty(2, PARENCHYMA))
     # The FLUID compartment is open at every fold as of 2026-12-31, and the two corrections that
     # did it run in opposite directions: the transcranial beam's gain is no longer credited there
     # (against the programme, worth about 0.100/day) and the tissue-entry step is no longer charged
@@ -55,9 +62,12 @@ def test_what_is_open_is_stated_rather_than_assumed_to_be_nothing():
     assert any(r.startswith("marrow as a tumour site") for r in open_rows)
     assert "mitotic slippage / apoptotic-threshold shift" in open_rows
     assert "second primary of a DIFFERENT genotype from the first" in open_rows
-    # And nothing in the PARENCHYMA may be open at the central estimate: that is the compartment
-    # the delivery route is aimed at and the one the line's brain emphasis rests on.
-    assert not any("intact barrier" in r for r in open_rows), sorted(open_rows)
+    # THE PARENCHYMA IS OPEN TOO since the brain-row audit (commit 1161dd8), and it must stay
+    # stated: the guard here used to forbid any open parenchymal row, which defended the delivery
+    # credit the audit withdrew. Every escape route there is open except the one whose margin runs
+    # through the dormancy model, and that one holds without reaching zero.
+    edge = [r for r in open_rows if "intact barrier" in r]
+    assert len(edge) == 10 and not any("persister" in r for r in edge), sorted(edge)
 
 
 def test_inapplicable_is_not_reported_as_closed():

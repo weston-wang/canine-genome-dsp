@@ -65,6 +65,10 @@ def share_after(share: float, conversion: float) -> float:
 
 
 def conversion_needed_in_brain_tissue(share: float) -> float:
+    """Share of the stopped cells that must be killed for brain tissue to reach zero.
+
+    ABOVE 1.0 MEANS THIS AXIS CANNOT DO IT. Since the brain-row audit (commit 1161dd8) the row falls
+    short even at a cells-lost share of 1.0, which is this axis's ceiling by mechanism."""
     need = ebe.crossover_share()
     return 0.0 if share >= need else (need - share) / (1.0 - share)
 
@@ -121,9 +125,14 @@ def dose_intensity_the_budget_allows(n: int = 20_000, seed: int = 41) -> dict:
 
 
 def brain_tissue(n: int = 20_000, seed: int = 43) -> dict:
-    """The one row this axis decides. Solved for the crossover in the unmeasured term, which is how
-    much of the in-dish effect the second drug achieves in brain tissue (it is large and highly
-    protein-bound, and its brain exposure is unmeasured), then swept."""
+    """The row this axis was thought to decide, and no longer does.
+
+    As first scored (commit 16de930) brain tissue reached zero once at least 71% of the first drug's
+    effect was cell death, so converting stopped cells into dead ones closed it. The brain-row audit
+    (commit 1161dd8) removed a delivery credit that did not hold, and the row now falls short at a
+    share of 1.0. This axis raises the share to 1.0 at most, so IT CANNOT CLOSE BRAIN TISSUE AT ANY
+    BRAIN EXPOSURE, and the second drug's brain exposure stops being the question. The sweep is kept
+    so that the result is computed rather than asserted."""
     rng = random.Random(seed)
     allowed = dose_intensity_the_budget_allows(n, seed)["draws"]
     worst_need = conversion_needed_in_brain_tissue(SHARE_RANGE[0])
@@ -146,8 +155,15 @@ def brain_tissue(n: int = 20_000, seed: int = 43) -> dict:
             "robustness_closes_in": round(closes / n, 3),
             "in_dish_effect_needed_in_brain_at_the_low_share": round(
                 worst_need / (sum(CONVERSION_IN_A_DISH) / 2) / (central_duty + (1 - central_duty) * q), 3)}
-    out["dominant_unknown"] = ("how much of the second drug's in-dish effect is achieved in brain "
-                               "tissue; no brain exposure figure was found for it")
+    ceiling = ebe.brain("tissue", 1.0, 1.0)
+    out["closes_at_this_axis_ceiling"] = bool(ceiling["zero"])
+    out["at_the_ceiling_per_day"] = round(ceiling["margin"], 4)
+    out["needed_per_day"] = round(ceiling["need"], 4)
+    out["dominant_unknown"] = (
+        "how much of the second drug's in-dish effect is achieved in brain tissue"
+        if ceiling["zero"] else
+        "not the second drug's brain exposure: the first drug's kill at the level that reaches "
+        "brain tissue is below growth even when every stopped cell is counted as killed")
     return out
 
 

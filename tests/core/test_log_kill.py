@@ -30,12 +30,16 @@ def test_what_does_clear_is_the_responder_at_no_resistance():
         "longest window this disease has documented")
 
 
-def test_both_brain_compartments_clear_at_no_resistance_and_neither_does_at_twentyfold():
+def test_neither_brain_compartment_clears_and_the_two_fail_for_different_reasons():
+    """Until the brain-row audit (commit 1161dd8) both cleared at no resistance. That rested on a
+    route gain applied as a constant to an oral daily drug. The two now fail differently, and the
+    difference is the finding: the edge is not held at all, the fluid is pushed back but too slowly."""
     b = lk.the_brain_compartments()
-    assert b[("invading edge", 1.0)]["clears_inside_the_longest_documented_window"]
-    assert b[("leptomeninges and fluid", 1.0)]["clears_inside_the_longest_documented_window"]
-    assert not b[("invading edge", 20.0)]["clears_inside_the_longest_documented_window"]
-    assert not b[("leptomeninges and fluid", 20.0)]["clears_inside_the_longest_documented_window"]
+    for fold in (1.0, 20.0):
+        assert not b[("invading edge", fold)]["clears_inside_the_longest_documented_window"]
+        assert not b[("leptomeninges and fluid", fold)]["clears_inside_the_longest_documented_window"]
+    assert b[("invading edge", 1.0)]["margin_per_day"] < 0          # growth is not matched
+    assert b[("leptomeninges and fluid", 1.0)]["margin_per_day"] > 0   # shrinking, not to zero
 
 
 def test_the_window_is_a_real_documented_duration_and_is_named_as_one_dog():

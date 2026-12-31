@@ -44,12 +44,17 @@ def cell(r: dict) -> str:
     if r["zero"]:
         d = f", day {r['day']:.0f}" if "day" in r else ""
         return f'<td class="ok">reaches zero{d}</td>'
+    if r["margin"] <= 0:
+        return '<td class="open">not held: the cancer grows through treatment</td>'
     return f'<td class="open">{r["short"]:.0%} short</td>'
 
 
 def render() -> str:
     s = x.summary()
     now = s["what_the_rows_read_now"]
+    brain_now = x.brain("tissue", 1.0, 1.0)["margin"]
+    brain_was = x.brain("tissue", 1.0, 1.0, as_first_scored=True)["margin"]
+    fluid_lo, fluid_hi = (x.brain("fluid", 1.0, sh)["short"] for sh in (1.0, 0.58))
     places = "".join(
         f"<tr><td><b>{e(p['place'])}</b></td><td>{e(p['then'])}</td>" + "".join(cell(r) for r in p["rows"]) + "</tr>"
         for p in x.by_place())
@@ -83,11 +88,17 @@ def render() -> str:
   route closed when the drugs out-paced the cancer's growth while they were being given. A route now counts as closed only
   if the last cancer cell at that place dies before the course ends, counting only drugs measured to kill cells rather than
   stop or shrink them, in a dog that survives the treatment. Holding the cancer still earns nothing.</p>
-  <p class="sub" style="margin-top:12px"><b>Two things the whole answer turns on.</b> First, the main drug (mebendazole)
-  jams cells mid-division; some of those cells die and some only stop. Published work puts the share that die between
-  58% and 82%, and the brain-tissue rows reach zero only if it is at least <b>{s['share_needed_for_brain_tissue']:.0%}</b>.
-  Second, outside the brain the same two drugs fall short everywhere, by a little in soft organs and joints and by a lot in
-  bone and the eye, and the bone marrow has no drug answer at all.</p>
+  <p class="sub" style="margin-top:12px"><b>Two things the whole answer turns on.</b> First, an audit of every brain row
+  against the project's own history found that the brain's earlier answer rested on two delivery credits that do not hold.
+  The ultrasound beam was counted as raising the main drug about fivefold on every day of the course; it opens the barrier
+  for about an hour, six times, and the main drug already crosses the barrier, so opening it adds almost nothing. And the
+  injection into the spinal fluid was credited to a drug that has no injectable form, with its strength averaged in a way
+  that overstates the kill. With both removed, <b>nothing reaches zero anywhere</b>: brain tissue is not even held
+  ({brain_now:+.4f} per day against growth, where the earlier figure was {brain_was:+.4f}), and the spinal fluid is pushed
+  back but ends {fluid_lo:.0%} to {fluid_hi:.0%} short. Second, the main drug (mebendazole) jams cells mid-division; some of
+  those cells die and some only stop, with published work putting the share that die between 58% and 82%. Outside the brain
+  the same two drugs fall short everywhere, by a little in soft organs and joints and by a lot in bone and the eye, and the
+  bone marrow has no drug answer at all.</p>
   <div class="tally">
     <div><b>{now.get(x.ZERO, 0)}</b><span>rows reach zero on every reading</span></div>
     <div class="g"><b>{now.get(x.ZERO_IF, 0)}</b><span>rows reach zero or not, depending on that one share</span></div>

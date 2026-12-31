@@ -44,8 +44,13 @@ def test_the_parenchyma_closes_at_the_central_estimate_and_the_fluid_does_not():
     parenchyma = [d for d in rows if "intact barrier" in d["site"]]
     fluid = [d for d in rows if "cerebrospinal" in d["site"] or "leptomening" in d["site"]]
     assert parenchyma and fluid
-    assert all(d["verdict"] == "CLOSED" for d in parenchyma)
-    assert any(d["verdict"] == "OPEN" for d in fluid)
+    # The parenchyma read CLOSED on every route until the brain-row audit (commit 1161dd8): the
+    # beam's gain was credited every day to an oral daily drug. Under the beam alone both
+    # compartments are now open on every route but the persister, whose margin runs through the
+    # dormancy model and holds without reaching zero.
+    for rows_at_site in (parenchyma, fluid):
+        still_closed = [d["route"] for d in rows_at_site if d["verdict"] == "CLOSED"]
+        assert still_closed == ["drug-tolerant persister"], still_closed
 
 
 def test_the_oral_route_is_reported_the_same_way():

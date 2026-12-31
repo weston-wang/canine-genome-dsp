@@ -61,6 +61,31 @@ def live_claims() -> dict:
             strict["rows_clearing_ON_CELLS_LOST_EVIDENCE_ALONE"],
         "how_far_short_the_best_strict_row_is": strict["how_far_short_the_best_row_is"],
         "what_the_response_rate_contributes": strict["what_the_response_rate_contributes_per_day"],
+        **_the_brain(),
+    }
+
+
+def _the_brain() -> dict:
+    """Both brain compartments at no resistance, as re-scored by the brain-row audit."""
+    from . import delivery_budget as db
+    from . import escape_by_escape as ebe
+
+    tissue = ebe.brain("tissue", 1.0, 1.0)
+    fluid = [ebe.brain("fluid", 1.0, s) for s in (1.0, 0.58)]
+    return {
+        "brain_tissue_per_day": f"{tissue['margin']:+.4f}",
+        "brain_tissue_as_first_scored":
+            f"{ebe.brain('tissue', 1.0, 1.0, as_first_scored=True)['margin']:+.4f}",
+        "brain_needs_per_day": f"{tissue['need']:.4f}",
+        "brain_fluid_per_day": f"{fluid[0]['margin']:+.4f}",
+        "brain_fluid_as_first_scored":
+            f"{ebe.brain('fluid', 1.0, 1.0, as_first_scored=True)['margin']:+.4f}",
+        "brain_fluid_needs_per_day": f"{fluid[0]['need']:.4f}",
+        "brain_fluid_short": f"{fluid[0]['short']:.0%} to {fluid[1]['short']:.0%}",
+        "course_time_the_barrier_is_open":
+            f"{db.share_of_the_course_the_barrier_is_open():.2%}",
+        "brain_rows_reaching_zero": int(tissue["zero"]) + int(fluid[0]["zero"]),
+        "still_on_the_first_scoring": len(db.STILL_ON_THE_FIRST_SCORING),
     }
 
 
@@ -101,6 +126,23 @@ def render() -> str:
         "swept space. How long the dog then lives belongs to the anti-ageing side of his question, which\n"
         "is also why age is not an input to this search at all.\n"
         "\n"
+        f"* **THE BRAIN: {c['brain_rows_reaching_zero']} OF ITS 2 COMPARTMENTS REACH ZERO, RE-SCORED\n"
+        "  BY AN AUDIT OF EVERY BRAIN ROW AGAINST THE COMMIT HISTORY (commit 1161dd8).** Every change of\n"
+        "  mark in the history has a commit and a reason; none was lost. But the re-closure of 30 and 31\n"
+        "  December rested on two delivery credits that this line's own rules do not support. Brain\n"
+        f"  tissue read {c['brain_tissue_as_first_scored']}/day because the ultrasound gain multiplied an\n"
+        "  oral daily drug every day of the course, while six sessions are paid for and the barrier is\n"
+        f"  open for {c['course_time_the_barrier_is_open']} of the course (PMID 37142373, full text);\n"
+        "  and the tissue level credited was above the unbound plasma level, which opening a barrier\n"
+        f"  cannot exceed. Re-scored it reads {c['brain_tissue_per_day']}/day against\n"
+        f"  {c['brain_needs_per_day']} needed: NOT HELD. The spinal fluid read\n"
+        f"  {c['brain_fluid_as_first_scored']}/day because a pulsed injection was averaged before a\n"
+        f"  logarithmic kill; pulse by pulse it reads {c['brain_fluid_per_day']}/day against\n"
+        f"  {c['brain_fluid_needs_per_day']}, {c['brain_fluid_short']} short across the cells-lost\n"
+        "  share, and the drug credited has no injectable form on record. The lesson for the route: a\n"
+        "  barrier-opening route pays only for a drug that does not already cross.\n"
+        f"  {c['still_on_the_first_scoring']} other paths still carry the first scoring and are\n"
+        "  named in `delivery_budget.STILL_ON_THE_FIRST_SCORING`; no verdict above reads them.\n"
         f"* **{c['rows_removing_the_disease']} of the {c['rows']} site rows remove the disease ON THE\n"
         "  PERMISSIVE READING**, and **"
         f"{c['rows_clearing_on_cells_lost_evidence_alone']} on the strict one.** BOTH COUNTS STAND AND\n"

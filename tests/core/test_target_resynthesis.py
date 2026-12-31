@@ -156,8 +156,15 @@ def test_every_agent_states_the_site_its_depth_was_measured_at():
 
 def test_the_brain_closes_for_a_responder_across_the_transfer_prior_at_low_fold():
     r = tr.the_brain_with_the_transfer_priced(4_000)
-    assert r["by_fold"]["4x"]["share_of_the_transfer_prior_that_closes_it"] > 0.95
-    assert r["by_fold"]["20x"]["share_of_the_transfer_prior_that_closes_it"] < 0.5
+    share = {k: v["share_of_the_transfer_prior_that_closes_it"] for k, v in r["by_fold"].items()}
+    # At fourfold this read above 0.95 until the brain-row audit (commit 1161dd8). The base margin
+    # it adds to was the edge with the ultrasound gain credited every day; with the gain confined to
+    # the hours the barrier is open the base is negative at every fold, so the standard drug has to
+    # carry more and holds the edge over less of its transfer prior. This is a HOLD in a dog that
+    # responds, which is no closure on this line whatever the share.
+    assert all(v["margin_without_lomustine"] < 0 for v in r["by_fold"].values())
+    assert share["1x"] > share["4x"] > share["20x"] and share["4x"] < 0.95
+    assert share["20x"] < 0.5
     assert tr.LOMUSTINE_BRAIN_TRANSFER[0] > 0.1, (
         "the floor must not be the generic restricted-small-molecule figure; a lipophilic "
         "nitrosourea is the standard counterexample to it")
@@ -194,8 +201,14 @@ def test_the_two_brain_compartments_get_the_route_each_one_needs():
     rows = pcr.by_compartment()
     beam = rows[pcr.PARENCHYMAL_ROUTE]["margins"]
     bolus = rows[pcr.FLUID_ROUTE]["margins"]
-    assert beam["1x"]["invading edge"] > 0 > beam["1x"]["leptomeninges and fluid"]
-    assert bolus["1x"]["leptomeninges and fluid"] > 0 > bolus["1x"]["invading edge"]
+    # WHY each compartment needs its own route, asserted as a comparison and not as a sign. The
+    # signs changed with the brain-row audit (commit 1161dd8): the beam no longer holds the edge,
+    # because its gain is confined to the hours the barrier is open, and the bolus is taken pulse
+    # by pulse. What survives is the ordering: the bolus does far more for the fluid than the beam
+    # does, and far more for the fluid than for the tissue a few millimetres from it.
+    assert beam["1x"]["invading edge"] < 0 and beam["1x"]["leptomeninges and fluid"] < 0
+    assert bolus["1x"]["leptomeninges and fluid"] > beam["1x"]["leptomeninges and fluid"]
+    assert bolus["1x"]["leptomeninges and fluid"] > 5 * abs(bolus["1x"]["invading edge"])
     assert bolus["4x"]["leptomeninges and fluid"] > 0
     gate = pcr.the_gate_with_both_routes()
     assert gate["passes"] and gate["extra_anaesthetic_episodes"] == 6
