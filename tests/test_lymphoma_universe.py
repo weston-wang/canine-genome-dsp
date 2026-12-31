@@ -2157,6 +2157,11 @@ def test_every_site_the_disease_occupies_is_in_the_record_and_the_uncomputed_one
     # assumption, which is a THIRD mark and not a closure -- so the test is that it is not in `open` AND not in `closed`,
     # and that the entire-dog answer is kept on the record rather than deleted along with the row's status.
     assert e["open"] == []
+    # Wes caught the arithmetic (eight closed + two not applicable does not make eleven; NINE close). The marks must
+    # partition the table, and out-of-scope is its OWN mark: NOT APPLICABLE says the compartment is absent in the patient,
+    # which is false of the skin.
+    assert len(e["closed"]) == 9 and len(e["not_applicable"]) == 1 and len(e["out_of_scope"]) == 1
+    assert len(SI.SITES) == 11
     assert "testicular" in e["not_applicable"] and "testicular" not in e.get("closed", [])
     assert SI.SITES["testicular"]["closes"] is None
     assert SI.SITES["testicular"]["not_applicable_because"]
@@ -2166,7 +2171,7 @@ def test_every_site_the_disease_occupies_is_in_the_record_and_the_uncomputed_one
     # The third branch is section M.50's point: NOT APPLICABLE must be ARGUED, not merely marked, or it becomes a way to
     # retire a site by asserting it away.
     for name, v in SI.SITES.items():
-        if v["status"] is SI.NOT_APPLICABLE:
+        if v["status"] in (SI.NOT_APPLICABLE, SI.OUT_OF_SCOPE):
             assert v["closes"] is None and v["not_applicable_because"], name
             continue
         assert v["why"], name

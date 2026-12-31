@@ -26,6 +26,12 @@ INSIDE_SYSTEMIC = "scored inside the systemic compartment"
 CLOSES_LOCALLY = "outside the systemic compartment; closes on its own local evidence"
 NOT_CLOSED_BY_THERAPY = "outside the model and NOT closed by any therapy found"
 NOT_APPLICABLE = "the compartment does not exist in the patient model"
+# Section M.51. Wes caught the count (eleven rows reported as eight closed and two not applicable, which is ten; nine close).
+# Checking it found a second fault behind the first: the out-of-scope cutaneous row was wearing NOT_APPLICABLE, whose text
+# says the compartment is ABSENT IN THE PATIENT. That is false of the skin -- the dog has skin. Two different claims were
+# sharing one mark, which is the bundling defect again, one level up. OUT_OF_SCOPE is its own mark: the compartment exists
+# and the DISEASE is a different one.
+OUT_OF_SCOPE = "the compartment exists, but this presentation is a different disease"
 
 SITES = {
     "multicentric nodal": {
@@ -75,7 +81,7 @@ SITES = {
                "penalty was found. The caveat is carried rather than claimed away.",
     },
     "cutaneous T-cell lymphoma (a different entity, out of scope)": {
-        "status": NOT_APPLICABLE, "compartment": None, "closes": None,
+        "status": OUT_OF_SCOPE, "compartment": None, "closes": None,
         "not_applicable_because": "Split out in section M.51, and this correction matters twice over. (1) BUNDLING: one row "
                "previously carried both skin-as-a-site and cutaneous lymphoma as a disease, which is the same defect as the "
                "liver-and-spleen row -- two cases under one heading, where one reason covers the other. (2) A WRONG FACT OF "
@@ -193,7 +199,12 @@ def enumeration() -> dict:
     out = {s: [k for k, v in SITES.items() if v["status"] == s]
            for s in (COMPUTED, INSIDE_SYSTEMIC, CLOSES_LOCALLY, NOT_CLOSED_BY_THERAPY)}
     out["open"] = [k for k, v in SITES.items() if v["closes"] is False]
-    out["not_applicable"] = [k for k, v in SITES.items() if v["closes"] is None]
+    out["not_applicable"] = [k for k, v in SITES.items() if v["status"] is NOT_APPLICABLE]
+    out["out_of_scope"] = [k for k, v in SITES.items() if v["status"] is OUT_OF_SCOPE]
+    # The count is asserted here rather than left to be added up by hand, which is how it went wrong: every row carries
+    # exactly one mark, and the marks partition the table.
+    out["closed"] = [k for k, v in SITES.items() if v["closes"] is True]
+    assert len(out["closed"]) + len(out["not_applicable"]) + len(out["out_of_scope"]) + len(out["open"]) == len(SITES)
     out["closed_but_not_computed"] = [k for k, v in SITES.items() if v["closes"] and "not_scored_yet" in v]
     out["weakest_assignment"] = "skin involvement in multicentric disease"
     out["conditional"] = "bone marrow (stage V): the margin closes but the organ BUDGET assumes an undamaged marrow (M.48)"

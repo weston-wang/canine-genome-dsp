@@ -1340,3 +1340,35 @@ durable closure by this line's bar, and lomustine is not in the reported program
 
 The site table now carries eleven rows and three marks: closed (eight), not applicable by the patient model or by scope (two),
 and none open.
+
+### M.51a - Wes caught the count, and the count was hiding a second fault
+
+I reported eleven rows as **eight closed, two not applicable and none open**, which is ten. **Nine close.** The arithmetic was
+done by hand and was simply wrong.
+
+Checking it found the fault behind it. The out-of-scope cutaneous row was wearing the `NOT APPLICABLE` mark, whose own text
+reads *"the compartment does not exist in the patient model"* -- and that is **false of the skin**. A dog has skin. Two
+different claims were sharing one mark: *this compartment is absent in this patient* (the testis, under the neutered-patient
+assumption) and *this presentation is a different disease* (cutaneous lymphoma). That is the bundling defect again, one level
+up: not two organs in one row, but two verdicts in one mark.
+
+`OUT_OF_SCOPE` is now its own mark. And the count is no longer added up by hand: `enumeration()` asserts that the marks
+partition the table, so a row that carries two marks or none fails rather than quietly changing a headline.
+
+**The table, one line each:**
+
+| site | mark |
+|---|---|
+| multicentric nodal | CLOSED, computed as its own compartment |
+| CNS (behind the blood-brain barrier) | CLOSED, computed as its own compartment |
+| liver (stage IV) | CLOSED, scored inside the systemic compartment |
+| spleen (stage IV) | CLOSED, scored inside the systemic compartment |
+| bone marrow (stage V) | CLOSED, scored inside the systemic compartment |
+| alimentary / gastrointestinal | CLOSED, scored inside the systemic compartment |
+| mediastinal (anterior, T-cell with hypercalcaemia) | CLOSED, scored inside the systemic compartment |
+| skin involvement in multicentric disease | CLOSED, scored inside the systemic compartment (weakest of the six) |
+| intraocular (vitreous and retina) | CLOSED on its own local evidence, not yet computed per agent |
+| testicular | NOT APPLICABLE -- the compartment is absent in a neutered dog |
+| cutaneous T-cell lymphoma | OUT OF SCOPE -- the compartment exists, the disease is a different one |
+
+Nine closed, one not applicable, one out of scope, none open.
