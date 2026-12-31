@@ -2422,3 +2422,53 @@ Also recorded from the same relay, correcting what reached this line earlier: th
 holding only at the **high** end of its swept factor, and its default is now the low end, bounded by its
 own calibrating measurement — so under the default those rows hold, and the measured part of that
 correction costs conditional-clearing rows rather than any holding row.
+
+---
+
+## Thirty-third entry (2026-12-31) — the prize is an area, and a perfect cure still misses ten years alive
+
+Wes: *"no all of those hold, i believe these diseases are part of the reason why dogs dont live longer,
+so 10 years is an important hold"*, and ten years means **ten years alive** rather than eradication
+under another name. Two consequences, one clearing this line's existing result and one replacing it.
+
+**The competing-mortality calculation is not circular here, and it is worth saying so explicitly
+because the circular version looks identical from outside.** Wes rejects a population lifespan as the
+ceiling on what a cure is worth, since these cancers are inside that figure and using it assumes the
+answer. This line never used one. Both sides of the subtraction come from **the same 433-bitch cohort**
+that supplies the strata (Chocteau 2019): `nh.alive_2y_any_cause.<stage>` is all-cause survival in
+those dogs and the cancer-specific curve is fitted to the same cohort, so non-cancer survival is their
+ratio **in exactly this population**. No lifespan figure enters anywhere. And the 4.6-point prize at
+stage 0 is small because the cancer removes only 5.6 points of two-year survival there while other
+causes remove 17.4 — surgery already cures 79.9% — not because the comparator is contaminated.
+
+**But the quantity was the wrong one for Wes's question, and this is the correction.** Removing a cause
+of death does not hand back its share of the deaths as extra years, because the dogs saved then die of
+something else: **the gain is the area between the two curves**, not the vertical gap between them at
+one horizon. The old figure was a gap at 730 days against a bar of ten years.
+
+| stratum | years lived, surgery alone | years a perfect cure buys | with the cancer cured outright | the old two-year gap |
+|---|---|---|---|---|
+| stage 0 | 5.86 | 0.57 | 6.44 | 4.6 pts |
+| stage I | 3.38 | 2.19 | 5.57 | 19.9 pts |
+| stage II | 2.21 | 1.46 | 3.67 | 23.7 pts |
+| stage IIIA | 1.20 | **5.03** | 6.23 | 62.3 pts |
+| stage IIIB | 0.67 | 0.99 | 1.66 | 22.1 pts |
+
+**The two readings disagree on ordering, which is what makes this more than a refinement.** The gap
+ranks stage II above stage I (23.7 against 19.9); the area reverses it (1.46 against 2.19). And stage
+IIIB's wide 22.1-point gap buys under one year, because the dogs it saves die of something else almost
+at once — that divergence is the mechanism itself, arriving as a number. **Stage IIIA still has the
+most to win**, 5.03 years, so the middle peak holds on the area reading too, from a second direction.
+
+**THE HEADLINE, AND IT REFRAMES THE BAR RATHER THAN THE PROGRAMME: curing this cancer outright — every
+dog, no relapse, no toxicity — reaches 6.44 years alive in the best stratum, against a bar of ten years
+alive.** It is an upper bound, because the non-cancer hazard is held flat from a single two-year point
+while a real one climbs with age. So for this disease, in this cohort, the cancer is taking real years
+— up to five of them at stage IIIA — and removing all of them does not produce ten, because these dogs
+present old. That is a statement about where the binding constraint sits, not about the drugs: past the
+cure, the constraint is no longer this cancer. It also sharpens "assuming early detection", which this
+line has carried from the start: detecting earlier *within the current presentation age* does not move
+it, and what would is the disease arising, or being found, in a younger dog.
+
+The reading of the ten-year standard against an eleven-year-old median was already recorded; the
+**quantity** is new, and the earlier record carried the vertical gap alone.

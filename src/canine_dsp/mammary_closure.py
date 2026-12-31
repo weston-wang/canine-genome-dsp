@@ -666,6 +666,61 @@ def what_competing_mortality_allows(stage: str = "stage 0") -> dict:
     }
 
 
+def the_prize_as_an_area_not_a_gap(stage: str = "stage 0", horizon_days: float = 3650.0) -> dict:
+    """Days of life a perfect cure buys, as the AREA between the two curves.
+
+    WHY THIS REPLACES THE VERTICAL GAP AS THE HEADLINE. `what_competing_mortality_allows` reports the
+    difference in survival PROBABILITY at 730 days. That is a correct quantity and the wrong one for a
+    ten-year question, for the reason a sibling line gives: REMOVING A CAUSE OF DEATH DOES NOT HAND
+    BACK ITS SHARE OF THE DEATHS AS EXTRA YEARS, because the dogs saved then die of something else.
+    The gain is the area between the curve with the cancer and the curve without it.
+
+    The user's bar is TEN YEARS ALIVE, so the horizon is ten years and not two.
+
+    THE NON-CANCER CURVE IS BUILT FROM ONE MEASURED POINT and that is the weak step, declared here
+    rather than buried: this cohort publishes all-cause and cancer-specific survival at two years, so
+    non-cancer survival at two years is their ratio, and extending it needs a hazard shape. A CONSTANT
+    hazard is used, which is GENEROUS -- the median dog is eleven at surgery and real non-cancer
+    hazard climbs steeply from there, so a flat hazard overstates the years available to be saved and
+    therefore overstates the prize. Every figure below is an upper bound for that reason.
+    """
+    from canine_dsp import mammary_net_survival as _ns
+    import numpy as _np
+
+    tag = stage.replace("stage ", "")
+    all_cause, _n = LEDGER.get(f"nh.alive_2y_any_cause.{tag}", "the prize as an area").value
+    cancer_at_2y = float(_ns.SURGERY_ALONE[stage].cancer_survival(730.0))
+    non_cancer_at_2y = min(1.0, all_cause / cancer_at_2y) if cancer_at_2y > 0 else 0.0
+    # Constant non-cancer hazard through that one point.
+    lam = -_np.log(max(non_cancer_at_2y, 1e-9)) / 730.0
+
+    grid = _np.linspace(0.0, horizon_days, 20001)
+    s_non_cancer = _np.exp(-lam * grid)
+    s_cancer = _np.array([float(_ns.SURGERY_ALONE[stage].cancer_survival(x)) for x in grid])
+
+    with_the_cancer = float(_np.trapezoid(s_cancer * s_non_cancer, grid))
+    cancer_cured = float(_np.trapezoid(s_non_cancer, grid))
+    gain = cancer_cured - with_the_cancer
+
+    return {
+        "stratum": stage,
+        "horizon, years": horizon_days / 365.0,
+        "non-cancer survival at two years, from this cohort's own two figures": non_cancer_at_2y,
+        "expected days alive, surgery alone": with_the_cancer,
+        "expected days alive, cancer cured outright": cancer_cured,
+        "days a perfect cure buys": gain,
+        "years a perfect cure buys": gain / 365.0,
+        "share of the horizon it buys": gain / horizon_days,
+        "the vertical gap at two years, for comparison, in points":
+            what_competing_mortality_allows(stage)["outcome headroom, percentage points"],
+        "reading": (
+            f"Over ten years, curing this cancer outright in {stage} buys {gain / 365.0:.2f} years "
+            f"of life per dog on average, against {with_the_cancer / 365.0:.2f} years lived under "
+            f"surgery alone. An UPPER BOUND, because the non-cancer hazard is held flat from a "
+            f"single two-year point while a real one climbs with age."),
+    }
+
+
 def barring_against_bounding() -> dict:
     """Does the verdict depend on BARRING a kill from an early stratum rather than bounding it?"""
     out = {}

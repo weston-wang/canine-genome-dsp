@@ -761,3 +761,41 @@ def test_the_tail_fractions_are_declared_figures_and_cannot_carry_a_closure():
     assert LEDGER.get("kill.cox2_inhibitor_adjuvant", "test").value[1] > 0.85, (
         "the COX-2 kill has been corrected in the catalogue using a second-hand fraction; entry 30 "
         "reports that correction as a sensitivity and may not apply it")
+
+
+def test_the_prize_is_an_area_and_a_perfect_cure_still_misses_ten_years_alive():
+    """Entry 33. Removing a cause of death does not hand back its share of the deaths as years.
+
+    The gain is the AREA between the curve with the cancer and the curve without it, so the vertical
+    gap at two years is the wrong quantity for a ten-year question. The two disagree on ORDERING,
+    which is what makes this more than a refinement.
+    """
+    area = {s: cl.the_prize_as_an_area_not_a_gap(s) for s in
+            ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB")}
+
+    # Stage IIIB has a wide vertical gap and buys few years, because the dogs it saves die of
+    # something else almost at once. That divergence IS the mechanism.
+    iiib = area["stage IIIB"]
+    assert iiib["the vertical gap at two years, for comparison, in points"] > 20.0
+    assert iiib["years a perfect cure buys"] < 1.5, (
+        "stage IIIB's 22-point two-year gap must not translate into years; if it does, the area is "
+        "not being computed against a competing-risk curve")
+
+    # And the gap gets stage I against stage II the wrong way round.
+    assert (area["stage I"]["the vertical gap at two years, for comparison, in points"]
+            < area["stage II"]["the vertical gap at two years, for comparison, in points"])
+    assert (area["stage I"]["years a perfect cure buys"]
+            > area["stage II"]["years a perfect cure buys"]), (
+        "the vertical gap ranks stage II above stage I and the area reverses it; losing that "
+        "reversal means the area has collapsed back to a one-horizon reading")
+
+    # The headline: curing this cancer OUTRIGHT does not reach ten years alive in any stratum, and
+    # the non-cancer hazard is held flat, which is generous.
+    best = max(r["expected days alive, cancer cured outright"] for r in area.values()) / 365.0
+    assert best < 10.0, (
+        f"a perfect cure reaches {best:.2f} years in the best stratum; if this ever exceeds ten, "
+        "the ten-years-alive bar has become reachable by curing the cancer alone and the line's "
+        "framing must be rewritten rather than this number trusted")
+    assert area["stage IIIA"]["years a perfect cure buys"] > 4.0, (
+        "stage IIIA has the most to win on the area reading too, which is the middle peak arriving "
+        "from a second direction")
