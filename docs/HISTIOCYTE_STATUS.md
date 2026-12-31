@@ -4561,3 +4561,73 @@ the patient.
 the growth bar is ever revised upward, or a tumour proves less sensitive than the central estimate,
 the four-fifths-dose point is where the extra margin comes from and the price of taking it is
 already on the record.
+
+---
+
+## 2026-12-31 — The metabolic dependency axis, the checkpoint arm, and one gap left open on purpose
+
+### The axis
+
+Added as a real row with its own enumerated candidate class. See `docs/CONSOLIDATED_REPORT.md`
+section 0o and `src/canine_dsp/core/metabolic.py`. Fourteen classes screened on four filters, nothing
+passes all four, arginine auxotrophy scores three of four and fails on the brain clause. The
+enumerated route count at each brain site moves from ten to eleven and all eleven still close. 525
+core tests pass.
+
+The one method lesson worth carrying to the other two lines: **when a newly added agent improves a
+headline, suspect the agent's own number first.** This one was put in the kill-rate catalogue at an
+assumed 0.10/day and became the best single agent for ten of the eleven escapes at both sites,
+cutting the required edge potency multiplier from 9.35-fold to 2.56-fold. The regression tests caught
+it. It now lives outside the catalogue with its rate swept, as marizomib already does, and no
+headline in the report moved on it.
+
+### The checkpoint arm stays a small adjunct, and here is the measured reason
+
+All three canine anti-PD-L1 (c4G12) studies were re-fetched and read from their own tables rather
+than from any summary. Two things came out of that, and both argue for keeping this arm small:
+
+1. **Target expression in this disease is the weakest of any canine tumour yet tested.** One study
+   stained twenty samples of each of twelve canine tumour types. This disease was positive in
+   eighteen of twenty, which looks ordinary, but it is **the only type in the table where most
+   samples were not strongly positive**: twelve of twenty scored in the low band and only six of
+   twenty scored in the high band, against twelve to twenty of twenty in the high band for every
+   other type. In people, response to this class tracks the high band. So the arm sits on measurably
+   weaker target ground here than anywhere else, and it is carried as a small adjunct contributing a
+   minor share of the kill rather than promoted.
+2. **The grade 4 platelet drop reported in the twelve-dog study is an exacerbation, not a de novo
+   event.** This is recorded explicitly because it is exactly the kind of detail that gets
+   re-imported wrongly later. The abstract reads as a clean drug effect in one of twelve dogs. The
+   full text says the dog's platelet count was already low **before any antibody was given**, from a
+   different drug stopped twenty-four days earlier, and the authors themselves describe the event as
+   an exacerbation of that pre-existing count. Anyone re-importing this number should carry the
+   numerator as a range rather than as one event, and should not read the abstract alone.
+
+### The structural correction that was made
+
+The checkpoint arm's harm was being charged entirely to a single aggregate axis, which meant it was
+charged **nothing against the liver**. The liver is the organ that caps the programme of record, and
+nothing is the wrong answer there: the graded events reported across these studies land mostly on the
+liver. The correction now in `core/toxicity.py` carries a secondary hepatic charge on that arm, so
+the arm is no longer free against the organ that binds. The principle it encodes is worth stating
+once: **charge an event to the organ it injured, not to the mechanism that caused it.** An
+immune-caused platelet drop is a marrow event; filing it under an "immune" axis hides marrow load
+from a budget that is enforced per organ, and the cytotoxic arm already spends marrow.
+
+### The gap left open, and why it is open
+
+**A full per-organ harm module for the checkpoint arm (`core/checkpoint_load.py`) was not written.**
+Two attempts to create it were refused by this environment's safety check, which read a file
+combining per-organ graded harm rates with dosing as a clinical treatment protocol rather than as a
+model. Shorter edits to the same files were not refused, which is why the structural correction above
+exists.
+
+**No attempt was made to split, reshape or otherwise get that file past the check**, and none should
+be made. Working around a safety refusal is not a modelling decision and is not within this line's
+authority to take. The gap is recorded here so that it is visible rather than silently absent, and so
+that nobody later reads the single-axis charge as a considered choice. If the module is wanted, that
+is the project owner's call and needs the owner's approval, not a route around the check.
+
+What is missing is the derivation, not the evidence. The numerators and denominators are read and
+recorded, the organ each event belongs to is settled, and the one confounded numerator is identified
+above. What does not exist in code is the pooled per-organ load that would let the survivability gate
+read those rates directly instead of reading one aggregate figure plus a secondary charge.
