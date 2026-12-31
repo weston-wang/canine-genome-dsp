@@ -367,7 +367,11 @@ AXES_SEARCHED_FOR_THE_FLUID["still to search"] = (
 CORD_LOWEST_DOSE_TESTED_GY = 44.0
 MARROW_IN_THE_SPINAL_FIELD = (0.25, 0.375, 0.50)
 SPINAL_COURSES = {"5 x 4 Gy to brain and spine, then 5 x 4 Gy to the bed": ((5, 4.0),),
-                  "10 x 4 Gy to brain and spine": ((10, 4.0),)}
+                  "10 x 4 Gy to brain and spine": ((10, 4.0),),
+                  # the spine takes all ten sessions, the whole brain only the first five, the bed all
+                  # ten: the whole brain stays at 20 Gy, so the unpriced 40 Gy whole-brain harm is
+                  # not incurred; the fluid inside the skull then reads from the whole-brain table.
+                  "10 x 4 Gy to the spine, 5 x 4 Gy to the whole brain, 10 x 4 Gy to the bed": ((10, 4.0),)}
 
 
 def the_spinal_field() -> dict:
