@@ -41,7 +41,8 @@ _PREEXISTING_PROB_SWEEP = [0.05, 0.15, 0.30, 0.50, 0.70]
 # NOT recentered against COMBI_D_V_FIVE_YEAR_BENCHMARK below, on reflection -- an earlier version
 # of this comment did recenter it to 0.70 on that basis, which was a mistake caught on further
 # scrutiny of how weak that comparison actually is. The two situations look superficially similar
-# but are not: HSA's equivalent constant (hsa_scenarios.py) was recentered against the real eBAT
+# but are not: the hemangiosarcoma line's equivalent constant (hsa_scenarios.py, on
+# project/spleen, not on this branch) was recentered against the real eBAT
 # trial, which differs from that module's modeled drug in *mechanism only* -- same species (dog),
 # same disease (HSA), same drug class question (does a real HSA treatment's outcome data suggest
 # more pre-existing resistance than assumed). COMBI_D_V_FIVE_YEAR_BENCHMARK stacks four mismatches

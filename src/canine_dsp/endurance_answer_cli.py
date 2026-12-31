@@ -2,7 +2,7 @@
 Assembles every constraint this repo established into a single conditional answer, rather than
 another sweep. Deliberately built as its own demo because the localized pulmonary arm of `single_patient_demo`
 was trametinib monotherapy in a 4-clone model -- it could not express a vaccine at all, which is
-the component the entire endurance case turned out to rest on. See docs/SPLEEN_DURABLE_RESPONSE.md.
+the component the entire endurance case turned out to rest on. The report it was written for belongs to another disease line and is not on this branch; read it on project/spleen (docs/SPLEEN_DURABLE_RESPONSE.md).
 """
 
 import json

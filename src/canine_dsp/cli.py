@@ -7,21 +7,9 @@ import numpy as np
 import pandas as pd
 
 from .alphafold_cli import analyze_structure, fetch_structure
-from .hsa_cli import (
-    hsa_combination_control_demo,
-    hsa_combination_search_demo,
-    hsa_combination_toxicity_demo,
-    hsa_durability_horizon_demo,
-    hsa_receptor_conservation_demo,
-    hsa_resistance_demo,
-    hsa_vaccine_antigen_design_demo,
-    hsa_vaccine_followon_demo,
-)
 from .antigen_convergence_cli import antigen_convergence_demo
 from .endurance_answer_cli import endurance_answer_demo
 from .histiocytic_cli import driver_hypothesis_demo
-from .hsa_scenarios import HSA_EBAT_EXPOSURE_DURATION_DAYS
-from .hsa_scenarios import _PREEXISTING_PROB_CENTRAL as HSA_PREEXISTING_PROB_CENTRAL
 from .hybrid_cli import inverse_demo, prepare_dog10k_aging, prepare_gse9794
 from .immunotherapy_cli import immunotherapy_demo
 from .io import read_first_fasta, read_vcf_positions
@@ -228,84 +216,6 @@ def main() -> None:
     mapk_demo.add_argument("--horizon-days", type=int, default=730)
     mapk_demo.add_argument("--seed", type=int, default=7)
     mapk_demo.add_argument("--out", type=Path, required=True)
-    hsa_demo = sub.add_parser("hsa-resistance-demo",
-                              help="Monte Carlo PI3K/mTOR-inhibitor escape simulation for the "
-                                   "PIK3CA/PTEN-driven subtype of canine hemangiosarcoma")
-    hsa_demo.add_argument("--trials", type=int, default=300)
-    hsa_demo.add_argument("--horizon-days", type=int, default=730)
-    hsa_demo.add_argument("--seed", type=int, default=7)
-    hsa_demo.add_argument("--out", type=Path, required=True)
-    hsa_combo_demo = sub.add_parser("hsa-combination-control-demo",
-                                    help="PI3K/mTOR inhibitor vs. eBAT vs. their combination "
-                                         "for canine hemangiosarcoma")
-    hsa_combo_demo.add_argument("--trials", type=int, default=300)
-    hsa_combo_demo.add_argument("--horizon-days", type=int, default=730)
-    hsa_combo_demo.add_argument("--preexisting-prob", type=float, default=HSA_PREEXISTING_PROB_CENTRAL)
-    hsa_combo_demo.add_argument("--ebat-exposure-duration-days", type=int,
-                                default=HSA_EBAT_EXPOSURE_DURATION_DAYS)
-    hsa_combo_demo.add_argument("--seed", type=int, default=7)
-    hsa_combo_demo.add_argument("--out", type=Path, required=True)
-    hsa_vaccine_demo = sub.add_parser("hsa-vaccine-followon-demo",
-                                      help="PI3K/mTOR inhibitor (+/- eBAT) plus a "
-                                           "real-vaccine-inspired follow-on for canine "
-                                           "hemangiosarcoma")
-    hsa_vaccine_demo.add_argument("--ebat-max-kill", type=float, default=0.0)
-    hsa_vaccine_demo.add_argument("--no-inhibitor", action="store_true",
-                                  help="test vaccine (+/- eBAT) with no PI3K/mTOR inhibitor at all")
-    hsa_vaccine_demo.add_argument("--trials", type=int, default=300)
-    hsa_vaccine_demo.add_argument("--horizon-days", type=int, default=730)
-    hsa_vaccine_demo.add_argument("--preexisting-prob", type=float, default=HSA_PREEXISTING_PROB_CENTRAL)
-    hsa_vaccine_demo.add_argument("--ebat-exposure-duration-days", type=int,
-                                  default=HSA_EBAT_EXPOSURE_DURATION_DAYS)
-    hsa_vaccine_demo.add_argument("--seed", type=int, default=7)
-    hsa_vaccine_demo.add_argument("--out", type=Path, required=True)
-    hsa_search_demo = sub.add_parser("hsa-combination-search-demo",
-                                     help="grid search over eBAT x vaccine potency for canine "
-                                          "hemangiosarcoma, to find which combination(s) reach "
-                                          "durable response rather than assuming one")
-    hsa_search_demo.add_argument("--trials", type=int, default=300)
-    hsa_search_demo.add_argument("--horizon-days", type=int, default=730)
-    hsa_search_demo.add_argument("--preexisting-prob", type=float, default=HSA_PREEXISTING_PROB_CENTRAL)
-    hsa_search_demo.add_argument("--ebat-exposure-duration-days", type=int,
-                                 default=HSA_EBAT_EXPOSURE_DURATION_DAYS)
-    hsa_search_demo.add_argument("--seed", type=int, default=7)
-    hsa_search_demo.add_argument("--out", type=Path, required=True)
-    hsa_receptor_demo = sub.add_parser("hsa-receptor-conservation-demo",
-                                       help="human-vs-dog whole-protein conservation for eBAT's "
-                                            "and eVim's real molecular targets (EGFR, PLAUR, VIM)")
-    hsa_receptor_demo.add_argument("--genes", nargs="+", default=None)
-    hsa_receptor_demo.add_argument("--out", type=Path, required=True)
-    hsa_antigen_demo = sub.add_parser("hsa-vaccine-antigen-design-demo",
-                                      help="structure-based candidate B-cell epitope selection "
-                                           "on a real HSA vaccine antigen (default: VIM/eVim)")
-    hsa_antigen_demo.add_argument("--gene", default="VIM")
-    hsa_antigen_demo.add_argument("--window", type=int, default=9)
-    hsa_antigen_demo.add_argument("--top-n", type=int, default=3)
-    hsa_antigen_demo.add_argument("--out", type=Path, required=True)
-    hsa_tox_demo = sub.add_parser("hsa-combination-toxicity-demo",
-                                  help="does the inhibitor+eBAT combination for canine "
-                                       "hemangiosarcoma survive realistic combined-dose de-rating")
-    hsa_tox_demo.add_argument("--ebat-max-kill", type=float, default=0.05)
-    hsa_tox_demo.add_argument("--trials", type=int, default=300)
-    hsa_tox_demo.add_argument("--horizon-days", type=int, default=730)
-    hsa_tox_demo.add_argument("--preexisting-prob", type=float, default=HSA_PREEXISTING_PROB_CENTRAL)
-    hsa_tox_demo.add_argument("--ebat-exposure-duration-days", type=int,
-                              default=HSA_EBAT_EXPOSURE_DURATION_DAYS)
-    hsa_tox_demo.add_argument("--seed", type=int, default=7)
-    hsa_tox_demo.add_argument("--out", type=Path, required=True)
-    hsa_durability_demo = sub.add_parser("hsa-durability-horizon-demo",
-                                         help="how long does \"durable response\" mean for a given "
-                                              "HSA combination -- sweeps 1/2/5/10-year horizons")
-    hsa_durability_demo.add_argument("--ebat-max-kill", type=float, default=0.05)
-    hsa_durability_demo.add_argument("--vaccine-max-kill", type=float, default=0.0)
-    hsa_durability_demo.add_argument("--no-inhibitor", action="store_true",
-                                     help="test vaccine (+/- eBAT) with no PI3K/mTOR inhibitor at all")
-    hsa_durability_demo.add_argument("--trials", type=int, default=300)
-    hsa_durability_demo.add_argument("--preexisting-prob", type=float, default=HSA_PREEXISTING_PROB_CENTRAL)
-    hsa_durability_demo.add_argument("--ebat-exposure-duration-days", type=int,
-                                     default=HSA_EBAT_EXPOSURE_DURATION_DAYS)
-    hsa_durability_demo.add_argument("--seed", type=int, default=7)
-    hsa_durability_demo.add_argument("--out", type=Path, required=True)
     cdk46_feas = sub.add_parser("cdk46-achievability-demo",
                                 help="is the second-drug potency the resistance model needs "
                                      "pharmacologically reachable by a real CDK4/6 inhibitor?")
@@ -515,40 +425,6 @@ def main() -> None:
         analyze_structure(args.struct, args.out, args.variants, args.flank)
     elif args.command == "mapk-resistance-demo":
         mapk_resistance_demo(args.out, args.species, args.trials, args.horizon_days, args.seed)
-    elif args.command == "hsa-resistance-demo":
-        hsa_resistance_demo(args.out, args.trials, args.horizon_days, args.seed)
-    elif args.command == "hsa-combination-control-demo":
-        hsa_combination_control_demo(args.out, args.trials, args.horizon_days,
-                                     args.preexisting_prob,
-                                     ebat_exposure_duration_days=args.ebat_exposure_duration_days,
-                                     seed=args.seed)
-    elif args.command == "hsa-vaccine-followon-demo":
-        hsa_vaccine_followon_demo(args.out, args.ebat_max_kill, not args.no_inhibitor,
-                                  args.horizon_days, args.trials, args.preexisting_prob,
-                                  ebat_exposure_duration_days=args.ebat_exposure_duration_days,
-                                  seed=args.seed)
-    elif args.command == "hsa-combination-search-demo":
-        hsa_combination_search_demo(args.out, args.trials, args.horizon_days,
-                                    args.preexisting_prob,
-                                    ebat_exposure_duration_days=args.ebat_exposure_duration_days,
-                                    seed=args.seed)
-    elif args.command == "hsa-receptor-conservation-demo":
-        if args.genes is None:
-            hsa_receptor_conservation_demo(args.out)
-        else:
-            hsa_receptor_conservation_demo(args.out, args.genes)
-    elif args.command == "hsa-vaccine-antigen-design-demo":
-        hsa_vaccine_antigen_design_demo(args.out, args.gene, args.window, args.top_n)
-    elif args.command == "hsa-combination-toxicity-demo":
-        hsa_combination_toxicity_demo(args.out, args.ebat_max_kill, args.trials, args.horizon_days,
-                                      args.preexisting_prob,
-                                      ebat_exposure_duration_days=args.ebat_exposure_duration_days,
-                                      seed=args.seed)
-    elif args.command == "hsa-durability-horizon-demo":
-        hsa_durability_horizon_demo(args.out, args.ebat_max_kill, args.vaccine_max_kill,
-                                    not args.no_inhibitor, args.trials, args.preexisting_prob,
-                                    ebat_exposure_duration_days=args.ebat_exposure_duration_days,
-                                    seed=args.seed)
     elif args.command == "cdk46-achievability-demo":
         cdk46_achievability_demo(args.out, args.breed, target_max_kill=args.target_max_kill,
                                  location_penetration_multiplier=args.location_penetration_multiplier)

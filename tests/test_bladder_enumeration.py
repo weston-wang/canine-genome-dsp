@@ -1,0 +1,220 @@
+"""Guards on the bladder line's enumeration layer.
+
+These are the checks the other lines paid for, carried here as tests rather than as habits:
+no figure crosses from another disease line, marks cover every site row exactly once, reach is
+declared rather than defaulted, an unknown name raises instead of being ignored, a blockage cannot
+be filed as an escape route, and the generated document matches the code.
+"""
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from canine_dsp import bladder_death_modes as D
+from canine_dsp import bladder_escapes as X
+from canine_dsp import bladder_evidence as E
+from canine_dsp import bladder_sites as S
+
+ROOT = Path(__file__).resolve().parent.parent
+BLADDER_FILES = sorted((ROOT / "src" / "canine_dsp").glob("bladder_*.py")) + [
+    ROOT / "tools" / "bladder_enumeration_page.py"]
+
+
+# ------------------------------------------------------------------ the line stays uncontaminated
+def test_no_bladder_file_imports_another_disease_line():
+    for path in BLADDER_FILES:
+        text = path.read_text()
+        for bad in ("hsa_", "lymphoma_", "histiocyt", "mapk_scenarios"):
+            assert bad not in text, f"{path.name} refers to another disease line ({bad})"
+
+
+def test_no_bladder_file_names_the_disease():
+    """The owner's standing rule: the organ label, never the disease name, anywhere public."""
+    forbidden = ("urothelial", "transitional cell", "carcinoma", "bladder cancer")
+    for path in BLADDER_FILES + [ROOT / "docs" / "BLADDER_ENUMERATION.md",
+                                 ROOT / "docs" / "BLADDER_STATUS.md"]:
+        low = path.read_text().lower()
+        for bad in forbidden:
+            assert bad not in low, f"{path.name} names the disease ({bad!r})"
+        assert not re.search(r"\bTCC\b", path.read_text()), f"{path.name} names the disease (TCC)"
+
+
+# ------------------------------------------------------------------------------ the evidence ledger
+def test_the_ledger_validates():
+    got = E.validate()
+    assert got["facts"] >= 130 and got["sources"] >= 100
+    assert sum(got[k.name.lower()] for k in E.Kind) == got["facts"], \
+        "the kind breakdown must account for every fact, project standards included"
+    assert got["class_assumption"] == 0, "nothing is yet carried as a class assumption"
+
+
+def test_an_unknown_ledger_key_raises_with_guidance():
+    with pytest.raises(KeyError) as e:
+        E.fact("case.something_nobody_measured")
+    assert "ledger" in str(e.value).lower()
+
+
+def test_every_transfer_states_its_direction():
+    for key, f in E.FACTS.items():
+        if f.kind in (E.Kind.TRANSFERRED, E.Kind.CLASS_ASSUMPTION):
+            assert f.direction, f"{key} is a transfer with no direction stated"
+
+
+def test_every_source_carries_an_identifier():
+    for key, src in E.SOURCES.items():
+        if key in ("owner", "this_ledger"):
+            continue
+        assert src.pmid or src.doi or src.url, f"source {key} has no identifier"
+
+
+# ----------------------------------------------------------------------------------- the site table
+def test_the_marks_cover_every_row_exactly_once():
+    got = S.validate()
+    assert sum(got["marks"].values()) == got["rows"] == len(S.ROWS)
+
+
+def test_an_absent_site_is_not_a_closed_one():
+    """The testis, marrow, pleura, muscle, endocrine glands and cord are NOT SHOWN OCCUPIED."""
+    row = S.ROWS[S.Site.NOT_REPORTED]
+    assert row.occupancy is S.Occupancy.NOT_SHOWN
+    assert "absence" in row.note.lower()
+
+
+def test_the_prostate_row_is_not_applicable_in_a_female_rather_than_closed():
+    assert S.rows_for(S.Sex.FEMALE)[S.Site.PROSTATE] == S.NOT_APPLICABLE
+    assert S.rows_for(S.Sex.MALE)[S.Site.PROSTATE] == S.ROWS[S.Site.PROSTATE].occupancy.value
+    assert S.Site.PROSTATE not in S.scored_sites(S.Sex.FEMALE)
+    assert S.Site.PROSTATE in S.scored_sites(S.Sex.MALE)
+
+
+def test_every_body_part_maps_to_a_declared_row():
+    for part, rows in S.BODY_AUDIT.items():
+        assert rows, f"body part {part} maps to no row"
+        for r in rows:
+            assert r in S.ROWS, f"body part {part} maps to an undeclared row {r}"
+
+
+def test_reach_is_declared_for_every_channel_and_site_and_raises_otherwise():
+    for ch in S.Channel:
+        for site in S.ROWS:
+            got, basis = S.reach(ch, site)
+            assert isinstance(got, S.Reach) and basis
+    with pytest.raises(S.SiteNotDeclared):
+        S.reach(S.Channel.INSTILLED, "the spleen of another disease line")
+
+
+def test_occupancy_at_detection_is_a_ceiling_and_says_so():
+    got = S.occupancy_at_detection(S.Site.LUNG)
+    assert got["ceiling"] is not None and got["kind"] == E.Kind.DERIVED.value
+    assert "ceiling" in got["direction"]
+    assert got["ceiling"] < S.ROWS[S.Site.LUNG].end_of_life_share
+
+
+# -------------------------------------------------------------------------------- the escape routes
+def test_the_routes_validate_and_the_audit_covers_them():
+    got = X.validate()
+    assert got["routes"] == len(X.ROUTES)
+    mapped = {r for rs, _ in X.ESCAPE_AUDIT.values() for r in rs}
+    assert mapped <= set(X.ROUTES) and set(X.ROUTES) <= mapped
+
+
+def test_every_audit_class_without_a_route_gives_a_scientific_reason():
+    for cls, (routes, reason) in X.ESCAPE_AUDIT.items():
+        if not routes:
+            assert len(reason) > 40, f"class {cls} is dismissed without a reason"
+            assert "no canine data" not in reason.lower(), \
+                f"class {cls} is excluded for absent canine data, which rule 13 forbids"
+
+
+def test_every_route_carries_ledger_evidence_or_says_it_is_a_transfer():
+    for r in X.ROUTES.values():
+        assert r.rate and r.measured_in
+        if not r.evidence:
+            assert "transfer" in r.measured_in.lower()
+
+
+def test_route_rates_are_generated_from_the_ledger_not_typed():
+    """A count in a route's rate text must appear in the ledger with the same denominator."""
+    checked = 0
+    for r in X.ROUTES.values():
+        for k, of in re.findall(r"(\d+) of (\d+)", r.rate):
+            found = any(f.value == (int(k), int(of)) or f.value == (int(of) - int(k), int(of))
+                        for f in E.FACTS.values() if isinstance(f.value, tuple)
+                        and len(f.value) == 2)
+            pooled = any(E.pooled(p)[1] == int(of)
+                         for p in ("driver.present.", "her2.positive."))
+            phen = E.value("immune.phenotype")
+            pooled = pooled or sum(phen.values()) == int(of)
+            assert found or pooled, f"route {r.key} cites {k} of {of}, which is in no ledger entry"
+            checked += 1
+    assert checked > 20
+
+
+def test_an_unknown_route_raises():
+    with pytest.raises(KeyError):
+        X.defeated_axes("R99")
+
+
+# ---------------------------------------------------------------------------------- the death modes
+def test_obstruction_is_a_death_mode_and_not_a_route():
+    assert D.OBSTRUCTION_IS["decision"].startswith(D.NOT_A_KILL_TEST)
+    assert len(D.OBSTRUCTION_IS["tests"]) == 4
+    assert "urethral_obstruction" in D.MODES
+    for r in X.ROUTES.values():
+        assert "obstruct" not in (r.name + r.mechanism).lower()
+
+
+def test_every_death_mode_a_site_names_is_defined():
+    D.validate()
+    for site, row in S.ROWS.items():
+        for k in row.kills_by:
+            assert k in D.MODES, f"{site.name} names an undefined death mode {k}"
+
+
+def test_an_unknown_death_mode_raises_with_the_list():
+    with pytest.raises(KeyError) as e:
+        D.mode("bleeding_into_the_abdomen")
+    assert "urethral_obstruction" in str(e.value)
+
+
+def test_the_organs_that_appear_twice_are_named_for_drawing_together():
+    got = D.validate()
+    assert "kidney" in got["organs_drawn_together"]
+    assert "bladder and urethra" in got["organs_drawn_together"]
+
+
+def test_treatment_caused_modes_name_the_treatment():
+    for m in D.MODES.values():
+        if m.cause is D.Cause.TREATMENT:
+            assert m.raised_by, f"{m.key} is treatment-caused but names no treatment"
+
+
+def test_incontinence_is_a_harm_and_not_a_death():
+    assert "permanent incontinence" in D.NOT_DEATH_MODES
+    assert "not a death" in D.NOT_DEATH_MODES["permanent incontinence"]
+    assert all("incontinence" not in m.name.lower() for m in D.MODES.values())
+
+
+def test_the_cause_of_death_shares_add_up_and_carry_their_scope():
+    got = D.standard_care_causes()
+    assert sum(got["counts"].values()) == got["deaths"]
+    assert abs(sum(got["shares"].values()) - 1.0) < 1e-9
+    assert "clinical signs" in got["scope"] and got["direction_for_the_case"]
+
+
+def test_a_relief_measure_is_never_credited_as_a_kill():
+    anti = D.MITIGATIONS["antiresorptive"]
+    assert "not" in anti.note.lower() and "kill" in anti.note.lower()
+    assert E.fact("bone.antiresorptive_is_not_a_kill").kind is E.Kind.TRANSFERRED
+
+
+# --------------------------------------------------------------------------- the generated document
+def test_the_document_matches_the_code():
+    out = subprocess.run([sys.executable, str(ROOT / "tools" / "bladder_enumeration_page.py"),
+                          "--check", str(ROOT / "docs" / "BLADDER_ENUMERATION.md")],
+                         capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout + out.stderr
