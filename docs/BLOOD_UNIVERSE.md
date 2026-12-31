@@ -51,6 +51,8 @@ Tier is per repo rule 13: **exists today** (licensed, off-label, or in dog trial
 | 25 | Local delivery into the eye | exists today | Not in this disease. The lymph node line carries measured canine-relevant vitreous levels for the antifolate | NOT YET ASSESSED |
 | 26 | Mechanical cytoreduction (leukapheresis) | exists today | White cell count reduced by 54% in a dog with this disease (PMID 39701557) | NOT YET ASSESSED |
 | 27 | Metabolic dependency other than asparagine (glutamine, arginine) | near future | Glutaminase blockade suppresses growth of canine lymphoid lines (the lymph node line's lead). Not in this disease | NOT YET ASSESSED |
+| 29 | **Blocking the do-not-eat-me signal (CD47/SIRP-alpha)** | near future | **Canine-specific reagents exist and work.** The canine CD47/SIRP-alpha axis is conserved biochemically and functionally; high-affinity canine SIRP-alpha variants as Fc fusions stimulate phagocytosis of canine cancer cells and had single-agent activity in a mouse carrying canine lymphoma; combined with a canine-specific anti-CD20 antibody they cured 100% of those mice (PMID 27856424). No dog has been dosed | NOT YET ASSESSED |
+| 30 | Blocking the complement regulators (CD55, CD59) | theoretical in the dog | The mechanism is established in human B-cell disease and a blocking protein sensitises resistant cells in mice (PMID 21252115), but no canine reagent exists and no clinical trial of the mechanism has been run in any species. Under this line's tiering that is THEORETICAL, so it may not count towards closure; it is listed because it is the named counter to escape B41 | EXCLUDED FROM CLOSURE, tier |
 | 28 | Supportive care that changes survival (transfusion, antimicrobial cover, tumour-lysis prophylaxis) | exists today | In-hospital death 8.5% among 70 dogs with fever and low neutrophils (PMID 22998454); prophylactic antimicrobials gave no benefit after lomustine (PMID 39467014); tumour lysis in 24 dogs, clinical in 2 (PMID 41742550) | NOT YET ASSESSED |
 
 ## What sits outside the catalogue
@@ -72,3 +74,15 @@ The escape list is in `src/canine_dsp/blood_escapes.py`: 40 escapes across 13 in
 audited so that no class is empty by omission. Six further items are named as handled elsewhere in
 the model, five of them not yet built; the line may not claim closure while that is true, and the
 test suite reports it.
+
+
+## Added after the catalogue was audited against the ways of killing (2026-12-31)
+
+Classes 29 and 30 were not in the first enumeration, and the reason they were missing is the same
+reason three escapes were missing: the universe had been built by asking what is given to dogs with
+this disease, which is a question about drugs. Asking instead what actually ends a blast's life --
+and then what blocks each of those -- produces agents that act on the EFFECTOR rather than on the
+blast. Class 29 is the strongest of them in the dog: the canine molecule has been made and works.
+`src/canine_dsp/blood_effectors.py` holds the audit, and `mechanisms_without_an_escape()` and
+`escapes_against_no_mechanism()` run in the test suite so the next effector cannot be added without
+its escapes.

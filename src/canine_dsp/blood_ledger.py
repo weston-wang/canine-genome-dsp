@@ -106,6 +106,9 @@ class Role(Enum):
     REMISSION_DEPTH = "how much disease a remission leaves behind"
     REGROWTH_INTERVAL = "how long the disease took to come back"
     PHARMACOKINETIC = "pharmacokinetic"
+    RESPONSE = "share of dogs whose disease cleared"
+    DUTY = "share of the time a kill is on"
+    MORTALITY = "share of dogs the treatment itself kills"
     METHOD = "method parameter"
 
 
@@ -117,7 +120,18 @@ HIGHER_FLATTERS: Mapping[Role, bool] = {
     # A shallower remission, or a longer one, both mean LESS regrowth per day in the derivation
     # of the growth bar, so a higher value of either flatters the programme.
     Role.REMISSION_DEPTH: True, Role.REGROWTH_INTERVAL: True,
+    # A higher response rate, and a longer duty cycle, both make the programme look better; a
+    # higher treatment mortality makes it look worse.
+    Role.RESPONSE: True, Role.DUTY: True, Role.MORTALITY: False,
 }
+
+#: Roles where a spread between dogs is NOT read at its centre. A programme has to work in every
+#: dog, not in the median one, so an agent's own properties -- what it kills, what fraction of the
+#: dose arrives, how much of the time its effect is on -- are read at the floor of the measured
+#: cohort even when the spread is honest between-dog variation. The population-kinetics roles are
+#: the opposite case: the growth bar, the remission depth and the burden describe the dog in front
+#: of you, so their centre is the right reading and their spread is a sensitivity.
+MUST_HOLD_IN_EVERY_DOG = frozenset({Role.KILL, Role.ACCESS, Role.DUTY})
 
 
 class Spread(Enum):
@@ -387,7 +401,18 @@ class Ledger:
                     continue
                 if set(seen) != set(e.inputs):
                     out.append(f"{key}: declares inputs {sorted(e.inputs)} but reads {sorted(set(seen))}")
-            if e.role in HIGHER_FLATTERS:
+            if e.role in HIGHER_FLATTERS and _at_the_edge_of_its_support(e):
+                # A count of none-of-n, or all-of-n, sits ON the boundary of what a share can be,
+                # so NO reading lies further in the unflattering direction than the point estimate
+                # and the posterior quantile necessarily falls on the other side of it. That is a
+                # property of the arithmetic, not a defect in the entry, and the exemption is
+                # deliberately narrow: it applies only to a boundary count, and the quantile must
+                # still sit between the point estimate and a half, which the check below holds.
+                c = self.conservative(key)
+                edge = 0.0 if e.k == 0 else 1.0
+                if not min(edge, 0.5) <= c <= max(edge, 0.5):
+                    out.append(f"{key}: boundary count read as {c:g}, outside its own posterior")
+            elif e.role in HIGHER_FLATTERS:
                 c, v = self.conservative(key), self.value(key)
                 if HIGHER_FLATTERS[e.role] and c > v * (1 + _TOL):
                     out.append(f"{key}: conservative value {c:g} is MORE flattering than central {v:g}")
@@ -408,7 +433,7 @@ class Ledger:
         programme has to work across and is reported as a sensitivity rather than compounded into
         every other input at once."""
         e = self.entry(key)
-        if e.spread is Spread.BETWEEN_INDIVIDUALS:
+        if e.spread is Spread.BETWEEN_INDIVIDUALS and e.role not in MUST_HOLD_IN_EVERY_DOG:
             return self._centre(e)
         return self.conservative(key)
 
@@ -433,6 +458,11 @@ class Ledger:
 
 _HALF = 0.5          # Jeffreys prior for a counted proportion
 _TOL = 1e-9          # numerical tolerance for the monotonicity audit
+
+
+def _at_the_edge_of_its_support(e: "Entry") -> bool:
+    """A counted entry whose count is none of n or all of n."""
+    return bool(e.counted) and e.lo is None and e.k in (0, e.n)
 
 
 def _beta_quantile(k: int, n: int, q: float) -> float:
@@ -981,3 +1011,117 @@ measured(
               "sensitivity on the site-specific bar and never as the systemic one. The source is "
               "a national veterinary society meeting abstract that PubMed does not index; "
               "`sources_without_a_pubmed_id()` lists it.")
+
+
+# ---------------------------------------------------------------------------------------------
+# WHAT A REGIMEN ACHIEVES IN THIS DISEASE, IN DOGS
+#
+# These are the only measurements of therapeutic effect that exist in this disease, and they are
+# OUTCOMES rather than rates: how many dogs cleared. Nobody has measured a per-drug kill per day in
+# a dog with this disease. The catalogue therefore does NOT carry per-drug point estimates; it
+# carries a bounded potency prior that is SWEPT, and these response rates are the calibration
+# target the sweep has to reproduce. That is the honest shape of the evidence: what is measured is
+# which regimens clear the disease and in what share of dogs, and the escape structure is what has
+# to explain which dogs those are.
+# ---------------------------------------------------------------------------------------------
+
+measured(
+    "cr_rate_chop_lymphoid", (12, 21), "share of dogs", Role.RESPONSE, Disease.ACUTE_LYMPHOID,
+    "21 dogs given a four-drug protocol, 19 of them also the asparagine enzyme",
+    "PMID 27402031",
+    "Complete remission in 12 of 21 dogs with acute lymphoid or undifferentiated leukaemia given "
+    "the four-drug protocol. Six more had a partial remission, so 18 of 21 responded at all.",
+    qualifier="The cohort is lymphoid and undifferentiated, with no myeloid case, and five further "
+              "dogs had a three-drug protocol instead. Response was assessed clinically and on "
+              "smears, which is the same assay that defines the remission depth.")
+measured(
+    "orr_chop_lymphoid", (18, 21), "share of dogs", Role.RESPONSE, Disease.ACUTE_LYMPHOID,
+    "the same 21 dogs", "PMID 27402031",
+    "Any response, complete or partial, in 18 of 21 dogs on the four-drug protocol.")
+measured(
+    "cr_rate_vincristine_prednisone", (4, 21), "share of dogs", Role.RESPONSE,
+    Disease.ACUTE_LYMPHOID, "21 dogs given vincristine and prednisone, from a series of 30",
+    "PMID 6579048",
+    "Complete remission in 4 of 21 dogs and partial remission in 4 more, survival 8 to 241 days. "
+    "THIS IS THE MEASURED INCREMENT THE CATALOGUE HAS TO REPRODUCE: adding the alkylator and the "
+    "anthracycline to this pair took complete remission from 4 of 21 to 12 of 21 in the same "
+    "disease, which is the only in-disease evidence that those two drugs contribute anything.",
+    qualifier="A 1984 series; lineage was not immunophenotyped, so by this line's scope it spans "
+              "the lymphoid and undifferentiated strata and cannot be assigned to one.")
+measured(
+    "cr_rate_single_agent_lymphoid", (0, 6), "share of dogs", Role.RESPONSE,
+    Disease.ACUTE_LYMPHOID, "3 dogs given prednisone alone and 3 given cyclophosphamide alone",
+    "PMID 6579048",
+    "No complete remission in any of the six dogs given one drug alone, survival 1 to 60 days "
+    "including the three untreated dogs. A measured negative: neither the glucocorticoid nor the "
+    "alkylator clears this disease on its own, so no single-agent arm in the catalogue may be "
+    "credited with clearing it either.",
+    qualifier="Six dogs, so the rule-of-three upper bound on the true rate is about 3 in 6, which "
+              "is why this is read as 'does not clear' and not as 'zero kill'.")
+measured(
+    "response_dox_cytarabine_myeloid", (7, 11), "share of dogs", Role.RESPONSE,
+    Disease.ACUTE_MYELOID,
+    "11 dogs with myeloid neoplasia, of which 5 were the acute disease", "PMID 36153810",
+    "Cytopenias resolved in 7 of 11 dogs given the anthracycline with the antimetabolite, median "
+    "5 cycles, and remission in the responders lasted a median 344 days.",
+    qualifier="THE DENOMINATOR IS NOT CLEAN: 2 of the 11 had the pre-malignant marrow syndrome and "
+              "4 had it in transformation, so only 5 were the acute disease in this line's scope. "
+              "The acute-disease share is carried separately.")
+measured(
+    "cr_rate_dox_cytarabine_aml", (3, 5), "share of dogs", Role.RESPONSE, Disease.ACUTE_MYELOID,
+    "the 5 dogs of that cohort with the acute myeloid disease", "PMID 36153810",
+    "Cytopenias resolved in 3 of the 5 dogs that had the acute disease rather than the "
+    "pre-malignant syndrome. This is the in-scope myeloid calibration target.")
+
+# ---------------------------------------------------------------------------------------------
+# POTENCY: A BOUNDED PRIOR, SWEPT, NOT A POINT ESTIMATE PER DRUG
+# ---------------------------------------------------------------------------------------------
+
+prior(
+    "kill_multiple_of_the_bar", 1.0, 10.0, "loguniform", "multiples of the growth bar", Role.KILL,
+    "How much faster than the growth bar a regimen kills the disease it is able to kill, as a "
+    "MULTIPLE of the bar rather than an absolute rate, which keeps the kill and the growth tied to "
+    "the same remission-depth unknown instead of letting them drift apart. The lower end is what a "
+    "complete remission requires: a regimen that cleared the disease to below what a smear sees "
+    "out-killed its regrowth, so the multiple is at least one. The upper end is set by the fastest "
+    "clearance documented in this disease in a dog -- the megakaryoblastic case reached complete "
+    "remission inside an eight-cycle induction, which from the early-detection burden needs about "
+    "four times the bar -- with headroom above it. Nobody has measured a per-drug kill per day in "
+    "a dog with this disease, so this is swept and reported as a dominant unknown rather than "
+    "resolved. The thing that discriminates between agents in this catalogue is therefore NOT "
+    "this number, which they share: it is which strata and compartments each agent reaches and "
+    "which escapes take its kill away.",
+    source="PMID 20023232 bounds the upper end; PMID 27402031 and PMID 6579048 the lower")
+prior(
+    "kill_fraction_kept_against_a_partial_escape", 0.1, 0.9, "uniform",
+    "fraction of the kill", Role.KILL,
+    "Where an escape blunts an agent rather than defeating it outright, how much of the kill "
+    "survives. Used only for the escapes whose mechanism is quantitative (a transporter thinned "
+    "rather than absent, a receptor reduced rather than lost); an escape whose mechanism removes "
+    "the target or the activating step defeats the agent outright and takes no fraction. Swept; "
+    "no canine measurement of a retained fraction exists in this disease.")
+convention(
+    "duty_continuous", 1.0, "fraction of the time",
+    "An agent given continuously or whose effect does not switch off between doses.",
+    role=Role.DUTY)
+transferred(
+    "duty_asparagine_depletion", 1.0, "fraction of the time", Role.DUTY, Species.DOG,
+    Disease.NONE, "7 healthy beagles given the pegylated enzyme at 10 IU/kg", "PMID 35781075",
+    "Asparagine stayed depleted for at least 9 days in 7 of 7 dogs, 15 days in 5, 21 days in 3 and "
+    "29 days in 1. Read as the share of a 14-day dosing interval during which the depletion holds: "
+    "the median dog was still depleted at 14 days, so the central value is one, and the floor "
+    "across the cohort is 9 of 14. A depletion agent only kills while the depletion lasts, so this "
+    "is a duty cycle and not a potency.",
+    Direction.CEILING,
+    "Same species, healthy rather than diseased. The comparison: a dog with this disease carries a "
+    "large mass of cells consuming asparagine, and an enzyme load that raises antibodies against "
+    "the enzyme in 3 of 10 dogs after a single dose, both of which SHORTEN the depletion relative "
+    "to a healthy beagle; nothing in the comparison lengthens it. So the measured duty cycle is a "
+    "ceiling for a dog with this disease. Only the duty cycle is transferred and never a kill: "
+    "these beagles had no disease to kill.",
+    qualifier="The range IS the measured spread between dogs. Because this is an agent property "
+              "rather than a fact about the dog in front of you, a verdict reads it at the FLOOR "
+              "of the cohort and not at the median: crediting the median would hand the programme "
+              "the better half of the dogs. Which reading applies is decided by the role, not by "
+              "this note.",
+    lo=0.64, hi=1.0, spread=Spread.BETWEEN_INDIVIDUALS)

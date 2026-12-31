@@ -180,8 +180,27 @@ def test_not_applicable_and_out_of_scope_are_different_marks():
                                                                     "leukaemic_nodal"}
 
 
-def test_a_row_the_model_cannot_yet_score_blocks_a_closure_claim():
-    assert S.blocks_a_closure_claim() == ("nerve",)
+def test_no_row_is_left_unassessed_and_the_guard_still_bites():
+    """The nerve row used to be the one unassessed row and it blocked every closure claim. It was
+    three barrier arguments under one anatomical name, and splitting it assigned two pieces on
+    evidence that was already there. The guard is kept and tested against a row built here, so it
+    survives the row it was written for."""
+    assert S.blocks_a_closure_claim() == ()
+    unassessed = S.Site("made_up", "a site nobody has looked at", S.NOT_YET_ASSESSED, None,
+                        S.NOT_SHOWN, "none", "none")
+    assert S.blocks_a_closure_claim(S.SITES + (unassessed,)) == ("made_up",)
+
+
+def test_the_nerve_split_gives_each_piece_exactly_one_barrier_argument():
+    root, ganglion, trunk = (S.BY_KEY[k] for k in ("nerve_root", "nerve_ganglion", "nerve_trunk"))
+    assert root.compartment is Compartment.CSF, "the root is bathed by fluid, not by blood"
+    assert ganglion.compartment is Compartment.SYSTEMIC, "fenestrated vessels, no real barrier"
+    assert trunk.compartment is Compartment.SYSTEMIC
+    assert trunk.weakest.startswith("THE WEAKEST ASSIGNMENT"), (
+        "the piece behind the barrier is scored on access being demonstrated rather than "
+        "quantified, and the row has to say so")
+    assert "PMID 1850399" in trunk.sources, (
+        "the assignment rests on a pharmacodynamic measurement in canine peripheral nerve")
 
 
 def test_every_row_cites_evidence_and_the_weak_ones_say_so():

@@ -22,12 +22,13 @@ The shape, in one table:
 |---|---|---|
 | numbers, each with its population, source and direction | 85 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 41 | |
-| escapes, across 13 independent classes | 40 | `src/canine_dsp/blood_escapes.py` |
+| escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
 | clones a programme must kill, worst burden, per lineage | 20 | computed, not listed |
-| sites, each carrying exactly one mark | 24 | `src/canine_dsp/blood_sites.py` |
-| of which block any claim of closure until assessed | 1 | the nerve roots row |
-| agent classes in the candidate universe | 28 | `docs/BLOOD_UNIVERSE.md` |
+| sites, each carrying exactly one mark | 26 | `src/canine_dsp/blood_sites.py` |
+| of which block any claim of closure until assessed | 0 | the nerve row was split and assigned |
+| ways of killing, each with its escapes | 20 | `src/canine_dsp/blood_effectors.py` |
+| agent classes in the candidate universe | 30 | `docs/BLOOD_UNIVERSE.md` |
 | growth per day a programme must beat, all four strata | 0.1645 | `src/canine_dsp/blood_growth.py` |
 
 ## What this line covers (scope, stated on the face of the record)
@@ -275,3 +276,67 @@ merely holds the disease down does not reach ten years on this line at any dose.
 **Site bars.** Every compartment takes the systemic bar. No canine measurement of growth in any
 other compartment exists, and a site-specific bar invented by multiplying the systemic one would be
 a number with no basis — the only thing this line calls a genuine gap.
+
+
+### B.4 — the escape list audited against the ways of killing, and the nerve row split (2026-12-31)
+
+Two structural changes before any closing work, both prompted by what the other lines on this
+project found when they ran the same checks.
+
+**1. The escape list was audited against the KILLING MECHANISMS, not against the literature, and
+three holes came out of it.** `src/canine_dsp/blood_effectors.py` enumerates every way anything in
+the candidate universe actually ends a blast's life -- twenty of them -- and lists which escapes
+blunt each. The escape list had been built from the literature on how this disease resists
+treatment, and that literature is the drug-resistance literature: every drug axis was covered
+thoroughly, and the killing CELLS were covered only where the blast loses the antigen an agent
+binds. **An agent can fail with its antigen fully displayed, because the thing doing the killing is
+held off separately.** Three mechanisms had no escape against them at all:
+
+| escape added | mechanism it blunts | evidence | source |
+|---|---|---|---|
+| B41 the complement brake is turned up (CD55, CD59) | complement lysis, the antibody's complement arm | human, neighbouring blood cancers. The regulators rise in resistant cells by **selection of pre-existing clones, not induction**, which is why it is charged as standing rather than acquired | PMID 21252115, PMID 12710585 |
+| B42 activating ligands shed as decoys (soluble NKG2D ligands) | natural killer and natural T-cell killing | human, the T-lineage form of this disease; mechanism worked out in the chronic form at about three times the healthy level with the receptor pulled off the patient's own killer T cells | PMID 37928520, PMID 22215138 |
+| B43 the do-not-eat-me signal (CD47/SIRP-alpha) | phagocytosis, which a naked antibody and a radio-antibody both lean on | **dog, on the mechanism**: the canine CD47/SIRP-alpha axis is conserved biochemically and functionally, and blocking it stimulates phagocytosis of canine cancer cells | PMID 27856424 |
+
+The killer cell needs two things at once -- the brake off AND the accelerator on -- and the list had
+only the brake (B35). That is the shape of the hole: one requirement covered, the other invisible.
+
+**The audit runs both ways, and the reverse direction found one too.** An escape that blunts nothing
+is either idle or evidence of a missing mechanism. `escapes_against_no_mechanism()` returned the
+lineage switch, which had been modelled as a change of stratum and so was never filed against a way
+of killing. It defeats every antigen-dependent mechanism at once, because it removes the antigen
+SET rather than one antigen, and it is now listed against all four.
+
+**Two agent classes came out of the same pass** and are in `docs/BLOOD_UNIVERSE.md` as 29 and 30:
+blocking CD47/SIRP-alpha, where **the canine molecule has been made and works** (canine SIRP-alpha
+variants as Fc fusions, synergy with a canine anti-CD20 antibody, cures in all of the mice carrying
+canine lymphoma), and blocking the complement regulators, which has no canine reagent and is graded
+theoretical, so it may not count towards closure.
+
+Both checks run in the test suite (`tests/test_blood_effectors.py`), so the next effector added to
+the catalogue cannot arrive without a route against it.
+
+**2. The nerve row was three barrier arguments under one anatomical name, and splitting it cleared
+the only row blocking a closure claim.** The fix was not to look for a measurement of the bundle:
+
+| row | mark | the one barrier argument |
+|---|---|---|
+| the nerve root inside the dural sac | computed, in the spinal-fluid compartment | bathed by spinal fluid, so it takes that compartment's access figure, the one barrier figure on this line measured in a dog. An intravenous tracer puts the nerve ROOTS at about brain level, which says the same thing from the blood side: what reaches the root is the fluid |
+| the dorsal root ganglion | inside systemic | sits outside an effective barrier. Fenestrated endoneurial vessels with open junctions and less surface charge than the nerve trunk's, and an intravenous tracer accumulates there more than in any other nervous structure measured. A measurement of access in the compartment at issue, not an inference into it |
+| the nerve beyond the sac | inside systemic, **the weakest assignment on this line** | the measurable proxy settles it: after sixteen weekly vincristine injections a dog developed denervation on electromyography, a depressed conduction velocity and **severe nerve fibre degeneration on biopsy of the common peroneal nerve**. A pharmacodynamic measurement in this compartment in this species |
+
+The third row is marked as the weakest on the line and says why: what is measured is that a drug
+reaches the nerve at a NEUROTOXIC concentration, which is not a cytotoxic one, and the rodent tracer
+ordering puts the nerve trunk below the ganglion. What would move it is a measured drug
+concentration in canine peripheral nerve; what would not move it is another argument from rodent
+ratios.
+
+`blocks_a_closure_claim()` now returns nothing, and it takes the row set as an argument so the
+guard is tested against a row built for the purpose rather than against the row it was written for.
+
+**Also recorded, from the same literature: a response is not a cleared site.** NKG2D-directed cells
+in the T-lineage form of this disease controlled the burden and lengthened survival but **failed to
+cure**, and the surviving cells came back with proliferation, survival and stemness genes
+up-regulated and behaved as disease-initiating cells (PMID 37928520). That is a measured negative
+against this line's quiescent-stem-cell escape, and it is why the response rates entered in the
+ledger are a calibration target for the kill and never evidence of closure.

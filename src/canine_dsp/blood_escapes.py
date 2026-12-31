@@ -326,6 +326,46 @@ ESCAPES = (
            sources=("PMID 22134165", "PMID 35789057"),
            rate_model=RateModel.HOST_PROBABILITY, host_probability_key="graft_not_sustained",
            confers=frozenset({Tag.DONOR_IMMUNITY_LOST})),
+    # ---- the EFFECTOR is blunted although the blast still carries the antigen -----------------
+    # These three were found by auditing the escape list against the list of KILLING MECHANISMS
+    # rather than against the literature the ledger was built from. That literature is the
+    # drug-resistance literature, so the enumeration covered every drug axis well and covered the
+    # effector cells only where an antigen is lost. An agent can fail with its antigen fully
+    # displayed, because the thing doing the killing -- complement, a natural killer cell, a
+    # phagocyte -- is held off by a separate mechanism. Two other lines on this project found the
+    # same shape of hole independently, which says it follows from how an escape ledger gets built.
+    Escape("B41", "the complement brake is turned up", Taxon.IMMUNE_EVASION, Axis.IMMUNE_EFFECTOR,
+           CERTAIN, E.HUMAN_OTHER_DISEASE,
+           "A naked antibody kills partly by fixing complement. The regulators CD55 and CD59 stop "
+           "the membrane attack complex forming, and cells overexpressing CD59 were directly "
+           "responsible for resistance to antibody-plus-complement killing. The rise in those "
+           "regulators in resistant cells came from SELECTION OF PRE-EXISTING CLONES rather than "
+           "from induction by the treatment, which is why this is charged as standing rather than "
+           "acquired: the subclone is there before the antibody is given.",
+           sources=("PMID 21252115", "PMID 12710585"),
+           confers=frozenset({Tag.COMPLEMENT_BRAKE})),
+    Escape("B42", "activating ligands shed as decoys", Taxon.IMMUNE_EVASION, Axis.IMMUNE_EFFECTOR,
+           CERTAIN, E.HUMAN_THIS_DISEASE,
+           "The blast displays stress ligands that switch a natural killer cell or a T cell ON "
+           "through the NKG2D receptor. Shedding them into the blood as soluble decoys blunts that "
+           "killing without losing any lineage antigen, and the soluble ligand also pulls the "
+           "receptor off the effector. Reported in the T-lineage acute disease and, with the "
+           "shedding machinery worked out, in the chronic form at about three times the healthy "
+           "level with the receptor down-modulated on the patient's own killer T cells. This is "
+           "the mirror image of the inhibitory brake already in this list: one holds the effector "
+           "off, the other fails to switch it on.",
+           sources=("PMID 37928520", "PMID 22215138"),
+           confers=frozenset({Tag.ACTIVATING_LIGAND_SHED})),
+    Escape("B43", "the do-not-eat-me signal", Taxon.IMMUNE_EVASION, Axis.IMMUNE_EFFECTOR,
+           CERTAIN, E.DOG_OTHER_DISEASE,
+           "CD47 on the blast engages SIRP-alpha on a macrophage and tells it not to eat the cell. "
+           "That blocks the phagocytic arm that a naked antibody and a radio-antibody both depend "
+           "on. THE DOG EVIDENCE IS DIRECT ON THE MECHANISM: the canine CD47/SIRP-alpha axis is "
+           "conserved biochemically and functionally, and blocking it stimulates phagocytosis of "
+           "canine cancer cells. Measured in canine nodal B-cell disease rather than in this "
+           "disease, so the mechanism is canine and the presentation is not.",
+           sources=("PMID 27856424",),
+           confers=frozenset({Tag.DO_NOT_EAT_ME})),
     # ---- the patient neutralises the drug ----------------------------------------------------
     Escape("B12", "antibodies neutralise the enzyme", Taxon.HOST_PHARMACOLOGY, Axis.HOST, HOST,
            E.DOG_OTHER_DISEASE,

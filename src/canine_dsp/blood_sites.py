@@ -254,19 +254,62 @@ SITES = (
          weakest="Occupancy is not shown in dogs with this disease. The row is carried rather "
                  "than dropped, and nothing may claim it closed on the strength of the front of "
                  "the eye closing."),
-    # ---- enumerated, not yet assignable -------------------------------------------------------
-    Site("nerve", "nerve roots, spinal nerves and their ganglia", NOT_YET_ASSESSED, None, DIRECT,
-         "Marked infiltration of the cranial and lumbar spinal nerves and their ganglia at "
-         "autopsy in a myeloid case; changes affecting the spinal nerves in 2 of 4 dogs with a "
-         "complete MRI study.",
-         "No assignment is justified yet, and saying so is the point. The root inside the dural "
-         "sac is bathed by spinal fluid, so the fluid route reaches it; the nerve beyond the sac "
-         "sits behind a blood-nerve barrier; the dorsal root ganglion sits outside that barrier "
-         "and is reached systemically. Three different access arguments under one anatomical "
-         "name, and no canine measurement for any of them. Putting it in the systemic compartment "
-         "would credit the programme with reaching the part behind the barrier, and putting it in "
-         "the fluid compartment would credit a route that does not reach the distal nerve.",
-         (), ("PMID 3457488", "PMID 39091386")),
+    # ---- the nerve, split into the three barriers that were sharing one anatomical name ------
+    # This was ONE row, marked not-yet-assessed, and it blocked every closure claim on the line.
+    # Three different access arguments were bundled under "nerve roots, spinal nerves and their
+    # ganglia", and the fix was not to look for a measurement of the bundle: it was to split it
+    # until each piece has ONE barrier argument. Two of the three then assign on evidence that was
+    # already obtainable, and only the third is genuinely hard. That is the same result the other
+    # lines got from splitting the testis row and the skin row.
+    Site("nerve_root", "the nerve root inside the dural sac", COMPUTED, CSF, DIRECT,
+         "Marked infiltration of the cranial and lumbar spinal nerves and their ganglia at autopsy "
+         "in a myeloid case; changes affecting the spinal nerves in 2 of 4 dogs with a complete "
+         "MRI study.",
+         "The root runs inside the dural sac and is bathed by spinal fluid, so it is reached by "
+         "the fluid route and by nothing else in particular: it takes the spinal-fluid "
+         "compartment's access figure, which is the one barrier figure on this line measured in a "
+         "dog. A tracer study puts uptake in the spinal nerve ROOTS at about the level of brain, "
+         "far below the ganglion, which is the same conclusion from the blood side: what reaches "
+         "the root is the fluid, not the circulation. This row therefore carries no verdict of "
+         "its own; it stands or falls with the spinal-fluid compartment.",
+         (), ("PMID 3457488", "PMID 39091386", "PMID 4078691")),
+    Site("nerve_ganglion", "the dorsal root ganglion", INSIDE_SYSTEMIC, SYS, DIRECT,
+         "The same two canine reports: infiltration of the ganglia at autopsy in a myeloid case, "
+         "and spinal-nerve changes on MRI.",
+         "The ganglion sits OUTSIDE an effective barrier and is reached from the blood. Its "
+         "endoneurial vessels are fenestrated with open intercellular junctions and carry less "
+         "surface charge than those of the nerve trunk, and an intravenous tracer accumulates more "
+         "in the sensory and autonomic ganglia than in any other nervous structure measured -- "
+         "higher than the sciatic nerve, far higher than brain, cord and nerve roots. That is a "
+         "measurement of ACCESS in the compartment at issue rather than an inference into it, "
+         "which is why this row is scored systemically and not left unassessed. The same "
+         "permeability is why platinum and vinca neuropathies localise here.",
+         (), ("PMID 1960538", "PMID 4078691", "PMID 23684797", "PMID 3457488"),
+         weakest="Both access measurements are rodent, and neither used a drug from this "
+                 "catalogue. The transfer carried is the ANATOMY of the barrier -- fenestrated "
+                 "vessels, which dogs have too -- and not a number."),
+    Site("nerve_trunk", "the nerve beyond the sac, behind the blood-nerve barrier", INSIDE_SYSTEMIC,
+         SYS, DIRECT,
+         "Infiltration of the spinal nerves themselves at autopsy in a canine myeloid case.",
+         "This is the piece that looked like a sanctuary, and the measurable proxy says it is not "
+         "a closed one. 'Does a drug reach the nerve behind its barrier' has an operational "
+         "reading -- does a systemically given drug produce an effect IN THE NERVE -- and in the "
+         "dog it does: after sixteen weekly vincristine injections a dog developed a peripheral "
+         "neuropathy with denervation on electromyography, a depressed motor nerve conduction "
+         "velocity, and SEVERE NERVE FIBRE DEGENERATION on biopsy of the common peroneal nerve. "
+         "That is a pharmacodynamic measurement in this compartment, in this species. The barrier "
+         "is described as relatively permeable or ineffective compared with the brain's, which is "
+         "why cytarabine and the spindle poisons reach peripheral neurons at all and why "
+         "chemotherapy neuropathy is a dose-limiting toxicity rather than a rarity.",
+         (), ("PMID 1850399", "PMID 38660386", "PMID 23684797", "PMID 3457488"),
+         weakest="THE WEAKEST ASSIGNMENT ON THIS LINE. What is measured is that a drug reaches "
+                 "this compartment at a NEUROTOXIC concentration, which is not the same as a "
+                 "cytotoxic one, and the rodent tracer ordering puts the nerve trunk BELOW the "
+                 "ganglion. So the row is scored systemically on the strength of access being "
+                 "demonstrated rather than quantified, and no canine concentration in nerve exists "
+                 "for any agent in this catalogue. What would move it is a measured drug "
+                 "concentration in canine peripheral nerve; what would NOT move it is another "
+                 "argument from rodent ratios."),
     # ---- compartments absent in this patient ---------------------------------------------------
     Site("testis", "testis", NOT_APPLICABLE, None, INDIRECT_SPECIES,
          "In people the testis is a classical sanctuary for the lymphoid form. No canine series "
@@ -359,6 +402,9 @@ def census() -> dict:
     return out
 
 
-def blocks_a_closure_claim() -> tuple:
-    """Rows that forbid any claim of closure while they stand."""
-    return tuple(s.key for s in SITES if s.mark == NOT_YET_ASSESSED)
+def blocks_a_closure_claim(rows: tuple = None) -> tuple:
+    """Rows that forbid any claim of closure while they stand. Takes the row set as an argument so
+    the guard can be tested on a row built for the purpose, rather than only on whichever row
+    happens to be unassessed today -- the one it was written for has since been split and
+    assigned, and a guard that disappears with its example is not a guard."""
+    return tuple(s.key for s in (SITES if rows is None else rows) if s.mark == NOT_YET_ASSESSED)

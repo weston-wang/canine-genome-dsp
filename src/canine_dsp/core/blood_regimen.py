@@ -132,6 +132,13 @@ class Tag(Enum):
     EFFECTOR_NOT_PERSISTING = "the infused cells do not last"
     DONOR_IMMUNITY_LOST = "the graft fails or the host's own marrow returns"
     IMMUNOSUPPRESSED_EFFECTOR = "effector held down by the drugs given to prevent graft disease"
+    # ---- the effector side: a killing CELL or the complement system is blunted without the
+    # blast losing the antigen the agent binds. Found by auditing the escape list against the
+    # list of KILLING MECHANISMS rather than against the drug-resistance literature, which is
+    # where the rest of this vocabulary came from.
+    COMPLEMENT_BRAKE = "complement regulators turned up"
+    ACTIVATING_LIGAND_SHED = "activating ligands shed as soluble decoys"
+    DO_NOT_EAT_ME = "the phagocyte's do-not-eat-me signal"
 
 
 class Taxon(Enum):
@@ -175,6 +182,10 @@ class DogEvidence(Enum):
     DOG_THIS_DISEASE_CELLS = "shown in canine cells of this disease in culture"
     DOG_OTHER_DISEASE = "measured in dogs, with another disease or healthy"
     HUMAN_THIS_DISEASE = "measured in people with this disease"
+    # Added when an effector-side escape turned out to have human evidence from a NEIGHBOURING
+    # disease and nowhere to be graded: the vocabulary could say "human, this disease" or "drug
+    # class" and nothing between, so such evidence had to be graded either too high or too low.
+    HUMAN_OTHER_DISEASE = "measured in people, with another blood cancer"
     ANIMAL_MODEL = "shown in a rodent model"
     CLASS = "known for the drug class; no paper on it was fetched for this line"
 
