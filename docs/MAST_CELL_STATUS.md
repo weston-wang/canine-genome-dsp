@@ -5,8 +5,35 @@ history, oldest first.** An append-only file reads as its oldest entry unless th
 
 ## CURRENT POSITION (2026-12-31, entries MC.16 to MC.30; the line is PARKED)
 
-**Wes put this line on hold at 19:06 UTC to re-solve the original three. It is parked clean at `ff45cad`, 233
-tests passing, everything pushed. Nothing below is part-done.**
+**Wes put this line on hold at 19:06 to re-solve the original three. It is parked clean, 233 tests passing,
+everything pushed. Nothing below is part-done.**
+
+**THE BAR CHANGED AFTER THIS LINE WAS PARKED, at 19:36, and the entries below were written against the old one.**
+It is no longer "ten years alive". It is that **the disease is removed as a failure mode, permanently, with the dog
+surviving the treatment** -- how many years the dog then lives belongs to the anti-ageing side and not to this
+search. Holding earns nothing at all rather than earning a short horizon. Wes also confirmed at 19:33 that the
+whole question is posed **after debulking**.
+
+**What that does to this line: the verdict is unchanged and was already in the right currency.** This line's cell
+test is `exp(-N*S)`, the chance that no founder survives, which is a clearance statement and always was, and every
+founder count is read off failures *after a complete excision*, so the after-debulking entry condition is the one
+the model already has. Nothing here ever credited holding, so nothing is withdrawn by the new bar. The reported
+programme fails it for the same reason it failed the old one: the blood-borne compartment is 0.417 logs short.
+
+**And the second half of the new bar is where this line's verdict is now decided.** "With the dog surviving the
+treatment" is not a gate the programme clears on the way to a horizon; it is half of what is being asked. On this
+line that half is already the binding one, and the line's own findings are what show it: every row of kind `death`
+belongs to treatment or procedure (MC.26), so the dog's survival is a statement about the treatment rather than
+about the tumour, and **the organ budget fails independently of any mortality quantile** -- immune 0.5835 and skin
+0.4957 against 0.33, with no reading of the death charges touching either. So the search target has two halves of
+equal standing, not one: 0.417 logs in the blood-borne compartment, **and** those two axes back inside budget. An
+agent that supplies the logs and spends immune or skin does not move this line.
+
+**What the new bar adds, and it is owed rather than done:** its evidence form is the **extinction day** -- the
+tumour reaching zero before the last dose, inside each agent's documented dosing window, with the day recorded.
+This line reports a chance that no founder survives and **does not compute a day**. Two sibling lines do. Under the
+old bar that was a presentational difference; under this one it is the form the answer has to take, so wherever
+MC.29 and the ten-year column are read below, read them as a superseded framing of a conclusion that stands.
 
 **The reported programme fails its own gates, and has since MC.16.** Excision, bed radiation at half dose, basin
 radiation at a quarter, transferred natural killer cells, anti-PD-1 and the anti-KIT antibody. Treatment mortality
@@ -774,6 +801,9 @@ Nothing below is part-done; the line is parked and these are named rather than s
 - **Per-dog or per-tumour sensitivity panels in the Japanese canine literature** rather than pooled potencies,
   which would turn a sweep into a cut on the dog.
 - **Mark each programme element by kind on the face of the verdict** (one-off clearance, rate, arrest, procedure).
+- **The extinction day, under the bar Wes set at 19:36**: the day the tumour reaches zero against each agent's
+  documented dosing window, rather than a chance that no founder survives. The conclusion does not change -- the
+  compartment is 0.417 logs short either way -- but the evidence form does.
 - **A guard on this document's own prose**, which two sibling lines have and this one does not. The fault is not
   hypothetical here: before MC.30 this file's current-position block was fifteen entries stale and its dated record
   stopped at MC.5, so a fresh session reading the top of it would have been given the MC.14 answer and missed the
