@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 169 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 172 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -1188,3 +1188,67 @@ have turned the organ gate into a no-op with every test still green. That is the
 wrote in B.13 — a failure handler may set a flag and may never set a parameter — in its worst form,
 because here an *absent* input decided a verdict in the favourable direction. It raises now, a call
 that consulted no harm table raises too, and a test asserts both.
+
+## B.19 — The transplant scored as a one-off, and a correction to B.14
+
+**The graft programme is the first thing on this line with a real long-run benefit, and it fails at
+one horizon only.** Scored as the one-off it is — not as a rate — the four drugs without the enzyme,
+followed by conditioning and a matched graft in first remission:
+
+| horizon | programme alive | standard care | difference |
+|---|---|---|---|
+| day 30 | 0.532 | 0.685 | **−0.154** |
+| day 90 | 0.422 | 0.322 | +0.101 |
+| day 180 | 0.357 | 0.103 | +0.253 |
+| 2 years | 0.326 | 0.000 | +0.326 |
+| 4 years | 0.326 | 0.000 | **+0.326** |
+
+A third of all dogs alive at four years where standard care has no survivors at all. The failure is
+entirely front-loaded mortality at day 30, so which reading of the transplant's own death figure
+closes that gap is decidable: the programme must hold whole-course death at or below **0.193**, and
+everything except the graft already costs 0.061.
+
+- This line's figure, the rule-of-three bound over the **nine** dogs actually grafted in first
+  remission: 0.333 → whole-course 0.374. **Fails, by 0.181.**
+- The same bound over fifteen minus the two who died: 0.231 → whole-course 0.278. **Still fails** —
+  and it is not admissible anyway, see below.
+- A flat zero: passes, and a cohort with no events does not score zero.
+
+So the graft is not rejected by a shadow price or by a cap it never met. It is rejected on risk and
+benefit measured in the same currency, with the amount it misses by stated. It also fails the organ
+budget — marrow 0.733 against one in three — which no reading of the mortality touches.
+
+**Which direction conditioning moves the transplant figure**, which this line had recorded as "a
+conditioned figure, never one rate" without saying which way. Both deaths were in dogs not in
+remission, and every programme here grafts in remission, so conditioning moves the *point estimate*
+down, to zero, and moves *what a verdict may read* up, to the rule-of-three ceiling. The two
+movements are opposite and only the second reaches a verdict.
+
+**A warning about that denominator.** The conditioned cohort is **not** the fifteen minus the two who
+died. Defining the group by removing the events guarantees zero events and understates the ceiling —
+it is circular. The honest denominator is the number actually grafted in first remission, which the
+series reports as nine: the same nine of whom eight were alive past four years. Three over nine, not
+three over thirteen, which is why this line's figure is the harsher of the two. Both denominators
+are now in the ledger, the second explicitly marked as carried only to be refuted.
+
+**And a correction to B.14, which overstated the enzyme result.** That section reported the
+increment as a *measured zero* carried as a floor. That confuses "nothing significant in 31 dogs
+against 84" with "no effect", and only the first is supported. At those numbers, with essentially
+every dog relapsing so events are about 115, a log-rank comparison resolves a hazard ratio of about
+**1.80** (Schoenfeld, two-sided 0.05, 80% power, allocation 0.73/0.27). The backbone cancels 0.4723
+of the growth rate, so its net growth is 0.5277g, and an increment only becomes visible once
+removing it raises net growth by that factor — which takes an increment of **0.423 of growth**. The
+study therefore bounds the enzyme's contribution at 0.423 and says nothing below it.
+
+What survives, and it is still decisive: this line's model credits that agent at **0.64** of the bar
+on the route a verdict reads, which is *above* the bound, in the range where the study did have
+power. So the model's figure is contradicted and the repair is to **cap the agent at the detectable
+bound, not to zero it**. The entry is now a CEILING of 0.423 rather than a floor of nil, and a test
+fails if the model's credited value ever drops below the bound, because at that point the agent
+stops being contradicted and has to be re-graded. The harm side is untouched: the death risk is
+measured directly and remains the largest single term in the programme.
+
+Checked at the same time, from a sibling line's artefact: nothing in this survival layer captures a
+ledger value at import. `EPISODES` stores keys as strings and resolves them at call time, which is
+why the caveat probe's overrides demonstrably move numbers. One mislabelled episode was found and
+fixed in passing — the transplant death carried the enzyme's description.

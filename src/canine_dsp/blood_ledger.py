@@ -2043,7 +2043,7 @@ transferred(
     lo=0.0, hi=0.60, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
 
 transferred(
-    "increment_from_the_enzyme_over_the_backbone", 0.0, "multiples of the growth bar",
+    "increment_from_the_enzyme_over_the_backbone", 0.4231, "multiples of the growth bar",
     Role.KILL, DOG, Disease.NODAL_MIXED,
     "115 dogs with previously untreated lymphoma on an IDENTICAL CHOP backbone, 84 given the "
     "enzyme and 31 not", "PMID 16231719",
@@ -2053,7 +2053,19 @@ transferred(
     "diarrhoea and vomiting and the rate of treatment delays similar (p=0.80). The authors' own "
     "conclusion is that excluding the enzyme from this multidrug protocol does not significantly "
     "affect outcome and that it may be more appropriate to reserve it for relapse.",
-    FLOOR,
+    CEILING,
+    "A CEILING AND NOT A NIL, WHICH IS A CORRECTION TO HOW THIS ENTRY FIRST READ. It was written "
+    "as a measured increment of ZERO, carried as a floor. That confused 'nothing significant in 31 "
+    "dogs against 84' with 'no effect', and only the first is supported. At those numbers, with "
+    "essentially every dog relapsing so that events are about 115, a log-rank comparison can only "
+    "resolve a hazard ratio of about 1.80 (Schoenfeld, two-sided 0.05, 80% power, allocation "
+    "0.73/0.27). The backbone cancels 0.4723 of the growth rate, so its net growth is 0.5277g, and "
+    "an increment only becomes detectable once removing it raises net growth by that factor -- "
+    "which needs an increment of 0.4231 of growth. SO THE STUDY BOUNDS THE ENZYME'S CONTRIBUTION "
+    "AT 0.4231 OF GROWTH AND SAYS NOTHING BELOW IT. What survives, and it is still decisive, is "
+    "that this line's model credits the agent at 0.64 of the bar on the route a verdict reads -- "
+    "ABOVE the bound, in the range where the study did have power. So the model's figure is "
+    "contradicted; the increment is not zero and must never be reported as zero. "
     "THE CLEANEST REMOVAL EXPERIMENT IN THE CANINE RECORD, AND IT WAS AN ACCIDENT: the 31 dogs "
     "went without the enzyme because the MANUFACTURER RATIONED IT AT RANDOM, not because anyone "
     "chose who would receive it, so the comparison is quasi-randomised and free of the "
@@ -2075,7 +2087,7 @@ transferred(
               "dogs, which is more than half the programme's entire death risk. Removing it takes "
               "whole-course treatment death from 0.269 to 0.061 and the worst net-survival gap "
               "from -0.184 to -0.042, both at day 30.",
-    lo=0.0, hi=1.0, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
+    lo=0.0, hi=0.4231, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
 
 transferred(
     "clinical_tumour_lysis_on_the_enzyme", 2.0 / 24.0, "share of dogs once over a course",
@@ -2154,3 +2166,24 @@ derived(
     "the same dogs. Read for a verdict this is 0.62 times 0.4333, because the spinal-fluid figure "
     "is itself measured and the ratio is read at the unflattering end of its band. It is a DERIVED "
     "access and not a measured one, and the site it opens is reported as such.")
+
+convention(
+    "rule_of_three_numerator", 3.0, "events",
+    "The numerator of the rule-of-three bound: with no events in n subjects the upper 95% bound on "
+    "the rate is approximately 3/n. It is why a cohort with no events does not score zero.")
+
+convention(
+    "transplant_cohort_grafted_in_first_remission", 9.0, "dogs",
+    "The dogs in the transplant series actually grafted IN FIRST REMISSION, which is the condition "
+    "every programme on this line transplants under. The same nine of whom eight were alive past "
+    "four years (PMID 35789057). This is the denominator the conditioned bound is taken over.")
+
+convention(
+    "transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE", 13.0, "dogs",
+    "CARRIED ONLY TO BE REFUTED, and a verdict must never read it. It is the whole series of 15 "
+    "with the 2 treatment deaths removed, which is how a conditioned cohort gets built when the "
+    "group is defined by taking the events out. That is circular: it guarantees zero events and "
+    "understates the ceiling, giving 3 of 13 = 0.231 where the honest denominator -- the nine dogs "
+    "actually grafted in remission -- gives 3 of 9 = 0.333. A sibling line reached the kinder "
+    "figure this way, and the only reason this number is in the ledger at all is so that the "
+    "comparison between the two can be computed rather than asserted.")

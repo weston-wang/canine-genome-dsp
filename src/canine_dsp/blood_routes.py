@@ -347,4 +347,16 @@ significant (PMID 16231719). That agent carries 0.221 of this programme's whole-
 read at the unflattering end of 3 deaths in 37 dogs -- more than half the total. So this regimen is
 not a sensitivity: it is the one change on the line that moves the binding constraint."""
 
-PROGRAMMES = (BACKBONE, BACKBONE_WITHOUT_THE_ENZYME, EVERYTHING_TODAY, EVERYTHING)
+THE_GRAFT_PROGRAMME = Regimen(
+    "the four drugs without the enzyme, then conditioning and a matched graft in first remission",
+    _agents("vincristine", "prednisolone", "cyclophosphamide", "doxorubicin",
+            "tbi_conditioning", "allogeneic_graft"))
+"""THE FIRST PROGRAMME ON THIS LINE WITH A REAL LONG-RUN BENEFIT, and it is scored here as its own
+programme rather than as a sensitivity because the one-off it carries is measured in this disease's
+own cohort: 8 of 9 dogs grafted in first remission alive past four years, with every dog who passed
+two years passing four (PMID 35789057). It beats standard care from day 90 onwards and by a third
+of all dogs at four years, where standard care has no survivors at all. It still fails the gate,
+at one horizon, for one reason, and the margin is reported rather than rounded away."""
+
+PROGRAMMES = (BACKBONE, BACKBONE_WITHOUT_THE_ENZYME, THE_GRAFT_PROGRAMME,
+              EVERYTHING_TODAY, EVERYTHING)

@@ -146,3 +146,56 @@ def test_the_organ_budget_is_the_users_one_in_three_and_a_missing_one_cannot_pas
     # and a call that consulted no harm table raises rather than reading as a pass
     with pytest.raises(ValueError):
         M.survivable(Regimen("a regimen with no agents at all", ()))
+
+
+def test_no_admissible_reading_of_the_transplant_death_lets_the_graft_pass_day_thirty():
+    """The graft programme is the only one on this line with a real long-run benefit -- ahead of
+    standard care from day 90 and by a third of all dogs at four years, where standard care has no
+    survivors. It fails at day 30 alone, entirely on front-loaded mortality, so which reading of the
+    transplant's own death figure closes that gap is a decidable question rather than a rhetorical
+    one. The answer is none that this project's rules permit."""
+    out = M.which_reading_of_the_transplant_death_lets_anything_pass()
+    rows = dict(out["the graft programme beats standard care from day 90 onwards"])
+    assert rows[30.0] < 0.0
+    for day in (90.0, 180.0, 730.0, 1460.0):
+        assert rows[day] > 0.0, f"the graft should be ahead by day {day}"
+    admissible = [r for r in out["readings"] if "NOT ADMISSIBLE" not in r["reading"]]
+    assert admissible, "the line must carry at least one admissible reading"
+    assert not any(r["passes at day 30"] for r in admissible)
+    # and the only reading that passes is the one the rules forbid
+    passing = [r for r in out["readings"] if r["passes at day 30"]]
+    assert passing and all("NOT ADMISSIBLE" in r["reading"] for r in passing)
+
+
+def test_the_conditioned_denominator_is_not_the_cohort_minus_the_deaths():
+    """Where a conditioned figure comes from. Taking 15 dogs, removing the 2 who died and calling
+    the remaining 13 the conditioned cohort defines the denominator by removing the events, which
+    guarantees zero events and understates the ceiling. The right denominator is the number
+    actually grafted in first remission, which the series reports as nine."""
+    three = LEDGER.value("rule_of_three_numerator")
+    honest = three / LEDGER.value("transplant_cohort_grafted_in_first_remission")
+    circular = three / LEDGER.value("transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE")
+    e = LEDGER.entry("death_from_the_transplant_itself")
+    assert e.hi == pytest.approx(honest, abs=1e-3), (
+        "the rule-of-three bound must be taken over the dogs grafted in remission")
+    assert honest > circular, "the honest denominator gives the harsher bound, not the kinder one"
+    out = M.which_reading_of_the_transplant_death_lets_anything_pass()
+    warning = next(v for k, v in out.items() if k.startswith("AND A WARNING ABOUT THE DENOMINATOR"))
+    assert "NINE" in warning and "circular" in warning
+
+
+def test_the_removal_study_is_carried_as_a_detectable_bound_and_never_as_a_nil():
+    """A negative result is only evidence down to the effect it had the power to see. "Nothing
+    significant in 31 dogs against 84" and "no effect" are different statements and only the first
+    is supported: at those numbers a log-rank comparison resolves a hazard ratio of about 1.80, so
+    the study bounds the enzyme's contribution at about 0.42 of the growth rate and says nothing
+    below it. This entry first read as a measured increment of ZERO carried as a FLOOR, which was
+    the stronger claim and the wrong one."""
+    e = LEDGER.entry("increment_from_the_enzyme_over_the_backbone")
+    assert e.direction.name == "CEILING", "a negative result bounds from above, it does not floor"
+    assert e.lo == 0.0 and 0.35 < e.hi < 0.50, "the ceiling is the detectable bound, not nil"
+    assert "says nothing below it" in e.transfer_note or "SAYS NOTHING BELOW IT" in e.transfer_note
+    # and what survives: the model credits the agent ABOVE the bound, where the study had power
+    assert e.hi < 0.64, (
+        "the point of the bound is that the model's credited value sits above it; if the model "
+        "ever drops below the bound, this agent stops being contradicted and must be re-graded")

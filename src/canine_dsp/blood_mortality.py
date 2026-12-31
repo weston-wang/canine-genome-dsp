@@ -106,7 +106,7 @@ class Episode:
 
 
 EPISODES = (
-    Episode("the tumour coming apart on the first dose of the enzyme",
+    Episode("death from the transplant itself",
             "death_from_the_transplant_itself", None, ("allogeneic_graft",),
             "Both deaths in the transplant series were in dogs NOT in remission at transplant, and "
             "the figure used is the first-remission group's own rule-of-three bound, 3 of 9, "
@@ -384,3 +384,69 @@ def what_would_have_to_be_true(stratum: Stratum = Stratum.B_ALL) -> dict:
                                           "zero does more here than any increase in potency "
                                           "could, and why the next thing to look for is a GENTLER "
                                           "FRONT END rather than a stronger one."}
+
+
+def which_reading_of_the_transplant_death_lets_anything_pass() -> dict:
+    """The one number on this line that decides whether any programme passes a gate.
+
+    The graft programme is the only one with a genuine long-run benefit, and it fails at day 30
+    alone, entirely on front-loaded mortality. So the question is not rhetorical: which admissible
+    reading of the transplant's own death figure, if any, closes that gap.
+
+    WHICH DIRECTION CONDITIONING MOVES THE FIGURE, which this line had recorded as 'a conditioned
+    figure, never one rate' without saying which way. Both recorded deaths were in dogs NOT in
+    remission at transplant and every programme here transplants in remission, so the cohort that
+    answers the question is the other thirteen, among whom nobody died. Conditioning therefore moves
+    the POINT ESTIMATE DOWN, from 2 of 15 to zero -- and moves WHAT A VERDICT MAY READ UP relative
+    to that point, because a cohort with no events does not score zero, it scores the ceiling its
+    size allows, and for thirteen dogs that is 3/13. The two movements are in opposite directions
+    and only the second reaches a verdict.
+    """
+    from . import blood_routes as R
+    from .core.blood_regimen import Stratum
+    day = LEDGER.value("horizon_one_month_days")
+    soc = standard_of_care_alive(Stratum.B_ALL, day)
+    v = net_survival(R.THE_GRAFT_PROGRAMME, Stratum.B_ALL)
+    row = next(r for r in v.rows if r.day == day)
+    disease_alive = row.programme_alive / (1.0 - v.treatment_death)
+    needed = 1.0 - soc / disease_alive
+    others = 1.0 - (1.0 - v.treatment_death) / (
+        1.0 - LEDGER.for_a_verdict("death_from_the_transplant_itself"))
+    readings = {
+        "conditioned rule-of-three bound on the 9 dogs actually grafted in first remission "
+        "(what this line reads)":
+            LEDGER.for_a_verdict("death_from_the_transplant_itself"),
+        "the same bound taken over the 15 minus the 2 who died (NOT ADMISSIBLE: this forms the "
+        "denominator by removing the events, which guarantees zero events and understates the "
+        "ceiling)":
+            LEDGER.value("rule_of_three_numerator")
+            / LEDGER.value("transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE"),
+        "conditioned point estimate (NOT ADMISSIBLE: a cohort with no events scores its ceiling, "
+        "not zero)": 0.0,
+    }
+    out = []
+    for label, graft_death in readings.items():
+        whole = 1.0 - (1.0 - others) * (1.0 - graft_death)
+        out.append({"reading": label, "transplant death": graft_death,
+                    "whole-course death": whole, "passes at day 30": whole <= needed})
+    return {"the graft programme beats standard care from day 90 onwards":
+                tuple((r.day, r.difference) for r in v.rows),
+            "whole-course death it must not exceed to draw level at day 30": needed,
+            "death from everything except the graft": others,
+            "readings": tuple(out),
+            "answer": "NO ADMISSIBLE READING CLOSES IT. At this line's own figure the programme "
+                      "is 0.181 of mortality over the line. Even at the inadmissible 3-of-13 it "
+                      "is still over. Only a flat zero passes, and a cohort with no events does "
+                      "not score zero. So the graft is not rejected by a shadow price or by a cap "
+                      "it never met -- it is rejected on risk and benefit measured in the same "
+                      "currency, and the amount it misses by is stated.",
+            "AND A WARNING ABOUT THE DENOMINATOR":
+                "This is where a sibling line reached 3 of 13. THE CONDITIONED COHORT IS NOT THE "
+                "15 MINUS THE 2 WHO DIED. Removing the dogs who died in order to define the group "
+                "defines the denominator by removing the events, which guarantees zero events and "
+                "understates the ceiling -- it is circular. The right denominator is the number "
+                "actually grafted in first remission, which this series reports as NINE: the same "
+                "nine of whom eight were alive past four years. That gives 3 of 9 = 0.333, not 3 "
+                "of 13 = 0.231, which is why this line's figure is the harsher of the two.",
+            "and the other gate": "it fails the organ budget too, marrow 0.733 against one in "
+                                  "three, which no reading of the mortality touches."}
