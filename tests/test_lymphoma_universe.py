@@ -2144,7 +2144,8 @@ def test_every_site_the_disease_occupies_is_in_the_record_and_the_uncomputed_one
     # what every other number reads from and one row lets one reason cover the other. Two were split: liver from spleen, and
     # skin-as-a-site from cutaneous lymphoma as its own entity.
     assert "liver (stage IV)" in SI.SITES and "spleen (stage IV)" in SI.SITES
-    assert not any(" and " in k for k in SI.SITES)
+    # " and " is allowed only where it names ONE compartment's two tissues ("vitreous and retina"), never two organs.
+    assert not any(" and " in k for k in SI.SITES if k != "intraocular (vitreous and retina)")
     assert SI.SITES["cutaneous T-cell lymphoma (a different entity, out of scope)"]["if_it_were_in_scope"]
 
     # The eye is CLOSED on local evidence but NOT yet computed per agent; it must say both.
@@ -2152,12 +2153,22 @@ def test_every_site_the_disease_occupies_is_in_the_record_and_the_uncomputed_one
     assert eye["closes"] and "not_scored_yet" in eye and eye["closure"]
     assert e["closed_but_not_computed"] == ["intraocular (vitreous and retina)"]
 
-    # The testis is the one site with no therapy found, and it must NOT be recorded as closed.
-    assert e["open"] == ["testicular"]
-    assert SI.SITES["testicular"]["closure"] is None and SI.SITES["testicular"]["flagged"]
+    # Section M.50. The testis was the one site with no therapy found; it is now NOT APPLICABLE under the neutered-patient
+    # assumption, which is a THIRD mark and not a closure -- so the test is that it is not in `open` AND not in `closed`,
+    # and that the entire-dog answer is kept on the record rather than deleted along with the row's status.
+    assert e["open"] == []
+    assert "testicular" in e["not_applicable"] and "testicular" not in e.get("closed", [])
+    assert SI.SITES["testicular"]["closes"] is None
+    assert SI.SITES["testicular"]["not_applicable_because"]
+    assert "21646602" in SI.SITES["testicular"]["closure_if_the_patient_were_entire"]
 
-    # Every site carries either a closure or an explicit flag; none is silently absent.
+    # Every site carries either a closure, an explicit flag, or a written not-applicable reason; none is silently absent.
+    # The third branch is section M.50's point: NOT APPLICABLE must be ARGUED, not merely marked, or it becomes a way to
+    # retire a site by asserting it away.
     for name, v in SI.SITES.items():
+        if v["status"] is SI.NOT_APPLICABLE:
+            assert v["closes"] is None and v["not_applicable_because"], name
+            continue
         assert v["why"], name
         assert v["closes"] or v.get("flagged"), name
         if v["status"] in (SI.CLOSES_LOCALLY,):
