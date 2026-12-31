@@ -86,5 +86,13 @@ WHAT_THE_CLEARING_OBJECTIVE_RECOMMENDS = {
                             "extrapolation of the agent the whole verdict rests on, and changing "
                             "it moves every stored figure. Reported as what the clearing "
                             "objective picks, with that flag.",
+    "DECIDED_2026_12_31": "72 weeks STAYS the recorded programme; 104 weeks is carried beside it "
+                          "as a documented alternative. When margin trades against confidence "
+                          "the standing preference on this project is confidence, and 104 leans "
+                          "harder on the weakest evidence on the line.",
+    "the_gain_is_real_and_available": "if evidence for this drug at a longer duration improves, "
+                                      "104 weeks moves the every-dog-clears boundary from about a "
+                                      "13-day doubling time to about 18 inside the same toxicity "
+                                      "gate. Do not rediscover it; it is here.",
     "starting_after_the_chemotherapy_block": "worse at every course length on this objective.",
 }

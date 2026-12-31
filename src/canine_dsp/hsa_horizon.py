@@ -439,7 +439,13 @@ def grid() -> list:
 
 
 def search(n: int = 3000, seed: int = 41) -> list:
-    """Every schedule through BOTH gates. Returned best first among those that pass toxicity."""
+    """Every schedule through BOTH gates. Returned best first among those that pass toxicity.
+
+    THE OBJECTIVE IS CLEARING, AND THAT IS THE PROPERTY TO PROTECT: schedules are ranked on the
+    share whose tumour reaches ZERO ("cleared"), never on a margin. A margin objective cannot see
+    an agent whose value is on the clock (hsa_objective). tests/test_hsa_objective.py fails if
+    this ranking stops reading "cleared".
+    """
     params = draw(n, seed)
     rows = []
     for s in grid():

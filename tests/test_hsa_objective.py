@@ -22,3 +22,23 @@ def test_the_stored_recommendation_is_not_silently_changed():
     from canine_dsp import hsa_horizon as H
     assert H.RECOMMENDED.activator_weeks == 72
     assert "not_wired_in_and_why" in J.WHAT_THE_CLEARING_OBJECTIVE_RECOMMENDS
+
+
+def test_the_schedule_search_ranks_on_clearing_and_never_on_a_margin():
+    """The property that protects this line from the margin-objective defect."""
+    import ast
+    import inspect
+    from canine_dsp import hsa_horizon as H
+    tree = ast.parse(inspect.getsource(H.search))
+    sorts = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and getattr(n.func, "attr", "") == "sort"]
+    assert len(sorts) == 1
+    key_src = ast.unparse(sorts[0])
+    assert "cleared" in key_src and "margin" not in key_src
+    assert "margin" not in {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+
+
+def test_the_alternative_is_recorded_with_its_gain_and_the_decision():
+    w = J.WHAT_THE_CLEARING_OBJECTIVE_RECOMMENDS
+    assert "72 weeks STAYS" in w["DECIDED_2026_12_31"]
+    assert "Do not rediscover" in w["the_gain_is_real_and_available"]
