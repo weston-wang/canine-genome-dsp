@@ -1,3 +1,26 @@
+# WHAT "CLOSED" MEANS ON THIS LINE
+
+**A route is closed at a site if and only if the tumour cells at that route and site reach zero, on
+or before the day of the last dose, in a dog that survives the treatment.**
+
+All three parts must hold: **zero cells**, **inside the course**, **the dog survives**. Nothing else
+counts. In particular these are **not** closures, however well evidenced: a kill rate that beats the
+growth rate; an arrest; a mitigation of the consequence (a fracture prevented is not a cell removed);
+a longer survival or a better response share; and reach. Under an open route two notes may be kept,
+because they direct opposite work, and neither is a kind of closure: **not reachable** (no agent can
+touch those cells, so the answer is a new agent) and **not deep enough** (the mechanism works and the
+course ends too soon, or no depth was ever derived).
+
+Wes, 2026-12-31: *"to me they should be the same thing, because if a therapy doesnt kill enough is a
+therapy that didnt work right?"* Stated in code in `hsa_what_closed_means`.
+
+**Current count under this definition:** zero cells closed unconditionally. Of 143 previously marked
+closed, 83 are closed in 0.568 of dogs (0.775 on the pessimistic persistence reading), 40 rest on two
+drugs that are in the programme and of which one already has a derived depth, and 20 are closed in the
+old matrix by an agent the programme no longer contains.
+
+---
+
 # Spleen line status
 
 ## READ THIS FIRST (2026-12-31, latest)
@@ -5447,3 +5470,60 @@ are not a separate problem: already on record, a bone micrometastasis is cleared
 programme in the same share of the space as a liver or lung one, so bone's cells sit with the 83 at
 0.568 and bone's event row is a mitigation inside the survival calculation. The partial mark was right
 for a reason this definition sharpens rather than overturns.
+
+### What the record already settles about each closer, and a correction to my own report (2026-12-31)
+
+Wes: *"i know some of the drugs numbers have real evidences, make sure to search all commit history
+and files to check if thats the case, if so, make sure you dont end up coming back to the same
+question again."* He was right. My report that four drugs had a rate and no depth was re-raising
+settled work. `hsa_agent_models` names the commit that settled each.
+
+- **Lomustine — settled, commit `99cb75a`.** It has a derived kill in per-day units by **two
+  independent routes that overlap**: 0.0445/day from a canine response rate (46% of 59 dogs, PMID
+  17338159) and 0.0206–0.0455/day from regrowth data (PMID 19453368). That is the first cross-check on
+  this line between two canine measurements of one drug. Its recorded weakness is that the credited
+  value sits at the top of the implied band. My claim that it had no depth was wrong.
+- **Losartan, the kinase pair, anti-RANKL — settled, commit `3e31013`**, whose own words are "three
+  remain unpriced by declaration, each left in a `closed_by` list after being dropped from the
+  programme". So these are not modelling gaps. Routes 6 and 15, twenty cells, are closed in the matrix
+  by an agent the programme no longer contains — a **stale `closed_by`**, which is a different and
+  worse problem than a missing kill rate.
+- **Temozolomide — genuinely open**, and the only one of the four. Its harms are priced (`3e31013`:
+  gut 0 of 12, PMID 25382434; marrow 1 of 21 as a ceiling, PMID 17696856). Its depth is not, and a
+  search for a cell-level measurement in this tumour returns nothing. One derivation outstanding, not
+  four.
+
+So the 60 are two different problems: **40 cells** on two drugs that are in the programme, one of them
+already derived; and **20 cells** with no closer in the programme at all.
+
+### Maintenance after the clearing course, enumerated as an axis (2026-12-31)
+
+**It does not change the count, and the reason is general.** This line already runs maintenance: the
+brake runs 730 days, longer than the activator's 504. Forcing it to zero takes the cleared share from
+0.649 to 0.551, so as given it is worth about 0.098. **Extending it to 3, 5 or 10 years leaves the
+cleared share unchanged at 0.65**, and at 10 years the budget fails on bladder. The window is not the
+binding constraint: the median cleared dog reaches zero on day 554 against a last dose on day 843, so
+289 days of window are already unused. Maintenance helps a line whose dogs run out of course before
+they run out of tumour. This line's failures are dogs whose kill never goes net-negative at all, which
+no course length fixes.
+
+**Reported both ways on the readout class, as asked.** The brake is an arrest whose effect size comes
+from a survival time ratio (Lana 2007), a forbidden readout for a depth of kill. In the arithmetic it
+legitimately lengthens the interval in which the activator's kill is net-negative, so the 0.098 is
+real; on the strict reading it rests on evidence that licenses no depth. **A year of daily exposure is
+representable** and is already charged: eight harm rows are per dog-day and scale with days given.
+
+### The forward path is not dropped (2026-12-31)
+
+Wes: *"i need to make sure you didnt drop the forward path somehow."* Tonight's tightening could have
+deleted it silently, because a buildable agent has no measurement of cells lost by construction. It is
+kept as a **second track that cannot move the in-hand count**. Three live candidates, each with its
+basis, readout class and what it would close: the epigenetic inhibitor (response-derived), the alpha
+radioligand (time-derived), and — new tonight — a **dual PI3K/mTOR inhibitor with a cell-level
+measurement in this tumour and species**. According to PubMed, IC50 about 0.3 µM across three canine
+lines with caspase and annexin-V apoptosis in the same cells and additive effect with doxorubicin
+(Pyuen 2018, [DOI](https://doi.org/10.1371/journal.pone.0200634)). It would cover the cells the dropped
+kinase pair was credited with, on a measured basis. Its readout is borderline and reported both ways: a
+proliferation IC50 is not an LC50, but the apoptosis evidence in the same cells is a cytotoxicity
+readout. Six earlier candidates that fell out are listed with their reasons, and a test fails if the
+forward list empties or a candidate is dropped without one.
