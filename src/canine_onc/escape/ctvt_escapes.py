@@ -55,10 +55,17 @@ _OCULAR = "PMID:25888603"    # Komnenou 2015, Vet Rec, extragenital/ocular CTVT 
 _TXN = "PMID:42001618"       # Lopez-Valbuena 2026, Res Vet Sci, vincristine-response transcriptomics
 
 
-def _remission_claim(name: str, statement: str) -> Claim:
-    """A closure grounded on the MEASURED complete-remission outcome."""
+def _remission_claim(name: str, statement: str, source: str = _VCR) -> Claim:
+    """A closure grounded on the MEASURED complete-remission outcome.
+
+    `source` exists because report 482 found this claim asserting the 2026
+    transcriptomic finding while its provenance cited only the remission trial:
+    the transcriptomics PMID sat in the adjacent `closing_mechanism` string.
+    A claim must carry every source its own statement rests on, because an
+    audit that reads provenance alone cannot see the neighbouring field.
+    """
     return Claim(name, statement,
-                 Provenance(Grade.MEASURED, source=_VCR,
+                 Provenance(Grade.MEASURED, source=source,
                             note="complete clinical remission in 100/100 dogs directly evidences "
                             "that this survival route is not operative in the immunocompetent host"),
                  tags=("often_misreported",))
@@ -118,7 +125,8 @@ def ctvt_ledger() -> ClosureLedger:
                                       "Vincristine achieves complete remission in the large majority; "
                                       "P-gp-mediated resistance is a documented but uncommon exception, and "
                                       "2026 transcriptomics link the resistant minority to XPO1/stress-"
-                                      "adaptation gene upregulation."),
+                                      "adaptation gene upregulation.",
+                                      source=_VCR + "+" + _TXN),
                      sites_open=("rare-P-gp-vincristine-resistant-cases",
                                  "XPO1/GNG4/KCNJ3-high-resistant-transcriptome")),
         RouteClosure(_U["L2"], ClosureStatus.CLOSED,

@@ -19271,7 +19271,12 @@ def test_report_144s_last_unenforced_bound_was_closed_by_report_188() -> None:
     # the first full run, as it is meant to: the declared count grows, the unenforced count does
     # not. The bound is enforced -- it is compared against the product the corner requires in
     # the_product_requirement() and is the lower limit of monte_carlo_the_product()'s index span.
-    assert census["numeric_bounds_declared"] == 25
+    # 26 since report 480 declared TREATMENT_MORTALITY_BUDGET, the mortality ceiling the hard
+    # toxicity gate decides against. "BUDGET" is in BOUND_WORDS, so the detector caught it on the
+    # first full run, as designed. It is enforced in two places: GateOutcome.__post_init__ refuses a
+    # budget outside (0, 1), and gated_verdict compares the composed mortality against it. The
+    # declared count grows, the unenforced count does not.
+    assert census["numeric_bounds_declared"] == 26
     assert census["unenforced"] == 0
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19415,8 +19420,10 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     # Report 188 enforced report 139's cap: 21/21/0. Report 224 declared three more and the
     # detector caught one of them unenforced on the first full run; it is now carried, so 24/24/0.
     # 25 since report 248's INDEX_FACTOR_SWEEP_FLOOR; enforced, so 25/25/0.
-    assert decision["n_numeric_bounds"] == 25
-    assert decision["n_enforced"] == 25
+    # 26 since report 480's TREATMENT_MORTALITY_BUDGET; enforced in GateOutcome.__post_init__ and
+    # compared in gated_verdict, so 26/26/0. The unenforced count is still the invariant.
+    assert decision["n_numeric_bounds"] == 26
+    assert decision["n_enforced"] == 26
     assert decision["n_unenforced"] == 0
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -54770,3 +54777,180 @@ def test_report_479_the_report_dataset_carries_the_harm_without_inventing_it() -
             assert 0.0 < row["treatment_mortality"] < 0.10
             assert row["break_even_tail_days"] > row["lethal_window_days"]
     assert sum(1 for r in rows if r["needs_repeat_anaesthesia"]) == 41
+
+
+# ---------------------------------------------------------------------------
+# Report 480 -- the toxicity budget is a gate on the decision path
+# ---------------------------------------------------------------------------
+
+
+def test_report_480_treatment_harm_now_reaches_a_decision_module() -> None:
+    """The defect report 480 repairs: harm was imported by reporting modules only.
+
+    This is the structural assertion, not a number. ``the_decision_path_is_gated_on_harm`` must
+    import the harm machinery AND the verdict machinery, because the whole point is that the two
+    had never met. It is read from the AST rather than from a text scan, which is this
+    repository's own rule after reports 476 and 477.
+
+    NOTE on the lookup: ``canine_onc.escape.<name>`` resolves to the FUNCTION of that name, because
+    the package re-exports it over the submodule attribute. The module objects must come from
+    ``sys.modules``. That shadowing is a live trap in this package and the test documents it.
+    """
+    import sys
+
+    importlib.import_module("canine_onc.escape.the_decision_path_is_gated_on_harm")
+    importlib.import_module("canine_onc.escape.the_verdict_path_now_carries_the_arm")
+    gate = sys.modules["canine_onc.escape.the_decision_path_is_gated_on_harm"]
+    verdict = sys.modules["canine_onc.escape.the_verdict_path_now_carries_the_arm"]
+
+    def imported_modules(module: object) -> set[str]:
+        tree = ast.parse(inspect.getsource(module))  # type: ignore[arg-type]
+        return {
+            node.module
+            for node in ast.walk(tree)
+            if isinstance(node, ast.ImportFrom) and node.module
+        }
+
+    gate_imports = imported_modules(gate)
+    assert "canine_onc.escape.treatment_harm" in gate_imports
+    assert "canine_onc.escape.the_verdict_path_now_carries_the_arm" in gate_imports
+    assert "canine_onc.escape.modality_toxicity_catalogue" in gate_imports
+
+    # And the path it gates still charges nothing itself, which is why the gate has to exist at all
+    # rather than being folded into closure_verdict.
+    assert not any("treatment_harm" in m for m in imported_modules(verdict))
+    assert "harm" not in inspect.signature(verdict.closure_verdict).parameters
+
+
+def test_report_480_an_undetermined_cost_is_not_survivable() -> None:
+    """The gate's defining rule. ``GateOutcome`` refuses the contradiction at construction."""
+    from canine_onc.escape import GateOutcome
+
+    with pytest.raises(ValueError, match="undetermined cost"):
+        GateOutcome(
+            disease="lymphoma",
+            closed=True,
+            survivable=True,
+            mortality=None,
+            budget=0.10,
+            lethal_window_days=100.0,
+            break_even_tail_days=None,
+            unpriced=("something",),
+            arms_priced=0,
+            arms_total=1,
+        )
+
+
+def test_report_480_nothing_passes_the_gate_and_the_budget_is_not_why() -> None:
+    """0 of 22 at every budget, and the count does not move across the sweep.
+
+    The second half matters more than the first: a result that moved with the budget would be a
+    result about the budget. It does not move, because every row is undetermined.
+    """
+    from canine_onc.escape import the_decision_path_is_gated_on_harm
+
+    got = the_decision_path_is_gated_on_harm()
+    assert got["rows"] == 22
+    assert got["closed_before_the_gate"] == 22
+    assert got["passing_the_gate_at_default_budget"] == 0
+    assert set(got["passing_by_budget"].values()) == {0}
+    assert got["the_budget_is_not_what_decides_it"] is True
+    assert got["rows_with_a_determined_cost"] == ()
+    assert set(got["verdicts"].values()) == {"CLOSED_BUT_COST_UNDETERMINED"}
+    assert len(got["unpriced_arms_blocking_each_row"]) == 22
+
+
+def test_report_480_the_short_circuit_agrees_with_the_computation() -> None:
+    """``gated_verdict(closed=...)`` must reproduce what ``closure_verdict`` returns.
+
+    The short circuit exists only so a budget sweep does not re-run the Monte Carlo. If it ever
+    disagreed with the computation it would be exactly the defect report 469 repaired.
+    """
+    from canine_onc.escape import closure_verdict, gated_verdict
+
+    for disease in ("ctvt", "osteosarcoma"):
+        computed = closure_verdict(disease)
+        assert gated_verdict(disease).closed == computed
+        assert gated_verdict(disease, closed=computed).closed == computed
+
+
+def test_report_480_seven_forward_arms_appear_in_every_row() -> None:
+    """The arm sets are templated even though reports 473-475 de-templated the routes."""
+    from canine_onc.escape import the_forward_block_is_identical_in_every_row
+
+    got = the_forward_block_is_identical_in_every_row()
+    assert got["rows"] == 22
+    assert got["distinct_arms"] == 71
+    assert got["arms_in_every_row_count"] == 7
+    assert got["every_universal_arm_is_a_forward_proposal"] is True
+    # Every universal arm is also unpriced for harm, which is why the gate is undetermined
+    # everywhere rather than in a few rows.
+    assert len(got["of_those_unpriced_for_harm"]) == 7
+    assert "FORWARD radiotherapy-primed autologous NK transfer" in got["arms_in_every_row"]
+
+
+def test_report_480_one_arm_carries_twelve_of_the_twenty_two_rows() -> None:
+    """Recomputed, not quoted. A reduced sweep keeps the test inside a sensible runtime."""
+    from canine_onc.escape import what_rests_on_the_adoptive_transfer_arm
+
+    got = what_rests_on_the_adoptive_transfer_arm(scales=(1.0, 0.9, 0.5))
+    assert got["closed_as_shipped"] == 22
+    assert got["closed_without_the_arm"] == 10
+    assert got["rows_the_arm_carries"] == 12
+    assert got["kill_per_day"] == 0.095
+    assert got["kill_per_day_is_modelled"] is True
+    assert got["closed_by_potency_scale"] == {"1.00": 22, "0.90": 20, "0.50": 14}
+    flags = got["closed_by_flag_flipped"]
+    # The two that carry half the rows, and the one that carries nothing: the missing-self claim
+    # is the strongest antigen-independence argument in the package and it is NOT load-bearing.
+    assert flags["defeated_by_chemo_resistance=True"] == 11
+    assert flags["defeated_by_plasticity=True"] == 11
+    assert flags["defeated_by_antigen_loss=True"] == 22
+    assert set(got["the_two_flags_that_carry_it"]) == {
+        "defeated_by_chemo_resistance=True",
+        "defeated_by_plasticity=True",
+    }
+
+
+def test_report_480_the_registry_verdict_did_not_move() -> None:
+    """Adding a gate must not touch the published number. Pinned exactly as report 476 pinned it."""
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+
+    closed = partial = open_ = 0
+    for cancer in available_cancers():
+        for ledger in ledgers_for(cancer):
+            assert ledger.is_closed() is False
+            total = len(list(ledger.closures))
+            o = len(list(ledger.open_routes()))
+            p = len(list(ledger.partial_routes()))
+            open_ += o
+            partial += p
+            closed += total - o - p
+    assert (closed, partial, open_) == (43, 63, 165)
+
+
+def test_report_480_every_decided_arm_is_mapped_or_the_row_names_it() -> None:
+    """No arm may be silently free. An arm absent from the map is UNPRICED, never zero-cost."""
+    from canine_onc.escape import arm_harm_coverage, wired_program_arms
+    from canine_onc.escape.the_decision_path_is_gated_on_harm import DECIDED_ARM_MODALITIES
+    from canine_onc.escape.the_verdict_path_now_carries_the_arm import PROGRAM_ARM_SETS
+
+    for disease in sorted(PROGRAM_ARM_SETS):
+        coverage = arm_harm_coverage(disease)
+        for arm in wired_program_arms(disease):
+            if arm.name not in DECIDED_ARM_MODALITIES:
+                assert arm.name in coverage["unpriced"], (
+                    f"{disease}: {arm.name} is neither mapped nor named as unpriced"
+                )
+        assert coverage["arms_total"] == len(wired_program_arms(disease))
+
+
+def test_report_480_the_two_verdicts_document_exists_and_names_the_published_one() -> None:
+    """The record must say which boolean answers which question, and which one is published."""
+    doc = pathlib.Path(__file__).resolve().parents[1] / "docs" / "THE_TWO_VERDICTS.md"
+    text = doc.read_text(encoding="utf-8")
+    assert "This is the published number" in text
+    assert "43 CLOSED, 63 PARTIAL, 165 OPEN" in text
+    assert "CLOSED_BUT_COST_UNDETERMINED" in text
+    # Both decision paths must be named by their import path, so a reader can run either.
+    assert "registry" in text and "closure_verdict" in text

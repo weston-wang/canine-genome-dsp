@@ -223,9 +223,10 @@ def canine_oral_scc_ledger() -> ClosureLedger:
             "none: the intended closure (elective nodal irradiation) is itself associated with "
             "shorter survival",
             Claim("oralscc-nodal",
-                  "In 98 dogs, both lymph node metastasis and the use of elective nodal "
-                  "irradiation were associated with shorter progression-free and overall "
-                  "survival.",
+                  "In a cohort of 98 dogs of which only 18 had oral squamous cell carcinoma "
+                  "(37 melanoma, 43 soft tissue sarcoma), both lymph node metastasis and the "
+                  "use of elective nodal irradiation were associated with shorter "
+                  "progression-free and overall survival.",
                   Provenance(Grade.MEASURED, source=_SBRT,
                              note="a measured negative on the closing strategy itself; the "
                              "association with ENI may be confounded by indication, which the "

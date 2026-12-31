@@ -1,5 +1,17 @@
 """The verdicts are computed here, not asserted, and the arm sets come out of the probe scripts.
 
+THIS IS NOT THE PUBLISHED VERDICT. READ ``docs/THE_TWO_VERDICTS.md`` FIRST.
+------------------------------------------------------------------------
+``closure_verdict`` answers *does a designed programme's simulation traverse any escape route*. The
+REGISTRY conjunction (``registry.ledgers_for(c)`` then ``ClosureLedger.is_closed()``) answers *given
+the programme a veterinary oncologist would actually give today, is every route closed on canine
+evidence*, and THAT is the number the pull request, the status doc and the public report carry:
+43 CLOSED / 63 PARTIAL / 165 OPEN, no cancer closed today. The two are opposite on all twenty-two
+rows and both have been called "the verdict" in this record. The rule below -- "on disagreement the
+computation wins" -- is about this path versus the CONSTANTS eleven reports published FOR THIS PATH.
+It is not a rule for overriding the registry. Report 480 adds a third: the same programme under a
+hard toxicity gate, which 0 of 22 pass.
+
 Report 469. Reports 466, 467 and 468 reported closures as named constants and their tests checked
 those constants. The computations behind them were real, but they ran in probe scripts outside the
 package, so the repository recorded a CLAIM about a verdict rather than a verdict. That is report

@@ -15412,3 +15412,152 @@ open but answerable with components licensed for dogs today, 44 open and needing
 The last two are different problems — adoption against pharmacology. Hemangiosarcoma and histiocytic
 sarcoma have all ten of their escapes in must-build; eight cancers have none; CTVT has no open
 routes at all. Verdict unchanged: 43 CLOSED / 63 PARTIAL / 165 OPEN.
+
+## The goals this branch was given (the user's words, recorded 2026-12-30)
+
+Recorded here because they were nowhere in the repository. The branch ran for 615 commits with no
+`CLAUDE.md` and no record of the criteria it was being graded against, so every reset thread
+reconstructed them. They are standing instructions, not history.
+
+- **2026-12-29, the goal that produced reports 440–479:** *"start with leukemia and multiple myeloma,
+  do not stop until all 12 remaining are complete."* Met: the twelve templated universes were replaced
+  (reports 472–475) and the twelve empty forward arms filled (report 476).
+- **On reading the disease branches:** *"The instruction was to read the other branch carefully because
+  it closed everything"* (recorded in the report 403 commit). The compartment model, the leptomeningeal
+  figure and the delivery conclusion all came in that way and are credited at their call sites.
+- **On the open set, repeatedly:** *"treat each OPEN route as a wrong-combination problem and look
+  again"*, and *"keep pushing the open ones, get creative."*
+- **The whole-programme bar:** every mechanism and every escape closed by real data **or** a rigorous
+  model, potency and toxicity both considered; durable response meaning years rather than months;
+  reported in layman's terms. *"I'm not asking if it's been demonstrated, I know it's not"* and
+  *"I'm okay with no specific data but if scientifically sound."*
+- **The six standing instructions of 2026-12-30** — hard whole-course toxicity gate, priors and a Monte
+  Carlo sweep instead of a call for a measurement, never a flat prior on an unmeasured event rate,
+  search across axes rather than drug names, search in Asian languages as well as English, and
+  buildable-not-theoretical — are quoted in full in `CLAUDE.md`. Two of them are **unmet on this branch**
+  as of this entry: no non-English search has ever been run here, and report 437 answers its two worst
+  rows with an experiment to perform rather than a swept prior.
+
+## Report 480 — the toxicity budget becomes a gate, and nothing passes it
+
+`treatment_harm` was imported by two reporting modules and **zero decision modules**;
+`closure_verdict` has no harm term and its own docstring says the lattice *"charges no procedural
+mortality"*. So reports 471 and 479 priced the cure and never spent the price. That is report 466's
+defect — built, graded, tested, absent from the decision — for the third time, and it is recorded as
+instance 3 rather than as a discovery.
+
+`the_decision_path_is_gated_on_harm` makes the gate a conjunction: a row passes iff it is CLOSED **and**
+SURVIVABLE, where an **undetermined cost is not survivable**. The mortality budget is a parameter and is
+swept rather than chosen.
+
+**Result: 0 of 22 pass, at every budget from 5% to one in three.** The budget is not what decides it. All
+twenty-two are `CLOSED_BUT_COST_UNDETERMINED`, a third verdict that is **not** a synonym for OPEN, and the
+cause is structural: `the_forward_block_is_identical_in_every_row` measures that **seven arms appear in all
+twenty-two decided sets and every one is a FORWARD proposal** with no canine safety series — a CNS-penetrant
+small molecule, an autophagy blocker, a GPX4 inhibitor, a non-substrate cytotoxic, quadruple checkpoint
+blockade, radiotherapy-primed autologous NK transfer and a triple adhesion blocker. Reports 473–475
+de-templated the **routes**; the **arm sets** were never audited for the same defect and carry it.
+
+`what_rests_on_the_adoptive_transfer_arm` recomputes what that costs rather than quoting it: the wired
+verdict is **22 of 22** with the NK arm and **10 of 22** without it, so **one arm carries twelve rows**. Its
+0.095/day is MODELLED from an in-vitro ceiling in ten uncontrolled dogs (PMID:29254507). Scaling it: ×0.90
+gives 20, ×0.80 gives 19, ×0.50 gives 14. Flipping one of its asserted properties: `quiescent_retention`
+0.50 and `defeated_by_antigen_loss` cost nothing, `adherent_retention` 0.50 gives 18, `cns_access` 0.05
+gives 14, and **`defeated_by_chemo_resistance` or `defeated_by_plasticity` each give 11**. Those two
+booleans are justified by code comments, and nothing in this package grades a flag — only a rate.
+
+Verdict unchanged where it was already published: 43 CLOSED / 63 PARTIAL / 165 OPEN, no cancer closed
+today. `docs/THE_TWO_VERDICTS.md` now states which of this branch's verdicts answers which question,
+because the record had been calling two opposite booleans by one name.
+
+## Report 481 — what came back from the disease lines (2026-12-31)
+
+The three disease lines read this branch's per-disease dossiers (`docs/platform_view/`, generated by
+`tools/platform_dossier.py`; the 22 cannot be split into per-disease branches and
+`docs/platform_view/WHY_THE_PACKAGE_DOES_NOT_SPLIT.md` measures why). Three things came back.
+
+**1. This branch contributed one escape route.** Both the histiocyte and the spleen line found that the
+single route in this enumeration they did not already carry is **metabolic dependency escape**, and both
+are adding it. That is the enumeration paying for itself.
+
+**2. This branch has one defect they found that it had not found itself.** The allogeneic graft arm for
+histiocytic sarcoma inherits `cns_access = 0.90` from the leukemia graft arm. Brain-resident microglia are
+yolk-sac-derived and self-renewing, so replacing marrow does not replace the cell of origin in the brain,
+and the replacement argument that licenses the arm does not reach the intracranial site. **Substituting
+0.00 for that one field flips `closure_verdict('histiocytic_sarcoma')` from True to False** — it is the
+field that closes the row. Histiocytic sarcoma is the only one of the 22 carrying the arm, so the error does
+not propagate. The published conjunction does not move: that row is already 10 of 10 OPEN, and this makes a
+route more firmly open. See report 481; the correction is specified and deliberately not applied.
+
+**3. Three limitations were confirmed from outside.** Both lines independently reported the same three,
+each of which this branch's own missing-list already names: no non-English literature has ever been searched
+here; harm is priced for only a small minority of arms, so the gate returns an undetermined cost; and the
+`Arm` dataclass has no dose, schedule, duration or route field, so **delivery cannot be an axis at all**.
+The third is the one that bites, because delivery is the lever whenever the toxicity budget rather than
+potency is binding.
+
+Nothing was merged in either direction. The lines stay independent, to be converged later.
+
+## Report 482 — the citation audit, and the reason it does not move the numbers (2026-12-31)
+
+Asked to check that every number in use has backing. 70 of the 78 numeric PMID-sourced claims behind
+route statuses were checked against their papers.
+
+**21 of 70 carry a defect (30%), and not one errs against the programme.** Eleven are
+mis-attributions: a second figure from a different paper appended to a claim citing one PMID, with no
+label — two were traced to their real source inside this same package. Four present a single case
+report or a two-case series without saying so. Four omit a death, a toxicity or a censoring rate the
+paper reports. One contradicts its source outright (`pulmonary/L1`: "all dogs survived to discharge"
+against the paper's 29 of 30). One asserts a mechanism the trial did not measure. **Nothing is
+fabricated** — every PMID resolves, every paper is on-topic, and the first figure in a claim is
+almost always verbatim-correct. Many claims are scrupulous, carrying deaths, confounds and null
+results faithfully; the failure is an unlabelled-append habit, and the package already uses the
+correct labelling convention elsewhere.
+
+**109 of 271 routes carry no evidence object at all — but all 109 are OPEN**, so every CLOSED and
+every PARTIAL route has one. That is a documentation gap in the conservative direction, not an
+unsupported success claim.
+
+**Four routes, all of them the L4 apoptosis-resistance row, carry a population outcome as mechanism
+evidence** (hemangiosarcoma, histiocytic sarcoma, osteosarcoma, urothelial). A survival or response
+figure for standard care would serve equally under any of the ten routes, so it is unfalsifiable as
+mechanism evidence and inflates how well-grounded the route list looks. Found by `project/spleen`.
+
+**Neither verdict moves when the claims are corrected, and this was proved rather than assumed.**
+`RouteClosure.status` is a stored field; `is_closed` reads `status` alone; `derived_route_status`
+never touches `Claim` or `evidence`. The published figure stays 43 CLOSED / 63 PARTIAL / 165 OPEN and
+the computed path is untouched. The evidence layer is documentation attached to hand-written
+verdicts, which is exactly why a 30% defect rate and "0 citation defects" are both true. The repair
+is to make a status a function of its graded claims; a better citation audit would not reach it.
+
+## Report 483 — the audit's own count retracted, and the five corrections applied
+
+Report 482's "21 of 70 defective" is withdrawn in favour of **5 of 70**. The audit read two
+fields of a five-field record. Detail and the per-claim table are in
+`reports/483_the_audit_read_one_field_of_a_multi_field_record.md`.
+
+Corrections applied, each verified against the paper via PubMed:
+- `pulmonary_carcinoma/L1` — "all dogs survived to discharge" to "29 of 30" (PMID:36168280).
+- `lymphoma/L9` — Fc effector function to measured B-cell depletion, mechanism named as presumed
+  and unassayed (PMID:38662527). The only flagged claim carrying no qualifying note.
+- `oral_scc/L11` — denominator disclosed: 18 of 98 dogs had oral SCC (PMID:39478420).
+- `hepatocellular_carcinoma/L5` — 2 of 18 (11.1%) procedural deaths restored (PMID:42567185).
+- `ctvt/L1` — the transcriptomics source moved into the claim's own provenance (PMID:42001618).
+
+**Verdict after the corrections: 271 routes, 43 CLOSED / 63 PARTIAL / 165 OPEN, no ledger
+closed.** Unchanged, with four of five corrections making a claim worse.
+
+Unaffected and still standing: 109 routes carry no claim and **all 109 are OPEN**; and four
+routes carry a population outcome where a mechanism is required, all the L4 apoptosis row.
+
+## Report 484 — two screens from the disease lines; the second one found something
+
+- **Off-subject sources: zero.** 74 distinct PMIDs behind load-bearing claims, all real, 73 naming
+  a canine or veterinary subject. The exception (`osteosarcoma/L1`, PMID:24062304, J Biol Chem) is
+  cited for a molecular fact about carboplatin and graded DERIVED. Correct handling.
+- **Bound read as a value, in a route claim: zero.**
+- **Bound read as a value, in the arms: 57 of 63 arms**, flagged `rests_on_a_ceiling` and
+  discounted by nothing. Load-bearing, not inert: scaling only those arms takes the computed path
+  from 22 of 22 to 19 (x0.90), 13 (x0.75) and 6 (x0.50). Published verdict unchanged.
+- The general finding: this is report 482's defect in a second layer. A graded label that no
+  decision path reads. Detail in `reports/484_*.md`.

@@ -1,0 +1,1251 @@
+{
+ "diseases": {
+  "agasaca": {
+   "bar": 0.03,
+   "routes": [
+    "antigen-directed target escape",
+    "drug exposure at the anal sac and iliosacral nodes",
+    "hind-limb gait changes after nodal irradiation",
+    "iliosacral and sublumbar lymph nodes",
+    "immune evasion",
+    "local recurrence set by the margin",
+    "lymphovascular invasion and mitotic rate",
+    "metabolic dependency escape",
+    "paraneoplastic hypercalcaemia",
+    "perianal stromal support",
+    "proliferative signalling bypass",
+    "the cytotoxic arm has never been shown to work",
+    "the primary that nodal treatment does not touch"
+   ],
+   "sites": [
+    "adjuvant-arm-unresolved",
+    "distant-metastasis",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "incompletely-excised-disease",
+    "lumbosacral-neurotoxicity",
+    "mechanism-unknown",
+    "no-demonstrated-cytotoxic-benefit",
+    "nodal-metastasis-at-presentation",
+    "r1-excisions",
+    "refractory-hypercalcaemia",
+    "renal-consequences-unmeasured",
+    "the-local-modality-is-not-itself-durable-systemically",
+    "untreated-primary-tumour"
+   ],
+   "programs": [
+    "excision of the primary with iliosacral lymphadenectomy; adjuvant radiotherapy or stereotactic body radiotherapy to metastatic nodes"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 4,
+    "OPEN": 7
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "carboplatin",
+    "radiation to the sublumbar nodal chain",
+    "surgical excision with sublumbar nodal resection",
+    "toceranib"
+   ],
+   "priced": 1,
+   "arms_total": 11,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "cns_tumour": {
+   "bar": 0.03,
+   "routes": [
+    "antigen-directed target escape",
+    "geographic miss of a conformal plan",
+    "glioma, meningioma and pituitary tumour under one protocol",
+    "immune evasion in the cns",
+    "intraparenchymal location among organs at risk",
+    "metabolic dependency escape",
+    "peritumoural oedema and stromal support",
+    "progression after response",
+    "proliferative signalling bypass",
+    "radioresistance that more dose does not overcome",
+    "shrinking the tumour is not restoring the dog",
+    "the tumour is identified by an image, not a biopsy"
+   ],
+   "sites": [
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "escalation-is-not-the-lever",
+    "function-not-tracked-by-volume",
+    "local-progression",
+    "organ-at-risk-dose-limit",
+    "radiation-necrosis-risk",
+    "radioresistant-disease",
+    "steroid-attributable-improvement",
+    "subtype-misassignment",
+    "the-local-modality-is-not-itself-durable-systemically",
+    "unverified-histology"
+   ],
+   "programs": [
+    "definitive-intent fractionated or intensity-modulated radiotherapy, with corticosteroid medical management"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 3,
+    "OPEN": 7
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "intrathecal cytarabine",
+    "lomustine (CCNU)",
+    "stereotactic radiation to the intracranial mass",
+    "temozolomide"
+   ],
+   "priced": 1,
+   "arms_total": 11,
+   "modality": "radiotherapy",
+   "cns_site": false
+  },
+  "ctvt": {
+   "bar": 0.03,
+   "routes": [
+    "apoptosis resistance",
+    "clonal heterogeneity",
+    "drug-tolerant persister / relapse after remission",
+    "host microenvironment",
+    "immune evasion",
+    "metabolic dependency escape",
+    "metastatic reservoir",
+    "mitotic/microtubule target escape",
+    "p-glycoprotein / abcb1 drug efflux",
+    "parallel survival-pathway bypass"
+   ],
+   "sites": [
+    "immunosuppressed-host-progression",
+    "rare-metastatic-and-immunocompromised-hosts",
+    "rare-p-gp-vincristine-resistant-cases",
+    "xpo1/gng4/kcnj3-high-resistant-transcriptome"
+   ],
+   "programs": [
+    "vincristine monotherapy (weekly until remission)"
+   ],
+   "status": {
+    "CLOSED": 7,
+    "PARTIAL": 3,
+    "OPEN": 0
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "host allogeneic immune response",
+    "lomustine or doxorubicin salvage",
+    "radiation to a detectable lesion",
+    "vincristine sulphate"
+   ],
+   "priced": 1,
+   "arms_total": 11,
+   "modality": "drug",
+   "cns_site": false
+  },
+  "gastric_intestinal_carcinoma": {
+   "bar": 0.03,
+   "routes": [
+    "antigen-directed target escape",
+    "breed-level recurrence through the germline",
+    "carcinoma apoptotic threshold",
+    "diffuse-type disease progresses in weeks",
+    "drug exposure at the gastric mucosa",
+    "immune evasion in the gastric mucosa",
+    "metabolic dependency escape",
+    "metaplasia-dysplasia field in the gastric mucosa",
+    "occult disease at the time it would be curable",
+    "proliferative signalling bypass",
+    "transmural and serosal extension",
+    "two diseases under one diagnosis"
+   ],
+   "sites": [
+    "asymptomatic-disease",
+    "diffuse-subtype",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "dysplastic-field",
+    "late-onset-after-breeding-age",
+    "metaplastic-field",
+    "no-genetic-risk-marker",
+    "no-validated-biomarker",
+    "the-local-modality-is-not-itself-durable-systemically",
+    "time-to-act"
+   ],
+   "programs": [
+    "surgical resection where resectable; no canine-validated medical protocol is established"
+   ],
+   "status": {
+    "CLOSED": 3,
+    "PARTIAL": 2,
+    "OPEN": 7
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "carboplatin or 5-fluorouracil-class",
+    "segmental resection with anastomosis",
+    "toceranib"
+   ],
+   "priced": 0,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "hemangiosarcoma": {
+   "bar": 0.09,
+   "routes": [
+    "angiogenic / vegf bypass signalling",
+    "angiogenic microenvironment",
+    "apoptosis resistance",
+    "clonal heterogeneity",
+    "drug-tolerant persister / dormancy",
+    "early haematogenous metastatic reservoir",
+    "immune evasion",
+    "metabolic dependency escape",
+    "no recurrent druggable driver in standard care",
+    "p-glycoprotein / abcb1 drug efflux"
+   ],
+   "sites": [
+    "chemoresistant-and-disseminated-disease",
+    "durable-metastatic-control",
+    "median-os"
+   ],
+   "programs": [
+    "splenectomy + doxorubicin-based chemotherapy (standard of care)"
+   ],
+   "status": {
+    "CLOSED": 0,
+    "PARTIAL": 0,
+    "OPEN": 10
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "anti-angiogenic therapy (thalidomide class)",
+    "doxorubicin",
+    "dual independent-antigen therapeutic vaccine",
+    "metronomic cyclophosphamide/etoposide/piroxicam"
+   ],
+   "priced": 1,
+   "arms_total": 11,
+   "modality": "drug",
+   "cns_site": false
+  },
+  "hepatocellular_carcinoma": {
+   "bar": 0.02,
+   "routes": [
+    "a bleeding liver mass is four diseases at once",
+    "antigen-directed target escape",
+    "exposure and haemostasis cost their own complications",
+    "extrahepatic collateral arterial supply",
+    "hepatic stromal support",
+    "hepatocellular apoptotic threshold",
+    "immune evasion in the liver",
+    "massive disease and multilobar involvement",
+    "metabolic dependency escape",
+    "proliferative signalling bypass",
+    "regrowth after devascularisation or resection",
+    "well-differentiated against other malignant histology"
+   ],
+   "sites": [
+    "advanced-haemodynamic-support",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "follow-up-loss",
+    "haemangiosarcoma-fraction",
+    "haemorrhage",
+    "intraoperative-haemorrhage",
+    "local-regrowth",
+    "no-preoperative-discrimination",
+    "pneumothorax-from-exposure",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "hepatic lobectomy where resectable; transcatheter arterial embolisation where massive or non-resectable"
+   ],
+   "status": {
+    "CLOSED": 3,
+    "PARTIAL": 4,
+    "OPEN": 5
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "doxorubicin or gemcitabine",
+    "liver lobectomy",
+    "toceranib"
+   ],
+   "priced": 0,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "histiocytic_sarcoma": {
+   "bar": 0.19,
+   "routes": [
+    "abcb1/abcg2 drug efflux",
+    "apoptosis resistance",
+    "clonal heterogeneity",
+    "cns / disseminated sanctuary",
+    "driver-target escape (mapk/pi3k, ptpn11)",
+    "drug-tolerant persister / dormancy",
+    "immune evasion",
+    "metabolic dependency escape",
+    "microenvironment",
+    "pathway reactivation / parallel bypass"
+   ],
+   "sites": [
+    "chemoresistant-and-metastatic-clones"
+   ],
+   "programs": [
+    "lomustine (CCNU)-based chemotherapy (best obtainable program)"
+   ],
+   "status": {
+    "CLOSED": 0,
+    "PARTIAL": 0,
+    "OPEN": 10
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD allogeneic graft-versus-histiocyte (DLA-matched marrow replacement)",
+    "FORWARD alpha-emitter radioimmunotherapy (Bi-213 anti-CD45 class)",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "MEK inhibitor against a MAPK driver (trametinib class)",
+    "doxorubicin",
+    "liposomal clodronate (macrophage-directed)",
+    "lomustine (CCNU)",
+    "radiation to a localised lesion"
+   ],
+   "priced": 2,
+   "arms_total": 14,
+   "modality": "drug",
+   "cns_site": false
+  },
+  "insulinoma": {
+   "bar": 0.02,
+   "routes": [
+    "antigen-directed target escape",
+    "clonal heterogeneity among deposits",
+    "drug exposure at pancreatic and metastatic deposits",
+    "hypoglycaemia returns after it was resolved",
+    "immune evasion by neuroendocrine cells",
+    "metabolic dependency escape",
+    "metastatic deposits outside the resected pancreas",
+    "neuroendocrine apoptotic threshold",
+    "pancreatic and hepatic niche support",
+    "proliferative signalling bypass",
+    "the insulin is the disease"
+   ],
+   "sites": [
+    "disease-beyond-resection",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "durability-ceiling",
+    "hepatic-and-nodal-metastasis",
+    "persistent-postoperative-hypoglycaemia",
+    "recurrence-through-metastasis",
+    "recurrent-hypoglycaemia",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "partial pancreatectomy / nodulectomy with perioperative glucose support"
+   ],
+   "status": {
+    "CLOSED": 3,
+    "PARTIAL": 3,
+    "OPEN": 5
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "streptozotocin",
+    "surgical partial pancreatectomy",
+    "toceranib"
+   ],
+   "priced": 0,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "leukemia": {
+   "bar": 0.12,
+   "routes": [
+    "blast apoptotic threshold",
+    "cd44-mediated marrow niche adhesion",
+    "central nervous system and spinal cord parenchyma",
+    "chemoresistance within weeks of induction",
+    "flt3-itd is a minority driver",
+    "immune evasion by leukaemic blasts",
+    "lineage-null blasts present no antigen",
+    "marrow-shared dose ceiling",
+    "metabolic dependency escape",
+    "richter transformation of an indolent clone",
+    "stat5 and erk signalling downstream of the receptor"
+   ],
+   "sites": [
+    "csf-compartment",
+    "dose-intensity-ceiling",
+    "erk-reactivation",
+    "flt3-wild-type-majority",
+    "hyaluronan-matrix-interaction",
+    "indolent-to-aggressive-transformation",
+    "marrow-function-at-presentation",
+    "marrow-niche-adhesion",
+    "no-canine-in-vivo-flt3-inhibitor-series",
+    "persister-fraction-unmeasured",
+    "resistance-within-weeks",
+    "spinal-cord-parenchyma",
+    "stat5-reactivation"
+   ],
+   "programs": [
+    "chlorambucil + prednisolone (indolent CLL); cytarabine-based cytotoxic induction (acute, grave)"
+   ],
+   "status": {
+    "CLOSED": 1,
+    "PARTIAL": 0,
+    "OPEN": 10
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "cytarabine + cyclophosphamide induction",
+    "graft-versus-leukemia (allogeneic effector)",
+    "total-body irradiation (conditioning)"
+   ],
+   "priced": 0,
+   "arms_total": 10,
+   "modality": "drug",
+   "cns_site": true
+  },
+  "lymphoma": {
+   "bar": 0.09,
+   "routes": [
+    "apoptosis resistance via tp53 loss",
+    "asparagine metabolic dependency escape",
+    "cd20 antigen loss",
+    "clonal heterogeneity / resistant subclone",
+    "cns pharmacological sanctuary",
+    "constitutive nf-kb survival via traf3 loss",
+    "drug-tolerant persister / dormancy",
+    "immune evasion / checkpoint",
+    "microenvironment / niche protection",
+    "p-glycoprotein / abcb1 drug efflux"
+   ],
+   "sites": [
+    "checkpoint-and-mhc-evasion",
+    "doxorubicin-arm-efflux",
+    "early-chop-progressors-fail-rescue",
+    "late-drug-resistant-tail",
+    "phenotypic-late-tail",
+    "tp53-null-founder-subclones"
+   ],
+   "programs": [
+    "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)",
+    "doxorubicin + caninized anti-CD20 antibody + verdinexor (XPO1) -- smallest anchored B-cell set",
+    "rabacfosadine monotherapy (Tanovea; canine-licensed relapse program, 1.0 mg/kg IV q21d)"
+   ],
+   "status": {
+    "CLOSED": 4,
+    "PARTIAL": 6,
+    "OPEN": 20
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "L-asparaginase + CB-839",
+    "caninized anti-CD20 mAb",
+    "nitrosourea",
+    "prednisolone",
+    "rabacfosadine",
+    "tandem CD19/CD20 effector",
+    "verdinexor (XPO1)"
+   ],
+   "priced": 1,
+   "arms_total": 14,
+   "modality": "drug",
+   "cns_site": false
+  },
+  "mammary": {
+   "bar": 0.03,
+   "routes": [
+    "apoptosis resistance",
+    "clonal heterogeneity",
+    "distant metastatic reservoir (lung/nodes)",
+    "drug-tolerant persister / dormancy",
+    "endocrine/her2 target escape",
+    "hormonal / microenvironment axis",
+    "immune evasion",
+    "metabolic dependency escape",
+    "p-glycoprotein / abcb1 drug efflux",
+    "parallel survival-pathway bypass"
+   ],
+   "sites": [
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "durable-control-not-shown",
+    "durable-survival-not-shown",
+    "established-carcinoma-outside-the-high-e2/grade-2-subset",
+    "established-macrometastatic-reservoir",
+    "grade-1-no-benefit",
+    "her2-negative-tumours",
+    "high-grade-and-metastatic-disease",
+    "inflammatory-mammary-carcinoma",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "mastectomy +/- ovariohysterectomy (surgical standard; chemo benefit unproven)"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 5,
+    "OPEN": 3
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "carboplatin or doxorubicin",
+    "mastectomy / regional excision"
+   ],
+   "priced": 1,
+   "arms_total": 9,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "mct": {
+   "bar": 0.05,
+   "routes": [
+    "apoptosis resistance",
+    "clonal heterogeneity (kit-mutant vs wild-type subclones)",
+    "degranulation microenvironment",
+    "downstream mapk/pi3k bypass",
+    "drug-tolerant persister / dormancy",
+    "immune evasion",
+    "kit target escape",
+    "metabolic dependency escape",
+    "p-glycoprotein / abcb1 drug efflux",
+    "visceral/marrow sanctuary (disseminated mast cell disease)"
+   ],
+   "sites": [
+    "checkpoint-independent-evasion",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "downstream-mapk/pi3k-reactivation",
+    "high-grade-clonal-escape",
+    "non-responders",
+    "non-responding/relapsing-clones",
+    "progression-after-~116d",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "toceranib + vinblastine + prednisolone (best obtainable medical program)"
+   ],
+   "status": {
+    "CLOSED": 1,
+    "PARTIAL": 3,
+    "OPEN": 6
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "definitive radiation to the primary",
+    "metronomic cyclophosphamide",
+    "piroxicam",
+    "toceranib (KIT-directed)",
+    "vinblastine"
+   ],
+   "priced": 3,
+   "arms_total": 12,
+   "modality": "drug",
+   "cns_site": false
+  },
+  "melanoma": {
+   "bar": 0.05,
+   "routes": [
+    "apoptosis resistance",
+    "clonal heterogeneity",
+    "distant metastatic reservoir (lung / nodes)",
+    "drug-tolerant persister / dormancy",
+    "immune evasion",
+    "immunosuppressive microenvironment",
+    "mapk/pi3k bypass signalling",
+    "metabolic dependency escape",
+    "no recurrent druggable driver (braf rare in canine melanoma)",
+    "p-glycoprotein / abcb1 drug efflux"
+   ],
+   "sites": [
+    "80%-non-responders",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "durable-survival-benefit-not-shown",
+    "ect+get-pfs-only-no-os-or-distant-control",
+    "non-tyrosinase/antigen-loss-clones",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "surgery/radiotherapy + Oncept (xenogeneic tyrosinase DNA vaccine)"
+   ],
+   "status": {
+    "CLOSED": 1,
+    "PARTIAL": 2,
+    "OPEN": 7
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "Oncept xenogeneic tyrosinase DNA vaccine",
+    "carboplatin",
+    "toceranib"
+   ],
+   "priced": 1,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "multiple_myeloma": {
+   "bar": 0.04,
+   "routes": [
+    "anaplastic transformation of the plasma-cell clone",
+    "dose intensity traded against toxicity",
+    "extramedullary compartment carrying the marrow clone",
+    "hyperviscosity from the paraprotein",
+    "immune evasion by malignant plasma cells",
+    "marrow niche and osteolysis",
+    "metabolic dependency escape",
+    "plasma-cell antigen escape",
+    "plasma-cell apoptotic threshold",
+    "proteasome-inhibitor class cross-resistance",
+    "relapse after biochemical complete response",
+    "renal failure as an independent killer"
+   ],
+   "sites": [
+    "anaplastic-transformation",
+    "cutaneous-deposits",
+    "durability-ceiling",
+    "marrow-niche-support",
+    "no-canine-plasmapheresis",
+    "no-randomised-canine-comparison",
+    "osteoclast-activation",
+    "other-extramedullary-sites",
+    "refractory-clone",
+    "refractory-hyperglobulinaemia",
+    "renal-function-at-presentation",
+    "second-line-proteasome-inhibition",
+    "tki-salvage",
+    "toxicity-limited-intensity"
+   ],
+   "programs": [
+    "melphalan + prednisolone (pulse or daily dosing; +/- cyclophosphamide)"
+   ],
+   "status": {
+    "CLOSED": 1,
+    "PARTIAL": 2,
+    "OPEN": 9
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "bortezomib-class proteasome inhibition",
+    "melphalan + prednisolone",
+    "radiation to a symptomatic osseous lesion"
+   ],
+   "priced": 0,
+   "arms_total": 10,
+   "modality": "drug",
+   "cns_site": false
+  },
+  "nasal_carcinoma": {
+   "bar": 0.02,
+   "routes": [
+    "carcinoma apoptotic threshold",
+    "cribriform plate destruction into the cranial vault",
+    "downstream signalling bypass",
+    "histological subtype decides the response to radiation",
+    "immune evasion in the nasal cavity",
+    "metabolic dependency escape",
+    "nasal stromal and inflammatory support",
+    "progression after clinical benefit",
+    "radiotoxicity indistinguishable from progression",
+    "receptor-target escape under toceranib",
+    "tumour perfusion, measured and not prognostic"
+   ],
+   "sites": [
+    "cause-of-death-unresolvable",
+    "cranial-vault-extension",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "fistula",
+    "fractionation-is-not-the-lever",
+    "frontal-sinus-invasion",
+    "neurotoxicity",
+    "non-responding-disease",
+    "progression-after-benefit",
+    "survival-endpoint-not-significant",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "megavoltage or stereotactic radiotherapy, +/- toceranib phosphate"
+   ],
+   "status": {
+    "CLOSED": 0,
+    "PARTIAL": 4,
+    "OPEN": 7
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "carboplatin",
+    "definitive-intent radiation",
+    "toceranib"
+   ],
+   "priced": 1,
+   "arms_total": 10,
+   "modality": "radiotherapy",
+   "cns_site": false
+  },
+  "oral_scc": {
+   "bar": 0.03,
+   "routes": [
+    "ablative field edge measured as a tumour size",
+    "antigen-directed target escape",
+    "carcinoma apoptotic threshold",
+    "failure to clear a transforming virus",
+    "juvenile versus adult disease",
+    "local recurrence after complete response",
+    "mandibular and maxillary bone",
+    "metabolic dependency escape",
+    "osteoradionecrosis and oronasal fistula",
+    "proliferative signalling bypass",
+    "regional lymph node",
+    "stromal and inflammatory support"
+   ],
+   "sites": [
+    "bone-invasion",
+    "bone-necrosis",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "durability-ceiling",
+    "elective-nodal-irradiation-harm",
+    "fistula-formation",
+    "immune-clearance-failure",
+    "local-recurrence",
+    "nodal-metastasis",
+    "papillomavirus-field",
+    "the-local-modality-is-not-itself-durable-systemically",
+    "unresectable-maxillary-disease"
+   ],
+   "programs": [
+    "wide surgical excision where resectable; definitive or stereotactic radiotherapy, or electrochemotherapy with bleomycin, where not"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 2,
+    "OPEN": 8
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "carboplatin",
+    "definitive radiation",
+    "wide surgical excision (mandibulectomy or maxillectomy)"
+   ],
+   "priced": 1,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "osteosarcoma": {
+   "bar": 0.03,
+   "routes": [
+    "apoptosis resistance",
+    "drug-tolerant persister / dormancy",
+    "genomic instability / clonal heterogeneity",
+    "immune evasion",
+    "metabolic dependency escape",
+    "p-glycoprotein / abcb1 drug efflux",
+    "parallel survival-pathway bypass",
+    "pulmonary micrometastatic reservoir",
+    "tumour microenvironment (bone osteoclast + metastatic myeloid)",
+    "undruggable driver landscape (tp53/rb1/pten loss)"
+   ],
+   "sites": [
+    "bone-osteoclast-axis",
+    "chemoresistant-and-metastatic-clones",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "durable-metastatic-control",
+    "non-pre-immune-majority",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "amputation + adjuvant carboplatin (standard of care)"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 2,
+    "OPEN": 6
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "L-MTP-PE",
+    "carboplatin",
+    "inhaled liposomal IL-2",
+    "toceranib + losartan"
+   ],
+   "priced": 1,
+   "arms_total": 11,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "pheochromocytoma": {
+   "bar": 0.02,
+   "routes": [
+    "adrenal stromal and vascular support",
+    "antigen-directed target escape",
+    "caval invasion and right atrial extension",
+    "chromaffin apoptotic threshold",
+    "clonal heterogeneity within the adrenal mass",
+    "drug exposure at the adrenal tumour",
+    "immune evasion",
+    "metabolic dependency escape",
+    "proliferative signalling bypass",
+    "regrowth or progression after local treatment",
+    "the operation is the dominant risk",
+    "unpredictable catecholamine secretion"
+   ],
+   "sites": [
+    "catecholamine-surge",
+    "distant-progression",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "durable-caval-control",
+    "intraoperative-instability",
+    "local-progression",
+    "long-term-control-unproven",
+    "no-effective-blockade-shown",
+    "right-atrial-thrombus",
+    "sample-size-8",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "unilateral adrenalectomy; stereotactic body radiotherapy where surgery is declined or the tumour is non-resectable"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 4,
+    "OPEN": 6
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "I-131-MIBG (systemic targeted radionuclide)",
+    "adrenalectomy",
+    "toceranib"
+   ],
+   "priced": 0,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "pulmonary_carcinoma": {
+   "bar": 0.02,
+   "routes": [
+    "adjuvant cytotoxics do not change the endpoint",
+    "antigen-directed target escape",
+    "cytokine-secreting tumour driving a systemic syndrome",
+    "disease outside the resected lobe",
+    "immune evasion in the lung",
+    "metabolic dependency escape",
+    "progression after complete resection",
+    "proliferative signalling bypass",
+    "pulmonary stromal support",
+    "size and nodal status split the disease",
+    "surgical access fails intraoperatively"
+   ],
+   "sites": [
+    "adhesions",
+    "chemoresistance-mechanism-unmeasured",
+    "circulating-protein-unmeasured",
+    "desaturation",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "durability-ceiling",
+    "early-progression",
+    "imaging-negative-primary",
+    "no-benefit-from-adjuvant",
+    "occult-systemic-disease",
+    "one-lung-ventilation-failure",
+    "the-local-modality-is-not-itself-durable-systemically",
+    "unresectable-cytokine-secreting-disease"
+   ],
+   "programs": [
+    "lung lobectomy (open or thoracoscopic-assisted), +/- adjuvant chemotherapy"
+   ],
+   "status": {
+    "CLOSED": 1,
+    "PARTIAL": 4,
+    "OPEN": 6
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "carboplatin or vinorelbine",
+    "lung lobectomy",
+    "toceranib"
+   ],
+   "priced": 0,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "soft_tissue_sarcoma": {
+   "bar": 0.04,
+   "routes": [
+    "apoptosis resistance",
+    "clonal heterogeneity / grade progression",
+    "distant metastasis (high-grade)",
+    "driver-target escape",
+    "drug-tolerant persister / dormancy",
+    "immune evasion",
+    "local tumour bed / stromal-angiogenic microenvironment",
+    "metabolic dependency escape",
+    "p-glycoprotein / abcb1 drug efflux",
+    "parallel survival-pathway bypass"
+   ],
+   "sites": [
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "high-grade-grade-iii-distant-metastasis",
+    "one-third-still-recur-after-adjuvant-ect",
+    "the-local-modality-is-not-itself-durable-systemically"
+   ],
+   "programs": [
+    "wide surgical excision +/- adjuvant radiotherapy (local-control standard)"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 3,
+    "OPEN": 5
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "adjuvant radiation to the tumour bed",
+    "doxorubicin",
+    "wide surgical excision"
+   ],
+   "priced": 1,
+   "arms_total": 10,
+   "modality": "operation",
+   "cns_site": false
+  },
+  "thyroid_carcinoma": {
+   "bar": 0.03,
+   "routes": [
+    "airway compression before treatment can act",
+    "antigen-directed target escape",
+    "chemotherapy is associated with dying sooner",
+    "drug exposure at the thyroid tumour",
+    "gross vascular invasion and caval extension",
+    "immune evasion",
+    "locoregional recurrence after complete excision",
+    "metabolic dependency escape",
+    "non-follicular histology",
+    "proliferative signalling bypass",
+    "the dog dies of something else",
+    "thyroid stromal support"
+   ],
+   "sites": [
+    "airway-obstruction",
+    "confounding-by-indication",
+    "distant-metastasis",
+    "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
+    "locoregional-recurrence",
+    "no-effective-cytotoxic-arm",
+    "perioperative-mortality",
+    "the-local-modality-is-not-itself-durable-systemically",
+    "time-to-treatment-effect",
+    "tumour-associated-thrombosis",
+    "unrelated-mortality",
+    "unresectable-caval-extension"
+   ],
+   "programs": [
+    "thyroidectomy where resectable; palliative or definitive radiotherapy where not"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 3,
+    "OPEN": 7
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "I-131 (systemic targeted radionuclide)",
+    "doxorubicin",
+    "hypofractionated external-beam radiation",
+    "toceranib"
+   ],
+   "priced": 1,
+   "arms_total": 11,
+   "modality": "drug",
+   "cns_site": false
+  },
+  "urothelial": {
+   "bar": 0.03,
+   "routes": [
+    "apoptosis resistance",
+    "braf v595e driver (target escape)",
+    "clonal heterogeneity",
+    "drug-tolerant persister / dormancy",
+    "immune evasion",
+    "local trigonal invasion / obstructive sanctuary",
+    "mapk reactivation / paradoxical activation",
+    "metabolic dependency escape",
+    "p-glycoprotein / abcb1 drug efflux",
+    "prostaglandin / cox-2 microenvironment"
+   ],
+   "sites": [
+    "chemoresistant-clones",
+    "cox-independent-signalling",
+    "cx3cl1-low-tumours",
+    "distant-metastasis",
+    "no-engaged-cytotoxic-effector",
+    "progression-after-pfs-175d",
+    "residual-non-responders",
+    "urethral-involvement",
+    "vegfr-independent-angiogenesis"
+   ],
+   "programs": [
+    "piroxicam (COX-2) + vinblastine (established medical standard)",
+    "sorafenib (VEGFR/PDGFR\u03b2/BRAF multi-kinase) + piroxicam (candidate, PMID 42680778)"
+   ],
+   "status": {
+    "CLOSED": 2,
+    "PARTIAL": 4,
+    "OPEN": 14
+   },
+   "arms": [
+    "FORWARD CNS-penetrant small molecule",
+    "FORWARD autophagy blocker (hydroxychloroquine analogue)",
+    "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",
+    "FORWARD non-substrate cytotoxic",
+    "FORWARD quadruple checkpoint blockade",
+    "FORWARD radiotherapy-primed autologous NK transfer",
+    "FORWARD triple adhesion blocker",
+    "mitoxantrone",
+    "pelvic definitive radiation",
+    "piroxicam"
+   ],
+   "priced": 2,
+   "arms_total": 10,
+   "modality": "drug",
+   "cns_site": false
+  }
+ },
+ "overlap": {
+  "pairs": 231,
+  "routes_mean": 0.116,
+  "routes_max": 0.43,
+  "routes_shared_by_all": 0,
+  "sites_mean": 0.059,
+  "arms_mean": 0.521,
+  "arms_shared_by_all": 7
+ },
+ "groups": {
+  "operation": [
+   "agasaca",
+   "gastric_intestinal_carcinoma",
+   "hepatocellular_carcinoma",
+   "insulinoma",
+   "mammary",
+   "melanoma",
+   "oral_scc",
+   "osteosarcoma",
+   "pheochromocytoma",
+   "pulmonary_carcinoma",
+   "soft_tissue_sarcoma"
+  ],
+  "radiotherapy": [
+   "cns_tumour",
+   "nasal_carcinoma"
+  ],
+  "drug_slow": [
+   "ctvt",
+   "mct",
+   "multiple_myeloma",
+   "thyroid_carcinoma",
+   "urothelial"
+  ],
+  "drug_fast": [
+   "hemangiosarcoma",
+   "histiocytic_sarcoma",
+   "leukemia",
+   "lymphoma"
+  ]
+ },
+ "lines": {
+  "lymphoma": {
+   "organ": "Lymph Node",
+   "state": "built",
+   "branch": "project/lymph-node"
+  },
+  "hemangiosarcoma": {
+   "organ": "Spleen",
+   "state": "built",
+   "branch": "project/spleen"
+  },
+  "histiocytic_sarcoma": {
+   "organ": "Histiocyte",
+   "state": "built",
+   "branch": "project/histiocyte"
+  },
+  "leukemia": {
+   "organ": "Blood",
+   "state": "in_progress",
+   "branch": "project/blood"
+  },
+  "osteosarcoma": {
+   "organ": "Bone",
+   "state": "in_progress",
+   "branch": "project/bone"
+  },
+  "mammary": {
+   "organ": "Mammary",
+   "state": "in_progress",
+   "branch": "project/mammary"
+  },
+  "melanoma": {
+   "organ": "Oral",
+   "state": "in_progress",
+   "branch": "project/oral"
+  },
+  "soft_tissue_sarcoma": {
+   "organ": "Soft tissue",
+   "state": "in_progress",
+   "branch": "project/soft-tissue"
+  },
+  "mct": {
+   "organ": "Mast cell",
+   "state": "in_progress",
+   "branch": "project/mast-cell"
+  },
+  "urothelial": {
+   "organ": "Bladder",
+   "state": "in_progress",
+   "branch": "project/bladder"
+  }
+ },
+ "donors": {
+  "leukemia": 3,
+  "osteosarcoma": 0,
+  "mammary": 0,
+  "melanoma": 0,
+  "soft_tissue_sarcoma": 0,
+  "mct": 0,
+  "urothelial": 0
+ },
+ "donors_with": 1,
+ "donors_without": 6,
+ "line_counts": {
+  "built": 3,
+  "in_progress": 7,
+  "none": 12,
+  "total": 22
+ },
+ "cns_open_count": 1
+}

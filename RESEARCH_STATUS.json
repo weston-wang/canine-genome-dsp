@@ -5767,6 +5767,11 @@
         "The typed-constant detector classified ZERO constants of this report: classify_name gates on name tokens and none of ORGAN_CASE_FATALITY, MODALITY_TOXICITY, STEEPNESS_GAMMA_50 or PROGRAMME_MODALITIES contains one. Pins unchanged at 320/337/133/19 is vacuous for this module, not a pass."
       ],
       "what_would_falsify": "A canine series reporting per-fraction anaesthetic mortality across a definitive radiotherapy course. The cost of 20 fractions is bounded only between 1.33% (one exposure) and 23.6% (independent draws), a 17.8-fold interval whose upper end would overturn closures on its own, and 41 open routes sit inside a radiotherapy programme. Also: a canine grade >=3 rate for prednisolone, which alone blocks 32 of the 93 undetermined routes."
+    },
+    "the_decision_path_is_gated_on_harm": {
+      "claim_level": "completed",
+      "report": "reports/480_the_decision_path_is_gated_on_harm.md",
+      "summary": "THE TOXICITY BUDGET IS NOW A GATE ON THE DECISION PATH AND 0 OF 22 ROWS PASS IT, AT EVERY MORTALITY BUDGET FROM 5% TO ONE IN THREE. treatment_harm was imported by two reporting modules and ZERO decision modules; closure_verdict has no harm term and its own docstring says the lattice 'charges no procedural mortality', so reports 471 and 479 priced the cure and never spent the price -- report 466's built-graded-tested-and-absent-from-the-decision defect for the THIRD time, recorded as instance 3. The gate is a conjunction (CLOSED and SURVIVABLE) and AN UNDETERMINED COST IS NOT SURVIVABLE, which is the whole point of a hard gate: 'nobody has measured what this costs' is not a licence to give it. All 22 land in CLOSED_BUT_COST_UNDETERMINED, a THIRD VERDICT that is not a synonym for OPEN, and the cause is structural rather than toxicological: SEVEN of the 71 distinct arms appear in ALL TWENTY-TWO decided sets and every one is a FORWARD proposal with no canine safety series, so reports 473-475 de-templated the ROUTES while the ARM SETS carry the same defect unaudited -- report 458's 'the four are one finding reported four times' at the arm layer. Recomputed rather than quoted: the wired verdict is 22 of 22 WITH the radiotherapy-primed autologous NK transfer arm and 10 of 22 WITHOUT it, so ONE ARM CARRIES TWELVE ROWS on a 0.095/day rate MODELLED from an in-vitro ceiling in TEN UNCONTROLLED DOGS (PMID:29254507); x0.90 gives 20, x0.80 gives 19, x0.50 gives 14, and flipping defeated_by_chemo_resistance or defeated_by_plasticity gives 11 EACH while the missing-self claim (defeated_by_antigen_loss) turns out NOT to be load-bearing at all. Grade/Provenance/Claim apply to RATES, NOT TO BOOLEANS, and an arm whose five resistance flags all read 'not defeated' is structurally unable to fail. The published registry verdict is unchanged and pinned: 43 CLOSED / 63 PARTIAL / 165 OPEN, no cancer closed today. docs/THE_TWO_VERDICTS.md now states which of this branch's two opposite booleans answers which question, because the record had been calling both 'the verdict'. CLAUDE.md is added to this branch for the first time, carrying the user's criteria and the six standing instructions of 2026-12-30; two of them are UNMET here -- no non-English literature has ever been searched on this branch (all 750 cited PMIDs are English-language PubMed), and report 437 answers its two worst rows with an experiment to perform rather than a swept prior."
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",
@@ -5776,6 +5781,6 @@
     "experimentally_validated": "confirmed against measured biological data (NONE yet)",
     "proposed": "designed/specified but not yet implemented"
   },
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "version": "0.1.0"
 }

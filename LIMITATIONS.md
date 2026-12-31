@@ -9906,3 +9906,129 @@ charge is only as good as the canine toxicity literature, and that literature is
   is not in the marker list. **Pins unchanged means no constant was added whose name trips the
   detector, not that the new constants are audited.** Left as a reported blind spot rather than
   patched by renaming.
+
+## Addendum — report 480 (the gate nothing passes, and what that does and does not mean)
+
+The toxicity budget is now a gate on the decision path rather than a table beside it. Read the result
+narrowly.
+
+- **A row failing this gate is not a row shown to be lethal.** Twenty-two of twenty-two fail because their
+  cost is UNDETERMINED, which is a fact about the canine toxicity literature and about which arms this
+  package chose to close on, not about dogs. `CLOSED_BUT_COST_UNDETERMINED` is a third verdict and must
+  never be quoted as OPEN: the registry's 165 OPEN routes are open on evidence, these rows are undecidable
+  on cost.
+- **The mortality budget has no canine anchor.** It is a parameter, swept over 0.05, 0.10, 0.20 and one in
+  three, and the count is zero at all four — so the result is not a statement about the budget. A reader
+  must still not read 0.10 as a measured ceiling.
+- **Surgical complication rates are named as unpriced keys rather than entered.** No composed canine
+  grade ≥ 3 series exists for them here. Hepatocellular carcinoma's 54.3% intraoperative complication
+  figure is in the record and is **not** a grade ≥ 3 rate of the kind `compose_harm` inverts; pressing it
+  into one would be the quantity-class substitution this project has recorded eight times.
+- **Radiotherapy is charged one anaesthetic, not one per fraction.** Report 479 bounded that interval at
+  1.33% to 23.6% and could not close it. The lower end is used, which is generous to the therapy, and the
+  upper end would change nothing here because the rows are already undetermined for another reason.
+- **The gate scores death only.** Graft-versus-host disease, transfusion dependence, chronic morbidity and
+  the cost of a donor search are not in it. A programme that leaves a dog alive and permanently ill passes
+  the survivability conjunct.
+- **An arm that stops because of toxicity reopens the route it was closing.** That is a route reopening
+  rather than a death, and nothing in this package scores it — carried forward unchanged from report 479.
+- **The arm sets are still templated.** Reports 472–475 de-templated the route universes and the arm sets
+  were never audited for the same defect. Seven FORWARD arms appear in all twenty-two decided sets, so the
+  computed 22-of-22 is substantially one claim about one unbuilt block reported twenty-two times. That is
+  report 458's shape ("the four are one finding reported four times") at the arm layer, and it is recorded
+  as a limitation of the architecture, not of report 480.
+- **Two booleans carry eleven rows each and nothing grades a boolean.** `Grade`/`Provenance`/`Claim` apply
+  to rates. `defeated_by_chemo_resistance` and `defeated_by_plasticity` on the adoptive-transfer arm are
+  mechanistically argued in code comments and are load-bearing for half the rows; an arm whose five
+  resistance flags all read "not defeated" is structurally unable to fail, which is where the load sits.
+- **No non-English literature has ever been searched on this branch.** All 750 cited PMIDs come from
+  English-language PubMed. The standing instruction to search Japanese, Chinese and Korean is recorded in
+  `CLAUDE.md` and is unmet, so every completeness claim in this package is complete against an
+  English-language corpus and says so only here.
+- **One row's CNS access is inherited, not earned, and it decides that row (report 481).** The allogeneic
+  graft arm for histiocytic sarcoma is built by copying the leukemia graft arm field-for-field, including
+  `cns_access = 0.90` (`the_verdict_path_now_carries_the_arm.py:165`, `cns_access=source.cns_access`). Report
+  468 justified the transfer BY LINEAGE and argued it on the splenic red pulp and bone marrow compartment,
+  which is sound; `cns_access` is a different property about a different compartment and was carried over
+  unchanged. Brain-resident microglia are yolk-sac-derived and self-renewing, so a marrow graft does not
+  replace the brain's histiocyte compartment and the replacement argument stops at the barrier. Substituting
+  0.00 for that one field flips `closure_verdict('histiocytic_sarcoma')` from True to False, so the row
+  closes on the computed path only by inheriting a figure its own biology denies it. The published
+  conjunction is unaffected (that row is already 10 of 10 OPEN); this makes a route more firmly open, never
+  less. The correction is specified and deliberately not applied, because the right answer is a DIRECTION --
+  the leukemia figure is a ceiling for this row -- and a floor would need a graft-versus-tumour trafficking
+  argument that nobody has written down. Found by the `project/histiocyte` line; verified here.
+- **The evidence layer is not an input to either verdict (report 482).** `RouteClosure.status` is a STORED
+  field, not a property derived from `RouteClosure.evidence`; `ClosureLedger.is_closed` reads `status` and
+  nothing else (the word "evidence" appears in its docstring, never in its body); and `derived_route_status`,
+  the computed path, never references `Claim` or `evidence` at all. So a claim can be corrected, weakened or
+  deleted and neither the published conjunction nor the computed verdict moves. This is why a measured 30%
+  claim-defect rate coexists with "750 PMIDs, 0 defects": `citation_fidelity_audit` checks that a source
+  EXISTS and is ON-TOPIC, nothing checks that the claim matches what the paper CONCLUDED, and nothing makes a
+  status depend on either. 21 of 70 numeric PMID-sourced claims behind route statuses carry a defect -- 11
+  mis-attributions (a second figure from another paper appended unlabelled), 4 undisclosed single-case
+  reports, 4 omitted harms or censoring rates, 1 outright contradiction ("all dogs survived to discharge"
+  against the paper's 29 of 30), 1 mechanism asserted beyond what was measured. Not one errs against the
+  programme. Nothing is fabricated: every PMID resolves and the first figure in a claim is almost always
+  verbatim-correct. Separately, 109 of 271 routes carry no evidence object at all, though all 109 are OPEN,
+  so every CLOSED and PARTIAL route does have one. And four routes -- all of them the L4 apoptosis-resistance
+  row -- carry a population survival or response outcome as their mechanism evidence, which would serve
+  equally under any of the ten routes and is therefore unfalsifiable. The repair is not a better citation
+  audit but making a status a FUNCTION of its graded claims; until then, auditing citations improves the
+  prose and leaves the conclusions untouched.
+
+## Addendum — report 483: the citation audit's own defect count was wrong
+
+Report 482 reported 21 of 70 load-bearing claims defective. **The true count is 5.** The audit
+read the claim statement and the first PMID of `provenance.source`, and never read
+`provenance.note`. Sources are stored as concatenations (`PMID:a+PMID:b`, 25 of 101 claims), so
+9 of the 11 reported mis-attributions cite their second paper in the source field itself; and 20
+of the 21 flagged claims carry a note that discloses exactly what the audit called concealed.
+Five defects survive and are corrected (pulmonary/L1 contradiction, lymphoma/L9 mechanism beyond
+measurement, oral_scc/L11 denominator, hepatocellular/L5 omitted procedural deaths, ctvt/L1
+incomplete provenance). Four make a claim worse; the published verdict is unchanged at
+43 CLOSED / 63 PARTIAL / 165 OPEN, which is report 482's structural point demonstrated rather
+than argued. **Lesson: an audit that reads a subset of a record's fields will find the record
+guilty of whatever the unread fields contain.** State which fields an audit reads.
+
+## Addendum — report 484: the ceiling flag is set 57 times and discounts nothing
+
+`Arm.rests_on_a_ceiling` is True on 57 arms and False on 6, with each one justified in a module
+docstring. It is referenced in 15 places and **every one reports or propagates it; none discounts
+a kill rate.** So 57 arms contribute an upper bound as if it were an expected value. Measured by
+scaling only the flagged arms: the computed path closes 22 of 22 at face value, 19 at x0.90,
+13 at x0.75, 6 at x0.50. A 10% haircut costs three rows, so this is load-bearing rather than
+inert. The published verdict is unaffected (the registry path does not consult an arm).
+
+This is the second instance of one defect: a graded label that nothing downstream reads. Evidence
+grade does not reach a route status (report 482); ceiling status does not reach a kill rate (this
+one). Every audit passes because each checks that the labels are present and honest, which they
+are. The repair for both is that a graded input should enter the computation at its grade — for a
+bound, as a prior with its mass below the flagged value, which is what the project's standing
+instruction on bounded unknowns already requires.
+
+Two screens imported from the histiocyte line came back clean: **no off-subject citations** (all
+74 cited PMIDs real, 73 naming a canine subject; the one exception is a cell-biology paper cited
+for a molecular fact about a drug and graded DERIVED), and **no bound-as-value in any route
+claim statement**.
+
+## Addendum — report 485: the universe of 22 has no recorded selection rule
+
+There is no stated inclusion criterion, incidence threshold or cited survey behind the 22. The
+eight `common` entries are item-for-item the eight-cancer ranking table in `reports/001`, which
+existed to choose ONE Phase-1 anchor and described itself as "not a fixed list"; the fourteen
+`uncommon` have no recorded derivation and arrived with the rest in one commit under the phrase
+"per the mission's comprehensive epidemiological/molecular review", which is not in this
+repository. The catalogue defines `common` as "frequently diagnosed in dogs" and contains zero
+occurrences of incidence, prevalence, selection, inclusion or survey.
+
+Checked against population registries, four real absences: non-oral squamous cell carcinoma
+(1.95% of 63,214 Swiss registry tumours, PMID:27406312); testicular tumours (more frequent in dogs
+than humans, PMID:19385278); perianal/hepatoid gland tumours (adenoma/adenocarcinoma is the single
+largest diagnosis at 18.09%); and prostatic carcinoma (defensibly omitted). Benign leaders
+(lipoma, hair follicle tumour, histiocytoma, each ~12% of skin tumours, PMID:30131007) are out of
+scope only if the universe is malignancies, which the record never states.
+
+**The defect is not the four absences but that no rule exists to judge an absence against.** Every
+verdict inherits this scope, so the published figure should be read as "none of these 22", not
+"no canine cancer".
