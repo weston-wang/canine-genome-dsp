@@ -30,8 +30,8 @@ from canine_dsp.mammary_evidence import LEDGER
 #: The programme this line reports, chosen below by `best_programme` from what passes the
 #: toxicity gate. Named so that every figure in the record is traceable to one object.
 RECORDED = tox.Programme(
-    "surgery, a depot in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor",
-    {"mastectomy": 1.0, "bed_gene_transfer": 1.0, "cytokine_vaccine": 1.0,
+    "surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor",
+    {"mastectomy": 1.0, "bed_gene_transfer": 1.0, "in_situ_cpmv": 1.0, "cytokine_vaccine": 1.0,
      "firocoxib": 1.0, "lapatinib": 1.0},
     note="Every member exists today and every member has been given to a dog. The two agents with "
          "the largest measured effects in this disease are in it; the cytotoxics are not, because "
@@ -73,8 +73,110 @@ HOW_EACH_AGENTS_KILL_WAS_MEASURED = {
     "bed_gene_transfer": "shrinkage",  # 3 partial and 1 complete response of 5 measurable dogs
     "cytokine_vaccine": "time",      # 1 - 579/788 and 1 - 252/876 from Finocchiaro 2018
     "firocoxib": "time",             # 1 - 63/570 from Lavalle 2012
-    "lapatinib": "potency",          # a measured concentration against a measured IC50
+    # CORRECTED IN ENTRY 16. Entry 15 recorded this as "potency" and therefore uncapped, which the
+    # code contradicts: `_kappa` on the CONCENTRATION_VS_POTENCY path returns
+    # `kill.cytotoxic_adjuvant`, a kappa BORROWED from the cytotoxic class and itself derived from
+    # survival. The concentration against the IC50 sets only whether the drug ARRIVES. So it is
+    # capped at 1.0 like the rest, and the uncapped share of the kappa sum is ZERO, not 0.034.
+    "lapatinib": "time",
+    "in_situ_cpmv": "shrinkage",     # but it scores on the ONE-OFF axis, so it adds 0 to this sum
 }
+
+TWO_AXES_AND_THE_KAPPA_SUM_HOLDS_ONLY_ONE = """ENTRY 15's SPLIT DESCRIBED ONE AXIS OF TWO AND
+GOT THE UNCAPPED SHARE WRONG IN BOTH DIRECTIONS. Corrected here.
+
+(a) LAPATINIB'S KILL IS NOT ITS CONCENTRATION MEASUREMENT. `_kappa` on the CONCENTRATION_VS_POTENCY
+path returns `kill.cytotoxic_adjuvant`, a kappa BORROWED from the cytotoxic adjuvant class and
+itself derived from survival. The concentration against the IC50 sets only whether the drug ARRIVES,
+which the code says plainly. So it is capped at 1.0 by the same arrest argument as the rest, and
+THE UNCAPPED SHARE OF THE KAPPA SUM IS ZERO, not the 0.034 entry 15 reported.
+
+(b) THE ONE-OFF LOG-KILLS WERE NEVER IN THE KAPPA SUM AT ALL. `bed_gene_transfer` reading 0.000 in
+that split is not a zero contribution: it delivers 2.00 natural logs on a different axis, and the
+operation delivers 4.50 (already inside the starting burden, so zeroed in the curve). A one-off log
+is genuinely uncapped. So the catalogue has uncapped kill after all -- just not of the kind that
+keeps a curve falling.
+
+WHAT THE TWO AXES MEAN TOGETHER, and this is the decidable form:
+
+    a one-off drops ln N once, then growth resumes at g(1 - sum kappa);
+    so clearing needs EITHER sum kappa > 1, which keeps the curve falling,
+    OR one-off logs >= the whole starting burden, which clears at t = 0.
+
+sum kappa is 0.868 and every part of it is capped at 1.0 by mechanism, so the first can never be
+met by this catalogue at any dose. The one-offs total 2.53 natural logs (excluding the operation,
+already counted) against a starting burden of 13.8, so the second is not close either. NOTHING
+CLEARS, and now for a stated reason rather than a shortfall."""
+
+
+def the_two_axes(programme=None, site_key: str = "operated field") -> dict:
+    """Both kill axes side by side, because the kappa sum holds only one of them."""
+    import numpy as _np
+    rng = _np.random.default_rng(7)
+    prog = programme if programme is not None else RECORDED
+    keys = list(prog.doses) if hasattr(prog, "doses") else list(prog)
+    kappa, logs = {}, {}
+    for key in keys:
+        a = cat.agent(key)
+        if a.only_at_sites and site_key not in a.only_at_sites:
+            continue
+        kappa[key] = float(_np.mean(mm._kappa(a, rng, 4000, None)))
+        lg = float(_np.mean(mm._one_off_logs(a, rng, 4000)))
+        logs[key] = 0.0 if key in mm.ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN else lg
+    lethal = LEDGER.get("nh.lethal_burden_log10", "the two axes").central()
+    burden = LEDGER.get("nh.residual_burden_log10", "the two axes").central()
+    return {
+        "sustained kill, as a multiple of growth (capped at 1.0 by arrest)": kappa,
+        "sum of it": sum(kappa.values()),
+        "one-off log-kills, in natural logs (uncapped)": logs,
+        "sum of those": sum(logs.values()),
+        "starting burden in natural logs": burden * float(np.log(10.0)),
+        "route one: sum kappa above 1.0 keeps the curve falling": sum(kappa.values()) > 1.0,
+        "route two: one-offs clear the whole burden at t=0":
+            sum(logs.values()) >= burden * float(np.log(10.0)),
+        "verdict": (
+            f"sum kappa {sum(kappa.values()):.3f}, every part capped at 1.0 by mechanism, so route "
+            f"one cannot be met at any dose; one-offs {sum(logs.values()):.2f} natural logs against "
+            f"a burden of {burden * float(np.log(10.0)):.2f}, so route two is not close. Both "
+            f"routes OPEN, and the reason is mechanical rather than a shortfall in degree"),
+    }
+
+
+def the_virus_under_both_readings(stage: str = "stage I") -> dict:
+    """The injected-virus measurement read as a one-off and as a sustained rate, which is the same
+    two-readings discipline the bed depot's own input already uses.
+
+    THE KAPPA READING IS GROWTH-DEPENDENT, so it MUST be drawn against the same dog's growth as the
+    requirement it is compared with -- kappa = 1 + |net|/g, and drawing g twice would score a fast
+    tumour's drug against a slow tumour's growth. Here both sides read the same stratum's g, which
+    is why this function takes a stage rather than a rate."""
+    g = LEDGER.get(mm.GROWTH_BY_STAGE[stage], "the virus under both readings").central()
+    lo_logs, hi_logs = LEDGER.get("surgery.log_kill_in_situ_cpmv", "both readings").value
+    days = 14.5
+    out = {}
+    for label, logs in (("weakest of the 11 dogs", lo_logs), ("strongest of the 11", hi_logs)):
+        net = -logs / days                       # natural logs per day, net of growth
+        out[label] = {
+            "as a one-off, natural logs": logs,
+            "as a sustained rate, kappa": 1.0 - net / g,
+            "clears this stratum as a sustained rate":
+                (1.0 - net / g) >= requirement_with_the_burden_coupled(6.0, stage=stage),
+        }
+    return {
+        "stage": stage,
+        "growth per day, the SAME draw both sides read": g,
+        "requirement": requirement_with_the_burden_coupled(6.0, stage=stage),
+        "readings": out,
+        "which reading applies is a DELIVERY question, not an efficacy one": (
+            "the measurement is two injections a week apart into a tumour that is then removed. As a "
+            "one-off it is worth 0.06 to 1.00 natural logs and changes nothing. As a sustained rate "
+            "it is kappa 1.53 to 9.93 in this stratum and the strong end CLEARS. The difference is "
+            "entirely whether the virus can be delivered to the bed repeatedly rather than twice, "
+            "which is the depot-at-the-margin axis -- the same route the gene-transfer depot already "
+            "uses, so it is not a new capability. The model scores the ONE-OFF, which is the "
+            "conservative reading, and states the sustained one as the condition"),
+    }
+
 
 ARREST_CANNOT_SUM_PAST_ONE = """KILLING SUBTRACTS FROM THE GROWTH RATE; ARRESTING MULTIPLIES IT, and
 the consequence for THIS line is the opposite of the one the bladder line found.
@@ -114,13 +216,17 @@ def the_ceiling_arrest_imposes(programme=None, site_key: str = "operated field")
         "could be arrest, so ceiling 1.0 however much is given": by_how["time"],
         "can exceed 1.0 because it is a kill": can_pass_one,
         "hardest requirement in any stratum": hardest,
-        "is closure mechanically possible with this catalogue": can_pass_one > 0.0,
+        # NOT a verdict on closure: the kappa sum is one of two axes, and the one-off log-kills are
+        # genuinely uncapped and sit entirely outside it. See the_two_axes().
+        "can any of the SUSTAINED kill pass 1.0": can_pass_one > 0.0,
         "verdict": (
             f"{by_how['time']:.3f} of the delivered {supplied['kappa delivered']:.3f} rests on a "
             f"lengthened survival time and so is capped at 1.0 by mechanism; {can_pass_one:.3f} rests "
             f"on measured shrinkage or on a concentration against a potency and has no ceiling. The "
-            f"hardest requirement is {hardest:.3f}, so closure is not ruled out by mechanism -- but "
-            f"it cannot come from the time-derived agents, however they are dosed or combined"),
+            f"hardest requirement is {hardest:.3f}. EVERY part of the sustained kill is capped, so "
+            f"route one -- a curve driven downward and held there -- cannot be met at any dose. The "
+            f"one-off log-kills are uncapped but sit on a different axis entirely and are not in "
+            f"this sum; see the_two_axes() for both together"),
     }
 
 

@@ -14,7 +14,7 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, fourteenth entry)
+## Current answer — read this first (2026-12-31, sixteenth entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
@@ -54,6 +54,30 @@ of 10³) it is still 1.07 against 0.48 delivered. Nothing clears anywhere in the
 assumption of this project.** Two logs of screening benefit takes the stage 0/I requirement from 4.31
 to 2.60 — still 5.4× more than the programme delivers. The requirement reaches 1.0 only at a residual
 of zero, and no amount of screening finds a tumour that is not there.
+
+**Why it does not close is now mechanical rather than a shortfall in degree (entries 15–16).** There
+are two ways to clear a site and the model scores both. A *sustained* kill has to exceed growth and
+stay there; a *one-off* has to clear the whole burden at once.
+
+- **Sustained: 0.868, and every part of it is capped at 1.0 by mechanism.** A drug that stops cells
+  dividing can at best take growth to zero — you cannot remove 150% of a growth rate — so a kill whose
+  only evidence is longer survival cannot pass 1.0 however much is given. The requirement is 1.21 to
+  4.31. So this route cannot be met by the present catalogue at any dose or in any combination.
+- **One-off: 2.53 natural logs against a starting burden of 13.82.** Not close.
+
+**The search this pointed at found the first agent whose kill is not capped, and it is measured in
+this disease in dogs.** Empty cowpea mosaic virus injected into the lesion: all 11 dogs shrank, 5.8%
+to 63.2% by volume over a fortnight (Valdivia 2023, [DOI](https://doi.org/10.3390/cells12182241)).
+Converted through this line's own identity, even the weakest responder gives 1.53 and the strongest
+9.93 against a requirement of 4.31 — because a measured shrinkage, unlike a survival ratio, has no
+ceiling. It costs almost nothing (skin load 0.139 → 0.141 against a budget of 0.33) and is now in the
+recorded programme.
+
+**It does not close the line, and the reason is the arm.** The measurement is of an *injected,
+measurable* tumour, and this programme is adjuvant — you cannot inject a deposit you cannot find. It
+is credited only at the operated field, where a bed route already exists, and scored as a one-off,
+which is the conservative of its two readings. Whether the sustained reading applies is a **delivery**
+question — can the virus be given to the bed repeatedly rather than twice — not an efficacy one.
 
 **And the toxicity budget turned out not to constrain the drugs at all (entry 12).** Every harm
 figure here is a share of *dogs* measured over a trial, and the engine was compounding them as
@@ -592,7 +616,7 @@ wording in code, so the rule is enforced rather than remembered.
 | bone-directed agent | IN THE MODEL | zoledronate | The bone route kills by skeletal event in 83% of affected dogs, and the one class that acts there has an 18,766-woman measurement whose benefiting subgroup is the hormonal state this patient is in. |
 | local or regional delivery | IN THE MODEL | suicide-gene and interferon-beta lipoplexes into the tumour bed | The operated field is the one site where a local route is mechanically available, and the depot that fills it has been given to 36 dogs with this disease with no event above grade 1. |
 
-Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a reason, 4 not yet assessed, 13 agents, 10 exists today, 3 near future, 0 theoretical.
+Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a reason, 4 not yet assessed, 14 agents, 11 exists today, 3 near future, 0 theoretical.
 
 | agent | class | tier | what it is | runs for | kill read as |
 |---|---|---|---|---|---|
@@ -605,6 +629,7 @@ Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a
 | firocoxib | anti-angiogenic or COX-2 inhibitor | exists today | A COX-1-sparing COX-2 inhibitor licensed for dogs, given for six months after surgery in both canine trials that measured a benefit here. | 180 d | kappa |
 | zoledronate | bone-directed agent | exists today | An intravenous bisphosphonate given to dogs routinely for bone disease, every three to four weeks. | 730 d | hazard ratio for recurrence |
 | suicide-gene and interferon-beta lipoplexes into the tumour bed | local or regional delivery | exists today | Lipoplexes carrying herpes thymidine kinase and canine interferon-beta injected into the bed at about 0.1 mg of DNA per square centimetre of margin immediately after the operation, with ganciclovir after it. Given to 36 dogs with this disease. | 1 d | a single log-kill paid once |
+| empty cowpea mosaic virus injected into the lesion or the bed | local or regional delivery | exists today | Empty plant-virus particles carrying no gene and no drug, 0.2 mg in 0.5 mL through a 25G needle into three to five sites, two injections about a week apart. Given to 11 dogs with this disease and to 9 more alongside an anti-canine PD-1 antibody. | 1 d | a single log-kill paid once |
 | autologous tumour-extract vaccine adjuvanted with interleukin-2 and GM-CSF genes | vaccine or other active immunotherapy | exists today | Formalin-fixed autologous tumour extract with cytokine-gene lipoplexes, five weekly doses then tapering to every six months; given to 36 dogs with this disease, every adverse event grade 1 or less. | 540 d | kappa |
 | caninised anti-PD-L1 antibody | checkpoint or cytokine agent | near future | A caninised monoclonal antibody against PD-L1, given to 29 dogs with metastatic melanoma in Japan; PD-L1 is present in canine mammary carcinoma. | 90 d | kappa |
 | engineered high-affinity SIRP-alpha blocking canine CD47 | innate phagocytosis (do-not-eat-me blockade) | near future | The canine CD47/SIRP-alpha axis was shown to be conserved biochemically and functionally; engineered high-affinity SIRP-alpha variants antagonise canine CD47 and drive phagocytosis of canine cancer cells in vitro. As Fc fusions they were single-agent active in mice carrying canine lymphoma, and curative in 100% of those mice when combined with a canine antibody against CD20. | 90 d | carries no kill in the computed model |
@@ -703,7 +728,7 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 <!-- BEGIN GENERATED: verdict -->
 | what | result |
 |---|---|
-| programme scored | surgery, a depot in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
+| programme scored | surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
 | route-by-site cells | 695 |
 | cells open | 695 |
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
@@ -711,13 +736,13 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0010 |
 | kill the arithmetic needs | 1.21 times the growth rate, sustained |
 | kill the catalogue delivers | 0.48 |
-| shortfall | 0.73 |
+| shortfall | 0.74 |
 
 What is open, with the code path that would change it:
 
 | what | state | why | which code path would change |
 |---|---|---|---|
-| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.73, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.74, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
 | an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
 | a single-agent kill rate for CD47 blockade in a dog | NO RATE IN ANY DOG | The agent is in the catalogue and its target escape is now enumerated (C7), but its only quantified result is a COMBINATION in mice carrying canine lymphoma cells, and the partner is an antibody against CD20, a lineage antigen a mammary carcinoma does not carry. Asserting a single-agent rate would transfer the partner's contribution too. The requirement is reported instead: it would have to add 0.82 on its own, about 1.6 times everything else in the catalogue combined, and the whole-course budget allows it at 0.8 of dose, so about 1.03 at full dose. Not impossible; entirely unmeasured. | mammary_closure.what_the_innate_arm_would_have_to_deliver() would be replaced by a kill_key on mammary_catalogue.agent('cd47_blockade'). |
 | CD47 on the surface of THIS tumour's cells | MEASURED ON THE WRONG CELL | The one canine mammary CD47 measurement is in the circulating MONOCYTES of tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding behind it. The escape is carried as EXPECTED on the conserved mechanism, with its prevalence named as unmeasured rather than assumed. The proxy is a CD47 immunostain of canine mammary carcinoma tissue. | the basis of mammary_escapes.route('C7') would move from EXPECTED to SHOWN IN DOGS, and the agent would gain a prevalence to be scaled by. |
@@ -1617,3 +1642,61 @@ signature the cure-fraction artefact had from the other direction. (b) The compa
 to each stratum's own two published numbers, not guessed — two-year cancer-specific survival runs
 0.944 / 0.741 / 0.610 / 0.234 / 0.266. It is not understated, and in the low stages it is large, which
 is what makes adding anything to them hard rather than easy. The direction runs against the programme.
+
+
+---
+
+## Sixteenth entry (2026-12-31) — the capped agent is not a zero, and the first uncapped kill
+
+**Correction to entry 15, in both directions.** That entry reported 0.034 of the delivered kill as
+uncapped, on the strength of lapatinib's measured concentration against a measured IC50. **The code
+contradicts it.** `mammary_model._kappa` on the `CONCENTRATION_VS_POTENCY` path returns
+`kill.cytotoxic_adjuvant` — a κ borrowed from the cytotoxic class and itself derived from survival —
+and the concentration sets only whether the drug *arrives*. The function says so in its own comment.
+So lapatinib is capped like the rest and **the uncapped share of the sustained kill is zero, not
+0.034**. In the other direction, entry 15 read `bed_gene_transfer` as contributing 0.000. It is not
+zero: it delivers **2.00 natural logs** on the one-off axis, which the κ sum never contained. A test
+now pins both, and the two axes are reported together.
+
+**So the verdict has a shape rather than a shortfall.** Clearing needs either Σκ > 1, which keeps the
+curve falling, or one-off logs ≥ the whole burden, which clears at t = 0. Σκ is 0.868 with every part
+capped at 1.0 by mechanism, so the first cannot be met at any dose. The one-offs total 2.53 natural
+logs against 13.82, so the second is not close. Both routes open, for stated reasons.
+
+**The first agent whose kill is not capped by mechanism.** Searching the four classes this line had
+never assessed, for agents measured by *shrinkage* rather than by survival (English; Japanese, Chinese
+and Korean returned nothing on this modality in this disease). According to PubMed:
+
+| study | what was measured | dogs |
+|---|---|---|
+| Valdivia 2023, [DOI](https://doi.org/10.3390/cells12182241) | injected tumour volume fell 5.8%–63.2% by surgery, **every dog reduced** | 11, this disease |
+| Sergent 2024, [DOI](https://doi.org/10.3390/cells13171478) | with anti-canine PD-1; in one metastatic dog 2 of 5 **lung nodules** became undetectable and 2 partially responded by day 94 | 9, this disease |
+| Kluthcovsky 2024, [DOI](https://doi.org/10.1292/jvms.23-0393) | oral dichloroacetate, **9 of 19 reduced tumour volume**, 9 stable, 1 progressed | 19, this disease |
+
+Added as `in_situ_cpmv`, graded MEASURED, in this disease in dogs, 0.2 mg per injection into three to
+five sites, twice. Harm anchor 0 of 11 serious events over 17 days.
+
+**Three cautions, each of which cost the agent something.**
+
+1. **The abscopal half does not carry.** The abstract reports reduction in non-injected tumours; the
+   per-lesion table shows **no effect on contralateral grade I carcinomas** and growth in two of P7's,
+   with the contralateral responses falling in *benign* masses. So distant sites get nothing from it,
+   and it is scoped to the operated field alone.
+2. **The spread is between dogs, not parameter uncertainty.** 5.8%–63.2% is eleven individual
+   responses, so "the strongest clears" means one dog in eleven responded that strongly — it is not a
+   confidence interval on one number. Under the standing preference for confidence over margin, the
+   weak end is the operative figure and the strong end is what is possible.
+3. **The lung-metastasis evidence is one responder of two metastatic dogs** (the other went from
+   stable to progressive), which is far too thin to carry a distant-site kill, so it carries none.
+
+**Checked and clean: no kill is floored at zero, and no κ is clamped at 1.** Three `np.clip` calls
+exist and all three are on *access*, which is genuinely a fraction — bone penetration, lapatinib's
+concentration ratio, and the hazard-ratio conversion, which is bounded by 1 by construction. The κ
+path returns the ledger draw untouched, so a capped agent here is capped by its evidence type and not
+by a clamp in the code.
+
+**A κ derived from a growth rate is drawn against the same growth rate.** The virus's sustained
+reading is `κ = 1 + |net|/g`, so it is growth-dependent, and comparing it against a requirement drawn
+from a different `g` would score a fast tumour's drug against a slow tumour's growth.
+`the_virus_under_both_readings` takes a *stage* rather than a rate for that reason, and both sides
+read one draw. Now a test.

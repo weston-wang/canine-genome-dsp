@@ -430,6 +430,20 @@ SOURCES: dict[str, Source] = {s.key: s for s in (
        "19178668", "10.1111/j.1476-5829.2007.00143.x",
        "19 bitches with stage IV-V mammary carcinoma: surgery alone (9) or with adjuvant "
        "gemcitabine (10)", "dog", METASTATIC, also_about=(THIS_DISEASE,)),
+    _s("valdivia2023",
+       "Valdivia G, Alonso-Miguel D, Perez-Alenza MD, et al. Cells 2023;12:2241",
+       "37759464", "10.3390/cells12182241",
+       "11 bitches, canine mammary cancer, prospective open-label neoadjuvant intratumoral empty "
+       "cowpea mosaic virus (0.2 mg per injection, two injections, surgery on days 12-17); tumour "
+       "volume measured weekly as 0.5 x long axis x short axis squared; no control arm",
+       "dog", THIS_DISEASE, language="en", read_as="full text (PMC10527658)"),
+    _s("sergent2024",
+       "Sergent P, Pinto-Cardenas JC, Arreguin Carrillo AJ, et al. Cells 2024;13:1478",
+       "39273048", "10.3390/cells13171478",
+       "9 bitches, canine mammary cancer, neoadjuvant intratumoral anti-canine PD-1 alone (3) or "
+       "with cowpea mosaic virus (3), plus 3 not candidates for surgery treated up to 11 weeks; "
+       "includes two dogs with measured lung metastases followed to day 254",
+       "dog", THIS_DISEASE, language="en", read_as="full text (PMC11394642)"),
     _s("finocchiaro2018",
        "Finocchiaro LME, Fondello C, Gil-Cardeza ML, et al. Vet Sci 2018;5:70",
        "30081470", "10.3390/vetsci5030070",

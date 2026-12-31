@@ -207,10 +207,12 @@ def test_arrest_cannot_sum_past_one_and_the_uncapped_share_is_named():
     # the per-agent figures are reported rounded, so the split reconciles to that precision
     assert abs(sum(split.values()) - r["delivered in total"]) < 0.005, "the split must be exhaustive"
     assert split["unclassified"] == 0.0, "every scored agent must have its evidence type recorded"
-    assert r["could be arrest, so ceiling 1.0 however much is given"] > 3 * r[
-        "can exceed 1.0 because it is a kill"], (
-        "the finding is that most of the delivered kill is capped by mechanism; if that stops being "
-        "true the headline changes")
+    assert r["can exceed 1.0 because it is a kill"] == 0.0, (
+        "EVERY part of the sustained kill is capped at 1.0 by mechanism. Entry 15 reported 0.034 as "
+        "uncapped on the strength of lapatinib's concentration measurement; the code contradicted "
+        "that, because its kappa is borrowed from the survival-derived cytotoxic class and the "
+        "concentration sets only access. If this stops being zero, say which code path changed")
+    assert not r["can any of the SUSTAINED kill pass 1.0"]
     assert r["hardest requirement in any stratum"] > 1.0, (
         "if any stratum needed less than 1.0 a pure arrest could close it and the ceiling would not "
         "bind")
@@ -236,3 +238,33 @@ def test_the_comparator_tail_is_fitted_to_measured_points_not_guessed():
     # and it must not be understated: the low stages carry a large measured tail, which is what makes
     # adding anything to them hard rather than easy
     assert float(ns.SURGERY_ALONE["stage 0"].cancer_survival(730)) > 0.85
+
+
+
+def test_the_two_kill_axes_are_reported_together():
+    """The kappa sum holds only ONE of the two axes. A one-off log-kill is genuinely uncapped and
+    never appears in it, so reading the kappa sum as the whole kill understates the catalogue --
+    bed_gene_transfer reads 0.000 there while delivering 2.00 natural logs."""
+    r = cl.the_two_axes()
+    assert r["sum of those"] > 2.0, "the one-off axis is not empty, and the kappa sum omits it"
+    assert not r["route one: sum kappa above 1.0 keeps the curve falling"]
+    assert not r["route two: one-offs clear the whole burden at t=0"]
+    # and the operation must not be double-counted on the one-off axis
+    logs = r["one-off log-kills, in natural logs (uncapped)"]
+    assert logs["mastectomy"] == 0.0, "the operation is already inside the starting burden"
+
+
+def test_the_virus_is_reported_under_both_readings_against_one_growth_draw():
+    """A kappa derived from a growth rate must be compared against the SAME growth rate, or a fast
+    tumour's drug is scored against a slow tumour's growth. Both sides here read one stratum's g."""
+    for stage in ("stage I", "stage II", "stage IIIB"):
+        r = cl.the_virus_under_both_readings(stage)
+        weak = r["readings"]["weakest of the 11 dogs"]
+        strong = r["readings"]["strongest of the 11"]
+        assert weak["as a sustained rate, kappa"] > 1.0, (
+            "even the weakest responder passes 1.0, which no survival-derived kill can do")
+        assert strong["as a sustained rate, kappa"] > weak["as a sustained rate, kappa"]
+        # the spread is BETWEEN DOGS, not parameter uncertainty, so the weak end is the operative
+        # figure and the strong end is what is possible -- never the other way round
+        assert not weak["clears this stratum as a sustained rate"]
+        assert strong["clears this stratum as a sustained rate"]

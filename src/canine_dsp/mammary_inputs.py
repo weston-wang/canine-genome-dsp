@@ -956,6 +956,46 @@ LEDGER.add(
                      "range spans the two readings and is capped at 3 because a complete "
                      "response is a detection limit, not a measurement of zero.",
           note="The only agent on this line with measured shrinkage, and it acts at one site."),
+    Input("harm.in_situ_cpmv_serious", "dogs with a serious adverse event on intratumoral cowpea "
+          "mosaic virus, of those given it", HARM, MEASURED, ("valdivia2023",), "count", (0, 11),
+          period_days=17, event_kind=SERIOUS, about=THIS_DISEASE,
+          derivation="No adverse reaction in the four hours after either injection in any of the 11 "
+                     "dogs; haematocrit and haemoglobin unchanged. One dog's quality of life "
+                     "worsened, from suture-related itching after the operation rather than from "
+                     "the injections.",
+          note="A zero numerator, so the Jeffreys posterior over-charges rather than under-charges. "
+               "The transient anaemia and the renal death in sergent2024 are NOT charged here: "
+               "those dogs were also receiving anti-PD-1, and the authors do not attribute the "
+               "death to treatment, so attributing it to this agent would move a harm from one "
+               "agent to another on nothing but co-administration."),
+    Input("surgery.log_kill_in_situ_cpmv", "reduction in burden, in natural logs, from two "
+          "intratumoral injections of empty cowpea mosaic virus", EFFICACY, MEASURED,
+          ("valdivia2023",), "range", (0.060, 1.000),
+          about=THIS_DISEASE,
+          derivation="Volume reduction of the INJECTED tumour by the day of surgery, 11 dogs, every "
+                     "one of them reduced: 5.8% in the weakest responder (P2) to 63.2% in the "
+                     "strongest (P11), over days 12-17. As natural logs of volume, ln(1/0.942) = "
+                     "0.060 and ln(1/0.368) = 1.000. Reported as the OBSERVED reduction, which is "
+                     "conservative: the reduction is net of the tumour's own growth over the same "
+                     "fortnight, so the true kill is larger by g*t.",
+          note="THE FIRST AGENT ON THIS LINE WHOSE EVIDENCE TYPE CAN PASS A KAPPA OF 1.0, and the "
+               "reason it matters is structural rather than a matter of degree. A kill read off a "
+               "survival ratio is bounded by 1 whatever the ratio; a measured shrinkage is not "
+               "bounded at all. Converted through this line's identity, even the WEAKEST of the 11 "
+               "responders gives kappa 1.53 in stage 0/I against a requirement of 4.31, and the "
+               "strongest gives 9.93, which clears. THE ARM IS WHAT LIMITS IT: this was measured by "
+               "injecting a MEASURABLE, MACROSCOPIC tumour, and the programme this line scores is "
+               "adjuvant -- you cannot inject a deposit you cannot find. It is therefore credited "
+               "ONLY at the operated field, and only because a bed route is mechanically available "
+               "there, the same route the gene-transfer depot already uses. THE ABSCOPAL HALF DOES "
+               "NOT CARRY: the paper's abstract reports reduction in non-injected tumours, but the "
+               "per-lesion table shows no effect on contralateral grade I carcinomas and growth in "
+               "two of P7's, with the contralateral responses falling in BENIGN masses. So the "
+               "distant sites get nothing from this agent. Lung-metastasis shrinkage was measured "
+               "in the companion study (sergent2024) -- in P5 two of five nodules became "
+               "undetectable and two partially responded by day 94, while P6's went from stable to "
+               "progressive -- which is 1 responder of 2 metastatic dogs and is far too thin to "
+               "carry a distant-site kill."),
 )
 
 

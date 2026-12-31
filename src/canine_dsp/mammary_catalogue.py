@@ -310,6 +310,24 @@ AGENTS: tuple[Agent, ...] = (
           note="A depot at the margin: the delivery axis worked for the one site where a local "
                "route is mechanically available, and it is the only agent on this line with a "
                "measured shrinkage (1 complete and 3 partial responses in 5 dogs)."),
+    Agent("in_situ_cpmv", "empty cowpea mosaic virus injected into the lesion or the bed",
+          es.LOCAL_DELIVERY, EXISTS_TODAY, "biological", ONE_OFF,
+          "surgery.log_kill_in_situ_cpmv",
+          harms=((SKIN, "harm.in_situ_cpmv_serious"),),
+          days=1, only_at_sites=("operated field",),
+          what_it_is="Empty plant-virus particles carrying no gene and no drug, 0.2 mg in 0.5 mL "
+                     "through a 25G needle into three to five sites, two injections about a week "
+                     "apart. Given to 11 dogs with this disease and to 9 more alongside an "
+                     "anti-canine PD-1 antibody.",
+          note="THE ONLY AGENT HERE WHOSE KILL IS NOT CAPPED AT 1.0 BY MECHANISM, and that is the "
+               "whole reason it is in the catalogue. See ARREST_CANNOT_SUM_PAST_ONE: a kappa read "
+               "off a lengthened survival cannot exceed 1 however much drug is given, and 88% of "
+               "this catalogue is of that kind; a measured shrinkage has no such ceiling. SCOPED "
+               "TO ONE SITE ON PURPOSE. The measurement is of an injected macroscopic tumour and "
+               "the programme is adjuvant, so it is credited only where a bed route exists, which "
+               "is the site the gene-transfer depot already reaches. The abscopal half was checked "
+               "against the per-lesion table and does not carry -- no effect on contralateral "
+               "malignant lesions -- so distant sites get nothing from it."),
     Agent("cytokine_vaccine", "autologous tumour-extract vaccine adjuvanted with interleukin-2 "
           "and GM-CSF genes", es.VACCINE, EXISTS_TODAY, "biological", KAPPA,
           "kill.vaccine_in_the_bed_adjuvant",
