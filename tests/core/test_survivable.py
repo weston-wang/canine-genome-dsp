@@ -21,7 +21,10 @@ def test_unbacked_loads_are_labelled_and_swept_not_assumed_zero():
     for loads in sv.LOADS.values():
         for ld in loads:
             assert ld.backing in ("measured in dogs", "measured in people",
-                                  "bounded by MTD", "NONE")
+                                  "bounded by MTD", "NONE",
+                                  "derived from the rate at the studied dose",
+                                  "class at MTD, probit-transferred to the half dose",
+                                  "class assumption at the budget ceiling")
             if ld.backing == "NONE":
                 assert ld.high > ld.low
 

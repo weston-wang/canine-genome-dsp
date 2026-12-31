@@ -1904,6 +1904,109 @@ pass in both directions at once.
 
 ---
 
+## 0u. The corrections, and a correction to 0t
+
+Section 0t said two things. One was right and one was wrong, and the wrong one would have raised every
+edge margin on an assumption, so it is corrected before anything else.
+
+### What 0t got wrong
+
+0t called the second application of the access figure a double discount: a measured dog CSF level of
+mebendazole multiplied again by a plasma-to-brain ratio. `survivable._occupancy` is what shows that
+reading was wrong, because there the same factor is applied to the edge term and deliberately NOT to
+the fluid term:
+
+    occ_e += csf * kp / ic50      # invading edge, inside parenchyma
+    occ_c += csf / ic50           # spinal fluid, where no further step is needed
+
+So for mebendazole the factor is a CSF-TO-PARENCHYMA transfer, a second and genuinely different
+barrier: a drug measured in spinal fluid still has to enter tissue, and tissue entry from a fluid
+surface is a few millimetres. Removing it would assume free equilibration between fluid and tissue,
+which nothing supports. IT STAYS.
+
+### What was genuinely wrong, and is now fixed
+
+One prior served two physically different quantities. The `kp_uu` range was built from paxalisib, an
+oral non-substrate small molecule, for the plasma-to-brain step, and marizomib was given that range's
+midpoint, 0.655, when marizomib's own reported figure is about 0.30. Marizomib is the only agent
+carrying the hardest ledger row, so that is the half that decides.
+
+`core/brain_access.py` replaces the borrowed figure with a prior over the TRANSFER, because there is no
+measured unbound brain:plasma ratio for marizomib in any species and so every available number is a
+transfer. Two independent anchors, from different species, different drugs and different quantities:
+
+    0.30   marizomib's own rat brain concentration as a fraction of blood (PMID 26681765). A TOTAL
+           brain:blood ratio, so as an estimate of the unbound ratio it is an OVER-estimate.
+    0.31   paxalisib's measured Kp,uu, the old range's floor, standing for oral non-substrates.
+
+Log-uniform over (0.10, 1.0) has a median of 0.316, so the median is PINNED by the agreement of those
+two anchors rather than chosen. The ceiling is passive equilibrium for a compound that is not pumped;
+the floor allows a factor of three below the anchors for the tissue binding that makes a total-brain
+ratio an over-estimate.
+
+### The verdict that changes: the hardest route is OPEN
+
+    marizomib access     edge 1x   fluid 1x   edge 20x   fluid 20x
+    0.655, as coded       0.1484     0.1484     0.0240      0.0240
+    0.316, prior median   0.1120     0.1120    -0.0125     -0.0125
+    0.30, own anchor      0.1108     0.1108    -0.0136     -0.0136
+    0.10, prior floor     0.0893     0.0893    -0.0352     -0.0352
+    1.00, prior ceiling   0.1820     0.1820     0.0617      0.0617
+
+Swept over the prior: every ordinary route closes in 100% of it, at both sites. Tubulin-side
+resistance at its 20x reachable ceiling closes in 36.8% at the edge and 56.4% in spinal fluid, and the
+turnover is at an access of 0.427 at the edge and 0.265 in fluid. The prior's median is below both.
+
+SO THAT ROUTE IS REPORTED OPEN. Under the standing rule the route-by-site verdict at the central
+estimate is the answer, and a margin at a midpoint above the whole evidence base is not a verdict. The
+reason it is open is the CHOICE OF TRANSFER, not a missing experiment: marizomib's own figure is a rat
+total-brain ratio and paxalisib's is another drug's unbound ratio, and the row turns on which of them
+is carried across. The ledger now lists two open rows, this one and the second primary.
+
+### Two toxicity rates that breached the standing rule
+
+Both were swept flat from zero, which produced the perverse result that the two agents with no safety
+data were charged LESS on average than the agent that had it.
+
+MEBENDAZOLE MARROW, was uniform(0, 0.10), mean 0.05, against a measured 0.084 charged as a point
+beside it. Now derived from the microtubule class at its MTD, 9 of 25, probit-transferred to the half
+dose with the slope swept: 0.008 / 0.055 / 0.214 at the 5th, 50th and 95th percentiles. The phase 1's
+clean marrow result at the studied dose is deliberately NOT credited, which leaves the charge
+conservative rather than tuned.
+
+LIPOSOMAL CLODRONATE HEPATIC, was uniform(0, 0.10). No anchor exists in any species at any dose: the
+2 of 5 in the record is a RESPONSE rate, and an English-language search found no grade 3+ hepatic rate
+for this agent or for intravenous liposomal agents cleared by the reticuloendothelial system. There is
+no class-at-MTD figure to transfer, and borrowing the microtubule class figure would repeat the
+field-for-class error of 0q. So the agent is charged THE WHOLE SINGLE-AGENT BUDGET on the organ its
+mechanism loads, the most conservative admissible value.
+
+AT THAT CHARGE THE AGENT IS UNUSABLE, and that settles it. The programme of record scores 0.000
+survivable with it and 0.889 without, because one agent consuming the entire hepatic budget leaves
+nothing for the two liver-loading companions. In the current programme it earned about 0.0006/day on
+the binding route, so dropping it costs nothing and the conclusion does not depend on how conservative
+the charge is. Liposomal clodronate is out of the current programme.
+
+It is NOT removed from the historical tables, and the reason is worth recording. In the
+microtubule-only regimen of section 0, whose own kill sat close to the growth bar, clodronate carried
+9 of 11 spinal-fluid routes. Deleting it there would rewrite a past result rather than correct the
+present one, so `CARRIED_OVER` is intact and the current paths skip the agent explicitly, the same way
+hydroxychloroquine already was.
+
+### What else moved, reported rather than acted on
+
+THE BINDING ORGAN AT THE LOWER DOSE MOVED FROM THE LIVER TO THE MARROW, because halving the dose bought
+most of its advantage on the liver and the marrow is now charged at the class rate. Consequently THE
+RANKING OF PROGRAMMES MOVED TOO: the full dose with the weekly agent held back for the liver now scores
+higher than the half dose. The programme of record is NOT changed on that basis. Wes chose the
+higher-confidence option when the two were put to him, and a change of ranking is his to act on.
+
+Survivability of the programme of record falls from 0.989 to 0.889, which is the price of honouring the
+rule, and the oral baseline in the delivery comparison falls from 0.81 to 0.774. The ordering of
+delivery routes is unchanged.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

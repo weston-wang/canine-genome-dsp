@@ -37,9 +37,15 @@ def test_a_load_carries_rates_not_loads_so_the_conversion_is_applied_once():
     assert 0.0 < ld.low < ld.high < 1.0
 
 
-def test_deriving_lifts_the_programme_that_had_a_measured_anchor():
+def test_deriving_no_longer_lifts_that_programme_because_both_its_rates_are_derived_now():
+    """It used to lift it, when the marrow row beside the liver row was still swept flat from zero.
+
+    On 2026-12-31 that marrow row was derived too, at the microtubule class MTD rate, because a flat
+    sweep from zero was charging the agent with no marrow data LESS than the agent with data. Both
+    rows now come through the same probit, so the two arms of this comparison coincide.
+    """
     r = dr.regate("kill phase, today, lower mebendazole dose", n=2000)
-    assert r["survivable_with_derived_rates"] > r["survivable_with_flat_sweeps"]
+    assert r["survivable_with_derived_rates"] >= r["survivable_with_flat_sweeps"]
 
 
 def test_deriving_sinks_the_programme_whose_rate_is_only_a_class_assumption():

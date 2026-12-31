@@ -167,7 +167,47 @@ RGN3067_MARROW_CLASS = DerivedRate(
            "so the dose ratio is 1.0 and no reduction credit is taken",
 )
 
-DERIVED = (MEBENDAZOLE_LIVER, LOMUSTINE_MARROW, RGN3067_MARROW_CLASS)
+#: Mebendazole MARROW at 100 mg/kg/day. The old entry swept this FLAT FROM ZERO to 10%, mean 5%,
+#: which is lower than the MEASURED dordaviprone marrow rate of 8.4% charged beside it as a point --
+#: so the agent with no marrow data was charged less than the agent with data. That is the generous
+#: prior this project's standing rule forbids. Derived here from the class at its MTD, and labelled.
+MEBENDAZOLE_MARROW_CLASS = DerivedRate(
+    agent="mebendazole 100 mg/kg/day",
+    organ=Organ.MARROW,
+    numerator=9,
+    denominator=25,
+    dose_ratio=0.5,
+    source="CLASS ASSUMPTION, not a measurement: grade 3+ neutropenia for single-agent microtubule "
+           "inhibitors at MTD, taken as 9 of 25, the same class figure the RGN3067 row uses. Unlike "
+           "that row the dose IS specified, so the probit takes the half-dose credit. The human "
+           "glioma phase 1 reported no grade 3 marrow events at 200 mg/kg (PMID 33506200); that "
+           "clean observation is deliberately NOT credited here, which leaves the charge "
+           "conservative rather than tuned to the result",
+)
+
+#: Liposomal clodronate HEPATIC. Same flat-from-zero defect as the row above, and no anchor at all:
+#: the 2 of 5 figure in the record is a RESPONSE rate, not a toxicity rate, and a PubMed search in
+#: English found no grade 3+ hepatic rate for this agent or for intravenous liposomal agents cleared
+#: by the reticuloendothelial system in any species. There is therefore no class-at-MTD figure to
+#: borrow, and borrowing the microtubule class figure would repeat the field-for-class error that
+#: section 0q reports. So the agent is charged the WHOLE single-agent budget on the organ its
+#: mechanism loads, which is the most conservative admissible value and cannot be called generous.
+#: If the programme still passes, the unknown never mattered; if it does not, the agent needs an
+#: anchor or must come out.
+CLODRONATE_HEPATIC_CEILING_RATE = sv.TOLERABLE_EVENT_RATE
+
+
+def clodronate_hepatic_load() -> sv.Load:
+    return sv.Load(
+        Organ.HEPATIC, CLODRONATE_HEPATIC_CEILING_RATE, CLODRONATE_HEPATIC_CEILING_RATE,
+        "class assumption at the budget ceiling",
+        "NO ANCHOR IN ANY SPECIES AT ANY DOSE for grade 3+ hepatic events with this agent or its "
+        "delivery class, and the 2 of 5 in the record is a response rate. Charged the whole "
+        "single-agent serious-event budget on the organ its mechanism loads, as the most "
+        "conservative admissible value, rather than swept flat from zero.")
+
+
+DERIVED = (MEBENDAZOLE_LIVER, LOMUSTINE_MARROW, RGN3067_MARROW_CLASS, MEBENDAZOLE_MARROW_CLASS)
 
 
 def table(n: int = 20_000) -> list[dict]:
@@ -200,16 +240,16 @@ def regate(programme: str, n: int = 6_000, seed: int = 7) -> dict:
     base = {
         "kill phase, today, lower mebendazole dose": (
             ["mebendazole 100 mg/kg/day", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-             "liposomal clodronate"], True),
+             ], True),
         "kill phase, forward-looking": (
             ["RGN3067-class agent", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-             "liposomal clodronate"], True),
+             ], True),
         "kill phase, today, plus low-dose lomustine": (
             ["mebendazole 100 mg/kg/day", "lomustine 45 mg/m2", "dordaviprone 625 mg weekly",
-             "anti-PD-1 (gilvetmab)", "liposomal clodronate"], True),
+             "anti-PD-1 (gilvetmab)", ], True),
         "kill phase, low-dose lomustine in place of mebendazole": (
             ["lomustine 45 mg/m2", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-             "liposomal clodronate"], True),
+             ], True),
     }
     if programme not in base:
         raise KeyError(f"unknown programme: {sorted(base)}")
@@ -295,7 +335,7 @@ def best_programme_joint(n: int = 8_000, seed: int = 7, derived: bool = True) ->
         loads: dict = {}
         counts: dict = {}
         src: list = []
-        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):
             src.extend(sv.LOADS[a])
         meb = list(sv.LOADS["mebendazole 100 mg/kg/day"])
         if derived:

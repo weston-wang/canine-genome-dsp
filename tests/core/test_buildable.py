@@ -10,7 +10,10 @@ def test_every_construct_class_states_all_three_things():
 
 
 def test_the_ceiling_is_one_organ_loaded_by_one_agent():
-    for phase, organ in (("kill phase, today, lower mebendazole dose", "hepatotoxicity"),
+    # The binding organ at the lower dose MOVED from the liver to the marrow on 2026-12-31, when
+    # that agent's marrow row stopped being swept flat from zero and was derived from the class at
+    # its MTD. The liver is now second. See derived_rates.MEBENDAZOLE_MARROW_CLASS.
+    for phase, organ in (("kill phase, today, lower mebendazole dose", "myelosuppression"),
                          ("kill phase, forward-looking", "myelosuppression")):
         top = next(iter(b.ceiling_attribution(phase, n=4000)))
         assert top.startswith(organ)

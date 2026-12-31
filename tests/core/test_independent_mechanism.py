@@ -54,8 +54,17 @@ def test_dropping_the_unsafe_agent_for_full_dose_is_worse_not_better():
             < c["forward-looking agent plus the proteasome inhibitor"]["both"])
 
 
-def test_the_lower_dose_plus_the_proteasome_inhibitor_is_the_best_programme():
+def test_the_ranking_moved_when_the_marrow_charge_stopped_being_swept_flat():
+    """The half-dose arm used to win. It no longer does, and the reason is the marrow row.
+
+    Halving the dose bought its advantage mostly on the LIVER. Once the marrow row was derived from
+    the microtubule class at its MTD rather than swept flat from zero (2026-12-31), the marrow
+    became the binding organ at that dose and the half-dose credit no longer pays for itself, so
+    holding the weekly agent back for the liver at the full dose ranks first instead. The programme
+    OF RECORD is not changed here: Wes chose the higher-confidence option, and a change of ranking
+    is reported to him rather than acted on.
+    """
     c = im.comparison(n=2500)
     best = max(c, key=lambda k: c[k]["both"])
-    assert best == "today's agents at the lower dose, plus the proteasome inhibitor"
-    assert c[best]["survivable"] > c["today's agents plus the proteasome inhibitor"]["survivable"]
+    assert best == "the same at the full dose, with the weekly agent held back for the liver"
+    assert "today's agents at the lower dose, plus the proteasome inhibitor" in c

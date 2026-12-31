@@ -4788,3 +4788,55 @@ a comment in each place saying why a threshold constant there would restate the 
 gilvetmab profile now carries an explicit do-not-narrow note: its per-organ split comes from a
 LIGAND-blocking antibody while the agent blocks the RECEPTOR, the substitution OVER-charges, and
 reverting it would charge the arm nothing against the organ that caps the programme of record.
+
+---
+
+## The corrections, and the hardest route reported open (2026-12-31, commit after 345e139)
+
+**A correction to the previous section first.** It called the second use of the access figure a double
+discount of a barrier already crossed. That was wrong. `survivable._occupancy` applies the factor to
+the edge term and deliberately not to the fluid term, so for mebendazole it is a CSF-to-parenchyma
+transfer, a different and real second step. Removing it would have raised every edge margin on an
+assumption. It stays.
+
+**What was genuinely wrong.** One prior served two physically different quantities: paxalisib's Kp,uu
+range (0.31 to 1.0) was built for the plasma-to-brain step, and marizomib was handed its midpoint,
+0.655, when marizomib's own reported figure is about 0.30. Marizomib is the only agent carrying the
+hardest ledger row. `core/brain_access.py` now holds a prior over the TRANSFER, log-uniform (0.10,
+1.0), whose median of 0.316 is PINNED by two independent anchors agreeing at about 0.30: marizomib's
+rat total-brain-to-blood fraction (PMID 26681765) and paxalisib's measured Kp,uu. No measured unbound
+ratio exists for marizomib in any species, so every candidate number is a transfer.
+
+**TUBULIN-SIDE RESISTANCE AT ITS REACHABLE CEILING IS NOW REPORTED OPEN.** At the prior median the row
+is -0.0125 at both sites against the reported +0.0240; it closes in 36.8% of the prior at the edge and
+56.4% in fluid, turning over at an access of 0.427 and 0.265. Every ordinary route closes in 100% of
+the prior at both sites. The reason the row is open is the CHOICE OF TRANSFER, not a missing
+experiment. The ledger now lists two open rows, this and the second primary.
+
+**Two toxicity rates breached the standing rule and are fixed.** Mebendazole marrow and liposomal
+clodronate hepatic were both swept flat from zero, so the two agents with no safety data were charged
+less on average than the agent with data. Mebendazole marrow is now derived from the microtubule class
+at its MTD (9 of 25) probit-transferred to the half dose: 0.008 / 0.055 / 0.214. The phase 1's clean
+marrow result at the studied dose is deliberately not credited.
+
+**LIPOSOMAL CLODRONATE IS OUT OF THE CURRENT PROGRAMME.** No grade 3+ hepatic rate exists for it or for
+intravenous liposomal agents cleared by the reticuloendothelial system, in any species, and the 2 of 5
+in the record is a RESPONSE rate. There is no class-at-MTD figure to transfer and borrowing the
+microtubule class figure would repeat the field-for-class error, so the agent is charged the whole
+single-agent budget on the organ its mechanism loads. At that charge it is unusable: the programme
+scores 0.000 survivable with it and 0.889 without, because one agent taking the entire hepatic budget
+leaves nothing for two liver-loading companions. It earned about 0.0006/day on the binding route, so
+dropping it costs nothing and the conclusion is insensitive to how conservative the charge is. It is
+NOT removed from the historical tables: in the microtubule-only regimen of section 0, whose kill sat
+close to the growth bar, clodronate carried 9 of 11 spinal-fluid routes, and deleting it there would
+rewrite a past result rather than correct the present one. `CARRIED_OVER` is intact and the current
+paths skip it explicitly, as hydroxychloroquine already was.
+
+**Reported, not acted on.** The binding organ at the lower dose moved from the LIVER to the MARROW,
+because halving the dose bought its advantage mostly on the liver. The ranking of programmes moved with
+it: the full dose with the weekly agent held back for the liver now outscores the half dose. The
+programme of record is NOT changed on that basis, because Wes chose the higher-confidence option when
+the two were put to him. Survivability of the programme of record falls 0.989 to 0.889 and the oral
+delivery baseline falls 0.81 to 0.774; the ordering of delivery routes is unchanged. 566 tests pass,
+with 35 recorded values updated and four regression tests rewritten to assert the new finding rather
+than the old one.

@@ -52,7 +52,7 @@ from .toxicity import Organ
 BOUNDS = {
     "mebendazole_dose": (0.05, 1.0),      # fraction of the 200 mg/kg/day studied dose
     "marizomib_dose": (0.20, 1.50),       # fraction of the trial dose
-    "adjuncts": (0.0, 1.0),               # dordaviprone, anti-PD-1 and clodronate together
+    "adjuncts": (0.0, 1.0),               # dordaviprone and anti-PD-1 together
     "delivery_gain": (1.0, 5.9),          # 1.0 is no route; 5.9 is the measured ceiling
     "sessions": (0.0, 12.0),              # sonication sessions over the course
 }
@@ -125,7 +125,7 @@ def organ_loads(x: dict, budgets: dict | None = None) -> dict:
     for ld in im.MARIZOMIB_LOADS:
         loads[ld.organ] = loads.get(ld.organ, 0.0) + sv.load_from_rate(
             min(0.98, rv._mid((ld.low, ld.high)) * x["marizomib_dose"]))
-    for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+    for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):   # clodronate dropped
         for ld in sv.LOADS[a]:
             loads[ld.organ] = loads.get(ld.organ, 0.0) + sv.load_from_rate(
                 min(0.98, rv._mid((ld.low, ld.high)) * x["adjuncts"]))
@@ -252,7 +252,7 @@ def survivable_share(x: dict, n: int = 1_200, seed: int = 9) -> float:
             r = min(0.98, rng.uniform(ld.low, ld.high) * x["marizomib_dose"])
             loads[ld.organ] = loads.get(ld.organ, 0.0) + sv.load_from_rate(r)
             counts[ld.organ] = counts.get(ld.organ, 0) + 1
-        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):   # clodronate dropped
             for ld in sv.LOADS[a]:
                 r = min(0.98, rng.uniform(ld.low, ld.high) * x["adjuncts"])
                 loads[ld.organ] = loads.get(ld.organ, 0.0) + sv.load_from_rate(r)

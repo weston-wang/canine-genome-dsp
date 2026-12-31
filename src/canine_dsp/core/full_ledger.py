@@ -33,26 +33,36 @@ from . import route_verdict as rv
 from .catalogue import LEPTOMENINGEAL, PARENCHYMA
 
 #: The programme the verdicts are for.
-PROGRAMME = ("lower-dose mebendazole, marizomib, dordaviprone, anti-PD-1 and liposomal "
-             "clodronate, with transcranial volumetric focused ultrasound over six sessions")
+PROGRAMME = ("lower-dose mebendazole, marizomib, dordaviprone and anti-PD-1, with "
+             "transcranial volumetric focused ultrasound over six sessions. Liposomal clodronate "
+             "was dropped on 2026-12-31; see microtubule_route.DROPPED_FROM_THE_CURRENT_PROGRAMME")
 
 ROUTE = "transcranial focused ultrasound, volumetric, no implant"
 
 
-def margin_with_potency_penalty(fold: float, site=PARENCHYMA) -> float:
+def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
+                                mar_access: float | None = None) -> float:
     """Central-estimate worst margin with the target's IC50 raised by `fold`."""
     route = db.ROUTES_BY_NAME[ROUTE]
     gain = rv._mid(route.local_gain) * route.duty * rv._mid(route.parenchymal_fraction)
-    kp = rv._mid((0.31, 1.0))
+    # TWO DIFFERENT TRANSFERS, no longer one shared figure. See core/brain_access.py.
+    #   marizomib: PLASMA to unbound brain. Was read off paxalisib's Kp,uu range at its midpoint,
+    #              0.655; now its own prior, median 0.316, pinned by two independent anchors.
+    #   mebendazole: CSF to PARENCHYMA, a different step and not a repeat of the first, since the
+    #              drug is MEASURED in spinal fluid and still has to enter tissue. Unchanged.
+    from . import brain_access as ba
+    marizomib_access = ba.median() if mar_access is None else mar_access
+    csf_to_tissue = rv._mid((0.31, 1.0))
     from . import pulsed_kill as pulsed
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
         rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
-        rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50), rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * kp
+        rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
+        rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * marizomib_access
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * fold
     _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
     csf = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * gain
-    kill += math.log(1 + csf * kp / ic50) / 3.0
+    kill += math.log(1 + csf * csf_to_tissue / ic50) / 3.0
     from . import buildable as bl
     return min(bl._margins(site, kill, 0.0, cat.GROWTH_PER_DAY, 1.0))
 
@@ -110,7 +120,7 @@ def ledger() -> list[LedgerRoute]:
             "is the polyclonal worst case by construction rather than an average over clones."),
         LedgerRoute(
             "tumour-microenvironment-mediated protection", "COMPUTED", "CLOSED",
-            "Carried by liposomal clodronate and anti-PD-1, both in the programme and both charged "
+            "Carried by anti-PD-1, in the programme and charged "
             "on the toxicity budget. Its escape, CSF1R-independence, is one of the ten computed "
             "routes above."),
         LedgerRoute(

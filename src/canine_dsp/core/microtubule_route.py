@@ -111,6 +111,21 @@ MICROTUBULE_AGENT = "brain-penetrant microtubule agent"
 #: Agents carried over. NOTE what is absent: no procedure, so no seizure or anaesthesia axis at all.
 CARRIED_OVER = ("liposomal clodronate", "anti-PD-1 (gilvetmab)", "hydroxychloroquine (autophagy)")
 
+#: The CURRENT programme carries neither hydroxychloroquine nor liposomal clodronate. HCQ was
+#: dropped from the schedule earlier. Clodronate went on 2026-12-31 because charged honestly it is
+#: unusable: no grade 3+ hepatic rate is published for it, or for intravenous liposomal agents
+#: cleared by the reticuloendothelial system, in ANY species, so it is charged the whole
+#: single-agent budget on the organ its mechanism loads, which leaves no room for a liver-loading
+#: companion. In the CURRENT programme it earned about 0.0006/day on the binding route, so dropping
+#: it costs nothing there and the conclusion does not depend on how conservative the charge is.
+#: `CARRIED_OVER` above is left intact because the HISTORICAL tables in this module and in
+#: `response_duration` and `treatment_horizon` describe the microtubule-only regimen, in which
+#: clodronate WAS load-bearing: it carried 9 of 11 CSF routes there, because that regimen's own kill
+#: sat close to the growth bar. Deleting it from those tables would rewrite a past result rather
+#: than correct the present one.
+CARRIED_OVER_CURRENT = ("anti-PD-1 (gilvetmab)",)
+DROPPED_FROM_THE_CURRENT_PROGRAMME = ("hydroxychloroquine (autophagy)", "liposomal clodronate")
+
 
 #: paxalisib's own per-day kill potency. UNCITED: no source in the record gives a canine or human
 #: per-day kill rate for paxalisib, so this is the project's bare reference constant, flagged as

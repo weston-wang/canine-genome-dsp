@@ -97,7 +97,14 @@ LOADS: dict[str, tuple[Load, ...]] = {
         Load(Organ.HEPATIC, 0.0, 4 / 15, "bounded by MTD",
              "No dose-limiting event below 200 mg/kg/day among the 9 patients at 25-100 "
              "(PMID 33506200); bounded above by the 200 mg/kg rate."),
-        Load(Organ.MARROW, 0.0, 0.10, "NONE", "As above. Swept."),
+        # Was flat from zero to 0.10, mean 0.05, LOWER than the measured dordaviprone marrow rate
+        # of 0.084 charged beside it as a point. Now derived from the microtubule class at its MTD
+        # with the half-dose credit taken; see derived_rates.MEBENDAZOLE_MARROW_CLASS.
+        Load(Organ.MARROW, 0.0079, 0.2137, "class at MTD, probit-transferred to the half dose",
+             "CLASS ASSUMPTION: grade 3+ neutropenia for single-agent microtubule inhibitors at "
+             "MTD, 9 of 25, transferred to 0.5x dose by the derived_rates probit, slope swept. "
+             "Median 0.055. The phase 1's clean marrow result at the studied dose is deliberately "
+             "not credited (PMID 33506200)."),
     ),
     "RGN3067": (
         Load(Organ.PERIPHERAL_NERVE, 0.0, 1 / 3, "NONE",
@@ -137,8 +144,16 @@ LOADS: dict[str, tuple[Load, ...]] = {
            "Serious adverse events in 3 of 51 dogs (PMID 42247661)."),
     ),
     "liposomal clodronate": (
-        Load(Organ.HEPATIC, 0.0, 0.10, "NONE",
-             "Five dogs treated, no toxicity rate reported (PMID 19760220). Swept."),
+        # Was flat from zero, which charged an agent with NO safety data less than one with data.
+        # No anchor exists in any species at any dose, and the 2 of 5 in the record is a RESPONSE
+        # rate; borrowing the microtubule class figure would repeat the field-for-class error. So
+        # the whole single-agent budget is charged on the organ its mechanism loads.
+        Load(Organ.HEPATIC, TOLERABLE_EVENT_RATE, TOLERABLE_EVENT_RATE,
+             "class assumption at the budget ceiling",
+             "NO grade 3+ hepatic rate published for this agent or for intravenous liposomal "
+             "agents cleared by the reticuloendothelial system, in any species; the 2 of 5 in "
+             "PMID 19760220 is a response rate. Charged the whole single-agent serious-event "
+             "budget as the most conservative admissible value."),
     ),
     "trametinib 0.5 mg/m2/day": (
         Load(Organ.SKIN_VASCULAR, 0.05, 1 / 3, "bounded by MTD",
@@ -160,25 +175,22 @@ LOADS: dict[str, tuple[Load, ...]] = {
 
 PHASES: dict[str, tuple[str, ...]] = {
     "kill phase, obtainable today": (
-        "mebendazole 200 mg/kg/day", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-        "liposomal clodronate"),
+        "mebendazole 200 mg/kg/day", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"),
     "kill phase, today, with duvelisib for the PI3K route": (
         "mebendazole 200 mg/kg/day", "duvelisib 25 mg BID", "dordaviprone 625 mg weekly",
-        "anti-PD-1 (gilvetmab)", "liposomal clodronate"),
+        "anti-PD-1 (gilvetmab)"),
     "kill phase, forward-looking": (
-        "RGN3067", "paxalisib 60 mg", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-        "liposomal clodronate"),
+        "RGN3067", "paxalisib 60 mg", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"),
     "kill phase, both microtubule agents": (
         "RGN3067", "mebendazole 200 mg/kg/day", "paxalisib 60 mg", "dordaviprone 625 mg weekly",
-        "anti-PD-1 (gilvetmab)", "liposomal clodronate"),
+        "anti-PD-1 (gilvetmab)"),
     "kill phase, MAPK-driven, today": (
         "mebendazole 200 mg/kg/day", "trametinib 0.5 mg/m2/day", "dordaviprone 625 mg weekly",
-        "anti-PD-1 (gilvetmab)", "liposomal clodronate"),
+        "anti-PD-1 (gilvetmab)"),
     "kill phase, today, dordaviprone held back for the liver": (
-        "mebendazole 200 mg/kg/day", "anti-PD-1 (gilvetmab)", "liposomal clodronate"),
+        "mebendazole 200 mg/kg/day", "anti-PD-1 (gilvetmab)"),
     "kill phase, today, lower mebendazole dose": (
-        "mebendazole 100 mg/kg/day", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-        "liposomal clodronate"),
+        "mebendazole 100 mg/kg/day", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"),
     "hold phase": ("abemaciclib 150 mg BID", "dordaviprone 625 mg weekly", "paxalisib 60 mg"),
     "reserve on RB1 loss, niraparib": (
         "niraparib, individualised dose", "dordaviprone 625 mg weekly", "paxalisib 60 mg"),
@@ -242,6 +254,8 @@ def _margins(compartment: str, kill: float, duty: float, growth: float, other_sc
     for a in base.agents:
         if a.name.startswith("hydroxychloroquine"):
             continue
+        if a.name in mr.DROPPED_FROM_THE_CURRENT_PROGRAMME:
+            continue   # see microtubule_route.DROPPED_FROM_THE_CURRENT_PROGRAMME
         if a.name == "paxalisib" and not with_paxalisib:
             continue
         if a.name in mr.CARRIED_OVER:

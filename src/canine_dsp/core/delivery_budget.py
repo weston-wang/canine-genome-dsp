@@ -259,7 +259,7 @@ def regate_with_route(route_name: str, spend: str = "exposure", n: int = 8_000,
         loads: dict = {}
         counts: dict = {}
         src: list = []
-        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):   # clodronate dropped
             src.extend(sv.LOADS[a])
         beta = rng.uniform(*dr.BETA_RANGE)
         for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
@@ -372,7 +372,7 @@ def ultrasound_on_both_agents(n: int = 10_000, seed: int = 7, raise_marizomib: b
         loads: dict = {}
         counts: dict = {}
         src: list = []
-        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):   # clodronate dropped
             src.extend(sv.LOADS[a])
         beta = rng.uniform(*dr.BETA_RANGE)
         for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
@@ -463,7 +463,7 @@ def _partial_proteasome_gain(frac: float, route: Route, n: int, seed: int = 7) -
         loads: dict = {}
         counts: dict = {}
         src: list = []
-        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):   # clodronate dropped
             src.extend(sv.LOADS[a])
         beta = rng.uniform(*dr.BETA_RANGE)
         for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
@@ -569,7 +569,7 @@ def _convection(duty: float, n: int, seed: int) -> dict:
         loads: dict = {}
         counts: dict = {}
         src: list = []
-        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):   # clodronate dropped
             src.extend(sv.LOADS[a])
         beta = rng.uniform(*dr.BETA_RANGE)
         for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
@@ -689,7 +689,7 @@ def with_the_procedure_charged(route_name: str, spend: str = "exposure", n: int 
         loads: dict = {}
         counts: dict = {}
         src: list = []
-        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)"):   # clodronate dropped
             src.extend(sv.LOADS[a])
         beta = rng.uniform(*dr.BETA_RANGE)
         for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:

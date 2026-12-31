@@ -146,7 +146,7 @@ CAR_LOADS = (
 )
 
 CAR_PHASE = ("marizomib", "CD204 CAR", "dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-             "liposomal clodronate")
+             )
 
 
 def lomustine_programme(n: int = 6_000, schedule: str = "weekly, every week of the cycle",
@@ -174,8 +174,8 @@ def lomustine_programme(n: int = 6_000, schedule: str = "weekly, every week of t
         k = rng.uniform(*sv.INTERACTION_RANGE)
         loads: dict = {}
         counts: dict = {}
-        src = [ld for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-                            "liposomal clodronate") for ld in sv.LOADS[a]]
+        src = [ld for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)")
+               for ld in sv.LOADS[a]]
         if include_mebendazole:
             src += list(sv.LOADS["mebendazole 100 mg/kg/day"])
         src += list(im.MARIZOMIB_LOADS) + list(LOW_DOSE_LOMUSTINE_LOADS)
@@ -237,6 +237,8 @@ def _margins(compartment: str, cytotoxic_kill: float, car_potency: float, growth
     for a in built.agents:
         if a.name.startswith("hydroxychloroquine") or a.name == "paxalisib":
             continue
+        if a.name in mr.DROPPED_FROM_THE_CURRENT_PROGRAMME:
+            continue   # see microtubule_route.DROPPED_FROM_THE_CURRENT_PROGRAMME
         if a.name in mr.CARRIED_OVER:
             a = Agent(a.name, a.axis, a.layer, a.potency * other_scale, a.access, a.duty,
                       a.obtainable, a.division_gated, a.antigen_directed, a.note)
@@ -266,8 +268,8 @@ def scored(car_potency: float, lineage_fold: float | None = None, n: int = 6_000
         loads: dict = {}
         counts: dict = {}
         from . import independent_mechanism as im
-        src = [ld for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)",
-                            "liposomal clodronate") for ld in sv.LOADS[a]]
+        src = [ld for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)")
+               for ld in sv.LOADS[a]]
         src += list(im.MARIZOMIB_LOADS) + list(CAR_LOADS)
         for ld in src:
             loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
