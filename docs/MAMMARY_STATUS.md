@@ -2314,3 +2314,37 @@ confounding. **Neither possibility is credited**, which is why the delay figures
 standard is on the clone being gone, not postponed. It is the right quantity to calibrate against,
 because it is what the trials measured, and the wrong one for the verdict. The burden still rises in
 every stratum.
+
+---
+
+## Twenty-eighth entry (2026-12-31) — the orphan made impossible rather than guarded, and a quotable result given its boundary
+
+**THE ORPHANED HARM ROW IS NOW AN IMPORT ERROR.** A sibling line pointed out that on its line the fault
+cannot arise at all, because a harm figure lives *inside* its agent — there is no separate registry an
+agent may or may not point at, so a figure attached to nothing has nowhere to be. That is a better
+answer than the guard written for it here, which searched for a syntax and false-positived on two
+anaesthetic rows legitimately charged through the mortality ledger.
+
+This line keeps its harm figures in the ledger, because that is where grading, provenance,
+subject-matching and the `bound` machinery live, and moving them into the agents would lose all of it.
+The structural guarantee is obtained from the other side instead: **every `harm.*` row must be claimed
+— by an agent, by a module that reads it, or by an explicit written exemption — and the check runs at
+import**, so the package will not load with an orphan. A failing test can be skipped or left unrun; a
+failing import cannot. Verified to bite by registering a deliberately unclaimed probe row, which
+raises. This is not tidiness: the metabolic tablet left the recorded programme in entry 26 precisely
+because its anaemia sat in the ledger attached to nothing, so the agent read as free of harm for as
+long as that row was unclaimed.
+
+**STAGE IIIA HAVING THE MOST TO WIN IS SPECIFIC TO A SPREAD-BASED STAGING AXIS.** The same sibling line
+reproduced entry 26's prize calculation and found **no middle peak** — its prize falls monotonically
+with grade, from 8.2 points down to 1.1. The difference is in what the axis measures. These strata are
+a *spread* axis: how far the disease has gone. The top stratum therefore holds dogs who die of the
+cancer whatever is done, and that is what bends the curve back — stage IIIB's 0.080 two-year survival
+leaves little room for any gain, so the peak falls one stratum below the top. The other line grades by
+*how much tumour was left behind*, with age rather than the disease as the competing risk, so nothing
+bends its curve.
+
+So the correct statement is: **on a spread-based staging axis the prize peaks below the top stratum,
+because the top stratum's dogs are lost to the disease itself; on a residual-disease axis it does
+not.** Entry 26's conclusion for this line stands. Its generalisation does not, and that is recorded
+because the result is quotable enough to travel without its reason.

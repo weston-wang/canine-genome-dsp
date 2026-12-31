@@ -650,3 +650,54 @@ def agent_table() -> str:
 
 
 _UNUSED = field  # keeps the import honest if no default factory is needed yet
+
+
+# --------------------------------------------------------------------------------------------
+# AN ORPHANED HARM ROW IS NOW IMPOSSIBLE TO EXPRESS, not merely tested for.
+#
+# A sibling line pointed out that on its own line the fault cannot arise at all, because a harm
+# figure lives INSIDE its agent -- there is no separate registry an agent may or may not point at,
+# so a figure attached to nothing has nowhere to be. That is a better answer than the guard written
+# for it here, which searched for a syntax and false-positived on two anaesthetic rows that are
+# legitimately charged through the mortality ledger.
+#
+# This line keeps its harm figures in the ledger, because that is where grading, provenance,
+# subject-matching and the `bound` machinery live, and moving them into the agents would lose all
+# of it. The structural guarantee is obtained the other way instead: EVERY `harm.*` ROW MUST BE
+# CLAIMED, by an agent, by a module that reads it, or by an explicit written exemption -- and the
+# check runs AT IMPORT, so the package will not load with an orphan. A failing test can be skipped
+# or left unrun; a failing import cannot.
+#
+# This is not hypothetical tidiness. The metabolic tablet left the recorded programme in entry 26
+# precisely because its anaemia sat in the ledger attached to nothing, so the agent read as free of
+# harm for as long as that row was unclaimed.
+def _every_harm_row_is_claimed() -> None:
+    import pathlib
+    from canine_dsp import mammary_evidence as _ev
+
+    claimed = {h[1] for a in AGENTS for h in a.harms}
+    here = pathlib.Path(__file__).parent
+    for f in here.glob("mammary_*.py"):
+        if f.name in ("mammary_inputs.py", "mammary_catalogue.py"):
+            continue
+        body = f.read_text()
+        claimed |= {k for k in _ev.LEDGER._inputs if f'"{k}"' in body}
+
+    # The exemption list lives in mammary_closure, which imports this module, so it is read as text
+    # rather than imported, to keep the dependency one-way.
+    exempt_text = (here / "mammary_closure.py").read_text()
+    exempt = {k for k in _ev.LEDGER._inputs
+              if k.startswith("harm.") and f'"{k}": (' in exempt_text}
+
+    orphans = sorted(k for k in _ev.LEDGER._inputs
+                     if k.startswith("harm.") and k not in claimed and k not in exempt)
+    if orphans:
+        raise UnknownName(
+            f"these harm rows are registered in the ledger, charged to no agent, read by no "
+            f"module and not exempted, so they cost the programme nothing: {orphans}. Attach each "
+            f"to the agent whose paper reported it, or list it in "
+            f"mammary_closure.HARM_ROWS_DELIBERATELY_NOT_CHARGED with the reason it is right to "
+            f"leave uncharged.")
+
+
+_every_harm_row_is_claimed()

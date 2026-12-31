@@ -357,6 +357,26 @@ So, to the question of which corrections the verdict depends on: NOT this one. R
 the ceiling leaves every stratum short by the same multiple it was short by before."""
 
 
+THE_MIDDLE_PEAK_IS_SPECIFIC_TO_A_SPREAD_BASED_AXIS = """Stage IIIA having the most to win -- 62.3
+points against 4.6 in stage 0 and 22.1 in stage IIIB -- is one of the more quotable results on this
+line, and it DOES NOT GENERALISE. A sibling line reproduced the same prize calculation and its prize
+falls MONOTONICALLY with grade, with no middle peak at all: 0.688 of dogs alive at two years and 0.205
+at five with the cancer gone, a pot of at most 22.7 points at two years and a prize running from 8.2
+points down to 1.1.
+
+The difference is in what the axis measures. This line's strata are a SPREAD-BASED axis: how far the
+disease has gone. Its top stratum therefore holds dogs who die of the cancer whatever is done, and that
+is what bends the curve back -- stage IIIB's 0.080 two-year survival leaves little room for any gain,
+so the peak falls one stratum below the top. The sibling line grades by HOW MUCH TUMOUR WAS LEFT
+BEHIND, and its competing risk is age rather than the disease, so nothing bends its curve and the prize
+simply shrinks as the grade improves.
+
+So the correct statement is: ON A SPREAD-BASED STAGING AXIS THE PRIZE PEAKS BELOW THE TOP STRATUM,
+because the top stratum's dogs are lost to the disease itself; on a residual-disease axis it does not.
+The conclusion for this line stands, the generalisation does not, and it is written down here because
+the result is quotable enough to travel without its reason."""
+
+
 #: A harm row that exists, is charged to no agent and is read by nothing costs the programme
 #: nothing. Each one here must say why that is right, and a test fails on any row not listed.
 HARM_ROWS_DELIBERATELY_NOT_CHARGED = {
@@ -528,7 +548,10 @@ def barring_against_bounding() -> dict:
             f"The headroom runs {early:.1f} points in stage 0 against {late:.1f} in stage IIIB, so "
             f"the stratum where the operation cures most dogs is also the one where a drug has "
             f"least left to win -- the same asymmetry the harm side already showed, arriving from "
-            f"the benefit side. THE VERDICT DOES NOT REST ON BARRING: whether an advanced-stage "
+            f"the benefit side. THE MIDDLE PEAK IS SPECIFIC TO A SPREAD-BASED AXIS, however: "
+            f"stage IIIB's dogs are lost to the disease whatever is done, which bends the curve "
+            f"back, and a line grading by residual disease rather than spread sees the prize fall "
+            f"monotonically with grade. THE VERDICT DOES NOT REST ON BARRING: whether an advanced-stage "
             f"kill is barred from stage 0 or merely bounded there, the most it could buy is "
             f"{early:.1f} points of two-year survival, and the requirement of 4.311 times growth "
             f"is unchanged by which of the two is used. Bounding is still the right FORM, being "
