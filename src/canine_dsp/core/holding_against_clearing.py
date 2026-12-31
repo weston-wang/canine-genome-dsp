@@ -26,6 +26,7 @@ from __future__ import annotations
 
 from . import log_kill as lk
 from . import sites
+from . import which_endpoint as we
 
 
 def side_by_side(window: float = lk.LONGEST_DOCUMENTED_DOSING_DAYS,
@@ -37,7 +38,7 @@ def side_by_side(window: float = lk.LONGEST_DOCUMENTED_DOSING_DAYS,
     """
     table = sites.with_the_standard_drug_at_a_reduced_dose()
     rows = {}
-    holds = clears = 0
+    holds = clears = arith = 0
     for site, by_fold in table["by_site"].items():
         if "excluded" in by_fold:
             continue
@@ -47,13 +48,20 @@ def side_by_side(window: float = lk.LONGEST_DOCUMENTED_DOSING_DAYS,
                 # range, or the full presentation burden for a dog who is not operated.
                 logs_needed = (6.5 if after_debulking else lk.LOGS_TO_ONE_CELL)
                 held = margin > 0
-                cleared = held and lk.logs_removed(margin, window) >= logs_needed
+                # CLEARING IS NOW GATED ON THE ENDPOINT, not only on the arithmetic. A kill whose
+                # figure is satisfiable by total arrest cannot license a cleared site however large
+                # it is, so the default clearing column is the STRICT reading and the arithmetic
+                # result is reported beside it as `CLEARS_IF_THE_ENDPOINT_IS_CYTOTOXIC`.
+                arithmetic = held and lk.logs_removed(margin, window) >= logs_needed
+                cleared = arithmetic and we.clearing_is_admissible()["clearing_admissible"]
                 holds += held
                 clears += cleared
+                arith += arithmetic
                 rows[(site, fold, state)] = {
                     "margin_per_day": margin,
                     "HOLDS": held,
                     "CLEARS": cleared,
+                    "CLEARS_IF_THE_ENDPOINT_IS_CYTOTOXIC": arithmetic,
                     "margin_needed_to_hold": 0.0,
                     "margin_needed_to_clear": round(logs_needed * lk.LN10 / window, 4),
                 }
@@ -61,6 +69,7 @@ def side_by_side(window: float = lk.LONGEST_DOCUMENTED_DOSING_DAYS,
         "rows": len(rows),
         "holds": holds,
         "clears": clears,
+        "clears_if_the_endpoint_is_cytotoxic": arith,
         "holding_threshold_per_day": 0.0,
         "clearing_threshold_per_day": round(
             (6.5 if after_debulking else lk.LOGS_TO_ONE_CELL) * lk.LN10 / window, 4),

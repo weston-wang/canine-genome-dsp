@@ -5466,3 +5466,29 @@ core/which_endpoint.py.
 AND THE TWO UNCERTAINTIES ARE NOW WRITTEN DOWN AS A PAIR, never a product, since clearing is binary:
 the swept share says what fraction of our parameter space admits the result, the per-dog share says
 which dogs an operation failed to cure, and a product of the two describes no world that exists.
+
+## 2026-12-31 (late): clearing is now gated on the endpoint, and every share declares its axis
+
+THE HEADLINE CLEARING FIGURE CHANGES, DELIBERATELY AND AGAINST THIS LINE'S OWN RESULT. Adopting the
+soft tissue line's structural form, a cytostatic readout and an objective response share both now
+enter at the HOLDING reading and NEVER at clearing, with clonogenic survival and an LC50 permitted. No
+credited kill on this line rests on a permitted endpoint, so THE DEFAULT CLEARING COUNT IS ZERO and
+the eight-row arithmetic result is reported beside it as CLEARS_IF_THE_ENDPOINT_IS_CYTOTOXIC. That is
+the right way round, because this line's own standing rule is that it does not close a route on an
+assumed rate, and "this figure is cytotoxic" is currently an assumption resting on class mechanism.
+Holding is unaffected at 22 of 24: a viability IC50 and a response share are both admissible evidence
+that the treatment beats the tumour WHILE IT IS GIVEN, which is all a holding margin claims. What
+restores the clearing column is one figure and not an assay this line commissions: clonogenic survival
+for this class in these cells, or a viability curve whose signal falls BELOW its time-zero value.
+
+EVERY SWEPT SHARE NOW DECLARES THE AXIS IT SWEEPS, and the guard FAILED ON FIRST RUN exactly as the
+soft tissue line predicted it would. The list of shares I had in hand named fifteen; the AST walk found
+that the code publishes twenty-seven, across SIX axes: toxicity (the share of worlds in which no organ
+exceeds one serious event in three), arrest fraction, residual burden, potency and exposure, genotype
+prevalence, and resistance fold -- which is not a share at all, because Wes asked for discrete routes
+rather than percentages, so anything quoting a percentage "over resistance" is mixing a verdict with a
+sweep. The pair that reads most alike and must never be combined is a TOXICITY share and a CLOSURE
+share: both present as "the share of drawn worlds in which the programme is acceptable" and they
+answer different questions, which is why this line reports closure only as closes AND survivable. Two
+of the six axes are ALEATORY (residual burden, genotype prevalence) and never multiply with an
+epistemic share. core/declare_the_axis.py, with the guard in tests/core/test_declare_the_axis.py.

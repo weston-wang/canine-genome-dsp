@@ -122,3 +122,56 @@ def the_two_uncertainties_are_reported_as_a_pair() -> dict:
             "none do, whatever the dog. This line already reports them apart, and the rule is now "
             "written down so a later summary cannot helpfully combine them."),
     }
+
+
+#: WHICH ENDPOINTS MAY LICENSE A CLEARING CLAIM. Structural form adopted from the soft tissue line,
+#: which put the cytostatic readout into a forbidden list beside the response rate, so such a figure
+#: enters at the HOLDING reading and never at clearing. That makes the strict reading the DEFAULT
+#: until a cytotoxic figure is in hand, rather than an alternative reported beside it -- which is the
+#: right way round, because this line's own rule is that it does not close a route on an assumed rate.
+PERMITTED_FOR_CLEARING: frozenset = frozenset({
+    "clonogenic survival",
+    "LC50, i.e. signal below the time-zero value",
+})
+
+FORBIDDEN_FOR_CLEARING: dict[str, str] = {
+    "viability IC50 against a growing control":
+        "satisfiable by total arrest, since complete arrest alone gives 2^(-t/T) of control",
+    "growth-inhibition IC50 (GI50)":
+        "cytostatic by definition; its maximum effect is arrest",
+    "objective response share":
+        "a share of dogs whose measurable disease shrank, and a response is not a cleared site",
+    "survival or progression-free time":
+        "capped at the whole growth rate, because no treatment removes more than 100% of a rate",
+}
+
+#: Every kill credited on this line, by the endpoint its figure actually comes from.
+ENDPOINT_OF_EACH_CREDITED_KILL: dict[str, str] = {
+    "proteasome inhibitor (marizomib)": "viability IC50 against a growing control",
+    "mebendazole": "viability IC50 against a growing control",
+    "lomustine at a reduced dose": "objective response share",
+}
+
+
+def clearing_is_admissible() -> dict:
+    """Does ANY credited kill rest on an endpoint that may license a clearing claim?"""
+    admissible = {a: e for a, e in ENDPOINT_OF_EACH_CREDITED_KILL.items()
+                  if e in PERMITTED_FOR_CLEARING}
+    return {
+        "agents_whose_endpoint_permits_a_clearing_claim": sorted(admissible),
+        "agents_refused_for_clearing": {
+            a: FORBIDDEN_FOR_CLEARING[e]
+            for a, e in ENDPOINT_OF_EACH_CREDITED_KILL.items()
+            if e in FORBIDDEN_FOR_CLEARING},
+        "clearing_admissible": bool(admissible),
+        "consequence": (
+            "NO CREDITED KILL ON THIS LINE CURRENTLY RESTS ON A CYTOTOXIC ENDPOINT, so the default "
+            "clearing count is ZERO and the eight-row figure is the ALTERNATIVE, reported beside it "
+            "and conditional on a cytotoxic figure appearing. Holding is unaffected: a viability "
+            "IC50 and a response share are both admissible evidence that the treatment beats the "
+            "tumour while it is given, which is what a holding margin claims."),
+        "what_would_restore_it": (
+            "One figure, not an assay this line has to commission: clonogenic survival for this drug "
+            "class in these cells, or a viability curve whose signal falls BELOW its time-zero "
+            "value, which is what distinguishes cells lost from cells stopped."),
+    }

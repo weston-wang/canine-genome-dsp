@@ -1,0 +1,135 @@
+"""EVERY SWEPT SHARE MUST DECLARE THE AXIS IT SWEEPS.
+
+From the soft tissue line, which caught two of its own numbers being paired when they are not a pair:
+its 43% and 33% are the share of drawn worlds in which every ORGAN LOAD stays under budget -- the
+toxicity axis -- while its counts of twelve are tumour residual at the central estimate. Two different
+GATES, so they neither multiply nor compare. A TOXICITY SHARE AND A CLOSURE SHARE READ ALIKE AND ARE
+NOT COMPARABLE, and that is the thing to guard. It wrote the guard expecting to confirm four
+declarations and IT FAILED ON FIRST RUN: eight shares across three axes, four of them undeclared.
+That is the argument for a guard over a note -- the list in hand was wrong, and re-reading it would
+not have shown that.
+
+THIS LINE'S RECORD CARRIES AT LEAST FOUR AXES AT ONCE and a reader cannot currently tell them apart.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Axis:
+    """What a swept share is a share OF. Two shares on different axes never compare or multiply."""
+
+    name: str
+    what_is_drawn: str
+    what_the_share_counts: str
+    kind: str  # "epistemic" (our ignorance) or "aleatory" (variation between dogs)
+
+
+AXES: dict[str, Axis] = {
+    "TOXICITY": Axis(
+        "TOXICITY",
+        "every organ's load, from its own rate distribution",
+        "the share of drawn worlds in which NO organ exceeds one serious event in three",
+        "epistemic"),
+    "ARREST_FRACTION": Axis(
+        "ARREST_FRACTION",
+        "the fraction of the growth rate the arrest agent removes, uniform on 0 to 1",
+        "the share of that prior in which a named row's margin turns positive",
+        "epistemic"),
+    "RESISTANCE_FOLD": Axis(
+        "RESISTANCE_FOLD",
+        "how many times less sensitive the dog's cells are than the reference line",
+        "NOT A SHARE AT ALL: discrete verdicts at 1x, 4x and 20x, reported row by row",
+        "epistemic"),
+    "RESIDUAL_BURDEN": Axis(
+        "RESIDUAL_BURDEN",
+        "the number of cells left after debulking, and the dog's response state",
+        "the share of DOGS whose burden and state jointly permit clearance",
+        "aleatory"),
+    "GENOTYPE_PREVALENCE": Axis(
+        "GENOTYPE_PREVALENCE",
+        "how many dogs carry the molecular feature an agent depends on",
+        "the share of DOGS eligible for that agent, which is not a share of worlds",
+        "aleatory"),
+    "POTENCY_AND_EXPOSURE": Axis(
+        "POTENCY_AND_EXPOSURE",
+        "the target IC50, the barrier transfer, the assay window and the duty cycle",
+        "the share of drawn worlds in which a compartment's margin is positive",
+        "epistemic"),
+}
+
+#: Every swept share this line publishes, and the axis it is a share of. A share absent from here is
+#: undeclared and the guard fails on it.
+DECLARED: dict[str, str] = {
+    "survivable.closes_and_survivable": "TOXICITY",
+    "survivable.share_of_sweep_survivable": "TOXICITY",
+    "sites.marrow_gates_coupled": "TOXICITY",
+    "arrest_not_kill.share_of_the_prior_that_closes": "ARREST_FRACTION",
+    "holding_against_clearing.does_a_flatter_distribution_make_the_last_two_rows_robust":
+        "ARREST_FRACTION",
+    "adjuvant_route.the_row_the_enumeration_was_missing": "ARREST_FRACTION",
+    "log_kill.share_of_dogs_that_clear": "RESIDUAL_BURDEN",
+    "log_kill.sweep_the_residual_burden": "RESIDUAL_BURDEN",
+    "edge_monte_carlo": "POTENCY_AND_EXPOSURE",
+    "potency_model": "POTENCY_AND_EXPOSURE",
+    "independent_mechanism.share_of_the_prior_that_closes_it": "POTENCY_AND_EXPOSURE",
+    "metabolic.share_of_the_metabolic_prior_that_closes_it": "POTENCY_AND_EXPOSURE",
+    "sites.with_the_standard_drug_at_a_reduced_dose": "RESISTANCE_FOLD",
+    "holding_against_clearing.side_by_side": "RESISTANCE_FOLD",
+    "which_endpoint.verdict_under_the_strict_reading": "RESISTANCE_FOLD",
+    # FOUND BY THE GUARD ON ITS FIRST RUN, every one of them undeclared, which is the soft tissue
+    # line's whole point: the list I had in hand named fifteen and the code publishes twenty-seven.
+    "chosen_programme.comparison": "TOXICITY",
+    "optimise.optimise_chance_constrained": "TOXICITY",
+    "survivable.closure_ceiling": "TOXICITY",
+    "survivable.phase_report": "TOXICITY",
+    "sites.verify_the_coupling_binds": "TOXICITY",
+    "target_resynthesis.price_of_a_denser_schedule": "TOXICITY",
+    "pulsed_kill.schedule_table": "POTENCY_AND_EXPOSURE",
+    "reachability.how_much_of_the_corner_was_never_occupiable": "POTENCY_AND_EXPOSURE",
+    "target_resynthesis.the_brain_corner_with_the_pairing": "POTENCY_AND_EXPOSURE",
+    "target_resynthesis.the_brain_with_the_transfer_priced": "POTENCY_AND_EXPOSURE",
+    "target_resynthesis.the_marrow_site_requirement": "POTENCY_AND_EXPOSURE",
+    "stain_prior.what_the_gate_was_worth": "GENOTYPE_PREVALENCE",
+}
+
+
+def undeclared_axes() -> list[str]:
+    """Any axis named in DECLARED that is not defined, which would make a declaration meaningless."""
+    return sorted({a for a in DECLARED.values() if a not in AXES})
+
+
+def pairs_that_must_never_be_combined() -> list[tuple[str, str]]:
+    """Every pair of published shares on DIFFERENT axes. Neither multiply nor compare."""
+    keys = sorted(DECLARED)
+    return [(a, b) for i, a in enumerate(keys) for b in keys[i + 1:]
+            if DECLARED[a] != DECLARED[b]]
+
+
+def summary() -> dict:
+    by: dict[str, list[str]] = {}
+    for k, a in DECLARED.items():
+        by.setdefault(a, []).append(k)
+    return {
+        "axes": len(AXES),
+        "declared_shares": len(DECLARED),
+        "by_axis": {a: sorted(v) for a, v in by.items()},
+        "undeclared_axes": undeclared_axes(),
+        "incomparable_pairs": len(pairs_that_must_never_be_combined()),
+        "the_two_that_read_most_alike": (
+            "The TOXICITY share and any closure share. Both are 'the share of drawn worlds in which "
+            "the programme is acceptable', and they answer different questions: one asks whether the "
+            "dog survives the treatment, the other whether the treatment beats the tumour. This line "
+            "reports closure only as closes AND survivable precisely because the two had once been "
+            "read as interchangeable."),
+        "the_one_that_is_not_a_share": (
+            "RESISTANCE_FOLD. Verdicts are reported as discrete rows at 1x, 4x and 20x on Wes's own "
+            "instruction that results be discrete routes rather than percentages, so anything "
+            "quoting a percentage 'over resistance' is mixing a verdict with a sweep."),
+        "the_one_that_is_about_DOGS": (
+            "RESIDUAL_BURDEN, which is aleatory. It never multiplies with an epistemic share, "
+            "because clearing is binary: the parameter draw decides whether a world clears at all, "
+            "the per-dog draw decides which dogs an operation failed to cure."),
+    }

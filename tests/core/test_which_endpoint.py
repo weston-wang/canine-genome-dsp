@@ -26,3 +26,15 @@ def test_the_two_uncertainties_are_never_multiplied():
     assert p["never_multiplied"] is True
     assert "describes no world that exists" in p["why"]
     assert "about dogs" in p["aleatory"] and "PARAMETER SPACE" in p["epistemic"]
+
+
+def test_clearing_is_gated_on_the_endpoint_and_defaults_to_refused():
+    """Structural form adopted from the soft tissue line: a cytostatic readout and a response share
+    both enter at the HOLDING reading and never at clearing."""
+    a = we.clearing_is_admissible()
+    assert a["clearing_admissible"] is False
+    assert len(a["agents_refused_for_clearing"]) == 3, (
+        "all three credited kills rest on endpoints satisfiable without losing a cell")
+    assert "not an assay this line has to commission" in a["what_would_restore_it"]
+    assert we.PERMITTED_FOR_CLEARING and not (
+        we.PERMITTED_FOR_CLEARING & set(we.FORBIDDEN_FOR_CLEARING))

@@ -6,7 +6,12 @@ from canine_dsp.core import holding_against_clearing as hc
 def test_the_two_thresholds_are_far_apart_and_the_marks_say_which_they_are():
     r = hc.side_by_side()
     assert r["holds"] > r["clears"], "if these were ever equal the distinction would be idle"
-    assert r["holds"] == 22 and r["clears"] == 8
+    # CHANGED 2026-12-31: the clearing column is now gated on the ENDPOINT as well as the
+    # arithmetic, so the default is ZERO until a cytotoxic figure exists, and the arithmetic result
+    # is reported beside it. Holding is unaffected.
+    assert r["holds"] == 22
+    assert r["clears"] == 0, "no credited kill rests on a cytotoxic endpoint"
+    assert r["clears_if_the_endpoint_is_cytotoxic"] == 8
     assert r["clearing_threshold_per_day"] > 0.05, (
         "clearing needs almost the whole brain growth bar as margin, where holding needs any "
         "positive number at all")
@@ -18,7 +23,7 @@ def test_the_two_thresholds_are_far_apart_and_the_marks_say_which_they_are():
 def test_every_row_that_clears_also_holds():
     """Clearing is strictly stronger, which is the one thing the two verdicts do share."""
     for row in hc.side_by_side()["detail"].values():
-        if row["CLEARS"]:
+        if row["CLEARS_IF_THE_ENDPOINT_IS_CYTOTOXIC"]:
             assert row["HOLDS"]
         assert row["margin_needed_to_clear"] > row["margin_needed_to_hold"]
 
