@@ -5161,3 +5161,55 @@ minimum over two clones, biased downward, and a margin is a benefit, so it under
 rather than design: selecting an extreme over noisy estimates biases it away from the mean, and
 whether that helps or hurts depends on whether the quantity is a benefit or a harm. Nowhere does this
 line select the best site or organ and report it as the programme's figure.
+
+### An all-cause lifespan figure cannot bound what curing one cause is worth (2026-12-31)
+
+Wes: *"i believe these diseases are part of the reason why dogs dont live longer, so 10 years is an
+important hold."* He is right, and this line had the error. `ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE`
+bounded the value of a cure with breed median lifespans — an **all-cause** figure that contains this
+tumour's own deaths. According to PubMed, in 652 Golden Retriever necropsies this tumour is the most
+common histology among cancer deaths at 22.6%, with 65.0% of deaths from cancer, so it accounts for
+about **15% of all deaths in the breed** (Kent 2018, [DOI](https://doi.org/10.1371/journal.pone.0192578)).
+Using that median as the ceiling subtracts the cure from the benchmark and flatters doing nothing,
+the same direction as the comparator error corrected earlier today. **Part (1) of ROUTE_11 is
+withdrawn**; parts (2) and (3) stand.
+
+The counter-mechanism is equally real and is now computed rather than argued, in
+`hsa_cause_deleted_lifespan`: removing a cause of death does not hand back its share of the deaths as
+extra years, because the saved dogs then die of something else, so **the gain is the area between the
+two survival curves**. Over 200,000 draws with the all-cause median swept 8.0–10.8 years, the
+Gompertz hazard slope swept, and the cause-specific share swept 5–25%, curing this tumour returns a
+**median 1.90 years** (mean 2.26, 90th percentile 4.68) to each dog it would have killed, and shifts
+the breed median by **0.42 years**. Effectively no saved dog gains ten years. The same source
+reports the half that cuts against the claim and it is recorded: cancer deaths in that cohort are
+*later* than non-cancer deaths, 9.83 against 6.93 years, so these were already the longer-lived dogs.
+
+One calibration error was caught and fixed in the first version. A cause-specific share measured at
+necropsy is **already post-competition**, so drawing a dog as tumour-fated at that rate and then
+censoring it against its other-cause age charges the competing risk twice and realised 0.064 against
+a 0.150 target. Susceptibility is now solved for so the realised share matches, which is what moved
+the median shift from 0.19 to 0.42 years.
+
+**No computed figure on this line moves.** `remaining_natural_lifespan()` has no production caller,
+recorded hours earlier, so the contaminated median reached no number — the defect was in the prose
+that quoted it.
+
+### A tail is clearing evidence, applied to this line's own agent (2026-12-31)
+
+The trial in **this** disease reports no share at any timepoint: medians and p-values only, and no
+PubMed Central full text (Vail 1995, 32 dogs, PMID 9815908). A search for a long-term-survivor report
+of this agent in this tumour returns nothing; recorded as searched, not unsearched. The agent's other
+randomised trial **does** carry a tail: within stage I, 80% of treated dogs still alive at more than
+two years, roughly thirteen course-lengths past an 8-week course, with no effect at all when stages
+are combined or within stage II or III (MacEwen 1999, 50 dogs, PMID 10632367). The entire effect is a
+stage I tail, which is the dog this line models under early detection — but it is **indirect** under
+rule 10 (another tumour), the endpoint is alive rather than disease-free, and no control tail is
+given, so it cannot be read as a difference.
+
+The distinction that decides what it buys: a tail is **not a depth of kill**, so it cannot become the
+kill rate the clearing arithmetic consumes and is not a substitute for the unreported assay. What it
+is, and this is better than the assay for one purpose, is a **direct outcome calibration of the
+quantity this line actually reports** — a share of dogs that cleared, answering at the output rather
+than the input, and paying no patient-model penalty. Its correct use is as a bound on the cleared
+share for an early-stage dog, never as a kill fed into the simulation; scoring it as a kill would be
+the cross-compound transfer error in another costume.

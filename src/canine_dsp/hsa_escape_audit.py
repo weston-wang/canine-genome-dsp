@@ -207,7 +207,18 @@ ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE = {
                                "that holds for ten years has certainly held for the animal's "
                                "remaining life. Clearing a stricter bar than the biology requires "
                                "is a safe error.",
-    "what_it_DOES_mean": "three things. (1) The honest endpoint for this population is "
+    # WITHDRAWN 2026-12-31. Part (1) below used an ALL-CAUSE breed median as the ceiling on what
+    # curing this tumour is worth, and that median CONTAINS THIS TUMOUR'S OWN DEATHS -- about 15% of
+    # all deaths in this breed (Kent 2018, PMID 29408871). Bounding the value of a cure with a figure
+    # that already subtracts the cure flatters doing nothing. Wes, 2026-12-31: "i believe these
+    # diseases are part of the reason why dogs dont live longer, so 10 years is an important hold".
+    # The arithmetic is redone in hsa_cause_deleted_lifespan, which computes the years a cure returns
+    # as the area between the two survival curves instead of bounding it: a median 1.90 years to each
+    # dog this tumour would have killed, and a 0.42-year shift in the breed median. Part (2) stands,
+    # and part (3) stands.
+    "part_1_is_WITHDRAWN_see_hsa_cause_deleted_lifespan": True,
+    "what_it_DOES_mean": "three things. (1) WITHDRAWN -- see the note above. The honest endpoint for "
+                         "this population WAS stated as "
                          "'disease-free for remaining natural lifespan', which is ~0.7-2.4 years "
                          "from diagnosis at 9.6 and ~4-7 years with early detection -- so the "
                          "practical target is EASIER than the one being modelled, not harder. "
