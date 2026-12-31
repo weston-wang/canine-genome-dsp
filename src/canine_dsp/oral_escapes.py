@@ -291,18 +291,28 @@ _ESCAPES: tuple[Escape, ...] = (
         "cancer inside the eye", Kind.ANATOMICAL,
         "The vitreous has no secretory inflow and is fed only by diffusion across tight-junctioned, "
         "efflux-expressing barriers, so it sits below the free plasma fraction rather than at it.",
-        "Conjunctival and orbital involvement of this tumour is reported; no canine series measures "
-        "intraocular drug concentration for this disease.",
-        ("36947676", "35692802"), Level.CASES, ("eye", "orbit", "conjunctiva"),
+        "An ocular metastasis was among those resected during antibody treatment in a 39-dog stage IV "
+        "series; no canine series measures intraocular drug concentration for this disease.",
+        ("36947676", "35692802"), Level.CASES, ("intraocular",),
         rate_basis="DERIVED, and deliberately hard: the vitreous has no secretory inflow, so its "
                    "access is placed BELOW the free plasma fraction rather than at it, from barrier "
                    "anatomy and transporter expression. No canine vitreous-to-unbound-plasma ratio "
                    "exists for any of these agents. Errs toward keeping the site closed to drug.",
+        note="SCOPE CORRECTED. This route was scoped to the intraocular compartment, the ORBIT and "
+             "the CONJUNCTIVA together, which is the same bundling defect one level up from the site "
+             "table: a route named for a sanctuary barrier was charged against two rows that have NO "
+             "barrier at all. The orbit is the socket outside the globe, in the standard radiation "
+             "field and resected with the caudal maxilla; the conjunctiva is likewise perfused and "
+             "superficial. Scored as written, both read as unreachable by every local modality on the "
+             "strength of an argument that is true only of the vitreous. They are covered by "
+             "`field_spread`, which is the route that actually describes them, so nothing is left "
+             "unopposed by narrowing this one. Found while checking the site table for the same "
+             "defect, where the eye was ALREADY two rows and came back clean. Removing the eye is "
+             "not available as a closure on any line in this project, by the owner's instruction, so "
+             "this site must close by therapy.",
         breaks=(Effector.ELECTROCHEMOTHERAPY, Effector.HYPERTHERMIA),
         attenuates={Effector.ANTIBODY: "a large protein crosses the blood-retinal barrier poorly",
                     Effector.CYTOTOXIC: "below the free fraction, by the same argument"},
-        note="Removing the eye is not available as a closure on any line in this project, by the "
-             "owner's instruction, so this site must close by therapy.",
     ),
     Escape(
         "iatrogenic_seeding", "seeding along an instrument track",
@@ -763,6 +773,96 @@ _ESCAPES: tuple[Escape, ...] = (
              "from the T-cell literature.",
     ),
     Escape(
+        "cd47_dont_eat_me", "the do-not-eat-me signal on the tumour cell",
+        "the tumour wears a badge that tells the body's scavengers to leave it alone", Kind.IMMUNE,
+        "THE TREATMENT FAILS WITH ITS TARGET FULLY DISPLAYED. The antigen is there, the antibody "
+        "binds it, the macrophage arrives and reads CD47 against its own SIRP-alpha receptor, and "
+        "phagocytosis is switched off at that moment. This is categorically different from "
+        "`macrophage_burden_limit`, which is a capacity argument about how many cells a scavenger can "
+        "eat: here the scavenger has arrived, has engaged, and is actively told to stop. It is the "
+        "reason a naked antibody against a well-expressed antigen can do nothing at all.",
+        "No canine series measures CD47 on this tumour. What IS measured in this species is the axis "
+        "itself: the canine CD47/SIRP-alpha pair is conserved biochemically and functionally, "
+        "high-affinity SIRP-alpha variants antagonise canine CD47, and antagonising it stimulates "
+        "phagocytosis of canine cancer cells. That the blockade restores phagocytosis in this species "
+        "is what makes the signal load-bearing here, by the same logic that makes a checkpoint "
+        "load-bearing when blocking it works.",
+        ("27856424", "42069155"), Level.INDIRECT_SERIES, (ALL_OCCUPIED,),
+        rate_basis="SWEPT. No measurement of CD47 on tumours of this disease exists in any species, "
+                   "so the share is a stated prior. The direction is fixed by the blockade "
+                   "experiment rather than assumed: if the signal were not operating, removing it "
+                   "could not have increased phagocytosis of canine cells.",
+        breaks={Effector.MACROPHAGE: "the phagocyte engages and is told not to eat"},
+        attenuates={Effector.ANTIBODY: "the phagocytic arm of antibody-dependent killing is the arm "
+                                       "this signal blocks, so a bound antibody loses it"},
+        note="FOUND ON THE SECOND ESCAPE AUDIT, run against the list of KILLING MECHANISMS rather "
+             "than against the papers the ledger was built from. The question that found it is: for "
+             "each effector, is there a route where the target is FULLY DISPLAYED and the effector "
+             "still fails? For the antibody effector this ledger had only `antigen_absent_cspg4`, "
+             "i.e. the antigen missing, and nothing at all for the antigen present and the killing "
+             "blocked. Generalisable to every line in this project.",
+    ),
+    Escape(
+        "complement_regulator_block", "membrane complement regulators stop the hole being punched",
+        "the tumour carries shields that stop the blood's own killing proteins finishing the job",
+        Kind.IMMUNE,
+        "The other half of the same failure. An antibody binds the displayed antigen and fixes "
+        "complement correctly; CD59 then blocks assembly of the membrane attack complex, with CD46 "
+        "and CD55 acting earlier in the cascade, and no hole is punched. Again the target is fully "
+        "displayed and the effector arrives: what fails is the terminal step.",
+        "Measured in human melanoma, which is the nearest disease. Across nine melanoma lines an "
+        "INVERSE correlation of r > 0.7 holds between membrane CD59 level and the extent of "
+        "complement-mediated lysis after sensitising with an anti-ganglioside antibody; no such "
+        "correlation holds for CD46 or CD55, so CD59 is the restriction factor. Masking CD59 induced "
+        "or enhanced lysis, correlated with its level at r > 0.865, and enzymatically stripping the "
+        "GPI-anchored protein progressively increased lysis. CD59 is CONSISTENTLY EXPRESSED IN VIVO "
+        "across 38 melanocytic lesions. A second study blocking all three regulators enhanced lysis "
+        "and opsonisation but found SOME MELANOMA CELLS REMAINED RESISTANT, so the shields are "
+        "load-bearing without being the whole story.",
+        ("8569195", "26830059"), Level.INDIRECT_SERIES, (ALL_OCCUPIED,),
+        rate_basis="SWEPT, with its direction and its approximate strength taken from the human "
+                   "melanoma correlation rather than invented. Species transfer: human melanoma to "
+                   "canine mucosal melanoma, stated as indirect. Complement regulators are not "
+                   "tumour-specific proteins and the mechanism is not species-specific, which is why "
+                   "the transfer is of the mechanism and not of a prevalence.",
+        attenuates={Effector.ANTIBODY: "complement is fixed and the membrane attack complex is "
+                                       "blocked at assembly"},
+        note="Second escape audit. The pair with `cd47_dont_eat_me` covers both arms of how a naked "
+             "antibody kills: phagocytosis and complement. Before this pass the ledger had an "
+             "ANTIBODY effector that could only fail by its antigen going missing.",
+    ),
+    Escape(
+        "nkg2d_ligand_shedding", "the activating ligand is shed as a soluble decoy",
+        "the tumour throws off copies of its own alarm signal to jam the detector", Kind.IMMUNE,
+        "The third form of the same failure, and the most elegant. The activating ligand IS expressed "
+        "on the cell. Sheddases cut its ectodomain loose, and the soluble form does two things: it "
+        "occupies the NKG2D receptor on killer cells, and it down-modulates that receptor's surface "
+        "expression. So the signal is present, the effector carries the right receptor, and the "
+        "engagement still fails. ONE MECHANISM IS SPECIFIC TO THIS LINE'S WORST ROUTE: platelets "
+        "coating a tumour cell travelling in the blood carry ADAM10 and ADAM17 on their surface and "
+        "in their releasate, which strips the ligand off exactly the cells in transit.",
+        "Measured in human disease. Soluble MICA and MICB are elevated in patient sera and absent "
+        "from healthy donors', while the same cells are lysed by natural killer cells in an "
+        "NKG2D-dependent fashion when the ligand is on the surface. Serum soluble MICA runs about "
+        "threefold higher in patients than controls, and elevated levels are associated with "
+        "down-modulation of NKG2D on CD8 T cells, so the decoy desensitises as well as blinds. "
+        "Platelet coating reduces surface MICA and MICB and increases soluble ectodomain release, "
+        "diminishing NKG2D-dependent lysis, with the sheddases at higher levels on platelets of "
+        "patients with metastasised disease than controls.",
+        ("12714493", "22215138", "29308299"), Level.INDIRECT_SERIES, (ALL_OCCUPIED,),
+        rate_basis="SWEPT. No canine measurement of soluble NKG2D ligands exists in this disease. The "
+                   "prior is stated and drawn across the occupied sites, with the note that the "
+                   "platelet mechanism applies specifically to cells in transit, which is the "
+                   "haematogenous route this tumour uses.",
+        breaks={Effector.NK: "the receptor is occupied by a decoy and down-modulated"},
+        attenuates={Effector.T_CELL: "the same decoy down-modulates NKG2D on CD8 T cells, removing a "
+                                     "co-stimulatory arm rather than the T-cell receptor itself"},
+        note="Second escape audit, and the route that closed the last hole: before this pass NO route "
+             "BROKE the natural killer effector outright. Mechanistically it is the opposite of "
+             "`antigen_absent_cancer_testis`: the ligand is present and that is precisely how the "
+             "escape works, because a cell with no ligand has nothing to shed.",
+    ),
+    Escape(
         "macrophage_burden_limit", "the macrophage effector works only at low burden",
         "the treatment that wakes the immune system's scavengers only works when little is left",
         Kind.IMMUNE,
@@ -832,6 +932,18 @@ _ESCAPES: tuple[Escape, ...] = (
         ("31461207", "35053440"), Level.SERIES, (ALL_OCCUPIED,),
         attenuates={Effector.T_CELL: "the pigment-pathway antigen a differentiation vaccine targets "
                                      "is the one a depigmented cell need not express"},
+        attenuates_links={Link.ANTIGEN_PRESENT: "the antigen a differentiation vaccine primes against "
+                                                "is a PIGMENT-PATHWAY protein, so losing pigment "
+                                                "production is losing the target itself. REVERSE "
+                                                "ESCAPE AUDIT, same pass as the three "
+                                                "target-displayed routes: this route was filed as a "
+                                                "change of phenotype and set against the T-cell "
+                                                "EFFECTOR generically, which the closure engine reads "
+                                                "as a rate penalty. What it actually cuts is a LINK, "
+                                                "and the engine zeroes an agent whose kill depends on "
+                                                "that link. Without this the tyrosinase vaccine in "
+                                                "the catalogue would have survived a route written "
+                                                "specifically about it."},
         prevalence=_count("prev_cfa30_amplification",
                           "share with the chromosome 30 focal amplification", 37, 73,
                           ("31461207",), (THIS_DISEASE, "genomics"),

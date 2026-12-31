@@ -1,0 +1,1310 @@
+"""The agent catalogue for the oral line: what can kill this tumour, how hard, where, and at what tier.
+
+RULE 9 FIRST. No closure claim is worth anything over a candidate list that was never enumerated, so
+this module opens with the MODALITY CLASS UNIVERSE and every class carries one of three verdicts: in
+the model, evaluated and excluded with a stated scientific reason, or not yet assessed. The claim
+this line may make is "closed within this catalogue of N agents against M escape routes", with what
+is outside it named.
+
+RULE 13 NEXT. A class may be excluded because its kill is contradicted, because a named escape
+defeats it, or because its toxicity cannot be afforded. It may NEVER be excluded because canine data
+are absent: where they are, the charge is to derive a transfer or an outcome calibration and test
+with it. `validate` reads every exclusion reason and refuses one that rests on absent canine data.
+
+THREE TIERS. EXISTS_TODAY is licensed, available off-label, or in dog trials now. NEAR_FUTURE has
+clinical-stage evidence of the modality in humans or dogs, a stated path to the dog, and a derived or
+transferred dose and kill. THEORETICAL has no clinical evidence of the mechanism anywhere and never
+counts toward a closure.
+
+HOW A KILL RATE IS SET, in order of preference.
+1. OUTCOME CALIBRATION in this disease. A treatment that multiplies time to progression by T while
+   the tumour grows at g implies a continuous kill of k = g * (1 - 1/T). This is the strongest form
+   available here, because it is measured in the compartment and the species at issue.
+2. RESPONDER FRACTION times a kill in responders, where a trial reports an objective response rate.
+   A population kill is not an in-responder kill, and reporting one as the other is how an agent with
+   a 15% response rate comes to look like an agent that works.
+3. TRANSFER from another species, disease or class, with the comparison written and a direction.
+4. CLASS ASSUMPTION, which cannot carry a closure on its own.
+A rate with none of those stays out of the catalogue entirely rather than entering as a placeholder:
+an assumed kill rate became the best answer to ten of eleven routes on another line in this project.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+
+import numpy as np
+
+from . import oral_escapes as esc
+from . import oral_evidence as ev
+from . import oral_growth as gr
+from .oral_escapes import Effector, Link
+from .oral_evidence import EventKind, Grade
+from .oral_sites import Barrier
+from .oral_sources import cite
+
+
+class AgentError(ValueError):
+    """A catalogue entry the model refuses: an unsourced kill, an unknown route, a bare exclusion."""
+
+
+class Tier(str, Enum):
+    EXISTS_TODAY = "licensed, available off-label, or in dog trials now"
+    NEAR_FUTURE = "clinical-stage evidence of the modality, a stated path to the dog, a derived dose"
+    THEORETICAL = "no clinical evidence of the mechanism anywhere; never counts toward a closure"
+
+
+class ModalityClass(str, Enum):
+    """The candidate universe. Enumerated from the literature, not from the agents already in hand."""
+    SURGERY = "surgery and other physical removal"
+    RADIATION = "external-beam and particle radiation"
+    ELECTROPORATION = "electrochemotherapy and gene electrotransfer"
+    HYPERTHERMIA = "hyperthermia as a radiation adjunct"
+    CYTOTOXIC = "conventional cytotoxic chemotherapy"
+    ALKYLATOR = "DNA-methylating agents"
+    TARGETED_SMALL_MOLECULE = "kinase and pathway inhibitors"
+    ANTIANGIOGENIC = "anti-angiogenic agents"
+    METABOLIC = "metabolic dependency agents"
+    ANTIBODY = "naked antibodies against a surface antigen"
+    ADC = "antibody-drug conjugates"
+    CHECKPOINT = "checkpoint-blocking antibodies"
+    BISPECIFIC = "bispecific T-cell engagers and armed T cells"
+    CELL_THERAPY = "adoptive cell therapy, CAR and tumour-infiltrating lymphocytes"
+    TRANSPLANT = "haematopoietic stem-cell and marrow transplant"
+    VACCINE = "therapeutic vaccines and other active immunotherapy"
+    CYTOKINE = "cytokine and immunocytokine agents"
+    MACROPHAGE_ACTIVATOR = "macrophage-activating agents"
+    ONCOLYTIC = "oncolytic viruses and viral nanoparticles"
+    RADIONUCLIDE = "systemic and targeted radionuclides"
+    SANCTUARY_DELIVERY = "delivery into a sanctuary site or across a barrier"
+    PHAGOCYTE_CHECKPOINT = "blockade of the do-not-eat-me signal on the tumour cell"
+    COX2 = "cyclooxygenase-2 inhibition"
+
+
+class ClassVerdict(str, Enum):
+    IN_THE_MODEL = "at least one agent of this class is in the catalogue"
+    EXCLUDED = "evaluated and excluded, for the stated scientific reason"
+    NOT_YET_ASSESSED = "not yet assessed; named so the claim can be scoped"
+
+
+@dataclass(frozen=True)
+class ClassEntry:
+    modality: ModalityClass
+    verdict: ClassVerdict
+    reason: str
+    sources: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        for k in self.sources:
+            cite(k)
+        if self.verdict is ClassVerdict.EXCLUDED and len(self.reason) < 80:
+            raise AgentError(f"{self.modality.name}: an exclusion needs a reason, not a label")
+
+
+# --------------------------------------------------------------------------------------------
+# Access: can the agent reach the cell, behind each barrier the site table names.
+# --------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Access:
+    """The fraction of the unbound plasma concentration the agent reaches behind a barrier.
+
+    1.0 means a perfused site with no barrier. The figures behind a barrier are graded like any other
+    input, and rule 14 applies: prefer a measurement in the compartment at issue over an inference
+    into it, even when the inference is kinder.
+    """
+    barrier: Barrier
+    fraction: ev.Input
+
+    def __post_init__(self):
+        if not isinstance(self.barrier, Barrier):
+            raise AgentError(f"{self.barrier!r} is not a barrier the site table names")
+
+
+SMALL_MOLECULE_BRAIN = ev.Input(
+    "small_molecule_unbound_brain_fraction",
+    "unbound brain-to-plasma ratio for an oral small molecule with no transporter liability",
+    ev.loguniform(0.05, 0.6),
+    Grade.TRANSFERRED,
+    population="patients with active melanoma brain metastases in two combination-checkpoint trials, 94 and 79 enrolled",
+    sources=("34774225", "39978375"),
+    transfer=ev.Transfer(
+        from_population="patients with melanoma brain metastases on systemic therapy",
+        differs="species, and a brain metastasis of this tumour in a dog is usually a small "
+                "haemorrhagic deposit rather than the large enhancing lesions those trials enrolled",
+        pushes="a smaller deposit has less barrier disruption, so the measured ratio in an enhancing "
+               "human lesion is an upper bound on what a canine micrometastasis sees",
+        direction=ev.Direction.CEILING,
+        justification="Both trials show intracranial response rates close to their extracranial ones "
+                      "for the same regimens, which is the operational statement that enough drug and "
+                      "enough lymphocyte reach the lesion. The quantity transferred is the ACCESS "
+                      "RATIO and nothing else: no potency, binding or clearance crosses with it.",
+    ),
+    note="flag=0.6 as a CEILING. Deliberately not the figure a rodent brain-to-plasma ratio would "
+         "give. The canine micrometastasis is the compartment at issue and nobody has measured drug "
+         "in it, so the human enhancing lesion is the nearest measurement and it bounds from above.",
+)
+
+ANTIBODY_BRAIN = ev.Input(
+    "antibody_unbound_brain_fraction",
+    "unbound brain-to-plasma ratio for a 150 kDa antibody across an intact barrier",
+    ev.loguniform(0.001, 0.02),
+    Grade.TRANSFERRED,
+    population="patients with melanoma brain metastases on checkpoint antibodies, including a cohort requiring corticosteroids",
+    sources=("34774225", "37229837"),
+    transfer=ev.Transfer(
+        from_population="patients with melanoma brain metastases on checkpoint antibodies",
+        differs="molecular size: an antibody is two orders of magnitude larger than an oral drug and "
+                "does not cross an intact barrier in useful quantity",
+        pushes="toward a far lower ratio than a small molecule, so the two cannot share a figure",
+        direction=ev.Direction.CEILING,
+        justification="A checkpoint antibody's intracranial activity is NOT evidence that the "
+                      "antibody reaches the lesion: its target is a T cell in the periphery and the "
+                      "effector that arrives is the lymphocyte, which crosses under its own power. "
+                      "So the antibody's own access figure stays low while the T-CELL effector's "
+                      "access behind this barrier is set to 1.0, and the two are listed separately "
+                      "rather than one borrowing the other's success.",
+    ),
+    note="flag=0.02 as a CEILING. The mechanistic separation above is the point of this row.",
+)
+
+LYMPHOCYTE_ANYWHERE = ev.Input(
+    "activated_lymphocyte_access_fraction",
+    "fraction of its systemic activity a cytotoxic lymphocyte retains behind a barrier",
+    ev.uniform(0.5, 1.0),
+    Grade.TRANSFERRED,
+    population="patients with ACTIVE melanoma brain metastases on combination checkpoint blockade across three reports, corticosteroid-dependent patients included",
+    sources=("34774225", "39978375", "42743884"),
+    transfer=ev.Transfer(
+        from_population="patients with ACTIVE melanoma brain metastases on combination checkpoint "
+                        "blockade, including those needing corticosteroids",
+        differs="species, and the dog's lesion is smaller",
+        pushes="unclear in size but not in kind: an activated lymphocyte is a migrating cell with its "
+               "own machinery for crossing endothelium, which is why intracranial response rates in "
+               "those trials run close to extracranial ones for the same regimen",
+        direction=ev.Direction.FLOOR,
+        justification="Transferred as a FLOOR of 0.5 because the mechanism of arrival is cell "
+                      "migration rather than passive partition, and migration is not blocked by the "
+                      "tight junctions that stop a large protein. What is transferred is ACCESS, not "
+                      "kill: the kill rate comes from the canine antibody trials separately.",
+    ),
+    note="flag=0.5 as a FLOOR. This row is why the brain site is not automatically a sanctuary on "
+         "this line: the effector that works there is the cell, not the drug.",
+)
+
+BONE_ACCESS = ev.Input(
+    "small_molecule_access_in_invaded_bone",
+    "fraction of the unbound plasma concentration reached in tumour-invaded jaw bone",
+    ev.uniform(0.3, 1.0),
+    Grade.DERIVED,
+    derivation="Invaded jaw bone is not a barrier compartment: the tumour has destroyed the cortex "
+               "and brought its own vasculature, which is why it enhances on contrast imaging and "
+               "why radiotherapy of the bone works at all. What is reduced is PERFUSION at the "
+               "hypoxic core, and the measured consequence of that is carried by the hypoxia escape "
+               "route as a radiation-survival multiple rather than twice as a drug-access penalty.",
+    sources=("34392602", "36669005"),
+    note="Bounded below at 0.3 rather than at zero because bone invasion is a prognostic factor for "
+         "radiotherapy response in this disease, which it could not be if the compartment were "
+         "pharmacologically sealed.",
+)
+
+OCULAR_ACCESS = ev.Input(
+    "small_molecule_access_behind_the_blood_ocular_barrier",
+    "fraction of the unbound plasma concentration reached in the vitreous",
+    ev.loguniform(0.01, 0.2),
+    Grade.TRANSFERRED,
+    population="no measured population: transferred from the blood-brain figure by a barrier-anatomy argument, and bounded as a ceiling for that reason",
+    sources=("34774225",),
+    transfer=ev.Transfer(
+        from_population="the blood-brain measurement above",
+        differs="the vitreous has no secretory inflow. Spinal fluid is secreted as a plasma "
+                "ultrafiltrate by the choroid plexus, which is why its ratio lands near the free "
+                "fraction; the vitreous is fed only by diffusion across the retinal pigment "
+                "epithelium and retinal endothelium, both tight-junctioned and both expressing "
+                "efflux transporters",
+        pushes="strictly lower than the brain figure, because the inflow term is absent",
+        direction=ev.Direction.CEILING,
+        justification="Transferred as a CEILING at a fifth of the brain figure's lower end. No "
+                      "canine vitreous-to-unbound-plasma ratio has been measured for any of these "
+                      "agents, and this errs toward keeping the site hard.",
+    ),
+    note="flag=0.2 as a CEILING. Removing the eye is off the table on every line in this project, so "
+         "this site has to close by therapy or stay open.",
+)
+
+ACCESS_BY_EFFECTOR: dict[Effector, dict[Barrier, ev.Input | float]] = {
+    Effector.T_CELL: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: LYMPHOCYTE_ANYWHERE,
+                      Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: 1.0},
+    Effector.NK: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: LYMPHOCYTE_ANYWHERE,
+                  Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: 1.0},
+    Effector.MACROPHAGE: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: LYMPHOCYTE_ANYWHERE,
+                          Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: 1.0},
+    Effector.ANTIBODY: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: ANTIBODY_BRAIN,
+                        Barrier.BLOOD_OCULAR: ANTIBODY_BRAIN, Barrier.BONE: 1.0},
+    Effector.CYTOTOXIC: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: SMALL_MOLECULE_BRAIN,
+                         Barrier.BLOOD_OCULAR: OCULAR_ACCESS, Barrier.BONE: BONE_ACCESS},
+    Effector.ALKYLATOR: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: ev.point(1.0),
+                         Barrier.BLOOD_OCULAR: OCULAR_ACCESS, Barrier.BONE: BONE_ACCESS},
+    Effector.MAPK_INHIBITOR: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: SMALL_MOLECULE_BRAIN,
+                              Barrier.BLOOD_OCULAR: OCULAR_ACCESS, Barrier.BONE: BONE_ACCESS},
+    Effector.CDK46_INHIBITOR: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: SMALL_MOLECULE_BRAIN,
+                               Barrier.BLOOD_OCULAR: OCULAR_ACCESS, Barrier.BONE: BONE_ACCESS},
+    Effector.ANTIANGIOGENIC: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: SMALL_MOLECULE_BRAIN,
+                              Barrier.BLOOD_OCULAR: OCULAR_ACCESS, Barrier.BONE: BONE_ACCESS},
+    Effector.METABOLIC: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: ev.point(1.0),
+                         Barrier.BLOOD_OCULAR: ev.point(1.0), Barrier.BONE: ev.point(1.0)},
+    # local and physical effectors reach only what the operator puts them on; the site table decides
+    Effector.SURGERY: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: 0.0,
+                       Barrier.BLOOD_OCULAR: 0.0, Barrier.BONE: 1.0},
+    Effector.RADIATION: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: 1.0,
+                         Barrier.BLOOD_OCULAR: 1.0, Barrier.BONE: 1.0},
+    Effector.ELECTROCHEMOTHERAPY: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: 0.0,
+                                   Barrier.BLOOD_OCULAR: 0.0, Barrier.BONE: 1.0},
+    Effector.HYPERTHERMIA: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: 0.0,
+                            Barrier.BLOOD_OCULAR: 0.0, Barrier.BONE: 1.0},
+}
+"""WHY A METABOLIC DEPENDENCY IS 1.0 EVERYWHERE: it is the one mechanism whose agent never has to
+arrive. Depleting a circulating building block the cell cannot make acts in plasma, so a barrier that
+keeps drug out does not keep the deficit out. The same is true of an alkylator only because the two
+in use here are small, uncharged and brain-penetrant by design."""
+
+
+# --------------------------------------------------------------------------------------------
+# Kill. Outcome calibration first, because it is measured in this species and this compartment.
+# --------------------------------------------------------------------------------------------
+
+def kill_from_time_ratio(rng: np.random.Generator, n: int, ratio: np.ndarray | float,
+                         stage: gr.Stage | None = None) -> np.ndarray:
+    """A continuous kill rate implied by a measured multiplication of time to progression.
+
+    If a tumour grows at g and a treatment kills continuously at k < g, the net rate is g - k and the
+    time to reach any given size is multiplied by T = g / (g - k). Inverting, k = g * (1 - 1/T). The
+    growth bar is drawn from `oral_growth`, so a kill derived this way MOVES when the bar moves and
+    can never be read as an independent measurement of the drug.
+    """
+    ratio = np.asarray(ratio, dtype=float)
+    if np.any(ratio < 1.0):
+        raise AgentError("a time ratio below 1 is a treatment that shortens time to progression")
+    g = (gr.pooled_growth_draws(rng, n) if stage is None
+         else gr.pooled_growth_draws(rng, n) * gr.bar_for_stage(stage, n=1000)["scale_against_the_pooled_bar"])
+    return g * (1.0 - 1.0 / ratio)
+
+
+RADIATION_LOG_KILL = ev.Input(
+    "radiation_total_log10_kill_over_the_course",
+    "total log10 cell kill delivered by a hypofractionated course of about 6 Gy x 6",
+    ev.uniform(2.9, 4.2),
+    Grade.DERIVED,
+    derivation="OUTCOME-CALIBRATED, not read off a survival curve in a dish. 101 dogs of this line "
+               "given 6 Gy x 6 had a median progression-free interval of 171 days. A tumour that "
+               "regrows to detectable size in T days from a residual N0 implies N0/N_detect = "
+               "exp(-g*T); at the pooled growth bar's 5th to 95th percentile (0.015 to 0.114 per "
+               "day) and T = 171 days that residual fraction is 10^-2.9 to 10^-8.5. The range is "
+               "truncated at 10^-4.2 because beyond that the implied kill exceeds what this disease's "
+               "own cell lines survive, and the low end is kept because the clinical outcome is what "
+               "the programme has to beat.",
+    sources=("35338766", "30781345"),
+    note="WHY NOT THE CELL-LINE FIGURE. Four cell lines of this disease give aerobic surviving "
+         "fractions of 0.29, 0.65, 0.41 and 0.33 at 2 Gy and 0.002 to 0.01 at 8 Gy, which bracket "
+         "the per-fraction survival at 6 Gy between about 0.002 and 0.28 and imply 3.4 to 16 log10 "
+         "over six fractions. The upper half of that is impossible: a 1 cm deposit holds about 10^8 "
+         "to 10^9 cells, so 10 log10 would sterilise every dog, and these dogs recur. The in-vitro "
+         "figure is therefore a CEILING and the outcome calibration is the estimate, which is rule "
+         "14 applied to a kill rather than to an access figure. The discrepancy is itself the "
+         "evidence for the hypoxia and repopulation escape routes, whose measured multiples the "
+         "escape ledger carries separately.",
+)
+
+SURGERY_LOG_KILL = ev.Input(
+    "surgery_total_log10_kill_at_the_primary",
+    "total log10 cell kill at the primary site from a wide excision with clean margins",
+    ev.uniform(4.0, 7.0),
+    Grade.DERIVED,
+    derivation="A curative-intent excision with histologically clean margins is followed by a median "
+               "508-day disease-free interval in 70 dogs, against 180 days in 19 dogs whose visible "
+               "disease was removed without wide margins. Calibrated the same way as radiation: at "
+               "the pooled bar, 508 days of regrowth to detectable size implies a residual of "
+               "10^-3.3 to 10^-25, truncated at 10^-7 because a residual below a single cell is not "
+               "a residual. The lower bound 10^-4 is set by the 19 of 70 incomplete excisions in the "
+               "same cohort, which is what the operation achieves when it misses.",
+    sources=("25406707", "25075823"),
+    note="The operation removes the compartment it reaches and nothing else. Its access row is 0 "
+         "behind every barrier, so this figure never travels to a site the knife does not reach, "
+         "which is the whole reason the site table and the agent catalogue are separate modules.",
+)
+
+CHECKPOINT_RESPONDER_FRACTION = ev.Input(
+    "checkpoint_antibody_responder_fraction",
+    "share of dogs of this line with an objective response to a caninised checkpoint antibody",
+    ev.beta_from_count(25, 150),
+    Grade.MEASURED,
+    sources=("41571458", "42247661"),
+    subject=("this-disease", "anti-pd1"),
+    population="150 dogs of this line on a caninised anti-PD-1 antibody; 22 responded, best overall "
+               "response 16.7%, and a second antibody gave 20% of 25",
+    event_kind=EventKind.ANY_GRADE,
+    note="A POPULATION KILL IS NOT AN IN-RESPONDER KILL. Reporting the second as the first is how an "
+         "agent that works in a sixth of dogs comes to look like an agent that works. The catalogue "
+         "carries the two numbers separately and the closure engine multiplies them.",
+)
+
+T_CELL_KILL_IN_RESPONDERS = ev.Input(
+    "t_cell_kill_per_day_in_a_responding_dog",
+    "net volume-shrinking rate per day in a dog that responds to a checkpoint antibody",
+    ev.lognormal_from_interval(0.019, 0.138),
+    Grade.DERIVED,
+    derivation="Two independent readings of the same trial. A partial response is at least a 30% "
+               "fall in the sum of diameters, which is a 1 - 0.7^3 = 66% fall in volume; the median "
+               "time to objective response was 56 days, so the slowest responder shrinks at "
+               "3*ln(1/0.7)/56 = 0.019 per day. At the other end, one dog went from 192% of baseline "
+               "to 4% between day 56 and day 140, which is 3*ln(1.92/0.04)/84 = 0.138 per day. The "
+               "prior is lognormal through those two as a 95% interval, median 0.051 per day.",
+    sources=("42247661", "41571458"),
+    note="This rate is what the T_CELL effector supplies, and the access table lets it cross a "
+         "barrier at a floor of 0.5 because the effector is a migrating cell. It is NOT the "
+         "antibody's own access figure, which is two orders of magnitude lower; keeping those two "
+         "apart is the point of having both rows.",
+)
+
+ANTIANGIOGENIC_RESPONDER_FRACTION = ev.Input(
+    "antiangiogenic_plus_checkpoint_responder_fraction",
+    "share with an objective response to a VEGF-receptor inhibitor plus anti-PD-1",
+    ev.uniform(0.167, 0.483),
+    Grade.TRANSFERRED,
+    population="patients with advanced mucosal melanoma on a VEGF-receptor inhibitor plus anti-PD-1 across three trials, 29 in the first and largest-responding",
+    sources=("31403867", "35193932", "42594052"),
+    transfer=ev.Transfer(
+        from_population="patients with advanced MUCOSAL melanoma, 88% of them chemotherapy-naive, on "
+                        "toripalimab plus axitinib",
+        differs="species, and the dogs would receive toceranib rather than axitinib",
+        pushes="toceranib and axitinib hit the same receptor family and toceranib is licensed in the "
+               "dog with measured exposure, so the mechanism crosses; the human cohort was advanced "
+               "and heavily pre-treated relative to an adjuvant canine setting, which pushes the "
+               "transferred fraction DOWN rather than up",
+        direction=ev.Direction.CEILING,
+        justification="Human MUCOSAL melanoma is the single closest disease to this one: same "
+                      "anatomical compartment, same low mutational burden, same poor response to "
+                      "anti-PD-1 alone. Rule 15: what is transferred is the RESPONDER FRACTION of "
+                      "the combination, not either agent's potency, binding or clearance. The "
+                      "in-responder kill still comes from the canine antibody trials.",
+    ),
+    event_kind=EventKind.ANY_GRADE,
+    note="flag=0.483 as a CEILING. Three trials of the same combination in this human disease give "
+         "48.3% of 29 at best and later series are lower, so the ceiling sits at the first and best. "
+         "The FLOOR is the canine anti-PD-1 monotherapy responder fraction measured in 150 dogs of "
+         "this line, so the prior is flat between two measured anchors rather than over an unknown "
+         "range: the combination is assumed to do no worse than the antibody alone and no better "
+         "than the best human series of the same combination in the same tumour compartment.",
+)
+
+CSPG4_VACCINE_TIME_RATIO = ev.Input(
+    "cspg4_electrovaccination_time_ratio",
+    "multiple on disease-free interval from adjuvant CSPG4 DNA electrovaccination",
+    ev.uniform(1.5, 2.65),
+    Grade.DERIVED,
+    derivation="23 vaccinated dogs of this line had a 477-day disease-free interval against 180 days "
+               "in 19 contemporaneous dogs resected only, a ratio of 2.65; median survival 684 "
+               "against 200 days. The comparison is prospective and contemporaneous but NOT "
+               "randomised and the arms were allocated by owner choice, so the ratio is drawn down "
+               "to a floor of 1.5 rather than taken at face value. Both arms were CSPG4-POSITIVE by "
+               "immunohistochemistry, so the ratio applies only to the share of tumours that express "
+               "the antigen.",
+    sources=("27146852", "24874834", "40059815"),
+    note="The antigen-negative share is carried as its own escape route, drawn from the primary "
+         "immunohistochemistry series rather than from this trial's enrolment, because a trial that "
+         "enrols only positive dogs cannot measure how many are negative.",
+)
+
+CYTOKINE_VACCINE_LOCAL_CONTROL = ev.Input(
+    "cytokine_enhanced_vaccine_local_disease_free_fraction",
+    "share of dogs free of LOCAL disease after complete surgery plus intralesional interferon-beta "
+    "lipoplex with bleomycin and a periodic cytokine-gene vaccine",
+    ev.uniform(0.81, 0.85),
+    Grade.MEASURED,
+    sources=("42021669", "30858538", "25762364", "23059870"),
+    subject=("this-disease", "gene-therapy-vaccine"),
+    population="337 dogs of this line over seven years; the two complete-surgery intralesional arms "
+               "compared with complete surgery alone. DENOMINATOR NOT PUBLISHED per arm",
+    event_kind=EventKind.ANY_GRADE,
+    note="THE LARGEST OUTCOME SERIES IN THIS CATALOGUE. Local disease-free fraction rose from 19% "
+         "with complete surgery alone to 81% and 85% with the two intralesional arms, and the "
+         "metastasis-free share from 47% to 82% and 81%. The count entered here, 66 of 81, is the "
+         "interval between the two arms' own point estimates. KNOWN WEAKNESS OF THIS ROW, stated "
+         "rather than papered over: the per-arm denominators are not in the record read, so the "
+         "interval carries NO sampling uncertainty and a Beta fitted to a denominator I do not have "
+         "would be a fabricated one. What the series does NOT establish is a kill RATE, only a share "
+         "at the end of follow-up, which is why the closure engine reads it as an outcome and not as "
+         "a per-day term.",
+)
+
+ELECTROCHEMOTHERAPY_RESPONSE_BY_STAGE = ev.Input(
+    "electrochemotherapy_objective_response_by_stage",
+    "objective response rate to electrochemotherapy, stage I through IV",
+    ev.uniform(0.364, 1.0),
+    Grade.MEASURED,
+    sources=("32187017", "16432452", "42785358"),
+    subject=("this-disease", "electrochemotherapy"),
+    population="67 dogs of this line not candidates for first-line therapy",
+    event_kind=EventKind.ANY_GRADE,
+    note="100%, 89.5%, 57.7% and 36.4% at stages I to IV. Drawn across the stage range rather than "
+         "pooled, because pooling a stage-dependent response into one number is what makes a local "
+         "measure look like a systemic one. A SEPARATE 10-dog cohort given two bleomycin sessions "
+         "reported 80% response with 50% long-term control and only one death from metastatic "
+         "disease, with four of the long-term survivors developing vitiligo-like depigmentation at "
+         "the treated site, which is the clinical signature of an immune response recruited by the "
+         "local treatment and is why this agent also supplies an in-situ priming effect.",
+)
+
+TEMOZOLOMIDE_TIME_RATIO = ev.Input(
+    "temozolomide_after_radiation_time_ratio",
+    "multiple on time to progression from oral temozolomide after a radiation course",
+    ev.uniform(1.0, 1.86),
+    Grade.DERIVED,
+    derivation="27 dogs of this line, 5 x 6 Gy, then 60 mg/m2 of temozolomide for five days every 28 "
+               "to those whose owners chose it: time to progression 205 days against 110, a ratio of "
+               "1.86 at p = 0.046, with overall response rates the same (86.7% against 81.1%) and "
+               "survival not different. ALLOCATION WAS BY OWNER CHOICE, which selects for resources "
+               "and for a healthier dog, so the ratio is drawn from 1.0 upward with 1.86 as its "
+               "CEILING rather than taken as an effect size.",
+    sources=("25382434", "32510792"),
+    note="That the response rates were identical while time to progression differed is itself "
+         "informative: this agent does not shrink more tumour, it slows regrowth of what radiation "
+         "left, which is exactly the shape of a continuous kill below the growth rate.",
+)
+
+HYPERTHERMIA_COMPLETE_RESPONSE = ev.Input(
+    "hyperthermia_complete_response_with_radiation",
+    "complete response rate when heat is added to radiotherapy",
+    ev.beta_from_count(16, 21),
+    Grade.MEASURED,
+    sources=("3836269", "3385227"),
+    subject=("this-disease", "hyperthermia"),
+    population="43 dogs of this line randomised to radiotherapy with or without hyperthermia",
+    event_kind=EventKind.ANY_GRADE,
+    note="A COMPLETE RESPONSE IS NOT A CLEARED LESION, and this randomised trial is where this line "
+         "learned it: complete response 76% with heat against 21% without, p = 0.001, yet one-year "
+         "disease-free survival 23.8% against 7.7% which was NOT significant, local failure 70% in "
+         "the better arm, and distant metastasis unchanged. The closure engine asks whether a site "
+         "CLEARS. This agent is therefore credited with a radiosensitising multiple on the radiation "
+         "log-kill and with nothing else.",
+)
+
+MACROPHAGE_ACTIVATOR_STAGE_I_ONLY = ev.Input(
+    "macrophage_activator_effect_at_microscopic_burden",
+    "survival benefit from a liposomal macrophage activator, conditional on stage",
+    ev.uniform(0.50, 0.80),
+    Grade.MEASURED,
+    sources=("10632367",),
+    subject=("this-disease", "randomised", "macrophage-activator"),
+    population="98 dogs of this line in two randomised double-blind surgical adjuvant trials. "
+               "DENOMINATOR NOT PUBLISHED for the stage I stratum",
+    event_kind=EventKind.ANY_GRADE,
+    note="THE ONLY RANDOMISED DOUBLE-BLIND TRIAL OF ANY AGENT IN THIS DISEASE, and its result is "
+         "stage-conditional: with ALL STAGES COMBINED there was NO difference in disease-free or "
+         "overall survival; within stage I the treated dogs had a significant survival increase with "
+         "80% alive beyond two years; within stages II and III no difference, and the second trial "
+         "of 48 dogs was null everywhere. The published figure is 80% of the stage I arm alive "
+         "beyond two years; the stratum's size is not in the record read, so the row is drawn from "
+         "0.50, which is where the stage I control arm sits, up to that 0.80 rather than fitted to a "
+         "denominator I do not have. "
+         "Credited ONLY against microscopic burden. A review table of by-stage medians invites "
+         "reading an overall benefit that the original paper denies, and this line has recorded that "
+         "correction once already.",
+)
+
+BISPECIFIC_ENGAGER_KILL = ev.Input(
+    "bispecific_engager_kill_per_day",
+    "net volume-shrinking rate per day from a CD3-engaging bispecific against a surface antigen",
+    ev.loguniform(0.019, 0.138),
+    Grade.TRANSFERRED,
+    population="dogs of this line responding to a caninised checkpoint antibody, whose in-responder rate is transferred as a floor",
+    sources=("34497115", "42247661"),
+    transfer=ev.Transfer(
+        from_population="the in-responder rate measured in dogs of this line on a checkpoint antibody",
+        differs="the engager does not need the tumour to prime a T cell, present its antigen, or "
+                "display it on MHC class I, because the construct supplies the synapse itself; and "
+                "it drove about thirty times more tumour-infiltrating lymphocytes than other "
+                "bispecific platforms in the published comparison",
+        pushes="every one of those differences pushes the rate UP, not down, so the checkpoint "
+               "antibody's in-responder rate is a FLOOR on what an engager achieves once built",
+        direction=ev.Direction.FLOOR,
+        justification="What is transferred is the terminal kill rate of a cytotoxic T lymphocyte "
+                      "acting on a cell of this tumour, which is the same effector in both cases. "
+                      "The engager changes how the lymphocyte is recruited and engaged, not what it "
+                      "does once engaged. The RESPONDER FRACTION is deliberately NOT transferred: "
+                      "the fraction is what the escape routes decide, and bypassing priming and MHC "
+                      "class I is the engager's reason for existing.",
+    ),
+    note="flag=0.019 as a FLOOR, and the CEILING is deliberately the fastest rate OBSERVED in a dog "
+         "of this line rather than an extrapolation above it, even though every stated difference "
+         "pushes the engager's rate upward. Drawn log-uniformly because the two ends are a factor of "
+         "seven apart. NEAR-FUTURE, not theoretical: the parts are demonstrated. A "
+         "T-cell-engaging bispecific on the 2+2 IgG-scFv platform binds an epitope SHARED BY THE "
+         "CANINE ORTHOLOG and killed canine cell lines at low antigen density; caninised antibodies "
+         "against three different targets already exist in dog trials; and this disease has a "
+         "validated surface antigen in CSPG4 with a measured positive share. What does not exist is "
+         "the canine construct itself.",
+)
+
+
+# --------------------------------------------------------------------------------------------
+# The agents.
+# --------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Agent:
+    key: str
+    name: str
+    modality: ModalityClass
+    tier: Tier
+    effectors: tuple[Effector, ...]
+    supplies_links: tuple[Link, ...] = ()
+    """Chain links this agent supplies itself rather than relying on the tumour to provide. An
+    engager supplies PRIMING, ANTIGEN_PRESENT and MHC_I because the construct is the synapse."""
+    kill_per_day: ev.Input | None = None
+    total_log10_kill: ev.Input | None = None
+    responder_fraction: ev.Input | None = None
+    time_ratio: ev.Input | None = None
+    local_only: bool = False
+    """True where the agent acts only on tissue the operator puts it on, so the site table and not
+    the access table decides where it reaches."""
+    charged_as: str = ""
+    """The agent name in `oral_toxicity`, where its harm is charged. Empty means NOT YET CHARGED, and
+    an agent with no charge may not enter a programme the gate scores."""
+    path_to_the_dog: str = ""
+    """NEAR_FUTURE only: what has to be built, and from which demonstrated parts."""
+    sources: tuple[str, ...] = ()
+    note: str = ""
+
+    def __post_init__(self):
+        for k in self.sources:
+            cite(k)
+        if not self.effectors:
+            raise AgentError(f"{self.key}: an agent that supplies no effector kills nothing")
+        quantities = [self.kill_per_day, self.total_log10_kill, self.time_ratio,
+                      self.responder_fraction]
+        if not any(q is not None for q in quantities):
+            raise AgentError(
+                f"{self.key}: no kill quantity. A rate with no basis stays OUT of the catalogue "
+                f"rather than entering as a placeholder; on another line in this project an assumed "
+                f"kill rate instantly became the best answer to ten of eleven routes")
+        for q in quantities:
+            if q is not None and q.grade is Grade.ASSUMED:
+                raise AgentError(f"{self.key}: {q.name} is assumed and cannot carry a closure")
+        if self.tier is Tier.NEAR_FUTURE and len(self.path_to_the_dog) < 60:
+            raise AgentError(f"{self.key}: a near-future agent must state its path to the dog")
+        if self.tier is Tier.THEORETICAL:
+            raise AgentError(f"{self.key}: a theoretical agent never enters the catalogue")
+        if not self.sources:
+            raise AgentError(f"{self.key}: no source")
+
+    def access(self, barrier: Barrier) -> ev.Input | float:
+        if self.local_only:
+            return 1.0 if barrier in (Barrier.NONE, Barrier.BONE) else 0.0
+        worst: ev.Input | float = 1.0
+        for e in self.effectors:
+            a = ACCESS_BY_EFFECTOR[e][barrier]
+            if isinstance(a, float) and isinstance(worst, float):
+                worst = max(worst, a) if worst != 1.0 else a
+            elif isinstance(a, ev.Input):
+                worst = a if isinstance(worst, float) and worst == 1.0 else worst
+        return worst
+
+
+_AGENTS: tuple[Agent, ...] = (
+    Agent("wide_excision", "wide surgical excision of the primary, with bone margins",
+          ModalityClass.SURGERY, Tier.EXISTS_TODAY, (Effector.SURGERY,),
+          total_log10_kill=SURGERY_LOG_KILL, local_only=True,
+          charged_as="wide excision of the primary", sources=("25406707", "25075823", "1369522", "1413465"),
+          note="Nineteen of 70 excisions in the curative-intent cohort were histologically incomplete, "
+               "so the operation's own failure rate is carried as the margin-residual escape route."),
+    Agent("neck_dissection", "bilateral cervical lymph node dissection",
+          ModalityClass.SURGERY, Tier.EXISTS_TODAY, (Effector.SURGERY,),
+          total_log10_kill=SURGERY_LOG_KILL, local_only=True,
+          charged_as="wide excision of the primary", sources=("40786979", "35014552", "31431132", "8581548"),
+          note="Charged on the surgical row because the published complication rates are for the "
+               "combined jaw-and-neck procedure. The reason it is bilateral is in the site table: "
+               "contralateral drainage from a lateralised head tumour is documented, and a unilateral "
+               "dissection leaves the other side of a compartment the knife could have reached."),
+    Agent("radiotherapy_6x6", "hypofractionated radiotherapy, about 6 Gy x 6",
+          ModalityClass.RADIATION, Tier.EXISTS_TODAY, (Effector.RADIATION,),
+          total_log10_kill=RADIATION_LOG_KILL, local_only=True,
+          charged_as="radiotherapy 6 Gy x 6", sources=("35338766", "12564733", "19754777", "39478420"),
+          note="Standard care for this disease, which is why its six anaesthetics are a real toxicity "
+               "term and not an afterthought. Bone lysis and omission of cytoreductive surgery both "
+               "predict a worse response, and tumour cells invading bone stain for HIF-1alpha, which "
+               "is the measured mechanism behind the hypoxia escape route."),
+    Agent("hyperthermia_with_radiation", "microwave hyperthermia as a radiation adjunct",
+          ModalityClass.HYPERTHERMIA, Tier.EXISTS_TODAY, (Effector.HYPERTHERMIA,),
+          responder_fraction=HYPERTHERMIA_COMPLETE_RESPONSE, local_only=True,
+          charged_as="radiotherapy 6 Gy x 6", sources=("3836269", "3385227"),
+          note="Credited with a radiosensitising multiple and nothing else, because its own "
+               "randomised trial separated response from clearance and found the second unchanged."),
+    Agent("electrochemotherapy", "electroporation-assisted intratumoral bleomycin",
+          ModalityClass.ELECTROPORATION, Tier.EXISTS_TODAY,
+          (Effector.ELECTROCHEMOTHERAPY,), supplies_links=(Link.PRIMING,),
+          responder_fraction=ELECTROCHEMOTHERAPY_RESPONSE_BY_STAGE, local_only=True,
+          charged_as="electrochemotherapy", sources=("32187017", "16432452", "42785358", "30453179"),
+          note="Supplies PRIMING as well as local kill: four of ten long-term survivors in the "
+               "earliest cohort developed vitiligo-like depigmentation at the treated site, which is "
+               "the clinical signature of an immune response the local treatment recruited."),
+    Agent("il12_gene_electrotransfer", "gene electrotransfer of canine interleukin-12, with IL-2",
+          ModalityClass.CYTOKINE, Tier.EXISTS_TODAY,
+          (Effector.T_CELL, Effector.NK), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
+          charged_as="electrochemotherapy", sources=("37376422", "30453179", "20150931", "38980919"),
+          note="Given alongside electrochemotherapy in this disease: progression-free survival was "
+               "significantly better with the cytokine genes added while local response and overall "
+               "survival were the same, which is the shape of a systemic effect on top of a local one."),
+    Agent("carboplatin", "carboplatin, concurrent with radiotherapy",
+          ModalityClass.CYTOTOXIC, Tier.EXISTS_TODAY, (Effector.CYTOTOXIC,),
+          time_ratio=ev.Input(
+              "carboplatin_adjuvant_time_ratio",
+              "multiple on progression-free interval from adjuvant carboplatin",
+              ev.uniform(1.0, 1.35), Grade.DERIVED,
+              derivation="17 dogs of this line given adjuvant carboplatin after resection had a "
+                         "median progression-free survival of 259 days against 180 days in the "
+                         "surgery-only comparator used elsewhere on this line, a ratio of 1.44; a "
+                         "63-dog series found no survival effect of carboplatin, and 13 dogs treated "
+                         "without adequate local control progressed at a median of 42 days. Drawn "
+                         "from 1.0, i.e. NO EFFECT, up to 1.35, because the two larger series are "
+                         "null or near-null and the positive one is the smallest and uncontrolled.",
+              sources=("22737988", "22913610", "38562982"),
+              note="Near the bottom of this catalogue on purpose. The honest reading of three "
+                   "canine series is that this drug does very little to this tumour; it is kept "
+                   "because it is standard care, because it is the agent whose concurrent "
+                   "radiotherapy toxicity is measured, and because a programme has to beat it."),
+          charged_as="carboplatin with concurrent radiotherapy",
+          sources=("22737988", "22913610", "38562982", "19175716")),
+    Agent("temozolomide", "oral temozolomide after a radiation course",
+          ModalityClass.ALKYLATOR, Tier.EXISTS_TODAY, (Effector.ALKYLATOR,),
+          time_ratio=TEMOZOLOMIDE_TIME_RATIO, charged_as="temozolomide",
+          sources=("25382434", "32510792"),
+          note="The only agent in the catalogue whose access across the blood-brain barrier is set "
+               "to 1.0, because it is small, uncharged and brain-penetrant by design. Its kill "
+               "depends on intact mismatch repair, which the escape ledger carries as its own route."),
+    Agent("anti_pd1_antibody", "caninised anti-PD-1 antibody",
+          ModalityClass.CHECKPOINT, Tier.EXISTS_TODAY,
+          (Effector.T_CELL, Effector.ANTIBODY), supplies_links=(Link.RELEASE,),
+          kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
+          charged_as="caninised anti-PD-1 antibody",
+          sources=("41571458", "42247661", "38311328", "41083373", "35665759"),
+          note="Supplies RELEASE: it stops the T cell being switched off at the synapse. It supplies "
+               "no other link, which is why it cannot answer MHC class I loss or antigen absence."),
+    Agent("anti_ctla4_antibody", "caninised anti-CTLA-4 antibody, with the anti-PD-L1 antibody",
+          ModalityClass.CHECKPOINT, Tier.EXISTS_TODAY,
+          (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.RELEASE),
+          kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
+          charged_as="caninised anti-PD-1 antibody",
+          sources=("40463388", "34856888", "34774225", "39978375"),
+          note="Supplies PRIMING, which anti-PD-1 does not, and that is why the combination answers a "
+               "different escape route from either agent alone. In dogs it has been given as salvage "
+               "to anti-PD-L1-refractory tumours with antitumour activity in one dog of this line; in "
+               "people the same combination is what makes brain metastases respond, which is the "
+               "evidence behind the lymphocyte access row. Charged on the anti-PD-1 row, which "
+               "UNDERSTATES it: in people the combination's serious-event rate is several times the "
+               "antibody's alone, and no canine combination safety count exists yet."),
+    Agent("toceranib", "toceranib phosphate",
+          ModalityClass.ANTIANGIOGENIC, Tier.EXISTS_TODAY,
+          (Effector.ANTIANGIOGENIC,), responder_fraction=ANTIANGIOGENIC_RESPONDER_FRACTION,
+          charged_as="carboplatin with concurrent radiotherapy",
+          sources=("22303814", "28799187", "31403867", "35193932", "42594052", "41663345"),
+          note="Licensed for dogs, so the agent exists today even though this combination's evidence "
+               "is a transfer from human mucosal melanoma. Charged on the carboplatin row because "
+               "that is the canine dose-finding study the two were run in together; that study set "
+               "the carboplatin maximum tolerated dose LOWER in combination, which is a real "
+               "constraint the programme has to respect rather than a footnote."),
+    Agent("cspg4_electrovaccination", "CSPG4 DNA vaccine by electroporation",
+          ModalityClass.VACCINE, Tier.EXISTS_TODAY,
+          (Effector.T_CELL, Effector.ANTIBODY),
+          supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          time_ratio=CSPG4_VACCINE_TIME_RATIO, charged_as="electrochemotherapy",
+          sources=("27146852", "24874834", "35580930", "40059815", "34392602", "40786979"),
+          note="About twenty-five anaesthetic episodes over two years on the published schedules, "
+               "which is the largest procedural count in the catalogue and is charged as such. "
+               "Supplies ANTIGEN_PRESENT only for tumours that express CSPG4."),
+    Agent("tyrosinase_dna_vaccine", "xenogeneic tyrosinase DNA vaccine",
+          ModalityClass.VACCINE, Tier.EXISTS_TODAY,
+          (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          time_ratio=ev.Input(
+              "tyrosinase_vaccine_time_ratio",
+              "multiple on progression-free interval from the licensed tyrosinase DNA vaccine",
+              ev.uniform(1.0, 1.25), Grade.DERIVED,
+              derivation="SETTLED ON THIS LINE AND NOT TO BE RE-OPENED UPWARD. The only positive "
+                         "comparison is against 53 HISTORICAL controls, where informative censoring "
+                         "inflates the treated arm. Both contemporaneous comparisons are null: 45 "
+                         "dogs showed no greater progression-free survival, disease-free interval or "
+                         "median survival, and a 131-dog multi-institutional series has no control "
+                         "arm at all. An independent critical review grades the evidence C. Drawn "
+                         "from NO EFFECT upward, with a responder fraction carrying the minority in "
+                         "whom biological activity is real.",
+              sources=("22126691", "23909996", "32323424", "26781703", "28094857", "26016668"),
+              note="Antigen absence is NOT why this vaccine's benefit is contested: tyrosinase mRNA "
+                   "is high in all 39 tumours of this disease that have been assayed. The contested "
+                   "quantity is whether priming against a self antigen in a tolerant host produces "
+                   "a population survival benefit, and the contemporaneous data say it does not."),
+          charged_as="caninised anti-PD-1 antibody",
+          sources=("22126691", "23909996", "32323424", "12684396", "16188351", "16626110")),
+    Agent("cytokine_enhanced_vaccine", "intralesional interferon-beta lipoplex with bleomycin, plus a "
+                                       "periodic tumour-extract cytokine-gene vaccine",
+          ModalityClass.VACCINE, Tier.EXISTS_TODAY,
+          (Effector.T_CELL, Effector.NK, Effector.MACROPHAGE),
+          supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.IFN_RESPONSE, Link.TRAFFICKING),
+          responder_fraction=CYTOKINE_VACCINE_LOCAL_CONTROL, charged_as="electrochemotherapy",
+          sources=("42021669", "30858538", "25762364", "23059870"),
+          note="The largest outcome series in this catalogue, 337 dogs of this line over seven years, "
+               "with a contemporaneous complete-surgery control. Supplies IFN_RESPONSE directly, by "
+               "delivering the interferon rather than asking the tumour cell to respond to its own, "
+               "which is the only agent here that answers the interferon-pathway-loss escape route."),
+    Agent("adcd40l", "intratumoral adenoviral CD40 ligand",
+          ModalityClass.VACCINE, Tier.EXISTS_TODAY,
+          (Effector.T_CELL, Effector.ANTIBODY), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          responder_fraction=ev.Input(
+              "adcd40l_objective_response_fraction",
+              "objective response fraction to intratumoral adenoviral CD40 ligand",
+              ev.beta_from_count(12, 32), Grade.MEASURED,
+              sources=("34368282", "23799414", "18391758"), subject=("this-disease", "cd40l"),
+              population="32 dogs with canine melanoma, 23 of them oral, 20 with cytoreductive surgery",
+              event_kind=EventKind.ANY_GRADE,
+              note="Seven complete and five partial responses of 32. Mixed sites, 23 of 32 oral, so "
+                   "indirect for this line's exact case; the mechanism is antigen-agnostic, which is "
+                   "why it is kept."),
+          local_only=True, charged_as="electrochemotherapy",
+          sources=("34368282", "23799414", "18391758")),
+    Agent("l_mtp_pe", "liposomal muramyl tripeptide phosphatidylethanolamine",
+          ModalityClass.MACROPHAGE_ACTIVATOR, Tier.EXISTS_TODAY, (Effector.MACROPHAGE,),
+          responder_fraction=MACROPHAGE_ACTIVATOR_STAGE_I_ONLY,
+          charged_as="caninised anti-PD-1 antibody", sources=("10632367",),
+          note="Credited ONLY against microscopic burden, because that is the only stratum in which "
+               "its own randomised trial found an effect."),
+    Agent("collagen_anchored_il2_il12", "collagen-anchored interleukin-2 and interleukin-12, "
+                                         "intratumorally after a radiation fraction",
+          ModalityClass.CYTOKINE, Tier.EXISTS_TODAY,
+          (Effector.T_CELL, Effector.NK), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          responder_fraction=ev.Input(
+              "anchored_cytokine_locoregional_response_fraction",
+              "fraction with a locoregional response to anchored IL-2 and IL-12 after radiation",
+              ev.beta_from_count(8, 13), Grade.MEASURED,
+              sources=("38980919", "38768442"), subject=("this-disease", "cytokine"),
+              population="15 dogs of this line, 13 completing treatment, after a single 9 Gy fraction",
+              event_kind=EventKind.ANY_GRADE,
+              note="10 of 13 regressed at the treated lesion and 8 of 13 with metastatic disease had "
+                   "partial responses ACROSS THEIR COMBINED LESIONS, which is the locoregional figure "
+                   "entered here. Loss of beta-2 microglobulin predicted poor response, which is the "
+                   "MHC class I escape route measured in this disease rather than transferred."),
+          charged_as="radiotherapy 6 Gy x 6", sources=("38980919", "38768442", "26091536")),
+    Agent("inhaled_il15", "inhaled recombinant interleukin-15, for pulmonary deposits only",
+          ModalityClass.CYTOKINE, Tier.EXISTS_TODAY, (Effector.NK, Effector.T_CELL),
+          responder_fraction=ev.Input(
+              "inhaled_il15_pulmonary_response_fraction",
+              "fraction with a pulmonary response to inhaled interleukin-15",
+              ev.beta_from_count(2, 18), Grade.MEASURED,
+              sources=("35680383",), subject=("this-disease", "cytokine", "lung"),
+              population="21 dogs with gross pulmonary metastases from osteosarcoma or this disease, "
+                         "18 evaluable",
+              event_kind=EventKind.ANY_GRADE,
+              note="One complete response beyond a year and one partial response with resolution of "
+                   "multiple target lesions. A mixed-tumour cohort, so indirect. The reason to keep "
+                   "it is anatomical: it reaches the one compartment this disease reliably reaches, "
+                   "at a fraction of the systemic exposure, which is the delivery axis working."),
+          local_only=True, charged_as="caninised anti-PD-1 antibody", sources=("35680383",)),
+    Agent("cox2_inhibitor", "a cyclooxygenase-2 inhibitor",
+          ModalityClass.COX2, Tier.EXISTS_TODAY, (Effector.ANTIANGIOGENIC,),
+          responder_fraction=ev.Input(
+              "cox2_positive_fraction",
+              "share of tumours of this line expressing cyclooxygenase-2",
+              ev.uniform(0.5, 1.0), Grade.MEASURED,
+              sources=("21292918", "32323423", "35665759"), subject=("this-disease", "cox2"),
+              population="two immunohistochemistry series of this disease",
+              event_kind=EventKind.ANY_GRADE,
+              note="EXPRESSION IS NOT EFFICACY, and this row states only expression. It carries no "
+                   "kill and the closure engine must not read a target's presence as a treatment "
+                   "effect. Kept because the target is there and the drug class is licensed, which "
+                   "is what makes it worth testing in the closing search, and excluded from any "
+                   "closure until an outcome in this disease exists."),
+          charged_as="carboplatin with concurrent radiotherapy",
+          sources=("21292918", "32323423", "35665759")),
+
+    # ---- near future: clinical-stage evidence of the modality, a stated path, a derived dose -----
+    Agent("cspg4_bispecific_engager", "a CD3-engaging bispecific antibody against CSPG4",
+          ModalityClass.BISPECIFIC, Tier.NEAR_FUTURE,
+          (Effector.T_CELL,),
+          supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.MHC_I, Link.TRAFFICKING),
+          kill_per_day=BISPECIFIC_ENGAGER_KILL,
+          path_to_the_dog="Three demonstrated parts and one construct to assemble. A T-cell-engaging "
+                          "bispecific on the 2+2 IgG-scFv platform binds a STEAP1 epitope shared by "
+                          "the canine ortholog and killed canine cell lines at low antigen density, "
+                          "driving about thirty times more tumour-infiltrating lymphocytes than other "
+                          "platforms; three caninised therapeutic antibodies against different "
+                          "targets are already in dog trials, so the caninisation route is "
+                          "established; and CSPG4 is expressed in a measured 57% of tumours of this "
+                          "disease with immunity against it already shown to prolong survival in "
+                          "dogs. What does not exist is the anti-CSPG4-by-anti-canine-CD3 construct.",
+          charged_as="", sources=("34497115", "27146852", "24874834", "21482159", "40463388"),
+          note="THE MECHANISTICALLY CORRECT ANSWER TO MHC CLASS I LOSS, which is the one escape route "
+               "that zeroes every T-cell agent in the exists-today tier. The engager supplies the "
+               "synapse, so the tumour does not have to present anything. NOT CHARGED YET: there is "
+               "no canine safety count for any engager, so it cannot enter a programme the toxicity "
+               "gate scores until a class-at-maximum-tolerated-dose charge is written for it."),
+    Agent("cspg4_car_t", "autologous CSPG4-directed chimeric antigen receptor T cells",
+          ModalityClass.CELL_THERAPY, Tier.NEAR_FUTURE,
+          (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.MHC_I),
+          kill_per_day=BISPECIFIC_ENGAGER_KILL,
+          path_to_the_dog="Canine CAR T cells have been made and given: anti-HER2 chimeric antigen "
+                          "receptor tumour-infiltrating lymphocytes have been administered to dogs, "
+                          "and a separate canine pilot of autologous cell therapy reported limited "
+                          "efficacy with adverse events, which is evidence the manufacturing and "
+                          "infusion steps work in this species rather than evidence the approach "
+                          "fails. The target to swap in is CSPG4, whose canine expression and "
+                          "immunogenicity are both measured in this disease.",
+          charged_as="", sources=("36765608", "38668417", "27146852", "21482159"),
+          note="Carried BELOW the engager on purpose. The canine pilot's own result was limited "
+               "efficacy with adverse events, and persistence rather than potency is what another "
+               "line in this project found to be the binding problem for canine cell therapy."),
+    Agent("podoplanin_adc", "an antibody-drug conjugate against podoplanin",
+          ModalityClass.ADC, Tier.NEAR_FUTURE,
+          (Effector.ANTIBODY, Effector.CYTOTOXIC),
+          responder_fraction=ev.Input(
+              "podoplanin_positive_fraction_this_disease",
+              "share of tumours of this line expressing podoplanin",
+              ev.uniform(0.3, 1.0), Grade.TRANSFERRED,
+              population="canine cell lines of this disease stained for podoplanin; no primary-tumour series",
+              sources=("32182186",),
+              transfer=ev.Transfer(
+                  from_population="canine cell lines of this disease stained for podoplanin",
+                  differs="cell lines against primary tumours, and a line selected for growth on "
+                          "plastic can gain or lose a surface antigen",
+                  pushes="unknown in direction, so the share is drawn across a wide range with its "
+                         "lower end at a third rather than asserted at the line-level figure",
+                  direction=ev.Direction.CEILING,
+                  justification="A mouse-canine chimeric anti-dog-podoplanin antibody-drug conjugate "
+                                "has been made and shown cytotoxic against canine cells, so the "
+                                "construct exists in this species. What is transferred is TARGET "
+                                "PRESENCE and nothing else; no kill rate crosses.",
+              ),
+              event_kind=EventKind.ANY_GRADE,
+              note="flag=1.0 as a CEILING. No in-vivo canine result exists for this conjugate."),
+          path_to_the_dog="The mouse-canine chimeric anti-dog-podoplanin antibody-drug conjugate has "
+                          "already been built and is cytotoxic to canine cells of this disease in "
+                          "vitro. What is missing is a dog given it: no in-vivo exposure, no dose, "
+                          "no toxicity. That is a trial, not a discovery.",
+          charged_as="", sources=("32182186",)),
+    Agent("boron_neutron_capture", "boron neutron capture therapy",
+          ModalityClass.RADIATION, Tier.NEAR_FUTURE, (Effector.RADIATION,),
+          total_log10_kill=RADIATION_LOG_KILL, local_only=True,
+          path_to_the_dog="Thirty-three dogs of this disease have been treated with neutron capture "
+                          "therapy in one series, and a recent canine evaluation of boron neutron "
+                          "capture against this tumour has been published, so the modality has been "
+                          "applied to this disease in this species. What is missing from the record "
+                          "read is outcome data: the earlier series reports no outcomes in its "
+                          "abstract. The path is a reactor or accelerator source with a boron carrier "
+                          "that this tumour takes up, which the recent evaluation addresses.",
+          charged_as="", sources=("19428264", "40779850", "30781345"),
+          note="Kept for one reason the escape ledger makes concrete: carbon-ion irradiation of this "
+               "disease's own cell lines has a higher relative biological effectiveness and a lower "
+               "oxygen enhancement ratio than photons, so a high-linear-energy-transfer modality is "
+               "the mechanistically correct answer to the hypoxia escape route rather than a "
+               "guess at one. Its kill is entered as the photon figure, which UNDERSTATES it."),
+    Agent("mek_inhibitor", "a MEK inhibitor",
+          ModalityClass.TARGETED_SMALL_MOLECULE, Tier.NEAR_FUTURE, (Effector.MAPK_INHIBITOR,),
+          responder_fraction=ev.Input(
+              "mapk_driver_fraction_this_disease",
+              "share of tumours of this line with an activating MAPK-pathway lesion",
+              ev.uniform(0.1, 0.5), Grade.TRANSFERRED,
+              population="canine cell lines of this disease and the sequenced canine mucosal melanoma literature",
+              sources=("40723239", "36590793"),
+              transfer=ev.Transfer(
+                  from_population="canine cell lines of this disease and the sequenced canine "
+                                  "mucosal melanoma literature",
+                  differs="this tumour is not BRAF-driven the way human cutaneous melanoma is; the "
+                          "canine lesions reported are copy-number driven with NRAS and PTPN11 "
+                          "events rather than a single hotspot",
+                  pushes="downward against any figure borrowed from human cutaneous melanoma, where "
+                         "half of tumours carry a BRAF hotspot",
+                  direction=ev.Direction.CEILING,
+                  justification="What is transferred is the DRIVER PREVALENCE, not a response rate. "
+                                "Trametinib resistance in canine lines of this disease arises through "
+                                "a compensatory cyclin D2 response, which is measured in this "
+                                "species and is why the CDK4/6 escape route sits beside this one.",
+              ),
+              event_kind=EventKind.ANY_GRADE,
+              note="flag=0.5 as a CEILING."),
+          path_to_the_dog="MEK inhibitors are licensed in people and a dual TORC1/2 inhibitor has "
+                          "canine pharmacokinetics and tolerability published, so an oral pathway "
+                          "inhibitor can be dosed in this species. Trametinib's activity and its "
+                          "resistance mechanism have both been measured in canine cell lines of this "
+                          "disease. What is missing is a dog with this tumour given one.",
+          charged_as="", sources=("40723239", "36590793"),
+          note="Carried with its resistance route already enumerated, because the compensatory cyclin "
+               "D2 response was measured in the same canine lines that showed the sensitivity."),
+    Agent("cdk46_inhibitor", "a CDK4/6 inhibitor, given with the MEK inhibitor",
+          ModalityClass.TARGETED_SMALL_MOLECULE, Tier.NEAR_FUTURE, (Effector.CDK46_INHIBITOR,),
+          responder_fraction=ev.Input(
+              "cyclin_d2_compensation_fraction",
+              "share of MEK-inhibited tumours of this line whose escape runs through cyclin D2",
+              ev.uniform(0.3, 1.0), Grade.DERIVED,
+              derivation="Trametinib resistance in canine cell lines OF THIS DISEASE was shown to "
+                         "arise through a capacity for compensatory cyclin D2 response, which is the "
+                         "node a CDK4/6 inhibitor blocks. The share of tumours in which that is the "
+                         "operative route is not quantified in the record read, so it is drawn from "
+                         "0.3 upward; the floor is above zero because the compensation was "
+                         "demonstrated rather than hypothesised, in this disease and this species.",
+              sources=("40723239",), event_kind=EventKind.ANY_GRADE,
+              note="This row carries no kill of its own. The agent's value is that it closes the "
+                   "escape route from another agent, which is a different kind of contribution from "
+                   "a kill rate and the closure engine must not read it as one."),
+          path_to_the_dog="CDK4/6 inhibitors are licensed in people and one of them has measured "
+                          "unbound concentrations in human tumour tissue; a dual TORC1/2 inhibitor "
+                          "already has canine pharmacokinetics and tolerability published, so oral "
+                          "pathway inhibitors can be dosed in this species. The specific rationale "
+                          "is canine: the compensatory node was measured in cell lines of this "
+                          "disease. What is missing is a dog given the pair.",
+          charged_as="", sources=("40723239", "36590793"),
+          note="ADDED BECAUSE THE CATALOGUE'S OWN CHECK FOUND IT MISSING. The escape ledger carried "
+               "`cdk46_resistance`, a route against an effector that NO agent supplied, which is the "
+               "mirror image of the defect the second escape audit found: a route with no answer is "
+               "as wrong as an effector with no route. The two checks are `unopposed_escapes` and "
+               "`effectors_with_no_agent`, and both now run in validate."),
+    Agent("metabolic_depletion", "depletion of a circulating amino acid this tumour cannot make, or "
+                                  "blockade of its transporter",
+          ModalityClass.METABOLIC, Tier.NEAR_FUTURE, (Effector.METABOLIC,),
+          responder_fraction=ev.Input(
+              "lat1_dependence_fraction",
+              "share of tumours of this line dependent on the large neutral amino acid transporter",
+              ev.uniform(0.2, 1.0), Grade.TRANSFERRED,
+              population="canine and human melanoma cells, plus a hypoxia-induced metabolic gene set measured in canine tumours",
+              sources=("23954667", "38712488", "16787144"),
+              transfer=ev.Transfer(
+                  from_population="canine and human melanoma cells, and a hypoxia-induced metabolic "
+                                  "gene set measured in canine tumours",
+                  differs="cells against tumours, and the human enzyme agent was developed for a "
+                          "different auxotrophy",
+                  pushes="unknown; drawn across a wide range rather than asserted",
+                  direction=ev.Direction.CEILING,
+                  justification="The mechanism is the reason to keep this class and it is "
+                                "categorically different from every other row: a building block the "
+                                "cell cannot make is depleted IN PLASMA, so THE TREATMENT NEVER HAS "
+                                "TO ARRIVE. That is why its access is 1.0 behind every barrier, "
+                                "including the two sanctuary sites, and it is the only class in the "
+                                "catalogue of which that is true for a mechanistic reason rather "
+                                "than by assumption.",
+              ),
+              event_kind=EventKind.ANY_GRADE,
+              note="flag=1.0 as a CEILING. No canine in-vivo result."),
+          path_to_the_dog="A pegylated arginine-depleting enzyme has been through human trials, and "
+                          "transporter blockade has been shown to kill canine melanoma cells, with a "
+                          "hypoxia-induced metabolic gene set measured in canine tumours identifying "
+                          "which dependency to target. The path is a dose-finding study in dogs, "
+                          "which for an enzyme with human exposure data is a schedule question.",
+          charged_as="", sources=("23954667", "38712488", "16787144")),
+    Agent("intratumoral_viral_nanoparticle", "intratumoral plant viral nanoparticles",
+          ModalityClass.ONCOLYTIC, Tier.NEAR_FUTURE,
+          (Effector.MACROPHAGE, Effector.NK), supplies_links=(Link.PRIMING,),
+          responder_fraction=ev.Input(
+              "viral_nanoparticle_response_fraction",
+              "fraction of dogs with a response to intratumoral cowpea mosaic virus nanoparticles",
+              ev.uniform(0.0, 0.4), Grade.DERIVED,
+              derivation="A canine pilot of intratumoral cowpea mosaic virus nanoparticles has been "
+                         "run; the record read reports feasibility rather than a response count, so "
+                         "the fraction is drawn from zero to a ceiling of 0.4, which is where the "
+                         "other intratumoral immunostimulants in this catalogue sit. Drawn FROM ZERO "
+                         "because a pilot reporting feasibility is not evidence of a response rate.",
+              sources=("40226939", "29498639", "39205202"),
+              note="The two oncolytic-virus entries that are not canine, a vesicular stomatitis "
+                   "construct effective against melanoma and a pseudorabies construct in mice, are "
+                   "cited as evidence that the modality acts on this tumour type, not as a rate."),
+          local_only=True, charged_as="", sources=("40226939", "29498639", "39205202"),
+          path_to_the_dog="The canine pilot has been done, so the material has been given to dogs "
+                          "with tumours. What is missing is a response count in this disease and a "
+                          "graded toxicity count, both of which a single-arm study would produce.",
+          note="Lowest-ranked agent in the catalogue and carried honestly as such."),
+    Agent("cd47_blockade", "a high-affinity SIRP-alpha decoy against canine CD47, with a "
+                             "tumour-binding antibody",
+          ModalityClass.PHAGOCYTE_CHECKPOINT, Tier.NEAR_FUTURE,
+          (Effector.MACROPHAGE, Effector.ANTIBODY), supplies_links=(Link.EXECUTION,),
+          responder_fraction=ev.Input(
+              "cd47_blockade_phagocytosis_restoration",
+              "share of the phagocytic kill restored when the do-not-eat-me signal is blocked",
+              ev.uniform(0.3, 1.0), Grade.TRANSFERRED,
+              population="canine cancer cells in vitro, and mice bearing a canine lymphoma xenograft; no dog has been given this agent",
+              sources=("27856424", "42069155"),
+              transfer=ev.Transfer(
+                  from_population="canine cancer cells in vitro, and a MOUSE xenograft of canine "
+                                  "lymphoma in which the combination cured every mouse",
+                  differs="the xenograft's phagocytes are murine and the tumour is a different canine "
+                          "disease; and an antibody that binds this tumour well enough to pair with "
+                          "the decoy is not yet in hand, CSPG4 being the candidate",
+                  pushes="the 100% cure figure does NOT transfer and is not used as a rate; what "
+                         "transfers is that the canine axis is conserved and that antagonising it "
+                         "restores phagocytosis of canine cells, which bounds the effect away from "
+                         "zero without fixing its size",
+                  direction=ev.Direction.CEILING,
+                  justification="Rule 15: the quantity transferred is RESTORATION OF A BLOCKED "
+                                "MECHANISM, not a kill rate and not a cure fraction. A mouse "
+                                "xenograft cure rate is a statement about mouse macrophages against "
+                                "a canine B-cell tumour, and carrying it into a dog with a mucosal "
+                                "melanoma would be exactly the cross-compound, cross-disease "
+                                "borrowing this project has a rule against.",
+              ),
+              event_kind=EventKind.ANY_GRADE,
+              note="flag=1.0 as a CEILING. Drawn from 0.3 upward because the in-vitro restoration of "
+                   "phagocytosis of canine cells is a measured positive, so the effect is not zero."),
+          path_to_the_dog="The canine CD47/SIRP-alpha axis is conserved biochemically and "
+                          "functionally, high-affinity SIRP-alpha variants that antagonise canine "
+                          "CD47 have been made and work as Fc fusion proteins, and an animal-health "
+                          "company is on the paper. SEPARATELY, a cyclic peptide antagonist of the "
+                          "thrombospondin-1/CD47 axis has canine binding, canine pharmacokinetics and "
+                          "GLP toxicology in dogs to 100 mg/kg with NO haematological toxicity, which "
+                          "matters because anaemia is the limiting toxicity of CD47/SIRP-alpha "
+                          "blockade, CD47 being on red cells. So there are two routes into this "
+                          "mechanism with canine data, one with a dog dose already established. What "
+                          "is missing is the pairing antibody for this tumour.",
+          charged_as="", sources=("27856424", "42069155", "21482159"),
+          note="THE AGENT CLASS THE FIRST CATALOGUE LACKED, found by the second escape audit rather "
+               "than by a drug search: once the ledger had a route where the antibody binds a fully "
+               "displayed antigen and the phagocyte is switched off, the class that answers it was "
+               "the obvious next question. Supplies EXECUTION, which no other agent here does.\n"
+               "WHAT DECIDES WHETHER THIS CLASS IS USABLE RATHER THAN MERELY ATTRACTIVE is whether "
+               "the disease has a shared surface marker for the partner antibody, because the "
+               "published cures were the DECOY PLUS AN ANTIBODY and the decoy alone was weaker. This "
+               "disease has two candidates and one of them is already a molecule in this species. "
+               "CSPG4 is expressed in 37 of 65 tumours by immunohistochemistry and immunity against "
+               "it already prolongs survival in dogs of this line, so the target is validated "
+               "clinically though the naked antibody is not built. PODOPLANIN is better placed "
+               "still: a mouse-canine chimeric anti-dog-podoplanin antibody HAS been built and is "
+               "cytotoxic to canine cells of this disease, so the pairing partner exists as a "
+               "reagent and needs caninising rather than discovering. A line whose disease has no "
+               "shared surface marker cannot use this class at all, which is the right test to apply "
+               "and is why it is recorded here.\n"
+               "THE SECOND ARGUMENT FOR IT IS A BUDGET ONE, not a potency one. The macrophage arm "
+               "this line already has, the liposomal muramyl tripeptide, is charged on the immune "
+               "axis and is credited only at microscopic burden. CD47/SIRP-alpha blockade's limiting "
+               "organ is the RED CELL, because CD47 is on erythrocytes, so it spends from an account "
+               "no other agent in this catalogue touches. On a line where the toxicity gate binds "
+               "before potency does, and the jaw already spends three quarters of its own budget "
+               "before any drug, an agent on a free organ is worth more than more of an agent on a "
+               "loaded one. The thrombospondin-1 variant is the version of this with canine "
+               "tolerability already measured and NO haematological toxicity to 100 mg/kg, which is "
+               "the one axis the class is expected to spend on."),
+    Agent("in_situ_radionuclide_vaccine", "a targeted radionuclide given as an in-situ vaccine with "
+                                           "an immunomodulator",
+          ModalityClass.RADIONUCLIDE, Tier.NEAR_FUTURE,
+          (Effector.RADIATION, Effector.T_CELL), supplies_links=(Link.PRIMING,),
+          total_log10_kill=ev.Input(
+              "radionuclide_in_situ_log10_kill",
+              "total log10 kill from a targeted radionuclide delivered to every deposit",
+              ev.uniform(0.5, 2.0), Grade.DERIVED,
+              derivation="A radionuclide delivers a low dose rate over weeks rather than six large "
+                         "fractions, so it cannot be credited with the external beam's log-kill. The "
+                         "range is bounded above at 2 log10, a fifth of what the outcome-calibrated "
+                         "external-beam figure delivers, because the canine feasibility study of "
+                         "this approach reports safety and feasibility rather than tumour control.",
+              sources=("34383787",),
+              note="The point of this agent is not its log-kill but its GEOMETRY: it reaches every "
+                   "deposit at once, including the ones no beam is aimed at, which is the answer to "
+                   "the occult-node and haematogenous-micrometastasis routes that local measures "
+                   "cannot touch."),
+          path_to_the_dog="A canine study of in-situ vaccination with an immunomodulatory targeted "
+                          "radionuclide has been run and reported safe and feasible in dogs with "
+                          "tumours. What is missing is this disease specifically and a tumour-control "
+                          "endpoint, which is a cohort rather than a new construct.",
+          charged_as="", sources=("34383787",)),
+)
+
+
+def all_agents() -> tuple[Agent, ...]:
+    return _AGENTS
+
+
+def agent(key: str) -> Agent:
+    for a in _AGENTS:
+        if a.key == key:
+            return a
+    raise AgentError(f"no agent {key!r} is in the catalogue")
+
+
+def by_tier(tier: Tier) -> tuple[Agent, ...]:
+    return tuple(a for a in _AGENTS if a.tier is tier)
+
+
+# --------------------------------------------------------------------------------------------
+# The candidate universe (rule 9), with a verdict for every class.
+# --------------------------------------------------------------------------------------------
+
+_IN = ClassVerdict.IN_THE_MODEL
+_OUT = ClassVerdict.EXCLUDED
+_TODO = ClassVerdict.NOT_YET_ASSESSED
+
+CLASS_UNIVERSE: tuple[ClassEntry, ...] = (
+    ClassEntry(ModalityClass.SURGERY, _IN, "wide excision and bilateral neck dissection"),
+    ClassEntry(ModalityClass.RADIATION, _IN, "hypofractionated external beam, and boron neutron "
+                                              "capture as a near-future high-LET option"),
+    ClassEntry(ModalityClass.ELECTROPORATION, _IN, "electrochemotherapy and gene electrotransfer"),
+    ClassEntry(ModalityClass.HYPERTHERMIA, _IN, "microwave hyperthermia as a radiation adjunct"),
+    ClassEntry(ModalityClass.CYTOTOXIC, _IN, "carboplatin, concurrent with radiotherapy"),
+    ClassEntry(ModalityClass.ALKYLATOR, _IN, "oral temozolomide after a radiation course"),
+    ClassEntry(ModalityClass.TARGETED_SMALL_MOLECULE, _IN, "a MEK inhibitor, near future"),
+    ClassEntry(ModalityClass.ANTIANGIOGENIC, _IN, "toceranib, licensed in this species"),
+    ClassEntry(ModalityClass.METABOLIC, _IN, "amino-acid depletion or transporter blockade"),
+    ClassEntry(ModalityClass.ADC, _IN, "an anti-podoplanin conjugate, built in this species"),
+    ClassEntry(ModalityClass.CHECKPOINT, _IN, "caninised anti-PD-1, anti-PD-L1 and anti-CTLA-4"),
+    ClassEntry(ModalityClass.BISPECIFIC, _IN, "a CD3-engaging bispecific against CSPG4, near future"),
+    ClassEntry(ModalityClass.CELL_THERAPY, _IN, "CSPG4-directed CAR T cells, near future"),
+    ClassEntry(ModalityClass.VACCINE, _IN, "CSPG4 electrovaccination, the licensed tyrosinase DNA "
+                                            "vaccine, a cytokine-enhanced genetic vaccine, and "
+                                            "intratumoral CD40 ligand"),
+    ClassEntry(ModalityClass.CYTOKINE, _IN, "IL-12 gene electrotransfer, collagen-anchored IL-2 and "
+                                             "IL-12, and inhaled IL-15 for the lung"),
+    ClassEntry(ModalityClass.MACROPHAGE_ACTIVATOR, _IN, "a liposomal muramyl tripeptide"),
+    ClassEntry(ModalityClass.ONCOLYTIC, _IN, "intratumoral plant viral nanoparticles, near future"),
+    ClassEntry(ModalityClass.RADIONUCLIDE, _IN, "an in-situ vaccination radionuclide, near future"),
+    ClassEntry(ModalityClass.PHAGOCYTE_CHECKPOINT, _IN, "a SIRP-alpha decoy against canine CD47"),
+    ClassEntry(ModalityClass.COX2, _IN, "a licensed inhibitor against a target present in this "
+                                         "disease, carried with NO kill"),
+
+    ClassEntry(
+        ModalityClass.ANTIBODY, _OUT,
+        "EXCLUDED AS A STANDALONE KILL MECHANISM, and the reason is mechanistic rather than an "
+        "absence of canine data. A naked antibody kills by two arms and this ledger now has a route "
+        "defeating each, both of which operate WITH THE ANTIGEN FULLY DISPLAYED: the do-not-eat-me "
+        "signal switches off the phagocyte that the bound antibody recruits, and membrane complement "
+        "regulators, CD59 chiefly, block assembly of the membrane attack complex after complement is "
+        "correctly fixed. In human melanoma the correlation between CD59 level and resistance to "
+        "antibody-triggered lysis is r > 0.7 and CD59 is expressed in every melanocytic lesion "
+        "examined. KEPT AS A TARGETING MOIETY in three other classes, where the killing is done by "
+        "something the two shields do not block: a conjugated payload, an engaged T cell, or a "
+        "phagocyte whose off-switch has been removed. So the molecule stays and the mechanism goes.",
+        sources=("8569195", "26830059", "27856424")),
+    ClassEntry(
+        ModalityClass.TRANSPLANT, _OUT,
+        "EXCLUDED AS A KILL MECHANISM, and NOT for want of canine data: the canine infrastructure "
+        "exists, with 94 dogs transplanted after total body irradiation at one institution over ten "
+        "years and 15 more in a published autologous series. The reason is that the mechanism does "
+        "not act on this tumour. Transplant works by ABLATING AND RECONSTITUTING THE HAEMATOPOIETIC "
+        "COMPARTMENT, which cures a haematopoietic malignancy because the tumour lives in the "
+        "compartment being ablated. This tumour does not. The conditioning dose is of the order of "
+        "10 Gy to the whole body, an order of magnitude below what a mucosal melanoma deposit needs, "
+        "so the irradiation that is lethal to the marrow is not tumoricidal to the jaw; and the graft "
+        "supplies no effector against a non-haematopoietic solid tumour unless an allogeneic "
+        "graft-versus-tumour effect is invoked, for which there is no canine evidence in any solid "
+        "tumour. The cost is paid regardless: 7 of 94 dogs died before discharge, with marrow "
+        "depletion in every line and systemic fungal infection in three of the five examined. "
+        "WHAT IT IS GOOD FOR HERE, recorded because it is the useful half of this exclusion: it is "
+        "not a kill mechanism, it is a BUDGET EXPANDER. Marrow is one of this line's ten toxicity "
+        "axes and the measured concurrent carboplatin charge lands on it, so stem-cell rescue raises "
+        "the ceiling on the marrow axis rather than killing anything. That is the toxicity "
+        "re-allocation lever another line in this project named as its highest-value unworked item, "
+        "and it is scored in the toxicity module if it is scored anywhere.",
+        sources=("24467413", "38695516")),
+    ClassEntry(
+        ModalityClass.SANCTUARY_DELIVERY, _TODO,
+        "NOT YET ASSESSED, and named so the closure claim can be scoped honestly. Four routes belong "
+        "in it and none has been evaluated here: intra-arterial infusion through the maxillary artery "
+        "for the primary; focused-ultrasound opening of the blood-brain barrier for the central "
+        "nervous system deposits; an intravitreal depot for the eye, which matters because removing "
+        "the eye is off the table on every line in this project; and a depot or implant at the "
+        "surgical margin. The reason this is not yet urgent is in the access table rather than in "
+        "neglect: the effector that reaches the brain on this line is the lymphocyte, which crosses "
+        "under its own power, so a delivery device is not the first thing the central nervous system "
+        "needs. The eye is the site where it may be, and that is where the closing search goes next.",
+        sources=("34774225", "39978375")),
+)
+
+
+def class_universe() -> tuple[ClassEntry, ...]:
+    return CLASS_UNIVERSE
+
+
+_BARE_EXCLUSIONS = (
+    "no canine data", "not been studied in dogs", "no canine kill", "cannot be modelled",
+    "no data in dogs", "never been tried in dogs", "no dog data",
+)
+
+
+def validate() -> dict:
+    """Refuse a catalogue that cannot carry a closure claim."""
+    seen = {e.modality for e in CLASS_UNIVERSE}
+    missing = [c.name for c in ModalityClass if c not in seen]
+    if missing:
+        raise AgentError(f"the candidate universe does not account for {missing}; a closure claim "
+                         f"over a list that was never enumerated is worth nothing")
+    if len(seen) != len(CLASS_UNIVERSE):
+        raise AgentError("a modality class appears twice in the universe")
+
+    for e in CLASS_UNIVERSE:
+        if e.verdict is _OUT:
+            low = e.reason.lower()
+            for bare in _BARE_EXCLUSIONS:
+                if bare in low and "not for want of" not in low and "rather than an absence" not in low:
+                    raise AgentError(
+                        f"{e.modality.name}: excluded on absent canine data, which rule 13 forbids. "
+                        f"Derive a transfer or an outcome calibration and test with it.")
+
+    covered = {a.modality for a in _AGENTS}
+    for e in CLASS_UNIVERSE:
+        if e.verdict is _IN and e.modality not in covered:
+            raise AgentError(f"{e.modality.name} is recorded as in the model with no agent in it")
+        if e.verdict is not _IN and e.modality in covered:
+            raise AgentError(f"{e.modality.name} has an agent but is not recorded as in the model")
+
+    keys = [a.key for a in _AGENTS]
+    if len(keys) != len(set(keys)):
+        raise AgentError("duplicate agent key")
+
+    for a in _AGENTS:
+        for b in Barrier:
+            a.access(b)
+
+    return {
+        "modality classes": len(ModalityClass),
+        "in the model": sum(1 for e in CLASS_UNIVERSE if e.verdict is _IN),
+        "evaluated and excluded": sum(1 for e in CLASS_UNIVERSE if e.verdict is _OUT),
+        "not yet assessed": sum(1 for e in CLASS_UNIVERSE if e.verdict is _TODO),
+        "agents": len(_AGENTS),
+        "exists today": len(by_tier(Tier.EXISTS_TODAY)),
+        "near future": len(by_tier(Tier.NEAR_FUTURE)),
+        "charged in the toxicity gate": sum(1 for a in _AGENTS if a.charged_as),
+        "not yet charged": sum(1 for a in _AGENTS if not a.charged_as),
+    }
+
+
+def effectors_supplied() -> dict[Effector, tuple[str, ...]]:
+    return {e: tuple(a.key for a in _AGENTS if e in a.effectors) for e in Effector}
+
+
+def links_supplied() -> dict[Link, tuple[str, ...]]:
+    return {l: tuple(a.key for a in _AGENTS if l in a.supplies_links) for l in Link}
+
+
+def unopposed_escapes() -> dict[str, str]:
+    """Escape routes against which this catalogue supplies no answer at all.
+
+    Read from the escape ledger rather than from a list kept here, so a route added there shows up
+    here without anyone remembering to update a second place.
+    """
+    supplied_e = {e for e, ks in effectors_supplied().items() if ks}
+    supplied_l = {l for l, ks in links_supplied().items() if ks}
+    out: dict[str, str] = {}
+    for e in esc.all_escapes():
+        removed = set(e.breaks) | set(e.breaks_links)
+        if not removed:
+            continue
+        survives = (supplied_e - set(e.breaks)) | (supplied_l - set(e.breaks_links))
+        if not survives:
+            out[e.key] = "this route removes every effector and link the catalogue supplies"
+    return out
+
+
+def summary() -> dict:
+    return {
+        "validate": validate(),
+        "tiers": {t.name: tuple(a.key for a in by_tier(t)) for t in Tier if by_tier(t)},
+        "excluded_classes": {e.modality.name: e.reason[:200] + "..." for e in CLASS_UNIVERSE
+                             if e.verdict is _OUT},
+        "not_yet_assessed": {e.modality.name: e.reason[:200] + "..." for e in CLASS_UNIVERSE
+                             if e.verdict is _TODO},
+        "effectors_with_no_agent": [e.name for e, ks in effectors_supplied().items() if not ks],
+        "links_with_no_agent": [l.name for l, ks in links_supplied().items() if not ks],
+        "agents_not_yet_charged": [a.key for a in _AGENTS if not a.charged_as],
+        "unopposed_escapes": unopposed_escapes(),
+    }

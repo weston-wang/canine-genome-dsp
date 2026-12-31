@@ -181,8 +181,20 @@ _SITES: tuple[Site, ...] = (
          Status.OCCUPIED, Barrier.NONE, Level.CASES,
          "Caudal maxillary tumours extend to the retro-orbital region; caudal maxillectomy with "
          "ventral orbitectomy is a reported operation (51 dogs, oral tumours of all types).",
-         ("43162350", "32187017"), in_standard_rt_field=True,
-         note="The orbit is the socket, outside the globe: no ocular barrier applies."),
+         ("43162350", "32187017", "36947676"), in_jaw_resection=True, in_standard_rt_field=True,
+         note="The orbit is the socket, outside the globe: no ocular barrier applies. THE BUNDLING "
+              "CHECK WAS RUN ON THE EYE AND CAME BACK CLEAN, and the record of it belongs here: a "
+              "site row that holds a geometric barrier and a biological one at once scores as one "
+              "row under the harder argument, which would make every local modality read as unable "
+              "to reach the easy half. The eye is exactly the shape where that happens. It is "
+              "already two rows: this one, which the knife and the beam both reach, and the "
+              "intraocular compartment behind the blood-ocular barrier, which neither does. The "
+              "intraocular row was renamed from a key of `eye` so the separation is visible in the "
+              "name rather than only in the note, and a duplicate orbit row written while checking "
+              "was refused by this table's own guards, first for naming two tissues in one organ "
+              "field and then for reusing a key. `in_jaw_resection` is set here because ventral "
+              "orbitectomy is part of the cited caudal maxillectomy, which the first version of the "
+              "row left out."),
     Site("tumour_bed", "excision margin", "the cut edge left after surgery", Compartment.LOCAL,
          Status.OCCUPIED, Barrier.NONE, Level.SERIES,
          "Excision was incomplete in 19 of 70 curative-intent operations; local regrowth in 11 of 40 "
@@ -294,11 +306,21 @@ _SITES: tuple[Site, ...] = (
          Status.OCCUPIED, Barrier.BLOOD_BRAIN, Level.SERIES,
          "Spinal cord in 4 dogs (one at the cauda equina), examined only when signs pointed there, so "
          "this is a floor.", ("35692802",)),
-    Site("eye", "eye", "inside the eye", Compartment.SANCTUARY,
+    # THE EYE IS TWO ROWS, NOT ONE. Held as a single row it carried a GEOMETRIC barrier and a
+    # BIOLOGICAL one at once, and a row scored with the harder of the two makes every local modality
+    # read as unable to reach the easy half. The orbit is OUTSIDE the globe: perfused, no barrier, in
+    # the standard radiation field, and routinely resected with the caudal maxilla. Only the inside of
+    # the globe sits behind the blood-ocular barrier. Splitting them matters more here than elsewhere
+    # because removing the eye is off the table on every line in this project, so the row has to close
+    # by therapy and bundling hides which half the therapy has to reach.
+    Site("intraocular", "intraocular compartment", "inside the eye itself", Compartment.SANCTUARY,
          Status.OCCUPIED, Barrier.BLOOD_OCULAR, Level.CASES,
          "An ocular metastasis was among those resected during antibody treatment in the 39-dog stage "
          "IV series.", ("37296981",),
-         note="Removing the eye is off the table on every line: this row has to close by therapy."),
+         note="Removing the eye is off the table on every line: this row has to close by therapy. The "
+              "vitreous has NO secretory inflow, unlike spinal fluid, so its access figure sits below "
+              "the free fraction rather than near it, and the one effector with an unimpeded route "
+              "here is the lymphocyte, which crosses under its own power."),
     # ------------------------------------------------------------------ seeded by a procedure
     Site("trachea", "trachea", "windpipe", Compartment.IATROGENIC,
          Status.OCCUPIED, Barrier.NONE, Level.CASES,

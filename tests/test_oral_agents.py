@@ -1,0 +1,219 @@
+"""Tests for the agent catalogue. A closure claim is only as good as the candidate list it searched,
+so these check the UNIVERSE and the exclusion reasons, not just the agents that made it in."""
+from __future__ import annotations
+
+import dataclasses
+
+import numpy as np
+import pytest
+
+from canine_dsp import oral_agents as ag
+from canine_dsp import oral_escapes as esc
+from canine_dsp import oral_evidence as ev
+from canine_dsp import oral_growth as gr
+from canine_dsp.oral_escapes import Effector, Link
+from canine_dsp.oral_evidence import EventKind, Grade
+from canine_dsp.oral_sites import Barrier
+
+
+def test_the_catalogue_validates():
+    v = ag.validate()
+    assert v["modality classes"] == v["in the model"] + v["evaluated and excluded"] + v["not yet assessed"]
+    assert v["agents"] >= 25
+    assert v["near future"] >= 5
+
+
+def test_every_modality_class_carries_a_verdict_and_a_gap_raises():
+    """Rule 9: a closed claim over a list that was never enumerated is worth nothing."""
+    held = ag.CLASS_UNIVERSE
+    try:
+        ag.CLASS_UNIVERSE = held[:-1]
+        with pytest.raises(ag.AgentError):
+            ag.validate()
+    finally:
+        ag.CLASS_UNIVERSE = held
+    ag.validate()
+
+
+def test_an_exclusion_on_absent_canine_data_is_refused():
+    """Rule 13. A class goes only because its kill is contradicted, a named escape defeats it, or its
+    toxicity cannot be afforded."""
+    held = ag.CLASS_UNIVERSE
+    bad = ag.ClassEntry(
+        ag.ModalityClass.TRANSPLANT, ag.ClassVerdict.EXCLUDED,
+        "Excluded because there is no canine data for this modality in this disease and therefore no "
+        "kill rate can be established for it, which makes it impossible to model here at all.")
+    try:
+        ag.CLASS_UNIVERSE = tuple(e for e in held if e.modality is not ag.ModalityClass.TRANSPLANT) + (bad,)
+        with pytest.raises(ag.AgentError, match="absent canine data"):
+            ag.validate()
+    finally:
+        ag.CLASS_UNIVERSE = held
+    ag.validate()
+
+
+def test_a_bare_label_is_not_an_exclusion():
+    with pytest.raises(ag.AgentError):
+        ag.ClassEntry(ag.ModalityClass.ONCOLYTIC, ag.ClassVerdict.EXCLUDED, "does not work")
+
+
+def test_the_transplant_exclusion_names_a_mechanism_and_its_real_use():
+    e = next(x for x in ag.CLASS_UNIVERSE if x.modality is ag.ModalityClass.TRANSPLANT)
+    assert e.verdict is ag.ClassVerdict.EXCLUDED
+    low = e.reason.lower()
+    assert "haematopoietic compartment" in low, "the reason must be the mechanism, not the data"
+    assert "budget" in low, "the useful half of an exclusion belongs in the record"
+    assert e.sources
+
+
+def test_a_theoretical_agent_cannot_enter_the_catalogue():
+    with pytest.raises(ag.AgentError):
+        ag.Agent("ghost", "a mechanism nobody has shown anywhere", ag.ModalityClass.ONCOLYTIC,
+                 ag.Tier.THEORETICAL, (Effector.T_CELL,),
+                 kill_per_day=ag.T_CELL_KILL_IN_RESPONDERS, sources=("42247661",))
+
+
+def test_an_agent_with_no_kill_quantity_is_refused():
+    with pytest.raises(ag.AgentError, match="placeholder"):
+        ag.Agent("empty", "an agent with no rate", ag.ModalityClass.ONCOLYTIC,
+                 ag.Tier.EXISTS_TODAY, (Effector.T_CELL,), sources=("42247661",))
+
+
+def test_an_assumed_kill_cannot_carry_a_closure():
+    bad = ev.Input("probe_assumed_kill", "a probe", ev.point(0.1), Grade.ASSUMED, register=False)
+    with pytest.raises(ag.AgentError, match="assumed"):
+        ag.Agent("guess", "an agent with an assumed rate", ag.ModalityClass.ONCOLYTIC,
+                 ag.Tier.EXISTS_TODAY, (Effector.T_CELL,), kill_per_day=bad, sources=("42247661",))
+
+
+def test_a_near_future_agent_must_state_its_path_to_the_dog():
+    with pytest.raises(ag.AgentError, match="path to the dog"):
+        ag.Agent("someday", "a near-future agent with no path", ag.ModalityClass.BISPECIFIC,
+                 ag.Tier.NEAR_FUTURE, (Effector.T_CELL,),
+                 kill_per_day=ag.BISPECIFIC_ENGAGER_KILL, sources=("34497115",))
+    for a in ag.by_tier(ag.Tier.NEAR_FUTURE):
+        assert len(a.path_to_the_dog) > 100, a.key
+        assert a.sources, a.key
+
+
+def test_every_effector_and_every_chain_link_has_at_least_one_agent():
+    """The mirror of the escape audit: a route against an effector no agent supplies is as wrong as an
+    effector with no route against it. The CDK4/6 inhibitor was added because this check found it."""
+    assert [e.name for e, ks in ag.effectors_supplied().items() if not ks] == []
+    assert [l.name for l, ks in ag.links_supplied().items() if not ks] == []
+
+
+def test_no_escape_route_removes_everything_the_catalogue_supplies():
+    assert ag.unopposed_escapes() == {}
+
+
+def test_the_engager_supplies_the_links_that_mhc_loss_breaks():
+    """MHC class I loss zeroes every exists-today T-cell agent. The engager is the mechanistically
+    correct answer because the construct supplies the synapse."""
+    route = esc.escape("mhc1_loss")
+    engager = ag.agent("cspg4_bispecific_engager")
+    assert Link.MHC_I in route.breaks_links
+    assert Link.MHC_I in engager.supplies_links
+    for a in ag.by_tier(ag.Tier.EXISTS_TODAY):
+        assert Link.MHC_I not in a.supplies_links, f"{a.key} cannot answer MHC loss"
+
+
+def test_the_phagocyte_class_answers_the_route_that_created_it():
+    route = esc.escape("cd47_dont_eat_me")
+    a = ag.agent("cd47_blockade")
+    assert Effector.MACROPHAGE in route.breaks
+    assert Effector.MACROPHAGE in a.effectors
+    assert a.modality is ag.ModalityClass.PHAGOCYTE_CHECKPOINT
+    assert "CSPG4" in a.note and "PODOPLANIN" in a.note, "the partner-antibody test must be recorded"
+
+
+def test_an_antibody_sees_two_orders_of_magnitude_less_brain_than_an_oral_drug():
+    """And the lymphocyte crosses under its own power, which is why the brain is not automatically a
+    sanctuary here. Keeping those three apart is the point of having three rows."""
+    anti = ag.ANTIBODY_BRAIN.central
+    small = ag.SMALL_MOLECULE_BRAIN.central
+    cell = ag.LYMPHOCYTE_ANYWHERE.central
+    assert anti < small / 20
+    assert cell > small
+    assert ag.LYMPHOCYTE_ANYWHERE.dist.interval(0.9998)[0] >= 0.5 - 1e-9, "declared a FLOOR at 0.5"
+
+
+def test_a_metabolic_dependency_reaches_every_compartment_for_a_stated_reason():
+    for b in Barrier:
+        a = ag.ACCESS_BY_EFFECTOR[Effector.METABOLIC][b]
+        value = a if isinstance(a, float) else (
+                a.central if isinstance(a, ev.Input) else a.median)
+        assert value == pytest.approx(1.0), b
+    agent = ag.agent("metabolic_depletion")
+    assert "NEVER HAS TO ARRIVE" in agent.responder_fraction.transfer.justification
+
+
+def test_a_local_agent_reaches_nothing_behind_a_barrier():
+    knife = ag.agent("wide_excision")
+    assert knife.local_only
+    assert knife.access(Barrier.NONE) == 1.0
+    assert knife.access(Barrier.BONE) == 1.0
+    assert knife.access(Barrier.BLOOD_BRAIN) == 0.0
+    assert knife.access(Barrier.BLOOD_OCULAR) == 0.0
+
+
+def test_an_outcome_calibrated_kill_moves_with_the_growth_bar():
+    """It is derived FROM the bar, so it can never be read as an independent measurement of the drug."""
+    rng = np.random.default_rng(5)
+    before = float(np.median(ag.kill_from_time_ratio(rng, 20_000, 2.0)))
+    held = gr.RESIDUAL_CELLS.dist
+    try:
+        object.__setattr__(gr.RESIDUAL_CELLS, "dist", ev.loguniform(1.0, 1e3))
+        after = float(np.median(ag.kill_from_time_ratio(np.random.default_rng(5), 20_000, 2.0)))
+    finally:
+        object.__setattr__(gr.RESIDUAL_CELLS, "dist", held)
+    assert after > before
+
+
+def test_a_time_ratio_below_one_is_refused():
+    with pytest.raises(ag.AgentError):
+        ag.kill_from_time_ratio(np.random.default_rng(1), 100, 0.8)
+
+
+def test_a_population_kill_is_not_an_in_responder_kill():
+    """Reporting the second as the first is how an agent that works in a sixth of dogs comes to look
+    like an agent that works."""
+    a = ag.agent("anti_pd1_antibody")
+    assert a.responder_fraction is not None and a.kill_per_day is not None
+    assert a.responder_fraction.central < 0.25
+    assert a.kill_per_day.central > ag.gr.bar()["median_per_day"] * 0.9
+
+
+def test_the_vaccine_whose_benefit_is_contested_is_drawn_from_no_effect_upward():
+    a = ag.agent("tyrosinase_dna_vaccine")
+    assert a.time_ratio.dist.kind == "uniform" and a.time_ratio.dist.a == pytest.approx(1.0), \
+        "a contested benefit must be able to draw NO EFFECT AT ALL, so its prior starts at 1.0"
+    assert "HISTORICAL" in a.time_ratio.derivation
+
+
+def test_rows_with_an_unpublished_denominator_say_so(): 
+    """A Beta fitted to a denominator nobody published is a fabricated one. Where the record read has
+    no denominator the row says so instead of inventing one."""
+    named = [i for i in ev.registry().values() if "DENOMINATOR NOT PUBLISHED" in i.population]
+    assert named, "at least two rows in this catalogue are in that position"
+    for i in named:
+        assert i.dist.kind in ("uniform", "point"), i.name
+
+
+def test_every_agent_cites_registered_sources_and_is_charged_or_declared_uncharged():
+    from canine_dsp.oral_sources import cite
+    from canine_dsp import oral_toxicity as tox
+    for a in ag.all_agents():
+        for k in a.sources:
+            cite(k)
+        if a.charged_as:
+            assert tox.charges_for(a.charged_as), a.key
+        else:
+            assert a.tier is ag.Tier.NEAR_FUTURE, \
+                f"{a.key} exists today and must be charged before it enters a scored programme"
+
+
+def test_the_catalogue_is_a_scope_statement_not_a_closure():
+    s = ag.summary()
+    assert s["not_yet_assessed"], "a claim is scoped by what is outside it"
+    assert "SANCTUARY_DELIVERY" in s["not_yet_assessed"]

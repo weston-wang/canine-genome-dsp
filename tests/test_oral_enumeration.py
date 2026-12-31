@@ -276,7 +276,7 @@ def test_routes_without_a_counted_rate_each_state_what_stands_behind_the_number(
     assert bases, "every route has a counted share, which would be surprising; check the view"
     for k, basis in bases.items():
         assert basis.strip(), f"{k} has no prevalence and no stated basis"
-        head = basis.split()[0].rstrip(",:")
+        head = basis.split()[0].rstrip(",:.")
         assert head in ("MEASURED", "DERIVED", "TRANSFERRED", "SWEPT", "NOT"), (
             f"{k}: the basis must open with how the number is obtained, got {head!r}")
         esc.escape(k)
