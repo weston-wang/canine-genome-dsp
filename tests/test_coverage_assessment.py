@@ -36,25 +36,30 @@ def test_the_canine_hs_measured_set_is_exactly_the_position_independent_and_dire
     assert "DROPPED" in e8.closing_agent or "dropped" in e8.key_number_status.lower()
 
 
-def test_the_ten_year_arm_is_model_derived_and_conditional_on_mtap():
-    """Escape 12 (PRMT5i maintenance) is now MODEL-DERIVED (kill computed by pkpd from grounded
-    inputs), but its closure stays conditional on MTAP-deleted status -- not a bare assumption,
-    and not an unqualified measurement."""
+def test_the_ten_year_arm_is_model_derived_and_its_prevalence_is_modelled_not_gated():
+    """Escape 12 (PRMT5i maintenance) is MODEL-DERIVED: the kill is computed by pkpd from grounded
+    inputs, and as of 2026-12-31 the prevalence of the dependency it needs is a SWEPT PRIOR rather
+    than a pending stain. Wes: "I don't want test based module". The arm's availability is a modelled
+    share and the line's verdict is reported identically with it present and absent."""
     e12 = next(c for c in cov.COVERAGE if c.escape_number == 12)
     assert e12.backing is cov.Backing.MODEL_DERIVED
     assert e12.backing.is_evidence_backed
     assert cov.model_derived() == [e12]
-    # the MTAP falsifier must remain the named gate
-    assert "MTAP" in e12.decisive_experiment
+    # The arm is still about MTAP; what changed is that nothing waits on a test to find out.
     assert "MTAP" in e12.key_number_status
+    assert "NOT AN EXPERIMENT" in e12.decisive_experiment
+    assert "modelled" in e12.decisive_experiment
 
 
-def test_decisive_experiments_are_offered_and_deduplicated():
+def test_no_branch_defers_to_an_unperformed_stain_assay_or_scan():
+    """The inverse of the assertion this test used to make. It used to require that the MTAP stain
+    remain the named cheapest falsifier; that is exactly what the project asked be removed."""
     experiments = cov.decisive_experiments()
     assert experiments  # non-empty
     assert len(experiments) == len(set(experiments))
-    # the cheapest falsifier -- the MTAP stain -- must be among them
-    assert any("MTAP" in x for x in experiments)
+    joined = " ".join(experiments).lower()
+    assert "immunohistochemistry stain on archived" not in joined
+    assert "cheapest falsifier" not in joined
 
 
 def test_honest_statement_names_residuals_not_just_closure():

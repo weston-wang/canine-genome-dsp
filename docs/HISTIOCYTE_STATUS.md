@@ -4631,3 +4631,48 @@ What is missing is the derivation, not the evidence. The numerators and denomina
 recorded, the organ each event belongs to is settled, and the one confounded numerator is identified
 above. What does not exist in code is the pooled per-organ load that would let the survivability gate
 read those rates directly instead of reading one aggregate figure plus a secondary charge.
+
+---
+
+## 2026-12-31 (later) — The last test-gated branch removed, and a reference error it was hiding
+
+Wes: *"I don't want test based module."* The one remaining item in this line that deferred to an
+unperformed test was the reserve arm written as conditional on an MTAP immunostain. It is now a swept
+prior (`src/canine_dsp/core/stain_prior.py`, report section 0p). Removing the gate required
+re-fetching the paper behind its prevalence figure, and **both halves of the sentence in the record
+were wrong.**
+
+**The citation pointed at the wrong field.** The record cited PMID 21341759 for "≤62.8% region-level
+CFA11q16 deletion". That PMID is a molecular-dynamics study of graphene nanostructures on carbon
+nanotubes. The real source is Hedan 2011, PMID 21615919, array CGH of 104 canine histiocytic sarcomas.
+The figure is right; the pointer was to another subject. This survived every previous reference pass
+because those passes check that a cited source exists and is on topic, and nothing in the audit layer
+compares a citation's subject with the claim it supports. **Worth a sweep of the other two lines for
+the same class of error: a real PMID attached to the wrong claim.**
+
+**The figure was an upper bound about an order of magnitude above the quantity it was used for.**
+62.8% is deletion of the segment at any zygosity. The synthetic lethality needs **both copies gone**.
+In the same paper, of 46 deletion-positive cases examined for loss of heterozygosity, **only two had
+ratios consistent with homozygous loss**, confirmed by FISH. Two of 46 is 4.3%. The record was
+carrying 62.8% under a label that said "upper bound" and was therefore technically true, which is how
+it passed. A true upper bound an order of magnitude above the thing it bounds is not useful, and
+reading it as the prevalence is the mistake it invites.
+
+**The prior spans the bracket, because the two ends are biased in opposite directions.** 4.3% is
+biased low: array calls of homozygous loss are diluted by normal tissue in the biopsy, and the same
+paper shows its array understating involvement elsewhere (of 11 cases with no apparent loss, 6 still
+showed loss of heterozygosity nearby). 62.8% is biased high: it counts hemizygous loss, and more than
+half the deletions in that cohort exceeded 30 Mb. The dilution factor is pinned by the ratio of the
+ceiling to the called rate rather than chosen, so the prior cannot put mass above the ceiling. The
+dependency lands in a **minority** of cases.
+
+**What the stain was ever going to decide: nothing.** The reserve arm is not in the programme of
+record — it is held against loss of a different tumour suppressor, and every site margin and route
+verdict in this line is computed without it. The verdict is identical with the arm present and absent.
+For as long as the record read "gated on an unrun stain" it implied the stain was load-bearing; it was
+not. What it was actually doing was carrying a prevalence figure roughly nine times too high into a
+reserve described as available to most animals.
+
+**Nothing else in this line now defers to a test.** Remaining mentions of assays are of the form "an
+assay would only confirm what is already modelled". Two regression tests that *required* the gate to
+exist have been inverted to assert the opposite. 566 tests pass.

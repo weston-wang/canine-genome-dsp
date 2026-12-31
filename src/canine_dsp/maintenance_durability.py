@@ -99,8 +99,19 @@ class Site:
 # Continuous-maintenance tiers. Only MTAP and the MAPK majority have a grounded kill rate in pkpd;
 # the dependency tiers carry no derived margin until an IC50 + Cmax is measured.
 TIERS: tuple[GenotypeTier, ...] = (
-    GenotypeTier("MTAP deleted", "<=62.8% (region-level CFA11q16 deletion, PMID 21341759; "
-                 "upper bound on MTAP-null -- the stain is still the gate)",
+    GenotypeTier("MTAP deleted",
+                 "MODELLED, NOT GATED ON A STAIN (2026-12-31, core/stain_prior.py). The old entry "
+                 "read '<=62.8% region-level CFA11q16 deletion, PMID 21341759; upper bound on "
+                 "MTAP-null -- the stain is still the gate', and BOTH HALVES WERE WRONG. PMID "
+                 "21341759 is a molecular-dynamics paper on graphene nanostructures; the real source "
+                 "is Hedan 2011, PMID 21615919, aCGH of 104 canine histiocytic sarcomas. And 62.8% "
+                 "counts deletions of ANY ZYGOSITY, whereas this synthetic lethality needs BOTH "
+                 "copies gone: in the same paper only 2 of 46 deletion-positive cases had ratios "
+                 "consistent with homozygous loss, confirmed by FISH. The prior now spans 2/46 "
+                 "(biased LOW by stromal dilution) to the 62.8% ceiling (biased HIGH by counting "
+                 "hemizygous loss) and is swept. The dependency sits in a MINORITY of cases, and "
+                 "the verdict is reported identically with this arm present and absent, because it "
+                 "is a reserve and no site margin anywhere in this line is computed with it",
                  "SYSTEMIC SITES, by reported response rate: MAT2A inhibitor FIRST (IDE397 class -- "
                  "38% PR squamous NSCLC, 30% urothelial, molecular response in 81% of heavily "
                  "pre-treated patients) ahead of PRMT5 inhibition (AMG 193 ORR 21.4%, n=80, median "

@@ -1524,6 +1524,85 @@ else in the ledger is close behind it.
 
 ---
 
+## 0p. The last test-gated branch, replaced by a model, and the number it was hiding
+
+Wes, 2026-12-31: *"I don't want test based module."* One item in this line still deferred to an
+unperformed test. The reserve arm that exploits loss of a particular tumour-suppressor locus was
+written as conditional on an immunostain nobody has run, and several places in the record read, in
+effect, **"decidable once the stain is run"**. That is the thing this project has repeatedly said not
+to do. The gate is gone. What replaces it is a prior drawn from what has actually been measured in
+this tumour, swept, with the verdict reported both with the arm present and with it absent.
+
+Replacing the gate meant re-fetching the paper behind the prevalence figure, and **both halves of the
+sentence in the record turned out to be wrong.**
+
+### The citation pointed at the wrong paper entirely
+
+The record read "≤62.8% region-level CFA11q16 deletion, PMID 21341759". **PMID 21341759 is a
+molecular-dynamics study of graphene nanostructures self-assembling on carbon nanotubes.** It has
+nothing to do with dogs, cancer, or biology. The real source for the figure is Hedan 2011 (PubMed,
+[PMID 21615919](https://doi.org/10.1186/1471-2407-11-201)), array comparative genomic hybridisation of
+104 spontaneous canine histiocytic sarcomas. The number itself is correct; the pointer was to another
+field. Every previous reference pass checked that a cited source exists and is on topic, and this one
+exists — it is simply a different subject, and nothing in the audit layer compares a citation's
+subject with the claim it supports.
+
+### The figure was an upper bound roughly an order of magnitude above the quantity it was being used for
+
+This is the finding that matters. 62.8% of cases carry deletion of the chromosomal segment containing
+the locus. But **the synthetic lethality this arm depends on needs both copies gone.** With one allele
+left, the cell still makes the enzyme, the substrate never accumulates, and the dependency never
+appears at all. In the same paper, 46 cases carrying that deletion were examined for loss of
+heterozygosity, and **only two had ratios consistent with homozygous loss**, confirmed by fluorescence
+in situ hybridisation. Two of 46 is 4.3%.
+
+So the record was carrying 62.8% where the relevant quantity is nearer 4%, under a label that said
+"upper bound" and was therefore technically true. **A true upper bound an order of magnitude above the
+thing it bounds is not a useful statement, and reading it as the prevalence is the mistake it
+invites.**
+
+### What the prior is, and why a sweep rather than a point
+
+The two ends of the bracket are biased in opposite directions, which is exactly what makes this a
+sweep rather than a correction to a smaller number:
+
+* **4.3% is biased low.** A one-megabase array call of homozygous loss is diluted by any normal tissue
+  in the biopsy, and admixed stroma pulls the ratio back toward balance. The same paper shows its own
+  array understating involvement elsewhere: of 11 cases with *no* apparent loss of the region, 6 still
+  showed loss of heterozygosity near the locus.
+* **62.8% is biased high**, because it counts every zygosity, and more than half of the deletions in
+  that cohort exceeded 30 megabases — large regional losses rather than focal homozygous ones.
+
+The prior is a Beta posterior on the two-of-46 observation multiplied by a dilution factor drawn
+log-uniformly up to the ceiling. The factor is **not a free parameter**: it is pinned by the ratio of
+the ceiling to the called rate, so the prior cannot put mass above 62.8% — a locus cannot be
+homozygously deleted without being deleted. Co-deletion of the neighbouring gene is swept from 0.70 to
+1.00 rather than set to one. The result is that **the dependency sits in a minority of cases**, not in
+most of them.
+
+### What the stain was ever going to decide: nothing, and that is the second finding
+
+The reserve arm **is not in the programme of record.** It is held in reserve against loss of a
+different tumour suppressor, and every site margin and route verdict in this line is computed without
+it. So the verdict is **identical with the arm present and with it absent**, and the stain could never
+have moved the answer — only labelled whether a reserve exists for a minority of animals.
+
+That is worth stating plainly, because for as long as the line read "gated on an unrun stain" it
+implied the stain was load-bearing. It was not. What it was doing was carrying a prevalence figure
+nine times too high into a reserve described as available to most animals, when the modelling says it
+is available to a minority.
+
+### Nothing else in this line defers to a test
+
+Every remaining mention of an assay in the record is now of the form "an assay would only confirm what
+is already modelled", which is a statement about redundancy rather than a gate. The two regression
+tests that *required* the stain gate to exist — one asserting the stain "must remain the named gate",
+the other that it "must be among" the decisive experiments — have been inverted to assert the
+opposite. Languages searched: **English, Japanese, Chinese and Korean**; no non-English source reports
+zygosity at this locus in this tumour in any species.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

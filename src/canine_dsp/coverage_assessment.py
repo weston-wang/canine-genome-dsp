@@ -194,12 +194,16 @@ COVERAGE: tuple[EscapeCoverage, ...] = (
         f"{pkpd.PARAMS['tng908'].min_access_to_close():.3f} unbound CNS access -- so potency is NOT "
         "the constraint (GI50 <10 nM, human MTAP-null; transferred to dog on PRMT5 99.37% ortholog "
         "identity, sequence_conservation). What remains: the drug must be brain-penetrant (TNG908 "
-        "was designed so) and dosed continuously, and -- the one hard gate -- the tumour must be "
-        "MTAP-DELETED, or synthetic lethality does not apply. So the KILL is model-derived; the "
-        "arm is conditional on the MTAP-status falsifier, and >10-year DURABILITY is a further "
-        "claim beyond single-cell kill.",
-        "One MTAP immunohistochemistry stain on archived tumour tissue (the cheapest falsifier); "
-        "then confirm canine PRMT5i CNS penetration exceeds the tiny modelled threshold.",
+        "was designed so) and dosed continuously, and the tumour must carry HOMOZYGOUS loss of "
+        "MTAP, or synthetic lethality does not apply. THAT IS NO LONGER WRITTEN AS A GATE "
+        "(2026-12-31): it is a swept prior, bracketed by 2 of 46 measured homozygous calls below and "
+        "the 62.8% regional-deletion ceiling above (Hedan 2011, PMID 21615919), and it lands in a "
+        "MINORITY of cases rather than most of them. See core/stain_prior.py. So the KILL is "
+        "model-derived, the arm's AVAILABILITY is a modelled share rather than a pending result, and "
+        ">10-year DURABILITY is a further claim beyond single-cell kill.",
+        "NOT AN EXPERIMENT. The share of cases carrying the dependency is modelled and swept, and the "
+        "line's verdict is reported identically with this reserve present and absent, because no site "
+        "margin is computed with it.",
         Provenance.DERIVED,
     ),
 )
@@ -310,9 +314,11 @@ MAINTENANCE_TIERS: tuple[MaintenanceTierCoverage, ...] = (
         "The MTAP-deletion -> PRMT5-dependency synthetic lethality is validated in human "
         "MTAP-deleted cancers (the basis of the TNG908/TNG462 phase I/II programs); the cell "
         "cannot reroute around a homozygous deletion.",
-        "No canine-HS data at all: PRMT5i potency and canine CNS penetration are both unmeasured, "
-        "and the tumour must first be confirmed MTAP-deleted (one IHC stain -- the cheapest "
-        "falsifier in the project).",
+        "No canine-HS data at all: PRMT5i potency and canine CNS penetration are both unmeasured. "
+        "The dependency's prevalence is MODELLED rather than awaiting a stain (core/stain_prior.py) "
+        "and sits in a minority of cases, because homozygous loss is what the synthetic lethality "
+        "needs and only 2 of 46 deletion-positive canine cases showed it (Hedan 2011, PMID "
+        "21615919).",
         "human MTAP-deleted cancers, phase I/II (repo: core.breed_wide_durability)",
         Provenance.TRANSFERRED,
     ),
@@ -382,13 +388,15 @@ def honest_coverage_statement() -> str:
         f"liposomal clodronate, PMID 19760220; NF-kB/parthenolide, premise contested), "
         f"{t['MEASURED_OTHER']} transferred from another disease/species (PI3K, HCQ), "
         f"{t['MODEL_DERIVED']} model-derived from grounded inputs (the PRMT5i ten-year arm: kill "
-        f"closes at trivial CNS access per pkpd, conditional on MTAP-deleted status), and "
+        f"closes at trivial CNS access per pkpd, with homozygous MTAP loss a swept prior rather "
+        f"than a gate), and "
         f"{t['STRUCTURAL']} resting on a mechanism/design argument (persister schedule; dropping "
         f"the alkylator class). {t['ASSUMED']} escapes now rest on a bare assumption. What remains "
         f"genuinely open is not WHETHER each escape is addressed but the QUANTITATIVE residuals: "
         f"per-day kill rates need canine Cmax to be fully derived (only cobimetinib has both), CNS "
         f"delivery/access is unmeasured, the 0.055/day growth bar is a placeholder, and the ten-year "
-        f"arm is gated on MTAP status. Cheapest decisive test: {decisive_experiments()[-1]}"
+        f"reserve arm applies to a MODELLED MINORITY of cases rather than being gated on a stain "
+        f"(core/stain_prior.py). No branch of this line now defers to an unperformed test."
     )
 
 

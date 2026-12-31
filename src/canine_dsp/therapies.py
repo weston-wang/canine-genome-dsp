@@ -507,8 +507,11 @@ THERAPIES: tuple[Therapy, ...] = (
         "CDK4/6i to fit). Its marrow budget (0.35) is an unmeasured ordinal guess "
         "on which the entire 10-year arm rides.",
         "modelled IC50 500 nM, max_kill 0.12/day; brain access requirement "
-        "~0.69-0.89 (4.6x trametinib); gated on an unrun somatic MTAP copy-number "
-        "assay (Shearin GWAS locus is germline, wrong breed).",
+        "~0.69-0.89 (4.6x trametinib). NO LONGER GATED ON AN UNRUN ASSAY (2026-12-31): the "
+        "availability of this arm is now a swept prior over homozygous loss of the locus, bracketed "
+        "by 2 of 46 measured homozygous calls below and the 62.8% regional-deletion ceiling above "
+        "(Hedan 2011, PMID 21615919) -- see core/stain_prior.py. The Shearin GWAS locus remains "
+        "germline and the wrong breed, which is why it is not used as the prior.",
     ),
     Therapy(
         "TNG908",
