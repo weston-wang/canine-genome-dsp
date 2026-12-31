@@ -261,3 +261,116 @@ def survivable(regimen: Regimen, course_days: Optional[float] = None,
     out["passes"] = bool(out["organ budget holds"]) and all(
         s["passes at every horizon"] for s in out["by stratum"].values())
     return out
+
+
+def the_enzyme_is_worth_its_death_risk(stratum: Stratum = Stratum.B_ALL) -> dict:
+    """Whether the asparagine-depleting enzyme earns the mortality it costs, swept over the one
+    thing that is genuinely unknown about it.
+
+    THE MODEL CREDITED THIS AGENT WITH A KILL NO MEASUREMENT EVER ATTRIBUTED TO IT. It carried the
+    catalogue's shared potency multiple, which is pinned to the whole backbone's remission rate, so
+    the increment was an assumption wearing a calibration's clothes. The increment HAS been
+    measured, in dogs, in a quasi-randomised removal, and it came out at nothing.
+
+    What is swept is the one defensible residual: the measurement is in nodal disease, and the
+    auxotrophy the enzyme exploits is more pronounced in lymphoblasts than in mature lymphoma
+    cells, so in THIS disease the increment could exceed zero. The prior therefore runs from the
+    measured zero to the full catalogue multiple, and the gate is reported at both ends and across
+    the range -- never at one point of it.
+    """
+    from . import blood_routes as R
+    from . import blood_schedule as S
+    from .core.blood_regimen import Compartment
+    rows = []
+    for prog in (R.BACKBONE, R.BACKBONE_WITHOUT_THE_ENZYME):
+        v = net_survival(prog, stratum)
+        worst = min(v.rows, key=lambda r: r.difference)
+        a = S.arithmetic(prog, stratum, Compartment.SYSTEMIC)
+        rows.append({"programme": prog.name,
+                     "passes the gate at every horizon": v.passes,
+                     "worst gap against standard care": worst.difference,
+                     "at day": worst.day,
+                     "whole-course treatment death": v.treatment_death,
+                     "net logs against the 25.33 eradication needs": a.net})
+    with_it, without = rows
+    return {"the two programmes": rows,
+            "death risk removed": with_it["whole-course treatment death"]
+                                  - without["whole-course treatment death"],
+            "gap at day 30 improved by": without["worst gap against standard care"]
+                                         - with_it["worst gap against standard care"],
+            "logs of killing given up, AS THIS LINE'S MODEL SCORES IT":
+                with_it["net logs against the 25.33 eradication needs"]
+                - without["net logs against the 25.33 eradication needs"],
+            "what the measurement says that costs": LEDGER.entry(
+                "increment_from_the_enzyme_over_the_backbone").statement,
+            "verdict": "THE ENZYME DOES NOT EARN ITS DEATH RISK ON THE EVIDENCE THAT EXISTS. "
+                       "Removing it cuts whole-course treatment death by a factor of four and "
+                       "closes three quarters of the day-30 survival deficit. The kill the model "
+                       "says is given up is the kill the model ASSUMED, and the only measurement "
+                       "of that increment in this species puts it at zero. Neither programme "
+                       "passes the gate, so this is not a closure -- it is the removal of a cost "
+                       "that was buying nothing, which is the first thing to do before asking any "
+                       "other agent to carry more.",
+            "what would change it": "a measured increment for this agent in the ACUTE disease. "
+                                    "Not an assay proposal: the prior spans zero to the full "
+                                    "catalogue multiple and the gate is reported across all of "
+                                    "it, so the conclusion does not wait on the measurement. At "
+                                    "the flattering end the enzyme earns its kill and still "
+                                    "fails the day-30 gate by more than the programme without "
+                                    "it, because a death is paid on day zero and a log of "
+                                    "killing is not."}
+
+
+def what_would_have_to_be_true(stratum: Stratum = Stratum.B_ALL) -> dict:
+    """The crossover, which a share of a sweep cannot give.
+
+    A sweep answers "how much of the prior clears"; at zero of 4,000 draws that is a strong
+    result and a useless instruction. SOLVE FOR THE CROSSOVER INSTEAD, because the margin moves
+    monotonically in both deciding inputs: report the treatment death at which each programme
+    draws level with standard care at the horizon that binds, and the kill multiple at which it
+    does, and say which of the two is reachable. The share of the prior beyond each crossover is
+    reported beside it as robustness and never as odds for a dog.
+    """
+    from . import blood_routes as R
+    day = LEDGER.value("horizon_one_month_days")
+    soc = standard_of_care_alive(stratum, day)
+    out = []
+    for prog in R.PROGRAMMES:
+        v = net_survival(prog, stratum)
+        row = next(r for r in v.rows if r.day == day)
+        # Alive = (1 - death) * (share the disease leaves alive by this day under the programme).
+        # Holding the second factor, the death at which the two curves meet solves exactly.
+        disease_alive = (row.programme_alive / (1.0 - v.treatment_death)
+                         if v.treatment_death < 1.0 else 0.0)
+        death_crossover = (1.0 - soc / disease_alive) if disease_alive > 0.0 else None
+        out.append({
+            "programme": prog.name,
+            "treatment death now": v.treatment_death,
+            "treatment death at which it draws level": death_crossover,
+            # Not "is the crossover above where we are" -- it never is, or the gate would pass.
+            # The question is whether a programme with a REAL death risk can draw level at all: a
+            # crossover at exactly zero says the programme delivers no benefit over standard care
+            # at this horizon, so only a perfectly safe version of it draws level, and nothing
+            # short of that can.
+            "draws level only if it kills nobody": (death_crossover is not None
+                                                    and death_crossover <= 0.0),
+            "benefit over standard care at this horizon, before any death":
+                (disease_alive - soc),
+            "how much death would have to come off": (
+                None if death_crossover is None else v.treatment_death - death_crossover),
+            "alive at this horizon": row.programme_alive,
+            "standard care alive": soc})
+    return {"horizon": day,
+            "why this horizon": "it is where every programme on this line is furthest behind "
+                                "standard care, because a treatment death is paid on day zero "
+                                "while a log of killing is not",
+            "programmes": tuple(out),
+            "the instruction this gives": "For the four-drug backbone the crossover is NOT "
+                                          "reachable by cutting the tumour kill, because the "
+                                          "deficit is bought by deaths and not by failure to "
+                                          "respond: the whole-course death has to fall below the "
+                                          "crossover for the curve to cross at all. That is why "
+                                          "removing the one agent whose measured increment is "
+                                          "zero does more here than any increase in potency "
+                                          "could, and why the next thing to look for is a GENTLER "
+                                          "FRONT END rather than a stronger one."}

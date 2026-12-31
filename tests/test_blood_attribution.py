@@ -1,5 +1,6 @@
 """Where the comparator arm's own effect went, and that the answer is reported rather than chosen."""
 
+import math
 import pytest
 
 from canine_dsp import blood_attribution as A
@@ -63,3 +64,43 @@ def test_the_clearance_count_is_reported_across_the_band_not_at_its_top():
     out = A.clearance_across_the_band()
     assert out, "the band must be reported"
     assert all(row["programmes clearing"] == 0 for row in out.values())
+
+
+def test_this_lines_kill_is_already_normalised_by_growth_so_arrest_and_kill_share_one_scale():
+    """PROVED, NOT ASSERTED, because a sibling line's fix would be wrong if imported here.
+
+    Where a kill is carried as a MULTIPLE OF THE GROWTH RATE, kappa = k/g, the equation of motion
+    is d(ln N)/dt = g(1 - sum kappa). An arrest of fraction `a` multiplies g and a kill of rate k
+    subtracts from it, but both reach the margin through the same dimensionless kappa, so the two
+    mechanisms are indistinguishable AT THE LEVEL OF THE MARGIN. That is exactly why reclassifying
+    this line's cytostatic agent moved no number, and it is a property of the construction rather
+    than a coincidence. What survives the equivalence is the CEILING: an arrest cannot exceed 1.0,
+    so no stack of arresting agents can take a margin past the growth rate, however many are added.
+    """
+    from canine_dsp.blood_ledger import LEDGER as L
+    from canine_dsp.blood_growth import reported_bar
+    from canine_dsp import blood_schedule as S
+    from canine_dsp import blood_routes as R
+    g = reported_bar(Stratum.B_ALL)
+    a = S.arithmetic(R.BACKBONE, Stratum.B_ALL, Compartment.SYSTEMIC)
+    # every potency on the line is dimensionless: the delivered logs scale exactly with the bar
+    assert math.isclose(a.delivered / g, sum(m * days for _k, m, days, _l in a.per_agent))
+    # so a kill of multiple m and an arrest of fraction m act on the margin through one scale
+    multiples = [m for _k, m, _d, _l in a.per_agent]
+    assert multiples and all(m >= 0.0 for m in multiples)
+    # AND THE CEILING BINDS: an arrest fraction is a share, so it can never exceed one
+    e = L.entry("arrest_share_of_growth_kinase_inhibitor")
+    assert e.hi <= 1.0, "an arrest cannot remove more than all of the growth rate"
+
+
+def test_the_survival_derived_potency_sits_below_the_ceiling_a_survival_ratio_imposes():
+    """A kappa whose evidence is a LENGTHENED SURVIVAL TIME is capped at 1.0 however much drug is
+    given, because kappa = 1 - T0/T and T0/T is positive. This line has exactly one survival-derived
+    quantity -- the second, independent derivation of the backbone's credited kill, from treated
+    median 55 days against untreated 7.5 -- and it must sit below that cap or the derivation is
+    self-contradictory."""
+    out = A.the_second_independent_derivation()
+    kappa = out["implied share of growth the backbone cancelled"]
+    assert 0.0 < kappa < 1.0, "a survival-ratio kappa is bounded by one by construction"
+    # and it is the HARSHER of the two derivations, which is the one a verdict must read
+    assert kappa > out["response-derived share"]

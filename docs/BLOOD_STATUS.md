@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 165 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 167 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -961,3 +961,78 @@ line found: an arresting agent scored through a kill term against a shrinking ba
 in a denominator turns a degenerate input into an enormous flattering number, silently. They raise
 now, and a test greps the modules for the pattern. The rule, stated once: **a caught numerical
 failure may set a flag; it may never set a parameter.**
+
+## B.14 — The agent that was buying nothing, and what would have to be true
+
+Two things, and the first is the only change so far that moves the binding constraint.
+
+**An agent carrying more than half this programme's death risk has a measured increment of zero.**
+The asparagine-depleting enzyme carried the catalogue's shared potency multiple, which is pinned to
+the *whole backbone's* remission rate — so the model credited it with a kill that no measurement had
+ever attributed to it individually. The increment has in fact been measured, in dogs, in the
+cleanest removal experiment in the canine record, and it was an accident: in 115 dogs on an
+identical CHOP backbone, 31 went without the enzyme because **the manufacturer rationed it at
+random**, which makes the comparison quasi-randomised and free of the indication bias that ruins
+retrospective drug comparisons. First remission 206 days with it against 217 without (p=0.67);
+survival 310 against 308 (p=0.84); response 89.3% against 87.1% (p=0.75); complete response 83.3%
+against 77.4% (p=0.59); toxicity and treatment delays alike. The authors' own conclusion is to
+reserve the enzyme for relapse
+([PMID 16231719](https://doi.org/10.1892/0891-6640(2005)19[732:dlieot]2.0.co;2)).
+
+Independently, the modern canine tumour-lysis series finds the syndrome **strongly associated with
+the initial administration of that same enzyme** — 5 of 24 dogs with laboratory tumour lysis and 2
+of 24 clinical, with no difference in outcome
+([PMID 41742550](https://doi.org/10.1093/jvimsj/aalaf088)). So the risk attaches specifically to the
+agent whose benefit cannot be detected.
+
+Removing it:
+
+| | with the enzyme | without it |
+|---|---|---|
+| whole-course treatment death | 0.269 | **0.061** |
+| worst gap against standard care | −0.184 at day 30 | **−0.042 at day 30** |
+| net logs against the 25.33 eradication needs | −2.69 | −13.74 |
+
+The kill given up is the kill the model *assumed*. Under this project's own grading that is not an
+absence of data, it is a number whose basis is **contradicted**, which is one of the only two things
+that count as genuinely open. The increment is carried as a FLOOR rather than an equality for a
+stated reason: this is nodal disease, and the auxotrophy the enzyme exploits is more pronounced in
+lymphoblasts than in mature lymphoma cells, which is why the enzyme is a cornerstone of human acute
+lymphoid leukaemia and an optional extra in lymphoma. So in *this* disease the increment could exceed
+zero — but it cannot be assumed to, and the prior runs from the measured zero to the full catalogue
+multiple with the gate reported across all of it.
+
+Tumour lysis also had **no organ** on this line until now: it was carried only as a death, so a dog
+who survived it was charged nothing. It is now charged to the kidney, once per course rather than
+per dose, because the canine association is with the *first* administration — when the burden is
+largest and has never been reduced. That makes it a schedule question as well as a drug question,
+the same shape as this line's bladder finding. And a mechanistic note with a direction attached:
+**dogs express hepatic urate oxidase, which humans have lost**, so a dog converts urate to soluble
+allantoin — a canine case of this syndrome shows allantoin crystalluria, not urate
+([PMID 26437206](https://doi.org/10.1111/vcp.12296)). A human tumour-lysis mortality is therefore a
+*ceiling* for the dog on the urate pathway, and the canine syndrome has to run through phosphate,
+potassium and clotting instead. Which is exactly how the canine series describe it, and why the
+enzyme's death figure here reads "tumour breakdown **or clotting**".
+
+**What would have to be true, instead of how often the present answer fails.** A sweep that returns
+0 of 4,000 is a strong result and a useless instruction, so the crossover is now solved rather than
+sampled. At day 30 — the horizon where every programme is furthest behind, because a death is paid
+on day zero and a log of killing is not — **the two programmes fail for opposite reasons, which one
+gate had been hiding:**
+
+- The four-drug backbone draws level **only at zero deaths**. Its benefit over standard care at that
+  horizon, before any death is charged, is exactly **0.000**. The entire deficit is its death risk.
+- Everything-today *does* buy something — benefit 0.164 before deaths — but pays 0.512, so it has to
+  shed **0.319 of whole-course mortality** to draw level. That is a target, and it is the first
+  number on this line that says what would have to change.
+
+**A qualification on the arrest finding, proved rather than asserted,** because importing another
+line's fix here would have been wrong. Where a kill is carried as a multiple of the growth rate,
+κ = k/g, the equation of motion is d(ln N)/dt = g(1 − Σκ), so an arrest of fraction *a* and a kill
+of rate *k* reach the margin through the same dimensionless κ and are indistinguishable *at the
+level of the margin*. That is precisely why reclassifying the cytostatic agent moved no number here:
+it is a property of the construction, not a coincidence. What survives the equivalence is the
+**ceiling** — an arrest cannot exceed 1.0, so no stack of arresting agents can take a margin past
+the growth rate. This line has exactly one survival-derived potency, the second independent
+derivation of the backbone's credited kill (treated median 55 days against untreated 7.5), and at
+κ = 0.864 it sits below that cap, as a survival-ratio κ must.

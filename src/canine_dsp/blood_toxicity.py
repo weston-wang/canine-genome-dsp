@@ -73,6 +73,7 @@ class Organ(Enum):
     EYE = "the eye"
     NERVE = "the nerves"
     SKIN = "the skin"
+    KIDNEY = "the kidneys"
     IMMUNE_DEFENCE = "the ability to fight infection"
     WHOLE_BODY = "the dog as a whole"
 
@@ -116,6 +117,27 @@ class Harm:
 #: Every treatment harm this line has a canine figure for. An agent absent from this table has NO
 #: harm figure, which is listed by `agents_with_no_harm_figure()` rather than treated as harmless.
 HARMS = (
+    Harm("asparaginase_peg", Organ.KIDNEY, "clinical_tumour_lysis_on_the_enzyme",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "Tumour lysis injures the KIDNEY, and it had no organ on this line until now -- the harm "
+         "was being carried only as a death, which meant a dog who survived it was charged "
+         "nothing. The mechanism is the released contents of a large lysed lymphoid burden: "
+         "phosphate binding calcium and precipitating in the tubules, potassium reaching the "
+         "heart, and clotting consuming platelets. CHARGED ONCE PER COURSE AND NOT PER DOSE, for a "
+         "measured reason rather than for convenience: the association in dogs is specifically "
+         "with THE INITIAL ADMINISTRATION of the enzyme (PMID 41742550), because that is when the "
+         "burden is largest and has never been reduced. A dog who gets through the first dose does "
+         "not face the same risk again, which also makes this a SCHEDULE question -- the same shape "
+         "as this line's bladder finding, where the same total dose divided over three days took "
+         "the harm from 24 of 219 to 0 of 57. "
+         "NOTE WHAT THE DOG DOES NOT HAVE: a urate problem. Dogs express hepatic urate oxidase, "
+         "which humans and the other higher primates have lost, so a dog converts urate to "
+         "soluble allantoin -- and a canine case of this syndrome accordingly shows ALLANTOIN "
+         "crystalluria rather than urate (PMID 26437206). The consequence for this line is a "
+         "DIRECTION, not a reassurance: a human tumour-lysis mortality is a CEILING for the dog "
+         "on the urate pathway, so the canine syndrome has to run through phosphate, potassium "
+         "and clotting instead. That is exactly what the canine series describe, and it is why "
+         "the enzyme's own death figure here is phrased as tumour breakdown OR clotting."),
     Harm("doxorubicin", Organ.HEART, "heart_failure_doxorubicin",
          Exposure.ONCE_PER_COURSE, Denominator.DOGS,
          "The anthracycline injures the myocardium directly, by free-radical damage with iron as a "

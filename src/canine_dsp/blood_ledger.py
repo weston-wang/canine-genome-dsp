@@ -2041,3 +2041,68 @@ transferred(
               "something it cannot do and is the fault another line found when an agent that "
               "removed most of a growth rate came out credited with nothing.",
     lo=0.0, hi=0.60, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
+
+transferred(
+    "increment_from_the_enzyme_over_the_backbone", 0.0, "multiples of the growth bar",
+    Role.KILL, DOG, Disease.NODAL_MIXED,
+    "115 dogs with previously untreated lymphoma on an IDENTICAL CHOP backbone, 84 given the "
+    "enzyme and 31 not", "PMID 16231719",
+    "First remission duration 206 days with the enzyme against 217 days without it (p=0.67); "
+    "overall survival 310 against 308 days (p=0.84); overall response 89.3% against 87.1% "
+    "(p=0.75); complete response 83.3% against 77.4% (p=0.59); prevalence of neutropenia, "
+    "diarrhoea and vomiting and the rate of treatment delays similar (p=0.80). The authors' own "
+    "conclusion is that excluding the enzyme from this multidrug protocol does not significantly "
+    "affect outcome and that it may be more appropriate to reserve it for relapse.",
+    FLOOR,
+    "THE CLEANEST REMOVAL EXPERIMENT IN THE CANINE RECORD, AND IT WAS AN ACCIDENT: the 31 dogs "
+    "went without the enzyme because the MANUFACTURER RATIONED IT AT RANDOM, not because anyone "
+    "chose who would receive it, so the comparison is quasi-randomised and free of the "
+    "indication bias that ruins retrospective drug comparisons. Carried as a FLOOR rather than an "
+    "equality for one stated reason: this is multicentric LYMPHOMA, and the asparagine auxotrophy "
+    "the enzyme exploits is more pronounced in lymphoBLASTS than in mature lymphoma cells, which "
+    "is why the enzyme is a cornerstone of human acute lymphoid leukaemia and an optional extra "
+    "in lymphoma. So in the disease this line models the increment could be larger than zero -- "
+    "but it cannot be assumed to be, and the only measurement of the increment that exists in "
+    "this species puts it at nothing.",
+    qualifier="WHAT THIS CONTRADICTS, AND IT IS THIS LINE'S OWN MODEL. The enzyme carried the "
+              "catalogue's shared potency multiple, pinned to the whole backbone's remission "
+              "rate -- so the model credited it with a kill that no measurement had ever "
+              "attributed to it individually. Here is the measurement, and it is a NEGATIVE. "
+              "Under the project's own grading that is not an absence of data, it is a number "
+              "whose basis is CONTRADICTED, which is one of the two things that is genuinely "
+              "open. The consequence is not academic: this one agent carries 0.221 of the "
+              "backbone's whole-course mortality, read at the unflattering end of 3 deaths in 37 "
+              "dogs, which is more than half the programme's entire death risk. Removing it takes "
+              "whole-course treatment death from 0.269 to 0.061 and the worst net-survival gap "
+              "from -0.184 to -0.042, both at day 30.",
+    lo=0.0, hi=1.0, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
+
+transferred(
+    "clinical_tumour_lysis_on_the_enzyme", 2.0 / 24.0, "share of dogs once over a course",
+    Role.HARM,
+    DOG, Disease.NODAL_B, "24 dogs with B-cell high-grade multicentric lymphoma, sampled before "
+    "treatment and on days 3, 5 and 8", "PMID 41742550",
+    "Laboratory tumour lysis in 5 of 24 dogs (20.8%) and CLINICAL tumour lysis in 2 of 24 (8.3%) "
+    "by the Cairo-Bishop criteria. Development of either was STRONGLY ASSOCIATED WITH THE INITIAL "
+    "ADMINISTRATION OF THE ASPARAGINE-DEPLETING ENZYME, along with pre-existing kidney disease, "
+    "weight loss and metabolic acidosis. No significant difference in clinical outcomes between "
+    "the affected and unaffected dogs.",
+    CEILING,
+    "Transferred to the acute disease as a CEILING ON THE DEATH FIGURE and not as a harm rate of "
+    "its own. The mechanism is identical (rapid lysis of a bulky lymphoid burden by the same "
+    "agent) and the cell of origin is the same lineage, but the burden in acute leukaemia sits in "
+    "the marrow and the blood rather than in nodes, and a marrow burden lyses into the circulation "
+    "directly -- which could make the syndrome worse, not better. So nothing here lowers the "
+    "expected rate in this disease; what it bounds is the DEATH, because 2 clinical events in 24 "
+    "dogs with no attributable death cannot sit beneath a claim that the syndrome kills a fifth "
+    "of the dogs it touches.",
+    qualifier="GRADED TRANSFERRED FOR THE HARM AND READ ONLY AS A BOUND ON THE DEATH. It is the modern "
+              "supportive-care counterpart of the 1987 series this line carries at 3 deaths in 37 "
+              "dogs: same mechanism, same agent, 2 clinical events in 24 dogs and NO attributable "
+              "death. It therefore bounds the older figure from above rather than replacing it, "
+              "and the direction of the difference is supportive care, not biology. The "
+              "association with the FIRST administration is what makes this a schedule question "
+              "and not only a drug question -- the same shape as this line's bladder finding, "
+              "where the same total dose divided over three days took the harm from 24 of 219 to "
+              "0 of 57.",
+    lo=0.0104, hi=0.2700, dist="uniform", spread=Spread.BETWEEN_INDIVIDUALS)

@@ -89,3 +89,35 @@ def test_no_epsilon_guard_stands_in_a_denominator():
     import inspect
     src = inspect.getsource(M)
     assert "1e-9" not in src and "1e-12" not in src
+
+
+def test_the_crossover_is_solved_and_distinguishes_two_kinds_of_failure():
+    """A share of a sweep says how often the present answer fails; a crossover says what would have
+    to be true. Both are needed, and only the second is an instruction. The two failures on this
+    line are opposite and one gate hid that: the backbone delivers NO benefit over standard care at
+    the binding horizon, so it draws level only at zero deaths; everything-today does buy something
+    and simply pays too much for it."""
+    out = M.what_would_have_to_be_true(Stratum.B_ALL)
+    assert out["horizon"] == LEDGER.value("horizon_one_month_days")
+    by_name = {r["programme"]: r for r in out["programmes"]}
+    backbone = by_name["the four-drug backbone with the enzyme, as given in the calibration cohort"]
+    everything = by_name["every agent that exists today"]
+    assert backbone["draws level only if it kills nobody"]
+    assert backbone["benefit over standard care at this horizon, before any death"] == 0.0
+    assert not everything["draws level only if it kills nobody"]
+    assert everything["benefit over standard care at this horizon, before any death"] > 0.0
+    assert everything["how much death would have to come off"] > 0.0
+
+
+def test_the_agent_whose_measured_increment_is_zero_is_scored_against_its_death_risk():
+    """The enzyme carried the catalogue's shared potency multiple, pinned to the whole backbone's
+    remission rate, so its increment was an assumption wearing a calibration's clothes. The
+    increment has been measured in dogs in a quasi-randomised removal and came out at nothing, and
+    the agent carries more than half this programme's whole-course mortality."""
+    out = M.the_enzyme_is_worth_its_death_risk(Stratum.B_ALL)
+    assert out["death risk removed"] > 0.20
+    assert out["gap at day 30 improved by"] > 0.10
+    # and the kill it gives up is the kill the model ASSUMED, which is why the trade is worth making
+    assert out["logs of killing given up, AS THIS LINE'S MODEL SCORES IT"] > 0.0
+    assert "quasi-randomised" in LEDGER.entry(
+        "increment_from_the_enzyme_over_the_backbone").transfer_note

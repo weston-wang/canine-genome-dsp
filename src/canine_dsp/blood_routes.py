@@ -337,4 +337,14 @@ BACKBONE = Regimen(
     "the four-drug backbone with the enzyme, as given in the calibration cohort",
     _agents("vincristine", "prednisolone", "cyclophosphamide", "doxorubicin", "asparaginase_peg"))
 
-PROGRAMMES = (BACKBONE, EVERYTHING_TODAY, EVERYTHING)
+BACKBONE_WITHOUT_THE_ENZYME = Regimen(
+    "the same backbone with the asparagine-depleting enzyme left out",
+    _agents("vincristine", "prednisolone", "cyclophosphamide", "doxorubicin"))
+"""The removal the canine record actually ran, by accident. 115 dogs on an identical backbone, 31
+of them without the enzyme because the MANUFACTURER RATIONED IT AT RANDOM: first remission 206 vs
+217 days, survival 310 vs 308, response 89.3% vs 87.1%, complete response 83.3% vs 77.4%, none
+significant (PMID 16231719). That agent carries 0.221 of this programme's whole-course mortality,
+read at the unflattering end of 3 deaths in 37 dogs -- more than half the total. So this regimen is
+not a sensitivity: it is the one change on the line that moves the binding constraint."""
+
+PROGRAMMES = (BACKBONE, BACKBONE_WITHOUT_THE_ENZYME, EVERYTHING_TODAY, EVERYTHING)
