@@ -11,9 +11,11 @@ import json
 with open('docs/platform_view/groups.json', encoding='utf-8') as f:
     G = json.load(f)
 D, OV, GRP = G['diseases'], G['overlap'], G['groups']
-
-# The three diseases with a line of their own are shown by their organ label only.
-ORGAN = {'histiocytic_sarcoma': 'Histiocyte', 'hemangiosarcoma': 'Spleen', 'lymphoma': 'Lymph Node'}
+LINES, LC, DON = G['lines'], G['line_counts'], G['donors']
+DW, DWO = G['donors_with'], G['donors_without']
+# A disease with a line of its own is shown by that line's organ label and never by its name.
+ORGAN = {k: v['organ'] for k, v in LINES.items()}
+STATE = {k: v['state'] for k, v in LINES.items()}
 PRETTY = {
     'agasaca': 'Anal sac carcinoma', 'cns_tumour': 'CNS tumour',
     'ctvt': 'Transmissible venereal tumour', 'gastric_intestinal_carcinoma': 'Gastric / intestinal carcinoma',
@@ -58,18 +60,25 @@ GROUPS = [
 ]
 
 _LEUKEMIA_NOTE = (
-    'The only unbuilt member of the group holding all three finished lines, so if a group '
-    'transfers anything it transfers here. Also the one disease of 22 already carrying a '
-    'spinal-fluid compartment, and none of its arms are priced for harm.'
+    'The only started line with finished lines beside it: three, all in this group. So if group '
+    'membership transfers anything at all, it transfers here and nowhere else yet. Also the one '
+    'disease of 22 already carrying a spinal-fluid compartment, and none of its arms are priced '
+    'for harm.'
 )
 _CTVT_NOTE = (
     'Here by first-line treatment and nothing else: every route closes, the only disease in the '
     'set that does, because vincristine cures it. Treat it as its own case rather than a member '
     'of anything.'
 )
+_ORAL_SCC_NOTE = (
+    'Not the <em>Oral</em> line higher in this same table. That label is the name of a line being built for a '
+    'different cancer of the same site; this row is its own disease and has no line. They are '
+    'adjacent here only because both are treated by operation first.'
+)
 NOTE = {
-    'leukemia': ('build first', _LEUKEMIA_NOTE),
+    'leukemia': ('three donors', _LEUKEMIA_NOTE),
     'ctvt': ('outlier', _CTVT_NOTE),
+    'oral_scc': ('not the oral line', _ORAL_SCC_NOTE),
 }
 
 
@@ -82,18 +91,28 @@ def bar_cells(k):
     return f'<div class="bar">{segs}</div>', tot
 
 
+LINE_CELL = {'built': 'built', 'in_progress': 'started', None: '&mdash;'}
+
 rows_html = []
 for key, title, shared, notshared in GROUPS:
     members = sorted(GRP.get(key, []), key=lambda k: -D[k]['bar'])
     bars = [D[k]['bar'] for k in members]
     zero = sum(1 for k in members if D[k]['priced'] == 0)
+    withline = sum(1 for k in members if k in STATE)
     trs = []
     for k in members:
         bar, tot = bar_cells(k)
         s = D[k]['status']
         label = ORGAN.get(k) or PRETTY.get(k, k)
         name = f'<span class="nm">{label}</span>'
-        tag = '<span class="own">has its own line</span>' if k in ORGAN else ''
+        st = STATE.get(k)
+        if st == 'built':
+            tag = '<span class="own built">line built</span>'
+        elif st == 'in_progress':
+            tag = ('<span class="own prog">line started</span>'
+                   '<span class="own nov">no verdict yet</span>')
+        else:
+            tag = ''
         flag = ''
         if k in NOTE:
             kind = NOTE[k][0]
@@ -103,20 +122,22 @@ for key, title, shared, notshared in GROUPS:
             f'<td class="n">{D[k]["bar"]}</td><td class="bcell">{bar}</td>'
             f'<td class="n">{s["CLOSED"]}</td><td class="n">{s["PARTIAL"]}</td>'
             f'<td class="n op">{s["OPEN"]}</td>'
-            f'<td class="n dim">{D[k]["priced"]} / {D[k]["arms_total"]}</td></tr>')
+            f'<td class="n dim">{D[k]["priced"]} / {D[k]["arms_total"]}</td>'
+            f'<td class="ln {st or "no"}">{LINE_CELL[st]}</td></tr>')
         if k in NOTE:
-            trs.append(f'<tr class="note"><td colspan="7"><strong>{NOTE[k][0].title()}:</strong> '
+            trs.append(f'<tr class="note"><td colspan="8"><strong>{NOTE[k][0].title()}:</strong> '
                        f'{NOTE[k][1]}</td></tr>')
     rows_html.append(f'''
 <section class="grp">
  <h3>{title} <span class="cnt">{len(members)}</span></h3>
  <p class="meta">growth bars {min(bars)}–{max(bars)} per day
-   &middot; {zero} of {len(members)} with no arm priced for harm</p>
+   &middot; {zero} of {len(members)} with no arm priced for harm
+   &middot; {withline} of {len(members)} with a line</p>
  <p class="sh"><strong>Shared:</strong> {shared}</p>
  <p class="sh ns"><strong>Not shared:</strong> {notshared}</p>
  <table><thead><tr><th scope="col">Cancer</th><th scope="col">Bar</th>
   <th scope="col" class="bcell l">Routes</th><th scope="col">Cl</th><th scope="col">Pt</th>
-  <th scope="col">Open</th><th scope="col">Harm&nbsp;priced</th></tr></thead>
+  <th scope="col">Open</th><th scope="col">Harm&nbsp;priced</th>  <th scope="col" class="l">Line</th></tr></thead>
  <tbody>{''.join(trs)}</tbody></table>
 </section>''')
 
@@ -151,8 +172,26 @@ HTML = f'''<!DOCTYPE html>
  .own,.flag{{display:inline-block;margin-top:4px;font-size:10px;letter-spacing:.07em;
   text-transform:uppercase;padding:2px 7px;border-radius:2px;font-weight:600}}
  .own{{background:var(--ink);color:#fff}}
- .flag.build-first{{background:var(--closed);color:#fff}}
- .flag.outlier{{background:#e8e5df;color:#5a5750}}
+ .own.prog{{background:#fff;color:#8a6a1e;border:1px solid #d8c488}}
+ .own.nov{{background:#b4473c;color:#fff;margin-left:4px}}
+ td.ln{{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--dim);width:72px;font-weight:600}}
+ td.ln.built{{color:var(--ink)}} td.ln.in_progress{{color:#8a6a1e}}
+ td.ln.no{{color:#c9c6c0;font-weight:400}}
+ .lines{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}}
+ .warn{{background:#fff4f2;border:1px solid #e8c4bd;border-left:3px solid var(--open);
+  padding:18px 22px;margin-top:16px}}
+ .warn p:last-child{{margin:0}}
+ .roster{{columns:2;column-gap:28px;font-family:ui-sans-serif,system-ui,sans-serif;font-size:13.5px;
+  margin:0;padding:0;list-style:none}}
+ .roster li{{break-inside:avoid;margin:0 0 7px;display:flex;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--rule);padding-bottom:5px}}
+ .roster .none{{color:#c9c6c0}}
+ .roster b{{font-weight:600}} .roster span{{color:var(--dim);font-size:11.5px;letter-spacing:.05em;
+  text-transform:uppercase;white-space:nowrap;padding-top:2px}}
+ @media(max-width:640px){{.roster{{columns:1}}}}
+ .flag.three-donors{{background:#3c4a63;color:#fff}}
+ .flag.outlier,.flag.not-the-oral-line{{background:#e8e5df;color:#5a5750}}
  tr.note td{{background:var(--hl);font-size:13px;line-height:1.5;padding:2px 14px 12px;color:#43403a}}
  .bar{{display:flex;height:12px;gap:1px;min-width:40px}}
  .s{{display:block}} .s.closed{{background:var(--closed)}} .s.partial{{background:var(--partial)}}
@@ -191,7 +230,32 @@ HTML = f'''<!DOCTYPE html>
 <h1>Twenty-two canine cancers, grouped for building</h1>
 <div class="stamp">Generated from the code &middot; 31 December 2026</div>
 
-<h2>1 &middot; Why these groups and not the obvious ones</h2>
+
+<h2>1 &middot; Which of the 22 have a line</h2>
+<div class="lines">
+<div class="c"><h4>Lines built</h4><p><span class="big">{LC['built']}</span>
+{', '.join(sorted(v['organ'] for v in LINES.values() if v['state']=='built'))}. Each has its own branch, escape ledger and computed verdict.</p></div>
+<div class="c"><h4>Lines started</h4><p><span class="big">{LC['in_progress']}</span>
+{', '.join(sorted(v['organ'] for v in LINES.values() if v['state']=='in_progress'))}. Started, <strong>no verdict of any kind yet</strong>.</p></div>
+<div class="c"><h4>No line</h4><p><span class="big">{LC['none']}</span>
+of the 22 have nothing beyond the platform row below.</p></div>
+</div>
+<ul class="roster">{''.join(f'<li><b>{ORGAN.get(k) or PRETTY.get(k,k)}</b><span class="{STATE.get(k) or 'none'}">{LINE_CELL[STATE.get(k)]}</span></li>' for k in sorted(D, key=lambda x:(STATE.get(x) is None, STATE.get(x) or '', x)))}</ul>
+
+<div class="warn">
+<p><strong>A started line is not a closed one, and nothing on this page says otherwise.</strong>
+The coloured bar and the closed / partial / open counts in every table below are
+<em>the platform&rsquo;s</em> assessment of that cancer against today&rsquo;s standard care. They
+are the same measure for all 22 and they do not move when a line starts. <strong>No line&rsquo;s
+own verdict appears anywhere on this page</strong> &mdash; not for the seven just started, and not
+for the three finished either, whose results live on their own branches and are reached by a
+different question (a designed programme, not standard care).</p>
+<p>So read a green segment as &ldquo;standard care already closes this route&rdquo;, never as
+&ldquo;the line has closed it&rdquo;. The failure this guards against is the one a progress map
+invites: a row that has been started reading as a row that has been answered.</p>
+</div>
+
+<h2>2 &middot; Why these groups and not the obvious ones</h2>
 <div class="verdict">
 <p class="lede">The point of a group is that <strong>doing the second disease in it should be much
 cheaper than doing the first.</strong> So the obvious axis is escape routes in common &mdash; and
@@ -217,7 +281,7 @@ mean overlap. Lower still &mdash; the sites a programme must reach barely coinci
 mean overlap, {OV['arms_shared_by_all']} arms in all 22. Near-generic, so it groups nothing.</p></div>
 </div>
 
-<h2>2 &middot; The four groups</h2>
+<h2>3 &middot; The four groups</h2>
 {''.join(rows_html)}
 <div class="key">
  <span><i style="background:var(--closed)"></i>closed</span>
@@ -227,21 +291,28 @@ mean overlap, {OV['arms_shared_by_all']} arms in all 22. Near-generic, so it gro
  <span>Harm priced = treatment arms with a costed mortality, of all arms.</span>
 </div>
 
-<h2>3 &middot; Which to build first</h2>
-<p class="lede">Build <strong>leukemia</strong> &mdash; and deliberately not the worst-evidenced
-disease.</p>
-<p>Starting with the worst-evidenced assumes the grouping on this page works, and nothing has
-tested that even once. Doing it on the eleven-disease group means finding that out at maximum
-cost. Leukemia is the cheapest honest test: it is the only unbuilt member of the group holding all
-three finished lines, so if group membership transfers anything, it transfers there with three
-donors to copy from.</p>
-<p>It is not the soft option. Its bar is the second fastest of the 22, so potency genuinely binds;
-none of its arms are priced for harm, so it exercises the work seven diseases need; and it is the
-one disease of the 22 that already carries a spinal-fluid compartment.</p>
-<p>If almost nothing transfers from the three finished lines, this grouping is wrong and the 22
-should be sequenced by evidence poverty after all.</p>
+<h2>4 &middot; What starting seven at once tests</h2>
+<p class="lede">The recommendation here was to build <strong>one</strong> line next, as a cheap
+test of whether these groups transfer anything. Seven started together instead, so the test now
+runs across three of the four groups at once &mdash; and it has become a sharper test, not a
+weaker one.</p>
+<p>The reason is in the table above. <strong>Of the {DW + DWO} lines just started, {DW} has a
+finished line in its own group to copy from and {DWO} have none.</strong> The drug-first fast
+group is now complete: three finished lines and one started beside them. Every other started line
+is the first of its group, with no donor at all &mdash; four in the operation-first group, two in
+the slow drug group.</p>
+<p>That makes the grouping claim directly observable rather than arguable. If the shape of the
+problem is what a line shares with its neighbour, the one line with three donors should move
+visibly faster and hit fewer novel problems than the six with none. If it does not, the axis on
+this page is wrong, and the honest conclusion is that each of the 22 is simply its own problem and
+should be sequenced by evidence poverty instead.</p>
+<p>The cost of finding out has gone up. One line was the cheap probe; six simultaneous first-of-group
+lines pay for a wrong axis six times over. That is a real risk and it is worth stating, but it is
+not an argument for stopping: the answer arrives much sooner, and the operation-first group is both
+the largest and the one where five of eleven members have no treatment arm priced for harm at all,
+so it is the group most in need of a real line regardless.</p>
 
-<h2>4 &middot; A prediction that can be proved wrong</h2>
+<h2>5 &middot; A prediction that can be proved wrong</h2>
 <div class="pred">
 <p>This platform lists a brain or spinal-fluid compartment as an open site for <strong>exactly
 {G['cns_open_count']} of the 22</strong>. Every one of the three diseases with a line of its own
@@ -255,7 +326,7 @@ the reasoning behind this page is wrong and the three deep lines are unrepresent
 set.</p>
 </div>
 
-<h2>5 &middot; How to redo this, and what is a judgement</h2>
+<h2>6 &middot; How to redo this, and what is a judgement</h2>
 <ul>
 <li><strong>Generated, not transcribed.</strong> Every number here comes from importing the package
 and calling its own functions &mdash; <code>ledgers_for</code>, <code>growth_bar_for</code>,
@@ -275,8 +346,13 @@ a disease module; nothing reads the evidence to produce it. The counts above are
 asserts, not what it derives.</li>
 </ul>
 
-<div class="foot">Generated from <code>weston-wang/canine-genome-dsp</code>. The three cancers that
-already have a line of their own are shown by that line's name rather than the disease's.</div>
+<div class="foot">Generated from <code>weston-wang/canine-genome-dsp</code>. The
+{LC['built'] + LC['in_progress']} cancers that have a line are shown by that line's name rather
+than the disease's, so a label here names a line and not a diagnosis &mdash; <em>Oral</em> is one
+such line, and <em>oral squamous cell carcinoma</em> further down is a different disease in this
+set with no line of its own. Line state is declared; each line's branch is looked up in git when
+the page is built, so a stale declaration shows as a missing branch rather than passing silently.
+Rebuild with <code>tools/map_groups.py</code> then <code>tools/map_build.py</code>.</div>
 </div></body></html>'''
 
 with open('docs/platform_view/TWENTY_TWO_MAP.html', 'w', encoding='utf-8') as f:

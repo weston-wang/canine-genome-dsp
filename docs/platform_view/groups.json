@@ -1178,5 +1178,74 @@
    "lymphoma"
   ]
  },
+ "lines": {
+  "lymphoma": {
+   "organ": "Lymph Node",
+   "state": "built",
+   "branch": "project/lymph-node"
+  },
+  "hemangiosarcoma": {
+   "organ": "Spleen",
+   "state": "built",
+   "branch": "project/spleen"
+  },
+  "histiocytic_sarcoma": {
+   "organ": "Histiocyte",
+   "state": "built",
+   "branch": "project/histiocyte"
+  },
+  "leukemia": {
+   "organ": "Blood",
+   "state": "in_progress",
+   "branch": null
+  },
+  "osteosarcoma": {
+   "organ": "Bone",
+   "state": "in_progress",
+   "branch": null
+  },
+  "mammary": {
+   "organ": "Mammary",
+   "state": "in_progress",
+   "branch": null
+  },
+  "melanoma": {
+   "organ": "Oral",
+   "state": "in_progress",
+   "branch": null
+  },
+  "soft_tissue_sarcoma": {
+   "organ": "Soft tissue",
+   "state": "in_progress",
+   "branch": null
+  },
+  "mct": {
+   "organ": "Mast cell",
+   "state": "in_progress",
+   "branch": null
+  },
+  "urothelial": {
+   "organ": "Bladder",
+   "state": "in_progress",
+   "branch": null
+  }
+ },
+ "donors": {
+  "leukemia": 3,
+  "osteosarcoma": 0,
+  "mammary": 0,
+  "melanoma": 0,
+  "soft_tissue_sarcoma": 0,
+  "mct": 0,
+  "urothelial": 0
+ },
+ "donors_with": 1,
+ "donors_without": 6,
+ "line_counts": {
+  "built": 3,
+  "in_progress": 7,
+  "none": 12,
+  "total": 22
+ },
  "cns_open_count": 1
 }
