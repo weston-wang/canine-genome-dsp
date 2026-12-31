@@ -3215,6 +3215,28 @@ than either derivation alone. The general lesson is new: **one unknown can enter
 both ends, and each end looks properly sourced on its own.** The symptom to look for is two
 independent routes to one quantity that have never been compared.
 
+**ARREST IS NOT A SMALL KILL, AND CARRYING IT PROPERLY CLOSES THE LAST TWO OPEN SITE ROWS.** Killing
+subtracts from the growth rate; arresting multiplies it, and the two cannot be carried in one term.
+Scored as a kill — the difference from a baseline that is already shrinking — an arrested tumour
+comes out negative and is floored at zero, which is exactly what happened here: **dordaviprone is in
+the programme of record and contributes no kill at any site**, and the ledger calls it a
+non-load-bearing adjunct for that reason. Its clinical signal is durable stable disease rather than
+shrinkage, which is the arrest shape. Carried as a multiplier on the bar, which every route and
+every site share, the two rows still open today — perfused tissue and the uvea, at twentyfold
+resistance in a dog that does not respond — need only **21% and 27% of the growth rate removed**,
+and hold in 77% and 71% of the swept prior. The arrest fraction is unmeasured in dogs, so it is
+swept over its whole range and reported as a share; a fraction of zero is the model as it stands, so
+this can only add. **It cannot touch the clearance question and does not pretend to:** multiplying a
+rate never drives it below zero, so a tumour held still is not a tumour removed.
+
+**And the scope rule for the coupling above.** A bar derived from a ratio is immune, because volume
+and cell density cancel. This line's is derived from an absolute burden — implied net regrowth is the
+log of a billion over the residual, divided by the relapse time — so the fault can arise, which is
+why the residual is swept at both ends. The sign is measured rather than assumed: a larger residual
+means a smaller implied net rate, so a larger implied kill and a bigger margin, while simultaneously
+being more cells to remove. **The two oppose**, unlike a bar derived from a burden-to-death traverse,
+which compounds. Measured here, the extra-burden term wins.
+
 **On the horizon.** Ten years is a conservative test for cure, not a prediction of ten more years of
 life; the reachable form of the same goal is no recurrence for the rest of the dog's life. No bar
 changes. This line carries no median age at presentation — two searches found none — and the age
