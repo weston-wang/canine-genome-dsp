@@ -1875,3 +1875,42 @@ is scored as more easily defeated than its mechanism warrants.
 
 **The one-off axis now totals 3.90 natural logs** (bed depot 2.00, virus 0.53, tablet 1.37) against a
 starting burden of 13.82. Still not a clearance, and still the right order of magnitude short.
+
+---
+
+## Twentieth entry (2026-12-31) — entry 13 overstated its own inert field by twentyfold
+
+**`Site.only_through_inflammatory_recurrence` is still read nowhere in the source**, and entry 13
+estimated that wiring it would take the cell count from 695 to 607 — 88 cells. Worked through, the
+true figure is about **four**, and the gap is a conflation worth naming.
+
+Entry 13 reasoned that the two flagged sites (vagina, urinary bladder) are "documented only in the
+inflammatory form, which is out of scope, yet scored as ordinary sites", and therefore removed the
+sites entirely: 2 × 44 routes = 88 cells. **But this line's own scope decision says primary
+inflammatory carcinoma is out of scope while inflammatory recurrence *after surgery* is in scope, as
+an escape route.** So the sites are not out of scope at all. They are in scope and reachable by one
+documented mechanism.
+
+Enumerated properly, each of the two is currently reached by 24 routes, and they divide by family:
+
+- **A4**, inflammatory recurrence along the skin's lymph vessels, already lists both sites. This is
+  the documented route and it stays.
+- **A5** (microscopic deposits already in distant organs at surgery) and **A7** (the operation wakes
+  what was asleep) list both sites among twenty distant organs. These are the only two that may be
+  wrong, and they are **4 cells**, not 88.
+- **A9** re-seeds "every occupied site", which is conditional on occupancy, so it is correct either way.
+- **B1–B13 and C1–C7 stay regardless.** A cell that has already arrived in the vagina can still
+  survive a drug or hide from a T cell; those routes describe what a cell does once it is somewhere,
+  not how it got there. Removing them would have been the actual error.
+
+**Not changed, and the reason is evidential rather than a judgement about size.** Whether A5 and A7
+should drop these two sites turns on whether haematogenous micrometastasis to the vagina or bladder is
+documented in the non-inflammatory form of this disease. Entry 13 asserted it is not, and asserting it
+again from that wording is exactly what rule 1 forbids — the necropsy series this line already cites
+would have to be read for it. Recorded with its true magnitude so the next pass neither re-raises it as
+88 cells nor acts on an unchecked premise.
+
+**The generalisable half: "this site is reachable by one route" and "this site is out of scope" are
+different claims, and conflating them changes a count by a factor of twenty.** The same distinction
+this line drew between four marks (closed, not applicable, not shown to be occupied, out of scope) has
+to be drawn one level down, at the route-by-site cell.
