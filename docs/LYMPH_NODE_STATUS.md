@@ -1745,3 +1745,35 @@ Also added here, from the spleen line's finding that its margin layer and its te
 agents: a test asserting that the holding verdict and the clearing verdict score THE SAME AGENT SET AT THE SAME DOSES.
 They are produced by different code paths (a chance-constrained solve against a clock), which is the configuration where
 that defect hides.
+
+## M.59 - does one kill measurement get charged twice? Once, and it is inert; here are the numbers proving it
+
+Another line found a single T-cell killing rate carried by three agents in one programme, so that summing the agents
+added the same measurement again for each. This line's closure DEPENDS on partial additivity (a programme must be worth
+about 1.4-1.5x its strongest member), so a measurement counted twice would be doing exactly the work the additivity
+requirement appears to be doing. Checked across every structured field of every agent in both pools.
+
+**Where measurements are shared.** `PMID 33757357` -- Kimmel 2021, the HUMAN CAR-T kinetics model -- is the sole origin of
+the 0.35/day that **six** CAR-T products in the catalogue carry. That is not itself the defect: those six are different
+products and only one normally appears in a programme.
+
+**The one real instance.** The T-cell BRAIN programme contains TWO of them: the CD5+CD7 dual-target CAR-T and its
+intraventricular/intrathecal variant. They are the same product by two routes and they carry the same number from the same
+paper, so that programme charges the Kimmel model twice.
+
+**It is inert, and these are the numbers that say so.** Re-solved without the intraventricular variant the worst margin
+goes from **+0.0304 to +0.0289/day**, a loss of 0.0015, about 5% of the margin -- because the optimiser had already put
+that agent at 1.7% of dose (0.0168). An unsourced or duplicated value is settled more cheaply by testing it than by
+arguing about it, and recording the numbers means a later change that raises that dose fails here rather than inheriting
+this pass.
+
+**The three immune agents do NOT share a measurement**, which the spleen line asked to be verified rather than assumed:
+the T-cell add-back is 0.0713/day from PMID 22355761, the autologous tumour vaccine 0.0549 from PMIDs 24300788 and
+31174615, and the dTERT genetic vaccine 0.0278 from PMIDs 20531395, 23902422 and 30537967. Three agents, three
+independent origins, no overlap.
+
+Three other shared pointers are correct rather than defects, and are recorded so they are not re-raised: the cytarabine
+pointers are shared between the FORMULATIONS of one drug (continuous, q7d, q14d, oral) and never appear together in a
+programme; the radiation pointer is shared between three radiation modalities for the same reason; the anti-CD20 pointer
+is shared between the systemic and intrathecal routes of one antibody, which like the CAR-T pair would be a real
+double-count if both were ever put in one programme, and neither is.
