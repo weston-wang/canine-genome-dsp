@@ -66,10 +66,15 @@ is also why age is not an input to this search at all.
   alone (7 of 8 dogs under 14 kg against 3 of 13 above, PMID 3335006). It does NOT remove the
   inherited second primary, since non-large breeds carry a predisposition of their own
   (PMID 28543363).
-* **Bone marrow as a tumour site removes nothing and is OPEN.** It needs
-  0.0582/day from a non-marrow-toxic mechanism. Replacing the
-  compartment was barred by Wes; the best candidate searched, CSF1R inhibition, refuses itself
-  at a tenth of that on a placebo-controlled measurement (PMID 31229240).
+* **Bone marrow as a tumour site is OPEN, and a marrow graft is its leading candidate.** Wes
+  did not bar it ('I didn't bar marrow, so long as it's obtainable'). It IS obtainable: done
+  in client-owned dogs at four facilities and in a 10 kg dog from a littermate (PMIDs
+  35789057, 25875671). Its cost passes the gate only for a dog in remission at transplant.
+  It is NOT shown to reach zero in this disease: conditioning and the drugs leave
+  2.55 to 5.48 logs to the donor cells' own effect,
+  which is unmeasured here. A dog with no matched sibling needs
+  0.0582/day from a mechanism that spares marrow, and CSF1R
+  inhibition refuses itself at a tenth of that (PMID 31229240).
 * **What changed tonight was the ENDPOINT, not the potency.** The proteasome inhibitor's figure
   was recorded as a viability IC50, which total arrest satisfies, so clearing was inadmissible
   and the count was zero. The same study measures apoptosis directly, below the credited
@@ -6077,3 +6082,17 @@ core/the_deeper_resection.py. 715 core tests pass.
 **Treatment mortality is now a named stratum, by where the disease presents** (`no_share_of_dogs.mortality_by_presentation`). Brain presentation: the dog survives the treatment in 0.692, paying a craniotomy, ten radiation anaesthetics and six sonications. Lung presentation, which the fixed patient shows as often: 0.927, paying one lung operation and the drugs (1 of 57 dead at one month after thoracoscopic lobectomy, PMID 38335731, conditioned 1.0 to 1.5 upward because that cohort was mostly resectable carcinoma). What remains inside each stratum is a chance per procedure. No closure moves; this is what a closure would cost once one exists.
 
 **The engager re-scored where its rejection does not apply** (`the_evidence_register.the_engager_outside_the_skull`). Same killer cell and grid as the cell therapy, antibody access in place of cell access. Six of the twelve rows are out of reach of the whole 0 to 0.30/day grid (all of bone, and the resistant ends of the joint and eye rows); the two easiest rows need 0.010 and 0.012/day. So the cell therapy dominates it at every row, and the conjugate and radionuclide are the engager plus a marrow charge. Forward only; the in-hand count is unchanged at 0 of 12. 732 core tests pass.
+
+---
+
+## 2026-12-31 21:55 UTC. The marrow graft restored: the bar was never Wes's
+
+**Wes:** "I didn't bar marrow, so long as it's obtainable". He barred removing the eye. This line had extended that to replacing a compartment, withdrawn the graft, and then reported that the marrow is closed by nothing at any strength. That statement is retracted. Lesson recorded in code: a prohibition is recorded in the person's words or not at all.
+
+**Scored on three computed questions** (`core/the_marrow_graft_restored.py`).
+
+1. *Obtainable?* Yes. Allogeneic transplant from a tissue-matched donor in 15 client-owned dogs at four facilities (PMID 35789057); a 10 kg neutered dog grafted from a littermate (PMID 25875671); machine cell collection at 4.6 to 7.6 kg (PMID 31437359). The donor is a named stratum: a full sibling matches one time in four.
+2. *Cost?* Charged from the allogeneic cohort itself, 3 of 15 early deaths, acute graft-versus-host disease in 3. It splits on disease state at transplant. In remission (1 of 10): treatment death 0.20 for a dog with no brain mass and 0.43 with one, and the gate passes. Not in remission (2 of 5): 0.54 and 0.67, and the gate fails at 30 days.
+3. *Does it reach zero in this disease?* Not shown. The 10 Gy conditioning's kill on these cells is unmeasured, so radiosensitivity is swept over a class range (0.15 to 0.60 per Gy, labelled a class assumption). With the drugs it leaves 2.5 to 5.5 logs short in remission. Reaching zero without the donor cells' own effect would need 0.74 to 0.99 per Gy, above the whole range. The donor-cell effect has no measurement in this disease in a dog; the one human report shows control while graft-versus-host disease was active and relapse when it resolved (PMID 26765473).
+
+**Marrow row: OPEN, and no longer for want of a mechanism.** By stratum: no matched sibling, open as before; matched and not in remission, open and costly; matched and in remission, obtainable and affordable, open on one unmeasured quantity. 736 core tests pass.

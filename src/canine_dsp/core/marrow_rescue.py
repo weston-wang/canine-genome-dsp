@@ -150,11 +150,11 @@ def does_the_gate_still_pass(control_share: float = 1.0) -> dict:
                                  - a.alive_under_standard_of_care, 4),
         }
     return {
-        "WITHDRAWN": (
-            "Wes barred replacing a compartment as well as removing one (2026-12-31). This "
-            "computation is kept because the figures are real and the reasoning is on the record, "
-            "but the route is not available and the marrow site is OPEN. Read WITHDRAWN and "
-            "THE_OPEN_REQUIREMENT in this module before quoting anything below."),
+        "RESTORED": (
+            "Wes, 2026-12-31: 'I didn't bar marrow, so long as it's obtainable'. The prohibition "
+            "this result was withdrawn under was never his. The figures below are the AUTOLOGOUS "
+            "cohort, the nearest and not the right one; the allogeneic cohort, obtainability and "
+            "whether it reaches zero are scored in core/the_marrow_graft_restored.py."),
         "passes_without_the_rescue": before.passes,
         "passes_with_the_rescue": after.passes,
         "failing_horizons_with_it": after.failing_horizons,
@@ -182,8 +182,8 @@ def does_the_gate_still_pass(control_share: float = 1.0) -> dict:
 #: irradiation is not a local route at all. What it does NOT do is treat the brain: 10 Gy is far below
 #: the dose this disease needs at an intracranial site, so no brain row moves.
 HOW_THE_SITE_CLOSES = {
-    "mark": "WITHDRAWN (Wes barred replacing a compartment); it read CLOSED BY CLEARING AND "
-            "REPLACING THE COMPARTMENT, not by a kill rate",
+    "mark": "A CANDIDATE, RESTORED: a compartment replacement, not by a kill rate. Obtainable; "
+            "NOT SHOWN to reach zero in this disease (core/the_marrow_graft_restored.py)",
     "evidence_the_compartment_is_cleared": "engraftment of the graft in 21 of 24 dogs, which "
         "requires the host compartment to have been emptied (PMID 22882500)",
     "price": "transplant-related mortality 3 of 24, charged once in the net-survival ledger and NOT "
@@ -196,30 +196,26 @@ HOW_THE_SITE_CLOSES = {
 }
 
 
-#: WITHDRAWN 2026-12-31 ON WES'S OWN INSTRUCTION, which extends his prohibition on REMOVING a
-#: compartment to REPLACING one. Kept visible rather than deleted, exactly as the enucleation result
-#: was kept, because the honest answer stays available if the patient model changes.
-#:
-#: WHAT IS LOST IS THE ONLY CLINICAL CURE EVIDENCE ON THIS LINE: five of fifteen dogs in remission at
-#: 524 days with nothing being given (PMID 22882500), which cannot be explained by holding, since a
-#: multiplier on a growth rate does nothing after the last dose. That readout REMAINS PERMITTED as a
-#: kind of evidence -- what is barred is the intervention, not the measurement -- so if any future
-#: therapy produces a tail of that shape it licenses a clearing claim on the same reasoning.
-WITHDRAWN: dict[str, str] = {
-    "why": "Replacing a compartment is removing it. The dog is given a different marrow, and the "
-           "disease is cleared from the site by taking the site away, which is the same move as "
-           "enucleation and is barred for the same reason.",
-    "what_it_was_worth": "The marrow was the one site CLOSED BY CLEARING AND REPLACING THE "
-                         "COMPARTMENT, a fourth mark distinct from the other three. That mark is now "
-                         "vacant and the site returns to OPEN.",
-    "what_is_kept": "The arm, its mortality figures and its 524-day remission share stay on the "
-                    "record as a SUPERSEDED answer. Nothing is deleted.",
-    "what_survives_the_withdrawal": "The bone line's rule that a share still free of disease many "
-                                    "course-lengths after the last dose is clearing evidence. That "
-                                    "is about the readout, not the intervention, and it stands.",
+#: THE BAR THAT WAS NEVER GIVEN. On 2026-12-31 this line withdrew the graft as "Wes's own instruction,
+#: which extends his prohibition on REMOVING a compartment to REPLACING one". He gave no such
+#: instruction: he barred removing the EYE. His words when it reached him: "I didn't bar marrow, so
+#: long as it's obtainable". Kept here by name so the withdrawal cannot be re-derived from the eye
+#: ruling a second time. A PROHIBITION IS RECORDED IN THE PERSON'S WORDS OR NOT AT ALL.
+RESTORED: dict[str, str] = {
+    "what_wes_said": "I didn't bar marrow, so long as it's obtainable",
+    "what_had_been_recorded_instead": "Replacing a compartment is removing it, and is barred for "
+                                      "the same reason as enucleation. That sentence was this "
+                                      "line's inference and not his ruling.",
+    "what_it_cost_while_it_stood": "A search for a substitute that could not exist, and a finding "
+                                   "that the marrow is closed by nothing at any strength, which is "
+                                   "retracted.",
+    "what_survives": "The bone line's rule that a share still free of disease many course-lengths "
+                     "after the last dose is clearing evidence. That is about the readout, not the "
+                     "intervention, and it stands.",
+    "where_it_is_scored_now": "core/the_marrow_graft_restored.py",
 }
 
-#: What the marrow site now needs, with the rescue barred. Computed, not estimated: the site's own bar
+#: What the marrow site needs from a RATE, for a dog with no graft available. Computed, not estimated: the site's own bar
 #: is the highest on the line and the standard drug is inadmissible there, because marrow is its own
 #: dose-limiting organ.
 THE_OPEN_REQUIREMENT: dict[str, object] = {

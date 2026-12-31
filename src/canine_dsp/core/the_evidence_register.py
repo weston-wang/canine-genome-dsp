@@ -158,6 +158,19 @@ FORWARD.update({
     },
 })
 
+FORWARD["allogeneic marrow graft from a matched sibling"] = {
+    "why_it_can_be_built": "It exists: done in client-owned dogs at four facilities, and in a 10 kg "
+                           "dog (PMIDs 35789057, 25875671). Restored after Wes said he had not "
+                           "barred it.",
+    "what_it_would_close": "The marrow, the one site whose kill ceiling was below its requirement. "
+                           "Scored in core/the_marrow_graft_restored.py: obtainable, affordable only "
+                           "in remission, and 2.5 to 5.5 logs short of zero before the donor cells' "
+                           "own effect, which is unmeasured in this disease.",
+    "rate": "NOT A RATE. The conditioning's kill is DERIVED from a class radiosensitivity range and "
+            "swept; the graft's immune effect is left as the named unknown.",
+    "kept_by": "core/the_marrow_graft_restored.py",
+}
+
 #: A forward candidate may only leave the list with its reason recorded here.
 DROPPED_WITH_REASONS: dict[str, str] = {
     "ponatinib": "Its canine-HS IC50 of 90.4 nM has no locatable PubMed source, so the number is "
@@ -171,10 +184,8 @@ DROPPED_WITH_REASONS: dict[str, str] = {
                                                "dose exists anywhere for it. Its 616 nM figure came "
                                                "from a 144-hour assay and its 20 uM was total plasma, "
                                                "97-98% bound (reference pass, commit ee3b8ad).",
-    "enucleation and castration": "Removing a compartment, barred by Wes; and for the eye the "
+    "enucleation and castration": "Removing the eye is barred by Wes, and for the eye the "
                                   "operation was measured and bought nothing.",
-    "marrow-ablative conditioning with rescue": "Replacing a compartment, barred by Wes alongside "
-                                                "removing one.",
 }
 
 

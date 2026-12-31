@@ -72,6 +72,10 @@ DECLARED: dict[str, str] = {
         "own definition rather than an estimate",
     "lineage_receptor.against_the_marrow_requirement.requirement_per_day": "the marrow's computed "
         "requirement, 0.0582/day, derived in marrow_rescue.THE_OPEN_REQUIREMENT",
+    "the_marrow_graft_restored.does_it_reach_zero.window_days": "the longest documented dosing "
+        "window in this disease, 278 days (PMID 39761568), the same figure log_kill uses",
+    "the_marrow_graft_restored.the_gate.control_share": "1.0 scores the dog as controlled, so the "
+        "gate answers only whether the price is affordable IF the graft clears; said in its output",
     # robustness shares, which must never meet an outcome share
     "optimise.optimise_chance_constrained.required": "a share of the PRIOR the optimiser must satisfy, "
         "i.e. a robustness constraint. Already found once to have been published as though it were an "

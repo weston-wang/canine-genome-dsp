@@ -31,9 +31,13 @@ def live_claims() -> dict:
 
     strict = wk.both_readings()
     every_dog = nsd.the_verdict_for_every_dog()
+    from . import the_marrow_graft_restored as graft
+    left = graft.does_it_reach_zero()["by_state"]["in remission, just below detection"][
+        "2 fraction(s)"]["left_for_the_graft_s_immune_effect_logs"]
     bar = tyh.against_the_bar_as_wes_reset_it()
     table = hac.side_by_side(tyh.DOSING_WINDOW_DAYS, after_debulking=True)
     return {
+        "graft_logs_left": left,
         "rows_per_patient": every_dog["rows_per_patient"],
         "rows_closed_for_every_dog": every_dog["rows_closed_for_every_dog"],
         "rows_removing_the_disease": bar["rows_removing_the_disease_as_a_failure_mode"],
@@ -60,7 +64,7 @@ def live_claims() -> dict:
 SUPERSEDED_FIGURES: dict[str, str] = {
     "33.5%": "closes-and-survivable after the half-life correction; the line is no longer scored on "
              "that share, and the bar is now extinction rather than a share of the space",
-    "+0.0269": "the marrow margin from replacing the compartment, which Wes barred",
+    "+0.0269": "a marrow margin that was all one drug's, before its recovery rate was measured",
     "hold for ten or more years": "the bar Wes withdrew; it is now the disease removed as a failure "
                                   "mode, permanently, with the dog surviving the treatment",
     "80.4%": "the pre-correction closes-and-survivable share, superseded twice over",
@@ -126,10 +130,15 @@ def render() -> str:
         "  alone (7 of 8 dogs under 14 kg against 3 of 13 above, PMID 3335006). It does NOT remove the\n"
         "  inherited second primary, since non-large breeds carry a predisposition of their own\n"
         "  (PMID 28543363).\n"
-        f"* **Bone marrow as a tumour site removes nothing and is OPEN.** It needs\n"
-        f"  {c['marrow_requirement_per_day']}/day from a non-marrow-toxic mechanism. Replacing the\n"
-        "  compartment was barred by Wes; the best candidate searched, CSF1R inhibition, refuses itself\n"
-        "  at a tenth of that on a placebo-controlled measurement (PMID 31229240).\n"
+        "* **Bone marrow as a tumour site is OPEN, and a marrow graft is its leading candidate.** Wes\n"
+        "  did not bar it ('I didn't bar marrow, so long as it's obtainable'). It IS obtainable: done\n"
+        "  in client-owned dogs at four facilities and in a 10 kg dog from a littermate (PMIDs\n"
+        "  35789057, 25875671). Its cost passes the gate only for a dog in remission at transplant.\n"
+        "  It is NOT shown to reach zero in this disease: conditioning and the drugs leave\n"
+        f"  {c['graft_logs_left'][0]} to {c['graft_logs_left'][1]} logs to the donor cells' own effect,\n"
+        "  which is unmeasured here. A dog with no matched sibling needs\n"
+        f"  {c['marrow_requirement_per_day']}/day from a mechanism that spares marrow, and CSF1R\n"
+        "  inhibition refuses itself at a tenth of that (PMID 31229240).\n"
         "* **What changed tonight was the ENDPOINT, not the potency.** The proteasome inhibitor's figure\n"
         "  was recorded as a viability IC50, which total arrest satisfies, so clearing was inadmissible\n"
         "  and the count was zero. The same study measures apoptosis directly, below the credited\n"

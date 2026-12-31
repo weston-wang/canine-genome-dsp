@@ -140,8 +140,9 @@ def is_there_a_clinical_clearing_ENDPOINT_on_this_line() -> dict:
                        "already marks that site CLOSED BY CLEARING AND REPLACING THE COMPARTMENT and "
                        "keeps it outside both the holding and the clearing tests because it is not a "
                        "rate -- so the finding CONFIRMS the mark rather than changing it. "
-                       "WITHDRAWN SINCE: replacing a compartment is barred, the site is OPEN, and "
-                       "this endpoint therefore credits nothing in the programme.",
+                       "SINCE RE-SCORED (core/the_marrow_graft_restored.py): the graft is an "
+                       "obtainable candidate, the endpoint was measured in lymphoma, and the "
+                       "depth does not transfer to this disease, so the site reads OPEN.",
         },
         "THE_DOCUMENTED_INTRACRANIAL_CASE": {
             "interval": "359 days of survival on 278 days of dosing (PMID 39761568)",

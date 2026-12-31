@@ -212,7 +212,8 @@ def which_rows_meet_wes_s_bar() -> dict:
             "disease is not more than fourfold less sensitive than the reference. Nothing clears in a "
             "non-responder at any site, and nothing clears at twentyfold."),
         "what_does_not_meet_it_at_all": (
-            "The marrow as a tumour site, which is OPEN: replacing the compartment was barred and no "
+            "The marrow as a tumour site, which is OPEN: a graft is obtainable but not shown to "
+            "reach zero in this disease (core/the_marrow_graft_restored.py), and no "
             "non-marrow-toxic mechanism with a measured rate supplies the 0.0582/day it needs. The "
             "best candidate found, CSF1R inhibition, refuses itself at a tenth of that."),
         "why_this_changed_tonight": (

@@ -33,7 +33,7 @@ def test_the_margin_still_falls_monotonically_with_resistance():
 
 def test_every_ledger_row_states_its_kind_and_its_basis():
     for r in fl.ledger():
-        assert r.kind in {"RE-SCORED", "WITHDRAWN",  # a departed agent or a barred answer, 2026-12-31
+        assert r.kind in {"RE-SCORED",  # a departed agent, or the restored marrow graft, 2026-12-31
                           "COMPUTED", "COMPUTED HERE", "INAPPLICABLE", "CONDITIONAL",
                           "NOT A MARGIN"}
         assert len(r.basis) > 40, r.name
@@ -85,7 +85,7 @@ def test_nothing_is_credited_to_an_agent_or_answer_that_has_left():
     from canine_dsp.core import microtubule_route as mr
 
     gone = [a.split(" (")[0].lower() for a in mr.DROPPED_FROM_THE_CURRENT_PROGRAMME]
-    gone += ["replacing the compartment", "enucleation", "castration", "rgn3067", "ponatinib"]
+    gone += ["enucleation", "castration", "rgn3067", "ponatinib"]
     for r in fl.ledger():
         if not r.verdict.startswith("CLOSED"):
             continue
@@ -96,5 +96,5 @@ def test_nothing_is_credited_to_an_agent_or_answer_that_has_left():
     by_name = {r.name: r for r in fl.ledger()}
     assert by_name["tumour-microenvironment-mediated protection"].verdict.startswith("NO CLOSER")
     assert by_name["marrow as a tumour site, by clearing and replacing the compartment"
-                   ].verdict.startswith("WITHDRAWN")
+                   ].verdict.startswith("OPEN: OBTAINABLE")
     assert "tumour-microenvironment-mediated protection" in fl.summary()["still_open"]

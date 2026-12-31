@@ -269,14 +269,17 @@ def ledger() -> list[LedgerRoute]:
             f"{marrow['by_fold']['4x resistance']['share_of_the_metabolic_prior_that_closes_it']:.0%} "
             f"of the metabolic agent's stated potency prior at 4-fold, but that potency has never "
             f"been measured in a canine histiocytic cell and this line does not close a route on an "
-            f"assumed kill rate. The answer that once closed it, the row below, is WITHDRAWN."),
+            f"assumed kill rate. The leading candidate is the graft in the row below."),
         LedgerRoute(
-            "marrow as a tumour site, by clearing and replacing the compartment", "WITHDRAWN",
-            "WITHDRAWN: REPLACING A COMPARTMENT IS BARRED, SO THE SITE IS OPEN",
-            "WITHDRAWN, and this row had been left standing: Wes barred replacing a compartment "
-            "alongside removing one, the site was returned to OPEN in the site tables, and this "
-            "ledger went on reading it closed. Nothing else closes the marrow, so the row above is "
-            "its verdict. What follows is the withdrawn answer as it read, kept and not counted. "
+            "marrow as a tumour site, by clearing and replacing the compartment", "RE-SCORED",
+            "OPEN: OBTAINABLE, NOT SHOWN TO REACH ZERO IN THIS DISEASE",
+            "RESTORED AS A CANDIDATE. Wes: 'I didn't bar marrow, so long as it's obtainable'; the "
+            "prohibition it was withdrawn under was this line's inference from the eye ruling. "
+            "Scored in core/the_marrow_graft_restored.py: obtainable at four facilities and in a "
+            "10 kg dog (PMIDs 35789057, 25875671); the gate passes only for a dog in remission at "
+            "transplant; and conditioning plus the drugs leave 2.5 to 5.5 logs to the donor cells' "
+            "own effect, which is unmeasured in this disease. So it does not read CLOSED, and it "
+            "is not excluded. The earlier answer as it read: "
             "The axis this branch had never mentioned once: marrow-ablative conditioning with "
             "haematopoietic rescue, in the species the procedure was developed in (PMID 34390541) "
             "and done clinically in dogs today. It breaks the coupling rather than out-killing it "
@@ -296,7 +299,9 @@ def summary() -> dict:
     for r in rows:
         kinds.setdefault(r.kind, []).append(r.name)
     open_rows = [r.name for r in rows if r.verdict in {"OPEN", "NOT CLOSED BY ANY KILL RATE",
-                                               "NO CLOSER SINCE ITS AGENT WAS DROPPED"}]
+                                               "NO CLOSER SINCE ITS AGENT WAS DROPPED",
+                                               "OPEN: OBTAINABLE, NOT SHOWN TO REACH ZERO IN THIS "
+                                               "DISEASE"}]
     return {
         "programme": PROGRAMME,
         "routes_in_the_ledger": len(rows),

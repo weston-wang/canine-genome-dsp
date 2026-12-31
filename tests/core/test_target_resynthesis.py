@@ -209,8 +209,7 @@ def test_the_marrow_site_no_longer_closes_because_replacing_a_compartment_was_ba
     from canine_dsp.core import marrow_rescue as mrr
 
     r = mrr.does_the_gate_still_pass()
-    assert "WITHDRAWN" in r
-    assert "OPEN" in r["WITHDRAWN"]
+    assert "RESTORED" in r and "didn't bar marrow" in r["RESTORED"]
     assert mrr.THE_OPEN_REQUIREMENT["needed_at_20x_per_day"] > 0
     assert r["by_horizon"]["60 days"]["alive_with_it"] < \
         r["by_horizon"]["60 days"]["alive_without_the_rescue"], "the transplant must COST survival"

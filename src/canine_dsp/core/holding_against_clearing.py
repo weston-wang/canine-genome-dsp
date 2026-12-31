@@ -21,7 +21,8 @@ this line that is NEITHER is the marrow, which closes by replacing the compartme
 all-or-nothing replacement is not a rate, so it is outside both tests, and that is recorded in
 `marrow_rescue` rather than folded in here.
 
-CORRECTED 2026-12-31, AFTER WES BARRED REPLACING A COMPARTMENT AS WELL AS REMOVING ONE. The marrow no
+CORRECTED TWICE ON 2026-12-31. First on a bar Wes never gave (he barred removing the eye, not
+replacing the marrow); then restored as a candidate, see core/the_marrow_graft_restored.py. The marrow no
 longer closes that way: the row is OPEN and needs 0.0582/day from a non-marrow-toxic mechanism. It is
 still outside both tests, but now for want of a closure rather than for having an unusual one. The
 paragraph above is kept because the distinction it draws is still the right one; this note is here
@@ -101,7 +102,8 @@ def side_by_side(window: float = lk.LONGEST_DOCUMENTED_DOSING_DAYS,
         "what_this_line_s_marks_mean": (
             "HOLDING. Every CLOSED in the route ledger and every positive site margin is a holding "
             "statement, not a clearing one. The marrow is outside both tests and is now OPEN: "
-            "replacing the compartment was barred, and a replacement was never a rate anyway, so "
+            "a marrow graft is obtainable but is not shown to reach zero in this disease "
+            "(core/the_marrow_graft_restored.py), and without one "
             "that site needs 0.0582/day from a non-marrow-toxic mechanism and has none. A "
             "replacement was not a rate in the first place, which is why it was outside both tests "
             "even while it stood."),

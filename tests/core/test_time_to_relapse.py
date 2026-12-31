@@ -93,14 +93,15 @@ def test_the_factor_is_two_measured_fractions_and_not_an_assumed_common_one():
 
 
 def test_the_withdrawn_marrow_rescue_cannot_quietly_return_as_a_closure():
-    """Wes extended his prohibition on removing a compartment to REPLACING one."""
+    """The graft is restored as a candidate (Wes: "I didn't bar marrow") and still may not read
+    as a closure: the site is OPEN until it is shown to reach zero in this disease."""
     from canine_dsp.core import marrow_rescue as mr
 
-    assert "Replacing a compartment is removing it" in mr.WITHDRAWN["why"]
+    assert "didn't bar marrow" in mr.RESTORED["what_wes_said"]
     assert mr.THE_OPEN_REQUIREMENT["so_the_honest_mark"].startswith("OPEN")
     assert mr.THE_OPEN_REQUIREMENT["needed_at_20x_per_day"] > 0.05, (
         "if this ever falls to zero the site closed and the mark must be rewritten, not inherited")
-    assert "readout, not the intervention" in mr.WITHDRAWN["what_survives_the_withdrawal"], (
+    assert "readout, not the intervention" in mr.RESTORED["what_survives"], (
         "the barred thing is the operation; the kind of measurement it produced stays permitted")
 
 

@@ -1,6 +1,7 @@
 """CSF1R INHIBITION, the strongest candidate for the reopened marrow site, DERIVED AND REFUSED.
 
-THE SEARCH, after Wes barred replacing the compartment and the marrow site returned to OPEN. The
+THE SEARCH, run while the marrow graft stood withdrawn on a bar Wes never gave (since restored, see
+core/the_marrow_graft_restored.py); it still answers for a dog with no matched donor. The
 requirement is specific: 0.0582/day at twentyfold resistance from a mechanism that is NOT marrow-toxic,
 because the efficacy gate and the toxicity gate read the same organ at that site. Searched across the
 axes this project requires -- mechanism class, lineage dependency, delivery, dose and schedule -- in
