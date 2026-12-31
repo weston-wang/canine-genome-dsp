@@ -6,7 +6,7 @@
 
 **What this document is.** The list a closing programme has to answer, written down before any closing work. It closes nothing. An absent site reads as closed and is not, so the list comes first.
 
-**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 46 escape routes. 41 candidate treatments. 116 registered figures, of which 105 are counted in dogs with this disease and 7 are labelled transfers.
+**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 46 escape routes. 41 candidate treatments. 188 registered figures, of which 147 are counted in dogs with this disease and 19 are labelled transfers.
 
 ## 1. Site table
 
@@ -59,8 +59,8 @@ Each row is handled in exactly one way. "Not shown to be occupied" is not a clos
 
 | Site | How it is handled | What has been found | Sources |
 |---|---|---|---|
-| The space around the spinal cord, outside its covering | computed, blood-borne | One case report of an extradural mass. Outside the dura there is no barrier, so this is ordinary perfused tissue for a drug; what is special is that a small mass there compresses the cord. *Split from the cord itself: the two sit on opposite sides of the barrier, so one figure cannot serve both.* | [Cooper 2009](https://doi.org/10.1111/j.1751-0813.2009.00397.x) |
-| Spinal cord and cauda equina, inside the covering | computed, behind a barrier | One necropsy case: tumour cells and bleeding in the lumbosacral cord and cauda equina. | [Tyrrell 2001](https://doi.org/10.1111/j.1751-0813.2001.tb10711.x) |
+| The space around the spinal cord, outside its covering | computed, blood-borne | Five cases now: one case report, and a series in which ALL FOUR canine spinal tumours of this kind were extradural -- two distinct epidural masses, one invading from the paravertebral muscle, one in bone. Outside the dura there is no barrier, so this is ordinary perfused tissue for a drug; what is special is that a small mass there compresses the cord. *Split from the cord itself: the two sit on opposite sides of the barrier, so one figure cannot serve both. The series also supplies this row's only outcome, and it is the longest in the table: the dog with a primary low-grade epidural tumour was clinically normal FOUR YEARS after surgery with adjunctive lomustine, a systemic drug working where a barrier was once assumed.* | [Cooper 2009](https://doi.org/10.1111/j.1751-0813.2009.00397.x), [Moore TW, Bentley RT, Moore SA, Provencher M, Warry EE, Kohnken R, Heng HG. Spinal mast cell tumors in dogs: imaging features and clinical outcome of four cases. Vet Radiol Ultrasound 2017;58(1):44-52.](https://doi.org/10.1111/vru.12429) |
+| Spinal cord and cauda equina, inside the covering | computed, behind a barrier | One necropsy case: tumour cells and bleeding in the lumbosacral cord and cauda equina. One case inside the covering against five outside it. | [Tyrrell 2001](https://doi.org/10.1111/j.1751-0813.2001.tb10711.x) |
 | Brain | not shown to be occupied | No blood-borne deposit found in the literature searched. The one intracranial case was a neck tumour growing straight through the occipital bone, which is local extension and is handled as local disease. | [Kingsbury 2024](https://doi.org/10.1002/vms3.1402) |
 | Lung | not shown to be occupied | None of 220 staged dogs had a convincing lung deposit. The one case of widespread spread inside the chest seeded heart, pericardium and mediastinum, not lung tissue. | [Yale 2020](https://doi.org/10.1016/j.jcpa.2020.08.006), [Warland 2014](https://doi.org/10.1111/vco.12012) |
 | Inside the eye: front chamber, iris and ciliary body | computed, behind a barrier | One case: tumour cells in the fluid of the front chamber of a neutered dog with tumours under the skin, dead two months later. A German report describes a tumour of the iris. *Occupied, so it is computed. Removing the eye is barred; this row has to close by treatment.* | [Boostrom 2014](https://doi.org/10.1111/vop.12041), [von Babo 2011](https://pubmed.ncbi.nlm.nih.gov/22143666/) |
@@ -339,6 +339,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Mendez 2020. outcome series, 42 dogs, high grade, irradiated. PMID 31509648. Read as: abstract. [doi:10.1111/vco.12541](https://doi.org/10.1111/vco.12541)
 - Miyoshi 2002. efflux pump staining, 54 tumours. PMID 12130841. Read as: abstract. [doi:10.1292/jvms.64.531](https://doi.org/10.1292/jvms.64.531)
 - Moore 2020. outcome series, 49 dogs, high grade stage I. PMID 31916687. Read as: abstract. [doi:10.1111/vco.12565](https://doi.org/10.1111/vco.12565)
+- Moore TW, Bentley RT, Moore SA, Provencher M, Warry EE, Kohnken R, Heng HG. Spinal mast cell tumors in dogs: imaging features and clinical outcome of four cases. Vet Radiol Ultrasound 2017;58(1):44-52.. case series. PMID 27723239. Read as: abstract. [doi:10.1111/vru.12429](https://doi.org/10.1111/vru.12429)
 - Mu 2021. case report, eyelid, one dog. no PubMed record. Read as: report, Chinese. [doi:10.13881/j.cnki.hljxmsy.2021.03.0079](https://doi.org/10.13881/j.cnki.hljxmsy.2021.03.0079)
 - Multicentre case series 2024. infiltrative skin disease, a separate entity. PMID 38243867. Read as: title. [link](https://pubmed.ncbi.nlm.nih.gov/38243867/)
 - Musser 2024. field use of tigilanol, 149 dogs. PMID 39417411. Read as: abstract. [doi:10.1111/jvim.17211](https://doi.org/10.1111/jvim.17211)

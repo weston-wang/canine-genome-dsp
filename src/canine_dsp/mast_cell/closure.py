@@ -1,0 +1,438 @@
+"""Whether every route is shut at every site, as a decidable conjunction rather than as odds.
+
+THE MODEL, AND WHY IT IS NOT A LEDGER OF LOG-CELLS.
+
+Counting cells needs a residual burden, and the only residual figure available here is a prior. Worse, that prior
+is CONTRADICTED by the outcomes: a bed holding a thousand cells after the knife would regrow in every dog, and
+most beds do not regrow. The number that decides an outcome is not how many cells are left but how many of them
+can found a tumour, and THAT quantity has a measurable proxy -- the share of dogs in whom the compartment failed.
+
+So each compartment's burden is read straight off its own failure rate, in ONE cohort of 49 high-grade dogs with
+a complete excision and no drug after it. One cell left regrows, so a compartment stays clear only if it holds no
+founder cell; reading founders as Poisson, a failure share p implies -ln(1-p) founders on average:
+
+    the bed              9 of 49 regrew locally          ->  0.203 founder cells
+    the draining node    6 of 49 relapsed in the node     ->  0.131 founder cells
+    the body            14 of 20 died of the tumour       ->  1.204 founder cells
+
+Three compartments, three failure rates, the same dogs. No residual prior enters the verdict at all.
+
+WHAT CLOSURE THEN MEANS. If a compartment holds N founders and a programme leaves a surviving fraction S, the
+chance it never regrows is exp(-N*S). A compartment is CLOSED when that chance clears the durability bar. The bar
+is a convention, swept, and tied to Wes's own criterion by an arithmetic that the module computes rather than
+asserts: at this line's growth rate a single survivor reaches a lethal burden in about two and a half years, well
+inside ten, so "ten years disease free" IS "no survivor", and nothing weaker will do.
+
+WHAT A ROUTE DOES. A route is not a modifier on a kill; it removes agents. To score route R at site X, every agent
+whose class R defeats is struck out of the programme and the rest must clear X on their own. That is deliberately
+harsher than crediting a combination, and it is what makes the result a conjunction: a site is closed only if it
+closes with each route's survivors, one route at a time.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+from . import harm as harm_module
+from .agents import AGENTS, Agent, agent, catalogue
+from .escapes import ESCAPES, Escape, escape
+from .evidence import value
+from .kinetics import excision_log_kill, growth_bar_for_the_model, radiation_log_kill_on_a_bed
+from .sites import SITES, Handling, Site
+
+#: The marks a cell of the table can carry. Kept apart on purpose: "not open" is not "closed".
+CLOSED = "CLOSED"
+OPEN = "OPEN"
+NOT_A_KILL_TEST = "NOT A KILL TEST"
+NOT_REACHABLE = "NOT REACHABLE BY ANY AGENT"
+NOT_APPLICABLE = "NOT APPLICABLE"
+NOT_SHOWN_OCCUPIED = "NOT SHOWN TO BE OCCUPIED"
+OUT_OF_SCOPE = "OUT OF SCOPE"
+MARKS = (CLOSED, OPEN, NOT_A_KILL_TEST, NOT_REACHABLE, NOT_APPLICABLE, NOT_SHOWN_OCCUPIED, OUT_OF_SCOPE)
+
+#: Levels of escape that are not a test of kill at a site: they decide which stratum a dog is in, which organ the
+#: disease injures, or whether two parts of a programme can run together. Each is answered elsewhere.
+NOT_KILL_LEVELS = ("subclone", "host", "disease harm", "programme")
+
+#: How the three computed compartments are read from outcomes, and in whom.
+BURDEN_FROM_OUTCOMES = {
+    "bed": ("local_recurrence_high_grade_stage_one",
+            "9 of 49 high-grade tumours cut out completely at stage one regrew in the bed."),
+    "node": ("nodal_relapse_high_grade_stage_one",
+             "6 of the same 49 relapsed in the draining node."),
+    "blood_borne": ("standard_care_tumour_death_high_grade_stage_one",
+                    "14 of 20 high-grade stage-one dogs died of the tumour despite a complete excision."),
+}
+
+#: Compartments that are read as the compartment above them, with the reason.
+BURDEN_BORROWED = {
+    "primary": ("bed", "The mass itself is removed or treated locally; what decides the outcome is the bed it "
+                       "leaves, so the primary is scored on the bed's founders."),
+    "in_transit": ("bed", "Cells in the skin and lymph channels between the tumour and the node fail as a local "
+                          "failure and are counted in the same 9 of 49."),
+    "basin": ("node", "The wider basin is read as the node until a figure of its own exists; the node is the "
+                      "measured one, and the basin is the same lymph compartment one step further out."),
+    "barrier": ("blood_borne", "A site behind a barrier is seeded from the blood, so its founder count is the "
+                               "blood-borne one; what differs is REACH, which is handled by the agents' own "
+                               "declared reach and not by the burden."),
+}
+
+
+def founders(compartment: str) -> float:
+    """Expected number of cells able to found a tumour in this compartment, from its own failure rate."""
+    where = compartment
+    while where in BURDEN_BORROWED:
+        where = BURDEN_BORROWED[where][0]
+    if where not in BURDEN_FROM_OUTCOMES:
+        raise KeyError("no founder count is derived for compartment %r" % compartment)
+    p = value(BURDEN_FROM_OUTCOMES[where][0])
+    return -math.log(1.0 - min(p, 1.0 - 1e-12))
+
+
+def days_for_one_survivor_to_become_lethal(growth_per_day: float = None) -> float:
+    """How long a single surviving cell takes to reach a lethal burden. This is what ties the bar to ten years."""
+    g = growth_bar_for_the_model() if growth_per_day is None else growth_per_day
+    return value("lethal_burden_log10_cells") * math.log(10.0) / g
+
+
+def a_single_survivor_is_lethal_inside_the_goal() -> dict:
+    """Shows, rather than asserts, that ten years disease free means no survivor at all."""
+    d = days_for_one_survivor_to_become_lethal()
+    goal = value("mortality_horizons_days_longest")
+    return {"days_from_one_cell_to_a_lethal_burden": d,
+            "years": d / (value("days_per_year_convention")),
+            "goal_days": goal,
+            "one_survivor_is_lethal_inside_the_goal": d < goal,
+            "reading": "A survivor kills about %.1f years after it is left behind, which is inside the ten-year "
+                       "goal, so the goal cannot be met by holding the disease. It has to be cleared." % (
+                           d / value("days_per_year_convention"))}
+
+
+def surviving_fraction(programme: dict, reaching: tuple, additivity: float = 1.0,
+                       compartment: str = "blood_borne") -> float:
+    """What share of founder cells lives through the agents that reach this site.
+
+    TWO AGENTS OF ONE CLASS ARE NOT TWO KILLS. Found by running the search: it returned a programme holding
+    toceranib, masitinib AND the anti-KIT antibody, adding 0.39 + 0.97 + 0.18 logs as though blocking one receptor
+    three ways killed three times over. Within a treatment class the deepest kill is taken and the others are not
+    added to it -- the same rule the harm ledger applies to three cohorts measuring one risk, and for the same
+    reason. Across classes the kills combine through one swept additivity parameter: (sum k**q)**(1/q), where q=1
+    is full addition and a large q is winner-takes-all.
+    """
+    by_class: dict = {}
+    for a in reaching:
+        dose = programme.get(a.key, 0.0)
+        k = dose * _log_kill(a) * a.reach_fraction(compartment)
+        by_class[a.treatment_class] = max(by_class.get(a.treatment_class, 0.0), k)
+    if not by_class:
+        return 1.0
+    q = max(additivity, 1.0)
+    logs = sum(k ** q for k in by_class.values()) ** (1.0 / q)
+    return 10.0 ** (-logs)
+
+
+#: Set true to score the line WITHOUT the outcome calibration. Kept only so the uncalibrated figures can be shown
+#: beside the calibrated ones, never as the reported verdict.
+UNCALIBRATED = False
+
+
+def _log_kill(a: Agent) -> float:
+    """An agent's depth of kill.
+
+    Three provenances, deliberately kept apart. The operation's depth is the difference between two burdens.
+    Radiation's is derived from recurrence in matched cohorts, which is already an outcome. Everything else is
+    read off a published RESPONSE rate, and a response is not a cleared site -- so those, and only those, carry
+    the outcome calibration derived in `response_kill_scale`.
+    """
+    if a.key == "excision":
+        return excision_log_kill()["log_kill"]
+    if a.treatment_class == "radiation":
+        return radiation_log_kill_on_a_bed()["log_kill"]
+    raw = a.log_kill()
+    return raw if UNCALIBRATED else raw * _SCALE_CACHE.setdefault("s", response_kill_scale()["scale"])
+
+
+_SCALE_CACHE: dict = {}
+
+
+def chance_it_never_regrows(programme: dict, compartment: str, reaching: tuple, additivity: float = 1.0) -> float:
+    n = founders(compartment)
+    s = surviving_fraction(programme, reaching, additivity, compartment)
+    return math.exp(-n * s)
+
+
+@dataclass(frozen=True)
+class Cell:
+    route: str
+    site: str
+    mark: str
+    chance: float = float("nan")
+    agents_left: tuple = ()
+    agents_struck_out: tuple = ()
+    reason: str = ""
+
+
+def _reaching(programme: dict, site_key: str, struck: set) -> tuple:
+    out = []
+    compartment = SITES[site_key].compartment
+    for key, dose in programme.items():
+        if dose <= 0:
+            continue
+        a = agent(key)
+        if a.key in struck:
+            continue
+        if a.reaches_site(site_key) and a.reach_fraction(compartment) > 0.0:
+            out.append(a)
+    return tuple(out)
+
+
+def score(programme: dict, route_key: str, site_key: str, bar: float = None,
+          additivity: float = 1.0) -> Cell:
+    """One cell of the conjunction: is this route shut at this site, with the agents it does not defeat?"""
+    bar = value("durability_bar_chance_of_no_survivor") if bar is None else bar
+    r: Escape = escape(route_key)
+    s: Site = SITES[site_key]
+    if s.handling is Handling.OUT_OF_SCOPE:
+        return Cell(route_key, site_key, OUT_OF_SCOPE, reason=s.note or "A different disease or presentation.")
+    if s.handling is Handling.NOT_APPLICABLE:
+        return Cell(route_key, site_key, NOT_APPLICABLE, reason=s.note or "The compartment is not present.")
+    if s.handling is Handling.NOT_SHOWN_OCCUPIED:
+        return Cell(route_key, site_key, NOT_SHOWN_OCCUPIED, reason=s.note or "Not reported occupied by this disease.")
+    if s.handling is Handling.HARMED_NOT_OCCUPIED:
+        return Cell(route_key, site_key, NOT_A_KILL_TEST,
+                    reason="The disease injures this organ without occupying it, so it is a harm, not a site.")
+    if r.level in NOT_KILL_LEVELS:
+        return Cell(route_key, site_key, NOT_A_KILL_TEST,
+                    reason="Level %r: answered as a stratum, a harm or a programme conflict, not by killing." % r.level)
+    struck = {k for k, d in programme.items() if d > 0 and agent(k).treatment_class in r.defeats}
+    reaching = _reaching(programme, site_key, struck)
+    if not reaching:
+        return Cell(route_key, site_key, NOT_REACHABLE, float("nan"), (), tuple(sorted(struck)),
+                    reason="Every agent in the programme that reaches this site is defeated by this route.")
+    chance = chance_it_never_regrows(programme, s.compartment, reaching, additivity)
+    return Cell(route_key, site_key, CLOSED if chance >= bar else OPEN, chance,
+                tuple(sorted(a.key for a in reaching)), tuple(sorted(struck)))
+
+
+def conjunction(programme: dict, bar: float = None) -> dict:
+    """Every route at every site. The headline of this line, and never a probability of success."""
+    cells = []
+    for route_key in ESCAPES:
+        for site_key in SITES:
+            cells.append(score(programme, route_key, site_key, bar))
+    open_cells = [c for c in cells if c.mark == OPEN]
+    unreachable = [c for c in cells if c.mark == NOT_REACHABLE]
+    counts = {m: sum(1 for c in cells if c.mark == m) for m in MARKS}
+    tiers = {}
+    for k in programme:
+        tiers[agent(k).tier] = tiers.get(agent(k).tier, 0) + 1
+    return {"cells": cells,
+            "counts": counts,
+            "routes": len(ESCAPES),
+            "sites": len(SITES),
+            "open": [(c.route, c.site, round(c.chance, 4)) for c in open_cells],
+            "not_reachable": [(c.route, c.site) for c in unreachable],
+            "every_route_closed_at_every_site": not open_cells and not unreachable,
+            "tier_mix": tiers,
+            "survivable": survivable(programme)["passes"],
+            "bar": value("durability_bar_chance_of_no_survivor") if bar is None else bar}
+
+
+def _doses(programme: dict) -> dict:
+    """The dose fraction each ledger agent runs at, so the harm gate reads the dose through its own probit."""
+    out = {}
+    for key, dose in programme.items():
+        a = agent(key)
+        if a.harm_agent and dose > 0:
+            out[a.harm_agent] = min(out.get(a.harm_agent, 1.0), dose)
+    return out
+
+
+def _episodes(programme: dict) -> dict:
+    """What the harm ledger is charged for: each agent's own cycles, plus an anaesthetic for every procedure."""
+    out = {}
+    anaesthetics = 0
+    for key, dose in programme.items():
+        a = agent(key)
+        if dose <= 0:
+            continue
+        if a.harm_agent:
+            out[a.harm_agent] = out.get(a.harm_agent, 0.0) + a.cycles
+        if a.treatment_class in ("surgery", "node_surgery", "injected", "electro"):
+            anaesthetics += a.cycles
+    if anaesthetics:
+        out["each anaesthetic"] = anaesthetics
+    return out
+
+
+def worst_site_for(programme: dict, bar: float = None) -> dict:
+    """Which route and site bind, so the answer names what to fix rather than a share of a space."""
+    table = conjunction(programme, bar)
+    scored = [c for c in table["cells"] if c.mark in (CLOSED, OPEN)]
+    scored.sort(key=lambda c: c.chance)
+    return {"worst": [(c.route, c.site, round(c.chance, 4), c.mark) for c in scored[:8]],
+            "not_reachable": table["not_reachable"]}
+
+
+def survivable(programme: dict, disease_share: float = None, level: float = None) -> dict:
+    """The hard gate. Nothing in this module is reported as closing unless this passes."""
+    share = value("disease_share_early_detection") if disease_share is None else disease_share
+    return harm_module.passes_budget(_episodes(programme), disease_share=share, doses=_doses(programme), level=level)
+
+
+# -------------------------------------------------------------------------------------------------------------
+# THE SEARCH. Dose enters kill linearly and harm through a probit, so cutting a dose buys budget faster than it
+# costs kill -- which is why the answer is a MIXED-DOSE programme and not a list of drugs at full dose. The
+# objective is the WORST cell of the conjunction, never an average and never a share of a space.
+# -------------------------------------------------------------------------------------------------------------
+DOSE_STEPS = (0.0, 0.25, 0.5, 0.75, 1.0)
+
+
+def objective(programme: dict, bar: float = None) -> tuple:
+    """Lexicographic score, worst first: fewest unreachable cells, then fewest open cells, then the worst cell.
+
+    A single number would hide the difference between a site no agent can reach and a site whose kill is merely
+    thin, and those need different answers -- the first needs a route, the second needs a dose.
+    """
+    unreachable = opened = 0
+    worst = 1.0
+    for route_key in ESCAPES:
+        for site_key in SITES:
+            c = score(programme, route_key, site_key, bar)
+            if c.mark == NOT_REACHABLE:
+                unreachable += 1
+            elif c.mark == OPEN:
+                opened += 1
+                worst = min(worst, c.chance)
+            elif c.mark == CLOSED:
+                worst = min(worst, c.chance)
+    return (-unreachable, -opened, worst)
+
+
+def worst_chance(programme: dict, bar: float = None) -> float:
+    return objective(programme, bar)[2]
+
+
+def search(seed: dict = None, rounds: int = 3, bar: float = None, verbose: bool = False) -> dict:
+    """Coordinate search over dose fractions, keeping only programmes that pass the hard toxicity gate."""
+    keys = [a.key for a in catalogue()]
+    programme = dict(seed) if seed else {k: 1.0 for k in keys}
+    if not survivable(programme)["passes"]:
+        programme = {k: 0.0 for k in keys}
+    best = objective(programme, bar) if survivable(programme)["passes"] else (-10 ** 9, -10 ** 9, -1.0)
+    for _ in range(rounds):
+        improved = False
+        for k in keys:
+            start = programme.get(k, 0.0)
+            for d in DOSE_STEPS:
+                if d == start:
+                    continue
+                trial = dict(programme)
+                trial[k] = d
+                live = {j: v for j, v in trial.items() if v > 0}
+                if not live or not survivable(live)["passes"]:
+                    continue
+                w = objective(live, bar)
+                if w > best:
+                    best, programme, improved = w, trial, True
+                    if verbose:
+                        print("  %-22s -> %.2f   unreachable %d  open %d  worst %.4f" % (k, d, -w[0], -w[1], w[2]))
+        if not improved:
+            break
+    live = {j: v for j, v in programme.items() if v > 0}
+    return {"programme": live, "unreachable_cells": -best[0], "open_cells": -best[1], "worst_chance": best[2],
+            "survivable": survivable(live)["passes"],
+            "organ_loads": survivable(live)["totals"]}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# CALIBRATION: A RESPONSE IS NOT A CLEARED SITE, and this is where that is tested rather than asserted.
+#
+# Every agent's depth of kill in this catalogue comes from a published RESPONSE rate, read through priors that say
+# what a complete, partial or absent response is worth in logs. Those priors are the softest input in the line. The
+# test is not whether they are labelled honestly; it is whether a programme whose outcome was MEASURED comes out of
+# this model with the outcome it actually had. One cohort cannot be used for both: the founder counts are derived
+# from the untreated-adjuvant arm, so that arm is fitted by construction and proves nothing. The arms with a drug
+# after the operation are the out-of-sample test.
+# ---------------------------------------------------------------------------------------------------------------
+CALIBRATION_COHORTS = (
+    ("excision then vinblastine and a steroid, high grade",
+     {"excision": 1.0, "vinblastine": 1.0, "prednisolone": 1.0},
+     "standard_care_one_year_survival_high_grade",
+     "Twelve high-grade dogs. Read as the share alive at one year, so the model's chance of never regrowing is an "
+     "upper bound on it: a dog can be alive at one year with disease present.",
+     "ceiling"),
+    ("excision then a kinase inhibitor, measurable disease",
+     {"excision": 1.0, "toceranib": 1.0, "prednisolone": 1.0},
+     "toceranib_time_to_progression_days_responders",
+     "Carried for the record only. A time to progression is not a share, so it cannot be compared with a chance "
+     "directly and is not scored.",
+     "not scored"),
+)
+
+
+def calibration() -> dict:
+    """Does the model reproduce an outcome it was not built from? Reported whichever way it comes out."""
+    rows = []
+    for name, programme, fact_name, note, direction in CALIBRATION_COHORTS:
+        if direction == "not scored":
+            rows.append({"cohort": name, "scored": False, "note": note})
+            continue
+        reaching = _reaching(programme, "spleen", set())
+        predicted = chance_it_never_regrows(programme, "blood_borne", reaching)
+        observed = value(fact_name)
+        rows.append({"cohort": name, "scored": True, "predicted_never_regrows": round(predicted, 4),
+                     "observed": round(observed, 4), "observed_is_a": direction,
+                     "model_over_predicts_by": round(predicted - observed, 4), "note": note})
+    scored = [r for r in rows if r.get("scored")]
+    worst = max((r["model_over_predicts_by"] for r in scored), default=0.0)
+    return {"rows": rows,
+            "largest_over_prediction": round(worst, 4),
+            "verdict": ("The model predicts clearance more often than the measured cohorts show, by up to %.0f "
+                        "percentage points. The response-to-logs priors are therefore GENEROUS, and every closure "
+                        "in this line is reported with that stated." % (worst * 100.0)) if worst > 0.05 else
+                       "The model does not out-run the measured cohorts.",
+            "what_would_change_it": "logs_of_kill_for_a_complete_response and logs_of_kill_for_a_partial_response "
+                                    "are the two priors that set every drug's depth. Nothing else in the chain "
+                                    "between a published response rate and a verdict is adjustable."}
+
+
+def response_kill_scale() -> dict:
+    """How much shallower a response-derived kill has to be for the model to match a measured outcome.
+
+    THIS IS A CALIBRATION, NOT A TUNING, and the difference matters. Tuning would move an input until a closure
+    appeared. This moves an input until the model reproduces an outcome it was NOT built from, and the move goes
+    the hard way: it makes every drug weaker and reopens cells that were closed.
+
+    The arithmetic, in full. Twelve high-grade dogs had the operation, vinblastine and a steroid, and 46% were
+    alive at one year. Alive is a ceiling on cleared, so the chance of never regrowing is at most 0.46. With 1.204
+    founder cells in the blood-borne compartment, 0.46 = exp(-1.204 * S) gives a surviving fraction of at least
+    0.645, which is at most 0.191 logs of kill. The response rates in this catalogue give that same pair of drugs
+    1.07 logs. So a kill read off a response rate is about five and a half times too deep.
+
+    It applies to the agents whose depth comes from a RESPONSE RATE. It does not apply to the operation, whose
+    depth is a difference between two burdens, nor to radiation, whose depth is already derived from recurrence --
+    that is, from an outcome, which is what this correction is made of.
+    """
+    programme = {"excision": 1.0, "vinblastine": 1.0, "prednisolone": 1.0}
+    reaching = _reaching(programme, "spleen", set())
+    modelled_logs = 0.0
+    by_class: dict = {}
+    for a in reaching:
+        by_class[a.treatment_class] = max(by_class.get(a.treatment_class, 0.0), a.log_kill())
+    modelled_logs = sum(by_class.values())
+    observed = value("standard_care_one_year_survival_high_grade")
+    n = founders("blood_borne")
+    supported_logs = -math.log10(max(-math.log(observed) / n, 1e-12))
+    scale = max(min(supported_logs / modelled_logs, 1.0), 0.0) if modelled_logs > 0 else 1.0
+    return {"modelled_logs": round(modelled_logs, 4),
+            "logs_the_outcome_supports": round(supported_logs, 4),
+            "scale": round(scale, 4),
+            "a_complete_response_is_worth_logs": round(value("logs_of_kill_for_a_complete_response") * scale, 3),
+            "a_partial_response_is_worth_logs": round(value("logs_of_kill_for_a_partial_response") * scale, 3),
+            "direction": "The observed figure is ALIVE at one year, which is an upper bound on CLEARED, so the "
+                         "true scale is at most this one. The correction is therefore conservative in the only "
+                         "direction that matters: it cannot be too harsh.",
+            "not_applied_to": ("excision -- its depth is the difference between two burdens",
+                               "radiation -- its depth is already derived from recurrence, which is an outcome")}

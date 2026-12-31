@@ -18,9 +18,36 @@ ALLOWED_FROM_REPO = {"canine_dsp.core.evidence"}
 
 # Plain arithmetic constants any module may use. Anything else belongs in facts.py as a registered figure.
 PLAIN_FLOATS = {0.0, 0.5, 1.0, 2.0, 10.0, 100.0}
+
+#: Guards against dividing by zero or taking the logarithm of zero. Not a figure about anything: changing one
+#: cannot move a verdict, only stop a crash.
+NUMERICAL_GUARDS = {1e-6, 1e-9, 1e-12}
 PLAIN_INT_LIMIT = 12
 # Named, documented tolerances that live beside the code that uses them.
-PER_FILE_FLOATS = {"evidence.py": {0.006}}
+PER_FILE_FLOATS = {"evidence.py": {0.006},
+                   # The dose grid the search steps over. A dose fraction is not a measurement of the disease; it
+                   # is the programme's own description, and the harm of each fraction is DERIVED from the
+                   # measured full-dose rate rather than written here.
+                   "closure.py": {0.25, 0.75,
+                                  # the threshold at which the calibration check calls an over-prediction large
+                                  # enough to report in words. It gates a sentence, never a number.
+                                  0.05},
+                   }
+
+#: Keyword arguments whose value is a SCHEDULE rather than a measurement: how many cycles a protocol runs and over
+#: how many days. These come from the protocol as published and are not figures about the disease, so a literal is
+#: allowed in that one position and nowhere else. Narrow on purpose: widening this list is how a guard stops
+#: guarding.
+SCHEDULE_KEYWORDS = ("cycles", "days")
+
+
+def _schedule_literals(tree) -> set:
+    out = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.keyword) and node.arg in SCHEDULE_KEYWORDS:
+            if isinstance(node.value, ast.Constant):
+                out.add(id(node.value))
+    return out
 
 
 def _modules():
@@ -60,10 +87,13 @@ def test_no_number_is_written_outside_the_fact_registry():
     for path in _modules():
         if path.name == "facts.py":
             continue
-        allowed = PLAIN_FLOATS | PER_FILE_FLOATS.get(path.name, set())
+        allowed = PLAIN_FLOATS | NUMERICAL_GUARDS | PER_FILE_FLOATS.get(path.name, set())
         tree = ast.parse(path.read_text(encoding="utf-8"))
+        schedule = _schedule_literals(tree)
         for node in ast.walk(tree):
             if not isinstance(node, ast.Constant) or isinstance(node.value, bool):
+                continue
+            if id(node) in schedule:
                 continue
             v = node.value
             if isinstance(v, float) and v not in allowed:

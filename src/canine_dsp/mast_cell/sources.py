@@ -231,3 +231,32 @@ _s("ciammaichella2025", "Ciammaichella 2025", "40826511", "10.1111/vsu.70003",
    "node removal complications, 127 dogs with skin cancers", country="Italy")
 _s("huerta2022", "Huerta 2022", "36060485", "", "deep pelvic node removal for another tumour, 136 dogs",
    url="https://pmc.ncbi.nlm.nih.gov/articles/PMC9377189/")
+
+# --- added with the harm and growth sections ----------------------------------------------------------------------
+_s("kuijlaars2021", "Kuijlaars 2021", "33634470", "10.1111/jsap.13305",
+   "masitinib and protein loss in the urine, 28 tumour-bearing dogs", country="United Kingdom")
+_s("panizza2019", "Panizza 2019", "31810818", "10.1016/j.ebiom.2019.11.037",
+   "first-in-human dose escalation of the injected agent, 22 patients", country="Australia")
+_s("rangel2023", "Rangel 2023", "38030630", "10.1038/s41598-023-45433-4",
+   "electric-pulse chemotherapy for bladder cancer, 21 dogs", country="Brazil")
+_s("vanlelyveld2015", "van Lelyveld 2015", "25728289", "10.1111/jsap.12320",
+   "mitotic count against proliferation index, 162 dogs", country="United Kingdom")
+
+_s("moore2017spine", "Moore TW, Bentley RT, Moore SA, Provencher M, Warry EE, Kohnken R, Heng HG. Spinal mast cell "
+                     "tumors in dogs: imaging features and clinical outcome of four cases. Vet Radiol Ultrasound "
+                     "2017;58(1):44-52.", pmid="27723239", doi="10.1111/vru.12429", kind="case series",
+    checked="abstract", language="English", country="United States")
+_s("lemetayer2015", "Lemetayer JD, Dowling PM, Taylor SM, Papich MG. Pharmacokinetics and distribution of "
+                    "voriconazole in body fluids of dogs after repeated oral dosing. J Vet Pharmacol Ther "
+                    "2015;38(5):451-6.", pmid="25691353", doi="10.1111/jvp.12208", kind="pharmacokinetic study",
+    checked="abstract", language="English", country="Canada")
+
+_s("roberts1987", "Roberts SM, Lavach JD, Severin GA, Withrow SJ, Gillette EL. Ophthalmic complications following "
+                  "megavoltage irradiation of the nasal and paranasal cavities in dogs. J Am Vet Med Assoc "
+                  "1987;190(1):43-7.", pmid="3102420", kind="case series", checked="abstract",
+    language="English", country="United States")
+_s("meier2019", "Meier V, Besserer J, Roos M, Rohrer Bley C. A complication probability study for a "
+                "definitive-intent, moderately hypofractionated image-guided intensity-modulated radiotherapy "
+                "protocol for anal sac adenocarcinoma in dogs. Vet Comp Oncol 2019;17(1):21-31.",
+    pmid="30136336", doi="10.1111/vco.12441", kind="dose-volume modelling study", checked="abstract",
+    language="English", country="Switzerland")

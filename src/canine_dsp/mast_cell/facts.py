@@ -313,3 +313,363 @@ transferred("toceranib_dose_changed_reduced_dose", 8 / 40, Q.EVENT_FRACTION, "be
 measured("vinblastine_dose_with_toceranib_mg_m2", 1.6, Q.RATIO, "robat2012",
          kind="highest tolerated vinblastine dose when given with the kinase inhibitor",
          note="Every two weeks; more than a 50% cut in dose intensity, limited by neutropenia.")
+
+
+# ======================================================================================================================
+# D. WHAT EACH TREATMENT, AND THE DISEASE ITSELF, DOES TO THE DOG
+#    Every harm carries its own count and denominator, and its `kind` says WHAT THE EVENT IS. A death, an organ
+#    failure, a reversible laboratory change and an endoscopic lesion with no signs are not the same event and are
+#    never added together. `harm.py` attaches the organ injured and who owns the harm.
+# ======================================================================================================================
+_E = Q.EVENT_FRACTION
+
+# --- vinblastine: the one agent with a measured dose-response for harm in this disease -------------------------------
+_frac("vinblastine_severe_event_requiring_discontinuation", 2, 41, "thamm1999", _E,
+      note="Any adverse event in 8 of 41; two were severe enough to stop treatment.")
+_frac("vinblastine_grade_three_or_four_at_2_0", 0, 7, "vickery2008", _E,
+      note="24 dogs across four dose levels; the paper reports no grade 3 or 4 event at 2 or 2.33 mg/m2. The "
+           "per-level denominators are reconstructed as even sixths and are the weakest part of this row.")
+_frac("vinblastine_grade_three_or_four_at_2_67", 2, 21, "vickery2008", _E,
+      note="Published as 9.5% of treatments at 2.67 mg/m2.")
+_frac("vinblastine_grade_three_or_four_at_3_0", 1, 17, "vickery2008", _E,
+      note="Published as 5.9% of treatments at 3 mg/m2. NOT monotonic with dose, which is what a small denominator "
+           "looks like; the model must not read a fall in harm with a rise in dose.")
+_frac("vinblastine_febrile_neutropenia_with_lomustine", 2, 25, "rassnick2010", _E,
+      note="Published as 8% of vinblastine administrations in the alternating protocol.")
+
+# --- lomustine: the harm that is a death, kept apart from the harm that is a laboratory change -----------------------
+_frac("lomustine_liver_injury", 11, 179, "kristal2004", _E,
+      note="Cumulative-dose related, detected a median of 11 weeks after the last dose, and irreversible.")
+_frac("lomustine_death_from_liver_failure", 7, 179, "kristal2004", _E,
+      note="PUT DOWN for progressive liver failure. This is a DEATH and is the only figure in this registry that may "
+           "enter a mortality ledger for this drug. Dogs with many tumour types, not this disease alone.")
+_frac("lomustine_stopped_for_liver_injury_randomised", 27, 82, "vail2012", _E,
+      note="A blinded randomised trial in THIS disease: one dog in three could not continue. Five times the rate of "
+           "the earlier series, and the two are kept side by side rather than averaged.")
+_frac("paclitaxel_stopped_for_liver_injury_randomised", 3, 170, "vail2012", _E)
+_frac("lomustine_persistent_liver_enzyme_rise", 2, 25, "rassnick2010", _E,
+      note="Published as 9% in the alternating protocol; a laboratory change, not an injury.")
+
+# --- the licensed kinase inhibitors ----------------------------------------------------------------------------------
+_frac("toceranib_grade_three_or_four_diarrhoea_label_dose", 10, 145, "london2009", _E,
+      note="Published as 6.9% at 3.25 mg/kg.")
+_frac("toceranib_grade_three_or_four_vomiting_label_dose", 13, 145, "london2009", _E, note="Published as 9.2%.")
+_frac("toceranib_grade_three_or_four_anorexia_label_dose", 9, 145, "london2009", _E, note="Published as 6.2%.")
+transferred("toceranib_any_grade_three_or_four_reduced_dose", 4 / 40, _E, "bernabe2013",
+            from_population=_OTHER_TUMOUR_DOG, direction="floor", k=4, n=40,
+            kind="share of dogs with any severe adverse event",
+            justification="Dogs with tumours other than this one, all on an acid blocker. A dog with this disease "
+                          "carries histamine-driven gut injury on top, so its rate can only be the same or higher. "
+                          "One of these four dogs accounted for three of the nine severe events.")
+transferred("toceranib_grade_three_or_four_gut_event_reduced_dose", 0 / 40, _E, "bernabe2013",
+            from_population=_OTHER_TUMOUR_DOG, direction="floor", k=0, n=40,
+            kind="share of dogs with a severe gut event",
+            justification="As above. A count of zero in 40 is not a rate of zero: the registry draws it from its own "
+                          "posterior, whose upper end is about one dog in fourteen.")
+_frac("masitinib_any_adverse_event", 25, 39, "grant2016", _E,
+      note="Liver enzyme rise in 9 and vomiting in 6 were the commonest.")
+_frac("masitinib_liver_enzyme_rise", 9, 39, "grant2016", _E, note="A laboratory change, not an injury.")
+transferred("masitinib_protein_losing_kidney_change", 4 / 22, _E, "kuijlaars2021",
+            from_population=_OTHER_TUMOUR_DOG, direction="either way", k=4, n=22,
+            kind="share of dogs that became protein-losing",
+            justification="28 tumour-bearing dogs of mixed type; this disease is among those treated with this drug, "
+                          "but the series does not break the count down by tumour.",
+            note="Every case appeared within one month. No dog became azotaemic, developed fluid retention or died "
+                 "of it, and both dogs taken off the drug improved. A REVERSIBLE kidney change, never a death.")
+
+# --- the steroid, the antibody and the local agents -------------------------------------------------------------------
+transferred("prednisone_endoscopic_ulcer", 4 / 6, _E, "whittemore2019",
+            from_population=_HEALTHY_DOG, direction="floor", k=4, n=6,
+            kind="share of dogs with a stomach or duodenal ulcer seen at endoscopy",
+            justification="HEALTHY dogs given 2 mg/kg daily for 28 days. A dog with this disease has histamine "
+                          "driving acid on top of the steroid, so the healthy rate is a floor.",
+            note="NOT A BLEED AND NOT A DEATH: none of the 12 dogs on prednisone showed any clinical sign of "
+                 "gastrointestinal bleeding. The event is an endoscopic lesion, and is charged as one.")
+_frac("checkpoint_antibody_serious_event", 3, 51, "chon2026", _E,
+      note="Anaphylaxis, low blood pressure and bleeding into the tumour, across all tumour types in the trial.")
+_frac("checkpoint_antibody_with_radiation_severe_event", 5, 18, "martin2026", _E,
+      note="Seven of the 18 dogs had an adverse event attributed to the antibody; five reached grade 3. Radiation "
+           "events were all grade 1.")
+_frac("injected_agent_wound_needing_intervention", 5, 117, "reddell2021", _E,
+      note="The wound left when the tumour sloughs is expected, not an adverse event: it appears between days 3 and "
+           "14 and heals by second intention in 28 to 42 days. Five of 117 dogs needed anything done to it.")
+transferred("injected_agent_serious_event_human", 2 / 22, _E, "panizza2019",
+            from_population=_HUMAN, direction="either way", k=2, n=22,
+            kind="share of patients with a serious adverse event",
+            justification="First-in-human dose escalation of the same molecule by the same route. Carried because "
+                          "the canine trials report no serious-event count at all. Both events (airway obstruction, "
+                          "blood infection) followed injection of head and neck tumours, so the figure is about "
+                          "WHERE it was injected as much as the drug.",
+            note="An injection-site reaction occurred in every tumour at every dose, including the lowest.")
+transferred("electrochemotherapy_serious_event", 2 / 21, _E, "rangel2023",
+            from_population=_OTHER_TUMOUR_DOG, direction="either way", k=2, n=21,
+            kind="share of dogs with a serious adverse event",
+            justification="Dogs with bladder cancer, treated through the bladder wall with intravenous drug. The "
+                          "serious events were narrowing of the ureters, which is a property of that site and not of "
+                          "the technique, so the direction cannot be signed for skin treatment.",
+            note="No deaths during or immediately after treatment; mild events in 19 of 21.")
+_frac("radiation_severe_late_toxicity", 6, 302, "mason2021", _E,
+      note="Published as 1.9%, occurring years after treatment. Mild late change was common in both schedules. The "
+           "count of 6 is reconstructed from the percentage.")
+
+# --- the operations: charged like a drug, because a local route is not a free dose increase ----------------------------
+_frac("wound_complication_after_excision", 28, 209, "iodence2021", _E,
+      note="More likely when chemotherapy was given within 30 days of surgery; steroids were not associated.")
+transferred("node_removal_complication_after_surgery", 32 / 140, _E, "ciammaichella2025",
+            from_population=_OTHER_TUMOUR_DOG, direction="either way", k=32, n=140,
+            kind="share of node removals with a complication afterwards",
+            justification="127 dogs with skin and subcutaneous cancers, of which this disease is the commonest; the "
+                          "series does not break the count down by tumour. Deep pelvic nodes 11 of 27, throat nodes "
+                          "7 of 27, armpit nodes 14 of 86, so the site matters more than the tumour.",
+            note="Three of 140 had a complication during the operation and no death was reported.")
+transferred("deep_pelvic_node_removal_death", 1 / 136, _E, "huerta2022",
+            from_population=_OTHER_TUMOUR_DOG, direction="ceiling", k=1, n=136,
+            kind="share of deep pelvic node removals ending in death",
+            justification="A different tumour, and every node removed was enlarged and known to be involved. A "
+                          "mapped node of normal size in this disease is a smaller operation, so this is a CEILING.",
+            note="Bleeding in 24 of 136 with 11 transfused, and partial hind-limb paralysis in 4.")
+transferred("anaesthetic_death_healthy_dog", 0.0005, _E, "brodbelt2008",
+            from_population=_HEALTHY_DOG, direction="either way", kind="share of anaesthetics ending in death", n=98036,
+            justification="98,036 dogs across 117 practices, stratified by physical status. A dog with a skin tumour "
+                          "and no other illness is in the healthy band; the overall figure of 0.17% is not, because "
+                          "it averages in sick dogs.",
+            note="The project assumes an otherwise healthy dog, so the healthy band is used as a DERIVATION from the "
+                 "stratified cohort, not as a discount applied to the overall rate.")
+transferred("anaesthetic_death_sick_dog", 0.0133, _E, "brodbelt2008",
+            from_population=_ANY_DOG, direction="either way", kind="share of anaesthetics ending in death", n=98036,
+            justification="The other end of the same stratification, for a dog whose disease has reached the stage "
+                          "of systemic illness. Kept so that the assumption of a healthy dog is visible as a choice "
+                          "between two measured bands rather than as a single population average.")
+
+
+# ======================================================================================================================
+# E. GROWTH, BURDEN, AND WHAT HAPPENS UNDER STANDARD CARE
+#    NO SERIAL-IMAGING DOUBLING TIME EXISTS FOR THIS DISEASE IN DOGS (searched; see MAST_CELL_STATUS.md). The growth
+#    bar is therefore derived two ways that must agree: forward from the mitotic count, and backward from survival.
+# ======================================================================================================================
+measured("mitotic_count_threshold_per_ten_fields", 5.0, Q.COUNT_PER_FIELD, "romansik2007",
+         kind="mitoses per ten fields at 400x (2.7 mm2) that splits survival", n=148,
+         note="Below it median survival was 70 months; above it, 2 months, whatever the grade.")
+measured("survival_months_low_mitotic_count", 70.0, Q.DAYS, "romansik2007",
+         kind="median survival in months at five or fewer mitoses per ten fields", n=148,
+         note="Stored in months, as published. The unit is named in the kind so nothing reads it as days.")
+measured("survival_months_high_mitotic_count", 2.0, Q.DAYS, "romansik2007",
+         kind="median survival in months above five mitoses per ten fields", n=148)
+_frac("high_mitotic_count_sensitivity_for_tumour_death", 12, 37, "vanlelyveld2015",
+      "share of dogs that died of the tumour whose count was above five", Q.EVENT_FRACTION,
+      note="Published as 32.4% of the 37 dogs that died of the tumour. So two thirds of the dogs this disease kills "
+           "have a LOW mitotic count: the threshold is specific, not sensitive, and a programme de-escalated on a "
+           "low count fails most of the dogs that die.")
+_frac("high_mitotic_count_specificity_for_tumour_death", 120, 125, "vanlelyveld2015",
+      "share of dogs that did not die of the tumour whose count was five or below", Q.EVENT_FRACTION,
+      note="Published as 96.0%; denominators reconstructed from 162 dogs and 37 tumour deaths.")
+_frac("mitotic_count_two_or_more_sensitivity", 28, 37, "vanlelyveld2015",
+      "share of dogs that died of the tumour whose count was two or more", Q.EVENT_FRACTION,
+      note="Published as 75.7%. A three-tier count separates better than the single threshold at five.")
+_frac("high_proliferation_index_sensitivity", 32, 37, "vanlelyveld2015",
+      "share of dogs that died of the tumour with a high proliferation index", Q.EVENT_FRACTION,
+      note="Published as 86.5%, with specificity 57.9%. The index separates survival WITHIN the low-mitotic group "
+           "and not within the high one, so it is the second axis only where the first is uninformative.")
+measured("proliferation_index_threshold", 1.8, Q.RATIO, "scase2006",
+         kind="proliferation index that splits survival within the middle grade", n=121)
+measured("survival_days_middle_grade_high_proliferation", 395.0, Q.DAYS, "scase2006",
+         kind="median survival above that index", n=121,
+         note="Below the index, three-year survival was 0.77 and the median was not reached.")
+
+# --- what happens under standard care, by stratum. These are the comparator the programme must beat. -----------------
+_S = Q.SURVIVAL_FRACTION
+measured("standard_care_survival_days_high_grade_stage_one", 1046.0, Q.DAYS, "moore2020",
+         kind="median survival after excision alone, high grade with no spread found", n=49,
+         note="One-year survival 79.3%, two-year 72.9%; adjuvant drugs made no difference to it. This is the "
+              "comparator that makes high-grade stage-one disease HARD to improve on, and it contradicts the "
+              "two-tier grading paper's 'under four months' for high grade, which was not stage-restricted.")
+_frac("standard_care_tumour_death_high_grade_stage_one", 14, 20, "moore2020",
+      "share of known causes of death that were the tumour", Q.EVENT_FRACTION)
+measured("standard_care_one_year_survival_low_grade", 0.94, _S, "sabattini2015",
+         kind="one-year survival of re-graded low-grade tumours", n=71)
+measured("standard_care_one_year_survival_high_grade", 0.46, _S, "sabattini2015",
+         kind="one-year survival of re-graded high-grade tumours", n=12)
+measured("standard_care_survival_days_high_grade_with_nodal_spread", 371.0, Q.DAYS, "chalfon2022",
+         kind="median survival with the node removed and drugs given", n=31,
+         note="Without removing the involved node: 250 days (n=18), with time to progression 150 against 229 days.")
+measured("standard_care_survival_days_high_grade_nodal_spread_no_lymphadenectomy", 250.0, Q.DAYS, "chalfon2022",
+         kind="median survival with the involved node left in place and drugs given", n=18)
+measured("standard_care_survival_days_stage_four", 110.0, Q.DAYS, "pizzoni2018",
+         kind="median survival with spread beyond the regional node", n=45,
+         note="Independent of grade, site and KIT status. Prospective. 41 of the 45 also had regional nodal spread.")
+measured("standard_care_time_to_progression_days_high_grade_metastatic_node", 214.0, Q.DAYS, "guerra2022",
+         kind="median time to progression, node removed and drugs given, high grade", n=26,
+         note="Median survival 545 days. In the 34 low-grade dogs of the same series it was not reached.")
+measured("standard_care_survival_days_unresectable_on_masitinib", 617.0, Q.DAYS, "hahn2010",
+         kind="median survival of dogs with unresectable tumour on the drug", n=106,
+         note="Against 322 days on placebo (n=26). The comparator for gross disease that cannot be cut out.")
+measured("standard_care_survival_days_unresectable_on_placebo", 322.0, Q.DAYS, "hahn2010",
+         kind="median survival of dogs with unresectable tumour on placebo", n=26)
+measured("standard_care_disease_free_days_high_risk_adjuvant", 1305.0, Q.DAYS, "thamm2006",
+         kind="median disease-free interval after excision with adjuvant steroid and vinblastine", n=61,
+         note="65% alive at three years; of the high-risk middle-grade dogs, all were.")
+
+
+# ======================================================================================================================
+# F. THE INPUTS A DERIVATION NEEDS, AND THE PROJECT'S OWN CONVENTIONS
+#    Priors here are NOT facts about this disease. Each says what it is and where its bounds come from, and each is
+#    swept. Conventions are choices this project makes and are marked as such so they are never read as evidence.
+# ======================================================================================================================
+prior("tumour_cells_in_ten_high_power_fields", 6.0e3, 2.4e4, Q.LOG10_CELLS, shape="loguniform",
+      kind="number of tumour cell profiles a pathologist sees in ten fields at 400x (2.7 square millimetres)",
+      central=1.2e4,
+      basis="Ten fields at 400x cover 2.7 square millimetres (the area this disease's mitotic count is defined "
+            "over). A round-cell tumour of this kind is densely cellular, with nuclei about 10 to 20 micrometres "
+            "across, giving roughly 2,500 to 10,000 cell profiles per square millimetre. The bounds are that range "
+            "over that area. It is a geometric estimate, not a count anyone published for this tumour.",
+      sources=("romansik2007",))
+prior("hours_a_cell_spends_visibly_in_mitosis", 0.5, 1.5, Q.DAYS, shape="uniform",
+      kind="hours during which a dividing cell is recognisable as a mitotic figure", central=1.0,
+      basis="The standard cytological figure for mammalian cells, used because a mitotic count is a snapshot and "
+            "converting it to a rate needs the length of the window it samples. Not measured in this tumour.")
+prior("growth_fraction", 0.3, 1.0, Q.RATIO, shape="uniform", kind="share of tumour cells that are in the cycle at all",
+      central=0.6,
+      basis="Bounded below by the proliferation index measured in this tumour, which runs from near zero to tens of "
+            "per cent of nuclei, and above by one. A low growth fraction makes the same mitotic count imply faster "
+            "cycling in the cells that are cycling, so the direction is not flattering.",
+      sources=("scase2006", "vanlelyveld2015"))
+prior("cell_loss_fraction", 0.0, 0.9, Q.RATIO, shape="uniform",
+      kind="share of newly born cells that die rather than add to the tumour", central=0.5,
+      basis="Unmeasured in this tumour. Spans none to nine in ten, which covers every solid tumour for which it has "
+            "been measured. This is the widest unknown in the growth derivation and it is swept, not chosen.")
+prior("lethal_burden_log10_cells", 9.0, 12.0, Q.LOG10_CELLS, shape="uniform",
+      kind="log of the tumour burden at which an untreated dog dies", central=10.5,
+      basis="A kilogram of tumour is about 1e12 cells, the usual ceiling. The lower bound is set DELIBERATELY LOW "
+            "for this disease and that is a mechanistic claim, not a hedge: a dog here can die of what the cells "
+            "RELEASE (ulcer, collapse, clotting failure) or of where a modest mass sits, well before mass alone "
+            "would kill it. Plasma histamine is raised whatever the stage, grade or size.",
+      sources=("fox1990", "okeefe1987"))
+prior("burden_at_presentation_log10_cells", 7.5, 10.0, Q.LOG10_CELLS, shape="uniform",
+      kind="log of the tumour burden when a skin mass is first noticed", central=9.0,
+      basis="A tumour of median volume about 5 cubic centimetres at treatment in the electric-pulse series, at "
+            "roughly 1e8 to 1e9 cells per cubic centimetre. The project assumes early detection, so the lower end "
+            "is the one the programme is designed for.",
+      sources=("ojeda2026", "musser2024"))
+prior("residual_burden_after_complete_excision_log10_cells", 0.0, 6.0, Q.LOG10_CELLS, shape="uniform",
+      kind="log of the tumour cells left behind when the pathologist calls the margins clean", central=3.0,
+      basis="Bounded below by none and above by what the bed-recurrence rates imply: high-grade tumours cut out "
+            "completely regrew in 14 of 39 whatever the margin width, so the residual is often not zero and is not "
+            "a function of margin width.",
+      sources=("donnelly2015",))
+
+convention("whole_course_organ_budget", 0.33,
+           why="The share of one organ's tolerance a whole course of treatment may consume. Carried across every "
+               "line in this project, over the WHOLE course rather than per phase, because a dog does not get a "
+               "fresh organ between phases. A project choice, not a measurement.")
+convention("mortality_horizons_days_longest", 3650.0,
+           why="Ten years, the durability the user asked for. Net survival is compared at 30, 60, 90, 180, 365 and "
+               "3,650 days, because mortality from treatment is front-loaded and a comparison made only at the end "
+               "misses a programme that is behind for the first three months.", quantity=Quantity.DAYS)
+convention("chance_constraint_quantile", 0.90,
+           why="Every load enters the dose optimisation at the 90th percentile of its own posterior, not at its "
+               "central estimate, because maximising at central estimates parks the answer on the constraint.")
+convention("class_assumption_events_at_maximum_tolerated_dose", 1.0,
+           why="Where no safety figure exists in any species, the drug class is charged one serious event in six "
+               "dogs per cycle at its maximum tolerated dose, which is what the standard dose-finding rule means. "
+               "Labelled a class assumption in code and never a measurement.")
+convention("class_assumption_denominator", 6.0,
+           why="The denominator of the rule above.")
+
+# --- turning a published response rate into logs of kill ---------------------------------------------------------
+prior("logs_of_kill_for_a_complete_response", 1.3, 3.0, Q.LOG10_KILL, shape="uniform",
+      kind="logs of tumour cells removed when a mass becomes undetectable", central=2.0,
+      basis="GEOMETRY, not assertion. A skin tumour of this disease is a palpable mass of roughly 1 to 3 "
+            "centimetres, which at about 1e8 to 1e9 cells per cubic centimetre is between 1e8 and 1e10 cells. A "
+            "complete response means nothing is palpable, which is about a 2-millimetre residue, so the lower bound "
+            "is the ratio of those volumes. The upper bound allows the response to be deeper than the examination "
+            "can see. A complete response is NEVER read as clearance: the bed-recurrence rates say otherwise.",
+      sources=("ojeda2026", "deridder2021"))
+prior("logs_of_kill_for_a_partial_response", 0.3, 0.8, Q.LOG10_KILL, shape="uniform",
+      kind="logs of tumour cells removed when a mass shrinks but does not disappear", central=0.46,
+      basis="The response criteria these trials use call a 30% fall in diameter a partial response, which is a fall "
+            "to 0.34 of the volume, or 0.46 logs. The bounds span a 20% to a 60% fall in diameter.",
+      sources=("london2009", "weishaar2018"))
+prior("logs_of_kill_for_stable_disease", 0.0, 0.3, Q.LOG10_KILL, shape="uniform",
+      kind="logs of tumour cells removed when a mass neither grows nor shrinks", central=0.1,
+      basis="Bounded below by none. Stable disease in a growing tumour means the treatment is matching growth, "
+            "which is a real effect, but it is not a log of kill and is bounded close to zero.")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# G. Two conventions the closure test needs. Both are stated choices, not measurements, and the bar is swept.
+# ---------------------------------------------------------------------------------------------------------------
+convention("days_per_year_convention", 365.25, quantity=Quantity.DAYS,
+           why="arithmetic only; it turns days into the years the goal is stated in")
+
+prior("durability_bar_chance_of_no_survivor", 0.80, 0.95, Quantity.SURVIVAL_FRACTION, central=0.90,
+      shape="uniform",
+      kind="the chance of leaving no founder cell at which a site counts as closed",
+      basis="A stated bar, swept, not a measurement. It sits where it does because of an arithmetic this model "
+            "computes rather than asserts: at the line's growth rate one surviving cell reaches a lethal burden in "
+            "about two and a half years, inside the ten-year goal, so the goal IS 'no survivor' and the bar is only "
+            "how sure of that we insist on being. Below 0.80 it stops meaning ten years; above 0.95 it asks for a "
+            "certainty no cohort in this disease could confirm.")
+
+prior("disease_share_early_detection", 0.05, 0.20, Quantity.EVENT_FRACTION, central=0.10, shape="uniform",
+      kind="the share of the disease's own harm that is already running in an early-detected dog",
+      basis="Wes's standing criterion is 'assuming early detection', and the harm figures this line carries for "
+            "the disease itself were measured in dogs with systemic disease at the end of life: ulcers in 4 of 16, "
+            "clotting abnormalities in 3 of 5, low platelets, a swollen gut. Charging those at full rate to a dog "
+            "with a skin lump that was caught early would spend the budget before any treatment acted. The share "
+            "is swept, and the verdict is reported at each end: the dog has a mast cell tumour and therefore some "
+            "degranulation, but not the end-stage picture those cohorts were drawn from.")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# H. The two sites the first conjunction could not reach, after their measurable proxies were searched (rule 14).
+# ---------------------------------------------------------------------------------------------------------------
+_frac("spinal_lesions_outside_the_dura", 4, 4, "moore2017spine",
+      kind="share of canine spinal mast cell tumours sitting outside the dura",
+      note="THE SITE WAS MISCLASSIFIED, and the mistake was mine: 'spinal cord' was read as a compartment behind a "
+           "barrier because of what the words describe, not because of where this disease sits. All four reported "
+           "canine spinal tumours of this kind were EXTRADURAL -- two distinct epidural masses, one invading from "
+           "the paravertebral muscle, one in bone. An epidural mass lies outside the dura, fed by the internal "
+           "vertebral venous plexus, so the barrier is between it and the cord rather than between it and the "
+           "blood: pharmacologically it is perfused soft tissue. The outcome in the same paper agrees -- the dog "
+           "with a primary low-grade epidural tumour was clinically normal FOUR YEARS after surgery with "
+           "adjunctive lomustine, which is a systemic drug working at a site I had marked unreachable.")
+
+transferred("aqueous_humour_to_plasma_fraction", 0.30, Q.RATIO, "lemetayer2015",
+            from_population=_HEALTHY_DOG, direction="ceiling",
+            kind="the share of the plasma concentration a small molecule reaches in the front of the eye",
+            justification="Measured in the compartment at issue, in the dog, which outranks any inference into it. "
+                          "Voriconazole in five healthy dogs: cerebrospinal fluid, aqueous humour and synovial "
+                          "fluid all came in at 13-30% of the concurrent plasma concentration, and the top of that "
+                          "range is taken. The comparison that makes it transferable, written out as rule 15 "
+                          "requires: the plasma figure is TOTAL and voriconazole is about half bound, while aqueous "
+                          "humour is protein-poor, so 13-30% of total plasma is close to the unbound plasma "
+                          "concentration itself. That is a statement about the BARRIER rather than about "
+                          "voriconazole -- it passes a small unbound molecule at roughly the free fraction and is "
+                          "not a sanctuary. DIRECTION, a ceiling, for three reasons that push the same way: "
+                          "voriconazole is small (349 Da) where the kinase inhibitors are larger, it is not a "
+                          "strong substrate of the pumps at this barrier, and the eyes measured were healthy. What "
+                          "is transferred is REACH, never kill. It does not transfer to an antibody at all: a 150 "
+                          "kDa protein does not cross an intact blood-aqueous barrier, so the catalogue's two "
+                          "antibodies are excluded from this site rather than discounted.")
+
+_frac("severe_ocular_injury_globe_in_the_beam", 17, 29, "roberts1987",
+      kind="share of dogs with severe eye injury after the globe sat in a radiation field",
+      note="29 dogs irradiated for nasal and paranasal tumours with the globe inside the entry or exit portal at "
+           "3,680-5,000 cGy: severe reactions in 17, mild in 5, none in 7. Severe keratitis 41%, cataract 28%, dry "
+           "eye 24%. The authors are explicit that the complications were not life threatening but threatened "
+           "vision. So this is charged to the EYE and never to survival -- sight loss is not death, which is the "
+           "same split the histiocyte line made for injections into the eye. It matters here because Wes has ruled "
+           "out removing the eye, and blinding six dogs in ten to sterilise the front chamber is the same trade "
+           "made by a slower route.")
+
+transferred("late_myelopathy_after_a_spinal_field", 0.041, Q.EVENT_FRACTION, "meier2019",
+            from_population=_OTHER_TUMOUR_DOG, direction="floor", lo=0.021, hi=0.252, shape="uniform",
+            kind="chance of late injury to the cord when a radiation field covers it",
+            justification="Eighteen dogs planned for pelvic radiation, with the cord inside the field: median "
+                          "computed risk of late myelopathy 4.1% (95% CI 2.1-25.2) and of myelonecrosis 5.6%, and "
+                          "8 of the 18 came out at 5% or more. TWO THINGS KEEP THIS HONEST. It is a dose-volume "
+                          "MODEL output and not an observed count, so it is graded TRANSFERRED and never "
+                          "MEASURED. And the direction is a FLOOR: that cord dose was incidental to a pelvic "
+                          "target, whereas a field aimed at an epidural or intradural tumour puts the cord in the "
+                          "high-dose volume on purpose, which can only raise it. The published range is carried as "
+                          "the spread rather than the median alone.")

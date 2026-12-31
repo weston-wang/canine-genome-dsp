@@ -187,13 +187,19 @@ _ROWS = (
     # ---------------------------------------------------------------------------------------------------------- D
     Site("extradural_spinal_space", D, "The space around the spinal cord, outside its covering",
          Handling.COMPUTED_SYSTEMIC, "blood_borne",
-         "One case report of an extradural mass. Outside the dura there is no barrier, so this is ordinary perfused "
-         "tissue for a drug; what is special is that a small mass there compresses the cord.",
-         sources=("cooper2009",),
-         note="Split from the cord itself: the two sit on opposite sides of the barrier, so one figure cannot serve both."),
+         "Five cases now: one case report, and a series in which ALL FOUR canine spinal tumours of this kind were "
+         "extradural -- two distinct epidural masses, one invading from the paravertebral muscle, one in bone. "
+         "Outside the dura there is no barrier, so this is ordinary perfused tissue for a drug; what is special is "
+         "that a small mass there compresses the cord.",
+         facts=("spinal_lesions_outside_the_dura",), sources=("cooper2009", "moore2017spine"),
+         note="Split from the cord itself: the two sit on opposite sides of the barrier, so one figure cannot serve "
+              "both. The series also supplies this row's only outcome, and it is the longest in the table: the dog "
+              "with a primary low-grade epidural tumour was clinically normal FOUR YEARS after surgery with "
+              "adjunctive lomustine, a systemic drug working where a barrier was once assumed."),
     Site("spinal_cord_and_nerve_roots", D, "Spinal cord and cauda equina, inside the covering",
          Handling.COMPUTED_BARRIER, "barrier",
-         "One necropsy case: tumour cells and bleeding in the lumbosacral cord and cauda equina.",
+         "One necropsy case: tumour cells and bleeding in the lumbosacral cord and cauda equina. One case inside "
+         "the covering against five outside it.",
          sources=("tyrrell2001",)),
     Site("brain", D, "Brain", Handling.NOT_SHOWN_OCCUPIED, "barrier",
          "No blood-borne deposit found in the literature searched. The one intracranial case was a neck tumour "
