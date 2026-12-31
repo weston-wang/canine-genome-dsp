@@ -187,6 +187,21 @@ Concrete failures (so the rules have a reason):
    from something other than the tumour. That is arithmetic on that cohort, and stripping it charges
    every death in a comparator series to the cancer, which flatters doing nothing.
 
+17. **The bar is the disease removed as a failure mode, permanently, with the dog surviving the treatment. Years lived
+   afterwards are not this search's to count.** The user (2026-12-31), after being given a ten-year horizon table: *"you are
+   thinking statistics, im thinking if you remove that as a failure mode, and start introducing anti aging things, 20+ is
+   probably much more possible right"*, then *"ok so anchor everything on that"*. So a horizon column is no longer the
+   verdict. CLEARING is: burden below one cell inside every agent's documented dosing window, which is the decidable form of
+   "removed as a failure mode", and it is what rule 12's conjunction now resolves to. Three consequences, and the second is
+   the one that changes answers. (a) HOLDING EARNS NOTHING. A programme that beats the tumour while being given has not
+   removed the failure mode, it has deferred it; it is reported as holding and never scored as a partial success toward the
+   bar. (b) A PROBABILITY OF BEING ALIVE AT A DATE IS NOT THE ANSWER AND NEVER WAS -- it mixes the disease with everything
+   else that kills a dog, which is exactly the statistics the user is telling us not to think in. Report the day the burden
+   reaches zero and the window it has to happen inside. (c) WHAT A PERSISTENCE OR DURABILITY REQUIREMENT ASKS FOR GETS
+   SHORTER, not longer: an agent must last long enough to FINISH THE CLEARING, not long enough to hold a result. The
+   survival gate is untouched -- the dog must survive the treatment, scored on the whole course, because a cure that kills
+   the patient removes nothing.
+
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
@@ -214,6 +229,12 @@ Concrete failures (so the rules have a reason):
   stands as that measurement. ONE NUMBER, TWO USES, AND ONLY THE SECOND IS BARRED: as an answer to "do
   these cancers hold canine lifespan down", it stands; as a CEILING on what a cure may be worth or a
   reason a stratum deserves less work, it is withdrawn.
+- **THE BAR, AS THE USER SET IT** (2026-12-31): "you are thinking statistics, im thinking if you remove that as a failure
+  mode, and start introducing anti aging things, 20+ is probably much more possible right" and "ok so anchor everything on
+  that". The disease removed as a failure mode, permanently, with the dog surviving the treatment. How long the dog then
+  lives is the anti-ageing question and not this one. This SUPERSEDES "10+ years of durability" as the thing to grade
+  against: ten years was a proxy for permanence, and the user has now named permanence itself. The ten-year framing stays
+  on the record as the superseded bar, not deleted, and the figures computed under it stay valid as what they are.
 - Method reference: "Look at how we went and found all possible mechanisms and routes of escapes, then
   searched and found combined approaches for closing each" -- the user calls this "the HSA branch";
   its content is histiocytic sarcoma (see terminology).

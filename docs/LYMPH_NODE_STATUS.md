@@ -2271,3 +2271,47 @@ two deaths, a group constituted by excluding the events; the denominator is ten,
 rule-of-three bound of 30% is reported beside the verdict rather than charged.
 
 Nine tests covering mortality, net survival, the gate, the horizon split and the clearance convention pass after both fixes.
+
+## M.75 - under the new bar, the two lineages fail for different reasons, and only one of them is a persistence problem
+
+Wes (2026-12-31): *"you are thinking statistics, im thinking if you remove that as a failure mode, and start introducing
+anti aging things, 20+ is probably much more possible right"*, then *"ok so anchor everything on that"*. CLAUDE.md rule 17
+now carries this. The verdict is CLEARING -- burden below one cell inside every agent's documented window -- and holding
+earns nothing. So the horizon columns stop being the answer and the clearing thresholds become it. Run, not quoted:
+
+| programme | CAR-T kill needed to clear | share of the transfer prior at or above it |
+|---|---|---|
+| B-cell systemic | 0.30/day | 0.9% |
+| B-cell CNS | 0.30/day | 0.9% |
+| T-cell systemic | **0.16/day** | **78%** |
+| T-cell CNS | 0.23/day | 21% |
+
+That is an inversion of the usual reading. B-cell lymphoma is the easier disease by every conventional measure and it has
+the **better holding margin** (+0.1093/day against the T-cell programme's +0.0628), yet it is the one whose CLEARING
+requirement the evidence nearly rules out. Holding and clearing are not the same question and they do not rank the
+lineages the same way.
+
+**The reason is that the two lineages are stopped by different things.** Probing each programme one step below its
+threshold and reading which escape fails to clear:
+
+- **Both B-cell programmes are stopped by E5, the quiescent efflux-high lymphoid progenitor.** It relapses on day 105 in
+  the systemic programme and day 84 in the CNS one -- exactly when cyclophosphamide and rabacfosadine reach their 105-day
+  window, and when the intrathecal cytarabine pump reaches its 84-day one. Its margin at the start is a healthy +0.2779.
+  Nothing is wrong with the potency; the dormant cell simply outlives the drugs. A longer-lasting CAR-T buys nothing here.
+  What buys something is an agent that kills a cell which is not dividing -- which is the METABOLIC DEPENDENCY axis that
+  section M.46 identified as this catalogue's missing one, for the reason that a dependency does not wait for mitosis.
+- **Both T-cell programmes are stopped by the drug-sensitive bulk, relapsing on day 270** -- which is the CD5+CD7 CAR-T's
+  own window, to the day. For the T-cell lineage the binding constraint IS persistence. So the two candidates recorded in
+  M.73, the human 4-1BB-CD3zeta domain and the Azabu switch receptor, are aimed exactly at the constraint that decides the
+  T-cell answer. That route being open is the thing, not a footnote.
+
+**And a missing input, flagged rather than used.** The tandem CD19/CD20 CAR-T carries `sustainable_days = None` -- no
+window at all. Given what M.73 establishes, that a canine CAR-T failing to persist is the documented first-in-dog result,
+a `None` there is a MISSING INPUT and not a licence to dose indefinitely. It matters: at 0.30/day the B-cell systemic
+programme clears on **day 60**, so a persistence window anywhere near the 49 days measured for the T-cell add-back would
+put the clearing outside the window and the B-cell answer would not stand at any rate in this grid. The B-cell verdict is
+therefore conditional on a number that is absent rather than measured, and that is the next thing to fix on this line.
+
+Stated plainly, because rule 5 asks for the strength shown: the T-cell systemic programme clears at a rate 78% of the
+transfer prior supports, and its one binding constraint has two named near-future candidates. The B-cell programmes need a
+rate the prior puts at 0.9%, are bound by a dormant cell rather than by potency, and rest on an absent persistence window.
