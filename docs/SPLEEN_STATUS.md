@@ -3876,3 +3876,96 @@ budget that is already short.
 not a literature result), so the non-English cover comes from Xiao 2026, a systematic review run **without
 language restriction** across three databases and three trial registers by a Shanghai group — a better
 instrument for this question than a keyword search.
+
+---
+
+## Two checks relayed from other lines (2026-12-31)
+
+### 1. The rule restated: what escapes challenge is a MONOTONE input, not a conservative one
+
+This line produced the first half ("an input that runs against the programme does not get
+questioned"). The soft tissue line returned the mirror image: two inputs that only ever HELPED,
+equally unchallenged, and correcting them reversed its headline. **So the defect is the
+monotonicity, not the sign** — nobody argues with a number that is always doing the same thing to
+the answer. My check as written would not have caught theirs.
+
+**The operational test, which is what makes this more than a slogan: does the prior's support cross
+the no-effect point?** A prior that spans no-effect is challenged by construction, in every draw,
+because the model is already being run with the input doing nothing. A prior bounded away from
+no-effect asserts a direction and that assertion needs a basis of its own. (It is not a demand for
+symmetric priors: a randomised trial licenses a bounded prior. The test asks for the licence.)
+
+Census of all nine live inputs of the ten-year simulation, module `hsa_monotone_inputs`, 7 tests:
+**five challenged by construction, four monotone — three favourable, one unfavourable.** The
+unfavourable one is the antigen-loss clone generation rate, floored away from zero, which can only
+cost the programme, which is exactly why nobody argued with it either.
+
+**The find: `p["lever"] = U(1.0, 1.3)` in `hsa_horizon.draw`, born with no comment and carrying none
+since.** Its floor at exactly 1.0 asserts that a microenvironment agent beside the vaccine can raise
+its effect and never lower it. The basis does exist, in another module
+(`hsa_toxicity.EFFECTS["vaccine_levers"]`), so this is the propagation defect again: the record is
+not beside the consumer, and the consumer is the module people read. **Not load-bearing, measured
+rather than argued:** 0.653 as consumed, 0.650 with the lever removed, 0.651 with the floor dropped
+to 0.7, 0.661 applied over the whole vaccine course as two other modules do it. Under one point,
+because it acts for 91 days of an 840-day course. The comment was added; the number was not changed.
+
+**The conversion the soft tissue line got wrong, this line got right, and the arithmetic is the
+whole defence.** Their second defect was a delay in recurrence consumed as a reduction. This line
+does that conversion twice. The brake: under exponential growth to a fixed lethal burden, time is
+inversely proportional to rate, so a delay ratio R becomes `1 - 1/R`. 1 − 60/178 = 0.663 and
+1 − 86/178 = 0.517, which **is** the stated 0.52–0.66, so the range was produced by the conversion
+rather than asserted beside it (`conversion_arithmetic()` recomputes it). The block ratio is never
+converted at all: it extends the time to the lethal burden and the rate is back-computed, so a delay
+stays a delay. **The way to audit one of these is to recompute it from the published medians, which
+takes one line.**
+
+### 2. Distant credit, and the two cells that were closed by a mechanism their own escape evades
+
+**The rate half of the check comes out differently here, and the reason is the surgery.** The
+primary organ is removed before any agent runs, in every arm including the comparator, so the
+pivotal trials could not have measured a response at the primary: they are adjuvant trials scored on
+disease-free interval and survival after splenectomy, which is a measurement of distant control and
+nothing else. **Six of seven rates are distant by construction**, the radioligand unusually cleanly
+so (its human trial enrolled metastatic disease and read out in bone and nodal deposits).
+
+**One is the exception and it is the agent that carries the open corner:** the closing agent's kill
+is derived from the inhibitor decreasing tumour size in vivo, a measurement on an established mass.
+At half credit the worst clone's margin falls from +1.049 to **+0.800**, and to **+0.553** with the
+agent removed outright. **It never crosses zero, and for a stated reason rather than by luck:** the
+optimiser absorbs the cut by pushing the radioligand from 0.951 to 1.000 of its dose, which it can do
+because that agent's own rate needs no discount. Drop the radioligand and a half-credit discount
+would be the whole margin.
+
+**The second half of the relay is what moved something.** Not whether two things share a label, but
+whether the better-accessed of them is speaking for both. `REACH["anti_PD_1"][CNS]` is True on the
+written basis that "the antibody acts on T cells systemically and **the T cells do the crossing**".
+That is one declared reach standing for two mechanisms, and the flattering one speaks for both. At
+routes 6, 9 and 15 the substitution is exact, because the escape is a brake on a T cell that can
+still see the cell. **At routes 4 (antigen/MHC-I loss) and 14 (B2M/TAP loss) it is not**: those are
+the only two routes on this line defined by loss of what a T cell reads. At every site but one they
+are closed by the vaccine's antibody arm, which needs no MHC — and the antibody arm does not reach
+the CNS (~0.1% of serum). **So at the brain, and only there, both routes were closed by a T cell,
+against a clone whose definition is that a T cell cannot see it.**
+
+**And this line's own withdrawal, hours earlier, is what exposed it.** The NKG2D/missing-self
+sentence was the only non-T-cell closer named at those routes. That pass said the cells did not open
+because the backup was never load-bearing. True at eleven sites; at the twelfth it was the last thing
+holding them up. **A withdrawal has to be re-scored per site, not per route.**
+
+**Closed, with no new agent and no new figure.** Lomustine and temozolomide, already on the line,
+are added to both routes' closers. The argument is *a fortiori* and it is one sentence: route 8 is
+this same escape **plus** drug resistance and those two agents already close route 8 at the CNS, so a
+clone that has lost its badge but kept its drug sensitivity is the strictly easier case. Headline
+counts do not move (143 closed / 5 partial / 0 open); what moved is the basis, and
+`cells_that_would_open()` names the two cells that had nothing else reaching them. Condition C13 is
+narrowed from four routes to two, and the record that called the checkpoint antibody "the ONLY closer
+reaching the brain for routes 4, 6, 14 and 15" is corrected in place.
+
+**One cost, and it is the propagation lesson again.** The brain leg of routes 4 and 14 now rests on
+the same two alkylators as routes 8 and 12b, so the Chinese-language 2026 report of MGMT-driven
+temozolomide resistance in canine lines of this tumour — carried in `hsa_buildable` as a flag with no
+retrievable primary source — **now gates four route-site cells rather than two, and lomustine is a
+nitrosourea repaired by the same enzyme, so it is not an independent fallback.** Finding that primary
+source is worth more than it was.
+
+Module `hsa_distant_credit`, 8 tests. 111 tests pass across the affected files.

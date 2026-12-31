@@ -245,6 +245,12 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
     p["brake"] = rng.uniform(0.52, 0.66, n) * rng.uniform(0.0, 1.0, n)
     p["chlorambucil_fraction"] = rng.uniform(0.0, 1.0, n)
     p["vaccine"] = rng.uniform(0.42, 0.58, n)
+    # The one MONOTONE FAVOURABLE input on this line whose basis lived in another module:
+    # its floor at exactly 1.0 asserts that a microenvironment agent beside the vaccine can
+    # raise its effect but never lower it. Derived in hsa_toxicity.EFFECTS["vaccine_levers"]
+    # (the graded 0.012/day increment at the top, nothing at the bottom; 1.0-1.3 rather than
+    # 1.0-1.4 because losartan is dropped). Worth under one point of the ten-year verdict
+    # however it is honoured -- hsa_monotone_inputs.lever_sensitivity().
     p["lever"] = rng.uniform(1.0, 1.3, n)
     hr = np.minimum(np.exp(rng.normal(-0.80, 0.37, n)), 1.0)
     control = rng.uniform(126, 172, n)

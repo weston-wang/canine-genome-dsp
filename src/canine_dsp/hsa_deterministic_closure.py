@@ -292,8 +292,19 @@ ROUTES: tuple[Route, ...] = (
     Route("2", "MAPK crosstalk bypass", ("vaccine_T_cell_arm", "vaccine_antibody_arm"), DERIVED),
     Route("3", "target-site mutation", ("vaccine_T_cell_arm", "vaccine_antibody_arm"), DERIVED,
           "also sets the bar; bounded above by the no-drug ceiling at +6.8%"),
-    Route("4", "antigen / MHC-I loss", ("vaccine_antibody_arm", "anti_PD_1"), TRANSFERRED,
-          "eVim's target needs no MHC; MHC-loss variants upregulate NKG2D ligands"),
+    Route("4", "antigen / MHC-I loss",
+          ("vaccine_antibody_arm", "anti_PD_1", "lomustine", "temozolomide"), TRANSFERRED,
+          "eVim's target needs no MHC. THE BRAIN-PENETRANT ALKYLATORS WERE ADDED 2026-12-31 and "
+          "they are what closes this route INSIDE THE CNS. Until then that cell was closed by "
+          "anti_PD_1 alone, whose CNS reach is declared True on the argument that the antibody acts "
+          "on T cells systemically and THE T CELLS DO THE CROSSING -- so the closer arriving at the "
+          "site was a T cell, at the one route defined by loss of what a T cell reads. The antibody "
+          "arm, which closes this route everywhere else precisely because it needs no MHC, does not "
+          "reach the CNS (~0.1% of serum), and the NKG2D / missing-self backup once named here was "
+          "withdrawn the same day (see route 14). The alkylators close it A FORTIORI: route 8 is "
+          "this escape PLUS drug resistance and they already close that, so a clone that has lost "
+          "its badge but not its drug sensitivity is the strictly easier case. "
+          "See hsa_distant_credit.THE_BETTER_ACCESSED_MECHANISM_WAS_SPEAKING_FOR_BOTH."),
     Route("5", "rupture / haemorrhage", ("surgery",), TRANSFERRED,
           "closed by screening converting an emergency into an elective splenectomy. "
           "INTRACRANIAL haemorrhage is a separate lethal event no component treats"),
@@ -319,7 +330,8 @@ ROUTES: tuple[Route, ...] = (
           "site, because the vaccine alone would need 3.0-3.9x"),
     Route("13", "dormancy / quiescence", ("vaccine_T_cell_arm", "vaccine_antibody_arm"), TRANSFERRED,
           "immune killing is not growth-dependent"),
-    Route("14", "B2M / TAP loss", ("vaccine_antibody_arm", "anti_PD_1"), TRANSFERRED,
+    Route("14", "B2M / TAP loss",
+          ("vaccine_antibody_arm", "anti_PD_1", "lomustine", "temozolomide"), TRANSFERRED,
           "closed by the antibody arm and the checkpoint antibody. THE MISSING-SELF BACKUP IS "
           "WITHDRAWN as a closure argument (2026-12-31): it was the sentence 'badge-less cells also "
           "become visible to natural killer cells' with no rate, no trial and no transfer behind "
@@ -327,7 +339,10 @@ ROUTES: tuple[Route, ...] = (
           "shed as a soluble decoy blinds the NK synapse while the cell still displays the ligand, "
           "measured in this species in another tumour (hsa_effector_escapes.THE_THREE_HOLES). The "
           "cell does NOT open, because the backup was never load-bearing; the basis narrows from "
-          "two agents plus a free argument to two agents"),
+          "two agents plus a free argument to two agents. CORRECTED LATER THE SAME DAY: that "
+          "narrowing left the CNS cell resting on anti_PD_1 alone, i.e. on T cells, against a clone "
+          "that has lost the very machinery a T cell reads -- B2M/TAP loss is MHC-I loss one step "
+          "upstream. The brain-penetrant alkylators are added for the reason given at route 4"),
     Route("15", "Tregs and MDSCs", ("losartan", "eBAT", "anti_PD_1"), TRANSFERRED,
           "CCR2 recruitment and uPAR+ myeloid depletion; COX-2 inhibition for the Treg axis"),
     # ADDED 2026-12-31, with the BONE site. This route exists because adding the site exposed that

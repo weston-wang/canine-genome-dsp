@@ -92,11 +92,17 @@ def test_c11_is_closed_by_schedule_and_redundancy_not_by_a_measured_stack():
 
 
 def test_the_brain_rests_on_two_single_mechanisms():
+    # NARROWED 2026-12-31. This asserted ["4", "6", "14", "15"]; routes 4 and 14 came off the list
+    # because the checkpoint antibody reaches the brain only through T cells and those two routes
+    # are DEFINED by loss of what a T cell reads, so it was never a sound closer for them there.
+    # They are now closed in the brain by the alkylators. The claim the test makes is unchanged --
+    # the brain still rests on two single mechanisms -- and one of them now carries fewer routes.
     brain = cv.brain_single_points()
     assert set(brain) == {"anti_PD_1", "vaccine_T_cell_arm"}
-    assert brain["anti_PD_1"] == ["4", "6", "14", "15"]
+    assert brain["anti_PD_1"] == ["6", "15"]
     assert len(brain["vaccine_T_cell_arm"]) == 6
-    assert "4, 6, 14 and 15" in cv.C13_CHECKPOINT_STAYS_ACTIVE.status
+    assert "routes 6 and 15 open in the brain" in cv.C13_CHECKPOINT_STAYS_ACTIVE.status
+    assert "NARROWED 2026-12-31" in cv.C13_CHECKPOINT_STAYS_ACTIVE.status
     assert "UNMEASURED" in cv.C13_CHECKPOINT_STAYS_ACTIVE.status
 
 

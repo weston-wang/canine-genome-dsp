@@ -97,7 +97,7 @@ ESCAPE_CHECKS: tuple[Check, ...] = (
     Check("loss of a biologic to neutralising antibodies", NEW_FINDING,
           "recorded for eBAT (about 30% of dogs) and harmless there because eBAT is one short "
           "course. Never asked of the checkpoint antibody, which the plan gives for years and "
-          "which is the ONLY closer reaching the brain for routes 4, 6, 14 and 15. Condition C13"),
+          "which is the ONLY closer reaching the brain for routes 6 and 15. Condition C13. NARROWED 2026-12-31 from '4, 6, 14 and 15': routes 4 and 14 should never have been on this list, because the escape they describe is loss of what a T cell reads and the checkpoint antibody reaches the brain only through T cells. They are now closed there by the brain-penetrant alkylators -- hsa_distant_credit"),
     Check("combined organ toxicity of the stack", NEW_FINDING,
           "toxicity is gated per agent (exposure and duration). No function on this branch asks "
           "whether two agents sharing a dose-limiting organ are given together. The method "
@@ -232,12 +232,16 @@ C12_PAIR_DOES_NOT_BLUNT_VACCINE = dc.Condition(
 
 C13_CHECKPOINT_STAYS_ACTIVE = dc.Condition(
     "the checkpoint antibody must stay active for as long as it is the only brain-reaching "
-    "closer", ("4", "6", "14", "15"),
+    "closer", ("6", "15"),
     "MET at DERIVED by redundancy, UNMEASURED -- two distinct caninized antibodies exist against "
     "the two ends of the same axis (anti-PD-1 and anti-PD-L1), so a neutralising response to one "
     "does not remove the other. The single-point-of-failure test shows why this needed stating: "
-    "remove anti-PD-1 and routes 4, 6, 14 and 15 all open in the brain, because the vaccine's "
-    "antibody arm, losartan and eBAT are not credited there",
+    "remove anti-PD-1 and routes 6 and 15 open in the brain, because the vaccine's antibody arm, "
+    "losartan and eBAT are not credited there. NARROWED 2026-12-31 from four routes to two. "
+    "Routes 4 and 14 were on this list and should not have been: both are defined by loss of what "
+    "a T cell reads, and anti-PD-1's brain reach is declared on the argument that the T cells do "
+    "the crossing, so it was never a sound closer for them at that site. Routes 6 and 15 ARE "
+    "T-cell-brake escapes, where the same argument is exact, so the condition is real for them",
     "anti-drug-antibody monitoring on long-term dosing; no canine study has followed either "
     "antibody for years")
 
