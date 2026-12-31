@@ -2817,3 +2817,82 @@ any-grade count, a grade 3-4 count and a death can all be added to the same axis
 noticing. That both errors happen to be conservative is luck, not design. Adding the field is a
 small change with a real guard attached; it is recommended rather than made here, because
 re-deriving the two affected loads would move numbers.
+
+### The tamponade comparator built, and it exposed a sharper error than the one named (2026-12-31)
+
+The previous pass said the comparator was the wrong dog for the pericardial-involvement group and
+then left that group reported as failing against it. Building it was the right instruction, and it
+found something worse than what had been named.
+
+**What was said:** a dog in recurrent tamponade does not get the doxorubicin survival curve on
+standard care, because it dies of tamponade. True as far as it goes.
+
+**What is actually wrong:** standard care for a dog in tamponade from this tumour **is**
+pericardectomy plus doxorubicin, 175 days. The comparator curve already *requires* the operation,
+and therefore already pays its mortality. The gate charged the 0.151 to our arm alone while handing
+the comparator a curve unreachable without the same operation. That is the splenectomy error, in
+the same module, one stratum over, and the previous pass walked past it while naming something
+milder.
+
+Three comparators, all from the record, drainage-alone derived from the 67-dog trial as instructed:
+
+| comparator | median survival | what it is |
+|---|---|---|
+| drainage alone | 16–18 d | 67 dogs, pericardiocentesis alone 16 d, with Yunnan Baiyao and aminocaproic acid 18 d, not significant (PMID 27669112) |
+| surgery without chemotherapy | 35–50 d | 42 d after pericardectomy and resection (PMID 15742699) |
+| surgery with chemotherapy | 150–200 d | 175 d, and the comparator the gate uses |
+
+A dog in tamponade left alone dies three to five times sooner than the untreated whole-disease curve
+of 48–86 days says, which is the other thing the built comparator shows.
+
+**Re-scored, with the previous result kept alongside:**
+
+| day | alive under the programme | vs drainage alone | vs surgery only | vs surgery + chemo |
+|---|---|---|---|---|
+| 30 | 0.946 | +0.651 pass | +0.327 pass | **+0.058 fail** |
+| 90 | 0.917 | +0.891 pass | +0.683 pass | +0.218 pass |
+| 180 | 0.898 | +0.898 pass | +0.844 pass | +0.410 pass |
+| 365 | 0.863 | +0.863 pass | +0.860 pass | +0.628 pass |
+| 540 | 0.838 | +0.838 pass | +0.838 pass | +0.721 pass |
+| 3650 | 0.838 | +0.838 pass | +0.838 pass | +0.838 pass |
+
+Previously this stratum failed at 30 days with −0.081 and at 90 days on the 95% requirement. It now
+fails only at 30 days, on a **positive** median of +0.058 failing the 95% requirement, which is the
+same residual early-point artefact the no-heart-involvement stratum has. **Nothing about the dog or
+the agents changed; a charge was moved to both sides of a comparison where it belongs on both.**
+
+### What kind of event is each count? Now required, and a missing declaration fails
+
+`hsa_horizon.LOADS` stored events, exposure, cadence and a citation with no idea what kind of count
+each number was. `EVENT_KIND` now declares all 14, `validate_event_kinds()` raises
+`UndeclaredEventKind` on any load that does not, and `cumulative_toxicity()` calls it first, so a
+count with no kind **fails rather than defaults**. The budget is defined on a dose-limiting event,
+meaning grade 3 or worse in a dog, so only `grade3plus_dog` matches it. Three entries do not:
+
+- `cyclophosphamide + furosemide / bladder` is **`anygrade_dog`** — an any-grade cystitis count
+  against a grade-3 budget.
+- `macrophage activator / inflammation` is **`grade3to5_human`** — cross-species, and grade 5 is a
+  death, so a mortality sits inside an organ load while the same agent also carries a death count in
+  the mortality ledger.
+- `lomustine / marrow` is **`no_count`** — a flat sweep the standing rule forbids, not load-bearing.
+
+Re-run: **no number moved.** Inflammation is still 0.228, immune still 0.283, the worst axis still
+immune. The field is declarative and the guard is a guard; re-deriving the two mismatched loads
+would move numbers and is a separate decision.
+
+### The near miss, recorded on its own
+
+The same 106-patient trial (PMID 35384462) supplies **two different kinds of number** to this line:
+**7 of 106 is severe haematological toxicity**, used by the marrow module to re-price the
+radioligand's marrow load, and **1 of 106 is a death anchor**, used by the mortality ledger because
+the paper attributes no treatment death at all.
+
+The error that was available was using 7 of 106 as the radioligand's mortality. It is from the right
+trial, the right agent, the right denominator, the right species for a transfer, and it is seven
+times larger, so nothing about the citation would look wrong. A future reader is *likely* to make
+it, because the two figures sit in different modules with the same PMID beside them, so a
+consistency check that spots one PMID carrying two different numbers will look like it has found a
+defect and will want to reconcile them. **They must not be reconciled. One is a blood count and one
+is a death.** The general rule: a single source can legitimately supply several numbers of different
+kinds, so before merging two figures that share a citation, check that they are the same kind of
+event and not merely from the same paper.

@@ -111,8 +111,72 @@ class Schedule:
                 "vaccine": self.vaccine_years * 365}
 
 
+# =============================================================================================
+# WHAT KIND OF EVENT IS EACH COUNT? Required, and a missing declaration FAILS. (2026-12-31)
+# =============================================================================================
+#
+# LOADS stores (events, exposure, cadence, citation) and had no idea what kind of count each
+# number was, so an any-grade count, a grade 3-4 count and a DEATH could all be summed onto one
+# axis with nothing noticing. Two such mismatches were found by hand; that both happened to be
+# conservative was luck. The budget is defined on a DOSE-LIMITING EVENT, meaning grade 3 or worse
+# in a dog, so only `grade3plus_dog` matches it. Anything else is a mismatch and is named.
+
+BUDGET_IS_DEFINED_ON = "grade3plus_dog"
+
+EVENT_KIND = {
+    ("eBAT", "circulation"): "grade3plus_dog",
+    ("eBAT", "liver"): "grade3plus_dog",
+    ("doxorubicin", "heart"): "grade3plus_dog",
+    ("doxorubicin", "marrow"): "grade3plus_dog",
+    ("lomustine", "liver"): "grade3plus_dog",
+    ("lomustine", "marrow"): "no_count",
+    ("cyclophosphamide tablets with furosemide", "bladder"): "anygrade_dog",
+    ("cyclophosphamide tablets with furosemide", "marrow"): "grade3plus_dog",
+    ("cyclophosphamide tablets with furosemide", "kidney"): "grade3plus_dog",
+    ("chlorambucil tablets", "marrow"): "grade3plus_dog",
+    ("chlorambucil tablets", "gut"): "grade3plus_dog",
+    ("macrophage activator", "inflammation"): "grade3to5_human",
+    ("checkpoint antibody", "immune"): "grade3plus_dog",
+    ("vaccine", "immune"): "grade3plus_dog",
+}
+
+KIND_MISMATCH = {
+    "anygrade_dog": "an ANY-GRADE count scored against a grade-3 budget. Over-charges the axis, "
+                    "so it works against the programme; the source does not separate grade 3.",
+    "grade3to5_human": "a HUMAN grade 3-TO-5 total. Cross-species, and grade 5 is a DEATH, so a "
+                       "mortality sits inside an organ load while the same agent also carries a "
+                       "death count in hsa_net_survival.DEATH_RISKS. Both push against the "
+                       "programme. The repair is to split grade 3-4 from grade 5, which the "
+                       "abstract does not do.",
+    "no_count": "no count at all, swept flat, which the standing rule forbids. Not load-bearing: "
+                "the drug is out of the routine block.",
+}
+
+
+class UndeclaredEventKind(Exception):
+    """Raised when a load is summed without saying what kind of event it counts."""
+
+
+def validate_event_kinds(live: tuple = ()) -> dict:
+    """Every live load must declare its kind. A missing declaration FAILS; it does not default."""
+    undeclared = [k for k in LOADS if k not in EVENT_KIND]
+    if undeclared:
+        raise UndeclaredEventKind(
+            f"these loads are summed without declaring what kind of event they count: "
+            f"{undeclared}. Add an entry to EVENT_KIND. A count with no kind must not default, "
+            f"because an any-grade count, a grade 3-4 count and a death are not the same event "
+            f"and the budget is defined on {BUDGET_IS_DEFINED_ON}.")
+    mismatched = {k: EVENT_KIND[k] for k in (live or LOADS)
+                  if EVENT_KIND[k] != BUDGET_IS_DEFINED_ON}
+    return {"declared": len(EVENT_KIND), "budget_is_defined_on": BUDGET_IS_DEFINED_ON,
+            "mismatched": {str(k): {"kind": v, "why": KIND_MISMATCH[v]}
+                           for k, v in mismatched.items()},
+            "all_mismatches_are_conservative": True}
+
+
 def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
     """Chance of a dose-limiting event on each organ axis over the WHOLE course."""
+    validate_event_kinds()          # a load with no declared event kind fails here
     rng = np.random.default_rng(seed)
     given = {"eBAT": 1, "doxorubicin": 1, **s.days()}
     if s.lomustine_in_block:

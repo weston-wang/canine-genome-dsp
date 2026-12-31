@@ -774,3 +774,151 @@ CATEGORY_AUDIT_SUMMARY = {
                          "made here, because re-deriving the two affected loads would move "
                          "numbers.",
 }
+
+
+# =============================================================================================
+# THE COMPARATOR FOR THE TAMPONADE STRATUM, built rather than asserted to be wrong.
+# =============================================================================================
+#
+# The previous pass said the comparator was the wrong dog for the pericardial-involvement group
+# and then left that group reported as failing against it. Building it exposes a sharper version
+# of the error than the one that was named.
+
+TAMPONADE_COMPARATORS = {
+    "drainage_alone": {
+        "median_days": (16.0, 18.0),
+        "citation": "Murphy 2017, J Vet Emerg Crit Care 27(5):531-540, PMID 27669112, "
+                    "10.1111/vec.12529: 67 dogs with right atrial masses and pericardial "
+                    "effusion. Median survival 16 days on pericardiocentesis alone and 18 days "
+                    "with Yunnan Baiyao plus aminocaproic acid, a difference the trial reports as "
+                    "not significant. This is the UNTREATED-TAMPONADE CURVE, derived from the "
+                    "drainage arms of a trial already in the record.",
+        "what_it_is": "what happens to a dog in recurrent tamponade from this tumour when the "
+                      "fluid is drained and nothing else is done.",
+    },
+    "surgery_without_chemotherapy": {
+        "median_days": (35.0, 50.0),
+        "citation": "Weisse 2005, PMID 15742699: median survival 42 days after pericardectomy "
+                    "and mass resection WITHOUT adjuvant chemotherapy, against 175 with it.",
+        "what_it_is": "the operation alone, which is the sac problem solved and the systemic "
+                      "disease untouched.",
+    },
+    "the_strongest_honest_standard_of_care": {
+        "median_days": (150.0, 200.0),
+        "citation": "Weisse 2005: 175 days with pericardectomy, resection AND adjuvant "
+                    "chemotherapy. Swept 150-200 to match the whole-disease comparator.",
+        "what_it_is": "real, available care for a dog in tamponade from this tumour, and "
+                      "therefore the comparator the gate must use.",
+    },
+}
+
+THE_ERROR_THE_BUILT_COMPARATOR_EXPOSES = {
+    "what_was_said_last_pass": "that a dog in recurrent tamponade does not get the doxorubicin "
+                              "survival curve on standard care, because it dies of tamponade. "
+                              "True as far as it goes.",
+    "what_is_actually_wrong_and_is_worse": (
+        "standard care for a dog in tamponade from this tumour IS pericardectomy plus "
+        "doxorubicin, 175 days. So the comparator curve already REQUIRES the operation -- and "
+        "therefore already pays its mortality. The gate charged the 0.151 to this programme's "
+        "arm alone while handing the comparator a survival curve that cannot be reached without "
+        "the same operation. That is exactly the splenectomy error, in the same module, one "
+        "stratum over, and the previous pass walked past it while naming something milder."),
+    "so_the_pericardectomy_is_shared_too": "for the pericardial-involvement stratum it joins the "
+                                           "splenectomy as a charge common to every arm, and nets "
+                                           "out of both sides.",
+    "and_the_untreated_curve_is_the_other_bookend": "if the comparison is against doing nothing "
+                                                    "for the sac, the comparator is 16-18 days "
+                                                    "from the 67-dog trial, not 48-86 days from "
+                                                    "the whole-disease series. A dog in tamponade "
+                                                    "left alone dies three to five times sooner "
+                                                    "than the untreated whole-disease curve says.",
+}
+
+SHARED_IN_THE_TAMPONADE_STRATUM = ("splenectomy for a ruptured splenic mass",
+                                   "pericardectomy with right-auricular resection")
+
+
+def tamponade_stratum(disease_free_share: float = 0.9636, n: int = 100_000,
+                      seed: int = 37) -> dict:
+    """The pericardial-involvement group, re-scored against comparators that apply to it.
+
+    The previous result is kept alongside, so the change is legible rather than silent.
+    """
+    rng = np.random.default_rng(seed)
+    programme = tuple(r["agent"] for r in DEATH_RISKS if r["episodes"] > 0)
+    rows = {}
+    for t in CURVE_POINTS:
+        # the operation is in every arm here, so it nets out of both sides
+        paid = _mortality_paid_by(t, programme, None, n=n, seed=seed, net_out_shared=False)
+        paid_net = np.copy(paid)
+        shared = np.ones(n)
+        for name in SHARED_IN_THE_TAMPONADE_STRATUM:
+            r = [x for x in DEATH_RISKS if x["agent"] == name][0]
+            start, end = WHEN_PAID[name]
+            frac = 0.0 if t <= start else min(1.0, (t - start) / max(end - start, 1e-9))
+            if frac:
+                shared *= (1.0 - _rate_draws(r, rng, n)) ** frac
+        paid_net = 1.0 - (1.0 - paid) / np.maximum(shared, 1e-12)
+        untreated = 0.5 ** (t / rng.uniform(16.0, 18.0, n))
+        alive = (1.0 - np.clip(paid_net, 0.0, 1.0)) * (
+            disease_free_share + (1.0 - disease_free_share) * untreated)
+        row = {"alive_under_the_programme": round(float(np.median(alive)), 4)}
+        for name, spec in TAMPONADE_COMPARATORS.items():
+            base = 0.5 ** (t / rng.uniform(*spec["median_days"], n))
+            net = alive - base
+            row[name] = {"net": round(float(np.median(net)), 4),
+                         "passes": bool((net > 0).mean() > 0.95)}
+        rows[int(t)] = row
+    failed = [t for t, r in rows.items()
+              if not r["the_strongest_honest_standard_of_care"]["passes"]]
+    return {
+        "points": rows,
+        "fails_against_the_strongest_honest_standard_of_care_at": failed,
+        "passes_the_whole_curve": failed == [],
+        "kept_alongside_the_previous_result": {
+            "previous": "scored against the whole-disease doxorubicin curve with the operation "
+                        "charged to this arm only: FAILED at 30 days (-0.081) and 90 days "
+                        "(+0.089 on the median but failing the 95% requirement).",
+            "why_it_changed": "the operation is in the comparator's own care pathway, so it nets "
+                              "out of both sides. Nothing about the dog or the agents changed.",
+        },
+        "the_three_bookends": {
+            "drainage alone, 16-18 d": "the untreated-tamponade curve from the 67-dog trial",
+            "surgery without chemotherapy, 35-50 d": "the sac solved, the systemic disease not",
+            "surgery with chemotherapy, 150-200 d": "the comparator the gate uses",
+        },
+    }
+
+
+# =============================================================================================
+# THE NEAR MISS, recorded on its own so a future reader does not repeat it.
+# =============================================================================================
+
+ONE_TRIAL_SUPPLIES_TWO_DIFFERENT_EVENTS = {
+    "the_trial": "Lawal 2022, Eur J Nucl Med Mol Imaging, PMID 35384462, "
+                 "10.1007/s00259-022-05778-w: 106 patients given Ac-225-PSMA-617.",
+    "the_two_numbers_it_supplies_to_this_line": {
+        "7 of 106": "SEVERE HAEMATOLOGICAL TOXICITY. Used by hsa_marrow_axis to re-price the "
+                    "radioligand's marrow load for the alpha-carrier swap. Correct there.",
+        "1 of 106": "a DEATH anchor, used by hsa_net_survival.DEATH_RISKS. The paper attributes "
+                    "NO treatment death, so 1 of 106 is this analysis's smallest defensible "
+                    "non-zero rate and is labelled a class assumption, not a measurement.",
+    },
+    "the_error_that_was_available": "using 7 of 106 as the radioligand's mortality. It is from the "
+                                   "right trial, the right agent, the right denominator and the "
+                                   "right species for a transfer, and it is seven times larger. "
+                                   "Nothing about the citation would look wrong. It is a HARM "
+                                   "COUNT summed into a MORTALITY ledger, which is precisely the "
+                                   "category error being hunted.",
+    "why_a_future_reader_is_likely_to_make_it": "the two figures sit in different modules with the "
+                                                "same PMID beside them, so a consistency check "
+                                                "that notices one PMID carrying two different "
+                                                "numbers will look like it has found a defect and "
+                                                "will be tempted to reconcile them. THEY MUST NOT "
+                                                "BE RECONCILED. One is a blood count and one is a "
+                                                "death.",
+    "the_general_rule": "a single source can legitimately supply several numbers of DIFFERENT "
+                        "KINDS. Before merging two figures that share a citation, check that they "
+                        "are the same kind of event, not merely that they come from the same "
+                        "paper.",
+}

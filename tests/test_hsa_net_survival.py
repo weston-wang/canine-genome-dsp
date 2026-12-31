@@ -219,3 +219,42 @@ def test_the_near_miss_on_the_radioligand_is_recorded():
     """7 of 106 is haematological toxicity, not death; using it here would be the error."""
     e = [x for x in ns.CATEGORY_AUDIT if "radioligand" in x["entry"]][0]
     assert "SEVERE" in e["detail"] and "not death" in e["detail"]
+
+
+def test_the_tamponade_comparator_is_built_from_the_drainage_arms():
+    d = ns.TAMPONADE_COMPARATORS["drainage_alone"]
+    assert d["median_days"] == (16.0, 18.0)
+    assert "27669112" in d["citation"] and "67 dogs" in d["citation"]
+    assert ns.TAMPONADE_COMPARATORS["the_strongest_honest_standard_of_care"][
+        "median_days"] == (150.0, 200.0)
+
+
+def test_building_it_exposed_that_the_operation_is_in_the_comparator_too():
+    d = ns.THE_ERROR_THE_BUILT_COMPARATOR_EXPOSES
+    assert "already pays its mortality" in d["what_is_actually_wrong_and_is_worse"]
+    assert ns.SHARED_IN_THE_TAMPONADE_STRATUM == (
+        "splenectomy for a ruptured splenic mass",
+        "pericardectomy with right-auricular resection")
+
+
+def test_the_tamponade_stratum_now_passes_from_ninety_days():
+    r = ns.tamponade_stratum()
+    assert r["fails_against_the_strongest_honest_standard_of_care_at"] == [30]
+    assert r["points"][30]["the_strongest_honest_standard_of_care"]["net"] > 0   # median positive
+    assert r["points"][90]["the_strongest_honest_standard_of_care"]["passes"]
+    # and it beats the untreated-tamponade curve at every point
+    assert all(v["drainage_alone"]["passes"] for v in r["points"].values())
+
+
+def test_the_previous_result_is_kept_alongside():
+    r = ns.tamponade_stratum()
+    k = r["kept_alongside_the_previous_result"]
+    assert "-0.081" in k["previous"]
+    assert "Nothing about the dog or the agents changed" in k["why_it_changed"]
+
+
+def test_the_near_miss_is_recorded_on_its_own_and_says_not_to_reconcile():
+    d = ns.ONE_TRIAL_SUPPLIES_TWO_DIFFERENT_EVENTS
+    assert "35384462" in d["the_trial"]
+    assert "MUST NOT" in d["why_a_future_reader_is_likely_to_make_it"]
+    assert "same kind of event" in d["the_general_rule"]
