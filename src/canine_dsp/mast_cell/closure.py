@@ -616,6 +616,24 @@ def by_kit_stratum(programme: dict) -> dict:
     finally:
         KINASE_STRATUM_SCALE = was
     out["share_of_dogs_carrying_the_lesion"] = v["share_of_dogs_carrying_the_lesion"]
+    # INERTNESS MUST BE ON THE FACE OF THE ANSWER. The scale multiplies the depth of the `kit_inhibitor` class and
+    # nothing else, so over a programme holding no kinase inhibitor this function returns three IDENTICAL rows
+    # while looking exactly like a stratum that was tested. That is the reported programme's case today: it has an
+    # anti-KIT ANTIBODY, which is a different class and a different scale. Found 2026-12-31.
+    scaled = sorted(k for k in programme if programme[k] > 0 and agent(k).treatment_class == "kit_inhibitor")
+    rows = [x for x in out.values() if isinstance(x, dict)]
+    identical = len({(r["closed"], r["open"], r["the_binding_cell_at_a_blood_borne_site"]) for r in rows}) == 1
+    out["agents_the_scale_acts_on"] = scaled
+    out["inert_on_this_programme"] = not scaled
+    out["what_this_answer_means"] = (
+        "The programme contains no agent of the class this scale multiplies, so every row below is the same "
+        "number and the kind of dog changes nothing. It is not a finding that the stratum does not matter; it is "
+        "that nothing here is being scaled. `kinase_stratum.the_answer()` puts the agent in and asks again."
+        if not scaled else
+        "Scales the depth of %s on every route and at every site, which is what a missing target has to do: a dog "
+        "whose tumour lacks the lesion must lose the agent EVERYWHERE, not on one row." % ", ".join(scaled))
+    if identical and scaled:
+        out["warning"] = "The scale acts on %s yet moves no cell, so the agent decides nothing here." % scaled
     return out
 
 

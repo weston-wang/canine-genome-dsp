@@ -9,7 +9,8 @@ import math
 
 import pytest
 
-from canine_dsp.mast_cell import arrest, audit, closure, deacetylase, harm, mortality, pathway_below_kit, sweep
+from canine_dsp.mast_cell import (arrest, audit, closure, deacetylase, harm, kinase_stratum, mortality,
+                                   pathway_below_kit, sweep)
 from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
 from canine_dsp.mast_cell.evidence import fact, value
@@ -598,3 +599,73 @@ def test_the_harm_that_runs_against_the_agent_is_charged_where_it_fell():
 def test_the_deacetylase_class_enters_no_kill_into_the_catalogue():
     assert not any("ar42" in k or "deacetyl" in k or "vorinostat" in k for k in AGENTS)
     assert "No kill rate" in deacetylase.can_it_reach_its_own_concentration()["what_is_not_claimed"]
+
+
+# =====================================================================================================================
+# THE KINASE STRATUM (2026-12-31). A missing target is a fact about the DOG, not one route the tumour escapes by.
+# =====================================================================================================================
+
+
+def test_the_missing_target_scales_the_agent_everywhere_not_on_one_route():
+    """The shape that matters. If a dog whose tumour lacks the activating lesion merely loses the agent on one row
+    of the escape table, that dog keeps scoring the agent on every other row and can come out AHEAD of a dog that
+    has the target. The scale is applied inside the per-agent kill, which every route and every site reads."""
+    import inspect
+    src = inspect.getsource(closure._log_kill if hasattr(closure, "_log_kill") else closure)
+    body = inspect.getsource(closure)
+    assert "KINASE_STRATUM_SCALE" in body
+    # It must be read where depth is computed, not where a single route is struck.
+    i_scale = body.index("raw *= KINASE_STRATUM_SCALE")
+    assert "def _raw_depth" in body[:i_scale] or "def " in body[:i_scale]
+    was = closure.KINASE_STRATUM_SCALE
+    try:
+        p = dict(audit.REPORTED_PROGRAMME, masitinib=1.0)
+        closure.KINASE_STRATUM_SCALE = 2.688
+        high = closure.score(p, "death_threshold_raised", "spleen").chance
+        closure.KINASE_STRATUM_SCALE = 0.402
+        low = closure.score(p, "death_threshold_raised", "spleen").chance
+    finally:
+        closure.KINASE_STRATUM_SCALE = was
+    assert high > low, "the dog WITH the target must not score worse than the dog without it"
+
+
+def test_the_stratum_check_declares_itself_inert_when_the_programme_has_no_such_agent():
+    """An inert check is worse than a missing one, because it answers. Over the reported programme the scale acts
+    on nothing, so the three rows are identical and that has to be said rather than shown."""
+    r = closure.by_kit_stratum(audit.REPORTED_PROGRAMME)
+    assert r["inert_on_this_programme"] is True
+    assert r["agents_the_scale_acts_on"] == []
+    assert "no agent of the class this scale multiplies" in r["what_this_answer_means"]
+    rows = [v for v in r.values() if isinstance(v, dict)]
+    assert len({x["the_binding_cell_at_a_blood_borne_site"] for x in rows}) == 1
+
+
+def test_the_closed_count_is_not_compared_across_different_denominators():
+    """Adding an agent adds its routes to the table, so 957 cells become 1,015 and the two closed counts are over
+    different denominators. The answer must carry that warning and must lead on the binding cell's own value."""
+    r = kinase_stratum.the_answer(audit.REPORTED_PROGRAMME)
+    before = r["without_it"]["cells_in_the_table"]
+    after = max(x["cells_in_the_table"] for x in r["by_kind_of_dog"].values())
+    assert after > before
+    assert str(before) in r["denominator_warning"] and str(after) in r["denominator_warning"]
+
+
+def test_the_kinase_inhibitor_is_worth_nothing_except_in_the_dog_that_carries_the_lesion():
+    """Both halves, because only reporting the half that closes is how a stratum becomes a closure."""
+    r = kinase_stratum.the_answer(audit.REPORTED_PROGRAMME)
+    rows = r["by_kind_of_dog"]
+    assert r["the_blood_borne_compartment_closes_in"] == ["a dog carrying the lesion"]
+    assert rows["every dog alike, the blended reading"]["cells_closed_that_were_not_closed_before"] == 0
+    assert rows["a dog not carrying it"]["cells_closed_that_were_not_closed_before"] == 0
+    # And the margin where it does close must read as the hair's breadth it is.
+    assert 0.0 < rows["a dog carrying the lesion"]["margin_over_the_bar"] < 0.02
+    assert "not reported as a closure" in r["verdict"]
+
+
+def test_no_closure_on_this_line_rests_on_an_arrest():
+    """The decomposition another line needed: separate the cells that close because something is KILLING the
+    tumour from those that close because an arrest lowered the bar. Here the second number is zero by
+    construction, and this test is what keeps it checked rather than remembered."""
+    from canine_dsp.mast_cell.agents import AGENTS as _A
+    assert [k for k, a in _A.items() if getattr(a, "stable_fact", None)] == []
+    assert "contributes zero" in arrest.the_verdict_on_arrest()["is_arrest_credited_today"]
