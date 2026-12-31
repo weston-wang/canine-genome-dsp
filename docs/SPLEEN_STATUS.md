@@ -3989,3 +3989,52 @@ stated. The structural gap it exposes is that the two layers are scored over dif
 **neither can audit the other** — the matrix cannot see a corner-carrier weaken and the optimiser
 cannot see a cell open. Named in `cell_counts_under_the_discount()` rather than merged, because
 merging them would change what every cell means.
+
+---
+
+## Three faults from the mast cell line, run here (2026-12-31)
+
+All three are invisible to reading the record, because every number is sourced and the defect is in
+how the numbers are combined. Module `hsa_double_charge`, 10 tests. **No verdict moved.**
+
+**1. The operation credited twice — absent, and now asserted rather than inspected.** That line read
+every burden off what happened after a complete excision and then applied the excision's own kill on
+top. The exposure here is real, because every cohort behind every rate is post-splenectomy. **The
+answer is that the operation is the initial condition, not an agent:** the starting burden
+`p["log_left"]` **is** the residual the splenectomy left (6 to 9.5 logs), the growth rate is derived
+from the 48-to-86-day survival of dogs who had the operation and nothing else, and no module applies
+a surgical log-kill to that burden. Surgery closes exactly one cell, its own site. **The general form
+worth carrying: ask of any starting burden whose cohort it came from. If that cohort had the
+operation, the operation is already spent.** The tell is a model that starts from a measured residual
+and also owns a resection term. Two tests now fail if surgery is credited away from the spleen or if
+a resection factor appears on the burden.
+
+**2. The episode count — present here, and found.** Palliative bone radiotherapy is a **credited
+closer of route 16 at mineralised bone and had no row in the mortality ledger at all.** No death
+rate, no anaesthetic episode, nothing. It slipped because the ledger was built from the agents in the
+programme and this one enters as a conditional closer for a complication, so it was **in neither the
+programme list nor the exclusion list — which is how a charge reaches zero without anyone setting it
+to zero.** The relay is right that the count is the question: a canine course is anaesthetised once
+per fraction. According to PubMed, the canine palliative and hypofractionated bone protocols run
+14–20 Gy in 1–2 consecutive daily fractions, with the stereotactic alternative a single 25 Gy
+fraction or 36 Gy in three (Nolan 2020, PMID 32048435,
+[DOI](https://doi.org/10.1111/vco.12576)) — so the count is **1 to 3, swept**, not the default of 1.
+The dog receiving it has a skeletal deposit, so the sick-dog anaesthetic risk of 1.33% per episode
+applies rather than the healthy-dog 0.05%: **2.6% conditional (1.3% at one fraction, 3.9% at three),
+0.017 percentage points unconditionally** once conditioned on the 0.66% of dogs who get a deposit at
+all. Immaterial against a 34.6% whole-course figure — **but zero was never the right answer even
+though the right answer is small.** Entered per session with zero episodes, so the default programme
+figure does not move. **The general form: every mechanism credited in the closure layer needs a row
+in the harm layer, including one used only as a rescue, and its episode count comes from the protocol
+rather than from the default of 1.**
+
+**3. A whole-course rate compounded again — not committed, but unguarded, which is the same defect
+waiting for the next caller.** Every live row is kind `course` with one episode, so nothing
+compounds, and the only per-session row is correctly per session. **But `treatment_mortality()`
+accepted an `episodes` override for any agent by name and nothing read the `kind` field that was
+already in the table.** The macrophage activator's whole-course rate is 0.0398 — within rounding of
+the 3.9% that became 22.4% on the other line — and compounded over 31 episodes it would have become
+**0.716, silently.** The override is now rejected for a `course` row, in one line, which makes a field
+that was already in the data do work. **The general form: a per-course rate and a per-session rate
+must not share an interface that multiplies; if they live in one table, the multiplier has to read
+the field that says which is which.**

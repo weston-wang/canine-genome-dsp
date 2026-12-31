@@ -13,11 +13,15 @@ def test_every_death_risk_has_its_own_denominator_and_its_own_cohort_gap():
         assert r["kind"] in ("course", "session")
 
 
-def test_the_two_agents_with_no_dog_exposure_carry_a_number_not_an_unknown():
+def test_the_agents_with_no_dog_exposure_carry_a_number_not_an_unknown():
+    # 2026-12-31: was two. A third joined when palliative bone radiotherapy was given the harm row
+    # it never had -- it is a credited closer of route 16 at bone and was in neither the programme
+    # list nor the exclusion list, so its charge was zero without anyone setting it to zero. The
+    # claim this test makes is unchanged: an unexposed agent carries a number, not an unknown.
     unexposed = [r for r in ns.DEATH_RISKS if r["n"] == 0]
-    assert len(unexposed) == 2
+    assert len(unexposed) == 3
     for r in unexposed:
-        assert "CLASS ASSUMPTION" in r["citation"].upper()
+        assert "CLASS ASSUMPTION" in (r["citation"] + r["cohort_gap"]).upper(), r["agent"]
         rng = np.random.default_rng(1)
         p = ns._rate_draws(r, rng, 10_000)
         assert 0.0 < float(np.median(p)) < 0.10

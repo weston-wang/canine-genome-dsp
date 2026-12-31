@@ -99,6 +99,24 @@ DEATH_RISKS = (
                  "corner from the only mortality figure the line had.",
      "cohort_gap": "humans, other tumours, a class rather than this agent. Transferred, never "
                    "measured, and it is the weakest input in this module."},
+    # ADDED 2026-12-31. This mechanism is a CREDITED CLOSER of route 16 at mineralised bone and
+    # had no row here at all, so its harm was zero because it was in neither the programme list
+    # nor the exclusion list. Entered per SESSION with zero episodes, like the other conditional
+    # procedure, so the default programme figure does not move; the conditional charge is computed
+    # in hsa_double_charge.radiation_anaesthetic_charge().
+    {"agent": "palliative bone radiotherapy (conditional, NOT in the programme)",
+     "kind": "session", "episodes": 0,
+     "deaths": None, "n": 0,
+     "class_anchor": (13, 1000),
+     "conditional_on": "the 0.66% of dogs who develop a skeletal deposit (hsa_bone_coupling)",
+     "citation": "no death is attributed to palliative bone irradiation itself; the per-session "
+                 "hazard is the ANAESTHETIC one, since a canine course is anaesthetised once per "
+                 "fraction, and the dog has a bone deposit so the sick-dog rate of 1.33% applies "
+                 "rather than the healthy-dog 0.05%. Fraction count 1-3 from the canine protocols "
+                 "(Nolan 2020, PMID 32048435, doi 10.1111/vco.12576: 14-20 Gy in 1-2 consecutive "
+                 "daily fractions, or stereotactic 25 Gy in one or 36 Gy in three).",
+     "cohort_gap": "the rate is the general canine sick-dog anaesthetic risk, not a figure from "
+                   "irradiated dogs with this tumour. CLASS ASSUMPTION."},
     {"agent": "radioligand",
      "kind": "course", "episodes": 1,
      "deaths": None, "n": 0,
@@ -137,6 +155,16 @@ def treatment_mortality(programme: tuple[str, ...] | None = None,
     per_agent = {}
     for r in live:
         k = episodes.get(r["agent"], max(r["episodes"], 1))
+        # ADDED 2026-12-31, relayed from the mast cell line, where a whole-course death rate
+        # compounded over its own cycles turned 3.9% into 22.4% and failed every programme. The
+        # 'kind' field was already in this table and nothing read it, so an episode override would
+        # compound a per-COURSE rate silently. A per-session rate may be repeated; a whole-course
+        # rate may not. See hsa_double_charge.THE_COMPOUNDING_GUARD.
+        if k > 1 and r["kind"] == "course":
+            raise ValueError(
+                f"{r['agent']!r} carries a WHOLE-COURSE rate; repeating it {k} times would "
+                "compound a rate that already covers the course. Only a 'session' row may be "
+                "repeated.")
         p = _rate_draws(r, rng, n)
         survive *= (1.0 - p) ** k
         per_agent[r["agent"]] = {"episodes": k, "median_per_episode": round(float(np.median(p)), 4)}
