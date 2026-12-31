@@ -86,6 +86,26 @@ def _the_brain() -> dict:
             f"{db.share_of_the_course_the_barrier_is_open():.2%}",
         "brain_rows_reaching_zero": int(tissue["zero"]) + int(fluid[0]["zero"]),
         "still_on_the_first_scoring": len(db.STILL_ON_THE_FIRST_SCORING),
+        **_radiation(),
+    }
+
+
+def _radiation() -> dict:
+    """What the radiation course, paid for and until now uncredited, does to the brain rows."""
+    from . import radiation_depth as rd
+
+    b = rd.brain_tissue()
+    alone = b["rows"]["100 mg/kg, cells-lost share 1.0"]
+    f = rd.the_spinal_fluid()["in_hand_tablets_only"]
+    return {
+        "radiation_logs_central": b["radiation_logs_at_the_central_estimate"],
+        "radiation_logs_range": b["radiation_logs_across_the_class_prior"],
+        "radiation_alpha_needed": alone["alpha_needed_per_gy"],
+        "radiation_robustness": f"{alone['robustness_in_the_class_prior']:.0%}",
+        "radiation_tissue_zero_at_central": alone["reaches_zero_at_the_central_radiosensitivity"],
+        "radiation_case_alpha": b["the_case"]["alpha_at_least_range"],
+        "fluid_field_must_remove_logs": f["logs_the_field_must_remove"],
+        "fluid_field_bed_central": f["bed_gy_needed_at_the_central_radiosensitivity"],
     }
 
 
@@ -126,9 +146,27 @@ def render() -> str:
         "swept space. How long the dog then lives belongs to the anti-ageing side of his question, which\n"
         "is also why age is not an input to this search at all.\n"
         "\n"
-        f"* **THE BRAIN: {c['brain_rows_reaching_zero']} OF ITS 2 COMPARTMENTS REACH ZERO, RE-SCORED\n"
-        "  BY AN AUDIT OF EVERY BRAIN ROW AGAINST THE COMMIT HISTORY (commit 1161dd8).** Every change of\n"
-        "  mark in the history has a commit and a reason; none was lost. But the re-closure of 30 and 31\n"
+        "* **BRAIN TISSUE REACHES ZERO ON THE RADIATION COURSE THE PROGRAMME ALREADY PAYS FOR, AT THE\n"
+        "  CENTRAL RADIOSENSITIVITY; THE SPINAL FLUID IS THE OPEN COMPARTMENT.** The original work said\n"
+        "  so (commit b6d9c80, 23 August): local brain control by radiation is clinical, and the failure\n"
+        "  is spread through the spinal fluid. The reach-zero arithmetic of 31 December counted drugs\n"
+        "  only and credited the ten-fraction course with nothing, though its harm is in the mortality\n"
+        f"  ledger. Credited, 10 x 4 Gy removes {c['radiation_logs_central']} logs at the central\n"
+        f"  estimate ({c['radiation_logs_range'][0]} to {c['radiation_logs_range'][1]} across the class\n"
+        "  prior) against 6.5 left by the operation. The crossover is solved: it reaches zero where the\n"
+        f"  linear radiosensitivity is at least {c['radiation_alpha_needed']}/Gy,\n"
+        f"  {c['radiation_robustness']} of the class prior, a statement about the input and not about a\n"
+        "  dog. One canine case bounds that input from below: a spayed Pembroke Welsh Corgi whose\n"
+        "  unoperated intracranial mass had no tumour in the field at necropsy after 37 Gy (PMID\n"
+        f"  34556593, read in full), at least {c['radiation_case_alpha'][0]} to\n"
+        f"  {c['radiation_case_alpha'][1]}/Gy. That dog died of nodules along the ventricles, so the\n"
+        "  spinal fluid is where the brain is still open: a field covering it must remove\n"
+        f"  {c['fluid_field_must_remove_logs']} logs on the tablets alone, about\n"
+        f"  {c['fluid_field_bed_central']} Gy of effective dose at the central estimate, and the dose\n"
+        "  such a field can carry in a dog is not yet scored. See `core/radiation_depth.py`.\n"
+        f"* **THE DRUGS ALONE: {c['brain_rows_reaching_zero']} OF THE 2 BRAIN COMPARTMENTS REACH ZERO,\n"
+        "  RE-SCORED BY AN AUDIT OF EVERY BRAIN ROW AGAINST THE COMMIT HISTORY (commit 1161dd8).** Every\n"
+        "  change of mark in the ledger's history has a commit and a reason. But the re-closure of 30 and 31\n"
         "  December rested on two delivery credits that this line's own rules do not support. Brain\n"
         f"  tissue read {c['brain_tissue_as_first_scored']}/day because the ultrasound gain multiplied an\n"
         "  oral daily drug every day of the course, while six sessions are paid for and the barrier is\n"

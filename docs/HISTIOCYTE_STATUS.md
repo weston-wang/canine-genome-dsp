@@ -32,9 +32,27 @@ permanently, and the dog survives the treatment.** Not ten years alive, and not 
 swept space. How long the dog then lives belongs to the anti-ageing side of his question, which
 is also why age is not an input to this search at all.
 
-* **THE BRAIN: 0 OF ITS 2 COMPARTMENTS REACH ZERO, RE-SCORED
-  BY AN AUDIT OF EVERY BRAIN ROW AGAINST THE COMMIT HISTORY (commit 1161dd8).** Every change of
-  mark in the history has a commit and a reason; none was lost. But the re-closure of 30 and 31
+* **BRAIN TISSUE REACHES ZERO ON THE RADIATION COURSE THE PROGRAMME ALREADY PAYS FOR, AT THE
+  CENTRAL RADIOSENSITIVITY; THE SPINAL FLUID IS THE OPEN COMPARTMENT.** The original work said
+  so (commit b6d9c80, 23 August): local brain control by radiation is clinical, and the failure
+  is spread through the spinal fluid. The reach-zero arithmetic of 31 December counted drugs
+  only and credited the ten-fraction course with nothing, though its harm is in the mortality
+  ledger. Credited, 10 x 4 Gy removes 9.12 logs at the central
+  estimate (3.65 to 14.59 across the class
+  prior) against 6.5 left by the operation. The crossover is solved: it reaches zero where the
+  linear radiosensitivity is at least 0.279/Gy,
+  71% of the class prior, a statement about the input and not about a
+  dog. One canine case bounds that input from below: a spayed Pembroke Welsh Corgi whose
+  unoperated intracranial mass had no tumour in the field at necropsy after 37 Gy (PMID
+  34556593, read in full), at least 0.119 to
+  0.292/Gy. That dog died of nodules along the ventricles, so the
+  spinal fluid is where the brain is still open: a field covering it must remove
+  8.02 logs on the tablets alone, about
+  49.2 Gy of effective dose at the central estimate, and the dose
+  such a field can carry in a dog is not yet scored. See `core/radiation_depth.py`.
+* **THE DRUGS ALONE: 0 OF THE 2 BRAIN COMPARTMENTS REACH ZERO,
+  RE-SCORED BY AN AUDIT OF EVERY BRAIN ROW AGAINST THE COMMIT HISTORY (commit 1161dd8).** Every
+  change of mark in the ledger's history has a commit and a reason. But the re-closure of 30 and 31
   December rested on two delivery credits that this line's own rules do not support. Brain
   tissue read +0.0926/day because the ultrasound gain multiplied an
   oral daily drug every day of the course, while six sessions are paid for and the barrier is
@@ -6255,3 +6273,38 @@ The three unsupported credits found by the audit above are now removed where the
 | 200 (measured) | 3.15x | +0.0515 | +0.0350 | +0.0129 | 4.3% | 0.842 | 22% |
 
 **No dose on the measured segment reaches zero.** The best point is the top measured dose, 4.3% short if every stopped cell dies, in a course whose harm priors stay inside the budget in 22% of draws. Brain tissue is therefore open as reachable but not deep enough, by the same few percent as soft organs and joints, and for the same reason: the first drug's kill. The right-hand column is a share of the harm priors, a statement about the inputs and not about a dog. 756 core tests pass.
+
+---
+
+## 2026-12-31 23:50 UTC. The bar as Wes states it, the borrowed figures, and the radiation course that was paid for and not credited
+
+Wes: "I'm still not sure if your 'reaching zero' is the criterion I'm asking for. I'm just saying this is to remove specific disease is an end mode ... you were saying a number isn't supported, I'm skeptical of that because I remember you saying that one was borrowed from a similar drug ... Focus on the brain site and close everything, expand axes if need be".
+
+**1. The bar.** The bar is the disease removed as an end mode. Reaching zero by the last dose is one way to meet it. The other two are computed in `radiation_depth.the_other_two_ways_to_meet_the_bar()`. A residual too small to regrow: N surviving cells all die out with probability (death/birth)^N, and for a 95% chance of no regrowth N is 0.07 to 0.49 cells at death-to-birth ratios of 50% to 90%, so this is the same number as zero and the two readings do not disagree through it. Something that keeps killing after dosing stops: it must out-kill regrowth on its own, 0.055/day in the brain, and the one immune agent in hand is carried at an asserted 0.02/day with no persistence evidenced in this disease, so no credit is restored; a persisting cell product stays on the forward track.
+
+**2. Borrowed figures are kept. The audit removed two physical impossibilities and one arithmetic error.**
+
+| Credit | What kind | Standing |
+|---|---|---|
+| Ultrasound opening raises brain drug 4.0 to 5.9-fold | BORROWED from the implanted device and from carboplatin, labelled a transfer in the route record | Kept, as a transfer |
+| Tissue entry of 0.31 to 1.0, and the second drug's brain access | BORROWED from paxalisib and two anchors (`brain_access`) | Kept, untouched by the audit |
+| Intrathecal gain of 100 to 200-fold in the fluid | BORROWED from the route in dogs | Kept, as a transfer |
+| The opening gain applied on all 278 days for six sessions | PHYSICAL IMPOSSIBILITY: the barrier is open for hours | Removed |
+| Tissue level 3.2 times the measured spinal-fluid level | PHYSICAL IMPOSSIBILITY: passive opening cannot exceed unbound plasma | Removed |
+| Kill taken on the time-averaged concentration of a pulsed injection | ARITHMETIC: the logarithm of an average is not the average of the logarithm | Corrected |
+
+No brain row changes back on this sort. The open-hours window is widened here as a check: at 24 hours per session the barrier is open for 2.2% of the course and the tissue row moves by less than 0.001/day.
+
+**3. What the audit missed, and it is the original work.** Commit b6d9c80 (23 August, `maintenance_durability.py`) recorded that local brain control by radiation is clinical and that the failure mode is spread through the spinal fluid. The programme of record still contains the ten-fraction course and pays for it in the mortality ledger. The reach-zero arithmetic of 31 December counted drugs only. `core/radiation_depth.py` credits the course:
+
+| Brain tissue after the operation, 6.5 logs to remove | Radiation must remove | Radiosensitivity needed | Share of the class prior above it |
+|---|---|---|---|
+| 10 x 4 Gy, tablets at 100 mg/kg (they do not hold, so they add nothing) | 6.79 logs | 0.279/Gy | 71% |
+| 10 x 4 Gy, tablets at 200 mg/kg, 58% of their effect cell death | 5.23 logs | 0.215/Gy | 86% |
+| 10 x 4 Gy, tablets at 200 mg/kg, 82% | 2.56 logs | 0.105/Gy | 100% |
+
+At the central radiosensitivity the course removes 9.1 logs and brain tissue reaches zero on every row. The class prior is 0.15 to 0.60/Gy. The one canine case bounds it from below at 0.12 to 0.29/Gy: a spayed Pembroke Welsh Corgi, an unoperated 22 x 14 x 16 mm intracranial mass, 37 Gy, and at necropsy 121 days after the last fraction "Within the irradiated area, no tumor was observed" (PubMed, [DOI 10.1292/jvms.21-0206](https://doi.org/10.1292/jvms.21-0206), read in full). One dog, on prednisolone as well: a bound, not a rate. Its 8 Gy fractions left encephalomalacia in the field and are not proposed; the course of record showed no severe late effect in 57 dogs ([DOI 10.1111/jvim.16472](https://doi.org/10.1111/jvim.16472)).
+
+**4. The spinal fluid is where the brain is still open**, and that is what the same dog died of. A field covering the ventricles and fluid spaces must remove 8.0 logs on the tablets alone, 49 Gy of effective dose at the central radiosensitivity and 31 to 123 Gy across the prior; with an injectable form of the first drug, 0.7 logs. The dose such a field can carry in a dog and its harm to marrow and cord are not yet read from a full paper. The nine logs assumed there is a compartment that was never debulked; a dog whose fluid carries scattered cells and no nodules starts lower, and that stratum is not yet scored.
+
+**Axes searched this pass:** radiation as depth (focal, scored; wider field, requirement computed), oral dose, immune persistence, residual-extinction. **Owed:** wider-field radiation in dogs (PMIDs 37020978, 41420297, 37322577 found, unread), injectable agents with canine intrathecal use, an infused non-crossing agent for the ultrasound route, convection-enhanced delivery as a once-paid procedure, intra-arterial delivery, CNS-capable cell products, the metabolic axis in the fluid. Languages: English this pass; the anchoring case is from a Japanese group. Japanese, Chinese and Korean searches on the fluid compartment are owed. 761 core tests pass.

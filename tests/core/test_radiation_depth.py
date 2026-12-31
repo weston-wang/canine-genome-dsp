@@ -1,0 +1,58 @@
+"""The radiation course is paid for in the mortality ledger and was credited with no depth."""
+
+from canine_dsp.core import catalogue as cat
+from canine_dsp.core import net_survival as ns
+from canine_dsp.core import radiation_depth as rd
+from canine_dsp.core import the_marrow_graft_restored as graft
+
+
+def test_the_course_being_credited_is_the_one_the_programme_already_pays_for():
+    paid = [e for e in ns.PROGRAMME_OF_RECORD if "radiation" in e.name]
+    assert any(e.times == 10 for e in paid), "ten fractions, ten anaesthetics, are in the ledger"
+    assert rd.COURSE_OF_RECORD == ((10, 4.0),)
+    # and the catalogue carries it as a rate over a short duty, the form a one-time depth vanishes in
+    radiation = next(a for a in cat.agents_in(cat.LOCAL) if a.name == "radiation")
+    assert radiation.duty < 0.1
+
+
+def test_the_one_canine_case_is_a_lower_bound_inside_the_class_prior_and_not_a_rate():
+    c = rd.what_the_case_bounds()
+    lo, hi = c["alpha_at_least_range"]
+    assert graft.ALPHA_PER_GY[0] * 0.75 < lo < hi < graft.ALPHA_PER_GY[1]
+    assert "one dog" in c["what_it_is"] and "prednisolone" in c["what_it_is"]
+    # the course the case received is harsher on normal brain than the one proposed, and is not proposed
+    late = lambda course: sum(n * d * (1 + d / 2.0) for n, d in course)       # noqa: E731
+    assert late(rd.COURSE_IN_THE_CASE) > late(rd.COURSE_OF_RECORD)
+
+
+def test_brain_tissue_reaches_zero_at_the_central_radiosensitivity_and_the_crossover_is_solved():
+    """Asserted as the mechanism: a drug that does not hold adds nothing to what radiation leaves,
+    so at the programme's dose the row rests on radiation alone and its crossover is one number;
+    a drug that holds lowers the crossover, and the more of its effect is cell death the lower."""
+    b = rd.brain_tissue()
+    rows = b["rows"]
+    at_100 = [v for k, v in rows.items() if k.startswith("100")]
+    assert all(v["logs_the_drugs_remove"] == 0.0 for v in at_100)
+    assert len({v["alpha_needed_per_gy"] for v in at_100}) == 1
+    lo, hi = graft.ALPHA_PER_GY
+    assert lo < at_100[0]["alpha_needed_per_gy"] < (lo + hi) / 2
+    assert all(v["reaches_zero_at_the_central_radiosensitivity"] for v in rows.values())
+    at_200 = [v["alpha_needed_per_gy"] for k, v in rows.items() if k.startswith("200")]
+    assert at_200 == sorted(at_200) and at_200[-1] < at_100[0]["alpha_needed_per_gy"]
+    assert 0.5 < at_100[0]["robustness_in_the_class_prior"] < 1.0      # not robust on radiation alone
+    assert "radiosensitivity" in b["dominant_unknown"]
+
+
+def test_the_spinal_fluid_is_not_closed_by_a_field_over_the_resection_bed():
+    f = rd.the_spinal_fluid()
+    assert "not yet scored" in f["why_open"]
+    assert "ventricles" in f["evidence_it_is_the_failure"]
+    hand, forward = f["in_hand_tablets_only"], f["forward_with_an_injectable_form_of_the_first_drug"]
+    assert hand["logs_the_field_must_remove"] > forward["logs_the_field_must_remove"] > 0
+
+
+def test_the_bar_and_the_strict_reading_agree_through_the_other_two_ways():
+    w = rd.the_other_two_ways_to_meet_the_bar()
+    assert not w["b_keeps_killing_after_dosing"]["meets_it"]
+    for v in w["c_a_residual_too_small_to_regrow"]["by_cell_loss"].values():
+        assert v["survivors_allowed_for_a_95_percent_chance_of_no_regrowth"] < 1.0
