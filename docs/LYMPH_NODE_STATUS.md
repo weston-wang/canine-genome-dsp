@@ -1493,3 +1493,50 @@ survival is the model doing its job.
 The rule behind all of it, worth carrying: **a record cannot be audited against the intention of the pass that wrote it.**
 An audit written in the same pass as the fix is worth very little, which is why this one reads the records and carries its
 own failing cases.
+
+## M.54 - correction propagation, and where each figure's pointer actually sits
+
+Two things, both found by looking for the fix in the places the claim TRAVELLED to rather than the place it was found.
+
+**A legacy test was enforcing the retired gate.** `test_the_verdict_is_discrete_routes_and_the_five_marks_are_kept_apart`
+asserted `any("gated on a test" in r["route"] ...)` -- so the suite *required* the label section M.46 had retired, and it
+sat there through a full 47-minute run before failing. A test can hold a stale record in place as surely as prose can.
+Worth adding: the first attempt to fix it was written at the wrong indentation, matched nothing, and a string replacement
+reports that as success -- the same silent-no-match shape as the organ-budget key in M.50.
+
+**Two corrections had not reached every record stating them.** `docs/LYMPH_NODE_UNIVERSE.md` still read "CLOSED by a local
+agent (ocular radiation **or enucleation**)", and `docs/universe/SWEEP_outside_model.md` still proposed "closure agent =
+ocular RT or enucleation" and "TESTIS = CLOSED by derivation (orchiectomy)". Both halves of each were superseded hours
+earlier -- the user ruled eye removal out, radiation is excluded for a stated reason, and the testis is now not applicable
+with radiotherapy rather than orchiectomy as the entire-dog answer. Both records now carry the supersession rather than
+being deleted.
+
+### The pointer check: 16 of 18 agent slots do not pin the figure where the figure lives
+
+`lymphoma_citations.py` replaces the M.46 sweep with a test, because a sweep is a snapshot and cannot cover a record
+written after it; this line's census says 164 PMIDs in catalogue prose the sweep never read.
+
+`unpinned()` asks of every agent in the reported programme: does the field justifying its potency carry a pointer **and**
+state the potency the model consumes? **16 of 18 slots fail**, in four distinct shapes, and none of them is a wrong number:
+
+- **An unstated duty division.** Cyclophosphamide stores 0.0808/day and its field states 0.028 (PMID 20691026);
+  rabacfosadine stores 0.2508 and states 0.075 (PMID 34952995). Both are right -- 0.028 = 0.0808 x 0.35 duty,
+  0.075 = 0.2508 x 0.30 -- but the field never says so, so a reader checking the citation checks a different number from
+  the one the optimiser consumes.
+- **No rate in the field at all.** The three CAR-T records cite remission rates (19 of 20, 94%) with pointers, but the
+  0.12/day the model consumes is never written in the field; it comes from a human-model range stated elsewhere.
+- **A field describing a derivation the model does not use.** Cytarabine ocfosfate stores 0.063, which is the canine
+  OUTCOME ceiling from section M.41, while its `potency_evidence` describes a CSF-level derivation and states neither 0.063
+  nor a pointer. The record explains the number it does **not** use. This is the most serious of the four.
+- **The pointer in the neighbouring field.** The two vaccines and the T-cell add-back state the right figure and carry the
+  paper in `evidence` rather than in the field holding the figure.
+
+`bundled()` finds **22 fields stating more quantitative claims than they carry pointers** -- the bundling fault one level
+below the rows and the marks, where one pointer attaches to whichever claim the reader happens to check. The guard is keyed
+to the claim's words rather than to the figure's digits, because the same number means different things in different
+records. `withdrawn_pointers_still_live()` returns 0, and the withdrawn list is empty, which is the honest state.
+
+Two errors in building the check itself, both recorded because both would have shipped a guard with wrong numbers: the
+first version required the field to state the EFFECTIVE rate, which is not a property of the agent at all since access
+differs by compartment; the second collapsed the four pools into one dictionary keyed by name, so rabacfosadine read 0.2508
+or 0.0830 depending only on iteration order.

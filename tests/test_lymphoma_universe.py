@@ -1972,7 +1972,15 @@ def test_the_verdict_is_discrete_routes_and_the_five_marks_are_kept_apart():
             assert t["counts"][RT.CLOSED] >= 10, t
             assert t["counts"][RT.NOT_APPLICABLE] >= 1, t    # classes this programme does not use are NOT closure
             gates = [r for r in t["rows"] if r["status"] == RT.NOT_A_KILL_TEST]
-            assert any("gated on a test" in r["route"] for r in gates), gates
+            # Section M.52. This assertion used to REQUIRE the words "gated on a test", so the suite was ENFORCING the
+            # label M.46 had retired: a test can hold a stale record in place as surely as prose can, and this one
+            # survived the whole 47-minute run before failing. The first attempt to fix it was written at the wrong
+            # indentation and matched nothing, which a string replacement reports as success -- the same silent-no-match
+            # shape as the organ-budget key in M.50. Both are why the fix is verified by running the test, not by the
+            # edit returning without an error.
+            assert any(RT.RESOLVED_BY_A_PRIOR in r["route"] or RT.RETIRED_WITH_ITS_AGENT in r["route"]
+                       for r in gates), gates
+            assert not any("gated on a test" in r["route"] for r in gates), gates
             assert all(r["worst_margin"] is None for r in gates)
     # a single antigen loss is half of a defeating conjunction for a dual-target CAR, so it must not read as inapplicable
     bound, _ = C.posterior_bound_scale("T")
