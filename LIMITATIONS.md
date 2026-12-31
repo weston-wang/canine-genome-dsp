@@ -9945,3 +9945,16 @@ narrowly.
   English-language PubMed. The standing instruction to search Japanese, Chinese and Korean is recorded in
   `CLAUDE.md` and is unmet, so every completeness claim in this package is complete against an
   English-language corpus and says so only here.
+- **One row's CNS access is inherited, not earned, and it decides that row (report 481).** The allogeneic
+  graft arm for histiocytic sarcoma is built by copying the leukemia graft arm field-for-field, including
+  `cns_access = 0.90` (`the_verdict_path_now_carries_the_arm.py:165`, `cns_access=source.cns_access`). Report
+  468 justified the transfer BY LINEAGE and argued it on the splenic red pulp and bone marrow compartment,
+  which is sound; `cns_access` is a different property about a different compartment and was carried over
+  unchanged. Brain-resident microglia are yolk-sac-derived and self-renewing, so a marrow graft does not
+  replace the brain's histiocyte compartment and the replacement argument stops at the barrier. Substituting
+  0.00 for that one field flips `closure_verdict('histiocytic_sarcoma')` from True to False, so the row
+  closes on the computed path only by inheriting a figure its own biology denies it. The published
+  conjunction is unaffected (that row is already 10 of 10 OPEN); this makes a route more firmly open, never
+  less. The correction is specified and deliberately not applied, because the right answer is a DIRECTION --
+  the leukemia figure is a ceiling for this row -- and a floor would need a graft-versus-tumour trafficking
+  argument that nobody has written down. Found by the `project/histiocyte` line; verified here.
