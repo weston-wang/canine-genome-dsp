@@ -978,3 +978,43 @@ def test_the_time_to_spread_is_a_floor_and_not_the_group_value():
         "the group's own disease-free interval is several times the most aggressive type's time to "
         "spread; using the floor as the group value made the comparator die inside the first year")
     assert "FLOOR" in sv.TIME_TO_SPREAD_WHY or "floor" in sv.TIME_TO_SPREAD_WHY
+
+
+def test_each_declared_range_says_whose_measurement_its_bounds_are():
+    r = gd.whose_measurement_is_each_bound()
+    assert r["by_range"], "every declared range needs an entry"
+    nobody = r["ranges_where_neither_end_is_a_measurement"]
+    assert "survival.DEATH_AFTER_SPREAD" in nobody, (
+        "its region comes from a review of already-metastatic disease while this group's own "
+        "review says metastasis does not necessarily equate with poor survival; it runs against "
+        "the comparator, which is the direction that flatters the programme")
+    assert str(len(nobody)) in r["reading"], "the count in the prose is computed, never typed"
+
+
+def test_no_single_element_can_clear_a_compartment_on_its_own():
+    """This line's analogue of a kill that exceeds what its evidence can support.
+
+    There is no growth rate here and no additive kill, so a kill term cannot outrun an arrest's
+    ceiling of one; the composition is multiplicative on the cumulative-incidence scale. The
+    equivalent danger is a single ratio drawn so low that one agent alone clears the compartment.
+    Written first as "every ratio respects RATIO_FLOOR", which FAILED on the electric-pulse drug at
+    0.063 -- correctly, because that ratio is computed from the two measured arms of the one
+    controlled canine comparison in this group, and flooring a measurement would overrule the data.
+    So the floor applies to INFERRED ratios and the declared exceptions are measured in two arms,
+    while the substantive check is this one: at its most extreme draw, in the worst state, no single
+    element takes the compartment below the threshold on its own.
+    """
+    els = tuple(ag.AGENT_ORDER)
+    for grade in cl.GRADE_STRATA:
+        ratios = cl.local_ratios(els, grade, np.random.default_rng(5), 3000)
+        ratios.update(cl.distant_ratios(els, grade, np.random.default_rng(5), 3000))
+        for key, draw in ratios.items():
+            low = float(np.min(draw))
+            if low < cl.RATIO_FLOOR - 1e-9:
+                assert key in cl.UNFLOORED_BECAUSE_MEASURED_IN_TWO_ARMS, (
+                    f"{key} draws {low:.4f}, below the floor, and is not declared as measured in "
+                    f"two arms")
+            base = 1.0 - (1.0 - 0.6788) ** low      # the no-treatment base at the hardest state
+            assert base > cl.THRESHOLD, (
+                f"{key} alone would close the compartment at its most extreme draw: {base:.4f} "
+                f"against a threshold of {cl.THRESHOLD}")

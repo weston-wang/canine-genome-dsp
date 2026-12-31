@@ -266,7 +266,13 @@ def local_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generator
         if key in elements:
             name = ("residual_after_radiation_grade3"
                     if grade == "III" and key.endswith("radiation") else endpoint)
-            out[key] = _ratio_from_an_endpoint(name, rng, n)
+            drawn = _ratio_from_an_endpoint(name, rng, n)
+            if key in FLOORED_BECAUSE_ONE_SMALL_ARM:
+                # A ten-dog arm must not clear a compartment by itself at the tail of its own
+                # Beta. Without this floor this element drew 0.0284, which alone takes the
+                # no-treatment base of 0.679 to 0.032, below the 0.038 threshold.
+                drawn = np.maximum(drawn, RATIO_FLOOR)
+            out[key] = drawn
     if "metronomic_oral_chemotherapy" in elements:
         # The measured quantity is a TIME ratio, 1.943: recurrence came later, against 55 matched
         # controls every one of whom recurred. A time ratio is not a failure ratio, and converting
@@ -306,10 +312,39 @@ ANTHRACYCLINE_PRIOR = (0.5, 1.5)
 # uncertainty than a transfer of a rate, because the two arms share the species.
 TRANSFERRED_RATIO_JITTER = 0.10
 
-# The floor under any element's ratio: no single element may take the failure exponent below a
-# fifth of what it was. Chosen, and in the conservative direction, because the alternative is a
-# draw in which one agent alone clears the compartment.
+# The floor under an INFERRED element ratio: no such element may take the failure exponent below a
+# fifth of what it was. Chosen, and in the conservative direction, because the alternative is a draw
+# in which one agent alone clears the compartment on a number nobody measured.
 RATIO_FLOOR = 0.2
+
+# WHICH RATIOS CARRY THE FLOOR AND WHICH DO NOT, declared because the distinction is the point. A
+# ratio computed from TWO MEASURED ARMS of one controlled comparison is a measurement, and flooring
+# it would overrule the data; a ratio inferred from a single arm, transferred from people, or
+# converted from a time is not, and it is floored. The test that matters is not the floor itself but
+# that NO element, floored or not, can close a compartment alone at its most extreme draw.
+FLOORED_BECAUSE_ONE_SMALL_ARM = {
+    "light_heat_and_local_drug": (
+        "its endpoint is 3 of 10 dogs, a single arm, and the low tail of a Beta on that denominator "
+        "produced a ratio of 0.0284 which ALONE closes the compartment, 0.679 taken to 0.032 against "
+        "a threshold of 0.038. A ten-dog series does not get to clear a compartment on its own at "
+        "the tail of its own uncertainty, so this one is floored"),
+}
+
+UNFLOORED_BECAUSE_MEASURED_IN_TWO_ARMS = {
+    "macrophage_activator": (
+        "two arms of one randomised comparison, 8 of 11 against 13 of 14, so its low draws are the "
+        "difference the trial measured"),
+    "definitive_radiation": (
+        "90 of 429 dogs against the two measured comparator arms this line divides every adjuvant "
+        "endpoint by; the denominator is the largest in the catalogue"),
+    "hypofractionated_radiation": ("the same endpoint as the full course, same denominator"),
+    "platinum_beads": (
+        "15 of 51 against the same comparator arms; a real denominator rather than a single handful"),
+    "electrochemotherapy": (
+        "the only controlled canine comparison of an adjuvant in this group, 7 of 21 against 15 of "
+        "22 with the operation alone, both arms in the same cohort with cut-through margins. Its "
+        "ratio is computed from those two arms, so its low draws are what the trial measured"),
+}
 
 # What share of dogs with the comparator tumour are free of metastasis without the killer cells.
 # The paper's own comparator is "roughly nine in ten" developing metastasis, i.e. about a tenth

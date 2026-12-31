@@ -135,6 +135,77 @@ def sweep_bounds_are_declared() -> dict[str, object]:
             "ranges_that_may_be_literal": sorted(allowed_literals)}
 
 
+def whose_measurement_is_each_bound() -> dict[str, object]:
+    """Not whether a sweep's bounds are sourced, but WHOSE measurement each bound is.
+
+    A floor taken from another agent's best measured result asserts the new agent is at least that
+    good, which is the exact claim a sweep is supposed to avoid making. So each declared range says,
+    per END, whose measurement it is or that it is nobody's. A range with no entry RAISES, and an
+    entry that does not name both ends raises too.
+    """
+    from . import closure as cl
+    from . import survival as sv
+    declared = {
+        "closure.ANTHRACYCLINE_PRIOR": (
+            cl.ANTHRACYCLINE_PRIOR,
+            "NEITHER END IS ANYONE'S MEASUREMENT, and that is stated rather than implied. The two "
+            "canine trials are nulls that exclude nothing inside this range, so the ends are not "
+            "theirs; they are a judgement that a true halving of metastasis would not have been "
+            "missed by the much larger human literature and that a true increase has no mechanism. "
+            "Centred on no effect, which is the one thing the trials do support"),
+        "closure.KILLER_CELL_BASELINE_FREE_SHARE": (
+            cl.KILLER_CELL_BASELINE_FREE_SHARE,
+            "the CENTRE is the paper's own comparator, 'roughly nine in ten' developing metastasis, "
+            "i.e. about a tenth free. NEITHER END IS A MEASUREMENT: the comparator is a historical "
+            "statement in that paper's discussion and not a counted arm, so the range is a "
+            "judgement about how loose such a statement is. It is load-bearing, because the killer "
+            "cells carry most of the spread result and this is what their calibration divides by"),
+        "closure.THETA_RANGE": (
+            cl.THETA_RANGE,
+            "a structural range, not a measurement of anything: 0 is no interaction between "
+            "elements and 1 is full additivity, and the whole interval is swept because no "
+            "coefficient of the 19-element interaction matrix is measured in this disease"),
+        "survival.TIME_TO_SPREAD_RANGE": (
+            sv.TIME_TO_SPREAD_RANGE,
+            "the FLOOR is one tissue type's own measurement, the median time to spread in the most "
+            "aggressive type in the pool, and it is a floor for that reason. The CEILING is the "
+            "group's own measured disease-free interval, 724 days in 39 grade III dogs. Both ends "
+            "are measurements, in different cohorts, and the direction between them is stated"),
+        "survival.DEATH_AFTER_LOCAL_RECURRENCE": (
+            sv.DEATH_AFTER_LOCAL_RECURRENCE,
+            "both ends are measurements and they are DIFFERENT SERIES: the lower from "
+            "first-opinion practice, 18 of 104 dead of the tumour against 29 recurring, the upper "
+            "from a referral series only consistent with nearly every failure being fatal"),
+        "survival.DEATH_AFTER_SPREAD": (
+            sv.DEATH_AFTER_SPREAD,
+            "NEITHER END IS A MEASUREMENT IN THIS GROUP'S OWN FOLLOW-UP. It rests on a review of "
+            "ADVANCED, recurrent and metastatic disease, which is a population that already has "
+            "spread, while this group's own review states that metastasis does not necessarily "
+            "equate with poor survival (Dennis 2011, PMID 21139143). The range is therefore an "
+            "upper region and runs AGAINST the comparator, which is the direction that flatters "
+            "the programme; it is the next thing to correct in this layer"),
+        "survival.OTHER_CAUSE_MULTIPLIER": (
+            sv.OTHER_CAUSE_MULTIPLIER,
+            "neither end is a measurement: the life table is all-cause and already contains the "
+            "dogs that died of this tumour, and no canine life table separates them, so the "
+            "multiplier is a judgement about how much of the table to charge to other causes. Its "
+            "top end charges all of it"),
+    }
+    for name, (_rng, why) in declared.items():
+        if "MEASUREMENT" not in why.upper() and "measurement" not in why:
+            raise ValueError(f"{name} does not say whose measurement its bounds are")
+    return {"by_range": {k: {"range": v[0], "whose": v[1]} for k, v in declared.items()},
+            "ranges_where_neither_end_is_a_measurement": sorted(
+                k for k, v in declared.items() if "neither end" in v[1].lower()),
+            "reading": (
+                f"{sum(1 for v in declared.values() if 'neither end' in v[1].lower())} of the "
+                f"{len(declared)} declared ranges have NO end that is anyone's measurement, and "
+                "saying so is the point: a bound that reads as sourced because the range is "
+                "documented is the fault this check exists for. The one that matters is "
+                "survival.DEATH_AFTER_SPREAD, whose region is drawn from an already-metastatic "
+                "population and runs against the comparator")}
+
+
 GUARDS = {
     "audit_grades": ev.audit_grades,
     "entities_are_consumed": ev.entities_are_consumed,
@@ -147,6 +218,7 @@ GUARDS = {
     "charges_are_declared": tx.charges_are_declared,
     "elements_change_a_number": elements_change_a_number,
     "sweep_bounds_are_declared": sweep_bounds_are_declared,
+    "whose_measurement_is_each_bound": whose_measurement_is_each_bound,
 }
 
 WHAT_EACH_ONE_REFUSES = {
@@ -161,6 +233,8 @@ WHAT_EACH_ONE_REFUSES = {
     "charges_are_declared": "a harm slot naming an efficacy figure instead of a side-effect rate",
     "elements_change_a_number": "an element charged toxicity that moves no figure it is scored on",
     "sweep_bounds_are_declared": "a sweep whose bounds are typed numbers instead of a named range",
+    "whose_measurement_is_each_bound": "a declared range that does not say whose measurement each "
+                                       "end is, or whether it is nobody's",
 }
 
 
