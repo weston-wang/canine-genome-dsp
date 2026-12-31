@@ -94,3 +94,34 @@ def test_screening_moves_the_numerator_and_still_does_not_rescue_the_resistant_r
             assert r["logs_still_short"] > 1.0
     assert "22235831" in lk.__doc__ or "22235831" in open(
         lk.__file__).read(), "the screening evidence must be cited where it is used"
+
+
+def test_the_two_routes_to_the_backbone_kill_overlap_and_the_clearances_rest_on_which_end():
+    """From the bladder line: where did the backbone's own measured effect go?
+
+    Here it went into placing the growth bar, deliberately and in writing. The same drug's kill is
+    then credited on top, so the two are independent routes to one quantity and had never been
+    compared. They overlap, which is a real calibration result, but the credited value sits at the
+    TOP of the regrowth-implied band, and the clearance count turns on which end is right.
+    """
+    lo, hi = lk.LOMUSTINE_KILL_IMPLIED_BY_REGROWTH
+    credited = lk.clearances_if_the_backbone_delivers(lo)["credited_kill_per_day"]
+    assert lo < credited <= hi, (
+        "the response-derived kill must lie inside the regrowth-implied band, or the two canine "
+        "measurements on this line contradict each other")
+    r = lk.how_much_the_clearance_result_rests_on_the_backbone()
+    assert r["at_the_regrowth_implied_low_end"]["clearances"] == 0
+    assert r["at_the_regrowth_implied_high_end"]["clearances"] > \
+        r["at_the_regrowth_implied_low_end"]["clearances"]
+    assert "residual burden after debulking" in r["the_parameter_it_turns_on"]
+
+
+def test_ten_years_is_a_test_for_cure_and_not_a_prediction_of_ten_more_years():
+    """Wording adopted across the lines, and it is disease-independent.
+
+    This line carries NO median age at presentation: two PubMed searches found none, and the figures
+    another line has are for another disease in another breed distribution, so importing them would
+    be exactly the borrowed-cohort fault the growth-bar check warns about.
+    """
+    assert "conservative test" in lk.HORIZON and "not a prediction" in lk.HORIZON
+    assert "no median age at presentation" in lk.HORIZON

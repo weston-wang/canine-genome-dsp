@@ -122,6 +122,7 @@ def build() -> str:
     lk_rows = _lkv["rows"]
     lk_clear = len(_lkv["clearances"])
     lk_rem = len(_lkv["remission_only"]) + len(_lkv["no_margin_at_all"])
+    lk_screened = 226
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -307,6 +308,11 @@ footer{{color:var(--muted);font-size:13px;max-width:78ch}}
     <b>{lk_clear} of {lk_rows} site rows clear and {lk_rem} are remissions.</b> What clears is a dog that responds to the standard drug
     at no resistance. Both brain compartments clear at no resistance, each under the route that serves it, and neither at twentyfold.
     The marrow closure is the only one this arithmetic does not touch, because replacing a compartment is not a rate that stops when the course does.</p>
+    <p class="sub" style="margin:6px 0 0"><b>Finding the tumour earlier does not rescue the rest.</b> Burden is the numerator of the requirement, and six-monthly screening of this breed
+    with imaging and serum ferritin really does catch disseminated disease early (PubMed, <a href="https://doi.org/10.1111/j.1476-5829.2011.00285.x">DOI</a>).
+    But a screening-detected lump is at best around the imaging floor, still a few million cells, and the rows that need rescuing are short of that by
+    <b>1.2 to 8.1 logs</b>. Screening is worth about two. The same paper measured {lk_screened:.0f} days of median survival in the early-detected dogs, which is this arithmetic seen from the other side:
+    the lever on those rows is the margin, not the staging.</p>
   </div>
   <p class="sub" style="margin-top:8px"><b>Where margin traded against confidence, confidence was taken</b>, and that is defensible rather than merely cautious: the chosen margin is <b>2.71 times the growth bar</b> it has to beat, so what is given up is spare capacity and not the difference between closing and not closing. The alternative stays computed and on the record, with its price known, in case the bar is ever revised upward.</p>
 </section>

@@ -5277,3 +5277,24 @@ from hours before; the programme of record is unchanged.
 NO ROUTE IS CLOSED BY AN AGENT WHOSE MECHANISM THE ESCAPE DISABLES, verified at the persister escape.
 Latent is not absent: the proteasome inhibitor sits outside the catalogue and its division
 indifference is now stated rather than implicit.
+
+## 31 December 2026, late addendum: the clearances are not robust, and what ten years means
+
+WHERE DID THE BACKBONE'S OWN MEASURED EFFECT GO? Opposite shape to the fault that prompted the
+question. The bar is not missing it: 0.055/day was placed ABOVE the implied net regrowth range
+(0.0095-0.0344/day over a 1e8-1e6 residual, PMID 19453368) precisely because those are net rates
+UNDER lomustine, and that reasoning is written down in growth_bar_derivation. But the same drug's
+kill is now credited on top of that bar and the two had never been compared. Two independent routes
+to one quantity: 0.0445/day from the response rate (PMID 17338159), 0.0206-0.0455/day from the
+regrowth data. THEY OVERLAP, a real calibration result, and the credited value sits AT THE TOP.
+Days-to-clear is inversely proportional to the margin, so the clearance count turns on which end is
+right: 0 clearances at the low end, 2 at the midpoint, 3 at the top. The parameter is the RESIDUAL
+BURDEN AFTER DEBULKING, the one unmeasured term in the bar's own derivation and also the burden the
+log requirement starts from, so the same unknown enters from both ends. log_kill.
+how_much_the_clearance_result_rests_on_the_backbone.
+
+THE HORIZON, wording adopted unchanged across the lines because it is disease-independent: ten years
+is a CONSERVATIVE TEST FOR CURE, not a prediction of ten more years of life, and the reachable form
+is NO RECURRENCE FOR THE REST OF THE DOG'S LIFE. No bar changes. This line has NO median age at
+presentation, two searches found none, and another line's age figures are for another disease in
+another breed distribution, so they are not imported.

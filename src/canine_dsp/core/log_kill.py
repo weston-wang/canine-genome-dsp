@@ -77,6 +77,8 @@ LONGEST_DOCUMENTED_DOSING_DAYS = 278.0
 #: One agent's own window, from `treatment_horizon`: four cycles before epothilone neuropathy binds.
 NEUROPATHY_WINDOW_DAYS = 84.0
 WINDOWS = (NEUROPATHY_WINDOW_DAYS, 168.0, LONGEST_DOCUMENTED_DOSING_DAYS, 365.0)
+#: The resistance folds every verdict here is read at, from `sites`, not restated.
+RESISTANCE_FOLDS = (1.0, 4.0, 20.0)
 
 
 def logs_removed(margin: float, days: float) -> float:
@@ -210,4 +212,81 @@ def can_screening_rescue_a_row(margin: float, days: float = LONGEST_DOCUMENTED_D
         "burden_this_margin_could_clear": needed,
         "logs_still_short": round(math.log10(at_the_floor / needed), 2) if needed > 0 else None,
         "screening_would_make_it_clear": needed >= at_the_floor,
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# WHERE DID THE BACKBONE'S OWN MEASURED EFFECT GO? Asked by the bladder line, which found that where
+# kills are incremental over a backbone and the growth bar comes from another arm, the backbone's
+# effect is credited to NEITHER side: the comparator arm's kill is zero by construction and the bar
+# comes from a cohort the backbone was never measured in.
+#
+# THE ANSWER HERE IS THE OPPOSITE SHAPE AND IT IS LOAD-BEARING. The bar is not missing the
+# backbone's effect; it was placed where it is BECAUSE of it. `standard_audit.growth_bar_derivation`
+# derives implied net regrowth from localized canine disease after debulking plus lomustine (median
+# disease-free interval 243 days, 10 of 16 relapsing at median 201 days, PMID 19453368), gets
+# 0.0095-0.0344/day over a residual of 1e8 to 1e6 cells, and then argues 0.055/day belongs ABOVE
+# that range precisely because "those regrowth rates are net rates UNDER lomustine". That reasoning
+# is sound and is written down.
+#
+# BUT THE SAME DRUG'S KILL IS NOW CREDITED ON TOP OF THAT BAR, and the two numbers had never been
+# compared. They are two independent routes to one quantity:
+#   from the RESPONSE RATE: 0.0445/day in a responder (46% of 59 dogs, PMID 17338159)
+#   from the REGROWTH DATA: bar minus implied net rate, so 0.0206 to 0.0455/day
+# They overlap, which is a real calibration success, but the credited value sits AT THE TOP of the
+# implied band -- consistent only at the slowest-residual end and about double the implied kill at
+# the fastest. And because days-to-clear is inversely proportional to the margin, the whole
+# clearance result turns on it: at the regrowth-implied low end NOTHING clears inside the window, at
+# the middle two rows clear, at the top three. So the two clearances reported above are not robust,
+# and the parameter they turn on is the RESIDUAL BURDEN AFTER DEBULKING -- the single unmeasured
+# term in the bar's own derivation, which is also the burden the log requirement starts from. The
+# same unknown enters the arithmetic twice, from both ends.
+LOMUSTINE_KILL_IMPLIED_BY_REGROWTH = (0.0206, 0.0455)
+
+#: WHAT THE TEN-YEAR HORIZON MEANS. Wording settled across the lines and adopted here unchanged,
+#: because it is disease-independent and the figures behind it are not.
+HORIZON = (
+    "Ten years is a CONSERVATIVE TEST FOR CURE, not a prediction of ten more years of life. A dog "
+    "with this disease is already old at presentation and a large breed's usual age at death leaves "
+    "no room for ten more years, so the reachable form of the same goal is NO RECURRENCE FOR THE "
+    "REST OF THE DOG'S LIFE, of which ten years is the conservative test. No bar changes; what "
+    "changes is what the number is said to mean. "
+    "THIS LINE HAS no median age at presentation: two PubMed searches found none, and the age "
+    "figures another line holds are for ANOTHER DISEASE in another breed distribution, so importing "
+    "them as this line's would be the borrowed-cohort fault the growth-bar check warns against. The "
+    "wording above therefore rests on the general shape and not on a number of ours.")
+
+
+def clearances_if_the_backbone_delivers(kill_per_day: float) -> dict:
+    """Re-score the clearance count with the standard drug's kill replaced by a given value."""
+    from . import sites
+
+    table = sites.with_the_standard_drug_at_a_reduced_dose()
+    credited = table["lomustine_kill_in_a_responder_per_day"]
+    clears, rows = 0, 0
+    for by_fold in table["by_site"].values():
+        if "excluded" in by_fold:
+            continue
+        for fold in (1.0, 4.0, RESISTANCE_FOLDS[-1]):
+            for state, margin in by_fold[fold].items():
+                adjusted = margin - credited + kill_per_day if state == "responds" else margin
+                rows += 1
+                d = days_to_clear(adjusted)
+                if 0 < d <= LONGEST_DOCUMENTED_DOSING_DAYS:
+                    clears += 1
+    return {"kill_per_day": kill_per_day, "credited_kill_per_day": credited,
+            "clearances": clears, "rows": rows}
+
+
+def how_much_the_clearance_result_rests_on_the_backbone() -> dict:
+    lo, hi = LOMUSTINE_KILL_IMPLIED_BY_REGROWTH
+    mid = (lo + hi) / 2.0
+    return {
+        "at_the_regrowth_implied_low_end": clearances_if_the_backbone_delivers(lo),
+        "at_its_midpoint": clearances_if_the_backbone_delivers(mid),
+        "at_the_regrowth_implied_high_end": clearances_if_the_backbone_delivers(hi),
+        "the_parameter_it_turns_on": (
+            "the residual burden after debulking, 1e6 to 1e8 cells, which is unmeasured and which "
+            "also sets the burden the log requirement starts from -- the same unknown entering the "
+            "arithmetic from both ends"),
     }

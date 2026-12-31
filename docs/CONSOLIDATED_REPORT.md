@@ -3179,6 +3179,27 @@ case report and is lomustine's dosing duration rather than this programme's; the
 count in the toxicity model, whose rows are whole-course event shares from trials of different
 lengths; and a margin is a mean over a cycle, so the figure is an upper bound on what a window buys.
 
+**AND THE CLEARANCES ARE NOT ROBUST, which is the right place to have landed.** Asked where the
+backbone's own measured effect went, the answer here is the opposite of the fault that prompted the
+question: the growth bar is not missing it, the bar was placed where it is *because* of it. Implied
+net regrowth in localized canine disease after debulking plus lomustine is 0.0095–0.0344 per day
+over a residual of 10⁸ to 10⁶ cells, and 0.055 was put above that range precisely because those are
+net rates under lomustine. Sound, and written down. But the same drug's kill is now credited on top
+of that bar, and the two numbers had never been compared. They are independent routes to one
+quantity: 0.0445 per day from the response rate, 0.0206 to 0.0455 from the regrowth data. **They
+overlap, which is a real calibration result, and the credited value sits at the top of the band.**
+Because days-to-clear is inversely proportional to the margin, the clearance count turns on which
+end is right: **nothing clears at the low end, two rows at the middle, three at the top.** The
+parameter it turns on is the residual burden after debulking, the single unmeasured term in the
+bar's own derivation — which is also the burden the log requirement starts from, so the same unknown
+enters the arithmetic from both ends.
+
+**On the horizon.** Ten years is a conservative test for cure, not a prediction of ten more years of
+life; the reachable form of the same goal is no recurrence for the rest of the dog's life. No bar
+changes. This line carries no median age at presentation — two searches found none — and the age
+figures another line holds are for another disease in another breed distribution, so they are not
+imported here.
+
 **THREE KINDS OF TREATMENT EFFECT, kept apart.** A drug has a kill per day while it is given. **A
 graft is not a rate at all** — either the donor marrow takes and holds or it does not, and
 engraftment in 21 of 24 is a proportion, not a margin. **The 10 Gy is conditioning**, there to let
