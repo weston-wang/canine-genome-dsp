@@ -218,6 +218,14 @@ def corner_with_kdm2b(days: float = 540) -> dict:
 
     Computed over the same 40,000 draws as hsa_horizon.simulate(RECOMMENDED,
     persistence_max_days=84), with k ~ U(1.0, 2.5).
+
+    THAT PRIOR IS SUPERSEDED (2026-12-31): it was centred on the agent's own demonstrated-shrinkage
+    bound, so half its mass sat above the bound, and it is now U(0.0, 2.5) with
+    hsa_optimize.EPI_KILL_AT_FULL_DOSE at 1.25 rather than 1.75. This table was NOT re-run, because
+    its generating code was never kept -- the figures below are at the OLD prior. Read them as about
+    0.25 of a growth unit optimistic, as hsa_flag_consumers records, and prefer the re-centred
+    figures there. Rebuilding this function so it computes rather than looks up is the most valuable
+    unbuilt thing on this line.
     """
     stored = {180: (0.541, 0.643, 0.931), 365: (0.872, 0.901, 0.983),
               540: (0.951, 0.962, 0.994), 730: (0.979, 0.983, 0.998)}

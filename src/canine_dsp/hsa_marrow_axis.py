@@ -172,9 +172,15 @@ WHAT_WAS_SEARCHED_AND_NOT_FOUND = {
         "the agent. Dropping it is the cleanest way to free the 0.142 of re-filed marrow load it "
         "carries, and whether it earns its place is a question about what it adds to the kill, "
         "not about its harm.",
-    "a_marrow_sparing_delivery_route_for_the_epigenetic_inhibitor": "NOT FOUND. Its thrombocytopenia "
-        "is a mechanism-based block on megakaryocyte differentiation, which is the drug doing its "
-        "job in the wrong cell, so no route that delivers the drug systemically avoids it. The "
-        "only lever on it remains the duty cycle already in the record.",
+    "a_marrow_sparing_delivery_route_for_the_epigenetic_inhibitor": "NOT FOUND, and the reason "
+        "given here was WITHDRAWN on 2026-12-31 without reaching this record until the "
+        "correction-propagation check. It said the thrombocytopenia 'is a mechanism-based block on "
+        "megakaryocyte differentiation, which is the drug doing its job in the wrong cell'. That "
+        "mechanism comes from BET bromodomain inhibitors and this agent is a histone DEMETHYLASE "
+        "inhibitor -- an unjustified cross-class transfer, and the one retrievable BET paper points "
+        "the other way (CPI203 EXPANDS megakaryocytes, PMID 32599615). The CONCLUSION is unchanged "
+        "and rests on the weaker, sufficient argument: no systemic route spares the marrow of a "
+        "systemically distributed small molecule, whatever the cellular mechanism. The only lever "
+        "remains the duty cycle already in the record, which stands on the SCHEDULE evidence.",
     "temporal_separation": "ANSWERED AND NEUTRAL, see above. Provably so rather than measured.",
 }

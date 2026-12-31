@@ -235,13 +235,45 @@ WHY_NOT_A_PERCENTAGE = (
 )
 
 STALE_LAYER = (
-    "hsa_deterministic_closure.conjunction() still returns no OPEN cell and "
-    "failing_conditions() returns an empty list. Both predate the whole-course toxicity gate, "
+    "hsa_deterministic_closure.conjunction() still returns no OPEN cell; failing_conditions() "
+    "used to return an empty list and now RAISES StaleLedger unless the caller acknowledges the "
+    "supersession (changed 2026-12-30; this sentence was not updated until 2026-12-31, which is "
+    "itself the correction-propagation fault). Both predate the whole-course toxicity gate, "
     "the clear-and-stop finding and the corner, and neither has been rebuilt. That is the "
     "known weakness of the audit layer: it records judgements and cannot check them. The "
     "matrix below supersedes it for the current programme; the old function is left in place "
     "rather than silently edited."
 )
+
+
+def _marks() -> dict[str, int]:
+    """Read the route matrix rather than restate it (see why_these_are_computed)."""
+    from canine_dsp import hsa_deterministic_closure as dc
+
+    out: dict[str, int] = {}
+    for route in dc.ROUTES:
+        for site in dc.Site:
+            mark = dc.route_status(route, site)
+            out[mark] = out.get(mark, 0) + 1
+    return out
+
+
+def _mark_count(mark: str) -> int:
+    return _marks().get(mark, 0)
+
+
+def _route_matrix_headline() -> str:
+    from canine_dsp import hsa_deterministic_closure as dc
+
+    m = _marks()
+    return (f"{len(dc.ROUTES)} routes by {len(dc.Site)} sites. Under the central estimate "
+            f"{m.get('CLOSED', 0)} cells are CLOSED, {m.get('PARTIALLY CLOSED', 0)} PARTIALLY "
+            f"CLOSED, {m.get('OPEN', 0)} OPEN, {m.get('N/A', 0)} NOT APPLICABLE and "
+            f"{m.get('NOT SHOWN OCCUPIED', 0)} NOT SHOWN OCCUPIED. The partials are route 5 "
+            f"(rupture and haemorrhage) at the brain, the heart muscle, the heart sac and inside "
+            f"a muscle, and route 16 (skeletal event) at mineralised bone. None of them has "
+            f"anything to do with the activator.")
+
 
 # Under the CENTRAL ESTIMATE of every input: activator hazard ratio 0.45 (the trial's point
 # estimate, giving kill 2.85 times growth), growth 0.091/day, persistence under 12 weeks,
@@ -252,13 +284,19 @@ CENTRAL_ESTIMATE_MATRIX = {
                  "to 2.3 years; checkpoint antibody 3 months; then STOP. Plus, for the corner "
                  "only, the epigenetic inhibitor at the budget-allowed dose and the targeted "
                  "radioligand.",
-    "routes_by_site": "15 routes by 6 sites. Under the central estimate every cell is CLOSED "
-                      "except two, which are unchanged from the earlier audit and have nothing "
-                      "to do with the activator: route 5 (rupture and haemorrhage) at the "
-                      "heart and pericardium, and at the central nervous system, both "
-                      "PARTIALLY CLOSED.",
-    "open_cells": 0,
-    "partially_closed_cells": 2,
+    "routes_by_site": _route_matrix_headline(),
+    "open_cells": _mark_count("OPEN"),
+    "partially_closed_cells": _mark_count("PARTIALLY CLOSED"),
+    "cells_not_shown_occupied": _mark_count("NOT SHOWN OCCUPIED"),
+    "why_these_are_computed": "until 2026-12-31 these were stored literals reading '15 routes by "
+                              "6 sites', 0 and 2. They stayed that way through the pass that took "
+                              "the enumeration to 16 routes and 12 sites and added the third mark, "
+                              "because that pass changed the cells and not the sentence counting "
+                              "them. CLAUDE.md rule 11 sends the next thread to THIS module rather "
+                              "than to the stale layer, so a stored count here is the worst place "
+                              "on the line for one. They now read the ledger. NOT SHOWN OCCUPIED "
+                              "is not a kind of closure: it means the disease has never been shown "
+                              "to reach that site at all.",
 }
 
 CONDITIONS = (

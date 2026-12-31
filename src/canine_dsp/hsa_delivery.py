@@ -25,6 +25,14 @@ from __future__ import annotations
 from math import log
 
 BUDGET = 0.33          # whole-course chance of a grade >=3 event on any one axis
+# SUPERSEDED AS A GATE 2026-12-31 (hsa_net_survival.the_cap_is_withdrawn), and left live here
+# until the correction-propagation check found it. A cap rejects a programme for the SIZE of the
+# cohorts its components were measured in: with denominators of 23 and 16 dogs the bound cannot
+# fall below ~0.09 whatever the drugs do, so 0.05 is unmeetable by any programme built from canine
+# trials of that size. Mortality is now a TERM in the same calculation as the tumour, scored as
+# net survival against a comparator (whole-course 0.3463, decomposed into seven per-episode risks
+# with their own denominators). This constant survives only as the chemoembolization screen's own
+# threshold, which is where its single caller uses it; it is NOT the line's mortality gate.
 MORTALITY_CAP = 0.05   # a treatment-caused DEATH is not a grade >=3 event, so it gets its
                        # own, far stricter cap.  THIS NUMBER IS STATED, NOT DERIVED: no
                        # source sets an acceptable treatment-mortality for an adjuvant
@@ -207,7 +215,11 @@ def corner_with_local_delivery(hepatic_only_share: float) -> dict:
     Full-dose corner closure 0.962 is the stored k ~ U(1.0, 2.5) run in
     hsa_buildable.corner_with_kdm2b(540).  Only its TOXICITY half was withdrawn by
     the derived-load correction; its kill half is what a locally delivered full dose
-    would give, which is why it is reused here.
+    would give, which is why it is reused here.  BUT THAT PRIOR WAS RE-CENTRED on
+    2026-12-31 to U(0.0, 2.5) and this stored run was not re-done, so 0.962 is at the
+    old, optimistic prior.  It is used here only to BOUND a benefit that is rejected on
+    other grounds (procedural hazard and geometry), so the conclusion does not move;
+    an optimistic input making a rejected route look better is the safe direction.
     """
     full_dose = 0.962
     budget_limited = 0.780          # hsa_buildable.ADDING_THE_RADIOLIGAND

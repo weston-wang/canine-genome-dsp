@@ -362,11 +362,86 @@ THE_SUBJECT_SWEEP_COULD_NOT_SEE_THIS = {
                          "so it is labelled as a review rather than as a series.",
 }
 
-# A figure that travels between records, and the PMID of the paper that actually reports it.
-# Add a row whenever a figure starts appearing in more than one module.
+# A CLAIM that travels between records: the figure, a word from the claim's own sentence that
+# must appear near it, and the PMID of the paper that reports it.
+#
+# Keying on the digits alone is useless, and the first version of this registry did exactly that:
+# "8.7%" and "18.2" mean different things in different modules, so a digits-only test either fires
+# on unrelated numbers or is loosened until it fires on nothing. The claim's own words are what
+# make a figure identifiable. (Build note from the histiocyte line, 2026-12-31.)
 FIGURE_TO_ITS_SOURCE = {
-    "51 of 177": "18289306",
-    "51/177": "18289306",
-    "8.7%": "21852509",
-    "18.2 +/- 16.1": "41209004",
+    "51 of 177": {"pmid": "18289306", "claim": "secondary brain"},
+    "51/177": {"pmid": "18289306", "claim": "secondary brain"},
+    "8.7%": {"pmid": "21852509", "claim": "atrial"},
+    "18.2 +/- 16.1": {"pmid": "41209004", "claim": "cytotoxicity"},
+    "0.0066": {"pmid": None, "claim": "skeletal"},
 }
+
+# A pointer that was found to be attached to the wrong claim. It may appear only where it is named
+# as wrong, or where it carries the claim it really does support.
+RETRACTED_POINTERS = {
+    "33302811": {
+        "supports": "invariably multifocal",
+        "does_not_support": "51 of 177",
+        "why": "Marr 2021 is a review of proliferative vascular disorders of the animal CNS and "
+               "reports no series of 177 dogs. The count is Snyder 2008, PMID 18289306.",
+    },
+}
+
+# Corrections made on this line, and the wording each one retires. The point of this table is that
+# a fix lands where the defect was FOUND, not where the figure TRAVELLED: every one of the entries
+# below was corrected in one module and left live in at least one other, until the propagation
+# check of 2026-12-31 went looking. Add a row whenever a figure or a claim is corrected.
+CORRECTIONS_AND_WHAT_THEY_RETIRE = {
+    "the kill prior was re-centred off its own bound": {
+        "retired": "EPI_KILL_AT_FULL_DOSE = 1.75",
+        "found_live_in": ("hsa_buildable (the corner table's docstring)",
+                          "hsa_delivery (its reuse of 0.962)"),
+        "replacement": "1.25, prior U(0.0, 2.5); the stored corner table was never re-run and is "
+                       "now labelled as being at the old prior",
+    },
+    "the route matrix went to 16 routes at 12 sites with a third mark": {
+        "retired": "15 routes at 6 sites, two partially closed",
+        "found_live_in": ("hsa_deterministic_closure.VERDICT (the module that was changed)",
+                          "hsa_routes.CENTRAL_ESTIMATE_MATRIX (the one rule 11 sends people to)",
+                          "hsa_coverage_verification.VERDICT", "hsa_condition_closure"),
+        "replacement": "all four now read the ledger or say they are superseded; the two counts "
+                       "are computed rather than stored",
+    },
+    "harms re-filed to the organ injured": {
+        "retired": "the checkpoint antibody charged to an axis named 'immune'",
+        "found_live_in": ("hsa_horizon.HARM", "hsa_optimize's budget dict"),
+        "replacement": "marked in place, with the re-filing applied through the reduced marrow "
+                       "room; the keys are not renamed because that would move stored solutions",
+    },
+    "the megakaryocyte mechanism was withdrawn as a cross-class transfer": {
+        "retired": "the demethylase inhibitor's thrombocytopenia is a mechanism-based block on "
+                   "megakaryocyte differentiation",
+        "found_live_in": ("hsa_marrow_axis",),
+        "replacement": "the conclusion stands on the weaker, sufficient argument (no systemic "
+                       "route spares the marrow of a systemic small molecule)",
+    },
+    "the mortality cap was replaced by net survival": {
+        "retired": "MORTALITY_CAP = 0.05 as the line's gate",
+        "found_live_in": ("hsa_delivery (where the constant is defined and defaulted)",),
+        "replacement": "a computed whole-course 0.3463 scored as net survival; the constant "
+                       "survives only as the chemoembolization screen's own threshold",
+    },
+    "failing_conditions() was made to raise": {
+        "retired": "failing_conditions() returns an empty list",
+        "found_live_in": ("hsa_routes.STALE_LAYER",),
+        "replacement": "it raises StaleLedger unless the caller acknowledges the supersession",
+    },
+}
+
+THE_LESSON_IS_PROPAGATION_NOT_SWEEPS = (
+    "Sharper than the citation lesson, and it supersedes the framing in "
+    "THE_SUBJECT_SWEEP_COULD_NOT_SEE_THIS: the recurring defect is not that a sweep misses a "
+    "pointer, it is that A FIX LANDS WHERE THE DEFECT WAS FOUND AND NOT WHERE THE FIGURE "
+    "TRAVELLED. Six corrections were checked on this line and EVERY ONE of them had been left "
+    "live somewhere else -- including in the module the fixing pass itself edited, and including "
+    "in the one CLAUDE.md rule 11 tells the next thread to read instead of the stale layer. "
+    "The durable form of the check is not a better sweep but (a) deriving a headline from what it "
+    "reports instead of storing it beside it, and (b) a table of corrections tested against the "
+    "whole line, which is what CORRECTIONS_AND_WHAT_THEY_RETIRE is."
+)

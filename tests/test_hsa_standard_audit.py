@@ -316,8 +316,20 @@ def test_the_t_cell_arm_is_what_reaches_the_cns_and_the_antibody_arm_is_not():
 
 def test_the_verdict_corrects_the_earlier_overclaim():
     from canine_dsp import hsa_deterministic_closure as dc
-    assert "NO cell is OPEN and two are PARTIALLY" in dc.VERDICT["headline"]
-    assert "intracranial haemorrhage" in dc.VERDICT["headline"]
+    # 2026-12-31: the headline is now GENERATED from the marks rather than stored beside them,
+    # because the stored sentence survived the pass that took the matrix to 16 routes at 12 sites
+    # and still said "15 routes across 6 anatomical sites ... two are PARTIALLY CLOSED". The claim
+    # this test exists for is unchanged: no cell is open, and some are only partly closed.
+    headline = dc.VERDICT["headline"]
+    assert "0 OPEN" in headline and "PARTIALLY CLOSED" in headline
+    assert "NOT evidence of closure" in headline, (
+        "the third mark must be on the face of the headline: a cell at a site the disease has "
+        "never been shown to reach is not a closed cell")
+    # the generated headline names each partial by route and site rather than by prose, so the
+    # brain partial is checked for where it now lives
+    assert "route 5 at central nervous system" in headline
+    assert "intracranial" in dc.ROUTE_5_CNS_PARTIAL_BASIS, (
+        "the brain haemorrhage basis must still say what it is")
 
 
 def test_the_odds_are_explicitly_demoted_to_sensitivity():

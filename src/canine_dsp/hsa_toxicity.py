@@ -169,6 +169,9 @@ def toxicity_gate(programme: Programme, n: int = 20_000, seed: int = 5) -> dict:
                     unbacked.add(a)
         row = {}
         for axis, ls in axes.items():
+            # Same undeclared interaction assumption as hsa_horizon; see
+            # hsa_stated_vs_consumed.THE_SYNERGY_MULTIPLIER. An assumption of 1 to 2, not a
+            # measurement, and it only raises loads.
             synergy = rng.uniform(1.0, 2.0, n) if len(ls) > 1 else 1.0
             survive = np.ones(n)
             for l in ls:

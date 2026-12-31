@@ -3732,3 +3732,66 @@ the figure without that PMID in the same record. Unlike a sweep it covers record
 two more instances while being written: the cytotoxicity deficit (18.2 ± 16.1 points) travelled through five
 modules with its pointer in only three. Both are now cited. Marr is also labelled a **review** rather than a
 series, since its multifocality claim is load-bearing for route 9's geometry argument.
+
+---
+
+## Two checks run on this line's own corrections (2026-12-31)
+
+### A. Did each correction reach every record stating it?
+
+Prompted by the histiocyte line, whose lesson is sharper than the citation one: **a fix lands where the
+defect was found, not where the figure travelled.** Six corrections were checked here and **every one of
+them had been left live somewhere else.**
+
+| correction | left live in | state now |
+|---|---|---|
+| the kill prior re-centred off its own bound | `hsa_buildable`'s corner-table docstring, and `hsa_delivery`'s reuse of 0.962 | both labelled as being at the old, optimistic prior; the stored table was never re-run because its generator was never kept |
+| the matrix went to 16 routes × 12 sites with a third mark | **`hsa_deterministic_closure.VERDICT`, the module the fixing pass itself edited**; **`hsa_routes.CENTRAL_ESTIMATE_MATRIX`, the one CLAUDE.md rule 11 sends the next thread to**; `hsa_coverage_verification`; `hsa_condition_closure` | the two counts are now **computed from the ledger** instead of stored beside it; the other two say they are superseded |
+| harms re-filed to the organ injured | `hsa_horizon.HARM`, `hsa_optimize`'s budget dict | marked in place; the re-filing reaches the answer through the reduced marrow room, and the keys are not renamed because that would move every stored solution |
+| the megakaryocyte mechanism withdrawn as a cross-class transfer | `hsa_marrow_axis` | withdrawn; the conclusion stands on the weaker, sufficient argument |
+| the mortality cap replaced by net survival | `hsa_delivery`, where the constant is defined **and defaulted** | marked superseded as a gate; it survives only as the chemoembolization screen's own threshold |
+| `failing_conditions()` made to raise | `hsa_routes.STALE_LAYER` | corrected |
+
+**The durable fix is not a better sweep.** It is (a) deriving a headline from what it reports instead of
+storing it beside it, and (b) `hsa_citation_audit.CORRECTIONS_AND_WHAT_THEY_RETIRE`, a table of retired
+wordings tested against the whole line, so a retired wording may survive only in a record that marks it as
+retired. The pointer test was also rebuilt to key on **the claim's own words** near a figure rather than on
+its digits, because the same digits mean different things in different modules. Two companion checks were
+added: no record may state more claims than it has pointers, and a retracted pointer may appear only where
+it is named as wrong or where it carries the claim it does support.
+
+### B. Does the value a record states match the value the code consumes?
+
+Prompted by the lymph node line. **No wrong numbers; four divergences, three of them conservative
+transformations that were simply never written down.** A citation check and a pointer test pass on every one.
+
+1. **An undeclared interaction multiplier, the largest divergence on the line.** Both toxicity modules
+   multiply every agent's hazard by `U(1.0, 2.0)` when a second agent shares the axis. The `LOADS` table
+   states counts and exposures and says nothing about it. So **0.283, the most-quoted toxicity figure here,
+   sits 38% above the 0.205 the trials alone give** — 28% of the consumed figure is the multiplier — and the
+   binding marrow axis goes 0.136 → 0.172 against a 0.33 budget. It went unquestioned because it only ever
+   **raises** a load: an input that runs against the programme does not get challenged. It is an assumption,
+   now labelled as one where it is applied. The gate verdict does not depend on it; both runs pass.
+2. **A denominator that is not the source's own course.** The activator's human series is consumed as
+   20 events in 204 × 200 person-days, where the source's 36-week course is 252 days. The per-day hazard is
+   26% high and the axis reads 0.228 where 252 gives 0.185. Conservative, and **left as it is** because
+   lowering a load on an unmeasured transfer is the one direction this line does not move an input without
+   evidence. Now stated in the record.
+3. **The same stated figure consumed two ways, which is worse than a missing label.** Every record states the
+   brake as a growth arrest of 0.52–0.66. `hsa_horizon` consumes `U(0.52, 0.66) × U(0, 1)`, honouring the
+   Matsuyama negative, and **four other modules consume the range undiscounted**, with
+   `hsa_optimize.BRAKE_ARREST` the undiscounted midpoint. So the optimiser works with a brake about twice as
+   strong on average as the schedule simulation's, and **the un-swept consumers are the generous ones** — a
+   kill consumed above what its evidence supports, which is the dangerous direction. It moves a margin, not
+   the verdict, because the deciding clone shrinks at +0.568 with none of the closing agent. **Named rather
+   than quietly unified**, because unifying it means choosing which consumer is right, and that is a
+   modelling decision with a margin attached.
+4. **A flat sweep that is not consumed.** Lomustine's marrow load is `U(0, 0.5)`, which the standing method
+   forbids — and it is never reached, because the recommended schedule has `lomustine_in_block = False`.
+   Named as an inert placeholder with its code path, per rule 11, with a test that fails if lomustine
+   re-enters the routine block while the entry is still swept.
+
+**Clean, and said so:** the probit on log dose through the class anchor, the whole-course projection
+`1 − (1 − rate)^(days/28)`, the time-ratio kill `k = 1 − 1/ratio`, the radioligand's overlap discount and
+pro-rating, and the checkpoint platelet Beta posterior all state their transformation in the same record as
+the figure.

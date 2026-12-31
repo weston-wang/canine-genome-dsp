@@ -116,7 +116,8 @@ THE_CLOSING_AGENT_KILL_IS_A_BOUND_READ_AS_A_DISTRIBUTION = {
     "the_flag_in_the_line_s_own_words": "hsa_buildable.FINAL_VERDICT: 'Its kill is a prior "
                                         "BOUNDED BY DEMONSTRATED SHRINKAGE, not a measured "
                                         "rate'. Honest, prominent, and correct.",
-    "what_the_code_does_with_it": "EPI_KILL_AT_FULL_DOSE = 1.75, commented 'median of U(1.0, "
+    "what_the_code_does_with_it": "SUPERSEDED, and this field is the before-column: it was "
+                                  "EPI_KILL_AT_FULL_DOSE = 1.75, commented 'median of U(1.0, "
                                   "2.5), from demonstrated shrinkage', and hsa_conditions draws "
                                   "kill_full = uniform(1.0, 2.5). So the quantity the flag calls "
                                   "a BOUND is used as a distribution CENTRED on that bound, with "

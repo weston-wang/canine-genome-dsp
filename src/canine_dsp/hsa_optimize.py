@@ -38,7 +38,12 @@ REQUIRED_DAYS = 540.0   # the corner requires the kill held 18 months
 # --- central estimates, each traceable to the record ------------------------------------
 ACTIVATOR_IN_CORNER = 0.59   # median m0 inside the corner, as a multiple of growth
 VACCINE = 0.50               # U(0.42, 0.58)
-BRAKE_ARREST = 0.59          # U(0.52, 0.66)
+BRAKE_ARREST = 0.59          # U(0.52, 0.66), UNDISCOUNTED. hsa_horizon multiplies the same
+                             # range by U(0,1) to honour the Matsuyama negative, so this module
+                             # consumes a brake about twice as strong on average as the schedule
+                             # simulation does. See hsa_stated_vs_consumed.
+                             # THE_BRAKE_IS_CONSUMED_TWO_WAYS: the divergence moves a margin, not
+                             # the verdict, and in the direction that flatters the margin.
 EPI_KILL_AT_FULL_DOSE = 1.25     # median of U(0.0, 2.5). RE-CENTRED 2026-12-31: the record's
                                  # own flag calls this kill 'a prior BOUNDED BY demonstrated
                                  # shrinkage, not a measured rate'. It was drawn U(1.0, 2.5),
@@ -78,6 +83,11 @@ def _loads(x: np.ndarray, shared_marrow: bool = True) -> dict:
     out = {
         "marrow": marrow,
         "inflammation": _whole_course(0.014273, w_act * 7.0),   # calibrated: 0.228 at 72 weeks
+        # Axis named after the MECHANISM, not the organ injured: see hsa_no_gates.AXIS_AUDIT,
+        # which re-files these events to marrow and liver. Re-filing conserves load (this axis
+        # falls to 0.142 and marrow rises), and its effect reaches the answer through the reduced
+        # marrow room rather than through this literal. Marked 2026-12-31, not silently renamed,
+        # because renaming the key would move every stored solution.
         "immune": 0.283,                                      # checkpoint, fixed at 3 months
         "bladder": _whole_course(0.005503, y_brake * 365.0),    # calibrated: 0.134 at 2 years
     }

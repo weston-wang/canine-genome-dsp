@@ -302,8 +302,17 @@ VERDICT = {
     "coverage": "29 failure classes checked independently of the ledger. 19 already in the "
                 "record, 3 closed by arguments the record already makes, 3 out of scope for a "
                 "screened stage I-II dog, 4 new. None of the 4 opens a cancer-control cell.",
-    "the_matrix": "15 routes at 6 sites, no cell OPEN, TWO partially closed (was one): bleeding "
-                  "in the brain and, new, bleeding at the heart.",
+    "the_matrix": "SUPERSEDED 2026-12-31 and corrected here by the correction-propagation "
+                  "check: this read '15 routes at 6 sites, no cell OPEN, TWO partially closed'. "
+                  "The enumeration audit later that day found that TWO SITES WERE ABSENT RATHER "
+                  "THAN CLOSED (skeletal muscle and mineralised bone), split four rows that "
+                  "bundled two organs each, and added a third mark. It is now 16 routes at 12 "
+                  "sites with 5 partials and 30 cells NOT SHOWN OCCUPIED. Quote "
+                  "hsa_routes.CENTRAL_ESTIMATE_MATRIX, which computes those counts from the "
+                  "ledger. THE VERIFICATION ITSELF STANDS for what it checked: it audited the "
+                  "ROUTES against 29 independent failure classes and found no cancer-control cell "
+                  "open. What it did not audit was the SITE LIST every one of those cells is read "
+                  "against -- a verification is bounded by the enumeration it verifies.",
     "the_catalogue": "one class was missing: macrophage activation with L-MTP-PE, which has a "
                      "positive randomised trial in this disease. It is now in the ledger as "
                      "unassessed. 19 classes: 8 in the program, 7 excluded, 4 unassessed.",

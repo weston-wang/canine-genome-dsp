@@ -71,7 +71,19 @@ LOADS = {
         (20, 204 * 200, "daily",
          "Anderson 2014, PMID 23997016: people, 36-week course, 20 of 204 with a related grade "
          "3-5 event; 83% were on chemotherapy as well, so this is an upper bound. In dogs: none "
-         "in 14 over 8 weeks (MacEwen 1989, PMID 2733037)"),
+         "in 14 over 8 weeks (MacEwen 1989, PMID 2733037). THE EXPOSURE CONSUMED IS NOT THE "
+         "SOURCE'S OWN COURSE: 204 x 200 day-units, where 36 weeks is 252 days, so the per-day "
+         "hazard is 26% higher than the trial implies and the axis reads 0.228 where 252 gives "
+         "0.185. Conservative, and left as it is because lowering a load on an unmeasured "
+         "transfer is the one direction this line does not move an input without evidence. "
+         "Stated 2026-12-31; see hsa_stated_vs_consumed.THE_ACTIVATOR_DENOMINATOR"),
+    # MISFILED AXIS, recorded 2026-12-31 in hsa_no_gates.AXIS_AUDIT and not propagated here
+    # until the correction-propagation check. "Immune" is the MECHANISM of injury, not the organ
+    # injured: the canine series of this class reports one grade 4 THROMBOCYTOPENIA (marrow) and
+    # one grade 3 transaminase rise (liver) (Maekawa 2023, PMID 37792729). The re-filing is
+    # applied where it bites, by solving against the reduced marrow room in
+    # hsa_no_gates.refile_by_injured_organ (marrow room 0.330 -> 0.183); the KEY here is left as
+    # it is so the stored schedule stays reproducible, and it is marked rather than silently kept.
     ("checkpoint antibody", "immune"): (3, 4284, "daily", "Chon 2026, PMID 42247661"),
     ("vaccine", "immune"): (0, 23 * 235, "daily",
                             "Engbersen 2025, PMID 41009669: 23 dogs, no systemic vaccine-related "
@@ -187,6 +199,13 @@ def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
             axes.setdefault(axis, []).append((agent, load))
     out, passes = {}, True
     for axis, items in axes.items():
+        # AN ASSUMPTION, not a measurement, and stated here from 2026-12-31 because the LOADS
+        # table above states counts and exposures and says nothing about it. Two agents sharing an
+        # organ are taken to interact by a factor of 1 to 2. It only ever RAISES a load, so it
+        # makes every gate harder, which is why it went unquestioned; but it is 28% of the
+        # most-quoted figure on this line (immune 0.205 from the trials alone against 0.283 as
+        # consumed) and 0.136 -> 0.172 on the binding marrow axis. See
+        # hsa_stated_vs_consumed.THE_SYNERGY_MULTIPLIER, which computes both.
         synergy = rng.uniform(1.0, 2.0, n) if len(items) > 1 else np.ones(n)
         survive = np.ones(n)
         for agent, (events, exposure, kind, _) in items:
@@ -216,6 +235,13 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
     p = {k: v[:n] for k, v in cols.items()}
     p["g"] = (p["log_death"] - p["log_left"]) * np.log(10) / p["days"]
     p["block_ratio"] = rng.uniform(1.5, 2.6, n)
+    # The second uniform sweeps the agent's effect from NOTHING to the measured arrest, which
+    # honours Matsuyama 2017 (PMID 28892429: no significant gain after doxorubicin). Every record
+    # on this line states the arrest as 0.52-0.66 with no mention of it, and FOUR other modules
+    # consume the range undiscounted (hsa_conditions, hsa_toxicity, hsa_input_ledger,
+    # hsa_forward_path_simulation; hsa_optimize.BRAKE_ARREST is the undiscounted midpoint). So the
+    # same stated figure is consumed two ways and the un-swept consumers are the generous ones.
+    # Named, not silently unified, in hsa_stated_vs_consumed.THE_BRAKE_IS_CONSUMED_TWO_WAYS.
     p["brake"] = rng.uniform(0.52, 0.66, n) * rng.uniform(0.0, 1.0, n)
     p["chlorambucil_fraction"] = rng.uniform(0.0, 1.0, n)
     p["vaccine"] = rng.uniform(0.42, 0.58, n)

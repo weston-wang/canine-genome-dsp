@@ -719,11 +719,30 @@ def odds_are_secondary() -> dict:
     }
 
 
+def _headline() -> str:
+    """Generated from the marks, not stored beside them.
+
+    This string used to read "Of 15 routes across 6 anatomical sites, NO cell is OPEN and two are
+    PARTIALLY CLOSED". It stayed that way through the pass that took the enumeration to 16 routes
+    and 12 sites and added the third mark, because the pass changed the cells and left the sentence
+    that counts them. A headline must be derived from what it reports or it will say whatever was
+    true when it was typed.
+    """
+    marks: dict[str, int] = {}
+    for route in ROUTES:
+        for site in Site:
+            marks[route_status(route, site)] = marks.get(route_status(route, site), 0) + 1
+    partial = sorted(f"route {r.number} at {s.value}" for r in ROUTES for s in Site
+                     if route_status(r, s) == PARTIALLY_CLOSED)
+    return (f"Of {len(ROUTES)} routes across {len(Site)} anatomical sites: "
+            f"{marks.get(CLOSED, 0)} CLOSED, {marks.get(PARTIALLY_CLOSED, 0)} PARTIALLY CLOSED, "
+            f"{marks.get(OPEN, 0)} OPEN, {marks.get(NOT_APPLICABLE, 0)} NOT APPLICABLE and "
+            f"{marks.get(NOT_SHOWN_OCCUPIED, 0)} NOT SHOWN OCCUPIED. The last of those is NOT "
+            f"evidence of closure. Partially closed: " + "; ".join(partial) + ".")
+
+
 VERDICT = {
-    "headline": "Of 15 routes across 6 anatomical sites, NO cell is OPEN and two are PARTIALLY "
-                "CLOSED, both route 5 in a closed space: intracranial haemorrhage from a vascular "
-                "brain deposit, and pericardial haemorrhage from a right atrial deposit (the second "
-                "added 2026-12-30). Every other route is CLOSED at every site.",
+    "headline": _headline(),
     "why_the_heart_cell_is_partial_and_not_closed": ROUTE_5_HEART_PARTIAL_BASIS,
     "why_that_cell_is_partial_and_not_closed": ROUTE_5_CNS_PARTIAL_BASIS,
     "the_cost_of_that_regrade": "it exposed a new OPEN condition. Every CNS closure in this ledger "
