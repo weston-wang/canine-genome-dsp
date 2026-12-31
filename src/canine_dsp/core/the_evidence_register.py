@@ -59,13 +59,46 @@ IN_HAND: tuple[Settled, ...] = (
     Settled("mebendazole",
             "dog plasma AUC against spinal-fluid AUC, corrected from total to unbound after the "
             "reference pass found the ratio was very nearly the free fraction; potency from a MEASURED "
-            "canine glioma IC50",
-            "CONCENTRATION_AGAINST_POTENCY", False, "ee3b8ad", "PMID 37701529"),
+            "canine glioma IC50; cells lost shown by caspase 3/7, cleaved PARP and a pan-caspase "
+            "rescue at 250 nM in glioma cells (PMID 40568681, full text), the readout class that "
+            "admitted the proteasome inhibitor",
+            "CONCENTRATION_AGAINST_POTENCY", True, "ee3b8ad", "PMID 37701529"),
     Settled("low-dose lomustine",
             "objective response, 46% of 59 dogs, the only efficacy measurement on this line made in "
             "this disease in dogs; agrees with an independent relapse-derived band of 0.0206-0.0455/day",
             "RESPONSE_DERIVED", False, "a441e30", "PMID 17338159"),
 )
+
+#: HOW FAR EACH CREDITED SOURCE WAS READ. An agent sat as "not shown" for one commit because its
+#: paper had been read as an abstract; the full text restored it. So read depth is recorded where
+#: the code reads it, and no agent may qualify for closure on an abstract.
+FULL_TEXT, ABSTRACT_ONLY, PRECURSOR_FULL_TEXT = "FULL TEXT", "ABSTRACT ONLY", "FULL TEXT OF ITS THESIS"
+READ_DEPTH: dict[str, dict] = {
+    "proteasome inhibitor (marizomib)": {
+        "PMID 39204194": (FULL_TEXT, "potency and the death readout; b48d2dc"),
+        "PMID 38619391": (FULL_TEXT,
+            "recovery of proteasome activity. READ IN FULL ON 2026-12-31 AND IT IS A CLASS TRANSFER: "
+            "the study is of bortezomib and carfilzomib, not of this agent, and publishes no "
+            "half-time; 1.9 to 4.0 hours is this line's derivation from 'started immediately after "
+            "1 hr pulse and approached a plateau after 8 hr'. What transfers is the mechanism: "
+            "recovery after an IRREVERSIBLE inhibitor is new proteasome, blocked by cycloheximide, "
+            "so it is a property of the cell. Direction of the error for this agent not determined."),
+    },
+    "mebendazole": {
+        "PMID 37701529": (FULL_TEXT, "dog plasma and spinal-fluid exposure, confirmed against the "
+                                     "text: AUC 2,119 and 87 ng.h/mL at 100 mg/kg; nine mixed-breed "
+                                     "dogs, body weights not reported"),
+        "PMID 28078780": (PRECURSOR_FULL_TEXT, "potency. The journal text is not open; the thesis "
+                                               "from the same laboratory on the same line is. "
+                                               "Viability only, no death assay."),
+        "PMID 40568681": (FULL_TEXT, "the death readout: caspase 3/7, cleaved PARP, Z-VAD rescue"),
+        "PMID 40667566": (FULL_TEXT, "annexin V/PI at IC25 and IC50; maximum effect 58-82%"),
+    },
+    "low-dose lomustine": {
+        "PMID 17338159": (ABSTRACT_ONLY, "no open full text. Nothing rests on the unread part: a "
+                                         "response share is refused for closure whatever it says."),
+    },
+}
 
 #: What is still asserted, named rather than quietly carried. None of these reaches a reported count.
 STILL_ASSERTED: dict[str, str] = {

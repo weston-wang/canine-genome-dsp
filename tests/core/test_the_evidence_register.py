@@ -9,7 +9,7 @@ def test_every_in_hand_rate_names_the_commit_that_settled_it():
         assert len(s.settled_by) >= 7 and s.pointer.startswith(("PMID", "DOI"))
         assert s.kind in {"CONCENTRATION_AGAINST_POTENCY", "RESPONSE_DERIVED", "TIME_DERIVED",
                           "ASSERTED"}
-    assert er.register()["agents_qualifying_for_closure"] == 1, (
+    assert er.register()["agents_qualifying_for_closure"] == 2, (
         "exactly one in-hand agent has an endpoint that witnesses cells lost; if this changes the "
         "closure count changes with it and must be recomputed rather than inherited")
 
@@ -71,3 +71,18 @@ def test_the_engager_is_rescored_outside_the_skull_and_is_weaker_than_the_cell()
     assert engager["modality"] == "antibody" and engager["moves_the_in_hand_count"] is False
     assert engager["hardest_row_needs_per_day"] > cell["hardest_row_needs_per_day"]
     assert engager["rows_out_of_reach_of_the_whole_grid"] >= cell["rows_out_of_reach_of_the_whole_grid"]
+
+
+def test_no_agent_qualifies_for_closure_on_an_abstract():
+    """Mebendazole sat as 'not shown' for one commit because its paper had been read as an abstract.
+    An agent that qualifies must have a source read in full; one that does not may rest on less."""
+    for s in er.IN_HAND:
+        depths = {d for d, _ in er.READ_DEPTH[s.agent].values()}
+        if s.qualifies_for_closure:
+            assert er.FULL_TEXT in depths, s.agent
+            assert s.pointer in er.READ_DEPTH[s.agent]
+
+
+def test_the_recovery_half_life_is_recorded_as_a_class_transfer():
+    depth, note = er.READ_DEPTH["proteasome inhibitor (marizomib)"]["PMID 38619391"]
+    assert depth == er.FULL_TEXT and "CLASS TRANSFER" in note and "carfilzomib" in note

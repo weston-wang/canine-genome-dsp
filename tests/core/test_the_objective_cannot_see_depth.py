@@ -24,19 +24,34 @@ def test_the_two_objectives_pick_the_same_doses_because_the_menu_has_no_depth_ag
     assert r["same_point_as_the_margin_objective"] and r["a_neighbour_reaches_zero_sooner"] == []
 
 
-def test_term_by_term_only_one_agent_enters_a_depth_sum():
-    """Mebendazole's potency is a viability reading, the class refused for the other agent until its
-    apoptosis data were read. The per-term rule was applied to one agent of two."""
+def test_mebendazole_is_admitted_on_its_own_death_readout_and_its_share_is_swept():
+    """Excluded for one commit on an abstract; restored on the full text by the rule that admitted
+    the proteasome inhibitor. The share of its effect that is cells lost is a bounded unknown."""
     s = o.the_strict_reading_term_by_term()
-    assert s["rows_reaching_zero"] == 0
-    assert s["best_row_per_day"] < 0.25 * s["threshold_per_day"]
-    assert s["the_figure_this_replaces"] == "3.4%"
-    for row in s["rows"].values():
-        assert row["term_by_term"] <= row["as_reported"] + 1e-9 or row["as_reported"] < 0.01
-    assert "NOT" in s["what_would_restore_mebendazole"]
+    assert s["mebendazole_qualifies"] and s["rows_reaching_zero"] == 0
+    by = s["by_share_of_mebendazole_kill_that_is_cells_lost"]
+    assert all(v["rows_reaching_zero"] == 0 for v in by.values())
+    assert by[0.58]["best_row_per_day"] < by[0.82]["best_row_per_day"] < by[1.0]["best_row_per_day"]
+    assert s["floor_with_the_agent_excluded"]["best_row_per_day"] < by[0.58]["best_row_per_day"]
+    assert "40568681" in o.MEBENDAZOLE_DEATH_READOUT["death_readout"]
+    assert "canine" in o.MEBENDAZOLE_DEATH_READOUT["what_it_does_not_show"]
 
 
-def test_the_forward_construct_is_resolved_on_the_larger_shortfall():
+def test_the_optimiser_cannot_select_a_one_time_intervention():
+    """The harm is not wrong doses. The objective has no argument through which a resection, a
+    conditioning dose, a graft or a longer window could be offered, and the line is short in exactly
+    their units. If a one-time intervention is ever added to the decision variables, the objective
+    must gain a depth term in the same change: a margin objective would give it a zero dose."""
+    r = o.can_the_optimiser_select_a_one_time_intervention()
+    assert r["arguments_of_the_objective"] == ("x", "budgets")
+    assert r["one_time_interventions_among_them"] == ()
+    assert r["what_the_line_is_short_of"]["logs"] > 0
+    assert o.offer_a_depth_agent()["dose_the_margin_objective_takes"] == 0.0
+    assert not r["selectable"]
+
+
+def test_the_forward_construct_is_solved_on_both_shortfalls():
     f = o.what_a_forward_construct_must_now_supply()
-    assert all(0.0 <= v["share_of_the_grid_at_or_above"] <= 1.0 for v in f.values())
-    assert min(v["potency_needed_per_day"] for v in f.values()) > 0.04
+    g = o.what_a_forward_construct_must_now_supply(which="short_with_the_agent_excluded")
+    for site in f:
+        assert 0.0 <= g[site]["share_of_the_grid_at_or_above"] <= f[site]["share_of_the_grid_at_or_above"] <= 1.0

@@ -38,12 +38,12 @@ is also why age is not an input to this search at all.
   drug, whose kill is derived from an objective RESPONSE RATE and contributes
   0.0445/day, 46% of the best margin — and this line's own
   endpoint gate forbids a response share as clearing evidence. Strip it and NOTHING clears,
-  the best row missing by 3.4% IF MEBENDAZOLE COUNTS.
-  It should not yet: its potency is a 72-hour viability reading (PMID 28078780), the same
-  class of endpoint refused for the proteasome inhibitor until its apoptosis data were read.
-  TERM BY TERM, on the one agent whose own measurement shows cells lost, the best row is
-  91% short and only 6 of
-  12 rows even hold. On the permissive reading the
+  the best row missing by 3.4% IF EVERY CELL
+  MEBENDAZOLE STOPS IS A CELL LOST. Its death readout is real (caspase 3/7, cleaved PARP and a
+  pan-caspase rescue, PMID 40568681, read in full), but its maximum effect is 58-82% of cells
+  (PMID 40667566), and at those shares the best row is 16% to 38%
+  short. With the agent excluded the floor is 91%. No row reaches
+  zero at any share. On the permissive reading the
   burden reaching zero on days 155, 155, 202, 218, 240, 276 of a 278-day window — the longest dosing
   documented in this disease at this site in a dog (PMID 39761568) — from 6.5 logs of residual
   after resection, which is the entry condition Wes confirmed. An extinction day inside the
@@ -6110,3 +6110,24 @@ core/the_deeper_resection.py. 715 core tests pass.
 **The larger finding the check forced.** Asking term by term what may enter a depth sum: the "cells-lost margin" still contained mebendazole, whose potency is a 72-hour MTT reading with tubulin disruption on immunofluorescence (PMID 28078780). That is the endpoint class refused for the proteasome inhibitor until its apoptosis data were read. Recomputed on the one qualifying agent alone, through the same margin machinery: 0 of 12 rows reach zero, 6 of 12 even hold, and the best row is 91% short (0.0047 against 0.0538 per day), not 3.4%. The requirement to quote is about 0.049 to 0.062 per day of cells-lost kill, not 0.002. Ten extra days and a 1.7-fold deeper resection are both irrelevant at that size. Mebendazole is carried as NOT SHOWN, not refuted: its paper calls it cytotoxic and this line has read only the abstract.
 
 **Forward construct re-solved on the larger shortfall:** the cell therapy against CD204 needs 0.061 to 0.164 per day by site, 80% down to 45% of its declared range. 741 core tests pass.
+
+---
+
+## 2026-12-31 22:45 UTC. Mebendazole restored on its full text; the 91% figure stood for one commit
+
+**The 22:15 entry excluded mebendazole on an abstract. The full text was then read and it is restored.** Its potency source (PMID 28078780; the Auburn thesis from the same laboratory on the same canine glioma line is open and was read in full) is viability only: a 72-hour MTT checked against trypan-blue counts, a tubulin blot and tubulin immunofluorescence, no death assay. But in human glioma cells mebendazole at 250 nM raises caspase 3/7 activity and cleaved PARP, and a pan-caspase inhibitor reduces the PARP cleavage and restores proliferation (PMID 40568681, full text). Annexin V/PI rises with dose at the IC25 and IC50 in two more glioma lines (PMID 40667566). That is the readout class, in the species and tumour, on which the proteasome inhibitor was admitted in b48d2dc. Applying one rule to both agents admits both.
+
+**What the full text also says, carried and swept.** The maximum effect at 72 hours is 58 to 82% of cells. The share of mebendazole's kill that is cells lost is therefore a bounded unknown:
+
+| share counted as cells lost | best row, per day | short of 0.0538 by | rows reaching zero |
+|---|---|---|---|
+| 1.0 (as measured) | 0.0520 | 3.4% | 0 of 12 |
+| 0.82 | 0.0449 | 16% | 0 of 12 |
+| 0.58 | 0.0332 | 38% | 0 of 12 |
+| agent excluded (floor) | 0.0047 | 91% | 0 of 12 |
+
+No row reaches zero at any share. The dominant unknown on the strict reading is now that share. Not shown: a death readout in a canine cell or in this tumour.
+
+**Read depth is now recorded in the register** (`the_evidence_register.READ_DEPTH`), with a test that no agent qualifies for closure on an abstract. The same pass found one more thing: the proteasome inhibitor's recovery half-life (PMID 38619391) comes from a study of bortezomib and carfilzomib, not of that agent, and the paper publishes no half-time; 1.9 to 4.0 hours is this line's derivation from its recovery curve. It is a class transfer resting on a mechanism (recovery after an irreversible inhibitor is new proteasome, blocked by cycloheximide), now labelled as one. No number moved. Lomustine's source is read as an abstract only; nothing rests on it because a response share is refused for closure regardless.
+
+**The optimiser finding is now a test:** the objective takes two arguments, neither of which can carry a one-time intervention, so the resection, the graft, its conditioning and a longer window could never be selected at any size, and the line is short in exactly their units (0.22 to 2.5 logs inside the window).
