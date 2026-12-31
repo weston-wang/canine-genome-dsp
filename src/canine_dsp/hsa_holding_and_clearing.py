@@ -438,3 +438,86 @@ ZERO_EVENT_ROWS_ARE_ALREADY_DISTRIBUTIONS = {
         "upward correction from conditioning on the transfused group, exactly as relayed. That is "
         "the same move in the same direction as the lymph node line's transplant cohort."),
 }
+
+
+# ---------------------------------------------------------------------------
+# 10. did the negative result have the resolution to see the effect
+# ---------------------------------------------------------------------------
+
+THE_NEGATIVE_RESULT_S_OWN_RESOLUTION = {
+    "the_relay": "ask whether a negative result had the resolution to detect the effect, and report "
+                 "the BOUND rather than the nil.",
+    "the_trial": "Fan 2009, J Vet Intern Med 23:152-60, PMID 19175734, "
+                 "DOI 10.1111/j.1939-1676.2008.0221.x. Fifty dogs with appendicular osteosarcoma on "
+                 "standardised palliative therapy, randomised double-blind to adjuvant pamidronate "
+                 "(n = 26) or saline (n = 24). Median duration of subjective pain relief 76 days "
+                 "against 75, p = 0.39. INDIRECT under rule 10: another tumour, and a pain endpoint "
+                 "rather than a disease one.",
+    "the_bound_computed_from_its_own_numbers": (
+        "a log-rank test detects log(HR) >= (z_0.975 + z_0.80) * 2 / sqrt(d). Forty per cent of dogs "
+        "reached durable analgesia beyond 112 days, so roughly 30 of the 50 contributed events: "
+        "5.6 / sqrt(30) = 1.02, i.e. HR 0.36 or better. At the full 50 it is HR 0.45. In days, the "
+        "trial could only have found an effect that MORE THAN DOUBLED pain-free duration, from 75 "
+        "to about 170-190."),
+    "so_the_honest_statement": (
+        "the trial bounds the effect at 'no better than roughly a doubling'. It does not show no "
+        "effect. Every claim on this line that rested on it as a nil result is restated as resting "
+        "on that bound."),
+    "and_the_trial_shows_the_DRUG_HIT_ITS_TARGET": (
+        "in the dogs achieving durable pain control, pamidronate produced greater reductions in "
+        "urinary N-telopeptide excretion and larger increases in relative bone mineral density than "
+        "placebo. So the bone-resorption axis DID respond; the nil is on the clinical endpoint "
+        "alone. That strengthens this line's existing mechanistic argument -- that a failure of "
+        "measures aimed at the deposit does not refute an agent aimed at the host osteoclast -- "
+        "from a mechanistic inference into one supported by the trial's own biomarkers."),
+}
+
+# ---------------------------------------------------------------------------
+# 11. an absent target is a state, not a route
+# ---------------------------------------------------------------------------
+
+A_FACT_ABOUT_THE_DOG_FILED_AS_A_ROUTE = {
+    "the_relay": "an absent target is a STATE, not a route, and filed as a route it is under-charged "
+                 "BY THE NUMBER OF ROUTES, always favourably.",
+    "this_line_did_it_once_already_and_correctly": (
+        "the route numbering SKIPS 11. 'The dog runs out of life' lives in hsa_escape_audit as "
+        "ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE and is deliberately not in the 16-row matrix, because it "
+        "is a fact about the dog. So the distinction was already drawn once."),
+    "the_two_rows_that_are_still_states": {
+        "route 10, host immunosenescence": "a property of the patient. Filed as a route it is one "
+                                           "row of sixteen, six cells of the matrix. As a state it "
+                                           "degrades every immune-mediated closure at once, and "
+                                           "this programme's clearing layer is immune-mediated "
+                                           "throughout.",
+        "route 12b, a clone at the intrinsic-growth ceiling": "a state of the tumour rather than a "
+                                                              "mechanism it adopts, although it is "
+                                                              "at least a state of the DISEASE, "
+                                                              "which the growth prior already "
+                                                              "spans as an axis.",
+    },
+    "the_under_charge_made_numeric": (
+        "applying a single host-competence multiplier to the activator, the vaccine and the "
+        "checkpoint lever together -- which is what immunosenescence is -- gives cleared 0.647 at "
+        "full competence, 0.519 at 0.75 and 0.365 at 0.50. So a quarter off host competence costs "
+        "13 points of clearance and a half costs 28, against six closed cells of 143 as a route. "
+        "That is the under-charge the relay predicts, measured."),
+    "and_it_is_consistent_with_the_capped_vaccine_finding": (
+        "the joint multiplier at 0.5 gives 0.365 against 0.403 for the activator alone at 0.5, a "
+        "difference of only four points -- because the vaccine is capped and contributes little "
+        "either way. The two findings agree."),
+    "what_is_NOT_done": "immunosenescence is not a parameter of hsa_horizon.draw. Making it one is a "
+                        "patient-model change rather than an escape-ledger change, and it is named "
+                        "here rather than claimed.",
+}
+
+THE_IMPORT_TIME_ARTEFACT_CANNOT_ARISE_HERE = {
+    "the_relay": "its cause hazards are built AT IMPORT, so setting a curve shape in a sweep moved "
+                 "one arm of the comparison and not the other.",
+    "checked": "hsa_net_survival holds only constants and data tables at module level. Every rate is "
+               "drawn inside a function from a generator passed in: `_rate_draws(risk, rng, n)`, "
+               "`_baseline_alive(horizon, rng, n)`, `_comparator_alive(which, horizon, rng, n)`. No "
+               "hazard, curve or array is computed at import.",
+    "so_both_arms_move_together": "a sweep that changes a shape changes it in the comparator and in "
+                                  "the programme in the same call, which is what makes the "
+                                  "splenectomy cancel between them as the record says it does.",
+}

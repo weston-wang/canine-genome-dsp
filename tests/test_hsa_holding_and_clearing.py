@@ -119,3 +119,26 @@ def test_the_zero_event_posteriors_reach_most_of_their_own_ceiling():
     for label, r in rows.items():
         assert r["posterior_mean"] < r["posterior_95th"] < r["rule_of_three"], label
         assert r["posterior_95th"] / r["rule_of_three"] > 0.85, label
+
+
+def test_the_negative_result_is_carried_as_a_bound_not_as_a_nil():
+    r = C.THE_NEGATIVE_RESULT_S_OWN_RESOLUTION
+    assert "19175734" in r["the_trial"]
+    assert "bound" in r["so_the_honest_statement"]
+    assert "N-telopeptide" in r["and_the_trial_shows_the_DRUG_HIT_ITS_TARGET"]
+
+
+def test_the_route_matrix_does_not_contain_the_dog_s_remaining_lifespan():
+    from canine_dsp import hsa_deterministic_closure as D
+    numbers = [r.number for r in D.ROUTES]
+    assert 11 not in numbers, "a fact about the dog has entered the escape matrix"
+    assert len(D.ROUTES) == 16
+
+
+def test_no_hazard_is_built_at_import():
+    import inspect
+    from canine_dsp import hsa_net_survival as N
+    source = inspect.getsource(N)
+    top_level = [line for line in source.splitlines()
+                 if line and not line[0].isspace() and "rng" in line and "def " not in line]
+    assert not top_level, f"a generator is used at module level: {top_level}"

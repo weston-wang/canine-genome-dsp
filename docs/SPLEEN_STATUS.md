@@ -4917,3 +4917,33 @@ and filtered out before that function sees it, so it was latent — the third in
 tonight, after the optimiser's unread `success` field and the pairing guard's uncensused-route
 sentinel. The row is corrected and the guard hardened to `if not risk["n"]`, and the unexposed count
 is now 4.
+
+### A negative result's resolution, and a patient state filed as a route (2026-12-31)
+
+**The bisphosphonate negative is a bound, not a nil.** Fan 2009 (PMID 19175734, 50 dogs, 26 against
+24, median pain relief 76 days against 75, p = 0.39) could detect a hazard ratio of about 0.36 on
+roughly 30 events, or 0.45 on all 50: `log(HR) >= 5.6 / sqrt(d)`. In days, it could only have found
+an effect that **more than doubled** pain-free duration. So it bounds the effect at "no better than
+roughly a doubling" and does not show no effect; claims resting on it as a nil are restated on that
+bound. It also reports that pamidronate produced greater falls in urinary N-telopeptide and larger
+rises in bone mineral density in the dogs with durable pain control — the resorption axis **did**
+respond — which moves this line's argument that a failure aimed at the deposit does not refute an
+agent aimed at the host osteoclast from a mechanistic inference to one with the trial's own
+biomarkers behind it. Indirect under rule 10: another tumour, a pain endpoint.
+
+**Two rows of the escape matrix are states rather than routes, and one of them is load-bearing.**
+The numbering already skips 11 — "the dog runs out of life" was pulled out of the matrix as a fact
+about the dog — so the distinction was drawn once. Route 10, host immunosenescence, is the same kind
+of thing and was left in. Filed as a route it is six closed cells of 143. Applied as what it is, a
+single host-competence multiplier on the activator, the vaccine and the checkpoint lever together,
+clearance goes **0.647 → 0.519 → 0.365** at full, three-quarter and half competence: a quarter off
+costs 13 points and a half costs 28. That is the under-charge the rule predicts, measured. It is
+consistent with the capped-vaccine result, since the joint multiplier at 0.5 differs from the
+activator alone at 0.5 by only four points. Route 12b is a state of the tumour, but one the growth
+prior already spans as an axis. Immunosenescence is not a parameter of `hsa_horizon.draw`; making it
+one is a patient-model change and is named, not claimed.
+
+**The import-time artefact cannot arise here.** `hsa_net_survival` holds only constants and data at
+module level; every rate is drawn inside a function from a generator passed in. A sweep that changes
+a shape changes it in both arms in the same call, which is what makes the splenectomy cancel between
+them as the record says.
