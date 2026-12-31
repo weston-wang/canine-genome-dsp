@@ -79,12 +79,37 @@ TIME_TO_LOCAL_FAILURE_WHY = (
     "ischiatic series with incomplete margins (398 days); grade I from the large low-grade series, "
     "whose median follow-up was 1064 days with 2 of 39 recurring, so its time to failure is at "
     "least that and is used as such")
-TIME_TO_SPREAD = 158.5
-TIME_TO_SPREAD_WHY = "median time to node or lung spread in the tissue type that reports it"
+# A TRANSFER, with its direction, not a group measurement. 158.5 days is the median time to node
+# or lung spread in the ONE TISSUE TYPE that reports it, and that type is the most aggressive in the
+# pool, so it is a FLOOR for the group and not its centre. The group's own disease-free intervals
+# are far longer: 724 days in 39 grade III dogs (Selting 2005) and a median not reached, mean 1581
+# days, in 41 irradiated high-grade dogs (Crownshaw 2020). Carried as a range from that floor to the
+# group's own interval. Until 2026-12-31 the floor was used as the group value, which made the
+# COMPARATOR die of spread inside the first year and inflated every margin over standard care.
+TIME_TO_SPREAD_RANGE = (158.5, 724.0)
+TIME_TO_SPREAD = 158.5          # kept: the floor, named where the floor is what is wanted
+TIME_TO_SPREAD_WHY = (
+    "median time to node or lung spread in the tissue type that reports it, which is the most "
+    "aggressive type in the pool; a FLOOR for the group, swept to the group's own disease-free "
+    "interval of 724 days")
 RADIATION_DELAYS_FAILURE = 700.0 / 358.0
 RADIATION_DELAYS_FAILURE_WHY = (
     "median time to local recurrence after an operation and radiation was 700 days (McKnight 2000) "
     "against 358 without it, so radiation moves the time as well as the probability")
+
+
+# THE ONE MEASURED SURVIVAL CURVE FOR AN ARM THIS LINE ALSO SCORES, and the only calibration this
+# layer has. 41 dogs, high grade, incompletely excised, definitive-intent radiation -- which is
+# exactly STANDARD_NO_ROOM at grade III -- with 1-, 3- and 5-year survival of 85, 43 and 18 per cent
+# (Crownshaw 2020, PMID 32176583). Every closure figure in this line is calibrated against a measured
+# arm; until 2026-12-31 the SURVIVAL layer, which is where the mortality constraint lives, was not
+# calibrated against anything, and checking it is what found the spread-timing fault above.
+MEASURED_COMPARATOR_CURVE = {365: 0.85, 1095: 0.43, 1825: 0.18}
+MEASURED_COMPARATOR_ARM = ("marginal_excision", "definitive_radiation")
+MEASURED_COMPARATOR_WHY = (
+    "the arm has to match or the check is not a check: these are dogs whose tumour was cut through "
+    "and who then had a full course of radiation, at high grade, which is the state and the "
+    "programme this line calls standard care where no width of margin is available")
 
 
 @dataclass(frozen=True)
@@ -170,7 +195,7 @@ def outcome(local: np.ndarray, distant: np.ndarray, course: tx.Course, grade: st
     return Outcome(local_failure=local, distant_failure=distant,
                    treatment_death=tx.treatment_mortality(course, rng, n),
                    median_local_days=median_local,
-                   median_distant_days=np.full(n, TIME_TO_SPREAD))
+                   median_distant_days=rng.uniform(*TIME_TO_SPREAD_RANGE, n))
 
 
 def gate_bites_on(programme, comparator, course: tx.Course,

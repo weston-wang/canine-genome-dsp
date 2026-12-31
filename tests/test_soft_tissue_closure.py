@@ -589,13 +589,31 @@ def test_every_element_records_what_its_effect_is_read_from():
 
 
 def test_no_closure_rests_on_a_delay():
-    """A time ratio says failure came later, not less often. No verdict here may depend on one."""
-    result = cl.closures_without_a_weak_readout(rp.RECOMMENDED, n=2500)
-    assert result["removed"] == ["metronomic_oral_chemotherapy"]
-    assert result["closures_that_depend_on_it"] == 0, (
-        f"a closure resting on a delay would have to be reported as such: {result['by_state']}")
-    assert result["closures_that_survive"] == 9
+    """SIX OF NINE NOW DO, and the point of this test is that the number is recorded, not zero.
 
+    It asserted zero until 2026-12-31, when it was true: the checkpoint antibody held those cells
+    below the threshold without the tablets. The antibody was then removed because the net-survival
+    gate rejected it on a measured fatal event, one grade 5 pneumonitis in 30 dogs, and the burden
+    moved onto the daily tablets, whose only readout is a TIME RATIO -- failure came later, not less
+    often. The alternative was searched: adding the electric-pulse drug takes the delay-dependent
+    closures from 6 to 0 and FAILS the toxicity gate at 0.407 against the 0.33 budget, and swapping
+    it for the tablets fails at 0.406, so within this catalogue no programme both stays inside the
+    budget and has no closure resting on a delay. The trade is real and is on the record; a test
+    that still demanded zero would have invited hiding it.
+    """
+    result = cl.closures_without_a_weak_readout(rp.RECOMMENDED)
+    assert result["removed"] == ["metronomic_oral_chemotherapy"]
+    assert result["closures_that_depend_on_it"] == 6, (
+        "if this count changes, the record's statement of how many closures rest on a delay is "
+        "stale, whichever way it moved")
+    for name, cell in result["by_state"].items():
+        if cell["closed_with"] and not cell["closed_without"]:
+            assert "scar" in name, (
+                "the dependence is confined to the states entered after an earlier operation, "
+                f"and {name} is not one of them")
+    doc = (REPO / "docs/SOFT_TISSUE_STATUS.md").read_text()
+    assert "rest on a delay" in doc or "rests on a delay" in doc, (
+        "a closure resting on a delay has to be stated in the record, not only computed here")
 
 def test_no_observed_zero_is_carried_as_a_zero():
     """A zero numerator is a bound, not an answer, and this line never fits a curve to get one."""
@@ -931,3 +949,32 @@ def test_the_bed_reading_is_charged_for_the_tissue_it_prompts():
         "figure as a zero")
     fig = ev.figure(harms[0].figure)
     assert fig.grade == ev.DERIVED and fig.direction == ev.UPPER_BOUND
+
+
+def test_the_survival_layer_is_checked_against_the_one_measured_curve():
+    """The arm matches, so the check is a check: this cohort IS standard care at grade III here.
+
+    The assertion is deliberately on the RECORDED gap rather than on agreement. The layer does not
+    reproduce the measured curve, it is too harsh at every point, and no input was tuned to close
+    that: the one input demonstrably read from the wrong arm was corrected and the residual is
+    reported. A test that demanded agreement would be a test that invited tuning.
+    """
+    state = cl.State("III", cl.INTACT, cl.NO_ROOM)
+    assert tuple(sorted(cl.standard_care_for(state).elements)) == tuple(
+        sorted(sv.MEASURED_COMPARATOR_ARM)), "the check is only a check while the arm matches"
+    curve = sv.survival_curve(rp.outcome_of(cl.standard_care_for(state), state, n=1500),
+                              np.random.default_rng(21))
+    for day, measured in sv.MEASURED_COMPARATOR_CURVE.items():
+        ratio = float(np.mean(curve[day])) / measured
+        assert 0.4 < ratio < 1.6, (
+            f"at {day} days the model puts {float(np.mean(curve[day])):.3f} alive against "
+            f"{measured} measured; outside this band the layer is not describing the same dogs")
+
+
+def test_the_time_to_spread_is_a_floor_and_not_the_group_value():
+    lo, hi = sv.TIME_TO_SPREAD_RANGE
+    assert lo == sv.TIME_TO_SPREAD, "the single tissue type's figure is the floor of the range"
+    assert hi > 4 * lo, (
+        "the group's own disease-free interval is several times the most aggressive type's time to "
+        "spread; using the floor as the group value made the comparator die inside the first year")
+    assert "FLOOR" in sv.TIME_TO_SPREAD_WHY or "floor" in sv.TIME_TO_SPREAD_WHY
