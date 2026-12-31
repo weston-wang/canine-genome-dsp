@@ -9,7 +9,7 @@ import math
 
 import pytest
 
-from canine_dsp.mast_cell import audit, closure, harm, mortality, sweep
+from canine_dsp.mast_cell import arrest, audit, closure, harm, mortality, sweep
 from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
 from canine_dsp.mast_cell.evidence import fact
@@ -315,8 +315,12 @@ def test_every_agent_that_carries_a_kill_carries_a_harm_with_a_source():
     assert g["ledger_rows_no_agent_points_at"] == [], g["ledger_rows_no_agent_points_at"]
     assert g["passes"]
     count = audit.how_many_agents_cost_nothing()
-    assert count["of_those_still_charged_nothing"] == []
-    assert count["of_those_now_charged_a_harm"] == count["agents_carrying_a_kill"]
+    assert count["of_those_still_charged_nothing_and_not_excused"] == [], \
+        count["of_those_still_charged_nothing_and_not_excused"]
+    # Every agent is in EXACTLY ONE list: charged, or excused with a stated reason. An item in neither is how a
+    # charge reaches zero with nobody deciding it.
+    assert count["of_those_now_charged_a_harm"] + len(count["charged_nothing_but_excused_with_a_stated_reason"]) \
+        == count["agents_carrying_a_kill"]
     # Every harm row names a fact, and every fact names a source or is labelled a convention.
     for h in harm._LEDGER:
         f = fact(h.fact_name)
@@ -381,3 +385,51 @@ def test_the_class_assumption_is_labelled_and_is_harsher_than_every_measured_rat
         "an agent charged on an assumption must not come out cheaper than a typical measured one"
     assert any(h.fact_name == "class_assumption_serious_event_per_cycle" for h in harm._LEDGER), \
         "the class assumption must have a caller; it sat in the module with none until 2026-12-31"
+
+
+def test_arrest_is_not_carried_as_a_kill_and_the_dog_data_bounds_it():
+    """KILLING SUBTRACTS FROM THE BURDEN, ARRESTING MULTIPLIES THE GROWTH RATE. Carried in one term, arrest is
+    credited with nothing: the prior is bounded near zero by design AND the share it multiplies is set on no agent."""
+    assert all(not a.stable_fact for a in AGENTS.values()), \
+        "if a stable-disease share is ever set, the kill term will silently start crediting arrest as a kill"
+    b = arrest.what_the_dog_data_bounds()
+    assert len(b["derivations"]) >= 3, "the bound rests on three independent canine durations, not one"
+    assert 0.70 < b["overlap"]["lowest"] < b["overlap"]["highest"] < 0.90
+    assert b["overlap"]["used"] == b["overlap"]["lowest"], "the conservative end of the overlap is the one used"
+    for r in b["derivations"]:
+        assert r["sources"], "every duration behind the bound must cite the trial it came from"
+
+
+def test_whether_arrest_changes_the_goal_is_reported_against_its_threshold_not_as_a_number():
+    """The answer straddles its own threshold, so quoting one end would read as a result when it is a point in a
+    space. Two of three derivations put a survivor outside the ten-year goal; the conservative one does not."""
+    b = arrest.what_the_dog_data_bounds()
+    t = b["threshold_that_puts_a_survivor_outside_the_goal"]
+    assert b["overlap"]["lowest"] < t < b["overlap"]["highest"], \
+        "the threshold must sit inside the measured overlap, or there is nothing to report both ways"
+    assert b["derivations_above_that_threshold"] == 2
+    s = arrest.days_for_one_survivor_to_become_lethal_under_arrest()
+    assert s["one_survivor_is_still_lethal_inside_the_goal"], \
+        "read at the conservative end the founding step stands; if this flips, the line's premise has changed"
+    # And the duration is what actually fails, measured, by a wide margin.
+    d = arrest.how_long_the_arrest_actually_holds()
+    assert not d["holds_for_the_goal"]
+    assert d["fold_short_of_the_goal"] > 20
+    assert d["what_ends_it"] in ESCAPES, "what ends the arrest must be a route this line already enumerates"
+
+
+def test_no_depth_on_this_line_rests_on_survival_time_alone():
+    """A depth whose only evidence is a longer median cannot exceed removing all of the growth rate, so reading one
+    as a log of cells removed reads a ceiling as an expected value. Checked rather than assumed: on this line every
+    depth comes from shrinkage, from recurrence, or from freedom from disease, all statements about whether cells
+    remained. If a survival-only agent is ever added, this fails and the cap has to be applied to it."""
+    r = arrest.split_the_catalogue_by_how_its_depth_was_measured()
+    assert r["capped_at_an_arrest"] == [], r["capped_at_an_arrest"]
+    assert r["how_many_of_each_kind"].get("survival time only", 0) == 0
+    # And the split must agree with how the depth is actually computed, branch for branch.
+    for row in r["agents"]:
+        a = AGENTS[row["agent"]]
+        if a.treatment_class in ("surgery", "node_surgery"):
+            assert row["logs"] == 0.0, "the operation must contribute no kill; the burden is measured after it"
+        if row["evidence_kind"] == "freedom from disease":
+            assert a.treatment_class == "innate_cells"

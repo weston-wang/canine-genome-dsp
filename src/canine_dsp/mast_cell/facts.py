@@ -978,3 +978,10 @@ convention("class_assumption_serious_event_per_cycle", 1.0 / 6.0, quantity=Q.FRA
            "a 3+3 dose-finding rule means by tolerated. Used only where a paper yielded no event count, and it is "
            "harsher than every measured rate in this ledger, so an agent carrying it is expensive by assumption "
            "rather than by evidence -- which is the point, and must be said wherever the agent is reported.")
+
+# What "stable disease" allows, which is the measurable proxy arrest is read through. Written here because it is an
+# input to a derived growth ceiling, not a formatting choice: the response criteria these canine trials use call a
+# rise of under 20% in the longest diameter stable, and volume goes as the cube of diameter.
+convention("stable_disease_diameter_rise_allowed", 1.2, quantity=Q.RATIO,
+           why="the response criteria these trials use (VCOG RECIST for dogs) call under a 20% rise in the longest "
+               "diameter stable; cubed, it is the volume a tumour may reach and still be called stable")

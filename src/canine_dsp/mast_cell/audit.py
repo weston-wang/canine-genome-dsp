@@ -371,7 +371,13 @@ def how_many_agents_cost_nothing() -> dict:
     from .agents import AGENTS
     from . import closure, harm
     from .evidence import fact
-    carries_a_kill = {k: a for k, a in AGENTS.items() if closure._log_kill(a) > 0.0}
+    # SCOPE IS EVERY AGENT THAT REACHES A VERDICT, not every agent carrying a kill. An ARRESTING agent credited
+    # with zero kill would be invisible to a kill-keyed count -- which is precisely the hole, since arrest is
+    # carried here in a kill term whose share is set on no agent, so an arrest agent's kill IS zero by
+    # construction. So the set is: anything with a kill, anything declaring reach into a compartment, and anything
+    # named in a reported programme, whatever its kill.
+    carries_a_kill = {k: a for k, a in AGENTS.items()
+                      if closure._log_kill(a) > 0.0 or a.reaches or k in REPORTED_PROGRAMME}
     charged = {k for k, a in AGENTS.items() if a.harm_agent and any(h.agent == a.harm_agent for h in harm._LEDGER)}
     assumed = {k for k, a in AGENTS.items() if a.kill_is_assumed}
     # Which of the charged ones are charged on a class assumption rather than a count in a dog.
@@ -386,7 +392,15 @@ def how_many_agents_cost_nothing() -> dict:
         "agents_in_the_catalogue": len(AGENTS),
         "agents_carrying_a_kill": len(carries_a_kill),
         "of_those_now_charged_a_harm": len([k for k in carries_a_kill if k in charged]),
-        "of_those_still_charged_nothing": sorted(k for k in carries_a_kill if k not in charged),
+        "of_those_still_charged_nothing_and_not_excused": sorted(
+            k for k in carries_a_kill if k not in charged and k not in harm.UNCHARGED_ON_PURPOSE),
+        "charged_nothing_but_excused_with_a_stated_reason": {
+            k: harm.UNCHARGED_ON_PURPOSE[k] for k in sorted(carries_a_kill)
+            if k not in charged and k in harm.UNCHARGED_ON_PURPOSE},
+        "scope": "every agent with a kill, with declared reach, or named in a reported programme -- so an "
+                 "arresting agent whose kill reads as zero is inside the count rather than invisible to it",
+        "agents_whose_kill_reads_as_zero_but_are_still_counted": sorted(
+            k for k, a in carries_a_kill.items() if closure._log_kill(a) <= 0.0),
         "charged_on_a_class_assumption_not_a_count": sorted(on_an_assumption),
         "kill_is_assumed_so_never_enters_a_closure": sorted(assumed),
         "repaired_on_2026_12_31": {
