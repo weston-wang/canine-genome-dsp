@@ -41,6 +41,13 @@ from dataclasses import dataclass
 import numpy as np
 
 BUDGET = 0.33
+
+#: How much of a loss of host immune competence the MACROPHAGE-borne agent carries, against 1.0
+#: for the two T-cell-borne ones. 0.5 is a DERIVED split, not a measurement: antigen-presenting
+#: and monocyte-macrophage function is reported comparatively maintained with age where T-cell
+#: output is not (Pawelec 2002, PMID 11991846). Swept in
+#: hsa_holding_and_clearing.MACROPHAGE_SENSITIVITY_SWEEP, where it is worth a few points.
+MACROPHAGE_SENSITIVITY = 0.5
 HORIZON = 3650
 BLOCK_DAYS = 112
 
@@ -291,6 +298,25 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
     # 1.0-1.4 because losartan is dropped). Worth under one point of the ten-year verdict
     # however it is honoured -- hsa_monotone_inputs.lever_sensitivity().
     p["lever"] = rng.uniform(1.0, 1.3, n)
+    # HOST IMMUNE COMPETENCE, added 2026-12-31. This was route 10 of the escape matrix, which is
+    # the wrong place for it: immunosenescence is a PROPERTY OF THE DOG, so filed as one route of
+    # sixteen it was charged as six cells of 143 while in truth it weakens every immune-mediated
+    # closure at once. This line had already drawn that distinction for 'the dog runs out of life'
+    # (the numbering skips 11), and left this one in. Route 10 is now marked SUPERSEDED.
+    # No numeric prior for a competence multiplier on an immune drug's kill exists in dogs, so it
+    # is SWEPT and named a dominant unknown rather than given a value. The floor is 0.5 and not 0
+    # because thymic output falling is not competence reaching zero. Anchors, both canine:
+    #   Holder 2016 (PMID 27824893, DOI 10.1371/journal.pone.0165968): thymic output (sj-TREC)
+    #   declines with age in dogs, and the decline begins EARLIER in large short-lived breeds
+    #   (Bernese mountain dog, Great Dane, Dogue de Bordeaux) than in small long-lived ones. RULE
+    #   15 DIRECTION, and it runs against the programme: this disease's predisposed breeds are
+    #   large (31.5 kg median, Polly 2026) and the dog is about 10 years old at splenectomy, so it
+    #   sits at the EARLY-DECLINE end of that comparison.
+    #   Greeley 2006 (PMID 16567002, DOI 10.1016/j.vetimm.2006.02.002): 48 Labradors followed from
+    #   4 to 13 years; age-related declines in lymphoproliferative responses and in lymphocyte, T,
+    #   CD4 and CD8 numbers, and lower responses were SIGNIFICANTLY ASSOCIATED with decreased
+    #   likelihood of survival. So competence is tied to outcome in this species.
+    p["immune_competence"] = rng.uniform(0.5, 1.0, n)
     hr = np.minimum(np.exp(rng.normal(-0.80, 0.37, n)), 1.0)
     control = rng.uniform(126, 172, n)
     gained = control * (1.0 / hr - 1.0)
@@ -335,16 +361,26 @@ def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bo
             base = g * (1.0 - p["brake"] * p["chlorambucil_fraction"])
         else:
             base = g
+        # The competence multiplier is NOT flat across the three immune agents, because the
+        # literature says the compartments age differently: T-cell output falls with age while
+        # antigen-presenting-cell function is comparatively maintained (Pawelec 2002, PMID
+        # 11991846, DOI 10.2741/a831). The activator acts through TISSUE MACROPHAGES and the
+        # vaccine and the checkpoint antibody through T cells, so the activator carries
+        # MACROPHAGE_SENSITIVITY of the loss and the other two carry all of it. One parameter,
+        # two sensitivities, each with its reason.
+        comp = p["immune_competence"]
+        comp_macrophage = 1.0 - MACROPHAGE_SENSITIVITY * (1.0 - comp)
         if t < act_start:
             m = np.zeros_like(p["m0"])
         elif t < act_end:
-            m = p["m0"]
+            m = p["m0"] * comp_macrophage
         else:
-            m = p["m0"] * np.exp(-(t - act_end) / p["tau"])
+            m = p["m0"] * comp_macrophage * np.exp(-(t - act_end) / p["tau"])
         v = 0.0
         if 30 <= t < vac_end:
             ramp = min(1.0, (t - 30) / 21.0)
-            v = p["vaccine"] * ramp * (p["lever"] if BLOCK_DAYS <= t < chk_end else 1.0)
+            lever = 1.0 + (p["lever"] - 1.0) * comp     # the checkpoint antibody is T-cell borne
+            v = (p["vaccine"] * comp) * ramp * (lever if BLOCK_DAYS <= t < chk_end else 1.0)
         kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
         net_v, net_i = base - g * kill_v, base - g * m
         for pop, net, frac in ((visible, net_v, frac_v), (invisible, net_i, frac_i)):
@@ -433,9 +469,30 @@ STORED = {
         # summary quoted the single 0.651 beside them. What 2026-12-31 added is the MECHANISM and
         # the stratum mismatch, not the direction.
         "by_growth_half_swept": {"slower": 0.582, "faster": 0.716},
-        "by_growth_tercile": {"slowest": 0.531, "middle": 0.666, "fastest": 0.752},
-        "quote_this_instead_of_the_single_figure": "0.53 to 0.75 across the growth strata, with an "
-                                                   "early-detected dog at the low end",
+        # REFRESHED 2026-12-31 when immune competence entered the patient model. The previous
+        # values {0.531, 0.666, 0.752} were computed before that parameter existed, and the test
+        # that guards them READ THEM rather than regenerating them, so it passed over a change that
+        # moved all three. That is the project's own "a stored record graded against itself" fault,
+        # caught here by re-running rather than by the guard. The test now regenerates.
+        "by_growth_tercile": {"slowest": 0.476, "middle": 0.595, "fastest": 0.658},
+        "by_growth_tercile_before_immune_competence": {"slowest": 0.531, "middle": 0.666,
+                                                       "fastest": 0.752},
+        "host_immune_competence": {
+            "cleared at competence 1.00": 0.651,
+            "cleared at competence 0.875": 0.616,
+            "cleared at competence 0.75": 0.578,
+            "cleared at competence 0.625": 0.539,
+            "cleared at competence 0.50": 0.498,
+            "cleared as swept U(0.5, 1.0)": 0.577,
+            "macrophage sensitivity 0.0 / 0.5 / 1.0, swept competence": (0.630, 0.577, 0.516),
+            "what_this_replaces": "the 0.650 quoted before immune ageing was moved out of the "
+                                  "escape matrix and into the patient model. Quote 0.50 to 0.65 "
+                                  "across host competence, or 0.577 as swept.",
+        },
+        "quote_this_instead_of_the_single_figure": "0.48 to 0.66 across the growth strata, with an "
+                                                   "early-detected dog at the low end (was 0.53 to "
+                                                   "0.75 before immune competence entered the "
+                                                   "patient model)",
         # ON THE FACE OF THE RESULT, 2026-12-31: the ten-year figure is a FUNCTION of exactly THREE
         # independent assumptions, and the third is one axis rather than two BY MEASUREMENT, not by
         # assumption -- corr(log_left, g) = -0.794, because log_left sits inside g's own derivation
@@ -450,6 +507,21 @@ STORED = {
         # DEFAULT draw rather than held at one end, which is exactly the reason the persistence
         # spread went unread for months. Counting axes is the same fault as quoting one number if
         # the count is not checked against the code.
+        # 2026-12-31, later still: FIVE. Host immune competence became a parameter of the patient
+        # model when route 10 was recognised as a state rather than an escape, and it is worth 15
+        # points across its swept range -- the second-widest axis after persistence. The count has
+        # now been corrected twice in one session (three -> four -> five), which is itself the
+        # finding: a count is a claim and has to be re-derived from the code, not carried forward.
+        "superseded_by_the_five_assumption_record": True,
+        "the_ten_year_figure_is_a_function_of_five_assumptions": {
+            "activator persistence (1 day to 8.7 years)": (0.188, 0.865),
+            "attribution of the measured survival gain (span to dosing window)": (0.139, 0.656),
+            "host immune competence (0.5 to 1.0, SWEPT, a dominant unknown)": (0.498, 0.651),
+            "the arrest discount (none, to the full measured 0.52-0.66)": (0.555, 0.791),
+            "burden-and-growth stratum (ONE axis, corr -0.794 measured)": (0.531, 0.752),
+            "independent_assumptions": 5,
+            "each_range_is_marginal": "one assumption moved at a time, the others left as drawn.",
+        },
         "the_ten_year_figure_is_a_function_of_four_assumptions": {
             "activator persistence (1 day to 8.7 years)": (0.188, 0.865),
             "attribution of the measured survival gain (span to dosing window)": (0.139, 0.656),

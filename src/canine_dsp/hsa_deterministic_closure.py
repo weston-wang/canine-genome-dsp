@@ -338,8 +338,21 @@ ROUTES: tuple[Route, ...] = (
     Route("9", "anatomical sanctuary", ("vaccine_T_cell_arm", "anti_PD_1"), TRANSFERRED,
           "HSA is the largest single source of secondary brain tumours in dogs, 51/177 "
           "(Snyder 2008, PMID 18289306)"),
+    # SUPERSEDED 2026-12-31 as a ROUTE, kept visible with the reason. Immunosenescence is a
+    # PROPERTY OF THE DOG, not a mechanism the tumour adopts, and filed here as one row of sixteen
+    # it was charged as six cells of 143 while in truth it weakens every immune-mediated closure at
+    # once. This line had already drawn that distinction for "the dog runs out of life" -- the
+    # numbering skips 11 for exactly this reason -- and left this one in. It is now a parameter of
+    # the patient model, hsa_horizon.draw()["immune_competence"], swept U(0.5, 1.0) and named a
+    # dominant unknown, where it is worth 15 points of the cleared share (0.651 to 0.498) rather
+    # than six cells. The row stays so that the escape enumeration is not silently shortened and so
+    # that the re-dosing argument below is still on the record; its MARK is no longer the whole
+    # charge for this hazard.
     Route("10", "host immunosenescence", ("vaccine_T_cell_arm",), TRANSFERRED,
-          "attacks the PRIMARY response; memory is spared, and re-dosing is the documented fix",
+          "attacks the PRIMARY response; memory is spared, and re-dosing is the documented fix. "
+          "SUPERSEDED AS A ROUTE: now carried in the patient model as immune_competence, because a "
+          "fact about the dog filed as one route of sixteen is under-charged by the number of "
+          "routes. See hsa_holding_and_clearing.A_FACT_ABOUT_THE_DOG_FILED_AS_A_ROUTE.",
           site_independent=True),
     Route("12a", "clonal evolution to a new RESISTANCE driver",
           ("vaccine_T_cell_arm", "vaccine_antibody_arm"), DERIVED,

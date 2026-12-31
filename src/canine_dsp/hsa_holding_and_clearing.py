@@ -521,3 +521,68 @@ THE_IMPORT_TIME_ARTEFACT_CANNOT_ARISE_HERE = {
                                   "the programme in the same call, which is what makes the "
                                   "splenectomy cancel between them as the record says it does.",
 }
+
+
+# ---------------------------------------------------------------------------
+# 12. THE CHANGE IS MADE: immune ageing is now a property of the dog
+# ---------------------------------------------------------------------------
+
+IMMUNE_COMPETENCE_IS_NOW_IN_THE_PATIENT_MODEL = {
+    "what_changed": "`hsa_horizon.draw` gained `p['immune_competence']`, swept U(0.5, 1.0), applied "
+                    "inside `simulate` to all three immune agents. Route 10 is marked SUPERSEDED as "
+                    "a route and kept visible with the reason.",
+    "why_it_is_a_correction_and_not_a_new_assumption": (
+        "a property of the patient filed as one route of sixteen is charged as six cells of 143 "
+        "while in truth it weakens every immune-mediated closure at once. The line had already made "
+        "this distinction for 'the dog runs out of life', which is why the route numbering skips 11."),
+    "no_value_was_picked": (
+        "no numeric prior for a competence multiplier on an immune drug's kill exists in dogs, so it "
+        "is swept and named a dominant unknown. The floor is 0.5 rather than 0 because falling "
+        "thymic output is not competence reaching zero."),
+    "the_two_canine_anchors": {
+        "Holder 2016, PMID 27824893, DOI 10.1371/journal.pone.0165968":
+            "thymic output (sj-TREC) declines with age in dogs and the decline begins EARLIER in "
+            "large short-lived breeds (Bernese mountain dog, Great Dane, Dogue de Bordeaux) than in "
+            "small long-lived ones, with undetectable values appearing younger in the short-lived "
+            "group. RULE 15 DIRECTION, AND IT RUNS AGAINST THE PROGRAMME: this disease's predisposed "
+            "breeds are large and the dog is about ten at splenectomy, so it sits at the "
+            "early-decline end.",
+        "Greeley 2006, PMID 16567002, DOI 10.1016/j.vetimm.2006.02.002":
+            "48 Labradors followed from 4 to 13 years: age-related declines in lymphoproliferative "
+            "responses and in lymphocyte, T, CD4 and CD8 numbers, and lower responses were "
+            "SIGNIFICANTLY ASSOCIATED with decreased likelihood of survival. Competence is tied to "
+            "outcome in this species.",
+        "Pawelec 2002, PMID 11991846, DOI 10.2741/a831":
+            "antigen-presenting-cell function is comparatively maintained in the elderly where "
+            "T-cell output is not. This is why the multiplier is NOT flat across the three agents.",
+    },
+    "one_parameter_two_sensitivities": (
+        "the activator acts through TISSUE MACROPHAGES and carries "
+        "`MACROPHAGE_SENSITIVITY = 0.5` of the loss; the vaccine and the checkpoint antibody are "
+        "T-cell borne and carry all of it. The split is DERIVED from Pawelec 2002, not measured, and "
+        "is swept below."),
+    "the_result_across_the_range": {
+        1.000: 0.651, 0.875: 0.616, 0.750: 0.578, 0.625: 0.539, 0.500: 0.498,
+        "as swept U(0.5, 1.0)": 0.577,
+    },
+    "the_macrophage_split_swept": {0.0: 0.630, 0.5: 0.577, 1.0: 0.516},
+    "what_to_quote_now": "0.50 to 0.65 across host competence, or 0.577 as swept. The 0.650 that "
+                         "preceded this is superseded.",
+    "and_it_is_milder_than_the_flat_estimate_I_gave_an_hour_ago": (
+        "the flat multiplier gave 0.365 at competence 0.5; with the macrophage split it is 0.498. "
+        "The flat version charged the dominant kill at full sensitivity, and the literature does not "
+        "support that. The direction and the ranking stand; the magnitude was overstated and is "
+        "corrected here."),
+    "the_interaction_the_relay_flagged_is_REAL_and_decides_the_next_choice": (
+        "clearance is already zero without the activator, and a competence multiplier reduces the "
+        "activator and any immune backup TOGETHER, so a second IMMUNE mechanism is worth less than "
+        "an independent non-immune one. Both remaining candidates -- the epigenetic inhibitor and "
+        "the radioligand -- are non-immune, which is the one piece of good news in this section: "
+        "the right answer on evidence grounds is also the right answer on independence grounds."),
+    "what_is_still_only_in_one_layer": (
+        "hsa_optimize._worst_margin credits the activator without the multiplier. Applying it there "
+        "would move the stored optimum and all 240 searched schedules, so it is reported as a "
+        "sensitivity rather than rewired: at competence 0.5 the activator's contribution to the "
+        "worst-clone margin falls by a quarter of its macrophage-sensitivity-adjusted value, and the "
+        "margin was +0.4984 with the agent removed ENTIRELY, so no mark moves."),
+}

@@ -71,3 +71,28 @@ def test_the_derivation_was_attempted_and_the_series_disagree():
     assert "9459832" in d["the_one_explicitly_staged_series"]
     assert "32562436" in d["a_third_axis_that_is_larger_than_stage"]
     assert "German" in d["searched"]
+
+
+def test_the_stored_terciles_are_REGENERATED_not_read():
+    """Added 2026-12-31. The guard on these numbers read them instead of recomputing them, so it
+    passed over the change that moved all three when immune competence entered the patient model.
+    A stored record graded against itself is this project's named recurring fault; this test
+    re-runs the simulation and fails if the stored values drift from it."""
+    import numpy as np
+    from canine_dsp import hsa_horizon as H
+
+    n = 60_000
+    p = H.draw(n, 41)
+    out = H.simulate(H.RECOMMENDED, n=n, seed=41, params=p)
+    cleared, g = out["_cleared"], p["g"]
+    lo, hi = np.percentile(g, [33.333, 66.667])
+    fresh = {
+        "slowest": float(cleared[g <= lo].mean()),
+        "middle": float(cleared[(g > lo) & (g <= hi)].mean()),
+        "fastest": float(cleared[g > hi].mean()),
+    }
+    stored = H.STORED["recommended"]["by_growth_tercile"]
+    for key, value in fresh.items():
+        assert abs(value - stored[key]) < 0.02, (
+            f"stored {key} tercile is {stored[key]} and the model now gives {value:.3f}: "
+            "refresh the stored record rather than letting the guard read it")

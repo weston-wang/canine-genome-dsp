@@ -4947,3 +4947,59 @@ one is a patient-model change and is named, not claimed.
 module level; every rate is drawn inside a function from a generator passed in. A sweep that changes
 a shape changes it in both arms in the same call, which is what makes the splenectomy cancel between
 them as the record says.
+
+## Immune ageing moved out of the escape matrix and into the patient model (2026-12-31)
+
+**The change is made.** `hsa_horizon.draw` now carries `p["immune_competence"]`, swept **U(0.5,
+1.0)** and named a dominant unknown, applied inside `simulate` to all three immune agents. Route 10
+is marked **SUPERSEDED as a route** and kept visible with the reason, so the enumeration is not
+silently shortened. It is a correction rather than a new assumption: a property of the patient filed
+as one row of sixteen was charged as six cells of 143 while in truth it weakens every immune-mediated
+closure at once, and this line had already drawn that distinction for "the dog runs out of life" —
+which is why the route numbering skips 11.
+
+No value was picked. Two canine anchors, both pointing against the programme:
+
+- **Holder 2016** (PMID 27824893): thymic output declines with age in dogs and the decline begins
+  **earlier in large short-lived breeds** than in small long-lived ones. Rule-15 direction: this
+  disease's predisposed breeds are large and the dog is about ten at splenectomy, so it sits at the
+  early-decline end.
+- **Greeley 2006** (PMID 16567002): 48 Labradors from 4 to 13 years, declines in lymphoproliferative
+  response and in T, CD4 and CD8 numbers, with lower responses **significantly associated with
+  decreased survival**.
+
+The multiplier is **not flat across the three agents**, because antigen-presenting and
+monocyte-macrophage function is comparatively maintained with age where T-cell output is not
+(Pawelec 2002, PMID 11991846). One parameter, two sensitivities: the activator acts through tissue
+macrophages and carries `MACROPHAGE_SENSITIVITY = 0.5` of the loss, the vaccine and checkpoint
+antibody carry all of it. The split is derived, not measured, and is swept.
+
+**Result, across the range rather than at a value:** cleared **0.651 / 0.616 / 0.578 / 0.539 /
+0.498** at competence 1.00 / 0.875 / 0.75 / 0.625 / 0.50, and **0.577 as swept**. The macrophage
+split swept gives 0.630 / 0.577 / 0.516 at sensitivity 0 / 0.5 / 1.0. **Quote 0.50 to 0.65 across
+host competence, or 0.577 as swept; 0.650 is superseded.** This is *milder* than the flat-multiplier
+estimate reported an hour earlier (0.498 against 0.365 at competence 0.5), because that version
+charged the dominant kill at full sensitivity and the literature does not support it — direction and
+ranking stand, magnitude was overstated.
+
+**The ten-year figure is now a function of five assumptions**, not four and not three. The count has
+been corrected twice in one session, which is itself the finding: a count is a claim and must be
+re-derived from the code rather than carried forward.
+
+**And the change made the growth-stratum record stale, which its own guard did not catch.** The
+stored terciles were `{0.531, 0.666, 0.752}` and are now `{0.476, 0.595, 0.658}`; the test that
+guards them **read** them instead of recomputing, so it passed over a change that moved all three.
+That is this project's named "stored record graded against itself" fault, found by re-running. The
+terciles are refreshed, the old values kept beside them, and the test now **regenerates** and fails
+on drift above two points. The figure for an early-detected dog is **0.476**, not 0.531.
+
+**The interaction the relay flagged is real and settles the next choice.** Clearance is already zero
+without the activator, and a competence multiplier reduces the activator and any immune backup
+together, so a second *immune* mechanism is worth less than an independent non-immune one. Both
+remaining candidates are non-immune, so the right answer on evidence grounds is also the right answer
+on independence grounds.
+
+**Still in one layer only:** `hsa_optimize._worst_margin` credits the activator without the
+multiplier. Applying it there would move the stored optimum and all 240 searched schedules, so it is
+reported as a sensitivity rather than rewired — and the worst-clone margin was +0.4984 with the agent
+removed entirely, so no mark moves.

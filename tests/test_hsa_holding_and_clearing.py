@@ -142,3 +142,27 @@ def test_no_hazard_is_built_at_import():
     top_level = [line for line in source.splitlines()
                  if line and not line[0].isspace() and "rng" in line and "def " not in line]
     assert not top_level, f"a generator is used at module level: {top_level}"
+
+
+def test_immune_competence_is_a_parameter_of_the_patient_model():
+    p = H.draw(500, 7)
+    assert "immune_competence" in p
+    assert 0.5 <= p["immune_competence"].min() and p["immune_competence"].max() <= 1.0
+    assert H.MACROPHAGE_SENSITIVITY == 0.5
+
+
+def test_route_10_is_marked_superseded_and_still_visible():
+    from canine_dsp import hsa_deterministic_closure as D
+    row = [r for r in D.ROUTES if r.number == "10"]
+    assert len(row) == 1, "the row must stay so the enumeration is not silently shortened"
+    assert "SUPERSEDED AS A ROUTE" in row[0].note
+
+
+def test_the_clearing_figure_is_reported_across_the_competence_range():
+    r = C.IMMUNE_COMPETENCE_IS_NOW_IN_THE_PATIENT_MODEL["the_result_across_the_range"]
+    assert r[1.0] > r[0.875] > r[0.75] > r[0.625] > r[0.5]
+    assert r[1.0] - r[0.5] > 0.14
+    stored = H.STORED["recommended"]["host_immune_competence"]
+    assert stored["cleared as swept U(0.5, 1.0)"] == 0.577
+    assert H.STORED["recommended"][
+        "the_ten_year_figure_is_a_function_of_five_assumptions"]["independent_assumptions"] == 5
