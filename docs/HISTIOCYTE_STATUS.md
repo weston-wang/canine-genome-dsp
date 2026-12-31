@@ -4886,3 +4886,37 @@ checked whether a number had a source, and none checked whether a number should 
 at all. `OCCUPANCY_IS_ALREADY_BRAIN_REFERENCED` and
 `test_the_kill_term_is_built_from_an_occupancy_measured_in_brain` now put the argument in the suite
 rather than in the history. 579 tests pass.
+
+
+## 2026-12-31, later: the gate's comparator, the patient model, and every site
+
+Four pieces of work, in the order Wes asked for them.
+
+**The comparator is the whole gate.** Net survival now scores against STANDARD OF CARE as pass or
+fail and reports no treatment alongside as the magnitude. Measured on this line: 4% disease control
+beats palliative care at every checkpoint, 72% is needed to beat standard of care. Standard of care
+is 27 dogs with central-nervous-system histiocytic sarcoma on definitive treatment, median 44 days
+(95% CI 17-97, PMID 31919895); palliative is 36 dogs of the same cohort, median 5 days (95% CI 3-22).
+
+**Two cohorts were the wrong dogs.** 568 days from 16 dogs (PMID 19453368) is LOCALIZED,
+overwhelmingly non-CNS disease, and dropping it makes the gate easier, so the justification is the
+published cohort definition. 69 days from mixed primary brain tumours (PMID 23276095) was also wrong,
+in the flattering direction, and was replaced anyway.
+
+**The otherwise-healthy patient model moved mortality UP, 25.3% to 30.8% whole course**, because the
+0.5 discount on the surgical row rested on a stratification that cohort does not publish, while the
+one stratification that is published puts this dog in the sick anaesthetic band and not the healthy
+one. The gate is now evaluated at 30/60/90/180/365 days; 30 days binds everywhere.
+
+**Every site, not only the brain.** `core/sites.py` adds the seven sites the model never held:
+perfused soft tissue, periarticular/synovial, bone, marrow as a tumour site, uveal/choroidal,
+intraretinal/vitreal, testicular. Site shares from 654 dogs of the two most affected breeds
+(PMID 36136714), where the CNS is 0.8% of Bernese and 1.7% of Flat-Coated cases: this line is built
+on the rarest site. Every site closes at the central estimate at 1x, 4x and 20x resistance. Three
+cautions that matter more than the verdict: the non-brain margins rest on marizomib alone beyond the
+first resistance fold, since the delivery procedure does not leave the skull; four sites open if the
+brain-derived growth bar is doubled; and the marrow SITE is not closed in the same sense as the
+others, because the efficacy gate and the toxicity gate are now reading the same organ and are
+scored as if independent.
+
+559 core tests pass.

@@ -2085,6 +2085,76 @@ part of the suite rather than part of the history.
 
 ---
 
+## 0w. The mortality constraint, gated on standard of care and across the whole curve
+
+Wes's constraint is that the treatment cannot kill the patient, and he was right that a cap could not enforce it. It is now a term in the same calculation as the tumour, and the comparator it is scored against turned out to be the whole gate.
+
+**Against doing nothing the constraint cannot bind in a uniformly fatal disease.** Measured on this line rather than borrowed from the spleen line: the lowest disease control that beats palliative care at every checkpoint is **4%**, and the lowest that beats standard of care is **72%**. The band between them is what the weak comparator waves through and the right one rejects.
+
+| comparator | median survival | cohort |
+|---|---|---|
+| standard of care, the GATE | 44 days (95% CI 17-97) | 27 dogs with central-nervous-system histiocytic sarcoma on definitive treatment, meaning surgery, radiation or lomustine in any combination (PMID 31919895) |
+| no treatment, the MAGNITUDE | 5 days (95% CI 3-22) | 36 dogs from the same cohort on palliative treatment only; concordant with 3 days in 19 dogs (PMID 25711602) |
+
+**Two cohorts were the wrong dogs, in opposite directions.** The record carried 568 days from 16 dogs on local therapy plus adjuvant lomustine (PMID 19453368); that cohort is *localized*, overwhelmingly non-central-nervous-system disease. Dropping it makes this gate easier to pass, so it rests on the published cohort definition rather than a judgement: the 102-dog central-nervous-system cohort treated on that same protocol reports a maximum survival under eight months and only 8 of 96 dogs past four months. In the other direction, the untreated arm had run to 69 days from brain tumours of five histological types (PMID 23276095), mostly meningiomas and gliomas; replacing it with the palliative arm of the right cohort *raises* the reported magnitude and is kept anyway because it is the right dogs.
+
+**The otherwise-healthy patient model moved mortality UP, not down.** Derived rather than applied as a discount, the whole course goes from **25.3%** to **30.8%**. The 0.5 discount on the surgical row is withdrawn: that cohort's only published risk factors are abnormal preoperative neurological findings and a suboccipital approach, and abnormal neurological findings in a dog with an intracranial mass *are* the tumour, which the rule keeps. No stratification by physical status, comorbidity or age-related organ disease exists there at all, so halving the rate was a discount and not a derivation. The cohort check runs the other way too, and the range now runs 1.0 to 1.5 times the published rate. Anaesthesia is the one row where the model can be derived, and it does not move down to the healthy 0.05%: an intracranial mass with neurological signs is grade 3 by that scheme however good the rest of the dog is.
+
+| row | contribution to whole-course mortality | stratification |
+|---|---|---|
+| craniotomy, 30-day death | 16.70% | none |
+| anaesthesia, per radiation fraction | 5.43% | published, not separable |
+| anaesthesia, per sonication | 3.31% | published, not separable |
+| radiation course | 0.88% | none |
+| barrier opening, no implant | 4.59% | none |
+| mebendazole | 2.02% | none |
+| checkpoint antibody | 1.21% | none |
+
+**The gate is a curve, not an endpoint**, evaluated at 30, 60, 90, 180 and 365 days, because mortality is front-loaded (the operation and the whole ten-fraction course are paid inside the first month) and benefit is back-loaded. Thirty days is the binding checkpoint everywhere. The programme of record clears it by **+0.2066**; the procedure-heavy no-agent programme fails at every checkpoint, worst **-0.4875**.
+
+**A category error of my own, now refused rather than repeated.** The earlier docstring called the control share "the share of the swept space in which every route closes". That is epistemic, about uncertainty in parameters; the gate needs an aleatory probability, how often a treated dog's disease is controlled. The two land on opposite sides of the threshold, so the module reports the threshold and refuses to pick.
+
+## 0x. Every site this disease occupies, not only the brain
+
+    Wes, 2026-12-31: "doesn't it have other possible sites, are those closed too?"
+
+They were not. The computed margin model held exactly two compartments and both are inside the skull, so every verdict this line has reported, including "every enumerated route closes at every site", was a statement about the brain. **An absent site reads as closed and is not.**
+
+**And the line is built on the rarest site.** In 654 dogs of the two most affected breeds, the central nervous system was the tumour location in 3 of 365 Bernese Mountain Dogs (0.8%) and 5 of 289 Flat-Coated Retrievers (1.7%), while spleen and liver were each involved in roughly three fifths of the staged Bernese and lung in about half (PMID 36136714).
+
+| site | closed or open, central estimate | margin at 1x / 4x / 20x resistance | barrier |
+|---|---|---|---|
+| invaded parenchyma, intact barrier | CLOSED at every fold | +0.1814 / +0.0925 / +0.0611 | brain compartment, with the delivery procedure |
+| leptomeningeal / CSF | CLOSED at every fold | +0.1816 / +0.0925 / +0.0611 | brain compartment, with the delivery procedure |
+| perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart) | CLOSED at every fold | +0.1127 / +0.0689 / +0.0559 | none |
+| periarticular / synovial | CLOSED at every fold | +0.1017 / +0.0657 / +0.0553 | none |
+| bone, intramedullary and cortical | CLOSED at every fold | +0.0721 / +0.0576 / +0.0536 | none, but poor penetration |
+| bone marrow as a TUMOUR site | CLOSED at every fold | +0.1127 / +0.0689 / +0.0559 | none |
+| uveal / choroidal (fenestrated, outside the inner barrier) | CLOSED at every fold | +0.0902 / +0.0625 / +0.0546 | none at the choroid |
+| intraretinal / vitreal (inside the blood-retinal barrier) | CLOSED at every fold | +0.0540 / +0.0529 / +0.0527 | blood-retinal |
+| testis / scrotum (inside the blood-testis barrier) | CLOSED at every fold | +0.0592 / +0.0543 / +0.0529 | blood-testis |
+
+**What decided most of them was in this line's own source all along.** Mebendazole in dogs: plasma AUC over 24 h is 2,119 ng.h/mL at 100 mg/kg against a spinal-fluid AUC of 87, with relative bioavailability in spinal fluid against plasma of 4 to 10% (PMID 37701529). Plasma there is total drug and the compound is about 95% protein-bound, while spinal fluid is protein-poor and read as unbound. So unbound plasma exposure, about 106 ng.h/mL, is within a quarter of the spinal-fluid figure: the 4 to 10% is very nearly just the free fraction. A perfused extra-cranial site is therefore pharmacologically equivalent to the leptomeningeal compartment for the small molecules and strictly better for the antibody, whose access rises from 0.001 in parenchyma to a solid-tumour figure.
+
+**But the non-brain verdicts rest on ONE agent, more than the brain ones do.** The delivery procedure does not leave the skull, so only drug kill travels, and beyond the first resistance fold the tubulin term is gone. Removing marizomib: 
+| site | margin without marizomib, 1x / 4x / 20x |
+|---|---|
+| perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart) | +0.0051 / -0.0387 / -0.0517 |
+| periarticular / synovial | -0.0059 / -0.0419 / -0.0523 |
+| bone, intramedullary and cortical | -0.0355 / -0.0500 / -0.0540 |
+| bone marrow as a TUMOUR site | +0.0051 / -0.0387 / -0.0517 |
+| uveal / choroidal (fenestrated, outside the inner barrier) | -0.0174 / -0.0451 / -0.0530 |
+| intraretinal / vitreal (inside the blood-retinal barrier) | -0.0536 / -0.0546 / -0.0549 |
+| testis / scrotum (inside the blood-testis barrier) | -0.0483 / -0.0533 / -0.0547 |
+
+Only 2 of 7 survive at all, and only at fold 1. Every non-brain verdict on this line rests on an agent with no exposure figure at the site in question that failed its own phase 3.
+
+**The growth bar is brain-derived.** At twice the 0.055/day bar, 4 sites open: bone, intramedullary and cortical; uveal / choroidal (fenestrated, outside the inner barrier); intraretinal / vitreal (inside the blood-retinal barrier); testis / scrotum (inside the blood-testis barrier). No site-specific bar exists for any of them, which is the one input none of these sites has of its own.
+
+**The three thin sites close on the delivery axis, which is this line's own lever, and each closure is unwired until its procedure is charged.** Bone: clodronate is a bisphosphonate and is bone-seeking by chemistry, so the one agent dropped from the brain programme concentrates in the exact site where every other agent's access is worst; radiation reaches bone directly, and localized limb disease is amputable, which is the presentation where conventional care already reaches 568 days. Intraretinal and vitreal: the one sanctuary in the body with a routine direct route, by intravitreal injection or by enucleation. Testis: castration removes the compartment, and over half the dogs in the source cohort had already had it, which is also why the site is rare.
+
+**The marrow site is a different kind of problem and is not claimed as closed in the same sense.** Access is perfect and the site still cannot be treated harder, because marrow is this programme's binding toxicity organ after the mebendazole marrow charge was derived rather than swept flat. The margin closes because kill exceeds growth, but the toxicity gate and the efficacy gate are now reading the same organ, and the two are computed as if independent. The site is rare (5 of 365 and 2 of 289) and the honest statement is that the model closes it only because it scores the two gates separately.
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |
