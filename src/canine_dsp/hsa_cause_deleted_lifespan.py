@@ -14,6 +14,13 @@ kills where the all-cause hazard is already steep.
 
 So this module does the competing-risk arithmetic rather than arguing about it, per the standing
 rule that a bounded unknown gets a prior and a sweep.
+
+THE ONE USE OF THESE NUMBERS THAT IS BARRED (Wes, 2026-12-31: "dont look at age as part of this, im
+saying that shouldnt be a factor in our search from the getgo"). Everything computed here answers a
+question Wes asked directly and STANDS AS AN ANSWER TO IT. It may NOT feed back into the search as a
+ceiling on the value of a cure, a weight on the prize, or a reason one stratum is worth less work.
+Measuring what a cure RETURNS and bounding what a cure is WORTH are two uses of one number, and only
+the second is barred. See hsa_age_is_not_a_factor.
 """
 
 from __future__ import annotations

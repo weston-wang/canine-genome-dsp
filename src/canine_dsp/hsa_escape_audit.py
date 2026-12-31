@@ -191,7 +191,14 @@ def remaining_natural_lifespan(breed: str, age_at_diagnosis: float = MEAN_AGE_AT
     return float(BREED_MEDIAN_LIFESPAN_YEARS[breed] - (age_at_diagnosis - lead_time_years))
 
 
+# SUPERSEDED AS A ROUTE 2026-12-31. Wes: "dont look at age as part of this, im saying that shouldnt
+# be a factor in our search from the getgo". This route exists to say the bar is soft because the dog
+# is old, and that reasoning is struck. Kept visible with its reason, per this line's practice of
+# superseding rather than deleting. The bar is TEN YEARS ALIVE WITH THE DISEASE CLEARED. The SECOND
+# PRIMARY TUMOUR half keeps its own standing, because that is a disease question, not an age one.
+# See hsa_age_is_not_a_factor.THE_AUDIT for the full ruling and what it does not touch.
 ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE = {
+    "SUPERSEDED": "age is not a factor in the search (Wes, 2026-12-31). See hsa_age_is_not_a_factor.",
     "grade_of_the_finding": MEASURED,
     "the_arithmetic": "mean age at diagnosis 9.6 years against breed median lifespans of 10.3 "
                       "(German Shepherd), ~11.0-12.5 (Golden Retriever) and 12.0 (Labrador). A "

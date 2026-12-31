@@ -5268,3 +5268,38 @@ conservatism is now named: the other-cause median is the all-cause median, which
 tumour, so the reported gain is a **floor** — inverting it gives 9.86 years against 9.40, about five
 months understated. Reported, not applied, because it moves a figure in the favourable direction on
 an assumed hazard shape.
+
+### Age is not a factor in the search (2026-12-31)
+
+Wes: *"dont look at age as part of this, im saying that shouldnt be a factor in our search from the
+getgo."* Audited in `hsa_age_is_not_a_factor`. **Three items struck, no number moves**, because every
+barred item was prose — a statement about how to read the bar, never a term in the arithmetic.
+
+**Struck, marked superseded in place rather than deleted:** `ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE` in
+full, as a reason the bar is soft; the statement in `hsa_horizon_and_guards` that ten years from
+treatment needs a roughly twenty-year-old dog; and the remaining-lifespan comparison in
+`hsa_coverage_verification`. The second-primary-tumour half of route 11 keeps its standing, because
+that is a disease question. What survives in the horizon note on its own evidence, depending on no
+lifespan figure: five years and ten years give the same answer to within 0.001.
+
+**The distinction the audit turns on.** Measuring what a cure *returns* — 1.9 years per saved dog,
+0.42 years on the breed average, 15% of all deaths — answers a question Wes asked directly and stands
+as the answer to it. Bounding what a cure is *worth* with the same number is barred. Those are two
+uses of one figure and only the second is struck; the barred use is now written into
+`hsa_cause_deleted_lifespan` so it is not reintroduced.
+
+**Untouched:** treatment mortality and the toxicity budget, because the therapy still cannot kill the
+patient. The 84%-injured result for a ten-year holding course says the course cannot be survived, not
+that the dog has too few years left.
+
+**One age-derived input is kept and named rather than hidden.** The immune-competence multiplier,
+U(0.75, 1.25) on the three immune agents, is a mechanism in the same family as protein binding or
+efflux status — it determines whether an immunotherapy works, not what a cure is worth, and it
+deprioritises no stratum. It had already been moved off U(0.5, 1.0) on the clinical-outcome
+exemption, so the age-derived penalty was largely removed once already. Striking it entirely pins
+competence at 1.0 and moves the headline about **one point upward**, which is why it is reported for
+Wes to strike rather than removed on my own judgement: this line does not move a figure in the
+favourable direction without saying so.
+
+`remaining_natural_lifespan()` having no production caller was filed hours ago as a defect. Under this
+ruling it is the right state, and the finding is re-labelled rather than fixed.

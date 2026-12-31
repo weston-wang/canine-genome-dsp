@@ -54,7 +54,12 @@ THE_HORIZON_IS_NOT_A_LIVE_ASSUMPTION = {
     "the_dog": "median 10.1 years at splenectomy (Polly 2026, PMID 41919143); mean 9.6 at diagnosis "
                "in the cohort already on this line's record; large-breed usual age at death 8.0-10.8 "
                "years (Waters 2009, PMID 19732047).",
-    "so_ten_years_from_treatment": "requires roughly a twenty-year-old dog, about double the breed "
+    "so_ten_years_from_treatment_SUPERSEDED_2026_12_31": "age is not a factor in the search (Wes). "
+                                                         "This sentence is struck as a reason the "
+                                                         "bar is soft; what survives on its own "
+                                                         "evidence is the next field, which depends "
+                                                         "on no lifespan figure.",
+    "so_ten_years_from_treatment": "SUPERSEDED. requires roughly a twenty-year-old dog, about double the breed "
                                    "median. It is unreachable for reasons that have nothing to do "
                                    "with this tumour, which is why the record already calls the "
                                    "horizon a conservative proxy for cure rather than a survival "

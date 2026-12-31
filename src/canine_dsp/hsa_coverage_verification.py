@@ -120,7 +120,8 @@ ESCAPE_CHECKS: tuple[Check, ...] = (
           "a complication of bulky or ruptured disease, not of a screened stage I-II dog"),
     Check("second cancer caused by the alkylators", OUT_OF_SCOPE,
           "real in principle; the alkylator exposure is three to five cycles and the latency is "
-          "years against a remaining lifespan the record puts at 4-7 years with early detection. "
+          "years against a remaining lifespan the record puts at 4-7 years with early detection "
+          "[SUPERSEDED 2026-12-31: age is not a factor in the search. See hsa_age_is_not_a_factor]. "
           "Named here so it is not rediscovered; not scored"),
     Check("gut microbiome effects on immunotherapy", OUT_OF_SCOPE,
           "a modifier of response, with no canine hemangiosarcoma datum in either direction"),
