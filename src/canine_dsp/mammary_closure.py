@@ -82,6 +82,71 @@ HOW_EACH_AGENTS_KILL_WAS_MEASURED = {
     "in_situ_cpmv": "shrinkage",     # but it scores on the ONE-OFF axis, so it adds 0 to this sum
 }
 
+# The survival gain each time-derived agent's kappa rests on, and the days it was dosed for, both
+# read from the agent's own source. From the spleen line, reached from this line's ceiling result.
+GAIN_AGAINST_DOSING = {
+    # agent: ((gain in days, what the gain is), dosing days, the comparison)
+    "cytokine_vaccine": ((209, 624), 540,
+                         "788 d against a historical 579 at stage II (gain 209) and 876 against 252 "
+                         "at stage III (gain 624); dosed five weekly then tapering over 540 days"),
+    "firocoxib": ((507, 327), 180,
+                  "570 d for carboplatin WITH firocoxib against 63 for surgery alone (gain 507), and "
+                  "390 with piroxicam (gain 327); firocoxib dosed for six months"),
+    "lapatinib": ((0, 0), 365,
+                  "its kappa is borrowed from kill.cytotoxic_adjuvant, whose derivation is FIVE "
+                  "controlled comparisons in this disease in dogs showing NO survival difference, so "
+                  "the gain behind it is zero"),
+}
+
+THE_DISCRIMINATOR_BETWEEN_SHRINKING_AND_STALLING = """A SURVIVAL GAIN THAT OUTLASTS THE DOSING
+PERIOD CANNOT BE PURE ARREST. Stop an arresting drug and growth resumes at once, so an agent dosed
+for D days can shift a survival curve by at most D days by stalling alone. A gain LONGER than D means
+the tumour either shrank while the drug was given or something durable changed -- and a shrinking
+tumour is not capped at kappa 1.0.
+
+So the 88% of this catalogue that is time-derived splits, and it splits on each agent's own numbers
+rather than on an assumption:
+
+    CAPPED FOR CERTAIN -- lapatinib, whose gain is zero (its kappa is borrowed from a figure derived
+    from five controlled comparisons that found NO survival difference), and the vaccine at stage II,
+    whose 209-day gain sits well inside its 540 days of dosing.
+
+    CANDIDATE FOR UNCAPPED KILL -- firocoxib, whose 507-day gain outlasts its 180 days of dosing by
+    2.8x, and the vaccine at stage III, whose 624-day gain outlasts its 540 by 1.16x.
+
+THIS RUNS AGAINST ENTRY 15's OWN CLAIM, which was that only a shrinkage-measured or potency-measured
+agent can pass 1.0. Firocoxib is neither and its own data argue it may. THE CAVEAT THAT KEEPS IT A
+CANDIDATE RATHER THAN A FINDING: the 570-day arm is carboplatin WITH firocoxib against a seven-dog
+surgery-alone comparator, so the gain belongs to a combination, and this line's own figure for
+carboplatin in this disease is near zero. Attributing all 507 days to the COX-2 inhibitor is
+therefore the generous reading of a thin arm, which is why it is recorded as a candidate and the
+model still scores it capped."""
+
+
+def gain_against_dosing() -> dict:
+    """Split the time-derived kill by whether each gain outlasts its own dosing period."""
+    out = {}
+    for key, (gains, dosing, how) in GAIN_AGAINST_DOSING.items():
+        longest = max(gains)
+        out[key] = {
+            "longest gain in days": longest,
+            "days it was dosed for": dosing,
+            "gain divided by dosing": (longest / dosing) if dosing else float("inf"),
+            "capped at 1.0 for certain": longest <= dosing,
+            "how it was read": how,
+        }
+    return {
+        "by agent": out,
+        "capped for certain": tuple(k for k, v in out.items() if v["capped at 1.0 for certain"]),
+        "candidates for uncapped kill":
+            tuple(k for k, v in out.items() if not v["capped at 1.0 for certain"]),
+        "what the model does with it": (
+            "nothing yet, deliberately. The model still scores every one of these capped, which is "
+            "the conservative choice, and the candidates are recorded as candidates. Promoting "
+            "firocoxib would rest on attributing a combination arm's whole gain to one member of it"),
+    }
+
+
 TWO_AXES_AND_THE_KAPPA_SUM_HOLDS_ONLY_ONE = """ENTRY 15's SPLIT DESCRIBED ONE AXIS OF TWO AND
 GOT THE UNCAPPED SHARE WRONG IN BOTH DIRECTIONS. Corrected here.
 

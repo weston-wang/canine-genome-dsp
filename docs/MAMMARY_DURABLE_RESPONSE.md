@@ -6,7 +6,7 @@
 
 **The programme does not clear this cancer, and it is not because the drugs are weak.**
 
-To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.48**. The gap is **0.74**.
+To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.48**. The gap is **0.73**.
 
 The reason that gap cannot be closed by finding a better drug is worth two sentences, because it is the most useful thing this line has produced.
 
@@ -66,10 +66,10 @@ So instead of inventing a number, the model states the requirement and then swee
 
 | | |
 |---|---|
-| it would have to add, on its own | 0.74 |
+| it would have to add, on its own | 0.73 |
 | as a multiple of everything else combined | 1.5× |
 | most of it the toxicity budget allows | 80% of dose |
-| so, at full strength | 0.92 times growth, alone |
+| so, at full strength | 0.91 times growth, alone |
 | share of the stated prior where the site clears **without** it | 0% |
 | share where it clears **with** it | 44% |
 | which unknown decides it | the innate agent's own kill |

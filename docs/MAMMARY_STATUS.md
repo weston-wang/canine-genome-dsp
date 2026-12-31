@@ -14,7 +14,7 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, sixteenth entry)
+## Current answer — read this first (2026-12-31, seventeenth entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
@@ -35,16 +35,25 @@ raised, the code caught the exception, and the stratum was recorded as admitting
 all** — with a written explanation of what that meant for the biology. It admits one. The fit now
 reproduces every published point of every stratum exactly, and the requirement moved again:
 
+**Then entry 17 found that the kills were being credited in strata no dog in their cohorts belonged
+to**, which is the same arm mismatch entry 9 found on the calibration side, never checked on the kill
+side. The reductio is decisive: firocoxib's κ of 0.89 was measured against a **63-day** surgery-alone
+comparator in advanced disease, and since κ = 1 − T₀/T, crediting that same 0.89 in stage 0 — where
+surgery alone runs to 1,564 days — implies a survival of **14,220 days**. Thirty-nine years for a dog.
+Scored only where each cohort actually lives:
+
 | stratum | cure fraction | kill needed | delivered | how much stronger the programme must be |
 |---|---|---|---|---|
-| stage 0 | 79.9% | **4.31** | 0.48 | **9.0×** |
-| stage I | 6.3% | **4.31** | 0.48 | **9.0×** |
-| stage II | 36.0% | 2.14 | 0.48 | 4.5× |
+| stage 0 | 79.9% | **4.31** | 0.06 | **73×** |
+| stage I | 6.3% | **4.31** | 0.06 | **75×** |
+| stage II | 36.0% | 2.14 | 0.39 | 5.5× |
 | stage IIIA | 0% (no non-negative plateau) | 1.74 | 0.48 | 3.6× |
 | stage IIIB | 26.1% | 1.21 | 0.48 | 2.5× |
 
-In the four strata where an adjuvant programme is actually given, the programme is not three times
-too weak — it is two and a half to nine times too weak.
+**The catalogue is best evidenced where the disease is worst and almost unevidenced where it is most
+curable.** In stages 0 and I the only agent with any cohort is lapatinib, whose own kill is derived
+from five controlled comparisons that found *no survival difference*. Everything this line had been
+crediting in the early strata came from advanced-stage trials.
 
 **The verdict does not depend on where in the burden prior the residual sits.** The requirement is
 reported across the band, not at one end: at the most favourable corner of all (stage IIIB, a residual
@@ -736,13 +745,13 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0010 |
 | kill the arithmetic needs | 1.21 times the growth rate, sustained |
 | kill the catalogue delivers | 0.48 |
-| shortfall | 0.74 |
+| shortfall | 0.73 |
 
 What is open, with the code path that would change it:
 
 | what | state | why | which code path would change |
 |---|---|---|---|
-| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.74, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.73, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
 | an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
 | a single-agent kill rate for CD47 blockade in a dog | NO RATE IN ANY DOG | The agent is in the catalogue and its target escape is now enumerated (C7), but its only quantified result is a COMBINATION in mice carrying canine lymphoma cells, and the partner is an antibody against CD20, a lineage antigen a mammary carcinoma does not carry. Asserting a single-agent rate would transfer the partner's contribution too. The requirement is reported instead: it would have to add 0.82 on its own, about 1.6 times everything else in the catalogue combined, and the whole-course budget allows it at 0.8 of dose, so about 1.03 at full dose. Not impossible; entirely unmeasured. | mammary_closure.what_the_innate_arm_would_have_to_deliver() would be replaced by a kill_key on mammary_catalogue.agent('cd47_blockade'). |
 | CD47 on the surface of THIS tumour's cells | MEASURED ON THE WRONG CELL | The one canine mammary CD47 measurement is in the circulating MONOCYTES of tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding behind it. The escape is carried as EXPECTED on the conserved mechanism, with its prevalence named as unmeasured rather than assumed. The proxy is a CD47 immunostain of canine mammary carcinoma tissue. | the basis of mammary_escapes.route('C7') would move from EXPECTED to SHOWN IN DOGS, and the agent would gain a prevalence to be scaled by. |
@@ -1700,3 +1709,61 @@ reading is `κ = 1 + |net|/g`, so it is growth-dependent, and comparing it again
 from a different `g` would score a fast tumour's drug against a slow tumour's growth.
 `the_virus_under_both_readings` takes a *stage* rather than a rate for that reason, and both sides
 read one draw. Now a test.
+
+
+---
+
+## Seventeenth entry (2026-12-31) — the kills were credited in strata their cohorts never contained
+
+**A fifth kind of arm mismatch, the stage, on the efficacy side.** Entry 9 found stage mismatching
+between a prediction and a measurement and fixed it on the calibration side. The kill side was never
+checked. Every agent's κ was credited in all five strata, while the cohorts behind them are
+stage-specific — and `Agent.only_in_stages` existed, was consumed at `mammary_model.py:250`, and was
+set on exactly one agent out of thirteen.
+
+| agent | what its cohort actually is | now scored in |
+|---|---|---|
+| firocoxib | 29 bitches, **advanced-stage**, seven-dog surgery-alone comparator of 63 days (Lavalle 2012); **highly malignant** carcinoma (Arenas 2016) | IIIA, IIIB |
+| cytokine vaccine | **stage II and stage III** by name (788 d vs 579 at II, 876 vs 252 at III) | II, IIIA, IIIB |
+| bed gene transfer | same cohort | II, IIIA, IIIB |
+| injected virus | stages I–IV, most dogs I or II | I, II |
+| lapatinib | a concentration measurement, not a stage statement | every stratum |
+
+**The reductio settles whether the transfer is sound, and it is not.** κ = 1 − T₀/T, so the same
+absolute benefit against a longer comparator gives a smaller κ. Firocoxib's 0.89 came from T₀ = 63
+days. In stage 0, where surgery alone runs to 1,564 days, κ = 0.89 implies T = 14,220 days — thirty-nine
+years for a dog that is eleven at surgery. A ratio does not transfer across disease states here, so
+under rule 15 the advanced-stage figure can at most be a *ceiling* for an early stratum, never a value.
+The model now scores each kill only where its cohort lives, which is the conservative reading of that.
+
+**What it costs: stages 0 and I go from 9× too weak to 73× and 75×.** The delivered kill there falls
+from 0.475 to 0.059, which is lapatinib alone — and lapatinib's own κ is borrowed from a figure whose
+derivation is five controlled comparisons in this disease finding no survival difference. So the two
+strata with the hardest requirement are, after this, the two with essentially no evidence at all.
+
+**The inversion is the finding and it has a mundane cause.** Adjuvant trials enrol dogs with advanced
+disease, because that is where an owner accepts an experimental arm and where events accrue fast
+enough to measure. So the catalogue is densest exactly where the disease is worst. Stage IIIB needs
+1.21 and has 0.48 — a 2.5× gap, the smallest on the line — while stage 0 needs 4.31 and has 0.06.
+
+**The discriminator between a shrinking tumour and a stalled one (from the spleen line), applied to
+the 88% that is time-derived.** A drug dosed for *D* days can shift a survival curve by at most *D*
+days by stalling alone, because growth resumes the moment it stops. So a gain longer than *D* means
+something shrank or something durable changed, and that is not capped at 1.0.
+
+| agent | longest gain | dosed for | ratio | |
+|---|---|---|---|---|
+| firocoxib | 507 d | 180 d | 2.8× | **candidate for uncapped kill** |
+| cytokine vaccine | 624 d (stage III) | 540 d | 1.16× | **candidate** |
+| lapatinib | 0 d | 365 d | 0 | capped for certain |
+
+This runs against entry 15's own claim that only a shrinkage- or potency-measured agent can pass 1.0.
+The model still scores all three capped, which is conservative, and the two are recorded as
+candidates: firocoxib's 570-day arm is carboplatin *with* firocoxib against a seven-dog comparator,
+so attributing the whole gain to the COX-2 inhibitor is the generous reading of a thin arm.
+
+**And a consequence of the ceiling worth stating beside it (from the histiocyte line): a percentile
+within a survival-time-derived band is not evidence about the agent.** Such a band is capped at the
+growth rate by construction, so any strong drug lands near its top. No confidence should be read from
+where an agent sits inside one. This line quotes no such percentile; the principle is recorded so that
+none is introduced.

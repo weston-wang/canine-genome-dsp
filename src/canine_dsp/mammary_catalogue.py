@@ -280,6 +280,7 @@ AGENTS: tuple[Agent, ...] = (
           "kill.cox2_inhibitor_adjuvant",
           harms=((GUT, "harm.firocoxib_gut_withdrawal"), (KIDNEY, "harm.cox2_kidney_serious")),
           days=180,
+          only_in_stages=("stage IIIA", "stage IIIB"),
           what_it_is="A COX-1-sparing COX-2 inhibitor licensed for dogs, given for six months "
                      "after surgery in both canine trials that measured a benefit here.",
           note="NOT piroxicam. The one treatment death in the COX-2 literature in this disease "
@@ -303,6 +304,7 @@ AGENTS: tuple[Agent, ...] = (
           "surgery.log_kill_local_gene_transfer",
           harms=((SKIN, "harm.vaccine_in_the_bed_serious"),),
           days=1, only_at_sites=("operated field",),
+          only_in_stages=("stage II", "stage IIIA", "stage IIIB"),
           what_it_is="Lipoplexes carrying herpes thymidine kinase and canine interferon-beta "
                      "injected into the bed at about 0.1 mg of DNA per square centimetre of "
                      "margin immediately after the operation, with ganciclovir after it. Given to "
@@ -315,6 +317,7 @@ AGENTS: tuple[Agent, ...] = (
           "surgery.log_kill_in_situ_cpmv",
           harms=((SKIN, "harm.in_situ_cpmv_serious"),),
           days=1, only_at_sites=("operated field",),
+          only_in_stages=("stage I", "stage II"),
           what_it_is="Empty plant-virus particles carrying no gene and no drug, 0.2 mg in 0.5 mL "
                      "through a 25G needle into three to five sites, two injections about a week "
                      "apart. Given to 11 dogs with this disease and to 9 more alongside an "
@@ -334,6 +337,7 @@ AGENTS: tuple[Agent, ...] = (
           harms=((IMMUNE, "harm.vaccine_in_the_bed_serious"),
                  (SKIN, "harm.vaccine_in_the_bed_serious")),
           days=540,
+          only_in_stages=("stage II", "stage IIIA", "stage IIIB"),
           what_it_is="Formalin-fixed autologous tumour extract with cytokine-gene lipoplexes, "
                      "five weekly doses then tapering to every six months; given to 36 dogs with "
                      "this disease, every adverse event grade 1 or less.",

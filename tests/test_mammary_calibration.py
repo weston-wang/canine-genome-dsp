@@ -268,3 +268,27 @@ def test_the_virus_is_reported_under_both_readings_against_one_growth_draw():
         # figure and the strong end is what is possible -- never the other way round
         assert not weak["clears this stratum as a sustained rate"]
         assert strong["clears this stratum as a sustained rate"]
+
+
+def test_every_kill_is_scored_only_where_its_cohort_lives():
+    """A FIFTH ARM MISMATCH, THE STAGE, ON THE EFFICACY SIDE. Entry 9 found stage mismatching on the
+    calibration side and it was never checked on the kill side: every kappa was credited in every
+    stratum while the cohorts behind them are stage-specific. The reductio is decisive -- firocoxib's
+    kappa of 0.89 was measured against a 63-day surgery-alone comparator in ADVANCED disease, and
+    kappa = 1 - T0/T means that in stage 0, where surgery alone runs to 1,564 days, the same 0.89
+    implies a survival of 14,220 days. Thirty-nine years for a dog."""
+    from canine_dsp import mammary_catalogue as cat
+    for key in ("cytokine_vaccine", "bed_gene_transfer", "firocoxib", "in_situ_cpmv"):
+        assert cat.agent(key).only_in_stages, (
+            f"{key}: its cohort is stage-specific, so it must not be credited in every stratum")
+    for key in ("cytokine_vaccine", "bed_gene_transfer", "firocoxib"):
+        assert "stage 0" not in cat.agent(key).only_in_stages, (
+            f"{key} has no stage 0 dogs behind it")
+        assert "stage I" not in cat.agent(key).only_in_stages
+    by_stage = cl.the_requirement_by_stage()
+    early = by_stage["stage 0"]["kappa delivered"]
+    late = by_stage["stage IIIB"]["kappa delivered"]
+    assert late > 5 * early, (
+        "the catalogue is best evidenced where the disease is WORST and nearly unevidenced where it "
+        "is most curable; if that inverts, say which cohort changed")
+    assert by_stage["stage 0"]["how many times stronger the programme would have to be"] > 50.0
