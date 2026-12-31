@@ -5981,3 +5981,49 @@ than the size — every agent in the programme has a rate and only one has a qua
 
 WHICH TO PURSUE: the residual. It is the only one both scoreable with what this line has and not
 blocked by an evidence class.
+
+### THE DEEPER RESECTION, SCORED: NOT SCOREABLE AS A CLOSURE, AND THAT IS THE ANSWER
+
+Before scoring a change to the residual, how the residual was derived. `log_kill.RESIDUAL_RANGE` is
+(1e6, 1e8) and this line's own comment calls it "the single unmeasured term in the bar's own
+derivation". THE 6.5 LOGS IS A POINT INSIDE A TWO-DECADE SWEEP, NOT A MEASUREMENT IN A DOG. So the
+3.4% gap is 0.22 logs against a swept range of 2.0 logs — ELEVEN PER CENT OF THE WIDTH OF THE
+UNMEASURED PARAMETER'S OWN RANGE. Scoring a 1.7-fold deeper debulk as a closure would report a choice
+of where to sit inside a sweep as a surgical achievement. THE GAP CLOSES IN THE ARITHMETIC AND NOT IN
+A DOG, and this line's own rule forbids closing on a derived residual.
+
+WHAT IS REPORTED INSTEAD is the count as a FUNCTION of the residual, this line's standing form for a
+verdict that moves across a state:
+
+  residual        threshold    closed on cells-lost    closed including the response rate
+  1e6  (floor)    0.0497/day            2                          9
+  1.9e6           0.0520                0                          7
+  3.2e6 (used)    0.0538                0                          6
+  1e7             0.0580                0                          5
+  1e8  (ceiling)  0.0663                0                          4
+
+THE STRICT COUNT IS ZERO ACROSS THE WHOLE RANGE EXCEPT AT ITS MOST FAVOURABLE END, where it reaches 2
+of 24. Even the best corner of the unmeasured parameter does not close the line; it closes two rows of
+it, and only at the sweep's floor. The permissive count moves too, 9 down to 4 against the 6 reported
+at the midpoint, which is why a single number was the wrong form for this verdict in either reading.
+
+TWO CHARGES NOW MOOT, recorded rather than silently skipped: a mortality rate for a more aggressive
+resection (no canine series in this disease reports one, so it would have been a class assumption at
+the ceiling, and interpolating between two operations nobody performed was never admissible); and
+whatever makes the deeper operation possible, which would have belonged in the ledger beside it,
+because a deeper operation that costs nothing anywhere is the shape of a missing charge. Neither is
+needed, because the closure they would have bought is not available at any price.
+
+THE TEN DAYS, settled by adopting the blood line's handling rather than reinventing it: the budget now
+REFUSES a course length materially off the one its rates were measured over, in both directions, and
+`price_a_course_of` raises instead of returning an unchanged load. Ten days is inside the tolerance and
+so is priceable at the measured load, which is itself honest, because the defect bites on a course of
+YEARS and not on ten days. The ten days are still unavailable: 288 days of dosing is not documented in
+this disease at this site in a dog. THE WINDOW IS THE LIMIT, NOT THE BUDGET.
+
+THE NUMBER TO QUOTE WHATEVER ELSE IS REPORTED: 0.002/day more kill, about 4% of the best cells-lost
+margin, from an agent whose OWN endpoint shows cells were lost. The smallest requirement this line has
+produced. WHAT BLOCKS IT IS THE EVIDENCE CLASS, NOT THE SIZE — every agent in the programme already has
+a rate and only one has a qualifying endpoint.
+
+core/the_deeper_resection.py. 715 core tests pass.

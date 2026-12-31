@@ -114,3 +114,46 @@ def does_a_slower_tumour_help(site: str = sites.PERFUSED_SOFT_TISSUE) -> dict:
                 "exactly the part that is an arrest rather than a kill."),
         },
     }
+
+
+#: Adopted from the blood line, 2026-12-31. Its budget now REFUSES a course length materially off the
+#: one its rates were measured over, in BOTH directions, rather than answering with an unchanged load.
+#: Taken here rather than inventing a per-day hazard, because decomposing a per-protocol count would be
+#: unsourced and the error over-charges a short course exactly as it under-charges a long one.
+MEASURED_COURSE_DAYS: float = 278.0
+TOLERANCE: float = 0.10
+
+
+class CourseLengthNotPriceable(ValueError):
+    """Raised rather than returning a load the budget cannot justify."""
+
+
+def price_a_course_of(days: float) -> dict:
+    """The budget's answer for a course of `days`, or a refusal.
+
+    THE FIRST LIVE CONSEQUENCE of the no-exposure-dimension defect: the strict gap closes with ten
+    extra dosing days, 288 against the 278 documented, and this function is why that cannot be scored.
+    Ten days is inside the tolerance, so it is PRICEABLE AT THE MEASURED LOAD -- which is itself the
+    honest answer, because the load does not change with the days and nothing here claims it should.
+    A materially longer course is refused outright.
+    """
+    ratio = days / MEASURED_COURSE_DAYS
+    if abs(ratio - 1.0) > TOLERANCE:
+        raise CourseLengthNotPriceable(
+            f"{days:.0f} days is {ratio:.2f}x the course these rates were measured over "
+            f"({MEASURED_COURSE_DAYS:.0f} days). Every load in `survivable` is a whole-course grade 3+ "
+            "rate with no exposure dimension, so the budget can neither afford nor refuse it. "
+            "Decomposing a per-protocol count into a daily hazard would be unsourced, and the error "
+            "runs both ways: a per-course figure over-charges a short course exactly as it "
+            "under-charges a long one.")
+    return {
+        "days": days,
+        "priceable": True,
+        "at": "the measured whole-course load, unchanged",
+        "why_that_is_honest_here": (
+            "Within a tenth of the measured course the load genuinely is the measured load; the defect "
+            "bites on a course of YEARS, not on ten days. So the ten days that would close the strict "
+            "gap are priceable -- and they are still not available, because 288 days of dosing is not "
+            "documented in this disease at this site in a dog. The window is the limit, not the "
+            "budget."),
+    }

@@ -20,6 +20,10 @@ _MEASURED_NOT_SWEPT = {
     "share_of_dogs_that_respond": "the objective response share, 46% of 59 and 29% of 21 dogs",
     "share_of_cases_with_the_dependency": "the segment-level deletion frequency",
     "share_of_the_prior_above_one_case_in_four": "a statement about a published prior, not a sweep",
+    "the_gap_as_a_share_of_the_parameter_s_own_range": "a ratio of two point figures, the strict gap "
+        "in logs against the width of the residual sweep; nothing is drawn, so there is no axis -- and "
+        "it is the ONE share on this line that is a statement ABOUT a swept parameter rather than a "
+        "result from one",
     "share_of_the_requirement_supplied": "a ratio of two point figures, a measured kill against a "
                                         "computed requirement; nothing is drawn, so there is no axis",
 }

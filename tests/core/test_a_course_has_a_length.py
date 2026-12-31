@@ -23,3 +23,15 @@ def test_the_inversion_is_named_rather_than_the_line_declared_clean():
     r = c.does_a_slower_tumour_help()["the_inversion_exists_in_miniature"]
     assert r["margin_a_purely_absolute_kill_would_give"] > r["margin_actually_computed"]
     assert "MULTIPLIES growth" in r["the_gap_is_the_arrest_term"]
+
+
+def test_the_budget_refuses_a_course_length_materially_off_the_measured_one():
+    """Blood's handling, adopted rather than reinvented: refuse, do not answer with an unchanged load."""
+    import pytest
+
+    assert c.price_a_course_of(288.0)["priceable"], "ten extra days is inside the tolerance"
+    with pytest.raises(c.CourseLengthNotPriceable):
+        c.price_a_course_of(3650.0)
+    with pytest.raises(c.CourseLengthNotPriceable):
+        c.price_a_course_of(30.0), "the error runs both ways"
+    assert "window is the limit, not the budget" in c.price_a_course_of(280.0)["why_that_is_honest_here"]
