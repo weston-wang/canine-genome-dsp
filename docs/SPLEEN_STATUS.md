@@ -5602,3 +5602,26 @@ cells are 13 on the count and 4 on the other reading, and all 4 are at the brain
 
 **What the search for a closer now has to be:** an agent with a measured cell-kill (not growth
 inhibition) that reaches the brain. Reach alone and arrest alone have both now been shown insufficient.
+
+### The middle band and the brain stratum, worked (2026-12-31)
+
+**The band between the growth boundaries** resolves into: clears on every run 0.64, never clears 0.18,
+decided by chance 0.18 (dogs that end the course with about one cell expected). The chance part is 2.6%
+of all dogs at 72 weeks and 1.4% at 96. It is not an antigen-loss clone arising: switching that off leaves
+it unchanged. `hsa_strata.THE_BAND_RESOLVED`.
+
+**Preventive whole-brain radiation, assessed for the first time** (`hsa_brain_prophylaxis`). Only focused
+beams had ever been assessed, and they need a target. Evidence is of the permitted kind: a clonogenic
+survival curve in a canine line of this tumour, SF2 0.86 and SF5 0.40, among the five most radioresistant
+of 27 canine lines (according to PubMed, Maeda 2016, [DOI](https://doi.org/10.1371/journal.pone.0156689)).
+Five fractions inside the brain's tolerance remove 2.0 logs (25 Gy) to 2.9 logs (30 Gy, extrapolated past
+the measured dose); the human preventive course of small fractions removes 1.0. So a brain deposit of up
+to a few hundred cells is taken to zero and a larger occult one is not. **The brain stratum splits again
+by deposit size and the larger part stays OPEN, not deep enough.** Partner, not closer; not added to the
+programme or the count. Human outcome anchor (relative risk 0.46, Auperin 1999,
+[DOI](https://doi.org/10.1056/NEJM199908123410703)) is a ceiling here because that tumour is
+radiosensitive. In-compartment baseline: 58 dogs with brain metastasis, 53% this tumour, median 3 days
+(Okonji 2025, [DOI](https://doi.org/10.1002/vms3.70441)). Harm ceiling: Brearley 1999,
+[DOI](https://doi.org/10.1892/0891-6640(1999)013<0408:hrtobm>2.3.co;2).
+Languages searched this pass: English; Japanese query returned nothing on PubMed. Chinese and Korean not
+yet searched for this question.

@@ -148,3 +148,20 @@ WHAT_DECIDES_WHICH_DOGS = {
                                  "verdict by stratum (about 0.10, and 0.24 with the heart "
                                  "involved), because which dog it falls on cannot be named.",
 }
+
+
+# THE BAND, RESOLVED AS FAR AS IT GOES (30,000 dogs, six independent chance seeds each).
+THE_BAND_RESOLVED = {
+    "72_weeks": {"clears_on_every_seed": 0.64, "never_clears": 0.18, "decided_by_chance": 0.18,
+                 "chance_decided_as_a_share_of_all_dogs": 0.026},
+    "96_weeks": {"clears_on_every_seed": 0.66, "never_clears": 0.16, "decided_by_chance": 0.18,
+                 "chance_decided_as_a_share_of_all_dogs": 0.014},
+    "what_splits_the_resolved_part": "growth times course length, then burden left after the "
+                                     "operation, then competence, in that order of weight",
+    "what_the_chance_is": "dogs that end the course with about one cell expected. Whether that "
+                          "cell is there is a coin the model cannot name a property for. It is "
+                          "NOT an antigen-loss clone arising: switching that off leaves the "
+                          "chance share unchanged (0.026 against 0.026).",
+    "status": "the finding, reported as such. A longer course halves it; it is not averaged "
+              "into any stratum's verdict.",
+}
