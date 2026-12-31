@@ -219,3 +219,94 @@ def the_other_two_ways_to_meet_the_bar() -> dict:
                        "and the bar do not disagree through it",
         },
     }
+
+
+#: A whole-brain field measured in dogs: 5 x 4 Gy on consecutive days to the whole brain plus 2 mm,
+#: ten dogs, no radiation side effect seen clinically or in four brains examined, survivors followed
+#: a median of 1,033 days; none of the three early deaths was attributed to radiation (PMID
+#: 37020978, DOI 10.3389/fvets.2023.1132736, read in full). The dogs had inflammatory brain disease,
+#: not this tumour: the FIELD AND ITS HARM transfer, its effect on these cells is the class prior.
+WHOLE_BRAIN_COURSE = ((5, 4.0),)
+
+HOW_THE_WHOLE_BRAIN_FIELD_FITS = (
+    "It is the first five fractions of the ten-fraction course the programme already pays for, given "
+    "to the whole brain instead of the resection bed alone; the last five go to the bed. The bed "
+    "still receives 10 x 4 Gy, the anaesthetic count does not change, and the whole brain receives "
+    "20 Gy, below the 30 Gy whole-brain equivalent dose above which survival was poorer in 105 dogs "
+    "treated with 10 x 4 Gy (PMID 41420297, ABSTRACT ONLY, so that threshold is a pointer and not a "
+    "credited figure). It covers the ventricles and the fluid spaces inside the skull, which is "
+    "where the anchoring case failed. IT DOES NOT COVER THE SPINE."
+)
+
+#: Logs of cells in the fluid spaces. Nine is a compartment with visible deposits that no operation
+#: reduced. A dog with nothing visible there on imaging is below the imaging limit, which this line
+#: puts one log under a visible mass; how far below is not measured, so it is swept.
+FLUID_BURDEN_LOGS = {"visible deposits in the fluid spaces": (9.0,),
+                     "nothing visible in the fluid spaces on imaging": (8.0, 6.0, 4.0)}
+
+
+def the_fluid_inside_the_skull_with_a_whole_brain_field() -> dict:
+    """The intracranial fluid spaces: whole-brain 5 x 4 Gy, then the tablets at each measured dose.
+
+    Reported by stratum, the stratum being what imaging shows in the fluid spaces at presentation,
+    which is observable before treatment. Within a stratum the crossover in the radiosensitivity is
+    solved and its share of the class prior is robustness."""
+    from . import full_ledger as fl
+
+    bed = biologically_effective_dose(WHOLE_BRAIN_COURSE)
+    regrown = GROWTH_PER_DAY * 6.0 / LN10
+    lo, hi = graft.ALPHA_PER_GY
+    central = (lo + hi) / 2.0
+    out = {"field": "whole brain, 5 x 4 Gy", "bed_gy": round(bed, 1),
+           "logs_removed_across_the_class_prior": (round(logs_removed(lo, WHOLE_BRAIN_COURSE), 2),
+                                                   round(logs_removed(hi, WHOLE_BRAIN_COURSE), 2)),
+           "logs_removed_at_the_central_estimate": round(logs_removed(central, WHOLE_BRAIN_COURSE), 2),
+           "how_it_fits": HOW_THE_WHOLE_BRAIN_FIELD_FITS, "rows": {}}
+    original = fl.ROUTE
+    try:
+        fl.ROUTE = "oral, systemic (the current best programme)"
+        tablets = {}
+        for mg, frac in ((100, 0.5), (150, 0.75), (200, 1.0)):
+            for share in ebe.SHARES:
+                tablets[(mg, share)] = fl.margin_with_potency_penalty(
+                    1.0, fl.LEPTOMENINGEAL, mebendazole_share=share,
+                    oral_level_multiple=dose.level_multiple(frac))
+    finally:
+        fl.ROUTE = original
+    for stratum, burdens in FLUID_BURDEN_LOGS.items():
+        for logs in burdens:
+            for (mg, share), margin in tablets.items():
+                drug_logs = max(0.0, margin) * ebe.WINDOW_DAYS / LN10
+                must = logs + regrown - drug_logs
+                crossover = must * LN10 / bed
+                out["rows"][f"{stratum}, {logs:g} logs; tablets {mg} mg/kg, cells-lost share {share}"] = {
+                    "logs_the_tablets_remove": round(drug_logs, 2),
+                    "logs_the_field_must_remove": round(max(0.0, must), 2),
+                    "alpha_needed_per_gy": round(max(0.0, crossover), 3),
+                    "reaches_zero_at_the_central_radiosensitivity":
+                        logs_removed(central, WHOLE_BRAIN_COURSE) >= must,
+                    "robustness_in_the_class_prior": _prior_above(crossover)}
+    return out
+
+
+#: Axes searched for the spinal fluid on 2026-12-31, and what each returned. Languages: English
+#: (PubMed), Japanese, Chinese, Korean (web); the three Asian-language searches returned the
+#: anchoring case and no wider-field or intrathecal treatment of this disease.
+AXES_SEARCHED_FOR_THE_FLUID = {
+    "radiation field": "SCORED above: whole brain 5 x 4 Gy inside the course already paid for.",
+    "oral dose": "SCORED above: the fluid level of the first drug rises 3.15-fold from 100 to 200 "
+                 "mg/kg, so the tablets alone reach zero in the fluid at 200 mg/kg at a cells-lost "
+                 "share of 1.0; the_dose_lever carries the harm (65% of harm priors inside the "
+                 "budget at 150 mg/kg, 22% at 200).",
+    "intrathecal injectable agent": "NOT CREDITED, FORWARD. Cytarabine with or without methotrexate "
+        "into the cisterna magna is measured as a route in dogs (one seizure in 112 dogs and 8 cats, "
+        "PMID 25041580, abstract only). No kill figure for either drug in these cells exists in any "
+        "language searched; the one treated dog (lymphoma) relapsed at 3.5 weeks (PMID 37732143).",
+    "another agent class": "NOT CREDITED. Dasatinib, 9-10 nM in two canine lines of this tumour "
+        "(PMID 29490634, read in full): a 72 h viability reading with no death readout, so by this "
+        "line's per-term rule it cannot carry depth until one is found.",
+    "spinal field": "NOT SCORED. The whole-brain field stops at the skull; the spine is covered by "
+                    "the tablets only.",
+    "still to search": "direct infusion paid once, intra-arterial, an infused non-crossing agent "
+                       "for the ultrasound sessions, a cell product that persists in the fluid.",
+}

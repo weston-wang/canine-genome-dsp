@@ -6308,3 +6308,24 @@ At the central radiosensitivity the course removes 9.1 logs and brain tissue rea
 **4. The spinal fluid is where the brain is still open**, and that is what the same dog died of. A field covering the ventricles and fluid spaces must remove 8.0 logs on the tablets alone, 49 Gy of effective dose at the central radiosensitivity and 31 to 123 Gy across the prior; with an injectable form of the first drug, 0.7 logs. The dose such a field can carry in a dog and its harm to marrow and cord are not yet read from a full paper. The nine logs assumed there is a compartment that was never debulked; a dog whose fluid carries scattered cells and no nodules starts lower, and that stratum is not yet scored.
 
 **Axes searched this pass:** radiation as depth (focal, scored; wider field, requirement computed), oral dose, immune persistence, residual-extinction. **Owed:** wider-field radiation in dogs (PMIDs 37020978, 41420297, 37322577 found, unread), injectable agents with canine intrathecal use, an infused non-crossing agent for the ultrasound route, convection-enhanced delivery as a once-paid procedure, intra-arterial delivery, CNS-capable cell products, the metabolic axis in the fluid. Languages: English this pass; the anchoring case is from a Japanese group. Japanese, Chinese and Korean searches on the fluid compartment are owed. 761 core tests pass.
+
+## 2026-12-31, later: the spinal fluid inside the skull, by what imaging shows
+
+`core/radiation_depth.the_fluid_inside_the_skull_with_a_whole_brain_field()`. The first five of the ten
+radiation sessions already paid for are given to the whole brain (5 x 4 Gy, measured in ten dogs with no
+radiation harm over a median 1,033 days, PMID 37020978, read in full; a different disease, so the field
+and its harm transfer and the effect on these cells is the class prior), the last five to the bed.
+The stratum is observable before treatment: whether deposits are visible in the fluid spaces.
+
+Radiosensitivity needed (per Gy; class prior 0.15-0.60, centre 0.375), cells-lost share 1.0 / 0.82 / 0.58:
+
+| fluid spaces on imaging | tablets 100 mg/kg | 150 mg/kg | 200 mg/kg |
+|---|---|---|---|
+| visible deposits (9 logs) | 0.67 / 0.75 / 0.75 | 0.28 / 0.44 / 0.65 | 0 / 0.10 / 0.41 |
+| nothing visible (8 logs, the ceiling) | 0.59 / 0.67 / 0.67 | 0.20 / 0.36 / 0.57 | 0 / 0.01 / 0.32 |
+| nothing visible (6 logs) | 0.42 / 0.51 / 0.51 | 0.03 / 0.19 / 0.40 | 0 / 0 / 0.16 |
+
+Reaches zero at the central radiosensitivity wherever the figure is below 0.375. The answer turns on the
+tablet dose and on how much of the first drug's effect is cell death. The harm of the higher dose is
+unchanged from the dose-lever section (65% of harm priors inside the budget at 150 mg/kg, 22% at 200).
+The field does not reach the spine. Axes searched and not searched: `AXES_SEARCHED_FOR_THE_FLUID`.

@@ -56,3 +56,28 @@ def test_the_bar_and_the_strict_reading_agree_through_the_other_two_ways():
     assert not w["b_keeps_killing_after_dosing"]["meets_it"]
     for v in w["c_a_residual_too_small_to_regrow"]["by_cell_loss"].values():
         assert v["survivors_allowed_for_a_95_percent_chance_of_no_regrowth"] < 1.0
+
+
+def test_the_whole_brain_field_is_scored_by_what_imaging_shows_and_never_reaches_the_spine():
+    r = rd.the_fluid_inside_the_skull_with_a_whole_brain_field()
+    # the field is half of the course already paid for, so it cannot remove more than that course
+    assert r["bed_gy"] == rd.biologically_effective_dose(rd.COURSE_OF_RECORD) / 2
+    assert "DOES NOT COVER THE SPINE" in r["how_it_fits"]
+    rows = r["rows"]
+    # more tablets or a smaller burden can only lower what the field must do
+    for share in (1.0, 0.82, 0.58):
+        need = [rows[f"nothing visible in the fluid spaces on imaging, {b:g} logs; tablets 150 mg/kg, "
+                     f"cells-lost share {share}"]["alpha_needed_per_gy"] for b in (8.0, 6.0, 4.0)]
+        assert need == sorted(need, reverse=True)
+    # the strata are named by an observable, and the visible-deposit stratum is the harder one
+    v = rows["visible deposits in the fluid spaces, 9 logs; tablets 150 mg/kg, cells-lost share 1.0"]
+    n = rows["nothing visible in the fluid spaces on imaging, 8 logs; tablets 150 mg/kg, cells-lost share 1.0"]
+    assert v["alpha_needed_per_gy"] > n["alpha_needed_per_gy"]
+
+
+def test_no_axis_is_credited_on_an_abstract_and_the_unsearched_axes_are_named():
+    a = rd.AXES_SEARCHED_FOR_THE_FLUID
+    assert a["intrathecal injectable agent"].startswith("NOT CREDITED")
+    assert "abstract only" in a["intrathecal injectable agent"]
+    assert "no death readout" in a["another agent class"]
+    assert "still to search" in a and "spinal field" in a
