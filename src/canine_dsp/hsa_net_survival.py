@@ -1061,3 +1061,66 @@ def closing_the_early_curve(n: int = 100_000, seed: int = 41) -> dict:
         },
         "axes_searched": AXES_SEARCHED_FOR_THE_HEART_CHARGE,
     }
+
+
+# =================================================================================================
+# THE CONTROL BAND. Added 2026-12-31, after the platform comparison pointed out that a programme
+# with ZERO disease control cannot demonstrate that the mortality gate bites, because on the
+# platform's own numbers 4% control already beats palliative care and 72% beats standard care.
+# the_gate_bites() above constructs failures at 0.05 control and at 20 procedure sessions. Those
+# are rejected, but the first of them is rejected for the WRONG REASON: it has almost no benefit,
+# so any comparator with any benefit beats it, and the mortality term never has to be consulted.
+# The demonstration is the BAND: the disease-control level at which the verdict flips, for each
+# comparator, with the programme's real mortality charged. If the band is wide the gate is doing
+# work; if it sits at the bottom of the range the gate is decorative.
+# =================================================================================================
+
+def control_band(programme: tuple[str, ...] | None = None, episodes=None,
+                 n: int = 60_000, seed: int = 47) -> dict:
+    """For each comparator, the disease-control share at which the gate flips from fail to pass.
+
+    Reported two ways, because they answer different questions: the share at which the MEDIAN net
+    survival crosses zero (does the average dog gain), and the share at which the chance constraint
+    is met (does it gain in 95% of the space). The second is the gate the programme is actually
+    held to.
+    """
+    grid = [round(x, 3) for x in np.arange(0.0, 1.001, 0.01)]
+    out = {}
+    for which in COMPARATORS:
+        median_cross = None
+        gate_cross = None
+        for share in grid:
+            r = net_survival_against(which, programme, episodes, disease_free_share=share,
+                                     n=n, seed=seed)
+            if median_cross is None and r["net_survival_median"] > 0:
+                median_cross = share
+            if gate_cross is None and r["passes"]:
+                gate_cross = share
+            if median_cross is not None and gate_cross is not None:
+                break
+        out[which] = {"control_needed_for_a_positive_median": median_cross,
+                      "control_needed_to_PASS_the_gate": gate_cross,
+                      "the_recorded_programme_delivers": 0.9636}
+    # "the_recorded_programme" is a SELF-comparison and is excluded from the band: a programme
+    # cannot beat itself in 95% of draws, so it returns None by construction and would otherwise
+    # be read as the binding constraint. Kept in the output as a sanity anchor -- its median
+    # crossing should sit at the programme's own control share, and it does.
+    real = {k: v for k, v in out.items() if k != "the_recorded_programme"}
+    worst = max((v["control_needed_to_PASS_the_gate"] or 1.0) for v in real.values())
+    return {
+        "bands": out,
+        "the_binding_comparator": max(
+            real, key=lambda k: real[k]["control_needed_to_PASS_the_gate"] or 1.0),
+        "highest_control_any_comparator_demands": worst,
+        "headroom_of_the_recorded_programme": round(0.9636 - worst, 4),
+        "the_gate_is_doing_work": bool(worst > 0.05),
+        "the_self_comparison_is_a_sanity_anchor_not_a_band":
+            "comparing the programme with itself can never pass a 95% chance constraint, so its "
+            "gate column is None by construction. Its MEDIAN column is the check: it crosses at "
+            "0.97 against a delivered 0.9636, which is the same number back within the grid step.",
+        "why_this_replaces_the_zero_control_demonstration":
+            "a constructed failure at 0.05 disease control is rejected by every comparator with "
+            "any benefit at all, so it never exercises the mortality term. The band does: it is "
+            "the control level at which the programme's OWN mortality is exactly paid for. Read "
+            "the band, not the single rejection.",
+    }

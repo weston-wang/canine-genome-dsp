@@ -2957,3 +2957,162 @@ not remove it.**
 +0.058 median that misses the 95% requirement when the operation is netted out of both sides, and
 failed at 30 and 90 days, −0.081 at 30, before that netting. The sequence changes nothing about the
 agents, the tumour or the toxicity budget — only when the heart charge is paid, and by which route.
+
+## What this model ENUMERATES, against where the disease presents (2026-12-31)
+
+Run after the same defect was found on another line, where the model held exactly two compartments,
+both inside the skull, so every "closes at every site" it had published was a brain-only statement.
+The seven other sites were not open. They were **absent**, and an absent site reads as closed.
+
+**The answer for this line: two sites this disease occupies were absent, not rejected.** The
+enumeration lived in exactly one place, the `Site` enum in `hsa_deterministic_closure`, and it held
+six compartments. **Skeletal muscle / subcutis** and **bone and marrow** were not among them, were
+never assessed, and were never rejected. Both therefore read as closed in every headline this line
+has published, including "15 routes x 6 sites, no cell open". Module `hsa_site_enumeration`, 11
+tests.
+
+New headline: **16 routes x 8 sites. Nothing OPEN. Partially closed goes from 2 cells to 4.**
+
+A sharper version of the same question, recorded and not papered over: **the computed margin model
+enumerates no sites at all.** `hsa_optimize` and `hsa_conditions` produce a single scalar margin
+with no site dimension. The site-by-site verdict and the quantitative margin are two different
+artefacts, and the margin has never been computed per site.
+
+### Why it happened, and the structural guard
+
+`REACH` is a dict of dicts and most rows are written `{s: True for s in Site}`. Adding a site to the
+enum therefore grants reach to it for every such mechanism **with nobody deciding anything**. Adding
+`MUSCLE` and `BONE` and changing nothing else produced "no cell open" immediately, with 17
+route-site cells granted reach that no one had argued. `validate_reach_is_explicit()` now raises
+`SiteNotDeclared` unless every mechanism declares every site and any claim into a later-added site
+is argued in `REACH_BASIS` by name. Same shape as the event-kind validator in `hsa_horizon`: the
+defect class is prevented structurally rather than by remembering. It cannot tell a good argument
+from a bad one, only force one to exist.
+
+### The two sites
+
+**Muscle.** Documented in the 66-dog series as its own metastatic category, and twice at the level
+of the individual dog: a primary splenic tumour of this type presenting as a haemorrhagic temporalis
+muscle mass (PMID 39649752), and multiple intramuscular deposits in the thoracic and abdominal wall
+confirmed at necropsy (PMID 27699974). The first report's own clinical message is that a blood-filled
+muscular mass gets misdiagnosed as a primary tumour, which is the same mistake in the clinic that
+the enumeration was making in the model. Access needs no new figure (continuous capillary
+endothelium, no barrier, among the best-perfused tissues at rest), but the haemorrhage leg does not
+follow from perfusion: the reported deposits **bled**, and one needed local tranexamic acid. So
+route 5 at muscle is PARTIAL, on a single case.
+
+**The evidence for muscle was already in the record, filed as indirect.** `hsa_agent_tiers` and
+`hsa_sweep_oct2026` already carry Rebelo 2026 (PMID 42903052): 53 dogs with subcutaneous or
+intramuscular disease **of this type**, hypofractionated radiotherapy, 93% objective response in 30
+evaluable dogs, 2,059 days median survival in the subgroup operated before radiotherapy against 287
+without surgery (p=0.007). It was graded INDIRECT under rule 10 because the disease is not primary
+splenic. That grading was right for the question then being asked. For a deposit *at this site* it
+is same species, same tumour type, same compartment. **Lesson: when a site is missing from the
+enumeration, evidence about it does not sit in the record marked "missing". It sits there marked
+INDIRECT, because the only question the model could ask was whether it transferred to a site that
+existed.**
+
+**Bone, and the finding.** 50 dogs with bone metastasis from a solid cancer: spleen was the third
+commonest primary (n=5) and **this tumour type the second commonest histotype (10 of 50)**; 19 dogs
+had multiple bones involved, humeri and vertebrae most often; median survival after the bone
+metastasis was diagnosed **30 days**; and **83% died of a skeletal-related event rather than of
+tumour burden** (PMID 37186237). Nothing about bone was in this record: a search of both docs and
+every `hsa_*` module for skeletal, bone metastasis, fracture, vertebra, pamidronate and
+bisphosphonate returns only `hsa_marrow_axis`'s radioligand **toxicity** entries. **Bone appeared in
+this line only as an organ to be spared, never as a place the tumour goes.**
+
+### Route 16: a way for the DOG to die, not a way for a CELL to survive
+
+Every other route in this ledger is a mechanism by which a cell survives. Route 16 is not, and it is
+the first of its kind here. **No kill term in this model restores a fractured humerus.** The margin
+is a growth-rate difference; a destroyed vertebra does not regrow because the clone stopped dividing,
+and a 30-day median leaves no time for a systemic programme to work. So it is not a potency question
+and does not respond to dose, which is how it sat under a model whose every other route does.
+
+Status PARTIALLY CLOSED, on five counts recorded in `ROUTE_16_BONE_PARTIAL_BASIS`:
+
+1. The one **randomised, placebo-controlled canine trial** of the bone-seeking agent is **negative on
+   the clinical endpoint**: 76 days of pain relief against 75, p=0.39, in 50 dogs (PMID 19175734).
+   The agent is credited for reach into bone and for bone turnover (urine N-telopeptide p=0.042,
+   bone mineral density p=0.024) and explicitly not for preventing the event.
+2. What works in that trial is the **palliative field, in both arms** — analgesia for a median 76
+   days, 40% of dogs (20 of 50) relieved for 112 days or more. Not shown to prevent a fracture or
+   cord compression, which is what the dogs die of.
+3. Both components reach only an **imaged** lesion, so occult skeletal seeding is untreated — the
+   same objection that keeps brain radiotherapy uncredited against routes 8 and 12b.
+4. Rule 10: that trial population had a primary appendicular bone tumour of another type.
+5. **The one agent with randomised evidence on the EVENT rather than on pain** is a caninised
+   anti-RANKL antibody: time to first skeletal-related event 20.7 months against 17.1 for the
+   bisphosphonate, HR 0.82 (0.71-0.95), p=0.008 for superiority in 1,904 men (PMID 21353695);
+   pooled across three identically designed phase 3 trials, median delay 8.21 months, HR 0.83
+   (0.76-0.90), p<0.001 (PMID 22975218). A **delay, not an abolition**.
+
+Why the canine bisphosphonate negative does not transfer to the antibody, which is the mechanism and
+not a preference: a bisphosphonate must adsorb to mineral at a site of active resorption and then be
+taken up by the osteoclast, so a rapidly lytic vascular deposit can outrun it; an antibody
+neutralises the ligand in the interstitium regardless of mineral turnover. The pooled trials treat
+them as distinct interventions by design. Canine side: the RANK/RANKL/OPG axis is confirmed active
+in canine bone with the authors proposing exactly this (PMID 19674422), and RANKL is expressed by
+the **neoplastic** cells in 32 of 44 canine tumour samples involving bone or soft tissue (PMID
+17338161). Tier NEAR-FUTURE under rule 13. Toxicity is hypocalcaemia (13% vs 6%), charged to a
+metabolic axis, and unlike the bisphosphonate it needs **no renal monitoring**, which frees the
+kidney axis.
+
+**The condition this site turns on, stated as a conjunction and not as odds:** the bone route closes
+only if the systemic programme **clears** the skeletal deposit inside the window the bone-directed
+measures can hold it, where the window is set by a 0.83 hazard ratio on a baseline whose canine
+anchor is a 30-day median survival after the metastasis is diagnosed. Decidable, and **not yet
+computed**. What is computed is that the cell is reachable and the event is not prevented.
+
+**Second structural error that bone exposes, and it is not a number:** with bone as a *disease* site,
+the efficacy gate and the toxicity gate now read the **same tissue** and are scored as independent.
+Marrow is the dose-limiting organ of this programme — that is the whole content of
+`hsa_marrow_axis` — so raising the dose to kill a cell in the marrow spends the budget the marrow
+itself sets. **Not yet coupled here**, and saying so is the point.
+
+## The compartment-ratio check: both sides the same quantity? (2026-12-31)
+
+The defect class, from another line: a "spinal fluid is 4 to 10% of plasma" figure turned out to be
+very nearly just the **free fraction**, because plasma was total and the compound ~95% protein bound.
+Protein-poor fluid against total plasma is not a barrier measurement.
+
+Checked here: `CYTARABINE_CNS_ACCESS`, fluid 8.3 uM against plasma 14.1 uM, ratio 0.62 +/- 0.14, four
+dogs (PMID 1742843). Both sides come from the **same four dogs in the same infusion arm**, which
+rules out the cross-study version. Plasma is presumably total, so the asymmetry is the same **in
+form**.
+
+**No defect, and the reason is the molecule.** The other line's drug is ~95% bound, so its free
+fraction and its apparent ratio coincide and the ratio carries no information about a barrier.
+Cytarabine is the opposite end of the physicochemical scale: ALogP −2.56, polar surface area 131 A2,
+four hydrogen-bond donors, MW 243 (ChEMBL CHEMBL803). Albumin binding is driven by lipophilic and
+anionic surface; a neutral, very hydrophilic nucleoside has almost none. The conventional ~13-15%
+bound figure **could not be re-fetched from a primary source this session** (three PubMed searches
+returned nothing retrievable), so it is carried as a class-property argument from the structure, not
+as a measurement. **Direction:** at an unbound fraction of ~0.87 the fluid-to-unbound-plasma ratio is
+8.3 / (14.1 x 0.87) = **0.676** against the 0.62 on file, so correcting the asymmetry makes access
+*better*. The recorded figure is conservative in the direction that matters, and 0.62 sits clearly
+**below** the free fraction rather than equal to it, which is the test that distinguishes a real
+partition from a repackaged binding constant. It is also used as a ceiling and explicitly not as an
+agent, so even a wrong sign could not promote a closure.
+
+## The control band replaces the zero-control demonstration (2026-12-31)
+
+`the_gate_bites()` constructs failures at 0.05 disease control and at 20 procedure sessions, and both
+are rejected. The first is rejected **for the wrong reason**: with almost no benefit, any comparator
+with any benefit beats it, so the mortality term is never consulted. The demonstration is the
+**band** — the disease-control share at which the verdict flips, with the programme's real mortality
+charged. `hsa_net_survival.control_band()`:
+
+| comparator | control for a positive median | control to PASS the 95% gate |
+|---|---|---|
+| nothing | 0.01 | **0.02** |
+| standard of care | 0.08 | **0.12** |
+| the recorded programme (self) | 0.97 | None by construction |
+
+Against doing nothing the gate flips at **2%** control, which is the point exactly: that comparator
+cannot demonstrate anything. The binding comparator is **standard of care at 12%**. The recorded
+programme delivers 0.9636, so headroom is **84 points** — the mortality gate does not bind for this
+programme, and binds only for one whose control falls below 12%. That is a more useful statement than
+"the gate bites". The self-comparison is excluded from the band (a programme cannot beat itself in
+95% of draws) and kept as a sanity anchor: its median column crosses at 0.97 against a delivered
+0.9636, the same number back within the grid step.

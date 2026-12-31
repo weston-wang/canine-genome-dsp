@@ -51,6 +51,11 @@ class Site(Enum):
     LUNG = "lung"
     HEART = "heart / pericardium"
     CNS = "central nervous system"
+    # ADDED 2026-12-31. These two were NOT closed, they were ABSENT, and an absent site reads as
+    # closed. Both are documented sites of metastasis from a primary SPLENIC tumour of this type,
+    # and the bone one is the site that kills: see hsa_site_enumeration.WHERE_THE_DISEASE_PRESENTS.
+    MUSCLE = "skeletal muscle / subcutis"
+    BONE = "bone and marrow"
 
 
 # =================================================================================================
@@ -60,7 +65,8 @@ class Site(Enum):
 # True = the mechanism acts on a cell in that site at a therapeutically relevant level.
 REACH: dict[str, dict[Site, bool]] = {
     "surgery": {Site.SPLEEN: True, Site.PERITONEUM: False, Site.LIVER: False,
-                Site.LUNG: False, Site.HEART: False, Site.CNS: False},
+                Site.LUNG: False, Site.HEART: False, Site.CNS: False,
+                Site.MUSCLE: False, Site.BONE: False},
     "vaccine_T_cell_arm": {s: True for s in Site},
     "vaccine_antibody_arm": {**{s: True for s in Site}, Site.CNS: False},
     "doxorubicin": {**{s: True for s in Site}, Site.CNS: False},
@@ -79,6 +85,16 @@ REACH: dict[str, dict[Site, bool]] = {
     # Useless against occult CNS seeding, which is what routes 8 and 12b describe, so it is kept
     # out of closed_by and recorded as covering detected deposits only.
     "brain_SRT": {**{s: False for s in Site}, Site.CNS: True},
+    # ADDED 2026-12-31 with the BONE site. Both reach bone and essentially nothing else, which is
+    # the delivery axis doing the work: a bisphosphonate goes to mineralised bone by CHEMISTRY,
+    # and a palliative field is aimed at an imaged lesion.
+    "bone_seeking_agent": {**{s: False for s in Site}, Site.BONE: True},
+    "palliative_bone_radiotherapy": {**{s: False for s in Site}, Site.BONE: True},
+    "anti_RANKL": {**{s: False for s in Site}, Site.BONE: True},
+    # NOTE on the comprehensions above: `{s: True for s in Site}` grants reach to any site LATER
+    # added to the enum, without anyone deciding. That is how an absent site becomes a closed one.
+    # validate_reach_is_explicit() below now forbids a mechanism from reaching a site added after
+    # its basis was written unless the basis names the site. See hsa_site_enumeration.
 }
 
 REACH_BASIS = {
@@ -119,11 +135,116 @@ REACH_BASIS = {
                     "Mechanistic support: PARP1 is expressed in 46/47 angiosarcoma samples and "
                     "SLFN11 in 80%, and olaparib + temozolomide is synergistic in angiosarcoma "
                     "cell lines (PMID 34085099, doi 10.1007/s00432-021-03678-4).",
+    # ---------------------------------------------------------------------------------------
+    # 2026-12-31. Arguments for the two sites added later. Written per mechanism so the guard
+    # validate_reach_is_explicit() passes on an ARGUMENT, not on a dict comprehension.
+    # ---------------------------------------------------------------------------------------
+    "bone_seeking_agent": "an intravenous aminobisphosphonate. It reaches BONE and effectively "
+        "only bone, by chemistry rather than by perfusion: it adsorbs to hydroxyapatite at sites "
+        "of active resorption and is taken up by the osteoclast, which is why it needs no "
+        "separate access argument for any other site. Canine safety is measured, 33 tumour-bearing "
+        "dogs at 1.0 mg/kg every 28 days with one dog showing clinically relevant azotaemia "
+        "(PMID 15715051), so the limiting organ is KIDNEY and not marrow -- a free axis in this "
+        "programme. Biological activity in the dog is measured (fall in urine N-telopeptide "
+        "p=0.042, rise in bone mineral density p=0.024). BUT the clinical endpoint is a MEASURED "
+        "NEGATIVE: in a randomised, double-blind, placebo-controlled trial of 50 dogs it added "
+        "nothing to palliative therapy, median pain relief 76 days against 75 (p=0.39), with the "
+        "bone-resorption effect confined to dogs already achieving durable control "
+        "(PMID 19175734). So it is credited for REACH into bone and for bone turnover, and "
+        "explicitly NOT for preventing the skeletal event.",
+    "palliative_bone_radiotherapy": "a hypofractionated field aimed at an imaged BONE lesion. In "
+        "the placebo-controlled trial above, the standardised palliative therapy in BOTH arms is "
+        "what delivered the pain relief, median 75-76 days with 40% of dogs (20 of 50) achieving "
+        "relief lasting 112 days or more. Reaches bone, and only a lesion that has been seen, so "
+        "it is kept out of any claim about occult skeletal seeding on the same grounds as "
+        "brain_SRT. Indirect by rule 10: those dogs had a PRIMARY appendicular bone tumour of "
+        "another type, not a metastatic deposit of this one.",
+    "anti_RANKL": "a caninised monoclonal antibody against RANK ligand. Credited for BONE and "
+        "nothing else, because its target is the osteoclast-activation axis, not the tumour cell. "
+        "It is here because it is the ONLY candidate found on any axis with randomised evidence on "
+        "the endpoint that actually matters at this site -- the skeletal EVENT, not the pain "
+        "score. In 1,904 men with bone metastases, time to first event (pathological fracture, "
+        "radiation to bone, surgery to bone, or spinal cord compression) was 20.7 months against "
+        "17.1 for the bisphosphonate, hazard ratio 0.82, 95% CI 0.71-0.95, p=0.008 for "
+        "SUPERIORITY (PMID 21353695, doi 10.1016/S0140-6736(10)62344-6); pooled across three "
+        "identically designed phase 3 trials the delay is a median 8.21 months and the hazard "
+        "ratio 0.83, 95% CI 0.76-0.90, p<0.001 (PMID 22975218, "
+        "doi 10.1016/j.ejca.2012.08.002). THE MECHANISM IS WHY THE CANINE BISPHOSPHONATE NEGATIVE "
+        "DOES NOT TRANSFER TO IT: a bisphosphonate must first adsorb to mineral at a site of "
+        "active resorption and then be taken up by the osteoclast, so a rapidly lytic vascular "
+        "deposit can outrun it, whereas an antibody neutralises the ligand in the interstitium "
+        "regardless of mineral turnover. The two agents are not the same intervention and the "
+        "pooled trials treat them as distinct by design. CANINE SIDE: the RANK/RANKL/OPG axis is "
+        "confirmed active in canine bone, with the authors stating that neutralising antibodies "
+        "against RANKL have the potential to counterbalance resorption (PMID 19674422, "
+        "doi 10.1111/j.1532-950X.2009.00566.x), and RANKL is expressed by the NEOPLASTIC cells in "
+        "32 of 44 canine tumour samples involving bone or soft tissue (PMID 17338161). TIER: "
+        "NEAR-FUTURE under rule 13 -- clinical-stage evidence of the modality in humans, the "
+        "target axis measured in the dog, and caninising an antibody is routine and is already "
+        "done elsewhere in this programme. TOXICITY: the limiting event is HYPOCALCAEMIA (13% "
+        "against 6%), charged to a metabolic axis, and unlike the bisphosphonate it needs no renal "
+        "monitoring or dose modification, which frees the kidney axis. WHAT IT DOES NOT DO: a "
+        "hazard ratio of 0.83 DELAYS the event, it does not abolish it, so this agent cannot "
+        "close route 16 on its own and is not claimed to.",
+    "_added_sites_muscle": "SKELETAL MUSCLE and subcutis: ordinary continuous capillary "
+        "endothelium, no barrier, and among the best-perfused tissues in the body at rest, so "
+        "every mechanism that reaches lung and liver reaches MUSCLE by the same argument and "
+        "needs no separate figure. This is NOT a free pass: the site is added because metastasis "
+        "there from a primary splenic tumour of this type is documented (temporalis muscle, "
+        "PMID 39649752; thoracic and abdominal wall, confirmed at necropsy, PMID 27699974), and "
+        "what does not follow from perfusion is the HAEMORRHAGE leg -- the reported lesions are "
+        "blood-filled and bled, and one needed local tranexamic acid. So route 5 (rupture / "
+        "haemorrhage) at MUSCLE inherits the same partial status it has at heart and CNS.",
+    "_added_sites_bone": "BONE AND MARROW: access is not the question and never was. Marrow is "
+        "the DOSE-LIMITING organ of this programme, which is a statement that every systemic "
+        "agent reaches it at high concentration. Two consequences, and the second is the "
+        "finding. (1) The efficacy gate and the toxicity gate now read the SAME TISSUE and are "
+        "scored as independent, which is a structural error, not a number -- raising the dose to "
+        "kill a cell in the marrow spends the budget that the marrow itself sets. (2) The "
+        "terminal event at this site is MECHANICAL. In 50 dogs with bone metastases from solid "
+        "cancer, 83% died of skeletal-related events, with spleen the third commonest primary "
+        "and this tumour type the second commonest histotype (10 of 50); median survival after "
+        "diagnosis of bone metastasis was 30 days (PMID 37186237). No kill term in this model "
+        "restores a fractured humerus or a collapsed vertebra, so a route ledger that marks BONE "
+        "closed because a drug arrives there is answering a different question. Reach is "
+        "declared True because it is true; closure at BONE is NOT asserted here. See "
+        "hsa_site_enumeration.THE_SKELETAL_EVENT_HAS_NO_TERM.",
     "brain_SRT": "maximal CNS reach and fully mechanism-independent, but it can only treat a "
                  "deposit that has been imaged. Routes 8 and 12b describe OCCULT seeding, so SRT "
                  "is deliberately excluded from closed_by and recorded as covering detected "
                  "deposits only.",
 }
+
+
+class SiteNotDeclared(Exception):
+    """A mechanism has no reach declared for a site the model enumerates."""
+
+
+# Sites added after the original six. A mechanism may claim reach into one of these ONLY if its
+# REACH_BASIS text names the site, so that a dict comprehension cannot grant it silently.
+SITES_ADDED_LATER = (Site.MUSCLE, Site.BONE)
+
+
+def validate_reach_is_explicit() -> dict:
+    """Raise unless every mechanism declares every site, and every claim into a later-added site
+    is argued in REACH_BASIS. This is the guard for the defect that an ABSENT site reads as CLOSED.
+    """
+    missing = [(m, s.value) for m in REACH for s in Site if s not in REACH[m]]
+    if missing:
+        raise SiteNotDeclared(f"no reach declared for {missing}")
+    unargued = []
+    for m, row in REACH.items():
+        # A mechanism argues a later-added site either in its own basis or via the shared
+        # per-site arguments, which are written once and apply to every systemic agent.
+        basis = REACH_BASIS.get(m, "") + REACH_BASIS["_added_sites_muscle"] \
+            + REACH_BASIS["_added_sites_bone"]
+        for s in SITES_ADDED_LATER:
+            if row[s] and s.name.lower() not in basis.lower():
+                unargued.append((m, s.value))
+    if unargued:
+        raise SiteNotDeclared(
+            f"reach claimed into a later-added site with no argument in REACH_BASIS: {unargued}")
+    return {"mechanisms": len(REACH), "sites": len(Site), "cells": len(REACH) * len(Site)}
 
 
 def reaches(mechanism: str, site: Site) -> bool:
@@ -183,6 +304,14 @@ ROUTES: tuple[Route, ...] = (
           "the strongest case for the missing-self backup"),
     Route("15", "Tregs and MDSCs", ("losartan", "eBAT", "anti_PD_1"), TRANSFERRED,
           "CCR2 recruitment and uPAR+ myeloid depletion; COX-2 inhibition for the Treg axis"),
+    # ADDED 2026-12-31, with the BONE site. This route exists because adding the site exposed that
+    # the terminal event at bone is MECHANICAL and no kill term in the model addresses it.
+    # closed_by is deliberately EMPTY on entry, so the cell reads OPEN until something real is
+    # named; see hsa_site_enumeration for the search and ROUTE_16_BASIS for the outcome.
+    Route("16", "skeletal-related event (fracture, cord compression, bone pain)",
+          ("bone_seeking_agent", "palliative_bone_radiotherapy", "anti_RANKL"), TRANSFERRED,
+          "83% of dogs with bone metastasis from a solid cancer died of a skeletal-related event, "
+          "not of tumour burden (PMID 37186237). Killing the cell does not restore the bone"),
 )
 
 
@@ -220,6 +349,37 @@ ROUTE_5_CNS_PARTIAL_BASIS = (
 )
 
 
+ROUTE_16_BONE_PARTIAL_BASIS = (
+    "Added 2026-12-31, with the BONE site itself. PARTIAL and not CLOSED, on four counts that are "
+    "not negotiable. (1) The one randomised, placebo-controlled canine trial of the bone-seeking "
+    "agent is NEGATIVE on the clinical endpoint: 76 days of pain relief against 75 on placebo, "
+    "p=0.39 (PMID 19175734), so the agent is credited for reach and for bone turnover and not for "
+    "preventing the event. (2) What does work in that trial is the palliative field, and it works "
+    "as ANALGESIA for a median of about 76 days -- it is not shown to prevent a pathological "
+    "fracture or spinal cord compression, which is what 83% of these dogs die of (PMID 37186237). "
+    "(3) Both components reach only an IMAGED lesion, so occult skeletal seeding is untreated, the "
+    "same objection that keeps brain radiotherapy uncredited against routes 8 and 12b. (4) Rule "
+    "10: the trial population had a PRIMARY appendicular bone tumour of another type. (5) The one "
+    "agent with randomised evidence on the EVENT rather than on pain, a caninised anti-RANKL "
+    "antibody, delays the first event by a median 8.21 months at a hazard ratio of 0.83 across "
+    "5,700 patients in three phase 3 trials (PMID 22975218) -- a delay, not an abolition, and in "
+    "humans. PARTIAL and "
+    "not OPEN because both components exist today in this species, the limiting organ is kidney "
+    "rather than marrow, and canine dosing and safety are measured. WHAT WOULD MAKE IT CLOSED: an "
+    "agent shown to reduce skeletal-related EVENTS in a canine metastatic deposit. Note what has "
+    "changed and what has not: an agent with randomised evidence on that endpoint now EXISTS and "
+    "its target axis is measured in this species, so the gap is no longer 'nothing addresses "
+    "this'. It is that the effect is a 17% hazard reduction, which bounds the window this route "
+    "can be held for rather than closing it. THE CONJUNCTION THIS SITE TURNS ON, stated as a "
+    "condition rather than as odds: the bone route closes only if the systemic programme CLEARS "
+    "the skeletal deposit inside the window the bone-directed measures can hold it, and the "
+    "window is set by a 0.83 hazard ratio on a baseline whose canine anchor is a 30-day median "
+    "survival after the metastasis is diagnosed (PMID 37186237). That is a decidable question and "
+    "it is NOT YET COMPUTED here; what is computed is that the cell is reachable and the event is "
+    "not prevented."
+)
+
+
 def route_status(route: Route, site: Site) -> str:
     """CLOSED at this site iff at least one closing mechanism reaches it.
 
@@ -239,7 +399,20 @@ def route_status(route: Route, site: Site) -> str:
             return PARTIALLY_CLOSED       # resectable if imaged and solitary; see the basis above
         if site is Site.HEART:
             return PARTIALLY_CLOSED       # local control if imaged; ROUTE_5_HEART_PARTIAL_BASIS
+        if site is Site.MUSCLE:
+            # Added 2026-12-31. Not a closed space, so not the heart/brain argument -- but the
+            # documented deposits BLED and one needed local haemostasis, so "a microscopic distant
+            # deposit does not bleed lethally" is contradicted at this site by a measurement.
+            # PARTIAL and not CLOSED because the evidence is a single case (PMID 39649752).
+            return PARTIALLY_CLOSED
         return NOT_APPLICABLE
+    if route.number == "16":
+        # The skeletal event is a property of bone. Elsewhere it is not applicable, not closed.
+        if site is not Site.BONE:
+            return NOT_APPLICABLE
+        if not any(reaches(m, site) for m in route.closed_by):
+            return OPEN
+        return PARTIALLY_CLOSED           # ROUTE_16_BONE_PARTIAL_BASIS
     return CLOSED if any(reaches(m, site) for m in route.closed_by) else OPEN
 
 

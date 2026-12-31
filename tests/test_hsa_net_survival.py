@@ -317,3 +317,31 @@ def test_the_axes_searched_are_recorded_and_the_sequence_is_the_one_that_works()
                       "formulation and dose"}
     assert "This is the one that works" in a["sequence"]
     assert ns.THE_CLOSING_SEQUENCE["tier"].startswith("EXISTS-TODAY")
+
+
+# --- the control band (added 2026-12-31) ---------------------------------------------------
+
+def test_the_control_band_shows_the_nothing_comparator_cannot_demonstrate_the_gate():
+    """Against doing nothing the gate flips at a tiny amount of disease control, so a programme
+    constructed with ZERO control is rejected without the mortality term ever being consulted."""
+    b = ns.control_band(n=20_000)
+    assert b["bands"]["nothing"]["control_needed_to_PASS_the_gate"] <= 0.05
+
+
+def test_the_binding_comparator_is_standard_of_care_and_the_band_is_real():
+    b = ns.control_band(n=20_000)
+    assert b["the_binding_comparator"] == "standard_of_care"
+    needed = b["bands"]["standard_of_care"]["control_needed_to_PASS_the_gate"]
+    assert 0.05 < needed < 0.5
+    assert b["the_gate_is_doing_work"] is True
+    assert b["headroom_of_the_recorded_programme"] > 0
+
+
+def test_the_self_comparison_is_excluded_from_the_band():
+    """A programme cannot beat itself in 95% of draws, so including it would read as binding."""
+    b = ns.control_band(n=20_000)
+    assert b["bands"]["the_recorded_programme"]["control_needed_to_PASS_the_gate"] is None
+    assert b["the_binding_comparator"] != "the_recorded_programme"
+    # the median column is the sanity anchor: it should return the programme's own share
+    assert b["bands"]["the_recorded_programme"][
+        "control_needed_for_a_positive_median"] >= 0.96
