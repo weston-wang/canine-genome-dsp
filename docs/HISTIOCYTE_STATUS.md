@@ -6174,7 +6174,7 @@ No row reaches zero at any share. The dominant unknown on the strict reading is 
 
 ---
 
-## 2027-01-01 00:10 UTC. Audit of every brain row against the commit history
+## 2026-12-31 23:10 UTC. Audit of every brain row against the commit history
 
 Wes: "Go over each row of the brain site again, because the original repo worked hard closing all of those. I'm worried you missed the history there and fabricated something." An audit of the record, not new modelling. Method: `full_ledger.ledger()` was executed at each of the 70 commits from fb154e9 to the tip and every change of mark diffed; before fb154e9 the marks were read from `availability_tiers.PROGRAM_A_ROUTES`, `deterministic_closure` and the commit messages. Two independent witnesses: `docs/the_closed_ledger.html` (October) and `docs/flow/published_2026-12-31_1723.html`.
 
