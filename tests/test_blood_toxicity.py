@@ -72,5 +72,62 @@ def test_a_harm_is_charged_to_the_organ_it_injured_and_not_to_its_mechanism():
     by_key = {h.key: h for h in T.HARMS}
     assert by_key["liver_harm_cytarabine_infusion"].organ is T.Organ.LIVER
     assert by_key["marrow_harm_cytarabine_infusion_severe"].organ is T.Organ.MARROW
-    assert by_key["bladder_harm_cyclophosphamide_one_day"].organ is T.Organ.BLADDER
+    assert by_key["bladder_harm_cyclophosphamide_divided_over_three_days"].organ is T.Organ.BLADDER
     assert by_key["heart_failure_doxorubicin"].organ is T.Organ.HEART
+
+
+def test_every_agent_that_carries_a_kill_also_carries_a_harm():
+    """A NEW DEFECT CLASS, from a line that reversed its own headline on it: an agent can be
+    charged NOTHING AT ALL because no harm figure was ever sought. Its infused killer cells
+    carried almost the whole programme with no harm entry, and the figures were in the SAME PAPER
+    as the kill, toxicity being that trial's primary endpoint. Charged, treatment mortality went
+    from 0.8% to 13% and the programme fell behind standard care. This test makes the suite fail
+    where a harm is absent, rather than letting absent read as zero."""
+    charged = {h.agent for h in T.all_harms()}
+    missing = [a.key for a in CATALOGUE if a.key not in charged]
+    assert not missing, (
+        f"these agents are in the catalogue and carry no harm at all: {missing}. An absent harm "
+        "figure is not a harmless agent. Source one, or give the agent its delivery class's "
+        "assumption and say so in code.")
+
+
+def test_no_harm_figure_in_the_ledger_is_left_unread():
+    """Three times on this line a figure has sat in the model and been read by nothing, each time
+    standing in for a maximal assumption. The only harm entries allowed to be unread are the
+    disease's own harms at presentation, which are the state the dog starts in rather than
+    anything the treatment does."""
+    unread = set(T.harms_the_budget_never_reads())
+    allowed = {"anaemia_at_presentation", "thrombocytopenia_at_presentation",
+               "neutropenia_at_presentation", "neutropenia_at_presentation_high_cohort",
+               "pancytopenia_myeloid", "systemic_cost_of_the_intravitreal_route"}
+    assert unread <= allowed, f"harm figures nothing reads: {sorted(unread - allowed)}"
+
+
+def test_a_harm_count_of_none_in_n_is_carried_as_a_bound_and_not_as_zero():
+    """`no event in n dogs` is a rate that cannot be excluded, not a zero. Worked out on this line
+    for efficacy counts; it applies to harm counts identically."""
+    key = "bladder_harm_cyclophosphamide_divided_over_three_days"
+    assert LEDGER.entry(key).k == 0
+    assert LEDGER.for_a_verdict(key) > 0.0, "a zero count must not be read as no risk"
+    assert LEDGER.for_a_verdict(key) < 0.10
+
+
+def test_the_alternative_schedules_are_reported_rather_than_deleted():
+    rows = T.the_schedules_not_chosen()
+    assert rows
+    by_agent = {}
+    for agent, _what, alternative, _chosen_key, chosen in rows:
+        by_agent.setdefault(agent, []).append((alternative, chosen))
+    # the bladder schedule chosen must be the better one, which is the whole point of recording it
+    for alternative, chosen in by_agent["cyclophosphamide"]:
+        assert chosen < alternative
+
+
+def test_the_flattering_half_of_a_disagreement_is_not_taken():
+    """Two canine series disagree about whether a slower infusion lowers the anthracycline's heart
+    harm. The line uses the 494-dog series, which found NO association and gives the higher
+    figure, rather than the 133-dog series that gives the lower one."""
+    chosen = [h for h in T.all_harms() if h.agent == "doxorubicin"][0]
+    assert chosen.key == "heart_failure_doxorubicin"
+    assert (LEDGER.for_a_verdict("heart_failure_doxorubicin")
+            > LEDGER.for_a_verdict("heart_failure_doxorubicin_given_over_an_hour"))

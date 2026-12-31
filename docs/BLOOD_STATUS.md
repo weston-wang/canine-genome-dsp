@@ -793,3 +793,66 @@ ten more years of life; the reachable form is no recurrence for the rest of the 
 this line the two statements coincide, because at 0.1645/day a remission held for ten years
 allows fewer than one surviving cell. The transplant evidence is read at four years, which is
 what its series followed: every dog alive past two years was alive past four.
+
+## B.11 Nothing is charged zero because nobody looked (2026-12-31)
+
+A line of this project reversed its own headline on a defect this line had too: **an agent can be
+charged nothing at all because no harm figure was ever sought.** Its infused killer cells carried
+almost the whole programme's depth with no harm entry, and the figures were in the *same paper*
+as the kill, toxicity being that trial's primary endpoint. Charged, treatment mortality went from
+0.8% to 13% and the programme fell behind standard care.
+
+Here the same check found that **the three class assumptions written an hour earlier were read by
+nothing.** Writing the guard is not running the guard; writing a class assumption is not charging
+it. Every one of the twenty agents now carries a harm, charged to a named organ, and the suite
+fails where one does not — absent no longer reads as zero. Also wired: the intrathecal seizure
+figure (1 of 112 dogs), and the transplant's own deaths.
+
+A second check: no HARM or MORTALITY entry in the ledger may be unread. The only ones allowed to
+be are the disease's harms at presentation, which are the state the dog starts in rather than
+anything the treatment does.
+
+### Choosing the schedule, and not taking the flattering half of a disagreement
+
+The alternatives are recorded rather than deleted, so what was not chosen is visible:
+
+| agent | schedule chosen | its cost | alternative | that cost |
+|---|---|---|---|---|
+| alkylating agent | dose divided over three days | **0.023** | one day, no diuretic | 0.139 |
+| alkylating agent | dose divided over three days | **0.023** | one day, with furosemide | 0.056 |
+| anthracycline | the 494-dog series' figure | **0.154** | the 133-dog one-hour-infusion series | 0.045 |
+| eye agent | the intensive induction | **0.864** | seven injections in all | 0.230 |
+
+The bladder choice takes the better schedule, because 0 of 57 at the same total dose with the
+remission rate holding is strictly dominant. **The heart choice takes the worse figure on
+purpose**: the 494-dog series found no association between infusion duration and clinical
+cardiotoxicity, so the two series disagree, and using the lower one would be choosing the
+flattering half of a real disagreement. The eye figure is read at its intensive end because the
+schedule has not been chosen yet and choosing it is the dose search's job.
+
+A zero count is carried as a bound, never as zero: 0 of 57 reads as 2.3%, not nothing. That was
+worked out on this line for efficacy counts and applies to harm counts identically.
+
+### The gate, with everything charged
+
+| organ | the backbone | everything today | everything, near-future included |
+|---|---|---|---|
+| marrow | 0.504 | **0.886** | **0.951** |
+| immune defence | — | **0.811** | **0.964** |
+| gut | — | 0.654 | 0.654 |
+| eye | — | — | **0.982** |
+| liver | — | 0.154 | 0.447 |
+| heart | 0.154 | 0.154 | 0.154 |
+| whole body | 0.041 | 0.041 | 0.041 |
+| nerves | — | 0.039 | 0.039 |
+| bladder | 0.023 | 0.023 | 0.023 |
+
+**So "give everything" is not an answer on this line, and that is now a measured statement rather
+than a caution.** Against a one-in-three serious-event budget over the whole course, the maximal
+programme injures the marrow in 95% of dogs and immune defence in 96%. Even the four-drug backbone
+alone is over, at 0.504 in the marrow. Three of the four heaviest organs are carried by agents on
+a class assumption rather than a measurement, which is where the next sourcing pass should go.
+
+What this does **not** yet say is which smaller programme fits. That is the dose search, and it is
+the next module: the loads are linear in dose and so is the kill, so it is a constrained
+optimisation and not a search over combinations.

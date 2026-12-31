@@ -132,10 +132,15 @@ HARMS = (
          Exposure.ONCE_PER_COURSE, Denominator.DOGS,
          "A transaminase rise is hepatocellular injury, charged to the liver and not to the "
          "marrow, so that the liver's own budget sees it."),
-    Harm("cyclophosphamide", Organ.BLADDER, "bladder_harm_cyclophosphamide_one_day",
+    Harm("cyclophosphamide", Organ.BLADDER, "bladder_harm_cyclophosphamide_divided_over_three_days",
          Exposure.ONCE_PER_COURSE, Denominator.DOGS,
          "Acrolein, the drug's metabolite, is concentrated in the urine and injures the bladder "
-         "lining. The organ injured is downstream of the route of excretion, not of the target."),
+         "lining. The organ injured is downstream of the route of excretion, not of the target. "
+         "THE SCHEDULE IS THE DIVIDED ONE and this is the figure that goes with it: the same total "
+         "dose spread over three days gave sterile haemorrhagic cystitis in NONE of 57 dogs with "
+         "no diuretic, against 24 of 219 given it in one day, with the remission rate holding at "
+         "47 of 57. The one-day figures stay in the ledger as what the alternative schedules cost "
+         "and are read by `the_schedules_not_chosen()`, not left as figures nothing consults."),
     Harm("vincristine", Organ.MARROW, "hospitalised_on_the_four_drug_backbone",
          Exposure.ONCE_PER_COURSE, Denominator.DOGS,
          "Neutropenia was the dose-limiting toxicosis for every drug in that protocol, and "
@@ -143,11 +148,98 @@ HARMS = (
     Harm("asparaginase_peg", Organ.WHOLE_BODY, "hypersensitivity_asparaginase_weekly",
          Exposure.ONCE_PER_COURSE, Denominator.DOGS,
          "A reaction to a foreign protein is systemic, not an injury to one organ."),
+    Harm("cytarabine_intrathecal", Organ.NERVE, "seizure_after_intrathecal_cytarabine",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "A seizure after an injection into the spinal fluid is an injury to the nervous system, "
+         "not to the marrow the drug otherwise costs. The lowest serious-harm rate of any delivery "
+         "route on this line, and the reason the spinal fluid is reachable at all."),
     Harm("intravitreal_antifolate", Organ.EYE, "local_eye_harm_rate",
          Exposure.ONCE_PER_COURSE, Denominator.EYES,
          "An injection into the eye injures the eye. The rate is set by the schedule, which is "
          "what makes this the clearest dose-response on the line."),
 )
+
+#: Agents with no canine harm figure of their own, each given the class assumption its delivery
+#: route earns, charged to the organ that class injures. Written out agent by agent rather than
+#: generated, so that the reader can see which organ each one is charged to and object to it.
+#: Before this existed, every one of these contributed NOTHING to the budget, which is the most
+#: generous assumption available: an unmeasured side-effect rate is never swept flat, because a
+#: flat prior is generous rather than neutral.
+_CLASS = "class_serious_harm_systemic_agent"
+_CELLS = "class_serious_harm_cell_therapy"
+BY_CLASS_ASSUMPTION = (
+    Harm("prednisolone", Organ.MARROW, _CLASS, Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "A glucocorticoid's harms are many and mostly not marrow, but the budget organ it shares "
+         "with the rest of the backbone is the one that gates, and no canine count exists for "
+         "this disease."),
+    Harm("bcl2_blockade", Organ.MARROW, _CLASS, Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "Blocking the survival protein kills platelets along with blasts; the marrow is where "
+         "that is paid."),
+    Harm("kinase_inhibitor_receptor", Organ.MARROW, _CLASS, Exposure.ONCE_PER_COURSE,
+         Denominator.DOGS, "Charged to the marrow as a systemic agent; the canine label's own "
+         "harms are gastrointestinal and hepatic, which would spread the load rather than "
+         "concentrate it, so this is the unflattering assignment."),
+    Harm("azacitidine", Organ.MARROW, _CLASS, Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "A hypomethylating agent's dose-limiting harm is myelosuppression in every species it "
+         "has been given in."),
+    Harm("anti_cd20_antibody", Organ.IMMUNE_DEFENCE, _CLASS, Exposure.ONCE_PER_COURSE,
+         Denominator.DOGS, "Depleting a whole B-cell compartment costs the ability to make "
+         "antibody, which is an immune-defence cost and not a marrow one."),
+    Harm("cd47_blockade", Organ.MARROW, _CLASS, Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "The signal being blocked is displayed on red cells as well as blasts, so anaemia is the "
+         "expected harm and the marrow is where it is charged."),
+    Harm("checkpoint_pdl1", Organ.IMMUNE_DEFENCE, _CLASS, Exposure.ONCE_PER_COURSE,
+         Denominator.DOGS, "Taking a brake off T cells costs self-tolerance, which is an immune "
+         "harm; it can land in any organ, and charging it to the immune axis rather than guessing "
+         "an organ is the honest placement."),
+    Harm("anti_cd45_radioantibody", Organ.LIVER, "class_serious_harm_targeted_radionuclide",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "The organ the canine dose-finding study found failing: liver failure above 405 "
+         "microcuries per kilogram. A threshold is not a rate, which is why the rate is a class "
+         "assumption while the ORGAN is measured."),
+    Harm("tbi_conditioning", Organ.MARROW, _CELLS, Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "Whole-body irradiation in this protocol exists to empty the marrow, so the marrow is "
+         "where its harm is charged. Its cost is inside the transplant series' own events, which "
+         "is why it takes the cell-therapy figure and not a second one."),
+    Harm("allogeneic_graft", Organ.IMMUNE_DEFENCE, _CELLS, Exposure.ONCE_PER_COURSE,
+         Denominator.DOGS,
+         "Graft-versus-host disease and the immunosuppression given to prevent it are both costs "
+         "to immune defence. The deaths are charged separately, in DEATHS, because a reduced dose "
+         "cannot undo a death."),
+    Harm("car_t_b_lineage", Organ.IMMUNE_DEFENCE, _CELLS, Exposure.ONCE_PER_COURSE,
+         Denominator.DOGS, "Cytokine release and the loss of the normal compartment the receptor "
+         "also recognises are both immune costs."),
+    Harm("car_t_t_lineage", Organ.IMMUNE_DEFENCE, _CELLS, Exposure.ONCE_PER_COURSE,
+         Denominator.DOGS, "As above, and worse for a T-lineage target, because the product "
+         "recognises the cells that would clear an infection."),
+    Harm("nk_cells", Organ.IMMUNE_DEFENCE, _CELLS, Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "An infused effector population, charged like the others on its axis."),
+)
+
+#: The schedules this line did NOT choose, kept so that the alternatives are visible rather than
+#: deleted. A figure in the ledger that nothing reads is the fault this line has hit three times.
+SCHEDULES_NOT_CHOSEN = (
+    ("cyclophosphamide", "bladder_harm_cyclophosphamide_one_day",
+     "the whole dose in one day with no diuretic"),
+    ("cyclophosphamide", "bladder_harm_cyclophosphamide_one_day_with_furosemide",
+     "the whole dose in one day with furosemide"),
+    ("doxorubicin", "heart_failure_doxorubicin_given_over_an_hour",
+     "given as a one-hour infusion rather than a bolus"),
+    ("intravitreal_antifolate", "local_eye_harm_rate_milder_series",
+     "seven injections in all rather than the intensive induction"),
+)
+
+
+def the_schedules_not_chosen(mode: str = "conservative") -> tuple:
+    """What each alternative schedule would have cost, beside what the chosen one costs. The
+    point is that an alternative is REPORTED rather than silently absent -- and on the bladder the
+    alternative is worse by a factor of about three, which is the line's clearest case of delivery
+    rather than drug choice deciding a budget."""
+    get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
+    chosen = {h.agent: h.key for h in HARMS}
+    return tuple((agent, what, get(key), chosen.get(agent), get(chosen[agent]))
+                 for agent, key, what in SCHEDULES_NOT_CHOSEN if agent in chosen)
+
 
 #: Deaths, with their own denominators and their own conditions. A death is not a harm with a
 #: bigger number: a reduced dose cannot undo it, so it is never averaged into an organ load.
@@ -159,12 +251,23 @@ DEATHS = (
      "marrow_harm_cytarabine_infusion_severe",
      "CONDITIONAL. The 8.5% is the chance of dying ONCE ALREADY FEBRILE AND NEUTROPENIC, so it is "
      "multiplied by the chance of reaching that state and never charged to every dog."),
+    ("allogeneic_graft", "death_from_the_transplant_itself", None,
+     "Two deaths in fifteen dogs, BOTH in dogs not in remission at transplant. For a dog grafted "
+     "in first remission the series records none, so the figure used is that group's rule-of-"
+     "three bound, 3 of 9 = 33%, which is far worse than 2 in 15: conditioning costs the "
+     "programme here rather than flattering it."),
     ("allogeneic_graft", "graft_not_sustained", None,
      "Graft failure is not in itself a death, and the transplant series' own two deaths in fifteen "
      "dogs were both in dogs NOT in remission at transplant; for a dog grafted in first remission "
      "the series records none. Listed here so that the conditioning is on the face of the record "
      "rather than in a footnote."),
 )
+
+
+def all_harms() -> tuple:
+    """Every harm that enters the budget: the measured ones and the class assumptions alike. Kept
+    as one function so that no caller can read the measured half and miss the other."""
+    return HARMS + BY_CLASS_ASSUMPTION
 
 
 def organ_loads(regimen: Regimen, course_days: Optional[float] = None,
@@ -174,7 +277,7 @@ def organ_loads(regimen: Regimen, course_days: Optional[float] = None,
         course_days = LEDGER.value("course_days_measured_backbone")
     keys = {a.key for a in regimen.agents}
     out = {}
-    for h in HARMS:
+    for h in all_harms():
         if h.agent not in keys:
             continue
         out.setdefault(h.organ, []).append((h.agent, h.key, h.share(course_days, mode)))
@@ -206,10 +309,30 @@ def agents_with_no_harm_figure() -> tuple:
     return tuple(a.key for a in CATALOGUE if a.key not in have)
 
 
+def agents_on_a_class_assumption() -> tuple:
+    """Agents whose only harm figure is a class assumption. Separate from the list above because
+    the two say different things: one is a gap in the record, the other is a stated assumption
+    standing in the gap. A programme leaning on these cannot be called cheap."""
+    return tuple(h.agent for h in BY_CLASS_ASSUMPTION)
+
+
+def harms_the_budget_never_reads() -> tuple:
+    """Every HARM or MORTALITY entry in the ledger that no harm in this module points at and that
+    is not recorded as an alternative schedule. Three times on this line a figure has sat in the
+    model and been read by nothing, each time standing in for a maximal assumption, so this is
+    checked rather than remembered."""
+    pointed = {h.key for h in all_harms()}
+    pointed |= {key for _agent, key, _what in SCHEDULES_NOT_CHOSEN}
+    pointed |= {key for _who, key, _cond, _why in DEATHS}
+    pointed |= {cond for _who, _key, cond, _why in DEATHS if cond}
+    return tuple(k for k, e in LEDGER._entries.items()
+                 if e.role in (Role.HARM, Role.MORTALITY) and k not in pointed)
+
+
 def exposure_census() -> dict:
     """Every harm by what its rate is per."""
     out = {e: [] for e in Exposure}
-    for h in HARMS:
+    for h in all_harms():
         out[h.exposure].append(h.key)
     return {k: tuple(v) for k, v in out.items()}
 
@@ -227,13 +350,13 @@ _MUST_SAY = {
 _DENOMINATOR_SAYS = {Denominator.DOGS: "dogs", Denominator.EYES: "eyes"}
 
 
-def exposure_agrees_with_the_ledger(harms=HARMS) -> tuple:
+def exposure_agrees_with_the_ledger(harms=None) -> tuple:
     """Every harm whose declared exposure or denominator its ledger unit does not bear out.
     Returns the disagreements; a caller that wants a hard stop raises on a non-empty result.
     Takes the harm set as an argument so that a test can plant a fault and see this fail -- a
     guard with no such case cannot be told from one whose pattern matches nothing."""
     bad = []
-    for h in harms:
+    for h in (all_harms() if harms is None else harms):
         unit = LEDGER.entry(h.key).unit
         if _MUST_SAY[h.exposure] not in unit:
             bad.append((h.key, "exposure", h.exposure.name, unit))
