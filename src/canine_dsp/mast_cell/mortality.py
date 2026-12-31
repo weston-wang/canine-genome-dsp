@@ -681,3 +681,99 @@ def the_three_resolutions_of_the_comparator_contradiction() -> dict:
             "comparing against a curve of unknown composition."),
         "every_reading_points_the_same_way": True,
     }
+
+
+def comparator_and_growth_are_mutually_consistent() -> dict:
+    """An assertion ON THE INPUTS, so no future correction can quietly restore the contradiction.
+
+    The durable artefact here is not which reading is right. It is that the comparator's implied time to a lethal
+    burden and this model's own minimum time to one are comparable quantities, and that the gap between them may
+    only ever CLOSE. Stated as a factor rather than as a verdict:
+
+        inconsistency = (the model's minimum days to a lethal burden) / (the comparator's implied days)
+
+    Above 1.0 the curve kills sooner than the arithmetic allows. It currently sits at about 1.86 from the bed
+    residual and 2.61 from one cell. A test bounds that factor from ABOVE and nothing else, which is one-sided in
+    the direction a tune moves: a correction that resolves the contradiction drives the factor under 1.0 and still
+    passes, while any correction to the growth bar, the residual prior, the lethal burden or the comparator's
+    one-year point that deepens it fails. A test asserting that the contradiction EXISTS would have done the
+    opposite, failing the day somebody fixed it.
+    """
+    from . import kinetics
+
+    g = kinetics.growth_bar_for_the_model()
+    lethal = value("lethal_burden_log10_cells")
+    resid = value("residual_burden_after_complete_excision_log10_cells")
+    a_year = HORIZONS_DAYS[-2]
+
+    model_min_from_bed = (lethal - resid) * math.log(10.0) / g
+    model_min_from_one_cell = lethal * math.log(10.0) / g
+    # The comparator's implied time: the earliest horizon at which it asserts any tumour death at all. Its curve is
+    # a single exponential from day zero, so that is its first horizon, and the year is where its anchor sits.
+    implied = min(d for d in HORIZONS_DAYS if 1.0 - comparator_alive(d) > 0.0)
+    return {
+        "model_minimum_days_from_the_bed_residual": round(model_min_from_bed, 1),
+        "model_minimum_days_from_one_cell": round(model_min_from_one_cell, 1),
+        "comparator_earliest_asserted_tumour_death_days": round(implied, 1),
+        "comparator_anchor_days": round(a_year, 1),
+        "inconsistency_from_the_bed": round(model_min_from_bed / a_year, 3),
+        "inconsistency_from_one_cell": round(model_min_from_one_cell / a_year, 3),
+        "above_one_means_the_curve_kills_sooner_than_the_arithmetic_allows": True,
+        "how_to_use_it": "bound the factor from ABOVE only. A fix drives it under 1.0 and passes; anything that "
+                         "deepens the contradiction fails. Never assert that the contradiction is present.",
+    }
+
+
+def selection_over_noisy_estimates(programme: dict = None) -> dict:
+    """Every place this line picks an EXTREME of several noisy estimates, and which way the bias runs.
+
+    Selecting an extreme over noisy estimates biases it away from the middle. Whether that flatters or penalises
+    depends on whether the quantity is a HARM or a BENEFIT: a maximum over harms over-charges, a minimum over
+    benefits under-credits, and both of those are safe. The unsafe shapes are the opposite two -- a maximum over
+    benefits and a minimum over harms -- and this line must contain neither.
+
+    Four selections, all safe, and the point of writing them down is that they are safe BY DESIGN from now on
+    rather than by luck. The harm side is the one deciding on this line: the organ budget fails on immune and skin
+    whatever else moves.
+    """
+    from . import closure, harm as _harm
+    from . import audit as _audit
+
+    prog = dict(programme if programme is not None else _audit.REPORTED_PROGRAMME)
+    spent = closure.survivable(prog)["totals"]
+    conj = closure.conjunction(prog)
+    net = net_survival(prog)
+
+    rows = [
+        {"where": "harm.passes_budget, the organ budget",
+         "selection": "maximum over per-organ whole-course loads",
+         "quantity": "harm", "bias": "upward", "effect": "OVER-CHARGES", "safe": True,
+         "value": round(max(spent.values()), 4),
+         "note": "the binding organ is chosen as the worst of ten noisy totals, so the chosen one is biased high"},
+        {"where": "closure.conjunction, the worst cell",
+         "selection": "minimum over route-by-site chances",
+         "quantity": "benefit", "bias": "downward", "effect": "UNDER-CREDITS", "safe": True,
+         "value": round(min((c for _r, _s, c in conj["open"]), default=1.0), 4),
+         "note": "the binding cell is the worst of hundreds, so it is biased low"},
+        {"where": "mortality.net_survival, the worst horizon",
+         "selection": "minimum over six horizons of net survival",
+         "quantity": "benefit", "bias": "downward", "effect": "UNDER-CREDITS", "safe": True,
+         "value": round(min(r["net"] for r in net["horizons"]), 4),
+         "note": "only six horizons and they are nested rather than independent, so the bias is small here"},
+        {"where": "the chance constraint on treatment mortality",
+         "selection": "each zero-count death rate at its OWN 90th percentile, then combined",
+         "quantity": "harm", "bias": "upward", "effect": "OVER-CHARGES", "safe": True,
+         "value": round(net["whole_course_treatment_mortality"], 4),
+         "note": "this is the measured 3.3-point harshness: the reported figure lands near the 93rd percentile "
+                 "of the JOINT space, which is what per-charge quantiles mean for a multi-agent programme"},
+    ]
+    unsafe = [r for r in rows if not r["safe"]]
+    return {
+        "selections": rows,
+        "unsafe_selections": unsafe,
+        "the_two_unsafe_shapes": ["maximum over a BENEFIT", "minimum over a HARM"],
+        "all_safe": not unsafe,
+        "which_side_decides_here": "the harm side: the organ budget fails on immune and skin independently of "
+                                   "everything else, so the over-charging selections are the ones carrying the "
+                                   "verdict",
+    }

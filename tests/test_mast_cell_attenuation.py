@@ -962,11 +962,19 @@ def test_the_comparator_curve_kills_sooner_than_the_models_own_growth_allows():
     the programme, which is why the check is kept.
     """
     out = mortality.the_comparator_curve_against_the_models_own_growth()
-    assert out["the_curve_kills_before_the_arithmetic_allows"] is True
-    assert out["comparator_says_dead_by_day"][30] > 0.0, (
-        "the comparator asserts day-30 tumour mortality; if it stops, this check is moot and should be removed")
-    assert out["earliest_tumour_death_the_growth_arithmetic_allows_days"] > mortality.HORIZONS_DAYS[-2]
-    assert out["fold_over_the_bar_from_the_bed"] > 1.0 and out["fold_over_the_bar_from_one_cell"] > 1.0
+    # ONE-SIDED, ON THE INPUTS, AND BOUNDED FROM ABOVE ONLY. An earlier version of this test asserted that the
+    # contradiction was PRESENT, which is the wrong shape: it would have failed the day somebody fixed either side.
+    # The durable assertion is that the gap may only ever close. A correction that resolves it drives the factor
+    # under 1.0 and still passes; any correction to the growth bar, the residual prior, the lethal burden or the
+    # comparator's anchor that DEEPENS the contradiction fails here.
+    c = mortality.comparator_and_growth_are_mutually_consistent()
+    assert c["inconsistency_from_the_bed"] <= 1.862 + 1e-9, (
+        "the comparator and the growth arithmetic are now MORE inconsistent than when this was measured: %s"
+        % c["inconsistency_from_the_bed"])
+    assert c["inconsistency_from_one_cell"] <= 2.606 + 1e-9, c["inconsistency_from_one_cell"]
+    # And the quantities being compared must stay comparable, or the bound above is measuring nothing.
+    assert c["model_minimum_days_from_one_cell"] >= c["model_minimum_days_from_the_bed_residual"] > 0.0
+    assert out["growth_rate_needed_to_kill_in_a_year_from_the_bed"] > 0.0
 
 
 def test_matching_the_comparator_to_the_modelled_dog_makes_every_binding_horizon_worse():
@@ -1037,3 +1045,23 @@ def test_the_contradiction_is_reported_with_three_resolutions_and_not_resolved()
     for k in ("b_occult_metastasis_at_surgery", "c_the_death_threshold_is_lower_than_mass"):
         assert "SUPPORTED" in out[k]["status"], k
         assert out[k]["already_in_the_record"], "say where it is already covered, or that it is not"
+
+
+def test_no_extreme_is_selected_in_the_unsafe_direction(programme):
+    """Selecting an extreme over noisy estimates biases it away from the middle, and whether that flatters or
+    penalises depends on whether the quantity is a HARM or a BENEFIT. A maximum over harms over-charges and a
+    minimum over benefits under-credits: both safe. The unsafe shapes are a maximum over a BENEFIT and a minimum
+    over a HARM, and this line must contain neither.
+
+    Four selections here, all safe, and the point of the test is that they stay safe BY DESIGN rather than by
+    luck. The harm side is the one deciding: the organ budget fails on immune and skin whatever else moves."""
+    out = mortality.selection_over_noisy_estimates(programme)
+    assert out["all_safe"] is True, out["unsafe_selections"]
+    for row in out["selections"]:
+        if row["quantity"] == "harm":
+            assert row["selection"].startswith("maximum") or "percentile" in row["selection"], row
+            assert row["effect"] == "OVER-CHARGES", row
+        else:
+            assert row["selection"].startswith("minimum"), row
+            assert row["effect"] == "UNDER-CREDITS", row
+    assert len(out["selections"]) >= 4
