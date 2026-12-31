@@ -4222,3 +4222,11 @@ the point, because the next reader would otherwise form it again.
 **What was wrong was a label of mine.** `hsa_distant_credit`, written earlier tonight, called that
 constant "the macrophage activator's hazard ratio". The figure was right and my description of it was
 not. Corrected in place, with a test.
+
+**A guard this line wrote fired on this line's own new code, the same night.** The grade-reader
+census counts every code path that reads a grade field; `hsa_monotone_inputs.monotone()` is a fifth,
+filtering that module's own input census by direction. Audited rather than waved through: it is a
+reporting filter over a census this line wrote **about** its priors, reading no model input and
+entering no margin, so re-grading any row leaves every output byte-identical. Count 3 → 4 → 5, each
+addition audited and each still a tally or a filter. The guard behaving this way — catching new code
+written hours after it — is the thing the earlier sweeps could not do.

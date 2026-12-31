@@ -60,7 +60,9 @@ CONSUMERS = {
     # WHERE_THE_DISEASE_PRESENTS on status_before to count the sites that were ABSENT. It is a
     # TALLY like the other three and discounts nothing, so the headline finding below stands --
     # but see THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT, which this guard MISSED.
-    "readers_of_any_grade_field_in_41_modules": 4,
+    "readers_of_any_grade_field_in_41_modules": 5,   # 3 -> 4 -> 5, each addition audited and
+                                                    # each still a tally or a filter
+
     "the_three": (
         "hsa_routes.py:487 -- groups the eight conditions by their status field to produce "
         "conditions_by_grade. A TALLY. Changing a status changes which bucket it is counted in "
@@ -70,6 +72,14 @@ CONSUMERS = {
         "what is listed as unanswered; it does not enter any margin.",
         "hsa_citation_audit.py:254 -- counts records whose status begins 'THE DEFECT'. A TALLY, "
         "and my own, added tonight.",
+        "hsa_site_enumeration.py:225 -- a tally over the site rows' status fields.",
+        "hsa_monotone_inputs.py:280 -- FIFTH READER, 2026-12-31, caught by this module's own guard "
+        "firing on the same night the reader was written, which is the behaviour the guard exists "
+        "for. monotone() filters the input census by its direction_on_the_verdict field to answer "
+        "'which inputs are monotone and which way'. A REPORTING FILTER over a census this line "
+        "wrote about itself; it reads no model input and enters no margin. Audited rather than "
+        "waved through: re-grade any row's direction and every model output is byte-identical, "
+        "because the census is a description of the priors and not one of them.",
     ),
     "readers_that_discount_a_number_on_the_strength_of_a_grade": 0,
     "the_finding": "no grade on this line is consumed arithmetically. Every number that enters "

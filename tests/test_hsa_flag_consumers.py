@@ -47,6 +47,11 @@ def test_the_three_readers_are_still_the_only_ones():
     read through a named function rather than by a string subscript. A false positive and a false
     negative in one run: a grep for a SYNTAX is not a census of CONSUMERS. See
     hsa_flag_consumers.THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT.
+
+    2026-12-31, later: a FIFTH appeared and the guard fired on the same night the reader was
+    written, which is what it is for. hsa_monotone_inputs.monotone() filters that module's
+    own input census by direction_on_the_verdict. Audited: a reporting filter over a census
+    this line wrote about itself, reading no model input and entering no margin. Count 5.
     """
     pat = re.compile(r"""\[["'](?:grade|status|tier|direction|basis|provenance)""")
     hits = [f"{p.name}:{i}" for p in sorted(SRC.glob("hsa_*.py"))
