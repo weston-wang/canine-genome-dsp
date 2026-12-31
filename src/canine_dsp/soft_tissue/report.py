@@ -31,11 +31,10 @@ N = 6000
 RECOMMENDED = cl.Programme(
     "recommended",
     "a planned wide excision with the bed read during the operation, or the whole muscle taken "
-    "inside its fascia where no width is available, then full-course radiation with the bed warmed "
-    "during it, daily tablets, the anthracycline, a checkpoint antibody, a vessel vaccine and "
-    "killer cells",
+    "inside its fascia where no width is available, then full-course radiation, daily tablets, the "
+    "anthracycline, a checkpoint antibody, a vessel vaccine and killer cells",
     ("planned_wide_excision", "compartmental_excision", "intra_operative_bed_reading",
-     "definitive_radiation", "heat_with_radiation", "metronomic_oral_chemotherapy", "anthracycline",
+     "definitive_radiation", "metronomic_oral_chemotherapy", "anthracycline",
      "checkpoint_antibody", "tumour_vessel_vaccine", "killer_cell_transfer"),
     note="best against spread of the 108 combinations that pass both gates, at a worst organ load "
          "that stays inside the budget in most of the swept space, 22 anaesthetic or sedation "
@@ -260,6 +259,8 @@ def the_corner(n: int = 12000) -> dict[str, object]:
 
 def headline() -> dict[str, object]:
     """The conjunction at the state that decides the answer, plus the two gates."""
+    from . import guards as gd
+    gd.every_guard()   # the answer is not produced unless every guard has run on this catalogue
     hardest = cl.State("III", INTACT, cl.NO_ROOM)
     easiest = cl.State("I", INTACT, cl.ROOM_FOR_A_MARGIN)
     return {

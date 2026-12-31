@@ -249,7 +249,10 @@ _CATALOGUE: list[Agent] = [
           (LOCAL_COMPARTMENT,), (BED_ONLY,),
           CONVERTER, "residual_after_a_clear_bed_reading",
           "YYYYYYYYY-Y--------" + _X,
-          (),
+          (Harm(SKIN_AND_WOUND, WOUND_BREAKDOWN,
+                "bed_reading_extended_resection_complication",
+                note="more tissue taken in the dog whose bed reads positive; it costs no separate "
+                     "anaesthetic because it happens inside the operation already being charged"),),
           0, ("holt2015", "ye2021", "cabon2016"),
           "residual was classified in 14 of 15 dogs; of the 10 with no signal none recurred beyond a "
           "year, and of the 5 with a signal 4 had tumour confirmed in the bed",
@@ -676,6 +679,21 @@ EFFECTORS = {
 }
 
 
+CHANGES_NO_NUMBER = {
+    "heat_with_radiation": (
+        "Its randomised canine trial, 122 dogs of this group, compares a HIGH thermal dose against "
+        "a LOW one and every dog in both arms was heated, so nothing in it measures heat against no "
+        "heat; its primary endpoint missed at p=0.28 and the 2.3-fold comes from the multivariable "
+        "model. Converting a dose-response among heated dogs into what heat adds to radiation alone "
+        "needs an assumed shape for that response, which is an assumption and not a measurement, so "
+        "this element carries NO CREDIT. It is kept in the catalogue because the trial is real and "
+        "its reading matters, and it is barred from every programme and from the search space, "
+        "because an element credited nothing and charged toxicity makes any programme holding it "
+        "strictly worse. Until 2026-12-31 it was in the recommended programme, where it cost 0.044 "
+        "on the organ that binds the budget and bought nothing."),
+}
+
+
 def counters_audit() -> dict[str, object]:
     """No element may be exempted from EVERY route that defeats its mechanism.
 
@@ -747,13 +765,37 @@ def effector_audit() -> dict[str, object]:
         if not rec.defeats:
             raise ValueError(f"{name} is a stratum route set against no way of killing")
     missing = [m for m, r in rows.items() if not r["has_a_route_against_it"]]
+    if missing:
+        # THIS ARM DID NOT RAISE until 2026-12-31. It computed the fault, named it in the returned
+        # dict and in a "reading" that said it "is reported as a hole in the enumeration", and let
+        # the caller carry on. Both arms of this guard describe the same defect from opposite ends,
+        # and only the reverse arm refused anything. Empty on this catalogue, so nothing in the
+        # answer moves; the guard simply would not have caught it.
+        raise ValueError(
+            f"these killing mechanisms have no route against them: {missing}. Nothing in the "
+            "enumeration can take that way of killing away from the programme, which is almost "
+            "never true of a real tumour, so the ledger is incomplete rather than the programme "
+            "strong")
     uncovered = [k for k in AGENTS if not any(k in v for v in EFFECTORS.values())]
+    if uncovered:
+        raise ValueError(
+            f"these elements carry no declared killing mechanism: {uncovered}. An element outside "
+            "EFFECTORS is scored for its kill and exempt from the audit that checks a route exists "
+            "against the way it kills")
+    thin = sorted(m for m, r in rows.items() if len(r["routes_that_defeat_it"]) == 1)
     return {"mechanisms": rows, "mechanisms_with_no_route_against_them": missing,
+            "mechanisms_with_only_one_route_against_them": thin,
+            "thin_reading": (
+                "reported, not refused. Two mechanisms have a single route against them, the "
+                "macrophage and natural-killer arms, and that is a consequence of splitting the "
+                "immune tag into four: before the split one tag stood for three mechanisms and "
+                "every immune element looked well covered. A single route is the thinnest part of "
+                "this ledger and the place a missing escape would hide"),
             "routes_that_defeat_no_element": defeat_nothing,
             "and_are_declared_as_describing_a_state": {
                 n: ROUTES_THAT_DESCRIBE_A_STATE[n] for n in defeat_nothing},
             "elements_not_assigned_to_a_mechanism": uncovered,
             "reading": (
-                "a mechanism with no route against it would mean the ledger cannot take that way of "
-                "killing away from the programme. Where that happens it is reported as a hole in "
-                "the enumeration")}
+                "a mechanism with no route against it means the ledger cannot take that way of "
+                "killing away from the programme, and an element outside EFFECTORS is exempt from "
+                "that check. Both now RAISE. Each is empty on this catalogue")}

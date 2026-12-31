@@ -7,14 +7,18 @@ recorded and wired to nothing, two verdicts sharing one mark, a stale count in a
 from __future__ import annotations
 
 import ast
+import contextlib
+import inspect
 import dataclasses
 import pathlib
 import re
+import textwrap
 
 import numpy as np
 import pytest
 
 from canine_dsp.soft_tissue import agents as ag
+from canine_dsp.soft_tissue import guards as gd
 from canine_dsp.soft_tissue import closure as cl
 from canine_dsp.soft_tissue import evidence as ev
 from canine_dsp.soft_tissue import report as rp
@@ -315,17 +319,28 @@ def test_no_depth_of_kill_comes_from_a_response_rate():
 
 
 def test_a_response_rate_feeding_an_effect_would_raise():
-    """The guard has to bite, not merely be present: point an element's effect at a figure whose
-    note describes a response and the audit must refuse it."""
+    """The guard bites where it now READS: the element's declared readout kind.
+
+    This test used to plant the fault in a figure's NOTE, because the guard decided by matching
+    words against the note. That is the wrong half to read: a response rate named without one of
+    those words passed, and a recurrence figure whose note discussed response was flagged though
+    the pairing was correct. The prose path survives as a REPORT, asserted below, and deciding on
+    it is what this line stopped doing.
+    """
+    with _patched(cl.READOUT, "platinum_beads", cl.PROPORTION_RESPONDED):
+        with pytest.raises(ValueError, match="response rate"):
+            cl.calibration_audit()
+    assert cl.calibration_audit()["no_effect_is_taken_from_a_response_rate"] is True
+
     real = ev.FIGURES["residual_after_platinum_beads"]
     ev.FIGURES["residual_after_platinum_beads"] = ev.replace(
         real, note="7 of 10 showed a complete response")
     try:
-        with pytest.raises(ValueError, match="response"):
-            cl.calibration_audit()
+        reported = cl.calibration_audit()["where_the_wording_disagrees_with_the_declaration"]
+        assert any("platinum_beads" in r for r in reported), (
+            "prose that disagrees with the declaration is worth re-reading, so it is reported")
     finally:
         ev.FIGURES["residual_after_platinum_beads"] = real
-    assert cl.calibration_audit()["no_effect_is_taken_from_a_response_rate"] is True
 
 
 def test_the_calibrated_agents_carry_the_spread_result_and_not_the_local_one():
@@ -704,3 +719,215 @@ def test_the_horizon_is_the_same_goal_read_at_a_reachable_point():
     assert "rest of the dog's life" in why
     assert "3.28" in why
     assert 3650 not in sv.CURVE_DAYS
+
+
+# --- the guard family: a caller, a declared field, and a case proving each one bites -------------
+
+@contextlib.contextmanager
+def _patched(holder, key, value):
+    """Plant a fault in a module-level table and put it back."""
+    had = key in holder
+    before = holder.get(key)
+    holder[key] = value
+    try:
+        yield
+    finally:
+        if had:
+            holder[key] = before
+        else:
+            del holder[key]
+
+
+@contextlib.contextmanager
+def _removed(holder, key):
+    before = holder.pop(key)
+    try:
+        yield
+    finally:
+        holder[key] = before
+
+
+def test_every_guard_is_in_the_registry_so_none_can_be_written_without_a_caller():
+    """Discovered by AST, not by a list someone maintains: a new guard must be wired in."""
+    found = set()
+    for path in sorted((REPO / "src/canine_dsp/soft_tissue").glob("*.py")):
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            raises = any(isinstance(x, ast.Raise) for x in ast.walk(node))
+            named = ("audit" in node.name or "are_declared" in node.name
+                     or "are_consumed" in node.name)
+            if raises and named and not node.name.startswith("_"):
+                found.add(node.name)
+    missing = sorted(found - set(gd.GUARDS))
+    assert not missing, (
+        f"these guards raise on a fault and are not in guards.GUARDS, so nothing in the scoring "
+        f"path runs them: {missing}. A guard with no caller passes everything, which is "
+        f"indistinguishable from a guard that works")
+    assert set(gd.WHAT_EACH_ONE_REFUSES) == set(gd.GUARDS)
+
+
+def test_the_answer_cannot_be_produced_without_running_every_guard():
+    source = (REPO / "src/canine_dsp/soft_tissue/report.py").read_text()
+    head = source[source.index("def headline()"):]
+    assert "every_guard()" in head[:900], (
+        "headline() is the function that produces the answer; it has to run the guards first")
+    assert gd.every_guard().keys() == gd.GUARDS.keys()
+
+
+def test_a_grade_guard_bites_on_a_human_figure_called_measured():
+    name = next(n for n, f in ev.FIGURES.items() if f.entity == ev.HUMAN_SAME_GROUP)
+    planted = dataclasses.replace(ev.FIGURES[name], grade=ev.MEASURED)
+    with _patched(ev.FIGURES, name, planted):
+        with pytest.raises(ValueError, match="graded as measured"):
+            ev.audit_grades()
+
+
+def test_the_entity_guard_bites_when_one_tissue_type_stands_for_the_group():
+    key = next(k for k in ag.AGENT_ORDER
+               if ag.agent(k).effect and ev.figure(ag.agent(k).effect).entity == ev.GROUP
+               and k not in ev.SITE_SCOPED_EFFECT)
+    name = ag.agent(key).effect
+    planted = dataclasses.replace(ev.FIGURES[name], entity="one tissue type only")
+    with _patched(ev.FIGURES, name, planted):
+        with pytest.raises(ValueError):
+            ev.entities_are_consumed()
+
+
+def test_the_bundling_guard_bites_on_an_undeclared_row():
+    row = st.SITE_ORDER[0]
+    with _removed(st.BARRIER_ARGUMENTS, row):
+        with pytest.raises(ValueError, match="single or bundled"):
+            st.bundling_audit()
+
+
+def test_the_effector_guard_bites_on_a_mechanism_with_no_route_against_it():
+    with _patched(ag.EFFECTORS, "a mechanism nothing can escape", ("planned_wide_excision",)):
+        with _patched(ag.AGENTS, "planned_wide_excision",
+                      dataclasses.replace(ag.AGENTS["planned_wide_excision"],
+                                          depends_on=("a dependency no route defeats",))):
+            with pytest.raises(ValueError):
+                ag.effector_audit()
+
+
+def test_the_counters_guard_bites_when_an_element_is_exempt_from_every_route_against_it():
+    key = next(k for k, a in ag.AGENTS.items() if a.counters)
+    agent = ag.AGENTS[key]
+    against = tuple((r.name, "planted") for r in rt.ROUTE_ORDER
+                    if any(d in agent.depends_on for d in rt.ROUTES[r].defeats))
+    with _patched(ag.AGENTS, key, dataclasses.replace(agent, counters=against)):
+        with pytest.raises(ValueError):
+            ag.counters_audit()
+
+
+def test_the_calibration_guard_bites_on_a_response_readout_and_on_an_unknown_one():
+    key = "planned_wide_excision"
+    with _patched(cl.READOUT, key, cl.PROPORTION_RESPONDED):
+        with pytest.raises(ValueError, match="response rate"):
+            cl.calibration_audit()
+    with _patched(cl.READOUT, key, "something nobody declared"):
+        with pytest.raises(ValueError, match="not one of the kinds"):
+            cl.calibration_audit()
+
+
+def test_the_readout_guard_bites_on_an_element_with_no_declared_readout():
+    with _removed(cl.READOUT, "anthracycline"):
+        with pytest.raises(ValueError, match="no readout type"):
+            cl.readout_audit()
+
+
+def test_the_window_guard_bites_on_an_element_charged_over_no_window():
+    with _removed(tx.COURSE_DAYS, "anthracycline"):
+        with pytest.raises(ValueError, match="no declared window"):
+            tx.windows_are_declared()
+
+
+def test_the_charge_guard_bites_on_a_harm_whose_unit_contradicts_its_flag():
+    key = next(k for k, a in ag.AGENTS.items() if a.harms)
+    agent = ag.AGENTS[key]
+    harm = agent.harms[0]
+    planted = dataclasses.replace(harm, chronic=not harm.chronic)
+    with _patched(ag.AGENTS, key, dataclasses.replace(agent, harms=(planted,) + agent.harms[1:])):
+        with pytest.raises(ValueError):
+            tx.charges_are_declared()
+
+
+def test_no_guard_decides_on_wording():
+    """The declared-field rule, checked by AST rather than by substring.
+
+    The first version of this test searched the function's source text for "RESPONSE_WORDS" and
+    failed on the COMMENT that explains why the words are no longer read, which is the very fault
+    it exists to forbid, one level up. Names are read from the parse tree instead.
+    """
+    cal = ast.parse(textwrap.dedent(inspect.getsource(cl.calibration_audit))).body[0]
+    names = {n.id for n in ast.walk(cal) if isinstance(n, ast.Name)}
+    assert "READOUT" in names, "calibration_audit must read the declared readout"
+    assert "RESPONSE_WORDS" not in names, (
+        "calibration_audit must not decide on words in a figure's note; the word scan belongs in "
+        "the reported cross-check, which does not raise")
+    scan = ast.parse(textwrap.dedent(inspect.getsource(cl._wording_disagrees))).body[0]
+    assert not [n for n in ast.walk(scan) if isinstance(n, ast.Raise)], (
+        "the prose cross-check reports and never raises")
+
+
+def test_the_inert_element_guard_bites_on_an_element_that_changes_nothing():
+    """Planted by CONSTRUCTION, not by name: an element whose ratio is removed moves no figure."""
+    key = "electrochemotherapy"
+    real = cl.local_ratios
+    try:
+        cl.local_ratios = lambda elements, grade, rng, n: {
+            k: v for k, v in real(elements, grade, rng, n) .items() if k != key}
+        with pytest.raises(ValueError, match="change no number"):
+            gd.elements_change_a_number(120)
+    finally:
+        cl.local_ratios = real
+
+
+def test_the_sweep_guard_bites_on_a_typed_bound():
+    """Planted in a temporary module, so no literal in THIS file can be read as a declaration."""
+    import tempfile
+    pkg = REPO / "src/canine_dsp/soft_tissue"
+    planted = pkg / ("zz_planted_%s.py" % "sweep")
+    planted.write_text("def f(rng, n):\n    return rng.uniform(0.37, 0.61, n)\n")
+    try:
+        with pytest.raises(ValueError, match="declared range"):
+            gd.sweep_bounds_are_declared()
+    finally:
+        planted.unlink()
+    assert gd.sweep_bounds_are_declared()["every_sweep_names_its_range"] is True
+
+
+def test_the_anthracycline_is_a_prior_not_a_measurement():
+    """Two nulls in 39 and 41 dogs exclude almost nothing, so the range is wide and declared."""
+    lo, hi = cl.ANTHRACYCLINE_PRIOR
+    assert lo <= 1.0 <= hi, "the prior is centred on no effect"
+    assert hi - lo > 0.5, (
+        "this was rng.uniform(0.95, 1.05), which asserts the effect is known to five per cent; the "
+        "evidence is two null results whose power to detect a halving was 12 per cent")
+    at_the_ends = []
+    for ratio in (lo, hi):
+        state = cl.State("I", cl.INTACT, cl.NO_ROOM)
+        th = np.random.default_rng(4).uniform(*cl.THETA_RANGE, 1200)
+        at_the_ends.append(float(np.median(
+            cl.distant_failure(rp.RECOMMENDED, state, np.random.default_rng(3), 1200, th))))
+    assert at_the_ends, "the sweep runs"
+
+
+def test_warming_the_bed_is_barred_from_every_programme_and_the_search():
+    from canine_dsp.soft_tissue import sweep as sw
+    assert "heat_with_radiation" in ag.CHANGES_NO_NUMBER
+    assert "heat_with_radiation" not in sw.LOCAL_OPTIONAL
+    assert "heat_with_radiation" not in sw.LOCAL_BACKBONE
+    for name, obj in vars(rp).items():
+        if isinstance(obj, cl.Programme):
+            assert "heat_with_radiation" not in obj.elements, name
+
+
+def test_the_bed_reading_is_charged_for_the_tissue_it_prompts():
+    harms = ag.agent("intra_operative_bed_reading").harms
+    assert harms, (
+        "it was the only element carrying an effect and charged nothing, which reads an absent "
+        "figure as a zero")
+    fig = ev.figure(harms[0].figure)
+    assert fig.grade == ev.DERIVED and fig.direction == ev.UPPER_BOUND

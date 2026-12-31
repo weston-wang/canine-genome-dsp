@@ -286,16 +286,53 @@ def local_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generator
         # species transfer itself; it is declared here because an undeclared jitter is an input,
         # and its 0.2 floor cuts benefit rather than granting it.
         out["checkpoint_antibody"] = np.clip(
-            rng.uniform(fig.value, 1.0, n) * np.exp(rng.normal(0.0, 0.10, n)), 0.2, 1.0)
+            rng.uniform(fig.value, 1.0, n) * np.exp(rng.normal(0.0, TRANSFERRED_RATIO_JITTER, n)),
+            RATIO_FLOOR, 1.0)
     return out
 
+
+# The anthracycline's effect on blood-borne spread in this group: a PRIOR, centred on no effect.
+# Ends: the two canine nulls exclude nothing inside this range (power 12 per cent at 0.5 and 8 per
+# cent at 1.4), so the range is not drawn from them; it is bounded instead by what would have shown
+# elsewhere. A true halving of metastasis by an anthracycline in this family would not have been
+# missed by the much larger human literature on these tumours, and a true increase has no
+# mechanism, so the band stops at half and at one and a half. Centred on 1.0, swept uniformly,
+# graded PRIOR.
+ANTHRACYCLINE_PRIOR = (0.5, 1.5)
+
+# The width put on a ratio transferred from people. A tenth on the log scale, so the 95 per cent
+# band is about 0.82 to 1.22 of the transferred value. Named rather than typed: it is a chosen
+# width, not a measurement, and the choice is that a cross-species transfer of a RATIO carries less
+# uncertainty than a transfer of a rate, because the two arms share the species.
+TRANSFERRED_RATIO_JITTER = 0.10
+
+# The floor under any element's ratio: no single element may take the failure exponent below a
+# fifth of what it was. Chosen, and in the conservative direction, because the alternative is a
+# draw in which one agent alone clears the compartment.
+RATIO_FLOOR = 0.2
+
+# What share of dogs with the comparator tumour are free of metastasis without the killer cells.
+# The paper's own comparator is "roughly nine in ten" developing metastasis, i.e. about a tenth
+# free; the range spans a twentieth to a fifth because the comparator is a historical statement in
+# the discussion rather than a counted arm. THIS IS LOAD-BEARING: the killer cells carry most of
+# the spread result, and this is the denominator their calibration divides by.
+KILLER_CELL_BASELINE_FREE_SHARE = (0.05, 0.20)
 
 def distant_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generator,
                    n: int) -> dict[str, np.ndarray]:
     """What each element multiplies the spread exponent by."""
     out: dict[str, np.ndarray] = {}
     if "anthracycline" in elements:
-        out["anthracycline"] = rng.uniform(0.95, 1.05, n)        # measured: no gain in this group
+        # A SWEEP OVER PART OF A RANGE IS A CLAIM. This was rng.uniform(0.95, 1.05) with the comment
+        # "measured: no gain in this group" and no figure behind it, which asserts the effect is
+        # known to within five per cent. It is not. The evidence is two NULL results, 21 against 18
+        # dogs (Selting 2005) and 16 against 25 (Crownshaw 2020), and a null in those denominators
+        # excludes almost nothing: simulated against the observed 10-of-41 metastasis rate, a true
+        # halving of metastasis would have reached p<0.05 in 12 per cent of such trials and a true
+        # 40 per cent increase in 8 per cent. So the ratio is a PRIOR, not a measurement, and the
+        # honest statement is that the anthracycline's effect on spread is UNMEASURED in this group
+        # rather than measured at one. The range is declared in ANTHRACYCLINE_PRIOR.
+        out["anthracycline"] = rng.uniform(*ANTHRACYCLINE_PRIOR, n)
     if "checkpoint_antibody" in elements:
         # A DISEASE-FREE survival ratio counts local and distant failures alike, so only the distant
         # share of those failures belongs in this compartment. See WHERE_THE_DEPTH_WAS_READ.
@@ -315,8 +352,9 @@ def distant_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generat
     if "killer_cell_transfer" in elements:
         # single arm: 5 of 10 free of metastasis where about one in ten is, outcome-calibrated
         out["killer_cell_transfer"] = np.clip(
-            np.log(rng.beta(5 + 0.5, 5 + 0.5, n)) / np.log(rng.uniform(0.05, 0.20, n)),
-            0.2, 1.3)
+            np.log(rng.beta(5 + 0.5, 5 + 0.5, n))
+            / np.log(rng.uniform(*KILLER_CELL_BASELINE_FREE_SHARE, n)),
+            RATIO_FLOOR, 1.3)
     if "metronomic_oral_chemotherapy" in elements:
         # NO EFFECT ON SPREAD. This read rng.uniform(0.75, 1.0) until 2026-12-31: a bare literal
         # granting up to a quarter less spread, with no source behind it, which survived because it
@@ -772,6 +810,11 @@ TIME_RATIO = "a TIME RATIO: failure came later, not less often"
 HAZARD_RATIO = "a HAZARD RATIO over a disease-free endpoint"
 SURVIVAL_SHARE = "a SHARE ALIVE at a fixed time"
 NO_MEASURED_READOUT = "no readout of this endpoint exists; carried at no effect"
+PROPORTION_RESPONDED = "a RESPONSE rate: the tumour shrank, which is not a site cleared"
+# The vocabulary is closed on purpose: an unrecognised readout RAISES rather than passing as fine.
+READOUT_KINDS = (PROPORTION_RECURRED, PROPORTION_SPREAD, TIME_RATIO, HAZARD_RATIO, SURVIVAL_SHARE,
+                 NO_MEASURED_READOUT, PROPORTION_RESPONDED)
+FORBIDDEN_READOUTS = (PROPORTION_RESPONDED,)
 
 READOUT = {
     "planned_wide_excision": PROPORTION_RECURRED,
@@ -894,10 +937,21 @@ def calibration_audit() -> dict[str, object]:
         a = _ag.agent(key)
         if not a.effect:
             continue
+        # KEYED ON THE DECLARED FIELD, not on wording. The first version of this guard read
+        # f"{fig.name} {fig.note}" and matched RESPONSE_WORDS against it, which fails in both
+        # directions: a response rate named without one of those words passes, and a recurrence
+        # figure whose note happens to discuss response is flagged though the pairing is correct.
+        # READOUT is the element's own declaration of what its endpoint IS.
         fig = ev.figure(a.effect)
-        text = f"{fig.name} {fig.note}".lower()
-        if any(w in text for w in RESPONSE_WORDS):
-            offenders.append(f"{key} -> {fig.name}")
+        if key not in READOUT:
+            raise ValueError(f"{key} carries an effect and declares no readout kind")
+        kind = READOUT[key]
+        if kind not in READOUT_KINDS:
+            raise ValueError(
+                f"{key} declares the readout {kind!r}, which is not one of the kinds this line "
+                f"recognises: {READOUT_KINDS}. An unrecognised kind raises rather than passing")
+        if kind in FORBIDDEN_READOUTS:
+            offenders.append(f"{key} -> {fig.name} ({kind})")
     if offenders:
         raise ValueError(
             "a response rate is carrying an element's depth of kill, which overstates clearing: "
@@ -909,6 +963,7 @@ def calibration_audit() -> dict[str, object]:
         "by_basis": {k: sorted(v) for k, v in by_basis.items()},
         "outcome_calibrated": sorted(by_basis.get(OUTCOME_CALIBRATED, [])),
         "no_effect_is_taken_from_a_response_rate": True,
+        "where_the_wording_disagrees_with_the_declaration": _wording_disagrees(),
         "reading": (
             "nothing here takes a depth of kill from a response rate; every endpoint is recurrence, "
             "residual, disease-free interval or survival, and the two local-adjuvant endpoints that "
@@ -917,6 +972,26 @@ def calibration_audit() -> dict[str, object]:
             "divided by a stated baseline is calibration, not evidence of closure, so what the "
             "verdict does when they are set to no effect is reported beside it"),
     }
+
+
+def _wording_disagrees() -> list[str]:
+    """Where a figure's prose says response and its declared readout does not, or the reverse.
+
+    REPORTED, never raised. The wording is the unreliable half: this is a list of declarations
+    worth re-reading, not a verdict, because deciding on the words is the fault the declared
+    field exists to avoid.
+    """
+    from . import agents as _ag
+    out = []
+    for key, kind in READOUT.items():
+        a = _ag.agent(key)
+        if not a.effect:
+            continue
+        fig = ev.figure(a.effect)
+        words_say_response = any(w in f"{fig.name} {fig.note}".lower() for w in RESPONSE_WORDS)
+        if words_say_response and kind not in FORBIDDEN_READOUTS:
+            out.append(f"{key}: prose mentions a response, declared as {kind}")
+    return out
 
 
 def without_the_calibrated_agents(prog: "Programme", state: "State",

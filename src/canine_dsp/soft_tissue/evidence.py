@@ -360,7 +360,7 @@ class Figure:
             base = np.full(size, float(self.value))
         if self.grade == TRANSFER:
             if self.direction == EITHER_WAY:
-                out = base * np.exp(rng.normal(0.0, 0.35, size))
+                out = base * np.exp(rng.normal(0.0, TRANSFER_SPREAD_EITHER_WAY, size))
             else:
                 lo, hi = self._spread()
                 out = base * rng.uniform(lo, hi, size)
@@ -450,6 +450,14 @@ def consume(fig: Figure, for_entity: str) -> Figure:
     raise FigureStandsForAnotherEntity(
         f"{fig.name} is about [{fig.entity}] and was asked to stand for [{for_entity}]; "
         "declare a transfer with its direction, or find a figure measured in that entity")
+
+
+# The width put on a TRANSFER whose direction is not stated: 0.35 on the log scale, so the 95 per
+# cent band runs from about half the transferred value to about double it. Named rather than typed
+# because it is a chosen width and it applies to every such figure at once, which makes it the most
+# widely shared assumption in this module. A figure that states a direction uses its own spread
+# instead, which is narrower and asymmetric.
+TRANSFER_SPREAD_EITHER_WAY = 0.35
 
 
 def _f(name, source, k=None, n=None, value=None, entity=None, grade=MEASURED, **kw) -> Figure:
@@ -625,6 +633,31 @@ _FIGURE_LIST = [
     _f("residual_after_scar_reexcision_programme", "bacon2007", 6, 39, grade=DERIVED,
        note="same count as recurrence_after_scar_reexcision, named as a programme endpoint"),
     # --- EFFECT SIZES used to add an element onto a measured programme -----------------------------
+    _f("anthracycline_arm_sizes_selting", "selting2005", k=21, n=39, grade=MEASURED,
+       note="21 of 39 grade III dogs received the anthracycline after the operation and 18 did "
+            "not; no variable including chemotherapy was associated with the local, metastatic or "
+            "overall disease-free interval or with survival. The arm sizes are the point: this is "
+            "a NULL in 21 against 18, and the authors conclude the chemotherapy 'did not benefit "
+            "this population'. A null in those denominators excludes almost nothing"),
+    _f("anthracycline_arm_sizes_crownshaw", "crownshaw2020", k=16, n=41, grade=MEASURED,
+       note="16 of 41 incompletely excised high-grade dogs on definitive radiation also received "
+            "chemotherapy; 10 of 41 developed metastasis and chemotherapy was not associated with "
+            "improved survival. Simulated against that 10-of-41 rate in 16 against 25 dogs, a true "
+            "HALVING of metastasis would have reached p<0.05 in 12 per cent of such trials and a "
+            "true 40 per cent increase in 8 per cent, which is why the anthracycline's effect on "
+            "spread is carried as a PRIOR centred on no effect and not as a measurement of one"),
+    _f("bed_reading_extended_resection_complication", "holt2015", k=5, n=39,
+       grade=DERIVED, direction=UPPER_BOUND, spread=(0.20, 1.0),
+       note="THE BED READING HAD NO HARM ENTRY AT ALL until 2026-12-31, which is the defect of "
+            "reading an absent figure as a zero: it was the only element in the catalogue carrying "
+            "an effect and charged nothing. It costs no separate anaesthetic (it happens inside the "
+            "operation) but it prompts MORE TISSUE in the dog whose bed reads positive, 5 of 15 in "
+            "the same series, and more tissue is more wound. Derived by charging the operation's "
+            "own major-complication rate, 5 of 39, to that extended resection and scaling it by the "
+            "share of dogs it happens to: an UPPER BOUND, because the extension is smaller than the "
+            "operation whose rate it borrows, so the spread runs from a fifth of that rate to all "
+            "of it. No canine series reports the complication rate of an intra-operative extension "
+            "separately, which is why this is derived rather than measured"),
     _f("time_ratio_metronomic_on_local_failure", "elmslie2008", value=1.943, unit="ratio",
        grade=DERIVED,
        note="treated median not reached, predicted minimum 410 days, against 211 days in the "

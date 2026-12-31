@@ -99,15 +99,18 @@ def search_the_systemic_block(state: cl.State, rng: np.random.Generator, n: int 
 # radiation stay in every candidate: they are the measured backbone, and dropping them is the
 # standard-care arm, which is scored separately.
 LOCAL_BACKBONE = ("planned_wide_excision", "intra_operative_bed_reading", "definitive_radiation")
-LOCAL_OPTIONAL = ("heat_with_radiation", "electrochemotherapy", "metronomic_oral_chemotherapy")
+# heat_with_radiation was here until 2026-12-31 and is now barred: it changes no number in any
+# state, so every combination containing it was strictly worse than the same one without it, and
+# the search was spending half its candidates on that. See agents.CHANGES_NO_NUMBER.
+LOCAL_OPTIONAL = ("electrochemotherapy", "metronomic_oral_chemotherapy")
 
 
 def search_both_blocks(state: cl.State, rng: np.random.Generator, n: int = 4000) -> list[Scored]:
     """Every subset of the local adjuvants AND of the systemic agents, both gates applied.
 
-    The local adjuvants have to be searched, not fixed, because they compete for one organ: heat,
-    the electric-pulse drug and the operation all charge the skin-and-wound budget, so stacking
-    every local agent that works can fail the gate while a smaller stack passes it.
+    The local adjuvants have to be searched, not fixed, because they compete for one organ: the
+    electric-pulse drug, the bed reading and the operation all charge the skin-and-wound budget, so
+    stacking every local agent that works can fail the gate while a smaller stack passes it.
     """
     out: list[Scored] = []
     for lsize in range(len(LOCAL_OPTIONAL) + 1):
