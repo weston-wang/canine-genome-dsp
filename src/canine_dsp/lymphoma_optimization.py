@@ -43,10 +43,10 @@ from .core.lymphoma_catalogue import SYSTEMIC
 
 
 def dose_lp(ip: str, agents, *, clonal: bool = True, end: str = "high", unsourced: float = 0.1, car_keep: float = 0.60,
-            site: str = SYSTEMIC, derived: bool = True, tox_scale=1.0) -> dict:
+            site: str = SYSTEMIC, derived: bool = True, tox_scale=1.0, agent_objs=None) -> dict:
     """Solve the max-min-margin LP over continuous doses for this agent set. Returns the doses, the worst route's margin, and
     the shadow price of every organ budget."""
-    b = M._build(ip, (), agents=list(agents), derived_loads=derived, comp=site)
+    b = M._build(ip, (), agents=list(agents), derived_loads=derived, comp=site, agent_objs=agent_objs)
     s = b["clonal" if clonal else "wt"]
     scale = tox_scale if isinstance(tox_scale, np.ndarray) else np.full((len(b["names"]), 1), float(tox_scale))
     load = b["load"] * scale
@@ -166,7 +166,7 @@ def verify_over_the_sweep(ip: str, doses: dict, *, site: str = SYSTEMIC, clonal:
 
 def chance_constrained(ip: str, agents, *, level: float = 0.90, site: str = SYSTEMIC, clonal: bool = True, end: str = "high",
                        car_keep: float = 0.60, unsourced: float = 0.1, derived: bool = True, n: int = 20_000,
-                       seed: int = 20261230) -> dict:
+                       seed: int = 20261230, agent_objs=None) -> dict:
     """Maximise the worst route's margin subject to every organ budget holding in at least `level` of the sampled space, rather
     than at the central estimate.
 
@@ -174,11 +174,16 @@ def chance_constrained(ip: str, agents, *, level: float = 0.90, site: str = SYST
     independent per-agent draws, the quantile of the sum is BELOW the sum of the quantiles, so this is conservative: the
     realised share is at least `level`, and `verify_over_the_sweep` reports what it actually is."""
     rng = np.random.default_rng(seed)
-    b = M._build(ip, (), agents=list(agents), derived_loads=derived, comp=site)
+    b = M._build(ip, (), agents=list(agents), derived_loads=derived, comp=site, agent_objs=agent_objs)
     tox = M._tox_draws(rng, n, b, "derived")
-    scale = np.quantile(tox, level, axis=0)[:, None]
+    # The chance constraint is one of two readings the solution has to satisfy. The other is the STORED load, which is a
+    # deliberately conservative rule-of-three bound and can be HIGHER than the posterior's 90th percentile for an agent whose
+    # trial saw no events. Taking the element-wise maximum makes the dose vector feasible under both, so a programme cannot be
+    # feasible only under the reading that flatters it (section M.45, found when the corrected organ filing put two CAR-T
+    # products 1.66x over the brain budget at the stored loads while the chance-constrained solve called it feasible).
+    scale = np.maximum(np.quantile(tox, level, axis=0)[:, None], 1.0)
     out = dict(dose_lp(ip, agents, clonal=clonal, end=end, unsourced=unsourced, car_keep=car_keep, site=site,
-                       derived=derived, tox_scale=scale))
+                       derived=derived, tox_scale=scale, agent_objs=agent_objs))
     out["level"] = level
     out["load_quantile_used"] = {nm: round(float(scale[i, 0]), 3) for i, nm in enumerate(b["names"])}
     return out

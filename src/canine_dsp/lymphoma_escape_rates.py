@@ -134,14 +134,17 @@ def programme(ip: str, extras=()) -> list:
 
 
 def reachable_growing(ip: str, extras=(), *, tp53_clonal: bool, end: str, unsourced: float, growth: float | None = None,
-                      max_de_novo: int = 5, car_t_armoured: bool = True) -> dict:
+                      max_de_novo: int = 5, car_t_armoured: bool = True, agents=None) -> dict:
     """Every reachable escape combination that still grows under the programme. Empty `growing` means closed.
 
     `car_t_armoured`: the catalogue's CAR-T agents carry `resists_axis_independence=True`, i.e. they are SPECIFIED as engineered
     against immune exhaustion (a PD-1/CD28 switch receptor). That is a design requirement, not a measured property of any dog
     product. False removes it: a cell in the exhausted / immunosuppressed state is then not killed by any CAR-T."""
     g = G.GROWTH_PER_DAY if growth is None else growth
-    agents = programme(ip, extras)
+    # `agents` overrides the built programme, for the STORED REPORTED PROGRAMME of section M.44, whose agents already carry
+    # their chosen dose (and, for a CAR-T, the exhaustion floor). No de-rating is applied to those: the doses were solved
+    # against the organ budget at the 90th percentile of each load's own posterior, so cutting them again would double-charge.
+    agents = programme(ip, extras) if agents is None else list(agents)
     rates = rate_table(ip, tp53_clonal, end, unsourced)
     esc = J._escapes(ip)
     base = tuple(e for e in esc if rates[e.name] >= 1.0)
@@ -176,11 +179,11 @@ UNSOURCED_GRID = (1.0, 1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9)
 
 
 def unsourced_tolerance(ip: str, extras=(), *, tp53_clonal: bool, end: str, growth: float | None = None,
-                        car_t_armoured: bool = True):
+                        car_t_armoured: bool = True, agents=None):
     """The highest rate (on a decade grid) the UNSOURCED escapes could have with the programme still closed; None if it is open
     even at 1e-9."""
     for r in UNSOURCED_GRID:
         if reachable_growing(ip, extras, tp53_clonal=tp53_clonal, end=end, unsourced=r, growth=growth,
-                             car_t_armoured=car_t_armoured)["closed"]:
+                             car_t_armoured=car_t_armoured, agents=agents)["closed"]:
             return r
     return None

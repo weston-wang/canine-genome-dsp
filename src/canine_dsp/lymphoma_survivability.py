@@ -273,3 +273,56 @@ def _probit(p: float) -> float:
 def _phi(z: float) -> float:
     import math
     return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# CHARGE AN EVENT TO THE ORGAN IT INJURED, NOT TO THE MECHANISM THAT CAUSED IT (section M.45, carried over from the histiocyte
+# line). An immune-caused platelet drop is a MARROW event: filing it under an immune axis hides marrow load from a per-organ
+# budget, and the per-organ budget is the whole point of the gate.
+#
+# Auditing every harm in the ledger against that rule finds two mis-filings and two judgement calls:
+#
+#   1. MIS-FILED. The allogeneic graft's derived load is "acute grade 2 skin GVHD in 3 of 13 dogs" charged to IMMUNE_MEDIATED.
+#      GVHD is immune-CAUSED, but the tissue injured there was SKIN. Under the rule it belongs on the skin axis. This matters
+#      because rabacfosadine also sits on the skin axis, so the two were combining freely when they should have been competing
+#      for one budget.
+#   2. MIS-FILED, PARTLY. The CD5 CAR-T bound comes from "no grade >=3 CRS OR NEUROTOXICITY in 9 dogs". Cytokine release really
+#      is a systemic immune event, but neurotoxicity injures the brain, which is CNS_LOCAL. The bound is a zero-event
+#      rule-of-three, so SPLITTING it between the two axes would lower both and flatter the programme; it is instead charged in
+#      FULL on both axes, which is the conservative reading of a bound that covers two kinds of injury.
+#   3. JUDGEMENT, LEFT ALONE. `STEROID_CLASS` is a mechanism label, not an organ, and prednisolone's hypercortisolism injures
+#      several tissues at once. Its load is NOT DERIVABLE and already swept, so re-filing it would move a judgement number
+#      between judgement axes without adding information. Recorded here so the next pass does not rediscover it.
+#   4. CORRECT ALREADY. The 1994 cytarabine thrombocytopenia (10 of 14 dogs) is charged to MARROW, not to an immune axis, and
+#      the graft's intended marrow aplasia is on MARROW.
+# ---------------------------------------------------------------------------------------------------------------------------
+
+#: (agent prefix, axis the event was FILED under) -> (axis the event actually INJURED, why). Applied by `organ_corrections`.
+ORGAN_OF_INJURY = {
+    ("allogeneic DLA-identical HCT", O.IMMUNE_MEDIATED):
+        (O.SKIN, "acute grade 2 skin GVHD in 3 of 13 dogs (PMID 35789057): immune-caused, but the injured tissue is skin, and "
+                 "rabacfosadine's dermatopathy competes for that same budget"),
+    ("CD5 + CD7 dual-target CAR-T", O.IMMUNE_MEDIATED):
+        (O.CNS_LOCAL, "the bound covers 'no grade >=3 CRS or NEUROTOXICITY in 9 dogs' (PMID 38145560). Cytokine release is a "
+                      "systemic immune event and stays on the immune axis; the neurotoxicity half injures the brain and is "
+                      "charged in FULL on CNS_LOCAL as well, because splitting a zero-event bound would lower both"),
+}
+
+
+def organ_corrections() -> list:
+    """What the organ-of-injury rule changes, as (agent, filed axis, injured axis, reason)."""
+    return [(agent, filed.name, injured.name, why) for (agent, filed), (injured, why) in ORGAN_OF_INJURY.items()]
+
+
+def derived_loads_for_injured_organ(agent_name: str) -> dict:
+    """`derived_loads_for`, with each event moved or copied to the organ it injured (section M.45). The graft's GVHD share MOVES
+    from the immune axis to skin; the CAR-T's bound is COPIED to the CNS axis and kept on the immune axis."""
+    out = dict(derived_loads_for(agent_name))
+    for (prefix, filed), (injured, _why) in ORGAN_OF_INJURY.items():
+        if prefix.split(" (")[0].lower() not in agent_name.lower() or filed not in out:
+            continue
+        if "CAR-T" in prefix:
+            out[injured] = max(out.get(injured, 0.0), out[filed])       # copied, both axes charged in full
+        else:
+            out[injured] = max(out.get(injured, 0.0), out.pop(filed))   # moved
+    return out

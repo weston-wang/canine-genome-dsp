@@ -153,7 +153,7 @@ def _total_load(ip, names, derived, site=SYSTEMIC):
     return float(b["load"][_mask(b, names)].sum(axis=0).max())
 
 
-def every_corner(*, death_cap: float = SV.DEATH_CAP_DEFAULT, car_keep: float = SV.__dict__.get("_", 0.60),
+def every_corner(*, death_cap: float = SV.DEATH_CAP_DEFAULT, car_keep: float = 0.60,
                  tox_scales=(1.0, 2.0), derived: bool = True) -> list:
     """The whole space: both lineages x TP53 x mutation-rate end x each reading of the toxicity loads."""
     out = []

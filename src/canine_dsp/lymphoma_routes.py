@@ -78,9 +78,9 @@ def _affected(b, i_escape: int, stratum: str, reach) -> list:
 
 
 def table(ip: str, programme, *, site: str = SYSTEMIC, clonal: bool = True, end: str = "high", unsourced: float = 0.1,
-          car_keep: float = 0.60, tox_scale=1.0, derived: bool = True) -> dict:
+          car_keep: float = 0.60, tox_scale=1.0, derived: bool = True, agent_objs=None) -> dict:
     """One row per route, at the central estimate of every input. `tox_scale` may be a scalar or a per-agent column vector."""
-    b = M._build(ip, (), agents=list(programme), derived_loads=derived, comp=site)
+    b = M._build(ip, (), agents=list(programme), derived_loads=derived, comp=site, agent_objs=agent_objs)
     stratum = "clonal" if clonal else "wt"
     s = b[stratum]
     scale = tox_scale if isinstance(tox_scale, np.ndarray) else np.full((len(b["names"]), 1), float(tox_scale))

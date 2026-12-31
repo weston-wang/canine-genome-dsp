@@ -276,7 +276,18 @@ def lawful_pool(ip: str, comp: str) -> dict:
 #: Closing programs rebuilt from lawful agents only (docs/LYMPH_NODE_UNIVERSE.md section K). Verdinexor is sustained (on-label continuous
 #: twice-weekly dosing); the brain adds one 23.4 Gy course and repeated intrathecal methotrexate.
 LAWFUL_PROGRAMS = {
-    "B": ("hydroxychloroquine", "verdinexor", "allogeneic DLA", "cytarabine CRI (q7d)"),
+    # SECTION M.44 (2026-12-31). Two members removed, for reasons measured rather than preferred.
+    #   * "allogeneic DLA" (the DLA-identical graft) REMOVED. Its procedure mortality is 13.3% (2 of 15 dogs, both in active
+    #     disease at transplant, PMID 35789057), so a programme containing it carries 15.0% (B) or 18.8% (T) probability of
+    #     killing or maiming the dog, against the 10% cap in `lymphoma_survivability.DEATH_CAP_DEFAULT`. A programme that is
+    #     not survivable cannot be the stored answer, and the corner search drops it unprompted for exactly this reason
+    #     (section M.41). It was not load-bearing: relaxing the cap to 20%, which readmits it, buys +0.0082/day in the T-cell
+    #     line and 0.0 in the B-cell line (section M.43, `lymphoma_optimization.price_of_the_mortality_cap`).
+    #   * "cytarabine CRI (q7d)" REPLACED BY "(q14d)". The weekly arm was scored at a kill no canine outcome supports; the
+    #     anchor is a 5-day infusion added to a VCAA protocol, median survival 243 d against 72.5 d (PMID 19178667), which gives
+    #     0.063/day, and as a single agent cytarabine produced no objective response in 15 dogs (PMID 7983628). The q14d arm is
+    #     the schedule the anchor was measured on (section M.41).
+    "B": ("hydroxychloroquine", "verdinexor", "cytarabine CRI (q14d)"),
     # romidepsin REMOVED 2026-11-16 (section M.8): it was abandoned in dogs for serious cardiotoxicity and rescued for humans only by
     # redesigning the dose regimen (PMID 23668378); no dog has received it in vivo. That is a species-specific pharmacologic objection,
     # the only one among the eight treatments, so it is excluded under CLAUDE.md rule 13 ("kill is contradicted / toxicity cannot be
@@ -294,9 +305,62 @@ LAWFUL_PROGRAMS = {
     # OUTCOME and admitted. It covers the T-cell blocking pair (P-gp efflux + TP53 evasion), is not a pump substrate, and sits on the
     # PULMONARY axis, which the programme was not using -- so it adds without the marrow collision that capped everything else.
     # Prednisolone returns because the optimisation found it in the best lawful set; its 68-day resistance window still applies.
-    "T": ("cyclophosphamide", "prednisolone", "hydroxychloroquine", "verdinexor", "cytarabine CRI (q7d)",
-          "allogeneic DLA", "rabacfosadine"),
+    "T": ("cyclophosphamide", "prednisolone", "hydroxychloroquine", "verdinexor", "cytarabine CRI (q14d)",
+          "rabacfosadine"),
 }
+
+#: THE PROGRAMME THIS LINE REPORTS (section M.44, from `lymphoma_optimization.chance_constrained` at level 0.90). Unlike
+#: LAWFUL_PROGRAMS, which is the obtainable-today set and does NOT close, this is the answer: near-future agents included, each
+#: at the DOSE the optimizer chose rather than at full dose, and survivable. The doses matter -- the equal-cut repair rule the
+#: engine used before cannot find them, and at full dose across the board the marrow axis is oversubscribed.
+#:
+#: Provenance: maximise the worst reachable route's margin subject to every organ budget holding in 90% of the sampled space
+#: (each agent's load entered at the 90th percentile of its own trial posterior) and a 10% cap on death or organ loss. Verified
+#: over the sweep: closes in 100% of draws, budget holds in 98.5% (`lymphoma_optimization.verify_over_the_sweep`).
+REPORTED_PROGRAMME = {
+    ("B", SYSTEMIC): {"cyclophosphamide": 0.5474,
+                      "rabacfosadine": 1.0,
+                      "tandem CD19/CD20 CAR-T (canine binder) [buildable]": 0.9503,
+                      "autologous tumour vaccine (APAVAC-type, HSPPC + hydroxyapatite)": 1.0,
+                      "dTERT genetic vaccine (Tel-eVax-type)": 0.6975,
+                      "cytarabine ocfosfate, oral continuous": 0.5488},
+    ("T", SYSTEMIC): {"cyclophosphamide": 0.2363,
+                      "CD5 + CD7 dual-target CAR-T (canine binder) [buildable]": 0.7288,
+                      "autologous T-cell add-back after chemotherapy": 1.0,
+                      "dTERT genetic vaccine (Tel-eVax-type)": 1.0,
+                      "cytarabine ocfosfate, oral continuous": 1.0},
+    ("B", CNS): {"continuous intrathecal cytarabine (pump) [buildable]": 0.0958,
+                 "tandem CD19/CD20 CAR-T (canine binder) [buildable]": 1.0,
+                 "high-dose thiotepa-based consolidation with autologous stem-cell rescue [human regimen]": 0.5765},
+    ("T", CNS): {"continuous intrathecal cytarabine (pump) [buildable]": 0.3090,
+                 "CD5 + CD7 dual-target CAR-T (canine binder) [buildable]": 1.0,
+                 "high-dose thiotepa-based consolidation with autologous stem-cell rescue [human regimen]": 0.3459,
+                 "CD5 + CD7 dual-target CAR-T, intraventricular/intrathecal [buildable]": 0.0168},
+}
+
+#: Worst reachable-route margin per day, death-or-organ-loss probability, and the swept-space robustness of each, as stored.
+#: Every dose vector is feasible under BOTH readings of the loads: the chance constraint at the 90th percentile of each agent's
+#: own posterior AND the stored rule-of-three bound, whichever is higher per agent (section M.45). Solving against the
+#: chance constraint alone had put the T-cell brain programme 1.66x over the CNS budget at the stored loads.
+REPORTED_PROGRAMME_RESULT = {
+    ("B", SYSTEMIC): {"worst_margin": 0.1093, "death": 0.0440, "share_closed": 1.00, "share_inside_budget": 0.975},
+    ("T", SYSTEMIC): {"worst_margin": 0.0628, "death": 0.0000, "share_closed": 1.00, "share_inside_budget": 0.998},
+    ("B", CNS): {"worst_margin": 0.0383, "death": 0.0550, "share_closed": 1.00, "share_inside_budget": 0.902},
+    ("T", CNS): {"worst_margin": 0.0303, "death": 0.0550, "share_closed": 1.00, "share_inside_budget": 1.000},
+}
+
+
+def reported_regimen(ip: str, comp: str = SYSTEMIC, *, car_keep: float | None = None) -> list:
+    """The stored reported programme as Agent objects, each scaled to its stored dose. `car_keep` additionally de-rates the
+    CAR-T agents by the share of kill that survives immune exhaustion (the measured floor is 0.60, section M.40)."""
+    from dataclasses import replace
+    pool = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[comp]
+    out = []
+    for name, dose in REPORTED_PROGRAMME[(ip, comp)].items():
+        a = pool[name]
+        factor = dose * (car_keep if (car_keep is not None and "CAR-T" in name) else 1.0)
+        out.append(replace(a, potency=a.potency * factor))
+    return out
 
 
 def lawful_clock(ip: str, comp: str, *, rt_efolds: float = 0.0, it_mtx_kill: float = 0.0, window: int = 84,

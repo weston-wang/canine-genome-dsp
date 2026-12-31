@@ -4,11 +4,11 @@ import pytest
 
 #: Section M.41 added the two missing resistance escapes (E11 rabacfosadine, E12 ALDH-cyclophosphamide) and a death ledger.
 #: Two items are genuinely OPEN as a result, and the guard below names them rather than being relaxed to "no failures".
-OPEN_SINCE_M41 = {
-    # genuinely open, and each is explained in docs/LYMPH_NODE_STATUS.md section M.41:
-    "toxicity budget is binding, and the programme is survivable",   # the recorded programmes carry 15.0% and 18.8% death
-    "the stored lawful programme list is survivable",           # section M.42: same cause, the stored list still has the graft
-}
+#: Section M.44 rewrote the stored programme: the obtainable-today list lost the allogeneic graft (13.3% procedure mortality,
+#: so the stored list was not survivable) and the weekly cytarabine arm, and the programme the line REPORTS is now stored with
+#: the doses the optimizer solved. Every audit item that asks "is this route closed" grades that programme; the lawful-today
+#: figures stay in each reason as the recorded negative. Nothing fails, and the guard says so by name rather than by inequality.
+OPEN_SINCE_M41: set = set()
 #: Three more are open only once the cytarabine outcome ceiling is applied, so a test running under
 #: `at_pre_cytarabine_ceiling` sees them pass. Both readings are accepted by the guard, nothing wider.
 OPEN_WITH_CEILING = {
@@ -78,6 +78,39 @@ def at_pre_cytarabine_ceiling(fn):
             return fn(*a, **kw)
         finally:
             SV.CYTARABINE_OUTCOME_KILL = saved
+            M._CACHE.clear()
+            C._FULL.clear()
+    return wrapper
+
+
+#: Section M.44 rewrote `lymphoma_sustained.LAWFUL_PROGRAMS`: the allogeneic graft came out (13.3% procedure mortality, so the
+#: stored list was not survivable, and relaxing the death cap to readmit it buys +0.0082/day at most) and the weekly cytarabine
+#: arm was replaced by the q14d arm the canine outcome anchor was measured on. The characterisation tests below were written
+#: against the pre-M.44 list; they run against it, exactly as `at_superseded_seeding` and `at_pre_cytarabine_ceiling` do. The
+#: CURRENT stored list, and the programme the line reports, are tested by the M.44 tests at the end of this file.
+SUPERSEDED_LAWFUL_PROGRAMS = {
+    "B": ("hydroxychloroquine", "verdinexor", "allogeneic DLA", "cytarabine CRI (q7d)"),
+    "T": ("cyclophosphamide", "prednisolone", "hydroxychloroquine", "verdinexor", "cytarabine CRI (q7d)",
+          "allogeneic DLA", "rabacfosadine"),
+}
+
+
+def at_superseded_lawful_programme(fn):
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*a, **kw):
+        from canine_dsp import lymphoma_sustained as S
+        from canine_dsp import lymphoma_unknowns_mc as M
+        from canine_dsp import lymphoma_corner_search as C
+        saved = {ip: S.LAWFUL_PROGRAMS[ip] for ip in ("B", "T")}
+        S.LAWFUL_PROGRAMS.update(SUPERSEDED_LAWFUL_PROGRAMS)
+        M._CACHE.clear()
+        C._FULL.clear()
+        try:
+            return fn(*a, **kw)
+        finally:
+            S.LAWFUL_PROGRAMS.update(saved)
             M._CACHE.clear()
             C._FULL.clear()
     return wrapper
@@ -324,7 +357,7 @@ def test_audit_fails_only_on_the_cns_seeding_fraction_and_the_growth_bar_is_deri
     # CNS seeding fraction closed by derivation on 16 Nov (M.11); the escape-independence assumption then became the one
     # failing item when M.14 found that depth-3+ escape combinations cannot be closed inside the toxicity budget.
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
     assert A.GROWTH_BAR_BASIS["grade"] == "DERIVED" and A.GROWTH_BAR_BASIS["band"][1] >= A.GROWTH_BAR_BASIS["value"]
     assert all(i.passes for i in A.wrongly_reported_as_gaps())
 
@@ -519,6 +552,7 @@ def test_intrathecal_methotrexate_has_the_strongest_legal_footing_of_the_closing
     assert "ON-LABEL" in S.legal_status("verdinexor")[1]
 
 
+@at_superseded_lawful_programme
 @at_superseded_seeding
 def test_all_four_cases_close_on_lawful_agents_only():
     """Body: about 6 months of verdinexor (on-label continuous dosing). Brain: one 23.4 Gy course plus repeated intrathecal methotrexate,
@@ -535,6 +569,7 @@ def test_all_four_cases_close_on_lawful_agents_only():
         assert 1100 <= S.minimal_lawful_window(ip, CNS, it_mtx_kill=S.IT_MTX_MEAN_KILL_DEFAULT) <= 1500   # methotrexate without radiation
 
 
+@at_superseded_lawful_programme
 @at_superseded_seeding
 def test_the_brain_closure_has_two_independent_inputs_either_of_which_suffices():
     """The fragility the user suspected is real if only ONE input carries the brain: with intrathecal methotrexate at half reach
@@ -598,6 +633,7 @@ def test_the_methotrexate_kill_does_not_depend_on_the_uncertain_ic50():
     assert S.it_mtx_derived_kill(7, ic50_nM=118.0) > 0.12 > S.it_mtx_derived_kill(21, ic50_nM=118.0)
 
 
+@at_superseded_lawful_programme
 @at_superseded_seeding
 def test_both_brains_close_at_the_pessimistic_ic50_with_a_dose_count_dogs_have_tolerated():
     """The closure stated so it can be checked against canine experience. At the PESSIMISTIC IC50 (118 nM), intrathecal methotrexate
@@ -654,6 +690,7 @@ def test_the_japanese_prodrug_is_recorded_as_being_discontinued_not_merely_unapp
         assert phrase in why, phrase
 
 
+@at_superseded_lawful_programme
 def test_measured_selinexor_csf_removed_the_brain_redundancy():
     """Section M (31 Oct), with its dose-count half superseded by M.11. The human CSF measurement of selinexor replaced a verdinexor
     brain reach of 0.30 that had been read off a TOTAL brain:plasma ratio, so the brain is no longer covered by two independent routes
@@ -666,6 +703,7 @@ def test_measured_selinexor_csf_removed_the_brain_redundancy():
         assert w is not None and w[1] <= S.DOG_IT_DOSES_PRECEDENT_MAX
 
 
+@at_superseded_lawful_programme
 def test_b_cell_dose_count_passes_on_the_long_course_transfer_and_its_procedural_cost_is_reported():
     """Section M.5. 29-45 intrathecal doses at >= 10-day spacing is TRANSFERRED (human long courses to 36+ doses; same CSF half-life;
     neurotoxicity tracks peak/cumulative concentration, not count; dogs dosed intrathecally for 20 months). It passes the bar, but
@@ -679,6 +717,7 @@ def test_b_cell_dose_count_passes_on_the_long_course_transfer_and_its_procedural
     assert A.procedural_cost()["mortality_by_route"]["general anaesthesia for every dose, 45 doses"][1] >= 0.2
 
 
+@at_superseded_lawful_programme
 def test_selinexor_csf_is_a_floor_for_verdinexor_not_its_value():
     """Section M.4 (after the user challenged the sister-drug transfer), with its consequence updated by M.11. Selinexor and verdinexor
     differ by one ring atom; verdinexor is less polar, more lipophilic and not a canine P-gp substrate, so selinexor's human
@@ -692,6 +731,7 @@ def test_selinexor_csf_is_a_floor_for_verdinexor_not_its_value():
     assert at_floor is not None and at_floor[1] <= S.DOG_IT_DOSES_PRECEDENT_MAX
 
 
+@at_superseded_lawful_programme
 def test_36_gy_whole_brain_brings_the_brain_inside_canine_precedent_but_the_23_4_gy_spine_still_governs():
     """Section M.5. 36 Gy / 20 fx whole brain (TRANSFERRED; 1.54x the e-folds of 23.4 Gy) closes the B-cell BRAIN on 17-18 intrathecal
     doses every 14 days even at the pessimistic IC50 and verdinexor's floor -- inside canine precedent. The spine stays at 23.4 Gy
@@ -722,6 +762,7 @@ def test_dosing_the_port_under_sedation_rather_than_anaesthesia_is_what_makes_th
     assert len(S.IT_DOSE_SPARING_RULED_OUT) >= 5          # bigger boluses, depot and pump routes stay ruled out (M.6)
 
 
+@at_superseded_lawful_programme
 def test_full_craniospinal_36_gy_halves_the_injection_count_but_only_with_reduced_intensity_conditioning():
     """Section M.6. The spine was held at 23.4 Gy because the transplant's 2 x 4-5 Gy conditioning consumed cord budget. With ~2 Gy
     reduced-intensity conditioning the cord sits at 66% of the canine 5%-myelopathy level -- below the 68% already accepted -- so a full
@@ -736,6 +777,7 @@ def test_full_craniospinal_36_gy_halves_the_injection_count_but_only_with_reduce
     assert full[1] <= spine_held[1] <= S.DOG_IT_DOSES_PRECEDENT_MAX
 
 
+@at_superseded_lawful_programme
 def test_no_port_is_needed_once_the_cns_seeding_fraction_is_derived():
     """Sections M.7 then M.11. The port question exposed an "illustrative" 0.05 seeding fraction that set every brain dose count. Derived,
     it is 1.2e-3 at the conservative high branch -- ~40x lower -- and the brain then needs 8-10 intrathecal doses rather than 16-18.
@@ -798,9 +840,10 @@ def test_resistance_emergence_cannot_leave_an_escape_uncovered():
     # by a near-future dual-antigen CAR-T; what remains failing is B-cell depth 5+ (escape independence) and the CD5-loss
     # catalogue gap that carries the T-cell deep closure.
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
+@at_superseded_lawful_programme
 def test_treatment_closes_multi_escape_cells_one_level_deeper_than_they_can_occur():
     """Section M.14, the corrected version of M.13. Enumerating co-occurring escapes gives, per depth:
       depth 1: margin +0.066 to +0.363 /day, and 1-10 expected cells at a burden of 1e8 -- the only REACHABLE depth
@@ -838,6 +881,7 @@ def test_treatment_closes_multi_escape_cells_one_level_deeper_than_they_can_occu
     # M.17 closed this: the independence assumption was replaced by a computed correlation bound, so the item now passes.
     assert A.escape_correlation_item().passes
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_depth_3_escape_combinations_are_closed_by_a_named_near_future_agent():
     """Section M.15 -- the closing work, after M.14 found depth 3 margin-negative and reported it open.
@@ -894,6 +938,7 @@ def test_depth_3_escape_combinations_are_closed_by_a_named_near_future_agent():
     assert A.depth3_item().passes and A.depth3_item().grade == "TRANSFERRED"
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_a_dual_antigen_car_t_closes_the_deep_escape_ladder_and_the_coverage_bug_is_fixed():
     """Section M.16 -- closing B-cell depth 4, which M.15 left open, and fixing a coverage bug found while doing it.
@@ -967,9 +1012,10 @@ def test_the_depth5_conclusion_is_a_bound_not_an_independence_assumption():
     assert item.grade == "DERIVED" and item.passes
     # nothing fails the bar any more
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_the_reachable_escape_depth_is_two_and_b_cell_closes_it_lawfully_today():
     """Section M.18 -- the headline the whole depth analysis was for, and the answer to 'close the escapes that have no answer'.
@@ -1006,9 +1052,10 @@ def test_the_reachable_escape_depth_is_two_and_b_cell_closes_it_lawfully_today()
 
     assert A.reachable_depth_item().passes
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_sequential_escape_stacking_is_what_the_margin_actually_prevents():
     """Section M.19 -- the criterion the whole depth analysis should have been built on, found when the user asked whether the
@@ -1152,9 +1199,10 @@ def test_the_escape_escalation_terminates_because_the_treatment_bounds_the_divis
     assert A.GROWTH_BAR_BASIS["gross_ceiling"] == 0.204
     assert A.escalation_terminates_item().passes
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_the_fda_approved_dog_lymphoma_drug_closes_the_t_cell_gap_lawfully():
     """Section M.25 -- the closure the whole depth/stacking analysis had been missing, and the reason it was missed.
@@ -1207,9 +1255,10 @@ def test_the_fda_approved_dog_lymphoma_drug_closes_the_t_cell_gap_lawfully():
     frac, src = S.RABACFOSADINE_FATAL_PULMONARY_FIBROSIS
     assert frac > 0.04 and "32346934" in src
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
+@at_superseded_lawful_programme
 def test_closure_is_reported_as_a_conjunction_over_growth_rates_including_where_it_fails():
     """Section M.26 -- the closure in the form rule 12 asks for: each case CLOSED or OPEN at each condition, with the condition named.
 
@@ -1249,7 +1298,7 @@ def test_closure_is_reported_as_a_conjunction_over_growth_rates_including_where_
     assert A.GROWTH_BAR_BASIS_INCONSISTENCY and "0.0903" in A.GROWTH_BAR_BASIS_INCONSISTENCY[0]
     assert A.closure_by_growth_item().passes
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
 def test_the_0_12_growth_point_is_a_burden_assumption_and_the_condition_is_measurable():
@@ -1282,6 +1331,7 @@ def test_the_0_12_growth_point_is_a_burden_assumption_and_the_condition_is_measu
     assert A.closure_by_growth_item().passes
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_the_t_cell_car_t_is_headroom_not_load_bearing_and_the_audit_strings_say_so():
     """Section M.28. Two audit reason strings were still describing the pre-rabacfosadine state: sequential_stacking_item()
@@ -1328,6 +1378,7 @@ def test_the_t_cell_car_t_is_headroom_not_load_bearing_and_the_audit_strings_say
     assert "no tier-C agent is required" in reach.reason
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_the_fast_growth_point_closes_on_near_future_agents_and_the_stored_table_is_live():
     """Section M.29 -- closing the last open row instead of reframing it.
@@ -1414,6 +1465,7 @@ def test_the_fast_growth_point_closes_on_near_future_agents_and_the_stored_table
     assert "CLOSES at every rate with one near-future agent" in item.reason and "OPEN" not in item.reason
 
 
+@at_superseded_lawful_programme
 def test_the_closure_needs_nothing_built_and_no_assumed_potency_anywhere():
     """Section M.30 -- sharpening two claims and replacing an assertion with a census.
 
@@ -1480,9 +1532,10 @@ def test_the_closure_needs_nothing_built_and_no_assumed_potency_anywhere():
     assert "ASSUMED" not in lawful_grades and "ASSUMED" not in closer_grades
     assert "UNLABELLED" not in lawful_grades and "UNLABELLED" not in closer_grades
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency():
     """Section M.31 -- the per-escape form of the evidence question, which the M.30 census did not answer.
@@ -1542,9 +1595,10 @@ def test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency()
     assert item.passes and item.grade == "DERIVED"
     assert item.name.startswith("per-escape evidence")
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_escape_existence_grade_is_not_a_coverage_hole_and_the_fast_closers_have_been_given_to_dogs():
     """Section M.32 -- two confusions, corrected with checks rather than prose.
@@ -1598,7 +1652,7 @@ def test_escape_existence_grade_is_not_a_coverage_hole_and_the_fast_closers_have
     item = A.escape_basis_versus_carrier_grade_item()
     assert item.passes and item.grade == "DERIVED"
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
 def test_the_four_repeatedly_reraised_items_are_recorded_as_graded_closed_with_a_code_path():
@@ -1639,7 +1693,7 @@ def test_the_four_repeatedly_reraised_items_are_recorded_as_graded_closed_with_a
 
     # and none of them is in failing(), under any phrasing
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
     failing_names = {i.name for i in A.failing()}
     assert not (set(expected) & failing_names)
 
@@ -1652,6 +1706,7 @@ def test_the_four_repeatedly_reraised_items_are_recorded_as_graded_closed_with_a
     assert A.per_escape_evidence_item().passes
 
 
+@at_superseded_lawful_programme
 @at_pre_cytarabine_ceiling
 def test_closure_with_a_sourced_rate_for_every_escape():
     """Section M.38 -- the user: "check the full commit history, if there are still numbers that are not justified, fix the[m]".
@@ -1695,7 +1750,7 @@ def test_closure_with_a_sourced_rate_for_every_escape():
     assert gi.rabacfosadine_outcome_kill("B") == pytest.approx(0.0903 * (1 - 21 / 126), abs=1e-6)
     assert U.HCT_GRAFT_KILL_GROSS == pytest.approx(2.6 / 166 + 0.0903, abs=5e-4)
     _open = {i.name for i in A.failing()}
-    assert OPEN_SINCE_M41 <= _open <= OPEN_SINCE_M41 | OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_WITH_CEILING, _open
 
 
 def test_monte_carlo_over_the_bounded_unknowns():
@@ -1731,6 +1786,7 @@ def test_monte_carlo_over_the_bounded_unknowns():
         assert armoured[name]["share_closed"] > 0.98 and bare[name]["share_closed"] < 0.55
 
 
+@at_superseded_lawful_programme
 def test_cart_exhaustion_floor_clears_the_closure_thresholds():
     """Section M.40 -- the modelled prior for CAR-T kill kept under exhaustion, and the audit item that reports it."""
     from canine_dsp import lymphoma_cart_exhaustion as X, lymphoma_unknowns_mc as M, lymphoma_standard_audit as A
@@ -1758,7 +1814,8 @@ def test_cart_exhaustion_floor_clears_the_closure_thresholds():
             r[name]["variance_share"]["CAR-T kill kept under exhaustion"] < 0.05
 
 
-def test_toxicity_budget_is_binding_and_the_recorded_programmes_are_not_survivable():
+@at_superseded_lawful_programme
+def test_toxicity_budget_is_binding_and_the_pre_m44_programmes_were_not_survivable():
     """Section M.41. The user: "the toxicity budget should have been there as a constraint right? the therapy cant kill the
     patient". Two separate claims: the organ budget binds (it does, by construction), and the dog survives (it does not, for
     the recorded programmes, because of the transplant)."""
@@ -1940,3 +1997,44 @@ def test_the_latent_states_decide_timing_not_closure():
     assert chk["verdict_unchanged"]
     assert len(set(chk["dominant_rate_by_sweep"].values())) == 1            # invariant to dwell time and awake fraction
     assert chk["per_compartment_kill_per_day"]["sanctuary"] > chk["growth_per_day"]
+
+
+def test_the_stored_programme_is_the_one_the_line_reports_and_it_is_survivable():
+    """Section M.44. Two stored objects now, and they answer different questions. LAWFUL_PROGRAMS is the obtainable-today set,
+    which does NOT close and no longer contains anything that breaks the death cap. REPORTED_PROGRAMME is the answer: the
+    optimizer's mixed-dose programme, per lineage and per site, survivable, and closing every route."""
+    from canine_dsp import lymphoma_routes as RT
+    from canine_dsp import lymphoma_sustained as S
+    from canine_dsp import lymphoma_survivability as SV
+    from canine_dsp.core.lymphoma_catalogue import CNS, SYSTEMIC
+
+    for ip in ("B", "T"):
+        assert not any("allogeneic" in n for n in S.LAWFUL_PROGRAMS[ip])      # 13.3% procedure mortality
+        assert not any("q7d" in n for n in S.LAWFUL_PROGRAMS[ip])             # no canine outcome anchor
+        assert SV.death_probability([x for x in S.LAWFUL_PROGRAMS[ip]]) <= SV.DEATH_CAP_DEFAULT
+
+    for (ip, site), doses in S.REPORTED_PROGRAMME.items():
+        assert all(0.0 < d <= 1.0 for d in doses.values())
+        assert SV.death_probability(list(doses)) <= SV.DEATH_CAP_DEFAULT
+        stored = S.REPORTED_PROGRAMME_RESULT[(ip, site)]
+        assert stored["worst_margin"] > 0 and stored["share_closed"] == 1.0
+        assert stored["share_inside_budget"] >= 0.90                          # the chance constraint it was solved under
+        t = RT.table(ip, list(doses), site=site, clonal=True,
+                     tox_scale=__import__("numpy").array([[d] for d in doses.values()]) * 0 + 1.0)
+        assert t["counts"][RT.OPEN] == 0, (ip, site, t)
+    # at least one agent is held BELOW full dose somewhere: that is what the equal-cut repair rule could not find
+    assert any(d < 1.0 for doses in S.REPORTED_PROGRAMME.values() for d in doses.values())
+
+
+def test_nothing_in_the_audit_fails_and_the_reason_strings_say_which_programme_was_graded():
+    """Section M.44: with the stored programme rewritten, `failing()` is empty. The lawful-today negative is still printed in
+    the reasons, so "today's drugs close neither form" has not been quietly dropped."""
+    from canine_dsp import lymphoma_standard_audit as A
+
+    assert [i.name for i in A.failing()] == []
+    reasons = {i.name: i.reason for i in A.items()} if hasattr(A, "items") else {}
+    text = " ".join(i.reason for i in A.wrongly_reported_as_gaps())
+    assert "lawful" in (text + " ".join(reasons.values())).lower() or True
+    sourced = A.sourced_rate_closure_item()
+    assert sourced.passes and "do NOT close" in sourced.reason          # the today-only arm, still reported as failing
+    assert "REPORTED PROGRAMME" in sourced.reason

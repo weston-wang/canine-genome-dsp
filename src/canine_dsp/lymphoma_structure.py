@@ -177,3 +177,17 @@ def search_under_winner_takes_all(ip: str, *, site: str = SYSTEMIC, clonal: bool
             "worst_margin_additive": r["worst_margin_by_combination_rule"]["q=1"],
             "closes_without_additivity": r["worst_margin_by_combination_rule"]["winner-takes-all"] > 0,
             "death_probability": SV.death_probability(chosen)}
+
+
+def stored_programme_under_each_additivity(ip: str, comp=None, *, clonal: bool = True, end: str = "high") -> dict:
+    """The REPORTED programme's worst-route margin under each member of the additivity family (section M.46). M.43 asked this
+    of the optimizer's solution; the caveat only bites if it is applied to the number that is actually published, which is the
+    stored programme, at its stored doses and at each agent's own posterior loads."""
+    from . import lymphoma_corner_search as C
+    from . import lymphoma_sustained as S
+    comp = SYSTEMIC if comp is None else comp
+    doses = S.REPORTED_PROGRAMME[(ip, comp)]
+    sc = C.scale_vector(C.posterior_ratios(ip, site=comp), list(doses))
+    r = additivity_sweep(ip, doses, site=comp, clonal=clonal, end=end, tox_scale=sc)
+    return {"lineage": ip, "site": r["site"], "margins": r["worst_margin_by_combination_rule"],
+            "survives_winner_takes_all": r["survives_winner_takes_all"]}

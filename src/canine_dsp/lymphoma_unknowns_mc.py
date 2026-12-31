@@ -58,7 +58,7 @@ def agent_pool(ip: str, comp: str = SYSTEMIC) -> dict:
     return {a.name: a for a in J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[comp].values()}
 
 
-def _build(ip: str, extras, agents=None, derived_loads: bool = False, comp: str = SYSTEMIC) -> dict:
+def _build(ip: str, extras, agents=None, derived_loads: bool = False, comp: str = SYSTEMIC, agent_objs=None) -> dict:
     """Everything about a programme that does not depend on the draw: agents at FULL dose, their toxicity loads, and for every
     subset of the not-always-present escapes which agents still cover it (with TP53 in or out of the starting set).
 
@@ -66,7 +66,12 @@ def _build(ip: str, extras, agents=None, derived_loads: bool = False, comp: str 
     `derived_loads`: replace each axis load the derivation rule could derive (section M.41) with the derived value."""
     pool = S.lawful_pool(ip, comp)
     allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[comp]
-    if agents is None:
+    if agent_objs is not None:
+        # section M.46: a programme may contain an agent that is NOT the catalogue's version of itself -- a dual-target CAR-T
+        # in a dog whose tumour carries only one of its two antigens is the same product with one target, which the engine
+        # reads off `antigen_targets`. Passing the objects lets that be modelled instead of dropping the agent whole.
+        reg = list(agent_objs)
+    elif agents is None:
         reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
         reg += [next(a for k, a in allag.items() if k.startswith(x)) for x in extras]
     else:
@@ -77,9 +82,11 @@ def _build(ip: str, extras, agents=None, derived_loads: bool = False, comp: str 
     if derived_loads:
         from . import lymphoma_survivability as SV
         for agent, ld in zip(reg, loads):
-            for ax, frac in SV.derived_loads_for(agent.name).items():
-                if ax in ld:
-                    ld[ax] = frac
+            # section M.45: each event is charged to the organ it INJURED, not the mechanism that caused it, so an axis the
+            # agent's own profile does not list can be added here (the graft's GVHD moves to skin, the CAR-T's bound is also
+            # charged on the CNS axis). Adding an axis can only raise a total, never lower one.
+            for ax, frac in SV.derived_loads_for_injured_organ(agent.name).items():
+                ld[ax] = frac
     axes = sorted({ax for ld in loads for ax in ld if ax.name != "NONE"}, key=lambda a: a.name)
     axis_names = [[ax.name for ax in ld if ax.name != "NONE"] for ld in loads]
     axis_order = [ax.name for ax in axes]

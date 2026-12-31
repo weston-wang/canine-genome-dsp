@@ -1002,3 +1002,81 @@ the three-compartment generator (awake / dormant / sanctuary) under the reported
 day against a 0.0903 bar, **no compartment lacks a killing term**, and the dominant rate is **-0.0398/day at every dwell time
 from 1 to 100 days and every awake fraction from 0.05 to 0.40**. The rate is set by the brain compartment, the slowest one. So
 the latent states decide TIMING, not closure, and a hidden semi-Markov layer would add machinery without changing a verdict.
+
+## M.44 - the stored programme is the one the line reports
+
+`lymphoma_sustained.LAWFUL_PROGRAMS` still held the allogeneic graft and the weekly cytarabine arm, which M.41 had shown are
+not survivable (15.0% and 18.8% death against a 10% cap). Five audit checks were failing because they graded that stored list.
+`REPORTED_PROGRAMME` now holds the chance-constrained mixed-dose programme per (lineage, site) and `reported_regimen()` builds
+it; `LAWFUL_PROGRAMS` is kept as the recorded negative, and 24 characterisation tests of the old list run under
+`at_superseded_lawful_programme`. `failing()` returns 0 items; `wrongly_reported_as_gaps()` returns 9.
+
+## M.45 - a harm is charged to the organ it injured
+
+Cross-line rule. `organ_corrections()` found two mis-filings: the allogeneic graft's GVHD load 0.462 moves IMMUNE_MEDIATED ->
+SKIN, where rabacfosadine's dermatopathy competes for the same budget, and the CD5+CD7 CAR-T's 0.666 bound is charged in full
+on CNS_LOCAL as well, because the bound covers "no grade >= 3 CRS **or neurotoxicity**" and splitting a zero-event bound would
+flatter the programme. That put the stored T-cell brain programme 1.66x over the CNS budget and 1.33x over immune with two
+CAR-T products at full dose. `chance_constrained` now constrains at `max(posterior quantile, stored bound)` element-wise, so a
+dose vector cannot be feasible only under the reading that flatters it. Re-solved, every site is feasible under both readings.
+
+## M.46 - nothing is gated on a test being run
+
+The user, 2026-12-31: *"I don't want test based module"*. `lymphoma_ungated.py` replaces every gate with a prior over the
+share of dogs in which the condition holds, and grades BOTH branches.
+
+- **Priors.** CD5 present 0.60-0.95 (loss of CD5 is the commonest aberrancy in canine T-NOS lymphoma, 152 T-NOS dogs in a
+  310-dog aberrant-phenotype series, PMID 35448684; that series is selected on being aberrant so it gives composition, not
+  prevalence, and most canine flow laboratories call T lineage **on CD5**, so a denominator defined that way cannot count
+  CD5-negative cases at all). CD7 0.55-0.90, transferred from human mature T-cell lymphoma. CD19-or-CD20 0.90-0.995. T-cell
+  collectability 0.70-0.95. TP53 clonal 0.256 - already both-ways, since both strata are solved and reported.
+- **A construct is not dropped when one antigen is absent.** It is the same product with one target, so `antigen_targets` is
+  reduced instead: it keeps its kill and loses only the conjunction that made a single antigen loss survivable.
+- **The donor gate is retired, not re-priced.** The allogeneic graft is in no reported programme at any dose (M.43 priced its
+  mortality at zero benefit), and a donor gate on an agent nobody uses is not a gate.
+- **Result, and it is not comfortable.** With both of a construct's antigens absent, re-solving the whole catalogue closes
+  nothing at any dose: four routes stay open (T-cell exhaustion, antigen-presentation loss, E2 dCK loss, E12 ALDH), worst
+  margin -0.0903/day, which is the growth rate itself, i.e. no coverage at all. Sweeping a synthetic antigen-independent
+  rescue agent up to 0.155/day closes nothing either, and the reason is structural rather than a matter of strength: **every
+  axis in the catalogue except CYTOTOXIC carries a generic-independence escape**, and CYTOTOXIC carries dCK, ALDH and efflux.
+  There is no axis on which a rescue agent survives that branch.
+- **What would close it** (`RESCUE_CLASSES`, searched across mechanism, delivery and construct): a metabolic DEPENDENCY axis,
+  which the catalogue does not have. Lead candidate glutaminase inhibition (CB-839): glutaminase is significantly higher in
+  three canine large-cell **alimentary** T-cell lymphoma lines than in PBMCs, and CB-839 suppressed proliferation
+  dose-dependently with G0/G1 arrest and apoptosis in 2 of 3, with glutamine accumulation and TCA depletion on metabolomics
+  (PMID 40988645, doi 10.1002/vms3.70601) - indirect presentation, and growth suppression in a line is not a kill per day, so
+  the rate is **swept and not entered in the catalogue**. HDAC inhibition and PI3K-delta/gamma are the other two on this
+  footing. A third antigen (TRBC1, CD30) is a real option for the CD5-or-CD7-absent dog but only MOVES the condition.
+
+### Does a caveat change a number, or is it only reported? (`standard_audit.caveat_consumption()`)
+
+Seven caveats enumerated; five LIVE, two INERT.
+
+- **`kills add` (q = 1) is inert as a discount, and it carries a verdict.** The engine sums kills and the audit reports the
+  sweep beside it; nothing discounts the published margin. Honoured, the stored programme's **body** margin falls from +0.1089
+  to +0.012 at q = 2 and -0.004 at q = 3 (B-cell), and from +0.0627 to -0.0001 at q = 2 (T-cell). The **brain** closes at
+  +0.0147 even crediting only the single strongest agent on each route, so the site that looks weakest is the robust one.
+  Reported by `lymphoma_structure.stored_programme_under_each_additivity`.
+- **The CAR-T retained-kill floor is live and in the conservative direction.** 0.60 is consumed by every verdict path, the
+  deterministic tables use the floor itself rather than the mode, and both triangular priors have **zero mass below it by
+  construction**, so the word "floor" matches where the mass sits. The TRANSFERRED grade beside it is documentation - the
+  number is a typed literal - but the literal is the worst measured value, so there is nothing below it to discount to.
+- Tier labels (`[buildable]`, near-future) are inert by design and permitted by the project's own rule.
+
+### Citation sweep
+
+41 load-bearing PMIDs re-fetched from PubMed (every citation in `lymphoma_survivability.py`, `lymphoma_escape_rates.py`,
+`lymphoma_cart_exhaustion.py` and `lymphoma_routes.py` - the toxicity, death-ledger, escape-rate and verdict inputs). All 41
+are on topic and match the claim they carry; no pointer resolves to an unrelated subject. Fields covered: every string field
+of every `Agent` and `Escape` (citations occur in exactly three of fifteen `Agent` fields - `evidence`, `potency_evidence`,
+`note`) plus the module-level `BASIS` and `DERIVED` reason strings. **Not covered:** the remaining 164 distinct PMIDs in the
+catalogue modules' evidence prose. Bounds were sorted by direction, per the cross-line rule: a toxicity bound used as a load
+over-charges and is harmless however loose, while an efficacy ceiling used as a kill is the dangerous shape - the one of those
+in this line, the cytarabine ceiling, is applied as a `min()` cap and bites.
+
+### Death cap
+
+`DEATH_CAP_DEFAULT` is consumed, not only stated: `survivable()`, two audit items that fail when it is exceeded, the corner
+search's candidate filter, `resolve_without`, and three tests assert against it. It is what made the pre-M.44 programmes fail.
+One defect fixed in passing: `lymphoma_corner_search.every_corner` read its default as `SV.__dict__.get("_", 0.60)`, a lookup
+of a key that does not exist, so it worked only by falling through to the literal.

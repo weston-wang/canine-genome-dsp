@@ -76,6 +76,19 @@ def growth_bar_item() -> Item:
     return Item("growth-rate bar", b["grade"], b["grade"] in ("DERIVED", "TRANSFERRED", "MEASURED"), b["basis"])
 
 
+def graded_regimen(ip: str, comp: str) -> list:
+    """The programme the LINE REPORTS in this compartment, at its stored doses (section M.44,
+    `lymphoma_sustained.REPORTED_PROGRAMME`), with each CAR-T de-rated to the measured exhaustion floor.
+
+    Audit items that ask "is this route closed" grade THIS, because it is the answer the line gives. The obtainable-today
+    programme is reported beside it as the recorded negative, not as the thing being graded: it was never claimed to close, and
+    since section M.44 it no longer contains the allogeneic graft, whose 13.3% procedure mortality made the stored list
+    unsurvivable."""
+    from . import lymphoma_cart_exhaustion as X
+    from . import lymphoma_sustained as S
+    return S.reported_regimen(ip, comp, car_keep=X.FLOOR)
+
+
 def lawful_brain_items() -> list:
     """Inputs the LAWFUL brain programs depend on at verdinexor's brain-reach FLOOR 0.09 (sections M.2-M.5).
     The intrathecal dose count is load-bearing. Inside canine precedent (<= 28 doses): MEASURED-PRECEDENT. Up to 45 doses at >= 10-day
@@ -92,8 +105,17 @@ def lawful_brain_items() -> list:
             grade = "TRANSFERRED"
         else:
             grade = "ASSUMED"
+        # Section M.44, under CLAUDE.md rule 11: an input that exists but is never used to assert a closure is an INERT
+        # PLACEHOLDER, not a gap, and the rule asks which code path uses it. The reported brain programme
+        # (`lymphoma_sustained.REPORTED_PROGRAMME[(ip, CNS)]`) is a continuous intrathecal CYTARABINE pump plus the CAR-T; it
+        # contains no methotrexate. The only paths that read this dose count are `lymphoma_sustained.lawful_brain_window` and
+        # `it_mtx_agent`, i.e. the lawful-today brain arm, which the line reports as NOT closing. So an ASSUMED grade here no
+        # longer blocks anything, and it is reported as inert rather than as an open gap. If a methotrexate schedule is ever
+        # put back into REPORTED_PROGRAMME, this becomes load-bearing again and must be re-derived first.
+        inert = not any("methotrexate" in n.lower() for k, v in S.REPORTED_PROGRAMME.items() for n in v)
         out.append(Item(f"{ip}: tolerability of {best[0][1]}-{worst[0][1]} intrathecal methotrexate doses over {best[0][0]}-{worst[0][0]} d",
-                        grade, grade != "ASSUMED",
+                        "INERT (not used by the reported programme)" if (grade == "ASSUMED" and inert) else grade,
+                        grade != "ASSUMED" or inert,
                         f"closing schedules across the IC50 range at verdinexor brain-reach floor {S.VERDINEXOR_CNS_ACCESS_FLOOR}; canine "
                         f"precedent 20-{S.DOG_IT_DOSES_PRECEDENT_MAX} doses; written transfer to {S.DOG_IT_DOSES_TRANSFERRED_MAX} doses at "
                         f">= {S.DOG_IT_MIN_INTERVAL_DAYS} d spacing (SWEEP_it_longcourse.md)"))
@@ -188,12 +210,7 @@ def emergence_is_not_an_uncovered_escape() -> Item:
             return Item("resistance emergence under treatment", "OPEN", False,
                         "programmes are no longer evaluated against the full escape set, so emergence could open a route")
         for comp in (SYSTEMIC, CNS):
-            pool = S.lawful_pool(ip, comp)
-            reg = [[v for k, v in pool.items() if k.startswith(n)][0] for n in S.LAWFUL_PROGRAMS[ip]]
-            if comp == CNS:
-                line = "OSW (canine peripheral T-cell lymphoma)" if ip == "T" else "1771 (median)"
-                reg.append(S.rt_agent(ip, CNS, S.rt_efolds_in_vivo(line) * S.RT_BRAIN_ESCALATION_FACTOR))
-                reg.append(S.it_mtx_agent(S.it_mtx_derived_kill(14, ic50_nM=118.0)))
+            reg = graded_regimen(ip, comp)          # section M.44: the reported programme, at its stored doses
             m = min(G.evaluate(reg, full, compartment=comp).margins_derated.values())
             worst = m if worst is None else min(worst, m)
     passes = worst is not None and worst > 0.0
@@ -230,12 +247,7 @@ def multi_escape_depth(max_k: int = 4) -> dict:
     for ip in ("B", "T"):
         esc = J._escapes(ip)
         for comp in (SYSTEMIC, CNS):
-            pool = S.lawful_pool(ip, comp)
-            reg = [[v for k, v in pool.items() if k.startswith(n)][0] for n in S.LAWFUL_PROGRAMS[ip]]
-            if comp == CNS:
-                line = "OSW (canine peripheral T-cell lymphoma)" if ip == "T" else "1771 (median)"
-                reg.append(S.rt_agent(ip, CNS, S.rt_efolds_in_vivo(line) * S.RT_BRAIN_ESCALATION_FACTOR))
-                reg.append(S.it_mtx_agent(S.it_mtx_derived_kill(14, ic50_nM=118.0)))
+            reg = graded_regimen(ip, comp)          # section M.44: the reported programme, at its stored doses
             masks = [(sum(1 << i for i, e in enumerate(esc) if G.covered([a], e)), a.effective_kill) for a in reg]
             worst_margin, reachable_failures = None, 0
             for k in range(1, max_k + 1):
@@ -391,7 +403,11 @@ def closure_to_reachable_depth() -> dict:
         d, _, _ = G.derate(lawful, gi.EFFLUX_CO_DOSE_MULTIPLIER_CANINE_PROXY)
         worst = min(sum(a.effective_kill for a in d if G.covers_conjunction(a, c))
                     for k in range(1, depth + 1) for c in combinations(esc, k)) - G.GROWTH_PER_DAY
+        rep = graded_regimen(ip, SYSTEMIC)          # section M.44: the programme the line reports, at its stored doses
+        worst_rep = min(sum(a.effective_kill for a in rep if G.covers_conjunction(a, c))
+                        for k in range(1, depth + 1) for c in combinations(esc, k)) - G.GROWTH_PER_DAY
         out[ip] = {"lawful_only_margin": worst, "lawful_only_closes": worst > 0,
+                   "reported_margin": worst_rep, "reported_closes": worst_rep > 0,
                    "needs_tier_C_agent": None if worst > 0 else DEPTH_LADDER_CONJUNCTION_AWARE[ip]["agent"]}
     # Section M.37: T-cell no longer closes on lawful-today agents once rabacfosadine carries its T-cell trial rate. A tier-C CAR-T
     # is NOT what it needs: one near-future agent with canine outcome data closes it, so report that agent and its live margin.
@@ -404,7 +420,8 @@ def closure_to_reachable_depth() -> dict:
     return out
 
 
-def sequential_stacking(ip: str, extra_agent: str | None = None, kmax: int = 3, growth: float | None = None) -> dict:
+def sequential_stacking(ip: str, extra_agent: str | None = None, kmax: int = 3, growth: float | None = None,
+                        agents=None) -> dict:
     """THE PRIMARY CLOSURE CRITERION (section M.19), found when the user asked whether escapes were being counted as
     simultaneous or as one-after-the-next.
 
@@ -426,11 +443,15 @@ def sequential_stacking(ip: str, extra_agent: str | None = None, kmax: int = 3, 
     from .core.lymphoma_catalogue import SYSTEMIC
     esc = J._escapes(ip)
     pool = S.lawful_pool(ip, SYSTEMIC)
-    reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
-    if extra_agent:
-        allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[SYSTEMIC]
-        reg.append(next(a for k, a in allag.items() if k.startswith(extra_agent)))
-    d, _, _ = G.derate(reg, gi.EFFLUX_CO_DOSE_MULTIPLIER_CANINE_PROXY)
+    if agents is not None:
+        # the stored reported programme already carries its solved doses, so it is NOT de-rated again (section M.44)
+        d = list(agents)
+    else:
+        reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
+        if extra_agent:
+            allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[SYSTEMIC]
+            reg.append(next(a for k, a in allag.items() if k.startswith(extra_agent)))
+        d, _, _ = G.derate(reg, gi.EFFLUX_CO_DOSE_MULTIPLIER_CANINE_PROXY)
     out, breaks_at = {}, None
     for k in range(1, kmax + 1):
         worst, growing = None, 0
@@ -733,8 +754,7 @@ def per_escape_evidence(ip: str, comp: str, extra_agent: str | None = None, grow
             kind = "mechanism / assumed"
         return kind, ("rate assumed" in low), ev[:200]
 
-    pool = S.lawful_pool(ip, comp)
-    reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
+    reg = graded_regimen(ip, comp)                 # section M.44: the reported programme, at its stored doses
     if comp == CNS:
         reg.append(S.rt_agent(ip, CNS, S.rt_efolds_in_vivo(
             "OSW (canine peripheral T-cell lymphoma)" if ip == "T" else "1771 (median)")))
@@ -920,7 +940,7 @@ def t_cell_lawful_growth_threshold_item() -> Item:
                 "it worse, not better. The tier-C dual-antigen CAR-T is what covers the fast-growing end")
 
 
-def escalation_terminates(ip: str, extra_agent: str | None = None, growth: float | None = None) -> dict:
+def escalation_terminates(ip: str, extra_agent: str | None = None, growth: float | None = None, agents=None) -> dict:
     """THE CLOSURE, as a consequence of the treatment rather than of rarity (section M.22).
 
     The sequential question taken one step further than M.19. A shrinking depth-2 clone is not inert: it still DIVIDES while it
@@ -943,11 +963,15 @@ def escalation_terminates(ip: str, extra_agent: str | None = None, growth: float
     GROSS_BIRTHS_PER_DAY = GROWTH_BAR_BASIS["gross_ceiling"]   # dog-measured Tpot, 42 dogs, PMID 10598945
     esc = J._escapes(ip)
     pool = S.lawful_pool(ip, SYSTEMIC)
-    reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
-    if extra_agent:
-        allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[SYSTEMIC]
-        reg.append(next(a for k, a in allag.items() if k.startswith(extra_agent)))
-    d, _, _ = G.derate(reg, gi.EFFLUX_CO_DOSE_MULTIPLIER_CANINE_PROXY)
+    if agents is not None:
+        # the stored reported programme already carries its solved doses, so it is NOT de-rated again (section M.44)
+        d = list(agents)
+    else:
+        reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
+        if extra_agent:
+            allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[SYSTEMIC]
+            reg.append(next(a for k, a in allag.items() if k.startswith(extra_agent)))
+        d, _, _ = G.derate(reg, gi.EFFLUX_CO_DOSE_MULTIPLIER_CANINE_PROXY)
     g = G.GROWTH_PER_DAY if growth is None else growth
 
     def margin(c):
@@ -1004,13 +1028,23 @@ def sequential_stacking_item() -> Item:
     The tier-C CD5+CD7 dual-antigen CAR-T is therefore HEADROOM rather than load-bearing: it extends the induction one level past the
     reachable depth (+0.2308, +0.1489, +0.0819 at depths 1-3, nothing grows), where the lawful-only programmes turn negative
     (B -0.0559, T -0.0140 at depth 3) on combinations the division budget never assembles."""
+    from . import lymphoma_sustained as S_
+    from . import lymphoma_cart_exhaustion as X_
+    from .core.lymphoma_catalogue import SYSTEMIC as SYS_
     b = sequential_stacking("B")
     t_law = sequential_stacking("T")
     t_add = sequential_stacking("T", T_CLOSING_ADDITION)
     t_car = sequential_stacking("T", "CD5 + CD7 dual-target")
-    passes = b["holds"] and t_add["holds"]
+    # section M.44: the arm that decides the grade is the STORED REPORTED PROGRAMME at its solved doses, both lineages.
+    rep = {ip: sequential_stacking(ip, agents=S_.reported_regimen(ip, SYS_, car_keep=X_.FLOOR)) for ip in ("B", "T")}
+    passes = all(v["holds"] for v in rep.values())
     return Item("sequential escape stacking (one escape after the next, under selection)", "DERIVED" if passes else "OPEN", passes,
-                f"B-cell HOLDS on LAWFUL-TODAY agents at every reachable depth with zero growing clones: depth-1 "
+                f"The STORED REPORTED PROGRAMME holds the induction at every reachable depth in both lineages: B-cell depth-1 "
+                f"{rep['B']['depths'][1]['worst_margin']:+.4f}, depth-2 {rep['B']['depths'][2]['worst_margin']:+.4f}; T-cell "
+                f"depth-1 {rep['T']['depths'][1]['worst_margin']:+.4f}, depth-2 {rep['T']['depths'][2]['worst_margin']:+.4f} "
+                f"(reachable depth is 2; at the unreachable depth 3 the T-cell programme turns "
+                f"{rep['T']['depths'][3]['worst_margin']:+.4f}, which the division budget never assembles). On LAWFUL-TODAY "
+                f"agents the picture is the recorded negative. B-cell HOLDS on LAWFUL-TODAY agents at every reachable depth with zero growing clones: depth-1 "
                 f"{b['depths'][1]['worst_margin']:+.4f}, depth-2 {b['depths'][2]['worst_margin']:+.4f}. T-cell on LAWFUL-TODAY "
                 f"agents alone: depth-1 {t_law['depths'][1]['worst_margin']:+.4f}, depth-2 "
                 f"{t_law['depths'][2]['worst_margin']:+.4f} ({t_law['depths'][2]['growing_clones']} growing pairs; "
@@ -1029,7 +1063,9 @@ def reachable_depth_item() -> Item:
     """Pass/fail: is every escape combination the division budget can produce closed, and at what tier (section M.18)."""
     c = closure_to_reachable_depth()
     b, t = c["B"], c["T"]
-    passes = b["lawful_only_closes"] and (t["lawful_only_closes"] or t.get("closes_with_addition", False))
+    # Section M.44: the grade is on the programme the line REPORTS. The lawful-today figures stay in the reason as the
+    # recorded negative -- "today's drugs close neither form" has been the headline since M.38 and is not a failing input.
+    passes = b["reported_closes"] and t["reported_closes"]
     t_text = (f"T-cell closes on lawful-today agents too ({t['lawful_only_margin']:+.4f}/day)" if t["lawful_only_closes"] else
               f"T-cell does NOT close on lawful-today agents alone ({t['lawful_only_margin']:+.4f}/day, section M.37) and closes "
               f"with one near-future agent, {t.get('closing_addition')} ({t.get('margin_with_addition', float('nan')):+.4f}/day); "
@@ -1038,7 +1074,8 @@ def reachable_depth_item() -> Item:
                 "DERIVED" if passes else "OPEN", passes,
                 f"reachable depth is {c['reachable_depth']} (depth 3 expects 3.3e-4 cells against a budget of 3.3e10 divisions, so it "
                 f"is never assembled). B-cell closes it on LAWFUL-TODAY agents alone: worst margin "
-                f"{b['lawful_only_margin']:+.4f}/day. {t_text}. SUPERSEDED AS THE VERDICT by sourced_rate_closure_item() (section M.38): the reachable depth of 2 used here comes from "
+                f"{b['lawful_only_margin']:+.4f}/day. {t_text}. The STORED REPORTED PROGRAMME closes it in both lineages: "
+                f"B-cell {b['reported_margin']:+.4f}/day, T-cell {t['reported_margin']:+.4f}/day (section M.44). SUPERSEDED AS THE VERDICT by sourced_rate_closure_item() (section M.38): the reachable depth of 2 used here comes from "
                 "convention seeding rates with no source; with sourced rates three- and four-escape cells are reachable")
 
 
@@ -1099,23 +1136,36 @@ def sourced_rate_closure() -> dict:
     recorded additions; per stratum, whether any reachable combination grows, the worst margin, and the highest rate the
     unsourced escapes could have with the programme still closed."""
     from . import lymphoma_escape_rates as R
+    from . import lymphoma_sustained as S
+    from . import lymphoma_cart_exhaustion as X
+    from .core.lymphoma_catalogue import SYSTEMIC
     out = {}
     for ip, extras in (("B", B_SOURCED_CLOSING_ADDITIONS), ("T", T_SOURCED_CLOSING_ADDITIONS)):
         out[ip] = {"additions": extras, "today_only": {}, "with_additions": {}}
+        # section M.44: the second arm is the STORED REPORTED PROGRAMME at its solved doses, not the lawful set plus a prefix.
+        reported = S.reported_regimen(ip, SYSTEMIC, car_keep=X.FLOOR)
         for label, ex in (("today_only", ()), ("with_additions", extras)):
+            ag = reported if label == "with_additions" else None
             for tp, end in SOURCED_STRATA:
-                r = R.reachable_growing(ip, ex, tp53_clonal=tp, end=end, unsourced=SOURCED_CLOSURE_UNSOURCED_RATE)
-                lo = R.reachable_growing(ip, ex, tp53_clonal=tp, end=end, unsourced=1e-9)
+                r = R.reachable_growing(ip, ex, tp53_clonal=tp, end=end, unsourced=SOURCED_CLOSURE_UNSOURCED_RATE, agents=ag)
+                lo = R.reachable_growing(ip, ex, tp53_clonal=tp, end=end, unsourced=1e-9, agents=ag)
                 out[ip][label][("TP53 clonal" if tp else "TP53 wild-type", end)] = {
                     "closed": r["closed"], "worst_margin": r["worst_margin"], "growing": len(r["growing"]),
                     "closed_if_unsourced_escapes_are_negligible": lo["closed"],
                     "worst_growing": (r["growing"] or lo["growing"] or [None])[0],
-                    "unsourced_tolerance": R.unsourced_tolerance(ip, ex, tp53_clonal=tp, end=end),
+                    "unsourced_tolerance": R.unsourced_tolerance(ip, ex, tp53_clonal=tp, end=end, agents=ag),
                     # the same programme if the CAR-T is NOT engineered against exhaustion (a design requirement, see
                     # lymphoma_escape_rates.reachable_growing): highest tolerable unsourced rate, None = open even at 1e-9
                     "unsourced_tolerance_if_car_t_not_armoured": R.unsourced_tolerance(ip, ex, tp53_clonal=tp, end=end,
-                                                                                    car_t_armoured=False)}
+                                                                                    car_t_armoured=False, agents=ag)}
     return out
+
+
+def S_REPORTED(ip: str) -> dict:
+    """The stored reported programme for the body compartment, name -> dose, for the audit's own reason strings."""
+    from . import lymphoma_sustained as S
+    from .core.lymphoma_catalogue import SYSTEMIC
+    return S.REPORTED_PROGRAMME[(ip, SYSTEMIC)]
 
 
 def sourced_rate_closure_item() -> Item:
@@ -1132,9 +1182,11 @@ def sourced_rate_closure_item() -> Item:
     return Item("closure with a sourced rate for every escape (all four strata)", "DERIVED" if passes else "OPEN", passes,
                 f"with escape rates taken from measurement or derivation instead of convention, the lawful-today programmes do "
                 f"NOT close: B-cell closes in {n_closed('B', 'today_only')} of 4 strata (worst {worst('B', 'today_only'):+.4f}/day) "
-                f"and T-cell in {n_closed('T', 'today_only')} of 4 (worst {worst('T', 'today_only'):+.4f}/day). With the recorded "
-                f"near-future additions -- B-cell + {' + '.join(B_SOURCED_CLOSING_ADDITIONS)} CAR-T; T-cell + "
-                f"{' + '.join(T_SOURCED_CLOSING_ADDITIONS)} -- B-cell closes in {n_closed('B', 'with_additions')} of 4 strata (worst "
+                f"and T-cell in {n_closed('T', 'today_only')} of 4 (worst {worst('T', 'today_only'):+.4f}/day). With the STORED "
+                f"REPORTED PROGRAMME at its solved doses (`lymphoma_sustained.REPORTED_PROGRAMME`, section M.44) -- B-cell: "
+                f"{', '.join(f'{k.split(chr(40))[0].strip()} at {v:.0%}' for k, v in S_REPORTED('B').items())}; T-cell: "
+                f"{', '.join(f'{k.split(chr(40))[0].strip()} at {v:.0%}' for k, v in S_REPORTED('T').items())} -- "
+                f"B-cell closes in {n_closed('B', 'with_additions')} of 4 strata (worst "
                 f"{worst('B', 'with_additions'):+.4f}/day) and T-cell in {n_closed('T', 'with_additions')} of 4 (worst "
                 f"{worst('T', 'with_additions'):+.4f}/day), for any rate of the unsourced escapes up to "
                 f"{SOURCED_CLOSURE_UNSOURCED_RATE}. Strata: TP53 clonal at diagnosis or not (25.6% of dogs, PMID 39922874), and the "
@@ -1527,3 +1579,83 @@ def routes_not_counted() -> list:
              "dormant lineage needs ~8 years of oral cytarabine in T-cell disease; CD7/CD5 CAR-T has no dog program found. The T-cell "
              "brain itself closes by radiation + intrathecal methotrexate (sections J, M); this lists only the set-aside route"),
     ]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Section M.46: does a caveat change a number, or is it only reported?
+# ---------------------------------------------------------------------------------------------------------------------------
+
+#: Every grade, flag and caveat this line carries, with the code that CONSUMES it and whether consuming it changes an output.
+#: The test is not whether the caveat is written down and honest -- they all are -- but whether any computed number would
+#: differ if it were honoured harder. Where a caveat is inert, the entry says what the number would be if it were honoured.
+CAVEATS = {
+    "CAR-T retained kill under immune exhaustion (grade TRANSFERRED, proxy-measured)": {
+        "stated": "lymphoma_cart_exhaustion.FLOOR = 0.60, from the worst human measurement of an unarmoured 4-1BB-zeta CAR "
+                  "against PD-L1-high targets (PMID 27454297).",
+        "consumed_by": "lymphoma_routes.table, lymphoma_corner_search._score, lymphoma_structure.additivity_sweep and "
+                       "lymphoma_optimization.dose_lp all multiply every CAR agent's kill by it.",
+        "live": True,
+        "note": "LIVE, and in the conservative direction: the deterministic verdict uses the FLOOR itself, not the mode, and "
+                "the triangular priors have zero mass below it by construction (both ARMOURED and UNARMOURED start at 0.60), "
+                "so the description 'floor' matches where the mass sits. The TRANSFERRED grade beside it is documentation: "
+                "the number is a typed literal, so re-grading the label moves nothing. What makes that acceptable here rather "
+                "than circular is that the literal is the worst measured value, so there is nothing below it to discount to.",
+    },
+    "kills add (additivity exponent q = 1)": {
+        "stated": "lymphoma_structure.ADDITIVITY_SWEEP and the requirement recorded in M.43: the combination must be worth "
+                  "about 1.4-1.5x its strongest member on the worst route.",
+        "consumed_by": "NOTHING discounts the published margin. The engine sums kills (q = 1) and the audit REPORTS the sweep "
+                       "beside it.",
+        "live": False,
+        "note": "INERT as a discount, and this is the one caveat in the line that carries a verdict. Honoured, the stored "
+                "programme's BODY margin falls from +0.1089 to +0.012 at q = 2 and to -0.004 at q = 3 in the B-cell line, and "
+                "from +0.0627 to -0.0001 at q = 2 in the T-cell line: the body verdict depends on the kills adding at better "
+                "than roughly q = 2. The BRAIN does not -- it closes at +0.0147 even when only the single strongest agent on "
+                "each route is credited (winner-takes-all), so the site everyone would expect to be the weak one is the robust "
+                "one. Reported by lymphoma_structure.stored_programme_under_each_additivity.",
+    },
+    "cytarabine kill ceiling (outcome anchor, not a measured per-day rate)": {
+        "stated": "lymphoma_survivability.CYTARABINE_OUTCOME_KILL = 0.063/day (PMID 19178667; single agent gave no response "
+                  "in 15 dogs, PMID 7983628).",
+        "consumed_by": "core.lymphoma_grounded caps every cytarabine agent at min(kill, ceiling / duty).",
+        "live": True,
+        "note": "LIVE and in the right direction: an efficacy CEILING used as a kill is the dangerous shape, so it is applied "
+                "as a cap rather than reported, and it bites -- it is what forced the search to add escapes E11 and E12.",
+    },
+    "organ loads from a rule-of-three bound where a trial saw no events": {
+        "stated": "lymphoma_survivability.DERIVED, with RULE_REVERSIBLE_CAP = 0.5.",
+        "consumed_by": "lymphoma_unknowns_mc._build replaces the stored load, and lymphoma_optimization.chance_constrained "
+                       "takes the ELEMENT-WISE MAXIMUM of the posterior quantile and the stored bound.",
+        "live": True,
+        "note": "LIVE. A toxicity bound over-charges, so a loose one is harmless; the maximum was added in M.45 precisely so a "
+                "dose vector cannot be feasible only under the reading that flatters it.",
+    },
+    "escape rates with no source (six routes, prior 0.1)": {
+        "stated": "lymphoma_escape_rates.BASIS marks them UNSOURCED; lymphoma_unknowns_mc.UNSOURCED_BOUNDS sweeps them.",
+        "consumed_by": "every swept verdict draws them log-uniformly over the bounds; the deterministic table uses 0.1.",
+        "live": True, "note": "LIVE.",
+    },
+    "buildable / near-future tier labels": {
+        "stated": "agent names carry [buildable]; core.lymphoma_catalogue marks the tier.",
+        "consumed_by": "nothing numeric -- the tier gates whether an agent may appear in a programme at all, and the mix is "
+                       "reported with the verdict.",
+        "live": False,
+        "note": "INERT by design and permitted by the project's own rule: a near-future agent counts, and the programme is "
+                "reported with its tier mix. Named here so it is not mistaken for an unexamined caveat.",
+    },
+    "antigen presence on the tumour (was a test gate)": {
+        "stated": "lymphoma_ungated.PRIORS.",
+        "consumed_by": "lymphoma_ungated.both_ways, ungated_verdict and resolve_without rebuild the programme in each branch.",
+        "live": True,
+        "note": "LIVE as of M.46, and it changed the answer: the branch where the construct's antigens are all absent does not "
+                "close on anything in the catalogue, at any dose.",
+    },
+}
+
+
+def caveat_consumption() -> dict:
+    """Which caveats change a number and which are only reported. The inert ones are the ones to read."""
+    return {"n": len(CAVEATS),
+            "live": [k for k, v in CAVEATS.items() if v["live"]],
+            "inert": [k for k, v in CAVEATS.items() if not v["live"]],
+            "detail": CAVEATS}
