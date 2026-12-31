@@ -14,6 +14,36 @@ course ends too soon, or no depth was ever derived).
 Wes, 2026-12-31: *"to me they should be the same thing, because if a therapy doesnt kill enough is a
 therapy that didnt work right?"* Stated in code in `hsa_what_closed_means`.
 
+**NO VERDICT IS A SHARE OF DOGS (Wes, 2026-12-31: "57% of dogs is still too conditional, the whole
+point about looking at all escapes is to remove the stastical aspect to all this"). The 57% below is
+SUPERSEDED as a verdict.** Run `hsa_strata.strata()` and `hsa_strata.robustness()`.
+
+**The patient is fixed: a non-large breed, neutered.** That removes the lower half of the immune
+competence range (thymic decline starts earlier in large breeds). It does not narrow growth rate, and
+this line has no hormone-dependent route.
+
+**What decides which dogs: how fast the tumour grows.** At the central estimate of every agent input:
+
+| stratum (tumour doubling time) | 72-week activator course | 96-week course (passes the toxicity gate) |
+|---|---|---|
+| faster than 11 days (72 wk) / 14 days (96 wk) | CLOSED in every dog | CLOSED in every dog |
+| slower than 21 days (72 wk) / 26 days (96 wk) | OPEN in every dog: not deep enough inside the window | OPEN in every dog |
+| the band between | NOT RESOLVED: burden left after surgery, competence, and chance in the last cells | NOT RESOLVED |
+
+The slow tumour is the open one because every kill here is carried as a multiple of growth; that scaling
+is sound for chemotherapy and not established for an immune kill, so the slow stratum's verdict rests on
+a modelling choice and is graded as one. About 1-2% of dogs flip on chance alone in the last few cells:
+that is neither a stratum nor an input and is reported as the finding it is.
+
+**Separately, in every stratum: a tumour deposit in the brain is OPEN** (4 to 13 cells, see below).
+
+**Robustness, never the verdict:** the closed verdicts hold if the macrophage activator removes at least
+1.0 of growth (0.99 of that input range); below it they hold in 0.38. That is uncertainty about one
+32-dog trial, not a share of dogs.
+
+**The programme's own hazard** (about 0.10; 0.24 with the heart involved) is reported beside the verdict
+and not multiplied into it.
+
 **Current count under this definition:** zero cells closed unconditionally. Of 143 previously marked
 closed, **130** are carried by a clone the cells-to-zero simulation takes to zero and are closed in
 **0.57 of dogs** (0.78 on the pessimistic persistence reading), and **13 are open, not deep enough**:
