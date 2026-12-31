@@ -17,9 +17,8 @@ near-future agents count, theoretical ones do not.
 **Run before answering any "is it covered / what is open" question:** `lymphoma_standard_audit.failing()` returns **0**;
 `wrongly_reported_as_gaps()` returns **9**, none of which may be presented as open under any phrasing;
 `lymphoma_no_gates.violations()` returns **0**; `lymphoma_sites.enumeration()` for the site table. Suite:
-`tests/test_lymphoma_universe.py`, **89 passed in 43 minutes** at commit `0a47b0f`. The two M.52 guards were added after
-that run and pass individually; the number here is the last validated FULL run and is not updated until another one
-finishes, because quoting a count from a run that has not completed is how a report starts stating things nobody checked.
+`tests/test_lymphoma_universe.py`, **93 passed in 56 minutes** at commit `45ed768`, which is the finished code of this
+session. The number here is only ever the last validated FULL run, and it is not updated until another one finishes.
 
 ### The programme
 
