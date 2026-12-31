@@ -293,3 +293,15 @@ _s("deangelo2021", "DeAngelo DJ, Radia DH, George TI, et al. Safety and efficacy
 _s("barnard2007", "Barnard 2007", "17571994", "10.2460/javma.230.12.1877",
    "samarium for canine primary bone tumours, 35 dogs, citing a 162-dog amputation-alone comparator",
    checked="abstract", language="English", country="Australia")
+
+# --- the deacetylase class (searched 2026-12-31) ---------------------------------------------------------------
+_s("kisseberth2008", "Kisseberth 2008", "18593248", "10.2460/ajvr.69.7.938",
+   "9 canine tumour cell lines screened against two deacetylase inhibitors", country="United States")
+_s("lin2010", "Lin 2010", "20233974", "10.1182/blood-2009-07-231985",
+   "canine and mouse mast cell lines with various KIT mutations, normal canine mast cells, and primary canine "
+   "malignant mast cells", country="United States")
+_s("collier2021", "Collier 2021", "33492438", "10.1007/s00280-020-04229-3",
+   "phase one of AR-42 in 17 people with solid tumours, with pharmacokinetics", country="United States")
+_s("welling2021", "Welling 2021", "34667843", "10.1002/lio2.643",
+   "phase zero surgical study: AR-42 for three weeks before resection, drug measured in the removed tumour",
+   country="United States")

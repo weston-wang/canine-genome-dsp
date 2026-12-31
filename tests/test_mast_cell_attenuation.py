@@ -9,7 +9,7 @@ import math
 
 import pytest
 
-from canine_dsp.mast_cell import arrest, audit, closure, harm, mortality, pathway_below_kit, sweep
+from canine_dsp.mast_cell import arrest, audit, closure, deacetylase, harm, mortality, pathway_below_kit, sweep
 from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
 from canine_dsp.mast_cell.evidence import fact, value
@@ -528,3 +528,73 @@ def test_no_rate_for_the_new_class_enters_the_catalogue():
     assert not any("fedratinib" in k or "jak" in k.lower() or "stat5" in k.lower() for k in AGENTS), \
         "the class below KIT must not acquire a catalogued agent on the strength of a cell-line assay"
     assert "No kill rate" in pathway_below_kit.can_it_reach_its_own_concentration()["what_is_not_claimed"]
+
+
+# =====================================================================================================================
+# THE DEACETYLASE CLASS (2026-12-31), the second of the eight unassessed classes searched.
+# =====================================================================================================================
+
+
+def test_every_route_that_beats_a_kit_agent_is_accounted_for():
+    """The guard on an overstated route-crossing claim. The first version of this analysis read a TRUNCATED listing
+    of the escape table, found eight routes where there are eighteen, and left ten unaccounted. A route nobody
+    classified is a route the claim quietly assumes away."""
+    r = deacetylase.routes_it_survives()
+    assert r["unexplained"] == [], r["unexplained"]
+    groups = ("not_defeated_by", "still_limited_by", "does_not_apply_to_a_small_molecule", "generic_to_any_drug")
+    seen = [k for g in groups for k in r[g]]
+    assert len(seen) == len(set(seen)), "a route is in two groups at once"
+    assert set(seen) == set(r["routes_that_defeat_a_kit_agent"])
+    # The claim is about the KIT-mechanism subset, so it must be a MINORITY of the routes, not a majority.
+    assert len(r["not_defeated_by"]) < len(r["routes_that_defeat_a_kit_agent"]) / 2
+
+
+def test_the_routes_it_survives_are_the_ones_that_change_the_kit_protein():
+    """Mechanism, not wishful grouping: each route it survives must actually name one of this programme's KIT
+    agents, and the agent's own mechanism must be transcriptional rather than a second kinase block."""
+    r = deacetylase.routes_it_survives()
+    for key in r["not_defeated_by"]:
+        assert {"kit_inhibitor", "kit_antibody"} & set(ESCAPES[key].defeats), key
+    assert "removes KIT by blocking its transcription" in deacetylase.WHAT_IT_DOES
+    # The two routes that are live against this agent must be surfaced, not buried among the generic ones.
+    assert set(r["live_generic_routes"]) == {"under_exposure", "dose_lost_to_side_effects"}
+
+
+def test_reach_credits_none_of_the_measured_tumour_accumulation():
+    """Rule 14 gives this class the best access evidence in the catalogue -- drug measured in tumour tissue cut out
+    of a patient, with target engagement in the same tissue -- and the test still runs on PLASMA alone, because
+    accumulation is a property of the tissue it was measured in and a skin tumour is not a schwannoma."""
+    c = deacetylase.can_it_reach_its_own_concentration()
+    assert c["accumulation_credited"] == "none"
+    assert c["reaches_it_on_plasma_alone"]
+    # Margin is thin, and must read as thin: under two fold at the ceiling, under 1.2 at the hardest canine line.
+    assert 1.0 < c["fold_over_the_working_concentration_on_plasma_alone"] < 2.0
+    assert c["fold_at_the_hardest_canine_line"] < 1.2
+    # The licensed member of the class is the weak one, which is the point worth not losing.
+    assert c["the_licensed_member_needs_micromolar"] > c["working_concentration_micromolar"]
+
+
+def test_the_in_vitro_figures_are_transfers_and_not_measurements():
+    """Caught in the commit after they were written: eighteen cultured-cell concentrations had been registered as
+    MEASURED, a grade this line reserves for something counted in dogs with this disease. A flask is not a dog."""
+    for name in ("ar42_canine_mast_cell_ic50_ceiling_micromolar", "fedratinib_ic50_high_micromolar",
+                 "ruxolitinib_ic50_low_micromolar", "ar42_peak_plasma_micromolar_at_the_recommended_dose"):
+        f = fact(name)
+        assert f.grade == "TRANSFERRED", "%s reads as %s" % (name, f.grade)
+        assert f.direction, "%s is a transfer with no direction" % name
+
+
+def test_the_harm_that_runs_against_the_agent_is_charged_where_it_fell():
+    """A harm landing on the one organ this programme has overspent is the harm most tempting to re-file somewhere
+    cheaper. Lymphopenia is an immune injury and must read as one."""
+    h = deacetylase.where_the_harm_falls()
+    assert h["lands_on_an_organ_already_over_budget"] == ["immune"]
+    assert h["by_organ"]["immune"]["headroom_left_in_this_organ"] < 0
+    # Its largest single rate is on marrow, which has headroom -- but the headroom must be reported, not assumed.
+    assert h["by_organ"]["marrow"]["headroom_left_in_this_organ"] > 0
+    assert h["by_organ"]["life"]["worst_single_rate_in_people"] == 0.0
+
+
+def test_the_deacetylase_class_enters_no_kill_into_the_catalogue():
+    assert not any("ar42" in k or "deacetyl" in k or "vorinostat" in k for k in AGENTS)
+    assert "No kill rate" in deacetylase.can_it_reach_its_own_concentration()["what_is_not_claimed"]

@@ -1010,21 +1010,135 @@ convention("stable_disease_diameter_rise_allowed", 1.2, quantity=Q.RATIO,
 # =====================================================================================================================
 _IC = "concentration halving growth of canine mast cell tumour cells over 48 hours"
 _CMAX = "peak plasma concentration in a person at the stated clinical dose"
-measured("r763_ic50_low_micromolar", 0.005, Q.RATIO, "keller2018", kind=_IC)
-measured("r763_ic50_high_micromolar", 0.05, Q.RATIO, "keller2018", kind=_IC)
-measured("r763_peak_plasma_micromolar", 0.09, Q.RATIO, "keller2018", kind=_CMAX)
-measured("fedratinib_ic50_low_micromolar", 0.1, Q.RATIO, "keller2018", kind=_IC)
-measured("fedratinib_ic50_high_micromolar", 2.0, Q.RATIO, "keller2018", kind=_IC)
-measured("fedratinib_peak_plasma_micromolar", 2.8, Q.RATIO, "keller2018", kind=_CMAX)
-measured("azd1480_ic50_low_micromolar", 0.1, Q.RATIO, "keller2018", kind=_IC)
-measured("azd1480_ic50_high_micromolar", 2.0, Q.RATIO, "keller2018", kind=_IC)
-measured("azd1480_peak_plasma_micromolar", 1.7, Q.RATIO, "keller2018", kind=_CMAX)
-measured("ruxolitinib_ic50_low_micromolar", 10.0, Q.RATIO, "keller2018", kind=_IC)
-measured("ruxolitinib_ic50_high_micromolar", 20.0, Q.RATIO, "keller2018", kind=_IC)
-measured("ruxolitinib_peak_plasma_micromolar", 2.3, Q.RATIO, "keller2018", kind=_CMAX)
-measured("pimozide_ic50_low_micromolar", 0.5, Q.RATIO, "keller2018", kind=_IC)
-measured("pimozide_ic50_high_micromolar", 5.0, Q.RATIO, "keller2018", kind=_IC)
-measured("pimozide_peak_plasma_micromolar", 0.007, Q.RATIO, "keller2018", kind=_CMAX)
-measured("piceatannol_ic50_low_micromolar", 10.0, Q.RATIO, "keller2018", kind=_IC)
-measured("piceatannol_ic50_high_micromolar", 50.0, Q.RATIO, "keller2018", kind=_IC)
-measured("piceatannol_peak_plasma_micromolar", 8.1, Q.RATIO, "keller2018", kind=_CMAX)
+#: WHY THESE ARE TRANSFERS AND NOT MEASUREMENTS, corrected 2026-12-31 in the commit after they were written.
+#: `measured()` on this line means counted in DOGS WITH THIS DISEASE. A concentration that halves growth of
+#: cultured cells over 48 hours is counted in a FLASK, and the line already carries a cell-line population for
+#: exactly that case. Registering eighteen of them as MEASURED inflated the grade of every reach margin computed
+#: from them. The direction is a FLOOR in both senses that matter: culture medium carries a fraction of plasma's
+#: protein, so an animal needs at least this much drug to see the same free concentration, and a 48-hour assay
+#: reads the concentration that halves a population rather than the one that clears it.
+_IC_WHY = ("A concentration measured against cultured canine mast cell tumour cells, carried to the dog. Culture "
+           "medium holds far less protein than plasma, so the same total concentration leaves more drug free in "
+           "the flask than in the animal, and the animal therefore needs at least this much.")
+_CMAX_WHY = ("A peak plasma concentration measured in people at a stated oral dose, carried to the dog to ask "
+             "whether the drug can reach its working concentration at all. NO CANINE PHARMACOKINETIC STUDY OF "
+             "ANY OF THESE AGENTS EXISTS, so the direction is either way: a dog may clear the drug faster or "
+             "slower than a person, and nothing here says which.")
+transferred("r763_ic50_low_micromolar", 0.005, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("r763_ic50_high_micromolar", 0.05, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("r763_peak_plasma_micromolar", 0.09, Q.RATIO, "keller2018", from_population=_HUMAN,
+            direction="either way", justification=_CMAX_WHY, kind=_CMAX)
+transferred("fedratinib_ic50_low_micromolar", 0.1, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("fedratinib_ic50_high_micromolar", 2.0, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("fedratinib_peak_plasma_micromolar", 2.8, Q.RATIO, "keller2018", from_population=_HUMAN,
+            direction="either way", justification=_CMAX_WHY, kind=_CMAX)
+transferred("azd1480_ic50_low_micromolar", 0.1, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("azd1480_ic50_high_micromolar", 2.0, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("azd1480_peak_plasma_micromolar", 1.7, Q.RATIO, "keller2018", from_population=_HUMAN,
+            direction="either way", justification=_CMAX_WHY, kind=_CMAX)
+transferred("ruxolitinib_ic50_low_micromolar", 10.0, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("ruxolitinib_ic50_high_micromolar", 20.0, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("ruxolitinib_peak_plasma_micromolar", 2.3, Q.RATIO, "keller2018", from_population=_HUMAN,
+            direction="either way", justification=_CMAX_WHY, kind=_CMAX)
+transferred("pimozide_ic50_low_micromolar", 0.5, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("pimozide_ic50_high_micromolar", 5.0, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("pimozide_peak_plasma_micromolar", 0.007, Q.RATIO, "keller2018", from_population=_HUMAN,
+            direction="either way", justification=_CMAX_WHY, kind=_CMAX)
+transferred("piceatannol_ic50_low_micromolar", 10.0, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("piceatannol_ic50_high_micromolar", 50.0, Q.RATIO, "keller2018", from_population=_CANINE_LINE,
+            direction="floor", justification=_IC_WHY, kind=_IC)
+transferred("piceatannol_peak_plasma_micromolar", 8.1, Q.RATIO, "keller2018", from_population=_HUMAN,
+            direction="either way", justification=_CMAX_WHY, kind=_CMAX)
+
+
+# =====================================================================================================================
+# THE DEACETYLASE CLASS (searched 2026-12-31). Two compounds, and they are ONE compound under two names: Kisseberth
+# 2008 screens "S(+)-N-hydroxy-4-(3-methyl-2-phenyl-butyrylamino)benzamide (OSU-HDAC42)", and Lin 2010 opens by
+# citing that paper for what "AR-42" did to a canine mast cell line. So the identity is the authors' own, from the
+# same laboratory, and NOT a cross-compound inference of the kind rule 15 exists to forbid. That matters: every
+# exposure figure below belongs to the same molecule as every potency figure below.
+# =====================================================================================================================
+_IC_BOTH_WAYS = (
+    "A concentration measured against cultured canine mast cell tumour cells. TWO DIFFERENCES PULL OPPOSITE WAYS, "
+    "which is why the direction is either way rather than a bound. The assay figure is itself an UPPER bound (the "
+    "paper reports the mast cell line among its most sensitive at under one micromolar, so the true value is lower "
+    "and reach is easier than this test makes it look). The species transfer pushes the other way: culture medium "
+    "holds far less protein than plasma, so a dog needs more total drug for the same free concentration.")
+_HUMAN_EXPOSURE = (
+    "Measured in people taking the drug orally at a stated dose. No canine pharmacokinetic study of this compound "
+    "exists, so nothing here says whether a dog clears it faster or slower; the figure is carried to ask whether "
+    "the working concentration is reachable at all, not to predict a canine level.")
+_TISSUE = (
+    "Measured in tumour tissue removed at operation after three weeks of dosing, in a person. Carried as EVIDENCE "
+    "THAT THE DRUG CONCENTRATES IN SOLID TUMOUR rather than as a level for this tumour: accumulation above plasma "
+    "is a property of the tissue it was measured in, and a mast cell tumour of the skin is not a schwannoma. The "
+    "reach test below therefore credits NONE of this accumulation and compares the canine working concentration "
+    "against PLASMA alone, which for a tumour sitting in perfused skin behind no barrier is the floor.")
+_IC = "concentration halving growth of canine mast cell tumour cells over 48 hours"
+
+transferred("ar42_canine_mast_cell_ic50_ceiling_micromolar", 1.0, Q.RATIO, "kisseberth2008",
+            from_population=_CANINE_LINE, direction="either way", justification=_IC_BOTH_WAYS, kind=_IC,
+            note="The mast cell tumour line is one of the four named most sensitive of nine canine lines.")
+transferred("ar42_canine_line_ic50_low_micromolar", 0.4, Q.RATIO, "kisseberth2008", from_population=_CANINE_LINE,
+            direction="either way", justification=_IC_BOTH_WAYS, kind=_IC,
+            note="Across the six of nine canine lines that reached a halving concentration at all.")
+transferred("ar42_canine_line_ic50_high_micromolar", 1.3, Q.RATIO, "kisseberth2008", from_population=_CANINE_LINE,
+            direction="either way", justification=_IC_BOTH_WAYS, kind=_IC)
+transferred("vorinostat_canine_mast_cell_ic50_ceiling_micromolar", 5.0, Q.RATIO, "kisseberth2008",
+            from_population=_CANINE_LINE, direction="either way", justification=_IC_BOTH_WAYS, kind=_IC,
+            note="The LICENSED member of the class, and five times weaker here than the unlicensed one.")
+
+transferred("ar42_peak_plasma_micromolar_at_the_recommended_dose", 1.48, Q.RATIO, ("welling2021", "collier2021"),
+            from_population=_HUMAN, direction="either way", justification=_HUMAN_EXPOSURE,
+            kind="peak plasma concentration on day one of 60 mg, the recommended phase two dose",
+            note="Standard deviation 0.38 across the twelve people dosed at 60 mg. At 80 mg one person reached "
+                 "3.25, but 80 mg was abandoned for grade 4 psychosis and thrombocytopenia.")
+transferred("ar42_tumour_tissue_low_micromolar", 0.23, Q.RATIO, "welling2021", from_population=_HUMAN,
+            direction="floor", justification=_TISSUE,
+            kind="concentration in removed tumour tissue after three weeks at 40 mg, below the recommended dose")
+transferred("ar42_tumour_tissue_high_micromolar", 5.2966, Q.RATIO, "welling2021", from_population=_HUMAN,
+            direction="floor", justification=_TISSUE,
+            kind="concentration in removed tumour tissue after three weeks at 40 mg, below the recommended dose")
+transferred("ar42_tumour_to_plasma_ratio_low", 1.59, Q.RATIO, "welling2021", from_population=_HUMAN,
+            direction="floor", justification=_TISSUE,
+            kind="lowest of ten tumour-to-plasma ratios across five tumours; EVERY one exceeded one")
+transferred("ar42_tumour_to_plasma_ratio_high", 53.4, Q.RATIO, "welling2021", from_population=_HUMAN,
+            direction="floor", justification=_TISSUE, kind="highest of ten tumour-to-plasma ratios across five tumours")
+
+#: Harm, over the SEVENTEEN people in the phase one trial, grade 3 or worse and attributed to treatment. Recorded
+#: here but NOT charged in the ledger, for the same reason the three other uncatalogued agents are excused: the
+#: agent carries no kill, so a charge would be scored against nothing. What these do support is the one question
+#: that decides whether the class is worth pursuing on THIS programme -- whether its harm lands on an organ this
+#: programme has already spent -- and `deacetylase.where_the_harm_falls()` answers that from these rows.
+_H3 = "grade 3 or worse laboratory value, attributed to treatment, in a person"
+_HC = "grade 3 or worse clinical event, attributed to treatment, in a person"
+transferred("ar42_grade_three_thrombocytopenia", 5.0 / 17.0, Q.RATIO, "collier2021", from_population=_HUMAN,
+            direction="either way", justification=_HUMAN_EXPOSURE, kind=_H3, k=5, n=17,
+            note="No clinically significant bleeding; counts recovered on a dose hold. The same trial in blood "
+                 "cancers saw it in 16 of 27 and set its own maximum tolerated dose at 40 mg, not 60.")
+transferred("ar42_grade_three_lymphopenia", 3.0 / 17.0, Q.RATIO, "collier2021", from_population=_HUMAN,
+            direction="either way", justification=_HUMAN_EXPOSURE, kind=_H3, k=3, n=17)
+transferred("ar42_grade_three_anaemia", 2.0 / 17.0, Q.RATIO, "collier2021", from_population=_HUMAN,
+            direction="either way", justification=_HUMAN_EXPOSURE, kind=_H3, k=2, n=17)
+transferred("ar42_grade_three_nausea", 2.0 / 17.0, Q.RATIO, "collier2021", from_population=_HUMAN,
+            direction="either way", justification=_HUMAN_EXPOSURE, kind=_HC, k=2, n=17)
+transferred("ar42_grade_three_clot", 1.0 / 17.0, Q.RATIO, "collier2021", from_population=_HUMAN,
+            direction="either way", justification=_HUMAN_EXPOSURE, kind=_HC, k=1, n=17)
+transferred("ar42_grade_four_psychosis", 1.0 / 17.0, Q.RATIO, "collier2021", from_population=_HUMAN,
+            direction="ceiling", justification=_HUMAN_EXPOSURE + " It occurred at 80 mg, ABOVE the recommended "
+            "dose, and the investigators graded it only possibly related, so for the recommended dose it is a "
+            "ceiling rather than an estimate.", kind=_HC, k=1, n=17)
+transferred("ar42_death_attributed_to_treatment", 0.0, Q.RATIO, "collier2021", from_population=_HUMAN,
+            direction="either way", justification=_HUMAN_EXPOSURE, kind="death attributed to treatment, in a person",
+            k=0, n=17, note="Zero of 17. A zero over 17 is a statement about seventeen people, not about safety.")

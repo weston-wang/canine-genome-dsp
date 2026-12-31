@@ -6,7 +6,7 @@
 
 **What this document is.** The list a closing programme has to answer, written down before any closing work. It closes nothing. An absent site reads as closed and is not, so the list comes first.
 
-**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 54 escape routes. 42 candidate treatments. 241 registered figures, of which 186 are counted in dogs with this disease and 26 are labelled transfers.
+**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 54 escape routes. 42 candidate treatments. 257 registered figures, of which 168 are counted in dogs with this disease and 60 are labelled transfers.
 
 ## 1. Site table
 
@@ -259,7 +259,7 @@ Every class that could plausibly matter, so that a later claim of closure can be
 | Kinase inhibitor | Human KIT inhibitors built for the resistance mutations (activation-loop and switch-pocket) *Licensed in people for KIT-driven disease. Whether they bind the canine resistance mutants is the question.* | near future | not yet searched |  |
 | Kinase inhibitor | Inhibitors of the pathway below KIT *SEARCHED 2026-12-31. The route where signalling is switched on below KIT defeats BOTH of this programme's KIT agents, and this class acts at that node, so it is not defeated by it. Target confirmed in the dog: phosphorylated STAT5 in neoplastic cells of 9 of 9 canine tumours by immunohistochemistry, at every grade, plus phosphorylated JAK2 in two canine lines and growth inhibition in primary cells from three dogs. SIX AGENTS TESTED, AND ONLY THREE CAN REACH THEIR CANINE IC50 AT A CLINICAL DOSE -- see pathway_below_kit.can_it_reach_its_own_concentration(). Lead is fedratinib; the two LICENSED agents cannot reach, which inverts the paper's own rank-order of potency, and the reported synergy all involves one of them.* | near future | evidence in hand | [Keller 2018](https://doi.org/10.1111/vco.12311) |
 | Targeted drug | HSP90 inhibitor *Responses in dogs with this disease in a phase one trial; target present in 27 of 27 tumours.* | near future | evidence in hand | [London 2011](https://doi.org/10.1371/journal.pone.0027018), [Lehmen 2026](https://doi.org/10.1177/10406387261514024), [Takeuchi 2011](https://doi.org/10.1292/jvms.11-0093) |
-| Targeted drug | HDAC inhibitor | near future | not yet searched |  |
+| Targeted drug | HDAC inhibitor *SEARCHED 2026-12-31, and the best-placed class found so far. FOUR of the eighteen routes that defeat a KIT agent do not defeat this one, because it removes KIT by blocking its TRANSCRIPTION rather than by binding the kinase, so a second mutation, an uninhibited activating mutation and overproduction all leave it working; it also lowers TOTAL STAT3/5 and Akt, which is the node below KIT, and separates KIT from HSP90, which is a separate agent's mechanism. Measured in canine lines carrying various KIT mutations, in normal canine mast cells and in PRIMARY canine malignant mast cells. Reaches 1.48 fold over the canine working concentration on PLASMA ALONE at the recommended human dose, crediting none of the 1.59-to-53.4-fold accumulation measured in tumour tissue cut out of patients. NO DOG HAS TAKEN IT, the licensed member of the class is five times weaker, and part of its harm lands on the one organ this programme has overspent. See deacetylase.py.* | near future | evidence in hand | [Kisseberth 2008](https://doi.org/10.2460/ajvr.69.7.938), [Lin 2010](https://doi.org/10.1182/blood-2009-07-231985), [Collier 2021](https://doi.org/10.1007/s00280-020-04229-3), [Welling 2021](https://doi.org/10.1002/lio2.643) |
 | Targeted drug | Depriving the cell of a nutrient it cannot make *The axis two other lines found missing from their catalogues; named here so it is not missing again.* | near future | not yet searched |  |
 | Antibody | Anti-PD-1 antibody, conditionally licensed for dogs | exists today | evidence in hand | [Chon 2026](https://doi.org/10.1093/jvimsj/aalag098), [Martin 2026](https://doi.org/10.1111/vco.70110) |
 | Antibody | Anti-KIT antibody *Phase one in dogs with this disease; not marketed.* | near future | evidence in hand | [London 2017](https://doi.org/10.1158/1078-0432.CCR-16-2152) |
@@ -315,6 +315,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Chen 2022. subcutaneous form, 216 tumours. PMID 36136708. Read as: abstract. [doi:10.3390/vetsci9090493](https://doi.org/10.3390/vetsci9090493)
 - Chon 2026. caninised anti-PD-1 antibody, 26 dogs with this disease. PMID 42247661. Read as: abstract. [doi:10.1093/jvimsj/aalag098](https://doi.org/10.1093/jvimsj/aalag098)
 - Ciammaichella 2025. node removal complications, 127 dogs with skin cancers. PMID 40826511. Read as: abstract. [doi:10.1111/vsu.70003](https://doi.org/10.1111/vsu.70003)
+- Collier 2021. phase one of AR-42 in 17 people with solid tumours, with pharmacokinetics. PMID 33492438. Read as: abstract. [doi:10.1007/s00280-020-04229-3](https://doi.org/10.1007/s00280-020-04229-3)
 - Cooper 2009. case report, extradural spinal. PMID 19335472. Read as: abstract. [doi:10.1111/j.1751-0813.2009.00397.x](https://doi.org/10.1111/j.1751-0813.2009.00397.x)
 - Costa 2022. immune cells in 50 tumours. PMID 35490489. Read as: abstract. [doi:10.1016/j.rvsc.2022.04.005](https://doi.org/10.1016/j.rvsc.2022.04.005)
 - De Ridder 2021. randomised trial, intratumoural tigilanol tiglate, 123 dogs. PMID 32542733. Read as: abstract. [doi:10.1111/jvim.15806](https://doi.org/10.1111/jvim.15806)
@@ -341,6 +342,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Jones 2021. 12-month follow-up of the tigilanol trial. PMID 33350511. Read as: abstract. [doi:10.1111/jvim.16018](https://doi.org/10.1111/jvim.16018)
 - Keller 2018. JAK2/STAT5 below KIT: two canine lines, primary cells from 3 dogs, tumours from 9. PMID 28397975. Read as: abstract. [doi:10.1111/vco.12311](https://doi.org/10.1111/vco.12311)
 - Kingsbury 2024. case report, intracranial by direct invasion. PMID 38450948. Read as: abstract. [doi:10.1002/vms3.1402](https://doi.org/10.1002/vms3.1402)
+- Kisseberth 2008. 9 canine tumour cell lines screened against two deacetylase inhibitors. PMID 18593248. Read as: abstract. [doi:10.2460/ajvr.69.7.938](https://doi.org/10.2460/ajvr.69.7.938)
 - Kiupel 2004. KIT staining pattern, 100 dogs. PMID 15232137. Read as: abstract. [doi:10.1354/vp.41-4-371](https://doi.org/10.1354/vp.41-4-371)
 - Kiupel 2011. pathology series, 95 dogs. PMID 21062911. Read as: abstract. [doi:10.1177/0300985810386469](https://doi.org/10.1177/0300985810386469)
 - Kobayashi 2015. imatinib-resistant sublines. PMID 25684098. Read as: abstract. [doi:10.1111/ejh.12526](https://doi.org/10.1111/ejh.12526)
@@ -351,6 +353,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Lampreht Tratar 2026. case report, nose, electric-pulse chemotherapy with interleukin-12 gene transfer. PMID 42137774. Read as: abstract. [doi:10.3389/fvets.2026.1813360](https://doi.org/10.3389/fvets.2026.1813360)
 - Lehmen 2026. HSP90 staining, 27 tumours. PMID 43230532. Read as: abstract. [doi:10.1177/10406387261514024](https://doi.org/10.1177/10406387261514024)
 - Letard 2008. KIT sequencing, 191 dogs. PMID 18644978. Read as: abstract. [doi:10.1158/1541-7786.MCR-08-0067](https://doi.org/10.1158/1541-7786.MCR-08-0067)
+- Lin 2010. canine and mouse mast cell lines with various KIT mutations, normal canine mast cells, and primary canine malignant mast cells. PMID 20233974. Read as: abstract. [doi:10.1182/blood-2009-07-231985](https://doi.org/10.1182/blood-2009-07-231985)
 - London 2009. randomised trial, toceranib, 145 treated dogs. PMID 19470739. Read as: abstract. [doi:10.1158/1078-0432.CCR-08-1860](https://doi.org/10.1158/1078-0432.CCR-08-1860)
 - London 2011. HSP90 inhibitor prodrug, 25 dogs with any tumour. PMID 22073242. Read as: abstract. [doi:10.1371/journal.pone.0027018](https://doi.org/10.1371/journal.pone.0027018)
 - London 2017. anti-KIT antibody, 13 dogs. PMID 27815356. Read as: abstract. [doi:10.1158/1078-0432.CCR-16-2152](https://doi.org/10.1158/1078-0432.CCR-16-2152)
@@ -418,6 +421,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Weishaar 2014. node classification, 41 cases. PMID 25172053. Read as: abstract. [doi:10.1016/j.jcpa.2014.07.004](https://doi.org/10.1016/j.jcpa.2014.07.004)
 - Weishaar 2018. randomised trial, toceranib against vinblastine, 88 dogs. PMID 29194765. Read as: abstract. [doi:10.1111/jvim.14889](https://doi.org/10.1111/jvim.14889)
 - Weiskopf K, Anderson KL, Ito D, et al. Eradication of canine diffuse large B-cell lymphoma in a murine xenograft model with CD47 blockade and anti-CD20. Cancer Immunol Res 2016;4(12):1072-87.. xenograft study with canine-specific reagents. PMID 27856424. Read as: abstract. [doi:10.1158/2326-6066.CIR-16-0105](https://doi.org/10.1158/2326-6066.CIR-16-0105)
+- Welling 2021. phase zero surgical study: AR-42 for three weeks before resection, drug measured in the removed tumour. PMID 34667843. Read as: abstract. [doi:10.1002/lio2.643](https://doi.org/10.1002/lio2.643)
 - Whittemore 2019. randomised trial of prednisone in 24 healthy dogs with endoscopy. PMID 31593364. Read as: abstract. [doi:10.1111/jvim.15630](https://doi.org/10.1111/jvim.15630)
 - Wiley 2023. case report, primary in the heart. PMID 37269789. Read as: abstract. [doi:10.1016/j.jvc.2023.05.005](https://doi.org/10.1016/j.jvc.2023.05.005)
 - Yale 2020. case report with necropsy, heart and pericardium. PMID 33222871. Read as: abstract. [doi:10.1016/j.jcpa.2020.08.006](https://doi.org/10.1016/j.jcpa.2020.08.006)

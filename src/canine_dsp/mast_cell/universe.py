@@ -122,7 +122,19 @@ _C = (
     Candidate("chaperone_inhibitor", "Targeted drug", "HSP90 inhibitor", "near future", "evidence in hand",
               ("london2011", "lehmen2026", "takeuchi2011"),
               note="Responses in dogs with this disease in a phase one trial; target present in 27 of 27 tumours."),
-    Candidate("deacetylase_inhibitor", "Targeted drug", "HDAC inhibitor", "near future", "not yet searched"),
+    Candidate("deacetylase_inhibitor", "Targeted drug", "HDAC inhibitor", "near future", "evidence in hand",
+              ("kisseberth2008", "lin2010", "collier2021", "welling2021"),
+              note="SEARCHED 2026-12-31, and the best-placed class found so far. FOUR of the eighteen routes that "
+                   "defeat a KIT agent do not defeat this one, because it removes KIT by blocking its "
+                   "TRANSCRIPTION rather than by binding the kinase, so a second mutation, an uninhibited "
+                   "activating mutation and overproduction all leave it working; it also lowers TOTAL STAT3/5 and "
+                   "Akt, which is the node below KIT, and separates KIT from HSP90, which is a separate agent's "
+                   "mechanism. Measured in canine lines carrying various KIT mutations, in normal canine mast "
+                   "cells and in PRIMARY canine malignant mast cells. Reaches 1.48 fold over the canine working "
+                   "concentration on PLASMA ALONE at the recommended human dose, crediting none of the 1.59-to-"
+                   "53.4-fold accumulation measured in tumour tissue cut out of patients. NO DOG HAS TAKEN IT, "
+                   "the licensed member of the class is five times weaker, and part of its harm lands on the one "
+                   "organ this programme has overspent. See deacetylase.py."),
     Candidate("metabolic_dependency", "Targeted drug", "Depriving the cell of a nutrient it cannot make",
               "near future", "not yet searched",
               note="The axis two other lines found missing from their catalogues; named here so it is not missing again."),
