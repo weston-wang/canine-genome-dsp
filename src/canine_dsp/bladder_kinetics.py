@@ -488,3 +488,58 @@ def the_backbone_effect(n: int = 6_000, seed: int = 11) -> dict:
                          "added agents must beat comes from a cohort it was not measured in",
             "why_it_matters_here": "the best added systemic agent sits 2% above the growth bar, so "
                                    "a term of 0.0086/day is not a refinement, it decides the result"}
+
+
+# ========================================== differentiation, and the shape the model could not hold
+ARREST_ARMS = ("toceranib", "chlorambucil")
+
+
+def arrest_not_kill(n: int = 6_000, seed: int = 11) -> dict:
+    """Differentiation was the last unassessed kill mechanism. Its proxy is already in the catalogue.
+
+    Searching the concept finds nothing: no trial in this disease reports driving a tumour to
+    differentiate. Rule 14 says name the measurable proxy and search THAT, and the proxy for
+    differentiation -- cells leaving the dividing pool without dying -- is GROWTH ARREST WITHOUT
+    SHRINKAGE, which is a volume response of stable disease in nearly every dog with survival far
+    longer than that volume change would predict. Two arms here have exactly that shape:
+
+        toceranib      2 PR, 30 SD, 5 PD of 37, net +0.0011/day against a growth bar of 0.0097
+        chlorambucil   1 PR, 20 SD,  9 PD of 30, net +0.0047/day
+
+    Toceranib's arm therefore has 88% of the tumour's growth removed, and the model credits it with
+    NOTHING -- its incremental kill comes out at -0.0097, because the kill is measured as a
+    difference from a comparator that SHRINKS, and an arrested arm minus a shrinking arm is
+    negative, which the model floors at zero.
+
+    The cause is representation, not attribution, and it is mechanistic: KILL SUBTRACTS FROM THE
+    RATE, ARREST MULTIPLIES IT. The two cannot be carried in one term. An arrest agent can never
+    clear a tumour, however long it is given, because it never drives the rate below zero -- which
+    is why it has no place in the clearance test. But it lowers the bar every OTHER agent has to
+    beat, and that bar is shared by every route and every site at once.
+
+    Returned as a FRACTION OF GROWTH REMOVED, not as a kill, so it can never be summed with one.
+    """
+    g = growth_prior(n=min(n, 20_000), seed=seed)["median_per_day"]
+    out = {}
+    for arm in ARREST_ARMS:
+        f = fit_arm(arm, n=n, seed=seed)
+        frac = 1.0 - (f.mu / g) if f.mu > 0 else None
+        out[arm] = {"net_per_day": f.mu, "fraction_of_growth_removed": frac,
+                    "read_as_a_kill_instead": incremental_kill(arm, n=min(n, 4_000))["kill_per_day"],
+                    "arm": G.ARMS[arm].note or G.ARMS[arm].read_on}
+    return {"per_arm": out, "growth_bar": g,
+            "best_fraction": max((v["fraction_of_growth_removed"] or 0.0)
+                                 for v in out.values()),
+            "grade": E.Kind.DERIVED.value,
+            "basis": "fitted from each arm's own CR/PR/SD/PD counts, the same way every rate in "
+                     "this project is fitted; the arrest reading differs only in whether the "
+                     "result is subtracted from the growth rate or multiplied into it",
+            "why_it_is_not_a_kill": "arrest multiplies the rate and kill subtracts from it, so an "
+                                    "arrest fraction can never drive the rate below zero and has "
+                                    "no place in the clearance test, however long it is given",
+            "where_it_does_count": "it lowers the bar every other agent must beat, and that bar is "
+                                   "shared by every route and every site",
+            "the_transfer_it_still_needs": "the depth was measured at the primary, so the same "
+                                           "per-agent site discount applies to it as to a kill: "
+                                           "slowing division is a property of the cell, but the "
+                                           "drug still has to reach the deposit"}

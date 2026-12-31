@@ -134,6 +134,8 @@ SOURCES: dict[str, Source] = {
     "maeda2019": _s("Maeda 2019, Cancer Immunol Res", "31160277",
                     "10.1158/2326-6066.CIR-18-0751"),
     "maeda2023rev": _s("Maeda 2023, J Vet Med Sci 85:790", "37380433", "10.1292/jvms.23-0204"),
+    "hicks2024": _s("Hicks 2024, Vet Comp Oncol 22:245", "38622074", "10.1111/vco.12972"),
+    "wouda2018": _s("Wouda 2018, Vet Comp Oncol 16:E52", "28799187", "10.1111/vco.12332"),
     "maeda2022jitc": _s("Maeda 2022, J Immunother Cancer", "35131860",
                         "10.1136/jitc-2021-003731"),
     "maeda2021": _s("Maeda 2021, Vet Pathol", "33205710", "10.1177/0300985820967449"),

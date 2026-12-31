@@ -297,6 +297,16 @@ _harm("intravesical_mitomycin", "marrow", 2, 13, EventKind.GRADE3PLUS_DOG, "abbo
       "severe marrow suppression from systemic absorption of an instilled drug")
 _harm("intravesical_mitomycin", "bladder and urethra", 1, 13, EventKind.NO_COUNT, "abbo2010", None,
       "local toxicosis is what set the maximum tolerated dose; no graded count given")
+# THE ARREST AGENT'S HARM, sought once the arrest reading gave it something to contribute. It had
+# no entry either, and its kill is zero, so the test on kill-bearing agents could not see it: the
+# right scope is every agent CONTRIBUTING TO A VERDICT, not every agent with a kill.
+_harm("toceranib", "gut", 0, 23, EventKind.GRADE3PLUS_DOG, "hicks2024", None,
+      "a single-agent series in which the only toceranib-related events were grade 1 and 2 "
+      "diarrhoea or reduced appetite: a sourced ZERO at a denominator of 23, carried as a prior "
+      "with its mass where 23 dogs allow and never as a flat zero. The phase I combination with "
+      "carboplatin names low white cells as the dose-limiting toxicity (Wouda 2018), which bounds "
+      "THE PAIR and is a ceiling for this agent alone, not its own rate")
+
 # THE HARM THAT WAS NEVER SOUGHT. This agent carried a kill of 0.0035/day -- a third of the best
 # systemic rate in the catalogue -- and NO harm entry at all, so the gates charged it nothing and it
 # competed in the programme search for free. The figure was never missing: it is in the SAME PAPER
@@ -357,6 +367,16 @@ _agent("lapatinib", "HER2/EGFR kinase inhibitor", T.EXISTS_TODAY, (A.HER2_KINASE
        note="The largest controlled gain in this disease. HER2 overexpression predicts the "
             "response; the driver mutation does not.",
        evidence=("her2.positive.trial", "resistance.lapatinib_pfs_days"))
+# THE ARREST AGENT. It was in the catalogue as an ARM ONLY -- its response fitted and then
+# discarded, because read as a kill it comes out NEGATIVE against a comparator that shrinks. Read as
+# arrest it removes 88% of the growth rate. Declared here so the gates can charge it.
+_agent("toceranib", "multi-receptor inhibitor, read as arrest not kill", T.EXISTS_TODAY,
+       (A.VESSEL,), (C.BLOOD_SMALL,), ("toceranib",), ("gut",),
+       note="Stable disease in 30 of 37 dogs with a median survival of 149 days is control without "
+            "shrinkage: the volume barely moves and the dog lives, which is what an arrest looks "
+            "like in a volume-response trial. Its contribution is a FRACTION OF GROWTH REMOVED, "
+            "never summed with a kill, and it is excluded from the clearance test by mechanism -- "
+            "multiplying a rate cannot drive it below zero.")
 _agent("sorafenib", "vessel-directed inhibitor (VEGFR and PDGFR)", T.EXISTS_TODAY, (A.VESSEL,),
        (C.BLOOD_SMALL,), ("sorafenib",), ("circulation", "kidney", "liver", "nerve", "gut"),
        note="Benefit tracks the rise in blood pressure, which is the drug acting on vessels, and "

@@ -541,7 +541,11 @@ def test_the_open_routes_are_computed_not_stored():
     from canine_dsp import bladder_programme as P
     r = P.the_routes_left_open()
     assert r["open_cells"] == sum(v["count"] for v in r["routes"].values())
-    assert len(r["routes"]) > 2, "the drug-only list of two routes cannot see radiation's own"
+    # The point is that the list is COMPUTED, so it moves when the programme does. It was two
+    # routes stored by hand, then six once a radiation course brought its own escapes, and it is two
+    # again now that the arrest agent closes the rest -- B4 and B7, at the brain and the eye only.
+    assert set(r["routes"]) == {"B4", "B7"},         "the computed list is the reported programme's own open routes, whatever their number"
+    assert all(set(v["sites"]) <= {"BRAIN_PARENCHYMA", "EYE"} for v in r["routes"].values()),         "what is left open is the access rows, not a kill shortfall"
     assert not hasattr(P, "THE_TWO_ROUTES_LEFT_OPEN"), "the stored list must be gone, not stale"
 
 
@@ -635,8 +639,16 @@ def test_the_backbone_effect_is_credited_to_one_side_or_the_other_but_not_neithe
     assert b["net_shrinkage_in_the_case"] > 0.008
     assert b["growth_bar_for_the_screened_stratum"] < b["growth_bar_as_derived"]
     r = C.where_the_backbone_effect_goes(P.REPORTED_PROGRAMME, q=1.0)
-    assert r["as_the_cohort"]["closed"] >= r["as_the_drug"]["closed"] > r["discarded"]["closed"], \
-        "spending the measured effect on either side must close more than spending it nowhere"
+    # SUPERSEDED, and worth keeping visible: with the arrest agent in the programme all three
+    # attributions give the same count, because the arrest term dominates the bar. B.10 stands as a
+    # correctness fix -- a measured effect credited to nobody is wrong whatever it changes -- but on
+    # the reported programme it is no longer load-bearing. The ordering it asserted
+    # (as_the_cohort >= as_the_drug > discarded) held on the five-agent programme.
+    assert r["as_the_cohort"]["closed"] >= r["as_the_drug"]["closed"] >= r["discarded"]["closed"]
+    base = {k: v for k, v in P.REPORTED_PROGRAMME.items() if k != "toceranib"}
+    r5 = C.where_the_backbone_effect_goes(base, q=1.0)
+    assert r5["as_the_cohort"]["closed"] >= r5["as_the_drug"]["closed"] > r5["discarded"]["closed"], \
+        "without the arrest agent, spending the effect on either side still closes more"
     assert r["discarded"]["backbone_kill_credited"] == 0.0, \
         "the state that was in force has the backbone's measured effect zeroed"
     assert r["what_was_in_force"] == "discarded"
@@ -708,3 +720,60 @@ def test_the_three_day_tables_are_not_the_same_quantity_under_three_names():
             assert d <= anchor + 1e-6, \
                 f"{agent} is credited {d} days against a measured {anchor}"
         assert d <= P.DEFAULT_DAYS.get(agent, d) + 1e-6
+
+
+def test_arrest_is_carried_as_a_fraction_of_growth_and_never_as_a_kill():
+    """Differentiation, found through its measurable proxy, and the shape the model could not hold.
+
+    Searching the concept finds nothing. The proxy -- cells leaving the dividing pool without dying
+    -- is growth arrest without shrinkage, which is already in the catalogue as an arm: stable
+    disease in 30 of 37 dogs with a median survival of 149 days. Read as a kill against a comparator
+    that SHRINKS it comes out negative and is floored at zero; read as arrest it removes 88% of the
+    growth rate.
+
+    The distinction is mechanistic and the test asserts both halves of it: arrest multiplies the
+    rate, so it lowers the bar every other agent must beat, and it can never drive the rate below
+    zero, so it has no place in the clearance test however long it is given.
+    """
+    from canine_dsp import bladder_kinetics as K, bladder_closure as CL, bladder_programme as PR
+    a = K.arrest_not_kill(n=3_000)
+    assert a["per_arm"]["toceranib"]["fraction_of_growth_removed"] > 0.8
+    assert a["per_arm"]["toceranib"]["read_as_a_kill_instead"] < 0, \
+        "read as a kill against a shrinking comparator it is negative, which is the fault"
+    # it lowers the bar, linearly in dose, and only for programmes that contain it
+    assert CL._arrest_factor({"cox": 1.0}) == 1.0
+    assert CL._arrest_factor({"toceranib": 1.0}) < CL._arrest_factor({"toceranib": 0.5}) < 1.0
+    # and the verdict stops depending on the kills adding
+    base = {k: v for k, v in PR.REPORTED_PROGRAMME.items() if k != "toceranib"}
+    without = PR.score(base, {}, q=CL.WINNER_TAKES_ALL)
+    with_it = PR.score(dict(PR.REPORTED_PROGRAMME), {}, q=CL.WINNER_TAKES_ALL)
+    assert with_it["closed"] > without["closed"] + 150, \
+        "the arrest term is what makes the verdict independent of additivity"
+    # it does not clear, and cannot: both gates still pass and the burden is still there
+    assert with_it["survives"] and with_it["ahead_everywhere"]
+    assert with_it["clears_at_the_low_burden"] == 0
+
+
+def test_the_growth_bar_and_the_burden_are_not_the_same_unknown_twice():
+    """The histiocyte line's new class: one unknown entering the arithmetic from both ends.
+
+    There the residual burden after debulking sits inside the growth bar's derivation AND is where
+    the log requirement starts, so one unmeasured term drives both sides. Here it does not, and the
+    reason is structural and worth stating: the growth bar is derived from a RATIO -- the volume
+    doubling implied by a 50% increase over 42 days -- so every volume and density term cancels out
+    of it. A bar defined as a ratio is immune to this fault; a bar defined from an absolute burden
+    is not.
+    """
+    from canine_dsp import bladder_kinetics as K, bladder_closure as CL
+    g = K.growth_prior(n=2_000)
+    b = CL.burden_in_logs()
+    assert "cm3" not in g["basis"] and "cell" not in g["basis"].lower(), \
+        "no burden term may appear in the growth bar's basis"
+    # the only shared term is cell density, and it cancels out of the gap between the burden and the
+    # smallest mass a scan can see, which is what the remission calibration rests on
+    rem = CL.what_a_complete_remission_is_worth()
+    import math
+    gap = b["log10_low"] - rem["remission_log10_low"] if "remission_log10_low" in rem \
+        else math.log10(b["volume_cm3"] / 0.04)
+    assert abs(gap - math.log10(b["volume_cm3"] / 0.04)) < 0.02, \
+        "the burden-to-detection gap must be density-free"

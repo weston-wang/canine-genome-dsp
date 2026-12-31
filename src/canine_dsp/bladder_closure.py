@@ -330,6 +330,10 @@ def clears_the_burden(programme: dict[str, float], st: "State", days: dict[str, 
     q = WINNER_TAKES_ALL if q is None else q
     cache = {} if cache is None else cache
     growth = K.growth_prior(n=2000)["median_per_day"] if growth is None else growth
+    # ARREST IS NOT A KILL. An agent whose measured effect is to stop division multiplies the rate
+    # instead of subtracting from it, so it lowers the bar every other agent must beat rather than
+    # joining their sum. Linear in dose, and capped at the dose given, never beyond it.
+    growth *= _arrest_factor(programme)
     burden = burden_in_logs(volume_cm3)
     need_lo = burden["log10_low"] * math.log(10.0)
     need_hi = burden["log10_high"] * math.log(10.0)
@@ -454,6 +458,20 @@ DISTANT_KILL_IS_A_TRANSFER = {
 }
 
 
+
+def _arrest_factor(programme: dict[str, float]) -> float:
+    """What the programme's arrest agents leave of the growth rate. 1.0 when it contains none."""
+    best = 0.0
+    for key, dose in programme.items():
+        if key not in K.ARREST_ARMS:
+            continue
+        row = K.arrest_not_kill(n=3_000)["per_arm"].get(key, {})
+        frac = row.get("fraction_of_growth_removed")
+        if frac:
+            best = max(best, min(1.0, frac) * float(dose))
+    return max(0.0, 1.0 - best)
+
+
 def conjunction(programme: dict[str, float], st: State, growth: float | None = None,
                 cache: dict | None = None, q: float = WINNER_TAKES_ALL,
                 distant_credit: float = 1.0) -> dict:
@@ -464,6 +482,10 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
     """
     cache = {} if cache is None else cache
     growth = K.growth_prior(n=2000)["median_per_day"] if growth is None else growth
+    # ARREST IS NOT A KILL. An agent whose measured effect is to stop division multiplies the rate
+    # instead of subtracting from it, so it lowers the bar every other agent must beat rather than
+    # joining their sum. Linear in dose, and capped at the dose given, never beyond it.
+    growth *= _arrest_factor(programme)
     marks: dict[tuple[str, str], str] = {}
     why: dict[tuple[str, str], str] = {}
     # The kill actually available at each cell, kept so that a course can be integrated over the

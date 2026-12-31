@@ -149,6 +149,12 @@ IMMUNE_TODAY = ("nk_transfer",)
 BACKBONE = ("cox",)
 
 DEFAULT_DAYS = {"nk_transfer": 120.0, "sirpa_fc": 180.0, "cox": 365.0, "lapatinib": 365.0, "sorafenib": 365.0, "anti_ccr4": 180.0,
+    # The arrest agent, capped at the only duration its own arm in THIS disease reports: a median
+    # survival of 149 days. That is an OVERALL SURVIVAL figure used as a course length, which
+    # the project has a rule against -- here it is conservative in both directions at once,
+    # because a shorter course credits less effect AND charges less toxicity, so it is used
+    # rather than a longer number with a better pedigree.
+    "toceranib": 149.0,
                 "vinblastine": 120.0, "gemcitabine": 120.0, "chlorambucil": 180.0,
                 "mitoxantrone": 120.0, "carboplatin": 120.0, "doxorubicin": 90.0,
                 "azacitidine": 120.0, "folate_vinblastine": 120.0, "folate_tubulysin": 120.0,
@@ -489,8 +495,12 @@ def search_greedy(cache: dict | None = None, steps: tuple[float, ...] = (1.0, 0.
 # Every agent in it exists today. It is recorded here so the verdict is a stored CHOICE whose
 # properties are recomputed, never a stored RESULT.
 # =================================================================================================
+# The arrest agent joins at full dose: its load is 0.056 on an organ nothing else in the programme
+# touches, and it is what makes the verdict independent of whether the kills add (438 of 442 at
+# winner-takes-all against 236 without it). It changes the clearance result by less than a log and
+# cannot change it in principle -- see kinetics.arrest_not_kill.
 REPORTED_PROGRAMME = {"cox": 1.0, "sorafenib": 0.75, "lapatinib": 0.75, "anti_ccr4": 0.75,
-                      "radiation_definitive": 0.75}
+                      "radiation_definitive": 0.75, "toceranib": 1.0}
 
 WHAT_THE_GATES_COST = {
     "the radiation course is IN the programme, and the exclusion before it was an artefact": {

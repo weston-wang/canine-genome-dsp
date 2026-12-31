@@ -101,6 +101,63 @@ The one step toward a distant claim in the whole record: the anti-CCR4 antibody 
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
 
+### B.12 Differentiation, found through its proxy: the shape the model could not hold
+
+Differentiation was the last unassessed kill mechanism, and searching the concept finds nothing --
+no trial in this disease reports driving a tumour to differentiate. Rule 14 says name the measurable
+proxy and search that. The proxy for differentiation, cells leaving the dividing pool without dying,
+is **growth arrest without shrinkage**: stable disease in nearly every dog, with survival far longer
+than that volume change would predict. **Two arms already in the catalogue have exactly that shape.**
+
+| arm | counts | net rate | share of growth removed | read as a kill instead |
+|---|---|---|---|---|
+| multi-receptor inhibitor | 2 PR, 30 SD, 5 PD of 37 | +0.0011/day | **88%** | **-0.0097** |
+| metronomic chlorambucil | 1 PR, 20 SD, 9 PD of 30 | +0.0046/day | 52% | -0.0132 |
+
+So an agent that removes seven-eighths of the tumour's growth was credited **nothing**, and the
+reason is representation rather than attribution: the kill is measured as a difference from a
+comparator that **shrinks**, and an arrested arm minus a shrinking arm is negative, which the model
+floors at zero. The agent was in the catalogue as an **arm only** -- its response fitted and then
+discarded. It had no agent declaration and therefore no harm entry either, which is the same hole as
+B.11 one scope wider: the right test is every agent **contributing to a verdict**, not every agent
+with a kill.
+
+**Kill subtracts from the rate; arrest multiplies it.** The two cannot be carried in one term, and
+the consequences are opposite at the two questions this line asks:
+
+- At the **conjunction**, arrest helps everywhere at once, because it lowers a bar that every route
+  and every site share. Added at full dose (its own load is 0.056, on an organ nothing else in the
+  programme touches) the verdict goes to **438 of 442 when the kills add, and 438 of 442 at
+  winner-takes-all** -- against 236 without it. **The line's dependence on the kills adding is
+  gone**, and condition C1 is answered: it was load-bearing only because an agent removing 88% of
+  growth was being read as a negative kill.
+- At the **horizon**, arrest does nothing and cannot, by mechanism: multiplying a rate never drives
+  it below zero, however long the agent is given. Logs removed go from 2.30 to 3.42 against the
+  8.04 the burden needs. **Nothing clears.** The strongest form of this line's central finding is
+  now that even the agent which removes seven-eighths of growth leaves the burden four and a half
+  logs short.
+
+**Reported programme: COX inhibitor at full dose, sorafenib, lapatinib and anti-CCR4 at 75%,
+definitive radiation at 75%, and the arrest agent at full dose.** 438 of 442 closed, worst organ
+0.145 against the 0.33 budget, ahead of standard care at every curve point. The four open cells are
+**two routes at two sites** -- a radiation-tolerant clone and blocked cell death, at the brain and
+the eye -- which are the access rows already named in `failing()`, and the open-route list is
+computed, so it was two by hand, then six once a radiation course brought its own escapes, and is
+two again now.
+
+One consequence recorded rather than smoothed over: with the arrest agent in, **all three backbone
+attributions in B.10 give the same count**, and halving the distant credit moves the verdict by one
+cell. Both of those findings stand as correctness fixes -- a measured effect credited to nobody is
+wrong whatever it changes -- but on this programme neither is load-bearing any longer. Each test
+keeps the assertion it used to make, against the five-agent programme.
+
+**One unknown entering from both ends was checked and is not present here**, and the reason is
+structural: the growth bar is derived from a **ratio**, the volume doubling implied by a 50% increase
+over 42 days, so every volume and density term cancels out of it. A bar defined from an absolute
+burden would not be immune. The only term shared with the clearance requirement is cell density, and
+it cancels out of the gap between the burden and the smallest mass a scan can see, which is what the
+remission calibration rests on.
+
 ### B.11 An agent charged nothing at all, because no harm figure was ever sought
 
 Two mechanical checks run from the other lines, both of which found something.
@@ -137,8 +194,8 @@ organ 0.1455, net +0.0078 at day 30, 2.30 logs removed against 8.04 needed.
 ### The halved-credit test, re-read after B.10
 
 The distant discount was this line's biggest cross-line finding, and B.10 changes what it shows.
-Halving the credit given to a kill measured at the primary now takes the verdict from **431 to 423**
-of 442, and quarter credit to 393. It used to take every distant site to **zero**.
+Halving the credit given to a kill measured at the primary now takes the verdict from **438 to 437**
+of 442, and quarter credit to 437 as well (it was 431 to 423 to 393 before B.12). It used to take every distant site to **zero**.
 
 The reason is the one B.10 names. The old split was total because the best systemic agent sat two
 per cent above the growth bar, so any discount at all tipped it: the sum was balanced on one agent's
