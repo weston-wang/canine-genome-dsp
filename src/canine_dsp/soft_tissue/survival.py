@@ -219,3 +219,61 @@ def gate_bites_on(programme, comparator, course: tx.Course,
                 "stops a cap rejecting a treatment for the size of its trial, and it is the half "
                 "that caught a sibling line being 8 points behind at 30 days"),
     }
+
+
+WHAT_A_CURE_IS_WORTH_WHY = (
+    "Price what a PERFECT CURE is worth in each state before arguing about any agent. Take the "
+    "state's survival with the cancer gone outright against its survival under the programme as it "
+    "stands, and the difference is the ENTIRE PRIZE available to any further treatment there, "
+    "because every remaining death is from something else. Two uses. It says which of the twelve "
+    "states are worth a drug argument at all, which is cheaper than adjudicating an agent's effect "
+    "size and then discovering the state had nothing left to win. And it bounds a decision already "
+    "on the record: an element that costs harm in every state to buy a closure in six of them is "
+    "priced by what those six states had left, not by how much it moves a probability.")
+
+
+def what_a_cure_is_worth(prog, n: int = 6000, seed: int = 5) -> dict[str, object]:
+    """Survival under standard care, under the programme, and with the cancer gone, per state.
+
+    The cure keeps the programme's OWN death ledger, because curing the cancer does not make the
+    operation free; so the ceiling it reports is the other-cause curve less treatment death, which
+    is a property of the dog's age and not of the tumour.
+    """
+    from . import closure as cl
+    rows = {}
+    zero = np.zeros(n)
+    for state in cl.ALL_STATES:
+        els = prog.for_state(state)
+        course = tx.Course(els, {})
+        rad = any("radiation" in e for e in els)
+        theta = np.random.default_rng(1301).uniform(*cl.THETA_RANGE, n)
+        loc = cl.local_failure(prog, state, np.random.default_rng(1301), n, theta)
+        dis = cl.distant_failure(prog, state, np.random.default_rng(1301), n, theta)
+        care = cl.standard_care_for(state)
+        care_els = care.for_state(state)
+        sloc = cl.local_failure(care, state, np.random.default_rng(1301), n, theta)
+        sdis = cl.distant_failure(care, state, np.random.default_rng(1301), n, theta)
+        curves = {}
+        for label, lo, di, co, rd in (
+                ("standard_care", sloc, sdis, tx.Course(care_els, {}),
+                 any("radiation" in e for e in care_els)),
+                ("programme", loc, dis, course, rad),
+                ("cancer_gone", zero, zero, course, rad)):
+            o = outcome(lo, di, co, state.grade, np.random.default_rng(seed), rd)
+            curves[label] = survival_curve(o, np.random.default_rng(11))
+        row = {}
+        for day in CURVE_DAYS:
+            c, p, b = (float(np.median(curves[k][day]))
+                       for k in ("standard_care", "programme", "cancer_gone"))
+            row[day] = {"standard_care": c, "programme": p, "cancer_gone": b,
+                        "prize_left_to_any_further_treatment": b - p,
+                        "whole_pot_over_standard_care": b - c}
+        rows[state.label()] = row
+    order = sorted(rows, key=lambda s: -rows[s][730]["prize_left_to_any_further_treatment"])
+    return {
+        "by_state": rows,
+        "most_to_win_at_two_years": order[0],
+        "least_to_win_at_two_years": order[-1],
+        "ceiling_with_the_cancer_gone": {d: rows[order[0]][d]["cancer_gone"] for d in CURVE_DAYS},
+        "why": WHAT_A_CURE_IS_WORTH_WHY,
+    }

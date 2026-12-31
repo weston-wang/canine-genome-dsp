@@ -47,6 +47,19 @@ cuts the share of the swept space inside the budget from 43 per cent to 33. Its 
 ten dogs behind it. Wes's standing preference where margin trades against confidence is confidence,
 so the programme above stands and this one sits beside it for him to overrule.
 
+**WHAT A PERFECT CURE IS WORTH, which bounds every argument about an agent.** Priced before any
+agent is adjudicated, by reading each state's survival with the cancer gone outright against its
+survival under the programme. **The ceiling is 0.688 at two years and 0.205 at five, and it is the
+SAME IN EVERY STATE**, because once the cancer is gone what remains is other-cause death and the
+operation: the ceiling is the dog's age, not the tumour. Against that, the prize left to any further
+treatment runs from **+0.082 at grade III with the mass in place and no width** down to **+0.011 at
+grade II with room for a margin**, and the whole pot over standard care is at most +0.227 at two
+years and +0.095 at five. Two consequences. The state with most to win is the hardest one, not the
+middle one, which is the opposite of what a line graded by SPREAD finds, and the reason is that the
+competing risk here is AGE rather than advanced disease. And **the four scar states at grades I and
+II have under three points of two-year survival left to win**, which prices the decision below far
+more tightly than a preference does.
+
 **The shares and the counts are different kinds of statement, and they are never multiplied.**
 Clearing is binary, so the two uncertainties decompose exactly: a parameter draw decides WHETHER A
 WORLD CLOSES AT ALL, and the per-dog probability inside that world decides WHICH DOGS the operation
@@ -1177,6 +1190,12 @@ space inside the budget falls from 43 per cent to 33. The deciding figure has te
 **Wes has said that where margin trades against confidence he takes confidence, which is what this
 is**, so the recommended programme is unchanged and this sits beside it as the alternative, with the
 trade stated, for him to overrule. The judgement is mine and it is reversible in one line of code.
+**STRENGTHENED the same evening, and this is now the stronger reason:** the six states it closes were
+priced, and at grades I and II a scar state has **under three points of two-year survival left to
+win** (+0.020, and +0.009 at five years). So the element costs wound harm in all twelve states, and a
+third of the toxicity robustness, to buy at most two points in four of them and six points in the two
+grade III scar states. That is an argument from the size of the prize rather than from a preference
+about margins, and it points the same way.
 
 
 ---
@@ -1215,3 +1234,56 @@ axis, all four undeclared. That is the whole argument for a guard over a comment
 was wrong, and reading it again would not have shown that. One correction of my own while writing it:
 the first version scanned its own module, so its explanatory prose matched as undeclared shares -- a
 guard reading itself, which is the same fault as a guard deciding on wording.
+
+
+---
+
+## 2026-12-31, pricing the prize in each state before arguing about any agent
+
+**43. WHAT A PERFECT CURE IS WORTH, PER STATE, COMPUTED BEFORE ANY AGENT IS ADJUDICATED.** The method
+is to read each state's survival with the cancer gone outright against its survival under the
+programme; the difference is the entire prize available to any further treatment there, because every
+remaining death is from something else. `survival.what_a_cure_is_worth()`, with the cure keeping the
+programme's own death ledger, because curing the cancer does not make the operation free.
+
+| state | standard care | programme | cancer gone | prize left to any drug | whole pot |
+|---|---|---|---|---|---|
+| grade III, mass in place, no width | 0.460 | 0.605 | 0.687 | **+0.082** | +0.227 |
+| grade III, scar, width available | 0.459 | 0.626 | 0.687 | +0.061 | +0.228 |
+| grade III, scar, no width | 0.484 | 0.626 | 0.687 | +0.061 | +0.203 |
+| grade III, mass in place, width available | 0.507 | 0.635 | 0.687 | +0.052 | +0.180 |
+| grade II, mass in place, no width | 0.592 | 0.647 | 0.687 | +0.040 | +0.095 |
+| grade I, mass in place, no width | 0.603 | 0.659 | 0.687 | +0.028 | +0.084 |
+| the four scar states at grades I and II | 0.591-0.623 | 0.667 | 0.687 | **+0.020** | +0.064-0.097 |
+| grade I, mass in place, width available | 0.630 | 0.671 | 0.687 | +0.016 | +0.057 |
+| grade II, mass in place, width available | 0.651 | 0.676 | 0.687 | **+0.011** | +0.036 |
+
+(at two years; the full curve is in the module. At five years every figure is about a third of this.)
+
+**THE CEILING IS THE SAME IN EVERY STATE, 0.688 at two years and 0.205 at five.** With the cancer gone
+what remains is other-cause death and the operation, so the ceiling is a property of the dog's AGE and
+not of the tumour. That is the number that makes the rest of the table mean anything: the whole pot
+over standard care is at most 22.7 points at two years and 9.5 at five, anywhere in the twelve.
+
+**THE ASYMMETRY ANOTHER LINE FOUND DOES NOT REPRODUCE HERE, and the reason is structural.** There the
+middle stratum had most to win, because the latest stage's patients die regardless and the earliest
+stage's are already cured by surgery. **Here the prize falls monotonically with grade.** This line is
+graded by HOW MUCH TUMOUR IS LEFT BEHIND rather than by how far it has spread, and its competing risk
+is AGE rather than advanced disease, so there is no "dies regardless" stratum at the top end to bend
+the curve back down. Worth saying plainly rather than reporting the pattern that was expected.
+
+**WHAT IT SETTLES.** The state with most to win, +0.082, is **the same cell that does not close** --
+grade III with the mass in place and no width. So the anatomy ceiling and the prize point at one cell
+from opposite ends: it has the most to gain and it is shut by the tissue, and only about a third of
+these tumours have a compartment to take. And the four scar states at grades I and II, which are four
+of the six whose closure rests on a delay, have **+0.020 at two years**. The photodynamic element
+stays out, now for a priced reason rather than a stated preference.
+
+**44. TWO FAULT CLASSES SWEPT AFTER ANOTHER LINE HIT THEM, both clean here, one of them only because
+of tonight's fix.** A harm figure sitting in the ledger attached to no agent, so the agent reads as
+free of harm: structurally impossible here, since a `Harm` lives inside its `Agent`, and **no agent
+now has zero serious harm rows** -- which was true only after the light-and-heat element was charged
+earlier tonight, so the sweep confirms a fix rather than finding nothing. And a figure consumed by
+nothing: 0 of 119. That second check is a SYNTAX search, which is exactly the weakness the other line
+reported in its own orphan guard, so it is recorded as the weaker of the two and the consumer-style
+checks (`elements_change_a_number`, `charges_are_declared`) are what actually carry the claim.

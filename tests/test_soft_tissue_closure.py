@@ -1197,3 +1197,36 @@ def test_every_swept_share_names_its_axis_and_an_undeclared_one_raises():
         cl.THE_SHARES_AND_THEIR_AXES.clear()
         cl.THE_SHARES_AND_THEIR_AXES.update(kept)
     gd.every_share_declares_its_axis()
+
+
+def test_the_prize_in_each_state_is_priced_before_any_agent_is_argued_about():
+    """What a perfect cure is worth, per state, and what follows for the tabulated alternative.
+
+    Three things are asserted because each one changes a decision. The ceiling with the cancer gone
+    is a property of the dog's age, not of the tumour, so it is the same in every state. The prize
+    falls with grade rather than peaking in the middle, which is the opposite of what a line graded
+    by SPREAD finds, and the reason is that the competing risk here is age. And the six states whose
+    closure rests on a delay are among the states with the least left to win, which prices the
+    decision to leave the photodynamic element out far more tightly than a preference does.
+    """
+    r = sv.what_a_cure_is_worth(rp.RECOMMENDED, 2500)
+    rows = r["by_state"]
+    ceilings = {round(v[730]["cancer_gone"], 3) for v in rows.values()}
+    assert len(ceilings) == 1, (
+        "with the cancer gone every state has the same survival, because what is left is "
+        "other-cause death and the operation; the ceiling is the dog's age")
+    worst = rows[r["most_to_win_at_two_years"]][730]["prize_left_to_any_further_treatment"]
+    best = rows[r["least_to_win_at_two_years"]][730]["prize_left_to_any_further_treatment"]
+    assert worst > 4 * best, "the prize is not flat across the twelve states"
+    assert "grade III" in r["most_to_win_at_two_years"], (
+        "the state with most to win is the hardest one, not the middle one: this line is graded by "
+        "how much tumour is left behind, and its competing risk is age rather than advanced disease")
+    # the six that rest on a delay are scar states; price them
+    scar = [v[730]["prize_left_to_any_further_treatment"]
+            for k, v in rows.items() if "scar" in k and "grade III" not in k]
+    assert len(scar) == 4 and max(scar) < 0.03, (
+        "at grades I and II a scar state has under three points of two-year survival left to win, "
+        "so an element bought at a third of the toxicity robustness is dear at the price")
+    assert rows[r["most_to_win_at_two_years"]][1825]["whole_pot_over_standard_care"] < 0.11, (
+        "and at five years the whole pot over standard care is under eleven points anywhere, "
+        "because a dog that is ten at diagnosis is fifteen at the end of the curve")
