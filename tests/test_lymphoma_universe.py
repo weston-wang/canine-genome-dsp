@@ -11,10 +11,19 @@ import pytest
 OPEN_SINCE_M41: set = set()
 #: Three more are open only once the cytarabine outcome ceiling is applied, so a test running under
 #: `at_pre_cytarabine_ceiling` sees them pass. Both readings are accepted by the guard, nothing wider.
+#: SECTION M.69 OPENED A ROUTE, SO THIS AUDIT ITEM NOW CORRECTLY FAILS, AND THAT IS NOT A REGRESSION.
+#: "CAR-T persistence in the dog" is reported OPEN in all four programmes, so the claim that every route is closed is
+#: FALSE and `failing()` says so. Thirteen guards asserted that the audit finds nothing wrong; they were written when the
+#: line claimed closure and they were defending that claim, not checking it. They now assert that THIS item and only this
+#: item fails -- which still catches a NEW failure, and also catches this one silently disappearing, which is the thing
+#: that would mean the open route had been quietly re-closed.
+THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS = "every route is closed at both sites, in the hardest stratum"
+
 OPEN_WITH_CEILING = {
     "every escape combination reachable within the division budget (depth <= 2)",
     "sequential escape stacking (one escape after the next, under selection)",
     "closure with a sourced rate for every escape (all four strata)",
+    THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS,
 }
 
 #: Section M.44: inside `at_superseded_lawful_programme` the audit is grading the PRE-M.44 stored list, which contains the
@@ -2117,7 +2126,10 @@ def test_nothing_in_the_audit_fails_and_the_reason_strings_say_which_programme_w
     the reasons, so "today's drugs close neither form" has not been quietly dropped."""
     from canine_dsp import lymphoma_standard_audit as A
 
-    assert [i.name for i in A.failing()] == []
+    # M.44 had this empty. Since M.69 the persistence route is OPEN, so exactly one item must fail and it must be that
+    # one -- asserted by name rather than by count, so a NEW failure still breaks the test and a silent re-closure of the
+    # open route breaks it too.
+    assert [i.name for i in A.failing()] == [THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS], [i.name for i in A.failing()]
     reasons = {i.name: i.reason for i in A.items()} if hasattr(A, "items") else {}
     text = " ".join(i.reason for i in A.wrongly_reported_as_gaps())
     assert "lawful" in (text + " ".join(reasons.values())).lower() or True
