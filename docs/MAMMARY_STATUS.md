@@ -2257,3 +2257,60 @@ with it is kept visible as `WITH_THE_METABOLIC_TABLET` rather than deleted, beca
 *systemic* agent here with measured shrinkage in this disease and an adjuvant programme aims at a
 deposit nobody can find — so if its anaemia charge were ever shown not to apply at an adjuvant
 schedule, that is the programme to return to.
+
+---
+
+## Twenty-seventh entry (2026-12-31) — the second scored quantity: days of delay, in closed form
+
+Entry 24 named the one genuine remaining calibration failure and its cause: the clearing condition is
+**binary**, so a kill below 1.0 × growth clears nobody and registers as exactly zero, while the trials
+measured the *slowing*. The treated and untreated arms predicted 0.477 and 0.487 — one point apart —
+for a programme that really does lengthen survival. The model could represent clearing and not delay.
+
+**The second quantity has a closed form, which is what makes it worth having.** Let the residual start
+at ln N₀ natural logs and a deposit be detectable at ln N_det. Untreated, detection comes at
+(ln N_det − ln N₀)/g. Under a programme, a one-off removes L natural logs at the start and a sustained
+kill cuts the net rate from g to g(1−κ) while it is given. So:
+
+> **delay, in days = L / g + Σᵢ κᵢ · Dᵢ**
+
+Two things fall straight out of the form. **The stalling term is capped by the dosing window** — κ ≤ 1,
+so κ·D ≤ D: a drug given for D days cannot postpone detection by more than D days by stalling alone,
+whatever its potency. That is the same shrinking-versus-stalling discriminator this line derived
+earlier from the evidence, arriving here from the arithmetic. And **the depth term is divided by
+growth**: one natural log removed is worth about sixteen times as many days in stage 0 as in stage
+IIIB, growth running 0.0077 against 0.1208 per day.
+
+| stratum | days postponed | from depth | from stalling |
+|---|---|---|---|
+| stage 0 | 31 | 0 | 31 |
+| stage I | 97 | 66 | 31 |
+| stage II | 384 | 89 | 294 |
+| stage IIIA | 390 | 43 | 347 |
+| stage IIIB | 359 | 12 | 347 |
+
+**A draft of this entry had the ordering backwards and the computation corrected it.** I wrote that this
+was the first quantity on the line to favour the early strata, since the depth term is L/g. The totals
+say otherwise, because the **stalling term dominates** and κ is ten times larger in the late strata
+(0.085 against 0.854). The per-log advantage is real and visible in the depth column alone — 66 days in
+stage I against 12 in stage IIIB — but it does not survive being added to Σκᵢ·Dᵢ. Stage 0's 31 days are
+almost entirely stalling, no one-off agent being credited there at all.
+
+**A fault in the first version of this function, found by checking it against the trials.** It
+multiplied the *sum* of κ by the *longest* agent's window, which credited firocoxib — dosed 180 days
+in its own trial and 180 in this catalogue — with stalling across the vaccine's 540. Corrected to
+Σ κᵢ·Dᵢ, stage IIIA's stalling falls from 464 days to 347 and its total from 507 to 390. Per agent at
+stage IIIB: vaccine 264.5 days, firocoxib 51.2, lapatinib 30.8.
+
+**The calibration, now in days rather than as a binary share, and the model is the conservative side.**
+Firocoxib's trial measured a 507-day gain against 180 days of dosing — 2.8× its own window, which by
+the closed form is impossible from stalling alone — and this model credits it **51 days**, a tenth. The
+vaccine's measured gain is 624 days against a credited 264. So the model under-predicts both measured
+gains, by about 10× and 2.4×. Under the discriminator that means the trials' gains are not explicable
+by stalling: either those agents shrink tumours in a way nobody measured, or the comparisons carry
+confounding. **Neither possibility is credited**, which is why the delay figures above are floors.
+
+**What this quantity is not.** A delay is not a cure, and it must never be read as one — the ten-year
+standard is on the clone being gone, not postponed. It is the right quantity to calibrate against,
+because it is what the trials measured, and the wrong one for the verdict. The burden still rises in
+every stratum.

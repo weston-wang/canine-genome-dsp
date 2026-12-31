@@ -598,3 +598,42 @@ def test_no_agent_charges_literally_nothing_without_its_paper_being_read():
     for k, why in _cl.HARM_ROWS_DELIBERATELY_NOT_CHARGED.items():
         assert k in LEDGER._inputs, f"{k} is exempted but does not exist"
         assert len(why) > 60, f"{k}'s exemption must state a reason, not a label"
+
+
+def test_the_delay_has_the_closed_form_and_stalling_cannot_outrun_the_dosing_window():
+    """Entry 27: the second scored quantity, delay = L/g + kappa*D.
+
+    Two consequences are asserted because the whole point of the closed form is that they follow
+    from it rather than from a simulation: stalling is capped by the dosing window, and the depth
+    term is divided by growth.
+    """
+    for stage in ("stage 0", "stage II", "stage IIIB"):
+        r = cl.delay_delivered(stage)
+        assert r["stalling is capped at the dosing window"], (
+            f"{stage}: kappa <= 1, so kappa*D cannot exceed D; if it does, a kappa is uncapped "
+            f"somewhere upstream")
+        rebuilt = (r["one-off natural logs"] / r["growth per day"]
+                   + sum(r["days bought by stalling, per agent"].values()))
+        assert abs(rebuilt - r["days bought in total"]) < 1e-6, (
+            "the closed form must be the thing computed, and the stalling term is the sum of "
+            "kappa_i * D_i -- NOT the kappa sum times the longest window, which credited firocoxib "
+            "with the vaccine's dosing days")
+        assert "not a cure" in r["reading"].lower()
+
+    # The per-log value of depth must fall as growth rises -- that is the L/g term.
+    slow = cl.delay_delivered("stage I")
+    fast = cl.delay_delivered("stage IIIB")
+    if slow["one-off natural logs"] > 0 and fast["one-off natural logs"] > 0:
+        per_log_slow = slow["days bought by the one-off kill"] / slow["one-off natural logs"]
+        per_log_fast = fast["days bought by the one-off kill"] / fast["one-off natural logs"]
+        assert per_log_slow > per_log_fast * 5, (
+            "a natural log removed should buy many more days in a slow tumour; if it does not, the "
+            "per-stratum growth rates have collapsed together")
+
+    # And the TOTAL must still run the usual way. An earlier draft of the note claimed otherwise.
+    across = cl.delay_across_the_strata()
+    per = across["per stratum"]
+    assert per["stage 0"]["days"] < per["stage IIIB"]["days"], (
+        "the total delay runs the same way as every other quantity here, because stalling "
+        "dominates; the note must not claim this quantity favours the early strata")
+    assert "SAME way" in across["verdict"]

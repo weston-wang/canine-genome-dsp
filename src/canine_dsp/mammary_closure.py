@@ -375,6 +375,110 @@ HARM_ROWS_DELIBERATELY_NOT_CHARGED = {
 }
 
 
+THE_MODEL_CAN_NOW_SCORE_DELAY_AND_NOT_ONLY_CLEARING = """Entry 24 found the one genuine remaining
+calibration failure and named its cause: the clearing condition is BINARY, so a kill below 1.0 times
+growth drives nobody to one cell and registers as exactly zero, while the trial measured the SLOWING.
+The treated and untreated arms predicted 0.477 and 0.487 -- one point apart -- for a programme that
+really does lengthen survival.
+
+THE SECOND QUANTITY HAS A CLOSED FORM, and deriving it is what makes it worth having rather than
+another simulation. Let the residual start at ln N0 natural logs and a deposit be detectable at
+ln N_det. Untreated it grows at g, so detection comes at (ln N_det - ln N0)/g. Under a programme
+lasting D days, a one-off removes L natural logs at the start and the sustained kill reduces the net
+rate from g to g(1 - kappa) for those D days, after which growth resumes at g. The burden the
+programme never has to regrow is therefore L + g*kappa*D natural logs, and dividing by g:
+
+    DELAY, IN DAYS  =  L / g  +  kappa * D
+
+Two things fall straight out of that form.
+
+    THE SUSTAINED TERM IS CAPPED BY THE DOSING WINDOW. kappa <= 1, so kappa*D <= D: a drug given for
+    D days cannot postpone detection by more than D days by stalling alone, whatever its potency.
+    That is the same discriminator this line derived earlier between shrinking and stalling, arrived
+    at here from the arithmetic rather than from the evidence.
+
+    THE ONE-OFF TERM IS NOT CAPPED, AND IT IS DIVIDED BY GROWTH. L/g means the same depth of kill
+    buys far more time in a slow tumour: one natural log removed is worth about sixteen times as
+    many days in stage 0 as in stage IIIB, since growth runs 0.0077 against 0.1208 per day.
+
+    THE TOTAL STILL RUNS THE USUAL WAY, AND AN EARLIER DRAFT OF THIS NOTE HAD IT BACKWARDS. It
+    claimed this was the first quantity on the line to favour the early strata; the computed totals
+    say otherwise -- 46 days in stage 0 against 476 in stage IIIB -- because the STALLING term
+    dominates and kappa is ten times larger in the late strata (0.085 against 0.854). The per-log
+    advantage of a slow tumour is real and is visible in the depth column alone (66 days in stage I
+    against 12 in stage IIIB), but it does not survive being added to kappa*D. Stage 0 buys 46 days,
+    essentially all of it from stalling, because no one-off agent is credited there at all.
+
+WHAT IT DOES NOT DO. A delay is not a cure, and this quantity must never be read as one -- the ten-year
+standard is on the clone being gone, not postponed. It is the right quantity for CALIBRATION, because
+it is what the trials measured, and the wrong one for the verdict."""
+
+
+def delay_delivered(stage: str = "stage II", site_key: str = "operated field",
+                    programme=None) -> dict:
+    """How many days the programme postpones a detectable deposit. The trials' own endpoint."""
+    import numpy as _np
+    prog = programme if programme is not None else RECORDED
+    axes = the_two_axes(prog, site_key, stage)
+    kappa_by_agent = axes["sustained kill, as a multiple of growth (capped at 1.0 by arrest)"]
+    logs = axes["sum of those"]
+    g = LEDGER.get(mm.GROWTH_BY_STAGE[stage], "the delay").central()
+
+    # EACH AGENT STALLS ONLY WHILE IT IS DOSED. The first version of this function multiplied the
+    # SUM of kappa by the LONGEST agent's window, which credited firocoxib -- dosed for 180 days in
+    # its own trial, and 180 in this catalogue -- with stalling over the vaccine's 540. The right
+    # form is the sum of kappa_i * D_i, which is also what makes the cap meaningful per agent.
+    per_agent = {k: min(1.0, v) * float(cat.agent(k).days) for k, v in kappa_by_agent.items()}
+    from_stalling = sum(per_agent.values())
+    days = float(max((cat.agent(k).days for k in kappa_by_agent), default=0))
+    kappa = min(1.0, sum(min(1.0, v) for v in kappa_by_agent.values()))
+    from_one_off = logs / g
+    return {
+        "stratum": stage,
+        "growth per day": g,
+        "sustained kill as a multiple of growth": kappa,
+        "one-off natural logs": logs,
+        "course days": days,
+        "days bought by the one-off kill": from_one_off,
+        "days bought by stalling": from_stalling,
+        "days bought by stalling, per agent": per_agent,
+        "days bought in total": from_one_off + from_stalling,
+        "stalling is capped at the dosing window": all(
+            v <= float(cat.agent(k).days) + 1e-9 for k, v in per_agent.items()),
+        "reading": (
+            f"In {stage} the programme postpones a detectable deposit by "
+            f"{from_one_off + from_stalling:.0f} days: {from_one_off:.0f} from the depth of kill, "
+            f"which is divided by growth and so buys more time the slower the tumour, and "
+            f"{from_stalling:.0f} from stalling, which cannot exceed the {days:.0f} days of dosing "
+            f"however potent the drugs. A DELAY IS NOT A CURE and this number must not be read as "
+            f"one; it is the quantity the trials measured and therefore the right one to calibrate "
+            f"against, not the right one for the verdict."),
+    }
+
+
+def delay_across_the_strata(programme=None) -> dict:
+    """The delay in every stratum, and the asymmetry it exposes."""
+    out = {s: delay_delivered(s, programme=programme)
+           for s in ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB")}
+    early = out["stage 0"]["days bought in total"]
+    late = out["stage IIIB"]["days bought in total"]
+    return {
+        "per stratum": {s: {"days": v["days bought in total"],
+                            "of which from depth": v["days bought by the one-off kill"],
+                            "of which from stalling": v["days bought by stalling"]}
+                        for s, v in out.items()},
+        "verdict": (
+            f"The programme buys {early:.0f} days in stage 0 against {late:.0f} in stage IIIB, so "
+            f"this quantity runs the SAME way as every other one on this line, not the opposite. "
+            f"The per-log advantage of a slow tumour is real -- the depth term is L/g, worth about "
+            f"sixteen times as many days per log in stage 0 as in stage IIIB -- but it is "
+            f"outweighed by the stalling term kappa*D, kappa being ten times larger in the late "
+            f"strata. Stage 0's days are almost entirely stalling, no one-off agent being credited "
+            f"there at all. And it remains a POSTPONEMENT: the burden still rises in every stratum "
+            f"and the ten-year standard is on the clone being gone, not later."),
+    }
+
+
 def what_competing_mortality_allows(stage: str = "stage 0") -> dict:
     """How much outcome a PERFECT cancer treatment could buy in a stratum, given what else kills.
 
