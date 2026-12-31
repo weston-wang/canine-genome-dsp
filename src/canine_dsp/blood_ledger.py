@@ -1,0 +1,851 @@
+"""The only place a number lives on the blood line.
+
+WHY THIS EXISTS
+
+The blood line inherits the method of the other organ lines and none of their numbers. The single
+worst defect class this project has found is an inherited figure that reads as measured: a rate
+taken from another disease, another species or another drug, sitting in a table with nothing to
+say so. Prose cannot prevent that and neither can a comment, so here it is structure:
+
+*   Every number used anywhere in a `blood_*` module is an `Entry` in this file. No other blood
+    module may contain a numeric literal beyond a handful of structural ones (0, 1, 2 ...); a test
+    walks the syntax trees and fails on anything else (`tests/test_blood_firewall.py`).
+*   Every entry declares its KIND, and the kind is checked against its POPULATION rather than
+    trusted. `MEASURED` is reserved for a figure measured **in dogs with the disease this line
+    covers**. A figure from healthy dogs, from dogs with another cancer, from people or from a
+    cell line is `TRANSFERRED`, and a transfer must say which way the true value is expected to lie
+    (`Direction`) and why.
+*   A counted proportion is stored as its count and its denominator. The fraction is computed, so
+    it cannot drift from the count it came from.
+*   A derived number stores a formula over other entries, never a typed result.
+*   A transfer whose face value would FLATTER the programme (a kill figure that is really a
+    ceiling, a harm figure that is really a floor) must carry a range, and `conservative()` returns
+    the unflattering end. A caveat that does not change a number is not a caveat; this is how the
+    direction of a transfer reaches the arithmetic.
+
+Looking up a key that does not exist raises. Nothing defaults.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from enum import Enum
+from typing import Callable, Mapping, Optional
+
+
+class UnknownLedgerKey(KeyError):
+    """Raised when a blood module asks for a number the ledger does not hold."""
+
+
+class LedgerDefect(AssertionError):
+    """Raised when an entry is constructed in a way its kind does not allow."""
+
+
+class Kind(Enum):
+    MEASURED = "measured in dogs with this disease"
+    TRANSFERRED = "measured elsewhere and carried here with a stated direction"
+    DERIVED = "computed from other entries by a stated formula"
+    CLASS_ASSUMPTION = "drug class at its maximum tolerated dose; an assumption, not a measurement"
+    PRIOR = "bounded unknown: a stated range and distribution, swept"
+    CONVENTION = "a definition or a method parameter"
+
+
+class Species(Enum):
+    DOG = "dog"
+    HUMAN = "human"
+    MOUSE = "mouse"
+    RAT = "rat"
+    CANINE_CELLS = "canine cells in culture"
+    HUMAN_CELLS = "human cells in culture"
+    NONE = "not a biological measurement"
+
+
+class Disease(Enum):
+    ACUTE_ANY = "acute form, lineages mixed or unstated"
+    ACUTE_LYMPHOID_OR_UNDIFFERENTIATED = "acute lymphoid or undifferentiated (no myeloid cases)"
+    ACUTE_LYMPHOID = "acute lymphoid"
+    ACUTE_LYMPHOID_B = "acute lymphoid, B lineage"
+    ACUTE_LYMPHOID_T = "acute lymphoid, T lineage"
+    ACUTE_MYELOID = "acute myeloid"
+    ACUTE_UNDIFFERENTIATED = "acute undifferentiated"
+    CHRONIC = "chronic form (a different disease; out of scope)"
+    NODAL_B = "nodal B-cell disease (the lymph node line)"
+    NODAL_T = "nodal T-cell disease (the lymph node line)"
+    NODAL_MIXED = "nodal disease, lineages mixed (the lymph node line)"
+    MIXED_HAEMATOPOIETIC = "mixed haematopoietic neoplasia"
+    MIXED_CANCER = "mixed cancers"
+    MYELOID_INCLUDING_PREMALIGNANT = "myeloid neoplasia including the pre-malignant syndrome"
+    OTHER_NON_MALIGNANT = "a non-malignant condition"
+    HEALTHY = "healthy subjects or normal cells"
+    NONE = "not a biological measurement"
+
+    @property
+    def in_scope(self) -> bool:
+        return self in _IN_SCOPE
+
+
+_IN_SCOPE = frozenset({
+    Disease.ACUTE_ANY, Disease.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, Disease.ACUTE_LYMPHOID,
+    Disease.ACUTE_LYMPHOID_B, Disease.ACUTE_LYMPHOID_T, Disease.ACUTE_MYELOID,
+    Disease.ACUTE_UNDIFFERENTIATED,
+})
+
+
+class Role(Enum):
+    """What the number does in the model. Decides which end of a range is the unflattering one."""
+
+    KILL = "kill"
+    ACCESS = "access"
+    HARM = "harm"
+    GROWTH = "growth"
+    ESCAPE_RATE = "escape rate"
+    BURDEN = "burden"
+    COMPARATOR = "what standard care achieves"
+    PREVALENCE = "how often something is seen"
+    PHARMACOKINETIC = "pharmacokinetic"
+    METHOD = "method parameter"
+
+
+#: True where a HIGHER value makes the programme look better. Roles not listed are not graded.
+HIGHER_FLATTERS: Mapping[Role, bool] = {
+    Role.KILL: True, Role.ACCESS: True,
+    Role.HARM: False, Role.GROWTH: False, Role.ESCAPE_RATE: False, Role.BURDEN: False,
+    Role.COMPARATOR: False,
+}
+
+
+class Direction(Enum):
+    """Where the TRUE value in this line's patient is expected to lie relative to the stated one."""
+
+    FLOOR = "the true value is at least this"
+    CEILING = "the true value is at most this"
+    EQUAL = "shown equal, with the reason given"
+    UNSIGNED = "could lie on either side"
+
+
+@dataclass(frozen=True)
+class Population:
+    species: Species
+    disease: Disease
+    cohort: str
+
+    @property
+    def measured_here(self) -> bool:
+        return self.species is Species.DOG and self.disease.in_scope
+
+
+@dataclass(frozen=True)
+class Entry:
+    key: str
+    kind: Kind
+    role: Role
+    unit: str
+    population: Population
+    source: str
+    statement: str
+    qualifier: str = ""
+    value: Optional[float] = None
+    k: Optional[int] = None
+    n: Optional[int] = None
+    direction: Optional[Direction] = None
+    transfer_note: str = ""
+    lo: Optional[float] = None
+    hi: Optional[float] = None
+    dist: Optional[str] = None
+    inputs: tuple = ()
+    formula: Optional[Callable] = None
+
+    # ---- what the entry is ------------------------------------------------------------------
+    @property
+    def counted(self) -> bool:
+        return self.k is not None
+
+    @property
+    def flatters_at_face_value(self) -> bool:
+        """True when taking the stated value as the truth would make the programme look better
+        than the direction of the transfer allows."""
+        if self.kind is not Kind.TRANSFERRED or self.role not in HIGHER_FLATTERS:
+            return False
+        if self.direction is Direction.UNSIGNED:
+            return True
+        if HIGHER_FLATTERS[self.role]:
+            return self.direction is Direction.CEILING
+        return self.direction is Direction.FLOOR
+
+    def render(self) -> str:
+        """Qualifiers first, claim last. A record that leads with the claim and trails with the
+        caveat loses the caveat to any reader who stops early."""
+        parts = [f"[{self.kind.name}; {self.population.species.value}; "
+                 f"{self.population.disease.value}; {self.population.cohort}]"]
+        if self.direction is not None:
+            parts.append(f"DIRECTION: {self.direction.value}. {self.transfer_note}")
+        if self.qualifier:
+            parts.append(f"QUALIFIER: {self.qualifier}")
+        parts.append(self.statement)
+        parts.append(f"SOURCE: {self.source}" if self.source else "SOURCE: none (see kind)")
+        return " ".join(p.strip() for p in parts if p.strip())
+
+
+_DISTS = ("uniform", "loguniform")
+
+
+def _check(e: Entry) -> None:
+    """Refuse an entry whose kind does not match what it carries. Runs at import."""
+    def bad(msg: str) -> None:
+        raise LedgerDefect(f"ledger entry {e.key!r}: {msg}")
+
+    if not e.statement.strip():
+        bad("no statement")
+    if e.counted:
+        if e.n is None or e.n <= 0 or e.k < 0 or e.k > e.n:
+            bad("a count needs 0 <= k <= n and n > 0")
+        if e.value is not None:
+            bad("a counted proportion stores k and n only; the fraction is computed")
+    if (e.lo is None) != (e.hi is None):
+        bad("lo and hi come together")
+    if e.lo is not None and not e.lo <= e.hi:
+        bad("lo must not exceed hi")
+    if e.dist is not None and e.dist not in _DISTS:
+        bad(f"unknown distribution {e.dist!r}")
+
+    if e.kind is Kind.MEASURED:
+        if not e.population.measured_here:
+            bad("MEASURED is reserved for dogs with the disease this line covers; "
+                "this population is something else, so the entry is a TRANSFER")
+        if "PMID" not in e.source:
+            bad("a measurement needs a PMID")
+        if e.value is None and not e.counted:
+            bad("a measurement needs a value or a count")
+    elif e.kind is Kind.TRANSFERRED:
+        if e.population.measured_here:
+            bad("this population IS the line's own; the entry should be MEASURED")
+        if e.direction is None or not e.transfer_note.strip():
+            bad("a transfer needs a direction and a written reason for it")
+        if "PMID" not in e.source:
+            bad("a transfer needs a PMID")
+        if e.value is None and not e.counted and e.lo is None:
+            bad("a transfer needs a value, a count or a range")
+        if e.value is None and not e.counted and e.dist is None:
+            bad("a transfer given only as a range needs a distribution")
+        if e.flatters_at_face_value and e.lo is None:
+            bad("its face value would flatter the programme, so it must carry a range whose "
+                "unflattering end the verdicts are computed with")
+    elif e.kind is Kind.DERIVED:
+        if e.formula is None or not e.inputs:
+            bad("a derived entry needs a formula and its inputs")
+        if e.value is not None or e.counted:
+            bad("a derived entry never stores a typed result")
+    elif e.kind is Kind.PRIOR:
+        if e.lo is None or e.dist is None:
+            bad("a prior needs a range and a distribution")
+        if e.value is not None or e.counted:
+            bad("a prior stores its range; its centre is computed")
+    elif e.kind is Kind.CLASS_ASSUMPTION:
+        if e.value is None or e.lo is None:
+            bad("a class assumption needs a value and a range")
+        if "class" not in e.statement.lower():
+            bad("a class assumption must name the class in its statement")
+    elif e.kind is Kind.CONVENTION:
+        if e.value is None:
+            bad("a convention needs a value")
+
+
+class Ledger:
+    """A set of entries plus the three ways of reading one: central, conservative, sampled."""
+
+    def __init__(self) -> None:
+        self._entries: dict[str, Entry] = {}
+
+    # ---- construction -----------------------------------------------------------------------
+    def add(self, e: Entry) -> None:
+        if e.key in self._entries:
+            raise LedgerDefect(f"ledger key {e.key!r} defined twice")
+        _check(e)
+        self._entries[e.key] = e
+
+    # ---- lookup -----------------------------------------------------------------------------
+    def entry(self, key: str) -> Entry:
+        try:
+            return self._entries[key]
+        except KeyError:
+            raise UnknownLedgerKey(
+                f"{key!r} is not in the blood ledger. A number that is not in the ledger does "
+                "not exist on this line; add it with its population and source, or correct the "
+                "name.") from None
+
+    def keys(self) -> tuple:
+        return tuple(self._entries)
+
+    def __contains__(self, key: str) -> bool:
+        return key in self._entries
+
+    # ---- reading ----------------------------------------------------------------------------
+    def _centre(self, e: Entry) -> float:
+        if e.counted:
+            return e.k / e.n
+        if e.value is not None:
+            return e.value
+        if e.dist == "loguniform":
+            return math.sqrt(e.lo * e.hi)
+        return (e.lo + e.hi) / 2
+
+    def value(self, key: str, overrides: Optional[Mapping[str, float]] = None,
+              mode: str = "central") -> float:
+        """Read a number. `mode` is 'central' or 'conservative'; it propagates through formulas.
+        `overrides` replaces base entries for one evaluation (a Monte Carlo draw)."""
+        if mode not in ("central", "conservative"):
+            raise ValueError(f"unknown mode {mode!r}")
+        e = self.entry(key)
+        if overrides and key in overrides:
+            return overrides[key]
+        if e.kind is Kind.DERIVED:
+            return e.formula(lambda k: self.value(k, overrides, mode))
+        if mode == "conservative":
+            return self._conservative_base(e)
+        return self._centre(e)
+
+    def conservative(self, key: str, overrides: Optional[Mapping[str, float]] = None) -> float:
+        """The value a verdict is computed with: the unflattering end of whatever the entry can
+        honestly claim."""
+        return self.value(key, overrides, mode="conservative")
+
+    def _conservative_base(self, e: Entry) -> float:
+        if e.role not in HIGHER_FLATTERS:
+            return self._centre(e)
+        low_end = HIGHER_FLATTERS[e.role]
+        if e.lo is not None:
+            return e.lo if low_end else e.hi
+        if e.counted:
+            q = self.value("chance_quantile")
+            return _beta_quantile(e.k, e.n, 1 - q if low_end else q)
+        return self._centre(e)
+
+    def sample(self, rng) -> dict:
+        """One joint draw of every base entry that carries uncertainty of its own."""
+        draw = {}
+        for key, e in self._entries.items():
+            if e.kind in (Kind.DERIVED, Kind.CONVENTION):
+                continue
+            if e.lo is not None and e.dist is not None:
+                if e.dist == "loguniform":
+                    draw[key] = math.exp(rng.uniform(math.log(e.lo), math.log(e.hi)))
+                else:
+                    draw[key] = rng.uniform(e.lo, e.hi)
+            elif e.counted:
+                draw[key] = float(rng.beta(e.k + _HALF, e.n - e.k + _HALF))
+            elif e.lo is not None:
+                draw[key] = rng.uniform(e.lo, e.hi)
+        return draw
+
+    # ---- audit ------------------------------------------------------------------------------
+    def audit(self) -> list:
+        """Defects that construction cannot see because they need the whole ledger."""
+        out = []
+        for key, e in self._entries.items():
+            if e.kind is Kind.DERIVED:
+                seen = []
+
+                def get(k, _seen=seen):
+                    _seen.append(k)
+                    return self.value(k)
+                try:
+                    e.formula(get)
+                except UnknownLedgerKey as err:
+                    out.append(f"{key}: formula reads a missing key ({err})")
+                    continue
+                if set(seen) != set(e.inputs):
+                    out.append(f"{key}: declares inputs {sorted(e.inputs)} but reads {sorted(set(seen))}")
+            if e.role in HIGHER_FLATTERS:
+                c, v = self.conservative(key), self.value(key)
+                if HIGHER_FLATTERS[e.role] and c > v * (1 + _TOL):
+                    out.append(f"{key}: conservative value {c:g} is MORE flattering than central {v:g}")
+                if not HIGHER_FLATTERS[e.role] and c < v * (1 - _TOL):
+                    out.append(f"{key}: conservative value {c:g} is MORE flattering than central {v:g}")
+        return out
+
+    def census(self) -> dict:
+        counts = {k: 0 for k in Kind}
+        for e in self._entries.values():
+            counts[e.kind] += 1
+        return counts
+
+    def flattering_transfers(self) -> tuple:
+        """Every transfer whose face value would flatter, i.e. where `conservative()` differs
+        from the stated figure by construction."""
+        return tuple(k for k, e in self._entries.items() if e.flatters_at_face_value)
+
+
+_HALF = 0.5          # Jeffreys prior for a counted proportion
+_TOL = 1e-9          # numerical tolerance for the monotonicity audit
+
+
+def _beta_quantile(k: int, n: int, q: float) -> float:
+    from scipy.stats import beta
+    return float(beta.ppf(q, k + _HALF, n - k + _HALF))
+
+
+LEDGER = Ledger()
+
+
+def L(key: str) -> float:
+    """Central value of a ledger entry. Raises on an unknown key."""
+    return LEDGER.value(key)
+
+
+# ---- short constructors -------------------------------------------------------------------------
+def _pop(species, disease, cohort) -> Population:
+    return Population(species, disease, cohort)
+
+
+def _split(v):
+    """A (k, n) tuple is a count; anything else is a plain value."""
+    if isinstance(v, tuple):
+        return None, v[0], v[1]
+    return v, None, None
+
+
+def measured(key, v, unit, role, disease, cohort, source, statement, qualifier="", lo=None, hi=None,
+             dist=None):
+    value, k, n = _split(v)
+    LEDGER.add(Entry(key, Kind.MEASURED, role, unit, _pop(Species.DOG, disease, cohort), source,
+                     statement, qualifier, value, k, n, None, "", lo, hi, dist))
+
+
+def transferred(key, v, unit, role, species, disease, cohort, source, statement, direction, why,
+                qualifier="", lo=None, hi=None, dist=None):
+    value, k, n = _split(v)
+    LEDGER.add(Entry(key, Kind.TRANSFERRED, role, unit, _pop(species, disease, cohort), source,
+                     statement, qualifier, value, k, n, direction, why, lo, hi, dist))
+
+
+def derived(key, unit, role, inputs, formula, statement):
+    LEDGER.add(Entry(key, Kind.DERIVED, role, unit, _pop(Species.NONE, Disease.NONE, "computed"),
+                     "", statement, inputs=tuple(inputs), formula=formula))
+
+
+def prior(key, lo, hi, dist, unit, role, statement, source=""):
+    LEDGER.add(Entry(key, Kind.PRIOR, role, unit, _pop(Species.NONE, Disease.NONE, "stated prior"),
+                     source, statement, lo=lo, hi=hi, dist=dist))
+
+
+def convention(key, value, unit, statement, role=Role.METHOD):
+    LEDGER.add(Entry(key, Kind.CONVENTION, role, unit,
+                     _pop(Species.NONE, Disease.NONE, "definition"), "", statement, value=value))
+
+
+def class_assumption(key, value, lo, hi, unit, role, source, statement):
+    LEDGER.add(Entry(key, Kind.CLASS_ASSUMPTION, role, unit,
+                     _pop(Species.NONE, Disease.NONE, "drug class"), source, statement,
+                     value=value, lo=lo, hi=hi))
+
+
+DOG, HUMAN, MOUSE = Species.DOG, Species.HUMAN, Species.MOUSE
+FLOOR, CEILING, EQUAL, UNSIGNED = (Direction.FLOOR, Direction.CEILING, Direction.EQUAL,
+                                   Direction.UNSIGNED)
+D = Disease
+
+# =================================================================================================
+# 1. CONVENTIONS AND METHOD PARAMETERS
+# =================================================================================================
+convention("horizon_years", 10, "years",
+           "The durability target, in the owner's words: 'looking for 10+ years of durability'.")
+convention("days_per_year", 365.25, "days", "Mean length of a year.")
+convention("microlitres_per_millilitre", 1000, "uL/mL", "Unit conversion.")
+convention("reference_body_mass_kg", 30, "kg",
+           "Reference dog for burden arithmetic only. Burden scales linearly with body mass, so "
+           "this moves every burden together and no verdict rests on it. Chosen because "
+           "retriever-sized dogs are over-represented in this disease (6 of 25 acute lymphoid "
+           "cases were Golden Retrievers, PMID 19691647).")
+convention("chance_quantile", 0.90, "probability",
+           "One-sided posterior quantile at which a counted proportion enters a verdict. A method "
+           "parameter, the same one the other lines' chance-constrained programmes use.")
+convention("reachable_at_expected_cells", 1, "cells",
+           "A route is called reachable when the expected number of cells carrying every lesion "
+           "in it is at least one.")
+convention("substitutions_per_base", 3, "count",
+           "A given base can change to three others, so one specific change is a third of the "
+           "per-base rate.")
+
+# =================================================================================================
+# 2. HOW MUCH DISEASE THERE IS  (role BURDEN: higher is harder)
+# =================================================================================================
+transferred(
+    "blood_volume_ml_per_kg", 89.8, "mL/kg", Role.BURDEN, DOG, D.HEALTHY,
+    "healthy dogs; 51Cr/59Fe ratio method, mean 89.8 SD 6.8; the Evans blue method on the same "
+    "dogs read higher, 98.9 SD 10.6",
+    "PMID 2607738; doi 10.1292/jvms1939.51.855",
+    "Blood volume of the dog, 89.8 mL per kg.",
+    UNSIGNED,
+    "Healthy dogs, not dogs with this disease. In an anaemic dog red-cell mass falls and plasma "
+    "volume rises, so total volume is roughly kept; the sign of what is left is not known. Range "
+    "is the mean plus and minus two standard deviations.",
+    lo=76.2, hi=103.4, dist="uniform")
+measured(
+    "blasts_per_uL_lymphoid", 73500, "cells/uL", Role.BURDEN, D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED,
+    "50 dogs, three US teaching hospitals, 1989-2014",
+    "PMID 27402031; doi 10.1111/vco.12251 (full text)",
+    "Median circulating blast count at presentation, 73,500 per microlitre.",
+    qualifier="From the full text, not the abstract. A median over dogs that presented ILL, so it "
+              "describes overt disease and says nothing about early detection. The cohort has no "
+              "myeloid cases.")
+measured(
+    "blasts_per_uL_myeloid", 35700, "cells/uL", Role.BURDEN, D.ACUTE_MYELOID,
+    "35 dogs, 2007-2015; 85% had countable circulating blasts; individual range 300 to 276,500",
+    "PMID 29239119; doi 10.1111/vco.12377",
+    "Median circulating blast count at presentation, 35,700 per microlitre.",
+    qualifier="Overt disease. The individual range spans three orders of magnitude.")
+prior(
+    "whole_body_over_circulating", 1, 10, "loguniform", "ratio", Role.BURDEN,
+    "Whole-body blast number divided by the circulating number. The lower end, 1, is arithmetic "
+    "(blood alone). The upper end allows marrow, spleen, liver and nodes together to hold ten "
+    "times the circulating pool. No whole-body blast mass has been measured in a dog with this "
+    "disease, so this is a stated prior and it is swept.")
+derived(
+    "circulating_blasts_overt", "cells", Role.BURDEN,
+    ("blasts_per_uL_lymphoid", "microlitres_per_millilitre", "blood_volume_ml_per_kg",
+     "reference_body_mass_kg"),
+    lambda g: (g("blasts_per_uL_lymphoid") * g("microlitres_per_millilitre")
+               * g("blood_volume_ml_per_kg") * g("reference_body_mass_kg")),
+    "Circulating blasts in the reference dog at the median presenting count: count per "
+    "microlitre x microlitres per millilitre x blood volume per kg x body mass. A floor for the "
+    "whole-body number, since marrow and organs add to it.")
+derived(
+    "burden_overt_cells", "cells", Role.BURDEN,
+    ("circulating_blasts_overt", "whole_body_over_circulating"),
+    lambda g: g("circulating_blasts_overt") * g("whole_body_over_circulating"),
+    "Whole-body blast number at overt presentation: the circulating number times the "
+    "whole-body ratio.")
+prior(
+    "burden_early_cells", 1e9, 1e11, "loguniform", "cells", Role.BURDEN,
+    "Whole-body blast number at EARLY detection, the owner's standing assumption. Upper end: the "
+    "defining threshold of the disease (20% blasts, the criterion of PMID 29239119) reached in "
+    "blood and marrow that are not yet effaced. Lower end: disease found on a routine blood "
+    "count at around one blast in a hundred white cells. No screening study exists in dogs, so "
+    "this is a stated prior; verdicts are reported across it as a state, not at one point.")
+
+# =================================================================================================
+# 3. WHICH LINEAGE  (role PREVALENCE; the cohorts disagree, which is why no verdict is gated on it)
+# =================================================================================================
+measured("typed_B_bennett", (5, 37), "fraction", Role.PREVALENCE,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "37 of 50 dogs with a lineage result",
+         "PMID 27402031; doi 10.1111/vco.12251 (full text)",
+         "B lineage in 5 of the 37 dogs typed.")
+measured("typed_T_bennett", (15, 37), "fraction", Role.PREVALENCE,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "37 of 50 dogs with a lineage result",
+         "PMID 27402031; doi 10.1111/vco.12251 (full text)",
+         "T lineage in 15 of the 37 dogs typed.")
+measured("typed_undifferentiated_bennett", (17, 37), "fraction", Role.PREVALENCE,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "37 of 50 dogs with a lineage result",
+         "PMID 27402031; doi 10.1111/vco.12251 (full text)",
+         "No lineage could be assigned in 17 of the 37 dogs typed.")
+measured("B_of_lymphoid_tasca", (47, 51), "fraction", Role.PREVALENCE, D.ACUTE_LYMPHOID,
+         "51 acute lymphoid cases from 210 dogs typed by flow cytometry, one Italian laboratory",
+         "PMID 19171020; doi 10.1111/j.1939-165X.2008.00099.x",
+         "B phenotype in 47 of 51 acute lymphoid cases.",
+         qualifier="Ten-antibody panel; the opposite split from the US cohort above.")
+measured("myeloid_share_tasca", (33, 84), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "84 acute cases (51 lymphoid, 33 myeloid) among 210 dogs",
+         "PMID 19171020; doi 10.1111/j.1939-165X.2008.00099.x",
+         "Myeloid in 33 of 84 acute cases.")
+measured("myeloid_share_adam", (22, 47), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "47 acute cases (25 lymphoid, 22 myeloid) among 64 confirmed cases, United Kingdom",
+         "PMID 19691647; doi 10.1111/j.1476-5829.2009.00189.x",
+         "Myeloid in 22 of 47 acute cases.")
+measured("myeloid_share_miller", (30, 44), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "44 cases grouped as myeloid (30) or lymphoblastic (14)",
+         "PMID 42487290; doi 10.1111/vcp.70134",
+         "Myeloid in 30 of 44 cases.",
+         qualifier="A study of an analyser cytogram, not an epidemiological sample.")
+measured("meets_neither_criterion_harris", (13, 45), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "45 CD34-positive acute cases with RNA counting; 15 met lymphoid criteria, 15 myeloid",
+         "PMID 35491468; doi 10.1111/vco.12825",
+         "13 of 45 CD34-positive acute cases met neither the lymphoid nor the myeloid "
+         "flow-cytometry criterion.",
+         qualifier="12 of those 13 clustered with the lymphoid group by gene expression.")
+
+# =================================================================================================
+# 4. WHAT STANDARD CARE ACHIEVES  (role COMPARATOR: higher is harder to beat)
+# =================================================================================================
+measured("soc_median_survival_lymphoid_days", 55, "days", Role.COMPARATOR,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED,
+         "36 dogs given cytotoxic chemotherapy; individual range 1 to 300 days",
+         "PMID 27402031; doi 10.1111/vco.12251",
+         "Median survival with treatment, 55 days.",
+         qualifier="No myeloid cases. Nobody in the cohort reached one year.")
+measured("soc_longest_survival_lymphoid_days", 300, "days", Role.COMPARATOR,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "36 treated dogs",
+         "PMID 27402031; doi 10.1111/vco.12251",
+         "Longest survival among treated dogs, 300 days.")
+measured("soc_response_lymphoid", (23, 36), "fraction", Role.COMPARATOR,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "36 treated dogs",
+         "PMID 27402031; doi 10.1111/vco.12251",
+         "Complete or partial response in 23 of 36 treated dogs.")
+measured("soc_remission_median_days", 56, "days", Role.COMPARATOR,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "23 responders; individual range 9 to 218 days",
+         "PMID 27402031; doi 10.1111/vco.12251",
+         "Median duration of first response, 56 days.")
+measured("untreated_median_survival_days", 7.5, "days", Role.COMPARATOR,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "6 untreated and 8 palliatively treated dogs",
+         "PMID 27402031; doi 10.1111/vco.12251",
+         "Median survival without cytotoxic treatment, 7.5 days.")
+measured("soc_median_survival_myeloid_days", 19, "days", Role.COMPARATOR, D.ACUTE_MYELOID,
+         "34 dogs with follow-up; individual range 1 to 121 days",
+         "PMID 29239119; doi 10.1111/vco.12377",
+         "Median survival from diagnosis, 19 days.",
+         qualifier="Mixed treatments. Haematological response was documented in only 3 dogs, "
+                   "which lived 62, 103 and 121 days.")
+measured("soc_longest_survival_myeloid_days", 121, "days", Role.COMPARATOR, D.ACUTE_MYELOID,
+         "34 dogs with follow-up", "PMID 29239119; doi 10.1111/vco.12377",
+         "Longest survival, 121 days.")
+measured("soc_median_survival_myeloid_second_cohort_days", 6, "days", Role.COMPARATOR,
+         D.ACUTE_MYELOID, "28 dogs classified as acute myeloid among 70 with myeloid neoplasia",
+         "PMID 39291964; doi 10.1177/03009858241277982",
+         "Kaplan-Meier median survival, 6 days.",
+         qualifier="A pathology-database cohort; treatment not standardised.")
+
+# =================================================================================================
+# 5. THE MARROW BEFORE TREATMENT  (role HARM: the reserve the disease has already spent)
+# =================================================================================================
+measured("anaemia_at_presentation", (34, 50), "fraction", Role.HARM,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "50 dogs",
+         "PMID 27402031; doi 10.1111/vco.12251 (full text)", "Anaemia in 34 of 50 at presentation.")
+measured("thrombocytopenia_at_presentation", (43, 50), "fraction", Role.HARM,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "50 dogs",
+         "PMID 27402031; doi 10.1111/vco.12251 (full text)",
+         "Thrombocytopenia in 43 of 50 at presentation.")
+measured("neutropenia_at_presentation", (11, 50), "fraction", Role.HARM,
+         D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "50 dogs",
+         "PMID 27402031; doi 10.1111/vco.12251 (full text)",
+         "Neutropenia in 11 of 50 at presentation.",
+         qualifier="A second laboratory found neutropenia in 64% to 78% of acute cases "
+                   "(PMID 19171020), so this cohort is the low end.")
+measured("neutropenia_at_presentation_high_cohort", 0.78, "fraction", Role.HARM, D.ACUTE_ANY,
+         "84 acute cases; the abstract gives 64% to 78% across the lymphoid and myeloid groups",
+         "PMID 19171020; doi 10.1111/j.1939-165X.2008.00099.x",
+         "Neutropenia in up to 78% of acute cases.", lo=0.64, hi=0.78, dist="uniform")
+measured("pancytopenia_myeloid", 0.44, "fraction", Role.HARM, D.ACUTE_MYELOID, "35 dogs",
+         "PMID 29239119; doi 10.1111/vco.12377",
+         "Pancytopenia in 44% of dogs; bicytopenia in a further 44%.")
+
+# =================================================================================================
+# 6. WHERE THE DISEASE IS FOUND  (role PREVALENCE; the site table reads these)
+# =================================================================================================
+_B = "PMID 27402031; doi 10.1111/vco.12251 (full text)"
+_LU = D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED
+measured("site_marrow", (26, 27), "fraction", Role.PREVALENCE, _LU, "27 dogs with a marrow sample",
+         _B, "Blasts in the marrow in 26 of 27 dogs sampled.")
+measured("site_spleen", (25, 33), "fraction", Role.PREVALENCE, _LU, "33 dogs with abdominal imaging",
+         _B, "Abnormal spleen in 25 of 33 dogs imaged.")
+measured("site_liver", (13, 33), "fraction", Role.PREVALENCE, _LU, "33 dogs with abdominal imaging",
+         _B, "Abnormal liver in 13 of 33 dogs imaged.")
+measured("site_abdominal_nodes", (19, 33), "fraction", Role.PREVALENCE, _LU,
+         "33 dogs with abdominal imaging", _B, "Enlarged abdominal nodes in 19 of 33 dogs imaged.")
+measured("site_sternal_mediastinal_nodes", (12, 37), "fraction", Role.PREVALENCE, _LU,
+         "37 dogs with thoracic imaging", _B,
+         "Enlarged sternal or mediastinal nodes in 12 of 37 dogs imaged.")
+measured("site_peripheral_nodes_lymphoid", (27, 50), "fraction", Role.PREVALENCE, _LU, "50 dogs", _B,
+         "Peripheral node enlargement in 27 of 50 dogs.",
+         qualifier="The cohort EXCLUDED dogs with substantial node enlargement by definition, so "
+                   "this understates nodal involvement.")
+measured("site_cns_signs_lymphoid", (1, 50), "fraction", Role.PREVALENCE, _LU, "50 dogs", _B,
+         "One dog of 50 had spinal involvement needing radiotherapy.",
+         qualifier="Clinical recognition only; no dog was screened by spinal-fluid sampling or "
+                   "imaging, and median survival was 55 days, so late involvement had no time "
+                   "to appear. A floor.")
+measured("site_peripheral_nodes_myeloid", 0.74, "fraction", Role.PREVALENCE, D.ACUTE_MYELOID,
+         "35 dogs", "PMID 29239119; doi 10.1111/vco.12377",
+         "Peripheral node enlargement in 74% of dogs.")
+measured("site_mediastinal_mass_myeloid", (9, 20), "fraction", Role.PREVALENCE, D.ACUTE_MYELOID,
+         "20 dogs with thoracic radiographs", "PMID 29726055; doi 10.1111/vru.12622",
+         "A mediastinal mass in 9 of 20 dogs.")
+measured("site_ocular_lesions_myeloid", 0.29, "fraction", Role.PREVALENCE, D.ACUTE_MYELOID,
+         "19 acute cases over four years; the number that were myeloid is not in the abstract",
+         "PMID 3857221",
+         "Ocular lesions in 29% of dogs with the myeloid form.",
+         qualifier="The abstract does not say what the lesions were. Haemorrhage from low "
+                   "platelets would be counted with infiltration, so this is a ceiling on "
+                   "infiltration of the eye, not a measurement of it.")
+measured("site_meningeal_enhancement_neuro_series", (3, 4), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "6 dogs presenting with neurological signs; 4 had a complete MRI study",
+         "PMID 39091386; doi 10.3389/fvets.2024.1385093",
+         "Abnormal meningeal enhancement in 3 of the 4 dogs with a complete MRI study.",
+         qualifier="A series SELECTED for neurological presentation. It shows the site is real, "
+                   "not how often it is involved.")
+
+# =================================================================================================
+# 7. WHAT DRIVES IT  (canine, this disease)
+# =================================================================================================
+_U = "PMID 18977066; doi 10.1016/j.exphem.2008.09.005"
+measured("nras_mutated", (14, 36), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "36 acute cases among 57 dogs sequenced", _U,
+         "N-RAS missense mutation in 14 of the 36 acute cases.",
+         qualifier="The abstract prints '14 (25%)', which is 14 of all 57 dogs including the "
+                   "chronic ones. All 14 were acute, so the acute fraction is 14 of 36.")
+measured("kras_mutated", (2, 36), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "36 acute cases among 57 dogs sequenced", _U,
+         "K-RAS mutation in 2 dogs, both myeloid.")
+measured("flt3_duplication", (3, 36), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "36 acute cases among 57 dogs sequenced", _U,
+         "FLT3 internal tandem duplication in 3 dogs, all lymphoid; one more had a missense change.",
+         qualifier="A second series found it in 2 of 7 lymphoid cases (PMID 21272320).")
+measured("kit_mutated", (3, 36), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "36 acute cases among 57 dogs sequenced", _U, "C-KIT mutation in 3 dogs, all myeloid.")
+measured("any_kinase_pathway_mutation", (22, 36), "fraction", Role.PREVALENCE, D.ACUTE_ANY,
+         "36 acute cases among 57 dogs sequenced", _U,
+         "A RAS, FLT3 or KIT mutation in 61% of acute cases, which is 22 of 36.")
+measured("cd80_on_myeloid_blasts", 0.72, "fraction", Role.PREVALENCE, D.ACUTE_MYELOID,
+         "39 dogs", "PMID 39224452",
+         "CD80, a ligand that regulates T cells, on the blasts of 72% of 39 dogs.")
+
+# =================================================================================================
+# 8. HOW FAST AN ESCAPE ARISES  (role ESCAPE_RATE: higher is harder)
+# =================================================================================================
+transferred(
+    "mutations_per_base_per_division", 2.66e-9, "per base per division", Role.ESCAPE_RATE,
+    HUMAN, D.HEALTHY, "normal human fibroblasts; the same paper gives 8.1e-9 for the mouse",
+    "PMID 28485371; doi 10.1038/ncomms15183 (full text; the figure is not in the abstract)",
+    "Somatic mutation rate of normal human cells, 2.66e-9 per base pair per division.",
+    FLOOR,
+    "Two differences, both pushing UP. Species: yearly somatic mutation rates scale inversely with "
+    "lifespan across sixteen mammals (PMID 35418684), and the per-division figure for the mouse in "
+    "the same paper is three times the human one, so a dog sits at or above the human value. Cell: "
+    "a normal fibroblast is not a blast, and a malignant genome is not more stable than a normal "
+    "one. So the human figure is a floor; the measured mouse figure is carried as the upper end for "
+    "a clone that has not lost mismatch repair, and loss of mismatch repair is charged separately.",
+    lo=2.66e-9, hi=8.1e-9, dist="loguniform")
+transferred(
+    "mismatch_repair_loss_fold", None, "fold", Role.ESCAPE_RATE, Species.HUMAN_CELLS,
+    D.MIXED_CANCER, "human cancer cell lines lacking MLH1, PMS2 or MSH6, against a proficient line",
+    "PMID 9054582; doi 10.1093/carcin/18.1.1",
+    "Loss of mismatch repair raised the mutation rate at a reporter gene 50-fold to 750-fold.",
+    UNSIGNED,
+    "Cell lines of other cancers, not blasts and not canine. The repair pathway is conserved, and "
+    "nothing argues the fold should be larger or smaller in a dog. Carried as the whole measured "
+    "range and swept; a second line gave 500-fold for substitutions and 2,400-fold for single-base "
+    "frameshifts (PMID 9560383), so the top of this range is not generous.",
+    lo=50, hi=750, dist="loguniform")
+prior(
+    "inactivating_positions_per_gene", 300, 1000, "loguniform", "base positions", Role.ESCAPE_RATE,
+    "Number of positions in one gene copy where a single change abolishes function. A property of "
+    "genes in general, not of this disease: a typical coding sequence is about 1.3 kilobases and "
+    "between a quarter and three quarters of it does not tolerate change. The lymph node line "
+    "uses the same approximation for the same reason; it is disease-independent, and is listed as "
+    "a shared value in the firewall audit.")
+prior(
+    "activating_changes_per_gene", 1, 20, "loguniform", "specific changes", Role.ESCAPE_RATE,
+    "Number of specific single-base changes that switch one gene ON or block one drug's binding. "
+    "Between one (a single gatekeeper change) and about twenty (the activating changes at the "
+    "three classic codons of a RAS gene).")
+prior(
+    "second_copy_loss_per_division", 1e-6, 1e-4, "loguniform", "per division", Role.ESCAPE_RATE,
+    "Chance per division of losing the second copy of a gene once the first is inactivated, by "
+    "mitotic recombination, deletion or a second mutation. The lower end is the point-mutation "
+    "rate for a whole gene; the upper end is the high end quoted for mitotic recombination in "
+    "mammalian cells. No measurement in blasts was fetched, so it is a stated prior and swept.")
+prior(
+    "divisions_per_net_doubling", 1, 10, "loguniform", "ratio", Role.ESCAPE_RATE,
+    "Cell divisions needed for each net doubling of the clone: 1 if no daughter cell dies, 10 if "
+    "nine in ten do. More divisions mean more chances to mutate. Not measured in dogs with this "
+    "disease, so it is a stated prior and swept.")
+
+# =================================================================================================
+# 9. HOW OFTEN EACH ESCAPE IS SEEN  (role PREVALENCE; evidence that an escape is real)
+# =================================================================================================
+def _seen(key, v, species, disease, cohort, source, statement, why, qualifier=""):
+    transferred(key, v, "fraction", Role.PREVALENCE, species, disease, cohort, source, statement,
+                UNSIGNED, why, qualifier)
+
+
+_HUMAN_WHY = ("People, not dogs. Used only as evidence that the escape is real and not rare; no "
+              "kill, harm or rate is computed from it, so its direction does not reach a verdict.")
+_seen("efflux_pump_at_diagnosis_younger", 0.35, HUMAN, D.ACUTE_MYELOID,
+      "352 previously untreated adults under 56", "PMID 10419902",
+      "The efflux pump was expressed in 35% of patients at diagnosis.", _HUMAN_WHY)
+_seen("efflux_pump_at_diagnosis_elderly", 0.71, HUMAN, D.ACUTE_MYELOID,
+      "elderly patients at diagnosis", "PMID 9129038",
+      "The efflux pump was expressed in 71% of elderly patients; functional efflux in 58%.",
+      _HUMAN_WHY)
+_seen("nucleoside_transporter_present_at_diagnosis", 0.83, HUMAN, D.ACUTE_MYELOID,
+      "123 patients treated with cytarabine", "PMID 12060121; doi 10.1046/j.1365-2141.2002.03538.x",
+      "The nucleoside transporter was expressed in 83% at diagnosis, so absent in 17%; its absence "
+      "went with shorter disease-free survival.", _HUMAN_WHY)
+_seen("nucleotidase_high_at_diagnosis", 0.37, HUMAN, D.ACUTE_MYELOID,
+      "123 patients treated with cytarabine", "PMID 12060121; doi 10.1046/j.1365-2141.2002.03538.x",
+      "The inactivating nucleotidase was expressed in 37% at diagnosis and went with shorter "
+      "survival.", _HUMAN_WHY)
+_seen("receptor_acetylase_mutated_at_relapse", 0.183, HUMAN, D.ACUTE_LYMPHOID,
+      "relapsed cases sequenced", "PMID 21390130",
+      "Mutations of the acetylase that the steroid receptor depends on in 18.3% of relapses.",
+      _HUMAN_WHY)
+_seen("nucleotidase_mutated_at_relapse_T", (20, 103), HUMAN, D.ACUTE_LYMPHOID_T,
+      "103 relapsed T-lineage cases", "PMID 23377281",
+      "Activating nucleotidase mutations in 20 of 103 relapsed T-lineage cases.", _HUMAN_WHY)
+_seen("nucleotidase_mutated_at_relapse_B", (1, 35), HUMAN, D.ACUTE_LYMPHOID_B,
+      "35 relapsed B-lineage cases", "PMID 23377281",
+      "Activating nucleotidase mutations in 1 of 35 relapsed B-lineage cases.", _HUMAN_WHY)
+_seen("purine_synthesis_mutated_at_relapse", (24, 358), HUMAN, D.ACUTE_LYMPHOID_B,
+      "358 relapsed B-lineage cases", "PMID 25962120",
+      "Purine-synthesis feedback mutations in 24 of 358 relapsed cases.", _HUMAN_WHY)
+_seen("tp53_altered_at_relapse_B", (27, 218), HUMAN, D.ACUTE_LYMPHOID_B,
+      "218 relapsed B-lineage cases", "PMID 21747090",
+      "TP53 alterations in 27 of 218 relapsed B-lineage cases; over half were gained at relapse.",
+      _HUMAN_WHY)
+_seen("tp53_altered_at_relapse_T", (3, 47), HUMAN, D.ACUTE_LYMPHOID_T,
+      "47 relapsed T-lineage cases", "PMID 21747090",
+      "TP53 alterations in 3 of 47 relapsed T-lineage cases.", _HUMAN_WHY)
+_seen("relapse_genes_in_early_relapse", 0.65, HUMAN, D.ACUTE_LYMPHOID,
+      "relapsed cases grouped by time to relapse", "PMID 31697823",
+      "Twelve relapse-enriched resistance genes were mutated in 65% of early relapses "
+      "(17% of very early, 32% of late).", _HUMAN_WHY)
+_seen("relapsed_after_single_antigen_cell_therapy", (166, 420), HUMAN, D.ACUTE_LYMPHOID_B,
+      "420 children and young adults given CD19-directed cell therapy",
+      "PMID 35482927; doi 10.1182/bloodadvances.2022007423",
+      "166 of 420 treated patients relapsed.", _HUMAN_WHY)
+_seen("antigen_negative_among_relapses", (68, 166), HUMAN, D.ACUTE_LYMPHOID_B,
+      "166 relapses after CD19-directed cell therapy",
+      "PMID 35482927; doi 10.1182/bloodadvances.2022007423",
+      "68 of 166 relapses had lost the target antigen.", _HUMAN_WHY)
+_seen("lineage_switch_among_relapses", (12, 166), HUMAN, D.ACUTE_LYMPHOID_B,
+      "166 relapses after CD19-directed cell therapy",
+      "PMID 35482927; doi 10.1182/bloodadvances.2022007423",
+      "12 of 166 relapses had switched lineage.", _HUMAN_WHY,
+      qualifier="One gene rearrangement was the only risk factor found; its frequency in dogs is "
+                "unknown.")
+_seen("cd45_negative_B_precursor", (68, 529), HUMAN, D.ACUTE_LYMPHOID_B,
+      "529 children, B-precursor, at diagnosis", "PMID 9797079; doi 10.1007/s002770050424",
+      "The pan-leukocyte antigen CD45 was absent (under 20% of cells positive) in 68 of 529 "
+      "B-precursor cases at diagnosis.", _HUMAN_WHY)
+_seen("cd45_negative_T_lineage", (4, 109), HUMAN, D.ACUTE_LYMPHOID_T,
+      "109 children, T lineage, at diagnosis", "PMID 9797079; doi 10.1007/s002770050424",
+      "CD45 was absent in 4 of 109 T-lineage cases at diagnosis.", _HUMAN_WHY)
+_seen("tissue_type_lost_after_half_matched_graft", (5, 17), HUMAN, D.ACUTE_ANY,
+      "17 relapses after half-matched transplantation", "PMID 19641204",
+      "The mismatched tissue type had been deleted from the blasts in 5 of 17 relapses.",
+      _HUMAN_WHY)
+_seen("class_two_down_after_graft", (17, 34), HUMAN, D.ACUTE_MYELOID,
+      "34 relapses after transplantation", "PMID 30380364",
+      "Class II tissue-type molecules were down-regulated in 17 of 34 relapses.", _HUMAN_WHY)
+_seen("adhesion_receptor_positive", (15, 25), HUMAN, D.ACUTE_MYELOID,
+      "25 patients; five-year survival 100% of the 10 negative and 44.4% of the 15 positive",
+      "PMID 12897778; doi 10.1038/nm909",
+      "The marrow-adhesion receptor was present on the blasts of 15 of 25 patients.", _HUMAN_WHY)
+transferred(
+    "enzyme_antibody_after_one_dose", (3, 10), "fraction", Role.ESCAPE_RATE, DOG, D.NODAL_MIXED,
+    "10 dogs given one dose of the bacterial enzyme; 4 of 7 after repeated doses",
+    "PMID 23253146; doi 10.1111/vco.12014",
+    "Antibodies against the asparagine-depleting enzyme in 3 of 10 dogs after a single dose.",
+    CEILING,
+    "Dogs, but with nodal disease rather than this one. A dog whose marrow is replaced by blasts "
+    "makes antibody less readily, not more, so the figure is a ceiling for this line, and taking "
+    "it at face value over-charges the escape.")
+transferred(
+    "graft_not_sustained", (1, 8), "fraction", Role.ESCAPE_RATE, DOG, D.HEALTHY,
+    "8 healthy dogs given the astatine-211 anti-CD45 antibody and a tissue-matched graft",
+    "PMID 22134165; doi 10.1182/blood-2011-09-380436",
+    "Seven of eight dogs kept the donor's blood system long term, so one of eight did not.",
+    CEILING,
+    "Healthy research dogs with an untouched immune system and no chemotherapy beforehand. A dog "
+    "coming out of induction chemotherapy is more immunosuppressed and rejects a graft less "
+    "readily, so the figure is a ceiling. In 12 of 12 dogs tested after a matched graft for "
+    "nodal disease the donor share was over 95% within two weeks (PMID 35789057).")
