@@ -921,3 +921,188 @@ def test_an_arrest_is_bounded_by_one_and_no_kill_here_is_derived_from_a_survival
             arm = G.ARMS[arm_key]
             assert (arm.cr + arm.pr + arm.sd + arm.pd) > 0, \
                 f"{arm_key} has no response counts, so its rate would have to come from elsewhere"
+
+
+# ===================================================================================== the per-dog
+# cut for the drugs, the assay that cannot see it, and the absent target that was scored as a route.
+def test_the_three_day_assay_cannot_resolve_any_rate_in_this_catalogue():
+    """The arithmetic that stops the organoid spread being transferred onto the rates.
+
+    If this ever fails -- if a rate in the catalogue rises past the assay's floor -- then the dish
+    becomes evidence about that rate and the per-dog cut may be derived from it after all.
+    """
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    r = K.what_a_three_day_assay_can_resolve()
+    assert r["rates_the_assay_could_have_seen"] == [], r["rates_the_assay_could_have_seen"]
+    assert r["smallest_rate_the_assay_resolves_per_day"] > r["largest_rate_in_the_catalogue"] * 3
+    # and the backbone's nil result in the dish is not evidence: 3 days at 0.0086/day is tiny
+    assert r["drop_over_three_days_at_the_backbone_rate"] < 0.05
+
+
+def test_the_per_dog_cut_preserves_the_arms_pooled_response_at_every_concentration():
+    """The split may redistribute response between the strata; it may never create or destroy any."""
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    r = K.the_per_dog_drug_cut(n=3_000)
+    pooled = r["pooled_response"]
+    for c, rows in r["by_concentration"].items():
+        got = sum(v["share_of_dogs"] * v["response_rate"] for v in rows.values())
+        assert abs(got - pooled) < 1e-9, (c, got, pooled)
+    # the ends must bracket: no concentration is the pooled rate, full concentration zeroes the other
+    assert r["by_concentration"][0.0]["target_negative"]["response_rate"] == pytest.approx(pooled)
+    assert r["by_concentration"][1.0]["target_negative"]["response_rate"] == pytest.approx(0.0)
+
+
+def test_the_prevalence_is_pooled_from_the_series_and_not_stored_as_a_literal():
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    h = K.her2_prevalence()
+    assert h["positive"] == sum(E.value(k)[0] for k in K.HER2_PREVALENCE_SERIES)
+    assert h["tested"] == sum(E.value(k)[1] for k in K.HER2_PREVALENCE_SERIES)
+    # amplification is the subset and must not be used as the prevalence
+    assert h["amplified_share"] < h["share"]
+
+
+def test_an_absent_target_removes_its_agent_everywhere_not_on_one_route():
+    """The defect: the dog WITHOUT the target used to close 17 MORE cells than the dog with it.
+
+    Superseded assertion, kept visible: before the fix this was
+        assert hi["closed"] == 438 and lo["closed"] == 455
+    which is the wrong way round, and it was wrong because an absent target was entered in the
+    escape ledger as one route of thirty-two instead of in the state.
+    """
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    prog = dict(P.REPORTED_PROGRAMME)
+    g = K.growth_prior(n=1_000)["median_per_day"]
+    hi = C.conjunction(prog, C.State(S.Sex.MALE, True, True, False, True, True), growth=g, cache={})
+    lo = C.conjunction(prog, C.State(S.Sex.MALE, True, False, False, True, True), growth=g, cache={})
+    assert lo["closed"] <= hi["closed"], (lo["closed"], hi["closed"])
+    # and the agent really is silenced, at every site, not just on the route that names the absence
+    assert C._state_silences_agent("lapatinib", lo.__class__ and
+                                   C.State(S.Sex.MALE, True, False, False, True, True))
+    assert C._state_silences_agent("lapatinib",
+                                   C.State(S.Sex.MALE, True, True, False, True, True)) is None
+
+
+def test_an_aimed_agent_is_not_credited_at_a_deposit_nobody_can_see():
+    """A beam, an instillation, an artery and a scalpel all have to be pointed at something."""
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    sites = S.scored_sites(S.Sex.MALE)
+    distant = [s for s in sites if s.name in C.DISTANT_SITES]
+    assert distant
+    for site in distant:
+        assert C._needs_a_visible_target("radiation_definitive", site)
+        assert C._needs_a_visible_target("cox", site) is None
+    primary = [s for s in sites if s.name not in C.DISTANT_SITES][0]
+    assert C._needs_a_visible_target("radiation_definitive", primary) is None
+
+
+def test_the_radiation_distant_row_carries_its_field():
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    r = C.two_derivations_of_the_radiation_kill(n=4_000)
+    clears = r["definitive"]["clears"]
+    assert clears["DISTANT"]["applies_out_of_field"] is False
+    assert clears["DISTANT_OUT_OF_FIELD"]["share_of_the_measured_spread"] == 0.0
+    assert clears["PRIMARY"]["applies_out_of_field"] is True
+
+
+def test_the_her2_agent_is_inert_for_the_count_over_its_whole_plausible_range():
+    """"Inert" is a claim about a number, so it is tested over the range the number could take."""
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    r = C.what_the_inert_agent_would_have_to_be_worth()
+    assert r["kill_at_which_a_cell_is_gained"] is None, r["by_kill"]
+    assert r["kill_at_which_a_log_is_gained"] is not None
+    # live on the clearance axis, and still short of the primary at eight times the pooled rate
+    worst = max(r["by_kill"])
+    assert r["by_kill"][worst]["logs_removed"] < 8.0
+
+
+# ============================================= the comparator curve, checked against its own cohort
+def test_the_comparator_shape_is_checked_against_the_arm_it_describes():
+    """It FAILS the check, on purpose: this test asserts that the check is run and reports honestly.
+
+    The shape in force is fitted to a different cohort than the median. The arm's own first and last
+    events imply a steeper curve and the value in force is outside what they imply, in the same
+    direction at both ends. If somebody refits the shape, this test's first assertion flips and the
+    audit entry must move out of failing().
+    """
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    c = NS.the_comparator_curve_against_its_own_data()
+    lo, hi = c["implied_shape_range"]
+    assert lo < hi
+    assert c["the_shape_in_force_is_inside_what_the_arm_implies"] is False
+    assert c["shape_in_force"] < lo, (c["shape_in_force"], lo)
+    assert "THE COMPARATOR CURVE'S SHAPE COMES FROM A DIFFERENT COHORT THAN ITS MEDIAN" in A.failing()
+
+
+def test_sweeping_the_curve_shape_moves_both_arms_and_not_one():
+    """The trap: the cause hazards are built at import, so setting SHAPE alone moves one arm only.
+
+    Swept that way the verdict looks fragile. Swept properly it survives, because the shape is shared
+    and cancels in the difference. This test fails if the sweep ever stops recomputing the hazards.
+    """
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C
+    from canine_dsp import bladder_programme as P, bladder_standard_audit as A
+    from canine_dsp import bladder_net_survival as NS
+    r = NS.does_the_verdict_depend_on_the_curve_shape(n=1_500)
+    assert r["ahead_at_every_shape"] is True, r["by_shape"]
+    nets = [v["worst_net"] for v in r["by_shape"].values()]
+    assert all(v >= 0 for v in nets)
+    # the MARGIN is load-bearing even though the direction is not: it must thin out markedly
+    assert min(nets) < max(nets) / 5.0, nets
+    # the module globals must be restored after the sweep
+    assert NS.CAUSES["shape"] == pytest.approx(NS.SHAPE)
+
+
+def test_a_held_cell_is_counted_separately_from_a_cleared_one():
+    """Most of this line's closed count is a HOLD. The split must be computed, not described.
+
+    If the arrest agent ever leaves the programme this test still holds: the hold count becomes zero
+    and the kill count becomes the whole of it. What it forbids is the split going unreported.
+    """
+    from canine_dsp import bladder_closure as C
+    r = C.how_many_cells_are_only_held()
+    assert r["closed"] == r["closed_on_a_kill_alone"] + r["held_only_by_the_arrest_term"] \
+        or r["held_only_by_the_arrest_term"] <= r["closed"]
+    assert r["arrest_agents_in_the_programme"], "the arrest agent is no longer in the programme"
+    assert r["held_only_by_the_arrest_term"] > 0
+    # arrest may only ever lower the bar, never raise it, and never to zero
+    assert 0.0 < r["growth_with_the_arrest_term"] < r["growth_without_it"]
+    assert r["the_bar_falls_by"] > 1.0
+    doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
+    assert str(r["held_only_by_the_arrest_term"]) in doc
+    assert str(r["closed_on_a_kill_alone"]) in doc
+
+
+def test_the_organ_cap_is_the_projects_one_in_three_and_is_not_a_divisor():
+    """Another line's cap was coded at 50% and divided into every load. Ours is neither."""
+    from canine_dsp import bladder_toxicity as TX
+    assert TX.BUDGET == pytest.approx(float(E.value("standard.organ_budget")))
+    assert TX.BUDGET == pytest.approx(0.33)
+    src = (Path(__file__).resolve().parents[1] / "src" / "canine_dsp"
+           / "bladder_toxicity.py").read_text()
+    assert "/ BUDGET" not in src and "/BUDGET" not in src, "the cap is being used as a divisor"
+
+
+def test_the_metabolic_class_holds_only_substrate_dependencies():
+    """A dependency never has to arrive; a rewiring can be bypassed. They may not share a class."""
+    from canine_dsp import bladder_agents as G
+    on_it = [k for k, a in G.AGENTS.items() if X.Axis.METABOLIC in a.axes]
+    assert on_it, "the metabolic axis has no agent"
+    for key in on_it:
+        assert "starves" in G.agent(key).name, (key, G.agent(key).name)
+    assert [k for k, r in X.ROUTES.items() if X.Axis.METABOLIC in r.defeats]

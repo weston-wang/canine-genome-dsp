@@ -4,6 +4,38 @@ The disease is referred to by its organ label throughout this line, by the owner
 
 ## Current answer (read this first)
 
+**2026-12-31, fourth pass. The programme and the 438-cell count are unchanged; four things behind
+them moved, three of them against the programme.** Newest first:
+
+0. **83% of the closed cells are HOLDS, not clears — and that is the biggest qualification on this
+   line's headline.** `how_many_cells_are_only_held` computes the split that B.12 described but never
+   counted: of the 438 closed cells, **73 close on a kill** and **365 close only because the arrest
+   agent lowered the bar by 8.3×**. A hold can never become a clear — multiplying a positive rate by
+   a factor below one never drives it below zero, so no amount of arrest removes a single log. "438 of
+   442 cells close" is true and reads far stronger than "73 close by killing and 365 more are held".
+   The ten-year question is carried by the 73. See B.18.
+1. **An absent target was being scored in the wrong place, and the arithmetic was backwards.** "Low
+   HER2 at detection" was in the escape ledger as route A3 and nowhere else, so it removed the HER2
+   agents from one row of thirty-two and left them scoring on the rest, while the state field
+   carrying the same fact touched no rate. The dog **without** the target closed **455** cells
+   against **438** for the dog with it. An absent target is now a STATE, removing its agents at every
+   site; A3 is silenced in both states; the two now close the same count. See B.14.
+2. **The HER2 agent is in the programme and decides nothing in it.** Swept from half its pooled rate
+   to eight times it, it changes the closed count at no value tested, because the four cells that
+   stay open are the two access rows at the two sites it cannot reach. Live on the clearance axis
+   above about 0.015/day, and still short of the primary at eight times the pooled rate. See B.15.
+3. **A beam was being aimed at deposits nobody can see.** The focal-beam channel's own reach note
+   requires a VISIBLE deposit; the case is N0M0 and this line's distant burden is set at a sub-3 mm
+   deposit precisely because that is where imaging stops. The instilled, arterial and excision
+   channels were already right. Out of field the radiation clearance share is **zero, not 62%**. The
+   conjunction count did not move, because the systemic agents were carrying those rows. See B.16.
+4. **The comparator's survival curve was never checked against the arm it is a curve of, and it
+   fails the check.** Median from the screened arm, shape from a different cohort. Its own first and
+   last events imply a steeper curve, and the value in force is outside what they imply. Swept
+   honestly the verdict's DIRECTION survives every shape; the MARGIN falls from ahead by 1.24 points
+   at the worst curve point to **ahead by 0.09 of a point**. This is now the first item in
+   `failing()`. See B.17.
+
 **2026-12-31, second verdict. This supersedes the first one, and two of its headline claims were
 wrong.** Read this block before answering any "is it covered" question; run
 `bladder_standard_audit.failing()` and `wrongly_reported_as_gaps()` first and quote them.
@@ -878,3 +910,200 @@ that can be restored without a mutation, so that escape is expected rather than 
 **On the record, per the general rule this project now has:** what escapes challenge is an input
 whose effect on the verdict is **monotone**, in either direction. Two of the three radiation costing
 errors in B.8 ran against the agent, which is exactly why none of them was questioned.
+
+
+## B.14 An absent target is a state, not a route (2026-12-31)
+
+The escape ledger had **A3, "Low HER2"**, whose mechanism reads "nothing for a HER2 drug or a
+HER2-addressed conjugate to act on". That is true and it is not an escape **route**. A route is
+something the tumour does to get past a drug on one axis while staying vulnerable on others, and it
+is scored one cell at a time. A missing target is a property of the **dog**: the agent has nothing
+to act on anywhere.
+
+Entered as a route it was charged once and credited thirty-one times, and `across_the_state` showed
+the consequence as plain arithmetic:
+
+| state | closed, before | closed, after |
+|---|---|---|
+| male, driver, **HER2 high** | 438 | 438 |
+| male, driver, **HER2 low** | **455** | 438 |
+| male, no driver, HER2 high | 404 | 404 |
+| male, no driver, **HER2 low** | **421** | 404 |
+
+Seventeen cells, in every state, in the programme's favour: the dog without the target was scored on
+one extra route and closed every site of it, while its missing target never touched a rate. The fix
+is `closure._state_silences_agent`, which removes any agent on the HER2 kinase or HER2 surface axis
+at **every** site when `her2_high` is false, and A3 is now silenced in both states rather than scored
+in one.
+
+**The general form, for every line: an entry that says THE TARGET IS NOT THERE belongs in the state,
+not in the escape list.** Entered as a route it is under-charged by the number of routes, and the
+miscount always runs in the programme's favour.
+
+## B.15 The per-dog cut for the drugs, and the dish that cannot see it (2026-12-31)
+
+`who_clears` has read radiation's verdict as a cut on the dog since B.13, because the sensitivity
+spread of these tumours' own organoids is in the ledger. The audit carried the drug half as
+graded-PASSES with a stored reason that said the measurement existed and was merely not extracted,
+and named the organoid series as the place to extract it from.
+
+**Tested, that series cannot supply it.** Its viability is read after **three days** of exposure. A
+three-day readout resolves a per-day rate only above `-ln(0.8)/3 = 0.074`, and the largest rate in
+this whole catalogue is **0.011** — the assay's floor is **6.8 times** larger than anything the model
+uses. `kinetics.what_a_three_day_assay_can_resolve` runs that arithmetic and names every rate it
+checked. Two consequences, pointing opposite ways:
+
+* the dish's **nil result for a COX inhibitor** (0 of 4 organoids) is **not** evidence against the
+  backbone's measured 0.0086/day, which moves viability by **2.5%** in three days — inside the
+  assay's own error. The backbone attribution of B.10 is untouched.
+* the dish's per-dog **spread is a spread in another quantity**, high-dose three-day cytotoxicity.
+  That between-dog variation **exists** transfers; its **size** does not.
+
+So the cut is derived where the variation is measured on the clinical quantity. HER2 is the only
+target here whose **prevalence** and **response association** are both measured, in this disease, in
+dogs, in the clinic: **56 of 90 over three series** (29/44, 14/23, 13/23), with the trial's own
+finding that overexpression was associated with response. Amplification, 12 of 36, is the subset and
+is deliberately not used as the prevalence — it would make the cut too harsh.
+
+`the_per_dog_drug_cut` splits the arm's four counts between the strata so that the **pooled response
+is preserved at every value** of the one unmeasured number, how concentrated the responses are, and
+sweeps that number from no concentration to full:
+
+| concentration | target-positive (62%) | target-negative (38%) |
+|---|---|---|
+| none (contradicted by the trial's own finding) | 0.0041/day | 0.0041/day |
+| half | **0.0146/day** | **0** |
+| full | 0.0359/day | **0** |
+
+**And it changes nothing, which is the finding.** Swept from 0.005 to 0.08/day the agent gains **no
+cell at any value**, because the four cells that stay open are the two access rows at the two sites
+it cannot reach. It is live on the clearance axis above about **0.015/day**, and at eight times the
+pooled rate the primary is still short (5.50 logs against 8.04). Removing the agent is therefore a
+judgement about harm, not about closure: the worst organ load is **0.145 with or without it**.
+
+Direction, recorded and still not one-way: the pooled rate flatters the dog without the target and
+understates the dog with it.
+
+## B.16 A beam cannot be aimed at something nobody can see (2026-12-31)
+
+The dividing question is not systemic against local — it is **whether the route has to be aimed**.
+An instillation is not aimed *within* the bladder, so it reaches microscopic disease in that organ by
+construction, which is a real advantage of this line's local arm; but it is aimed *at* the organ, so
+it reaches nothing outside it. The reach table already had that right: instilled, arterial, beam-to-
+pelvis and excision each reach **zero** distant sites.
+
+**The focal beam did not.** It was credited at **seven** distant sites, on a reach note whose own
+condition is "a single **visible** deposit can be targeted wherever a beam can be aimed". The case is
+**N0M0** — nothing on imaging in 0 of 32 — and this line's own distant burden is computed at a
+deposit **under 3 mm**, because that is where canine CT stops measuring. So at every distant site the
+deposit at issue is, by this line's own definitions, the one that cannot be seen, and the note's
+condition is not met.
+
+Two consequences:
+
+* the **conjunction count did not move** (438, both additivity readings, same four open cells) —
+  the systemic agents were carrying those rows anyway;
+* the **clearance claim narrows**. "A definitive course clears a distant deposit in 62% of the
+  measured spread" is a statement about a deposit **inside the treated field**: a regional pelvic
+  node or the tract wall. Out of field the dose is zero and so is the share. The row is now reported
+  with its field, and a `DISTANT_OUT_OF_FIELD` row sits beside it at **0.0** so the in-field share
+  can never again be read as the distant-deposit answer.
+
+The half-credit distant sweep moved with it: **438 / 430 / 430** at full, half and quarter credit,
+where it was 438 / 431 / 423. The quarter-credit collapse is gone, because the agents left at those
+sites are the systemic ones.
+
+## B.17 The comparator's curve, checked against its own 24 dogs (2026-12-31)
+
+The net-survival layer is where the owner's constraint that the treatment must not kill the patient
+actually binds. Its comparator is a Weibull with the screened arm's own **median, 615 days** — and a
+**shape of 1.044 fitted to a different cohort**, the clinical arm, median 339 days, because that is
+the only series reporting quartiles. The mismatch was declared in `COMPARATOR["shape_from"]` and
+**declaring is not checking.**
+
+The screened arm reports two more numbers that pin its own shape, and they were sitting **inside the
+unit string of another ledger fact** where nothing could read them: the first and last survival times
+of its 24 dogs, **109 and 1,739 days**. Declared now as `case.survival_range_days` and used:
+
+| order statistic | measured S(t) | model S(t) at the shape in force | implies a shape of |
+|---|---|---|---|
+| first event, day 109 | 0.960 | 0.892 | **1.637** |
+| last event, day 1,739 | 0.040 | 0.128 | **1.477** |
+
+Both ends point the **same way**, away from the value in force, which is the agreement worth having:
+the real arm has **fewer early deaths and fewer long survivors** than the curve being used. The value
+in force, 1.044, is **outside** the 1.48–1.64 the arm implies.
+
+**And then the sweep caught me out, which is worth recording.** `CAUSES = _cause_hazards()` is
+evaluated at **import**, so setting the module's `SHAPE` and re-running moves the comparator arm and
+leaves the programme arm at the old shape. Done that way the verdict looks fragile — behind at day 30
+at any shape from 1.3 up. Done properly, recomputing the hazards, the shape is **shared by both arms
+and largely cancels in the difference**:
+
+| shape | ahead everywhere | worst curve point | margin there |
+|---|---|---|---|
+| 0.70 | yes | day 30 | +0.0335 |
+| **1.044 (in force)** | yes | day 30 | **+0.0124** |
+| 1.30 | yes | day 30 | +0.0058 |
+| **1.47 (what the arm implies)** | yes | day 30 | **+0.0035** |
+| **1.61 (what the arm implies)** | yes | day 3,650 | **+0.0009** |
+| 2.00 | yes | day 3,650 | +0.0000 |
+
+So the **direction survives every shape** and the **margin does not**. At the shape the comparator's
+own range implies, "ahead at every point of the curve" means ahead by about a **tenth of a
+percentage point** at the worst point, against the 1.24 points the reported figure carries — about
+thirteen times thinner. The claim stands and it is much thinner than it reads, which is why this is
+the **first entry in `failing()`** rather than a footnote.
+
+**Two general forms.** A shape shared by both arms of a comparison is far less load-bearing than it
+looks, so sweep it on **both** arms or the sensitivity is an artefact. And a constant computed at
+import is invisible to a sweep that sets the variable it was computed from — `does_the_verdict_depend
+_on_the_curve_shape` recomputes the hazards, restores both globals in a `finally`, and a test fails
+if it ever stops.
+
+
+## B.18 Held is not cleared, and most of the count is held (2026-12-31)
+
+B.12 found the arrest agent and reported what it does at the conjunction: it helps **everywhere at
+once**, because it lowers a bar that every route and every site share, which is why it took the
+count from 236 to 438 at winner-takes-all. The same section said, correctly, that it does nothing at
+the horizon and **cannot** — multiplying a rate never drives it below zero. What was never computed
+is how much of the count that accounts for.
+
+| | cells closed (winner takes all) |
+|---|---|
+| the reported programme | **438** |
+| the same programme without the arrest agent | **73** |
+| closed only because the bar fell | **365 (83%)** |
+
+The bar falls by **8.34×**, from 0.00965 to 0.00116 per day. So 365 of the 438 closed cells are
+**holds**: the tumour there is not growing while the agent is given, and not one log of it has been
+removed. Every one of them reverts the moment the course stops, which the toxicity gate guarantees it
+will, since no programme in this catalogue runs ten years inside the budget.
+
+This does not change a number already reported — the clearance verdict was always separate and always
+short — but it changes **what the headline count means**, which is the thing CLAUDE.md's fourth
+recorded failure is about. "438 of 442 cells close" and "73 cells close by killing, and 365 more are
+held by an agent that can never clear them" describe the same table.
+
+**Named and not done quietly:** these cells should carry a **mark of their own, HELD, beside CLOSED
+and OPEN**, the way another line in this project added a fourth mark rather than letting two verdicts
+share one. That touches the marks invariant in `conjunction` and both page generators, so it is
+recorded here as the next change rather than slipped in at the end of a session.
+
+## B.19 Two checks run and passed, recorded so they are not re-run (2026-12-31)
+
+**The organ cap is one in three, and there is no second more generous one.** Another line found its
+fully-spent threshold coded at 50% against this project's stated one-in-three, with every load
+divided by it, so the coded value sat under every margin. Here `bladder_toxicity.BUDGET` is
+`E.value("standard.organ_budget")` = **0.33**, read from the ledger as a project standard, and the
+load is compared **directly** against it rather than divided by it. The only 0.5s in that module are
+Jeffreys priors and the probit slope range. Nothing to report at one in three, because that is the
+value in force.
+
+**The metabolic class is one class and it is the right one.** Another line found a substrate
+dependency and a pathway rewiring sharing a class and therefore an escape set, which is wrong because
+a dependency never has to arrive and a rewiring can be bypassed by the cell's own regulation. Here
+`Axis.METABOLIC` carries exactly two agents, pegylated arginine deiminase and pegylated arginase,
+both of them substrate-starvation agents, and exactly one route defeats it (A8, ASS1 re-expression at
+progression). No rewiring agent is sharing the class.

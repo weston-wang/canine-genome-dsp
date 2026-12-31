@@ -86,26 +86,40 @@ def _thresholds(arm: G.Arm, rng: np.random.Generator, n: int,
     return tr, tp
 
 
-def fit_arm(arm_key: str, n: int = 20_000, seed: int = 11,
-            common: tuple[float, float] | None = None) -> RateFit:
-    """Mean and spread of the net rate of one arm, with the trial's sampling error carried."""
-    arm = G.ARMS[arm_key]
-    rng = np.random.default_rng(seed)
+def _rate_from_counts(counts: tuple[float, float, float, float], rng, n: int,
+                      thresholds, label: str) -> tuple[float, float]:
+    """The rate implied by a CR/PR/SD/PD split. The one place the fit is written down.
+
+    Pulled out of fit_arm unchanged, so that a STRATUM of an arm -- the same trial read over the
+    dogs that carry a target and the dogs that do not -- is fitted by the same code as the arm, and
+    the two cannot drift apart. Draw order is the arm's: Dirichlet first, then the thresholds.
+    """
+    cr, pr, sd, pd = counts
     # Dirichlet over the four categories with Jeffreys' prior: an arm of 24 dogs stays uncertain.
-    shares = rng.dirichlet([arm.cr + 0.5, arm.pr + 0.5, arm.sd + 0.5, arm.pd + 0.5], size=n)
+    shares = rng.dirichlet([cr + 0.5, pr + 0.5, sd + 0.5, pd + 0.5], size=n)
     p_remission = np.clip(shares[:, 0] + shares[:, 1], 1e-6, 1 - 1e-6)
     p_progress = np.clip(shares[:, 3], 1e-6, 1 - 1e-6)
     z_r = stats.norm.ppf(p_remission)            # P(r <= ln0.5/T_R) = share in remission
     z_p = stats.norm.ppf(1.0 - p_progress)       # P(r >= ln1.5/T_P) = share progressing
-    t_r, t_p = _thresholds(arm, rng, n, common)
+    t_r, t_p = thresholds(rng, n)
     thr_r, thr_p = LN_HALF / t_r, LN_ONE_AND_A_HALF / t_p
     spread = np.where(np.abs(z_p - z_r) < 1e-9, np.nan, (thr_p - thr_r) / (z_p - z_r))
     mean = thr_r - z_r * spread
     ok = np.isfinite(mean) & np.isfinite(spread) & (spread > 0)
     if ok.sum() < n // 100:
-        raise ValueError(f"arm {arm_key} does not identify a rate: too few usable draws")
-    return RateFit(arm_key, float(np.median(mean[ok])), float(np.median(spread[ok])), arm.n,
-                   arm.read_on, arm.pointer(), arm.note)
+        raise ValueError(f"{label} does not identify a rate: too few usable draws")
+    return float(np.median(mean[ok])), float(np.median(spread[ok]))
+
+
+def fit_arm(arm_key: str, n: int = 20_000, seed: int = 11,
+            common: tuple[float, float] | None = None) -> RateFit:
+    """Mean and spread of the net rate of one arm, with the trial's sampling error carried."""
+    arm = G.ARMS[arm_key]
+    rng = np.random.default_rng(seed)
+    mu, sigma = _rate_from_counts((arm.cr, arm.pr, arm.sd, arm.pd), rng, n,
+                                  lambda r, m: _thresholds(arm, r, m, common),
+                                  f"arm {arm_key}")
+    return RateFit(arm_key, mu, sigma, arm.n, arm.read_on, arm.pointer(), arm.note)
 
 
 COMPARATOR_ARM = "deracoxib_screened"
@@ -344,7 +358,10 @@ def validate(n: int = 4_000) -> dict:
             "growth_median_per_day": round(g["median_per_day"], 5),
             "growth_p05_p95": (round(g["p05"], 5), round(g["p95"], 5)),
             "every_rate_is_graded": all(v.get("grade") == E.Kind.DERIVED.value
-                                        for v in usable.values())}
+                                        for v in usable.values()),
+            "what_a_three_day_assay_can_resolve": what_a_three_day_assay_can_resolve(),
+            "her2_prevalence": her2_prevalence(),
+            "the_per_dog_drug_cut": the_per_dog_drug_cut(n=min(n, 4_000))}
 
 
 # =================================================================================================
@@ -548,3 +565,144 @@ def arrest_not_kill(n: int = 6_000, seed: int = 11) -> dict:
                                            "per-agent site discount applies to it as to a kill: "
                                            "slowing division is a property of the cell, but the "
                                            "drug still has to reach the deposit"}
+
+
+# ==================================================================== what a dish can and cannot say
+def what_a_three_day_assay_can_resolve(detectable_drop: float = 0.20) -> dict:
+    """Could the organoid assay have seen any rate this model uses? It could not.
+
+    This is rule 14's second half run as arithmetic rather than as a sentiment. A viability assay
+    read after three days of exposure resolves a rate only if the fractional change it produces over
+    three days clears the assay's own error. At a generous 20% detectable drop that floor is
+    -ln(0.8)/3 = 0.074 per day. Every rate in this catalogue is an order of magnitude below it.
+
+    Two consequences, and they point opposite ways, which is why both are stated:
+      * the assay's NEGATIVE for the COX inhibitor (0 of 4 organoids) is NOT evidence that the
+        backbone has no cell-autonomous effect. Its measured 0.0086/day moves viability by 2.6% in
+        three days. The dish had no power at the quantity, so it says nothing about it, and the
+        backbone's attribution is unchanged by it.
+      * the assay's per-dog SPREAD is therefore a spread in a different quantity -- high-dose
+        three-day cytotoxicity -- not in the per-day rate. The existence of between-dog variation
+        transfers; its size does not. That is why the per-dog cut below is derived from a clinical
+        target prevalence instead of from the four organoids.
+    """
+    days = float(E.value("assay.viability_readout_days"))
+    floor = -float(np.log(1.0 - detectable_drop)) / days
+    cat = the_catalogue(n=4_000)
+    rates = {k: v["kill_per_day"] for k, v in cat.items()
+             if v.get("kill_per_day") is not None and v["kill_per_day"] > 0
+             and not v.get("is_an_impulse")}
+    backbone = the_backbone_effect(n=4_000)["net_shrinkage_in_the_case"]
+    rates["cox (the backbone, as the drug)"] = backbone
+    return {
+        "detectable_drop": detectable_drop, "exposure_days": days,
+        "smallest_rate_the_assay_resolves_per_day": floor,
+        "rates_in_the_catalogue": rates,
+        "rates_the_assay_could_have_seen": sorted(k for k, v in rates.items() if v >= floor),
+        "largest_rate_in_the_catalogue": max(rates.values()),
+        "ratio_floor_to_largest_rate": floor / max(rates.values()),
+        "drop_over_three_days_at_the_backbone_rate": 1.0 - float(np.exp(-backbone * days)),
+        "kind": E.Kind.DERIVED.value,
+        "verdict": ("the assay cannot resolve ANY rate in this catalogue, so a negative in it is "
+                    "not evidence about a rate and its spread is a spread in another quantity"
+                    if not any(v >= floor for v in rates.values()) else
+                    "at least one catalogued rate is inside what the assay resolves"),
+        "pointer": E.SOURCES["elbadawy2019"].pointer(),
+    }
+
+
+# ================================================================== the per-dog cut, for a drug
+# HER2 is the only target in this catalogue whose PREVALENCE and whose RESPONSE ASSOCIATION are both
+# measured, in this disease, in dogs, in the clinic. That pair is what a per-dog cut needs and what
+# a dish cannot give: the arm's pooled response is an average over a known mix of dogs that carry
+# the target and dogs that do not, and the trial says which side the responses fell on.
+HER2_PREVALENCE_SERIES = ("her2.positive.trial", "her2.positive.tsuboi", "her2.positive.millanta")
+
+
+def her2_prevalence() -> dict:
+    """The share of these tumours carrying the target, pooled over the three series that measured it.
+
+    Pooled here rather than stored as a fourth literal, so that it cannot drift from the three
+    counts it is made of. Amplification is reported beside it and is deliberately NOT used as the
+    prevalence: it is a subset, about a third against about three fifths, so a copy-number test
+    understates how many dogs carry the target and would make the cut too harsh.
+    """
+    k = n = 0
+    for key in HER2_PREVALENCE_SERIES:
+        a, b = E.value(key)
+        k, n = k + a, n + b
+    amp_k, amp_n = E.value("her2.amplified.sakai_tissue")
+    return {"positive": k, "tested": n, "share": k / n,
+            "series": {key: E.value(key) for key in HER2_PREVALENCE_SERIES},
+            "amplified_share": amp_k / amp_n,
+            "kind": E.Kind.MEASURED.value,
+            "direction": "protein overexpression, scored against normal bladder in all three "
+                         "series. Amplification is the subset and is not used here.",
+            "pointers": [E.SOURCES[E.fact(key).source].pointer() for key in HER2_PREVALENCE_SERIES]}
+
+
+def the_per_dog_drug_cut(agent_key: str = "lapatinib", concentration: float | None = None,
+                         n: int = 8_000, seed: int = 29) -> dict:
+    """One agent's kill split between the dogs that carry its target and the dogs that do not.
+
+    The arm's four counts are a population average over the prevalence mix. Splitting them needs one
+    number that is NOT measured: how concentrated the responses are in the target-positive dogs. So
+    it is swept, not assumed, between the two ends the data allow --
+
+        c = 0   no concentration at all; both strata respond at the pooled rate, and the split does
+                nothing. This end CONTRADICTS the trial's own finding that overexpression was
+                associated with response, and is kept as the floor.
+        c = 1   every response fell in a target-positive dog; the target-negative stratum responds
+                at zero.
+
+    The pooled response is preserved at every c by construction, so no c invents or destroys
+    response. With p the prevalence and R the pooled response rate:
+        R(negative) = R(1 - c)          R(positive) = R(p + (1 - p)c) / p
+    and p*R+ + (1-p)*R- = R identically. The counts are re-split on those rates in the arm's own
+    CR:PR and SD:PD proportions, and each stratum is then fitted by the SAME code as the arm.
+    """
+    arm_key, = G.agent(agent_key).arms
+    arm = G.ARMS[arm_key]
+    p = her2_prevalence()["share"]
+    total = arm.cr + arm.pr + arm.sd + arm.pd
+    pooled_response = (arm.cr + arm.pr) / total
+    cr_share = arm.cr / (arm.cr + arm.pr) if (arm.cr + arm.pr) else 0.0
+    sd_share = arm.sd / (arm.sd + arm.pd) if (arm.sd + arm.pd) else 0.0
+    cs = (0.0, 0.5, 1.0) if concentration is None else (float(concentration),)
+    out = {}
+    for c in cs:
+        r_neg = pooled_response * (1.0 - c)
+        r_pos = pooled_response * (p + (1.0 - p) * c) / p
+        rows = {}
+        for name, share, resp in (("target_positive", p, r_pos), ("target_negative", 1.0 - p, r_neg)):
+            m = total * share
+            responders, rest = m * resp, m * (1.0 - resp)
+            counts = (responders * cr_share, responders * (1.0 - cr_share),
+                      rest * sd_share, rest * (1.0 - sd_share))
+            rng = np.random.default_rng(seed)
+            mu, sigma = _rate_from_counts(counts, rng, n,
+                                          lambda r, k: _thresholds(arm, r, k, WINDOW_REMISSION),
+                                          f"{arm_key} / {name}")
+            rng2 = np.random.default_rng(seed + 1)
+            base_mu, _ = _rate_from_counts(
+                (G.ARMS[COMPARATOR_ARM].cr, G.ARMS[COMPARATOR_ARM].pr,
+                 G.ARMS[COMPARATOR_ARM].sd, G.ARMS[COMPARATOR_ARM].pd), rng2, n,
+                lambda r, k: _thresholds(G.ARMS[COMPARATOR_ARM], r, k, WINDOW_REMISSION),
+                f"comparator for {name}")
+            rows[name] = {"share_of_dogs": share, "response_rate": resp,
+                          "counts_cr_pr_sd_pd": counts,
+                          "kill_per_day": max(0.0, base_mu - mu)}
+        check = (rows["target_positive"]["share_of_dogs"] * rows["target_positive"]["response_rate"]
+                 + rows["target_negative"]["share_of_dogs"] * rows["target_negative"]["response_rate"])
+        if abs(check - pooled_response) > 1e-9:
+            raise AssertionError("the split did not preserve the arm's pooled response")
+        out[c] = rows
+    return {"agent": agent_key, "arm": arm_key, "prevalence": p,
+            "pooled_response": pooled_response, "pooled_kill_per_day":
+                incremental_kill(arm_key, n=n, seed=11)["kill_per_day"],
+            "by_concentration": out, "swept": concentration is None,
+            "kind": E.Kind.DERIVED.value,
+            "direction": "NOT a one-way correction: the target-positive dog does better than the "
+                         "pooled figure and the target-negative dog worse, so a verdict read at "
+                         "the pooled rate is optimistic for some dogs and pessimistic for others",
+            "pointer": arm.pointer()}

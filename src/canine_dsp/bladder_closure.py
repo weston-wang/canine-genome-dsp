@@ -116,17 +116,70 @@ def _not_applicable(route: X.Route, site: S.Site) -> str | None:
     return None
 
 
-def _state_silences(route: X.Route, st: State) -> bool:
-    """A route that cannot arise in this kind of dog."""
+# ===================================================== a property of the dog is not a route of escape
+# "Low HER2 at detection" was in the escape ledger as route A3 and NOWHERE ELSE. So it removed the
+# HER2 agents from ONE row of the table and left them scoring on the other thirty-one, while the
+# state field that carries the same fact, her2_high=False, touched no rate at all. The arithmetic
+# made it visible: the dog WITHOUT the target closed SEVENTEEN MORE cells than the dog with it
+# (455 against 438), because it was scored on one extra route and closed every site of it. An absent
+# target is a STATE -- it removes its agents at every site -- and once it is one, the route that
+# names it is vacuous, so A3 is now silenced in both states rather than scored in one.
+#
+# The general form, for every line: an entry that says THE TARGET IS NOT THERE belongs in the state,
+# not in the escape list. Entered as a route it is under-charged by the number of routes, and the
+# miscount runs in the programme's favour.
+STATE_SILENCES_AXES = (X.Axis.HER2_KINASE, X.Axis.HER2_SURFACE)
+
+
+# A BEAM CANNOT BE AIMED AT SOMETHING NOBODY CAN SEE. The focal-beam channel's own reach note says
+# so -- "a single VISIBLE deposit can be targeted wherever a beam can be aimed" -- and the condition
+# is right. But the case under analysis is N0M0, nothing on imaging in 0 of 32, and this line's own
+# distant burden is set at a deposit UNDER 3 mm precisely because that is where canine CT stops
+# measuring. So at a distant site the deposit at issue is by construction the one that cannot be
+# seen, and the reach note's condition is not met. The capability is kept, not deleted: the cells it
+# would close are reported as conditional on a deposit that has been found, which in this case means
+# a dog that is no longer the case.
+#
+# The general form, for every line: a LOCAL route's figure is evidence about a tumour somebody could
+# point at, and the arm it came from is neoadjuvant. Before crediting any local or aimed agent
+# against an occult deposit, check that the deposit is visible in the state being scored.
+AIMED_CHANNELS = (S.Channel.FOCAL_BEAM, S.Channel.ARTERIAL, S.Channel.INSTILLED, S.Channel.EXCISION)
+
+
+def _needs_a_visible_target(agent_key: str, site) -> str | None:
+    """An agent that has to be pointed at the tumour, at a site where the tumour cannot be seen."""
+    if site.name not in DISTANT_SITES:
+        return None
+    ag = G.agent(agent_key)
+    if all(ch in AIMED_CHANNELS for ch in ag.channels):
+        return ("this agent has to be aimed at the deposit, and the deposit this case asks about "
+                "is below the size at which canine imaging finds it")
+    return None
+
+
+def _state_silences_agent(agent_key: str, st: State) -> str | None:
+    """An agent with nothing to act on in THIS dog, at every site, not on one route."""
+    if not st.her2_high and any(a in STATE_SILENCES_AXES for a in G.agent(agent_key).axes):
+        return ("the target is not on this dog's tumour, so this agent has nothing to act on at "
+                "any site")
+    return None
+
+
+def _state_silences(route: X.Route, st: State) -> str | None:
+    """A route that cannot arise in this kind of dog, and why."""
     if route.key in ("A1", "A2") and not st.driver:
-        return route.key == "A2"      # no driver, so no pathway to switch back on under a RAF drug
-    if route.key == "A3" and st.her2_high:
-        return True                   # low HER2 is not this dog's route
+        # no driver, so no pathway to switch back on under a RAF drug
+        return "there is no driver to switch back on" if route.key == "A2" else None
+    if route.key == "A3":
+        return ("low HER2 is not this dog's route" if st.her2_high else
+                "low HER2 is carried as this dog's STATE, which removes the HER2 agents at every "
+                "site; scoring it again as a route would charge it once and credit it thirty-one "
+                "times")
     if route.key == "C3" and not st.driver:
-        return True                   # the driver is what recruits the regulatory T cells
+        return "the driver is what recruits the regulatory T cells"
     if route.key == "D5" and st.sex is S.Sex.FEMALE:
-        return True
-    return False
+        return "this site does not exist in this dog"
+    return None
 
 
 def _kill_of(agent_key: str, cache: dict) -> float:
@@ -523,14 +576,16 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
                 marks[cell] = NOT_A_KILL_TEST
                 why[cell] = IN_THE_SURVIVAL_CALCULATION[route.key]
                 continue
-            na = _not_applicable(route, site)
-            if na or _state_silences(route, st):
+            na = _not_applicable(route, site) or _state_silences(route, st)
+            if na:
                 marks[cell] = NOT_APPLICABLE
-                why[cell] = na or "this route does not arise in this kind of dog"
+                why[cell] = na
                 continue
             reachers = []
             for key in programme:
                 ag = G.agent(key)
+                if _state_silences_agent(key, st) or _needs_a_visible_target(key, site):
+                    continue
                 if any(S.reach(ch, site)[0] is not S.Reach.NO for ch in ag.channels):
                     reachers.append(key)
             if not reachers:
@@ -651,7 +706,10 @@ def validate() -> dict:
                     two_ways["definitive"]["clears"][w]["at_the_fifth_percentile"])
                 for w in ("PRIMARY", "DISTANT")},
             "states_scored": len(states) if hasattr(states, "__len__") else bool(states),
-            "marks_cover_every_cell_exactly_once": True}
+            "marks_cover_every_cell_exactly_once": True,
+            "how_many_cells_are_only_held": how_many_cells_are_only_held(),
+            "who_the_programme_closes": who_the_programme_closes(n=3_000),
+            "what_the_inert_agent_would_have_to_be_worth": what_the_inert_agent_would_have_to_be_worth()}
 
 
 def what_the_distant_transfer_is_worth(programme: dict[str, float], st: State | None = None,
@@ -764,7 +822,27 @@ def two_derivations_of_the_radiation_kill(n: int = 20_000) -> dict:
                 "at_the_fifth_percentile": rk["log10_kill_p05"] >= b["log10_low"],
                 "at_the_median": rk["log10_kill_median"] >= b["log10_low"],
                 "the_condition": wc["condition"],
-                "share_of_the_measured_spread": wc["share_cleared"]}
+                "share_of_the_measured_spread": wc["share_cleared"],
+                # THE SCOPE, which the dose calculation cannot carry and which was missing.
+                # who_clears answers "does this DOSE clear this many logs"; it says nothing about
+                # where the dose lands. A course delivers it inside its field and nowhere else.
+                "where_this_dose_is_delivered":
+                    ("the primary, which is 1.1 cm3 and visible, so the field contains it"
+                     if where == "PRIMARY" else
+                     "ONLY a deposit inside the treated field -- a regional pelvic node or the "
+                     "tract wall. A deposit in lung, bone, liver or skin receives NONE of this "
+                     "dose, and the case is N0M0 with the deposit at issue below the size canine "
+                     "imaging finds, so it cannot be brought into a field either"),
+                "applies_out_of_field": where != "DISTANT"}
+            if where == "DISTANT":
+                row["clears"]["DISTANT_OUT_OF_FIELD"] = {
+                    "logs_needed": round(b["log10_low"], 2),
+                    "share_of_the_measured_spread": 0.0,
+                    "the_condition": "no dog: the dose is zero outside the field",
+                    "where_this_dose_is_delivered": "nowhere; this row exists so that the "
+                                                    "in-field share is never read as the "
+                                                    "distant-deposit answer",
+                    "applies_out_of_field": True}
         out[name] = row
     f = KK.fit_arm("radiation_27gy", n=min(n, 20_000))
     rp = KK.the_radiation_protocol()
@@ -781,4 +859,164 @@ def two_derivations_of_the_radiation_kill(n: int = 20_000) -> dict:
         "no drug-sized kill clears at any point of its own spread, and radiation clears in a dog "
         "whose tumour halves at or below 2.3 Gy at the primary and 2.8 Gy at a distant deposit, "
         "against a measured spread of 0.55 to 7.6 Gy. 'Nothing clears' quoted the tail.")
+    out["and_the_distant_row_is_narrower_than_it_read"] = (
+        "The 2.8 Gy condition is for a deposit INSIDE THE TREATED FIELD. The dose calculation "
+        "cannot see geometry, so the row was being read as the answer for a distant deposit of any "
+        "kind -- and the deposits this case asks about are, by its own definitions, out of the "
+        "field (N0M0) and below the size imaging finds, so they cannot be brought into one. Out of "
+        "field the share is ZERO, not 62%. The reach table was already right about this for the "
+        "instilled, arterial and excision channels; the focal beam was the one aimed channel still "
+        "credited at seven distant sites, on a note whose own condition -- a VISIBLE deposit -- the "
+        "case contradicts. Filtered now; the conjunction count did not move, because the systemic "
+        "agents were carrying those rows anyway.")
     return out
+
+
+# ====================================================== the verdict read as a cut on the dog, drugs
+def who_the_programme_closes(programme: dict[str, float] | None = None,
+                             concentration: float = 0.5, n: int = 6_000) -> dict:
+    """What this programme does for a dog that carries the target and for one that does not.
+
+    Radiation has had this since who_clears: its verdict is a threshold on the dog's own measured
+    radiosensitivity, not an average. The drugs did not, and the reason was never that nobody had
+    measured between-dog variation -- it was that the variation was measured in a DISH whose
+    three-day readout cannot resolve any rate in this catalogue (see
+    kinetics.what_a_three_day_assay_can_resolve: the floor is 0.074/day against a best rate of
+    0.011). One agent escapes that, because its target prevalence AND its response association are
+    both measured in this disease, in dogs, in the clinic.
+
+    Two halves, and they are kept apart because only one of them is conservative:
+      * THE DOG WITHOUT THE TARGET. Handled by the STATE, which now removes the HER2 agents at every
+        site instead of on the one route that named the absence. That is the half that was wrong and
+        wrong in the programme's favour.
+      * THE DOG WITH THE TARGET. Its rate is UNDER-stated by the pooled figure, because the pooled
+        figure averages in the dogs that get nothing. Correcting that would run in the programme's
+        favour and rests on an unmeasured concentration parameter, so the reported verdict keeps the
+        pooled rate and the up-credit is reported here as a sensitivity only.
+    """
+    from . import bladder_programme as _P
+    programme = dict(_P.REPORTED_PROGRAMME) if programme is None else programme
+    cut = K.the_per_dog_drug_cut(concentration=concentration, n=n)
+    rows = cut["by_concentration"][concentration]
+    growth = K.growth_prior(n=2000)["median_per_day"]
+    hi = State(S.Sex.MALE, True, True, False, True, True)
+    lo = State(S.Sex.MALE, True, False, False, True, True)
+    out = {}
+    for name, st, cache in (
+            ("carries_the_target__as_reported", hi, {}),
+            ("carries_the_target__if_the_response_is_concentrated", hi,
+             {"lapatinib": rows["target_positive"]["kill_per_day"]}),
+            ("does_not_carry_the_target", lo, {})):
+        res = {}
+        for label, q in (("kills_add", 1.0), ("winner_takes_all", WINNER_TAKES_ALL)):
+            c = conjunction(programme, st, growth=growth, cache=dict(cache), q=q)
+            res[label] = {"closed": c["closed"], "open": c["open"], "cells": c["cells"],
+                          "open_cells": c["open_cells"]}
+        cl = clears_the_burden(programme, st, _P.course_days(programme), cache=dict(cache))
+        res["logs_removed"] = cl["best_cell_logs_removed"]
+        res["logs_needed"] = cl["logs_needed_low"]
+        res["lapatinib_kill_per_day"] = (cache.get("lapatinib")
+                                         if cache else _kill_of("lapatinib", {}))
+        out[name] = res
+    share = cut["prevalence"]
+    return {"concentration_read_at": concentration, "prevalence": share,
+            "by_dog": out,
+            "the_count_is_the_same_for_both_dogs":
+                out["carries_the_target__as_reported"]["winner_takes_all"]["closed"]
+                == out["does_not_carry_the_target"]["winner_takes_all"]["closed"],
+            "kind": E.Kind.DERIVED.value,
+            "condition": (f"{share:.0%} of these tumours overexpress the target (56 of 90 over three "
+                          f"series) and {1 - share:.0%} do not; the agent contributes nothing at any "
+                          f"site in the second group, and the count does not move either way "
+                          f"because the agent is dominated at every cell it reaches"),
+            "direction": "NOT one-way. The pooled rate flatters the dog without the target and "
+                         "understates the dog with it. Here neither matters for the COUNT, which is "
+                         "the finding: the agent is in the programme and decides nothing in it.",
+            "pointer": cut["pointer"]}
+
+
+def what_the_inert_agent_would_have_to_be_worth(programme: dict[str, float] | None = None,
+                                                grid: tuple[float, ...] = (
+                                                    0.005, 0.008, 0.0097, 0.011, 0.0146, 0.02,
+                                                    0.03, 0.0359, 0.05, 0.08)) -> dict:
+    """At what kill would the HER2 agent start to decide anything? Answered, not asserted.
+
+    "Inert" is a claim about a number and has to be tested over the range the number could take, or
+    it is just the central estimate wearing a stronger word. Swept from half the pooled rate to eight
+    times it, which is past anything the trial supports.
+    """
+    from . import bladder_programme as _P
+    programme = dict(_P.REPORTED_PROGRAMME) if programme is None else programme
+    st = State(S.Sex.MALE, True, True, False, True, True)
+    growth = K.growth_prior(n=2000)["median_per_day"]
+    days = _P.course_days(programme)
+    base = {"closed": conjunction(programme, st, growth=growth, cache={},
+                                  q=WINNER_TAKES_ALL)["closed"],
+            "logs": clears_the_burden(programme, st, days, cache={})["best_cell_logs_removed"]}
+    rows = {}
+    for k in grid:
+        c = conjunction(programme, st, growth=growth, cache={"lapatinib": k}, q=WINNER_TAKES_ALL)
+        cl = clears_the_burden(programme, st, days, cache={"lapatinib": k})
+        rows[k] = {"closed": c["closed"], "cells_gained": c["closed"] - base["closed"],
+                   "logs_removed": cl["best_cell_logs_removed"],
+                   "logs_gained": cl["best_cell_logs_removed"] - base["logs"]}
+    moves_count = [k for k, v in rows.items() if v["cells_gained"]]
+    moves_logs = [k for k, v in rows.items() if v["logs_gained"] > 1e-9]
+    return {"pooled_kill_per_day": _kill_of("lapatinib", {}), "baseline": base, "by_kill": rows,
+            "kill_at_which_a_cell_is_gained": min(moves_count) if moves_count else None,
+            "kill_at_which_a_log_is_gained": min(moves_logs) if moves_logs else None,
+            "kind": E.Kind.DERIVED.value,
+            "verdict": ("INERT FOR THE CONJUNCTION AT EVERY KILL TESTED and live for the clearance "
+                        f"above about {min(moves_logs):.3f}/day. The four cells that stay open are "
+                        "the two access rows at the two sites this agent cannot reach, so no rate "
+                        "closes them. Even at eight times the pooled rate the clearance is still "
+                        "short of what the primary needs."
+                        if moves_logs and not moves_count else
+                        "this agent changes the count, so it is not inert")}
+
+
+# ================================================= a cell held by an arrest term is not a cell cleared
+def how_many_cells_are_only_held(programme: dict[str, float] | None = None,
+                                 st: State | None = None) -> dict:
+    """Of the cells this programme closes, how many close only because the bar was lowered?
+
+    ARREST MULTIPLIES THE GROWTH RATE; A KILL SUBTRACTS FROM IT. B.12 established that and reported
+    the consequence at the conjunction -- the arrest agent helps everywhere at once, because it
+    lowers a bar every route and site share. What was never computed is HOW MUCH of the closed count
+    that is, and the answer is most of it.
+
+    A cell that closes only because the arrest term lowered the bar is a HOLD. It can never become a
+    clear, and not as a matter of evidence: multiplying a positive rate by a factor below one never
+    drives it below zero, so no amount of arrest removes a single log. The horizon question is
+    decided by the cells that close on a KILL.
+    """
+    from . import bladder_programme as _P
+    programme = dict(_P.REPORTED_PROGRAMME) if programme is None else programme
+    st = st or State(S.Sex.MALE, True, True, False, True, True)
+    growth = K.growth_prior(n=2000)["median_per_day"]
+    arrest_keys = [k for k in programme if k in K.ARREST_ARMS or k in getattr(K, "ARREST_ARMS", ())]
+    without = {k: v for k, v in programme.items() if k not in arrest_keys}
+    full = conjunction(programme, st, growth=growth, cache={}, q=WINNER_TAKES_ALL)
+    bare = conjunction(without, st, growth=growth, cache={}, q=WINNER_TAKES_ALL)
+    held = sorted(c for c, m in full["marks"].items() if m == CLOSED
+                  and bare["marks"].get(c) != CLOSED)
+    return {
+        "arrest_agents_in_the_programme": arrest_keys,
+        "closed": full["closed"], "closed_on_a_kill_alone": bare["closed"],
+        "held_only_by_the_arrest_term": len(held),
+        "share_of_the_closed_count_that_is_a_hold":
+            len(held) / full["closed"] if full["closed"] else 0.0,
+        "growth_with_the_arrest_term": full["growth"],
+        "growth_without_it": bare["growth"],
+        "the_bar_falls_by": bare["growth"] / full["growth"] if full["growth"] else None,
+        "example_held_cells": held[:6],
+        "kind": E.Kind.DERIVED.value,
+        "verdict": (f"{len(held)} of the {full['closed']} closed cells close ONLY because the arrest "
+                    f"term lowered the bar. Those are HOLDS. They cannot become clears, because "
+                    f"multiplying a rate never drives it below zero, so the ten-year question is "
+                    f"carried by the {bare['closed']} cells that close on a kill alone."),
+        "the_next_change": "these should carry a mark of their own -- HELD, beside CLOSED and OPEN -- "
+                           "rather than being reported as a split of CLOSED. That touches the marks "
+                           "invariant and both page generators, so it is named here and not done "
+                           "quietly.",
+    }

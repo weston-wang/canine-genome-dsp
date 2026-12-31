@@ -129,6 +129,11 @@ SOURCES: dict[str, Source] = {
     "dhawan2018": _s("Dhawan 2018, PLoS Genet", "30089113", "10.1371/journal.pgen.1007571"),
     "tsuboi2019": _s("Tsuboi 2019, Vet Pathol", "30612533", "10.1177/0300985818817024"),
     "millanta2018": _s("Millanta 2018, Vet Comp Oncol", "28871659", "10.1111/vco.12345"),
+    "sakai2020": _s("Sakai 2020, Vet Pathol 57:56-65", "31640537", "10.1177/0300985819879445",
+                    found_in="English (PubMed); Japanese group, Univ of Tokyo"),
+    "dasilva2026": _s("da Silva 2026, J Comp Pathol 231:41-48", "43085016",
+                      "10.1016/j.jcpa.2026.11.005",
+                      found_in="English (PubMed); Brazilian group, Sao Paulo State Univ"),
     "yu2024": _s("Yu 2024, J Vet Med Sci", "38281758", "10.1292/jvms.23-0448"),
     # --- immune agents and the microenvironment -------------------------------------------------
     "maeda2019": _s("Maeda 2019, Cancer Immunol Res", "31160277",
@@ -307,6 +312,15 @@ _f("case.distant_at_death", 0.26, "share of dogs with distant spread at death", 
 _f("case.survival_days", 615, "days, median overall survival on a COX inhibitor alone "
    "(range 109 to 1,739)", M, "dhawan2022", CASE, 24)
 _f("case.progression_free_days", 304, "days, median (range 87 to 1,659)", M, "dhawan2022", CASE, 24)
+# THE SAME TWO NUMBERS, DECLARED AS FIGURES. They were already here, inside the unit STRING of the
+# fact above, where no guard and no computation could reach them -- and the survival layer that
+# needed them was getting its curve SHAPE from a different cohort instead. The first and last event
+# of 24 dogs are order statistics, so they pin the shape of the comparator's own curve.
+_f("case.survival_range_days", (109.0, 1739.0), "days, first and last survival time among the 24 "
+   "dogs of the comparator arm", M, "dhawan2022", CASE, 24,
+   direction="the LAST time may be censored (the paper censors dogs alive and progression-free at "
+             "the end of the study), so the tail point is a lower bound on survival there and the "
+             "FIRST time carries the weight")
 _f("case.luminal", (10, 16), "tumours of the luminal subtype (6 basal)", M, "dhawan2022", CASE, 16)
 _f("field.mutant_urine_without_tumour", (33, 80), "dogs with the driver mutation in urine and "
    "neither dysplasia nor tumour", M, "dhawan2022", CASE, 80)
@@ -670,14 +684,66 @@ _f("standard.organ_budget", 0.33, "probability of one or more serious events in 
 # BETWEEN-DOG SENSITIVITY TO THE DRUGS IS MEASURED TO EXIST, which is the drug analogue of the
 # tenfold radiosensitivity spread this line already carries. Organoids grown from the urine of
 # individual affected dogs were tested against four agents this catalogue holds, and the response was
-# "markedly different in each" organoid. The individual values are not extracted into this ledger,
-# so the per-dog cut cannot yet be computed for the drugs as it is for radiation -- but the existence
-# of the spread is a measurement, not an assumption, and its direction is that a verdict read at a
-# central estimate is optimistic for some dogs and pessimistic for others.
+# "markedly different in each" organoid.
 _f("standard.drug_sensitivity_varies_between_dogs", True, "organoids from individual affected dogs "
    "responded markedly differently to cisplatin, vinblastine, gemcitabine and a COX inhibitor in a "
-   "cell-viability assay; the per-organoid values are not extracted here", M, "elbadawy2019", LAB,
-   None)
+   "cell-viability assay", M, "elbadawy2019", LAB, 4,
+   direction="the EXISTENCE of the spread is measured; its SIZE is not transferable to this "
+             "model's rates -- see assay.viability_readout_days and "
+             "what_a_three_day_assay_can_resolve(), which show the assay has no power at any rate "
+             "in this catalogue")
+# THE PER-ORGANOID COUNTS, read off the paper's own text rather than its figures. Four organoids,
+# each from one affected dog, each agent at the concentrations given. These are COUNTS OF DOGS in
+# whom an agent or a pair did something, which is the quantity a per-dog cut needs.
+_f("assay.organoids_responding", {"piroxicam": (0, 4), "gemcitabine": (1, 4), "cisplatin": (4, 4),
+                                  "vinblastine": (4, 4)}, "organoids of four with any effect on "
+   "viability at the tested concentrations (piroxicam 0.1-10 uM, gemcitabine 1-100 nM, cisplatin "
+   "0.1-100 uM, vinblastine 0.01-10 nM)", M, "elbadawy2019", LAB, 4,
+   direction="cisplatin and vinblastine fell dose-dependently in all four; gemcitabine in one; "
+             "piroxicam in none")
+_f("assay.organoids_gaining_from_a_pair", {"gemcitabine+cisplatin": (3, 4),
+                                           "piroxicam+cisplatin": (2, 4),
+                                           "gemcitabine+vinblastine": (3, 4),
+                                           "piroxicam+vinblastine": (1, 4)},
+   "organoids of four in which the pair beat the single agent significantly", M, "elbadawy2019",
+   LAB, 4,
+   note="One organoid (the fourth) gained from NONE of the four pairs. That dog is the "
+        "unfavourable end of the per-dog spread, and it is a count, not an extrapolation.")
+_f("assay.viability_readout_days", 3.0, "days of drug exposure before viability is read", M,
+   "elbadawy2019", LAB, 4,
+   direction="this is what bounds the transfer: a rate of 0.0095/day moves viability by 2.8% over "
+             "three days, inside the assay's own error, so a NEGATIVE in this assay is not "
+             "evidence against a rate this model uses")
+# HER2 IS THE ONE TARGET IN THIS CATALOGUE WHOSE PREVALENCE AND RESPONSE ASSOCIATION ARE BOTH
+# MEASURED IN THIS DISEASE, IN DOGS, IN THE CLINIC. That is what makes a per-dog cut derivable for a
+# drug: the arm's pooled response is a population average over a known mix of target-positive and
+# target-negative dogs, and the trial reports which side the responses fell on.
+_f("her2.amplified.sakai_tissue", (12, 36), "tumours with an ErbB2 copy-number aberration on "
+   "digital PCR of bladder tissue; 0 of 39 normal bladders and 2 of 8 polypoid cystitis", M,
+   "sakai2020", CLIN, 36,
+   direction="amplification is a SUBSET of overexpression (about a third against about three "
+             "fifths), so a copy-number test understates how many dogs carry the target")
+_f("her2.amplified.sakai_urine", (19, 54), "tumours with an ErbB2 copy-number aberration detected "
+   "in urinary sediment; specificity 100% against non-neoplastic and normal", M, "sakai2020", CLIN,
+   54, note="A urine test for the target, which matters because the case is found by screening.")
+_f("her2.response_is_associated", True, "HER2 overexpression was associated with response and with "
+   "survival among the dogs given lapatinib", M, "maeda2022lap", CLIN, 44,
+   direction="this is what lets the arm's pooled response be split between the dogs that carry the "
+             "target and those that do not; without it the split would be an assumption")
+_f("her2.labelling_in_the_cell_line", "low or absent", "immunolabelling of HER2 and EGFR in a "
+   "canine line of this disease, against strong VEGFR-2 and PDGFR-beta, while lapatinib and "
+   "sorafenib were still the most cytotoxic agents tested", M, "dasilva2026", LAB, None,
+   direction="a TENSION with the clinical series, not a correction of them: the clinical quantity "
+             "is protein in a tumour (three series, 56 of 90) and this is protein in a cultured "
+             "line. It is recorded because it bounds a FAVOURABLE move -- it would let lapatinib "
+             "claim kill on axes the escape list does not charge it for, and this line does not "
+             "widen an agent's axes on a cell-line result")
+_f("assay.three_d_is_less_sensitive_than_two_d", True, "the same agents against the same lines in "
+   "three-dimensional against two-dimensional culture: viability was HIGHER in three dimensions "
+   "for several agents", M, "dasilva2026", LAB, None,
+   direction="the direction this line needs: every organoid-derived number it carries (the "
+             "radiation sensitivity spread, the per-dog drug counts) is measured in the LESS "
+             "flattering of the two cultures")
 _f("standard.nodule_detection_mm", 3.0, "mm, the diameter below which a lung deposit is not reliably seen; nodule size under or over 3 mm did not change detection on narrow-collimation canine CT, so 3 mm is where the measurement stops being a measurement", M, "joly2009", HUM, 2)
 _f("standard.cells_per_cm3", (1e8, 1e9), "tumour cells per cm3, range", T, "delmonte2009", HUM,
    direction="general tumour biology; the upper end is the conservative one (more cells to clear)")

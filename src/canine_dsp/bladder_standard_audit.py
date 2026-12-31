@@ -33,6 +33,26 @@ OPEN = "OPEN"
 # Genuinely open: no basis at all, or a basis that is circular, tuned or contradicted.
 # ---------------------------------------------------------------------------------------------
 _FAILING: dict[str, tuple[str, str, str]] = {
+    "THE COMPARATOR CURVE'S SHAPE COMES FROM A DIFFERENT COHORT THAN ITS MEDIAN": (
+        "contradicted by the arm's own data",
+        "The net-survival layer -- where the owner's constraint that the treatment must not kill the "
+        "patient actually binds -- builds the comparator as a Weibull whose MEDIAN is the screened "
+        "arm's own 615 days and whose SHAPE, 1.044, is fitted to the CLINICAL cohort's "
+        "interquartile range, a different cohort with a median of 339 days. The screened arm reports "
+        "two more numbers that pin its own shape, the first and last survival of its 24 dogs at 109 "
+        "and 1,739 days, and they were sitting inside the unit STRING of another ledger fact where "
+        "nothing could read them. Declared and used, both order statistics imply a shape of 1.48 to "
+        "1.64 and the value in force is OUTSIDE that range, in the same direction at both ends. "
+        "Swept honestly -- both arms, which needs the cause hazards recomputed because they are "
+        "evaluated at import -- the DIRECTION of the verdict survives every shape from 0.7 to 2.0, "
+        "since the shape is shared by both arms and cancels in the difference. The MARGIN does not: "
+        "the worst curve point goes from ahead by 1.24 points at the shape in force to ahead by 0.09 "
+        "of a point at the shape the arm's own range implies. So 'ahead at every point of the curve' "
+        "is true and is thirteen times thinner than it reads. "
+        "net_survival.the_comparator_curve_against_its_own_data and "
+        "does_the_verdict_depend_on_the_curve_shape.",
+        "refitting the shape to the comparator arm's own order statistics, or a digitised curve from "
+        "the paper's own Figure 8, which reports Kaplan-Meier panels the text does not tabulate"),
     "ACCESS TO THE COVERINGS AND THE EYE": (
         "no basis at all",
         "TWO sites, not three: the BRAIN row has been answered by its proxy and moved out of this "
@@ -93,19 +113,43 @@ _FAILING: dict[str, tuple[str, str, str]] = {
 # "has never been measured in this tumour" or "rests on a transfer rather than an effect size".
 # ---------------------------------------------------------------------------------------------
 _PASSING: dict[str, tuple[str, str]] = {
-    "THE PER-DOG CUT IS COMPUTED FOR RADIATION AND NOT YET FOR THE DRUGS": (
-        "MEASURED",
-        "NOT a missing measurement, and not to be re-raised as one. B.13 established that a verdict "
-        "must be read as a cut on the dog rather than at a tail, and the cut is computed for "
-        "radiation because the sensitivity spread of these tumours' own organoids is in the ledger. "
-        "The DRUG analogue is measured to exist: organoids grown from the urine of individual "
-        "affected dogs responded 'markedly different in each' to cisplatin, vinblastine, gemcitabine "
-        "and a COX inhibitor (Elbadawy 2019). What is absent is not the measurement but its "
-        "EXTRACTION into this ledger as per-agent values. The code path that would change: "
-        "_kill_of would draw each agent's rate from a per-dog sensitivity distribution rather than "
-        "from the pooled response fit, and conjunction would report the cut for drugs as who_clears "
-        "already does for radiation. Direction, recorded: a verdict read at a central estimate is "
-        "optimistic for some dogs and pessimistic for others, so this is not a one-way correction."),
+    "THE PER-DOG CUT FOR THE DRUGS": (
+        "DERIVED",
+        "CLOSED, and closed by a different route than the one this entry used to point at, which is "
+        "the part worth keeping. The entry formerly said the drug analogue of the radiosensitivity "
+        "spread was measured and merely not extracted, and named the organoid series as the place to "
+        "extract it from. Tested rather than assumed, that series CANNOT supply it: its viability is "
+        "read after three days, which resolves a per-day rate only above 0.074, and the largest rate "
+        "in this catalogue is 0.011 -- 6.8 times smaller (kinetics.what_a_three_day_assay_can_"
+        "resolve). So the dish measures that between-dog variation EXISTS, in a different quantity, "
+        "and its size does not transfer. The same arithmetic clears the backbone: the dish's nil "
+        "result for a COX inhibitor in 0 of 4 organoids moves viability by 2.5% at the measured "
+        "0.0086/day, so it is no evidence against that attribution. The cut is instead derived where "
+        "the variation is measured on the CLINICAL quantity: HER2 prevalence, 56 of 90 over three "
+        "series, with the trial's own finding that overexpression was associated with response. "
+        "kinetics.the_per_dog_drug_cut splits the arm preserving its pooled response and sweeping the "
+        "one unmeasured number; closure.who_the_programme_closes re-solves the conjunction for each "
+        "dog. Direction unchanged and still not one-way: the pooled rate flatters the dog without "
+        "the target and understates the dog with it."),
+    "AN ABSENT TARGET WAS SCORED AS A ROUTE AND NOT AS A STATE": (
+        "DERIVED",
+        "FOUND AND FIXED, not open. 'Low HER2 at detection' was in the escape ledger as route A3 and "
+        "nowhere else, so it removed the HER2 agents from one row of the table and left them scoring "
+        "on the other thirty-one, while the state field carrying the same fact touched no rate at "
+        "all. The arithmetic showed it: the dog WITHOUT the target closed 455 cells against 438 for "
+        "the dog with it, because it was scored on one extra route and closed every site of it. An "
+        "absent target is now a STATE that removes its agents at every site, and A3 is silenced in "
+        "both states rather than scored in one. The two now close the same count. Do not re-raise "
+        "it: closure._state_silences_agent is the code path, and across_the_state is the check."),
+    "THE HER2 AGENT IS IN THE PROGRAMME AND DECIDES NOTHING IN IT": (
+        "DERIVED",
+        "NAMED AND INERT, which rule 11 says is not a gap. Swept from half its pooled rate to eight "
+        "times it, the agent changes the closed count at NO value tested, because the four cells that "
+        "stay open are the two access rows at the two sites it cannot reach. It is live on the "
+        "clearance axis above about 0.015/day and even at eight times the pooled rate the primary is "
+        "still short. closure.what_the_inert_agent_would_have_to_be_worth reports the thresholds. "
+        "Removing it is a judgement about harm, not about closure: the worst organ load is 0.145 "
+        "with or without it, so the budget does not bind either way."),
     "ACCESS TO THE BRAIN": (
         "MEASURED",
         "ANSWERED BY ITS PROXY, and it may never be re-raised as 'no agent has a measured level in "
