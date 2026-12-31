@@ -1914,3 +1914,19 @@ would have to be read for it. Recorded with its true magnitude so the next pass 
 different claims, and conflating them changes a count by a factor of twenty.** The same distinction
 this line drew between four marks (closed, not applicable, not shown to be occupied, out of scope) has
 to be drawn one level down, at the route-by-site cell.
+
+**And the other field entry 13 called live is not inert either — it is a guard that bites at
+construction.** `Input.second_hand` is enforced by the validator, which **refuses a second-hand figure
+in an efficacy or harm role** (a test pins it: the same input validates as occupancy and raises as
+efficacy). That is not "read nowhere but its own validator" in any weak sense; it forbids a whole class
+of use. The three inputs carrying it sit in permitted roles — two brain-occupancy counts (6–7 of 54,
+quoted as "12% of 54", both carried; and 3 of 33, quoted in a later paper's discussion) and one
+direction-only figure on early spaying. Occupancy only decides whether a site is *scored*, and scoring
+a site that may not be occupied makes the problem look harder, so the direction is conservative.
+
+**So both of entry 13's "two live inert fields" are now resolved and neither needed a change**: one is
+worth four cells rather than eighty-eight and rests on an unchecked premise, the other is a working
+guard. What entry 13 got right was flagging them; what it got wrong was the magnitude of one and the
+characterisation of the other. The audit itself was worth running — the error was in reading "only its
+validator reads it" as "nothing reads it", when a validator that refuses a category is the strongest
+consumer a field can have.
