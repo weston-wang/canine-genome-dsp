@@ -1038,3 +1038,30 @@ def test_both_readings_are_reported_and_they_separate():
         "the clearing count has to be in the record beside the holding count, or the headline "
         "states a cure claim resting on a delay")
     assert "9 of 12" in doc, "and the holding count beside it, so neither stands alone"
+
+
+def test_the_registry_condition_is_worth_less_than_the_cell_needs():
+    """Asked in the right order: what the pre-operative condition is worth, before any agent.
+
+    The margin registry requires more than 3 cm at high grade WHEN NOTHING EFFECTIVE PRECEDED the
+    operation. Satisfying that condition is modelled by letting the barrier substitution act, which
+    is what it permits. It improves the failing cell and cannot close it, because only about a third
+    of tumours have a compartment to take; so the strength of any neoadjuvant is irrelevant to this
+    cell, which is why no agent's magnitude had to be adjudicated for it.
+    """
+    elements = tuple(e for e in rp.RECOMMENDED.elements if e != "planned_wide_excision")
+    theta = np.random.default_rng(4).uniform(*cl.THETA_RANGE, 1500)
+    out = {}
+    for label, grade in (("as it stands", "III"), ("condition satisfied", "II")):
+        state = cl.State(grade, cl.INTACT, cl.NO_ROOM)
+        base, _ = cl.base_local_failure(state, elements, np.random.default_rng(3), 1500, False)
+        out[label] = float(np.median(cl._compose(
+            base, cl.local_ratios(elements, "III", np.random.default_rng(3), 1500), theta)))
+    assert out["condition satisfied"] < out["as it stands"], (
+        "an effective pre-operative treatment does change the registry's requirement; the record "
+        "no longer says no agent changes it")
+    assert out["condition satisfied"] > cl.THRESHOLD * 5, (
+        "and it does not come close to closing the cell, which is why the neoadjuvant's own "
+        "magnitude never had to be adjudicated")
+    share = ev.figure("compartment_eligible_share")
+    assert share.k / share.n < 0.5, "the ceiling is eligibility, not the neoadjuvant's strength"

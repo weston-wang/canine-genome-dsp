@@ -68,6 +68,28 @@ FEWER_AGENTS = SHARPER_ON_THE_LOCAL_COMPARTMENT
 # Elements that were searched and did NOT make the recommended programme, with the reason. Kept
 # here so that a reader does not have to infer an absence.
 SEARCHED_AND_LEFT_OUT = {
+    "an_oral_metabolic_agent_before_the_operation": (
+        "EVALUATED FOR THE ONE CELL THAT FAILS AT EVERY GRADE, and left out for a stated reason "
+        "rather than for want of canine data. The route into this line is specific and it is not a "
+        "kill: the margin registry this line's barrier rule comes from requires more than 3 cm at "
+        "high grade WHEN NOTHING EFFECTIVE PRECEDED THE OPERATION, and permits 2 cm when the "
+        "pre-operative treatment WORKS. Effectiveness there is judged by volume response, so a "
+        "response readout is the right readout for that condition even though this line forbids one "
+        "from carrying a depth of kill. Computed: satisfying the condition takes the base at the "
+        "grade III no-width cell from 0.678 to 0.584 and the composed local figure from 0.384 to "
+        "0.312, against a threshold of 0.038. IT CANNOT CLOSE THAT CELL, and the ceiling is set by "
+        "ANATOMY rather than by how strong the neoadjuvant is: only about a third of tumours have a "
+        "muscle compartment to take at all (48 of 143, itself an upper bound for dogs), so two "
+        "thirds of dogs in that state stay on the cut-through endpoint however well the operation "
+        "is prepared. So the agent's own magnitude never has to be adjudicated for this purpose. "
+        "For the record it would not have survived adjudication: 9 of 19 bitches had a volume "
+        "reduction, but the volumes were CALIPER measurements through the skin, the authors warn "
+        "that oedema and inflammation contribute to them and report reductions in erythema and "
+        "swelling they read as anti-inflammatory, FIVE OF THE NINE RESPONDERS HAD BENIGN TUMOURS, "
+        "there was no control arm, and the tumour is epithelial while this group is mesenchymal. Its "
+        "mechanism is not lineage-specific, which is the one argument for transfer, but a magnitude "
+        "measured that way is not transferable. It is also not free: grade 1 anaemia in 5 of 19 with "
+        "a significant fall in haematocrit, so its limiting organ is one this line budgets"),
     "heat_and_the_electric-pulse_drug_together": (
         "all 48 combinations holding both FAIL the whole-course budget, at 0.349 to 0.378 against "
         "0.33, because both charge the skin-and-wound budget on top of the operation that already "

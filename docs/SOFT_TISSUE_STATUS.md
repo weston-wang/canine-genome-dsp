@@ -52,7 +52,13 @@ barrier is accepted in place of width only at LOW grade, a high-grade tumour nee
 when nothing effective preceded the operation, and 2 cm becomes permissible only when the
 pre-operative treatment WORKS. Olimpo 2023 gives the mechanism, perforating vessels crossing the
 fascia in high-grade and infiltrative tumours. So the grade III no-room cell is not open for want of
-searching; it is shut by a property of the tissue that no agent in any catalogue changes.
+searching; it is shut by a property of the tissue. **Refined on 2026-12-31: that is not quite "no
+agent changes it".** The registry's own wording is that more than 3 cm is required at high grade WHEN
+NOTHING EFFECTIVE PRECEDED THE OPERATION, so an effective pre-operative treatment does change the
+requirement. It was computed rather than argued: satisfying that condition takes the base at this
+cell from 0.678 to 0.584 and the composed local figure from 0.384 to 0.312, against a threshold of
+0.038. It cannot close the cell, and the ceiling is ANATOMY rather than the strength of the
+neoadjuvant, because only about a third of tumours have a muscle compartment to take at all.
 
 **The limb-sparing operation this turned up, and what it is worth.** Compartmental excision, taking
 the whole muscle belly inside its own fascia with the limb kept, is in the catalogue as an
@@ -173,7 +179,7 @@ the unit the literature measures, and its growth rate matters only for when a fa
 ### The enumeration
 
 <!-- enumeration:begin -->
-Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 117 sources, 116 figures.
+Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 118 sources, 118 figures.
 
 #### Scope
 
@@ -1029,3 +1035,46 @@ the tablets. Searched across the axes rather than assumed. So the statement is n
 needed; it is that this catalogue has one shrinkage-measured local agent and cannot pay for it, and
 the next thing that would move the clearing count is a local agent measured by proportion whose
 limiting organ is not skin and wound.
+
+
+---
+
+## 2026-12-31, an oral agent with a measured shrinkage, chased to its ceiling
+
+**35. THE CATALOGUE GAP NAMED IN 34 WAS SEARCHED AND THE BEST CANDIDATE DOES NOT CLOSE THE CELL,
+FOR A REASON THAT MAKES ITS OWN STRENGTH IRRELEVANT.** An oral metabolic agent given for 15 days
+before the operation to 19 bitches produced a volume reduction of 30 per cent or more in 9 of them,
+30.8 to 90.5 per cent (Kluthcovsky 2024, PMID 38692860, DOI
+[10.1292/jvms.23-0393](https://doi.org/10.1292/jvms.23-0393), via PubMed). It has the three
+properties this line wants: swallowed, so it reaches a deposit nobody can find; metabolic, so the
+treatment never has to arrive anywhere in particular; and tested in dogs that were not advanced
+cases.
+
+**The route into this line is NOT a kill, and that matters.** A tumour-volume response is a RESPONSE
+readout, and `calibration_audit` forbids one from carrying an element's depth of kill, because a
+response is not a cleared site; importing it that way would be the exact fault that guard exists for.
+But there is one place where a response readout is the RIGHT readout: the margin registry this
+line's barrier rule comes from requires more than 3 cm at high grade **when nothing effective
+preceded the operation**, and permits 2 cm when the pre-operative treatment **works** -- and
+pre-operative effectiveness is judged by volume response. So the question was asked in the right
+order: **what is satisfying that condition worth, before anything is asked about the agent?**
+
+**Computed: it takes the base at the grade III no-width cell from 0.678 to 0.584 and the composed
+local figure from 0.384 to 0.312, against a threshold of 0.038. It cannot close it.** The ceiling is
+ANATOMY, not the neoadjuvant's strength: only about a third of tumours have a muscle compartment to
+take at all, 48 of 143 and itself an upper bound for dogs because more canine tumours of this group
+arise in the subcutis than in muscle, so two thirds of dogs in that state stay on the cut-through
+endpoint however well the operation is prepared. **The agent's own magnitude therefore never has to
+be adjudicated for this purpose**, which is the cheapest possible resolution of the question.
+
+**For the record, it would not have survived adjudication.** Read in full rather than from its
+headline: the volumes were CALIPER measurements through the skin; the authors themselves warn that
+oedema, inflammation and mastitis contribute to the measured volume of a solid tumour and report
+reductions in erythema and swelling that they read as a possible anti-inflammatory effect; **five of
+the nine responders had BENIGN tumours**, which the authors attribute to their lower malignancy;
+there was no control arm and the window was 15 days. The tumour is epithelial and this group is
+mesenchymal, and while the mechanism is not lineage-specific -- the one real argument for transfer --
+a magnitude measured that way does not transfer. It is also not free: grade 1 anaemia in 5 of 19 with
+a significant fall in mean haematocrit, so its limiting organ is one this line budgets. Recorded in
+`report.SEARCHED_AND_LEFT_OUT` with that reasoning, which is an exclusion for a stated scientific
+reason and not for want of canine data.

@@ -250,6 +250,9 @@ _SOURCE_LIST = [
        "clinical cardiotoxicity after the anthracycline", 494, where="USA"),
     _s("burton2011", "21736624", "10.1111/j.1939-1676.2011.0753.x", 2011, GROUP,
        "oral alkylator 28 days, regulatory T cells and tumour vessels measured", 11, where="USA"),
+    _s("kluthcovsky2024", "38692860", "10.1292/jvms.23-0393", 2024,
+       "mammary carcinoma in dogs, an epithelial tumour of another group",
+       "an oral metabolic agent for 15 days before the operation", 19, where="Brazil"),
     _s("holt2015", "26160347", "10.1117/1.JBO.20.7.076002", 2015, GROUP,
        "near-infrared imaging of the wound bed during the operation", 15, where="USA"),
     _s("ye2021", "34173314", "10.1111/vco.12747", 2021, GROUP,
@@ -646,6 +649,25 @@ _FIGURE_LIST = [
             "HALVING of metastasis would have reached p<0.05 in 12 per cent of such trials and a "
             "true 40 per cent increase in 8 per cent, which is why the anthracycline's effect on "
             "spread is carried as a PRIOR centred on no effect and not as a measurement of one"),
+    _f("oral_metabolic_agent_volume_response", "kluthcovsky2024", k=9, n=19,
+       grade=MEASURED, entity="mammary carcinoma in dogs, an epithelial tumour of another group",
+       note="an oral metabolic agent, 10 mg/kg twice daily for 15 days before the operation: 9 of 19 "
+            "bitches had a tumour-volume reduction of 30 per cent or more, from 30.8 to 90.5 per "
+            "cent, 9 were stable and 1 progressed. READ WITH THE PAPER'S OWN CAUTIONS, which are "
+            "load-bearing here: volumes were taken with a CALIPER through the skin, the authors warn "
+            "that oedema, inflammation and mastitis contribute to the measured volume of a solid "
+            "tumour, and they report reductions in erythema and swelling that they themselves read "
+            "as a possible anti-inflammatory effect. FIVE OF THE NINE RESPONDERS HAD BENIGN "
+            "TUMOURS, which the authors attribute to their lower malignancy. Single arm, no "
+            "control, 15 days. So this is a RESPONSE readout, and in this line a response may not "
+            "carry an element's depth of kill"),
+    _f("oral_metabolic_agent_anaemia", "kluthcovsky2024", k=5, n=19, grade=MEASURED,
+       entity="mammary carcinoma in dogs, an epithelial tumour of another group",
+       note="grade 1 anaemia in 5 of 19 after 15 days, with a significant fall in mean haematocrit "
+            "(47.8 to 43.6 per cent, p=0.02) and in mean leukocytes (p=0.04), both means staying "
+            "inside the reference range; 2 vomiting and 1 diarrhoea, all grade 1 and transient. The "
+            "point for this line is that the agent is NOT free: its limiting organ is the red cell "
+            "and the marrow, which carry a budget here"),
     _f("bed_reading_extended_resection_complication", "holt2015", k=5, n=39,
        grade=DERIVED, direction=UPPER_BOUND, spread=(0.20, 1.0),
        note="THE BED READING HAD NO HARM ENTRY AT ALL until 2026-12-31, which is the defect of "
