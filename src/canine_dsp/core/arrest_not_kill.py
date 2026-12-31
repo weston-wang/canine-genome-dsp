@@ -128,3 +128,81 @@ def it_cannot_touch_the_clearance_question() -> dict:
             "OPPOSE, unlike the mammary line's, whose bar comes from a burden-to-death traverse "
             "and therefore compounds. Measured here, the extra-burden term wins."),
     }
+
+
+#: QUIESCENCE DEFEATS ARREST BY DEFINITION: a cell that is not dividing cannot be arrested further.
+#: From the bladder line, which was crediting its arrest drug at the two escape routes that
+#: specifically defeat it -- one of them sleeping cells -- and lost 28 closed cells when it charged
+#: the effect properly. THE GENERAL RULE: AN AGENT MUST NOT CARRY ITS EFFECT AT THE ROUTES THAT
+#: DEFEAT IT, and the fault hides wherever an effect is applied GLOBALLY -- a lowered bar, a growth
+#: multiplier, a conditioning term -- because the escape ledger is consulted for KILLS and not for
+#: the bar.
+#:
+#: WHERE THIS LINE STANDS, checked rather than assumed. THE ROUTE LEDGER IS CLEAN: its
+#: drug-tolerant-persister row closes on the proteasome inhibitor and says why in those words -- the
+#: backbone is continuous and NOT DIVISION-GATED -- so arrest is not taking credit there. THE SITE
+#: TABLE IS THE EXPOSURE: the multiplier is applied to a site's whole bar with no statement that it
+#: reaches only the dividing fraction, which is the global-application structure exactly.
+ESCAPES_ARREST_CANNOT_TOUCH: tuple[str, ...] = (
+    "drug-tolerant persister",
+)
+
+
+def bar_under_arrest_with_a_quiescent_fraction(bar: float, arrest_fraction: float,
+                                               quiescent: float) -> float:
+    """The bar when the arrest reaches only the dividing fraction.
+
+    `quiescent` is the share of the burden that is not cycling. The multiplier applies to (1 -
+    quiescent) of the bar and to none of the rest, so the floor is the quiescent share's own growth
+    rather than zero -- which is a second reason, independent of the first, that an arrest can never
+    clear anything.
+    """
+    if not 0.0 <= arrest_fraction <= 1.0:
+        raise ValueError("an arrest fraction outside 0 to 1 is not a fraction")
+    if not 0.0 <= quiescent <= 1.0:
+        raise ValueError("a quiescent share outside 0 to 1 is not a share")
+    return bar * (1.0 - arrest_fraction * (1.0 - quiescent))
+
+
+def what_quiescence_costs_the_arrest_dependent_rows(
+        quiescent_values: tuple[float, ...] = (0.0, 0.1, 0.25, 0.5)) -> dict:
+    """The three rows that depend on the arrest term, against a swept quiescent share.
+
+    The needed arrest fraction rises as 1/(1 - quiescent), so a row needing a of the growth rate
+    against a fully cycling burden needs a/(1 - q) when a share q is not cycling, and becomes
+    unreachable once a/(1 - q) exceeds one.
+    """
+    needed = {
+        "perfused soft tissue, 20x, non-responder": 0.2105,
+        "uveal / choroidal, 20x, non-responder": 0.2719,
+        "distant parenchymal deposit the beam cannot reach, 1x": 0.1382,
+    }
+    out = {}
+    for row, a in needed.items():
+        out[row] = {
+            f"q={q:g}": (round(a / (1.0 - q), 4) if a / (1.0 - q) <= 1.0 else "UNREACHABLE")
+            for q in quiescent_values
+        }
+    return {
+        "arrest_fraction_needed_by_quiescent_share": out,
+        "share_of_the_prior_still_closing": {
+            row: {f"q={q:g}": round(max(0.0, 1.0 - a / (1.0 - q)), 4)
+                  for q in quiescent_values}
+            for row, a in needed.items()
+        },
+        "all_three_survive_to": (
+            "a quiescent share of 0.5, where the hardest of the three needs 0.544 of the growth rate "
+            "against 0.272 at a fully cycling burden -- still inside the prior but at roughly half "
+            "the robustness. None becomes unreachable until the quiescent share passes 0.73."),
+        "the_sharper_statement_this_licenses": (
+            "ARREST IS STRICTLY A HOLDING MECHANISM AGAINST DIVIDING CELLS ONLY. Two independent "
+            "limits now sit on it and neither is a matter of degree: a multiplier on a positive "
+            "growth rate never reaches zero, so it cannot clear; and it reaches only the cycling "
+            "fraction, so a quiescent population is outside it entirely. A disease that recurs years "
+            "later usually has such a population, and this line's own escape ledger carries one."),
+        "what_is_NOT_changed_and_why": (
+            "No number in the record moves. The quiescent share of this disease's burden has no "
+            "measurement in any species that this line has found, so it is SWEPT and reported, not "
+            "chosen -- and the route ledger was already clean, because its persister row closes on "
+            "the non-division-gated backbone rather than on arrest."),
+    }

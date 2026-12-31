@@ -48,6 +48,13 @@ AXES: dict[str, Axis] = {
         "the number of cells left after debulking, and the dog's response state",
         "the share of DOGS whose burden and state jointly permit clearance",
         "aleatory"),
+    "QUIESCENT_FRACTION": Axis(
+        "QUIESCENT_FRACTION",
+        "the share of the burden that is not cycling, swept because no measurement exists in any "
+        "species this line has found",
+        "the share of the ARREST prior still closing a row once the multiplier is denied the "
+        "non-cycling share",
+        "epistemic"),
     "GENOTYPE_PREVALENCE": Axis(
         "GENOTYPE_PREVALENCE",
         "how many dogs carry the molecular feature an agent depends on",
@@ -93,6 +100,8 @@ DECLARED: dict[str, str] = {
     "target_resynthesis.the_brain_with_the_transfer_priced": "POTENCY_AND_EXPOSURE",
     "target_resynthesis.the_marrow_site_requirement": "POTENCY_AND_EXPOSURE",
     "stain_prior.what_the_gate_was_worth": "GENOTYPE_PREVALENCE",
+    # Caught by this guard on the first run after it was written, which is the point of having it.
+    "arrest_not_kill.what_quiescence_costs_the_arrest_dependent_rows": "QUIESCENT_FRACTION",
 }
 
 

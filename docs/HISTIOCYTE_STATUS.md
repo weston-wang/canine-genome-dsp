@@ -5605,3 +5605,35 @@ ONE CONSEQUENCE TO STATE PLAINLY: the two rows reported earlier as stopping hold
 end of the SWEPT presentation's factor, and the default is now its low end, bounded there by the
 model's own calibrating measurement. So under the default those two rows hold, and the measured part of
 the correction costs two CONDITIONAL CLEARING rows rather than any holding row.
+
+## 2026-12-31 (late): quiescence defeats arrest, and the route ledger was already clean
+
+From the bladder line, which was crediting its arrest drug at the two escape routes that specifically
+defeat it - one of them sleeping cells - and lost 28 closed cells charging it properly. THE GENERAL
+RULE: AN AGENT MUST NOT CARRY ITS EFFECT AT THE ROUTES THAT DEFEAT IT, and the fault hides wherever an
+effect is applied GLOBALLY, as a lowered bar or a growth multiplier, because the escape ledger is
+consulted for KILLS and not for the bar.
+
+CHECKED HERE RATHER THAN ASSUMED, and it splits. THE ROUTE LEDGER IS CLEAN: its drug-tolerant-persister
+row closes on the proteasome inhibitor and says why in those words, that the backbone is continuous and
+NOT DIVISION-GATED, so arrest is not taking credit there and a test now fails if that reasoning ever
+leaves the row. THE SITE TABLE WAS THE EXPOSURE: the multiplier was applied to a site's whole bar with
+no statement that it reaches only the dividing fraction, which is the global-application structure
+exactly.
+
+PRICED RATHER THAN ASSERTED. The multiplier now reaches only the cycling share, so the needed arrest
+fraction rises as 1/(1-q). The three arrest-dependent rows need 0.1382, 0.2105 and 0.2719 of the growth
+rate against a fully cycling burden, and 0.2764, 0.4210 and 0.5438 at a quiescent share of one half -
+still inside the prior but at roughly half the robustness, with the share of the prior still closing
+falling from 86/79/73% to 72/58/46%. None becomes unreachable until the quiescent share passes 0.73.
+NO NUMBER IN THE RECORD MOVES, because that share has no measurement in any species this line has
+found, so it is swept and reported rather than chosen.
+
+THE SHARPER STATEMENT THE TWO LIMITS NOW LICENSE TOGETHER, and it belongs on the face of the record
+given that three rows depend on it: ARREST IS STRICTLY A HOLDING MECHANISM AGAINST DIVIDING CELLS ONLY.
+A multiplier on a positive growth rate never reaches zero, so it cannot clear; and it reaches only the
+cycling fraction, so a quiescent population is outside it entirely. A disease that recurs years later
+usually has such a population, and this line's escape ledger carries one.
+
+The axis guard written an hour ago caught this module publishing an undeclared share on its first run,
+which is what it is for. Quiescent fraction is now a seventh declared axis.
