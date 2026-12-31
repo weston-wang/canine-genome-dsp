@@ -123,6 +123,8 @@ def build() -> str:
     lk_clear = len(_lkv["clearances"])
     lk_rem = len(_lkv["remission_only"]) + len(_lkv["no_margin_at_all"])
     lk_screened = 226
+    lk_credited = _lk.clearances_if_the_backbone_delivers(0.03)["credited_kill_per_day"]
+    lk_imp_lo, lk_imp_hi = _lk.LOMUSTINE_KILL_IMPLIED_BY_REGROWTH
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -313,6 +315,11 @@ footer{{color:var(--muted);font-size:13px;max-width:78ch}}
     But a screening-detected lump is at best around the imaging floor, still a few million cells, and the rows that need rescuing are short of that by
     <b>1.2 to 8.1 logs</b>. Screening is worth about two. The same paper measured {lk_screened:.0f} days of median survival in the early-detected dogs, which is this arithmetic seen from the other side:
     the lever on those rows is the margin, not the staging.</p>
+    <p class="sub" style="margin:6px 0 0"><b>And the two clearances are not robust.</b> The standard drug's kill has two independent canine routes: {lk_credited:.4f}/day from its measured response rate,
+    and {lk_imp_lo:.4f} to {lk_imp_hi:.4f}/day from relapse in dogs who had it (PubMed, <a href="https://doi.org/10.1111/j.1939-1676.2009.0318.x">DOI</a>), the growth bar having been set above that range
+    <i>because</i> those are rates under the drug. They overlap, which is a real cross-check, but the credited value sits at the top of the band &mdash; and because time-to-clear is inversely
+    proportional to the margin, <b>nothing clears at the low end, two rows at the middle, three at the top</b>. What it turns on is the residual burden left after debulking, the one unmeasured
+    term in the bar's own derivation and also the burden the whole requirement starts from. The same unknown enters from both ends, which is why it was invisible: each end alone looks sourced.</p>
   </div>
   <p class="sub" style="margin-top:8px"><b>Where margin traded against confidence, confidence was taken</b>, and that is defensible rather than merely cautious: the chosen margin is <b>2.71 times the growth bar</b> it has to beat, so what is given up is spare capacity and not the difference between closing and not closing. The alternative stays computed and on the record, with its price known, in case the bar is ever revised upward.</p>
 </section>

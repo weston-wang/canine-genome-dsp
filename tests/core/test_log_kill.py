@@ -125,3 +125,31 @@ def test_ten_years_is_a_test_for_cure_and_not_a_prediction_of_ten_more_years():
     """
     assert "conservative test" in lk.HORIZON and "not a prediction" in lk.HORIZON
     assert "no median age at presentation" in lk.HORIZON
+
+
+def test_the_residual_is_drawn_once_and_used_at_both_ends():
+    """One unknown entering the arithmetic from both ends, swept jointly rather than twice."""
+    r = lk.sweep_the_residual_burden(n=2000)
+    assert "drawn ONCE" in r["the_correlation_stated"]
+    assert "OPPOSE" in r["the_correlation_stated"], (
+        "the direction of the correlation must be stated, not assumed: a larger residual implies a "
+        "stronger drug AND a bigger job")
+    lo, mid, hi = r["implied_kill_p05_p50_p95"]
+    assert lo < mid < hi
+    assert r["the_credited_value_sits_at_percentile"] > 90.0, (
+        "the response-derived kill sits at the optimistic edge of the relapse-derived "
+        "distribution, and that belongs on the face of the result")
+
+
+def test_which_arm_the_dog_is_in_changes_the_burden_the_requirement_starts_from():
+    """The arm mismatch, caught at the other end from where it was first found.
+
+    Crediting a kill derived from a post-debulking cohort while charging the full presentation
+    burden is the same fault as borrowing a cohort figure. Separated, the operated dog starts six to
+    eight logs down rather than nine, and more rows clear.
+    """
+    operated = lk.sweep_the_residual_burden(n=2000, after_debulking=True)
+    not_operated = lk.sweep_the_residual_burden(n=2000, after_debulking=False)
+    assert operated["clearances_p05_p50_p95"][1] > not_operated["clearances_p05_p50_p95"][1]
+    assert operated["share_of_the_prior_with_NO_clearance"] <= \
+        not_operated["share_of_the_prior_with_NO_clearance"]

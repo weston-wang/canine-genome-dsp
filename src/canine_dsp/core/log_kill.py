@@ -290,3 +290,103 @@ def how_much_the_clearance_result_rests_on_the_backbone() -> dict:
             "also sets the burden the log requirement starts from -- the same unknown entering the "
             "arithmetic from both ends"),
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# ONE UNKNOWN ENTERING THE ARITHMETIC FROM BOTH ENDS, swept JOINTLY in one draw.
+#
+# The residual burden left after debulking is the dominant unknown, and it appears twice:
+#   (a) in the GROWTH BAR's derivation, where it sets the implied net regrowth rate and therefore
+#       the kill the standard drug is implied to deliver -- a LARGER residual means a slower implied
+#       net rate, hence a LARGER implied kill, hence a BIGGER margin;
+#   (b) in the LOG REQUIREMENT, where it is the burden the programme starts from -- a LARGER
+#       residual means MORE cells to remove.
+# THE TWO EFFECTS OPPOSE, and that is the point of drawing them together: treating the appearances
+# as independent would either double-count the benefit or double-count the cost, depending on which
+# way the sampler happened to fall. The correlation is stated here rather than assumed, and it is
+# perfect and negative in its consequences: every draw that makes the drug look stronger also makes
+# the job bigger.
+#
+# AND THE CROSS-CHECK IS WORTH MORE THAN EITHER FIGURE. Two independent routes reach the same
+# quantity -- the drug's kill per day -- and had never been compared. The response-derived value,
+# 0.0445/day from 46% of 59 dogs (PMID 17338159), lies inside the relapse-derived band of
+# 0.0206-0.0455/day (PMID 19453368). That is the FIRST AGREEMENT ON THIS LINE BETWEEN TWO CANINE
+# MEASUREMENTS OF ONE DRUG, and an overlap of two independent derivations is better evidence than
+# either derivation alone.
+DETECTABLE_CELLS = 1e9
+RESIDUAL_RANGE = (1e6, 1e8)
+RELAPSE_DAYS = (201.0, 243.0)
+
+
+def _implied_kill(residual: float, days: float, bar: float = 0.055) -> float:
+    """The kill the standard drug is implied to deliver, from the same regrowth data as the bar."""
+    return bar - math.log(DETECTABLE_CELLS / residual) / days
+
+
+def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
+                             after_debulking: bool = True) -> dict:
+    """Draw the residual ONCE per sample and use it at both ends.
+
+    Log-uniform over 1e6 to 1e8, because the range spans two orders of magnitude and nothing in the
+    source prefers a point inside it. The relapse time is drawn between the two published medians.
+
+    WHICH ARM THE DOG IS IN DECIDES THE SECOND USE, and separating them corrected the earlier
+    answer. With `after_debulking` the burden the requirement starts from IS the residual, because
+    the regrowth cohort the implied kill comes from is a post-debulking cohort and the programme
+    here follows a debulking too; that is six to eight logs, not nine. The three-point figures
+    reported before this sweep charged NINE logs while crediting a kill derived from dogs who had
+    already had the operation -- the same arm mismatch, caught at the other end. Set it False for a
+    dog whose presentation is not operated, where the full presentation burden is right.
+    """
+    import random
+
+    from . import sites
+
+    rng = random.Random(seed)
+    table = sites.with_the_standard_drug_at_a_reduced_dose()
+    credited = table["lomustine_kill_in_a_responder_per_day"]
+    rows = [(fold, state, margin)
+            for by_fold in table["by_site"].values() if "excluded" not in by_fold
+            for fold in RESISTANCE_FOLDS
+            for state, margin in by_fold[fold].items()]
+
+    counts, kills, logs_needed = [], [], []
+    for _ in range(n):
+        lo, hi = (math.log10(v) for v in RESIDUAL_RANGE)
+        residual = 10.0 ** rng.uniform(lo, hi)
+        days = rng.uniform(*RELAPSE_DAYS)
+        kill = _implied_kill(residual, days)
+        # The SAME residual is the burden the requirement starts from -- but only for a dog whose
+        # programme follows the operation the regrowth cohort had.
+        need = math.log10(residual) if after_debulking else LOGS_TO_ONE_CELL
+        clears = 0
+        for fold, state, margin in rows:
+            adjusted = margin - credited + kill if state == "responds" else margin
+            if adjusted > 0 and logs_removed(adjusted, LONGEST_DOCUMENTED_DOSING_DAYS) >= need:
+                clears += 1
+        counts.append(clears)
+        kills.append(kill)
+        logs_needed.append(need)
+
+    ordered = sorted(counts)
+    share_none = sum(1 for c in counts if c == 0) / n
+    return {
+        "draws": n,
+        "implied_kill_p05_p50_p95": (round(sorted(kills)[n // 20], 4),
+                                     round(sorted(kills)[n // 2], 4),
+                                     round(sorted(kills)[-n // 20], 4)),
+        "credited_kill": credited,
+        "the_credited_value_sits_at_percentile": round(
+            100.0 * sum(1 for k in kills if k <= credited) / n, 1),
+        "clearances_p05_p50_p95": (ordered[n // 20], ordered[n // 2], ordered[-n // 20]),
+        "share_of_the_prior_with_NO_clearance": round(share_none, 4),
+        "share_with_at_least_half_the_rows_clearing": round(
+            sum(1 for c in counts if c >= len(rows) / 2) / n, 4),
+        "rows": len(rows),
+        "after_debulking": after_debulking,
+        "the_correlation_stated": (
+            "The residual is drawn ONCE and used at both ends. A larger residual implies a slower "
+            "net regrowth rate and therefore a LARGER kill, and is simultaneously MORE cells to "
+            "remove, so the two appearances OPPOSE. Drawing them independently would double-count "
+            "the benefit or the cost depending on which way the sampler fell."),
+    }

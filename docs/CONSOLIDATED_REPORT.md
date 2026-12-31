@@ -3194,6 +3194,27 @@ parameter it turns on is the residual burden after debulking, the single unmeasu
 bar's own derivation — which is also the burden the log requirement starts from, so the same unknown
 enters the arithmetic from both ends.
 
+**SWEPT JOINTLY, THE ANSWER IMPROVES, AND THE REASON IS AN ARM MISMATCH AT THE OTHER END.** The
+residual burden is drawn once per sample and used at both ends, because a larger residual implies a
+slower net regrowth rate and therefore a **larger** implied kill while simultaneously being **more**
+cells to remove: the two appearances oppose, and drawing them independently would double-count
+either the benefit or the cost. Done properly, the earlier three-point figures turn out to have
+charged nine logs while crediting a kill derived from dogs who had already had the operation — the
+same arm mismatch, caught from the other side. **For a dog whose programme follows a debulking, the
+requirement starts from the residual, six to eight logs rather than nine, and 4 to 6 of 24 rows
+clear across the whole prior with no corner where none does.** For a dog who is not operated, 2 of
+24 clear and the share of the prior with no clearance at all is 0.1%. The response-derived kill
+still sits at the **98.5th percentile** of the relapse-derived distribution, which belongs on the
+face of the result.
+
+**And the agreement is worth more than either figure.** Two independent routes reach the same
+quantity and had never been compared: 0.0445 per day from the measured response rate, and 0.0206 to
+0.0455 from relapse in dogs who had the drug. That is the first agreement on this line between two
+canine measurements of one drug, and an overlap of two independent derivations is better evidence
+than either derivation alone. The general lesson is new: **one unknown can enter the arithmetic from
+both ends, and each end looks properly sourced on its own.** The symptom to look for is two
+independent routes to one quantity that have never been compared.
+
 **On the horizon.** Ten years is a conservative test for cure, not a prediction of ten more years of
 life; the reachable form of the same goal is no recurrence for the rest of the dog's life. No bar
 changes. This line carries no median age at presentation — two searches found none — and the age
