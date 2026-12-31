@@ -9990,3 +9990,24 @@ incomplete provenance). Four make a claim worse; the published verdict is unchan
 43 CLOSED / 63 PARTIAL / 165 OPEN, which is report 482's structural point demonstrated rather
 than argued. **Lesson: an audit that reads a subset of a record's fields will find the record
 guilty of whatever the unread fields contain.** State which fields an audit reads.
+
+## Addendum — report 484: the ceiling flag is set 57 times and discounts nothing
+
+`Arm.rests_on_a_ceiling` is True on 57 arms and False on 6, with each one justified in a module
+docstring. It is referenced in 15 places and **every one reports or propagates it; none discounts
+a kill rate.** So 57 arms contribute an upper bound as if it were an expected value. Measured by
+scaling only the flagged arms: the computed path closes 22 of 22 at face value, 19 at x0.90,
+13 at x0.75, 6 at x0.50. A 10% haircut costs three rows, so this is load-bearing rather than
+inert. The published verdict is unaffected (the registry path does not consult an arm).
+
+This is the second instance of one defect: a graded label that nothing downstream reads. Evidence
+grade does not reach a route status (report 482); ceiling status does not reach a kill rate (this
+one). Every audit passes because each checks that the labels are present and honest, which they
+are. The repair for both is that a graded input should enter the computation at its grade — for a
+bound, as a prior with its mass below the flagged value, which is what the project's standing
+instruction on bounded unknowns already requires.
+
+Two screens imported from the histiocyte line came back clean: **no off-subject citations** (all
+74 cited PMIDs real, 73 naming a canine subject; the one exception is a cell-biology paper cited
+for a molecular fact about a drug and graded DERIVED), and **no bound-as-value in any route
+claim statement**.

@@ -15549,3 +15549,15 @@ closed.** Unchanged, with four of five corrections making a claim worse.
 
 Unaffected and still standing: 109 routes carry no claim and **all 109 are OPEN**; and four
 routes carry a population outcome where a mechanism is required, all the L4 apoptosis row.
+
+## Report 484 — two screens from the disease lines; the second one found something
+
+- **Off-subject sources: zero.** 74 distinct PMIDs behind load-bearing claims, all real, 73 naming
+  a canine or veterinary subject. The exception (`osteosarcoma/L1`, PMID:24062304, J Biol Chem) is
+  cited for a molecular fact about carboplatin and graded DERIVED. Correct handling.
+- **Bound read as a value, in a route claim: zero.**
+- **Bound read as a value, in the arms: 57 of 63 arms**, flagged `rests_on_a_ceiling` and
+  discounted by nothing. Load-bearing, not inert: scaling only those arms takes the computed path
+  from 22 of 22 to 19 (x0.90), 13 (x0.75) and 6 (x0.50). Published verdict unchanged.
+- The general finding: this is report 482's defect in a second layer. A graded label that no
+  decision path reads. Detail in `reports/484_*.md`.
