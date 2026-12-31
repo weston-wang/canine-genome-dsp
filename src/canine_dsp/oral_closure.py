@@ -1631,3 +1631,64 @@ def is_the_clearing_a_kill_or_a_falling_bar(site_key: str = "gingiva_mandible",
             "ten-year question. A site that closes because something is killing can."
         ),
     }
+
+
+def what_a_shrinkage_endpoint_can_actually_demonstrate(site_key: str = "gingiva_mandible",
+                                                       n: int = 8000, seed: int = 1) -> dict:
+    """A measured shrinkage proves cells were LOST. It licenses a FLOOR on the depth, never a value.
+
+    THE QUALIFICATION THAT MATTERS, and it sharpens this line's own best claim rather than removing it.
+    A tumour held at constant size is arrested; a tumour that measurably shrank lost cells, because no
+    multiplier on a growth rate produces a smaller tumour than you started with. So the direction is
+    proved and this line is genuinely not in the position of the lines whose endpoints cannot even
+    establish direction. BUT A VOLUME RESPONSE BOTTOMS OUT AT THE IMAGING FLOOR. Once a lesion stops
+    being measurable the endpoint registers nothing further, so the deepest kill such an endpoint can
+    ever witness is the distance from the presenting lesion down to the smallest detectable one.
+
+    On this line that distance is about ONE log10, against the eight needed to clear. The bladder line
+    measured the same consequence and found its two derivations of one radiation kill fiftyfold apart,
+    the response-derived one being the small one, for exactly this reason.
+
+    So the reported clearing share rests on a DERIVED depth -- a rate extrapolated past the window it
+    was measured in -- and not on a witnessed one. The floor is what the endpoint itself supports, and
+    reporting both is the honest form.
+    """
+    site = _site(site_key)
+    rng = np.random.default_rng(seed)
+    cells, threshold, diameter = burden_and_threshold(site, rng, n)
+    presenting = np.log10(np.maximum(cells, 1.0))
+    floor_of_detection = np.log10(np.maximum(threshold, 1.0))
+    demonstrable = presenting - floor_of_detection
+    state = State(gr.Stage.II, 1.0, DOSING_WINDOW_DAYS, False)
+    required = float(np.median(presenting))
+    reported = float(holding_versus_clearing(
+        site_key, CLOSING_PROGRAMME, state, np.random.default_rng(seed), n
+    )["the clearing verdict"]["share_of_draws_clearing"])
+    return {
+        "site": site_key,
+        "median_presenting_diameter_cm": float(np.median(diameter)),
+        "smallest_detectable_cm": SMALLEST_DETECTABLE_CM,
+        "log10_the_endpoint_can_witness": float(np.median(demonstrable)),
+        "log10_required_to_clear": required,
+        "fraction_of_the_distance_the_endpoint_covers":
+            float(np.median(demonstrable)) / required if required else float("nan"),
+        "share_of_draws_clearing_as_reported": reported,
+        "what_the_endpoint_licenses": (
+            "A FLOOR of about {:.2f} log10 on the kill, which is {:.0%} of the {:.2f} log10 needed to "
+            "clear a presenting primary. Everything above that floor is a rate extrapolated past the "
+            "window it was measured in: defensible as a derivation, and NOT witnessed by the "
+            "endpoint.".format(float(np.median(demonstrable)),
+                               float(np.median(demonstrable)) / required,
+                               required)),
+        "what_is_still_a_real_distinction": (
+            "Direction. A measured reduction in volume cannot be produced by an arrest, so cells were "
+            "lost -- which four other lines of this project cannot establish for any agent. The "
+            "cytostatic-ceiling argument that took another line's clearing count to zero is about an "
+            "assay against a GROWING CONTROL, where complete arrest alone leaves half the cells at 24 "
+            "hours in a line that doubles in 24. It does not transfer to an absolute shrinkage "
+            "measured in a dog over weeks."),
+        "and_the_operation_is_not_a_rate_at_all": (
+            "Cells leaving the dog is a one-off removal of a compartment, which is how this engine "
+            "already carries it: a total log kill rather than a per-day rate, and aimed, so it "
+            "contributes exactly nothing at a lung deposit it does not excise."),
+    }

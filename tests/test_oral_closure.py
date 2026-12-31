@@ -480,3 +480,16 @@ def test_immune_ageing_is_in_the_patient_model_and_not_in_the_escape_list():
             f"{e.key} files a property of the patient as an escape route")
     assert ag.IMMUNE_COMPETENCE.grade is ag.Grade.TRANSFERRED
     assert ag.IMMUNE_COMPETENCE.transfer is not None
+
+
+def test_a_shrinkage_endpoint_licenses_a_floor_and_not_a_value():
+    r = cl.what_a_shrinkage_endpoint_can_actually_demonstrate(n=2000, seed=3)
+    # The endpoint cannot see past the imaging floor, so it covers a small part of the distance.
+    assert 0.0 < r["fraction_of_the_distance_the_endpoint_covers"] < 0.25
+    assert r["log10_the_endpoint_can_witness"] < r["log10_required_to_clear"]
+    # And the operation must stay a one-off removal rather than a rate.
+    assert ag.AGENT_BY_KEY["wide_excision"].kill_per_day is None
+    assert ag.AGENT_BY_KEY["wide_excision"].total_log10_kill is not None
+    from canine_dsp.oral_sites import Compartment
+    assert ag.aimed_kill_at("wide_excision", Compartment.DISTANT) is None, (
+        "an excision cannot touch what it does not excise")

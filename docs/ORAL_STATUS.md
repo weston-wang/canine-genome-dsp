@@ -47,7 +47,18 @@ programme's strength can be raised by adding vaccine or oral chemotherapy. The
 last of those is settled: every time-derived agent on this line is capped at stopping growth, at the
 ceiling of its own ratio, so the growth-rate deficit cannot be bought from any of them at any dose.
 
-See the final dated section for the two corrections behind these numbers and the axes they rest on.
+**WHAT THE 35 PER CENT RESTS ON, stated precisely.** Three of the seven agents have endpoints that show
+cells were **lost** rather than merely stopped, which four other lines of this project cannot establish
+for any agent: the operation, because the cells leave the dog, and both checkpoint antibodies, because a
+measured reduction in tumour volume cannot be produced by an arrest. **But a shrinkage endpoint licenses
+a FLOOR on the depth and never a value**, because a volume response bottoms out at the imaging floor: on
+this line the deepest kill such an endpoint can witness is **0.89 log10**, from a presenting 0.99 cm
+lesion down to the smallest detectable 0.5 cm, which is **11 per cent of the 8.20 log10 needed to
+clear**. Everything above that floor is a rate extrapolated past the window it was measured in —
+defensible as a derivation, graded DERIVED and not MEASURED, and not witnessed by the endpoint. What
+survives as a real distinction is **direction**, not depth.
+
+See the final dated sections for the corrections behind these numbers and the axes they rest on.
 
 ---
 
