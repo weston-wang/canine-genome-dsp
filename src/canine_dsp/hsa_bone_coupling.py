@@ -405,3 +405,118 @@ WHICH_KIND_OF_COMPARTMENT_IS_IT = {
                                "haemorrhage, not access, and this line has never used one.",
     },
 }
+
+
+# =================================================================================================
+# DOES THE COUPLING ACTUALLY BIND? (2026-12-31.) Added after another line's first version of this
+# same fix DID NOTHING: it keyed the new budget by one name for the marrow while the model stored
+# another, so the constraint matched nothing, passed silently, and produced a clean-looking result
+# with no constraint behind it. Verified here rather than trusted.
+# =================================================================================================
+
+def the_constraint_binds(step: float = 0.02) -> dict:
+    """Confirm the organ TOTAL tracks the budget, not merely that the margin looks right."""
+    from canine_dsp import hsa_optimize as opt
+    rows = {}
+    for label, room in (("side_by_side", 0.183), ("disease_charged", 0.1464),
+                        ("plus_the_bone_agent", 0.0796)):
+        sol = opt.solve(budgets={"marrow": room})
+        up = opt.solve(budgets={"marrow": room + step})["worst_margin"]
+        rows[label] = {
+            "budget": room,
+            "marrow_load_actually_reached": round(float(sol["loads"]["marrow"]), 4),
+            # Tolerance is the SOLVER's, not a rounding of the reported figure: the optimiser
+            # stops at a feasibility tolerance, so demanding exact equality would fail on the
+            # solver's own slack and say nothing about whether the constraint bound.
+            "load_sits_at_the_bound": abs(float(sol["loads"]["marrow"]) - room) < 1e-3,
+            "slack_left_on_the_budget": round(room - float(sol["loads"]["marrow"]), 6),
+            "worst_margin": sol["worst_margin"],
+            "shadow_price": round((up - sol["worst_margin"]) / step, 4),
+        }
+    unknown_key_raises = False
+    try:
+        opt.solve(budgets={"bone_marrow_typo": 0.05})
+    except KeyError:
+        unknown_key_raises = True
+    return {
+        "rows": rows,
+        "the_load_tracks_the_budget_exactly": all(r["load_sits_at_the_bound"] for r in rows.values()),
+        "an_unknown_organ_name_now_raises": unknown_key_raises,
+        "what_was_wrong_before_today": "hsa_optimize.solve() ACCEPTED AND IGNORED a budget keyed by "
+            "a name it does not store, returning the UNCONSTRAINED answer: a mistyped organ gave "
+            "margin 1.0493 with marrow still at 0.33. This line's coupling happened to use the "
+            "right key, which is why it worked, but the hole was open for any future call. It now "
+            "raises KeyError and names the stored keys.",
+        "the_price_rises_as_the_budget_tightens": "0.915 side by side, 1.025 with the disease's own "
+            "consumption charged (+12%), 1.455 if the bone-seeking agent is given too (+59%). A "
+            "shadow price is a derivative of the OBJECTIVE and a tighter constraint always raises "
+            "it, so this is the expected direction and not a finding on its own.",
+        "the_other_line_s_REVERSAL_DOES_NOT_APPLY_HERE_and_that_is_the_honest_answer": "on that "
+            "line the coupling overturned a claim that NO organ constrains the programme, which was "
+            "true of a fixed dose list and false once doses were re-solved. This line never made "
+            "that claim: marrow has been recorded as binding in every draw since the harms were "
+            "re-filed, and every other axis prices 0.0000 both before and after the coupling "
+            "(inflammation, immune and bladder all 0.0 at the coupled budget, checked). So the "
+            "coupling tightens an axis that was ALREADY the binding one and reverses nothing. "
+            "Manufacturing a reversal here would be grading against another line's starting point.",
+    }
+
+
+# =================================================================================================
+# ACROSS THE STATE, NOT AT ONE MIXTURE (2026-12-31). the_marrow_drawn_together() reports the MEDIAN
+# of a uniform(0.05, 0.35) sweep, which is a mixture -- the same shape as the cohort-average error
+# this line was already bitten by on mortality. Another line's single 0.751 figure hid an outright
+# failure (0.996 up to four tenths of the marrow consumed, 0.428 at six tenths, zero at eight),
+# concealed because most of the mixture's mass sat below the failure point. Checked here.
+# =================================================================================================
+
+def across_the_state(step_shares=(0.0, 0.05, 0.15, 0.20, 0.25, 0.35, 0.5, 0.6, 0.8, 0.9, 0.95)
+                     ) -> dict:
+    """The verdict at each level of marrow consumption, including well past the swept range."""
+    from canine_dsp import hsa_optimize as opt
+    rows = {}
+    for share in step_shares:
+        room = 0.183 * (1.0 - share)
+        sol = opt.solve(budgets={"marrow": room})
+        rows[share] = {"room": round(room, 4), "worst_margin": sol["worst_margin"],
+                       "closing_dose": sol["dose_fraction_epigenetic"],
+                       "feasible": bool(sol["success"])}
+    margins = [r["worst_margin"] for r in rows.values()]
+    return {
+        "by_share_of_the_marrow_consumed": rows,
+        "fails_anywhere": any(m <= 0 or not r["feasible"] for m, r in zip(margins, rows.values())),
+        "margin_at_the_extremes": (margins[0], margins[-1]),
+        "no_hidden_failure_point": "the margin degrades SMOOTHLY from 0.931 to 0.608 and never "
+            "fails, even with 95% of the marrow consumed and the closing dose cut from 0.36 to "
+            "0.21 of maximum tolerated. So the mixture figure was not hiding a cliff, and this "
+            "line does not reproduce the other line's result.",
+        "and_the_reason_is_structural_rather_than_lucky": "what the marrow budget buys is the "
+            "CLOSING AGENT'S DOSE, and the clone that sets the verdict on this line shrinks at "
+            "+0.568 with NONE of that agent. The budget therefore buys MARGIN, not closure, which "
+            "is the same finding the shadow price gave from the other direction. A cliff can only "
+            "appear where a budget gates the agent that carries the verdict, and here it does not.",
+        "where_a_cliff_WOULD_appear_and_it_is_worth_watching": "if a future correction made the "
+            "deciding clone depend on the closing agent -- for instance if the activator's hazard "
+            "ratio came in at the weak end of condition C2 -- the marrow budget would start gating "
+            "closure rather than margin, and this table would develop exactly the shape the other "
+            "line found. The trigger is the same one already written down in hsa_marrow_axis: a "
+            "margin below about 0.4.",
+    }
+
+
+THE_PROVENANCE_POINT = {
+    "the_general_result": "how far dropping an agent moves a gate is a statement about the "
+        "PROVENANCE OF ITS RATE, not about the drug. Another line's biggest marrow charge was a "
+        "CLASS ASSUMPTION at maximum tolerated dose spanning 0.8 to 21.4 percent, so removing that "
+        "one agent took nine tenths of the drug-side charge and all of its spread at once.",
+    "the_same_shape_on_this_line": "the closing agent's kill prior, now U(0, 2.5) after being "
+        "re-centred off its own demonstrated-shrinkage bound, and its marrow load, which is a class "
+        "assumption at maximum tolerated dose because no canine safety data exist for that class. "
+        "So the 0.085 of margin that dropping the bone-seeking radiopharmaceutical returns is "
+        "mostly a statement about how little is known about ITS rate, not about how much harm it "
+        "does. Both figures should be read that way.",
+    "what_follows_for_the_recommendation": "nothing changes -- the agent is dropped because it "
+        "palliates without extending survival in its own canine series and because the antibody "
+        "spends no marrow -- but the SIZE of the gain should not be quoted as a measured benefit. "
+        "It is the width of an assumption being removed.",
+}

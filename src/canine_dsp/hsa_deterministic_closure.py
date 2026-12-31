@@ -35,6 +35,12 @@ CLOSED = "CLOSED"
 PARTIALLY_CLOSED = "PARTIALLY CLOSED"
 OPEN = "OPEN"
 NOT_APPLICABLE = "N/A"
+# ADDED 2026-12-31. A third mark, because collapsing either of the other two into CLOSED credits the
+# programme with work it did not do. NOT SHOWN OCCUPIED means no evidence puts this disease at that
+# site IN ITS OWN RIGHT: the site is in the enumeration for another reason (it is a dose-limiting
+# organ, or it is a site of a different presentation of the same tumour type). The computed margin
+# is kept visible beside the mark so the mark hides nothing.
+NOT_SHOWN_OCCUPIED = "NOT SHOWN OCCUPIED"
 
 MEASURED = "measured"
 DERIVED = "derived from measured parameters"
@@ -46,16 +52,25 @@ class Site(Enum):
     """Anatomical compartments a residual hemangiosarcoma cell can occupy."""
 
     SPLEEN = "spleen (resected)"
-    PERITONEUM = "peritoneum / omentum"
     LIVER = "liver"
     LUNG = "lung"
-    HEART = "heart / pericardium"
     CNS = "central nervous system"
-    # ADDED 2026-12-31. These two were NOT closed, they were ABSENT, and an absent site reads as
-    # closed. Both are documented sites of metastasis from a primary SPLENIC tumour of this type,
-    # and the bone one is the site that kills: see hsa_site_enumeration.WHERE_THE_DISEASE_PRESENTS.
-    MUSCLE = "skeletal muscle / subcutis"
-    BONE = "bone and marrow"
+    # ADDED 2026-12-31. These were NOT closed, they were ABSENT, and an absent site reads as closed.
+    # Both are documented sites of metastasis from a primary SPLENIC tumour of this type, and the
+    # bone one is the site that kills: see hsa_site_enumeration.WHERE_THE_DISEASE_PRESENTS.
+    #
+    # SPLIT 2026-12-31, same pass: a row that BUNDLES two organs is wrong in the same way an absent
+    # site is wrong, because the enumeration is what every other number reads from. Four rows
+    # bundled two compartments with DIFFERENT access arguments, and in each case the bundling hid
+    # something. See hsa_site_enumeration.BUNDLED_ROWS_SPLIT for what each split exposed.
+    PERITONEAL_CAVITY = "peritoneal cavity (free surface)"
+    OMENTUM = "omentum / mesentery (solid deposit)"
+    MYOCARDIUM = "right atrium / myocardium (solid deposit)"
+    PERICARDIAL_SPACE = "pericardial space (closed cavity)"
+    MUSCLE = "skeletal muscle (intramuscular deposit)"
+    SUBCUTIS = "subcutis (palpable deposit)"
+    MINERALISED_BONE = "mineralised bone (the lytic lesion)"
+    MARROW = "marrow (the dose-limiting organ)"
 
 
 # =================================================================================================
@@ -64,9 +79,7 @@ class Site(Enum):
 
 # True = the mechanism acts on a cell in that site at a therapeutically relevant level.
 REACH: dict[str, dict[Site, bool]] = {
-    "surgery": {Site.SPLEEN: True, Site.PERITONEUM: False, Site.LIVER: False,
-                Site.LUNG: False, Site.HEART: False, Site.CNS: False,
-                Site.MUSCLE: False, Site.BONE: False},
+    "surgery": {**{s: False for s in Site}, Site.SPLEEN: True},
     "vaccine_T_cell_arm": {s: True for s in Site},
     "vaccine_antibody_arm": {**{s: True for s in Site}, Site.CNS: False},
     "doxorubicin": {**{s: True for s in Site}, Site.CNS: False},
@@ -88,9 +101,13 @@ REACH: dict[str, dict[Site, bool]] = {
     # ADDED 2026-12-31 with the BONE site. Both reach bone and essentially nothing else, which is
     # the delivery axis doing the work: a bisphosphonate goes to mineralised bone by CHEMISTRY,
     # and a palliative field is aimed at an imaged lesion.
-    "bone_seeking_agent": {**{s: False for s in Site}, Site.BONE: True},
-    "palliative_bone_radiotherapy": {**{s: False for s in Site}, Site.BONE: True},
-    "anti_RANKL": {**{s: False for s in Site}, Site.BONE: True},
+    # NOTE after the split: all three act on MINERALISED BONE, at the bone surface or on the
+    # mineral itself, and NONE of them is credited for marrow parenchyma. That distinction was
+    # invisible while one row read "bone and marrow", and it is the whole content of the coupling
+    # finding: the kill site and the budget site were one enum entry.
+    "bone_seeking_agent": {**{s: False for s in Site}, Site.MINERALISED_BONE: True},
+    "palliative_bone_radiotherapy": {**{s: False for s in Site}, Site.MINERALISED_BONE: True},
+    "anti_RANKL": {**{s: False for s in Site}, Site.MINERALISED_BONE: True},
     # NOTE on the comprehensions above: `{s: True for s in Site}` grants reach to any site LATER
     # added to the enum, without anyone deciding. That is how an absent site becomes a closed one.
     # validate_reach_is_explicit() below now forbids a mechanism from reaching a site added after
@@ -222,7 +239,7 @@ class SiteNotDeclared(Exception):
 
 # Sites added after the original six. A mechanism may claim reach into one of these ONLY if its
 # REACH_BASIS text names the site, so that a dict comprehension cannot grant it silently.
-SITES_ADDED_LATER = (Site.MUSCLE, Site.BONE)
+SITES_ADDED_LATER = (Site.MUSCLE, Site.SUBCUTIS, Site.MINERALISED_BONE, Site.MARROW)
 
 
 def validate_reach_is_explicit() -> dict:
@@ -239,7 +256,8 @@ def validate_reach_is_explicit() -> dict:
         basis = REACH_BASIS.get(m, "") + REACH_BASIS["_added_sites_muscle"] \
             + REACH_BASIS["_added_sites_bone"]
         for s in SITES_ADDED_LATER:
-            if row[s] and s.name.lower() not in basis.lower():
+            key = "muscle" if s in (Site.MUSCLE, Site.SUBCUTIS) else "bone"
+            if row[s] and key not in basis.lower():
                 unargued.append((m, s.value))
     if unargued:
         raise SiteNotDeclared(
@@ -385,6 +403,49 @@ ROUTE_16_BONE_PARTIAL_BASIS = (
 )
 
 
+# Is this disease documented at the site IN ITS OWN RIGHT, as a deposit of a primary SPLENIC
+# tumour? Two of the twelve are not, and both were invisible until the bundled rows were split.
+SITE_OCCUPANCY: dict[Site, tuple[bool, str]] = {
+    Site.SPLEEN: (True, "the primary (PMID 41742582)"),
+    Site.LIVER: (True, "the only site with an independent prognostic effect (PMID 41742582)"),
+    Site.LUNG: (True, "its own metastatic category in the 66-dog series (PMID 41742582)"),
+    Site.PERITONEAL_CAVITY: (True, "haemoabdomen and carcinomatosis; the record's intracavitary "
+                                   "evidence is about this surface (PMIDs 19754772, 34647420)"),
+    Site.OMENTUM: (True, "solid abdominal seeding, distinct from free fluid on the surface"),
+    Site.MYOCARDIUM: (True, "concurrent right atrial mass in 8.7% at presentation (PMID 21852509)"),
+    Site.PERICARDIAL_SPACE: (True, "effusion and tamponade in that same stratum"),
+    Site.CNS: (True, "largest single source of secondary brain tumours in dogs, 51 of 177"),
+    Site.MUSCLE: (True, "metastasis from a primary SPLENIC tumour of this type documented twice: "
+                        "temporalis muscle (PMID 39649752) and thoracic/abdominal wall confirmed "
+                        "at necropsy (PMID 27699974); named as its own category in PMID 41742582"),
+    Site.MINERALISED_BONE: (True, "this tumour type was 10 of 50 histotypes in a canine bone-"
+                                  "metastasis cohort, with spleen the third commonest primary "
+                                  "(PMID 37186237)"),
+    # ---- the two that are NOT shown occupied ----
+    Site.SUBCUTIS: (False, "NOT SHOWN OCCUPIED as a metastatic site of a SPLENIC primary. The "
+                           "53-dog radiotherapy series (PMID 42903052) is subcutaneous or "
+                           "INTRAMUSCULAR disease as a PRIMARY presentation of this tumour type, "
+                           "and the two individual-dog reports of spread from a splenic primary "
+                           "are both intramuscular. So the muscle half of the old bundled row is "
+                           "occupied and the subcutis half is not, which is exactly what the "
+                           "bundling hid. Rule 10 applies: evidence from another presentation of "
+                           "the same tumour is indirect."),
+    Site.MARROW: (False, "NOT SHOWN OCCUPIED. Nothing in this record or in the searched literature "
+                         "documents marrow infiltration by this tumour in its own right; the bone "
+                         "cohort documents LYTIC LESIONS of mineralised bone, in humeri and "
+                         "vertebrae. Marrow is in this enumeration because it is the "
+                         "DOSE-LIMITING ORGAN, not because the tumour is shown to be there. "
+                         "Marking its cells CLOSED credited the programme with reaching a deposit "
+                         "nobody has shown exists, and that is the sharpest form of the coupling "
+                         "finding: one enum row held a kill site and a budget, and only the "
+                         "budget half has evidence behind it."),
+}
+
+
+def occupied(site: Site) -> bool:
+    return SITE_OCCUPANCY[site][0]
+
+
 def route_status(route: Route, site: Site) -> str:
     """CLOSED at this site iff at least one closing mechanism reaches it.
 
@@ -395,6 +456,10 @@ def route_status(route: Route, site: Site) -> str:
     bleed into the pericardium (added 2026-12-30; see ROUTE_5_HEART_PARTIAL_BASIS). That cell was OPEN until canine intracranial hemangiosarcoma was documented as
     resectable; it is now PARTIALLY CLOSED, on the terms in ROUTE_5_CNS_PARTIAL_BASIS.
     """
+    if not occupied(site) and not route.site_independent:
+        # The programme may well reach it. But a cell at a site the disease is not shown to occupy
+        # is not evidence of closure, so it gets its own mark rather than being counted as one.
+        return NOT_SHOWN_OCCUPIED
     if route.site_independent:
         return CLOSED
     if route.number == "5":
@@ -402,9 +467,13 @@ def route_status(route: Route, site: Site) -> str:
             return CLOSED                 # screening converts emergency rupture to elective surgery
         if site is Site.CNS:
             return PARTIALLY_CLOSED       # resectable if imaged and solitary; see the basis above
-        if site is Site.HEART:
+        if site is Site.PERICARDIAL_SPACE:
             return PARTIALLY_CLOSED       # local control if imaged; ROUTE_5_HEART_PARTIAL_BASIS
-        if site is Site.MUSCLE:
+        if site is Site.MYOCARDIUM:
+            # The deposit itself. After the split this is a SEPARATE cell from the cavity it bleeds
+            # into, and it is the resection half of that series rather than the drainage half.
+            return PARTIALLY_CLOSED
+        if site in (Site.MUSCLE, Site.SUBCUTIS):
             # Added 2026-12-31. Not a closed space, so not the heart/brain argument -- but the
             # documented deposits BLED and one needed local haemostasis, so "a microscopic distant
             # deposit does not bleed lethally" is contradicted at this site by a measurement.
@@ -413,7 +482,7 @@ def route_status(route: Route, site: Site) -> str:
         return NOT_APPLICABLE
     if route.number == "16":
         # The skeletal event is a property of bone. Elsewhere it is not applicable, not closed.
-        if site is not Site.BONE:
+        if site is not Site.MINERALISED_BONE:
             return NOT_APPLICABLE
         if not any(reaches(m, site) for m in route.closed_by):
             return OPEN
@@ -461,6 +530,14 @@ def conjunction() -> dict:
         "routes": len(ROUTES),
         "open_cells": open_cells,
         "partially_closed_cells": partial_cells,
+        "marks": {k: sum(1 for r in ROUTES for st in Site if route_status(r, st) == k)
+                  for k in (CLOSED, PARTIALLY_CLOSED, OPEN, NOT_APPLICABLE, NOT_SHOWN_OCCUPIED)},
+        "sites_not_shown_occupied": [st.value for st in Site if not occupied(st)],
+        "the_mark_hides_nothing": "the computed margin is unchanged by any of these marks and is "
+            "reported beside them: hsa_optimize.solve() gives worst_margin 0.931 at the marrow "
+            "budget this line carries, and 0.895 once the disease's own consumption of that organ "
+            "is charged (hsa_bone_coupling.the_marrow_drawn_together). A mark says what KIND of "
+            "statement a cell is, not how large the margin is.",
         "all_closed": not open_cells and not partial_cells,
         "nothing_open": not open_cells,
         "verdict": verdict,

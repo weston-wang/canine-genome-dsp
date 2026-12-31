@@ -3308,3 +3308,99 @@ sinusoids with no barrier at all, which is why it is the dose-limiting organ; mu
 diffusion-fed with no tight junctions, so interstitial drug approximates unbound plasma; and a
 pericardial effusion is an exudate from a bleeding tumour, where a concentration ratio would measure
 haemorrhage rather than access, which is why this line has never used one.
+
+## Four bundled rows split, a third mark, and the neutered-dog assumption (2026-12-31)
+
+**A row that bundles two organs is wrong in the same way an absent row is**, because the enumeration
+is what every other number reads from. Four of the eight rows bundled two compartments with different
+access arguments. **Twelve sites now.** In every case the bundling hid something:
+
+| was | now | what the bundling hid |
+|---|---|---|
+| bone and marrow | mineralised bone (the lytic lesion) / marrow (the dose-limiting organ) | **the sharpest form of the coupling finding**: one row held a kill site and a budget, and only the budget half has evidence behind it |
+| skeletal muscle / subcutis | skeletal muscle (intramuscular) / subcutis (palpable) | that the halves have different **occupancy** — the subcutis half was borrowing the muscle half's standing |
+| heart / pericardium | right atrium / myocardium / pericardial space | nothing yet, and worth saying plainly: both are occupied and both partial, for *different* reasons, which the split makes visible |
+| peritoneum / omentum | peritoneal cavity (free surface) / omentum (solid deposit) | that the record's intracavitary evidence, positive and negative, is all about the **surface** half and was reading as evidence about the solid half |
+
+### A third mark: NOT SHOWN OCCUPIED
+
+Collapsing *not applicable* or *not shown occupied* into **closed** credits the programme with work
+it did not do. Swept all 16 routes × 12 sites: **143 CLOSED, 5 PARTIALLY CLOSED, 0 OPEN, 14 NOT
+APPLICABLE, and 30 NOT SHOWN OCCUPIED** — thirty cells that read CLOSED before this sweep and are not
+evidence of closure. Both unoccupied sites came out of the row splits, so the bundling check and the
+mark sweep found the same thing from two directions.
+
+- **Marrow is not shown occupied.** Nothing documents marrow infiltration by this tumour in its own
+  right; the canine bone cohort documents *lytic lesions* of humeri and vertebrae. Marrow is in the
+  enumeration because it is the **dose-limiting organ**, not because the tumour is shown to be there.
+  While the row was bundled, its cells read CLOSED — crediting the programme with reaching a deposit
+  nobody has shown exists.
+- **Subcutis is not shown occupied** as a metastatic site of a splenic primary. The 53-dog
+  radiotherapy series is subcutaneous or intramuscular disease as a *primary* presentation; both
+  individual-dog reports of spread from a splenic primary are intramuscular.
+
+The 14 N/A cells were already honest (route 5 where rupture is a property of the primary organ, route
+16 away from bone), and **no class in the programme is unused**, so there is no N/A of that kind to
+find. The computed margin is unchanged by any mark and is reported beside them.
+
+### Wes's patient assumption: the dog can be assumed neutered
+
+**It changes nothing in the site table**, and the reason is written down rather than asserted: none of
+the twelve sites is a gonadal compartment. There is no row to retire and no half-row left standing
+unnoticed. If such a site were ever added it would be **N/A and not CLOSED** — closed credits the
+programme, N/A credits the assumption. What it *does* change runs **against** us: gonadectomy is
+associated with a *higher* risk of this tumour in several breeds, so the assumption makes the disease
+more likely in the modelled dog. It does not touch the closure arithmetic, which conditions on the dog
+already having the tumour, and it is recorded so nobody later reads the assumption as favourable.
+
+## Does the coupling actually bind? (2026-12-31)
+
+Added after another line's first version of this same fix **did nothing**: it keyed the new budget by
+one name for the marrow while the model stored another, so the constraint matched nothing and passed
+silently, producing a clean result with no constraint behind it.
+
+**Verified, not trusted: the marrow load tracks the budget exactly** — 0.183, 0.146, 0.080 against
+budgets of the same values, slack under 5×10⁻⁴, sitting at the bound in every case. **And this line
+had the same hole in general form:** `hsa_optimize.solve()` *accepted and ignored* a budget keyed by a
+name it does not store, returning the unconstrained answer — a mistyped organ gave margin 1.0493 with
+marrow still at 0.33. The coupling happened to use the right key, which is why it worked. It now
+raises `KeyError` and names the stored keys.
+
+Shadow price rises as the budget tightens: **0.915 → 1.025 (+12%) with the disease charged → 1.455
+(+59%)** with the bone agent too. A shadow price is a derivative of the objective and a tighter
+constraint always raises it, so that is the expected direction and not a finding.
+
+**The other line's reversal does not apply here, and that is the honest answer.** There, the coupling
+overturned a claim that *no* organ constrains the programme — true of a fixed dose list, false once
+doses are re-solved. This line never made that claim: marrow has been recorded as binding in every
+draw since the harms were re-filed, and inflammation, immune and bladder all price 0.0000 at the
+coupled budget, checked. The coupling tightens an axis that was **already** the binding one.
+Manufacturing a reversal would be grading against another line's starting point.
+
+### Across the state, not at one mixture
+
+`the_marrow_drawn_together()` reports the median of a uniform(0.05, 0.35) sweep — a mixture, the same
+shape as the cohort-average error this line was already bitten by on mortality.
+
+| share of marrow consumed | 0.00 | 0.20 | 0.35 | 0.50 | 0.60 | 0.80 | 0.95 |
+|---|---|---|---|---|---|---|---|
+| worst margin | 0.931 | 0.895 | 0.864 | 0.828 | 0.799 | 0.724 | 0.608 |
+| closing dose (of MTD) | 0.36 | 0.34 | 0.33 | 0.31 | 0.30 | 0.27 | 0.21 |
+
+**No hidden failure point.** The margin degrades smoothly and never fails, even at 95% consumed. **And
+the reason is structural rather than lucky:** what the marrow budget buys is the *closing agent's
+dose*, and the clone that sets the verdict here shrinks at **+0.568 with none of that agent**. The
+budget buys margin, not closure — the same finding the shadow price gave from the other direction. A
+cliff can only appear where a budget gates the agent carrying the verdict. **Where one would appear:**
+if a future correction made the deciding clone depend on that agent — the activator's hazard ratio
+coming in at the weak end of C2, say — this table would develop exactly the other line's shape. The
+trigger is the one already on file: a margin below about 0.4.
+
+**And one caveat on the size of the gain.** How far dropping an agent moves a gate is a statement about
+the **provenance of its rate**, not about the drug. The closing agent's kill prior is now U(0, 2.5)
+after being re-centred off its own bound, and its marrow load is a class assumption at maximum
+tolerated dose because no canine safety data exist for that class. So the 0.085 of margin that dropping
+the bone-seeking radiopharmaceutical returns is mostly the **width of an assumption being removed**, not
+a measured benefit. The recommendation does not change — it palliates without extending survival in its
+own canine series, and the antibody spends no marrow — but the figure should not be quoted as a
+measured gain.

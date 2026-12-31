@@ -183,7 +183,9 @@ def test_nothing_in_the_sweep_moved_a_cell_or_a_condition():
     assert conj["nothing_open"]
     # 2 until 2026-12-31, when the site enumeration gained muscle and bone (they were absent,
     # not closed). This test's claim -- that nothing in the SWEEP moved a cell -- is unchanged.
-    assert len(conj["partially_closed_cells"]) == 4
+    # 4 -> 5 on 2026-12-31 when the bundled heart row was split into the deposit and the cavity
+    # (and subcutis left as NOT SHOWN OCCUPIED). The claim here is about the SWEEP, not the count.
+    assert len(conj["partially_closed_cells"]) == 5
     # PRE-EXISTING FAILURE, fixed 2026-12-31 (confirmed by checking out f739921: it fails
     # there too). This asked the superseded module for its failing conditions without
     # acknowledging that it is superseded, so once the live ledger gained three NOT MET

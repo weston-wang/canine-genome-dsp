@@ -237,7 +237,9 @@ def test_a_met_condition_does_not_promote_a_route_site_cell():
     # 2 until 2026-12-31, when enumerating the sites this disease actually occupies added muscle
     # (route 5 bleeds there too, on one case) and bone (route 16, the skeletal event). The test's
     # point is unchanged: a MET condition must not promote a cell.
-    assert len(conj["partially_closed_cells"]) == 4
+    # 4 -> 5 on 2026-12-31 when the bundled heart row was split. A MET condition still must not
+    # promote a cell, which is this test's point.
+    assert len(conj["partially_closed_cells"]) == 5
     # CORRECTED 2026-12-31. This asked the superseded module for its failing conditions
     # without acknowledging that it is superseded, so once the live ledger gained three
     # NOT MET conditions on 2026-12-30 the StaleLedger guard fired -- which is the guard

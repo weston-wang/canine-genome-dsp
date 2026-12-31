@@ -97,3 +97,45 @@ def test_the_ratio_correction_is_scoped_to_secreted_compartments():
     assert "ultrafiltrate" in k["why_the_ratio_correction_does_not_generalise"]
     assert "SECRETED" in k["this_line_s_compartments"]["cerebrospinal fluid"]
     assert "no barrier at all" in k["this_line_s_compartments"]["bone and marrow"]
+
+
+def test_the_marrow_constraint_actually_binds_rather_than_passing_silently():
+    """Another line's first version of this fix keyed the budget by a name the model did not store,
+    so it matched nothing and passed silently. Check the LOAD, not the margin."""
+    r = bc.the_constraint_binds()
+    assert r["the_load_tracks_the_budget_exactly"] is True
+    for row in r["rows"].values():
+        assert row["load_sits_at_the_bound"], row
+    assert r["an_unknown_organ_name_now_raises"] is True
+
+
+def test_an_unknown_organ_budget_raises_instead_of_being_ignored():
+    import pytest
+    from canine_dsp import hsa_optimize as opt
+    with pytest.raises(KeyError):
+        opt.solve(budgets={"bone_marrow_typo": 0.05})
+
+
+def test_the_price_rises_with_the_tighter_budget_and_no_reversal_is_manufactured():
+    r = bc.the_constraint_binds()
+    prices = [r["rows"][k]["shadow_price"]
+              for k in ("side_by_side", "disease_charged", "plus_the_bone_agent")]
+    assert prices == sorted(prices)
+    assert "DOES_NOT_APPLY_HERE" in "".join(r.keys())
+
+
+def test_the_verdict_is_reported_across_the_state_and_not_at_one_mixture():
+    """Another line's single figure hid a failure point because the mixture's mass sat below it."""
+    a = bc.across_the_state()
+    shares = sorted(a["by_share_of_the_marrow_consumed"])
+    margins = [a["by_share_of_the_marrow_consumed"][s]["worst_margin"] for s in shares]
+    assert margins == sorted(margins, reverse=True)      # monotone, no cliff
+    assert a["fails_anywhere"] is False
+    assert a["margin_at_the_extremes"][1] > 0.5          # still positive at 95% consumed
+    assert "+0.568" in a["and_the_reason_is_structural_rather_than_lucky"]
+
+
+def test_the_size_of_the_gain_from_dropping_an_agent_is_scoped_to_its_provenance():
+    p = bc.THE_PROVENANCE_POINT
+    assert "class assumption" in p["the_same_shape_on_this_line"].lower()
+    assert "width of an assumption" in p["what_follows_for_the_recommendation"]

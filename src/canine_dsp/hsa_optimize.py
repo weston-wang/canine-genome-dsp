@@ -107,6 +107,18 @@ def solve(budgets: dict | None = None, shared_marrow: bool = True) -> dict:
     """Maximise the worst clone's margin subject to each organ's whole-course budget."""
     b = {a: BUDGET for a in AXES} | ({"epigenetic_axis": BUDGET} if not shared_marrow else {})
     if budgets:
+        # ADDED 2026-12-31. A budget keyed by a name this model does not store used to be ACCEPTED
+        # AND IGNORED, so the call returned the UNCONSTRAINED answer and looked clean: a mistyped
+        # organ gave margin 1.0493 with marrow still at 0.33. Another line's first attempt at the
+        # marrow coupling failed exactly that way -- the new budget matched nothing and passed
+        # silently. Verified here rather than trusted: with the correct key the marrow LOAD tracks
+        # the budget exactly (0.330 -> 0.183 -> 0.146 -> 0.080), so the constraint binds.
+        unknown = sorted(set(budgets) - set(b))
+        if unknown:
+            raise KeyError(
+                f"unknown organ budget {unknown}; this model stores {sorted(b)}. A budget keyed by "
+                f"a name that is not stored would be silently ignored and the call would return "
+                f"the unconstrained answer.")
         b |= budgets
     #        f_epi  d_epi  f_rad  d_rad  w_act  y_brake
     x0 = np.array([0.44, 540.0, 1.00, 252.0, 72.0, 2.0])

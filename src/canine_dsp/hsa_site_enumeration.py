@@ -221,6 +221,9 @@ def findings() -> dict:
     return {
         "sites_before": len(ENUMERATED_BEFORE),
         "sites_now": len(ENUMERATED_NOW),
+        "marks": conj["marks"],
+        "sites_not_shown_occupied": conj["sites_not_shown_occupied"],
+        "bundled_rows_split": len(BUNDLED_ROWS_SPLIT),
         "sites_that_were_ABSENT_not_closed": absent,
         "routes_now": conj["routes"],
         "open_cells": conj["open_cells"],
@@ -233,3 +236,105 @@ def findings() -> dict:
         "the_margin_model_enumerates_no_sites_at_all": True,
         "ratio_check": THE_RATIO_CHECK["verdict"],
     }
+
+
+# =================================================================================================
+# BUNDLED ROWS, SPLIT (2026-12-31, same day as the sites were added). A row that bundles two organs
+# is wrong in the same way an absent site is wrong, because the enumeration is what every other
+# number reads from. Four of the eight rows bundled two compartments with DIFFERENT access
+# arguments, and in every case the bundling hid something. Twelve sites now.
+# =================================================================================================
+
+BUNDLED_ROWS_SPLIT = (
+    {"was": "bone and marrow",
+     "now": ("mineralised bone (the lytic lesion)", "marrow (the dose-limiting organ)"),
+     "different_access_argument": "mineral affinity and the bone surface against open sinusoidal "
+                                  "perfusion. A bisphosphonate and an anti-RANKL antibody act at "
+                                  "the bone surface or on the mineral; a systemic cytotoxic floods "
+                                  "the marrow parenchyma.",
+     "what_the_bundling_hid": "THE SHARPEST FORM OF THE COUPLING FINDING. One enum row held a KILL "
+        "SITE and a BUDGET, and only the budget half has evidence behind it. Nothing documents "
+        "marrow infiltration by this tumour in its own right -- the canine bone cohort documents "
+        "LYTIC LESIONS of humeri and vertebrae. So marrow is now marked NOT SHOWN OCCUPIED, and "
+        "while the row was bundled its cells read CLOSED, crediting the programme with reaching a "
+        "deposit nobody has shown exists."},
+    {"was": "skeletal muscle / subcutis",
+     "now": ("skeletal muscle (intramuscular deposit)", "subcutis (palpable deposit)"),
+     "different_access_argument": "identical for drug (both diffusion-fed, no tight junctions), "
+                                  "but NOT for the local route, which is what the one strong piece "
+                                  "of evidence here measures: a subcutaneous deposit is palpable "
+                                  "and resectable with a margin, an intramuscular one is not, and "
+                                  "the 2,059-day figure in that series belongs to the subgroup "
+                                  "OPERATED BEFORE radiotherapy.",
+     "what_the_bundling_hid": "that the two halves have different OCCUPANCY. Metastasis from a "
+        "splenic primary is documented twice and both are INTRAMUSCULAR (PMIDs 39649752, "
+        "27699974); the subcutaneous evidence is a PRIMARY presentation of the same tumour type "
+        "(PMID 42903052), which rule 10 makes indirect. So muscle is occupied and subcutis is NOT "
+        "SHOWN OCCUPIED, and the bundle let the second borrow the first's standing."},
+    {"was": "heart / pericardium",
+     "now": ("right atrium / myocardium (solid deposit)", "pericardial space (closed cavity)"),
+     "different_access_argument": "a solid deposit reached by resection or a radiation field, "
+                                  "against a cavity reached by drainage or a window. The line's own "
+                                  "closing sequence already turns on that difference -- decompress "
+                                  "the cavity on day zero, defer the resection to day 90-120 -- so "
+                                  "the two were being treated as separate in the survival curve "
+                                  "while sharing one cell in the ledger.",
+     "what_the_bundling_hid": "nothing yet, and that is worth saying plainly. Both halves are "
+        "occupied and both are PARTIALLY CLOSED, for different reasons: the deposit because local "
+        "control reaches only an imaged mass, the cavity because decompression does not treat what "
+        "fills it. The split makes the two reasons visible instead of one cell carrying both."},
+    {"was": "peritoneum / omentum",
+     "now": ("peritoneal cavity (free surface)", "omentum / mesentery (solid deposit)"),
+     "different_access_argument": "an intracavitary agent bathes a SURFACE and is measured doing "
+                                  "so in this record (PMIDs 19754772, 34647420, and the two "
+                                  "negative liposomal trials); it does not penetrate a solid "
+                                  "omental mass. Same drug, same abdomen, two different questions.",
+     "what_the_bundling_hid": "that the record's intracavitary evidence, positive and negative, is "
+        "all about the surface half, and was reading as evidence about the solid half too."},
+)
+
+
+# =================================================================================================
+# THE MARK SWEEP. Which CLOSED cells are really one of the other two marks?
+# =================================================================================================
+
+MARK_SWEEP = {
+    "the_question": "collapsing NOT APPLICABLE or NOT SHOWN OCCUPIED into CLOSED credits the "
+                    "programme with work it did not do. Swept all 16 routes x 12 sites.",
+    "result": "143 CLOSED, 5 PARTIALLY CLOSED, 0 OPEN, 14 NOT APPLICABLE, and 30 NOT SHOWN "
+              "OCCUPIED -- 30 cells that read CLOSED before this sweep and are not evidence of "
+              "closure. Both unoccupied sites came out of the row splits above, so the bundling "
+              "check and the mark sweep found the same thing from two directions.",
+    "not_applicable_was_already_honest": "the 14 are route 5 at sites where rupture is a property "
+        "of the primary organ, and route 16 away from bone. Both were already marked N/A rather "
+        "than closed, which is the behaviour this sweep was looking for. No class in the programme "
+        "is unused, so there is no N/A of that kind to find.",
+    "the_mark_hides_nothing": "the computed margin is unchanged by any mark and is reported beside "
+        "them: worst_margin 0.931 at this line's marrow budget, 0.895 once the disease's own "
+        "consumption of that organ is charged. A mark says what KIND of statement a cell is.",
+}
+
+
+# =================================================================================================
+# WES'S PATIENT ASSUMPTION: the dog can be assumed neutered (2026-12-31, his words: "You can
+# assumed dogs that are fixed"). Recorded here because the enumeration is where a patient
+# assumption lands, and because calling something closed that an assumption retired would credit
+# the programme with the assumption's work.
+# =================================================================================================
+
+NEUTERED_ASSUMPTION = {
+    "what_it_changes_in_the_site_table": "NOTHING, and the reason is worth writing down rather than "
+        "just asserting: none of the twelve sites is a gonadal compartment. This tumour's "
+        "documented sites are the spleen, liver, lung, peritoneum, omentum, heart, pericardium, "
+        "brain, muscle, subcutis and bone. So there is no row to retire and no half-row left "
+        "standing unnoticed. On another line the same assumption retired half of a bundled row.",
+    "where_it_WOULD_have_mattered": "if a gonadal site were ever added it would be NOT APPLICABLE "
+        "and not CLOSED, because the compartment does not exist in the patient. The distinction is "
+        "not pedantry: CLOSED credits the programme, N/A credits the assumption.",
+    "what_it_DOES_change_and_it_runs_against_us": "the baseline INCIDENCE, not any route. "
+        "Gonadectomy is associated with a HIGHER risk of this tumour in several breeds, so a "
+        "neutered-patient assumption makes the disease more likely in the modelled dog rather than "
+        "less. It does not touch the closure arithmetic, which conditions on the dog already having "
+        "the tumour, and it is recorded here so that nobody later reads the assumption as "
+        "favourable. Grade: a direction, not a figure -- no incidence number was taken.",
+}

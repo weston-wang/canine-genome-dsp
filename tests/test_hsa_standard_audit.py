@@ -190,7 +190,11 @@ def test_the_conjunction_contains_no_probability():
     c = dc.conjunction()
     assert not any(isinstance(v, float) for v in c.values())
     for row in c["matrix"].values():
-        assert set(row.values()) <= {dc.CLOSED, dc.PARTIALLY_CLOSED, dc.OPEN, dc.NOT_APPLICABLE}
+        # NOT_SHOWN_OCCUPIED added 2026-12-31: a third mark, so that a cell at a site the disease
+        # is not shown to occupy is not counted as a closure. The test's claim -- no probability
+        # appears in the conjunction -- is unchanged.
+        assert set(row.values()) <= {dc.CLOSED, dc.PARTIALLY_CLOSED, dc.OPEN, dc.NOT_APPLICABLE,
+                                     dc.NOT_SHOWN_OCCUPIED}
 
 
 def test_brain_SRT_is_not_credited_because_it_cannot_find_an_occult_deposit():
@@ -240,8 +244,11 @@ def test_nothing_is_open_and_the_one_partial_cell_is_a_competing_event():
     # since 2026-12-31: route 5 at muscle, where the documented deposits bled, and route 16 at bone,
     # the skeletal event. Both sites were ABSENT from the enum, not closed in it.
     assert {(n, s) for n, _, s in c["partially_closed_cells"]} == {
-        ("5", dc.Site.CNS.value), ("5", dc.Site.HEART.value),
-        ("5", dc.Site.MUSCLE.value), ("16", dc.Site.BONE.value)}
+        # the bundled rows were split 2026-12-31, so the heart cell is now two cells (the solid
+        # deposit and the cavity it bleeds into) and subcutis dropped out as NOT SHOWN OCCUPIED.
+        ("5", dc.Site.CNS.value), ("5", dc.Site.MYOCARDIUM.value),
+        ("5", dc.Site.PERICARDIAL_SPACE.value), ("5", dc.Site.MUSCLE.value),
+        ("16", dc.Site.MINERALISED_BONE.value)}
     assert "COMPETING EVENT" in dc.VERDICT[
         "what_remains_open_and_why_it_is_not_a_cancer_control_failure"]
 
@@ -296,7 +303,7 @@ def test_splenic_rupture_is_not_counted_five_times():
     assert dc.route_status(r5, dc.Site.LUNG) == dc.NOT_APPLICABLE
     assert dc.route_status(r5, dc.Site.LIVER) == dc.NOT_APPLICABLE
     assert dc.route_status(r5, dc.Site.CNS) == dc.PARTIALLY_CLOSED   # resectable if imaged
-    assert dc.route_status(r5, dc.Site.HEART) == dc.PARTIALLY_CLOSED  # closed space, like the skull
+    assert dc.route_status(r5, dc.Site.PERICARDIAL_SPACE) == dc.PARTIALLY_CLOSED  # a closed space
 
 
 def test_the_t_cell_arm_is_what_reaches_the_cns_and_the_antibody_arm_is_not():

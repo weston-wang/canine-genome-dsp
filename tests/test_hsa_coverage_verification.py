@@ -27,8 +27,8 @@ def test_no_cell_is_open_and_the_heart_joined_the_brain_as_partial():
     # 2026-12-31: muscle and bone were ADDED to the enum because they were absent from it and
     # not closed in it. The claim here is unchanged: no cell is OPEN.
     assert {s for _, _, s in conj["partially_closed_cells"]} == {
-        dc.Site.CNS.value, dc.Site.HEART.value,
-            dc.Site.MUSCLE.value, dc.Site.BONE.value}
+        dc.Site.CNS.value, dc.Site.MYOCARDIUM.value, dc.Site.PERICARDIAL_SPACE.value,
+            dc.Site.MUSCLE.value, dc.Site.MINERALISED_BONE.value}
     basis = dc.ROUTE_5_HEART_PARTIAL_BASIS
     assert "PMID 21852509" in basis and "8.7%" in basis
     assert "closed space" in basis
