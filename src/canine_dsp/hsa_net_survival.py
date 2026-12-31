@@ -270,9 +270,10 @@ def net_survival(programme: tuple[str, ...] | None = None,
 
 COMPARATORS = {
     "nothing": "splenectomy alone, median 48-86 days. Share alive at 540 days 0.0004 to 0.013.",
-    "standard_of_care": "splenectomy plus doxorubicin, disease-free interval 126 days (the "
-                        "record's corrected figure, which replaced 133). Share alive at 540 days "
-                        "0.5^(540/126) = 0.051.",
+    "standard_of_care": "splenectomy plus doxorubicin, median SURVIVAL 150-200 days "
+                        "(STANDARD_OF_CARE_MEDIAN_DAYS). Share alive at 540 days 0.5^(540/175) = "
+                        "0.119, against the 0.051 the disease-free interval of 126 days gave. The "
+                        "126-day figure ends at RELAPSE and is the weaker comparator.",
     "the_recorded_programme": "this line's own programme, so that ADDING a component has to earn "
                               "its own mortality rather than merely beat doing nothing.",
 }
@@ -282,7 +283,15 @@ def _comparator_alive(which: str, horizon: float, rng, n: int) -> np.ndarray:
     if which == "nothing":
         return _baseline_alive(horizon, rng, n)
     if which == "standard_of_care":
-        median = rng.uniform(110.0, 140.0, n)      # 126 days, with the record's spread
+        # FIXED 2026-12-31. This read `rng.uniform(110.0, 140.0)` -- the DISEASE-FREE INTERVAL of
+        # 126 days -- for hours after STANDARD_OF_CARE_CHOICE below recorded that the correction to
+        # median SURVIVAL of 150-200 days had been made. The correction landed in
+        # `_comparator_curve`, which the early-curve analysis calls, and NOT here, which is what
+        # `net_survival_against` calls. TWO COMPARATOR PATHS, ONE CORRECTED. So the gate ran against
+        # the weak comparator while the record said otherwise, and it is load-bearing in the
+        # FAVOURABLE direction: a shorter comparator median makes this programme look better.
+        # Found by the relayed survival-versus-relapse check, which is exactly the fault this was.
+        median = rng.uniform(*STANDARD_OF_CARE_MEDIAN_DAYS, n)
         return 0.5 ** (horizon / median)
     if which == "the_recorded_programme":
         tox = treatment_mortality(None, None, n=n, seed=71)

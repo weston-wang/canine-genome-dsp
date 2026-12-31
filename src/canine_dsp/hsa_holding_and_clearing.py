@@ -841,3 +841,73 @@ THE_CORNER_WAS_NOT_RE_SELECTED = {
         "at 0.75, 1.00 and 1.25. A re-selection artefact shows up as a NON-MONOTONE response to a "
         "monotone input, which is the cheap test to run on any line whose escape set is searched."),
 }
+
+
+# ---------------------------------------------------------------------------
+# 17. survival versus relapse, applied to the bars and the comparator
+# ---------------------------------------------------------------------------
+
+THE_BAR_IS_IMMUNE_BY_CONSTRUCTION = {
+    "the_fault": "a survival figure contains the months a dog lives after the cancer has already "
+                 "come back, and the tail GROWS WITH THE SURVIVAL, so it does not cancel in a ratio "
+                 "-- the correction is largest exactly where the bar is lowest.",
+    "why_this_line_s_growth_bar_does_not_have_it": (
+        "the bar is not a time-to-relapse read off a survival. It is a BURDEN-TO-DEATH TRAVERSE: g "
+        "is the rate that carries the post-splenectomy residual to a LETHAL burden in the observed "
+        "48 to 86 days, and the lethal burden is an explicit parameter of the model "
+        "(`p['log_death']`). Death IS the modelled endpoint, so time to death is the correct "
+        "quantity and a post-relapse tail is not an error in it -- it is part of the interval being "
+        "modelled."),
+    "where_the_fault_would_bite_instead": "any line that uses a median survival as a proxy for how "
+                                          "long a tumour takes to regrow to detectable. This line "
+                                          "never does; it asks how long to regrow to LETHAL.",
+    "so_0_543_and_the_86_day_anchor_stand": (
+        "the stage I-II anchor of 86 days and the growth terciles all run through survivals, and all "
+        "of them are survivals used as times to death. No correction is owed."),
+}
+
+THE_IMPOSSIBLE_REGROWTH_DIAGNOSTIC = {
+    "the_test": "if any cohort implies a regrowth under treatment faster than the untreated bar, "
+                "the bar was scaled from a time to death. The histiocyte line had 0.0344 a day "
+                "against a whole untreated bar of 0.0228, impossible as stated.",
+    "run_here": {
+        "untreated bar, median": 0.0912,
+        "untreated bar, 5-95%": (0.0386, 0.1366),
+        "implied regrowth under the induction block, median": 0.0443,
+        "share of 200,000 draws where treated regrowth exceeds the untreated bar": 0.0,
+        "cohort check": "doxorubicin's 126-day disease-free interval against surgery-alone's 48-86 "
+                        "days is a ratio of 1.88, inside the block_ratio prior of 1.5 to 2.6.",
+    },
+    "verdict": "CLEAN. No cohort on this line implies an impossible regrowth, which is consistent "
+               "with the bar being a burden-to-death traverse rather than a scaled survival.",
+}
+
+THE_COMPARATOR_WAS_NOT_IMMUNE_AND_HAD_A_LIVE_UNCORRECTED_PATH = {
+    "what_was_found": (
+        "`_comparator_alive`, which is the function `net_survival_against` calls, read "
+        "`rng.uniform(110.0, 140.0)` -- the DISEASE-FREE INTERVAL of 126 days -- while "
+        "`STANDARD_OF_CARE_CHOICE` in the same module recorded that the correction to median "
+        "SURVIVAL of 150-200 days had already been made, and `STANDARD_OF_CARE_MEDIAN_DAYS` held "
+        "that corrected value. The correction had landed in `_comparator_curve`, which the "
+        "EARLY-CURVE analysis calls, and not in the one the GATE calls."),
+    "the_defect_class": "TWO PATHS TO ONE QUANTITY, ONE CORRECTED. The record said the right thing "
+                        "and the gate consumed the wrong thing, which is this project's recurring "
+                        "fault in its purest form -- and the figure sat two dozen lines above the "
+                        "code that ignored it.",
+    "and_it_was_load_bearing_in_the_FAVOURABLE_direction": (
+        "a shorter comparator median makes this programme look better. Corrected, the share of dogs "
+        "alive at 540 days under standard care rises from 0.051 to 0.1179 and the net survival "
+        "falls from about +0.56 to +0.4927."),
+    "the_verdict_does_not_flip": "the programme still beats standard care in 1.000 of draws at the "
+                                 "540-day horizon. What moved is the size of the advantage, by "
+                                 "about seven points.",
+    "the_direction_the_relay_predicted_is_the_one_observed": (
+        "a tail in the COMPARATOR's survival makes standard care look better and this programme "
+        "worse, which is opposite to the bone and histiocyte direction. It was right not to assume "
+        "the correction runs against the programme on every line -- here it does, and the reason is "
+        "that this line's exposure is through its comparator rather than through its kills."),
+    "what_is_still_owed": (
+        "the EARLY-CURVE result was computed on the corrected path all along, so it needs no "
+        "re-run; but the two paths should be one function. Named, not merged, because merging them "
+        "changes which figures in the record were produced by which call."),
+}

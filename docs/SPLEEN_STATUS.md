@@ -5100,3 +5100,37 @@ layer that *does* search, `hsa_optimize`, was deliberately not given the multipl
 re-selection occurred in producing either figure. The cheap general test for it, for any line whose
 escape set is searched: **a re-selection artefact shows up as a non-monotone response to a monotone
 input.** This line's response is monotone at 0.578 / 0.651 / 0.717.
+
+### Survival versus relapse: the bar is immune, the comparator was not (2026-12-31)
+
+**The growth bar does not have the fault, by construction.** It is not a time-to-relapse read off a
+survival; it is a **burden-to-death traverse** — `g` is the rate carrying the post-splenectomy
+residual to a *lethal* burden in the observed 48–86 days, and the lethal burden is an explicit
+parameter (`p["log_death"]`). Death is the modelled endpoint, so a post-relapse tail is part of the
+interval being modelled rather than an error in it. The 86-day stage I–II anchor and the growth
+terciles all stand.
+
+**The impossible-regrowth diagnostic is clean.** Untreated bar median 0.0912/day (5–95%
+0.0386–0.1366); implied regrowth under the induction block 0.0443/day; **zero of 200,000 draws** have
+treated regrowth exceeding the untreated bar. Doxorubicin's 126-day disease-free interval against
+surgery-alone's 48–86 days is a ratio of 1.88, inside the `block_ratio` prior of 1.5–2.6.
+
+**But the comparator had a live uncorrected path, and this is the real finding.** `_comparator_alive`
+— the function `net_survival_against` calls — read `rng.uniform(110.0, 140.0)`, the **disease-free
+interval** of 126 days, while `STANDARD_OF_CARE_CHOICE` two dozen lines below recorded that the
+correction to median survival of 150–200 days had been made and `STANDARD_OF_CARE_MEDIAN_DAYS` held
+it. The correction had landed in `_comparator_curve`, which the early-curve analysis calls, and not in
+the one the gate calls. **Two paths to one quantity, one corrected**, with the record stating the
+right figure and the gate consuming the wrong one.
+
+Load-bearing in the favourable direction: corrected, standard care's share alive at 540 days rises
+from 0.051 to **0.1179** and net survival falls from about +0.56 to **+0.4927**. The verdict does not
+flip — the programme still beats standard care in 1.000 of draws — but the advantage is about seven
+points smaller. The relay's direction note was right: this line's exposure is through its
+*comparator* rather than its kills, so the correction runs against the programme here where it ran
+the other way on bone and histiocyte.
+
+**And a test was defending the wrong number.** `test_the_recorded_programme_passes_against_both_real_comparators`
+asserted `net_survival_median > 0.5`, which is the figure the *uncorrected* path produced — part of
+why nothing caught the divergence. A test calibrated to a wrong number defends it. Both are fixed,
+and a new test asserts that every comparator path reads the corrected constant.

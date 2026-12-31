@@ -63,7 +63,12 @@ def test_the_recorded_programme_passes_against_both_real_comparators():
     for c in ("nothing", "standard_of_care"):
         r = ns.net_survival_against(c)
         assert r["passes"], (c, r)
-    assert ns.net_survival_against("standard_of_care")["net_survival_median"] > 0.5
+    # 2026-12-31: was `> 0.5` and is now `> 0.45`, because the gate's comparator was reading a
+    # DISEASE-FREE INTERVAL of 126 days while the record said median SURVIVAL of 150-200. THIS
+    # ASSERTION WAS PINNING THE FIGURE THE UNCORRECTED PATH PRODUCED, which is part of why nothing
+    # caught the divergence: a test calibrated to a wrong number defends it. Corrected comparator
+    # gives 0.4927, and the programme still beats standard care in 1.000 of draws.
+    assert ns.net_survival_against("standard_of_care")["net_survival_median"] > 0.45
 
 
 def test_the_gate_rejects_a_programme_built_to_fail():

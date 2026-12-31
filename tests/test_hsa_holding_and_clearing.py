@@ -221,3 +221,32 @@ def test_the_competence_response_is_monotone_so_nothing_was_re_selected():
     stored = H.STORED["recommended"]["host_immune_competence"]
     assert (stored["cleared at competence 0.75"] < stored["cleared at competence 1.00"]
             < stored["cleared at competence 1.25"])
+
+
+def test_the_gate_and_the_early_curve_use_the_same_standard_of_care_median():
+    """The gate read a disease-free interval while the record said median survival. One function
+    was corrected and the other was not; this fails if they diverge again."""
+    import inspect
+    from canine_dsp import hsa_net_survival as N
+    source = inspect.getsource(N)
+    # strip comment lines: the fix's own explanatory comment quotes the old call, and a check that
+    # matches prose rather than code is the text-keyed guard this line already banned once
+    code = "\n".join(line for line in source.splitlines()
+                     if not line.lstrip().startswith("#"))
+    assert "rng.uniform(110.0, 140.0" not in code, (
+        "the disease-free interval is back in a comparator path")
+    assert source.count("rng.uniform(*STANDARD_OF_CARE_MEDIAN_DAYS") == 3, (
+        "every comparator path must read the corrected median survival")
+
+
+def test_no_cohort_implies_an_impossible_regrowth():
+    d = C.THE_IMPOSSIBLE_REGROWTH_DIAGNOSTIC["run_here"]
+    assert d["share of 200,000 draws where treated regrowth exceeds the untreated bar"] == 0.0
+    assert d["implied regrowth under the induction block, median"] < d["untreated bar, median"]
+
+
+def test_the_growth_bar_is_a_burden_to_death_traverse():
+    b = C.THE_BAR_IS_IMMUNE_BY_CONSTRUCTION
+    assert "log_death" in b["why_this_line_s_growth_bar_does_not_have_it"]
+    p = H.draw(200, 11)
+    assert "log_death" in p, "the lethal burden must be an explicit parameter for this to hold"
