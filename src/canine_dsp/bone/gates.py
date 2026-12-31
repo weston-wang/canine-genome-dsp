@@ -382,24 +382,35 @@ COMPARATOR_MEDIAN = Quantity(
     "gate is run at both")
 
 COMPARATOR_SHAPE = Quantity(
-    "shape of the comparator's survival curve",
-    0.93, 1.15, MEASURED_IN_THIS_DISEASE,
-    "The shapes that NO measured cohort in this disease rules out: ten shares of dogs alive at a "
-    "stated day, across five arms and thirty-six years, each read on its own arm's median and "
-    "against the interval its own denominator supports (calibration.shapes_consistent_with_"
-    "every_anchor). The arms are amputation alone (Spodnick 1992, PMID 1577656; Mauldin 1988, "
-    "PMID 3230557, doi 10.1111/j.1939-1676.1988.tb00313.x), amputation with carboplatin (Bergman "
-    "1996, PMID 8683484), with alternating carboplatin and doxorubicin (Kent 2004, PMID "
-    "15320595), with doxorubicin and cisplatin (Mauldin 1988) and limb sparing with platinum "
-    "(Morello 2003, PMID 14648532). That one shape fits all ten is the finding; it is a constant "
-    "hazard. SUPERSEDES a stated prior of 1.0 to 2.0 swept before these shares were read out of "
-    "this line's own bibliography, and a first correction to 0.96-1.10 taken from the range of "
-    "each cohort's POINT estimate, which is not a fit because it ignores the denominators.",
-    "the correction runs AGAINST any programme this line proposes: the superseded demanding end "
-    "put 2.8% of standard-care dogs alive at two years, where 18%, 22% and 26% were measured, so "
-    "the comparator's tail was six to eight times too thin at exactly the end a ten-year "
-    "durability question is read from. SIX of the ten anchors reject a shape of 2, in four "
-    "different arms, so this is not one cohort's quirk")
+    "shape of the comparator's survival curve, for the arm every programme here is compared to",
+    0.667, 0.880, MEASURED_IN_THIS_DISEASE,
+    "PER ARM, because one shape cannot carry both arms. Four shares from the standard-of-care "
+    "arm of a 309-dog randomised trial, the largest cohort in this disease, read on its own "
+    "median and on both readouts: 43.9% alive and 27.5% disease-free at one year, 24.8% and "
+    "14.3% at two (LeBlanc 2021, PMID 33753454, doi 10.1158/1078-0432.CCR-21-0315). They imply "
+    "0.667 to 0.880, a FALLING hazard. Amputation alone, the other cohort of more than a hundred "
+    "dogs, implies 1.021 to 1.136, a constant one (Spodnick 1992, PMID 1577656), and the two do "
+    "not overlap. A falling hazard in the treated arm and a constant one in the untreated arm is "
+    "the signature of a mixture: some dogs cured and the rest relapsing, so survivors are "
+    "enriched for the cured ones. Every programme on this line is compared against amputation "
+    "with carboplatin, so the comparator is the falling one, which is also the HARDER one, "
+    "because a falling hazard keeps more dogs alive at exactly the long end a durability claim "
+    "is read from. See calibration.shape_implied_by_each_arm and the_comparator_per_arm. "
+    "SUPERSEDES 0.93 to 1.15, itself a genuine joint fit but to a set that did not yet contain "
+    "the largest cohort; and before that a stated prior of 1.0 to 2.0, and a first correction to "
+    "0.96-1.10 taken from the range of each cohort's POINT estimate, which is not a fit because "
+    "it ignores the denominators. The small cohorts, thirteen to forty-eight dogs, span 0.435 to "
+    "3.147 between them and identify nothing, which is what shares of that size do.",
+    4)
+
+COMPARATOR_SHAPE_UNTREATED = Quantity(
+    "shape of the survival curve for the operation on its own",
+    1.021, 1.136, MEASURED_IN_THIS_DISEASE,
+    "162 dogs, 11.5% alive at one year and 2.0% at two on a 134-day median (Spodnick 1992, PMID "
+    "1577656). Held separately rather than merged with the treated arm, because the difference "
+    "between the two is itself the evidence, and a later reader should be able to see the "
+    "comparison that produced the per-arm comparator rather than only its conclusion.",
+    2)
 
 
 def survival(day: float, median: float, shape: float) -> float:
@@ -513,6 +524,15 @@ def verify_the_gates_bite() -> dict:
 # depends on how the bar was derived: from a burden-to-death traverse the two COMPOUND, from
 # regrowth measured under a drug they OPPOSE, and from a ratio the fault cannot arise at all
 # because volume and density cancel.
+COMPARATOR_SHAPE_UNTREATED = Quantity(
+    "shape of the survival curve for the operation on its own",
+    1.021, 1.136, MEASURED_IN_THIS_DISEASE,
+    "162 dogs, 11.5% alive at one year and 2.0% at two on a 134-day median (Spodnick 1992, PMID "
+    "1577656). Held separately rather than merged with the treated arm, because the difference "
+    "between the two is itself the evidence: it is kept so that a later reader can see the "
+    "comparison that produced the per-arm comparator rather than only its conclusion.",
+    1)
+
 HOW_THIS_BAR_WAS_DERIVED = {
     "method": "a burden-to-death traverse: the number of cells in the smallest deposit an image "
               "shows, the number of cells at death, and the measured days between those two "

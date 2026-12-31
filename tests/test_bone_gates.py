@@ -121,7 +121,8 @@ def test_an_input_with_no_measurement_is_graded_a_stated_prior():
     # from ten measured survival shares across five arms, so nothing in this list is unsourced.
     assert [q.name for q in unsourced] == []
     assert g.COMPARATOR_SHAPE.grade == g.MEASURED_IN_THIS_DISEASE
-    assert "PMID 3230557" in g.COMPARATOR_SHAPE.source
+    assert "PMID 33753454" in g.COMPARATOR_SHAPE.source
+    assert "PMID 1577656" in g.COMPARATOR_SHAPE_UNTREATED.source
     assert g.COMPARATOR_MEDIAN.grade == g.MEASURED_IN_THIS_DISEASE
     assert "PMID 33753454" in g.COMPARATOR_MEDIAN.source      # the pointer sits with the claim
 
@@ -133,14 +134,19 @@ def test_the_comparator_is_a_curve_not_a_median():
     for a, b in zip(days, days[1:]):
         assert curve[a]["highest"] >= curve[b]["highest"]
         assert curve[a]["lowest"] >= curve[b]["lowest"]
-    assert curve[30]["lowest"] > 0.9
-    assert curve[3650]["highest"] < 0.01          # ten years is not on this curve at all
+    # A falling hazard is flatter at both ends: 85.6% at 30 days, not over 90%.
+    assert curve[30]["lowest"] > 0.8
+    # A falling hazard has a long tail, so ten years is no longer off the comparator's curve
+    # entirely: 3.0% at the generous end, which RAISES the ten-year bar rather than lowering it.
+    assert 0.01 < curve[3650]["highest"] < 0.05
 
 
 def test_a_programme_ahead_only_at_the_end_fails():
     out = g.beats_standard_care({30: 0.80, 90: 0.75, 180: 0.70, 365: 0.60, 730: 0.50})
     assert not out["passes"]
-    assert [d for d, _ in out["behind_at"]] == [30, 90, 180]
+    # With the harder per-arm comparator this programme is behind at 30 and 90 days; by 180 it
+    # is level, because the comparator's own early curve is flatter.
+    assert [d for d, _ in out["behind_at"]] == [30, 90]
     assert out["worst_point"][0] in (30, 90)
 
 

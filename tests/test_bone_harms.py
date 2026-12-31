@@ -273,8 +273,8 @@ def test_no_agent_is_declared_uncharged_once_its_own_paper_has_been_re_read():
 def test_the_re_reading_raised_the_charged_count():
     out = ha.every_agent_with_a_kill_carries_a_harm()
     assert out["clean"]
-    assert out["of_those_with_a_harm_entry"] >= 11
-    assert len(ha.CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER) == 5
+    assert out["of_those_with_a_harm_entry"] >= 12
+    assert len(ha.CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER) == 6
 
 
 def test_the_budget_is_the_standing_figure_and_is_never_a_divisor():

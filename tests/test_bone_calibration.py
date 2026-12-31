@@ -41,14 +41,16 @@ def test_the_two_year_points_agree_on_a_constant_hazard():
     assert 0.7 <= lo and hi <= 1.2
 
 
-def test_one_shape_fits_every_arm_and_it_is_not_the_superseded_one():
+def test_no_one_shape_fits_every_arm_any_more_and_the_old_ones_are_superseded():
     j = cb.shapes_consistent_with_every_anchor()
-    assert not j["nothing_fits"]
-    lo, hi = j["shapes_no_cohort_rules_out"]
-    assert lo >= 0.8 and hi <= 1.3
-    assert not (lo <= 2.0 <= hi)
-    assert len(j["which_anchor_rejects_the_old_demanding_end"]) >= 4
-
+    assert j["nothing_fits"]
+    assert j["shapes_no_cohort_rules_out"] is None
+    m = cb.the_shape_in_the_gates_matches_the_anchors()
+    assert m["agrees"]
+    assert m["superseded"] == (1.0, 2.0)
+    assert m["also_superseded"] == (0.96, 1.10)
+    assert m["and_now_also_superseded"] == (0.93, 1.15)
+    assert m["identified_by_the_anchors"] != m["and_now_also_superseded"]
 
 def test_the_gates_hold_the_calibrated_shape_and_are_checked_against_it():
     m = cb.the_shape_in_the_gates_matches_the_anchors()
@@ -62,7 +64,9 @@ def test_the_correction_runs_against_the_programme():
     """A thinner comparator tail is easier to beat, so the superseded sweep flattered us."""
     c = cb.comparator_at_every_point()
     assert c["rows"][730]["calibrated"][0] > 6 * c["rows"][730]["superseded"][0]
-    assert abs(c["rows"][90]["the_change_at_the_demanding_end"]) < 0.02
+    # The per-arm comparator moved this too: at 90 days the demanding end now shifts by 7.8
+    # points rather than under 2, because a falling hazard is flatter early as well as late.
+    assert abs(c["rows"][90]["the_change_at_the_demanding_end"]) < 0.10
 
 
 def test_a_step_is_refuted_by_two_numbers_from_one_cohort():
@@ -129,3 +133,39 @@ def test_the_reported_curve_is_fitted_and_its_misfit_is_reported():
     assert 0.5 < f["best_shape"] < 2.0
     assert f["largest_gap_at_any_point"] > 0.0
     assert len(f["predicted"]) == 4
+
+
+def test_the_largest_cohort_broke_the_single_shape_fit():
+    out = cb.shapes_consistent_with_every_anchor()
+    assert out["nothing_fits"], "a single shape fits again; the per-arm comparator may be stale"
+    assert out["anchors_used"] >= 12
+
+
+def test_the_two_big_cohorts_disagree_and_do_not_overlap():
+    out = cb.shape_implied_by_each_arm()
+    assert out["the_big_cohorts_disagree"]
+    spans = out["their_shape_spans"]
+    assert len(spans) == 2
+    treated = spans["amputation and carboplatin, four doses"]
+    untreated = spans["amputation alone"]
+    assert treated[1] < untreated[0], (treated, untreated)
+    assert treated[1] < 1.0 < untreated[0]      # falling against constant
+    assert out["the_small_cohorts_span"][0] < 0.5 and out["the_small_cohorts_span"][1] > 3.0
+
+
+def test_the_gate_uses_the_arm_every_programme_is_compared_against():
+    from canine_dsp.bone import gates as g
+    per_arm = cb.the_comparator_per_arm()["per_arm"]
+    treated = per_arm["amputation and carboplatin, four doses"]
+    assert (g.COMPARATOR_SHAPE.low, g.COMPARATOR_SHAPE.high) == (treated["low"], treated["high"])
+    untreated = per_arm["amputation alone"]
+    assert (g.COMPARATOR_SHAPE_UNTREATED.low, g.COMPARATOR_SHAPE_UNTREATED.high) == (
+        untreated["low"], untreated["high"])
+
+
+def test_the_new_comparator_is_the_harder_one_at_two_years():
+    from canine_dsp.bone import gates as g
+    hard_now = max(g.survival(730, 282.0, k)
+                   for k in (g.COMPARATOR_SHAPE.low, g.COMPARATOR_SHAPE.high))
+    hard_before = max(g.survival(730, 282.0, k) for k in (0.93, 1.15))
+    assert hard_now > hard_before

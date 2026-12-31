@@ -198,6 +198,17 @@ HARMS: tuple[Harm, ...] = (
            "days against 134 for amputation alone, not significantly different, so this agent "
            "arrives at the one site nothing else reaches and carries no kill when it gets "
            "there."),
+    H("sirolimus added to standard care", GUT, 0.033, PER_COURSE, 92, True,
+      "grade 3 or 4 events in 3 of the 92 dogs that started it, two fevers and one nausea, with "
+      "no fatal event; 17 of 92 had any event at all, most commonly lethargy in 7, diarrhoea in "
+      "6, anorexia in 5 and nausea in 4.",
+      cycles_in_that_course=4,
+      note="FROM THE SAME TRIAL AS ITS KILL, and that trial is the largest in this disease at "
+           "309 dogs. The gut carries the charge because the named events are gut events; the "
+           "two fevers have no organ and stay out of the ledger on this line's own rule. The "
+           "authors call the drug well tolerated and report no benefit, so this row prices an "
+           "agent that is cheap and does nothing, which is worth having because a programme can "
+           "otherwise add it for free."),
     H("toceranib", GUT, 0.111, PER_COURSE, 63, True,
       "withdrawal for treatment-related adverse events in 8 of 63 dogs on toceranib against 1 of "
       "63 controls on the same backbone, an increment of 7 of 63; the events named are diarrhoea, "
@@ -530,7 +541,6 @@ KNOWN_UNCHARGED: tuple[str, ...] = (
     "auranofin added to standard care",
     "cisplatin into the limb artery, with radiation, before limb-sparing surgery",
     "cisplatin, four doses, after amputation",
-    "sirolimus added to standard care",
     # Added when the audit's scope widened from "carries a kill" to "could contribute to a
     # verdict". Three of these are CHARGED ELSEWHERE and the rest are not sourced.
     "amputation of the limb",
@@ -553,7 +563,6 @@ WHY_EACH_IS_STILL_UNCHARGED: dict[str, str] = {
     "cisplatin, four doses, after amputation":
         "the kidney is its limiting organ in this species and the review that says so gives no "
         "rate for this schedule",
-    "sirolimus added to standard care": "no canine figure retrieved this pass",
     "auranofin added to standard care": "no canine figure retrieved this pass",
     "cisplatin into the limb artery, with radiation, before limb-sparing surgery":
         "filed as conditioning for another step rather than therapy, so it carries no kill of its "
@@ -594,6 +603,9 @@ CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER: dict[str, str] = {
         "and weight loss, and the control arm gives the increment, 7 of 63",
     "bone-seeking samarium-153":
         "worsening lameness in 4 of 32, in the same series as its survival figure",
+    "sirolimus added to standard care":
+        "grade 3 or 4 in 3 of the 92 dogs that started it, in the same 309-dog trial that "
+        "supplied its kill and found it had none",
     "inhaled interleukin-15, for visible lung spread":
         "the dose-finding trial's own table, with the recommended dose's cohort carrying no "
         "dose-limiting event and the two that set the ceiling given at a higher dose",

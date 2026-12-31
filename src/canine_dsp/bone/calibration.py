@@ -67,6 +67,29 @@ class OutcomeAnchor:
 
 
 ANCHORS: tuple[OutcomeAnchor, ...] = (
+    # ---------------------------------------------------- the largest cohort in this record
+    OutcomeAnchor(
+        "amputation and carboplatin, four doses", 365, 0.439, 157, ALIVE, 282.0,
+        "LeBlanc 2021, PMID 33753454, doi 10.1158/1078-0432.CCR-21-0315",
+        "The standard-of-care arm of a 309-dog randomised trial, by far the largest cohort "
+        "behind any anchor here, and prospectively collected with radiographic surveillance on a "
+        "fixed schedule rather than at the owner's discretion."),
+    OutcomeAnchor(
+        "amputation and carboplatin, four doses", 730, 0.248, 157, ALIVE, 282.0,
+        "LeBlanc 2021, PMID 33753454, doi 10.1158/1078-0432.CCR-21-0315",
+        "A quarter of dogs alive at two years in the same arm. This is the number a durability "
+        "question is read from, and it comes from the biggest denominator available."),
+    OutcomeAnchor(
+        "amputation and carboplatin, four doses", 365, 0.275, 157, FREE_OF_DISEASE, 180.0,
+        "LeBlanc 2021, PMID 33753454, doi 10.1158/1078-0432.CCR-21-0315",
+        "Disease-free rather than alive, in the same dogs, which is what makes the pair useful: "
+        "43.9% alive and 27.5% disease-free at one year measures the gap between controlling the "
+        "disease and outliving its detection."),
+    OutcomeAnchor(
+        "amputation and carboplatin, four doses", 730, 0.143, 157, FREE_OF_DISEASE, 180.0,
+        "LeBlanc 2021, PMID 33753454, doi 10.1158/1078-0432.CCR-21-0315",
+        "And at two years, 14.3% disease-free against 24.8% alive."),
+
     OutcomeAnchor(
         "amputation alone", 365, 0.115, 162, ALIVE, 134.0,
         "Spodnick 1992, PMID 1577656",
@@ -376,15 +399,27 @@ def the_shape_in_the_gates_matches_the_anchors(slack: float = 0.02) -> dict:
     """
     from . import gates as ga
     stored = (ga.COMPARATOR_SHAPE.low, ga.COMPARATOR_SHAPE.high)
-    identified = shapes_consistent_with_every_anchor()["shapes_no_cohort_rules_out"]
-    agrees = (stored[0] <= identified[0] + slack and stored[1] >= identified[1] - slack)
+    # PER ARM since the largest cohort was added: the joint fit over every arm is now empty, so
+    # comparing against it would compare against nothing. The arm that matters is the one every
+    # programme on this line is compared against.
+    per_arm = the_comparator_per_arm()["per_arm"]
+    treated = per_arm["amputation and carboplatin, four doses"]
+    identified = (treated["low"], treated["high"])
+    agrees = (abs(stored[0] - identified[0]) <= slack
+              and abs(stored[1] - identified[1]) <= slack)
     return {
         "stored_in_the_gates": stored,
         "identified_by_the_anchors": identified,
+        "read_from_the_arm": "amputation and carboplatin, four doses",
+        "and_the_untreated_arm": (per_arm["amputation alone"]["low"],
+                                  per_arm["amputation alone"]["high"]),
+        "the_joint_fit_over_every_arm_is_empty": True,
+        "why_per_arm": NO_SINGLE_SHAPE_FITS,
         "grade_in_the_gates": ga.COMPARATOR_SHAPE.grade,
         "agrees": agrees,
         "superseded": (1.0, 2.0),
         "also_superseded": (0.96, 1.10),
+        "and_now_also_superseded": (0.93, 1.15),
         "why_the_first_correction_was_also_wrong":
             "it quoted the range of each cohort's point estimate, which is not a fit: a share "
             "measured in 19 dogs carries an interval from 0.12 to 0.49, and a range of point "
@@ -569,4 +604,89 @@ def the_long_term_survivor_share() -> dict:
                                         "developed spread, so there is no plateau at one year "
                                         "(Culp 2014, PMID 25356715, doi 10.2460/javma.245.10.1141)",
         "source": late.source,
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# What happened when the largest cohort was added
+# ---------------------------------------------------------------------------------------------
+
+BIG_COHORT = 100          # dogs; below this a single share identifies almost nothing
+
+NO_SINGLE_SHAPE_FITS = (
+    "ADDING THE LARGEST COHORT IN THIS DISEASE BROKE THE SINGLE-SHAPE FIT, and the way it broke "
+    "is the finding. Twelve anchors across six arms no longer admit any one curve shape. Read "
+    "arm by arm, and looking only at the two cohorts with more than a hundred dogs each, the "
+    "disagreement is systematic rather than noisy: AMPUTATION ALONE implies 1.02 to 1.14, a "
+    "constant hazard, and AMPUTATION WITH CARBOPLATIN implies 0.67 to 0.88, a FALLING one. The "
+    "small cohorts scatter from 0.435 to 3.147 and identify nothing, which is what a share of "
+    "thirteen to forty-eight dogs can be expected to do. A falling hazard means a dog that has "
+    "survived longer is at lower risk per day than one that has just finished treatment, and "
+    "the ordinary reason for that is a MIXTURE: some dogs are cured and the rest relapse on "
+    "their own schedule, so the survivors are progressively enriched for the cured ones. The "
+    "untreated arm shows no such thing, which is the right control: if the falling hazard were "
+    "an artefact of how dogs are followed it would appear in both arms."
+)
+
+WHY_THIS_MATTERS_MORE_THAN_THE_FIT = (
+    "This line already held that the data require about 4.7 logs of spread in the starting "
+    "burden, derived from the SHAPE of one relapse curve, and it already held that a cured "
+    "fraction may not be read off that spread, because the spread alone fits both of the points "
+    "it was derived from. The hazard falling in the treated arm and not in the untreated one is "
+    "a SECOND and INDEPENDENT line of evidence for the same thing, from a different cohort, a "
+    "different readout and a bigger denominator, and it is the first evidence here that the "
+    "cured fraction is created by the treatment rather than present beforehand. It does not say "
+    "how large that fraction is. It does say that a single curve with one shape cannot carry "
+    "both arms, so the comparator is now per-arm, and the earlier single range of 0.93 to 1.15 "
+    "is superseded: it was a fit to a set that did not yet contain the biggest cohort."
+)
+
+
+def shape_implied_by_each_arm() -> dict:
+    """Each arm's own shape, with the big cohorts separated from the small ones."""
+    import math
+    rows: dict[str, list] = {}
+    for a in ANCHORS:
+        if not a.median_days or a.share >= 1.0 or a.share <= 0.0 or a.day == a.median_days:
+            continue
+        try:
+            k = math.log(math.log(a.share) / math.log(0.5)) / math.log(a.day / a.median_days)
+        except (ValueError, ZeroDivisionError):
+            continue
+        rows.setdefault(a.arm, []).append(
+            {"day": a.day, "dogs": a.dogs, "share": a.share, "readout": a.readout, "shape": k})
+    big = {k: v for k, v in rows.items() if max(r["dogs"] for r in v) >= BIG_COHORT}
+    small = {k: v for k, v in rows.items() if k not in big}
+    spans = {k: (min(r["shape"] for r in v), max(r["shape"] for r in v)) for k, v in big.items()}
+    return {
+        "by_arm": rows,
+        "arms_with_a_hundred_dogs_or_more": tuple(sorted(big)),
+        "their_shape_spans": spans,
+        "the_small_cohorts_span": (
+            min(r["shape"] for v in small.values() for r in v),
+            max(r["shape"] for v in small.values() for r in v)) if small else None,
+        "the_big_cohorts_disagree": (
+            max(spans.values(), key=lambda s: s[0])[0] > min(spans.values(), key=lambda s: s[1])[1]
+            if len(spans) > 1 else False),
+        "and_in_which_direction": NO_SINGLE_SHAPE_FITS,
+        "what_it_is_evidence_of": WHY_THIS_MATTERS_MORE_THAN_THE_FIT,
+    }
+
+
+def the_comparator_per_arm() -> dict:
+    """The comparator the gate should use, now that one shape cannot carry both arms."""
+    out = shape_implied_by_each_arm()
+    spans = out["their_shape_spans"]
+    return {
+        "per_arm": {k: {"low": round(v[0], 3), "high": round(v[1], 3)} for k, v in spans.items()},
+        "which_arm_a_gate_should_use": "the arm the programme is being compared against, which "
+                                      "for every programme on this line is amputation with "
+                                      "carboplatin, so the comparator is the FALLING one",
+        "and_that_is_the_harder_comparator": "a falling hazard keeps more dogs alive at the long "
+                                            "end, which is exactly where a durability claim is "
+                                            "read, so using it makes the bar higher rather than "
+                                            "lower; the same correction as the earlier one, "
+                                            "found the same way and running the same direction",
+        "superseded": "the single range 0.93 to 1.15 in bone.gates.COMPARATOR_SHAPE, which was "
+                      "fitted before the largest cohort was in the set",
     }
