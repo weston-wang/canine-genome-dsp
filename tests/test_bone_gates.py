@@ -227,3 +227,11 @@ def test_the_gap_between_the_two_dogs_widens_with_the_number_of_procedures():
     few = g.day_zero_charge_conditioned(1)["ratio_of_medians"]
     many = g.day_zero_charge_conditioned(25)["ratio_of_medians"]
     assert many > few
+
+
+def test_the_sign_of_the_coupling_is_stated_with_the_derivation_that_sets_it():
+    c = g.HOW_THIS_BAR_WAS_DERIVED
+    assert "traverse" in c["method"]
+    assert c["so_the_coupling"].startswith("COMPOUNDS")
+    assert "cancel" in c["what_would_remove_the_coupling"]
+    assert "not independent" in c["the_consequence_for_the_clearance_arithmetic"].lower()

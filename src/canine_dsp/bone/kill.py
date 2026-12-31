@@ -802,3 +802,89 @@ def agents_with_a_readout_that_could_close(growth: float) -> dict:
             "anything, however good its trials, and that is a property of the evidence rather "
             "than a judgement about the drugs",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# KILLING SUBTRACTS FROM THE GROWTH RATE; ARRESTING MULTIPLIES IT
+#
+# They cannot share a term, and this table shows the signature of the confusion: an agent whose
+# incremental "kill" comes out NEGATIVE, floored at zero, alongside a long survival and a high
+# share of dogs whose disease merely stopped growing. On this line sirolimus is exactly that -- an
+# mTOR inhibitor, whose mechanism is to stop a cell dividing rather than to kill it, and whose
+# incremental figure here is -1% of the growth rate.
+#
+# The difference matters in opposite ways at the two questions this line asks:
+#   * At the ROUTE AND SITE table an arrest helps everywhere at once, because it lowers the bar
+#     every route and site has to clear: a tumour growing at half the rate needs half the kill.
+#   * At the TEN-YEAR question it does nothing and cannot, because the toxicity budget stops the
+#     drug and the growth rate returns to its own value with the burden intact. An arrest buys
+#     time; it removes no cells, so it cannot appear in the log-kill arithmetic at all.
+# ---------------------------------------------------------------------------------------------
+
+ARREST_AGENTS: dict[str, str] = {
+    "sirolimus added to standard care":
+        "an mTOR inhibitor. Its own effector in the fourth enumeration pass is 'stopping the cell "
+        "dividing without killing it', and its incremental figure here is NEGATIVE, which is the "
+        "signature: a cytostatic agent compared on survival against a cytotoxic backbone produces "
+        "no incremental kill because it removes no cells.",
+    "toceranib":
+        "a kinase inhibitor whose canine label effect in solid tumours is predominantly stable "
+        "disease rather than shrinkage. Its figure here is 8% of the growth rate, the second "
+        "smallest in the table, and a stable-disease readout is an arrest readout.",
+    "pamidronate":
+        "acts on the bone the tumour feeds on rather than on the tumour cell. Its figure here is "
+        "1% of the growth rate. It is carried as an arrest agent for the same reason: whatever it "
+        "does, it does not remove cells.",
+}
+
+
+def how_an_arrest_enters(growth: float, fraction_arrested: float) -> dict:
+    """An arrest MULTIPLIES the growth rate; it never subtracts from it."""
+    if not 0.0 <= fraction_arrested < 1.0:
+        raise UnknownName("an arrest is a fraction of the growth rate held back, below one")
+    slowed = growth * (1.0 - fraction_arrested)
+    return {
+        "growth": growth,
+        "growth_under_the_arrest": slowed,
+        "it_subtracts_nothing": True,
+        "logs_removed": 0.0,
+        "what_it_buys_at_the_route_table": "every route and site needs less kill, because the bar "
+                                           "each one has to clear is the growth rate itself",
+        "what_it_buys_at_ten_years": "nothing. The budget stops the drug, the growth rate returns "
+                                     "to its own value and the burden is whatever it was, so an "
+                                     "arrest cannot appear in the log-kill arithmetic.",
+        "why_it_may_not_share_a_term_with_a_kill": "a kill is a rate of removal and an arrest is a "
+                                                   "multiplier on growth. Added together they "
+                                                   "double-count: the arrest lowers the bar and "
+                                                   "is then also credited with clearing against "
+                                                   "the lowered bar.",
+    }
+
+
+def agents_whose_figure_is_the_signature_of_an_arrest(growth: float) -> dict:
+    """The three agents on this line whose numbers say arrest rather than kill."""
+    rows = []
+    for s in EFFECT_SOURCES:
+        if s.agent not in ARREST_AGENTS or not s.control_days or not s.treated_days:
+            continue
+        share = (growth * (1.0 - s.control_days / s.treated_days)) / growth
+        rows.append({
+            "agent": s.agent,
+            "share_of_growth_if_read_as_a_kill": share,
+            "negative": share < 0,
+            "why_it_is_an_arrest": ARREST_AGENTS[s.agent],
+        })
+    rows.sort(key=lambda r: r["share_of_growth_if_read_as_a_kill"])
+    return {
+        "rows": tuple(rows),
+        "the_signature": "a negative or near-zero incremental figure, a long survival and a high "
+                         "share of dogs whose disease merely stopped growing",
+        "what_this_line_does_with_them": "they are kept OUT of the log-kill arithmetic entirely "
+                                        "and carried as a multiplier on the growth rate, which is "
+                                        "where an arrest belongs. Nothing is floored at zero, "
+                                        "because flooring a negative kill at zero is what hides "
+                                        "an arrest agent inside a kill table.",
+        "the_honest_consequence": "two of this line's eleven effect sources are arrest agents and "
+                                  "a third acts on the bone rather than the cell, so the kill "
+                                  "table is really eight agents deep, not eleven.",
+    }

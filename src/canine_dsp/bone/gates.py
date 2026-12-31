@@ -506,3 +506,28 @@ def verify_the_gates_bite() -> dict:
     checks["the growth bar responds to its dominant input"] = (
         round(slower, 4), round(base, 4), round(faster, 4))
     return checks
+
+
+# The sign of the coupling between the growth bar's own inputs, which decides whether an error in
+# one compounds an error in the other. A sibling line found this matters and that the answer
+# depends on how the bar was derived: from a burden-to-death traverse the two COMPOUND, from
+# regrowth measured under a drug they OPPOSE, and from a ratio the fault cannot arise at all
+# because volume and density cancel.
+HOW_THIS_BAR_WAS_DERIVED = {
+    "method": "a burden-to-death traverse: the number of cells in the smallest deposit an image "
+              "shows, the number of cells at death, and the measured days between those two "
+              "points",
+    "so_the_coupling": "COMPOUNDS. An error that puts the starting burden too low also puts the "
+                       "logs to traverse too high, and both push the derived growth rate in the "
+                       "same direction, so the two errors multiply rather than cancel.",
+    "which_input_dominates": "the days from visible disease to death, at 64% of the variance, and "
+                             "it is the one input measured in dogs with this disease",
+    "what_would_remove_the_coupling": "a bar derived from a RATIO of two volumes measured the same "
+                                      "way, where the cell density cancels. No serial imaging of "
+                                      "this disease in dogs was found that would give one.",
+    "the_consequence_for_the_clearance_arithmetic": "the starting burden and the growth rate are "
+        "NOT independent inputs there, so sweeping them independently understates the spread. "
+        "The log-kill requirement is derived from the same two quantities, which is why "
+        "bone.clearance derives the burden twice and reports the agreement rather than averaging "
+        "the two derivations.",
+}

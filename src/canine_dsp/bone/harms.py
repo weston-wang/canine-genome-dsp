@@ -466,6 +466,24 @@ KNOWN_UNCHARGED: tuple[str, ...] = (
     "peptide vaccine made from bacteria-infected tumour cells",
     "sirolimus added to standard care",
     "toceranib",
+    # Added when the audit's scope widened from "carries a kill" to "could contribute to a
+    # verdict". Three of these are CHARGED ELSEWHERE and the rest are not sourced.
+    "amputation of the limb",
+    "limb-sparing surgery with an implant or graft",
+    "removal of lung deposits",
+    "focused ultrasound that breaks the tumour up (histotripsy)",
+    "microwave heating of the primary",
+    "microwave heating of a lung deposit",
+    "bone-seeking samarium-153",
+    "inhaled interleukin-15, for visible lung spread",
+    "inhaled interleukin-2 in liposomes",
+    "a blocker of the do-not-eat-me signal, built for the dog",
+)
+
+CHARGED_ELSEWHERE = (
+    "amputation of the limb",
+    "limb-sparing surgery with an implant or graft",
+    "removal of lung deposits",
 )
 
 WHY_EACH_IS_STILL_UNCHARGED: dict[str, str] = {
@@ -486,6 +504,34 @@ WHY_EACH_IS_STILL_UNCHARGED: dict[str, str] = {
         "own to charge against; its procedural hazard belongs with the operation",
     "toceranib": "a withdrawal count exists and is recorded in NAMES_NO_ORGAN, but the trial "
                  "names no organ, and this table charges harms to the organ injured",
+    "amputation of the limb":
+        "CHARGED ELSEWHERE, in bone.gates: an operation's hazard is a death per anaesthetic "
+        "episode and a bound on surgical death, paid once rather than over a course, and it is "
+        "deliberately not an organ load. The limb-sparing complications are in gates too.",
+    "limb-sparing surgery with an implant or graft":
+        "CHARGED ELSEWHERE, in bone.gates, and the six reconstructions have separately measured "
+        "infection and failure rates in bone.candidates.RECONSTRUCTIONS, which the bundled row "
+        "cannot represent",
+    "removal of lung deposits":
+        "CHARGED ELSEWHERE, in bone.gates, as anaesthetic episodes; a thoracotomy's own "
+        "complication rate in this disease was not retrieved this pass",
+    "focused ultrasound that breaks the tumour up (histotripsy)":
+        "no harm figure retrieved: the only canine report in this disease is a first use",
+    "microwave heating of the primary": "no canine harm figure retrieved this pass",
+    "microwave heating of a lung deposit": "no canine harm figure retrieved this pass",
+    "bone-seeking samarium-153":
+        "its limiting harm is a marrow harm, which this line has not put a rate to; the agent "
+        "reaches marrow by the same mechanism that takes it to bone, so this absence is "
+        "load-bearing wherever the agent is credited",
+    "inhaled interleukin-15, for visible lung spread":
+        "no harm figure retrieved this pass; the inhaled-chemotherapy lung-scarring row in this "
+        "table is a different agent and may not stand in for it",
+    "inhaled interleukin-2 in liposomes": "no harm figure retrieved this pass",
+    "a blocker of the do-not-eat-me signal, built for the dog":
+        "a near-future agent with no dog exposure at all. Under the project's rule its load must "
+        "be derived from the class at its maximum tolerated dose and labelled a class "
+        "assumption; this line has no class assumption yet and adding one is the next step here, "
+        "because the class's known harm in people is destruction of red cells.",
 }
 
 
@@ -502,14 +548,22 @@ def every_agent_with_a_kill_carries_a_harm() -> dict:
     Checked against a DECLARED list rather than against zero, so the absences sit in the record
     and a newly added kill with no harm fails the suite instead of passing quietly.
     """
+    from . import closure as _closure
     from . import kill as _kill
-    with_a_kill = {s.agent for s in _kill.EFFECT_SOURCES}
+    # The scope is every agent that can CONTRIBUTE TO A VERDICT, not every agent with a kill
+    # row. A sibling line's arrest agent sat in its catalogue as an arm with no agent
+    # declaration at all, so it had neither a kill entry nor a harm entry and nothing counted it
+    # missing. Here the contributors are the agents with an effect source AND the agents the
+    # closure engine can use, which is a larger set.
+    with_a_kill = ({s.agent for s in _kill.EFFECT_SOURCES}
+                   | set(_closure.AGENT_EFFECTORS))
     with_a_harm = {h.agent for h in HARMS}
     uncharged = tuple(sorted(with_a_kill - with_a_harm))
     undeclared = tuple(a for a in uncharged if a not in KNOWN_UNCHARGED)
     stale = tuple(a for a in KNOWN_UNCHARGED if a not in uncharged)
     return {
-        "agents_with_a_kill": len(with_a_kill),
+        "agents_that_could_contribute_to_a_verdict": len(with_a_kill),
+        "agents_with_a_kill": len({s.agent for s in _kill.EFFECT_SOURCES}),
         "of_those_with_a_harm_entry": len(with_a_kill & with_a_harm),
         "uncharged": uncharged,
         "undeclared_and_therefore_a_new_defect": undeclared,

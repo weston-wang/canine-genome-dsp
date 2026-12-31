@@ -435,6 +435,16 @@ def how_deeply_each_treatment_kills() -> str:
                    + ". Two of those matter: the strongest effect in the table is one of them, "
                      "and so is the agent whose quarter of dogs free of disease past two years "
                      "is the only multi-year figure this line has.\n")
+    arrest = ki.agents_whose_figure_is_the_signature_of_an_arrest(0.0852)
+    out.append("**Killing subtracts from the growth rate; arresting multiplies it, and they "
+               "cannot share a term.** This table shows the signature of the confusion: "
+               + "; ".join(f"{r['agent']} at {r['share_of_growth_if_read_as_a_kill']:+.1%} of the "
+                           f"growth rate" for r in arrest["rows"])
+               + ". " + _cap(arrest["the_signature"]) + ". "
+               + _cap(arrest["what_this_line_does_with_them"]) + " An arrest helps at the route "
+                 "and site table, because it lowers the bar every route has to clear, and does "
+                 "nothing at the ten-year question, because the budget stops the drug and the "
+                 "burden is still there. " + _cap(arrest["the_honest_consequence"]) + "\n")
     both = ki.at_both_credits()
     out.append("**Where a distant effect may be credited, and how much of it.** A sibling line "
                "found this quantity inherited as an assumption and load-bearing: halving the "
@@ -661,6 +671,38 @@ def what_our_own_citations_already_held() -> str:
              "disease. One genuine negative did come out of the pass: "
            + _cap(f["one_more_measured_negative"]) + ".\n",
            "The general form, for the next pass: " + _cap(f["the_general_form"]) + "\n"]
+    return "\n".join(out)
+
+
+def does_the_treatment_get_there() -> str:
+    from . import reach as rc
+    f = rc.findings()
+    out = ["The site table has carried an EMPTY reach table since the first commit, with its guard "
+           "in place, because granting reach is how an absent site quietly becomes a closed one. "
+           "It is now filled, and the argument is made once per BARRIER rather than once per drug, "
+           "because that is where the physics sits: a drug in the blood reaches a deposit with its "
+           "own blood supply whatever the drug is. Agents are grouped by how they are delivered, "
+           f"which is what decides which barriers they meet. All {f['cells_declared']} cells are "
+           f"declared across {f['mechanisms']} ways of delivering a treatment, and every granted "
+           "cell carries a written basis naming that row.\n",
+           "**A barrier is not enough on its own, and the first version of this table was wrong "
+           "because of it.** A drug infused into the limb's artery meets the barrier 'open blood "
+           "supply' at the kidney exactly as it does at the limb, so granting it on the barrier "
+           "alone gave that infusion reach to twenty-three sites including the whole abdomen. A "
+           "reach needs both a barrier the treatment can cross AND a territory the delivery goes "
+           "to; with the territory in place the infusion reaches seven. " + rc.WHY_TERRITORY_IS_SEPARATE
+           + "\n",
+           "**What each way of delivering reaches**: "
+           + "; ".join(f"{m}, {n} sites" for m, n in f["reached_by_each"].items()) + ".\n",
+           "**And where the choice of delivery, not the choice of drug, decides the answer.** "
+           + _cap(f["the_finding"]) + " A beam covers one site at a time, so crediting it at a "
+             "site charges an application of its own, with its own anaesthetic and its own harm.\n",
+           "Two entries are measurements in the compartment at issue rather than inferences into "
+           "it, which is what rule 14 asks for: the necrosis read in the resected bone itself "
+           "after cisplatin into the limb artery, and the assay of an inhaled agent in the lung. "
+           "One absence is recorded as an absence rather than as a verdict: no agent on this line "
+           "has a measured concentration behind an intact blood-brain barrier in this species, "
+           "which is not the same as a claim that nothing crosses.\n"]
     return "\n".join(out)
 
 
@@ -904,6 +946,7 @@ def _bodies() -> dict[str, str]:
         "what-our-own-citations-already-held": what_our_own_citations_already_held(),
         "closing-a-route-is-not-clearing-the-tumour": closing_a_route_is_not_clearing_the_tumour(),
         "how-a-closure-will-be-recorded": how_a_closure_will_be_recorded(),
+        "does-the-treatment-get-there": does_the_treatment_get_there(),
         "where-the-operations-own-effect-is-credited":
             where_the_operations_own_effect_is_credited(),
         "candidates": candidates(),

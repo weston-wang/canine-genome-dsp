@@ -328,3 +328,30 @@ def test_the_agent_that_can_be_given_for_ten_years_is_the_one_with_no_kill():
 def test_an_agent_with_no_source_in_days_cannot_be_windowed():
     with pytest.raises(ki.UnknownName, match="no effect source in days"):
         ki.what_the_window_can_buy("metformin")
+
+
+# ---- an arrest is not a kill -------------------------------------------------------------------
+
+def test_an_arrest_multiplies_growth_and_removes_no_cells():
+    out = ki.how_an_arrest_enters(0.0852, 0.35)
+    assert out["growth_under_the_arrest"] == pytest.approx(0.0852 * 0.65)
+    assert out["logs_removed"] == 0.0
+    assert "nothing" in out["what_it_buys_at_ten_years"]
+    with pytest.raises(ki.UnknownName):
+        ki.how_an_arrest_enters(0.0852, 1.0)
+
+
+def test_the_arrest_agents_are_named_and_one_of_them_is_negative():
+    out = ki.agents_whose_figure_is_the_signature_of_an_arrest(0.0852)
+    assert out["rows"]
+    assert out["rows"][0]["negative"]
+    assert out["rows"][0]["agent"].startswith("sirolimus")
+    for r in out["rows"]:
+        assert r["share_of_growth_if_read_as_a_kill"] < 0.10
+        assert r["why_it_is_an_arrest"]
+    assert "eight agents deep" in out["the_honest_consequence"]
+
+
+def test_nothing_is_floored_at_zero_because_that_hides_an_arrest():
+    out = ki.agents_whose_figure_is_the_signature_of_an_arrest(0.0852)
+    assert "floor" in out["what_this_line_does_with_them"]
