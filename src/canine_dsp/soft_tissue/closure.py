@@ -846,10 +846,30 @@ HAZARD_RATIO = "a HAZARD RATIO over a disease-free endpoint"
 SURVIVAL_SHARE = "a SHARE ALIVE at a fixed time"
 NO_MEASURED_READOUT = "no readout of this endpoint exists; carried at no effect"
 PROPORTION_RESPONDED = "a RESPONSE rate: the tumour shrank, which is not a site cleared"
+# The two LABORATORY kinds. Neither is used today: every element in this line takes its effect from
+# a clinical endpoint in dogs. They are declared anyway, because the route that would bring one in
+# is already being offered -- derive an element from a laboratory potency against the free drug
+# level reachable in a dog -- and the two kinds are not interchangeable.
+LAB_CYTOSTATIC = "a LABORATORY concentration that halves PROLIFERATION, a cytostatic endpoint"
+LAB_CYTOTOXIC = "a LABORATORY concentration that KILLS: clonogenic survival or an LC50"
 # The vocabulary is closed on purpose: an unrecognised readout RAISES rather than passing as fine.
 READOUT_KINDS = (PROPORTION_RECURRED, PROPORTION_SPREAD, TIME_RATIO, HAZARD_RATIO, SURVIVAL_SHARE,
-                 NO_MEASURED_READOUT, PROPORTION_RESPONDED)
-FORBIDDEN_READOUTS = (PROPORTION_RESPONDED,)
+                 NO_MEASURED_READOUT, PROPORTION_RESPONDED, LAB_CYTOSTATIC, LAB_CYTOTOXIC)
+FORBIDDEN_READOUTS = (PROPORTION_RESPONDED, LAB_CYTOSTATIC)
+WHY_A_GROWTH_INHIBITION_ASSAY_IS_REFUSED = (
+    "The maximum effect of a cytostatic endpoint is TOTAL ARREST, so an element derived from a "
+    "concentration that halves proliferation cannot clear a compartment however favourable its "
+    "pharmacokinetics are: pushed to its ceiling it holds the tumour still, which is the same thing "
+    "the time-ratio readout can state and no more. A growth-inhibition figure therefore enters here "
+    "at the HOLDING reading and never at the CLEARING one. Only a cytotoxic laboratory endpoint -- "
+    "clonogenic survival or an LC50 -- escapes that ceiling, because its maximum effect is a dead "
+    "cell. Consequence for the one place it could bite in this line: a RADIATION survival curve IS "
+    "clonogenic, so absorbed dose against a dose-versus-kill relation would qualify on readout "
+    "grounds. It is barred for a different reason, which is the budget -- radiation's own serious "
+    "local rate, 0.054, already exceeds the 0.046 of headroom the wound has left once the operation "
+    "and the bed reading are paid, so neither a second course nor an escalated one can be afforded. "
+    "The photodynamic option is admissible on readout grounds for the opposite reason: 7 of 10 dogs "
+    "with no recurrence is an OUTCOME, not a growth-inhibition assay.")
 
 READOUT = {
     "planned_wide_excision": PROPORTION_RECURRED,
@@ -872,6 +892,45 @@ READOUT = {
     "checkpoint_antibody": HAZARD_RATIO,
     "tumour_vessel_vaccine": SURVIVAL_SHARE,
 }
+# ---------------------------------------------------------------------------------------------
+# Every swept share this line reports, with the axis it sweeps, kept apart on purpose.
+# Three axes, and the twelve state counts are not a share at all.
+# ---------------------------------------------------------------------------------------------
+THE_SHARES_AND_THEIR_AXES = {
+    "share_local_closed":
+        "PARAMETER uncertainty on the TUMOUR axis: the share of drawn worlds in which the residual "
+        "probability at this state sits under the threshold. Computed in report.py per state.",
+    "share_distant_closed": "the same, for the blood-borne compartment.",
+    "share_below_threshold":
+        "PARAMETER uncertainty on the TUMOUR axis, per SITE ROW rather than per state: the share of "
+        "drawn worlds in which that row sits under the threshold with the acting elements given.",
+    "share_of_the_space_closed":
+        "PARAMETER uncertainty on the TUMOUR axis, for the one compartment that does not close.",
+    "share_local_below":
+        "PARAMETER uncertainty on the TUMOUR axis, recomputed at each threshold in the sensitivity "
+        "list rather than at 0.038 alone.",
+    "share_distant_below": "the same, for the blood-borne compartment.",
+    "share_of_the_space_inside_the_budget":
+        "PARAMETER uncertainty on the TOXICITY axis: the share of drawn worlds in which every organ "
+        "load stays under 0.33. A DIFFERENT AXIS from the one above, not its other half.",
+    "share_of_the_space_where_the_programme_is_ahead":
+        "PARAMETER uncertainty on the SURVIVAL axis: the share of drawn worlds in which the "
+        "programme is ahead of standard care at that point of the curve.",
+    "the twelve state counts":
+        "NOT a share at all. A discrete verdict per state at the CENTRAL parameter estimate, which "
+        "is what Wes asked for in place of odds. The quantity thresholded is itself a PER-DOG "
+        "probability, so within a world that closes, up to 3.8 per cent of dogs still hold tumour.",
+}
+WHY_THEY_ARE_NEVER_MULTIPLIED = (
+    "Clearing is binary, so the two kinds of uncertainty decompose exactly and a product of them "
+    "describes no world that exists. The parameter draw decides WHETHER A WORLD CLOSES AT ALL; the "
+    "per-dog probability inside it decides WHICH DOGS the operation failed to cure. A third of the "
+    "parameter space times a fifth of the dogs is not a fifteenth of anything. Two further traps "
+    "this line does not fall into and states so it stays that way: the toxicity share and the "
+    "closure share are DIFFERENT AXES rather than two halves of one pair, so they do not multiply "
+    "either; and a share must never be read as the chance for one dog, because a dog is in one "
+    "world, not spread across the parameter space.")
+
 WEAK_READOUTS = (TIME_RATIO, NO_MEASURED_READOUT)
 READOUT_WHY = (
     "A delay is the weakest readout a closure can rest on. Converting a published survival or "
@@ -1103,3 +1162,6 @@ def holding_and_clearing(prog: "Programme", n: int = 4000) -> dict[str, object]:
             "alongside the rest: it fails the toxicity gate at 0.407 against the 0.33 budget. So "
             "this is a gap in the catalogue, not a shortage of dose."),
     }
+
+
+THE_FOUR_SHARES = THE_SHARES_AND_THEIR_AXES   # the earlier name, kept so nothing breaks

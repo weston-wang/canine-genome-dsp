@@ -47,6 +47,18 @@ cuts the share of the swept space inside the budget from 43 per cent to 33. Its 
 ten dogs behind it. Wes's standing preference where margin trades against confidence is confidence,
 so the programme above stands and this one sits beside it for him to overrule.
 
+**The shares and the counts are different kinds of statement, and they are never multiplied.**
+Clearing is binary, so the two uncertainties decompose exactly: a parameter draw decides WHETHER A
+WORLD CLOSES AT ALL, and the per-dog probability inside that world decides WHICH DOGS the operation
+failed to cure. A third of the parameter space times a fifth of the dogs is not a fifteenth of
+anything. Eight swept shares are reported here across THREE axes, tumour, toxicity and survival, and
+a share on one axis is not the other half of a share on another: the 43 per cent inside the toxicity
+budget and the closure shares are different gates. The twelve state counts are not a share at all;
+they are discrete verdicts at the central parameter estimate, which is what was asked for in place of
+odds, and inside a world that closes up to 3.8 per cent of dogs still hold tumour. Each share now
+declares its axis in `closure.THE_SHARES_AND_THEIR_AXES` and a thirteenth guard fails when a new one
+appears undeclared.
+
 **The two numbers every verdict here turns on, on the face of the record.** The threshold for a
 closed compartment is **0.038**, the 95th percentile of 0 recurrences in 49 dogs after a margin taken
 on purpose. The toxicity limit is **0.33, one serious event in three per organ over the whole
@@ -1165,3 +1177,41 @@ space inside the budget falls from 43 per cent to 33. The deciding figure has te
 **Wes has said that where margin trades against confidence he takes confidence, which is what this
 is**, so the recommended programme is unchanged and this sits beside it as the alternative, with the
 trade stated, for him to overrule. The judgement is mine and it is reversible in one line of code.
+
+
+---
+
+## 2026-12-31, what a re-derivation may and may not be built from
+
+**41. A GROWTH-INHIBITION ASSAY CANNOT CARRY A DEPTH OF KILL, and the vocabulary now refuses one.**
+The route offered for putting an agent on an admissible footing was to derive it from a laboratory
+potency against the free drug level reachable in a dog. Another line tried it and landed back at the
+ceiling it started from, for a reason worth carrying: the assay measured the concentration that
+halves PROLIFERATION, a cytostatic endpoint whose maximum effect is TOTAL ARREST. Pushed to its
+ceiling such an agent holds the tumour still, which is exactly what this line's weakest readout, the
+time ratio, already states, and no more. **So a growth-inhibition figure enters at the HOLDING
+reading and never at the CLEARING one.** Only a cytotoxic laboratory endpoint escapes, clonogenic
+survival or an LC50, because its maximum effect is a dead cell. Two laboratory readout kinds are now
+declared, the cytostatic one FORBIDDEN beside the response rate, and `calibration_audit` refuses an
+element wired to it. **No element in this line uses either today**: every one of the nineteen takes
+its effect from a clinical endpoint in dogs, which is why this is a guard written before the fault
+rather than after it.
+
+Two consequences, both already decided elsewhere and stated here so they are not re-opened. A
+RADIATION survival curve IS clonogenic, so absorbed dose against a dose-versus-kill relation would
+qualify on readout grounds; **it is barred for a different reason, the budget** -- radiation's own
+serious local rate of 0.054 already exceeds the 0.046 of headroom the wound has left once the
+operation and the bed reading are paid, so neither a second course nor an escalated one can be
+afforded, and that is arithmetic rather than a judgement. And the photodynamic option is admissible on
+readout grounds for the opposite reason: seven of ten dogs with no recurrence is an OUTCOME, not a
+growth-inhibition assay.
+
+**42. EVERY SWEPT SHARE NOW NAMES THE AXIS IT SWEEPS, and the guard found four that did not.** The
+two kinds of uncertainty in this line decompose exactly, and the defence against multiplying them is
+structural rather than a note. Eight shares are reported across three axes. The guard was written
+expecting to confirm four and it failed on first run, naming `share_below_threshold`,
+`share_local_below`, `share_distant_below` and `share_of_the_space_closed` -- all four on the tumour
+axis, all four undeclared. That is the whole argument for a guard over a comment: the list in hand
+was wrong, and reading it again would not have shown that. One correction of my own while writing it:
+the first version scanned its own module, so its explanatory prose matched as undeclared shares -- a
+guard reading itself, which is the same fault as a guard deciding on wording.

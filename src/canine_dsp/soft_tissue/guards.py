@@ -206,6 +206,47 @@ def whose_measurement_is_each_bound() -> dict[str, object]:
                 "population and runs against the comparator")}
 
 
+def every_share_declares_its_axis() -> dict[str, object]:
+    """Every swept share this line reports must be declared, with the axis it sweeps.
+
+    Why a guard and not a comment. Two kinds of uncertainty live in this line and they decompose
+    EXACTLY, because clearing is binary: a parameter draw decides whether a world closes at all,
+    and the per-dog probability inside that world decides which dogs the operation failed to cure.
+    Multiply them and the result describes no world that exists. The same arithmetic error is
+    available between AXES -- the toxicity share and the closure share are different gates, not two
+    halves of one pair -- so the defence is to make every share name its axis and to fail when a
+    new one appears undeclared. Found by AST over the package, not by reading a list.
+    """
+    import ast as _ast
+    import pathlib as _pl
+    declared = set(cl.THE_SHARES_AND_THEIR_AXES)
+    for key in cl.THE_SHARES_AND_THEIR_AXES:
+        declared.update(part.strip() for part in key.split("/"))
+    found: dict[str, list[str]] = {}
+    here = _pl.Path(__file__).parent
+    for path in sorted(here.glob("*.py")):
+        if path.name == "guards.py":
+            continue            # this guard's own prose names shares; it is not a reporter of them
+        tree = _ast.parse(path.read_text())
+        for node in _ast.walk(tree):
+            if isinstance(node, _ast.Constant) and isinstance(node.value, str):
+                name = node.value
+                if name.startswith("share_") or name.startswith("share of"):
+                    found.setdefault(name, []).append(path.name)
+    undeclared = sorted(k for k in found if k not in declared)
+    if undeclared:
+        raise ValueError(
+            f"these swept shares are reported and not declared in closure.THE_FOUR_SHARES: "
+            f"{undeclared}. A share that does not name its axis is a share somebody will multiply "
+            f"by another one. {cl.WHY_THEY_ARE_NEVER_MULTIPLIED}")
+    return {"declared": sorted(declared), "found_in_the_package": sorted(found),
+            "the_twelve_counts_are_not_a_share": (
+                "the state counts are discrete verdicts at the central parameter estimate, which is "
+                "what was asked for in place of odds; the quantity they threshold is itself a "
+                "per-dog probability, so inside a world that closes up to 3.8 per cent of dogs "
+                "still hold tumour, and that is not an odds statement either")}
+
+
 GUARDS = {
     "audit_grades": ev.audit_grades,
     "entities_are_consumed": ev.entities_are_consumed,
@@ -219,6 +260,7 @@ GUARDS = {
     "elements_change_a_number": elements_change_a_number,
     "sweep_bounds_are_declared": sweep_bounds_are_declared,
     "whose_measurement_is_each_bound": whose_measurement_is_each_bound,
+    "every_share_declares_its_axis": every_share_declares_its_axis,
 }
 
 WHAT_EACH_ONE_REFUSES = {
@@ -235,6 +277,9 @@ WHAT_EACH_ONE_REFUSES = {
     "sweep_bounds_are_declared": "a sweep whose bounds are typed numbers instead of a named range",
     "whose_measurement_is_each_bound": "a declared range that does not say whose measurement each "
                                        "end is, or whether it is nobody's",
+    "every_share_declares_its_axis": "a swept share that does not name the axis it sweeps, which is "
+                                     "how a parameter share and a per-dog probability end up "
+                                     "multiplied into a number describing no world",
 }
 
 

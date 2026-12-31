@@ -1149,3 +1149,51 @@ def test_the_electrical_agent_cannot_be_re_derived_out_of_its_budget_problem():
     assert rate.k / rate.n > 2.5 * headroom, (
         "its measured dehiscence rate is about three times the headroom the wound has left, so it "
         "is not a rounding question")
+
+
+def test_a_growth_inhibition_assay_cannot_carry_a_depth_of_kill():
+    """A cytostatic laboratory endpoint is refused; a cytotoxic one is not.
+
+    The maximum effect of a concentration that halves proliferation is total arrest, so an element
+    derived from one cannot clear a compartment however good its pharmacokinetics are: at its
+    ceiling it holds the tumour still, which is what the time-ratio readout already says. Only
+    clonogenic survival or an LC50 escapes that ceiling. No element uses either today; the kinds
+    are declared because the route that would bring one in is live.
+    """
+    assert cl.LAB_CYTOSTATIC in cl.FORBIDDEN_READOUTS
+    assert cl.LAB_CYTOTOXIC in cl.READOUT_KINDS
+    assert cl.LAB_CYTOTOXIC not in cl.FORBIDDEN_READOUTS
+    assert "TOTAL ARREST" in cl.WHY_A_GROWTH_INHIBITION_ASSAY_IS_REFUSED
+    # today every element takes its effect from a clinical endpoint in dogs
+    assert not [k for k, v in cl.READOUT.items() if v in (cl.LAB_CYTOSTATIC, cl.LAB_CYTOTOXIC)]
+    # and wiring one in raises, while the cytotoxic kind does not
+    with _patched(cl.READOUT, "definitive_radiation", cl.LAB_CYTOSTATIC):
+        with pytest.raises(ValueError, match="response rate|depth of kill"):
+            cl.calibration_audit()
+    with _patched(cl.READOUT, "definitive_radiation", cl.LAB_CYTOTOXIC):
+        cl.calibration_audit()
+
+
+def test_every_swept_share_names_its_axis_and_an_undeclared_one_raises():
+    """The two kinds of uncertainty decompose exactly, so no share may go undeclared.
+
+    Clearing is binary: the parameter draw decides whether a world closes at all, the per-dog
+    probability inside it decides which dogs the operation failed to cure, and their product
+    describes no world. The same error is available between axes, since the toxicity share and the
+    closure share are different gates rather than two halves of one pair. The guard found four
+    undeclared shares when it was first run, which is why it is a guard and not a comment.
+    """
+    out = gd.every_share_declares_its_axis()
+    assert len(out["found_in_the_package"]) >= 8
+    axes = " ".join(cl.THE_SHARES_AND_THEIR_AXES.values())
+    assert "TUMOUR axis" in axes and "TOXICITY axis" in axes and "SURVIVAL axis" in axes
+    assert "not a share at all" in axes.lower(), "the state counts are a verdict, not a share"
+    kept = dict(cl.THE_SHARES_AND_THEIR_AXES)
+    try:
+        cl.THE_SHARES_AND_THEIR_AXES.pop("share_of_the_space_inside_the_budget")
+        with pytest.raises(ValueError, match="does not name its axis"):
+            gd.every_share_declares_its_axis()
+    finally:
+        cl.THE_SHARES_AND_THEIR_AXES.clear()
+        cl.THE_SHARES_AND_THEIR_AXES.update(kept)
+    gd.every_share_declares_its_axis()
