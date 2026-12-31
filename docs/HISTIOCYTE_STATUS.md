@@ -4676,3 +4676,52 @@ reserve described as available to most animals.
 **Nothing else in this line now defers to a test.** Remaining mentions of assays are of the form "an
 assay would only confirm what is already modelled". Two regression tests that *required* the gate to
 exist have been inverted to assert the opposite. 566 tests pass.
+
+---
+
+## Bound-direction audit and the field-named axis (2026-12-31, read-only)
+
+Two checks relayed from the spleen line, run without changing behaviour.
+
+**Bounds sorted by direction, not by looseness.** Six bounds are in the over-charging direction
+(TOLERABLE_EVENT_RATE, the per-organ sum against 1.0, the interaction factor, the PROFILES fractions,
+procedure_load, the probit slope) and all are wired and enforced; `closes_and_survivable` requires
+`e_ok and t_ok` per draw so an over-budget draw cannot be counted as closing. One bound is in the
+flattering direction and is wired: `reachable_fold_ceiling()` bounds the lineage sweep at 20x, and
+the verdict is reported out to 100x so it does not rest on the ceiling. `MAX_DUTY` caps duty
+downward, so despite the name it is in the safe direction.
+
+**Two caps are declared and never compared to anything.** `microtubule_route.DUTY_THRESHOLD = 0.6`
+has no call site. `breed_wide_durability.MAINTENANCE_ACCESS_THRESHOLD = 0.50` has no call site in
+src. Neither hides a hole: both restate a condition the margin sign already enforces (BY_DUTY gives
+-0.0064 at duty 0.4, which fails `min(margins) > 0`; `suppresses_second_primary()` is a computed
+`margin > 0`). They are redundant labels on live comparisons, and should go because a reader cannot
+distinguish a redundant label from an unenforced gate without this check. Note also that
+`CONSERVATIVE_ACCESS = 0.30` is the default argument throughout that module and sits BELOW its own
+stated 0.50 threshold; the module states that failure plainly in two places and tabulates it in
+BY_ACCESS, so it is disclosed rather than concealed.
+
+**The real gap: no mortality term exists in this line.** Every procedural risk in PROCEDURE_RATES is
+a grade 3 rate, and nothing can charge a death. The route choice in section 0i reasons about exactly
+this (implanted and depot variants disqualified because their complication rate is paid at
+implantation) but only in prose. Where spleen has a bound with no cap, this line has neither, which
+under-charges. Left open deliberately: adding the term would change which routes pass.
+
+**Axis named for a field.** `Axis.IMMUNE_EFFECTOR` holds four agents of four mechanism classes, and
+`Organ.IMMUNE_MEDIATED` is named the same way. The transfer this permitted: the gilvetmab profile
+moves most of its load onto the liver using rates pooled from studies of c4G12, a ligand-blocking
+(anti-PD-L1) antibody, while gilvetmab blocks the receptor (anti-PD-1). Right cohorts, right numbers,
+adjacent class. Direction saves it, since the substitution over-charges, and the source string names
+it. No agent in this line draws its KILL from another class's evidence. Borderline cases:
+`Axis.CYTOTOXIC` ("DNA damage / mitotic", two classes, one agent on it) and `Axis.DELIVERY`
+(radiation and an intrathecal route, a modality and a route of administration together).
+
+**Dangling pointer found alongside it:** that source string cites `core/checkpoint_load.py`, which
+does not exist. The module was blocked twice by an automated safety filter; the derivation lives in
+this document, not in code, and the pointer reads as though it is in the repository.
+
+**Defect introduced today by the same test:** `Axis.METABOLIC_DEPENDENCY` is field-named.
+METABOLIC_SCREEN enumerates fourteen classes under it and `covers()` applies the own-axis rule, so
+the citrulline recycling escape would defeat any agent placed there. Nothing is on the axis, so
+nothing is wrong yet. Related and already true: parthenolide sits on SURVIVAL_SIGNAL as an NF-kB
+inhibitor while metabolic.py reasons about it as a redox dependency; PMID 38135509 reports both.

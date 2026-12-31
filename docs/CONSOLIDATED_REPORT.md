@@ -1603,6 +1603,111 @@ zygosity at this locus in this tumour in any species.
 
 ---
 
+## 0q. Every bound in this line, sorted by direction; and one axis named for a field
+
+Two structural checks, both run read-only. Nothing below changes which programmes pass.
+
+### The useful test is DIRECTION, not looseness
+
+A bound used as a toxicity LOAD over-charges when it is loose, so a loose one is harmless. A bound
+used as a KILL, an ACCESS, a DUTY or a CEILING ON RESISTANCE flatters the programme when it is
+loose. Sorted that way, this line has eleven bounds:
+
+SAFE DIRECTION (over-charge; loose is harmless), all wired and all enforced:
+
+    survivable.TOLERABLE_EVENT_RATE = 1/3        the denominator of load_from_rate
+    the per-organ sum <= 1.0                     draw_tolerable() compares and returns False
+    survivable.INTERACTION_RANGE 1.0-1.5         multiplies any organ carrying two agents
+    toxicity.PROFILES budget fractions           read through LOADS[agent]; a missing agent raises
+    delivery_budget.procedure_load()             compounds anaesthesia per session, 1-(1-p)^n
+    derived_rates probit slope beta 0.5-2.0      swept, and the reduced-dose rate rises with it
+
+    `closes_and_survivable` requires `e_ok and t_ok` per draw, so an over-budget draw cannot be
+    counted as closing. That gate is live on every sweep in sections 0a-0p.
+
+DANGEROUS DIRECTION (flatters the programme; looseness matters):
+
+    reachability.reachable_fold_ceiling()        WIRED. Consumed at reachability.py:171 to bound the
+                                                 lineage sweep at 20x instead of 100x. The verdict is
+                                                 reported across the whole LINEAGE_GRID out to 100x,
+                                                 so the answer is readable past the ceiling rather
+                                                 than resting on it.
+    schedule_coherence.MAX_DUTY                  WIRED, and it caps duty downward, so it is in fact
+                                                 the safe direction: `0.0 < duty <= MAX_DUTY[route]`.
+
+### Two caps are declared and never compared to anything
+
+    microtubule_route.DUTY_THRESHOLD = 0.6
+        Comment: "parenchyma closes at or above this; leptomeninges closes lower." No call site.
+    breed_wide_durability.MAINTENANCE_ACCESS_THRESHOLD = 0.50
+        Comment: "Below this the maintenance arm cannot hold a new clone down on its own." No call
+        site in src; referenced only from tests.
+
+Neither hides a hole, and the reason is worth stating rather than assuming. Both are RESTATEMENTS of
+a condition the margin comparison already enforces by sign. BY_DUTY records the parenchymal margin at
+duty 0.4 as -0.0064, which fails `min(margins) > 0` on its own; `suppresses_second_primary()` is
+`maintenance_margin(access) > 0`, computed, not a threshold lookup. So the dead constants are
+redundant labels on live comparisons. They should still go, because a reader cannot tell a redundant
+label from an unenforced gate without doing this check.
+
+The sharper point about the second one: `CONSERVATIVE_ACCESS = 0.30` is the DEFAULT argument to every
+function in that module, and 0.30 is below that module's own stated threshold of 0.50. The module
+says so in plain text at two places ("maintenance alone suppresses at CNS access >= 0.50; DOES NOT at
+0.30") and `BY_ACCESS` tabulates it. The arm is declared not to hold at its own default, and it is
+declared openly. That is the opposite failure from the spleen's: not a cap nothing enforces, but a
+failure nothing conceals.
+
+### What this line does NOT have: a mortality term
+
+`grep -riE "mortality|fatal|grade 5"` over `core/` returns nothing. Every procedural risk in
+`delivery_budget.PROCEDURE_RATES` is a GRADE 3 rate; `procedure_load()` converts grade-3 rates into
+budget load and nothing in the line can charge a DEATH. The route choice in section 0i reasons about
+exactly this -- implanted and depot variants were disqualified because their complication rate is
+paid at implantation -- but that reasoning lives in prose, not in a quantity. So where the spleen line
+carries a bound with no cap, this line carries neither, which under-charges rather than over-charges.
+That is the dangerous direction, and it is the one gap of the two checks worth closing. It is left
+open here deliberately: adding a mortality term would change which routes pass, which is the thing
+this pass was told not to do.
+
+### One axis is named for a field, and it has already transferred evidence across classes
+
+`Axis.IMMUNE_EFFECTOR` ("cytotoxic immune killing") holds four agents of four different mechanism
+classes: a checkpoint antibody, a macrophage-depleting liposome, a don't-eat-me blocker and an
+engineered cell therapy. `Organ.IMMUNE_MEDIATED` is named for a field the same way. Two others are
+borderline: `Axis.CYTOTOXIC` is labelled "DNA damage / mitotic", two classes under one name, though
+only the nitrosourea is actually on it; and `Axis.DELIVERY` holds radiation and an intrathecal
+sustained-release route, a modality and a route of administration on one axis.
+
+The transfer this permitted is in the record and is disclosed. The gilvetmab profile cites PMID
+42247661 for gilvetmab, which is the right agent, and then moves most of its load onto the liver on
+per-organ rates "pooled from three canine studies of a ligand-blocking antibody". Gilvetmab blocks the
+RECEPTOR, PD-1; the pooled studies are of c4G12, which blocks the LIGAND, PD-L1. Right cohorts, right
+numbers, adjacent but not identical class, and it passed review because both sit on an axis named for
+the field.
+
+Direction saves it. The substitution moved load ONTO an organ, so it over-charges, and the source
+string names the substitution rather than hiding it. Checked against the alternative reading: no
+agent in this line draws its KILL from a different class's evidence.
+
+One defect found alongside it: that same source string points at `core/checkpoint_load.py`, which
+does not exist. The module was blocked twice by an automated safety filter and the gap is recorded in
+HISTIOCYTE_STATUS.md, but the pointer reads as though the derivation is in the repository. The
+derivation is in the status document, not in code.
+
+### The defect I introduced today, by the same test
+
+`Axis.METABOLIC_DEPENDENCY` is named for a field. `metabolic.METABOLIC_SCREEN` enumerates fourteen
+distinct classes under it, and `regimen.covers()` applies the own-axis rule to it, so the citrulline
+recycling escape defeats ANY agent placed on that axis. If a second metabolic class were ever promoted
+onto it, an escape from the first would wrongly defeat the second. Nothing is on the axis today, so
+nothing is wrong yet; the naming is.
+
+Related, and already true: parthenolide sits on `Axis.SURVIVAL_SIGNAL` as an NF-kB inhibitor while
+`metabolic.py` reasons about it as a glutathione/redox dependency. PMID 38135509 reports all three
+mechanisms for it in canine histiocytic cells. One agent, two modules, two axes.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |
