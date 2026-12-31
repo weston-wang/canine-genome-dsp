@@ -5330,3 +5330,30 @@ hold; the other says the rate scales with growth in a clearance. Both hold at on
 say early detection helps only a clearing programme, and helps it less here than one would expect,
 because the same slow growth that makes the burden small makes every kill small. That is why the
 figure is reported as a range across growth strata rather than as one number.
+
+### Correction: the guards were enforcing the barred reasoning (2026-12-31)
+
+My earlier report that nothing moved because every struck statement was prose was true of the
+arithmetic and **silent about the test suite**. Four guards in `tests/test_hsa_escape_audit.py` were
+asserting the barred reasoning itself, and all four passed before, during and after the ruling was
+applied. A wrong number announces itself by breaking a test; a barred line of reasoning does not,
+because the suite was written to enforce the conclusion it produced.
+
+What they asserted: that remaining natural lifespan is under three years for every breed and under one
+for the German Shepherd — the dog having little time left, as a finding; that early detection makes
+the goal "reachable rather than unreachable", where the assertion was sound monotonicity but the
+**name** carried the claim; and that the word "EASIER" appears in the route's own record, which is the
+barred conclusion written as a guard that would have failed had anyone withdrawn it. That last one
+actively defended the reasoning against repair.
+
+Repaired: the function's arithmetic is still tested, because the function is uncalled and that is now
+the correct state. The conclusion assertions are replaced by one asserting the withdrawal, so the
+guard enforces the ruling rather than the reasoning it struck. **The reusable rule: after any ruling,
+grep the guards for assertions encoding the conclusion just barred, not only the prose, and include
+test names.** It is the only check that finds this class, because the suite stays green by
+construction.
+
+**And the 1.9 years needs no restatement.** `cause_deleted_gain` reports both quantities and always
+did: 0.34 years is the population return, and **2.26 mean / 1.90 median is the years this cancer takes
+from the dogs it kills** — already the restated form, so there is no demotion-by-competing-risk to
+undo here. It remains a floor for the separate reason recorded in `other_cause_median_inversion`.

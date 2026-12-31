@@ -133,3 +133,64 @@ def what_moves_in_the_numbers() -> dict:
                              "caller is what made that true, and it is now the right state rather "
                              "than the defect it was filed as.",
     }
+
+
+# -------------------------------------------------------------------------------------------------
+# THE EXCEPTION TO "NOTHING MOVED". Grep the GUARDS, not only the prose.
+# -------------------------------------------------------------------------------------------------
+
+THE_GUARDS_WERE_ENFORCING_THE_BARRED_REASONING = {
+    "the_warning_from_the_mammary_line": "a ruling leaves every test green, which makes it more "
+                                         "dangerous than a correction. A wrong NUMBER announces "
+                                         "itself by breaking a test; A BARRED LINE OF REASONING DOES "
+                                         "NOT, because the suite was written to enforce the "
+                                         "conclusion it produced.",
+
+    "my_first_report_was_right_about_the_numbers_and_silent_about_this": (
+        "I reported that nothing moved because every struck statement was prose. True of the "
+        "arithmetic, and it did not cover the guards. FOUR TESTS IN tests/test_hsa_escape_audit.py "
+        "WERE ASSERTING THE BARRED REASONING ITSELF, and all four passed before, during and after "
+        "the ruling was applied."),
+
+    "what_they_asserted": {
+        "test_remaining_lifespan_is_short_or_negative_at_the_observed_age_at_diagnosis":
+            "asserted remaining_natural_lifespan(breed) < 3.0 for every breed -- i.e. that the dog "
+            "has little time left, as a FINDING.",
+        "test_the_german_shepherd_is_already_past_median_lifespan_at_diagnosis":
+            "asserted < 1.0 for one breed. The same claim, sharper.",
+        "test_early_detection_makes_the_goal_reachable_rather_than_unreachable":
+            "the ASSERTION was sound monotonicity; THE NAME encoded that the goal is unreachable "
+            "without early detection. A test name is part of the record a reader sees first.",
+        "test_the_scoping_finding_makes_the_goal_easier_and_says_so":
+            "asserted that the word EASIER appears in the route's own record. THE BARRED CONCLUSION "
+            "WRITTEN AS A GUARD, which would have failed if anyone withdrew it -- i.e. the guard "
+            "actively defended the reasoning against repair.",
+    },
+
+    "the_repair": "the function's ARITHMETIC is still tested (it returns breed median minus age, a "
+                  "lead adds exactly the lead, an unknown breed raises) because the function is "
+                  "uncalled and that is now the correct state. The conclusion assertions are "
+                  "replaced by one that asserts the WITHDRAWAL, so the guard enforces the ruling "
+                  "rather than the reasoning the ruling struck.",
+
+    "the_reusable_rule": "AFTER ANY RULING, GREP THE GUARDS FOR ASSERTIONS ENCODING THE CONCLUSION "
+                         "THAT WAS JUST BARRED, NOT ONLY THE PROSE. Include test NAMES. It is cheap "
+                         "and it is the only check that finds this class, because the suite stays "
+                         "green by construction.",
+}
+
+A_NOTE_ON_WHICH_QUANTITY_THE_1_9_YEARS_IS = {
+    "the_cross_line_expectation": "the mammary line restated its competing-risk term from 'how long "
+                                  "the dog would otherwise live' to 'the years the cancer itself "
+                                  "takes', which reversed its ranking of strata, and expected this "
+                                  "line's 1.9 years to grow for the same reason.",
+    "it_does_not_grow_here_because_it_is_already_that_quantity": (
+        "cause_deleted_gain reports BOTH and always did. 'mean_years_returned_per_DOG_in_the_breed' "
+        "is 0.34 -- the population return. 'mean_years_returned_per_DOG_IT_WOULD_HAVE_KILLED' is "
+        "2.26, median 1.90 -- THE YEARS THE CANCER TAKES FROM THE DOGS IT KILLS, which is the "
+        "restated quantity. The 1.9 figure quoted to Wes is the second one, so there is no "
+        "demotion-by-competing-risk to undo here."),
+    "and_the_direction_that_remains": "the 1.90 is still a FLOOR, for the separate reason recorded in "
+                                      "other_cause_median_inversion: the other-cause median is an "
+                                      "all-cause median that still contains this tumour.",
+}

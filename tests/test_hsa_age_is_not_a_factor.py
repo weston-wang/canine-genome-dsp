@@ -31,3 +31,25 @@ def test_the_one_remaining_age_derived_input_is_named_not_hidden():
     assert "BETTER" in row["why_it_is_not_what_Wes_barred"]
     assert "FLATTERS US IS EXACTLY THE TERM TO" in row["DELIBERATELY KEPT, NOT AN OVERSIGHT"]
     assert "what_striking_it_would_cost" in row
+
+
+def test_the_guard_census_records_the_four_tests_that_enforced_the_barred_reasoning():
+    g = A.THE_GUARDS_WERE_ENFORCING_THE_BARRED_REASONING
+    assert len(g["what_they_asserted"]) == 4
+    assert "GREP THE GUARDS" in g["the_reusable_rule"]
+
+
+def test_no_guard_asserts_the_goal_is_easier_any_more():
+    import pathlib
+    t = pathlib.Path(__file__).parent / "test_hsa_escape_audit.py"
+    src = t.read_text()
+    assert 'assert "EASIER" in does' not in src
+    assert "test_the_route_is_superseded_and_no_guard_asserts_the_goal_is_easier" in src
+
+
+def test_the_1_9_years_is_the_per_killed_dog_quantity_not_the_population_one():
+    from canine_dsp import hsa_cause_deleted_lifespan as L
+    r = L.cause_deleted_gain(n=40_000)
+    assert r["median_years_returned_per_dog_it_would_have_killed"] > r[
+        "mean_years_returned_per_DOG_in_the_breed"]
+    assert 1.5 < r["median_years_returned_per_dog_it_would_have_killed"] < 3.0

@@ -107,27 +107,39 @@ def test_the_ten_year_booster_claim_is_marked_unevidenced():
 # Route 11 -- the endpoint.
 # =================================================================================================
 
-def test_remaining_lifespan_is_short_or_negative_at_the_observed_age_at_diagnosis():
-    for breed in audit.BREED_MEDIAN_LIFESPAN_YEARS:
-        assert audit.remaining_natural_lifespan(breed) < 3.0
+# REWRITTEN 2026-12-31, and this is the exception to "nothing moved, every struck statement was
+# prose". FOUR GUARDS HERE WERE ASSERTING THE BARRED REASONING ITSELF, and the suite stayed green
+# throughout, because a test written to enforce a conclusion cannot detect that the conclusion has
+# been withdrawn. A wrong NUMBER announces itself by breaking a test; A BARRED LINE OF REASONING
+# DOES NOT. The three that asserted the dog has little time left, and the one that asserted the
+# record says the goal is "EASIER", are replaced below. What is kept is the function's ARITHMETIC,
+# because the function itself is uncalled and that is now the correct state.
+
+def test_the_lifespan_function_still_computes_what_it_claims_to():
+    """Arithmetic only. No assertion that the remaining span is short, which is the barred form."""
+    for breed, median in audit.BREED_MEDIAN_LIFESPAN_YEARS.items():
+        assert audit.remaining_natural_lifespan(breed) == pytest.approx(
+            median - audit.MEAN_AGE_AT_DIAGNOSIS_YEARS)
 
 
-def test_the_german_shepherd_is_already_past_median_lifespan_at_diagnosis():
-    assert audit.remaining_natural_lifespan("German Shepherd Dog") < 1.0
-
-
-def test_early_detection_makes_the_goal_reachable_rather_than_unreachable():
-    lo, hi = audit.EARLY_DETECTION_LEAD_YEARS
+def test_a_lead_time_increases_the_remaining_span_by_exactly_the_lead():
+    _, hi = audit.EARLY_DETECTION_LEAD_YEARS
     for breed in audit.BREED_MEDIAN_LIFESPAN_YEARS:
         assert (audit.remaining_natural_lifespan(breed, lead_time_years=hi)
-                > audit.remaining_natural_lifespan(breed))
+                - audit.remaining_natural_lifespan(breed)) == pytest.approx(hi)
 
 
-def test_the_scoping_finding_makes_the_goal_easier_and_says_so():
-    does = audit.ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE["what_it_DOES_mean"]
-    assert "EASIER" in does
-    assert "conservative" in audit.ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE[
-        "what_this_does_NOT_mean"].lower()
+def test_the_route_is_superseded_and_no_guard_asserts_the_goal_is_easier():
+    """The replacement for test_the_scoping_finding_makes_the_goal_easier_and_says_so.
+
+    That test asserted the word EASIER was present in the record -- the barred conclusion written as
+    a guard. It now asserts the withdrawal instead, so the guard enforces the ruling rather than the
+    reasoning the ruling struck.
+    """
+    route = audit.ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE
+    assert "SUPERSEDED" in route
+    assert "age is not a factor in the search" in route["SUPERSEDED"]
+    assert "WITHDRAWN" in route["what_it_DOES_mean"]
 
 
 def test_remaining_lifespan_rejects_an_unknown_breed_and_a_negative_lead():
