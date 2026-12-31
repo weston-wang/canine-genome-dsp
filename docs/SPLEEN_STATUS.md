@@ -4230,3 +4230,50 @@ reporting filter over a census this line wrote **about** its priors, reading no 
 entering no margin, so re-grading any row leaves every output byte-identical. Count 3 → 4 → 5, each
 addition audited and each still a tally or a filter. The guard behaving this way — catching new code
 written hours after it — is the thing the earlier sweeps could not do.
+
+---
+
+## A survival delay converted into a kill rate, which reframes this line's decisive item (2026-12-31)
+
+From the mammary line. **Converting a published survival time into a kill rate yields a number
+mathematically below growth, however good the trial, because a tumour that killed the dog later still
+grew.** Their whole catalogue reaches 0.43 against a bar of 1.33 for that reason alone. Module
+`hsa_delay_to_kill`, 6 tests.
+
+**The theorem holds here too, and the escape is an attribution choice.** Starting from the same
+hazard-ratio distribution and the same control median:
+
+| the measured gain attributed to | median kill, as a multiple of growth | share at or above growth |
+|---|---|---|
+| the 56-day dosing window plus swept persistence (what `hsa_horizon` consumes) | 1.229 | **0.565** |
+| the survival span (the mammary line's conversion) | 0.552 | **0.000** (largest value anywhere: 0.92) |
+
+**So 43.5% of the space sits below growth on this line's own attribution — and that is the share it
+has been calling the corner.** The corner is therefore not an information gap about how strong the
+agent is. **It is the share of the space in which two attributions of the same measured gain
+disagree**, and under the pessimistic attribution no share of the space closes on this agent at all.
+
+Neither attribution is free: the window assumes the whole gain is bought while the drug is present;
+the span assumes the tumour grew at a reduced rate throughout, which is what a delay with no clearance
+readout looks like. **The back-test is the tiebreaker and it lands between them** — at the trial's own
+eight-week course the model delivers 1.41 of the 2.23 the trial's centre implies.
+
+**The better statement of C2 is therefore not "is the activator as strong as its trial measured" but
+"does a survival gain measured in 32 dogs license a kill rate at all".** The second question has a
+decidable answer and the first does not. And it is not a request for a measurement: the line already
+reports the verdict with the activator removed entirely, where the deciding clone still shrinks at
++0.568 on the other agents, which is the honest treatment of an unquantifiable component.
+
+### Zeros standing in for missing estimates
+
+The relay's second finding: a cure fraction set to zero in three of five stages because a curve would
+not fit, which made that model predict 78% recurrence against 76 of 350 measured. **A zero is a claim
+like any other.** Five zeros censused here. Four are not stand-ins: the two zero-death counts enter
+through a Beta posterior at about 2%, the additivity floor is a swept end of a coherent biological
+state, the zero shadow prices are computed by the solver, and **the bone residual — the case the relay
+asked about — is swept 0 to 10% rather than set to zero, with the cell deliberately left partially
+closed because the share is unmeasured.** That is already the right shape: an unmeasured share became
+a prior and the mark records the uncertainty instead of resolving it.
+
+**One genuine instance, and it was found and fixed earlier tonight by a different relay:** palliative
+bone radiotherapy's harm was charged at zero because the row did not exist.
