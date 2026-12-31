@@ -82,6 +82,9 @@ DECLARED: dict[str, str] = {
     "the_objective_cannot_see_depth.offer_a_depth_agent.extra_window_days": "as above, for a window",
     "the_objective_cannot_see_depth.offer_a_depth_agent.cost": "the same size as "
         "optimise.SESSION_TIE_BREAK, so the probe is no more penalised than a sonication",
+    "full_ledger.margin_with_potency_penalty.mebendazole_share": "1.0 is the model as it stood; "
+        "the share of that agent's kill counted as cells lost is swept by the callers over the "
+        "measured maximum-effect bounds, never left at the default in a verdict that turns on it",
     # robustness shares, which must never meet an outcome share
     "optimise.optimise_chance_constrained.required": "a share of the PRIOR the optimiser must satisfy, "
         "i.e. a robustness constraint. Already found once to have been published as though it were an "

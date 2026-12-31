@@ -41,8 +41,13 @@ ROUTE = "transcranial focused ultrasound, volumetric, no implant"
 
 
 def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
-                                mar_access: float | None = None) -> float:
-    """Central-estimate worst margin with the target's IC50 raised by `fold`."""
+                                mar_access: float | None = None,
+                                mebendazole_share: float = 1.0) -> float:
+    """Central-estimate worst margin with the target's IC50 raised by `fold`.
+
+    `mebendazole_share` is the share of that agent's kill counted as cells lost; 1.0 is the model
+    as it stood. See the_objective_cannot_see_depth.SHARE_OF_MEBENDAZOLE_KILL_THAT_IS_CELLS_LOST.
+    """
     route = db.ROUTES_BY_NAME[ROUTE]
     # SITE-SPECIFIC since 2026-12-31. This read the PARENCHYMAL gain for both brain compartments,
     # which gave a transcranial beam its full tissue gain in the spinal fluid: worth +0.100/day, and
@@ -71,7 +76,7 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * fold
     _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
     csf = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * gain
-    kill += math.log(1 + csf * csf_to_tissue / ic50) / 3.0
+    kill += mebendazole_share * math.log(1 + csf * csf_to_tissue / ic50) / 3.0
     from . import buildable as bl
     return min(bl._margins(site, kill, 0.0, cat.GROWTH_PER_DAY, 1.0))
 

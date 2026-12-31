@@ -1,0 +1,143 @@
+"""Put the plain-language then-and-now account at the top of the published flow page.
+
+The page as published at 17:23 UTC on 31 December is kept whole underneath, marked superseded, so
+the comparison lives in one place. Run:
+
+    PYTHONPATH=src python3 tools/histiocyte_then_now.py docs/flow/published_2026-12-31_1723.html out.html
+"""
+from __future__ import annotations
+
+import html
+import sys
+
+from canine_dsp.core import escape_by_escape as x
+
+
+def e(s) -> str:
+    return html.escape(str(s))
+
+
+CSS = """
+.now{border-left:6px solid var(--accent)} .tag{display:inline-block;font-family:var(--mono);font-size:11.5px;
+padding:2px 7px;border-radius:5px;border:1px solid var(--line);margin-right:6px}
+.tag.zero{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+.tag.if{color:var(--gate);border-color:var(--gate);background:var(--gate-bg)}
+.tag.open{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
+.tag.na{color:var(--muted)}
+.esc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;
+flex-direction:column;gap:6px}
+.esc dl{margin:0;display:grid;grid-template-columns:minmax(92px,150px) 1fr;gap:4px 12px;font-size:13.5px}
+.esc dt{color:var(--muted);font-weight:600} .esc dd{margin:0}
+.esc .was{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.old{opacity:.86} .oldbanner{background:var(--warn-bg);border:1px solid var(--warn);color:var(--ink);
+border-radius:10px;padding:12px 16px}
+@media (max-width:560px){.esc dl{grid-template-columns:1fr}.esc dt{margin-top:4px}}
+"""
+
+TAG = {x.ZERO: ("zero", "Reaches zero"), x.ZERO_IF: ("if", "Depends on one unknown"),
+       x.OPEN: ("open", "Open"), x.NOT_A_CLOSURE: ("na", "Does not apply"),
+       x.NOT_SHOWN: ("na", "Not shown to happen"), x.CONDITIONAL: ("na", "Rare reserve only")}
+
+
+def cell(r: dict) -> str:
+    if r["zero"]:
+        d = f", day {r['day']:.0f}" if "day" in r else ""
+        return f'<td class="ok">reaches zero{d}</td>'
+    return f'<td class="open">{r["short"]:.0%} short</td>'
+
+
+def render() -> str:
+    s = x.summary()
+    now = s["what_the_rows_read_now"]
+    places = "".join(
+        f"<tr><td><b>{e(p['place'])}</b></td><td>{e(p['then'])}</td>" + "".join(cell(r) for r in p["rows"]) + "</tr>"
+        for p in x.by_place())
+    places += ("<tr><td><b>Bone marrow</b></td><td>open by drugs; closed by transplant</td>"
+               '<td class="open" colspan="3">open: no drug in hand spares the marrow, and the transplant '
+               "is not shown to finish the job</td></tr>"
+               "<tr><td><b>Inside the retina</b></td><td>not shown to be occupied</td>"
+               '<td class="na" colspan="3">unchanged: this cancer has not been reported there in dogs</td></tr>'
+               "<tr><td><b>Testis</b></td><td>not applicable</td>"
+               '<td class="na" colspan="3">unchanged: the patient is neutered</td></tr>')
+    causes = "".join(f"<li><b>{n} rows:</b> {e(c)}.</li>"
+                     for c, n in sorted(s["by_cause"].items(), key=lambda kv: -kv[1]))
+    cards = []
+    for i, en in enumerate(x.entries(), 1):
+        cls, label = TAG[en.now]
+        cards.append(
+            f'<div class="esc"><h4>{i}. {e(en.name)}</h4>'
+            f'<div><span class="tag {cls}">{e(label)}</span>'
+            f'<span class="tag na">{"unchanged" if en.cause == x.UNCHANGED else "changed"}</span></div>'
+            f"<dl><dt>What the cancer does</dt><dd>{e(en.what)}</dd>"
+            f'<dt>On the earlier page</dt><dd><span class="was">{e(en.then)}</span> {e(en.rested_on)}</dd>'
+            f"<dt>Now</dt><dd>{e(en.now_says)}</dd>"
+            f"<dt>Why it changed</dt><dd>{e(en.why)}</dd>"
+            f"<dt>Remaining gap</dt><dd>{e(en.gap)}</dd>"
+            f"<dt>Kind of problem</dt><dd>{e(en.kind)}</dd></dl></div>")
+    return f"""
+<section>
+  <span class="kicker">Now</span>
+  <h2>Every escape, then and now, in plain language</h2>
+  <p class="verdict now lede"><b>The bar changed, and that is the reason most rows changed.</b> The earlier page called a
+  route closed when the drugs out-paced the cancer's growth while they were being given. A route now counts as closed only
+  if the last cancer cell at that place dies before the course ends, counting only drugs measured to kill cells rather than
+  stop or shrink them, in a dog that survives the treatment. Holding the cancer still earns nothing.</p>
+  <p class="sub" style="margin-top:12px"><b>Two things the whole answer turns on.</b> First, the main drug (mebendazole)
+  jams cells mid-division; some of those cells die and some only stop. Published work puts the share that die between
+  58% and 82%, and the brain-tissue rows reach zero only if it is at least <b>{s['share_needed_for_brain_tissue']:.0%}</b>.
+  Second, outside the brain the same two drugs fall short everywhere, by a little in soft organs and joints and by a lot in
+  bone and the eye, and the bone marrow has no drug answer at all.</p>
+  <div class="tally">
+    <div><b>{now.get(x.ZERO, 0)}</b><span>rows reach zero on every reading</span></div>
+    <div class="g"><b>{now.get(x.ZERO_IF, 0)}</b><span>rows reach zero or not, depending on that one share</span></div>
+    <div class="w"><b>{now.get(x.OPEN, 0)}</b><span>rows open</span></div>
+    <div class="w" style="border-left-color:var(--muted)"><b>{now.get(x.NOT_A_CLOSURE, 0) + now.get(x.NOT_SHOWN, 0) + now.get(x.CONDITIONAL, 0)}</b><span>rows that do not apply, and are no longer counted beside closures</span></div>
+  </div>
+  <p class="sub" style="margin-top:12px">All figures are at no resistance to the main drug, for one patient: a small-breed,
+  neutered, otherwise healthy dog after the mass has been removed, treated as <b>not</b> responding to the standard
+  chemotherapy, because nothing identifies in advance which dog responds.</p>
+
+  <h3 style="margin-top:20px">By place in the body</h3>
+  <p class="sub">The escape rows below were computed for the brain. The same two drugs were also scored at every other place
+  this cancer goes. Each place is shown three ways, by the share of the main drug's effect that is real cell death.</p>
+  <table class="led">
+    <thead><tr><th>Place</th><th>Earlier page</th><th>If all of it is cell death</th><th>If 82%</th><th>If 58%</th></tr></thead>
+    <tbody>{places}</tbody>
+  </table>
+
+  <h3 style="margin-top:20px">What changed, grouped by cause</h3>
+  <p class="sub">{s['rows_changed']} of {s['ledger_rows']} rows read differently from the earlier page;
+  {s['rows_unchanged']} are unchanged.</p>
+  <div class="note" style="border-left-color:var(--accent)"><ol>{causes}</ol></div>
+
+  <h3 style="margin-top:20px">Each escape</h3>
+  <p class="sub">Thirty-five entries covering all {s['ledger_rows']} rows: the first eleven each cover two rows, brain tissue and
+  spinal fluid.</p>
+  <div class="stack">{''.join(cards)}</div>
+</section>
+
+<div class="oldbanner"><b>Superseded.</b> Everything below is the page exactly as published at 17:23 UTC on 31 December,
+kept for comparison. Where it says &ldquo;closed&rdquo; it means the drugs out-paced growth while being given, which is no longer
+the bar. Its counts, its marrow closure and its &ldquo;share of dogs&rdquo; figures are all withdrawn.</div>
+"""
+
+
+def main(src: str, out: str) -> None:
+    page = open(src).read()
+    page = page.replace("</style>", CSS + "</style>", 1)
+    head, rest = page.split("</header>", 1)
+    head = head.replace(
+        "<h1>Histiocyte: how each escape is modelled and closed</h1>",
+        "<h1>Histiocyte: each escape, what closed it before, and where it stands now</h1>")
+    start = head.index('<p class="lede">')
+    head = head[:start] + ('<p class="lede">Updated late on 31 December 2026 from the model code on '
+                           '<span class="num">project/histiocyte</span>. The current answer is first; '
+                           "the earlier page is kept underneath, marked superseded.</p>\n")
+    body, tail = rest.rsplit("<footer>", 1)
+    open(out, "w").write(head + "</header>\n" + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

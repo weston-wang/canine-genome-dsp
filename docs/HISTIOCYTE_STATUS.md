@@ -6133,3 +6133,13 @@ No row reaches zero at any share. The dominant unknown on the strict reading is 
 **The optimiser finding is now a test:** the objective takes two arguments, neither of which can carry a one-time intervention, so the resection, the graft, its conditioning and a longer window could never be selected at any size, and the line is short in exactly their units (0.22 to 2.5 logs inside the window).
 
 **Languages searched this pass:** English (PubMed, web), Japanese, Chinese, Korean. The non-English searches returned no canine death readout for mebendazole; the nearest canine evidence is the sister drug fenbendazole in five canine melanoma lines (cleaved PARP at every concentration, mitotic slippage followed by death in four of five; DOI 10.1002/vms3.733, abstract only), which supports the class and credits nothing.
+
+---
+
+## 2026-12-31 23:20 UTC. Every escape, then and now, in plain language (Wes's request)
+
+`core/escape_by_escape.py` holds one plain-language entry per ledger row (46 rows, 35 entries), compared against the page as published at 17:23 UTC, which is kept at `docs/flow/published_2026-12-31_1723.html`. `tools/histiocyte_then_now.py` puts the account at the top of that page and keeps the old page underneath, marked superseded.
+
+**What the comparison turned up that the recent entries had not put side by side.** The "0 of 12 rows" count covers the sites outside the skull. The brain rows, which are what the 22 computed escape rows are, do reach zero at no resistance: the spinal fluid on every reading (day 86 to 154, by injection into the fluid), and brain tissue if at least 71% of mebendazole's effect is cell death (day 162 to 218), falling 32% short at the bottom of the measured 58 to 82% range. Small breeds present in lung and brain, so both halves matter.
+
+**Counts at no resistance:** 12 rows reach zero on every reading, 13 depend on that one share, 9 are open, 12 do not apply and are no longer counted beside closures. 33 of 46 rows read differently from the 17:23 page: 11 because part of the main drug's effect is cells stopped; 10 because the fluid is scored under the route that fills it; 5 relabelled from closed to does-not-apply; 3 because the bar became reaching zero; 2 because the standard drug's kill is response-derived; 1 because its agent was dropped; 1 because the marrow graft was restored and re-scored.
