@@ -43,3 +43,16 @@ def test_neither_track_closes_a_stratum_and_the_tracks_stay_separate():
 def test_the_brake_is_not_treated_as_senescence():
     assert Z.BRAKE_SENESCENT_SHARE[1] <= 0.2
     assert "not senescence" in inspect.getsource(Z).lower() or "NO" in Z.__doc__
+
+
+def test_p53_stratum_moves_depth_not_verdict():
+    b = Z.by_p53_stratum(n=50_000)
+    assert b["p53 intact"]["median_logs"] > b["p53 lost"]["median_logs"]
+    for s in ("p53 intact", "p53 lost"):
+        assert b[s]["share_of_prior_closing_the_slow_stratum"] == 0.0
+        assert b[s]["share_of_prior_closing_the_band"] < 0.1
+
+
+def test_the_unread_paper_is_named_as_unread():
+    assert "ABSTRACT ONLY" in Z.WHOLE_PAPER_CHECK["Wang 2024 (PMID 38570028)"]
+    assert Z.PARENT_STATE_CHECK["does_any_figure_here_rest_on_the_parent_state"].startswith("NO")

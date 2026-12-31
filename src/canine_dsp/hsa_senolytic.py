@@ -183,3 +183,59 @@ THE_VERDICT = {
                             "cycles for the slow stratum). The share after doxorubicin is the "
                             "dominant unknown.",
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# THREE CHECKS RELAYED FROM THE LYMPH NODE LINE (2026-12-31)
+# ---------------------------------------------------------------------------------------------
+PARENT_STATE_CHECK = {
+    "rule": "a resistance or non-expression measurement on the PARENT state does not bound an "
+            "INDUCED state: senescence is what creates the BCL-xL dependency.",
+    "does_any_figure_here_rest_on_the_parent_state": "NO. The per-cycle kill is a prior on cells "
+        "ALREADY driven into senescence, 0.50-0.95. The one parent-state finding used (navitoclax "
+        "alone did nothing to a growing tumour) is used only for the claim it supports: a tumour "
+        "that was never arrested is not a target. It is not used to bound the induced state.",
+    "canine_parent_state_data_not_used_as_a_bound": "canine BH3-mimetic sensitivity exists only "
+        "for blood cancers and one melanoma line (PMIDs 36433867, 22214861), all parent state, "
+        "none in this tumour. Deliberately NOT used to bound anything here.",
+}
+
+WHOLE_PAPER_CHECK = {
+    "Saleh 2020 (PMID 32652830)": "READ WHOLE. Nothing moves; one thing is added, below (p53).",
+    "Wang 2024 (PMID 38570028)": "ABSTRACT ONLY -- no open full text. This is the one paper in "
+        "this tumour type and it says cisplatin and paclitaxel 'efficiently induce senescence' "
+        "and that a LOW dose suffices. That bears directly on the dominant unknown (arrested "
+        "share), whose prior here, 0.10-0.90, is wide rather than read from it. The verdict does "
+        "not rest on its unread part: even at the top of the prior the per-cycle depth is 0.84 "
+        "logs. But the inducer here could be low-dose platinum instead of doxorubicin, which "
+        "would lift the five-cycle cap set by the anthracycline's heart limit.",
+    "Cleary 2014, Zhang 2007, Souers 2013, Choo 2014": "abstracts only; each used for the one "
+        "figure its abstract states. The platelet rate is carried as a FLOOR for that reason.",
+}
+
+P53_STRATUM = {
+    "does_the_line_carry_it": "YES: TP53 mutated in about 30% (Wong 2022, PMID 35867969, in "
+                              "hsa_routes), recorded there with BRANCHED heterogeneity inside one "
+                              "tumour -- so it is a property of a clone, not cleanly of a dog.",
+    "is_induction_p53_gated": "NOT AS A HARD GATE on the evidence read. Saleh 2020 states that "
+        "p53-MUTATED ovarian and breast cells entered senescence under olaparib and were then "
+        "cleared by ABT-263 (its ref. 60), and describes that senescence as REVERSIBLE. So loss "
+        "of p53 shifts the state toward a shallower, more escapable arrest; it does not abolish "
+        "it. Carried as two priors on the arrested share, not as works / fails.",
+    "priors": {"p53 intact": (0.30, 0.90), "p53 lost": (0.10, 0.60)},
+}
+
+
+def by_p53_stratum(n: int = 200_000, seed: int = 11) -> dict:
+    """Forward track, five cycles, scored inside each p53 stratum."""
+    r = np.random.default_rng(seed)
+    k = r.uniform(*SENOLYTIC_KILL_OF_SENESCENT, n)
+    out = {}
+    for name, rng_ in P53_STRATUM["priors"].items():
+        logs = logs_per_cycle(r.uniform(*rng_, n), k) * DOXORUBICIN_CYCLES_IN_THE_BLOCK
+        out[name] = {"median_logs": round(float(np.median(logs)), 2),
+                     "share_of_prior_closing_the_band": round(float((logs >= 3.0).mean()), 3),
+                     "share_of_prior_closing_the_slow_stratum": round(float((logs >= 6.0).mean()), 3)}
+    out["verdict"] = "OPEN in both, reachable but not deep enough. The stratum moves the depth, " \
+                     "not the verdict."
+    return out

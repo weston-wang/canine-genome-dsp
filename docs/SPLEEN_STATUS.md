@@ -5684,3 +5684,18 @@ per course. So depth per cycle is `-log10(1 - arrested share x kill)`: about 0.2
 - Direct tumour-type evidence: human angiosarcoma lines, cisplatin or paclitaxel then ABT-263
   (Wang 2024, PMID 38570028). Searched English, Japanese, Chinese, Korean; nothing canine in the
   Asian-language set; no senolytic has been given to a tumour-bearing dog.
+
+### Senolytic axis: three checks relayed from the lymph node line (2026-12-31)
+
+- **Parent state vs induced state.** No figure in `hsa_senolytic` rests on cells that were not
+  driven into senescence first. Canine BH3-mimetic data (blood cancers, one melanoma line) are
+  parent-state and are deliberately not used as a bound.
+- **Whole-paper read.** Saleh 2020 read whole: nothing moves. Wang 2024, the one paper in this
+  tumour type, is ABSTRACT ONLY (no open full text); its abstract says a low dose of platinum
+  suffices to induce senescence, which would lift the five-cycle cap set by the anthracycline's
+  heart limit. The verdict does not rest on its unread part (top of prior is 0.84 logs a cycle).
+- **p53 stratum.** Carried on this line (TP53 about 30%, Wong 2022, branched within a tumour).
+  Induction is not a hard p53 gate on the evidence read: p53-mutated cells senesced and were
+  cleared, with a more reversible arrest. Forward track, five cycles: p53 intact median 1.19 logs
+  (closes the band in 0.025 of prior), p53 lost 0.61 (never). OPEN in both; the stratum moves the
+  depth, not the verdict.
