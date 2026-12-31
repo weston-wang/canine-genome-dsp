@@ -33,6 +33,7 @@ from .sources import SOURCES
 
 # The classes of treatment a route can defeat or spare. `agents.py` must use these keys; an unknown one raises.
 CLASSES = {
+    "innate_cells": "natural killer cells grown from the dog and put back",
     "surgery": "surgical removal",
     "node_surgery": "removal of the draining node",
     "radiation": "radiation",
@@ -448,6 +449,35 @@ _ROUTES = (
            "The antibody lowered normal skin mast cells in a dose-dependent way with reversible blood changes; a "
            "reovirus that kills tumour lines also killed normal marrow-derived mast cells.",
            sources=("london2017", "hwang2013")),
+    Escape("innate_effectors_depleted", I, "Too few innate killers inside the tumour",
+           "The tumour keeps regulatory T cells and exhausted T cells and holds FEWER cytotoxic and natural-killer "
+           "cells than the blood or the surrounding tissue, so an agent whose kill is carried out by an innate "
+           "effector has no effector to work with.",
+           "whole tumour", "canine cells",
+           "Measured by spectral flow cytometry in canine tumours, with the same pattern reported in a mast cell "
+           "tumour: more regulatory T cells, exhausted PD-1-positive T cells, and fewer cytotoxic CD8 and "
+           "natural-killer-T cells inside the tumour.",
+           defeats=("kit_antibody", "checkpoint", "innate_cells"),
+           spares=("radiation",),
+           facts=("innate_effector_populations_reduced",), sources=("hindriks2026",),
+           proxy="the share of cytotoxic and natural-killer cells among tumour-infiltrating lymphocytes, against "
+                 "the same dog's blood",
+           note="ADDED AFTER AN AUDIT OF THE ESCAPE LIST AGAINST THE LIST OF KILLING MECHANISMS rather than against "
+                "the literature the ledger was built from. All five immune routes here were about T cells or about "
+                "an antibody's target; the innate arm had no route at all. Two other lines found the identical "
+                "hole independently, which says the omission follows from how an escape ledger gets built."),
+    Escape("effector_engagement_lost", I, "The antibody binds but nothing kills",
+           "An antibody kills by recruiting an effector cell through its tail. If the effector is absent, "
+           "unresponsive, or the receptor that grips the tail is blocked by the dog's own circulating antibody, "
+           "the target is still bound and still alive.",
+           "whole tumour", "class",
+           "Carried at class strength. It is listed because the anti-KIT antibody's only other escape in this "
+           "ledger was loss of its target, which covers one of the two ways an antibody fails.",
+           defeats=("kit_antibody", "checkpoint"),
+           spares=("kit_inhibitor", "radiation", "vinca"),
+           proxy="killing of the dog's own tumour cells by its own blood cells in the presence of the antibody, "
+                 "against the same pair without it",
+           note="Deliberately at class strength and not dressed up. Nothing in this disease measures it."),
 )
 
 ESCAPES: dict = {e.key: e for e in _ROUTES}

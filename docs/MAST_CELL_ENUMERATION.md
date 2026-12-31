@@ -6,7 +6,7 @@
 
 **What this document is.** The list a closing programme has to answer, written down before any closing work. It closes nothing. An absent site reads as closed and is not, so the list comes first.
 
-**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 46 escape routes. 41 candidate treatments. 188 registered figures, of which 147 are counted in dogs with this disease and 19 are labelled transfers.
+**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 48 escape routes. 41 candidate treatments. 191 registered figures, of which 147 are counted in dogs with this disease and 21 are labelled transfers.
 
 ## 1. Site table
 
@@ -179,12 +179,20 @@ A route is a reason a treatment fails. "Whole tumour" routes are strata: each ge
 | Lomustine and masitinib both injuring the liver | programme | not a kill route | not established | Cumulative, irreversible liver injury from lomustine, and raised liver enzymes from masitinib. Lomustine was stopped for liver injury in 27 of about 82 dogs in a blinded trial; 7 of 179 dogs in an earlier series were put down for liver failure. Masitinib raised liver enzymes in 9 of 39. | dogs, this disease | [Vail 2012](https://doi.org/10.1111/j.1939-1676.2012.00897.x), [Kristal 2004](https://doi.org/10.1892/0891-6640(2004)18<75:hawclc>2.0.co;2), [Grant 2016](https://doi.org/10.1111/jsap.12480) |
 | Treatments that also kill normal mast cells | programme | not a kill route | not established | A KIT antibody or a mast-cell-seeking virus cannot tell tumour from normal. The antibody lowered normal skin mast cells in a dose-dependent way with reversible blood changes; a reovirus that kills tumour lines also killed normal marrow-derived mast cells. | canine cells | [London 2017](https://doi.org/10.1158/1078-0432.CCR-16-2152), [Hwang 2013](https://doi.org/10.1371/journal.pone.0073555) |
 
+### I. The immune system
+
+| Route | Level | Defeats | Still works | What has been seen | Evidence | Sources |
+|---|---|---|---|---|---|---|
+| Too few innate killers inside the tumour | whole tumour | anti-KIT antibody; anti-PD-1 antibody; natural killer cells grown from the dog and put back | radiation | The tumour keeps regulatory T cells and exhausted T cells and holds FEWER cytotoxic and natural-killer cells than the blood or the surrounding tissue, so an agent whose kill is carried out by an innate effector has no effector to work with. Measured by spectral flow cytometry in canine tumours, with the same pattern reported in a mast cell tumour: more regulatory T cells, exhausted PD-1-positive T cells, and fewer cytotoxic CD8 and natural-killer-T cells inside the tumour. *ADDED AFTER AN AUDIT OF THE ESCAPE LIST AGAINST THE LIST OF KILLING MECHANISMS rather than against the literature the ledger was built from. All five immune routes here were about T cells or about an antibody's target; the innate arm had no route at all. Two other lines found the identical hole independently, which says the omission follows from how an escape ledger gets built.* | canine cells | [Hindriks E, Lozano-Andres E, Roos A, Zandvliet MMJM, Sijts EJAM, Broere F. A 16-colour spectral flow cytometry panel to characterise T cell immunophenotypes in canine oral melanoma. Dev Comp Immunol 2026;185:105760.](https://doi.org/10.1016/j.dci.2026.105760) |
+| The antibody binds but nothing kills | whole tumour | anti-KIT antibody; anti-PD-1 antibody | KIT kinase inhibitor (toceranib, masitinib, imatinib); radiation; vinblastine and other spindle poisons | An antibody kills by recruiting an effector cell through its tail. If the effector is absent, unresponsive, or the receptor that grips the tail is blocked by the dog's own circulating antibody, the target is still bound and still alive. Carried at class strength. It is listed because the anti-KIT antibody's only other escape in this ledger was loss of its target, which covers one of the two ways an antibody fails. *Deliberately at class strength and not dressed up. Nothing in this disease measures it.* | class | none found |
+
 ## 3. Which classes of treatment a whole-tumour route defeats
 
 A class with a whole-tumour route against it cannot carry a closure alone at any dose, because in the dogs that have the route every cell has it. A class with none listed is not thereby robust: for the virus and the chaperone inhibitor the column is empty because nobody has looked.
 
 | Class of treatment | Whole-tumour routes that defeat it |
 |---|---|
+| natural killer cells grown from the dog and put back | Too few innate killers inside the tumour |
 | surgical removal | A tumour graded low that behaves as high |
 | removal of the draining node | none listed |
 | radiation | Cells that take the damage and do not die; Cells that survive the radiation dose |
@@ -195,8 +203,8 @@ A class with a whole-tumour route against it cannot carry a closure alone at any
 | lomustine | Repair of the damage lomustine does; Cells that take the damage and do not die |
 | chlorambucil | Cells that take the damage and do not die |
 | prednisolone | Pumps that throw the drug back out; Too little steroid receptor; Cells that take the damage and do not die |
-| anti-PD-1 antibody | Too few exhausted T cells for a checkpoint antibody to release; Brakes other than the one the antibody blocks |
-| anti-KIT antibody | Less KIT on the cell surface for an antibody to find |
+| anti-PD-1 antibody | Too few exhausted T cells for a checkpoint antibody to release; Brakes other than the one the antibody blocks; Too few innate killers inside the tumour; The antibody binds but nothing kills |
+| anti-KIT antibody | Less KIT on the cell surface for an antibody to find; Too few innate killers inside the tumour; The antibody binds but nothing kills |
 | interleukin-12 given into the tumour | Brakes other than the one the antibody blocks |
 | tumour-killing virus | none listed |
 | HSP90 inhibitor | none listed |
@@ -305,6 +313,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Hahn 2008. randomised trial, masitinib, 202 dogs. PMID 18823406. Read as: abstract. [doi:10.1111/j.1939-1676.2008.0190.x](https://doi.org/10.1111/j.1939-1676.2008.0190.x)
 - Hahn 2010. long-term follow-up of the masitinib trial, 132 dogs. PMID 21034327. Read as: abstract. [doi:10.2460/ajvr.71.11.1354](https://doi.org/10.2460/ajvr.71.11.1354)
 - Halsey 2014. toceranib-resistant sublines. PMID 24885200. Read as: abstract. [doi:10.1186/1746-6148-10-105](https://doi.org/10.1186/1746-6148-10-105)
+- Hindriks E, Lozano-Andres E, Roos A, Zandvliet MMJM, Sijts EJAM, Broere F. A 16-colour spectral flow cytometry panel to characterise T cell immunophenotypes in canine oral melanoma. Dev Comp Immunol 2026;185:105760.. immunophenotyping study. PMID 42977135. Read as: abstract. [doi:10.1016/j.dci.2026.105760](https://doi.org/10.1016/j.dci.2026.105760)
 - Howard 1969. gastroduodenal ulcers with this disease. PMID 4981040. Read as: title. [doi:10.1177/030098586900600205](https://doi.org/10.1177/030098586900600205)
 - Hwang 2013. oncolytic reovirus, canine lines and grafts. PMID 24073198. Read as: abstract. [doi:10.1371/journal.pone.0073555](https://doi.org/10.1371/journal.pone.0073555)
 - Ilyinskaya 2018. oncolytic Sendai virus, 6 dogs. PMID 29915788. Read as: abstract. [doi:10.3389/fvets.2018.00116](https://doi.org/10.3389/fvets.2018.00116)

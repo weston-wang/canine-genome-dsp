@@ -673,3 +673,44 @@ transferred("late_myelopathy_after_a_spinal_field", 0.041, Q.EVENT_FRACTION, "me
                           "target, whereas a field aimed at an epidural or intradural tumour puts the cord in the "
                           "high-dose volume on purpose, which can only raise it. The published range is carried as "
                           "the spread rather than the median alone.")
+
+# ---------------------------------------------------------------------------------------------------------------
+# I. THE KILLING MECHANISM THE ESCAPE LEDGER HAD NO ROUTE AGAINST. Checked after the same hole was found on two
+# other lines independently; it was here too. The ledger carried five immune routes, every one of them about T
+# cells or about an antibody's target, and nothing at all about the INNATE killing arm -- no natural-killer route
+# and no antibody-dependent cellular cytotoxicity route. That matters twice over. The anti-KIT antibody's effect
+# in dogs is plausibly carried by innate effectors, so its only listed escape covered one of two ways to defeat
+# it; and losing surface antigens, which the ledger lists as an escape from T cells, is the very thing that
+# INVITES natural-killer killing, so that route was credited with more reach than it has.
+# ---------------------------------------------------------------------------------------------------------------
+transferred("innate_effector_populations_reduced", 1 / 1, Q.FRACTION_OF_CASES, "hindriks2026",
+            from_population=_OTHER_TUMOUR_DOG, direction="either way", kind="existence", k=1, n=1,
+            justification="Spectral flow cytometry of canine tumours found more regulatory T cells, exhausted "
+                          "PD-1-positive T cells and FEWER cytotoxic CD8 and natural-killer-T cells inside the "
+                          "tumour than in blood or resident tissue. The headline disease is oral melanoma, but the "
+                          "authors report the same pattern in the other solid tumours they ran, A MAST CELL TUMOUR "
+                          "AMONG THEM. One tumour of this disease, so it establishes that the mechanism is "
+                          "PRESENT and is never read as a prevalence.")
+
+transferred("metastasis_free_six_months_radiation_and_natural_killer_cells", 5 / 10, Q.EVENT_FRACTION,
+            "canter2017", from_population=_OTHER_TUMOUR_DOG, direction="either way", k=5, n=10,
+            kind="share of dogs free of metastasis six months after focal radiation with natural killer cells",
+            justification="A first-in-dog trial: ten dogs with spontaneous osteosarcoma given focal radiotherapy "
+                          "and autologous natural killer cells into the tumour, five free of metastasis at the "
+                          "six-month endpoint, suspicious lung nodules resolving in one, and one dog alive at 17.9 "
+                          "months on the updated analysis. WHY THIS ONE MATTERS MORE THAN ITS SIZE: the readout is "
+                          "FREEDOM FROM METASTASIS, not a response rate, so it is the only agent in this catalogue "
+                          "whose depth does not pass through the response-to-logs priors that the calibration "
+                          "showed to be five times too deep. The disease is osteosarcoma, so the transfer is "
+                          "indirect; the mechanism is not disease-specific and the synergy is with radiation, "
+                          "which this programme already contains -- radiation raised killing to about 80% at an "
+                          "effector-to-target ratio of ten and increased homing into the tumour in the same work.")
+
+prior("metastasis_free_six_months_on_radiation_alone", 0.02, 0.15, Q.EVENT_FRACTION, central=0.08, shape="uniform",
+      kind="share of dogs free of metastasis six months after palliative radiation alone, as the comparator",
+      basis="The trial above has no randomised comparator, so the depth attributed to the cells depends on what "
+            "radiation alone achieves in that disease. Canine appendicular osteosarcoma on palliative radiation "
+            "develops lung metastasis in nearly every dog inside six months, which puts the comparator low, but "
+            "this line has not sourced a matched figure and will not write one it has not read. It is therefore a "
+            "stated range, swept, and it is named as the input to source next, because it sets how much of the "
+            "five-of-ten belongs to the cells.")

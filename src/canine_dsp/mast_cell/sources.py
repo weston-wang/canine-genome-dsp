@@ -260,3 +260,17 @@ _s("meier2019", "Meier V, Besserer J, Roos M, Rohrer Bley C. A complication prob
                 "protocol for anal sac adenocarcinoma in dogs. Vet Comp Oncol 2019;17(1):21-31.",
     pmid="30136336", doi="10.1111/vco.12441", kind="dose-volume modelling study", checked="abstract",
     language="English", country="Switzerland")
+
+_s("hindriks2026", "Hindriks E, Lozano-Andres E, Roos A, Zandvliet MMJM, Sijts EJAM, Broere F. A 16-colour spectral "
+                   "flow cytometry panel to characterise T cell immunophenotypes in canine oral melanoma. Dev Comp "
+                   "Immunol 2026;185:105760.", pmid="42977135", doi="10.1016/j.dci.2026.105760",
+    kind="immunophenotyping study", checked="abstract", language="English", country="Netherlands")
+_s("canter2017", "Canter RJ, Grossenbacher SK, Foltz JA, et al. Radiotherapy enhances natural killer cell "
+                 "cytotoxicity and localization in pre-clinical canine sarcomas and first-in-dog clinical trial. "
+                 "J Immunother Cancer 2017;5(1):98.", pmid="29254507", doi="10.1186/s40425-017-0305-7",
+    kind="first-in-dog clinical trial", checked="abstract", language="English", country="United States")
+_s("judge2020", "Judge SJ, Yanagisawa M, Sturgill IR, et al. Blood and tissue biomarker analysis in dogs with "
+                "osteosarcoma treated with palliative radiation and intra-tumoral autologous natural killer cell "
+                "transfer. PLoS One 2020;15(2):e0224775.", pmid="32084139", doi="10.1371/journal.pone.0224775",
+    kind="correlative analysis of a clinical trial", checked="abstract", language="English",
+    country="United States")

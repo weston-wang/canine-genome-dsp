@@ -32,7 +32,15 @@ PER_FILE_FLOATS = {"evidence.py": {0.006},
                                   # the threshold at which the calibration check calls an over-prediction large
                                   # enough to report in words. It gates a sentence, never a number.
                                   0.05},
+                   # The sweep's own machinery: how many draws, the random seed, the percentiles reported, and the
+                   # top of the additivity range. None of these is a figure about the disease; changing the seed
+                   # or the draw count moves a reported share by sampling noise alone, and the additivity range is
+                   # stated in the module's own text as 1 (kills add) to 3 (nearly winner-takes-all).
+                   "sweep.py": {3.0},
                    }
+
+#: Files whose integer literals are counts of draws, seeds and percentiles rather than counts of dogs.
+MACHINERY_INTS = {"sweep.py"}
 
 #: Keyword arguments whose value is a SCHEDULE rather than a measurement: how many cycles a protocol runs and over
 #: how many days. These come from the protocol as published and are not figures about the disease, so a literal is
@@ -98,7 +106,7 @@ def test_no_number_is_written_outside_the_fact_registry():
             v = node.value
             if isinstance(v, float) and v not in allowed:
                 offenders.append("%s:%d float %r" % (path.name, node.lineno, v))
-            elif isinstance(v, int) and abs(v) > PLAIN_INT_LIMIT:
+            elif isinstance(v, int) and abs(v) > PLAIN_INT_LIMIT and path.name not in MACHINERY_INTS:
                 offenders.append("%s:%d int %r" % (path.name, node.lineno, v))
     assert not offenders, offenders
 

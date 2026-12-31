@@ -59,6 +59,18 @@ class Agent:
     kill_is_assumed: bool = False
     note: str = ""
 
+    def outcome_derived_log_kill(self) -> float:
+        """Depth read from freedom-from-disease rather than from a response, for the one agent that has it.
+
+        One cell left regrows, so the share of dogs still free of disease is the share holding no founder. Taking
+        the treated and the comparator share and reading both as Poisson, the logs the treatment adds are
+        log10(-ln(comparator) / -ln(treated)). Nothing here passes through the response-to-logs priors.
+        """
+        treated = value("metastasis_free_six_months_radiation_and_natural_killer_cells")
+        comparator = value("metastasis_free_six_months_on_radiation_alone")
+        import math as _m
+        return _m.log10(-_m.log(comparator) / -_m.log(treated))
+
     def log_kill(self, cr_logs=None, pr_logs=None, sd_logs=None) -> float:
         """Share-weighted depth of kill, from this agent's own published response shares."""
         cr_logs = value("logs_of_kill_for_a_complete_response") if cr_logs is None else cr_logs
@@ -235,6 +247,19 @@ _A = (
           note="Arithmetically it closes the front of the eye. It is reported separately because of what it costs: "
                "severe eye injury in 17 of 29 dogs whose globe sat in the beam. Wes ruled out removing the eye, so "
                "eyesight is something this programme has to keep, and the eye has a budget of its own."),
+
+    # ---- the missing axis. Its depth does NOT come from a response rate, which is why it is priced apart.
+    Agent("natural_killer_cells", "Natural killer cells grown from the dog and given with radiation",
+          "innate_cells", "near future", _LOCOREGIONAL + ("blood_borne",),
+          cycles=1.0, days=42.0,
+          note="Ten dogs with spontaneous osteosarcoma, focal radiation and the dog's own natural killer cells into "
+               "the tumour: five free of metastasis at six months, one alive at 17.9 months. The readout is freedom "
+               "from METASTASIS, not a response, so this agent's depth is derived from an outcome and is the only "
+               "one in the catalogue that does not pass through the response-to-logs priors. Near future: the "
+               "modality is in dogs with spontaneous tumours, the expansion is published (19-fold in 14 days, "
+               "granzyme B and NKp46 near 100%), and the path to this disease is the same procedure. Indirect, "
+               "because the disease is osteosarcoma. No harm figures are registered in this disease, so it cannot "
+               "enter a scored programme until its load is charged."),
 )
 
 AGENTS: dict = {a.key: a for a in _A}

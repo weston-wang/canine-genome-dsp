@@ -149,6 +149,8 @@ def _log_kill(a: Agent) -> float:
         return excision_log_kill()["log_kill"]
     if a.treatment_class == "radiation":
         return radiation_log_kill_on_a_bed()["log_kill"]
+    if a.treatment_class == "innate_cells":
+        return a.outcome_derived_log_kill()
     raw = a.log_kill()
     return raw if UNCALIBRATED else raw * _SCALE_CACHE.setdefault("s", response_kill_scale()["scale"])
 
