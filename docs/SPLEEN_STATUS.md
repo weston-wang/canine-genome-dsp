@@ -4853,3 +4853,27 @@ tumour. So where a stage mismatch exists it favours the early-detected dog.
 removal cohort exists and the prior spans it: the low end is approximately the doxorubicin-alone
 ratio. Unresolved: harm is charged per agent while kill is charged to the pair, so no per-agent
 benefit-to-harm ratio can be computed inside the block.
+
+### Correction, same session: neither candidate second mechanism qualifies
+
+The evidence for a kill splits **three** ways, not two: time-derived (capped at removing the whole
+growth rate), **response-derived (not licensed to carry a depth of kill at all, because a mass that
+shrank is not a site that is clear)**, and concentration against potency. Classified that way, the
+section above is wrong to say both candidates qualify.
+
+- **Alpha radioligand: TIME-DERIVED, therefore capped.** Its `k = 1 - 1/2.56` comes from the
+  licensed agent's randomised trial time ratio (VISION, PMID 34161051). This line had already
+  derived the consequence without the rule: `hsa_buildable`'s own verdict reads "FAILS the rate.
+  0.61 is a brake: it does not even reach 1.0" — and a time-derived kill being below 1.0 is exactly
+  what the ceiling requires.
+- **Epigenetic inhibitor: RESPONSE-DERIVED**, from demonstrated in-vivo tumour shrinkage (PMID
+  34023294). A xenograft volume is a response readout, not a cleared site.
+
+So the clearing layer has **no qualifying second mechanism available today**. Either candidate would
+have to be re-derived onto a concentration-against-potency footing first: absorbed dose in gray
+against a radiobiological dose–kill relation for the radioligand, which is derivable, or an IC50
+against achievable unbound exposure for the inhibitor, which is the method the histiocyte line's
+`pkpd` module already uses. Neither derivation exists here, and neither is claimed. The
+shared-measurement objection does *not* apply to either candidate: one acts on DNA repair inside the
+tumour cell and the other is ionising radiation, so neither traces to an effector measurement the
+activator carries. The objection that stands is the kind of evidence, not its provenance.

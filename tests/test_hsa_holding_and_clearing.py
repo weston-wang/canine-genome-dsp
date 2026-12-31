@@ -81,3 +81,13 @@ def test_the_vaccine_is_capped_and_that_explains_why_it_cannot_substitute():
     assert d["vaccine"]["gain_exceeds_dosing"] is False
     assert d["macrophage activator"]["gain_exceeds_dosing"] is True
     assert C.audit()["best_the_vaccine_can_recover_alone"] < 0.05
+
+
+def test_neither_candidate_second_mechanism_qualifies_as_derived_today():
+    c = C.THE_TWO_CANDIDATES_CLASSIFIED
+    for name in ("alpha radioligand", "epigenetic inhibitor (KDM2B / GSK-J4)"):
+        assert c[name]["can_it_carry_0_75_of_the_activator_s_kill"] is False
+    assert c["alpha radioligand"]["kind"] == "TIME-DERIVED"
+    assert c["epigenetic inhibitor (KDM2B / GSK-J4)"]["kind"] == "RESPONSE-DERIVED"
+    assert "NEITHER DOES" in C.THREE_KINDS_OF_EVIDENCE_NOT_TWO[
+        "and_it_overturns_what_this_module_said_an_hour_ago"]

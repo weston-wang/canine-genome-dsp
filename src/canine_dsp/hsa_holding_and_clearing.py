@@ -305,3 +305,65 @@ THE_CEILING_DISCRIMINATOR_RUN_ON_THIS_LINE_S_OWN_TWO_AGENTS = {
         "radioligand's comes from a human trial's own response data. A third immune agent calibrated "
         "from another survival gain would not."),
 }
+
+
+# ---------------------------------------------------------------------------
+# 7. THE TWO CANDIDATES, CLASSIFIED -- AND NEITHER QUALIFIES
+# ---------------------------------------------------------------------------
+
+THREE_KINDS_OF_EVIDENCE_NOT_TWO = {
+    "the_correction": (
+        "'shrinkage rather than survival time' is too loose. A proportion of dogs whose mass shrank "
+        "is not a proportion free of recurrence: tumour volume is a RESPONSE readout, and a response "
+        "is not a cleared site, which is this project's own standing rule. So the evidence splits "
+        "three ways -- TIME-DERIVED (capped at removing the whole growth rate), RESPONSE-DERIVED "
+        "(not licensed to carry a DEPTH of kill at all), and CONCENTRATION AGAINST POTENCY (which "
+        "is)."),
+    "and_it_overturns_what_this_module_said_an_hour_ago": (
+        "section 5 and section 6 both asserted that the two candidate second mechanisms qualify "
+        "because their strength comes from shrinkage or from response data. Classified properly, "
+        "NEITHER DOES."),
+}
+
+THE_TWO_CANDIDATES_CLASSIFIED = {
+    "alpha radioligand": {
+        "how_its_kill_is_actually_derived": "k = 1 - 1/2.56 from the licensed agent's randomised "
+                                            "trial time ratio (VISION, PMID 34161051), recorded in "
+                                            "hsa_buildable.",
+        "kind": "TIME-DERIVED",
+        "so_it_is_capped": True,
+        "and_this_line_had_already_derived_the_consequence": (
+            "hsa_buildable's own verdict on it reads 'FAILS the rate. 0.61 is a brake: it does not "
+            "even reach 1.0'. The ceiling rule was reached here independently, for this agent, "
+            "months before it arrived as a relay -- and 0.61 being below 1.0 is exactly what a "
+            "time-derived kill must be."),
+        "can_it_carry_0_75_of_the_activator_s_kill": False,
+    },
+    "epigenetic inhibitor (KDM2B / GSK-J4)": {
+        "how_its_kill_is_actually_derived": "a prior bounded by DEMONSTRATED IN-VIVO TUMOUR "
+                                            "SHRINKAGE (Ueda / Gulay 2021, PMID 34023294), drawn "
+                                            "U(0.0, 2.5) since the re-centring in commit 10feb9e.",
+        "kind": "RESPONSE-DERIVED",
+        "so_it_is_capped": "worse than capped -- not licensed to carry a depth of kill at all.",
+        "can_it_carry_0_75_of_the_activator_s_kill": False,
+        "the_shape_of_the_worked_example_applies": (
+            "the relayed example was 9 of 19 dogs shrinking that read, in full, as caliper "
+            "measurements through the skin with the authors warning about oedema, five responders "
+            "with benign tumours and no control arm. This agent's figure is a xenograft volume, not "
+            "a canine clinical response, so the specific failure differs -- but a xenograft volume "
+            "is still a response readout and not a cleared site."),
+    },
+    "the_corrected_conclusion": (
+        "the clearing layer has no qualifying second mechanism available today. Both candidates "
+        "would have to be RE-DERIVED onto a concentration-against-potency footing before either "
+        "could carry the 0.75: for the radioligand that means absorbed dose in gray against a "
+        "radiobiological dose-kill relation, which is the radiation analogue and is derivable; for "
+        "the inhibitor it means an IC50 against achievable unbound exposure, which is exactly the "
+        "method the histiocyte line's pkpd module uses. Neither derivation exists on this line "
+        "today, and neither is claimed."),
+    "the_double_charge_check_on_the_candidates": (
+        "clean from that direction. The inhibitor acts on DNA repair inside the tumour cell and the "
+        "radioligand is ionising radiation; neither traces to an effector measurement the activator "
+        "already carries, so a 0.75 share would not be the oral line's double charge. The objection "
+        "that stands is the evidence kind, not shared provenance."),
+}
