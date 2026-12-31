@@ -94,3 +94,21 @@ def test_the_metabolic_candidate_is_classified_before_anything_is_credited_to_it
     c = lk.classify_the_metabolic_candidate()
     assert c["kind_its_strength_would_come_from"].startswith("CONCENTRATION_AGAINST_POTENCY")
     assert "still_not_credited" in "".join(c)
+
+
+def test_the_organ_budget_cap_is_one_serious_event_in_three_and_not_one_in_two():
+    """From the lymph node line, which found its cap coded at 50% against the standing instruction of
+    ONE SERIOUS EVENT IN THREE -- the more generous of the two, sitting under every margin.
+
+    Every load here is its trial's measured rate divided by this cap, so the constant is checked
+    rather than trusted, and a change to it fails this test instead of quietly loosening the gate.
+    """
+    from canine_dsp.core import survivable as svv
+
+    assert svv.TOLERABLE_EVENT_RATE == 1 / 3, (
+        "the project's standing instruction is one serious event in three; a cap of 0.5 would make "
+        "every load on this line about 29% smaller than it should be")
+    #: A measured rate exactly at the cap must spend the whole axis, which is what makes the two
+    #: values distinguishable at all.
+    assert abs(svv.load_from_rate(1 / 3) - 1.0) < 1e-12
+    assert svv.load_from_rate(1 / 3) > svv.load_from_rate(0.25)
