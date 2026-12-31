@@ -2581,3 +2581,56 @@ the ten dogs transplanted in remission. Both of those predate tonight.
 **Next, in order:** re-solve the B-cell systemic doses with the graft in the agent set through `chance_constrained`, and
 report whether marrow fits; then score the same question for the B-cell CNS programme, where thiotepa already occupies
 much of the same axis.
+
+## M.81 - the optimiser maximises the superseded objective, so it can never pick the graft
+
+Section M.80's next computation, run. Two results, and the second is structural and matters more than the first.
+
+**1. The swap is feasible at the central reading and not at the confidence reading.** The marrow figure in M.80 (1.500)
+was wrong because `_build` ignores doses; at the stored doses the reported B-cell programme sits at **0.606** of marrow,
+not 0.900. Scored properly, with the graft at full dose:
+
+| programme | MARROW | over budget |
+|---|---|---|
+| stored doses, no graft | 0.606 | none |
+| stored doses + graft | 1.206 | MARROW |
+| **+ graft, rabacfosadine dropped** | **0.956** | **none** |
+| + graft, rabacfosadine at 0.25 | 1.019 | MARROW, just |
+
+So trading rabacfosadine for the graft fits at the stored loads, and it is a good trade on every other axis too: the
+programme still clears at 0.12/day (day 142), and whole-course treatment mortality falls from **0.2090 to 0.0101**,
+because rabacfosadine carries five fatal cycles and the graft, conditioned on the ten dogs transplanted in remission,
+carries none.
+
+**But under the chance-constrained reading it does not fit.** At each agent's own 90th-percentile posterior, taken
+element-wise against the stored rule-of-three bound as `chance_constrained` does, the same programme reads MARROW 1.164
+and IMMUNE_MEDIATED **1.300**. Both over. Under rule 5 the honest statement is: *the graft-for-rabacfosadine swap is
+affordable at the central estimate and is not affordable at the 90% reading*, and the doses have to come down before it
+can be claimed.
+
+**2. And the production solver will never find that dose vector, because it is optimising the wrong thing.** Asked for
+the B-cell systemic programme with the graft in the agent set, `lymphoma_optimization.chance_constrained` returns the
+graft at **dose 0.000** and a worst margin of 0.1092, identical to the programme without it. That is not a bug in the
+solver. Its objective is the worst route's **MARGIN**, and the graft contributes nothing to a margin -- it earns its keep
+on the **CLOCK**, by replacing the compartment the quiescent progenitor occupies so that the lineage reaches zero before
+the cytotoxics have to stop. An agent that shortens the clock without raising the margin is invisible to an objective
+written in margins.
+
+**This is the holding-versus-clearing split one level deeper, and it has been shaping every programme on this line.**
+M.75 found that holding and clearing rank the two lineages differently. This finds that the thing which *chooses* each
+programme has only ever been shown the holding question. Since the bar Wes set tonight makes clearing the verdict, the
+optimiser is selecting against the objective the line is now graded on. Nothing in the suite caught it, because every
+guard also reads margins.
+
+Three consequences, recorded so the next session does not re-derive them:
+
+- Every reported programme on this line is the margin-optimal one, not the clearing-optimal one. They are not the same
+  programme, and M.80 is the first demonstration -- an agent excluded by the solver turns out to drop the clearing
+  requirement by a factor of more than two.
+- The affordability question of item 1 cannot be answered by calling `chance_constrained`, because it will delete the
+  agent under test. It needs either the graft's dose pinned while the rest is solved around it, or an objective that
+  minimises the clearing day subject to the same chance constraint. That is the next piece of work on this line and it is
+  a real change, not a parameter.
+- Any agent whose value is on the clock rather than on the rate has been systematically under-selected. The graft is one.
+  The one-time consolidations are the class: `COURSE_AGENTS` exists precisely because a course that ENDS can leave a
+  lineage extinct while its annual average looks small, and the margin objective sees only the average.
