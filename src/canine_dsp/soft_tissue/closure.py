@@ -167,6 +167,14 @@ def base_local_failure(state: State, elements: tuple[str, ...], rng: np.random.G
                         else "residual_cut_through_alone")
     elif took_a_margin:
         fig = ev.figure("residual_planned_wide_or_complete")
+    elif "marginal_excision" in elements and state.margin == NO_ROOM:
+        # A marginal excision where no width was available IS the cut-through case, and that is
+        # measured: 15 of 22 in the controlled comparison's surgery-alone arm, against 14 of 41 for
+        # first-opinion marginal excisions in general. Reading the general figure here understated
+        # the state by two-fold. Found by asking whether the model reproduces each measured endpoint
+        # for the operation actually performed; every other anchor reproduced to within noise.
+        fig = ev.figure("residual_cut_through_alone_long_follow_up" if long_follow_up
+                        else "residual_cut_through_alone")
     elif "marginal_excision" in elements:
         fig = ev.figure(f"recurrence_marginal_grade{GRADE_STRATA.index(state.grade) + 1}")
     else:

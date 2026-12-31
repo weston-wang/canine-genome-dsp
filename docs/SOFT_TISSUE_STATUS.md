@@ -669,3 +669,19 @@ behind these operations reports an operative death, 0 of 3, 0 of 16 and 0 of 30,
 to charge beyond the per-episode figure, and those denominators cannot resolve a rate below a few
 per cent whatever the operation does. A test fails if the figure ever does vary by state, so a
 future conditioning cannot be pooled away silently.
+
+**9. DOES THE MODEL REPRODUCE WHAT WAS MEASURED?** A model that cannot predict the measured result is
+wrong whichever way it is wrong, and a correction that runs against the programme is in the direction
+nobody checks: a flat worst case is not conservatism, it is a wrong number with a reassuring label.
+Run against every anchor, each with the operation actually performed rather than against one pooled
+figure, the model reproduces all of them to within sampling noise. Marginal excision by grade: 0.076,
+0.342 and 0.731 against a measured 0.073, 0.341 and 0.750. Operation plus full-course radiation:
+0.210 against a measured 0.210 over 429 dogs. Planned wide excision: 0.005 against 0 of 49, which is
+the Jeffreys floor and not a claim of zero. Spread by grade under standard care: 0.133, 0.079 and
+0.417 against a measured 0.129, 0.074 and 0.412. ONE DIVERGENCE, and it ran against nothing: a
+marginal excision in a state that says no width was available was being read at the general
+first-opinion rate, 14 of 41, instead of the cut-through arm the state describes, 15 of 22, a
+two-fold understatement. It understated STANDARD CARE rather than the programme, so it flattered
+nothing, and it is corrected anyway. The recommended programme is still ahead of standard care at
+every point of the curve, worst margin 0.019 at thirty days. Tests pin every anchor, so a future
+change that stops reproducing a measured endpoint fails the suite.

@@ -523,3 +523,41 @@ def test_treatment_mortality_is_decomposed_and_says_why_it_is_flat():
     why = tx.WHY_MORTALITY_DOES_NOT_VARY_BY_STATE
     assert "0 of 3, 0 of 16 and 0 of 30" in why
     assert "otherwise-healthy" in why
+
+
+def test_the_model_reproduces_every_measured_endpoint_it_is_anchored_to():
+    """A model that cannot predict what was measured is wrong, whichever way it is wrong."""
+    def run(elements, grade, margin=cl.ROOM_FOR_A_MARGIN, n=3000):
+        prog = cl.Programme("t", "t", elements)
+        state = cl.State(grade, cl.INTACT, margin)
+        theta = np.random.default_rng(99).uniform(0.0, 1.0, n)
+        return float(np.median(cl.local_failure(prog, state, np.random.default_rng(99), n, theta)))
+
+    for grade, index in (("I", "1"), ("II", "2"), ("III", "3")):
+        measured = ev.figure(f"recurrence_marginal_grade{index}").observed()
+        assert run(("marginal_excision",), grade) == pytest.approx(measured, abs=0.03), grade
+        spread_fig = ev.figure(f"spread_ever_grade{index}")
+        state = cl.State(grade, cl.INTACT, cl.ROOM_FOR_A_MARGIN)
+        theta = np.random.default_rng(99).uniform(0.0, 1.0, 3000)
+        spread = float(np.median(cl.distant_failure(cl.STANDARD_WITH_ROOM, state,
+                                                    np.random.default_rng(99), 3000, theta)))
+        assert spread == pytest.approx(spread_fig.observed(), abs=0.03), grade
+
+    pooled = ev.figure("residual_after_operation_and_definitive_radiation").observed()
+    assert run(("marginal_excision", "definitive_radiation"), "I") == pytest.approx(pooled, abs=0.03)
+    assert run(("planned_wide_excision",), "I") < 0.02
+
+
+def test_a_marginal_excision_where_no_width_was_available_reads_the_cut_through_figure():
+    """The state says the width was not there; the measured case for that is the cut-through arm."""
+    prog = cl.Programme("t", "t", ("marginal_excision",))
+    theta = np.random.default_rng(99).uniform(0.0, 1.0, 3000)
+    narrow = float(np.median(cl.local_failure(prog, cl.State("II", cl.INTACT, cl.NO_ROOM),
+                                              np.random.default_rng(99), 3000, theta)))
+    general = float(np.median(cl.local_failure(prog, cl.State("II", cl.INTACT, cl.ROOM_FOR_A_MARGIN),
+                                               np.random.default_rng(99), 3000, theta)))
+    assert narrow > general, (
+        "reading the general first-opinion figure in a state that says no width was available "
+        "understated it two-fold, and it understated STANDARD CARE, which flatters nothing but "
+        "still has to be right")
+    assert narrow == pytest.approx(ev.figure("residual_cut_through_alone").observed(), abs=0.05)
