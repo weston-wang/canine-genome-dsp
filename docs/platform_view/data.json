@@ -1,0 +1,470 @@
+{
+ "diseases": [
+  {
+   "key": "agasaca",
+   "programs": [
+    {
+     "program": "excision of the primary with iliosacral lymphadenectomy; adjuvant radiotherapy or stereotactic body radiotherapy to metastatic nodes",
+     "CLOSED": 2,
+     "PARTIAL": 4,
+     "OPEN": 7
+    }
+   ],
+   "closed": 2,
+   "partial": 4,
+   "open": 7,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='agasaca', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, nodal', 'radiotherapy, priming field', 'surgical complications, sublumbar nodal resection', 'toceranib', 'triple adhesion blocker'), arms_priced=1, arms_total=11)",
+   "arms_total": 11,
+   "arms_priced": 1
+  },
+  {
+   "key": "cns_tumour",
+   "programs": [
+    {
+     "program": "definitive-intent fractionated or intensity-modulated radiotherapy, with corticosteroid medical management",
+     "CLOSED": 2,
+     "PARTIAL": 3,
+     "OPEN": 7
+    }
+   ],
+   "closed": 2,
+   "partial": 3,
+   "open": 7,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='cns_tumour', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'intrathecal cytarabine', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, brain', 'radiotherapy, priming field', 'temozolomide', 'triple adhesion blocker'), arms_priced=1, arms_total=11)",
+   "arms_total": 11,
+   "arms_priced": 1
+  },
+  {
+   "key": "ctvt",
+   "programs": [
+    {
+     "program": "vincristine monotherapy (weekly until remission)",
+     "CLOSED": 7,
+     "PARTIAL": 3,
+     "OPEN": 0
+    }
+   ],
+   "closed": 7,
+   "partial": 3,
+   "open": 0,
+   "no_claim": 0,
+   "no_claim_open": 0,
+   "computed": true,
+   "gate": "GateOutcome(disease='ctvt', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'allogeneic marrow graft', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'radiotherapy, unspecified field', 'triple adhesion blocker', 'vincristine'), arms_priced=1, arms_total=11)",
+   "arms_total": 11,
+   "arms_priced": 1
+  },
+  {
+   "key": "gastric_intestinal_carcinoma",
+   "programs": [
+    {
+     "program": "surgical resection where resectable; no canine-validated medical protocol is established",
+     "CLOSED": 3,
+     "PARTIAL": 2,
+     "OPEN": 7
+    }
+   ],
+   "closed": 3,
+   "partial": 2,
+   "open": 7,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='gastric_intestinal_carcinoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('5-fluorouracil', 'FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'surgical complications, intestinal anastomosis', 'toceranib', 'triple adhesion blocker'), arms_priced=0, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 0
+  },
+  {
+   "key": "hemangiosarcoma",
+   "programs": [
+    {
+     "program": "splenectomy + doxorubicin-based chemotherapy (standard of care)",
+     "CLOSED": 0,
+     "PARTIAL": 0,
+     "OPEN": 10
+    }
+   ],
+   "closed": 0,
+   "partial": 0,
+   "open": 10,
+   "no_claim": 8,
+   "no_claim_open": 8,
+   "computed": true,
+   "gate": "GateOutcome(disease='hemangiosarcoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=50.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'dual-antigen therapeutic vaccine', 'etoposide', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'thalidomide class', 'triple adhesion blocker'), arms_priced=1, arms_total=11)",
+   "arms_total": 11,
+   "arms_priced": 1
+  },
+  {
+   "key": "hepatocellular_carcinoma",
+   "programs": [
+    {
+     "program": "hepatic lobectomy where resectable; transcatheter arterial embolisation where massive or non-resectable",
+     "CLOSED": 3,
+     "PARTIAL": 4,
+     "OPEN": 5
+    }
+   ],
+   "closed": 3,
+   "partial": 4,
+   "open": 5,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='hepatocellular_carcinoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=225.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'gemcitabine', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'surgical complications, liver lobectomy', 'toceranib', 'triple adhesion blocker'), arms_priced=0, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 0
+  },
+  {
+   "key": "histiocytic_sarcoma",
+   "programs": [
+    {
+     "program": "lomustine (CCNU)-based chemotherapy (best obtainable program)",
+     "CLOSED": 0,
+     "PARTIAL": 0,
+     "OPEN": 10
+    }
+   ],
+   "closed": 0,
+   "partial": 0,
+   "open": 10,
+   "no_claim": 9,
+   "no_claim_open": 9,
+   "computed": true,
+   "gate": "GateOutcome(disease='histiocytic_sarcoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=23.68, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'MEK inhibitor', 'allogeneic marrow graft', 'alpha-emitter radioimmunotherapy', 'autologous NK transfer', 'autophagy blocker', 'liposomal clodronate', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'radiotherapy, unspecified field', 'total-body irradiation', 'triple adhesion blocker'), arms_priced=2, arms_total=14)",
+   "arms_total": 14,
+   "arms_priced": 2
+  },
+  {
+   "key": "insulinoma",
+   "programs": [
+    {
+     "program": "partial pancreatectomy / nodulectomy with perioperative glucose support",
+     "CLOSED": 3,
+     "PARTIAL": 3,
+     "OPEN": 5
+    }
+   ],
+   "closed": 3,
+   "partial": 3,
+   "open": 5,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='insulinoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=225.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'streptozotocin', 'surgical complications, partial pancreatectomy', 'toceranib', 'triple adhesion blocker'), arms_priced=0, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 0
+  },
+  {
+   "key": "leukemia",
+   "programs": [
+    {
+     "program": "chlorambucil + prednisolone (indolent CLL); cytarabine-based cytotoxic induction (acute, grave)",
+     "CLOSED": 1,
+     "PARTIAL": 0,
+     "OPEN": 10
+    }
+   ],
+   "closed": 1,
+   "partial": 0,
+   "open": 10,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='leukemia', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=37.5, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'allogeneic marrow graft', 'autologous NK transfer', 'autophagy blocker', 'cyclophosphamide at maximum tolerated dose', 'cytarabine', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'total-body irradiation', 'triple adhesion blocker'), arms_priced=0, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 0
+  },
+  {
+   "key": "lymphoma",
+   "programs": [
+    {
+     "program": "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)",
+     "CLOSED": 1,
+     "PARTIAL": 2,
+     "OPEN": 7
+    },
+    {
+     "program": "doxorubicin + caninized anti-CD20 antibody + verdinexor (XPO1) -- smallest anchored B-cell set",
+     "CLOSED": 1,
+     "PARTIAL": 4,
+     "OPEN": 5
+    },
+    {
+     "program": "rabacfosadine monotherapy (Tanovea; canine-licensed relapse program, 1.0 mg/kg IV q21d)",
+     "CLOSED": 2,
+     "PARTIAL": 0,
+     "OPEN": 8
+    }
+   ],
+   "closed": 4,
+   "partial": 6,
+   "open": 20,
+   "no_claim": 20,
+   "no_claim_open": 20,
+   "computed": true,
+   "gate": "GateOutcome(disease='lymphoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=50.0, break_even_tail_days=None, unpriced=('CB-839', 'FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'L-asparaginase', 'autologous NK transfer', 'autophagy blocker', 'caninized anti-CD20', 'non-substrate cytotoxic', 'prednisolone', 'quadruple checkpoint blockade', 'rabacfosadine', 'radiotherapy, priming field', 'tandem CD19/CD20 CAR', 'triple adhesion blocker', 'verdinexor'), arms_priced=1, arms_total=14)",
+   "arms_total": 14,
+   "arms_priced": 1
+  },
+  {
+   "key": "mammary",
+   "programs": [
+    {
+     "program": "mastectomy +/- ovariohysterectomy (surgical standard; chemo benefit unproven)",
+     "CLOSED": 2,
+     "PARTIAL": 5,
+     "OPEN": 3
+    }
+   ],
+   "closed": 2,
+   "partial": 5,
+   "open": 3,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='mammary', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'surgical complications, mastectomy', 'triple adhesion blocker'), arms_priced=1, arms_total=9)",
+   "arms_total": 9,
+   "arms_priced": 1
+  },
+  {
+   "key": "mct",
+   "programs": [
+    {
+     "program": "toceranib + vinblastine + prednisolone (best obtainable medical program)",
+     "CLOSED": 1,
+     "PARTIAL": 3,
+     "OPEN": 6
+    }
+   ],
+   "closed": 1,
+   "partial": 3,
+   "open": 6,
+   "no_claim": 4,
+   "no_claim_open": 4,
+   "computed": true,
+   "gate": "GateOutcome(disease='mct', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=90.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'radiotherapy, unspecified field', 'toceranib', 'triple adhesion blocker'), arms_priced=3, arms_total=12)",
+   "arms_total": 12,
+   "arms_priced": 3
+  },
+  {
+   "key": "melanoma",
+   "programs": [
+    {
+     "program": "surgery/radiotherapy + Oncept (xenogeneic tyrosinase DNA vaccine)",
+     "CLOSED": 1,
+     "PARTIAL": 2,
+     "OPEN": 7
+    }
+   ],
+   "closed": 1,
+   "partial": 2,
+   "open": 7,
+   "no_claim": 6,
+   "no_claim_open": 6,
+   "computed": true,
+   "gate": "GateOutcome(disease='melanoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=90.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'Oncept tyrosinase vaccine', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'toceranib', 'triple adhesion blocker'), arms_priced=1, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 1
+  },
+  {
+   "key": "multiple_myeloma",
+   "programs": [
+    {
+     "program": "melphalan + prednisolone (pulse or daily dosing; +/- cyclophosphamide)",
+     "CLOSED": 1,
+     "PARTIAL": 2,
+     "OPEN": 9
+    }
+   ],
+   "closed": 1,
+   "partial": 2,
+   "open": 9,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='multiple_myeloma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=112.5, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'bortezomib', 'melphalan', 'non-substrate cytotoxic', 'prednisolone', 'quadruple checkpoint blockade', 'radiotherapy, osseous', 'radiotherapy, priming field', 'triple adhesion blocker'), arms_priced=0, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 0
+  },
+  {
+   "key": "nasal_carcinoma",
+   "programs": [
+    {
+     "program": "megavoltage or stereotactic radiotherapy, +/- toceranib phosphate",
+     "CLOSED": 0,
+     "PARTIAL": 4,
+     "OPEN": 7
+    }
+   ],
+   "closed": 0,
+   "partial": 4,
+   "open": 7,
+   "no_claim": 4,
+   "no_claim_open": 4,
+   "computed": true,
+   "gate": "GateOutcome(disease='nasal_carcinoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=225.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'radiotherapy, unspecified field', 'toceranib', 'triple adhesion blocker'), arms_priced=1, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 1
+  },
+  {
+   "key": "oral_scc",
+   "programs": [
+    {
+     "program": "wide surgical excision where resectable; definitive or stereotactic radiotherapy, or electrochemotherapy with bleomycin, where not",
+     "CLOSED": 2,
+     "PARTIAL": 2,
+     "OPEN": 8
+    }
+   ],
+   "closed": 2,
+   "partial": 2,
+   "open": 8,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='oral_scc', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'radiotherapy, unspecified field', 'surgical complications, mandibulectomy', 'triple adhesion blocker'), arms_priced=1, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 1
+  },
+  {
+   "key": "osteosarcoma",
+   "programs": [
+    {
+     "program": "amputation + adjuvant carboplatin (standard of care)",
+     "CLOSED": 2,
+     "PARTIAL": 2,
+     "OPEN": 6
+    }
+   ],
+   "closed": 2,
+   "partial": 2,
+   "open": 6,
+   "no_claim": 4,
+   "no_claim_open": 4,
+   "computed": true,
+   "gate": "GateOutcome(disease='osteosarcoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'L-MTP-PE', 'autologous NK transfer', 'autophagy blocker', 'inhaled liposomal IL-2', 'losartan', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'toceranib', 'triple adhesion blocker'), arms_priced=1, arms_total=11)",
+   "arms_total": 11,
+   "arms_priced": 1
+  },
+  {
+   "key": "pheochromocytoma",
+   "programs": [
+    {
+     "program": "unilateral adrenalectomy; stereotactic body radiotherapy where surgery is declined or the tumour is non-resectable",
+     "CLOSED": 2,
+     "PARTIAL": 4,
+     "OPEN": 6
+    }
+   ],
+   "closed": 2,
+   "partial": 4,
+   "open": 6,
+   "no_claim": 4,
+   "no_claim_open": 4,
+   "computed": true,
+   "gate": "GateOutcome(disease='pheochromocytoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=225.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'I-131-MIBG', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'surgical complications, adrenalectomy', 'toceranib', 'triple adhesion blocker'), arms_priced=0, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 0
+  },
+  {
+   "key": "pulmonary_carcinoma",
+   "programs": [
+    {
+     "program": "lung lobectomy (open or thoracoscopic-assisted), +/- adjuvant chemotherapy",
+     "CLOSED": 1,
+     "PARTIAL": 4,
+     "OPEN": 6
+    }
+   ],
+   "closed": 1,
+   "partial": 4,
+   "open": 6,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='pulmonary_carcinoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=225.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'surgical complications, lung lobectomy', 'toceranib', 'triple adhesion blocker', 'vinorelbine'), arms_priced=0, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 0
+  },
+  {
+   "key": "soft_tissue_sarcoma",
+   "programs": [
+    {
+     "program": "wide surgical excision +/- adjuvant radiotherapy (local-control standard)",
+     "CLOSED": 2,
+     "PARTIAL": 3,
+     "OPEN": 5
+    }
+   ],
+   "closed": 2,
+   "partial": 3,
+   "open": 5,
+   "no_claim": 5,
+   "no_claim_open": 5,
+   "computed": true,
+   "gate": "GateOutcome(disease='soft_tissue_sarcoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=112.5, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'radiotherapy, tumour bed', 'surgical complications, wide excision', 'triple adhesion blocker'), arms_priced=1, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 1
+  },
+  {
+   "key": "thyroid_carcinoma",
+   "programs": [
+    {
+     "program": "thyroidectomy where resectable; palliative or definitive radiotherapy where not",
+     "CLOSED": 2,
+     "PARTIAL": 3,
+     "OPEN": 7
+    }
+   ],
+   "closed": 2,
+   "partial": 3,
+   "open": 7,
+   "no_claim": 3,
+   "no_claim_open": 3,
+   "computed": true,
+   "gate": "GateOutcome(disease='thyroid_carcinoma', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'I-131', 'autologous NK transfer', 'autophagy blocker', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, hypofractionated', 'radiotherapy, priming field', 'toceranib', 'triple adhesion blocker'), arms_priced=1, arms_total=11)",
+   "arms_total": 11,
+   "arms_priced": 1
+  },
+  {
+   "key": "urothelial",
+   "programs": [
+    {
+     "program": "piroxicam (COX-2) + vinblastine (established medical standard)",
+     "CLOSED": 1,
+     "PARTIAL": 1,
+     "OPEN": 8
+    },
+    {
+     "program": "sorafenib (VEGFR/PDGFR\u03b2/BRAF multi-kinase) + piroxicam (candidate, PMID 42680778)",
+     "CLOSED": 1,
+     "PARTIAL": 3,
+     "OPEN": 6
+    }
+   ],
+   "closed": 2,
+   "partial": 4,
+   "open": 14,
+   "no_claim": 12,
+   "no_claim_open": 12,
+   "computed": true,
+   "gate": "GateOutcome(disease='urothelial', closed=True, survivable=False, mortality=None, budget=0.1, lethal_window_days=150.0, break_even_tail_days=None, unpriced=('FORWARD CNS-penetrant small molecule', 'GPX4 inhibitor', 'autologous NK transfer', 'autophagy blocker', 'mitoxantrone', 'non-substrate cytotoxic', 'quadruple checkpoint blockade', 'radiotherapy, priming field', 'triple adhesion blocker'), arms_priced=2, arms_total=10)",
+   "arms_total": 10,
+   "arms_priced": 2
+  }
+ ],
+ "totals": {
+  "CLOSED": 43,
+  "PARTIAL": 63,
+  "OPEN": 165
+ },
+ "routes_total": 271,
+ "no_claim": 109,
+ "no_claim_open": 109
+}
