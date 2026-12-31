@@ -2277,6 +2277,16 @@ convention(
     "number is a method convention rather than a quantity about dogs.",
     role=Role.METHOD)
 convention(
+    "course_length_tolerance_fraction", 0.25, "fraction of the measured course",
+    "How far a requested course length may sit from the one the harm figures were measured over "
+    "before the toxicity layer refuses to price it. A CONVENTION bounding what counts as the same "
+    "protocol, not an inference about dogs: every harm on this line is a whole-course count with "
+    "no exposure dimension, so a figure asked for a materially different length would not move at "
+    "all while the kill grew with the days. A quarter is chosen because the measured protocol's "
+    "own phases differ by about that much; nothing is claimed about a course outside it, which is "
+    "exactly why the layer raises rather than answers there.",
+    role=Role.METHOD)
+convention(
     "sensitivity_ladder_rungs", 6.0, "readings",
     "How many evenly spaced readings a reported sensitivity ladder shows between zero and the "
     "input's own unflattering end. A ladder exists to show that a margin moves MONOTONICALLY in an "

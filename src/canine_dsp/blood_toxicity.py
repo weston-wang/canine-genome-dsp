@@ -58,6 +58,27 @@ class Denominator(Enum):
     EYES = "eyes"
 
 
+class CourseLengthNotPriced(Exception):
+    """A course length was asked for that this line's harm evidence cannot price.
+
+    Every canine harm figure on this line -- all 23, the measured ten and the thirteen class
+    assumptions alike -- is declared ONCE_PER_COURSE, which means it is a whole-course count
+    collected over ONE protocol of a measured length. Such a figure carries no exposure
+    dimension, so it returns the same share of injured dogs whether it is asked for a month or
+    for ten years.
+
+    The kill side has no such limit: it scales with the days each agent is given. So a caller
+    asking the budget for a long course silently receives MORE KILL AT IDENTICAL HARM, which is
+    a flattering answer produced by the shape of the evidence rather than by any property of the
+    drugs. The compounding branches in `Harm.share` (PER_DOSE, PER_CYCLE) are the machinery that
+    would price it, and no harm on this line declares either, so they are unreached.
+
+    This is raised rather than answered because the alternative is a number that reads as priced.
+    A caller that genuinely wants the unpriced figure -- an audit demonstrating this very shape,
+    for instance -- passes allow_unpriced=True and gets it with this limitation on the record.
+    """
+
+
 class ExposureMismatch(Exception):
     """The exposure or denominator declared on a harm does not match the unit on its ledger
     entry. Raised rather than reconciled: the point of declaring both is that they disagree out
@@ -293,25 +314,39 @@ def all_harms() -> tuple:
 
 
 def organ_loads(regimen: Regimen, course_days: Optional[float] = None,
-                mode: str = "conservative") -> dict:
-    """Share of dogs injured in each organ over the whole course, by agent."""
+                mode: str = "conservative", allow_unpriced: bool = False) -> dict:
+    """Share of dogs injured in each organ over the whole course, by agent.
+
+    Refuses a course length the harm evidence cannot price: see `CourseLengthNotPriced`.
+    """
+    measured = LEDGER.value("course_days_measured_backbone")
     if course_days is None:
-        course_days = LEDGER.value("course_days_measured_backbone")
+        course_days = measured
     keys = {a.key for a in regimen.agents}
+    contributing = tuple(h for h in all_harms() if h.agent in keys)
+    if not allow_unpriced and contributing:
+        tolerance = LEDGER.value("course_length_tolerance_fraction")
+        off_by = abs(course_days - measured) / measured
+        unpriced = all(h.exposure is Exposure.ONCE_PER_COURSE for h in contributing)
+        if unpriced and off_by > tolerance:
+            raise CourseLengthNotPriced(
+                f"asked for a {course_days:.0f}-day course against harm figures measured over "
+                f"{measured:.0f} days, and all {len(contributing)} contributing harms are "
+                f"{Exposure.ONCE_PER_COURSE.value}, so the load would not move at all while the "
+                f"kill grew with the days. Pass allow_unpriced=True to see that shape on purpose."
+            )
     out = {}
-    for h in all_harms():
-        if h.agent not in keys:
-            continue
+    for h in contributing:
         out.setdefault(h.organ, []).append((h.agent, h.key, h.share(course_days, mode)))
     return out
 
 
 def heaviest_organ(regimen: Regimen, course_days: Optional[float] = None,
-                   mode: str = "conservative") -> tuple:
+                   mode: str = "conservative", allow_unpriced: bool = False) -> tuple:
     """The organ carrying the most, and what it carries. Loads on one organ are combined as
     independent chances of being injured rather than added, because two drugs injuring the same
     organ in the same dog is one injured dog and not two."""
-    loads = organ_loads(regimen, course_days, mode)
+    loads = organ_loads(regimen, course_days, mode, allow_unpriced)
     rows = []
     for organ, items in loads.items():
         kept = 1.0

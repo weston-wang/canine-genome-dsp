@@ -131,3 +131,62 @@ def test_the_flattering_half_of_a_disagreement_is_not_taken():
     assert chosen.key == "heart_failure_doxorubicin"
     assert (LEDGER.for_a_verdict("heart_failure_doxorubicin")
             > LEDGER.for_a_verdict("heart_failure_doxorubicin_given_over_an_hour"))
+
+
+def test_the_budget_refuses_a_course_length_its_harm_figures_cannot_price():
+    """A ten-year course cannot be priced from whole-course harm counts, so it is refused.
+
+    The alternative is worse than a refusal: the load does not move while the kill grows with the
+    days, so the answer would read as priced and would flatter a long course by construction.
+    """
+    measured = LEDGER.value("course_days_measured_backbone")
+    # The measured length is priced.
+    T.heaviest_organ(R.BACKBONE, course_days=measured)
+    with pytest.raises(T.CourseLengthNotPriced):
+        T.heaviest_organ(R.BACKBONE, course_days=3650.0)
+    # And it can still be obtained on purpose, which is how the audit demonstrates the shape.
+    T.heaviest_organ(R.BACKBONE, course_days=3650.0, allow_unpriced=True)
+
+
+def test_the_course_length_refusal_bites_both_ways():
+    """Bounded from the inputs rather than asserted at a typed length, and checked in both
+    directions: just inside the stated tolerance is priced, just outside is refused. A guard that
+    only ever refuses, or only ever answers, is a fact about the guard."""
+    measured = LEDGER.value("course_days_measured_backbone")
+    tolerance = LEDGER.value("course_length_tolerance_fraction")
+    inside = measured * (1.0 + tolerance * 0.9)
+    outside = measured * (1.0 + tolerance * 1.1)
+    T.heaviest_organ(R.BACKBONE, course_days=inside)
+    with pytest.raises(T.CourseLengthNotPriced):
+        T.heaviest_organ(R.BACKBONE, course_days=outside)
+    # Shorter than measured is just as unpriced as longer: the figure has no exposure dimension,
+    # so it OVER-charges a short course exactly as it under-charges a long one.
+    with pytest.raises(T.CourseLengthNotPriced):
+        T.heaviest_organ(R.BACKBONE, course_days=measured * (1.0 - tolerance * 1.1))
+
+
+def test_harm_is_invariant_to_course_length_while_kill_is_not():
+    """The shape itself, pinned so that no later reader can take a long course as priced."""
+    measured = LEDGER.value("course_days_measured_backbone")
+    loads = {T.heaviest_organ(R.BACKBONE, course_days=d, allow_unpriced=True)[0][1]
+             for d in (measured, measured * 10.0, measured * 30.0)}
+    assert len(loads) == 1, "a harm with an exposure dimension would move this"
+
+
+def test_a_per_course_only_harm_table_is_what_makes_a_hold_unpriceable():
+    """Asserts the LINK, not the present state, so that adding a per-cycle figure does not fail a
+    test for being an improvement. Either every harm is a whole-course count -- and then a course
+    of another length cannot be priced -- or one carries an exposure, and then the compounding
+    code in Harm.share is reached and a hold becomes scoreable."""
+    exposures = {h.exposure for h in T.all_harms()}
+    only_per_course = exposures == {T.Exposure.ONCE_PER_COURSE}
+    measured = LEDGER.value("course_days_measured_backbone")
+    if only_per_course:
+        with pytest.raises(T.CourseLengthNotPriced):
+            T.heaviest_organ(R.BACKBONE, course_days=measured * 10.0)
+    else:
+        # A rate that compounds must give a DIFFERENT load over a longer course.
+        short = T.heaviest_organ(R.BACKBONE, course_days=measured, allow_unpriced=True)[0][1]
+        long = T.heaviest_organ(R.BACKBONE, course_days=measured * 10.0,
+                                allow_unpriced=True)[0][1]
+        assert long > short

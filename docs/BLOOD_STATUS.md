@@ -5,22 +5,48 @@ Latest state is in the block directly below; dated history follows it and is nev
 
 ## CURRENT ANSWER
 
-**None yet. No verdict has been computed on this branch.** The line was opened on 2026-12-31 and is
-being built in two stages, in this order:
+**The answer is NO, and not on potency. No programme on this line clears this disease, and the
+marrow is the reason.** Stated as a conjunction rather than as odds, per rule 12.
 
-1. **Shape** (done, section B.1): the number ledger, the escape enumeration and the site table.
-2. **Closing work** (in progress): the growth bar is derived (section B.3). Still to come: the
-   agent catalogue, the route margins, the whole-course toxicity gate, the net-survival gate
-   against standard care, the dose optimisation and the Monte Carlo sweeps.
+The line is **ON HOLD** from 2026-12-31 at the user's instruction ("focus on the original 3 lines,
+put others on hold until you solve those again"). Everything below was true when it stopped.
 
-Nothing on this branch may be read as "closed" until stage 2 has computed it. `blood_sites.verdict()`
+1. **Every programme is behind standard care at the earliest horizon.** The net-survival gate reads
+   at five horizons and binds at the first: the four-drug backbone leaves 50% of dogs alive at day
+   30 against 69% under standard care. The gate is on the whole curve because a treatment death is
+   paid on day one while any benefit accrues over months.
+2. **The marrow organ budget fails on its own.** 0.504 of dogs injured for the backbone against a
+   one-in-three budget, 0.886 with all agents. This is independent of mortality: dropping the agent
+   that carries half the death risk moves whole-course death from 27% to 6% and the marrow load
+   **not at all**. The marrow gate was never a mortality problem.
+3. **The one programme that beat standard care late is WITHDRAWN as a closure** (section B.27).
+   A matched-littermate marrow graft carried a measured canine outcome -- eight of ten dogs grafted
+   in first remission alive past four years -- and was the only thing on this line ahead at four
+   years. The user's rule that a compartment may not be removed covers **replacing** one, so it may
+   not close a site here. Its results stay on the record as superseded, exactly as the enucleation
+   results were kept on the sibling lines, and are not deleted.
+4. **What the line therefore owes: clearing the marrow compartment by therapy, in a dog, without
+   replacing it.** Nothing in the catalogue does this today. That search had not started when the
+   hold came.
+5. **A ten-year HOLD cannot be priced here at all** (section B.27), which is a limit of the evidence
+   and not a finding about the drugs. Every one of the 23 harm figures is a whole-course count over
+   one protocol, so the toxicity layer returns the same injured share for a month as for a decade
+   while the kill grows with the days. Asked for a ten-year course the model would report 388 logs
+   of kill against 14.6, at an identical load. `blood_toxicity.organ_loads` now **refuses** such a
+   request rather than answering it.
+
+The earlier statement that "ten years here is a question about eradication rather than control" is
+**withdrawn as a finding**. It was not a comparison of holding against clearing; it was the only
+thing the line could price.
+
+Nothing on this branch may be read as "closed" unless the code computed it. `blood_sites.verdict()`
 raises for any row whose verdict has not been computed, so an unscored row cannot be read as closed.
 
 The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 178 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 179 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -1614,3 +1640,106 @@ early deaths in a treated dog attributable to the disease's non-bulk mechanisms,
 here reports separately; the bound above is derived from the comparator, and a value would not be.
 
 240 blood tests pass; 178 ledger entries.
+
+---
+
+## B.27 — the transplant withdrawn, and a ten-year hold found to be unpriceable (2026-12-31)
+
+Two things happened in the same pass, both from the user's message that "all of those hold, i
+believe these diseases are part of the reason why dogs dont live longer, so 10 years is an
+important hold". The line then went **on hold** at his next message.
+
+### The marrow graft is withdrawn as a closure
+
+His standing rule that a compartment may not be **removed** (given for the eye: "Eye removal is not
+an option, look for other therapy") covers **replacing** one. A matched-littermate marrow graft
+replaces the marrow compartment, so it may not carry a closure on this line.
+
+What is withdrawn, and kept on the record rather than deleted:
+
+- `THE_GRAFT_PROGRAMME` as the line's best programme. It was the only thing here ahead of standard
+  care at four years, on a measured canine outcome (eight of ten dogs grafted in first remission
+  alive past four years, PMID 35789057).
+- **All of the threshold work in B.19–B.26 is superseded by the withdrawal**, including B.26's
+  answer that the graft's own death risk would have to fall to between **11.5%** (reading the
+  benefit at its lower bound, 0.4439) and **22.1%** (reading it at its point estimate, 0.80)
+  against a measured 30%. That number was standing in for a question the withdrawal removes. It is
+  correct as computed and should not be re-derived, extended, or quoted as a live result.
+- B.24's correction stands as a **method** lesson even though its subject is gone: risk was being
+  read on ten dogs and benefit on nine, from one cohort, which was the flattering choice on both
+  sides at once. Check both sides of any figure against the same denominator.
+
+**What the line owes instead** is the question the threshold was standing in for: *what clears the
+marrow compartment by therapy, in a dog, without replacing it.* Nothing in the catalogue of 20
+agents does this. The honest starting point is already computed and is not a mortality problem --
+dropping the agent carrying half the death risk moves whole-course death from 27% to 6% and the
+marrow load not at all. That search had **not started** when the hold came.
+
+### A ten-year hold cannot be priced on this line's evidence
+
+Ten years alive is the bar, and on its face a ten-year **hold** satisfies it as well as a clearance:
+a dog whose disease is suppressed for a decade has had the decade. This line's record said the
+opposite -- that ten years here is a question about eradication rather than control -- and that is
+**withdrawn as a finding**. It was never a comparison of holding against clearing. It was the only
+thing the line could price.
+
+Every harm figure here, all 23 (the measured ten and the thirteen class assumptions alike), is
+declared `ONCE_PER_COURSE`: a whole-course count collected over one protocol of a measured length.
+Such a figure has **no exposure dimension**, so it returns the same share of injured dogs for a
+month as for a decade. The kill side has no such limit. Generated by
+`blood_standard_audit.the_ten_year_hold_cannot_be_priced()`:
+
+| course asked for | logs of kill delivered | heaviest organ | share of dogs injured | budget prices it |
+|---|---|---|---|---|
+| 105 days | 14.58 | marrow | 0.5042 | yes |
+| 730 days | 80.50 | marrow | 0.5042 | no |
+| 1460 days | 157.49 | marrow | 0.5042 | no |
+| 3652 days | 388.73 | marrow | 0.5042 | no |
+
+25.33 logs are needed to clear. So a caller asking for a long course receives **more kill at
+identical harm**, and would conclude that dosing longer is nearly free. That is a flattering answer
+produced by the shape of the evidence, not by any property of the drugs.
+
+`blood_toxicity.organ_loads` and `heaviest_organ` now **raise `CourseLengthNotPriced`** for a course
+materially different from the measured one while every contributing harm is per-course, instead of
+answering. A caller that wants the unpriced figure on purpose -- the audit above -- passes
+`allow_unpriced=True`. Tolerance is a stated convention (`course_length_tolerance_fraction`, a
+quarter), not an inference. Three facts worth keeping:
+
+- The refusal **bites in both directions**: a course shorter than the measured one is equally
+  unpriced, because a per-course figure over-charges a short course exactly as it under-charges a
+  long one. The test asserts both and derives its lengths from the tolerance, so it cannot drift.
+- The machinery to price a hold **exists and is unreached**. `Harm.share` compounds a rate over
+  exposure for `PER_DOSE` and `PER_CYCLE`, and no harm on this line declares either, so neither
+  branch ever runs. The one thing that would make a hold scoreable is a canine harm figure for any
+  agent here carried per cycle or per dose.
+- **No caller in the line had ever passed `course_days`.** Every organ load in the whole line sits
+  at the measured 105 days, so this was dead machinery behind a live-looking parameter -- the same
+  stated-versus-consumed shape this project has now caught several times.
+
+The test for this is written as an **implication, not a state**: either every harm is a whole-course
+count, and then another length cannot be priced, or one carries an exposure, and then the compounding
+code is reached and a longer course must give a different load. Written as "all harms are per-course"
+it would have failed the moment somebody improved the table.
+
+### Open items, named rather than part-done
+
+Carried forward for whoever lifts the hold. None of these is started.
+
+1. **Clearing the marrow by therapy without replacing it** (above). The replacement search, across
+   axes and languages, is the line's main debt.
+2. **The median-versus-tail readout rule** from the bone line (a median is holding evidence, a tail
+   is clearing evidence) has not been applied here. It may rescue evidence for agents previously
+   capped, which matters more now that the graft is gone.
+3. **`blood_optimization.py` is not built**: the chance-constrained dose search at the 90th
+   percentile of each load's own posterior, element-wise against the stored rule-of-three bound,
+   with shadow prices.
+4. **Five `HANDLED_ELSEWHERE` items** in the escape ledger are still unbuilt.
+5. **The gentler-front-end search** that the day-30 deficit points to.
+6. **The disease-consumption term in the organ budget.** The marrow is both a disease site and a
+   budget organ, and the budget carries only drug load.
+7. **The resolution test on the remaining measured negatives**, explicitly including the
+   5-azacytidine antagonism (PMID 24033105): did the negative have the power to detect the effect.
+8. A literature question claimed from the lymph node line -- whether any larger canine transplant
+   series reports an early non-relapse death -- is **moot** under the withdrawal and should not be
+   picked up.

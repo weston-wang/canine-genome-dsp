@@ -526,3 +526,97 @@ def _every_cell_for_the_poison_test() -> None:
         T.heaviest_organ(programme)
     for episode in M.EPISODES:
         L.for_a_verdict(episode.key)
+
+
+def the_ten_year_hold_cannot_be_priced() -> dict:
+    """Why a ten-year HOLD is not an option this line can score, and what asking for one would do.
+
+    The user's standing bar is ten years, and his reason for it (2026-12-31) is that these
+    diseases are part of why dogs do not live longer, so ten years has to hold. Ten years alive
+    is the goal, and HOLDING for ten years is on its face as good as CLEARING: a dog whose
+    disease is suppressed for a decade has had the decade. This line's record says the opposite --
+    that ten years here is a question about eradication rather than control -- and that
+    conclusion needs checking against what the line can actually compute, because it was reached
+    from the toxicity budget rather than from a comparison of the two.
+
+    It does not survive the check, and the reason is a property of the EVIDENCE, not of the drugs.
+    Every harm figure this line has, all twenty-three, is declared ONCE_PER_COURSE: a whole-course
+    count collected over one protocol of a measured length. Such a figure has no exposure
+    dimension, so it returns the same share of injured dogs for a month as for a decade. The kill
+    side has no such limit -- it scales with the days each agent is given. So the model asked for
+    a ten-year course returns MORE KILL AT IDENTICAL HARM, and would conclude that dosing longer
+    is close to free.
+
+    That is why `organ_loads` now REFUSES such a request (`CourseLengthNotPriced`) instead of
+    answering it. The honest statement is not "a path must clear and stop", which reads as a
+    finding, but "this line can price a course of about the measured length and no other", which
+    says where the limit is. The machinery to price a longer one exists and is unused: the
+    PER_DOSE and PER_CYCLE branches of `Harm.share` compound a rate over exposure, and no harm on
+    this line declares either, so neither branch is ever reached.
+
+    Returns the two sides of the shape at four course lengths, the refusal, and what it would take
+    to price a hold at all.
+    """
+    from . import blood_toxicity as T
+    from . import blood_routes as R
+    from .blood_schedule import arithmetic, logs_needed
+    from .core.blood_regimen import Compartment, Stratum
+
+    measured = LEDGER.value("course_days_measured_backbone")
+    ten_years = LEDGER.value("horizon_years") * LEDGER.value("days_per_year")
+    lengths = (measured,
+               LEDGER.value("horizon_two_years_days"),
+               LEDGER.value("horizon_four_years_days"),
+               ten_years)
+    needed = logs_needed(Stratum.B_ALL)
+
+    rows = []
+    for days in lengths:
+        a = arithmetic(R.BACKBONE, Stratum.B_ALL, Compartment.SYSTEMIC, course_days=days)
+        organ, load, _ = T.heaviest_organ(R.BACKBONE, course_days=days, allow_unpriced=True)[0]
+        refused = False
+        try:
+            T.heaviest_organ(R.BACKBONE, course_days=days)
+        except T.CourseLengthNotPriced:
+            refused = True
+        rows.append({
+            "course days": days,
+            "logs delivered": a.delivered,
+            "net logs": a.net,
+            "heaviest organ": organ.name,
+            "share of dogs injured": load,
+            "the budget refuses to price it": refused,
+        })
+
+    harms = T.all_harms()
+    by_exposure = {}
+    for h in harms:
+        by_exposure[h.exposure.name] = by_exposure.get(h.exposure.name, 0) + 1
+
+    return {
+        "the bar": "ten years alive, which a HOLD would satisfy as well as a clearance",
+        "logs needed to clear": needed,
+        "rows": tuple(rows),
+        "every harm figure's exposure": by_exposure,
+        "harm is invariant to course length": (
+            max(r["share of dogs injured"] for r in rows)
+            == min(r["share of dogs injured"] for r in rows)),
+        "kill is not": rows[-1]["logs delivered"] > rows[0]["logs delivered"],
+        "WHAT THE RECORD SAID": (
+            "that ten years here is a question about ERADICATION rather than control, because no "
+            "agent can run ten years inside the toxicity limit"
+        ),
+        "WHAT IS ACTUALLY TRUE": (
+            "that this line cannot price a course materially longer than the one its harm figures "
+            "were measured over, so it has never COMPARED holding against clearing. Asked for a "
+            "ten-year course it would report the same injured share as for 105 days against "
+            f"{rows[-1]['logs delivered']:.0f} logs of kill instead of "
+            f"{rows[0]['logs delivered']:.1f} -- a flattering answer produced by the shape of the "
+            "evidence. The budget now refuses the question rather than answering it."
+        ),
+        "what would price a hold": (
+            "a canine harm figure for any agent here carried PER CYCLE or PER DOSE rather than "
+            "per course, which is the one thing that would let a rate compound over exposure. The "
+            "compounding code exists in Harm.share and no harm on this line reaches it."
+        ),
+    }
