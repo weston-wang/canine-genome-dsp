@@ -1910,3 +1910,40 @@ an instruction to the solver, the other is a count over draws.
 **The separation to confirm, and it holds:** the worst-case organ total does sum each load at its own high end, and it is
 never quoted as a confidence level; every published share is drawn jointly, one load vector per draw
 (`draws["tox"][i]`), with the budget checked on that draw's own sum.
+
+## M.65 - whose fact is an escape? Nothing is declined per site here; but the dominant agent's dominant failure mode is not in the ledger at all
+
+A worst-route search running PER COMPARTMENT can hand the same dog a different escape set at each site. That is right for
+a property of the tumour clone -- a sanctuary clone can carry different genetics from the one in the body -- and wrong,
+in the flattering direction, for a fact about the DOG or the PROGRAMME: declining such a fact at one site makes that site
+look better and nothing in the per-compartment answer shows the same dog was charged it elsewhere.
+
+**Checked, and absent here.** `lymphoma_joint._escapes` takes the LINEAGE only and takes no compartment argument, so the
+escape set is identical at every site: 26 for B-cell, 24 for T-cell, the same list in the body and behind the barrier.
+What does vary per site is which agents are in the pool and what access each has, and an escape marked NOT APPLICABLE at a
+site is one the programme THERE uses no agent against -- a statement about the programme, not a declined fact.
+
+**But the check found something else, and it is about the agent carrying 95% of the B-cell dose.** This line's own section
+M.40 established that the first-in-dog CAR-T failed on **PERSISTENCE**, not on checkpoint drag
+(doi 10.1016/j.ymthe.2025.12.010), and section M.56 quotes the group running the dog trials saying expansion, persistence
+and activity in dogs have been limited. **There is no persistence escape in either ledger.** The list carries
+"T-cell exhaustion / immunosuppressive microenvironment" -- a different mechanism, and the one M.40 showed is NOT the
+binding risk in dogs.
+
+Persistence is not unmodelled: it is a swept duty term in `lymphoma_cart_transfer.PERSISTENCE` (0.15-1.0, Beta(2,3)) and
+a named forward path. But a swept duty is not an escape. A duty term scales a kill; an escape can DEFEAT an agent on its
+axis and force the route onto whatever else covers it, and nothing in the ledger makes the programme answer the question
+"what closes this route if the cells do not last?". Since the CAR-T carries 0.95 of the B-cell body dose and 1.0 of the
+B-cell brain dose, and both rows clear in under 1% of the prior, **this is the most consequential unmodelled item on the
+line.** Recorded here rather than closed, because adding an escape changes the verdict and the catalogue needs the
+candidate answers first (bendamustine lymphodepletion is the measured canine path, 880 -> 310 cells/uL in 11 dogs with no
+dose-limiting toxicity, PMID 42969556).
+
+**PROSE IS NOT A CONSTRAINT.** This status document is full of dated sections quoting Wes verbatim, and M.40's persistence
+finding is one of them: written down, and not implemented. The next pass on this line should ask of each such section
+which of its statements the code enforces.
+
+### Suite
+
+96 passed in 57 minutes at commit `fdc51d1`, covering sections through M.63. The four tests added after that run pass as
+a group in 43 s (M.58's cap identity, M.60/M.62's graft, M.63's share declarations, M.64's reseeded robustness).
