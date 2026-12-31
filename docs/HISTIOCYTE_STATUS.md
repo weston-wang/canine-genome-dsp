@@ -6171,3 +6171,37 @@ No row reaches zero at any share. The dominant unknown on the strict reading is 
 **Still short at the ceiling:** soft organs and joints need the first drug 4-5% more potent, the eye 1.7-fold, bone 3-fold. **Forward construct:** a platelet-sparing BCL-xL degrader, dosed in 20 people with one dose-limiting event (PMID 41225624), removes the blood-count limit and not the ceiling. **Canine evidence** in this tumour for BCL-xL dependence: none found in English, Japanese, Chinese or Korean. Figures from never-arrested canine cells are marked wrong-state and used neither way.
 
 **Owed (relayed lesson):** re-read in full the papers behind this line's negative findings, the CSF1R refusal first.
+
+---
+
+## 2027-01-01 00:10 UTC. Audit of every brain row against the commit history
+
+Wes: "Go over each row of the brain site again, because the original repo worked hard closing all of those. I'm worried you missed the history there and fabricated something." An audit of the record, not new modelling. Method: `full_ledger.ledger()` was executed at each of the 70 commits from fb154e9 to the tip and every change of mark diffed; before fb154e9 the marks were read from `availability_tiers.PROGRAM_A_ROUTES`, `deterministic_closure` and the commit messages. Two independent witnesses: `docs/the_closed_ledger.html` (October) and `docs/flow/published_2026-12-31_1723.html`.
+
+**The chain, which is the same for every escape route within a compartment** (the model gives all routes at a site one margin; the persister differs only through the dormancy term).
+
+| Step | Commit | Brain tissue (invading edge) | Spinal fluid and meninges | What it rested on, in the record's words |
+|---|---|---|---|---|
+| 1 | 63151e4, 1 Oct | OPEN, -0.0491/day | OPEN, -0.0360/day | "0 of 10 routes closed" on systemic agents; closed only under local delivery plus continuous dosing |
+| 2 | a536081, 2 Oct | CLOSED, +0.0416 | CLOSED, +0.0592 | "measured intrinsic penetration clears it orally": paxalisib, a sagopilone-class agent, RGN3067; "no implant, no catheter, no sonication" |
+| 3 | 06667f7, daafc6c, 7f2bc69, 2 Oct | CLOSED, +0.59 | CLOSED, +0.61 | "All 16 routes close": a "derived 1.17/day cytotoxic" (RGN3067); licensed-only set "3 MARGIN, 12 STRUCTURAL, 1 GATED, 0 OPEN" |
+| 4 | aef8a18 and ee3b8ad, 30 Dec | OPEN, -0.014 (-0.025 to +0.011) | +0.004 | CORRECTED: "reads a total plasma peak as free brain drug"; "20 uM TOTAL at 97.4-98.2% binding and its 616 nM IC50 is from a 144-hour assay, so the derived kill is 0.063/day, not 1.17/day" |
+| 5 | 4745cd4, 522fbe5, cd46012, fb154e9, 30 Dec | CLOSED, +0.1490 | CLOSED, +0.1664 | a new programme: mebendazole (dog spinal-fluid level, PMID 37701529; canine glioma potency, PMID 28078780), a pulsed proteasome inhibitor, and the focused-ultrasound route at gain 4.95 |
+| 6 | 030c184, 31 Dec 12:05 | CLOSED, +0.0926 | CLOSED | CORRECTED: proteasome recovery half-life read from its source, kill 0.100 to 0.020/day |
+| 7 | db3c418, 31 Dec 12:23 | unchanged | OPEN, -0.0155 | CORRECTED: the beam's tissue gain had been applied in the fluid, "worth +0.100/day" |
+| 8 | d58ca24, 31 Dec 12:30 | unchanged | CLOSED, +0.2418 | intrathecal bolus, fluid gain 10.5 |
+| 9 | 63e8522, f8a1455, e60e77f, c5790d7, a20ad12, 31 Dec | zero by day 162 to 218 if at least 71% of mebendazole's effect is cell death, else 32% short | zero by day 86 to 154 | SUPERSEDED by Wes's rule "if a therapy doesnt kill enough is a therapy that didnt work": a holding margin is no longer a closure, and the cells-lost share is swept |
+
+Rows outside the 22 computed ones that bear on the brain: tubulin-side resistance (CLOSED fb154e9, OPEN d0e4cce, CLOSED 6c9dcad, OPEN 030c184) and mitotic slippage (CLOSED fb154e9, OPEN 030c184) both opened on the step-6 correction; MGMT repair went from "STRUCTURAL" (06667f7) to "INAPPLICABLE, NOT OPEN" (fb154e9), a relabel; the second primary went from "GATED" on the CDK4/6 anchor (06667f7) to "NOT CLOSED BY ANY KILL RATE" (fb154e9) after aef8a18 found the anchor's two drugs "conflict on QT and CYP3A4"; the MTAP rows went from GATED to conditional on a prior (b0a3ad9) on Wes's "I don't want test based module".
+
+**Classification.** Every change of mark has a commit and a stated reason. Steps 4, 6 and 7 are CORRECTED, step 9 is SUPERSEDED. UNEXPLAINED: 0 of 22 computed rows, 0 of the other brain rows. Nothing was lost or overwritten: both witnesses agree with the branch (the October page reads "+0.59 and +0.61 per day"; the 17:23 page reads +0.0926 tissue and -0.0035 fluid under the beam).
+
+**Was the brain genuinely closed on the original basis?** No. The October closure rested on one derived kill rate that its own source does not support, and 12 of its 16 licensed-only closures were "structural", meaning the lesion cannot apply to the drug, not that the drug removes the cells. It was withdrawn on 30 December by reading the source in full, before any of last night's rules existed.
+
+**Does the current record assert something the history does not support?** Yes, in both compartments, and both date from the 30 and 31 December re-closure (steps 5 and 8), not from last night's rewriting. Neither mark has been changed yet; they are recorded here as defects.
+
+1. *Brain tissue: the ultrasound gain is credited every day and paid for six times.* The route carries duty 1.0, a figure a536081 gave the implanted device because it is "re-sonicated at each drug cycle" with an infused drug. 8c7283d states the rule itself: "barrier opening is transient, so a drug cycle benefits only if it has its own sonication". Mebendazole is an oral daily drug over 278 days, and the programme pays for six sessions. The barrier is restored within about an hour of sonication (full text read, PubMed, [DOI 10.1016/S1470-2045(23)00112-2](https://doi.org/10.1016/S1470-2045(23)00112-2)). c7e2edf already recorded what the row reads without the gain: "+0.0926 with the 4.95 gain, -0.0076 without".
+2. *Brain tissue: the credited level is above what opening a barrier can produce.* The row credits 3.2 times the dog's measured spinal-fluid level (4.95 x 0.655). dd50693 established that the spinal-fluid level is the unbound plasma level. Opening tight junctions lets tissue equilibrate with unbound plasma; it cannot exceed it. The 5.9-fold figure is carboplatin going from 2% to 12% of plasma, far below equilibrium, and cd46012's own note says the gain "may be smaller" for a drug that already crosses. At the ceiling, with the barrier permanently open, the row reads +0.0081/day: it holds and does not reach zero at any cells-lost share.
+3. *Spinal fluid: the injected drug is not named, and the kill is taken on an averaged concentration.* The 10.5 gain multiplies mebendazole's level; the route's own record says "no agent in this programme has canine intrathecal safety data", and no intrathecal form of that drug appears anywhere in this branch. The gain is 150-fold for 7% of the time averaged into 10.5-fold all the time, but kill rises with the logarithm of concentration, so the average overstates it: taken pulse by pulse the row reads +0.062 to +0.074/day against the 0.0745/day it needs, not +0.2418.
+
+**Consequence if the three are applied:** neither brain compartment reaches zero on agents in hand. Brain tissue would be open for want of depth, and the delivery question becomes which agent the route is carrying, since a barrier-opening route pays only for a drug that does not already cross.
