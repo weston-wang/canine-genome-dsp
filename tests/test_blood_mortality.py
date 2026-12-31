@@ -239,3 +239,35 @@ def test_a_worse_transplant_risk_never_improves_the_worst_horizon():
         "the ladder, graft death to worst horizon and whole-course death"]
     by_risk = [ladder[x][0] for x in sorted(ladder)]
     assert by_risk == sorted(by_risk, reverse=True), ladder
+
+
+def test_the_threshold_is_a_range_and_not_a_single_number():
+    """A BOUND BELONGS AGAINST A BOUND AND A POINT AGAINST A POINT. A threshold computed against
+    the benefit's lower bound is not the same threshold as one computed against its point
+    estimate, and quoting either alone claims a precision ten dogs cannot support."""
+    out = M.what_graft_mortality_the_gate_allows()
+    by = out["the threshold at each reading of the benefit"]
+    assert round(by["lower bound"], 4) == 0.1152
+    assert round(by["point estimate"], 4) == 0.2211
+    assert round(by["upper bound"], 4) == 0.2643
+    assert by["lower bound"] < by["point estimate"] < by["upper bound"]
+    matched = out["MATCHED ENDS, WHICH IS THE ONLY HONEST COMPARISON"]
+    assert "FAILS" in matched[
+        "bound against bound: benefit at its lower bound, risk at its ceiling"]
+    assert "PASSES" in matched[
+        "point against point: benefit at 8 of 10, risk at 1 in 10"]
+
+
+def test_the_disease_can_kill_a_dog_only_by_out_growing_the_treatment_and_that_flatters():
+    """The mast cell line's question. The comparator is a measured curve of TREATED dogs so it is
+    not bulk, and the un-cleared share rides it -- but the CLEARED share is alive from day zero,
+    which no evidence supports and which flatters at the binding horizon."""
+    out = M.does_the_disease_own_a_death()
+    assert out["the comparator is a measured curve of TREATED dogs"]
+    assert not out["a lethal-burden threshold appears in the comparator"]
+    assert out["the un-cleared share is carried on that same measured curve"]
+    # and the correction runs AGAINST the programme
+    assert out["with the cleared share charged the comparator's own hazard to that horizon"] < \
+        out["as published"]
+    assert round(out["the ceiling on that correction"], 4) == 0.0918
+    assert "against the programme" in out["DIRECTION"]

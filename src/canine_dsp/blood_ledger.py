@@ -2284,3 +2284,15 @@ convention(
     "better answer -- so the rungs are spaced from the input's own range and never typed, which "
     "also stops a ladder being drawn over a range the input does not have.",
     role=Role.METHOD)
+
+derived(
+    "graft_clears_the_marrow_in_first_remission_point_estimate",
+    "share of dogs", Role.RESPONSE,
+    ("transplant_cohort_grafted_in_first_remission",),
+    lambda get: 8.0 / get("transplant_cohort_grafted_in_first_remission"),
+    "The POINT ESTIMATE of the graft's benefit, eight of the ten dogs that had not relapsed alive "
+    "past four years. Derived from the cohort size rather than typed, so it cannot drift from the "
+    "denominator the risk is read on. It exists because a threshold computed against the benefit's "
+    "LOWER BOUND is not the same threshold as one computed against its point estimate, and quoting "
+    "either alone claims a precision ten dogs cannot support: a bound belongs against a bound and a "
+    "point against a point.")

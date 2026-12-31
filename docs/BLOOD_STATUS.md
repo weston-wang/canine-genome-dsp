@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 177 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 178 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -1563,3 +1563,54 @@ budget fails, so the maximum is the definition of the constraint rather than an 
 quantity, and the Monte Carlo takes no maximum over organs per draw.
 
 239 blood tests pass.
+
+## B.26 The threshold is a range, and the disease can only out-grow the treatment
+
+**A CORRECTION TO WHAT B.24 REPORTED.** B.24 published a single threshold — the graft programme
+passes at a transplant death risk at or below 0.1152 — and that figure is the threshold **only when
+the benefit is read at its lower bound**. A bound belongs against a bound and a point against a
+point, and quoting one threshold without its benefit reading claims a precision ten dogs cannot
+support. The threshold at each reading:
+
+| benefit read as | threshold on the graft's own death risk |
+|---|---|
+| lower bound, 0.4439 | 0.1152 |
+| point estimate, 8 of 10 = 0.80 | 0.2211 |
+| upper bound, 0.9748 | 0.2643 |
+
+**Matched ends, which is the only honest comparison.** Bound against bound — benefit at 0.4439
+against risk at its 0.300 ceiling — **fails**, and by more than the whole of its own point-estimate
+risk. Point against point — benefit at 0.80 against risk at 1 in 10 — **passes**, with room rather
+than marginally. So which end is read decides this, and the two readings are not close. The lymph
+node line found the same mismatch one level up on its own side and corrected its published figure
+from "80% past four years against a 30% chance of death" to 44% against 30%; our lower bounds agree
+exactly, which is the useful cross-check.
+
+The point estimate is now `derived` from the cohort size rather than typed, so it cannot drift from
+the denominator the risk is read on.
+
+**Does the disease own a death?** The mast cell line's question, and this is the clearest instance on
+the project, because the non-bulk deaths in this disease are the early ones and the gate binds at
+day 30. Half the answer is reassuring:
+
+- The **comparator is not bulk**. It is an exponential fitted to the measured median survival of
+  dogs in this disease **who were treated**, so every mechanism those dogs died of — blast count in
+  the circulation, marrow failure, sepsis — is already inside it, and no lethal-burden threshold
+  appears in it anywhere.
+- The **un-cleared share of the programme rides that same measured curve**, so those dogs are not
+  bulk either.
+
+The other half is not, and it runs **against** the programme: the share the programme **clears** is
+counted alive at every horizon from day zero. Clearance is instantaneous for survival purposes, so a
+dog this programme would eventually cure cannot die in week one of the thing the comparator's own
+dogs died of. That death is in neither the treatment ledger nor the cleared accounting. Charging the
+cleared share the comparator's own hazard to day 30 — a **ceiling** on the correction, since an
+effective programme does reduce the blast count in those days — costs **0.0918** and takes the day-30
+difference from −0.1431 to **−0.2349**.
+
+So the hope that both arms were wrong in the same direction does not hold here, because only one arm
+is modelled. Stated with the wiring it needs rather than built, because what is owed is the share of
+early deaths in a treated dog attributable to the disease's non-bulk mechanisms, which no cohort
+here reports separately; the bound above is derived from the comparator, and a value would not be.
+
+240 blood tests pass; 178 ledger entries.

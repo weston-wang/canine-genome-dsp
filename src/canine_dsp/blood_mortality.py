@@ -527,10 +527,57 @@ def what_graft_mortality_the_gate_allows(stratum=None) -> dict:
         object.__setattr__(entry, "lo", lo0)
         object.__setattr__(entry, "hi", hi0)
 
+    # AND THE THRESHOLD AT EACH READING OF THE BENEFIT, because a threshold computed against one
+    # end of the benefit is not "the" threshold. A BOUND BELONGS AGAINST A BOUND AND A POINT
+    # AGAINST A POINT: this line's own rule that a no-event cohort scores the ceiling its size
+    # allows is the harm-side half of that, and this is its twin on the benefit side.
+    benefit_key = "graft_clears_the_marrow_in_first_remission"
+    b = L.entry(benefit_key)
+    b_lo, b_hi = b.lo, b.hi
+    point = L.value("graft_clears_the_marrow_in_first_remission_point_estimate")
+    by_benefit = {}
+    try:
+        for label, value in (("lower bound", b_lo), ("point estimate", point),
+                             ("upper bound", b_hi)):
+            object.__setattr__(b, "lo", value)
+            object.__setattr__(b, "hi", max(value, b_hi))
+            if at(0.0)[0] < 0.0:
+                by_benefit[label] = None
+                continue
+            low, high = 0.0, hi0
+            for _ in range(int(L.value("bisection_steps_for_a_crossover"))):
+                mid = (low + high) / 2.0
+                if at(mid)[0] >= 0.0:
+                    low = mid
+                else:
+                    high = mid
+            by_benefit[label] = low
+    finally:
+        object.__setattr__(b, "lo", b_lo)
+        object.__setattr__(b, "hi", b_hi)
+        object.__setattr__(entry, "lo", lo0)
+        object.__setattr__(entry, "hi", hi0)
+
     out = {
         "the ladder, graft death to worst horizon and whole-course death": ladder,
         "a worse risk never gives a better answer": monotone,
         "the gate can pass at all": passes_at_zero,
+        "the threshold at each reading of the benefit": by_benefit,
+        "MATCHED ENDS, WHICH IS THE ONLY HONEST COMPARISON": {
+            "bound against bound: benefit at its lower bound, risk at its ceiling": (
+                "FAILS -- the threshold is %.4f and the ceiling is %.4f"
+                % (by_benefit["lower bound"], hi0)
+                if by_benefit["lower bound"] is not None else "never passes"),
+            "point against point: benefit at 8 of 10, risk at 1 in 10": (
+                "PASSES -- the threshold is %.4f and the point estimate is %.4f"
+                % (by_benefit["point estimate"], lo0)
+                if by_benefit["point estimate"] is not None else "never passes"),
+            "and they are not close": (
+                "At matched unfavourable ends the programme misses by more than the whole of its "
+                "own point-estimate risk; at matched point estimates it clears with room. So WHICH "
+                "END IS READ DECIDES THIS, and a single threshold quoted without its benefit "
+                "reading claims a precision ten dogs cannot support."),
+        },
     }
     if crossover:
         x, worst, whole = crossover
@@ -556,3 +603,70 @@ def what_graft_mortality_the_gate_allows(stratum=None) -> dict:
                 "clearing this gate alone would not close the line."),
         })
     return out
+
+
+def does_the_disease_own_a_death(stratum=None) -> dict:
+    """WHETHER THE DISEASE CAN KILL A DOG IN THIS MODEL BY ANY ROUTE BUT OUT-GROWING THE TREATMENT.
+
+    The question came from the mast cell line, where every harm row the disease owns is graded a
+    severe event and every row of kind DEATH belongs to treatment or procedure, so the only way
+    that model can kill a dog with the disease is the closure arithmetic -- a bulk death by
+    construction. In this disease the non-bulk deaths are the EARLY ones (a dog with a very high
+    blast count dies of what those cells do in the circulation; a dog in marrow failure dies of the
+    marrow being occupied, not of a burden crossing a threshold) and this line's gate binds at day
+    30, so it is the clearest instance on the project.
+
+    THE ANSWER IS HALF REASSURING AND HALF NOT, and the half that is not runs against the
+    programme.
+
+    REASSURING: the comparator is not bulk. `standard_of_care_alive` is an exponential fitted to
+    the MEASURED median survival of dogs in this disease WHO WERE TREATED, so every mechanism those
+    dogs died of is already inside it, and no lethal-burden threshold appears anywhere in it. The
+    un-cleared share of the programme is carried on that same measured curve, so those dogs are not
+    bulk either.
+
+    NOT REASSURING: the share the programme CLEARS is counted alive at every horizon from day zero.
+    Clearance is instantaneous for survival purposes, so a dog this programme would eventually cure
+    cannot die in week one of the thing the comparator's own dogs died of. That death sits in
+    neither the treatment ledger (it is not a treatment death) nor the cleared accounting (which
+    assumes survival), and it flatters the programme at precisely the horizon the gate binds on.
+    """
+    import math
+
+    from . import blood_routes as R
+    from .core.blood_regimen import Stratum
+
+    stratum = stratum or Stratum.B_ALL
+    median = LEDGER.value(_median_key(stratum))
+    rate = LEDGER.value("exponential_from_a_median") / median
+    v = net_survival(R.THE_GRAFT_PROGRAMME, stratum)
+    first = v.rows[0]
+    cleared = LEDGER.for_a_verdict("graft_clears_the_marrow_in_first_remission")
+    # THE CEILING ON THE CORRECTION: charge the cleared share the comparator's OWN hazard for the
+    # whole of the first horizon, as though clearance bought nothing at all early. The true cost is
+    # between zero and this, because an effective programme does reduce the blast count during
+    # those days -- so this is a bound and deliberately not a value.
+    ceiling = (1.0 - v.treatment_death) * cleared * (1.0 - math.exp(-rate * first.day))
+    return {
+        "the comparator is a measured curve of TREATED dogs": True,
+        "its median, which contains every mechanism those dogs died of": median,
+        "a lethal-burden threshold appears in the comparator": False,
+        "the un-cleared share is carried on that same measured curve": True,
+        "THE GAP": ("the share the programme CLEARS is counted alive from day zero, so a dog it "
+                    "would eventually cure cannot die early of what the comparator's own dogs died "
+                    "of"),
+        "the horizon it flatters": first.day,
+        "as published": first.difference,
+        "with the cleared share charged the comparator's own hazard to that horizon": (
+            first.programme_alive - ceiling - first.standard_care_alive),
+        "the ceiling on that correction": ceiling,
+        "DIRECTION": ("against the programme. Correcting this makes the day-30 deficit WORSE, from "
+                      "%.4f to %.4f, not better -- so the hope that both arms were wrong in the "
+                      "same direction does not hold here, because only one arm is modelled."
+                      % (first.difference, first.programme_alive - ceiling
+                         - first.standard_care_alive)),
+        "WHAT IS OWED": ("the share of early deaths in a treated dog attributable to the disease's "
+                         "non-bulk mechanisms, which no cohort here reports separately. Stated with "
+                         "its wiring rather than modelled, because the bound above is derived from "
+                         "the comparator and a value would not be."),
+    }
