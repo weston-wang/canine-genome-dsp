@@ -2315,3 +2315,46 @@ therefore conditional on a number that is absent rather than measured, and that 
 Stated plainly, because rule 5 asks for the strength shown: the T-cell systemic programme clears at a rate 78% of the
 transfer prior supports, and its one binding constraint has two named near-future candidates. The B-cell programmes need a
 rate the prior puts at 0.9%, are bound by a dormant cell rather than by potency, and rest on an absent persistence window.
+
+## M.76 - the requirement is a CONJUNCTION of rate and persistence, and each programme now has both numbers
+
+M.75 flagged that the tandem CD19/CD20 CAR-T carries no persistence window. Rather than invent one, the decidable question
+is asked first: **how long does the cell therapy have to last for each programme to finish?** That is a number the model
+produces, it is the measurable proxy rule 14 asks for in place of the concept, and it turns the open route from a label
+into a target. The clear day is read off `horizon_strict` at each rate, with the share of the transfer prior beside it.
+
+| programme | kill/day needed | share of the prior | must persist to day | window it has | slack |
+|---|---|---|---|---|---|
+| B-cell systemic | 0.30 | 0.9% | **60** | none recorded | unknown |
+| B-cell CNS | 0.30 | 0.9% | **75** | none recorded | unknown |
+| T-cell systemic | 0.16 | **78%** | **259** | 270 | **11 days** |
+| T-cell CNS | 0.23 | 21% | **207** | 270 | 63 days |
+
+**The answer on this line, stated as the conjunction rule 12 requires rather than as odds.**
+
+*T-cell systemic clears, and it is the only programme that clears at a rate the evidence supports.* It needs 0.16/day,
+which 78% of the transfer prior covers, and it finishes on day 259 inside the CD5+CD7 CAR-T's 270-day window. **Eleven
+days of slack.** Both halves of the conjunction are met, and the second half is met narrowly enough that the persistence
+route is the thing deciding it rather than a caveat beside it.
+
+*T-cell CNS clears with room on the clock and not on the rate*: day 207 of 270, 63 days of slack, but 0.23/day is only the
+top 21% of the prior.
+
+*B-cell meets neither half comfortably.* 0.30/day is the top 0.9% -- and 0.35/day, the next rung, has zero prior mass, so
+there is no buying speed with potency. At 0.30 it must persist to day 60 (systemic) or day 75 (CNS), against the only
+measured canine persistence figure on this record, **49 days** for the autologous T-cell add-back, and against a
+first-in-dog CD20 CAR-T that did not persist at all (M.73). So the B-cell requirement is a rate in the top one percent of
+the prior AND a persistence longer than anything yet measured in a dog. Under rule 5 that is reported as what it is: the
+B-cell programmes do not clear on the evidence in hand.
+
+**What this does to the open route.** "The cell therapy not lasting" stops being one open route and becomes four stated
+targets: 60, 75, 259 and 207 days. The M.73 candidates can now be graded against a number instead of against a concept.
+And the earlier reading in M.75, that persistence binds the T-cell lineage and not the B-cell one, needed this correction:
+persistence binds **every** programme. It binds T-cell by the documented 270-day window and B-cell by the absence of any
+window at all, which is the worse of the two positions because an absent number cannot be checked.
+
+**The dormancy finding of M.75 stands and is not displaced.** E5, the quiescent efflux-high progenitor, is still what the
+B-cell clock is spent on -- the clear day falls from 60 to 44 to 40 to 36 to 33 to 31 as the rate rises from 0.30 to 0.55,
+which is the shape of a single slow lineage being finished faster, not of coverage improving. An agent that kills a
+non-dividing cell shortens the clock on the B-cell side; a longer-lasting CAR-T relaxes the window. Both are needed and
+they are different pieces of work.
