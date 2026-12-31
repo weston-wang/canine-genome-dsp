@@ -557,6 +557,14 @@ _FIGURE_LIST = [
             "is one tissue type of the group, not the group, and the transfer is up: a nerve-sheath "
             "tumour sits inside an epineurium, which Kawaguchi grades a thin barrier, so a tumour "
             "with no sheath of its own has less to hold it"),
+    _f("charged_at_the_class_anchor", "olimpo2023", 1, 6, grade=CLASS, entity=GROUP,
+       note="NOT A MEASUREMENT. One dose-limiting event in six dogs is what a 3+3 design calls a "
+            "tolerated dose, so it is the most favourable rate a drug at its maximum tolerated dose "
+            "can honestly be given. This figure exists so that a harm charged at the class anchor "
+            "NAMES the anchor. Three harm slots held the name of an unrelated figure instead, one of "
+            "them an efficacy endpoint, inert only because toxicity.py overrides the name whenever "
+            "the pair is a declared class assumption. The source key is a formality: the anchor is "
+            "the 3+3 rule, not a series"),
     _f("compartmental_resection_clean_margin", "olimpo2023", 0, 3,
        note="three dogs, one muscle belly taken whole with both tendons: margins free of tumour and "
             "the fascial plane intact on the slide in every case, full limb function inside a month, "

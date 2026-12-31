@@ -641,3 +641,34 @@ def test_the_closed_case_states_how_long_it_was_watched():
     anchor = ev.figure(cl.THRESHOLD_ANCHOR)
     assert anchor.k == 0 and anchor.n == 49
     assert "24 months" in ev.figure("recurrence_planned_wide_excision").note
+
+
+def test_a_harm_compounds_only_when_its_figure_is_counted_over_dog_days():
+    charges = tx.charges_are_declared()
+    assert charges["compounded_over_dog_days"] == [
+        "metronomic_oral_chemotherapy/metronomic_grade4_cystitis",
+        "metronomic_oral_chemotherapy/metronomic_mild_event"]
+    for key, agent in ag.AGENTS.items():
+        for harm in agent.harms:
+            assert harm.chronic == (harm.dog_days > 0.0), f"{key}/{harm.figure}"
+
+
+def test_no_harm_names_an_effect_figure():
+    """Three slots did, one of them an efficacy endpoint, inert only because a class anchor overrode it."""
+    effects = {a.effect for a in ag.AGENTS.values() if a.effect}
+    for key, agent in ag.AGENTS.items():
+        for harm in agent.harms:
+            assert harm.figure not in effects, f"{key}/{harm.figure}"
+    charges = tx.charges_are_declared()
+    assert set(charges["charged_at_the_class_anchor"]) == {
+        "anthracycline/marrow", "macrophage_activator/systemic inflammation",
+        "tumour_vessel_vaccine/systemic inflammation"}
+
+
+def test_no_agent_with_its_own_measurement_is_charged_a_class_figure_on_that_organ():
+    """Radiation has six canine series behind it and must never be charged a 3+3 anchor."""
+    for key, organ in tx.CLASS_ASSUMPTIONS:
+        measured_here = [h for h in ag.AGENTS[key].harms
+                         if h.organ == organ and ev.figure(h.figure).grade == ev.MEASURED]
+        assert not measured_here, f"{key}/{organ} has a measured rate and a class assumption"
+    assert not [a for a, _ in tx.CLASS_ASSUMPTIONS if "radiation" in a]

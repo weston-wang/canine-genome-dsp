@@ -155,7 +155,7 @@ the unit the literature measures, and its growth rate matters only for when a fa
 ### The enumeration
 
 <!-- enumeration:begin -->
-Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 117 sources, 112 figures.
+Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 117 sources, 113 figures.
 
 #### Scope
 
@@ -757,3 +757,24 @@ one, and replacing it with a modelled log kill would trade a measurement for an 
 burden, doubling time and fractional kill that no series here supplies. What that instrument is
 really guarding against is a remission readout standing in for clearance, and item 15 above answers
 that directly, with the follow-up stated.
+
+**16. THREE HARM SLOTS NAMED THE WRONG FIGURE, AND ONE OF THEM NAMED AN EFFICACY ENDPOINT.** The
+macrophage activator's and the vaccine's systemic-inflammation harms both named
+`macrophage_activator_metastasis_treated`, which is a metastasis-free EFFICACY figure, and the
+anthracycline's marrow harm named the tablets' mild-event figure. All three were inert, because
+`toxicity.py` overrides the name wherever the pair is a declared class assumption, which is why the
+gate reads exactly the same before and after the fix: worst organ 0.238, inside the budget in 58 per
+cent of the space, mortality 2.6 per cent. Inert is not absent. A class assumption that stops being
+declared, or an organ renamed, and three harms begin drawing from unrelated figures with an efficacy
+endpoint among them. They now name `charged_at_the_class_anchor`, a figure that exists to say exactly
+that and is graded CLASS, and `toxicity.charges_are_declared()` raises if a harm ever names an effect
+figure again.
+
+**17. THE COMPOUNDING RULE AND THE CLASS ANCHORS ARE NOW ASSERTIONS, NOT INSPECTIONS.** A harm
+compounds over the course if and only if its figure is counted over dog-days, checked per harm rather
+than read off the table: two harms compound, both the tablets', both counted over 5400 dog-days. And
+no agent may be charged a class figure on an organ where it has a measurement of its own. The
+anthracycline appears in both lists and that is legitimate because the organs differ: a measured
+heart-failure rate of its own, and the class anchor on the marrow where it has none. Radiation, which
+has the largest measured base in this catalogue, is not charged a class assumption anywhere, and a
+test asserts it.

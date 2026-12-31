@@ -203,6 +203,58 @@ WHY_MORTALITY_DOES_NOT_VARY_BY_STATE = (
 )
 
 
+def charges_are_declared() -> dict[str, object]:
+    """Three assertions about how each harm is charged, in place of reading the table and judging.
+
+    1. A harm compounds over the course if and only if its figure is counted over DOG-DAYS. A rate
+       per dog-day becomes a probability by compounding; a figure already stated for the whole course
+       would be raised to the power of its own cycles, which is how a 3.9 per cent rate becomes 22.
+    2. A harm may not name an EFFECT figure. Three slots named one, including an efficacy endpoint,
+       and were inert only because a class assumption overrode the name at draw time.
+    3. No agent with a measured rate of its own may be charged a class assumption, and every pair
+       that IS a class assumption must name the anchor rather than an unrelated figure.
+    """
+    from . import closure as _cl
+    effect_figures = {a.effect for a in ag.AGENTS.values() if a.effect}
+    compounding, named_an_effect, class_charged = [], [], []
+    for key, agent in ag.AGENTS.items():
+        for harm in agent.harms:
+            if harm.chronic != (harm.dog_days > 0.0):
+                raise ValueError(
+                    f"{key}/{harm.figure}: compounding is {harm.chronic} but the exposure behind it "
+                    f"is {harm.dog_days} dog-days; a harm compounds if and only if its figure is "
+                    "counted over dog-days")
+            if harm.chronic:
+                compounding.append(f"{key}/{harm.figure}")
+            if harm.figure in effect_figures:
+                named_an_effect.append(f"{key}/{harm.figure}")
+            if (key, harm.organ) in CLASS_ASSUMPTIONS:
+                fig = ev.figure(harm.figure)
+                if fig.grade != ev.CLASS:
+                    raise ValueError(
+                        f"{key}/{harm.organ} is a declared class assumption but its harm names "
+                        f"{harm.figure}, graded {fig.grade!r}; it must name the anchor")
+                class_charged.append(f"{key}/{harm.organ}")
+    if named_an_effect:
+        raise ValueError(f"these harms name an effect figure: {named_an_effect}")
+    measured_of_its_own = sorted(
+        key for key, agent in ag.AGENTS.items()
+        if any((key, h.organ) not in CLASS_ASSUMPTIONS and ev.figure(h.figure).grade == ev.MEASURED
+               for h in agent.harms))
+    overlap = [k for k in measured_of_its_own if any(k == a for a, _ in CLASS_ASSUMPTIONS)]
+    return {
+        "compounded_over_dog_days": compounding,
+        "charged_at_the_class_anchor": class_charged,
+        "agents_with_a_measured_harm_of_their_own": measured_of_its_own,
+        "agents_charged_a_class_figure_over_their_own_measurement": overlap,
+        "reading": ("the overlap list names an agent that has a measured harm AND a class assumption "
+                    "on some organ. That is legitimate only when the two are different organs, which "
+                    "is why the list is reported rather than raised on: the anthracycline has a "
+                    "measured heart-failure rate of its own and a class anchor on the marrow, where "
+                    "it has none"),
+    }
+
+
 def windows_are_declared() -> dict[str, float]:
     """Every element's own treatment window. An effect may not outlast the agent that causes it."""
     missing = [k for k in ag.AGENT_ORDER if k not in COURSE_DAYS]

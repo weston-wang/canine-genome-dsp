@@ -391,9 +391,11 @@ _CATALOGUE: list[Agent] = [
           MULTIPLIER, None,
           "-------Y----YYYYYYY" + _X,
           (Harm(HEART, HEART_FAILURE, "anthracycline_clinical_heart_failure"),
-           Harm(MARROW, LOW_BLOOD_COUNTS, "metronomic_mild_event",
-                note="no counted canine rate for this group; the low-dose oral rate is carried in "
-                     "its place and is an understatement, which is stated rather than hidden")),
+           Harm(MARROW, LOW_BLOOD_COUNTS, "charged_at_the_class_anchor",
+                note="no counted canine marrow-event rate for this group, and the low-dose oral "
+                     "figure this slot used to name understates a full-dose anthracycline, which is "
+                     "why toxicity.py already overrode it with the class anchor. It now names the "
+                     "anchor instead of another element's figure")),
           0, ("selting2005", "crownshaw2020", "borgatti2020", "hallman2019"),
           "NO measured gain in this group: not in 39 grade III dogs, not in 16 of 41 high-grade dogs "
           "given it with radiation, and a review of advanced disease calls the benefit minimal",
@@ -421,7 +423,7 @@ _CATALOGUE: list[Agent] = [
           (DISTANT_COMPARTMENT,), (MACROPHAGE_DEPENDENT,),
           MULTIPLIER, None,
           "-------Y----YYYYY-Y" + _X,
-          (Harm(SYSTEMIC_INFLAMMATION, FEVER, "macrophage_activator_metastasis_treated",
+          (Harm(SYSTEMIC_INFLAMMATION, FEVER, "charged_at_the_class_anchor",
                 note="no adverse-event count is published for the canine trials beyond mild fever of "
                      "1-2 C for 2-6 hours; the event count here is a placeholder that the toxicity "
                      "module replaces with the class assumption, and says so"),),
@@ -438,7 +440,7 @@ _CATALOGUE: list[Agent] = [
           (DISTANT_COMPARTMENT,), (HOST_PRIMING, VASCULAR_SUPPLY, SINGLE_TARGET),
           MULTIPLIER, None,
           "-------Y----YYYYY-Y" + _X,
-          (Harm(SYSTEMIC_INFLAMMATION, FEVER, "macrophage_activator_metastasis_treated",
+          (Harm(SYSTEMIC_INFLAMMATION, FEVER, "charged_at_the_class_anchor",
                 note="no systemic vaccine-related toxicity was reported in 23 dogs; the same "
                      "placeholder applies and the class assumption replaces it"),),
           0, ("engbersen2025", "bray2023", "mason2025"),
