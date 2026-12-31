@@ -310,3 +310,29 @@ AXES_SEARCHED_FOR_THE_FLUID = {
     "still to search": "direct infusion paid once, intra-arterial, an infused non-crossing agent "
                        "for the ultrasound sessions, a cell product that persists in the fluid.",
 }
+
+
+def the_spine_on_the_tablets_alone() -> dict:
+    """The spinal fluid below the skull: no field reaches it in this programme, so tablets only.
+
+    No canine series of a craniospinal field was found (PubMed, 2026-12-31), so none is scored.
+    Reported as the largest burden, in logs, that each tablet dose takes to zero inside the window:
+    a threshold, so no burden has to be assumed."""
+    whole = the_fluid_inside_the_skull_with_a_whole_brain_field()["rows"]
+    out = {}
+    for key, row in whole.items():
+        if key.startswith("visible deposits"):
+            dose_and_share = key.split("; ", 1)[1]
+            out[dose_and_share] = {"largest_burden_taken_to_zero_logs": row["logs_the_tablets_remove"],
+                                   "cells": f"{10 ** row['logs_the_tablets_remove']:.1e}"}
+    return out
+
+
+AXES_SEARCHED_FOR_THE_FLUID["direct infusion into brain tissue"] = (
+    "DOES NOT ADDRESS THIS COMPARTMENT. In dogs with spontaneous brain tumours the limit on "
+    "infusion was leakage into the ventricular and subarachnoid spaces (PMID 20488958, abstract "
+    "only): it fills tissue, which the radiation course already takes to zero, and what reaches "
+    "the fluid is an uncontrolled intrathecal dose.")
+AXES_SEARCHED_FOR_THE_FLUID["spinal field"] = (
+    "NO CANINE SERIES FOUND of a craniospinal field (PubMed). Scored on the tablets alone in "
+    "the_spine_on_the_tablets_alone.")

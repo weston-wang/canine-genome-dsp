@@ -81,3 +81,13 @@ def test_no_axis_is_credited_on_an_abstract_and_the_unsearched_axes_are_named():
     assert "abstract only" in a["intrathecal injectable agent"]
     assert "no death readout" in a["another agent class"]
     assert "still to search" in a and "spinal field" in a
+
+
+def test_the_spine_is_scored_on_tablets_alone_as_a_threshold_burden():
+    s = rd.the_spine_on_the_tablets_alone()
+    # more drug or a larger cells-lost share can only raise the burden the tablets clear
+    for share in (1.0, 0.82, 0.58):
+        b = [s[f"tablets {mg} mg/kg, cells-lost share {share}"]["largest_burden_taken_to_zero_logs"]
+             for mg in (100, 150, 200)]
+        assert b == sorted(b)
+    assert "NO CANINE SERIES" in rd.AXES_SEARCHED_FOR_THE_FLUID["spinal field"]

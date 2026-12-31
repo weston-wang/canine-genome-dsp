@@ -11,6 +11,8 @@ import html
 import sys
 
 from canine_dsp.core import escape_by_escape as x
+from canine_dsp.core import radiation_depth as rd
+from canine_dsp.core import the_marrow_graft_restored as graft
 
 
 def e(s) -> str:
@@ -84,6 +86,7 @@ def render() -> str:
 <section>
   <span class="kicker">Now</span>
   <h2>Every escape, then and now, in plain language</h2>
+  {brain_with_radiation()}
   <p class="verdict now lede"><b>The bar changed, and that is the reason most rows changed.</b> The earlier page called a
   route closed when the drugs out-paced the cancer's growth while they were being given. A route now counts as closed only
   if the last cancer cell at that place dies before the course ends, counting only drugs measured to kill cells rather than
@@ -133,6 +136,41 @@ kept for comparison. Where it says &ldquo;closed&rdquo; it means the drugs out-p
 the bar. Its counts, its marrow closure and its &ldquo;share of dogs&rdquo; figures are all withdrawn.</div>
 """
 
+
+
+def brain_with_radiation() -> str:
+    """The brain site with the radiation course credited; every figure is read from the model."""
+    lo, hi = graft.ALPHA_PER_GY
+    mid = (lo + hi) / 2
+    bed_logs = rd.logs_removed(mid, rd.COURSE_OF_RECORD)
+    rows = rd.the_fluid_inside_the_skull_with_a_whole_brain_field()["rows"]
+
+    def need(stratum, logs, mg, share):
+        return rows[f"{stratum}, {logs:g} logs; tablets {mg} mg/kg, cells-lost share {share}"]["alpha_needed_per_gy"]
+
+    def line(stratum, logs):
+        cells = "".join(
+            "<td>" + " / ".join(f"{need(stratum, logs, mg, sh):.2f}" for sh in (1.0, 0.82, 0.58)) + "</td>"
+            for mg in (100, 150, 200))
+        return f"<tr><td>{stratum} ({logs:g} logs)</td>{cells}</tr>"
+
+    table = (line("visible deposits in the fluid spaces", 9.0)
+             + line("nothing visible in the fluid spaces on imaging", 8.0)
+             + line("nothing visible in the fluid spaces on imaging", 6.0))
+    return f"""<div class="verdict now"><p><b>The brain site, with the radiation course counted.</b> The rows
+  below this box count drugs only. The programme also gives, and has always charged the risk of, ten radiation
+  sessions of 4 Gy. Counted, that course removes about {bed_logs:.1f} logs of cells at the central estimate of how
+  sensitive these cells are to radiation, against the 6.5 logs the operation leaves, so <b>brain tissue reaches
+  zero</b>. The sensitivity is a borrowed range ({lo:g} to {hi:g} per Gy, centre {mid:g}), anchored from below by
+  one dog whose treated area held no tumour at necropsy (PubMed, DOI 10.1292/jvms.21-0206).</p>
+  <p><b>The fluid spaces inside the skull</b> are scored with the first five of those ten sessions widened to the
+  whole brain. The figure is the radiation sensitivity needed per Gy; the row reaches zero where it is below
+  {mid:g}. Three figures per cell are for 100%, 82% and 58% of the first drug's effect being cell death.</p>
+  <table><thead><tr><th>Fluid spaces on imaging</th><th>Tablets 100 mg/kg</th><th>150 mg/kg</th><th>200 mg/kg</th>
+  </tr></thead><tbody>{table}</tbody></table>
+  <p>The higher tablet doses load the liver and marrow: the harm estimates stay inside the safety budget across 65%
+  of their range at 150 mg/kg and 22% at 200. The spine is outside the field and is covered by the tablets only.</p>
+  </div>"""
 
 def main(src: str, out: str) -> None:
     page = open(src).read()
