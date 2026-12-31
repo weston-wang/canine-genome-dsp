@@ -422,6 +422,13 @@ class Agent:
         if self.defeated_by(route, stratum, displayed) is not None:
             return 0.0
         kill = self.kill(get, stratum, compartment)
+        # THE DOG'S OWN IMMUNE COMPETENCE, applied here because this is the single chokepoint both
+        # the route search and the arithmetic pass through -- applying it in only one of them would
+        # have the search pick a worst route against one kill and the arithmetic score it against
+        # another. It is a property of the PATIENT, drawn once and shared, not one escape among
+        # thirty-odd, and it is charged by WHICH EFFECTOR the agent recruits.
+        from ..blood_immune_competence import kept_by
+        kill *= kept_by(self.key, get)
         conferred = frozenset().union(*(e.confers for e in route if stratum in e.strata)) \
             if route else frozenset()
         for tag, key in self.retains.items():

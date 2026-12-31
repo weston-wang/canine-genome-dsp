@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 173 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 175 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -1308,3 +1308,68 @@ both.
   and any statement that the T-lineage stratum was tested *with that agent* is decoration. It is
   registered with the numbers proving the inertness, so a change that makes it load-bearing fails a
   test rather than inheriting this pass.
+
+## B.21 The dog's own immune competence, and a penalty that improved a margin
+
+**The term.** Three of this line's killing mechanisms depend on the dog's own effectors — complement
+lysis, natural killer and natural-T activation, and phagocytosis through the canine SIRP-alpha axis
+— and several agents recruit its T cells directly, so a term that reaches that many places is a
+property of the **patient**, drawn once per dog and shared, not one escape among thirty-odd. Anchor,
+canine and read directly: PMID 29859828 (doi 10.1016/j.dci.2018.05.022), young against aged beagles,
+**decreased proliferative capacity in both CD4+ and CD8+** T lymphocytes, decreased frequencies of
+naive-like cells of both, and the authors' own conclusion that aged dogs display immunosenescence
+similar to other species. No study in any species converts that phenotype into a fraction of a
+clinical kill, so it is a CEILING at 1.0, swept half to full, and named a dominant unknown.
+
+**The reading error it is written to avoid.** The same paper reports an *increased* frequency of
+terminal effector-like CD8+ cells and increased cytokine production. Neither is capacity. A terminal
+effector cell is by definition poorly proliferative and the same paper reports decreased
+proliferation in both subsets, so the rise **is** the exhausted phenotype; increased cytokine
+production is inflammaging. A sibling line gave checkpoint antibodies half the penalty on the
+strength of that rise and corrected it. `the_increase_that_is_not_capacity()` names it so it cannot
+be re-read as a gain.
+
+**The split is by which effector an agent recruits, not by how modern it is.** Full penalty for the
+checkpoint antibody, both CAR-Ts, infused natural killer cells and the naked anti-CD20 antibody.
+Half for CD47 blockade, because it takes a brake off a tissue scavenger cell and the canine evidence
+is about T lymphocytes — half because the evidence does not reach its effector, not zero because an
+aged animal is not plausibly unaffected across every arm. **Exempt: the marrow graft**, and not
+because it needs no immune system — it needs one more than anything here. It is credited with a
+measured clinical outcome in ten real dogs who had whatever competence they had, so the penalty is
+already inside the figure, and charging it again is the double-count this line's own B.9 rule
+forbids. Applied in `Agent.kill_against`, the single chokepoint the route search and the arithmetic
+both pass through.
+
+**WHICH END A VERDICT READS.** The instruction to assume an otherwise healthy dog is honoured by the
+ceiling being 1.0, so a fully competent dog stays admissible and is what the reproduction guard
+checks. It is *not* honoured by reading the verdict there: this is a kill, and on this line an agent
+property is read at its unflattering end because a programme must work in every dog. A verdict reads
+0.5 with the full-competence answer beside it.
+
+**What it costs, and the defect found getting there.** Scored the obvious way, halving the dog's
+immune competence **improved** the near-future programme from −4.80 to −1.48 logs. A penalty cannot
+improve a margin, and the cause was not in this term. The escape set is chosen **against** the
+programme by a cheapest-first search, so weakening the agents **re-selects the adversary**: the
+search no longer needed the mechanism that cripples the antibody, which then kept 0.50 of its kill
+instead of 0.10, and took one crippling the anthracycline instead (0.2538 → 0.0254, in a drug with no
+immune dependence whatever). Same number of escapes, a different set, two nets computed against two
+different dogs. **An input is measured with the route held fixed at the base reading's route**
+(`arithmetic(route_override=...)`, which refuses to report a share of dogs, because a borrowed route
+is not a dog's frequency), and whether the route itself moves is a separate, reported result.
+
+Held to one dog: the term costs **1.295 logs** on the near-future programme (−4.7994 → −6.0946) and
+**exactly nothing** on the four programmes built from agents that do not ask the dog for an effector.
+No verdict moves — that programme was already failing — and the line still fails both gates.
+
+**AND IT OVERTURNED ONE OF THIS LINE'S OWN AUDIT CONCLUSIONS.** `caveat_consumption()` read its
+verdict numbers off the backbone alone, which contains no arresting agent and no immune-dependent
+agent, so registering the new caveat meant teaching the probe to read a programme where each caveat
+could bite. Doing so flipped **`arrest_share_of_growth_kinase_inhibitor` from INERT to
+LOAD-BEARING**: B.16 reported it inert "by design", and the half of that which was true (an unsigned
+prior read at its floor of zero) was not the reason — the probe simply never scored an agent the
+figure belongs to. One inert caveat remains, the enzyme increment, which is what `failing()`
+reports. Third time this line has caught an audit reading a subset; first time the casualty was the
+audit's own earlier conclusion rather than the model.
+
+`src/canine_dsp/blood_immune_competence.py`, `tests/test_blood_immune_competence.py` (14 tests),
+222 blood tests pass, 175 ledger entries, 52 MEASURED, `LEDGER.audit()` returns `[]`.

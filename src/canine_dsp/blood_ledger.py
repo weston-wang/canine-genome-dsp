@@ -2209,3 +2209,52 @@ convention(
     "load-bearing or decorative. Taken from the swing that exposed a sibling line's inert check, so "
     "that the two lines' checks are comparable. A check that does not move under this swing is "
     "registered as inert, with its numbers, rather than reported as a tested stratum.")
+
+transferred(
+    "immune_competence_fraction", 1.0, "fraction of a young dog's effector capacity",
+    Role.KILL, DOG, Disease.HEALTHY,
+    "young against aged beagles, peripheral blood mononuclear cells by multi-colour flow cytometry",
+    "PMID 29859828",
+    "Aged dogs showed DECREASED PROLIFERATIVE CAPACITY in both CD4+ and CD8+ T lymphocytes, "
+    "decreased frequencies of naive-like CD4+ and CD8+ cells, and an increased frequency of "
+    "terminal effector-like CD8+ cells, with increased cytokine production. The authors' own "
+    "conclusion is that aged dogs display features of immunosenescence similar to other species.",
+    CEILING,
+    "A PROPERTY OF THE PATIENT, NOT AN ESCAPE ROUTE, which is why it is a single shared term drawn "
+    "once per dog rather than one mechanism among thirty-odd. Two sibling lines had it as one "
+    "escape of sixteen and absent from a thirty-nine-route list respectively; moved into the "
+    "patient model it cost one of them seventeen points of its primary site. A CEILING at 1.0: "
+    "full competence reproduces this line's previous answer EXACTLY, so the sweep from half to full "
+    "cannot flatter anything, and it is named a dominant unknown because no study in any species "
+    "converts an immunosenescence phenotype into a fraction of a clinical kill. "
+    "THE READING ERROR TO AVOID, which a sibling line made and corrected: the INCREASED frequency "
+    "of terminal effector-like CD8+ cells is not extra capacity. A terminal effector cell is by "
+    "definition poorly proliferative, and the same paper reports decreased proliferation in both "
+    "subsets, so that rise IS the exhausted phenotype. Increased cytokine production is "
+    "inflammaging, not function, and must not be read as a gain either.",
+    qualifier="WHICH END A VERDICT READS, AND WHY IT IS NOT THE HEALTHY ONE. The user's standing "
+              "instruction is to assume an otherwise healthy dog and to DERIVE rather than "
+              "discount, and this disease is not confined to aged dogs -- the cohorts this line "
+              "calibrates against carry whatever age distribution they had, which is not an aged "
+              "beagle colony. That instruction is honoured by the CEILING being 1.0, so a fully "
+              "competent dog stays admissible and is what the reproduction guard checks. It is NOT "
+              "honoured by reading the verdict there: this is Role.KILL, and on this line an agent "
+              "property is read at its unflattering end because a programme must work in every "
+              "dog and not the median one. So a verdict reads 0.5 and the full-competence answer "
+              "is reported beside it. Reading a ceiling at its ceiling would be the same fault as "
+              "reading a between-dog kill at its centre.",
+    lo=0.5, hi=1.0, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
+
+convention(
+    "share_of_the_penalty_for_a_scavenger_cell_agent", 0.5,
+    "share of the immune-competence penalty",
+    "HALF, and the reason is the EFFECTOR and not the agent's novelty. The canine ageing evidence "
+    "behind immune_competence_fraction is T-lymphocyte proliferation, naive-cell frequency and "
+    "terminal-effector frequency. It says nothing whatever about macrophages, so an agent that "
+    "works by taking a brake off a tissue scavenger cell is charged half the penalty rather than "
+    "all of it or none of it: half because the evidence does not reach its effector, not zero "
+    "because an aged animal is not plausibly unaffected across every arm of its immune system. "
+    "A sibling line found the same split and exempted its own tissue-scavenger activator. "
+    "This is a CONVENTION: it is a stated rule for reading evidence onto an effector class, and "
+    "no study measures it.",
+    role=Role.METHOD)

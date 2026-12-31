@@ -67,11 +67,39 @@ def test_the_enzymes_inertness_is_the_evidence_for_the_open_item():
     assert any("asparagine-depleting enzyme" in i.key for i in SA.failing())
 
 
-def test_the_arrest_figure_is_inert_by_design_and_says_so():
-    """The other inert caveat is inert on purpose: an unsigned prior read at its floor of zero."""
-    inert = {c["key"] for c in SA.the_inert_caveats()}
-    assert "arrest_share_of_growth_kinase_inhibitor" in inert
+def test_the_arrest_figure_was_graded_inert_by_a_probe_that_could_not_see_it():
+    """THIS TEST USED TO ASSERT THE OPPOSITE, and the correction is the finding.
+
+    The arrest figure was reported as "inert by design": an unsigned prior read at its floor of
+    zero, so moving it to its centre changed nothing. The second half of that was true and the
+    conclusion was false. The probe read its verdict numbers off the BACKBONE alone, and the
+    backbone contains no arresting agent -- so a figure belonging to an agent the probe never
+    scored could not possibly move one of its numbers. Once the probe also reads a programme that
+    CONTAINS the arresting agent, the figure moves a verdict number and is load-bearing.
+
+    Two things are therefore pinned here. The figure still reads zero for a verdict, which was
+    never in doubt. And it is NOT inert, which is the opposite of what this line reported in
+    section B.16. An audit reading a subset finds the record innocent of whatever the unread part
+    contains -- the third time this line has caught that shape, and the first time it was the
+    audit's own earlier conclusion being overturned rather than the model's."""
     assert LEDGER.for_a_verdict("arrest_share_of_growth_kinase_inhibitor") == 0.0
+    inert = {c["key"] for c in SA.the_inert_caveats()}
+    assert "arrest_share_of_growth_kinase_inhibitor" not in inert
+    moved = next(c for c in SA.caveat_consumption()
+                 if c["key"] == "arrest_share_of_growth_kinase_inhibitor")
+    assert moved["CHANGES A VERDICT NUMBER"]
+
+
+def test_the_probe_reads_a_programme_in_which_each_caveat_could_bite():
+    """The guard that stops the blind spot coming back. Every caveat the probe grades must belong
+    to something the probe actually scores, or its grade is a fact about the probe."""
+    base = len(SA.caveat_consumption()[0]["verdict numbers as they stand"])
+    assert base >= 4, "the probe must read more than the backbone's own three numbers"
+    graded = {c["key"] for c in SA.caveat_consumption()}
+    assert "immune_competence_fraction" in graded
+    competence = next(c for c in SA.caveat_consumption()
+                      if c["key"] == "immune_competence_fraction")
+    assert competence["CHANGES A VERDICT NUMBER"]
 
 
 def test_the_four_strata_are_checked_by_swinging_an_input_and_not_by_printing_rows():

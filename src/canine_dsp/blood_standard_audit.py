@@ -208,7 +208,15 @@ def caveat_consumption() -> tuple:
             # and the comparison wants exactly what it says: the same inputs produce bitwise
             # identical outputs, so any difference at all means the input is load-bearing.
             loads = tuple((o.name, x) for o, x, _items in T.heaviest_organ(R.BACKBONE))
-            return (v.treatment_death, worst.difference, a.net) + loads
+            # AND THE NEAR-FUTURE PROGRAMME'S NET, added when the immune-competence caveat was
+            # registered. The probe read only the backbone, and the backbone contains no agent that
+            # asks the dog for an effector, so a probe stopping there would have graded that caveat
+            # INERT -- which is false of the line and true only of the programme the probe happened
+            # to read. The same lesson as the docstring above, found a second time: an audit
+            # reading a subset finds the record innocent of whatever the unread part contains. The
+            # fix is to read a programme where each caveat could possibly bite.
+            near = S.arithmetic(R.EVERYTHING, Stratum.B_ALL, Compartment.SYSTEMIC)
+            return (v.treatment_death, worst.difference, a.net, near.net) + loads
         finally:
             L.for_a_verdict = real  # type: ignore
 
@@ -227,6 +235,9 @@ def caveat_consumption() -> tuple:
          "the harm is 15.4% in predisposed breeds against 3.0% in others"),
         ("clinical_tumour_lysis_on_the_enzyme",
          "tumour lysis injures the kidney and was carried only as a death"),
+        ("immune_competence_fraction",
+         "the dog's own immune competence is a property of the patient, and every agent that "
+         "asks the dog for an effector is worth only what that dog's effectors can still do"),
     ):
         e = L.entry(key)
         verdict_value = L.for_a_verdict(key)

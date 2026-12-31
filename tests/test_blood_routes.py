@@ -133,7 +133,14 @@ def test_every_agents_consumed_kill_is_the_recorded_one_through_the_stated_trans
             for compartment, access_key in agent.access.items():
                 one = Regimen("one agent", (agent,))
                 consumed = one.kill_against(frozenset(), stratum, compartment, get, displayed)
-                recorded = (get(agent.potency[stratum]) * get(access_key) * get(agent.duty))
+                # FOUR factors now, not three: the dog's own immune competence is applied in
+                # Agent.kill_against, which is the single chokepoint the route search and the
+                # arithmetic both pass through. It is 1.0 for everything that does not ask the dog
+                # for an effector, so it changes nothing for most of the catalogue -- but it is
+                # part of the stated transformation and this test states the whole of it.
+                from canine_dsp.blood_immune_competence import kept_by
+                recorded = (get(agent.potency[stratum]) * get(access_key) * get(agent.duty)
+                            * kept_by(agent.key, get))
                 assert consumed == pytest.approx(recorded, rel=1e-9), (
                     agent.key, stratum.name, compartment.name, consumed, recorded)
                 assert bar * consumed == pytest.approx(bar * recorded, rel=1e-9)

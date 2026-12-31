@@ -144,7 +144,8 @@ class Arithmetic:
 
 def arithmetic(regimen: Regimen, stratum: Stratum, compartment: Compartment,
                course_days: Optional[float] = None, mode: str = "conservative",
-               q: float = 1.0, acquired: bool = True) -> Arithmetic:
+               q: float = 1.0, acquired: bool = True,
+               route_override: Optional[tuple] = None) -> Arithmetic:
     """Logs removed inside the time the agents are actually given, against the commonest dog in
     which the programme fails.
 
@@ -171,9 +172,21 @@ def arithmetic(regimen: Regimen, stratum: Stratum, compartment: Compartment,
     for a in regimen.agents:
         if a.effect is Effect.ARREST:
             bar *= (1.0 - get(a.arrest_key))
-    w = R.worst_occupiable_route_with(get, regimen, stratum, compartment, mode, q,
-                                      course_days, acquired)
-    route = tuple(E.BY_KEY[k] for k in w.escapes)
+    # WHY A ROUTE CAN BE FORCED, and it is only ever for a sensitivity. The escape set is chosen
+    # AGAINST the programme, so moving any input re-selects the adversary: the search then scores
+    # the moved input against a different dog, and the difference between the two numbers is not
+    # the input's effect. Measuring an input means holding the route fixed at the one selected
+    # under the base reading. Whether the selected route ITSELF moves is a second result, and is
+    # reported separately rather than folded into the first.
+    if route_override is None:
+        w = R.worst_occupiable_route_with(get, regimen, stratum, compartment, mode, q,
+                                          course_days, acquired)
+        escapes = w.escapes
+        share_of_dogs = w.share_of_dogs
+    else:
+        escapes = tuple(route_override)
+        share_of_dogs = float("nan")      # not a dog's frequency: a route borrowed from elsewhere
+    route = tuple(E.BY_KEY[k] for k in escapes)
     displayed = _displayed(stratum)
 
     rows, one_off, stopped, arresting = [], [], [], []
@@ -210,8 +223,8 @@ def arithmetic(regimen: Regimen, stratum: Stratum, compartment: Compartment,
     regrowth = bar * course_days
     return Arithmetic(stratum, compartment, course_days, logs_needed(stratum, mode),
                       delivered, regrowth, delivered - regrowth, tuple(rows), tuple(pieces),
-                      tuple(one_off), tuple(arresting), tuple(stopped), w.escapes,
-                      w.share_of_dogs)
+                      tuple(one_off), tuple(arresting), tuple(stopped), escapes,
+                      share_of_dogs)
 
 
 def _displayed(stratum: Stratum) -> frozenset:
