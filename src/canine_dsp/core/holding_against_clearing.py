@@ -128,3 +128,40 @@ def does_a_flatter_distribution_make_the_last_two_rows_robust(n: int = 8_000, se
             "and its rate is ASSUMED, so it is not credited; what is computed here is only how much "
             "of the arrest prior a second contributor would buy back."),
     }
+
+
+def decompose_the_holding_count() -> dict:
+    """DECOMPOSE A CLOSED COUNT INTO KILL-CLOSED AND BAR-FELL-CLOSED (bladder line).
+
+    Of that line's 438 closed cells, 73 close because something is KILLING the tumour and 365 close
+    only because the arrest lowered the bar, by a factor of 8.3: take the arrest out and the count
+    falls from 438 to 73. It had recorded a year earlier that the agent can never cure anything,
+    since multiplying a positive growth rate by a number under one never reaches zero, but had never
+    counted how much of the tally it carries.
+
+    THE ANSWER HERE IS THE OPPOSITE WAY ROUND, and it is worth publishing for exactly that reason.
+    """
+    rows = side_by_side()["detail"]
+    kill_closed = [k for k, v in rows.items() if v["HOLDS"]]
+    not_held = [k for k, v in rows.items() if not v["HOLDS"]]
+    return {
+        "rows": len(rows),
+        "hold_on_a_KILL": len(kill_closed),
+        "hold_only_because_the_BAR_FELL": 0,
+        "do_not_hold_without_the_arrest_term": len(not_held),
+        "which_ones": sorted(not_held),
+        "why_the_decomposition_is_trivial_here_and_that_is_the_point": (
+            "The arrest term is not inside this table at all. Every margin here is a kill against an "
+            "untouched growth bar, so ALL 22 holding rows hold on a kill and NONE holds because the "
+            "bar fell. The arrest term is applied only to the rows that do NOT hold -- two of the "
+            "twenty-four here, plus the distant parenchymal deposit scored separately -- and it is "
+            "carried as a bar multiplier that is never valued, with zero reproducing the model as it "
+            "stood. So the arrest agent carries 2 of 24 rows on this line against 365 of 438 on the "
+            "bladder line."),
+        "what_a_reader_should_take_from_it": (
+            "The 8 clearing rows are a subset of 22 rows that hold on killing, not of a tally "
+            "inflated by a slowed bar. That is the comparison the bladder line's decomposition was "
+            "built to let a reader make, and this line passes it. The three arrest-dependent rows "
+            "remain what they are: HOLDS that can never become CLEARS, because multiplying a "
+            "positive growth rate by a number under one never reaches zero."),
+    }

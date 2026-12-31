@@ -5386,3 +5386,40 @@ arginine depletion's strength would come from CONCENTRATION AGAINST POTENCY, sin
 measured substrate concentration with a measured functional consequence in brain tissue rather than a
 survival time or a share of shrinking dogs. It is still not credited, because no potency exists for
 any canine histiocytic line; classifying the evidence does not supply the number.
+
+## 2026-12-31 (late): a stale gate named, and the holding count decomposed
+
+RE-READ EVERY GATE AGAINST THE FINAL PROGRAMME SET (blood line, whose budget had been checked earlier
+in its build and never against the agents it finished with). THIS FOUND A STALE GATE HERE.
+survivable.PHASES, the agent sets behind closes_and_survivable and still read by reachability,
+CONTAINS NEITHER OF THE TWO AGENTS CARRYING THE CREDITED KILL: the programme of record's phase lists
+mebendazole, the arrest agent and the checkpoint antibody, while survivable.LOADS has no row at all
+for the proteasome inhibitor or for low-dose lomustine, whose loads live in independent_mechanism and
+buildable. The old path charges 7 load rows where the programme carries 12, puts the marrow at 0.236
+against 0.493 at the best end, and HAS NO ROW ON THE TWO AXES the proteasome inhibitor loads
+(CNS_LOCAL and SEIZURE). Read from source rather than asserted, the live picture is not uniform and
+that is itself the finding: buildable charges BOTH, so the headline survivable share is over the
+complete set; delivery_budget charges the proteasome inhibitor and NOT lomustine, so the budget side
+of the delivery trade understates by that agent's rows; sites charges only the proteasome inhibitor
+and that is correct rather than a gap, because with_the_standard_drug_at_a_reduced_dose is a pure
+margin function with no toxicity draw -- the site table is efficacy and the gate lives elsewhere, which
+is worth writing down, since a margin table that looks gated and is not is how this fault gets its
+foothold. NO CURRENT NUMBER CHANGES. core/re_read_the_gate.py.
+
+A MISSING KEY MUST NOT READ AS "THE BUDGET HOLDS" (blood line). Every organ check here iterates the
+loads it was given, so a deleted or renamed row is simply not checked and the gate passes by omission.
+an_absent_organ_must_not_pass now raises on an organ the set was supposed to carry, with a bite test.
+
+DECOMPOSE A CLOSED COUNT INTO KILL-CLOSED AND BAR-FELL-CLOSED (bladder line, where 365 of 438 closed
+cells closed only because the arrest lowered the bar, and taking it out drops the count to 73). THE
+ANSWER HERE IS THE OPPOSITE WAY ROUND. The arrest term is not inside the site table at all: every
+margin is a kill against an untouched bar, so ALL 22 HOLDING ROWS HOLD ON A KILL and none holds
+because the bar fell. The arrest term applies only to rows that do not hold -- two of twenty-four,
+both high-resistance non-responder rows, plus the distant parenchymal deposit scored separately -- so
+it carries 2 of 24 rows here against 365 of 438 there. The 8 clearing rows are therefore a subset of
+22 rows that hold on killing, not of a tally inflated by a slowed bar, and the three arrest-dependent
+rows stay what they are: HOLDS that can never become CLEARS.
+
+NOT YET RUN from the same relay: whether this line's genotype tiers file a MISSING TARGET as an escape
+route rather than as a fact about the dog, which on the bladder line let a dog with no target score
+better than a dog with one.

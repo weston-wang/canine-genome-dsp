@@ -112,3 +112,30 @@ def test_the_organ_budget_cap_is_one_serious_event_in_three_and_not_one_in_two()
     #: values distinguishable at all.
     assert abs(svv.load_from_rate(1 / 3) - 1.0) < 1e-12
     assert svv.load_from_rate(1 / 3) > svv.load_from_rate(0.25)
+
+
+def test_the_stale_gate_is_named_and_the_live_one_charges_the_credited_agents():
+    """RE-READ EVERY GATE AGAINST THE FINAL PROGRAMME SET (blood line)."""
+    from canine_dsp.core import re_read_the_gate as rg
+
+    r = rg.the_stale_gate()
+    assert r["missing_from_survivable_LOADS_entirely"], (
+        "if this ever empties, the note in this module is out of date and must be rewritten")
+    assert r["rows_charged_by_the_old_gate"] < r["rows_charged_when_the_credited_agents_are_added"]
+    assert set(r["organs_the_old_gate_cannot_see_at_all"]) == {"Organ.CNS_LOCAL", "Organ.SEIZURE"}
+    live = rg.the_live_gates_charge_everything()
+    assert live["buildable"]["appends_the_proteasome_inhibitor"]
+    assert live["buildable"]["appends_low_dose_lomustine"], (
+        "the survivable share of the programme of record must be computed over the complete set")
+
+
+def test_an_absent_organ_raises_rather_than_passing_the_budget():
+    """A gate that treats a missing key as 'the budget holds' is a no-op waiting to happen."""
+    import pytest
+
+    from canine_dsp.core import re_read_the_gate as rg
+    from canine_dsp.core.survivable import Organ
+
+    rg.an_absent_organ_must_not_pass({Organ.MARROW: 0.4}, {Organ.MARROW})
+    with pytest.raises(KeyError):
+        rg.an_absent_organ_must_not_pass({Organ.MARROW: 0.4}, {Organ.MARROW, Organ.HEPATIC})

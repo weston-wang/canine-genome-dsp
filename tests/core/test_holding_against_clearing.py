@@ -38,3 +38,15 @@ def test_a_second_mechanism_buys_robustness_rather_than_margin():
     assert "STRONGER peripherally" in r["what_a_second_mechanism_would_be_here"]
     assert "ASSUMED" in r["what_a_second_mechanism_would_be_here"], (
         "the candidate's rate is assumed and must not be credited")
+
+
+def test_the_holding_count_is_decomposed_and_none_of_it_rests_on_a_lowered_bar():
+    """From the bladder line, where 365 of 438 closed cells closed only because the arrest lowered
+    the bar. Here the arrest term is outside the table entirely."""
+    d = hc.decompose_the_holding_count()
+    assert d["hold_on_a_KILL"] == 22
+    assert d["hold_only_because_the_BAR_FELL"] == 0
+    assert d["do_not_hold_without_the_arrest_term"] == 2
+    assert all("20.0" in str(k) and "does_not_respond" in str(k) for k in d["which_ones"]), (
+        "the two rows carried by the arrest term are the high-resistance non-responder rows")
+    assert "never reaches zero" in d["what_a_reader_should_take_from_it"]
