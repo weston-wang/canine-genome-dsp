@@ -234,3 +234,41 @@ def test_the_vaccines_own_harm_is_charged_from_its_own_trials():
     assert c.rate.dist.median > 0.0
     assert c.rate.dist.quantile(0.95) < 0.05
     assert "ZERO EVENTS OVER 94 DOGS" in c.rate.note
+
+
+# ---------------------------------------------------------------------------
+# The reported programme is priced agent by agent, with no borrowed entry.
+# ---------------------------------------------------------------------------
+
+def test_no_agent_in_the_reported_programme_borrows_another_agent_s_harm():
+    from canine_dsp import oral_closure as cl
+    borrowed = set(tox.charged_under_another_entry())
+    unpriced = set(tox.agents_carrying_a_kill_with_no_harm_entry())
+    for key in cl.CLOSING_PROGRAMME:
+        assert key not in borrowed, f"{key} is charged under another agent's entry"
+        assert key not in unpriced, f"{key} carries a kill and is charged nothing"
+
+
+def test_the_ctla4_antibody_is_charged_the_organs_its_own_trial_names():
+    organs = {c.organ for c in tox.charges_for(
+        "caninised anti-CTLA-4 antibody with a PD-1-pathway antibody")}
+    assert tox.Organ.LIVER in organs
+    assert tox.Organ.KIDNEY in organs
+    # It must not be charged on the PD-1 antibody's axes, or the two cannot be told apart.
+    assert tox.Organ.IMMUNE not in organs
+
+
+def test_a_zero_numerator_is_not_charged_as_zero_risk():
+    charges = tox.charges_for("licensed tyrosinase DNA vaccine")
+    assert len(charges) == 1
+    rate = charges[0].rate.dist.median
+    assert 0.0 < rate < 0.05, f"0 of 58 should enter near 0.85 per cent, got {rate}"
+
+
+def test_the_reported_programme_still_passes_once_every_agent_is_priced():
+    from canine_dsp import oral_closure as cl
+    g = tox.gate(cl.CLOSING_PROGRAMME_AS_GIVEN, n=3000)
+    assert g["passes"], f"binding {g['binding_organ']}"
+    # The two new charges must actually reach the gate, not sit unread.
+    assert "LIVER" in g["per_organ"] or tox.Organ.LIVER.name in g["per_organ"]
+    assert any("KIDNEY" in str(k) for k in g["per_organ"])

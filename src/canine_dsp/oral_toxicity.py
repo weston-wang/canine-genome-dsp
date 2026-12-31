@@ -330,6 +330,66 @@ CHARGES: tuple[Charge, ...] = (
                       "this gate refuses."),
            dose_responsive=False,
            agent_key="anti_pd1_antibody"),
+    # ------------------------------------------------------------------
+    # THE CTLA-4 ANTIBODY'S OWN HARM, which was being charged nothing. It resolved to the PD-1 entry
+    # above, and because the gate deduplicates by entry name it was free in every programme holding
+    # both. The figure was never missing: it is in a trial of THIS EXACT COMBINATION in dogs, and
+    # the organs it names are two this line had not charged an immune agent for at all.
+    # ------------------------------------------------------------------
+    # The licensed vaccine's own harm, also charged nothing until asked, also in a paper already
+    # cited here -- and in that paper's TITLE, which names safety before efficacy.
+    Charge("licensed tyrosinase DNA vaccine", Organ.IMMUNE, Per.COURSE,
+           _rate("serious_systemic_event_per_tyrosinase_vaccine_course",
+                 "probability of a systemic reaction requiring veterinary intervention over a "
+                 "course of the licensed xenogeneic tyrosinase DNA vaccine",
+                 ev.beta_from_count(0, 58), Grade.MEASURED,
+                 sources=("22126691",), subject=("this-disease", "vaccine", "drug-harm"),
+                 population="58 dogs of this line, stage II or III with locoregional control "
+                            "achieved, given four transdermal injections and six-monthly boosters",
+                 note="NO systemic reaction requiring veterinary intervention occurred. Reactions "
+                      "were local only: acute wheal or haematoma, mild pain at the injection site, "
+                      "post-vaccination bruising -- none of which is a serious event, so none is "
+                      "charged on this axis. A zero numerator over a finite denominator is NOT zero "
+                      "risk, so the Jeffreys posterior enters at about 0.85%, which is the honest "
+                      "reading of 0 of 58. The route is TRANSDERMAL by a needle-free device, so "
+                      "unlike the electroporated vaccine this agent adds NO anaesthetic episode, "
+                      "and the anaesthetic term is right to exclude it."),
+           dose_responsive=False,
+           agent_key="tyrosinase_dna_vaccine"),
+    Charge("caninised anti-CTLA-4 antibody with a PD-1-pathway antibody", Organ.LIVER, Per.COURSE,
+           _rate("grade3_liver_event_per_ctla4_combination_course",
+                 "probability of a grade 3 transaminase or alkaline-phosphatase rise over a course "
+                 "of a caninised anti-CTLA-4 antibody given with a PD-1-pathway antibody",
+                 ev.beta_from_count(2, 12), Grade.MEASURED,
+                 sources=("40463388",), subject=("this-disease", "anti-ctla4", "drug-harm"),
+                 population="12 dogs with advanced tumours refractory to prior anti-PD-L1 "
+                            "monotherapy, one of them of this line, given the caninised anti-CTLA-4 "
+                            "antibody ca1C5 with the anti-PD-L1 antibody c4G12",
+                 note="Two dogs had grade 3 rises in both enzymes, after the sixth and seventh "
+                      "combination doses, and BOTH DISCONTINUED; the authors attribute the liver "
+                      "injury to CTLA-4 blockade rather than to the PD-L1 antibody, which is why it "
+                      "is charged to this agent and not shared. Grade 3 events overall were 3 of 12 "
+                      "and any-grade events 4 of 12; the any-grade figure is not charged here "
+                      "because the budget is on serious events. RULE 15 DIRECTION: these dogs had "
+                      "ADVANCED disease and had already failed checkpoint monotherapy, so the rate "
+                      "is a CEILING for the early-stage adjuvant use this line models, not a "
+                      "central estimate. It is used anyway, because the alternative on this line "
+                      "was charging the agent nothing."),
+           dose_responsive=True, anchor_dose_fraction=1.0,
+           agent_key="anti_ctla4_antibody"),
+    Charge("caninised anti-CTLA-4 antibody with a PD-1-pathway antibody", Organ.KIDNEY, Per.COURSE,
+           _rate("grade3_renal_event_per_ctla4_combination_course",
+                 "probability of a grade 3 creatinine rise over a course of a caninised "
+                 "anti-CTLA-4 antibody given with a PD-1-pathway antibody",
+                 ev.beta_from_count(1, 12), Grade.MEASURED,
+                 sources=("40463388",), subject=("this-disease", "anti-ctla4", "drug-harm"),
+                 population="the same 12 dogs",
+                 note="One dog rose to grade 3 creatinine after the SECOND dose and discontinued "
+                      "after the third, so this is an early event rather than a cumulative one. "
+                      "Charged to its own organ because renal injury and liver injury are different "
+                      "failures and this gate never mixes event kinds on one axis."),
+           dose_responsive=True, anchor_dose_fraction=1.0,
+           agent_key="anti_ctla4_antibody"),
     Charge("caninised anti-PD-1 antibody", Organ.CIRCULATION, Per.COURSE,
            _rate("serious_infusion_event_per_antibody_course",
                  "probability of anaphylaxis, hypotension or tumour haemorrhage over a course",

@@ -23,6 +23,15 @@ the seven agents cannot act outside the primary at all, and fifteen of nineteen 
 alone develop lung metastasis. The compartment the dog is lost from is the one this programme is
 weakest in. That asymmetry, not the headline, is the line's result.
 
+**EVERY AGENT IN IT IS PRICED WITH ITS OWN MEASURED HARM FIGURE** — no proxy, no class assumption,
+nothing unpriced. Two were charged nothing until asked, and both figures were in papers this line
+already cited. The caninised anti-CTLA-4 antibody now carries **liver 2 of 12 and kidney 1 of 12** from
+a trial of this exact combination (PMID 40463388); the licensed tyrosinase vaccine carries **0 of 58
+systemic reactions** (PMID 22126691), entering at 0.85 per cent rather than zero because a zero
+numerator over a finite denominator is not zero risk. Pricing them cost the programme 0.777 to **0.682**
+of the space inside budget and added two organs the line had never charged an immune agent for. It still
+passes, which is a different statement from not having checked.
+
 **SUPERSEDED, and listed so that nothing below reads as current:** the 3 per cent clearance figure, the
 19 per cent figure before it, the 57.4 per cent figure that double-counted one kill measurement, and
 any statement that the programme's strength can be raised by adding vaccine or oral chemotherapy. The
@@ -285,3 +294,44 @@ count, is charged as its own per-episode term.
 
 **Tests:** 53 agent tests, 41 closure tests, 182 in the fast suite, all passing. The closure suite takes
 about six and a half minutes.
+
+### Addendum, same day: the two agents in the reported programme that were charged nothing
+
+The programme above first rested on a **proxy charge**. Three immune agents resolved to one entry, the
+caninised anti-PD-1 antibody's, and because the gate deduplicates charges by entry name, the CTLA-4
+antibody and the licensed tyrosinase vaccine were **free in every programme holding all three**. That is
+the defect the mast cell line found five instances of, and the rule it produced holds here too: the
+missing harm figure is usually in a paper the line already cites, sometimes in the same table as the
+kill.
+
+**The CTLA-4 antibody.** According to PubMed, Maekawa and colleagues (2025, PMID 40463388,
+[DOI](https://doi.org/10.3389/fimmu.2025.1570717)) developed the caninised anti-CTLA-4 antibody ca1C5
+and ran it as salvage therapy **with** the anti-PD-L1 antibody c4G12 in 12 dogs with advanced tumours,
+one of this line. Treatment-related adverse events were 4 of 12 any grade and **3 of 12 grade 3**, all
+three leading to discontinuation: **two dogs with grade 3 rises in both ALT and alkaline phosphatase**
+after the sixth and seventh combination doses, which the authors attribute to CTLA-4 blockade rather
+than to the PD-L1 antibody, and **one dog with a grade 3 creatinine rise** after only the second dose.
+Charged to LIVER (2 of 12) and KIDNEY (1 of 12) as separate events on separate axes, never combined.
+**Rule 15 direction:** these dogs had advanced disease and had already failed checkpoint monotherapy, so
+the rate is a **ceiling** for the early-stage adjuvant use modelled here, not a central estimate. It is
+used at the ceiling anyway, because the alternative was charging the agent nothing.
+
+**The licensed vaccine.** According to PubMed, Grosenbaugh and colleagues (2011, PMID 22126691,
+[DOI](https://doi.org/10.2460/ajvr.72.12.1631)) gave 58 dogs of this line four transdermal injections
+and six-monthly boosters: **no systemic reaction required veterinary intervention**, with local
+reactions only (wheal or haematoma, mild injection-site pain, bruising). None of those is a serious
+event, so none is charged on that axis, and the zero numerator enters as a Jeffreys posterior at about
+0.85 per cent. Worth noting for the anaesthetic term: this vaccine is **transdermal by a needle-free
+device**, so unlike the electroporated vaccine it adds no anaesthetic episode, and the count of 21 is
+right to exclude it.
+
+**What it cost.** The share of the space with every organ inside budget falls from 0.777 to 0.682. The
+jaw still binds at 0.749. Liver enters at 0.484 with a 95th percentile of 1.244 and is inside budget in
+89.2 per cent of draws; kidney at 0.254, inside in 97.6 per cent. Both are organs this line had never
+charged an immune agent for.
+
+**A guard fired on the fix itself.** Giving each agent its own entry while leaving its `charged_as`
+pointer at the PD-1 entry would have charged both twice wherever the proxy resolved.
+`no_agent_is_charged_twice` raised, and the pointers were removed. Nine agents still charge by proxy and
+ten still charge nothing; none of them is in the reported programme, and
+`no_agent_in_the_reported_programme_borrows_another_agent_s_harm` now fails if that changes.

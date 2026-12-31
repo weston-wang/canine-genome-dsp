@@ -1287,7 +1287,7 @@ _AGENTS: tuple[Agent, ...] = (
           measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
-          charged_as="caninised anti-PD-1 antibody",
+          charged_as="",
           sources=("40463388", "34856888", "34774225", "39978375"),
           note="Supplies PRIMING, which anti-PD-1 does not, and that is why the combination answers a "
                "different escape route from either agent alone. In dogs it has been given as salvage "
@@ -1356,7 +1356,7 @@ _AGENTS: tuple[Agent, ...] = (
                    "is high in all 39 tumours of this disease that have been assayed. The contested "
                    "quantity is whether priming against a self antigen in a tolerant host produces "
                    "a population survival benefit, and the contemporaneous data say it does not."),
-          charged_as="caninised anti-PD-1 antibody",
+          charged_as="",
           sources=("22126691", "23909996", "32323424", "12684396", "16188351", "16626110")),
     Agent("cytokine_enhanced_vaccine", "intralesional interferon-beta lipoplex with bleomycin, plus a "
                                        "periodic tumour-extract cytokine-gene vaccine",

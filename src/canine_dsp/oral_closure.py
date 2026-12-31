@@ -1351,6 +1351,8 @@ def closing_programme_as_given() -> "tuple":
             tox.Given("microwave hyperthermia as a radiation adjunct", 1),
             tox.Given("CSPG4 DNA vaccine by electroporation", 1),
             tox.Given("caninised anti-PD-1 antibody", 1),
+            tox.Given("caninised anti-CTLA-4 antibody with a PD-1-pathway antibody", 1),
+            tox.Given("licensed tyrosinase DNA vaccine", 1),
         ),
         anaesthetics=21,
         note=("EVERY COUNT HERE IS 1 BECAUSE EVERY CHARGE IS PRICED PER COURSE, not per fraction or "
