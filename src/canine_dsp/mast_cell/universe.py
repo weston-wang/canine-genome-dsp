@@ -60,6 +60,22 @@ _C = (
               "not yet searched"),
     Candidate("radionuclide", "Radiation", "A radioactive drug that seeks the tumour", "theoretical", "not found",
               note="No target-seeking radionuclide has been reported for this disease in any species searched."),
+    # ---- protein handling ------------------------------------------------------------------------------------------
+    Candidate("proteasome_inhibitor", "Protein handling", "Blocking the machine that clears a cell's spent proteins",
+              "near future", "lead only", ("peter2014",),
+              note="A GAP IN THIS ENUMERATION, found when another line in this repository corrected its own "
+                   "proteasome figure and asked whether this catalogue carried one. It does not, and it should "
+                   "have: the paper behind this line's BH3 lead also reports synergy between a pan-Bcl-2 blocker "
+                   "and BORTEZOMIB in canine mastocytoma cells, so the class has in-vitro evidence in this disease "
+                   "and was simply never enumerated. CARRIED WITH ITS CORRECTION ATTACHED BEFORE ANY NUMBER IS "
+                   "USED: proteasome activity recovers from a one-hour pulse almost at once and plateaus by eight "
+                   "hours, a half-life of two to four hours, because the cell BUILDS NEW PROTEASOME rather than "
+                   "releasing the drug (doi 10.7554/eLife.91678). On the other line an unsourced sweep of half a "
+                   "day to three days had been standing in for that, wrong by three to thirty-seven times in the "
+                   "flattering direction, and correcting it cut the agent's kill fivefold and withdrew a closure. "
+                   "Recovery was blocked completely by a translation inhibitor, so protein-synthesis or mTOR "
+                   "blockade is the lever if this class is ever wanted. No kill rate is derivable in this disease "
+                   "from an IC50 in a cell line, so nothing enters the scored catalogue."),
     # ---- local agents ------------------------------------------------------------------------------------------------
     Candidate("tigilanol", "Local agent", "Tigilanol tiglate injected into the tumour", "exists today",
               "evidence in hand", ("deridder2021", "jones2021", "reddell2021", "musser2024")),
