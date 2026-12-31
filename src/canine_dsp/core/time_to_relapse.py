@@ -158,3 +158,40 @@ def is_there_a_clinical_clearing_ENDPOINT_on_this_line() -> dict:
             "apportioned between this line's three drugs without a further argument even if one "
             "existed."),
     }
+
+
+def the_standard_drug_cohorts_SHAPE_rather_than_its_median() -> dict:
+    """A MEDIAN IS HOLDING EVIDENCE AND A TAIL IS CLEARING EVIDENCE (bone line).
+
+    An arrested tumour resumes when the arrest is withdrawn, so a dog still free of disease several
+    course-lengths after the last dose had cells removed. Re-read the one cohort here with a relapse
+    figure for its SHAPE, since a falling relapse hazard says the same thing a tail does.
+    """
+    return {
+        "cohort": "16 dogs, localized disease, aggressive local therapy plus adjuvant lomustine "
+                  "(PMID 19453368)",
+        "what_is_reported": "10 of 16 relapsed, at a median of 201 days; disease-free interval 243 "
+                            "days; median survival 568 days.",
+        "the_shape_argument": (
+            "SIX OF SIXTEEN DID NOT RELAPSE, and the cohort's median survival of 568 days means "
+            "follow-up ran well past the 201-day median relapse time, so that share is not simply "
+            "short follow-up. A relapse hazard that falls away after the first year is the same "
+            "observation as a tail."),
+        "why_it_still_does_not_QUALIFY": (
+            "The rule asks for a share still free of disease SEVERAL COURSE-LENGTHS PAST THE LAST "
+            "DOSE. Adjuvant lomustine here runs roughly 150 days, so 568 days of survival is about "
+            "3.8 course-lengths of SURVIVAL, and the relapse-free follow-up of the six non-relapsing "
+            "dogs is not recoverable from a median. It is SUGGESTIVE AND NOT SUFFICIENT, and this "
+            "line does not close on suggestive."),
+        "the_figure_that_would_settle_it": (
+            "The relapse-free survival curve's plateau, or simply the follow-up times of the six dogs "
+            "that did not relapse. Either is a number in that paper's figures rather than an "
+            "experiment anyone has to run -- which is the same shape as the endpoint question, and "
+            "the second time tonight that this line's largest open item is a figure already printed "
+            "somewhere."),
+        "if_it_did_qualify": (
+            "It would license a clearing claim for the STANDARD DRUG, the one agent here whose "
+            "endpoint is unambiguous about cells being lost, which is exactly the agent whose "
+            "evidence the clearing gate currently refuses. So this is the most valuable single "
+            "figure outstanding on the line."),
+    }

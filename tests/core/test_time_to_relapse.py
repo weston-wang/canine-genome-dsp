@@ -90,3 +90,22 @@ def test_the_factor_is_two_measured_fractions_and_not_an_assumed_common_one():
     assert f_site > f_cns, (
         "the tail grows with the survival; if these were ever equal the correction would cancel and "
         "the whole module would be inert")
+
+
+def test_the_withdrawn_marrow_rescue_cannot_quietly_return_as_a_closure():
+    """Wes extended his prohibition on removing a compartment to REPLACING one."""
+    from canine_dsp.core import marrow_rescue as mr
+
+    assert "Replacing a compartment is removing it" in mr.WITHDRAWN["why"]
+    assert mr.THE_OPEN_REQUIREMENT["so_the_honest_mark"].startswith("OPEN")
+    assert mr.THE_OPEN_REQUIREMENT["needed_at_20x_per_day"] > 0.05, (
+        "if this ever falls to zero the site closed and the mark must be rewritten, not inherited")
+    assert "readout, not the intervention" in mr.WITHDRAWN["what_survives_the_withdrawal"], (
+        "the barred thing is the operation; the kind of measurement it produced stays permitted")
+
+
+def test_the_cohorts_shape_is_read_and_is_not_overclaimed():
+    r = ttr.the_standard_drug_cohorts_SHAPE_rather_than_its_median()
+    assert "does not close on suggestive" in r["why_it_still_does_not_QUALIFY"]
+    assert "figures rather than an" in r["the_figure_that_would_settle_it"], (
+        "what would settle it must be a figure already printed, not an experiment to commission")

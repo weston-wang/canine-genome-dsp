@@ -5637,3 +5637,56 @@ usually has such a population, and this line's escape ledger carries one.
 
 The axis guard written an hour ago caught this module publishing an undeclared share on its first run,
 which is what it is for. Quiescent fraction is now a seventh declared axis.
+
+
+## 2026-12-31: Wes's three rulings applied
+
+HIS WORDS: "no all of those hold, i believe these diseases are part of the reason why dogs dont live
+longer, so 10 years is an important hold".
+
+ONE. THE MARROW RESCUE IS WITHDRAWN AS A CLOSURE. His prohibition on removing a compartment extends to
+REPLACING one: the dog is given a different marrow and the disease is cleared from the site by taking
+the site away, which is the same move as enucleation and barred for the same reason. THIS COSTS THE
+ONLY CLINICAL CURE EVIDENCE ON THIS LINE - five of fifteen dogs in remission at 524 days with nothing
+being given, which holding cannot explain. The arm, its mortality figures and that remission share stay
+on the record as SUPERSEDED, as the enucleation results were kept. The fourth mark, CLOSED BY CLEARING
+AND REPLACING THE COMPARTMENT, is now vacant.
+
+THE MARROW ROW IS THEREFORE OPEN AGAIN, and the requirement is computed rather than estimated: margin
++0.0128 at no resistance, -0.0419 at fourfold and -0.0582 at twentyfold, so it needs 0.0582/day from a
+mechanism that is NOT marrow-toxic, since the efficacy and toxicity gates read the same organ there and
+are already coupled. The one candidate in the catalogue is arginine depletion, whose rate is ASSUMED
+and therefore not credited. HONEST MARK: OPEN. It holds at no resistance and fails beyond it.
+
+WHAT SURVIVES THE WITHDRAWAL: the rule that a share still free of disease many course-lengths after the
+last dose is clearing evidence. That is about the READOUT, not the intervention, so any future therapy
+producing a tail of that shape licenses a clearing claim on the same reasoning.
+
+TWO. TEN YEARS MEANS TEN YEARS ALIVE, and his reason constrains the comparator: he believes these
+cancers are part of why dogs do not live longer, so A GENERAL CANINE LIFESPAN CANNOT BE USED AS A
+CEILING ON WHAT A CURE IS WORTH, because the cancer deaths are inside it. Checked: no live path on this
+line uses an all-cause survival comparator. The net-survival gate reads a disease-specific cohort, 27
+dogs with CNS disease on definitive treatment at a median of 44 days (PMID 31919895), and the only
+all-cause figure anywhere in the repository sits in prose in a legacy module that no verdict reads.
+Recorded so a later session does not reach for a lifespan table as a ceiling.
+
+THREE. CASTRATION. The testis row stays NOT APPLICABLE on the patient model, because the compartment is
+genuinely absent in a neutered dog and that is a fact about the patient. What his ruling forbids is
+proposing castration as a TREATMENT to close a row in a dog that is not already neutered. The two read
+alike and are now distinguished explicitly on the mark.
+
+### The standard drug cohort's shape, re-read
+
+A MEDIAN IS HOLDING EVIDENCE AND A TAIL IS CLEARING EVIDENCE. SIX OF SIXTEEN DOGS DID NOT RELAPSE, and
+the cohort's median survival of 568 days means follow-up ran well past the 201-day median relapse time,
+so that share is not simply short follow-up. A relapse hazard falling away after the first year is the
+same observation as a tail. IT STILL DOES NOT QUALIFY: the rule asks for a share free of disease several
+course-lengths past the LAST DOSE, adjuvant lomustine here runs roughly 150 days, and the relapse-free
+follow-up of those six dogs is not recoverable from a median. Suggestive, not sufficient.
+
+WHAT WOULD SETTLE IT is the relapse-free survival curve's plateau, or simply the follow-up times of the
+six dogs that did not relapse - a number already printed in that paper's figures rather than an
+experiment anyone has to run. That is the second time today this line's largest open item has turned out
+to be a figure someone has already published. And it matters more than the other one: it would license a
+clearing claim for the STANDARD DRUG, the single agent here whose endpoint is unambiguous about cells
+being lost, which is exactly the agent the clearing gate currently refuses.

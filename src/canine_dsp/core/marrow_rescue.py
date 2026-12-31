@@ -186,3 +186,43 @@ HOW_THE_SITE_CLOSES = {
         "programme covering the rest, and total body irradiation is not a local route.",
     "what_it_does_not_do": "treat the brain, at 10 Gy",
 }
+
+
+#: WITHDRAWN 2026-12-31 ON WES'S OWN INSTRUCTION, which extends his prohibition on REMOVING a
+#: compartment to REPLACING one. Kept visible rather than deleted, exactly as the enucleation result
+#: was kept, because the honest answer stays available if the patient model changes.
+#:
+#: WHAT IS LOST IS THE ONLY CLINICAL CURE EVIDENCE ON THIS LINE: five of fifteen dogs in remission at
+#: 524 days with nothing being given (PMID 22882500), which cannot be explained by holding, since a
+#: multiplier on a growth rate does nothing after the last dose. That readout REMAINS PERMITTED as a
+#: kind of evidence -- what is barred is the intervention, not the measurement -- so if any future
+#: therapy produces a tail of that shape it licenses a clearing claim on the same reasoning.
+WITHDRAWN: dict[str, str] = {
+    "why": "Replacing a compartment is removing it. The dog is given a different marrow, and the "
+           "disease is cleared from the site by taking the site away, which is the same move as "
+           "enucleation and is barred for the same reason.",
+    "what_it_was_worth": "The marrow was the one site CLOSED BY CLEARING AND REPLACING THE "
+                         "COMPARTMENT, a fourth mark distinct from the other three. That mark is now "
+                         "vacant and the site returns to OPEN.",
+    "what_is_kept": "The arm, its mortality figures and its 524-day remission share stay on the "
+                    "record as a SUPERSEDED answer. Nothing is deleted.",
+    "what_survives_the_withdrawal": "The bone line's rule that a share still free of disease many "
+                                    "course-lengths after the last dose is clearing evidence. That "
+                                    "is about the readout, not the intervention, and it stands.",
+}
+
+#: What the marrow site now needs, with the rescue barred. Computed, not estimated: the site's own bar
+#: is the highest on the line and the standard drug is inadmissible there, because marrow is its own
+#: dose-limiting organ.
+THE_OPEN_REQUIREMENT: dict[str, object] = {
+    "margin_today": {"1x": +0.0128, "4x": -0.0419, "20x": -0.0582},
+    "needed_at_20x_per_day": 0.0582,
+    "from_what": "A mechanism that is NOT marrow-toxic, since the efficacy gate and the toxicity gate "
+                 "read the same organ at this site and are already coupled.",
+    "the_only_candidate_in_the_catalogue": "arginine depletion, whose rate is ASSUMED and therefore "
+                                          "not credited. It closed the site in 62-100% of its "
+                                          "potency prior, and this line does not close a route on an "
+                                          "assumed rate.",
+    "so_the_honest_mark": "OPEN. It holds at no resistance and fails beyond it, and nothing with a "
+                          "measured rate covers the gap.",
+}
