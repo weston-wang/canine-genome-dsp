@@ -1056,3 +1056,50 @@ def without_the_calibrated_agents(prog: "Programme", state: "State",
         "local_still_closes": bool(np.median(bare_local) <= THRESHOLD),
         "distant_still_closes": bool(np.median(bare_distant) <= THRESHOLD),
     }
+
+
+HOLDING_AND_CLEARING_WHY = (
+    "Holding and clearing come apart; they are not a strong and a weak version of one verdict. An "
+    "agent whose evidence is that FAILURE CAME LATER cannot carry a cure claim however long the "
+    "delay, because a delay says nothing about how many dogs eventually fail. This line has no kill "
+    "rate and no growth rate, so the distinction does not arrive here as arithmetic about cells left "
+    "when dosing stops; it arrives as a question about ONE element. The daily tablets are the only "
+    "element in the catalogue whose readout is a time ratio, so the two readings are: HOLDING, which "
+    "credits them the conservative half of the proportional-hazard conversion of that time ratio, "
+    "and CLEARING, which credits them nothing toward the eventual proportion and lets them move only "
+    "WHEN failure shows. Both are reported per cell, never one instead of the other.")
+
+
+def holding_and_clearing(prog: "Programme", n: int = 4000) -> dict[str, object]:
+    """Both readings of every cell, side by side, and which cells differ.
+
+    Reported together because the six cells that separate are the six that this programme's local
+    closure rests on, and reporting only the holding figure would state a cure claim on a delay.
+    """
+    rng = np.random.default_rng(1301)
+    theta = rng.uniform(*THETA_RANGE, n)
+    out: dict[str, dict[str, object]] = {}
+    for state in (State(g, p, m) for g in GRADE_STRATA
+                  for p in (INTACT, SCAR) for m in (ROOM_FOR_A_MARGIN, NO_ROOM)):
+        holding = float(np.median(local_failure(prog, state, np.random.default_rng(3), n, theta)))
+        clearing = float(np.median(local_failure(prog, state, np.random.default_rng(3), n, theta,
+                                                 drop=("metronomic_oral_chemotherapy",))))
+        out[str(state)] = {
+            "holding": holding, "clearing": clearing,
+            "holding_closes": holding <= THRESHOLD, "clearing_closes": clearing <= THRESHOLD,
+        }
+    separate = sorted(k for k, v in out.items() if v["holding_closes"] and not v["clearing_closes"])
+    return {
+        "by_state": out,
+        "cells_that_close_on_holding_and_not_on_clearing": separate,
+        "holding_closures": sum(1 for v in out.values() if v["holding_closes"]),
+        "clearing_closures": sum(1 for v in out.values() if v["clearing_closes"]),
+        "why": HOLDING_AND_CLEARING_WHY,
+        "reading": (
+            "where the two differ, the honest statement of that cell is that failure is DELAYED "
+            "below the threshold and not shown to be rarer than it. The catalogue is short of an "
+            "agent in this compartment whose evidence is a reduced PROPORTION rather than a longer "
+            "time, and the one such agent it has, the electric-pulse drug, cannot be afforded "
+            "alongside the rest: it fails the toxicity gate at 0.407 against the 0.33 budget. So "
+            "this is a gap in the catalogue, not a shortage of dose."),
+    }

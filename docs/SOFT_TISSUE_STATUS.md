@@ -8,17 +8,35 @@ them from the package and `tests/test_soft_tissue_enumeration.py` fails when the
 
 ## Current answer: read this first
 
-**As of 2026-12-31, fourth entry. The second entry's figures are SUPERSEDED (it reported local 0.067
-and called spread at grades I and II a measured result), and so is the third entry's claim that
-nothing more could be found for the state that fails.** A limb-sparing operation was found for it,
-by searching the margin literature rather than the drug literature, and it narrows that state without
-closing it.
+**As of 2026-12-31, FIFTH entry. Every earlier programme in this file is SUPERSEDED, and so are
+their figures.** Two elements were found mispriced in opposite directions and the net-survival gate
+then rejected a third, so the recommended programme has changed; and the headline is now a PAIR of
+counts rather than one, because holding and clearing were scored separately for the first time.
 
-**What closes and what does not.** Local closes in nine of the twelve states and fails in the three
-where the mass is still in place and the anatomy allows no width of margin. Spread closes at grades I
-and II and not at grade III. At the hardest state, grade III with the mass in place and no room for a
-margin, local comes to 0.103 and spread to 0.103, against a threshold of 0.038, so **neither
-compartment closes there, and no combination in the search closes either one**. Taken route by site
+**The programme.** The operation, or the whole muscle taken inside its fascia where no width of
+margin is available, with the bed read during it; then full-course radiation, daily tablets, the
+anthracycline, a vessel vaccine and killer cells. **No warming of the bed** (it changes no number in
+any state and cost 0.044 on the organ that binds the budget) and **no checkpoint antibody** (the
+net-survival gate rejected it on a measured fatal event, one grade 5 pneumonitis in 30 dogs, which
+left the programme behind standard care at 30 days). Worst organ, skin and wound, 0.300 of the 0.33
+budget; inside the budget in 41 per cent of the swept space; 22 anaesthetic or sedation episodes;
+treatment mortality 1.20 per cent, down from 2.64; ahead of standard care at every point of the
+curve, by 0.015 at 30 days.
+
+**What closes and what does not, on BOTH readings.** The local compartment closes in **9 of 12 states
+on the holding reading and 3 of 12 on the clearing reading**. The six that separate are every state
+entered after an earlier operation, at all three grades, and they separate because the only element
+holding them below the threshold is the daily tablets, whose evidence is that failure came LATER and
+not that it came less often: 0.031 holding against 0.039 clearing, on a threshold of 0.038. The three
+that close on both are the cells where a width of margin is available and the operation alone carries
+them. Spread closes at grades I and II and not at grade III. At the hardest state, grade III with the
+mass in place and no room for a margin, local comes to 0.115 and spread to 0.104, so **neither
+compartment closes there, and no combination in the search closes either one**.
+
+**The gap this leaves, stated as what it is.** The catalogue is short of a local agent measured by a
+reduced PROPORTION rather than a longer time, and not short of dose. The one it has, the
+electric-pulse drug, takes the delay-dependent closures from six to none and cannot be paid for:
+0.407 against the 0.33 budget beside the rest, 0.406 if it replaces the tablets. Taken route by site
 no row is OPEN, and none is CLOSED at that state: every one of the 22 live rows has at least one
 mechanism that leaves it above the threshold, and the same mechanism decides most of them, tumour
 that has already travelled beyond the planned margin.
@@ -986,3 +1004,28 @@ different words: the follow-up behind the threshold is 24 months, and under the 
 timing only 47.8 per cent of the eventual local failure has appeared by then. That is this line's
 version of the holding-and-clearing gap, it is computed rather than asserted, and it is the reason
 the threshold's evidence is weaker than the count 0 of 49 makes it look.
+
+
+**33. BOTH READINGS, SCORED AND REPORTED SIDE BY SIDE: THE LOCAL COMPARTMENT CLOSES IN 9 OF 12
+STATES ON THE HOLDING READING AND 3 OF 12 ON THE CLEARING READING.** Holding and clearing are not a
+strong and a weak version of one verdict, and an agent whose evidence is that FAILURE CAME LATER
+cannot carry a cure claim however long the delay. In this line the distinction turns on one element,
+because the daily tablets are the only readout in the catalogue that is a time ratio. The holding
+reading credits them the conservative half of the proportional-hazard conversion of that ratio; the
+clearing reading credits them nothing toward the eventual proportion and lets them move only WHEN
+failure shows. `closure.holding_and_clearing()` computes both for every cell. **The six that
+separate are every "scar after an unplanned or incomplete excision" state, at all three grades: 0.031
+holding against 0.039 clearing, on a threshold of 0.038.** The three that close on both readings are
+the cells where a width of margin is available, carried by the operation alone on the 0-of-49 anchor,
+and they are unaffected because no delay is doing any work in them. So the headline is now a pair,
+and reporting only the holding figure would have stated a cure claim resting on a delay.
+
+**34. WHAT THAT MAKES THE REAL GAP: THE CATALOGUE IS SHORT OF AN AGENT MEASURED BY A REDUCED
+PROPORTION IN THIS COMPARTMENT, NOT SHORT OF DOSE.** The one agent it has whose local evidence is a
+reduced proportion from a controlled comparison is the electric-pulse drug, 7 of 21 against 15 of 22
+in the same cohort, and it takes the delay-dependent closures from six to none. It cannot be
+afforded: 0.407 against the 0.33 budget beside the rest of the programme, and 0.406 if it replaces
+the tablets. Searched across the axes rather than assumed. So the statement is not that more drug is
+needed; it is that this catalogue has one shrinkage-measured local agent and cannot pay for it, and
+the next thing that would move the clearing count is a local agent measured by proportion whose
+limiting organ is not skin and wound.

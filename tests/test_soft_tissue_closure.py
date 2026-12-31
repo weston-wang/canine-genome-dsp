@@ -1018,3 +1018,23 @@ def test_no_single_element_can_clear_a_compartment_on_its_own():
             assert base > cl.THRESHOLD, (
                 f"{key} alone would close the compartment at its most extreme draw: {base:.4f} "
                 f"against a threshold of {cl.THRESHOLD}")
+
+
+def test_both_readings_are_reported_and_they_separate():
+    """Holding and clearing are reported side by side, never one instead of the other."""
+    r = cl.holding_and_clearing(rp.RECOMMENDED, n=1500)
+    assert r["holding_closures"] == 9
+    assert r["clearing_closures"] == 3, (
+        "the three that close on both are the cells where a width of margin is available and the "
+        "operation alone carries them, on the 0-of-49 anchor")
+    separating = r["cells_that_close_on_holding_and_not_on_clearing"]
+    assert len(separating) == 6
+    for name in separating:
+        assert "scar" in name, (
+            "the separation is confined to the states entered after an earlier operation; the "
+            f"record says so and {name} is not one of them")
+    doc = (REPO / "docs/SOFT_TISSUE_STATUS.md").read_text().lower()
+    assert "3 of 12" in doc, (
+        "the clearing count has to be in the record beside the holding count, or the headline "
+        "states a cure claim resting on a delay")
+    assert "9 of 12" in doc, "and the holding count beside it, so neither stands alone"
