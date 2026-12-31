@@ -381,7 +381,7 @@ _ESCAPES: tuple[Escape, ...] = (
         "fraction at 2 Gy 0.29-0.65 and at 8 Gy 0.002-0.01 under air. Clinically, 15% of 39 dogs "
         "recurred locally after adjuvant radiotherapy at a median of 139 d, and local progression was "
         "the cause of death in 31 of 101 dogs given the weekly protocol.",
-        ("30781345", "12564733", "35338766"), Level.SERIES, IN_RT_FIELD,
+        ("30781345", "12564733", "35338766"), Level.SERIES, (ALL_OCCUPIED,),
         attenuates={Effector.RADIATION: "the surviving fraction per fraction spans an order of "
                                         "magnitude across tumours of this disease"},
         prevalence=_count("prev_local_failure_after_rt",
@@ -402,7 +402,7 @@ _ESCAPES: tuple[Escape, ...] = (
         "1.3-1.9 for the clinical 6 MV beam; the alpha/beta ratio rose under hypoxia in most lines. "
         "In dogs, bone lysis predicted a worse radiotherapy response and HIF-1alpha stained the "
         "bone-invading cells; hypoxia markers predicted a shorter disease-free interval in 36 tumours.",
-        ("30781345", "36669005", "38613423"), Level.SERIES, BONE_SITES + ("orbit", "nasal_cavity"),
+        ("30781345", "36669005", "38613423"), Level.SERIES, (ALL_OCCUPIED,),
         attenuates={Effector.RADIATION: "7 to 25-fold more cells survive a clinical fraction"},
         prevalence=ev.Input(
             "prev_hypoxic_survival_multiple",
@@ -438,7 +438,7 @@ _ESCAPES: tuple[Escape, ...] = (
         "randomised comparison of once-weekly against twice-weekly in 101 dogs found no difference in "
         "progression-free or overall survival, which bounds how much the gap costs at these two "
         "spacings but does not price a shorter gap.",
-        ("35338766", "26517618"), Level.SERIES, IN_RT_FIELD,
+        ("35338766", "26517618"), Level.SERIES, (ALL_OCCUPIED,),
         rate_basis="NOT A SEPARATE RATE: the growth term runs during the radiotherapy course, so "
                    "repopulation is already priced by the growth bar and must not be charged twice. "
                    "Bounded above by the randomised weekly-against-twice-weekly comparison finding no "
@@ -554,7 +554,7 @@ _ESCAPES: tuple[Escape, ...] = (
         "No canine series measures a dormant fraction in this disease. In human melanoma, "
         "micrometastases are documented to persist in a non-proliferating state for years before "
         "re-entering cycle, which is the transfer used here.",
-        ("23510193",), Level.SECOND_HAND, DISTANT_SITES + SANCTUARY_SITES,
+        ("23510193",), Level.SECOND_HAND, (ALL_OCCUPIED,),
         breaks=(Effector.CYTOTOXIC, Effector.ALKYLATOR, Effector.CDK46_INHIBITOR),
         rate_basis="SWEPT over a stated prior, with the mechanism TRANSFERRED from the human "
                    "disease. Its consequence is structural rather than numerical and is what the "
@@ -799,7 +799,7 @@ _ESCAPES: tuple[Escape, ...] = (
         "Tachyphylaxis in response to repeat dosing was observed over six fortnightly cycles of "
         "collagen-anchored IL-2 and IL-12 after a single 9 Gy fraction in 15 dogs with advanced "
         "disease of this line.",
-        ("38980919",), Level.SERIES, IN_RT_FIELD,
+        ("38980919",), Level.SERIES, (ALL_OCCUPIED,),
         rate_basis="MEASURED as a SCHEDULE BOUND rather than a prevalence: observed over six "
                    "fortnightly cycles in 15 dogs of this line. Enters the model as a cap on cycles "
                    "that add kill, so the closing search cannot buy more effect by adding cycles.",
@@ -969,7 +969,7 @@ _ESCAPES: tuple[Escape, ...] = (
         "only 23.8% against 7.7% (not significant), local failure 70% even in the heated group, and no "
         "difference in distant metastasis. Response rates to hypofractionated radiotherapy of gross "
         "disease exceed 80% with at least 44% complete, against a median overall survival of 122-363 d.",
-        ("3836269", "35338766"), Level.SERIES, IN_RT_FIELD,
+        ("3836269", "35338766"), Level.SERIES, (ALL_OCCUPIED,),
         attenuates={Effector.RADIATION: "a complete response is not a cleared lesion",
                     Effector.HYPERTHERMIA: "the measured gain is in response, not in durability",
                     Effector.ELECTROCHEMOTHERAPY: "the same distinction applies to any local modality"},
@@ -1468,3 +1468,78 @@ def death_table_markdown() -> str:
         rows.append(f"| {d.key} | {d.label} | {d.charged.value} | {rate} | "
                     f"{'death' if d.fatal else 'serious event'} |")
     return "\n".join(rows)
+
+
+# ---------------------------------------------------------------------------
+# IS THE FACT ABOUT THE CANCER OR ABOUT THE PLACE?
+# ---------------------------------------------------------------------------
+#
+# WHERE A FACT WAS MEASURED SAYS NOTHING ABOUT WHERE IT APPLIES, and six routes on this line were
+# scoped by where their evidence came from rather than by what the evidence is about. A property of
+# the TUMOUR CELL travels with the tumour cell, so it applies wherever the cancer is; a property of
+# the ORGAN stays where it was measured, which is why a lymphatic drainage pattern or a surgical
+# margin is genuinely local. Relayed from the bladder line, which found the same fault and corrected
+# it in the same direction.
+#
+# AND THE COUNTING POINT, WHICH IS THE LESS OBVIOUS HALF: A SKIPPED CELL IS NEITHER CLOSED NOR OPEN,
+# so an omission makes the ledger SHORT rather than flattering. Rescoring the six adds 137 cells that
+# were previously not scored as anything, and EVERY ONE OF THEM READS CLOSED, because the route's
+# agent was not acting at that site to begin with. Measured at stage II: 957 cells with 848 closed and
+# 109 open became 1,094 cells with 985 closed and THE SAME 109 OPEN. So the ledger got longer and no
+# weaker, which is the opposite direction from most corrections on this line. The open set is what to
+# watch, not the total.
+PLACE_OR_CELL: "dict[str, tuple[str, str]]" = {
+    # --- about the PLACE: correctly scoped to the sites where the anatomy exists ---
+    "margin_residual": ("PLACE", "a surgical margin exists only where an operation was performed"),
+    "clean_margin_regrowth": ("PLACE", "the tumour bed is a place the operation created"),
+    "field_spread": ("PLACE", "field change is a property of the mucosa it is measured in"),
+    "bone_niche": ("PLACE", "the niche IS the bone; there is no niche where there is no bone"),
+    "occult_node": ("PLACE", "a node is an organ and the route is about what is inside one"),
+    "contralateral_drainage": ("PLACE", "a drainage pattern is anatomy, measured per lymph centre"),
+    "haematogenous_micrometastasis": (
+        "PLACE", "the route IS arrival at a distant site, so it cannot act at the site departed from"),
+    "cns_sanctuary": ("PLACE", "a barrier is a property of the vessel wall in that organ"),
+    "ocular_sanctuary": ("PLACE", "likewise, and the globe is the only compartment with that wall"),
+    "iatrogenic_seeding": (
+        "PLACE", "seeding happens where the tube goes, which is one site and one procedure"),
+    # --- about the CANCER, the DOG or the MEASUREMENT: rescored at every occupied site ---
+    "intrinsic_radioresistance": (
+        "CELL", "clonogenic survival varying by more than an order of magnitude between tumours of "
+                "this disease is a property of the cell line, and a radioresistant cell is "
+                "radioresistant in the lung as much as in the gum. It had been scoped to the standard "
+                "radiation field, which is a property of the TREATMENT PLAN"),
+    "repopulation": (
+        "CELL", "accelerated repopulation is cell kinetics. Scoped to the radiation field it read as "
+                "a fact about where the beam goes. Scored everywhere it is usually trivially closed, "
+                "because no fractions are given there -- which is a SCORED cell, not a missing one"),
+    "quiescence": (
+        "CELL", "dormancy is a property of the cell cycle and this route had the INVERSE omission: "
+                "scoped to distant sites only, as though a primary tumour contained no quiescent "
+                "cells, when the gap between a complete response and a cleared lesion says it does"),
+    "hypoxia_radioresistance": (
+        "CELL", "a tumour builds its own hypoxic core wherever it outgrows the diffusion distance. The "
+                "organ modulates the MAGNITUDE, which is why the bone and orbit evidence is the "
+                "strongest, but it does not decide whether the route exists"),
+    "cytokine_tachyphylaxis": (
+        "DOG", "a falling response to repeated dosing is a property of the dog's immune system, not of "
+               "the tissue dosed. It had been scoped to the radiation field, which has nothing to do "
+               "with it, and that omission hid the lung, where an inhaled cytokine acts"),
+    "local_failure_after_response": (
+        "MEASUREMENT", "a complete response is consistent with residual burden below the limit of "
+                       "detection, and that is a fact about imaging. A lung nodule that shrinks to "
+                       "invisible on a radiograph is the same situation as a gum lesion that does"),
+}
+
+
+def every_route_says_whether_it_is_about_the_cancer_or_the_place() -> "tuple[str, ...]":
+    """A route scoped to particular sites must say WHY, and only a PLACE reason is admissible."""
+    out = []
+    for e in all_escapes():
+        scoped = bool(e.sites) and e.sites != (ALL_OCCUPIED,)
+        kind = PLACE_OR_CELL.get(e.key)
+        if scoped and kind is None:
+            out.append(f"{e.key} is scoped to particular sites and does not say why")
+        elif scoped and kind[0] != "PLACE":
+            out.append(f"{e.key} is scoped to particular sites but its fact is about the "
+                       f"{kind[0]}, which travels with the cancer: {kind[1]}")
+    return tuple(sorted(out))

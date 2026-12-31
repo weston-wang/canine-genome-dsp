@@ -9,6 +9,98 @@ Branch `project/oral`. **No pull request exists, on purpose:** the line branches
 
 ---
 
+## CURRENT POSITION (2026-12-31, latest — supersedes the block below it)
+
+**ON HOLD at Wes's instruction** ("focus on the original 3 lines, put others on hold until you solve
+those again"). Stopped at a clean point: everything below is computed, tested and pushed.
+
+**THE ANSWER AS IT STANDS.** Seven agents that **all exist today for a dog** eradicate the primary in
+**53 per cent of draws at stage II** — fewer than one tumour cell left inside the dosing window — and
+the programme is **survivable**, binding on the jaw at 0.749 of a budget of 1.0. A lung deposit is a
+different answer at about **22 per cent**, and that asymmetry is the line's result: four of the seven
+cannot act outside the primary at all, and fifteen of nineteen dogs treated by surgery alone develop
+lung metastasis. `oral_closure.CLOSING_PROGRAMME`.
+
+**ERADICATION AND TEN-YEAR SURVIVAL ARE REPORTED AS TWO CLAIMS, NOT ONE.** Ten years means ten years
+alive. Eradication means fewer than one cell left. The log-kill arithmetic behind the second is
+untouched by anything in this block.
+
+**THE CIRCULAR COMPARATOR, AND THIS IS THE CORRECTION THAT MATTERS MOST.** Wes, 2026-12-31: *"no all
+of those hold, i believe these diseases are part of the reason why dogs dont live longer, so 10 years
+is an important hold."* He is right and the earlier ceiling assumed its own conclusion. The prize had
+been priced against an **all-cause** canine lifespan of 11.23 years, and cancer deaths are **inside**
+that figure — 27 to 33 per cent of canine deaths and about **a third of the hazard at the ages that
+decide life expectancy**. Replaced by a **cause-deleted life table**: a Weibull fitted to the published
+quartiles and median of age at death (8.9 / 12.0 / 14.2 years, 5,095 deaths among 102,609 owned dogs,
+PMID 24206631), with cancer's hazard removed above a swept onset age at a swept share (27.0 per cent of
+15,881 deaths, PMID 21029096; 28.2 per cent in a 2,771-dog breed cohort, PMID 39682384; the age
+structure from 74,556 deaths, PMID 21352376). Age at presentation 11.4 years, measured in 338 cases
+(PMID 11105949), in breeds that are mid-sized and long-lived rather than giant.
+
+**HIS CLAIM, TESTED RATHER THAN ASSUMED: SUPPORTED, AND SIZED.** Deleting cancer moves mean age at
+death from **11.73 to 13.00 years**, so this class of disease costs the canine population about
+**1.27 years** (5–95 per cent: 1.10 to 1.43). The qualification belongs on the same line and is not a
+hedge: a dog saved from cancer at eleven dies of something else at twelve or thirteen, so the gain is
+the **area between the two survival curves** and is far smaller than the share of deaths. Quoting
+27 per cent as though it were 27 per cent of lifespan would overstate the prize several times over.
+`oral_net_survival.is_this_cancer_part_of_why_dogs_do_not_live_longer`.
+
+**THE CORRECTED PRIZE.** Per-dog remaining life at presentation, drawn from the cancer-free curve:
+median **3.84 years**, 5–95 per cent **0.39 to 9.96**. Standard care against an outright cure:
+
+| horizon | standard care | cured | prize | superseded figure |
+|---|---|---|---|---|
+| 2 years | 0.069 | 0.735 | **+66.6 points** | +76.4 |
+| 5 years | 0.000 | 0.370 | **+37.0 points** | 0 |
+| 10 years | 0.000 | 0.050 | **+5.0 points** | 0 |
+
+**TWO ERRORS WERE COMPOUNDING AND BOTH ARE FIXED.** The five- and ten-year rows read zero because of
+the circular ceiling **and** because this line had fed an **epistemic** band (how uncertain the *mean*
+residual life is, 4.17 to 4.52 years) in as if it were **aleatory** variation (how long *this* dog
+has, which spans years). That made every dog identical and turned a share of dogs into a step
+function. The per-dog draw is now an inverse transform on the cause-deleted curve.
+`oral_net_survival.draw_cancer_free_remaining_years` says why mixing them is the same mistake as
+reading a Monte Carlo sweep share as a per-dog cure probability.
+
+**THE TEN-YEAR ROW IS AN EXTRAPOLATION AND IS LABELLED ONE.** It is no longer zero, which is a real
+change, but it is the tail of a fitted curve and not a count of dogs. The fit was set by quantiles
+spanning 8.9 to 14.2 years, so anything past about 15 years is beyond the data that set it, and a
+Weibull's right tail is fatter than canine mortality at extreme age. Ten more years from a
+presentation at 11.4 means reaching 21.4, against a maximum age at death of 23 years 5 months observed
+once in 15,881 deaths. Reported rather than tuned away, because tuning a fitted input until an
+unwelcome number disappears is the move this project forbids. **The two- and five-year rows sit inside
+the fitted range and are the sound ones.**
+
+**THE IMMUNE-AGEING PENALTY WAS A DOUBLE COUNT AND HAS BEEN TAKEN BACK.** All four immune agents here
+are credited from outcomes **measured in dogs of this disease**, so whatever immune ageing those dogs
+had is already inside their survival figures; charging a shortfall on top counted it twice. The test
+is whether the trial cohort is the same breed and age as the dog modelled, and here it is so **by
+construction**: enrolment required naturally occurring disease of this kind, and this disease presents
+in a dog's eleventh year, so the cohort **is** the patient population. What survives is real but
+**symmetric** — an individual dog differs from the cohort mean in both directions — and is carried as
+a centred multiplier of the same width. The one-sided ceiling is kept for the eight agents whose rates
+come from a young animal, a cell line or another species. A grade check refused the first version of
+the direction label, correctly. `oral_agents.CREDITED_FROM_A_CANINE_CLINICAL_OUTCOME`.
+
+**SIX ESCAPES WERE SCOPED TO WHERE THEY WERE MEASURED RATHER THAN TO WHAT THEY ARE ABOUT.** A property
+of the tumour cell travels with the tumour cell; a property of the organ does not. Three were scoped
+to the standard radiation field, which is a property of the **treatment plan**; one had the inverse
+omission, scoped to distant sites as though a primary contained no quiescent cells. Rescored at every
+occupied site: **957 cells with 848 closed and 109 open became 1,094 cells with 985 closed and the
+same 109 open.** A skipped cell is neither closed nor open, so the old count was **short, not
+flattering** — the opposite direction from most corrections here. `oral_escapes.PLACE_OR_CELL`.
+
+**DO NOT QUOTE, superseded:** 19%, 3%, 57.4%, 52.6%, **35%** (which charged the immune double count),
+the 76.4-point two-year prize, the 11.23-year all-cause ceiling, and any statement that the five- and
+ten-year rows are zero.
+
+**STILL OPEN:** the plain-language report; harm entries for the ten agents charged nothing and the nine
+charged by proxy (none in the reported programme); a rule-3 ported/adapted/skipped inventory; the
+12-state sweep comparing open-cell counts. Endpoint screen written up portably in
+`docs/ENDPOINT_PERMISSION.md` for the other lines.
+
+---
+
 ## CURRENT POSITION (2026-12-31, late)
 
 **THE ANSWER AS IT STANDS.** A programme of **seven agents that all exist today for a dog** clears the

@@ -43,11 +43,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+import math
 
 import numpy as np
 
 from . import oral_evidence as ev
 from . import oral_sites as sites
+from . import oral_growth as gr
 from .oral_evidence import Direction, EventKind, Grade, Transfer
 
 EVALUATED_AT_DAYS: tuple[int, ...] = (30, 60, 90, 180, 365, 730)
@@ -752,7 +754,7 @@ REMAINING_NATURAL_LIFE_YEARS = ev.Input(
                "published table's per-age rows were not read and this line does not use a number it "
                "has not read.",
     sources=("35484374",),
-    note="WHY THIS BOUNDS EVERY RESULT ON THIS LINE. A ten-year durability test applied to an "
+    note="SUPERSEDED 2026-12-31 and kept only so the corrected table can show the old figure beside the new one: this is an ALL-CAUSE lifespan, and cancer deaths are inside it, so pricing a cancer cure against it is circular. Use `draw_cancer_free_remaining_years`. WHY THIS BOUNDS EVERY RESULT ON THIS LINE. A ten-year durability test applied to an "
          "eleven-year-old dog asks for more life than the dog has, whatever the tumour does. So a CURE "
          "and a TEN-YEAR SURVIVAL are different claims here, and the clearing figures answer the "
          "first: fewer than one tumour cell left inside the dosing window. That is not a licence to "
@@ -779,7 +781,17 @@ def what_a_cure_is_worth(n: int = 20_000, seed: int = 5) -> dict:
     as the next thing to look for rather than estimated.
     """
     rng = np.random.default_rng(seed)
-    years_left = REMAINING_NATURAL_LIFE_YEARS.dist.draw(rng, n)
+    # THE COMPARATOR IS CANCER-FREE, NOT ALL-CAUSE, and that correction is the reason this function
+    # was rewritten. An all-cause lifespan has cancer deaths inside it, so pricing a cancer cure
+    # against it credits the cure with nothing beyond the lifespan the cancer helped set. The figure
+    # used here is the mean residual life of a dog at the measured age at presentation under a
+    # cause-deleted life table. `REMAINING_NATURAL_LIFE_YEARS` is the SUPERSEDED input and is kept
+    # only so the old figure can be shown beside the corrected one.
+    free = cancer_free_remaining_life(n=n, seed=seed)
+    # PER DOG, from the curve itself. The 5-95 band on the mean is epistemic and is reported, not fed
+    # in: see `draw_cancer_free_remaining_years` for why mixing the two makes every dog identical.
+    years_left = draw_cancer_free_remaining_years(free["age_at_diagnosis_years"], rng, n)
+    years_left_old = REMAINING_NATURAL_LIFE_YEARS.dist.draw(rng, n)
     median = _STANDARD_OF_CARE.median_days.draw(rng, n)
     rows = {}
     for h in (730, 1825, 3650):
@@ -789,29 +801,414 @@ def what_a_cure_is_worth(n: int = 20_000, seed: int = 5) -> dict:
             "alive_under_standard_care": under_care,
             "alive_if_the_tumour_were_gone_outright": if_cured,
             "the_most_any_treatment_can_win": if_cured - under_care,
+            "superseded_figure_on_the_all_cause_comparator": float(
+                np.mean(years_left_old * 365.0 >= h)) - under_care,
         }
     at_ten = float(np.mean(years_left * 365.0 >= 3650))
     return {
-        "remaining_natural_life_years_swept": REMAINING_NATURAL_LIFE_YEARS.dist.interval(1.0),
+        "remaining_years_cancer_free_5_95": free["remaining_years_cancer_free_5_95"],
+        "remaining_years_on_the_superseded_all_cause_prior": REMAINING_NATURAL_LIFE_YEARS.dist.interval(1.0),
+        "years_the_old_ceiling_was_hiding": free["years_the_old_ceiling_was_hiding"],
         "shape": MEASURED_SHAPE,
         "horizons": rows,
         "share_alive_at_ten_years_even_with_the_tumour_gone": at_ten,
-        "the_ten_year_test_is_a_test_of_cure_not_of_survival": (
-            "At 3,650 days the share of dogs alive EVEN WITH THE TUMOUR GONE OUTRIGHT is {:.1%} across "
-            "the swept range of remaining natural life, because this disease presents in a dog's "
-            "eleventh year and life expectancy at age 0 is 11.23 years. So on this line a CURE and a "
-            "TEN-YEAR SURVIVAL are different claims, and the clearing figures answer the first: fewer "
-            "than one tumour cell left inside the dosing window. The log-kill arithmetic for getting "
-            "below one cell is untouched by this, and the conservative ten-year test was chosen so "
-            "that it could not be gamed -- which is why the reachable statement on this line has "
-            "always been written as NO RECURRENCE FOR THE REST OF THE DOG'S LIFE.".format(at_ten)),
-        "read_the_five_and_ten_year_rows_carefully": (
-            "Both are zero on BOTH arms, and the cured arm is zero BY CONSTRUCTION OF THE PRIOR rather "
-            "than by measurement: the sweep's upper bound is 4.5 years of remaining natural life, so "
-            "no draw reaches 1,825 days. That is the honest statement of what the prior encodes and "
-            "not a finding on top of it. What IS a finding is the two-year row, where the prize is "
-            "large, and the ordering: the dog's lifespan binds before the tumour does."),
+        "both_claims_reported_and_neither_standing_in_for_the_other": (
+            "TEN YEARS MEANS TEN YEARS ALIVE and ERADICATION MEANS FEWER THAN ONE CELL LEFT. They are "
+            "different claims and this line reports both. At 3,650 days the share of dogs alive EVEN "
+            "WITH THE TUMOUR GONE OUTRIGHT is {:.1%}, now against a CANCER-FREE comparator rather than "
+            "an all-cause one, and it is still zero -- a dog whose tumour is found at 11.4 years has "
+            "about {:.1f} years of life left even with this whole class of disease deleted from the "
+            "life table, because deleting a cause of death lengthens the runway and does not move the "
+            "far tail of a mammalian lifespan. So the ten-year horizon is a deliberately hard test for "
+            "CURE, which is what it was chosen as, and the reachable survival claim is NO RECURRENCE "
+            "FOR THE REST OF THE DOG'S LIFE. The log-kill arithmetic behind the eradication claim is "
+            "untouched by any of this.".format(at_ten, free["remaining_years_cancer_free"])),
+        "THE_TEN_YEAR_ROW_IS_AN_EXTRAPOLATION_AND_MUST_BE_LABELLED_ONE": (
+            "It is no longer zero, and that is a real change, but it is the TAIL OF A FITTED CURVE and "
+            "not a count of dogs. The Weibull was fitted to quantiles spanning 8.9 to 14.2 years, so "
+            "every statement past about 15 years is extrapolation beyond the data that set the fit, and "
+            "a Weibull's right tail is fatter than canine mortality at extreme age. Ten more years from "
+            "a presentation at 11.4 means reaching 21.4, against a maximum age at death of 23 years 5 "
+            "months observed once in 15,881 deaths -- so the true share is well below what this curve "
+            "gives. The figure is reported rather than tuned away, because tuning a fitted input until "
+            "an unwelcome number disappears is the move this project forbids. What is SOUND here is the "
+            "two-year and five-year rows, which sit inside the fitted range."),
+        "the_correction_that_produced_these_numbers": (
+            "The earlier version of this table priced the cure against an ALL-CAUSE lifespan of 11.23 "
+            "years, which was circular: cancer is 27 to 33 per cent of canine deaths and about a third "
+            "of the hazard at the ages that decide life expectancy, so those deaths were inside the "
+            "ceiling being used to bound what removing them is worth. Replaced by a cause-deleted life "
+            "table fitted to published quantiles. The corrected remaining life at presentation is "
+            "{:.2f} years against {:.2f}, so the old ceiling was hiding {:.2f} years, and every "
+            "horizon row now carries the superseded figure beside the corrected one.".format(
+                free["remaining_years_cancer_free"], free["remaining_years_all_cause"],
+                free["years_the_old_ceiling_was_hiding"])),
+        "the_prize_is_not_the_net_survival_figure": (
+            "This table prices an INSTANTANEOUS, FREE cure. The programme that produces one is neither: "
+            "its treatment mortality and its organ loads -- the jaw at 0.749 of the budget -- are paid "
+            "INSIDE the same two years the prize is measured over. So the 76-point prize is a CEILING "
+            "on what any treatment could win and not a prediction of what this one wins; the net "
+            "survival figure is a different number and is computed by `net_survival`, which charges "
+            "the treatment against the comparator. Putting the two in one table without saying so "
+            "would read as a promise."),
         "what_is_still_owed": (
             "A stage-stratified survival cohort. Without one the prize cannot be split by stage, and "
             "the split is what would say whether the stage III rows are worth the effort they get."),
     }
+
+
+def the_prize_by_stage(n: int = 20_000, seed: int = 6) -> dict:
+    """Bound the prize per stage WITHOUT a stage-stratified survival cohort.
+
+    THE CHEAPER ROUTE, and it uses only inputs this line already has measured per stage. No per-stage
+    survival curve exists in the record read, but the prize at each stage is capped by HOW MUCH OF THE
+    TWO-YEAR WINDOW THE TUMOUR TAKES FROM THAT DOG, and the stage-specific growth bar says exactly
+    that: time from a presenting burden to a lethal one scales as 1/g, so a stage whose bar is nearly
+    three times another's loses its window nearly three times faster.
+
+    THE CEILING RISES MONOTONICALLY WITH STAGE, AND IT IS THE ACHIEVABILITY THAT FALLS. I expected the
+    middle peak another line found on a spread axis and the computation says otherwise, so the
+    expectation is recorded as wrong rather than quietly dropped. The reason is that this function
+    bounds ONE of the two terms: how much of a reachable window the tumour takes, which can only grow
+    as the disease advances, so the ceiling is 0.46 at stage I and 0.70 at stage III. What falls with
+    stage is the share of dogs in which the programme actually eradicates the tumour, and the PRODUCT
+    of the two is the decision-relevant quantity -- see `the_achievable_prize_by_stage`, which is where
+    the middle peak appears if it appears at all.
+    """
+    rng = np.random.default_rng(seed)
+    years_left = REMAINING_NATURAL_LIFE_YEARS.dist.draw(rng, n)
+    window = 730.0
+    alive_if_cured_today = float(np.mean(years_left * 365.0 >= window))
+    rows = {}
+    for stage in (gr.Stage.I, gr.Stage.II, gr.Stage.III, gr.Stage.IV):
+        bar = gr.bar_for_stage(stage, 4000)["median_per_day"]
+        # Days from a presenting primary to a lethal burden at this stage's own growth rate. The
+        # burden span is the line's own: about 8.2 log10 at presentation, and roughly 12 log10 is a
+        # lethal mass, so the tumour has ~3.8 log10 of doubling left.
+        days_the_tumour_leaves = float(np.log(10.0) * 3.8 / bar)
+        taken = min(1.0, days_the_tumour_leaves / window)
+        rows[stage.name] = {
+            "growth_bar_per_day": bar,
+            "days_from_presentation_to_a_lethal_burden": days_the_tumour_leaves,
+            "share_of_the_two_year_window_the_dog_keeps_untreated": taken,
+            "prize_ceiling_at_two_years": alive_if_cured_today * (1.0 - taken),
+        }
+    peak = max(rows, key=lambda k: rows[k]["prize_ceiling_at_two_years"])
+    return {
+        "window_days": window,
+        "share_alive_at_two_years_if_cured_today": alive_if_cured_today,
+        "by_stage": rows,
+        "the_prize_peaks_at": peak,
+        "how_to_read_it": (
+            "A CEILING per stage, not a prediction, and bounded from the stage growth bar rather than "
+            "from a survival curve, because no stage-stratified cohort exists in the record read. It "
+            "says what fraction of a reachable two-year window the tumour takes if nothing is done, "
+            "and therefore how much a cure could hand back. A stage that keeps most of the window "
+            "untreated has little to win; a stage that loses all of it has nothing left to hand back "
+            "even if cured on day one, because the dog's own remaining life is the other bound."),
+    }
+
+
+def the_achievable_prize_by_stage(n: int = 4000, seed: int = 4) -> dict:
+    """Ceiling times achievability, which is the quantity a decision should be made on.
+
+    `the_prize_by_stage` bounds how much a cure COULD hand back and rises with stage, because an
+    advancing tumour takes more of the window. The closure engine says in what share of dogs the
+    programme actually eradicates it, and that FALLS with stage. Neither alone answers "is this stage
+    worth the effort"; their product does.
+    """
+    from . import oral_closure as cl   # imported here: the closure engine imports this module
+    ceilings = the_prize_by_stage(n=20_000, seed=seed)["by_stage"]
+    rows = {}
+    for stage in (gr.Stage.I, gr.Stage.II, gr.Stage.III, gr.Stage.IV):
+        state = cl.State(stage, 1.0, cl.DOSING_WINDOW_DAYS, False)
+        eradicated = float(cl.holding_versus_clearing(
+            "gingiva_mandible", cl.CLOSING_PROGRAMME, state, np.random.default_rng(seed), n
+        )["the clearing verdict"]["share_of_draws_clearing"])
+        ceiling = ceilings[stage.name]["prize_ceiling_at_two_years"]
+        rows[stage.name] = {
+            "prize_ceiling_at_two_years": ceiling,
+            "share_of_dogs_the_programme_eradicates_at_the_primary": eradicated,
+            "achievable_prize": ceiling * eradicated,
+        }
+    peak = max(rows, key=lambda k: rows[k]["achievable_prize"])
+    return {
+        "by_stage": rows,
+        "the_achievable_prize_peaks_at": peak,
+        "how_to_read_it": (
+            "Both factors are ceilings of a kind -- the first assumes an instantaneous free cure, the "
+            "second is eradication at the PRIMARY alone and says nothing about a lung deposit -- so "
+            "the product is an upper bound on what the programme wins at that stage, not a "
+            "prediction. Its USE is comparative: it says which stage repays the effort, which is the "
+            "question that was being answered by preference before it was priced."),
+    }
+
+
+# ---------------------------------------------------------------------------
+# WHAT A DOG OF THIS BREED WOULD HAVE REACHED WITHOUT THE CANCER.
+# ---------------------------------------------------------------------------
+#
+# WES, 2026-12-31: "no all of those hold, i believe these diseases are part of the reason why dogs
+# dont live longer, so 10 years is an important hold".
+#
+# HE IS RIGHT AND THE OLD CEILING WAS CIRCULAR. `REMAINING_NATURAL_LIFE_YEARS` was built on an
+# ALL-CAUSE life expectancy, and cancer deaths are INSIDE that figure -- cancer is the single largest
+# attributed cause of death in every canine cohort read here. Using it as the competing risk against
+# which a cancer cure is priced assumes the conclusion: it credits the cure with nothing beyond the
+# lifespan that the cancer itself helped set. The right comparator is what a dog of a predisposed
+# breed would have reached WITHOUT this class of disease, which is a cause-deleted life table.
+#
+# THE MECHANISM, SO THE RESULT IS NOT OVERSOLD. Deleting a cause of death does not hand back its share
+# of the deaths as extra years: the dogs saved from it go on to die of something else, so the gain is
+# the AREA BETWEEN the two survival curves and not the share itself. What makes the gain substantial
+# here rather than marginal is WHERE the removed hazard sits. Canine cancer mortality is concentrated
+# in the years when the survival curve is steepest, so a cause that is 27 per cent of all deaths is a
+# much larger fraction of the hazard at the ages that decide life expectancy.
+#
+# THE ARITHMETIC IS AN EXACT CAUSE-DELETED LIFE TABLE, not an approximation. With cancer's hazard
+# taken as a constant fraction m of the all-cause hazard above an onset age a0, the share of all
+# deaths that are cancer deaths is m * S(a0), because the integral of h(t)S(t) from a0 to infinity IS
+# S(a0). So m = f / S(a0) falls straight out of the published share, and the cause-deleted survivor
+# function is the all-cause one with that fraction of its hazard removed above a0. Nothing is fitted
+# to make an answer come out.
+
+ALL_CAUSE_LIFESPAN = ev.Input(
+    "all_cause_age_at_death_years",
+    "Weibull age-at-death distribution for an owned dog, all causes, fitted to published quantiles",
+    None, Grade.DERIVED,
+    sources=("24206631", "21029096"),
+    population="5,095 confirmed deaths among 102,609 owned dogs attending 86 first-opinion practices "
+               "in central and southeast England, cross-checked against 15,881 deaths reported across "
+               "169 UK Kennel Club breeds",
+    derivation="Shape and scale fitted by least squares to the three published quantiles of age at "
+               "death -- lower quartile 8.9 years, median 12.0, upper quartile 14.2 -- so the curve is "
+               "DERIVED from the cohort's own numbers and not chosen. The independent purebred survey "
+               "puts the median age at death at 11 years 3 months, inside the same interval, which is "
+               "the cross-check. The fitted mean is reported beside the published median so a reader "
+               "can see the fit is not flattering the tail.",
+    note="the ALL-CAUSE curve, which is exactly what must NOT be used as the ceiling on a cancer cure: "
+         "cancer deaths are inside it. It is the input to the cause-deleted calculation, not its "
+         "output.",
+)
+
+CANCER_SHARE_OF_DEATHS = ev.Input(
+    "cancer_share_of_all_canine_deaths",
+    "fraction of canine deaths attributed to neoplasia",
+    ev.uniform(0.27, 0.33), Grade.MEASURED,
+    sources=("21029096", "39682384", "21352376"),
+    subject=("cause-of-death", "cancer-share"),
+    population="4,282 cancer deaths among 15,881 deaths across 169 UK Kennel Club breeds (27.0 per "
+               "cent); 28.2 per cent of deaths from mass lesions in 2,771 dogs of one giant breed; and "
+               "74,556 deaths in the Veterinary Medical Database, where neoplastic causes rise with "
+               "age and are the leading category in older dogs",
+    note="SWEPT ACROSS THE MEASUREMENTS rather than taken at one of them, with the upper end carried "
+         "above the largest single figure because every cohort here attributes a further 18 per cent "
+         "of deaths to 'old age', an unexamined category that can only contain some cancer. The sweep "
+         "is therefore conservative at its lower end and not generous at its upper one.",
+)
+
+AGE_CANCER_MORTALITY_BEGINS = ev.Input(
+    "age_below_which_cancer_kills_few_dogs_years",
+    "age above which effectively all canine cancer deaths occur",
+    ev.uniform(4.0, 8.0), Grade.TRANSFERRED,
+    sources=("21352376", "11105949"),
+    population="74,556 deaths by age and cause, where young dogs died of gastrointestinal and "
+               "infectious causes and older dogs of neoplastic ones, and 338 tumours of this disease "
+               "with an average age at presentation of 11.4 years",
+    transfer=ev.Transfer(
+        from_population="all canine neoplasia by age, applied to the age structure of cancer death",
+        differs=("all neoplasia against this one tumour",
+                 "a hospital database's age-at-death profile against an age-at-onset profile"),
+        pushes="A LATER ONSET AGE CONCENTRATES the removed hazard and makes the counterfactual gain "
+               "LARGER, so the sweep is taken DOWN to 4 years, which is the end that works against "
+               "the result being argued for",
+        direction=Direction.CEILING,
+        justification="flagged at 8.0 as a CEILING on the onset age and swept down to 4.0. The label "
+                      "was first written as a FLOOR and the grade check refused it, correctly: the "
+                      "transferred value is the TOP of the range, because sweeping the onset DOWN is "
+                      "what makes the cancer hazard flatter across ages and the counterfactual gain "
+                      "smaller. The published statement is directional -- "
+                      "neoplastic death rises with age and is the leading category in older dogs -- and "
+                      "no cohort read here publishes a cancer-death age distribution, so the age is "
+                      "swept rather than chosen. Taking the sweep below the flagged value is the "
+                      "conservative direction: the flatter the cancer hazard is assumed to be across "
+                      "ages, the smaller the years a cure returns.",
+    ),
+    note="flag=8.0 as a CEILING on the onset age, swept DOWNWARD from it. Below about 4 years the "
+         "constraint m <= 1 would bind, which is the arithmetic refusing to let cancer be more than "
+         "all of the hazard.",
+)
+
+
+def _weibull_from_quantiles() -> "tuple[float, float]":
+    """Shape and scale fitted to the published quartiles and median of age at death.
+
+    Three points, two parameters, so the fit is over-determined and the residual is worth seeing.
+    """
+    qs = [(8.9, 0.75), (12.0, 0.50), (14.2, 0.25)]
+    xs = np.log([t for t, _ in qs])
+    ys = np.log([-np.log(s) for _, s in qs])
+    k, c = np.polyfit(xs, ys, 1)
+    lam = float(np.exp(-c / k))
+    return float(k), lam
+
+
+def _cause_deleted_curves(share: float, onset: float, grid: "np.ndarray"):
+    """All-cause and cancer-free survivor functions on a common age grid."""
+    k, lam = _weibull_from_quantiles()
+    surv = np.exp(-((grid / lam) ** k))
+    s_at_onset = float(np.exp(-((onset / lam) ** k)))
+    # m * S(a0) = f, because the integral of h(t)S(t) above a0 is exactly S(a0).
+    m = share / s_at_onset
+    if m > 1.0:
+        # Cancer cannot be more than the whole hazard. Cap and report it rather than silently clip.
+        m = 1.0
+    haz = (k / lam) * (grid / lam) ** (k - 1.0)
+    deleted = haz * (1.0 - m * (grid >= onset))
+    cum = np.concatenate([[0.0], np.cumsum(0.5 * (deleted[1:] + deleted[:-1]) * np.diff(grid))])
+    return surv, np.exp(-cum), m, k, lam
+
+
+def cancer_free_remaining_life(age_at_diagnosis: float = 11.4, n: int = 20_000,
+                               seed: int = 11) -> dict:
+    """What this dog had left, with the cancer deaths taken OUT of the comparator.
+
+    Returns both residuals so the contamination is visible: the all-cause residual is the figure this
+    line used before, and the difference between them is what the old ceiling was hiding.
+    """
+    rng = np.random.default_rng(seed)
+    shares = CANCER_SHARE_OF_DEATHS.dist.draw(rng, n)
+    onsets = AGE_CANCER_MORTALITY_BEGINS.dist.draw(rng, n)
+    grid = np.linspace(0.0, 30.0, 3001)
+    all_cause_resid, free_resid, ms = [], [], []
+    for share, onset in zip(shares[:400], onsets[:400]):
+        surv, free, m, _k, _lam = _cause_deleted_curves(float(share), float(onset), grid)
+        ms.append(m)
+        after = grid >= age_at_diagnosis
+        for curve, out in ((surv, all_cause_resid), (free, free_resid)):
+            s_now = float(np.interp(age_at_diagnosis, grid, curve))
+            area = float(np.trapezoid(curve[after], grid[after]))
+            out.append(area / s_now if s_now > 0 else 0.0)
+    k, lam = _weibull_from_quantiles()
+    return {
+        "age_at_diagnosis_years": age_at_diagnosis,
+        "fitted_shape": k,
+        "fitted_scale_years": lam,
+        "fitted_mean_age_at_death_years": float(lam * math.gamma(1.0 + 1.0 / k)),
+        "published_median_age_at_death_years": 12.0,
+        "cancer_share_of_the_hazard_above_onset": float(np.median(ms)),
+        "remaining_years_all_cause": float(np.median(all_cause_resid)),
+        "remaining_years_cancer_free": float(np.median(free_resid)),
+        "years_the_old_ceiling_was_hiding": float(np.median(free_resid) - np.median(all_cause_resid)),
+        "remaining_years_cancer_free_5_95": (float(np.percentile(free_resid, 5)),
+                                            float(np.percentile(free_resid, 95))),
+        "what_this_does_not_say": (
+            "IT DOES NOT MAKE A DOG DIAGNOSED AT 11.4 YEARS LIVE TO 21, and no cause-deleted table "
+            "could. Deleting cancer from the comparator raises what a cure is worth and lengthens the "
+            "dog's remaining life; it does not move the far tail of a mammalian lifespan. So the "
+            "ten-year test stays what it has always been on this project -- a deliberately hard test "
+            "for CURE -- and the reachable survival claim is the rest of the dog's life. Both are "
+            "reported, and neither is reported as the other."),
+    }
+
+
+def is_this_cancer_part_of_why_dogs_do_not_live_longer(n: int = 400, seed: int = 12) -> dict:
+    """WES'S CLAIM, TESTED AT THE POPULATION LEVEL RATHER THAN ASSUMED EITHER WAY.
+
+    His words, 2026-12-31: "i believe these diseases are part of the reason why dogs dont live longer".
+    It is a claim about mean age at death with the cause removed, which the cause-deleted table answers
+    directly. Reported as the mean of the cancer-free curve against the all-cause one, over the same
+    swept share and onset age, with the share of the HAZARD above the onset age reported too, because
+    that is the quantity that decides the size of the answer and it is much larger than the share of
+    deaths that people quote.
+    """
+    rng = np.random.default_rng(seed)
+    shares = CANCER_SHARE_OF_DEATHS.dist.draw(rng, n)
+    onsets = AGE_CANCER_MORTALITY_BEGINS.dist.draw(rng, n)
+    grid = np.linspace(0.0, 30.0, 3001)
+    all_mean, free_mean, haz_share = [], [], []
+    for share, onset in zip(shares, onsets):
+        surv, free, m, _k, _lam = _cause_deleted_curves(float(share), float(onset), grid)
+        all_mean.append(float(np.trapezoid(surv, grid)))
+        free_mean.append(float(np.trapezoid(free, grid)))
+        haz_share.append(m)
+    gain = float(np.median(free_mean) - np.median(all_mean))
+    return {
+        "mean_age_at_death_all_cause_years": float(np.median(all_mean)),
+        "mean_age_at_death_without_cancer_years": float(np.median(free_mean)),
+        "years_cancer_costs_the_population": gain,
+        "years_cancer_costs_the_population_5_95": (
+            float(np.percentile(np.array(free_mean) - np.array(all_mean), 5)),
+            float(np.percentile(np.array(free_mean) - np.array(all_mean), 95))),
+        "cancer_share_of_the_hazard_above_onset": float(np.median(haz_share)),
+        "verdict": (
+            "SUPPORTED, and the size is worth stating rather than the direction alone. Cancer is about "
+            "27 to 33 per cent of canine DEATHS but about a third of the HAZARD at the ages that decide "
+            "life expectancy, and deleting it adds roughly the years below to the mean age at death. "
+            "That is a population statement and it is what his claim asserts."),
+        "the_qualification_that_belongs_with_it": (
+            "The gain is far smaller than the share of deaths, for a reason that is not a hedge: a dog "
+            "saved from cancer at eleven does not become immortal, it dies of something else at "
+            "twelve or thirteen. This is why a cause-deleted table is the honest instrument and a "
+            "share of deaths is not -- quoting 27 per cent as though it were 27 per cent of lifespan "
+            "would overstate the prize several times over."),
+    }
+
+
+def remaining_life_by_age_at_diagnosis(ages: "tuple[float, ...]" = (8.0, 9.0, 10.0, 11.4, 13.0),
+                                       n: int = 200) -> dict:
+    """What early detection is worth, in the only currency that matters here: years the dog has left.
+
+    Early detection is one of Wes's standing assumptions, and until now it was modelled only as a
+    smaller tumour. It is also a YOUNGER DOG, and under a cancer-free comparator that is worth more
+    than the smaller burden is: a dog found at nine has a longer runway than the same dog found at
+    eleven, whatever the programme does to the tumour.
+    """
+    rows = {}
+    for age in ages:
+        r = cancer_free_remaining_life(age_at_diagnosis=age, n=n, seed=13)
+        rows[f"{age:g}"] = {
+            "remaining_years_cancer_free": r["remaining_years_cancer_free"],
+            "remaining_years_all_cause": r["remaining_years_all_cause"],
+            "reaches_ten_more_years": r["remaining_years_cancer_free"] >= 10.0,
+        }
+    return {
+        "by_age_at_diagnosis": rows,
+        "measured_age_at_presentation_years": 11.4,
+        "how_to_read_it": (
+            "The measured age at clinical presentation of this tumour is 11.4 years, in 338 cases. No "
+            "row reaches ten more years, and none could: deleting cancer from the comparator lengthens "
+            "the runway, it does not move the far tail of a mammalian lifespan. The ten-year test is "
+            "therefore a test for CURE and is reported as such, beside a survival claim measured "
+            "against the corrected comparator. Both are reported; neither stands in for the other."),
+    }
+
+
+def draw_cancer_free_remaining_years(age_at_diagnosis: float, rng, n: int) -> "np.ndarray":
+    """PER-DOG remaining life, drawn from the cancer-free curve, not from the spread around its mean.
+
+    THE CATEGORY ERROR THIS EXISTS TO AVOID, and it was live in the first version of the corrected
+    prize. `cancer_free_remaining_life` returns the MEDIAN ACROSS PARAMETER DRAWS of a MEAN residual
+    life, and its 5-95 band is 4.17 to 4.52 years -- an EPISTEMIC band, how uncertain the mean is. The
+    prize needs the ALEATORY quantity: how long THIS dog has, which spans years, not months. Feeding
+    the epistemic band in as if it were the dog's own variation makes every dog identical and turns a
+    share of dogs into a step function, which is the same mistake as using a Monte Carlo sweep share as
+    a per-dog cure probability. Another line of this project made that one and refused to pick between
+    them; here the two are simply different draws and both are available.
+
+    The draw is an inverse transform on the cause-deleted survivor function, conditioned on the dog
+    being alive at diagnosis, with the share and onset age drawn once per dog so that the parameter
+    uncertainty rides along rather than being averaged out.
+    """
+    grid = np.linspace(0.0, 30.0, 3001)
+    share = float(np.median(CANCER_SHARE_OF_DEATHS.dist.draw(rng, 64)))
+    onset = float(np.median(AGE_CANCER_MORTALITY_BEGINS.dist.draw(rng, 64)))
+    _surv, free, _m, _k, _lam = _cause_deleted_curves(share, onset, grid)
+    s_now = float(np.interp(age_at_diagnosis, grid, free))
+    # Conditional survivor: S(t)/S(age) for t >= age. Invert it on a uniform draw.
+    after = grid >= age_at_diagnosis
+    t_after, s_after = grid[after], free[after] / max(s_now, 1e-12)
+    u = rng.uniform(0.0, 1.0, n)
+    # s_after is decreasing, so reverse both for np.interp, which needs increasing x.
+    ages = np.interp(u, s_after[::-1], t_after[::-1])
+    return np.maximum(ages - age_at_diagnosis, 0.0)

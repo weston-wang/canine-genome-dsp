@@ -426,16 +426,23 @@ class _Point:
     def interval(self, mass): return (self._v, self._v)
 
 
-def _clearing_at_competence(v, site="gingiva_mandible", n=1200, seed=1):
+def _clearing_at_competence(v, site="gingiva_mandible", n=1200, seed=1, agents=None):
     kept = ag.IMMUNE_COMPETENCE.dist
     try:
         object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", _Point(v))
         state = cl.State(gr.Stage.II, 1.0, cl.DOSING_WINDOW_DAYS, False)
-        r = cl.holding_versus_clearing(site, cl.CLOSING_PROGRAMME, state,
+        r = cl.holding_versus_clearing(site, agents or cl.CLOSING_PROGRAMME, state,
                                        np.random.default_rng(seed), n)
         return float(r["the clearing verdict"]["share_of_draws_clearing"])
     finally:
         object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", kept)
+
+
+#: A programme that still carries the one-sided shortfall, so the term has a subject to be tested on.
+#: The reported programme no longer does -- all four of its immune agents are credited from outcomes
+#: measured in dogs of this disease, so they take the symmetric term instead -- and testing a penalty
+#: against a programme exempt from it would pass whatever the code did.
+_PROGRAMME_THAT_STILL_PAYS_THE_SHORTFALL = cl.CLOSING_PROGRAMME + ("il12_gene_electrotransfer",)
 
 
 def test_full_competence_reproduces_the_model_as_it_stood():
@@ -445,31 +452,97 @@ def test_full_competence_reproduces_the_model_as_it_stood():
     try:
         object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", _Point(1.0))
         at_one = float(cl.holding_versus_clearing(
-            "gingiva_mandible", cl.CLOSING_PROGRAMME, state,
+            "gingiva_mandible", _PROGRAMME_THAT_STILL_PAYS_THE_SHORTFALL, state,
             np.random.default_rng(1), 1200)["the clearing verdict"]["share_of_draws_clearing"])
     finally:
         object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", kept)
-    assert at_one > _clearing_at_competence(0.5), (
+    assert at_one > _clearing_at_competence(
+        0.5, agents=_PROGRAMME_THAT_STILL_PAYS_THE_SHORTFALL), (
         "a less competent dog must not clear more often than a fully competent one")
 
 
 def test_a_less_competent_dog_clears_less_often_at_every_site():
     for site in ("gingiva_mandible", "lung"):
-        high = _clearing_at_competence(1.0, site=site)
-        low = _clearing_at_competence(0.5, site=site)
+        high = _clearing_at_competence(1.0, site=site,
+                                       agents=_PROGRAMME_THAT_STILL_PAYS_THE_SHORTFALL)
+        low = _clearing_at_competence(0.5, site=site,
+                                      agents=_PROGRAMME_THAT_STILL_PAYS_THE_SHORTFALL)
         assert low < high, f"{site}: {low} is not below {high}"
 
 
+def test_the_symmetric_term_is_centred_and_does_not_shift_the_figure_much():
+    """A CENTRED term must not move the headline the way a penalty does.
+
+    The check that matters is directional: pinning the symmetric multiplier at 1.0 must leave the
+    figure close to the swept value, because the sweep is centred there. A term that moved the figure
+    a long way while claiming to be centred would be a penalty wearing the wrong label.
+    """
+    state = cl.State(gr.Stage.II, 1.0, cl.DOSING_WINDOW_DAYS, False)
+    kept = ag.HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS.dist
+    try:
+        object.__setattr__(ag.HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS, "dist", _Point(1.0))
+        pinned = float(cl.holding_versus_clearing(
+            "gingiva_mandible", cl.CLOSING_PROGRAMME, state,
+            np.random.default_rng(1), 1200)["the clearing verdict"]["share_of_draws_clearing"])
+    finally:
+        object.__setattr__(ag.HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS, "dist", kept)
+    swept = float(cl.holding_versus_clearing(
+        "gingiva_mandible", cl.CLOSING_PROGRAMME, state,
+        np.random.default_rng(1), 1200)["the clearing verdict"]["share_of_draws_clearing"])
+    assert abs(pinned - swept) < 0.08, (
+        f"a centred term moved the figure from {pinned} to {swept}, which is a penalty not a spread")
+
+
 def test_the_penalty_falls_on_every_agent_that_needs_the_dog_s_own_t_cells():
-    for key in cl.CLOSING_PROGRAMME:
-        a = ag.AGENT_BY_KEY[key]
+    """...AND ONLY ON THOSE WHOSE RATE DOES NOT ALREADY CONTAIN IT.
+
+    The exemption is the point: a rate credited from a measured clinical outcome in dogs of this
+    disease was produced BY aged immune systems, so the penalty is already inside the number and
+    charging it again is double counting. The penalty is for a rate transferred from a young animal,
+    a cell line or another species.
+    """
+    for a in ag.all_agents():
+        key = a.key
         needs_t_cells = (a.modality is ag.ModalityClass.VACCINE
                          or ag.Effector.T_CELL in a.effectors)
-        if needs_t_cells and a.modality not in (ag.ModalityClass.CELL_THERAPY,
-                                                ag.ModalityClass.BISPECIFIC):
+        if not needs_t_cells or a.modality in (ag.ModalityClass.CELL_THERAPY,
+                                               ag.ModalityClass.BISPECIFIC):
+            continue
+        if ag.ageing_is_already_priced_in(key):
+            assert ag.ageing_exposure(key) == 0.0, (
+                f"{key} is credited from a canine clinical outcome and is still charged "
+                f"{ag.ageing_exposure(key)} of the ageing penalty, which double counts it")
+        else:
             assert ag.ageing_exposure(key) == 1.0, (
-                f"{key} needs the dog's own T cells and is charged only "
+                f"{key} needs the dog's own T cells, is not outcome-credited, and is charged only "
                 f"{ag.ageing_exposure(key)} of the ageing penalty")
+
+
+def test_every_outcome_credited_agent_names_the_cohort_that_prices_the_ageing():
+    """An exemption that does not say WHICH dogs is an assertion, not a transfer."""
+    for key, why in ag.CREDITED_FROM_A_CANINE_CLINICAL_OUTCOME.items():
+        assert key in ag.AGENT_BY_KEY, f"{key} is not an agent"
+        assert "dog" in why.lower(), f"{key}'s exemption does not name a canine cohort"
+        inp = ag.AGENT_BY_KEY[key].kill_per_day or ag.AGENT_BY_KEY[key].time_ratio
+        assert inp is not None, f"{key} carries no strength input to be credited from"
+        assert inp.grade in (ag.Grade.MEASURED, ag.Grade.DERIVED), (
+            f"{key} claims an outcome credit but its input is graded {inp.grade.name}; a TRANSFERRED "
+            f"or ASSUMED rate did not come from dogs of this disease and must pay the penalty")
+
+
+def test_the_reported_programme_pays_no_ageing_penalty_and_the_term_is_not_dead():
+    """Both halves, because either alone would be the flattering reading.
+
+    If the exemption emptied the term entirely it would be unfalsifiable bookkeeping. It does not:
+    eight agents still carry it, and they are exactly the ones whose rates come from somewhere other
+    than a dog with this disease.
+    """
+    assert all(ag.ageing_exposure(k) == 0.0 for k in cl.CLOSING_PROGRAMME)
+    still_charged = ag.agents_weakened_by_the_dog_s_own_immune_system()
+    assert len(still_charged) >= 5, (
+        "the ageing term now charges almost nothing, which makes it decoration")
+    for key in still_charged:
+        assert not ag.ageing_is_already_priced_in(key)
 
 
 def test_immune_ageing_is_in_the_patient_model_and_not_in_the_escape_list():
@@ -493,3 +566,57 @@ def test_a_shrinkage_endpoint_licenses_a_floor_and_not_a_value():
     from canine_dsp.oral_sites import Compartment
     assert ag.aimed_kill_at("wide_excision", Compartment.DISTANT) is None, (
         "an excision cannot touch what it does not excise")
+
+
+def test_the_clearing_figure_cannot_be_two_different_dogs():
+    """A PENALTY MUST NEVER IMPROVE A PROGRAMME, and the way that happens is a moving route.
+
+    Relayed from another line, where halving immune competence IMPROVED a programme from -4.80 to
+    -1.48 logs. The cause was not the competence term: that line picks the escape set against the
+    programme by a cheapest-first search, so weakening the agents made a DIFFERENT set qualify, and
+    the two nets described two different dogs. Neither of the numbers that usually reveals this -- the
+    escape count and the share of dogs -- moved.
+
+    THIS LINE CANNOT HAVE THAT FAULT, and the test says why rather than asserting it: the clearing
+    figure takes the site and the agent list as ARGUMENTS and chooses no route at all, so nothing
+    downstream of competence can re-select anything. The test holds everything fixed, moves only
+    competence, and requires the figure to fall monotonically -- which is what a penalty does.
+    """
+    import inspect
+    src = inspect.getsource(cl.extinction_share) + inspect.getsource(cl.holding_versus_clearing)
+    assert "opposes(" not in src, (
+        "the clearing path now filters agents by a route, so a competence change could re-select the "
+        "route and the figure would compare two different dogs")
+    shares = [_clearing_at_competence(c) for c in (1.0, 0.75, 0.5)]
+    assert shares == sorted(shares, reverse=True), (
+        f"clearing does not fall monotonically as the dog's immune system weakens: {shares}")
+
+
+def test_no_escape_is_scoped_to_where_its_evidence_was_measured():
+    """A property of the cancer travels with the cancer; a property of the organ does not.
+
+    Six routes on this line were scoped by where their evidence came from. Three were scoped to the
+    standard radiation field, which is a property of the TREATMENT PLAN and says nothing about whether
+    a radioresistant cell is radioresistant in the lung; one had the inverse omission, scoped to
+    distant sites as though a primary contained no quiescent cells.
+    """
+    assert esc.every_route_says_whether_it_is_about_the_cancer_or_the_place() == ()
+
+
+def test_rescoping_lengthened_the_ledger_without_opening_a_cell():
+    """A SKIPPED CELL IS NEITHER CLOSED NOR OPEN, so the old count was short, not flattering.
+
+    This is the half of the correction that is easy to get backwards. Every cell the rescoping adds is
+    one where the route's own agent was not acting at that site, so it closes; the count rises and the
+    open set does not move. The test pins the direction, not the figure: if a future change makes a
+    rescored cell open, that is a real finding and this test should fail so it gets looked at.
+    """
+    state = cl.State(gr.Stage.II, 1.0, cl.DOSING_WINDOW_DAYS, False)
+    cells = cl.ledger(state, n=120, seed=3)
+    assert len(cells) == len(esc.cells())
+    rescored = {k for k, (kind, _) in esc.PLACE_OR_CELL.items() if kind != "PLACE"}
+    assert len(rescored) == 6
+    opens_by_route = {c.route for c in cells if not c.closed}
+    assert not (opens_by_route & rescored), (
+        f"a rescored route now reads open: {sorted(opens_by_route & rescored)}. That is a finding, "
+        f"not a test failure to paper over -- look at which site and why.")

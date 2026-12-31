@@ -568,6 +568,7 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
     # the same effector share the dog's competence in it, so two immune agents are LESS INDEPENDENT
     # than the catalogue makes them look. Zero shortfall reproduces the model as it stood.
     competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)
+    trial_variation = ag.HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS.dist.draw(rng, n)
 
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
@@ -581,7 +582,8 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
             # Nothing, and NOT a fall-through to the response path below: a complete-response depth
             # is itself a measurement made in the treated lesion, so it is just as aimed as the beam.
             continue
-        competent = 1.0 - ag.ageing_exposure(a.key) * (1.0 - competence)
+        competent = ((1.0 - ag.ageing_exposure(a.key) * (1.0 - competence))
+                     * (1.0 - ag.trial_variation_exposure(a.key) * (1.0 - trial_variation)))
         if aimed is not None:
             log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n) * competent
         elif (a.responder_fraction is not None and a.kill_per_day is None
@@ -647,6 +649,7 @@ def below_detection_at(site_key: str, agent_keys: tuple[str, ...], state: State,
     log10_cells = np.log10(np.maximum(cells, 1.0))
     bar2 = bar_draws_for(state.stage, rng, n)   # PER DOG, and shared with every agent's kill
     competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)   # ONE DOG, ONE IMMUNE SYSTEM
+    trial_variation = ag.HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS.dist.draw(rng, n)
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
         if not a.reaches(site.compartment):
@@ -659,7 +662,8 @@ def below_detection_at(site_key: str, agent_keys: tuple[str, ...], state: State,
             # Nothing, and NOT a fall-through to the response path below: a complete-response depth
             # is itself a measurement made in the treated lesion, so it is just as aimed as the beam.
             continue
-        competent = 1.0 - ag.ageing_exposure(a.key) * (1.0 - competence)
+        competent = ((1.0 - ag.ageing_exposure(a.key) * (1.0 - competence))
+                     * (1.0 - ag.trial_variation_exposure(a.key) * (1.0 - trial_variation)))
         if aimed is not None:
             log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n) * competent
         elif (a.responder_fraction is not None and a.kill_per_day is None
@@ -1244,12 +1248,15 @@ def growth_after_arrest(agent_keys: "tuple[str, ...]", site: st.Site, state: Sta
     # ONE DOG, ONE IMMUNE SYSTEM, here too: a vaccine's lengthened interval IS an immune effect, so a
     # dog whose naive pool is depleted gets less of it. Drawn once for the dog, not per agent.
     competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)
+    trial_variation = ag.HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS.dist.draw(rng, n)
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
         if a.time_ratio is None or not a.reaches(site.compartment):
             continue
         ratio = np.asarray(a.time_ratio.draw(rng, n), dtype=float)
-        reach = access_at(a, site, rng, n) * (1.0 - ag.ageing_exposure(key) * (1.0 - competence))
+        reach = access_at(a, site, rng, n) * (
+            (1.0 - ag.ageing_exposure(key) * (1.0 - competence))
+            * (1.0 - ag.trial_variation_exposure(key) * (1.0 - trial_variation)))
         if site.compartment is Compartment.DISTANT:
             lo, hi = ag.distant_credit_span(a)
             if hi == 0.0:
@@ -1300,8 +1307,13 @@ def _one_rate_per_measurement(group: "tuple[str, ...]", site: st.Site, state: St
     # vaccine has to prime a response from a naive pool that ageing depletes, a checkpoint antibody
     # releases a brake on effectors that ageing leaves MORE numerous.
     competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)
+    trial_variation = ag.HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS.dist.draw(rng, n)
     worst_exposure = max(ag.ageing_exposure(k) for k in group)
+    # THE SYMMETRIC TERM TAKES THE WORST OF THE GROUP TOO, for the same reason: one dog, one immune
+    # system. It is the weaker statement of the two, since it is centred rather than a shortfall.
+    worst_variation = max(ag.trial_variation_exposure(k) for k in group)
     base = base * (1.0 - worst_exposure * (1.0 - competence))
+    base = base * (1.0 - worst_variation * (1.0 - trial_variation))
     if lead.responder_fraction is not None:
         # Undo the lead agent's own responder multiplier, then apply the composed one.
         with np.errstate(divide="ignore", invalid="ignore"):

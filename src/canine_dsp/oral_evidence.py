@@ -48,6 +48,11 @@ class Grade(str, Enum):
 class Direction(str, Enum):
     FLOOR = "FLOOR"      # the value for this case is at least the transferred figure
     CEILING = "CEILING"  # the value for this case is at most the transferred figure
+    # A transfer can also be genuinely two-sided, and saying so is a direction rather than the absence
+    # of one. It is only honest where the transferred baseline is ALREADY the right population -- a rate
+    # measured in dogs of this disease at the age it presents -- so that what remains is variation
+    # around a correct centre rather than a shortfall from a wrong one. Never use it to avoid choosing.
+    SYMMETRIC = "SYMMETRIC"
 
 
 class EventKind(str, Enum):
@@ -262,6 +267,18 @@ class Input:
             raise GradeViolation(f"{self.name}: a CEILING of {flag} is drawn up to {hi:.4g}, above its own bound")
         if self.transfer.direction is Direction.FLOOR and lo < flag - tol:
             raise GradeViolation(f"{self.name}: a FLOOR of {flag} is drawn down to {lo:.4g}, below its own bound")
+        if self.transfer.direction is Direction.SYMMETRIC:
+            # The claim a SYMMETRIC transfer makes is that the flagged value is the CENTRE, so the
+            # check is that the draws sit either side of it by the same amount. Without this, calling a
+            # transfer symmetric would be a way to smuggle in a shift that neither bound would catch.
+            if not (lo < flag < hi):
+                raise GradeViolation(
+                    f"{self.name}: SYMMETRIC about {flag} but drawn over [{lo:.4g}, {hi:.4g}], which "
+                    f"does not straddle it")
+            if abs((flag - lo) - (hi - flag)) > 1e-6 * max(1.0, abs(flag)):
+                raise GradeViolation(
+                    f"{self.name}: SYMMETRIC about {flag} but reaches {flag - lo:.4g} below and "
+                    f"{hi - flag:.4g} above, so it is one-sided wearing the other label")
 
     # ----- use -----
     @property

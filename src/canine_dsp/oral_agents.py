@@ -2469,8 +2469,49 @@ HOW_HARD_AGEING_HITS: "dict[str, float]" = {
 }
 
 
+#: Agents whose strength is credited from a MEASURED CLINICAL OUTCOME in dogs of this disease, at the
+#: age this disease presents at. The ageing is ALREADY INSIDE those figures: the dogs in those trials
+#: were whatever age they were, with whatever immune systems they had, and the interval or the
+#: shrinking rate is what those dogs achieved. Charging the patient-model penalty on top is DOUBLE
+#: COUNTING, and on this line it was costing 17.6 points of the headline.
+CREDITED_FROM_A_CANINE_CLINICAL_OUTCOME: "dict[str, str]" = {
+    "cspg4_electrovaccination":
+        "a 477-day disease-free interval in 23 vaccinated dogs OF THIS DISEASE against 180 days in 19 "
+        "contemporaneous resected dogs. Client-owned dogs in the eleventh year of life",
+    "tyrosinase_dna_vaccine":
+        "progression-free intervals in client-owned dogs of this disease, including the two "
+        "contemporaneous null comparisons this line actually uses",
+    "anti_pd1_antibody":
+        "a shrinking rate read from response counts in 150 and 51 dogs on a caninised antibody, most "
+        "of this disease. The responders were ordinary aged pet dogs",
+    "anti_ctla4_antibody":
+        "the same reading of the same canine trial, which is also why the two antibodies share one "
+        "input: ordinary aged pet dogs with this disease, not a cell line and not a mouse",
+}
+
+
+def ageing_is_already_priced_in(key: str) -> bool:
+    """Is this agent's strength a figure that already contains the dog's own immune competence?"""
+    return key in CREDITED_FROM_A_CANINE_CLINICAL_OUTCOME
+
+
 def ageing_exposure(key: str) -> float:
-    """How much of the competence shortfall this agent carries, by what it has to do."""
+    """How much of the competence shortfall this agent carries, by what it has to do.
+
+    THE EXEMPTION COMES FIRST, and it is the larger effect on this line. A rate credited from a
+    measured clinical outcome in dogs of this disease already contains whatever immune competence
+    those dogs had; the penalty belongs where a rate is TRANSFERRED from a young animal, a cell line or
+    another species, because only there is the figure describing an immune system the patient does not
+    have. All four immune agents in the reported programme are outcome-credited, so the patient-model
+    penalty applies to none of them -- which takes back most of a 17.6-point drop, and is no less a
+    result for moving the figure back towards where it started.
+
+    WHAT THE EXEMPTION DOES NOT COVER: dog-to-dog variation around the average those trials embed.
+    That is real and symmetric, and it is not what this multiplier models -- this multiplier is a
+    shortfall against a young animal, which an outcome-credited figure has already paid.
+    """
+    if ageing_is_already_priced_in(key):
+        return 0.0
     a = AGENT_BY_KEY[key]
     if a.modality is ModalityClass.CELL_THERAPY:
         return HOW_HARD_AGEING_HITS["supplies-the-effector-itself"]
@@ -2482,18 +2523,78 @@ def ageing_exposure(key: str) -> float:
     return 0.0
 
 
+HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS = ev.Input(
+    "this_dog_against_the_trial_cohort_s_own_dogs",
+    "factor by which one dog's effector-T-cell function differs from the average of the dogs whose "
+    "trial produced the rate being used",
+    ev.uniform(0.75, 1.25), Grade.TRANSFERRED,
+    sources=("29859828", "27146852"),
+    population="the 23 vaccinated and 19 resected-only dogs of the CSPG4 trial, the 58 vaccinated dogs "
+               "of the licensed tyrosinase trial, and the 150 and 51 dogs of the checkpoint readings -- "
+               "all client-owned dogs with naturally occurring disease of this kind. The width is "
+               "carried over from the shortfall sweep, because no study measures DOG-TO-DOG spread in "
+               "clinical immune function in any species",
+    transfer=ev.Transfer(
+        from_population="the same aged-beagle comparison that sets the shortfall's width, re-centred",
+        differs=("what is being modelled: variation AROUND a cohort average rather than a shortfall "
+                 "BELOW a young animal",),
+        pushes="NEITHER WAY, and that is the point. A rate credited from a measured outcome in dogs of "
+               "this disease already contains whatever immune ageing those dogs had, so the baseline "
+               "is the trial's own dogs and an individual differs from it in BOTH directions",
+        direction=ev.Direction.SYMMETRIC,
+        justification="SYMMETRIC, centred on 1.0, same width as the one-sided shortfall. Applying the "
+                      "ceiling sweep here would be wrong twice over: once for charging the ageing the "
+                      "trials already paid, and once for letting the error run one way only. THE TEST "
+                      "FOR WHICH TERM AN AGENT TAKES is whether the trial cohort is the same breed and "
+                      "age as the dog being modelled, and here it is so by construction rather than by "
+                      "coincidence -- enrolment required naturally occurring disease of this kind, and "
+                      "this disease presents in a dog's eleventh year, so the cohort IS the patient "
+                      "population. A rate from a young animal, a cell line or another species takes "
+                      "the one-sided ceiling instead, because there the baseline contains no ageing.",
+    ),
+    note="flag=1.0 as a CENTRE, not a bound: the trial's own dogs are the right baseline, so the "
+         "flagged value is what an average dog of that cohort gets and the draws sit equally either "
+         "side of it. The honest residual after the double charge is withdrawn. It is real -- an "
+         "individual dog is not the cohort mean -- and it is not a penalty.",
+)
+
+
+def trial_variation_exposure(key: str) -> float:
+    """Does this agent take the SYMMETRIC term instead of the one-sided shortfall?"""
+    return 1.0 if ageing_is_already_priced_in(key) else 0.0
+
+
 def competence_multiplier(key: str, rng, n: int) -> "np.ndarray":
     """The factor this agent's contribution is multiplied by, drawn ONCE per dog.
 
     Agents sharing an effector share the dog, so the draw is made by the caller and passed in where
     several agents are scored together; this function is the per-agent exposure applied to it.
+
+    TWO TERMS, AND AN AGENT TAKES EXACTLY ONE. A rate transferred from a young animal, a cell line or
+    another species takes the one-sided CEILING, because its baseline contains no ageing at all. A rate
+    credited from a measured outcome in dogs of this disease takes the SYMMETRIC term, because its
+    baseline is the trial's own aged dogs and an individual differs from that average in both
+    directions. Charging the ceiling to the second kind was this line's largest single error.
     """
     c = IMMUNE_COMPETENCE.dist.draw(rng, n)
-    return 1.0 - ageing_exposure(key) * (1.0 - c)
+    v = HOW_THIS_DOG_DIFFERS_FROM_THE_TRIAL_DOGS.dist.draw(rng, n)
+    shortfall = 1.0 - ageing_exposure(key) * (1.0 - c)
+    variation = 1.0 - trial_variation_exposure(key) * (1.0 - v)
+    return shortfall * variation
 
 
 def agents_weakened_by_the_dog_s_own_immune_system() -> "tuple[str, ...]":
     return tuple(sorted(a.key for a in all_agents() if ageing_exposure(a.key) > 0.0))
+
+
+def agents_carrying_the_symmetric_term_instead() -> "tuple[str, ...]":
+    return tuple(sorted(a.key for a in all_agents() if trial_variation_exposure(a.key) > 0.0))
+
+
+def no_agent_takes_both_immune_terms() -> "tuple[str, ...]":
+    """The two sets must be disjoint, or a rate is charged for its own cohort's ageing twice."""
+    return tuple(sorted(set(agents_weakened_by_the_dog_s_own_immune_system())
+                        & set(agents_carrying_the_symmetric_term_instead())))
 
 
 # ---------------------------------------------------------------------------
