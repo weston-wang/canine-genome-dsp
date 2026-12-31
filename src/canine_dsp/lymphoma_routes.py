@@ -79,9 +79,22 @@ def __getattr__(name):
 STRUCTURAL = (
     ("TP53 clonal at diagnosis", "a stratum the dog is in or is not (25.6% of dogs, PMID 8646690), not a route to be closed. "
      "Both strata are reported separately."),
-    ("CAR-T persistence in the dog", "the first canine CD20 CAR-T failed on persistence, not on checkpoint drag "
-     "(doi 10.1016/j.ymthe.2025.12.010). Persistence sets the DUTY of a CAR agent, which is an input to its kill, not an "
-     "escape route the tumour mutates into."),
+)
+
+#: SECTION M.69. Routes that are neither closed nor excused. "CAR-T persistence in the dog" sat in STRUCTURAL above, filed
+#: as NOT A KILL TEST on the reasoning that "persistence sets the DUTY of a CAR agent, which is an input to its kill, not an
+#: escape route the tumour mutates into". Section M.65 overturned that. The second half is true and does not matter: an
+#: escape does not have to be a tumour mutation to defeat an agent. Persistence failing takes the agent off the board
+#: entirely, which is precisely what an escape does, and it is a WHOLE-ANIMAL event that no compartment can decline. Filed
+#: as not-a-kill-test, no route ever had to be closed against it -- and the agent it removes carries 0.95 of the B-cell body
+#: dose and all of the B-cell brain dose, in the two programmes that clear in under 1% of the prior. It is reported OPEN.
+UNMODELLED = (
+    ("CAR-T persistence in the dog", "OPEN, not excused (section M.69). The first canine CD20 CAR-T failed on PERSISTENCE, "
+     "not on checkpoint drag (doi 10.1016/j.ymthe.2025.12.010), and the group running the dog trials reports expansion, "
+     "persistence and activity in dogs as limited (PMID 42969556). It is swept as a duty term in lymphoma_cart_transfer, "
+     "which scales the kill, but NO AGENT IN THE CATALOGUE COVERS THE ROUTE IF THE CELLS DO NOT LAST. The measured canine "
+     "path upward is bendamustine lymphodepletion before infusion (880 -> 310 cells/uL in 11 dogs, no dose-limiting "
+     "toxicity, 8 of 11 with a nodal fall, PMID 42969556); until an agent carries it, this route is open."),
 )
 
 
@@ -166,9 +179,14 @@ def table(ip: str, programme, *, site: str = SYSTEMIC, clonal: bool = True, end:
                 break
     for name, why in STRUCTURAL:
         rows.append({"route": name, "status": NOT_A_KILL_TEST, "worst_margin": None, "why": why})
+    for name, why in UNMODELLED:
+        if any("CAR-T" in n for n in b["names"]):
+            rows.append({"route": name, "status": OPEN, "worst_margin": None, "why": why})
     return {"lineage": ip, "site": "brain" if site == CNS else "body", "TP53 clonal": clonal, "mutation-rate end": end,
             "programme": list(programme), "death_probability": SV.death_probability(programme),
-            "closes": bool(margin[reach].min() > 0), "worst_margin": round(float(margin[reach].min()), 4),
+            "closes": bool(margin[reach].min() > 0) and not any(r["status"] == OPEN for r in rows),
+            "closes_on_the_scored_routes": bool(margin[reach].min() > 0),
+            "worst_margin": round(float(margin[reach].min()), 4),
             "rows": rows,
             "counts": {k: sum(1 for r in rows if r["status"] == k)
                        for k in (CLOSED, OPEN, NOT_APPLICABLE, NOT_REACHABLE, NOT_A_KILL_TEST)}}

@@ -205,6 +205,18 @@ def disease_control_from_the_model(ip: str, comp) -> dict:
     gate.
 
     So the horizons are answered by the share that belongs to each: HOLDING up to two years, CLEARING at ten.
+
+    SECTION M.70 -- WHAT THE RESULTING NUMBER IS, AND WHAT IT IS NOT. Both shares are shares of an INPUT PRIOR, not
+    fractions of dogs. `net_survival` computes `alive = (1 - treatment mortality) x disease_control`, so feeding it a share
+    of the transfer prior gives the PREDICTIVE PROBABILITY that a given dog is alive, marginalised over an unknown property
+    of the product. The arithmetic is right and the reading "78 percentage points more dogs alive" is WRONG: the transfer
+    fraction is a property of the technology, not of the dog, so the distribution behind that mean is all-or-nothing --
+    with probability 0.78 essentially every such dog is cured, and with probability 0.22 essentially none is.
+
+    That makes the ten-year column ODDS, which Wes has ruled out as a verdict ("I don't want odds of achieving 10 years,
+    the whole point about looking at all mechanisms and escapes is to not leave it to odds", repository rule 12). The
+    decidable statement is the THRESHOLD, not the share: the T-cell body programme clears if the dog reaches 0.16/day of
+    CAR-T kill, the B-cell programmes need 0.30/day. The column is kept as a sensitivity and must be reported as one.
     """
     from . import lymphoma_clearing as C
     from . import lymphoma_sustained as S

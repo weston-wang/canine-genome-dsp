@@ -2069,3 +2069,66 @@ that makes this load-bearing fails here rather than inheriting the pass.
 So the search for admissible clearing evidence came back **empty on this line**, which supports the M.57 table as it
 stands rather than softening it, and it leaves the B-cell cure question exactly where section M.67 put it: on the cell
 therapy, whose own dominant failure has no route in the ledger.
+
+## M.69 - the persistence route is no longer excused, and that changes every "closes" on the line
+
+Section M.65 found that the cell therapy's dominant real-world failure in dogs -- the cells not lasting -- had no route in
+the ledger. It had one worse than that: `lymphoma_routes.STRUCTURAL` carried **"CAR-T persistence in the dog"** marked NOT
+A KILL TEST, on the reasoning that *"persistence sets the DUTY of a CAR agent, which is an input to its kill, not an escape
+route the tumour mutates into"*. That text is on the published flow page, in all four programmes.
+
+The second half of that reasoning is true and does not matter. **An escape does not have to be a tumour mutation to defeat
+an agent.** Persistence failing takes the agent off the board entirely, which is exactly what an escape does, and it is a
+whole-animal event that no compartment can decline. Filed as not-a-kill-test, no route ever had to be closed against it --
+and the agent it removes carries 0.95 of the B-cell body dose and all of the B-cell brain dose, in the two programmes that
+clear in under 1% of the prior.
+
+It is now reported **OPEN** in every programme containing a CAR-T, with the measured canine path upward named
+(bendamustine lymphodepletion, 880 -> 310 cells/uL in 11 dogs, no dose-limiting toxicity, 8 of 11 with a nodal fall,
+PMID 42969556). `table()` now returns `closes` as False while any such route is open and keeps the old quantity as
+`closes_on_the_scored_routes`, so the distinction is in the data rather than in prose. **All four programmes now read
+`closes = False`.** That is the honest state: every one of them contains a cell therapy and none covers the route if the
+cells do not last.
+
+## M.70 - the ten-year column is odds, which is the one output Wes has ruled out
+
+The ten-year figures in section M.67 are computed as `alive = (1 - treatment mortality) x disease_control`, and
+`disease_control` at ten years is the share of the TRANSFER PRIOR above the clearing threshold. **Both of this line's
+shares are shares of an input prior, not fractions of dogs.** Section M.63's own declarations say so -- axis TRANSFER -- and
+M.67 replaced a holding share with a clearing share without noticing that the axis was wrong for the quantity either way.
+That is the same pair another line was warned about: a robustness share reaching a parameter that wanted an outcome share.
+
+The arithmetic survives the finding. Marginalising over an unknown property of the product gives the PREDICTIVE
+PROBABILITY that a given dog is alive, which is a legitimate quantity. **The reading does not survive.** "+78 percentage
+points of dogs alive" is wrong, because the transfer fraction is a property of the technology and not of the dog: behind
+that mean the distribution is all-or-nothing -- with probability 0.78 essentially every such dog is cured, and with
+probability 0.22 essentially none is.
+
+So the ten-year column is **odds**, and Wes has ruled odds out as a verdict: *"I don't want odds of achieving 10 years, the
+whole point about looking at all mechanisms and escapes is to not leave it to odds"* (repository rule 12). The decidable
+statement is the threshold, which this line already has: **the T-cell body programme clears if the dog reaches 0.16/day of
+CAR-T kill; the B-cell programmes need 0.30/day.** The column stays as a sensitivity, labelled as one, and the thresholds
+are the verdict.
+
+## M.71 - age is not an input to the search (Wes, 2026-12-31), checked to the reachability path
+
+Wes: *"dont look at age as part of this, im saying that shouldnt be a factor in our search from the getgo"*. The bar is the
+disease cleared and the dog alive at ten years, and whether that dog is old is not an input to finding the treatment. What
+stays is a different constraint: treatment mortality and the toxicity budget, computed in the real animal, because the
+therapy cannot kill the patient. **Surviving the therapy, not years remaining.**
+
+Section M.67 had already established there is no lifespan, life-expectancy, all-cause, breed-average or background-mortality
+term in any module or document on this line. Extended to the quieter forms the ruling names:
+
+- **No age-at-presentation scaling** anywhere in the prize, the bar or the comparator. The comparator is the CHOP arm of
+  dogs with this disease (PMID 37700548), not an all-cause curve.
+- **No "the dog runs out of life" route.** The full escape list is 26 for B-cell and 24 for T-cell and contains nothing of
+  that class, so there is nothing to mark superseded here; the equivalent exists on another line.
+- **The reachability path checked, which is where it would hide.** `lymphoma_escape_rates.division_budget()` returns
+  `2n + n*g*3650` -- the 3650 is the TEN-YEAR TARGET, the thing being aimed at, not a dog's remaining life used as a
+  ceiling. An escape is called unreachable when fewer than one cell carrying it is expected over that budget, which is a
+  statement about the tumour's divisions and not about the dog's age.
+
+One correction to how this line's horizon table has been described elsewhere: its columns are **not** points of dogs alive.
+Section M.70 establishes that they are predictive probabilities computed from a share of an input prior, so they are odds,
+and the verdict is the threshold.

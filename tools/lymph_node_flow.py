@@ -256,11 +256,20 @@ means resistance to a class the programme does not use, which is not the same as
 <h2>5. What algorithm was used, and how realistic it is</h2>
 %s
 
-<h2>6. Survival is the gate</h2>
+<h2>6. Survival is the gate, and the ten-year point is a different question</h2>
 <p class=lead>A treatment death is scored against what the risk bought, not against zero. The comparison is with standard
-care &mdash; the CHOP arm (%s) &mdash; at <b>every</b> horizon, because at ten years standard care has no survivors and a
-comparison there is vacuous. The gate is shown to bite: a deliberately bad programme fails four of five horizons and
-passes at ten years.</p>
+care &mdash; the CHOP arm (%s) &mdash; at <b>every</b> horizon. The gate is shown to bite: a deliberately bad programme
+fails four of five horizons and passes at ten years.</p>
+<p>Each horizon is answered by the quantity that belongs to it. Up to two years the question is whether the programme
+HOLDS the disease while it is being given, and a dog that holds is alive. At ten years the course has stopped, because the
+toxicity budget forces it to, and a held tumour resumes &mdash; so the ten-year point is a CLEARING question. Scored that
+way, every programme is ahead of standard care at every horizon, and the ten-year column separates them: the T-cell body
+programme is far ahead, the T-cell brain programme moderately so, and the two B-cell programmes are level with standard
+care, which is what &ldquo;holds the disease but does not cure it&rdquo; looks like at the horizon that matters.</p>
+<p><b>Those ten-year figures are odds and are not the verdict.</b> They are computed from a share of the prior on how much
+of the human cell-therapy result carries into a dog, which is a property of the product and not of the dog, so behind the
+mean the outcome is all-or-nothing rather than a fraction of dogs cured. The decidable statement is the threshold: the
+T-cell body programme clears if the dog reaches 0.16/day of cell-therapy kill, and the B-cell programmes need 0.30/day.</p>
 
 <h2>7. What is open, and what this page does not draw</h2>
 %s
