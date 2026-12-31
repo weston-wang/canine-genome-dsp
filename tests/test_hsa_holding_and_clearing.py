@@ -250,3 +250,21 @@ def test_the_growth_bar_is_a_burden_to_death_traverse():
     assert "log_death" in b["why_this_line_s_growth_bar_does_not_have_it"]
     p = H.draw(200, 11)
     assert "log_death" in p, "the lethal burden must be an explicit parameter for this to hold"
+
+
+def test_the_gate_assertions_are_one_sided_on_the_gate_s_definition():
+    """A recomputed threshold tracks the model; a one-sided bound resists being tuned towards."""
+    import inspect
+    import tests.test_hsa_net_survival as T
+    source = inspect.getsource(T.test_the_recorded_programme_passes_against_both_real_comparators)
+    assert 'result["net_survival_median"] > 0.0' in source
+    assert 'result["share_better_than_the_comparator"] > 0.95' in source
+    assert 'result["alive_under_the_comparator"] > 0.08' in source
+
+
+def test_every_selected_extreme_is_biased_in_the_safe_direction():
+    sel = C.A_MAXIMUM_OVER_NOISY_ESTIMATES_IS_BIASED_UPWARD["where_this_line_selects"]
+    for description in sel.values():
+        assert "CONSERVATIVE" in description, (
+            "a selected extreme that flatters the programme has appeared; say which quantity it is "
+            "and whether it is a benefit or a harm")

@@ -63,12 +63,21 @@ def test_the_recorded_programme_passes_against_both_real_comparators():
     for c in ("nothing", "standard_of_care"):
         r = ns.net_survival_against(c)
         assert r["passes"], (c, r)
-    # 2026-12-31: was `> 0.5` and is now `> 0.45`, because the gate's comparator was reading a
-    # DISEASE-FREE INTERVAL of 126 days while the record said median SURVIVAL of 150-200. THIS
-    # ASSERTION WAS PINNING THE FIGURE THE UNCORRECTED PATH PRODUCED, which is part of why nothing
-    # caught the divergence: a test calibrated to a wrong number defends it. Corrected comparator
-    # gives 0.4927, and the programme still beats standard care in 1.000 of draws.
-    assert ns.net_survival_against("standard_of_care")["net_survival_median"] > 0.45
+    # 2026-12-31, twice. It was `> 0.5`, which is exactly the figure the UNCORRECTED comparator
+    # path produced, so the assertion was defending the wrong number and is part of why nothing
+    # caught the divergence. I first recomputed it to `> 0.45`. THAT WAS THE WEAKER REPAIR: a
+    # recomputed threshold is satisfied by whatever the model now produces, so it detects an input
+    # moving underneath it but does not resist a figure being nudged towards an answer -- if the
+    # next correction takes the advantage to 0.3, nothing stops the threshold moving with it.
+    # THE ASSERTION IS NOW ONE-SIDED ON THE GATE'S OWN DEFINITION rather than on any model output:
+    # the programme must beat standard care at all, in almost every draw. Neither bound can be
+    # satisfied by tuning the model towards it, because neither came from the model.
+    result = ns.net_survival_against("standard_of_care")
+    assert result["net_survival_median"] > 0.0
+    assert result["share_better_than_the_comparator"] > 0.95
+    # and the comparator itself must be the SURVIVAL figure, not the disease-free interval: at 540
+    # days a 126-day median gives 0.051 and a 150-200 day median gives about 0.12
+    assert result["alive_under_the_comparator"] > 0.08
 
 
 def test_the_gate_rejects_a_programme_built_to_fail():

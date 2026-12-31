@@ -911,3 +911,53 @@ THE_COMPARATOR_WAS_NOT_IMMUNE_AND_HAD_A_LIVE_UNCORRECTED_PATH = {
         "re-run; but the two paths should be one function. Named, not merged, because merging them "
         "changes which figures in the record were produced by which call."),
 }
+
+
+# ---------------------------------------------------------------------------
+# 18. a recomputed assertion detects drift; a one-sided one resists pressure
+# ---------------------------------------------------------------------------
+
+THE_TWO_REPAIRS_FOR_A_CALIBRATED_TEST = {
+    "the_fault": "a test asserting that a figure exceeds the value the model currently produces "
+                 "defends that value, so when the input behind it is wrong the test protects the "
+                 "error instead of catching it.",
+    "my_first_repair_and_why_it_is_the_weaker_one": (
+        "I recomputed the threshold, 0.5 to 0.45. That detects an input moving underneath the "
+        "assertion, because the next change makes it fail. It does NOT resist a figure being nudged "
+        "towards an answer: a recomputed threshold is satisfied by whatever the model now produces, "
+        "so if the next correction takes the advantage to 0.3 nothing stops the threshold moving "
+        "with it."),
+    "the_better_repair": (
+        "make the assertion ONE-SIDED IN THE DIRECTION A TUNE WOULD MOVE, on a bound that does not "
+        "come from the model. The gate's own definition supplies one: the programme must beat "
+        "standard care AT ALL (> 0) in almost every draw (> 0.95). Neither can be satisfied by "
+        "tuning towards it, because neither came from the model."),
+    "both_are_worth_having_and_the_pair_is_cheap": (
+        "recomputation catches an input moving under you; one-sidedness catches a figure being "
+        "nudged towards an answer. This line now has the regenerating tercile guard for the first "
+        "and the definitional bounds for the second."),
+    "a_third_bound_that_pins_the_INPUT_rather_than_the_output": (
+        "the comparator's own survival share is asserted above 0.08, because a 126-day median gives "
+        "0.051 at 540 days and a 150-200 day median gives about 0.12. That catches the exact defect "
+        "found an hour ago -- a comparator path reverting to the disease-free interval -- at the "
+        "input rather than at the verdict."),
+}
+
+A_MAXIMUM_OVER_NOISY_ESTIMATES_IS_BIASED_UPWARD = {
+    "the_relay": "a worst-case share that is a MAXIMUM over twelve states is biased upward, so "
+                 "check wherever a worst case is SELECTED over sites or organs rather than computed.",
+    "where_this_line_selects": {
+        "the toxicity gate's reported load": "a MAXIMUM over the organ axes. Biased UPWARD, and a "
+                                             "load is a harm, so the bias is CONSERVATIVE -- it "
+                                             "over-charges the programme rather than flattering it.",
+        "the worst-clone margin": "a MINIMUM over the two clones. Biased DOWNWARD, and a margin is a "
+                                  "benefit, so again CONSERVATIVE.",
+    },
+    "verdict": "both selections on this line are biased in the safe direction, which is luck rather "
+               "than design: the general rule is that selecting an extreme over noisy estimates "
+               "biases it away from the mean, and whether that helps or hurts depends on whether the "
+               "quantity is a benefit or a harm. Stated so the next selection is checked rather "
+               "than assumed.",
+    "what_would_be_wrong_here": "selecting the BEST site or the BEST organ and reporting it as the "
+                                "programme's figure. This line does not do that anywhere.",
+}

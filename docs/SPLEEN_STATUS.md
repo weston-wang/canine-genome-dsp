@@ -5134,3 +5134,30 @@ the other way on bone and histiocyte.
 asserted `net_survival_median > 0.5`, which is the figure the *uncorrected* path produced — part of
 why nothing caught the divergence. A test calibrated to a wrong number defends it. Both are fixed,
 and a new test asserts that every comparator path reads the corrected constant.
+
+### Two repairs for a calibrated test, and a prose-against-code check (2026-12-31)
+
+**A recomputed assertion detects drift; a one-sided one resists pressure.** Recomputing the
+net-survival threshold from 0.5 to 0.45 was the weaker repair: it fails when the input moves, but it
+is satisfied by whatever the model now produces, so a figure nudged towards an answer takes the
+threshold with it. The assertion is now one-sided **on the gate's own definition** — the programme
+must beat standard care at all (`> 0`) in almost every draw (`> 0.95`) — and neither bound came from
+the model, so neither can be satisfied by tuning towards it. A third bound pins the **input**: the
+comparator's own survival share must exceed 0.08, because a 126-day median gives 0.051 at 540 days
+and a 150–200 day median gives about 0.12, which catches a comparator path reverting to the
+disease-free interval at the input rather than at the verdict. Both repairs are worth having and the
+pair is cheap: recomputation for an input moving under you, one-sidedness for a figure being nudged.
+
+**A prose-against-code check now runs on this file.** `tests/test_hsa_prose_against_code.py` anchors
+each headline claim on the sentence making it and **fails both ways**, so prose edited to a number
+the code cannot produce fails as well as code drifting from prose. Three claims are covered, plus a
+check that the opening block never states two values for one share, and a check that a superseded
+figure is never quoted unmarked. This line had the same defect class the soft tissue line found: a
+correction note sitting twenty lines below the function that ignored it.
+
+**Every selected extreme here is biased in the safe direction.** The toxicity gate reports a maximum
+over organ axes, biased upward, and a load is a harm, so it over-charges. The worst-clone margin is a
+minimum over two clones, biased downward, and a margin is a benefit, so it under-credits. That is luck
+rather than design: selecting an extreme over noisy estimates biases it away from the mean, and
+whether that helps or hurts depends on whether the quantity is a benefit or a harm. Nowhere does this
+line select the best site or organ and report it as the programme's figure.
