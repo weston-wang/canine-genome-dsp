@@ -83,13 +83,14 @@ def test_an_assumed_kill_cannot_carry_a_closure():
     bad = ev.Input("probe_assumed_kill", "a probe", ev.point(0.1), Grade.ASSUMED, register=False)
     with pytest.raises(ag.AgentError, match="assumed"):
         ag.Agent("guess", "an agent with an assumed rate", ag.ModalityClass.ONCOLYTIC,
-                 ag.Tier.EXISTS_TODAY, (Effector.T_CELL,), kill_per_day=bad, sources=("42247661",))
+                 ag.Tier.EXISTS_TODAY, (Effector.T_CELL,), readout=ag.Readout.RESPONSE,
+                 kill_per_day=bad, sources=("42247661",))
 
 
 def test_a_near_future_agent_must_state_its_path_to_the_dog():
     with pytest.raises(ag.AgentError, match="path to the dog"):
         ag.Agent("someday", "a near-future agent with no path", ag.ModalityClass.BISPECIFIC,
-                 ag.Tier.NEAR_FUTURE, (Effector.T_CELL,),
+                 ag.Tier.NEAR_FUTURE, (Effector.T_CELL,), readout=ag.Readout.RESPONSE,
                  kill_per_day=ag.BISPECIFIC_ENGAGER_KILL, sources=("34497115",))
     for a in ag.by_tier(ag.Tier.NEAR_FUTURE):
         assert len(a.path_to_the_dog) > 100, a.key
@@ -217,3 +218,84 @@ def test_the_catalogue_is_a_scope_statement_not_a_closure():
     s = ag.summary()
     assert s["not_yet_assessed"], "a claim is scoped by what is outside it"
     assert "SANCTUARY_DELIVERY" in s["not_yet_assessed"]
+
+
+# ---------------------------------------------------------------------------
+# A response is not a cleared site.
+# ---------------------------------------------------------------------------
+
+def test_every_agent_states_what_its_number_counted():
+    for a in ag.all_agents():
+        assert a.readout is not None, a.key
+
+
+def test_only_a_clearance_or_disease_free_readout_may_support_a_closed_mark():
+    for a in ag.all_agents():
+        expected = a.readout in (ag.Readout.CLEARANCE, ag.Readout.DISEASE_FREE)
+        assert a.supports_closure is expected, a.key
+
+
+def test_a_response_readout_cannot_mark_a_site_closed():
+    responders = [a for a in ag.all_agents() if a.readout is ag.Readout.RESPONSE]
+    assert responders, "the catalogue should hold response-graded agents, not hide them"
+    assert not any(a.supports_closure for a in responders)
+
+
+def test_a_survival_readout_cannot_mark_a_site_closed_either():
+    # Overall survival in this disease is confounded by when an owner elects euthanasia.
+    survivors = [a for a in ag.all_agents() if a.readout is ag.Readout.SURVIVAL]
+    assert survivors
+    assert not any(a.supports_closure for a in survivors)
+
+
+def test_target_presence_is_not_a_kill():
+    for a in ag.all_agents():
+        if a.readout is ag.Readout.TARGET_PRESENCE:
+            assert a.kill_per_day is None and a.total_log10_kill is None and a.time_ratio is None, a.key
+
+
+def test_a_kill_quantity_on_a_target_presence_readout_raises():
+    with pytest.raises(ag.AgentError, match="not a kill"):
+        ag.Agent("planted_presence_kill", "planted", ag.ModalityClass.TARGETED_SMALL_MOLECULE,
+                 ag.Tier.EXISTS_TODAY, (ag.Effector.MAPK_INHIBITOR,),
+                 readout=ag.Readout.TARGET_PRESENCE,
+                 total_log10_kill=ag.RADIATION_LOG_KILL, sources=("22303814",))
+
+
+def test_an_agent_with_no_readout_raises():
+    with pytest.raises(ag.AgentError, match="no readout"):
+        ag.Agent("planted_no_readout", "planted", ag.ModalityClass.CYTOTOXIC,
+                 ag.Tier.EXISTS_TODAY, (ag.Effector.CYTOTOXIC,),
+                 time_ratio=ag.TEMOZOLOMIDE_TIME_RATIO, sources=("22303814",))
+
+
+def test_the_hyperthermia_row_is_response_graded_because_that_is_the_lesson():
+    # Dewhirst 1985 measured the gap inside this disease: CR 76% vs 21%, one-year disease-free
+    # 23.8% vs 7.7% and not significant, local failure 70% in the better arm.
+    h = {a.key: a for a in ag.all_agents()}["hyperthermia_with_radiation"]
+    assert h.readout is ag.Readout.RESPONSE
+    assert not h.supports_closure
+    assert "3836269" in h.sources
+
+
+def test_the_readout_audit_names_both_lists_and_they_partition_the_catalogue():
+    r = ag.readout_audit()
+    closing = set(r["may_support_a_closed_mark"])
+    calibrating = set(r["may_only_calibrate_a_kill"])
+    assert not closing & calibrating
+    assert closing | calibrating == {a.key for a in ag.all_agents()}
+    assert closing and calibrating
+
+
+def test_the_audit_records_the_relayed_figure_as_relayed():
+    r = ag.readout_audit()
+    assert "relayed" in r["the_cost_of_getting_this_wrong"]
+    assert "not reproduced here" in r["the_cost_of_getting_this_wrong"]
+
+
+def test_the_conservative_direction_audit_covers_the_one_way_inputs():
+    a = ag.inputs_that_only_ever_run_against_the_programme()
+    assert "bone_involvement_raises_jaw_harm" in a
+    assert "class_at_mtd_per_cycle" in a
+    for key, reason in a.items():
+        assert len(reason) > 80, key

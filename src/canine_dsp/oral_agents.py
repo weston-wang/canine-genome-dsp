@@ -81,6 +81,33 @@ class ModalityClass(str, Enum):
     COX2 = "cyclooxygenase-2 inhibition"
 
 
+class Readout(str, Enum):
+    """WHAT THE PUBLISHED NUMBER ACTUALLY COUNTED, which decides what it may be used for.
+
+    A RESPONSE IS NOT A CLEARED SITE, and on this line that distinction decides the answer, because
+    most of the checkpoint and vaccine evidence here is reported as response or as survival rather
+    than as a cleared site. The randomised hyperthermia trial in this disease is the proof inside the
+    disease itself: complete response 76% against 21%, p = 0.001, yet one-year disease-free survival
+    23.8% against 7.7% and NOT significant, with local failure 70% in the BETTER arm. Three quarters
+    of those dogs had no detectable tumour and seven in ten of them still failed locally.
+
+    Another line in this project measured the cost of getting this wrong: scoring depth of kill from
+    published response rates, its model predicted 90% of high-grade dogs cleared where 46% of the real
+    twelve were merely ALIVE at one year, about five and a half times too deep, and correcting it took
+    its closed cells from 820 of 832 to 467. That figure is their measurement relayed here, not one
+    this line reproduced, and it is recorded as the reason for the rule rather than as a result.
+
+    So: a RESPONSE readout is a CALIBRATION TARGET for a kill rate and never evidence of closure, and
+    where both exist for the same agent the clearance or disease-free readout wins even when the
+    response figure looks stronger.
+    """
+    RESPONSE = "objective or complete response: tumour shrank, NOT that the site cleared"
+    CLEARANCE = "the site was free of disease at a stated time, by imaging or histology"
+    DISEASE_FREE = "disease-free or progression-free interval: regrowth timed, so clearance implied"
+    SURVIVAL = "overall survival: confounded by cause of death and by euthanasia decisions"
+    TARGET_PRESENCE = "the target is expressed; says nothing at all about killing"
+
+
 class ClassVerdict(str, Enum):
     IN_THE_MODEL = "at least one agent of this class is in the catalogue"
     EXCLUDED = "evaluated and excluded, for the stated scientific reason"
@@ -564,6 +591,10 @@ class Agent:
     kill_per_day: ev.Input | None = None
     total_log10_kill: ev.Input | None = None
     responder_fraction: ev.Input | None = None
+    readout: Readout | None = None
+    """What the agent's headline number counted. Required wherever a quantity is set, and checked
+    against `supports_closure`: an agent whose only evidence is a RESPONSE readout may calibrate a
+    kill rate but may not mark a site CLOSED."""
     time_ratio: ev.Input | None = None
     local_only: bool = False
     """True where the agent acts only on tissue the operator puts it on, so the site table and not
@@ -591,12 +622,30 @@ class Agent:
         for q in quantities:
             if q is not None and q.grade is Grade.ASSUMED:
                 raise AgentError(f"{self.key}: {q.name} is assumed and cannot carry a closure")
+        if self.readout is None:
+            raise AgentError(
+                f"{self.key}: no readout. A response rate and a cleared site are different facts and "
+                f"the catalogue refuses to hold a number that does not say which it is")
+        if self.readout is Readout.TARGET_PRESENCE and (self.kill_per_day or self.total_log10_kill
+                                                        or self.time_ratio):
+            raise AgentError(f"{self.key}: target presence is not a kill and cannot carry one")
         if self.tier is Tier.NEAR_FUTURE and len(self.path_to_the_dog) < 60:
             raise AgentError(f"{self.key}: a near-future agent must state its path to the dog")
         if self.tier is Tier.THEORETICAL:
             raise AgentError(f"{self.key}: a theoretical agent never enters the catalogue")
         if not self.sources:
             raise AgentError(f"{self.key}: no source")
+
+    @property
+    def supports_closure(self) -> bool:
+        """May this agent's evidence mark a site CLOSED, or only PARTLY CLOSED?
+
+        Only a clearance or disease-free readout can. A response readout calibrates the kill and
+        nothing more; a survival readout is confounded by cause of death and by when an owner elects
+        euthanasia, which in this disease is most of the signal; a target-presence readout is not
+        evidence of killing at all.
+        """
+        return self.readout in (Readout.CLEARANCE, Readout.DISEASE_FREE)
 
     def access(self, barrier: Barrier) -> ev.Input | float:
         if self.local_only:
@@ -614,12 +663,14 @@ class Agent:
 _AGENTS: tuple[Agent, ...] = (
     Agent("wide_excision", "wide surgical excision of the primary, with bone margins",
           ModalityClass.SURGERY, Tier.EXISTS_TODAY, (Effector.SURGERY,),
+          readout=Readout.DISEASE_FREE,
           total_log10_kill=SURGERY_LOG_KILL, local_only=True,
           charged_as="wide excision of the primary", sources=("25406707", "25075823", "1369522", "1413465"),
           note="Nineteen of 70 excisions in the curative-intent cohort were histologically incomplete, "
                "so the operation's own failure rate is carried as the margin-residual escape route."),
     Agent("neck_dissection", "bilateral cervical lymph node dissection",
           ModalityClass.SURGERY, Tier.EXISTS_TODAY, (Effector.SURGERY,),
+          readout=Readout.DISEASE_FREE,
           total_log10_kill=SURGERY_LOG_KILL, local_only=True,
           charged_as="wide excision of the primary", sources=("40786979", "35014552", "31431132", "8581548"),
           note="Charged on the surgical row because the published complication rates are for the "
@@ -628,6 +679,7 @@ _AGENTS: tuple[Agent, ...] = (
                "dissection leaves the other side of a compartment the knife could have reached."),
     Agent("radiotherapy_6x6", "hypofractionated radiotherapy, about 6 Gy x 6",
           ModalityClass.RADIATION, Tier.EXISTS_TODAY, (Effector.RADIATION,),
+          readout=Readout.DISEASE_FREE,
           total_log10_kill=RADIATION_LOG_KILL, local_only=True,
           charged_as="radiotherapy 6 Gy x 6", sources=("35338766", "12564733", "19754777", "39478420"),
           note="Standard care for this disease, which is why its six anaesthetics are a real toxicity "
@@ -636,6 +688,7 @@ _AGENTS: tuple[Agent, ...] = (
                "is the measured mechanism behind the hypoxia escape route."),
     Agent("hyperthermia_with_radiation", "microwave hyperthermia as a radiation adjunct",
           ModalityClass.HYPERTHERMIA, Tier.EXISTS_TODAY, (Effector.HYPERTHERMIA,),
+          readout=Readout.RESPONSE,
           responder_fraction=HYPERTHERMIA_COMPLETE_RESPONSE, local_only=True,
           charged_as="radiotherapy 6 Gy x 6", sources=("3836269", "3385227"),
           note="Credited with a radiosensitising multiple and nothing else, because its own "
@@ -643,6 +696,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("electrochemotherapy", "electroporation-assisted intratumoral bleomycin",
           ModalityClass.ELECTROPORATION, Tier.EXISTS_TODAY,
           (Effector.ELECTROCHEMOTHERAPY,), supplies_links=(Link.PRIMING,),
+          readout=Readout.RESPONSE,
           responder_fraction=ELECTROCHEMOTHERAPY_RESPONSE_BY_STAGE, local_only=True,
           charged_as="electrochemotherapy", sources=("32187017", "16432452", "42785358", "30453179"),
           note="Supplies PRIMING as well as local kill: four of ten long-term survivors in the "
@@ -651,6 +705,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("il12_gene_electrotransfer", "gene electrotransfer of canine interleukin-12, with IL-2",
           ModalityClass.CYTOKINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.NK), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          readout=Readout.DISEASE_FREE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
           charged_as="electrochemotherapy", sources=("37376422", "30453179", "20150931", "38980919"),
           note="Given alongside electrochemotherapy in this disease: progression-free survival was "
@@ -658,6 +713,7 @@ _AGENTS: tuple[Agent, ...] = (
                "survival were the same, which is the shape of a systemic effect on top of a local one."),
     Agent("carboplatin", "carboplatin, concurrent with radiotherapy",
           ModalityClass.CYTOTOXIC, Tier.EXISTS_TODAY, (Effector.CYTOTOXIC,),
+          readout=Readout.DISEASE_FREE,
           time_ratio=ev.Input(
               "carboplatin_adjuvant_time_ratio",
               "multiple on progression-free interval from adjuvant carboplatin",
@@ -678,6 +734,7 @@ _AGENTS: tuple[Agent, ...] = (
           sources=("22737988", "22913610", "38562982", "19175716")),
     Agent("temozolomide", "oral temozolomide after a radiation course",
           ModalityClass.ALKYLATOR, Tier.EXISTS_TODAY, (Effector.ALKYLATOR,),
+          readout=Readout.DISEASE_FREE,
           time_ratio=TEMOZOLOMIDE_TIME_RATIO, charged_as="temozolomide",
           sources=("25382434", "32510792"),
           note="The only agent in the catalogue whose access across the blood-brain barrier is set "
@@ -686,6 +743,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("anti_pd1_antibody", "caninised anti-PD-1 antibody",
           ModalityClass.CHECKPOINT, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.ANTIBODY), supplies_links=(Link.RELEASE,),
+          readout=Readout.RESPONSE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
           charged_as="caninised anti-PD-1 antibody",
           sources=("41571458", "42247661", "38311328", "41083373", "35665759"),
@@ -694,6 +752,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("anti_ctla4_antibody", "caninised anti-CTLA-4 antibody, with the anti-PD-L1 antibody",
           ModalityClass.CHECKPOINT, Tier.EXISTS_TODAY,
           (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.RELEASE),
+          readout=Readout.RESPONSE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
           charged_as="caninised anti-PD-1 antibody",
           sources=("40463388", "34856888", "34774225", "39978375"),
@@ -706,7 +765,8 @@ _AGENTS: tuple[Agent, ...] = (
                "antibody's alone, and no canine combination safety count exists yet."),
     Agent("toceranib", "toceranib phosphate",
           ModalityClass.ANTIANGIOGENIC, Tier.EXISTS_TODAY,
-          (Effector.ANTIANGIOGENIC,), responder_fraction=ANTIANGIOGENIC_RESPONDER_FRACTION,
+          (Effector.ANTIANGIOGENIC,), readout=Readout.RESPONSE,
+          responder_fraction=ANTIANGIOGENIC_RESPONDER_FRACTION,
           charged_as="carboplatin with concurrent radiotherapy",
           sources=("22303814", "28799187", "31403867", "35193932", "42594052", "41663345"),
           note="Licensed for dogs, so the agent exists today even though this combination's evidence "
@@ -718,6 +778,7 @@ _AGENTS: tuple[Agent, ...] = (
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.ANTIBODY),
           supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          readout=Readout.DISEASE_FREE,
           time_ratio=CSPG4_VACCINE_TIME_RATIO, charged_as="electrochemotherapy",
           sources=("27146852", "24874834", "35580930", "40059815", "34392602", "40786979"),
           note="About twenty-five anaesthetic episodes over two years on the published schedules, "
@@ -726,6 +787,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("tyrosinase_dna_vaccine", "xenogeneic tyrosinase DNA vaccine",
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          readout=Readout.SURVIVAL,
           time_ratio=ev.Input(
               "tyrosinase_vaccine_time_ratio",
               "multiple on progression-free interval from the licensed tyrosinase DNA vaccine",
@@ -750,6 +812,7 @@ _AGENTS: tuple[Agent, ...] = (
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.NK, Effector.MACROPHAGE),
           supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.IFN_RESPONSE, Link.TRAFFICKING),
+          readout=Readout.CLEARANCE,
           responder_fraction=CYTOKINE_VACCINE_LOCAL_CONTROL, charged_as="electrochemotherapy",
           sources=("42021669", "30858538", "25762364", "23059870"),
           note="The largest outcome series in this catalogue, 337 dogs of this line over seven years, "
@@ -759,6 +822,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("adcd40l", "intratumoral adenoviral CD40 ligand",
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.ANTIBODY), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "adcd40l_objective_response_fraction",
               "objective response fraction to intratumoral adenoviral CD40 ligand",
@@ -773,6 +837,7 @@ _AGENTS: tuple[Agent, ...] = (
           sources=("34368282", "23799414", "18391758")),
     Agent("l_mtp_pe", "liposomal muramyl tripeptide phosphatidylethanolamine",
           ModalityClass.MACROPHAGE_ACTIVATOR, Tier.EXISTS_TODAY, (Effector.MACROPHAGE,),
+          readout=Readout.SURVIVAL,
           responder_fraction=MACROPHAGE_ACTIVATOR_STAGE_I_ONLY,
           charged_as="caninised anti-PD-1 antibody", sources=("10632367",),
           note="Credited ONLY against microscopic burden, because that is the only stratum in which "
@@ -781,6 +846,7 @@ _AGENTS: tuple[Agent, ...] = (
                                          "intratumorally after a radiation fraction",
           ModalityClass.CYTOKINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.NK), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "anchored_cytokine_locoregional_response_fraction",
               "fraction with a locoregional response to anchored IL-2 and IL-12 after radiation",
@@ -795,6 +861,7 @@ _AGENTS: tuple[Agent, ...] = (
           charged_as="radiotherapy 6 Gy x 6", sources=("38980919", "38768442", "26091536")),
     Agent("inhaled_il15", "inhaled recombinant interleukin-15, for pulmonary deposits only",
           ModalityClass.CYTOKINE, Tier.EXISTS_TODAY, (Effector.NK, Effector.T_CELL),
+          readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "inhaled_il15_pulmonary_response_fraction",
               "fraction with a pulmonary response to inhaled interleukin-15",
@@ -810,6 +877,7 @@ _AGENTS: tuple[Agent, ...] = (
           local_only=True, charged_as="caninised anti-PD-1 antibody", sources=("35680383",)),
     Agent("cox2_inhibitor", "a cyclooxygenase-2 inhibitor",
           ModalityClass.COX2, Tier.EXISTS_TODAY, (Effector.ANTIANGIOGENIC,),
+          readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "cox2_positive_fraction",
               "share of tumours of this line expressing cyclooxygenase-2",
@@ -830,6 +898,7 @@ _AGENTS: tuple[Agent, ...] = (
           ModalityClass.BISPECIFIC, Tier.NEAR_FUTURE,
           (Effector.T_CELL,),
           supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.MHC_I, Link.TRAFFICKING),
+          readout=Readout.RESPONSE,
           kill_per_day=BISPECIFIC_ENGAGER_KILL,
           path_to_the_dog="Three demonstrated parts and one construct to assemble. A T-cell-engaging "
                           "bispecific on the 2+2 IgG-scFv platform binds a STEAP1 epitope shared by "
@@ -849,6 +918,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("cspg4_car_t", "autologous CSPG4-directed chimeric antigen receptor T cells",
           ModalityClass.CELL_THERAPY, Tier.NEAR_FUTURE,
           (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.MHC_I),
+          readout=Readout.RESPONSE,
           kill_per_day=BISPECIFIC_ENGAGER_KILL,
           path_to_the_dog="Canine CAR T cells have been made and given: anti-HER2 chimeric antigen "
                           "receptor tumour-infiltrating lymphocytes have been administered to dogs, "
@@ -864,6 +934,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("podoplanin_adc", "an antibody-drug conjugate against podoplanin",
           ModalityClass.ADC, Tier.NEAR_FUTURE,
           (Effector.ANTIBODY, Effector.CYTOTOXIC),
+          readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "podoplanin_positive_fraction_this_disease",
               "share of tumours of this line expressing podoplanin",
@@ -891,6 +962,7 @@ _AGENTS: tuple[Agent, ...] = (
           charged_as="", sources=("32182186",)),
     Agent("boron_neutron_capture", "boron neutron capture therapy",
           ModalityClass.RADIATION, Tier.NEAR_FUTURE, (Effector.RADIATION,),
+          readout=Readout.DISEASE_FREE,
           total_log10_kill=RADIATION_LOG_KILL, local_only=True,
           path_to_the_dog="Thirty-three dogs of this disease have been treated with neutron capture "
                           "therapy in one series, and a recent canine evaluation of boron neutron "
@@ -907,6 +979,7 @@ _AGENTS: tuple[Agent, ...] = (
                "guess at one. Its kill is entered as the photon figure, which UNDERSTATES it."),
     Agent("mek_inhibitor", "a MEK inhibitor",
           ModalityClass.TARGETED_SMALL_MOLECULE, Tier.NEAR_FUTURE, (Effector.MAPK_INHIBITOR,),
+          readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "mapk_driver_fraction_this_disease",
               "share of tumours of this line with an activating MAPK-pathway lesion",
@@ -939,6 +1012,7 @@ _AGENTS: tuple[Agent, ...] = (
                "D2 response was measured in the same canine lines that showed the sensitivity."),
     Agent("cdk46_inhibitor", "a CDK4/6 inhibitor, given with the MEK inhibitor",
           ModalityClass.TARGETED_SMALL_MOLECULE, Tier.NEAR_FUTURE, (Effector.CDK46_INHIBITOR,),
+          readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "cyclin_d2_compensation_fraction",
               "share of MEK-inhibited tumours of this line whose escape runs through cyclin D2",
@@ -968,6 +1042,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("metabolic_depletion", "depletion of a circulating amino acid this tumour cannot make, or "
                                   "blockade of its transporter",
           ModalityClass.METABOLIC, Tier.NEAR_FUTURE, (Effector.METABOLIC,),
+          readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "lat1_dependence_fraction",
               "share of tumours of this line dependent on the large neutral amino acid transporter",
@@ -1000,6 +1075,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("intratumoral_viral_nanoparticle", "intratumoral plant viral nanoparticles",
           ModalityClass.ONCOLYTIC, Tier.NEAR_FUTURE,
           (Effector.MACROPHAGE, Effector.NK), supplies_links=(Link.PRIMING,),
+          readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "viral_nanoparticle_response_fraction",
               "fraction of dogs with a response to intratumoral cowpea mosaic virus nanoparticles",
@@ -1022,6 +1098,7 @@ _AGENTS: tuple[Agent, ...] = (
                              "tumour-binding antibody",
           ModalityClass.PHAGOCYTE_CHECKPOINT, Tier.NEAR_FUTURE,
           (Effector.MACROPHAGE, Effector.ANTIBODY), supplies_links=(Link.EXECUTION,),
+          readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "cd47_blockade_phagocytosis_restoration",
               "share of the phagocytic kill restored when the do-not-eat-me signal is blocked",
@@ -1090,6 +1167,7 @@ _AGENTS: tuple[Agent, ...] = (
                                            "an immunomodulator",
           ModalityClass.RADIONUCLIDE, Tier.NEAR_FUTURE,
           (Effector.RADIATION, Effector.T_CELL), supplies_links=(Link.PRIMING,),
+          readout=Readout.RESPONSE,
           total_log10_kill=ev.Input(
               "radionuclide_in_situ_log10_kill",
               "total log10 kill from a targeted radionuclide delivered to every deposit",
@@ -1307,4 +1385,87 @@ def summary() -> dict:
         "links_with_no_agent": [l.name for l, ks in links_supplied().items() if not ks],
         "agents_not_yet_charged": [a.key for a in _AGENTS if not a.charged_as],
         "unopposed_escapes": unopposed_escapes(),
+    }
+
+
+def readout_audit() -> dict[str, object]:
+    """WHICH AGENTS MAY CARRY A CLOSURE, AND WHICH MAY ONLY CALIBRATE A KILL.
+
+    Run before anything is scored. The point is not to discard the response evidence, which is most
+    of what this disease has, but to stop it being read as clearance. An agent on the second list
+    contributes a kill rate to the computed margin and can never, on its own evidence, be the reason
+    a site row is marked CLOSED.
+    """
+    closing = [a.key for a in all_agents() if a.supports_closure]
+    calibrating = [a.key for a in all_agents() if not a.supports_closure]
+    by_readout: dict[str, list[str]] = {}
+    for a in all_agents():
+        by_readout.setdefault(a.readout.name, []).append(a.key)
+    # The agents whose kill rate is the whole case for a site, by effector, among those that may close.
+    closing_effectors = sorted({e.name for a in all_agents() if a.supports_closure for e in a.effectors})
+    calibrating_only_effectors = sorted(
+        {e.name for a in all_agents() for e in a.effectors}
+        - {e.name for a in all_agents() if a.supports_closure for e in a.effectors})
+    return {
+        "may_support_a_closed_mark": closing,
+        "may_only_calibrate_a_kill": calibrating,
+        "by_readout": by_readout,
+        "effectors_with_a_clearance_grade_agent": closing_effectors,
+        "effectors_whose_ONLY_evidence_is_response_or_survival": calibrating_only_effectors,
+        "what_that_second_list_means": (
+            "Every effector named there can contribute to the computed margin and none of them can, by "
+            "itself, carry a CLOSED mark. On this line that is the immune side: the checkpoint "
+            "antibodies, the licensed vaccine and the macrophage activator all report response or "
+            "survival. The three surgical and radiation modalities and the CSPG4 vaccine report "
+            "disease-free intervals, which is why they carry the closures and the immune agents "
+            "deepen them."),
+        "the_cost_of_getting_this_wrong": (
+            "Another line in this project scored depth of kill from published response rates and "
+            "predicted 90% of its high-grade dogs cleared where 46% of the real twelve were merely "
+            "ALIVE at one year, about five and a half times too deep; correcting it took its closed "
+            "cells from 820 of 832 to 467. Their measurement, relayed, not reproduced here."),
+        "measured_inside_this_disease": (
+            "Dewhirst 1985 (PMID 3836269), randomised, 43 dogs: complete response 76% with "
+            "hyperthermia against 21% without, p = 0.001, yet one-year disease-free survival 23.8% "
+            "against 7.7% and NOT significant, with local failure 70% in the better arm. Three "
+            "quarters of those dogs had no detectable tumour and seven in ten of them still failed "
+            "locally. The gap is not a transfer; it is in the disease."),
+    }
+
+
+def inputs_that_only_ever_run_against_the_programme() -> dict[str, str]:
+    """CONSERVATIVE-DIRECTION INPUTS, LISTED SO THEY GET AUDITED TOO.
+
+    A flattering input is challenged because the answer depends on it. An input that only ever makes
+    the programme look worse is not challenged, which is how one line carried an interaction
+    multiplier that appears in no record anywhere: it only ever raised a load, so nobody asked.
+    Being conservative is not a provenance. Each of these is listed with the basis it actually has.
+    """
+    return {
+        "bone_involvement_raises_jaw_harm": (
+            "DERIVED, 1.5-3.0x. Only ever raises a load. Basis: osteoradionecrosis needs irradiated "
+            "bone, and the bone is in the field only where the tumour has reached it, so the "
+            "multiple is the ratio of bone-in-field to no-bone-in-field, not a severity guess. The "
+            "range's ends are not published; the row says so."),
+        "probit_slope_per_halving": (
+            "SWEPT 0.5-2.0 probits. Cuts both ways: a steep slope makes a dose reduction buy more "
+            "safety, a shallow one less. Not a one-directional input, which is why it is swept rather "
+            "than fixed."),
+        "class_at_mtd_per_cycle": (
+            "CLASS ASSUMPTION, Beta(2,6), mean 0.25. Raises loads for agents with no safety anchor, "
+            "so it runs against the programme. Basis is the 3+3 design's own stopping rule, which "
+            "defines a maximum tolerated dose as about one dose-limiting event in six. It is the "
+            "project's standing instruction, not a choice made here."),
+        "residual_cells_after_clearance": (
+            "ASSUMED, loguniform 1 to 1e6, and it is the growth module's dominant unknown. It runs "
+            "BOTH ways: a larger residual lengthens the time to detection, which LOWERS the derived "
+            "growth bar and makes every margin look better. Audited for that reason."),
+        "radiation_log_kill_ceiling": (
+            "The in-vitro bracket, 3.4-16 log10, is kept as a CEILING and is not used as the "
+            "estimate. That choice runs against the programme by about an order of magnitude and the "
+            "reason is on the row: 10 log10 would sterilise every dog, and these dogs recur."),
+        "the_check_itself": (
+            "Three of the six above are genuinely one-directional. None is a bare literal: each has "
+            "either a published anchor or a stated mechanism. The audit is kept because the defect "
+            "it looks for is invisible by construction, not because it found one here."),
     }
