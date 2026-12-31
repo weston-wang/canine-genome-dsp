@@ -66,6 +66,64 @@ def kill_required(burden_log10: float = 6.0, course_days: int = 540,
             "growth per day": g, "kappa needed": 1.0 + ln_n / (g * course_days)}
 
 
+HOW_EACH_AGENTS_KILL_WAS_MEASURED = {
+    # Read from each input's own derivation, NOT from a word search over it -- four guards on this
+    # line have already inferred a mechanism from wording and been wrong.
+    "mastectomy": "time",            # a survival ratio, and its own note forbids reading it as burden
+    "bed_gene_transfer": "shrinkage",  # 3 partial and 1 complete response of 5 measurable dogs
+    "cytokine_vaccine": "time",      # 1 - 579/788 and 1 - 252/876 from Finocchiaro 2018
+    "firocoxib": "time",             # 1 - 63/570 from Lavalle 2012
+    "lapatinib": "potency",          # a measured concentration against a measured IC50
+}
+
+ARREST_CANNOT_SUM_PAST_ONE = """KILLING SUBTRACTS FROM THE GROWTH RATE; ARRESTING MULTIPLIES IT, and
+the consequence for THIS line is the opposite of the one the bladder line found.
+
+Their defect was scoring an absolute kill against a shrinking baseline, which credits an arresting
+agent with nothing or with a negative. It cannot occur here, because this model is NORMALISED BY
+GROWTH: d(lnN)/dt = g(1 - sum kappa). Put both mechanisms through the identity kappa = 1 - T0/T and
+they give the same answer -- a kill at rate k gives T = T0*g/(g-k) and kappa = k/g; an arrest of
+fraction a gives T = T0/(1-a) and kappa = a. So the identity is MECHANISM-AGNOSTIC and applying their
+correction here would be wrong.
+
+What their finding does expose is a constraint this model was missing. ARREST IS BOUNDED BY ONE: you
+cannot remove 150% of a growth rate, so any kappa whose evidence is a lengthened survival time has a
+hard ceiling of 1.0 however much drug is given, and no number of arresting agents can sum past it.
+Killing has no such ceiling. Therefore:
+
+    CLOSURE REQUIRES AT LEAST ONE AGENT WHOSE KAPPA COMES FROM MEASURED SHRINKAGE OR FROM A
+    CONCENTRATION AGAINST A POTENCY, because the requirement exceeds 1.0 in every stratum
+    (1.21 to 4.31) and arrest alone cannot reach 1.0, let alone pass it.
+
+This is the mechanism-level form of the kill identity already on this line (kappa < 1 for every
+finite survival ratio): the arithmetic says a time-derived kill is below growth, and the mechanism
+says that for an arresting agent this is not a limit of the evidence but of the biology."""
+
+
+def the_ceiling_arrest_imposes(programme=None, site_key: str = "operated field") -> dict:
+    """Split the delivered kappa by HOW it was measured, and state the ceiling each part can reach."""
+    supplied = what_the_catalogue_supplies(programme=programme, site_key=site_key)
+    by_how: dict[str, float] = {"time": 0.0, "shrinkage": 0.0, "potency": 0.0, "unclassified": 0.0}
+    for key, value in supplied.get("per agent", {}).items():
+        by_how[HOW_EACH_AGENTS_KILL_WAS_MEASURED.get(key, "unclassified")] += float(value)
+    can_pass_one = by_how["shrinkage"] + by_how["potency"]
+    hardest = max(v["kappa needed"] for v in the_requirement_by_stage().values())
+    return {
+        "delivered in total": supplied["kappa delivered"],
+        "by how it was measured": by_how,
+        "could be arrest, so ceiling 1.0 however much is given": by_how["time"],
+        "can exceed 1.0 because it is a kill": can_pass_one,
+        "hardest requirement in any stratum": hardest,
+        "is closure mechanically possible with this catalogue": can_pass_one > 0.0,
+        "verdict": (
+            f"{by_how['time']:.3f} of the delivered {supplied['kappa delivered']:.3f} rests on a "
+            f"lengthened survival time and so is capped at 1.0 by mechanism; {can_pass_one:.3f} rests "
+            f"on measured shrinkage or on a concentration against a potency and has no ceiling. The "
+            f"hardest requirement is {hardest:.3f}, so closure is not ruled out by mechanism -- but "
+            f"it cannot come from the time-derived agents, however they are dosed or combined"),
+    }
+
+
 ONE_TERM_ENTERS_FROM_BOTH_ENDS = """The residual burden after mastectomy sets BOTH ends of the
 requirement and the two were never coupled.
 

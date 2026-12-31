@@ -181,3 +181,58 @@ def test_no_credited_agent_shares_the_growth_bars_cohort():
             assert not shared, (
                 f"{a.key}: its kill and the growth bars both rest on {sorted(shared)}, so the "
                 f"operation's or the drug's effect is counted on both sides")
+
+
+def test_arrest_is_not_mis_scored_here_and_the_identity_is_mechanism_agnostic():
+    """From the bladder line: killing subtracts from the growth rate, arresting multiplies it, and
+    scoring an arrest as an absolute kill against a shrinking baseline credits it with nothing. That
+    CANNOT happen here, because the model is normalised by growth. Proven by putting both mechanisms
+    through the identity and showing they agree -- so applying their correction here would be wrong."""
+    import math
+    g, t0 = 0.0077, 1000.0
+    for k in (0.002, 0.004, 0.006):          # a killing agent at absolute rate k
+        t = t0 * g / (g - k)
+        assert abs((1 - t0 / t) - k / g) < 1e-12
+    for a in (0.26, 0.52, 0.88):             # an arresting agent removing fraction a of growth
+        t = t0 / (1 - a)
+        assert abs((1 - t0 / t) - a) < 1e-12
+
+
+def test_arrest_cannot_sum_past_one_and_the_uncapped_share_is_named():
+    """The constraint their finding DOES expose: arrest is bounded by 1.0 because you cannot remove
+    150% of a growth rate, so a kappa whose evidence is a lengthened survival time has a hard ceiling
+    however much drug is given. Closure needs at least one agent that can pass 1.0."""
+    r = cl.the_ceiling_arrest_imposes()
+    split = r["by how it was measured"]
+    # the per-agent figures are reported rounded, so the split reconciles to that precision
+    assert abs(sum(split.values()) - r["delivered in total"]) < 0.005, "the split must be exhaustive"
+    assert split["unclassified"] == 0.0, "every scored agent must have its evidence type recorded"
+    assert r["could be arrest, so ceiling 1.0 however much is given"] > 3 * r[
+        "can exceed 1.0 because it is a kill"], (
+        "the finding is that most of the delivered kill is capped by mechanism; if that stops being "
+        "true the headline changes")
+    assert r["hardest requirement in any stratum"] > 1.0, (
+        "if any stratum needed less than 1.0 a pure arrest could close it and the ceiling would not "
+        "bind")
+
+
+def test_the_cure_fraction_is_a_state_of_each_dog_not_one_parameter():
+    """From the bone line: one burden and one growth rate per dog predicts that no dog is ever free
+    of disease. The cured share must be heterogeneity BETWEEN dogs, drawn per dog."""
+    rng = np.random.default_rng(1)
+    for stage in ("stage 0", "stage II", "stage IIIB"):
+        drawn = mm._not_cured_by_the_operation(rng, 20000, stage)
+        assert len(set(drawn.tolist())) == 2, f"{stage}: must be a per-dog state, not one value"
+        want = 1.0 - ns.SURGERY_ALONE[stage].cure_fraction
+        assert abs(float(drawn.mean()) - want) < 0.02, f"{stage}: drawn share must match the fit"
+
+
+def test_the_comparator_tail_is_fitted_to_measured_points_not_guessed():
+    """An understated comparator flatters every programme, including one reported as too weak. Each
+    stratum's surgery-alone curve must be fitted to that stratum's OWN published numbers."""
+    for stage, f in ns.SURGERY_ALONE.items():
+        assert "cancer death at one year" in f.fitted_to, f"{stage}: no measured anchor"
+        assert 0.0 <= float(f.cancer_survival(730)) <= 1.0
+    # and it must not be understated: the low stages carry a large measured tail, which is what makes
+    # adding anything to them hard rather than easy
+    assert float(ns.SURGERY_ALONE["stage 0"].cancer_survival(730)) > 0.85

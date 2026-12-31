@@ -1572,3 +1572,48 @@ its own words *"cells left in the dog after an operation that the pathologist ca
 against an adjuvant kill, which is what entry 8 corrected. (b) No credited agent's kill shares the
 growth bars' cohort: the five bars rest on `chocteau2019` alone, and no agent's kill cites it, so no
 drug's effect is counted on both sides. Both are now tests that fail if either becomes true.
+
+---
+
+## Fifteenth entry (2026-12-31) — arrest has a ceiling of 1.0, and 88% of the delivered kill sits under it
+
+**The bladder line's finding, and on this line the consequence is the opposite one.** Killing subtracts
+from the growth rate; arresting multiplies it. Scoring an arrest as an absolute kill against a
+shrinking baseline credits it with nothing or with a negative, which is what happened there. **It
+cannot happen here, because this model is normalised by growth**: `d(lnN)/dt = g(1 − Σκ)`. Put both
+mechanisms through the identity and they agree — a kill at rate `k` gives `T = T₀g/(g−k)` and
+`κ = k/g`; an arrest of fraction `a` gives `T = T₀/(1−a)` and `κ = a`. The identity `κ = 1 − T₀/T` is
+**mechanism-agnostic**, so applying their correction here would be wrong. Now a test.
+
+**What it does expose is a constraint this model was missing, and it is the sharpest result on the
+line.** Arrest is bounded by one: you cannot remove 150% of a growth rate. So any κ whose evidence is
+a lengthened survival time has a hard ceiling of 1.0 however much drug is given, and no number of
+arresting agents can sum past it. Killing has no such ceiling. Splitting the delivered kill by how it
+was actually measured — read from each input's own derivation, not from a word search over it:
+
+| agent | how its κ was measured | contributes | ceiling |
+|---|---|---|---|
+| cytokine vaccine | survival ratios (1 − 579/788, 1 − 252/876) | 0.253 | **1.0 by mechanism** |
+| firocoxib | survival ratio (1 − 63/570) | included above | **1.0 by mechanism** |
+| lapatinib | a measured concentration against a measured IC50 | 0.034 | none |
+| bed gene transfer | shrinkage (3 partial, 1 complete of 5) | 0.000 at this site | none |
+| mastectomy | survival ratio; already in the starting burden | 0.000 | — |
+
+**88% of the delivered kill is capped at 1.0 by mechanism and the only uncapped part is 0.034** — a
+figure this line's own record already grades as a *ceiling* for a micrometastasis behind an intact
+barrier. So even granting every time-derived agent its full arrest ceiling of 1.0, stages 0 and I need
+3.31 more from something that genuinely kills, and the catalogue supplies 0.034. **Closure requires at
+least one agent whose κ comes from measured shrinkage or from a concentration against a potency**,
+because the requirement exceeds 1.0 in every stratum and arrest alone cannot reach 1.0, let alone pass
+it. This is the mechanism-level form of the kill identity already on this line: the arithmetic says a
+time-derived kill is below growth, and the mechanism says that for an arresting agent this is a limit
+of the biology rather than of the evidence.
+
+**Two checks from the bone line, both clean, both now tests.** (a) The cured share is a per-dog
+Bernoulli state, not one parameter standing in for a population: 64.4% of stage II dogs are drawn
+uncured against the 36.0% fitted plateau, with exactly two distinct values across dogs. A model with
+one burden and one growth rate per dog would predict that no dog is ever free of disease, which is the
+signature the cure-fraction artefact had from the other direction. (b) The comparator's tail is fitted
+to each stratum's own two published numbers, not guessed — two-year cancer-specific survival runs
+0.944 / 0.741 / 0.610 / 0.234 / 0.266. It is not understated, and in the low stages it is large, which
+is what makes adding anything to them hard rather than easy. The direction runs against the programme.
