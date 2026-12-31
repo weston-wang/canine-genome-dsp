@@ -251,7 +251,17 @@ _SITES: tuple[Site, ...] = (
          "metastasis already present in 4 of 98 dogs imaged before radiotherapy.",
          ("27146852", "35338766"),
          occupancy=_count("occ_lung_eventual", "share of surgery-alone stage II-III dogs who develop lung metastasis",
-                          15, 19, ("27146852",), population=SURGERY_ONLY_II_III)),
+                          15, 19, ("27146852",), population=SURGERY_ONLY_II_III),
+         note="THE SITE THAT DECIDES THIS DISEASE: 15 of 19 dogs treated by surgery alone develop "
+              "lung metastasis, so the primary is treated locally and the dog is lost here. "
+              "BUNDLING CHECKED 2026-12-31 and the row stands as one: the alternative split is a "
+              "parenchymal nodule against pleural or effusion disease, which differ in access, but "
+              "malignant effusion is not a described presentation of this tumour and the row would "
+              "then assert a compartment the record does not show occupied. No barrier is correct "
+              "and is mechanism rather than convenience: the lung is the first capillary bed after "
+              "the venous return and is maximally perfused. ACCESS IS NOT THE PROBLEM AT THIS SITE "
+              "-- see the distant-credit sweep in oral_agents, which is about whether a kill "
+              "measured where the tumour is bulky and oxygenated transfers to a deposit here."),
     Site("liver", "liver", "liver", Compartment.DISTANT, Status.OCCUPIED, Barrier.NONE, Level.SECOND_HAND,
          "Abdominal metastases are described in abdominal lymph nodes, liver and adrenal glands; two "
          "cytologically confirmed abdominal metastases in 295 screened dogs with oral tumours, both "
@@ -274,11 +284,21 @@ _SITES: tuple[Site, ...] = (
          "Named in the consensus guideline; the anal sac primary disseminates to the sublumbar nodes.",
          ("38645640", "28276118")),
     Site("distant_bone", "appendicular skeleton", "bones of the limbs", Compartment.DISTANT,
-         Status.OCCUPIED, Barrier.NONE, Level.SECOND_HAND,
+         Status.OCCUPIED, Barrier.BONE, Level.SECOND_HAND,
          "Spread to the appendicular skeleton is listed in the critical review of surgical series; "
          "skeletal metastases are recognised in the guideline.", ("35622724", "38645640"),
-         note="Not the jaw. Carried as a perfused site with no barrier: a micrometastasis in marrow "
-              "space is not hypoxic."),
+         note="Not the jaw; the jaw has its own two rows because there the bone is both a tumour "
+              "site and the organ radiotherapy injures. BARRIER CORRECTED 2026-12-31, from NONE to "
+              "BONE, and the superseded reasoning is kept here because it shows the shape of the "
+              "error: the row read 'carried as a perfused site with no barrier: a micrometastasis "
+              "in marrow space is not hypoxic'. That argument is true of the MARROW SPACE and false "
+              "of mineralised bone, and the marrow space already has a row of its own "
+              "(`bone_marrow`), so the better-accessed half was speaking for both. What a "
+              "metastasis series calls a skeletal lesion is a radiographic or post-mortem bone "
+              "lesion, which is the mineralised half. Found by applying a refinement of the "
+              "bundling check relayed from the bladder line: ask not only whether two things share "
+              "a label but WHETHER THE BETTER-ACCESSED OF THEM IS SPEAKING FOR BOTH. Direction: "
+              "this correction makes the site HARDER and was made against the programme."),
     Site("skin_subcutis", "skin and subcutis", "under the skin", Compartment.DISTANT,
          Status.OCCUPIED, Barrier.NONE, Level.CASES,
          "Subcutaneous neck deposit in 1 of 43 dogs followed after stereotactic radiotherapy for an "

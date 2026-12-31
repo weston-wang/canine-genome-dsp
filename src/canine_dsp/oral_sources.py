@@ -616,6 +616,12 @@ _PUBMED: tuple[Source, ...] = (
     Source('29308299', 'Maurer', '2018', 'Oncoimmunology',
            'Platelet-mediated shedding of NKG2D ligands impairs NK cell immune-surveillance of tumor cells',
            '10.1080/2162402X.2017.1364827', 'human', ('nkg2d-shedding', 'metastasis-sites')),
+    Source('36096531', 'Conway', '2022', 'J Immunother Cancer',
+           'Unveiling the tumor immune microenvironment of organ-specific melanoma metastatic sites',
+           '10.1136/jitc-2022-004884', 'human', ('immune-infiltrate-by-site', 'metastasis-sites', 'human-melanoma', 'human-melanoma-brain')),
+    Source('32353934', 'Botticelli', '2020', 'Vaccines (Basel)',
+           'The Agnostic Role of Site of Metastasis in Predicting Outcomes in Cancer Patients Treated with Immunotherapy',
+           '10.3390/vaccines8020203', 'human', ('immune-infiltrate-by-site', 'bone', 'metastasis-sites', 'human-melanoma')),
 )
 
 _NOT_ON_PUBMED: tuple[Source, ...] = (

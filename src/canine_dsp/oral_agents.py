@@ -39,8 +39,8 @@ from . import oral_escapes as esc
 from . import oral_evidence as ev
 from . import oral_growth as gr
 from .oral_escapes import Effector, Link
-from .oral_evidence import EventKind, Grade
-from .oral_sites import Barrier
+from .oral_evidence import Direction, EventKind, Grade, Transfer
+from .oral_sites import Barrier, Compartment
 from .oral_sources import cite
 
 
@@ -106,6 +106,56 @@ class Readout(str, Enum):
     DISEASE_FREE = "disease-free or progression-free interval: regrowth timed, so clearance implied"
     SURVIVAL = "overall survival: confounded by cause of death and by euthanasia decisions"
     TARGET_PRESENCE = "the target is expressed; says nothing at all about killing"
+
+
+class Delivery(str, Enum):
+    """WHERE THE OPERATOR PUTS THE TREATMENT, which the barrier axis cannot express.
+
+    A lung deposit has no barrier, so a barrier table credits a mandibulectomy with reaching it. What
+    stops the operation reaching a lung deposit is not a barrier: it is that the surgeon is not there.
+    Access therefore needs two axes, and keeping them apart is what prevents a local modality from
+    reading as a systemic one at the sites this disease is lost to.
+    """
+    SYSTEMIC = "given into the blood or by mouth; reaches every compartment, subject to barriers"
+    LOCOREGIONAL = "applied to the primary and the draining nodes, and to nothing beyond them"
+    LOCAL_AT_THE_PRIMARY = "applied to the primary lesion or its bed, and to nothing beyond it"
+
+
+REACHES: dict[Delivery, frozenset] = {
+    Delivery.SYSTEMIC: frozenset(Compartment),
+    Delivery.LOCOREGIONAL: frozenset(
+        {Compartment.PRIMARY, Compartment.LOCAL, Compartment.REGIONAL, Compartment.IATROGENIC}),
+    Delivery.LOCAL_AT_THE_PRIMARY: frozenset(
+        {Compartment.PRIMARY, Compartment.LOCAL, Compartment.IATROGENIC}),
+}
+"""IATROGENIC is in both local sets because the one iatrogenic row is the trachea, seeded by
+intubation during the very procedures these modalities need."""
+
+
+class MeasuredAt(str, Enum):
+    """WHERE the endpoint behind an agent's number was measured, which decides where it may be spent.
+
+    This disease is treated locally and the dog is lost in the lung: 15 of 19 dogs treated by surgery
+    alone develop lung metastasis. So a kill measured at the primary and credited at a distant deposit
+    is the single most load-bearing assumption on this line. Relayed from the bladder line, which
+    measured it: halving the distant credit took its ledger from 344 closed and 30 open to 166 and
+    208, every distant site falling to zero while the local sites barely moved.
+
+    THE DIAGNOSIS WORTH KEEPING is that distant credit has two halves and only one of them was ever
+    measured. The ACCESS half -- does the agent reach a lung deposit -- is measured, and for the lung
+    it is not even in question, because the lung is the first capillary bed after the venous return.
+    The RESPONSE half -- does a 200-micron oxygenated micrometastasis die at the same rate as a
+    four-centimetre hypoxic primary -- is not measured anywhere, and the two were being treated
+    alike. They push in opposite directions, which is why neither can stand in for the other: a
+    micrometastasis is better perfused and better oxygenated, so radiation and drug should work
+    BETTER there, while it is also growing faster and carries fewer cells, so the same log-kill
+    leaves a different absolute residue.
+    """
+    PRIMARY_LESION = "response or control measured at the primary tumour in the mouth"
+    LOCOREGIONAL_AFTER_EXCISION = ("disease-free or progression-free interval after the primary was "
+                                   "excised, so the endpoint already counts distant failure")
+    MEASURABLE_DISTANT_DISEASE = "response measured in dogs or people with measurable distant disease"
+    NOT_A_TUMOUR_ENDPOINT = "the number is a target-expression or safety figure, not an effect"
 
 
 class ClassVerdict(str, Enum):
@@ -259,15 +309,82 @@ OCULAR_ACCESS = ev.Input(
          "this site has to close by therapy or stay open.",
 )
 
+IMMUNE_BONE_ACCESS = ev.Input(
+    name="immune_effector_access_to_tumour_in_bone",
+    what="fraction of the kill an immune effector delivers to tumour inside bone (dimensionless)",
+    dist=ev.uniform(0.3, 1.0), grade=Grade.TRANSFERRED,
+    sources=("32353934", "36096531", "34392602"),
+    population="291 patients on immune checkpoint therapy across six tumour types, of whom 101 had "
+               "melanoma (Botticelli); 130 patients with stage IV melanoma whose metastases were "
+               "stained for immune cell density by anatomical site (Conway)",
+    transfer=Transfer(
+        from_population="human melanoma and other solid tumours, metastases at named anatomical sites",
+        differs="species; and the GEOMETRY differs more than the species does -- those are "
+                "haematogenous metastases seeded inside bone, while this disease reaches bone by "
+                "invasion from a contiguous, vascularised soft-tissue mass in the jaw",
+        pushes="the species difference is small for an infiltrate measure; the geometry difference "
+               "pushes this disease's figure UP, because the tumour front in bone here is continuous "
+               "with perfused tissue the effector can already reach",
+        direction=Direction.CEILING,
+        justification=(
+            "RULE 14: the proxy for 'does an immune effector reach the tumour in this compartment' "
+            "is measured immune cell density and effector-to-tumour distance in metastases at that "
+            "compartment, and the outcome of immunotherapy in patients whose disease is there. Both "
+            "are published. Botticelli 2020 (PMID 32353934): BONE metastases are significantly "
+            "associated with poorer overall survival (p = 0.0016) and poorer progression-free "
+            "survival (p = 0.0098) on univariate analysis of patients receiving immunotherapy. "
+            "Conway 2022 (PMID 36096531): T-cell infiltration is significantly LOWER in liver and "
+            "brain metastases than in lung (p = 0.0116) or nodal (p = 0.0252) metastases, T cells "
+            "sit FURTHER from melanoma cells in liver than lung (p = 0.0335), and macrophage density "
+            "is lower in brain than in subcutaneous (p = 0.0105), liver (p = 0.0095) or lung "
+            "(p < 0.0001) metastases. Neither paper stains bone directly, so what transfers is a "
+            "CEILING: there is no basis for crediting a lymphocyte or a 150 kDa antibody with BETTER "
+            "access to mineralised, poorly perfused tissue than a small molecule, which this module "
+            "already holds at 0.3 to 1.0. flag=1.0")),
+    note="CORRECTION, 2026-12-31. This row replaces a BARE LITERAL of 1.0 that credited every immune "
+         "effector with perfect access to tumour inside bone while the small molecules were held to "
+         "0.3-1.0, which is backwards on mechanism and flattered the immune side at the commonest "
+         "hard compartment in this disease -- bone is involved in 43 of 67 dogs (PMID 34392602). The "
+         "literal had no source and no transfer behind it and was found by asking whether any agent "
+         "carries an effect on a compartment its own sources never measured, a check relayed from "
+         "the soft tissue line. The span is deliberately the SAME as the small molecule's rather "
+         "than lower, because the contiguous-invasion geometry here argues upward and 1.0 stays "
+         "reachable. flag=1.0")
+
+LOCAL_FIELD_BONE_ACCESS = ev.Input(
+    name="local_field_access_to_tumour_in_bone",
+    what="fraction of the kill electroporation or heat delivers to tumour inside bone (dimensionless)",
+    dist=ev.uniform(0.2, 0.9), grade=Grade.TRANSFERRED, sources=("32187017", "34392602"),
+    population="67 dogs with primary oral malignant melanoma treated with electrochemotherapy, "
+               "stratified by bone involvement",
+    transfer=Transfer(
+        from_population="the same disease, the same modality, a measured contrast between dogs with "
+                        "and without bone involvement",
+        differs="only the effect SIZE is unpublished; the direction and its significance are not",
+        pushes="down, by a factor the paper does not quantify",
+        direction=Direction.CEILING,
+        justification=(
+            "MEASURED IN THIS DISEASE AND THIS MODALITY, which outranks any transfer: Tellado 2020 "
+            "(PMID 32187017), 67 dogs, reports local response significantly BETTER in tumours "
+            "WITHOUT bone involvement (p = 0.043). So 1.0 is contradicted by the modality's own "
+            "canine trial. The paper publishes the significance and not the effect size, so the "
+            "figure enters as a ceiling below 1.0 rather than as a point. Mechanistically this is "
+            "the expected direction and the reason is physical rather than biological: "
+            "electroporation needs a field across viable cytoplasm and heat needs perfusion to be "
+            "delivered and resisted, and mineralised bone supplies neither. flag=0.9")),
+    note="Replaces a bare literal of 1.0 for the electroporation and hyperthermia effectors at bone. "
+         "The upper end is held at 0.9 rather than 1.0 precisely because the canine trial found a "
+         "significant difference, so equality is excluded by the measurement. flag=0.9")
+
 ACCESS_BY_EFFECTOR: dict[Effector, dict[Barrier, ev.Input | float]] = {
     Effector.T_CELL: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: LYMPHOCYTE_ANYWHERE,
-                      Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: 1.0},
+                      Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: IMMUNE_BONE_ACCESS},
     Effector.NK: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: LYMPHOCYTE_ANYWHERE,
-                  Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: 1.0},
+                  Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: IMMUNE_BONE_ACCESS},
     Effector.MACROPHAGE: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: LYMPHOCYTE_ANYWHERE,
-                          Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: 1.0},
+                          Barrier.BLOOD_OCULAR: LYMPHOCYTE_ANYWHERE, Barrier.BONE: IMMUNE_BONE_ACCESS},
     Effector.ANTIBODY: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: ANTIBODY_BRAIN,
-                        Barrier.BLOOD_OCULAR: ANTIBODY_BRAIN, Barrier.BONE: 1.0},
+                        Barrier.BLOOD_OCULAR: ANTIBODY_BRAIN, Barrier.BONE: IMMUNE_BONE_ACCESS},
     Effector.CYTOTOXIC: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: SMALL_MOLECULE_BRAIN,
                          Barrier.BLOOD_OCULAR: OCULAR_ACCESS, Barrier.BONE: BONE_ACCESS},
     Effector.ALKYLATOR: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: ev.point(1.0),
@@ -286,9 +403,9 @@ ACCESS_BY_EFFECTOR: dict[Effector, dict[Barrier, ev.Input | float]] = {
     Effector.RADIATION: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: 1.0,
                          Barrier.BLOOD_OCULAR: 1.0, Barrier.BONE: 1.0},
     Effector.ELECTROCHEMOTHERAPY: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: 0.0,
-                                   Barrier.BLOOD_OCULAR: 0.0, Barrier.BONE: 1.0},
+                                   Barrier.BLOOD_OCULAR: 0.0, Barrier.BONE: LOCAL_FIELD_BONE_ACCESS},
     Effector.HYPERTHERMIA: {Barrier.NONE: 1.0, Barrier.BLOOD_BRAIN: 0.0,
-                            Barrier.BLOOD_OCULAR: 0.0, Barrier.BONE: 1.0},
+                            Barrier.BLOOD_OCULAR: 0.0, Barrier.BONE: LOCAL_FIELD_BONE_ACCESS},
 }
 """WHY A METABOLIC DEPENDENCY IS 1.0 EVERYWHERE: it is the one mechanism whose agent never has to
 arrive. Depleting a circulating building block the cell cannot make acts in plasma, so a barrier that
@@ -300,14 +417,94 @@ in use here are small, uncharged and brain-penetrant by design."""
 # Kill. Outcome calibration first, because it is measured in this species and this compartment.
 # --------------------------------------------------------------------------------------------
 
+DISTANT_CREDIT = ev.Input(
+    name="distant_credit_for_a_kill_measured_at_the_primary",
+    what="fraction of a primary-measured kill that may be credited at a distant deposit",
+    dist=ev.uniform(0.25, 1.0), grade=Grade.ASSUMED, sources=("27146852", "35338766"),
+    population="no cohort measures this quantity in any species; the range is declared, not derived",
+    note="DECLARED AS A SWEPT UNKNOWN FROM THE START, rather than set to 1 by silence. A kill "
+         "measured where this tumour is bulky and hypoxic is being spent where it is a "
+         "micrometastasis, and no study measures the ratio. The two halves of the quantity push "
+         "OPPOSITE WAYS, which is why no single argument settles it: a micrometastasis is better "
+         "perfused and better oxygenated, so a radiation or drug kill should be DEEPER there, while "
+         "it is also cycling faster, which cuts the time a fixed exposure has to work in. Held as "
+         "ASSUMED and never graded higher, because a range with no cohort behind it is a declared "
+         "prior and not a transfer. Every verdict is required to be reported at half credit as well "
+         "as whole, which is what makes the assumption visible instead of load-bearing in silence.")
+
+HALF_CREDIT = 0.5
+"""The second point every verdict is reported at. Not a scenario: a REQUIREMENT. The bladder line
+halved its distant credit and went from 344 closed cells and 30 open to 166 and 208, with every
+distant site falling to zero while the local sites barely moved -- so a ledger reported at full
+credit alone says almost nothing about the sites that actually kill the dog."""
+
+
+def distant_credit_span(agent: "Agent") -> tuple[float, float]:  # noqa: C901
+    """The credit span this agent's own endpoint supports, which is NOT the same for every agent.
+
+    A blanket discount would be as wrong as no discount. What an endpoint measured after a complete
+    excision counts IS distant failure -- after the primary is out, what recurs is nodal or distant --
+    so a disease-free interval from that setting needs no distant discount for the question of
+    whether the agent acts away from the mouth. A local response rate needs the full sweep. This is
+    the distinction the bladder line's own diagnosis implies and it is cheaper to encode than to
+    re-derive.
+    """
+    if not agent.reaches(Compartment.DISTANT):
+        return (0.0, 0.0)
+    if agent.measured_at is MeasuredAt.MEASURABLE_DISTANT_DISEASE:
+        return (1.0, 1.0)
+    if agent.measured_at is MeasuredAt.LOCOREGIONAL_AFTER_EXCISION:
+        return (0.6, 1.0)
+    if agent.measured_at is MeasuredAt.NOT_A_TUMOUR_ENDPOINT:
+        return (0.0, 0.0)
+    return (0.25, 1.0)
+
+
+def the_vaccine_is_the_sharpest_case() -> dict[str, object]:
+    """Worked, because the relayed note names it and the answer is not the obvious one.
+
+    The CSPG4 vaccine's evidence is survival and disease-free interval in dogs that had
+    curative-intent excision -- dogs with locoregional control. Read quickly that is 'survival in
+    dogs whose primary was handled', i.e. no measured kill at a lung deposit, and the kill should be
+    discounted hard at distant sites. Read properly it is the opposite: ONCE THE PRIMARY IS EXCISED,
+    THE EVENT THE DISEASE-FREE INTERVAL COUNTS IS LARGELY DISTANT OR NODAL RECURRENCE, because the
+    tumour that would have progressed locally is gone. 15 of 19 dogs treated by surgery alone develop
+    lung metastasis (PMID 27146852), so that is what the interval is measuring.
+
+    So the vaccine keeps most of its distant credit and the HYPERTHERMIA, ELECTROCHEMOTHERAPY and
+    radiation rows lose most of theirs, which is the reverse of the first guess. What the vaccine
+    does lose is separate and is handled by `kill_from_a_delay`: its course stops at about two years.
+    """
+    return {
+        "endpoint": "disease-free interval 324 vs 232 days and median survival 1333 vs 470 days "
+                    "after curative-intent excision (Giacobino 2021, PMID 33751759)",
+        "credit_span": distant_credit_span(AGENT_BY_KEY["cspg4_electrovaccination"]),
+        "why_not_a_hard_discount": (
+            "After a complete excision the primary is not there to recur, so the interval is counting "
+            "the distant and nodal failure this disease is lost to."),
+        "what_it_does_lose": "the rate reading of its time ratio, because the course stops at two years",
+        "the_agents_that_lose_most_instead": [
+            a.key for a in all_agents() if a.measured_at is MeasuredAt.PRIMARY_LESION],
+    }
+
+
 def kill_from_time_ratio(rng: np.random.Generator, n: int, ratio: np.ndarray | float,
                          stage: gr.Stage | None = None) -> np.ndarray:
-    """A continuous kill rate implied by a measured multiplication of time to progression.
+    """THE RATE READING of a measured time ratio, and a CEILING rather than an estimate.
 
     If a tumour grows at g and a treatment kills continuously at k < g, the net rate is g - k and the
     time to reach any given size is multiplied by T = g / (g - k). Inverting, k = g * (1 - 1/T). The
     growth bar is drawn from `oral_growth`, so a kill derived this way MOVES when the bar moves and
     can never be read as an independent measurement of the drug.
+
+    WHY THIS IS A CEILING AND NOT THE ANSWER. The inversion assumes the treatment goes on acting for
+    the whole horizon the verdict is about. Nothing in this catalogue does. The vaccine course runs
+    about two years, the chemotherapy four to six cycles, the checkpoint antibody a few months; the
+    question is ten years. POSTPONING AN EVENT IS NOT PREVENTING IT, and over a horizon much longer
+    than the interval the ratio was measured over, a rate compounds while a delay does not. Use
+    `kill_from_a_delay` for an agent that stops, and `sustained_kill_is_admissible` to decide which
+    reading an agent's own schedule supports. Relayed from the soft tissue line, which reversed one
+    of its own verdicts on exactly this conversion.
     """
     ratio = np.asarray(ratio, dtype=float)
     if np.any(ratio < 1.0):
@@ -315,6 +512,129 @@ def kill_from_time_ratio(rng: np.random.Generator, n: int, ratio: np.ndarray | f
     g = (gr.pooled_growth_draws(rng, n) if stage is None
          else gr.pooled_growth_draws(rng, n) * gr.bar_for_stage(stage, n=1000)["scale_against_the_pooled_bar"])
     return g * (1.0 - 1.0 / ratio)
+
+
+def kill_from_a_delay(rng: np.random.Generator, n: int, ratio: np.ndarray | float,
+                      observed_interval_days: float, horizon_days: float,
+                      stage: gr.Stage | None = None) -> np.ndarray:
+    """THE SHIFT READING: the same measurement read as a fixed postponement, which is the
+    conservative half of the conversion and the half a finite course supports.
+
+    A treatment given for a fixed period and then stopped buys a delay of
+    `(T - 1) * observed_interval_days` and no change in the rate afterwards. Averaged over a horizon
+    H, that is equivalent to a sustained kill of `g * (T - 1) * t_obs / H`, which SHRINKS as the
+    horizon lengthens -- correctly, because the agent is not there for most of it.
+
+    The arithmetic matters on this line. The CSPG4 vaccine lengthened the disease-free interval from
+    232 to 324 days (Giacobino 2021, PMID 33751759), T = 1.40 over t_obs = 232 days. Read as a rate
+    that is 0.0135/day against a pooled bar of 0.047. Read as a delay over ten years it is
+    0.047 * 0.40 * 232 / 3650 = 0.0012/day, about one ninth. Over the two years the course actually
+    runs it is 0.0060/day. The three numbers are the same measurement under three horizons, and the
+    one the verdict needs is the one that matches the question being asked.
+    """
+    ratio = np.asarray(ratio, dtype=float)
+    if np.any(ratio < 1.0):
+        raise AgentError("a time ratio below 1 is a treatment that shortens time to progression")
+    if horizon_days <= 0 or observed_interval_days <= 0:
+        raise AgentError("a horizon and an observed interval must both be positive")
+    g = (gr.pooled_growth_draws(rng, n) if stage is None
+         else gr.pooled_growth_draws(rng, n) * gr.bar_for_stage(stage, n=1000)["scale_against_the_pooled_bar"])
+    return g * (ratio - 1.0) * observed_interval_days / horizon_days
+
+
+def sustained_kill_is_admissible(agent: "Agent", horizon_days: float) -> bool:
+    """Does this agent's own schedule support reading its time ratio as a RATE over this horizon?
+
+    Only if the agent is still being given at the end of it. Anything else gets the shift reading.
+    """
+    return agent.dosing_days is not None and agent.dosing_days >= horizon_days
+
+
+def conservative_kill_from_time_ratio(rng: np.random.Generator, n: int,
+                                      ratio: np.ndarray | float, observed_interval_days: float,
+                                      horizon_days: float, stage: gr.Stage | None = None
+                                      ) -> np.ndarray:
+    """The lower of the two readings, draw by draw.
+
+    NEITHER READING IS UNIFORMLY LOWER, and pretending otherwise would be the same error in the other
+    direction. Setting them equal, g*(T-1)*t/H = g*(1 - 1/T), gives a crossover at H = T * t_obs: out
+    beyond that the delay reading is the smaller one, and inside it the rate reading is. For the
+    vaccine, T = 1.40 over t_obs = 232 days, the crossover falls at 325 days, so the delay reading is
+    the conservative one at every horizon this project cares about and the rate reading is the
+    conservative one only inside the first eleven months. The minimum is taken rather than one of them
+    being chosen, because the choice is a modelling decision with a margin attached.
+    """
+    rate = kill_from_time_ratio(rng, n, ratio, stage=stage)
+    shift = kill_from_a_delay(rng, n, ratio, observed_interval_days, horizon_days, stage=stage)
+    return np.minimum(rate, shift)
+
+
+def crossover_horizon_days(ratio: float, observed_interval_days: float) -> float:
+    """Where the delay reading becomes the lower of the two: H = T * t_obs."""
+    return float(ratio) * float(observed_interval_days)
+
+
+def nothing_is_still_being_given_at_ten_years() -> dict[str, object]:
+    """THE STRUCTURAL FINDING OF THIS CATALOGUE, and it is not about any one drug.
+
+    Of 29 agents, exactly one is still being given at ten years -- a COX-2 inhibitor taken
+    continuously -- and its readout is TARGET_PRESENCE, so it carries no kill at all. Every agent
+    that carries a kill rate stops: the chemotherapy after four to six cycles, the checkpoint
+    antibody after about four months, the macrophage activator after eight weeks, the vaccines after
+    about two years. Twenty agents publish no schedule at all and are held to the delay reading for
+    that reason.
+
+    SO THE TEN-YEAR QUESTION IS NOT 'IS THE KILL DEEP ENOUGH', IT IS 'DOES THE TUMOUR GO EXTINCT
+    INSIDE THE WINDOW THE AGENTS ARE ACTUALLY GIVEN'. After that window nothing is acting, and a
+    surviving clone regrows at the untreated rate. The spleen line reached the same conclusion from
+    the other side -- its whole-course toxicity limit forbids any ten-year holding plan, so a path
+    must clear and STOP -- and arriving at it independently from the efficacy side is the reason to
+    believe it rather than a coincidence worth noting.
+    """
+    agents = all_agents()
+    still_dosing = [a.key for a in agents if sustained_kill_is_admissible(a, 3650.0)]
+    carry_a_kill = [a.key for a in agents
+                    if a.kill_per_day is not None or a.time_ratio is not None]
+    return {
+        "agents": len(agents),
+        "still_being_given_at_ten_years": still_dosing,
+        "of_those_that_carry_a_kill_rate": sorted(set(still_dosing) & set(carry_a_kill)),
+        "no_published_schedule_so_held_to_the_delay_reading": sum(
+            1 for a in agents if a.dosing_days is None),
+        "longest_schedule_that_carries_a_kill_days": max(
+            (a.dosing_days for a in agents
+             if a.dosing_days is not None and a.key in carry_a_kill), default=None),
+        "what_it_means": (
+            "The window is about two years, set by the vaccine courses. A programme closes only if "
+            "the tumour is driven to extinction inside it; a programme that holds the tumour is not "
+            "a ten-year programme, whatever its margin reads."),
+    }
+
+
+def the_two_readings(rng: np.random.Generator, n: int, ratio: np.ndarray | float,
+                     observed_interval_days: float, horizon_days: float,
+                     stage: gr.Stage | None = None) -> dict[str, object]:
+    """Both readings side by side, NAMED rather than unified.
+
+    Unifying them means deciding which consumer is right, which is a modelling decision with a margin
+    attached and not a typo. The span between them is reported, and the closure engine is required to
+    hold at the conservative end.
+    """
+    rate = kill_from_time_ratio(rng, n, ratio, stage=stage)
+    shift = kill_from_a_delay(rng, n, ratio, observed_interval_days, horizon_days, stage=stage)
+    return {
+        "rate_reading_per_day": float(np.median(rate)),
+        "shift_reading_per_day": float(np.median(shift)),
+        "ratio_between_them": float(np.median(rate) / np.median(shift)) if np.median(shift) > 0 else float("inf"),
+        "horizon_days": horizon_days,
+        "observed_interval_days": observed_interval_days,
+        "which_one_the_verdict_uses": (
+            "the shift reading, unless the agent is still being given at the end of the horizon"),
+        "why": (
+            "The rate reading assumes the agent acts for the whole horizon. On a ten-year question "
+            "that assumption is false for every agent in this catalogue, and it is where most of a "
+            "delaying drug's claimed effect comes from."),
+    }
 
 
 RADIATION_LOG_KILL = ev.Input(
@@ -591,6 +911,17 @@ class Agent:
     kill_per_day: ev.Input | None = None
     total_log10_kill: ev.Input | None = None
     responder_fraction: ev.Input | None = None
+    delivery: Delivery = Delivery.SYSTEMIC
+    """Where the operator puts it. Defaults to systemic, and every local agent states otherwise."""
+    measured_at: MeasuredAt | None = None
+    """Where the endpoint behind this agent's number was measured. Required wherever a quantity is
+    set. Decides the agent's distant credit, which is swept rather than assumed."""
+    dosing_days: float | None = None
+    """How long the agent is actually GIVEN, from the schedule its own trial used. None means the
+    schedule was not published, and None is the conservative case: without it the agent cannot claim
+    the rate reading of a time ratio over any horizon, only the shift reading. An agent whose effect
+    is a single total log-kill (an operation, a radiation course) leaves this None because the
+    question does not arise."""
     readout: Readout | None = None
     """What the agent's headline number counted. Required wherever a quantity is set, and checked
     against `supports_closure`: an agent whose only evidence is a RESPONSE readout may calibrate a
@@ -622,6 +953,10 @@ class Agent:
         for q in quantities:
             if q is not None and q.grade is Grade.ASSUMED:
                 raise AgentError(f"{self.key}: {q.name} is assumed and cannot carry a closure")
+        if self.measured_at is None:
+            raise AgentError(
+                f"{self.key}: say WHERE the endpoint was measured. A kill measured at the primary "
+                f"and spent at a lung deposit is this line's most load-bearing assumption")
         if self.readout is None:
             raise AgentError(
                 f"{self.key}: no readout. A response rate and a cleared site are different facts and "
@@ -635,6 +970,10 @@ class Agent:
             raise AgentError(f"{self.key}: a theoretical agent never enters the catalogue")
         if not self.sources:
             raise AgentError(f"{self.key}: no source")
+
+    def reaches(self, compartment: Compartment) -> bool:
+        """Can this agent act in this compartment at all, before any barrier is considered?"""
+        return compartment in REACHES[self.delivery]
 
     @property
     def supports_closure(self) -> bool:
@@ -663,6 +1002,8 @@ class Agent:
 _AGENTS: tuple[Agent, ...] = (
     Agent("wide_excision", "wide surgical excision of the primary, with bone margins",
           ModalityClass.SURGERY, Tier.EXISTS_TODAY, (Effector.SURGERY,),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.DISEASE_FREE,
           total_log10_kill=SURGERY_LOG_KILL, local_only=True,
           charged_as="wide excision of the primary", sources=("25406707", "25075823", "1369522", "1413465"),
@@ -670,6 +1011,8 @@ _AGENTS: tuple[Agent, ...] = (
                "so the operation's own failure rate is carried as the margin-residual escape route."),
     Agent("neck_dissection", "bilateral cervical lymph node dissection",
           ModalityClass.SURGERY, Tier.EXISTS_TODAY, (Effector.SURGERY,),
+          delivery=Delivery.LOCOREGIONAL,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.DISEASE_FREE,
           total_log10_kill=SURGERY_LOG_KILL, local_only=True,
           charged_as="wide excision of the primary", sources=("40786979", "35014552", "31431132", "8581548"),
@@ -679,6 +1022,8 @@ _AGENTS: tuple[Agent, ...] = (
                "dissection leaves the other side of a compartment the knife could have reached."),
     Agent("radiotherapy_6x6", "hypofractionated radiotherapy, about 6 Gy x 6",
           ModalityClass.RADIATION, Tier.EXISTS_TODAY, (Effector.RADIATION,),
+          delivery=Delivery.LOCOREGIONAL,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.DISEASE_FREE,
           total_log10_kill=RADIATION_LOG_KILL, local_only=True,
           charged_as="radiotherapy 6 Gy x 6", sources=("35338766", "12564733", "19754777", "39478420"),
@@ -688,6 +1033,8 @@ _AGENTS: tuple[Agent, ...] = (
                "is the measured mechanism behind the hypoxia escape route."),
     Agent("hyperthermia_with_radiation", "microwave hyperthermia as a radiation adjunct",
           ModalityClass.HYPERTHERMIA, Tier.EXISTS_TODAY, (Effector.HYPERTHERMIA,),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.RESPONSE,
           responder_fraction=HYPERTHERMIA_COMPLETE_RESPONSE, local_only=True,
           charged_as="radiotherapy 6 Gy x 6", sources=("3836269", "3385227"),
@@ -696,6 +1043,8 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("electrochemotherapy", "electroporation-assisted intratumoral bleomycin",
           ModalityClass.ELECTROPORATION, Tier.EXISTS_TODAY,
           (Effector.ELECTROCHEMOTHERAPY,), supplies_links=(Link.PRIMING,),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.RESPONSE,
           responder_fraction=ELECTROCHEMOTHERAPY_RESPONSE_BY_STAGE, local_only=True,
           charged_as="electrochemotherapy", sources=("32187017", "16432452", "42785358", "30453179"),
@@ -705,6 +1054,8 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("il12_gene_electrotransfer", "gene electrotransfer of canine interleukin-12, with IL-2",
           ModalityClass.CYTOKINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.NK), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.DISEASE_FREE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
           charged_as="electrochemotherapy", sources=("37376422", "30453179", "20150931", "38980919"),
@@ -713,6 +1064,8 @@ _AGENTS: tuple[Agent, ...] = (
                "survival were the same, which is the shape of a systemic effect on top of a local one."),
     Agent("carboplatin", "carboplatin, concurrent with radiotherapy",
           ModalityClass.CYTOTOXIC, Tier.EXISTS_TODAY, (Effector.CYTOTOXIC,),
+          dosing_days=105.0,  # 4 to 6 cycles at 21-day intervals
+          measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.DISEASE_FREE,
           time_ratio=ev.Input(
               "carboplatin_adjuvant_time_ratio",
@@ -734,6 +1087,8 @@ _AGENTS: tuple[Agent, ...] = (
           sources=("22737988", "22913610", "38562982", "19175716")),
     Agent("temozolomide", "oral temozolomide after a radiation course",
           ModalityClass.ALKYLATOR, Tier.EXISTS_TODAY, (Effector.ALKYLATOR,),
+          dosing_days=140.0,  # 5 consecutive days every 28, for about five cycles after radiation
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.DISEASE_FREE,
           time_ratio=TEMOZOLOMIDE_TIME_RATIO, charged_as="temozolomide",
           sources=("25382434", "32510792"),
@@ -743,6 +1098,8 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("anti_pd1_antibody", "caninised anti-PD-1 antibody",
           ModalityClass.CHECKPOINT, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.ANTIBODY), supplies_links=(Link.RELEASE,),
+          dosing_days=112.0,  # every 2 weeks, median 4 months on study
+          measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
           charged_as="caninised anti-PD-1 antibody",
@@ -752,6 +1109,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("anti_ctla4_antibody", "caninised anti-CTLA-4 antibody, with the anti-PD-L1 antibody",
           ModalityClass.CHECKPOINT, Tier.EXISTS_TODAY,
           (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.RELEASE),
+          measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
           charged_as="caninised anti-PD-1 antibody",
@@ -765,7 +1123,10 @@ _AGENTS: tuple[Agent, ...] = (
                "antibody's alone, and no canine combination safety count exists yet."),
     Agent("toceranib", "toceranib phosphate",
           ModalityClass.ANTIANGIOGENIC, Tier.EXISTS_TODAY,
-          (Effector.ANTIANGIOGENIC,), readout=Readout.RESPONSE,
+          (Effector.ANTIANGIOGENIC,),
+          dosing_days=365.0,  # continuous oral, Monday-Wednesday-Friday, while tolerated
+          measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
+          readout=Readout.RESPONSE,
           responder_fraction=ANTIANGIOGENIC_RESPONDER_FRACTION,
           charged_as="carboplatin with concurrent radiotherapy",
           sources=("22303814", "28799187", "31403867", "35193932", "42594052", "41663345"),
@@ -778,6 +1139,8 @@ _AGENTS: tuple[Agent, ...] = (
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.ANTIBODY),
           supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          dosing_days=730.0,  # every 2 weeks for 4 doses then monthly, run to about 2 years
+          measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.DISEASE_FREE,
           time_ratio=CSPG4_VACCINE_TIME_RATIO, charged_as="electrochemotherapy",
           sources=("27146852", "24874834", "35580930", "40059815", "34392602", "40786979"),
@@ -787,6 +1150,8 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("tyrosinase_dna_vaccine", "xenogeneic tyrosinase DNA vaccine",
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          dosing_days=730.0,  # 4 doses at 2-week intervals then 6-monthly boosters
+          measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.SURVIVAL,
           time_ratio=ev.Input(
               "tyrosinase_vaccine_time_ratio",
@@ -812,6 +1177,8 @@ _AGENTS: tuple[Agent, ...] = (
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.NK, Effector.MACROPHAGE),
           supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.IFN_RESPONSE, Link.TRAFFICKING),
+          dosing_days=730.0,  # weekly then monthly for 2 years
+          measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.CLEARANCE,
           responder_fraction=CYTOKINE_VACCINE_LOCAL_CONTROL, charged_as="electrochemotherapy",
           sources=("42021669", "30858538", "25762364", "23059870"),
@@ -822,6 +1189,8 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("adcd40l", "intratumoral adenoviral CD40 ligand",
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.ANTIBODY), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "adcd40l_objective_response_fraction",
@@ -837,6 +1206,8 @@ _AGENTS: tuple[Agent, ...] = (
           sources=("34368282", "23799414", "18391758")),
     Agent("l_mtp_pe", "liposomal muramyl tripeptide phosphatidylethanolamine",
           ModalityClass.MACROPHAGE_ACTIVATOR, Tier.EXISTS_TODAY, (Effector.MACROPHAGE,),
+          dosing_days=56.0,  # twice weekly for 8 weeks
+          measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.SURVIVAL,
           responder_fraction=MACROPHAGE_ACTIVATOR_STAGE_I_ONLY,
           charged_as="caninised anti-PD-1 antibody", sources=("10632367",),
@@ -846,6 +1217,8 @@ _AGENTS: tuple[Agent, ...] = (
                                          "intratumorally after a radiation fraction",
           ModalityClass.CYTOKINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.NK), supplies_links=(Link.PRIMING, Link.TRAFFICKING),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "anchored_cytokine_locoregional_response_fraction",
@@ -861,6 +1234,7 @@ _AGENTS: tuple[Agent, ...] = (
           charged_as="radiotherapy 6 Gy x 6", sources=("38980919", "38768442", "26091536")),
     Agent("inhaled_il15", "inhaled recombinant interleukin-15, for pulmonary deposits only",
           ModalityClass.CYTOKINE, Tier.EXISTS_TODAY, (Effector.NK, Effector.T_CELL),
+          measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "inhaled_il15_pulmonary_response_fraction",
@@ -877,6 +1251,8 @@ _AGENTS: tuple[Agent, ...] = (
           local_only=True, charged_as="caninised anti-PD-1 antibody", sources=("35680383",)),
     Agent("cox2_inhibitor", "a cyclooxygenase-2 inhibitor",
           ModalityClass.COX2, Tier.EXISTS_TODAY, (Effector.ANTIANGIOGENIC,),
+          dosing_days=3650.0,  # continuous oral for life
+          measured_at=MeasuredAt.NOT_A_TUMOUR_ENDPOINT,
           readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "cox2_positive_fraction",
@@ -898,6 +1274,7 @@ _AGENTS: tuple[Agent, ...] = (
           ModalityClass.BISPECIFIC, Tier.NEAR_FUTURE,
           (Effector.T_CELL,),
           supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.MHC_I, Link.TRAFFICKING),
+          measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           kill_per_day=BISPECIFIC_ENGAGER_KILL,
           path_to_the_dog="Three demonstrated parts and one construct to assemble. A T-cell-engaging "
@@ -918,6 +1295,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("cspg4_car_t", "autologous CSPG4-directed chimeric antigen receptor T cells",
           ModalityClass.CELL_THERAPY, Tier.NEAR_FUTURE,
           (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.MHC_I),
+          measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           kill_per_day=BISPECIFIC_ENGAGER_KILL,
           path_to_the_dog="Canine CAR T cells have been made and given: anti-HER2 chimeric antigen "
@@ -934,6 +1312,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("podoplanin_adc", "an antibody-drug conjugate against podoplanin",
           ModalityClass.ADC, Tier.NEAR_FUTURE,
           (Effector.ANTIBODY, Effector.CYTOTOXIC),
+          measured_at=MeasuredAt.NOT_A_TUMOUR_ENDPOINT,
           readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "podoplanin_positive_fraction_this_disease",
@@ -962,6 +1341,8 @@ _AGENTS: tuple[Agent, ...] = (
           charged_as="", sources=("32182186",)),
     Agent("boron_neutron_capture", "boron neutron capture therapy",
           ModalityClass.RADIATION, Tier.NEAR_FUTURE, (Effector.RADIATION,),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.DISEASE_FREE,
           total_log10_kill=RADIATION_LOG_KILL, local_only=True,
           path_to_the_dog="Thirty-three dogs of this disease have been treated with neutron capture "
@@ -979,6 +1360,7 @@ _AGENTS: tuple[Agent, ...] = (
                "guess at one. Its kill is entered as the photon figure, which UNDERSTATES it."),
     Agent("mek_inhibitor", "a MEK inhibitor",
           ModalityClass.TARGETED_SMALL_MOLECULE, Tier.NEAR_FUTURE, (Effector.MAPK_INHIBITOR,),
+          measured_at=MeasuredAt.NOT_A_TUMOUR_ENDPOINT,
           readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "mapk_driver_fraction_this_disease",
@@ -1012,6 +1394,7 @@ _AGENTS: tuple[Agent, ...] = (
                "D2 response was measured in the same canine lines that showed the sensitivity."),
     Agent("cdk46_inhibitor", "a CDK4/6 inhibitor, given with the MEK inhibitor",
           ModalityClass.TARGETED_SMALL_MOLECULE, Tier.NEAR_FUTURE, (Effector.CDK46_INHIBITOR,),
+          measured_at=MeasuredAt.NOT_A_TUMOUR_ENDPOINT,
           readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "cyclin_d2_compensation_fraction",
@@ -1042,6 +1425,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("metabolic_depletion", "depletion of a circulating amino acid this tumour cannot make, or "
                                   "blockade of its transporter",
           ModalityClass.METABOLIC, Tier.NEAR_FUTURE, (Effector.METABOLIC,),
+          measured_at=MeasuredAt.NOT_A_TUMOUR_ENDPOINT,
           readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
               "lat1_dependence_fraction",
@@ -1075,6 +1459,8 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("intratumoral_viral_nanoparticle", "intratumoral plant viral nanoparticles",
           ModalityClass.ONCOLYTIC, Tier.NEAR_FUTURE,
           (Effector.MACROPHAGE, Effector.NK), supplies_links=(Link.PRIMING,),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "viral_nanoparticle_response_fraction",
@@ -1098,6 +1484,7 @@ _AGENTS: tuple[Agent, ...] = (
                              "tumour-binding antibody",
           ModalityClass.PHAGOCYTE_CHECKPOINT, Tier.NEAR_FUTURE,
           (Effector.MACROPHAGE, Effector.ANTIBODY), supplies_links=(Link.EXECUTION,),
+          measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           responder_fraction=ev.Input(
               "cd47_blockade_phagocytosis_restoration",
@@ -1167,6 +1554,8 @@ _AGENTS: tuple[Agent, ...] = (
                                            "an immunomodulator",
           ModalityClass.RADIONUCLIDE, Tier.NEAR_FUTURE,
           (Effector.RADIATION, Effector.T_CELL), supplies_links=(Link.PRIMING,),
+          delivery=Delivery.LOCAL_AT_THE_PRIMARY,
+          measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.RESPONSE,
           total_log10_kill=ev.Input(
               "radionuclide_in_situ_log10_kill",
@@ -1468,4 +1857,37 @@ def inputs_that_only_ever_run_against_the_programme() -> dict[str, str]:
             "Three of the six above are genuinely one-directional. None is a bare literal: each has "
             "either a published anchor or a stated mechanism. The audit is kept because the defect "
             "it looks for is invisible by construction, not because it found one here."),
+    }
+
+
+AGENT_BY_KEY: dict[str, Agent] = {a.key: a for a in _AGENTS}
+
+
+def credit_audit() -> dict[str, object]:
+    """Every agent's distant credit span, and what the ledger must be reported at.
+
+    Read this before any closure claim about a distant site. The point is not the numbers, it is that
+    the quantity is DECLARED: before this audit existed the credit was 1.0 by silence everywhere.
+    """
+    spans = {a.key: distant_credit_span(a) for a in all_agents()}
+    full = [k for k, s in spans.items() if s == (1.0, 1.0)]
+    swept = {k: s for k, s in spans.items() if s[0] < s[1]}
+    # TWO REASONS FOR ZERO CREDIT, AND THEY ARE NOT THE SAME CLAIM. One says the treatment is not
+    # there; the other says the number is not an effect. Reporting them as one list would be the
+    # bundling fault this project keeps finding, one level up.
+    not_there = sorted(a.key for a in all_agents() if not a.reaches(Compartment.DISTANT))
+    not_an_effect = sorted(a.key for a in all_agents()
+                           if a.reaches(Compartment.DISTANT)
+                           and a.measured_at is MeasuredAt.NOT_A_TUMOUR_ENDPOINT)
+    return {
+        "full_credit_because_measured_in_distant_disease": sorted(full),
+        "swept_credit": {k: list(v) for k, v in sorted(swept.items())},
+        "no_credit_because_the_treatment_is_not_there": not_there,
+        "no_credit_because_the_number_is_not_an_effect": not_an_effect,
+        "report_every_verdict_at": [1.0, HALF_CREDIT],
+        "the_quantity_itself": DISTANT_CREDIT.name,
+        "which_sites_this_decides": (
+            "lung above all, then liver, spleen, kidney, adrenal, heart, abdominal nodes, "
+            "appendicular skeleton, skin and abdominal wall: 10 of the 36 occupied rows, and the "
+            "ones this disease is actually lost to."),
     }

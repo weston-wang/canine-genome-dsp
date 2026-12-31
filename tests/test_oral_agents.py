@@ -84,6 +84,7 @@ def test_an_assumed_kill_cannot_carry_a_closure():
     with pytest.raises(ag.AgentError, match="assumed"):
         ag.Agent("guess", "an agent with an assumed rate", ag.ModalityClass.ONCOLYTIC,
                  ag.Tier.EXISTS_TODAY, (Effector.T_CELL,), readout=ag.Readout.RESPONSE,
+                 measured_at=ag.MeasuredAt.MEASURABLE_DISTANT_DISEASE,
                  kill_per_day=bad, sources=("42247661",))
 
 
@@ -91,6 +92,7 @@ def test_a_near_future_agent_must_state_its_path_to_the_dog():
     with pytest.raises(ag.AgentError, match="path to the dog"):
         ag.Agent("someday", "a near-future agent with no path", ag.ModalityClass.BISPECIFIC,
                  ag.Tier.NEAR_FUTURE, (Effector.T_CELL,), readout=ag.Readout.RESPONSE,
+                 measured_at=ag.MeasuredAt.MEASURABLE_DISTANT_DISEASE,
                  kill_per_day=ag.BISPECIFIC_ENGAGER_KILL, sources=("34497115",))
     for a in ag.by_tier(ag.Tier.NEAR_FUTURE):
         assert len(a.path_to_the_dog) > 100, a.key
@@ -259,6 +261,7 @@ def test_a_kill_quantity_on_a_target_presence_readout_raises():
         ag.Agent("planted_presence_kill", "planted", ag.ModalityClass.TARGETED_SMALL_MOLECULE,
                  ag.Tier.EXISTS_TODAY, (ag.Effector.MAPK_INHIBITOR,),
                  readout=ag.Readout.TARGET_PRESENCE,
+                 measured_at=ag.MeasuredAt.NOT_A_TUMOUR_ENDPOINT,
                  total_log10_kill=ag.RADIATION_LOG_KILL, sources=("22303814",))
 
 
@@ -266,6 +269,7 @@ def test_an_agent_with_no_readout_raises():
     with pytest.raises(ag.AgentError, match="no readout"):
         ag.Agent("planted_no_readout", "planted", ag.ModalityClass.CYTOTOXIC,
                  ag.Tier.EXISTS_TODAY, (ag.Effector.CYTOTOXIC,),
+                 measured_at=ag.MeasuredAt.PRIMARY_LESION,
                  time_ratio=ag.TEMOZOLOMIDE_TIME_RATIO, sources=("22303814",))
 
 
@@ -299,3 +303,118 @@ def test_the_conservative_direction_audit_covers_the_one_way_inputs():
     assert "class_at_mtd_per_cycle" in a
     for key, reason in a.items():
         assert len(reason) > 80, key
+
+
+# ---------------------------------------------------------------------------
+# A delay is not a cure, and a kill measured at the mouth is not a kill in the lung.
+# ---------------------------------------------------------------------------
+
+def test_every_agent_says_where_its_endpoint_was_measured():
+    for a in ag.all_agents():
+        assert a.measured_at is not None, a.key
+
+
+def test_an_agent_with_no_measurement_site_raises():
+    with pytest.raises(ag.AgentError, match="WHERE the endpoint was measured"):
+        ag.Agent("planted_nowhere", "planted", ag.ModalityClass.CYTOTOXIC, ag.Tier.EXISTS_TODAY,
+                 (Effector.CYTOTOXIC,), readout=ag.Readout.RESPONSE,
+                 time_ratio=ag.TEMOZOLOMIDE_TIME_RATIO, sources=("22303814",))
+
+
+def test_a_local_modality_cannot_act_at_a_distant_site():
+    # A lung deposit has no barrier, so only the delivery axis stops an operation reaching it.
+    for key in ("wide_excision", "electrochemotherapy", "hyperthermia_with_radiation",
+                "intratumoral_viral_nanoparticle", "boron_neutron_capture"):
+        a = ag.AGENT_BY_KEY[key]
+        assert not a.reaches(ag.Compartment.DISTANT), key
+        assert not a.reaches(ag.Compartment.SANCTUARY), key
+        assert a.reaches(ag.Compartment.PRIMARY), key
+        assert ag.distant_credit_span(a) == (0.0, 0.0), key
+
+
+def test_a_locoregional_modality_reaches_the_nodes_and_stops():
+    for key in ("neck_dissection", "radiotherapy_6x6"):
+        a = ag.AGENT_BY_KEY[key]
+        assert a.reaches(ag.Compartment.REGIONAL), key
+        assert not a.reaches(ag.Compartment.DISTANT), key
+
+
+def test_a_systemic_agent_reaches_every_compartment_before_barriers():
+    a = ag.AGENT_BY_KEY["carboplatin"]
+    for c in ag.Compartment:
+        assert a.reaches(c), c
+
+
+def test_the_credit_audit_keeps_the_two_reasons_for_zero_credit_apart():
+    c = ag.credit_audit()
+    not_there = set(c["no_credit_because_the_treatment_is_not_there"])
+    not_an_effect = set(c["no_credit_because_the_number_is_not_an_effect"])
+    assert not_there and not_an_effect
+    assert not not_there & not_an_effect
+
+
+def test_every_verdict_must_be_reported_at_half_credit_too():
+    assert ag.HALF_CREDIT == 0.5
+    assert ag.credit_audit()["report_every_verdict_at"] == [1.0, 0.5]
+
+
+def test_the_distant_credit_is_declared_and_graded_assumed():
+    # A range with no cohort behind it is a declared prior, never a transfer.
+    assert ag.DISTANT_CREDIT.grade is ag.Grade.ASSUMED
+    lo, hi = ag.DISTANT_CREDIT.dist.interval(0.999)
+    assert lo >= 0.25 - 1e-9 and hi <= 1.0 + 1e-9
+
+
+def test_the_delay_reading_is_lower_than_the_rate_reading_beyond_the_crossover():
+    rng = np.random.default_rng(3)
+    t_obs, ratio = 232.0, 1.40
+    cross = ag.crossover_horizon_days(ratio, t_obs)
+    assert 300.0 < cross < 350.0
+    beyond = ag.the_two_readings(rng, 20000, ratio, t_obs, cross * 3.0)
+    assert beyond["shift_reading_per_day"] < beyond["rate_reading_per_day"]
+    inside = ag.the_two_readings(rng, 20000, ratio, t_obs, cross / 2.0)
+    assert inside["shift_reading_per_day"] > inside["rate_reading_per_day"]
+
+
+def test_the_conservative_kill_is_the_lower_of_the_two_readings():
+    rng = np.random.default_rng(5)
+    cons = ag.conservative_kill_from_time_ratio(rng, 5000, 1.40, 232.0, 3650.0)
+    rate = ag.kill_from_time_ratio(np.random.default_rng(5), 5000, 1.40)
+    assert float(np.median(cons)) < float(np.median(rate))
+
+
+def test_only_a_continuously_dosed_agent_may_claim_the_rate_reading_at_ten_years():
+    r = ag.nothing_is_still_being_given_at_ten_years()
+    assert r["of_those_that_carry_a_kill_rate"] == []
+    assert r["longest_schedule_that_carries_a_kill_days"] == 730.0
+
+
+def test_an_unpublished_schedule_defaults_to_the_conservative_reading():
+    for a in ag.all_agents():
+        if a.dosing_days is None:
+            assert not ag.sustained_kill_is_admissible(a, 1.0)
+
+
+def test_immune_access_to_bone_is_no_longer_a_bare_literal():
+    from canine_dsp.oral_sites import Barrier
+    for e in (Effector.T_CELL, Effector.NK, Effector.MACROPHAGE, Effector.ANTIBODY):
+        a = ag.ACCESS_BY_EFFECTOR[e][Barrier.BONE]
+        assert isinstance(a, ag.ev.Input), e
+        assert a.grade is ag.Grade.TRANSFERRED
+        assert a.transfer is not None
+
+
+def test_no_immune_effector_reaches_bone_better_than_a_small_molecule():
+    from canine_dsp.oral_sites import Barrier
+    small = ag.ACCESS_BY_EFFECTOR[Effector.CYTOTOXIC][Barrier.BONE]
+    for e in (Effector.T_CELL, Effector.ANTIBODY):
+        a = ag.ACCESS_BY_EFFECTOR[e][Barrier.BONE]
+        assert a.central <= small.central + 1e-9, e
+
+
+def test_the_local_field_cannot_reach_bone_at_full_strength():
+    # Tellado 2020 measured local response significantly worse WITH bone involvement, p = 0.043.
+    from canine_dsp.oral_sites import Barrier
+    a = ag.ACCESS_BY_EFFECTOR[Effector.ELECTROCHEMOTHERAPY][Barrier.BONE]
+    assert a.dist.interval(0.999)[1] < 1.0
+    assert "32187017" in a.sources
