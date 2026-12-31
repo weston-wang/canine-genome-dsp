@@ -60,7 +60,7 @@ CONSUMERS = {
     # WHERE_THE_DISEASE_PRESENTS on status_before to count the sites that were ABSENT. It is a
     # TALLY like the other three and discounts nothing, so the headline finding below stands --
     # but see THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT, which this guard MISSED.
-    "readers_of_any_grade_field_in_41_modules": 5,   # 3 -> 4 -> 5, each addition audited and
+    "readers_of_any_grade_field_in_41_modules": 6,   # 3 -> 4 -> 5 -> 6, each addition audited and
                                                     # each still a tally or a filter
 
     "the_three": (
@@ -80,6 +80,12 @@ CONSUMERS = {
         "wrote about itself; it reads no model input and enters no margin. Audited rather than "
         "waved through: re-grade any row's direction and every model output is byte-identical, "
         "because the census is a description of the priors and not one of them.",
+        "hsa_log_kill.py:184 -- SIXTH READER, 2026-12-31, the SECOND time this guard fired on code "
+        "written the same night, which is the strongest evidence yet that it works. audit() splits "
+        "the compounding check's stored status string on ' (' to shorten it for the summary. A "
+        "STRING FORMATTER, not even a filter: it selects no record and reads no model input. "
+        "Audited: change that status text and the only thing that changes is the word in a summary "
+        "dict.",
     ),
     "readers_that_discount_a_number_on_the_strength_of_a_grade": 0,
     "the_finding": "no grade on this line is consumed arithmetically. Every number that enters "

@@ -4361,3 +4361,56 @@ whole-course by construction. No harm row carries both its own measurement and a
 8); the three class or cross-species anchors each sit where no measurement exists. The variant check
 was already on the record, in a field named `floor_from_the_wrong_cohort` — **a check becomes a
 habit only when the record has somewhere to put the answer.**
+
+### 4. The horizon the verdict is read at, and whether every guard has a caller
+
+Module `hsa_horizon_and_guards`, 6 tests.
+
+**The horizon question is already settled on this line**, graded MEASURED, in
+`hsa_escape_audit.ROUTE_11_THE_DOG_RUNS_OUT_OF_LIFE`: mean age at diagnosis 9.6 years against breed
+medians of 10.3 / 11.75 / 12.0, so ten years from diagnosis needs a roughly twenty-year-old dog. The
+record already draws the right conclusion, that the 3,650-day horizon is a **conservative proxy for
+cure** and the reachable form of the goal is "no recurrence for the rest of the dog's life".
+
+**What is new makes the cross-line disagreement immaterial rather than arguing about it. The curve is
+flat after year five.** Free of tumour death at 1.5 / 2 / 3 / 5 / 10 years:
+
+| attribution | 1.5 y | 2 y | 3 y | 5 y | 10 y |
+|---|---|---|---|---|---|
+| dosing window (this line) | 0.936 | 0.891 | 0.737 | 0.657 | 0.656 |
+| swept U(0,1) | 0.893 | 0.794 | 0.493 | 0.390 | 0.390 |
+
+Reading at five years instead of ten changes the figure by **one thousandth**, because everything
+that fails has failed by year three. Two confirming anchors found tonight, independent of the cohort
+already on the record: 138 dogs across 83 US referral hospitals had a median age of 10.1 years at
+splenectomy and median weight 31.5 kg (Polly 2026, PMID 41919143), and large-breed usual age at death
+is 8.0–10.8 years (Waters 2009, PMID 19732047) — where removal of the ovaries in the first four years
+erases the female survival advantage, so **this line's standing assumption that the dog is neutered
+puts it at the lower end of that range.**
+
+**Wes's bar is not changed here.** What is reported is that ten years read literally as ten more
+years of life exceeds the animal's natural lifespan, and read as cure it is met in 0.656 of the space
+and settled by year five.
+
+**The guard census found the same family in a fifth shape.** 47 functions on this line raise; 16 have
+no caller outside the tests. Reporting 16 defects would be wrong: **a raise on bad input is not a
+guard**, and most of the sixteen are helpers rejecting a negative dose or an unknown breed, which is
+dead code rather than an unenforced check. Every guard proper has a production caller. **The one that
+matters is `remaining_natural_lifespan`, whose analysis is graded MEASURED and consumed by nothing**,
+so competing all-cause mortality is not carried anywhere even though the record itself says it should
+be. The other uncalled one, `failing_conditions`, is the stale layer already disclosed in
+`hsa_routes.STALE_LAYER`; an uncalled function the record names as uncalled is not the same defect as
+one nobody noticed.
+
+**The log-kill check is scoped away from the operations**, per the relay: every rate in `hsa_horizon`
+and every margin in `hsa_optimize` is a kill rate against growth and the check applies, but the
+splenectomy and the pericardectomy are all-or-nothing effects with measured outcome proportions, and
+converting either into a log kill would trade a measurement for assumptions no series supplies.
+
+### Two of this line's own guards fired on code written hours earlier the same night
+
+The grade-reader census caught a sixth reader (`hsa_log_kill.audit()`, a string formatter), and the
+monotone-input census caught `p["attribution"]` as an uncensused live prior. Both were audited rather
+than waved through. **`attribution` is now censused as the largest monotone-favourable input on the
+line** and the only one whose default sits at the generous end of its own range. A guard catching new
+code within hours of its being written is the thing the earlier sweeps could not do.

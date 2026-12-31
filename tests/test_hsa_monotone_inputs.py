@@ -29,10 +29,26 @@ def test_the_census_covers_every_live_prior_of_the_simulation():
 
 
 def test_the_one_unrecorded_monotone_input_is_named():
+    """3 -> 4 monotone favourable, 2026-12-31: p["attribution"] was added later the same night and
+    this module's own guard caught it as an uncensused live prior.
+
+    It is now the LARGEST monotone-favourable input on the line, and the only one whose default sits
+    at the generous end of its own range. The lever is still the only monotone input whose basis
+    lives outside the module that draws it, which is what this assertion is about.
+    """
     a = M.audit()
     assert a["monotone_and_unrecorded_in_its_own_module"] == ['hsa_horizon.draw p["lever"]']
-    assert a["monotone_favourable"] == 3
+    assert a["monotone_favourable"] == 4
     assert a["monotone_unfavourable"] == 1
+
+
+def test_the_attribution_is_censused_as_the_largest_monotone_favourable_input():
+    row = [r for r in M.INPUT_CENSUS if "attribution" in r["input"]][0]
+    assert row["crosses_no_effect"] is False
+    assert "LARGEST monotone-favourable" in row["direction_on_the_verdict"]
+    assert "0.656 -> 0.139" in row["direction_on_the_verdict"]
+    # and the conjunction is checked at the pessimistic end, which is why it does not decide a route
+    assert "+0.4984" in row["verdict"]
 
 
 def test_the_rule_is_stated_as_monotonicity_not_as_direction():

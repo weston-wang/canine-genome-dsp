@@ -60,6 +60,26 @@ THE_RULE = {
 
 INPUT_CENSUS = (
     {
+        "input": 'hsa_horizon.draw p["attribution"]',
+        "prior": "a point mass at 1.0 by default; U(0, 1) when draw(attribution='swept')",
+        "no_effect_at": "there is no no-effect point: this is not a strength, it is WHICH INTERVAL "
+                        "the activator's measured survival gain is attributed to. 1.0 is the 56-day "
+                        "dosing window plus swept persistence, 0.0 the whole survival span.",
+        "crosses_no_effect": False,
+        "direction_on_the_verdict": "favourable, and it is the LARGEST monotone-favourable input on "
+                                    "this line by a wide margin: the default sits at the most "
+                                    "generous end of its own range, and moving to the other end "
+                                    "takes the ten-year figure 0.656 -> 0.139 and the delivered log "
+                                    "kill 19.18 -> 2.74.",
+        "verdict": "MONOTONE, FAVOURABLE, AND NOW SWEEPABLE. Added 2026-12-31, caught by this "
+                   "module's own guard on the night it was written. It is reported at both ends and "
+                   "swept rather than silently defaulted, and the conjunction is checked at the "
+                   "pessimistic end too (margin +1.0121 against +1.0490, and +0.4984 with the agent "
+                   "removed altogether), which is why the route verdict does not depend on it even "
+                   "though the ten-year figure depends on little else. "
+                   "hsa_delay_to_kill.THE_CORNER_IS_THE_DISAGREEMENT, hsa_log_kill.DELIVERED.",
+    },
+    {
         "input": 'hsa_horizon.draw p["mix"]',
         "prior": "U(0, 1)",
         "no_effect_at": "0 (winner-takes-all, the two kill arms do not add)",

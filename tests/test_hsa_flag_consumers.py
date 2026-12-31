@@ -52,6 +52,11 @@ def test_the_three_readers_are_still_the_only_ones():
     written, which is what it is for. hsa_monotone_inputs.monotone() filters that module's
     own input census by direction_on_the_verdict. Audited: a reporting filter over a census
     this line wrote about itself, reading no model input and entering no margin. Count 5.
+
+    And a SIXTH, later the same night: hsa_log_kill.audit() shortens a stored status string
+    for its summary. A string formatter, not a filter. The guard firing twice in one night on
+    code written hours earlier is the strongest evidence it works; what it must never do is
+    pass silently. Count 6, and readers that DISCOUNT a number from a grade remain 0.
     """
     pat = re.compile(r"""\[["'](?:grade|status|tier|direction|basis|provenance)""")
     hits = [f"{p.name}:{i}" for p in sorted(SRC.glob("hsa_*.py"))
