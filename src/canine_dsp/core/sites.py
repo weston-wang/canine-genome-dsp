@@ -78,6 +78,15 @@ class Site:
     cell: float
     substrate: float
     basis: str
+    #: Set where the compartment DOES NOT EXIST in the dog being treated. That is a different mark
+    #: from a route the programme defeats, and it must never be read as a closure. See
+    #: NOT_APPLICABLE_SITES for the reason and for what the closure looked like when it was needed.
+    not_applicable: str = ""
+    #: A THIRD mark, distinct from both "closed" and "not applicable": the margin computes positive
+    #: but the site is not shown to be a compartment this disease occupies in its own right. That is
+    #: the occupiability test, and reporting it as closed would claim the programme defeated something
+    #: never shown to exist.
+    not_shown_to_be_occupied: str = ""
 
 
 SITES = (
@@ -140,18 +149,68 @@ SITES = (
                "because the inner blood-retinal barrier is built of the same tight junctions and the "
                "same efflux transporters as the blood-brain barrier. Neither the craniotomy nor the "
                "transcranial ultrasound reaches it, so this site has the brain's pharmacology with "
-               "NONE of the brain's delivery."),
+               "NONE of the brain's delivery.",
+         not_shown_to_be_occupied="canine ocular histiocytic sarcoma is reported as a UVEAL tumour, "
+               "and the uvea is the half of the eye outside the inner barrier. No canine series "
+               "reports vitreal or intraretinal involvement by this tumour in its own right. The "
+               "margin below computes positive against the brain bar, but it is the thinnest on the "
+               "line and fails at twice that bar, and enucleation -- the strongest possible local "
+               "intervention here -- was measured and bought nothing (PMID 17445080). So the honest "
+               "mark is that the compartment is not shown to be occupied, NOT that it closes. If a "
+               "series reported involvement on its own, this site would be OPEN. See "
+               "core/ocular_routes.py."),
     Site(TESTICULAR,
-         "testicle/scrotum 4 of 365 (1.1%); prostate 4 (1.1%)", "testicle/scrotum 1 of 289 (0.3%)",
+         "testicle/scrotum 4 of 365 (1.1%)", "testicle/scrotum 1 of 289 (0.3%)",
          "blood-testis",
          small_molecule=0.10, antibody=0.01, liposome=0.05, cell=0.50, substrate=1.0,
          basis="A third sanctuary, Sertoli-cell tight junctions. Assumed figures, between the "
-               "parenchymal and the perfused ones. It has a surgical answer the other sanctuaries do "
-               "not: castration removes the compartment, and over half the dogs in the cohort were "
-               "already neutered."),
+               "parenchymal and the perfused ones. NOT APPLICABLE in the patient model now in force; "
+               "the access figures are kept because they are what the site would need if it ever "
+               "applied again.",
+         not_applicable="Wes set the patient as neutered (2026-12-31: \"You can assumed dogs that "
+               "are fixed\"). The compartment is not present in the dog being treated, so there is no "
+               "site to close and no operation to charge. This is NOT a closure and must not be read "
+               "as one: a site the programme defeats and a site that does not exist are different "
+               "marks. Note the direction -- the patient model is doing the work here, not the "
+               "programme, which is why the assumption is named in the mark itself. It also explains "
+               "the rarity: over half the dogs in the 654-dog cohort were already neutered."),
 )
 
 SITES_BY_KEY = {s.key: s for s in SITES}
+
+WHAT_THAT_SITE_ENTRY_WAS_BUNDLING = {
+    "the_catch": "the testis row carried 'testicle/scrotum 4 of 365 (1.1%); prostate 4 (1.1%)' as one "
+        "entry, and CASTRATION DOES NOT REMOVE THE PROSTATE. So the neutered-patient assumption "
+        "retires half of what that row held and leaves the other half untouched. Bundling two organs "
+        "into one site entry is the same defect class as an absent site reading as closed: the "
+        "enumeration is what everything else reads from.",
+    "where_the_prostate_actually_belongs": "with the perfused soft tissue, not behind a sanctuary "
+        "barrier. It has no blood-testis barrier and no tight-junction equivalent of one; it is a "
+        "perfused pelvic organ. That site closes at +0.1336 / +0.0986 / +0.0881 per day against its "
+        "own derived bar, so moving the prostate there does not open anything.",
+    "and_a_neutered_dog_still_has_one": "castration removes the testes and reduces the prostate, it "
+        "does not excise it. The prostate share therefore stays in the enumeration whatever the "
+        "patient model says about neutering.",
+    "net_effect": "no route opens and no margin moves, but the row now says what it means.",
+}
+
+NOT_APPLICABLE_SITES = {
+    TESTICULAR: {
+        "mark": "NOT APPLICABLE, not closed",
+        "reason": "Wes set the patient as neutered: \"You can assumed dogs that are fixed\" "
+                  "(2026-12-31). The compartment is not present in the dog being treated.",
+        "why_this_is_a_different_mark": "a site the programme defeats and a site that does not exist "
+            "are not the same claim. Recording the second as the first would credit the programme "
+            "with work the patient model did, which is the direction every assumption on this line "
+            "has to be checked in.",
+        "what_the_closure_looked_like_when_it_was_needed": "castration, which removed the compartment "
+            "outright -- kept visible in WITHDRAWN_COMPARTMENT_REMOVALS so the honest answer is still "
+            "available if the patient model changes.",
+        "what_dropping_the_procedure_bought": "see thin_sites_wired(): whole-course treatment "
+            "mortality and the standard-of-care margin both move in the programme's favour, which is "
+            "exactly why the assumption behind it is named on the face of the mark.",
+    },
+}
 
 
 def register() -> None:
@@ -256,9 +315,19 @@ def verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> list[dict]:
         else:
             row["margins"] = {f: round(margin_at_site(key, f), 4) for f in folds}
             row["note"] = SITES_BY_KEY[key].barrier
-        row["verdict"] = ("CLOSED at every fold" if all(v > 0 for v in row["margins"].values())
-                          else "OPEN at " + ", ".join(f"{f}x" for f, v in row["margins"].items()
-                                                      if v <= 0))
+        site_obj = SITES_BY_KEY.get(key)
+        na = site_obj.not_applicable if site_obj else ""
+        nso = site_obj.not_shown_to_be_occupied if site_obj else ""
+        if na:
+            row["verdict"] = "NOT APPLICABLE (not closed)"
+            row["not_applicable"] = na
+        elif nso:
+            row["verdict"] = "NOT SHOWN TO BE OCCUPIED (not closed)"
+            row["not_shown_to_be_occupied"] = nso
+        else:
+            row["verdict"] = ("CLOSED at every fold" if all(v > 0 for v in row["margins"].values())
+                              else "OPEN at " + ", ".join(f"{f}x" for f, v in row["margins"].items()
+                                                          if v <= 0))
         out.append(row)
     return out
 
@@ -738,47 +807,52 @@ class CompartmentRemoval:
 #: treating it. That is a real closure under this line's standard -- both operations are routine and
 #: obtainable today -- but it is a different kind of answer from a margin, and calling it a margin
 #: would be the same error as letting an absent site read as closed.
-COMPARTMENT_REMOVALS = (
-    CompartmentRemoval(
-        TESTICULAR, "castration", 0, 0, 1,
-        plainly="the testicular compartment is not treated. It is removed. Over half the dogs in the "
-                "654-dog cohort were already neutered, which is part of why the site is rare.",
-        source="the lowest-risk operation in this ledger; one anaesthetic episode, charged from the "
-               "stratified range"),
-)
+#: EMPTY as of 2026-12-31. Both entries have gone, for two DIFFERENT reasons that must not be
+#: conflated: enucleation was withdrawn because it was measured and does not control the disease,
+#: and castration was withdrawn because the compartment is not present in the patient. The first is
+#: a fact about the operation; the second is an assumption about the dog.
+COMPARTMENT_REMOVALS: tuple[CompartmentRemoval, ...] = ()
 
-#: WITHDRAWN 2026-12-31 and kept visible rather than deleted, because the comparison is informative.
-#: Wes ruled out eye removal, and the evidence agrees with him: 26 dogs with ocular histiocytic
-#: sarcoma survived 5 days to 6 months AFTER enucleation, 16 of 19 with follow-up died of the tumour,
-#: and the authors conclude the ocular presentation is a manifestation of systemic disease even when
-#: first recognised in the eye (PMID 17445080). It removed the compartment and bought nothing. See
-#: core/ocular_routes.py for the therapy search that replaced it and for why no LOCAL route closes the
-#: site either.
+#: WITHDRAWN and kept visible rather than deleted, because the comparison is informative and because
+#: the honest answer must stay available if the patient model changes.
 WITHDRAWN_COMPARTMENT_REMOVALS = (
     CompartmentRemoval(
         RETINAL_VITREAL, "enucleation", 0, 0, 1,
-        plainly="WITHDRAWN. The eye was removed rather than treated, and removing it does not control "
-                "the disease: local control is not disease control.",
+        plainly="WITHDRAWN ON EVIDENCE. The eye was removed rather than treated, and removing it does "
+                "not control the disease: local control is not disease control.",
         source="26 dogs with ocular histiocytic sarcoma, survival 5 days to 6 months after "
-               "enucleation (PMID 17445080)"),
+               "enucleation, 16 of 19 with follow-up dead of the tumour (PMID 17445080)"),
+    CompartmentRemoval(
+        TESTICULAR, "castration", 0, 0, 1,
+        plainly="WITHDRAWN ON THE PATIENT MODEL, which is a different reason. The operation works -- "
+                "it removes the compartment and there is nothing left to treat -- but the patient is "
+                "now assumed neutered, so the compartment is not there to remove and the procedure "
+                "buys nothing it is charged for. Kept here so the closure is recoverable if that "
+                "assumption is lifted.",
+        source="over half the dogs in the 654-dog cohort were already neutered (PMID 36136714), "
+               "which is also part of why the site is rare"),
 )
 
 
 def thin_sites_wired(n: int = 20_000) -> dict:
-    """The three thin sites with their closures charged, not recorded as pending.
+    """The thin sites, with every closure charged and every withdrawal accounted for.
 
-    Bone is the one that closes by chemistry rather than by surgery, and it is charged as a drug.
+    Nothing is removed from any dog any more. Bone closes by chemistry, the eye closes on the systemic
+    programme, and the testis is NOT APPLICABLE rather than closed.
     """
     from . import net_survival as ns
 
-    added = tuple(
-        ns.Episode(f"{c.operation} ({c.site.split(' ')[0]})", 0, 0, times=c.anaesthetic_episodes,
-                   paid_by_day=30.0, species="dog", stratified="published, not separable",
-                   why=c.plainly, source=c.source)
-        for c in COMPARTMENT_REMOVALS)
-    with_removals = ns.PROGRAMME_OF_RECORD + added
+    castration = ns.Episode(
+        "castration (testis)", 0, 0, times=1, paid_by_day=30.0, species="dog",
+        stratified="published, not separable",
+        why="the superseded charge, computed here only to report what dropping it bought",
+        source="one anaesthetic episode, charged from the stratified range")
     base = ns.score_curve("programme of record", 1.0, n=n)
-    withop = ns.score_curve("with both compartment removals", 1.0, episodes=with_removals, n=n)
+    withop = ns.score_curve("with castration, superseded", 1.0,
+                            episodes=ns.PROGRAMME_OF_RECORD + (castration,), n=n)
+    whole_base = ns.score("whole course", 1.0, n=n)
+    whole_op = ns.score("whole course with castration", 1.0,
+                        episodes=ns.PROGRAMME_OF_RECORD + (castration,), n=n)
     return {
         "bone": {
             "closes_by": "clodronate's own chemistry. A bisphosphonate is bone-seeking: the agent "
@@ -797,28 +871,42 @@ def thin_sites_wired(n: int = 20_000) -> dict:
         "the_eye": {
             "closes_by": "the systemic programme, with NO local route and NO operation. The uvea is "
                 "outside the inner blood-retinal barrier and is where this disease sits in the eye; "
-                "the eye also now has a DERIVED bar rather than a swept one, because the 26-dog "
-                "ocular series concludes the ocular presentation is systemic disease (PMID 17445080), "
-                "which makes the disseminated cohort its right survival anchor.",
-            "enucleation": "WITHDRAWN. See WITHDRAWN_COMPARTMENT_REMOVALS and core/ocular_routes.py.",
+                "the eye also has a DERIVED bar rather than a swept one, because the 26-dog ocular "
+                "series concludes the ocular presentation is systemic disease (PMID 17445080), which "
+                "makes the disseminated cohort its right survival anchor.",
+            "enucleation": "WITHDRAWN ON EVIDENCE. See WITHDRAWN_COMPARTMENT_REMOVALS and "
+                           "core/ocular_routes.py.",
             "margin_against_its_own_bar": round(
                 margin_at_site(UVEAL, 20.0, growth=growth_bar(UVEAL)), 4),
         },
         "the_testis": {
-            "closes_by": "removing the compartment, said plainly",
-            "treatment_death_without_the_operations": round(base.worst.treatment_death, 4),
-            "treatment_death_with_both": round(withop.worst.treatment_death, 4),
-            "cost_in_treatment_deaths": round(
-                withop.worst.treatment_death - base.worst.treatment_death, 4),
-            "still_passes_the_standard_of_care_gate": withop.passes,
-            "worst_gain_over_standard_of_care": round(
-                withop.worst.gain_over_standard_of_care, 4),
+            "mark": "NOT APPLICABLE, not closed. The compartment is not present in a neutered dog, "
+                    "and the patient is now assumed neutered.",
+            "castration": "WITHDRAWN ON THE PATIENT MODEL, a different reason from the eye's. The "
+                          "operation works; there is simply nothing to remove.",
+            "what_dropping_it_bought": {
+                "whole_course_treatment_mortality_with_it": round(whole_op.treatment_death, 4),
+                "whole_course_treatment_mortality_without_it": round(whole_base.treatment_death, 4),
+                "at_the_binding_30_day_checkpoint_with_it": round(withop.worst.treatment_death, 4),
+                "at_the_binding_30_day_checkpoint_without_it": round(base.worst.treatment_death, 4),
+                "standard_of_care_margin_with_it": round(
+                    withop.worst.gain_over_standard_of_care, 4),
+                "standard_of_care_margin_without_it": round(
+                    base.worst.gain_over_standard_of_care, 4),
+                "and_the_honest_reading": "both move in the programme's favour, and NEITHER MOVEMENT "
+                    "IS AN IMPROVEMENT TO THE PROGRAMME. The patient model got easier; the treatment "
+                    "did not get better. That is why the assumption is named on the face of the mark "
+                    "rather than left in a note.",
+            },
         },
+        "nothing_is_removed_from_any_dog_now": True,
         "what_is_still_not_wired": "nothing. No ocular local route is wired because none is claimed: "
             "five were examined and every one fails for the reason enucleation fails. The "
             "intraretinal and vitreal compartment is reported as not shown to be occupied by this "
             "disease in its own right, not as closed.",
     }
+
+
 
 
 WHAT_THE_EARLIER_VERDICTS_WERE_ABOUT = {

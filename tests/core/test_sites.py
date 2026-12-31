@@ -26,7 +26,28 @@ def test_every_site_is_decided_by_arithmetic_and_not_by_a_table():
     assert len(rows) == len(sites.SITES) + 2
     for r in rows:
         assert r["margins"] and all(isinstance(v, float) for v in r["margins"].values())
-        assert ("CLOSED" in r["verdict"]) == all(v > 0 for v in r["margins"].values())
+        if "CLOSED" in r["verdict"]:
+            assert all(v > 0 for v in r["margins"].values())
+
+
+def test_the_three_marks_are_kept_distinct():
+    """Closed, not applicable, and not shown to be occupied are three different claims.
+
+    Collapsing any of them into "closed" would credit the programme with work it did not do: in one
+    case the patient model did it, in the other nothing did because the compartment was never shown
+    to be a site of this disease.
+    """
+    rows = {r["site"]: r for r in sites.verdicts()}
+    assert rows[sites.TESTICULAR]["verdict"] == "NOT APPLICABLE (not closed)"
+    assert "fixed" in rows[sites.TESTICULAR]["not_applicable"]
+    assert rows[sites.RETINAL_VITREAL]["verdict"] == "NOT SHOWN TO BE OCCUPIED (not closed)"
+    assert "17445080" in rows[sites.RETINAL_VITREAL]["not_shown_to_be_occupied"]
+    # And both still carry a computed margin, so nothing is hidden by the mark.
+    for key in (sites.TESTICULAR, sites.RETINAL_VITREAL):
+        assert rows[key]["margins"]
+    # Every other site is decided by arithmetic alone.
+    marked = {sites.TESTICULAR, sites.RETINAL_VITREAL}
+    assert all("CLOSED" in r["verdict"] for k, r in rows.items() if k not in marked)
 
 
 def test_the_delivery_procedure_does_not_leave_the_skull():
@@ -95,25 +116,44 @@ def test_every_site_with_a_cohort_gets_its_own_bar_and_the_rest_are_swept():
     assert s["sites_that_survive_the_whole_sweep"] != list(s["swept"])
 
 
-def test_the_thin_sites_are_wired_and_the_eye_no_longer_closes_by_removal():
+def test_nothing_is_removed_from_any_dog_and_both_withdrawals_keep_their_own_reason():
+    """The two withdrawals are NOT the same kind of thing and must not be conflated.
+
+    Enucleation went because it was measured and does not control the disease -- a fact about the
+    operation. Castration went because the compartment is not present in the patient -- an assumption
+    about the dog.
+    """
+    assert sites.COMPARTMENT_REMOVALS == ()
+    withdrawn = {c.site: c for c in sites.WITHDRAWN_COMPARTMENT_REMOVALS}
+    assert set(withdrawn) == {sites.RETINAL_VITREAL, sites.TESTICULAR}
+    assert "WITHDRAWN ON EVIDENCE" in withdrawn[sites.RETINAL_VITREAL].plainly
+    assert "17445080" in withdrawn[sites.RETINAL_VITREAL].source
+    assert "WITHDRAWN ON THE PATIENT MODEL" in withdrawn[sites.TESTICULAR].plainly
+    assert "a different reason" in withdrawn[sites.TESTICULAR].plainly
+
     w = sites.thin_sites_wired(n=3000)
-    assert w["the_testis"]["cost_in_treatment_deaths"] > 0, "an operation must cost something"
-    assert w["the_testis"]["still_passes_the_standard_of_care_gate"]
+    assert w["nothing_is_removed_from_any_dog_now"] is True
     assert w["bone"]["margin_against_its_own_bar"] > 0
-    # The eye closes on the systemic programme, with no operation and no local route.
     assert w["the_eye"]["margin_against_its_own_bar"] > 0
-    assert "WITHDRAWN" in w["the_eye"]["enucleation"]
-    for c in sites.COMPARTMENT_REMOVALS:
-        assert "removed" in c.plainly or "not treated" in c.plainly, "say it plainly"
+    assert "WITHDRAWN ON EVIDENCE" in w["the_eye"]["enucleation"]
 
 
-def test_enucleation_is_withdrawn_but_kept_visible():
-    """Wes ruled out eye removal, and the evidence agrees: it removed the compartment, not the disease."""
-    assert all(c.site != sites.RETINAL_VITREAL for c in sites.COMPARTMENT_REMOVALS)
-    withdrawn = sites.WITHDRAWN_COMPARTMENT_REMOVALS
-    assert [c.site for c in withdrawn] == [sites.RETINAL_VITREAL]
-    assert "17445080" in withdrawn[0].source
-    assert "local control is not disease control" in withdrawn[0].plainly
+def test_dropping_castration_is_reported_as_the_patient_model_and_not_as_an_improvement():
+    """It moves both figures the programme's way, and that is exactly why it needs saying."""
+    b = sites.thin_sites_wired(n=6000)["the_testis"]["what_dropping_it_bought"]
+    assert b["whole_course_treatment_mortality_without_it"] < b[
+        "whole_course_treatment_mortality_with_it"]
+    assert b["standard_of_care_margin_without_it"] > b["standard_of_care_margin_with_it"]
+    assert "NEITHER MOVEMENT IS AN IMPROVEMENT TO THE PROGRAMME" in b["and_the_honest_reading"]
+
+
+def test_the_site_entry_that_was_bundling_two_organs_is_named():
+    d = sites.WHAT_THAT_SITE_ENTRY_WAS_BUNDLING
+    assert "CASTRATION DOES NOT REMOVE THE PROSTATE" in d["the_catch"]
+    assert "perfused soft tissue" in d["where_the_prostate_actually_belongs"]
+    # And the testis row must no longer carry the prostate share.
+    testis = sites.SITES_BY_KEY[sites.TESTICULAR]
+    assert "prostate" not in testis.share_bmd.lower()
 
 
 def test_the_eye_now_has_a_derived_bar_because_its_presentation_is_systemic():

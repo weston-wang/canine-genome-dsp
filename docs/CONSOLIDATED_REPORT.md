@@ -2256,6 +2256,44 @@ Taking enucleation out leaves castration as the only compartment removal. Whole-
 
 **Axes searched:** mechanism class; delivery route and formulation (intravitreal, suprachoroidal, sustained-release implant and depot, subconjunctival and retrobulbar, ocular radiotherapy and plaque brachytherapy); dose and schedule; engineered constructs. **Languages searched:** English, Japanese, Chinese and Korean. The non-English searches returned nothing on eye-sparing therapy for this tumour in dogs; the Korean search re-surfaced the intracranial case report already on this line's record and a cryotherapy report for an eyelid tumour in a dog at high anaesthetic risk, which is a procedure-sparing principle but not an intraocular route.
 
+## 0aa. The testis is not applicable, not closed
+
+    Wes, 2026-12-31: "You can assumed dogs that are fixed"
+
+The compartment is not present in the dog being treated, so there is no site to close and no operation to charge. **That is a different mark from a route the programme defeats**, and recording it as a closure would credit the programme with work the patient model did. The site stays in the enumeration marked not applicable rather than being deleted, and the castration result stays visible beside it in `WITHDRAWN_COMPARTMENT_REMOVALS`, so the honest answer is recoverable if the patient model changes.
+
+**The two withdrawals are not the same kind of thing and the code keeps them apart.** Enucleation went because it was measured and does not control the disease, which is a fact about the operation. Castration went because the compartment is not there, which is an assumption about the dog. The operation itself works perfectly well; there is simply nothing left to remove.
+
+### What dropping the procedure bought
+
+| figure | with castration | without it |
+|---|---|---|
+| whole-course treatment mortality | 31.21% | 30.83% |
+| treatment mortality at the binding 30-day checkpoint | 21.61% | 21.17% |
+| margin over standard of care at 30 days | +0.2022 | +0.2066 |
+
+Both move in the programme's favour, and **neither movement is an improvement to the programme**. The patient model got easier; the treatment did not get better. That is why the assumption is named on the face of the mark rather than left in a footnote. Nothing is now removed from any dog anywhere in this programme.
+
+### And that site entry was bundling two organs
+
+The testis row carried "testicle/scrotum 4 of 365 (1.1%); prostate 4 (1.1%)" as a single entry, and **castration does not remove the prostate**. So the neutered-patient assumption retires half of what that row held and leaves the other half untouched. Bundling two organs into one site entry is the same defect class as an absent site reading as closed, because the enumeration is what everything else reads from. The prostate belongs with the perfused soft tissue: it sits behind no blood-testis barrier and has no tight-junction equivalent of one. That site closes at +0.1336 / +0.0986 / +0.0881 per day against its own derived bar, so moving the prostate there opens nothing. A neutered dog still has a prostate, since castration reduces it rather than excising it, so the prostate share stays in the enumeration whatever the patient model says.
+
+### Three marks, kept distinct
+
+| site | mark | margin 1x / 4x / 20x |
+|---|---|---|
+| invaded parenchyma, intact barrier | CLOSED at every fold | +0.1814 / +0.0925 / +0.0611 |
+| leptomeningeal / CSF | CLOSED at every fold | +0.1816 / +0.0925 / +0.0611 |
+| perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart) | CLOSED at every fold | +0.1127 / +0.0689 / +0.0559 |
+| periarticular / synovial | CLOSED at every fold | +0.1017 / +0.0657 / +0.0553 |
+| bone, intramedullary and cortical | CLOSED at every fold | +0.0721 / +0.0576 / +0.0536 |
+| bone marrow as a TUMOUR site | CLOSED at every fold | +0.1127 / +0.0689 / +0.0559 |
+| uveal / choroidal (fenestrated, outside the inner barrier) | CLOSED at every fold | +0.0902 / +0.0625 / +0.0546 |
+| intraretinal / vitreal (inside the blood-retinal barrier) | NOT SHOWN TO BE OCCUPIED (not closed) | +0.0540 / +0.0529 / +0.0527 |
+| testis / scrotum (inside the blood-testis barrier) | NOT APPLICABLE (not closed) | +0.0592 / +0.0543 / +0.0529 |
+
+Seven sites are **CLOSED**, decided by arithmetic. The testis is **NOT APPLICABLE**, decided by the patient model. The intraretinal and vitreal compartment is **NOT SHOWN TO BE OCCUPIED**, decided by the occupiability test: its margin computes positive against the brain bar but it is the thinnest on the line, it fails at twice that bar, no canine series reports vitreal involvement by this tumour in its own right, and enucleation -- the strongest possible local intervention there -- was measured and bought nothing. Every marked site still carries its computed margin, so the mark hides nothing.
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

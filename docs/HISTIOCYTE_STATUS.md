@@ -4999,3 +4999,33 @@ dose and schedule, engineered constructs. Languages: English, Japanese, Chinese,
 non-English searches returned nothing on eye-sparing therapy for this tumour in dogs.
 
 572 core tests pass.
+
+## 2026-12-31, latest: the testis is NOT APPLICABLE, not closed
+
+Wes: "You can assumed dogs that are fixed". The compartment is not present in the dog being treated,
+so there is no site to close and no operation to charge. Recorded as NOT APPLICABLE, which is a
+DIFFERENT MARK from a route the programme defeats; recording it as a closure would credit the
+programme with work the patient model did. Site kept in the enumeration, castration kept visible in
+sites.WITHDRAWN_COMPARTMENT_REMOVALS so the answer is recoverable if the assumption is lifted.
+
+THE TWO WITHDRAWALS ARE NOT THE SAME KIND OF THING and the code keeps them apart. Enucleation went
+because it was MEASURED and does not control the disease (a fact about the operation). Castration
+went because the compartment is not there (an assumption about the dog). Nothing is now removed from
+any dog anywhere in this programme.
+
+WHAT DROPPING IT BOUGHT: whole-course treatment mortality 31.18% -> 30.80%; at the binding 30-day
+checkpoint 21.59% -> 21.16%; margin over standard of care +0.2024 -> +0.2068. Both move the
+programme's way and NEITHER IS AN IMPROVEMENT TO THE PROGRAMME - the patient model got easier, the
+treatment did not get better, which is why the assumption is named on the face of the mark.
+
+AND THAT ROW WAS BUNDLING TWO ORGANS. It carried "testicle/scrotum 4 of 365; prostate 4" as one
+entry, and CASTRATION DOES NOT REMOVE THE PROSTATE, so the assumption retires half the row and leaves
+the rest. Same defect class as an absent site reading as closed. The prostate belongs with perfused
+soft tissue (no blood-testis barrier), which closes at +0.1336/+0.0986/+0.0881, so nothing opens. A
+neutered dog still has a prostate.
+
+THREE MARKS NOW KEPT DISTINCT: 7 sites CLOSED by arithmetic; testis NOT APPLICABLE by the patient
+model; intraretinal/vitreal NOT SHOWN TO BE OCCUPIED by the occupiability test. Every marked site
+still carries its computed margin, so the mark hides nothing.
+
+574 core tests pass.
