@@ -2246,3 +2246,26 @@ def test_nothing_defers_a_decision_to_a_measurement_and_the_guard_can_fail():
     assert all(pc["correctly_ignored"].values()), [k for k, v in pc["correctly_ignored"].items() if not v]
 
     assert NG.violations() == [], NG.violations()
+
+
+def test_the_flow_page_is_generated_from_the_model_and_has_not_drifted():
+    """Section M.53. The page is regenerated here and compared with the committed one, because generating a report
+    from the code is the only thing that has reliably stopped one going stale -- and section M.52 is the proof: a
+    retired gate went on being PUBLISHED for hours because the prose and the generator had parted company.
+
+    The commit stamp is excluded from the comparison, since it changes with every commit by design; everything else
+    must match, so a figure that moves in the model and not on the page fails here."""
+    import pathlib
+    import re
+    import sys
+
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+    import lymph_node_flow as F
+
+    strip = lambda t: re.sub(r"<code>[0-9a-f]{7,40}</code>", "<code>COMMIT</code>", t)
+    committed = pathlib.Path(__file__).resolve().parents[1] / "docs" / "LYMPH_NODE_FLOW.html"
+    assert committed.exists(), "the page must be in the repo for the comparison to mean anything"
+    fresh = strip(F.page())
+    assert strip(committed.read_text()) == fresh, (
+        "docs/LYMPH_NODE_FLOW.html has drifted from the model. Regenerate it:\n"
+        "  PYTHONPATH=src python tools/lymph_node_flow.py docs/LYMPH_NODE_FLOW.html")
