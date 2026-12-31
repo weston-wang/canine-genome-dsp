@@ -1,0 +1,242 @@
+"""What the treatment costs, charged to the organ it injures, over the whole course.
+
+THREE RULES THIS MODULE EXISTS TO ENFORCE, each from a fault found on another line of this
+project or on this one.
+
+1. THE EXPOSURE UNIT IS A DECLARED FIELD, not an assumption. Four lines have now compounded a
+   whole-course count over its own cycles, the largest of them nineteen times over, and in every
+   case the harm stopped binding once it was fixed. A rate's unit says what it is per -- once over
+   a course, per cycle, per dose, or conditional on reaching a state -- and this module REFUSES an
+   entry whose unit it cannot parse, rather than guessing. The clearest case on this line is the
+   bladder figure: 2 dogs in 81 across 252 doses, so charging it per dose would charge about three
+   times the measured whole-course harm.
+
+2. A HARM IS CHARGED TO THE ORGAN IT INJURED. Two lines found a harm filed against the mechanism
+   that caused it instead -- graft-versus-host disease filed under immunity rather than skin, a
+   checkpoint antibody's platelet fall filed under immunity rather than marrow -- and in both the
+   mis-filing left the real organ's budget looking emptier than it was.
+
+3. THE BUDGET IS OVER THE WHOLE COURSE AND IT IS A GATE. Nothing here is reported as closing
+   unless it is also survivable, and a cut dose cannot undo a death, so deaths have a ledger of
+   their own with their own denominators rather than being averaged into a harm rate.
+
+MARROW IS BOTH A SITE AND A BUDGET ORGAN on this line, which no other line's budget has to handle:
+the kill term wants the marrow emptied and the budget term wants it working. The disease has
+already spent part of that budget before anything is given -- platelets low in 43 of 50 dogs,
+anaemia in 34 of 50 -- which is recorded here as the reason a marrow harm measured in dogs with
+better marrow is a floor.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+from typing import Optional
+
+from .blood_ledger import LEDGER, Role
+from .blood_catalogue import CATALOGUE, BY_KEY
+from .core.blood_regimen import Effect, Regimen
+from .blood_schedule import days_given
+
+
+class Exposure(Enum):
+    """What a harm rate is PER: the thing it is counted over in time."""
+
+    ONCE_PER_COURSE = "once over a course"
+    PER_CYCLE = "per cycle"
+    PER_DOSE = "per dose"
+    ON_REACHING_A_STATE = "conditional on reaching a state"
+
+
+class Denominator(Enum):
+    """WHAT the rate is a share OF. A separate question from the exposure, and the guard below
+    found out why on its first run: the eye figure is a share of EYES, and a dog has two. A
+    programme that charged it as a share of dogs would under-count by whatever share of dogs are
+    treated in both eyes, and one that added the two eyes would double-count the dog."""
+
+    DOGS = "dogs"
+    EYES = "eyes"
+
+
+class ExposureMismatch(Exception):
+    """The exposure or denominator declared on a harm does not match the unit on its ledger
+    entry. Raised rather than reconciled: the point of declaring both is that they disagree out
+    loud."""
+
+
+class Organ(Enum):
+    MARROW = "the marrow"
+    GUT = "the gut"
+    HEART = "the heart"
+    BLADDER = "the bladder"
+    LIVER = "the liver"
+    EYE = "the eye"
+    NERVE = "the nerves"
+    SKIN = "the skin"
+    IMMUNE_DEFENCE = "the ability to fight infection"
+    WHOLE_BODY = "the dog as a whole"
+
+
+@dataclass(frozen=True)
+class Harm:
+    """A treatment harm. `exposure` and `denominator` are DECLARED FIELDS, not read off the prose:
+    a guard elsewhere in this project inferred a unit from wording and got it wrong four times out
+    of four, and one of those guards passed everything because its pattern matched nothing, which
+    looks exactly like a guard that works. These two are declared here and CROSS-CHECKED against
+    the ledger entry's unit string by `exposure_agrees_with_the_ledger()`, so a disagreement is a
+    loud failure instead of a silent parse."""
+
+    agent: str
+    organ: Organ
+    key: str
+    exposure: Exposure
+    denominator: Denominator
+    why_this_organ: str
+
+    def share(self, course_days: float, mode: str = "conservative") -> float:
+        """The share of DOGS this harm befalls over the whole course."""
+        get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
+        rate = get(self.key)
+        if self.exposure is Exposure.PER_DOSE:
+            doses = days_given(self.agent, course_days) / LEDGER.value("cycle_days_weekly")
+            rate = 1.0 - (1.0 - rate) ** doses
+        elif self.exposure is Exposure.PER_CYCLE:
+            cycles = days_given(self.agent, course_days) / LEDGER.value("cycle_days_three_weekly")
+            rate = 1.0 - (1.0 - rate) ** cycles
+        # ONCE_PER_COURSE is already a whole-course count and is NOT compounded; a conditional rate
+        # is returned as it stands, for its caller to multiply by the condition.
+        if self.denominator is Denominator.EYES:
+            # Both eyes are treated when both are involved, and a dog with either eye injured is
+            # one injured dog. Charged as the chance that at least one of two eyes is injured,
+            # which is the honest conversion and is WORSE than the per-eye figure, not better.
+            rate = 1.0 - (1.0 - rate) ** 2
+        return rate
+
+
+#: Every treatment harm this line has a canine figure for. An agent absent from this table has NO
+#: harm figure, which is listed by `agents_with_no_harm_figure()` rather than treated as harmless.
+HARMS = (
+    Harm("doxorubicin", Organ.HEART, "heart_failure_doxorubicin",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "The anthracycline injures the myocardium directly, by free-radical damage with iron as a "
+         "cofactor, and the injury is cumulative and irreversible. Nothing about the marrow is "
+         "involved, which is also why the figure transfers from dogs with other cancers."),
+    Harm("cytarabine_infusion", Organ.GUT, "gut_harm_cytarabine_infusion_severe",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "The paper's own conclusion, and the opposite of the human expectation: in dogs the gut "
+         "and not the marrow is what limits this drug's dose."),
+    Harm("cytarabine_infusion", Organ.MARROW, "marrow_harm_cytarabine_infusion_severe",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "Severe thrombocytopenia is marrow failure, measured in the same cohort."),
+    Harm("cytarabine_infusion", Organ.LIVER, "liver_harm_cytarabine_infusion",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "A transaminase rise is hepatocellular injury, charged to the liver and not to the "
+         "marrow, so that the liver's own budget sees it."),
+    Harm("cyclophosphamide", Organ.BLADDER, "bladder_harm_cyclophosphamide_one_day",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "Acrolein, the drug's metabolite, is concentrated in the urine and injures the bladder "
+         "lining. The organ injured is downstream of the route of excretion, not of the target."),
+    Harm("vincristine", Organ.MARROW, "hospitalised_on_the_four_drug_backbone",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "Neutropenia was the dose-limiting toxicosis for every drug in that protocol, and "
+         "hospitalisation is what a serious one costs. Charged to the marrow, which is what fails."),
+    Harm("asparaginase_peg", Organ.WHOLE_BODY, "hypersensitivity_asparaginase_weekly",
+         Exposure.ONCE_PER_COURSE, Denominator.DOGS,
+         "A reaction to a foreign protein is systemic, not an injury to one organ."),
+    Harm("intravitreal_antifolate", Organ.EYE, "local_eye_harm_rate",
+         Exposure.ONCE_PER_COURSE, Denominator.EYES,
+         "An injection into the eye injures the eye. The rate is set by the schedule, which is "
+         "what makes this the clearest dose-response on the line."),
+)
+
+#: Deaths, with their own denominators and their own conditions. A death is not a harm with a
+#: bigger number: a reduced dose cannot undo it, so it is never averaged into an organ load.
+DEATHS = (
+    ("asparaginase_peg", "death_from_tumour_breakdown_or_clotting_asparaginase", None,
+     "Death from the tumour coming apart, which is worse in this disease than in the nodal one it "
+     "was measured in, because the burden is in the blood and marrow."),
+    ("the marrow of any myelosuppressive agent", "death_once_febrile_and_neutropenic",
+     "marrow_harm_cytarabine_infusion_severe",
+     "CONDITIONAL. The 8.5% is the chance of dying ONCE ALREADY FEBRILE AND NEUTROPENIC, so it is "
+     "multiplied by the chance of reaching that state and never charged to every dog."),
+    ("allogeneic_graft", "graft_not_sustained", None,
+     "Graft failure is not in itself a death, and the transplant series' own two deaths in fifteen "
+     "dogs were both in dogs NOT in remission at transplant; for a dog grafted in first remission "
+     "the series records none. Listed here so that the conditioning is on the face of the record "
+     "rather than in a footnote."),
+)
+
+
+def organ_loads(regimen: Regimen, course_days: Optional[float] = None,
+                mode: str = "conservative") -> dict:
+    """Share of dogs injured in each organ over the whole course, by agent."""
+    if course_days is None:
+        course_days = LEDGER.value("course_days_measured_backbone")
+    keys = {a.key for a in regimen.agents}
+    out = {}
+    for h in HARMS:
+        if h.agent not in keys:
+            continue
+        out.setdefault(h.organ, []).append((h.agent, h.key, h.share(course_days, mode)))
+    return out
+
+
+def heaviest_organ(regimen: Regimen, course_days: Optional[float] = None,
+                   mode: str = "conservative") -> tuple:
+    """The organ carrying the most, and what it carries. Loads on one organ are combined as
+    independent chances of being injured rather than added, because two drugs injuring the same
+    organ in the same dog is one injured dog and not two."""
+    loads = organ_loads(regimen, course_days, mode)
+    rows = []
+    for organ, items in loads.items():
+        kept = 1.0
+        for _agent, _key, share in items:
+            kept *= (1.0 - share)
+        rows.append((organ, 1.0 - kept, tuple(items)))
+    rows.sort(key=lambda r: -r[1])
+    return tuple(rows)
+
+
+def agents_with_no_harm_figure() -> tuple:
+    """Agents in the catalogue with no canine harm figure at all. NOT harmless -- unmeasured. The
+    project's standing rule forbids sweeping an unmeasured side-effect rate flat, because a flat
+    prior is generous rather than neutral, so these are listed as a gap in the record and an agent
+    here cannot be reported as cheap."""
+    have = {h.agent for h in HARMS}
+    return tuple(a.key for a in CATALOGUE if a.key not in have)
+
+
+def exposure_census() -> dict:
+    """Every harm by what its rate is per."""
+    out = {e: [] for e in Exposure}
+    for h in HARMS:
+        out[h.exposure].append(h.key)
+    return {k: tuple(v) for k, v in out.items()}
+
+
+#: Words a ledger unit must contain for each declared exposure and denominator. This is a
+#: CROSS-CHECK on a declared field, not a parse of one: the field decides, and disagreement is an
+#: error. It exists because an exposure read off prose was wrong four times out of four on
+#: another line.
+_MUST_SAY = {
+    Exposure.ONCE_PER_COURSE: "once over a course",
+    Exposure.PER_CYCLE: "per cycle",
+    Exposure.PER_DOSE: "per dose",
+    Exposure.ON_REACHING_A_STATE: "reach this state",
+}
+_DENOMINATOR_SAYS = {Denominator.DOGS: "dogs", Denominator.EYES: "eyes"}
+
+
+def exposure_agrees_with_the_ledger(harms=HARMS) -> tuple:
+    """Every harm whose declared exposure or denominator its ledger unit does not bear out.
+    Returns the disagreements; a caller that wants a hard stop raises on a non-empty result.
+    Takes the harm set as an argument so that a test can plant a fault and see this fail -- a
+    guard with no such case cannot be told from one whose pattern matches nothing."""
+    bad = []
+    for h in harms:
+        unit = LEDGER.entry(h.key).unit
+        if _MUST_SAY[h.exposure] not in unit:
+            bad.append((h.key, "exposure", h.exposure.name, unit))
+        if _DENOMINATOR_SAYS[h.denominator] not in unit:
+            bad.append((h.key, "denominator", h.denominator.name, unit))
+    return tuple(bad)

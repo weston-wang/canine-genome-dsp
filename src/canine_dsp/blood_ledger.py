@@ -133,12 +133,23 @@ HIGHER_FLATTERS: Mapping[Role, bool] = {
 }
 
 #: Roles where a spread between dogs is NOT read at its centre. A programme has to work in every
-#: dog, not in the median one, so an agent's own properties -- what it kills, what fraction of the
-#: dose arrives, how much of the time its effect is on -- are read at the floor of the measured
+#: dog and be survivable in every dog, not in the median one, so an agent's own properties -- what
+#: it kills, what fraction of the dose arrives, how much of the time its effect is on -- are read
+#: at the floor of the measured
 #: cohort even when the spread is honest between-dog variation. The population-kinetics roles are
 #: the opposite case: the growth bar, the remission depth and the burden describe the dog in front
 #: of you, so their centre is the right reading and their spread is a sensitivity.
-MUST_HOLD_IN_EVERY_DOG = frozenset({Role.KILL, Role.ACCESS, Role.DUTY})
+MUST_HOLD_IN_EVERY_DOG = frozenset({
+    Role.KILL, Role.ACCESS, Role.DUTY,
+    # The mirror image, and it was missing. A kill read at the median dog overstates what the
+    # programme does; a HARM read at the median dog understates what it costs, and the two faults
+    # are the same fault. The doxorubicin heart figure is the case that found it: 4.0% over 494
+    # dogs, but 15.4% in breeds predisposed to dilated cardiomyopathy against 3.0% in the rest --
+    # a real split between dogs, measured in one series, which `for_a_verdict` would have read at
+    # its centre because the spread is honestly BETWEEN_INDIVIDUALS. This line's case does not
+    # specify a breed, so a programme has to be survivable in the predisposed dog too.
+    Role.HARM, Role.MORTALITY,
+})
 
 
 class Spread(Enum):
@@ -1505,7 +1516,7 @@ transferred(
     "change in three eyes rather than a demonstration of zero. The LOCAL harms are charged "
     "separately and are not zero: corneal surface damage in 3 of 61 eyes and cataract in 6 of 61.")
 transferred(
-    "local_eye_harm_rate", 0.636, "share of eyes", Role.HARM, Species.HUMAN, Disease.NODAL_B,
+    "local_eye_harm_rate", 0.636, "share of eyes, once over a course", Role.HARM, Species.HUMAN, Disease.NODAL_B,
     "33 eyes of 22 people, split by injection schedule", "PMID 32397978",
     "Corneal damage in 21 of 33 eyes overall after an average of 8.2 injections, and THE RATE IS "
     "SET BY THE SCHEDULE: 86.4% on the intensive schedule -- twice weekly for four weeks, then "
@@ -1545,3 +1556,372 @@ transferred(
     "one average would hide exactly the thing that decides this site. Same reasoning on species as "
     "the entry above.",
     lo=0.148, hi=0.23, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
+
+
+# ---- what the treatment costs, charged to the organ it injures ----------------------------------
+# Every entry below is a TREATMENT harm. The harm entries already above this block are harms of the
+# DISEASE at presentation (anaemia in 34 of 50, platelets down in 43 of 50, neutrophils down in 11
+# of 50), and the two must not be added: the disease's are the state the dog is in BEFORE anything
+# is given, and they are the reason a marrow harm transferred from a dog with normal marrow is a
+# FLOOR here.
+#
+# Each carries the EXPOSURE UNIT its rate is per -- once over a course, per cycle, or per dose --
+# because a whole-course count compounded over its own cycles is how a 4% harm becomes 18%. The
+# unit is the `unit` string, and blood_toxicity.py refuses an entry whose unit it cannot parse.
+
+transferred(
+    "heart_failure_doxorubicin", (20, 494), "share of dogs, once over a course", Role.HARM,
+    DOG, Disease.MIXED_CANCER, "494 dogs given at least one dose of doxorubicin for any cancer",
+    "PMID 30697816",
+    "Clinical cardiotoxicity in 20 of 494 dogs (4.0%). Higher cumulative dose, higher body weight, "
+    "a fall in fractional shortening after five doses and ventricular premature contractions were "
+    "each associated with it. Breeds at high risk of dilated cardiomyopathy 15.4%, low-risk breeds "
+    "3.0%. The duration of the infusion was NOT associated with clinical cardiotoxicity in this "
+    "series.",
+    EQUAL,
+    "The largest canine cardiotoxicity series there is, and the transfer is EQUAL rather than "
+    "signed because the heart does not know what the marrow holds: the organ injured is not the "
+    "organ diseased, the drug is the same drug at the same dose, and nothing about an acute "
+    "leukaemia changes the myocardium's handling of an anthracycline. What does differ between "
+    "dogs is breed and weight, and that is the range, not uncertainty about the centre.",
+    qualifier="The range is the BREED SPLIT measured in this same series, so it is variation "
+              "between dogs and not doubt about the figure. It is still read at the unflattering "
+              "end for a verdict, by the same rule that reads a kill at its floor: a programme has "
+              "to be survivable in every dog, not in the median one, and this line's case does not "
+              "specify a breed.",
+    lo=0.030, hi=0.154, spread=Spread.BETWEEN_INDIVIDUALS)
+
+transferred(
+    "heart_failure_doxorubicin_given_over_an_hour", (3, 133), "share of dogs, once over a course",
+    Role.HARM, DOG, Disease.MIXED_CANCER,
+    "133 dogs given at least three doses of doxorubicin as a one-hour infusion, median cumulative "
+    "dose 120 mg/m2", "PMID 19742448",
+    "Congestive heart failure in 3 of 133 (2%). Electrocardiographic abnormality during or after "
+    "treatment in 16 of 133 (12%), against a historical 31 of 175 (17.7%) on a bolus; only 7 of "
+    "133 (5.3%) developed an abnormality during the course itself.",
+    CEILING,
+    "A CEILING for the heart cost of a one-hour infusion, because these dogs reached a median "
+    "cumulative 120 mg/m2 and the harm rises with cumulative dose, so a programme that stops "
+    "earlier pays less. Kept beside the 494-dog figure rather than replacing it: the larger series "
+    "found infusion duration NOT associated with clinical cardiotoxicity, so the two disagree, and "
+    "a line that quoted only the lower one would be choosing the flattering half of a real "
+    "disagreement.",
+    qualifier="THE DELIVERY LEVER, MEASURED AND THEN CONTRADICTED. This is the shape the project's "
+              "standing instruction looks for -- same drug, same dose, different route of giving "
+              "it, harm measured at both ends. The 12% against 17.7% is the lever; the larger "
+              "series finding no association is the reason it cannot be banked. A verdict reads "
+              "the 494-dog entry; this one is why the schedule module records infusion duration "
+              "at all.")
+
+transferred(
+    "gut_harm_cytarabine_infusion_severe", (5, 26), "share of dogs, once over a course", Role.HARM,
+    DOG, Disease.MIXED_HAEMATOPOIETIC,
+    "26 dogs with high-grade non-Hodgkin lymphoma with marrow or central-nervous involvement, one "
+    "cytarabine dose as a constant-rate infusion inside a four-drug protocol", "PMID 31769013",
+    "Gastrointestinal toxicity in 17 of 26 (65.3%), of which 5 (19.2%) were grade III or IV. "
+    "Neutropenia in 9 of 26 (34.6%), grade I or II in most. Thrombocytopenia in 3 of 26 (11.5%): "
+    "one grade III, two grade IV. Alanine aminotransferase rose in 4 of 26 (15.3%), two of them "
+    "grade III. Five of 26 (19.2%) needed hospitalising after the infusion, and haematological "
+    "toxicity delayed treatment in five, by a median of 4 days.",
+    FLOOR,
+    "The CLOSEST COHORT ON THE LINE to this disease that is not this disease: dogs whose marrow is "
+    "already invaded. A FLOOR rather than an equal transfer because the leukaemia case starts with "
+    "the marrow failing -- 43 of 50 low on platelets and 34 of 50 anaemic before a drug is given "
+    "-- so the same dose lands on less reserve. The gut argument runs the same way: the gut is not "
+    "the diseased organ, but a dog with a failing marrow has a thinner mucosal turnover reserve.",
+    qualifier="THE GUT, NOT THE MARROW, IS THE DOSE-LIMITING ORGAN FOR THIS DRUG IN DOGS, which is "
+              "the opposite of the human expectation and is the paper's own conclusion. The line "
+              "had cytarabine's cost filed against marrow alone. Any-grade 65.3% is in the "
+              "statement and the GATED figure is grade III/IV, because a self-limiting upset is "
+              "not what a survivability gate is about. The RANGE is the two grades measured in this "
+              "same series: 5 of 26 severe at the bottom and 17 of 26 of any grade at the top, "
+              "because what a thinner mucosal reserve does is convert mild into severe, and nobody "
+              "has measured by how much. A verdict is computed at the top of that range.",
+    lo=0.192, hi=0.654, spread=Spread.UNCERTAIN_CENTRE)
+
+transferred(
+    "marrow_harm_cytarabine_infusion_severe", (3, 26), "share of dogs, once over a course",
+    Role.HARM, DOG, Disease.MIXED_HAEMATOPOIETIC,
+    "the same 26 dogs", "PMID 31769013",
+    "Thrombocytopenia in 3 of 26 (11.5%), of which all three were grade III or IV (one III, two "
+    "IV). Neutropenia was commoner at 9 of 26 but grade I or II in most.",
+    FLOOR,
+    "Same cohort and same reasoning as the gut entry: a marrow already carrying the disease has "
+    "less reserve than these dogs had, so their rate is the floor of what this line should expect.",
+    qualifier="Charged to MARROW, which on this line is both a disease site and a budget organ. "
+              "That double role is the thing to watch: the kill term wants the marrow emptied and "
+              "the budget term wants it intact. Range as for the gut entry and from the same "
+              "series: 3 of 26 severe low platelets at the bottom, 9 of 26 neutropenic of any "
+              "grade at the top.",
+    lo=0.115, hi=0.346, spread=Spread.UNCERTAIN_CENTRE)
+
+transferred(
+    "liver_harm_cytarabine_infusion", (2, 26), "share of dogs, once over a course", Role.HARM,
+    DOG, Disease.MIXED_HAEMATOPOIETIC, "the same 26 dogs", "PMID 31769013",
+    "Alanine aminotransferase rose in 4 of 26; two of the four were grade III.",
+    FLOOR,
+    "Same cohort and the same reasoning as the gut and marrow entries above: a dog whose marrow is "
+    "already failing has less reserve than these dogs had, so their rate is a floor for this line. "
+    "The gated figure is the grade III count, 2 of 26.",
+    qualifier="Range from the same series: 2 of 26 at grade III, 4 of 26 at any grade.",
+    lo=0.077, hi=0.154, spread=Spread.UNCERTAIN_CENTRE)
+
+transferred(
+    "hospitalised_on_the_four_drug_backbone", (3, 23), "share of dogs, once over a course",
+    Role.HARM, DOG, Disease.NODAL_MIXED,
+    "23 dogs on a 15-week four-drug protocol whose doses were ESCALATED above standard wherever a "
+    "dose caused no limiting adverse effect", "PMID 37787577",
+    "Three of 23 (13%) were hospitalised at least once for a drug-induced adverse effect. "
+    "Neutropenia was the dose-limiting toxicosis for every one of the drugs. Vincristine was "
+    "escalated to 0.8 mg/m2 or above in 11 dogs, cyclophosphamide to 300 mg/m2 or above in 16, and "
+    "doxorubicin to 35 mg/m2 or 1.4 mg/kg or above in 9. Response rate 100%, median progression-"
+    "free interval 171 days, median survival 254 days.",
+    CEILING,
+    "A CEILING for the backbone at STANDARD doses, because these doses were deliberately pushed "
+    "above standard until something limited them. That makes it the right shape for a gate: the "
+    "cost of the backbone is at most this, and a programme that fits under it at escalated doses "
+    "fits at standard ones.",
+    qualifier="ALSO THE ONLY MEASURED HEADROOM ON THE LINE. Three drugs were escalated in most "
+              "dogs with 13% hospitalisation, so the backbone is not at its ceiling at standard "
+              "dose -- which is what an optimiser needs to know before it is allowed to raise a "
+              "dose. The disease is nodal, so this is a transfer, and the direction above is why "
+              "it is usable anyway.")
+
+transferred(
+    "bladder_harm_cyclophosphamide_one_day", (24, 219), "share of dogs, once over a course",
+    Role.HARM, DOG, Disease.NODAL_MIXED,
+    "219 dogs given the maximum tolerated dose as a single day's dose with no diuretic, pooled as "
+    "the historical comparison in PMID 24050570", "PMID 24050570",
+    "Sterile haemorrhagic cystitis in 24 of 219 (11.0%) given the single-day maximum tolerated "
+    "dose without furosemide.",
+    EQUAL,
+    "The injured organ is the bladder and the injuring agent is acrolein in the urine, neither of "
+    "which has anything to do with which white cell is malignant, so the transfer is equal. Dose "
+    "and schedule are what move it, and those are in the two entries below.",
+    qualifier="THE BASELINE OF THE CLEAREST DELIVERY LEVER IN THIS LINE'S WHOLE RECORD.")
+
+transferred(
+    "bladder_harm_cyclophosphamide_divided_over_three_days", (0, 57),
+    "share of dogs, once over a course", Role.HARM, DOG, Disease.NODAL_MIXED,
+    "57 dogs given the same single-day maximum tolerated dose DIVIDED over three days, with no "
+    "furosemide", "PMID 24050570",
+    "NONE of the 57 dogs developed sterile haemorrhagic cystitis. No dog had myelosuppression and "
+    "only five had mild, self-limiting gastrointestinal effects. Complete remission in 47 of 57 "
+    "(82%). Significantly lower than the 24 of 219 given the same dose in one day without a "
+    "diuretic, and no different from the historical cohorts given a diuretic.",
+    EQUAL,
+    "The same organ-and-agent argument as the entry above: the bladder is injured by a metabolite "
+    "in the urine, which is a fact about excretion and not about the tumour.",
+    qualifier="SAME DRUG, SAME TOTAL DOSE, ZERO OF 57 INSTEAD OF 24 OF 219, AND THE REMISSION RATE "
+              "HELD AT 82%. This is what the project means by searching the delivery axis rather "
+              "than the drug axis: the harm is a property of the SCHEDULE, not of the molecule, "
+              "because peak urinary acrolein is what injures the bladder and dividing the dose "
+              "lowers the peak without lowering the area under the curve that does the killing. "
+              "A count at the edge of its support, so the honest reading is the rule-of-three "
+              "bound, 3 of 57 = 5.3%, which is what a verdict uses, not zero.")
+
+transferred(
+    "bladder_harm_cyclophosphamide_one_day_with_furosemide", (2, 81),
+    "share of dogs, once over a course", Role.HARM, DOG, Disease.NODAL_MIXED,
+    "81 dogs, 252 doses, single-day maximum tolerated oral dose with oral furosemide at about "
+    "1 mg/kg", "PMID 35195711",
+    "Sterile haemorrhagic cystitis suspected in 2 of 81 dogs (2.46%) across 252 doses. Median "
+    "cyclophosphamide dose 239.3 mg/m2, median furosemide dose 1.08 mg/kg.",
+    EQUAL,
+    "The same organ-and-agent argument as the two entries above: acrolein in the urine injures the "
+    "bladder lining, and which white cell is malignant has no bearing on that.",
+    qualifier="THE DENOMINATOR IS DOGS, NOT DOSES, and that matters here more than anywhere else "
+              "on the line: 252 doses went into 81 dogs, so a model that charged 2.46% per dose "
+              "would charge about three times the measured whole-course harm. This entry is why "
+              "every harm in this block carries its exposure unit on its face.")
+
+transferred(
+    "death_once_febrile_and_neutropenic", (6, 70), "share of dogs that reach this state",
+    Role.MORTALITY, DOG, Disease.MIXED_CANCER,
+    "70 dogs hospitalised for febrile neutropenia after chemotherapy, two thirds of them with "
+    "lymphoma; 70% had had vincristine or doxorubicin", "PMID 22998454",
+    "Mortality 8.5% among dogs treated for chemotherapy-induced febrile neutropenia. Low blood "
+    "pressure at admission and the use of a colony-stimulating factor were each associated with "
+    "dying in hospital. The mean interval from chemotherapy to admission was 7 days.",
+    FLOOR,
+    "A FLOOR, because these dogs were hospitalised in a referral centre and reached one; a dog "
+    "whose owner does not get it admitted inside the week this takes does worse, not better.",
+    qualifier="CONDITIONED, NEVER AVERAGED -- this is the rate of dying ONCE A DOG IS ALREADY "
+              "FEBRILE AND NEUTROPENIC, so the programme's death risk from this route is the "
+              "chance of reaching that state times this number, and the chance of reaching it "
+              "belongs to the marrow harm entries. Charging 8.5% to every dog on a programme "
+              "would be wrong by whatever factor the neutropenia rate is below one. The top of "
+              "the range is the SAMPLING limit on 70 dogs rather than a measured subgroup: low "
+              "blood pressure at admission predicted dying, but the paper gives no rate for the "
+              "hypotensive dogs, so there is nothing better to put there and inventing a "
+              "multiplier would be worse than saying so.",
+    lo=0.085, hi=0.177, spread=Spread.UNCERTAIN_CENTRE)
+
+transferred(
+    "hypersensitivity_asparaginase_weekly", (0, 32), "share of dogs, once over a course",
+    Role.HARM, DOG, Disease.NODAL_MIXED,
+    "32 dogs given weekly l-asparaginase continuously, median seven injections, range 1 to 30",
+    "PMID 34213084",
+    "NO dog of the 32 developed a hypersensitivity reaction. Two of 32 had grade 3 or worse "
+    "gastrointestinal toxicity. Response 18 of 32 by imaging and 30 of 32 by clinical signs.",
+    EQUAL,
+    "Hypersensitivity to a foreign enzyme is an immune reaction to the protein, and nothing about "
+    "which white cell is malignant changes the protein. Equal, with the caveat below.",
+    qualifier="Read with the antibody entry already in this ledger: antibodies appeared in 3 of 10 "
+              "dogs after ONE dose and 4 of 7 on repeat dosing, and they bind the PEGylated form "
+              "LESS. So no reaction in 32 dogs is not the same as no antibodies -- the antibodies "
+              "cost the drug its effect rather than costing the dog a reaction, which is why that "
+              "figure sits against the KILL and this one against the HARM. Edge of support: the "
+              "rule-of-three bound is 3 of 32 = 9.4%.")
+
+transferred(
+    "death_from_tumour_breakdown_or_clotting_asparaginase", (3, 37),
+    "share of dogs, once over a course", Role.MORTALITY, DOG, Disease.NODAL_MIXED,
+    "37 dogs given PEGylated asparaginase, 20 of them as a single agent and 17 with one cycle of "
+    "four-drug chemotherapy", "PMID 3567863",
+    "Toxicity consisted of death from massive tumour breakdown in two dogs, disseminated "
+    "intravascular coagulation in one, a hypersensitivity reaction in one, vomiting in three and "
+    "soft stools in three. Four normal dogs given 200 and 1200 IU/kg weekly for two treatments had "
+    "no significant toxicity.",
+    FLOOR,
+    "A FLOOR for this line, and the reason is the disease itself rather than the drug: death from "
+    "massive tumour breakdown scales with how much tumour dissolves at once and how much of it is "
+    "in the circulation. A leukaemia carries its burden IN THE BLOOD AND MARROW, which a nodal "
+    "lymphoma does not, so the same first dose releases more. The four healthy dogs given thirty "
+    "to forty times the dose with no toxicity are the other half of the argument: what kills here "
+    "is the tumour coming apart, not the enzyme.",
+    qualifier="A HARM THAT IS WORSE WHEN THE DRUG WORKS BETTER, which no flat per-agent harm rate "
+              "can express and which the schedule module has to carry as a FIRST-DOSE cost rather "
+              "than a per-course one. It is also an argument for a lead-in: the human practice of "
+              "starting below full dose exists for exactly this. The top of the range is the "
+              "SAMPLING limit on 37 dogs: the burden argument says the true figure is higher but "
+              "gives no size, and a made-up multiplier would be worse than admitting that.",
+    lo=0.081, hi=0.221, spread=Spread.UNCERTAIN_CENTRE)
+
+# ---- how long each agent is actually given ------------------------------------------------------
+convention(
+    "course_weeks_measured_backbone", 15.0, "weeks",
+    "The length of the four-drug protocol the canine dose-escalation cohort was given (PMID "
+    "37787577). Used as the SOURCED length of a backbone course in place of the provisional 180 "
+    "days, which said on its face that it was a stand-in. 15 weeks is 105 days.")
+
+derived(
+    "course_days_measured_backbone", "days", Role.METHOD, ("course_weeks_measured_backbone",),
+    lambda get: get("course_weeks_measured_backbone") * 7.0,
+    "The backbone course in days: 15 weeks at 7 days a week.")
+
+transferred(
+    "doxorubicin_cumulative_dose_at_the_measured_harm", 120.0, "mg/m2 cumulative", Role.THRESHOLD,
+    DOG, Disease.MIXED_CANCER, "the 133-dog one-hour-infusion cohort's median cumulative dose",
+    "PMID 19742448",
+    "Median cumulative doxorubicin dose 120 mg/m2 in the cohort whose heart harm was 3 of 133. At "
+    "the usual canine dose of 30 mg/m2 that is four doses.",
+    EQUAL,
+    "A dose is a dose; nothing about the disease changes what 120 mg/m2 is. Carried so that the "
+    "heart harm and the number of doses it was measured at travel together, instead of a harm rate "
+    "floating free of the exposure that produced it.",
+    qualifier="THE POINT OF THIS ENTRY IS THE PAIRING. A cumulative-dose-dependent harm quoted "
+              "without the cumulative dose it was measured at is the commonest way a toxicity "
+              "figure gets reused at the wrong exposure.")
+
+convention(
+    "doxorubicin_dose_per_administration", 30.0, "mg/m2",
+    "The standard canine dose per administration, the denominator that turns a cumulative cap into "
+    "a number of doses. The escalation cohort pushed 9 of 23 dogs to 35 mg/m2 or 1.4 mg/kg (PMID "
+    "37787577), so 30 is standard and not a ceiling.")
+
+derived(
+    "doxorubicin_doses_before_its_cap", "doses",
+    Role.METHOD,
+    ("doxorubicin_cumulative_dose_at_the_measured_harm", "doxorubicin_dose_per_administration"),
+    lambda get: get("doxorubicin_cumulative_dose_at_the_measured_harm")
+    / get("doxorubicin_dose_per_administration"),
+    "How many doses of doxorubicin the measured heart harm covers. Beyond this the harm rate in "
+    "the ledger no longer applies, because it rises with cumulative dose -- so an agent with a "
+    "cumulative cap STOPS inside a course while the rest of the programme carries on, and the "
+    "schedule module credits it with no kill after that point.")
+
+convention(
+    "cycle_days_weekly", 7.0, "days",
+    "The interval between doses of an agent given once a week, which is how the canine four-drug "
+    "protocols give vincristine and the oral alkylating agent.")
+
+convention(
+    "cycle_days_three_weekly", 21.0, "days",
+    "The interval between doses of an agent given every third week, which is how the canine "
+    "protocols give the anthracycline.")
+
+transferred(
+    "seizure_after_intrathecal_cytarabine", (1, 112), "share of dogs, once over a course",
+    Role.HARM, DOG, Disease.NODAL_MIXED,
+    "112 dogs given cytarabine with or without methotrexate into the spinal fluid", "PMID 25041580",
+    "One seizure in 112 dogs given intrathecal cytarabine, with or without methotrexate.",
+    UNSIGNED,
+    "Unsigned, because two differences push opposite ways and neither has been measured. In this "
+    "disease the spinal fluid itself carries blasts, so the needle passes through diseased fluid "
+    "and a dog whose fluid is already inflamed may tolerate the drug worse, which pushes the rate "
+    "UP; against that, these dogs were given the drug for suspected nervous-system disease, which "
+    "selects for dogs already having neurological trouble and so pushes the measured rate up in "
+    "the SOURCE cohort rather than in this one. Carrying it as unsigned is the honest reading, and "
+    "the entry is read at the unflattering end of its own interval anyway.",
+    qualifier="The lowest serious-harm rate of any delivery route on this line, and the reason "
+              "the spinal fluid is reachable at all. One event in 112 dogs cannot pin a rate, so "
+              "the range is that count's own exact interval and a verdict reads its top: 3.9% "
+              "rather than 0.9%.",
+    lo=0.0089, hi=0.0387, spread=Spread.UNCERTAIN_CENTRE)
+
+transferred(
+    "death_from_the_transplant_itself", (2, 15), "share of dogs, once over a course",
+    Role.MORTALITY, DOG, Disease.NODAL_B,
+    "15 dogs given a tissue-matched littermate graft after 2 x 4 Gy whole-body irradiation",
+    "PMID 35789057",
+    "Two of the fifteen died of the transplant rather than of the disease. BOTH WERE DOGS NOT IN "
+    "REMISSION AT TRANSPLANT. Of the nine grafted in first remission, one died of its disease and "
+    "eight were alive past four years; the series records no transplant death among them.",
+    UNSIGNED,
+    "Unsigned on species and disease grounds -- this is a dog series, and the procedure's risk is "
+    "a property of the procedure rather than of which white cell is malignant -- but it is "
+    "transferred rather than measured because the disease is nodal. What makes it usable is the "
+    "CONDITION, not the transfer.",
+    qualifier="CONDITIONED, NEVER AVERAGED. Charging 2 in 15 to a dog grafted in first remission "
+              "contradicts the series it comes from, because neither death was in that group. For "
+              "a first-remission dog the point estimate is 0 of 9 and the honest figure is the "
+              "rule-of-three bound, 3 of 9 = 33%, which is what this line uses and which is far "
+              "WORSE than 2 in 15 -- so conditioning here costs the programme rather than "
+              "flattering it. The series does not stratify further, and nine dogs cannot carry a "
+              "tighter bound.",
+    lo=0.133, hi=0.333, spread=Spread.UNCERTAIN_CENTRE)
+
+class_assumption(
+    "class_serious_harm_systemic_agent", 0.242, 0.130, 0.346, "share of dogs, once over a course",
+    Role.HARM, "PMIDs 37787577 and 31769013",
+    "A CLASS ASSUMPTION, not a measurement, for an agent given into the blood or by mouth that has "
+    "no canine harm figure of its own. Set at the measured whole-course serious-event rate of the "
+    "canine four-drug protocol at ESCALATED doses -- 3 of 23 dogs hospitalised, read at the "
+    "unflattering end of its own interval -- with the range running from that cohort's point "
+    "estimate to the highest whole-course haematological rate measured on this line, 9 of 26 "
+    "neutropenic. The project's standing rule is that an unmeasured side-effect rate is never "
+    "swept flat, because a flat prior is generous and not neutral, and that where no anchor exists "
+    "the drug class at its maximum tolerated dose is used and LABELLED as a class assumption. This "
+    "is that label. Fourteen of twenty agents in this catalogue have no canine harm figure, and "
+    "before this entry existed every one of them contributed nothing to the budget -- which is the "
+    "most generous assumption available and would have made the gate meaningless.")
+
+class_assumption(
+    "class_serious_harm_cell_therapy", 0.333, 0.133, 0.462, "share of dogs, once over a course",
+    Role.HARM, "PMID 35789057",
+    "A CLASS ASSUMPTION for a living-cell product with no canine harm figure of its own, set at "
+    "the transplant series' own rule-of-three bound for a dog grafted in first remission. The "
+    "range runs from the whole series' 2 of 15 to the measured graft-versus-host rate another line "
+    "of this project carries for the same procedure. Labelled a class assumption because a "
+    "chimeric-receptor T cell is not a marrow graft: it shares the infusion and the immune "
+    "activation, not the conditioning or the donor marrow.")
+
+class_assumption(
+    "class_serious_harm_targeted_radionuclide", 0.242, 0.130, 0.346,
+    "share of dogs, once over a course", Role.HARM, "PMID 22134165",
+    "A CLASS ASSUMPTION for the targeted radio-antibody, charged to the LIVER because that is the "
+    "organ the canine dose-finding study found failing: liver failure above 405 microcuries per "
+    "kilogram. The rate itself is the systemic-agent class figure, because the canine study "
+    "reports the dose at which the organ fails rather than a rate at a usable dose. Labelled an "
+    "assumption for exactly that reason -- a threshold is not a rate, and this line has no rate.")

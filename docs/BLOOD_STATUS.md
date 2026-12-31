@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 126 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 150 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 50 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -651,3 +651,145 @@ the same ionising damage as the beam and now carries the same p53 dependence, an
 handled by efflux transporters and now carries that. One apparent gap was not one — the kinase
 inhibitor is defeated by a drug-site mutation and by a downstream bypass through its POSITION on a
 serial pathway rather than through a tag, which the outcome test sees and a wiring test would not.
+
+## B.10 What each drug costs, charged to the organ it injures — and the growth bar answered (2026-12-31)
+
+Fourteen canine figures sourced for what the treatment costs, each charged to the organ it
+injured and each carrying, on its face, the exposure its rate was measured at. All PubMed, all
+verified through the connector. None is a measurement in this disease: the whole toxicity layer
+is transfers and class assumptions, and the measured-in-this-disease count stays at 50 of 150.
+
+**The exposure unit is a declared field, and it has to be.** Four lines of this project have now
+compounded a whole-course count over its own cycles, the largest of them nineteen times over, and
+in every case the harm stopped binding once it was fixed. The clearest case here is the bladder
+figure: sterile haemorrhagic cystitis in 2 dogs of 81, **across 252 doses**. Charging that per
+dose charges about three times the measured whole-course harm. `Harm` therefore declares both the
+exposure (once over a course, per cycle, per dose, conditional on reaching a state) and the
+denominator (dogs, eyes), and a guard cross-checks both against the ledger entry's own unit.
+
+**The guard caught something on its first run, which is the point.** The eye figure's unit was
+"share of eyes", and a dog has two. A share of eyes is not a share of dogs. The conversion is now
+the chance that at least one of two eyes is injured, which is **worse** than the per-eye figure,
+not better — 0.636 becomes 0.868. Four guards on another line of this project passed everything
+because their patterns matched nothing, which looks exactly like a guard that works, so every
+guard here ships with a planted fault it fails on.
+
+### The delivery lever, measured properly for once
+
+Sterile haemorrhagic cystitis from the same drug at the same total dose:
+
+| how it was given | dogs affected | source |
+|---|---|---|
+| whole dose in one day, no diuretic | 24 of 219 (11.0%) | PMID 24050570's own comparison |
+| whole dose in one day, with furosemide | 2 of 81 (2.5%) | [PMID 35195711](https://doi.org/10.5326/JAAHA-MS-7169) |
+| **same dose divided over three days, no diuretic** | **0 of 57** | [PMID 24050570](https://doi.org/10.2460/javma.243.7.1025) |
+
+and the remission rate held at 47 of 57 (82%). The harm is a property of the **schedule**, not of
+the molecule: peak urinary acrolein is what injures the lining, and dividing the dose lowers the
+peak without lowering the area under the curve that does the killing. This is what the project's
+standing instruction to search the delivery axis is for, and it is the clearest instance the line
+has.
+
+### The gate bites
+
+Share of dogs injured, over the whole course, read at each figure's unflattering end, combined
+within an organ as independent chances of being injured (two drugs injuring one organ in one dog
+is one injured dog, not two):
+
+| organ | every agent that exists today | which agents |
+|---|---|---|
+| gut | **0.654** | cytarabine infusion |
+| marrow | **0.504** | cytarabine 0.346, the backbone 0.242 |
+| heart | 0.154 | the anthracycline |
+| liver | 0.154 | cytarabine infusion |
+| bladder | 0.139 | the alkylating agent |
+| whole body | 0.041 | the enzyme |
+
+Against a one-in-three serious-event budget over the whole course, the gut and the marrow are
+both over. Adding the eye agent takes the eye to 0.868. **So nothing here is reported as closing
+yet**, and the two organs over budget are the next thing the dose search has to resolve.
+
+**Fourteen of twenty agents have no canine harm figure at all.** Before this pass every one of
+them contributed nothing to the budget, which is the most generous assumption available and would
+have made the gate meaningless. They now carry a class assumption, labelled as one in code, set
+at the measured whole-course serious-event rate of the canine four-drug protocol at **escalated**
+doses, with its range running to the highest whole-course haematological rate measured on the
+line. That follows the project's rule: an unmeasured side-effect rate is never swept flat,
+because a flat prior is generous rather than neutral.
+
+### Harm and death are now read in every dog, not in the median one
+
+`MUST_HOLD_IN_EVERY_DOG` held KILL, ACCESS and DUTY: a programme has to work in every dog, not
+the median one. The mirror was missing. A harm read at the median dog understates what the
+programme costs, and that is the same fault. The case that found it: the anthracycline's heart
+figure is 4.0% over 494 dogs, but **15.4% in breeds predisposed to dilated cardiomyopathy against
+3.0% in the rest** — a real split between dogs, measured in one series, which the verdict reader
+would have taken at its centre because the spread is honestly between individuals. This line's
+case does not specify a breed. HARM and MORTALITY now read at the unflattering end too, and the
+anthracycline's heart cost went from 4.0% to 15.4%.
+
+### Deaths have their own ledger, conditioned and never averaged
+
+- **The transplant's two deaths in fifteen were both in dogs NOT in remission at transplant.** Of
+  the nine grafted in first remission the series records no transplant death. Charging 2 in 15 to
+  a first-remission dog contradicts the series it comes from. The honest figure is that group's
+  rule-of-three bound, 3 of 9 = 33%, which is far **worse** than 2 in 15 — so conditioning here
+  costs the programme rather than flattering it.
+- **Death from febrile neutropenia is 8.5% ONCE ALREADY FEBRILE AND NEUTROPENIC** (6 of 70,
+  [PMID 22998454](https://doi.org/10.1111/vco.12001)), so the programme's risk by that route is
+  the chance of reaching the state times that number. Charging 8.5% to every dog would be wrong
+  by whatever factor the neutropenia rate sits below one.
+- **Death from the tumour coming apart is worse when the drug works better.** Two of 37 dogs died
+  of massive tumour breakdown on the enzyme and one of clotting, while four healthy dogs given
+  thirty to forty times the dose had no significant toxicity ([PMID 3567863](https://doi.org/10.1002/1097-0142(19870615)59:12%3C2011::aid-cncr2820591207%3E3.0.co;2-m)).
+  What kills is the tumour dissolving, not the enzyme — and a leukaemia carries its burden in the
+  blood and marrow, where a nodal lymphoma does not. A floor, and a first-dose cost rather than a
+  per-course one.
+
+### An agent is credited only for as long as it is given
+
+The anthracycline's heart harm was measured at a median cumulative 120 mg/m², which at the
+standard 30 mg/m² is four doses, every third week: **84 days of a 105-day course**. Past that
+neither its harm figure nor its kill figure is the one that was measured, so it stops while the
+rest of the programme carries on. The course is cut at every such point and the surviving agents
+are combined **inside each piece**, because kills combine at a point in time and not over a
+course; adding each agent's own integral would assume full addition however the additivity
+exponent was set.
+
+The course length itself is now sourced — 15 weeks, the length of the canine protocol the dose
+escalation cohort was given — in place of the 180-day placeholder that said on its face it was
+one.
+
+**What the arithmetic says.** Eradication needs 25.33 natural logs. In the hardest dog it has to
+work in, the best programme of agents that exist today delivers 14.58 logs at the body while the
+disease regrows 17.27, so the net is **negative** and no length of course fixes it. That is
+consistent with the 56-day median relapse this line's growth bar was derived from, and it is the
+reason the body's answer rests on replacing the compartment rather than on killing through it.
+
+### The growth bar: answered, and the answer is structural
+
+Another line of this project, which carries kill as a multiple of growth exactly as this one
+does, found that a faster-growing tumour cleared **more often** than a slow one in that design —
+0.752 against 0.531 — because the absolute kill scales with growth. This line has both halves of
+that shape at once: one bar of 0.1645/day across all four strata, derived from one cohort's
+regrowth interval, with every agent's potency a multiple of it. Measured here rather than
+assumed:
+
+- **Doubling the growth bar changes the answer in 0 of 60 cells** (three programmes × four strata
+  × five compartments). The bar multiplies the kill and the regrowth alike, so it cancels from
+  the sign of the margin — and the sign of the margin is what OPEN and CLOSED mean. **A shared
+  bar across four strata therefore cannot hand any stratum an easier verdict.** A test asserts
+  this, so that the day an agent with an absolute per-day rate is added, it fails and says the
+  bar has become load-bearing.
+- **The other half is not cancelled.** Eradication compares a bar-scaled quantity, logs removed
+  less logs regrown, against a bar-free one, the logs the burden needs. The net scales exactly
+  linearly with the bar — −0.67, −1.34, −2.69, −5.38, −10.76 at a quarter, a half, one, two and
+  four times — while the 25.33 needed does not move. So a faster bar **does** flatter eradication,
+  and it is masked today only because no programme has a positive margin at the body. The guard
+  is in place before that changes rather than after.
+
+**The horizon, stated both ways.** Ten years is a conservative test for cure, not a prediction of
+ten more years of life; the reachable form is no recurrence for the rest of the dog's life. On
+this line the two statements coincide, because at 0.1645/day a remission held for ten years
+allows fewer than one surviving cell. The transplant evidence is read at four years, which is
+what its series followed: every dog alive past two years was alive past four.
