@@ -29,7 +29,14 @@ from .sites import SITES, SiteNotDeclared
 from .universe import TIERS
 
 #: Every compartment the site table computes in. An agent must say what it reaches in each.
-COMPARTMENTS = ("primary", "bed", "in_transit", "node", "basin", "blood_borne", "barrier")
+COMPARTMENTS = ("primary", "bed", "in_transit", "node", "basin", "blood_borne", "spinal_bed", "barrier")
+# "spinal_bed" was split out of "blood_borne" on 2026-12-31. The extradural spinal space sat in the
+# blood-borne compartment, which is the one with seventeen sites in it, so `spinal_radiation` -- a beam over
+# ONE VERTEBRA -- had to declare `blood_borne` to reach its own indication, and thereby bought full reach to
+# spleen, liver, marrow, lung, heart, bone, prostate, blood and distant nodes. Reach MULTIPLIES the kill, so
+# that is a local beam credited systemically: the cross-line rule is that a local route is not a free dose
+# increase. It was not live (the agent is not in the reported programme) but any search over the catalogue
+# could have picked it up against the one compartment that is open. Same defect class as a bundled site row.
 
 #: Classes a barrier does not pass, each for a stated physical reason rather than for want of a figure.
 ANTIBODY_CLASSES = ("checkpoint", "kit_antibody")       # 150 kDa proteins do not cross an intact barrier
@@ -123,7 +130,7 @@ class Agent:
 
 _LOCAL = ("primary", "bed")
 _LOCOREGIONAL = ("primary", "bed", "in_transit", "node", "basin")
-_SYSTEMIC = ("primary", "bed", "in_transit", "node", "basin", "blood_borne")
+_SYSTEMIC = ("primary", "bed", "in_transit", "node", "basin", "blood_borne", "spinal_bed")
 _SYSTEMIC_SMALL_MOLECULE = _SYSTEMIC + ("barrier",)
 _EVERYWHERE = _SYSTEMIC + ("barrier",)
 
@@ -242,7 +249,7 @@ _A = (
     # ---- does not care what a barrier passes, which is why these are the only agents that reach the barrier
     # ---- compartment in full. Each is charged for its own late injury, in its own organ.
     Agent("spinal_radiation", "A radiation field over the affected vertebra", "radiation", "exists today",
-          ("barrier", "blood_borne"), complete_response_fact="coarse_radiation_toceranib_prednisone_complete_response",
+          ("barrier", "spinal_bed"), complete_response_fact="coarse_radiation_toceranib_prednisone_complete_response",
           partial_or_overall_fact="coarse_radiation_toceranib_prednisone_response",
           cycles=1.0, days=21.0, harm_agent="radiation to the spine",
           note="The route for an intradural lesion, which no drug in this catalogue reaches at better than a third "
@@ -257,7 +264,7 @@ _A = (
 
     # ---- the missing axis. Its depth does NOT come from a response rate, which is why it is priced apart.
     Agent("natural_killer_cells", "Natural killer cells grown from the dog and given with radiation",
-          "innate_cells", "near future", _LOCOREGIONAL + ("blood_borne",),
+          "innate_cells", "near future", _LOCOREGIONAL + ("blood_borne", "spinal_bed"),
           cycles=1.0, days=42.0, harm_agent="the transferred innate cells",
           note="Ten dogs with spontaneous osteosarcoma, focal radiation and the dog's own natural killer cells into "
                "the tumour: five free of metastasis at six months, one alive at 17.9 months. The readout is freedom "

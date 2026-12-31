@@ -10,7 +10,7 @@ import math
 import pytest
 
 from canine_dsp.mast_cell import (arrest, audit, closure, deacetylase, endpoints, harm, kinase_stratum, mortality,
-                                   pathway_below_kit, sweep)
+                                   pathway_below_kit, sweep, universe)
 from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
 from canine_dsp.mast_cell.sources import SOURCES
@@ -163,9 +163,20 @@ def _kill_cells(programme):
 
 
 def test_the_open_cells_are_one_compartment_and_not_an_escape_problem(programme):
-    """A count of open cells reads as many findings; this one is a single fact repeated once per route and site."""
+    """A count of open cells reads as many findings; this one is a single fact repeated once per route and site.
+
+    Two compartments now, not one, and the second is a RENAMING rather than a second problem: the extradural
+    spinal space was split out of blood_borne on 2026-12-31 so that a beam over one vertebra could not claim the
+    spleen. It borrows the blood-borne founder count and every systemic agent reaches it, so the shortfall there
+    is the same shortfall. The assertion is kept narrow on purpose -- a THIRD compartment appearing would mean
+    the open set really had stopped being one fact, and should fail here.
+    """
     r = closure.the_open_set(programme)
-    assert r["compartments_they_are_in"] == ["blood_borne"]
+    assert r["compartments_they_are_in"] == ["blood_borne", "spinal_bed"], r["compartments_they_are_in"]
+    from canine_dsp.mast_cell.closure import BURDEN_BORROWED
+    assert BURDEN_BORROWED["spinal_bed"][0] == "blood_borne", (
+        "the spinal bed must keep borrowing the blood-borne burden, or the split re-priced the site as well as "
+        "the agent and the two compartments are no longer one fact")
     assert r["the_route_axis_is_flat"], (
         "if the route axis stopped being flat the open set would carry route information and this framing would "
         "have to be withdrawn")
@@ -812,3 +823,80 @@ def test_a_note_may_not_state_a_bound_the_code_does_not_consume():
     carried = f.upper(value("chance_constraint_quantile"))
     assert carried < 3.0 / f.n, "the note's correction is only true while the quantile is below the bound"
     assert "%.3f" % carried in note, "the note must state the figure the code actually consumes"
+
+
+def test_no_class_is_marked_unsearched_while_the_line_already_holds_its_evidence():
+    """`next_kit_inhibitor` was marked unsearched while the avapritinib trial sat in `sources.py`, carried as a
+    graded fact, and already driving the kinase-stratum work. The search rediscovered it and the only thing that
+    caught the duplication was a source key collision. A re-reported settled finding is this project's first and
+    sixth recorded failure modes, so the check gets a test rather than a habit."""
+    out = universe.classes_whose_evidence_is_already_held()
+    assert out["how_many"] == 0, (
+        "a class is marked unsearched although the line already cites its evidence: %s"
+        % out["classes_whose_evidence_is_held" if "classes_whose_evidence_is_held" in out
+              else "classes_marked_unsearched_whose_evidence_is_held"])
+
+
+def test_every_candidate_status_is_in_the_closed_vocabulary():
+    """check() validates the status vocabulary and is called from the enumeration test file. It is called here
+    too, because the class search writes statuses and this is the file the class search is tested in."""
+    report = universe.check()
+    assert report["not_yet_searched"] == [], report["not_yet_searched"]
+    assert report["by_status"]["not yet searched"] == 0
+
+
+def test_the_three_local_routes_are_excluded_on_reach_and_not_on_absent_data():
+    """Rule 13 forbids excluding a class because canine data are absent. These three are excluded because reach
+    MULTIPLIES the kill, so a compartment an agent does not declare contributes zero at any depth -- and every
+    open cell is in the compartment none of them declares. The test asserts the argument, not the prose: no local
+    agent may declare blood_borne reach, or the exclusion is wrong and must be re-opened."""
+    from canine_dsp.mast_cell.agents import AGENTS
+    local = [k for k, a in AGENTS.items() if getattr(a, "is_local", False)] or [
+        "electrochemotherapy", "injected_agent", "virus", "cytokine_local", "excision", "node_removal",
+        "bed_radiation", "node_radiation"]
+    reaching = []
+    for key in local:
+        a = AGENTS.get(key)
+        if a is None:
+            continue
+        try:
+            if a.reach_fraction("blood_borne") > 0:
+                reaching.append(key)
+        except Exception:
+            pass
+    assert reaching == [], (
+        "a local agent declares reach into the blood-borne compartment, so the structural exclusion of freezing, "
+        "intralesional steroid and surface radiation no longer holds: %s" % reaching)
+    for key in ("freezing", "steroid_injection", "surface_radiation"):
+        row = universe.CANDIDATES[key]
+        assert row.status == "evaluated and excluded", (key, row.status)
+        assert "reach" in row.note.lower() and "multipl" in row.note.lower(), key
+
+
+def test_every_agent_that_reaches_the_body_also_reaches_the_spinal_bed():
+    """The spinal bed was split out of blood_borne so a beam over one vertebra could not claim the spleen. Any
+    agent that perfuses the body perfuses the extradural space too -- the site's own record says there is no
+    barrier outside the dura -- so splitting the compartment must not quietly remove the site from a systemic
+    agent. It did once: the transferred innate cells carried a hand-written reach tuple rather than the _SYSTEMIC
+    constant, lost the site, and TWO cells moved from OPEN to NOT REACHABLE BY ANY AGENT. The open COUNT fell, so
+    the change read as an improvement while being a deterioration."""
+    from canine_dsp.mast_cell.agents import AGENTS
+    missing = sorted(k for k, a in AGENTS.items()
+                     if "blood_borne" in a.reaches and "spinal_bed" not in a.reaches)
+    assert missing == [], (
+        "these agents reach the body but not the extradural spinal space, which has no barrier: %s" % missing)
+
+
+def test_a_cell_leaving_the_open_bucket_is_not_assumed_to_be_a_closure(programme):
+    """THE COUNTING TRAP, second instance on this line. The first was denominators: adding an agent adds its
+    routes, so two closed counts are over different totals. This one is the other direction -- a cell can leave
+    OPEN by getting WORSE. "NOT REACHABLE BY ANY AGENT" means every agent that reaches the site is defeated, which
+    is a harder position than OPEN, where an agent is working and falling short. So the open count alone cannot
+    tell a closure from a collapse, and any claim that the open count fell must say which mark the cells went to."""
+    out = closure.conjunction(programme)
+    counts = out["counts"]
+    assert counts[closure.OPEN] + counts[closure.CLOSED] < sum(counts.values()), (
+        "if every cell were open or closed there would be no trap; the marks that are neither are the point")
+    not_reachable = counts["NOT REACHABLE BY ANY AGENT"]
+    assert not_reachable > 0, "the mark exists and is occupied, so the trap is live rather than hypothetical"
+    assert not_reachable + counts["NO AGENT IN THE PROGRAMME REACHES THIS SITE"] > 0

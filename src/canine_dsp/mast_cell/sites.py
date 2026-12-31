@@ -186,7 +186,7 @@ _ROWS = (
               "the row."),
     # ---------------------------------------------------------------------------------------------------------- D
     Site("extradural_spinal_space", D, "The space around the spinal cord, outside its covering",
-         Handling.COMPUTED_SYSTEMIC, "blood_borne",
+         Handling.COMPUTED_SYSTEMIC, "spinal_bed",
          "Five cases now: one case report, and a series in which ALL FOUR canine spinal tumours of this kind were "
          "extradural -- two distinct epidural masses, one invading from the paravertebral muscle, one in bone. "
          "Outside the dura there is no barrier, so this is ordinary perfused tissue for a drug; what is special is "

@@ -305,3 +305,20 @@ _s("collier2021", "Collier 2021", "33492438", "10.1007/s00280-020-04229-3",
 _s("welling2021", "Welling 2021", "34667843", "10.1002/lio2.643",
    "phase zero surgical study: AR-42 for three weeks before resection, drug measured in the removed tumour",
    country="United States")
+
+# --- the metabolic class (searched 2026-12-31) -----------------------------------------------------------------
+_s("griffin2018", "Griffin 2018", "29570234", "10.1111/vru.12612",
+   "FDG-PET/CT in 9 dogs with mast cell tumours of various grades", country="United States")
+_s("nishimura2020", "Nishimura 2020", "32101568", "10.1371/journal.pone.0229744",
+   "polyamine depletion by eflornithine in bone marrow derived mast cells", country="Japan")
+_s("acostaandrade2016", "Acosta-Andrade 2016", "27084713", "10.1007/s00726-016-2230-3",
+   "antizyme inhibitor 2 hypomorphic bone marrow derived mast cells", country="Spain")
+
+# --- the remaining classes (searched 2026-12-31) ---------------------------------------------------------------
+_s("gotlib2022", "Gotlib 2022", "35877999", "10.1182/blood.2021014612",
+   "review of avapritinib's licensure for advanced systemic mastocytosis", checked="abstract",
+   country="United States")
+_s("kluinnelemans2003", "Kluin-Nelemans 2003", "12933573", "10.1182/blood-2003-05-1699",
+   "cladribine in 10 people with severe systemic mastocytosis", country="Netherlands")
+_s("helbig2020", "Helbig 2020", "33093752", "10.1007/s12288-020-01279-8",
+   "cladribine in 9 people with advanced systemic mastocytosis", country="Poland")

@@ -84,6 +84,11 @@ BURDEN_BORROWED = {
     "barrier": ("blood_borne", "A site behind a barrier is seeded from the blood, so its founder count is the "
                                "blood-borne one; what differs is REACH, which is handled by the agents' own "
                                "declared reach and not by the burden."),
+    "spinal_bed": ("blood_borne", "The extradural spinal space is seeded from the blood like any other distant "
+                                  "site, so it keeps the blood-borne founder count it was scored on before the "
+                                  "compartment was split. The split was made for REACH alone -- to stop a beam "
+                                  "over one vertebra claiming the spleen -- and must not change the burden, or it "
+                                  "would silently re-price the site while purporting to re-price the agent."),
 }
 
 
@@ -194,7 +199,9 @@ NOT_RESPONSE_DERIVED = ("surgery", "node_surgery", "radiation", "innate_cells")
 DISTANT_CREDIT = 1.0
 
 #: Compartments a kill measured on a visible mass is being transferred INTO when it is credited there.
-DISTANT_COMPARTMENTS = ("blood_borne", "barrier")
+DISTANT_COMPARTMENTS = ("blood_borne", "spinal_bed", "barrier")
+# spinal_bed is kept here when it was split out of blood_borne, because dropping it would have REMOVED a
+# discount and made the site easier. A refactor must not hand the programme a credit as a side effect.
 
 #: Set true to score the line WITHOUT the outcome calibration. Kept only so the uncalibrated figures can be shown
 #: beside the calibrated ones, never as the reported verdict.
