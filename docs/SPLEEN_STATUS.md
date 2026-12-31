@@ -2341,3 +2341,74 @@ than stacking with it, since the share applies to the whole immune axis includin
 day across three independent corrections, every one landing on the same axis. None of the three is
 wrong. What it says is that the single binding axis absorbs every correction this line makes, and
 the record should carry how much room is left rather than only the latest number.
+
+## Marrow protection re-priced, the axis worked, and an alpha carrier found (2026-12-31)
+
+Module `hsa_marrow_axis`, 6 tests. Prompted by the trend recorded above: marrow room fell
+0.330 -> 0.218 -> 0.183 in one day through three independent corrections, all on the same axis,
+and protection had been scored nearly worthless back when the axis was not binding.
+
+**The re-price.** The shadow price on marrow rose 0.88 -> 1.13, about 28%. Every other axis
+prices at 0.0000 and is non-binding. The conclusion does not change: margin by available room
+runs 0.183 -> 1.114 (dose 0.373), 0.25 -> 1.186 (0.401), 0.33 -> 1.261 (0.430), 0.40 -> 1.321
+(0.454). The trigger is written down rather than left to judgement: protection becomes decisive
+only if some later correction brings the margin below about 0.4, and it is 1.11.
+
+**Separating the two marrow-loading agents in time is provably neutral**, not merely unhelpful.
+Combined marrow load is 0.2608 at gaps of 0, 180 and 365 days, because the whole-course budget
+counts days given and not when they fall. Recorded so the lever is not proposed again.
+
+**The carrier decides marrow exposure, not the isotope.** An alpha emitter's range is about
+50-100 micrometres against millimetres for a beta, so a fast-clearing small molecule spares
+marrow where a circulating antibody does not. From 106 patients on Ac-225-PSMA-617 (PMID
+35384462) the Beta posterior is 7/106 = 0.0741 whole-course over 4 x 56 days, i.e. 0.00957 per
+28 days against the beta emitter's 0.0167, a ratio of 0.573. The radioligand's whole-course
+marrow load falls 0.1522 -> 0.0882, freeing 0.064 of budget; room 0.183 -> 0.247, dose
+0.373 -> 0.400, margin 1.114 -> 1.183. Tier NEAR-FUTURE. **This is the first correction of the
+day that moves the floor UP**, recovering about 44% of what the re-filing cost.
+
+## Citation-subject sweep and bound-vs-target check (2026-12-31)
+
+Module `hsa_citation_audit`, 9 tests. Run after a defect found on another line: a citation
+pointing at a completely unrelated subject while the number it carried was correct, so nothing
+looked wrong; and a figure labelled a bound sitting about nine times above the quantity it was
+used for.
+
+**Subject sweep: this line is clean.** All 207 PMIDs cited in `src/canine_dsp/` and the two
+SPLEEN_* documents were collected; 182 were re-resolved on this pass and read against the claim
+each carries, and the other 25 had their contents read at source in the 2026-12-30 reference
+check or the 2026-12-31 import pass. **No pointer resolves to an unrelated subject.** The two
+oddest-looking ids are correct: both sulfasalazine papers belong to the ferroptosis entry point,
+and the feline masitinib pharmacokinetics paper is cited explicitly as the species gap it is.
+
+**One subject-of-claim mismatch, of a kind a title check cannot see.** The intermittent
+14-on/7-off schedule lever cites OTX015 (PMID 27063978) and ODM-207 (PMID 32989226) accurately,
+in the right cohorts, with the right numbers. Both are BET **bromodomain** inhibitors, the class
+this same module excluded. The agent the lever is applied to is a histone **demethylase**
+inhibitor (PMID 34023294). The optimiser calls the axis "epigenetic", which is a field and not a
+pharmacological class, and that word is what let the transfer pass. The sentence at issue is the
+mechanism one: that the thrombocytopenia is a block on megakaryocyte differentiation rather than
+cumulative injury, so the gap is a real biological reset. Searched: no in-vivo haematological
+toxicity record exists for the demethylase class, and the one retrievable BET-megakaryocyte
+paper points the other way (CPI203 expands megakaryocytes, PMID 32599615). The schedule evidence
+stands and the mechanism claim is **withdrawn**, with a rule-15 direction of UNKNOWN. No number
+moves: the lever was already priced at about 9% of allowed dose and 0.9929 -> 0.9877/0.9952.
+
+**Bounds: 10 audited, none load-bearing in the favourable direction, one defect.** A toxicity
+bound used as a load over-charges and is harmless however loose; an efficacy ceiling used as a
+kill is the dangerous shape, and this line has none. The oncolytic virus and romiplostim are the
+correct use of a bound: most generous reading, excluded anyway.
+
+The defect is **treatment mortality, bounded at 0.0933, against this line's own MORTALITY_CAP of
+0.05 -- a ratio of 1.87, and nothing compares them.** `MORTALITY_CAP` is imported by one function
+and applied only to the delivery route; `mortality()` has exactly one caller, a test asserting
+the dictionary's shape. The bound reads as harmless because its own text leads with "every
+component recorded ZERO deaths", which is true: "no deaths in 23 dogs and 16 dogs" and "the bound
+exceeds our cap by 87%" are the same sentence and only the first is written down. The bound is a
+statement about cohort size, not harm -- with 23 and 16 dogs behind it, it cannot fall below
+about 9% whatever the agents do, so the cap cannot be met by any programme built from canine
+trials of this size. It also excludes the epigenetic inhibitor and the radioligand, the two
+agents carrying the corner, which have no canine exposure. Under rule 11 this is **not an open
+gap**: the number exists, is derived and is correctly labelled; what is missing is a code path.
+Making the cap a function of the ledger would change which programmes pass, so it is named here
+and deliberately not wired in silently.

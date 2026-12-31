@@ -80,10 +80,23 @@ LEVERS_ON_THE_MARROW_BUDGET = (
                     "recovery window rather than a pause in an accumulating injury.",
         "why_it_is_a_real_lever": "the model charges load per EXPOSED cycle, so a two-thirds "
                                   "duty cycle over the same 540 calendar days charges two "
-                                  "thirds of the cycles. The thrombocytopenia of this class is "
-                                  "a mechanism-based block on megakaryocyte differentiation, "
-                                  "not cumulative marrow injury, so the recovery between "
-                                  "courses is a real biological reset and not an accounting one.",
+                                  "thirds of the cycles. That much is accounting and it holds.",
+        "mechanism_claim_WITHDRAWN_2026_12_31": "this entry used to add that the "
+                                  "thrombocytopenia of this class is a mechanism-based block on "
+                                  "megakaryocyte differentiation rather than cumulative injury, "
+                                  "so the gap is a real biological reset. That sentence is "
+                                  "about BET BROMODOMAIN inhibitors, the class both citations "
+                                  "come from and the class THIS MODULE EXCLUDED. The agent the "
+                                  "lever is applied to is a histone DEMETHYLASE inhibitor "
+                                  "(PMID 34023294). Both are epigenetic, which is a field, not "
+                                  "a pharmacological class, so they share no marrow mechanism "
+                                  "by that word. Searched: no in-vivo haematological toxicity "
+                                  "record exists for the demethylase class, and the one "
+                                  "retrievable BET-megakaryocyte paper points the other way "
+                                  "(CPI203 EXPANDS megakaryocytes, PMID 32599615). The "
+                                  "schedule evidence stands; the reset does not. Rule-15 "
+                                  "direction: UNKNOWN, neither floor nor ceiling. See "
+                                  "hsa_citation_audit.",
         "what_it_buys": "the allowed dose fraction rises from 0.436 to 0.476, about 9%.",
         "the_catch": "whether the KILL survives the gap is the open half. Scored both ways: "
                      "if the kill is strictly dose x time the schedule is a small net loss on "
