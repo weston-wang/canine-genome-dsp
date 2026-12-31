@@ -29,10 +29,41 @@ from canine_dsp.mammary_evidence import LEDGER
 
 #: The programme this line reports, chosen below by `best_programme` from what passes the
 #: toxicity gate. Named so that every figure in the record is traceable to one object.
-RECORDED = tox.Programme(
-    "surgery, two depots in the bed, a metabolic tablet, the vaccine, a COX-2 inhibitor and a "
-    "kinase inhibitor",
+#: THE METABOLIC TABLET IS OUT OF THE RECORDED PROGRAMME, and this records why, because it was in it
+#: for several entries and was called the most valuable agent on the line.
+#:
+#: Two corrections in this session cut what it delivers and raised what it costs. Entry 21 graded its
+#: caliper-measured shrinkage as a CEILING, halving it; entry 22 charged it only to the dogs in the
+#: responding state, 6 of 16, cutting it again. Together 1.37 -> 0.26 natural logs. Entry 26 then
+#: attached the grade 1 anaemia in 5 of 19 that had been registered and wired to nothing.
+#:
+#: THE TRADE, measured both ways rather than argued:
+#:     with it:    binding organ MARROW,            worst load 0.2858, 64.1% of the swept space
+#:                 inside the budget
+#:     without it: binding organ SKIN AND THE WOUND, worst load 0.1411, 97.6% of the space
+#: What it buys is 0.26 natural logs against a starting burden of about 12.7 -- two per cent of one
+#: axis, on the axis that clears nothing -- and exactly zero on the holding axis, since a one-off
+#: contributes no kappa.
+#:
+#: So it costs a third of the programme's robustness to buy two per cent of a non-closing axis. Wes's
+#: standing preference decides it: when margin trades against confidence, take confidence. The same
+#: preference decided the firocoxib and lapatinib doses earlier on this line.
+#:
+#: THE VERDICT IS UNCHANGED EITHER WAY. The kappa sum does not move, because this agent never
+#: contributed to it, so nothing holds in any stratum with or without the tablet. What changes is the
+#: programme's composition and how much of the swept space it survives.
+WITH_THE_METABOLIC_TABLET = tox.Programme(
+    "the recorded programme plus the metabolic tablet",
     {"mastectomy": 1.0, "bed_gene_transfer": 1.0, "in_situ_cpmv": 1.0, "dichloroacetate": 1.0,
+     "cytokine_vaccine": 1.0, "firocoxib": 1.0, "lapatinib": 1.0},
+    note="Kept visible, not deleted. It is the only SYSTEMIC agent on this line with measured "
+         "shrinkage in this disease, and an adjuvant programme aims at a deposit nobody can find, "
+         "so if its anaemia charge were ever shown not to apply at an adjuvant schedule this is the "
+         "programme to return to.")
+
+RECORDED = tox.Programme(
+    "surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor",
+    {"mastectomy": 1.0, "bed_gene_transfer": 1.0, "in_situ_cpmv": 1.0,
      "cytokine_vaccine": 1.0, "firocoxib": 1.0, "lapatinib": 1.0},
     note="Every member exists today and every member has been given to a dog. The two agents with "
          "the largest measured effects in this disease are in it; the cytotoxics are not, because "
@@ -295,6 +326,110 @@ sum kappa is 0.868 and every part of it is capped at 1.0 by mechanism, so the fi
 met by this catalogue at any dose. The one-offs total 2.53 natural logs (excluding the operation,
 already counted) against a starting burden of 13.8, so the second is not close either. NOTHING
 CLEARS, and now for a stated reason rather than a shortfall."""
+
+
+BARRING_IS_STRONG_THE_CEILING_IS_RIGHT = """A sibling line asks, rightly, whether
+entry 17's stage scoping is OVER-applied: an agent whose trial enrolled advanced dogs is currently
+BARRED from an early stratum, and barring is a stronger claim than bounding, since the inversion test
+yields a ceiling rather than a zero. An over-conservative input is as wrong as a flattering one and
+far less likely to be challenged, because nobody audits a number that makes the answer harder.
+
+Run properly, the bound is not only available -- it is a SHARPER result than the barring it replaces,
+and it does not come from the drug at all. It comes from what the dogs die of.
+
+A SURVIVAL-DERIVED KILL IS kappa = 1 - T0/T. In an early stratum T0 is already long, and T cannot run
+past the point where the dog dies of something else. So the ceiling on any kill that is EVIDENCED BY A
+LENGTHENED SURVIVAL TIME is set by competing mortality:
+
+    kappa_max = 1 - (the stratum's own surgery-alone median) / (its all-cause median)
+
+Both terms are in this ledger. The all-cause median is derived from `nh.alive_2y_any_cause`, which is
+this disease's own cohort followed for death from ANY cause, exactly the quantity that bounds T.
+
+WHAT THIS DOES TO THE VERDICT: nothing, and that is the point of computing it. The ceiling in the
+early strata is a fifth to a quarter of growth, against the 1.0 that merely HOLDS a tumour steady -- so
+the early strata are not merely unclosed, they are UNPROVABLE BY SURVIVAL EVIDENCE: a drug cannot be
+shown to hold a stage 0 tumour by any trial reporting survival, because the comparator already lives
+most of the way to the dog's own mortality. Barring and bounding therefore give the same verdict, and
+the bound is the honest version of the claim.
+
+So, to the question of which corrections the verdict depends on: NOT this one. Replacing the bar with
+the ceiling leaves every stratum short by the same multiple it was short by before."""
+
+
+#: A harm row that exists, is charged to no agent and is read by nothing costs the programme
+#: nothing. Each one here must say why that is right, and a test fails on any row not listed.
+HARM_ROWS_DELIBERATELY_NOT_CHARGED = {
+    "harm.piroxicam_death": (
+        "One treatment death in five dogs given piroxicam after surgery for this disease. Piroxicam "
+        "is not an agent in this catalogue -- firocoxib is the COX agent, chosen because its canine "
+        "safety is measured over 52 weeks. Under rule 15 this figure may not simply be moved onto "
+        "firocoxib: piroxicam is a NON-SELECTIVE COX inhibitor and firocoxib is COX-2 selective, and "
+        "that difference pushes gastrointestinal and renal toxicity DOWNWARD, so 1 of 5 is a CEILING "
+        "for firocoxib rather than a value. It is left uncharged because firocoxib carries its own "
+        "measured anchors in the same organs from a larger cohort -- 2 of 39 gut withdrawals and 0 "
+        "of 39 serious renal events over a year -- and a measured figure in the right drug outranks "
+        "a bounded transfer from a different one. The row is kept visible because it is the only "
+        "evidence on this line that the COX class can kill a dog with this disease, and because if "
+        "firocoxib's own anchors were ever withdrawn this is what the class would fall back to."),
+}
+
+
+def what_competing_mortality_allows(stage: str = "stage 0") -> dict:
+    """How much outcome a PERFECT cancer treatment could buy in a stratum, given what else kills.
+
+    Stated as outcome headroom rather than as a ratio of medians, because where the cure fraction
+    exceeds a half the cancer-specific median is infinite and the ratio is undefined -- which is
+    true of stage 0 here (79.9% cured) and would have made a median-based ceiling meaningless.
+    """
+    from canine_dsp import mammary_net_survival as _ns
+    tag = stage.replace("stage ", "")
+    all_cause, _n = LEDGER.get(f"nh.alive_2y_any_cause.{tag}",
+                               "the competing-mortality ceiling").value
+    cancer = float(_ns.SURGERY_ALONE[stage].cancer_survival(730.0))
+    # Taking the two causes as independent, which is the GENEROUS reading: a dog whose cancer is
+    # advanced is also likelier to die of something else, and correlation would shrink the headroom.
+    non_cancer = min(1.0, all_cause / cancer) if cancer > 0 else 0.0
+    best_possible = non_cancer                     # i.e. cancer-specific survival raised to 1.0
+    headroom = max(0.0, best_possible - all_cause)
+    return {
+        "stratum": stage,
+        "alive at two years, any cause": float(all_cause),
+        "alive at two years, cancer-specific": cancer,
+        "survival from non-cancer causes alone": non_cancer,
+        "best possible at two years if the cancer were cured outright": best_possible,
+        "outcome headroom, percentage points": headroom * 100.0,
+        "reading": (
+            f"In {stage}, curing the cancer OUTRIGHT -- every dog, no relapse -- moves two-year "
+            f"survival from {all_cause:.3f} to {best_possible:.3f}, a gain of "
+            f"{headroom * 100.0:.1f} points. Everything a drug could ever achieve in this stratum "
+            f"lives inside that gap, because the rest of the deaths are not from this disease."),
+    }
+
+
+def barring_against_bounding() -> dict:
+    """Does the verdict depend on BARRING a kill from an early stratum rather than bounding it?"""
+    out = {}
+    for s in ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB"):
+        r = what_competing_mortality_allows(s)
+        out[s] = {"headroom, points": r["outcome headroom, percentage points"],
+                  "alive at 2y any cause": r["alive at two years, any cause"],
+                  "best possible at 2y": r["best possible at two years if the cancer were cured "
+                                          "outright"]}
+    early = out["stage 0"]["headroom, points"]
+    late = out["stage IIIB"]["headroom, points"]
+    return {
+        "per stratum": out,
+        "verdict": (
+            f"The headroom runs {early:.1f} points in stage 0 against {late:.1f} in stage IIIB, so "
+            f"the stratum where the operation cures most dogs is also the one where a drug has "
+            f"least left to win -- the same asymmetry the harm side already showed, arriving from "
+            f"the benefit side. THE VERDICT DOES NOT REST ON BARRING: whether an advanced-stage "
+            f"kill is barred from stage 0 or merely bounded there, the most it could buy is "
+            f"{early:.1f} points of two-year survival, and the requirement of 4.311 times growth "
+            f"is unchanged by which of the two is used. Bounding is still the right FORM, being "
+            f"the weaker and better-supported claim."),
+    }
 
 
 A_STRATUM_REPORT_MUST_BE_SCORED_OVER_THAT_STRATUM = """A sibling line found a stratum check scoring

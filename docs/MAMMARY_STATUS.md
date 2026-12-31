@@ -747,7 +747,7 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 <!-- BEGIN GENERATED: verdict -->
 | what | result |
 |---|---|
-| programme scored | surgery, two depots in the bed, a metabolic tablet, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
+| programme scored | surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
 | route-by-site cells | 695 |
 | cells open | 695 |
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
@@ -2181,3 +2181,79 @@ is fitted from **two** published points, which fixes an exponential and carries 
 A rising shape in an overall-survival arm can also reflect competing risks, the median dog being 11 at
 surgery — which pushes the same way and is a second reason not to read it as proof of anything beyond
 the absence of a bend.
+
+---
+
+## Twenty-sixth entry (2026-12-31) — which corrections the verdict actually rests on, and a harm row attached to nothing
+
+A sibling line raises the right counterweight: almost every correction tonight ran against the
+programme, and **an over-conservative input is as wrong as a flattering one and far less likely to be
+challenged, because nobody audits a number that makes the answer harder.** Its specific question: is
+an agent whose trial enrolled advanced dogs *barred* from an early stratum, or merely *bounded* there?
+Barring is the stronger claim, and the inversion test yields a ceiling rather than a zero.
+
+**Answered, and the answer is that the verdict does not rest on it.** The bound is not only available,
+it is sharper than the barring it would replace, and it does not come from the drug at all — it comes
+from what else the dogs die of. Taking each stratum's all-cause two-year survival against its own
+cancer-specific survival, what a **perfect** cancer treatment could buy is:
+
+| stratum | alive at 2 y, any cause | best possible if the cancer were cured outright | headroom |
+|---|---|---|---|
+| stage 0 | 0.780 | 0.826 | **4.6 points** |
+| stage I | 0.570 | 0.769 | 19.9 |
+| stage II | 0.370 | 0.607 | 23.7 |
+| stage IIIA | 0.190 | 0.813 | **62.3** |
+| stage IIIB | 0.080 | 0.301 | 22.1 |
+
+In stage 0 the **entire prize available to any drug is 4.6 percentage points of two-year survival**,
+because the remaining deaths are not from this disease. So whether an advanced-stage kill is barred
+from stage 0 or bounded there changes nothing: the requirement of 4.311 × growth stands either way.
+Bounding is still the right **form**, being the weaker and better-supported claim, and the record now
+says so instead of resting on the bar.
+
+Two further things fall out. **Stage IIIA has the most to win, not the earliest or the latest
+stratum** — 62.3 points, because stage IIIB's dogs die regardless and stage 0's are mostly cured
+already. And this is the stage asymmetry arriving from the *benefit* side, having previously been
+established only from the harm side: the stratum where the operation cures most dogs is both the
+hardest to justify adding anything to and the one with least left to win.
+
+**A HARM ROW REGISTERED IN THIS SESSION AND ATTACHED TO NOTHING.** Sweeping every agent's charges
+found four agents charging literally nothing and one row orphaned: the dichloroacetate anaemia created
+*earlier tonight*, in the same session as the kill it belongs beside, registered in the ledger and
+wired to no agent — so the agent still charged two true zeros and read as free of harm. That is the
+second time on this line that a field was written and never consumed. Now attached.
+
+**The guard written for it produced a false positive, and that lesson is kept.** The first version
+searched one *syntax* — membership of an agent's `harms` tuple — and flagged two anaesthetic rows that
+are charged through the **mortality ledger** instead, a different and legitimate path. A guard must
+look for **consumers**, not for a shape. Rewritten, one genuine orphan remains and is now justified in
+writing: piroxicam's 1 death in 5 dogs is the only evidence here that the COX class can kill a dog with
+this disease, and under rule 15 it is a **ceiling** for firocoxib rather than a value — piroxicam is
+non-selective, firocoxib COX-2 selective, which pushes toxicity downward — so it stays uncharged
+because firocoxib's own 52-week canine anchors in the same organs outrank a bounded transfer from a
+different drug. Kept visible because it is what the class falls back to if those anchors ever go.
+
+**Addendum to the twenty-sixth entry — attaching that row took the metabolic tablet out of the
+programme.** Charging the anaemia moved the binding organ from the operation's wound to the **marrow**
+and the robust share from 97.6% to **64.1%** of the swept space, so more than a third of the space now
+fails the budget. Measured both ways rather than argued:
+
+| | binding organ | worst load | inside the budget |
+|---|---|---|---|
+| with the tablet | marrow | 0.2858 of 0.33 | **64.1%** |
+| without it | skin and the wound | 0.1411 | **97.6%** |
+
+Against that it now delivers **0.26 natural logs** — entry 21's ceiling halved it and entry 22's
+responding state cut it again, 1.37 → 0.69 → 0.26 — against a starting burden of about 12.7, so two
+per cent of one axis, on the axis that clears nothing, and exactly zero on the holding axis because a
+one-off contributes no κ. **A third of the programme's robustness for two per cent of a non-closing
+axis.** Wes's standing preference decides it — when margin trades against confidence, take confidence —
+the same preference that set the firocoxib and lapatinib doses earlier on this line.
+
+So the recorded programme is now surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a
+kinase inhibitor. **The verdict is unchanged either way**: the κ sum does not move, because this agent
+never contributed to it, so nothing holds in any stratum with or without the tablet. The programme
+with it is kept visible as `WITH_THE_METABOLIC_TABLET` rather than deleted, because it is the only
+*systemic* agent here with measured shrinkage in this disease and an adjuvant programme aims at a
+deposit nobody can find — so if its anaemia charge were ever shown not to apply at an adjuvant
+schedule, that is the programme to return to.

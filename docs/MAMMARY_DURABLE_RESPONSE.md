@@ -14,7 +14,7 @@ Almost every treatment effect published in this disease is a **survival time**: 
 
 ## What the programme is
 
-Surgery, two depots in the bed, a metabolic tablet, the vaccine, a COX-2 inhibitor and a kinase inhibitor. In full: the operation, a gene-transfer depot left in the wound bed, a cytokine vaccine, a COX-2 inhibitor at three-quarters of dose and a kinase inhibitor at half dose. The two dose cuts are not caution — they are forced by the toxicity budget, which the full-dose version of this programme fails.
+Surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor. In full: the operation, a gene-transfer depot left in the wound bed, a cytokine vaccine, a COX-2 inhibitor at three-quarters of dose and a kinase inhibitor at half dose. The two dose cuts are not caution — they are forced by the toxicity budget, which the full-dose version of this programme fails.
 
 ## Reading the verdict two ways, and why the disagreement is the finding
 

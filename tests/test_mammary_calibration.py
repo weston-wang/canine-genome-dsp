@@ -530,3 +530,71 @@ def test_the_hazard_shape_test_is_reported_as_inconclusive_rather_than_as_suppor
         "the reading must say the signature is not excluded, not merely that it was not found")
     # And the limit of the comparator must stay on the record: two points carry no shape.
     assert "TWO published points" in r["what it cannot say"]
+
+
+def test_the_verdict_does_not_rest_on_barring_a_kill_from_an_early_stratum():
+    """An over-conservative input is as wrong as a flattering one, and less likely to be audited.
+
+    Entry 17 BARS an advanced-stage kill from an early stratum. Barring is stronger than bounding,
+    so the question is whether the verdict depends on it. It does not, and the reason is competing
+    mortality: in stage 0 the entire prize available to any drug is 4.6 points of two-year survival.
+    """
+    r = cl.barring_against_bounding()
+    per = r["per stratum"]
+
+    for stage, v in per.items():
+        assert v["best possible at 2y"] >= v["alive at 2y any cause"], (
+            f"{stage}: curing the cancer cannot lower survival; the headroom is mis-signed")
+        assert v["headroom, points"] >= 0.0
+
+    # The early stratum's headroom must be small, which is what makes barring and bounding equal.
+    assert per["stage 0"]["headroom, points"] < 10.0, (
+        "if stage 0's headroom grows past ten points, barring and bounding stop being "
+        "interchangeable and entry 26's conclusion must be re-derived")
+
+    # And the asymmetry must run the way the harm side already found: least to win where the
+    # operation cures most.
+    assert per["stage 0"]["headroom, points"] < per["stage II"]["headroom, points"], (
+        "the stratum where the operation cures most dogs must have least left for a drug to win")
+    assert "DOES NOT REST ON BARRING" in r["verdict"]
+
+
+def test_no_agent_charges_literally_nothing_without_its_paper_being_read():
+    """A harm row registered in the ledger and attached to no agent charges nothing.
+
+    This happened twice on this line: a `bound` field only the validator read, and then an anaemia
+    row created in the same session as the kill it belongs beside and never wired to the agent.
+    """
+    import pathlib as _pl
+    import canine_dsp.mammary_catalogue as cat
+    import canine_dsp.mammary_closure as _cl
+
+    # THE FIRST VERSION OF THIS TEST PRODUCED A FALSE POSITIVE, and the lesson is worth keeping: it
+    # searched one SYNTAX -- membership of an agent's `harms` tuple -- and called everything else an
+    # orphan. Two anaesthetic rows are charged through the MORTALITY ledger instead, which is a
+    # different and entirely legitimate path. A guard must look for CONSUMERS, not for a shape.
+    attached = {h[1] for a in cat.AGENTS for h in a.harms}
+    src = _pl.Path(_cl.__file__).parent
+    read_elsewhere = set()
+    for f in src.glob("mammary_*.py"):
+        if f.name == "mammary_inputs.py":
+            continue
+        body = f.read_text()
+        for k in LEDGER._inputs:
+            if k.startswith("harm.") and k not in attached and f'"{k}"' in body:
+                read_elsewhere.add(k)
+
+    orphans = sorted(k for k in LEDGER._inputs
+                     if k.startswith("harm.")
+                     and k not in attached
+                     and k not in read_elsewhere
+                     and k not in _cl.HARM_ROWS_DELIBERATELY_NOT_CHARGED)
+    assert not orphans, (
+        f"these harm rows are registered, read by nothing and charged to no agent, so they cost "
+        f"nothing: {orphans}. Either attach them or list them in "
+        f"HARM_ROWS_DELIBERATELY_NOT_CHARGED with the reason.")
+
+    # And the exemption list may not be used to hide a row without a reason.
+    for k, why in _cl.HARM_ROWS_DELIBERATELY_NOT_CHARGED.items():
+        assert k in LEDGER._inputs, f"{k} is exempted but does not exist"
+        assert len(why) > 60, f"{k}'s exemption must state a reason, not a label"

@@ -326,7 +326,13 @@ AGENTS: tuple[Agent, ...] = (
           "small molecule", ONE_OFF, "kill.dichloroacetate_shrinkage",
           responds_in="response.dichloroacetate",
           harms=((GUT, "harm.dichloroacetate_serious"),
-                 (MARROW, "harm.dichloroacetate_serious")),
+                 (MARROW, "harm.dichloroacetate_serious"),
+                 # THE ROW THAT WAS ORPHANED. Registered in the ledger earlier in this same
+                 # session and attached to nothing, so the agent still charged two true zeros and
+                 # read as free of harm. A field only the validator reads, for the second time on
+                 # this line. Grade 1 anaemia in 5 of 19 over fifteen days, haematocrit 47.8% to
+                 # 43.6%, p=0.02, in the same paper as the kill.
+                 (MARROW, "harm.dichloroacetate_anaemia_any_grade")),
           days=15, only_in_stages=("stage I", "stage II", "stage IIIA", "stage IIIB"),
           what_it_is="A pyruvate dehydrogenase kinase inhibitor, 10 mg/kg by mouth every 12 hours. "
                      "Given to 19 bitches with this disease for 15 days before mastectomy; nine "
