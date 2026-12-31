@@ -77,6 +77,11 @@ DECLARED: dict[str, str] = {
         "i.e. a robustness constraint. Already found once to have been published as though it were an "
         "achieved share; it is a constraint and nothing reads it as an outcome",
     "buildable.minimum_car_potency.target": "a share of the PRIOR, as above, not a share of dogs",
+    "which_kill_carries_the_day.both_readings.window": "the longest dosing window documented in this "
+        "disease at this site in a dog, 278 days (PMID 39761568), imported elsewhere and repeated here "
+        "only as a default",
+    "which_kill_carries_the_day.both_readings.logs": "logs from the residual after resection, 6.5, the "
+        "entry condition Wes confirmed; the same figure the clearing threshold is built from",
     "optimise.shadow_prices.delta": "the finite difference step, numerical, not a quantity",
     "target_resynthesis.required_half_life_extension.peak": "peak occupancy, >30% measured in primate "
         "brain (PMID 26681765), swept 0.30-0.60 with 0.45 the midpoint",

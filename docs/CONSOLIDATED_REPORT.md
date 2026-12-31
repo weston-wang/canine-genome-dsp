@@ -9,20 +9,25 @@ extra-axial, meninges-based mass that invades brain tissue (23/23 dogs) and seed
 (19/19). Extracranial spread of primary CNS disease has never been reported, so each site is a
 bounded target.
 
-**Question.** Can a therapy hold for ten or more years against every mechanism and every escape
-route, at every site the disease occupies?
+**Question, as Wes reset it late on 31 December 2026.** Can a therapy REMOVE THE DISEASE AS A
+FAILURE MODE, permanently, at every site it occupies, with the dog surviving the treatment? The
+earlier wording asked whether a therapy could hold for ten or more years; that bar is WITHDRAWN,
+because holding postpones the failure mode rather than removing it and because how long the dog
+then lives belongs to the anti-ageing side of the question rather than to this search.
 
-**Answer, as it stands late on 31 December 2026: the brain compartment closes at low resistance, every
-site but one closes for a dog that responds to the standard drug at a reduced dose, and bone marrow as
-a tumour site is OPEN.** This replaces the answer given earlier the same day, quoted beneath, and one
-measured number is the whole reason. The proteasome inhibitor that carried the margin at every site
-beyond the first resistance fold binds its target irreversibly, and this model took that as the end of
-the argument: occupancy falls only as the cell remakes the target, and no half-life for that had been
-sourced, so it was swept from 0.5 to 3 days. It is measured at **1.9 to 4.0 hours** — activity recovers
-from a one-hour pulse immediately and plateaus by eight hours (PMID 38619391) — which is three to
-thirty-seven times faster than the sweep, all of it in the direction that flattered the drug. Its kill
-falls from 0.100 to about 0.020 per day. Closes-and-survivable goes from 80.4% of the space to 33.5%,
-and the ledger from one open route to four.
+**Answer, as it stands at the end of 31 December 2026: SIX OF THE 24 SITE ROWS REMOVE THE DISEASE**, with the burden reaching zero on days 155, 155, 202, 218, 240 and 276 of a 278-day window, and the dog surviving the treatment in 0.693. Sixteen rows only hold the disease off, which now earns nothing. All six are dogs that respond to the standard drug and none is beyond fourfold resistance; bone marrow as a tumour site removes nothing and is OPEN. What changed was the ENDPOINT rather than the potency: the proteasome inhibitor's figure was read as a viability IC50, which total arrest satisfies, and the same study measures apoptosis directly below the credited concentration with a pan-caspase rescue (PMID 39204194). The full statement, recomputed from the package, is the current-position block at the top of `HISTIOCYTE_STATUS.md`. The answer that stood here before, and the half-life correction behind it, follow as superseded:
+
+> **Answer, as it stands late on 31 December 2026: the brain compartment closes at low resistance, every
+> site but one closes for a dog that responds to the standard drug at a reduced dose, and bone marrow as
+> a tumour site is OPEN.** This replaces the answer given earlier the same day, quoted beneath, and one
+> measured number is the whole reason. The proteasome inhibitor that carried the margin at every site
+> beyond the first resistance fold binds its target irreversibly, and this model took that as the end of
+> the argument: occupancy falls only as the cell remakes the target, and no half-life for that had been
+> sourced, so it was swept from 0.5 to 3 days. It is measured at **1.9 to 4.0 hours** — activity recovers
+> from a one-hour pulse immediately and plateaus by eight hours (PMID 38619391) — which is three to
+> thirty-seven times faster than the sweep, all of it in the direction that flattered the drug. Its kill
+> falls from 0.100 to about 0.020 per day. Closes-and-survivable goes from 80.4% of the space to 33.5%,
+> and the ledger from one open route to four.
 
 The cell does not unbind the inhibitor; it **builds new proteasome**, and under inhibition it can build
 faster, through Nrf1/NFE2L1 activated by the DDI2 protease (PMIDs 24864455, 26017155). The authors of
