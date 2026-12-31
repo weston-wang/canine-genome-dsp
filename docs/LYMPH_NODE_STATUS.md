@@ -1045,8 +1045,11 @@ share of dogs in which the condition holds, and grades BOTH branches.
   three canine large-cell **alimentary** T-cell lymphoma lines than in PBMCs, and CB-839 suppressed proliferation
   dose-dependently with G0/G1 arrest and apoptosis in 2 of 3, with glutamine accumulation and TCA depletion on metabolomics
   (PMID 40988645, doi 10.1002/vms3.70601) - indirect presentation, and growth suppression in a line is not a kill per day, so
-  the rate is **swept and not entered in the catalogue**. HDAC inhibition and PI3K-delta/gamma are the other two on this
-  footing. A third antigen (TRBC1, CD30) is a real option for the CD5-or-CD7-absent dog but only MOVES the condition.
+  the rate is **swept and not entered in the catalogue**. PI3K-delta/gamma (duvelisib) sits on an axis the catalogue already has.
+  **Correction made in the same session:** HDAC inhibition was first written up here as a second rescue class not in the
+  catalogue. It IS in the catalogue -- belinostat, romidepsin, vorinostat and panobinostat are all carried -- so it is not a
+  missing class; romidepsin's brain access of 0.02 comes from a rhesus CSF:plasma ratio, which under rule 14 is an inference
+  into the compartment rather than a measurement in it. The rescue claim therefore stands for the metabolic axis alone. A third antigen (TRBC1, CD30) is a real option for the CD5-or-CD7-absent dog but only MOVES the condition.
 
 ### Does a caveat change a number, or is it only reported? (`standard_audit.caveat_consumption()`)
 
@@ -1080,3 +1083,45 @@ in this line, the cytarabine ceiling, is applied as a `min()` cap and bites.
 search's candidate filter, `resolve_without`, and three tests assert against it. It is what made the pre-M.44 programmes fail.
 One defect fixed in passing: `lymphoma_corner_search.every_corner` read its default as `SV.__dict__.get("_", 0.60)`, a lookup
 of a key that does not exist, so it worked only by falling through to the literal.
+
+
+## M.47 - net survival replaces the mortality cap
+
+The user, 2026-12-31: *"I don't get the mortality question, isn't the whole point about finding a treatment to keep the
+patient from mortality"*, and *"I thought I set a constraint that the treatment can't kill the patient, also that 20% chance
+is a generalization right? Shouldn't our constraint catch it"*. Both halves were faults in M.41's ledger. `lymphoma_mortality.py`.
+
+**Scored against the wrong baseline.** The cap asked only whether a programme kills more than 10% of dogs, never what the risk
+bought, while untreated disease kills essentially every dog. Replaced by net survival. The comparator matters more than the
+arithmetic: against NO TREATMENT the constraint cannot bind in a uniformly fatal disease, so that comparison sizes the benefit,
+and the GATE is standard of care -- the CHOP arm of PMID 37700548 (doi 10.1111/jvim.16840), which is the strongest comparator
+available because it enrolled only dogs already in complete remission after four doses and still reports 2-year disease-free
+**0%** and 2-year survival **11%**, median 286 days. And the gate is on the WHOLE CURVE: at ten years CHOP has no survivors, so
+a comparison there is vacuous.
+
+**The gate bites, and it bites on a shape neither a cap nor an organ budget catches.** A programme of two real operations with
+little tumour control fails at four of five horizons, worst net **-0.39 at day 180**, whole-course treatment mortality
+**34.5%** -- and it *passes at ten years* (+0.008), which is the demonstration that the final horizon alone is not a test.
+Each procedure passes a cap and an organ budget on its own. Regression test:
+`test_the_mortality_term_is_consulted_and_the_gate_rejects_a_programme_that_kills_more_than_the_disease`. All four reported
+programmes pass.
+
+**A cohort figure is not one number for every dog.** Each mortality now carries its own denominator, its shape (once per course
+or per cycle, so a per-cycle risk scales with the cycles the programme contains), and a written check of whether the published
+cohort is the kind of dog being treated. Two of five cohorts are not:
+
+- **The transplant's 2 of 15 were BOTH dogs not in remission at transplant** (PMID 35789057) -- which is the user's point that
+  the statistics carry patients already in poor health. This programme would transplant a dog in complete remission after
+  induction. The series reports no death among the other 13, so the honest statement is a point estimate of 0 with a
+  rule-of-three upper bound of 3/13 = 23%, reported as a range rather than taken as a discount. The series does not stratify,
+  so nothing beyond that is derivable.
+- **The hydroxychloroquine 2% is not a death and not a dog**: it is a human retinopathy screening prevalence over years of
+  lupus or rheumatoid dosing (PMID 26992838). It is charged as an irreversible harm at the ten-year horizon only, at a swept
+  weight, and must not be summed with procedure mortality as the flat ledger did.
+- The CHOP comparator deliberately does NOT use the elderly-dog series (PMID 29553895, dogs >= 14 years) for survival, only
+  for the complete-response rate, because using it would understate standard of care and make this gate too easy.
+
+**Double-charging check** (the histiocyte line's finding: an access factor multiplying a kill already measured in the
+compartment). Not present here. All three locally delivered brain agents carry access 1.0, so no penetration factor is applied
+on top of an intrathecal kill, and the three systemic agents whose evidence mentions a CSF measurement derive their potency
+from systemic exposure or a cell-line GI50, with the access factor as an independent second step.

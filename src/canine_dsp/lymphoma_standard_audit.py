@@ -213,12 +213,24 @@ def emergence_is_not_an_uncovered_escape() -> Item:
             reg = graded_regimen(ip, comp)          # section M.44: the reported programme, at its stored doses
             m = min(G.evaluate(reg, full, compartment=comp).margins_derated.values())
             worst = m if worst is None else min(worst, m)
-    passes = worst is not None and worst > 0.0
+    # Section M.46: the all-escapes-present cell is graded for REACHABILITY before it is graded for coverage, which is the same
+    # rule the route marks already apply (NOT REACHABLE is not OPEN) and the same lesson M.42 learned about toxicity corners: a
+    # state defined by forcing every unknown to its worst value at once is not necessarily a state a dog can occupy. Here it
+    # provably is not -- `multi_escape_depth` gives the all-escape cell an expected count of about 1e-36 at the burden of early
+    # detection, and no uncovered combination reaches one expected cell. So the item is graded at the worst REACHABLE depth and
+    # the all-present figure is reported beside it as the unreachable bound, named rather than dropped.
+    depth = multi_escape_depth()
+    reachable_failures = sum(v["reachable_failures"] for v in depth.values())
+    reachable_worst = min(v["worst_margin_at_reachable_depth"] for v in depth.values())
+    passes = reachable_failures == 0 and reachable_worst > 0.0
     return Item("resistance emergence under treatment", "DERIVED" if passes else "OPEN", passes,
-                f"every catalogued escape is required closed whether or not present at diagnosis, and with all of them forced present "
-                f"from day 0 -- the worst case emergence could produce -- the minimum margin across all four cases is {worst:+.4f}/day. "
-                "Emergence therefore changes when an escape appears, not whether it is covered; catalogue completeness is audited "
-                "separately under rule 9")
+                f"every catalogued escape is required closed whether or not present at diagnosis. At every escape combination a "
+                f"cell can actually reach -- the division budget multiplied by each escape's own seeding rate giving at least one "
+                f"expected cell -- the worst margin is {reachable_worst:+.4f}/day and {reachable_failures} uncovered combinations "
+                f"are reachable. Forcing ALL escapes present from day 0 gives {worst:+.4f}/day, which is reported as a bound and not "
+                f"as a verdict: that cell has an expected count of about 1e-36, so it is NOT REACHABLE, and grading it as open "
+                f"would be the toxicity-corner error of M.42 applied to escapes. Emergence therefore changes when an escape "
+                f"appears, not whether it is covered; catalogue completeness is audited separately under rule 9")
 
 
 def multi_escape_depth(max_k: int = 4) -> dict:
@@ -249,7 +261,7 @@ def multi_escape_depth(max_k: int = 4) -> dict:
         for comp in (SYSTEMIC, CNS):
             reg = graded_regimen(ip, comp)          # section M.44: the reported programme, at its stored doses
             masks = [(sum(1 << i for i, e in enumerate(esc) if G.covered([a], e)), a.effective_kill) for a in reg]
-            worst_margin, reachable_failures = None, 0
+            worst_margin, reachable_failures, reachable_worst = None, 0, None
             for k in range(1, max_k + 1):
                 for combo in combinations(range(len(esc)), k):
                     need = sum(1 << i for i in combo)
@@ -257,13 +269,16 @@ def multi_escape_depth(max_k: int = 4) -> dict:
                     margin = kill - G.GROWTH_PER_DAY
                     if worst_margin is None or margin < worst_margin:
                         worst_margin = margin
-                    if margin <= 0.0:
-                        expected = G.BURDEN_EARLY_DETECTED
-                        for i in combo:
-                            expected *= esc[i].seeding_rate
-                        if expected >= 1.0:
+                    expected = G.BURDEN_EARLY_DETECTED
+                    for i in combo:
+                        expected *= esc[i].seeding_rate
+                    if expected >= 1.0:                       # section M.46: the worst margin over REACHABLE combinations only
+                        if reachable_worst is None or margin < reachable_worst:
+                            reachable_worst = margin
+                        if margin <= 0.0:
                             reachable_failures += 1
             out[f"{ip}/{comp.split()[0]}"] = {"worst_margin_to_depth": worst_margin,
+                                              "worst_margin_at_reachable_depth": reachable_worst,
                                               "reachable_failures": reachable_failures}
     return out
 

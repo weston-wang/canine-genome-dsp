@@ -2038,3 +2038,34 @@ def test_nothing_in_the_audit_fails_and_the_reason_strings_say_which_programme_w
     sourced = A.sourced_rate_closure_item()
     assert sourced.passes and "do NOT close" in sourced.reason          # the today-only arm, still reported as failing
     assert "REPORTED PROGRAMME" in sourced.reason
+
+
+def test_the_mortality_term_is_consulted_and_the_gate_rejects_a_programme_that_kills_more_than_the_disease():
+    """Section M.47. The 10% cap is replaced by net survival against STANDARD OF CARE at every horizon. Three things are
+    asserted, and the first is the regression guard the user asked for: the gate must FAIL a programme built to fail it, so
+    the test breaks if the mortality term is ever quietly stopped from being consulted."""
+    from canine_dsp import lymphoma_mortality as MO
+    from canine_dsp.core.lymphoma_catalogue import CNS, SYSTEMIC
+
+    bad = MO.gate(list(MO.SHOULD_FAIL), disease_control=MO.SHOULD_FAIL_CONTROL, in_remission=False)
+    assert not bad["passes"], bad["against_standard_of_care"]["rows"]
+    soc = bad["against_standard_of_care"]
+    assert soc["whole_course_treatment_mortality"] > 0.30                 # two operations plus a per-cycle fatal risk
+    assert soc["worst_net"] < -0.3 and soc["worst_horizon_days"] == 180
+
+    # ... and it passes at TEN YEARS, which is why the gate is on the whole curve and not on the final horizon.
+    assert [r for r in soc["rows"] if r["day"] == 3650][0]["net"] > 0.0
+
+    # Against no treatment the same programme wins, which is why no treatment can never be the gate.
+    assert all(v >= 0.0 for v in bad["benefit_over_no_treatment_at_each_horizon"].values())
+
+    # Every reported programme passes the real gate.
+    for ip in ("B", "T"):
+        for comp in (SYSTEMIC, CNS):
+            g = MO.reported_programme_gate(ip, comp)
+            assert g["passes"], (ip, comp, g["against_standard_of_care"]["rows"])
+
+    # A per-cycle risk must scale with the cycles the PROGRAMME contains, not be a flat cohort figure.
+    rows = {r["event"]: r for r in soc["by_event"]}
+    assert rows["rabacfosadine"]["episodes"] == MO.CYCLES["rabacfosadine"] > 1
+    assert rows["rabacfosadine"]["total"] > rows["rabacfosadine"]["per_episode"]
