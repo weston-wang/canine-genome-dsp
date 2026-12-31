@@ -408,3 +408,12 @@ def the_spinal_field() -> dict:
         "brain mass in remission (the_marrow_graft_restored). The pairing is the same one total-body "
         "conditioning already is: the conditioning dose would itself irradiate the whole spine.")
     return out
+
+AXES_SEARCHED_FOR_THE_FLUID["intra-arterial delivery"] = (
+    "DOES NOT ADDRESS THE OPEN COMPARTMENT, NOT CREDITED. It raises first-pass exposure in the "
+    "tissue fed by the injected artery, which the radiation course already takes to zero; the "
+    "fluid is fed by secretion from plasma and gains nothing from the first pass. One canine "
+    "report in spontaneous brain tumours was found and is unread (PMID 9576256).")
+AXES_SEARCHED_FOR_THE_FLUID["still to search"] = (
+    "an infused non-crossing agent for the ultrasound sessions, which needs a drug with a death "
+    "readout in these cells that does not cross alone; none is in hand.")
