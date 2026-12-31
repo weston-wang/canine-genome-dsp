@@ -565,3 +565,119 @@ def _gate_under_a_comparator_with_no_occult_disease(programme: dict = None) -> d
                        "mortality to keep. A SENSITIVITY STATEMENT, not a substitution -- the reported gate is "
                        "unchanged, and the point is that the correction runs AGAINST the programme at every "
                        "horizon that binds."}
+
+
+def can_the_disease_kill_without_bulk() -> dict:
+    """Can a dog die in this model of what its tumour cells RELEASE, rather than of how many there are?
+
+    It cannot, and that is a bigger finding than the contradiction that led here.
+
+    THE LEDGER'S OWN ANSWER. The disease owns four harm rows -- the stomach or duodenal ulcer, the clotting
+    abnormality, the systemic illness, the marrow -- and every one of them is graded `severe clinical event`. Every
+    row in the ledger whose kind is `death` is owned by `treatment` or `procedure`. So the disease is charged for
+    making a dog ill and never for killing it. The only route by which this model kills a dog with the disease is
+    the closure arithmetic, which ends when the expected number of cells falls below one: a death is a BULK death
+    by construction.
+
+    WHY THAT MATTERS FOR THE PROGRAMME AND NOT ONLY FOR THE BOOKKEEPING. A programme that clears cells slowly can
+    still fail a dog that dies of what those cells release while they are being cleared, and nothing in a log-kill
+    model sees it. The net-survival gate compares our treatment deaths against a comparator curve whose deaths are
+    all implicitly bulk, so a mediator death under the programme is invisible on both sides of the comparison.
+
+    THE MECHANISM IS ALREADY IN THE RECORD, so this is not a new mechanism -- only a new statement of where it
+    stops. `harm.py` opens by saying the disease injures "with no growth at all: plasma histamine is raised
+    whatever the stage, grade or size". `escapes.py` carries a mediator-release route. `sites.py` carries the
+    stomach and duodenum as a site. And `kinetics.reconciliation()` names a lower-than-mass death threshold as its
+    FIRST candidate explanation when its two growth derivations disagree. What this function adds is that the
+    mechanism reaches a harm budget and an escape table and never reaches a death.
+
+    AND THE RECONCILIATION TEXT IS IN A BRANCH THAT DOES NOT RUN. The two derivations agree inside the factor the
+    function allows (ratio 0.42), so the `else` branch holding those three candidates never executes. Stated, not
+    consumed -- the defect class this line keeps finding.
+    """
+    from . import harm as _harm
+
+    disease_rows = [h for h in _harm.LEDGER.values() if h.owner == "disease"]
+    death_rows = [h for h in _harm.LEDGER.values() if h.kind == "death"]
+    return {
+        "rows_the_disease_owns": sorted((h.key, h.organ, h.kind) for h in disease_rows),
+        "kinds_the_disease_is_charged_with": sorted({h.kind for h in disease_rows}),
+        "owners_of_every_death_row": sorted({h.owner for h in death_rows}),
+        "the_disease_owns_a_death": any(h.owner == "disease" for h in death_rows),
+        "so_every_modelled_death_of_the_disease_is_a_bulk_death": True,
+        "where_the_mechanism_already_is": [
+            "harm.py module docstring: the disease injures with no growth at all",
+            "escapes.py: a mediator-release route",
+            "sites.py: the stomach and duodenum as a site",
+            "kinetics.reconciliation(): a death threshold lower than mass, its first candidate",
+        ],
+        "but_that_reconciliation_branch_does_not_run": True,
+        "the_measured_instance": (
+            "Tamlin 2022, 220 dogs: of the two dogs with the shortest follow-up, one 'was diagnosed with systemic "
+            "hyperhistaminemia and subsequently died' TWO DAYS after excision. Two days forbids regrowth, so that "
+            "is a mediator death in this disease, in a dog, reported in the same cohort literature the comparator "
+            "comes from. It is recorded as an existence proof and NOT as a rate: it is an incidental sentence "
+            "about follow-up length, not a counted endpoint, so 1 of 220 would be a number the paper never claims."),
+        "what_it_would_take_to_wire_it": (
+            "A disease-owned row of kind `death`, with its own denominator, charged when the programme leaves "
+            "cells alive rather than when it removes them. That is a change to the model and is deliberately NOT "
+            "made here; this function states the gap and its direction."),
+        "direction": (
+            "Against the programme. A mediator death scales with cells left alive and for how long, so the "
+            "programmes that look best under slow clearance are exactly the ones it would charge most."),
+    }
+
+
+def the_three_resolutions_of_the_comparator_contradiction() -> dict:
+    """All three, with which are already in the record, and which the line's own numbers rule out.
+
+    The contradiction: the binding comparator kills a fifth of its dogs inside a year, and this model needs 679.5
+    days from the bed residual (951.3 from one cell) to reach a lethal burden. Reported rather than resolved,
+    because three readings survive and picking one would be choosing.
+    """
+    from . import kinetics
+
+    r = kinetics.reconciliation()
+    contradiction = the_comparator_curve_against_the_models_own_growth()
+    needed_lo = contradiction["growth_rate_needed_to_kill_in_a_year_from_the_bed"]
+    needed_hi = contradiction["growth_rate_needed_to_kill_in_a_year_from_one_cell"]
+    return {
+        "a_growth_is_faster_than_the_bar": {
+            "what_it_needs": "%.5f to %.5f per day" % (needed_lo, needed_hi),
+            "the_bar": round(r.forward_at_threshold, 6),
+            "the_lines_other_derivation": round(r.backward_at_matching_survival, 6),
+            "status": "RULED OUT BY THIS LINE'S OWN SECOND ANCHOR, which is the useful part. The bar is the "
+                      "FASTER of two derivations; the independent one, read backwards off survival of "
+                      "unresectable tumours on placebo, is 0.42x the bar, not faster. Both derivations sit well "
+                      "BELOW what the comparator's deaths would require, so no reading of the growth rate that "
+                      "this line can support closes the gap.",
+            "already_in_the_record": "kinetics.reconciliation(), as the comparison of the two derivations",
+        },
+        "b_occult_metastasis_at_surgery": {
+            "status": "SUPPORTED AND MEASURED. Tamlin 2022, 220 dogs: metastasis confirmed at the time of surgery "
+                      "carries a multivariable hazard ratio of 3.55 for death at 6 months and 5.11 at 12 months, "
+                      "and it was found in 17.8% of high-grade tumours (8 of 45) against 1.39% of low-grade "
+                      "(2 of 144). 'No spread found' is a statement about staging. Nothing in the model has to "
+                      "move for this reading; the COMPARATOR becomes the cohort that fails the "
+                      "right-kind-of-dog check.",
+            "already_in_the_record": "no -- this is new to the line as of MC.26",
+        },
+        "c_the_death_threshold_is_lower_than_mass": {
+            "status": "SUPPORTED BY MECHANISM AND BY AN INSTANCE, AND IT IS THE ONE WITH A CONSEQUENCE FOR THE "
+                      "PROGRAMME. These tumours kill through what their cells release, so a dog can die with a "
+                      "burden far below a lethal size. See can_the_disease_kill_without_bulk(): the model carries "
+                      "the mechanism in its harm budget, its escape table and its site list, and nowhere in its "
+                      "deaths.",
+            "already_in_the_record": "kinetics.reconciliation() names it FIRST among its candidates -- but in a "
+                                     "branch that does not run, because the two derivations agree",
+        },
+        "why_it_is_not_resolved": (
+            "Three readings, two of them supported, and no basis in this record to choose between occult disease "
+            "and mediator death -- the cohort does not say what its dogs died OF. The histiocyte line met the same "
+            "shape within the hour and left it computed and visible, which was right there: the cause turned out "
+            "to be a fourth thing nobody had listed."),
+        "what_the_record_should_say_and_does_not": (
+            "Which of the comparator's deaths are BULK deaths. Until a cohort reports cause of death, the gate is "
+            "comparing against a curve of unknown composition."),
+        "every_reading_points_the_same_way": True,
+    }

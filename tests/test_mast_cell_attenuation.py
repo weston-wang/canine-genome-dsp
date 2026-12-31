@@ -981,3 +981,59 @@ def test_matching_the_comparator_to_the_modelled_dog_makes_every_binding_horizon
             "matching the comparator improved the day-%s margin; a correction that helps the programme needs a "
             "reason of its own, not a refactor" % d)
     assert all(v["net_if_matched"] < 0 for v in inside.values()), "the gate still fails at every binding horizon"
+
+
+def test_the_disease_is_never_charged_with_a_death_so_every_modelled_death_is_a_bulk_death():
+    """The larger finding behind the comparator contradiction. These tumours kill through what their cells
+    RELEASE, so a dog can die with a burden far below a lethal size. The model carries that mechanism in its harm
+    budget, its escape table and its site list, and nowhere in its deaths: the disease owns four rows and all four
+    are severe clinical events, while every death row is owned by treatment or procedure. So a programme that
+    clears cells slowly can still fail a dog that dies of what those cells release, and nothing here sees it.
+
+    The test asserts the STATE, not the fix. Wiring a disease-owned death is a change to the model and is
+    deliberately not made; if someone makes it, this test should fail and be rewritten rather than deleted."""
+    out = mortality.can_the_disease_kill_without_bulk()
+    assert out["kinds_the_disease_is_charged_with"] == ["severe clinical event"]
+    assert out["the_disease_owns_a_death"] is False
+    assert "disease" not in out["owners_of_every_death_row"]
+    assert len(out["rows_the_disease_owns"]) >= 4
+
+
+def test_the_reconciliation_branch_that_names_the_lower_death_threshold_does_not_run():
+    """`kinetics.reconciliation()` names a death threshold lower than mass as its first candidate explanation --
+    inside the branch taken only when its two growth derivations DISAGREE by more than the factor it allows. They
+    agree, so that text never executes. Stated, not consumed, which is the defect class this line keeps finding.
+    Asserted so that nobody reads the string as a live part of the model."""
+    from canine_dsp.mast_cell import kinetics
+    r = kinetics.reconciliation()
+    assert r.ratio < 2.5, "the derivations now disagree, so the branch DOES run and this test must be rewritten"
+    assert "agree" in r.verdict
+
+
+def test_no_reading_of_the_growth_rate_this_line_supports_closes_the_comparator_gap():
+    """Resolution (a) is ruled out by the line's own second anchor, and that is the useful part. The bar is the
+    FASTER of two derivations; the independent one, read backwards off survival of unresectable tumours on
+    placebo, is well below it. Both sit below what the comparator's deaths would require, so the gap cannot be
+    closed by any growth rate this record stands behind."""
+    from canine_dsp.mast_cell import kinetics
+    r = kinetics.reconciliation()
+    out = mortality.the_comparator_curve_against_the_models_own_growth()
+    needed = out["growth_rate_needed_to_kill_in_a_year_from_the_bed"]
+    assert r.forward_at_threshold < needed, (r.forward_at_threshold, needed)
+    assert r.backward_at_matching_survival < needed, (r.backward_at_matching_survival, needed)
+    assert r.backward_at_matching_survival < r.forward_at_threshold, (
+        "the survival-derived anchor is meant to be the SLOWER one here; if it overtakes the mitotic-count rate "
+        "then resolution (a) is back in play and must be re-reported")
+
+
+def test_the_contradiction_is_reported_with_three_resolutions_and_not_resolved():
+    """A contradiction with three live readings is reported, not resolved. The histiocyte line met the same shape
+    and left it visible, and the cause there turned out to be a fourth thing nobody had listed."""
+    out = mortality.the_three_resolutions_of_the_comparator_contradiction()
+    keys = [k for k in out if k.startswith(("a_", "b_", "c_"))]
+    assert len(keys) == 3, keys
+    assert out["every_reading_points_the_same_way"] is True
+    assert "RULED OUT" in out["a_growth_is_faster_than_the_bar"]["status"]
+    for k in ("b_occult_metastasis_at_surgery", "c_the_death_threshold_is_lower_than_mass"):
+        assert "SUPPORTED" in out[k]["status"], k
+        assert out[k]["already_in_the_record"], "say where it is already covered, or that it is not"

@@ -322,3 +322,7 @@ _s("kluinnelemans2003", "Kluin-Nelemans 2003", "12933573", "10.1182/blood-2003-0
    "cladribine in 10 people with severe systemic mastocytosis", country="Netherlands")
 _s("helbig2020", "Helbig 2020", "33093752", "10.1007/s12288-020-01279-8",
    "cladribine in 9 people with advanced systemic mastocytosis", country="Poland")
+
+_s("tamlin2022", "Tamlin 2022", "35505524", "10.1002/vms3.812",
+   "220 Australian dogs with cutaneous or subcutaneous mast cell tumour, outcome at 6, 12 and 24 months",
+   checked="full text", country="Australia")
