@@ -139,3 +139,38 @@ def test_the_size_of_the_gain_from_dropping_an_agent_is_scoped_to_its_provenance
     p = bc.THE_PROVENANCE_POINT
     assert "class assumption" in p["the_same_shape_on_this_line"].lower()
     assert "width of an assumption" in p["what_follows_for_the_recommendation"]
+
+
+def test_the_route_closes_by_prevention_and_the_earlier_figure_was_inconsistent():
+    r = bc.does_prevention_close_it(n=50_000)
+    assert r["does_the_route_close_by_PREVENTION"] is True
+    assert r["share_of_dogs_lost_to_a_skeletal_event_on_this_programme"] < 0.01
+    assert r["fold_difference"] > 5
+    # the three readings are ordered from pessimistic to consistent
+    med = [r["readings"][k]["median"] for k in
+           ("A_the_programme_does_not_touch_bone_seeding",
+            "C_B_plus_a_deposit_that_outruns_the_induction",
+            "B_only_the_uncontrolled_share_keeps_a_deposit")]
+    assert med == sorted(med, reverse=True)
+
+
+def test_my_own_earlier_figure_is_recorded_as_wrong_rather_than_replaced():
+    e = bc.THE_ERROR_IN_MY_OWN_EARLIER_FIGURE
+    assert "0.0879" in e["what_skeletal_event_mortality_computed"]
+    assert "assumes control twice over" in e["why_that_is_inconsistent"]
+    # and the finding the error did not touch survives
+    assert "survives the correction" in e["the_unmasking_finding_survives_the_correction"].lower() \
+        or "still rises with control" in e["the_unmasking_finding_survives_the_correction"]
+
+
+def test_route_16_is_marked_closed_by_prevention_but_the_cell_stays_partial():
+    r = bc.does_prevention_close_it(n=30_000)
+    assert r["SO_THE_MARK_ON_ROUTE_16"].startswith("CLOSED BY PREVENTION")
+    assert "stays PARTIALLY CLOSED" in r["SO_THE_MARK_ON_ROUTE_16"]
+    assert "DEATH-MODE MITIGATION" in r["SO_THE_MARK_ON_ROUTE_16"]
+
+
+def test_the_corrected_net_survival_keeps_the_earlier_figure_on_the_record():
+    r = bc.net_survival_with_the_corrected_skeletal_term(n=30_000)
+    assert r["net_after"] > 0
+    assert "0.5248" in r["the_earlier_figure_stays_on_the_record"]

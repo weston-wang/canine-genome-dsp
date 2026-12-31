@@ -3404,3 +3404,52 @@ the bone-seeking radiopharmaceutical returns is mostly the **width of an assumpt
 a measured benefit. The recommendation does not change — it palliates without extending survival in its
 own canine series, and the antibody spends no marrow — but the figure should not be quoted as a
 measured gain.
+
+## Does the bone route close because the deposit is PREVENTED? (2026-12-31)
+
+Asked once the local routes had been disposed of, which leaves prevention as the only way this route
+can close. Answering it **exposed a structural error in this session's own earlier figure**, recorded
+here rather than quietly replaced.
+
+**The error.** `skeletal_event_mortality()` computed deposit share × event probability × disease
+control, with the deposit share swept over the *natural-history* incidence, giving a median of
+**0.0879**. That assumes control twice over, in opposite directions. The survival factor belongs
+there — the dog must be alive to suffer the event, which is the unmasking finding. But the deposit
+share is the incidence in a dog whose disease is **not** controlled. The calculation therefore
+charged the full untreated rate of bone metastasis to a dog whose clone is shrinking. A programme
+that suppresses haematogenous seeding everywhere else cannot be assumed to leave bone seeding
+untouched, **because bone has the least access problem of any site in this model**. The unmasking
+finding survives the correction — the hazard still rises with control, and is still the only term
+here of that kind — but the level changes by more than an order of magnitude.
+
+Three readings:
+
+| reading | assumes | median | 10–90% |
+|---|---|---|---|
+| A | the programme does not touch bone seeding (what was reported earlier today) | 0.0880 | 0.030–0.146 |
+| B | a deposit persists only where the clone is not shrinking | 0.0033 | 0.0011–0.0055 |
+| C (adopted) | B, plus deposits already load-bearing before the programme acts, swept 0–10% | **0.0066** | 0.0023–0.0139 |
+
+**The route closes by prevention, and for a reason that has nothing to do with any bone-directed
+measure.** A bone micrometastasis is cleared by the systemic programme for the same reason and in the
+same share of the space as a liver or lung one — bone is the dose-limiting organ precisely because
+every systemic agent concentrates there. So the route closes where the programme works and fails
+where the programme fails, exactly like every other metastatic site. **It is not a site with a
+closure problem of its own.** The whole route costs **0.66% of dogs** (0.23–1.39%), 13× less than the
+8.79% reported earlier today.
+
+**The mark: CLOSED BY PREVENTION, with the skeletal event retained in the net-survival calculation
+as a death-mode mitigation and not as a route closure** — which is where the anti-RANKL antibody
+belongs and is how it is now filed. **The ledger cell stays PARTIALLY CLOSED, deliberately**, because
+the residual term is swept over a share nobody has measured and the prevention argument inherits
+whatever uncertainty the systemic control figure carries. Reporting it as closed on a derived
+residual would be the overstatement failure CLAUDE.md names as number 4. What would move it to
+CLOSED is a measured share of dogs with a bone deposit at the time of splenectomy — a staging
+question, not a drug question, and the same quantity the decidable condition already named.
+
+**Net survival, corrected.** Reading C for our arm and reading A for the comparator, deliberately
+asymmetric because standard care does not suppress seeding: **0.5612 → 0.5656**, so the term now runs
+slightly *in our favour*, by 0.4 of a percentage point. That is not a convenient result but a direct
+consequence: standard care pays a larger deposit rate over a shorter survival, and the earlier figure
+had our arm paying the larger deposit rate too. Either way the skeletal event is not what decides
+this comparison. The earlier figure (net 0.5248, reading A charged to both arms) stays on the record.

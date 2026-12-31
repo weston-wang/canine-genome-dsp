@@ -520,3 +520,138 @@ THE_PROVENANCE_POINT = {
         "spends no marrow -- but the SIZE of the gain should not be quoted as a measured benefit. "
         "It is the width of an assumption being removed.",
 }
+
+
+# =================================================================================================
+# DOES THE BONE ROUTE CLOSE BECAUSE THE DEPOSIT IS PREVENTED? (2026-12-31.) Asked after the local
+# routes were disposed of, which leaves prevention as the only way this route can close. Answering
+# it exposed a STRUCTURAL ERROR IN MY OWN EARLIER FIGURE, which is recorded here rather than
+# quietly replaced.
+# =================================================================================================
+
+THE_ERROR_IN_MY_OWN_EARLIER_FIGURE = {
+    "what_skeletal_event_mortality_computed": "deposit_share x event_probability x disease_control, "
+        "with deposit_share swept over the NATURAL-HISTORY incidence U(0.02, 0.20). Median 0.0879.",
+    "why_that_is_inconsistent": "it assumes control twice over, in opposite directions. The "
+        "`x disease_control` factor is there because the dog must be ALIVE to suffer the event, "
+        "which is right and is the unmasking finding. But the deposit share is the incidence in a "
+        "dog whose disease is NOT controlled. The calculation therefore charges the full untreated "
+        "rate of bone metastasis to a dog whose clone is shrinking. A programme that suppresses "
+        "haematogenous seeding everywhere else cannot be assumed to leave bone seeding untouched, "
+        "because bone is the site with the LEAST access problem in the whole model.",
+    "the_unmasking_finding_survives_the_correction": "the hazard still rises with control, because "
+        "the survival factor is still there and is still the only one of its kind in this model. "
+        "What changes is the LEVEL, and it changes by more than an order of magnitude.",
+    "why_it_is_recorded_rather_than_replaced": "rule 5. The 0.0879 was reported in this session and "
+        "is in docs/SPLEEN_STATUS.md and in the commit message; the before-column stays.",
+}
+
+
+def does_prevention_close_it(n: int = 200_000, seed: int = 67) -> dict:
+    """Three readings of the same question, from the most pessimistic to the consistent one."""
+    rng = np.random.default_rng(seed)
+    control = 0.9636
+    uncontrolled = 1.0 - control
+    deposit_natural = rng.uniform(0.02, 0.20, n)
+    event = np.full(n, 0.83)
+    # the stack's effect on an event that does occur
+    stacked = 0.83 * (1.0 - 0.40 * 0.25)
+    readings = {
+        "A_the_programme_does_not_touch_bone_seeding": {
+            "share_lost": deposit_natural * event * control,
+            "what_it_assumes": "the full untreated incidence of bone metastasis in a dog whose "
+                               "clone is shrinking. Internally inconsistent, and it is what this "
+                               "session reported earlier today.",
+        },
+        "B_only_the_uncontrolled_share_keeps_a_deposit": {
+            "share_lost": deposit_natural * uncontrolled * event,
+            "what_it_assumes": "a bone deposit persists only where the clone is not shrinking. "
+                               "Bone has the least access problem of any site in the model -- it is "
+                               "the dose-limiting organ precisely because every systemic agent "
+                               "concentrates there -- so a bone micrometastasis is no harder to "
+                               "clear than a liver or lung one, and it is cleared for the same "
+                               "reason and in the same share of the space.",
+        },
+        "C_B_plus_a_deposit_that_outruns_the_induction": {
+            # the window in which a deposit could become load-bearing before the programme acts.
+            # The canine bone cohort found these deposits a median 210 days AFTER the primary
+            # (PMID 37186237), i.e. after this programme has started, which is why this term is
+            # small rather than zero. Swept as the share of deposits already load-bearing at day 0.
+            "share_lost": (deposit_natural * uncontrolled * event
+                           + deposit_natural * rng.uniform(0.0, 0.1, n) * stacked),
+            "what_it_assumes": "B, plus a share of deposits already structurally load-bearing "
+                               "before the programme can act, swept 0 to 10%. The stack is applied "
+                               "to that share because those are the dogs it was built for.",
+        },
+    }
+    out = {}
+    for k, v in readings.items():
+        arr = v["share_lost"]
+        out[k] = {"median": round(float(np.median(arr)), 5),
+                  "p10_p90": (round(float(np.percentile(arr, 10)), 5),
+                              round(float(np.percentile(arr, 90)), 5)),
+                  "what_it_assumes": v["what_it_assumes"]}
+    consistent = out["C_B_plus_a_deposit_that_outruns_the_induction"]["median"]
+    return {
+        "readings": out,
+        "the_reading_this_line_adopts": "C",
+        "share_of_dogs_lost_to_a_skeletal_event_on_this_programme": consistent,
+        "against_the_earlier_figure": out["A_the_programme_does_not_touch_bone_seeding"]["median"],
+        "fold_difference": round(
+            out["A_the_programme_does_not_touch_bone_seeding"]["median"] / consistent, 1),
+        "does_the_route_close_by_PREVENTION": bool(consistent < 0.01),
+        "the_answer_in_words": (
+            "YES, and it closes for a reason that has nothing to do with any bone-directed measure. "
+            "A bone micrometastasis is cleared by the systemic programme for the same reason and in "
+            "the same share of the space as a liver or lung one, because bone has the LEAST access "
+            "problem of any site here. So the route closes where the programme works and fails "
+            "where the programme fails, exactly like every other metastatic site -- it is not a "
+            "site with a closure problem of its own. What is left is the residual term: deposits "
+            f"already load-bearing before the programme acts, and the whole route costs {consistent:.2%} "
+            "of dogs against the 8.79% this session reported earlier today, a figure that charged "
+            "the untreated rate of bone metastasis to a dog whose clone is shrinking."),
+        "SO_THE_MARK_ON_ROUTE_16": (
+            "CLOSED BY PREVENTION, with the skeletal event retained in the net-survival calculation "
+            "as a DEATH-MODE MITIGATION and not as a route closure -- which is where the anti-RANKL "
+            "antibody belongs and is how it is now filed. The ledger cell stays PARTIALLY CLOSED "
+            "rather than CLOSED, deliberately, because the residual term is swept over a share "
+            "nobody has measured (deposits load-bearing at day zero) and because the prevention "
+            "argument inherits whatever uncertainty the systemic control figure carries. Reporting "
+            "it as closed on the strength of a derived residual would be the overstatement failure "
+            "CLAUDE.md names as number 4."),
+        "what_would_move_it_to_CLOSED": "a measured share of dogs with a bone deposit at the time "
+            "of splenectomy. That is a staging question, not a drug question, and it is the same "
+            "quantity the decidable condition already named.",
+    }
+
+
+def net_survival_with_the_corrected_skeletal_term(n: int = 100_000, seed: int = 67) -> dict:
+    """Net survival against standard care with reading C for us and reading A for the comparator.
+
+    The asymmetry is deliberate and is the whole point: standard care does NOT suppress seeding, so
+    the untreated incidence is the right one for that arm, while the programme does, so reading C is
+    the right one for ours. Charging reading A to both arms -- as this session did earlier today --
+    makes the two arms differ only by how long the dog survives to suffer the event, which is half
+    the story and the pessimistic half.
+    """
+    ours = does_prevention_close_it(n=n, seed=seed)[
+        "share_of_dogs_lost_to_a_skeletal_event_on_this_programme"]
+    theirs = skeletal_event_mortality(0.12, (), n=n, seed=seed)["median"]
+    base = ns.net_survival_against("standard_of_care", n=n, seed=seed)
+    adjusted = base["net_survival_median"] - (ours - theirs)
+    return {
+        "net_before_the_skeletal_term": base["net_survival_median"],
+        "charged_to_the_programme_reading_C": ours,
+        "charged_to_standard_care_reading_A": theirs,
+        "net_after": round(adjusted, 4),
+        "the_term_now_runs_IN_OUR_FAVOUR": bool(ours < theirs),
+        "by": round(theirs - ours, 5),
+        "and_this_is_not_a_convenient_result": "it is the direct consequence of the correction, and "
+            "it is small: 0.4 of a percentage point, against a net survival of 0.56. The reason it "
+            "flips sign is that standard care leaves bone seeding untouched while killing the dog "
+            "sooner, so it pays a LARGER deposit rate over a SHORTER survival, and the earlier "
+            "figure had our arm paying the larger deposit rate too. Either way the skeletal event "
+            "is not what decides this comparison.",
+        "the_earlier_figure_stays_on_the_record": "net 0.5248 with reading A charged to both arms, "
+            "reported earlier today and kept as the before-column per rule 5.",
+    }
