@@ -60,43 +60,86 @@ FACULTY_REQUIRED: dict[str, tuple[str, ...]] = {
     "anti_RANKL":                  ("osteoclast_mediated_resorption",),
 }
 
-# A written exemption: the escape removes a faculty the closer names, AND the route's own note says
-# why that is not the faculty the closer needs. The phrase must be IN THE NOTE, because the point of
-# the check is that the reasoning is on the record rather than in someone's head.
-EXEMPTIONS: dict[tuple[str, str], str] = {
-    ("4", "vaccine_antibody_arm"):   "eVim's target needs no MHC",
-    ("10", "vaccine_T_cell_arm"):    "memory is spared",
-    ("14", "vaccine_antibody_arm"):  "needs no MHC",
-    ("6", "anti_PD_1"):              "is the licensed indication of the agent",
-    ("15", "anti_PD_1"):             "exempted for the reason at route 6",
-    ("8", "doxorubicin"):            "the cytotoxics are the independent arm",
-    ("8", "lomustine"):              "the cytotoxics are the independent arm",
-    ("8", "temozolomide"):           "the cytotoxics are the independent arm",
+# AN EXEMPTION IS A DECLARED RECORD, NOT A PHRASE FOUND IN PROSE.
+#
+# The first version of this module gated on ``phrase in route.note``, i.e. it inferred the exemption
+# from wording. The mammary line found four new guards that inferred a mechanism or a unit from text
+# and each got it wrong, one of them passing everything because its pattern matched nothing -- and A
+# GUARD THAT PASSES EVERYTHING LOOKS LIKE ONE THAT WORKS. A reworded note would have silently
+# disarmed this check. So the exemption now carries its own ``reason`` field and the check keys on
+# that; whether the reason is ALSO written in the route's note is reported separately, as a
+# documentation fact, and never decides whether a pair passes.
+EXEMPTIONS: dict[tuple[str, str], dict] = {
+    ("4", "vaccine_antibody_arm"): {
+        "reason": "the antibody arm's target is a surface protein, not a peptide presented on "
+                  "MHC-I, so losing MHC-I removes nothing it needs.",
+        "also_in_the_note": "eVim's target needs no MHC"},
+    ("14", "vaccine_antibody_arm"): {
+        "reason": "same as route 4: B2M/TAP loss is MHC-I loss one step upstream and the arm reads "
+                  "no MHC.",
+        "also_in_the_note": "needs no MHC"},
+    ("10", "vaccine_T_cell_arm"): {
+        "reason": "immunosenescence attacks the PRIMARY response; memory is spared, and re-dosing "
+                  "is the documented fix, so the faculty removed is not the one the closer needs.",
+        "also_in_the_note": "memory is spared"},
+    ("6", "anti_PD_1"): {
+        "reason": "relieving T-cell suppression IS this agent's mechanism of action, and "
+                  "suppression is a graded state where MHC-I loss is binary at the clone.",
+        "also_in_the_note": "is the licensed indication of the agent"},
+    ("15", "anti_PD_1"): {
+        "reason": "as route 6. Carried additionally by two myeloid closers that need no T cell, "
+                  "because PD-1 blockade can enhance regulatory T cell function rather than only "
+                  "relieving it.",
+        "also_in_the_note": "exempted for the reason at route 6"},
+    ("8", "doxorubicin"): {
+        "reason": "the resistance in this escape is to the first-line targeted pair; day-zero "
+                  "antigen inadequacy is defined against the vaccine and the cytotoxics are the "
+                  "independent arm.",
+        "also_in_the_note": "the cytotoxics are the independent arm"},
+    ("8", "lomustine"): {
+        "reason": "as doxorubicin, with one exception: MGMT-driven resistance would defeat both "
+                  "alkylators together, and that flag is this line's one unsourced input.",
+        "also_in_the_note": "the cytotoxics are the independent arm"},
+    ("8", "temozolomide"): {
+        "reason": "as lomustine, including the MGMT exception.",
+        "also_in_the_note": "the cytotoxics are the independent arm"},
 }
 
 
-def pairs() -> list[dict]:
+def pairs(routes=None) -> list[dict]:
     """Every (route, closer) pair with its faculty intersection and whether it is exempted."""
     out = []
-    for r in D.ROUTES:
-        removed = set(FACULTY_REMOVED.get(r.number, ("UNCENSUSED",)))
+    for r in (D.ROUTES if routes is None else routes):
+        # THE SENTINEL MUST NOT BE DETECTABLE BY INTERSECTION. The first version put "UNCENSUSED"
+        # into the removed set and looked for it in the clash, so an uncensused route whose closer
+        # happened to require none of the censused faculties read as NO CLASH -- the guard passing
+        # silently on the very thing it was meant to report. The planted-fault case found that
+        # within a minute of being written, which is the argument for shipping one.
+        route_uncensused = r.number not in FACULTY_REMOVED
+        removed = set(FACULTY_REMOVED.get(r.number, ()))
         for closer in r.closed_by:
-            required = set(FACULTY_REQUIRED.get(closer, ("UNCENSUSED",)))
-            clash = sorted(removed & required)
+            closer_uncensused = closer not in FACULTY_REQUIRED
+            required = set(FACULTY_REQUIRED.get(closer, ()))
+            clash = (["UNCENSUSED"] if route_uncensused or closer_uncensused
+                     else sorted(removed & required))
             key = (r.number, closer)
-            phrase = EXEMPTIONS.get(key)
-            # Only a CLASH needs an exemption. Routes 4 and 14 keep an exemption entry for the
-            # antibody arm because the reason is worth having on the record, but that pair no
-            # longer clashes: the arm's target is a surface protein, not a peptide on MHC-I.
-            written = bool(clash) and bool(phrase) and phrase in (r.note or "")
+            ex = EXEMPTIONS.get(key)
+            # THE GATE IS THE DECLARED FIELD. Only a CLASH needs an exemption: routes 4 and 14 keep
+            # an entry for the antibody arm because the reason is worth recording, but that pair no
+            # longer clashes, since the arm's target is a surface protein and not a peptide on MHC-I.
+            exempted_here = (bool(clash) and clash != ["UNCENSUSED"]
+                             and ex is not None and bool(ex.get("reason")))
+            # Reported, never decisive: whether the reason also appears in the route's own prose.
+            in_the_note = bool(ex) and (ex.get("also_in_the_note") or "") in (r.note or "")
             out.append({
                 "route": r.number, "escape": r.name, "closer": closer,
                 "faculty_clash": clash,
-                "exempted": key in EXEMPTIONS,
-                "exemption_is_written_in_the_note": written,
+                "exempted": exempted_here,
+                "reason": (ex or {}).get("reason", ""),
+                "exemption_is_written_in_the_note": bool(clash) and in_the_note,
                 "verdict": ("NO CLASH" if not clash else
-                            "EXEMPT, WRITTEN" if written else
-                            "EXEMPT, NOT WRITTEN IN THE NOTE" if key in EXEMPTIONS else
+                            "UNCENSUSED: nothing here was checked" if clash == ["UNCENSUSED"] else
+                            "EXEMPT, DECLARED" if exempted_here else
                             "THE DEFECT: the escape removes what this closer requires"),
             })
     return out
@@ -148,9 +191,34 @@ THE_ONE_THIS_CHECK_FOUND = {
 }
 
 
-def defects() -> list[dict]:
-    return [p for p in pairs() if p["verdict"].startswith("THE DEFECT")
-            or p["verdict"] == "EXEMPT, NOT WRITTEN IN THE NOTE"]
+def defects(routes=None) -> list[dict]:
+    return [p for p in pairs(routes) if p["verdict"].startswith("THE DEFECT")]
+
+
+def planted_fault_is_caught() -> dict:
+    """Ship the guard with a case proving it FAILS, not only one proving it passes.
+
+    A guard that passes everything looks like one that works (the mammary line, after four new
+    guards inferred a mechanism from wording and one matched nothing at all). So this plants two
+    faults and asserts the check reports each: a closure by an agent the escape disables with no
+    exemption, and a route whose number is not in the faculty census.
+    """
+    Route = D.Route
+    planted = (
+        Route("P1", "antigen / MHC-I loss (planted)", ("anti_PD_1",), D.TRANSFERRED, "no exemption"),
+        Route("P2", "an uncensused escape (planted)", ("doxorubicin",), D.TRANSFERRED, ""),
+    )
+    FACULTY_REMOVED["P1"] = ("peptide_on_MHC_I",)        # P2 deliberately left uncensused
+    try:
+        ps = pairs(planted)
+        caught = [p["route"] for p in ps if p["verdict"].startswith("THE DEFECT")]
+        uncensused = [p["route"] for p in ps if p["faculty_clash"] == ["UNCENSUSED"]]
+    finally:
+        FACULTY_REMOVED.pop("P1", None)
+    return {"planted": ["P1 (clash, no exemption)", "P2 (route not in the faculty census)"],
+            "caught_as_a_defect": caught,
+            "caught_as_uncensused": uncensused,
+            "the_guard_bites": caught == ["P1"] and uncensused == ["P2"]}
 
 
 def audit() -> dict:
@@ -160,5 +228,9 @@ def audit() -> dict:
         "no_clash": sum(1 for p in ps if not p["faculty_clash"]),
         "clash_exempted_and_written": sum(1 for p in ps if p["exemption_is_written_in_the_note"]),
         "defects": [f"route {p['route']} closed by {p['closer']}" for p in defects()],
+        "clash_exempted_but_not_also_in_the_note": [
+            f"route {p['route']} closed by {p['closer']}" for p in ps
+            if p["exempted"] and not p["exemption_is_written_in_the_note"]],
+        "the_guard_bites_on_a_planted_fault": planted_fault_is_caught()["the_guard_bites"],
         "uncensused": [p["route"] for p in ps if p["faculty_clash"] == ["UNCENSUSED"]],
     }

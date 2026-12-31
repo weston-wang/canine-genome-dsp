@@ -4414,3 +4414,64 @@ monotone-input census caught `p["attribution"]` as an uncensused live prior. Bot
 than waved through. **`attribution` is now censused as the largest monotone-favourable input on the
 line** and the only one whose default sits at the generous end of its own range. A guard catching new
 code within hours of its being written is the thing the earlier sweeps could not do.
+
+### 5. A growth bar borrowed from the most advanced stratum, and the compounding fault a fourth time
+
+Module `hsa_growth_bar_stratum`, 6 tests.
+
+**The first relay is real here and it runs against the programme.** Every agent's kill on this line
+is carried as a multiple of growth, deliberately, so the margin is scale-free. The price is that the
+**absolute** kill scales with growth, so a faster tumour gets a bigger kill and a shorter time to
+extinction, and the clearance share **rises** with growth:
+
+| growth stratum | median g | clears |
+|---|---|---|
+| slowest third | 0.0568/day | **0.531** |
+| middle third | 0.0912/day | 0.666 |
+| fastest third | 0.1233/day | **0.752** |
+| as drawn | 0.0912/day | 0.651 |
+
+That is backwards from the way anyone reads a growth rate, which is why every sweep passed over it:
+the record already said growth carries 63% of the variance and the plan holds up to 0.0839/day, and
+**both readings quietly assume slower is safer.** The magnitude was swept; nobody checked the sign.
+
+**And the bar comes from the wrong stratum.** g is derived from surgery-alone survival of 48 to 86
+days — dogs advanced enough to die within three months of the operation. **Wes's standing assumption
+is early detection, which is the slow end**, where this programme clears in 0.531 rather than 0.651:
+twelve points worse than the headline, not better. It opens no route, because `_worst_margin` is
+entirely in units of growth and the sign of every margin is invariant to g; what moves is the time to
+extinction against a fixed horizon. **The ten-year figure should be quoted as 0.53 to 0.75 across the
+growth strata with the early-detected dog at the low end**, not as a single 0.65 whose cohort is the
+one stratum the programme is not aimed at. The proper fix needs a growth rate from an early-stage
+cohort's own survival; there is no serial-imaging doubling time for this tumour in dogs (searched and
+recorded), so it is named and deliberately not rewired, because changing g's prior moves every figure
+on this line.
+
+**The compounding fault is absent for the fourth time, and the reason is architectural.** The `Load`
+record's `exposure` field has units that depend on the `chronic` flag, and the two kinds are consumed
+by estimators that cannot be confused: a finite course takes a Beta on events per **dogs** and is
+charged once, never multiplied by a cycle count; chronic dosing takes a Gamma on events per
+**dog-days** projected over the phase. There is no single rate with a repeat count anywhere.
+Verified row by row — 7,020 is 39 dogs × 180 days, 4,284 is 51 × 84, 68 is about 4 laboratory dogs ×
+17 days; the course exposures are 23, 494, 179, 16 dogs. **So this line's dose reductions are not an
+artefact**, and the marrow trend worth quoting is still 0.330 → 0.218 → 0.183 across three
+independent corrections, none of them a compounding error.
+
+### 6. The pairing guard was rewritten to key on a declared field, and it now ships a planted fault
+
+Relayed from the mammary line: four of its new guards inferred a mechanism or a unit from wording and
+each got it wrong, one passing everything because its pattern matched nothing. **A guard that passes
+everything looks like one that works.**
+
+The first version of `hsa_mechanism_pairing` gated on `phrase in route.note`, so a reworded note
+would have silently disarmed it. An exemption is now a **declared record with its own `reason`
+field**; whether that reason also appears in the route's prose is reported separately and never
+decides whether a pair passes. A test strips a route's note to the word "reworded" and asserts the
+check still holds.
+
+**The planted-fault case earned its keep within a minute of being written.** It plants a closure by
+an agent the escape disables, and a route absent from the faculty census, and asserts each is
+reported. The second one was **not** reported: the `"UNCENSUSED"` sentinel was being put into the
+removed set and looked for in the intersection, so an uncensused route whose closer happened to
+require none of the censused faculties read as NO CLASH — the guard passing silently on the one thing
+it exists to report. Fixed to test membership directly. 10 tests.
