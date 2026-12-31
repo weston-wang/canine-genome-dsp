@@ -1373,3 +1373,42 @@ audit's own earlier conclusion rather than the model.
 
 `src/canine_dsp/blood_immune_competence.py`, `tests/test_blood_immune_competence.py` (14 tests),
 222 blood tests pass, 175 ledger entries, 52 MEASURED, `LEDGER.audit()` returns `[]`.
+
+## B.22 Whose fact an escape is: one dog, not one dog per compartment
+
+The worst-route search runs **per compartment**, so the same dog can be handed a different escape
+set at each site. For a property of the blast clone that is right — a sanctuary clone can carry
+different genetics from the one in the blood. For a fact about the **dog** or about the
+**programme** it is wrong, and wrong in the flattering direction: declining such a fact at one site
+makes that site look better and nothing in the per-compartment answer shows the same dog was
+charged it elsewhere. B.6 already said this in words — agent and programme properties are
+"correctly charged to every dog, but NOT dimensions of a dog type" — and the code did not implement
+it.
+
+`Escape` now carries a `scope` (CLONE_LOCAL / DOG_WIDE / PROGRAMME_WIDE) with a written reason that
+the model **refuses to omit** for any non-default scope, because CLONE_LOCAL is the only scope the
+per-compartment search may decline, so departing from it is the claim that needs an argument. Four
+of forty-three are not the clone's to decline: **B36** infused cells do not last (a product that
+disappears does not disappear from the blood and persist in the spinal fluid; the canine failure
+was antibodies against the mouse-derived part of the receptor, which circulate), **B37** graft not
+sustained (a whole-animal event), **B12** anti-enzyme antibodies (made by the dog, acting by
+clearing the enzyme from the blood, upstream of every compartment it would reach) and **B38** the
+graft held down by its own protective drugs (the immunosuppression is given to the dog, so
+declining it at one site is declining part of the programme being scored).
+
+`blood_routes.the_same_dog_across_compartments()` takes the union of every non-clone-local escape
+picked anywhere and re-scores each compartment with those forced in.
+
+**The fault is real and currently inert, and the numbers say why.** B36 and B38 *are* declined at
+four of five compartments in three programmes, so the shape is live. It moves **0.0000** everywhere
+because the agents those escapes defeat — an infused cell product and a marrow graft — have no
+stated access to the spinal fluid, the brain or either part of the eye, so they are not in the
+scored set there and charging their escape removes a kill that was never credited. That reason is
+asserted in the test, not written in prose alone.
+
+**What would make it bite:** giving either agent access to a sanctuary compartment, which is exactly
+what this line's unbuilt items propose (a spinal-fluid cell product). At that point the search could
+decline the persistence failure at the sanctuary while charging it in the blood, and the test fails
+rather than inheriting this pass.
+
+230 blood tests pass.

@@ -276,6 +276,26 @@ class Delivery(Enum):
     APHERESIS = "cells removed from the blood by machine"
 
 
+class Scope(Enum):
+    """WHOSE FACT AN ESCAPE IS, which decides whether it may be declined in one compartment and
+    not another.
+
+    The route search runs PER COMPARTMENT, so the same dog can be handed a different escape set at
+    each site. For a property of the blast clone that is right: a sanctuary clone can genuinely
+    carry different genetics from the one in the blood. For a fact about the DOG or about the
+    PROGRAMME it is wrong, and it is wrong in the flattering direction -- declining such a fact in
+    one compartment makes that compartment look better, and nothing in the per-compartment answer
+    shows that the same dog was charged it elsewhere.
+
+    This line already said as much in words (B.6: agent and programme properties are "correctly
+    charged to every dog, but NOT dimensions of a dog type") and the code did not implement it.
+    """
+
+    CLONE_LOCAL = "a property of the blast clone, which may differ between compartments"
+    DOG_WIDE = "a fact about this dog, true of it everywhere"
+    PROGRAMME_WIDE = "a fact about the programme being given, true wherever it is given"
+
+
 @dataclass(frozen=True)
 class Escape:
     key: str
@@ -297,6 +317,8 @@ class Escape:
     removes_antigens: frozenset = frozenset()
     axis_independence: bool = False
     requires_division: bool = True
+    scope: Scope = Scope.CLONE_LOCAL
+    scope_reason: str = ""
     strata: frozenset = ALL_STRATA
 
     def __post_init__(self) -> None:
@@ -312,6 +334,11 @@ class Escape:
                 "model read an empty escape as defeating its whole axis, which this port refuses")
         if not self.strata or not self.strata <= ALL_STRATA:
             bad("needs at least one stratum")
+        if self.scope is not Scope.CLONE_LOCAL and not self.scope_reason:
+            bad("is not a property of the clone, so it must say in writing whose fact it is. "
+                "The default is CLONE_LOCAL precisely because that is the only scope the "
+                "per-compartment search may decline, so departing from it is the claim that "
+                "needs an argument")
         if (self.presence is Presence.PER_DIVISION) != (self.rate_model in (
                 RateModel.ACTIVATING_CHANGE, RateModel.ONE_COPY_LOSS, RateModel.BOTH_COPIES_LOSS,
                 RateModel.SECOND_COPY_EVENT)):

@@ -28,7 +28,8 @@ from dataclasses import dataclass
 from itertools import combinations
 
 from .blood_ledger import LEDGER
-from .core.blood_regimen import (
+from .core.blood_regimen import (  # noqa: F401
+    Scope,
     ALL_STRATA, PrevalenceSense, Reach, Axis, DogEvidence, Escape, Layer, Presence, RateModel,
                                  Stratum, Tag, Taxon)
 
@@ -331,6 +332,9 @@ ESCAPES = (
            "Engineered T cells given to dogs have failed by disappearing, and dogs made "
            "antibodies against the mouse-derived part of the receptor. Measured in dogs with "
            "nodal disease. Charged as certain because it is what has actually happened in dogs.",
+           scope=Scope.DOG_WIDE,
+           scope_reason=(
+               "Whether an infused product persists is a fact about THIS DOG and this product -- its milieu, and in the canine case antibodies it made against the mouse-derived part of the receptor, which circulate. A product that disappears does not disappear from the blood and persist in the spinal fluid. So the per-compartment search may not decline it at one site having charged it at another."),
            sources=("PMID 32002286", "PMID 41376156"),
            confers=frozenset({Tag.EFFECTOR_NOT_PERSISTING})),
     Escape("B37", "graft not sustained", Taxon.EFFECTOR_FAILURE, Axis.HOST, HOST,
@@ -338,6 +342,9 @@ ESCAPES = (
            "If the donor's blood system is rejected or the dog's own returns, the graft's effect "
            "against the disease goes with it. One of eight healthy dogs did not keep the graft "
            "long term after radio-antibody conditioning.",
+           scope=Scope.DOG_WIDE,
+           scope_reason=(
+               "Rejection or return of the dog's own blood system is a whole-animal event. There is no reading on which a graft is lost in one compartment and sustained in another."),
            sources=("PMID 22134165", "PMID 35789057"),
            prevalence_keys=("graft_not_sustained",),
            prevalence_sense=PrevalenceSense.AS_GIVEN,
@@ -389,6 +396,9 @@ ESCAPES = (
            "The asparagine-depleting enzyme is a bacterial protein. Three of ten dogs had "
            "antibodies to it after a single dose and four of seven after repeated doses; the "
            "coated form is bound less.",
+           scope=Scope.DOG_WIDE,
+           scope_reason=(
+               "An anti-drug antibody response is made by the dog and circulates, and it acts by clearing the enzyme from the blood -- which is upstream of every compartment the enzyme would otherwise reach. A dog that has neutralised it has neutralised it everywhere."),
            sources=("PMID 23253146", "PMID 35781075"),
            rate_model=RateModel.HOST_PROBABILITY,
            host_probability_key="enzyme_antibody_after_one_dose",
@@ -400,6 +410,9 @@ ESCAPES = (
            "The drug given to stop the graft attacking the dog also restrains it from attacking "
            "the disease, for as long as it is given (about thirty days in the canine protocol). "
            "Class knowledge of the drug; the schedule is from the canine series.",
+           scope=Scope.PROGRAMME_WIDE,
+           scope_reason=(
+               "A fact about the PROGRAMME, not about any clone: the drug restraining the graft is given to the whole dog. It cannot hold the graft down in the blood and leave it free in the spinal fluid, and declining it at one site is declining part of the programme being scored."),
            sources=("PMID 35789057",),
            confers=frozenset({Tag.IMMUNOSUPPRESSED_EFFECTOR})),
     # ---- mutation supply rises ---------------------------------------------------------------

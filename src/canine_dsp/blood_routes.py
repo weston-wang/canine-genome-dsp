@@ -360,3 +360,60 @@ at one horizon, for one reason, and the margin is reported rather than rounded a
 
 PROGRAMMES = (BACKBONE, BACKBONE_WITHOUT_THE_ENZYME, THE_GRAFT_PROGRAMME,
               EVERYTHING_TODAY, EVERYTHING)
+
+
+def the_same_dog_across_compartments(regimen: Regimen, stratum: Stratum, mode: str = "conservative",
+                                     q: float = 1.0, course_days: Optional[float] = None,
+                                     acquired: bool = True) -> dict:
+    """ONE DOG, NOT ONE DOG PER COMPARTMENT.
+
+    The worst-route search runs per compartment, so the same dog can be handed a different escape
+    set at each site. For a property of the blast clone that is right -- a sanctuary clone can
+    carry different genetics from the one in the blood. For a fact about the DOG or about the
+    PROGRAMME it is wrong, and wrong in the FLATTERING direction: declining such a fact at one
+    site makes that site look better, while nothing in the per-compartment answer shows the same
+    dog was charged it somewhere else.
+
+    So: run the search per compartment, take the union of every non-clone-local escape picked
+    ANYWHERE, and re-score each compartment with those forced in. A fact about this dog is true of
+    it everywhere, including where declining it would have been cheaper.
+    """
+    from .blood_schedule import arithmetic
+    from .core.blood_regimen import Scope
+
+    per_compartment, scored = {}, {}
+    for compartment in Compartment:
+        try:
+            a = arithmetic(regimen, stratum, compartment, course_days, mode, q, acquired)
+        except Exception:
+            continue                       # no agent reaches this compartment in this programme
+        per_compartment[compartment] = a
+    if not per_compartment:
+        return {"compartments scored": 0}
+
+    about_the_dog = frozenset(
+        k for a in per_compartment.values() for k in a.route
+        if E.BY_KEY[k].scope is not Scope.CLONE_LOCAL)
+
+    declined_somewhere = {}
+    for compartment, a in per_compartment.items():
+        missing = about_the_dog - frozenset(a.route)
+        if missing:
+            declined_somewhere[compartment.name] = sorted(missing)
+        forced = tuple(sorted(frozenset(a.route) | about_the_dog))
+        held = arithmetic(regimen, stratum, compartment, course_days, mode, q, acquired,
+                          route_override=forced)
+        scored[compartment.name] = {
+            "as the per-compartment search had it": a.net,
+            "with every fact about this dog charged everywhere": held.net,
+            "moved": held.net - a.net,
+            "escapes it had declined that are not the clone's to decline": sorted(missing),
+        }
+    return {
+        "compartments scored": len(per_compartment),
+        "facts about the dog or the programme picked anywhere": sorted(about_the_dog),
+        "where one of them was declined": declined_somewhere,
+        "per compartment": scored,
+        "THE WORST COMPARTMENT MOVES BY": (
+            min((d["moved"] for d in scored.values()), default=0.0)),
+    }
