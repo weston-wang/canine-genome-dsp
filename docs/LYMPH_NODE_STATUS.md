@@ -2403,3 +2403,60 @@ acts on it, and not that it is likely to work.*
 both halves of its requirement (0.16/day, which 78% of the transfer prior supports, reaching zero on day 259 of a 270-day
 window) and is not closed because the persistence route behind that window is open. The B-cell programmes clear on neither
 half. Saying "the T-cell programme closes" would be failure 4 again.
+
+## M.78 - searching the history first, as Wes asked: two of my three "unmodelled" claims were already answered, and the one that was not is the one that decides the line
+
+Wes (2026-12-31): *"i think we went over some of these, i know some of the drugs numbers have real evidences, make sure to
+search all commit history and files to check if thats the case, if so, make sure you dont end up coming back to the same
+question again"*. Done before re-deriving anything, and he is right. Each item below names the commit that settled it.
+
+**1. The CAR-T kill rate is NOT asserted -- settled in M.55 (`8ed139c`) and M.56 (`630aa59`).** M.55 found the record saying
+0.12/day and the solver crediting 0.35; M.56 refused to pick one and put a prior on the human-to-dog transfer instead,
+`Beta(2,4)` on `[0.34, 1.0]` of the human central 0.35, with its basis written in the module and justified by canine
+evidence rather than by the human model's own spread (Lenz 2026, PMID 42969556: *"the expansion, persistence, and activity
+of CAR T cells in dogs have been LIMITED"*). Re-deriving it would have been the exact repeat Wes is warning about.
+
+**2. "The switch receptor carries a bare ASSUMED rate", from M.73, is not a gap under rule 11.** Checked by enumerating the
+live agents: **zero** of the eleven agents in the four reported programmes carry a `potency_evidence` beginning "ASSUMED".
+The switch-receptor entry is a catalogue agent that no reported programme gives, so its literal is an inert placeholder.
+Naming the code path, as rule 11 requires: **none of the four programmes reads it.** M.73's wording overstated it.
+
+**3. Persistence has real sources on two of the three cell-therapy entries, and my M.75 claim was too broad.** Reading the
+toxicity profiles rather than the module docstrings:
+
+| agent | window | what it rests on |
+|---|---|---|
+| autologous T-cell add-back | 49 d | **MEASURED**: "cells persisted up to 49 d" (Mason, 8 dogs, PMID 22355761). The field's own note says "Persistence is the limit, so the window is 49 d." |
+| CD5 + CD7 dual-target CAR-T | 270 d | **TRANSFERRED from human**; the source field says so, and that the dual construct has no clinical data of its own. |
+| tandem CD19/CD20 CAR-T | **none** | `sustainable_days = None`, `source = None`. The one genuine blank. |
+
+So `sustainable_days` is a dual-purpose field *by design and it says so* -- a toxicity window where toxicity binds, a
+persistence window where persistence binds. M.75's "the B-cell cell therapy carries no persistence window" was right about
+that one agent and wrong as a statement about the model.
+
+**4. And here is the thing the history does not answer, which matters more than any of the above.** The T-cell systemic
+programme -- the only one that clears -- reaches zero on **day 259 of a 270-day window**, and that 270 is a **transfer from
+human data in the flattering direction**. Under rule 15 a transfer needs its direction stated, and the canine evidence
+points down, not up: the first-in-dog product did not persist at all (M.73), and the group running the dog trials describes
+canine CAR-T persistence as limited. A human persistence transferred to a dog is therefore a **CEILING, not a floor**. The
+line's one clearing result has eleven days of slack on a number whose honest direction is downward.
+
+That is now the single decidable question on this line, and it is narrower than "does a construct reach 0.16/day": **the rate
+is supported (78% of the prior) and the clock is not.** The two M.73 candidates are aimed at exactly this, and under the new
+bar they have a target rather than a concept -- the cells must survive 259 days, not "long enough".
+
+**5. Nothing is credited to an agent the programme no longer gives.** Checked all four programmes, comparing every agent
+named in a route row against the agents the programme actually contains: 6/6, 3/3, 5/5, 4/4, stale set empty. This is
+structural rather than lucky -- `lymphoma_routes.table` builds its coverage from the programme passed in, so credit cannot
+outlive an agent's removal. Reported because the check was asked for, not because the count moved. The superseded
+`LAWFUL_PROGRAMS` is still read by audit functions on purpose: it is the recorded negative, the obtainable-today set that
+does not close, and its characterisation tests run under `at_superseded_lawful_programme`.
+
+**6. The scope of the persistence sweep, recorded so it is not mistaken again.** `lymphoma_joint._pools` applies its `duty`
+argument only where `IT in a.name` -- the intrathecal variant -- so the sweep reaches one agent, and M.59 already showed
+that agent to be inert (removing it moves the margin 0.0015, about 5%, because the optimiser holds it at 1.7% dose). That
+scoping is deliberate and the prior's own basis string says why: its lower bound 0.15 "is the CSF window this line already
+uses for an intrathecal dose". So `PERSISTENCE` is CSF RESIDENCE, not cell lifespan. Confirmed by sweeping it: the clearing
+threshold and clear day are identical at duty 0.15, 0.25, 0.40, 0.60 and 1.00 for both systemic programmes. **Cell lifespan
+enters the model only through `sustainable_days`**, which is item 3, and nowhere else. Two quantities, one name, and the
+record now says which is which.
