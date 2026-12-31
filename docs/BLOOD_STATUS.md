@@ -1065,3 +1065,49 @@ there is a finding rather than a boundary. The uncapped reading is the lower of 
 
 The only thing bounding the potency multiple from above remains the 0-of-6 single-agent cohort: no
 single agent in this disease cleared it.
+
+## B.16 — The audit that answers "is it covered" by running
+
+`src/canine_dsp/blood_standard_audit.py`. Entry points, with `PYTHONPATH=src`:
+`blood_standard_audit.failing()`, `wrongly_reported_as_gaps()`, `the_verdict()`,
+`caveat_consumption()`, `the_inert_caveats()`.
+
+**What is open is exactly two things, and neither is an absence.**
+
+1. **The credited kill of the asparagine-depleting enzyme — CONTRADICTED.** The agent still carries
+   the catalogue's shared potency multiple inside the backbone regimen. Its increment over that
+   same backbone has been measured in 115 dogs in a quasi-randomised removal and came out at
+   nothing on every endpoint. The measurement exists and disagrees, which is the second of the two
+   kinds of genuine failure. What would have to change: give the agent its own potency key bounded
+   by the measured increment. The ledger entry and the enzyme-free regimen both exist; what has
+   not changed is which regimen the headline reads.
+2. **The upper bound on the potency multiple — THIN.** The only thing bounding every agent's kill
+   from above is one cohort of 6 dogs in which no single agent produced a response. A bound from
+   n=6 cannot tell a multiple of 1 from a multiple of 3, and every agent shares that multiple. It
+   is listed as failing rather than transferred because *no transfer has been written for it* —
+   there is a calibration that reproduces 6 of 7 in-disease response rates at 1.0, and no argument
+   on the record for why this disease's agents should sit at any particular multiple.
+
+**Six things may not be called open under any phrasing**, because a written transfer or a
+derivation stands behind each: no per-day kill measured in a dog with this disease (DERIVED, from
+the in-disease response rates); the unmeasured remission depth (DERIVED — it is the dominant
+unknown, with a stated prior and a 4,000-draw sweep, so naming it is naming the method); the growth
+bar not being an untreated rate (DERIVED, and its consequence is computed — it cancels from the sign
+of every margin); the escape prevalences without canine counts (CLASS ASSUMPTION, each from its own
+taxon at the highest value, labelled in code); the single programme across four strata (CONVENTION,
+a decision on the face of the record, and structurally safe); and the cytostatic agent's arrest
+fraction (TRANSFERRED, read at zero, so it contributes nothing already).
+
+**A caveat is graded by recomputation, not by its label.** Each input is moved to its centre and
+every verdict number re-read. Two are load-bearing — the doxorubicin heart figure and the
+tumour-lysis harm. Two are inert: the arrest fraction, inert *by design* at its floor of zero, and
+the enzyme increment, **inert because it is not yet wired into the catalogue — which is precisely
+what `failing()` reports.** A test asserts that inertness, so wiring the increment fails the suite
+and forces the open item to be re-graded in the same change.
+
+One finding about the probe itself, recorded rather than quietly fixed. Its first version read two
+numbers, the treatment death and the worst survival gap, and declared all four caveats inert. That
+was an artefact of the probe: **a harm moves an organ load, not a death, so a probe that reads no
+load cannot see a harm caveat at all.** It is the same defect in miniature that the function exists
+to catch — an audit reading a subset finds the record innocent of whatever the unread fields
+contain.

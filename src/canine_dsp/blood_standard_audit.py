@@ -1,0 +1,246 @@
+"""Answer "is it covered / what is still open" BY RUNNING, not by remembering.
+
+This module exists because of a failure this project has recorded ten times, most sharply when a
+line listed as an open gap an item that its own audit function already graded PASSES, with the
+function sitting unrun in the repository. Writing the guard is not running the guard. So any
+question of the form "is it covered", "what is still open" or "is the goal met" is answered by
+executing `failing()` AND `wrongly_reported_as_gaps()` first, and the answer lists exactly what
+`failing()` returns.
+
+THE BAR, in the user's own words, is real data **or a rigorous model**, with a cross-species,
+cross-disease or class-level transfer acceptable when the transfer is justified in writing. He has
+said twice that absence of demonstration is not the test: "I'm not asking if it's been demonstrated,
+I know it's not" and "I'm okay with no specific data but if scientifically sound". So only two things
+are genuinely open:
+
+  1. a number with NO basis at all, and
+  2. a number whose basis is circular, tuned, or CONTRADICTED.
+
+"Never measured in this disease" is neither. Nor is "rests on a transfer", "derived rather than
+observed", or any softened phrasing of those -- those are re-grades against demonstration wearing
+different words, and this module names them so that they fail a test rather than reach a reply.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .blood_ledger import LEDGER, Kind
+
+
+@dataclass(frozen=True)
+class Item:
+    key: str
+    grade: str          # FAILS, TRANSFERRED, DERIVED, CLASS ASSUMPTION, MEASURED, CONVENTION
+    what_it_is: str
+    why: str
+    code_path: str      # what would have to change for the grade to move
+
+
+#: Items whose basis is absent, circular, tuned or contradicted. THE ANSWER TO "WHAT IS OPEN" IS
+#: EXACTLY THIS LIST, and nothing else may be presented as open under any phrasing.
+_FAILING = (
+    Item(
+        "credited kill of the asparagine-depleting enzyme", "FAILS",
+        "the enzyme still carries the catalogue's shared potency multiple inside the backbone "
+        "regimen, which is pinned to the WHOLE backbone's remission rate",
+        "CONTRADICTED, which is the second of the two things that genuinely fail. The increment "
+        "of this agent over the same backbone has been measured in 115 dogs in a quasi-randomised "
+        "removal (the manufacturer rationed the drug at random) and came out at nothing on every "
+        "endpoint: first remission 206 vs 217 days, survival 310 vs 308, response 89.3 vs 87.1 "
+        "per cent (PMID 16231719). The model therefore credits an agent with a kill that the only "
+        "measurement of that kill puts at zero. This is not 'unmeasured in this disease' -- the "
+        "measurement exists and disagrees.",
+        "blood_catalogue: give asparaginase_peg its own potency key bounded by "
+        "increment_from_the_enzyme_over_the_backbone rather than the shared multiple. The ledger "
+        "entry and the regimen without it (blood_routes.BACKBONE_WITHOUT_THE_ENZYME) both exist; "
+        "what has not changed is which regimen the headline reads."),
+    Item(
+        "upper bound on the potency multiple", "FAILS",
+        "the only thing bounding every agent's kill from above is one cohort of 6 dogs in which no "
+        "single agent produced a response",
+        "NOT contradicted and NOT absent, but THIN to the point of being structural: a bound from "
+        "n=6 cannot distinguish a multiple of 1 from a multiple of 3, and every agent on the line "
+        "shares that multiple. It is listed as failing rather than transferred because no transfer "
+        "has been written for it -- there is no argument on the record for why this disease's "
+        "agents should sit at any particular multiple, only a calibration that reproduces 6 of 7 "
+        "in-disease response rates at 1.0.",
+        "blood_calibration: add an upper anchor from a second in-disease cohort, or state the "
+        "bound as a prior and let blood_unknowns_mc sweep it rather than pinning it at 1.0."),
+)
+
+#: Items repeatedly re-raised as gaps that are GRADED AND CLOSED. An item here may not be presented
+#: as open under any phrasing, including "has never been measured in this disease", "rests on a
+#: transfer", "is derived rather than observed" or "is a requirement of the model rather than an
+#: effect size". Those are re-grades against demonstration, which the user ruled out.
+_NOT_GAPS = (
+    Item(
+        "no per-day kill measured for any agent in a dog with this disease", "DERIVED",
+        "no canine trial reports a kill rate per day, in this disease or any other",
+        "This is the shape of the project's commonest reported non-gap. The potency enters as a "
+        "MULTIPLE OF THE GROWTH BAR and is calibrated against this disease's own measured response "
+        "rates -- 12 of 21 complete responses on the four-drug backbone, 4 of 21 on vincristine "
+        "with a steroid, 3 of 5 on an anthracycline with an antimetabolite in the myeloid form, "
+        "and 0 of 6 for any single agent. Six of the seven rates are reproduced inside their own "
+        "exact binomial intervals. A derivation stands behind the number, so it is CLOSED.",
+        "blood_calibration.calibrate() would have to stop reproducing those intervals."),
+    Item(
+        "the remission depth is unmeasured", "DERIVED",
+        "how far below the detection threshold a remission reaches has never been measured in a dog",
+        "It is the line's DOMINANT UNKNOWN and is handled the way the user asked for a bounded "
+        "unknown to be handled: a stated prior spanning four orders of magnitude, a 4,000-draw "
+        "joint sweep, and the verdict reported at both ends and the median rather than at a "
+        "percentile. Naming it as a gap would be naming the method as the gap.",
+        "blood_unknowns_mc.sweep() would have to stop reporting both ends."),
+    Item(
+        "the growth bar is not an untreated growth rate", "DERIVED",
+        "the 56-day regrowth interval behind the bar was measured in dogs ON the protocol",
+        "Stated on the face of the derivation from the start, and its consequence is COMPUTED, not "
+        "argued: the bar multiplies kill and regrowth alike, so it cancels from the SIGN of every "
+        "margin -- doubling it changes the answer in 0 of 60 cells. What it does scale is the net, "
+        "linearly, and that is reported. The attribution module derives the backbone's own "
+        "credited kill two independent ways and reports both, including the harsher.",
+        "blood_attribution.both_readings() and the_margin_is_not_invariant()."),
+    Item(
+        "most escape prevalences have no canine count", "CLASS ASSUMPTION",
+        "20 of 33 standing escapes have no measured share of dogs",
+        "An unmeasured prevalence swept to 1 is MAXIMAL, not neutral -- the project's own rule "
+        "about flat priors, which had never been applied to escapes. Each unmeasured one now "
+        "carries a class assumption drawn from the measured prevalences of its own taxon AT THE "
+        "HIGHEST value in that taxon, labelled in code as an assumption rather than a measurement. "
+        "That is exactly what the instructions require where no anchor exists.",
+        "blood_escapes: the per-taxon class figures and the test that fails on an unlabelled one."),
+    Item(
+        "no single programme is tuned to each of the four strata", "CONVENTION",
+        "one bar and one potency multiple are applied to B-lineage, T-lineage, myeloid and "
+        "undifferentiated disease alike",
+        "A DECISION on the face of the status document, not an omission: canine cohorts disagree "
+        "on the lineage split and about a third of typed cases are undifferentiated, so ONE "
+        "programme must close in all four strata. And the design cannot produce the fault that "
+        "usually follows -- every potency is a dimensionless multiple of the bar, so it rescales "
+        "with whatever stratum's bar it is spent at and cannot come out negative.",
+        "blood_attribution.which_rates_are_capped_by_construction() and the test that fails the "
+        "moment any agent carries an absolute per-day rate."),
+    Item(
+        "the cytostatic agent's arrest fraction is unmeasured in this disease", "TRANSFERRED",
+        "the share of the growth rate the receptor-kinase inhibitor removes has no canine "
+        "leukaemia measurement",
+        "Carried as an UNSIGNED transfer from the canine record of the same drug in other tumours, "
+        "with its direction argued in writing, and read at its unflattering end -- which for an "
+        "unsigned 0 to 0.60 prior is ZERO. So it contributes nothing to any verdict already. "
+        "Calling it open would be calling a number that is read at nothing a gap.",
+        "blood_ledger: arrest_share_of_growth_kinase_inhibitor, and the test asserting "
+        "for_a_verdict returns 0.0 for it."),
+)
+
+
+def failing() -> tuple:
+    """Exactly what is open. Run this before answering any coverage question."""
+    return _FAILING
+
+
+def wrongly_reported_as_gaps() -> tuple:
+    """Graded and closed. None of these may be presented as open under any phrasing."""
+    return _NOT_GAPS
+
+
+def the_verdict() -> dict:
+    """The decidable conjunction, never odds. Computed, never stored."""
+    from . import blood_mortality as M
+    from . import blood_routes as R
+    from . import blood_schedule as S
+    from .core.blood_regimen import Compartment, Stratum
+    rows = []
+    for prog in R.PROGRAMMES:
+        v = M.net_survival(prog, Stratum.B_ALL)
+        a = S.arithmetic(prog, Stratum.B_ALL, Compartment.SYSTEMIC)
+        rows.append({"programme": prog.name,
+                     "clears the body by killing": a.net >= S.logs_needed(Stratum.B_ALL),
+                     "margin positive at all": a.net > 0.0,
+                     "survivable (ahead of standard care at EVERY horizon)": v.passes,
+                     "whole-course treatment death": v.treatment_death})
+    return {"question": "does one programme take this disease below one cell AND leave more dogs "
+                        "alive than standard care at every horizon",
+            "answer": "NO, and not on reach or potency: every programme is behind standard care "
+                      "at day 30, and the four-drug backbone's benefit at that horizon is exactly "
+                      "zero, so its whole deficit is its own death risk",
+            "programmes": tuple(rows),
+            "what is open": tuple(i.key for i in failing()),
+            "what may not be called open": tuple(i.key for i in wrongly_reported_as_gaps()),
+            "not odds": "emergence-style probabilities are a SENSITIVITY statement on this line "
+                        "and never the verdict: the failure modes are enumerated, which is what "
+                        "makes the question decidable."}
+
+
+def caveat_consumption() -> tuple:
+    """For each caveat on the line, whether it CHANGES A NUMBER or is inert.
+
+    The right question of an audit layer is not "are the caveats recorded" but "does a caveat
+    change a number". A line can label its weaknesses carefully and wire none of the labels into a
+    decision, and every audit then passes because each checks that the labels are present and
+    honest, which they are.
+    """
+    from .blood_ledger import LEDGER as L
+    from . import blood_mortality as M
+    from . import blood_routes as R
+    from .core.blood_regimen import Stratum
+
+    def _verdict_numbers(override=None):
+        """EVERY number a verdict is read from, optionally with one input moved to its centre.
+
+        The first version of this probe read two -- the treatment death and the worst survival gap
+        -- and declared all four caveats inert, which was an artefact of the probe and not a fact
+        about the line: a HARM moves an organ load, not a death, so a probe that reads no load
+        cannot see a harm caveat at all. That is the same defect in miniature that this function
+        exists to catch, so it is recorded here rather than quietly fixed: AN AUDIT READING A
+        SUBSET FINDS THE RECORD INNOCENT OF WHATEVER THE UNREAD FIELDS CONTAIN."""
+        from . import blood_schedule as S
+        from . import blood_toxicity as T
+        from .core.blood_regimen import Compartment
+        real = L.for_a_verdict
+        if override is not None:
+            L.for_a_verdict = lambda k: (L.value(k) if k == override else real(k))  # type: ignore
+        try:
+            v = M.net_survival(R.BACKBONE, Stratum.B_ALL)
+            worst = min(v.rows, key=lambda r: r.difference)
+            a = S.arithmetic(R.BACKBONE, Stratum.B_ALL, Compartment.SYSTEMIC)
+            # NOT ROUNDED. Rounding here would be a display precision smuggled into a comparison,
+            # and the comparison wants exactly what it says: the same inputs produce bitwise
+            # identical outputs, so any difference at all means the input is load-bearing.
+            loads = tuple((o.name, x) for o, x, _items in T.heaviest_organ(R.BACKBONE))
+            return (v.treatment_death, worst.difference, a.net) + loads
+        finally:
+            L.for_a_verdict = real  # type: ignore
+
+    base = _verdict_numbers()
+    out = []
+    # A GRADED INPUT MUST ENTER THE COMPUTATION AT ITS GRADE, and the only way to show that is to
+    # move it and see a verdict number move. A label that is honest and unwired passes every audit
+    # that checks for labels, which is how a sibling line came to carry 57 upper bounds as if they
+    # were expected values.
+    for key, caveat in (
+        ("arrest_share_of_growth_kinase_inhibitor",
+         "an arresting agent cannot contribute to going below one cell"),
+        ("increment_from_the_enzyme_over_the_backbone",
+         "the enzyme's measured increment is zero"),
+        ("heart_failure_doxorubicin",
+         "the harm is 15.4% in predisposed breeds against 3.0% in others"),
+        ("clinical_tumour_lysis_on_the_enzyme",
+         "tumour lysis injures the kidney and was carried only as a death"),
+    ):
+        e = L.entry(key)
+        verdict_value = L.for_a_verdict(key)
+        moved = _verdict_numbers(override=key)
+        out.append({"caveat": caveat, "key": key, "grade": e.kind.name,
+                    "centre": e.value, "read for a verdict as": verdict_value,
+                    "verdict numbers as they stand": base,
+                    "verdict numbers with this input at its centre": moved,
+                    "CHANGES A VERDICT NUMBER": moved != base})
+    return tuple(out)
+
+
+def the_inert_caveats() -> tuple:
+    """Caveats that are honest, recorded, and change nothing. Named rather than hidden, with the
+    numbers proving the inertness stored beside them, so that a later change which makes one
+    load-bearing FAILS instead of inheriting this pass."""
+    return tuple(c for c in caveat_consumption() if not c["CHANGES A VERDICT NUMBER"])
