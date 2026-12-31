@@ -2412,3 +2412,77 @@ agents carrying the corner, which have no canine exposure. Under rule 11 this is
 gap**: the number exists, is derived and is correctly labelled; what is missing is a code path.
 Making the cap a function of the ledger would change which programmes pass, so it is named here
 and deliberately not wired in silently.
+
+## Does a caveat change a number, or only get reported? (2026-12-31)
+
+Module `hsa_flag_consumers`, 8 tests. Run against the general form of tonight's defects: the
+platform branch has 57 of 63 arms carrying an honest flag that the kill rate is a ceiling rather
+than an expectation, referenced in fifteen places, with every reference reporting the flag and
+none discounting anything. Every audit there came back clean because each checked that the labels
+were present and honest, which they are, and none checked whether anything reads them.
+
+**Fields enumerated first**, since the platform's defect count fell from 21 to 5 once it emerged
+that its audit read two of each claim's five fields. 41 modules, **251 flag-bearing records,
+1,483 fields in them**, mean 5.9 fields per record, 176 fields whose name is itself a grade, 113
+records citing a PMID.
+
+**Scope of my own citation sweep, disclosed.** It read **one field per record**, the string
+carrying the PMID: about 113 fields of 1,483. It could find a pointer aimed at the wrong subject,
+which is what it was for, and it did. It could not find a claim whose rate or gate field disagrees
+with its own citation, because it never opened those fields. The number to quote is **1 mismatch
+in 113 citation fields**, not 1 in 1,483, and not a clean bill for the record. The free-prose
+fields have never been audited against anything, and tonight's mismatch was in one of them.
+
+**The trace: three code paths in 41 modules read a grade, and all three are tallies.**
+`hsa_routes.py:487` buckets the conditions by status; `hsa_routes.py:489` filters for
+`with_no_answer_at_all`; `hsa_citation_audit.py:254` counts defects. **Zero code paths discount a
+number on the strength of a grade.** Re-grade any input on this line from MEASURED to ASSUMED, or
+from an expectation to a ceiling, and every output is byte-identical. A regression test fails if a
+fourth reader ever appears.
+
+**The distinction that makes this diagnosable.** Several caveats here do move numbers, and they
+are exactly the ones converted into a **parameter** rather than written as prose: the radioligand's
+overlap discount became `independence ~ U(0,1)` and is honoured in every draw; "a flat sweep is
+generous, not neutral" became the probit derivation through a Beta(2,6) class-at-MTD anchor; "at
+most 12 weeks" became a reported branch of the schedule sweep. In each case a human read the
+caveat once and typed a number, so the grade beside it is still inert: re-grade the input and the
+multiplier does not follow, and nothing detects the disagreement.
+
+**One inert flag is load-bearing, and it is the same one as the platform's.** The line's own words
+are "its kill is a prior **bounded by demonstrated shrinkage**, not a measured rate". The code sets
+`EPI_KILL_AT_FULL_DOSE = 1.75`, "median of U(1.0, 2.5), from demonstrated shrinkage", and draws
+`uniform(1.0, 2.5)`. A quantity the flag calls a bound is used as a distribution **centred on**
+that bound, with half its mass above it. Recomputed rather than argued:
+
+| kill prior | corner closes | median margin |
+|---|---|---|
+| as recorded, U(1.0, 2.5) | 0.9929 | 1.017 |
+| demonstrated shrinkage as the MAXIMUM, U(0, 2.5) | 0.9636 | 0.784 |
+| halved for the species step, U(0.5, 1.25) | 0.9727 | 0.659 |
+| bottom of the recorded range, k = 1.0 | 0.9817 | 0.716 |
+| no closing agent at all, k = 0 | 0.7852 | 0.285 |
+
+**Honouring the flag costs under three points**, 0.9929 to 0.9636, and the median margin falls
+from 1.02 to 0.78 while staying positive. So this line reads a ceiling as a value in the
+platform's way and its verdict does not depend on it, for the reason the last row shows: with no
+closing agent at all the corner still closes in 0.785, because the activator, the brake and the
+vaccine carry the result. The closing agent carries the margin, not the result.
+
+**The correction to carry: every margin quoted on this line is about 0.25 of a growth unit
+optimistic**, because its mean sits on a bound. Re-centring the prior would move every margin in
+the record, which is a verdict change, so it is reported and not wired in.
+
+The other inert flags are each given a counterfactual in the module. None bites: the mortality
+bound would make a gate unmeetable by any canine-sized trial rather than discriminating; the
+cytarabine ceiling feeds no arithmetic; honouring the activator's inflammation bound would make
+the programme pass more easily, which is the one case where leaving a bound inert is right. The
+real exposure is prospective: the exists-today / near-future / theoretical tiers are read by no
+function, so a future agent added as theoretical would enter the arithmetic unimpeded, exactly as
+the histiocyte line's assumed kill rate did before it was caught.
+
+**General rule this pass establishes.** A grade that is not an argument to a function is
+decoration. The audit question is not whether the caveat is written down and honest, since on both
+lines it is, but **name the line of code that reads it**; where the answer is none, recompute the
+output with the caveat honoured rather than arguing about the label. A caveat becomes live only by
+becoming a parameter, and a bound used as the centre of a distribution has half its mass above the
+bound, which is the specific arithmetic error behind reading a ceiling as a value.
