@@ -138,6 +138,8 @@ def build() -> str:
     ar_b = _arr["detail"][str(_ak[1])]["arrest_fraction_needed"]
     ar_sa = _arr["detail"][str(_ak[0])]["share_of_the_arrest_prior_that_closes"]
     ar_sb = _arr["detail"][str(_ak[1])]["share_of_the_arrest_prior_that_closes"]
+    _hd = _lk.share_of_dogs_that_clear(n=4000)["share_of_DOGS_clearing_by_site"]
+    hd_lo, hd_hi = min(_hd.values()), max(_hd.values())
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -345,6 +347,10 @@ footer{{color:var(--muted);font-size:13px;max-width:78ch}}
     just <b>{ar_a:.0%} and {ar_b:.0%} of the growth rate removed</b>, holding in {ar_sa:.0%} and {ar_sb:.0%} of the swept prior. The arrest fraction is unmeasured in dogs, so it is swept
     over its whole range and a fraction of zero is today's model, so the term cannot make anything look worse. It cannot touch the clearance question and does not pretend to: multiplying
     a rate never drives it below zero, so a tumour held still is not a tumour removed.</p>
+    <p class="sub" style="margin:6px 0 0"><b>And the clearance share is now per dog, not per parameter.</b> One burden and one growth rate for every dog predicts that no dog is ever free of
+    disease; heterogeneity between dogs is what produces a share at all. Response to the standard drug was already a per-dog state here, drawn at 29&ndash;46%; the residual burden was not,
+    and now is. At no resistance <b>{hd_lo:.0%} to {hd_hi:.0%} of dogs</b> have a burden and response state that together admit clearance inside the documented window, depending on the site.
+    This is not a cure rate. It is the share the arithmetic permits, every other assumption at its central value, and it is a statement about dogs rather than about our uncertainty.</p>
   </div>
   <p class="sub" style="margin-top:8px"><b>Where margin traded against confidence, confidence was taken</b>, and that is defensible rather than merely cautious: the chosen margin is <b>2.71 times the growth bar</b> it has to beat, so what is given up is spare capacity and not the difference between closing and not closing. The alternative stays computed and on the record, with its price known, in case the bar is ever revised upward.</p>
 </section>
