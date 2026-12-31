@@ -1,0 +1,294 @@
+"""Does a programme clear each site, and by how much? The computed margin, per site, per route.
+
+THE CONDITION. At a site holding N0 cells, under a programme running for T days, with the tumour
+growing at g per day and each agent killing at k_a per day with access a_a at that site:
+
+    ln N(T) = ln N0 + g*T - sum_a k_a * access_a * T_a  - sum_oneoff L
+
+Dividing by g*T and writing kappa_a = k_a / g, the site CLEARS when
+
+    sum_a kappa_a * access_a * (T_a / T)  +  sum_oneoff L / (g*T)   >=   1 + ln(N0) / (g*T)
+
+Everything on the left is a kill, everything on the right is what has to be overcome. The margin is
+left minus right. It is dimensionless, and the growth rate cancels out of every rate-based term,
+which is why this line carries kills as kappa: the one quantity nobody has measured in this tumour
+does not drive the rate-based part of the answer. It does still drive the one-off terms and the
+burden term, so it is swept.
+
+A RESPONSE IS NOT A CLEARED SITE. The condition above is about reaching fewer than one cell, not
+about shrinking. A sibling line has the randomised proof: 76% complete response against 21%, and
+one-year disease-free survival of 23.8% against 7.7% with 70% local failure in the better arm. So
+this module reports three states and never conflates the first two:
+    CLOSED   the margin is positive: the burden reaches below one cell inside the course
+    PARTIAL  the burden falls (the kill exceeds growth) but not to zero inside the course
+    OPEN     the kill does not even hold the tumour still
+A response-derived input can at most produce PARTIAL on its own, and the catalogue's one
+shrinkage-derived figure is a one-off log-kill with a cap, for that reason.
+
+CAPACITY, not rate, for the immune agents. A vaccine or a checkpoint antibody does not kill at a
+fixed rate per cell: it clears a burden up to the capacity of the response it raises and is
+overwhelmed above it. So an immune agent contributes only where the burden is below a threshold
+drawn from a prior, which is why cytoreduction has to come first and why an immune agent cannot
+carry a bulky site on its own.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from canine_dsp import mammary_catalogue as cat
+from canine_dsp import mammary_escapes as es
+from canine_dsp import mammary_sites as st
+from canine_dsp import mammary_toxicity as tox
+from canine_dsp.mammary_evidence import LEDGER, UnknownName
+
+CLOSED, PARTIAL, OPEN = "CLOSED", "PARTIAL", "OPEN"
+#: A fourth state, kept separate on purpose. The rate arithmetic does not clear the site, and the
+#: trial's own outcome says the site stayed clear in most treated dogs. That is a real finding and
+#: a weaker claim than CLOSED, so it gets its own word rather than being folded into either.
+CLOSED_ON_THE_OUTCOME = "CLOSED ON THE OUTCOME, NOT ON THE ARITHMETIC"
+STATES = (CLOSED, CLOSED_ON_THE_OUTCOME, PARTIAL, OPEN)
+
+#: Agents whose effect on a site is read as a share of dogs in whom the site never declared
+#: itself, rather than as a kill rate. See mammary_inputs, the CLEARANCE section: a kill read off
+#: a survival ratio can never exceed the growth rate, so a model built only on survival ratios can
+#: never close anything, however large the ratio. The outcome reading is the other path, and the
+#: two are reported side by side and never multiplied together.
+OUTCOME_CALIBRATED = ("cytokine_vaccine", "bed_gene_transfer")
+
+#: Burden an immune response can clear, as log10 cells. A prior, swept, and the reason it is a
+#: prior rather than a measurement is that no canine study reports the burden at which a tumour
+#: vaccine stops working; what is measured is that the vaccine worked in the adjuvant setting
+#: (microscopic disease) and did not rescue dogs with the inflammatory form (bulky disease).
+IMMUNE_CAPACITY_LOG10 = (5.0, 8.0)
+
+
+@dataclass(frozen=True)
+class Draw:
+    """One draw of the quantities every site shares."""
+    growth: np.ndarray            # per day
+    burden_log10: np.ndarray      # log10 cells at a site
+    lethal_log10: np.ndarray
+    immune_capacity_log10: np.ndarray
+    n: int
+
+
+def draw_shared(rng: np.random.Generator, n: int = 20000) -> Draw:
+    return Draw(
+        growth=LEDGER.get("nh.growth_rate_per_day", "model").draw(rng, n),
+        burden_log10=LEDGER.get("nh.residual_burden_log10", "model").draw(rng, n),
+        lethal_log10=LEDGER.get("nh.lethal_burden_log10", "model").draw(rng, n),
+        immune_capacity_log10=rng.uniform(*IMMUNE_CAPACITY_LOG10, n),
+        n=n,
+    )
+
+
+def access_at(agent: cat.Agent, site_key: str, rng: np.random.Generator, n: int) -> np.ndarray:
+    """How much of the agent reaches that site, relative to a freely perfused one."""
+    s = st.site(site_key)
+    if agent.only_at_sites and site_key not in agent.only_at_sites:
+        return np.zeros(n)
+    b = s.barrier
+    if b in (st.CONTINUOUS, st.FENESTRATED, st.NODE, st.MARROW, st.IN_BLOOD, st.LYMPH_VESSEL):
+        if agent.modality == "antibody" and b not in (st.NODE, st.IN_BLOOD, st.LYMPH_VESSEL):
+            return LEDGER.get("access.antibody_into_perfused_tissue", "model").draw(rng, n)
+        return np.ones(n)
+    if b == st.FIELD:
+        return np.full(n, 0.6) if agent.modality != "procedure" else np.ones(n)
+    if b == st.CAVITY:
+        return LEDGER.get("access.into_a_body_cavity", "model").draw(rng, n)
+    if b == st.BONE_MINERAL:
+        key = ("access.bisphosphonate_into_bone" if agent.cls == es.BONE_AGENT
+               else "access.small_molecule_into_bone_lesion")
+        return np.clip(LEDGER.get(key, "model").draw(rng, n), 0.0, 1.0)
+    if b in (st.BLOOD_BRAIN, st.BLOOD_CSF):
+        if agent.key == "lapatinib":
+            # The one agent whose concentration inside a deposit of this tumour type behind an
+            # intact barrier has been measured, read against the concentration that halves
+            # proliferation of this disease's own cells. Access is the ratio, capped at 1: the
+            # model never credits an agent with more kill at a site than in the blood.
+            conc = LEDGER.get("access.lapatinib_in_resected_brain_tumour", "model").draw(rng, n)
+            ic50 = LEDGER.get("access.lapatinib_ic50_canine_mammary_cells", "model").draw(rng, n)
+            return np.clip(conc / np.maximum(ic50, 1e-6) / 10.0, 0.0, 1.0)
+        if agent.cls == es.CYTOTOXIC:
+            return LEDGER.get("access.platinum_into_csf", "model").draw(rng, n)
+        if agent.modality in ("antibody", "biological", "procedure"):
+            return np.zeros(n)
+        return LEDGER.get("access.platinum_into_csf", "model").draw(rng, n)
+    raise UnknownName(f"no access rule for barrier {b!r}")
+
+
+def _kappa(agent: cat.Agent, rng: np.random.Generator, n: int, d: Draw) -> np.ndarray:
+    """The agent's kill as a multiple of the growth rate."""
+    if agent.kill_kind == cat.NO_KILL_TERM:
+        return np.zeros(n)
+    if agent.kill_kind == cat.KAPPA:
+        return LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
+    if agent.kill_kind == cat.CONCENTRATION_VS_POTENCY:
+        # Carried entirely through access: being above the killing concentration is what the
+        # measurement supports, and the kill it then delivers is taken as the class figure for a
+        # kinase inhibitor, which this line measures as the cytotoxic kappa.
+        return LEDGER.get("kill.cytotoxic_adjuvant", f"model:{agent.key}").draw(rng, n)
+    if agent.kill_kind == cat.HAZARD_RATIO:
+        hr = LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
+        # A hazard ratio on recurrence is not a kill rate. Converted on the only basis that does
+        # not invent anything: a proportional reduction in the recurrence hazard is read as the
+        # same proportional reduction in the net growth the recurrence comes from.
+        return np.clip(1.0 - hr, 0.0, 1.0)
+    if agent.kill_kind == cat.ONE_OFF:
+        return np.zeros(n)                      # handled separately, in logs
+    raise UnknownName(agent.kill_kind)
+
+
+def _one_off_logs(agent: cat.Agent, rng: np.random.Generator, n: int) -> np.ndarray:
+    if agent.kill_kind != cat.ONE_OFF:
+        return np.zeros(n)
+    return LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
+
+
+def _kill_profile(programme: tox.Programme, site_key: str, rng: np.random.Generator,
+                  d: Draw, defeated: tuple[str, ...], stage: str,
+                  ) -> tuple[np.ndarray, np.ndarray, dict, int]:
+    """Per-agent effective kappa at this site, the one-off logs, and the course length."""
+    T = max((cat.agent(k).days for k in programme.doses), default=1)
+    n = d.n
+    kappas: dict[str, tuple[np.ndarray, int]] = {}
+    oneoff = np.zeros(n)
+    contributions: dict[str, float] = {}
+    for key, fraction in programme.doses.items():
+        a = cat.agent(key)
+        if a.cls in defeated or (a.only_in_stages and stage not in a.only_in_stages):
+            contributions[key] = 0.0
+            kappas[key] = (np.zeros(n), a.days)
+            continue
+        acc = access_at(a, site_key, rng, n)
+        if a.cls in es.IMMUNE_CLASSES:
+            acc = acc * (d.burden_log10 <= d.immune_capacity_log10)
+        k = _kappa(a, rng, n, d) * acc * fraction
+        kappas[key] = (k, a.days)
+        logs = _one_off_logs(a, rng, n) * acc
+        oneoff += logs
+        contributions[key] = float(np.median(k)) if float(np.median(k)) else float(
+            np.median(logs))
+    return kappas, oneoff, contributions, T
+
+
+def burden_path(programme: tox.Programme, site_key: str, rng: np.random.Generator, d: Draw,
+                defeated: tuple[str, ...] = (), stage: str = "stage IIIB", step: int = 7,
+                horizon: int = 0) -> dict:
+    """Follow ln(burden) through the course, day block by day block.
+
+    WHY NOT JUST EVALUATE AT THE END. Agents stop at different times, so the burden reaches its
+    lowest point when the last agent that was holding it stops, not at the end of the longest
+    one. Reading the condition only at the end would miss a programme that cleared the site and
+    would also miss one that cleared it and let it grow back.
+    """
+    kappas, oneoff, contributions, T = _kill_profile(
+        programme, site_key, rng, d, defeated, stage)
+    horizon = horizon or T
+    ln_n = d.burden_log10 * np.log(10.0) - oneoff          # one-off kills land at the start
+    lowest = ln_n.copy()
+    start = ln_n.copy()
+    ever_fell = np.zeros(d.n, dtype=bool)
+    for t in range(0, horizon, step):
+        rate = np.zeros(d.n)
+        for key, (k, days) in kappas.items():
+            if t < days:
+                rate += k
+        ln_n = ln_n + d.growth * step * (1.0 - rate)
+        lowest = np.minimum(lowest, ln_n)
+        ever_fell |= ln_n < start - 1e-9
+    return {"lowest ln burden": lowest, "final ln burden": ln_n, "ever fell": ever_fell,
+            "contributions": contributions, "course days": T, "start ln burden": start}
+
+
+def margin(programme: tox.Programme, site_key: str, rng: np.random.Generator,
+           d: Draw | None = None, defeated: tuple[str, ...] = (),
+           stage: str = "stage IIIB", horizon: int = 0) -> dict:
+    """The computed margin at one site, with the named agent classes defeated.
+
+    The margin is the number of natural logs by which the burden passes below one cell at its
+    lowest point, divided by the logs it started at, so that it is comparable across sites with
+    different burdens: positive means cleared.
+    """
+    d = d or draw_shared(rng)
+    path = burden_path(programme, site_key, rng, d, defeated, stage, horizon=horizon)
+    lowest, start = path["lowest ln burden"], path["start ln burden"]
+    cleared = lowest <= 0.0
+    m = -lowest / np.maximum(start, 1e-9)
+    central = float(np.median(m))
+    outcome = outcome_calibrated_clearance(programme, site_key, rng, d.n, defeated)
+    if float(np.mean(cleared)) > 0.5:
+        state = CLOSED
+    elif outcome["applies"] and outcome["share of dogs in whom the site stays clear"] > 0.5:
+        # The site clears in most dogs on the trial's own outcome, while the rate arithmetic says
+        # the burden is only held or slowed. BOTH are reported: the state is CLOSED ON THE
+        # OUTCOME, which is a weaker claim than CLOSED and a stronger one than PARTIAL, and the
+        # record must never print it as CLOSED without the qualifier.
+        state = CLOSED_ON_THE_OUTCOME
+    elif float(np.mean(path["ever fell"])) > 0.5:
+        state = PARTIAL
+    else:
+        state = OPEN
+    return {
+        "site": site_key, "stage": stage, "state": state, "margin": central,
+        "share of the space closed": float(np.mean(cleared)),
+        "shrinks but does not clear": float(np.mean(path["ever fell"] & ~cleared)),
+        "contributions": path["contributions"], "course days": path["course days"],
+        "regrows after the course": float(np.mean(
+            (path["final ln burden"] > 0) & cleared)),
+        "outcome reading": outcome,
+    }
+
+
+def outcome_calibrated_clearance(programme: tox.Programme, site_key: str,
+                                 rng: np.random.Generator, n: int = 20000,
+                                 defeated: tuple[str, ...] = ()) -> dict:
+    """The second path to a verdict: does the trial's own outcome say this site stays clear?
+
+    This is not a kill rate and is not converted into one. It is the share of treated dogs in whom
+    the site never declared itself, measured against the untreated series. It applies ONLY where
+    the agents that produced it are in the programme and are not defeated by the route in
+    question, and only at sites their own trial actually observed: the operated field, which it
+    reports directly, and the distant organs, which it reports as freedom from distant metastasis.
+    It says nothing about the brain, which no dog in that trial was imaged for, or about a site
+    its dogs could not have declared within the follow-up.
+    """
+    carriers = [k for k in programme.doses if k in OUTCOME_CALIBRATED
+                and cat.agent(k).cls not in defeated]
+    s = st.site(site_key)
+    observed = s.barrier not in (st.BLOOD_BRAIN, st.BLOOD_CSF, st.BONE_MINERAL)
+    if not carriers or not observed:
+        return {"applies": False, "share of dogs in whom the site stays clear": 0.0,
+                "why not": ("no agent in the programme carries an outcome measurement"
+                            if not carriers else
+                            "that trial's dogs were never examined at this site, so its outcome "
+                            "says nothing about it")}
+    share = LEDGER.get("clear.share_of_sites_cleared_by_the_programme",
+                       f"model:{site_key}").draw(rng, n)
+    return {"applies": True, "carriers": tuple(carriers),
+            "share of dogs in whom the site stays clear": float(np.median(share)),
+            "share of the space above a half": float(np.mean(share > 0.5))}
+
+
+def dominant_unknown(programme: tox.Programme, site_key: str, n: int = 20000,
+                     stage: str = "stage IIIB", defeated: tuple[str, ...] = ()) -> dict:
+    """Which swept quantity moves the outcome most, by the variance it explains."""
+    rng = np.random.default_rng(99)
+    d = draw_shared(rng, n)
+    path = burden_path(programme, site_key, np.random.default_rng(99), d, defeated, stage)
+    m = -path["lowest ln burden"]
+    axes = {"residual burden at the site": d.burden_log10, "growth rate": d.growth,
+            "burden an immune response can clear": d.immune_capacity_log10}
+    shares = {}
+    for name, x in axes.items():
+        shares[name] = 0.0 if np.std(x) == 0 or np.std(m) == 0 else float(
+            np.corrcoef(x, m)[0, 1] ** 2)
+    total = sum(shares.values()) or 1.0
+    base = margin(programme, site_key, np.random.default_rng(99), d, defeated, stage)
+    return {"site": site_key, "state": base["state"], "margin": base["margin"],
+            "variance share": {k: v / total for k, v in sorted(
+                shares.items(), key=lambda kv: -kv[1])},
+            "dominant": max(shares, key=shares.get)}

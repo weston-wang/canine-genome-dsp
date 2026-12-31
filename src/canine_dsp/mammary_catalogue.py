@@ -1,0 +1,472 @@
+"""The candidate universe for the Mammary line, and the agents in it.
+
+WHY THIS COMES BEFORE ANY VERDICT (rule 9). A closure is only as complete as the list of things
+that were considered, so every modality class that could plausibly matter is listed here with one
+of three verdicts, and the verdict carries its reason. A class may be excluded only because its
+kill is contradicted, because a named escape defeats it, or because its cost cannot be afforded --
+NEVER because nobody has tried it in a dog (rule 13). Where canine data are absent the line
+derives a transfer and lets the gates decide, which is what happened to the transplant class on
+this branch: the first pass would have dropped it for having no mammary data, and it is in fact
+the class with a documented recurrence effect in the counterpart human disease and a measured
+procedural death rate in dogs.
+
+TIERS (rule 13). EXISTS_TODAY: licensed, available off-label, or already given to dogs in a
+published trial. NEAR_FUTURE: the modality has clinical-stage evidence in dogs or in people, there
+is a stated path to this patient, and its dose or kill can be derived or transferred. THEORETICAL:
+no clinical evidence of the mechanism anywhere -- never counts toward a closure, and this
+catalogue holds none.
+
+Nothing here carries a number. Every kill and every harm is a key into the ledger, so that an
+agent cannot acquire a rate by being written down confidently.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from canine_dsp import mammary_escapes as es
+from canine_dsp import mammary_inputs as _inputs      # registers every number in the ledger
+from canine_dsp import mammary_sites as st
+from canine_dsp.mammary_evidence import LEDGER, METASTATIC as _METASTATIC, UnknownName
+
+assert _inputs.STAGES, "the ledger must be populated before the catalogue reads it"
+
+# ------------------------------------------------------------------------------------- the tiers
+EXISTS_TODAY = "exists today"
+NEAR_FUTURE = "near future"
+THEORETICAL = "theoretical"
+TIERS = (EXISTS_TODAY, NEAR_FUTURE, THEORETICAL)
+
+# --------------------------------------------------------------------- what a class's verdict is
+IN_MODEL = "IN THE MODEL"
+EXCLUDED = "EXCLUDED"
+NOT_ASSESSED = "NOT YET ASSESSED"
+VERDICTS = (IN_MODEL, EXCLUDED, NOT_ASSESSED)
+
+# A reason that may never be used, checked for in validate(). The line has been told twice that
+# absence of canine data is not a scientific reason, so the words are refused in code.
+FORBIDDEN_REASONS = ("no canine data", "not been tried in dogs", "no dog data",
+                     "never been measured in dogs", "cannot be modelled")
+
+# ------------------------------------------------------------------- organs that carry a budget
+# A controlled vocabulary. An unrecognised organ name must raise rather than silently match
+# nothing: on another line a budget keyed by one name while the model stored another passed every
+# test by matching nothing at all.
+MARROW = "marrow"
+GUT = "gut"
+KIDNEY = "kidney"
+LIVER = "liver"
+HEART = "heart"
+SKIN = "skin and the wound"
+LUNG = "lung"
+IMMUNE = "immune system"
+WHOLE_DOG = "the dog (death)"
+ORGANS = (MARROW, GUT, KIDNEY, LIVER, HEART, SKIN, LUNG, IMMUNE, WHOLE_DOG)
+
+# --------------------------------------------------------------------------- how a kill is read
+KAPPA = "kappa: kill rate as a multiple of the growth rate"
+HAZARD_RATIO = "hazard ratio for recurrence"
+CONCENTRATION_VS_POTENCY = "measured concentration in the compartment against a measured potency"
+ONE_OFF = "a single log-kill paid once"
+NO_KILL_TERM = "carries no kill in the computed model"
+KILL_KINDS = (KAPPA, HAZARD_RATIO, CONCENTRATION_VS_POTENCY, ONE_OFF, NO_KILL_TERM)
+
+
+@dataclass(frozen=True)
+class Agent:
+    key: str
+    name: str
+    cls: str
+    tier: str
+    modality: str                       # small molecule / antibody / procedure / biological
+    kill_kind: str
+    kill_key: str = ""                  # ledger key; empty only for NO_KILL_TERM
+    # (organ, ledger key) or (organ, ledger key, the stratum the figure is about). The third
+    # element is REQUIRED when the figure is not about the covered case, so that a harm rate
+    # borrowed from sicker dogs is visible here and not only in the ledger.
+    harms: tuple[tuple[str, ...], ...] = ()
+    days: int = 0                       # days of the course it runs for
+    only_at_sites: tuple[str, ...] = ()          # a local agent acts only where it is put
+    only_in_stages: tuple[str, ...] = ()
+    not_defeated_by: tuple[tuple[str, str], ...] = ()   # (route key, why it is exempt)
+    what_it_is: str = ""
+    note: str = ""
+
+    def validate(self) -> None:
+        if self.cls not in es.CLASSES:
+            raise UnknownName(f"{self.key}: class {self.cls!r}")
+        if self.tier not in TIERS:
+            raise UnknownName(f"{self.key}: tier {self.tier!r}")
+        if self.tier == THEORETICAL:
+            raise ValueError(f"{self.key}: a theoretical agent may not be in the catalogue")
+        if self.kill_kind not in KILL_KINDS:
+            raise UnknownName(f"{self.key}: kill kind {self.kill_kind!r}")
+        if (self.kill_kind == NO_KILL_TERM) != (not self.kill_key):
+            raise ValueError(f"{self.key}: a kill kind and a kill key must agree")
+        if self.kill_key:
+            LEDGER.get(self.kill_key, consumer=f"catalogue:{self.key}")
+        if not self.harms:
+            raise ValueError(f"{self.key}: an agent with no harm row cannot be charged; if it "
+                             f"truly costs nothing, say so with an explicit zero-event row")
+        for row in self.harms:
+            organ, key, *rest = row
+            if organ not in ORGANS:
+                raise UnknownName(f"{self.key}: organ {organ!r} is not one of {ORGANS}")
+            if rest:
+                LEDGER.get(key, consumer=f"catalogue:{self.key}", about=rest[0])
+            else:
+                LEDGER.get(key, consumer=f"catalogue:{self.key}")
+        for site in self.only_at_sites:
+            st.site(site)
+        for route_key, why in self.not_defeated_by:
+            es.route(route_key)
+            if not why:
+                raise ValueError(f"{self.key}: exemption from {route_key} with no reason")
+        if not self.what_it_is:
+            raise ValueError(f"{self.key}: say in a line what the agent actually is")
+
+
+@dataclass(frozen=True)
+class ClassVerdict:
+    cls: str
+    verdict: str
+    because: str
+    agents: tuple[str, ...] = ()
+    what_would_change_it: str = ""
+
+    def validate(self) -> None:
+        if self.cls not in es.CLASSES:
+            raise UnknownName(f"class {self.cls!r}")
+        if self.verdict not in VERDICTS:
+            raise UnknownName(f"{self.cls}: verdict {self.verdict!r}")
+        low = self.because.lower()
+        for bad in FORBIDDEN_REASONS:
+            if bad in low and self.verdict == EXCLUDED:
+                raise ValueError(
+                    f"{self.cls}: excluded with the reason {bad!r}, which this line may not use. "
+                    f"Derive a transfer and let the gates decide.")
+        if self.verdict == IN_MODEL and not self.agents:
+            raise ValueError(f"{self.cls}: in the model with no agent")
+        if self.verdict != IN_MODEL and self.agents:
+            raise ValueError(f"{self.cls}: not in the model but carries agents")
+        if self.verdict != IN_MODEL and not self.what_would_change_it:
+            raise ValueError(f"{self.cls}: say what would bring it in")
+
+
+AGENTS: tuple[Agent, ...] = (
+    # ------------------------------------------------------------------------------ the operation
+    Agent("mastectomy", "removal of the affected gland and its chain", es.SURGERY, EXISTS_TODAY,
+          "procedure", ONE_OFF, "surgery.log_kill_complete_margin",
+          harms=((WHOLE_DOG, "harm.operative_death"), (WHOLE_DOG,
+                 "harm.anaesthetic_death_per_episode"), (SKIN, "harm.wound_complication")),
+          days=1,
+          only_at_sites=("operated field", "remaining glands, same side",
+                         "glands of the other side", "skin lymph vessels over the chain",
+                         "superficial inguinal node", "axillary node", "sternal node"),
+          what_it_is="The standard of care and the comparator. Every arm including doing nothing "
+                     "contains it, so the net-survival gate nets it out of both sides.",
+          note="The margin is the largest measured lever in this disease: 872 days against 70 "
+               "with an incomplete margin (Tran 2016). How much of that is the operation and how "
+               "much is the disease that a dirty margin marks is in the ledger's derivation."),
+    # ---------------------------------------------------------------------------------- radiation
+    Agent("chest_wall_radiation", "radiation to the chest wall and the draining nodes",
+          es.RADIATION, EXISTS_TODAY, "procedure", HAZARD_RATIO, "kill.radiation_node_positive",
+          harms=((SKIN, "harm.radiation_field_serious"), (LUNG, "harm.radiation_field_serious"),
+                 (WHOLE_DOG, "harm.anaesthetic_death_per_episode")),
+          days=21, only_in_stages=("stage IIIA", "stage IIIB"),
+          only_at_sites=("operated field", "remaining glands, same side",
+                         "skin lymph vessels over the chain", "superficial inguinal node",
+                         "axillary node", "sternal node"),
+          what_it_is="Hypofractionated external-beam radiation of the operated field and the "
+                     "chain, as given to the four dogs in Rossi 2018 and to the women in the "
+                     "post-mastectomy trials.",
+          note="Carried ONLY for the node-positive strata. In node-negative disease the same "
+               "trials give 1.06 for recurrence and 1.18 for mortality, so the gate must be "
+               "allowed to see an adverse point estimate rather than be spared it."),
+    # ------------------------------------------------------------------------------- cytotoxics
+    Agent("adjuvant_carboplatin", "carboplatin after surgery", es.CYTOTOXIC, EXISTS_TODAY,
+          "small molecule", KAPPA, "kill.cytotoxic_adjuvant",
+          harms=((MARROW, "harm.cytotoxic_marrow_per_cycle"),
+                 (GUT, "harm.cytotoxic_gut_per_cycle")),
+          days=84,
+          what_it_is="Four cycles of carboplatin at 300 mg/m2, the protocol the published canine "
+                     "mammary trials used.",
+          note="In the model so that what it does can be computed rather than assumed. Its "
+               "measured kill in this disease is near zero and its marrow charge is real, which "
+               "is a result, not an exclusion."),
+    Agent("adjuvant_doxorubicin", "doxorubicin after surgery", es.CYTOTOXIC, EXISTS_TODAY,
+          "small molecule", KAPPA, "kill.cytotoxic_adjuvant",
+          harms=((MARROW, "harm.anthracycline_platinum_hospitalisation"),
+                 (HEART, "harm.anthracycline_platinum_hospitalisation"),
+                 (GUT, "harm.cytotoxic_gut_per_cycle")),
+          days=105,
+          what_it_is="Five cycles of doxorubicin, the other protocol in the published trials.",
+          note="Charged on the heart as well as the marrow, which carboplatin is not."),
+    # ------------------------------------------------------------------------ targeted molecules
+    Agent("lapatinib", "lapatinib", es.TARGETED, EXISTS_TODAY, "small molecule",
+          CONCENTRATION_VS_POTENCY, "access.lapatinib_in_resected_brain_tumour",
+          harms=((LIVER, "harm.lapatinib_serious", _METASTATIC),
+                 (GUT, "harm.lapatinib_serious", _METASTATIC)),
+          days=365,
+          not_defeated_by=(("S1", "the only agent on this line whose concentration has been "
+                            "measured inside a deposit behind an intact barrier, in resected "
+                            "brain metastases of this tumour type, and the figure stands above "
+                            "the concentration that halves proliferation of this disease's own "
+                            "cells"),),
+          what_it_is="An oral dual EGFR/HER2 tyrosine kinase inhibitor, given to 15 dogs with "
+                     "metastatic mammary carcinoma in the Korean series and active against every "
+                     "canine mammary carcinoma culture tested.",
+          note="The brain row's agent. Its kill is read as a concentration against a potency, not "
+               "as a survival ratio, because the survival series had no control arm."),
+    Agent("toceranib", "toceranib phosphate", es.ANTIANGIOGENIC, EXISTS_TODAY, "small molecule",
+          KAPPA, "kill.cytotoxic_adjuvant",
+          harms=((GUT, "harm.toceranib_serious"), (MARROW, "harm.toceranib_serious")),
+          days=365,
+          what_it_is="The licensed canine multi-kinase inhibitor, given with carprofen to 15 dogs "
+                     "with the inflammatory form and in the randomised canine adjuvant trial.",
+          note="Carried on the cytotoxic kappa because no controlled survival measurement exists "
+               "for it in the non-inflammatory form of this disease; in the inflammatory form it "
+               "stabilised 60% of dogs without shrinking any. Charged on two organs."),
+    # ------------------------------------------------------------------- COX-2 / anti-angiogenic
+    Agent("firocoxib", "firocoxib", es.ANTIANGIOGENIC, EXISTS_TODAY, "small molecule", KAPPA,
+          "kill.cox2_inhibitor_adjuvant",
+          harms=((GUT, "harm.firocoxib_gut_withdrawal"), (KIDNEY, "harm.cox2_kidney_serious")),
+          days=180,
+          what_it_is="A COX-1-sparing COX-2 inhibitor licensed for dogs, given for six months "
+                     "after surgery in both canine trials that measured a benefit here.",
+          note="NOT piroxicam. The one treatment death in the COX-2 literature in this disease "
+               "was on piroxicam, which inhibits COX-1 too, and the ledger refuses to move that "
+               "number across. The kidney row is the CLASS at its tolerated dose, for the same "
+               "reason: it used to be the bone agent's measured renal rate, which is a different "
+               "compound and a different mechanism."),
+    # --------------------------------------------------------------------------- bone-directed
+    Agent("zoledronate", "zoledronate", es.BONE_AGENT, EXISTS_TODAY, "small molecule",
+          HAZARD_RATIO, "kill.bone_agent_bone_recurrence",
+          harms=((KIDNEY, "harm.zoledronate_kidney_serious"),),
+          days=730, only_at_sites=("bone",),
+          what_it_is="An intravenous bisphosphonate given to dogs routinely for bone disease, "
+                     "every three to four weeks.",
+          note="The one place in this line where the neutered assumption runs FOR the dog: the "
+               "human benefit exists only in the low-oestrogen state, which is the state she is "
+               "in."),
+    # -------------------------------------------------------------- vaccine and local gene transfer
+    Agent("bed_gene_transfer", "suicide-gene and interferon-beta lipoplexes into the tumour bed",
+          es.LOCAL_DELIVERY, EXISTS_TODAY, "biological", ONE_OFF,
+          "surgery.log_kill_local_gene_transfer",
+          harms=((SKIN, "harm.vaccine_in_the_bed_serious"),),
+          days=1, only_at_sites=("operated field",),
+          what_it_is="Lipoplexes carrying herpes thymidine kinase and canine interferon-beta "
+                     "injected into the bed at about 0.1 mg of DNA per square centimetre of "
+                     "margin immediately after the operation, with ganciclovir after it. Given to "
+                     "36 dogs with this disease.",
+          note="A depot at the margin: the delivery axis worked for the one site where a local "
+               "route is mechanically available, and it is the only agent on this line with a "
+               "measured shrinkage (1 complete and 3 partial responses in 5 dogs)."),
+    Agent("cytokine_vaccine", "autologous tumour-extract vaccine adjuvanted with interleukin-2 "
+          "and GM-CSF genes", es.VACCINE, EXISTS_TODAY, "biological", KAPPA,
+          "kill.vaccine_in_the_bed_adjuvant",
+          harms=((IMMUNE, "harm.vaccine_in_the_bed_serious"),
+                 (SKIN, "harm.vaccine_in_the_bed_serious")),
+          days=540,
+          what_it_is="Formalin-fixed autologous tumour extract with cytokine-gene lipoplexes, "
+                     "five weekly doses then tapering to every six months; given to 36 dogs with "
+                     "this disease, every adverse event grade 1 or less.",
+          note="The strongest measured non-surgical lever in this disease and the cheapest in "
+               "harm. Its kill is derived against historical controls, not a randomised arm."),
+    # ------------------------------------------------------------------------------- checkpoint
+    Agent("checkpoint_antibody", "caninised anti-PD-L1 antibody", es.CHECKPOINT, NEAR_FUTURE,
+          "antibody", KAPPA, "kill.checkpoint_antibody",
+          harms=((IMMUNE, "harm.checkpoint_any_grade"), (LIVER, "harm.checkpoint_any_grade")),
+          days=90,
+          what_it_is="A caninised monoclonal antibody against PD-L1, given to 29 dogs with "
+                     "metastatic melanoma in Japan; PD-L1 is present in canine mammary carcinoma.",
+          note="NEAR FUTURE rather than today because the antibody is not licensed and has not "
+               "been given for this tumour, not because its effect is unmeasured: it is measured, "
+               "in dogs, in another tumour, and transferred downward."),
+    # -------------------------------------------------------------------------------- transplant
+    Agent("high_dose_with_graft", "high-dose chemotherapy with autologous peripheral-blood stem "
+          "cell support", es.TRANSPLANT, NEAR_FUTURE, "procedure", HAZARD_RATIO,
+          "kill.high_dose_with_stem_cell_support",
+          harms=((WHOLE_DOG, "harm.transplant_death"), (MARROW, "harm.transplant_death"),
+                 (GUT, "harm.cytotoxic_gut_per_cycle")),
+          days=30,
+          what_it_is="Apheresis of CD34+ cells after high-dose cyclophosphamide and G-CSF, then "
+                     "myeloablative treatment and reinfusion. Performed in 39 dogs with lymphoma "
+                     "at a veterinary teaching hospital, so the procedure exists in this species.",
+          note="In the model BECAUSE its cost is measured, not excluded because its benefit is "
+               "unproven here. About one dog in ten dies of it, which is why it can only ever be "
+               "defensible in a stratum whose cancer kills far more than that."),
+)
+
+
+CANDIDATE_UNIVERSE: tuple[ClassVerdict, ...] = (
+    ClassVerdict(es.SURGERY, IN_MODEL,
+                 "The comparator and the largest measured lever: a complete margin is worth 872 "
+                 "days against 70, and the operation is in every arm including doing nothing.",
+                 ("mastectomy",)),
+    ClassVerdict(es.RADIATION, IN_MODEL,
+                 "Transferred from 8,135 women in 22 randomised post-mastectomy trials, with the "
+                 "node-positive and node-negative figures carried separately because they point "
+                 "opposite ways.",
+                 ("chest_wall_radiation",)),
+    ClassVerdict(es.CYTOTOXIC, IN_MODEL,
+                 "Five controlled comparisons in this disease in dogs; the kill they support is "
+                 "near zero but the class is computed rather than dropped, so that the result is "
+                 "the model's and not an opinion.",
+                 ("adjuvant_carboplatin", "adjuvant_doxorubicin")),
+    ClassVerdict(es.HORMONE, EXCLUDED,
+                 "Two measured grounds, neither of them about missing data. The receptor the "
+                 "drugs act on is absent in 267 of 350 of these tumours, and the one hormonal "
+                 "intervention with a measured survival effect in this disease is removal of the "
+                 "ovaries at or near the operation (755 days against 286 intact and 301 spayed "
+                 "long before) -- which in this patient was done years ago and is therefore "
+                 "already spent. A tumour that arose in a long-spayed dog has also been selected "
+                 "for growing without oestrogen.",
+                 what_would_change_it="An aromatase inhibitor acting on oestrogen made inside the "
+                 "tumour rather than in the ovary is the one sub-option this reasoning does not "
+                 "dispose of, because intratumoural oestrogen is reported to stay high in spayed "
+                 "dogs. It is recorded as unassessed rather than excluded, and the proxy to "
+                 "search is the intratumoural oestradiol concentration in spayed bitches."),
+    ClassVerdict(es.TARGETED, IN_MODEL,
+                 "Lapatinib inhibited every canine mammary carcinoma culture tested, with "
+                 "potency measured in this disease's own cells, and its concentration inside a "
+                 "deposit of this tumour type behind an intact barrier has been measured in "
+                 "resected human tissue.",
+                 ("lapatinib",)),
+    ClassVerdict(es.ANTIBODY, NOT_ASSESSED,
+                 "Not excluded. The one antigen with a prevalence measurement in this disease is "
+                 "HER2, and at the 3+ threshold it was found in 0 of 350 canine tumours, so an "
+                 "antibody-drug conjugate against it could not carry a closure; the other "
+                 "candidate antigens of the class have no prevalence measurement in this disease "
+                 "at all, so an agent against them would rest on nothing and would be "
+                 "theoretical here, which this line does not count.",
+                 what_would_change_it="A prevalence measurement for TROP2, Nectin-4 or a similar "
+                 "antigen in canine mammary carcinoma, which is an immunohistochemical series "
+                 "that may already exist and has not yet been searched for. Until then the class "
+                 "is listed as unassessed and its absence from the programme is visible."),
+    ClassVerdict(es.ENGAGER, NOT_ASSESSED,
+                 "Not excluded. Canine bispecific constructs exist against a haematological "
+                 "antigen, so the modality is buildable in this species, but a construct for this "
+                 "disease needs a surface antigen with a measured prevalence, which is the same "
+                 "gap as the antibody class above.",
+                 what_would_change_it="The same antigen-prevalence series. The engager would then "
+                 "be a near-future agent with its kill transferred from the construct's own "
+                 "canine data and its cytokine-release cost charged on the immune budget."),
+    ClassVerdict(es.CELL_THERAPY, NOT_ASSESSED,
+                 "Not excluded, and the same gap: a chimeric-receptor T cell has been given to "
+                 "dogs, so the modality exists in this species, but the receptor needs a target "
+                 "whose prevalence in this disease is measured.",
+                 what_would_change_it="The antigen series, plus a persistence figure; the "
+                 "neighbouring line found that persistence rather than exhaustion was the real "
+                 "canine limit, so that is the quantity to carry."),
+    ClassVerdict(es.TRANSPLANT, IN_MODEL,
+                 "The class a first pass would have dropped. High-dose chemotherapy with "
+                 "autologous stem-cell support has a documented recurrence-free survival benefit "
+                 "across 15 randomised trials in the counterpart human disease, most plausible in "
+                 "exactly the receptor-negative subgroup that three-quarters of these canine "
+                 "tumours fall into, and the procedure itself is performed in dogs with a "
+                 "measured in-hospital death rate of 4 in 39. Both halves are therefore numbers, "
+                 "and the gates decide it.",
+                 ("high_dose_with_graft",)),
+    ClassVerdict(es.VACCINE, IN_MODEL,
+                 "Two cohorts of dogs with this disease, both showing a survival difference "
+                 "against controls, and the only measured shrinkage on this line.",
+                 ("cytokine_vaccine",)),
+    ClassVerdict(es.CHECKPOINT, IN_MODEL,
+                 "A caninised antibody with a measured survival effect in dogs in another "
+                 "tumour, and the target measured present in this one.",
+                 ("checkpoint_antibody",)),
+    ClassVerdict(es.VIRUS, NOT_ASSESSED,
+                 "Not excluded. Oncolytic viruses have been given to dogs with other tumours, so "
+                 "the modality exists in this species; nothing has been given for this disease "
+                 "and no replication or kill figure for this tumour exists, so an agent would "
+                 "have no rate to carry.",
+                 what_would_change_it="A canine trial in any solid tumour reporting a response "
+                 "rate would make it a near-future agent by outcome calibration, as the "
+                 "neighbouring line did with its own virus."),
+    ClassVerdict(es.ANTIANGIOGENIC, IN_MODEL,
+                 "COX-2 is expressed in 46 of 46 of these carcinomas and a high score halves "
+                 "survival; a COX-2 inhibitor is the only drug in this disease with two "
+                 "independent canine trials pointing the same way.",
+                 ("firocoxib", "toceranib")),
+    ClassVerdict(es.BONE_AGENT, IN_MODEL,
+                 "The bone route kills by skeletal event in 83% of affected dogs, and the one "
+                 "class that acts there has an 18,766-woman measurement whose benefiting "
+                 "subgroup is the hormonal state this patient is in.",
+                 ("zoledronate",)),
+    ClassVerdict(es.LOCAL_DELIVERY, IN_MODEL,
+                 "The operated field is the one site where a local route is mechanically "
+                 "available, and the depot that fills it has been given to 36 dogs with this "
+                 "disease with no event above grade 1.",
+                 ("bed_gene_transfer",)),
+)
+
+
+# ------------------------------------------------------------------------------------- accessors
+def agent(key: str) -> Agent:
+    for a in AGENTS:
+        if a.key == key:
+            return a
+    raise UnknownName(f"no agent {key!r}; the catalogue holds {[a.key for a in AGENTS]}")
+
+
+def verdict(cls: str) -> ClassVerdict:
+    for v in CANDIDATE_UNIVERSE:
+        if v.cls == cls:
+            return v
+    raise UnknownName(f"no verdict for class {cls!r}")
+
+
+def validate() -> None:
+    seen: dict[str, int] = {}
+    for v in CANDIDATE_UNIVERSE:
+        v.validate()
+        seen[v.cls] = seen.get(v.cls, 0) + 1
+    for cls in es.CLASSES:
+        if seen.get(cls, 0) != 1:
+            raise ValueError(f"class {cls!r} has {seen.get(cls, 0)} verdicts; it must have one")
+    keys = [a.key for a in AGENTS]
+    if len(set(keys)) != len(keys):
+        raise ValueError("two agents share a key")
+    for a in AGENTS:
+        a.validate()
+        if verdict(a.cls).verdict != IN_MODEL:
+            raise ValueError(f"{a.key} belongs to {a.cls!r}, which is not in the model")
+    for v in CANDIDATE_UNIVERSE:
+        for k in v.agents:
+            if agent(k).cls != v.cls:
+                raise ValueError(f"{v.cls}: lists {k}, which is a {agent(k).cls}")
+
+
+def counts() -> dict:
+    return {
+        "classes": len(es.CLASSES),
+        "in the model": sum(1 for v in CANDIDATE_UNIVERSE if v.verdict == IN_MODEL),
+        "excluded with a reason": sum(1 for v in CANDIDATE_UNIVERSE if v.verdict == EXCLUDED),
+        "not yet assessed": sum(1 for v in CANDIDATE_UNIVERSE if v.verdict == NOT_ASSESSED),
+        "agents": len(AGENTS),
+        "exists today": sum(1 for a in AGENTS if a.tier == EXISTS_TODAY),
+        "near future": sum(1 for a in AGENTS if a.tier == NEAR_FUTURE),
+        "theoretical": sum(1 for a in AGENTS if a.tier == THEORETICAL),
+    }
+
+
+def table() -> str:
+    out = ["| class | verdict | agents | because |", "|---|---|---|---|"]
+    for v in CANDIDATE_UNIVERSE:
+        names = ", ".join(agent(k).name for k in v.agents) or "--"
+        because = v.because if v.verdict == IN_MODEL else (
+            v.because + " **What would change it:** " + v.what_would_change_it)
+        out.append(f"| {v.cls} | {v.verdict} | {names} | {because} |")
+    return "\n".join(out)
+
+
+def agent_table() -> str:
+    out = ["| agent | class | tier | what it is | runs for | kill read as |", "|---|---|---|---|---|---|"]
+    for a in AGENTS:
+        out.append(f"| {a.name} | {a.cls} | {a.tier} | {a.what_it_is} | {a.days} d | "
+                   f"{a.kill_kind.split(':')[0]} |")
+    return "\n".join(out)
+
+
+_UNUSED = field  # keeps the import honest if no default factory is needed yet

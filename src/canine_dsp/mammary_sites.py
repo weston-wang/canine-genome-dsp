@@ -98,6 +98,12 @@ class Site:
     sources: tuple[str, ...] = ()
     figures: tuple[tuple[str, str], ...] = ()   # (ledger key, what the figure is about)
     grouped_because: str = ""      # required if the row names more than one structure
+    # A row is ALSO bundled when two different ACCESS ARGUMENTS share one anatomical label, which
+    # an organ-level check does not catch. Where that is so, name them and say which one the row
+    # is scored at; the scored one must be the WORSE, so that bundling cannot flatter a closure.
+    access_arguments: tuple[str, ...] = ()
+    scored_at: str = ""
+
     not_applicable_because: str = ""
     searched: str = ""             # required for NOT SHOWN OCCUPIED: the search and its result
     only_through_inflammatory_recurrence: bool = False
@@ -117,9 +123,17 @@ SITES: tuple[Site, ...] = (
          "series.",
          ("nguyen2018", "kim2024", "hornfeldt2023"),
          (("local.recurrence_at_the_operated_site", THIS_DISEASE),),
-         grouped_because="one surgical field: a single route in (cells left at the cut edge), a "
-                         "single barrier class, and every local treatment (wider excision, "
-                         "radiation, a depot at the margin) addresses it as one volume"),
+         access_arguments=(
+             "scar: a diffusion barrier of collagen with few vessels running through it",
+             "cut lymph vessels: a way cells leave, which is not a barrier to a drug at all",
+             "reduced blood supply: fewer vessels per gram than the tissue had before"),
+         scored_at="reduced blood supply: fewer vessels per gram than the tissue had before",
+         grouped_because="one surgical field: a single route in (cells left at the cut edge), and "
+                         "every local treatment (wider excision, radiation, a depot at the "
+                         "margin) addresses it as one volume. THE BARRIER IS NOT SINGLE, and the "
+                         "row now says so: three arguments sit under this one name and only two "
+                         "of them are about getting a drug to a cell. The row is scored at "
+                         "reduced perfusion, the worse of those two for a systemic agent."),
     Site("remaining glands, same side", "mammary glands left in place on the operated side",
          CONTINUOUS, (NEW_TUMOUR, BY_SKIN_LYMPH), OCCUPIED,
          "after removal of only part of the chain, 57 of 99 bitches grew a new tumour in the "
@@ -269,8 +283,20 @@ SITES: tuple[Site, ...] = (
          "leptomeninges and cerebrospinal fluid", BLOOD_CSF, (BY_BLOOD, BY_GROWTH), OCCUPIED,
          "carcinoma spread along the meninges, with tumour cells found in the spinal fluid, in a "
          "spayed dog.", ("behlingkelly2010",),
-         grouped_because="the fluid and the membrane that contains it are one compartment: cells "
-                         "in one are in the other, and one barrier governs both"),
+         access_arguments=(
+             "the fluid: secreted by the choroid plexus as a plasma ultrafiltrate, so a small "
+             "unbound drug arrives at roughly its unbound plasma concentration",
+             "the membranes themselves: the pia and arachnoid are perfused by vessels of the "
+             "blood-brain type, so a cell sitting in the membrane is behind an endothelium"),
+         scored_at="the membranes themselves: the pia and arachnoid are perfused by vessels of "
+                   "the blood-brain type, so a cell sitting in the membrane is behind an "
+                   "endothelium",
+         grouped_because="the fluid and the membrane that contains it are one compartment FOR "
+                         "THE DISEASE: cells in one are in the other. They are not one "
+                         "compartment for a drug, which is why the two access arguments are "
+                         "named above and the row is scored at the membrane, the worse of the "
+                         "two. A concentration measured in spinal fluid may not be used to cover "
+                         "a cell lying in the pia."),
     Site("spinal cord substance", "spinal cord parenchyma", BLOOD_BRAIN, (BY_BLOOD,),
          NOT_SHOWN_OCCUPIED,
          "cord COMPRESSION from a deposit in a vertebra is documented and is carried as a way a "
@@ -375,6 +401,14 @@ def validate() -> None:
         for r in s.routes_in:
             if r not in ROUTES_IN:
                 raise UnknownName(f"{s.key}: route {r!r} is not a declared route")
+        if len(s.access_arguments) > 1 and s.scored_at not in s.access_arguments:
+            raise ValueError(
+                f"{s.key}: {len(s.access_arguments)} different access arguments share this row's "
+                f"name, and it does not say which one the row is scored at. A row is bundled "
+                f"when two ACCESS ARGUMENTS share a label, not only when two organs do.")
+        if s.scored_at and len(s.access_arguments) < 2:
+            raise ValueError(f"{s.key}: names a scored access argument with nothing to choose "
+                             f"between")
         if any(w in s.organ for w in _BUNDLING_WORDS) and not s.grouped_because:
             raise ValueError(
                 f"{s.key}: the row names more than one structure ({s.organ!r}) and does not say "

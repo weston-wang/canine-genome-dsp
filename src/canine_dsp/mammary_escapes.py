@@ -671,3 +671,148 @@ def summary() -> dict:
         "plainly": "This is a list of what has to be closed. Nothing in it says anything is "
                    "closed.",
     }
+
+
+# =================================================================================================
+# A THIRD ENUMERATION, FROM THE OTHER END: the list of ways a tumour cell can be killed.
+#
+# The 43 routes above were enumerated from the disease (where cells go, what they carry, what the
+# dog dies of) and audited against a second list built from the hallmarks of cancer, the
+# pharmacology of resistance and a clinical walk. Both of those start from the literature on this
+# tumour, so both inherit whatever that literature is built from. A sibling line found the gap
+# this creates: its ledger had no route against natural-killer-cell killing at all, because the
+# ledger had been built from the T-cell literature.
+#
+# So this list starts from the EFFECTOR instead. For each way of killing a cell, which enumerated
+# route defeats it? An effector with no route against it is not a hole in the model -- it is a
+# LEAD, a mechanism nothing in this disease is known to be able to stop.
+# =================================================================================================
+@dataclass(frozen=True)
+class Effector:
+    """One way a tumour cell can be killed, and what in this disease stops it."""
+    name: str
+    how: str
+    routes: tuple[str, ...] = ()
+    # Set when the only routes against this effector are GENERAL ones (suppressive cells, a
+    # missing antigen) and no escape specific to this mechanism is enumerated. Names the proxy to
+    # search. An effector in this state is not covered just because the general routes touch it.
+    no_specific_escape_enumerated: str = ""
+
+
+EFFECTORS: tuple[Effector, ...] = (
+    Effector("DNA damage", "a platinum or an alkylator breaks the strands and the cell dies "
+             "trying to divide", ("B1", "B2", "B3", "B9", "B10", "B11")),
+    Effector("mitotic arrest", "a taxane or a vinca jams the spindle", ("B1", "B3", "B10")),
+    Effector("apoptosis on demand", "the drug trips the cell's own death programme", ("B10",)),
+    Effector("growth-signal blockade", "a kinase inhibitor takes away the signal the cell grows "
+             "on", ("B6", "B7", "B8", "B12", "B13")),
+    Effector("hormone withdrawal", "the tumour is starved of the hormone it depends on",
+             ("B5", "B8", "B13")),
+    Effector("anti-angiogenic shutdown", "the tumour's blood supply is cut off",
+             ("B4", "B11")),
+    Effector("cytotoxic T-cell killing", "a CD8 cell recognises the tumour and kills it",
+             ("C1", "C2", "C3", "C4", "C5", "C6")),
+    Effector("natural-killer-cell killing", "an NK cell kills a cell BECAUSE it has lost its MHC "
+             "class I -- which is the very escape that hides a cell from the T cell",
+             ("C2", "C3"),
+             no_specific_escape_enumerated="C4 (the cell stops showing its identity) is "
+             "deliberately NOT listed here: losing MHC class I is what makes a cell a target for "
+             "an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice "
+             "would be wrong. What is left against NK killing is only the two general "
+             "suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known "
+             "in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E "
+             "in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules "
+             "the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in "
+             "canine mammary carcinoma. Until that is searched, any closure resting on NK killing "
+             "is resting on an unenumerated escape."),
+    Effector("antibody-dependent cellular cytotoxicity", "an antibody coats the cell and a killer "
+             "cell destroys it", ("B6", "B7", "C3")),
+    Effector("complement lysis", "antibody fixes complement and the membrane is punched",
+             ("B6", "B7", "C5")),
+    Effector("macrophage phagocytosis", "a macrophage eats the cell", ("C3",),
+             no_specific_escape_enumerated="The only route against it is the general one that "
+             "macrophages in this tumour are already suppressive. The mechanism-specific escape, "
+             "a surface signal that tells the macrophage not to eat (CD47 is the known one), is "
+             "not enumerated. Proxy to search: CD47 immunohistochemistry in canine mammary "
+             "carcinoma. Relevant because every macrophage study this line holds counts how MANY "
+             "macrophages are present, never whether they CAN eat."),
+    Effector("local ablation", "the tumour is cut out", ("A1", "A3", "A5", "A9")),
+    Effector("radiation", "ionising damage inside a defined volume",
+             ("A5", "B3", "B9", "B10", "B11", "S1")),
+    Effector("bone-matrix denial", "the osteoclast the bone deposit lives off is switched off, so "
+             "the deposit loses the surface it grows on", (),
+             no_specific_escape_enumerated="NOTHING ENUMERATED DEFEATS IT. The escape list was "
+             "built from ways a tumour cell survives a drug, and this effector does not attack "
+             "the cell: it takes away the bone turnover the deposit feeds on. A cell cannot "
+             "mutate its way out of its host's osteoclasts being inhibited. That is why this is "
+             "recorded as a LEAD and not a hole -- it is the mechanism behind the one agent on "
+             "this line whose human evidence lands in exactly this patient's hormonal state."),
+    Effector("metabolic deprivation", "a building block the cell cannot make is taken out of the "
+             "blood, so the treatment never has to arrive anywhere", ("B12",),
+             no_specific_escape_enumerated="B12 (the cell changes what it feeds on) is listed, "
+             "but it is weak against this effector and the distinction matters: switching fuel "
+             "helps against a drug that blocks one pathway, and helps not at all when the "
+             "molecule removed is one the cell has no gene to make. The second LEAD, and the "
+             "stronger of the two, because it is the only effector on this list whose delivery "
+             "does not have to cross any of this line's barriers. Proxy to search: an "
+             "auxotrophy -- an enzyme of amino-acid synthesis deleted or silenced -- in canine "
+             "mammary carcinoma."),
+    Effector("differentiation or senescence", "the cell is pushed out of the cycle rather than "
+             "killed", ("B3", "B8")),
+)
+
+#: Effectors no enumerated route defeats outright, and effectors whose only cover is general.
+#: Both are leads for the closing search, not holes in the model; the second kind is also a
+#: warning that a closure resting on that effector rests on an escape nobody has enumerated.
+EFFECTORS_NOTHING_DEFEATS = tuple(e.name for e in EFFECTORS if not e.routes)
+EFFECTORS_WITH_NO_SPECIFIC_ESCAPE = tuple(
+    e.name for e in EFFECTORS if e.no_specific_escape_enumerated)
+
+
+def effector_audit() -> dict:
+    """Which killing mechanisms the enumerated routes defeat, and which they leave alone."""
+    known = {r.key for r in ROUTES}
+    rows = []
+    for e in EFFECTORS:
+        for k in e.routes:
+            if k not in known:
+                raise UnknownName(f"effector {e.name!r} names route {k!r}, not enumerated")
+        if not e.routes and not e.no_specific_escape_enumerated:
+            raise ValueError(f"effector {e.name!r} has no route against it and says nothing about "
+                             f"why; an uncovered effector is a lead and must be written up")
+        rows.append({"effector": e.name, "how it kills": e.how, "defeated by": e.routes,
+                     "routes against it": len(e.routes),
+                     "no specific escape": e.no_specific_escape_enumerated})
+    covered = sorted({k for e in EFFECTORS for k in e.routes})
+    return {
+        "effectors": len(EFFECTORS),
+        "with at least one route against them": sum(1 for r in rows if r["routes against it"]),
+        "with nothing against them": EFFECTORS_NOTHING_DEFEATS,
+        "covered only by general routes": EFFECTORS_WITH_NO_SPECIFIC_ESCAPE,
+        "routes reached by this enumeration": len(covered),
+        "cell routes NOT reached by it": tuple(
+            r.key for r in ROUTES if r.kind == CELL and r.key not in covered),
+        "rows": tuple(rows),
+    }
+
+
+def effector_table() -> str:
+    a = effector_audit()
+    out = ["| how a cell can be killed | what it is | escape routes that defeat it |",
+           "|---|---|---|"]
+    for row in a["rows"]:
+        routes = ", ".join(row["defeated by"]) or "**nothing enumerated defeats it**"
+        if row["no specific escape"]:
+            routes += " -- *no escape specific to this mechanism is enumerated*"
+        out.append(f"| {row['effector']} | {row['how it kills']} | {routes} |")
+    return "\n".join(out)
+
+
+def route_or_effector_note(effector_name: str) -> str:
+    """The recorded reason an effector has no escape of its own enumerated against it."""
+    for e in EFFECTORS:
+        if e.name == effector_name:
+            if not e.no_specific_escape_enumerated:
+                raise ValueError(f"{effector_name!r} has an escape enumerated against it")
+            return e.no_specific_escape_enumerated
+    raise UnknownName(f"no effector {effector_name!r}")

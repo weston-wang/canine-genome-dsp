@@ -304,6 +304,558 @@ LEDGER.add(
           "the time of surgery", PREVALENCE, MEASURED, ("kim2024",), "count", (0, 95)),
 )
 
-# Imported for the closing work's section; listed so that an unused import is a decision.
-_FOR_THE_CLOSING_WORK = (ACCESS, ANY_GRADE, CLASS_ASSUMPTION, DEATH, EFFICACY, HARM, SERIOUS,
-                         TRANSFERRED, THIS_DISEASE)
+
+# =================================================================================================
+# THE COURSE OF THE DISEASE AS A RATE: the growth bar, the burden it starts from, and the burden
+# that kills. Every kill figure below is expressed RELATIVE to this growth rate, so that the one
+# number the line cannot measure directly cancels out of the comparisons that matter.
+#
+# No serial-imaging doubling time exists for this tumour in dogs. Searched on PubMed
+# (2026-12-31): (doubling time OR growth rate) AND mammary AND (canine OR dog OR bitch) AND
+# (tumour OR tumor OR carcinoma) returns seven papers, all of them cell lines or mouse xenografts
+# (selenium and tamoxifen on REM 134 and similar), none a growth rate measured in a dog. So the
+# bar is DERIVED from the survival of untreated dogs, and cross-checked against proliferation.
+# =================================================================================================
+LEDGER.add(
+    Input("nh.residual_burden_log10", "log10 of the number of tumour cells left in the dog after "
+          "an operation that the pathologist calls complete", NATURAL_HISTORY, DERIVED,
+          ("nguyen2018", "kim2024"), "range", (3.0, 9.0),
+          derivation="Bounded from both sides by what the operation and the follow-up show. "
+                     "ABOVE: a deposit of 10^9 cells is about a cubic centimetre, which the "
+                     "surgeon or the staging films would have seen, so the operated dog carries "
+                     "less than that. BELOW: 76 of 350 dogs recur in the operated field and 44% "
+                     "progress somewhere (Nguyen 2018), so the burden is not zero in a large "
+                     "minority, and a single surviving cell (10^0) would not reproduce that "
+                     "frequency over two years at any growth rate inside the bar below. The "
+                     "prior is uniform on the logarithm, which is the uninformative choice for a "
+                     "quantity known only to within orders of magnitude.",
+          note="The dominant unknown in the clearing condition, and swept as such."),
+    Input("nh.lethal_burden_log10", "log10 of the tumour burden at which the dog dies of the "
+          "cancer", NATURAL_HISTORY, DERIVED, (), "range", (10.5, 12.0),
+          derivation="A 20 kg dog dies of this disease from lung and pleural disease, not from "
+                     "total tumour mass: 55 of 64 dogs with distant spread have lung deposits "
+                     "and the commonest terminal picture is respiratory. 10^11 cells is about "
+                     "100 g, which fills enough lung to kill; 10^12 is about a kilogram, which "
+                     "is the whole-body ceiling for a dog of this size. The range spans the two.",
+          note="Enters only through ln(lethal / residual), so the width matters less than the "
+               "residual burden's does."),
+    Input("nh.growth_rate_per_day", "net growth rate of the untreated residual tumour, per day",
+          NATURAL_HISTORY, DERIVED, ("chocteau2019", "araujo2016"), "range", (0.042, 0.113),
+          derivation="g = ln(lethal / residual) / T, with T the median cancer-specific survival "
+                     "of stage IIIB dogs after surgery alone (163 days, Chocteau 2019) -- the "
+                     "stratum chosen because its cure fraction is the smallest, so its median is "
+                     "the least contaminated by dogs the operation cured. At the ends of the two "
+                     "burden priors: ln(10^11.25/10^9)/163 = 0.032 and ln(10^11.25/10^3)/163 = "
+                     "0.116; the stated range is the central 95% of the joint draw. CROSS-CHECK, "
+                     "independent of survival: a Ki-67 index above 24% marks the adverse group "
+                     "(Araujo 2016), and a quarter of nuclei cycling with a cell cycle of about "
+                     "two days gives a potential doubling time near 1.5 days, so the derived "
+                     "volume doubling time of 6 to 17 days implies 80-90% cell loss, which is "
+                     "the ordinary range for a carcinoma. The two routes agree.",
+          note="NOT used per stage. A low stage's long median is a cure-fraction effect, not a "
+               "slower tumour, and reading it as a growth rate would make stage I look 10x more "
+               "indolent than it is. One bar, swept, for every stage."),
+)
+
+# =================================================================================================
+# KILL. Carried as kappa = k/g, the kill rate as a multiple of the growth rate, because that is
+# what the data in this disease can support: for a cohort whose survival after surgery is T
+# against T0 for surgery alone, burden ln N(t) = ln N0 + (g - k)t gives
+#
+#       kappa = k/g = 1 - T0/T .
+#
+# Growth cancels, so a survival ratio measured in dogs becomes a kill figure without needing the
+# growth rate. kappa below 1 means the treatment SLOWS the tumour and the dog still dies of it;
+# kappa above 1 means the burden falls, and only a measured shrinkage can show that.
+# =================================================================================================
+LEDGER.add(
+    Input("kill.cytotoxic_adjuvant", "kappa for cytotoxic chemotherapy given after surgery for "
+          "microscopic disease", EFFICACY, DERIVED,
+          ("simon2006", "marconato2008", "kim2024", "arenas2016", "tran2016"),
+          "range", (0.0, 0.17),
+          derivation="Five controlled comparisons in this disease in dogs show no survival "
+                     "difference: doxorubicin or docetaxel in 31 dogs (recurrence-free interval "
+                     "p=0.17, time to metastasis p=0.71, overall survival p=0.12; Simon 2006); "
+                     "gemcitabine in 19 stage IV-V dogs (no difference in any endpoint; "
+                     "Marconato 2008); carboplatin or doxorubicin (no benefit; Kim 2024); "
+                     "mitoxantrone in 8 dogs against 13 untreated (not significant; Arenas "
+                     "2016); and in advanced disease 228 days with chemotherapy against 194 "
+                     "without (not significant; Tran 2016). The upper end is Tran's own point "
+                     "estimate read through the identity, 1 - 194/228 = 0.15, rounded to 0.17; "
+                     "the lower end is what five negatives support. So: slows the tumour by at "
+                     "most a sixth of its growth, and does not shrink it.",
+          note="This is the measured reading in THIS disease, not a general claim about "
+               "cytotoxics. It is consistent with the mechanism on the escape list: an efflux "
+               "pump is already expressed in 37 of 50 tumours before any drug is given."),
+    Input("kill.cox2_inhibitor_adjuvant", "kappa for a COX-2 inhibitor given after surgery",
+          EFFICACY, DERIVED, ("lavalle2012", "arenas2016"), "range", (0.25, 0.89),
+          bound="ceiling",
+          derivation="Lavalle 2012, 29 dogs with advanced-stage disease: surgery alone 63 days "
+                     "(7 dogs), carboplatin with firocoxib for six months 570 days (9 dogs), "
+                     "with piroxicam 390 days (5 dogs). Through the identity, 1 - 63/570 = 0.89 "
+                     "and 1 - 63/390 = 0.84. Arenas 2016 is the independent sign of the same "
+                     "effect with no median published: firocoxib raised disease-free survival "
+                     "(p=0.015) and overall survival (p=0.048) against untreated dogs while "
+                     "mitoxantrone did not. The lower end of the range is set well below both "
+                     "measurements for the reason in the direction field.",
+          direction="A CEILING, not an estimate. In both trials the control dogs are the ones "
+                    "whose owners DECLINED treatment, which selects dogs that are older, sicker "
+                    "or have worse local disease, so the ratio of survivals overstates what the "
+                    "drug did. Both cohorts also contain carcinosarcomas, which are out of this "
+                    "line's scope. The firocoxib arms were not randomised.",
+          note="Mechanism is in the record independently: COX-2 is expressed in 46 of 46 "
+               "carcinomas, and a high score halves median survival (Lavalle 2009, Araujo 2016)."),
+    Input("kill.vaccine_in_the_bed_adjuvant", "kappa for suicide-gene and interferon-beta "
+          "lipoplexes put into the tumour bed at operation, followed by a cytokine-gene "
+          "adjuvanted autologous vaccine", EFFICACY, DERIVED,
+          ("finocchiaro2018", "bird2019"), "range", (0.27, 0.71),
+          derivation="Finocchiaro 2018, 36 dogs: median overall survival 788 days at stage II "
+                     "and 876 at stage III against the same group's historical controls of 579 "
+                     "and 252 days, giving 1 - 579/788 = 0.27 and 1 - 252/876 = 0.71. Bird 2019 "
+                     "is an independent cohort of the same idea in the same disease (a dendritic "
+                     "cell / tumour cell fusion vaccine with CpG and gemcitabine): 611 days "
+                     "against 184 in unvaccinated controls, 1 - 184/611 = 0.70. The range spans "
+                     "the three.",
+          note="Single arm against a historical control in both. The stage II figure is the "
+               "conservative end and is the one that matters for the early stages this line is "
+               "built around. Local control was also measured directly: 2 local relapses in 26 "
+               "dogs with complete surgery, and no distant metastasis in the 29 stage II-III "
+               "dogs over the follow-up."),
+    Input("kill.local_gene_transfer_shrinks", "dogs whose measurable local disease shrank under "
+          "lipoplex gene transfer into the lesion", EFFICACY, MEASURED, ("finocchiaro2018",),
+          "count", (4, 5),
+          note="1 complete and 3 partial responses in the 5 dogs that had measurable local "
+               "disease. This is the only SHRINKAGE measurement on this line in this disease, so "
+               "it is the only basis for a kappa above 1, and it is local, not systemic."),
+    Input("kill.checkpoint_antibody", "kappa for a caninised checkpoint antibody",
+          EFFICACY, TRANSFERRED, ("maekawa2021",), "range", (0.40, 0.62),
+          direction="DOWNWARD into this disease. The measurement is 143 days against a historical "
+                    "54 in 29 dogs with lung-metastatic oral melanoma (1 - 54/143 = 0.62). "
+                    "Melanoma carries a higher mutational burden and is the more immunogenic "
+                    "tumour, so the same antibody should do less here; the ledger shrinks a "
+                    "transferred efficacy again on top of this range. PD-L1 is however present "
+                    "in canine mammary carcinoma (Nam 2022), so the target exists.",
+          note="What is transferred is the SIZE of the effect, not the target's presence, which "
+               "is measured in this disease separately."),
+    Input("kill.bone_agent_bone_recurrence", "hazard ratio for recurrence in bone under an "
+          "adjuvant bisphosphonate", EFFICACY, TRANSFERRED, ("ebctcg2015bis",),
+          "ratio_ci", (0.72, 0.60, 0.86),
+          direction="The SUBGROUP MATCHES and the species does not. In 18,766 women the effect "
+                    "is confined to those who were postmenopausal when treatment began: bone "
+                    "recurrence 0.72 (0.60-0.86) and breast cancer mortality 0.82 (0.73-0.93), "
+                    "against no apparent effect at any endpoint in premenopausal women. The "
+                    "patient here is spayed years before diagnosis, so she is in the "
+                    "low-oestrogen state where the benefit exists rather than the state where it "
+                    "is absent -- the one place in this line where the neutered assumption runs "
+                    "FOR the dog. Against that, the species and the tumour differ, so the "
+                    "transferred log-ratio is shrunk toward 1.",
+          note="The meta-analysis found the benefit did not vary by bisphosphonate class, "
+               "schedule, oestrogen-receptor status, nodes, grade or concomitant chemotherapy -- "
+               "only by menopausal status. That is why the transfer keys on the patient's "
+               "hormonal state and not on her tumour's receptors. Fractures fell too (0.85, "
+               "0.75-0.97), which bears on this line's bone route, where 83% of deaths with bone "
+               "disease follow a skeletal event."),
+    Input("kill.radiation_node_positive", "hazard ratio for any recurrence under chest-wall and "
+          "regional radiation after mastectomy, node-positive disease", EFFICACY, TRANSFERRED,
+          ("ebctcg2014pmrt",), "ratio_ci", (0.68, 0.57, 0.82), applies_to=("stage IIIA",
+          "stage IIIB"),
+          direction="Transferred from 1,314 women with one to three positive nodes after "
+                    "mastectomy and axillary dissection. The anatomy of the field is comparable "
+                    "(chest wall plus the draining nodes) and the dog's chain drains the same "
+                    "way; the species and the fractionation differ, so the ratio is shrunk "
+                    "toward 1. Carried only for the node-positive strata, because the "
+                    "node-negative figure in the same trials is the next entry.",
+          note="In the same meta-analysis systemic therapy in both arms did not remove the "
+               "benefit (0.67, 0.55-0.82), which is why radiation is not treated as redundant "
+               "once a systemic programme is running."),
+    Input("kill.radiation_node_negative", "hazard ratio for any recurrence under the same "
+          "radiation in node-negative disease", EFFICACY, TRANSFERRED, ("ebctcg2014pmrt",),
+          "ratio_ci", (1.06, 0.76, 1.48), applies_to=("stage 0", "stage I", "stage II"),
+          direction="The same trials, the 700 women with a dissected axilla and no positive "
+                    "node: no significant effect on locoregional recurrence, overall recurrence "
+                    "1.06 (0.76-1.48) or breast cancer mortality 1.18 (0.89-1.55). The point "
+                    "estimate is ADVERSE. Transferred with the same species caveat, and it is "
+                    "the input that stops the programme irradiating a stage I dog.",
+          note="A treatment whose transferred effect straddles 1 cannot pay for its own harm. "
+               "This entry is live: the net-survival gate reads it."),
+    Input("kill.proportional_benefit_is_flat_across_strata", "whether the proportional benefit of "
+          "adjuvant chemotherapy varies by stage, size, grade or receptor status",
+          EFFICACY, TRANSFERRED, ("ebctcg2012chemo",), "direction", "0",
+          direction="Transferred as a SHAPE, not a size. Across about 100,000 women in 123 "
+                    "trials the proportional reductions in breast cancer mortality were 'little "
+                    "affected by age, nodal status, tumour diameter or differentiation, "
+                    "oestrogen receptor status, or tamoxifen use'. The consequence, in the "
+                    "trialists' own words, is that 'low absolute risk implies low absolute "
+                    "benefit'. Harm carries no such scaling: it is paid per dog treated.",
+          note="This is the measured basis for the per-stage net-survival gate. The asymmetry is "
+               "not an assumption of this line; it is what the largest adjuvant dataset in the "
+               "equivalent human disease reports."),
+)
+
+# =================================================================================================
+# HARM. One row per agent per organ, each with the kind of event it counts, because a death and a
+# gradable side effect cannot share a budget line. Where no anchor exists in any species the row
+# is the drug class at its maximum tolerated dose, labelled CLASS_ASSUMPTION, never a flat sweep.
+# =================================================================================================
+LEDGER.add(
+    Input("harm.anaesthetic_death_per_episode", "share of anaesthetic episodes followed by an "
+          "anaesthetic-related death within 48 hours, for this patient",
+          HARM, DERIVED, ("brodbelt2008", "brodbelt2008b"), "range", (0.0005, 0.0017),
+          event_kind=DEATH,
+          derivation="CEPSAF, 98,036 anaesthetised dogs: 0.05% in healthy dogs of physical "
+                     "status 1-2 (1 in 1,849; 0.04-0.07%) and 0.17% over all dogs (1 in 601; "
+                     "0.14-0.19%). This patient IS physical status 1-2 -- she is otherwise "
+                     "healthy and the tumour is operable and has not spread -- so the healthy "
+                     "figure is the floor. The case-control arm of the same enquiry found the "
+                     "odds rise with age, with intended duration and for a major rather than a "
+                     "minor procedure; she is ten or eleven and a bilateral chain mastectomy is "
+                     "long and major, so the all-dog figure is taken as the ceiling. The prior "
+                     "spans the two measured values rather than extrapolating past either.",
+          note="This line's patient genuinely sits in the healthy band, which a line whose "
+               "patient arrives with an intracranial mass or a bleeding spleen does not. The "
+               "figure is per EPISODE, so a programme with four operations pays it four times."),
+    Input("harm.operative_death", "share of mammary operations followed by a death around the "
+          "time of surgery", HARM, MEASURED, ("kim2024",), "count", (0, 95), event_kind=DEATH,
+          note="Zero of 95. The Jeffreys posterior still charges about 0.5%, which is the right "
+               "treatment of a zero numerator over a small denominator."),
+    Input("harm.wound_complication", "share of mammary operations followed by a wound infection",
+          HARM, MEASURED, ("kim2024",), "count", (12, 95), event_kind=SERIOUS),
+    Input("harm.cytotoxic_marrow_per_cycle", "share of dogs with a dose-limiting marrow event per "
+          "cycle of a cytotoxic at its maximum tolerated dose", HARM, CLASS_ASSUMPTION, (),
+          "count", (1, 6), event_kind=SERIOUS,
+          direction="The class at its maximum tolerated dose. A 3+3 design declares the dose "
+                    "tolerated when one of six dogs has a dose-limiting event, so one of six is "
+                    "what 'tolerated' means, and the Jeffreys posterior over it is the honest "
+                    "spread. Carboplatin with toceranib in dogs puts the limit on NEUTROPENIA "
+                    "specifically and forces carboplatin down from 300 to 200 mg/m2 when the two "
+                    "run together (Wouda 2018), so the marrow is the organ this row belongs to.",
+          note="Labelled a class assumption and not a measurement. It is the only way to charge "
+               "an agent whose own event rate in this disease is not published."),
+    Input("harm.cytotoxic_gut_per_cycle", "share of dogs with a dose-limiting gut event per cycle "
+          "of a cytotoxic at its maximum tolerated dose", HARM, CLASS_ASSUMPTION,
+          ("wouda2018",), "count", (1, 6), event_kind=SERIOUS,
+          direction="As above; gastrointestinal events were the other dose-limiting category in "
+                    "the canine phase I design, so the class charge is carried on both organs "
+                    "rather than concentrated on one."),
+    Input("harm.anthracycline_platinum_hospitalisation", "share of dogs hospitalised for toxicity "
+          "on an accelerated doxorubicin and carboplatin protocol", HARM, MEASURED_OTHER_DOGS,
+          ("frimberger2016",), "count", (2, 38), event_kind=SERIOUS,
+          direction="Measured in 38 dogs with osteosarcoma, not with this disease. The protocol "
+                    "is more intense than an adjuvant mammary protocol would be, so as a charge "
+                    "for a mammary programme it errs high; the ledger inflates a transferred "
+                    "harm again on top of that. No treatment-related death occurred in the "
+                    "cohort, so the death row for this pair rests on the zero numerator.",
+          note="5.2% in the paper's own words."),
+    Input("harm.firocoxib_gut_withdrawal", "share of dogs withdrawn for gastrointestinal side "
+          "effects on firocoxib 5 mg/kg daily for a year", HARM, MEASURED_OTHER_DOGS,
+          ("autefage2011",), "count", (2, 39), event_kind=SERIOUS,
+          direction="Measured over 52 weeks in 39 dogs with osteoarthritis, which is the right "
+                    "DURATION for an adjuvant course and the wrong disease. Direction unclear "
+                    "and therefore treated as unfavourable: a dog on chemotherapy has a gut "
+                    "already under insult, so the rate here is more likely a floor than a "
+                    "ceiling, and the ledger inflates it."),
+    Input("harm.piroxicam_death", "treatment deaths among dogs given piroxicam after surgery for "
+          "this disease", HARM, MEASURED, ("lavalle2012",), "count", (1, 5), event_kind=DEATH,
+          note="One of five, acute haemorrhagic gastroenteritis, attributed by the authors to the "
+               "drug. THIS NUMBER MAY NOT BE MOVED TO FIROCOXIB. Piroxicam inhibits COX-1 as "
+               "well as COX-2 and COX-1 inhibition is the mechanism of gastrointestinal "
+               "ulceration; firocoxib is COX-1 sparing at this dose. In the same trial the nine "
+               "dogs on firocoxib for six months had no side effects at all. The comparison is "
+               "the reason the catalogue carries firocoxib and not piroxicam."),
+    Input("harm.toceranib_serious", "share of dogs with a grade 3 or 4 adverse event on adjuvant "
+          "toceranib", HARM, MEASURED_OTHER_DOGS, ("yamazaki2020",), "count", (5, 42),
+          event_kind=SERIOUS,
+          direction="Measured in a randomised adjuvant trial in dogs with solid tumours that "
+                    "included no mammary cases; the dose and schedule are the ones a mammary "
+                    "programme would use, so the transfer is of the same exposure to a different "
+                    "tumour, and the direction is neutral to unfavourable. 18 of 42 dogs had an "
+                    "event of any grade and none was grade 5."),
+    Input("harm.lapatinib_serious", "share of dogs with a grade 3 adverse event on lapatinib",
+          HARM, MEASURED, ("kim2026lapatinib",), "count", (1, 15), event_kind=SERIOUS,
+          about=METASTATIC,
+          note="One raised ALT of 15 dogs; 9 of 15 had an event of any grade, predominantly "
+               "grade 1-2. The cohort is stage IV-V, i.e. sicker than this line's patient."),
+    Input("harm.zoledronate_kidney_serious", "share of dogs that stopped zoledronate for "
+          "azotaemia", HARM, MEASURED_OTHER_DOGS, ("vidal2021",), "count", (2, 44),
+          event_kind=SERIOUS,
+          direction="Measured in 44 dogs given zoledronate for bone disease of other kinds. "
+                    "Acute kidney injury of any grade occurred in 6 of 44 and was mostly mild to "
+                    "moderate. The transfer is to the same drug at the same dose in a dog with "
+                    "better kidneys, so this errs high."),
+    Input("harm.checkpoint_any_grade", "share of dogs with a treatment-related adverse event of "
+          "any grade on a caninised checkpoint antibody", HARM, MEASURED_OTHER_DOGS,
+          ("maekawa2021",), "count", (15, 29), event_kind=ANY_GRADE,
+          direction="Measured in 29 dogs with metastatic melanoma. Immune-related toxicity "
+                    "depends on the host and the dose rather than on which tumour is being "
+                    "treated, so the transfer to another tumour in the same species is close; "
+                    "the ledger still inflates it."),
+    Input("harm.vaccine_in_the_bed_serious", "share of dogs with a grade 2 or worse event under "
+          "lipoplex gene transfer into the tumour bed and the vaccine that follows it",
+          HARM, MEASURED, ("finocchiaro2018",), "count", (0, 36), event_kind=SERIOUS,
+          note="Every adverse event in the trial was grade 1 or less: induration at the vaccine "
+               "site in 2 of 36 and reduced activity in 5 of 36, no treatment death. The zero "
+               "numerator over 36 dogs still carries a Jeffreys charge of about 1.4%, which is "
+               "what keeps this from reading as a free treatment."),
+    Input("harm.radiation_field_serious", "share of dogs with a grade 3 or worse event in the "
+          "irradiated field", HARM, CLASS_ASSUMPTION, ("rossi2018",), "count", (1, 6),
+          event_kind=SERIOUS,
+          direction="No per-dog rate for chest-wall radiation in this disease was found, so the "
+                    "class at its tolerated dose is charged, on the skin and the lung of the "
+                    "field. The one canine series that irradiated this region (4 dogs, "
+                    "hypofractionated, alongside three drugs; Rossi 2018) reports only mild skin "
+                    "and gut events, which would put the true figure below the class charge; the "
+                    "class charge is kept because four dogs cannot support a rate."),
+)
+
+
+# =================================================================================================
+# ACCESS. How much of the drug that is in the blood reaches the cells at a site, as a fraction of
+# what reaches a freely perfused site. Only the barriers that an occupied site actually sits
+# behind need a figure: everything fed by continuous, fenestrated or sinusoidal vessels takes 1.0
+# by definition of the barrier class, and that includes this disease's eye row, because the
+# tumour there is uveal and the choroid is fenestrated.
+#
+# Rule 14 was worked before any of these were called unmeasured: for "does the drug reach a
+# deposit behind an intact blood-brain barrier" the measurable proxy is THE CONCENTRATION IN
+# RESECTED TUMOUR TISSUE, and for this tumour type it has been measured.
+# =================================================================================================
+LEDGER.add(
+    Input("access.platinum_into_csf", "fraction of the active platinum in plasma water that "
+          "reaches the cerebrospinal fluid across an intact barrier", ACCESS, TRANSFERRED,
+          ("jacobs2005",), "range", (0.016, 0.038),
+          direction="Measured in nonhuman primates with an INTACT barrier, which is the state of "
+                    "the dog this line treats: carboplatin 2.6%, cisplatin 3.7%, oxaliplatin "
+                    "1.6% of the plasma-ultrafiltrate exposure, after separating active drug "
+                    "from inert platinum. The direction across species is neutral, since the "
+                    "barrier is built the same way. THE MORE FLATTERING FIGURE IS REJECTED ON "
+                    "PURPOSE: free carboplatin in children gives a CSF-to-plasma ratio of 0.28 "
+                    "(0.17-0.46), ten times higher, but every one of those five children carried "
+                    "a ventricular-peritoneal shunt and four had been operated on weeks earlier, "
+                    "and the authors attribute the spread to exactly those anatomical "
+                    "alterations. A barrier that has been opened surgically is not the barrier "
+                    "in an adjuvant dog.",
+          note="Carried for the cytotoxic class. The same reasoning is why an agent chosen for "
+               "the brain route has to be chosen on its own measurement, not on this one."),
+    Input("access.lapatinib_in_resected_brain_tumour", "concentration of lapatinib measured in "
+          "surgically resected brain metastases of this tumour type, micromolar",
+          ACCESS, TRANSFERRED, ("morikawa2015",), "range", (1.0, 6.5),
+          direction="A MEASUREMENT IN THE COMPARTMENT AT ISSUE, in human tissue. Four patients "
+                    "with breast cancer brain metastases took lapatinib 1250 mg and the drug was "
+                    "assayed in the resected deposit: median 1.0 to 6.5 micromolar, with a "
+                    "tissue-to-serum ratio spanning 0.19 to 9.8. The tumour type is the human "
+                    "counterpart of this disease and the dose is the human dose, so what "
+                    "transfers to a dog is the FACT of penetration and the order of magnitude, "
+                    "not the exact figure; the species difference in clearance pushes in an "
+                    "unknown direction and the range is kept wide for it.",
+          note="This is the entry that keeps the brain row from resting on a rodent ratio. It is "
+               "read against the next input, not on its own: a concentration means nothing "
+               "without the concentration that kills."),
+    Input("access.lapatinib_ic50_canine_mammary_cells", "lapatinib concentration that halves "
+          "proliferation of canine mammary carcinoma cells, micromolar", EFFICACY, TRANSFERRED,
+          ("leisfilho2021",), "range", (0.1, 3.0),
+          direction="Cells, not dogs: measured in cultures grown from canine mammary carcinomas, "
+                    "so it is the right disease and the right species but not a living tumour. "
+                    "A cultured cell is easier to kill than one in a tumour, which has a "
+                    "diffusion distance, a stroma and a fraction of cells not cycling, so the "
+                    "concentration needed in a dog is HIGHER than this: the figure is carried as "
+                    "the lower end of what is required, which makes the comparison against the "
+                    "measured brain-tissue concentration harder to pass, not easier.",
+          note="Four primary and two paired metastatic canine mammary carcinoma cell cultures "
+               "were treated at 100, 500, 1000 and 3000 nM; proliferation fell in every culture "
+               "and the cultures expressing most HER2 were the most sensitive. The potency is "
+               "therefore measured in THIS disease's own cells while the exposure is measured in "
+               "the human compartment -- the two halves come from different places on purpose, "
+               "because that is where each is measured."),
+    Input("access.antibody_into_perfused_tissue", "fraction of an antibody's plasma exposure that "
+          "reaches the interstitium of a freely perfused tissue", ACCESS, CLASS_ASSUMPTION, (),
+          "range", (0.1, 0.5),
+          direction="A class figure, not a measurement of any antibody used here. Large proteins "
+                    "cross continuous endothelium slowly and the interstitial-to-plasma ratio "
+                    "for immunoglobulin sits well below one in every tissue it has been measured "
+                    "in. The range errs generous at the top so that an antibody is not excluded "
+                    "by an access figure chosen to exclude it.",
+          note="Not used for the lymph node row, which an antibody reaches through lymph rather "
+               "than across endothelium, nor for the blood row."),
+    Input("access.into_a_body_cavity", "fraction of plasma exposure that reaches the fluid in a "
+          "body cavity with no blood supply of its own", ACCESS, CLASS_ASSUMPTION, (), "range",
+          (0.15, 0.6),
+          direction="A class figure for a small molecule entering pleural fluid, which fills by "
+                    "bulk filtration rather than by perfusion, so the fluid lags plasma and "
+                    "equilibrates toward the unbound fraction. Stated as a wide prior and swept. "
+                    "The direction is unfavourable for a protein-bound drug and favourable for a "
+                    "small unbound one.",
+          note="The pleural row is also reachable directly, which is why the catalogue carries a "
+               "local option for it."),
+    Input("access.small_molecule_into_bone_lesion", "fraction of plasma exposure that reaches a "
+          "tumour deposit walled by mineralised bone", ACCESS, CLASS_ASSUMPTION, (), "range",
+          (0.2, 0.6),
+          direction="A class figure for an ordinary small molecule: flow through mineralised "
+                    "bone is low and a lesion inside it is partly walled off. Swept. A "
+                    "bone-seeking agent is the exception and takes its own figure below.",
+          note="This is the figure the bone route is scored against for every agent that is not "
+               "bone-seeking."),
+    Input("access.bisphosphonate_into_bone", "concentration of a bisphosphonate at mineralised "
+          "bone relative to a freely perfused site", ACCESS, TRANSFERRED, ("ebctcg2015bis",),
+          "range", (1.0, 5.0), bound="floor",
+          direction="A bisphosphonate binds hydroxyapatite, so bone is the one site where the "
+                    "agent concentrates rather than equilibrates; the figure is a FLOOR at 1.0 "
+                    "by the chemistry of the class. The width above 1 is not used to claim extra "
+                    "kill -- the bone effect is carried as the measured hazard ratio, not as a "
+                    "concentration -- so this entry only prevents the bone route from charging a "
+                    "bone-seeking drug the poor access of a drug that is not.",
+          note="Same reasoning the histiocyte line used for clodronate, reached independently "
+               "here from the drug's own chemistry rather than carried over."),
+)
+
+
+# =================================================================================================
+# THE TRANSPLANT CLASS, which the first pass nearly threw away. The modality IS performed in dogs
+# and its cost IS measured, so it belongs in the model and the gates decide it, rather than being
+# excluded on the usual grounds.
+# =================================================================================================
+LEDGER.add(
+    Input("harm.transplant_death", "share of dogs that died of the transplant itself",
+          HARM, MEASURED_OTHER_DOGS, ("willcox2012", "warry2014"), "count", (4, 39),
+          event_kind=DEATH,
+          direction="Measured in dogs, in the two published canine autologous peripheral-blood "
+                    "transplant series: 2 of 24 with B-cell lymphoma and 2 of 15 with T-cell "
+                    "lymphoma died in hospital, and one further B-cell dog died at day 45 with "
+                    "delayed engraftment, which this row does not count and the gate therefore "
+                    "under-charges. The procedure is the same procedure; the patient here has "
+                    "better marrow reserve than a dog in lymphoma remission after induction, "
+                    "which pushes the figure DOWN, while she is older, which pushes it up.",
+          note="About one dog in ten. This is the number that decides the class, and it decides "
+               "it differently in each stratum, which is the whole point of the per-stage gate: "
+               "a 10% treatment death is unarguable in a stratum whose cancer kills 68% in a "
+               "year and indefensible in one whose cancer kills 3%."),
+    Input("kill.high_dose_with_stem_cell_support", "recurrence hazard ratio for high-dose "
+          "chemotherapy with autologous stem-cell support", EFFICACY, TRANSFERRED,
+          ("pedrazzoli2015",), "ratio_ci", (0.87, 0.80, 0.95),
+          direction="Transferred from individual data for 15 randomised trials in high-risk "
+                    "primary breast cancer, where the European group's reading is that a "
+                    "recurrence-free survival benefit 'has been clearly documented in unselected "
+                    "patient populations' while overall survival was not improved except "
+                    "plausibly in HER2-negative and triple-negative disease. Two things make the "
+                    "transfer to this disease closer than usual: the receptor profile matches "
+                    "(267 of 350 canine tumours are ER-negative and PR-negative, i.e. the "
+                    "subgroup in which the human effect is most plausible), and the mechanism is "
+                    "dose, which does not depend on species. Against it: the human overall-"
+                    "survival result was neutral, so the ratio is carried on RECURRENCE and the "
+                    "ledger shrinks it toward 1.",
+          note="THE CLASS IS NOT EXCLUDED FOR WANT OF A SURVIVAL BENEFIT. It is in the model with "
+               "a documented effect on recurrence and a measured canine procedural death rate, "
+               "and the gates decide it. That is the opposite of how a first pass would have "
+               "handled it ('no canine mammary data'), which is the mistake this line is under "
+               "standing instructions not to repeat."),
+)
+
+
+# =================================================================================================
+# ONE-OFF LOG-KILLS. An operation and a depot do not act at a rate: they take the burden down
+# once. Both entries are natural logarithms of the fold reduction, and both are bounded well
+# below what the raw survival difference would suggest, for the reason written in each.
+# =================================================================================================
+LEDGER.add(
+    Input("surgery.log_kill_complete_margin", "extra reduction in residual burden, in natural "
+          "logs, from a complete rather than an incomplete margin", EFFICACY, DERIVED,
+          ("tran2016", "hornfeldt2023", "kim2024"), "range", (3.0, 6.0),
+          derivation="The measured difference is 872 days against 70 with an incomplete margin, "
+                     "and 1,098 against 68 in stages 1-3 (Tran 2016); a dirty margin cut median "
+                     "survival from 992 to 324 days in the Korean series. THE MEASURED RATIO MAY "
+                     "NOT BE READ AS BURDEN. At the growth bar above, 1,030 extra days would "
+                     "correspond to about 79 natural logs of burden, which is more cells than a "
+                     "dog contains, so most of the measured difference cannot be the quantity of "
+                     "tumour left behind: margin status is also a MARKER of how far the local "
+                     "disease had spread, and the two cannot be separated in these cohorts. The "
+                     "prior is therefore set at 3 to 6 natural logs -- a complete excision leaves "
+                     "somewhere between a twentieth and a four-hundredth of what an incomplete "
+                     "one leaves -- which is what a change in the quality of an excision can "
+                     "plausibly do, and the rest of the measured gap is attributed to the marker "
+                     "effect and is NOT credited to the operation.",
+          note="This entry exists to stop the largest number in the dataset being spent twice. "
+               "The same 872 days is the reason the programme starts from a complete margin, and "
+               "it may not then also be banked as a log-kill."),
+    Input("surgery.log_kill_local_gene_transfer", "reduction in burden in the operated field, in "
+          "natural logs, from lipoplex gene transfer into the bed", EFFICACY, DERIVED,
+          ("finocchiaro2018",), "range", (1.0, 3.0),
+          derivation="Two independent readings of the same trial. SHRINKAGE: of the five dogs "
+                     "with measurable local disease, three had a partial response and one a "
+                     "complete response; a partial response is at least a 30% fall in diameter, "
+                     "which is 1.05 natural logs of volume, and a complete response is below "
+                     "detection, which is at least 2 to 3. LOCAL CONTROL: 2 local relapses in 26 "
+                     "dogs with a complete margin, against 76 of 350 in the untreated series -- "
+                     "a fall from 22% to 8%, which at this growth bar is of the same order. The "
+                     "range spans the two readings and is capped at 3 because a complete "
+                     "response is a detection limit, not a measurement of zero.",
+          note="The only agent on this line with measured shrinkage, and it acts at one site."),
+)
+
+
+# =================================================================================================
+# CLEARANCE, which is a different measurement from survival and from response.
+#
+# A kill read off a survival ratio can never exceed the growth rate by construction: if the dogs
+# still died of the cancer, the tumour was never cleared, only slowed. So a model that reads every
+# kill off a survival ratio can never close a site, whatever the ratio. The measurement that bears
+# on clearance is the share of treated dogs who never develop the disease at a site at all, over a
+# follow-up long enough to count, and for this disease it exists.
+# =================================================================================================
+LEDGER.add(
+    Input("clear.distant_free_under_bed_and_vaccine", "dogs with stage II or III disease who "
+          "developed NO distant metastasis under gene transfer into the bed and the vaccine that "
+          "follows it", EFFICACY, MEASURED, ("finocchiaro2018",), "count", (0, 29),
+          note="Zero of 29, with a cancer-specific median survival beyond 1,498 days in the whole "
+               "cohort of 36 -- which is a plateau, not a long tail, and a plateau is the shape "
+               "that clearance makes. Against it: single arm, historical controls (579 days at "
+               "stage II and 252 at stage III), and 29 dogs cannot measure a small failure rate. "
+               "The Jeffreys posterior over 0 of 29 puts the failure rate near 1.7%, which this "
+               "line does not believe and does not use as a kill; what it uses is the comparison "
+               "with the 44% of untreated dogs who progress."),
+    Input("clear.local_relapse_under_bed_gene_transfer", "dogs with a complete margin who relapsed "
+          "in the operated field under gene transfer into the bed", EFFICACY, MEASURED,
+          ("finocchiaro2018",), "count", (2, 26),
+          note="Against 76 of 350 in the untreated series, which is the comparison the local "
+               "figure rests on. This is a CLEARANCE reading of one site, which is what a local "
+               "agent can be asked for; the response reading of the same trial (1 complete and 3 "
+               "partial responses in 5 dogs with measurable disease) is carried separately and is "
+               "not allowed to close anything on its own."),
+    Input("clear.share_of_sites_cleared_by_the_programme", "share of occupied sites the recorded "
+          "programme clears, read from the trial's own outcomes rather than from a kill rate",
+          EFFICACY, DERIVED, ("finocchiaro2018", "nguyen2018"), "range", (0.50, 0.95),
+          derivation="Two readings of the same trial, each against the untreated series. "
+                     "DISTANT: 0 of 29 stage II-III dogs developed distant metastasis, against "
+                     "44% of 350 untreated dogs who progressed -- on the face of it a complete "
+                     "clearance of the distant sites, which 29 dogs cannot establish; the top of "
+                     "the range is set at 0.95 rather than 1.0 for that reason. LOCAL: 2 of 26 "
+                     "relapsed in the field against 76 of 350, i.e. 7.7% against 21.7%, a "
+                     "clearance of about 64% of the dogs who would otherwise have relapsed "
+                     "there. The bottom of the range is set below that at 0.50 because the "
+                     "comparison is with a historical cohort from another country and another "
+                     "decade, and because the trial's own stage II dogs gained least.",
+          note="THE ONLY INPUT ON THIS LINE THAT CAN CLOSE A SITE, and it is read as a share of "
+               "dogs rather than as a kill rate. It enters the model as an outcome calibration, "
+               "beside the rate-based path and never multiplied by it."),
+)
+
+
+LEDGER.add(
+    Input("harm.cox2_kidney_serious", "share of dogs with a serious renal event on firocoxib "
+          "given daily for a year", HARM, MEASURED_OTHER_DOGS, ("autefage2011",), "count",
+          (0, 39), event_kind=SERIOUS,
+          direction="Measured in 39 dogs on firocoxib 5 mg/kg daily for 52 weeks: two dogs were "
+                    "withdrawn and both for gastrointestinal signs, none for the kidney. The dogs "
+                    "had osteoarthritis rather than cancer and took no other nephrotoxic drug, so "
+                    "this is a FLOOR for a dog also receiving a kinase inhibitor; the ledger "
+                    "inflates a transferred harm, and the Jeffreys posterior over a zero "
+                    "numerator still charges about 1.3%.",
+          note="THIS ROW WAS WRONG TWICE, in opposite directions, and both corrections belong to "
+               "the record. It first carried the BONE AGENT's measured acute-kidney-injury rate, "
+               "which is another compound acting by another mechanism -- the rule against moving "
+               "a number between compounds applies to a harm exactly as it does to a kill. It was "
+               "then replaced by the class at its maximum tolerated dose, which was also wrong, "
+               "because the standing instruction says to use the class figure only where no "
+               "anchor exists IN ANY SPECIES, and here one does: the same drug, the same dose, in "
+               "dogs, for longer than this programme runs. The class charge put 0.41 on the "
+               "kidney and failed the gate; the measured anchor puts the row where the evidence "
+               "does. A class assumption is the fallback, not the safe default."),
+)

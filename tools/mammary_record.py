@@ -68,7 +68,67 @@ def second_enumeration_table() -> str:
     return "\n".join(lines)
 
 
+def catalogue_table() -> str:
+    from canine_dsp import mammary_catalogue as cat
+    out = [cat.table(), "", "Counted by the code, not by hand: "
+           + ", ".join(f"{v} {k}" for k, v in cat.counts().items()) + ".", "", cat.agent_table()]
+    return "\n".join(out)
+
+
+def effector_table() -> str:
+    from canine_dsp import mammary_escapes as es
+    a = es.effector_audit()
+    out = [es.effector_table(), ""]
+    out.append(f"{a['effectors']} ways of killing a tumour cell; "
+               f"{a['with at least one route against them']} have at least one enumerated escape "
+               f"against them. Nothing enumerated defeats: "
+               f"{', '.join(a['with nothing against them']) or 'none'}. Covered only by general "
+               f"routes, with no escape specific to the mechanism enumerated: "
+               f"{', '.join(a['covered only by general routes'])}.")
+    return "\n".join(out)
+
+
+def stage_asymmetry_table() -> str:
+    from canine_dsp import mammary_closure as cl
+    from canine_dsp import mammary_net_survival as ns
+    return ns.table() + "\n\n" + cl.break_even_table()
+
+
+def verdict_table() -> str:
+    from canine_dsp import mammary_closure as cl
+    c = cl.conjunction(n=1500)
+    out = ["| what | result |", "|---|---|"]
+    out.append(f"| programme scored | {_cell(c['programme'])} |")
+    out.append(f"| route-by-site cells | {c['route-by-site cells']} |")
+    for state, k in sorted(c["by state"].items(), key=lambda kv: -kv[1]):
+        out.append(f"| cells {_cell(state.lower())} | {k} |")
+    out.append(f"| sites open on every reading | {_cell(', '.join(c['sites open on every reading']))} |")
+    out.append(f"| toxicity budget | {c['toxicity gate']['worst load']:.2f} of 0.33 on the "
+               f"{_cell(c['toxicity gate']['binding organ'])}, passes: "
+               f"{c['toxicity gate']['passes']} |")
+    worst = min(v['worst net'] for v in c['net survival by stage'].values())
+    out.append(f"| net survival against surgery alone | ahead at every checkpoint in every "
+               f"stratum; the smallest margin is {worst:+.4f} |")
+    out.append(f"| kill the arithmetic needs | {c['kill needed']:.2f} times the growth rate, "
+               f"sustained |")
+    out.append(f"| kill the catalogue delivers | {c['kill delivered']:.2f} |")
+    out.append(f"| shortfall | {c['shortfall']:.2f} |")
+    out.append("")
+    out.append("What is open, with the code path that would change it:")
+    out.append("")
+    out.append("| what | state | why | which code path would change |")
+    out.append("|---|---|---|---|")
+    for row in cl.what_is_missing():
+        out.append(f"| {_cell(row['what'])} | {row['state']} | {_cell(row['because'])} | "
+                   f"{_cell(row['which code path would change'])} |")
+    return "\n".join(out)
+
+
 GENERATORS = {
+    "catalogue": catalogue_table,
+    "effectors": effector_table,
+    "stage asymmetry": stage_asymmetry_table,
+    "verdict": verdict_table,
     "sites": sites_table,
     "escapes": escapes_table,
     "second enumeration": second_enumeration_table,

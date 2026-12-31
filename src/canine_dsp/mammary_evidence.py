@@ -383,6 +383,204 @@ SOURCES: dict[str, Source] = {s.key: s for s in (
        "2020;18:796-803", "32441479", "10.1111/vco.12619",
        "randomised trial, 24 dogs with mammary carcinoma: perioperative desmopressin or placebo",
        "dog", THIS_DISEASE),
+
+    # =============================================================================================
+    # TREATMENT. Added by the closing work. Every kill rate and every harm rate the catalogue
+    # carries is traced to one of these, and the grade says which kind of thing it is.
+    # ---------------------------------------------------------------- treated, this disease, dogs
+    _s("tran2016",
+       "Tran CM, Moore AS, Frimberger AE. Vet Comp Oncol 2016;14:252-262",
+       "24735412", "10.1111/vco.12092",
+       "94 bitches, mammary carcinoma: surgery alone (58) or with chemotherapy (36); survival by "
+       "margin completeness, lymphatic invasion and ulceration", "dog", THIS_DISEASE),
+    _s("simon2006",
+       "Simon D, Schoenrock D, Baumgartner W, Nolte I. J Vet Intern Med 2006;20:1184-1190",
+       "17063714", "10.1892/0891-6640(2006)20[1184:patimm]2.0.co;2",
+       "31 bitches, malignant mammary tumours: surgery alone (19) or with adjuvant doxorubicin or "
+       "docetaxel (12)", "dog", THIS_DISEASE),
+    _s("karayannopoulou2001",
+       "Karayannopoulou M, Kaldrymidou E, Constantinidis TC, Dessiris A. J Vet Med A 2001;48:85-96",
+       "11315572", "10.1046/j.1439-0442.2001.00336.x",
+       "16 bitches, WHO stage III malignant mammary tumours: surgery alone (8) or with adjuvant "
+       "5-fluorouracil and cyclophosphamide (8); 6 of the 16 were carcinosarcomas",
+       "dog", THIS_DISEASE),
+    _s("lavalle2012",
+       "Lavalle GE, De Campos CB, Bertagnolli AC, Cassali GD. In Vivo 2012;26:375-379",
+       "22523289", None,
+       "29 bitches, advanced-stage mammary tumours: surgery alone (7, owners declined adjuvant) "
+       "or with carboplatin, carboplatin plus piroxicam, or carboplatin plus firocoxib; includes "
+       "5 carcinosarcomas and 1 anaplastic carcinoma",
+       "dog", THIS_DISEASE, read_as="full text (iv.iiarjournals.org)"),
+    _s("arenas2016",
+       "Arenas C, Pena L, Granados-Soler JL, Perez-Alenza MD. Vet Rec 2016;179:125",
+       "27377395", "10.1136/vr.103398",
+       "28 bitches, highly malignant mammary carcinoma: adjuvant mitoxantrone (8), firocoxib (7) "
+       "or neither (13, owners declined)", "dog", THIS_DISEASE),
+    _s("marconato2008",
+       "Marconato L, Lorenzo RM, Abramo F, Ratto A, Zini E. Vet Comp Oncol 2008;6:90-101",
+       "19178668", "10.1111/j.1476-5829.2007.00143.x",
+       "19 bitches with stage IV-V mammary carcinoma: surgery alone (9) or with adjuvant "
+       "gemcitabine (10)", "dog", METASTATIC, also_about=(THIS_DISEASE,)),
+    _s("finocchiaro2018",
+       "Finocchiaro LME, Fondello C, Gil-Cardeza ML, et al. Vet Sci 2018;5:70",
+       "30081470", "10.3390/vetsci5030070",
+       "36 bitches, mammary carcinoma, surgery then lipoplex suicide-gene and interferon-beta "
+       "gene transfer into the tumour bed followed by a cytokine-gene-adjuvanted autologous "
+       "vaccine; single arm against a historical control",
+       "dog", THIS_DISEASE, language="en", read_as="full text (PMC6164682)"),
+    _s("bird2019",
+       "Bird RC, Smith BF, Dominguez JM, et al. J Vet Sci 2019;20:e48",
+       "31565891", "10.4142/jvs.2019.20.e48",
+       "dendritic-cell / allogeneic tumour-cell fusion vaccine with CpG and gemcitabine after "
+       "surgery for canine mammary carcinoma, against an unvaccinated control group",
+       "dog", THIS_DISEASE,
+       read_as="abstract (PubMed); the full text could not be fetched (rate limit), so no group "
+               "size is carried from it"),
+    _s("hermo2011",
+       "Hermo GA, Torres P, Ripoll GV, et al. J Am Anim Hosp Assoc 2011;47:21-27",
+       "21164169", "10.5326/JAAHA-MS-5509",
+       "28 intact bitches with stage III-IV mammary carcinoma randomised to perioperative "
+       "desmopressin (18) or saline (10)", "dog", THIS_DISEASE),
+    _s("decampos2018",
+       "de Campos CB, Lavalle GE, Monteiro LN, et al. In Vivo 2018;32:1659-1666",
+       "30348731", "10.21873/invivo.11429",
+       "58 bitches, malignant mammary neoplasms: surgery, surgery with chemotherapy, and either "
+       "thalidomide or metronomic chemotherapy added to both", "dog", THIS_DISEASE),
+    _s("kim2026lapatinib",
+       "Kim D, Kim D, Kim KW, et al. J Vet Intern Med 2026;40(6):aalag301",
+       "43118148", "10.1093/jvimsj/aalag301",
+       "15 dogs with stage IV-V mammary carcinoma treated with lapatinib, 5 of them the "
+       "inflammatory form; survival by HER2 status", "dog", METASTATIC,
+       language="en (Korean centres)", also_about=(INFLAMMATORY,)),
+    _s("rossi2018",
+       "Rossi F, Sabattini S, Vascellari M, Marconato L. Vet Comp Oncol 2018;16:497-504",
+       "29806156", "10.1111/vco.12407",
+       "18 dogs with inflammatory mammary carcinoma given toceranib, thalidomide and piroxicam, "
+       "4 of them also hypofractionated radiation", "dog", INFLAMMATORY),
+    _s("garciadelavirgen2024",
+       "Garcia-de la Virgen M, Del Portillo Miguel I, Maiques E, et al. Vet Sci 2024;11:430",
+       "39330809", "10.3390/vetsci11090430",
+       "15 dogs with measurable inflammatory mammary carcinoma given toceranib and carprofen",
+       "dog", INFLAMMATORY, language="en (Spanish centre)"),
+    _s("barbieri2015",
+       "Barbieri F, Thellung S, Ratto A, et al. BMC Cancer 2015;15:228",
+       "25884842", "10.1186/s12885-015-1235-8",
+       "stem-like cells cultured from primary canine mammary carcinomas: resistant to "
+       "doxorubicin, sensitive to metformin in vitro and in immunodeficient mice",
+       "in vitro (canine cells) and mouse", THIS_DISEASE),
+    _s("leisfilho2021",
+       "Leis-Filho AF, de Faria Lainetti P, Emiko Kobayashi P, et al. Pharmaceutics 2021;13:897",
+       "34204236", "10.3390/pharmaceutics13060897",
+       "lapatinib on four primary and two paired metastatic canine mammary carcinoma cell "
+       "cultures: inhibitory concentration by HER2 expression",
+       "in vitro (canine cells)", THIS_DISEASE),
+    _s("araujo2016",
+       "Araujo MR, Campos LC, Damasceno KA, et al. Res Vet Sci 2016;106:121-130",
+       "27234549", "10.1016/j.rvsc.2016.03.020",
+       "HER-2, EGFR, COX-2 and Ki67 in 83 canine mammary carcinomas and 25 paired node "
+       "metastases, against survival", "dog", THIS_DISEASE),
+
+    # ------------------------------------------------- harm and dose, dogs, other tumour types
+    _s("wouda2018",
+       "Wouda RM, Hocker SE, Higginbotham ML. Vet Comp Oncol 2018;16:E52-E60",
+       "28799187", "10.1111/vco.12332",
+       "phase I dose-finding study of carboplatin with toceranib in 11 tumour-bearing dogs: "
+       "maximum tolerated doses and the dose-limiting toxicity", "dog", "mixed solid tumours"),
+    _s("frimberger2016",
+       "Frimberger AE, Moore AS, Schrempp DR, et al. J Am Anim Hosp Assoc 2016;52:149-156",
+       "27008320", "10.5326/JAAHA-MS-6315",
+       "38 dogs with osteosarcoma on an accelerated doxorubicin and carboplatin protocol: "
+       "hospitalisation and treatment-related death", "dog", "appendicular osteosarcoma"),
+    _s("vidal2021",
+       "Vidal P, Pollard RE, Griffin L, et al. Front Vet Sci 2021;8:647846",
+       "34277751", "10.3389/fvets.2021.647846",
+       "acute kidney injury after zoledronate in 44 dogs", "dog", "mixed, bone-directed therapy"),
+    _s("autefage2011",
+       "Autefage A, Palissier FM, Asimus E, Pepin-Richard C. Vet Rec 2011;168:617",
+       "21642297", "10.1136/vr.d1456",
+       "firocoxib 5 mg/kg daily for 52 weeks in 39 dogs with osteoarthritis: withdrawal for "
+       "gastrointestinal side effects", "dog", "osteoarthritis"),
+    _s("yamazaki2020",
+       "Yamazaki H, Tanaka T, Mie K, et al. J Vet Intern Med 2020;34:1272-1281",
+       "32277529", "10.1111/jvim.15768",
+       "randomised trial of adjuvant toceranib after surgery in 42 dogs with solid tumours: "
+       "time to progression and adverse events", "dog", "mixed solid tumours"),
+    _s("maekawa2021",
+       "Maekawa N, Konnai S, Nishimura M, et al. NPJ Precis Oncol 2021;5:10",
+       "33580183", "10.1038/s41698-021-00147-6",
+       "canine chimeric anti-PD-L1 antibody in 29 dogs with pulmonary metastatic oral malignant "
+       "melanoma: survival against a historical control and treatment-related adverse events",
+       "dog", "oral malignant melanoma", language="en (Japanese centres)"),
+    _s("igase2020",
+       "Igase M, Nemoto Y, Itamoto K, et al. Sci Rep 2020;10:18311",
+       "33110170", "10.1038/s41598-020-75533-4",
+       "pilot study of a caninised anti-PD-1 antibody in dogs with advanced spontaneous cancers: "
+       "safety and response", "dog", "mixed advanced cancers", language="en (Japanese centres)"),
+    _s("willcox2012",
+       "Willcox JL, Pruitt A, Suter SE. J Vet Intern Med 2012;26:1155-1163",
+       "22882500", "10.1111/j.1939-1676.2012.00980.x",
+       "autologous peripheral-blood haematopoietic cell transplantation in 24 dogs with B-cell "
+       "lymphoma after 10 Gy total body irradiation: engraftment, in-hospital death and survival",
+       "dog", "B-cell lymphoma"),
+    _s("warry2014",
+       "Warry EE, Willcox JL, Suter SE. J Vet Intern Med 2014;28:529-537",
+       "24467413", "10.1111/jvim.12302",
+       "autologous peripheral-blood haematopoietic cell transplantation in 15 dogs with T-cell "
+       "lymphoma: engraftment, in-hospital death and survival", "dog", "T-cell lymphoma"),
+    _s("pedrazzoli2015",
+       "Pedrazzoli P, Martino M, Delfanti S, et al. J Natl Cancer Inst Monogr 2015;2015:70-75",
+       "26063892", "10.1093/jncimonographs/lgv010",
+       "EBMT Solid Tumor Working Party review of high-dose chemotherapy with autologous stem-cell "
+       "support in high-risk primary breast cancer, including a meta-analysis of individual data "
+       "from 15 randomised studies", "human", "early breast cancer"),
+    _s("brodbelt2008",
+       "Brodbelt DC, Blissitt KJ, Hammond RA, et al. Vet Anaesth Analg 2008;35:365-373",
+       "18466167", "10.1111/j.1467-2995.2008.00397.x",
+       "98,036 anaesthetised dogs: risk of anaesthetic-related death within 48 hours, separately "
+       "for healthy (ASA 1-2) and sick (ASA 3-5) animals", "dog", "any surgical procedure"),
+    _s("brodbelt2008b",
+       "Brodbelt DC, Pfeiffer DU, Young LE, Wood JLN. J Am Vet Med Assoc 2008;233:1096-1104",
+       "18828720", "10.2460/javma.233.7.1096",
+       "case-control study of 148 anaesthetic-related deaths in dogs: which factors raise the "
+       "odds", "dog", "any surgical procedure"),
+
+    # --------------------------------------------------------------------- human, for transfers
+    _s("ebctcg2015bis",
+       "Early Breast Cancer Trialists' Collaborative Group. Lancet 2015;386:1353-1361",
+       "26211824", "10.1016/S0140-6736(15)60908-4",
+       "individual data for 18,766 women in randomised trials of adjuvant bisphosphonates in "
+       "early breast cancer: recurrence by site and by menopausal status", "human",
+       "early breast cancer"),
+    _s("ebctcg2012chemo",
+       "Early Breast Cancer Trialists' Collaborative Group. Lancet 2012;379:432-444",
+       "22152853", "10.1016/S0140-6736(11)61625-5",
+       "individual data for about 100,000 women in 123 randomised trials of adjuvant "
+       "polychemotherapy for early breast cancer: breast cancer mortality rate ratios, and "
+       "whether the proportional reduction varies by stratum", "human", "early breast cancer"),
+    _s("morikawa2015",
+       "Morikawa A, Peereboom DM, Thorsheim HR, et al. Neuro Oncol 2015;17:289-295",
+       "25015089", "10.1093/neuonc/nou141",
+       "drug concentrations measured in SURGICALLY RESECTED brain metastases of breast cancer: "
+       "lapatinib in 4 patients and capecitabine with its metabolites in 8, against paired serum",
+       "human", "breast cancer brain metastasis"),
+    _s("riccardi1992",
+       "Riccardi R, Riccardi A, Di Rocco C, et al. Cancer Chemother Pharmacol 1992;30:21-24",
+       "1586976", "10.1007/BF00686480",
+       "free carboplatin in cerebrospinal fluid and plasma in 5 children with brain tumours, all "
+       "of them carrying a ventricular-peritoneal shunt and four operated weeks before",
+       "human", "childhood brain tumour"),
+    _s("jacobs2005",
+       "Jacobs SS, Fox E, Dennie C, et al. Clin Cancer Res 2005;11:1669-1674",
+       "15746072", "10.1158/1078-0432.CCR-04-1807",
+       "cerebrospinal-fluid penetration of oxaliplatin, cisplatin and carboplatin in nonhuman "
+       "primates with an intact barrier, separating active drug from inert platinum",
+       "nonhuman primate", "none (pharmacokinetics in healthy animals)"),
+    _s("ebctcg2014pmrt",
+       "EBCTCG (McGale P, Taylor C, Correa C, et al). Lancet 2014;383:2127-2135",
+       "24656685", "10.1016/S0140-6736(14)60488-8",
+       "individual data for 8,135 women in 22 randomised trials of radiotherapy after mastectomy "
+       "and axillary dissection: recurrence and breast cancer mortality by number of positive "
+       "nodes", "human", "early breast cancer"),
 )}
 
 

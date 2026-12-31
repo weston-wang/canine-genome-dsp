@@ -14,20 +14,71 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, first entry)
+## Current answer — read this first (2026-12-31, third entry)
 
-**The line is not closed and makes no closure claim yet.** What exists is the foundation the
-closing work reads from: the scope decision, the site table and the escape enumeration. No
-treatment has been chosen, no kill rate or harm rate has been entered, and nothing in this file
-says any route or site closes.
+**The line does not close, and the reason is arithmetic, not an absence of data.** A programme
+assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
+wound bed, a cytokine vaccine, a COX-2 inhibitor and a kinase inhibitor — needs to kill at **1.33
+times the tumour's growth rate, sustained**, to drive the last cell out. It delivers **0.51**. The
+shortfall is **0.82** and it is not a rounding error: nothing in the catalogue, at any dose the
+toxicity budget allows, closes a factor of two and a half.
+
+What the programme does achieve is not nothing, and the record keeps the two apart:
+
+| reading | result |
+|---|---|
+| **closed on the arithmetic** (the burden curve reaches one cell) | **0 of 665 route-by-site cells** |
+| closed on the trial's own outcome (dogs in this arm were measured free of disease at that site) | 594 of 665 |
+| open on every reading | 71 of 665 |
+| sites open whichever reading is used | **bone, brain substance, the linings of the brain and cord** |
+| whole-course toxicity budget | passes: 0.20 of 0.33 on the gut, the binding organ |
+| net survival against surgery alone | ahead at every checkpoint in all five strata, by +0.002 (stage 0) to +0.100 (stage IIIB) |
+
+**The distinction in row two is the whole finding.** 594 cells read "closed" only because a dog in
+a real trial was free of disease at that site at the end of follow-up, while the model's own burden
+curve says the tumour was never driven below one cell. A sibling line measured exactly how far
+those two can diverge in the same randomised trial: 76% complete response against 21%, yet
+one-year disease-free survival of 23.8% against 7.7% and local failure of 70% in the better arm. A
+response is not a cleared site. Every "closed on the outcome" cell in this line should be read as
+*the tumour was not detectable*, never as *the tumour is gone*.
+
+**Three sites are open on both readings, each for its own stated reason:**
+
+- **Bone.** Not a delivery problem. The bone agent's effect is published as a hazard ratio of 0.72
+  for a skeletal event, which converts to a kill of about 0.28 times growth — a fifth of what is
+  needed. It also cannot run the distance: at its own measured kidney-injury rate of 2 in 44 dogs
+  per dose, a two-year course spends 0.79 of a 0.33 budget, so about six months is all that fits.
+- **Brain substance.** The one site where the compartment was measured rather than inferred.
+  Lapatinib reaches 1.0–6.5 µM in surgically resected breast-cancer brain metastases against an
+  IC50 of 0.1–3.0 µM in canine mammary carcinoma cells, so the drug does arrive — and the site is
+  still open, because arrival is not kill at 1.33× growth.
+- **The linings of the brain and cord, and their fluid.** Platinum crosses an intact barrier at
+  1.6–3.8% of plasma. The flattering figure in the literature (28%, in children with shunts) was
+  rejected: a shunt is the barrier already broken.
+
+**Nothing here is open for want of a measurement** (rule 11). Every input is graded, 127 of them
+across 81 sources, and **none is ASSUMED**. The three open sites and the 0.82 shortfall are
+failures of the available pharmacology against a computed requirement, which is a different kind
+of answer from "no one has measured this in a dog".
+
+**The stage asymmetry is now arithmetic, not prose.** In stage 0, 87% of any harm an added
+treatment causes lands on dogs the operation already cured, and a treatment that kills 1 dog in 10
+would have to cure *more than all* of the remaining uncured dogs to break even — it cannot pay for
+itself at any efficacy. The same treatment breaks even in stage IIIB by curing 7%. This is why the
+net-survival gate is per stratum and why the programme is deliberately light in the early stages.
 
 | What | State | Where |
 |---|---|---|
-| Which disease the line covers | decided: 14 presentations, each under exactly one mark | `src/canine_dsp/mammary_scope.py`, entry 1 below |
-| Which way the neutered-patient assumption runs | decided: both ways, net against the dog for closure | `mammary_scope.NEUTERED_ASSUMPTION`, entry 1 below |
-| Site table | 41 rows: 30 occupied, 3 not applicable, 8 not shown occupied | `src/canine_dsp/mammary_sites.py`, entry 1 below |
-| Escape enumeration | 43 routes: 29 ways a cell survives, 6 ways the dog dies anyway, 8 ways the programme fails; 665 route-by-site cells and 14 conditions to score | `src/canine_dsp/mammary_escapes.py`, entry 1 below |
-| Treatment catalogue, toxicity gate, net-survival gate, verdict | not started | — |
+| Which disease the line covers | decided: 14 presentations, each under exactly one mark | `mammary_scope.py`, entry 1 |
+| Which way the neutered-patient assumption runs | decided: both ways, net against the dog | `mammary_scope.NEUTERED_ASSUMPTION`, entry 1 |
+| Site table | 41 rows: 30 occupied, 3 not applicable, 8 not shown occupied; two rows carry more than one access argument and name which one they are scored at | `mammary_sites.py`, entries 1 and 3 |
+| Escape enumeration | 43 routes, three independent enumerations (literature, blind re-derivation, and against the 16 ways a cell can be killed); 665 cells, 14 conditions | `mammary_escapes.py`, entries 1 and 3 |
+| Candidate universe | 15 classes: 10 in the model, 1 excluded on measured grounds, 4 not yet assessed; 12 agents, 10 that exist today, 2 near-future, 0 theoretical | `mammary_catalogue.py`, entry 3 |
+| Inputs | 127, across 81 sources, none ASSUMED | `mammary_inputs.py`, entry 3 |
+| Whole-course toxicity gate | built, verified to reject: every agent at full dose fails on the gut at 0.996 | `mammary_toxicity.py`, entry 3 |
+| Per-stage net-survival gate | built, verified to reject: the stem-cell-supported arm fails stage 0 | `mammary_net_survival.py`, entry 3 |
+| Verdict | **computed, not stored**: 0 cells closed on the arithmetic, 594 on the outcome, 71 open | `mammary_closure.conjunction()`, entry 3 |
+| Searches across axes for the three open sites | not started | — |
 
 **No pull request exists for this branch, on purpose.** The disease-line branches stay independent
 of `main`: pull requests 3, 4 and 5 for the first three lines were closed unmerged for that reason
@@ -365,3 +416,242 @@ in `mammary_*` against this disease's own numbers.
 **Verified after removal:** the whole suite still passes, 122 tests, which says that nothing kept
 depended on anything removed. (Two base-engine test files need `torch` and are not collected in
 this container; they are unrelated to this line and were not collected before the removal either.)
+
+---
+
+## Entry 3 (2026-12-31): the treatment catalogue, the two gates, and the computed verdict
+
+This entry turns the foundation into an answer. It adds a third enumeration, a candidate universe
+of treatment classes, every number the model uses, two hard gates, and a verdict computed from
+them rather than stored. **The verdict is that the line does not close**; the current-answer block
+at the top of this file states it and should be read first.
+
+### 3.1 A third enumeration: against the ways a cell can be killed, not against the literature
+
+The first two enumerations were built from the literature on this disease and then re-derived
+blind. Both share a bias: they can only find escapes from the mechanisms the literature happened
+to study. A sibling line hit exactly that wall — its ledger was built from T-cell literature and
+therefore had no route against the natural killer cell, a mechanism its own programme depended on.
+
+So the routes are now audited from the other end: enumerate the ways a tumour cell can be killed,
+then ask which enumerated route defeats each one. The answer is in
+`mammary_escapes.effector_audit()`.
+
+<!-- BEGIN GENERATED: effectors -->
+| how a cell can be killed | what it is | escape routes that defeat it |
+|---|---|---|
+| DNA damage | a platinum or an alkylator breaks the strands and the cell dies trying to divide | B1, B2, B3, B9, B10, B11 |
+| mitotic arrest | a taxane or a vinca jams the spindle | B1, B3, B10 |
+| apoptosis on demand | the drug trips the cell's own death programme | B10 |
+| growth-signal blockade | a kinase inhibitor takes away the signal the cell grows on | B6, B7, B8, B12, B13 |
+| hormone withdrawal | the tumour is starved of the hormone it depends on | B5, B8, B13 |
+| anti-angiogenic shutdown | the tumour's blood supply is cut off | B4, B11 |
+| cytotoxic T-cell killing | a CD8 cell recognises the tumour and kills it | C1, C2, C3, C4, C5, C6 |
+| natural-killer-cell killing | an NK cell kills a cell BECAUSE it has lost its MHC class I -- which is the very escape that hides a cell from the T cell | C2, C3 -- *no escape specific to this mechanism is enumerated* |
+| antibody-dependent cellular cytotoxicity | an antibody coats the cell and a killer cell destroys it | B6, B7, C3 |
+| complement lysis | antibody fixes complement and the membrane is punched | B6, B7, C5 |
+| macrophage phagocytosis | a macrophage eats the cell | C3 -- *no escape specific to this mechanism is enumerated* |
+| local ablation | the tumour is cut out | A1, A3, A5, A9 |
+| radiation | ionising damage inside a defined volume | A5, B3, B9, B10, B11, S1 |
+| bone-matrix denial | the osteoclast the bone deposit lives off is switched off, so the deposit loses the surface it grows on | **nothing enumerated defeats it** -- *no escape specific to this mechanism is enumerated* |
+| metabolic deprivation | a building block the cell cannot make is taken out of the blood, so the treatment never has to arrive anywhere | B12 -- *no escape specific to this mechanism is enumerated* |
+| differentiation or senescence | the cell is pushed out of the cycle rather than killed | B3, B8 |
+
+16 ways of killing a tumour cell; 15 have at least one enumerated escape against them. Nothing enumerated defeats: bone-matrix denial. Covered only by general routes, with no escape specific to the mechanism enumerated: natural-killer-cell killing, macrophage phagocytosis, bone-matrix denial, metabolic deprivation.
+<!-- END GENERATED: effectors -->
+
+Two results worth keeping. **Bone-matrix denial is defeated by nothing in the ledger** — no
+enumerated escape describes a tumour cell surviving the removal of the mineralised surface it
+grows on, which is a gap in the escape list and not a strength of the programme. And four
+mechanisms are covered only by general routes, with no escape specific to them: natural-killer
+killing, macrophage phagocytosis, bone-matrix denial and metabolic deprivation. Each now carries
+its measurable proxy in the code, as rule 14 requires, so the next pass searches the proxy rather
+than the concept: NKG2D ligands and MHC-E for the first, CD47 for the second, an auxotrophy for
+the fourth. A test fails if an effector is added without that write-up.
+
+### 3.2 Bundling hides inside an anatomical name
+
+A site row is bundled when **two barrier classes or two access arguments share one label**, not
+only when two organs do. Two rows in this table were bundled that way:
+
+- **The operated field** carries three different access arguments — scar tissue, cut lymphatic
+  drainage, and reduced blood supply. They are not the same barrier and they do not fail together.
+  The row is scored at reduced perfusion, the worst of the three.
+- **The linings of the brain and cord, and their fluid** bundles two compartments with different
+  physics. The spinal fluid is a secreted plasma ultrafiltrate, so a drug's concentration there
+  lands near its free fraction; the pia is perfused blood-brain-type endothelium. The row is
+  scored at the membranes, again the worse one.
+
+`Site` now carries `access_arguments` and `scored_at`, and the validator refuses any row with more
+than one access argument that does not name which one it is scored at.
+
+### 3.3 The candidate universe, tiered
+
+Rule 9 requires the candidate list to be enumerated before any closure claim, and rule 13 requires
+each class to be tiered and to be excluded only for a stated scientific reason. A class may not be
+dropped because canine data are absent — `mammary_catalogue.FORBIDDEN_REASONS` refuses that
+wording in code, so the rule is enforced rather than remembered.
+
+<!-- BEGIN GENERATED: catalogue -->
+| class | verdict | agents | because |
+|---|---|---|---|
+| surgery | IN THE MODEL | removal of the affected gland and its chain | The comparator and the largest measured lever: a complete margin is worth 872 days against 70, and the operation is in every arm including doing nothing. |
+| radiation | IN THE MODEL | radiation to the chest wall and the draining nodes | Transferred from 8,135 women in 22 randomised post-mastectomy trials, with the node-positive and node-negative figures carried separately because they point opposite ways. |
+| cytotoxic chemotherapy | IN THE MODEL | carboplatin after surgery, doxorubicin after surgery | Five controlled comparisons in this disease in dogs; the kill they support is near zero but the class is computed rather than dropped, so that the result is the model's and not an opinion. |
+| hormone therapy | EXCLUDED | -- | Two measured grounds, neither of them about missing data. The receptor the drugs act on is absent in 267 of 350 of these tumours, and the one hormonal intervention with a measured survival effect in this disease is removal of the ovaries at or near the operation (755 days against 286 intact and 301 spayed long before) -- which in this patient was done years ago and is therefore already spent. A tumour that arose in a long-spayed dog has also been selected for growing without oestrogen. **What would change it:** An aromatase inhibitor acting on oestrogen made inside the tumour rather than in the ovary is the one sub-option this reasoning does not dispose of, because intratumoural oestrogen is reported to stay high in spayed dogs. It is recorded as unassessed rather than excluded, and the proxy to search is the intratumoural oestradiol concentration in spayed bitches. |
+| targeted small molecule | IN THE MODEL | lapatinib | Lapatinib inhibited every canine mammary carcinoma culture tested, with potency measured in this disease's own cells, and its concentration inside a deposit of this tumour type behind an intact barrier has been measured in resected human tissue. |
+| antibody or antibody-drug conjugate | NOT YET ASSESSED | -- | Not excluded. The one antigen with a prevalence measurement in this disease is HER2, and at the 3+ threshold it was found in 0 of 350 canine tumours, so an antibody-drug conjugate against it could not carry a closure; the other candidate antigens of the class have no prevalence measurement in this disease at all, so an agent against them would rest on nothing and would be theoretical here, which this line does not count. **What would change it:** A prevalence measurement for TROP2, Nectin-4 or a similar antigen in canine mammary carcinoma, which is an immunohistochemical series that may already exist and has not yet been searched for. Until then the class is listed as unassessed and its absence from the programme is visible. |
+| bispecific T-cell engager | NOT YET ASSESSED | -- | Not excluded. Canine bispecific constructs exist against a haematological antigen, so the modality is buildable in this species, but a construct for this disease needs a surface antigen with a measured prevalence, which is the same gap as the antibody class above. **What would change it:** The same antigen-prevalence series. The engager would then be a near-future agent with its kill transferred from the construct's own canine data and its cytokine-release cost charged on the immune budget. |
+| cell therapy | NOT YET ASSESSED | -- | Not excluded, and the same gap: a chimeric-receptor T cell has been given to dogs, so the modality exists in this species, but the receptor needs a target whose prevalence in this disease is measured. **What would change it:** The antigen series, plus a persistence figure; the neighbouring line found that persistence rather than exhaustion was the real canine limit, so that is the quantity to carry. |
+| stem-cell or marrow transplant | IN THE MODEL | high-dose chemotherapy with autologous peripheral-blood stem cell support | The class a first pass would have dropped. High-dose chemotherapy with autologous stem-cell support has a documented recurrence-free survival benefit across 15 randomised trials in the counterpart human disease, most plausible in exactly the receptor-negative subgroup that three-quarters of these canine tumours fall into, and the procedure itself is performed in dogs with a measured in-hospital death rate of 4 in 39. Both halves are therefore numbers, and the gates decide it. |
+| vaccine or other active immunotherapy | IN THE MODEL | autologous tumour-extract vaccine adjuvanted with interleukin-2 and GM-CSF genes | Two cohorts of dogs with this disease, both showing a survival difference against controls, and the only measured shrinkage on this line. |
+| checkpoint or cytokine agent | IN THE MODEL | caninised anti-PD-L1 antibody | A caninised antibody with a measured survival effect in dogs in another tumour, and the target measured present in this one. |
+| oncolytic virus | NOT YET ASSESSED | -- | Not excluded. Oncolytic viruses have been given to dogs with other tumours, so the modality exists in this species; nothing has been given for this disease and no replication or kill figure for this tumour exists, so an agent would have no rate to carry. **What would change it:** A canine trial in any solid tumour reporting a response rate would make it a near-future agent by outcome calibration, as the neighbouring line did with its own virus. |
+| anti-angiogenic or COX-2 inhibitor | IN THE MODEL | firocoxib, toceranib phosphate | COX-2 is expressed in 46 of 46 of these carcinomas and a high score halves survival; a COX-2 inhibitor is the only drug in this disease with two independent canine trials pointing the same way. |
+| bone-directed agent | IN THE MODEL | zoledronate | The bone route kills by skeletal event in 83% of affected dogs, and the one class that acts there has an 18,766-woman measurement whose benefiting subgroup is the hormonal state this patient is in. |
+| local or regional delivery | IN THE MODEL | suicide-gene and interferon-beta lipoplexes into the tumour bed | The operated field is the one site where a local route is mechanically available, and the depot that fills it has been given to 36 dogs with this disease with no event above grade 1. |
+
+Counted by the code, not by hand: 15 classes, 10 in the model, 1 excluded with a reason, 4 not yet assessed, 12 agents, 10 exists today, 2 near future, 0 theoretical.
+
+| agent | class | tier | what it is | runs for | kill read as |
+|---|---|---|---|---|---|
+| removal of the affected gland and its chain | surgery | exists today | The standard of care and the comparator. Every arm including doing nothing contains it, so the net-survival gate nets it out of both sides. | 1 d | a single log-kill paid once |
+| radiation to the chest wall and the draining nodes | radiation | exists today | Hypofractionated external-beam radiation of the operated field and the chain, as given to the four dogs in Rossi 2018 and to the women in the post-mastectomy trials. | 21 d | hazard ratio for recurrence |
+| carboplatin after surgery | cytotoxic chemotherapy | exists today | Four cycles of carboplatin at 300 mg/m2, the protocol the published canine mammary trials used. | 84 d | kappa |
+| doxorubicin after surgery | cytotoxic chemotherapy | exists today | Five cycles of doxorubicin, the other protocol in the published trials. | 105 d | kappa |
+| lapatinib | targeted small molecule | exists today | An oral dual EGFR/HER2 tyrosine kinase inhibitor, given to 15 dogs with metastatic mammary carcinoma in the Korean series and active against every canine mammary carcinoma culture tested. | 365 d | measured concentration in the compartment against a measured potency |
+| toceranib phosphate | anti-angiogenic or COX-2 inhibitor | exists today | The licensed canine multi-kinase inhibitor, given with carprofen to 15 dogs with the inflammatory form and in the randomised canine adjuvant trial. | 365 d | kappa |
+| firocoxib | anti-angiogenic or COX-2 inhibitor | exists today | A COX-1-sparing COX-2 inhibitor licensed for dogs, given for six months after surgery in both canine trials that measured a benefit here. | 180 d | kappa |
+| zoledronate | bone-directed agent | exists today | An intravenous bisphosphonate given to dogs routinely for bone disease, every three to four weeks. | 730 d | hazard ratio for recurrence |
+| suicide-gene and interferon-beta lipoplexes into the tumour bed | local or regional delivery | exists today | Lipoplexes carrying herpes thymidine kinase and canine interferon-beta injected into the bed at about 0.1 mg of DNA per square centimetre of margin immediately after the operation, with ganciclovir after it. Given to 36 dogs with this disease. | 1 d | a single log-kill paid once |
+| autologous tumour-extract vaccine adjuvanted with interleukin-2 and GM-CSF genes | vaccine or other active immunotherapy | exists today | Formalin-fixed autologous tumour extract with cytokine-gene lipoplexes, five weekly doses then tapering to every six months; given to 36 dogs with this disease, every adverse event grade 1 or less. | 540 d | kappa |
+| caninised anti-PD-L1 antibody | checkpoint or cytokine agent | near future | A caninised monoclonal antibody against PD-L1, given to 29 dogs with metastatic melanoma in Japan; PD-L1 is present in canine mammary carcinoma. | 90 d | kappa |
+| high-dose chemotherapy with autologous peripheral-blood stem cell support | stem-cell or marrow transplant | near future | Apheresis of CD34+ cells after high-dose cyclophosphamide and G-CSF, then myeloablative treatment and reinfusion. Performed in 39 dogs with lymphoma at a veterinary teaching hospital, so the procedure exists in this species. | 30 d | hazard ratio for recurrence |
+<!-- END GENERATED: catalogue -->
+
+The one exclusion is hormone therapy, and it is excluded on measurement, not on absence: the dog
+treated here is already spayed, which is the only hormonal intervention with measured value in
+this disease, and the tumour is hormone-independent by selection. The transplant class is the test
+of rule 13 and it stays **in** the model: individual-patient data across 15 randomised human trials
+document a recurrence-free benefit, most plausible in the receptor-negative subgroup that 267 of
+350 canine tumours fall into, and canine autologous peripheral-blood transplant has a measured
+in-hospital death rate of 4 in 39. A first pass would have dropped it for having no canine kill
+rate. Four classes are honestly **not yet assessed**: antibodies and antibody-drug conjugates,
+bispecific engagers, cell therapies and oncolytic viruses.
+
+### 3.4 Every number, graded, and the grade reaching the computation
+
+127 inputs across 81 sources, **none ASSUMED**. Each carries its grade (MEASURED,
+MEASURED_OTHER_DOGS, TRANSFERRED, DERIVED, CLASS_ASSUMPTION), its subject, and for a transfer the
+written direction rule 15 requires. `Input.draw()` samples *at the grade*: a transferred efficacy
+is multiplied by U(0.5, 1), a transferred hazard ratio is shrunk on the log scale, a transferred
+harm rate is multiplied by U(1, 2), and a count becomes a Jeffreys posterior. A test proves the
+grade is not decoration by re-grading the vaccine's kill and checking that what the programme
+delivers falls.
+
+Three decisions inside the ledger are worth the next reader's time:
+
+1. **The growth bar is derived, not borrowed.** 0.042–0.113 per day, from the stage IIIB median
+   cancer-specific survival of 163 days, cross-checked against the Ki-67 fraction above 24%.
+2. **A class assumption is the fallback, not the safe default.** The COX-2 inhibitor's kidney row
+   was wrong twice before it was right: first it carried the bone agent's measured acute-kidney-
+   injury rate, then a class-at-maximum-tolerated-dose charge that failed the gate at 0.41. The
+   correct number was a measured canine anchor all along — 0 of 39 dogs in the 52-week firocoxib
+   study. Both wrong versions are recorded in the input's note.
+3. **The less flattering figure in the right compartment wins.** Platinum into intact-barrier
+   spinal fluid is 1.6–3.8%, measured in primates. The 28% figure from children with shunts was
+   rejected, because a shunt is the barrier already broken.
+
+### 3.5 The toxicity gate, and proof that it bites
+
+The budget is 0.33 serious events per organ **over the whole course**, not per phase. A load is
+`1 − (1 − r)^(days/28)`. A reduced dose derates the measured rate at full dose through a probit on
+log dose, with the slope swept 0.5–2.0 per halving. Procedures are charged exactly as drugs are.
+Deaths are excluded from organ budgets and routed to net survival instead, and
+`mammary_toxicity.death_rows()` raises if a death rate is ever charged to an organ or an organ
+rate is ever counted as a death.
+
+Verified to reject, not assumed to: **every agent at full dose fails**, at 0.996 on the gut, 0.985
+on the liver, 0.959 on the immune axis and 0.954 on the marrow. The recorded programme passes at
+0.196–0.201 on the gut, which is what forced the COX-2 inhibitor to 75% of dose and the kinase
+inhibitor to 50%. Adding the bone agent fails on the kidney at 0.794.
+
+### 3.6 The net-survival gate, and the stage asymmetry as arithmetic
+
+The gate is net survival against **standard of care** (surgery alone), evaluated at 30, 60, 90,
+180, 365 and 730 days rather than at one endpoint. A cure-fraction mixture is fitted per stratum
+to that stratum's own two published measurements; the mastectomy is netted out of both arms,
+because every arm including doing nothing involves it; each anaesthetic episode is charged
+separately.
+
+Fitting stage I produced the most useful failure of the session. No cure fraction solves its
+published pair (86% alive and cancer-free at one year, median cancer-specific survival 1,720
+days). Rather than force one, the code records that the pair admits no cure fraction and sets the
+plateau to zero. That reframes the coordinator's stage finding from a fitted plateau into a
+competing-risk statement: in the early strata the dog is far more likely to die of something else
+first, which is *why* added harm there lands on dogs who were never going to die of this tumour.
+
+<!-- BEGIN GENERATED: stage asymmetry -->
+| stratum | cancer death in the first year | cured by the operation | not cured, but another cause reaches her first | this cancer eventually kills her | so this share of any harm buys nothing |
+|---|---|---|---|---|---|
+| stage 0 | 3% | 78% | 9% | 13% | 87% |
+| stage I | 14% | 0% | 39% | 61% | 39% |
+| stage II | 24% | 0% | 31% | 69% | 31% |
+| stage IIIA | 55% | 0% | 12% | 88% | 12% |
+| stage IIIB | 68% | 26% | 3% | 71% | 29% |
+
+| stratum | share of any harm that buys nothing | share of the uncured dogs a treatment killing 1 dog in 10 must cure, just to break even |
+|---|---|---|
+| stage 0 | 87% | impossible: more than all of them |
+| stage I | 39% | 90% |
+| stage II | 31% | 60% |
+| stage IIIA | 12% | 13% |
+| stage IIIB | 29% | 7% |
+<!-- END GENERATED: stage asymmetry -->
+
+Verified to reject: a programme adding the stem-cell-supported high-dose arm fails stage 0, where
+it would have to cure essentially every uncured dog to pay for its own 4-in-39 death rate.
+
+### 3.7 The verdict
+
+Rule 12 forbids reporting closure as odds. The headline is a conjunction over every route at every
+site, each cell CLOSED, CLOSED ON THE OUTCOME, PARTIAL or OPEN, with the finite list of conditions
+beside it. Computed by `mammary_closure.conjunction()`, not stored.
+
+<!-- BEGIN GENERATED: verdict -->
+| what | result |
+|---|---|
+| programme scored | surgery, a depot in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
+| route-by-site cells | 665 |
+| cells closed on the outcome, not on the arithmetic | 594 |
+| cells open | 71 |
+| sites open on every reading | bone, brain substance, linings of the brain and cord, and their fluid |
+| toxicity budget | 0.20 of 0.33 on the gut, passes: True |
+| net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0019 |
+| kill the arithmetic needs | 1.33 times the growth rate, sustained |
+| kill the catalogue delivers | 0.51 |
+| shortfall | 0.82 |
+
+What is open, with the code path that would change it:
+
+| what | state | why | which code path would change |
+|---|---|---|---|
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.33 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.51. The shortfall is 0.82, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
+| an escape specific to macrophage phagocytosis | NOT ENUMERATED | The only route against it is the general one that macrophages in this tumour are already suppressive. The mechanism-specific escape, a surface signal that tells the macrophage not to eat (CD47 is the known one), is not enumerated. Proxy to search: CD47 immunohistochemistry in canine mammary carcinoma. Relevant because every macrophage study this line holds counts how MANY macrophages are present, never whether they CAN eat. | mammary_escapes.ROUTES, as above. |
+| an antigen with a measured prevalence in this disease for an antibody, an engager or a cell therapy to aim at | NOT ASSESSED | A prevalence measurement for TROP2, Nectin-4 or a similar antigen in canine mammary carcinoma, which is an immunohistochemical series that may already exist and has not yet been searched for. Until then the class is listed as unassessed and its absence from the programme is visible. | mammary_catalogue.CANDIDATE_UNIVERSE would move three classes from NOT YET ASSESSED into the model. |
+<!-- END GENERATED: verdict -->
+
+### 3.8 What this entry does not say
+
+It does not say the three open sites are unreachable — the searches across axes that the project
+instructions require (drug class and mechanism, delivery route, dose and schedule, engineered
+constructs) have **not been run** for bone, brain substance or the leptomeninges. It does not say
+the 0.82 shortfall is final, for the same reason. It does not claim the four unassessed classes
+would fail. And it does not report a probability of ten-year survival: every open item above is
+named, so the question is decidable and an odds figure would hide which of them is doing the work.
+
+### 3.9 Languages searched in this entry
+
+English, Japanese, Chinese, Korean, Portuguese and Dutch. **Spanish, German and French are still
+owed** and are carried forward as an open item, as in entry 1.

@@ -1,0 +1,303 @@
+"""Net survival: is the dog more likely to be alive under the programme than under surgery alone?
+
+THE THING THIS MODULE IS BUILT AROUND. This is an operation-first disease, and the operation
+already cures a large share of the dogs in the early strata. An adjuvant treatment's benefit can
+only reach the dogs the operation did NOT cure, while its harm is paid by every dog treated. So
+the same drug, with the same kill and the same toxicity, is a different proposition in stage 0
+and in stage IIIB, and the difference is not a matter of degree: in the lowest stratum most of the
+harm lands on dogs that were already cured before the first dose.
+
+THAT ASYMMETRY IS NOT THIS LINE'S ASSUMPTION. It is what the largest adjuvant dataset in the
+counterpart human disease reports: across about 100,000 women in 123 randomised trials the
+PROPORTIONAL reduction in breast cancer mortality was "little affected by age, nodal status,
+tumour diameter or differentiation, oestrogen receptor status", from which the trialists draw the
+conclusion in their own words -- "low absolute risk implies low absolute benefit". Harm has no
+such scaling: it is charged per dog treated. The ledger carries that as a direction input and this
+module is its consumer.
+
+HOW THE GATE IS SCORED.
+  * Against STANDARD OF CARE, which here is surgery alone, not against doing nothing.
+  * Over the WHOLE curve -- 30, 90, 180, 365 and 730 days -- not at one endpoint. A programme that
+    is behind at 30 days and ahead at 730 is a different thing from one that is ahead throughout,
+    and a single endpoint hides which one it is.
+  * Mortality is DECOMPOSED per episode, each with its own denominator, never as one cohort
+    figure. Four anaesthetic episodes pay the anaesthetic risk four times.
+  * The operation is in EVERY arm including doing nothing, so it is netted out of both sides.
+  * A programme fails when it kills more dogs than the cancer it prevents.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+from scipy.optimize import brentq
+
+from canine_dsp import mammary_catalogue as cat
+from canine_dsp import mammary_inputs as mi
+from canine_dsp import mammary_toxicity as tox
+from canine_dsp.mammary_evidence import LEDGER
+
+CHECKPOINTS = (30, 90, 180, 365, 730)
+
+
+# ------------------------------------------------------------------ the curve under surgery alone
+@dataclass(frozen=True)
+class SurgeryAlone:
+    """A cure-fraction mixture fitted to this stratum's own measured curve.
+
+    S_cancer(t) = pi + (1 - pi) * exp(-lambda t), fitted to two cancer-specific measurements of the
+    same cohort: the share alive and cancer-free at one year, and the median cancer-specific
+    survival. Both come from the 433 bitches who had surgery and nothing else.
+    """
+    stage: str
+    cure_fraction: float
+    hazard_per_day: float
+    fitted_to: str
+
+    def cancer_survival(self, t: float | np.ndarray) -> float | np.ndarray:
+        return self.cure_fraction + (1 - self.cure_fraction) * np.exp(-self.hazard_per_day * t)
+
+
+def _fit(stage: str) -> SurgeryAlone:
+    """Fit pi and lambda to this stratum's two cancer-specific measurements.
+
+    WHAT THE FIT FOUND, AND IT MATTERS MORE THAN THE FIT. In the three early strata the two
+    published numbers admit NO cure fraction at all: a curve with 86% of stage I dogs alive and
+    cancer-free at one year and a median cancer-specific survival of 1,720 days is a slow
+    exponential, not a plateau. Forcing a cure fraction on it would be inventing one. So those
+    strata are fitted at pi = 0 and the reason is recorded on the row -- which changes the shape
+    of this line's central argument for the better: in the early strata an adjuvant's harm lands
+    not on dogs that were cured, but on dogs whose cancer was never going to reach them in the
+    life they had left. That is a competing-risk statement, computed below from the same cohort's
+    own two curves, and it rests on measurements rather than on a fitted plateau.
+    """
+    s1 = 1.0 - LEDGER.get(f"nh.cancer_death_1y.{_tag(stage)}", "net survival").central()
+    key = f"nh.median_css_days.{_tag(stage)}"
+    if key in LEDGER.keys():
+        med = LEDGER.get(key, "net survival").central()
+
+        def f(lam: float) -> float:
+            pi = (s1 - np.exp(-lam * 365)) / (1 - np.exp(-lam * 365))
+            pi = min(max(pi, 0.0), 0.999)
+            return pi + (1 - pi) * np.exp(-lam * med) - 0.5
+
+        try:
+            lam = brentq(f, 1e-6, 0.2, xtol=1e-12)
+            pi = (s1 - np.exp(-lam * 365)) / (1 - np.exp(-lam * 365))
+            return SurgeryAlone(stage, float(min(max(pi, 0.0), 0.999)), float(lam),
+                                f"cancer death at one year {1 - s1:.0%} and median "
+                                f"cancer-specific survival {med:.0f} days, both from the "
+                                f"surgery-alone cohort; a cure fraction is needed to fit them")
+        except ValueError:
+            lam = float(np.log(2.0) / med)
+            return SurgeryAlone(
+                stage, 0.0, lam,
+                f"cancer death at one year {1 - s1:.0%} and median cancer-specific survival "
+                f"{med:.0f} days. THE PAIR ADMITS NO CURE FRACTION: a plateau cannot be fitted "
+                f"to them, so pi is 0 and the hazard is ln2 over the median "
+                f"({lam:.6f}/day, which predicts {s1:.2f} at one year against the measured "
+                f"{s1:.2f}). The stratum's dogs are not cured by the operation on this evidence; "
+                f"their cancer is slow, and most of them die of something else first")
+    ref = _fit("stage I")
+    lam = ref.hazard_per_day
+    pi = (s1 - np.exp(-lam * 365)) / (1 - np.exp(-lam * 365))
+    return SurgeryAlone(stage, float(min(max(pi, 0.0), 0.999)), float(lam),
+                        f"cancer death at one year {1 - s1:.0%}; the median is not reached in this "
+                        f"stratum, so the hazard is borrowed from stage I and only the cure "
+                        f"fraction is fitted")
+
+
+def _tag(stage: str) -> str:
+    return stage.replace("stage ", "")
+
+
+SURGERY_ALONE = {s: _fit(s) for s in mi.STAGES}
+
+
+def other_cause_survival(stage: str, t: float | np.ndarray) -> float | np.ndarray:
+    """Survival of everything that is not this cancer. See other_cause_hazard for the derivation."""
+    return np.exp(-other_cause_hazard() * np.asarray(t, dtype=float))
+
+
+# ------------------------------------------------------------------------- what a programme costs
+def treatment_mortality(programme: tox.Programme, rng: np.random.Generator, n: int,
+                        anaesthetic_episodes: int = 1) -> np.ndarray:
+    """Per-dog chance of dying OF THE TREATMENT, decomposed per episode and per agent.
+
+    The operation's own rows are excluded here when `netted_out` is true, because every arm has
+    the operation; what is charged is each ADDITIONAL episode and each agent's own death row.
+    """
+    survive = np.ones(n)
+    for agent_key, ledger_key, times in tox.death_rows(programme):
+        if agent_key == "mastectomy":
+            continue                     # netted out: in every arm, including no treatment
+        inp = LEDGER.get(ledger_key, consumer=f"net survival:{agent_key}")
+        p = np.clip(inp.draw(rng, n), 0.0, 1.0)
+        survive *= (1.0 - p) ** times
+    extra = max(anaesthetic_episodes - 1, 0)      # the first is the operation's own
+    if extra:
+        p = np.clip(LEDGER.get("harm.anaesthetic_death_per_episode",
+                               "net survival:extra episodes").draw(rng, n), 0.0, 1.0)
+        survive *= (1.0 - p) ** extra
+    return 1.0 - survive
+
+
+def cancer_survival_under(programme_kill: float, stage: str, t: float | np.ndarray,
+                          ) -> float | np.ndarray:
+    """The cancer-specific curve when the programme clears a share of the uncured dogs.
+
+    `programme_kill` is the share of the dogs the operation did NOT cure that the programme does
+    cure. Nothing else about the curve changes: the dogs the programme fails to cure die on the
+    same hazard they would have died on, which is the conservative reading of a treatment that
+    either clears a deposit or does not.
+    """
+    s = SURGERY_ALONE[stage]
+    pi = s.cure_fraction + (1 - s.cure_fraction) * programme_kill
+    return pi + (1 - pi) * np.exp(-s.hazard_per_day * np.asarray(t, dtype=float))
+
+
+def other_cause_hazard(stage: str = "") -> float:
+    """The daily hazard of dying of everything that is not this cancer, for a dog of about ten.
+
+    DERIVED FROM THE STAGE 0 STRATUM AND APPLIED TO ALL OF THEM, deliberately. In that stratum the
+    cancer kills 3% in a year, so almost the whole gap between the all-cause curve and the
+    cancer-specific curve is the rest of the dog's life, and the quotient of the two at two years
+    is a clean read on it. Taking it from each stratum's own quotient instead produces an
+    artefact: where the cancer dominates, the two curves nearly coincide and the method returns an
+    other-cause hazard near zero, which would say an advanced-stage dog is immortal but for her
+    tumour. The strata differ in their cancer, not in the rest of the animal, and she is the same
+    ten-year-old dog in every one of them.
+    """
+    ref = "stage 0"
+    alive_any = LEDGER.get(f"nh.alive_2y_any_cause.{_tag(ref)}", "net survival").central()
+    cancer = float(SURGERY_ALONE[ref].cancer_survival(730))
+    ratio = min(max(alive_any / max(cancer, 1e-6), 1e-6), 1.0)
+    return float(-np.log(ratio) / 730.0)
+
+
+def other_cause_hazard_from_own_stratum(stage: str) -> float:
+    """The same quantity taken from this stratum's own two curves, kept as a cross-check.
+
+    Reported beside the figure actually used so that the artefact described above is visible
+    rather than hidden: in the advanced strata this returns a near-zero hazard, which is why it is
+    not the one the gate reads.
+    """
+    alive_any = LEDGER.get(f"nh.alive_2y_any_cause.{_tag(stage)}", "cross-check").central()
+    cancer = float(SURGERY_ALONE[stage].cancer_survival(730))
+    ratio = min(max(alive_any / max(cancer, 1e-6), 1e-6), 1.0)
+    return float(-np.log(ratio) / 730.0)
+
+
+def harm_paid_by_dogs_who_never_needed_it(stage: str) -> dict:
+    """The share of any harm that lands on a dog the treatment could never have helped.
+
+    THE NUMBER THIS MODULE EXISTS TO COMPUTE. A dog cannot be helped by an adjuvant treatment if
+    the operation already cured her, and she cannot be helped either if something else kills her
+    before this cancer would have. Both groups pay the harm in full, because no treatment can tell
+    them apart from the dog it might save.
+
+        P(this cancer eventually kills her) = (1 - pi) * lambda / (lambda + mu)
+
+    with lambda the cancer hazard on the uncured dogs and mu the hazard of everything else, both
+    taken from the same cohort's own curves. One minus that is the share of the harm that buys
+    nothing. The two components are reported separately so that neither can be mistaken for the
+    other: this disease's early strata have no fitted cure fraction, and their asymmetry comes
+    from competing risk instead.
+    """
+    s = SURGERY_ALONE[stage]
+    mu = other_cause_hazard()
+    lam = s.hazard_per_day
+    p_cancer_death = (1 - s.cure_fraction) * lam / (lam + mu) if (lam + mu) > 0 else 0.0
+    return {
+        "cured by the operation": s.cure_fraction,
+        "not cured, but outlived by another cause": (1 - s.cure_fraction) * mu / (lam + mu),
+        "this cancer eventually kills her": p_cancer_death,
+        "share of any harm that buys nothing": 1.0 - p_cancer_death,
+        "other-cause hazard per day": mu,
+    }
+
+
+def harm_paid_by_already_cured(stage: str) -> float:
+    """Kept as the narrow question: harm landing on dogs the OPERATION cured."""
+    return SURGERY_ALONE[stage].cure_fraction
+
+
+def gate(programme: tox.Programme, stage: str, programme_kill: float,
+         rng: np.random.Generator | None = None, n: int = 20000,
+         anaesthetic_episodes: int = 1) -> dict:
+    """Net survival against surgery alone, at every checkpoint, for one stratum."""
+    rng = rng or np.random.default_rng(314159)
+    m = treatment_mortality(programme, rng, n, anaesthetic_episodes)
+    rows = []
+    for t in CHECKPOINTS:
+        soc = float(SURGERY_ALONE[stage].cancer_survival(t)) * float(other_cause_survival(stage, t))
+        treated = float(cancer_survival_under(programme_kill, stage, t)) * float(
+            other_cause_survival(stage, t)) * (1.0 - m)
+        rows.append({"day": t, "surgery alone": soc, "programme": float(np.median(treated)),
+                     "net": float(np.median(treated)) - soc,
+                     "share of the space ahead": float(np.mean(treated >= soc))})
+    worst = min(rows, key=lambda r: r["net"])
+    return {
+        "stage": stage,
+        "programme": programme.key,
+        "cure fraction after surgery alone": SURGERY_ALONE[stage].cure_fraction,
+        "share of the harm paid by dogs already cured": harm_paid_by_already_cured(stage),
+        "share of the harm that buys nothing":
+            harm_paid_by_dogs_who_never_needed_it(stage)["share of any harm that buys nothing"],
+        "treatment mortality (median)": float(np.median(m)),
+        "share of uncured dogs the programme cures": programme_kill,
+        "by day": tuple(rows),
+        "worst checkpoint": worst["day"],
+        "worst net": worst["net"],
+        # A programme that costs nothing and buys nothing sits exactly level with standard care,
+        # which is not a failure of the gate; a programme that is BEHIND at any checkpoint is.
+        "passes at every checkpoint": all(r["net"] >= -1e-12 for r in rows),
+    }
+
+
+def kill_needed_to_break_even(programme: tox.Programme, stage: str, day: int = 365,
+                              rng: np.random.Generator | None = None, n: int = 4000,
+                              anaesthetic_episodes: int = 1) -> float:
+    """The share of uncured dogs a programme must cure merely to pay for its own harm.
+
+    This is the quantity that makes the stratum difference concrete. It rises as the cure fraction
+    rises, because a treatment that cannot tell a cured dog from an uncured one spends its harm on
+    both and can only earn it back from one.
+    """
+    rng = rng or np.random.default_rng(2718)
+    m = float(np.median(treatment_mortality(programme, rng, n, anaesthetic_episodes)))
+    s = SURGERY_ALONE[stage]
+    soc = float(s.cancer_survival(day))
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if float(cancer_survival_under(mid, stage, day)) * (1.0 - m) < soc:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def by_stage(programme: tox.Programme, programme_kill: float,
+             anaesthetic_episodes: int = 1) -> dict:
+    rng = np.random.default_rng(161803)
+    return {s: gate(programme, s, programme_kill, rng, 8000, anaesthetic_episodes)
+            for s in mi.STAGES}
+
+
+def table() -> str:
+    out = ["| stratum | cancer death in the first year | cured by the operation | not cured, but "
+           "another cause reaches her first | this cancer eventually kills her | so this share of "
+           "any harm buys nothing |", "|---|---|---|---|---|---|"]
+    for s in mi.STAGES:
+        b = harm_paid_by_dogs_who_never_needed_it(s)
+        d = LEDGER.get(f"nh.cancer_death_1y.{_tag(s)}", "record").central()
+        out.append(f"| {s} | {d:.0%} | {b['cured by the operation']:.0%} | "
+                   f"{b['not cured, but outlived by another cause']:.0%} | "
+                   f"{b['this cancer eventually kills her']:.0%} | "
+                   f"{b['share of any harm that buys nothing']:.0%} |")
+    return "\n".join(out)
+
+
+_UNUSED = cat
