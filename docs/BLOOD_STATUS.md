@@ -1160,3 +1160,31 @@ A latent bug was found while checking that and fixed although it changed no numb
 (Σv^q)^(1/q) returns **0.0** for q = 50 when every v is below 1.0, which reads as "these agents
 deliver no kill at all" where the intended answer is "credit only the strongest". A
 conservative-looking wrong number is still wrong.
+
+## B.18 — The organ budget: which value it is, and that a missing one cannot pass
+
+**This line's cap is the user's stated one serious event in three, 0.3333, not a looser house
+value.** It is now on the face of the record because a sibling line codes the same cap at 50%, and
+since every load is a measured trial rate divided by the cap, the looser value sits under every
+margin in the favourable direction. Checked and stated rather than assumed.
+
+**The organ budget binds here, on every programme, including the four-drug standard protocol.**
+
+| programme | heaviest organ | load | holds against 1 in 3 |
+|---|---|---|---|
+| four-drug backbone with the enzyme | marrow | 0.504 | no |
+| the same backbone without the enzyme | marrow | 0.504 | no |
+| every agent that exists today | marrow | 0.886 | no |
+| every agent, near-future included | eye | 0.982 | no |
+
+So this line fails **both** gates, not one: the whole-course organ budget *and* net survival at day
+30. And the enzyme removal, which is the one lever that moves mortality, does **not** move the
+marrow load at all — that agent's harm is renal and lethal, not myelosuppressive. The two failures
+need different answers.
+
+**A missing budget used to make the gate pass.** `survivable` read the key only if it existed, fell
+back to `None`, and then treated `None` as "the budget holds". Deleting or renaming the budget would
+have turned the organ gate into a no-op with every test still green. That is the rule this line
+wrote in B.13 — a failure handler may set a flag and may never set a parameter — in its worst form,
+because here an *absent* input decided a verdict in the favourable direction. It raises now, a call
+that consulted no harm table raises too, and a test asserts both.

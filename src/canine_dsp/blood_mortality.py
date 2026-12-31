@@ -243,12 +243,22 @@ def survivable(regimen: Regimen, course_days: Optional[float] = None,
     """The whole gate: the organ budget AND net survival at every horizon, in every stratum.
     Nothing is reported as closing unless this passes."""
     heaviest = T.heaviest_organ(regimen, course_days, mode)
-    budget = LEDGER.value("serious_event_budget") if "serious_event_budget" in LEDGER._entries \
-        else None
-    out = {"heaviest organ": heaviest[0][0].name if heaviest else None,
-           "heaviest load": heaviest[0][1] if heaviest else 0.0,
+    # A MISSING BUDGET USED TO MAKE THIS GATE PASS. The old form read the key only if it existed
+    # and fell back to None, and the line below then treated None as "holds", so deleting or
+    # renaming the budget would have silently turned the organ gate into a no-op while every test
+    # still passed. That is the same fault this line wrote a rule against in B.13 -- a failure
+    # handler may set a flag and may never set a parameter -- in its worst form, because here the
+    # absent input decided a verdict in the favourable direction.
+    budget = LEDGER.value("serious_event_budget")
+    if not heaviest:
+        raise ValueError(
+            "no organ carries any load at all, which means the harm table was not consulted. "
+            "That is a broken call, not a safe programme, and it must not read as a pass.")
+    out = {"heaviest organ": heaviest[0][0].name,
+           "heaviest load": heaviest[0][1],
            "budget": budget,
-           "organ budget holds": (budget is None or (heaviest and heaviest[0][1] <= budget)),
+           "the budget is the user's stated one in three, not a looser house value": budget,
+           "organ budget holds": heaviest[0][1] <= budget,
            "by stratum": {}}
     for stratum in Stratum:
         v = net_survival(regimen, stratum, course_days, mode)

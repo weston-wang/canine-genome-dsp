@@ -121,3 +121,28 @@ def test_the_agent_whose_measured_increment_is_zero_is_scored_against_its_death_
     assert out["logs of killing given up, AS THIS LINE'S MODEL SCORES IT"] > 0.0
     assert "quasi-randomised" in LEDGER.entry(
         "increment_from_the_enzyme_over_the_backbone").transfer_note
+
+
+def test_the_organ_budget_is_the_users_one_in_three_and_a_missing_one_cannot_pass_the_gate():
+    """Two assertions, and the second is the one that matters.
+
+    A sibling line codes the event rate at which an organ axis counts as fully spent at 50%, while
+    this project's standing instruction is ONE SERIOUS EVENT IN THREE -- and since every load is a
+    measured trial rate divided by that cap, the looser value sits under every margin in the
+    favourable direction. This line's cap is the stated one.
+
+    The second: `survivable` used to read the budget only if the key existed and fall back to None,
+    and then treat None as 'the budget holds'. Deleting or renaming the budget would have turned
+    the organ gate into a no-op with every test still green. An absent input must never decide a
+    verdict, least of all in the favourable direction."""
+    import pytest
+    assert LEDGER.value("serious_event_budget") == pytest.approx(1.0 / 3.0)
+    out = M.survivable(R.BACKBONE)
+    assert out["budget"] == pytest.approx(1.0 / 3.0)
+    # the gate bites on this line: the marrow is over budget even on the four-drug standard protocol
+    assert out["heaviest organ"] == "MARROW"
+    assert out["heaviest load"] > out["budget"]
+    assert out["organ budget holds"] is False
+    # and a call that consulted no harm table raises rather than reading as a pass
+    with pytest.raises(ValueError):
+        M.survivable(Regimen("a regimen with no agents at all", ()))
