@@ -1767,3 +1767,40 @@ within a survival-time-derived band is not evidence about the agent.** Such a ba
 growth rate by construction, so any strong drug lands near its top. No confidence should be read from
 where an agent sits inside one. This line quotes no such percentile; the principle is recorded so that
 none is introduced.
+
+---
+
+## Eighteenth entry (2026-12-31) — two kinds of uncertainty sharing one draw axis (found, not fixed)
+
+**The burden prior is epistemic and the cure state is aleatory, and they are drawn on the same axis.**
+`nh.residual_burden_log10` says so in its own derivation: *"the prior is uniform on the logarithm,
+which is the uninformative choice for a quantity known only to within"* orders of magnitude, and its
+note calls it *"the dominant unknown in the clearing condition, and swept as such."* That is a
+statement of our ignorance about one number. `_not_cured_by_the_operation` is the opposite: a per-dog
+Bernoulli at each stratum's fitted plateau, which is how dogs genuinely differ.
+
+Both are drawn across the same `n`. So a share computed over that axis — "x% of draws clear" — is a
+blend of *how sure we are* and *how dogs differ*, and is neither a share of dogs nor a share of the
+parameter space. This line's record already names the same category error on another line ("the sweep
+share is epistemic; the gate needs an aleatory cure probability"), and it was not checked here.
+
+**What it does and does not currently affect.** The verdict is reported as a conjunction under rule
+12, with every cell open and no share load-bearing, so the headline is untouched. The *calibration*
+tests are affected: `mixed_recurrence` predicts a share over the mixed axis and compares it with an
+observed share of dogs (59.3% against 38.9–49.2%). So part of that residual disagreement is
+structural rather than the per-site seeding named as its cause.
+
+**Direction unknown, and said so rather than guessed.** Sweeping an epistemic burden across simulated
+dogs manufactures between-dog variation that may not exist; it could also suppress real variation if
+dogs differ by more than the prior's width. Signing it needs the two axes separated — an outer loop
+over the epistemic unknowns and an inner one over dogs — which is the code path that would have to
+change (`mammary_model.draw_shared` and every consumer of its `n`). Recorded as found and not fixed,
+because fixing it on the way past would change a calibration result without the separation being
+tested.
+
+**Axes enumerated from what is swept, not from what the record lists (from the spleen line).** Two
+explicit sweep constants exist: `INNATE_KAPPA_PRIOR` (0.27–1.50) and `IMMUNE_CAPACITY_LOG10` (5.0–8.0).
+Every other swept axis is a ledger range, drawn through `Input.draw()`, which is the whole ledger —
+so on this line "what is swept" and "what the record lists" are the same set by construction, and the
+spleen line's failure mode cannot occur in the same form. The dose-slope sweep is inside the toxicity
+module and is named in its own gate output.
