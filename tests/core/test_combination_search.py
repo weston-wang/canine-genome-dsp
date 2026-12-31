@@ -189,8 +189,11 @@ def test_per_escape_prescription_is_reproducible():
 def test_radiation_answers_six_of_seven_at_the_parenchyma():
     table = cs.PER_ESCAPE_OBTAINABLE[PARENCHYMA]
     by_radiation = [k for k, (agent, _) in table.items() if agent == "radiation"]
-    assert len(by_radiation) == 9
-    assert len(table) == 10
+    # Ten of eleven since the metabolic-dependency route joined the catalogue on 2026-12-31. The new
+    # row is answered by radiation like the other nine, because ionising radiation is indifferent to
+    # which dependency the cell has reverted.
+    assert len(by_radiation) == 10
+    assert len(table) == 11
 
 
 def test_radiation_is_antigen_indifferent_because_it_is_physical():
@@ -216,7 +219,7 @@ def test_the_persister_is_the_single_escape_where_the_parenchyma_collapses():
 
 def test_the_structural_hole_is_named_as_one_escape_and_one_mechanism_class():
     joined = " ".join(cs.THE_PERSISTER_IS_THE_STRUCTURAL_HOLE)
-    assert "NINE OF THE TEN" in joined
+    assert "TEN OF THE ELEVEN" in joined
     assert "FAILS ON EXACTLY ONE" in joined
     assert "BACKWARDS" in joined
 

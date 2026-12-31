@@ -202,7 +202,21 @@ PROFILES = {
         secondary_axis=Organ.SEIZURE, secondary_fraction=0.55),
     "anti-PD-1 (gilvetmab)": ToxicityProfile(
         Organ.IMMUNE_MEDIATED, 0.30, True, "immune-mediated adverse events",
-        source="JVIM 2026 PMID 42247661"),
+        source="JVIM 2026 PMID 42247661. SEE core/checkpoint_load.py: the per-organ rates pooled "
+               "from three canine studies of a ligand-blocking antibody move most of this load off "
+               "this axis and onto the liver, which is where the events actually landed.",
+        secondary_axis=Organ.HEPATIC, secondary_fraction=0.20),
+    "arginine depletion (pegylated arginine deiminase)": ToxicityProfile(
+        Organ.CNS_LOCAL, 0.25, True,
+        "no single dose-limiting organ was identified in the randomised comparison; the share here "
+        "is the measured effect on normal brain, which is the organ this programme cannot spare",
+        source="PMID 27584578, randomised phase 2: grade 3+ symptomatic events 11 of 44 against 4 "
+               "of 24 on best supportive care, so the excess attributable to the agent is about 8 "
+               "per cent, spread over immune-related, non-febrile neutropenia, gastrointestinal and "
+               "fatigue categories with no CNS event named. PMID 25775142: brain was one of only "
+               "three tissues whose fractional protein synthesis rate fell in treated mice, which is "
+               "why this axis is not zero. See core/metabolic.py.",
+        secondary_axis=Organ.MARROW, secondary_fraction=0.15),
     "niraparib (PARP)": ToxicityProfile(
         Organ.MARROW, 0.50, False,
         "thrombocytopenia and anaemia are the dose-limiting events; hypertension is the secondary "

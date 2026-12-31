@@ -24,7 +24,7 @@ def test_pruning_the_prior_improves_the_verdict_but_does_not_close_everything():
 def test_the_verdict_is_reported_as_discrete_routes_per_site():
     h = rv.headline(n=1500)
     for site, d in h["per_site"].items():
-        assert d["closed"] + d["open"] == 10, site
+        assert d["closed"] + d["open"] == 11, site
     assert "not a probability" in h["how_to_read_the_robustness"]
 
 
@@ -35,7 +35,7 @@ def test_every_route_closes_at_the_central_estimate():
 
 def test_the_oral_route_is_reported_the_same_way():
     rows = rv.report("oral, systemic (the current best programme)", n=1200)
-    assert len(rows) == 20
+    assert len(rows) == 22
     assert all(0.0 <= r.robustness <= 1.0 for r in rows)
 
 

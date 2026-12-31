@@ -255,6 +255,10 @@ PER_ESCAPE_OBTAINABLE = {
         "NF-kB-independence": ("radiation", 0.0173),
         "ferroptosis resistance (GPX4 up)": ("radiation", 0.0173),
         "autophagy-independence": ("radiation", 0.0173),
+        # Added 2026-12-31 with the metabolic-dependency axis. The route is covered by an agent
+        # ALREADY HERE, which is the point: a new escape row does not open a hole just by existing.
+        "metabolic dependency escape (citrulline recycling / ASS1 re-expression)":
+            ("radiation", 0.0173),
         "drug-tolerant persister": ("sulfasalazine (system xc-)", 0.0021),
     },
     LEPTOMENINGEAL: {
@@ -267,12 +271,14 @@ PER_ESCAPE_OBTAINABLE = {
         "NF-kB-independence": ("liposomal clodronate", 0.018),
         "ferroptosis resistance (GPX4 up)": ("liposomal clodronate", 0.018),
         "autophagy-independence": ("liposomal clodronate", 0.018),
+        "metabolic dependency escape (citrulline recycling / ASS1 re-expression)":
+            ("liposomal clodronate", 0.018),
         "drug-tolerant persister": ("liposomal clodronate", 0.018),
     },
 }
 
 THE_PERSISTER_IS_THE_STRUCTURAL_HOLE = (
-    "AT THE PARENCHYMA, RADIATION IS THE BEST OBTAINABLE ANSWER TO NINE OF THE TEN ESCAPES. Its "
+    "AT THE PARENCHYMA, RADIATION IS THE BEST OBTAINABLE ANSWER TO TEN OF THE ELEVEN ESCAPES. Its "
     "access is 1.0 by physics and it is ANTIGEN-INDIFFERENT by physics too -- ionising radiation "
     "does not care what the cell displays, so even antigen loss does not defeat it.",
     "IT FAILS ON EXACTLY ONE: THE DRUG-TOLERANT PERSISTER, because radiation is DIVISION-GATED. On "

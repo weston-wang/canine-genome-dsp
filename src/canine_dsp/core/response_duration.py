@@ -138,8 +138,10 @@ DURATION = {
 #: margin/day -> days to clear 1e9 cells. What a smaller margin costs in TIME.
 DURATION_BY_MARGIN = {0.0416: 498, 0.0300: 691, 0.0200: 1036, 0.0100: 2072, 0.0050: 4145}
 
-COMBINATION_COVERAGE = {"doubles_total": 45, "doubles_uncovered": 0,
-                        "triples_total": 120, "triples_uncovered": 0}
+#: Recounted 2026-12-31 when the metabolic-dependency route joined the catalogue: ten escapes gave
+#: 45 pairs and 120 triples, eleven give 55 and 165. Still nothing uncovered.
+COMBINATION_COVERAGE = {"doubles_total": 55, "doubles_uncovered": 0,
+                        "triples_total": 165, "triples_uncovered": 0}
 
 WHAT_DURABLE_MEANS_HERE = (
     "IF EVERY ASSUMPTION HELD, the answer is not a duration -- it is CURE, in roughly sixteen months, "

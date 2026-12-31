@@ -47,6 +47,42 @@ LIPOSOME_ACCESS = {PARENCHYMA: 0.01, LEPTOMENINGEAL: 0.30, LOCAL: 1.0}
 ANTIBODY_ACCESS = {PARENCHYMA: 0.001, LEPTOMENINGEAL: 0.01, LOCAL: 1.0}
 # a trafficking cell therapy crosses actively
 CELL_ACCESS = {PARENCHYMA: 0.50, LEPTOMENINGEAL: 0.50, LOCAL: 1.0}
+#: A PLASMA-ACTING SUBSTRATE DEPLETER. Added 2026-12-31 with the metabolic-dependency axis.
+#:
+#: This row exists because the acting species is not a molecule that has to arrive -- it is the
+#: ABSENCE of one that was already there. A pegylated enzyme stays in plasma and never crosses
+#: anything; the tumour sees a substrate that is no longer being delivered. So the barrier does not
+#: gate the mechanism, it gates the substrate's own resupply, which is the wrong way round for the
+#: tumour. Every other access number in this file is a fraction of a drug that got in; this one is
+#: a fraction of a depletion that propagated.
+#:
+#: 0.60 is NOT a guess. Two measurements bound it, in opposite directions:
+#:   * ADI-PEG 20 in mice depleted circulating arginine to <1 umol/L and REDUCED THE FRACTIONAL
+#:     PROTEIN SYNTHESIS RATE OF BRAIN, one of only three tissues that could not compensate, the
+#:     others being thymus and testicle (PMID 25775142). So the depletion reaches brain tissue and
+#:     has a measured functional consequence there. That is an effect measurement, not an inference.
+#:   * The same paper names why it is not 1.0: most tissues RECYCLE citrulline back to arginine
+#:     through ASS1/ASL, citrulline rises more than tenfold, and any residual recycling capacity in
+#:     the tumour blunts the depletion. That recycling IS the escape on this axis.
+#: Monotherapy against intracranial human GBM in vivo reduced growth and extended survival without
+#: any drug crossing the barrier (PMID 30546006), which is the efficacy end of the same claim.
+#: The 0.30-1.00 sweep in `metabolic.py` is what the verdict is actually read off.
+#:
+#: THE AGENT ITSELF IS DELIBERATELY NOT IN `agents_in`, and this is not an oversight. It was added
+#: there first, and the regression tests caught what that did: with an assumed potency of 0.10/day it
+#: became the best single agent for ten of the eleven escapes at BOTH sites, displacing every sourced
+#: agent, and cut the required potency multiplier at the invading edge from 9.35 to 2.56. Dropping
+#: the potency to 0.05 changed none of that, only the size of the windfall. One invented number was
+#: carrying the whole route list, which is the failure this file's docstring records for liposomal
+#: clodronate's access of 1.0.
+#:
+#: So it is handled the way MARIZOMIB is handled, and for the same reason: this catalogue holds
+#: agents whose kill rate can be DERIVED from a measured concentration and a measured potency, and
+#: marizomib is not in it either. An agent with no derivable rate lives in its own module with the
+#: question INVERTED -- what rate would it have to supply -- so that no headline moves on an
+#: assumption. `metabolic.py` does that. THE ESCAPE STAYS HERE, because a route the tumour can take
+#: is a row the programme must cover whether or not anything covers it.
+SUBSTRATE_DEPLETION_ACCESS = {PARENCHYMA: 0.60, LEPTOMENINGEAL: 0.60, LOCAL: 1.0}
 
 COMPARTMENTS = (PARENCHYMA, LEPTOMENINGEAL)
 
@@ -79,6 +115,18 @@ ESCAPES = (
                 "no free pass. UNMEASURED in canine HS."),
     Escape("autophagy-independence", Axis.AUTOPHAGY, Layer.RECEPTOR, 1e-9,
            note="Symmetric with the other axis-specific escapes. UNMEASURED in canine HS."),
+    Escape("metabolic dependency escape (citrulline recycling / ASS1 re-expression)",
+           Axis.METABOLIC_DEPENDENCY, Layer.RECEPTOR, 1e-7,
+           note="OBSERVED, NOT HYPOTHESISED, and the only axis-specific escape in this tuple with a "
+                "rebiopsy behind it: tumours rebiopsied at progression on arginine deprivation had "
+                "RE-EXPRESSED ASS1 (PMID 35466524). The seeding rate is set an order of magnitude "
+                "ABOVE the mutational escapes, at the persister rate, because the silencing being "
+                "reversed is EPIGENETIC -- CpG island methylation of ASS1 and ASL (PMID 23328665) -- "
+                "and losing a methylation mark is cheaper than acquiring a point mutation. That "
+                "choice works AGAINST the agent that covers this axis, which is the direction a "
+                "conservative model should err in. The same recycling is what lets most normal "
+                "tissues tolerate the depletion (PMID 25775142), so the escape and the therapeutic "
+                "index are one mechanism read twice."),
     Escape("drug-tolerant persister", Axis.CELL_CYCLE, Layer.RECEPTOR, 1e-7,
            requires_division=False,
            note="Survives by CEASING TO DIVIDE. Every division-gated agent has a margin of exactly "

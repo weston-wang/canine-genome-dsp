@@ -1,0 +1,77 @@
+"""The metabolic-dependency axis: the route, the enumerated class, and the honest verdict."""
+
+from canine_dsp.core import metabolic as mb
+from canine_dsp.core.catalogue import ESCAPES, PARENCHYMA
+from canine_dsp.core.regimen import Axis
+
+
+def test_the_route_exists_in_the_catalogue_on_its_own_axis():
+    e = next(e for e in ESCAPES if "metabolic dependency escape" in e.name)
+    assert e.axis is Axis.METABOLIC_DEPENDENCY
+    # Set at the persister rate, an order of magnitude above the mutational escapes, because the
+    # silencing being reversed is epigenetic. That choice works against the agent, not for it.
+    assert e.seeding_rate == 1e-7
+
+
+def test_the_axis_is_not_an_alias_for_ferroptosis_or_autophagy():
+    axes = {e.axis for e in ESCAPES}
+    assert Axis.METABOLIC_DEPENDENCY in axes
+    assert Axis.FERROPTOSIS in axes and Axis.AUTOPHAGY in axes
+    assert len({Axis.METABOLIC_DEPENDENCY, Axis.FERROPTOSIS, Axis.AUTOPHAGY}) == 3
+
+
+def test_the_class_is_enumerated_rather_than_asserted():
+    s = mb.screen_summary()
+    assert s["classes_enumerated"] >= 12
+    # Nothing passes all four filters, which is the honest answer and the reason the corner narrows
+    # rather than closes.
+    assert s["pass_all_four"] == 0
+    assert s["three_of_four"] >= 1
+    assert "arginine" in s["best"]
+    assert s["already_carried_elsewhere"] >= 2
+
+
+def test_every_screened_class_carries_a_reason():
+    for c in mb.METABOLIC_SCREEN:
+        assert len(c.verdict) > 40, c.name
+        assert 0 <= c.filters_met <= 4
+
+
+def test_the_named_corner_is_scored_three_of_four_not_four():
+    v = mb.against_the_named_corner()
+    assert v["met"] == 3 and v["of"] == 4
+    assert v["which_one_fails"] == "brain"
+    assert v["spares_brain"] is False
+    assert v["crosses_the_intact_barrier"] is True
+    assert "glutamine" in v["what_would_close_it"].lower()
+
+
+def test_the_new_route_does_not_open_a_hole_in_the_catalogue():
+    r = mb.does_the_new_route_open(PARENCHYMA)
+    assert r["covered_without_a_metabolic_agent"] is True
+    assert r["kill_against_it"] > 0.0
+    assert r["agents_found"]
+
+
+def test_the_swept_rate_is_reported_rather_than_a_constant():
+    s = mb.supplies_the_requirement(n=4_000)
+    assert mb.POTENCY_RANGE[0] * mb.ACCESS_RANGE[0] <= s["p05"] <= s["median_kill"] <= s["p95"]
+    assert 0.0 <= s["share_meeting_the_requirement"] <= 1.0
+    assert s["required_per_day"] == 0.054
+
+
+def test_the_agent_is_deliberately_absent_from_the_kill_rate_catalogue():
+    """It was added there first and the regression tests caught what one assumed number did."""
+    from canine_dsp.core import catalogue as cat
+
+    names = [a.name for a in cat.agents_in(PARENCHYMA)]
+    assert not any("arginine" in n for n in names)
+    # The access constant stays, with the reason recorded beside it.
+    assert cat.SUBSTRATE_DEPLETION_ACCESS[PARENCHYMA] == 0.60
+
+
+def test_the_languages_and_axes_searched_are_recorded():
+    joined = " ".join(mb.SEARCHED)
+    for lang in ("ENGLISH", "JAPANESE", "CHINESE", "KOREAN"):
+        assert lang in joined
+    assert "DELIVERY" in joined

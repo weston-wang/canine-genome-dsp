@@ -1,0 +1,280 @@
+"""The METABOLIC DEPENDENCY axis: the route this catalogue did not have.
+
+WHY THIS EXISTS
+
+A read-only comparison against the 22-disease platform's dossier for this organ found that nine of
+its ten enumerated routes map onto rows this line already carries, and one does not: metabolic
+dependency escape. The Spleen line found the identical gap independently and on its own evidence.
+Two lines missing the same route is a CATALOGUE-LEVEL OMISSION, not a one-line oversight, so this
+module enumerates the class rather than filing it under an adjacent axis.
+
+WHY IT IS NOT AN ADJACENCY TO FERROPTOSIS OR AUTOPHAGY
+
+Both are already in `Axis`, and the temptation is to call a metabolic dependency a flavour of one of
+them. It is not, and the difference turns out to be the whole point:
+
+    FERROPTOSIS is a death-execution dependency -- how the cell dies once it is pushed.
+    AUTOPHAGY is a recycling dependency -- how the cell survives on its own material.
+    A METABOLIC DEPENDENCY is a dependency on a SUBSTRATE THE CELL CANNOT MAKE FOR ITSELF.
+
+Only the third kind admits an agent that never has to arrive. If the tumour cannot synthesise a
+substrate, destroying that substrate in blood removes it from the tumour, and nothing crosses
+anything. Every other row in this line's screen was filtered on whether a drug reaches brain
+parenchyma behind an intact barrier. This row is not gated by that question, which is why filing it
+under an existing axis would have hidden the one thing it is good for.
+
+THE CORNER THIS SPEAKS TO
+
+Section 0i named the corner in full: the only mechanism that can cover the invading edge has its
+dose-limiting toxicity in the SAME ORGAN as the tumour, so closing it needs a thirteenth class --
+non-tubulin, crossing the intact barrier, dose-limiting in neither marrow, liver nor brain. Nothing
+in the 64-class candidate universe was that. The honest verdict on arginine depletion against that
+specification is THREE OF FOUR, not four of four, and this module says so.
+
+WHAT IS MEASURED AND WHAT IS ASSUMED
+
+  MEASURED  circulating arginine falls below 1 umol/L and citrulline rises more than tenfold, and
+            BRAIN is one of only three tissues whose fractional protein synthesis rate fell, the
+            others thymus and testicle, confirmed by ureido-[14C]citrulline incorporation
+            (PMID 25775142). So the depletion reaches brain tissue and has a functional consequence
+            there: an effect measurement, not an inference from a ratio.
+  MEASURED  monotherapy reduced intracranial growth of human glioblastoma in vivo and extended
+            survival, stated by its authors as proof of principle for a strategy that "does not
+            require BBB passage of drug" (PMID 30546006).
+  MEASURED  the escape: ASS1 RE-EXPRESSION in tumours rebiopsied at progression (PMID 35466524). The
+            silencing it reverses is CpG island methylation of ASS1 and ASL (PMID 23328665).
+  MEASURED  with radiation it eradicated orthotopic glioblastoma in an immune-competent model with
+            durable complete radiological and pathological response, IN AN ASS1-POSITIVE background
+            (PMID 35113813), so it is not gated by an ASS1 stain where radiation is present. This
+            line already includes radiation.
+  ASSUMED   the kill rate. No cytotoxic potency exists for any canine histiocytic line, and
+            auxotrophy is a depletion effect an IC50 describes badly. It is SWEPT here, and the agent
+            is deliberately absent from `catalogue.agents_in` for the reason recorded beside
+            `SUBSTRATE_DEPLETION_ACCESS`.
+
+WHAT IS UNSIGNED, AND LEFT UNSIGNED
+
+The radiation paper's mechanism has two arms: nitric-oxide-mediated peroxynitrite cytotoxicity, and
+repolarisation of glioma-associated macrophages and microglia from a protumour to an antitumour
+phenotype, with increased infiltration. The second arm cannot be carried over to a tumour whose cells
+ARE of the myeloid histiocytic lineage. Promoting myeloid infiltration and activation into a brain
+tumour made of activated myeloid cells has an ambiguous sign and could in principle supply survival
+signal. ONLY THE AUXOTROPHY ARM IS MODELLED. The immune arm is recorded and scored at zero.
+"""
+
+from __future__ import annotations
+
+import random
+from dataclasses import dataclass
+
+from .catalogue import GROWTH_PER_DAY, PARENCHYMA, SUBSTRATE_DEPLETION_ACCESS
+
+#: The rate section 0d established a non-tubulin mechanism must supply to flatten the potency
+#: unknown across the reachable resistance range.
+REQUIRED_PER_DAY = 0.054
+
+
+@dataclass(frozen=True)
+class MetabolicClass:
+    """One candidate metabolic dependency and the filter it meets or fails."""
+
+    name: str
+    substrate_dependency: bool   # filter 1: a substrate the cell cannot make, not a signalling node
+    reaches_brain: bool          # filter 2: the effect reaches parenchyma behind an intact barrier
+    organ_free: bool             # filter 3: limiting organ is not marrow, liver, or the brain
+    anchored: bool               # filter 4: a canine or cross-species anchor for the dependency
+    verdict: str
+
+    @property
+    def passes(self) -> bool:
+        return all((self.substrate_dependency, self.reaches_brain, self.organ_free, self.anchored))
+
+    @property
+    def filters_met(self) -> int:
+        return sum((self.substrate_dependency, self.reaches_brain, self.organ_free, self.anchored))
+
+
+#: EVERY metabolic dependency class considered, with the filter each one fails. Recorded so the
+#: negative results are auditable rather than asserted, exactly as the 12-class screen in
+#: `independent_mechanism` is.
+METABOLIC_SCREEN: tuple[MetabolicClass, ...] = (
+    MetabolicClass(
+        "arginine auxotrophy (pegylated arginine deiminase)", True, True, False, True,
+        "BEST IN CLASS, three filters of four. Non-tubulin; reaches brain WITHOUT CROSSING, with a "
+        "measured fall in brain fractional protein synthesis rate (PMID 25775142) and intracranial "
+        "monotherapy efficacy (PMID 30546006); spares marrow and liver on a RANDOMISED comparison "
+        "(PMID 27584578). FAILS filter 3 on the brain clause alone: its measured effect on normal "
+        "brain lands on the one organ this programme cannot spare."),
+    MetabolicClass(
+        "glutathione / redox depletion (parthenolide, DMAPT)", True, False, False, True,
+        "THE ONLY CLASS HERE WITH CANINE HISTIOCYTIC DATA: glutathione depletion, reactive oxygen "
+        "generation, dose-dependent apoptosis in canine histiocytic sarcoma lines, synergy with "
+        "standard-of-care agents and extended survival in a disseminated canine model "
+        "(PMID 38135509). Fails filter 2: no brain or spinal fluid concentration for parthenolide or "
+        "its clinical salt was found in any species. The best forward candidate on this axis IF a "
+        "brain level is ever published, and the reason the axis is worth keeping open."),
+    MetabolicClass(
+        "asparagine depletion (asparaginase)", True, True, False, False,
+        "Fails filters 3 and 4. Hepatic and pancreatic events are the class-limiting toxicity, and "
+        "the liver is the organ the programme of record already spends. No asparagine auxotrophy has "
+        "been shown in any histiocytic lineage; the dependency is a lymphoid one."),
+    MetabolicClass(
+        "glutamine / glutaminase (telaglenastat)", True, False, True, False,
+        "Fails filter 2 for a mechanistic reason worth keeping: BRAIN GLUTAMINE IS MADE LOCALLY. "
+        "Astrocytes resupply it through the glutamate-glutamine cycle, so depleting plasma glutamine "
+        "does not deplete brain glutamine, and the trick that makes arginine work does not transfer. "
+        "The inhibitor's own brain penetration is also poor."),
+    MetabolicClass(
+        "glucose transport (GLUT1 blockade)", True, True, False, False,
+        "Fails filter 3 in the worst possible way. GLUT1 is the brain's own obligatory glucose route, "
+        "so a plasma-level block starves normal brain FIRST. The organ overlap is total."),
+    MetabolicClass(
+        "oxidative phosphorylation, complex I (IACS-010759)", False, True, False, True,
+        "Fails filters 1 and 3. It inhibits an enzyme rather than removing a substrate, and its "
+        "dose-limiting toxicities are peripheral neuropathy and encephalopathy with lactic acidosis: "
+        "the nervous system, which is the tumour's own organ again."),
+    MetabolicClass(
+        "lactate export (MCT1, AZD3965)", False, False, False, True,
+        "Fails filters 1, 2 and 3. Retinal and cardiac events are the class-limiting toxicity."),
+    MetabolicClass(
+        "fatty-acid oxidation, CPT1 (etomoxir)", False, False, False, False,
+        "Fails on the liver, which the programme of record already spends: severe hepatotoxicity "
+        "stopped the clinical development of this class."),
+    MetabolicClass(
+        "NAD salvage, NAMPT (daporinad)", False, True, False, True,
+        "Fails filter 3. Thrombocytopenia and retinal toxicity lead the class, and thrombocytopenia "
+        "is on the marrow axis the cytotoxic arm already loads."),
+    MetabolicClass(
+        "polyamine synthesis, ODC (eflornithine)", False, True, False, True,
+        "Brain-penetrant and clinically used, but REDUNDANT WITH THE PASS: polyamine synthesis runs "
+        "through ornithine, which is downstream of arginine, so arginine depletion already removes "
+        "this flux. Its own limiting events are ototoxicity and myelosuppression."),
+    MetabolicClass(
+        "serine / glycine synthesis (PHGDH, SHMT2)", True, False, True, False,
+        "Fails filters 2 and 4: no clinical-stage agent, and no anchor in this lineage or a related "
+        "one."),
+    MetabolicClass(
+        "methionine restriction (methioninase)", True, True, True, False,
+        "Fails filter 4. No clinical agent; dietary restriction is not enforceable in a pet animal, "
+        "and no anchor exists for the dependency in this lineage."),
+    MetabolicClass(
+        "MTAP deletion, PRMT5 / MAT2A dependency", True, True, False, True,
+        "ALREADY CARRIED, under a different axis label, and gated by an immunostain that has never "
+        "been run. This is the metabolic dependency this line already had, filed as a reserve rather "
+        "than as an axis, and part of the reason the axis itself was missed. Fails filter 3 on "
+        "marrow; unchanged by this module."),
+    MetabolicClass(
+        "cholesterol / mevalonate (lipophilic statin)", False, True, True, False,
+        "ALREADY CARRIED in the candidate universe under the ferroptosis axis. Not re-counted here; "
+        "listed so the enumeration is complete rather than convenient."),
+)
+
+
+def screen_summary() -> dict:
+    """How the enumerated class came out, by filter."""
+    return {
+        "classes_enumerated": len(METABOLIC_SCREEN),
+        "pass_all_four": sum(1 for c in METABOLIC_SCREEN if c.passes),
+        "three_of_four": sum(1 for c in METABOLIC_SCREEN if c.filters_met == 3),
+        "best": max(METABOLIC_SCREEN, key=lambda c: c.filters_met).name,
+        "fail_on_brain_organ_overlap": sum(
+            1 for c in METABOLIC_SCREEN if not c.organ_free and c.reaches_brain),
+        "already_carried_elsewhere": sum(
+            1 for c in METABOLIC_SCREEN if "ALREADY CARRIED" in c.verdict),
+    }
+
+
+# --- what the agent is worth, with both assumed numbers swept -------------------------------------
+
+#: Access of the DEPLETION to parenchyma. Lower bound set by residual citrulline recycling in the
+#: tumour, upper bound by the depletion being essentially complete in plasma (<1 umol/L).
+ACCESS_RANGE = (0.30, 1.00)
+#: Kill rate at full depletion. The catalogue's cytotoxic-class value sits in the middle of this.
+POTENCY_RANGE = (0.05, 0.20)
+
+
+def kill_draw(rng: random.Random) -> float:
+    """One draw of the rate this agent supplies at the invading edge."""
+    return rng.uniform(*POTENCY_RANGE) * rng.uniform(*ACCESS_RANGE)
+
+
+def supplies_the_requirement(n: int = 40_000, seed: int = 31) -> dict:
+    """Share of the swept space in which the agent alone supplies what section 0d asked for."""
+    rng = random.Random(seed)
+    draws = sorted(kill_draw(rng) for _ in range(n))
+    return {
+        "required_per_day": REQUIRED_PER_DAY,
+        "growth_bar": GROWTH_PER_DAY,
+        "median_kill": draws[n // 2],
+        "p05": draws[int(0.05 * n)],
+        "p95": draws[int(0.95 * n)],
+        "share_meeting_the_requirement": sum(1 for d in draws if d >= REQUIRED_PER_DAY) / n,
+        "share_beating_the_growth_bar_alone": sum(1 for d in draws if d >= GROWTH_PER_DAY) / n,
+        "central_estimate": (sum(POTENCY_RANGE) / 2) * SUBSTRATE_DEPLETION_ACCESS[PARENCHYMA],
+    }
+
+
+def against_the_named_corner() -> dict:
+    """Section 0i's four-part specification, scored honestly."""
+    return {
+        "non_tubulin": True,
+        "crosses_the_intact_barrier": True,
+        "spares_marrow_and_liver": True,
+        "spares_brain": False,
+        "met": 3,
+        "of": 4,
+        "which_one_fails": "brain",
+        "why": (
+            "The specification asked for an agent dose-limiting in NEITHER marrow, liver NOR brain. "
+            "This one clears marrow and liver on a randomised comparison, and the trial named no "
+            "nervous-system event among its grade 3-or-worse categories, but the mouse data show a "
+            "real functional effect on normal brain. So the corner is NARROWED, not closed: the "
+            "agent removes the marrow and liver halves of the problem and leaves the brain half, "
+            "which is the half that was always binding."),
+        "what_would_close_it": (
+            "A substrate the tumour cannot make that normal brain also does not import from plasma. "
+            "Glutamine fails exactly this test and is the instructive negative: astrocytes resupply "
+            "brain glutamine locally, which protects normal brain but protects the tumour too, so "
+            "the property that would make it safe is the property that makes it useless."),
+    }
+
+
+def does_the_new_route_open(compartment: str = PARENCHYMA) -> dict:
+    """Does ADDING the metabolic escape row open a route the programme had closed?
+
+    A new escape is not free: it is a new row the programme has to cover. This asks whether the
+    agents already in the programme cover it, which is the test that decides whether the axis was a
+    real omission or a cosmetic one.
+    """
+    from . import catalogue as cat
+    from .regimen import Regimen
+
+    agents = {a.name: a for a in cat.agents_in(compartment)}
+    escape = next(e for e in cat.ESCAPES if "metabolic dependency escape" in e.name)
+    names = ["radiation", "liposomal clodronate", "anti-PD-1 (gilvetmab)", "lomustine (nitrosourea)"]
+    present = [agents[n] for n in names if n in agents]
+    reg = Regimen("agents already in the catalogue", present)
+    return {
+        "escape": escape.name,
+        "covered_without_a_metabolic_agent": reg.effective_kill_against(escape) > 0.0,
+        "kill_against_it": reg.effective_kill_against(escape),
+        "agents_found": [a.name for a in present],
+        "reading": (
+            "The new route is covered by agents already in the catalogue, because an agent is "
+            "defeated only by an escape ON ITS OWN AXIS and none of these sits on the metabolic one. "
+            "So adding the axis does NOT open a hole. What the axis adds is a candidate that is "
+            "neither tubulin-binding nor antigen-directed and does not have to cross the barrier."),
+    }
+
+
+SEARCHED = (
+    "Languages searched for this axis: ENGLISH, JAPANESE, CHINESE and KOREAN. The Japanese search "
+    "returned the Osaka organoid work establishing human histiocytic sarcoma organoids dependent on "
+    "SHH/YAP signalling and sensitive to vismodegib and verteporfin (PMID 41066014, October 2025), "
+    "which is NOT a metabolic dependency but IS a second dependency axis this catalogue does not "
+    "carry. It is recorded here rather than silently dropped, and is the next axis to enumerate.",
+    "Axes searched, per the project's standing instruction: mechanism class (fourteen enumerated "
+    "above), DELIVERY (the defining property of the best candidate -- a plasma-acting enzyme), dose "
+    "and schedule (weekly intramuscular, as in the randomised trial), and engineered constructs "
+    "(none needed; the candidate is clinical-stage).",
+)

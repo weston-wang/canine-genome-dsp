@@ -1380,6 +1380,150 @@ already on the record.
 
 ---
 
+## 0o. The axis the catalogue did not have, and the growth bar it depends on
+
+A read-only comparison against the 22-disease platform's dossier for this organ found that nine of
+its ten enumerated escape routes map onto rows already carried here, and one does not: **metabolic
+dependency escape**. The Spleen line found the identical gap independently and on its own evidence.
+Two lines missing the same route is a catalogue-level omission rather than a one-line oversight, so
+the class is enumerated here the way the tubulin-independent class was in section 0d.
+
+### Why it is not a flavour of ferroptosis or autophagy
+
+Both of those axes already exist, and filing a metabolic dependency under one of them would have
+hidden the only thing the axis is good for.
+
+* **Ferroptosis** is a *death-execution* dependency: how the cell dies once it is pushed.
+* **Autophagy** is a *recycling* dependency: how the cell survives on its own material.
+* **A metabolic dependency** is a dependency on a *substrate the cell cannot make for itself*.
+
+Only the third kind admits an agent that never has to arrive. If the tumour cannot synthesise a
+substrate, destroying that substrate in blood removes it from the tumour, and no molecule crosses
+anything. Every other row in this line's screens was filtered on whether a drug reaches brain
+parenchyma behind an intact barrier. This row is not gated by that question at all, which is the
+first genuinely different answer this line has found to its own central problem.
+
+### Fourteen classes screened, nothing passes all four filters
+
+The filters are: acts on a substrate the cell cannot make rather than on a signalling node; the
+effect reaches parenchyma behind an intact barrier; the limiting organ is not marrow, liver or the
+brain; and an anchor exists in dogs or across species.
+
+| Class | Filters met | Why |
+|---|---|---|
+| **Arginine auxotrophy, pegylated arginine deiminase** | **3 of 4** | Best in class. Fails only on the brain clause. |
+| Glutathione / redox depletion, parthenolide | 2 | **The only class with canine histiocytic data.** Fails on brain: no brain level published in any species. |
+| Asparagine depletion, asparaginase | 2 | Liver and pancreas; the dependency is lymphoid, not histiocytic. |
+| Glutamine / glutaminase | 2 | **Brain glutamine is made locally** by astrocytes, so plasma depletion does not reach it. |
+| Glucose transport, GLUT1 | 2 | GLUT1 is the brain's own obligatory glucose route. Total organ overlap. |
+| Oxidative phosphorylation, complex I | 2 | Not a substrate removal, and limiting in the nervous system. |
+| Polyamine synthesis, ODC | 2 | Redundant: ornithine is downstream of arginine. |
+| MTAP deletion to PRMT5 | 3 | **Already carried**, under a different label, gated by a stain never run. |
+| Six further classes | 0 to 3 | Recorded in `core/metabolic.py` with the filter each fails. |
+
+The instructive negative is **glutamine**. Astrocytes resupply brain glutamine through the
+glutamate-glutamine cycle, which protects normal brain from a plasma-level block, but protects the
+tumour too. *The property that would make it safe is the property that makes it useless.* That is
+the shape of what would close the remaining corner, and why nothing does.
+
+### The corner narrows rather than closes: three of four
+
+Section 0i specified what the last corner needs: non-tubulin, crosses the intact barrier,
+dose-limiting in neither marrow, liver nor brain. Arginine depletion scores **three of four**.
+
+* **Non-tubulin.** Yes.
+* **Crosses the intact barrier.** Yes, and not by crossing. Circulating arginine falls below
+  1 micromole per litre, citrulline rises more than tenfold, and **brain is one of only three
+  tissues whose fractional protein synthesis rate fell** in treated mice, the others being thymus
+  and testicle, confirmed by labelled-citrulline incorporation (PubMed, [PMID 25775142](https://doi.org/10.1371/journal.pone.0119801)).
+  Monotherapy reduced intracranial growth of human glioblastoma in vivo and extended survival, which
+  its authors state as proof of principle for a strategy that does not require passage of drug
+  across the barrier (PubMed, [PMID 30546006](https://doi.org/10.1038/s41419-018-1195-4)).
+* **Spares marrow and liver.** Yes, on the rarest kind of anchor in this whole line: a **randomised**
+  phase 2 with a best-supportive-care control arm (PubMed, [PMID 27584578](https://doi.org/10.1001/jamaoncol.2016.3049)),
+  so the load can be charged on the *excess over background* rather than on a crude rate. Hepatic
+  events were not among its grade 3-or-worse categories, which is a measurement and not an omission.
+* **Spares brain.** **No.** The same measured brain effect that proves the mechanism arrives is a
+  cost on local CNS tolerance, which the section-0m shadow prices identified as the only organ in
+  this programme with a non-zero price.
+
+So the agent removes the marrow and liver halves of the corner and leaves the brain half, which is
+the half that was always binding. That is progress on a corner that had none, and it is not closure.
+
+It is also **not gated by a stain**: with radiation it eradicated orthotopic glioblastoma in an
+immune-competent model in an *ASS1-positive* background (PubMed, [PMID 35113813](https://doi.org/10.1172/JCI142137)),
+and this line already includes radiation. One arm of that paper's mechanism is **left unsigned on
+purpose**: it repolarises glioma-associated macrophages and microglia and increases their
+infiltration, and in a tumour whose cells *are* of the myeloid histiocytic lineage that has an
+ambiguous sign. Only the auxotrophy arm is modelled.
+
+### The escape comes with the agent, and it is measured
+
+The route is not hypothetical. Tumours rebiopsied at progression on arginine deprivation had
+**re-expressed ASS1** (PubMed, [PMID 35466524](https://doi.org/10.1111/pcmr.13042)), and the
+silencing being reversed is CpG island methylation of ASS1 and ASL (PubMed,
+[PMID 23328665](https://doi.org/10.1038/cddis.2012.197)). Its seeding rate is therefore set an order
+of magnitude **above** the mutational escapes, at the persister rate, because losing a methylation
+mark is cheaper than acquiring a point mutation. That choice works against the agent, which is the
+direction a conservative model should err in. The same recycling is what lets most normal tissues
+tolerate the depletion, so the escape and the therapeutic index are one mechanism read twice.
+
+**Adding the route does not open a hole.** It is covered at both sites by agents already in the
+catalogue, because an agent is defeated only by an escape on its own axis. The count moves from ten
+routes to eleven and all eleven still close; the pair and triple counts move from 45 and 120 to 55
+and 165, with none uncovered.
+
+### What the regression tests caught, and why the agent is not in the kill catalogue
+
+The agent was first added to the kill-rate catalogue with an assumed potency of 0.10 per day. The
+recorded-value tests immediately showed what that did: it became **the best single agent for ten of
+the eleven escapes at both sites**, displacing every sourced agent, and cut the required potency
+multiplier at the invading edge from **9.35 to 2.56**. One invented number was carrying the whole
+route list. Halving the potency changed only the size of the windfall.
+
+That is precisely the failure the catalogue's own docstring records for liposomal clodronate's access
+of 1.0, so it is handled the way marizomib is handled and for the same reason: **this catalogue holds
+agents whose kill rate can be derived from a measured concentration and a measured potency, and
+marizomib is not in it either.** The agent now lives in `core/metabolic.py` with its rate swept from
+0.05 to 0.20 per day and its depletion access from 0.30 to 1.00, so no headline in this report moves
+on an assumption. The escape stays in the catalogue, because a route the tumour can take is a row the
+programme must cover whether or not anything covers it.
+
+Languages searched: **English, Japanese, Chinese and Korean.** The Japanese search returned Osaka
+work establishing human histiocytic sarcoma organoids dependent on **SHH and YAP** signalling and
+sensitive to vismodegib and verteporfin (PubMed,
+[PMID 41066014](https://doi.org/10.1007/s13577-025-01308-6), October 2025). That is not a metabolic
+dependency, but it *is* a second dependency axis this catalogue does not carry, and it is recorded as
+the next one to enumerate rather than quietly dropped.
+
+### The growth bar this line's hardest row depends on
+
+The same comparison surfaced a number that bears on the verdict rather than on the route list. The
+platform's computed path for this disease uses a growth bar of **0.19 per day**. This line uses
+**0.055 per day**. Both are kept visible here, with the reason they differ, because they are not in
+conflict and the difference is not cosmetic:
+
+> **0.055 per day** is derived from measured residual disease after surgery and radiation in a
+> **brain-primary** tumour. **0.19 per day** is for **untreated disseminated** disease. Treated
+> residual and untreated disseminated are different quantities, and each bar is right for its own
+> question.
+
+Re-running this line's own central-estimate margins at the other bar, with this line's own code:
+
+| Growth bar | Invading edge | Fluid | Edge at the 20-fold resistance ceiling |
+|---|---|---|---|
+| **0.055/day, this line** | +0.1490 | +0.1664 | **+0.0246, closes** |
+| 0.100/day | +0.1040 | +0.1214 | **−0.0204, OPENS** |
+| 0.190/day, the platform's | +0.0140 | +0.0314 | **−0.1104, OPENS** |
+
+The programme still closes at the central estimate even at the higher bar. But **the closure of the
+hardest row in the ledger, tubulin-side resistance at its reachable ceiling, depends on the bar being
+near 0.055 per day, and it opens at 0.10.** That dependency is stated here rather than left to be
+discovered later: if the growth bar is ever revised upward, that row is the first to go, and nothing
+else in the ledger is close behind it.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

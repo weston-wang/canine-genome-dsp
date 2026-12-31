@@ -250,7 +250,7 @@ def test_the_brain_site_ledger_reports_each_site_honestly():
 
     led = m.cns_site_ledger()
     csf, edge = led[LEPTOMENINGEAL], led[PARENCHYMA]
-    assert csf["closed_at_low"] == csf["closed_at_point"] == csf["n_routes"] == 10
+    assert csf["closed_at_low"] == csf["closed_at_point"] == csf["n_routes"] == 11
     assert edge["closed_at_point"] < edge["n_routes"]
     assert edge["closed_at_high"] == edge["n_routes"]
     assert edge["worst"]["low"] < 0 < edge["worst"]["high"]

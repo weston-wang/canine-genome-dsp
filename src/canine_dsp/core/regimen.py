@@ -77,6 +77,14 @@ class Axis(Enum):
     SURVIVAL_SIGNAL = "NF-kB survival signalling (position-independent, not division-gated)"
     FERROPTOSIS = "lipid-peroxide / GPX4 axis (position-independent, not division-gated)"
     AUTOPHAGY = "autophagy-lysosome dependence (position-independent, not division-gated)"
+    #: Added 2026-12-31. The platform branch enumerates a "metabolic dependency escape" route that
+    #: this catalogue had no axis for, and the Spleen line found the identical gap independently,
+    #: which makes it a catalogue-level omission rather than a one-line oversight. It is NOT an
+    #: adjacency to FERROPTOSIS or AUTOPHAGY: those are death-execution and recycling dependencies,
+    #: whereas this is a dependency on a SUBSTRATE the cell cannot make for itself. The distinction
+    #: is load-bearing, because the substrate kind admits an agent that never has to cross a
+    #: barrier -- deplete the substrate in blood and the tissue follows.
+    METABOLIC_DEPENDENCY = "substrate / nutrient auxotrophy (position-independent, not division-gated)"
     CYTOTOXIC = "DNA damage / mitotic (division-gated)"
     DELIVERY = "physical delivery (radiation, local)"
 
@@ -133,7 +141,8 @@ class Agent:
         An immune or delivery agent is indifferent to pathway position entirely.
         """
         if self.axis in (Axis.IMMUNE_EFFECTOR, Axis.DELIVERY, Axis.SURVIVAL_SIGNAL,
-                         Axis.FERROPTOSIS, Axis.AUTOPHAGY, Axis.CYTOTOXIC):
+                         Axis.FERROPTOSIS, Axis.AUTOPHAGY, Axis.METABOLIC_DEPENDENCY,
+                         Axis.CYTOTOXIC):
             # CYTOTOXIC belongs here: a DNA-damaging agent does not care which signalling lesion
             # the cell carries. Excluding it was an artefact that made metronomic chemotherapy look
             # useless against every pathway escape.
@@ -145,8 +154,8 @@ class Agent:
             # A survival-signal blocker is position-independent but NOT immune to an escape on its
             # own axis. Removing NF-kB dependence defeats it exactly as CSF1R-independence defeats a
             # CSF1R inhibitor, and the model must not hand it a free pass the others do not get.
-            if self.axis in (Axis.SURVIVAL_SIGNAL, Axis.FERROPTOSIS,
-                             Axis.AUTOPHAGY) and escape.axis is self.axis:
+            if self.axis in (Axis.SURVIVAL_SIGNAL, Axis.FERROPTOSIS, Axis.AUTOPHAGY,
+                             Axis.METABOLIC_DEPENDENCY) and escape.axis is self.axis:
                 return False
             return True
         if self.axis is not escape.axis:

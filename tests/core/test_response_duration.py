@@ -105,7 +105,7 @@ def test_the_naive_reaches_rule_reports_spurious_persister_holes():
     naive = [c for c in itertools.combinations(ESCAPES, 2)
              if sum(a.effective_kill for a in r.agents
                     if a.reaches(c[0]) and a.reaches(c[1])) - GROWTH_PER_DAY <= 0]
-    assert len(naive) == 9
+    assert len(naive) == 10
     assert all(any("persister" in e.name for e in c) for c in naive), \
         "every spurious hole was a persister pairing -- that pattern is what exposed the bug"
     assert rd.uncovered_combinations(PARENCHYMA, order=2) == []
