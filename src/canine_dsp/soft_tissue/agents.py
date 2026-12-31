@@ -353,8 +353,12 @@ _CATALOGUE: list[Agent] = [
           "YYYYYYYYY----------" + _X,
           (Harm(SKIN_AND_WOUND, INFLAMMATION, "electrochemotherapy_local_inflammation",
                 serious=False,
-                note="no severe burn, necrosis or dehiscence was reported in the series; the "
-                     "inflammation rate of the comparable local method is carried in its place"),),
+                note="the inflammation rate of the comparable local method is carried in its place"),
+           Harm(SKIN_AND_WOUND, WOUND_BREAKDOWN, "light_heat_severe_wound_event",
+                note="no severe burn, necrosis or dehiscence was reported in the series, which the "
+                     "model read as a zero until 2026-12-31. The transfer was being made on the "
+                     "MILD axis and not on the SEVERE one, in the direction that favoured the "
+                     "element; it is now charged the Jeffreys rate of its own 0 of 10"),),
           6, ("onoyama2014", "maruo2021"),
           "after an insufficient margin, 7 of 10 dogs had no recurrence over 238 to 1901 days; "
           "uncontrolled, from Japanese-language work",

@@ -1065,3 +1065,87 @@ def test_the_registry_condition_is_worth_less_than_the_cell_needs():
         "magnitude never had to be adjudicated")
     share = ev.figure("compartment_eligible_share")
     assert share.k / share.n < 0.5, "the ceiling is eligibility, not the neoadjuvant's strength"
+
+
+def test_a_missing_organ_key_raises_instead_of_reading_as_the_budget_holding():
+    """The one fault a wrong-value plant cannot catch: an organ that falls out of the budget.
+
+    A gate that reads its budget only when the key exists is a no-op waiting to happen, because
+    deleting or renaming the organ switches the gate off with every test still green. Here the
+    plant is a MISSING key, not a wrong value.
+    """
+    state = cl.State("III", cl.SCAR, cl.NO_ROOM)
+    course = tx.Course(rp.RECOMMENDED.for_state(state), {})
+    kept = ag.ORGANS
+    try:
+        ag.ORGANS = tuple(o for o in kept if o != ag.SKIN_AND_WOUND)
+        with pytest.raises(tx.OrganNotBudgeted):
+            tx.whole_course_load(course, np.random.default_rng(1), 50)
+    finally:
+        ag.ORGANS = kept
+    # and with the organ present it does not raise
+    loads = tx.whole_course_load(course, np.random.default_rng(1), 50)
+    assert ag.SKIN_AND_WOUND in loads
+
+
+def test_the_budget_is_a_raw_probability_against_one_in_three_with_no_cap_divisor():
+    """State the two numbers the verdict turns on, and that there is no second one hiding."""
+    assert tx.BUDGET == 0.33 and "one serious event in three" in tx.BUDGET_WHY
+    src = textwrap.dedent(inspect.getsource(tx.whole_course_load))
+    assert "1.0 - (1.0 - loads[h.organ]) * (1.0 - p)" in src, (
+        "the load is the chance of at least one serious event over the whole course, compared "
+        "against the budget directly; no load is divided by a cap at which an organ counts as "
+        "spent, so there is no more generous second number under the margins")
+    assert "/ BUDGET" not in inspect.getsource(tx) and "/BUDGET" not in inspect.getsource(tx)
+
+
+def test_the_only_element_that_removes_the_delay_dependence_spends_the_whole_wound_budget():
+    """The third reading exists, and what it costs.
+
+    The six closures that rest on a delay can be moved onto a proportion readout by the one local
+    adjuvant whose endpoint is a proportion and whose harm is not a wound breakdown measured in
+    two arms. It passes by less than a third of a percentage point, on a severe-harm figure with
+    ten dogs behind it, and it cuts the share of the space inside the budget by a quarter. Wes's
+    standing preference where margin trades against confidence is confidence, which is why it is
+    tabulated and not recommended.
+    """
+    with_it = dataclasses.replace(
+        rp.RECOMMENDED, elements=rp.RECOMMENDED.elements + ("light_heat_and_local_drug",))
+    assert cl.READOUT["light_heat_and_local_drug"] not in cl.WEAK_READOUTS
+    assert cl.closures_without_a_weak_readout(rp.RECOMMENDED)["closures_that_depend_on_it"] == 6
+    assert cl.closures_without_a_weak_readout(with_it)["closures_that_depend_on_it"] == 0
+    assert cl.holding_and_clearing(with_it)["clearing_closures"] == 9
+
+    state = cl.State("I", cl.INTACT, cl.ROOM_FOR_A_MARGIN)
+    r = tx.passes(tx.Course(with_it.for_state(state), {}), np.random.default_rng(7), 6000)
+    assert r["passes"], "it does pass, which is why it is a real alternative and not a dead end"
+    assert tx.BUDGET - r["worst_load"] < 0.01, (
+        "and it passes by under a percentage point, which is the whole of the trade")
+    bare = tx.passes(tx.Course(rp.RECOMMENDED.for_state(state), {}),
+                     np.random.default_rng(7), 6000)
+    assert (r["share_of_the_space_inside_the_budget"]
+            < 0.85 * bare["share_of_the_space_inside_the_budget"])
+    assert "light_heat_and_local_drug" not in rp.RECOMMENDED.elements
+
+
+def test_the_electrical_agent_cannot_be_re_derived_out_of_its_budget_problem():
+    """Why expressing its kill per unit exposure does not change the gate.
+
+    The quantity a concentration-against-potency derivation would reduce is the DRUG. The charge
+    that breaks the budget is a wound breakdown of a fresh operative bed, and the model carries no
+    systemic charge for the drug at all, so there is nothing on the drug axis to give back. The
+    pulses are both the harm and the delivery, so reducing them reduces the kill in step.
+    """
+    harms = [h for h in ag.agent("electrochemotherapy").harms]
+    assert all(h.organ == ag.SKIN_AND_WOUND for h in harms), (
+        "every charge it carries is local; there is no marrow, lung or other systemic charge that "
+        "a lower drug concentration could reduce")
+    assert "electrochemotherapy" not in tx.DOSE_SCALABLE
+    state = cl.State("III", cl.SCAR, cl.NO_ROOM)
+    bare = tx.passes(tx.Course(rp.RECOMMENDED.for_state(state), {}),
+                     np.random.default_rng(7), 4000)["worst_load"]
+    headroom = 1 - (1 - tx.BUDGET) / (1 - bare)
+    rate = ev.figure("electrochemotherapy_dehiscence")
+    assert rate.k / rate.n > 2.5 * headroom, (
+        "its measured dehiscence rate is about three times the headroom the wound has left, so it "
+        "is not a rounding question")

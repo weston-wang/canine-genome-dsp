@@ -680,6 +680,21 @@ _FIGURE_LIST = [
             "operation whose rate it borrows, so the spread runs from a fifth of that rate to all "
             "of it. No canine series reports the complication rate of an intra-operative extension "
             "separately, which is why this is derived rather than measured"),
+    _f("light_heat_severe_wound_event", "onoyama2014", k=0, n=10,
+       grade=DERIVED,
+       note="THE SEVERE AXIS OF THIS ELEMENT WAS UNCHARGED until 2026-12-31, and it was the only "
+            "local adjuvant in the catalogue with no serious harm entry at all. The series reports "
+            "no severe burn, necrosis or dehiscence, which the model read as a zero; a zero count is "
+            "not a zero rate. Derived as the Jeffreys posterior of 0 of 10 dogs: mean 0.045, 95th "
+            "percentile 0.171. That is the measurement in the compartment at issue, which is why it "
+            "is preferred to the transfer below. DIRECTION, stated because the alternative is a "
+            "cross-element transfer: the comparable local method in the same bed charges 3 of 22 "
+            "(0.136), and the two differ BOTH WAYS -- the electrical method adds muscle contraction "
+            "under the pulses, this one adds 3 to 21 repeated sessions at the same wound, and "
+            "repeated sessions push wound breakdown UP. Neither is shown milder, so 0.136 BOUNDS "
+            "this rate rather than replacing it, and both readings are reported. Note which way the "
+            "old absence ran: the element resting on the FEWEST dogs of this group, 10 against more "
+            "than 100 for the electrical method, was the one charged nothing"),
     _f("time_ratio_metronomic_on_local_failure", "elmslie2008", value=1.943, unit="ratio",
        grade=DERIVED,
        note="treated median not reached, predicted minimum 410 days, against 211 days in the "

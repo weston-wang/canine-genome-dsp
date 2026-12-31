@@ -36,7 +36,24 @@ compartment closes there, and no combination in the search closes either one**.
 **The gap this leaves, stated as what it is.** The catalogue is short of a local agent measured by a
 reduced PROPORTION rather than a longer time, and not short of dose. The one it has, the
 electric-pulse drug, takes the delay-dependent closures from six to none and cannot be paid for:
-0.407 against the 0.33 budget beside the rest, 0.406 if it replaces the tablets. Taken route by site
+0.404 against the 0.33 budget beside the rest, 0.405 if it replaces the tablets (re-read at the scar
+state on 2026-12-31; the earlier 0.407 and 0.406 were read at another state and are superseded).
+**A THIRD READING DOES EXIST, and it is tabulated rather than recommended.** One local adjuvant in
+the catalogue carries a proportion readout AND a wound charge small enough to fit: dye and light with
+heat and a drug into the bed. Adding it takes the clearing closures from 3 of 12 to **9 of 12** and
+the closures that rest on a delay from six to **none**. It is not recommended, and the reason is the
+price: it passes the budget at 0.327 against 0.330, by under a third of a percentage point, and it
+cuts the share of the swept space inside the budget from 43 per cent to 33. Its severe-harm rate has
+ten dogs behind it. Wes's standing preference where margin trades against confidence is confidence,
+so the programme above stands and this one sits beside it for him to overrule.
+
+**The two numbers every verdict here turns on, on the face of the record.** The threshold for a
+closed compartment is **0.038**, the 95th percentile of 0 recurrences in 49 dogs after a margin taken
+on purpose. The toxicity limit is **0.33, one serious event in three per organ over the whole
+course**, and there is **no second cap underneath it**: a load here is the raw probability of at
+least one serious event, compared against 0.33 directly, not a measured rate divided by some rate at
+which an organ counts as fully spent. A test asserts both, including that no load is divided by the
+budget anywhere in the module. Taken route by site
 no row is OPEN, and none is CLOSED at that state: every one of the 22 live rows has at least one
 mechanism that leaves it above the threshold, and the same mechanism decides most of them, tumour
 that has already travelled beyond the planned margin.
@@ -179,7 +196,7 @@ the unit the literature measures, and its growth rate matters only for when a fa
 ### The enumeration
 
 <!-- enumeration:begin -->
-Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 118 sources, 118 figures.
+Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 118 sources, 119 figures.
 
 #### Scope
 
@@ -1078,3 +1095,73 @@ a magnitude measured that way does not transfer. It is also not free: grade 1 an
 a significant fall in mean haematocrit, so its limiting organ is one this line budgets. Recorded in
 `report.SEARCHED_AND_LEFT_OUT` with that reasoning, which is an exclusion for a stated scientific
 reason and not for want of canine data.
+
+
+---
+
+## 2026-12-31, the six delay-dependent closures: a third reading, and why the pulses cannot buy it
+
+**36. THE BUDGET CAP WAS CHECKED AND THERE IS ONLY ONE NUMBER.** Another line found an organ axis
+counted as fully spent at 50 per cent while the project's instruction says one serious event in
+three, which puts the more generous of the two under every margin. **This line has no such divisor.**
+`toxicity.whole_course_load` compounds each element's measured rate into the chance of at least one
+serious event in that organ over the whole course, and `passes` compares that probability against
+`BUDGET = 0.33` directly. There is nothing to divide by and nothing to rename. Now pinned by a test
+that also asserts the budget is never used as a denominator.
+
+**37. EVERY GATE RE-READ AGAINST THE PROGRAMME AS IT STANDS, not as it stood earlier in the build.**
+The programme changed twice in one evening (the checkpoint antibody removed, the margin condition
+priced in), so the budget was re-read across all twelve states rather than at the state last
+reported. Worst load over all twelve is **0.2977 on skin and wound, at grade I with the mass in place
+and room for a margin** -- not at the hardest state, which is worth knowing, because the organ that
+binds is spent by the OPERATION and the operation is biggest where the tumour is still there. Passes.
+
+**38. WHAT BREAKS THE LOCAL BUDGET IS NOT THE DRUG, so expressing a kill per unit exposure cannot
+fix it.** The suggestion worth testing was to re-derive the electric-pulse agent from laboratory
+potency against the free drug level achievable in a dog, the way a systemic agent is derived, on the
+view that its budget problem might look different per unit exposure rather than per course. It does
+not, and the reason is mechanical rather than numerical. Decomposed at a scar state:
+
+| what spends the wound | serious rate | running total |
+|---|---|---|
+| the re-excision | 5/39 = 0.128 | 0.128 |
+| reading the bed during it | 5/39 = 0.128 (derived) | 0.240 |
+| full-course radiation | 3/56 = 0.054 | 0.281 |
+| everything else | | 0.298 |
+
+**The operation and the reading alone spend 0.240 of the 0.33 budget before any adjuvant is
+considered**, and the headroom left for any further local element is **0.046**. The electric-pulse
+agent's charge is a wound dehiscence of a fresh operative bed, 3 of 22 = 0.136, about **three times
+that headroom**; and the model carries **no systemic charge for the drug at all**, so there is
+nothing on the drug axis for a concentration-against-potency derivation to give back. Worse for the
+proposal: the pulses are both the harm and the delivery, so turning them down turns the kill down in
+step. The radiation half of the suggestion fails on the same table -- absorbed dose is indeed
+measured by construction, but radiation's own serious local rate, 0.054, is already above the 0.046
+of headroom, so a second course could not be added and an escalated one is charged on exactly the
+organ that binds. Both tabulated as tested and left out, with the arithmetic, rather than as
+untried.
+
+**39. THE SEVERE AXIS OF ONE LOCAL AGENT WAS UNCHARGED, and the absence ran in its favour.** Looking
+for a local adjuvant that fits under 0.046 turned up exactly one, and it fits because it carried **no
+serious harm entry at all**: dye and light with heat and a drug into the bed. Its series reports no
+severe burn, necrosis or dehiscence, which the model read as a zero. A zero count is not a zero rate,
+and the direction is the familiar one: **the element resting on the fewest dogs of this group, ten
+against more than a hundred for the electrical method, was the one charged nothing.** The transfer
+from the comparable local method was being made on the MILD axis and not on the SEVERE one. Now
+charged the Jeffreys posterior of its own 0 of 10 -- mean 0.045, 95th percentile 0.171 -- which is
+the measurement in the compartment at issue and so is preferred to the transfer. Under rule 15 the
+alternative is written out with its direction: the comparable method charges 0.136 and the two differ
+BOTH ways (the electrical method adds muscle contraction under the pulses, this one adds 3 to 21
+repeated sessions at the same wound, and repeated sessions push breakdown up), so neither is shown
+milder and 0.136 BOUNDS this rate rather than replacing it. **Both readings are reported: at its own
+rate the programme passes at 0.327; at the comparable method's rate it fails at 0.404 and is inside
+the budget in 9.6 per cent of the space.**
+
+**40. SO THE THIRD READING EXISTS AND IS TABULATED, NOT RECOMMENDED.** With that element added the
+clearing closures go from **3 of 12 to 9 of 12** and the closures resting on a delay from **six to
+none**; the holding count is unchanged at 9 of 12, so the two readings coincide for the first time.
+The cost is the whole of the remaining wound budget: 0.327 against 0.330, and the share of the swept
+space inside the budget falls from 43 per cent to 33. The deciding figure has ten dogs behind it.
+**Wes has said that where margin trades against confidence he takes confidence, which is what this
+is**, so the recommended programme is unchanged and this sits beside it as the alternative, with the
+trade stated, for him to overrule. The judgement is mine and it is reversible in one line of code.
