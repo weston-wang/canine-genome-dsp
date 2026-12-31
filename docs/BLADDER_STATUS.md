@@ -4,7 +4,14 @@ The disease is referred to by its organ label throughout this line, by the owner
 
 ## Current answer (read this first)
 
-**2026-12-31, fourth pass. The programme is unchanged and the count is now 422 of 561 with 32 open; the items behind
+**THE COUNT IS 422 OF 561 WITH 32 OPEN** (winner-takes-all, the reported reading; 436 with 18 open if
+the kills add). **438 and 450 are SUPERSEDED** and appear below only inside the dated items that
+found them — item 7 took 438 to 450 by scoring a wrongly-declined escape, and item 8 took 450 to 422
+by taking the arrest credit away from the two routes that defeat the arrest agent. Each item is left
+as written, because it records what that pass found; the count above is the one in force, and the
+code computes it.
+
+**2026-12-31, fourth pass. The programme is unchanged and the count is 422 of 561 with 32 open; the items behind
 them moved, three of them against the programme.** Newest first:
 
 0. **83% of the closed cells are HOLDS, not clears — and that is the biggest qualification on this
@@ -558,6 +565,23 @@ dog, because canine neutrophils carry the folate receptor.
    **no longer inert** — it closes the A5 row, gaining 14 cells at 0.0146/day, which is exactly the
    per-dog cut's target-positive concentrated rate, so B.15's derivation has stopped being a number
    with nothing to decide. `failing()` is now **6**. See B.25.
+9. **THE GATE WAS READING THE HOLDING FIGURE AT TEN YEARS, and the answer to the ten-year question
+   changes.** The closure count says an agent beats growth *while it is being given*. That is the
+   right figure at thirty days, where a dog whose tumour is held is alive, and the wrong one at ten
+   years, because the toxicity budget forces every course to stop and a held tumour resumes when it
+   does. `conjunction_over_time` already said so — **this programme closes NOTHING from day 149, the
+   day the arrest agent stops** — and the survival gate went on passing the whole-course closure
+   share flat to all seven curve points including day 3650. Corrected, the control holds to day 149,
+   then decays over the **589 days** the tumour needs to regrow the 2.47 logs the course removed, and
+   is **zero from day 1095**. Read through the live scoring path the net runs **+0.008, +0.027,
+   +0.052, +0.084, +0.086, +0.095, +0.032** at 30, 90, 180, 365, 540, 1095 and 3650 days, against
+   **+0.008, +0.028, +0.058, +0.141, +0.221, +0.373, +0.296** on the flat control it replaces — so
+   the correction costs almost nothing in the first six months and removes **three quarters of the
+   three-year figure**. **And the whole of what is left at ten years is the stent, not tumour
+   control**: with the obstruction relief removed the ten-year net is **−0.00009**, and "ahead of
+   standard care everywhere" becomes false. So the honest ten-year statement is that this programme does not deliver ten-year disease
+   control — it buys one to two good years, and what remains at ten is a device preventing death by
+   blockage while the tumour returns on schedule. See B.27.
 
 ## Record (append-only, newest at the end)
 
@@ -1519,3 +1543,65 @@ model must reproduce at about 1.4 log10 because the smallest mass these trials m
 and 13 of 21 dogs on electrochemotherapy had one. Sweeps here should be bounded by what still
 reproduces that, rather than run to their stated ends. **Not yet applied**, and named as the next
 thing to do rather than claimed: the register's remaining sweeps have not been re-run against it.
+
+## B.27 Each horizon must take the figure that belongs to it (2026-12-31)
+
+**The owner's ruling, which is what makes this the question.** Asked whether the lesser horizons
+would do, Wes: *"no all of those hold, i believe these diseases are part of the reason why dogs dont
+live longer, so 10 years is an important hold"*. Ten years means ten years alive. So the figure the
+gate reads at ten years has to be the figure that belongs to ten years.
+
+**It was not.** `bladder_programme.score` computed `closed_share` from the closure table and passed
+it to `survival_curve` as one `local_control` and one `systemic_control` for **all seven curve
+points, day 30 to day 3650**. The closure count is a HOLDING figure. On this line that is the extreme
+case: **346 of the 422 closed cells close only because the arrest term lowered the bar 8.3-fold**,
+and an arrest is the purest instance of something that stops working the moment dosing ends. The
+model had already said this in the plainest terms — `conjunction_over_time` reports **0 closed and
+399 open from day 149**, the day the arrest agent stops, and `closed_in_every_epoch: 0`. The gate
+never read it.
+
+**What replaces it, derived rather than assumed** (`net_survival.control_at_each_horizon`): the
+control is the closure share while the agents that close anything are still being given; after that
+the tumour regrows from what the course removed, at the **unarrested** rate, so the control decays
+over exactly `logs_removed x ln(10) / growth` = **2.47 x 2.303 / 0.00965 = 589 days**; and nothing is
+credited past day **738**, because by then the tumour is back at the burden it started from. A
+*cleared* cell would keep its control permanently, and the clearing count here is zero, so no
+permanent term is added.
+
+Read through the live scoring path (closure share 0.9604 at the kills-add reading, holds to day
+149, regrowth 541 days), the cost of the correction is this:
+
+| day | share of the closure credited | net, flat control | net, per horizon |
+|---|---|---|---|
+| 30 | 1.00 | +0.0077 | **+0.0073** |
+| 90 | 1.00 | +0.0283 | **+0.0273** |
+| 180 | 0.94 | +0.0579 | **+0.0517** |
+| 365 | 0.60 | +0.1406 | **+0.0836** |
+| 540 | 0.28 | +0.2208 | **+0.0861** |
+| 1095 | **zero** | +0.3732 | **+0.0946** |
+| 3650 | **zero** | +0.2962 | **+0.0323** |
+
+The correction costs little in the first six months and takes **three quarters of the three-year
+figure away** (+0.37 to +0.09). Every number in this table is recomputed by the test beside it; none
+is stored.
+
+**And the residue at ten years is not tumour control at all.** With the control at zero from day
+1095, the programme is still ahead at 1095 and 3650 — because `obstruction_relief` was also being
+passed flat, and a stent is credited with removing 80% of the death-by-blockage hazard for as long
+as the curve runs. Separated, through the live path: **+0.0323 at ten years with the stent and
+−0.00009 without it.** The stent carries **100%** of the ten-year advantage, and without it "ahead of
+standard care everywhere" is false. `score()` now returns `net_at_ten_years_without_the_stent`
+beside the headline, so the two can never again be reported as one number.
+
+That flat credit is defensible in a way the arrest credit is not — a stent is a device that stays in
+place, so unlike a drug course it does not stop when the budget runs out. But it must be named for
+what it is. **The honest ten-year statement for this line: the programme does not deliver ten-year
+disease control. It buys one to two good years — ahead by 17 points at one year and eighteen months
+— and what is left at ten years is a device preventing one mode of death while the tumour returns on
+schedule.** That is the answer to the owner's bar, and it is a no.
+
+**Not yet done, and named rather than claimed:** the stent's own flat credit deserves the same
+treatment this entry gave the arrest term, since a stent is replaced and re-placed at a procedural
+risk the budget has already spent; and the comparator arm is all-cause survival, which the owner has
+ruled must not be used to cap what a cure is worth, so the non-tumour hazard term wants re-reading
+against disease-specific survival. Both are on the record for when the hold lifts.

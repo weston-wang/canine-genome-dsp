@@ -289,8 +289,15 @@ def score(programme: dict[str, float], cache: dict, q: float = C.WINNER_TAKES_AL
     # stopped, which is the one a ten-year question is decided in.
     epochs = C.conjunction_over_time(programme, st, days, cache=cache, q=q)
     closed_share = table["closed"] / max(1, table["closed"] + table["open"])
+    # THE CONTROL IS PER HORIZON. closed_share is a HOLDING figure -- an agent beats growth while it
+    # is given -- and passing it flat to every curve point credited a hold at ten years, when the
+    # epoch table above already says this programme closes NOTHING from the day the arrest agent
+    # stops. The per-horizon figures hold the share while those agents run, decay it over the time
+    # the tumour needs to regrow what the course removed, and credit nothing after that. See B.27.
+    horizons = N.control_at_each_horizon(programme, st, days)
     curve = N.survival_curve(local_control=min(0.95, closed_share),
                              systemic_control=min(0.95, closed_share * 0.8),
+                             per_point=horizons["per_point"],
                              episodes=_episodes(programme),
                              stricture_risk=(TOX.radiation_late_harm(_rb, n=2000)["median"]
                                              if (_rb := _radiation_bed3(programme)) else 0.0),
@@ -298,6 +305,18 @@ def score(programme: dict[str, float], cache: dict, q: float = C.WINNER_TAKES_AL
     return {"programme": programme, "open": table["open"], "closed": table["closed"],
             "survives": tox["survives_at_the_90th"], "worst_organ": tox["worst_organ"],
             "worst_p90": tox["worst_p90"], "ahead_everywhere": curve["ahead_everywhere"],
+            "control_by_horizon": horizons,
+            "curve_points": curve["points"],
+            # B.27: the ten-year column is carried ENTIRELY by the stent, not by tumour control.
+            # With the control at zero from day 1095 the programme is still ahead, because the
+            # obstruction relief is credited flat -- defensibly, since a device stays in place when
+            # a drug course stops -- so the two are reported apart and never as one number.
+            "net_at_ten_years_without_the_stent": N.survival_curve(
+                local_control=min(0.95, closed_share),
+                systemic_control=min(0.95, closed_share * 0.8),
+                per_point=horizons["per_point"], episodes=_episodes(programme),
+                obstruction_relief=0.0, n=max(400, n // 3),
+            )["points"][max(N.CURVE_POINTS)]["net_median"],
             "logs_removed": clear["best_cell_logs_removed"],
             "logs_needed": (clear["logs_needed_low"], clear["logs_needed_high"]),
             "clears_at_the_low_burden": clear["cells_that_clear_at_the_low_burden"],
@@ -574,7 +593,16 @@ def the_reported_programme(n: int = 4_000) -> dict:
             "ahead_of_standard_care_everywhere": s["ahead_everywhere"],
             "worst_point_on_the_curve_days": s["worst_curve_point"],
             "net_at_that_point": round(s["worst_net"], 4),
-            "passes_both_gates": s["passes_both_gates"]}
+            "passes_both_gates": s["passes_both_gates"],
+            # B.27: the CONTROL used at each curve point. The closure count is a HOLDING figure --
+            # it says an agent beats growth WHILE GIVEN -- so passing one share to every point
+            # credits a hold at ten years, when the toxicity budget forces the course to stop and
+            # conjunction_over_time already reports this programme closing nothing from day 149.
+            # Carried here and not only inside score(), because this is the function the documents
+            # and the flow page read: leaving it in score() alone was B.26's defect in a new place.
+            "control_by_horizon": s["control_by_horizon"],
+            "net_at_each_point": {t: round(v["net_median"], 4)
+                                  for t, v in s["curve_points"].items()}}
 
 
 def validate(n: int = 1_200) -> dict:

@@ -136,7 +136,8 @@ def paid_by(t: float, episodes: dict[str, tuple[int, float]], n: int = 50_000,
 def survival_curve(local_control: float, systemic_control: float,
                    episodes: dict[str, tuple[int, float]] | None = None,
                    stricture_risk: float = 0.0, obstruction_relief: float = 0.0,
-                   n: int = 50_000, seed: int = 37) -> dict:
+                   n: int = 50_000, seed: int = 37,
+                   per_point: dict | None = None) -> dict:
     """The whole curve under a programme, against the comparator at the same points.
 
     local_control and systemic_control are the shares of the local and distant death hazards the
@@ -147,6 +148,14 @@ def survival_curve(local_control: float, systemic_control: float,
     episodes = episodes or {}
     rows = {}
     for t in CURVE_POINTS:
+        # EACH HORIZON TAKES THE FIGURE THAT BELONGS TO IT. per_point, when given, carries the
+        # control the programme still has AT THAT HORIZON -- the closure share while the agents that
+        # close anything are still being given, then decaying as the tumour regrows from what the
+        # course removed, and nothing once it is back where it began. Passing one figure for every
+        # point credits a HOLDING result at ten years, and a hold ends when dosing does. See B.27.
+        at_t = (per_point or {}).get(t)
+        local_control = at_t["local_control"] if at_t else local_control
+        systemic_control = at_t["systemic_control"] if at_t else systemic_control
         paid = paid_by(t, episodes, n=n, seed=seed)
         block = _cause_cdf("blocked outflow", t, min(1.0, local_control + obstruction_relief
                                                      * (1.0 - local_control)))
@@ -165,8 +174,81 @@ def survival_curve(local_control: float, systemic_control: float,
             "worst_net": worst[1]["net_median"],
             "ahead_everywhere": all(v["net_median"] > 0 for v in rows.values()),
             "local_control": local_control, "systemic_control": systemic_control,
+            "control_is_per_horizon": per_point is not None,
             "stricture_risk": stricture_risk, "obstruction_relief": obstruction_relief,
             "episodes": {k: v for k, v in episodes.items()}}
+
+
+def control_at_each_horizon(programme: dict[str, float] | None = None,
+                            st=None, days: dict[str, float] | None = None,
+                            n: int = 1_500) -> dict:
+    """The share of the death hazard the programme removes AT EACH HORIZON, not one figure for all.
+
+    EACH HORIZON MUST TAKE THE FIGURE THAT BELONGS TO IT. The closure count is a HOLDING figure: it
+    says an agent beats growth while it is being given. That is the right number at thirty days,
+    where a dog whose tumour is held is alive. It is the wrong number at ten years, because the
+    toxicity budget forces every course to stop (no_agent_can_hold_for_ten_years) and a held tumour
+    resumes when it does. This line is the extreme case: most of its closed cells close only because
+    an arrest term lowered the bar, and an arrest is the purest instance of something that stops
+    working the moment dosing ends -- conjunction_over_time already reports that the programme
+    closes NOTHING from the day the arrest agent stops, and the survival gate went on reading the
+    whole-course closure share at every point including day 3650.
+
+    What replaces it is derived, not assumed. While the arrest agent runs the control is the closure
+    share. After it stops the tumour regrows from what the course removed, at the unarrested growth
+    rate, so the control decays over exactly the time it takes to return to the burden it started
+    from: logs_removed x ln(10) / growth. Nothing is credited past that, because by then the tumour
+    is back where it began. A cell that CLEARED would keep its control for good, and the clearing
+    count on this catalogue is zero, so no permanent term is added.
+    """
+    from . import bladder_closure as C
+    from . import bladder_programme as P
+    from . import bladder_sites as SI
+    programme = programme or P.REPORTED_PROGRAMME
+    days = days or P.DEFAULT_DAYS
+    st = st or C.State(SI.Sex.MALE, True, True, False, True, True)
+    over_time = C.conjunction_over_time(programme, st, days)
+    epochs = over_time["epochs"] if "epochs" in over_time else over_time.get("per_epoch", [])
+    # The last day on which the programme still closes anything at all.
+    holds_until = 0.0
+    scored = 0
+    for e in epochs:
+        if e["closed"] > 0:
+            holds_until = max(holds_until, float(e["to_day"]))
+            scored = max(scored, e["closed"] + e["open"])
+    base = C.conjunction(programme, st)
+    share = base["closed"] / (base["closed"] + base["open"]) if base["closed"] else 0.0
+    cleared = C.clears_the_burden(programme, st, days)
+    logs = cleared["best_cell_logs_removed"]
+    import math
+    from . import bladder_kinetics as K
+    unarrested = K.growth_prior(n=n)["median_per_day"]
+    regrowth_days = logs * math.log(10.0) / unarrested if unarrested > 0 else 0.0
+    per_point = {}
+    for t in CURVE_POINTS:
+        if t <= holds_until:
+            frac = 1.0
+            why = "every agent that closes anything is still being given"
+        elif t >= holds_until + regrowth_days:
+            frac = 0.0
+            why = ("the tumour has regrown to the burden it started from, so the course buys no "
+                   "control at this horizon")
+        else:
+            frac = 1.0 - (t - holds_until) / regrowth_days
+            why = "regrowing from what the course removed, at the unarrested rate"
+        per_point[t] = {"fraction_of_the_closure_share": round(frac, 4),
+                        "local_control": round(min(0.95, share) * frac, 4),
+                        "systemic_control": round(min(0.95, share * 0.8) * frac, 4),
+                        "why": why}
+    return {"closure_share": round(share, 4),
+            "holds_until_day": holds_until,
+            "logs_removed": logs,
+            "unarrested_growth_per_day": round(unarrested, 5),
+            "regrowth_days": round(regrowth_days, 1),
+            "control_is_gone_by_day": round(holds_until + regrowth_days, 1),
+            "cleared_cells_that_would_keep_their_control": cleared[
+                "cells_that_clear_at_the_low_burden"],
+            "per_point": per_point}
 
 
 def the_gate_bites(n: int = 20_000) -> dict:

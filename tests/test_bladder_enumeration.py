@@ -1426,3 +1426,58 @@ def test_the_endpoint_table_is_in_the_clearance_path_and_the_gate_responds():
         "the gate does not respond to the endpoint table, so the table is not in the live path")
     assert C.clears_the_burden(P.REPORTED_PROGRAMME, st, P.DEFAULT_DAYS)[
         "clearing_is_forbidden_by_the_endpoint"] is True, "the table was not restored"
+
+
+def test_the_survival_gate_reads_a_per_horizon_control_and_not_the_holding_figure():
+    """EACH HORIZON MUST TAKE THE FIGURE THAT BELONGS TO IT.
+
+    The closure count says an agent beats growth WHILE GIVEN. Passing it flat to day 3650 credits a
+    hold at ten years, when the toxicity budget forces the course to stop and conjunction_over_time
+    already reports this programme closing nothing from the day the arrest agent stops. This fails
+    if the control ever stops varying with the horizon, or if anything is credited after the tumour
+    has regrown what the course removed.
+    """
+    from canine_dsp import bladder_net_survival as N, bladder_programme as P
+    got = N.control_at_each_horizon()
+    assert got["holds_until_day"] > 0, "the programme must close something while its agents run"
+    assert got["regrowth_days"] > 0 and got["cleared_cells_that_would_keep_their_control"] == 0, (
+        "a cleared cell would keep its control permanently; there are none here, so the decay is the"
+        " whole story")
+    per = got["per_point"]
+    early = per[min(per)]["local_control"]
+    late = per[max(per)]["local_control"]
+    assert early > 0.0, "the programme must have control at the earliest horizon"
+    assert late == 0.0, (
+        f"control at day {max(per):.0f} is {late}, so a HOLDING figure is still being credited at a "
+        f"horizon the course cannot reach")
+    assert per[1095.0]["local_control"] == 0.0, "nothing is credited past the regrowth window"
+    # and the live verdict path must be the thing that reads it
+    out = P.the_reported_programme(n=800)
+    assert "control_by_horizon" in out, (
+        "the per-horizon control is not in the reported verdict, so it is a reporter beside the "
+        "path rather than the path itself -- the defect of B.26 in a new place")
+    assert out["control_by_horizon"]["per_point"][3650.0]["local_control"] == 0.0
+
+
+def test_the_ten_year_advantage_is_the_stent_and_not_tumour_control():
+    """Named rather than left implicit: with the control at zero from day 1095 the programme is
+    still ahead, and the whole of that is a device removing one mode of death.
+
+    A stent is defensibly credited after the drugs stop, because it stays in place; an arrest term
+    is not. The point of this test is that the two are never again reported as one number.
+    """
+    from canine_dsp import bladder_net_survival as N, bladder_programme as P
+    hz = N.control_at_each_horizon()
+    ep = P._episodes(P.REPORTED_PROGRAMME)
+    with_stent = N.survival_curve(0.93, 0.744, per_point=hz["per_point"], episodes=ep,
+                                  obstruction_relief=0.8, n=8_000)
+    without = N.survival_curve(0.93, 0.744, per_point=hz["per_point"], episodes=ep,
+                               obstruction_relief=0.0, n=8_000)
+    ten = max(N.CURVE_POINTS)
+    assert with_stent["points"][ten]["net_median"] > 0.0
+    assert without["points"][ten]["net_median"] <= 0.0, (
+        "the ten-year advantage is no longer carried entirely by the obstruction relief; B.27 says "
+        "it is, and the record must be re-read if that changes")
+    assert without["ahead_everywhere"] is False, (
+        "without the stent the programme must NOT be ahead at every point -- if it is, tumour "
+        "control is reaching ten years and the ten-year verdict changes")
