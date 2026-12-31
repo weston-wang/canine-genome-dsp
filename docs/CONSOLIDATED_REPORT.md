@@ -12,29 +12,70 @@ bounded target.
 **Question.** Can a therapy hold for ten or more years against every mechanism and every escape
 route, at every site the disease occupies?
 
-**Answer, as it stands on 31 December 2026: every site and every route this line enumerates is
-closed, with the toxicity budget on, the procedures charged, and the net-survival gate passing
-against standard of care.** Nine anatomical sites carry three distinct marks, seven closed by
-arithmetic, one not applicable under the patient model and one not shown to be occupied by this
-disease. The programme of record is obtainable for a dog today. What is **not** closed is a second
-primary of a different genotype from the first, which is a surveillance problem rather than a drug
-problem, and it is named as the one open item.
+**Answer, as it stands late on 31 December 2026: the brain compartment closes at low resistance, every
+site but one closes for a dog that responds to the standard drug at a reduced dose, and bone marrow as
+a tumour site is OPEN.** This replaces the answer given earlier the same day, quoted beneath, and one
+measured number is the whole reason. The proteasome inhibitor that carried the margin at every site
+beyond the first resistance fold binds its target irreversibly, and this model took that as the end of
+the argument: occupancy falls only as the cell remakes the target, and no half-life for that had been
+sourced, so it was swept from 0.5 to 3 days. It is measured at **1.9 to 4.0 hours** — activity recovers
+from a one-hour pulse immediately and plateaus by eight hours (PMID 38619391) — which is three to
+thirty-seven times faster than the sweep, all of it in the direction that flattered the drug. Its kill
+falls from 0.100 to about 0.020 per day. Closes-and-survivable goes from 80.4% of the space to 33.5%,
+and the ledger from one open route to four.
+
+The cell does not unbind the inhibitor; it **builds new proteasome**, and under inhibition it can build
+faster, through Nrf1/NFE2L1 activated by the DDI2 protease (PMIDs 24864455, 26017155). The authors of
+the recovery measurement give exactly this as the reason a drug with robust activity against
+continuously treated cell lines is clinically active only in myeloma and mantle cell lymphoma. This is
+a treatment failing **with its target fully displayed and permanently bound**, which is the family of
+escape the catalogue was missing, because the catalogue was built by walking the drug classes.
+
+**A denser schedule cannot pay for it**, and that is computed here rather than left as a caveat: priced
+through the same probit this line uses to come down from a full dose, run upwards on dose intensity, a
+twice-weekly schedule puts grade 3/4 nervous-system events at 77% and psychiatric events at 57%, with
+no draw inside the budget and the drug charged alone. Its dose-limiting organ is the brain it would be
+pushed into.
+
+**What pays is lomustine at a reduced dose**, whose kill is now derived from the only efficacy figure on
+this line measured in this disease in dogs — an objective response in 46% of 59 dogs (PMID 17338159) —
+rather than swept flat from zero. Response is a state of the **dog**, not of the parameter space, so
+every site is now reported in both states: a dog that responds closes every site but the marrow; a dog
+that does not needs the recovery half-life stretched about 2.6-fold, which a translation or mTORC1
+block can supply (recovery was completely blocked by cycloheximide in that same experiment), closing
+99% of the stated prior at fourfold resistance and 18% at tenfold.
+
+**Bone marrow as a tumour site is open and is the only one.** It has the highest bar of the nine sites
+and it is the one place lomustine cannot be given, marrow being its own dose-limiting organ, so there
+the efficacy gate and the toxicity gate read the same tissue. It closes in 62% to 100% of the one
+remaining candidate's stated potency prior, but that potency has never been measured in a canine
+histiocytic cell and this line does not close a route on an assumed kill rate.
+
+> **Superseded, earlier on 31 December 2026.** The answer below rested on the unsourced half-life.
+>
+> **Answer, as it stands on 31 December 2026: every site and every route this line enumerates is
+> closed, with the toxicity budget on, the procedures charged, and the net-survival gate passing
+> against standard of care.** Nine anatomical sites carry three distinct marks, seven closed by
+> arithmetic, one not applicable under the patient model and one not shown to be occupied by this
+> disease. The programme of record is obtainable for a dog today. What is **not** closed is a second
+> primary of a different genotype from the first, which is a surveillance problem rather than a drug
+> problem, and it is named as the one open item.
 
 ### Where this stands, in one table
 
 | | Position on 31 December 2026 | Section |
 |---|---|---|
 | **Sites enumerated** | 9. Until 31 December the computed margin model held **two**, both inside the skull, so every "every route closes" verdict this line ever published was **about the brain alone** | 0x |
-| **Brain, invaded parenchyma** | **+0.1814 / +0.0925 / +0.0611 per day** at 1x / 4x / 20x resistance, against a 0.055/day bar. Closed at every fold | 0v, 0x |
-| **Brain, leptomeningeal and spinal fluid** | +0.1816 / +0.0925 / +0.0611 per day. Closed at every fold | 0v, 0x |
-| **Seven extracranial sites** | All closed at every fold against **their own derived bars**, not the brain's. No site opens against its own bar | 0x, 0y |
-| **Bone marrow as a tumour site** | Closed **conditionally on marrow reserve**, with a different agent set at each end of that range. Not a single share | 0y, 0ab |
+| **Brain, invaded parenchyma** | **+0.0926 / −0.0004 / −0.0319 per day** at 1x / 4x / 20x against a 0.055/day bar, on the measured recovery half-life. Add low-dose lomustine in a dog that responds and it is **+0.1371 / +0.0441 / +0.0127** | 0ae |
+| **Brain, leptomeningeal and spinal fluid** | The same figures as the parenchyma, to four places | 0ae |
+| **Seven extracranial sites** | Against **their own derived bars**, three now open: perfused soft tissue and the uvea at twentyfold, and the marrow at every fold. The first two close again on low-dose lomustine in a dog that responds | 0ae |
+| **Bone marrow as a tumour site** | **OPEN.** The closure at +0.0269/day recorded earlier today is withdrawn: all of that margin was the proteasome inhibitor's. The one site where lomustine is inadmissible | 0ae |
 | **The eye** | Closed on the **systemic programme**. Eye removal is withdrawn as a closure, on measurement, and kept visible as the superseded answer | 0z |
 | **The testis** | **Not applicable** under the neutered-patient model, which is a different mark from closed. Nothing is now removed from any dog in this programme | 0aa |
 | **Mortality** | A **cap in one module and the quantity it capped in another** is gone. The gate is now net survival against **standard of care** across 30/60/90/180/365 days, computed in the same calculation as the tumour | 0w |
 | **Toxicity** | A hard whole-course gate. Nothing is reported as closing unless it is also survivable | 0c, 0g |
-| **Routes in the ledger** | 39, of which 24 computed, 8 computed here, 3 inapplicable, 2 conditional and 2 not margins | 0l |
-| **Still open** | **One**: a second primary of a different genotype from the first | 0l |
+| **Routes in the ledger** | 43, of which 24 computed, 12 computed here, 3 inapplicable, 2 conditional and 2 not margins | 0l, 0ae |
+| **Still open** | **Four**: mitotic slippage, tubulin-side resistance to the backbone, marrow as a tumour site, and a second primary of a different genotype from the first | 0l, 0ae |
 
 ### The programme of record
 
@@ -504,8 +545,12 @@ its unmeasured quantity swept rather than assumed:
 
 1. **Occupancy after a dose.** More than 30% of baseline proteasome activity in the brain of
    non-human primates (PMID 26681765). Only a lower bound is reported, so it is swept 0.30 to 0.60.
-2. **Recovery between doses.** Occupancy decays as the cell makes new target. No half-life for
-   proteasome resynthesis could be sourced from here, so it is swept 0.5 to 3 days.
+2. **Recovery between doses.** Occupancy decays as the cell makes new target. **Corrected late on 31
+   December 2026**: this read "no half-life for proteasome resynthesis could be sourced from here, so
+   it is swept 0.5 to 3 days". It is measured at 1.9 to 4.0 hours (PMID 38619391) and is now drawn
+   log-uniformly from 0.08 days out to 1.0 day, the upper end allowing brain tissue to be an order of
+   magnitude slower than dividing culture, divided by the bounded acceleration the cell's own
+   Nrf1/DDI2 arm can add. See section 0ae.
 3. **Kill from average occupancy**, scaled so the drug's own cytotoxic assay is reproduced. The
    occupancy its IC50 produced is also unmeasured, and is swept 0.3 to 0.8.
 
@@ -2518,6 +2563,115 @@ the numerator is zero: 0 of 24 enters at about 2% rather than at nothing. And th
 drawn **log-uniformly** across its range, because its ends are an order of magnitude apart and a
 uniform draw would put most of its mass near the sick end. All three belong to the module rather than
 to each row, and all three are now stated in the module.
+
+
+## 0ae. The escape that works with the target fully displayed, and what it cost
+
+**The audit.** The escape catalogue had eleven entries for eleven therapeutic axes. That is the tell:
+it was built by walking the drug classes and asking what defeats each one. Walked the other way, from
+each way a cell can be **killed** to what stops that killing, it misses a family, and the family has
+one shape. The treatment fails while its target is still there, still displayed and, in the worst
+case, still irreversibly bound. Nothing is lost, nothing is mutated, and every assay the catalogue
+reasons about reads normal. Three holes came out of that walk. One changed the verdicts.
+
+**Hole 1, load-bearing: the target is rebuilt faster than the drug knocks it out.** Covered in the
+answer at the head of this report. The constant was `RECOVERY_HALF_LIFE_DAYS = (0.5, 3.0)`, unsourced;
+it is measured at 1.9 to 4.0 hours (PMID 38619391). Two further corrections rode with it, both of the
+stated-against-consumed class section 0ad describes: the draw is now **log-uniform**, because the
+range spans an order of magnitude and a uniform draw puts nine tenths of its mass in the slowest
+decade; and the central estimate is the **geometric** mean (4.5 hours), not the arithmetic midpoint of
+(0.08, 1.0), which is 13 hours and sits in the slowest fifth of the distribution.
+
+**The price of dosing more often**, computed rather than asserted. Dose intensity is transferred by
+the same probit section 0g uses to come down from a full dose, run upwards, with the slope swept over
+the same bounded range and the drug charged alone:
+
+| Schedule | Doses per 28 d | Intensity | Grade 3/4 nervous system | Psychiatric | Within budget | Median kill/day |
+|---|---|---|---|---|---|---|
+| Trial, 3 of 4 weeks | 3 | 0.75x | 17.6% | 6.1% | 100% | 0.015 |
+| Weekly, every week | 4 | 1.00x | 33.4% | 14.6% | 48% | 0.020 |
+| Twice weekly | 8 | 2.00x | 77.4% | 57.1% | 0% | 0.040 |
+| Every other day | 14 | 3.50x | 92.5% | 82.4% | 0% | 0.069 |
+| Daily | 28 | 7.00x | 97.9% | 94.0% | 0% | 0.136 |
+
+Density is not available at any useful multiple. The reason is structural rather than a matter of
+degree: this drug's dose-limiting organ is the brain, which is the compartment the kill is wanted in,
+so the lever and the limit are the same tissue. That is the same shape as the marrow coupling in
+section 0ab, at a different site.
+
+**What pays, and in which dogs.** Lomustine at 45 mg/m² is not tubulin-binding, not antigen-directed
+and not a proteasome drug, so it is independent of the resistance fold, of the antigen-loss route and
+of this escape. Its kill is **derived** from the measured canine response rather than swept: a recorded
+objective response is at least a halving of measurable disease by the assessment, so in a responding
+dog the net rate over that window is ln(0.5)/t with t swept over the 21-to-42-day scheduling interval,
+and the kill is the growth bar less that net rate, scaled for the halved dose. A dog that did **not**
+respond is charged **zero** kill rather than something small, because the measurement says its tumour
+grew. That gives 0.0445/day in a responder and nothing in a
+non-responder, with the responding share 29% to 46% (PMIDs 21155191, 17338159).
+
+| Site, against its own bar | 1x responds / does not | 4x | 20x |
+|---|---|---|---|
+| perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart) | +0.0964 / +0.0519 | +0.0527 / +0.0082 | +0.0397 / -0.0048 |
+| periarticular / synovial | +0.0977 / +0.0532 | +0.0680 / +0.0235 | +0.0576 / +0.0131 |
+| bone, intramedullary and cortical | +0.0720 / +0.0275 | +0.0599 / +0.0154 | +0.0559 / +0.0114 |
+| bone marrow as a TUMOUR site | — | — | excluded: marrow is lomustine's own dose-limiting organ |
+| uveal / choroidal (fenestrated, outside the inner barrier) | +0.0740 / +0.0295 | +0.0463 / +0.0018 | +0.0383 / -0.0062 |
+
+**The brain for a dog that does not respond.** Inverting the pulsed model for TIME, as section 0d
+inverts it for concentration: the half-life must grow 1.03-fold
+at fourfold resistance (4.7 hours) and
+2.62-fold at tenfold
+(11.9 hours). The mechanism for that is the measured
+one rather than an analogy: recovery after a pulse was **completely blocked by cycloheximide** beyond
+the first hour, so new proteasome is made by translation, and mTORC1 drives proteasomal gene
+expression and total proteasome content through SREBP1 and NRF1 (PMID 26017155). The agent is already
+in this line's forward phase — the brain-penetrant PI3K/mTOR inhibitor, carried for the PI3K-bypass
+route, with its load already in the budget — so the pairing costs no new organ. Against a prior of no
+effect to a threefold slowing, well inside the cycloheximide envelope, that closes
+99% of the prior at fourfold and
+18% at tenfold. The slowing factor is the
+dominant unknown on this route and nothing measures it in vivo.
+
+**The one site that stays open.** Bone marrow as a tumour site, bar 0.0807/day, margin
+-0.0059/day at no resistance and
+-0.0497 at fourfold. Lomustine is
+inadmissible here. What is left is an agent that kills a macrophage-lineage cell in marrow without
+charging the marrow budget, and two exist in this line's records: arginine depletion, which spares
+marrow and liver on a randomised comparison, and CSF1R blockade, whose dose-limiting organ is liver.
+Both have **assumed** potencies, and this line does not close a route on an assumed kill rate. So the
+output is the share of the stated prior that would close it:
+100% at no resistance,
+75% at fourfold,
+60% at twentyfold,
+with the dominant unknown named: the cytotoxic potency of arginine depletion in a canine histiocytic
+cell, never measured in any canine line.
+
+**Holes 2 and 3, enumerated and not load-bearing.** Phagocytic uptake shutting down: liposomal
+clodronate is recorded as neither division-gated nor antigen-directed, which is true, and the
+dimension its own requirement sits on — that a macrophage-lineage tumour cell keeps eating — did not
+exist. Shed ligand as a soluble decoy: an antibody absorbed by the shed ectodomain of its own ligand
+before it reaches a cell. Neither carries kill in the current programme; both are now in the
+enumeration, which is what every verdict is read from.
+
+**What was already covered, checked rather than assumed.** CD47/SIRP-alpha blockade, the gap another
+line found by the same audit, is in this catalogue with the effector step named as engulfment, its
+on-target anaemia charged at 0.45 of the marrow budget because red cells carry CD47, and its absence of
+any canine product stated. Complement-regulator up-regulation is **not applicable** rather than
+missing: nothing in this programme kills by fixing complement. Run in reverse, the audit found one more
+— MGMT-mediated repair, filed as "made irrelevant by dropping the alkylator class", and the alkylator
+is now back and load-bearing. It is priced rather than open, because the kill rate is derived from a
+response rate in 59 dogs that already integrates over whatever MGMT status those dogs had.
+
+**Two defects of our own kind, found by other lines the same night.** The **interaction multiplier**
+applied to any organ loaded by two or more agents, 1.0 to 1.5, had no record anywhere and is worth the
+survivable share falling from 0.184 to 0.086. It was never audited for one reason: it only ever
+**raises** a load, and the audit instinct fires on inputs that flatter. It is now recorded as a
+judgement, with its size stated, and `NO_INTERACTION` lets any gate be reported both ways. And the
+**derived lomustine marrow rate** built on 30 December was consumed by one caller while the site
+verdicts, the buildable programmes and the ceiling attribution all kept reading the flat 0-to-65%
+sweep it replaced: a fix lands where the defect was found, not where the figure travelled. The load
+itself is now derived, so every caller gets it, and the derived distribution charges **more** than the
+flat one did, which is the standing rule about generous priors confirmed again.
 
 ## 1. The verdict
 

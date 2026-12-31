@@ -47,6 +47,13 @@ def site_rows() -> list[dict]:
     return rows
 
 
+def displayed_target() -> dict:
+    from canine_dsp.core import target_resynthesis as trs
+    return {"denser": trs.price_of_a_denser_schedule(2_000),
+            "brain": trs.the_brain_corner_with_the_pairing(4_000),
+            "marrow": trs.the_marrow_site_requirement(4_000)}
+
+
 def build() -> str:
     led = fl.summary()
     curve = ns.score_curve(ns.PROGRAMME_OF_RECORD, 1.0)
@@ -105,6 +112,7 @@ def build() -> str:
     open_rows = led["still_open"]
     worst = curve.worst
 
+    dt = displayed_target()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -199,13 +207,19 @@ footer{{color:var(--muted);font-size:13px;max-width:78ch}}
 <section>
   <span class="kicker">A</span>
   <h2>Verdict</h2>
-  <p class="verdict lede"><b>Every site and every route this line enumerates is closed, with the toxicity budget on, the procedures charged, and the net-survival gate passing against standard of care.</b> Nine anatomical sites carry three distinct marks: seven closed by arithmetic, one not applicable under the patient model, one not shown to be occupied by this disease. The one open row is a second primary of a different genotype from the first, which no kill rate addresses. The programme of record is obtainable for a dog today.</p>
+  <p class="verdict lede"><b>The brain closes at low resistance, every site but one closes for a dog that responds to the standard drug at a reduced dose, and bone marrow as a tumour site is open.</b> This replaces the answer given earlier on 31 December, and one measured number is the whole reason: the proteasome recovery half-life, which this model had swept from 0.5 to 3 days with no source, is measured at <b>1.9 to 4.0 hours</b> &mdash; three to thirty-seven times faster, all of it in the direction that flattered the drug carrying the margin at every site beyond the first resistance fold. The toxicity budget is still on, the procedures still charged, and the net-survival gate still passes against standard of care at every horizon.</p>
   <div class="tally">
     <div><b>{rowcount}</b><span>ledger rows</span></div>
     <div><b>9</b><span>anatomical sites, up from 2 before 31 December</span></div>
     <div><b>{kinds.get("COMPUTED", 0) + kinds.get("COMPUTED HERE", 0)}</b><span>closed by arithmetic</span></div>
-    <div class="w"><b>{len(open_rows)}</b><span>open, and it is a care pathway not a drug problem</span></div>
+    <div class="w"><b>{len(open_rows)}</b><span>open, up from one before the recovery rate was measured</span></div>
   </div>
+
+  <h3 style="margin-top:20px">The escape that works with the target fully displayed</h3>
+  <p class="sub">The escape catalogue had eleven entries for eleven therapeutic axes, which is the tell: it was built by walking the <b>drug classes</b> and asking what defeats each one. Walked the other way, from each way a cell can be <b>killed</b> to what stops that killing, it misses a family with one shape &mdash; the treatment fails while its target is still there, still displayed and, at worst, still irreversibly bound. The proteasome inhibitor binds irreversibly, and this model treated that as the end of the argument. The cell does not unbind the drug; it <b>builds new proteasome</b>, immediately, plateauing eight hours after a one-hour pulse (PubMed, <a href="https://doi.org/10.7554/eLife.91678">DOI</a>), and under inhibition it can build faster through Nrf1 and DDI2 (PubMed, <a href="https://doi.org/10.1080/15384101.2015.1044188">DOI</a>). The authors give exactly this as the reason a drug with robust activity against continuously treated cell lines is clinically active only in myeloma and mantle cell lymphoma.</p>
+  <p class="sub"><b>Dosing more often cannot pay for it</b>, and that is computed rather than asserted. Priced through the same dose&ndash;response transfer used to come down from a full dose, run upwards on dose intensity, with the drug charged alone: twice weekly puts grade 3/4 nervous-system events at {dt["denser"]["twice weekly"]["mean_nervous_system_rate"]:.0%} and psychiatric events at {dt["denser"]["twice weekly"]["mean_psychiatric_rate"]:.0%}, inside the budget in <b>{dt["denser"]["twice weekly"]["share_within_budget_marizomib_alone"]:.0%}</b> of draws. Its dose-limiting organ is the brain the kill is wanted in, so the lever and the limit are one tissue.</p>
+  <p class="sub"><b>What pays is lomustine at a reduced dose</b>, whose kill is now derived from the only efficacy figure on this line measured in this disease in dogs rather than swept flat from zero. Response is a state of the <b>dog</b>, so every site is reported in both states. A dog that responds closes every site but the marrow. A dog that does not needs the recovery half-life stretched {dt["brain"]["10x resistance"]["half_life_extension_required"]:.1f}-fold at tenfold resistance, which blocking translation or mTOR can supply &mdash; recovery was <b>completely blocked by a translation inhibitor</b> in that same experiment &mdash; closing {dt["brain"]["4x resistance"]["share_of_the_prior_that_closes_it"]:.0%} of the stated prior at fourfold and {dt["brain"]["10x resistance"]["share_of_the_prior_that_closes_it"]:.0%} at tenfold.</p>
+  <p class="sub"><b>Bone marrow as a tumour site is open and is the only one.</b> It has the highest bar of the nine and is the one place lomustine cannot go, marrow being its own dose-limiting organ, so there the efficacy gate and the toxicity gate read the same tissue. It closes in {dt["marrow"]["by_fold"]["4x resistance"]["share_of_the_metabolic_prior_that_closes_it"]:.0%} of the one remaining candidate's potency prior at fourfold, and that potency has never been measured in a canine histiocytic cell, which is why this is reported as a share and not as a closure.</p>
 
   <h3 style="margin-top:20px">The correction that reframes every earlier verdict</h3>
   <p class="sub">Until 31 December the computed margin model held <b>two</b> compartments, both inside the skull. An absent site reads as closed and is not, so <b>every &ldquo;every route closes at every site&rdquo; verdict this line ever published was about the brain alone</b>. In 654 dogs of the two most affected breeds the brain is the rarest site of all, 0.8% and 1.7% of cases, while the spleen, liver and lung are each more than half (PubMed, <a href="https://doi.org/10.3390/vetsci9090498">DOI</a>). The seven missing sites are now enumerated, each with its own access figures and its own growth bar.</p>

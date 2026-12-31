@@ -14,7 +14,50 @@ keyword.
 
 ---
 
-## CURRENT POSITION, 31 December 2026 (read this first)
+## CURRENT POSITION, LATE 31 December 2026 (read this first; it supersedes the block below)
+
+**One unsourced number was wrong by between three and thirty-seven times, in the direction that
+flattered the programme, and correcting it reopens routes.** The proteasome inhibitor that carried the
+margin at every site beyond the first resistance fold, and everywhere outside the skull, binds its
+target irreversibly, and the model took that as the end of the argument. Occupancy falls only as the
+cell remakes the target, and no half-life for that had been sourced, so it was swept from 0.5 to 3
+days. It is measured at **1.9 to 4.0 hours**: activity recovers from a one-hour pulse immediately and
+plateaus by eight hours (PMID 38619391). The cell does not unbind the drug, it builds new proteasome,
+and under inhibition it can build faster through Nrf1/DDI2 (PMIDs 24864455, 26017155).
+
+* **Kill falls from 0.100 to about 0.020/day.** Closes-and-survivable 80.4% → **33.5%**. Ledger: one
+  open route → **four**, of 43 rows.
+* **Bone marrow as a tumour site is OPEN** and is the only site that is. The closure at +0.0269/day
+  recorded earlier the same day is **withdrawn**: all of that margin was this drug's. It is the one
+  site where low-dose lomustine cannot be given, marrow being its own dose-limiting organ, so there
+  the efficacy gate and the toxicity gate read the same tissue.
+* **A denser schedule cannot pay for it**, computed not asserted: twice weekly puts grade 3/4
+  nervous-system events at 77%, with no draw inside the budget and the drug charged alone. Its
+  dose-limiting organ is the brain the kill is wanted in.
+* **What pays is low-dose lomustine**, its kill now **derived** from the only efficacy figure on this
+  line measured in this disease in dogs (46% of 59, PMID 17338159) rather than swept flat from zero.
+  Response is a state of the **dog**, so every site is reported in both states: a responder closes
+  every site but the marrow; a non-responder needs the recovery half-life stretched 2.6-fold, which a
+  translation or mTORC1 block can supply, closing 99% of the stated prior at fourfold and 18% at
+  tenfold.
+* **The audit that found it** walked from each way a cell can be KILLED to what stops that killing,
+  rather than from the drug classes. The family it exposes is a treatment failing **with its target
+  fully displayed**. Two more holes came with it, neither load-bearing: phagocytic uptake shutting
+  down, and shed ligand absorbing an antibody as a soluble decoy. CD47/SIRP-alpha blockade, which
+  another line found missing, is already here with its anaemia priced.
+* **Two defects of our own kind**: the interaction multiplier (1.0–1.5) had no record anywhere and is
+  worth the survivable share falling from 0.184 to 0.086 — never audited because it only ever RAISES a
+  load; and the derived lomustine marrow rate built on 30 December was read by one caller while three
+  others kept the flat sweep it replaced.
+* **Unchanged**: the net-survival gate (it rests on cohorts, not kill rates) still passes at every
+  horizon, +0.2066 at 30 days. The anaesthetic episodes are counted **per fraction**, 10 plus 6
+  sonications, which another line found short by thirty on its own; and lomustine's harm is charged to
+  every dog while its kill is credited only to responders. Both are now tests.
+
+Code: `core/target_resynthesis.py`, `tests/core/test_target_resynthesis.py` (12 tests). Report section
+**0ae**. Commit 030c184.
+
+## CURRENT POSITION, earlier on 31 December 2026 (superseded in part by the block above)
 
 This document is append-only with the latest work at the END, so this block states where the line
 actually stands. Everything below it is in the order it was written, and anything superseded is
@@ -5174,3 +5217,19 @@ each mortality episode states k of n and the model consumes a JEFFREYS POSTERIOR
 row's conditioning (0 of 24 enters at ~2%, not at zero); the anaesthetic rate is drawn LOG-UNIFORMLY
 because its ends are an order of magnitude apart.
 584 core tests pass.
+
+
+---
+
+## 31 December 2026, late — the escape that works with the target fully displayed
+
+Full account in `CONSOLIDATED_REPORT.md` section 0ae. In short: the escape catalogue had eleven entries
+for eleven therapeutic axes, which means it was built by walking the drug classes. Walked from the
+killing mechanisms instead, it misses a family — the treatment fails while its target is still
+displayed and, at worst, still irreversibly bound. The load-bearing instance was the proteasome
+recovery half-life, unsourced and swept three to thirty-seven times too slow; see the current-position
+block at the top of this file for what it cost and what pays for it.
+
+Searched in English and Japanese for a recovery half-life measured in brain tissue or in a
+non-dividing cell; none exists, which is why the upper end of the sweep is a stated allowance rather
+than a measurement and is named as the dominant unknown on that route.

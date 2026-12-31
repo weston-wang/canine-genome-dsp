@@ -105,3 +105,37 @@ def test_cd47_blockade_is_already_in_this_catalogue():
     names = [a.name for a in cat.agents_in(PARENCHYMA)]
     assert any("CD47" in n for n in names)
     assert "CD47" in str(tr.ALREADY_COVERED)
+
+
+def test_the_harm_is_charged_to_every_dog_while_the_kill_is_credited_only_to_responders():
+    """The asymmetry another line found when its cytotoxics left its programme.
+
+    A kill derived from a RESPONSE RATE applies to the dogs that responded; the harm behind it was
+    measured in the whole cohort, responders and not. Charging both to the same share would credit
+    a drug with the benefit of its best patients at the cost of its best patients. This checks the
+    toxicity draw does not depend on the response draw.
+    """
+    import random as _r
+
+    charged = []
+    for forced in (True, False):
+        rng = _r.Random(99)
+        loads = [ld.draw(rng) for ld in bl.LOW_DOSE_LOMUSTINE_LOADS]
+        kill = tr.lomustine_kill_per_day(rng, forced)
+        charged.append((loads, kill))
+    assert charged[0][0] == charged[1][0], (
+        "the organ loads must be identical whether or not the dog responds")
+    assert charged[0][1] > 0 and charged[1][1] == 0.0
+
+
+def test_the_anaesthetic_episodes_are_counted_per_fraction_not_per_course():
+    """Checked after another line found its own count short by thirty. This one is per fraction."""
+    from canine_dsp.core import net_survival as ns
+
+    rows = {e.name: e for e in ns.PROGRAMME_OF_RECORD}
+    assert rows["anaesthesia, per radiation fraction"].times == 10
+    assert rows["anaesthesia, per sonication"].times == 6
+    # Every row that repeats must carry a PER-EPISODE rate, never a whole-course one.
+    for e in ns.PROGRAMME_OF_RECORD:
+        if e.times > 1:
+            assert e.cohort == 0, f"{e.name} repeats a rate that was measured over a whole course"
