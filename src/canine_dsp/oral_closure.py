@@ -556,15 +556,29 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
     against the site's growth bar over the window. Extinct means fewer than one cell left.
     """
     site = _site(site_key)
-    log10_cells = np.log10(np.maximum(burden_at(site, rng, n), 1.0))
+    # ALL THREE, not just the burden: the response-depth path below needs this lesion's own diameter,
+    # and taking only the burden left `diameter` undefined -- a NameError that could not fire while
+    # every agent reaching a site also carried a total log kill, and fired the moment the aimed-volume
+    # rule started returning None. A latent raise is better than a silent zero, and it was found by
+    # a change rather than by a test, so a test now covers the path.
+    cells, _threshold, diameter = burden_and_threshold(site, rng, n)
+    log10_cells = np.log10(np.maximum(cells, 1.0))
     bar = bar_draws_for(state.stage, rng, n)   # PER DOG, see bar_draws_for
 
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
         if not a.reaches(site.compartment):
             continue
-        if a.total_log10_kill is not None:
-            log10_cells = log10_cells - a.total_log10_kill.draw(rng, n) * access_at(a, site, rng, n)
+        aimed = ag.aimed_kill_at(a.key, site.compartment)
+        outside_its_volume = (ag.is_aimed(a.key)
+                              and site.compartment not in ag.AIMED_AT[a.key]
+                              and aimed is None)
+        if outside_its_volume:
+            # Nothing, and NOT a fall-through to the response path below: a complete-response depth
+            # is itself a measurement made in the treated lesion, so it is just as aimed as the beam.
+            continue
+        if aimed is not None:
+            log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n)
         elif (a.responder_fraction is not None and a.kill_per_day is None
               and a.time_ratio is None and a.readout is ag.Readout.RESPONSE):
             # An agent whose only evidence is a COMPLETE RESPONSE rate carries the depth that response
@@ -631,8 +645,16 @@ def below_detection_at(site_key: str, agent_keys: tuple[str, ...], state: State,
         a = ag.AGENT_BY_KEY[key]
         if not a.reaches(site.compartment):
             continue
-        if a.total_log10_kill is not None:
-            log10_cells = log10_cells - a.total_log10_kill.draw(rng, n) * access_at(a, site, rng, n)
+        aimed = ag.aimed_kill_at(a.key, site.compartment)
+        outside_its_volume = (ag.is_aimed(a.key)
+                              and site.compartment not in ag.AIMED_AT[a.key]
+                              and aimed is None)
+        if outside_its_volume:
+            # Nothing, and NOT a fall-through to the response path below: a complete-response depth
+            # is itself a measurement made in the treated lesion, so it is just as aimed as the beam.
+            continue
+        if aimed is not None:
+            log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n)
         elif (a.responder_fraction is not None and a.kill_per_day is None
               and a.time_ratio is None and a.readout is ag.Readout.RESPONSE):
             # An agent whose only evidence is a COMPLETE RESPONSE rate carries the depth that response
@@ -760,8 +782,17 @@ def share_of_dogs_clear_at(site_key: str, agent_keys: tuple[str, ...], state: St
             total = total + k
             if a.supports_closure and float(np.median(k)) > 0:
                 clearance_grade = True
-        log_kill = sum(float(np.median(a.total_log10_kill.draw(rng, 200))) for a in standing
-                       if a.total_log10_kill is not None and a.reaches(_site(site_key).compartment))
+        # AN AIMED TREATMENT IS CREDITED ONLY INSIDE THE VOLUME IT WAS AIMED AT. A blade, a beam, an
+        # applicator and a pair of electrodes all treat a planned volume; crediting them outside it
+        # credits a treatment that was not given. Outside the volume an aimed agent contributes only
+        # what WIDENING THE PLAN is measured to add, which on this line is a ceiling whose floor is
+        # zero, from the one trial that randomised the question in this disease.
+        log_kill = 0.0
+        for a in standing:
+            k = ag.aimed_kill_at(a.key, _site(site_key).compartment)
+            if k is None or not a.reaches(_site(site_key).compartment):
+                continue
+            log_kill += float(np.median(k.draw(rng, 200)))
         # THE THRESHOLD IS THE BURDEN, NOT A ROUND NUMBER. A first version of this line compared the
         # log-kill against a literal 6.0, which is a bare constant of exactly the kind this project
         # keeps deleting. What a log-kill has to clear is the cells that are there: about 8 to 9

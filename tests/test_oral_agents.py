@@ -462,3 +462,52 @@ def test_the_uncapped_agents_are_the_ones_measured_another_way():
     for key in uncapped:
         assert ag.AGENT_BY_KEY[key].time_ratio is None
         assert ag.AGENT_BY_KEY[key].kill_per_day is not None
+
+
+# ---------------------------------------------------------------------------
+# An aimed treatment is credited only inside the volume it was aimed at.
+# ---------------------------------------------------------------------------
+
+def test_every_aimed_agent_says_why_it_is_aimed_there():
+    for key in ag.AIMED_AT:
+        assert key in ag.AGENT_BY_KEY, f"{key} is not an agent"
+        assert key in ag.WHY_EACH_AIMED_AGENT_IS_AIMED_THERE, (
+            f"{key} is aimed at a volume with no reason recorded, which is a map of compartments "
+            f"rather than an argument")
+
+
+def test_no_aimed_agent_is_credited_outside_its_volume_without_a_measurement():
+    """The guard must find nothing, or name what it found.
+
+    Two real faults were found when it was first run: a node dissection reaching the primary, which
+    it does not touch, and every local agent reaching the iatrogenic implant compartment -- an
+    intubation-site deposit is not in an oral radiation port nor inside the excision volume.
+    """
+    from canine_dsp.oral_sites import Compartment
+    for key, volume in ag.AIMED_AT.items():
+        a = ag.AGENT_BY_KEY[key]
+        for c in Compartment:
+            if c in volume or not a.reaches(c):
+                continue
+            # Outside the volume it may contribute only a MEASURED widening, or nothing at all.
+            credit = ag.aimed_kill_at(key, c)
+            if credit is not None:
+                assert credit.sources, f"{key}'s credit at {c.name} has no source"
+
+
+def test_widening_the_radiation_plan_is_measured_and_floored_at_zero():
+    i = ag.RADIATION_NODAL_LOG_KILL
+    lo, hi = i.dist.interval(1.0)
+    assert float(lo) == 0.0, "the trial's own primary comparison was null, so the floor is zero"
+    assert float(hi) < float(ag.RADIATION_LOG_KILL.dist.interval(1.0)[0]), (
+        "widening the plan to an uninvolved node must never credit more than the beam's own kill "
+        "at the volume it was planned for")
+    assert "40677085" in i.sources
+
+
+def test_the_beam_keeps_its_full_kill_inside_the_planned_volume():
+    from canine_dsp.oral_sites import Compartment
+    for c in (Compartment.PRIMARY, Compartment.LOCAL):
+        assert ag.aimed_kill_at("radiotherapy_6x6", c) is ag.RADIATION_LOG_KILL
+    assert ag.aimed_kill_at("radiotherapy_6x6", Compartment.REGIONAL) is ag.RADIATION_NODAL_LOG_KILL
+    assert ag.aimed_kill_at("radiotherapy_6x6", Compartment.DISTANT) is None

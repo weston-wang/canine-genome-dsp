@@ -335,3 +335,64 @@ pointer at the PD-1 entry would have charged both twice wherever the proxy resol
 `no_agent_is_charged_twice` raised, and the pointers were removed. Nine agents still charge by proxy and
 ten still charge nothing; none of them is in the reported programme, and
 `no_agent_in_the_reported_programme_borrows_another_agent_s_harm` now fails if that changes.
+
+### Addendum 2, same day: an aimed treatment is credited only inside the volume it was aimed at
+
+**The dividing question is not systemic against local, which is too coarse.** It is whether the route
+must be **aimed**. An antibody in the blood and a vaccine draining to every node reach invisible disease
+by construction; a blade, a beam, a heating applicator and a pair of electrodes treat a **planned
+volume**, and crediting them outside it credits a treatment that was not given. Four of the seven agents
+in the reported programme are aimed.
+
+**The measurement that answers it was already in this line's source list and nothing consumed it.**
+According to PubMed, Gualtieri and colleagues (2025, PMID 40677085,
+[DOI](https://doi.org/10.1111/vco.70005)) compared hypofractionated radiotherapy with and without
+**elective nodal irradiation** in 100 dogs of this line across four institutions, 80 with and 20
+without, all non-metastatic at entry. There was **no significant difference in the one-year nodal
+progression-free interval (p = 0.174) or the distant one (p = 0.563)**; the only variable significant on
+multivariable analysis was T-stage; the authors conclude that elective nodal irradiation did not
+measurably alter the oncologic outcomes. So widening the plan to a clinically uninvolved node now
+carries `RADIATION_NODAL_LOG_KILL`, a prior **floored at zero** — which is what the trial's own primary
+comparison found — with a **ceiling of 0.84 log10** from the crude count difference taken at face value
+(nodal metastasis 4 of 80 against 6 of 20, nodal control 0.95 against 0.70, on `control = exp(−N)`).
+Confounded by the 80/20 split, by institution and by unstandardised staging, all of which the authors
+flag.
+
+**What the correction cost, and it is the largest tightening of the night:**
+
+| site | clears, before | clears, after |
+|---|---|---|
+| primary (inside the planned volume) | 52.7% | **52.7%**, unchanged |
+| tumour bed (inside it) | 81.4% | **81.4%**, unchanged |
+| a regional node | 46.9% | **23.9%** |
+| an intubation-site implant | 81.4% | **21.5%** |
+
+The node rows lose half their clearing share and the iatrogenic row loses three quarters. The trachea
+result is the one worth stating plainly: **an intubation-site deposit is not in an oral radiation port
+and is not inside the excision volume**, so no aimed agent touches it, and it was reading as the
+second-easiest row in the table because it has a small burden and the beam was being credited there.
+
+**Two faults the guard found when first run.** A node dissection was reaching the PRIMARY, which it does
+not touch; and every local agent was reaching the iatrogenic compartment. Also recorded: two agents are
+aimed somewhere **other** than the primary — the node dissection at the regional nodes, and inhaled
+interleukin-15 at the **lung**, which a local-or-systemic flag resolving to the primary would have
+pointed at the wrong organ entirely. It is the only agent here aimed at the compartment the dog is lost
+from.
+
+**A latent raise, found by a change rather than by a test.** `extinction_share` used a lesion diameter
+it never computed, so its complete-response path would have raised a `NameError` the moment it was
+reached. It could not fire while every agent reaching a site also carried a total log kill, and fired as
+soon as the aimed-volume rule started returning nothing. Fixed by taking all three values from
+`burden_and_threshold`, and the path now has a test.
+
+**A note on what the rule does NOT distinguish.** Ipsilateral and contralateral nodes receive the same
+widening credit, because the trial irradiated the uninvolved regional nodes as a group rather than per
+lymph centre. That is the evidence's granularity, not a modelling choice, and it is stated rather than
+papered over.
+
+**Checked and clean, so that it is not re-raised:** this line's toxicity cap is **0.33, one serious
+event in three**, as the project's standing instruction requires, and it is now pinned by a test because
+every load is a measured rate divided by it. The gate has **no default-to-pass path**: it reads the
+budget unconditionally, uses no `.get(` fallback, and both an unrecognised organ name and an
+unrecognised agent entry raise. The gate was re-read against the **exact seven-agent set being
+reported**, not against an earlier one.

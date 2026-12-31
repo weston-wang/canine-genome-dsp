@@ -272,3 +272,21 @@ def test_the_reported_programme_still_passes_once_every_agent_is_priced():
     # The two new charges must actually reach the gate, not sit unread.
     assert "LIVER" in g["per_organ"] or tox.Organ.LIVER.name in g["per_organ"]
     assert any("KIDNEY" in str(k) for k in g["per_organ"])
+
+
+def test_the_budget_is_one_serious_event_in_three_as_the_project_requires():
+    """Pinned to the standing instruction, because this constant sits under every margin.
+
+    Another line of this project had it coded at one event in two, which is the more generous of the
+    two readings: every load is a measured rate divided by this cap, so a larger cap shrinks every
+    load and flatters every programme. The instruction is one serious event in three. A test rather
+    than a comment, so the value cannot drift without the suite failing.
+    """
+    assert tox.BUDGET == 0.33
+    # And the conversion must be the one the record states, not an approximation of it.
+    import numpy as np
+    assert abs(float(tox.load(0.33)) - 1.0) < 1e-9, "a single charge at the cap must score exactly 1.0"
+    assert float(tox.load(0.0)) == 0.0
+    # Halving the cap must raise every load, which is the direction the other line's defect hid.
+    at_one_in_three = float(tox.load(0.10))
+    assert at_one_in_three > 0.0

@@ -2271,3 +2271,113 @@ def every_time_derived_agent_is_capped() -> dict:
             "therefore a measured property of this catalogue rather than a conservative assumption."
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# An aimed treatment is credited only inside the volume it was aimed at.
+# ---------------------------------------------------------------------------
+
+RADIATION_NODAL_LOG_KILL = ev.Input(
+    "elective_nodal_irradiation_extra_log10_kill",
+    "extra log10 kill a radiation plan delivers at a CLINICALLY UNINVOLVED regional node when the "
+    "plan is widened to include it",
+    ev.below(0.84, 0.0), Grade.DERIVED,
+    derivation="MEASURED IN THIS DISEASE AND THE ANSWER IS NULL. 100 dogs of this line across four "
+               "institutions had hypofractionated radiotherapy of at least 30 Gy, 80 with elective "
+               "nodal irradiation and 20 without, all non-metastatic at entry. There was NO "
+               "significant difference in the one-year nodal progression-free interval (p = 0.174) "
+               "or the distant one (p = 0.563), and the only variable significant on multivariable "
+               "analysis was T-stage; the authors conclude that elective nodal irradiation did not "
+               "measurably alter the oncologic outcomes. The CEILING is the crude count difference "
+               "taken at face value, which the null interval test does not support: nodal metastasis "
+               "4 of 80 with irradiation against 6 of 20 without, i.e. nodal control 0.95 against "
+               "0.70, which on control = exp(-N) is log10(0.3567/0.0513) = 0.84 extra log10. The "
+               "floor is ZERO because that is what the trial's own primary comparison found, and the "
+               "prior puts its mass below the ceiling rather than at it. Confounded by the 80/20 "
+               "split, by institution and by unstandardised staging, all of which the authors flag.",
+    sources=("40677085",),
+    note="flag=0.84 as a CEILING. THIS IS A DIFFERENT QUANTITY FROM THE BEAM'S KILL AT THE PRIMARY "
+         "and must never be replaced by it: the primary and the resection bed are a known target "
+         "volume, so the beam's full outcome-calibrated kill applies there; a clinically uninvolved "
+         "node is a guess about where disease is, and this is the measured value of that guess. The "
+         "paper was already in this line's source list and nothing consumed it, which is how an "
+         "aimed beam came to be credited at the contralateral nodes and the parotid at full strength.",
+)
+
+#: Compartments a beam or a blade is actually aimed at. An aimed agent gets its full kill only here;
+#: outside this volume it gets whatever a widened plan is MEASURED to add, which on this line is a
+#: ceiling whose floor is zero. Unaimed routes (a systemic antibody, a vaccine draining to every
+#: node, an infusion) reach invisible disease by construction and need no such volume.
+AIMED_AT: "dict[str, tuple[Compartment, ...]]" = {
+    "wide_excision": (Compartment.PRIMARY, Compartment.LOCAL),
+    "radiotherapy_6x6": (Compartment.PRIMARY, Compartment.LOCAL),
+    "hyperthermia_with_radiation": (Compartment.PRIMARY, Compartment.LOCAL),
+    "electrochemotherapy": (Compartment.PRIMARY, Compartment.LOCAL),
+    "boron_neutron_capture": (Compartment.PRIMARY, Compartment.LOCAL),
+    "adcd40l": (Compartment.PRIMARY, Compartment.LOCAL),
+    "intratumoral_viral_nanoparticle": (Compartment.PRIMARY, Compartment.LOCAL),
+    # Aimed somewhere OTHER than the primary, which is the case a local/systemic split cannot express:
+    "neck_dissection": (Compartment.REGIONAL,),
+    "inhaled_il15": (Compartment.DISTANT,),
+}
+
+
+def is_aimed(key: str) -> bool:
+    return key in AIMED_AT
+
+
+def aimed_kill_at(key: str, compartment: "Compartment") -> "ev.Input | float | None":
+    """What an aimed agent delivers at this compartment: its full kill inside the planned volume.
+
+    Returns None where the agent delivers nothing there, the agent's own total log kill inside the
+    volume it is aimed at, and the measured value of widening the plan outside it. Only radiotherapy
+    has a measured widening on this line; a blade and an ablation probe cannot be widened to a node
+    without becoming a different operation, which is charged separately.
+    """
+    a = AGENT_BY_KEY[key]
+    if not is_aimed(key):
+        return a.total_log10_kill
+    if compartment in AIMED_AT[key]:
+        return a.total_log10_kill
+    if key == "radiotherapy_6x6" and compartment is Compartment.REGIONAL:
+        return RADIATION_NODAL_LOG_KILL
+    return None
+
+
+#: Why each agent is aimed where it is, because a map of compartments explains nothing on its own.
+WHY_EACH_AIMED_AGENT_IS_AIMED_THERE: "dict[str, str]" = {
+    "wide_excision": "a blade removes the volume it cuts and nothing else",
+    "radiotherapy_6x6": "a beam treats a planned volume; widening it to a clinically uninvolved node "
+                        "is a separate decision whose value is MEASURED and null on this line",
+    "hyperthermia_with_radiation": "an applicator heats the volume it is placed over, and it rides "
+                                   "with the radiation fractions so it cannot be aimed elsewhere",
+    "electrochemotherapy": "electrodes deliver the field between their own tips",
+    "boron_neutron_capture": "the neutron beam is aimed; the boron is systemic but inert without it",
+    "adcd40l": "injected into the lesion",
+    "intratumoral_viral_nanoparticle": "injected into the lesion",
+    "neck_dissection": "AIMED AT THE NODES, NOT THE PRIMARY -- the case a local/systemic split cannot "
+                       "express, because this agent is local and reaches nothing the blade reaches",
+    "inhaled_il15": "AIMED AT THE LUNG, a distant site. An inhaled agent is local to the airway, so a "
+                    "local-only flag that resolves to the primary would point it at the wrong organ "
+                    "entirely -- it is the one agent here aimed at the compartment the dog is lost "
+                    "from, which is why it is worth keeping straight",
+}
+
+
+def aimed_agents_credited_outside_their_volume() -> "tuple[str, ...]":
+    """Any aimed agent whose reach still exceeds the volume it is aimed at, with no measured widening.
+
+    A guard rather than a report: if a later change lets a blade reach a node or a beam reach the lung,
+    this names it. The histiocyte line reached the same question from the opposite side and found a
+    MISSING ROW -- a deposit away from the treated volume that no row described -- so the check is run
+    against the site table rather than against the agent list alone.
+    """
+    out = []
+    for key in AIMED_AT:
+        a = AGENT_BY_KEY[key]
+        for c in Compartment:
+            if c in AIMED_AT[key]:
+                continue
+            if a.reaches(c) and aimed_kill_at(key, c) is None and a.total_log10_kill is not None:
+                out.append(f"{key} reaches {c.name} with no measured credit there")
+    return tuple(sorted(out))
