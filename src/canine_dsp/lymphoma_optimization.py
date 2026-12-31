@@ -43,7 +43,7 @@ from .core.lymphoma_catalogue import SYSTEMIC
 
 
 def dose_lp(ip: str, agents, *, clonal: bool = True, end: str = "high", unsourced: float = 0.1, car_keep: float = 0.60,
-            site: str = SYSTEMIC, derived: bool = True, tox_scale=1.0, agent_objs=None) -> dict:
+            site: str = SYSTEMIC, derived: bool = True, tox_scale=1.0, agent_objs=None, budget=None) -> dict:
     """Solve the max-min-margin LP over continuous doses for this agent set. Returns the doses, the worst route's margin, and
     the shadow price of every organ budget."""
     b = M._build(ip, (), agents=list(agents), derived_loads=derived, comp=site, agent_objs=agent_objs)
@@ -72,8 +72,20 @@ def dose_lp(ip: str, agents, *, clonal: bool = True, end: str = "high", unsource
     kills = np.where(exh[:, None], cover * p, cover * p_noexh)         # per route, each agent's contribution at full dose
     A_ub = np.hstack([-kills, np.ones((kills.shape[0], 1))])          # t - sum p_i f_i <= -g
     b_ub = np.full(kills.shape[0], -G.GROWTH_PER_DAY)
-    A_org = np.hstack([load.T, np.zeros((load.shape[1], 1))])         # sum_i L_ij f_i <= 1
-    b_org = np.ones(load.shape[1])
+    A_org = np.hstack([load.T, np.zeros((load.shape[1], 1))])         # sum_i L_ij f_i <= budget_j
+    # Section M.50: an organ's budget is not always 1. Where the DISEASE itself consumes part of the organ -- a marrow
+    # infiltrated at diagnosis is the case in this line -- the drug may only have what is left, and scoring the two side by
+    # side instead of drawing them together is the error the histiocyte line found at its own marrow site. `budget` is
+    # {Organ: share still available}, defaulting to 1.0 for every organ not named.
+    # `axis_order` holds axis NAMES as strings, so a budget keyed by the Organ enum would silently match nothing and the
+    # constraint would pass without binding -- which is exactly the defect class this section is about. Both forms are
+    # accepted and an unrecognised key RAISES rather than being ignored.
+    _bud = {getattr(k, "name", k): float(v) for k, v in (budget or {}).items()}
+    _unknown = set(_bud) - {getattr(ax, "name", ax) for ax in b["axis_order"]}
+    if _unknown:
+        raise KeyError("budget names no axis of this programme: %s; axes are %s"
+                       % (sorted(_unknown), [getattr(ax, "name", ax) for ax in b["axis_order"]]))
+    b_org = np.array([_bud.get(getattr(ax, "name", ax), 1.0) for ax in b["axis_order"]])
     res = linprog(c=np.concatenate([np.zeros(n), [-1.0]]), A_ub=np.vstack([A_ub, A_org]),
                   b_ub=np.concatenate([b_ub, b_org]),
                   bounds=[(0.0, 1.0)] * n + [(None, None)], method="highs")
@@ -166,7 +178,7 @@ def verify_over_the_sweep(ip: str, doses: dict, *, site: str = SYSTEMIC, clonal:
 
 def chance_constrained(ip: str, agents, *, level: float = 0.90, site: str = SYSTEMIC, clonal: bool = True, end: str = "high",
                        car_keep: float = 0.60, unsourced: float = 0.1, derived: bool = True, n: int = 20_000,
-                       seed: int = 20261230, agent_objs=None) -> dict:
+                       seed: int = 20261230, agent_objs=None, budget=None) -> dict:
     """Maximise the worst route's margin subject to every organ budget holding in at least `level` of the sampled space, rather
     than at the central estimate.
 
@@ -183,7 +195,7 @@ def chance_constrained(ip: str, agents, *, level: float = 0.90, site: str = SYST
     # products 1.66x over the brain budget at the stored loads while the chance-constrained solve called it feasible).
     scale = np.maximum(np.quantile(tox, level, axis=0)[:, None], 1.0)
     out = dict(dose_lp(ip, agents, clonal=clonal, end=end, unsourced=unsourced, car_keep=car_keep, site=site,
-                       derived=derived, tox_scale=scale, agent_objs=agent_objs))
+                       derived=derived, tox_scale=scale, agent_objs=agent_objs, budget=budget))
     out["level"] = level
     out["load_quantile_used"] = {nm: round(float(scale[i, 0]), 3) for i, nm in enumerate(b["names"])}
     return out
@@ -205,3 +217,40 @@ def price_of_the_mortality_cap(ip: str, *, site: str = SYSTEMIC, clonal: bool = 
                     "agents": used, "binding_organs": lp["binding_organs"],
                     "organ_shadow_price_per_day": {k: v for k, v in lp["organ_shadow_price_per_day"].items() if v > 0}}
     return out
+
+
+#: How much of the marrow's capacity the DISEASE has already taken in a dog presenting with marrow involvement, as a prior
+#: rather than a point. Stage V (marrow) disease is a recognised stage of canine high-grade lymphoma and the cohort this
+#: line's cytarabine toxicity is anchored on was selected for it (PMID 31769013, "dogs with high-grade non-Hodgkin lymphoma
+#: with bone marrow or CNS involvement"). No series reports the FRACTION of marrow capacity consumed, so the range is swept:
+#: the low end is minimal infiltration detectable on cytology, the high end is the point at which a dog is cytopenic.
+MARROW_CONSUMED_BY_DISEASE = (0.10, 0.50)
+
+
+def with_the_marrow_the_disease_leaves(ip: str, *, site: str = SYSTEMIC, clonal: bool = True, end: str = "high",
+                                       consumed=(0.0, 0.15, 0.30, 0.50), level: float = 0.90) -> dict:
+    """Section M.50. What a dog ARRIVING with its marrow already partly consumed does to the programme, with the disease's
+    own consumption of the organ and the drug load drawn together instead of scored side by side.
+
+    For each share the disease has taken, the chance-constrained dose problem is solved again with the marrow budget reduced
+    to what is left. The answer is the dose vector and the margin a dog in that state can actually be given, not a note that
+    the stored doses go over."""
+    from . import lymphoma_sustained as S
+    from .core.lymphoma_toxicity import Organ
+    names = list(S.REPORTED_PROGRAMME[(ip, site)])
+    rows = []
+    for c in consumed:
+        r = chance_constrained(ip, names, level=level, site=site, clonal=clonal, end=end,
+                               budget={Organ.MARROW: max(1.0 - c, 1e-6)})
+        if "doses" not in r:
+            rows.append({"disease_took": c, "closed": False, "margin": None, "status": r.get("status")})
+            continue
+        rows.append({"disease_took": c, "closed": bool(r["closed"]), "margin": r["worst_margin"],
+                     "doses": {k: v for k, v in r["doses"].items() if v > 1e-6},
+                     "death": r["death_probability"],
+                     "marrow_price_per_day": r["organ_shadow_price_per_day"].get(Organ.MARROW, 0.0)})
+    worst = [x for x in rows if not x["closed"]]
+    return {"lineage": ip, "site": "brain" if site != SYSTEMIC else "body", "prior_on_consumption":
+            MARROW_CONSUMED_BY_DISEASE, "rows": rows,
+            "closes_at_every_level": not worst,
+            "fails_from": worst[0]["disease_took"] if worst else None}

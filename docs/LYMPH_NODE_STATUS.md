@@ -1243,3 +1243,52 @@ diffusion across two tight-junctioned, efflux-bearing barriers, so it sits BELOW
 line's eye figure sidesteps the whole question by being an absolute measured concentration, but the distinction governs every
 other ratio in the catalogue -- including romidepsin's brain access of 0.02, which is a rhesus CSF:plasma AUC and is an
 inference into the compartment rather than a measurement in it.
+
+## M.50 - the marrow's two roles drawn together, and three distinct marks on the site table
+
+### The disease's own share of the marrow is now a budget, not a note
+
+M.48 recorded that the marrow appears in a kill term and a budget term with nothing connecting them. It is now connected:
+`lymphoma_optimization.dose_lp` takes a per-organ `budget`, and `with_the_marrow_the_disease_leaves()` re-solves the
+chance-constrained dose problem with the marrow reduced to what the disease leaves. The answer is the dose a dog in that state
+can be given, not a note that the stored doses go over.
+
+| share the disease has taken | B-cell margin | T-cell margin | marrow shadow price (B) |
+|---|---|---|---|
+| 0% | +0.1092 | +0.0626 | 0.027 |
+| 30% | +0.0948 | +0.0433 | 0.103 |
+| 50% | +0.0742 | +0.0298 | 0.103 |
+| 80% | +0.0269 | +0.0096 | 0.173 |
+
+**Both lineages still close at every level, including a marrow four-fifths consumed.** What changes is which constraint
+governs: the marrow becomes the BINDING organ once the disease's share is counted, its price rising four-fold at 30%, and the
+margin roughly halves by 50%. That also corrects an M.43 statement -- "every organ price is zero in the reported programme" --
+which was true of the stored dose vector and is not true of the re-solve.
+
+**The check that caught a silent failure.** The first implementation keyed the budget by the `Organ` enum while `axis_order`
+holds axis names as plain strings, so the constraint matched nothing and passed without binding -- a no-op that looked like a
+clean result, the exact defect class this night has been about. It was found by verifying that the marrow total actually
+tracked the reduced budget (it now reads 1.000, 0.700, 0.500, 0.200). The function now accepts either form and RAISES on a key
+that names no axis, rather than ignoring it.
+
+### Three marks on the site table, and no bundled rows
+
+The user (2026-12-31): *"You can assumed dogs that are fixed"*. So the testis is **NOT APPLICABLE** -- the compartment does not
+exist in the patient -- which this line's convention keeps distinct from CLOSED, because "not open" is not "closed". The row
+stays in the enumeration rather than being deleted, because the assumption is about the patient and not the disease. What it
+records for an entire dog is a correction to what I believed an hour earlier: the site would **close**, not be open.
+Irradiation at 25-30 Gy gave **no relapse in any irradiated testis** across two prospective trials in the human form --
+IELSG-10, 53 patients, 5-year PFS 74% and OS 85% with no toxicity deaths (PMID 21646602, doi 10.1200/JCO.2010.31.4187), and
+IELSG-30, 54 patients, no CNS relapse at 6 years, 5-year PFS 91% and OS 92% (PMID 38181782,
+doi 10.1182/bloodadvances.2023011251). Both used intrathecal methotrexate and intrathecal cytarabine, the same two agents this
+line's brain programme already carries. The honest limit: in both trials the INVOLVED testis had been removed and the
+radiotherapy went to the remaining one, so this is evidence that irradiation sterilises the sanctuary -- which is what a model
+of sanctuary escape needs -- and not evidence that it treats bulky disease in situ. Note the contrast with the eye, where
+radiotherapy LOST to local injection: the two sanctuaries get opposite answers, which is the axis search doing work rather
+than reaching for one tool twice.
+
+**Bundled rows split.** A row carrying two organs is wrong the same way an absent site is wrong, because the enumeration is
+what every other number reads from. "Liver and spleen" was one row with two different access arguments and has been split: the
+liver's first-pass metabolism RAISES local exposure for an orally dosed agent, while the spleen's open sinusoids admit a cell
+product and an antibody that the liver does not. Both still score inside the systemic compartment; the point is that they do
+so for different reasons, and a single row would have let one reason cover the other.

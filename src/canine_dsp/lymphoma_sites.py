@@ -14,10 +14,18 @@ from __future__ import annotations
 
 from .core.lymphoma_catalogue import CNS, SYSTEMIC
 
+#: How often this disease involves the testis, as a PRIOR rather than a zero, because no canine series reports it. The lower
+#: end is the clinical rate of CNS involvement in canine lymphoma, the other sanctuary of the same barrier class in this
+#: disease, taken as a floor on the reasoning that a sanctuary of the same class is not involved less often than a site with
+#: no reported cases at all; the upper end is the human contralateral-involvement rate at presentation in primary testicular
+#: lymphoma. Swept, and the verdict is reported at both ends.
+TESTIS_INVOLVEMENT_PRIOR = (0.005, 0.10)
+
 COMPUTED = "computed as its own compartment"
 INSIDE_SYSTEMIC = "scored inside the systemic compartment"
 CLOSES_LOCALLY = "outside the systemic compartment; closes on its own local evidence"
 NOT_CLOSED_BY_THERAPY = "outside the model and NOT closed by any therapy found"
+NOT_APPLICABLE = "the compartment does not exist in the patient model"
 
 SITES = {
     "multicentric nodal": {
@@ -25,15 +33,26 @@ SITES = {
         "why": "The default presentation and what every potency in the catalogue is anchored on. Reported margins "
                "+0.1093/day (B) and +0.0628/day (T).",
     },
-    "liver and spleen (stage IV)": {
+    "liver (stage IV)": {
         "status": INSIDE_SYSTEMIC, "compartment": SYSTEMIC, "closes": True,
-        "why": "No barrier: both are perfused at or above the rate the systemic access figures assume, so scoring them "
-               "inside SYSTEMIC does not flatter the programme. Liver appears separately as a TOXICITY axis, which is a "
-               "different question from access.",
+        "why": "Split from the spleen in section M.50: a row bundling two organs is wrong the same way an absent site is "
+               "wrong, because the enumeration is what every other number reads from. The liver has its own access argument "
+               "-- first-pass metabolism RAISES local exposure for an orally dosed agent rather than lowering it, so the "
+               "systemic figures are conservative here -- and its own separate role as a TOXICITY axis, which is a different "
+               "question from access and must not be read as covering it.",
+    },
+    "spleen (stage IV)": {
+        "status": INSIDE_SYSTEMIC, "compartment": SYSTEMIC, "closes": True,
+        "why": "Split from the liver. Its own access argument is different again: the spleen is a high-flow filtering organ "
+               "with open sinusoids and no tight-junctioned barrier, so a cell product and an antibody both reach it, which "
+               "is NOT true of the liver for a cell product. Scoring it inside SYSTEMIC does not flatter the programme.",
     },
     "bone marrow (stage V)": {
         "status": INSIDE_SYSTEMIC, "compartment": SYSTEMIC, "closes": True,
-        "why": "Perfused, and named in the compartment label. BUT see section M.48: the marrow is the one site that appears "
+        "why": "Perfused, and named in the compartment label. Now RESOLVED rather than flagged -- see section M.50: the "
+               "disease's own consumption of the organ is drawn together with the drug load, and the programme closes at "
+               "every level of it up to 80%, though the marrow becomes the BINDING organ and the margin roughly halves. "
+               "Previously (M.48): the marrow is the one site that appears "
                "in a kill term AND in a budget term with nothing drawing the two together. Headroom at the reported doses is "
                "0.288 (B) and 0.326 (T), so disease consuming 30% of marrow capacity puts the B-cell programme over budget "
                "and 50% puts both over. The margin closes; the BUDGET is conditional on a marrow undamaged at the start.",
@@ -104,15 +123,44 @@ SITES = {
                           "eye, which only the local agents above have.",
     },
     "testicular": {
-        "status": NOT_CLOSED_BY_THERAPY, "compartment": None, "closes": False,
-        "why": "The blood-testis barrier is a sanctuary of the same kind as the other two. No canine lymphoma series "
-               "reporting testicular involvement or relapse was found, in English, Chinese or Japanese, so its frequency in "
-               "this disease is unquantified here and is NOT asserted to be zero.",
-        "closure": None,
-        "flagged": "The only measure found for this site is castration, which removes the compartment rather than treating "
-                   "it. The user has ruled out removal for the EYE; whether that ruling extends to this site has not been "
-                   "asked and is not assumed either way, so the site is carried as NOT CLOSED BY THERAPY rather than closed. "
-                   "Unlike the eye, no local therapeutic route was found for it at all.",
+        "status": NOT_APPLICABLE, "compartment": None, "closes": None,
+        "not_applicable_because": "The user, 2026-12-31: *\"You can assumed dogs that are fixed\"*. A neutered dog has no "
+                                  "testis, so the compartment does not exist in the patient and there is nothing to cover. "
+                                  "NOT APPLICABLE is a DIFFERENT mark from CLOSED -- this line\'s own convention keeps the "
+                                  "two apart (section M.42), because \"not open\" is not \"closed\" -- and the site is kept "
+                                  "in the enumeration rather than deleted, because the assumption is about the PATIENT and "
+                                  "not about the disease. If the patient model ever changes, the entry below is the answer.",
+        "why": "The blood-testis barrier is a sanctuary of the same class as the eye and the brain. No canine lymphoma series "
+               "reporting testicular involvement was found, in English, Chinese or Japanese, so its FREQUENCY in this disease "
+               "is unquantified and is NOT asserted to be zero: it is carried as the prior in `TESTIS_INVOLVEMENT_PRIOR` and "
+               "swept, because an absent series is not a zero (the standing rule for a bounded unknown).",
+        "closure_if_the_patient_were_entire": "IRRADIATION, 25-30 Gy -- so in an entire dog this site would CLOSE, not be "
+                   "open. That is a correction to the assumption I was working under an hour earlier, when no local therapy "
+                   "had been found and castration looked like the only measure. The evidence is stronger than the frequency "
+                   "question. Two prospective trials in "
+                   "the human form of this disease: IELSG-10 gave R-CHOP with intrathecal methotrexate and 30 Gy to the "
+                   "at-risk testis in 53 patients -- **no relapse occurred in an irradiated testis**, 5-year PFS 74%, OS 85%, "
+                   "and NO deaths from toxicity (PMID 21646602, doi 10.1200/JCO.2010.31.4187). IELSG-30 repeated it with "
+                   "intrathecal cytarabine, intravenous high-dose methotrexate and 25-30 Gy in 54 patients: at 6 years median "
+                   "follow-up no CNS relapse, 5-year PFS 91%, OS 92%, no unexpected toxicity (PMID 38181782, "
+                   "doi 10.1182/bloodadvances.2023011251). So the site closes by THERAPY and removal is not required for it. "
+                   "Both trials also used intrathecal methotrexate and intrathecal cytarabine, which are the same two agents "
+                   "this line\'s brain programme already carries, so the systemic half of their regimen is not a new "
+                   "requirement. HUMAN: graded TRANSFERRED. Radiotherapy to a testis is routine in veterinary radiation "
+                   "oncology, which is the stated path to the dog.",
+        "honest_limit": "In both trials the INVOLVED testis had been removed -- orchiectomy is the diagnostic step in human "
+                        "primary testicular lymphoma -- and the radiotherapy went to the remaining one. So the evidence is "
+                        "that irradiation reliably sterilises the sanctuary compartment, which is exactly what a model of "
+                        "sanctuary escape needs; it is NOT evidence that radiotherapy treats bulky established disease in a "
+                        "testis in situ, which was never tested because those testes were taken out. The closure is claimed "
+                        "at the strength shown and no further.",
+        "excluded_for_a_stated_reason": "Castration closes the site by removing the compartment and remains available (the "
+                                        "user ruled out removal of the EYE only). It is not the recorded closure because an "
+                                        "irradiation route with zero in-compartment relapses across 107 patients does the "
+                                        "same job without removing anything. Note the contrast with the eye, where "
+                                        "radiotherapy LOST to local injection: the two sanctuaries get different answers, "
+                                        "which is the axis search doing work rather than reaching for one tool twice.",
+        "not_scored_yet": "Recorded with its evidence; the margin is not yet COMPUTED per agent the way SYSTEMIC and CNS are.",
     },
 }
 
@@ -126,7 +174,8 @@ def enumeration() -> dict:
     """What the model scores, what it folds into the systemic compartment, and what sits outside it."""
     out = {s: [k for k, v in SITES.items() if v["status"] == s]
            for s in (COMPUTED, INSIDE_SYSTEMIC, CLOSES_LOCALLY, NOT_CLOSED_BY_THERAPY)}
-    out["open"] = [k for k, v in SITES.items() if not v["closes"]]
+    out["open"] = [k for k, v in SITES.items() if v["closes"] is False]
+    out["not_applicable"] = [k for k, v in SITES.items() if v["closes"] is None]
     out["closed_but_not_computed"] = [k for k, v in SITES.items() if v["closes"] and "not_scored_yet" in v]
     out["weakest_assignment"] = "cutaneous (epitheliotropic)"
     out["conditional"] = "bone marrow (stage V): the margin closes but the organ BUDGET assumes an undamaged marrow (M.48)"
