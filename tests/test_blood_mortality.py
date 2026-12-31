@@ -1,0 +1,91 @@
+"""Net survival against standard care, at every horizon, with the comparator scrutinised too."""
+
+import pytest
+
+from canine_dsp import blood_mortality as M
+from canine_dsp import blood_routes as R
+from canine_dsp.blood_ledger import LEDGER
+from canine_dsp.core.blood_regimen import Regimen, Stratum
+from canine_dsp.blood_catalogue import BY_KEY
+
+
+def test_the_gate_is_read_at_every_horizon_and_not_only_the_last():
+    v = M.net_survival(R.BACKBONE, Stratum.B_ALL)
+    assert len(v.rows) == len(M.HORIZON_KEYS) >= 5
+    days = [r.day for r in v.rows]
+    assert days == sorted(days) and days[0] <= 30.0
+
+
+def test_a_programme_that_kills_more_dogs_than_it_saves_is_rejected():
+    """The regression another line asked every line to carry: build a programme that SHOULD fail
+    and confirm the gate rejects it. Here the backbone alone pays 27% treatment death up front
+    against a comparator whose median is 55 days, and it is behind at 30 days."""
+    v = M.net_survival(R.BACKBONE, Stratum.B_ALL)
+    assert not v.passes
+    assert v.worst.day == pytest.approx(LEDGER.value("horizon_one_month_days"))
+    assert v.treatment_death > 0.0, "the mortality term must be consulted at all"
+
+
+def test_the_mortality_term_is_actually_consulted():
+    """A cap in one module and the quantity it caps in another, with no call between them, is a
+    fault this project has found twice. Removing the deaths must change the answer."""
+    died, rows = M.treatment_death(R.BACKBONE)
+    assert rows, "no episode fired, so the term is inert"
+    assert died > 0.0
+    with_deaths = M.programme_alive(R.BACKBONE, Stratum.B_ALL, 30.0)
+    assert with_deaths < (1.0 - died) + 1e-9
+
+
+def test_a_conditional_death_is_multiplied_by_the_chance_of_reaching_the_state():
+    """8.5% is the chance of dying ONCE ALREADY FEBRILE AND NEUTROPENIC, not the chance of dying."""
+    episode = [e for e in M.EPISODES if e.condition_key is not None][0]
+    p = episode.chance(R.BACKBONE, LEDGER.value("course_days_measured_backbone"))
+    assert p < LEDGER.for_a_verdict(episode.key)
+    assert p == pytest.approx(LEDGER.for_a_verdict(episode.key)
+                              * LEDGER.for_a_verdict(episode.condition_key))
+
+
+def test_the_comparator_is_given_its_best_reading():
+    """A gate is only a gate if the thing it is measured against is read at ITS best. Standard
+    care's survival must not fall when the ledger is read conservatively."""
+    for stratum in (Stratum.B_ALL, Stratum.AML):
+        conservative = M.standard_of_care_alive(stratum, 90.0, "conservative")
+        central = M.standard_of_care_alive(stratum, 90.0, "central")
+        assert conservative >= central - 1e-12
+
+
+def test_the_assumed_comparator_curve_is_checked_against_the_longest_dog():
+    """A median pins one point; the exponential through it is an assumption. The one check the
+    record allows is whether that curve puts an unreasonable share of dogs past the longest
+    survival actually recorded."""
+    for stratum in (Stratum.B_ALL, Stratum.AML):
+        out = M.the_assumed_curve_against_the_longest_survival(stratum)
+        share = out["share the assumed curve puts past the longest dog"]
+        assert share < 1.0 / out["dogs in the cohort"] * 2, (stratum, out)
+
+
+def test_nothing_passes_the_whole_gate_yet_and_the_record_says_so():
+    for prog in R.PROGRAMMES:
+        assert M.survivable(prog)["passes"] is False
+
+
+def test_which_part_of_the_comparator_curve_is_measured_is_stated():
+    """A line of this project found its guessed comparator six to eight times too easy at exactly
+    the horizon its verdict was read from. Here the near end is measured (a 55-day median in 36
+    dogs) and the far end is an extrapolation -- but an ANCHORED one: no dog of the 36 lived past
+    300 days, so a near-zero comparator at two and four years is an observation rather than a
+    guess, and the gate therefore binds EARLY rather than late."""
+    out = M.the_assumed_curve_against_the_longest_survival(Stratum.B_ALL)
+    assert out["longest recorded"] == 300.0
+    two_years = LEDGER.value("horizon_two_years_days")
+    assert two_years > out["longest recorded"], (
+        "the far horizons sit beyond the longest dog recorded, so they are extrapolation")
+    assert M.standard_of_care_alive(Stratum.B_ALL, two_years) < 1.0 / out["dogs in the cohort"]
+
+
+def test_no_epsilon_guard_stands_in_a_denominator():
+    """A caught numerical failure may set a flag; it may never set a parameter. A max(x, 1e-9) in
+    a denominator turns a degenerate input into an enormous flattering number, silently."""
+    import inspect
+    src = inspect.getsource(M)
+    assert "1e-9" not in src and "1e-12" not in src

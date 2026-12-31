@@ -110,6 +110,7 @@ class Arithmetic:
     per_agent: tuple          # (agent key, kill multiple against the route, days given, logs)
     intervals: tuple          # (from day, to day, agents active, combined multiple)
     one_off: tuple            # (agent key, clearance key, probability) -- NOT summed in
+    arresting: tuple          # (agent key, arrest key, share of growth removed) -- in the BAR
     stopped_early: tuple
     route: tuple              # the escapes the hardest dog carries
     share_of_dogs: float
@@ -146,12 +147,18 @@ def arithmetic(regimen: Regimen, stratum: Stratum, compartment: Compartment,
     if course_days is None:
         course_days = LEDGER.value("course_days_measured_backbone")
     bar = reported_bar(stratum)
+    # ARREST multiplies the bar rather than subtracting from it. Applied once, before anything
+    # else, because it lowers a rate that every agent is then measured against -- which is why it
+    # helps at every site at once and why it can never, on its own, take a rate below zero.
+    for a in regimen.agents:
+        if a.effect is Effect.ARREST:
+            bar *= (1.0 - get(a.arrest_key))
     w = R.worst_occupiable_route_with(get, regimen, stratum, compartment, mode, q,
                                       course_days, acquired)
     route = tuple(E.BY_KEY[k] for k in w.escapes)
     displayed = _displayed(stratum)
 
-    rows, one_off, stopped = [], [], []
+    rows, one_off, stopped, arresting = [], [], [], []
     # Same filter the route search uses: an agent with no stated access to this compartment is not
     # in the programme HERE. Asking it for a kill raises, by design -- an absent access figure is
     # neither zero nor full, and the ledger refuses to guess which.
@@ -159,6 +166,9 @@ def arithmetic(regimen: Regimen, stratum: Stratum, compartment: Compartment,
               or x.effect is Effect.ONE_OFF_CLEARANCE):
         if a.effect is Effect.ONE_OFF_CLEARANCE:
             one_off.append((a.key, a.clearance_key, get(a.clearance_key)))
+            continue
+        if a.effect is Effect.ARREST:
+            arresting.append((a.key, a.arrest_key, get(a.arrest_key)))
             continue
         m = a.kill_against(route, get, stratum, compartment, displayed) * regimen.dose(a)
         if m <= 0.0:
@@ -182,7 +192,8 @@ def arithmetic(regimen: Regimen, stratum: Stratum, compartment: Compartment,
     regrowth = bar * course_days
     return Arithmetic(stratum, compartment, course_days, logs_needed(stratum, mode),
                       delivered, regrowth, delivered - regrowth, tuple(rows), tuple(pieces),
-                      tuple(one_off), tuple(stopped), w.escapes, w.share_of_dogs)
+                      tuple(one_off), tuple(arresting), tuple(stopped), w.escapes,
+                      w.share_of_dogs)
 
 
 def _displayed(stratum: Stratum) -> frozenset:

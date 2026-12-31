@@ -98,3 +98,39 @@ def test_the_duty_audit_names_the_agents_whose_whole_course_duty_is_inherited():
     assert audit["inherited"], "the audit must name them rather than return an empty list"
     for key, _delivery in audit["inherited"]:
         assert key not in S.anchored_agents()
+
+
+def test_an_arresting_agent_contributes_nothing_to_going_below_one_cell():
+    """KILLING SUBTRACTS FROM A RATE, ARREST MULTIPLIES IT. A multiplier can never take a rate
+    below zero, so an arresting agent cannot contribute to eradication however good it looks. What
+    it does is lower a bar every route and site share. Another line scored an arresting agent as a
+    kill against a shrinking baseline, got a negative number, and credited an agent that removed
+    most of a growth rate with nothing at all."""
+    from canine_dsp.blood_catalogue import BY_KEY
+    from canine_dsp.blood_ledger import LEDGER as L
+    agent = BY_KEY["kinase_inhibitor_receptor"]
+    assert agent.effect is Effect.ARREST
+    assert agent.arrest_key
+    # it has no kill at all
+    assert agent.kill(L.for_a_verdict, Stratum.B_ALL, Compartment.SYSTEMIC) == 0.0
+    # and it appears in the arrest column of the arithmetic, not among the killers
+    a = S.arithmetic(R.EVERYTHING_TODAY, Stratum.B_ALL, Compartment.SYSTEMIC)
+    assert any(k == "kinase_inhibitor_receptor" for k, _key, _share in a.arresting)
+    assert all(k != "kinase_inhibitor_receptor" for k, *_ in a.per_agent)
+
+
+def test_arrest_enters_the_bar_as_a_multiplier_and_is_worth_zero_at_a_verdict():
+    """The other half, and the answer is sharper than expected. Arrest enters as a multiplier on
+    the bar, so at the centre of its own prior it helps every agent at every site at once. But KILL
+    is in MUST_HOLD_IN_EVERY_DOG and this prior's unflattering end is ZERO, so A VERDICT READS THIS
+    AGENT AT NOTHING. Both halves are asserted, because the first without the second would let an
+    unmeasured cytostatic effect flatter every margin on the line."""
+    from canine_dsp.blood_ledger import LEDGER as L
+    from canine_dsp.blood_growth import reported_bar
+    key = "arrest_share_of_growth_kinase_inhibitor"
+    assert L.for_a_verdict(key) == 0.0, "an unsigned prior read for a verdict sits at its floor"
+    assert L.value(key) > 0.0, "and it is a real effect at its centre, or there is nothing to carry"
+    conservative = S.arithmetic(R.EVERYTHING_TODAY, Stratum.B_ALL, Compartment.SYSTEMIC)
+    assert conservative.regrowth == reported_bar(Stratum.B_ALL) * conservative.course_days
+    central = S.arithmetic(R.EVERYTHING_TODAY, Stratum.B_ALL, Compartment.SYSTEMIC, mode="central")
+    assert central.regrowth < reported_bar(Stratum.B_ALL) * central.course_days

@@ -1938,3 +1938,106 @@ convention(
     "four-drug backbone might have been cancelling. Stops short of one because at one the implied "
     "true growth is infinite -- a backbone that exactly cancelled growth would make the observed "
     "regrowth zero, and it was 56 days, so one is excluded by the observation itself.")
+
+convention(
+    "horizons_days", 0.0, "days",
+    "Placeholder key so that the horizon list has a home in the ledger; the list itself is "
+    "HORIZONS in blood_mortality.py, built from the entries below.")
+
+convention(
+    "horizon_one_month_days", 30.0, "days",
+    "The first horizon the net-survival gate is read at. Chosen because it is where a programme "
+    "that front-loads its procedures is behind: another line of this project was 8 points behind "
+    "standard care at 30 days while being far ahead at 540, and had only ever been scored at 540.")
+
+convention(
+    "horizon_three_months_days", 90.0, "days",
+    "Second horizon. Also roughly where this disease's own treated median sits for the lymphoid "
+    "strata, so a programme level with standard care here has bought nothing yet.")
+
+convention(
+    "horizon_six_months_days", 180.0, "days",
+    "Third horizon, past the longest survival recorded in the myeloid cohorts (121 days).")
+
+convention(
+    "horizon_two_years_days", 730.0, "days",
+    "Fourth horizon. The transplant series' own statement is that every dog alive past two years "
+    "was alive past four, so two years is where that evidence begins to speak.")
+
+convention(
+    "horizon_four_years_days", 1460.0, "days",
+    "Fifth horizon, and the one the transplant evidence is actually measured at: eight of nine "
+    "dogs grafted in first remission were alive past four years.")
+
+convention(
+    "exponential_from_a_median", 0.6931471805599453, "natural logs",
+    "The natural log of two. A median survival pins one point of a curve; with nothing else "
+    "reported, the curve a median alone supports is an exponential with rate ln(2) divided by the "
+    "median. Named here rather than written as a literal so that the assumption is visible: it is "
+    "an ASSUMPTION ABOUT THE COMPARATOR, and a comparator must be scrutinised as hard as the "
+    "programme, because an understated comparator makes any gate too easy to pass.")
+
+convention(
+    "serious_event_budget", 0.3333333333333333, "share of dogs",
+    "One dog in three: the whole-course serious-event budget this project has used on every line, "
+    "stated as the owner's hard gate rather than a preference. Over the WHOLE COURSE and not per "
+    "phase, because a budget renewed each phase is not a budget.")
+
+convention(
+    "monte_carlo_samples", 4000.0, "samples",
+    "How many joint draws the unknown sweep takes. Enough that a share of the space is quoted to "
+    "about a percentage point, which is finer than any input here deserves.")
+
+measured(
+    "soc_cohort_size_lymphoid", 36.0, "dogs", Role.COMPARATOR,
+    Disease.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED, "the treated arm of the comparator cohort",
+    "PMID 27402031",
+    "Thirty-six dogs treated, which is the denominator behind the 55-day median survival and the "
+    "300-day longest survival. Carried as a number in its own right because the one check "
+    "available on the assumed survival curve is whether it puts more dogs past the longest "
+    "recorded dog than a cohort of this size could hide.")
+
+measured(
+    "soc_cohort_size_myeloid", 35.0, "dogs", Role.COMPARATOR, Disease.ACUTE_MYELOID,
+    "the treated arm of the myeloid comparator cohort", "PMID 29239119",
+    "Thirty-five dogs, the denominator behind the 19-day median and the 121-day longest survival.")
+
+convention(
+    "reported_tail_share", 0.05, "share of the samples",
+    "Which tail of a swept quantity is reported as its ends: the 5th and 95th of the draws. A "
+    "swept figure is always reported as median AND both ends, never as the median alone, because "
+    "a number from the middle of a four-order-of-magnitude prior reads as a result when it is a "
+    "point in a space.")
+
+transferred(
+    "arrest_share_of_growth_kinase_inhibitor", 0.483, "share of the growth rate removed",
+    Role.KILL, DOG, Disease.MIXED_CANCER,
+    "36 dogs with apocrine gland anal sac carcinoma, and read against four further canine series "
+    "of the same drug", "PMID 31977135",
+    "Clinical benefit in 69% of dogs, of which PARTIAL RESPONSE 20.7% and STABLE DISEASE 48.3%, "
+    "with responders living significantly longer. Across the canine record the same shape repeats: "
+    "63 of 85 dogs benefited with stable disease outnumbering response in every tumour type (PMID "
+    "22236194); 89% benefited with a median survival of 478 days in heart-base tumours (PMID "
+    "33614771); and in inflammatory mammary carcinoma there were NO complete or partial responses "
+    "AT ALL with 60% stable disease (PMID 39330809). Against that, a measured negative: in "
+    "measurable metastatic osteosarcoma only 3 of 17 dogs were stable and the rest progressed "
+    "(PMID 28621057).",
+    UNSIGNED,
+    "This is an ARREST figure and not a kill, which is the whole point of the entry. The "
+    "measurable proxy for arrest is the one the record actually carries: STABLE DISEASE in a large "
+    "share of dogs with survival far longer than any volume change predicts, and in one tumour "
+    "type stabilisation in 60% of dogs with the response rate at ZERO -- an agent that holds "
+    "tumours still while shrinking none is cytostatic, and no amount of it is cytotoxic. Unsigned "
+    "because the tumours are not this disease and the direction is not determinable: a blast in "
+    "the marrow divides far faster than a carcinoma, which could make the same signalling blockade "
+    "worth less, while a liquid tumour needs no new vessels, which is most of what this drug "
+    "blocks, and could make it worth less again.",
+    qualifier="WHY IT IS CARRIED AT ALL, GIVEN IT CANNOT HELP THE VERDICT. Arrest multiplies the "
+              "growth rate; killing subtracts from it. A multiplier can never take a rate below "
+              "zero, so on a line whose question is explicitly whether the disease goes below one "
+              "cell, this agent contributes NOTHING to closure however well it performs. What it "
+              "does do is lower a bar that every route and every site share, so it improves every "
+              "margin at once -- and it was previously scored as a KILL, which credited it with "
+              "something it cannot do and is the fault another line found when an agent that "
+              "removed most of a growth rate came out credited with nothing.",
+    lo=0.0, hi=0.60, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)

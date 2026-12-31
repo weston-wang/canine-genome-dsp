@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from .blood_escapes import B_LINEAGE_ANTIGENS, MYELOID_ANTIGENS, T_LINEAGE_ANTIGENS
 from .core.blood_regimen import (
-    Effect,Agent, Axis, Compartment, Delivery, Layer, ModelDefect, Stratum,
+    Agent, Axis, Compartment, Delivery, Effect, Layer, ModelDefect, Stratum,
                                  Tag, Tier)
 
 B, T, M, U = Stratum.B_ALL, Stratum.T_ALL, Stratum.AML, Stratum.AUL
@@ -334,12 +334,23 @@ Tag.P53_BLOCK: "p53_kill_kept_dogs"},
           Axis.KINASE_SIGNAL, Tier.EXISTS_TODAY, Delivery.ORAL, _p(BAR),
           {SYS: "access_systemic"}, FULL_TIME, layer=Layer.RECEPTOR,
           vulnerable_to=frozenset(),
-          sources=("PMID 21272320", "PMID 18977066"),
-          note="Sits on a serial axis, so the route enumeration credits it only against lesions "
-               "ABOVE the point where it acts: a pathway switched on downstream defeats it by "
-               "construction rather than by a tag. Its target lesion is present in a minority of "
-               "dogs with this disease, and the prevalence is in the ledger; nothing here is "
-               "gated on testing for it."),
+          sources=("PMID 21272320", "PMID 18977066", "PMID 31977135", "PMID 39330809"),
+          effect=Effect.ARREST,
+          arrest_key="arrest_share_of_growth_kinase_inhibitor",
+          note="RECLASSIFIED FROM A KILL TO AN ARREST, which costs it everything it was "
+               "contributing to closure and is the honest reading. The canine record for this "
+               "drug class is dominated by STABLE DISEASE rather than response -- partial "
+               "response 20.7% against stable disease 48.3% in 36 dogs, stable disease "
+               "outnumbering response in every tumour type of an 85-dog series, and in "
+               "inflammatory mammary carcinoma NO responses at all with 60% of dogs stable. An "
+               "agent that holds tumours still while shrinking none is cytostatic. Arrest "
+               "multiplies the growth rate where a kill subtracts from it, so it lowers a bar "
+               "every route and site share and improves every margin at once, and it can never "
+               "take a rate below zero -- so on a line asking whether the disease goes below one "
+               "cell it contributes NOTHING to the verdict. It also still sits on a serial axis, "
+               "so what it reaches is only lesions ABOVE the point where it acts; its target "
+               "lesion is present in a minority of dogs and that prevalence is in the ledger, "
+               "with nothing gated on testing for it."),
     Agent("azacitidine", "hypomethylating agent", Axis.EPIGENETIC, Tier.EXISTS_TODAY,
           Delivery.SUBCUTANEOUS, _p(BAR), {SYS: "access_systemic"}, FULL_TIME,
           vulnerable_to=frozenset({Tag.HYPOMETHYLATOR_METABOLISM}),

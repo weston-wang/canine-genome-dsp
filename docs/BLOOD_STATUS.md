@@ -20,8 +20,8 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 152 | `src/canine_dsp/blood_ledger.py` |
-| of which measured in dogs with this disease | 50 | |
+| numbers, each with its population, source and direction | 165 | `src/canine_dsp/blood_ledger.py` |
+| of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
 | clones a programme must kill, worst burden, per lineage | 20 | computed, not listed |
@@ -894,3 +894,70 @@ shortfall reads like a near miss that a small addition would close, and it is no
 
 This is reported as a range with its direction named, not resolved, because resolving it would
 mean choosing one of two readings the record cannot separate.
+
+## B.13 — The net-survival gate, the joint sweep, and an agent that was scored as a kill and is not
+
+Three things landed together, and the first two are the line's first complete verdict.
+
+**The gate is net survival against standard care, at every horizon, and every programme fails it.**
+A treatment death is paid on day zero; a benefit accrues over months. Scored at one late point —
+which is how this line and two others read their programmes until now — that shape is invisible.
+Scored on the whole curve, the four-drug backbone is **18.4 points behind standard care at day 30**
+(50.1% alive against 68.5%), everything-today and everything-including-near-future are **27.1 points
+behind**, and all three are worst at the earliest horizon. Whole-course treatment death runs
+**0.269 for the backbone and 0.512 for the larger programmes**. `survivable()` returns
+`passes: False` for all three, in every stratum.
+
+The dominant term in that death figure is not a drug's organ toxicity. It is the asparaginase
+tumour-lysis and clotting mortality, 3 of 37 dogs, read at the unflattering end of its own interval
+(0.221) because MORTALITY now sits in `MUST_HOLD_IN_EVERY_DOG`. That is one agent, measured in this
+disease's own drug set, carrying more than half the backbone's whole-course death risk.
+
+**Which part of the comparator is measured, and which extrapolated.** The near end is measured: a
+55-day median in 36 dogs. The far end is extrapolation, because the two-year and four-year horizons
+sit beyond the longest dog in that cohort — but it is *anchored* extrapolation, not a guess: 0 of 36
+dogs lived past 300 days, and the assumed exponential puts 2.3% past that point, which is consistent
+with 36 dogs. The consequence matters more than the caveat: a near-zero comparator at two years
+makes the late gate easy, so **this line's gate binds at day 30 and not at ten years** — the
+opposite end from where a sibling line found its comparator six to eight times too easy. Nothing
+here passes by being compared against a vacuum.
+
+**The joint sweep: 4,000 draws over the two bounded unknowns, 0.000 clears and 0.000 margin-positive
+for all three programmes.** The dominant unknown is the remission depth, which spans four orders of
+magnitude; neither end of it rescues anything. Drawing the two priors jointly (the detection
+threshold once, then the residual from it) and drawing them independently give the same distribution
+*to the digit* — median 227.2 days of killing needed at one bar, ends 143.7 and 485.2. That was
+predicted to differ and does not, and the reason is worth carrying: **this line's depth prior is
+written as a RATIO to the shared threshold, so the threshold has already been factored out of it.**
+A second unknown expressed as a ratio to a shared term cannot double-count that term; one expressed
+as an absolute residual must. That is a property of how the prior was written, not luck.
+
+The same construction answers the sampling fault a sibling line found, where a fast tumour's drug
+effect was scored against a slow tumour's growth: here the kill *is* a multiple of the bar, both
+sides of every margin are multiplied by **the same draw's bar**, and the bar factors out of the sign
+of the margin entirely. A test reproduces the sweep's arithmetic from one draw and fails if either
+side ever reads a second bar.
+
+**An agent was scored as a kill and is cytostatic.** The receptor-kinase inhibitor's canine record
+is dominated by stable disease, not response: partial response 20.7% against stable disease 48.3% in
+36 dogs ([PMID 31977135](https://doi.org/10.1111/jvim.15706)); stable disease outnumbering response
+in every tumour type of an 85-dog series (PMID 22236194); and, decisively, **no complete or partial
+responses at all with 60% of dogs stable** in one series
+([PMID 39330809](https://doi.org/10.3390/vetsci11090430)). Against that sits a measured negative:
+3 of 17 dogs stable in measurable metastatic disease, the rest progressing (PMID 28621057). An agent
+that holds tumours still while shrinking none is cytostatic, and no amount of it is cytotoxic.
+
+So `Effect` has a fourth kind, `ARREST`, and the inhibitor carries it. **Killing subtracts from a
+rate; arrest multiplies it.** The two cannot share one term. Arrest lowers a bar that every route
+and every site share, so it helps every margin at once — and it can never take a rate below zero, so
+on a line whose question is explicitly whether the disease goes below one cell, **it contributes
+nothing at all to the verdict, however good it looks on a scan.** It is carried at its unflattering
+end, which for an unsigned 0–0.60 prior is zero, so reclassifying it moved no number on the line;
+what it removed is a claim the line was not entitled to make. The reverse fault is the one a sibling
+line found: an arresting agent scored through a kill term against a shrinking baseline comes out
+*negative*, and an agent that removes most of a growth rate is then credited with nothing.
+
+**Also in this pass:** the three epsilon guards sitting in denominators are gone. A `max(x, 1e-9)`
+in a denominator turns a degenerate input into an enormous flattering number, silently. They raise
+now, and a test greps the modules for the pattern. The rule, stated once: **a caught numerical
+failure may set a flag; it may never set a parameter.**

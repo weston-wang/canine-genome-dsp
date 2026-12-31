@@ -190,10 +190,12 @@ class PrevalenceSense(Enum):
 class Effect(Enum):
     """WHAT KIND OF THING AN AGENT'S EFFECT IS, which is not the same question as how big it is.
 
-    Three kinds, and conflating them is a defect two other lines have now reported from opposite
+    FOUR kinds, and conflating them is a defect three other lines have now reported from different
     directions -- one converted a one-off delay into a continuous kill and over-stated an agent
     elevenfold on a ten-year horizon; another set a measured cure fraction to zero because no curve
-    would fit nine dogs.
+    would fit nine dogs; a third scored an ARRESTING agent as a kill against a shrinking baseline,
+    which came out NEGATIVE, so an agent that removed most of the growth rate was credited with
+    nothing at all.
 
     RATE                a kill per day while the agent is being given. Most drugs.
     ONE_OFF_CLEARANCE   a single event with a MEASURED probability of clearing the compartment it
@@ -211,6 +213,14 @@ class Effect(Enum):
     """
     RATE = "a kill per day while it is given"
     ONE_OFF_CLEARANCE = "one event with a measured probability of clearing the compartment"
+    ARREST = ("a multiplier on the growth rate rather than a subtraction from it: the agent slows "
+              "division without killing. KILLING SUBTRACTS FROM A RATE, ARREST MULTIPLIES IT, and "
+              "the two cannot be carried in one term. Arrest lowers a bar that every route and "
+              "every site share, so it helps everywhere at once -- but multiplying a rate can "
+              "never drive it below zero, so an arresting agent CANNOT contribute to going below "
+              "one cell, however good it looks on a scan. On this line, where the question is "
+              "explicitly eradication, that makes it worth nothing towards the verdict and "
+              "something towards every margin")
     CONDITIONING = "no kill of its own; it lets another agent work"
 
 
@@ -332,6 +342,7 @@ class Agent:
     vulnerable_to: frozenset = frozenset()     # tags that defeat it outright
     effect: "Effect" = Effect.RATE
     clearance_key: str = ""     # ONE_OFF_CLEARANCE only: measured share of dogs cleared
+    arrest_key: str = ""        # ARREST only: the share of the growth rate it removes
     retains: Mapping = field(default_factory=dict)   # Tag -> ledger key: fraction of kill KEPT
     resists_axis_independence: bool = False
     sources: tuple = ()

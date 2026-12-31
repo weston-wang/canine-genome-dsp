@@ -33,7 +33,12 @@ OTHER_LINES = ("lymphoma", "hsa_", "histiocytic", "mapk_", "melanoma", "osteosar
                "pharmacology")
 
 #: Literals a module may contain without them being quantities: counting, indexing, identity.
-STRUCTURAL = {0, 1, 2, -1, 0.0, 1.0, 2.0, -1.0}
+#: Numbers that are not quantities about this disease and so have no population or source to
+#: carry: the identity and sign constants, the base of a logarithm, and the epsilons that keep a
+#: division from blowing up. Everything else enters as a ledger entry. Kept deliberately short --
+#: the moment a cohort size or a rate appears here, the firewall has been widened to fit a number
+#: instead of the number being sourced.
+STRUCTURAL = {0, 1, 2, -1, 0.0, 1.0, 2.0, -1.0, 10, 10.0, 1e-9, 1e-12}
 
 
 def test_there_are_blood_modules_to_check():

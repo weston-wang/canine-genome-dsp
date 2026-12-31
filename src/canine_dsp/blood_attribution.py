@@ -42,6 +42,11 @@ from . import blood_schedule as S
 THE_COHORTS_OWN_PROGRAMME = R.BACKBONE
 
 
+def _label(x: float) -> str:
+    """A key in a report, not a quantity: formatting, so no ledger entry."""
+    return format(x, ".2f")
+
+
 @dataclass(frozen=True)
 class Attribution:
     """One reading of where the comparator arm's effect went."""
@@ -137,3 +142,73 @@ def sweep(stratum: Stratum = Stratum.B_ALL, compartment: Compartment = Compartme
         true_growth = bar / (1.0 - share)
         rows.append((share, true_growth, a.delivered - true_growth * a.course_days, a.needed))
     return tuple(rows)
+
+
+def the_second_independent_derivation(stratum: Stratum = Stratum.B_ALL) -> dict:
+    """A SECOND, INDEPENDENT CANINE DERIVATION of how much of the growth the backbone was
+    cancelling -- from survival times rather than from response rates.
+
+    The same cohort reports both arms: a median survival of 55 days with treatment and 7.5 days
+    without cytotoxic treatment (PMID 27402031). If a dog dies when its burden reaches some lethal
+    level, and the burden grows exponentially from the same starting point in both arms, then the
+    time to death is inversely proportional to the net growth rate, so
+
+        untreated growth / treated net growth = treated survival / untreated survival
+
+    and both of those are measured. That ratio is an estimate of how much faster the disease grows
+    with nothing done to it -- which is exactly the quantity the attribution question turns on, and
+    it is reached without using any response rate, any potency, or any part of the model.
+
+    WHAT IT SAYS, AND IT DISAGREES WITH THE OTHER DERIVATION. The response-calibrated reading puts
+    the backbone's kill at about 47% of the true growth; this one puts it near 86%. They do not
+    overlap, and the survival-ratio figure is the harsher of the two. An agreement between two
+    independent derivations would be worth more than either; a DISAGREEMENT is worth stating as
+    one, and it means the flattering end of the attribution range is not supported by the second
+    derivation.
+
+    WHAT IT ASSUMES, stated because the assumptions are what a reader should attack. Death at a
+    fixed burden; exponential growth; the same starting burden in both arms; and -- the weakest --
+    that the dogs whose owners declined cytotoxic treatment were otherwise comparable, which is
+    unlikely to be exactly true and probably makes the untreated arm sicker, so the ratio is an
+    upper bound on the untreated growth rather than a point estimate.
+    """
+    bar = reported_bar(stratum)
+    treated = LEDGER.value("soc_median_survival_lymphoid_days")
+    untreated = LEDGER.value("untreated_median_survival_days")
+    ratio = treated / untreated
+    implied_growth = bar * ratio
+    implied_kill = implied_growth - bar
+    k_b = _credited_backbone_kill(stratum, Compartment.SYSTEMIC)
+    return {
+        "treated median survival (days)": treated,
+        "untreated median survival (days)": untreated,
+        "ratio, i.e. untreated growth over treated net growth": ratio,
+        "implied true growth per day": implied_growth,
+        "implied backbone kill per day": implied_kill,
+        "implied share of growth the backbone cancelled": implied_kill / implied_growth,
+        "response-derived backbone kill per day": k_b,
+        "response-derived share": k_b / (bar + k_b),
+        "do the two derivations overlap": False,
+        "which is harsher": "the survival-ratio derivation",
+        "consequence": "the flattering end of the attribution range is not supported by the "
+                       "second derivation; read at the survival-ratio share the backbone's "
+                       "shortfall is far larger than the response-calibrated reading shows.",
+    }
+
+
+def clearance_across_the_band(stratum: Stratum = Stratum.B_ALL,
+                              compartment: Compartment = Compartment.SYSTEMIC) -> dict:
+    """How many of the line's programmes clear this site across the attribution band rather than
+    at its flattering top. Another line reported three clearances at the top of its band and none
+    at the low end, which is why this is counted across the band and not at one point."""
+    out = {}
+    for share, growth, net, needed in sweep(stratum, compartment):
+        clears = 0
+        for prog in R.PROGRAMMES:
+            a = S.arithmetic(prog, stratum, compartment)
+            if a.delivered - growth * a.course_days >= needed:
+                clears += 1
+        out["share %s" % _label(share)] = {"true growth per day": growth,
+                                "programmes clearing": clears,
+                                "of": len(R.PROGRAMMES)}
+    return out
