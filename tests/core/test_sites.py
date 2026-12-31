@@ -59,12 +59,62 @@ def test_every_thin_site_has_a_closure_on_the_delivery_axis_and_its_cost_named()
     for key, d in sites.THIN_SITES_AND_HOW_THEY_CLOSE.items():
         assert key in sites.SITES_BY_KEY
         assert len(d["closure_on_the_delivery_axis"]) > 80
-        assert "NOT yet wired" in d["what_it_costs"], (
-            "a procedure must be charged as a drug on this line; an unwired closure says so")
+        assert "WIRED" in d["what_it_costs"], (
+            "a procedure must be charged as a drug on this line, and these now are")
 
 
 def test_the_marrow_site_is_not_claimed_as_closed_in_the_same_sense():
     d = sites.THE_MARROW_SITE_IS_A_DIFFERENT_KIND_OF_PROBLEM
     assert "BINDING TOXICITY ORGAN" in d["finding"]
-    assert d["status"].startswith("NOT a closed route")
     assert "correlation" in d["why_the_margin_still_closes"].lower()
+
+
+def test_the_two_marrow_gates_are_one_constraint_and_coupling_costs_something():
+    """Scoring them side by side credited a combination of kill and tolerance that cannot co-occur."""
+    coupled = sites.marrow_site_coupled(n=4000)
+    # The marrow bar is the only one of the seven above the brain's.
+    assert coupled["bar_per_day"] > 0.055
+    assert sites.derived_bar_verdicts()["the_only_bar_above_the_brain_bar"] == [sites.MARROW_SITE]
+    # Coupling must COST share, not be a relabelling of the same number.
+    assert coupled["both_in_the_same_draw"] < 0.60
+    fixed = sites.marrow_site_closed_by_dropping_the_marrow_loading_agent(n=4000)
+    assert fixed["both_gates_in_the_same_draw"] > coupled["both_in_the_same_draw"]
+    assert fixed["margin_on_marizomib_alone"] > 0
+    assert "mebendazole" not in " ".join(fixed["agents_kept"])
+
+
+def test_every_site_with_a_cohort_gets_its_own_bar_and_the_rest_are_swept():
+    d = sites.derived_bar_verdicts()
+    assert d["sites_that_open_against_their_own_bar"] == []
+    # Peripheral presentations take LONGER to kill, so their bars come out BELOW the brain's.
+    assert d["derived"][sites.PERFUSED_SOFT_TISSUE]["relative_to_the_brain_bar"] < 1.0
+    assert d["derived"][sites.SYNOVIAL]["relative_to_the_brain_bar"] < 0.2
+    s = sites.swept_bar_verdicts()
+    assert set(s["swept"]) == set(k for k in sites.BARLESS_SITES if k in sites.SITES_BY_KEY)
+    # And the honest result: the barless sites do NOT all survive the whole sweep.
+    assert s["sites_that_survive_the_whole_sweep"] != list(s["swept"])
+
+
+def test_the_thin_sites_are_wired_and_two_close_by_removing_the_compartment():
+    w = sites.thin_sites_wired(n=3000)
+    assert w["eye_and_testis"]["cost_in_treatment_deaths"] > 0, "an operation must cost something"
+    assert w["eye_and_testis"]["still_passes_the_standard_of_care_gate"]
+    assert w["bone"]["margin_against_its_own_bar"] > 0
+    for c in sites.COMPARTMENT_REMOVALS:
+        assert "removed" in c.plainly or "not treated" in c.plainly, "say it plainly"
+
+
+def test_a_second_mechanism_exists_outside_the_skull_and_the_unusable_one_is_named():
+    d = sites.SECOND_MECHANISM_OUTSIDE_THE_SKULL
+    assert len(d["passes"]) >= 2
+    lom = d["passes"]["lomustine at a reduced dose"]
+    assert "17338159" in lom["evidence"] and "21155191" in lom["evidence"]
+    assert "marrow" in lom["where_it_is_admissible"]
+    assert "COULD NOT FIND THE SOURCE" in d["a_candidate_i_cannot_use"]["ponatinib"]
+
+
+def test_the_record_says_the_earlier_verdicts_were_brain_only():
+    d = sites.WHAT_THE_EARLIER_VERDICTS_WERE_ABOUT
+    assert "BRAIN-ONLY" in d["statement"]
+    assert "full_ledger" in d["which_verdicts"]
+    assert "enumeration" in d["why_it_reads_worse_than_a_wrong_number"]

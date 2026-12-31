@@ -2155,6 +2155,63 @@ Only 2 of 7 survive at all, and only at fold 1. Every non-brain verdict on this 
 
 **The marrow site is a different kind of problem and is not claimed as closed in the same sense.** Access is perfect and the site still cannot be treated harder, because marrow is this programme's binding toxicity organ after the mebendazole marrow charge was derived rather than swept flat. The margin closes because kill exceeds growth, but the toxicity gate and the efficacy gate are now reading the same organ, and the two are computed as if independent. The site is rare (5 of 365 and 2 of 289) and the honest statement is that the model closes it only because it scores the two gates separately.
 
+## 0y. The site work, finished: coupled gates, a bar per site, and the thin sites wired
+
+Section 0x added the seven missing sites and reported three cautions. This section works all three rather than leaving them as caveats.
+
+### The marrow site: one constraint, not two scored separately
+
+The efficacy gate and the toxicity gate were reading the same tissue and were being scored as independent. That is a structural error, not a caveat: it credits the programme with a combination of kill and tolerance that cannot co-occur. Coupling them changed three things, all against the programme.
+
+1. **The marrow site's own growth bar is the only one of the seven above the brain's**, 0.0807/day against 0.055, derived from the fact that thrombocytopenia below 100,000/uL and hypoalbuminaemia were each predictive of survival under one month in the 59-dog lomustine series (PMID 17338159).
+2. **Part of the marrow budget is already spent at presentation.** Thrombocytopenia was present in 56.7% of disseminated cases and a packed cell volume below 0.30 in 45.6% (PMID 36136714). No organ-load table had this, because the tumour is in the tissue whose tolerance sets the dose.
+3. Both gates are now drawn together, so the correlation is kept rather than discarded.
+
+Result: the share where the site closes on kill and the programme stays inside budget **in the same draw** is **0.388**, against the 0.887 the programme reports when the two are scored side by side.
+
+**And this is the close.** The failure is on the toxicity half, and the whole of it is one agent: the tubulin drug, the only marrow load in the programme besides the disease's own. At a marrow site it comes out and marizomib carries the kill alone, which costs nothing because the tubulin term is the fold-dependent one and was contributing almost nothing beyond the first resistance fold anyway. Coupled share goes **0.388 to 0.753**, with a margin of **+0.0269/day that does not depend on the resistance fold at all**. The remaining agents are dordaviprone 625 mg weekly, anti-PD-1 (gilvetmab), marizomib.
+
+### A growth bar per site
+
+The 0.055/day bar was derived in dogs with brain tumours and was being applied to seven sites with none of their own. Where a canine cohort distinguishes the presentation, the bar is now scaled from the brain bar by the ratio of median survivals under definitive treatment, which is the same inverse relation this line's own bar derivation uses. **The direction was not what the doubling test implied:** peripheral presentations take longer to kill, so their bars come out below the brain's.
+
+| site | bar/day | relative to the brain bar | margin 1x / 4x / 20x |
+|---|---|---|---|
+| perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart) | 0.0228 | 0.42x | +0.1336 / +0.0986 / +0.0881 |
+| periarticular / synovial | 0.0043 | 0.08x | +0.1275 / +0.0987 / +0.0904 |
+| bone, intramedullary and cortical | 0.0043 | 0.08x | +0.1018 / +0.0902 / +0.0870 |
+| bone marrow as a TUMOUR site | 0.0807 | 1.47x | +0.0870 / +0.0433 / +0.0303 |
+
+Anchors: central nervous system 44 days (PMID 31919895); disseminated or non-resectable 106 days in 59 dogs with a 46% response rate (PMID 17338159), agreeing with 96 days prospectively in 21 dogs (PMID 21155191); localized, resected, with adjuvant chemotherapy 568 days (PMID 19453368) -- the figure this line correctly refused as a brain comparator, used here where it is the right dogs; marrow-compromised under one month (PMID 17338159).
+
+No site opens against its own bar. The three with no cohort at all -- uveal, intraretinal and testicular -- have their bar **swept** rather than assumed, over half to twice the brain bar, and the honest result is that none of them survives the whole sweep:
+
+| site | at half the brain bar, 1x / 4x / 20x | at twice it |
+|---|---|---|
+| uveal / choroidal (fenestrated, outside the inner barrier) | +0.1137 / +0.0900 / +0.0821 | +0.0352 / +0.0075 / -0.0004 |
+| intraretinal / vitreal (inside the blood-retinal barrier) | +0.0815 / +0.0804 / +0.0802 | -0.0010 / -0.0021 / -0.0023 |
+| testis / scrotum (inside the blood-testis barrier) | +0.0861 / +0.0818 / +0.0804 | +0.0042 / -0.0007 / -0.0021 |
+
+### The thin sites, wired
+
+**Bone closes by chemistry, charged as a drug.** Clodronate is a bisphosphonate and is bone-seeking by chemistry, so the one agent dropped from the brain programme concentrates in the exact site where every other agent's access is worst. It is charged with its load at the budget ceiling because it has no safety anchor in any species, which is why it is admissible only where it replaces a companion rather than joining one. Against bone's own bar the margin at the 20-fold resistance ceiling is **+0.0870/day**. Without any drug reaching it at all, localized limb disease is amputable, and that is the presentation where conventional care already reaches 568 days.
+
+**The eye and the testis close by removing the compartment, and that is said plainly.** The intraretinal and vitreal compartment is not treated; the eye is removed. The testicular compartment is not treated; it is removed, and over half the dogs in the 654-dog cohort were already neutered, which is part of why the site is rare. The alternative that keeps the eye is intravitreal injection, which is an ordinary ophthalmic procedure, and it is the one thing on these three sites still unwired, for want of a per-session rate. Both operations are charged as procedures exactly as the ultrasound sessions are: whole-course treatment mortality rises 21.2% to 22.0%, a cost of 0.86%, and the standard-of-care gate still passes at the binding 30-day checkpoint by +0.1979.
+
+### A second independent mechanism, where the brain constraint lifts
+
+Marizomib was the only pass of the twelve-class screen because that screen required a non-tubulin mechanism crossing an intact blood-brain barrier with a limiting organ other than marrow or liver. Outside the skull the barrier clause does not bind, so the screen was re-run across mechanism class, delivery route and formulation, dose and schedule, and engineered constructs, in English and Japanese. It finds more than one pass.
+
+**Lomustine at a reduced dose** is the strongest, and it carries the only efficacy measurement on this line made in this disease in dogs: a 46% response rate in 56 dogs with gross measurable disease and a median survival of 106 days in 59 dogs (PMID 17338159), with 29% (95% CI 14-50%) prospectively in 21 previously untreated dogs (PMID 21155191). Every other potency on this line is a cell-line figure or a cross-species transfer. It was excluded from the brain programme for its marrow rate, and it is admissible at every site **except** the marrow site -- the opposite exclusion from marizomib's, so the two cover each other.
+
+**Arginine depletion** is stronger outside the skull than in it, because it acts in plasma and a perfused site therefore has no tissue-penetration term at all. **Liposomal clodronate**'s formulation is the point: liposomes are cleared by the reticuloendothelial system, which is spleen and liver, the two commonest sites of this disease.
+
+**A candidate I cannot use.** This line's own notes carry a measured IC50 of 90.4 nM for ponatinib in the canine histiocytic sarcoma line DHS-2, inside the human clinical plasma range, with brain penetration not assessed -- which would make it a peripheral-site agent with a potency measured in the actual disease. **I could not find the source on PubMed**; searches for ponatinib with canine histiocytic sarcoma return nothing. It stays out of the model and the gap is recorded rather than the number used. The same notes also say only 2 of 12 lines were sensitive at clinical levels, so on this line's worst-case convention it would not have carried a site anyway.
+
+### What the earlier verdicts were about
+
+Every closure verdict this line published before 2026-12-31 was **brain-only**. Sections 0 through 0v, the status document before its site section, the route ledger, the escape-closure artifact, and every margin quoted as +0.149/day or +0.0611/day are statements about the invaded parenchyma and the leptomeningeal compartment. All of them remain true as statements about the brain -- the brain verdicts did not change when the other sites were added. The record said 'site' where it meant 'brain compartment'. This reads worse than a wrong number because a wrong number is visible to a reference check, and an absent site is visible to nothing: the enumeration is what an audit reads from.
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

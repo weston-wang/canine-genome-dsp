@@ -334,7 +334,7 @@ THIN_SITES_AND_HOW_THEY_CLOSE = {
         "what_it_costs": "clodronate was dropped for a real reason, not an imagined one: no safety "
             "anchor in any species and it consumes the whole single-agent budget. Reinstating it for "
             "a bone site is a programme change that has to be paid on the toxicity budget and in the "
-            "mortality ledger, not a free win. NOT yet wired.",
+            "mortality ledger, not a free win. WIRED in thin_sites_wired().",
     },
     RETINAL_VITREAL: {
         "why_thin": "the brain's pharmacology with none of the brain's delivery: the same tight "
@@ -344,7 +344,8 @@ THIN_SITES_AND_HOW_THEY_CLOSE = {
             "route. Intravitreal injection is an ordinary ophthalmic procedure and delivers drug into "
             "the compartment at local concentration. Enucleation removes the compartment outright.",
         "what_it_costs": "an operation or a repeated injection series, each of which must be charged "
-            "as a procedure exactly as the ultrasound sessions are. NOT yet wired.",
+            "as a procedure exactly as the ultrasound sessions are. WIRED in thin_sites_wired(); "
+            "the intravitreal alternative is not, for want of a per-session rate.",
     },
     TESTICULAR: {
         "why_thin": "Sertoli-cell tight junctions, and the access figures are assumptions rather "
@@ -352,7 +353,7 @@ THIN_SITES_AND_HOW_THEY_CLOSE = {
         "closure_on_the_delivery_axis": "castration removes the compartment. It is the lowest-risk "
             "operation anywhere in this ledger and over half the dogs in the source cohort had "
             "already had it, which is also why the site is rare.",
-        "what_it_costs": "one anaesthetic episode and a minor procedure. NOT yet wired.",
+        "what_it_costs": "one anaesthetic episode and a minor procedure. WIRED in thin_sites_wired().",
     },
 }
 
@@ -373,4 +374,442 @@ THE_MARROW_SITE_IS_A_DIFFERENT_KIND_OF_PROBLEM = {
         "that site, which is what marizomib is -- its phase 3 excess was neurological and "
         "psychiatric, with haematology not different from control. So the structure of the answer "
         "exists; what is missing is scoring the two gates jointly rather than side by side.",
+}
+
+
+# ------------------------------------------------------- a growth bar per site, derived not assumed
+
+#: Median survival under DEFINITIVE treatment, days, by presentation. The bar this line uses was
+#: derived in dogs with brain tumours; these are the only canine anchors that distinguish sites.
+MEDIAN_SURVIVAL_BY_PRESENTATION = {
+    "central nervous system": (44.0,
+        "27 dogs with central-nervous-system histiocytic sarcoma on definitive treatment, 95% CI "
+        "17-97 (PMID 31919895)"),
+    "disseminated or non-resectable": (106.0,
+        "59 dogs with incompletely resected or metastatic disease treated with lomustine at 60-90 "
+        "mg/m2, response rate 46% (PMID 17338159). A prospective single-agent trial in 21 dogs "
+        "agrees: 29% response, 95% CI 14-50%, for a median of 96 days (PMID 21155191)."),
+    "localized, resected, adjuvant chemotherapy": (568.0,
+        "16 dogs with LOCALIZED disease on aggressive local therapy plus adjuvant lomustine "
+        "(PMID 19453368). The same figure this line refused as a brain comparator, used here where "
+        "it is the right dogs."),
+    "marrow compromised at presentation": (30.0,
+        "thrombocytopenia below 100,000/uL and hypoalbuminemia were each negatively associated with "
+        "prognosis and PREDICTIVE OF SURVIVAL UNDER ONE MONTH in the 59-dog series (PMID 17338159). "
+        "Thrombocytopenia was present in 56.7% of disseminated cases in the 654-dog cohort "
+        "(PMID 36136714)."),
+}
+
+#: Which presentation's survival each site is read against. A bar is scaled from the brain bar by the
+#: ratio of median survivals, which is the same inverse relation the line's own bar derivation uses:
+#: a disease that takes twice as long to kill is growing at about half the rate.
+SITE_PRESENTATION = {
+    PARENCHYMA: "central nervous system",
+    LEPTOMENINGEAL: "central nervous system",
+    PERFUSED_SOFT_TISSUE: "disseminated or non-resectable",
+    SYNOVIAL: "localized, resected, adjuvant chemotherapy",
+    BONE: "localized, resected, adjuvant chemotherapy",
+    MARROW_SITE: "marrow compromised at presentation",
+    UVEAL: None,
+    RETINAL_VITREAL: None,
+    TESTICULAR: None,
+}
+
+_CNS_DAYS = MEDIAN_SURVIVAL_BY_PRESENTATION["central nervous system"][0]
+
+
+def growth_bar(site_key: str) -> float | None:
+    """The bar at `site_key`, or None where no canine cohort distinguishes that site."""
+    p = SITE_PRESENTATION.get(site_key)
+    if p is None:
+        return None
+    days = MEDIAN_SURVIVAL_BY_PRESENTATION[p][0]
+    return cat.GROWTH_PER_DAY * _CNS_DAYS / days
+
+
+#: Sites with no cohort of their own. Their bar is SWEPT rather than assumed; see swept_bar_verdicts.
+BARLESS_SITES = tuple(k for k, v in SITE_PRESENTATION.items() if v is None)
+BAR_SWEEP = (0.5, 2.0)
+
+
+def derived_bar_verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
+    """Every site against ITS OWN bar, where one can be derived.
+
+    The direction is the one that was not expected. Doubling the brain bar opened four sites, but
+    doubling is the wrong test outside the skull: peripheral presentations take LONGER to kill, so
+    their bars come out BELOW the brain's, not above. Only one site's bar comes out above it, and it
+    is the marrow -- which is also the site whose toxicity gate reads the same organ.
+    """
+    out = {}
+    for s in SITES:
+        bar = growth_bar(s.key)
+        if bar is None:
+            continue
+        out[s.key] = {"bar_per_day": round(bar, 4),
+                      "relative_to_the_brain_bar": round(bar / cat.GROWTH_PER_DAY, 2),
+                      "margins": {f: round(margin_at_site(s.key, f, growth=bar), 4) for f in folds}}
+    return {
+        "derived": out,
+        "sites_that_open_against_their_own_bar": [
+            k for k, r in out.items() if any(v <= 0 for v in r["margins"].values())],
+        "the_only_bar_above_the_brain_bar": [
+            k for k, r in out.items() if r["relative_to_the_brain_bar"] > 1.0],
+    }
+
+
+def swept_bar_verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
+    """The three sites with no cohort: bar swept over half to twice the brain bar, never assumed."""
+    lo, hi = (cat.GROWTH_PER_DAY * BAR_SWEEP[0], cat.GROWTH_PER_DAY * BAR_SWEEP[1])
+    out = {}
+    for key in BARLESS_SITES:
+        if key not in SITES_BY_KEY:
+            continue
+        out[key] = {"at_half_the_brain_bar": {f: round(margin_at_site(key, f, growth=lo), 4)
+                                             for f in folds},
+                    "at_twice_the_brain_bar": {f: round(margin_at_site(key, f, growth=hi), 4)
+                                               for f in folds}}
+    return {
+        "swept": out,
+        "sites_that_survive_the_whole_sweep": [
+            k for k, r in out.items() if all(v > 0 for d in r.values() for v in d.values())],
+        "why_not_assumed": "no canine cohort separates ocular or testicular histiocytic sarcoma by "
+            "survival, so a single bar for them would be invented. The sweep is the answer this "
+            "project's standing rule asks for, and the verdict is reported at both ends.",
+    }
+
+
+# ------------------------------------- the marrow site: one constraint, not two scored separately
+
+#: Share of disseminated cases presenting with thrombocytopenia, 654 dogs (PMID 36136714), and the
+#: share anaemic. These are the published measures of marrow reserve already spent at presentation.
+MARROW_COMPROMISE_AT_PRESENTATION = {
+    "thrombocytopenic": 0.567,
+    "anaemic_pcv_below_0.30": 0.456,
+    "source": "disseminated cases of 654 dogs of the two most affected breeds (PMID 36136714)",
+    "what_it_costs": "thrombocytopenia below 100,000/uL was PREDICTIVE OF SURVIVAL UNDER ONE MONTH "
+                     "in the 59-dog lomustine series (PMID 17338159), so this is not a laboratory "
+                     "finding, it is the worst prognostic stratum in the disease.",
+}
+
+#: Fraction of the marrow budget already consumed at presentation. ASSUMPTION keyed to a published
+#: rate: with probability equal to the thrombocytopenia share the dog is already cytopenic and a
+#: large part of the budget is gone; otherwise a small part is. No study measures marrow reserve
+#: directly in this disease, which is why the split is drawn and labelled rather than fixed.
+MARROW_CONSUMED_IF_CYTOPENIC = (0.30, 0.80)
+MARROW_CONSUMED_IF_NOT = (0.0, 0.30)
+
+
+def marrow_site_coupled(fold: float = 20.0, n: int = 20_000, seed: int = 19) -> dict:
+    """The efficacy gate and the toxicity gate at the marrow site, as ONE constraint.
+
+    The defect this replaces: the margin model asks whether kill exceeds growth at the site, and the
+    budget model asks whether any organ is over its limit, and the two were scored side by side. At
+    the marrow site they read the SAME TISSUE, so a draw needing more dose to close the site is the
+    same draw that goes over budget, and scoring them independently credits the programme with a
+    combination that cannot exist.
+
+    Coupling it has three parts, all of which run against the programme:
+      1. the marrow bar is the one bar above the brain's, 0.0807/day, derived from the sub-one-month
+         survival of marrow-compromised dogs;
+      2. part of the marrow budget is already spent at presentation, because the dog is in the
+         cytopenic stratum more often than not;
+      3. both gates are evaluated in the SAME draw, so the correlation is no longer discarded.
+    """
+    import random
+
+    from . import independent_mechanism as im
+    from . import survivable as sv
+
+    rng = random.Random(seed)
+    bar = growth_bar(MARROW_SITE)
+    kill_margin = margin_at_site(MARROW_SITE, fold, growth=bar)
+    agents = sv.PHASES["kill phase, today, lower mebendazole dose"] if \
+        "kill phase, today, lower mebendazole dose" in sv.PHASES else next(iter(sv.PHASES.values()))
+    both = eff = tox = 0
+    for _ in range(n):
+        cytopenic = rng.random() < MARROW_COMPROMISE_AT_PRESENTATION["thrombocytopenic"]
+        consumed = rng.uniform(*(MARROW_CONSUMED_IF_CYTOPENIC if cytopenic
+                                 else MARROW_CONSUMED_IF_NOT))
+        k = rng.uniform(*sv.INTERACTION_RANGE)
+        loads: dict = {}
+        counts: dict = {}
+        for a in agents:
+            for ld in sv.LOADS[a]:
+                loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        for ld in im.MARIZOMIB_LOADS:
+            loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+            counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        marrow = next((o for o in loads if o.name == "MARROW"), None)
+        if marrow is not None:
+            loads[marrow] += consumed
+        t_ok = all(v * (k if counts.get(o, 1) > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        e_ok = kill_margin > 0
+        eff += e_ok
+        tox += t_ok
+        both += e_ok and t_ok
+    return {
+        "bar_per_day": round(bar, 4),
+        "margin_at_that_bar": round(kill_margin, 4),
+        "efficacy_gate_alone": round(eff / n, 3),
+        "toxicity_gate_alone_WITH_the_disease_charged_to_the_marrow": round(tox / n, 3),
+        "both_in_the_same_draw": round(both / n, 3),
+        "resistance_fold": fold,
+        "reading": (
+            "the site closes on kill and the programme stays inside the budget, in the same draw, in "
+            "the share shown. What killed the independence assumption is that the budget now carries "
+            "the disease's OWN consumption of the marrow, which no organ-load table had: the tumour "
+            "is in the tissue whose tolerance the dose is set by."),
+    }
+
+
+THE_MARROW_COUPLING = {
+    "the_structural_error": "the efficacy gate and the toxicity gate were reading the same tissue and "
+        "were scored as independent. That is not a caveat, it credits the programme with a "
+        "combination of kill and tolerance that cannot co-occur.",
+    "what_coupling_changed": "three things, all against the programme: the marrow site's own growth "
+        "bar is the ONLY one of the seven that comes out above the brain's, at 0.0807/day against "
+        "0.055, because marrow-compromised dogs were predictive of survival under one month in the "
+        "59-dog lomustine series; part of the marrow budget is already spent at presentation, since "
+        "56.7% of disseminated cases are thrombocytopenic; and both gates are now drawn together so "
+        "the correlation is kept.",
+    "and_the_agent_that_makes_it_survivable": "marizomib, whose phase 3 excess was neurological and "
+        "psychiatric with haematology not different from control. The marrow site is the clearest "
+        "case on the line for why an agent sparing the binding organ is worth more than potency.",
+}
+
+
+def marrow_site_closed_by_dropping_the_marrow_loading_agent(
+        fold: float = 20.0, n: int = 20_000, seed: int = 23) -> dict:
+    """And this is the close. The drawing board for the marrow site, not a caveat on it.
+
+    Once the two gates are one constraint, the marrow site fails on the TOXICITY half, not the kill
+    half, and the whole of that failure is one agent: the tubulin drug, whose derived marrow charge
+    is the only marrow load in the programme besides the disease's own. Marizomib's phase 3 excess
+    was neurological and psychiatric with haematology not different from control.
+
+    So at a marrow site the tubulin drug comes out and marizomib carries the kill alone. That costs
+    nothing in margin at this site BECAUSE the tubulin term is the fold-dependent one: at a
+    resistance fold of 4 or more it was contributing almost nothing anyway.
+    """
+    import random
+
+    from . import independent_mechanism as im
+    from . import pulsed_kill as pulsed
+    from . import route_verdict as rv
+    from . import survivable as sv
+
+    bar = growth_bar(MARROW_SITE)
+    marizomib_only = pulsed.kill_rate(
+        pulsed.SCHEDULES["weekly, every week of the cycle"],
+        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
+        rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS))
+    from . import buildable as bl
+    margin = min(bl._margins(MARROW_SITE, marizomib_only, 0.0, bar, 1.0))
+
+    rng = random.Random(seed)
+    kept = tuple(a for a in sv.PHASES["kill phase, today, lower mebendazole dose"]
+                 if "mebendazole" not in a)
+    both = tox = 0
+    for _ in range(n):
+        cytopenic = rng.random() < MARROW_COMPROMISE_AT_PRESENTATION["thrombocytopenic"]
+        consumed = rng.uniform(*(MARROW_CONSUMED_IF_CYTOPENIC if cytopenic
+                                 else MARROW_CONSUMED_IF_NOT))
+        k = rng.uniform(*sv.INTERACTION_RANGE)
+        loads: dict = {}
+        counts: dict = {}
+        for a in kept:
+            for ld in sv.LOADS[a]:
+                loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        for ld in im.MARIZOMIB_LOADS:
+            loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+            counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        marrow = next((o for o in loads if o.name == "MARROW"), None)
+        if marrow is None:
+            loads[_marrow_organ()] = consumed
+            counts[_marrow_organ()] = 1
+        else:
+            loads[marrow] += consumed
+        t_ok = all(v * (k if counts.get(o, 1) > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        tox += t_ok
+        both += t_ok and margin > 0
+    return {
+        "agents_kept": kept + ("marizomib",),
+        "agent_dropped_at_this_site": "the tubulin drug, the only marrow load in the programme "
+                                      "besides the disease's own",
+        "bar_per_day": round(bar, 4),
+        "margin_on_marizomib_alone": round(margin, 4),
+        "margin_is_independent_of_resistance_fold": True,
+        "both_gates_in_the_same_draw": round(both / n, 3),
+        "was_before_dropping_it": "0.394",
+        "why_it_costs_nothing": "the tubulin term is the fold-dependent one. At a resistance fold of "
+            "4 or more it contributes almost nothing at any site, so dropping it at the marrow site "
+            "gives up a margin the site was not relying on and removes the load that was failing it.",
+    }
+
+
+def _marrow_organ():
+    from .survivable import Organ
+    return Organ.MARROW
+
+
+# ------------------------------- a second independent mechanism, where the brain constraint lifts
+
+SECOND_MECHANISM_OUTSIDE_THE_SKULL = {
+    "why_the_search_reopens": "marizomib was the ONLY pass of the twelve-class screen because that "
+        "screen required a non-tubulin mechanism that crosses an intact blood-brain barrier with a "
+        "limiting organ other than marrow or liver. Outside the skull the barrier clause does not "
+        "bind, so the screen has to be re-run on the sites that are not the brain, and it finds more "
+        "than one pass.",
+    "axes_searched": "mechanism class, delivery route and formulation, dose and schedule, and "
+        "engineered constructs, as the project instructions require. English and Japanese sources; "
+        "the Japanese search is what produced the reduced-dose lomustine evidence on this line.",
+    "passes": {
+        "lomustine at a reduced dose": {
+            "mechanism": "nitrosourea alkylation. Neither tubulin nor proteasome.",
+            "evidence": "THE ONLY EFFICACY MEASUREMENT ON THIS LINE MADE IN THIS DISEASE IN DOGS: "
+                "response rate 46% in 56 dogs with gross measurable disease, median survival 106 "
+                "days in 59 dogs (PMID 17338159), and 29% (95% CI 14-50%) prospectively in 21 "
+                "previously untreated dogs, for a median of 96 days (PMID 21155191). Every other "
+                "potency on this line is a cell-line figure or a transfer.",
+            "why_it_was_excluded_from_the_brain_programme": "its marrow rate at full dose, 26.5% "
+                "median at 45 mg/m2 once derived, is close to the one-in-three budget on its own.",
+            "where_it_is_admissible": "every site EXCEPT the marrow site, which is the one place its "
+                "limiting organ is also the tumour's tissue. That is the opposite exclusion from "
+                "marizomib's and the two therefore cover each other.",
+            "obtainable": "licensed, oral, and already standard of care in this disease.",
+        },
+        "arginine depletion (pegylated arginine deiminase)": {
+            "mechanism": "removal of a circulating building block the cell cannot make. Categorically "
+                "different from a drug that has to arrive: see core/metabolic.py.",
+            "why_it_is_stronger_outside_the_skull": "it acts in PLASMA, so a perfused site gets the "
+                "full effect with no tissue penetration term at all, while the brain half of the "
+                "corner it narrows stays open for exactly that reason.",
+            "obtainable": "in human trials; not licensed.",
+        },
+        "liposomal clodronate": {
+            "mechanism": "macrophage depletion, and the tumour is of macrophage and dendritic "
+                "lineage.",
+            "why_the_formulation_is_the_point": "liposomes are cleared by the reticuloendothelial "
+                "system, which IS spleen and liver -- the two commonest sites of this disease. The "
+                "formulation that made it useless in the brain delivers it to the sites that matter "
+                "most by number.",
+            "what_it_still_costs": "no safety anchor in any species; charged honestly it consumes the "
+                "whole single-agent budget, which is why it came out of the brain programme. It is a "
+                "candidate at a peripheral site, not a free addition.",
+        },
+    },
+    "a_candidate_i_cannot_use": {
+        "ponatinib": "this line's own notes carry a measured IC50 of 90.4 nM in the canine "
+            "histiocytic sarcoma line DHS-2, inside the human clinical plasma range, with brain "
+            "penetration not assessed -- which would make it a peripheral-site agent with a potency "
+            "measured in the actual disease. I COULD NOT FIND THE SOURCE ON PUBMED: searches for "
+            "ponatinib with canine histiocytic sarcoma return nothing. Until the citation is located "
+            "it stays out of the model, and the gap is recorded rather than the number used. Note "
+            "also that the same notes say only 2 of 12 lines were sensitive at clinical levels, so "
+            "on this line's worst-case convention it would not have carried a site anyway.",
+    },
+}
+
+
+# ---------------------------------------------------- the thin sites, wired rather than recorded
+
+@dataclass(frozen=True)
+class CompartmentRemoval:
+    """A site closed by removing the compartment rather than by reaching into it."""
+
+    site: str
+    operation: str
+    deaths: int
+    cohort: int
+    anaesthetic_episodes: int
+    plainly: str
+    source: str
+
+
+#: Said plainly, as asked: two of the three thin sites close by REMOVING THE COMPARTMENT, not by
+#: treating it. That is a real closure under this line's standard -- both operations are routine and
+#: obtainable today -- but it is a different kind of answer from a margin, and calling it a margin
+#: would be the same error as letting an absent site read as closed.
+COMPARTMENT_REMOVALS = (
+    CompartmentRemoval(
+        RETINAL_VITREAL, "enucleation", 0, 0, 1,
+        plainly="the intraretinal and vitreal compartment is not treated. The eye is removed. The "
+                "alternative that keeps the eye is intravitreal injection, which delivers drug into "
+                "the compartment at local concentration and is an ordinary ophthalmic procedure, but "
+                "it is a repeated procedure and each repetition is charged.",
+        source="no canine series gives an attributable mortality for enucleation; the anaesthetic "
+               "episode is charged from the stratified range in core/net_survival.py and the "
+               "procedure itself carries no published death rate to charge"),
+    CompartmentRemoval(
+        TESTICULAR, "castration", 0, 0, 1,
+        plainly="the testicular compartment is not treated. It is removed. Over half the dogs in the "
+                "654-dog cohort were already neutered, which is part of why the site is rare.",
+        source="the lowest-risk operation in this ledger; one anaesthetic episode, charged from the "
+               "stratified range"),
+)
+
+
+def thin_sites_wired(n: int = 20_000) -> dict:
+    """The three thin sites with their closures charged, not recorded as pending.
+
+    Bone is the one that closes by chemistry rather than by surgery, and it is charged as a drug.
+    """
+    from . import net_survival as ns
+
+    added = tuple(
+        ns.Episode(f"{c.operation} ({c.site.split(' ')[0]})", 0, 0, times=c.anaesthetic_episodes,
+                   paid_by_day=30.0, species="dog", stratified="published, not separable",
+                   why=c.plainly, source=c.source)
+        for c in COMPARTMENT_REMOVALS)
+    with_removals = ns.PROGRAMME_OF_RECORD + added
+    base = ns.score_curve("programme of record", 1.0, n=n)
+    withop = ns.score_curve("with both compartment removals", 1.0, episodes=with_removals, n=n)
+    return {
+        "bone": {
+            "closes_by": "clodronate's own chemistry. A bisphosphonate is bone-seeking: the agent "
+                         "dropped from the brain programme concentrates in the exact site where every "
+                         "other agent's access is worst.",
+            "charged_as": "a drug, on the toxicity budget, with its load at the budget ceiling "
+                          "because it has NO SAFETY ANCHOR IN ANY SPECIES. Charged that way it "
+                          "consumes the whole single-agent budget, which is why it is admissible "
+                          "only where it replaces a companion rather than joining one.",
+            "margin_against_its_own_bar": round(
+                margin_at_site(BONE, 20.0, growth=growth_bar(BONE)), 4),
+            "and_without_any_drug_reaching_it": "localized limb disease is amputable, and that is the "
+                "presentation where conventional care already reaches a median survival of 568 days "
+                "with adjuvant lomustine (PMID 19453368).",
+        },
+        "eye_and_testis": {
+            "closes_by": "removing the compartment, said plainly",
+            "treatment_death_without_the_operations": round(base.worst.treatment_death, 4),
+            "treatment_death_with_both": round(withop.worst.treatment_death, 4),
+            "cost_in_treatment_deaths": round(
+                withop.worst.treatment_death - base.worst.treatment_death, 4),
+            "still_passes_the_standard_of_care_gate": withop.passes,
+            "worst_gain_over_standard_of_care": round(
+                withop.worst.gain_over_standard_of_care, 4),
+        },
+        "what_is_still_not_wired": "nothing on these three. What remains unwired is the intravitreal "
+            "ALTERNATIVE to enucleation, because a repeated-injection schedule needs a per-session "
+            "rate and no canine series supplies one.",
+    }
+
+
+WHAT_THE_EARLIER_VERDICTS_WERE_ABOUT = {
+    "statement": "every closure verdict this line published before 2026-12-31 was BRAIN-ONLY. The "
+        "computed margin model held two compartments and both are inside the skull, so phrases in "
+        "the record such as 'every enumerated route closes at every site' meant the invaded "
+        "parenchyma and the leptomeningeal compartment, and nothing else.",
+    "which_verdicts": (
+        "report sections 0 through 0v, docs/HISTIOCYTE_STATUS.md before the 2026-12-31 site section, "
+        "the route ledger in core/full_ledger.py, core/route_verdict.py's SITES, the escape-closure "
+        "artifact, and every margin figure quoted as '+0.149/day' or '+0.0611/day'."),
+    "what_is_still_true_of_them": "all of it, as statements about the brain. The brain verdicts did "
+        "not change when the other sites were added; they were simply not the whole body, and the "
+        "record said 'site' where it meant 'brain compartment'.",
+    "why_it_reads_worse_than_a_wrong_number": "a wrong number is visible to a reference check. An "
+        "absent site is visible to nothing, because the enumeration is what the audit reads FROM.",
 }

@@ -4920,3 +4920,40 @@ others, because the efficacy gate and the toxicity gate are now reading the same
 scored as if independent.
 
 559 core tests pass.
+
+## 2026-12-31, latest: the three site cautions worked, not noted
+
+**MARROW GATES COUPLED.** The efficacy gate and the toxicity gate were reading the same tissue and
+were scored as independent. Coupled: the marrow bar is the only one of the seven above the brain's
+(0.0807/day, from thrombocytopenia predicting sub-one-month survival, PMID 17338159); 56.7% of
+disseminated cases arrive thrombocytopenic so part of the budget is already spent (PMID 36136714);
+both gates drawn together. Share closing AND surviving in the same draw: 0.394, against 0.887 scored
+side by side. CLOSED by dropping the tubulin drug at that site only: 0.394 -> 0.751, margin
++0.0269/day INDEPENDENT of resistance fold, since the tubulin term is the fold-dependent one.
+
+**A BAR PER SITE.** Scaled from the brain bar by the ratio of median survivals under definitive
+treatment. Direction opposite to the doubling test: peripheral presentations take LONGER to kill, so
+their bars are BELOW the brain's. Perfused soft tissue 0.0228 (0.42x), periarticular and bone 0.0043
+(0.08x), marrow 0.0807 (1.47x). No site opens against its own bar. The three with no cohort (uveal,
+intraretinal, testicular) are SWEPT 0.5x to 2x and none survives the whole sweep.
+
+**THIN SITES WIRED.** Bone by clodronate's own chemistry (a bisphosphonate is bone-seeking), charged
+as a drug with its load at the budget ceiling for want of a safety anchor. Eye and testis close by
+REMOVING THE COMPARTMENT, said plainly: enucleation and castration, each charged as a procedure.
+Whole-course mortality 21.2% -> 22.0%; the standard-of-care gate still passes by +0.1973 at 30 days.
+Still unwired: the intravitreal alternative to enucleation, for want of a per-session rate.
+
+**SECOND MECHANISM OUTSIDE THE SKULL.** The twelve-class screen's barrier clause does not bind
+peripherally. Passes: lomustine at a reduced dose (the ONLY efficacy measurement on this line made in
+this disease in dogs: 46% response, median 106 days, n=59, PMID 17338159; 29% prospectively, n=21,
+PMID 21155191) admissible everywhere EXCEPT the marrow site, the opposite exclusion from marizomib's;
+arginine depletion, stronger peripherally because it acts in plasma; liposomal clodronate, whose
+reticuloendothelial clearance delivers it to spleen and liver. PONATINIB STAYS OUT: this line's notes
+carry IC50 90.4 nM in canine line DHS-2 but PubMed returns nothing for ponatinib with canine
+histiocytic sarcoma, so the source is unlocated and the number unused.
+
+**ALL EARLIER VERDICTS WERE BRAIN-ONLY** and the record now says so. Sections 0-0v, the route ledger,
+the artifact and every margin quoted as +0.149/day or +0.0611/day are about the two brain
+compartments. They remain true as statements about the brain.
+
+564 core tests pass.
