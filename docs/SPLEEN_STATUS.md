@@ -5303,3 +5303,30 @@ favourable direction without saying so.
 
 `remaining_natural_lifespan()` having no production caller was filed hours ago as a defect. Under this
 ruling it is the right state, and the finding is re-labelled rather than fixed.
+
+### Why a hold could never have reached ten years here either (2026-12-31)
+
+The histiocyte line's closed form, tested against this line's own numbers. A hold removes a depth of
+tumour while the drug is given and the tumour climbs back through exactly that depth once the budget
+ends the course, so the gain over no treatment is the dosing window times the kill in units of growth.
+On a 504-day window, a ten-year gain demands a kill of **7.24 times growth**. This line's clearing
+threshold is **1.403**, so a hold on this programme buys about 707 days — 1.9 years, not ten. The
+histiocyte figure of 12.1 comes from a shorter window against the same horizon; both are properties of
+the window against the horizon rather than of the drugs.
+
+This line already answered the question the right way round, with the budget refusing a ten-year
+course and 97.5% of cleared dogs reaching zero before the last dose. Those said *that* the figure must
+be a clearing figure. The closed form says *why* it had to be: no achievable kill makes a hold reach
+the horizon, so even if the budget had allowed a ten-year course the arithmetic would still have
+forbidden the answer.
+
+**The two early-detection findings are not in conflict, and a later reader will think they are.** They
+move different quantities. The histiocyte result is about the **burden**: the gain from a hold is the
+kill times the window, in which the starting burden does not appear, so detecting earlier cannot
+lengthen a holding horizon. This line's result is about the **kill rate**: every kill here is
+calibrated as a multiple of growth, so a slower tumour receives a smaller absolute kill, and clearing
+— which does depend on removing the whole burden — gets harder. One says the burden drops out of a
+hold; the other says the rate scales with growth in a clearance. Both hold at once, and together they
+say early detection helps only a clearing programme, and helps it less here than one would expect,
+because the same slow growth that makes the burden small makes every kill small. That is why the
+figure is reported as a range across growth strata rather than as one number.

@@ -268,3 +268,22 @@ def test_every_selected_extreme_is_biased_in_the_safe_direction():
         assert "CONSERVATIVE" in description, (
             "a selected extreme that flatters the programme has appeared; say which quantity it is "
             "and whether it is a benefit or a harm")
+
+
+def test_a_hold_cannot_reach_ten_years_on_this_line_either():
+    d = C.WHY_A_HOLD_CANNOT_REACH_TEN_YEARS_HERE_EITHER["what_ten_years_demands_on_THIS_line"]
+    required = d["kappa_required_for_a_TEN_YEAR_GAIN"]
+    delivered = C.THE_CLEARING_THRESHOLD["clearing_threshold_in_units_of_growth"]
+    # one-sided on the arithmetic, not on a stored figure: the window against the horizon
+    assert required > delivered * 3, (
+        "a hold now reaches within a factor of three of the ten-year requirement; if the window or "
+        "the kill changed, say which, because this is the reason the path must clear and stop")
+    assert abs(required - 3650.0 / 504.0) < 0.01
+
+
+def test_the_two_early_detection_findings_name_the_quantity_each_moves():
+    t = C.WHY_A_HOLD_CANNOT_REACH_TEN_YEARS_HERE_EITHER[
+        "THE_TWO_EARLY_DETECTION_FINDINGS_ARE_NOT_IN_CONFLICT"]
+    text = t["which_quantity_each_one_moves"]
+    assert "BURDEN" in text and "KILL RATE" in text
+    assert "Both are true at once" in text

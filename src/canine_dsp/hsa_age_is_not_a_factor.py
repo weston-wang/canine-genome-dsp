@@ -96,6 +96,13 @@ THE_AUDIT = {
                                             "predisposed large breeds at about ten years. So the "
                                             "age-derived penalty has already been removed once, for "
                                             "a reason independent of this ruling.",
+        "DELIBERATELY KEPT, NOT AN OVERSIGHT": (
+            "recorded so the next reader does not file this as something missed. The clinching "
+            "argument is its own direction: A TERM WHOSE REMOVAL FLATTERS US IS EXACTLY THE TERM TO "
+            "KEEP UNTIL SOMEONE WITH A REASON REMOVES IT. Wes's ruling is about what the search may "
+            "AIM FOR, not about which mechanisms are real, and this one decides whether a treatment "
+            "works in the animal it is given to -- the same class as protein binding or whether a "
+            "drug crosses into the brain."),
         "what_striking_it_would_cost": "cleared share 0.651 at competence 1.00 against 0.578 at 0.75 "
                                        "and 0.717 at 1.25. Striking it entirely pins competence at "
                                        "1.0 and moves the headline by about one point upward.",

@@ -29,4 +29,5 @@ def test_the_one_remaining_age_derived_input_is_named_not_hidden():
     row = A.THE_AUDIT["hsa_horizon.draw p['immune_competence']"]
     assert row["verdict"] == A.KEPT_AS_A_MECHANISM
     assert "BETTER" in row["why_it_is_not_what_Wes_barred"]
+    assert "FLATTERS US IS EXACTLY THE TERM TO" in row["DELIBERATELY KEPT, NOT AN OVERSIGHT"]
     assert "what_striking_it_would_cost" in row

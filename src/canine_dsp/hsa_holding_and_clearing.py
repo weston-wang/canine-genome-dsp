@@ -961,3 +961,55 @@ A_MAXIMUM_OVER_NOISY_ESTIMATES_IS_BIASED_UPWARD = {
     "what_would_be_wrong_here": "selecting the BEST site or the BEST organ and reporting it as the "
                                 "programme's figure. This line does not do that anywhere.",
 }
+
+
+# ---------------------------------------------------------------------------
+# 19. the histiocyte line's closed form, tested against this line's own numbers
+# ---------------------------------------------------------------------------
+
+WHY_A_HOLD_CANNOT_REACH_TEN_YEARS_HERE_EITHER = {
+    "the_closed_form": "a hold removes a depth of tumour while the drug is given and the tumour "
+                       "climbs back through exactly that depth once the budget ends the course. In "
+                       "logs: the burden falls at g(kappa - 1) over a window W, then rises at g, so "
+                       "the recovery takes (kappa - 1)W and THE GAIN OVER NO TREATMENT IS kappa * W "
+                       "-- the dosing window times the kill in units of growth.",
+
+    "what_ten_years_demands_on_THIS_line": {
+        "the_window": "504 days, the activator course that sets this line's clearing window.",
+        "kappa_required_for_a_TEN_YEAR_GAIN": round(3650.0 / 504.0, 2),       # 7.24
+        "what_this_line_s_agents_actually_deliver": "the clearing threshold is 1.403 of growth, so a "
+                                                    "hold on this programme buys 504 * 1.403 = about "
+                                                    "707 days, which is 1.9 years and not ten.",
+        "the_histiocyte_figure_for_comparison": "12.1 times each site's own growth rate, from a "
+                                                "shorter window against the same horizon. Both are "
+                                                "properties of the WINDOW AGAINST THE HORIZON, not "
+                                                "of the drugs.",
+    },
+
+    "so_this_line_s_two_independent_answers_now_have_a_reason_behind_them": (
+        "the toxicity budget refuses a ten-year course (inflammation 0.835 against 0.33) and the "
+        "extinction diagnostic shows 97.5% of cleared dogs reach zero before the last dose. Those "
+        "said THAT the figure must be a clearing figure. The closed form says WHY it had to be: no "
+        "achievable kappa makes a hold reach the horizon, so if the budget had allowed a ten-year "
+        "course the arithmetic would still have forbidden the answer."),
+
+    "THE_TWO_EARLY_DETECTION_FINDINGS_ARE_NOT_IN_CONFLICT": {
+        "why_they_look_contradictory": "this line reports that early detection puts the dog at the "
+                                       "WEAK end; the histiocyte line reports that early detection "
+                                       "does NOTHING for a holding horizon. A later reader meeting "
+                                       "both will read them as a disagreement.",
+        "which_quantity_each_one_moves": (
+            "THEY MOVE DIFFERENT QUANTITIES. The histiocyte result is about the BURDEN: the gain "
+            "from a hold is kappa * W, in which the starting burden does not appear at all, so "
+            "detecting the tumour earlier cannot lengthen a holding horizon. This line's result is "
+            "about the KILL RATE: every kill here is calibrated as a MULTIPLE OF GROWTH, so a slower "
+            "tumour receives a smaller ABSOLUTE kill, and clearing -- which does depend on removing "
+            "the whole burden -- becomes harder. One says the burden drops out of a HOLD; the other "
+            "says the rate scales with growth in a CLEARANCE. Both are true at once."),
+        "and_the_consequence_that_follows_from_putting_them_together": (
+            "early detection helps ONLY a clearing programme, and on this line it helps it less than "
+            "one would expect, because the same slow growth that makes the burden small also makes "
+            "every kill small. That is not a reason to abandon early detection -- it is the reason "
+            "the figure is reported as a range across growth strata rather than as one number."),
+    },
+}
