@@ -5551,3 +5551,24 @@ the checkpoint antibody and targeted toxin on route 15, all in the cells-to-zero
 **The recount, from the matrix with declared sets:** 130 cells graded at 0.57 of dogs (0.78), 13 open
 and not deep enough (route 12b at ten sites; routes 4, 8 and 14 at the brain). The forward PI3K/mTOR
 candidate is aimed at exactly those cells.
+
+### The forward PI3K/mTOR candidate, derived: it is a partner, not a closer (2026-12-31)
+
+Derived from the agent's own growth curves in three canine lines of this tumour (according to PubMed,
+Pyuen 2018, [DOI](https://doi.org/10.1371/journal.pone.0200634)): 72-hour IC50 0.23 / 0.69 / 0.71 uM,
+with the authors' own statement that more than 1 uM is not achievable. Converted to this line's units
+(share of growth removed per day) and swept over the line, the concentration reached, the serum shift
+and the in-vitro doubling time: **median 0.29 of growth, 5-95% 0.11-0.72, most generous corner 1.01**.
+The clearing threshold is 1.403, so it reaches it in **no** draw; it supplies the arrest route 12b needs
+(0.67-0.74) in 5% of draws. Dominant unknown: the concentration actually reached. The readout is a
+viable-cell count at a fixed hour, so on the strict reading it licenses no depth at all. No brain figure
+exists for it. It stays on the forward track as a partner. `hsa_agent_models.pi3k_mtor_per_day_effect()`.
+
+**Route 12b read both ways.** The count keeps its ten cells open. On the other reading already on
+record (a clone the growth prior spans), nine are the simulation's fastest stratum and only the brain
+cell is open. The count does not take the favourable reading, because the simulation clears faster
+tumours more often only through a scaling that is not established for an immune kill. **So the open
+cells are 13 on the count and 4 on the other reading, and all 4 are at the brain.**
+
+**What the search for a closer now has to be:** an agent with a measured cell-kill (not growth
+inhibition) that reaches the brain. Reach alone and arrest alone have both now been shown insufficient.

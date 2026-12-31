@@ -81,3 +81,32 @@ def test_the_status_doc_opens_with_the_definition():
     head = doc.read_text()[:900]
     assert 'WHAT "CLOSED" MEANS' in head
     assert "if and only if" in head
+
+
+def test_the_forward_candidate_s_effect_is_derived_and_does_not_close_alone():
+    r = M.pi3k_mtor_per_day_effect(n=40_000)
+    assert 0.2 < r["kappa_median"] < 0.4
+    assert r["share_reaching_the_clearing_threshold_alone"] == 0.0
+    # one-sided on the definition: even the most generous corner is below the clearing threshold
+    assert r["kappa_at_the_most_generous_corner"] < M.CLEARING_THRESHOLD
+    assert r["share_supplying_the_arrest_route_12b_needs"] < 0.15
+    assert "DOES NOT CLOSE" in r["verdict_for_the_open_cells"]
+    assert set(r["the_readout_both_ways"]) == {"strict", "permissive"}
+
+
+def test_the_serum_shift_prior_has_no_mass_above_no_shift():
+    """An unmeasured factor whose direction is down may not be swept across the no-effect point."""
+    import ast
+    import inspect
+    src = inspect.getsource(M.pi3k_mtor_per_day_effect)
+    uniforms = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)
+                and getattr(n.func, "attr", "") == "uniform"]
+    shift = [u for u in uniforms if isinstance(u.args[0], ast.Constant) and u.args[0].value == 0.3]
+    assert len(shift) == 1 and shift[0].args[1].value == 1.0
+
+
+def test_route_12b_is_reported_both_ways_and_the_count_takes_the_unfavourable_one():
+    from canine_dsp import hsa_closed_means_zero as Z
+    r = Z.recount_against_extinction(n=3_000)
+    assert sum(1 for row in r["detail"]["OPEN_not_deep_enough"] if row[0] == "12b") == 10
+    assert "4 on the other reading" in M.ROUTE_12B_READ_BOTH_WAYS["so_the_open_cells_are"]

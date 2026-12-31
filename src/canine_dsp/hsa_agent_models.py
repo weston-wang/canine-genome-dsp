@@ -172,3 +172,93 @@ THE_FORWARD_PATH_IS_NOT_DROPPED = {
         "chemoembolization": "retained as SALVAGE for one-bed-dominant relapse, not as closure.",
     },
 }
+
+
+# =============================================================================================
+# THE FORWARD PI3K/mTOR CANDIDATE: A PER-DAY EFFECT DERIVED FROM ITS OWN CURVES (2026-12-31)
+# =============================================================================================
+# Source, read in full: Pyuen 2018, PMID 30011343, DOI 10.1371/journal.pone.0200634. Three canine
+# lines of THIS tumour. What the paper measures and what it does not:
+#   MEASURED  72-hour growth-inhibition IC50 0.23 / 0.69 / 0.71 uM (CIN, SB, DEN), in 10% serum.
+#   MEASURED  pathway knock-down: Akt 50% at ~0.25 uM, the downstream target at 0.5-1.0 uM.
+#   STATED    "concentrations in excess of 1 uM are predicted to be supra-pharmacologic" -- the
+#             authors' own ceiling on exposure. The dog pharmacokinetics are unpublished.
+#   NOT GIVEN a lethal concentration, a clonogenic survival, a protein-bound fraction, any brain
+#             figure. Apoptosis is shown as an area under a curve with no count.
+#
+# THE DERIVATION. A viable fraction v of control at 72 hours means the NET rate fell by
+# -ln(v)/3 per day. In units of the cells' own in-vitro growth (doubling 24-30 h, a class
+# assumption for adherent tumour lines, swept) that is kappa = (-ln v / 3) / g_vitro, which is the
+# same growth-normalised quantity every kill on this line is carried in. v follows a Hill curve
+# of slope 1 through the measured IC50.
+#
+# WHAT IT CANNOT SAY. kappa from a viable-cell count at a fixed hour does not separate arrest
+# from kill (the forbidden-readout rule), so it licenses a NET-RATE effect, reported both ways.
+
+PI3K_MTOR_IC50_UM = {"CIN": 0.23, "SB": 0.69, "DEN": 0.71}       # PMID 30011343, Fig 3B
+PI3K_MTOR_EXPOSURE_CEILING_UM = 1.0                               # the authors' own statement
+PI3K_MTOR_ASSAY_DAYS = 3.0
+CLEARING_THRESHOLD = 1.403                                        # hsa_holding_and_clearing
+ROUTE_12B_VACCINE_SHORTFALL = (3.0, 3.9)                          # route 12b's own note
+
+
+def pi3k_mtor_per_day_effect(n: int = 200_000, seed: int = 20261231) -> dict:
+    """Prior + Monte Carlo sweep for the forward candidate's growth-normalised effect.
+
+    Priors, each stated: line uniform over the three measured; total concentration U(0.25, 1.0) uM
+    (pathway IC50 up to the authors' ceiling); a serum-shift factor U(0.3, 1.0) on the active
+    concentration because the assay ran in 10% serum and the dog's plasma is whole (unmeasured;
+    the direction is down, so no mass above 1); in-vitro doubling U(24, 30) h.
+    """
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    ic50 = rng.choice(list(PI3K_MTOR_IC50_UM.values()), n)
+    conc = rng.uniform(0.25, PI3K_MTOR_EXPOSURE_CEILING_UM, n) * rng.uniform(0.3, 1.0, n)
+    g_vitro = np.log(2.0) / (rng.uniform(24.0, 30.0, n) / 24.0)
+    v = 1.0 / (1.0 + conc / ic50)
+    kappa = (-np.log(v) / PI3K_MTOR_ASSAY_DAYS) / g_vitro
+    lo, hi = ROUTE_12B_VACCINE_SHORTFALL
+    need = 1.0 - 1.0 / rng.uniform(lo, hi, n)     # arrest that brings the vaccine's shortfall to 1x
+    best = (-np.log(1 / (1 + 1.0 / 0.23)) / 3.0) / (np.log(2.0) / 1.25)
+    return {
+        "kappa_median": round(float(np.median(kappa)), 3),
+        "kappa_5_95": (round(float(np.quantile(kappa, 0.05)), 3),
+                       round(float(np.quantile(kappa, 0.95)), 3)),
+        "kappa_at_the_most_generous_corner": round(float(best), 3),
+        "share_reaching_the_clearing_threshold_alone": round(float((kappa >= CLEARING_THRESHOLD).mean()), 4),
+        "share_supplying_the_arrest_route_12b_needs": round(float((kappa >= need).mean()), 4),
+        "arrest_route_12b_needs": (round(1 - 1 / lo, 3), round(1 - 1 / hi, 3)),
+        "grade": "DERIVED from the agent's own curves in this tumour and species; exposure a "
+                 "stated ceiling, serum shift a labelled assumption",
+        "the_dominant_unknown": "the concentration actually reached (ceiling x serum shift)",
+        "the_readout_both_ways": {
+            "strict": "a viable-cell count at a fixed hour is a forbidden readout for a DEPTH, so "
+                      "this licenses no closure at all",
+            "permissive": "read as a net-rate effect it removes about three tenths of growth (median 0.29), "
+                          "below the clearing threshold in every draw",
+        },
+        "verdict_for_the_open_cells": (
+            "DOES NOT CLOSE THEM. Alone it never reaches the clearing threshold, and it supplies "
+            "the arrest route 12b needs only at the generous corner. It stays on the forward "
+            "track as a partner, not a closer, and the in-hand count does not move."),
+        "brain": "no brain figure exists for this compound and at 685 Da none should be assumed; "
+                 "the class's brain-penetrant member is a different compound with no potency "
+                 "measured in this tumour, so it is named as the next candidate, not scored",
+    }
+
+
+ROUTE_12B_READ_BOTH_WAYS = {
+    "the_count_keeps_it_OPEN": "ten cells, because its recorded arresting agent was dropped and "
+                               "its own note says the vaccine alone falls short 3.0-3.9x.",
+    "the_other_reading": (
+        "hsa_holding_and_clearing already records this route as a state of the tumour the growth "
+        "prior spans. On that reading its nine non-brain cells are the fastest growth stratum of "
+        "the simulation, which reaches zero in 0.735 of dogs, and only the brain cell stays open."),
+    "why_the_count_does_not_take_the_favourable_one": (
+        "the simulation clears a faster tumour MORE often because every kill is carried as a "
+        "multiple of growth. That scaling is sound for a cycle-dependent cytotoxic and is not "
+        "established for an immune kill, and the two layers disagree on exactly this clone. A "
+        "figure is not moved in the favourable direction on a contested assumption."),
+    "so_the_open_cells_are": "13 on the count, 4 on the other reading, and ALL of the 4 are at the "
+                             "brain. Either way the brain is where depth is missing.",
+}
