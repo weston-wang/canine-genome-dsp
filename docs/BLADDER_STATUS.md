@@ -48,7 +48,7 @@ probability about one dog: a dog is on one side of the threshold or the other.
 
 ### The programme, and the radiation exclusion that was an artefact
 
-**393 of 425 scored cells close**, under five agents that **all exist today**: a COX inhibitor at
+**410 of 442 scored cells close**, under five agents that **all exist today**: a COX inhibitor at
 full dose, sorafenib, lapatinib and the anti-CCR4 antibody at 75%, and **a definitive radiation
 course at 75%**. Worst organ load **0.146** against the 0.33 budget; **ahead of standard care at
 every point** on the curve, worst margin +0.0073 at day 30.
@@ -94,7 +94,7 @@ three never leave the pelvis. So:
 
 * On the **drugs alone**, halving the distant credit takes 344 closed to **166**, and every distant
   site falls to **zero**. That half of the finding stands.
-* With the **radiation course in**, 393 closed becomes **359** — 34 cells, not 178. The programme's
+* With the **radiation course in**, 410 closed becomes **375** — 35 cells, not 178. The programme's
   distant closure stops being an eyelash once an agent is carrying it whose depth is physics.
 
 The one step toward a distant claim in the whole record: the anti-CCR4 antibody is the only agent
@@ -112,13 +112,13 @@ scintigraphy, and folate conjugates have already been dosed to dogs with this di
 **swept, never entered in the agent catalogue**. Marrow is the limiting organ and is **worse** in the
 dog, because canine neutrophils carry the folate receptor.
 
-### What `failing()` returns (five items)
+### What `failing()` returns (four items)
 
 1. Access to the brain, the coverings and the eye.
-2. A metabolic dependency — not yet assessed, and the highest-value gap.
-3. Differentiation — not yet assessed.
-4. No programme in the catalogue survives ten years inside the budget. *A result, not a gap.*
-5. **No programme in the catalogue clears what early detection leaves.** *A result, not a gap, and
+2. Differentiation — not yet assessed. (A metabolic dependency **was** on this list and is now
+   assessed; see B.9. It is graded TRANSFERRED and may not be re-raised as open.)
+3. No programme in the catalogue survives ten years inside the budget. *A result, not a gap.*
+4. **No programme in the catalogue clears what early detection leaves.** *A result, not a gap, and
    it is the answer to the ten-year question.* What would move it is an agent with a radiation-sized
    log kill, and the table above says which ones and for which dog.
 
@@ -456,3 +456,63 @@ top of the measured lesion-dose range in human deposits of this size class.
   fitted from CR/PR/SD/PD counts, not from a time. Sorafenib's arm is 27 partial responses of 43 and
   fits at 0.0182/day. The 0.00954 that sits just above the growth bar is its **incremental** effect
   over a COX inhibitor alone, which is the right quantity and a real finding about the drug.
+
+### B.9 — 2026-12-31. The metabolic dependency, found through its proxy
+
+This was the highest-value unassessed item in both audits. It is now assessed, and it is graded
+TRANSFERRED. **It may not be re-raised as open.** Languages searched: **English (PubMed), Japanese,
+Chinese, Korean.** Axes searched: mechanism and class, delivery, dose and schedule, construct.
+
+**What made it findable was the proxy, not the concept.** Searching "is this tumour dependent on a
+building block" returns nothing. Searching the *measurable* form of it — the enzyme that lets a cell
+make its own arginine — returns the answer immediately. That enzyme is **negative in 40% of bladder
+tumours across 478 patients** (Allen 2014, Cancer Res, PMID 24285724), by **epigenetic silencing**,
+with worse disease-specific and metastasis-free survival, and **arginine depletion is synthetically
+lethal in exactly those cells**. Confirmed independently in 635 further upper-tract and bladder
+tumours (Chan 2020, Theranostics, PMID 33052246).
+
+**Why this axis is different in kind, and it is the one thing this line most needed.** A metabolic
+dependency's agent **never has to arrive at the site**. It acts on the blood; a deposit in a lung
+sits in blood that no longer carries arginine. This line's load-bearing transfer is a depth measured
+in the pelvis and credited at a distant deposit — and arginine depletion is the only axis besides
+radiation that does not carry it. It also needs **no antigen and no dividing target**, which is
+route B5.
+
+**The canine half, and it lands on the limiting organ.** Canine tumour lines were tested directly
+(Wells 2013, PLoS One, PMID 23365669): 4 of 9 could not recover after six days without arginine, and
+**every remaining line died once arginase was added**. Separately, **healthy adult marrow progenitor
+cells from a dog recovered fully after nine days in arginase** — a therapeutic window measured in the
+dog, in this budget's limiting organ. The lines are lymphoid and bone tumours, so they are
+**indirect** for the kill in this disease and are carried for the mechanism and the species only.
+
+**Two agents, kept apart for a reason that is chemistry rather than hedging.** The deiminase converts
+arginine to citrulline, which a cell with the one missing enzyme converts back; arginase converts it
+to ornithine, whose rescue needs the whole urea cycle. So coverage is a **floor for arginase and a
+ceiling for the deiminase** — which is precisely what the canine lines showed. **No potency figure is
+moved between them.** Only the deiminase is scorable: arginase's sole canine safety denominator is
+**one donor**, so the rule of three puts its marrow load at 0.648 and its immune load has no count at
+all. That is a stated scientific reason (its toxicity cannot be afforded on the evidence available),
+not the forbidden one of absent canine data; `bladder_programme.CARRIED_BUT_NOT_SCORABLE`.
+
+**Toxicity, measured in people on the full triplet.** No dose-limiting toxicity in 9 patients, all
+nine attributed events grade 1 or 2 (Beddowes 2017, J Clin Oncol, PMID 28388291); one grade 3 in 10
+(Chan 2022, Pigment Cell Melanoma Res, PMID 35466524). In this budget: marrow 0.136, immune 0.272,
+both inside 0.33.
+
+**The kill is SWEPT, never catalogued, and the two arms DIVERGE — named, not averaged.** Both trials
+gave the agent with cisplatin and pemetrexed and neither has an arginine-free control arm, so their
+response counts are a calibration target and not this agent's kill. Thoracic: 7 partial responses of
+9. Uveal: 7 of 10 merely **stable**, 91-day progression-free median. The floor of the sweep is set
+**at the growth bar**, because stable disease means it held and did not shrink. Swept, it clears the
+**95th percentile** of growth in **68%** of its range (`bladder_corner.what_starvation_is_worth`),
+against 56% for the natural killer cells.
+
+**What it cannot do, stated plainly.** It does not clear the tumour. Its rate is a drug's rate, and
+the eight-log shortfall is untouched by it; only a radiation-sized kill closes that. And it covers a
+**stratum, not the disease** — 40% — with its own measured escape: **route A8, the silenced enzyme
+comes back**, seen in rebiopsies at progression. An epigenetic silencing is the one kind of target
+that can be restored without a mutation, so that escape is expected rather than surprising.
+
+**On the record, per the general rule this project now has:** what escapes challenge is an input
+whose effect on the verdict is **monotone**, in either direction. Two of the three radiation costing
+errors in B.8 ran against the agent, which is exactly why none of them was questioned.

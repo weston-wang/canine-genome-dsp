@@ -44,15 +44,6 @@ _FAILING: dict[str, tuple[str, str, str]] = {
         "a measured concentration in one of those three compartments, for any agent on any axis "
         "the sleeping-cell route does not defeat. Until then these sites carry a mark that is "
         "neither closed nor open, and the line says so rather than scoring them."),
-    "A METABOLIC DEPENDENCY": (
-        "not yet assessed",
-        "No dependency on a building block has been measured in this tumour in the dog. It is the "
-        "one class of kill a cell cannot become independent of, and it is the highest-value "
-        "unassessed entry in BOTH audits (the resistance-class audit and the kill-mechanism "
-        "audit). The lactate export this tumour does show is an immune route, not a dependency.",
-        "a measurement in canine tissue or a canine line of this tumour showing dependence on one "
-        "input. Recorded as unassessed, never as excluded: absent canine data is not a reason to "
-        "set a class aside."),
     "DIFFERENTIATION": (
         "not yet assessed",
         "No differentiating agent has been tested in this tumour in any species that the search "
@@ -146,6 +137,22 @@ _PASSING: dict[str, tuple[str, str]] = {
         "survival calculation where it bites: a stent that kills nothing takes the three-year net "
         "from +0.177 to +0.236. Asking again whether it is a route re-opens a decision that has "
         "four written tests behind it."),
+    "A METABOLIC DEPENDENCY": (
+        "TRANSFERRED, and the highest-value item in the line now that it is assessed",
+        "ASSESSED, and the proxy is what made it findable: not 'is this tumour dependent on "
+        "something' but the enzyme that lets a cell make its own arginine, which is NEGATIVE IN 40% "
+        "of bladder tumours across 478 patients, by epigenetic silencing, with arginine depletion "
+        "synthetically lethal in exactly those cells and confirmed independently in 635 more. "
+        "Canine tumour lines die to arginase while healthy canine marrow progenitors survive nine "
+        "days of it -- a window measured in the DOG and in this budget's limiting organ. Two human "
+        "trials give the toxicity: no dose-limiting event in 9, one grade 3 in 10. The agent's "
+        "kill is SWEPT, never catalogued, because both trials gave it with cisplatin and "
+        "pemetrexed with no arginine-free control arm; swept, it clears the 95th percentile of "
+        "growth in 68% of its range. It is the ONLY axis here besides radiation whose depth is not "
+        "transferred from the primary, because the drug acts on the blood and never has to arrive "
+        "at the deposit. It closes a STRATUM, not the disease, and route A8 says why: an "
+        "epigenetic silencing can be restored without a mutation. Languages searched: English, "
+        "Japanese, Chinese, Korean; the others added nothing on this axis in this disease."),
     "THE TWO ROUTES THE KILL-MECHANISM AUDIT ADDED": (
         "CLOSED by adding them, not open",
         "The natural killer cell and the macrophage had no route against them until the escape "

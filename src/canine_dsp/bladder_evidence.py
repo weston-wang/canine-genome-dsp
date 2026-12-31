@@ -206,6 +206,14 @@ SOURCES: dict[str, Source] = {
                        "10.1158/2326-6066.CIR-16-0105"),
     "fuertes2021": _s("Fuertes 2021, Front Immunol 12:713158", "34394116",
                       "10.3389/fimmu.2021.713158"),
+    "allen2014": _s("Allen 2014, Cancer Res 74:896-907", "24285724",
+                    "10.1158/0008-5472.CAN-13-1702"),
+    "chan2020": _s("Chan 2020, Theranostics 10:11775-11793", "33052246", "10.7150/thno.51655"),
+    "wells2013": _s("Wells 2013, PLoS One 8:e54464", "23365669", "10.1371/journal.pone.0054464"),
+    "beddowes2017": _s("Beddowes 2017, J Clin Oncol 35:1778-1785", "28388291",
+                       "10.1200/JCO.2016.71.3230"),
+    "chanpy2022": _s("Chan 2022, Pigment Cell Melanoma Res 35:461-470", "35466524",
+                     "10.1111/pcmr.13042"),
     # --- surgery ---------------------------------------------------------------------------------
     "takahashi2025": _s("Takahashi 2025, Can Vet J 66:318", "40070938"),
     "aoki2021": _s("Aoki 2021, J Jpn Vet Med Assoc 74:433-438 (Japanese)", None, None,
@@ -681,3 +689,62 @@ def validate() -> dict:
     if sum(counts.values()) != len(FACTS):
         raise ValueError("the kind breakdown does not add up to the number of facts")
     return {"facts": len(FACTS), "sources": len(SOURCES), **counts}
+
+# ============================================================ the metabolic dependency: arginine
+# A metabolic dependency is categorically different from every other axis here, and the difference
+# is the one another line in this project named: a building block the cell cannot make means THE TREATMENT
+# NEVER HAS TO ARRIVE AT THE SITE. The drug works on the blood; a deposit in a lung sits in blood
+# that no longer carries arginine. That is why it is the right shape of answer to this line's
+# problem, which is a log-kill shortfall at distant deposits where both access and depth are
+# transfers. It also kills a cell that is not dividing, which is route B5.
+_f("metabolic.ass1_negative_share", 0.40, "of bladder tumours are negative for the enzyme that "
+   "lets a cell make its own arginine, by immunohistochemistry; loss is by epigenetic silencing "
+   "and carries worse disease-specific and metastasis-free survival", M, "allen2014", HUM, 478,
+   note="183 Caucasian and 295 Asian patients. THE MEASURABLE PROXY for this dependency, and the "
+        "reason it covers a stratum rather than the disease.")
+_f("metabolic.synthetic_lethal_in_bladder", "arginine depletion with pegylated arginine deiminase "
+   "is synthetically lethal in bladder cells whose enzyme is silenced; intracellular thymidine "
+   "collapses because both uptake and new synthesis are shut off, and an antifolate potentiates it",
+   "mechanism, in this tumour type", M, "allen2014", HUM,
+   note="The potentiation matters here: this catalogue already carries folate-addressed agents, so "
+        "the antifolate half of the combination is not a new class to this line.")
+_f("metabolic.deprivation_sensitises_ass1_deficient", "arginine-deprivation treatment is sensitised "
+   "in enzyme-deficient cells of this tumour type, in cohorts of 340 upper-tract and 295 bladder "
+   "tumours", "independent confirmation in the same tumour type", M, "chan2020", HUM, 635)
+_f("metabolic.canine_lines_unrecoverable", (4, 9), "canine tumour cell lines that could not recover "
+   "after six days without arginine; EVERY remaining line died once arginase was added",
+   M, "wells2013", DOG, 9,
+   direction="canine, but lymphoid and bone tumours, not this one: INDIRECT for the kill here and "
+             "carried for the mechanism and the species, never as a rate in this disease")
+_f("metabolic.canine_marrow_survives", (0, 1), "healthy adult marrow progenitor cells from a dog "
+   "recovered fully after NINE DAYS in arginase", M, "wells2013", DOG, 1,
+   direction="the therapeutic window measured in this budget's LIMITING organ, in the dog. One "
+             "donor, so it is an existence proof of the window and not a rate.")
+_f("metabolic.adi_grade3_thoracic", (0, 9), "patients with no dose-limiting toxicity on weekly "
+   "pegylated arginine deiminase with cisplatin and pemetrexed; 9 of 38 adverse events were "
+   "attributed to it and ALL were grade 1 or 2", M, "beddowes2017", HUM, 9)
+_f("metabolic.adi_response_thoracic", (7, 9), "patients with a partial response on that triplet, "
+   "including sarcomatoid and biphasic disease; arginine stayed depleted for 18 weeks",
+   M, "beddowes2017", HUM, 9,
+   direction="a RESPONSE rate on a THREE-DRUG combination with no arginine-free control arm, so it "
+             "is a calibration target and not this agent's kill. The mast cell line's lesson.")
+_f("metabolic.adi_grade3_uveal", (1, 10), "patients with a grade 3 or worse event on the same "
+   "triplet (one febrile neutropenia)", M, "chanpy2022", HUM, 10)
+_f("metabolic.adi_outcome_uveal", 91.0, "days, median progression-free survival on that triplet in "
+   "enzyme-negative metastatic disease (overall survival 345 days); 7 of 10 had stable disease and "
+   "none a response", M, "chanpy2022", HUM, 10,
+   direction="THE CONSERVATIVE ARM, and the divergence from the thoracic arm is NAMED rather than "
+             "averaged: 7 of 9 responding against 7 of 10 merely stable is a two-arm spread, and "
+             "this line sweeps between them rather than picking one")
+_f("metabolic.ass1_reexpression_escape", "the tumour re-expresses the silenced enzyme and escapes; "
+   "measured in rebiopsies taken at progression", "escape mechanism, measured", M, "chanpy2022", HUM,
+   10, note="Expected rather than surprising, because the silencing is epigenetic and therefore "
+            "reversible. Entered as a route of its own.")
+_f("metabolic.why_arginase_covers_more", "arginine deiminase makes citrulline, which a cell with the "
+   "one missing enzyme can turn back into arginine; arginase makes ornithine, whose rescue needs the "
+   "whole urea cycle. So the two agents are NOT interchangeable and arginase covers the broader set",
+   "chemistry of the two agents, with a direction", T, "wells2013", DOG,
+   direction="A FLOOR on coverage for arginase and a CEILING for the deiminase: this is why the "
+             "canine lines that recovered from plain deprivation still died to arginase. Transfer "
+             "is of the REQUIRED RESCUE PATHWAY, not of any potency figure, and no number is moved "
+             "between the two agents.")

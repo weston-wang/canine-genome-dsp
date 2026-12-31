@@ -466,6 +466,38 @@ _agent("nk_transfer", "transfer of the dog's own expanded natural killer cells, 
             "tumour and WITH radiation, so it is graded TRANSFERRED and is swept, never catalogued.",
        evidence=("nk.first_in_dog_safety", "nk.metastasis_free_at_6_months",
                  "nk.killing_after_radiation", "nk.activating_receptor_low"))
+_agent("arginine_deiminase", "pegylated arginine deiminase (starves the cell of arginine)",
+       T.NEAR_FUTURE, (A.METABOLIC,), (C.BLOOD_ANTIBODY,), (), ("marrow", "immune"),
+       path="in human trials at a recommended weekly dose, with target engagement confirmed for 18 "
+            "weeks; arginine depletion has been tested on canine tumour lines and against healthy "
+            "canine marrow progenitors, so the step to the dog is a dose-finding study rather than "
+            "a construct to be built",
+       note="THE ONLY AXIS HERE, BESIDES RADIATION, WHOSE DEPTH IS NOT TRANSFERRED FROM THE "
+            "PRIMARY: the drug acts on the blood, so a deposit in a lung sits in blood that no "
+            "longer carries arginine and the agent never has to arrive at the site. It also needs "
+            "no antigen and no dividing target. Its kill is SWEPT, never catalogued: both human "
+            "trials gave it WITH cisplatin and pemetrexed and neither has an arginine-free control "
+            "arm, so their response counts are a calibration target and not this agent's kill. The "
+            "two arms DIVERGE and the divergence is named rather than averaged -- 7 partial "
+            "responses of 9 in thoracic disease against 7 merely stable of 10 in uveal melanoma, "
+            "whose 91-day progression-free median is the conservative anchor. It covers the 40% of "
+            "tumours whose arginine-making enzyme is silenced, so it closes a STRATUM.",
+       evidence=("metabolic.ass1_negative_share", "metabolic.synthetic_lethal_in_bladder",
+                 "metabolic.deprivation_sensitises_ass1_deficient", "metabolic.adi_outcome_uveal",
+                 "metabolic.ass1_reexpression_escape"))
+_agent("arginase", "pegylated arginase (starves the cell of arginine by a different reaction)",
+       T.NEAR_FUTURE, (A.METABOLIC,), (C.BLOOD_ANTIBODY,), (), ("marrow", "immune"),
+       path="tested on canine tumour lines and on healthy canine marrow progenitors in the same "
+            "study, and in human trials of its own; the step to the dog is a dose-finding study",
+       note="CARRIED SEPARATELY FROM THE DEIMINASE, AND THE REASON IS CHEMISTRY, NOT HEDGING. The "
+            "deiminase makes citrulline, which a cell with the one missing enzyme turns back into "
+            "arginine; arginase makes ornithine, whose rescue needs the whole urea cycle. So the "
+            "coverage is a FLOOR for arginase and a CEILING for the deiminase, which is exactly "
+            "what the canine lines showed: the lines that recovered from plain arginine withdrawal "
+            "still died once arginase was added. No potency figure is moved between the two. Its "
+            "kill is SWEPT, never catalogued.",
+       evidence=("metabolic.canine_lines_unrecoverable", "metabolic.canine_marrow_survives",
+                 "metabolic.why_arginase_covers_more"))
 _agent("sirpa_fc", "blockade of the tumour's 'do not eat me' signal (SIRP-alpha fusion)",
        T.NEAR_FUTURE, (A.PHAGOCYTOSIS,), (C.BLOOD_ANTIBODY,), (), ("circulation", "immune"),
        note="The canine axis is conserved and the canine antagonist exists; it worked alone and "
@@ -474,6 +506,16 @@ _agent("sirpa_fc", "blockade of the tumour's 'do not eat me' signal (SIRP-alpha 
        path="the published high-affinity canine SIRP-alpha variants as an Fc fusion, which already "
             "antagonise canine CD47 and make canine cancer cells edible",
        evidence=("phagocytosis.cd47_axis_conserved", "phagocytosis.cd47_with_antibody"))
+_harm("arginine_deiminase", "marrow", 0, 9, EventKind.GRADE3PLUS_HUMAN, "beddowes2017",
+      what="no dose-limiting toxicity on the recommended weekly dose with cisplatin and pemetrexed; "
+           "all nine events attributed to the agent were grade 1 or 2")
+_harm("arginine_deiminase", "immune", 1, 10, EventKind.GRADE3PLUS_HUMAN, "chanpy2022",
+      what="one febrile neutropenia of grade 3 or worse on the same triplet. Charged to the immune "
+           "axis as well as the marrow because the event is both, and splitting it would flatter")
+_harm("arginase", "marrow", 0, 1, EventKind.GRADE3PLUS_DOG, "wells2013",
+      what="healthy adult marrow progenitor cells from a dog recovered fully after nine days in "
+           "arginase: a window measured in the DOG and in this budget's limiting organ, from one "
+           "donor, so it is an existence proof of the window rather than a rate")
 _harm("nk_transfer", "immune", 0, 10, EventKind.GRADE3PLUS_DOG, "canter2017",
       what="no serious adverse event across the first-in-dog trials; a zero-event count, so it is "
            "charged by the rule of three rather than as zero")

@@ -139,9 +139,38 @@ cannot be removed, so no operation is in the plan and none contributes any benef
   tumour does is reported by no study in this disease. Radiation is the exception, and it matters:
   its effect is computed from the **dose**, and the same dose kills the same share of cells wherever
   it is aimed. On the drugs alone, every distant site falls apart the moment you discount that
-  transfer by half; with radiation carrying them, it costs 34 squares instead of 178.
+  transfer by half; with radiation carrying them, it costs 35 squares instead of 178.
 * **The brain, the coverings of the brain, and the eye** have no measured drug concentration behind
   them, and are listed as open rather than closed.
-* **Two whole kinds of weakness have not been assessed at all** on this line: a metabolic dependency,
-  and forcing the cells to grow up and stop dividing. The first of those is the biggest unexplored
-  thing here.
+* **One whole kind of weakness still has not been assessed:** forcing the cells to grow up and stop
+  dividing.
+
+## The one thing that does not have to arrive
+
+A metabolic dependency was the biggest unexplored thing here, and it is now worked. It is different
+in kind from everything else in this report, and the difference is the whole point: **a drug that
+starves the cell of something it cannot make never has to reach the tumour.** It works on the blood.
+A deposit in a lung sits in blood that no longer carries the nutrient. Every other drug effect here
+was measured in the bladder and then credited elsewhere; this one and radiation are the only two that
+do not borrow a number that way.
+
+Finding it needed the right question. Asking "is this tumour dependent on a building block" returns
+nothing. Asking about **the enzyme that lets a cell make its own arginine** returns the answer at
+once: it is **missing in 40% of these tumours**, across 478 patients, switched off rather than
+deleted — and arginine starvation is lethal specifically to the cells that have switched it off.
+Canine tumour cells die to it, and, importantly, **healthy bone marrow from a dog survived nine days
+of the treatment**, which is the organ that limits almost everything else in this plan. In people,
+on the full three-drug combination, there was no dose-limiting toxicity in one trial of nine and one
+serious event in another of ten.
+
+It also kills a cell that is **not dividing**, which is the asleep-cell problem this report has been
+circling from the start.
+
+What it cannot do is clear the tumour. It is a drug-sized effect, and the gap is eight logs. And it
+covers 40%, not everyone — with an escape of its own that was measured directly: **the tumour
+switches the enzyme back on.** Since it was switched off rather than deleted, that is what you would
+expect.
+
+So the honest place to put it: it is the best-supported treatment here for the routes nothing else
+reaches, at almost no cost to the side-effect budget, and it narrows what is left open. It does not
+change the answer to the ten-year question. Only a radiation-sized effect does that.

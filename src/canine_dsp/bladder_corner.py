@@ -279,6 +279,57 @@ def the_corner_is_a_rate_not_a_state(n: int = 20_000) -> dict:
                            "stratification"}
 
 
+THE_THIRD_ANSWER = {
+    "what": "starving the cell of arginine, which it cannot make when the enzyme is silenced",
+    "why_it_is_different_in_kind": "a metabolic dependency is the one axis whose agent NEVER HAS TO "
+        "ARRIVE. The drug works on the blood; a deposit in a lung sits in blood that no longer "
+        "carries arginine. So its depth is not transferred from the primary -- which is this line's "
+        "load-bearing transfer -- and it needs neither an antigen nor a dividing target.",
+    "the_proxy_that_found_it": "the enzyme that lets a cell make its own arginine, by "
+        "immunohistochemistry: negative in 40% of bladder tumours across 478 patients, by "
+        "epigenetic silencing, with arginine depletion synthetically lethal in exactly those cells",
+    "what_it_cannot_do": "clear the tumour. Its rate is a drug's rate, and the conservative arm of "
+        "the two human trials is 7 of 10 dogs-equivalent merely STABLE with a 91-day "
+        "progression-free median. It narrows the open set at almost no budget cost; it does not "
+        "touch the eight-log shortfall, which only a radiation-sized kill does.",
+    "its_own_escape": "A8, the silenced enzyme comes back, measured in rebiopsies at progression",
+    "languages_searched": ("English (PubMed)", "Japanese", "Chinese", "Korean"),
+    "what_the_other_languages_added": "nothing on this axis in this disease. The Japanese "
+        "veterinary record carries the cystectomy series and the HER2/CCR4 case this catalogue "
+        "already holds, and no arginine-metabolism work in the canine tumour.",
+}
+
+
+def what_starvation_is_worth(n: int = 40_000, seed: int = 41) -> dict:
+    """The swept rate of arginine depletion against the growth bar, never catalogued.
+
+    Bounded by the two human arms, whose DIVERGENCE is named rather than averaged. The floor is the
+    conservative arm: stable disease means the rate matched growth, no more. The ceiling is the
+    responding arm's implied rate, and it belongs to a THREE-DRUG combination with no arginine-free
+    control, so it is an upper bound on the triplet and not this agent's own kill.
+    """
+    rng = np.random.default_rng(seed)
+    growth = K.growth_prior(n=8_000, seed=11)
+    floor = float(growth["median_per_day"])          # stable disease: it held, it did not shrink
+    # the responding arm: a partial response over a three-week cycle, by this line's own threshold
+    ceiling = float(growth["median_per_day"]) + np.log(2.0) / 21.0
+    draws = rng.uniform(floor, ceiling, size=n)
+    clears = draws > growth["median_per_day"]
+    return {"floor_per_day": round(floor, 5), "ceiling_per_day": round(ceiling, 5),
+            "growth_bar": round(float(growth["median_per_day"]), 5),
+            "share_above_the_bar": float(clears.mean()),
+            "share_above_the_95th_of_growth": float((draws > growth["p95"]).mean()),
+            "kind": E.Kind.TRANSFERRED.value,
+            "swept_not_catalogued": "this rate is NOT entered in the agent catalogue. Both trials "
+                                    "gave the agent with cisplatin and pemetrexed and neither has "
+                                    "an arginine-free control arm, so a response count from them "
+                                    "is a calibration target and not a kill.",
+            "dominant_unknown": "whether any of the triplet's effect belongs to the depletion at "
+                                "all; the conservative arm says the honest floor is 'it held'",
+            "direction": "the floor is deliberately set AT the growth bar rather than above it, so "
+                         "the sweep cannot claim a kill the conservative arm did not show"}
+
+
 def validate(n: int = 8_000) -> dict:
     req = what_the_corner_requires(n=n)
     cand = the_candidate(n=n)

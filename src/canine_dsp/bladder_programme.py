@@ -135,7 +135,14 @@ SYSTEMIC_TODAY = ("lapatinib", "sorafenib", "anti_ccr4", "vinblastine", "gemcita
                   "chlorambucil", "mitoxantrone", "carboplatin", "doxorubicin", "azacitidine",
                   "folate_vinblastine", "folate_tubulysin")
 LOCAL_TODAY = ("radiation", "tace", "electrochemotherapy", "intravesical_mitomycin", "egf_toxin")
-NEAR_FUTURE = ("her2_conjugate", "nectin4_conjugate", "anti_pdl1", "sirpa_fc")
+NEAR_FUTURE = ("her2_conjugate", "nectin4_conjugate", "anti_pdl1", "sirpa_fc",
+               "arginine_deiminase")
+# Carried but NOT scorable: its only canine safety denominator is ONE donor, so the
+# rule of three puts its marrow load at 0.648 and its immune load has no count at all.
+# That is a stated scientific reason (its toxicity cannot be afforded on the evidence
+# available), not the forbidden one of absent canine data -- the coverage argument for
+# it stands on the record as a floor, and what it needs is a denominator.
+CARRIED_BUT_NOT_SCORABLE = ("arginase",)
 # Added by the kill-mechanism audit: antigen-independent killers, which is the axis the open route
 # does not defeat. Neither carries a catalogued kill, so neither flatters the search.
 IMMUNE_TODAY = ("nk_transfer",)
@@ -145,6 +152,7 @@ DEFAULT_DAYS = {"nk_transfer": 120.0, "sirpa_fc": 180.0, "cox": 365.0, "lapatini
                 "vinblastine": 120.0, "gemcitabine": 120.0, "chlorambucil": 180.0,
                 "mitoxantrone": 120.0, "carboplatin": 120.0, "doxorubicin": 90.0,
                 "azacitidine": 120.0, "folate_vinblastine": 120.0, "folate_tubulysin": 120.0,
+                "arginine_deiminase": 126.0, "arginase": 126.0,
                 "radiation": K.the_radiation_protocol()["delivery_days"],
                 "radiation_definitive": K.the_radiation_protocol("definitive")["delivery_days"],
                 "tace": 84.0, "electrochemotherapy": 60.0,

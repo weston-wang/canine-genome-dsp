@@ -48,6 +48,8 @@ class Axis(str, Enum):
     EXCISION = "surgical removal"
     NK_CELL = "transferred natural killer cells (needs no antigen and no dividing target)"
     PHAGOCYTOSIS = "macrophage eating, by blocking the tumour's 'do not eat me' signal"
+    METABOLIC = ("starving the cell of a building block it cannot make (needs no antigen, no "
+                 "dividing target, and no arrival at the site)")
 
 
 class Family(str, Enum):
@@ -312,6 +314,20 @@ _r("C9", F.IMMUNE, "The tumour tells macrophages not to eat it",
    "it makes canine cancer cells edible",
    "shown in dog cells (another tumour)")
 
+_r("A8", F.TARGET, "The silenced enzyme comes back",
+   "Arginine starvation only kills a cell that cannot make its own arginine, and the enzyme that "
+   "makes it is switched off epigenetically rather than deleted. The tumour switches it back on and "
+   "feeds itself again.",
+   W.UNDER_TREATMENT, (A.METABOLIC,), ("metabolic.ass1_reexpression_escape",
+                                       "metabolic.adi_outcome_uveal"),
+   f"control lost at a median of {E.value('metabolic.adi_outcome_uveal'):.0f} days on the arm whose "
+   f"rebiopsies showed the enzyme back",
+   "measured in rebiopsies at progression (another tumour)",
+   note="This route was written from the SAME paper that supplies the agent's outcome anchor, and "
+        "it is the reason a metabolic dependency closes a stratum rather than the disease: the "
+        "dependency is real but reversible. An epigenetic silencing is the one kind of target that "
+        "can be restored without a mutation, so the escape is expected rather than surprising.")
+
 _r("C10", F.IMMUNE, "The trigger flags are shed as decoys",
    "The flags that switch an antigen-independent killer on are cut off the surface and float free, "
    "which both strips the cell and blunts the receptor.",
@@ -392,7 +408,7 @@ _r("E2", F.SUPPLY, "Implantation by an instrument or an operation",
 # -------------------------------------------------------------------------------------------------
 ESCAPE_AUDIT: dict[str, tuple[tuple[str, ...], str]] = {
     "the drug's target is absent or altered": (("A1", "A3"), ""),
-    "the blocked pathway is re-activated downstream or upstream": (("A2",), ""),
+    "the blocked pathway is re-activated downstream or upstream": (("A2", "A8"), ""),
     "a parallel pathway carries the signal": (("A6", "A4", "A5"), ""),
     "the targeted antigen is lost": (("A7", "B6"), ""),
     "the drug is pumped out or never accumulates": (("B1", "D4", "D5"), ""),
@@ -473,10 +489,25 @@ KILL_MECHANISM_AUDIT: dict[str, tuple[tuple[str, ...], tuple[Axis, ...], str]] =
         "NOT YET ASSESSED. No differentiating agent has been tested in this tumour in any species "
         "that the search found, so there is no mechanism in the catalogue to resist. Recorded as "
         "unassessed rather than excluded."),
-    "starve it of a building block it cannot make": ((), (),
-        "NOT YET ASSESSED, and the same gap the route audit records: no metabolic dependency has "
-        "been measured in this tumour in the dog. A dependency is the one thing a cell cannot "
-        "become independent of, so this is the most valuable unassessed entry in either audit."),
+    "starve it of a building block it cannot make": (("A8",), (A.METABOLIC,), ""),
+}
+
+
+# What an ASSESSED mechanism is worth, kept apart from the audit tuple so the guard that a
+# mechanism has a route OR a stated reason -- never both -- stays intact. That guard caught this
+# entry being written into the wrong slot, which is what a guard is for.
+KILL_MECHANISM_NOTES: dict[str, str] = {
+    "starve it of a building block it cannot make":
+        "The dependency is arginine, and the proxy that made it findable is the enzyme that lets a "
+        "cell make its own: negative in 40% of bladder tumours by immunohistochemistry, by "
+        "epigenetic silencing, with arginine depletion synthetically lethal in exactly those cells. "
+        "Canine tumour lines die to arginase and healthy canine marrow progenitors survive nine "
+        "days of it, a window measured in this budget's LIMITING organ. A dependency needs no "
+        "antigen, no dividing target and NO ARRIVAL AT THE SITE -- the drug works on the blood, so "
+        "a deposit in a lung sits in blood that no longer carries arginine. It is therefore the "
+        "only axis in this catalogue, besides radiation, whose depth is not transferred from the "
+        "primary. It covers a STRATUM rather than the disease, and route A8 is why: an epigenetic "
+        "silencing is the one kind of target that can be restored without a mutation.",
 }
 
 
