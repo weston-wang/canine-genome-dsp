@@ -12,10 +12,20 @@ from PubMed unless a line says otherwise.
 
 ## Current answer: read this first
 
-**As of 2026-12-31, first entry.** The case is fixed, every site and every escape is enumerated
-and written out cell by cell, and no treatment has been scored. Nothing below is a verdict on a
-treatment. The closing work, meaning the combination that closes each cell and that the dog
-survives, is the next entry.
+**As of 2026-12-31.** The case is fixed, every site and every escape is enumerated and written
+out cell by cell, the three gates every verdict will be measured against are fixed, and no
+treatment has been scored. Nothing below is a verdict on a treatment. The closing work, meaning
+the combination that closes each cell and that the dog survives, is the next entry.
+
+Two things were added after the first enumeration. **The gates came first, on purpose**, because
+a gate written after the programme can be tuned to admit it: how fast this disease grows (derived
+from its own measured intervals, 0.085 per day, a doubling every eight days), what is paid on day
+zero (per anaesthetic episode, compounded, not averaged over a cohort), and what standard care
+already achieves (the whole survival curve, on which ten years is effectively zero). Then **a
+fifth enumeration pass** asked of each way of killing a cell not whether the ledger holds any
+route against it, but whether it holds one that beats it with the target fully displayed. It
+found three that nothing in the ledger covered, and one of them was named in the text of the
+table that was supposed to audit it.
 
 The branch was cut from the Spleen line for its method, which also brought that line's whole
 disease analysis along as files. That is off the branch: 103 files, listed with a reason each
@@ -26,9 +36,9 @@ read another line's numbers in any case.
 Computed from the package. **Verdict: NOT CLOSED: nothing has been scored yet.**
 
 - Site table: 37 rows. 30 occupied and not yet scored, 2 not shown occupied, 1 not applicable, 4 out of scope, 0 closed.
-- Escape ledger: 35 entries. 22 cell routes, 2 new-tumour entries, 11 death modes.
-- Route-by-site grid: 485 cells, 0 closed, 485 not yet scored.
-- Treatment candidates: 51 in 19 classes (40 exist today, 9 near-future, 2 theoretical and therefore never counted). 10 already carry a negative result. 0 scored.
+- Escape ledger: 38 entries. 25 cell routes, 2 new-tumour entries, 11 death modes.
+- Route-by-site grid: 575 cells, 0 closed, 575 not yet scored.
+- Treatment candidates: 55 in 20 classes (41 exist today, 12 near-future, 2 theoretical and therefore never counted). 10 already carry a negative result. 0 scored.
 - Numbers carried over from another disease line: 0.
 <!-- summary:end -->
 
@@ -271,11 +281,14 @@ time.
 | R15 | Brakes on the immune cells that are there | unseen by immunity | measured in dogs with this disease | every occupied site | vaccines and cell therapies given without releasing the brakes. |
 | R16 | The tumour stops showing its flags to T cells | unseen by immunity | measured in people with the same tumour | every occupied site | everything that works through T cells recognising the tumour: vaccines, checkpoint antibodies, T cells grown from the tumour. It does not defeat natural killer cells, engineered receptors, antibodies or scavenger-cell activators. |
 | R17 | The tumour does not give the natural killer cell its trigger | unseen by immunity | measured in dogs with this disease | every occupied site | killer cells given as a treatment, and anything that relies on them, including the natural killer arm of an antibody. It is NOT defeated by the loss of the flag that T cells read: losing that flag should make the cell MORE visible to a killer cell, which is why the two are separate rows and why neither alone closes immunity. |
-| R18 | The dog's own scavenger cells are recruited to help the tumour | unseen by immunity | measured in dogs with this disease | every occupied site | immune treatments, by preparing the lung before the tumour cells arrive. |
-| R19 | Surgery and chemotherapy blunt the immune attack | unseen by immunity | measured in dogs with this disease | every occupied site | an immune treatment given at the wrong moment, and a gap left open after surgery. |
-| R20 | Machinery for surviving arrival in the lung | protected by its surroundings | measured in dogs with this disease | lung tissue | the lung's own clearing of arriving tumour cells. |
-| R21 | Low oxygen and new blood vessels | protected by its surroundings | measured in dogs with this disease | every occupied site | radiation, which needs oxygen to work, and any drug that has to arrive by blood. |
-| R22 | The cell changes what it feeds on | fuel | measured in dogs with this disease | every occupied site | a treatment that starves the tumour of one fuel. |
+| R18 | The cell shows the signal that stops a scavenger cell eating it | the kill itself fails | measured in people with the same tumour | every occupied site | every treatment whose kill runs through a scavenger cell eating the cell: the macrophage activator in this line's own catalogue, the eating arm of any antibody, and the scavenger-cell half of a vaccine response. It does NOT defeat a T cell, a killer cell or any drug. It is separate from the row above it because the marking is intact: nothing has to be hidden for this to work. |
+| R19 | The cell turns up the proteins that switch complement off | the kill itself fails | measured in people with the same tumour | every occupied site | the complement arm of every antibody, which is one of the two ways an antibody kills; the other arm, calling in killer cells, is blunted by a different row. An antibody can therefore have its target fully displayed and still fail by both arms for two unrelated reasons, which is why the ledger needs both rows. |
+| R20 | The cell sheds its own stress trigger as a soluble decoy | the kill itself fails | measured in dogs in general | every occupied site | killer cells and the killer-cell arm of an antibody, and any construct built to be read by that receptor. It is NOT the same as the row that says the trigger is missing: there the cell shows no trigger, here it shows one and ALSO puts a soluble copy into the blood, which blunts the receptor away from the cell. A treatment that raises the trigger therefore does not necessarily close this row, and may feed it. |
+| R21 | The dog's own scavenger cells are recruited to help the tumour | unseen by immunity | measured in dogs with this disease | every occupied site | immune treatments, by preparing the lung before the tumour cells arrive. |
+| R22 | Surgery and chemotherapy blunt the immune attack | unseen by immunity | measured in dogs with this disease | every occupied site | an immune treatment given at the wrong moment, and a gap left open after surgery. |
+| R23 | Machinery for surviving arrival in the lung | protected by its surroundings | measured in dogs with this disease | lung tissue | the lung's own clearing of arriving tumour cells. |
+| R24 | Low oxygen and new blood vessels | protected by its surroundings | measured in dogs with this disease | every occupied site | radiation, which needs oxygen to work, and any drug that has to arrive by blood. |
+| R25 | The cell changes what it feeds on | fuel | measured in dogs with this disease | every occupied site | a treatment that starves the tumour of one fuel. |
 
 **New tumours: a tumour that was not there when treatment stopped**
 
@@ -304,9 +317,9 @@ time.
 #### How the escape list was audited
 
 <!-- audit:begin -->
-Four passes that do not depend on each other. Each has a guard in the code that raises if the pass finds something the ledger does not hold.
+Five passes that do not depend on each other. Each has a guard in the code that raises if the pass finds something the ledger does not hold.
 
-**Pass 1, by class of mechanism.** 14 classes written down before the disease literature was read; every one has at least one entry.
+**Pass 1, by class of mechanism.** 15 classes written down before the disease literature was read; every one has at least one entry.
 
 | Class of failure | What it means | Entries | Which |
 | --- | --- | --- | --- |
@@ -317,15 +330,16 @@ Four passes that do not depend on each other. Each has a guard in the code that 
 | waits | the cell is not dividing when the treatment is given and wakes later | 1 | R6 |
 | differs | the cells in one dog are not all alike | 2 | R11, R12 |
 | spare pathway | the signal that was blocked has a second route | 1 | R13 |
-| unseen by immunity | the immune system does not see the cell or cannot act on it | 6 | R14, R15, R16, R17, R18, R19 |
-| protected by its surroundings | the tissue around the cell protects it | 3 | R7, R20, R21 |
-| fuel | the cell changes what it feeds on | 1 | R22 |
+| unseen by immunity | the immune system does not see the cell, or is absent or switched off where the cell sits | 6 | R14, R15, R16, R17, R21, R22 |
+| the kill itself fails | the killer arrives, the target is displayed, and the cell survives the killing step | 3 | R18, R19, R20 |
+| protected by its surroundings | the tissue around the cell protects it | 3 | R7, R23, R24 |
+| fuel | the cell changes what it feeds on | 1 | R25 |
 | a new tumour | a tumour that was not there before | 2 | N1, N2 |
 | harm from the disease | damage done by a deposit where it sits | 8 | D1, D2, D3, D4, D5, D6, D7, D8 |
 | harm from the treatment | damage done by the operation, the drugs or the radiation | 2 | D9, D10 |
 | the clock | the dog's natural lifespan | 1 | D11 |
 
-**Pass 2, by where the disease was found.** Each of the 30 occupied sites is reached by between 15 and 17 cell routes; none is reached by none.
+**Pass 2, by where the disease was found.** Each of the 30 occupied sites is reached by between 18 and 20 cell routes; none is reached by none.
 
 **Pass 3, by what each failed trial teaches.** 10 negative results on record, each pointing at the escape it is evidence for:
 
@@ -334,11 +348,11 @@ Four passes that do not depend on each other. Each has a guard in the code that 
 | carboplatin alternating with doxorubicin | R3 Cells the standard drugs never kill |
 | carboplatin with gemcitabine | R3 Cells the standard drugs never kill |
 | carboplatin as one infusion under the skin | R3 Cells the standard drugs never kill |
-| daily low-dose cyclophosphamide after carboplatin | R6 Cells that sit quiet and wake after treatment has stopped; R21 Low oxygen and new blood vessels; D9 Harm from the drugs and the radiation |
+| daily low-dose cyclophosphamide after carboplatin | R6 Cells that sit quiet and wake after treatment has stopped; R24 Low oxygen and new blood vessels; D9 Harm from the drugs and the radiation |
 | sirolimus added to standard care | R13 A blocked growth signal has a spare |
-| toceranib | R13 A blocked growth signal has a spare; R21 Low oxygen and new blood vessels |
+| toceranib | R13 A blocked growth signal has a spare; R24 Low oxygen and new blood vessels |
 | live bacterial vaccine carrying HER2 | R12 The target is missing on some of the cells; R16 The tumour stops showing its flags to T cells |
-| inhaled interleukin-15, added to amputation and chemotherapy | R19 Surgery and chemotherapy blunt the immune attack; R14 No immune cells inside the tumour; R17 The tumour does not give the natural killer cell its trigger |
+| inhaled interleukin-15, added to amputation and chemotherapy | R22 Surgery and chemotherapy blunt the immune attack; R14 No immune cells inside the tumour; R17 The tumour does not give the natural killer cell its trigger |
 | dog adenovirus built to multiply in bone-forming cells | R12 The target is missing on some of the cells; R1 It has already spread when the limb is treated |
 | pamidronate | R7 Deposits in bone outlast deposits in lung |
 
@@ -358,27 +372,33 @@ Four passes that do not depend on each other. Each has a guard in the code that 
 
 | Way of killing a cell | How it kills | Routes that blunt it |
 | --- | --- | --- |
-| T cell reading a flag | kills a cell that shows a tumour fragment on the molecule T cells read | R16, R14, R15, R19, R18, R11 |
-| natural killer cell | kills a cell that shows stress triggers, or that has LOST that molecule | R17, R14, R15, R19 |
-| scavenger cell eating the cell | engulfs a cell that is marked, unless the cell says do not eat me | R18, R14 |
-| antibody calling in killer cells | an antibody on the surface recruits the dog's own killers | R12, R17, R11 |
-| complement | an antibody on the surface punches holes in the membrane | R12, R11 |
-| cytokine waking the lymphocytes | a signalling protein raises the activity of whatever killers are present | R14, R15, R19, R17 |
-| breaking both strands of DNA | platinum, radiation and radionuclides damage DNA past repair | R3, R4, R5, R6, R21, R7, R9, R11 |
+| T cell reading a flag | kills a cell that shows a tumour fragment on the molecule T cells read | R16, R14, R15, R22, R21, R11 |
+| natural killer cell | kills a cell that shows stress triggers, or that has LOST that molecule | R17, R20, R14, R15, R22 |
+| scavenger cell eating the cell | engulfs a cell that is marked, unless the cell says do not eat me | R18, R21, R14 |
+| antibody calling in killer cells | an antibody on the surface recruits the dog's own killers | R12, R17, R20, R11 |
+| complement | an antibody on the surface punches holes in the membrane | R19, R12, R11 |
+| cytokine waking the lymphocytes | a signalling protein raises the activity of whatever killers are present | R14, R15, R22, R17 |
+| breaking both strands of DNA | platinum, radiation and radionuclides damage DNA past repair | R3, R4, R5, R6, R24, R7, R9, R11 |
 | poisoning the enzyme that unwinds DNA | anthracyclines trap the enzyme and break the strand | R3, R4, R6, R7 |
 | blocking the machinery of division | spindle and division-checkpoint drugs kill a cell as it divides | R6, R5, R3 |
 | blocking a signal the cell depends on | a kinase inhibitor removes a growth or survival signal | R12, R13, R11, R4 |
 | forcing the cell to kill itself | a drug releases the cell's own death programme directly | R4, R11 |
 | blocking the export of the cell's own brakes | traps tumour-suppressor proteins in the nucleus | R4, R9 |
-| starving a dependency the cell cannot make | removes a building block the cell cannot synthesise | R22 |
-| taking away the bone the tumour feeds on | blocks the bone-dissolving cells the tumour recruits | R7, R20 |
+| starving a dependency the cell cannot make | removes a building block the cell cannot synthesise | R25 |
+| taking away the bone the tumour feeds on | blocks the bone-dissolving cells the tumour recruits | R7, R23 |
 | cutting the cell out | the operation removes the tissue the cells are in | R1, R8, R10, R2 |
 | heating or freezing the cell | ablation destroys the tissue in a defined volume | R1, R8 |
-| a virus multiplying inside the cell | an engineered virus bursts the cell and shows it to immunity | R12, R1, R19 |
+| a virus multiplying inside the cell | an engineered virus bursts the cell and shows it to immunity | R12, R1, R22 |
 | stopping the cell dividing without killing it | differentiation and arrest agents hold rather than clear | R6, R5 |
-| cutting off the blood supply | removes oxygen and nutrients from the tissue | R21, R1 |
+| cutting off the blood supply | removes oxygen and nutrients from the tissue | R24, R1 |
 
-**Entries that rest only on a transfer from another species:** R16 The tumour stops showing its flags to T cells (measured in people with the same tumour).
+**Pass 5, by WHERE IN THE KILL the route acts.** The pass above asks whether a way of killing has any route against it, and every one of the nineteen does. That is a weaker question than it looks, because a route can defeat a treatment in three different places and only one of them is hard to find: the target is not there, the killer is not there, or the target is displayed and the killer is engaged AND THE CELL SURVIVES THE STEP ANYWAY. A catalogue assembled from the literature fills the first two and misses the third, because a paper about a treatment reports whether it worked, not which step of it the cell survived. 4 routes where the target is not there; 11 routes where the killer is not there; 10 routes where the kill itself fails.
+
+Run on this line it found three, none of them in the ledger, and each is now a row with its own evidence: R18 the cell shows the signal that stops a scavenger cell eating it, R19 the cell turns up the proteins that switch complement off, R20 the cell sheds its own stress trigger as a soluble decoy. The first was named in the text of this very table -- a scavenger cell engulfs a cell that is marked, "unless the cell says do not eat me" -- and filed as no row, which is the bundling fault one level up: a label that carries two arguments hides whichever one has no row of its own.
+
+**Ways of killing with no displayed-target failure on record:** T cell reading a flag, a virus multiplying inside the cell, cytokine waking the lymphocytes. These are leads for the closing search rather than errors, because it may be true that nothing on record survives that kind of killing with its target displayed. Not counted among them, because they read no target at all and so cannot fail that way: cutting the cell out, heating or freezing the cell, cutting off the blood supply. That distinction is kept because a sibling line of this project found two different verdicts sharing one mark, where "not applicable" was being used for both an absent compartment and a different disease.
+
+**Entries that rest only on a transfer from another species:** R16 The tumour stops showing its flags to T cells (measured in people with the same tumour); R18 The cell shows the signal that stops a scavenger cell eating it (measured in people with the same tumour); R19 The cell turns up the proteins that switch complement off (measured in people with the same tumour).
 <!-- audit:end -->
 
 #### Evidence for each entry
@@ -502,7 +522,28 @@ people with the same tumour, or mice. An entry's strength is the strongest of th
 - In untreated tumours of this type in dogs, the gene for the natural killer cell's main activating receptor was expressed at low absolute level, alongside low CD3 and CD8. In the same programme, radiation of the tumour sensitised it to killer cells given into the lesion, which is the other side of the same finding: the trigger can be restored. *measured in dogs with this disease.* Judge 2020, [PMID 32084139](https://pubmed.ncbi.nlm.nih.gov/32084139/), [doi 10.1371/journal.pone.0224775](<https://doi.org/10.1371/journal.pone.0224775>)
 - To be tested against it in the closing work: cell therapies, activators of the body's scavenger cells, radiation from outside the body, checkpoint antibodies and immune signalling proteins.
 
-**R18. The dog's own scavenger cells are recruited to help the tumour.** Status: NOT YET SCORED.
+**R18. The cell shows the signal that stops a scavenger cell eating it.** Status: NOT YET SCORED.
+
+- In 24 biopsies of this tumour the do-not-eat-me protein was present in 20.8%, and being present went with spread already at diagnosis. Blocking it did not kill the cells or make them die on their own -- viability and death were unchanged -- but scavenger cells pre-treated with the blocking antibody ate significantly more of them. So the signal defeats the eating, not the marking. *measured in people with the same tumour.* Ko 2024, [PMID 39594611](https://pubmed.ncbi.nlm.nih.gov/39594611/), [doi 10.3390/cells13221862](<https://doi.org/10.3390/cells13221862>)
+- In the same tumour, the protein was higher in tumour than in the patient's own adjacent tissue and than in normal bone-forming cells, 80% to 99% of the stem-like fraction carried it, a higher level went with shorter time to progression and shorter survival, and blocking it cut spontaneous lung spread in mice and raised eating. *measured in people with the same tumour.* Xu 2015, [PMID 26093091](https://pubmed.ncbi.nlm.nih.gov/26093091/), [doi 10.18632/oncotarget.4282](<https://doi.org/10.18632/oncotarget.4282>)
+- CHEMOTHERAPY RAISES IT. In this tumour, chemotherapy markedly increased the signal; the chain was measured -- scavenger cells reply to chemotherapy with interleukin-18, the tumour cell raises an amino-acid transporter, takes up more leucine and glutamine, and switches the signal on through mTORC1 and c-Myc. Removing the transporter, or inhibiting it with a drug, lowered the signal, drew in more scavenger cells, raised eating and made the tumour more sensitive to doxorubicin in mice. *measured in people with the same tumour.* Wang 2022, [PMID 36274066](https://pubmed.ncbi.nlm.nih.gov/36274066/), [doi 10.1038/s41467-022-34064-4](<https://doi.org/10.1038/s41467-022-34064-4>)
+- In the dog the same axis is conserved, biochemically and functionally, and a canine-blocking molecule has been made: high-affinity variants of the scavenger cell's receptor, as antibody fusions, which raised eating of canine cancer cells and worked alone in mice carrying canine tumour. This is the species bridge, measured in another canine tumour. *context only, measured in dog tumour cells in the laboratory.* Weiskopf 2016, [PMID 27856424](https://pubmed.ncbi.nlm.nih.gov/27856424/), [doi 10.1158/2326-6066.CIR-16-0105](<https://doi.org/10.1158/2326-6066.CIR-16-0105>)
+- To be tested against it in the closing work: activators of the body's scavenger cells, antibodies and antibody-drug conjugates, starving the tumour of a fuel, drugs that remove a brake on the dog's own scavenger cells.
+
+**R19. The cell turns up the proteins that switch complement off.** Status: NOT YET SCORED.
+
+- The three membrane proteins that protect a cell from its own complement are deregulated in cancer, tumours losing one and strongly overexpressing others, which the authors give as a MAJOR LIMITATION on using antibodies as single agents; sensitivity is restored by antibodies against the functional domains of those proteins. *read in a secondary source.* Durrant 2001, [PMID 11757799](https://pubmed.ncbi.nlm.nih.gov/11757799/) (review, no DOI)
+- One of the three is overexpressed on this tumour specifically, and was targeted in patients with it: 28 young patients vaccinated with an antibody that mimics it, within one to six months of marrow-suppressing chemotherapy. 20 of 28 (71%, 95% CI 51-87) made a T-cell response to the vaccine and not to plain antibody, 13 of 22 (59%) made antigen-specific interferon, 9 of 28 (32%) made weak antibody against the protein itself, and there was no clinically significant toxicity. *measured in people with the same tumour.* Pritchard-Jones 2005, [PMID 15798769](https://pubmed.ncbi.nlm.nih.gov/15798769/), [doi 10.1038/sj.bjc.6602500](<https://doi.org/10.1038/sj.bjc.6602500>)
+- Replicated in the same tumour with a wider panel: 7 of 21 made an interferon response to the vaccine, and 5 of 14 (36%) made responses to the NATIVE protein, which the less sensitive assays missed. Immunogenicity is shown; a survival effect is not. *measured in people with the same tumour.* Ullenhag 2008, [PMID 18508409](https://pubmed.ncbi.nlm.nih.gov/18508409/), [doi 10.1016/j.clim.2008.03.512](<https://doi.org/10.1016/j.clim.2008.03.512>)
+- To be tested against it in the closing work: antibodies and antibody-drug conjugates, vaccines, cell therapies.
+
+**R20. The cell sheds its own stress trigger as a soluble decoy.** Status: NOT YET SCORED.
+
+- Dogs with lymphoma had higher blood levels of the soluble forms of both stress triggers than eight healthy dogs, while the triggers themselves were present on the tumour (one in 26% of 27 cases, the other in 74%). Measured in dogs, in another tumour. *measured in dogs in general.* Lopez-Montano 2023, [PMID 37672843](https://pubmed.ncbi.nlm.nih.gov/37672843/), [doi 10.1016/j.vetimm.2023.110647](<https://doi.org/10.1016/j.vetimm.2023.110647>)
+- In this tumour the shedding mechanism was identified: the trigger is cut off its outer domain by a matrix-degrading enzyme, and an inhibitor of that enzyme stopped the soluble form being released. Human cell lines. *measured in human tumour cells in the laboratory.* Sun 2011, [PMID 21143201](https://pubmed.ncbi.nlm.nih.gov/21143201/), [doi 10.1042/CBI20100431](<https://doi.org/10.1042/CBI20100431>)
+- To be tested against it in the closing work: cell therapies, drugs aimed at how genes are switched on and off, activators of the body's scavenger cells, targeted drugs.
+
+**R21. The dog's own scavenger cells are recruited to help the tumour.** Status: NOT YET SCORED.
 
 - Dog tumour cells release a signal that draws in circulating scavenger cells; a blood-pressure drug blocked it at ten times its usual dose. *measured in dogs with this disease.* Regan 2022, [PMID 34580111](https://pubmed.ncbi.nlm.nih.gov/34580111/), [doi 10.1158/1078-0432.CCR-21-2105](<https://doi.org/10.1158/1078-0432.CCR-21-2105>)
 - Before any deposit forms, the lungs of dogs with this disease already hold more scavenger and marrow-derived cells than healthy lungs. *measured in dogs with this disease.* Kerboeuf 2025, [PMID 39526499](https://pubmed.ncbi.nlm.nih.gov/39526499/), [doi 10.1111/vco.13026](<https://doi.org/10.1111/vco.13026>)
@@ -510,27 +551,27 @@ people with the same tumour, or mice. An entry's strength is the strongest of th
 - DIRECTION WARNING. Inside the primary the opposite holds: more scavenger cells went with LONGER time to relapse and longer survival in two series. A drug that simply removes these cells could do harm. *measured in dogs with this disease.* Withers 2019, [PMID 30156029](https://pubmed.ncbi.nlm.nih.gov/30156029/), [doi 10.1111/vco.12444](<https://doi.org/10.1111/vco.12444>); Chamel 2026, [PMID 41474225](https://pubmed.ncbi.nlm.nih.gov/41474225/), [doi 10.1111/vco.70039](<https://doi.org/10.1111/vco.70039>)
 - To be tested against it in the closing work: drugs aimed at the dog's own cells that help the tumour, activators of the body's scavenger cells, checkpoint antibodies and immune signalling proteins.
 
-**R19. Surgery and chemotherapy blunt the immune attack.** Status: NOT YET SCORED.
+**R22. Surgery and chemotherapy blunt the immune attack.** Status: NOT YET SCORED.
 
 - The killing power of blood immune cells fell after surgery and again after chemotherapy, by 18.2 points (plus or minus 16.1) from start to end of treatment; the dogs in which it rose lived longer. *measured in dogs with this disease.* Rebhun 2025, [PMID 41209004](https://pubmed.ncbi.nlm.nih.gov/41209004/), [doi 10.3389/fimmu.2025.1672790](<https://doi.org/10.3389/fimmu.2025.1672790>)
 - A scavenger-cell activator lengthened survival when given after chemotherapy (14.4 against 9.8 months) and did nothing when given during it (64 dogs). *measured in dogs with this disease.* Kurzman 1995, [PMID 9815961](https://pubmed.ncbi.nlm.nih.gov/9815961/)
 - Starting chemotherapy within 5 days of amputation went with later progression (375 against 202 days) and longer survival (445 against 239 days). *measured in dogs with this disease.* Marconato 2021, [PMID 34516257](https://pubmed.ncbi.nlm.nih.gov/34516257/), [doi 10.2460/javma.259.7.749](<https://doi.org/10.2460/javma.259.7.749>)
 - To be tested against it in the closing work: activators of the body's scavenger cells, vaccines, cell therapies, checkpoint antibodies and immune signalling proteins, chemotherapy.
 
-**R20. Machinery for surviving arrival in the lung.** Status: NOT YET SCORED.
+**R23. Machinery for surviving arrival in the lung.** Status: NOT YET SCORED.
 
 - A death signal the lung uses against arriving cells was lower in lung deposits than in the primary; inhaled chemotherapy brought it back. *measured in dogs with this disease.* Rodriguez 2010, [PMID 19803732](https://pubmed.ncbi.nlm.nih.gov/19803732/), [doi 10.1089/jamp.2009.0773](<https://doi.org/10.1089/jamp.2009.0773>)
 - A protein linking the cell's surface to its skeleton gave tumour cells an early survival advantage on reaching the lung in mice, and high levels in dog tumours went with early spread. *measured in dogs with this disease.* Khanna 2004, [PMID 14704791](https://pubmed.ncbi.nlm.nih.gov/14704791/), [doi 10.1038/nm982](<https://doi.org/10.1038/nm982>)
 - To be tested against it in the closing work: putting a drug where the disease is, drugs aimed at the dog's own cells that help the tumour, checkpoint antibodies and immune signalling proteins, activators of the body's scavenger cells.
 
-**R21. Low oxygen and new blood vessels.** Status: NOT YET SCORED.
+**R24. Low oxygen and new blood vessels.** Status: NOT YET SCORED.
 
 - Low oxygen was found in one of two dog tumours of this type that were scanned. *measured in dogs with this disease.* Bruehlmeier 2005, [PMID 16229439](https://pubmed.ncbi.nlm.nih.gov/16229439/), [doi 10.1111/j.1740-8261.2005.00065.x](<https://doi.org/10.1111/j.1740-8261.2005.00065.x>)
 - High levels of the signal that grows new vessels went with earlier relapse. *measured in dogs with this disease.* Gola 2024, [PMID 39595235](https://pubmed.ncbi.nlm.nih.gov/39595235/), [doi 10.3390/ani14223181](<https://doi.org/10.3390/ani14223181>)
 - A drug that blocks that signal's receptor added nothing as maintenance. *measured in dogs with this disease.* London 2015, [PMID 25923466](https://pubmed.ncbi.nlm.nih.gov/25923466/), [doi 10.1371/journal.pone.0124889](<https://doi.org/10.1371/journal.pone.0124889>)
 - To be tested against it in the closing work: radiation from outside the body, targeted drugs, drugs aimed at the dog's own cells that help the tumour, destroying a deposit in place.
 
-**R22. The cell changes what it feeds on.** Status: NOT YET SCORED.
+**R25. The cell changes what it feeds on.** Status: NOT YET SCORED.
 
 - The main sugar transporter was present in 27 of 44 dog tumours and did not track with outcome. *measured in dogs with this disease.* Petty 2008, [PMID 19178673](https://pubmed.ncbi.nlm.nih.gov/19178673/), [doi 10.1111/j.1476-5829.2007.00155.x](<https://doi.org/10.1111/j.1476-5829.2007.00155.x>)
 - Dog tumour cells that were better at re-forming colonies had switched on fat-making genes; others had switched on fat-burning genes. *measured in dog tumour cells in the laboratory.* Kim 2018, [PMID 29152836](https://pubmed.ncbi.nlm.nih.gov/29152836/), [doi 10.1111/vco.12368](<https://doi.org/10.1111/vco.12368>)
@@ -809,40 +850,40 @@ Every cell route at every site where it operates. This is the list the closing w
 answer, cell by cell. Routes that operate everywhere add cells automatically when a site is added.
 
 <!-- grid:begin -->
-485 cells. `?` not yet scored, `C` closed, `P` partially closed, `O` open, `.` the route does not operate at that site. Counts today: NOT YET SCORED 485, CLOSED 0, PARTIALLY CLOSED 0, OPEN 0.
+575 cells. `?` not yet scored, `C` closed, `P` partially closed, `O` open, `.` the route does not operate at that site. Counts today: NOT YET SCORED 575, CLOSED 0, PARTIALLY CLOSED 0, OPEN 0.
 
-| Site | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | R13 | R14 | R15 | R16 | R17 | R18 | R19 | R20 | R21 | R22 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| the primary tumour inside the limb bone | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| soft tissue around the primary | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| marrow cavity of the same bone beyond the visible tumour | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| across the hip joint into the pelvis | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| the kept limb after limb-sparing surgery or radiation | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| regional lymph node | ? | . | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| blood (tumour cells in circulation) | ? | ? | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| lung tissue | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| lining of the chest (pleura) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| mediastinum (the space between the lungs) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| heart muscle | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| heart sac (pericardium) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| diaphragm | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| kidney | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| liver | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| spleen | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| adrenal gland | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| omentum and mesentery | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| wall of the intestine | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| distant lymph nodes | ? | . | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| other bones (ribs, pelvis, long bones) | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| vertebra and the space around the spinal cord | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| bone marrow away from the primary | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| brain tissue | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| coverings of the brain (meninges) | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| eye | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| skin | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| tissue under the skin | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| muscle and body wall | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
-| mouth | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| Site | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | R13 | R14 | R15 | R16 | R17 | R18 | R19 | R20 | R21 | R22 | R23 | R24 | R25 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| the primary tumour inside the limb bone | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| soft tissue around the primary | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| marrow cavity of the same bone beyond the visible tumour | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| across the hip joint into the pelvis | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| the kept limb after limb-sparing surgery or radiation | . | . | ? | ? | ? | . | . | ? | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| regional lymph node | ? | . | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| blood (tumour cells in circulation) | ? | ? | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| lung tissue | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| lining of the chest (pleura) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| mediastinum (the space between the lungs) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| heart muscle | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| heart sac (pericardium) | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| diaphragm | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| kidney | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| liver | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| spleen | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| adrenal gland | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| omentum and mesentery | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| wall of the intestine | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| distant lymph nodes | ? | . | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| other bones (ribs, pelvis, long bones) | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| vertebra and the space around the spinal cord | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| bone marrow away from the primary | ? | . | ? | ? | ? | ? | ? | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| brain tissue | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| coverings of the brain (meninges) | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| eye | ? | . | ? | ? | ? | ? | . | . | ? | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| skin | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| tissue under the skin | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| muscle and body wall | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
+| mouth | ? | . | ? | ? | ? | ? | . | . | . | . | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | . | ? | ? |
 
 Routes:
 
@@ -863,11 +904,14 @@ Routes:
 - R15: Brakes on the immune cells that are there
 - R16: The tumour stops showing its flags to T cells
 - R17: The tumour does not give the natural killer cell its trigger
-- R18: The dog's own scavenger cells are recruited to help the tumour
-- R19: Surgery and chemotherapy blunt the immune attack
-- R20: Machinery for surviving arrival in the lung
-- R21: Low oxygen and new blood vessels
-- R22: The cell changes what it feeds on
+- R18: The cell shows the signal that stops a scavenger cell eating it
+- R19: The cell turns up the proteins that switch complement off
+- R20: The cell sheds its own stress trigger as a soluble decoy
+- R21: The dog's own scavenger cells are recruited to help the tumour
+- R22: Surgery and chemotherapy blunt the immune attack
+- R23: Machinery for surviving arrival in the lung
+- R24: Low oxygen and new blood vessels
+- R25: The cell changes what it feeds on
 <!-- grid:end -->
 
 ### The gates every verdict is measured against
@@ -1032,6 +1076,7 @@ No member. searched PubMed for marrow or stem-cell transplant and for high-dose 
 | live bacterial vaccine carrying HER2 | exists today | promising in 18 dogs against earlier controls, then NO significant gain in the larger follow-up; 4 of 49 dogs were infected by the vaccine strain. | compared with a historical control | Mason 2016, [PMID 26994144](https://pubmed.ncbi.nlm.nih.gov/26994144/), [doi 10.1158/1078-0432.CCR-16-0088](<https://doi.org/10.1158/1078-0432.CCR-16-0088>); Mason 2025, [PMID 39955616](https://pubmed.ncbi.nlm.nih.gov/39955616/), [doi 10.1016/j.ymthe.2025.02.023](<https://doi.org/10.1016/j.ymthe.2025.02.023>); Musser 2021, [PMID 32729979](https://pubmed.ncbi.nlm.nih.gov/32729979/), [doi 10.1111/vco.12642](<https://doi.org/10.1111/vco.12642>). |
 | peptide vaccine made from bacteria-infected tumour cells | exists today | 20 vaccinated dogs against 34 earlier ones on standard care: time to spread 308 against 240 days, tumour-specific survival 621 against 278 days. Not randomised. | no | Marconato 2022, [PMID 35267655](https://pubmed.ncbi.nlm.nih.gov/35267655/), [doi 10.3390/cancers14051347](<https://doi.org/10.3390/cancers14051347>). |
 | peptide vaccine against EGFR and HER2 | exists today | dogs made antibodies that bound both targets, and shrinkage at sites of spread is shown; no count was read. | no | Doyle 2021, [PMID 34419682](https://pubmed.ncbi.nlm.nih.gov/34419682/), [doi 10.1016/j.tranon.2021.101205](<https://doi.org/10.1016/j.tranon.2021.101205>). |
+| a vaccine against the proteins that switch complement off | near-future | clinical stage in people WITH THIS TUMOUR: 28 young patients vaccinated 1 to 6 months after marrow-suppressing chemotherapy, 71% made a T-cell response, 59% made interferon, 32% made antibody against the protein itself, no clinically significant toxicity; replicated in 21 more, with 36% responding to the native protein. Two patients continued quarterly for two years and were alive and free of disease at 5.8 and 6.5 years, which is the only figure in this catalogue measured in YEARS, and it is two patients given it on compassionate grounds. NO KILL RATE CAN BE DERIVED from any of this: the endpoints are immune responses. The dog construct does not exist; the parts do, since a canine antibody was built from scratch for the same purpose in the paper above. | no | Pritchard-Jones 2005, [PMID 15798769](https://pubmed.ncbi.nlm.nih.gov/15798769/), [doi 10.1038/sj.bjc.6602500](<https://doi.org/10.1038/sj.bjc.6602500>); Ullenhag 2008, [PMID 18508409](https://pubmed.ncbi.nlm.nih.gov/18508409/), [doi 10.1016/j.clim.2008.03.512](<https://doi.org/10.1016/j.clim.2008.03.512>); Durrant 2001, [PMID 11757799](https://pubmed.ncbi.nlm.nih.gov/11757799/). |
 
 **Checkpoint antibodies and immune signalling proteins** (answers the standing list's "checkpoint and cytokine agents")
 
@@ -1106,12 +1151,21 @@ No member. searched PubMed for marrow or stem-cell transplant and for high-dose 
 
 | Candidate | Tier | What has been measured | Negative on record | Source |
 | --- | --- | --- | --- | --- |
+| JPH203, a blocker of the amino-acid transporter the cell uses to raise that signal | near-future | in THIS tumour, chemotherapy raises the do-not-eat-me signal through this transporter, and blocking the transporter lowered the signal, drew in more scavenger cells, raised eating and made the tumour more sensitive to doxorubicin in mice. Clinical stage in people: 17 patients, 12 to 85 mg/m2 daily for 7 days in a 28-day cycle, maximum tolerated dose 60 mg/m2, recommended dose 25 mg/m2, grade 3 LIVER dysfunction at 60 and 85. THE DOG IS NOT THE SAME PATIENT: the liver events clustered in the rapid-acetylator phenotype, and the dog is acetylation DEFICIENT as a species, which for a drug of this chemistry points the harm away from the liver and towards the red cell. That is a derived direction, not a measurement, and it is the organ the budget must charge until a dog is dosed. | no | Wang 2022, [PMID 36274066](https://pubmed.ncbi.nlm.nih.gov/36274066/), [doi 10.1038/s41467-022-34064-4](<https://doi.org/10.1038/s41467-022-34064-4>); Okano 2020, [PMID 32198649](https://pubmed.ncbi.nlm.nih.gov/32198649/), [doi 10.1007/s10637-020-00924-3](<https://doi.org/10.1007/s10637-020-00924-3>); McConkey 2009, [PMID 20444014](https://pubmed.ncbi.nlm.nih.gov/20444014/), [doi 10.1111/j.1365-2885.2009.01080.x](<https://doi.org/10.1111/j.1365-2885.2009.01080.x>). |
 | metformin | exists today | slowed the stem-like cells of dog tumours in the laboratory. Nothing in dogs. | no | Gatti 2016, [PMID 27506084](https://pubmed.ncbi.nlm.nih.gov/27506084/). |
 | blocking the sugar-tagging enzyme the stem-like cells rely on | theoretical | silencing the enzyme slowed tumours in mice. No drug. | no | Wang 2026, [PMID 42587769](https://pubmed.ncbi.nlm.nih.gov/42587769/), [doi 10.3390/cells15151359](<https://doi.org/10.3390/cells15151359>). |
 
 **Drugs aimed at how genes are switched on and off**
 
-No member. one gene of this kind is altered in 42% of tumours (Gardner 2019, [PMID 31341965](https://pubmed.ncbi.nlm.nih.gov/31341965/)), and no drug against it has been tested in dogs. Note that 'epigenetic' names a field, not a drug class: any agent entered here must be checked against its own target.
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| vorinostat, to raise the trigger a killer cell reads | exists today | in canine tumour cell lines it raised the gene for the killer cell's trigger, and two of three lines were then killed significantly more by activated blood cells. THE SAME EXPERIMENT MEASURED THE COST: the drug also significantly blunted the killing by the blood cells themselves, against all three lines, so the two effects run in opposite directions and the authors' own conclusion is that the inhibitory action has to be avoided for the drug to help. A licensed human drug; nothing in dogs with this disease. | no | Oyamada 2021, [PMID 33847090](https://pubmed.ncbi.nlm.nih.gov/33847090/), [doi 10.24425/pjvs.2021.136790](<https://doi.org/10.24425/pjvs.2021.136790>). |
+
+**Drugs that remove a brake on the dog's own scavenger cells** (answers the standing list's "antibodies and ADCs")
+
+| Candidate | Tier | What has been measured | Negative on record | Source |
+| --- | --- | --- | --- | --- |
+| a blocker of the do-not-eat-me signal, built for the dog | near-future | the axis is conserved in the dog biochemically and functionally, and the molecule EXISTS: high-affinity variants of the scavenger cell's own receptor, made as antibody fusions, which raise eating of canine cancer cells in the dish and worked ALONE in mice carrying canine tumour. With a canine antibody against a lineage marker they cured 100% of those mice. TWO LIMITS ON READING THAT ACROSS: the tumour was canine lymphoma, not this one, and the cure figure belongs to a COMBINATION whose partner -- an antibody against a marker every tumour cell carries -- does not exist for this disease. What transfers is the single-agent effect and the fact that a dog-reactive molecule has been built. | no | Weiskopf 2016, [PMID 27856424](https://pubmed.ncbi.nlm.nih.gov/27856424/), [doi 10.1158/2326-6066.CIR-16-0105](<https://doi.org/10.1158/2326-6066.CIR-16-0105>). |
 
 Named in the 2025 consensus guideline and not read at a primary source this pass: a DNA vaccine against CSPG4; a licensed dog antibody against PD-1; OX40 activators; an antibody against nerve growth factor, for bone pain; radiation with carboplatin.
 
@@ -1121,11 +1175,11 @@ Coverage of the standing minimum list of treatment classes:
 
 - cytotoxics: 8 candidates
 - targeted drugs: 4 candidates
-- antibodies and ADCs: 1 candidates
+- antibodies and ADCs: 2 candidates
 - bispecifics: 0 candidates (class searched and empty)
 - cell therapies: 6 candidates
 - stem-cell and marrow transplant: 0 candidates (class searched and empty)
-- vaccines and other active immunotherapy: 4 candidates
+- vaccines and other active immunotherapy: 5 candidates
 - checkpoint and cytokine agents: 5 candidates
 - radiation: 5 candidates
 - sanctuary-site delivery: 4 candidates
@@ -1203,7 +1257,7 @@ Figures that are not in the abstract of the paper cited and were read in its ful
 - Lee 2017, Korean J Vet Res 57(1):59-61: the marrow finding (not indexed in PubMed).
 <!-- unread:end -->
 
-### Three checks brought in from the other lines, and what each one found here
+### Checks brought in from the other lines, and what each one found here
 
 These came from sibling lines of this project while this line was still enumerating, which is the
 cheapest moment to apply them. Each is now a guard in the code rather than a habit, so it holds
@@ -1236,6 +1290,46 @@ Two of the resolutions are weak and say so: the eye carries one of its two barri
 primary is an average over a viable rim and a poorly perfused centre, which is why the reach
 table stays empty until a figure can name which part it was measured in.
 
+**The same audit, run again and harder: where in the kill does the route act?** The fourth pass
+asks whether each way of killing has any route against it, and after the killer-cell row was
+added every one of the nineteen did. That turns out to be a weaker question than it looks. A route
+can defeat a treatment in three different places, and only one of them is hard to find: the target
+is not there, the killer is not there, or the target is displayed and the killer is engaged and
+the cell survives the step anyway. A catalogue assembled from the literature fills the first two
+and misses the third, because a paper about a treatment reports whether it worked, not which step
+of it the cell survived.
+
+Run that way, three failures came out that nothing in the ledger covered, and the first one was
+sitting in the text of the table that was supposed to audit it. The table's own description of
+what a scavenger cell does reads "engulfs a cell that is marked, unless the cell says do not eat
+me", and the do-not-eat-me signal had no row. In this tumour it is measured: present in 20.8% of
+24 biopsies and associated with spread already at diagnosis, higher in tumour than in the
+patient's own adjacent tissue, on 80% to 99% of the stem-like fraction, and associated with
+shorter time to progression. Blocking it does not kill the cell, which is the point: viability and
+death were unchanged while eating by scavenger cells went up significantly. The second is the set
+of membrane proteins that switch complement off, which a review calls a major limitation on using
+antibodies as single agents, and one of them is overexpressed on this tumour specifically and has
+been vaccinated against in patients with it. The third is the stress trigger that a killer cell
+reads being shed into the blood as a soluble decoy: measured in dogs, in another tumour, where
+the soluble forms of both triggers were raised against healthy controls while the triggers
+themselves were still on the tumour.
+
+Two of those three matter more than a new row usually does. The do-not-eat-me row is the first
+escape on this line that **our own first drug turns up**: in this tumour chemotherapy markedly
+increased the signal, and the chain was measured end to end, from the scavenger cell's reply to
+chemotherapy through an amino-acid transporter to the switch on the tumour cell. So the standard
+first move of every programme in this line's catalogue strengthens an escape that was not in the
+ledger at all, which is a sequencing question and not only a coverage one. And the decoy row
+cannot be closed by the obvious lever, because a drug that raises the trigger may feed the decoy:
+one canine experiment measured both halves at once and they point in opposite directions.
+
+Three ways of killing still have no displayed-target failure recorded against them, and they are
+carried as leads for the closing search rather than as errors, because it may be true that
+nothing on record survives that kind of killing with its target displayed. Three more read no
+target at all, an operation, an ablation and cutting off the blood supply, and they are kept
+separate from the leads: a sibling line found two different verdicts sharing one mark, where "not
+applicable" stood for both an absent compartment and a different disease.
+
 **A site that responds is not a site that is clear.** This is on the record as a structural fact
 now, and for a bone line it bites harder than most, because the place where clearance is hardest
 to read is a treated bone lesion on an image. Where the limb is kept, local treatment succeeds by
@@ -1243,6 +1337,17 @@ everything a clinician can see and the tumour still returns in the field in up t
 and the only thing that predicted local failure in the 80-dog randomised trial, once the other
 factors were weighed, was whether the removal had been complete. So the question this line asks of
 every row is whether it clears, and for the limb that means completeness, not shrinkage.
+
+The quantitative half of that rule arrived from the Mast cell line while the gates were being
+written, and it is a constraint on the scoring that has not started yet rather than a finding
+about this tumour. Where a drug's depth of kill was taken from a published RESPONSE rate, that
+line's model predicted about 90% of high-grade dogs cleared against 46% of the real twelve merely
+alive at one year, roughly five and a half times too deep, and correcting it moved closed cells
+from 820 of 832 to 467. So on this line a response rate is a calibration target for a kill and
+never evidence that a site is closed, and a source with a clearance or disease-free readout is
+preferred over one with a response readout even when the response figure looks stronger. That is
+the next thing to be built, before any kill rate is entered, and it is why the two agents added
+below that carry only response or immune-response endpoints are entered with no kill rate at all.
 
 ### Not yet sourced
 

@@ -70,6 +70,14 @@ CLASSES: dict[str, tuple[str, str]] = {
     "host_directed": ("drugs aimed at the dog's own cells that help the tumour", ""),
     "metabolic": ("starving the tumour of a fuel", ""),
     "epigenetic": ("drugs aimed at how genes are switched on and off", ""),
+    # Added by the fifth pass, which audited the ways of KILLING a cell against the escape ledger
+    # rather than the papers the ledger was built from. The class list itself was the limit: a
+    # brake on the scavenger cell is a different class from an activator of one, and with no such
+    # class in this table there was nowhere for the agent to go, so the guard that requires a
+    # recorded search for every empty class could not fire. Enumerating classes from the
+    # mechanisms rather than from the literature is what found it.
+    "macrophage_checkpoint": ("drugs that remove a brake on the dog's own scavenger cells",
+                              "antibodies and ADCs"),
 }
 
 RULE_9_MINIMUM = (
@@ -312,6 +320,59 @@ CANDIDATES: tuple[Candidate, ...] = (
               "(P = 0.071).",
               "Withrow 2004, PMID 15231525, doi 10.1245/ASO.2004.10.008."),
     # ------------------------------------------------------------------ host-directed
+    # -------------------------------------------------------- macrophage checkpoint (fifth pass)
+    Candidate("a blocker of the do-not-eat-me signal, built for the dog", "macrophage_checkpoint",
+              NEAR_FUTURE,
+              "the axis is conserved in the dog biochemically and functionally, and the molecule "
+              "EXISTS: high-affinity variants of the scavenger cell's own receptor, made as "
+              "antibody fusions, which raise eating of canine cancer cells in the dish and worked "
+              "ALONE in mice carrying canine tumour. With a canine antibody against a lineage "
+              "marker they cured 100% of those mice. TWO LIMITS ON READING THAT ACROSS: the "
+              "tumour was canine lymphoma, not this one, and the cure figure belongs to a "
+              "COMBINATION whose partner -- an antibody against a marker every tumour cell "
+              "carries -- does not exist for this disease. What transfers is the single-agent "
+              "effect and the fact that a dog-reactive molecule has been built.",
+              "Weiskopf 2016, PMID 27856424, doi 10.1158/2326-6066.CIR-16-0105."),
+    # -------------------------------------------------------- metabolic (fifth pass)
+    Candidate("JPH203, a blocker of the amino-acid transporter the cell uses to raise that signal",
+              "metabolic", NEAR_FUTURE,
+              "in THIS tumour, chemotherapy raises the do-not-eat-me signal through this "
+              "transporter, and blocking the transporter lowered the signal, drew in more "
+              "scavenger cells, raised eating and made the tumour more sensitive to doxorubicin "
+              "in mice. Clinical stage in people: 17 patients, 12 to 85 mg/m2 daily for 7 days in "
+              "a 28-day cycle, maximum tolerated dose 60 mg/m2, recommended dose 25 mg/m2, grade "
+              "3 LIVER dysfunction at 60 and 85. THE DOG IS NOT THE SAME PATIENT: the liver "
+              "events clustered in the rapid-acetylator phenotype, and the dog is acetylation "
+              "DEFICIENT as a species, which for a drug of this chemistry points the harm away "
+              "from the liver and towards the red cell. That is a derived direction, not a "
+              "measurement, and it is the organ the budget must charge until a dog is dosed.",
+              "Wang 2022, PMID 36274066, doi 10.1038/s41467-022-34064-4; Okano 2020, "
+              "PMID 32198649, doi 10.1007/s10637-020-00924-3; McConkey 2009, PMID 20444014, "
+              "doi 10.1111/j.1365-2885.2009.01080.x."),
+    # -------------------------------------------------------- epigenetic (fifth pass)
+    Candidate("vorinostat, to raise the trigger a killer cell reads", "epigenetic", EXISTS_TODAY,
+              "in canine tumour cell lines it raised the gene for the killer cell's trigger, and "
+              "two of three lines were then killed significantly more by activated blood cells. "
+              "THE SAME EXPERIMENT MEASURED THE COST: the drug also significantly blunted the "
+              "killing by the blood cells themselves, against all three lines, so the two effects "
+              "run in opposite directions and the authors' own conclusion is that the inhibitory "
+              "action has to be avoided for the drug to help. A licensed human drug; nothing in "
+              "dogs with this disease.",
+              "Oyamada 2021, PMID 33847090, doi 10.24425/pjvs.2021.136790."),
+    # -------------------------------------------------------- vaccine (fifth pass)
+    Candidate("a vaccine against the proteins that switch complement off", "vaccine", NEAR_FUTURE,
+              "clinical stage in people WITH THIS TUMOUR: 28 young patients vaccinated 1 to 6 "
+              "months after marrow-suppressing chemotherapy, 71% made a T-cell response, 59% made "
+              "interferon, 32% made antibody against the protein itself, no clinically "
+              "significant toxicity; replicated in 21 more, with 36% responding to the native "
+              "protein. Two patients continued quarterly for two years and were alive and free of "
+              "disease at 5.8 and 6.5 years, which is the only figure in this catalogue measured "
+              "in YEARS, and it is two patients given it on compassionate grounds. NO KILL RATE "
+              "CAN BE DERIVED from any of this: the endpoints are immune responses. The dog "
+              "construct does not exist; the parts do, since a canine antibody was built from "
+              "scratch for the same purpose in the paper above.",
+              "Pritchard-Jones 2005, PMID 15798769, doi 10.1038/sj.bjc.6602500; Ullenhag 2008, "
+              "PMID 18508409, doi 10.1016/j.clim.2008.03.512; Durrant 2001, PMID 11757799."),
     Candidate("losartan at ten times the blood-pressure dose, with toceranib", "host_directed",
               EXISTS_TODAY,
               "benefit (shrinkage or stable disease) in 50% of 28 dogs with visible lung spread.",
@@ -338,11 +399,16 @@ SEARCHED_AND_EMPTY = {
                   "To be assessed by transfer from the human work on the same targets.",
     "transplant": "searched PubMed for marrow or stem-cell transplant and for high-dose "
                   "chemotherapy with rescue in this tumour in the dog: nothing.",
-    "epigenetic": "one gene of this kind is altered in 42% of tumours (Gardner 2019, "
-                  "PMID 31341965), and no drug against it has been tested in dogs. Note that "
-                  "'epigenetic' names a field, not a drug class: any agent entered here must be "
-                  "checked against its own target.",
 }
+
+# 'epigenetic' and 'metabolic' name a FIELD, not a target, which is how a sibling line of this
+# project came to apply one drug class's mechanism to another's figures. The class left this
+# record on the fifth pass, when it gained its first member: a drug that does not correct the
+# altered gene found in 42% of these tumours (Gardner 2019, PMID 31341965 -- still untested in
+# dogs against that target) but raises the trigger a killer cell reads, on evidence of its own.
+# Any agent entered under a field name has to be checked against its own target, and the two
+# arguments are carried separately in the entries themselves.
+A_CLASS_NAME_THAT_IS_A_FIELD_NOT_A_TARGET = ("epigenetic", "metabolic", "host_directed")
 
 # Named in the 2025 consensus guideline (PMID 41059462) and NOT read at a primary source this pass.
 NAMED_IN_A_SECONDARY_SOURCE_ONLY = (

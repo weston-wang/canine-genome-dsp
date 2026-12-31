@@ -255,7 +255,8 @@ def audit() -> str:
     p2 = el.every_occupied_site_has_a_route()
     p3 = el.every_negative_teaches_something()
     p4 = el.every_effector_has_a_route()
-    out = ["Four passes that do not depend on each other. Each has a guard in the code that "
+    p5 = el.where_each_way_of_killing_fails()
+    out = ["Five passes that do not depend on each other. Each has a guard in the code that "
            "raises if the pass finds something the ledger does not hold.\n",
            f"**Pass 1, by class of mechanism.** {a['classes']} classes written down before the "
            "disease literature was read; every one has at least one entry.\n"]
@@ -296,6 +297,35 @@ def audit() -> str:
              ", ".join(number(el.by_key(k)) for k in el.EFFECTOR_ROUTES[name]) or "none")
             for name in el.EFFECTORS]
     out.append(_table(("Way of killing a cell", "How it kills", "Routes that blunt it"), rows))
+    counts = p5["routes_by_where_the_failure_sits"]
+    out.append("**Pass 5, by WHERE IN THE KILL the route acts.** The pass above asks whether a "
+               "way of killing has any route against it, and every one of the nineteen does. "
+               "That is a weaker question than it looks, because a route can defeat a treatment "
+               "in three different places and only one of them is hard to find: the target is "
+               "not there, the killer is not there, or the target is displayed and the killer "
+               "is engaged AND THE CELL SURVIVES THE STEP ANYWAY. A catalogue assembled from the "
+               "literature fills the first two and misses the third, because a paper about a "
+               "treatment reports whether it worked, not which step of it the cell survived. "
+               + "; ".join(f"{v} routes where {k}" for k, v in counts.items()) + ".\n")
+    out.append("Run on this line it found three, none of them in the ledger, and each is now a "
+               "row with its own evidence: " + ", ".join(
+                   f"{number(el.by_key(k))} {el.by_key(k).name.lower()}"
+                   for k in ("do_not_eat_me", "complement_regulators", "decoy_ligands"))
+               + ". The first was named in the text of this very table -- a scavenger cell "
+                 "engulfs a cell that is marked, \"unless the cell says do not eat me\" -- and "
+                 "filed as no row, which is the bundling fault one level up: a label that "
+                 "carries two arguments hides whichever one has no row of its own.\n")
+    leads = p5["ways_of_killing_with_no_displayed_target_failure"]
+    out.append("**Ways of killing with no displayed-target failure on record:** "
+               + (", ".join(leads) if leads else "none")
+               + ". These are leads for the closing search rather than errors, because it may be "
+                 "true that nothing on record survives that kind of killing with its target "
+                 "displayed. Not counted among them, because they read no target at all and so "
+                 "cannot fail that way: "
+               + ", ".join(p5["ways_of_killing_with_no_target_to_display"])
+               + ". That distinction is kept because a sibling line of this project found two "
+                 "different verdicts sharing one mark, where \"not applicable\" was being used "
+                 "for both an absent compartment and a different disease.\n")
     transfers = [e for e in el.ESCAPES if el.rests_only_on_a_transfer(e)]
     out.append("**Entries that rest only on a transfer from another species:** "
                + ("; ".join(f"{number(e)} {e.name} ({el.strength(e)})" for e in transfers)

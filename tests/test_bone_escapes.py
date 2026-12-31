@@ -236,10 +236,10 @@ def test_splits_that_may_not_become_gates_each_carry_what_is_known():
         assert what and known
 
 
-def test_findings_run_all_four_passes():
+def test_findings_run_all_five_passes():
     f = el.findings()
     assert set(f) == {"headline", "pass_1_classes", "pass_2_sites", "pass_3_negatives",
-                      "pass_4_effectors"}
+                      "pass_4_effectors", "pass_5_where_the_kill_fails"}
 
 
 # ---- pass 4: by the way a treatment kills a cell --------------------------------------------
@@ -291,3 +291,85 @@ def test_the_killer_cell_route_is_separate_from_the_t_cell_route():
     assert "natural killer" in t_cell.defeats       # the T-cell row says it does not defeat them
     assert "MORE visible" in nk.defeats             # and the killer-cell row says why
     assert el.EFFECTOR_ROUTES["natural killer cell"][0] == "nk_trigger_missing"
+
+
+# ---- pass 5: where in the kill each route acts ----------------------------------------------
+# The fourth pass asks whether a way of killing has ANY route against it; this one asks whether
+# it has a route that beats it WITH THE TARGET DISPLAYED, which is the kind a catalogue built
+# from papers misses. Three rows on this line came from it.
+
+def test_pass_5_every_route_is_placed_against_a_step_of_the_kill():
+    p5 = el.where_each_way_of_killing_fails()
+    counts = p5["routes_by_where_the_failure_sits"]
+    assert sum(counts.values()) == len(el.of_kind(el.CELL_ROUTE))
+    assert all(v > 0 for v in counts.values())
+
+
+def test_pass_5_a_route_with_no_place_in_the_kill_raises(monkeypatch):
+    extra = el.of_kind(el.CELL_ROUTE)[0]
+    monkeypatch.setattr(el, "ESCAPES", el.ESCAPES + (
+        type(extra)("a_new_route", "An unplaced route", el.CELL_ROUTE, "not killed",
+                    extra.where, extra.evidence, "nothing", ("cytotoxic",)),))
+    with pytest.raises(el.EscapeUniverseIncomplete, match="never placed against a step"):
+        el.where_each_way_of_killing_fails()
+
+
+def test_pass_5_a_route_cannot_be_placed_somewhere_that_is_not_a_step(monkeypatch):
+    monkeypatch.setattr(el, "ROUTE_FAILS_AT",
+                        dict(el.ROUTE_FAILS_AT, target_missing="somewhere else"))
+    with pytest.raises(el.UnknownName, match="not one of the three places"):
+        el.where_each_way_of_killing_fails()
+
+
+def test_pass_5_the_three_routes_it_found_are_displayed_target_failures():
+    for key in ("do_not_eat_me", "complement_regulators", "decoy_ligands"):
+        assert el.ROUTE_FAILS_AT[key] == "the kill itself fails"
+        row = el.by_key(key)
+        assert row.cls == "the kill itself fails"
+        assert row.evidence, key
+
+
+def test_pass_5_each_of_the_three_names_the_way_of_killing_it_defeats():
+    p5 = el.where_each_way_of_killing_fails()["by_way_of_killing"]
+    assert "do_not_eat_me" in p5["scavenger cell eating the cell"]["the kill itself fails"]
+    assert "complement_regulators" in p5["complement"]["the kill itself fails"]
+    for effector in ("natural killer cell", "antibody calling in killer cells"):
+        assert "decoy_ligands" in p5[effector]["the kill itself fails"]
+
+
+def test_pass_5_an_effector_with_no_displayed_target_failure_is_a_lead_not_an_error(monkeypatch):
+    monkeypatch.setattr(el, "EFFECTOR_ROUTES",
+                        dict(el.EFFECTOR_ROUTES, complement=("target_missing",)))
+    p5 = el.where_each_way_of_killing_fails()
+    assert "complement" in p5["ways_of_killing_with_no_displayed_target_failure"]
+
+
+def test_pass_5_a_way_of_killing_that_reads_no_target_is_not_counted_as_a_lead():
+    p5 = el.where_each_way_of_killing_fails()
+    leads = p5["ways_of_killing_with_no_displayed_target_failure"]
+    for name in el.NO_TARGET_TO_DISPLAY:
+        assert name not in leads
+    # and the distinction is not empty: the leads that remain are ways of killing that DO read a
+    # target and have no recorded displayed-target failure, which is where an agent may work.
+    assert leads
+
+
+def test_pass_5_the_not_applicable_list_cannot_name_an_unknown_way_of_killing(monkeypatch):
+    monkeypatch.setattr(el, "NO_TARGET_TO_DISPLAY", ("sawing the dog in half",))
+    with pytest.raises(el.UnknownName, match="not a listed way of killing"):
+        el.where_each_way_of_killing_fails()
+
+
+def test_the_do_not_eat_me_row_records_that_our_own_first_drug_raises_it():
+    row = el.by_key("do_not_eat_me")
+    assert any("CHEMOTHERAPY RAISES IT" in e.what for e in row.evidence)
+    # and the species bridge is carried as context, not as evidence that this tumour does it
+    bridge = [e for e in row.evidence if "Weiskopf" in e.source]
+    assert bridge and not bridge[0].shows_it_exists
+    assert el.strength(row) == el.IN_PEOPLE
+
+
+def test_a_human_cell_line_is_not_graded_as_a_patient():
+    assert el.IN_HUMAN_CELLS in el.STRENGTHS
+    assert el.STRENGTHS.index(el.IN_HUMAN_CELLS) > el.STRENGTHS.index(el.IN_PEOPLE)
+    assert el.strength(el.by_key("decoy_ligands")) == el.IN_DOGS_GENERAL

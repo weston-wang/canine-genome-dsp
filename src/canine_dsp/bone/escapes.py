@@ -63,11 +63,16 @@ IN_DOGS = "measured in dogs with this disease"
 IN_DOGS_GENERAL = "measured in dogs in general"
 IN_DOG_CELLS = "measured in dog tumour cells in the laboratory"
 IN_PEOPLE = "measured in people with the same tumour"
+# Added by the fifth pass, which needed it: a figure from human cell lines of this tumour was
+# going to be labelled "measured in people", which is the label-against-text divergence this
+# project keeps finding. A line is not a patient and the scale had no rung for it.
+IN_HUMAN_CELLS = "measured in human tumour cells in the laboratory"
 IN_MICE = "measured in mice"
 DERIVED = "derived from measured figures"
 SECONDARY = "read in a secondary source"
-STRENGTHS = (IN_DOGS, IN_DOGS_GENERAL, IN_DOG_CELLS, IN_PEOPLE, IN_MICE, DERIVED, SECONDARY)
-TRANSFERS = (IN_PEOPLE, IN_MICE)
+STRENGTHS = (IN_DOGS, IN_DOGS_GENERAL, IN_DOG_CELLS, IN_PEOPLE, IN_HUMAN_CELLS, IN_MICE,
+             DERIVED, SECONDARY)
+TRANSFERS = (IN_PEOPLE, IN_HUMAN_CELLS, IN_MICE)
 
 # Where a cell route operates. The two named scopes are computed from the site table, so a site
 # added later ADDS cells that have to be closed. That is the safe direction: the opposite mistake,
@@ -85,7 +90,15 @@ ESCAPE_CLASSES: dict[str, str] = {
     "waits": "the cell is not dividing when the treatment is given and wakes later",
     "differs": "the cells in one dog are not all alike",
     "spare pathway": "the signal that was blocked has a second route",
-    "unseen by immunity": "the immune system does not see the cell or cannot act on it",
+    "unseen by immunity": "the immune system does not see the cell, or is absent or switched off "
+                          "where the cell sits",
+    # Added by the fifth pass. The old label above joined two arguments -- not seeing a cell
+    # and not being able to kill one it can see -- and every row filed under it was of the
+    # first kind. That is the same bundling fault this line already guards against in the
+    # site table, one level up: a label that carries two arguments hides whichever one has no
+    # row. The three rows of this class are the second kind.
+    "the kill itself fails": "the killer arrives, the target is displayed, and the cell survives "
+                             "the killing step",
     "protected by its surroundings": "the tissue around the cell protects it",
     "fuel": "the cell changes what it feeds on",
     "a new tumour": "a tumour that was not there before",
@@ -377,6 +390,90 @@ ESCAPES: tuple[Escape, ...] = (
         "cells read: losing that flag should make the cell MORE visible to a killer cell, which "
         "is why the two are separate rows and why neither alone closes immunity.",
         ("cell_therapy", "innate_activator", "radiation", "checkpoint_cytokine")),
+    # ----------------------------------------------------------------------------------------
+    # The three rows below came from the fifth pass: auditing the ways of KILLING a cell against
+    # the ledger, instead of auditing the papers the ledger was built from. Each is a failure with
+    # the target FULLY DISPLAYED, which is the shape a catalogue assembled from the literature
+    # misses, because a paper about a treatment reports whether it worked, not which step of it
+    # the cell survived.
+    Escape(
+        "do_not_eat_me", "The cell shows the signal that stops a scavenger cell eating it",
+        CELL_ROUTE, "the kill itself fails", EVERY_OCCUPIED_SITE,
+        (E("In 24 biopsies of this tumour the do-not-eat-me protein was present in 20.8%, and "
+           "being present went with spread already at diagnosis. Blocking it did not kill the "
+           "cells or make them die on their own -- viability and death were unchanged -- but "
+           "scavenger cells pre-treated with the blocking antibody ate significantly more of "
+           "them. So the signal defeats the eating, not the marking.",
+           "Ko 2024, PMID 39594611, doi 10.3390/cells13221862", IN_PEOPLE),
+         E("In the same tumour, the protein was higher in tumour than in the patient's own "
+           "adjacent tissue and than in normal bone-forming cells, 80% to 99% of the stem-like "
+           "fraction carried it, a higher level went with shorter time to progression and shorter "
+           "survival, and blocking it cut spontaneous lung spread in mice and raised eating.",
+           "Xu 2015, PMID 26093091, doi 10.18632/oncotarget.4282", IN_PEOPLE),
+         E("CHEMOTHERAPY RAISES IT. In this tumour, chemotherapy markedly increased the signal; "
+           "the chain was measured -- scavenger cells reply to chemotherapy with interleukin-18, "
+           "the tumour cell raises an amino-acid transporter, takes up more leucine and "
+           "glutamine, and switches the signal on through mTORC1 and c-Myc. Removing the "
+           "transporter, or inhibiting it with a drug, lowered the signal, drew in more scavenger "
+           "cells, raised eating and made the tumour more sensitive to doxorubicin in mice.",
+           "Wang 2022, PMID 36274066, doi 10.1038/s41467-022-34064-4", IN_PEOPLE),
+         E("In the dog the same axis is conserved, biochemically and functionally, and a "
+           "canine-blocking molecule has been made: high-affinity variants of the scavenger "
+           "cell's receptor, as antibody fusions, which raised eating of canine cancer cells and "
+           "worked alone in mice carrying canine tumour. This is the species bridge, measured in "
+           "another canine tumour.",
+           "Weiskopf 2016, PMID 27856424, doi 10.1158/2326-6066.CIR-16-0105", IN_DOG_CELLS,
+           False)),
+        "every treatment whose kill runs through a scavenger cell eating the cell: the "
+        "macrophage activator in this line's own catalogue, the eating arm of any antibody, and "
+        "the scavenger-cell half of a vaccine response. It does NOT defeat a T cell, a killer "
+        "cell or any drug. It is separate from the row above it because the marking is intact: "
+        "nothing has to be hidden for this to work.",
+        ("innate_activator", "antibody_adc", "metabolic", "macrophage_checkpoint")),
+    Escape(
+        "complement_regulators", "The cell turns up the proteins that switch complement off",
+        CELL_ROUTE, "the kill itself fails", EVERY_OCCUPIED_SITE,
+        (E("The three membrane proteins that protect a cell from its own complement are "
+           "deregulated in cancer, tumours losing one and strongly overexpressing others, which "
+           "the authors give as a MAJOR LIMITATION on using antibodies as single agents; "
+           "sensitivity is restored by antibodies against the functional domains of those "
+           "proteins.",
+           "Durrant 2001, PMID 11757799 (review, no DOI)", SECONDARY),
+         E("One of the three is overexpressed on this tumour specifically, and was targeted in "
+           "patients with it: 28 young patients vaccinated with an antibody that mimics it, "
+           "within one to six months of marrow-suppressing chemotherapy. 20 of 28 (71%, 95% CI "
+           "51-87) made a T-cell response to the vaccine and not to plain antibody, 13 of 22 "
+           "(59%) made antigen-specific interferon, 9 of 28 (32%) made weak antibody against the "
+           "protein itself, and there was no clinically significant toxicity.",
+           "Pritchard-Jones 2005, PMID 15798769, doi 10.1038/sj.bjc.6602500", IN_PEOPLE),
+         E("Replicated in the same tumour with a wider panel: 7 of 21 made an interferon response "
+           "to the vaccine, and 5 of 14 (36%) made responses to the NATIVE protein, which the "
+           "less sensitive assays missed. Immunogenicity is shown; a survival effect is not.",
+           "Ullenhag 2008, PMID 18508409, doi 10.1016/j.clim.2008.03.512", IN_PEOPLE)),
+        "the complement arm of every antibody, which is one of the two ways an antibody kills; "
+        "the other arm, calling in killer cells, is blunted by a different row. An antibody can "
+        "therefore have its target fully displayed and still fail by both arms for two unrelated "
+        "reasons, which is why the ledger needs both rows.",
+        ("antibody_adc", "vaccine", "cell_therapy")),
+    Escape(
+        "decoy_ligands", "The cell sheds its own stress trigger as a soluble decoy",
+        CELL_ROUTE, "the kill itself fails", EVERY_OCCUPIED_SITE,
+        (E("Dogs with lymphoma had higher blood levels of the soluble forms of both stress "
+           "triggers than eight healthy dogs, while the triggers themselves were present on the "
+           "tumour (one in 26% of 27 cases, the other in 74%). Measured in dogs, in another "
+           "tumour.",
+           "Lopez-Montano 2023, PMID 37672843, doi 10.1016/j.vetimm.2023.110647",
+           IN_DOGS_GENERAL),
+         E("In this tumour the shedding mechanism was identified: the trigger is cut off its "
+           "outer domain by a matrix-degrading enzyme, and an inhibitor of that enzyme stopped "
+           "the soluble form being released. Human cell lines.",
+           "Sun 2011, PMID 21143201, doi 10.1042/CBI20100431", IN_HUMAN_CELLS)),
+        "killer cells and the killer-cell arm of an antibody, and any construct built to be read "
+        "by that receptor. It is NOT the same as the row that says the trigger is missing: there "
+        "the cell shows no trigger, here it shows one and ALSO puts a soluble copy into the "
+        "blood, which blunts the receptor away from the cell. A treatment that raises the "
+        "trigger therefore does not necessarily close this row, and may feed it.",
+        ("cell_therapy", "epigenetic", "innate_activator", "targeted")),
     Escape(
         "helper_scavengers", "The dog's own scavenger cells are recruited to help the tumour",
         CELL_ROUTE, "unseen by immunity", EVERY_OCCUPIED_SITE,
@@ -793,11 +890,12 @@ EFFECTORS: dict[str, str] = {
 EFFECTOR_ROUTES: dict[str, tuple[str, ...]] = {
     "T cell reading a flag": ("hidden_flags", "immune_desert", "immune_brakes",
                               "treatment_blunts_immunity", "helper_scavengers", "many_clones"),
-    "natural killer cell": ("nk_trigger_missing", "immune_desert", "immune_brakes",
-                            "treatment_blunts_immunity"),
-    "scavenger cell eating the cell": ("helper_scavengers", "immune_desert"),
-    "antibody calling in killer cells": ("target_missing", "nk_trigger_missing", "many_clones"),
-    "complement": ("target_missing", "many_clones"),
+    "natural killer cell": ("nk_trigger_missing", "decoy_ligands", "immune_desert",
+                            "immune_brakes", "treatment_blunts_immunity"),
+    "scavenger cell eating the cell": ("do_not_eat_me", "helper_scavengers", "immune_desert"),
+    "antibody calling in killer cells": ("target_missing", "nk_trigger_missing", "decoy_ligands",
+                                         "many_clones"),
+    "complement": ("complement_regulators", "target_missing", "many_clones"),
     "cytokine waking the lymphocytes": ("immune_desert", "immune_brakes",
                                         "treatment_blunts_immunity", "nk_trigger_missing"),
     "breaking both strands of DNA": ("not_killed_by_standard_drugs", "acquired_resistance",
@@ -821,6 +919,115 @@ EFFECTOR_ROUTES: dict[str, tuple[str, ...]] = {
     "stopping the cell dividing without killing it": ("dormancy", "stem_like_cells"),
     "cutting off the blood supply": ("low_oxygen", "spread_before_treatment"),
 }
+
+
+# ============================================================================================
+# PASS 5. The fourth pass asked whether each way of killing has ANY route against it, and every
+# one of the nineteen did. That is a weaker question than it looks, because a route can defeat a
+# treatment in three different places and only one of them is hard to find:
+#
+#   THE TARGET IS NOT THERE   -- the molecule the treatment reads is absent, lost or varies.
+#   THE KILLER IS NOT THERE   -- the immune cell is absent, switched off, or working for the
+#                                tumour; the drug does not arrive.
+#   THE KILL ITSELF FAILS     -- the target is displayed, the killer is present and engaged, and
+#                                the cell survives the step anyway.
+#
+# A catalogue assembled from the literature fills the first two and misses the third, because a
+# paper about a treatment reports whether it worked, not which step of it the cell survived. The
+# audit that finds the third kind starts from the MECHANISM of killing, not from the papers.
+#
+# Run on this line it found three, all of them absent from the ledger: the do-not-eat-me signal
+# (named in the EFFECTORS text above -- "unless the cell says do not eat me" -- and filed as no
+# row, which is the bundling fault one level up), the proteins that switch complement off, and
+# the stress trigger shed as a soluble decoy. Each is now a row with its own evidence.
+WHERE_THE_FAILURE_SITS: dict[str, str] = {
+    "the target is not there": "the molecule the treatment reads is absent, lost or not uniform",
+    "the killer is not there": "the killer is missing, switched off or working for the tumour, or "
+                               "the drug does not arrive",
+    "the kill itself fails": "the target is displayed and the killer is engaged, and the cell "
+                             "survives the step",
+}
+
+# Every cell route, placed in one of the three. A route in two places would be a bundled row.
+ROUTE_FAILS_AT: dict[str, str] = {
+    "target_missing": "the target is not there",
+    "hidden_flags": "the target is not there",
+    "nk_trigger_missing": "the target is not there",
+    "many_clones": "the target is not there",
+    "immune_desert": "the killer is not there",
+    "immune_brakes": "the killer is not there",
+    "treatment_blunts_immunity": "the killer is not there",
+    "helper_scavengers": "the killer is not there",
+    "barrier_sanctuary": "the killer is not there",
+    "bone_shelter": "the killer is not there",
+    "low_oxygen": "the killer is not there",
+    "dormancy": "the kill itself fails",
+    "stem_like_cells": "the kill itself fails",
+    "not_killed_by_standard_drugs": "the kill itself fails",
+    "acquired_resistance": "the kill itself fails",
+    "spare_pathway": "the kill itself fails",
+    "fuel_switch": "the kill itself fails",
+    "do_not_eat_me": "the kill itself fails",
+    "complement_regulators": "the kill itself fails",
+    "decoy_ligands": "the kill itself fails",
+    # These four are not about a treatment failing on a cell at all: they say where the cells
+    # already are when treatment starts, or how they travel. They are kept in the audit so that
+    # the classification covers every row rather than the convenient ones.
+    "spread_before_treatment": "the killer is not there",
+    "kept_limb_regrowth": "the killer is not there",
+    "lymphatic_spread": "the killer is not there",
+    "cells_in_blood": "the killer is not there",
+    "lung_settling": "the kill itself fails",
+}
+
+
+# Three of the nineteen ways of killing CANNOT fail with the target displayed, because they read
+# no target: an operation, an ablation and cutting off the blood supply act on a volume of tissue.
+# For those, "no displayed-target failure on record" is not applicable rather than a lead, and
+# mixing the two would repeat the fault a sibling line found when "not applicable" and "out of
+# scope" shared one mark: two different verdicts reading as one.
+NO_TARGET_TO_DISPLAY = (
+    "cutting the cell out", "heating or freezing the cell", "cutting off the blood supply",
+)
+
+
+def where_each_way_of_killing_fails() -> dict:
+    """Pass 5. Raise if a route is unclassified; report which effectors have no displayed-target
+    failure recorded against them.
+
+    An effector with no route of the third kind is NOT an error and does not raise: it may be
+    true that nothing in the record survives that kind of killing with its target displayed. It
+    is reported, because that is where an added agent is most likely to work, and because the
+    opposite case -- an effector that already has one -- is where an agent of that class needs a
+    partner rather than a higher dose.
+    """
+    validate()
+    routes = {e.key for e in of_kind(CELL_ROUTE)}
+    unclassified = sorted(routes - set(ROUTE_FAILS_AT))
+    if unclassified:
+        raise EscapeUniverseIncomplete(
+            f"routes never placed against a step of the kill: {unclassified}")
+    for key, place in ROUTE_FAILS_AT.items():
+        by_key(key)
+        if place not in WHERE_THE_FAILURE_SITS:
+            raise UnknownName(f"{key}: {place!r} is not one of the three places a kill fails")
+    out = {}
+    for effector, keys in EFFECTOR_ROUTES.items():
+        by_place = {p: tuple(k for k in keys if ROUTE_FAILS_AT[k] == p)
+                    for p in WHERE_THE_FAILURE_SITS}
+        out[effector] = by_place
+    for name in NO_TARGET_TO_DISPLAY:
+        if name not in EFFECTORS:
+            raise UnknownName(f"{name!r} is not a listed way of killing a cell")
+    no_displayed = tuple(sorted(n for n, d in out.items()
+                                if not d["the kill itself fails"]
+                                and n not in NO_TARGET_TO_DISPLAY))
+    counts = {p: sum(1 for k in ROUTE_FAILS_AT
+                     if k in routes and ROUTE_FAILS_AT[k] == p) for p in WHERE_THE_FAILURE_SITS}
+    return {"routes_by_where_the_failure_sits": counts,
+            "by_way_of_killing": out,
+            "ways_of_killing_with_no_displayed_target_failure": no_displayed,
+            "ways_of_killing_with_no_target_to_display": NO_TARGET_TO_DISPLAY}
 
 
 def every_effector_has_a_route() -> dict:
@@ -1076,4 +1283,5 @@ def findings() -> dict:
         "pass_2_sites": every_occupied_site_has_a_route(),
         "pass_3_negatives": every_negative_teaches_something(),
         "pass_4_effectors": every_effector_has_a_route(),
+        "pass_5_where_the_kill_fails": where_each_way_of_killing_fails(),
     }
