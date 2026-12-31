@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 175 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 177 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -1453,3 +1453,55 @@ relapsed beforehand, both deaths among those five, so **ten** grafted in first r
 number the code uses.
 
 233 blood tests pass.
+
+## B.24 One cohort, one denominator — and the crossover solved
+
+The lymph node line, which holds the same series, reached the ten-dog in-remission denominator
+independently. Checking my own side against it found an **asymmetry**: B.20 corrected the
+transplant's **mortality** to the ten-dog cohort and left its **benefit** at 8 of 9. So the risk was
+read on ten (0.300 rather than 0.333) and the benefit on nine (0.52 rather than 0.444) — **both the
+flattering choice**, taken on the same cohort in the same series. Risk and benefit come from one
+cohort and must be read on one denominator.
+
+Corrected: ten dogs that had not relapsed, eight past four years, exact binomial interval
+**0.4439–0.9748** against the 0.5175–0.9972 the entry had been carrying. Nine is the paper's own
+8-of-9 denominator, reached by removing the dog that died after discharge of presumed gastric
+dilatation-volvulus, which is the same circularity as the thirteen already rejected here, one step
+further on.
+
+What my benefit figure did *not* have is the fault the lymph node line found on its own side: this
+entry was already the paper's stated outcome, not a conversion of a plateau fraction.
+
+**The crossover, solved rather than described.** The two defensible readings straddle the gate, so
+the useful output is the exact risk at which it flips. With the corrected benefit, the graft
+programme passes **every horizon** once the transplant's own death risk is at or below **0.1152**,
+i.e. whole-course death at or below **0.1694**:
+
+| graft's own death risk | worst horizon | whole-course death |
+|---|---|---|
+| 0.300 — zero-event ceiling on ten dogs | **−0.1431** | 0.3429 |
+| 0.240 | −0.0967 | 0.2865 |
+| 0.180 | −0.0503 | 0.2302 |
+| **0.1152 — the crossover** | **0.0000** | **0.1694** |
+| 0.100 — point estimate counting the volvulus | +0.0118 | 0.1551 |
+| 0.060 | +0.0196 | 0.1176 |
+| 0.000 | +0.0892 | 0.0612 |
+
+The crossover sits **between** the two readings and nearer the point estimate. So the question this
+line owes an answer to is not whether the graft works — the same cohort reports eight of ten past
+four years against 11% alive at two years under standard care — but whether its true risk is above
+or below 11.5%, when one defensible reading of those ten dogs is 10.0%.
+
+**A fault found in the solver itself, worth keeping.** The first run reported "the gate fails even
+at zero graft death". That was false and it was a fact about **which end was moved**: this is
+`Role.MORTALITY`, which is in `MUST_HOLD_IN_EVERY_DOG`, so a verdict reads the *unflattering* end —
+the high one — and moving `lo` changed nothing at all while printing a ladder that looked like a
+tested sensitivity. The ladder is now generated from the input's own range rather than typed, so it
+cannot be drawn over a range the input does not have, and monotonicity is asserted across every rung
+rather than at the ends.
+
+**The other gate is untouched.** Nothing here reaches the organ budget, which this programme also
+fails on the marrow at 0.733 against one in three. Nothing is reported as closing unless it is also
+survivable, so clearing the survival gate alone would not close the line.
+
+236 blood tests pass; 177 ledger entries.

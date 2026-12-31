@@ -705,29 +705,40 @@ convention(
     "budget wherever the beam lands.",
     role=Role.ACCESS)
 transferred(
-    "graft_clears_the_marrow_in_first_remission", (8, 9), "share of dogs", Role.RESPONSE,
+    "graft_clears_the_marrow_in_first_remission", (8, 10), "share of dogs", Role.RESPONSE,
     Species.DOG, Disease.NODAL_B,
     "dogs grafted from a tissue-matched littermate while in first remission, after 2 x 4 Gy",
     "PMID 35789057",
-    "Of nine dogs grafted in first remission and followed, one died of its disease and EIGHT LIVED "
-    "PAST FOUR YEARS; every dog that lived past two years lived past four. Transplant-related "
-    "deaths were 2 of 15 over the whole series and BOTH were dogs NOT in remission at transplant.",
+    "Of the TEN dogs that had not relapsed before transplant, EIGHT LIVED PAST FOUR YEARS; every "
+    "dog that lived past two years lived past four. One died of its disease and one died soon "
+    "after discharge of presumed gastric dilatation-volvulus, which is why the paper's own figure "
+    "is 89 per cent, 8 of 9. Transplant-related deaths were 2 of 15 over the whole series and BOTH "
+    "were among the five dogs NOT in remission at transplant.",
     Direction.EQUAL,
     "THE ONLY MEASURED RESULT IN THIS PROJECT AT THE TEN-YEAR END OF THE QUESTION, and it must not "
-    "be discarded because nine dogs are too few to fit a curve to -- another line set a measured "
+    "be discarded because ten dogs are too few to fit a curve to -- another line set a measured "
     "cure fraction to zero for exactly that reason and then predicted 78 per cent recurrence "
     "against 76 of 350 observed. The transfer is from canine nodal B-cell disease. The MECHANISM is "
     "replacement of the marrow compartment by donor haematopoiesis, which is if anything better "
     "matched to a marrow-and-blood disease than to a nodal one, so the direction is at worst equal "
     "and arguably favourable. What does NOT transfer is the brain: replacement is not access, and "
     "the brain's resident scavenger cell is self-renewing rather than marrow-derived.",
-    qualifier="Nine dogs. The one failure died OF ITS DISEASE, so it is a failure of this very "
-              "endpoint and not an unrelated death.",
-    lo=0.52, hi=0.998, spread=Spread.UNCERTAIN_CENTRE)
+    qualifier="TEN DOGS, AND THE DENOMINATOR MUST BE THE SAME ONE THE RISK IS READ ON. This entry "
+              "stood at 8 of 9 (interval 0.5175-0.9972) while the transplant's own mortality had "
+              "already been corrected to the ten-dog cohort -- so the risk was read on ten "
+              "(0.300 rather than 0.333) and the benefit on nine (0.52 rather than 0.444), and "
+              "BOTH of those are the flattering choice. One cohort, one denominator: ten dogs "
+              "that had not relapsed, eight past four years, exact interval 0.4439-0.9748. Nine "
+              "is ten minus the dog that died after discharge, which is the same circularity as "
+              "the thirteen this line already rejected, one step further on. Of the two failures "
+              "one died OF ITS DISEASE, a failure of this very endpoint; the other died of a "
+              "twisted stomach, counted here because excluding it is what makes the denominator "
+              "nine.",
+    lo=0.4439, hi=0.9748, spread=Spread.UNCERTAIN_CENTRE)
 transferred(
     "graft_effect_kept_under_its_protective_drugs", 1.0, "fraction of effect kept", Role.KILL,
     Species.DOG, Disease.NODAL_B,
-    "the same nine dogs grafted in first remission, all of them on immunosuppression",
+    "the same ten dogs grafted in first remission, all of them on immunosuppression",
     "PMID 35789057",
     "The eight-of-nine result was obtained WITH the drugs given to prevent graft disease running, "
     "not without them.",
@@ -2257,4 +2268,19 @@ convention(
     "A sibling line found the same split and exempted its own tissue-scavenger activator. "
     "This is a CONVENTION: it is a stated rule for reading evidence onto an effector class, and "
     "no study measures it.",
+    role=Role.METHOD)
+
+convention(
+    "bisection_steps_for_a_crossover", 60.0, "halvings",
+    "How many halvings a crossover search takes. Sixty halvings of any range in [0, 1] resolves it "
+    "far below any figure this line reports, so the search is exact for every purpose here and the "
+    "number is a method convention rather than a quantity about dogs.",
+    role=Role.METHOD)
+convention(
+    "sensitivity_ladder_rungs", 6.0, "readings",
+    "How many evenly spaced readings a reported sensitivity ladder shows between zero and the "
+    "input's own unflattering end. A ladder exists to show that a margin moves MONOTONICALLY in an "
+    "input -- the signature a sibling line told this one to grep for is a worse input giving a "
+    "better answer -- so the rungs are spaced from the input's own range and never typed, which "
+    "also stops a ladder being drawn over a range the input does not have.",
     role=Role.METHOD)

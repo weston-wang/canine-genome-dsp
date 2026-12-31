@@ -473,3 +473,86 @@ def which_reading_of_the_transplant_death_lets_anything_pass() -> dict:
                 "1 in 10, and THE TWO DEFENSIBLE READINGS DISAGREE ON THIS GATE.",
             "and the other gate": "it fails the organ budget too, marrow 0.733 against one in "
                                   "three, which no reading of the mortality touches."}
+
+
+def what_graft_mortality_the_gate_allows(stratum=None) -> dict:
+    """SOLVE FOR THE CROSSOVER rather than report that two readings disagree.
+
+    The two defensible readings of the ten-dog cohort straddle this gate, so the useful output is
+    not "they disagree" but the exact risk at which the gate flips -- a single number, which is
+    then compared against each reading. The margin moves monotonically in this input, which is what
+    makes a bisection exact and is itself asserted here, because a worse input giving a better
+    answer is the signature this line found in its route search.
+    """
+    from .blood_ledger import LEDGER as L
+    from . import blood_routes as R
+    from .core.blood_regimen import Stratum
+
+    stratum = stratum or Stratum.B_ALL
+    key = "death_from_the_transplant_itself"
+    entry = L.entry(key)
+    lo0, hi0 = entry.lo, entry.hi
+
+    def at(x: float) -> tuple:
+        # MOVE THE END A VERDICT ACTUALLY READS. This is Role.MORTALITY, which is in
+        # MUST_HOLD_IN_EVERY_DOG, so for_a_verdict takes the unflattering end -- the HIGH one.
+        # Moving `lo` here changed nothing at all and the first run of this read as "the gate
+        # fails even at zero graft death", which was a fact about which end was moved.
+        object.__setattr__(entry, "lo", min(x, lo0))
+        object.__setattr__(entry, "hi", x)
+        v = net_survival(R.THE_GRAFT_PROGRAMME, stratum)
+        return min(r.difference for r in v.rows), v.treatment_death
+
+    try:
+        # Rungs spaced from the input's OWN unflattering end, never typed: a ladder drawn over a
+        # range the input does not have would be a sensitivity over an imaginary quantity.
+        rungs = int(L.value("sensitivity_ladder_rungs"))
+        ladder = {hi0 * i / (rungs - 1): at(hi0 * i / (rungs - 1))
+                  for i in range(rungs - 1, -1, -1)}
+        monotone = all(a[0] <= b[0] for a, b in zip(
+            [ladder[x] for x in sorted(ladder, reverse=True)],
+            [ladder[x] for x in sorted(ladder, reverse=True)][1:]))
+        passes_at_zero = at(0.0)[0] >= 0.0
+        crossover = None
+        if passes_at_zero:
+            low, high = 0.0, hi0
+            for _ in range(int(L.value("bisection_steps_for_a_crossover"))):
+                mid = (low + high) / 2.0
+                if at(mid)[0] >= 0.0:
+                    low = mid
+                else:
+                    high = mid
+            crossover = (low,) + at(low)
+    finally:
+        object.__setattr__(entry, "lo", lo0)
+        object.__setattr__(entry, "hi", hi0)
+
+    out = {
+        "the ladder, graft death to worst horizon and whole-course death": ladder,
+        "a worse risk never gives a better answer": monotone,
+        "the gate can pass at all": passes_at_zero,
+    }
+    if crossover:
+        x, worst, whole = crossover
+        out.update({
+            "THE GRAFT'S OWN DEATH RISK AT WHICH EVERY HORIZON PASSES": x,
+            "the whole-course death that corresponds to": whole,
+            "the worst horizon there": worst,
+            # Both readings come off the entry itself: its unflattering end IS the zero-event
+            # ceiling over ten dogs and its flattering end IS the point estimate that counts the
+            # post-discharge death. Typing either here would let the two drift apart.
+            "the zero-event ceiling on ten dogs": hi0,
+            "the point estimate counting the twisted stomach": lo0,
+            "WHICH READINGS FALL EACH SIDE": (
+                "The crossover sits BETWEEN the two defensible readings, and nearer the point "
+                "estimate. Read as a zero-event ceiling over ten dogs the risk is 0.300 and the "
+                "gate fails at day 30; read as 1 in 10 counting the post-discharge death it is "
+                "0.100 and the gate passes at every horizon. So the question this line owes an "
+                "answer to is not whether the graft works -- the same cohort reports eight of ten "
+                "past four years -- but whether its true risk is above or below this figure."),
+            "AND THE OTHER GATE IS UNTOUCHED": (
+                "Nothing here reaches the organ budget, which the graft programme also fails on "
+                "the marrow. A programme is reported as closing only if it is ALSO survivable, so "
+                "clearing this gate alone would not close the line."),
+        })
+    return out

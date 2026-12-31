@@ -204,3 +204,38 @@ def test_the_benefit_is_read_against_what_the_paper_states_outright():
     note = out["AND THE BENEFIT MUST BE READ THE SAME WAY"]
     assert "DIRECTLY" in note and "four years" in note
     assert "retrospectively" in note, "the cohort's own limits must travel with the figure"
+
+
+def test_one_cohort_gets_one_denominator_on_both_sides():
+    """THE ASYMMETRY THIS TEST EXISTS FOR. The transplant's mortality had been corrected to the
+    ten-dog in-remission cohort while its BENEFIT still stood at 8 of 9 -- so the risk was read on
+    ten (0.300 rather than 0.333) and the benefit on nine (0.52 rather than 0.444), and both of
+    those are the flattering choice. Risk and benefit come from one cohort and must be read on one
+    denominator."""
+    benefit = LEDGER.entry("graft_clears_the_marrow_in_first_remission")
+    assert (round(benefit.lo, 4), round(benefit.hi, 4)) == (0.4439, 0.9748)
+    assert LEDGER.for_a_verdict("graft_clears_the_marrow_in_first_remission") == 0.4439
+    assert LEDGER.value("transplant_cohort_grafted_in_first_remission") == 10.0
+    assert LEDGER.for_a_verdict("death_from_the_transplant_itself") == 0.300
+    assert "TEN DOGS" in benefit.qualifier
+
+
+def test_the_crossover_is_solved_and_the_two_readings_straddle_it():
+    """Solve for the threshold rather than report that two readings disagree."""
+    out = M.what_graft_mortality_the_gate_allows()
+    assert out["a worse risk never gives a better answer"]
+    assert out["the gate can pass at all"]
+    x = out["THE GRAFT'S OWN DEATH RISK AT WHICH EVERY HORIZON PASSES"]
+    assert 0.100 < x < 0.300, x          # strictly between the two defensible readings
+    assert round(x, 4) == 0.1152
+    assert round(out["the whole-course death that corresponds to"], 4) == 0.1694
+    assert "ALSO survivable" in out["AND THE OTHER GATE IS UNTOUCHED"]
+
+
+def test_a_worse_transplant_risk_never_improves_the_worst_horizon():
+    """The signature a sibling line told this one to grep for: a worse input giving a better
+    answer. Asserted over the whole ladder, not just at the ends."""
+    ladder = M.what_graft_mortality_the_gate_allows()[
+        "the ladder, graft death to worst horizon and whole-course death"]
+    by_risk = [ladder[x][0] for x in sorted(ladder)]
+    assert by_risk == sorted(by_risk, reverse=True), ladder
