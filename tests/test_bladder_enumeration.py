@@ -351,7 +351,12 @@ def test_every_literal_in_the_scoring_path_is_named_with_its_direction():
     from canine_dsp import bladder_programme as PROG
     assert len(PROG.SCORING_LITERALS) >= 3
     for name, row in PROG.SCORING_LITERALS.items():
-        assert row["direction"].startswith(("FOR", "AGAINST")), name
+        # NEITHER is allowed, and only where the entry proves inertness with numbers: an input
+        # that exists and decides nothing is not a gap under rule 11, but it still has to be named.
+        assert row["direction"].startswith(("FOR", "AGAINST", "NEITHER")), name
+        if row["direction"].startswith("NEITHER"):
+            assert any(c.isdigit() for c in row["status"]), \
+                f"{name} claims to be inert without the numbers that show it"
         assert row["status"]
     against = [k for k, v in PROG.SCORING_LITERALS.items() if v["direction"].startswith("AGAINST")]
     assert against, "a table of literals with none running against the programme is not an audit"
@@ -857,3 +862,33 @@ def test_the_two_readings_of_the_radiation_spread_are_reconciled_not_left_contra
     # and the document says which reading is the verdict
     doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
     assert "fifth percentile" in doc and "the verdict is the cut" in doc.lower()
+
+
+def test_a_sweep_covers_its_whole_range_and_a_truncated_floor_is_named_as_a_claim():
+    """Another line reversed a ranking by sweeping the bottom third of a range.
+
+    The killer-cell sweep here started at 0.0029/day, the best immune kill MEASURED in this disease
+    -- for a DIFFERENT agent. Starting there asserts this agent is at least that good, which is the
+    claim the sweep exists to avoid making. An agent with no measured rate may do nothing, so the
+    floor is zero, and the share that closes the corner falls from 56% to 49%.
+    """
+    from canine_dsp import bladder_corner as CO
+    d = CO.what_the_killer_cells_must_reach(n=20_000)
+    assert d["swept_between"][0] == 0.0, "an unmeasured agent's sweep must start at nothing"
+    assert d["the_floor_this_replaces"]["was"] == 0.0029
+    assert 0.40 < d["share_of_the_swept_range_that_closes_it"] < 0.55
+
+
+def test_the_alpha_beta_literal_in_the_deciding_input_is_named_and_shown_inert():
+    """An unsourced literal sat in the input that decides the clearance verdict.
+
+    Named rather than argued about, because it was tested: the share of the measured sensitivity
+    spread clearing the primary moves by about one point across a wide change of the range. Rule 11
+    says an input that exists and decides nothing is not a gap -- but it has to be NAMED, so that a
+    change which makes it load-bearing is caught rather than inherited.
+    """
+    from canine_dsp import bladder_programme as PR
+    entry = [v for k, v in PR.SCORING_LITERALS.items() if "alpha/beta" in k]
+    assert entry, "the literal must be named in the scoring-literal register"
+    assert "INERT" in entry[0]["direction"]
+    assert "0.53" in entry[0]["status"], "the register must carry the numbers that showed it inert"

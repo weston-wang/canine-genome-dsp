@@ -239,13 +239,26 @@ THE_SECOND_ANSWER = {
 def what_the_killer_cells_must_reach(n: int = 20_000) -> dict:
     """The threshold the swept natural-killer rate must clear, rather than a rate asserted for it."""
     g = K.growth_prior(n=n)
-    lo = 0.0029   # the best MEASURED systemic immune kill in this disease (the anti-CCR4 arm)
+    # A SWEEP OVER PART OF A RANGE IS A CLAIM, NOT A SWEEP. This floor used to be 0.0029, the best
+    # MEASURED systemic immune kill in this disease, on the reasoning that starting at a measured
+    # value cannot flatter the mechanism. That reasoning is inverted: it is a measured value for a
+    # DIFFERENT agent, so starting there asserts that this one is at least as good, which is the
+    # claim the sweep was meant to avoid making. An agent with no measured rate may do NOTHING, so
+    # the floor is zero and the old floor is reported beside it as what it always was -- a claim.
+    lo = 0.0
     hi = g["p95"]  # by construction the top of what any agent here would need
     draws = np.random.default_rng(7).uniform(lo, hi, size=n)
     need = g["draws"][:n] if len(g["draws"]) >= n else np.resize(g["draws"], n)
     return {"swept_between": (lo, round(hi, 5)),
-            "why_that_range": "the low end is the best immune kill MEASURED in this disease, so the "
-                              "sweep cannot flatter the mechanism; the high end is the fastest "
+            "the_floor_this_replaces": {
+                "was": 0.0029,
+                "what_it_was": "the best immune kill measured in this disease, for a DIFFERENT agent",
+                "why_it_was_wrong": "starting a sweep at another agent's measured value asserts "
+                                    "that this one is at least that good, which is the claim the "
+                                    "sweep exists to avoid; an agent with no measured rate may do "
+                                    "nothing at all"},
+            "why_that_range": "the low end is ZERO, because an unmeasured agent may do nothing; "
+                              "the high end is the fastest "
                               "growth the data allow, above which the question does not arise",
             "threshold_to_close_B5_at_the_central_growth": round(g["median_per_day"], 5),
             "share_of_the_swept_range_that_closes_it": float(np.mean(draws > need)),

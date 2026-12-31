@@ -107,6 +107,29 @@ The one step toward a distant claim in the whole record: the anti-CCR4 antibody 
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
 
+### A sweep over part of a range is a claim, and an unsourced literal in the deciding input
+
+Two checks on the sweeps, from another line that reversed a ranking this way.
+
+**The killer-cell sweep started at 0.0029/day**, the best systemic immune kill measured in this
+disease -- for a **different agent**. The stated reasoning was that starting at a measured value
+cannot flatter the mechanism, and that reasoning is inverted: it asserts this agent is at least as
+good as that one, which is the claim the sweep exists to avoid making. An agent with no measured
+rate may do nothing. Floor set to zero, and **the share of the swept range that closes the corner
+falls from 56% to 49%**. The old floor is recorded beside it as what it always was.
+
+**The radiation alpha/beta ratio, swept over 5 to 15 Gy, is in neither the ledger nor the literal
+register**, and it sits inside the input that decides the clearance verdict. Tested rather than
+argued about: the share of the measured sensitivity spread that clears the primary moves from 0.532
+to 0.538 as the range is shifted to 3-10 or to 10-20, and is 0.534 at a fixed 8. **Inert.** Under
+rule 11 an input that exists and decides nothing is not a gap, but it is now named with those
+numbers, so a change that makes it load-bearing fails the register's own test rather than being
+inherited quietly.
+
+**Per-cycle compounding is now the project's most common fault class**, found on four lines, and it
+is the one error class that has consistently run *against* the programme when corrected. On this
+line it affected 13 of 16 harm-bearing agents (B.8).
+
 ### B.13 One measured input, two code paths, two opposite verdicts
 
 Another line asked for two independent derivations of one kill, cross-checked. Done on the radiation

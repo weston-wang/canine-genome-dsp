@@ -219,6 +219,14 @@ def _episodes(programme) -> dict[str, tuple[int, float]]:
 # long as it only ever lowers a number. Each one here is listed with the direction it pushes, and a
 # test requires every literal in this function to appear in this table.
 SCORING_LITERALS = {
+    "the radiation alpha/beta ratio is swept over 5 to 15 Gy": {
+        "direction": "NEITHER -- tested and INERT, which is why it is named here rather "
+                     "than sourced",
+        "status": "NOT IN THE LEDGER. It sits in the deciding input of the clearance "
+                  "verdict, so it was tested rather than argued about: the share of the "
+                  "measured sensitivity spread that clears the primary moves from 0.532 to "
+                  "0.538 as the range is shifted to 3-10 or 10-20, and is 0.534 at a fixed "
+                  "8. A future change that makes it load-bearing should fail this entry."},
     "systemic control is 0.8 of local control": {
         "direction": "AGAINST the programme (lowers the benefit)",
         "status": "NOT IN THE LEDGER. A judgement that a route closed at the primary is worth more "
