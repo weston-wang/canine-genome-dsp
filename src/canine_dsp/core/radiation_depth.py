@@ -336,3 +336,16 @@ AXES_SEARCHED_FOR_THE_FLUID["direct infusion into brain tissue"] = (
 AXES_SEARCHED_FOR_THE_FLUID["spinal field"] = (
     "NO CANINE SERIES FOUND of a craniospinal field (PubMed). Scored on the tablets alone in "
     "the_spine_on_the_tablets_alone.")
+
+AXES_SEARCHED_FOR_THE_FLUID["an agent that crosses on its own"] = (
+    "NOT CREDITED, POINTER. Intravenous nimustine shrank an intracranial mass of this tumour in a "
+    "castrated Pembroke Welsh Corgi, with regrowth by day 124 (PMID 39545189, abstract only): a "
+    "response, which this line does not let carry depth. Vinorelbine, 7 of 18 responses as rescue "
+    "(PMID 40260858, abstract only), the same class of evidence.")
+AXES_SEARCHED_FOR_THE_FLUID["a cell product that persists in the fluid"] = (
+    "FORWARD, NOTHING EVIDENCED IN DOGS. No canine report of a cell product given into the brain or "
+    "its fluid with persistence measured (PubMed). The second way to meet the bar therefore has no "
+    "evidenced agent at this site; the CD204 cell therapy stays on the forward list unscored here.")
+AXES_SEARCHED_FOR_THE_FLUID["still to search"] = (
+    "intra-arterial delivery; an infused non-crossing agent for the ultrasound sessions, which "
+    "needs a drug with a death readout in these cells that does not cross alone.")
