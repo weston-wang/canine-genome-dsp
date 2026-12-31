@@ -704,7 +704,7 @@ def test_every_agent_with_a_kill_carries_a_sourced_harm_and_absence_is_not_zero(
 
 
 def test_the_three_day_tables_are_not_the_same_quantity_under_three_names():
-    """The histiocyte line's check: two tables holding one quantity in different units.
+    """Another line's check: two tables holding one quantity in different units.
 
     Three tables here carry days per agent and they disagree by up to 2.09x (sorafenib 365 against
     175). They are NOT the same quantity -- an intended course length, a trial's measured exposure,
@@ -755,7 +755,7 @@ def test_arrest_is_carried_as_a_fraction_of_growth_and_never_as_a_kill():
 
 
 def test_the_growth_bar_and_the_burden_are_not_the_same_unknown_twice():
-    """The histiocyte line's new class: one unknown entering the arithmetic from both ends.
+    """Another line's new class: one unknown entering the arithmetic from both ends.
 
     There the residual burden after debulking sits inside the growth bar's derivation AND is where
     the log requirement starts, so one unmeasured term drives both sides. Here it does not, and the
@@ -777,3 +777,30 @@ def test_the_growth_bar_and_the_burden_are_not_the_same_unknown_twice():
         else math.log10(b["volume_cm3"] / 0.04)
     assert abs(gap - math.log10(b["volume_cm3"] / 0.04)) < 0.02, \
         "the burden-to-detection gap must be density-free"
+
+
+def test_the_burden_is_arm_matched_to_the_site_it_is_charged_at():
+    """Another line's arm-matching fault, caught here from the other side.
+
+    Charging the primary's burden at a distant deposit pairs a number from one arm with a number
+    from another, exactly as crediting a post-operative kill against a presentation burden does. The
+    case is staged N0M0, and a canine CT study measured that detection does not fall off between
+    3 mm and larger, so a deposit that is not seen is under 3 mm: a bound that is a MEASUREMENT of
+    where measurement stops, not an assumption about microscopic disease.
+
+    The finding survives the correction and the honest version states it per arm.
+    """
+    from canine_dsp import bladder_closure as CL, bladder_programme as PR, bladder_evidence as EV
+    prim, dist = CL.burden_in_logs(), CL.burden_in_logs(where="DISTANT")
+    assert dist["log10_low"] < prim["log10_low"], "a deposit under 3 mm cannot need more than 1.1 cm3"
+    assert 1.5 < prim["log10_low"] - dist["log10_low"] < 2.5
+    assert EV.value("standard.nodule_detection_mm") == 3.0
+    st = CL.State(CL.S.Sex.MALE, True, True, False, True, True)
+    days = PR.course_days(PR.REPORTED_PROGRAMME)
+    removed = CL.clears_the_burden(PR.REPORTED_PROGRAMME, st, days, cache={},
+                                   q=1.0)["best_cell_logs_removed"]
+    for b in (prim, dist):
+        assert removed < b["log10_low"], \
+            f"the programme must not be reported as clearing {b['where']}"
+    # the shared density is used at the SAME end at both sites, so the two burdens move together
+    assert prim["cells_low"] / prim["volume_cm3"] == dist["cells_low"] / dist["volume_cm3"]

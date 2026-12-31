@@ -135,6 +135,8 @@ SOURCES: dict[str, Source] = {
                     "10.1158/2326-6066.CIR-18-0751"),
     "maeda2023rev": _s("Maeda 2023, J Vet Med Sci 85:790", "37380433", "10.1292/jvms.23-0204"),
     "hicks2024": _s("Hicks 2024, Vet Comp Oncol 22:245", "38622074", "10.1111/vco.12972"),
+    "joly2009": _s("Joly 2009, Vet Radiol Ultrasound 50:279", "19507391",
+                   "10.1111/j.1740-8261.2009.01534.x"),
     "wouda2018": _s("Wouda 2018, Vet Comp Oncol 16:E52", "28799187", "10.1111/vco.12332"),
     "maeda2022jitc": _s("Maeda 2022, J Immunother Cancer", "35131860",
                         "10.1136/jitc-2021-003731"),
@@ -648,6 +650,7 @@ _f("standard.horizon_days", 3650, "days: 'looking for 10+ years of durability'",
 _f("standard.organ_budget", 0.33, "probability of one or more serious events in an organ over the "
    "WHOLE course", PS, "owner", RULE,
    note="The project's one-in-three serious-event budget, a hard gate over the whole course.")
+_f("standard.nodule_detection_mm", 3.0, "mm, the diameter below which a lung deposit is not reliably seen; nodule size under or over 3 mm did not change detection on narrow-collimation canine CT, so 3 mm is where the measurement stops being a measurement", M, "joly2009", HUM, 2)
 _f("standard.cells_per_cm3", (1e8, 1e9), "tumour cells per cm3, range", T, "delmonte2009", HUM,
    direction="general tumour biology; the upper end is the conservative one (more cells to clear)")
 

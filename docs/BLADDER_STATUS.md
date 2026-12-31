@@ -101,6 +101,27 @@ The one step toward a distant claim in the whole record: the anti-CCR4 antibody 
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
 
+### The clearance requirement, stated per arm
+
+Charging the primary's burden at a distant deposit pairs a number from one arm with a number from
+another, in the same way that crediting a post-operative kill against a presentation burden does.
+The case is staged N0M0 -- 0 of 32 screened dogs had node or distant disease on imaging -- and a
+canine CT study measured that nodule detection does not fall off between 3 mm and larger, so a
+deposit that is **not** seen is under about 3 mm. That bounds the distant burden at the volume of a
+3 mm sphere, 78 times smaller than the primary, and the bound is a measurement of where measurement
+stops rather than an assumption about microscopic disease.
+
+| site | logs needed | programme removes | short by | clears |
+|---|---|---|---|---|
+| the primary, 1.1 cm3 | 8.04 - 9.04 | 3.42 | 4.62 - 5.62 | no |
+| a deposit invisible on staging CT | 6.15 - 7.15 | 3.42 | 2.73 - 3.73 | no |
+
+**The finding survives, and the honest version is the per-arm one.** The distant gap is about 1.9
+log10 narrower than the primary's, which matters because the distant deposits are what a ten-year
+question turns on and the primary is the one site a local measure can reach. Cell density enters
+both rows and is read at the same end of its range in both, so the two burdens move together rather
+than independently: the shared unknown is used once, not twice.
+
 ### B.12 Differentiation, found through its proxy: the shape the model could not hold
 
 Differentiation was the last unassessed kill mechanism, and searching the concept finds nothing --

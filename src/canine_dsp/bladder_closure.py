@@ -259,16 +259,40 @@ def conjunction_over_time(programme: dict[str, float], st: "State", days: dict[s
 # The burden is measured, not assumed, and it is the SCREENED cohort's own: a median tumour of
 # 1.1 cm3 at detection, at 1e8 to 1e9 cells per cm3. That is what "assuming early detection" is
 # worth in logs, and it is the number a clear-and-stop programme has to beat.
-def burden_in_logs(volume_cm3: float | None = None) -> dict:
-    """How many log10 of cells a course has to remove, from the screened cohort's own volume."""
+def burden_in_logs(volume_cm3: float | None = None, where: str = "PRIMARY") -> dict:
+    """How many log10 of cells a course has to remove -- AND IT IS NOT THE SAME NUMBER AT EVERY SITE.
+
+    THE ARM-MATCHING FAULT, caught from the other side by another line in this project. Charging the primary's
+    burden at a distant deposit is the mirror of crediting a post-operative kill against a
+    presentation burden: both pair a number from one arm with a number from another.
+
+    The case is staged N0M0 -- 0 of 32 screened dogs had node or distant disease on imaging -- and a
+    canine CT study measured that nodule detection does not fall off between 3 mm and larger, so a
+    deposit that is NOT seen is under about 3 mm. That bounds the distant burden from above at the
+    volume of a 3 mm sphere, which is 78 times smaller than the primary. The bound is a MEASUREMENT
+    of where measurement stops, not an assumption about microscopic disease.
+
+    So the requirement is stated per site, and the conclusion holds at both: the distant gap is
+    about 1.9 log10 narrower, and the programme is short at either.
+    """
+    if where == "DISTANT":
+        d_mm = E.value("standard.nodule_detection_mm")
+        volume_cm3 = (math.pi / 6.0) * (d_mm / 10.0) ** 3
     vol = E.value("case.volume_cm3") if volume_cm3 is None else volume_cm3
     lo, hi = E.value("standard.cells_per_cm3")
     return {"volume_cm3": vol, "cells_low": vol * lo, "cells_high": vol * hi,
             "log10_low": math.log10(vol * lo), "log10_high": math.log10(vol * hi),
             "kind": E.Kind.MEASURED.value,
-            "basis": f"the screened cohort's median tumour is {vol} cm3 and a solid tumour carries "
-                     f"{lo:.0e} to {hi:.0e} cells per cm3",
-            "pointer": E.SOURCES["mochizuki2015"].pointer()}
+            "where": where,
+            "basis": (f"a deposit invisible on staging CT is under 3 mm across, so at most "
+                      f"{vol:.4f} cm3, and a solid tumour carries {lo:.0e} to {hi:.0e} cells per cm3"
+                      if where == "DISTANT" else
+                      f"the screened cohort's median tumour is {vol} cm3 and a solid tumour carries "
+                      f"{lo:.0e} to {hi:.0e} cells per cm3"),
+            "pointer": E.SOURCES["mochizuki2015"].pointer(),
+            "arm_it_is_matched_to": ("the sites staged clear on imaging in this cohort, 0 of 32"
+                                     if where == "DISTANT" else
+                                     "the primary measured in this cohort, median 1.1 cm3")}
 
 
 def what_a_complete_remission_is_worth() -> dict:
