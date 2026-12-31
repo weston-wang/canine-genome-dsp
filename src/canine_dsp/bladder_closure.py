@@ -632,6 +632,9 @@ def validate() -> dict:
     secondary = emergence_is_secondary()
     remission = what_a_complete_remission_is_worth()
     transfer = where_each_depth_was_measured()
+    # The meta-test caught this function with no caller the moment it was written, which is
+    # what it is for.
+    two_ways = two_derivations_of_the_radiation_kill(n=4_000)
     adding = does_the_verdict_depend_on_the_kills_adding(programme, st)
     states = across_the_state(programme)
     return {"cells": got["cells"], "counts": got["counts"],
@@ -643,6 +646,10 @@ def validate() -> dict:
             "the_gap_to_the_last_cell_log10": remission["the_gap_log10"],
             "agents_carrying_the_site_transfer": len(transfer["transferred_across_sites"]),
             "the_verdict_under_each_additivity": adding,
+            "radiation_clears_at_the_median_not_at_the_fifth_percentile": {
+                w: (two_ways["definitive"]["clears"][w]["at_the_median"],
+                    two_ways["definitive"]["clears"][w]["at_the_fifth_percentile"])
+                for w in ("PRIMARY", "DISTANT")},
             "states_scored": len(states) if hasattr(states, "__len__") else bool(states),
             "marks_cover_every_cell_exactly_once": True}
 
@@ -710,4 +717,68 @@ def where_the_backbone_effect_goes(programme: dict[str, float], st: State | None
         "which_is_conservative": "as_the_drug, since the backbone's depth was measured on the "
                                  "primary by ultrasound and is therefore discounted outside it"}
     out["what_was_in_force"] = "discarded"
+    return out
+
+
+# ===================================== one input, two code paths, two opposite verdicts
+def two_derivations_of_the_radiation_kill(n: int = 20_000) -> dict:
+    """The cross-check another line asked for, and it corrects this line's own headline.
+
+    TWO INDEPENDENT DERIVATIONS of the same course's kill:
+
+      from DOSE x an organoid-measured sensitivity   log10 kill, definitive course: p05 1.97,
+                                                     median 9.02, p95 33.58
+      from the arm's own RESPONSE counts             net -0.0136/day, which over the delivery
+                                                     window is about 0.17 log10
+
+    They do not agree, and they cannot: a volume response bottoms out at the smallest mass a scan
+    can see, so the response route is a FLOOR and nothing more. The organoid route's own 5th
+    percentile clears that floor by five and a half times, which is the agreement worth having.
+
+    THE FAULT THE CHECK FOUND IS ELSEWHERE, and it is this line's own. `clears_the_burden` reads the
+    organoid spread at its FIFTH PERCENTILE and reports that nothing clears. `who_clears` reads the
+    SAME measured spread and reports that a definitive course clears the primary in any dog whose
+    tumour halves at or below 2.3 Gy, which is 53% of the measured range. One input, two code paths,
+    two opposite verdicts -- and the headline was quoting the tail.
+
+    So the central finding is corrected, not withdrawn. No DRUG-sized kill clears at any point of its
+    own spread; radiation clears CONDITIONALLY, and the condition is a property of the dog's tumour
+    that the measurement already brackets. Reporting "nothing clears" states a 1-in-20 dog as the
+    answer, which is the same error as stating the best case would be.
+    """
+    from . import bladder_kinetics as KK
+    out = {}
+    for name in ("hypofractionated", "definitive"):
+        rp = KK.the_radiation_protocol(name)
+        rk = KK.radiation_kill(rp["dose_gy"], rp["fractions"], n=n)
+        row = {"dose_gy": rp["dose_gy"], "fractions": rp["fractions"],
+               "from_dose_and_organoid_sensitivity": {k: round(rk[k], 2) for k in
+                                                      ("log10_kill_p05", "log10_kill_median",
+                                                       "log10_kill_p95")},
+               "clears": {}}
+        for where in ("PRIMARY", "DISTANT"):
+            b = burden_in_logs(where=where)
+            wc = KK.who_clears(rp["dose_gy"], rp["fractions"], logs_needed=b["log10_low"])
+            row["clears"][where] = {
+                "logs_needed": round(b["log10_low"], 2),
+                "at_the_fifth_percentile": rk["log10_kill_p05"] >= b["log10_low"],
+                "at_the_median": rk["log10_kill_median"] >= b["log10_low"],
+                "the_condition": wc["condition"],
+                "share_of_the_measured_spread": wc["share_cleared"]}
+        out[name] = row
+    f = KK.fit_arm("radiation_27gy", n=min(n, 20_000))
+    rp = KK.the_radiation_protocol()
+    out["from_the_arms_own_response"] = {
+        "net_per_day": round(f.mu, 5),
+        "log10_over_the_delivery_window": round(-f.mu * rp["delivery_days"] / math.log(10.0), 3),
+        "why_it_is_only_a_floor": "a volume response bottoms out at the smallest mass a scan can "
+                                  "see, so this route cannot report more than about one log however "
+                                  "many cells died"}
+    out["the_correction"] = (
+        "clears_the_burden reads the organoid spread at its FIFTH PERCENTILE and reports that "
+        "nothing clears; who_clears reads the same spread and reports a condition met in 53% of it. "
+        "One measured input, two code paths, two opposite verdicts. The verdict is the CONDITION: "
+        "no drug-sized kill clears at any point of its own spread, and radiation clears in a dog "
+        "whose tumour halves at or below 2.3 Gy at the primary and 2.8 Gy at a distant deposit, "
+        "against a measured spread of 0.55 to 7.6 Gy. 'Nothing clears' quoted the tail.")
     return out

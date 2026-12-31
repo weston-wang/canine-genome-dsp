@@ -384,8 +384,13 @@ def response_is_not_clearance(n: int = 8_000) -> dict:
             try:
                 rate = -fit_arm(name, n=min(n, 4000)).mu   # positive = shrinking
                 break
-            except Exception:
-                rate = None
+            except (ValueError, KeyError) as exc:
+                # A CAUGHT EXCEPTION MAY SET A FLAG, NEVER A PARAMETER. The mammary line recorded a
+                # bracketing failure as "this stage admits no cured fraction" and then explained
+                # what that meant biologically; it admits 36%. The bare `except Exception` that was
+                # here was the softer form: it would swallow a typo as "no rate" and drop the agent
+                # from the table without saying so. None is a flag and the caller skips on it.
+                rate, _why = None, str(exc)
         if rate is None:
             continue
         implied_logs = -rate * days / 2.302585

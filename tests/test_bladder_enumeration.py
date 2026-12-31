@@ -804,3 +804,56 @@ def test_the_burden_is_arm_matched_to_the_site_it_is_charged_at():
             f"the programme must not be reported as clearing {b['where']}"
     # the shared density is used at the SAME end at both sites, so the two burdens move together
     assert prim["cells_low"] / prim["volume_cm3"] == dist["cells_low"] / dist["volume_cm3"]
+
+
+def test_no_caught_exception_writes_a_substantive_value():
+    """Another line recorded a numerical failure as a fact about the disease.
+
+    Its root-finder needed the answer bracketed; where it was not, the handler wrote "this stage
+    admits no cured fraction" and the record then explained what that meant biologically. It admits
+    36%. A caught exception may set a FLAG, never a parameter -- and the softer form of the same
+    fault is a bare `except Exception` that swallows a typo as a missing measurement and drops a row
+    without saying so.
+    """
+    import re
+    root = Path(__file__).resolve().parents[1] / "src" / "canine_dsp"
+    offenders, broad = [], []
+    for f in sorted(root.glob("bladder_*.py")):
+        lines = f.read_text().splitlines()
+        for i, line in enumerate(lines):
+            if not re.match(r"\s*except\b", line):
+                continue
+            if re.match(r"\s*except Exception\s*:", line):
+                broad.append(f"{f.name}:{i + 1}")
+            for nxt in lines[i + 1:i + 6]:
+                if re.match(r"\s*(#|\"\"\"|except|try|$)", nxt):
+                    continue
+                m = re.match(r"\s*(?:\w+\[[^\]]*\]|[\w.]+(?:\s*,\s*[\w.]+)*)\s*=\s*(.+)$", nxt)
+                if m and not re.match(r"^(None|True|False|\{|\(?\s*None)", m.group(1).strip()):
+                    offenders.append(f"{f.name}:{i + 1} -> {nxt.strip()[:60]}")
+                break
+    assert not offenders, f"a caught exception assigns a substantive value: {offenders}"
+    assert not broad, f"a bare `except Exception` can swallow a bug as a missing number: {broad}"
+
+
+def test_the_two_readings_of_the_radiation_spread_are_reconciled_not_left_contradicting():
+    """The cross-check another line asked for, and the fault it found in this one.
+
+    One measured input - the organoid sensitivity spread - was read at the fifth percentile by the
+    clearance test, which reported that nothing clears, and as a cut on the dog by who_clears, which
+    reported that a definitive course clears the primary in 53% of the measured range. Both numbers
+    sat in the status document, in adjacent sections, contradicting each other.
+    """
+    from canine_dsp import bladder_closure as CL
+    d = CL.two_derivations_of_the_radiation_kill(n=4_000)
+    defin = d["definitive"]
+    assert defin["clears"]["PRIMARY"]["at_the_median"] is True
+    assert defin["clears"]["PRIMARY"]["at_the_fifth_percentile"] is False, \
+        "if these ever agree the reconciliation is no longer needed and this test should say so"
+    assert 0.5 < defin["clears"]["PRIMARY"]["share_of_the_measured_spread"] < 0.6
+    # the response route is a floor, never a rival estimate
+    floor = d["from_the_arms_own_response"]["log10_over_the_delivery_window"]
+    assert floor < d["hypofractionated"]["from_dose_and_organoid_sensitivity"]["log10_kill_p05"]
+    # and the document says which reading is the verdict
+    doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
+    assert "fifth percentile" in doc and "the verdict is the cut" in doc.lower()

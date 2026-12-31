@@ -19,7 +19,13 @@ years inside the budget.
 * The screened cohort's tumour is **1.1 cm³ at detection**, which at 1e8–1e9 cells per cm³ is
   **8.0 to 9.0 log10 of cells**. That is what "assuming early detection" is worth, in cells.
 * Across **4,500 programmes**, the most any of them removes, inside the days its agents can be
-  given, is **1.8 log10**. **684 pass both the coverage and the survivability gate. None clears.**
+  given, is **1.8 log10** (2.3 with the arrest agent, 3.4 with a definitive radiation course).
+  **684 pass both the coverage and the survivability gate.** None clears **when radiation's kill is
+  read at the fifth percentile of the organoid sensitivity spread**, which is what that search does
+  and which is a statement about the unfavourable tail. Read at the centre of the same measured
+  spread, a definitive course removes 9.0 logs and **does** clear the primary. The two readings sat
+  in adjacent sections of this document contradicting each other; see B.13, which reconciles them.
+  **The verdict is the cut in the next section, not the tail.**
 * **The model is calibrated by the same arithmetic.** A complete remission in this disease is about
   **1.4 log10**, because the smallest mass these trials measure is 0.04 cm³ — and 13 of 21 dogs on
   electrochemotherapy had one. So the model predicts the remissions the record actually reports,
@@ -100,6 +106,62 @@ three never leave the pelvis. So:
 The one step toward a distant claim in the whole record: the anti-CCR4 antibody is the only agent
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
+
+### B.13 One measured input, two code paths, two opposite verdicts
+
+Another line asked for two independent derivations of one kill, cross-checked. Done on the radiation
+course, and the check found a fault in this line rather than in the number.
+
+**The two derivations.** From dose times an organoid-measured sensitivity, the definitive course
+removes **1.97 log10 at the 5th percentile, 9.01 at the median, 34.0 at the 95th**. From the
+radiation arm's own response counts, the net rate is **-0.0136/day**, about **0.17 log10** over the
+delivery window. They disagree by a factor of fifty and **they cannot agree**: a volume response
+bottoms out at the smallest mass a scan can see, so the response route is a **floor** and nothing
+more. The organoid route's own 5th percentile clears that floor by five and a half times, which is
+the agreement worth having.
+
+**The fault is elsewhere and it is ours.** `clears_the_burden` reads the organoid spread at its
+**fifth percentile** and reports that nothing clears. `who_clears` reads the **same measured spread**
+and reports that a definitive course clears the primary in any dog whose tumour halves at or below
+2.29 Gy -- **53.5% of the measured range**, and 62% at a distant deposit. One input, two code paths,
+two opposite verdicts, and the headline was quoting the tail.
+
+| | primary, 8.04 logs | distant deposit, 6.15 logs |
+|---|---|---|
+| definitive course at the 5th percentile | does not clear | does not clear |
+| definitive course at the median | **clears** | **clears** |
+| share of the measured spread | 53.5% | 61.9% |
+
+**So the central finding is corrected, not withdrawn.** No drug-sized kill clears at any point of its
+own spread -- that half stands and is unaffected. Radiation clears **conditionally**, and the
+condition is a property of this dog's tumour that the measurement already brackets. Reporting
+"nothing clears" states a one-in-twenty dog as the answer, which is the same error as stating the
+best case would be, and the project's own rule 12 asks for the condition rather than either tail.
+
+`bladder_closure.two_derivations_of_the_radiation_kill()`.
+
+### The deposit's growth rate, which is not the primary's either
+
+The same arm-matching argument applies to growth as to kill: the bar is fitted from volume change in
+a roughly 1 cm3 bladder mass, and a deposit under 3 mm is far smaller. Under Gompertz growth the
+specific rate falls with the log of volume, so **a deposit grows faster, not slower** -- between
+**1.64x and 1.97x** the primary's rate, for plateau volumes of 1000 and 100 cm3. Derived, with the
+direction recorded: charging the primary's rate at a deposit **understates** its growth, which runs
+in the programme's favour.
+
+Charged properly the distant gap widens from 2.73 to **2.83-2.88 log10**. The correction is real and
+small, and the reason it is small is the arrest finding at work: an arrest term multiplies whatever
+the growth rate is, so a higher bar is multiplied down with it.
+
+### A caught exception may set a flag, never a parameter
+
+Another line's root-finder needed its answer bracketed; where it was not, the handler caught the
+exception and wrote "this stage admits no cured fraction", and the record then explained what that
+meant biologically. It admits 36%. Every numerical failure handler on this line was checked: two
+assign a value and both assign `None`, which the caller skips on. One was a bare `except Exception`,
+the softer form of the same fault -- it would have swallowed a typo as a missing measurement and
+dropped an agent from the table without saying so. Narrowed, and a test now walks every handler in
+the bladder modules and fails on a bare catch-all or on any assignment of a substantive value.
 
 ### The clearance requirement, stated per arm
 
