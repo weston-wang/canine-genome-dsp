@@ -170,7 +170,12 @@ MEBENDAZOLE_DEATH_READOUT = {
     "why_it_transfers": "the same ground on which the proteasome inhibitor was admitted (b48d2dc): "
                         "the readout is a property of the experiment; both sets of lines are human "
                         "glioma. The potency is NOT transferred from these papers.",
-    "what_it_does_not_show": "a death readout in a canine cell or in this tumour; a depth. The "
+    "nearest_canine_evidence": "the sister benzimidazole fenbendazole, same binding site, in five "
+                               "canine melanoma lines: cleaved PARP at every concentration, and in "
+                               "four of five lines mitotic slippage FOLLOWED BY DEATH "
+                               "(DOI 10.1002/vms3.733, abstract). Another drug and another tumour, so "
+                               "it supports the class and the swept share and credits nothing.",
+    "what_it_does_not_show": "a death readout for mebendazole in a canine cell or in this tumour; a depth. The "
                              "caspase rescue is partial, and 18 to 42% of cells survive 72 hours.",
 }
 
