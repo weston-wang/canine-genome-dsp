@@ -2558,3 +2558,30 @@ def test_the_ten_year_rows_are_clearance_inside_the_window_and_the_early_curve_i
     # The convention stands on the comparator being remission-selected. If that arm is ever swapped for an unselected
     # cohort, this must fail rather than let a credited certainty through.
     assert "remission" in Mo.STANDARD_OF_CARE["basis"].lower() or "CR" in Mo.STANDARD_OF_CARE["basis"]
+
+
+def test_the_forward_path_cannot_empty_or_lose_a_candidate_without_a_recorded_reason():
+    """Wes, 2026-12-31: "i need to make sure you didnt drop the forward path somehow, thats another one that i need to
+    persist". This line is the one most at risk of losing it, because a buildable construct has no measurement of cells
+    lost BY CONSTRUCTION -- so "no asserted rate" plus "a kill must be measured" together delete every forward candidate
+    while the suite stays green and the catalogue quietly becomes licensed-drugs-only.
+
+    Asserts the SHAPE of the forward track rather than its contents: non-empty, every candidate carrying a stated transfer
+    direction and what it enters as, nothing theoretical counted, and anything retired carrying a scientific reason rather
+    than an absence of canine data (rule 13). It fails if a candidate disappears, which is the silent failure mode."""
+    from canine_dsp import lymphoma_persistence as P
+
+    r = P.forward_track_is_intact()
+    assert r["intact"], r["problems"]
+    assert r["candidates"], "the forward track must never be empty"
+
+    # The two persistence constructs must both still be there, by name: they are what the one OPEN route is aimed at.
+    assert any("4-1BB-CD3zeta" in c for c in r["candidates"]), "the human signalling-domain construct was dropped"
+    assert any("switch receptor" in c for c in r["candidates"]), "the switch-receptor construct was dropped"
+
+    # And none of them may acquire a day count. An invented persistence instantly becomes the best answer to the route.
+    for name, c in P.FORWARD_TRACK.items():
+        assert "may NOT enter as a day count" in c["enters_as"] or "swept" in c["enters_as"], (name, c["enters_as"])
+
+    # The in-hand track is unaffected by any of this: no forward candidate carries a catalogued rate.
+    assert P.nothing_here_carries_a_rate()

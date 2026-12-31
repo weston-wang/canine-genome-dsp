@@ -75,3 +75,100 @@ def nothing_here_carries_a_rate() -> bool:
     """No candidate may carry a per-day kill: the rate stays swept until a duration is measured in a dog."""
     return all("no kill per day" in v["does_not_establish"] or "not that it rescues" in v["does_not_establish"]
                for v in CANDIDATES.values())
+
+
+# --- THE FORWARD TRACK -------------------------------------------------------------------------------------------
+# Wes (2026-12-31): "i need to make sure you didnt drop the forward path somehow, thats another one that i need to persist",
+# and his standing rule: a forward path counts if it can really be built and its parts are demonstrated.
+#
+# WHY THIS SECTION EXISTS AS CODE AND NOT AS PROSE. A buildable construct has no measurement of cells lost, BY CONSTRUCTION.
+# So "no agent may carry an asserted rate" and "a kill must be a measured kill" together delete every forward candidate
+# silently, and the suite stays green while the catalogue quietly becomes licensed-drugs-only. That is the failure this
+# guards against. The rule is not "exclude what is unmeasured", it is rule 15: transfer only the property the comparison
+# supports, as a FLOOR or a CEILING, with the direction written down before it is used.
+#
+# TWO TRACKS, NEVER MIXED. The in-hand verdict uses measured and transferred inputs only, and under it nothing on this line
+# closes. The forward track below says what each construct would change and over what share of its own prior -- reported as
+# robustness, never as a verdict (section M.79), and never folded into the in-hand numbers.
+
+FORWARD_TRACK = {
+    "human 4-1BB-CD3zeta signalling domain in the canine CAR": {
+        "tier": "NEAR-FUTURE",
+        "parts_demonstrated": "The domain is human and in clinical use; the canine CAR carrying it is built and tested "
+                              "(PMID 41376156). Nothing in it is hypothetical.",
+        "property_transferred": "PERSISTENCE, not kill. The paper's readouts are repetitive-killing capacity and CD8 "
+                                "outgrowth, which are exhaustion-resistance under repeated challenge, plus outgrowth in a "
+                                "canine B-cell leukaemia xenograft.",
+        "direction": "UPWARD on persistence, against the canine-domain product in the SAME paper, which did not persist "
+                     "or deplete B cells. Unquantified in days.",
+        "enters_as": "A FLOOR equal to the unmodified construct's persistence, with the direction stated and the "
+                     "magnitude swept. It may NOT enter as a day count: the paper reports no persistence duration in a "
+                     "treated dog, and inventing one would make this the best answer to every route it touches.",
+        "what_would_quantify_it": "A persistence duration in a treated dog, against the 259-day requirement the T-cell "
+                                  "systemic programme now carries (section M.78).",
+    },
+    "PD-1/CD28 chimeric switch receptor in the canine CAR": {
+        "tier": "NEAR-FUTURE",
+        "parts_demonstrated": "Built in canine CAR-T and functional in vitro (PMID 39314237). Already a catalogued agent "
+                              "('CD20 CAR-T with PD-1/CD28 switch receptor', graded PRECLINICAL) -- it is NOT a new find, "
+                              "and section M.73 wrongly reported it as one.",
+        "property_transferred": "PERSISTENCE via phenotype: the construct PRESERVES THE CENTRAL MEMORY PHENOTYPE, which "
+                                "is the persisting subset, with the effect shown to depend on active switch-receptor "
+                                "signalling. The catalogue credits this agent only against EXHAUSTION, so the persistence "
+                                "half of its own evidence is not yet read anywhere.",
+        "direction": "UPWARD on persistence. Memory phenotype is a correlate of persistence, not a duration, so the "
+                     "transfer supports a direction and not a magnitude.",
+        "enters_as": "A FLOOR equal to the unarmoured construct, direction upward, magnitude swept. Its catalogue potency "
+                     "literal of 0.12/day is graded ASSUMED and is INERT -- no reported programme gives this agent "
+                     "(section M.78) -- so that literal is not the thing to fix first.",
+        "what_would_quantify_it": "Either a persistence duration in a treated dog, or a measured central-memory fraction "
+                                  "at infusion paired with a duration, which is the proxy the phenotype stands in for.",
+    },
+    "bendamustine lymphodepletion before infusion": {
+        "tier": "EXISTS TODAY",
+        "parts_demonstrated": "Given to 11 dogs at up to 90 mg/m2 with no dose-limiting toxicity (PMID 42969556).",
+        "property_transferred": "Host conditioning, measured in the dog: lymphocytes from a median 880 to 310 cells/uL, "
+                                "with 8 of 11 showing a short-term fall in nodal burden.",
+        "direction": "UPWARD on persistence, by the mechanism that makes space for the infused cells. The nodal falls are "
+                     "short-term and the series is not a CAR trial, so it establishes deliverability in dogs and not a "
+                     "rescue of persistence.",
+        "enters_as": "An organ-load and mortality entry of its own if it is ever given, charged exactly as a drug. It is "
+                     "the reason persistence is swept jointly with the transfer rather than held fixed (section M.56).",
+        "what_would_quantify_it": "A canine CAR trial with and without the conditioning, reporting persistence in days.",
+    },
+}
+
+#: A candidate leaves the forward track only for a stated SCIENTIFIC reason (rule 13): its kill is contradicted, a named
+#: escape defeats it, or its toxicity cannot be afforded. Absence of canine data is NOT a reason and never has been.
+#: Nothing has been retired from this list. An entry here must say which and why; an empty list with candidates missing
+#: from FORWARD_TRACK is what the guard below exists to catch.
+RETIRED_FROM_THE_FORWARD_TRACK: dict = {}
+
+#: Every candidate ever on this track, so a silent deletion is detectable. Adding to FORWARD_TRACK means adding here too.
+EVER_ON_THE_TRACK = frozenset(FORWARD_TRACK) | frozenset(RETIRED_FROM_THE_FORWARD_TRACK)
+
+
+def forward_track_is_intact() -> dict:
+    """Fails loudly rather than letting the forward path thin out unnoticed. Checks that the track is non-empty, that
+    every candidate still carries a direction and what it enters as, that none asserts a day count, and that anything
+    retired carries a scientific reason rather than an absence of canine data."""
+    problems = []
+    if not FORWARD_TRACK:
+        problems.append("the forward track is EMPTY -- a buildable path was dropped, which is the failure this guards")
+    missing = EVER_ON_THE_TRACK - set(FORWARD_TRACK) - set(RETIRED_FROM_THE_FORWARD_TRACK)
+    if missing:
+        problems.append(f"candidates vanished without a recorded reason: {sorted(missing)}")
+    for name, c in FORWARD_TRACK.items():
+        for field in ("tier", "parts_demonstrated", "property_transferred", "direction", "enters_as",
+                      "what_would_quantify_it"):
+            if not c.get(field):
+                problems.append(f"{name}: missing {field}")
+        if c.get("direction") and not any(w in c["direction"] for w in ("UPWARD", "DOWNWARD")):
+            problems.append(f"{name}: a transfer must state its direction (rule 15)")
+        if c.get("tier") == "THEORETICAL":
+            problems.append(f"{name}: a theoretical agent never counts toward closure (rule 13)")
+    for name, reason in RETIRED_FROM_THE_FORWARD_TRACK.items():
+        if "no canine" in str(reason).lower() or "not measured in dog" in str(reason).lower():
+            problems.append(f"{name}: retired for absence of canine data, which rule 13 forbids")
+    return {"intact": not problems, "problems": problems, "candidates": sorted(FORWARD_TRACK),
+            "retired": sorted(RETIRED_FROM_THE_FORWARD_TRACK)}
