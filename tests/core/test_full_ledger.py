@@ -41,7 +41,9 @@ def test_inapplicable_is_not_reported_as_closed():
 
 
 def test_the_two_gated_rows_are_gated_on_the_same_single_test():
-    assert len(fl.summary()["gated_on_one_test"]) == 2
+    assert len(fl.summary()["conditional_on_a_prior_not_a_test"]) == 2
+    # Wes banned test gates: no row may defer to an assay being run.
+    assert not any(r.verdict == "GATED" for r in fl.ledger())
     assert "immunohistochemical stain" in fl.WHAT_THE_MTAP_STAIN_GATES["the test"]
 
 

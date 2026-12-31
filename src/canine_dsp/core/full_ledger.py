@@ -150,11 +150,21 @@ def ledger() -> list[LedgerRoute]:
             "the proteasome inhibitor and the colchicine-site agent. Losing dordaviprone's target "
             "does not cross the growth bar."),
         LedgerRoute(
-            "PRMT5-inhibitor resistance without MTAP restoration", "CONDITIONAL", "GATED",
-            "Live only if the PRMT5 reserve is used, which is gated on the MTAP immunostain."),
+            "PRMT5-inhibitor resistance without MTAP restoration", "CONDITIONAL",
+            "CONDITIONAL ON A PRIOR, NOT ON A TEST",
+            "THE TEST GATE IS GONE (Wes, 2026-12-31: 'I don't want test based module'). This row is "
+            "live only if the PRMT5 reserve is used, and whether that reserve exists at all is now a "
+            "prior rather than a stain: the synthetic lethality needs BOTH copies of the locus gone, "
+            "and in the only series that looked, 2 of 46 cases carrying the deletion had ratios "
+            "consistent with homozygous loss, 4.3% (PMID 21615919). The record previously carried "
+            "62.8%, which is segment-level deletion at any zygosity and is about an order of "
+            "magnitude above the quantity it was being used for. The verdict is reported both with "
+            "the reserve present and absent; no computed margin depends on it."),
         LedgerRoute(
-            "MTA-mediated immune suppression", "CONDITIONAL", "GATED",
-            "Same gate. It is a consequence of MTAP loss itself rather than of the drug."),
+            "MTA-mediated immune suppression", "CONDITIONAL",
+            "CONDITIONAL ON A PRIOR, NOT ON A TEST",
+            "Same prior. It is a consequence of losing the locus itself rather than of the drug, so "
+            "it rides on the same 4.3% rather than on any assay being run."),
         LedgerRoute(
             "inhibitory-receptor counter-escape to missing-self recognition", "COMPUTED HERE",
             "CLOSED",
@@ -189,7 +199,9 @@ def summary() -> dict:
         "routes_in_the_ledger": len(rows),
         "by_kind": {k: len(v) for k, v in kinds.items()},
         "still_open": open_rows,
-        "gated_on_one_test": [r.name for r in rows if r.verdict == "GATED"],
+        "conditional_on_a_prior_not_a_test": [
+            r.name for r in rows
+            if r.verdict == "CONDITIONAL ON A PRIOR, NOT ON A TEST"],
     }
 
 

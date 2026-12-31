@@ -1111,7 +1111,7 @@ def the_heavily_consumed_marrow_state(fold: float = 20.0, n: int = 6_000, seed: 
                  if "mebendazole" not in a and "dordaviprone" not in a)
 
     rows = {}
-    for consumed in (0.0, 0.4, 0.6, 0.8, 0.9):
+    for consumed in (0.0, 0.2, 0.4, 0.6, 0.8, 0.9):
         rng = random.Random(seed)
         both = 0
         marrow_total = 0.0
