@@ -146,6 +146,16 @@ THE_FORWARD_PATH_IS_NOT_DROPPED = {
             "prior_and_sweep": "k 0.61, below the 1.3 the corner needs alone; it earns its place by "
                                "freeing the binding marrow axis, worth margin 1.114 -> 1.183.",
         },
+        "senescence inducer then platelet-sparing BCL-xL degrader": {
+            "what_it_would_close": "nothing alone; a growth-independent PARTNER for the middle "
+                                   "band and slow stratum. Scored in hsa_senolytic.",
+            "its_basis": "one-two punch shown in human lines of this tumour type (PMID 38570028) "
+                         "and after doxorubicin in mice (PMID 32652830).",
+            "readout_class": "RESPONSE-DERIVED (volume, viable counts). Licenses no depth.",
+            "prior_and_sweep": "median 0.94 logs over five cycles; closes the band in 0.019 of "
+                               "its prior, the slow stratum in none. Not a closer because the "
+                               "kill is a capped fraction per cycle.",
+        },
         "dual PI3K/mTOR inhibitor": {
             "what_it_would_close": "routes 4, 8, 12b, 14 -- the same cells the dropped kinase pair "
                                    "was credited with, on a measured basis instead of an asserted "

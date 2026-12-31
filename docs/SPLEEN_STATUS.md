@@ -5657,3 +5657,30 @@ patient, inside the toxicity gate: **macrophage activator 104 weeks, brake 2 yea
 clears above a doubling time of about 17.8 days (12.7 at the stored 72 weeks). 112 weeks fails the gate
 on inflammation. **Not wired in:** 72 weeks was an evidence cap, 104 is a longer extrapolation of the
 agent the verdict rests on, and changing it moves every stored figure. `hsa_objective`.
+
+## Arrest, then a senolytic: scored (2026-12-31)
+
+Wes: "Can't you stop it then give a senolytic". Module `hsa_senolytic`, 5 tests. No rate from it
+enters the catalogue or the matrix (test-held).
+
+**What it turns on.** A senolytic kills only cells in true senescence, and only a fraction of them
+per course. So depth per cycle is `-log10(1 - arrested share x kill)`: about 0.2 logs at the centre,
+0.84 at the best corner, against 3 logs for the middle band and 6 for the slow stratum.
+
+- **Is our arrest the right state?** Doxorubicin's is, in part. The low-dose-tablet brake's is not
+  (vessels and regulatory T cells; prior 0 to 0.2). A slow tumour is cycling, not arrested, and the
+  senolytic alone did nothing to a growing tumour (Saleh 2020, PMID 32652830).
+- **In hand (navitoclax).** Reaches dog blood (Choo 2014, PMID 24212376). Fails the toxicity gate:
+  platelet loss is the mechanism (BCL-xL), measured in dogs for the parent compound (Zhang 2007,
+  PMID 17205078), and the marrow axis is at 0.172 of 0.183. Zero cycles fit in 0.98 of the prior.
+  A marrow graft does not rescue peripheral platelet destruction.
+- **Forward (platelet-sparing BCL-xL degrader), five cycles after each doxorubicin.** Median 0.94
+  logs. Middle band 0.73 to 0.85 cleared at the centre; closes the band in 0.019 of its prior; slow
+  stratum in none. Slow stratum stays 0.0. On the forward list as a partner.
+- **Dominant unknown:** the share of regrowth-capable cells that doxorubicin arrests (rank
+  correlation 0.93, against 0.33 for the senolytic's kill).
+- **Brain:** not reached (class assumption, no figure found).
+- **Verdict:** OPEN, reachable but not deep enough. A real growth-independent partner; not a closer.
+- Direct tumour-type evidence: human angiosarcoma lines, cisplatin or paclitaxel then ABT-263
+  (Wang 2024, PMID 38570028). Searched English, Japanese, Chinese, Korean; nothing canine in the
+  Asian-language set; no senolytic has been given to a tumour-bearing dog.
