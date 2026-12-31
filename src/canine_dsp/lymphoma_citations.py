@@ -75,8 +75,16 @@ def unpinned() -> list:
     return out
 
 
+#: A sentence that derives a figure from one already in the field is NOT a second claim needing its own pointer. The first
+#: version of `bundled()` counted them as claims, so writing the duty division into cyclophosphamide's field -- which is
+#: exactly the M.54 repair -- made that field look MORE bundled, not less. A guard that penalises its own repair is wrong.
+_DERIVATION = re.compile(r"=|divided by|min\(|x\s*the\s|times the|low end|high end|stored potency|section M\.", re.I)
+
+
 def bundled() -> list:
-    """Fields stating more claims than they carry pointers."""
+    """Fields stating more INDEPENDENT claims than they carry pointers.
+
+    Independent means the sentence asserts a quantity that is not derived from another quantity in the same field."""
     from . import lymphoma_no_gates as NG
 
     out = []
@@ -85,7 +93,8 @@ def bundled() -> list:
             v = getattr(obj, field, None)
             if not isinstance(v, str) or len(v) < 20:
                 continue
-            claims = [s for s in _SENTENCE.findall(v) if _QUANTITY.search(s)]
+            claims = [s for s in _SENTENCE.findall(v)
+                      if _QUANTITY.search(s) and not _DERIVATION.search(s)]
             ptrs = PTR.findall(v)
             if len(claims) > max(1, len(ptrs)):
                 out.append({"record": name, "field": field, "claims": len(claims), "pointers": len(ptrs)})
@@ -110,9 +119,13 @@ def positive_controls() -> dict:
     """The guard must be able to fail. Each case is run through the same objects the checks use."""
     one_claim_one_pointer = "kill 0.075/day from the randomised trial (PMID 34952995)."
     two_claims_one_pointer = "ORR 87% in naive dogs (PMID 32346934); median PFI 122 days; 4.4% fatal pulmonary fibrosis."
-    count = lambda t: (len([s for s in _SENTENCE.findall(t) if _QUANTITY.search(s)]), len(PTR.findall(t)))
+    count = lambda t: (len([s for s in _SENTENCE.findall(t) if _QUANTITY.search(s) and not _DERIVATION.search(s)]),
+                       len(PTR.findall(t)))
     a, b = count(one_claim_one_pointer), count(two_claims_one_pointer)
     return {"a_field_with_one_claim_and_one_pointer_is_clean": a[0] <= max(1, a[1]),
             "a_field_with_three_claims_and_one_pointer_is_flagged": b[0] > max(1, b[1]),
             "a_rate_with_no_pointer_is_flagged": not bool(PTR.search("TRANSFER-OUTCOME: 0.12 /day at CSF access 1.0.")),
-            "a_doi_counts_as_a_pointer": bool(PTR.search("doi 10.1111/vco.12752"))}
+            "a_doi_counts_as_a_pointer": bool(PTR.search("doi 10.1111/vco.12752")),
+            "a_derivation_of_a_pointed_figure_is_not_a_second_claim": count(
+                "kill 0.075/day from the trial (PMID 34952995). STORED POTENCY 0.2508/day = 0.075 divided by the duty 0.30."
+            )[0] <= 1}

@@ -214,14 +214,21 @@ def _ground(a: Agent, immunophenotype: str) -> Agent:
         kw["potency_evidence"] = (f"OUTCOME: {k:.3f}/day in {ip_key}-cell disease = growth x (1 - {d['placebo']:.0f}/"
                                   f"{d[ip_key]:.0f}), from the randomised placebo-controlled trial (PMID 34952995): median PFS "
                                   f"{d[ip_key]:.0f} d against {d['placebo']:.0f} d on placebo. Replaces the literal 0.06/day "
-                                  "(sections M.36-M.38).")
+                                  "(sections M.36-M.38). "
+                                  f"STORED POTENCY {k / a.duty:.4f}/day = this measured {k:.3f}/day divided by the duty "
+                                  f"{a.duty:.2f}, because the model multiplies potency by duty and access; the figure the "
+                                  f"optimiser consumes is therefore {k / a.duty:.4f} and the figure PMID 34952995 reports is "
+                                  f"{k:.3f} (section M.54: the pointer must sit beside the number the model uses, not only "
+                                  "beside the number the paper reports).")
     if a.name == "cyclophosphamide":
         k = gi.cyclophosphamide_outcome_kill()
         kw["potency"] = k / a.duty
         kw["potency_evidence"] = (f"OUTCOME: {k:.3f}/day = growth x (1 - 169/246), from the randomised placebo-controlled "
                                   "addition of cyclophosphamide to doxorubicin (PMID 20691026): median PFI 246 d vs 169 d, "
                                   "n=15 vs 17, NOT statistically significant (P=0.58). A point estimate with a wide interval; "
-                                  "replaces the unsourced literal 0.042/day (section M.38).")
+                                  "replaces the unsourced literal 0.042/day (section M.38). "
+                                  f"STORED POTENCY {k / a.duty:.4f}/day = this measured {k:.3f}/day divided by the duty "
+                                  f"{a.duty:.2f} (section M.54, PMID 20691026 for the measured figure).")
     if a.name.startswith("venetoclax"):
         kw["efflux_substrate"] = True      # sources conflict (PMID 29441961, 26927160 vs 34475043): conservative
     # CNS access replaced by non-canine MEASUREMENTS where they exist (each written as a transfer):
@@ -329,7 +336,11 @@ def _new_agents(compartment: str, immunophenotype: str) -> tuple:
     if immunophenotype == "T":
         tl = ("TRANSFER-OUTCOME: human CD7 CAR-T gives MRD-negative remission in 19/20 (PMID 35500125) and "
               "94% (PMID 37740926); CD5 CAR-T avoids fratricide by CD5 down-modulation (PMID 38145560, "
-              "38986621). Canine biology assumed to match; the kill rate itself is not measured.")
+              "38986621). Canine biology assumed to match; the kill rate itself is not measured. "
+              "STORED POTENCY 0.12/day, which is the LOW end of the human-model kill range of Kimmel 2021 "
+              "(PMID 33757357) and is the same figure the intrathecal entry carries; duty 1.0 and access 1.0 in the "
+              "body, so 0.12/day is also the effective rate there (section M.54: this field previously cited the "
+              "remission rates and never stated the rate the model consumes).")
         out += [
             Agent("CD7-directed CAR-T (canine binder, fratricide-resistant) [buildable]", Axis.IMMUNE_EFFECTOR,
                   Layer.RECEPTOR, 0.12, cell, 1.0, False, division_gated=False, antigen_targets=("CD7",),
@@ -349,7 +360,9 @@ def _new_agents(compartment: str, immunophenotype: str) -> tuple:
               "construct). Path to the dog is stated and live: the canine CD20 CAR-T trial is enrolling again (section M.1), and "
               "Penn's bivalent-loop CD19/CD20 canine CAR-T is in laboratory development (ESVONC 2026 abstract, section M.1). "
               "Dual antigen is the point: CD20 escape was observed in treated dogs (5 dogs, PMID 32002286), which is what a "
-              "single-target construct cannot answer. Canine biology assumed to match; the kill rate itself is not measured.")
+              "single-target construct cannot answer. Canine biology assumed to match; the kill rate itself is not measured. "
+              "STORED POTENCY 0.12/day, the LOW end of the human-model kill range of Kimmel 2021 (PMID 33757357), the same "
+              "figure the T-lineage construct carries by the same rule; duty 1.0 and access 1.0 in the body (section M.54).")
         out += [
             # Added 2026-11-16 (section M.16) to test whether B-cell depth-4 escape combinations can be closed by treatment, the way
             # the CD5+CD7 construct closes them for T-cell. Same potency, same construction, two antigens so single-antigen loss does

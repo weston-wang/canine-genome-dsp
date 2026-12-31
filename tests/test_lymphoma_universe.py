@@ -2277,3 +2277,35 @@ def test_the_flow_page_is_generated_from_the_model_and_has_not_drifted():
     assert strip(committed.read_text()) == fresh, (
         "docs/LYMPH_NODE_FLOW.html has drifted from the model. Regenerate it:\n"
         "  PYTHONPATH=src python tools/lymph_node_flow.py docs/LYMPH_NODE_FLOW.html")
+
+
+def test_every_figure_is_pinned_in_the_field_that_carries_it():
+    """Section M.54. This replaces the M.46 citation SWEEP, which re-fetched 41 PMIDs and found them all sound but
+    cannot cover a record written after it ran -- and 164 further PMIDs sit in catalogue prose it never read. A test
+    covers records written afterwards; a sweep is a snapshot."""
+    from canine_dsp import lymphoma_citations as C
+    from canine_dsp import lymphoma_sustained as S
+
+    # The guard must be able to fail, including on the case that broke its first version: a sentence DERIVING a figure
+    # from one already pointed in the same field is not a second claim, and counting it as one made writing the duty
+    # division into cyclophosphamide's field -- the M.54 repair itself -- look like new bundling.
+    pc = C.positive_controls()
+    assert all(pc.values()), [k for k, v in pc.items() if not v]
+
+    assert len(C._live_agents()) == 18, "18 agent slots across the four reported programmes"
+    # Every figure the optimiser consumes is pinned, in its own field, to a paper AND stated there.
+    assert C.unpinned() == [], C.unpinned()
+    assert C.withdrawn_pointers_still_live() == []
+
+    # Bundling is recorded as a RATCHET rather than claimed to be zero: 18 fields across the whole catalogue state more
+    # independent claims than pointers, 4 of them on agents in the reported programme. Those four are named, so the
+    # count cannot grow quietly; driving it to zero is a rewrite of prose, not a correction of a number.
+    live = {n for names in S.REPORTED_PROGRAMME.values() for n in names}
+    in_live = sorted({(x["record"], x["field"]) for x in C.bundled() if x["record"] in live})
+    assert in_live == [
+        ("autologous T-cell add-back after chemotherapy", "potency_evidence"),
+        ("continuous intrathecal cytarabine (pump) [buildable]", "potency_evidence"),
+        ("cytarabine ocfosfate, oral continuous", "evidence"),
+        ("cytarabine ocfosfate, oral continuous", "potency_evidence"),
+    ], in_live
+    assert len(C.bundled()) <= 18, len(C.bundled())

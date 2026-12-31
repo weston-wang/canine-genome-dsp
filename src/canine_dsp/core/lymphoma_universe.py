@@ -169,7 +169,9 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
             antigen_targets=(), vulnerable_to=frozenset({"antigen_presentation"}),
             evidence="DOG: 300 DLBCL dogs (148 chemotherapy-only controls), median LSS 413 vs 165 d, 3-year survival 10% vs 8% (the tail is flat), no "
                      "adverse events in 300 dogs (PMID 31174615); RCT n=19 TTP 304 vs 41 d (PMID 24300788).",
-            potency_evidence=("OUTCOME: k = g(1 - 1/2.55) = %.3f/day from the TTP ratio; control arms are weak "
+            potency_evidence=("OUTCOME (PMID 24300788 for the ratio, PMID 31174615 for the larger cohort; section M.54 puts the "
+                              "pointer in the field that carries the figure rather than in the neighbouring one): "
+                              "k = g(1 - 1/2.55) = %.3f/day from the TTP ratio; control arms are weak "
                               "(median TTP 98 d vs ~176-244 d for contemporary CHOP) so this OVERSTATES. Treated as "
                               "acting on regrowing cells only: no persister effect (assumed, not shown). No brain "
                               "data, so brain access 0." % outcome_kill(APAVAC_TTP_RATIO)),
@@ -210,7 +212,9 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
         antigen_targets=(), vulnerable_to=frozenset({"antigen_presentation"}),
         evidence="DOG: 8 infused vs 12 matched historical controls, tumour-free survival 338 vs 71 d, OS 392 vs 167 d; "
                  "cells persisted up to 49 d and reached tumour nodes (PMID 22355761).",
-        potency_evidence=("OUTCOME: k = g(1 - 1/%.2f) = %.3f/day from tumour-free-survival ratio; historical controls, "
+        potency_evidence=("OUTCOME (PMID 22355761, the canine adoptive-transfer series the ratio is taken from: 8 infused dogs "
+                          "against 12 matched historical controls, tumour-free survival 338 vs 71 days; section M.54): "
+                          "k = g(1 - 1/%.2f) = %.3f/day from tumour-free-survival ratio; historical controls, "
                           "n=8. Division-gated by assumption (conservative); brain access 0 (no data)."
                           % (CD8_ADDBACK_TFS_RATIO, outcome_kill(CD8_ADDBACK_TFS_RATIO))),
         note="Polyclonal, so independent of CD20/CD19; needs MHC-I. Window limited to the 49-day persistence."))
@@ -253,7 +257,10 @@ def brain_agents(compartment: str, immunophenotype: str, *, car_duty: float = IT
         evidence="HUMAN primary and secondary CNS lymphoma: 3-year PFS 78% (carmustine-thiotepa ASCT, n=114, PMID "
                  "42486133); 8-year event-free survival 67% (thiotepa-busulfan-cyclophosphamide ASCT, PMID 35834762); "
                  "treatment-related mortality 3-8%. Late relapses to 21 years show quiescent clones survive in some.",
-        potency_evidence=("OUTCOME: whole-program effective brain kill 0.13-0.21 /day over ~115 days (Poisson cure model "
+        potency_evidence=(f"OUTCOME: STORED POTENCY {THIOTEPA_PROGRAM_KILL:.2f} /day, the LOW end of the range below, and the "
+                          "duty of 0.315 (about 115 days of a year) then reduces the effective rate further, which is why the "
+                          "number stored and the number quoted differ (section M.54). "
+                          "Whole-program effective brain kill 0.13-0.21 /day over ~115 days (Poisson cure model "
                           "from three randomised comparisons, residual burden 1e6-1e10 assumed; brain access is inside "
                           "the figure). It is a program average, not a per-agent potency, and says nothing about "
                           "division-gating, so the default is conservative: division-gated. NOT a pump substrate: no P-gp "
@@ -296,7 +303,11 @@ def brain_agents(compartment: str, immunophenotype: str, *, car_duty: float = IT
                     vulnerable_to=frozenset({"antigen_density"}) if len(ants) == 1 else frozenset(),
                     evidence="HUMAN: CD7 CAR-T MRD-negative remission 19/20 (PMID 35500125); intraventricular CAR-T "
                              "reaches CSF (PMID 38454126). No dog product.",
-                    potency_evidence="TRANSFER-OUTCOME: 0.12 /day (low end of the human-model range) at CSF access 1.0; duty low 0.15."))
+                    potency_evidence=("TRANSFER-OUTCOME: STORED POTENCY 0.12 /day = the LOW end of the human-model kill range of "
+                                      "Kimmel 2021 (PMID 33757357; central 0.35, high 1.1), at CSF access 1.0, with duty low 0.15 "
+                                      "(CSF window 5-14 days per dose, human CNS-tumour trials). The human remission evidence for "
+                                      "the targets is in the evidence field (PMID 35500125 for CD7, 38454126 for the route); the "
+                                      "pointer for the RATE is the one named here (section M.54).")))
     return tuple(out)
 
 
@@ -337,7 +348,9 @@ def reassessed_agents(compartment: str, immunophenotype: str) -> tuple:
               vulnerable_to=frozenset({"antigen_presentation"}),
               evidence="DOG: immune response in 13/14 and 19/21 dogs; OS 76.1 vs 29.3 weeks with COP (PMID 23902422); OS "
                        ">97.8 vs 37 weeks (PMID 20531395); OS 64.5 weeks with CHOP, n=17 (PMID 30537967); no adverse effects in 52 dogs.",
-              potency_evidence=("OUTCOME: k = g(1 - 1/ratio) from two endpoints, PFS ratio 1.01 (k 0.0) and OS ratio 2.6 (k %.3f); the "
+              potency_evidence=("OUTCOME (PMID 23902422 for the 76.1-vs-29.3-week overall survival the ratio is taken from, with "
+                                "PMID 20531395 and 30537967 as the supporting cohorts; section M.54): "
+                                "k = g(1 - 1/ratio) from two endpoints, PFS ratio 1.01 (k 0.0) and OS ratio 2.6 (k %.3f); the "
                                 "midpoint %.3f /day is used. Controls are historical or owner-selected. Acts on dividing cells only "
                                 "(assumed); no brain credit." % (VACCINE_DTERT_OS_K, VACCINE_DTERT_KILL))),
     ]
@@ -360,7 +373,13 @@ def reassessed_agents(compartment: str, immunophenotype: str) -> tuple:
                  "IV cytarabine CSF 8.3 uM at CSF:plasma 0.62 (PMID 1742843).",
         potency_evidence=("DERIVED: kill at a time-average CSF level of 0.3 uM (low end of the derived 0.3-1.4 uM band; measured troughs are "
                           "0.04-0.27 uM) against the canine lymphoma-line IC50 (48 h); continuous. Human use is intermittent (10-14 days per 28); "
-                          "continuous dosing for years is not documented. Dog availability of the prodrug is research import only (Japan)."),
+                          "continuous dosing for years is not documented. Dog availability of the prodrug is research import only (Japan). "
+                          f"WHICH FIGURE IS STORED (section M.54): the derived rate is {ara['kill_per_day']:.4f}/day and the canine "
+                          f"OUTCOME ceiling is {_ARAC_CEIL:.3f}/day, so the stored potency is "
+                          f"min(derived, ceiling) = {min(ara['kill_per_day'], _ARAC_CEIL):.4f}/day. The ceiling is the binding "
+                          "one here, and it is itself anchored on a canine outcome (PMID 19178667; single-agent cytarabine gave "
+                          "NO response in 15 dogs, PMID 7983628), not on the CSF derivation this field opens with. Before M.54 "
+                          "this field explained the derivation and never said that the ceiling is what the model consumes."),
         note="Division-gated; defeated by loss of the activating enzyme (E2)."))
     if immunophenotype == "B":
         out.append(Agent(

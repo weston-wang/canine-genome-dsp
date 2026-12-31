@@ -1531,7 +1531,7 @@ state the potency the model consumes? **16 of 18 slots fail**, in four distinct 
 - **The pointer in the neighbouring field.** The two vaccines and the T-cell add-back state the right figure and carry the
   paper in `evidence` rather than in the field holding the figure.
 
-`bundled()` finds **22 fields stating more quantitative claims than they carry pointers** -- the bundling fault one level
+`bundled()` finds **18 fields stating more independent claims than they carry pointers** -- the bundling fault one level
 below the rows and the marks, where one pointer attaches to whichever claim the reader happens to check. The guard is keyed
 to the claim's words rather than to the figure's digits, because the same number means different things in different
 records. `withdrawn_pointers_still_live()` returns 0, and the withdrawn list is empty, which is the honest state.
@@ -1540,3 +1540,20 @@ Two errors in building the check itself, both recorded because both would have s
 first version required the field to state the EFFECTIVE rate, which is not a property of the agent at all since access
 differs by compartment; the second collapsed the four pools into one dictionary keyed by name, so rabacfosadine read 0.2508
 or 0.0830 depending only on iteration order.
+
+### M.54, second pass: all 18 slots now pinned, and the guard's own first version was wrong twice
+
+Every one of the four shapes is repaired, by writing into the field that holds the figure: the stored potency and the duty
+division for cyclophosphamide and rabacfosadine; the 0.12/day rate and its pointer (Kimmel 2021, PMID 33757357) for the
+three CAR-T records that previously cited only remission rates; which figure is actually stored for oral cytarabine, where
+the canine OUTCOME ceiling binds and the CSF derivation the field opened with is not what the model consumes; which end of
+the range is stored for thiotepa; and the pointer moved into the figure's own field for the two vaccines and the T-cell
+add-back. `unpinned()` now returns **0 of 18**, and no number changed anywhere.
+
+**The guard's own first version was wrong twice more, and both are recorded because both would have shipped bad numbers.**
+It counted a sentence DERIVING a figure from one already pointed in the same field as a second claim needing its own
+pointer -- so writing the duty division into cyclophosphamide's field, which *is* the repair, made that field look more
+bundled rather than less. A guard that penalises its own repair is wrong. With derivations excluded the count is 18 across
+the catalogue, 4 of them on agents in the reported programme, and those four are named in the test as a **ratchet**: the
+count cannot grow quietly, and it is not claimed to be zero, because driving it to zero is a rewrite of prose rather than a
+correction of a number.
