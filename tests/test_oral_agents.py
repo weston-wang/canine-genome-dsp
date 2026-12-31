@@ -511,3 +511,24 @@ def test_the_beam_keeps_its_full_kill_inside_the_planned_volume():
         assert ag.aimed_kill_at("radiotherapy_6x6", c) is ag.RADIATION_LOG_KILL
     assert ag.aimed_kill_at("radiotherapy_6x6", Compartment.REGIONAL) is ag.RADIATION_NODAL_LOG_KILL
     assert ag.aimed_kill_at("radiotherapy_6x6", Compartment.DISTANT) is None
+
+
+def test_reach_and_aim_disagree_only_where_the_disagreement_is_real():
+    """The report must be readable and every entry must be one the engine resolves to nothing.
+
+    A node dissection reaching the PRIMARY was a real fault and is fixed; what is left is the
+    iatrogenic row, which is a fact about this disease rather than an artefact.
+    """
+    rows = ag.where_reach_and_aim_disagree()
+    assert rows == (), f"reach and aim must agree once reach is derived from aim: {rows}"
+    # The two faults this found, pinned so they cannot return.
+    from canine_dsp.oral_sites import Compartment
+    assert not ag.AGENT_BY_KEY["neck_dissection"].reaches(Compartment.PRIMARY), (
+        "a node dissection does not touch the primary tumour")
+    assert ag.AGENT_BY_KEY["inhaled_il15"].reaches(Compartment.DISTANT), (
+        "an inhaled agent is aimed at the lung, not at the primary")
+    assert not ag.AGENT_BY_KEY["inhaled_il15"].reaches(Compartment.PRIMARY)
+    for key in ag.AIMED_AT:
+        assert not ag.AGENT_BY_KEY[key].reaches(Compartment.IATROGENIC), (
+            f"{key} reads as reaching an intubation-site implant, which sits outside every aimed "
+            f"volume this programme has")

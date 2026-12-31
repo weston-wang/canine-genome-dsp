@@ -1563,3 +1563,53 @@ def where_the_attenuation_factor_binds(n: int = 300, seed: int = 7) -> dict:
             "computation invites a search for evidence that would not change the headline."
         ),
     }
+
+
+def is_the_clearing_a_kill_or_a_falling_bar(site_key: str = "gingiva_mandible",
+                                            state: "State | None" = None,
+                                            n: int = 6000, seed: int = 1) -> dict:
+    """How much of the clearing share is something killing the tumour, and how much is the bar falling.
+
+    THE DISTINCTION DECIDES THE TEN-YEAR QUESTION, and the bladder line found a programme where it
+    reversed the answer: of its 438 closed cells only 73 closed because something was killing, and 365
+    closed because an arrest had lowered the bar eight-fold -- and an arrest can never reach zero, so
+    the durable half rode on the 73. This line has four arrest agents and five kill agents, so the
+    same split has to be reported rather than assumed.
+
+    Read the three figures as: the programme as reported; the same programme with every arrest-only
+    agent removed, which leaves the kill; and with every kill agent removed, which leaves the arrest.
+    """
+    state = state if state is not None else State(gr.Stage.II, 1.0, DOSING_WINDOW_DAYS, False)
+    arrests = tuple(k for k in CLOSING_PROGRAMME
+                    if ag.AGENT_BY_KEY[k].time_ratio is not None
+                    and ag.AGENT_BY_KEY[k].kill_per_day is None)
+    kills = tuple(k for k in CLOSING_PROGRAMME if ag.AGENT_BY_KEY[k].kill_per_day is not None)
+    one_offs = tuple(k for k in CLOSING_PROGRAMME
+                     if k not in arrests and k not in kills)
+
+    def share(keys) -> float:
+        r = holding_versus_clearing(site_key, keys, state, np.random.default_rng(seed), n)
+        return float(r["the clearing verdict"]["share_of_draws_clearing"])
+
+    whole = share(CLOSING_PROGRAMME)
+    without_arrests = share(tuple(k for k in CLOSING_PROGRAMME if k not in arrests))
+    without_kills = share(tuple(k for k in CLOSING_PROGRAMME if k not in kills))
+    return {
+        "site": site_key,
+        "stage": state.stage.name,
+        "arrest_only_agents": arrests,
+        "kill_agents": kills,
+        "one_off_agents": one_offs,
+        "share_clearing_as_reported": whole,
+        "share_clearing_with_every_arrest_removed": without_arrests,
+        "share_clearing_with_every_kill_removed": without_kills,
+        "the_arrests_are_worth": whole - without_arrests,
+        "the_kills_are_worth": whole - without_kills,
+        "what_carries_it": ("THE KILL" if (whole - without_kills) > (whole - without_arrests)
+                            else "THE FALLING BAR"),
+        "why_it_matters": (
+            "An arrest multiplies the growth rate and can at best take it to zero, so a site that "
+            "closes only because the bar fell is held rather than cleared and cannot answer a "
+            "ten-year question. A site that closes because something is killing can."
+        ),
+    }

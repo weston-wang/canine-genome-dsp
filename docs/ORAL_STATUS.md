@@ -396,3 +396,32 @@ every load is a measured rate divided by it. The gate has **no default-to-pass p
 budget unconditionally, uses no `.get(` fallback, and both an unrecognised organ name and an
 unrecognised agent entry raise. The gate was re-read against the **exact seven-agent set being
 reported**, not against an earlier one.
+
+### Addendum 3, same day: is the clearing a kill, or a falling bar?
+
+The question decides the ten-year claim, because **an arrest multiplies the growth rate and can at best
+take it to zero**, so a site that closes only because the bar fell is held rather than cleared. The
+bladder line found a programme where this reversed the answer: of 438 closed cells only 73 closed
+because something was killing. This line has two arrest-only agents and two kill agents in the reported
+programme, so the split is computed rather than assumed
+(`oral_closure.is_the_clearing_a_kill_or_a_falling_bar`).
+
+| programme | clears at the primary, stage II |
+|---|---|
+| as reported, all seven agents | **52.7%** |
+| with both vaccines removed, leaving the kill | 18.6% |
+| with both checkpoint antibodies removed, leaving the arrest | **4.1%** |
+
+**The kill carries it.** The two antibodies are worth +48.6 points and the two vaccines +34.0, and
+without the antibodies the programme clears in four per cent of draws. That is the opposite of the
+bladder line's position and it is the reason this result can be stated against a ten-year test at all:
+the clearing is not an artefact of a lowered bar. The three one-off agents — the operation, the
+radiation and the heat — sit in neither column, because each delivers a fixed log kill rather than a
+rate.
+
+**And the lung figure, stated against the same question.** Neither the radiation nor the microwave
+heating is credited at a lung deposit: `aimed_kill_at` returns nothing for both at a distant
+compartment, which is the aimed-volume rule of Addendum 2. A beam cannot be aimed at a deposit nobody
+can see. The lung's 21.5 per cent at stage II therefore rests on the systemic agents alone — the two
+vaccines and the two antibodies — and the operation, the radiation and the heat contribute exactly zero
+there.

@@ -402,3 +402,14 @@ def test_the_reported_programme_is_every_agent_priced_and_exists_today():
 def test_the_reported_programme_is_survivable():
     g = tox.gate(cl.CLOSING_PROGRAMME_AS_GIVEN, n=3000)
     assert g["passes"], f"binding organ {g['binding_organ']} at {g['worst_organ_load']:.3f}"
+
+
+def test_the_clearing_share_is_split_into_kill_and_falling_bar():
+    r = cl.is_the_clearing_a_kill_or_a_falling_bar(n=1500, seed=2)
+    assert r["arrest_only_agents"] and r["kill_agents"]
+    assert not set(r["arrest_only_agents"]) & set(r["kill_agents"])
+    # Removing either half must lower the share, or the split is reading nothing.
+    assert r["share_clearing_with_every_arrest_removed"] < r["share_clearing_as_reported"]
+    assert r["share_clearing_with_every_kill_removed"] < r["share_clearing_as_reported"]
+    # On this line the kill carries it. If that flips, the ten-year claim changes with it.
+    assert r["what_carries_it"] == "THE KILL"

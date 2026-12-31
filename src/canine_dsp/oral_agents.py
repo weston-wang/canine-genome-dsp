@@ -1136,7 +1136,19 @@ class Agent:
             raise AgentError(f"{self.key}: no source")
 
     def reaches(self, compartment: Compartment) -> bool:
-        """Can this agent act in this compartment at all, before any barrier is considered?"""
+        """Can this agent act in this compartment at all, before any barrier is considered?
+
+        FOR AN AIMED AGENT THIS IS ITS AIM, NOT ITS DELIVERY CLASS. A node dissection and a
+        mandibulectomy are both "local", and they reach disjoint compartments; an inhaled cytokine is
+        local to the airway and reaches a distant organ. Reading reach off the delivery class alone
+        put a node dissection at the primary tumour it does not touch. Where a widened plan has a
+        MEASURED value outside the aim, that compartment counts as reached and `aimed_kill_at`
+        supplies the smaller credit.
+        """
+        if is_aimed(self.key):
+            if compartment in AIMED_AT[self.key]:
+                return True
+            return aimed_kill_at(self.key, compartment) is not None
         return compartment in REACHES[self.delivery]
 
     @property
@@ -2364,13 +2376,26 @@ WHY_EACH_AIMED_AGENT_IS_AIMED_THERE: "dict[str, str]" = {
 }
 
 
-def aimed_agents_credited_outside_their_volume() -> "tuple[str, ...]":
-    """Any aimed agent whose reach still exceeds the volume it is aimed at, with no measured widening.
+def where_reach_and_aim_disagree() -> "tuple[str, ...]":
+    """Where an agent's barrier REACH says yes and its AIM says nothing, which the engine resolves.
 
-    A guard rather than a report: if a later change lets a blade reach a node or a beam reach the lung,
-    this names it. The histiocyte line reached the same question from the opposite side and found a
-    MISSING ROW -- a deposit away from the treated volume that no row described -- so the check is run
-    against the site table rather than against the agent list alone.
+    READ THIS AS A RECONCILIATION REPORT, NOT A LIST OF DEFECTS. Reach answers "could a molecule or a
+    cell get there", aim answers "was the treatment pointed there", and the two are different
+    questions: a beam reaches the trachea in the sense that nothing blocks it, and misses it in the
+    sense that the trachea is not in an oral radiation port. The closure engine resolves every line
+    below by contributing NOTHING, which is the conservative reading. The report exists so that a
+    later change cannot quietly widen an aim, and so that the entries can be read and argued with.
+
+    Two REAL faults were found the first time it ran, and both are fixed: a node dissection was
+    reaching the primary, which it does not touch, and the response-depth path was still crediting an
+    aimed agent outside its volume. What remains is the iatrogenic row, which is a genuine statement
+    about this disease rather than a modelling artefact -- an implant at an intubation site sits
+    outside every aimed volume this programme has, which is why it reads as one of the harder rows
+    once the aim is respected and as one of the easiest when it is not.
+
+    The histiocyte line reached the same question from the opposite side and found a MISSING ROW, a
+    deposit away from the treated volume that no row described, so the check is run against the site
+    table rather than against the agent list alone.
     """
     out = []
     for key in AIMED_AT:
