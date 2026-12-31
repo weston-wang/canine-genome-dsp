@@ -1,0 +1,239 @@
+"""WHICH AGENT'S EVIDENCE IS SETTLED, BY WHICH COMMIT, AND THE FORWARD PATH KEPT SEPARATE FROM IT.
+
+Wes, 2026-12-31: "i know some of the drugs numbers have real evidences, make sure to search all commit
+history and files to check if thats the case, if so, make sure you dont end up coming back to the same
+question again", and "i need to make sure you didnt drop the forward path somehow, thats another one
+that i need to persist".
+
+BOTH ASKS ARE ANSWERED BY THE SAME STRUCTURE: a register that says, per agent, what settled its
+evidence and where, so the question is not re-asked; and a FORWARD track that is separate by
+construction, so tightening the readout rule cannot silently empty it.
+
+WHAT THE HISTORY ALREADY SETTLED, found by searching the whole log rather than re-deriving:
+
+  a441e30  Reference check of every number in the computed path
+  ee3b8ad  Correct the model to the verified source values; audit now fails what lacks backing
+  89e14d0  Make the reference pass a test, and fix the correction that had not travelled
+  2f3e37c  Compare what each record states against what the code consumes
+  7092069  Price every agent that carries a kill, from papers already cited
+
+So the agents carrying the reported counts are NOT unmodelled, and saying they were would have been
+wrong. Each row below names the commit that settled it. What remains asserted is named as such, and the
+one upgrade that would matter is recorded as impossible on the available evidence rather than pending.
+
+THE TWO TRACKS, AND WHY THEY MUST NOT MERGE. A buildable agent that does not exist yet HAS NO
+MEASUREMENT OF CELLS LOST BY CONSTRUCTION. So a strict readout rule, plus "no assumed rate enters the
+catalogue", would delete every forward candidate silently -- which is not what either instruction meant.
+Wes's standing rule stands: a forward path counts if it can really be built and its parts are
+demonstrated, and an open corner is not an acceptable stopping point. A forward construct is therefore
+carried with its kill DERIVED FROM ITS DEMONSTRATED PARTS, declared transferred or derived rather than
+measured, with a prior and a sweep; it may not enter the in-hand catalogue and may not move the in-hand
+count. A test fails if the forward list empties or a candidate is dropped without its reason recorded.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from . import buildable, sites
+from . import which_kill_carries_the_day as wk
+
+
+@dataclass(frozen=True)
+class Settled:
+    agent: str
+    evidence: str
+    kind: str          # CONCENTRATION_AGAINST_POTENCY | RESPONSE_DERIVED | TIME_DERIVED | ASSERTED
+    qualifies_for_closure: bool
+    settled_by: str    # the commit that settled it, so the question is not re-asked
+    pointer: str
+
+
+#: The agents that reach a reported count, with what settled each. Searched from the log, not recalled.
+IN_HAND: tuple[Settled, ...] = (
+    Settled("proteasome inhibitor (marizomib)",
+            "target knockout measured in brain tissue after systemic dosing, with the kill calibrated "
+            "to its own cytotoxic assay; apoptosis measured directly at 50-100 nM against an IC50 of "
+            "241/244 nM, with caspase cleavage and a pan-caspase rescue",
+            "CONCENTRATION_AGAINST_POTENCY", True, "b48d2dc", "PMID 39204194"),
+    Settled("mebendazole",
+            "dog plasma AUC against spinal-fluid AUC, corrected from total to unbound after the "
+            "reference pass found the ratio was very nearly the free fraction; potency from a MEASURED "
+            "canine glioma IC50",
+            "CONCENTRATION_AGAINST_POTENCY", False, "ee3b8ad", "PMID 37701529"),
+    Settled("low-dose lomustine",
+            "objective response, 46% of 59 dogs, the only efficacy measurement on this line made in "
+            "this disease in dogs; agrees with an independent relapse-derived band of 0.0206-0.0455/day",
+            "RESPONSE_DERIVED", False, "a441e30", "PMID 17338159"),
+)
+
+#: What is still asserted, named rather than quietly carried. None of these reaches a reported count.
+STILL_ASSERTED: dict[str, str] = {
+    "fifteen catalogue potencies, 0.06-0.30/day": (
+        "Labelled ASSUMED on the face of catalogue.py since before the reference pass. They live in "
+        "the combination search and the ledger layers, which publish no closure, and a structural test "
+        "fails if one enters sites.site_kill. Settled by ee3b8ad; NOT a pending question."),
+    "duty 0.80/0.30 and the cycling fraction 0.20": (
+        "Carried as uncited since the 2026-12-30 reference pass (a441e30) and declared as a signature "
+        "default so no other check can miss them."),
+}
+
+#: THE FORWARD TRACK. Separate by construction: derived from demonstrated parts, never measured, swept
+#: rather than valued, and barred from the in-hand catalogue and the in-hand count.
+FORWARD: dict[str, dict] = {
+    "arginine depletion": {
+        "why_it_can_be_built": "A metabolic DEPENDENCY rather than a drug that must arrive: the cell "
+                               "cannot make the building block, so the agent works in plasma and never "
+                               "has to cross a barrier.",
+        "what_it_would_close": "The two peripheral rows, by carrying part of the shortfall. Measured "
+                               "effect: a second mechanism at a third of the shortfall moves perfused "
+                               "soft tissue from 79% to 86% of the arrest prior and the uvea 73% to "
+                               "82%, WITH NO CHANGE TO THE CENTRAL MARGIN -- the gain is in the share "
+                               "of the prior, which a margin-maximising optimiser cannot see.",
+        "rate": "DERIVED and swept, never credited; potency 0.05-0.20/day, access 0.30-1.00.",
+        "kept_by": "core/metabolic.py",
+    },
+    "CSF1R inhibition": {
+        "why_it_can_be_built": "Licensed today, and CSF1R is the lineage receptor of the macrophage "
+                               "and histiocyte lineage, which is the lineage this tumour IS.",
+        "what_it_would_close": "Nothing, and it is kept because a MEASURED NEGATIVE IS WORTH MORE THAN "
+                               "AN ASSUMED POSITIVE: derived from its own placebo-controlled response "
+                               "threshold it supplies 0.0061/day against the marrow's 0.0582.",
+        "rate": "DERIVED from a response threshold in another disease; refused on its own number.",
+        "kept_by": "core/lineage_receptor.py",
+    },
+    "a translation or mTORC1 block beside the proteasome inhibitor": {
+        "why_it_can_be_built": "Target resynthesis was COMPLETELY blocked by cycloheximide, so the "
+                               "mechanism is demonstrated; the clinical parts exist.",
+        "what_it_would_close": "A non-responder's rows, by stretching the recovery half-life 2.6-fold "
+                               "-- 99% of the stated prior at fourfold resistance, 18% at tenfold.",
+        "rate": "DERIVED from the measured resynthesis block, swept.",
+        "kept_by": "core/target_resynthesis.py",
+    },
+}
+
+FORWARD.update({
+    "engineered cell therapy against CD204": {
+        "why_it_can_be_built": "CD204 is positive in 50 of 50 canine tumours of this type and "
+                               "negative in 80 of 81 others (PMID 22901707); the platform exists in "
+                               "dogs, and the gap its own authors name is stable expression in place "
+                               "of transient RNA, which is engineering rather than mechanism.",
+        "what_it_would_close": "Computed below per row, because ITS EARLIER REJECTION WAS SCOPED TO "
+                               "THE BRAIN EDGE: it was scored when this model held two compartments, "
+                               "both inside the skull, against a route (antigen loss) that binds "
+                               "there. It was never re-scored after seven sites were added. Lysis by "
+                               "a cell is cells lost BY MECHANISM, and it is not marrow-toxic by "
+                               "chemistry, so it is the right shape for the marrow as well.",
+        "rate": "DERIVED and swept over the grid already declared in core/buildable.py, 0 to "
+                "0.30/day; no canine construct has produced a kill rate.",
+        "kept_by": "core/buildable.py",
+    },
+    "bispecific engager, antibody-drug conjugate and radionuclide against CD204": {
+        "why_it_can_be_built": "Same target evidence; the protein, linker, payload and radiolabelling "
+                               "chemistries are mature, the caninised antibody is not.",
+        "what_it_would_close": "NOT RE-SCORED, and said so. All three were rejected on antibody access "
+                               "of 0.001 at the brain edge; outside the skull this line's own antibody "
+                               "access is 0.05 to 0.20, so that reason does not transfer. What does "
+                               "transfer: the conjugate's mature payloads and the radionuclide both "
+                               "limit on marrow, and CD204 is on normal macrophages.",
+        "rate": "DERIVED only; not swept here because no payload-specific anchor has been read.",
+        "kept_by": "core/buildable.py",
+    },
+    "MTA-cooperative PRMT5 inhibitor (brain-penetrant) for the co-deleted subset": {
+        "why_it_can_be_built": "In clinical development; viability GI50 20 nM over 7 days for the "
+                               "brain-penetrant compound (reference pass, commit ee3b8ad).",
+        "what_it_would_close": "Only dogs with BOTH copies gone, 2 of 46 = 4.3% (PMID 21615919), "
+                               "carried as a prior and never as a test gate.",
+        "rate": "DERIVED from a viability figure, which is arrest-satisfiable, so it cannot enter a "
+                "closure sum as it stands; swept.",
+        "kept_by": "availability_tiers.py",
+    },
+    "paxalisib": {
+        "why_it_can_be_built": "In clinical development and brain-penetrant by design.",
+        "what_it_would_close": "A parallel-pathway escape in the brain compartments; nothing outside.",
+        "rate": "DERIVED; its unbound brain ratio of 0.31 was NOT verified in the reference pass, so "
+                "it stays swept.",
+        "kept_by": "availability_tiers.py",
+    },
+})
+
+#: A forward candidate may only leave the list with its reason recorded here.
+DROPPED_WITH_REASONS: dict[str, str] = {
+    "ponatinib": "Its canine-HS IC50 of 90.4 nM has no locatable PubMed source, so the number is "
+                 "unused. Dropped for want of a source, not for want of a mechanism; recorded in the "
+                 "reference check so it is not re-proposed as new.",
+    "engineered cell therapy against CD18": "Rejected on the TARGET, not the platform: CD18 is on "
+                                            "every leukocyte and its inherited absence is a fatal "
+                                            "immunodeficiency, so a persistent construct against it "
+                                            "would reproduce that disease (core/buildable.py).",
+    "RGN3067-class oral tubulin destabiliser": "Retired on its class marrow rate of 36.3%, and no "
+                                               "dose exists anywhere for it. Its 616 nM figure came "
+                                               "from a 144-hour assay and its 20 uM was total plasma, "
+                                               "97-98% bound (reference pass, commit ee3b8ad).",
+    "enucleation and castration": "Removing a compartment, barred by Wes; and for the eye the "
+                                  "operation was measured and bought nothing.",
+    "marrow-ablative conditioning with rescue": "Replacing a compartment, barred by Wes alongside "
+                                                "removing one.",
+}
+
+
+CELL_KILL_GRID_PER_DAY = (min(buildable.CAR_POTENCY_GRID), max(buildable.CAR_POTENCY_GRID))
+
+
+def what_the_cell_therapy_would_have_to_supply() -> dict:
+    """The forward construct against each open row, solved for the crossover rather than sampled.
+
+    Shortfall = the clearing threshold minus the row's margin from cells-lost endpoints alone.
+    Required potency = shortfall / the site's access for a trafficking cell. The share is the part of
+    the DECLARED GRID at or above it: a statement about the grid, never odds for a dog, and nothing
+    here moves the in-hand count.
+    """
+    r = wk.both_readings()
+    lo, hi = CELL_KILL_GRID_PER_DAY
+    rows = {}
+    for key, row in r["detail"].items():
+        site = next(k for k in sites.SITES_BY_KEY if repr(k) in key)
+        access = sites.SITES_BY_KEY[site].cell
+        short = max(0.0, r["clearing_threshold_per_day"]
+                    - row["margin_from_CELLS_LOST_endpoints_only"])
+        need = short / access
+        rows[key] = {"shortfall_per_day": round(short, 4), "cell_access": access,
+                     "potency_needed_per_day": round(need, 4),
+                     "share_of_the_grid_at_or_above": round(max(0.0, (hi - need) / (hi - lo)), 3)}
+    worst = max(rows.values(), key=lambda x: x["potency_needed_per_day"])
+    return {
+        "rows": rows,
+        "rows_examined": len(rows),
+        "hardest_row_needs_per_day": worst["potency_needed_per_day"],
+        "smallest_share_of_the_grid": min(x["share_of_the_grid_at_or_above"] for x in rows.values()),
+        "moves_the_in_hand_count": False,
+        "what_it_does_not_close": (
+            "A clone that has stopped displaying the target. An antigen-directed construct cannot "
+            "clear it by construction, and the antigen-independent margin beneath it is the same "
+            "cells-lost margin that is short today. So the forward construct closes the "
+            "antigen-positive population and leaves antigen loss as the named residual route."),
+        "what_is_not_yet_charged": (
+            "On-target loss of normal macrophages, which display the same receptor, and the "
+            "manufacturing weeks. Neither has a rate on this line, so neither is priced and the "
+            "construct is not reported as survivable."),
+    }
+
+
+def register() -> dict:
+    return {
+        "in_hand": {s.agent: {"kind": s.kind, "qualifies_for_closure": s.qualifies_for_closure,
+                              "settled_by": s.settled_by, "pointer": s.pointer} for s in IN_HAND},
+        "agents_qualifying_for_closure": sum(s.qualifies_for_closure for s in IN_HAND),
+        "still_asserted": STILL_ASSERTED,
+        "forward_candidates": len(FORWARD),
+        "dropped_with_reasons": len(DROPPED_WITH_REASONS),
+        "the_two_tracks_do_not_merge": (
+            "A forward construct is derived from demonstrated parts, declared not measured, swept not "
+            "valued, and barred from the in-hand catalogue and the in-hand count. Without that "
+            "separation the strict readout rule would delete every forward candidate silently, since "
+            "an agent that does not exist yet cannot have measured a cell being lost."),
+        "why_this_is_not_a_pending_question": (
+            "Every in-hand rate names the commit that settled it. The fifteen asserted potencies were "
+            "settled as asserted, not left unexamined, and a structural test fails if one enters the "
+            "path the counts run through."),
+    }

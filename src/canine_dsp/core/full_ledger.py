@@ -128,10 +128,16 @@ def ledger() -> list[LedgerRoute]:
             "Already the model's reporting convention: every margin above is the WORST route, which "
             "is the polyclonal worst case by construction rather than an average over clones."),
         LedgerRoute(
-            "tumour-microenvironment-mediated protection", "COMPUTED", "CLOSED",
-            "Carried by anti-PD-1, in the programme and charged "
-            "on the toxicity budget. Its escape, CSF1R-independence, is one of the ten computed "
-            "routes above."),
+            "tumour-microenvironment-mediated protection", "RE-SCORED",
+            "NO CLOSER SINCE ITS AGENT WAS DROPPED",
+            "RE-SCORED 2026-12-31. This row read CLOSED, 'carried by anti-PD-1', with its escape "
+            "named as CSF1R-independence -- which is the escape of liposomal clodronate, the "
+            "macrophage-depleting agent that actually carried the row and was dropped the same day. "
+            "The credit was re-attributed to the agent left standing instead of being re-scored. "
+            "That agent's kill is 0.02/day against a 0.055/day bar and this ledger says of it "
+            "elsewhere that no verdict rests on it. So the row has NO closer of its own. It was "
+            "also labelled COMPUTED while being hand-typed. No margin moves, because no computed "
+            "margin ever read this row; what goes is a CLOSED mark the programme did not earn."),
         LedgerRoute(
             "phenotypic / epigenetic state switching without mutation", "COMPUTED", "CLOSED",
             "This is the drug-tolerant persister, which is the one computed route closing at FULL "
@@ -263,10 +269,14 @@ def ledger() -> list[LedgerRoute]:
             f"{marrow['by_fold']['4x resistance']['share_of_the_metabolic_prior_that_closes_it']:.0%} "
             f"of the metabolic agent's stated potency prior at 4-fold, but that potency has never "
             f"been measured in a canine histiocytic cell and this line does not close a route on an "
-            f"assumed kill rate. CLOSED BY A DIFFERENT KIND OF ANSWER, see the row below."),
+            f"assumed kill rate. The answer that once closed it, the row below, is WITHDRAWN."),
         LedgerRoute(
-            "marrow as a tumour site, by clearing and replacing the compartment", "COMPUTED HERE",
-            "CLOSED BY CLEARING AND REPLACING THE COMPARTMENT, not by a kill rate",
+            "marrow as a tumour site, by clearing and replacing the compartment", "WITHDRAWN",
+            "WITHDRAWN: REPLACING A COMPARTMENT IS BARRED, SO THE SITE IS OPEN",
+            "WITHDRAWN, and this row had been left standing: Wes barred replacing a compartment "
+            "alongside removing one, the site was returned to OPEN in the site tables, and this "
+            "ledger went on reading it closed. Nothing else closes the marrow, so the row above is "
+            "its verdict. What follows is the withdrawn answer as it read, kept and not counted. "
             "The axis this branch had never mentioned once: marrow-ablative conditioning with "
             "haematopoietic rescue, in the species the procedure was developed in (PMID 34390541) "
             "and done clinically in dogs today. It breaks the coupling rather than out-killing it "
@@ -285,7 +295,8 @@ def summary() -> dict:
     kinds: dict = {}
     for r in rows:
         kinds.setdefault(r.kind, []).append(r.name)
-    open_rows = [r.name for r in rows if r.verdict in {"OPEN", "NOT CLOSED BY ANY KILL RATE"}]
+    open_rows = [r.name for r in rows if r.verdict in {"OPEN", "NOT CLOSED BY ANY KILL RATE",
+                                               "NO CLOSER SINCE ITS AGENT WAS DROPPED"}]
     return {
         "programme": PROGRAMME,
         "routes_in_the_ledger": len(rows),

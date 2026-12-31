@@ -139,7 +139,9 @@ def is_there_a_clinical_clearing_ENDPOINT_on_this_line() -> dict:
                        "multiplier on a growth rate does nothing after the last dose. This line "
                        "already marks that site CLOSED BY CLEARING AND REPLACING THE COMPARTMENT and "
                        "keeps it outside both the holding and the clearing tests because it is not a "
-                       "rate -- so the finding CONFIRMS the mark rather than changing it.",
+                       "rate -- so the finding CONFIRMS the mark rather than changing it. "
+                       "WITHDRAWN SINCE: replacing a compartment is barred, the site is OPEN, and "
+                       "this endpoint therefore credits nothing in the programme.",
         },
         "THE_DOCUMENTED_INTRACRANIAL_CASE": {
             "interval": "359 days of survival on 278 days of dosing (PMID 39761568)",

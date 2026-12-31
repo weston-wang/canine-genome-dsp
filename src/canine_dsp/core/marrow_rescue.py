@@ -182,7 +182,8 @@ def does_the_gate_still_pass(control_share: float = 1.0) -> dict:
 #: irradiation is not a local route at all. What it does NOT do is treat the brain: 10 Gy is far below
 #: the dose this disease needs at an intracranial site, so no brain row moves.
 HOW_THE_SITE_CLOSES = {
-    "mark": "CLOSED BY CLEARING AND REPLACING THE COMPARTMENT, not by a kill rate",
+    "mark": "WITHDRAWN (Wes barred replacing a compartment); it read CLOSED BY CLEARING AND "
+            "REPLACING THE COMPARTMENT, not by a kill rate",
     "evidence_the_compartment_is_cleared": "engraftment of the graft in 21 of 24 dogs, which "
         "requires the host compartment to have been emptied (PMID 22882500)",
     "price": "transplant-related mortality 3 of 24, charged once in the net-survival ledger and NOT "

@@ -33,7 +33,8 @@ def test_the_margin_still_falls_monotonically_with_resistance():
 
 def test_every_ledger_row_states_its_kind_and_its_basis():
     for r in fl.ledger():
-        assert r.kind in {"COMPUTED", "COMPUTED HERE", "INAPPLICABLE", "CONDITIONAL",
+        assert r.kind in {"RE-SCORED", "WITHDRAWN",  # a departed agent or a barred answer, 2026-12-31
+                          "COMPUTED", "COMPUTED HERE", "INAPPLICABLE", "CONDITIONAL",
                           "NOT A MARGIN"}
         assert len(r.basis) > 40, r.name
 
@@ -74,3 +75,26 @@ def test_the_two_gated_rows_are_gated_on_the_same_single_test():
 
 def test_the_stain_does_not_gate_the_main_programme():
     assert "without the reserve" in fl.WHAT_THE_MTAP_STAIN_GATES["what it does NOT gate"]
+
+
+def test_nothing_is_credited_to_an_agent_or_answer_that_has_left():
+    """When an agent leaves or an answer is barred, every row it carried is re-scored. Two rows here
+    had kept a CLOSED mark after their closer went: the microenvironment row (its agent, liposomal
+    clodronate, was dropped and the credit re-attributed to an antibody at 0.02/day) and the marrow
+    row closed by replacing the compartment (barred by Wes, left standing in this ledger)."""
+    from canine_dsp.core import microtubule_route as mr
+
+    gone = [a.split(" (")[0].lower() for a in mr.DROPPED_FROM_THE_CURRENT_PROGRAMME]
+    gone += ["replacing the compartment", "enucleation", "castration", "rgn3067", "ponatinib"]
+    for r in fl.ledger():
+        if not r.verdict.startswith("CLOSED"):
+            continue
+        text = (r.name + " " + r.basis).lower()
+        for g in gone:
+            assert g not in text or "dropped" in text or "withdrawn" in text, (
+                f"{r.name} reads {r.verdict} and names {g}, which has left the programme")
+    by_name = {r.name: r for r in fl.ledger()}
+    assert by_name["tumour-microenvironment-mediated protection"].verdict.startswith("NO CLOSER")
+    assert by_name["marrow as a tumour site, by clearing and replacing the compartment"
+                   ].verdict.startswith("WITHDRAWN")
+    assert "tumour-microenvironment-mediated protection" in fl.summary()["still_open"]
