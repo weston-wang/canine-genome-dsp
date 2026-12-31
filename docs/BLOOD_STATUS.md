@@ -1036,3 +1036,32 @@ it is a property of the construction, not a coincidence. What survives the equiv
 the growth rate. This line has exactly one survival-derived potency, the second independent
 derivation of the backbone's credited kill (treated median 55 days against untreated 7.5), and at
 κ = 0.864 it sits below that cap, as a survival-ratio κ must.
+
+## B.15 — Which rates a ceiling flatters, and why one bar across four strata is safe here
+
+Two checks a sibling line's failures prompted. Both come out in this line's favour, and the reason
+is structural rather than lucky, which is the part worth keeping.
+
+**One bar across four strata cannot produce a negative kill here.** Another line spent each implied
+kill at its own site's bar and got negative kills, which exposed that the bar had been *scaled* for
+that site rather than derived from its cohort. This line applies 0.1645/day to all four strata from
+one derivation, and warned itself about that in B.3, so it is the right fault to look for. It cannot
+arise: every potency on this line is a **dimensionless multiple of the bar**, never an absolute
+per-day rate, so it rescales with whatever bar it is spent at and a positive multiple stays positive
+in every stratum. All 17 rate-carrying agents use one of three keys and all three are bar multiples;
+a test now fails the moment any agent carries an absolute rate, which is when the immunity would
+end. The price of that immunity is real and already recorded: potency cannot discriminate between
+agents on this line at all. What discriminates is reach and escapes.
+
+**One of the two derivations of the backbone's own kill is capped by construction, and it is the
+high one.** An estimator of the form κ = 1 − T₀/T is bounded above by 1.0 whatever the drug does, so
+any effective treatment lands near the top of such a band and its position within the band says
+nothing about the agent. The survival-ratio derivation sits at **κ = 0.864**, which is 86% of a
+ceiling it could never pass — so that high value carries no confidence, and it is kept because the
+*disagreement* between the two derivations is informative, not because 0.864 measures anything. The
+response-derived reading, **κ = 0.472**, is not capped: it comes from the remission depth and the
+regrowth interval, and nothing in that construction forbids a share above 1.0, so a value below 1.0
+there is a finding rather than a boundary. The uncapped reading is the lower of the two.
+
+The only thing bounding the potency multiple from above remains the 0-of-6 single-agent cohort: no
+single agent in this disease cleared it.

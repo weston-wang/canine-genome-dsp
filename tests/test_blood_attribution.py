@@ -4,6 +4,8 @@ import math
 import pytest
 
 from canine_dsp import blood_attribution as A
+from canine_dsp import blood_routes as R
+from canine_dsp import blood_schedule as S
 from canine_dsp.blood_growth import reported_bar
 from canine_dsp.core.blood_regimen import Compartment, Stratum
 
@@ -104,3 +106,39 @@ def test_the_survival_derived_potency_sits_below_the_ceiling_a_survival_ratio_im
     assert 0.0 < kappa < 1.0, "a survival-ratio kappa is bounded by one by construction"
     # and it is the HARSHER of the two derivations, which is the one a verdict must read
     assert kappa > out["response-derived share"]
+
+
+def test_no_agent_carries_an_absolute_rate_so_a_rescaled_bar_cannot_make_a_kill_negative():
+    """A sibling line spent each implied kill at its own site's bar and got NEGATIVE kills, which
+    exposed a bar that had been SCALED for that site rather than derived from its cohort. This line
+    applies one bar to all four strata from one derivation, so the fault is the one to check for --
+    and it cannot arise, for a structural reason that is worth pinning rather than remembering:
+    every potency here is a dimensionless MULTIPLE of the bar, so it rescales with whatever bar it
+    is spent at and a positive multiple stays positive in every stratum. The test fails the moment
+    an agent carries an absolute per-day rate, which is when the immunity would end."""
+    from canine_dsp.blood_catalogue import CATALOGUE
+    from canine_dsp.core.blood_regimen import Effect
+    from canine_dsp.blood_ledger import LEDGER as L
+    multiples = {"kill_multiple_of_the_bar", "kill_multiple_below_the_bar",
+                 "bcl2_blockade_multiple_t_lineage"}
+    for a in CATALOGUE:
+        if a.effect is not Effect.RATE:
+            continue
+        for key in a.potency.values():
+            assert key in multiples, f"{a.key} carries {key!r}, which is not a bar multiple"
+            assert "multiple" in L.entry(key).unit
+    # and spending the same multiples at every stratum's own bar never produces a negative kill
+    for stratum in Stratum:
+        a = S.arithmetic(R.BACKBONE, stratum, Compartment.SYSTEMIC)
+        assert all(logs >= 0.0 for _k, _m, _d, logs in a.per_agent)
+
+
+def test_the_register_says_which_rates_a_ceiling_flatters():
+    """A percentile inside a survival-time-derived band is not evidence about the agent: the
+    estimator is capped at the whole growth rate, so any effective treatment lands near the top."""
+    out = A.which_rates_are_capped_by_construction()
+    capped = out["capped by construction"][
+        "the survival-ratio derivation of the backbone's credited kill"]
+    assert capped["value as a share of growth"] < capped["ceiling"]
+    assert "carries no confidence" in capped["what that costs the reading"]
+    assert out["not capped"]["the response-derived credited kill"]["and it is the LOWER of the two"]

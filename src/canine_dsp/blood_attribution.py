@@ -212,3 +212,61 @@ def clearance_across_the_band(stratum: Stratum = Stratum.B_ALL,
                                 "programmes clearing": clears,
                                 "of": len(R.PROGRAMMES)}
     return out
+
+
+def which_rates_are_capped_by_construction() -> dict:
+    """Which of this line's rates can exceed the growth rate and which cannot, and therefore which
+    high values carry confidence and which are artefacts of a ceiling.
+
+    An estimator of the form kappa = 1 - T0/T, derived from a LENGTHENED SURVIVAL TIME, is bounded
+    above by 1.0 whatever the drug does, so a strong agent necessarily lands near the top of such a
+    band and its percentile within the band says nothing about the agent. A sibling line withdrew a
+    reading at the 98.5th percentile of exactly that kind of band for this reason. The register has
+    to name which is which, because the two readings of this line's own backbone come from the two
+    different kinds and DISAGREE.
+    """
+    out = the_second_independent_derivation()
+    return {
+        "capped by construction": {
+            "the survival-ratio derivation of the backbone's credited kill": {
+                "value as a share of growth": out["implied share of growth the backbone cancelled"],
+                "ceiling": 1.0,
+                "where it sits in the band": out["implied share of growth the backbone cancelled"],
+                "why it is capped": "it is 1 - (untreated median / treated median), and the ratio "
+                                    "of two positive survival times cannot be negative, so the "
+                                    "share cannot reach 1.0 however good the treatment is",
+                "what that costs the reading": "its HIGH value carries no confidence. At 0.864 it "
+                                               "sits at 86% of a ceiling it could never pass, "
+                                               "which is where any effective treatment would land. "
+                                               "It is kept because the two derivations' DISAGREEMENT "
+                                               "is informative, not because 0.864 is a measurement "
+                                               "of anything."}},
+        "not capped": {
+            "the response-derived credited kill": {
+                "value as a share of growth": out["response-derived share"],
+                "why it is not capped": "it comes from the remission depth and the regrowth "
+                                        "interval, which are separate measurements on the same "
+                                        "assay. Nothing in that construction prevents a share "
+                                        "above 1.0 -- a treatment that drove the burden down "
+                                        "faster than it regrew would produce one -- so a value "
+                                        "below 1.0 here is a finding and not a boundary.",
+                "and it is the LOWER of the two": out["response-derived share"]
+                                                 < out["implied share of growth the backbone "
+                                                       "cancelled"]}},
+        "every agent potency on this line": {
+            "form": "a dimensionless MULTIPLE of the growth bar, never an absolute per-day rate",
+            "upper anchor": "the only thing bounding the multiple from above is the 0-of-6 "
+                            "single-agent cohort: no single agent in this disease cleared it",
+            "consequence for the cross-stratum question": "a sibling line spent each implied kill "
+                                                          "at its own site's bar and got NEGATIVE "
+                                                          "kills, which exposed that the bar had "
+                                                          "been scaled rather than derived for "
+                                                          "that cohort. THAT FAULT CANNOT ARISE "
+                                                          "HERE, and not by luck: a dimensionless "
+                                                          "multiple rescales with whatever bar it "
+                                                          "is spent at, so a positive multiple "
+                                                          "stays positive in every stratum. The "
+                                                          "price of that immunity is that "
+                                                          "potency cannot discriminate between "
+                                                          "agents at all on this line -- what "
+                                                          "discriminates is reach and escapes."}}
