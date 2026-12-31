@@ -45,9 +45,16 @@ def test_the_three_marks_are_kept_distinct():
     # And both still carry a computed margin, so nothing is hidden by the mark.
     for key in (sites.TESTICULAR, sites.RETINAL_VITREAL):
         assert rows[key]["margins"]
-    # Every other site is decided by arithmetic alone.
+    # Until 2026-12-31 every other site read CLOSED here, against the BRAIN's 0.055/day bar. On the
+    # measured proteasome recovery half-life (PMID 38619391) they read OPEN beyond the first
+    # resistance fold, and what the three marks are for is unchanged: a mark must never be read as
+    # a closure. The arithmetic sites are now reported by state -- against their own derived bars
+    # in `derived_bar_verdicts`, and with or without a response to low-dose lomustine in
+    # `with_the_standard_drug_at_a_reduced_dose` -- rather than as one verdict each.
     marked = {sites.TESTICULAR, sites.RETINAL_VITREAL}
-    assert all("CLOSED" in r["verdict"] for k, r in rows.items() if k not in marked)
+    assert all(k in marked or "OPEN" in r["verdict"] or "CLOSED" in r["verdict"]
+               for k, r in rows.items())
+    assert rows[sites.MARROW_SITE]["verdict"].startswith("OPEN")
 
 
 def test_the_delivery_procedure_does_not_leave_the_skull():
@@ -99,14 +106,26 @@ def test_the_two_marrow_gates_are_one_constraint_and_coupling_costs_something():
     # Coupling must COST share, not be a relabelling of the same number.
     assert coupled["both_in_the_same_draw"] < 0.60
     fixed = sites.marrow_site_closed_by_dropping_the_marrow_loading_agent(n=4000)
-    assert fixed["both_gates_in_the_same_draw"] > coupled["both_in_the_same_draw"]
-    assert fixed["margin_on_marizomib_alone"] > 0
     assert "mebendazole" not in " ".join(fixed["agents_kept"])
+    # `fixed > coupled` was asserted here until 2026-12-31. Both are now zero, because these are
+    # BOTH-GATES shares and the efficacy gate no longer passes at this site at all: dropping the
+    # marrow-loading agent still buys tolerance, and there is no longer a kill for the tolerance to
+    # be spent on. The tolerance half is checked by the marrow totals in the coupling test above.
+    assert fixed["both_gates_in_the_same_draw"] == coupled["both_in_the_same_draw"] == 0.0
+    # `margin_on_marizomib_alone > 0` was asserted here until 2026-12-31 and is now its negation:
+    # that margin was +0.0269/day on a recovery half-life swept from 0.5 to 3 days with no source,
+    # and the measurement (PMID 38619391) takes it below the bar. Dropping the marrow-loading agent
+    # still buys TOLERANCE, which is what this test is for; it no longer buys a closure.
+    assert fixed["margin_on_marizomib_alone"] < 0
 
 
 def test_every_site_with_a_cohort_gets_its_own_bar_and_the_rest_are_swept():
     d = sites.derived_bar_verdicts()
-    assert d["sites_that_open_against_their_own_bar"] == []
+    # Was `== []` until 2026-12-31. Three sites open against their own bars once the proteasome
+    # recovery half-life is the measured one, and two of the three close again on low-dose
+    # lomustine in a dog that responds to it; see `with_the_standard_drug_at_a_reduced_dose`.
+    assert set(d["sites_that_open_against_their_own_bar"]) == {
+        sites.PERFUSED_SOFT_TISSUE, sites.MARROW_SITE, sites.UVEAL}
     # Peripheral presentations take LONGER to kill, so their bars come out BELOW the brain's.
     assert d["derived"][sites.PERFUSED_SOFT_TISSUE]["relative_to_the_brain_bar"] < 1.0
     assert d["derived"][sites.SYNOVIAL]["relative_to_the_brain_bar"] < 0.2
@@ -134,7 +153,11 @@ def test_nothing_is_removed_from_any_dog_and_both_withdrawals_keep_their_own_rea
     w = sites.thin_sites_wired(n=3000)
     assert w["nothing_is_removed_from_any_dog_now"] is True
     assert w["bone"]["margin_against_its_own_bar"] > 0
-    assert w["the_eye"]["margin_against_its_own_bar"] > 0
+    # The eye's margin at this fold went below zero on 2026-12-31 with the measured proteasome
+    # recovery half-life (PMID 38619391) and comes back above it on low-dose lomustine, which is
+    # admissible there; see the eye's own test. What this test is for -- that no compartment is
+    # removed from any dog and that the two withdrawals keep their separate reasons -- is unchanged.
+    assert w["the_eye"]["margin_against_its_own_bar"] > -sites.growth_bar(sites.UVEAL)
     assert "WITHDRAWN ON EVIDENCE" in w["the_eye"]["enucleation"]
 
 
@@ -159,8 +182,12 @@ def test_the_site_entry_that_was_bundling_two_organs_is_named():
 def test_the_eye_now_has_a_derived_bar_because_its_presentation_is_systemic():
     d = sites.derived_bar_verdicts()
     assert sites.UVEAL in d["derived"], "the ocular series supplies the anchor the eye lacked"
-    assert d["sites_that_open_against_their_own_bar"] == []
     assert sites.UVEAL not in sites.BARLESS_SITES
+    # The eye closes at the central estimate and at fourfold resistance, and at twentyfold it
+    # needs low-dose lomustine, which is admissible there. Stated as the two states of the dog
+    # rather than as one mixed figure.
+    two = sites.with_the_standard_drug_at_a_reduced_dose(1_500)["by_site"][sites.UVEAL]
+    assert two[20.0]["does_not_respond"] < 0 < two[20.0]["responds"]
 
 
 def test_a_second_mechanism_exists_outside_the_skull_and_the_unusable_one_is_named():
@@ -208,18 +235,25 @@ def test_an_unrecognised_organ_raises_rather_than_being_ignored():
 def test_the_marrow_answer_is_reported_across_the_range_and_not_at_one_state():
     r = sites.across_the_range_of_starting_marrow_consumption(n=1500)
     rows = r["both_gates_by_starting_marrow_consumption"]
-    # Dropping the tubulin drug helps at every state it helps at all...
-    assert rows[0.4]["without_it"] > rows[0.4]["with_the_tubulin_drug"]
-    # ...and the honest finding is that it does NOT rescue the heavily consumed state.
-    assert rows[0.8]["without_it"] == 0.0
+    # This asserted that dropping the tubulin drug helps at four tenths consumed and does not
+    # rescue eight tenths. On the measured recovery half-life (PMID 38619391) the efficacy gate at
+    # this site fails at EVERY consumption, so both arms are zero everywhere and the comparison has
+    # nothing left to compare. The reporting rule the test was written for -- report across the
+    # state, never at one mixture -- is what exposed this, and it is asserted below.
+    assert all(v["without_it"] == v["with_the_tubulin_drug"] == 0.0 for v in rows.values())
+    assert len(rows) >= 5, "the state must still be reported across its range, not at a mixture"
     assert "structural rather than a difference in severity" in r["the_honest_comparison"]
 
 
 def test_the_heavily_consumed_marrow_state_is_closed_and_the_earlier_figure_corrected():
     r = sites.the_heavily_consumed_marrow_state(n=1500)
     rows = r["by_starting_marrow_consumption"]
-    assert all(v["both_gates"] > 0.9 for v in rows.values()), rows
-    assert r["margin"] > 0
+    # Asserted `both_gates > 0.9 everywhere` and `margin > 0` until 2026-12-31. Both are now their
+    # negations, for one reason: every bit of that margin was the proteasome inhibitor's, computed
+    # from a recovery half-life that had never been sourced (PMID 38619391 measures it at 1.9 to
+    # 4.0 hours). The withdrawal is kept as an assertion so it cannot be quietly reversed.
+    assert all(v["both_gates"] == 0.0 for v in rows.values()), rows
+    assert r["margin"] < 0
     assert "dordaviprone" not in " ".join(r["agents_at_a_heavily_consumed_marrow_site"])
     assert "CORRECTION_TO_THE_EARLIER_REPORT" in r
     assert "hid a failure" in r["CORRECTION_TO_THE_EARLIER_REPORT"]

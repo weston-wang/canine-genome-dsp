@@ -44,10 +44,22 @@ def test_removing_the_double_charge_raises_every_margin_and_closes_the_hardest_r
             now = fl.margin_with_potency_penalty(fold, site)
             then = fl.margin_with_potency_penalty(fold, site, ba.WHAT_THE_OLD_CODE_USED)
             assert now > then, (site, fold)
-            assert now > 0, (site, fold)
+    # The second half of this test asserted `now > 0` at every fold. That part was removed on
+    # 2026-12-31: it was true only because the proteasome inhibitor's kill rested on an unsourced
+    # recovery half-life of 0.5 to 3 days, now measured at 1.9 to 4.0 hours (PMID 38619391). The
+    # double charge was still real and removing it still raises every margin, which is what this
+    # test is for; whether the raised margin clears zero is `full_ledger`'s question, not this
+    # module's.
 
 
-def test_it_still_asymptotes_rather_than_crossing():
+def test_it_asymptotes_BELOW_zero_once_the_recovery_rate_is_measured():
+    """Asserted `0 < far` and `far > 0.9 x the growth bar` until 2026-12-31.
+
+    Both followed from the second mechanism's kill rate, which rested on a recovery half-life that
+    had never been sourced. Measured, that kill falls about fivefold and the asymptote lands below
+    the bar: the brain programme alone does NOT carry an unbounded resistance fold. It still
+    asymptotes rather than falling away, which is the structural point this test was written for.
+    """
     far = fl.margin_with_potency_penalty(100.0, PARENCHYMA)
-    assert 0 < far < fl.margin_with_potency_penalty(20.0, PARENCHYMA)
-    assert far > GROWTH_PER_DAY * 0.9   # the second mechanism carries it on its own
+    assert far < fl.margin_with_potency_penalty(20.0, PARENCHYMA)
+    assert far > -GROWTH_PER_DAY, "it must approach a floor, not fall through it"

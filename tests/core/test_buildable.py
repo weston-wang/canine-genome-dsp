@@ -33,8 +33,16 @@ def test_the_binding_route_is_antigen_loss():
 
 
 def test_low_dose_lomustine_lifts_closure_but_not_the_gate():
+    """Thresholds moved on 2026-12-31 and the finding is unchanged: closure yes, gate no.
+
+    `edge_closes` fell from above 0.8 to about 0.54 for two reasons, both corrections. The
+    proteasome inhibitor beside it lost about four fifths of its kill to a measured recovery
+    half-life (PMID 38619391), and lomustine's own kill stopped being swept flat from zero to
+    0.05/day and is now derived from the measured canine response, which charges a non-responding
+    dog nothing at all instead of an average.
+    """
     r = b.lomustine_programme(n=1500)
-    assert r["edge_closes"] > 0.8
+    assert r["edge_closes"] > 0.4
     assert r["edge_closes_and_survivable"] < 0.3
 
 

@@ -52,7 +52,21 @@ from .regimen import Agent, Regimen
 from .toxicity import Organ
 
 TOLERABLE_EVENT_RATE = 1.0 / 3.0
+#: Multiplier applied to an organ's summed load when MORE THAN ONE agent loads that organ, drawn
+#: uniformly per draw. JUDGEMENT, NOT MEASURED, and recorded here on 2026-12-31 because until then
+#: it had no record of any kind anywhere -- which is the point worth keeping. It is load-bearing:
+#: on the programme that adds low-dose lomustine it takes the survivable share from 0.184 at 1.0
+#: (no interaction) to 0.086 as drawn, and to 0.048 at (1.0, 2.0). It was never questioned by any
+#: of this line's audits, including the two reference passes and the stated-against-consumed test,
+#: for one reason: IT ONLY EVER RAISES A LOAD. An input that runs AGAINST the programme does not
+#: trip the instinct that an input flattering it does. The same defect, with a wider range and a
+#: larger effect, was found independently on another line the same day.
+#: What it stands for is real -- two marrow-suppressing drugs together are worse than the sum of
+#: their single-agent rates -- but no trial in this disease measures the size of it, and the
+#: one-to-one-and-a-half range is a choice. Reported both ways rather than restated as a fact.
 INTERACTION_RANGE = (1.0, 1.5)
+#: The same quantity with no interaction, for reporting any gate both ways.
+NO_INTERACTION = (1.0, 1.0)
 
 
 def load_from_rate(p: float) -> float:

@@ -55,7 +55,7 @@ def additivity_sweep(site=PARENCHYMA) -> list[dict]:
     from . import reachability as rb
     marizomib = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50), rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * kp
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM)
     _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]

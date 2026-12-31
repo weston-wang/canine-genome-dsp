@@ -24,9 +24,16 @@ def test_every_unmeasured_quantity_is_a_range_not_a_point():
         assert rng_[0] < rng_[1]
 
 
-def test_the_trial_schedule_clears_the_required_rate_in_most_draws():
+def test_the_trial_schedule_does_NOT_clear_the_required_rate():
+    """This test asserted the opposite until 2026-12-31, and the opposite was an artifact.
+
+    It read `0.5 < share_above_0.054 < 1.0` because the recovery half-life was swept from 0.5 to 3
+    days with no source. It is measured at 1.9 to 4.0 hours (PMID 38619391), and on the trial's own
+    schedule the drug clears the required rate in well under a tenth of draws. The assertion is
+    kept and inverted rather than deleted, so the correction cannot be quietly undone.
+    """
     t = pk.schedule_table(n=3000)["weekly, as given in the trial"]
-    assert 0.5 < t["share_of_draws_above_0.054"] < 1.0
+    assert t["share_of_draws_above_0.054"] < 0.15
     assert t["kill_per_day"]["p05"] < t["kill_per_day"]["median"] < t["kill_per_day"]["p95"]
 
 

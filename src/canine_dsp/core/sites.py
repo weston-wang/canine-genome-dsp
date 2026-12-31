@@ -294,7 +294,7 @@ def site_kill(site_key: str, fold: float = 1.0, dose_mg_kg: int = 100) -> float:
     site = SITES_BY_KEY[site_key]
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS))
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * fold
@@ -689,7 +689,7 @@ def marrow_site_closed_by_dropping_the_marrow_loading_agent(
     bar = growth_bar(MARROW_SITE)
     marizomib_only = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS))
     from . import buildable as bl
@@ -1038,7 +1038,7 @@ def across_the_range_of_starting_marrow_consumption(fold: float = 20.0, n: int =
     with_meb = margin_at_site(MARROW_SITE, fold, growth=bar)
     marizomib_only = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS))
     without_meb = min(bl._margins(MARROW_SITE, marizomib_only, 0.0, bar, 1.0))
@@ -1099,11 +1099,20 @@ def the_heavily_consumed_marrow_state(fold: float = 20.0, n: int = 6_000, seed: 
     is dordaviprone's, a load of 0.2163 from a rate of 0.084 measured in people, so eight tenths plus
     that exceeds the budget before any interaction factor is applied.
 
-    WHAT CLOSES IT. Dordaviprone comes out at that site too. It costs nothing the verdict rests on:
-    it contributes NO KILL to the computed margin model at any site, and this line's own route ledger
-    already records it as "an adjunct, not load-bearing", with the ClpP-loss row closed on the grounds
-    that losing its target does not cross the growth bar. So at a marrow site with a heavily consumed
-    reserve the programme is marizomib and the checkpoint antibody, and that is the whole of it.
+    WHAT CLOSED IT, AND WHY THAT IS WITHDRAWN. Dordaviprone came out at that site too, leaving
+    marizomib and the checkpoint antibody, which held both gates in 0.998 of draws at every
+    consumption out to nine tenths with a margin of +0.0269/day. THAT CLOSURE IS WITHDRAWN as of
+    2026-12-31 and the function now reports what it really computes. All of that margin was
+    marizomib's, and marizomib's kill rested on a proteasome recovery half-life swept from 0.5 to 3
+    days because none had been sourced. It is measured at 1.9 to 4.0 hours (PMID 38619391), which
+    cuts the kill by about four fifths and takes the margin below the bar at every consumption.
+
+    The site is now reported OPEN in `full_ledger`, and it is the only one of the seven that is.
+    The agent that closes every other site, lomustine at a reduced dose, is inadmissible at THIS
+    one: marrow is its own dose-limiting organ, so here the efficacy gate and the toxicity gate read
+    the same tissue, which is the coupling this module already wired for the budget and which now
+    binds the kill as well. `target_resynthesis.the_marrow_site_requirement` states what rate would
+    close it and the share of the one candidate's stated prior that supplies it.
     """
     import random
 
@@ -1116,7 +1125,7 @@ def the_heavily_consumed_marrow_state(fold: float = 20.0, n: int = 6_000, seed: 
     bar = growth_bar(MARROW_SITE)
     marizomib_only = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS))
     margin = min(bl._margins(MARROW_SITE, marizomib_only, 0.0, bar, 1.0))
@@ -1206,3 +1215,32 @@ LIPOSOME_BY_ORGAN_WITHIN_THE_PERFUSED_ROW = {
     "spleen": 1.0, "liver": 1.0,
     "lung": 0.10, "lymph node": 0.10, "skin and subcutis": 0.10, "kidney": 0.10, "heart": 0.10,
 }
+
+
+def with_the_standard_drug_at_a_reduced_dose(n: int = 4_000, seed: int = 23) -> dict:
+    """Every site's margin in BOTH lomustine states, because response is a state of the dog.
+
+    Low-dose lomustine is what carries the sites the measured proteasome recovery rate reopened,
+    and its kill is derived from an objective RESPONSE RATE -- 46% of 59 dogs (PMID 17338159) --
+    rather than from a concentration. A response rate splits the patients, not the parameter space,
+    so a single mixed figure would hide a failure inside one state exactly as the mixed marrow
+    figure did. Marrow is excluded because lomustine cannot be given at that site.
+    """
+    import random
+
+    from . import target_resynthesis as trs
+
+    rng = random.Random(seed)
+    lom = sum(trs.lomustine_kill_per_day(rng, True) for _ in range(n)) / n
+    derived = derived_bar_verdicts()["derived"]
+    out = {"lomustine_kill_in_a_responder_per_day": round(lom, 4),
+           "share_of_dogs_that_respond": trs.LOMUSTINE_RESPONSE_SHARE,
+           "by_site": {}}
+    for key, row in derived.items():
+        if key == MARROW_SITE:
+            out["by_site"][key] = {"excluded": "marrow is lomustine's own dose-limiting organ"}
+            continue
+        out["by_site"][key] = {
+            fold: {"responds": round(m + lom, 4), "does_not_respond": round(m, 4)}
+            for fold, m in row["margins"].items()}
+    return out

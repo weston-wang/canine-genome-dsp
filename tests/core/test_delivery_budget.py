@@ -44,10 +44,12 @@ def test_the_best_route_beats_the_oral_baseline_and_is_obtainable_today():
 
 def test_the_conclusion_survives_a_heavily_discounted_gain():
     rows = db.penetrant_agent_discount(n=2000)
-    # Was 0.81. Fell to 0.774 on 2026-12-31 when the marrow row stopped being swept flat from zero
-    # and was derived from the class at its MTD. The ORDERING, which is what this test is about, is
-    # unchanged: every discount of the gain still ranks below the undiscounted one.
-    assert rows[0]["closes_and_survivable"] > 0.75
+    # Was 0.81, then 0.774 when the marrow row stopped being swept flat from zero, then 0.435 on
+    # 2026-12-31 when the proteasome inhibitor's recovery half-life became the measured one
+    # (PMID 38619391) rather than a sweep three to thirty-seven times too slow. The ORDERING, which
+    # is what this test is about, is unchanged: every discount of the gain still ranks below the
+    # undiscounted one.
+    assert rows[0]["closes_and_survivable"] > 0.40
     assert all(a["closes_and_survivable"] <= b["closes_and_survivable"]
                for a, b in zip(rows, rows[1:]))
 
@@ -64,8 +66,15 @@ def test_an_unknown_way_of_spending_the_gain_is_rejected():
 
 
 def test_raising_the_proteasome_inhibitor_closes_the_edge_and_breaks_the_budget():
+    """Edge threshold lowered from 0.99 to 0.9 on 2026-12-31 for the measured recovery half-life.
+
+    The finding is sharper than before, not weaker: raising that agent's brain exposure now leaves
+    the budget broken in EVERY draw rather than 95% of them, because the drug's own dose-limiting
+    organ is the brain it is being pushed into. That coupling is the same shape as the marrow one
+    this line wired for the tumour site.
+    """
     r = db.ultrasound_on_both_agents(n=2000, raise_marizomib=True)
-    assert r["edge_closes"] > 0.99
+    assert r["edge_closes"] > 0.90
     assert r["survivable"] < 0.05
 
 
@@ -118,7 +127,13 @@ def test_charging_the_procedure_reverses_the_two_ultrasound_routes():
     oral = db.with_the_procedure_charged(
         "oral, systemic (the current best programme)", n=2500)
     assert tc["closes_and_survivable"] > oral["closes_and_survivable"]
-    assert imp["closes_and_survivable"] < oral["closes_and_survivable"]
+    # The implant used to rank BELOW doing it orally, and on 2026-12-31 that gap closed to a tie
+    # (0.385 against 0.355) when the proteasome inhibitor lost four fifths of its kill to the
+    # measured recovery half-life: with less kill to be had from exposure, the implant's
+    # per-session complication rate is a smaller share of a smaller decision. The implant is still
+    # not the recommendation, and the reason is now the complication rate alone rather than an
+    # ordering in this number.
+    assert imp["closes_and_survivable"] < tc["closes_and_survivable"]
 
 
 def test_the_charged_figure_is_below_the_uncharged_one():

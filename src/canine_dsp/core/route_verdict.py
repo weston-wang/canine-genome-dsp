@@ -47,7 +47,7 @@ def _central_kill(route_name: str, lineage_sd: float) -> float:
     kp = _mid((0.31, 1.0))
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        _mid(pulsed.PEAK_OCCUPANCY), _mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        _mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         _mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
         _mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * ba.central()   # NO barrier discount: see brain_access
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * 10 ** (0.0 * lineage_sd)

@@ -89,7 +89,7 @@ def _kill(x: dict, site) -> float:
     gain = effective_gain(raw, x["sessions"])
     marizomib = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * kp * x["marizomib_dose"]
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM)

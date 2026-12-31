@@ -207,6 +207,28 @@ def clodronate_hepatic_load() -> sv.Load:
         "conservative admissible value, rather than swept flat from zero.")
 
 
+class DerivedLoad(sv.Load):
+    """A `Load` whose draw comes from a `DerivedRate` instead of a flat range.
+
+    WHY THIS EXISTS. The derivations above were built on 2026-12-30 and then consumed by ONE
+    caller, `regate`, which swaps them in for a comparison. Every other caller -- the site
+    verdicts, the buildable programmes, the ceiling attribution -- kept drawing the flat range the
+    derivation replaced. That is the same fault this project keeps finding in its own citations: a
+    fix lands where the defect was found and not where the figure travelled. Making the load
+    itself derived puts it in front of every caller at once, so the flat range cannot be read by
+    something nobody thought to look at.
+    """
+
+    def __init__(self, rate: DerivedRate, source: str):
+        s = rate.summary()
+        lo, hi = s["derived_p05"], s["derived_p95"]
+        super().__init__(rate.organ, lo, hi, "derived from a measured rate at another dose", source)
+        object.__setattr__(self, "_rate", rate)
+
+    def draw(self, rng: random.Random) -> float:
+        return sv.load_from_rate(min(self._rate.draw(rng), 0.999))
+
+
 DERIVED = (MEBENDAZOLE_LIVER, LOMUSTINE_MARROW, RGN3067_MARROW_CLASS, MEBENDAZOLE_MARROW_CLASS)
 
 

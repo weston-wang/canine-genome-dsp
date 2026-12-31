@@ -56,7 +56,7 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
     from . import pulsed_kill as pulsed
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
-        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.PEAK_OCCUPANCY), pulsed.central_half_life(),
         rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * marizomib_access
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * fold
@@ -184,6 +184,48 @@ def ledger() -> list[LedgerRoute]:
             "kill rate addresses it. It is also the largest single contributor to ten-year "
             "variance in this line's own accounting. What addresses it is surveillance and "
             "re-treatment, which is a care pathway rather than a programme."),
+    ]
+
+    # --- escapes that work with the target FULLY DISPLAYED (2026-12-31) -------------------------
+    from . import target_resynthesis as trs
+    brain = trs.the_brain_corner_with_the_pairing(4_000)
+    marrow = trs.the_marrow_site_requirement(4_000)
+    rows += [
+        LedgerRoute(
+            "target resynthesis outpaces the irreversible block", "COMPUTED HERE",
+            "CLOSED CONDITIONALLY ON A STATED PRIOR",
+            f"The recovery half-life is measured at 1.9 to 4.0 hours (PMID 38619391), not the 0.5 "
+            f"to 3 days this model swept until 2026-12-31, so the pulsed kill falls from about "
+            f"0.100 to {trs.price_of_a_denser_schedule(1_000)['weekly, every week of the cycle']['median_kill_per_day']:.3f}/day. "
+            f"A denser schedule cannot pay for it: at twice weekly the derived nervous-system rate "
+            f"is 77% and no draw is inside the budget. Closed instead by low-dose lomustine in the "
+            f"dogs that respond to it, and for the dogs that do not, by a translation or mTORC1 "
+            f"block lengthening the half-life, which closes "
+            f"{brain['4x resistance']['share_of_the_prior_that_closes_it']:.0%} of the stated prior "
+            f"at 4-fold and {brain['10x resistance']['share_of_the_prior_that_closes_it']:.0%} at "
+            f"10-fold."),
+        LedgerRoute(
+            "phagocytic uptake shuts down", "COMPUTED HERE", "INAPPLICABLE TO THIS PROGRAMME",
+            "The only agent requiring the tumour cell to EAT it, liposomal clodronate, was dropped "
+            "from the programme on 2026-12-31. Enumerated so it cannot be reinstated without the "
+            "route, which did not exist on either dimension the catalogue carries."),
+        LedgerRoute(
+            "shed ligand absorbs the antibody as a soluble decoy", "COMPUTED HERE",
+            "NOT A MARGIN",
+            "The one antibody carrying kill here has a potency of 0.02/day, so no verdict rests on "
+            "it. Enumerated because the enumeration is what every verdict is read from."),
+        LedgerRoute(
+            "marrow as a tumour site, on the measured recovery rate", "COMPUTED HERE",
+            "OPEN",
+            f"Highest bar of the seven sites, 0.0807/day from thrombocytopenia predicting survival under a "
+            f"month (PMID 17338159), and the one site where low-dose lomustine "
+            f"is inadmissible, marrow being its own dose-limiting organ. Margin "
+            f"{marrow['by_fold']['1x resistance']['margin_on_measured_rates']:+.4f}/day at no "
+            f"resistance. Closes in "
+            f"{marrow['by_fold']['4x resistance']['share_of_the_metabolic_prior_that_closes_it']:.0%} "
+            f"of the metabolic agent's stated potency prior at 4-fold, but that potency has never "
+            f"been measured in a canine histiocytic cell and this line does not close a route on an "
+            f"assumed kill rate."),
     ]
     return rows
 

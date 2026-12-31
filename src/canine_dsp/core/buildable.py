@@ -121,12 +121,24 @@ INTRACRANIAL_LOMUSTINE_CASE = {
             "the only canine brain-site outcome for this disease in any of the agents screened.",
 }
 
+def _derived_lomustine_marrow():
+    """The DERIVED marrow load, replacing a flat 0 to 65% sweep that was still read here.
+
+    `derived_rates.LOMUSTINE_MARROW` was built on 2026-12-30 and only one caller ever consumed it;
+    this module, the site verdicts and the ceiling attribution all kept drawing the flat range,
+    whose mean rate (32.5%) is higher than the derived median (26.5%) and whose shape carries no
+    information from the full-dose observation at all.
+    """
+    from . import derived_rates as dr
+    return dr.DerivedLoad(
+        dr.LOMUSTINE_MARROW,
+        "Derived from the full-dose canine neutropenia rate (65%, PMID 35249267) by the probit on "
+        "log dose, with the brain-site dog that needed no dose reduction for 278 days carried as a "
+        "likelihood (PMID 39761568). No rate is published at 45 mg/m2 itself.")
+
+
 LOW_DOSE_LOMUSTINE_LOADS = (
-    sv.Load(Organ.MARROW, 0.0, 0.65, "bounded by the full dose",
-            "No rate exists at 45 mg/m2. The high end is the full-dose canine neutropenia rate "
-            "(65%, PMID 35249267); the low end is zero because the one brain-site dog needed no "
-            "dose reduction for 278 days (PMID 39761568). The width of that is the point: the "
-            "dose that was actually tolerated has no published event rate."),
+    _derived_lomustine_marrow(),
     sv.Load(Organ.HEPATIC, 0.0, 0.33, "bounded by the full dose",
             "Hepatotoxicity is lomustine's cumulative limit at full dose (PMID 14765735). The "
             "brain-site dog had a grade 2 to 3 ALT rise at day 96 that resolved on treatment."),
@@ -166,9 +178,15 @@ def lomustine_programme(n: int = 6_000, schedule: str = "weekly, every week of t
                           + rng.gauss(0.0, pm.ASSAY_NOISE_SD) + rng.gauss(0.0, pm.LINEAGE_SD))
             csf = math.exp(rng.uniform(math.log(lo), math.log(hi))) / 24.0 / pm.MEBENDAZOLE_MW * 1000
             kill += math.log(1 + csf * kp / ic50) / 3.0
-        # Lomustine's own kill rate is uncited in this model, so it is swept from nothing to the
-        # catalogue's assumed 0.10/day, scaled for the halved dose.
-        kill += rng.uniform(0.0, 0.05)
+        # Lomustine's kill rate was SWEPT FLAT from nothing to 0.05/day here until 2026-12-31,
+        # which is the generous-prior error this project's standing rule forbids, and it was
+        # generous in both directions at once: it charged a non-responding dog a kill rate, and it
+        # capped a responding one below what the measurement supports. It is now DERIVED from the
+        # only efficacy figure on this line measured in this disease in dogs -- an objective
+        # response in 46% of 59 dogs (PMID 17338159) -- with the two states drawn separately.
+        from . import target_resynthesis as trs
+        responds = rng.random() < rng.uniform(*trs.LOMUSTINE_RESPONSE_SHARE)
+        kill += trs.lomustine_kill_per_day(rng, responds)
         other = pri["other_agents_scale"].draw(rng)
         e_ok = min(_margins(PARENCHYMA, kill, 0.0, _pk.GROWTH_PER_DAY, other)) > 0
         k = rng.uniform(*sv.INTERACTION_RANGE)
