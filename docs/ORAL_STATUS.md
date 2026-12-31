@@ -12,13 +12,13 @@ Branch `project/oral`. **No pull request exists, on purpose:** the line branches
 ## CURRENT POSITION (2026-12-31, late)
 
 **THE ANSWER AS IT STANDS.** A programme of **seven agents that all exist today for a dog** clears the
-primary in **52.6 per cent of draws at stage II** and is **survivable**, binding on the jaw at 0.751 of
-a budget of 1.0, inside budget on every organ in 77.7 per cent of the space. The agents: wide excision,
+primary in **35 per cent of draws at stage II** and is **survivable**, binding on the jaw at 0.749 of a
+budget of 1.0, inside budget on every organ in 68 per cent of the space. The agents: wide excision,
 radiotherapy 6 Gy x 6, microwave hyperthermia as a radiation adjunct, the CSPG4 DNA vaccine by
 electroporation, the licensed tyrosinase DNA vaccine, caninised anti-PD-1 and caninised anti-CTLA-4.
 `oral_closure.CLOSING_PROGRAMME`.
 
-**A lung deposit is a different answer: 24.1 per cent at stage II, 10.3 per cent at stage III.** Four of
+**A lung deposit is a different answer: about 10 per cent at stage II.** Four of
 the seven agents cannot act outside the primary at all, and fifteen of nineteen dogs treated by surgery
 alone develop lung metastasis. The compartment the dog is lost from is the one this programme is
 weakest in. That asymmetry, not the headline, is the line's result.
@@ -32,9 +32,18 @@ numerator over a finite denominator is not zero risk. Pricing them cost the prog
 of the space inside budget and added two organs the line had never charged an immune agent for. It still
 passes, which is a different statement from not having checked.
 
+**WHY IT FELL FROM 52.6 TO 35.** The dog's own immune competence is now a property of the PATIENT
+rather than one escape route among thirty-nine, and all four immune agents in this programme need the
+dog's own T cells. At full competence, which is the model as it stood, the primary clears in 52.7 per
+cent; swept over a competence of 0.50 to 1.00 it clears in 35.1, and at 0.50 in 17.1. The lung moves
+21.5 to 10.4. This is the largest single correction on this line and it is the honest headline, because
+**this is a disease of a dog's eleventh year, so the patient is old by definition rather than by
+chance.** Named as a dominant unknown and swept, not chosen.
+
 **SUPERSEDED, and listed so that nothing below reads as current:** the 3 per cent clearance figure, the
-19 per cent figure before it, the 57.4 per cent figure that double-counted one kill measurement, and
-any statement that the programme's strength can be raised by adding vaccine or oral chemotherapy. The
+19 per cent figure before it, the 57.4 per cent figure that double-counted one kill measurement, the
+52.6 per cent figure that assumed a fully competent immune system, and any statement that the
+programme's strength can be raised by adding vaccine or oral chemotherapy. The
 last of those is settled: every time-derived agent on this line is capped at stopping growth, at the
 ceiling of its own ratio, so the growth-rate deficit cannot be bought from any of them at any dose.
 
@@ -425,3 +434,45 @@ compartment, which is the aimed-volume rule of Addendum 2. A beam cannot be aime
 can see. The lung's 21.5 per cent at stage II therefore rests on the systemic agents alone — the two
 vaccines and the two antibodies — and the operation, the radiation and the heat contribute exactly zero
 there.
+
+### Addendum 4, same day: the dog's own immune system is a property of the patient, not one escape of many
+
+**The fault class.** An escape is a property of the **tumour** and is charged at the cells it occupies,
+so filing a property of the **patient** as one route of thirty-nine divides it by thirty-nine, always in
+the programme's favour. Immune ageing was not even that here: it was **absent from the escape list
+entirely**, so it was charged nothing at all. It belongs in the patient model, applied wherever an
+immune mechanism is credited, which on this line means inside the clearing layer and not only in the
+margin layer.
+
+**The canine anchor.** According to PubMed, Withers and colleagues (2018, PMID 29859828,
+[DOI](https://doi.org/10.1016/j.dci.2018.05.022)) measured memory lymphocyte subsets in young against
+aged beagles: aged dogs had **decreased proliferative capacity** in both CD4+ and CD8+ T cells,
+decreased frequencies of naïve-like cells of both kinds, an increased frequency of terminal
+effector-like CD8+ cells, and raised cytokine production; the authors conclude that aged dogs show
+immunosenescence like other species. **No study in any species converts that into a fraction of a
+clinical kill**, so the fraction is swept 0.50 to 1.00 as a CEILING — 1.00 reproduces the model as it
+stood, so the sweep cannot flatter it — and named as a dominant unknown.
+
+| immune competence | primary clears | lung clears |
+|---|---|---|
+| 1.00, the model as it stood | 52.7% | 21.5% |
+| 0.75 | 35.0% | 10.6% |
+| 0.50 | 17.1% | 2.7% |
+| **swept 0.50 to 1.00** | **35.1%** | **10.4%** |
+
+**A correction inside the correction, and the first version was the flattering reading of this line's
+own source.** Checkpoint antibodies were put at half the penalty on the argument that aged dogs have
+*more* terminal effector CD8+ cells, so there is more for a checkpoint antibody to release. That reads
+the increase as capacity. A terminal effector cell is by definition poorly proliferative, and the same
+measurement reports decreased proliferative capacity in both subsets — so the rise in terminal effectors
+is the exhausted phenotype counted as a gain, and releasing a brake on a cell that cannot divide does
+not produce a kill. **Both vaccines and both antibodies now take the full penalty.** What genuinely
+takes less is a product supplied from outside: an adoptive cell therapy brings its own effectors and
+takes none, a bispecific supplies the specificity while the dog's own T cells still do the killing and
+takes half.
+
+**One dog, one immune system.** The competence is drawn **once per dog** and shared by every immune
+agent, in all three layers that credit one. Drawing it per agent would average the shortfall away, and
+it compounds with the shared-measurement fix of Addendum 1: agents working through the same effector
+share the dog's competence in that effector, so two immune agents are **less independent than the
+catalogue makes them look**.

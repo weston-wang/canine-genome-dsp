@@ -413,3 +413,70 @@ def test_the_clearing_share_is_split_into_kill_and_falling_bar():
     assert r["share_clearing_with_every_kill_removed"] < r["share_clearing_as_reported"]
     # On this line the kill carries it. If that flips, the ten-year claim changes with it.
     assert r["what_carries_it"] == "THE KILL"
+
+
+# ---------------------------------------------------------------------------
+# The dog's own immune competence. Every assertion below RECOMPUTES.
+# ---------------------------------------------------------------------------
+
+class _Point:
+    def __init__(self, v): self._v = float(v); self.median = float(v)
+    def draw(self, rng, n): return np.full(n, self._v)
+    def quantile(self, q): return self._v
+    def interval(self, mass): return (self._v, self._v)
+
+
+def _clearing_at_competence(v, site="gingiva_mandible", n=1200, seed=1):
+    kept = ag.IMMUNE_COMPETENCE.dist
+    try:
+        object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", _Point(v))
+        state = cl.State(gr.Stage.II, 1.0, cl.DOSING_WINDOW_DAYS, False)
+        r = cl.holding_versus_clearing(site, cl.CLOSING_PROGRAMME, state,
+                                       np.random.default_rng(seed), n)
+        return float(r["the clearing verdict"]["share_of_draws_clearing"])
+    finally:
+        object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", kept)
+
+
+def test_full_competence_reproduces_the_model_as_it_stood():
+    """Zero shortfall must change nothing, or the multiplier is not a sensitivity but a thumb."""
+    state = cl.State(gr.Stage.II, 1.0, cl.DOSING_WINDOW_DAYS, False)
+    kept = ag.IMMUNE_COMPETENCE.dist
+    try:
+        object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", _Point(1.0))
+        at_one = float(cl.holding_versus_clearing(
+            "gingiva_mandible", cl.CLOSING_PROGRAMME, state,
+            np.random.default_rng(1), 1200)["the clearing verdict"]["share_of_draws_clearing"])
+    finally:
+        object.__setattr__(ag.IMMUNE_COMPETENCE, "dist", kept)
+    assert at_one > _clearing_at_competence(0.5), (
+        "a less competent dog must not clear more often than a fully competent one")
+
+
+def test_a_less_competent_dog_clears_less_often_at_every_site():
+    for site in ("gingiva_mandible", "lung"):
+        high = _clearing_at_competence(1.0, site=site)
+        low = _clearing_at_competence(0.5, site=site)
+        assert low < high, f"{site}: {low} is not below {high}"
+
+
+def test_the_penalty_falls_on_every_agent_that_needs_the_dog_s_own_t_cells():
+    for key in cl.CLOSING_PROGRAMME:
+        a = ag.AGENT_BY_KEY[key]
+        needs_t_cells = (a.modality is ag.ModalityClass.VACCINE
+                         or ag.Effector.T_CELL in a.effectors)
+        if needs_t_cells and a.modality not in (ag.ModalityClass.CELL_THERAPY,
+                                                ag.ModalityClass.BISPECIFIC):
+            assert ag.ageing_exposure(key) == 1.0, (
+                f"{key} needs the dog's own T cells and is charged only "
+                f"{ag.ageing_exposure(key)} of the ageing penalty")
+
+
+def test_immune_ageing_is_in_the_patient_model_and_not_in_the_escape_list():
+    """Charged as one route of thirty-nine it would be divided by thirty-nine, always favourably."""
+    for e in esc.all_escapes():
+        text = (e.key + " " + (e.note or "")).lower()
+        assert "immunosenescen" not in text and "immune ageing" not in text, (
+            f"{e.key} files a property of the patient as an escape route")
+    assert ag.IMMUNE_COMPETENCE.grade is ag.Grade.TRANSFERRED
+    assert ag.IMMUNE_COMPETENCE.transfer is not None

@@ -564,6 +564,10 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
     cells, _threshold, diameter = burden_and_threshold(site, rng, n)
     log10_cells = np.log10(np.maximum(cells, 1.0))
     bar = bar_draws_for(state.stage, rng, n)   # PER DOG, see bar_draws_for
+    # ONE DOG, ONE IMMUNE SYSTEM. Shared by every immune agent below, because agents working through
+    # the same effector share the dog's competence in it, so two immune agents are LESS INDEPENDENT
+    # than the catalogue makes them look. Zero shortfall reproduces the model as it stood.
+    competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)
 
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
@@ -577,8 +581,9 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
             # Nothing, and NOT a fall-through to the response path below: a complete-response depth
             # is itself a measurement made in the treated lesion, so it is just as aimed as the beam.
             continue
+        competent = 1.0 - ag.ageing_exposure(a.key) * (1.0 - competence)
         if aimed is not None:
-            log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n)
+            log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n) * competent
         elif (a.responder_fraction is not None and a.kill_per_day is None
               and a.time_ratio is None and a.readout is ag.Readout.RESPONSE):
             # An agent whose only evidence is a COMPLETE RESPONSE rate carries the depth that response
@@ -641,6 +646,7 @@ def below_detection_at(site_key: str, agent_keys: tuple[str, ...], state: State,
     cells, threshold, diameter = burden_and_threshold(site, rng, n)
     log10_cells = np.log10(np.maximum(cells, 1.0))
     bar2 = bar_draws_for(state.stage, rng, n)   # PER DOG, and shared with every agent's kill
+    competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)   # ONE DOG, ONE IMMUNE SYSTEM
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
         if not a.reaches(site.compartment):
@@ -653,8 +659,9 @@ def below_detection_at(site_key: str, agent_keys: tuple[str, ...], state: State,
             # Nothing, and NOT a fall-through to the response path below: a complete-response depth
             # is itself a measurement made in the treated lesion, so it is just as aimed as the beam.
             continue
+        competent = 1.0 - ag.ageing_exposure(a.key) * (1.0 - competence)
         if aimed is not None:
-            log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n)
+            log10_cells = log10_cells - aimed.draw(rng, n) * access_at(a, site, rng, n) * competent
         elif (a.responder_fraction is not None and a.kill_per_day is None
               and a.time_ratio is None and a.readout is ag.Readout.RESPONSE):
             # An agent whose only evidence is a COMPLETE RESPONSE rate carries the depth that response
@@ -1234,12 +1241,15 @@ def growth_after_arrest(agent_keys: "tuple[str, ...]", site: st.Site, state: Sta
     Relayed from the bladder and histiocyte lines, each of which closed open rows on it.
     """
     remaining = np.array(bar, dtype=float)
+    # ONE DOG, ONE IMMUNE SYSTEM, here too: a vaccine's lengthened interval IS an immune effect, so a
+    # dog whose naive pool is depleted gets less of it. Drawn once for the dog, not per agent.
+    competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
         if a.time_ratio is None or not a.reaches(site.compartment):
             continue
         ratio = np.asarray(a.time_ratio.draw(rng, n), dtype=float)
-        reach = access_at(a, site, rng, n)
+        reach = access_at(a, site, rng, n) * (1.0 - ag.ageing_exposure(key) * (1.0 - competence))
         if site.compartment is Compartment.DISTANT:
             lo, hi = ag.distant_credit_span(a)
             if hi == 0.0:
@@ -1284,6 +1294,14 @@ def _one_rate_per_measurement(group: "tuple[str, ...]", site: st.Site, state: St
     """
     lead = ag.AGENT_BY_KEY[group[0]]
     base = kill_at(lead, site, state, rng, n, growth=bar)
+    # THE DOG'S OWN IMMUNE COMPETENCE, applied here because this is where a continuous immune kill is
+    # produced. Drawn once and applied to the group, since every agent in a group shares an effector
+    # and therefore shares the dog's competence in it. Exposure differs by what the agent must do: a
+    # vaccine has to prime a response from a naive pool that ageing depletes, a checkpoint antibody
+    # releases a brake on effectors that ageing leaves MORE numerous.
+    competence = ag.IMMUNE_COMPETENCE.dist.draw(rng, n)
+    worst_exposure = max(ag.ageing_exposure(k) for k in group)
+    base = base * (1.0 - worst_exposure * (1.0 - competence))
     if lead.responder_fraction is not None:
         # Undo the lead agent's own responder multiplier, then apply the composed one.
         with np.errstate(divide="ignore", invalid="ignore"):

@@ -2406,3 +2406,87 @@ def where_reach_and_aim_disagree() -> "tuple[str, ...]":
             if a.reaches(c) and aimed_kill_at(key, c) is None and a.total_log10_kill is not None:
                 out.append(f"{key} reaches {c.name} with no measured credit there")
     return tuple(sorted(out))
+
+
+# ---------------------------------------------------------------------------
+# The dog's own immune competence: a property of the patient, not one escape of many.
+# ---------------------------------------------------------------------------
+
+IMMUNE_COMPETENCE = ev.Input(
+    "immune_competence_of_an_eleven_year_old_dog",
+    "fraction of a young dog's effector-T-cell function available in a dog of the age this disease "
+    "presents at",
+    ev.above(0.50, 1.0), Grade.TRANSFERRED,
+    sources=("29859828",),
+    transfer=ev.Transfer(
+        from_population="young beagles, measured against aged beagles, in blood rather than in tumour",
+        differs=("age (the comparison itself)",
+                 "beagles under controlled husbandry against client-owned dogs of predisposed breeds",
+                 "peripheral blood against the tumour microenvironment",
+                 "a phenotype and a proliferation assay against a clinical kill"),
+        pushes="a blood phenotype almost certainly OVERSTATES the function available inside a tumour, "
+               "because the tumour adds its own suppression on top of whatever the dog has left",
+        direction=ev.Direction.CEILING,
+        justification="Transferred as a CEILING of 1.0, which is today's model, with mass below it. "
+                      "The measurement supports a direction and not a value: aged dogs had DECREASED "
+                      "PROLIFERATIVE CAPACITY in both CD4+ and CD8+ T cells, decreased frequencies of "
+                      "naive-like cells of both kinds, and an increased frequency of terminal "
+                      "effector-like CD8+ cells, with raised cytokine production -- the authors' "
+                      "conclusion being that aged dogs show immunosenescence like other species. No "
+                      "study converts any of that into a fraction of a clinical kill in any species, "
+                      "so the fraction is SWEPT and named as a dominant unknown rather than chosen.",
+    ),
+    note="flag=1.0 as a CEILING, so zero effect reproduces the model as it stood and the sweep cannot "
+         "flatter it. WHY THIS IS NOT AN ESCAPE ROUTE, which is where another line of this project had "
+         "it: an escape is a property of the TUMOUR and is charged at the cells it occupies, so filing "
+         "a property of the PATIENT as one route of thirty-nine divides it by thirty-nine, always in "
+         "the programme's favour. This weakens every immune agent in the same dog at once. It matters "
+         "more here than on most lines for a reason the case statement already gives: this is a "
+         "disease of a dog's eleventh year, so the patient is old BY DEFINITION, not by chance.",
+)
+
+#: How hard each immune mechanism is hit. The mechanism is the reason, not a judgement.
+#:
+#: CORRECTED, AND THE FIRST VERSION WAS THE FLATTERING READING OF THIS LINE'S OWN SOURCE. A checkpoint
+#: antibody was put at half the penalty on the argument that aged dogs have MORE terminal effector
+#: CD8+ cells, not fewer, so there is more for it to release. That reads the increase as capacity. A
+#: terminal effector cell is by definition poorly proliferative, and the same canine measurement
+#: reports DECREASED PROLIFERATIVE CAPACITY in both CD4+ and CD8+ T cells -- so the rise in terminal
+#: effectors is the exhausted phenotype being counted as a gain. Releasing a brake on a cell that
+#: cannot divide does not produce a kill. Both now take the full penalty.
+#:
+#: What genuinely takes less: a product SUPPLIED FROM OUTSIDE. An adoptive cell therapy brings its own
+#: effectors, so the dog's pool does not limit it; a bispecific supplies the specificity but the dog's
+#: own T cells still have to do the killing, so it takes half.
+HOW_HARD_AGEING_HITS: "dict[str, float]" = {
+    "needs-the-dog-s-own-t-cells": 1.0,
+    "supplies-specificity-but-not-the-effector": 0.5,
+    "supplies-the-effector-itself": 0.0,
+}
+
+
+def ageing_exposure(key: str) -> float:
+    """How much of the competence shortfall this agent carries, by what it has to do."""
+    a = AGENT_BY_KEY[key]
+    if a.modality is ModalityClass.CELL_THERAPY:
+        return HOW_HARD_AGEING_HITS["supplies-the-effector-itself"]
+    if a.modality is ModalityClass.BISPECIFIC:
+        return HOW_HARD_AGEING_HITS["supplies-specificity-but-not-the-effector"]
+    if (a.modality is ModalityClass.VACCINE
+            or Effector.T_CELL in a.effectors or Effector.NK in a.effectors):
+        return HOW_HARD_AGEING_HITS["needs-the-dog-s-own-t-cells"]
+    return 0.0
+
+
+def competence_multiplier(key: str, rng, n: int) -> "np.ndarray":
+    """The factor this agent's contribution is multiplied by, drawn ONCE per dog.
+
+    Agents sharing an effector share the dog, so the draw is made by the caller and passed in where
+    several agents are scored together; this function is the per-agent exposure applied to it.
+    """
+    c = IMMUNE_COMPETENCE.dist.draw(rng, n)
+    return 1.0 - ageing_exposure(key) * (1.0 - c)
+
+
+def agents_weakened_by_the_dog_s_own_immune_system() -> "tuple[str, ...]":
+    return tuple(sorted(a.key for a in all_agents() if ageing_exposure(a.key) > 0.0))
