@@ -297,6 +297,20 @@ _harm("intravesical_mitomycin", "marrow", 2, 13, EventKind.GRADE3PLUS_DOG, "abbo
       "severe marrow suppression from systemic absorption of an instilled drug")
 _harm("intravesical_mitomycin", "bladder and urethra", 1, 13, EventKind.NO_COUNT, "abbo2010", None,
       "local toxicosis is what set the maximum tolerated dose; no graded count given")
+# THE HARM THAT WAS NEVER SOUGHT. This agent carried a kill of 0.0035/day -- a third of the best
+# systemic rate in the catalogue -- and NO harm entry at all, so the gates charged it nothing and it
+# competed in the programme search for free. The figure was never missing: it is in the SAME PAPER
+# as the kill, whose whole design is a dose escalation, and whose stated result is that the maximum
+# tolerated dose is 0.25 mg/kg weekly WITH NEUTROPENIA ABOVE IT. The dose that earned the five
+# partial remissions is that maximum tolerated dose, so the agent is charged at it, on the organ the
+# trial named. The sibling conjugate on the same address already carried exactly this entry, which
+# is how the hole was visible at all: same address, same dog-specific marrow cost, one of the two
+# charged nothing. Canine neutrophils carry the folate receptor, so the marrow is where this address
+# bites in the dog and not in the mouse.
+_harm("folate_vinblastine", "marrow", 1, 6, EventKind.GRADE3PLUS_DOG, "dhawan2013", None,
+      "low white cells is the dose-limiting toxicity named by the trial that also reports this "
+      "agent's remissions; charged at the 1-of-6 the 3+3 escalation implies at its own maximum "
+      "tolerated dose, because the responses were seen AT that dose")
 _harm("folate_tubulysin", "marrow", 0, 28, EventKind.GRADE3PLUS_DOG, "szigetvari2018", None,
       "at the maximum tolerated dose; serious low white cells and gut events appeared ABOVE it")
 _harm("azacitidine", "marrow", 6, 9, EventKind.GRADE3PLUS_DOG, "hahn2012", None,

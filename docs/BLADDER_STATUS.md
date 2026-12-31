@@ -101,6 +101,52 @@ The one step toward a distant claim in the whole record: the anti-CCR4 antibody 
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
 
+### B.11 An agent charged nothing at all, because no harm figure was ever sought
+
+Two mechanical checks run from the other lines, both of which found something.
+
+**The addressed conjugate was free.** `folate_vinblastine` carried a kill of 0.0035/day, a third of
+the best systemic rate in the catalogue, and **no harm entry at all** -- so every gate charged it
+zero and it competed in the 4,500-programme search for nothing. The figure was never missing. It is
+in the **same paper as the kill**, whose entire design is a dose escalation, and whose stated result
+is that the maximum tolerated dose is 0.25 mg/kg weekly **with neutropenia above it**; the five
+partial remissions were seen at that dose. Charged at the 1-of-6 its own 3+3 escalation implies, on
+the organ the trial named, the agent's marrow load is **0.419 over its own 120-day course against a
+0.33 budget**: it does not fit at full dose, and was affordable only while it was free.
+
+The hole was visible only because the **sibling conjugate on the same address already carried
+exactly this entry** -- same address, same dog-specific marrow cost (canine neutrophils carry the
+folate receptor, which is why this address bites the marrow in the dog and not in the mouse), and
+one of the two charged nothing.
+
+This is the exact complement of B.8. There a well-measured agent was charged a **class assumption**
+and wrongly excluded; here an unmeasured one was charged **nothing** and wrongly included. Both are
+the harm side being filled in by default rather than by source, and the default runs in whichever
+direction the gap happens to point. A test now walks every agent carrying a kill and fails where it
+carries no harm, with radiation's dose-response path named explicitly rather than read as absent.
+
+**Three tables held days per agent and disagreed by up to 2.09x** (sorafenib 365 against 175). They
+are genuinely three quantities -- an intended course length, a trial's measured exposure, and an
+outcome anchor -- so the disagreement is not itself the fault. The fault it could hide is charging
+kill over one span and harm over another, so the test now asserts `course_days()` caps the intended
+length at the measured anchor for every agent in the reported programme.
+
+**The reported verdict is unchanged**, because this agent is not in it: 431 of 442 closed, worst
+organ 0.1455, net +0.0078 at day 30, 2.30 logs removed against 8.04 needed.
+
+### The halved-credit test, re-read after B.10
+
+The distant discount was this line's biggest cross-line finding, and B.10 changes what it shows.
+Halving the credit given to a kill measured at the primary now takes the verdict from **431 to 423**
+of 442, and quarter credit to 393. It used to take every distant site to **zero**.
+
+The reason is the one B.10 names. The old split was total because the best systemic agent sat two
+per cent above the growth bar, so any discount at all tipped it: the sum was balanced on one agent's
+eyelash. With the backbone's own measured 0.0086/day in the sum, it is not. The finding that a
+primary-measured kill credited at a distant deposit is load-bearing still stands and is still worth
+running on every line, but on this line it is no longer the thing the verdict hangs on. The
+superseded assertion is kept in the body of the test that used to make it.
+
 ### B.10 The growth bar's cohort, and the 0.0086 a day that was credited to nobody
 
 The check asked for was whether screening-detected and symptomatic disease carry the same growth

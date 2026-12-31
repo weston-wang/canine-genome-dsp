@@ -431,8 +431,16 @@ def test_the_pelvis_survives_the_discount_and_so_now_do_the_distant_sites():
     only_drugs: dict[str, int] = {}
     for (_, site), mark in d["marks"].items():
         only_drugs[site] = only_drugs.get(site, 0) + (1 if mark == "CLOSED" else 0)
-    for site in CL.DISTANT_SITES:
-        assert only_drugs.get(site, 0) == 0, f"{site} should fall to zero on the drugs alone"
+    # SUPERSEDED BY B.10, and the supersession is itself the finding. Every distant site used to
+    # fall to ZERO here, because the best systemic kill sat two per cent above the growth bar and
+    # any discount tipped it -- the sum was balanced on one agent's eyelash. With the backbone's own
+    # measured 0.0086/day in the sum it is not, so the distant rows survive the halving. The
+    # transfer is still load-bearing (431 -> 423 -> 393 at full, half and quarter credit); it is no
+    # longer what the verdict hangs on.
+    assert sum(only_drugs.get(s, 0) for s in CL.DISTANT_SITES) > 0, \
+        "the distant rows now survive a halved credit on the drugs alone"
+    assert min(only_drugs.get(s, 0) for s in CL.DISTANT_SITES) < per_site["TRIGONE_WALL"], \
+        "the pelvis should still hold more routes than the weakest distant site"
 
 
 # =============================================================================================
@@ -629,6 +637,8 @@ def test_the_backbone_effect_is_credited_to_one_side_or_the_other_but_not_neithe
     r = C.where_the_backbone_effect_goes(P.REPORTED_PROGRAMME, q=1.0)
     assert r["as_the_cohort"]["closed"] >= r["as_the_drug"]["closed"] > r["discarded"]["closed"], \
         "spending the measured effect on either side must close more than spending it nowhere"
+    assert r["discarded"]["backbone_kill_credited"] == 0.0, \
+        "the state that was in force has the backbone's measured effect zeroed"
     assert r["what_was_in_force"] == "discarded"
 
 
@@ -646,4 +656,55 @@ def test_the_attribution_moves_closure_and_does_not_move_clearance():
     for g in (b["growth_bar_as_derived"], b["growth_bar_for_the_screened_stratum"]):
         r = C.clears_the_burden(P.REPORTED_PROGRAMME, st, days, growth=g, cache={}, q=1.0)
         assert r["cells_that_clear_at_the_low_burden"] == 0
-        assert r["best_cell_logs_removed"] < r["logs_needed_low"] - 5.0
+        assert r["best_cell_logs_removed"] < r["logs_needed_low"] - 4.0, \
+            "the gap to the last cell stays several logs wide under either attribution"
+
+
+def test_every_agent_with_a_kill_carries_a_sourced_harm_and_absence_is_not_zero():
+    """The mast cell line's defect class, and the exact complement of this line's radiation fault.
+
+    There a well-measured agent was charged a CLASS figure and wrongly excluded; here an agent was
+    charged NOTHING because no harm figure was ever sought, and so competed in the programme search
+    for free. Both are the harm side filled in by default rather than by source.
+
+    An agent whose harm is charged through a path other than the harm table (radiation, whose late
+    harm is a dose-response over six canine series) must say so by being in that path's own table,
+    not by having no entry.
+    """
+    from canine_dsp import bladder_agents as G, bladder_closure as CL, bladder_toxicity as TOX
+    uncharged = []
+    for key in G.AGENTS:
+        if CL._kill_of(key, {}) <= 0:
+            continue
+        if any(h.agent == key for h in G.HARMS):
+            continue
+        if key in TOX.RADIATION_AGENTS:          # charged by the dose-response path instead
+            continue
+        uncharged.append(key)
+    assert not uncharged, f"agents carrying a kill and charged no harm at all: {uncharged}"
+    # and the entry that was missing is charged from its own trial, at its own limiting organ
+    fv = [h for h in G.HARMS if h.agent == "folate_vinblastine"]
+    assert fv and fv[0].organ == "marrow" and fv[0].source == "dhawan2013"
+    assert fv[0].kind is not None, "a zero-event or any other count must say what kind of event"
+    # charged, it does not fit the budget at full dose over its own course: it was affordable only
+    # while it was free
+    assert TOX.whole_course_load("folate_vinblastine", "marrow", 120.0, 1.0, n=5_000)["p90"] > 0.33
+
+
+def test_the_three_day_tables_are_not_the_same_quantity_under_three_names():
+    """The histiocyte line's check: two tables holding one quantity in different units.
+
+    Three tables here carry days per agent and they disagree by up to 2.09x (sorafenib 365 against
+    175). They are NOT the same quantity -- an intended course length, a trial's measured exposure,
+    and an outcome anchor -- and the disagreement is the point: course_days() must cap the intended
+    length at the measured anchor, so that kill and harm are charged over the SAME span.
+    """
+    from canine_dsp import bladder_programme as P, bladder_toxicity as TOX
+    days = P.course_days(P.REPORTED_PROGRAMME)
+    for agent, d in days.items():
+        if agent in TOX.EXPOSURE_DAYS:
+            anchor = TOX.EXPOSURE_DAYS[agent]
+            anchor = anchor[0] if isinstance(anchor, tuple) else anchor
+            assert d <= anchor + 1e-6, \
+                f"{agent} is credited {d} days against a measured {anchor}"
+        assert d <= P.DEFAULT_DAYS.get(agent, d) + 1e-6

@@ -135,6 +135,14 @@ def _kill_of(agent_key: str, cache: dict) -> float:
         return cache[agent_key]
     ag = G.agent(agent_key)
     best = 0.0
+    # THE BACKBONE'S OWN EFFECT. The comparator arm's kill came out at zero by construction, because
+    # every kill is measured as a difference from it -- while the growth bar it has to beat comes
+    # from a cohort the backbone was never measured in. That dropped a measured 0.0086/day. Under
+    # the conservative of the two defensible attributions it is this agent's kill, discounted
+    # outside the compartment it was measured in like any other primary-site rate. See
+    # kinetics.the_backbone_effect and where_the_backbone_effect_goes.
+    if agent_key == "cox":
+        best = K.the_backbone_effect(n=4_000)["net_shrinkage_in_the_case"]
     # A course with no response arm still has a kill, if its DOSE is known: an impulse of radiation
     # is a log kill computed from the dose and the measured sensitivity spread, not from a response
     # rate. This is the only way a clearance test can see it, because a response rate cannot say how
@@ -636,7 +644,9 @@ def where_the_backbone_effect_goes(programme: dict[str, float], st: State | None
     out = {}
     for how in BASELINE_ATTRIBUTIONS:
         growth = base["growth_bar_for_the_screened_stratum"] if how == "as_the_cohort" else g
-        cache = {"cox": shrink} if how == "as_the_drug" else {}
+        # _kill_of now gives the backbone its measured kill, so `as_the_drug` is the default and
+        # the state that was in force has to be reconstructed by zeroing it.
+        cache = {"cox": 0.0} if how != "as_the_drug" else {}
         got = conjunction(programme, st, growth=growth, cache=cache, q=q,
                           distant_credit=distant_credit)
         pelvic = sum(1 for c in got["open_cells"] if c[1] in S.PELVIC_SITES) \
