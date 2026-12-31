@@ -1412,3 +1412,44 @@ decline the persistence failure at the sanctuary while charging it in the blood,
 rather than inheriting this pass.
 
 230 blood tests pass.
+
+## B.23 Grading a caveat over the whole model instead of over one programme
+
+`caveat_consumption()` grades a caveat by recomputing a programme. That leaves open whether
+admitting the quantity would let a **different** programme be selected, so its grade is partly a
+fact about the enumeration — which this line proved on itself within the hour. The arrest figure
+read INERT while the probe scored only the backbone, which contains no arresting agent, and
+LOAD-BEARING the moment the probe also read a programme that contains one. Neither grade was wrong
+about its programme, and neither was a fact about the figure.
+
+The repair is not to score more programmes. `caveat_reach()` asks whether the quantity can be
+non-zero **anywhere**, over the finite set of cells every verdict on this line is assembled from:
+each agent's kill at each stratum and compartment, each one-off clearance, each arrest, each
+organ's load under each programme, each episode's death — **129 cells**. A programme is a selection
+over those cells, so a quantity that moves no cell can move no programme, and that closes the whole
+search space at once where an enumeration over programmes never can.
+
+| caveat | cells it can move |
+|---|---|
+| the arresting agent's share of growth | **1** — its own agent's arrest value |
+| the enzyme's increment over the backbone | **0** |
+| doxorubicin heart failure | 5 |
+| tumour lysis on the enzyme | 3 |
+| the dog's own immune competence | 15, every one a kill by an agent that asks the dog for an effector |
+
+So the arrest figure is load-bearing **structurally**, independent of which programme is scored, and
+the enzyme increment is **structurally inert** — a proof over the space rather than over the
+programmes that happened to be scored, and exactly the item `failing()` reports. `structurally_inert()`
+is the stronger statement; `the_inert_caveats()` is kept as the weaker one and labelled as such.
+
+**A stale denominator fixed in passing.** The transplant episode's own record still read "the
+first-remission group's rule-of-three bound, **3 of 9**" and the warning beside it still argued that
+nine was the right denominator, while the ledger has held **3 of 10 = 0.300** since B.20. That is
+the stated-versus-consumed defect in live prose: nine is the paper's own 8-of-9 denominator, reached
+by removing the dog who died after discharge, which is the circularity this line had already
+rejected one step further on. Both passages now state the settled reading — fifteen grafted, five
+relapsed beforehand, both deaths among those five, so **ten** grafted in first remission — with
+3 of 13 = 0.231 and the inadmissible 3 of 9 = 0.333 kept beside it, and a test pins the prose to the
+number the code uses.
+
+233 blood tests pass.

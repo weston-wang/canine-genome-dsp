@@ -109,8 +109,11 @@ EPISODES = (
     Episode("death from the transplant itself",
             "death_from_the_transplant_itself", None, ("allogeneic_graft",),
             "Both deaths in the transplant series were in dogs NOT in remission at transplant, and "
-            "the figure used is the first-remission group's own rule-of-three bound, 3 of 9, "
-            "which is WORSE than the whole series' 2 of 15."),
+            "the figure used is the first-remission group's own zero-event bound over the TEN "
+            "dogs the paper reports as not having relapsed, 3 of 10 = 0.300, which is WORSE "
+            "than the whole series' 2 of 15. NOT 3 of 9: nine is the paper's own 8-of-9 "
+            "denominator, which removes the dog who died after discharge, and defining the "
+            "group by removing an event is the same circularity one step further on."),
     Episode("death from the tumour coming apart",
             "death_from_the_tumour_breakdown_or_clotting_asparaginase_alias", None,
             ("asparaginase_peg",),
@@ -456,12 +459,17 @@ def which_reading_of_the_transplant_death_lets_anything_pass() -> dict:
                 "ceiling is not a rejection. The cohort is the limit here, not the arithmetic: "
                 "ten dogs, read retrospectively across four hospitals, B-lineage only.",
             "AND A WARNING ABOUT THE DENOMINATOR":
-                "This is where a sibling line reached 3 of 13. THE CONDITIONED COHORT IS NOT THE "
-                "15 MINUS THE 2 WHO DIED. Removing the dogs who died in order to define the group "
-                "defines the denominator by removing the events, which guarantees zero events and "
-                "understates the ceiling -- it is circular. The right denominator is the number "
-                "actually grafted in first remission, which this series reports as NINE: the same "
-                "nine of whom eight were alive past four years. That gives 3 of 9 = 0.333, not 3 "
-                "of 13 = 0.231, which is why this line's figure is the harsher of the two.",
+                "This is where a sibling line reached 3 of 13, and where this line twice got it "
+                "wrong in the other direction. THE CONDITIONED COHORT IS NOT THE 15 MINUS THE 2 "
+                "WHO DIED: defining the denominator by removing the events guarantees zero events "
+                "and understates the ceiling, which is circular. BUT IT IS NOT NINE EITHER, which "
+                "was this line's own answer and is the same circularity one step further on -- "
+                "nine is the paper's 8-of-9 denominator, reached by removing the dog who died "
+                "after discharge. Read from the paper, FIFTEEN dogs were grafted, FIVE had "
+                "relapsed beforehand and BOTH deaths were among those five, so the group actually "
+                "grafted in first remission is TEN. That gives 3 of 10 = 0.300 as the zero-event "
+                "ceiling, against 3 of 13 = 0.231 and the inadmissible 3 of 9 = 0.333. Counting "
+                "the post-discharge death as a treatment death instead gives a point estimate of "
+                "1 in 10, and THE TWO DEFENSIBLE READINGS DISAGREE ON THIS GATE.",
             "and the other gate": "it fails the organ budget too, marrow 0.733 against one in "
                                   "three, which no reading of the mortality touches."}

@@ -129,3 +129,49 @@ def test_an_inert_input_is_registered_with_the_numbers_that_prove_it():
         assert len(out[field]) == 4, "all four strata must be shown, not a summary of them"
     assert "decoration" in out["second half -- WHAT IS DECORATIVE"]
     assert "lineage-agnostic" in out["first half -- WHAT THIS IS NOT"]
+
+
+def test_a_caveat_is_graded_over_every_cell_and_not_over_one_programme():
+    """THE STRUCTURAL FORM, taken from a sibling line and better than this line's own probe.
+
+    `caveat_consumption()` grades by recomputing a programme, which leaves open whether admitting
+    the quantity lets a DIFFERENT programme be selected -- so its grade is partly a fact about the
+    enumeration, as this line proved on itself: the arrest figure read INERT while the probe scored
+    only the backbone and LOAD-BEARING once it also read a programme containing an arresting agent.
+
+    `caveat_reach()` asks instead whether the quantity can be non-zero ANYWHERE, over the finite
+    set of cells every verdict is assembled from. A programme is a selection over those cells, so a
+    quantity that moves no cell can move no programme, and that closes the whole search space at
+    once."""
+    reach = {c["key"]: c for c in SA.caveat_reach()}
+    assert all(c["cells in the whole model"] > 100 for c in reach.values())
+    # the arrest figure is load-bearing STRUCTURALLY, not because of which programme was scored
+    assert reach["arrest_share_of_growth_kinase_inhibitor"]["cells this quantity can move"] == 1
+    # the enzyme increment moves NOTHING ANYWHERE: a proof over the space, not over a programme
+    assert reach["increment_from_the_enzyme_over_the_backbone"][
+        "cells this quantity can move"] == 0
+    assert [c["key"] for c in SA.structurally_inert()] == [
+        "increment_from_the_enzyme_over_the_backbone"]
+    # and that is exactly the item failing() reports, so the loop closes on the stronger evidence
+    assert any("asparagine-depleting enzyme" in i.key for i in SA.failing())
+
+
+def test_the_immune_competence_term_reaches_the_cells_it_claims_to():
+    """Fifteen cells, every one a kill by an agent that asks the dog for an effector, and none
+    belonging to a cytotoxic."""
+    reach = {c["key"]: c for c in SA.caveat_reach()}["immune_competence_fraction"]
+    assert reach["cells this quantity can move"] == 15
+    from canine_dsp.blood_immune_competence import CHARGES
+    charged = {c.agent for c in CHARGES if c.share_of_the_penalty > 0.0}
+    for cell in reach["the cells it moves"]:
+        assert cell[0] == "kill" and cell[1] in charged, cell
+
+
+def test_the_transplant_denominator_in_the_prose_is_the_one_the_code_uses():
+    """A stale denominator in a live record is this project's stated-versus-consumed defect. The
+    settled reading is TEN dogs grafted in first remission, so a zero-event ceiling of 3 of 10."""
+    from canine_dsp import blood_mortality as M
+    episode = next(e for e in M.EPISODES if e.key == "death_from_the_transplant_itself")
+    assert "3 of 10" in episode.why
+    assert LEDGER.for_a_verdict("death_from_the_transplant_itself") == 0.300
+    assert LEDGER.value("transplant_cohort_grafted_in_first_remission") == 10.0

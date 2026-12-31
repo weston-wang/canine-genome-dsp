@@ -322,3 +322,100 @@ def are_the_four_strata_actually_tested() -> dict:
             "across the four strata rather than fitted per stratum, and it is also why no closure "
             "on this line may be claimed from a stratified reading alone.",
     }
+
+
+CAVEATS = (
+    ("arrest_share_of_growth_kinase_inhibitor",
+     "an arresting agent cannot contribute to going below one cell"),
+    ("increment_from_the_enzyme_over_the_backbone",
+     "the enzyme's measured increment is capped at the detectable bound"),
+    ("heart_failure_doxorubicin",
+     "the harm is 15.4% in predisposed breeds against 3.0% in others"),
+    ("clinical_tumour_lysis_on_the_enzyme",
+     "tumour lysis injures the kidney and was carried only as a death"),
+    ("immune_competence_fraction",
+     "every agent that asks the dog for an effector is worth only what that dog's effectors "
+     "can still do"),
+)
+
+
+def caveat_reach() -> tuple:
+    """WHETHER A CAVEAT CAN MOVE ANYTHING ANYWHERE, which is a different and better question than
+    whether it moved something in the programme that happened to be scored.
+
+    THE ARGUMENT, which came from a sibling line and is right. `caveat_consumption()` grades by
+    recomputing a programme. That leaves open whether admitting the quantity lets a DIFFERENT
+    programme be selected, so a grade from it is partly a fact about the enumeration -- which this
+    line proved on itself within the hour: the arrest figure read INERT while the probe scored only
+    the backbone, which contains no arresting agent, and LOAD-BEARING the moment the probe also
+    read a programme that contains one. Neither grade was wrong about its programme and neither was
+    a fact about the figure.
+
+    The repair is not to score more programmes. It is to ask whether the quantity can be non-zero
+    ANYWHERE, over the finite set of cells every verdict is assembled from: each agent's kill at
+    each stratum and compartment, each organ's load, each episode's death. A programme is a
+    selection over those cells, so a quantity that moves no cell can move no programme, and that
+    closes the whole search space at once where an enumeration over programmes never can.
+    """
+    from .blood_ledger import LEDGER as L
+    from . import blood_mortality as M
+    from . import blood_routes as R
+    from . import blood_toxicity as T
+    from .blood_catalogue import CATALOGUE
+    from .core.blood_regimen import Effect, Regimen, Stratum
+
+    def every_cell():
+        """Every number any verdict on this line is assembled from."""
+        cells = {}
+        for agent in CATALOGUE:
+            for stratum in Stratum:
+                if not agent.applies_in(stratum):
+                    continue
+                displayed = __import__(
+                    "canine_dsp.blood_catalogue", fromlist=["displayed_antigens"]
+                ).displayed_antigens(stratum)
+                one = Regimen("one agent", (agent,))
+                for compartment in agent.access:
+                    cells[("kill", agent.key, stratum.name, compartment.name)] = \
+                        one.kill_against(frozenset(), stratum, compartment,
+                                         L.for_a_verdict, displayed)
+                if agent.effect is Effect.ONE_OFF_CLEARANCE:
+                    cells[("clearance", agent.key)] = L.for_a_verdict(agent.clearance_key)
+                if agent.effect is Effect.ARREST:
+                    cells[("arrest", agent.key)] = L.for_a_verdict(agent.arrest_key)
+        for programme in R.PROGRAMMES:
+            for organ, load, _items in T.heaviest_organ(programme):
+                cells[("load", programme.name, organ.name)] = load
+        for episode in M.EPISODES:
+            cells[("death", episode.key)] = L.for_a_verdict(episode.key)
+        return cells
+
+    base = every_cell()
+    out = []
+    real = L.for_a_verdict
+    for key, caveat in CAVEATS:
+        entry = L.entry(key)
+        try:
+            L.for_a_verdict = lambda k: (L.value(k) if k == key else real(k))  # type: ignore
+            moved = every_cell()
+        finally:
+            L.for_a_verdict = real  # type: ignore
+        differing = sorted(c for c in base if base[c] != moved.get(c))
+        out.append({
+            "caveat": caveat, "key": key, "grade": entry.kind.name,
+            "cells in the whole model": len(base),
+            "cells this quantity can move": len(differing),
+            "CAN IT MOVE ANYTHING ANYWHERE": bool(differing),
+            # NOT TRUNCATED. `differing` is sorted, so cutting it to a fixed width would
+            # keep the alphabetically first cells and silently drop the rest -- this
+            # project's own lesson that a fixed-width cut of a structured record is biased
+            # by construction rather than merely lossy.
+            "the cells it moves": tuple(differing),
+        })
+    return tuple(out)
+
+
+def structurally_inert() -> tuple:
+    """A caveat that cannot move ANY cell in the model. Stronger than `the_inert_caveats()`, which
+    can only say that a caveat moved nothing in the programmes it scored."""
+    return tuple(c for c in caveat_reach() if not c["CAN IT MOVE ANYTHING ANYWHERE"])
