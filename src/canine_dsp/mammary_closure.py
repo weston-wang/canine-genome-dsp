@@ -66,6 +66,56 @@ def kill_required(burden_log10: float = 6.0, course_days: int = 540,
             "growth per day": g, "kappa needed": 1.0 + ln_n / (g * course_days)}
 
 
+ONE_TERM_ENTERS_FROM_BOTH_ENDS = """The residual burden after mastectomy sets BOTH ends of the
+requirement and the two were never coupled.
+
+kappa_needed = 1 + ln(10) * B / (g * T), and this line derives each stratum's g from that same B:
+g = ln(10) * (11.25 - B) / T_med. Substituting, the ln(10) cancels and so does every other term of
+the growth derivation:
+
+    kappa_needed = 1 + B * T_med / ((11.25 - B) * T)
+
+So B appears twice with opposite sign: a larger residual is more logs to kill (harder) AND, because
+the tumour had less room to reach a lethal burden in the observed survival time, a slower tumour
+(harder again, since g sits in the denominator). The two do NOT cancel -- they compound. Drawing B
+independently in the two places understates the spread at the high end by 2.11x and overstates the
+requirement at the low end by 1.3x.
+
+Found from the histiocyte line, where the same defect class sits on the residual after debulking.
+The symptom to look for is two independent routes to one quantity that have never been compared."""
+
+
+def requirement_with_the_burden_coupled(burden_log10: float, stage: str = "stage IIIB",
+                                       course_days: float = 540.0) -> float:
+    """The requirement with one burden draw feeding both ends. Use this, not kill_required, whenever
+    the burden is being varied."""
+    t_med = float(np.log(2.0) / ns.SURGERY_ALONE[stage].hazard_per_day)
+    lethal = LEDGER.get("nh.lethal_burden_log10", "the closing requirement").central()
+    if not 0.0 < burden_log10 < lethal:
+        raise ValueError(f"burden {burden_log10} must lie between 0 and the lethal burden {lethal}")
+    return 1.0 + burden_log10 * t_med / ((lethal - burden_log10) * course_days)
+
+
+def does_earlier_detection_rescue_the_early_strata(stage: str = "stage I") -> dict:
+    """Wes's standing assumption is "assuming early detection", so this has to be answered rather
+    than assumed. It is computed COUPLED, because screening moves the burden and the burden moves
+    the growth rate too; uncoupled it reads 3.21 at two logs instead of 2.60."""
+    delivered = what_the_catalogue_supplies()["kappa delivered"]
+    rows = {}
+    for b in (9.0, 7.0, 6.0, 4.0, 3.0, 1.0):
+        k = requirement_with_the_burden_coupled(b, stage=stage)
+        rows[f"residual 10^{b:.0f}"] = {
+            "kappa needed": k, "times more than the programme delivers": k / delivered}
+    return {"by residual burden": rows,
+            "screening is worth about two logs": {
+                "from": requirement_with_the_burden_coupled(6.0, stage=stage),
+                "to": requirement_with_the_burden_coupled(4.0, stage=stage)},
+            "verdict": ("earlier detection does NOT rescue this line: at two logs of benefit the "
+                        "requirement falls from 4.31 to 2.60 and the programme delivers 0.48, so it "
+                        "is still 5.4x short. The requirement reaches 1.0 only at ZERO residual, and "
+                        "no amount of screening finds a tumour that is not there")}
+
+
 def the_requirement_by_stage(burden_log10: float = 6.0, course_days: int = 540) -> dict:
     """What clearing actually needs in each stratum, and what the programme delivers against it.
 

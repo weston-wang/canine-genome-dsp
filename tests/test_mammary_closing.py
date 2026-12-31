@@ -110,9 +110,21 @@ def test_the_curves_are_fitted_to_this_cohorts_own_numbers():
         assert 0.0 <= f.cure_fraction < 1.0
         assert f.hazard_per_day > 0
         assert f.fitted_to, f"{stage} has no record of what it was fitted to"
-    # the early strata admit no cure fraction and the row must say so rather than invent one
-    assert ns.SURGERY_ALONE["stage I"].cure_fraction == 0.0
-    assert "ADMITS NO CURE FRACTION" in ns.SURGERY_ALONE["stage I"].fitted_to
+    # THE FIT MUST REPRODUCE EACH STRATUM'S OWN TWO PUBLISHED POINTS. The first version of this
+    # test asserted the opposite -- that stage I admits NO cure fraction -- because the fitter handed
+    # a residual that is positive at both ends to a root-finder needing a sign change, caught the
+    # exception, and recorded the failure as a fact about the disease. Stage I admits pi = 0.0625 and
+    # stage II pi = 0.3604. The test is now the published numbers themselves, which cannot be
+    # satisfied by an exception handler.
+    for stage, s1, med in (("stage I", 0.86, 1720), ("stage II", 0.76, 1181)):
+        f = ns.SURGERY_ALONE[stage]
+        assert f.cure_fraction > 0.0, f"{stage}: a plateau exists and the fit must find it"
+        assert abs(float(f.cancer_survival(365)) - s1) < 0.01, f"{stage}: one-year point"
+        hit = next(d for d in range(1, 6000) if float(f.cancer_survival(d)) <= 0.5)
+        assert abs(hit - med) < 10, f"{stage}: median {hit} vs published {med}"
+    # stage IIIA genuinely admits no plateau, and the row says so as a statement about fit QUALITY
+    assert ns.SURGERY_ALONE["stage IIIA"].cure_fraction == 0.0
+    assert "ADMIT NO NON-NEGATIVE PLATEAU" in ns.SURGERY_ALONE["stage IIIA"].fitted_to
 
 
 def test_harm_landing_on_dogs_who_never_needed_it_falls_as_the_stage_rises():

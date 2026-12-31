@@ -62,43 +62,81 @@ class SurgeryAlone:
 def _fit(stage: str) -> SurgeryAlone:
     """Fit pi and lambda to this stratum's two cancer-specific measurements.
 
-    WHAT THE FIT FOUND, AND IT MATTERS MORE THAN THE FIT. In the three early strata the two
-    published numbers admit NO cure fraction at all: a curve with 86% of stage I dogs alive and
-    cancer-free at one year and a median cancer-specific survival of 1,720 days is a slow
-    exponential, not a plateau. Forcing a cure fraction on it would be inventing one. So those
-    strata are fitted at pi = 0 and the reason is recorded on the row -- which changes the shape
-    of this line's central argument for the better: in the early strata an adjuvant's harm lands
-    not on dogs that were cured, but on dogs whose cancer was never going to reach them in the
-    life they had left. That is a competing-risk statement, computed below from the same cohort's
-    own two curves, and it rests on measurements rather than on a fitted plateau.
+    THE FIRST VERSION OF THIS FUNCTION REPORTED A SOLVER LIMITATION AS A FACT ABOUT THE DISEASE.
+    It handed the residual to `brentq`, which requires a sign change across the bracket. For stage
+    II the residual is POSITIVE AT BOTH ENDS with its root in the middle (+0.50 at the slow end,
+    +0.26 at the fast end, dipping through zero at lambda = 0.00129), so brentq raised, the except
+    branch caught it, and the stratum was recorded as admitting NO CURE FRACTION -- with a written
+    explanation of what that meant for the biology. It admits one: pi = 0.36. Stage I likewise
+    admits pi = 0.0625, not zero.
+
+    Two entries of this line's record were built on that artefact in opposite directions, and both
+    were wrong. The growth rate this line derived per stratum from ln2/lambda used the broken
+    lambdas; the superseded single rate's own note objected that a low stage's long median is a
+    cure-fraction effect rather than a slower tumour, and that note was right about the mechanism
+    while the fit it relied on was hiding the cure fraction it named.
+
+    So the search is now over lambda by scan and refine, which does not need a sign change, and a
+    stratum is recorded as admitting no plateau only when the best achievable residual is still
+    large -- a statement about the fit's quality, not about which exception was raised.
     """
     s1 = 1.0 - LEDGER.get(f"nh.cancer_death_1y.{_tag(stage)}", "net survival").central()
     key = f"nh.median_css_days.{_tag(stage)}"
     if key in LEDGER.keys():
         med = LEDGER.get(key, "net survival").central()
 
-        def f(lam: float) -> float:
-            pi = (s1 - np.exp(-lam * 365)) / (1 - np.exp(-lam * 365))
-            pi = min(max(pi, 0.0), 0.999)
+        def pi_at(lam: float) -> float:
+            u = np.exp(-lam * 365.0)
+            return float(np.clip((s1 - u) / (1.0 - u), 0.0, 0.999)) if u < 1.0 else 0.0
+
+        def resid(lam: float) -> float:
+            pi = pi_at(lam)
             return pi + (1 - pi) * np.exp(-lam * med) - 0.5
 
-        try:
-            lam = brentq(f, 1e-6, 0.2, xtol=1e-12)
-            pi = (s1 - np.exp(-lam * 365)) / (1 - np.exp(-lam * 365))
-            return SurgeryAlone(stage, float(min(max(pi, 0.0), 0.999)), float(lam),
-                                f"cancer death at one year {1 - s1:.0%} and median "
-                                f"cancer-specific survival {med:.0f} days, both from the "
-                                f"surgery-alone cohort; a cure fraction is needed to fit them")
-        except ValueError:
+        grid = np.geomspace(1e-6, 0.2, 20001)
+        vals = np.abs([resid(float(x)) for x in grid])
+        lam = float(grid[int(np.argmin(vals))])
+        # refine around the best grid point
+        lo, hi = lam / 1.5, lam * 1.5
+        for _ in range(80):
+            a, b = lo + (hi - lo) / 3.0, hi - (hi - lo) / 3.0
+            if abs(resid(a)) < abs(resid(b)):
+                hi = b
+            else:
+                lo = a
+        lam = 0.5 * (lo + hi)
+        pi = pi_at(lam)
+        best = abs(resid(lam))
+        if best > 0.02:
             lam = float(np.log(2.0) / med)
             return SurgeryAlone(
                 stage, 0.0, lam,
                 f"cancer death at one year {1 - s1:.0%} and median cancer-specific survival "
-                f"{med:.0f} days. THE PAIR ADMITS NO CURE FRACTION: a plateau cannot be fitted "
-                f"to them, so pi is 0 and the hazard is ln2 over the median "
-                f"({lam:.6f}/day, which predicts {s1:.2f} at one year against the measured "
-                f"{s1:.2f}). The stratum's dogs are not cured by the operation on this evidence; "
-                f"their cancer is slow, and most of them die of something else first")
+                f"{med:.0f} days. NO PLATEAU FITS THESE TWO: the best achievable residual is "
+                f"{best:.3f}, so pi is 0 and the hazard is ln2 over the median ({lam:.6f}/day). "
+                f"This is a statement about how well a mixture fits, not about which exception a "
+                f"solver raised")
+        # WHERE pi IS CLIPPED TO ZERO THE ONE-YEAR POINT IS NO LONGER HONOURED, because pi is
+        # parameterised FROM that point. The residual then measures the median alone and can read
+        # 0.0000 while the curve misses the other published number -- which is how stage IIIA looked
+        # like a perfect fit while sitting 3.3 points off its own one-year survival. Say the miss.
+        at_one_year = float(pi + (1 - pi) * np.exp(-lam * 365.0))
+        miss = abs(at_one_year - s1)
+        if pi <= 0.0 and miss > 0.005:
+            return SurgeryAlone(
+                stage, 0.0, float(lam),
+                f"cancer death at one year {1 - s1:.0%} and median cancer-specific survival "
+                f"{med:.0f} days. THESE TWO ADMIT NO NON-NEGATIVE PLATEAU: the cure fraction a "
+                f"mixture would need is negative, so it is clipped to 0 and the curve matches the "
+                f"median exactly while missing the one-year point ({at_one_year:.3f} against the "
+                f"published {s1:.3f}). Mortality in this stratum is more front-loaded than any "
+                f"cure-fraction mixture can represent, which is a statement about the SHAPE of the "
+                f"curve, not about which exception a solver raised")
+        return SurgeryAlone(
+            stage, float(pi), float(lam),
+            f"cancer death at one year {1 - s1:.0%} and median cancer-specific survival "
+            f"{med:.0f} days, both from the surgery-alone cohort; they are fitted by a cure "
+            f"fraction of {pi:.1%} with hazard {lam:.6f}/day, residual {best:.4f}")
     ref = _fit("stage I")
     lam = ref.hazard_per_day
     pi = (s1 - np.exp(-lam * 365)) / (1 - np.exp(-lam * 365))

@@ -42,15 +42,15 @@ Three sites stay open whichever reading you use: **adrenal gland, axillary node,
 
 Toxicity is a hard limit over the whole course, not per phase: no more than one serious event in three per organ. The recorded programme spends **0.14 of 0.33** on the skin and the wound, its binding organ. Every agent in the catalogue at full dose fails it.
 
-Then the harder question: does the treatment leave the dog better off than the operation alone? Scored against surgery alone at six points across the curve, in each of five stages, the programme is ahead everywhere — by +0.0009 at worst and +0.0499 at best.
+Then the harder question: does the treatment leave the dog better off than the operation alone? Scored against surgery alone at six points across the curve, in each of five stages, the programme is ahead everywhere — by +0.0010 at worst and +0.0499 at best.
 
 **But the stage asymmetry is severe, and it is arithmetic rather than opinion.**
 
 | stratum | share of any harm that buys nothing | share of the uncured dogs a treatment killing 1 dog in 10 must cure, just to break even |
 |---|---|---|
 | stage 0 | 87% | impossible: more than all of them |
-| stage I | 39% | 91% |
-| stage II | 31% | 60% |
+| stage I | 41% | 88% |
+| stage II | 47% | 46% |
 | stage IIIA | 12% | 14% |
 | stage IIIB | 29% | 8% |
 

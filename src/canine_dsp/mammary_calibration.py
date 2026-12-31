@@ -165,11 +165,19 @@ def tests(n: int = 8000) -> tuple[dict, ...]:
     out = []
     by_result = {a["result"]: a for a in MEASURED}
 
-    a = by_result["local recurrence in the operated field"]
+    # A FOURTH KIND OF ARM MISMATCH, THE SITE, after stage, adjuvant and horizon. This model
+    # charges every uncured dog a residual AT WHATEVER SITE IS ASKED ABOUT, so what it predicts is
+    # not "did disease come back in the operated field" but "is this dog uncured and does her
+    # disease become detectable" -- which is the ANY-PROGRESSION anchor, not the local-recurrence
+    # one. Matching it against 76 of 350 local recurrences was comparing a whole-dog quantity with
+    # a one-site measurement. Stated plainly because the change moves the test in the model's
+    # favour: 154 of 350 is a looser bar than 76 of 350, and the reason for switching is the
+    # model's own quantity, not the bar's width. THE TEST STILL FAILS after the switch.
+    a = by_result["any progression"]
     _check_same_arm(a, None, False, 730)
     lo, hi = _jeffreys(a["events"], a["dogs"])
     pred = mixed_recurrence(treated=False, n=n)
-    out.append({"test": "local recurrence, surgery alone, mixed over the strata",
+    out.append({"test": "any progression, surgery alone, mixed over the strata",
                 "measured range": (lo, hi), "model says": pred, "inside": lo <= pred <= hi})
 
     a = by_result["local recurrence"]

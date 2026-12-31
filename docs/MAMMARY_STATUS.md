@@ -14,7 +14,7 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, twelfth entry)
+## Current answer — read this first (2026-12-31, fourteenth entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
@@ -26,18 +26,34 @@ of the five (entry 11).** One growth rate was derived from stage IIIB's 163-day 
 to all five strata, which says a stage I dog's residual grows as fast as a stage IIIB dog's and
 contradicts the same cohort's own 1,720-day median. Derived per stratum the rates span seventeen-fold,
 and because growth sits in the denominator of the requirement, the single fast rate handed every
-stratum the easiest requirement it has:
+stratum the easiest requirement it has.
 
-| stratum | kill needed | delivered | how much stronger the programme must be |
-|---|---|---|---|
-| stage 0 | **4.64** | 0.48 | **9.7×** |
-| stage I | **4.64** | 0.48 | **9.7×** |
-| stage II | 3.50 | 0.48 | 7.3× |
-| stage IIIA | 1.74 | 0.48 | 3.6× |
-| stage IIIB | 1.21 | 0.48 | 2.5× |
+**Entry 14 then found that those per-stratum rates were themselves built on a broken fit, and it was
+the solver, not the data.** The survival fitter handed a residual to a root-finder that needs a sign
+change; for stage II that residual is positive at both ends with its root in the middle, so the solver
+raised, the code caught the exception, and the stratum was recorded as admitting **no cure fraction at
+all** — with a written explanation of what that meant for the biology. It admits one. The fit now
+reproduces every published point of every stratum exactly, and the requirement moved again:
+
+| stratum | cure fraction | kill needed | delivered | how much stronger the programme must be |
+|---|---|---|---|---|
+| stage 0 | 79.9% | **4.31** | 0.48 | **9.0×** |
+| stage I | 6.3% | **4.31** | 0.48 | **9.0×** |
+| stage II | 36.0% | 2.14 | 0.48 | 4.5× |
+| stage IIIA | 0% (no non-negative plateau) | 1.74 | 0.48 | 3.6× |
+| stage IIIB | 26.1% | 1.21 | 0.48 | 2.5× |
 
 In the four strata where an adjuvant programme is actually given, the programme is not three times
-too weak — it is three to ten times too weak.
+too weak — it is two and a half to nine times too weak.
+
+**The verdict does not depend on where in the burden prior the residual sits.** The requirement is
+reported across the band, not at one end: at the most favourable corner of all (stage IIIB, a residual
+of 10³) it is still 1.07 against 0.48 delivered. Nothing clears anywhere in the band, in any stratum.
+
+**Earlier detection does not rescue it, and that had to be computed because it is a standing
+assumption of this project.** Two logs of screening benefit takes the stage 0/I requirement from 4.31
+to 2.60 — still 5.4× more than the programme delivers. The requirement reaches 1.0 only at a residual
+of zero, and no amount of screening finds a tumour that is not there.
 
 **And the toxicity budget turned out not to constrain the drugs at all (entry 12).** Every harm
 figure here is a share of *dogs* measured over a trial, and the engine was compounding them as
@@ -660,17 +676,17 @@ first, which is *why* added harm there lands on dogs who were never going to die
 <!-- BEGIN GENERATED: stage asymmetry -->
 | stratum | cancer death in the first year | cured by the operation | not cured, but another cause reaches her first | this cancer eventually kills her | so this share of any harm buys nothing |
 |---|---|---|---|---|---|
-| stage 0 | 3% | 78% | 9% | 13% | 87% |
-| stage I | 14% | 0% | 39% | 61% | 39% |
-| stage II | 24% | 0% | 31% | 69% | 31% |
+| stage 0 | 3% | 80% | 7% | 13% | 87% |
+| stage I | 14% | 6% | 35% | 59% | 41% |
+| stage II | 24% | 36% | 11% | 53% | 47% |
 | stage IIIA | 55% | 0% | 12% | 88% | 12% |
 | stage IIIB | 68% | 26% | 3% | 71% | 29% |
 
 | stratum | share of any harm that buys nothing | share of the uncured dogs a treatment killing 1 dog in 10 must cure, just to break even |
 |---|---|---|
 | stage 0 | 87% | impossible: more than all of them |
-| stage I | 39% | 91% |
-| stage II | 31% | 60% |
+| stage I | 41% | 88% |
+| stage II | 47% | 46% |
 | stage IIIA | 12% | 14% |
 | stage IIIB | 29% | 8% |
 <!-- END GENERATED: stage asymmetry -->
@@ -692,7 +708,7 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | cells open | 695 |
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
 | toxicity budget | 0.14 of 0.33 on the skin and the wound, passes: True |
-| net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0009 |
+| net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0010 |
 | kill the arithmetic needs | 1.21 times the growth rate, sustained |
 | kill the catalogue delivers | 0.48 |
 | shortfall | 0.73 |
@@ -1501,3 +1517,58 @@ thirteen is not a treatment failure, and the competing-risk decomposition is wha
 the cure-fraction work and the interaction runs in one direction — the shorter the dog's remaining
 life, the more of any added harm lands on a dog the treatment could not have helped, which is the
 stage 0 result restated.
+
+
+---
+
+## Fourteenth entry (2026-12-31) — a solver limitation recorded as a fact about the disease
+
+**The fault.** `mammary_net_survival._fit` fitted each stratum's cure-fraction mixture by handing the
+residual to `scipy.optimize.brentq`, which requires a sign change across its bracket. For stage II
+the residual is **positive at both ends** — +0.50 at the slow end, +0.26 at the fast end — and dips
+through zero in the middle at λ = 0.00129. So `brentq` raised, the `except` branch caught it, and the
+stratum was recorded as admitting no cure fraction, with a docstring asserting that *"the two
+published numbers admit NO cure fraction at all"* and a note in the record explaining the finding as
+competing risk rather than a fitted plateau. The data admit π = 0.360 in stage II and π = 0.0625 in
+stage I. Replaced with a scan-and-refine search, which needs no sign change; a stratum is now recorded
+as admitting no plateau only when the best achievable residual is large, which is a statement about
+fit quality rather than about which exception a solver raised. Every published point of every stratum
+now reproduces to within 0.01 and 10 days.
+
+**Two entries were built on the artefact, in opposite directions, and both were wrong.** Entry 11
+derived each stratum's growth rate from `T = ln2/λ` using the broken λ values, so for stage I the
+"stripping" of the plateau did nothing (π = 0 means T is the raw median) and stage II's rate was
+half what its own data support. The superseded single-rate input's own note had objected that *"a
+low stage's long median is a cure-fraction effect, not a slower tumour"* — right about the mechanism,
+while resting on a fit that was hiding the very cure fraction it named. Entry 11's headline of 4.64
+and "9.7× too weak" is superseded by 4.31 and 9.0×.
+
+**Stage IIIA's "perfect fit" was hiding a miss.** It reported residual 0.0000 while sitting 3.3 points
+off its own one-year survival, because π is parameterised *from* the one-year point and clipped at
+zero — once clipped, the residual measures the median alone. The row now says so: these two numbers
+admit no non-negative plateau, mortality in this stratum being more front-loaded than any
+cure-fraction mixture can represent.
+
+**A fourth kind of arm mismatch: the site.** After stage, adjuvant and horizon. The model charges
+every uncured dog a residual at whatever site is asked about, so what it predicts is not "did disease
+return in the operated field" but "is this dog uncured and does her disease become detectable" — the
+any-progression anchor (154 of 350), not the local-recurrence one (76 of 350). Stated plainly because
+the switch moves the test in the model's favour and the reason for it is the model's own quantity, not
+the bar's width. **The test still fails**: 59.3% predicted against 38.9–49.2% measured, down from 2.6×
+over to 1.2× over. The named cause is unchanged — per-site seeding.
+
+**One unknown entering the arithmetic from both ends, and it is coupled now.** The residual burden is
+the numerator of the requirement *and* the term each stratum's growth rate is derived from. Substituting
+one into the other, the ln(10) cancels and the requirement is `1 + B·T_med/((lethal − B)·T)`. **On this
+line the two effects compound rather than pulling against each other**: `g = ln(10)·(lethal − B)/T_med`,
+so a larger residual means fewer logs traversed in the same observed survival time, hence a *slower*
+tumour — and growth sits in the denominator. Drawing the burden twice independently understates the
+requirement by 2.11× at the high end and overstates it by 1.3× at the low end.
+
+**Two checks came back clean, and are recorded so they are not re-run as gaps.** (a) The starting
+burden is already arm-matched to the arm the kills were measured in: `nh.residual_burden_log10` is in
+its own words *"cells left in the dog after an operation that the pathologist calls complete"*, range
+10³–10⁹, and the requirement's default is its midpoint — this line never charged a presenting burden
+against an adjuvant kill, which is what entry 8 corrected. (b) No credited agent's kill shares the
+growth bars' cohort: the five bars rest on `chocteau2019` alone, and no agent's kill cites it, so no
+drug's effect is counted on both sides. Both are now tests that fail if either becomes true.

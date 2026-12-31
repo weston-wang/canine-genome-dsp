@@ -90,6 +90,15 @@ EVENT_KINDS = (DEATH, SERIOUS, ANY_GRADE)
 KINDS = ("count", "km", "median_days", "ratio_ci", "range", "point", "direction")
 
 
+class SupersededInput(ValueError):
+    """Raised when a consumer reads an input that is kept for the record only.
+
+    The ledger refuses rather than serving it. An input is marked inert when something replaced it
+    and the old figure would be wrong if read -- keeping it visible is the record's job, and
+    refusing to serve it is what stops the record becoming a trap.
+    """
+
+
 class SubjectMismatch(ValueError):
     """An input claims a grade its source's subject does not support."""
 
@@ -663,7 +672,17 @@ class Input:
     derivation: str = ""            # required for grade == DERIVED
     note: str = ""
     # Marks an input that no computation reads. An inert input may be ASSUMED; a live one may not.
+    #
+    # THE FLAG NOW REFUSES, AND IT DID NOT USED TO. An audit of every field found this one carried
+    # by nothing and read by nothing -- a marker for inertness that was itself inert. What made it
+    # worth wiring rather than deleting was finding a real case for it: a growth rate that five
+    # per-stratum inputs replaced was still sitting in the ledger under the most obvious name,
+    # read by nothing, with a range that disagrees with the early strata by up to twenty-five-fold.
+    # Deleting it would lose the record of what was used and why; leaving it live is a trap for the
+    # next consumer that reaches for the obvious name. So the ledger REFUSES to serve it.
     inert: bool = False
+    #: What to read instead. Required when `inert` is set, so the refusal can say where to go.
+    superseded_by: str = ""
     # True when any source was read only through another paper's quotation of it. Such an input
     # must say so, and may weight a site or support a direction but may not carry a closure.
     second_hand: bool = False
@@ -708,6 +727,10 @@ class Input:
                 f"{self.key}: a {self.grade} input must say which way the gap pushes the number")
         if self.grade == DERIVED and not self.derivation:
             raise SubjectMismatch(f"{self.key}: DERIVED with no derivation written beside it")
+        if self.inert and not self.superseded_by:
+            raise ValueError(
+                f"{self.key}: an inert input must say what replaced it, or the refusal it causes "
+                f"cannot tell the next reader where to go")
         if self.grade == ASSUMED and not self.inert:
             raise SubjectMismatch(
                 f"{self.key}: an ASSUMED input may exist only as an inert placeholder")
@@ -884,6 +907,11 @@ class Ledger:
             raise SubjectMismatch(
                 f"{consumer} asked for {key!r} as a figure about {about!r}, but it is about "
                 f"{i.about!r}; read it with about={i.about!r} and carry it as a transfer")
+        if i.inert:
+            raise SupersededInput(
+                f"{consumer} asked for {key!r}, which is marked inert: it is kept for the record "
+                f"and no computation may read it. {i.superseded_by or 'See its note for what '
+                'replaced it.'}")
         self._read.setdefault(key, set()).add(consumer)
         return i
 

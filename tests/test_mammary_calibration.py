@@ -61,7 +61,8 @@ def test_two_calibration_tests_fail_and_the_cause_is_narrowed_to_one_candidate()
     faulty input was the growth rate. Two tests still fail and the remaining candidate is named."""
     failing = ca.failing(n=8000)
     assert len(failing) == 2, [f["test"] for f in failing]
-    assert all("local recurrence" in f["test"] for f in failing)
+    assert all(("any progression" in f["test"]) or ("local recurrence" in f["test"])
+               for f in failing)
     # the diagnosis entry 10 got wrong, asserted so it cannot be re-adopted
     for stage, at_one_year, median in (("stage I", 0.86, 1720), ("stage II", 0.76, 1181)):
         lam = -np.log(at_one_year) / 365.0
@@ -120,4 +121,63 @@ def test_nothing_was_tuned_to_make_a_test_pass():
         assert by_stage[stage]["kappa needed"] > 1.3301, (
             f"{stage}: the correction must make the requirement HARDER than the figure taken from "
             f"the fastest stratum, or the direction is wrong")
-    assert by_stage["stage 0"]["how many times stronger the programme would have to be"] > 9.0
+    assert by_stage["stage 0"]["how many times stronger the programme would have to be"] > 8.5
+
+
+def test_the_burden_enters_from_both_ends_and_is_coupled():
+    """ONE UNKNOWN ENTERING THE ARITHMETIC FROM BOTH ENDS, from the histiocyte line. The residual
+    burden is the numerator of the requirement AND the term each stratum's growth rate is derived
+    from, so drawing it twice independently gets the spread wrong. Coupled, kappa = 1 + B*T_med /
+    ((lethal - B) * T) and the ln(10) cancels. Checked against the uncoupled form at both ends."""
+    import math
+    for stage in ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB"):
+        t_med = math.log(2.0) / ns.SURGERY_ALONE[stage].hazard_per_day
+        for b in (3.0, 6.0, 9.0):
+            want = 1.0 + b * t_med / ((11.25 - b) * 540.0)
+            got = cl.requirement_with_the_burden_coupled(b, stage=stage)
+            assert abs(got - want) < 1e-9, f"{stage} at 10^{b:.0f}"
+    # the two forms must AGREE at the burden the growth rate was centred on, and diverge away from it
+    centre = cl.requirement_with_the_burden_coupled(6.0, stage="stage I")
+    assert abs(centre - cl.kill_required(6.0, stage="stage I")["kappa needed"]) < 0.01
+    assert cl.requirement_with_the_burden_coupled(9.0, stage="stage I") > 2.0 * cl.kill_required(
+        9.0, stage="stage I")["kappa needed"] * 0.9, "the high end must diverge, and upward"
+
+
+def test_nothing_clears_anywhere_in_the_burden_band():
+    """Report across the band, not at one end. The verdict must not depend on where in the burden
+    prior the residual sits -- if it did, the headline would be a statement about that prior."""
+    delivered = cl.what_the_catalogue_supplies()["kappa delivered"]
+    for stage in ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB"):
+        easiest = cl.requirement_with_the_burden_coupled(3.0, stage=stage)
+        assert easiest > delivered, (
+            f"{stage}: clears at the most favourable corner of the band, so the headline would be "
+            f"a statement about the burden prior rather than about the programme")
+
+
+def test_earlier_detection_does_not_rescue_the_early_strata():
+    """Wes's standing assumption is "assuming early detection", so it is computed, not assumed. Two
+    logs of screening benefit is what the histiocyte line measured for its own surveillance."""
+    r = cl.does_earlier_detection_rescue_the_early_strata()
+    delivered = cl.what_the_catalogue_supplies()["kappa delivered"]
+    assert r["screening is worth about two logs"]["to"] > delivered, (
+        "if screening closed the gap the verdict would have to say so")
+    assert r["screening is worth about two logs"]["to"] < r["screening is worth about two logs"][
+        "from"], "screening must make the requirement easier, or the sign is wrong"
+
+
+def test_no_credited_agent_shares_the_growth_bars_cohort():
+    """When a growth bar's cohort also had an agent that is credited separately, the same effect is
+    counted twice. The five bars come from chocteau2019; no agent's kill may cite it."""
+    from canine_dsp import mammary_catalogue as cat
+    bars = set()
+    for k in LEDGER.keys():
+        if k.startswith("nh.cancer_death_1y") or k.startswith("nh.median_css_days"):
+            bars |= set(LEDGER.get(k, "the double-entry check").sources)
+    assert bars, "the check must find the bars, or it passes vacuously"
+    for a in cat.AGENTS:
+        kk = getattr(a, "kill_key", None)
+        if kk and kk in LEDGER.keys():
+            shared = set(LEDGER.get(kk, "the double-entry check").sources) & bars
+            assert not shared, (
+                f"{a.key}: its kill and the growth bars both rest on {sorted(shared)}, so the "
+                f"operation's or the drug's effect is counted on both sides")
