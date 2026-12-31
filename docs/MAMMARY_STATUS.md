@@ -2131,3 +2131,53 @@ the wrong target, and is withdrawn.
 deposit, which the model already computes internally as `to_detect` and currently only thresholds. The
 trial's endpoint is that quantity, not the binary one. Recorded as the next thing to build; not built
 here, and nothing in the current verdict depends on it.
+
+---
+
+## Twenty-fifth entry (2026-12-31) — a stratum report that was stratum-blind, and the hazard-shape test run and reported as inconclusive
+
+**A STRATUM REPORT WAS SCORED OVER EVERY STRATUM (found and fixed).** A sibling line found a stratum
+check scoring its stratum over a programme that contained none of the agent in question, so a 6.7-fold
+swing in depth moved nothing while printing rows that read like a tested stratum. The same fault was
+here. `the_two_axes` filtered `only_at_sites` and **never `only_in_stages`** — entry 17 scoped every
+kill to the strata its cohort covers and this report was never updated, so it credited every agent in
+every stratum:
+
+| stratum | κ sum | one-off logs | agents credited |
+|---|---|---|---|
+| stage 0 | **0.085** | **0.000** | **2** |
+| stage I | 0.083 | 0.768 | 4 |
+| stage II | 0.575 | 2.257 | 6 |
+| stage IIIA | 0.854 | 1.768 | 6 |
+| stage IIIB | 0.854 | 1.768 | 6 |
+
+Before the fix every row read 0.854 and 1.768 with six agents. So stage 0 was shown **ten times** the κ
+it has and the whole one-off axis it does not have. **The verification is a swing, not a reading**, and
+it is now a test: cutting firocoxib's kill to a quarter must move stage IIIA and IIIB and no others;
+cutting the vaccine's must move II, IIIA and IIIB. The one-off agents move no stratum on the κ axis,
+which is correct rather than a fault — their depth is on the other axis, which is exactly why this
+function has to report both, per stratum.
+
+**THE HAZARD-SHAPE TEST, RUN, AND INCONCLUSIVE.** A sibling line reads a treated arm whose relapse
+hazard *falls* with time, against a comparator whose does not, as the signature of a cured fraction
+made by the treatment, and asked whether this line's "nothing holds" verdict can survive it.
+
+*First, the two claims were never in tension.* This model already credits a large cure fraction — to
+the **operation** (79.9% at stage 0, fitted from that stratum's own published survival). "Nothing
+holds" is a statement about the **drug catalogue's sustained kill**. Different quantities; both can be
+true, and the model says both.
+
+*Second, the test itself.* The only arm here with enough published points to fit a shape at all is the
+adjuvant trial, 36 dogs, 22 past one year, 13 past two, 4 past three. Weibull shape **1.328**, and
+bootstrapped over the binomial counts the 5th-to-95th interval is **0.848–1.912**. The point estimate
+is a rising hazard, which would suit this line's verdict — **and the interval crosses 1**, with its
+lower bound sitting inside the 0.67–0.88 band the sibling line read as a treatment-made cure. So this
+arm **does not show that signature and does not exclude it**. Reporting the point estimate as support
+would be grading an absence of statistical power as evidence, and a test now fails if the reading is
+softened in that direction.
+
+*Third, the two-arm comparison is not available here at all.* Every surgery-alone stratum on this line
+is fitted from **two** published points, which fixes an exponential and carries no shape information.
+A rising shape in an overall-survival arm can also reflect competing risks, the median dog being 11 at
+surgery — which pushes the same way and is a second reason not to read it as proof of anything beyond
+the absence of a bend.

@@ -297,8 +297,26 @@ already counted) against a starting burden of 13.8, so the second is not close e
 CLEARS, and now for a stated reason rather than a shortfall."""
 
 
-def the_two_axes(programme=None, site_key: str = "operated field") -> dict:
-    """Both kill axes side by side, because the kappa sum holds only one of them."""
+A_STRATUM_REPORT_MUST_BE_SCORED_OVER_THAT_STRATUM = """A sibling line found a stratum check scoring
+the stratum over a programme that contained none of the agent in question, so a 6.7-fold swing in
+depth moved not one cell while printing rows that read like a tested stratum. The same fault was
+here, in this function.
+
+`the_two_axes` filtered `only_at_sites` and NEVER `only_in_stages`. Entry 17 scoped every kill to the
+strata its cohort covers; this report was not updated, so it credited every agent's kill and every
+agent's one-off depth in every stratum, including the two early strata where entry 17 found the
+delivered kill to be 73 and 75 times too generous.
+
+THE VERIFICATION THAT MATTERS IS A SWING, NOT A READING. Cutting each agent's kill to a quarter and
+asking which strata move: firocoxib (scoped IIIA/IIIB) moves IIIA and IIIB only; the cytokine vaccine
+(II/IIIA/IIIB) moves those three only; the three un-scoped systemic agents move all five. The one-off
+agents move NO stratum on the kappa axis, and that is correct rather than a fault -- their depth is on
+the other axis, which is why this function has to report both and has to report them PER STRATUM."""
+
+
+def the_two_axes(programme=None, site_key: str = "operated field",
+                 stage: str = "stage IIIB") -> dict:
+    """Both kill axes side by side, FOR ONE STRATUM, because the kappa sum holds only one of them."""
     import numpy as _np
     rng = _np.random.default_rng(7)
     prog = programme if programme is not None else RECORDED
@@ -308,12 +326,17 @@ def the_two_axes(programme=None, site_key: str = "operated field") -> dict:
         a = cat.agent(key)
         if a.only_at_sites and site_key not in a.only_at_sites:
             continue
+        # THE SCOPE THAT WAS MISSING. A kill measured in advanced dogs is not credited in a stratum
+        # its cohort never covered; entry 17 established that and this report ignored it.
+        if a.only_in_stages and stage not in a.only_in_stages:
+            continue
         kappa[key] = float(_np.mean(mm._kappa(a, rng, 4000, None)))
         lg = float(_np.mean(mm._one_off_logs(a, rng, 4000)))
         logs[key] = 0.0 if key in mm.ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN else lg
     lethal = LEDGER.get("nh.lethal_burden_log10", "the two axes").central()
     burden = LEDGER.get("nh.residual_burden_log10", "the two axes").central()
     return {
+        "stratum": stage,
         "sustained kill, as a multiple of growth (capped at 1.0 by arrest)": kappa,
         "sum of it": sum(kappa.values()),
         "one-off log-kills, in natural logs (uncapped)": logs,

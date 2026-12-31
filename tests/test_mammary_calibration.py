@@ -245,13 +245,55 @@ def test_the_two_kill_axes_are_reported_together():
     """The kappa sum holds only ONE of the two axes. A one-off log-kill is genuinely uncapped and
     never appears in it, so reading the kappa sum as the whole kill understates the catalogue --
     bed_gene_transfer reads 0.000 there while delivering 2.00 natural logs."""
-    r = cl.the_two_axes()
+    r = cl.the_two_axes(stage="stage II")
     assert r["sum of those"] > 2.0, "the one-off axis is not empty, and the kappa sum omits it"
     assert not r["route one: sum kappa above 1.0 keeps the curve falling"]
     assert not r["route two: one-offs clear the whole burden at t=0"]
     # and the operation must not be double-counted on the one-off axis
     logs = r["one-off log-kills, in natural logs (uncapped)"]
     assert logs["mastectomy"] == 0.0, "the operation is already inside the starting burden"
+
+
+def test_the_two_axes_report_is_scored_over_the_stratum_it_names():
+    """This report filtered `only_at_sites` and never `only_in_stages`, so it credited every agent
+    in every stratum -- including the two early strata entry 17 found to be 73x over-credited.
+
+    A stratum report that cannot be moved by an agent scoped out of that stratum is not a stratum
+    report. The check is a SWING, not a reading.
+    """
+    import dataclasses
+    import canine_dsp.mammary_catalogue as cat
+    stages = ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB")
+    credited = {s: set(cl.the_two_axes(stage=s)[
+        "sustained kill, as a multiple of growth (capped at 1.0 by arrest)"]) for s in stages}
+
+    # Every agent credited in a stratum must be allowed in it.
+    for s, keys in credited.items():
+        for k in keys:
+            allowed = cat.agent(k).only_in_stages
+            assert not allowed or s in allowed, (
+                f"{k} is credited in {s} but its cohort only covers {allowed}")
+
+    # The early strata must be credited STRICTLY LESS than the late ones, or the scope is inert.
+    assert credited["stage 0"] < credited["stage IIIB"], (
+        "stage 0 must be credited a strict subset of stage IIIB's agents; if the sets are equal "
+        "the stage filter is not being applied")
+
+    # And the swing: cutting a stratum-scoped agent's kill must move its own strata and no others.
+    store = LEDGER._inputs
+    firocoxib = cat.agent("firocoxib")
+    base = {s: cl.the_two_axes(stage=s)["sum of it"] for s in stages}
+    orig = store[firocoxib.kill_key]
+    store[firocoxib.kill_key] = dataclasses.replace(
+        orig, value=(orig.value[0] * 0.25, orig.value[1] * 0.25))
+    try:
+        moved = {s: abs(cl.the_two_axes(stage=s)["sum of it"] - base[s]) > 1e-9 for s in stages}
+    finally:
+        store[firocoxib.kill_key] = orig
+    for s in stages:
+        assert moved[s] == (s in firocoxib.only_in_stages), (
+            f"swinging firocoxib {'moved' if moved[s] else 'did not move'} {s}, but its cohort "
+            f"covers {firocoxib.only_in_stages}")
 
 
 def test_the_virus_is_reported_under_both_readings_against_one_growth_draw():
@@ -467,3 +509,24 @@ def test_the_calibrations_graded_on_the_median_world_split_one_pass_one_fail():
         f"the treated and untreated arms differ by {gap:.3f}; the failure is attributed to the "
         f"binary clearing condition precisely because that gap is near zero, so if the programme "
         f"starts moving the prediction this attribution must be re-derived")
+
+
+def test_the_hazard_shape_test_is_reported_as_inconclusive_rather_than_as_support():
+    """The bone line's shape test, run here, and the result must not be overstated.
+
+    The point estimate is a rising hazard, which would suit this line's verdict. The interval
+    crosses 1, so the arm cannot distinguish it from a mildly falling one. Reporting the point
+    estimate as support would be grading an absence of statistical power as evidence.
+    """
+    import canine_dsp.mammary_net_survival as ns
+    r = ns.hazard_shape()
+    lo, hi = r["shape, 5th to 95th"]
+    assert lo < 1.0 < hi, (
+        "if the interval stops crossing 1 this result becomes decidable and the reading below "
+        "must be re-derived rather than left as 'inconclusive'")
+    assert not r["the test is decisive"]
+    assert "INCONCLUSIVE" in r["reading"]
+    assert "does not exclude it" in r["reading"], (
+        "the reading must say the signature is not excluded, not merely that it was not found")
+    # And the limit of the comparator must stay on the record: two points carry no shape.
+    assert "TWO published points" in r["what it cannot say"]

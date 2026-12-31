@@ -385,3 +385,80 @@ def table() -> str:
 
 
 _UNUSED = cat
+
+
+# --------------------------------------------------------------------------------------------
+# THE HAZARD-SHAPE TEST, from the bone line. A treated arm whose hazard of relapse FALLS as dogs
+# survive longer, against a comparator whose hazard does not, is the signature of a MIXTURE: some
+# dogs are actually cured and the rest relapse on their own schedule, so the survivors are
+# increasingly the cured ones. That line found 0.67-0.88 treated against 1.02-1.14 untreated and
+# read it as the first evidence that the cure was MADE BY THE TREATMENT.
+#
+# WHY IT IS WORTH RUNNING HERE EVEN THOUGH THIS LINE'S VERDICT IS THAT NOTHING HOLDS. The two
+# claims are not in tension -- this model already credits a large cure fraction to the OPERATION
+# (79.9% at stage 0) and says only that the DRUG catalogue's sustained kill cannot hold a tumour
+# steady -- but a bend in a treated arm would still be evidence that something in that trial cured
+# dogs the operation alone did not, and a model in which the drugs do nothing would then be reading
+# the trial wrongly. A flat or rising hazard is positive support for the verdict rather than
+# support by absence, which is why it is computed and reported either way.
+
+#: The one arm on this line with enough published points to fit a shape at all: the adjuvant trial,
+#: 36 dogs, survivors past one, two and three years. Two points fit an exponential and say nothing
+#: about shape, which is why the per-stratum comparators below cannot be tested this way.
+TREATED_ARM_SURVIVORS = ((1.0, 22, 36), (2.0, 13, 36), (3.0, 4, 36))
+
+
+def hazard_shape(points=TREATED_ARM_SURVIVORS, draws: int = 4000, seed: int = 19) -> dict:
+    """Fit a Weibull shape to an arm's survivors. Shape below 1 = a falling hazard = a mixture."""
+    rng = np.random.default_rng(seed)
+    t = np.array([p[0] for p in points], dtype=float)
+    k_obs = _weibull_shape(np.array([p[1] / p[2] for p in points]), t)
+    # 36 dogs is a small arm, so the shape is reported with a bootstrap over the binomial counts
+    # rather than as a point. Each draw re-samples each time point's survivor count.
+    shapes = []
+    for _ in range(draws):
+        s = np.array([rng.binomial(p[2], p[1] / p[2]) / p[2] for p in points], dtype=float)
+        if np.all((s > 0.0) & (s < 1.0)):
+            shapes.append(_weibull_shape(s, t))
+    shapes = np.array(shapes)
+    lo, hi = float(np.percentile(shapes, 5)), float(np.percentile(shapes, 95))
+    falling = hi < 1.0
+    rising = lo > 1.0
+    decisive = falling or rising
+    return {
+        "arm": "the adjuvant trial, 36 dogs",
+        "survivors": points,
+        "Weibull shape": float(k_obs),
+        "shape, 5th to 95th": (lo, hi),
+        "hazard falls (shape below 1 across the interval)": falling,
+        "the test is decisive": decisive,
+        "reading": (
+            f"FALLING hazard (shape {k_obs:.2f}, 5th-95th {lo:.2f}-{hi:.2f}): the survivors are "
+            f"increasingly the cured ones, i.e. a cured fraction made by the treatment."
+            if falling else
+            f"RISING hazard and the interval excludes 1 (shape {k_obs:.2f}, {lo:.2f}-{hi:.2f}): "
+            f"the survivors are increasingly at risk, and no cured fraction is emerging."
+            if rising else
+            f"INCONCLUSIVE, and this must not be reported as support either way. The point "
+            f"estimate is {k_obs:.2f}, a rising hazard, but the 5th-to-95th interval "
+            f"{lo:.2f}-{hi:.2f} CROSSES 1, so 36 dogs at three time points cannot distinguish a "
+            f"rising hazard from a mildly falling one -- the lower bound {lo:.2f} sits inside the "
+            f"0.67-0.88 band a sibling line read as a treatment-made cure. So this arm does not "
+            f"show that signature AND does not exclude it. Claiming it as positive support for "
+            f"this line's verdict would be grading an absence of power as evidence."),
+        "what it cannot say": (
+            "The comparator cannot be tested the same way: every surgery-alone stratum here is "
+            "fitted from TWO published points, which fixes an exponential and carries no shape "
+            "information at all. So this is the treated arm's shape against a theoretical flat "
+            "hazard, not against a measured one. A rising shape in an OVERALL-survival arm can "
+            "also reflect competing risks, the median dog being 11 at surgery -- which pushes the "
+            "same way and is a second reason not to read a rising hazard as proof of anything "
+            "beyond the absence of a bend."),
+    }
+
+
+def _weibull_shape(survival: np.ndarray, t: np.ndarray) -> float:
+    """Slope of ln(-ln S) against ln t. Above 1 is a rising hazard, below 1 a falling one."""
+    y = np.log(-np.log(survival))
+    x = np.log(t)
+    return float(np.polyfit(x, y, 1)[0])
