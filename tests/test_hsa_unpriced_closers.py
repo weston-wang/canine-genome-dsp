@@ -87,3 +87,34 @@ def test_the_result_is_stated_as_priced_and_passing_not_as_never_looked():
     c = U.THE_CATALOGUE_COUNT
     assert "different statement from never having looked" in c["the_result_stated_the_right_way"]
     assert c["still_unpriced"].startswith("brain stereotactic radiosurgery")
+
+
+def test_every_kill_carrying_item_is_in_exactly_one_list():
+    """A charge reaches zero with nobody deciding it when an item sits in NEITHER list.
+
+    That is the gap BETWEEN two lists rather than a wrong entry in either, which is why no check of
+    either list found it. The repair is a partition: in the programme, conditional, or assessed and
+    left out, and exactly one of the three.
+    """
+    p = U.partition()
+    assert p["in_no_list"] == []
+    assert p["in_more_than_one_list"] == []
+    assert p["not_in_the_catalogue_at_all"] == []
+    assert p["partitions"] is True
+    assert U.audit()["partition"] is True
+
+
+def test_the_partition_fails_on_a_planted_gap():
+    r = U.planted_gap_is_caught()
+    assert "doxorubicin" in r["in_no_list"]
+    assert r["partitions_while_planted"] is False
+    assert U.audit()["partition_check_bites"] is True
+    # and the lists are intact afterwards
+    assert U.partition()["partitions"] is True
+
+
+def test_the_conditional_list_is_the_one_that_did_not_exist():
+    assert "conditional" in U.audit()["the_list_that_did_not_exist"]
+    for agent, reason in U.CONDITIONAL.items():
+        assert reason, agent
+    assert "craniotomy" in U.CONDITIONAL and "palliative bone radiotherapy" in U.CONDITIONAL

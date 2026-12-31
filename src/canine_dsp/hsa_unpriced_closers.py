@@ -147,6 +147,85 @@ THE_CATALOGUE_COUNT = {
 }
 
 
+# =================================================================================================
+# EVERY KILL-CARRYING ITEM IN EXACTLY ONE LIST.
+#
+# The mechanism behind both procedure misses, relayed onward as its own shape: A CHARGE REACHES ZERO
+# WITH NOBODY DECIDING IT WHEN AN ITEM SITS IN NEITHER THE DRUG LIST NOR THE EXCLUSION LIST. That is
+# the GAP BETWEEN TWO LISTS rather than a wrong entry in either, which is why no check of either list
+# found it. Same structure as the lymph node line's marks covering every row exactly once.
+#
+# The repair is a PARTITION, not a search: every agent credited with a kill belongs to exactly one of
+# three declared sets, and the suite fails on an agent in none of them OR in two.
+
+CATALOGUE = (
+    "splenectomy", "pericardectomy", "vaccine", "doxorubicin", "eBAT", "checkpoint antibody",
+    "lomustine", "temozolomide", "cyclophosphamide tablets with furosemide", "chlorambucil tablets",
+    "macrophage activator", "epigenetic inhibitor", "radioligand",
+    "palliative bone radiotherapy", "craniotomy",
+    "brain stereotactic radiosurgery", "kinase pair", "losartan", "anti-RANKL",
+)
+
+# 1. GIVEN IN THE RECOMMENDED PROGRAMME, and therefore charged every course.
+IN_THE_PROGRAMME = (
+    "splenectomy", "vaccine", "doxorubicin", "eBAT", "checkpoint antibody",
+    "cyclophosphamide tablets with furosemide", "chlorambucil tablets", "macrophage activator",
+    "epigenetic inhibitor", "radioligand",
+)
+
+# 2. GIVEN ONLY ON A CONDITION, charged with episodes 0 in the recommended programme and a real
+#    per-session rate when the condition holds. THIS IS THE LIST THAT DID NOT EXIST, and its absence
+#    is what let two procedures fall between the other two.
+CONDITIONAL = {
+    "lomustine": "brain disease only; moved out of the routine block",
+    "temozolomide": "brain disease only; added as a closer at routes 4, 8, 12b and 14",
+    "pericardectomy": "pericardial involvement only, about 8.7% of dogs",
+    "palliative bone radiotherapy": "a load-bearing skeletal deposit only",
+    "craniotomy": "an operable solitary intracranial deposit only",
+    "brain stereotactic radiosurgery": "intracranial disease not amenable to resection; STILL "
+                                       "UNPRICED, named rather than guessed, and its anaesthetic "
+                                       "episodes are charged under palliative radiotherapy's row",
+}
+
+# 3. ASSESSED AND LEFT OUT, each with the reason, which is NOT_IN_THE_PROGRAMME above.
+
+
+def partition() -> dict:
+    """Every catalogue agent must appear in exactly one of the three lists."""
+    # The exclusion list is keyed by the ROUTE MATRIX's names and the catalogue by the harm
+    # tables', which is the same two-vocabularies problem as the duplicate tables. Normalised here
+    # rather than renamed, because renaming a closed_by entry changes the matrix.
+    left_out = {CATALOGUE_SYNONYMS.get(a, a.replace("_", "-")) for a in NOT_IN_THE_PROGRAMME}
+    lists = {"in the programme": set(IN_THE_PROGRAMME),
+             "conditional": set(CONDITIONAL),
+             "assessed and left out": left_out}
+    counts = {a: sum(1 for s in lists.values() if a in s) for a in CATALOGUE}
+    stray = sorted(a for s in lists.values() for a in s if a not in CATALOGUE)
+    return {
+        "catalogue": len(CATALOGUE),
+        "in_no_list": sorted(a for a, c in counts.items() if c == 0),
+        "in_more_than_one_list": sorted(a for a, c in counts.items() if c > 1),
+        "not_in_the_catalogue_at_all": stray,
+        "partitions": all(c == 1 for c in counts.values()) and not stray,
+    }
+
+
+def planted_gap_is_caught() -> dict:
+    """Ship the partition with a case proving it fails: an agent removed from every list."""
+    global IN_THE_PROGRAMME
+    saved = IN_THE_PROGRAMME
+    try:
+        IN_THE_PROGRAMME = tuple(a for a in saved if a != "doxorubicin")
+        caught = partition()
+    finally:
+        IN_THE_PROGRAMME = saved
+    return {"planted": "doxorubicin removed from every list",
+            "in_no_list": caught["in_no_list"],
+            "partitions_while_planted": caught["partitions"],
+            "the_check_bites": "doxorubicin" in caught["in_no_list"]
+                               and caught["partitions"] is False}
+
+
 def audit() -> dict:
     return {
         "closers": len({m for r in D.ROUTES for m in r.closed_by}),
@@ -159,4 +238,9 @@ def audit() -> dict:
                             ("kill_carrying_agents_after_merging_synonyms",
                              "charged_a_sourced_harm_figure", "unpriced")},
         "procedures_credited_without_being_charged_tonight": 2,
+        "partition": partition()["partitions"],
+        "the_list_that_did_not_exist": "conditional -- given only on a condition. Its absence is what "
+                                       "let two procedures fall between the drug list and the "
+                                       "exclusion list.",
+        "partition_check_bites": planted_gap_is_caught()["the_check_bites"],
     }

@@ -43,3 +43,17 @@ def test_the_value_in_use_is_checked_against_the_overlap_for_each():
         assert q["where_the_value_in_use_sits"]
     brake = O.TWO_DERIVATIONS_OF_ONE_QUANTITY[0]
     assert "midpoint, not the top" in brake["where_the_value_in_use_sits"]
+
+
+def test_the_three_axis_statement_is_on_the_face_of_the_stored_result():
+    from canine_dsp import hsa_horizon as H
+    f = H.STORED["recommended"]["the_ten_year_figure_is_a_function_of_three_assumptions"]
+    assert f["independent_assumptions"] == 3
+    assert f["correlation_measured_not_assumed"] is True
+    assert any("corr -0.794" in k for k in f)
+    lo, hi = f["the whole space"]
+    assert lo < 0.2 and hi > 0.85
+    # each end named with the assumption that produces it
+    for k, v in f.items():
+        if isinstance(v, tuple):
+            assert v[0] < v[1], k

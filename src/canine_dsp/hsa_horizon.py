@@ -436,6 +436,21 @@ STORED = {
         "by_growth_tercile": {"slowest": 0.531, "middle": 0.666, "fastest": 0.752},
         "quote_this_instead_of_the_single_figure": "0.53 to 0.75 across the growth strata, with an "
                                                    "early-detected dog at the low end",
+        # ON THE FACE OF THE RESULT, 2026-12-31: the ten-year figure is a FUNCTION of exactly THREE
+        # independent assumptions, and the third is one axis rather than two BY MEASUREMENT, not by
+        # assumption -- corr(log_left, g) = -0.794, because log_left sits inside g's own derivation
+        # and is also the burden the log requirement starts from. Reporting the residual stratum and
+        # the growth stratum separately would double-count the one quantity behind both.
+        # Each end of the range is named with the assumption that produces it, because quoting the
+        # middle of a swept range reads as a result when it is a point in a space.
+        "the_ten_year_figure_is_a_function_of_three_assumptions": {
+            "activator persistence (1 day to 8.7 years)": (0.188, 0.865),
+            "attribution of the measured survival gain (span to dosing window)": (0.139, 0.656),
+            "burden-and-growth stratum (ONE axis, corr -0.794 measured)": (0.531, 0.752),
+            "the whole space": (0.14, 0.89),
+            "independent_assumptions": 3,
+            "correlation_measured_not_assumed": True,
+        },
     },
     "variants_at_persistence_up_to_12_weeks": {"activator 8 weeks": 0.365, "36 weeks": 0.781,
                                                "72 weeks": 0.865,

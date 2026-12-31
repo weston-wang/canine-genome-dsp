@@ -4671,3 +4671,43 @@ structure — drugs in one place, procedures in another — is what hides them.
 
 **15 of 19 priced and the verdict unchanged is a different statement from never having looked**, which
 is what the count exists to distinguish.
+
+### Every kill-carrying item in exactly one list
+
+The mechanism behind both procedure misses, stated as its own shape: **a charge reaches zero with
+nobody deciding it when an item sits in neither the drug list nor the exclusion list.** That is the
+gap *between* two lists rather than a wrong entry in either, which is why no check of either list
+found it — the same structure as the lymph node line's marks covering every row exactly once.
+
+The repair is a **partition, not a search**. Every one of the 19 kill-carrying agents belongs to
+exactly one of three declared sets, and the suite fails on an agent in none of them or in two:
+
+- **in the programme** (10): splenectomy, vaccine, doxorubicin, eBAT, checkpoint antibody, oral
+  cyclophosphamide, chlorambucil, macrophage activator, epigenetic inhibitor, radioligand
+- **conditional** (6), charged with episodes 0 in the recommended programme and a real per-session
+  rate when the condition holds: lomustine, temozolomide, pericardectomy, palliative bone
+  radiotherapy, craniotomy, brain stereotactic radiosurgery
+- **assessed and left out** (3), each with its reason: kinase pair, losartan, anti-RANKL
+
+**The conditional list is the one that did not exist**, and its absence is exactly what let two
+procedures fall between the other two. The partition ships with a planted gap — an agent removed from
+every list — and the test asserts it is reported.
+
+A second vocabulary problem surfaced in building it: the exclusion list is keyed by the route matrix's
+names and the catalogue by the harm tables', the same two-vocabularies fault as the duplicate tables.
+Normalised in the check rather than renamed, because renaming a `closed_by` entry changes the matrix.
+
+### Three assumptions, not four, and the correlation measured
+
+Now on the face of the stored result, in
+`STORED["recommended"]["the_ten_year_figure_is_a_function_of_three_assumptions"]`:
+
+| assumption | range |
+|---|---|
+| activator persistence, 1 day to 8.7 years | 0.188 – 0.865 |
+| attribution of the measured survival gain, span to dosing window | 0.139 – 0.656 |
+| burden-and-growth stratum (**one** axis, corr −0.794 **measured**) | 0.531 – 0.752 |
+| the whole space | **0.14 – 0.89** |
+
+**Each end is named with the assumption that produces it**, because quoting the middle of a swept
+range reads as a result when it is a point in a space.
