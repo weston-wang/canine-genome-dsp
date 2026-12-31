@@ -43,3 +43,31 @@ def test_a_finite_course_load_is_never_multiplied_by_a_cycle_count():
     src = inspect.getsource(T.phase_load)
     beta = [ln for ln in src.splitlines() if "rng.beta" in ln][0]
     assert "days" not in beta and "synergy" not in beta
+
+
+def test_the_stratum_is_an_axis_and_the_single_figure_is_retired():
+    from canine_dsp import hsa_horizon as H
+    a = S.GROWTH_STRATUM_IS_AN_AXIS_OF_THE_VERDICT
+    assert "retired as superseded" in a["the_decision"]
+    assert "NOT replaced by another single number" in a["the_decision"]
+    rec = H.STORED["recommended"]
+    assert "quote_this_instead_of_the_single_figure" in rec
+    assert rec["by_growth_tercile"]["fastest"] > rec["by_growth_tercile"]["slowest"]
+
+
+def test_the_direction_was_already_on_the_record_and_that_is_said_so():
+    from canine_dsp import hsa_horizon as H
+    half = H.STORED["recommended"]["by_growth_half_swept"]
+    assert half["faster"] > half["slower"]          # it was there all along
+    a = S.GROWTH_STRATUM_IS_AN_AXIS_OF_THE_VERDICT
+    assert "I_DID_NOT_DISCOVER_THE_DIRECTION" in a
+    assert "0.582" in a["I_DID_NOT_DISCOVER_THE_DIRECTION"]
+
+
+def test_the_derivation_was_attempted_and_the_series_disagree():
+    d = S.CAN_AN_EARLY_STAGE_GROWTH_RATE_BE_DERIVED
+    assert d["answer"].startswith("NO")
+    assert "26225611" in d["the_cohort_the_bar_comes_from"]
+    assert "9459832" in d["the_one_explicitly_staged_series"]
+    assert "32562436" in d["a_third_axis_that_is_larger_than_stage"]
+    assert "German" in d["searched"]

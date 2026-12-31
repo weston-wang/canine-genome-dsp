@@ -121,6 +121,66 @@ THE_COMPOUNDING_FAULT_CANNOT_ARISE_HERE = {
 }
 
 
+GROWTH_STRATUM_IS_AN_AXIS_OF_THE_VERDICT = {
+    "the_decision": "the growth stratum is reported as an AXIS of the ten-year result, not as a "
+                    "sensitivity around a central figure. The single 0.65 is retired as superseded "
+                    "and is NOT replaced by another single number.",
+    "what_to_quote": "0.53 to 0.75 across the growth strata, naming the stratum the bar's own cohort "
+                     "came from (surgery-alone survival of 48-86 days, i.e. the advanced stratum) "
+                     "and saying that an early-detected dog sits at the SLOW end, which is the worst "
+                     "end.",
+    "why_not_rewire_the_prior": "there is no serial-imaging doubling time for this tumour in dogs, "
+                                "so a rewire would mean inventing the number that moves every figure "
+                                "on the line -- the opposite of the user's standing rule, which is to "
+                                "put a prior on a bounded unknown and sweep it rather than to pick a "
+                                "value. The stratum carries the uncertainty instead.",
+    "I_DID_NOT_DISCOVER_THE_DIRECTION": "hsa_horizon's own stored record already held "
+                                        "by_growth_half_swept = {slower 0.582, faster 0.716}. The "
+                                        "sign was there, in two numbers, and every summary quoted "
+                                        "the single 0.651 beside them without reading it. What was "
+                                        "added here is the MECHANISM (kills carried as multiples of "
+                                        "growth) and the STRATUM MISMATCH against the "
+                                        "early-detection assumption. Recording that plainly matters "
+                                        "more than the finding.",
+}
+
+
+CAN_AN_EARLY_STAGE_GROWTH_RATE_BE_DERIVED = {
+    "searched": "English and German (the one explicitly stage-stratified series is German). "
+                "Japanese, Chinese and Korean were searched earlier for this tumour's growth rate "
+                "and returned nothing on doubling time.",
+    "answer": "NO, and the two series that bear on it DISAGREE, which is why the stratum must carry "
+              "the uncertainty rather than a derived number.",
+    "the_cohort_the_bar_comes_from": "Wendelburg 2015 (PMID 26225611, 10.2460/javma.247.4.393), 208 "
+                                     "dogs, splenectomy alone median survival 1.6 months -- about 49 "
+                                     "days, the low end of this line's 48-86 day window. CLINICAL "
+                                     "STAGE WAS THE ONLY PROGNOSTIC FACTOR SIGNIFICANTLY ASSOCIATED "
+                                     "WITH SURVIVAL, so the stage effect is real in the very cohort "
+                                     "the growth bar is derived from. No per-stage median is "
+                                     "published, so it cannot be converted into a stage-I rate.",
+    "the_one_explicitly_staged_series": "Kessler 1997 (PMID 9459832, German, Munich), 52 dogs "
+                                        "assigned to three clinical stages -- 10 stage I (tumour "
+                                        "confined to the spleen, no metastasis), 18 stage II, 24 "
+                                        "stage III -- median survival 100 days, and NO STATISTICALLY "
+                                        "SIGNIFICANT DIFFERENCE between stages because of the "
+                                        "variance. A genuine negative from 10 stage-I dogs, not a "
+                                        "missing number: it bounds how large the stage effect can be "
+                                        "while staying invisible at that size.",
+    "a_third_axis_that_is_larger_than_stage": "Story 2020 (PMID 32562436, 10.1111/vsu.13470), 43 "
+                                              "small against 94 large breed dogs: disease-free "
+                                              "interval 446 days small against 80 large (p = 0.02 "
+                                              "for DFI, not for survival). The dog here is large "
+                                              "(median 31.5 kg), so the 80-day figure is the "
+                                              "relevant one and it is SHORTER than the 126-day "
+                                              "doxorubicin disease-free interval already on this "
+                                              "line's record. BODY SIZE separates disease-free "
+                                              "interval where stage does not, in these series.",
+    "so_the_honest_form": "a stratum-indexed verdict, 0.53 to 0.75, with the early-detected dog at "
+                          "the slow end and the reason stated. Not a derived stage-I growth rate, "
+                          "and not a single figure.",
+}
+
+
 def audit() -> dict:
     t = clearance_by_growth(n=4000)
     return {

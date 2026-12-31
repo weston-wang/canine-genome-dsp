@@ -4442,10 +4442,39 @@ twelve points worse than the headline, not better. It opens no route, because `_
 entirely in units of growth and the sign of every margin is invariant to g; what moves is the time to
 extinction against a fixed horizon. **The ten-year figure should be quoted as 0.53 to 0.75 across the
 growth strata with the early-detected dog at the low end**, not as a single 0.65 whose cohort is the
-one stratum the programme is not aimed at. The proper fix needs a growth rate from an early-stage
-cohort's own survival; there is no serial-imaging doubling time for this tumour in dogs (searched and
-recorded), so it is named and deliberately not rewired, because changing g's prior moves every figure
-on this line.
+one stratum the programme is not aimed at. **The growth stratum is now an explicit axis of the verdict and the single 0.65 is retired as
+superseded**, rather than replaced by another single number. `hsa_horizon.STORED` carries
+`by_growth_tercile` and a `quote_this_instead_of_the_single_figure` field.
+
+**An honest correction to this finding: the direction was already on the record.**
+`hsa_horizon.STORED` has held `by_growth_half_swept = {slower 0.582, faster 0.716}` all along. The
+sign was there, in two numbers, and every summary quoted the single 0.651 beside them without reading
+it. What was added here is the **mechanism** and the **stratum mismatch** against the early-detection
+assumption, not the direction.
+
+**The derivation was attempted and the series disagree**, which is why the stratum carries the
+uncertainty rather than a derived rate. Searched in English and German (the one explicitly
+stage-stratified series is German); Japanese, Chinese and Korean were searched earlier for this
+tumour's growth rate and returned nothing on doubling time.
+
+- Wendelburg 2015 (PMID 26225611), the cohort the bar comes from: 208 dogs, splenectomy alone median
+  survival 1.6 months, about 49 days, the low end of this line's 48–86 day window. **Clinical stage
+  was the only prognostic factor significantly associated with survival**, so the stage effect is
+  real in the very cohort the bar is derived from — but no per-stage median is published, so it
+  cannot be converted into a stage-I rate.
+- Kessler 1997 (PMID 9459832, Munich), the one explicitly staged series: 52 dogs, 10 in stage I
+  (tumour confined to the spleen, no metastasis), 18 stage II, 24 stage III, median survival 100 days,
+  and **no statistically significant difference between stages** because of the variance. A genuine
+  negative from 10 stage-I dogs, not a missing number: it bounds how large the stage effect can be
+  while staying invisible at that size.
+- Story 2020 (PMID 32562436) found a **larger axis than stage**: disease-free interval 446 days in
+  small breed dogs against 80 in large (p = 0.02 for disease-free interval, not for survival). The dog
+  here is large, median 31.5 kg, so the 80-day figure is the relevant one and it is **shorter than the
+  126-day doxorubicin disease-free interval already on this line's record.**
+
+Rewiring the prior is refused rather than deferred: with no doubling time in dogs it would mean
+inventing the number that moves every figure on the line, which is the opposite of the standing rule
+to put a prior on a bounded unknown and sweep it.
 
 **The compounding fault is absent for the fourth time, and the reason is architectural.** The `Load`
 record's `exposure` field has units that depend on the `chronic` flag, and the two kinds are consumed

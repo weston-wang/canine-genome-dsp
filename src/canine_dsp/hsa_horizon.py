@@ -396,10 +396,22 @@ STORED = {
         "whole_course_loads": {"circulation": 0.20, "liver": 0.12, "heart": 0.042, "marrow": 0.172,
                                "bladder": 0.134, "kidney": 0.094, "inflammation": 0.228,
                                "immune": 0.283},
+        # SUPERSEDED 2026-12-31 AS A SINGLE FIGURE. The growth stratum is an AXIS of this result,
+        # not a sensitivity around it, because every kill here is carried as a MULTIPLE of growth,
+        # so the absolute kill scales with growth and a faster tumour clears sooner against a fixed
+        # horizon. Quote the range across the strata, 0.53 to 0.75, and say that the bar's own
+        # cohort is the advanced stratum while an early-detected dog sits at the SLOW end.
+        # hsa_growth_bar_stratum.GROWTH_STRATUM_IS_AN_AXIS_OF_THE_VERDICT.
         "tumour_died_out": {"activator persistence swept 1 day to 8.7 years": 0.651,
                             "persistence at most 12 weeks": 0.865,
                             "effect permanent after one course (stress case)": 0.188},
+        # THE SIGN WAS ALREADY HERE, in these two numbers, and was never read as a finding: every
+        # summary quoted the single 0.651 beside them. What 2026-12-31 added is the MECHANISM and
+        # the stratum mismatch, not the direction.
         "by_growth_half_swept": {"slower": 0.582, "faster": 0.716},
+        "by_growth_tercile": {"slowest": 0.531, "middle": 0.666, "fastest": 0.752},
+        "quote_this_instead_of_the_single_figure": "0.53 to 0.75 across the growth strata, with an "
+                                                   "early-detected dog at the low end",
     },
     "variants_at_persistence_up_to_12_weeks": {"activator 8 weeks": 0.365, "36 weeks": 0.781,
                                                "72 weeks": 0.865,
