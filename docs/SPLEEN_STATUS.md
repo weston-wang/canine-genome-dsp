@@ -3795,3 +3795,84 @@ transformations that were simply never written down.** A citation check and a po
 `1 − (1 − rate)^(days/28)`, the time-ratio kill `k = 1 − 1/ratio`, the radioligand's overlap discount and
 pro-rating, and the checkpoint platelet Beta posterior all state their transformation in the same record as
 the figure.
+
+---
+
+## The escape catalogue audited against the killing mechanisms (2026-12-31)
+
+Prompted by another line. The generalisation it drew holds here exactly: **what a catalogue built from
+its own papers misses is a treatment failing with its target fully displayed.** Every escape in this
+line's catalogue is a cell becoming invisible (antigen loss, MHC-I loss, B2M/TAP loss), unreachable
+(sanctuary), drug-resistant, or inert (dormancy). **Not one was a cell that is fully displayed,
+correctly recognised, and still not killed.**
+
+Eight killing mechanisms were enumerated. **Three have a requirement beyond recognition, and the failure
+of all three was missing from the catalogue.** Module `hsa_effector_escapes`, 7 tests.
+
+### The deciding distinction, which is why almost nothing opens
+
+An escape acting on a mechanism whose effect size is **calibrated from an outcome** is already inside that
+number: the dogs in the trial carried whatever signal they carried, and the hazard ratio is what happened
+anyway. An escape acting on a mechanism whose effect size is **a mechanistic argument with no rate** is not
+priced in anywhere. **This line has exactly one kill leg of the second kind, and that is where the hole is.**
+
+### The three holes
+
+1. **The do-not-eat-me signal (CD47 engaging SIRP-α).** It vetoes phagocytosis of a cell the macrophage has
+   already found, and it acts downstream of polarisation — so it lands on the macrophage activator, the agent
+   that **carries this line's verdict**. According to PubMed: across 1,242 sarcoma specimens of 24 types, CD47
+   staining is bimodal (most cases either 0% or >90% of tumour cells) and **the highest scores of any subtype
+   are in chordoma, angiosarcoma and pleomorphic liposarcoma**, with SIRP-α correlating, macrophages
+   outnumbering tumour-infiltrating lymphocytes across nearly all types and M2 outnumbering M1 (Dancsok 2020,
+   PMID 32313727, [DOI](https://doi.org/10.1080/2162402X.2020.1747340)); a 2026 systematic review of 50
+   studies searched without language restriction calls expression "consistent in chordoma and angiosarcoma"
+   (Xiao 2026, PMID 42939993, [DOI](https://doi.org/10.3390/biomedicines14102187)); and the **canine**
+   CD47/SIRP-α axis is conserved biochemically and functionally (Weiskopf 2016, PMID 27856424,
+   [DOI](https://doi.org/10.1158/2326-6066.CIR-16-0105)). Graded TRANSFERRED. **It opens no cell**, because
+   the activator's effect size is the hazard ratio of a randomised trial in this disease and species. What it
+   does change: it **bounds the headroom** — recruitment is not the binding step, the veto is — and C2's weak
+   tail now has a named mechanism instead of pure sampling uncertainty.
+2. **The soluble decoy.** An activating ligand expressed on the cell *and* shed into plasma blinds the NK
+   synapse while the cell goes on displaying it. Measured in this species in another tumour: in canine
+   lymphoma MIC-A is positive in 7 of 27 and MIC-B in 20 of 27, and soluble sMIC-A and sMIC-B are
+   significantly raised, with the authors stating the synapse mechanism directly (Lopez-Montaño 2023, PMID
+   37672843, [DOI](https://doi.org/10.1016/j.vetimm.2023.110647)). Graded INDIRECT per rule 10. This lands on
+   **the one kill leg on this line with no calibrated rate**: "badge-less cells also become visible to natural
+   killer cells", a sentence with no rate, no trial and no transfer. **The correct response is to withdraw
+   that argument, not to open the cell** — routes 4 and 14 are closed by the antibody arm and the checkpoint
+   antibody, and now rest on two agents instead of two agents plus a free argument. Done, in the route note
+   and in `hsa_input_ledger`.
+3. **Complement regulators**, which **cannot be scored, and the reason is a defect in the kill description
+   rather than absent data: the antibody arm never states its effector mechanism.** It is defined by reach
+   (~0.1% of serum concentration into the compartment) and nowhere by whether the kill is Fc phagocytosis,
+   ADCC or complement. An escape against an unstated mechanism cannot be graded. Searched in this species and
+   effectively empty (one 2001 record). **The job this names: say how the antibody arm kills.**
+
+### Run in reverse, which is the sharpest finding
+
+`hsa_coverage_verification` filed CD47/SIRP-α as a **treatment class**, assessed and set aside: "no canine
+agent exists, so they would be to-build and add no closure". That is wrong twice. **It answers the wrong
+question** — whether the molecule is a useful agent is not whether it is an escape against the agent the
+verdict already depends on, and filing it under treatments retired it from the escape list without anyone
+deciding to. And **its stated reason is factually wrong**: a canine-antagonising high-affinity SIRP-α variant
+was built, stimulates phagocytosis of canine cancer cells, had single-agent efficacy in a xenograft, and with
+a canine-specific anti-CD20 **cured 100% of mice bearing canine lymphoma**, with an animal-health company
+among the authors (Weiskopf 2016). Under rule 13 that is **NEAR-FUTURE, not to-build**.
+
+**Carry this: run the catalogue both ways.** Forwards it answers "is every escape closed". Backwards it
+answers "is every molecule in the record set against both questions — can it kill, and can it stop a kill".
+A molecule filed under one heading is invisible to the other.
+
+### What the class would be for here, and what it costs
+
+Not a new route closer. It is **the only candidate found so far that could lift the activator above the hazard
+ratio of its own trial**, because it removes the veto that was in force during that trial; every other lever
+on C2 moves the schedule or the dose. Missing before it counts: a dose in the dog, CD47 measured in canine
+hemangiosarcoma (not done in any veterinary literature found here), and the anaemia the human class is known
+for — which lands on **the one binding axis on this line**. The agent that would raise the kill spends the
+budget that is already short.
+
+**Languages:** English. PubMed does not index CJK query strings (a tool limit already on this line's record,
+not a literature result), so the non-English cover comes from Xiao 2026, a systematic review run **without
+language restriction** across three databases and three trial registers by a Shanghai group — a better
+instrument for this question than a keyword search.

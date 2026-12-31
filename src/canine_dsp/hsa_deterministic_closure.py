@@ -320,7 +320,14 @@ ROUTES: tuple[Route, ...] = (
     Route("13", "dormancy / quiescence", ("vaccine_T_cell_arm", "vaccine_antibody_arm"), TRANSFERRED,
           "immune killing is not growth-dependent"),
     Route("14", "B2M / TAP loss", ("vaccine_antibody_arm", "anti_PD_1"), TRANSFERRED,
-          "the strongest case for the missing-self backup"),
+          "closed by the antibody arm and the checkpoint antibody. THE MISSING-SELF BACKUP IS "
+          "WITHDRAWN as a closure argument (2026-12-31): it was the sentence 'badge-less cells also "
+          "become visible to natural killer cells' with no rate, no trial and no transfer behind "
+          "it, and the effector-mechanism audit found the escape against it -- an activating ligand "
+          "shed as a soluble decoy blinds the NK synapse while the cell still displays the ligand, "
+          "measured in this species in another tumour (hsa_effector_escapes.THE_THREE_HOLES). The "
+          "cell does NOT open, because the backup was never load-bearing; the basis narrows from "
+          "two agents plus a free argument to two agents"),
     Route("15", "Tregs and MDSCs", ("losartan", "eBAT", "anti_PD_1"), TRANSFERRED,
           "CCR2 recruitment and uPAR+ myeloid depletion; COX-2 inhibition for the Treg axis"),
     # ADDED 2026-12-31, with the BONE site. This route exists because adding the site exposed that

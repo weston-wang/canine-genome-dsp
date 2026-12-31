@@ -157,8 +157,17 @@ MODALITY_CHECKS: tuple[Check, ...] = (
           "engagers applies unchanged: void against the antigen-null fraction of route 8, and "
           "duplicating the vaccine's T-cell arm elsewhere"),
     Check("macrophage checkpoint agents (CD47/SIRPa, CSF1R)", COVERED_BY_ARGUMENT,
-          "absent by name. They act on the axis routes 6 and 15 already close with two existing "
-          "agents; no canine agent exists, so they would be to-build and add no closure"),
+          "absent by name. CORRECTED 2026-12-31 and the old reason was wrong in two ways. It read: "
+          "'they act on the axis routes 6 and 15 already close with two existing agents; no canine "
+          "agent exists, so they would be to-build and add no closure'. (1) A canine-antagonising "
+          "high-affinity SIRP-alpha variant WAS built, stimulates phagocytosis of canine cancer "
+          "cells, and with a canine anti-CD20 cured 100% of mice bearing canine lymphoma, with an "
+          "animal-health company on the paper (Weiskopf 2016, PMID 27856424) -- NEAR-FUTURE under "
+          "rule 13, not to-build. (2) Filing the molecule as a TREATMENT retired it from the "
+          "ESCAPE list without anyone deciding to: CD47 is the veto on the phagocytosis this "
+          "line's decisive agent depends on. Both are worked in hsa_effector_escapes. No cell "
+          "opens, because that agent's effect size is the hazard ratio of a randomised trial in "
+          "dogs whose tumours carried whatever CD47 they carried"),
     Check("locoregional therapy: embolisation, ablation, electrochemotherapy, intracavitary "
           "chemotherapy", COVERED_BY_ARGUMENT,
           "absent by name. All are field- or cavity-limited and need an imaged target, the same "

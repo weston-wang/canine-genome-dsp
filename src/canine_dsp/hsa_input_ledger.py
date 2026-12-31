@@ -137,9 +137,12 @@ def conservative_requirement() -> dict:
         "pair_alone_closes_vaccine_invisible": g - proportional < 0,
         "vaccine_invisible_reading": "on the proportional reading the pair slows a vaccine-invisible "
                                      "clone but cannot shrink it. Those clones are routes 4, 8 and 14, "
-                                     "closed in the ledger by the antibody arm, natural killer cells "
-                                     "and the doxorubicin and eBAT log-kills -- none of which the "
-                                     "engine simulates. So the engine does not show them closed.",
+                                     "closed in the ledger by the antibody arm and the "
+                                     "doxorubicin and eBAT log-kills -- none of which the "
+                                     "engine simulates. So the engine does not show them closed. "
+                                     "NATURAL KILLER CELLS WERE IN THIS LIST AND ARE WITHDRAWN "
+                                     "(2026-12-31): an uncalibrated mechanism argument, now with a "
+                                     "measured escape against it; see hsa_effector_escapes.",
         "ten_year_durability_stored": {"proportional": 0.988, "additive": 1.000},
         "limit": "the pair effect was measured in mouse-borne canine tumorgrafts that respond to "
                  "the drugs. Applying it to clones that resist one partner is a transfer, already "
