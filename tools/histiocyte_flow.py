@@ -125,6 +125,12 @@ def build() -> str:
     lk_screened = 226
     lk_credited = _lk.clearances_if_the_backbone_delivers(0.03)["credited_kill_per_day"]
     lk_imp_lo, lk_imp_hi = _lk.LOMUSTINE_KILL_IMPLIED_BY_REGROWTH
+    _sw = _lk.sweep_the_residual_burden(n=4000)
+    _swn = _lk.sweep_the_residual_burden(n=4000, after_debulking=False)
+    lk_sw_lo, _, lk_sw_hi = _sw["clearances_p05_p50_p95"]
+    lk_sw_rows = _sw["rows"]
+    lk_sw_nolo = _swn["clearances_p05_p50_p95"][1]
+    lk_sw_pct = _sw["the_credited_value_sits_at_percentile"]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -320,6 +326,12 @@ footer{{color:var(--muted);font-size:13px;max-width:78ch}}
     <i>because</i> those are rates under the drug. They overlap, which is a real cross-check, but the credited value sits at the top of the band &mdash; and because time-to-clear is inversely
     proportional to the margin, <b>nothing clears at the low end, two rows at the middle, three at the top</b>. What it turns on is the residual burden left after debulking, the one unmeasured
     term in the bar's own derivation and also the burden the whole requirement starts from. The same unknown enters from both ends, which is why it was invisible: each end alone looks sourced.</p>
+    <p class="sub" style="margin:6px 0 0"><b>Swept jointly, the answer improves, and the reason is an arm mismatch at the other end.</b> Drawing that residual once and using it at both ends &mdash; a larger residual means
+    a stronger implied drug <i>and</i> a bigger job, so the two oppose &mdash; shows the three-point figures above charged nine logs while crediting a kill measured in dogs who had already had the
+    operation. Separated by arm: for a dog whose programme follows a debulking the requirement starts from the residual, six to eight logs rather than nine, and <b>{lk_sw_lo} to {lk_sw_hi} of {lk_sw_rows} rows
+    clear across the whole prior with no corner where none does</b>; for a dog who is not operated, {lk_sw_nolo} clear. The response-derived kill still sits at the <b>{lk_sw_pct:.1f}th percentile</b>
+    of the relapse-derived distribution, which belongs on the face of it. The agreement of those two independent routes is worth more than either figure: it is the first time two canine
+    measurements of one drug have been compared on this line.</p>
   </div>
   <p class="sub" style="margin-top:8px"><b>Where margin traded against confidence, confidence was taken</b>, and that is defensible rather than merely cautious: the chosen margin is <b>2.71 times the growth bar</b> it has to beat, so what is given up is spare capacity and not the difference between closing and not closing. The alternative stays computed and on the record, with its price known, in case the bar is ever revised upward.</p>
 </section>

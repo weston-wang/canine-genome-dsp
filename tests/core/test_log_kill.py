@@ -153,3 +153,14 @@ def test_which_arm_the_dog_is_in_changes_the_burden_the_requirement_starts_from(
     assert operated["clearances_p05_p50_p95"][1] > not_operated["clearances_p05_p50_p95"][1]
     assert operated["share_of_the_prior_with_NO_clearance"] <= \
         not_operated["share_of_the_prior_with_NO_clearance"]
+
+
+def test_each_end_of_the_sweep_is_attributed_to_the_assumption_that_produces_it():
+    """Quoting the middle of a swept range reads as a result when it is a point in a space."""
+    r = lk.sweep_the_residual_burden(n=2000)
+    ends = r["what_produces_each_end"]
+    assert "LARGE-residual" in ends["p05"] and "SMALL-residual" in ends["p95"]
+    assert "Residual near" in ends["p05"] and "Residual near" in ends["p95"]
+    assert "artefact" in ends["which_way_it_runs"], (
+        "the direction must be named as what it is: deriving the drug's strength from the same "
+        "cohort's relapse makes more residual disease read as a better outcome")

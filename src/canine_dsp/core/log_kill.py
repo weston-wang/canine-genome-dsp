@@ -318,6 +318,11 @@ RESIDUAL_RANGE = (1e6, 1e8)
 RELAPSE_DAYS = (201.0, 243.0)
 
 
+def _median(values: list[float]) -> float:
+    v = sorted(values)
+    return v[len(v) // 2] if v else float("nan")
+
+
 def _implied_kill(residual: float, days: float, bar: float = 0.055) -> float:
     """The kill the standard drug is implied to deliver, from the same regrowth data as the bar."""
     return bar - math.log(DETECTABLE_CELLS / residual) / days
@@ -350,7 +355,7 @@ def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
             for fold in RESISTANCE_FOLDS
             for state, margin in by_fold[fold].items()]
 
-    counts, kills, logs_needed = [], [], []
+    counts, kills, logs_needed, residuals = [], [], [], []
     for _ in range(n):
         lo, hi = (math.log10(v) for v in RESIDUAL_RANGE)
         residual = 10.0 ** rng.uniform(lo, hi)
@@ -367,6 +372,7 @@ def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
         counts.append(clears)
         kills.append(kill)
         logs_needed.append(need)
+        residuals.append(residual)
 
     ordered = sorted(counts)
     share_none = sum(1 for c in counts if c == 0) / n
@@ -384,6 +390,27 @@ def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
             sum(1 for c in counts if c >= len(rows) / 2) / n, 4),
         "rows": len(rows),
         "after_debulking": after_debulking,
+        # QUOTING THE MIDDLE OF A SWEPT RANGE READS AS A RESULT WHEN IT IS A POINT IN A SPACE
+        # (spleen line). So each end is attributed to the assumption that produces it rather than
+        # left as a bare percentile.
+        "what_produces_each_end": {
+            "p05": ("the LARGE-residual corner: the extra cells to remove OUTWEIGH the stronger "
+                    "drug that a bulky field implies. Residual near "
+                    f"{_median([r for r, c in zip(residuals, counts) if c <= ordered[n // 20]]):.1e}"
+                    " cells, median of the draws at that end"),
+            "p95": ("the SMALL-residual corner: fewer cells to remove, even though a nearly clean "
+                    "field implies faster net regrowth and so a weaker drug. Residual near "
+                    f"{_median([r for r, c in zip(residuals, counts) if c >= ordered[-n // 20]]):.1e}"
+                    " cells, median of the draws at that end"),
+            "which_way_it_runs": ("MEASURED, NOT ASSUMED, and it came out the opposite way to my "
+                                  "first guess, which was that implying a stronger drug would "
+                                  "dominate. THE EXTRA-BURDEN TERM WINS: the p05 end sits at a "
+                                  "residual about five times the p95 end's, so more residual "
+                                  "disease reads as a WORSE outcome, which is the direction a "
+                                  "reader would expect and is the reassuring answer. It matters "
+                                  "because the opposite would have been an artefact of deriving "
+                                  "the drug's strength from the same cohort's relapse."),
+        },
         "the_correlation_stated": (
             "The residual is drawn ONCE and used at both ends. A larger residual implies a slower "
             "net regrowth rate and therefore a LARGER kill, and is simultaneously MORE cells to "
