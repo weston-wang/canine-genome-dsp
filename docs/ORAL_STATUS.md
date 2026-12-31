@@ -11,6 +11,34 @@ Branch `project/oral`. **No pull request exists, on purpose:** the line branches
 
 ## CURRENT POSITION (2026-12-31, latest — supersedes the block below it)
 
+### AGE IS NOT A FACTOR IN THE SEARCH (Wes, 2026-12-31) — read this before the prize table
+
+*"dont look at age as part of this, im saying that shouldnt be a factor in our search from the
+getgo."* Barred on this line and every other, as **rule 16** in `CLAUDE.md`:
+
+- bounding what a cure is worth by how long the dog would otherwise have lived;
+- deprioritising a stage, stratum or site because its dogs are old;
+- any argument that a ten-year horizon exceeds the natural lifespan of a dog that presents late.
+
+**The ten-year bar stands as stated and the search is run as if the dog has the time.** So the prize
+table below is **withdrawn as a ceiling** and kept only as a measurement; its `alive_if_cured_today`
+multiplier and the stage prize-ceiling column may not be quoted as bounds on anything. The ten-year
+caveat keeps the half that is a statement about the fitted range of the curve, which is a fact about
+the data, and drops the half that compared 21.4 years against the oldest dog on record, which is the
+barred form. Marked in code with `WITHDRAWN UNDER RULE 16` rather than deleted, and pinned by two
+tests so neither half can drift back.
+
+**ONE NUMBER, TWO USES, AND ONLY ONE IS BARRED.** Measuring what removing this class of disease
+*returns* — mean age at death 11.73 to 13.00 years, about **1.27 years** — answers Wes's own question
+and stands. Using it as a *ceiling* on what a cure may be worth is withdrawn.
+
+**WHAT IS UNTOUCHED:** treatment mortality and the whole-course toxicity budget, computed in the real
+animal, because the therapy cannot kill the patient. Those are facts about what the treatment does to
+the dog, not about what the dog had left. The log-kill arithmetic is untouched too.
+
+---
+
+
 **ON HOLD at Wes's instruction** ("focus on the original 3 lines, put others on hold until you solve
 those again"). Stopped at a clean point: everything below is computed, tested and pushed.
 

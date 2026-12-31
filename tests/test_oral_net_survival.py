@@ -320,3 +320,31 @@ def test_the_ten_year_row_is_labelled_as_an_extrapolation():
     label = w["THE_TEN_YEAR_ROW_IS_AN_EXTRAPOLATION_AND_MUST_BE_LABELLED_ONE"].lower()
     for phrase in ("extrapolation", "fitted", "21.4", "23 years"):
         assert phrase in label, f"the ten-year caveat does not mention {phrase!r}"
+
+
+def test_no_age_based_ceiling_is_presented_as_a_bound():
+    """RULE 16. The user barred age as a factor in the search on 2026-12-31.
+
+    Two things must both hold and they pull in opposite directions, which is why this is a test and not
+    a comment. The prize table must say on its face that it is withdrawn as a ceiling, and the
+    measurement of what removing the disease returns must still be there, because that one answers his
+    own question. Deleting both would lose a real result; keeping both unlabelled would keep the barred
+    use alive.
+    """
+    doc = ns.what_a_cure_is_worth.__doc__
+    assert "WITHDRAWN AS A CEILING" in doc, (
+        "the prize table does not say it is withdrawn as a ceiling, so it reads as a bound")
+    assert "RULE 16" in doc
+    # And the measurement it is distinguished from must still compute.
+    r = ns.is_this_cancer_part_of_why_dogs_do_not_live_longer(n=40)
+    assert r["years_cancer_costs_the_population"] > 0.0
+
+
+def test_the_ten_year_caveat_keeps_the_data_statement_and_drops_the_lifespan_one():
+    """A horizon qualified by a lifespan is barred; a figure qualified by its fitted range is required."""
+    w = ns.what_a_cure_is_worth()
+    label = w["THE_TEN_YEAR_ROW_IS_AN_EXTRAPOLATION_AND_MUST_BE_LABELLED_ONE"]
+    assert "extrapolation" in label.lower() and "fitted" in label.lower(), (
+        "the statement about the curve's fitted range was removed; that half is required")
+    assert "WITHDRAWN UNDER RULE 16" in label, (
+        "the lifespan comparison is either still live or was deleted without a marker")

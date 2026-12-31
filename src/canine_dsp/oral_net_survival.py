@@ -768,10 +768,21 @@ REMAINING_NATURAL_LIFE_YEARS = ev.Input(
 def what_a_cure_is_worth(n: int = 20_000, seed: int = 5) -> dict:
     """Price the prize before arguing about which agent to add to it.
 
+    *** WITHDRAWN AS A CEILING UNDER RULE 16, AND KEPT AS A MEASUREMENT. ***
+
+    The user, 2026-12-31: "dont look at age as part of this, im saying that shouldnt be a factor in our
+    search from the getgo." So NOTHING in this project may bound what a cure is worth by how long the dog
+    would otherwise have lived, nor deprioritise a stage or a site because its dogs are old. The numbers
+    below are no longer a ceiling on any closure and must never be quoted as one.
+
+    WHAT THEY STILL ANSWER, which is a different question and his own: how much this class of disease
+    costs. `is_this_cancer_part_of_why_dogs_do_not_live_longer` is the function for that, and it stands.
+    ONE NUMBER, TWO USES: as an answer to "do these cancers hold canine lifespan down", it stands; as a
+    bound on what a treatment may be credited with, it is withdrawn.
+
     THE POINT OF DOING THIS FIRST. Two other lines of this project priced their strata and found the
     whole prize in the easiest stratum to be a few percentage points, which turns a judgement call
-    about an extra agent into a priced decision. The prize is the gap between surviving the tumour and
-    surviving at all: a cure cannot buy a dog more life than it had left.
+    about an extra agent into a priced decision.
 
     SCOPE, STATED RATHER THAN GLOSSED: this line's survival arms are not stage-stratified, because the
     cohort behind them does not publish per-stage curves in the record read. So the prize is priced
@@ -827,10 +838,14 @@ def what_a_cure_is_worth(n: int = 20_000, seed: int = 5) -> dict:
             "It is no longer zero, and that is a real change, but it is the TAIL OF A FITTED CURVE and "
             "not a count of dogs. The Weibull was fitted to quantiles spanning 8.9 to 14.2 years, so "
             "every statement past about 15 years is extrapolation beyond the data that set the fit, and "
-            "a Weibull's right tail is fatter than canine mortality at extreme age. Ten more years from "
-            "a presentation at 11.4 means reaching 21.4, against a maximum age at death of 23 years 5 "
-            "months observed once in 15,881 deaths -- so the true share is well below what this curve "
-            "gives. The figure is reported rather than tuned away, because tuning a fitted input until "
+            "a Weibull's right tail is fatter than canine mortality at extreme age, so the true share is "
+            "below what this curve gives. WITHDRAWN UNDER RULE 16, and kept visible rather than deleted: "
+            "this caveat used to continue 'ten more years from a presentation at 11.4 means reaching "
+            "21.4, against a maximum age at death of 23 years 5 months observed once in 15,881 deaths'. "
+            "That is the BARRED form -- a horizon qualified by a lifespan -- and the user ruled it out "
+            "(2026-12-31: \"dont look at age as part of this\"). What survives is the statement about "
+            "THIS CURVE's fitted range, which is a fact about the data and is required. "
+            "The figure is reported rather than tuned away, because tuning a fitted input until "
             "an unwelcome number disappears is the move this project forbids. What is SOUND here is the "
             "two-year and five-year rows, which sit inside the fitted range."),
         "the_correction_that_produced_these_numbers": (
@@ -865,6 +880,12 @@ def the_prize_by_stage(n: int = 20_000, seed: int = 6) -> dict:
     TWO-YEAR WINDOW THE TUMOUR TAKES FROM THAT DOG, and the stage-specific growth bar says exactly
     that: time from a presenting burden to a lethal one scales as 1/g, so a stage whose bar is nearly
     three times another's loses its window nearly three times faster.
+
+    *** THE `alive_if_cured_today` MULTIPLIER IS WITHDRAWN UNDER RULE 16. *** It bounds each stage's
+    prize by the dog's own remaining life, which the user barred on 2026-12-31. What is NOT withdrawn is
+    the other half: how much of a two-year window the TUMOUR takes at each stage's own growth rate, which
+    is a property of the cancer and not of the patient. Read the share-of-window column; do not quote the
+    prize-ceiling column as a bound on anything.
 
     THE CEILING RISES MONOTONICALLY WITH STAGE, AND IT IS THE ACHIEVABILITY THAT FALLS. I expected the
     middle peak another line found on a spread axis and the computation says otherwise, so the
