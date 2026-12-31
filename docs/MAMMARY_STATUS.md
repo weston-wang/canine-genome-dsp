@@ -89,6 +89,17 @@ that ten years from this disease's presentation age exceeds a natural lifespan. 
 and the toxicity budget stay, computed in the real animal.** Read the whole of this block under that
 ruling; where an earlier version of it conflicts, this governs.
 
+**THE BAR IS NO LONGER A HORIZON AT ALL, so this quantity answers what the disease COSTS and never what
+horizon a programme reaches.** Wes, 2026-12-31: *"you are thinking statistics, im thinking if you remove
+that as a failure mode, and start introducing anti aging things, 20+ is probably much more possible
+right"*, then *"ok so anchor everything on that"*. The bar is that **the disease is removed as a failure
+mode, permanently, with the dog surviving the treatment**. Removing the cancer and lowering the ageing
+rate **compound rather than add**, so the years the dog then lives belong to the anti-ageing side and not
+to this search. Consequences for anyone copying this block: **holding earns nothing**, a delay earns
+nothing, durability is judged by whether the tumour **can come back** rather than by how long the dog is
+observed, and the evidence form of a closure is **the day the last cell is gone inside the documented
+dosing window**. Do not build a horizon calculation from the table below; the bar no longer asks for one.
+
 **The wrong quantity.** A survival-probability gap at a fixed horizon — all-cause against
 cancer-specific survival at two years, say — answers "how many more dogs are alive at two years if the
 cancer is cured". It is a correct quantity and the wrong one for a ten-year question, because **removing
@@ -2601,3 +2612,54 @@ that stratum's own cancer-specific curve and not an age or remaining-life term, 
 reason the ruling permits (1.01 years taken, still much the smallest, because surgery already took them).
 And the anaesthetic mortality rows are conditioned on **stage**, derived from the CEPSAF physical-status
 split, which is sickness rather than age; they are treatment mortality and stay.
+
+---
+
+## Thirty-sixth entry (2026-12-31) — the bar is removal of a failure mode, and the arrest cap was never what bound this line
+
+Wes has reset the bar: *"if you remove that as a failure mode, and start introducing anti aging things,
+20+ is probably much more possible right"*, then *"ok so anchor everything on that"*. **It is no longer
+ten years alive. It is that this disease is removed as a failure mode, permanently, with the dog
+surviving the treatment.** Removing the cancer and lowering the ageing rate compound rather than add, so
+the years the dog then lives belong to the anti-ageing side, not to this search.
+
+**What this does to the verdict is framing, not arithmetic.** Nothing holds, 785 of 785 route-by-site
+cells are open, and under the old bar that was "a long way from ten years". Under this one it is simply a
+line that does not clear. Three presentational consequences, now applied:
+
+- **Holding earns nothing, so it stops being the headline.** This line led with "nothing holds — holding
+  is κ = 1.0 and the catalogue reaches 0.475", treating holding as the milestone and clearing as a second
+  question. Under this bar there is one bar, clearing, and one delivered figure against it.
+- **The days-of-delay quantity (entry 27) is worth zero toward closure.** 31/97/384/390/359 days still
+  describes what the agents do and must no longer be read as partial progress.
+- **The model's structure fits this bar better than the old one.** Durability by whether the tumour can
+  come back is exactly the clearing condition this model already computes, min ln N ≤ 0, rather than an
+  observation period. The answer in the new evidence form — the day the last cell is gone inside the
+  dosing window — is that **there is no such day in any stratum**, because with κ below the requirement
+  the burden rises monotonically and never approaches one cell.
+
+**And the bar exposes something the old framing hid: the arrest cap was never the binding constraint on
+this line.** The cap limits each *agent* to at most the whole growth rate; the *sum* has no cap, so the
+ceiling on the sum is the number of agents credited in that stratum.
+
+| stratum | agents credited | ceiling on the sum | delivered | share of its own ceiling | required to clear |
+|---|---|---|---|---|---|
+| stage 0 | 2 | 2.0 | 0.059 | 2.9% | **4.312** |
+| stage I | 3 | 3.0 | 0.057 | 1.9% | **4.312** |
+| stage II | 5 | 5.0 | 0.394 | 7.9% | 2.138 |
+| stage IIIA | 5 | 5.0 | 0.475 | 9.5% | 1.736 |
+| stage IIIB | 5 | 5.0 | 0.475 | 9.5% | 1.212 |
+
+**The catalogue runs at 2–10% of what its own agent count permits**, so "88% of this catalogue is capped
+at κ = 1.0" was never the reason nothing closes. **The agents are weak, not capped.** If every credited
+agent worked perfectly, stages II, IIIA and IIIB would clear comfortably — 5.0 against 2.138, 1.736 and
+1.212 — and the gap is between the measured effect sizes and the cap, not between the cap and the
+requirement.
+
+**That splits the line into two different problems, which is the useful output of this reframing.** In
+**stage 0 and stage I the catalogue cannot clear at any efficacy whatever**: the ceiling is 2.0 and 3.0
+against a requirement of 4.312, so no improvement in any credited agent closes those strata and the only
+route is **more agents credited there** — which entry 17 scoped out on cohort grounds, and which is
+therefore where a search should go. In **stages II, IIIA and IIIB the structure permits clearing** and
+only the effect sizes fall short. The first is a catalogue problem and the second is a potency problem,
+and before this entry both read as one number.

@@ -810,3 +810,35 @@ def test_the_prize_is_an_area_and_the_primary_figure_carries_no_competing_risk()
     assert (area["stage I"]["the vertical gap at two years, for comparison, in points"]
             < area["stage II"]["the vertical gap at two years, for comparison, in points"])
     assert area["stage I"]["years a perfect cure buys"] > area["stage II"]["years a perfect cure buys"]
+
+
+def test_the_arrest_cap_is_not_what_binds_and_two_strata_cannot_clear_at_any_efficacy():
+    """Entry 36. The cap limits each AGENT to the whole growth rate; the SUM has no cap.
+
+    So the ceiling on the sum is the number of agents credited in that stratum, and this line runs at
+    2-10% of that ceiling -- "88% of the catalogue is capped" was never the reason nothing closes. The
+    agents are weak, not capped. That splits the line into a CATALOGUE problem in the early strata and
+    a POTENCY problem in the late ones, which read as one number before this entry.
+    """
+    req = cl.the_requirement_by_stage()
+    cannot, could = [], []
+    for stage in ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB"):
+        axes = cl.the_two_axes(stage=stage)
+        n = len(axes["sustained kill, as a multiple of growth (capped at 1.0 by arrest)"])
+        ceiling = float(n)                      # every credited agent at its individual cap of 1.0
+        delivered = axes["delivered, which IS comparable to 1.0"]
+        needed = req[stage]["kappa needed"]
+
+        assert delivered < 0.25 * ceiling, (
+            f"{stage}: delivered {delivered:.3f} against a ceiling of {ceiling:.1f}. If this ever "
+            "approaches the ceiling the cap becomes the binding constraint and entry 36's split "
+            "between a catalogue problem and a potency problem no longer holds")
+        (cannot if ceiling < needed else could).append(stage)
+
+    assert cannot == ["stage 0", "stage I"], (
+        f"stage 0 and stage I must be the strata that cannot clear at ANY efficacy -- ceilings 2.0 "
+        f"and 3.0 against a requirement of 4.312 -- and the set is {cannot}. A change here means "
+        "either a kill was rescoped into an early stratum or the requirement moved")
+    assert could == ["stage II", "stage IIIA", "stage IIIB"], (
+        f"the later strata must remain structurally able to clear, so that their shortfall is a "
+        f"potency problem and not a catalogue one; got {could}")
