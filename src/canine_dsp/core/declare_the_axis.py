@@ -73,6 +73,8 @@ DECLARED: dict[str, str] = {
     "the_evidence_register.what_the_cell_therapy_would_have_to_supply": "POTENCY_AND_EXPOSURE",
     "the_evidence_register.the_engager_outside_the_skull": "POTENCY_AND_EXPOSURE",
     "the_marrow_graft_restored.does_it_reach_zero": "POTENCY_AND_EXPOSURE",
+    "the_objective_cannot_see_depth.what_a_forward_construct_must_now_supply":
+        "POTENCY_AND_EXPOSURE",
     "survivable.closes_and_survivable": "TOXICITY",
     "survivable.share_of_sweep_survivable": "TOXICITY",
     "sites.marrow_gates_coupled": "TOXICITY",

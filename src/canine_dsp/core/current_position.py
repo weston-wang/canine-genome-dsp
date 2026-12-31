@@ -32,12 +32,16 @@ def live_claims() -> dict:
     strict = wk.both_readings()
     every_dog = nsd.the_verdict_for_every_dog()
     from . import the_marrow_graft_restored as graft
+    from . import the_objective_cannot_see_depth as tocd
+    tbt = tocd.the_strict_reading_term_by_term()
     left = graft.does_it_reach_zero()["by_state"]["in remission, just below detection"][
         "2 fraction(s)"]["left_for_the_graft_s_immune_effect_logs"]
     bar = tyh.against_the_bar_as_wes_reset_it()
     table = hac.side_by_side(tyh.DOSING_WINDOW_DAYS, after_debulking=True)
     return {
         "graft_logs_left": left,
+        "term_by_term_short_by": tbt["best_row_short_by"],
+        "term_by_term_rows_that_hold": tbt["rows_that_even_hold"],
         "rows_per_patient": every_dog["rows_per_patient"],
         "rows_closed_for_every_dog": every_dog["rows_closed_for_every_dog"],
         "rows_removing_the_disease": bar["rows_removing_the_disease_as_a_failure_mode"],
@@ -102,8 +106,12 @@ def render() -> str:
         f"  drug, whose kill is derived from an objective RESPONSE RATE and contributes\n"
         f"  {c['what_the_response_rate_contributes']}/day, 46% of the best margin — and this line's own\n"
         "  endpoint gate forbids a response share as clearing evidence. Strip it and NOTHING clears,\n"
-        f"  the best row missing by {c['how_far_short_the_best_strict_row_is']}, the narrowest failure\n"
-        "  on the line and still a failure. On the permissive reading the\n"
+        f"  the best row missing by {c['how_far_short_the_best_strict_row_is']} IF MEBENDAZOLE COUNTS.\n"
+        "  It should not yet: its potency is a 72-hour viability reading (PMID 28078780), the same\n"
+        "  class of endpoint refused for the proteasome inhibitor until its apoptosis data were read.\n"
+        f"  TERM BY TERM, on the one agent whose own measurement shows cells lost, the best row is\n"
+        f"  {c['term_by_term_short_by']} short and only {c['term_by_term_rows_that_hold']} of\n"
+        f"  {c['rows_per_patient']} rows even hold. On the permissive reading the\n"
         f"  burden reaching zero on days {days} of a {c['window_days']}-day window — the longest dosing\n"
         "  documented in this disease at this site in a dog (PMID 39761568) — from 6.5 logs of residual\n"
         "  after resection, which is the entry condition Wes confirmed. An extinction day inside the\n"

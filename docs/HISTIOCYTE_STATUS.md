@@ -38,8 +38,12 @@ is also why age is not an input to this search at all.
   drug, whose kill is derived from an objective RESPONSE RATE and contributes
   0.0445/day, 46% of the best margin — and this line's own
   endpoint gate forbids a response share as clearing evidence. Strip it and NOTHING clears,
-  the best row missing by 3.4%, the narrowest failure
-  on the line and still a failure. On the permissive reading the
+  the best row missing by 3.4% IF MEBENDAZOLE COUNTS.
+  It should not yet: its potency is a 72-hour viability reading (PMID 28078780), the same
+  class of endpoint refused for the proteasome inhibitor until its apoptosis data were read.
+  TERM BY TERM, on the one agent whose own measurement shows cells lost, the best row is
+  91% short and only 6 of
+  12 rows even hold. On the permissive reading the
   burden reaching zero on days 155, 155, 202, 218, 240, 276 of a 278-day window — the longest dosing
   documented in this disease at this site in a dog (PMID 39761568) — from 6.5 logs of residual
   after resection, which is the entry condition Wes confirmed. An extinction day inside the
@@ -6096,3 +6100,13 @@ core/the_deeper_resection.py. 715 core tests pass.
 3. *Does it reach zero in this disease?* Not shown. The 10 Gy conditioning's kill on these cells is unmeasured, so radiosensitivity is swept over a class range (0.15 to 0.60 per Gy, labelled a class assumption). With the drugs it leaves 2.5 to 5.5 logs short in remission. Reaching zero without the donor cells' own effect would need 0.74 to 0.99 per Gy, above the whole range. The donor-cell effect has no measurement in this disease in a dog; the one human report shows control while graft-versus-host disease was active and relapse when it resolved (PMID 26765473).
 
 **Marrow row: OPEN, and no longer for want of a mechanism.** By stratum: no matched sibling, open as before; matched and not in remission, open and costly; matched and in remission, obtainable and affordable, open on one unmeasured quantity. 736 core tests pass.
+
+---
+
+## 2026-12-31 22:15 UTC. The optimiser cannot see depth, and the 3.4% gap was not the strict gap
+
+**Check relayed from the lymph node line**, whose optimiser gave a marrow graft a zero dose. Same defect here (`core/the_objective_cannot_see_depth.py`). The objective is the worst MARGIN and reads no window and no burden; none of its five variables buys depth or time. Offered a probe agent with no rate and a one-off depth, it takes a dose of zero; under "reach zero soonest inside the same budgets" it takes the whole dose. Over the existing five variables the two objectives pick the same point, because with the starting logs fixed soonest-to-zero and largest-margin are one ordering. So the defect is in WHICH AGENTS ARE ON THE MENU: the resection, the conditioning dose, the graft and any window extension could never be chosen at any size.
+
+**The larger finding the check forced.** Asking term by term what may enter a depth sum: the "cells-lost margin" still contained mebendazole, whose potency is a 72-hour MTT reading with tubulin disruption on immunofluorescence (PMID 28078780). That is the endpoint class refused for the proteasome inhibitor until its apoptosis data were read. Recomputed on the one qualifying agent alone, through the same margin machinery: 0 of 12 rows reach zero, 6 of 12 even hold, and the best row is 91% short (0.0047 against 0.0538 per day), not 3.4%. The requirement to quote is about 0.049 to 0.062 per day of cells-lost kill, not 0.002. Ten extra days and a 1.7-fold deeper resection are both irrelevant at that size. Mebendazole is carried as NOT SHOWN, not refuted: its paper calls it cytotoxic and this line has read only the abstract.
+
+**Forward construct re-solved on the larger shortfall:** the cell therapy against CD204 needs 0.061 to 0.164 per day by site, 80% down to 45% of its declared range. 741 core tests pass.

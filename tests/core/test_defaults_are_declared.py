@@ -76,6 +76,12 @@ DECLARED: dict[str, str] = {
         "window in this disease, 278 days (PMID 39761568), the same figure log_kill uses",
     "the_marrow_graft_restored.the_gate.control_share": "1.0 scores the dog as controlled, so the "
         "gate answers only whether the price is affordable IF the graft clears; said in its output",
+    "the_objective_cannot_see_depth.offer_a_depth_agent.one_off_logs": "an illustrative depth for a "
+        "PROBE agent that exists only to test what the objective can see; the result (zero dose "
+        "under a margin objective) holds at any positive value and no verdict reads it",
+    "the_objective_cannot_see_depth.offer_a_depth_agent.extra_window_days": "as above, for a window",
+    "the_objective_cannot_see_depth.offer_a_depth_agent.cost": "the same size as "
+        "optimise.SESSION_TIE_BREAK, so the probe is no more penalised than a sonication",
     # robustness shares, which must never meet an outcome share
     "optimise.optimise_chance_constrained.required": "a share of the PRIOR the optimiser must satisfy, "
         "i.e. a robustness constraint. Already found once to have been published as though it were an "
