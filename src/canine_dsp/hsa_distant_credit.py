@@ -29,7 +29,7 @@ from canine_dsp import hsa_optimize as O
 
 WHERE_THE_RATES_WERE_MEASURED = (
     {
-        "input": "ACTIVATOR_IN_CORNER (the macrophage activator's hazard ratio)",
+        "input": "ACTIVATOR_IN_CORNER (the activator's median kill inside the corner, as a multiple of growth -- NOT its hazard ratio, which is how this field first read it; corrected 2026-12-31, see hsa_two_collections)",
         "trial": "Vail 1995, 32 randomised dogs with splenic disease of this type, PMID 9815908",
         "readout": "DISTANT. Given adjuvantly after splenectomy and chemotherapy; the endpoints are "
                    "disease-free interval and overall survival, so the only disease it could have "

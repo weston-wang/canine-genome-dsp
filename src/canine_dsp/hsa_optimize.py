@@ -36,7 +36,13 @@ CYCLE_DAYS = 28.0
 REQUIRED_DAYS = 540.0   # the corner requires the kill held 18 months
 
 # --- central estimates, each traceable to the record ------------------------------------
-ACTIVATOR_IN_CORNER = 0.59   # median m0 inside the corner, as a multiple of growth
+ACTIVATOR_IN_CORNER = 0.59   # median m0 inside the corner, as a multiple of growth.
+                             # VERIFIED 2026-12-31 against the distribution it summarises,
+                             # for the first time: median m0 among draws with m0 < 1 (the
+                             # corner's defining condition) is 0.6091 over 200,000 draws,
+                             # with 43.6% of the space in the corner. Within 3%. It is a
+                             # KILL MULTIPLE, not the hazard ratio, whose corner boundary
+                             # happens to carry the same digits.
 VACCINE = 0.50               # U(0.42, 0.58)
 BRAKE_ARREST = 0.59          # U(0.52, 0.66), UNDISCOUNTED. hsa_horizon multiplies the same
                              # range by U(0,1) to honour the Matsuyama negative, so this module
@@ -108,6 +114,14 @@ def _worst_margin(x: np.ndarray) -> float:
     act_kill = ACTIVATOR_IN_CORNER * min(1.0, (w_act * 7.0) / REQUIRED_DAYS)
     # growth is 1 in these units; the brake removes a share of it while it is being given
     growth = 1.0 - BRAKE_ARREST * min(1.0, (y_brake * 365.0) / REQUIRED_DAYS)
+    # THE SOLVER'S POSITION INSIDE AN INTERACTION THE SIMULATION SWEEPS, stated 2026-12-31 after
+    # the lymph node line's two-collections check. This line is FULL ADDITION: the three kills are
+    # summed with no interaction term. hsa_horizon.simulate consumes max(v, m) + U(0,1)*min(v, m),
+    # i.e. anywhere from winner-takes-all to full addition, so the solver sits at the GENEROUS END.
+    # Margin +1.0493 here, +0.5950 at mix 0.5, +0.1407 at winner-takes-all -- nothing opens, but the
+    # recorded marrow-protection trigger (margin below ~0.4) fires at the pessimistic end.
+    # Deliberately NOT unified: a chance-constrained optimum under winner-takes-all is a different
+    # object from one under addition. See hsa_two_collections.THE_FIFTH_DIVERGENCE.
     invisible = act_kill + epi_kill + rad_kill - growth
     visible = invisible + VACCINE
     return float(min(invisible, visible))

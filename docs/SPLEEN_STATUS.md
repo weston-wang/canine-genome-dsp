@@ -4164,3 +4164,61 @@ and the effect is under-delivered, each named, neither used to excuse the other.
 number with a reassuring label. This fault has that shape exactly — the loss of activator effect
 inside the block was never chosen, it is a by-product of the floor, and it has been quietly making
 every figure on this line more pessimistic about the one agent the verdict turns on.
+
+---
+
+## Does the audit read the same object the solver reads? (2026-12-31)
+
+From the lymph node line, and it is the shape a record-versus-code walk misses: its pinning guard
+passed clean while its solver consumed a kill rate three times the recorded one, because each read a
+different collection. This line has two collections too — `hsa_horizon.draw()` produces the priors
+the ten-year simulation consumes, and `hsa_optimize` carries its own central estimates the solver
+consumes. Four divergences were already named. Module `hsa_two_collections`, 7 tests, which compares
+every solver constant against **the median of what `draw()` actually produces**, not against what a
+comment says the prior is.
+
+### A fifth divergence, and it is an arithmetic rule rather than a value
+
+`hsa_optimize._worst_margin` adds the three kills linearly, so **the solver assumes full additivity
+with no interaction term at all.** `hsa_horizon.simulate` consumes `max(v, m) + mix·min(v, m)` with
+mix ~ U(0,1) — anywhere from winner-takes-all to full addition. **The solver sits at the generous end
+of an interaction the simulation sweeps, and nothing in the module said so.**
+
+**Why no earlier check saw it: it is not a number that differs, it is a rule.** Every check built on
+this line compares values. A rule has no field to pin a citation to and no stated value to compare
+against a consumed one, so the pointer test, the stated-versus-consumed test and the monotone census
+all pass over it. That is the lymph node line's lesson in general form: **two collections can differ
+in how they combine, not only in what they hold.** It is also the shape my own census said to look
+for — monotone and favourable, with no no-effect end, because full addition *is* the generous end.
+
+Re-solved with the same constants and constraints, only the rule changed:
+
+| combination rule | worst clone's margin |
+|---|---|
+| full addition (as the solver consumes it) | +1.0493 |
+| mix at 0.5 | +0.5950 |
+| winner-takes-all | **+0.1407** |
+
+**Nothing opens.** But this line's own recorded trigger is that marrow protection becomes decisive
+below a margin of about 0.4, and winner-takes-all is 0.14 — **the rule decides whether a trigger that
+has been sitting unfired at 0.93 is fired.** The additivity *sensitivity* was already on the record
+(the corner moves 0.080 to 0.334 between the ends, and this line's closure is known to depend on
+partial additivity, unlike the histiocyte line's). **What was not on the record is the solver's own
+position inside it** — the same shape as the course length, where the sensitivity was recorded and the
+bound was not. The solver now declares its position in a comment, and the margin is reported at both
+ends. Deliberately not unified: a chance-constrained optimum under winner-takes-all is a different
+object from one under addition.
+
+### A constant verified for the first time, and it passes
+
+`ACTIVATOR_IN_CORNER = 0.59` is consumed by the solver and two other modules and had never been
+checked against the distribution it claims to summarise. The suspicion was concrete: 0.59 is also the
+corner's hazard-ratio boundary on this line, and a kill multiple is not a hazard ratio — one number
+carrying two meanings is exactly the digits collision the pointer test exists for. **Checked: the
+median m₀ among draws with m₀ < 1, the corner's defining condition, is 0.6091 over 200,000 draws with
+43.6% of the space in the corner. Within 3%. The suspicion was wrong**, and recording that plainly is
+the point, because the next reader would otherwise form it again.
+
+**What was wrong was a label of mine.** `hsa_distant_credit`, written earlier tonight, called that
+constant "the macrophage activator's hazard ratio". The figure was right and my description of it was
+not. Corrected in place, with a test.
