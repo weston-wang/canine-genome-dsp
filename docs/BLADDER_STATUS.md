@@ -107,6 +107,48 @@ The one step toward a distant claim in the whole record: the anti-CCR4 antibody 
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
 
+### The brain row, answered by its proxy rather than left as an absence
+
+The one genuinely open gap on this line was drug access to the brain, its coverings and the eye, and
+the entry said so honestly: the NOT REACHABLE mark rested on the **absence** of any concentration
+measurement rather than on a measurement of exclusion. Rule 14 says name the proxy and search that.
+"Can the drug reach the brain" has an operational form someone has already assayed -- a
+concentration in **resected brain tumour tissue**, and a **target-engagement readout in the same
+tissue**. Both exist, for an agent in the reported programme, and both run against it.
+
+| what was measured | value | where |
+|---|---|---|
+| lapatinib in resected brain deposits | **1.0 to 6.5 µM**, tumour-to-serum 0.19 to 9.8 | 4 patients, prospective, dosed 2-5 days before surgery |
+| lapatinib behind an **intact** barrier (primary CNS tumour, not a leaky metastasis) | **10 to 20% of plasma** | 8 patients |
+| target pathway inhibited in fresh resected tumour | **0 of 8** | the same 8 |
+
+So the answer is **reached but not engaged**, measured in the compartment at issue -- which is
+stronger and worse than the absence it replaces. A negative in the compartment is evidence about that
+compartment, not a missing number. Rule 15 direction: same compound, different species and tumour, so
+what transfers is **exposure**; lapatinib is an efflux-pump substrate and the canine barrier has
+functional pumps, so the human figures are a **ceiling** for the dog. And the row splits on barrier
+state exactly as this line's site table already splits it -- a leaky deposit is not the same
+compartment as tissue behind an intact barrier.
+
+**`failing()` is now three, and the access entry covers two sites rather than three**: the fluid
+around the brain, and the eye. Another line in this project closed its own eye row with an
+**absolute** concentration measured in the vitreous after local injection, which is the shape of
+measurement this row still needs.
+
+### The arrest ceiling, and which lines the arrest fix applies to
+
+A qualification worth recording beside B.12, because the fix is wrong on a differently-shaped model.
+Where a line carries an **absolute** kill subtracted from growth, which is this one, a kill and an
+arrest are different operations and the correction is real. Where the kill is already **normalised
+by growth**, the two give the same number through the survival identity and there is nothing to
+correct.
+
+What holds on both shapes is the **ceiling**: an arrest cannot remove more than all of the growth,
+so any effect whose evidence is a lengthened survival **time** is capped at 1.0 however much drug is
+given, and no number of such agents sums past it. Only shrinkage-derived or concentration-derived
+kills are uncapped. **This line is clear of the cap**, because every rate is fitted from CR/PR/SD/PD
+counts and none from a survival time -- now asserted, because a ceiling of that kind bites silently.
+
 ### A sweep over part of a range is a claim, and an unsourced literal in the deciding input
 
 Two checks on the sweeps, from another line that reversed a ranking this way.

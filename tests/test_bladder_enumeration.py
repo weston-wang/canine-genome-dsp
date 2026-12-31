@@ -892,3 +892,32 @@ def test_the_alpha_beta_literal_in_the_deciding_input_is_named_and_shown_inert()
     assert entry, "the literal must be named in the scoring-literal register"
     assert "INERT" in entry[0]["direction"]
     assert "0.53" in entry[0]["status"], "the register must carry the numbers that showed it inert"
+
+
+def test_an_arrest_is_bounded_by_one_and_no_kill_here_is_derived_from_a_survival_time():
+    """The qualification another line sent on the arrest fix, checked against this line's shape.
+
+    The fix applies to a line carrying an ABSOLUTE kill subtracted from growth, which is this one;
+    where the kill is already normalised by growth, a kill and an arrest give the same number through
+    the survival identity and there is nothing to correct. What survives on both shapes is the
+    CEILING: an arrest cannot remove more than all of the growth, so any effect whose evidence is a
+    lengthened survival TIME is capped at 1.0 however much drug is given, and no number of such
+    agents sums past it. Only shrinkage-derived or concentration-derived kills are uncapped.
+
+    This line is clear of the cap because every rate is fitted from CR/PR/SD/PD counts -- shrinkage
+    -- and never from a survival time. Both halves are asserted, because the cap bites silently.
+    """
+    from canine_dsp import bladder_closure as CL, bladder_kinetics as K, bladder_agents as G
+    assert CL._arrest_factor({"toceranib": 1.0, "chlorambucil": 1.0}) >= 0.0, "never below zero"
+    assert CL._arrest_factor({"toceranib": 1.0}) == CL._arrest_factor(
+        {"toceranib": 1.0, "chlorambucil": 1.0}), "two arrest agents do not sum past the stronger"
+    for row in K.arrest_not_kill(n=3_000)["per_arm"].values():
+        frac = row["fraction_of_growth_removed"]
+        if frac is not None:
+            assert frac <= 1.0, "an arrest cannot remove more than all of the growth"
+    # every kill comes from response counts, so the ceiling does not apply to any of them
+    for key in G.AGENTS:
+        for arm_key in G.AGENTS[key].arms:
+            arm = G.ARMS[arm_key]
+            assert (arm.cr + arm.pr + arm.sd + arm.pd) > 0, \
+                f"{arm_key} has no response counts, so its rate would have to come from elsewhere"

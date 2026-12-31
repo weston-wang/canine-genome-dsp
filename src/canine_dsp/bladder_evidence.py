@@ -135,6 +135,8 @@ SOURCES: dict[str, Source] = {
                     "10.1158/2326-6066.CIR-18-0751"),
     "maeda2023rev": _s("Maeda 2023, J Vet Med Sci 85:790", "37380433", "10.1292/jvms.23-0204"),
     "hicks2024": _s("Hicks 2024, Vet Comp Oncol 22:245", "38622074", "10.1111/vco.12972"),
+    "morikawa2015": _s("Morikawa 2015, Neuro Oncol 17:289", "25015089", "10.1093/neuonc/nou141"),
+    "fouladi2013": _s("Fouladi 2013, J Neurooncol 114:173", "23836190", "10.1007/s11060-013-1166-7"),
     "joly2009": _s("Joly 2009, Vet Radiol Ultrasound 50:279", "19507391",
                    "10.1111/j.1740-8261.2009.01534.x"),
     "wouda2018": _s("Wouda 2018, Vet Comp Oncol 16:E52", "28799187", "10.1111/vco.12332"),
@@ -539,6 +541,20 @@ _f("reach.arterial_prostate_volume_fell", (20, 20), "dogs whose prostate shrank 
    "arterial embolisation", M, "culp2021", PROS, 20)
 _f("reach.folate_conjugate_in_deposits", "scintigraphy showed conjugate uptake in the primary and "
    "in nodal and lung deposits", "qualitative finding", M, "dhawan2013", CLIN)
+# THE BRAIN ROW, ANSWERED BY ITS PROXY RATHER THAN LEFT AS AN ABSENCE (rule 14). "Can the drug
+# reach the brain" has an operational form someone has already assayed: a concentration measured in
+# RESECTED brain tumour tissue, and a target-engagement readout in the same tissue. Both exist, for
+# an agent in the reported programme, and both run AGAINST the programme.
+_f("reach.lapatinib_in_resected_brain_deposit", (1.0, 6.5), "micromolar, median range measured by "
+   "mass spectrometry in surgically resected brain deposits, dosed 2 to 5 days before surgery; "
+   "tumour-to-serum ratio varied 0.19 to 9.8", M, "morikawa2015", HUM, 4)
+_f("reach.lapatinib_tumour_to_plasma_behind_an_intact_barrier", (0.10, 0.20), "fraction of plasma "
+   "reached in PRIMARY central nervous system tumours, which unlike a metastasis are not a leaky "
+   "deposit", M, "fouladi2013", HUM, 8)
+_f("reach.lapatinib_target_engagement_in_brain_tumour", (0, 8), "patients with any detectable "
+   "inhibition of the target pathway in resected tumour, by western blot on fresh tissue. A "
+   "NEGATIVE in the compartment at issue is evidence about that compartment, not a missing number",
+   M, "fouladi2013", HUM, 8)
 _f("reach.mek_inhibitor_brain", 5, "fold rise in brain-to-plasma ratio of the MEK inhibitor when "
    "both efflux pumps are deleted in mice", M, "vaidhyanathan2014", LAB,
    direction="shows the drug is pumped out of the normal brain; a floor on the barrier, not a level")

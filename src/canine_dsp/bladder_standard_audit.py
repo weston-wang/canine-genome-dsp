@@ -33,17 +33,20 @@ OPEN = "OPEN"
 # Genuinely open: no basis at all, or a basis that is circular, tuned or contradicted.
 # ---------------------------------------------------------------------------------------------
 _FAILING: dict[str, tuple[str, str, str]] = {
-    "ACCESS TO THE BRAIN, THE COVERINGS AND THE EYE": (
+    "ACCESS TO THE COVERINGS AND THE EYE": (
         "no basis at all",
-        "Three sites are marked NOT REACHABLE, and that mark rests on the ABSENCE of any "
-        "concentration measurement rather than on a measurement of exclusion. No agent in the "
-        "catalogue has a measured level in brain tissue, in the fluid around the brain, or in the "
-        "eye, in this disease, in any species. The one figure that exists is a RATIO (the MEK "
-        "inhibitor's five-fold rise when both efflux pumps are deleted in mice), which says the "
-        "drug is pumped out of a normal brain and says nothing about a level in a deposit.",
-        "a measured concentration in one of those three compartments, for any agent on any axis "
-        "the sleeping-cell route does not defeat. Until then these sites carry a mark that is "
-        "neither closed nor open, and the line says so rather than scoring them."),
+        "TWO sites, not three: the BRAIN row has been answered by its proxy and moved out of this "
+        "entry, see the passing list. What remains is the fluid around the brain and the eye, where "
+        "no agent in the catalogue has a measured level in this disease in any species, and the "
+        "NOT REACHABLE mark still rests on an absence rather than on a measurement of exclusion. "
+        "The one figure that exists is a RATIO (the MEK inhibitor's five-fold rise when both efflux "
+        "pumps are deleted in mice), which says the drug is pumped out of a normal brain and says "
+        "nothing about a level in either compartment. Another line in this project closed its own "
+        "eye row with an ABSOLUTE concentration measured in the vitreous after local injection, "
+        "which is the shape of measurement this row needs.",
+        "a measured concentration in the fluid around the brain or in the eye, for any agent on any "
+        "axis the sleeping-cell route does not defeat. Until then these two sites carry a mark that "
+        "is neither closed nor open, and the line says so rather than scoring them."),
     "NO PROGRAMME IN THE CATALOGUE SURVIVES TEN YEARS": (
         "a verdict, not a missing number",
         "Every agent with measurable exposure breaks the one-in-three organ budget somewhere "
@@ -83,6 +86,23 @@ _FAILING: dict[str, tuple[str, str, str]] = {
 # "has never been measured in this tumour" or "rests on a transfer rather than an effect size".
 # ---------------------------------------------------------------------------------------------
 _PASSING: dict[str, tuple[str, str]] = {
+    "ACCESS TO THE BRAIN": (
+        "MEASURED",
+        "ANSWERED BY ITS PROXY, and it may never be re-raised as 'no agent has a measured level in "
+        "brain tissue'. Rule 14: 'can the drug reach the brain' has an operational form that has "
+        "already been assayed -- a concentration in RESECTED brain tumour tissue, and a target "
+        "engagement readout in the same tissue. Both exist for lapatinib, which is in the reported "
+        "programme, and both run AGAINST it. In resected brain deposits the drug reaches 1.0 to 6.5 "
+        "micromolar, with a tumour-to-serum ratio varying 0.19 to 9.8 (Morikawa 2015). Behind an "
+        "INTACT barrier -- a primary CNS tumour rather than a leaky metastasis -- the ratio is 10 "
+        "to 20 percent of plasma, and the target pathway was inhibited in 0 of 8 patients' fresh "
+        "tumour (Fouladi 2013). So the answer is REACHED BUT NOT ENGAGED, measured in the "
+        "compartment at issue, which is stronger and worse than the absence it replaces: a negative "
+        "in the compartment is evidence about that compartment. Rule 15 direction: same compound, "
+        "different species and tumour, so what transfers is exposure; lapatinib is an efflux-pump "
+        "substrate and the canine barrier has functional pumps, so the human figures are a CEILING "
+        "for the dog. The brain row therefore splits on barrier state exactly as the site table "
+        "already splits it."),
     "DIFFERENTIATION": (
         "DERIVED",
         "ASSESSED, and it may never be re-raised as 'no differentiating agent has been tested'. "
