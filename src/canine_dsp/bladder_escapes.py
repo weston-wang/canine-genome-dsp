@@ -46,6 +46,8 @@ class Axis(str, Enum):
     FOLATE_ADDRESS = "folate receptor as an address"
     NECTIN4_ADDRESS = "nectin-4 as an address"
     EXCISION = "surgical removal"
+    NK_CELL = "transferred natural killer cells (needs no antigen and no dividing target)"
+    PHAGOCYTOSIS = "macrophage eating, by blocking the tumour's 'do not eat me' signal"
 
 
 class Family(str, Enum):
@@ -290,6 +292,38 @@ _r("C7", F.IMMUNE, "Immune exhaustion at progression",
    f"control on the anti-CCR4 antibody lost at a median of "
    f"{E.value('resistance.anti_ccr4_pfs_days')} days", "counted in dogs")
 
+_r("C8", F.IMMUNE, "Little for a natural killer cell to trigger on",
+   "The killer arrives but the tumour shows few of the stress flags that switch it on, so it is "
+   "not told to kill.",
+   W.AT_DETECTION, (A.NK_CELL,), ("nk.activating_receptor_low", "nk.metastasis_free_at_6_months"),
+   f"{E.pooled('nk.metastasis_free_at_6_months')[0]} of "
+   f"{E.pooled('nk.metastasis_free_at_6_months')[1]} dogs free of spread at six months on this "
+   f"treatment, so the other half escaped it",
+   "counted in dogs (another tumour)",
+   note="This route and C9 were MISSING until the escape list was audited against the ways a "
+        "tumour can be KILLED rather than the ways a treatment FAILS. Both of these kill mechanisms "
+        "work on a cell that is not dividing and shows no antigen, which is exactly the corner the "
+        "catalogue could not reach, so having no route against them would have let the model credit "
+        "them with facing no resistance at all.")
+_r("C9", F.IMMUNE, "The tumour tells macrophages not to eat it",
+   "CD47 on the tumour holds the eating signal off; the axis is conserved and working in the dog.",
+   W.AT_DETECTION, (A.PHAGOCYTOSIS,), ("phagocytosis.cd47_axis_conserved",),
+   "shown on canine material: the axis is conserved biochemically and functionally, and blocking "
+   "it makes canine cancer cells edible",
+   "shown in dog cells (another tumour)")
+
+_r("C10", F.IMMUNE, "The trigger flags are shed as decoys",
+   "The flags that switch an antigen-independent killer on are cut off the surface and float free, "
+   "which both strips the cell and blunts the receptor.",
+   W.AT_DETECTION, (A.NK_CELL,), ("nk.ligand_shedding_decoy",),
+   "documented in human tumours; not measured in this tumour in any species, and carried because it "
+   "counts AGAINST the programme",
+   "reviewed in human tumours",
+   note="The second half of the reverse audit: a treatment failing WITH ITS TARGET FULLY DISPLAYED. "
+        "C8 is the flag never being there; this is the flag being removed and turned into a decoy. "
+        "They are kept apart rather than bundled, because one is measured in canine tissue and the "
+        "other is not.")
+
 # ---------------------------------------------------------------------------- D. place
 _r("D1", F.PLACE, "Too deep for an instilled drug",
    "A drug put into the bladder halves every half millimetre of wall.",
@@ -372,6 +406,15 @@ ESCAPE_AUDIT: dict[str, tuple[tuple[str, ...], str]] = {
     "the immune system cannot see the tumour": (("C1", "C2"), ""),
     "the immune response is suppressed locally": (("C3", "C4", "C5", "C6"), ""),
     "the immune response is exhausted": (("C7",), ""),
+    "the tumour shows no stress flag for an antigen-independent killer": (("C8",), ""),
+    "the tumour blocks being eaten": (("C9",), ""),
+    "the trigger is shed as a soluble decoy": (("C10",), ""),
+    "the tumour turns up its complement brakes": ((), "NOT YET ASSESSED in this tumour. No canine "
+        "measurement of the complement brakes was found, and no agent in this catalogue is claimed "
+        "to kill through complement, so there is no mechanism here to resist. It is recorded rather "
+        "than excluded: if an antibody were ever credited with killing through complement on this "
+        "line, this class would have to be answered first. No paper is cited because none was read "
+        "for it."),
     "the blood supply adapts": (("A5",), ""),
     "low oxygen protects the tumour": ((), _low_oxygen_reason()),
     "the tumour depends on a nutrient and adapts": ((), "no dependency has been measured in this "
@@ -387,6 +430,97 @@ ESCAPE_AUDIT: dict[str, tuple[tuple[str, ...], str]] = {
     "cells are implanted by the treatment itself": (("E2",), ""),
     "a new primary arises": (("E1",), ""),
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE SECOND AUDIT: against the ways a tumour cell can be KILLED.
+#
+# ESCAPE_AUDIT above checks the route list against a list of RESISTANCE CLASSES -- the ways a
+# treatment fails. That is the wrong direction for finding a missing route, because a resistance
+# class is written from the point of view of a drug that already exists, so a killing mechanism
+# nobody has tried in this disease has no resistance class and therefore cannot show up as missing.
+# Two other lines in this project each found the same hole this way: nothing in either escape
+# ledger opposed the natural killer cell, because both ledgers had been built from the literature
+# of T-cell therapy.
+#
+# So this audit runs the other way: enumerate how a tumour cell can be killed at all, and require
+# each mechanism to have a route against it or a written reason. A mechanism with NO route is the
+# dangerous shape, because the model then credits it with facing no resistance.
+KILL_MECHANISM_AUDIT: dict[str, tuple[tuple[str, ...], tuple[Axis, ...], str]] = {
+    "break the DNA directly": (("B2", "B3", "B4", "B7"),
+                               (Axis.RADIATION, Axis.DNA_CROSSLINK), ""),
+    "poison the division machinery": (("B1", "B5"), (Axis.TUBULIN, Axis.TOPO2), ""),
+    "starve the cell of nucleotides": (("B5",), (Axis.ANTIMETABOLITE,), ""),
+    "block a signal the cell depends on": (("A1", "A2", "A4", "A5", "A6"),
+                                           (Axis.COX, Axis.HER2_KINASE, Axis.RAF, Axis.MEK,
+                                            Axis.VESSEL), ""),
+    "deliver a protein toxin inside the cell": (("A7", "B6"), (Axis.TOXIN, Axis.FOLATE_ADDRESS,
+                                                               Axis.NECTIN4_ADDRESS), ""),
+    "trigger the cell's own death programme": (("B7",), (), ""),
+    "have a T cell kill it": (("C1", "C2", "C3", "C4", "C5", "C6", "C7"),
+                              (Axis.TREG, Axis.CHECKPOINT, Axis.VACCINE), ""),
+    "have a natural killer cell kill it": (("C8",), (Axis.NK_CELL,), ""),
+    "have a macrophage eat it": (("C9",), (Axis.PHAGOCYTOSIS,), ""),
+    "have an antibody recruit a killer to it": (("A7", "B6"), (Axis.HER2_SURFACE,), ""),
+    "have an antibody recruit complement to it": ((), (),
+        "NOT ASSESSED, and no agent in this catalogue is claimed to work this way: the antibodies "
+        "here act by depleting regulatory T cells or as an address for a payload. Listed so that "
+        "the absence is a stated finding."),
+    "cut off its blood supply": (("A5", "D2"), (Axis.ISCHAEMIA,), ""),
+    "break its membrane": (("D1", "D2"), (Axis.PORATION,), ""),
+    "remove it physically": (("D2", "D3", "E2"), (Axis.EXCISION,), ""),
+    "make it differentiate out of dividing": ((), (),
+        "NOT YET ASSESSED. No differentiating agent has been tested in this tumour in any species "
+        "that the search found, so there is no mechanism in the catalogue to resist. Recorded as "
+        "unassessed rather than excluded."),
+    "starve it of a building block it cannot make": ((), (),
+        "NOT YET ASSESSED, and the same gap the route audit records: no metabolic dependency has "
+        "been measured in this tumour in the dog. A dependency is the one thing a cell cannot "
+        "become independent of, so this is the most valuable unassessed entry in either audit."),
+}
+
+
+def kill_mechanisms_without_a_route() -> dict:
+    """The dangerous shape: a way of killing the tumour that no route in the ledger opposes."""
+    bare = {m: reason for m, (routes, _, reason) in KILL_MECHANISM_AUDIT.items() if not routes}
+    unopposed_axes = []
+    for m, (routes, axes, _) in KILL_MECHANISM_AUDIT.items():
+        if axes and not routes:
+            unopposed_axes.append(m)
+    return {"mechanisms": len(KILL_MECHANISM_AUDIT),
+            "with_no_route": bare,
+            "WITH_AN_AGENT_AXIS_AND_NO_ROUTE": unopposed_axes,
+            "found_by_this_audit": ("C8", "C9"),
+            "why_the_other_audit_missed_them":
+                "a resistance class is written from the point of view of a drug that exists, so a "
+                "killing mechanism never tried in this disease has no resistance class to be "
+                "missing from"}
+
+
+def validate_kill_mechanisms() -> dict:
+    """Every kill mechanism maps to a route or carries a written reason; every route is reachable."""
+    for m, (routes, axes, reason) in KILL_MECHANISM_AUDIT.items():
+        if not routes and not reason:
+            raise ValueError(f"kill mechanism {m!r} has no route and no stated reason")
+        if routes and reason:
+            raise ValueError(f"kill mechanism {m!r} has both a route and a reason; pick one")
+        for r in routes:
+            if r not in ROUTES:
+                raise ValueError(f"kill mechanism {m!r} names an unknown route {r!r}")
+        for a in axes:
+            if not isinstance(a, Axis):
+                raise ValueError(f"kill mechanism {m!r} names a non-axis {a!r}")
+    covered = {a for _, (_, axes, _) in KILL_MECHANISM_AUDIT.items() for a in axes}
+    missing = [a.name for a in Axis if a not in covered]
+    if missing:
+        raise ValueError(f"treatment axes that no kill mechanism accounts for: {missing}")
+    out = kill_mechanisms_without_a_route()
+    if out["WITH_AN_AGENT_AXIS_AND_NO_ROUTE"]:
+        raise ValueError("a kill mechanism with an agent behind it and no route against it: "
+                         f"{out['WITH_AN_AGENT_AXIS_AND_NO_ROUTE']}")
+    return {"mechanisms": len(KILL_MECHANISM_AUDIT),
+            "axes_accounted_for": len(covered),
+            "unassessed": sorted(out["with_no_route"])}
 
 
 def validate() -> dict:

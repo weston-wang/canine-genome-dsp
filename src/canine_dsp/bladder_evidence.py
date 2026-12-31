@@ -186,6 +186,26 @@ SOURCES: dict[str, Source] = {
     "long2026": _s("Long 2026, AAPS J", "41851390", "10.1208/s12248-026-01214-1"),
     "gibbs2025": _s("Gibbs 2025, Am J Vet Res", "40294640", "10.2460/ajvr.24.12.0391"),
     "thudi2008": _s("Thudi 2008, Prostate", "18461562", "10.1002/pros.20776"),
+    "singh2026": _s("Singh 2026, Sci Adv", "42341116", "10.1126/sciadv.aef0121"),
+    "karkare2019": _s("Karkare 2019, Sci Rep", "31391495", "10.1038/s41598-019-47808-y"),
+    "svatek2026": _s("Svatek 2026, JAMA", "43185215", "10.1001/jama.2026.23329"),
+    "grkovski2023": _s("Grkovski 2023, J Nucl Med 64:1779-1787", "37652541",
+                       "10.2967/jnumed.123.265763"),
+    "nautiyal2022": _s("Nautiyal 2022, Nucl Med Commun 43:369-377", "35045551",
+                       "10.1097/MNM.0000000000001535"),
+    "ells2024": _s("Ells 2024, J Nucl Med 65:1264-1271", "38960712",
+                   "10.2967/jnumed.124.267452"),
+    "canter2017": _s("Canter 2017, J Immunother Cancer 5:98", "29254507",
+                     "10.1186/s40425-017-0305-7"),
+    "razmara2024": _s("Razmara 2024, J Immunother Cancer 12(4)", "38631708",
+                      "10.1136/jitc-2023-007963"),
+    "judge2020": _s("Judge 2020, PLoS One 15:e0224775", "32084139",
+                    "10.1371/journal.pone.0224775"),
+    "conti2026": _s("Conti 2026, Vet J 319:106787", "42526683", "10.1016/j.tvjl.2026.106787"),
+    "weiskopf2016": _s("Weiskopf 2016, Cancer Immunol Res 4:1072-1087", "27856424",
+                       "10.1158/2326-6066.CIR-16-0105"),
+    "fuertes2021": _s("Fuertes 2021, Front Immunol 12:713158", "34394116",
+                      "10.3389/fimmu.2021.713158"),
     # --- surgery ---------------------------------------------------------------------------------
     "takahashi2025": _s("Takahashi 2025, Can Vet J 66:318", "40070938"),
     "aoki2021": _s("Aoki 2021, J Jpn Vet Med Assoc 74:433-438 (Japanese)", None, None,
@@ -513,6 +533,106 @@ _f("reach.mek_inhibitor_brain", 5, "fold rise in brain-to-plasma ratio of the ME
 # ---------------------------------------------------------------------------------------------
 # Project standards (rules, not observations).
 # ---------------------------------------------------------------------------------------------
+_f("alpha.complete_elimination", (0.40, 0.80), "share of animals with the tumour eliminated, and "
+   "share surviving, under a folate-addressed alpha-particle therapy", T, "singh2026", LAB,
+   direction="a mouse xenograft of another tumour: transferred for the MECHANISM (double-strand "
+             "breaks, which do not require a cell to divide) and NOT for the rate, which is swept")
+_f("alpha.kills_without_division", "double-stranded DNA damage in the tumour and no obvious "
+   "toxicity in normal tissue", "", T, "singh2026", LAB,
+   direction="the property being transferred is that the kill does not need the cell to divide, "
+             "which is what the sleeping-cell route turns on")
+_f("radioconjugate.canine_target_and_safety", "an antibody-delivered radionuclide slowed canine-"
+   "relevant tumours with no local or systemic toxicity, and the target was present on randomly "
+   "selected canine tumours", "", T, "karkare2019", DOG,
+   direction="another canine tumour: transferred as evidence that the DELIVERY is feasible in a "
+             "dog, not as a kill rate for this disease")
+_f("vaccine.bcg_human_randomised", (104, 327), "patients with recurrence or death on intravesical "
+   "BCG at a median of 4.6 years, in a 1,000-patient randomised trial", M, "svatek2026", HUM, 984,
+   note="NON-muscle-invasive disease only: a different state from the case under analysis.")
+
+# --- what an addressed radionuclide actually deposits in a deposit (the deciding number) -------
+# Rule 14: the measurable proxy for "how hard can an addressed radionuclide hit a distant deposit"
+# is the ABSORBED DOSE MEASURED IN A LESION, and it has been measured, lesion by lesion, in people.
+# Rule 15, the written comparison, carried on every one of these three figures:
+#   address      PSMA on a prostate deposit vs the folate receptor on these deposits. Uptake per
+#                gram is not shown equal, so the figures are transferred as a RANGE, never a floor.
+#   particle     beta (the measured agent) vs alpha (the candidate). Per Gy an alpha does 3-5x the
+#                biological damage, which pushes the transferred quantity UP; but an alpha travels
+#                a few cell diameters, so a deposit whose receptor is patchy is dosed less evenly,
+#                which pushes it DOWN. Both directions are carried, and the sweep uses the LOW end
+#                of the alpha advantage.
+#   species      a dog's neutrophils carry the folate receptor and a person's prostate-antigen
+#                agent does not touch marrow the same way, so the MARROW figure below is a FLOOR
+#                for the dog, not an estimate -- it is the limiting organ and the direction is
+#                against the candidate.
+#   lesion size  the measured lesions were 0.4-1.7 cm3, which is the size class of the deposits at
+#                issue here, so this one property IS matched rather than transferred.
+_f("alpha.lesion_dose_per_cycle_gy", (8.3, 58.2), "Gy absorbed by a tumour deposit from ONE cycle "
+   "of an addressed radionuclide, measured lesion by lesion (median 27.7)", T, "grkovski2023", HUM,
+   9, direction="people, a beta emitter, a different address: transferred as the RANGE an addressed "
+                "radionuclide can deposit in a small deposit, which is the quantity the open route "
+                "turns on. Neither end is tuned and the low end is used for the verdict.")
+_f("alpha.lesion_dose_per_gbq", (2.71, 10.94), "Gy per GBq delivered to a tumour lesion, median "
+   "across 17 dosimetry studies", T, "nautiyal2022", HUM,
+   direction="the same transfer as above, from a systematic review rather than one cohort: it "
+             "widens the range rather than narrowing it, so it is carried as the wider bound")
+_f("alpha.pooled_lesion_dose_per_gbq", 4.19, "Gy per GBq, pooled soft-tissue lesion dose across 29 "
+   "studies and 535 patients", T, "ells2024", HUM, 535,
+   direction="the central value of the same quantity; used to check that the swept range contains "
+             "the pooled estimate, not to replace the range")
+_f("alpha.marrow_dose_per_gbq", 0.24, "Gy per GBq to the marrow, pooled across 12 studies", T,
+   "ells2024", HUM, 183,
+   direction="a FLOOR for a folate-addressed agent in a dog, because canine neutrophils carry the "
+             "folate receptor and the prostate antigen is not on human marrow: the limiting organ "
+             "is worse in the dog than this figure, never better")
+
+# --- the two killing mechanisms the escape ledger had no route against -----------------------
+# Found by auditing the route list against the list of ways a tumour cell can be KILLED, rather
+# than against the list of ways a treatment fails. Both of these kill a cell that is NOT dividing
+# and that shows no antigen a T cell can read, which is why their absence mattered.
+_f("nk.killing_after_radiation", 0.80, "share of canine tumour cells killed by expanded dog natural "
+   "killer cells at ten killers per target, after radiation, rising with radiation dose", T,
+   "canter2017", LAB,
+   direction="canine cells but another tumour and a dish: transferred for the MECHANISM, that the "
+             "killing needs neither an antigen nor a dividing target, and NOT as a rate in a dog")
+_f("nk.killing_cik_at_ten_to_one", 0.615, "share of canine tumour cells killed by cytokine-induced "
+   "killer cells at ten per target, mean over seven lines", T, "conti2026", LAB,
+   direction="a second canine measurement of the same mechanism in another tumour; it is LOWER "
+             "than the first, and the lower figure is the one carried")
+_f("nk.metastasis_free_at_6_months", (5, 10), "dogs free of metastasis six months after focal "
+   "radiation with transfer of their own natural killer cells into the tumour (one lived 17.9 "
+   "months)", M, "canter2017", DOG, 10,
+   note="The OUTCOME anchor for this mechanism in a live dog. Another tumour, and given WITH "
+        "radiation, which this line's programme also contains.")
+_f("nk.first_in_dog_safety", "no serious adverse events in first-in-dog trials of expanded natural "
+   "killer cells, given both from the dog itself and from another dog", "qualitative finding", M,
+   "razmara2024", DOG,
+   note="Two independent groups have now dosed this in live dogs, which is what puts the mechanism "
+        "in the exists-today tier rather than the near-future one.")
+_f("nk.activating_receptor_low", "low absolute expression of the activating receptor NKG2D, and of "
+   "CD3 and CD8, in untreated canine tumour tissue", "qualitative finding", M, "judge2020", DOG, 10,
+   note="The ESCAPE against this mechanism, measured in canine tumour tissue: the killer arrives "
+        "and finds little to trigger it. Another tumour, so indirect for this case.")
+_f("phagocytosis.cd47_axis_conserved", "the canine CD47/SIRP-alpha 'do not eat me' axis is "
+   "conserved biochemically and functionally, and high-affinity SIRP-alpha variants antagonise "
+   "canine CD47 and stimulate eating of canine cancer cells", "qualitative finding", M,
+   "weiskopf2016", DOG,
+   note="The escape AND its antagonist, both shown on canine material. This is why eating by "
+        "macrophages is now a kill mechanism in the audit with a route against it.")
+_f("phagocytosis.cd47_with_antibody", (12, 12), "mice bearing canine tumour cured by blocking the "
+   "'do not eat me' signal together with a canine antibody against the tumour (100%); the blockade "
+   "worked alone as well", T, "weiskopf2016", LAB, 12,
+   direction="a mouse carrying canine cells: transferred for the MECHANISM and for the synergy "
+             "with an antibody, never as a cure rate in a dog. The denominator is the reported "
+             "100% of a mouse cohort and is NOT used as a kill rate anywhere.")
+
+_f("nk.ligand_shedding_decoy", "the flags that switch a natural killer cell on are shed from the "
+   "cell surface as soluble forms, which both strips the surface and blunts the receptor",
+   "qualitative finding", T, "fuertes2021", HUM,
+   direction="human tumours, reviewed: transferred as a MECHANISM that would reduce the killer "
+             "cell's effect, so it counts AGAINST the programme and is carried for that reason. "
+             "Not measured in this tumour in any species.")
+
 _f("standard.horizon_days", 3650, "days: 'looking for 10+ years of durability'", PS, "owner", RULE)
 _f("standard.organ_budget", 0.33, "probability of one or more serious events in an organ over the "
    "WHOLE course", PS, "owner", RULE,

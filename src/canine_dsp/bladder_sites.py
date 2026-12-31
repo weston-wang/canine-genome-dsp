@@ -35,12 +35,15 @@ class Site(str, Enum):
     LIVER = "liver"
     OTHER_VISCERA = "kidney tissue, adrenal, spleen, heart, gut"
     SKIN = "skin and the tissue under it (perineal, inguinal, ventral abdomen)"
-    WALL_SEEDING = "abdominal wall, instrument tracts and the lining of the abdomen (implantation)"
-    BRAIN = "brain"
+    WALL_TRACT = "abdominal wall and instrument tracts: implantation at a single, findable place"
+    PERITONEAL_SURFACE = "the lining of the abdomen as a SURFACE: many small deposits, no one target"
+    BRAIN_PARENCHYMA = "a deposit inside the brain tissue itself, behind the blood-brain barrier"
+    MENINGES_CSF = ("the coverings of the brain and cord and the fluid around them, behind the "
+                    "blood-spinal-fluid barrier: a different barrier and a different route in")
     EYE = "eye"
     JOINT = "joints"
     NOT_REPORTED = ("sites with no report in the sources read: pleura, bone marrow, endocrine "
-                    "glands other than the adrenal, testis, spinal cord and meninges, muscle")
+                    "glands other than the adrenal, testis, muscle")
     NON_INVASIVE_FORM = "the non-invasive papillary form confined to the lining"
 
 
@@ -132,14 +135,31 @@ _row(Site.OTHER_VISCERA, Occupancy.SHOWN,
 _row(Site.SKIN, Occupancy.SHOWN, ("necropsy.skin", "site.skin_course"), _share("necropsy.skin"),
      "none in the screened cohort", ("metastatic_death",),
      "No remission in any of 12 dogs once present; possible spread through urine-scalded skin.")
-_row(Site.WALL_SEEDING, Occupancy.SHOWN,
+_row(Site.WALL_TRACT, Occupancy.SHOWN,
      ("site.wall_seeding_after_cystotomy", "site.wall_seeding_without_cystotomy",
       "site.needle_tract_seeding_case"),
      _share("site.wall_seeding_after_cystotomy"),
      "created by procedures: 18 of 177 dogs after a cystotomy against 6 of 367 without one", (),
-     "No remission in any of 18 treated dogs once clinically detectable.")
-_row(Site.BRAIN, Occupancy.SHOWN, ("necropsy.brain",), _share("necropsy.brain"),
-     "none in the screened cohort", ("metastatic_death",))
+     "No remission in any of 18 treated dogs once clinically detectable. SPLIT OUT of a row that "
+     "also covered the lining of the abdomen: the measured counts are of wall and tract deposits, "
+     "which is a findable place a beam can be aimed at, and they are NOT counts of surface spread.")
+_row(Site.PERITONEAL_SURFACE, Occupancy.NOT_SHOWN, ("necropsy.distant_any",), None,
+     "no separate report", (),
+     "The other half of the split. No source read reports surface spread of the abdominal lining "
+     "separately from wall and tract deposits, so this row is NOT SHOWN OCCUPIED rather than "
+     "carrying the tract's numbers. The access argument is what differs and is why it is its own "
+     "row: a surface has no single deposit for a focused beam, and a drug reaches a serosal surface "
+     "from the blood side rather than through it.")
+_row(Site.BRAIN_PARENCHYMA, Occupancy.SHOWN, ("necropsy.brain",), _share("necropsy.brain"),
+     "none in the screened cohort", ("metastatic_death",),
+     "SPLIT OUT of a row labelled 'brain'. The necropsy count is of deposits in brain TISSUE, and "
+     "the barrier argument for tissue is the blood-brain barrier.")
+_row(Site.MENINGES_CSF, Occupancy.NOT_SHOWN, ("necropsy.distant_any",), None,
+     "no separate report", (),
+     "The other half of that split, and the reason the split matters: this compartment sits behind "
+     "a DIFFERENT barrier, is reached by a DIFFERENT route (into the fluid), and has no single "
+     "deposit for a focused beam -- so the one declared reach that covered 'brain' was carrying the "
+     "more flattering of two access arguments. No source read reports it in this disease.")
 _row(Site.EYE, Occupancy.SHOWN_SINGLE_CASE, ("site.eye_case",), None,
      "none in the screened cohort", (), "One dog, with thirteen other sites at necropsy.")
 _row(Site.JOINT, Occupancy.SHOWN_SINGLE_CASE, ("site.joint_case",), None,
@@ -180,9 +200,10 @@ BODY_AUDIT: dict[str, tuple[Site, ...]] = {
     "other endocrine glands": (Site.NOT_REPORTED,),
     "heart": (Site.OTHER_VISCERA,),
     "skin": (Site.SKIN,),
-    "abdominal wall and lining of the abdomen": (Site.WALL_SEEDING,),
-    "brain": (Site.BRAIN,),
-    "spinal cord and meninges": (Site.NOT_REPORTED,),
+    "abdominal wall and instrument tracts": (Site.WALL_TRACT,),
+    "lining of the abdomen": (Site.PERITONEAL_SURFACE,),
+    "brain": (Site.BRAIN_PARENCHYMA,),
+    "spinal cord and meninges": (Site.MENINGES_CSF,),
     "eye": (Site.EYE,),
 }
 
@@ -224,8 +245,9 @@ def _reach(channel, reach, basis, *sites, evidence=()):
 
 _SOLID = (Site.TRIGONE_WALL, Site.LINING_FIELD, Site.URETHRA, Site.PROSTATE, Site.UPPER_TRACT,
           Site.PERIVESICAL, Site.REGIONAL_NODES, Site.DISTANT_NODES, Site.LUNG, Site.BONE,
-          Site.LIVER, Site.OTHER_VISCERA, Site.SKIN, Site.WALL_SEEDING, Site.JOINT)
-_BARRIER = (Site.BRAIN, Site.EYE)
+          Site.LIVER, Site.OTHER_VISCERA, Site.SKIN, Site.WALL_TRACT, Site.JOINT)
+_BARRIER = (Site.BRAIN_PARENCHYMA, Site.MENINGES_CSF, Site.EYE)
+_SURFACE = (Site.PERITONEAL_SURFACE,)
 _UNSCORED = (Site.NOT_REPORTED, Site.NON_INVASIVE_FORM)
 
 _reach(Channel.BLOOD_SMALL, Reach.YES,
@@ -257,7 +279,7 @@ _reach(Channel.INSTILLED, Reach.PARTIAL,
        "only the surface the urine passes, during voiding", Site.URETHRA)
 _reach(Channel.INSTILLED, Reach.NO, "outside the bladder cavity", Site.PROSTATE, Site.UPPER_TRACT,
        Site.PERIVESICAL, Site.REGIONAL_NODES, Site.DISTANT_NODES, Site.LUNG, Site.BONE, Site.LIVER,
-       Site.OTHER_VISCERA, Site.SKIN, Site.WALL_SEEDING, Site.JOINT, *_BARRIER)
+       Site.OTHER_VISCERA, Site.SKIN, Site.WALL_TRACT, Site.JOINT, *_BARRIER)
 _reach(Channel.PELVIC_BEAM, Reach.YES,
        "inside the treated volume of the published whole-pelvis and bladder protocols",
        Site.TRIGONE_WALL, Site.LINING_FIELD, Site.URETHRA, Site.PROSTATE, Site.PERIVESICAL,
@@ -266,7 +288,7 @@ _reach(Channel.PELVIC_BEAM, Reach.PARTIAL,
        "the ureter openings are in the volume; the ureters above the pelvis and the kidneys are "
        "kept out of it on purpose", Site.UPPER_TRACT)
 _reach(Channel.PELVIC_BEAM, Reach.NO, "outside the pelvis", Site.DISTANT_NODES, Site.LUNG,
-       Site.BONE, Site.LIVER, Site.OTHER_VISCERA, Site.SKIN, Site.WALL_SEEDING, Site.JOINT,
+       Site.BONE, Site.LIVER, Site.OTHER_VISCERA, Site.SKIN, Site.WALL_TRACT, Site.JOINT,
        *_BARRIER)
 _reach(Channel.ARTERIAL, Reach.YES,
        "measured: tumour volume fell in 29 of 29 dogs after embolisation through the feeding "
@@ -277,7 +299,7 @@ _reach(Channel.ARTERIAL, Reach.NO,
        "the catheter treats the territory of the artery it is in and nothing else",
        Site.LINING_FIELD, Site.UPPER_TRACT, Site.PERIVESICAL, Site.REGIONAL_NODES,
        Site.DISTANT_NODES, Site.LUNG, Site.BONE, Site.LIVER, Site.OTHER_VISCERA, Site.SKIN,
-       Site.WALL_SEEDING, Site.JOINT, *_BARRIER)
+       Site.WALL_TRACT, Site.JOINT, *_BARRIER)
 _reach(Channel.EXCISION, Reach.PARTIAL,
        "measured: tumour at the cut edge in 31 of 57 whole-bladder removals; the trigone cannot be "
        "removed without the outflow", Site.TRIGONE_WALL, Site.URETHRA, Site.PROSTATE,
@@ -288,15 +310,40 @@ _reach(Channel.EXCISION, Reach.PARTIAL,
 _reach(Channel.EXCISION, Reach.NO,
        "not removed by a bladder operation", Site.UPPER_TRACT, Site.REGIONAL_NODES,
        Site.DISTANT_NODES, Site.LUNG, Site.BONE, Site.LIVER, Site.OTHER_VISCERA, Site.SKIN,
-       Site.WALL_SEEDING, Site.JOINT, *_BARRIER)
+       Site.WALL_TRACT, Site.JOINT, *_BARRIER)
 _reach(Channel.FOCAL_BEAM, Reach.YES,
        "a single visible deposit can be targeted wherever a beam can be aimed",
-       Site.BONE, Site.BRAIN, Site.EYE, Site.LUNG, Site.LIVER, Site.SKIN, Site.WALL_SEEDING,
+       Site.BONE, Site.BRAIN_PARENCHYMA, Site.EYE, Site.LUNG, Site.LIVER, Site.SKIN, Site.WALL_TRACT,
        Site.DISTANT_NODES, Site.REGIONAL_NODES, Site.JOINT)
 _reach(Channel.FOCAL_BEAM, Reach.NO,
        "covered by the pelvic volume instead, or too diffuse to aim at",
        Site.TRIGONE_WALL, Site.LINING_FIELD, Site.URETHRA, Site.PROSTATE, Site.UPPER_TRACT,
        Site.PERIVESICAL, Site.OTHER_VISCERA)
+_reach(Channel.FOCAL_BEAM, Reach.NO,
+       "THE REASON THE SPLIT MATTERS. A focused beam needs one deposit to aim at. Neither of these "
+       "is one: the lining of the abdomen is a surface, and the coverings and the fluid are a "
+       "compartment. The row that bundled each of these with a findable deposit was declaring the "
+       "findable one's access for both",
+       Site.PERITONEAL_SURFACE, Site.MENINGES_CSF)
+_reach(Channel.BLOOD_SMALL, Reach.PARTIAL,
+       "a serosal surface is reached from the blood side, not through it: the deposit is fed by the "
+       "vessels under it, so a small deposit is perfused and a thick one is not. No concentration "
+       "has been measured in this compartment in this disease, so the mark is PARTLY, not REACHES",
+       Site.PERITONEAL_SURFACE)
+_reach(Channel.BLOOD_ANTIBODY, Reach.PARTIAL,
+       "same argument as for small molecules, and large molecules cross a serosal surface worse",
+       Site.PERITONEAL_SURFACE)
+_reach(Channel.INSTILLED, Reach.NO,
+       "the instilled drug is inside the bladder; a leak into the abdomen is the complication these "
+       "protocols are designed to avoid, not a route", Site.PERITONEAL_SURFACE)
+_reach(Channel.PELVIC_BEAM, Reach.NO, "the pelvic volume is drawn to spare the gut and the lining "
+       "of the abdomen, which is the dose-limiting structure for it", Site.PERITONEAL_SURFACE)
+_reach(Channel.ARTERIAL, Reach.NO,
+       "the catheter treats the territory of the artery it is in and nothing else",
+       Site.PERITONEAL_SURFACE)
+_reach(Channel.EXCISION, Reach.NO,
+       "a bladder operation does not remove the lining of the abdomen, and an operation is what "
+       "seeds it", Site.PERITONEAL_SURFACE)
 for _c in Channel:
     _reach(_c, Reach.NO, "not a site with disease to reach (see its occupancy mark)", *_UNSCORED)
 
@@ -378,7 +425,7 @@ def occupancy_at_detection(site: Site) -> dict:
     row = ROWS[site]
     if row.end_of_life_share is None or site in (Site.TRIGONE_WALL, Site.LINING_FIELD,
                                                  Site.URETHRA, Site.PROSTATE, Site.UPPER_TRACT,
-                                                 Site.PERIVESICAL, Site.WALL_SEEDING):
+                                                 Site.PERIVESICAL, Site.WALL_TRACT):
         return {"site": site.name, "ceiling": None,
                 "reason": "local or procedure-created site: read its row, not a scaled share"}
     ratio = float(E.value("case.distant_at_death")) / float(E.value("necropsy.distant_any"))

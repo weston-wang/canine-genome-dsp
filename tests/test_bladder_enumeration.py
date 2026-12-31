@@ -17,6 +17,8 @@ import pytest
 from canine_dsp import bladder_death_modes as D
 from canine_dsp import bladder_escapes as X
 from canine_dsp import bladder_evidence as E
+from canine_dsp import bladder_agents as G
+from canine_dsp import bladder_corner as R
 from canine_dsp import bladder_sites as S
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -218,3 +220,149 @@ def test_the_document_matches_the_code():
                           "--check", str(ROOT / "docs" / "BLADDER_ENUMERATION.md")],
                          capture_output=True, text=True)
     assert out.returncode == 0, out.stdout + out.stderr
+
+
+# =================================================================================================
+# The second audit: against the ways a tumour can be KILLED, not the ways a treatment fails.
+# =================================================================================================
+def test_every_way_of_killing_the_tumour_has_a_route_against_it_or_a_written_reason():
+    out = X.validate_kill_mechanisms()
+    assert out["mechanisms"] >= 15
+    # the dangerous shape: an agent axis with no route against it at all
+    assert not X.kill_mechanisms_without_a_route()["WITH_AN_AGENT_AXIS_AND_NO_ROUTE"]
+
+
+def test_a_kill_mechanism_with_an_agent_and_no_route_raises():
+    saved = dict(X.KILL_MECHANISM_AUDIT)
+    try:
+        X.KILL_MECHANISM_AUDIT["have a natural killer cell kill it"] = ((), (X.Axis.NK_CELL,), "")
+        with pytest.raises(ValueError):
+            X.validate_kill_mechanisms()
+    finally:
+        X.KILL_MECHANISM_AUDIT.clear()
+        X.KILL_MECHANISM_AUDIT.update(saved)
+    assert X.validate_kill_mechanisms()["mechanisms"] >= 15
+
+
+def test_the_two_routes_the_kill_audit_added_are_in_the_ledger_with_canine_evidence():
+    for key in ("C8", "C9"):
+        route = X.ROUTES[key]
+        assert route.evidence, f"{key} carries no ledger evidence"
+        for k in route.evidence:
+            E.fact(k)
+    assert X.Axis.NK_CELL in X.ROUTES["C8"].defeats
+    assert X.Axis.PHAGOCYTOSIS in X.ROUTES["C9"].defeats
+
+
+def test_the_two_new_agents_carry_no_catalogued_kill():
+    """The histiocyte lesson: an assumed rate becomes the best answer to every route."""
+    for key in ("nk_transfer", "sirpa_fc"):
+        assert not G.AGENTS[key].arms, f"{key} has an arm, so it would carry a kill rate"
+
+
+# =================================================================================================
+# A site label must not hide two barrier arguments behind one declared reach.
+# =================================================================================================
+def test_the_split_sites_are_separate_rows_with_their_own_access_argument():
+    for site in (S.Site.BRAIN_PARENCHYMA, S.Site.MENINGES_CSF, S.Site.WALL_TRACT,
+                 S.Site.PERITONEAL_SURFACE):
+        assert site in S.ROWS, f"{site.name} has no row"
+    # the correction the split buys: a focused beam needs one deposit to aim at
+    assert S.reach(S.Channel.FOCAL_BEAM, S.Site.WALL_TRACT)[0] is S.Reach.YES
+    assert S.reach(S.Channel.FOCAL_BEAM, S.Site.PERITONEAL_SURFACE)[0] is S.Reach.NO
+    assert S.reach(S.Channel.FOCAL_BEAM, S.Site.BRAIN_PARENCHYMA)[0] is S.Reach.YES
+    assert S.reach(S.Channel.FOCAL_BEAM, S.Site.MENINGES_CSF)[0] is S.Reach.NO
+
+
+def test_a_split_row_does_not_inherit_the_other_halfs_counts():
+    """The surface and the coverings carry no occupancy count of their own, and say so."""
+    for site in (S.Site.PERITONEAL_SURFACE, S.Site.MENINGES_CSF):
+        row = S.ROWS[site]
+        assert row.occupancy is S.Occupancy.NOT_SHOWN
+        assert row.end_of_life_share is None
+        assert "split" in (row.note or "").lower() or "other half" in (row.note or "").lower()
+
+
+# =================================================================================================
+# The corner, and the audit that answers "what is still open".
+# =================================================================================================
+def test_the_corner_is_a_rate_and_not_a_kind_of_dog():
+    out = R.the_corner_is_a_rate_not_a_state(n=2000)
+    assert not any(v["closes"] for v in out["by_growth_rate"].values())
+
+
+def test_the_candidate_for_the_corner_is_not_in_the_agent_catalogue():
+    cand = R.the_candidate(n=2000)
+    assert cand["agent"] not in G.AGENTS
+    assert "NOT entered in the agent catalogue" in cand["swept_not_catalogued"]
+    assert cand["what_would_have_to_be_true"]["at_a_typical_canine_sensitivity_Gy"] > 0
+
+
+def test_the_corners_dose_requirement_sits_inside_the_measured_lesion_dose():
+    """A condition is only met if the transferred range actually contains it."""
+    need = R.the_candidate(n=2000)["what_would_have_to_be_true"]
+    lo, hi = E.value("alpha.lesion_dose_per_cycle_gy")
+    assert lo <= hi
+    assert need["at_the_worst_canine_sensitivity_and_fastest_growth_Gy"] <= hi
+
+
+def test_the_audit_says_what_is_open_and_nothing_from_the_passing_list():
+    import canine_dsp.bladder_standard_audit as AUD
+    AUD.validate()
+    assert set(AUD.failing()) & set(AUD.wrongly_reported_as_gaps()) == set()
+    for k, v in AUD.failing().items():
+        assert "no canine data" not in v["why"].lower()
+
+
+def test_every_condition_names_a_code_path_that_exists():
+    import importlib
+    import canine_dsp.bladder_standard_audit as AUD
+    for name, cond in AUD.conditions().items():
+        path = cond["tested_by"].split("[")[0]
+        mod, _, attr = path.rpartition(".")
+        module = importlib.import_module(f"canine_dsp.{mod}")
+        assert hasattr(module, attr), f"{name} names {path}, which does not exist"
+
+
+# =================================================================================================
+# A response is not a cleared site; and the numbers in the document are the numbers in the code.
+# =================================================================================================
+def test_every_response_derived_rate_is_checked_against_its_own_outcome():
+    from canine_dsp import bladder_kinetics as KIN
+    out = KIN.response_is_not_clearance(n=800)
+    assert out["per_agent"], "the calibration check found no agent to check"
+    for agent, row in out["per_agent"].items():
+        assert row["its_own_measured_progression_free_days"] > 0
+        assert row["logs_of_tumour_the_rate_implies_over_that_interval"] < 0
+
+
+def test_a_course_is_capped_at_its_own_measured_progression_free_interval():
+    from canine_dsp import bladder_kinetics as KIN
+    from canine_dsp import bladder_programme as PROG
+    days = PROG.course_days(PROG.REPORTED_PROGRAMME)
+    for agent, d in days.items():
+        anchor = KIN.OUTCOME_ANCHOR_DAYS.get(agent)
+        if anchor:
+            assert d <= float(E.value(anchor)) + 1e-9, f"{agent} runs past what its trial measured"
+    assert days["sorafenib"] < PROG.DEFAULT_DAYS["sorafenib"], "the cap is not biting anywhere"
+
+
+def test_every_literal_in_the_scoring_path_is_named_with_its_direction():
+    from canine_dsp import bladder_programme as PROG
+    assert len(PROG.SCORING_LITERALS) >= 3
+    for name, row in PROG.SCORING_LITERALS.items():
+        assert row["direction"].startswith(("FOR", "AGAINST")), name
+        assert row["status"]
+    against = [k for k, v in PROG.SCORING_LITERALS.items() if v["direction"].startswith("AGAINST")]
+    assert against, "a table of literals with none running against the programme is not an audit"
+
+
+def test_the_documents_headline_numbers_are_the_code_s_numbers():
+    """A fix lands where the defect was found: the count is computed, never stored beside the code."""
+    from canine_dsp import bladder_programme as PROG
+    out = PROG.the_reported_programme(n=1200)
+    doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
+    head = doc.split("## Record")[0]
+    assert str(out["closed"]) in head, f"the document does not carry the computed {out['closed']}"
+    assert str(out["open"]) in head
+    assert out["passes_both_gates"], "the document claims a programme that does not pass both gates"

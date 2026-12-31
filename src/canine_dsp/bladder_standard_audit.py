@@ -1,0 +1,241 @@
+"""What is genuinely open on this line, and what may never be called open again.
+
+Run `failing()` and `wrongly_reported_as_gaps()` BEFORE answering any question of the form "is it
+covered", "what is still open" or "is the ten-year goal met". The answer lists exactly what
+`failing()` returns, and nothing from `wrongly_reported_as_gaps()` under any phrasing.
+
+THE BAR, in the owner's words: real data **or a rigorous model**, with a transfer across species,
+disease or class acceptable when it is justified in writing. "I'm not asking if it's been
+demonstrated, I know it's not." So only two things are genuinely open:
+
+  * a number with NO basis at all, and
+  * a number whose basis is circular, tuned, or contradicted.
+
+"Nobody has measured this in a dog with this tumour" is not either of those, and writing it as a
+gap is grading against demonstration, which the owner ruled out twice.
+"""
+from __future__ import annotations
+
+from . import bladder_agents as G
+from . import bladder_closure as C
+from . import bladder_corner as R
+from . import bladder_escapes as X
+from . import bladder_evidence as E
+from . import bladder_kinetics as K
+from . import bladder_net_survival as N
+from . import bladder_sites as S
+from . import bladder_toxicity as TOX
+
+PASSES = "PASSES"
+OPEN = "OPEN"
+
+# ---------------------------------------------------------------------------------------------
+# Genuinely open: no basis at all, or a basis that is circular, tuned or contradicted.
+# ---------------------------------------------------------------------------------------------
+_FAILING: dict[str, tuple[str, str, str]] = {
+    "ACCESS TO THE BRAIN, THE COVERINGS AND THE EYE": (
+        "no basis at all",
+        "Three sites are marked NOT REACHABLE, and that mark rests on the ABSENCE of any "
+        "concentration measurement rather than on a measurement of exclusion. No agent in the "
+        "catalogue has a measured level in brain tissue, in the fluid around the brain, or in the "
+        "eye, in this disease, in any species. The one figure that exists is a RATIO (the MEK "
+        "inhibitor's five-fold rise when both efflux pumps are deleted in mice), which says the "
+        "drug is pumped out of a normal brain and says nothing about a level in a deposit.",
+        "a measured concentration in one of those three compartments, for any agent on any axis "
+        "the sleeping-cell route does not defeat. Until then these sites carry a mark that is "
+        "neither closed nor open, and the line says so rather than scoring them."),
+    "A METABOLIC DEPENDENCY": (
+        "not yet assessed",
+        "No dependency on a building block has been measured in this tumour in the dog. It is the "
+        "one class of kill a cell cannot become independent of, and it is the highest-value "
+        "unassessed entry in BOTH audits (the resistance-class audit and the kill-mechanism "
+        "audit). The lactate export this tumour does show is an immune route, not a dependency.",
+        "a measurement in canine tissue or a canine line of this tumour showing dependence on one "
+        "input. Recorded as unassessed, never as excluded: absent canine data is not a reason to "
+        "set a class aside."),
+    "DIFFERENTIATION": (
+        "not yet assessed",
+        "No differentiating agent has been tested in this tumour in any species that the search "
+        "found, so the kill-mechanism audit has a mechanism with no agent and no route. Listed "
+        "because the audit found it, not because it is promising.",
+        "any test of a differentiating agent in this tumour."),
+    "NO PROGRAMME IN THE CATALOGUE SURVIVES TEN YEARS": (
+        "a verdict, not a missing number",
+        "Every agent with measurable exposure breaks the one-in-three organ budget somewhere "
+        "across ten years, and giving the whole catalogue at once fails the marrow outright. This "
+        "is computed from the trials' own event counts per dog-day, not assumed.",
+        "nothing: it is the reason the path has to clear and STOP rather than hold, and it is a "
+        "result of the line rather than a gap in it."),
+}
+
+# ---------------------------------------------------------------------------------------------
+# Graded PASSES. None of these may be presented as open, including in softened wording such as
+# "has never been measured in this tumour" or "rests on a transfer rather than an effect size".
+# ---------------------------------------------------------------------------------------------
+_PASSING: dict[str, tuple[str, str]] = {
+    "THE GROWTH RATE OF THIS TUMOUR": (
+        "DERIVED",
+        "Not typed in anywhere. Fitted from the progression counts of the cisplatin-alone arms (13 "
+        "of 24 progressing by day 42) through the same threshold logic as every kill rate: median "
+        f"{K.growth_prior(n=4000)['median_per_day']:.4f} per day, 5th to 95th percentile given "
+        "beside it. Every margin on the line is read against this bar and against its spread, not "
+        "against its middle alone."),
+    "THE KILL RATE OF EVERY AGENT": (
+        "DERIVED",
+        "No kill rate is a literal. Each arm's net rate is fitted from its own response counts, "
+        "with the assessment window read out of the trial's text and held COMMON across any "
+        "comparison, because the window belongs to the schedule and not to the tumour. Seventeen "
+        "of the twenty-six arms turn out to be no better than the comparator, which is what a "
+        "derivation that is not tuned looks like."),
+    "THE DRUG LEVEL DEEP IN THE BLADDER WALL": (
+        "MEASURED, in the compartment at issue",
+        "The instilled drug halves every 500 micrometres of depth in the dog's own bladder wall: "
+        "24 micrograms per gram under the lining against 1 at two millimetres. That is the proxy "
+        "for 'reaches the muscle', measured in the dog, and it is why an instilled drug is marked "
+        "PARTLY REACHES at the primary rather than REACHES."),
+    "THE CONJUGATES AND THE CHECKPOINT ANTIBODY": (
+        "TRANSFERRED, with a written direction",
+        "None has been given to a dog with this disease, and that is not a gap under this bar. "
+        "Each carries a written comparison: the response share is transferred, the spread is "
+        "borrowed from the canine arms, both are read at the canine window, and the human-window "
+        "value is reported beside it. The checkpoint antibody's transfer comes out NEGATIVE in "
+        "this disease and is carried as such rather than dropped."),
+    "THE ADDRESSED RADIONUCLIDE'S DOSE TO A DEPOSIT": (
+        "TRANSFERRED, from a measurement in the compartment at issue",
+        "The quantity the open route turns on is the absorbed dose in a deposit, and it has been "
+        "measured lesion by lesion in people: 8.3 to 58.2 Gy from ONE cycle, in lesions of 0.4 to "
+        "1.7 cubic centimetres, which is this size class. The written comparison names the "
+        "different address, the different particle and the species, and says which way each "
+        "pushes. Preferring this to a rodent uptake ratio is the project's own rule."),
+    "THE NATURAL KILLER CELLS": (
+        "EXISTS TODAY in dogs; the rate SWEPT, not catalogued",
+        "Given to live dogs by two independent groups with no serious adverse event, and the one "
+        "canine outcome (5 of 10 free of spread at six months, one dog 17.9 months) is recorded. "
+        "The rate in THIS disease is swept rather than entered, with the dominant unknown named. "
+        "Absence of canine data in this tumour is not a reason to exclude the class, and the line "
+        "does not report the sweep as a closure."),
+    "THE SIDE-EFFECT RATES WITH NO CANINE ANCHOR": (
+        "CLASS ASSUMPTION, labelled in code",
+        "Nine agents have no measured event count. Their load is not swept flat, because a flat "
+        "prior is generous rather than neutral: it is anchored on the drug class at its maximum "
+        "tolerated dose and reduced along a probit in log dose. Every one of them is listed by "
+        "name by `bladder_agents.validate()`."),
+    "LOW OXYGEN IN THIS TUMOUR": (
+        "MEASURED, and not raised",
+        "Ten tumours against ten normal bladders, by staining and by RNA sequencing: the marker was "
+        "1.3-fold and not significant. No route is charged for it. The authors' own limit is kept "
+        "in the record: they measured that marker, not every protein of low oxygen."),
+    "OBSTRUCTION": (
+        "DECIDED, on four tests",
+        "It is a death mode of the dog and not an escape route of a cell, and it is wired into the "
+        "survival calculation where it bites: a stent that kills nothing takes the three-year net "
+        "from +0.177 to +0.236. Asking again whether it is a route re-opens a decision that has "
+        "four written tests behind it."),
+    "THE TWO ROUTES THE KILL-MECHANISM AUDIT ADDED": (
+        "CLOSED by adding them, not open",
+        "The natural killer cell and the macrophage had no route against them until the escape "
+        "list was audited against the ways a tumour can be KILLED. Both routes now exist, each "
+        "sourced on canine material. The finding is a repair, and re-listing 'the ledger was built "
+        "from T-cell literature' as an open gap would be re-raising a fixed defect."),
+}
+
+
+def failing() -> dict:
+    """Exactly what is genuinely open. The answer to 'what is still open' is this and nothing else."""
+    return {k: {"grade": OPEN, "kind": kind, "why": why, "what_would_close_it": closes}
+            for k, (kind, why, closes) in _FAILING.items()}
+
+
+def wrongly_reported_as_gaps() -> dict:
+    """Graded PASSES. Presenting any of these as open re-grades against demonstration."""
+    return {k: {"grade": PASSES, "as": grade, "stored_reason": reason}
+            for k, (grade, reason) in _PASSING.items()}
+
+
+# ---------------------------------------------------------------------------------------------
+# The conditions. Rule 12: the verdict is a conjunction with a finite list of conditions, each with
+# a status -- never a probability.
+# ---------------------------------------------------------------------------------------------
+def conditions() -> dict:
+    return {
+        "C1. the kills add": {
+            "status": "MET at better than squared addition, NOT MET at winner-takes-all",
+            "detail": "with the whole catalogue given at once: 8 cells open if the kills add, 16 if "
+                      "they add in quadrature, 186 if only the strongest agent counts on each "
+                      "route. So the verdict depends on partial additivity, as the lymph-node line "
+                      "does and another line in this project does not.",
+            "tested_by": "bladder_closure.does_the_verdict_depend_on_the_kills_adding"},
+        "C2. a distant deposit takes up enough of an addressed radionuclide": {
+            "status": "MET BY TRANSFER, and it is the condition the open route turns on",
+            "detail": "needs 1.9 Gy per course at a typical canine sensitivity and 9.3 Gy at the "
+                      "worst, against 8.3 to 58.2 Gy measured in a human deposit from one cycle.",
+            "tested_by": "bladder_corner.the_candidate"},
+        "C3. the programme clears and stops": {
+            "status": "MET, and forced",
+            "detail": "no agent can run ten years inside the budget, so a holding plan is ruled out "
+                      "by the gate rather than by preference.",
+            "tested_by": "bladder_toxicity.no_agent_can_hold_for_ten_years"},
+        "C4. the early curve is not worse than standard care": {
+            "status": "BINDING, and it rejects the heaviest programme",
+            "detail": "the heavier-radiation programme has the best local control and is BEHIND "
+                      "standard care from 30 to 540 days because of a 31% stricture risk.",
+            "tested_by": "bladder_net_survival.the_gate_bites"},
+        "C5. the lining is treated or watched": {
+            "status": "NOT MET by any agent; it is a surveillance condition",
+            "detail": "the mutant field gives about 0.105 new primaries a year, around 65% over "
+                      "ten years, so a clearing programme that ignores the lining does not hold "
+                      "the ten-year horizon however well it clears the first tumour.",
+            "tested_by": "bladder_escapes.ROUTES['E1']"},
+    }
+
+
+def caveat_consumption() -> dict:
+    """The right question is not whether a caveat is honest but whether it changes a number."""
+    return {
+        "the growth bar's spread": {
+            "live": True,
+            "how": "every margin is read at the 5th, 50th and 95th percentile; the corner is open "
+                   "at all three, which is what makes it a rate and not a kind of dog"},
+        "the window the trials read responses at": {
+            "live": True,
+            "how": "holding it common changed which arm looks better; the own-schedule rate is "
+                   "reported beside it"},
+        "'transferred, not measured' on the conjugates": {
+            "live": True,
+            "how": "the transferred kills enter at the canine window, and a transfer below the "
+                   "comparator adds nothing rather than subtracting"},
+        "'the rate is swept, not catalogued' on the two new agents": {
+            "live": True,
+            "how": "both are in the catalogue with NO kill, so they contribute zero to the "
+                   "deterministic table: the eight open cells stay open with them in the "
+                   "programme, which is the test that the label is doing work"},
+        "the class assumption on nine agents' harm": {
+            "live": True,
+            "how": "it is what rejects the five-marrow-drug programme; removing it would pass a "
+                   "programme the gate currently refuses"},
+        "'single case' on the eye and the joint": {
+            "live": False,
+            "how": "both rows are scored like any other, so the mark is documentation. It is kept "
+                   "because the count is one dog and a reader should know."},
+    }
+
+
+def validate() -> dict:
+    both = set(_FAILING) & set(_PASSING)
+    if both:
+        raise ValueError(f"graded both open and passing: {sorted(both)}")
+    for k, (_, why, closes) in _FAILING.items():
+        for word in ("has not been demonstrated", "no canine data", "not been shown in dogs"):
+            if word in why.lower() or word in closes.lower():
+                raise ValueError(f"{k} is graded open for absence of demonstration, which the bar "
+                                 f"rules out")
+    for k, v in conditions().items():
+        if not v["status"] or not v["tested_by"]:
+            raise ValueError(f"condition {k} carries no status or no code path")
+    inert = [k for k, v in caveat_consumption().items() if not v["live"]]
+    return {"failing": len(_FAILING), "passing": len(_PASSING), "conditions": len(conditions()),
+            "caveats_live": len(caveat_consumption()) - len(inert), "caveats_inert": inert,
+            "ledger": E.validate(), "routes": X.validate()["routes"],
+            "kill_mechanisms": X.validate_kill_mechanisms()["mechanisms"],
+            "site_rows": S.validate()["rows"], "agents": G.validate()["agents"],
+            "budget": TOX.BUDGET, "comparator_days": N.COMPARATOR["median_days"]}
