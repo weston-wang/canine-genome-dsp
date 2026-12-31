@@ -3,7 +3,64 @@
 Append-only record. **The current position is the block directly below; everything under "Dated record" is
 history, oldest first.** An append-only file reads as its oldest entry unless the answer is kept at the top.
 
-## CURRENT POSITION (2026-12-31, entries MC.14 and MC.15)
+## CURRENT POSITION (2026-12-31, entries MC.16 to MC.30; the line is PARKED)
+
+**Wes put this line on hold at 19:06 UTC to re-solve the original three. It is parked clean at `ff45cad`, 233
+tests passing, everything pushed. Nothing below is part-done.**
+
+**The reported programme fails its own gates, and has since MC.16.** Excision, bed radiation at half dose, basin
+radiation at a quarter, transferred natural killer cells, anti-PD-1 and the anti-KIT antibody. Treatment mortality
+21.45%; the net-survival gate fails at every horizon inside the climb (day 30 -0.1721, day 60 -0.1898, day 90
+-0.1779, day 180 -0.1444, day 365 -0.0839, ten years +0.2142); the organ budget fails on immune (0.5835) and skin
+(0.4957) against 0.33; the worst cell is 0.6715 against a 0.90 bar with 396 of 957 kill-test cells open. **The
+earlier 0.80%-mortality answer is withdrawn** -- it was produced by charging two of six agents nothing.
+
+**Every open cell is one fact repeated.** The route axis is flat: all 396 sit in `blood_borne` and `spinal_bed`,
+twelve per route across 33 routes, and both compartments are open *with no escape route operating at all*, short by
+0.417 logs (the programme has 0.641 where the bar needs 1.058). So the search target is quantified and single: a
+systemic agent supplying 0.417 logs in the blood-borne compartment at a harm cost the remaining budget can afford.
+Counting closed cells cannot show progress here; the binding cell's own value can, being denominator-free.
+
+**All eight unassessed candidate classes are now searched** (MC.18-MC.23), by trial signature rather than by
+concept. 42 candidates: 24 with evidence in hand, 4 evaluated and excluded, 4 leads only, 8 not found, 2
+supportive, **none left unsearched**. The strongest evidence found -- a licensed drug with 36% complete remission
+and molecular clearance of the driver, in the one compartment this line has open -- **was already in the catalogue**,
+which is why `universe.classes_whose_evidence_is_already_held()` now exists and runs.
+
+**The largest unresolved thing is internal, not missing data** (MC.25). The binding comparator's measured one-year
+survival puts 20.7% of dogs dead of the tumour inside a year, while this model's own growth arithmetic says a
+distant tumour needs 679.5 days from the bed residual, or 951.3 from one cell, to reach a lethal burden. The model
+therefore forbids every death the comparator measures. Three resolutions are recorded and **none is chosen**:
+faster growth is ruled out by the line's own second anchor (closing the gap needs 0.047-0.066/day against a bar of
+0.025415 that is already the faster of two derivations); occult metastasis at surgery is measured (Tamlin 2022,
+HR 3.55 at six months); and a mediator death below lethal burden has an existence proof in the same paper. The test
+bounds the *inputs* from above only, so the gap may close but never silently widen.
+
+**The disease owns no death** (MC.26). Its four harm rows are all graded severe clinical events and every row of
+kind `death` belongs to treatment or procedure, so the only way the model can kill a dog with the disease is the
+closure arithmetic: **a bulk death by construction**. A programme clearing cells slowly can still fail a dog that
+dies of what those cells release, and the net-survival gate sees it on neither side. Stated with the wiring it
+would need; the model is deliberately unchanged, because it is a judgement about the disease.
+
+**The ten-year column was checked against Wes's ruling that ten years means ten years alive** (MC.29). Our side
+passes and always did -- the share carried to every horizon is `exp(-N*S)`, the chance no founder survives, which
+is a clearing figure, so a held tumour resuming when the course stops is not a failure mode this can have. The
+comparator's side does not: its cured share is a share of *known causes of death* used as a share of the *cohort*.
+Swept over its admissible range the ten-year verdict survives but is not robust in the upper half. **No population
+lifespan is used as a ceiling anywhere on this line**, and under Wes's 19:24 ruling that age is not a factor in the
+search, the line was re-checked and is clean: no lifespan, all-cause or age term in any module, no prize
+calculation, and strata are KIT genotype and grade, which are properties of the tumour.
+
+**Corrections this line made against itself, all running FOR the programme and therefore the least likely to be
+challenged:** the quantile gap was stated to a tenth of a percentile off one seed and is really "about three
+points" (MC.30); eighteen cultured-cell concentrations were registered as MEASURED and are now graded as transfers
+with both directions named (MC.21); a local radiation field over one vertebra was credited at spleen, liver and
+marrow (MC.23); and the kinase inhibitor was charged on paper and cost the budget nothing (MC.28).
+
+## SUPERSEDED POSITION (2026-12-31, entries MC.14 and MC.15)
+
+*Superseded by the block above. Its harm-pricing findings stand; its verdict figures are the
+MC.14 ones and are not current.*
 
 **Five of the catalogue's agents carried a kill and were charged NO harm at all**, two of them in the reported
 programme, and every missing figure was already inside a source this catalogue cites. MC.13 found the first
@@ -590,22 +647,152 @@ So the body misses closing by less than one point in the mutation-bearing dog at
 total allows, and is comfortably open otherwise. Nothing here is a test: the measured prevalence, 50 of 191, is
 the prior over which kind of dog is in front of you, and the verdict is given for both.
 
+### MC.6 to MC.12 (2026-12-31) -- the gate, the dog's state, and three faults in this line's own checks
+
+**MC.6** put treatment mortality in the same calculation as the tumour: net survival against standard care, four
+published comparators each with its own median and cured share, six horizons, per-episode denominators, charges
+paid when they fall, and a regression test that the gate rejects a programme built to fail. Four faults fell out of
+it, each a reusable check. The operation was credited twice, every founder count being read off failures *after* a
+complete excision, which had made radiation read inert although recurrence falls 9/49 to 3/45 when a bed is
+irradiated -- so ask of any model at what point in the course each burden was measured. One anaesthetic was charged
+for thirty-one. A whole-course death was compounded over its own cycles, 3.9% to 22.4%, which looked like a finding
+and was a bug: an input running against the programme does not get questioned. And a cut dose bought organ
+tolerance with no mortality relief, because only the organ budget read the probit.
+
+**MC.7**: whether the dog responds is a *state*, not a parameter. The payoff was in the cell count (462 open to 78)
+rather than the worst cell (0.3000 to 0.3533), which is the check worth handing to other lines.
+
+**MC.8** added a treatment class the enumeration never had. **MC.9** generated the flow page by importing the
+package. **MC.10** corrected which dog the line is about. **MC.11**: a route may weaken an agent instead of removing
+it, and two facts stopped sharing one mark. **MC.12**: no route may be closed by an agent whose mechanism that
+route itself disables.
+
+### MC.13 to MC.15 (2026-12-31) -- see the superseded blocks above
+
+Harm pricing, the five agents charged nothing, and arrest as a multiplier rather than a kill. Their findings stand;
+their verdict figures do not.
+
+### MC.16 (2026-12-31) -- the deciding range was nobody's measurement at either end
+
+Ask whose measurement each bound is, not whether the range is sourced. The killer-cell comparator ran 0.02-0.15 and
+argued its case in prose with an empty sources tuple, so any check iterating sources saw nothing behind the input
+the line rests on. The one observed quantity is amputation as sole treatment (134-day median, 162 dogs, about 39%
+alive at six months), so 0.39 is the only measured end. Widened to it, the cells' depth falls 0.5616 to 0.1330 logs
+and the worst cell 0.6715 to 0.4122: the old ceiling flattered this input 2.6-fold. **The narrow range passed every
+test in the suite.** Over the honest range the body is open at every value.
+
+### MC.17 to MC.23 (2026-12-31) -- every dosing schedule cited, and all eight candidate classes searched
+
+**MC.17** made every schedule cite the protocol it came from. **MC.18** worked the pathway below KIT: pSTAT5 is
+confirmed in 9 of 9 canine tumours at every grade, but of six agents only two reach their canine IC50 at a clinical
+dose, every synergy pair the paper reports contains an unreachable one, and the reach check inverts the paper's own
+ordering. **MC.19** worked the deacetylase class and found the best-placed agent of the search -- AR-42 removes KIT
+by blocking its transcription, so it has no binding site on the kinase to lose. The same entry corrected a worse
+error of mine: I had read a truncated listing of the escape table, seen the KIT-named routes and left ten
+unaccounted for. **Eighteen routes, not eight**, and the unexplained bucket must come out empty.
+
+**MC.20**: the stratum check was answering a question nobody had asked it. `by_kit_stratum` has the right shape --
+a missing target is a fact about the dog and must remove the agent everywhere -- but the reported programme holds
+no kinase inhibitor, so it returned three identical rows while reading like a tested stratum, a 6.7-fold depth
+swing moving not one cell of 957. Asked properly, with masitinib in: at the blended rate it closes nothing and
+opens 58 routes; in a dog carrying the activating lesion it closes 288 cells and takes the blood-borne cell 0.7593
+to 0.9101. Not reported as a closure, the margin being +0.0101 at the most favourable split the trial's own total
+allows.
+
+**MC.21**: a growth assay cannot license a kill, and eighteen cultured-cell concentrations had been registered at
+the grade this line reserves for counts in dogs with this disease. Re-graded as transfers with both pulls named --
+the assay figure is an upper bound on the IC50 while culture medium holds far less protein than plasma -- so
+"either way" rather than a bound. **MC.22** recorded three corrections that run for the programme, verdict
+unchanged. **MC.23** searched the last five classes and found a local radiation field over one vertebra credited at
+spleen, liver, marrow, lung, heart, bone and blood, because `extradural_spinal_space` sat inside the seventeen-site
+blood-borne compartment. Split into a `spinal_bed` compartment that borrows the blood-borne burden and keeps the
+distant discount, so the split re-prices the agent and not the site. **The fix moved the open count 396 to 394,
+which read as a gain and was a deterioration**: the innate cells carried a hand-written reach tuple, lost the site,
+and two cells went from OPEN to NOT REACHABLE BY ANY AGENT, which is a harder position. The open count alone cannot
+tell a closure from a collapse.
+
+### MC.24 (2026-12-31) -- do any two agents state one measurement twice
+
+Kills add, so a shared derivation would add a measurement to itself. **The check must run on the code path, not the
+declared fields**: `_log_kill` branches on treatment class before reading any outcome fact, so auditing the three
+fact fields reports four of six reported agents as carrying no provenance at all. Result clean. Both radiation
+fields read one derivation (0.586 logs, from 3 of 45 irradiated beds against 7 of 30 on steroid alone) but they are
+one class, the model takes one kill per class as the maximum, and here they share no compartment. A false positive
+was caught before shipping: the first version grouped by code path and accused two antibodies that share a function
+and read different trials. Verified to bite, not merely to return False. Recorded and not corrected: a depth derived
+on a bed is applied at the node with no written comparison, understating radiation there.
+
+### MC.25 and MC.26 (2026-12-31) -- see the current position above
+
+The comparator-versus-growth contradiction with its three resolutions, and the finding that the disease owns no
+death. Both are stated and neither is resolved; the model is unchanged in both cases.
+
+### MC.27 (2026-12-31) -- two test-design repairs worth copying
+
+My own MC.25 test asserted that the contradiction was **present**, so it would have failed the day anyone fixed
+either side. A test that forbids progress is worse than none. Replaced by an assertion on the inputs, bounded from
+above only, and verified to bite both ways: halving the growth bar gives 3.723 and fails, tripling it gives 0.621
+and passes with the contradiction resolved. One-sided in the direction a tune moves, which a recomputed bound is
+not. Second repair: selection over noisy estimates biases an extreme away from the middle, and whether that
+flatters or penalises depends on whether the quantity is a harm or a benefit. Maximum over harms over-charges;
+minimum over benefits under-credits; both are safe, and the unsafe shapes are maximum over a benefit and minimum
+over a harm. Four selections here, all safe, now by design and keyed on each quantity's kind in a test.
+
+### MC.28 (2026-12-31) -- the kinase inhibitor was charged on paper and free on the budget
+
+Masitinib carried two harm rows, both graded reversible laboratory changes, so it cost the organ budget nothing
+while reading as priced. Its own trial reports vomiting in 6 of 39 dogs in a note that no harm row read. Charged
+whole as a **ceiling**, the grade not being reported, the gut axis moves 0.0654 to 0.2895 of 0.33. The verdict is
+unchanged, immune and skin already failing. `harm.agents_charged_but_costing_the_budget_nothing()` now reports the
+count and was verified to return this agent the moment the new row is removed.
+
+### MC.29 and MC.30 (2026-12-31) -- the ten-year column, and a figure of mine that was noise
+
+MC.29 is in the current position above. **MC.30** re-ran the quantile gap before parking and corrected a figure I
+had passed to the other lines. It was stated to a tenth of a percentile off one seed: across three seeds at 2,000
+draws and one run at 8,000, the gate's own position sits at the 92.6th, 92.9th, 94.1st and 93.6th percentile and
+the difference runs 0.0237-0.0310, against a per-charge 0.2145 that does not move at all, being arithmetic rather
+than sampled. The "3.3 points" I relayed also conflated percentile points with percentage points of dogs, two
+quantities that happen to land near the same number here and of which only the second can matter to a gate. **What
+survived the spread was the shape, not any value** -- direction, a positive difference, and the difference being
+smaller than the shortfall it would have to cover -- and a test now asserts those three at three seeds and fails if
+the seed moves nothing, since a seed that changes no output means the draws are unused.
+
 ### Still owed
 
-- ~~Net survival against standard care at every horizon~~ **DONE, MC.6.** Four comparators, six horizons, per-episode
-  denominators, timed charges, and a regression test that the gate rejects a programme built to fail.
-- A harm figure for the anti-KIT antibody, and a scheduling constraint, which would retire the three inert routes.
-  The antibody is now IN the reported programme, so this is no longer cosmetic: it is the one agent there whose
-  harm the ledger cannot price.
-- The comparator behind the innate transfer: metastasis-free survival on palliative radiation alone in canine
-  appendicular osteosarcoma. Carried as a prior of 2-15%, swept, and the verdict holds across the whole range, but
-  it sets the worst cell and therefore the distance to closure.
-- The eight candidate classes still marked "not yet searched" in `universe.py`: surface radiation, intralesional
-  steroid, freezing, other cytotoxics, next-generation KIT inhibitors, inhibitors below KIT, HDAC inhibitors,
-  metabolic dependency. The last of these matters more after MC.6 than before: with every response-derived drug
-  out of the programme on mortality grounds, a dependency the cell cannot engineer around is the obvious place to
-  look for the systemic kill the line still lacks.
+Nothing below is part-done; the line is parked and these are named rather than started.
+
+- **Resolve the MC.25 fork** -- the growth bar against occult metastasis against a mediator death. This is the
+  line's largest open question and it gates every margin. All three resolutions are recorded with their evidence;
+  the record cannot say which of the comparator's deaths are bulk deaths.
+- **Wire a disease-owned death**, if the judgement in MC.26 is accepted: a row of kind `death` with its own
+  denominator, charged when the programme leaves cells alive. The direction is against the programme.
+- **A systemic agent for the blood-borne shortfall**: 0.417 logs, at a harm cost the immune and skin axes can no
+  longer afford. This is the whole of what the line is short of.
+- **A second independent derivation of the 5.6-fold response calibration.**
+- **Whether low and high grade carry their own growth rates**, the single bar being read off a mixed cohort.
+- **Per-dog or per-tumour sensitivity panels in the Japanese canine literature** rather than pooled potencies,
+  which would turn a sweep into a cut on the dog.
+- **Mark each programme element by kind on the face of the verdict** (one-off clearance, rate, arrest, procedure).
+- **A guard on this document's own prose**, which two sibling lines have and this one does not. The fault is not
+  hypothetical here: before MC.30 this file's current-position block was fifteen entries stale and its dated record
+  stopped at MC.5, so a fresh session reading the top of it would have been given the MC.14 answer and missed the
+  MC.16 withdrawal entirely. The durable form is a function recomputing each live claim, a test finding each by a
+  regex anchored on the sentence making it and failing both ways, and a forbidden list of superseded figures.
+- ~~Net survival against standard care at every horizon~~ **DONE, MC.6.**
+- ~~A harm figure and a scheduling constraint for the anti-KIT antibody~~ **DONE, MC.14.** Both were in the same
+  paper as its kill.
+- ~~The comparator behind the innate transfer~~ **DONE, MC.16**, and it moved the verdict: widened to the only
+  measured end it cost a factor of 2.6.
+- ~~The eight candidate classes marked "not yet searched"~~ **DONE, MC.18 to MC.23.** None remains.
 - ~~The flow page generated from the code~~ **DONE, MC.9.** `tools/mast_cell_flow.py` imports the package and
   calls its own functions for every figure; `--check` reproduces `out/mast_cell_flow.html` byte for byte and a
   test runs it. Artifact: https://claude.ai/artifact/5m8VPsN45ULchMfVqMFmeE (republish that page, never a
   second one).
+
+### Superseded "still owed" items, kept so they are not re-raised
+
+The items below were on this list and are closed; do not re-raise them as gaps. Shared-measurement double counting
+(MC.24, clean and tested to bite). The three local candidate classes (MC.23, excluded on a computed reach argument,
+not for absent canine data). The per-charge versus joint quantile (audited; the gate is stricter than its own
+convention by about 0.03 and the verdict is unchanged either way).
