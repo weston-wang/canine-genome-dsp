@@ -170,6 +170,23 @@ Concrete failures (so the rules have a reason):
    another compound cannot "contradict" a number for this one; at most it bounds it. Keep "efficacy" (kill) and
    "exposure/reach" separate and state which one is being transferred.
 
+16. **Never let the patient's age bound the prize, and never qualify a horizon by a lifespan.** The
+   Oral line priced what a cure is worth against how long the dog had left, found the ten-year row
+   empty, and reported that "a ten-year test asks for more life than the dog has". The user: *"dont
+   look at age as part of this, im saying that shouldnt be a factor in our search from the getgo."*
+   Two distinct faults sat inside it. The first was CIRCULARITY, caught by the user one message
+   earlier: the ceiling was an ALL-CAUSE lifespan, and the deaths a cancer cure removes are inside
+   that figure, so it assumed its own conclusion. The second is the one this rule bars outright --
+   even a correctly de-contaminated lifespan may not bound the prize, because the search is for a
+   treatment and the dog's age is not a property of the treatment. A qualification that reads "the
+   dog could not live that long anyway" is the barred form however well sourced; a qualification that
+   reads "this figure is beyond the range the curve was fitted to" is a statement about the data and
+   is required. Keep the second, delete the first. The toxicity and mortality gates are untouched:
+   they are about what the treatment does to the animal, not about what the animal had left.
+   NOT THE SAME THING, and not barred: using age to work out which of a measured cohort's deaths were
+   from something other than the tumour. That is arithmetic on that cohort, and stripping it charges
+   every death in a comparator series to the cancer, which flatters doing nothing.
+
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
@@ -183,6 +200,20 @@ Concrete failures (so the rules have a reason):
   access figure transferred from another species, disease or a class-level mechanism is acceptable **if the
   transfer is justified in writing** and the number is graded TRANSFERRED (never MEASURED). A number with no
   basis at all stays ASSUMED and does not count as closure. Do not tune any input to force a closure.
+- **AGE IS NOT A FACTOR IN THE SEARCH** (2026-12-31): "dont look at age as part of this, im saying that
+  shouldnt be a factor in our search from the getgo", after "no all of those hold, i believe these
+  diseases are part of the reason why dogs dont live longer, so 10 years is an important hold." So the
+  following are BARRED on every line: bounding what a cure is worth by how long the dog would otherwise
+  have lived; deprioritising a stratum, a stage or a site because its dogs are old; and any argument that
+  a ten-year horizon exceeds the natural lifespan of a dog that presents late. The ten-year bar stands as
+  stated and the search is run as if the dog has the time.
+  WHAT STAYS, because it is a different thing: treatment mortality and the whole-course toxicity budget,
+  computed in the real animal, since the therapy cannot kill the patient. And MEASURING WHAT REMOVING THE
+  DISEASE RETURNS is an answer to his question, not a ceiling -- the Oral line's cause-deleted life table
+  (mean age at death 11.73 to 13.00 years, so this class of disease costs the population about 1.27 years)
+  stands as that measurement. ONE NUMBER, TWO USES, AND ONLY THE SECOND IS BARRED: as an answer to "do
+  these cancers hold canine lifespan down", it stands; as a CEILING on what a cure may be worth or a
+  reason a stratum deserves less work, it is withdrawn.
 - Method reference: "Look at how we went and found all possible mechanisms and routes of escapes, then
   searched and found combined approaches for closing each" -- the user calls this "the HSA branch";
   its content is histiocytic sarcoma (see terminology).
