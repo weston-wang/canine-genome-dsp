@@ -340,3 +340,44 @@ def test_the_current_answer_block_states_the_computed_counts_and_the_missing_pul
     assert f"{c['routes in all']} routes" in head
     assert f"{len(es.cells_to_score())} route-by-site cells" in head
     assert "No pull request exists for this branch, on purpose" in head
+
+
+def test_no_field_quietly_stops_being_read():
+    """Entry 6 found a `bound` field that only its own validator read, and a sibling line found a
+    guard with no production caller at all. The question is not whether a field is validated but
+    whether anything reads it WHEN A VERDICT IS COMPUTED.
+
+    The first version of this audit flagged all 63 fields, because its pattern required a
+    non-letter before the dot and matched nothing: A GUARD THAT PASSES EVERYTHING AND A GUARD THAT
+    FAILS EVERYTHING LOOK ALIKE FROM OUTSIDE. The assertion is therefore two-sided -- the list must
+    not grow, and it must not be empty either, because an empty list here means the audit broke.
+    """
+    import dataclasses
+    import re
+    from canine_dsp import mammary_catalogue as _cat
+    from canine_dsp import mammary_escapes as _es
+    from canine_dsp import mammary_sites as _st
+
+    prod = "".join(f.read_text() for f in (ROOT / "src" / "canine_dsp").glob("mammary_*.py"))
+    tools = "".join(p.read_text() for p in (ROOT / "tools").glob("mammary_*.py"))
+    bodies = re.sub(
+        r"    def validate\(self\)[^\n]*\n(?:(?:        |\n).*?\n)+?(?=    def |\nclass |\n\n)",
+        "", prod)
+    inert = set()
+    for cls in (ev.Input, _cat.Agent, _st.Site, _es.Route):
+        for fld in dataclasses.fields(cls):
+            pat = r"\." + re.escape(fld.name) + r"\b"
+            if not re.search(pat, bodies) and not re.search(pat, tools):
+                inert.add(f"{cls.__name__}.{fld.name}")
+    known = {
+        # documentation, and that is the correct state for these
+        "Input.what", "Input.derivation", "Route.unread_canine_records", "Input.applies_to",
+        # carried by nothing at all
+        "Input.inert",
+        # FOUND AND NOT YET FIXED, with the direction recorded in entry 13. Both INFLATE the
+        # problem rather than flatter the programme.
+        "Input.second_hand",                        # three inputs, two of them brain occupancy
+        "Site.only_through_inflammatory_recurrence",  # two sites, 88 of the 695 cells
+    }
+    assert inert, "the audit matched nothing, which means the audit is broken, not that all is well"
+    assert inert <= known, f"a field stopped being read: {sorted(inert - known)}"

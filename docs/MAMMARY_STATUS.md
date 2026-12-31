@@ -1449,3 +1449,55 @@ The catalogue delivers 0.480. The requirement is 4.642 in stages 0 and I, 3.498 
 and 1.212 in IIIB — so the programme is **9.7 times too weak where an adjuvant programme is given**,
 and 2.5 times too weak in the one stratum whose growth rate the old single figure came from. All 695
 cells open. Two calibration tests still fail, with the per-site seeding named as the cause.
+
+## Entry 13 — the inert-field audit, run across every field rather than the one that was caught (2026-12-31)
+
+Entry 6 found a `bound` field that only its own validator read. A sibling line found the same shape
+in a guard that raised correctly, was proved to bite in two tests, and was called from **no
+production path**. So the check was run here across every field of every record type — 63 fields —
+asking not "is this field validated" but **"does anything read it when a verdict is computed".**
+
+**Its first version flagged all 63**, because the pattern required a non-letter before the dot and
+so matched nothing at all. A guard that passes everything and a guard that fails everything look
+equally like a working guard from the outside; the thing to check is that it **separates**.
+
+**Seven fields are read nowhere but their own validator. Four are documentation** and that is the
+correct state for them — a derivation, a description, a note, a list of records not yet read. **Three
+are not, and two of those are live:**
+
+**`Input.second_hand` is carried by three inputs and read by nothing.** It marks a figure quoted from
+a secondary source rather than read in the original. Two of the three are **brain-occupancy figures**,
+which decide whether the brain rows are scored as occupied at all — so a second-hand number is doing
+load-bearing work while being scored exactly like a figure read in its own paper.
+
+**`Site.only_through_inflammatory_recurrence` is carried by two sites and read by nothing.** The
+vagina and the urinary bladder are documented in this disease **only in dogs with the inflammatory
+form**, which this line's scope decision puts *outside the case*. They are nonetheless scored as
+occupied sites like any other, and at 44 routes each they contribute **88 of the 695 cells**. The
+record says they are a special case and the code treats them as ordinary.
+
+**`Input.inert` is carried by nothing** — the field that marks an input as inert is itself inert,
+which is harmless but worth the note.
+
+**Direction, which matters because almost every correction tonight ran the other way: both of these
+INFLATE the problem rather than flatter the programme.** Correcting the two sites would take the cell
+count from 695 to 607, and discounting a second-hand brain figure can only make the brain rows less
+certainly occupied. So the line has been overstating the size of what it has to close, not the
+strength of what it has to close it with. Neither changes a verdict — every cell is open and the
+shortfall is a kill rate, not a cell count.
+
+**Both are recorded as found and not yet fixed**, with their direction, rather than half-implemented
+at the end of a long pass. The right mark for the two sites is the fourth one a sibling line added —
+*out of scope*, which is a different claim from *not applicable* (a dog has a bladder) and from *not
+shown to be occupied*. A test now asserts the inert list does not grow.
+
+### The horizon this verdict is read at, which had not been stated plainly
+
+Ten years, graded **on the tumour clone** — cleared and not back within ten years of follow-up —
+with all-cause survival carried beside it, because the median dog here is about eleven at surgery
+and her expected remaining life is shorter than the horizon. A dog who dies of something else at
+thirteen is not a treatment failure, and the competing-risk decomposition is what keeps those apart:
+9.1% per year of other-cause mortality, derived once from the stage 0 stratum. This interacts with
+the cure-fraction work and the interaction runs in one direction — the shorter the dog's remaining
+life, the more of any added harm lands on a dog the treatment could not have helped, which is the
+stage 0 result restated.
