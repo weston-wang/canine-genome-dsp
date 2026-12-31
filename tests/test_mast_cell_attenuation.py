@@ -9,8 +9,8 @@ import math
 
 import pytest
 
-from canine_dsp.mast_cell import audit, closure
-from canine_dsp.mast_cell.agents import agent
+from canine_dsp.mast_cell import audit, closure, harm, mortality, sweep
+from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
 from canine_dsp.mast_cell.evidence import fact
 from canine_dsp.mast_cell.sites import SITES
@@ -299,3 +299,85 @@ def test_the_mechanism_check_fails_on_a_planted_fault():
         E.WHAT_A_ROUTE_REMOVES.clear()
         E.WHAT_A_ROUTE_REMOVES.update(saved)
     assert E.check_no_route_is_closed_by_what_it_disables()["defeats_a_class_whose_mechanism_it_removes"]
+
+
+# =====================================================================================================================
+# AN AGENT THAT CARRIES A KILL CARRIES A HARM (2026-12-31). Four of them did not, and every missing figure was inside
+# a paper the catalogue already cited -- one of them in the same table as the kill, in a trial whose primary endpoint
+# was toxicity. An absent harm reads as a safe agent, which is why no reference check caught it.
+# =====================================================================================================================
+
+
+def test_every_agent_that_carries_a_kill_carries_a_harm_with_a_source():
+    g = harm.every_agent_is_charged_or_excused()
+    assert g["charged_nothing_and_not_excused"] == [], g["charged_nothing_and_not_excused"]
+    assert g["excused_but_carrying_a_kill"] == [], g["excused_but_carrying_a_kill"]
+    assert g["ledger_rows_no_agent_points_at"] == [], g["ledger_rows_no_agent_points_at"]
+    assert g["passes"]
+    count = audit.how_many_agents_cost_nothing()
+    assert count["of_those_still_charged_nothing"] == []
+    assert count["of_those_now_charged_a_harm"] == count["agents_carrying_a_kill"]
+    # Every harm row names a fact, and every fact names a source or is labelled a convention.
+    for h in harm._LEDGER:
+        f = fact(h.fact_name)
+        assert f.sources or f.grade == "CONVENTION", "%s cites nothing and is not labelled an assumption" % h.key
+
+
+def test_the_antibody_is_dosed_once_because_its_own_trial_says_so():
+    """Reading the harm half corrected the SCHEDULE, not only the cost. The maximum tolerated dose is one dose:
+    anti-drug antibodies in 11 of 12 dogs within three weeks, serum below detection after a second infusion, and
+    hypersensitivity was the dose-limiting toxicity of the two-dose arms. The catalogue had six cycles."""
+    a = AGENTS["kit_antibody"]
+    assert a.cycles == 1.0, "the antibody's own trial caps it at one dose; the catalogue carried six"
+    assert a.days <= 42.0
+    # And the response rate is read at the dose that can be given, not pooled over the arm above the tolerated dose.
+    assert fact("kit_antibody_partial_response").n == 6
+    assert fact("kit_antibody_partial_response_pooled_over_every_arm").n == 12, \
+        "the superseded figure is kept, with the right denominator: 13 were assessed for toxicity, 12 for response"
+    # The histology figure was two measurements in one field, over two different denominators.
+    assert fact("kit_antibody_no_tumour_cells_in_the_primary").n == 11
+    assert fact("kit_antibody_no_tumour_cells_in_the_node").n == 4
+
+
+def test_charging_the_antibody_moves_the_mortality_and_the_gate_reads_it():
+    """A regression test for the charge being consulted at all, which is the whole defect: an uncharged agent is
+    indistinguishable from a safe one. With it the programme's treatment mortality rises by about 8 points."""
+    P = audit.REPORTED_PROGRAMME
+    with_it = mortality.net_survival(P)["whole_course_treatment_mortality"]
+    without = mortality.net_survival(P, swap={"kit_antibody_death_attributed_to_treatment": 0.0})
+    assert with_it > without["whole_course_treatment_mortality"] + 0.05, \
+        "the antibody's death charge does not move the mortality, so the gate is not reading it"
+
+
+def test_a_zero_count_death_rate_is_a_posterior_and_the_reported_figure_is_a_quantile_of_the_joint_space():
+    """Two agents with no death between them, over ten dogs and thirteen, produce a 21% treatment mortality. That is
+    a statement about the denominators, and the honest form of it is the joint space, with the reported figure placed
+    inside that space rather than offered as its centre."""
+    r = sweep.sweep_the_dominant_unknown(audit.REPORTED_PROGRAMME, draws=120)
+    assert len(r["zero_count_death_rates_swept"]) >= 2, "both zero-count rates must be drawn, not just one"
+    stated = r["treatment_mortality_the_ledger_reports"]
+    middle = r["treatment_mortality_median_of_the_joint_space"]
+    assert stated > middle, "the chance-constrained figure must sit above the centre of the space, or it is not one"
+    assert r["share_of_the_space_at_or_above_the_reported_mortality"] < 0.25, \
+        "the reported figure should be an upper quantile of the joint space, not a typical draw"
+    assert r["dominant_unknown"] is not None
+
+
+def test_the_class_assumption_is_labelled_and_is_harsher_than_every_measured_rate():
+    """The project's prescribed fallback where a paper yields no event count. It must never read as measured, and it
+    must be the expensive option, or an unmeasured agent would be cheaper than a measured one."""
+    f = fact("class_assumption_serious_event_per_cycle")
+    assert f.grade == "CONVENTION"
+    # COMPARED ON THE SAME SHAPE, which is the point of the ledger having a shape field at all: the assumption is a
+    # PER-CYCLE rate and most measured rows are whole-course, so comparing the literals is the category error the
+    # field exists to stop. Compounded over the cycles its own agent runs, it must not be the cheap option.
+    row = next(h for h in harm._LEDGER if h.fact_name == "class_assumption_serious_event_per_cycle")
+    assert row.shape == "per cycle"
+    whole_course = sorted(fact(h.fact_name).value for h in harm._LEDGER
+                          if h.kind == "severe clinical event" and h.shape == "whole course"
+                          and fact(h.fact_name).grade != "CONVENTION")
+    charged = harm.charge_over_episodes(f.value, AGENTS["imatinib"].cycles, row.shape)
+    assert charged > whole_course[len(whole_course) // 2], \
+        "an agent charged on an assumption must not come out cheaper than a typical measured one"
+    assert any(h.fact_name == "class_assumption_serious_event_per_cycle" for h in harm._LEDGER), \
+        "the class assumption must have a caller; it sat in the module with none until 2026-12-31"

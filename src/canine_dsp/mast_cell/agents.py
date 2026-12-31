@@ -178,6 +178,7 @@ _A = (
                "ledger, which no dose reduction undoes."),
     Agent("chlorambucil", "Chlorambucil with prednisolone", "oral_alkylator", "exists today", _SYSTEMIC_SMALL_MOLECULE,
           partial_or_overall_fact="chlorambucil_prednisolone_response", cycles=6.0, days=180.0,
+          harm_agent="chlorambucil",
           note="No toxicity was detected in 21 dogs, which is a count of zero and not a rate of zero."),
     Agent("prednisolone", "Prednisolone", "steroid", "exists today", _SYSTEMIC_SMALL_MOLECULE,
           partial_or_overall_fact="prednisolone_response_before_surgery", cycles=1.0, days=14.0,
@@ -197,7 +198,8 @@ _A = (
           note="Its 32 of 39 is the highest response in the catalogue and comes from a retrospective series; the "
                "randomised trials of the same drug measured a time-to-progression gain, not that response rate."),
     Agent("imatinib", "Imatinib", "kit_inhibitor", "exists today", _SYSTEMIC_SMALL_MOLECULE,
-          partial_or_overall_fact="imatinib_response", cycles=6.0, days=180.0,
+          partial_or_overall_fact="imatinib_response", cycles=2.0, days=63.0,
+          harm_agent="imatinib",
           note="A human drug with published canine dosing. No harm figures are registered for it in this disease, so "
                "it cannot enter a programme until the class assumption is charged for it."),
 
@@ -209,15 +211,20 @@ _A = (
                "independently. The sponsor figure is carried as the response and the independent one as the "
                "durability, because that is what each measured."),
     Agent("kit_antibody", "An anti-KIT antibody", "kit_antibody", "near future", _SYSTEMIC,
-          partial_or_overall_fact="kit_antibody_partial_response", cycles=6.0, days=168.0,
-          note="Phase one in dogs with this disease: 5 partial responses in 13, and no tumour cells found in the "
-               "primary or node of 4 when examined afterwards. Not marketed, so near future, and it also lowers "
-               "normal mast cells."),
+          partial_or_overall_fact="kit_antibody_partial_response", cycles=1.0, days=28.0,
+          harm_agent="the anti-KIT antibody",
+          note="Phase one in dogs with this disease. ONE DOSE, not a course: the antibody is humanised, anti-drug "
+               "antibodies appeared in 11 of 12 dogs within three weeks, serum fell below detection after a second "
+               "infusion, and the dose-limiting toxicity of the two-dose arms was acute hypersensitivity, so the "
+               "maximum tolerated dose is 10 mg/kg given once. The catalogue carried it at six cycles over 168 days, "
+               "which its own source rules out. 3 partial responses in the 6 dogs given that dose; the primary was "
+               "clear afterwards in 2 of 11 and a known node deposit in 3 of 4. It also lowers normal mast cells."),
 
     # ---- immunotherapy ------------------------------------------------------------------------------------------------
     Agent("virus", "Sendai virus injected into the tumour", "virus", "near future", ("primary", "bed"),
           complete_response_fact="sendai_virus_complete_response",
           partial_or_overall_fact="sendai_virus_complete_response", cycles=4.0, days=56.0,
+          harm_agent="the injected virus",
           note="Five of six dogs cleared and stayed clear two to three years, uncontrolled and in six dogs. The "
                "strongest-looking number in the catalogue and the weakest-supported."),
     Agent("cytokine_local", "Interleukin-12 gene transfer at the tumour", "cytokine_local", "near future", ("primary",),

@@ -209,6 +209,57 @@ _LEDGER = (
        "innate_cells_death_attributed_to_treatment",
        "No death attributed to the transfer in ten dogs. Carried as a row rather than as an absence so that the "
        "mortality ledger reads a zero WITH ITS DENOMINATOR, and the rule-of-three bound is what the gate sees."),
+    # ---- the anti-KIT antibody, priced at last from the paper that supplied its kill ----------------------------
+    # The figures were in Tables 2a and 2b of London 2017 all along, dog by dog and grade by grade, while this
+    # ledger carried the agent as unpriceable. Nothing was transferred and nothing was assumed: same species, same
+    # disease, same antibody, same dose as the programme gives.
+    _h("kit_antibody_marrow", "the anti-KIT antibody", "marrow", "treatment", "whole course",
+       "reversible laboratory change", "kit_antibody_marrow_grade_three_or_worse",
+       "A grade 3 platelet fall and a grade 3 neutrophil fall at 10 mg/kg, both between day 7 and day 14 and both "
+       "resolved. Filed as a laboratory change because the paper calls these events subclinical and reports no "
+       "infection with the neutropenia; charging them as serious events instead is tested, not assumed."),
+    _h("kit_antibody_liver", "the anti-KIT antibody", "liver", "treatment", "whole course",
+       "reversible laboratory change", "kit_antibody_liver_grade_three_or_worse",
+       "AST raised to grade 3 or worse in 2 of the 7 dogs given the tolerated dose. Sporadic, not dose-dependent, "
+       "and steroids were given to some dogs for biopsy-induced degranulation, so causation is not clean.",
+       estimate_of="anti-KIT antibody liver injury"),
+    _h("kit_antibody_liver_alt", "the anti-KIT antibody", "liver", "treatment", "whole course",
+       "reversible laboratory change", "kit_antibody_liver_grade_three_alternative_marker",
+       "ALT grade 3, one dog. An alternative estimate of the row above, not a second event.",
+       estimate_of="anti-KIT antibody liver injury"),
+    _h("kit_antibody_death", "the anti-KIT antibody", "life", "treatment", "whole course", "death",
+       "kit_antibody_death_attributed_to_treatment",
+       "No death at any dose or schedule in 13 dogs. Carried as a row so the mortality ledger reads the zero with "
+       "its denominator rather than as an absence."),
+
+    # ---- the three remaining kill-carrying agents, also priced from their own papers ----------------------------
+    _h("chlorambucil_serious", "chlorambucil", "marrow", "treatment", "whole course", "severe clinical event",
+       "chlorambucil_serious_event",
+       "No toxicity detected in 21 dogs. Charged to marrow because that is where an oral alkylator's serious event "
+       "falls, and a zero there is still a posterior over 21 dogs."),
+    _h("chlorambucil_death", "chlorambucil", "life", "treatment", "whole course", "death",
+       "chlorambucil_death_attributed_to_treatment", "None attributed, in a cohort where dogs did die."),
+    _h("virus_serious", "the injected virus", "immune", "treatment", "whole course", "severe clinical event",
+       "virus_serious_event",
+       "Charged to the immune axis: an oncolytic virus given into and around the tumour acts by provoking a "
+       "response, so that is the organ an event of its own would injure."),
+    _h("virus_local", "the injected virus", "skin_and_wound", "procedure", "whole course",
+       "expected local reaction", "virus_expected_local_reaction",
+       "Minor and transitory in all six dogs, at injection sites in and around the tumour and under its bed."),
+    _h("virus_death", "the injected virus", "life", "treatment", "whole course", "death",
+       "virus_death_attributed_to_treatment", "None in six dogs; the smallest denominator in the catalogue."),
+
+    # Imatinib is the one agent whose own paper did not yield an event count (Isotani 2008 reports response and
+    # mutation status; its toxicity section was not read here). So it takes the fallback the project's own standard
+    # prescribes -- the drug class at its maximum tolerated dose -- which is HARSHER than any measured rate in this
+    # ledger, and is labelled a class assumption so it can never read as measured. This is the only caller of
+    # class_assumption_rate_per_cycle, which existed, was documented, and until now was called by nothing.
+    _h("imatinib_class_assumption", "imatinib", "liver", "treatment", "per cycle", "severe clinical event",
+       "class_assumption_serious_event_per_cycle",
+       "A CLASS ASSUMPTION, not a measurement: one serious event in six dogs per cycle, which is what a standard "
+       "dose-finding rule means at the tolerated dose. Charged to liver, the organ that limits this class in the "
+       "dog. Replaceable the moment the trial's own toxicity table is read."),
+
     _h("radiation_late", "radiation", "skin_and_wound", "treatment", "whole course", "organ failure",
        "radiation_severe_late_toxicity", "Years after treatment, which is inside a ten-year horizon."),
 
@@ -422,19 +473,11 @@ def check() -> dict:
 #: and the ledger is charged nothing, and a charge of nothing is the most flattering value available -- which is
 #: how the agent this line's verdict rests on came to cost zero until 2026-12-31.
 UNCHARGED_ON_PURPOSE = {
-    "chlorambucil": "Not in the reported programme and contributes no kill to it; its marrow figure is owed before "
-                    "it could be scored in one.",
-    "imatinib": "Same class and same limiting organs as masitinib, which is charged; a second kinase inhibitor "
-                "would be an alternative estimate of one risk rather than a second risk.",
     "chaperone_inhibitor": "Kill is assumed and swept, so the agent never enters a closure and a harm figure "
                            "would be scored against nothing.",
     "bcl2_blocker": "Kill is assumed and swept.",
     "phagocyte_checkpoint_blocker": "Kill is assumed and swept.",
-    "virus": "Carried but not reported, and no serious-event count exists for the canine product.",
-    "kit_antibody": "OWED, AND IT IS IN THE REPORTED PROGRAMME. The one agent there whose harm cannot yet be "
-                    "priced: no canine anti-KIT antibody has a published serious-event count, and the on-target "
-                    "effect has named organs (normal mast cells, the pacemaker cells of the gut, marrow "
-                    "progenitors) but no rate in any species for this target by this route.",
+
 }
 
 
@@ -471,10 +514,18 @@ def every_agent_is_charged_or_excused() -> dict:
     orphan = sorted(named_in_ledger - pointed_at - conditional
                     - set(ROWS_SELECTED_ELSEWHERE) - {"each anaesthetic"})
     excused_without_a_reason = sorted(k for k, why in UNCHARGED_ON_PURPOSE.items() if not why)
+    # AN AGENT THAT CARRIES A KILL MAY NOT BE EXCUSED. An excuse is for an agent that never enters a closure --
+    # one whose kill is assumed and swept, or one carried but not reported. An agent contributing depth to a
+    # reported programme and charged nothing is the defect this check exists for, and it must not be excusable.
+    from . import closure as closure_module
+    carrying_a_kill = sorted(
+        k for k in UNCHARGED_ON_PURPOSE
+        if k in AGENTS and not AGENTS[k].kill_is_assumed and closure_module._log_kill(AGENTS[k]) > 0.0)
     return {"agents": len(AGENTS),
             "charged": len(pointed_at),
             "excused": len(UNCHARGED_ON_PURPOSE),
             "charged_nothing_and_not_excused": silent,
             "ledger_rows_no_agent_points_at": orphan,
             "excused_without_a_reason": excused_without_a_reason,
-            "passes": not silent and not orphan and not excused_without_a_reason}
+            "excused_but_carrying_a_kill": carrying_a_kill,
+            "passes": not silent and not orphan and not excused_without_a_reason and not carrying_a_kill}

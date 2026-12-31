@@ -356,3 +356,55 @@ def what_charging_the_innate_arm_changed() -> dict:
             "reading": "Every programme with a systemic arm fails a gate. The one that passes both reaches %d "
                        "cells not at all, so it passes by not treating the body rather than by treating it "
                        "safely." % max((r["cells_no_agent_reaches"] for r in passing), default=0)}
+
+
+# =====================================================================================================================
+# HOW MANY AGENTS COST NOTHING, as a count. Written after four of them turned out to carry a kill and no harm at all,
+# with every missing figure sitting in a paper this catalogue already cited -- in one case the same table as the kill,
+# in a trial whose PRIMARY ENDPOINT was toxicity. The count is the finding: agent by agent it reads as an oversight,
+# counted it reads as a property of how the catalogue was built.
+# =====================================================================================================================
+
+
+def how_many_agents_cost_nothing() -> dict:
+    """The unpriced-harm count over the whole catalogue, and what the four repairs changed."""
+    from .agents import AGENTS
+    from . import closure, harm
+    from .evidence import fact
+    carries_a_kill = {k: a for k, a in AGENTS.items() if closure._log_kill(a) > 0.0}
+    charged = {k for k, a in AGENTS.items() if a.harm_agent and any(h.agent == a.harm_agent for h in harm._LEDGER)}
+    assumed = {k for k, a in AGENTS.items() if a.kill_is_assumed}
+    # Which of the charged ones are charged on a class assumption rather than a count in a dog.
+    on_an_assumption = set()
+    for k, a in AGENTS.items():
+        if not a.harm_agent:
+            continue
+        for h in harm._LEDGER:
+            if h.agent == a.harm_agent and fact(h.fact_name).grade == "CONVENTION":
+                on_an_assumption.add(k)
+    return {
+        "agents_in_the_catalogue": len(AGENTS),
+        "agents_carrying_a_kill": len(carries_a_kill),
+        "of_those_now_charged_a_harm": len([k for k in carries_a_kill if k in charged]),
+        "of_those_still_charged_nothing": sorted(k for k in carries_a_kill if k not in charged),
+        "charged_on_a_class_assumption_not_a_count": sorted(on_an_assumption),
+        "kill_is_assumed_so_never_enters_a_closure": sorted(assumed),
+        "repaired_on_2026_12_31": {
+            "natural_killer_cells": "0 of 10 deaths, 2 of 10 needing debridement, 1 of 10 grade 3 cytokine event -- "
+                                    "Canter 2017, whose PRIMARY ENDPOINT was toxicity, already cited for the kill",
+            "kit_antibody": "Tables 2a and 2b of London 2017, already cited for the kill: 2 of 7 grade 3 marrow, "
+                            "2 of 7 grade 3 liver, 0 of 13 deaths -- and the same paper caps the schedule at ONE dose",
+            "chlorambucil": "'No toxicity was detected' in 21 dogs -- Taylor 2009, already cited for the kill",
+            "virus": "'well tolerated, with minor transitory side effects' in 6 dogs -- Ilyinskaya 2018, same",
+            "imatinib": "the one paper that yielded no event count, so it takes the class assumption at the "
+                        "tolerated dose, which is harsher than every measured rate here"},
+        "what_the_count_says": "Four of the catalogue's kill-carrying agents were charged nothing at all, two of "
+                               "them in the reported programme, and every figure was already inside a cited source. "
+                               "An absent harm reads as a safe agent rather than as a missing number, which is why "
+                               "no reference check caught it: each citation existed and was on topic, and only half "
+                               "of each was read.",
+        "two_schedules_were_also_wrong": "Reading the harm half fixed the DOSING of two agents: the antibody ran "
+                                         "6 cycles over 168 days against a maximum tolerated dose of one dose, and "
+                                         "imatinib ran 180 days against a trial that dosed for one to nine weeks. "
+                                         "A harm table is where a schedule gets checked, so skipping it leaves the "
+                                         "schedule unchecked too."}

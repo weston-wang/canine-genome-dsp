@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import math
 
-from . import closure, mortality
+import numpy as np
+
+from . import closure, harm, mortality
 from .evidence import fact, value
 
 
@@ -121,25 +123,60 @@ def sweep_the_dominant_unknown(programme: dict, draws: int = 4000, seed: int = 2
     f = fact("metastasis_free_six_months_on_radiation_alone")
     lo, hi = f.lo, f.hi
     treated = value("metastasis_free_six_months_radiation_and_natural_killer_cells")
+    # EVERY ZERO-COUNT DEATH RATE IN THE PROGRAMME, not just one. Charging each at its own 90th percentile charges
+    # their tails together: with two agents that is near the joint 99th, priced as if it were the 90th, so a
+    # programme is penalised for the NUMBER of small denominators it carries rather than for its risk. The sweep
+    # draws them independently, which is the only reading of "no death in ten dogs and none in thirteen" that does
+    # not assume both unlucky at once.
+    deaths = {h.fact_name: fact(h.fact_name) for h in harm._LEDGER
+              if h.organ == "life" and h.owner == "treatment" and h.agent in closure._episodes(programme)}
     rng = np.random.default_rng(seed)
     passes = 0
     worsts = []
+    drawn_comparator, drawn_death, passed, mortalities = [], [], [], []
     original = closure._SCALE_CACHE.get("innate")
     for _ in range(draws):
         comparator = float(rng.uniform(lo, hi))
+        # THE SECOND UNKNOWN, AND SINCE 2026-12-31 THE DECIDING ONE: no death was attributed to the transfer in
+        # ten dogs, which is a posterior and not a zero. Drawn from the same Jeffreys posterior the ledger reads
+        # its quantile from, so the sweep and the point estimate cannot disagree about what the evidence is.
+        drawn = {k: float(rng.beta(f.k + 0.5, f.n - f.k + 0.5)) for k, f in deaths.items()}
         logs = math.log10(-math.log(comparator) / -math.log(treated))
         closure._SCALE_CACHE["innate"] = logs
         o = closure.objective(programme)
-        net = mortality.across_the_comparators(programme, cleared=o[2])
+        net = mortality.across_the_comparators(programme, cleared=o[2], swap=drawn)
         worsts.append(o[2])
+        drawn_comparator.append(comparator)
+        rate = max(drawn.values()) if drawn else 0.0
+        drawn_death.append(rate)
+        mortalities.append(mortality.net_survival(
+            programme, swap=drawn)["whole_course_treatment_mortality"])
+        passed.append(1.0 if net["passes_everywhere"] else 0.0)
         if net["passes_everywhere"]:
             passes += 1
     if original is None:
         closure._SCALE_CACHE.pop("innate", None)
     else:
         closure._SCALE_CACHE["innate"] = original
+    # WHICH UNKNOWN DOMINATES, answered by how much each one separates a passing draw from a failing one rather
+    # than asserted. A point-biserial correlation on each input against the pass flag.
+    dominance = {}
+    if 0 < passes < draws:
+        for name, xs in (("comparator for radiation alone", drawn_comparator),
+                         ("the largest treatment-death rate drawn", drawn_death)):
+            dominance[name] = round(float(abs(np.corrcoef(np.array(xs), np.array(passed))[0, 1])), 4)
+    # WHAT THE POINT ESTIMATE IS DOING, measured rather than argued: the share of the joint space in which the
+    # programme's treatment mortality is as high as the figure the ledger reports.
+    stated = mortality.net_survival(programme)["whole_course_treatment_mortality"]
+    m = np.array(mortalities)
     worsts.sort()
     return {"prior": "%s to %s" % (lo, hi), "draws": draws,
+            "zero_count_death_rates_swept": {k: "%s of %s" % (f.k, f.n) for k, f in deaths.items()},
+            "treatment_mortality_the_ledger_reports": round(float(stated), 4),
+            "treatment_mortality_median_of_the_joint_space": round(float(np.median(m)), 4),
+            "share_of_the_space_at_or_above_the_reported_mortality": round(float((m >= stated).mean()), 4),
+            "dominant_unknown": max(dominance, key=dominance.get) if dominance else None,
+            "how_much_each_unknown_separates_a_pass": dominance,
             "share_passing_every_gate": round(passes / draws, 4),
             "worst_cell_5th": round(worsts[int(0.05 * draws)], 4),
             "worst_cell_median": round(worsts[draws // 2], 4),

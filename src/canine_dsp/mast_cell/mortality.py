@@ -152,8 +152,15 @@ def _charges(programme: dict, level: float = None, swap: dict = None) -> list:
             continue
         if n <= 0:
             continue
-        f = fact((swap or {}).get(h.fact_name, h.fact_name))
-        per = f.upper(level)
+        sub = (swap or {}).get(h.fact_name, h.fact_name)
+        if isinstance(sub, (int, float)):
+            # A NUMERIC OVERRIDE, for sweeping one charge over its own posterior while the rest stay put. Needed
+            # because the deciding unknown on this line is now a rate with a count of zero behind it, and moving
+            # the quantile moves every charge at once rather than that one.
+            f, per = fact(h.fact_name), float(sub)
+        else:
+            f = fact(sub)
+            per = f.upper(level)
         # A CUT DOSE CUTS THE DEATH RATE TOO, through the same probit the organ loads use, or a dose reduction
         # would buy tolerance in every organ and nothing in the one place it cannot be undone. Found by cutting
         # lomustine to a quarter and watching the mortality not move.

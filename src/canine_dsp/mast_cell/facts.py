@@ -257,9 +257,56 @@ _frac("checkpoint_antibody_with_radiation_response_independent", 9, 18, "martin2
 _frac("checkpoint_antibody_with_radiation_progressed", 13, 18, "martin2026",
       "share of dogs whose tumour progressed, at a median of 116 days", Q.EVENT_FRACTION,
       note="The authors: it 'did not provide durable tumour control'.")
-_frac("kit_antibody_partial_response", 5, 13, "london2017", _RESP, _R, note="No complete responses; 7 further dogs stable.")
-_frac("kit_antibody_no_tumour_cells_at_histology", 4, 13, "london2017",
-      "share of dogs with no tumour cells found in the primary or the node when examined after the study", _R)
+# THE SAME PAPER CARRIED THE KILL AND THE HARM, AND THE HARM HALF MOVES THE DOSE AND THE SCHEDULE. Read dose by
+# dose (Table 3) the trial is four arms, and two of them cannot be given: 30 mg/kg is ABOVE the maximum tolerated
+# dose (dose-limiting erythema/oedema, grade 4 neutropenia, grade 3 thrombocytopenia), and any second dose is
+# neutralised -- anti-drug antibodies in 11 of 12 dogs within three weeks, serum below detection after the second
+# infusion, and the dose-limiting toxicity of the two-dose arms was acute hypersensitivity. The authors set the
+# maximum tolerated dose at 10 mg/kg AS A SINGLE DOSE and say immunogenicity "ultimately limit[s] the use of these
+# products in immunocompetent dogs". So the admissible exposure is one 10 mg/kg dose, and the catalogue's figure of
+# 5 responses in 13 dogs pooled the arms that cannot be given with the one that can.
+_frac("kit_antibody_partial_response_pooled_over_every_arm", 5, 12, "london2017", _RESP, _R,
+      note="THE SUPERSEDED FIGURE, and the denominator was wrong too: 13 dogs were assessed for toxicity but only "
+           "12 for response (one was withdrawn before the first lesion assessment). Pools 30 mg/kg, which is above "
+           "the tolerated dose, with two-dose arms whose second dose was neutralised.")
+_frac("kit_antibody_partial_response", 3, 6, "london2017", _RESP, _R,
+      note="The two 10 mg/kg arms, which is the dose that can be given: 1 of 3 given one dose (-34.3%) and 2 of 3 "
+           "given two (-46.1%, -56.8%). Pooled because the paper's own pharmacokinetics say the second dose was "
+           "neutralised and 'likely decreased the clinical activity of the second dose', so the two arms received "
+           "comparable effective exposure. The strict single-dose arm alone is 1 of 3 and the verdict is reported "
+           "both ways.")
+_frac("kit_antibody_partial_response_single_dose_arm_only", 1, 3, "london2017", _RESP, _R,
+      note="The strictest reading: only the arm given exactly the regimen the maximum tolerated dose names.")
+_frac("kit_antibody_no_tumour_cells_in_the_primary", 2, 11, "london2017",
+      "share of dogs with no tumour cells found in the PRIMARY when examined after the study", _R,
+      note="11 dogs had tumour or node excised after the study; the primary was clear in 2, 'despite the continued "
+           "presence of a palpable mass throughout the study period'.")
+_frac("kit_antibody_no_tumour_cells_in_the_node", 3, 4, "london2017",
+      "share of dogs with a known node deposit where no tumour cells were found in the NODE afterwards", _R,
+      note="Of 4 dogs with a confirmed node deposit at entry. A SEPARATE denominator from the primary's, which is "
+           "why the catalogue's single '4 of 13' was two measurements in one field: the paper's 4 dogs are the "
+           "union of 2 clear primaries and 3 clear nodes, over 11 and 4 dogs respectively.")
+
+# --- what one dose of it costs, from the SAME TABLE, by grade and by dose (Tables 2a and 2b) ------------------------
+# The table counts EVENTS by grade, not dogs, so a dog with two markers raised cannot be told from two dogs. Charged
+# at the larger reading, and the liver's two markers are filed as alternative estimates of one event so the ledger
+# takes their maximum rather than adding them.
+_frac("kit_antibody_marrow_grade_three_or_worse", 2, 7, "london2017", "grade 3 or worse laboratory value, reversible",
+      note="Both at 10 mg/kg once (one grade 3 thrombocytopenia, one grade 3 neutropenia); NO grade 3 or worse "
+           "cytopenia in the 4 dogs given 10 mg/kg twice. Reversible, between 7 and 14 days after dosing.")
+_frac("kit_antibody_liver_grade_three_or_worse", 2, 7, "london2017", "grade 3 or worse laboratory value, reversible",
+      note="AST, the marker with the most grade 3-or-worse events at 10 mg/kg (one grade 3 at one dose, one grade 4 "
+           "at two). The authors call the transaminase rises sporadic, subclinical and not dose-dependent, and note "
+           "steroids and comorbidity could have contributed, so this charge is an over-reading in the safe direction.")
+_frac("kit_antibody_liver_grade_three_alternative_marker", 1, 7, "london2017", "grade 3 or worse laboratory value, reversible",
+      note="ALT grade 3, one event. An ALTERNATIVE ESTIMATE of the same liver injury, not a second event.")
+_frac("kit_antibody_hypersensitivity_on_a_second_dose", 2, 7, "london2017", "severe clinical event",
+      note="Both on the SECOND infusion, in the two-dose arms, with anti-drug antibodies present. This is why the "
+           "schedule is one dose, so it is recorded and NOT charged against a single-dose programme. Both dogs "
+           "recovered fully after the drug was stopped.")
+_frac("kit_antibody_death_attributed_to_treatment", 0, 13, "london2017", "death attributed to the treatment",
+      note="No death at any of the three dose levels or either schedule, over the whole toxicity population. A count "
+           "of zero over 13 dogs is a posterior, not a zero, and the gate reads it as one.")
 
 # --- local agents --------------------------------------------------------------------------------------------------------
 _frac("injected_agent_complete_response_one_dose", 61, 81, "deridder2021", _CR, _R,
@@ -903,3 +950,31 @@ _frac("innate_cells_death_attributed_to_treatment", 0, 10, "canter2017", "death"
            "authors attribute to non-steroidal drugs and a pathological fracture of the tumour-bearing bone. A "
            "COUNT OF ZERO IN TEN IS NOT A RATE OF ZERO: the rule-of-three bound is 3/10, i.e. up to 26% could be "
            "consistent with this series, and that bound is what the mortality ledger carries.")
+
+
+# =====================================================================================================================
+# THE THREE REMAINING KILL-CARRYING AGENTS, priced from the papers that supplied their kills. Same pattern as the
+# anti-KIT antibody: every one of these figures was in a source this catalogue already cites.
+# =====================================================================================================================
+_frac("chlorambucil_serious_event", 0, 21, "taylor2009", "severe clinical event",
+      note="'No toxicity was detected' in 21 dogs given oral chlorambucil with prednisolone for inoperable disease, "
+           "and the authors' own conclusion is 'no apparent toxicity'. A zero over 21 dogs, not an absence.")
+_frac("chlorambucil_death_attributed_to_treatment", 0, 21, "taylor2009",
+      "death attributed to the treatment",
+      note="Median survival 140 days in a cohort with gross inoperable disease, so deaths occurred; none attributed "
+           "to the drug.")
+_frac("virus_serious_event", 0, 6, "ilyinskaya2018", "severe clinical event",
+      note="'The treatment was well tolerated, with minor transitory side effects' in six dogs. Six is the smallest "
+           "denominator in the catalogue, which is why the posterior and not the zero is what the gate reads.")
+_frac("virus_expected_local_reaction", 6, 6, "ilyinskaya2018", "expected local reaction",
+      note="The minor transitory effects, charged beside the budget rather than into it, since the injections are "
+           "intratumoral, intradermal and under the tumour bed.")
+_frac("virus_death_attributed_to_treatment", 0, 6, "ilyinskaya2018", "death attributed to the treatment")
+
+# The class assumption, written as a fact so it carries a grade and a note like every other input and cannot be
+# mistaken for a measurement. Its value is the standard dose-finding rule's own rate, not a figure from any dog.
+convention("class_assumption_serious_event_per_cycle", 1.0 / 6.0, quantity=Q.FRACTION_OF_CASES,
+      why="CLASS ASSUMPTION. One serious event in six dogs per cycle at the maximum tolerated dose, which is what "
+           "a 3+3 dose-finding rule means by tolerated. Used only where a paper yielded no event count, and it is "
+           "harsher than every measured rate in this ledger, so an agent carrying it is expensive by assumption "
+           "rather than by evidence -- which is the point, and must be said wherever the agent is reported.")
