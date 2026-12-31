@@ -638,6 +638,9 @@ def test_the_closed_case_states_how_long_it_was_watched():
     why = cl.HOW_LONG_THE_CLOSED_CASE_WAS_WATCHED
     assert "24 months" in why and "211 days" in why
     assert "1825" in why, "the horizon this line actually reports has to be in the same sentence"
+    assert "UNTREATED arm" in why, (
+        "the 211-day median belongs to the comparator; using it to argue that a treated cohort's "
+        "24-month window covers the hazard compares two arms")
     anchor = ev.figure(cl.THRESHOLD_ANCHOR)
     assert anchor.k == 0 and anchor.n == 49
     assert "24 months" in ev.figure("recurrence_planned_wide_excision").note
@@ -672,3 +675,32 @@ def test_no_agent_with_its_own_measurement_is_charged_a_class_figure_on_that_org
                          if h.organ == organ and ev.figure(h.figure).grade == ev.MEASURED]
         assert not measured_here, f"{key}/{organ} has a measured rate and a class assumption"
     assert not [a for a, _ in tx.CLASS_ASSUMPTIONS if "radiation" in a]
+
+
+def test_the_timing_of_failure_is_shown_rather_than_asserted():
+    """Under treatment the median time to local failure is far later than the untreated 211 days."""
+    outcome = rp.outcome_of(rp.RECOMMENDED, cl.State("III", cl.INTACT, cl.NO_ROOM), n=1500)
+    shown = sv.when_failure_shows(outcome)
+    assert shown[30] < shown[365] < shown[730] < shown[1825]
+    assert shown[730] < 0.6, (
+        "if most of the eventual failure had shown by two years the 24-month anchor would be strong "
+        "evidence; it has not, which is why the record says the closed case is weaker than its count")
+    assert float(np.median(outcome.median_local_days)) > 400.0
+
+
+def test_a_counters_exemption_cannot_be_scoped_to_one_site():
+    """A mispairing is fixed everywhere or nowhere: the field carries no site dimension."""
+    for agent in ag.AGENTS.values():
+        for entry in agent.counters:
+            assert len(entry) == 2, "a counters entry is a route and a reason, never a site"
+            assert entry[0] in rt.Route.__members__
+    audit = ag.counters_audit()
+    assert "by_element" in audit
+
+
+def test_the_horizon_is_the_same_goal_read_at_a_reachable_point():
+    why = sv.HORIZON_WHY
+    assert "CONSERVATIVE TEST FOR CURE" in why
+    assert "rest of the dog's life" in why
+    assert "3.28" in why
+    assert 3650 not in sv.CURVE_DAYS

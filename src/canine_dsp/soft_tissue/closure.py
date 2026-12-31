@@ -59,20 +59,24 @@ THRESHOLD_WHY = (
     "measured closed case open")
 THRESHOLD_SENSITIVITY = (0.02, 0.05, 0.10)
 HOW_LONG_THE_CLOSED_CASE_WAS_WATCHED = (
-    "The threshold rests on 0 of 49 dogs, and the half that records its follow-up records 24 months "
-    "(0 of 19, 30 mm of lateral margin and one fascial plane). A zero at two years is not a "
-    "demonstration of clearance at ten, and this is the one place where a closure here could mean "
-    "'not yet come back' rather than 'gone'. Two measured things bound it. In this disease local "
-    "failure is an EARLY event: every one of the 55 contemporary control dogs with an incompletely "
-    "resected tumour recurred, at a median of 211 days, so 24 months is about three and a half "
-    "median times to failure and covers most of the hazard rather than the start of it. And this "
-    "line does not claim ten years in the first place: the curve is read to 1825 days and 3650 is "
-    "deliberately not among the points, because a dog of this age has a life expectancy of 3.28 "
-    "years, so a ten-year claim would be about a dog that is not there to have it. What this line "
-    "reports is a probability of residual disease measured by recurrence over years of follow-up, "
-    "not a remission read off an image, which is the failure mode this caveat is usually about: "
-    "`calibration_audit` confirms no element takes its depth from a response rate, and "
-    "`readout_audit` classifies all of them."
+    "CORRECTED on 2026-12-31, against the programme, after the curve was computed instead of argued "
+    "about. The threshold rests on 0 of 49 dogs, and the half that records its follow-up records 24 "
+    "months (0 of 19, 30 mm of lateral margin and one fascial plane). The first version of this note "
+    "argued that 24 months covers most of the hazard because local failure in this disease is early, "
+    "citing the 55 of 55 contemporary control dogs who recurred at a median of 211 days. THAT "
+    "ARGUMENT WAS WRONG IN THE SAME WAY TWO OTHER THINGS WERE WRONG TONIGHT: the 211-day median "
+    "belongs to the UNTREATED arm, and reading it against a treated programme's follow-up window "
+    "compares a quantity from one arm with a window from another. Under the recommended programme "
+    "the model's own median time to local failure is 778 days, because pushing failure later is "
+    "most of what the treatment does, and survival.when_failure_shows() puts 47.8 per cent of the "
+    "eventual local failure as having appeared by 730 days and 80.3 per cent by 1825. So the honest "
+    "statement is the uncomfortable one: a zero at 24 months in a TREATED cohort is consistent with "
+    "about half the eventual failures being still to come, and the closed case is weaker evidence "
+    "than the count 0 of 49 makes it look. What the 211 days does establish is that failure is early "
+    "WITHOUT treatment, which is a fact about the comparator and not about the programme. The "
+    "failure mode this caveat usually describes, a remission read off an image standing in for "
+    "clearance, is a different thing and is absent here: calibration_audit confirms no element takes "
+    "its depth from a response rate, and readout_audit classifies all of them."
 )
 
 

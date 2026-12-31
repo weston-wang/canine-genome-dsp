@@ -23,13 +23,32 @@ import numpy as np
 from . import evidence as ev
 from . import toxicity as tx
 
-# Where the curve is read. 3650 days is not among them on purpose: a dog of this age has a life
-# expectancy of 3.28 years, so a ten-year point would be answering a question about a different dog.
+# Where the curve is read. 3650 days is not among them on purpose, and the reason is the project's
+# shared wording rather than a bar of this line's own: see HORIZON_WHY.
 CURVE_DAYS = (30, 90, 180, 365, 730, 1095, 1825)
 HORIZON_WHY = (
-    "the published life expectancy at age 10 is 3.28 years (95% CI 3.25-3.31), so the last point of "
-    "the curve, 1825 days, is already past what this dog is expected to live. Reporting a ten-year "
-    "point would be reporting about a younger dog than the one in the base case")
+    "TEN YEARS IS A CONSERVATIVE TEST FOR CURE, NOT A PREDICTION OF TEN MORE YEARS OF LIFE. The "
+    "reachable form of the goal is no recurrence for the rest of the dog's life, and ten years is "
+    "the conservative test of it. A dog of this age has a published life expectancy of 3.28 years "
+    "(95% CI 3.25-3.31), so a dog given ten more years would be twenty; the last point of this "
+    "curve, 1825 days, is already past what the dog in the base case is expected to live. So this "
+    "line reads THE SAME GOAL AT A REACHABLE HORIZON rather than holding itself to a different bar, "
+    "which is what keeps it comparable with the other lines. What the horizon does NOT do is settle "
+    "whether a closure survives it: see closure.HOW_LONG_THE_CLOSED_CASE_WAS_WATCHED and "
+    "when_failure_shows(), which measure how much of the eventual failure has appeared by each "
+    "point instead of asserting that the tail is small")
+
+
+def when_failure_shows(outcome: "Outcome") -> dict[int, float]:
+    """Share of the eventual LOCAL failure already shown at each curve point.
+
+    Shown rather than asserted, because the obvious argument here is wrong: the measured 211-day
+    median time to recurrence belongs to the UNTREATED arm, and reading it against a treated
+    programme's horizon compares a quantity from one arm with a window from another.
+    """
+    return {day: float(np.median(
+        1.0 - np.exp(-np.log(2.0) * day / np.maximum(outcome.median_local_days, 1.0))))
+        for day in CURVE_DAYS}
 
 # All-cause annual death probability from age 10 onward, from the life table.
 LIFE_TABLE = {10: "life_table_death_probability_age_10", 11: "life_table_death_probability_age_11",

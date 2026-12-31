@@ -499,7 +499,7 @@ At the other thresholds: 0.020 local open, spread open; 0.038 local open, spread
 
 #### The horizon
 
-the published life expectancy at age 10 is 3.28 years (95% CI 3.25-3.31), so the last point of the curve, 1825 days, is already past what this dog is expected to live. Reporting a ten-year point would be reporting about a younger dog than the one in the base case. The curve is read at 30, 90, 180, 365, 730, 1095, 1825 days.
+TEN YEARS IS A CONSERVATIVE TEST FOR CURE, NOT A PREDICTION OF TEN MORE YEARS OF LIFE. The reachable form of the goal is no recurrence for the rest of the dog's life, and ten years is the conservative test of it. A dog of this age has a published life expectancy of 3.28 years (95% CI 3.25-3.31), so a dog given ten more years would be twenty; the last point of this curve, 1825 days, is already past what the dog in the base case is expected to live. So this line reads THE SAME GOAL AT A REACHABLE HORIZON rather than holding itself to a different bar, which is what keeps it comparable with the other lines. What the horizon does NOT do is settle whether a closure survives it: see closure.HOW_LONG_THE_CLOSED_CASE_WAS_WATCHED and when_failure_shows(), which measure how much of the eventual failure has appeared by each point instead of asserting that the tail is small. The curve is read at 30, 90, 180, 365, 730, 1095, 1825 days.
 <!-- answer:end -->
 
 ### Six things changed in the model while this was being computed, each because an audit said so
@@ -736,17 +736,13 @@ zero numerator and every one of them comes out of the Jeffreys posterior above z
 a curve to recover a cure fraction, so there is no failed fit for a zero to stand in for. A test
 asserts both.
 
-**15. HOW LONG THE CLOSED CASE WAS WATCHED, which had never been stated.** The threshold rests on 0
-of 49 dogs and the half that records its follow-up records 24 months. A zero at two years is not a
-demonstration of clearance at ten, and this is the one place where a closure here could mean "not yet
-come back" rather than "gone". Two measured things bound it, both already in the record and not put
-together until now. Local failure in this disease is EARLY: all 55 contemporary control dogs with an
-incompletely resected tumour recurred at a median of 211 days, so 24 months is about three and a half
-median times to failure and covers most of the hazard rather than its beginning. And this line never
-claimed ten years: the curve is read to 1825 days and 3650 is deliberately not among the points,
-because a dog of this age has a life expectancy of 3.28 years. The failure mode this caveat usually
-describes, a remission read off an image standing in for clearance, is absent here and checked twice:
-no element takes its depth from a response rate, and every readout is classified.
+**15. HOW LONG THE CLOSED CASE WAS WATCHED, which had never been stated. SUPERSEDED BY ITEM 18: the
+argument below was wrong and the corrected version is worse for the programme.** The threshold rests
+on 0 of 49 dogs and the half that records its follow-up records 24 months. A zero at two years is not
+a demonstration of clearance at ten, and this is the one place where a closure here could mean "not
+yet come back" rather than "gone". The failure mode this caveat usually describes, a remission read
+off an image standing in for clearance, is absent here and checked twice: no element takes its depth
+from a response rate, and every readout is classified.
 
 A note on what was NOT done, with the reason. A log-kill calculation against the burden at
 presentation was considered and not built. It is the right instrument for a line whose quantity is a
@@ -778,3 +774,39 @@ anthracycline appears in both lists and that is legitimate because the organs di
 heart-failure rate of its own, and the class anchor on the marrow where it has none. Radiation, which
 has the largest measured base in this catalogue, is not charged a class assumption anywhere, and a
 test asserts it.
+
+
+---
+
+## 2026-12-31, later still. The horizon, and a correction that cost the closed case its best argument
+
+**18. THE 24-MONTH ARGUMENT WAS WRONG, IN THE SAME WAY TWO OTHER THINGS WERE WRONG TODAY.** Item 15
+argued that a 24-month follow-up covers most of the hazard, because local failure in this disease is
+early: all 55 contemporary control dogs with an incompletely resected tumour recurred at a median of
+211 days, which makes two years about three and a half median times to failure. **That compares a
+quantity from one arm with a window from another.** The 211 days belongs to the UNTREATED arm, and
+pushing failure later is most of what the treatment does. Computed instead of argued about, the
+model's own median time to local failure under the recommended programme is 778 days, and
+`survival.when_failure_shows()` puts the share of the eventual local failure that has appeared at
+2.6 per cent by 30 days, 27.8 by one year, **47.8 by two years** and 80.3 by five. So a zero at 24
+months in a TREATED cohort is consistent with about half the eventual failures being still to come,
+and the closed case is weaker evidence than the bare count 0 of 49 makes it look. What the 211 days
+does establish is that failure is early WITHOUT treatment, which is a fact about the comparator. The
+curve is now in the code and tested rather than asserted in a sentence, which is the only reason this
+was found: the earlier wording sounded like evidence and was an argument.
+
+**19. THE HORIZON, IN THE PROJECT'S WORDING RATHER THAN THIS LINE'S OWN.** Ten years is a
+CONSERVATIVE TEST FOR CURE, not a prediction of ten more years of life. The reachable form of the
+goal is no recurrence for the rest of the dog's life, with ten years as its conservative test; a dog
+of this age given ten more years would be twenty. The published life expectancy at age 10 is 3.28
+years, so the last point of this curve, 1825 days, is already past what the dog in the base case is
+expected to live. This line therefore reads THE SAME GOAL AT A REACHABLE HORIZON, which is what keeps
+it comparable with the other nine, rather than holding itself to a shorter bar of its own. The
+previous wording said the ten-year point "would be reporting about a younger dog", which is true and
+reads as a different standard; it is replaced.
+
+**20. A MISPAIRING CANNOT BE FIXED AT ONE SITE HERE, BY CONSTRUCTION.** An exemption in `counters` is
+a pair of a route and a reason with no site dimension, and `defeated_elements` tests it as
+`route.name in {r for r, _ in a.counters}`, so an exemption holds at every row or at none and
+`counters_audit()` iterates the catalogue rather than a site table. A test asserts the shape, so a
+site-scoped exemption cannot be introduced without failing the suite.
