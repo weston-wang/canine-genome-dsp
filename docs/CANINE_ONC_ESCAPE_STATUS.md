@@ -15497,3 +15497,35 @@ The third is the one that bites, because delivery is the lever whenever the toxi
 potency is binding.
 
 Nothing was merged in either direction. The lines stay independent, to be converged later.
+
+## Report 482 — the citation audit, and the reason it does not move the numbers (2026-12-31)
+
+Asked to check that every number in use has backing. 70 of the 78 numeric PMID-sourced claims behind
+route statuses were checked against their papers.
+
+**21 of 70 carry a defect (30%), and not one errs against the programme.** Eleven are
+mis-attributions: a second figure from a different paper appended to a claim citing one PMID, with no
+label — two were traced to their real source inside this same package. Four present a single case
+report or a two-case series without saying so. Four omit a death, a toxicity or a censoring rate the
+paper reports. One contradicts its source outright (`pulmonary/L1`: "all dogs survived to discharge"
+against the paper's 29 of 30). One asserts a mechanism the trial did not measure. **Nothing is
+fabricated** — every PMID resolves, every paper is on-topic, and the first figure in a claim is
+almost always verbatim-correct. Many claims are scrupulous, carrying deaths, confounds and null
+results faithfully; the failure is an unlabelled-append habit, and the package already uses the
+correct labelling convention elsewhere.
+
+**109 of 271 routes carry no evidence object at all — but all 109 are OPEN**, so every CLOSED and
+every PARTIAL route has one. That is a documentation gap in the conservative direction, not an
+unsupported success claim.
+
+**Four routes, all of them the L4 apoptosis-resistance row, carry a population outcome as mechanism
+evidence** (hemangiosarcoma, histiocytic sarcoma, osteosarcoma, urothelial). A survival or response
+figure for standard care would serve equally under any of the ten routes, so it is unfalsifiable as
+mechanism evidence and inflates how well-grounded the route list looks. Found by `project/spleen`.
+
+**Neither verdict moves when the claims are corrected, and this was proved rather than assumed.**
+`RouteClosure.status` is a stored field; `is_closed` reads `status` alone; `derived_route_status`
+never touches `Claim` or `evidence`. The published figure stays 43 CLOSED / 63 PARTIAL / 165 OPEN and
+the computed path is untouched. The evidence layer is documentation attached to hand-written
+verdicts, which is exactly why a 30% defect rate and "0 citation defects" are both true. The repair
+is to make a status a function of its graded claims; a better citation audit would not reach it.

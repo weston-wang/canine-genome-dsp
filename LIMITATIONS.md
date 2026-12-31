@@ -9958,3 +9958,21 @@ narrowly.
   less. The correction is specified and deliberately not applied, because the right answer is a DIRECTION --
   the leukemia figure is a ceiling for this row -- and a floor would need a graft-versus-tumour trafficking
   argument that nobody has written down. Found by the `project/histiocyte` line; verified here.
+- **The evidence layer is not an input to either verdict (report 482).** `RouteClosure.status` is a STORED
+  field, not a property derived from `RouteClosure.evidence`; `ClosureLedger.is_closed` reads `status` and
+  nothing else (the word "evidence" appears in its docstring, never in its body); and `derived_route_status`,
+  the computed path, never references `Claim` or `evidence` at all. So a claim can be corrected, weakened or
+  deleted and neither the published conjunction nor the computed verdict moves. This is why a measured 30%
+  claim-defect rate coexists with "750 PMIDs, 0 defects": `citation_fidelity_audit` checks that a source
+  EXISTS and is ON-TOPIC, nothing checks that the claim matches what the paper CONCLUDED, and nothing makes a
+  status depend on either. 21 of 70 numeric PMID-sourced claims behind route statuses carry a defect -- 11
+  mis-attributions (a second figure from another paper appended unlabelled), 4 undisclosed single-case
+  reports, 4 omitted harms or censoring rates, 1 outright contradiction ("all dogs survived to discharge"
+  against the paper's 29 of 30), 1 mechanism asserted beyond what was measured. Not one errs against the
+  programme. Nothing is fabricated: every PMID resolves and the first figure in a claim is almost always
+  verbatim-correct. Separately, 109 of 271 routes carry no evidence object at all, though all 109 are OPEN,
+  so every CLOSED and PARTIAL route does have one. And four routes -- all of them the L4 apoptosis-resistance
+  row -- carry a population survival or response outcome as their mechanism evidence, which would serve
+  equally under any of the ten routes and is therefore unfalsifiable. The repair is not a better citation
+  audit but making a status a FUNCTION of its graded claims; until then, auditing citations improves the
+  prose and leaves the conclusions untouched.
