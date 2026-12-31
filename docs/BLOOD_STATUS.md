@@ -1816,3 +1816,52 @@ sourced from an aged or otherwise already-penalised cohort needs the same check.
 **Not an issue, checked:** `efflux_pump_at_diagnosis_elderly`, a human figure, is not a live input.
 B.7 replaced it with the canine 30 of 91 at diagnosis; it survives only in the escape's
 `related_figures` as the superseded record, which is the intended shape.
+
+---
+
+## B.29 — the bar is reset: remove the disease as a failure mode (2026-12-31, recorded under the hold)
+
+**This is the premise the line resumes under.** Recorded and nothing else; the line stays parked.
+
+The user's words, verbatim:
+
+> "you are thinking statistics, im thinking if you remove that as a failure mode, and start
+> introducing anti aging things, 20+ is probably much more possible right"
+>
+> "ok so anchor everything on that"
+
+**The bar is no longer ten years alive.** It is that **the disease is removed as a failure mode,
+permanently, with the dog surviving the treatment**. Removing the cancer and lowering the ageing
+rate are separate levers that compound rather than add, so the years the dog then lives belong to
+the anti-ageing side and are not this search's to claim or to bound.
+
+### What this changes here
+
+1. **Holding earns nothing at all**, by the bar's own definition rather than by any arithmetic of
+   ours. So the comparison B.27 said this line owed -- holding against clearing, which it could not
+   price -- **is no longer owed**.
+2. **B.27's withdrawal of the eradication-versus-control framing still stands, and must not be read
+   as recovered.** The withdrawal was right; the *reason* given for it was wrong. Eradication is
+   again the question, but because the user has defined the bar that way, **not** because "no agent
+   can run ten years inside the toxicity limit". Anyone resuming this line should state the new
+   reason and leave the old one withdrawn.
+3. **Keep the refusal.** `CourseLengthNotPriced` stands on its own merits: a per-course harm figure
+   genuinely cannot price a course of a different length, in either direction. That remains a real
+   defect and a real sourcing target (one canine harm figure carried per cycle or per dose),
+   independent of which bar is in force.
+
+### What the line now owes
+
+**The clearing claim with its evidence day: the day the last cancer cell is gone, inside the
+documented dosing window, recorded.** The sibling lines already report theirs -- one has 97.5% of
+its cured dogs reaching zero before its last dose on day 843, another has days 44 to 70.
+
+This line has the requirement and not the day. **25.33 logs to clear** is the requirement (B.3,
+`blood_schedule.logs_needed`). The figure to produce beside it is **when**, not for how long.
+Where to start: `blood_schedule.arithmetic` already carries `intervals` and `stopped_early`
+alongside `delivered` and `net`, which is where a day-of-clearance would be read from. It has not
+been computed, and a clearance day inside the dosing window is not the same thing as a positive
+margin, which is all the line reports today.
+
+**Unaffected and still real:** dogs the programme cures are counted alive from day one, worth up to
+nine points at day 30 (B.26). That defect is about the survival layer and survives the reset intact.
