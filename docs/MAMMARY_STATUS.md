@@ -14,12 +14,12 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, eleventh entry)
+## Current answer — read this first (2026-12-31, twelfth entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
 wound bed, a cytokine vaccine, a COX-2 inhibitor and a kinase inhibitor — must kill at a sustained
-multiple of the tumour's growth rate to drive the last cell out. It delivers **0.43**.
+multiple of the tumour's growth rate to drive the last cell out. It delivers **0.48**.
 
 **The requirement is per stratum, and the figure this line reported for ten entries was the easiest
 of the five (entry 11).** One growth rate was derived from stage IIIB's 163-day median and applied
@@ -30,14 +30,23 @@ stratum the easiest requirement it has:
 
 | stratum | kill needed | delivered | how much stronger the programme must be |
 |---|---|---|---|
-| stage 0 | **4.64** | 0.43 | **10.8×** |
-| stage I | **4.64** | 0.43 | **10.8×** |
-| stage II | 3.50 | 0.43 | 8.1× |
-| stage IIIA | 1.74 | 0.43 | 4.0× |
-| stage IIIB | 1.21 | 0.43 | 2.8× |
+| stage 0 | **4.64** | 0.48 | **9.7×** |
+| stage I | **4.64** | 0.48 | **9.7×** |
+| stage II | 3.50 | 0.48 | 7.3× |
+| stage IIIA | 1.74 | 0.48 | 3.6× |
+| stage IIIB | 1.21 | 0.48 | 2.5× |
 
 In the four strata where an adjuvant programme is actually given, the programme is not three times
-too weak — it is four to eleven times too weak. Entry 5 establishes the thing that matters more than its size: **the
+too weak — it is three to ten times too weak.
+
+**And the toxicity budget turned out not to constrain the drugs at all (entry 12).** Every harm
+figure here is a share of *dogs* measured over a trial, and the engine was compounding them as
+per-cycle rates — the vaccine's over nineteen cycles, the kinase inhibitor's over thirteen. With
+every row declaring its own exposure, the binding organ is **skin and the wound at 0.139, charged by
+the operation**, identical at full dose. So the two dose cuts this line reported for ten entries were
+an artefact throughout, every agent now runs at full dose, and the delivered kill rises to 0.48. This
+is the only correction on this line that favours the programme, and what it really does is remove the
+budget as an explanation for anything. Entry 5 establishes the thing that matters more than its size: **the
 gap cannot be closed by adding more agents of the kind this catalogue holds.** Every sustained-kill
 rate in it is derived from a survival-time ratio, and the identity κ = 1 − T₀/T puts every such
 rate below 1 however good the trial was, while clearing needs a rate above 1. So this is not a
@@ -1342,10 +1351,10 @@ stratum the easiest requirement it has:**
 
 | stratum | kill needed | delivered | shortfall | how much stronger the programme must be |
 |---|---|---|---|---|
-| stage 0 | **4.642** | 0.430 | 4.212 | **10.8×** |
-| stage I | **4.642** | 0.430 | 4.212 | **10.8×** |
-| stage II | 3.498 | 0.430 | 3.068 | 8.1× |
-| stage IIIA | 1.736 | 0.430 | 1.306 | 4.0× |
+| stage 0 | **4.642** | 0.430 | 4.212 | **9.7×** |
+| stage I | **4.642** | 0.430 | 4.212 | **9.7×** |
+| stage II | 3.498 | 0.430 | 3.068 | 7.3× |
+| stage IIIA | 1.736 | 0.430 | 1.306 | 3.6× |
 | stage IIIB | 1.212 | 0.430 | 0.782 | 2.8× |
 
 The 1.330 this line has reported throughout is stage IIIB's. **It is the most generous of the five,
