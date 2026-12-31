@@ -193,13 +193,24 @@ def gate(programme, *, disease_control: dict, **kw) -> dict:
 
 
 def disease_control_from_the_model(ip: str, comp) -> dict:
-    """The programme's own probability of still controlling the disease at each horizon, taken from the model rather than
-    assumed here: the share of the swept input space in which every reachable route stays closed. Constant across horizons
-    because a programme whose worst reachable margin is positive does not lose control with time -- what varies with time is
-    whether an escape has been REACHED, and reachability is already inside the route verdict."""
+    """The programme's own probability of still controlling the disease at each horizon, taken from the model.
+
+    SECTION M.67 CHANGES THIS, AND IT WAS THE MOST CONSEQUENTIAL WRONG INPUT ON THE LINE. It used to return the HOLDING
+    share at every horizon, including ten years. Wes (2026-12-31): "all of those hold, i believe these diseases are part of
+    the reason why dogs dont live longer, so 10 years is an important hold" -- ten years means ten years ALIVE. A holding
+    share answers "is the tumour being beaten while the drug is going in", which is the right input at thirty days, where a
+    dog that holds is alive. It is the WRONG input at ten years, because the toxicity budget forces every course to stop and
+    a held tumour resumes when it does. The ten-year point is a CLEARING question, and section M.63's declarations say so in
+    as many words: `share_closed` is gate HOLDING, and feeding it to a ten-year horizon reads a holding number at a clearing
+    gate.
+
+    So the horizons are answered by the share that belongs to each: HOLDING up to two years, CLEARING at ten.
+    """
+    from . import lymphoma_clearing as C
     from . import lymphoma_sustained as S
-    share = S.REPORTED_PROGRAMME_RESULT[(ip, comp)]["share_closed"]
-    return {d: share for d in STANDARD_OF_CARE["alive"]}
+    holding = S.REPORTED_PROGRAMME_RESULT[(ip, comp)]["share_closed"]
+    clearing = C.holding_versus_clearing()[(ip, comp)]["share_of_prior_above"]
+    return {d: (clearing if d >= 3650 else holding) for d in STANDARD_OF_CARE["alive"]}
 
 
 def reported_programme_gate(ip: str, comp, **kw) -> dict:

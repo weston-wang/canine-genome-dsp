@@ -20,7 +20,7 @@ near-future agents count, theoretical ones do not.
 `tests/test_lymphoma_universe.py`, **93 passed in 56 minutes** at commit `45ed768`, which is the finished code of this
 session. The number here is only ever the last validated FULL run, and it is not updated until another one finishes.
 
-### READ THIS FIRST (sections M.55 to M.57): every reported closure depends on a CAR-T rate the record does not state
+### READ THIS FIRST (sections M.55 to M.67; the current answer is M.67): every reported closure depends on a CAR-T rate the record does not state
 
 The four margins below are computed with the CAR-T kill at **0.35/day**, the CENTRAL value of the human model of Kimmel
 2021 (PMID 33757357). The catalogue record for those same agents states **0.12/day**, the LOW end of that model, and
@@ -1976,3 +1976,62 @@ eight alive past four years against 11% at two years on standard care -- but **w
 Worth recording as the cleaner shape of a negative: that line's marrow dose limit still fails independently (0.733 against
 one in three) and nothing in the mortality reading touches it. A programme that passes one gate and fails another on an
 unrelated quantity is in a different position from one failing everything at once.
+
+## M.67 - ten years means ten years ALIVE, and that changes the headline
+
+Wes, 2026-12-31: *"no all of those hold, i believe these diseases are part of the reason why dogs dont live longer, so 10
+years is an important hold"*. Three things follow, and the first is the most consequential wrong input found on this line.
+
+### (1) The ten-year survival was being computed from the HOLDING share
+
+`lymphoma_mortality.disease_control_from_the_model` returned `share_closed` -- 1.00 for all four programmes -- at **every**
+horizon, ten years included. A holding share answers "is the tumour being beaten while the drug is going in". That is the
+right input at thirty days, where a dog that holds is alive. It is the WRONG input at ten years, because the toxicity
+budget forces every course to stop and a held tumour resumes when it does. Section M.63's own declarations say this
+outright: `share_closed` is gate HOLDING, and feeding it to a ten-year horizon reads a holding number at a clearing gate.
+This is another instance of prose not being a constraint -- M.57 established the distinction and the survival gate kept
+reading the holding figure.
+
+Corrected so each horizon is answered by the share that belongs to it (HOLDING to two years, CLEARING at ten), every
+programme still passes the gate at every horizon -- none is ever behind standard care -- but the ten-year net separates
+them completely:
+
+| programme | day 30 | day 180 | day 365 | day 730 | **ten years** |
+|---|---|---|---|---|---|
+| B-cell body  | +0.050 | +0.079 | +0.399 | +0.689 | **+0.002** |
+| B-cell brain | +0.050 | +0.226 | +0.546 | +0.836 | **+0.004** |
+| T-cell body  | +0.050 | +0.280 | +0.600 | +0.890 | **+0.778** |
+| T-cell brain | +0.050 | +0.226 | +0.546 | +0.836 | **+0.196** |
+
+**Against the bar Wes has now stated, only the T-cell body programme delivers a ten-year hold.** The B-cell programmes buy
+two to four tenths of a percentage point at ten years -- they are far ahead of standard care for two years and level with
+it at ten, which is exactly what "holds but does not cure" looks like when it is scored at the horizon that matters.
+
+### (2) No all-cause comparator exists here, which was worth checking
+
+His reason has teeth: if these cancers are part of why dogs do not live longer, a general canine lifespan figure may not
+cap what a cure is worth, because the cancer deaths are inside it. Searched across the modules and the documents: there is
+no lifespan, life-expectancy, all-cause, breed-average or background-mortality term anywhere on this line. The comparator
+is the CHOP arm of dogs with this disease (PMID 37700548), and the programme's own survival is treatment mortality against
+disease control with nothing capping it. **Clean, and recorded so it is not re-checked.**
+
+### (3) The graft is out, and castration was never in
+
+The rule against REMOVING a compartment extends to REPLACING one, and an allogeneic marrow transplant replaces the marrow.
+So the graft cannot carry a closure mark. Sections M.60, M.62 and M.66 are kept as findings in the way the enucleation
+results were kept -- the arithmetic was wrong twice, the corrections are real, and the question reduces to one number (the
+blood line's 11.5% threshold) -- and no further effort goes to it. Castration is likewise unavailable, which this line
+never used.
+
+### What this leaves
+
+The B-cell cure question returns entirely to the cell therapy, and that is the agent whose dominant real-world failure in
+dogs -- the cells not lasting -- has **no escape route in the ledger at all** (section M.65). That is now the single
+load-bearing gap on this line rather than one of several, and the bendamustine pre-infusion path (880 -> 310 cells/uL in 11
+dogs, no dose-limiting toxicity, PMID 42969556) is the candidate answer to assemble around.
+
+**Adopted from the bone line, and it bears directly on the T-cell row:** a MEDIAN is holding evidence and a TAIL is
+clearing evidence. A share of dogs still disease-free several course-lengths after the last dose cannot be produced by an
+arrest, because an arrested tumour resumes when the drug stops, and a falling relapse hazard in the same arm says it a
+second way. That is now admissible for a clearing claim, and it is better evidence than any dish assay. The T-cell
+programme's cohorts should be read for it.

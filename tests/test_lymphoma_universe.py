@@ -2466,3 +2466,32 @@ def test_the_robustness_shares_are_counted_over_draws_and_not_the_constraint_han
         r = O.verify_over_the_sweep(ip, S.REPORTED_PROGRAMME[(ip, comp)], site=comp, n=400, seed=777)
         assert abs(r["share_inside_budget"] - stored["share_inside_budget"]) < 0.06, (ip, comp, r, stored)
         assert r["share_closed"] == 1.0, (ip, comp, r)
+
+
+def test_the_ten_year_horizon_is_scored_on_clearing_and_the_earlier_ones_on_holding():
+    """Wes, 2026-12-31: ten years means ten years ALIVE. A holding share answers 'is the tumour beaten while the drug is
+    going in', which is right at day 30, where a dog that holds is alive, and wrong at ten years, where the course has
+    stopped and a held tumour resumes. Pins the SEPARATION and the ORDERING rather than the numbers: if a correction ever
+    made the B-cell programmes deliver a ten-year hold, or stopped the T-cell body delivering one, that must be reported
+    rather than let through."""
+    from canine_dsp import lymphoma_clearing as C
+    from canine_dsp import lymphoma_mortality as Mo
+    from canine_dsp import lymphoma_sustained as S
+
+    for ip, comp in C.PROGRAMMES:
+        dc = Mo.disease_control_from_the_model(ip, comp)
+        holding = S.REPORTED_PROGRAMME_RESULT[(ip, comp)]["share_closed"]
+        clearing = C.holding_versus_clearing()[(ip, comp)]["share_of_prior_above"]
+        assert dc[30] == holding and dc[730] == holding, (ip, comp, dc)
+        assert dc[3650] == clearing, "the ten-year point is a clearing question"
+        g = Mo.reported_programme_gate(ip, comp)
+        assert g["passes"], (ip, comp)
+
+    net = {}
+    for ip, comp in C.PROGRAMMES:
+        rows = {r["day"]: r["net"] for r in Mo.reported_programme_gate(ip, comp)["against_standard_of_care"]["rows"]}
+        net[(ip, comp)] = rows[3650]
+    # Only the T-cell body programme delivers a ten-year hold; the B-cell rows are level with standard care there.
+    assert net[("T", C.SYSTEMIC)] > 0.5
+    assert net[("B", C.SYSTEMIC)] < 0.05 and net[("B", C.CNS)] < 0.05
+    assert net[("T", C.SYSTEMIC)] > net[("T", C.CNS)] > net[("B", C.CNS)]

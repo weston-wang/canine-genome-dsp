@@ -1,5 +1,12 @@
 """Re-scoring the allogeneic graft with its risk and its benefit in the same currency.
 
+**SUPERSEDED AS A CLOSURE, 2026-12-31 (section M.67). KEPT, NOT DELETED.** Wes's standing rule that a compartment may not
+be removed to close a route -- "Eye removal is not an option, look for other therapy", and castration likewise -- extends to
+REPLACING a compartment, and an allogeneic marrow transplant replaces the marrow. So nothing below may carry a closure mark
+on this line. Everything below stands as a FINDING, in the way the enucleation results were kept: the arithmetic was wrong
+twice, the corrections are real, and the question genuinely reduces to one number (the blood line's 11.5% threshold). It is
+recorded so no later session re-derives it, and it is not to be spent on further.
+
 THE FAULT. The graft entered this model with its benefit as a RATE (0.106/day gross, from a Poisson cure model on the dog
 plateau fractions) and its risk as a POPULATION FIGURE (0.133, two deaths among fifteen dogs). A transplant is not a rate:
 the donor marrow takes and holds, or it does not. Scoring it as a per-day kill lets the solver trade dose against it as
