@@ -25,6 +25,15 @@ What the measured figures already say about standard care, before any model:
 - Most dogs with this disease die of something else (60% of deaths in first-opinion practice), so
   the horizon and competing mortality are part of the calculation, not a footnote.
 
+**This line's verdict is a different quantity from the other lines'. The numbers must not be
+compared.** The Lymph node, Spleen and Histiocyte lines answer "does the kill rate beat the growth
+rate", because in those diseases the tumour is disseminated when it is found. This line answers
+"what is the chance a compartment still holds live tumour once the programme has finished", because
+here the bulk leaves with the operation and recurrence is what every series measures. A margin of
++0.149 per day on another line and a residual-tumour probability of 0.03 here are not better and
+worse versions of one thing; they are answers to different questions. Nothing in this package
+imports another line's module, and nothing in another line's record was used to set a number here.
+
 No pull request exists for this branch, on purpose. The line branches stay independent of `main`
 by a standing decision (pull requests 3, 4 and 5 were closed unmerged for that reason), so the
 absence of one here is not an oversight.
@@ -206,3 +215,37 @@ orientation only.
 - Complete-excision data at grade III are nearly absent (one dog in the prospective wide-margin
   series), so "a complete margin closes the local route" is measured for grades I and II and
   carried to grade III as a transfer whose direction is stated in the code.
+
+---
+
+## 2026-12-31. The branch now carries no other line's disease analysis
+
+Branching from `project/spleen` brought the shared machinery and also that line's entire disease
+analysis, and the chain beneath it brought the Histiocyte line's. The package boundary was already
+proved by a test (nothing here imports another line's module), but the branch *contents* are a
+separate claim, so they have been cleared. What was removed, and where each thing still lives:
+
+| Removed from this branch | What it was | Where it lives |
+|---|---|---|
+| `src/canine_dsp/hsa_*.py` (45 modules), `tests/test_hsa_*.py` (45 tests) | the Spleen line's disease model, audits and ledgers | `project/spleen` |
+| `docs/SPLEEN_STATUS.md`, `docs/SPLEEN_DURABLE_RESPONSE.md` | the Spleen line's settled-results record and report | `project/spleen` |
+| `docs/platform_view/` | the Spleen line's dossier from the 22-cancer platform | `platform/spleen` |
+| `tools/spleen_flow_page.py`, `tools/spleen_flow/`, `tests/test_spleen_flow_page.py` | the Spleen line's generated page | `project/spleen` |
+| `src/canine_dsp/endurance_answer_cli.py` and its test | the Spleen line's durable-response demo | `project/spleen` |
+| `histiocytic_origin.py`, `histiocytic_cli.py`, `mapk_resistance.py`, `mapk_scenarios.py`, `mapk_cli.py`, `antigen_convergence*.py`, `mutational_supply*.py`, `pharmacology*.py`, `single_patient*.py` and their tests | the Histiocyte line's driver hypothesis, resistance model, potency bridge and single-patient framing | `project/histiocyte` |
+| one row of `data/sources.csv` | a cell-line dataset of the Histiocyte line's disease | `project/histiocyte` |
+
+`src/canine_dsp/cli.py` and `README.md` were reset to their `main` versions, because both were
+written around those modules. Nothing was deleted from any other branch, and nothing here was
+edited to make the removal fit.
+
+**Only machinery was kept**, and it is of two kinds. The base engine that is on `main` (signal and
+spectral analysis, the melanoma and bone-tumour benchmarks, the control and policy work) is
+untouched. Four species-level utilities added by the chain are kept because they are about the dog
+and not about any disease: `alphafold.py`, `alphafold_cli.py`, `dla_binding.py` (canine MHC binding
+through a public predictor) and `uniprot.py`, with their tests. The Spleen line's working rules,
+test patterns and page pattern were carried as *patterns* and rewritten here; no file of its was
+kept to carry them. After the removal the suite is 107 passed (the two base-engine tests that need
+a deep-learning library are not installed in this container and were not run).
+
+So a reader of this branch sees one disease analysed: this one.
