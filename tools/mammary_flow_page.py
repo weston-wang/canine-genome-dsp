@@ -23,6 +23,18 @@ sys.path.insert(0, str(ROOT / "src"))
 DEFAULT_OUT = ROOT / "build" / "mammary_flow.html"
 
 
+def _calibration_rows() -> str:
+    from canine_dsp import mammary_calibration as ca
+    rows = []
+    for x in ca.tests(n=8000):
+        lo, hi = x["measured range"]
+        mark = ("<strong>FAILS</strong>" if not x["inside"] else "passes")
+        rows.append(
+            f"<tr><td>{x['test']}</td><td>{lo*100:.1f}&ndash;{hi*100:.1f}%</td>"
+            f"<td>{x['model says']*100:.1f}%</td><td>{mark}</td></tr>")
+    return "\n".join(rows)
+
+
 def figures() -> dict:
     from canine_dsp import mammary_catalogue as cat
     from canine_dsp import mammary_closure as cl
@@ -371,6 +383,40 @@ mechanism, the schedule, or the toxicity budget, not more drug screening.</p>
     <td>a sensitivity statement about inputs, <strong>never a chance that a dog is cured</strong>
         </td></tr>
 </table>
+
+<h2>Does the model reproduce this disease?</h2>
+
+<p>A model that predicts something the disease's own results contradict is wrong, however
+internally consistent its arithmetic. So every measured result this line can test against is built
+in as a test the model must pass, each read as <em>the range its own denominator supports</em>
+rather than as a point &mdash; two events in 26 dogs support 1.6% to 22.5%, and judging a model
+against 7.7% would be judging it against a precision the count does not have. Each test names the
+arm it anchors: the stratum, the operation, and whether adjuvant treatment was given.</p>
+
+<table>
+<tr><th>test</th><th>what the count supports</th><th>the model says</th><th></th></tr>
+{_calibration_rows()}
+</table>
+
+<p><strong>Three of the four fail, and they are left failing with their cause named.</strong> The
+model predicts that 78% of dogs recur after a complete excision where the measured figure is 76 of
+350. The cause is a single input: the cure fraction is <strong>zero in stages I, II and IIIA</strong>,
+which alone carries 0.553 of the 0.776 predicted. It is zero because a two-parameter mixture would
+not fit those strata's published pairs, and the code then set it to zero &mdash; the worst possible
+value of a quantity nobody measured. A stage-I dog with 86% alive and cancer-free at one year and a
+median cancer-specific survival of 1,720 days cannot have a zero cure fraction. <em>The failure of
+a fit is not evidence that the plateau is zero.</em></p>
+
+<p>The fourth failure is structural rather than an input: the clearing half asks a <strong>binary
+question</strong> &mdash; cleared or not &mdash; so a kill below 1.0&times; growth never clears
+anybody and a drug that merely slows the disease registers as exactly zero benefit. The trial
+measures the slowing.</p>
+
+<p><strong>What does not move is the shortfall.</strong> An uncured dog still needs 1.33&times;
+growth and still gets 0.43. Nothing was tuned to make a test pass, and a test asserts that. The
+comparator's own survival curves were checked against their published points as well, because an
+error that understates <em>standard care</em> flatters nothing and so escapes every check that
+hunts for programme-flattering inputs.</p>
 
 <h2>What is not drawn</h2>
 
