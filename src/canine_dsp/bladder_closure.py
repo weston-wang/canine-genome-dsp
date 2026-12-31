@@ -29,6 +29,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from itertools import product
 
+import math
+
 import numpy as np
 
 from . import bladder_agents as G
@@ -133,6 +135,14 @@ def _kill_of(agent_key: str, cache: dict) -> float:
         return cache[agent_key]
     ag = G.agent(agent_key)
     best = 0.0
+    # A course with no response arm still has a kill, if its DOSE is known: an impulse of radiation
+    # is a log kill computed from the dose and the measured sensitivity spread, not from a response
+    # rate. This is the only way a clearance test can see it, because a response rate cannot say how
+    # many logs came off.
+    if agent_key == "radiation_definitive":
+        rp = K.the_radiation_protocol("definitive")
+        lg = K.radiation_kill(rp["dose_gy"], rp["fractions"], n=5000)["log10_kill_p05"] * np.log(10.0)
+        best = lg / rp["delivery_days"]
     for arm_key in ag.arms:
         r = K.incremental_kill(arm_key, n=3000, seed=11)
         if r["is_an_impulse"]:
@@ -141,8 +151,10 @@ def _kill_of(agent_key: str, cache: dict) -> float:
                 per = K.arterial_kill(n=5000)["per_session_log_kill_nat"]
                 best = max(best, per / 28.0)
             elif agent_key == "radiation":
-                lg = K.radiation_kill(42.0, 6, n=5000)["log10_kill_p05"] * np.log(10.0)
-                best = max(best, lg / 42.0)
+                rp = K.the_radiation_protocol()
+                lg = K.radiation_kill(rp["dose_gy"], rp["fractions"],
+                                      n=5000)["log10_kill_p05"] * np.log(10.0)
+                best = max(best, lg / rp["delivery_days"])
             else:
                 best = max(best, max(0.0, r["kill_per_day"]))
         else:
@@ -174,6 +186,253 @@ def _combine(kills: list[float], q: float) -> float:
 # the anti-CCR4 antibody), but no trial in this disease reports the response of a distant deposit.
 # So the transfer is named, it has a direction -- it runs FOR the programme -- and the verdict is
 # reported with it halved as well as whole.
+# ===================================================== a kill is credited only while it is given
+# THE FAULT THIS CLOSES. conjunction() compares a per-day kill with a per-day growth rate and says
+# nothing about WHEN. Radiation is an impulse spread over the 28 days it is delivered over, and the
+# drugs beside it run 175 to 304 days; crediting radiation's 0.076 per day across the whole course
+# credits it for about six times longer than the dog is given it. The oral line found the same
+# shape, an eleven-fold overstatement, when a progression delay was carried as a continuous kill.
+#
+# So the course is cut into EPOCHS at the days agents stop, every cell is judged inside each epoch
+# with only the agents still running, and a cell counts as closed for the programme only if it is
+# closed in EVERY epoch. A cell that closes while a short agent runs and reopens when it stops is
+# a cell the tumour regrows in, which over a ten-year question is not closed at all.
+def epochs_of(days: dict[str, float]) -> tuple[tuple[float, float, tuple[str, ...]], ...]:
+    """The spans of a course, each with the agents still running in it."""
+    ends = sorted({float(d) for d in days.values()})
+    out, start = [], 0.0
+    for e in ends:
+        running = tuple(sorted(k for k, d in days.items() if float(d) >= e))
+        out.append((start, e, running))
+        start = e
+    return tuple(out)
+
+
+def conjunction_over_time(programme: dict[str, float], st: "State", days: dict[str, float],
+                          growth: float | None = None, cache: dict | None = None,
+                          q: float = None, distant_credit: float = 1.0) -> dict:
+    """conjunction() epoch by epoch: a cell is closed only if it is closed while every agent runs.
+
+    The last epoch is the binding one whenever the programme contains a short agent, because that
+    is the span after the short agent has stopped and the tumour is left to whatever is still being
+    given. Reported as the worst epoch, never as an average over the course.
+    """
+    q = WINNER_TAKES_ALL if q is None else q
+    cache = {} if cache is None else cache
+    per_epoch = []
+    worst = None
+    for start, end, running in epochs_of(days):
+        sub = {k: v for k, v in programme.items() if k in running}
+        t = conjunction(sub, st, growth=growth, cache=cache, q=q,
+                        distant_credit=distant_credit) if sub else None
+        row = {"from_day": start, "to_day": end, "agents": running,
+               "closed": t["closed"] if t else 0,
+               "open": (t["open"] if t else None)}
+        if t is None:
+            row["open"] = row["closed"] = 0
+            row["note"] = "no agent is still being given in this span"
+        per_epoch.append(row)
+        if worst is None or row["closed"] < worst["closed"]:
+            worst = row
+    # A cell is closed for the course only where it is closed in every epoch.
+    closed_everywhere = min((r["closed"] for r in per_epoch), default=0)
+    return {"epochs": per_epoch, "worst_epoch": worst,
+            "closed_in_every_epoch": closed_everywhere,
+            "closed_at_the_start": per_epoch[0]["closed"] if per_epoch else 0,
+            "why": "a cell closed only while a short agent runs is not closed over the course"}
+
+
+# ============================================ does the course CLEAR what early detection leaves
+# Closing a cell is a RATE statement: some agent beats growth while it is being given. Over a
+# ten-year question that is not the same as clearing the tumour, and the two come apart as soon as
+# a kill is bounded by the days the agent is given. The toxicity budget already forces the course
+# to stop, so the ten-year claim rests entirely on whether the burden reaches zero before it does.
+#
+# The burden is measured, not assumed, and it is the SCREENED cohort's own: a median tumour of
+# 1.1 cm3 at detection, at 1e8 to 1e9 cells per cm3. That is what "assuming early detection" is
+# worth in logs, and it is the number a clear-and-stop programme has to beat.
+def burden_in_logs(volume_cm3: float | None = None) -> dict:
+    """How many log10 of cells a course has to remove, from the screened cohort's own volume."""
+    vol = E.value("case.volume_cm3") if volume_cm3 is None else volume_cm3
+    lo, hi = E.value("standard.cells_per_cm3")
+    return {"volume_cm3": vol, "cells_low": vol * lo, "cells_high": vol * hi,
+            "log10_low": math.log10(vol * lo), "log10_high": math.log10(vol * hi),
+            "kind": E.Kind.MEASURED.value,
+            "basis": f"the screened cohort's median tumour is {vol} cm3 and a solid tumour carries "
+                     f"{lo:.0e} to {hi:.0e} cells per cm3",
+            "pointer": E.SOURCES["mochizuki2015"].pointer()}
+
+
+def what_a_complete_remission_is_worth() -> dict:
+    """The model must reproduce what the trials measured. This is the test it is held to.
+
+    A model of this disease that predicted no complete remissions would be wrong: 13 of 21 dogs on
+    electrochemotherapy and 1 of 13 on the short radiation course had one. So the question is what a
+    complete remission IS, in cells, and the answer comes from measured quantities only -- the
+    screened cohort's tumour is 1.1 cm3 at detection and the smallest mass that cohort reports is
+    0.04 to 0.1 cm3, so "no measurable mass" is reached about 1.0 to 1.4 log10 down.
+
+    That is the calibration and the finding at once. The programmes in this catalogue remove 0.6 to
+    1.8 log10, which is a complete remission and matches what the trials report. The last cell is
+    8.0 to 9.0 log10 away. The gap between the two is why every one of those dogs progressed, and
+    the progression-free intervals in the ledger (175 to 304 days) are the measurement of the gap.
+    """
+    vol = E.value("case.volume_cm3")
+    lo, hi = E.value("standard.cells_per_cm3")
+    smallest = 0.04      # the smallest mass in the screened cohort's own reported range, in cm3
+    # THE GAP DOES NOT DEPEND ON THE STARTING VOLUME, and that is what makes it safe to compare with
+    # a complete-remission rate from another cohort. A remission is "no measurable mass", so whatever
+    # the tumour started at, what is LEFT is whatever fits in the smallest mass a scan can see. The
+    # mammary line's warning applies to the other form of this test: comparing a prediction made for
+    # one cohort with a rate measured in another is an arm mismatch, and the electrochemotherapy dogs
+    # were not the screened cohort. Stated as cells left behind, the quantity is arm-independent.
+    left_behind_lo, left_behind_hi = smallest * lo, smallest * hi
+    return {"volume_at_detection_cm3": vol,
+            "smallest_measurable_cm3": smallest,
+            "cells_a_remission_leaves_behind": (left_behind_lo, left_behind_hi),
+            "a_complete_remission_is_log10": round(math.log10(vol / smallest), 2),
+            "the_last_cell_is_log10": round(math.log10(vol * lo), 2),
+            "the_gap_log10": round(math.log10(left_behind_lo), 2),
+            "why_the_gap_is_arm_independent":
+                "a remission is defined by the scan's limit, not by the starting volume, so the "
+                "cells left behind are the same whatever cohort the remission was measured in: "
+                f"{left_behind_lo:.0e} to {left_behind_hi:.0e}. That is why a remission rate from "
+                "the electrochemotherapy cohort, which is NOT the screened cohort, can be used here "
+                "without an arm mismatch.",
+            "measured_complete_remissions": {"electrochemotherapy": (13, 21),
+                                             "short radiation course": (1, 13)},
+            "kind": E.Kind.DERIVED.value,
+            "why_it_is_a_test": "a model of this disease that predicted none of those remissions "
+                                "would be contradicted by the record; this one predicts them, and "
+                                "the same arithmetic says they stop six to eight logs short",
+            "pointer": E.SOURCES["mochizuki2015"].pointer()}
+
+
+def clears_the_burden(programme: dict[str, float], st: "State", days: dict[str, float],
+                      growth: float | None = None, cache: dict | None = None,
+                      q: float = None, distant_credit: float = 1.0,
+                      volume_cm3: float | None = None) -> dict:
+    """Integrate each cell's net rate over the days its agents are actually given.
+
+    A cell CLEARS when the logs removed exceed the logs present. A cell that is closed on the rate
+    test but does not clear is held, not cured: the tumour is smaller when the course stops than
+    when it began, and then grows again from whatever is left. Both answers are reported, because
+    the difference between them IS the difference between a response and a durable one.
+    """
+    q = WINNER_TAKES_ALL if q is None else q
+    cache = {} if cache is None else cache
+    growth = K.growth_prior(n=2000)["median_per_day"] if growth is None else growth
+    burden = burden_in_logs(volume_cm3)
+    need_lo = burden["log10_low"] * math.log(10.0)
+    need_hi = burden["log10_high"] * math.log(10.0)
+    removed: dict[tuple[str, str], float] = {}
+    for start, end, running in epochs_of(days):
+        span = end - start
+        sub = {k: v for k, v in programme.items() if k in running}
+        if not sub:
+            continue
+        t = conjunction(sub, st, growth=growth, cache=cache, q=q, distant_credit=distant_credit)
+        for cell, rate in t["rate_per_cell"].items():
+            removed[cell] = removed.get(cell, 0.0) + (rate - growth) * span
+    # Cells never reached by any epoch keep whatever growth does to them.
+    clears_lo = sum(1 for v in removed.values() if v >= need_lo)
+    clears_hi = sum(1 for v in removed.values() if v >= need_hi)
+    best = max(removed.values(), default=0.0)
+    return {"logs_needed_low": round(burden["log10_low"], 2),
+            "logs_needed_high": round(burden["log10_high"], 2),
+            "best_cell_logs_removed": round(best / math.log(10.0), 2),
+            "cells": len(removed),
+            "cells_that_clear_at_the_low_burden": clears_lo,
+            "cells_that_clear_at_the_high_burden": clears_hi,
+            "burden": burden,
+            "verdict": ("the course clears the burden at every cell" if clears_lo == len(removed)
+                        else f"the course clears {clears_lo} of {len(removed)} cells at the lowest "
+                             f"burden early detection leaves and {clears_hi} at the highest"),
+            "why": "a cell closed on the rate test but not cleared is HELD: smaller when the course "
+                   "stops than when it began, and growing again from what is left"}
+
+
+# Channels that cannot leave the pelvis, so an agent using only these is never credited beyond
+# where its depth was measured and the site transfer does not arise for it. FOCAL_BEAM is NOT one
+# of them: a beam can be aimed at a deposit anywhere the reach table says it can.
+LOCAL_CHANNELS = ("INSTILLED", "PELVIC_BEAM", "ARTERIAL", "EXCISION")
+
+# Agents whose kill is computed from DOSE and a measured sensitivity, not read off a response rate.
+# They do not carry the site transfer at all: the same physical dose to a deposit in the lung kills
+# the same share of cells as in the bladder, because the quantity transferred is the organoid
+# sensitivity of THIS tumour type, not the response of one organ. What limits them at a distant site
+# is whether the beam can be aimed there, which is the reach table's job and not a discount.
+KILL_FROM_DOSE = ("radiation", "radiation_definitive")
+
+
+def carries_the_site_transfer(agent_key: str) -> bool:
+    """Does this agent's depth come from a response at the primary, and get credited beyond it?
+
+    Per agent, not globally. A dose-derived kill carries no site transfer, and a local channel
+    never leaves the pelvis, so discounting either of them at a distant deposit is a pessimism the
+    record does not support. Applying one number to every agent was the blunter form of the finding.
+    """
+    if agent_key in KILL_FROM_DOSE:
+        return False
+    ag = G.AGENTS[agent_key]
+    local = {c for c in ag.channels if c.name in LOCAL_CHANNELS}
+    return bool(set(ag.channels) - local)
+
+
+def where_each_depth_was_measured(cache: dict | None = None) -> dict:
+    """For every agent with a kill: the site its depth was measured at, beside where it is credited.
+
+    The half-credit column is an argument about EACH AGENT, not a blanket pessimism. An agent whose
+    response was read as the volume of a bladder or prostatic tumour has had its depth measured in
+    the pelvis; crediting that depth at a lung or bone deposit is a transfer across sites, and it
+    needs the same written direction as any other transfer. An agent measured at a distant deposit
+    would need no discount -- and this catalogue contains none, which is the finding.
+    """
+    cache = {} if cache is None else cache
+    rows = {}
+    for key in sorted(G.AGENTS):
+        ag = G.AGENTS[key]
+        k = _kill_of(key, cache)
+        if k <= 0:
+            continue
+        if key in KILL_FROM_DOSE:
+            rows[key] = {"kill_per_day": round(k, 5),
+                         "measured_at": "no site: the kill is the dose times a sensitivity measured "
+                                        "in organoids grown from these tumours",
+                         "credited_at": "wherever the beam can be aimed, per the reach table",
+                         "discounted": False,
+                         "why": "a dose-derived kill carries no site transfer; the same dose kills "
+                                "the same share of cells wherever it is deposited"}
+            continue
+        local = {c for c in ag.channels if c.name in LOCAL_CHANNELS}
+        if local and not (set(ag.channels) - local):
+            rows[key] = {"kill_per_day": round(k, 5), "measured_at": "the pelvis",
+                         "credited_at": "the pelvis only",
+                         "discounted": False,
+                         "why": "a local channel reaches nothing outside the pelvis, so no transfer "
+                                "across sites arises for it"}
+            continue
+        where = sorted({G.ARMS[a].scope.name for a in ag.arms}) if ag.arms else []
+        rows[key] = {"kill_per_day": round(k, 5),
+                     "measured_at": ("the bladder AND the prostate, by volume"
+                                     if "PROSTATE" in where else
+                                     "the bladder, by volume" if where else "no arm"),
+                     "credited_at": "every site the channel reaches, pelvic and distant",
+                     "discounted": True,
+                     "why": "the response was read at a pelvic organ and is applied at a lung, bone "
+                            "or nodal deposit; the access is measured, the depth is transferred"}
+    distant = [k for k, v in rows.items() if v["discounted"]]
+    return {"agents": rows, "transferred_across_sites": sorted(distant),
+            "measured_at_a_distant_deposit": [],
+            "verdict": f"{len(distant)} of {len(rows)} agents with a kill have that kill measured "
+                       f"in the pelvis and credited beyond it; NONE has a response measured at a "
+                       f"distant deposit, so the half-credit column applies to all of them equally",
+            "the_one_step_toward_it": "the anti-CCR4 antibody is the only agent with a response "
+                                      "measured at a SECOND organ (23 dogs with the prostatic "
+                                      "presentation). That organ is also pelvic, so it is a step "
+                                      "toward the distant claim and not the claim itself."}
+
+
 DISTANT_SITES = ("DISTANT_NODES", "LUNG", "BONE", "LIVER", "OTHER_VISCERA", "SKIN", "WALL_TRACT",
                  "JOINT")
 DISTANT_KILL_IS_A_TRANSFER = {
@@ -199,6 +458,9 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
     growth = K.growth_prior(n=2000)["median_per_day"] if growth is None else growth
     marks: dict[tuple[str, str], str] = {}
     why: dict[tuple[str, str], str] = {}
+    # The kill actually available at each cell, kept so that a course can be integrated over the
+    # days its agents are given rather than judged only as a rate at one instant.
+    rate_per_cell: dict[tuple[str, str], float] = {}
     sites = S.scored_sites(st.sex)
     for route in X.ROUTES.values():
         for site in sites:
@@ -229,13 +491,14 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
                 if any(ch in route.defeats_channels for ch in ag.channels):
                     continue
                 k = _kill_of(key, cache) * programme[key]
-                if site.name in DISTANT_SITES:
+                if site.name in DISTANT_SITES and carries_the_site_transfer(key):
                     k *= distant_credit
                 if k > 0:
                     kills.append(k)
                 if k > top:
                     top, by = k, key
             best = _combine(kills, q)
+            rate_per_cell[cell] = best
             if best > growth:
                 marks[cell] = CLOSED
                 why[cell] = f"{G.agent(by).name} at {programme[by]:.0%} of dose, {best:.4f} per day " \
@@ -253,7 +516,7 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
     return {"state": st.label, "share": st.share(), "cells": len(marks), "counts": counts,
             "additivity_q": q, "distant_credit": distant_credit,
             "open_cells": opens, "closed": counts[CLOSED], "open": counts[OPEN],
-            "marks": marks, "why": why, "growth": growth}
+            "marks": marks, "why": why, "growth": growth, "rate_per_cell": rate_per_cell}
 
 
 def does_the_verdict_depend_on_the_kills_adding(programme: dict[str, float],

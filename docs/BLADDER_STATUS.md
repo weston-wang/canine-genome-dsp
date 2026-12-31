@@ -4,51 +4,123 @@ The disease is referred to by its organ label throughout this line, by the owner
 
 ## Current answer (read this first)
 
-**2026-12-31. First verdict, computed.** Of 374 scored route-by-site cells, **344 close and 30
-stay open**, under a programme in which **every drug exists today**: a COX inhibitor at 75% of dose,
-sorafenib at 75%, lapatinib and the anti-CCR4 antibody. It passes both hard gates — worst organ load
-0.146 against the 0.33 whole-course budget, and ahead of standard care at **every** point on the
-survival curve (worst margin +0.022 at day 30). The 30 open cells are **two routes at every site**:
+**2026-12-31, second verdict. This supersedes the first one, and two of its headline claims were
+wrong.** Read this block before answering any "is it covered" question; run
+`bladder_standard_audit.failing()` and `wrongly_reported_as_gaps()` first and quote them.
 
-* **A5, a blood supply that does not depend on the blocked signal.** Closed only by the local agents
-  (radiation, arterial embolisation, electrical poration), which the gates exclude for this dog.
-* **B5, cells that are not dividing.** The corner. It is stated as a condition with a number:
-  an addressed radionuclide must deposit **1.9 Gy per course in a distant deposit at a typical
-  canine radiation sensitivity, 9.4 Gy at the worst measured**, against **8.3 to 58.2 Gy measured
-  lesion by lesion** in human deposits of this size class from one cycle.
+### The ten-year question has an answer, and it is not the closed-cell count
 
-**Radiation at half dose would close 14 of those 30 cells and is still inside the organ budget
-(0.179).** It is left out because it fails the OTHER gate: behind standard care at day 180 by about
-0.7 of a point, since the anaesthetics and the stricture risk are paid in the first months while the
-local control accrues later. Scored only at a late time point it would have looked better than
-standard care. For a dog already obstructing it is a real option, because there the early cost buys
-relief; for the screened dog it is not in the programme.
+Closing a cell means some agent beats the tumour's growth rate while it is being given. Clearing
+means the burden is gone before the course stops. The first verdict reported the closed-cell count
+as the answer, and the two come apart as soon as a kill is bounded by the days its agent is actually
+given — which the toxicity gate already forces, because no programme in this catalogue can run ten
+years inside the budget.
 
-**THE LOAD-BEARING TRANSFER, and the honest form of the verdict.** Every kill in this model was
-measured where the trials measured it — the bladder, the urethra and the prostate. Applying it
-unchanged at a lung, bone or liver deposit credits an agent with an effect on a compartment its own
-sources never measured. The ACCESS half is measured (conjugate uptake in nodal and lung deposits on
-scintigraphy; remission of both bladder and prostatic tumours on one antibody); the RESPONSE of a
-distant deposit is reported by no trial in this disease. Recomputed with that credit **halved**, the
-verdict goes from 344/30 to **166 closed and 208 open**, and the split is total:
+* The screened cohort's tumour is **1.1 cm³ at detection**, which at 1e8–1e9 cells per cm³ is
+  **8.0 to 9.0 log10 of cells**. That is what "assuming early detection" is worth, in cells.
+* Across **4,500 programmes**, the most any of them removes, inside the days its agents can be
+  given, is **1.8 log10**. **684 pass both the coverage and the survivability gate. None clears.**
+* **The model is calibrated by the same arithmetic.** A complete remission in this disease is about
+  **1.4 log10**, because the smallest mass these trials measure is 0.04 cm³ — and 13 of 21 dogs on
+  electrochemotherapy had one. So the model predicts the remissions the record actually reports,
+  and the same arithmetic says they stop **6.6 logs short of the last cell**. The 175–304 day
+  progression-free intervals in the ledger are the measurement of that gap.
 
-| | routes closed at half credit |
-|---|---|
-| the seven pelvic sites | 23 to 25 of 27 |
-| every distant site | **0** |
+A model that predicted none of those remissions would be contradicted by the record. This one
+predicts them, and that is why its clearance verdict is worth something.
 
-So the honest statement is **the pelvis closes robustly; the distant sites close only at full credit
-for a kill measured in the pelvis**. The reason is visible in the kill table: the best systemic
-agent gives 0.00954 per day against a growth bar of 0.00965, so the distant columns sit on a knife
-edge and any discount tips them. This is reported rather than chosen, in
-`bladder_closure.what_the_distant_transfer_is_worth`, with both numbers on the face of the verdict.
+### What clears, stated as a condition on the dog and not as odds
 
-**What `standard_audit.failing()` returns** (run it before answering any "is it covered" question):
-four items — access to the brain, its coverings and the eye (three sites marked NOT REACHABLE on the
-absence of any concentration measurement); a metabolic dependency (not yet assessed); differentiation
-(not yet assessed); and the finding that no programme in the catalogue can run ten years inside the
-budget, which is why the path must clear and stop. Ten further items are graded PASSES and are
-listed in `wrongly_reported_as_gaps()`; none of them may be presented as open.
+Nothing with a drug-sized log kill clears 8 logs. Radiation-sized kills do, and the answer is a cut
+on the dog's own radiosensitivity, measured in organoids grown from these tumours (the dose halving
+viability runs 0.55 to 7.6 Gy, a more than tenfold spread):
+
+| what delivers it | clears the burden in | the condition |
+|---|---|---|
+| short course, 27 Gy in 10 fractions | 28% of the measured spread | tumour halves at ≤ 1.24 Gy |
+| **definitive course, 57 Gy in 20 fractions** | **53.5%** | tumour halves at ≤ 2.29 Gy |
+| addressed alpha emitter, 20 Gy to the deposit | 48% | tumour halves at ≤ 2.49 Gy |
+| **addressed alpha emitter, 58.2 Gy to the deposit** | **99.7%** | the whole measured spread |
+
+The alpha emitter's figures are the **measured** lesion doses from human deposits of this size class,
+8.3 to 58.2 Gy per cycle across 9 lesions. The share is a property of the measured spread, not a
+probability about one dog: a dog is on one side of the threshold or the other.
+
+### The programme, and the radiation exclusion that was an artefact
+
+**393 of 425 scored cells close**, under five agents that **all exist today**: a COX inhibitor at
+full dose, sorafenib, lapatinib and the anti-CCR4 antibody at 75%, and **a definitive radiation
+course at 75%**. Worst organ load **0.146** against the 0.33 budget; **ahead of standard care at
+every point** on the curve, worst margin +0.0073 at day 30.
+
+The first verdict **excluded radiation**, reporting that it failed net survival by about 0.7 of a
+point at day 180. That exclusion was an artefact of costing one agent four different ways:
+
+1. The **anaesthetic count was 20** where the protocol being costed has **10** — a dog is
+   anaesthetised once per fraction — and it did not fall when the dose was cut, so a half-dose
+   course paid a full course's anaesthetic mortality.
+2. The **late harm was read at the dose of a twelve-fraction course**: 0.271 at the 90th percentile
+   against **0.049** for the course actually costed.
+3. The **organ budget charged radiation the class assumption, 0.43**, while this agent has the
+   best-measured harm in the whole budget — a dose-response fitted across **six canine series and
+   126 dogs**.
+
+Two of the three ran **against** the agent, which is the direction that goes unchallenged. Corrected,
+the course is inside the budget and ahead on the curve. What still conditions it: a **full**
+definitive course is 0.336 at the 90th percentile, just over the budget, so the dose cannot rise.
+
+### What is still open, computed rather than stored
+
+32 cells over **six** routes — not the two the first verdict stored, because a radiation course
+brings its own escapes with it and a list written for a drug-only programme cannot see them
+(`bladder_programme.the_routes_left_open()` computes it):
+
+| route | | sites |
+|---|---|---|
+| A5 | blood supply that does not depend on the blocked signal | 7 |
+| A6 | bypass through a sister receptor under the HER2 drug | 7 |
+| B4 | radiation-tolerant clone | 2 |
+| B5 | sleeping cells | 7 |
+| B6 | change of cell type | 7 |
+| B7 | blocked cell death | 2 |
+
+### The distant-site discount is an argument about each agent
+
+Restated per agent, which strengthens it: **5 of the 10 agents with a kill** have that kill measured
+in the pelvis and credited beyond it, and **none** has a response measured at a distant deposit. Two
+carry no transfer at all because their kill is computed from **dose** times a sensitivity measured in
+these tumours' own organoids — the same dose kills the same share of cells wherever it lands — and
+three never leave the pelvis. So:
+
+* On the **drugs alone**, halving the distant credit takes 344 closed to **166**, and every distant
+  site falls to **zero**. That half of the finding stands.
+* With the **radiation course in**, 393 closed becomes **359** — 34 cells, not 178. The programme's
+  distant closure stops being an eyelash once an agent is carrying it whose depth is physics.
+
+The one step toward a distant claim in the whole record: the anti-CCR4 antibody is the only agent
+with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
+is also pelvic, so it is a step toward the claim and not the claim.
+
+### The corner, still stated as a condition
+
+The sleeping-cell route (B5) needs an agent that kills without requiring division and without
+requiring an antigen. The condition is unchanged and is a dose, not odds: an addressed radionuclide
+must deposit **1.9 Gy per course at typical canine radiosensitivity and 9.4 Gy at the worst end of
+the measured spread** — against the **8.3 to 58.2 Gy measured lesion by lesion** in human deposits of
+this size class from a single cycle. The address is confirmed in canine nodal and lung deposits by
+scintigraphy, and folate conjugates have already been dosed to dogs with this disease. The rate is
+**swept, never entered in the agent catalogue**. Marrow is the limiting organ and is **worse** in the
+dog, because canine neutrophils carry the folate receptor.
+
+### What `failing()` returns (five items)
+
+1. Access to the brain, the coverings and the eye.
+2. A metabolic dependency — not yet assessed, and the highest-value gap.
+3. Differentiation — not yet assessed.
+4. No programme in the catalogue survives ten years inside the budget. *A result, not a gap.*
+5. **No programme in the catalogue clears what early detection leaves.** *A result, not a gap, and
+   it is the answer to the ten-year question.* What would move it is an agent with a radiation-sized
+   log kill, and the table above says which ones and for which dog.
 
 ## Record (append-only, newest at the end)
 
@@ -307,3 +379,80 @@ stated rather than assumed.
 **Ledger at this point: 151 figures from 119 sources** — 136 measured, 13 transferred each with a
 written direction, 2 project standards, **0 assumed**. The citation screen returns zero off-subject
 pointers; sixteen sources have no cached payload and were verified by reading the abstract directly.
+
+### B.8 — 2026-12-31. Three survival-gate faults, and the finding they uncovered
+
+Raised from other lines in this project. Each was checked here and each was real.
+
+**Fault 1, a whole-course count compounded over its own cycles.** A count of "k serious events in n
+dogs" is a whole-course proportion. `daily_hazard` read it as a rate per 28-day cycle and
+`whole_course_load` then compounded it over the programme's own cycles — on a 180-day course, about
+6.4 times. 13 of the 16 harm-bearing agents took that path; only three carry an exposure in
+dog-days. The anti-CCR4 antibody's immune load, which bound the first reported programme, fell from
+**0.146 to 0.019**. A count with a stated treatment period is now read over that period; one without
+is read over the course the programme runs, so the load is the trial's own proportion.
+
+**Fault 2, one agent costed as four different courses.** The arm with the response data gave ten
+fractions of 2.7 Gy; the kill was computed for 42 Gy in six; the late harm was read at the BED of
+twelve fractions of 3.8 Gy; the anaesthetic count was twenty; and the impulse was spread over a
+42-day literal. `RADIATION_PROTOCOLS` is now one row per course — dose, fractions, source — and the
+kill, the late harm, the delivery window and the anaesthetic count all derive from it. A dog is
+anaesthetised once per fraction, so the episode count IS the fraction count, and `_episodes` now
+scales with dose, because a half-dose course is half the fractions and cannot pay a full course's
+anaesthetic mortality.
+
+**Fault 3, the operation credited twice.** Checked and clear. `excision` carries no arms and so no
+catalogued kill, and the comparator is the screened COX cohort (615 d), not a post-excision cohort —
+whole-bladder removal in the largest series gives 205 d, which is worse, so no burden here is read
+off a post-operative outcome.
+
+**A fourth, found while fixing the second: radiation was charged the class assumption.** Its organ
+load came out at 0.43 at full dose from a 3+3 anchor, while this agent has the best-measured harm in
+the whole budget — a dose-response fitted across six canine series and 126 dogs. It is now charged
+from its own curve: 0.049 at the short course, 0.336 at the full definitive course.
+
+**Consequence: the radiation exclusion was an artefact and is withdrawn.** Two of the three errors
+ran against the agent, which is the direction that goes unchallenged. The definitive course at
+three-quarters dose is inside the budget at 0.146 and ahead of standard care at every point.
+
+**The finding the fixes uncovered, and it is the bigger one.** Bounding a kill by the days its agent
+is given (`conjunction_over_time`, `epochs_of`) showed that the first verdict's 344 closed cells hold
+only while all four drugs run; after the shortest stops at day 175 the programme closes nothing,
+because a COX inhibitor alone is below the growth bar everywhere. That forced the question the line
+had not been asking: not whether a rate beats growth, but whether the **burden** is gone before the
+course stops. `clears_the_burden` integrates each cell's net rate over the days its agents are
+given and compares it with the burden early detection leaves — **8.0 to 9.0 log10 of cells**, from
+the screened cohort's own 1.1 cm³ median at 1e8–1e9 cells per cm³.
+
+**Across 4,500 programmes, 684 pass both gates and none clears.** The best removes 1.8 log10.
+
+**And the model is calibrated by exactly that arithmetic**, which is what makes the result worth
+something. A complete remission in this disease is about **1.4 log10**, because the smallest mass
+these trials measure is 0.04 cm³, and 13 of 21 dogs on electrochemotherapy had one. A model
+predicting none of those remissions would be contradicted by the record; this one predicts them, and
+the same arithmetic puts them **6.6 logs short of the last cell**. The 175–304 day progression-free
+intervals already in the ledger are the measurement of that gap.
+
+**What clears, as a condition on the dog.** The organoid sensitivity of these tumours spans more than
+tenfold (0.55 to 7.6 Gy to halve viability), so clearance is a cut, not an average:
+`who_clears` gives 28% of that spread for the short course (halves at ≤1.24 Gy), **53.5%** for the
+definitive course (≤2.29 Gy), and **99.7%** for an addressed alpha emitter depositing 58.2 Gy, the
+top of the measured lesion-dose range in human deposits of this size class.
+
+**Other corrections in the same pass.**
+
+* `course_days` now **raises** for an agent with no course length and no progression anchor, instead
+  of defaulting; a default silently decides both the kill credited and the toxicity charged.
+* The open-route list is **computed**, not stored. The stored pair ("A5 and B5 at every site")
+  stopped being true the moment a radiation course entered the programme, because a course brings
+  its own escapes: it is now six routes over 32 cells.
+* The **distant-site discount is applied per agent**, not globally. 5 of the 10 agents with a kill
+  have it measured in the pelvis and credited beyond; **none** has a response measured at a distant
+  deposit. Two carry no transfer at all, because their kill is dose times a sensitivity measured in
+  these tumours' organoids. On the drugs alone every distant site still falls to zero under a halved
+  credit; with the radiation course carrying them, 393 closed becomes 359 rather than 166.
+* **The eyelash is real and properly derived.** Checked against the mammary line's warning that a
+  rate converted from a published survival TIME sits mathematically below growth: every rate here is
+  fitted from CR/PR/SD/PD counts, not from a time. Sorafenib's arm is 27 partial responses of 43 and
+  fits at 0.0182/day. The 0.00954 that sits just above the growth bar is its **incremental** effect
+  over a COX inhibitor alone, which is the right quantity and a real finding about the drug.

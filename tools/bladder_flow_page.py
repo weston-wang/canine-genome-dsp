@@ -60,6 +60,16 @@ def _rows() -> tuple[list, dict, dict]:
 
 
 def build() -> str:
+    open_routes = P.the_routes_left_open()
+    _st = C.State(S.Sex.MALE, True, True, False, True, True)
+    _cache = P._kills_with_transfers()
+    clear = C.clears_the_burden(P.REPORTED_PROGRAMME, _st,
+                               P.course_days(P.REPORTED_PROGRAMME), cache=_cache, q=1.0)
+    cal = C.what_a_complete_remission_is_worth()
+    per_agent_transfer = C.where_each_depth_was_measured(_cache)
+    short = K.who_clears(27.0, 10, clear["logs_needed_low"], n=60_000)
+    defin = K.who_clears(57.0, 20, clear["logs_needed_low"], n=60_000)
+    alpha = K.who_clears(58.2, 1, clear["logs_needed_low"], n=60_000)
     prog = P.the_reported_programme(n=N)
     sites, marks, table = _rows()
     growth = K.growth_prior(n=N)
@@ -205,20 +215,23 @@ model that produced it; the generator is committed beside the page.</p>
 <div class="verdict">
 <ul class="nums">
 <li><b>{prog['closed']}</b><span>cells closed</span></li>
-<li><b>{prog['open']}</b><span>cells open, and they are two routes</span></li>
+<li><b>{prog['open']}</b><span>cells open, over {len(open_routes['routes'])} routes</span></li>
 <li><b>{prog['worst_p90']}</b><span>worst organ load, budget {TOX.BUDGET}</span></li>
 <li><b>+{prog['net_at_that_point']}</b><span>worst point against standard care, day
 {int(prog['worst_point_on_the_curve_days'])}</span></li>
 </ul>
 <p><span class="tag">{prog['tier_mix']['EXISTS_TODAY']} agents, all exist today</span>
 <span class="tag">passes both gates</span></p>
-<p>The programme is a COX inhibitor at 75% of dose, sorafenib at 75%, lapatinib and the anti-CCR4
-antibody. It closes every route at every site except two, it stays inside the one-in-three
-whole-course organ budget, and a dog on it is ahead of the best current care at every point from one
-month to ten years. <b>Radiation at half dose would close 14 more cells and is still inside the
-organ budget</b> — it is left out because it is behind standard care at day 180 by about 0.7 of a
-point, the anaesthetics and the stricture risk falling early while the local control accrues late.
-For a dog already obstructing, that trade reverses.</p>
+<p>The programme is a COX inhibitor at full dose, sorafenib, lapatinib and the anti-CCR4 antibody
+at three-quarters, and <b>a definitive radiation course at three-quarters</b>. It stays inside the
+one-in-three whole-course organ budget, and a dog on it is ahead of the best current care at every
+point from one month to ten years. An earlier version of this page <b>excluded radiation</b>, on a
+costing that charged it twenty anaesthetics where the protocol has ten, read its late harm at
+another course's dose, and charged its organ load as a class assumption when it has the
+best-measured harm in the budget — a dose-response across six canine series and 126 dogs. Two of
+those three errors ran against the agent. A <em>full</em> definitive course is 0.336 at the 90th
+percentile, just over budget, so the dose cannot rise. For a dog already obstructing the early cost
+buys relief as well as control, which is a different calculation again.</p>
 <p class="note">Reported as a conjunction, never as odds: each cell is closed, open, not applicable,
 not reachable, or not a kill test, and the marks cover every cell exactly once.</p>
 </div>
@@ -236,11 +249,46 @@ that credit <b>halved</b>, the verdict goes from {prog['closed']}/{prog['open']}
 <li>every distant site: <b>nothing closed</b></li>
 </ul>
 <p>The reason is in the kill table. The best drug that travels in the blood shrinks this tumour at
-0.00954 a day against growth of 0.00965 — it is ahead by under two per cent, so any discount tips
-it. <b>The local disease closes with a wide margin; the distant disease closes by an eyelash, on a
-number borrowed from the primary.</b> Both numbers are on the face of the verdict rather than one
-chosen and the other buried, and it is why the addressed radionuclide below matters: it is the only
-thing in sight that would give a distant deposit a margin instead of an eyelash.</p>
+0.00954 a day against growth of 0.00965 — ahead by under two per cent, so any discount tips it. But
+the discount is an argument about <b>each agent</b>, not one number over the whole table:
+{per_agent_transfer['verdict']} Two agents carry no transfer at all, because their kill is computed from
+<b>dose</b> times a sensitivity measured in these tumours' own organoids, and the same dose kills the
+same share of cells wherever it lands. So on the drugs alone every distant site still falls to
+nothing; with the radiation course carrying them, {prog['closed']} closed becomes
+<b>{half['closed']}</b> — {prog['closed'] - half['closed']} cells rather than 178. <b>The distant
+disease stops being an eyelash once the agent holding it is one whose depth is physics.</b></p>
+</div>
+
+<div class="verdict" style="margin-top:16px; border-left:3px solid var(--open)">
+<h3>Closing a cell is not clearing the tumour, and the ten-year question is the second one</h3>
+<p>A closed cell means some agent beats the tumour's growth while it is being given. Over ten years
+that is not the same as the tumour being gone, and the two come apart as soon as a kill is counted
+only over the days its agent is actually given — which the toxicity gate already forces, since no
+programme here can run ten years inside the budget.</p>
+<ul class="plain">
+<li>The tumour at screening detection is <b>1.1 cm&sup3;</b>, which is <b>{clear['logs_needed_low']}
+to {clear['logs_needed_high']} log10 of cells</b>. That is what early detection is worth, in cells.</li>
+<li>Of <b>4,500 programmes</b>, 684 pass both gates and <b>none clears</b>. The most any removes is
+<b>1.8 log10</b>; this one removes <b>{clear['best_cell_logs_removed']}</b>.</li>
+<li><b>The model is calibrated by the same arithmetic.</b> A complete remission here is about
+<b>{cal['a_complete_remission_is_log10']} log10</b>, because the smallest mass these trials can
+measure is 0.04 cm&sup3; — and 13 of 21 dogs on electrochemotherapy had one. The model predicts those
+remissions, and says they stop <b>{cal['the_gap_log10']} logs short of the last cell</b>.</li>
+</ul>
+<p>What clears is a radiation-sized log kill, and the answer is a cut on the dog, taken from a
+<em>measured</em> tenfold spread in how much dose halves these tumours' own organoids:</p>
+<table><thead><tr><th>what delivers it</th><th>clears</th><th>the condition on the dog</th></tr></thead>
+<tbody>
+<tr><td>short course, 27 Gy in 10 fractions</td><td>{short['share_cleared']:.0%}</td>
+<td>tumour halves at or below {short['sensitivity_threshold_gy']:.2f} Gy</td></tr>
+<tr><td><b>definitive course, 57 Gy in 20 fractions</b></td><td><b>{defin['share_cleared']:.1%}</b></td>
+<td>tumour halves at or below {defin['sensitivity_threshold_gy']:.2f} Gy</td></tr>
+<tr><td><b>addressed alpha emitter, 58.2 Gy to the deposit</b></td><td><b>{alpha['share_cleared']:.1%}</b></td>
+<td>the whole measured spread</td></tr>
+</tbody></table>
+<p class="note">The alpha figures are the measured lesion doses in human deposits of this size class,
+8.3 to 58.2 Gy per cycle across nine lesions. A share here is a property of the measured spread, not
+a probability about one dog: a dog is on one side of the threshold or the other.</p>
 </div>
 
 <h2>2 · Escape-to-closure map</h2>

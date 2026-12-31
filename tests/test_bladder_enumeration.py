@@ -400,19 +400,146 @@ def test_the_distant_kill_transfer_is_reported_both_ways():
                                             "would mean the discount is not reaching the table"
     assert half["cells_that_turn_open"] > 0
     assert out["reading"]["direction"].startswith("FOR")
+    # The discount must be an argument about EACH AGENT, not one number over the whole table.
+    per_agent = CL.where_each_depth_was_measured(cache)
+    assert per_agent["transferred_across_sites"], "no agent carries the transfer, which cannot be"
+    assert all(not CL.carries_the_site_transfer(k) for k in CL.KILL_FROM_DOSE)
     doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
     assert str(half["closed"]) in doc, "the document does not carry the halved verdict"
 
 
-def test_the_pelvis_survives_the_discount_and_the_distant_sites_do_not():
+def test_the_pelvis_survives_the_discount_and_so_now_do_the_distant_sites():
+    """SUPERSEDED ASSERTION, kept visible: this test used to require EVERY distant site to fall to
+    zero under a halved credit, and it passed while the discount was applied to every agent alike.
+    Once the discount is applied per agent -- a dose-derived kill carries no transfer across sites,
+    and a pelvis-only channel never leaves the pelvis -- the distant sites no longer collapse,
+    because the radiation course can be aimed at a named deposit and its kill never came from the
+    primary's response. The old assertion was a blanket pessimism; this one is the argument.
+    """
     from canine_dsp import bladder_closure as CL
     from canine_dsp import bladder_programme as PROG
     st = CL.State(S.Sex.MALE, True, True, False, True, True)
-    g = CL.conjunction(PROG.REPORTED_PROGRAMME, st, cache=PROG._kills_with_transfers(), q=1.0,
-                       distant_credit=0.5)
+    cache = PROG._kills_with_transfers()
+    g = CL.conjunction(PROG.REPORTED_PROGRAMME, st, cache=cache, q=1.0, distant_credit=0.5)
     per_site: dict[str, int] = {}
     for (_, site), mark in g["marks"].items():
         per_site[site] = per_site.get(site, 0) + (1 if mark == "CLOSED" else 0)
     assert per_site["TRIGONE_WALL"] >= 20, "the pelvis should barely move under the discount"
+    # A DRUG-ONLY programme still collapses at every distant site: that half of the finding stands.
+    drugs = {k: v for k, v in PROG.REPORTED_PROGRAMME.items() if CL.carries_the_site_transfer(k)}
+    d = CL.conjunction(drugs, st, cache=cache, q=1.0, distant_credit=0.5)
+    only_drugs: dict[str, int] = {}
+    for (_, site), mark in d["marks"].items():
+        only_drugs[site] = only_drugs.get(site, 0) + (1 if mark == "CLOSED" else 0)
     for site in CL.DISTANT_SITES:
-        assert per_site.get(site, 0) == 0, f"{site} should fall to zero under the discount"
+        assert only_drugs.get(site, 0) == 0, f"{site} should fall to zero on the drugs alone"
+
+
+# =============================================================================================
+# The three survival-gate faults, each with a test that fails if the fault returns.
+# =============================================================================================
+def test_a_whole_course_harm_count_is_not_compounded_over_its_own_cycles():
+    """A count of k events in n dogs is a whole-course proportion, not a per-28-day rate.
+
+    Read as per-cycle and compounded over a 180-day course it is multiplied by about 6.4. The
+    anti-CCR4 antibody's immune load is the one that bound the reported programme, so it is the
+    one asserted here: zero events in 55 dogs over a 228-day trial cannot project a load of a
+    seventh of the budget over 180 days.
+    """
+    from canine_dsp import bladder_toxicity as TOX
+    v = TOX.whole_course_load("anti_ccr4", "immune", 180.0, 1.0, n=20_000)
+    assert v["p90"] < 0.05, f"zero events in 55 dogs projects {v['p90']:.3f} over 180 days"
+    assert "NOT compounded" in v["basis"] or "whole-course proportion" in v["basis"]
+    # and the period used is the one the source reports, not a 28-day cycle
+    h = TOX.daily_hazard("anti_ccr4", "immune", n=5_000)
+    assert h["over_days"] == 228.0
+
+
+def test_one_radiation_protocol_costs_the_kill_the_harm_and_the_anaesthetics():
+    """Four different courses were in play at once; a protocol is now one row, read three ways."""
+    from canine_dsp import bladder_kinetics as K
+    rp = K.the_radiation_protocol()
+    assert rp["fractions"] == 10 and rp["dose_gy"] == 27.0
+    # the anaesthetic count IS the fraction count, because the dog is anaesthetised once per fraction
+    assert rp["anaesthetic_episodes"] == rp["fractions"]
+    # the late-harm dose is this protocol's own BED, not another course's
+    assert abs(rp["bed3"] - 51.3) < 0.1
+    # and the kill is computed for the same course
+    kill = K.radiation_kill(rp["dose_gy"], rp["fractions"], n=2_000)
+    assert kill["dose_gy"] == rp["dose_gy"] and kill["fractions"] == rp["fractions"]
+
+
+def test_a_procedural_episode_count_falls_when_the_dose_is_cut():
+    """A half-dose course is half the fractions, so it cannot pay a full course's anaesthetics."""
+    from canine_dsp import bladder_programme as P
+    full = P._episodes({"radiation": 1.0})["anaesthetic, healthy dog"][0]
+    half = P._episodes({"radiation": 0.5})["anaesthetic, healthy dog"][0]
+    assert half < full, f"a half-dose course still charges {half} of {full} anaesthetics"
+    assert half >= 1, "a programme containing a procedure pays for at least one of it"
+
+
+def test_radiation_is_charged_from_its_own_measured_dose_response():
+    """It has the best-measured harm in the budget; a class assumption would throw that away."""
+    from canine_dsp import bladder_toxicity as TOX
+    v = TOX.whole_course_load("radiation", "bladder and urethra", 28.0, 1.0, n=20_000)
+    assert "dose-response" in v["basis"] and "126 dogs" in v["basis"]
+    assert v["kind"] != "CLASS ASSUMPTION"
+    # and it responds to dose
+    half = TOX.whole_course_load("radiation", "bladder and urethra", 28.0, 0.5, n=20_000)
+    assert half["p90"] < v["p90"]
+
+
+def test_a_kill_is_credited_only_over_the_days_its_agent_is_given():
+    """The programme's drugs run 175 to 304 days and radiation 28; a rate held over all of it lies."""
+    from canine_dsp import bladder_closure as C, bladder_programme as P, bladder_sites as S
+    prog = {"cox": 0.75, "sorafenib": 0.75, "radiation": 1.0}
+    days = P.course_days(prog)
+    eps = C.epochs_of(days)
+    assert len(eps) >= 2, "a programme of agents with different windows has more than one epoch"
+    # the radiation course must not be running in the last epoch
+    assert "radiation" not in eps[-1][2]
+    st = C.State(S.Sex.MALE, True, True, False, True, True)
+    r = C.conjunction_over_time(prog, st, days, cache=P._kills_with_transfers(), q=1.0)
+    assert r["closed_in_every_epoch"] <= r["closed_at_the_start"]
+
+
+def test_the_model_reproduces_the_complete_remissions_the_record_reports():
+    """A model of this disease predicting no complete remissions would be contradicted by it."""
+    from canine_dsp import bladder_closure as C, bladder_programme as P, bladder_sites as S
+    cal = C.what_a_complete_remission_is_worth()
+    assert 0.9 <= cal["a_complete_remission_is_log10"] <= 1.6
+    assert cal["the_gap_log10"] > 6.0, "the gap to the last cell is the finding"
+    st = C.State(S.Sex.MALE, True, True, False, True, True)
+    r = C.clears_the_burden(P.REPORTED_PROGRAMME, st, P.course_days(P.REPORTED_PROGRAMME),
+                            cache=P._kills_with_transfers(), q=1.0)
+    # it removes about a complete remission's worth, and nowhere near the last cell
+    assert r["best_cell_logs_removed"] >= 0.5, "the model must predict the measured remissions"
+    assert r["cells_that_clear_at_the_low_burden"] == 0, "and must not claim a clearance"
+
+
+def test_the_distant_discount_is_per_agent_not_global():
+    """A dose-derived kill and a pelvis-only channel do not carry a transfer across sites."""
+    from canine_dsp import bladder_closure as C
+    assert not C.carries_the_site_transfer("radiation")
+    assert not C.carries_the_site_transfer("radiation_definitive")
+    assert not C.carries_the_site_transfer("intravesical_mitomycin")
+    assert C.carries_the_site_transfer("sorafenib")
+    t = C.where_each_depth_was_measured()
+    assert t["measured_at_a_distant_deposit"] == [], "no trial here reports a distant response"
+
+
+def test_the_open_routes_are_computed_not_stored():
+    """A stored pair stopped being true the moment a radiation course entered the programme."""
+    from canine_dsp import bladder_programme as P
+    r = P.the_routes_left_open()
+    assert r["open_cells"] == sum(v["count"] for v in r["routes"].values())
+    assert len(r["routes"]) > 2, "the drug-only list of two routes cannot see radiation's own"
+    assert not hasattr(P, "THE_TWO_ROUTES_LEFT_OPEN"), "the stored list must be gone, not stale"
+
+
+def test_a_missing_course_length_raises_rather_than_defaulting():
+    """A default would silently decide both the kill credited and the toxicity charged."""
+    import pytest as _pytest
+    from canine_dsp import bladder_programme as P
+    with _pytest.raises(KeyError):
+        P.course_days({"not_an_agent_of_this_catalogue": 1.0})

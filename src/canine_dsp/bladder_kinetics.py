@@ -33,6 +33,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import math
+
 import numpy as np
 from scipy import stats
 
@@ -182,6 +184,79 @@ RADIATION_SERIES = (
     (111.2, 16, 51, "clercrenaud2021"),
     (124.0, 0, 12, "malfassi2021"),
 )
+
+
+# THE PROTOCOL A RADIATION COURSE IS COSTED AS. Four different courses were in play here at once:
+# the arm with the response data gave ten fractions of 2.7 Gy, the kill was computed for 42 Gy in
+# six, the late harm was read off the curve at the BED of twelve fractions of 3.8 Gy, and the
+# anaesthetic count was twenty. Every one of those is a real canine protocol and no two are the same
+# one, so the kill was being credited for a bigger course than the harm was charged for. A protocol
+# is now ONE row -- dose, fractions, and the trial it comes from -- and the kill, the late harm and
+# the number of anaesthetic episodes are all derived from that row. A dog under general anaesthesia
+# once per fraction is the reason the episode count is the fraction count and not a course count.
+RADIATION_PROTOCOLS: dict[str, tuple[float, int, str]] = {
+    # key: (total dose in Gy, fractions, the canine trial that ran it)
+    "hypofractionated": (27.0, 10, "choy2016"),
+    "definitive": (57.0, 20, "clercrenaud2021"),
+}
+# The protocol the catalogue's radiation agent is costed as. The hypofractionated course is the one
+# whose RESPONSE in this disease is measured in the arm the catalogue carries, so taking the kill
+# from any other course would credit a response this tumour was never shown to give to it.
+RADIATION_AS_COSTED = "hypofractionated"
+
+
+def radiation_bed3(dose_gy: float, fractions: int) -> float:
+    """Biologically effective dose for late-responding tissue, alpha/beta 3, from one protocol."""
+    return dose_gy * (1.0 + (dose_gy / fractions) / 3.0)
+
+
+def the_radiation_protocol(key: str = RADIATION_AS_COSTED) -> dict:
+    """Everything a radiation course costs, derived from the single protocol row."""
+    dose, fractions, src = RADIATION_PROTOCOLS[key]
+    return {"key": key, "dose_gy": dose, "fractions": fractions, "source": src,
+            "per_fraction_gy": dose / fractions, "bed3": radiation_bed3(dose, fractions),
+            "anaesthetic_episodes": fractions,
+            # The window the course is delivered over, which is what an impulse log kill has to be
+            # spread across. Canine courses of this size are given about three times a week, so the
+            # window is the fraction count at that rate rounded up to whole weeks. DIRECTION: a
+            # daily course would deliver the same dose in half the time and so give a HIGHER rate
+            # per day, which makes this the conservative reading of the same protocol.
+            "delivery_days": 7.0 * math.ceil(fractions / 3.0),
+            "why_delivery": "fractions at three a week, rounded up to whole weeks; a daily schedule "
+                            "would raise the rate, so this reading is the conservative one",
+            "why_episodes": "a dog is anaesthetised once per fraction, so the episode count IS the "
+                            "fraction count of the protocol being costed",
+            "pointer": E.SOURCES[src].pointer()}
+
+
+def who_clears(dose_gy: float, fractions: int, logs_needed: float,
+               n: int = 200_000, seed: int = 23) -> dict:
+    """Which dogs a radiation course clears, as a threshold on the dog's own radiosensitivity.
+
+    The sensitivity spread here is MEASURED -- the dose halving viability runs 0.55 to 7.6 Gy across
+    organoids grown from these tumours -- so the answer to "does this clear the tumour" is not one
+    number but a cut on the dog. Reported as the threshold and the share of the measured spread
+    below it, never as an average kill, because an average over a tenfold spread describes no dog.
+    """
+    lo, hi = E.value("radiation.sensitivity_spread")
+    rng = np.random.default_rng(seed)
+    ab = rng.uniform(5.0, 15.0, size=n)
+    d_half = np.exp(rng.uniform(np.log(lo), np.log(hi), size=n))
+    alpha = np.log(2.0) / (d_half + d_half ** 2 / ab)
+    log10_kill = alpha * dose_gy * (1.0 + (dose_gy / fractions) / ab) / np.log(10.0)
+    ok = log10_kill >= logs_needed
+    thresh = float(np.max(d_half[ok])) if ok.any() else float("nan")
+    return {"dose_gy": dose_gy, "fractions": fractions, "logs_needed": logs_needed,
+            "share_cleared": float(ok.mean()),
+            "sensitivity_threshold_gy": thresh,
+            "measured_spread_gy": (lo, hi),
+            "kind": E.Kind.DERIVED.value,
+            "condition": (f"a dog whose tumour halves at or below about {thresh:.1f} Gy is cleared "
+                          f"by this course; above that it is not" if ok.any() else
+                          "no dog in the measured spread is cleared by this course"),
+            "direction": "the share is a property of the measured spread, not a probability about "
+                         "one dog: the dog is on one side of the threshold or the other",
+            "pointer": E.SOURCES["long2026"].pointer()}
 
 
 def radiation_kill(dose_gy: float, fractions: int, n: int = 100_000, seed: int = 17) -> dict:

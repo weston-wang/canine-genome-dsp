@@ -66,6 +66,21 @@ _FAILING: dict[str, tuple[str, str, str]] = {
         "is computed from the trials' own event counts per dog-day, not assumed.",
         "nothing: it is the reason the path has to clear and STOP rather than hold, and it is a "
         "result of the line rather than a gap in it."),
+    "NO PROGRAMME IN THE CATALOGUE CLEARS WHAT EARLY DETECTION LEAVES": (
+        "a verdict, not a missing number, and it is THE answer to the ten-year question",
+        "The screened cohort's tumour is 1.1 cm3 at detection, which at 1e8 to 1e9 cells per cm3 "
+        "is 8.0 to 9.0 log10 of cells. Across 4,500 programmes, the most any of them removes "
+        "inside the days its agents can be given is 1.8 log10. The model is CALIBRATED by that "
+        "same arithmetic: a complete remission in this disease is about 1.4 log10, because the "
+        "smallest mass these trials measure is 0.04 cm3, and 13 of 21 dogs on electrochemotherapy "
+        "had one. So the model reproduces the remissions the record reports and says they stop six "
+        "to eight logs short of the last cell, which is what the 175 to 304 day progression-free "
+        "intervals are measuring.",
+        "an agent with a RADIATION-sized log kill, which no drug in this catalogue has. The "
+        "definitive course clears the primary in a dog whose tumour halves at or below 2.29 Gy, "
+        "53.5% of the MEASURED organoid spread; the addressed alpha emitter at the top of its "
+        "measured lesion-dose range clears 99.7% of it. Both are decidable conditions on the dog, "
+        "not odds, and neither is a measurement that is missing."),
 }
 
 # ---------------------------------------------------------------------------------------------

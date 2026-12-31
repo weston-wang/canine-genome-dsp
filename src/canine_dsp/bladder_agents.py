@@ -409,6 +409,18 @@ _agent("azacitidine", "demethylating agent", T.EXISTS_TODAY, (A.ANTIMETABOLITE,)
        ("azacitidine",), ("marrow",))
 _agent("doxorubicin", "doxorubicin", T.EXISTS_TODAY, (A.TOPO2,), (C.BLOOD_SMALL,), ("doxorubicin",),
        ("marrow", "circulation"))
+_agent("radiation_definitive", "radiation, twenty fractions to 57 Gy", T.EXISTS_TODAY,
+       (A.RADIATION,), (C.FOCAL_BEAM,), (),
+       ("bladder and urethra",),
+       evidence=("radiation.sensitivity_spread",),
+       note="The definitive-intent canine course in this disease, costed as "
+            "bladder_kinetics.RADIATION_PROTOCOLS['definitive']: twenty anaesthetic episodes, BED3 "
+            "111.2 on the late-harm curve, and the log kill of 57 Gy in twenty fractions. It "
+            "carries NO catalogued response, on purpose: no response count is published for this "
+            "course in this disease, and a clearance test needs a log kill, which a response rate "
+            "cannot give. Its late harm is the 16 serious late events in 51 dogs of the series that "
+            "ran it, charged through the dose-response curve rather than as a flat count.")
+
 _agent("excision", "partial removal of the bladder", T.EXISTS_TODAY, (A.EXCISION,), (C.EXCISION,),
        (), ("bladder and urethra", "kidney"),
        note="Rarely possible in this case: the tumour is at the trigone in 22 of 32 screened dogs. "

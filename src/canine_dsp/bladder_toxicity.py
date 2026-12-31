@@ -48,6 +48,32 @@ CLASS_AT_MTD = {"alpha": 1.5, "beta": 5.5, "per_days": 28.0,
                              "used where no count exists in any species, so that an unmeasured "
                              "harm is never cheaper than a measured one"}
 
+# ------------------------------------------------- what period a chargeable count was counted over
+# THE FAULT THIS FIXES. A count of "k serious events in n dogs" is a WHOLE-COURSE proportion: it is
+# what happened to those dogs over however long that trial treated them. Reading it as a per-cycle
+# rate and then compounding it over the programme's own cycles multiplies it by the number of
+# cycles -- on a 180-day course, by about 6.4. That is the mast cell line's fault, where a 3.9%
+# whole-course rate became 22.4% and failed every programme. It runs AGAINST the programme, which
+# is exactly the direction that goes unchallenged, so it is named and fixed here rather than swept.
+#
+# Where the source states a treatment period, the count is read over THAT period, so a programme
+# running the agent longer than the trial did is charged more and one running it shorter is charged
+# less. Where no period is stated, the count is read over the course the programme runs -- the load
+# is then the trial's own proportion with no compounding. The programme caps each agent's course at
+# that agent's own progression anchor (bladder_programme.course_days), so it runs each agent for
+# about as long as its trial did, which is what makes that the right reading rather than a guess.
+EXPOSURE_DAYS: dict[str, tuple[float, str]] = {
+    "cox": (304.0, "case.progression_free_days"),
+    "lapatinib": (193.0, "resistance.lapatinib_pfs_days"),
+    "sorafenib": (175.0, "resistance.sorafenib_pfs_days"),
+    "anti_ccr4": (228.0, "resistance.anti_ccr4_pfs_days"),
+    "vemurafenib": (181.0, "driver.raf_inhibitor_pfi_days"),
+}
+READ_OVER_THE_COURSE = ("no treatment period is stated with this count, so it is read over the "
+                        "course the programme runs the agent for: the load is the trial's own "
+                        "proportion, neither compounded over cycles nor discounted")
+
+
 # How much a halving of dose reduces the hazard, as a probit slope per halving. Swept, not chosen.
 SLOPE_PER_HALVING = (0.5, 2.0)
 
@@ -63,15 +89,23 @@ def _check_organ(organ: str) -> None:
                            f"nothing and the answer comes back unconstrained.")
 
 
-def daily_hazard(agent_key: str, organ: str, n: int = 100_000, seed: int = 23) -> dict:
+def daily_hazard(agent_key: str, organ: str, n: int = 100_000, seed: int = 23,
+                 over_days: float | None = None) -> dict:
     """The posterior daily hazard of a serious event in one organ under one agent, at full dose.
 
     Where the source gives an exposure in dog-days the rate is per day directly. Where it gives
-    only dogs, the count is read over the treatment period the source reports and converted. Where
-    there is no chargeable count at all, the class at its maximum tolerated dose is used and said so.
+    only dogs, the count is read over the treatment period the source reports, or failing that over
+    ``over_days`` -- the course the programme runs. It is NEVER read over a 28-day cycle and then
+    compounded, which would multiply a whole-course count by the number of cycles. Where there is
+    no chargeable count at all, the class at its maximum tolerated dose is used and said so; that
+    anchor IS a per-cycle rate (one event in six dogs per cycle of a 3+3), so it alone compounds.
     """
     _check_organ(organ)
     rng = np.random.default_rng(seed)
+    stated = EXPOSURE_DAYS.get(agent_key)
+    period = stated[0] if stated else (over_days if over_days else CLASS_AT_MTD["per_days"])
+    why = (f"read over the {period:.0f} days of treatment the source reports "
+           f"({stated[1]})" if stated else READ_OVER_THE_COURSE)
     if agent_key not in G.AGENTS and agent_key not in G.HARM_ONLY_AGENTS:
         raise KeyError(f"{agent_key!r} is not an agent of the bladder catalogue; a load cannot be "
                        f"charged for a name nothing carries")
@@ -90,21 +124,21 @@ def daily_hazard(agent_key: str, organ: str, n: int = 100_000, seed: int = 23) -
                     "median": float(np.median(draws)), "p90": float(np.quantile(draws, 0.90)),
                     "rule_of_three_per_day": bound, "events": events, "dog_days": dog_days,
                     "kind": E.Kind.DERIVED.value, "basis": basis}
-        per_cycle = rng.beta(events + 0.5, dogs - events + 0.5, size=n)
-        draws = -np.log(np.clip(1.0 - per_cycle, 1e-12, 1.0)) / CLASS_AT_MTD["per_days"]
+        whole = rng.beta(events + 0.5, dogs - events + 0.5, size=n)
+        draws = -np.log(np.clip(1.0 - whole, 1e-12, 1.0)) / period
         return {"agent": agent_key, "organ": organ, "draws": draws,
                 "median": float(np.median(draws)), "p90": float(np.quantile(draws, 0.90)),
-                "events": events, "dogs": dogs, "kind": E.Kind.DERIVED.value,
-                "basis": f"{events} serious events in {dogs} dogs, read over a 28-day cycle because "
-                         f"the source gives no exposure in dog-days"}
+                "events": events, "dogs": dogs, "over_days": period,
+                "kind": E.Kind.DERIVED.value,
+                "basis": f"{events} serious events in {dogs} dogs, a whole-course proportion {why}"}
     ceiling = G.any_grade_ceiling(agent_key, organ) if agent_key != "radiation" else None
     if ceiling is not None:
         events, dogs, dog_days = ceiling
         if dog_days:
             draws = rng.gamma(events + 0.5, 1.0 / dog_days, size=n)
         else:
-            per_cycle = rng.beta(events + 0.5, dogs - events + 0.5, size=n)
-            draws = -np.log(np.clip(1.0 - per_cycle, 1e-12, 1.0)) / CLASS_AT_MTD["per_days"]
+            whole = rng.beta(events + 0.5, dogs - events + 0.5, size=n)
+            draws = -np.log(np.clip(1.0 - whole, 1e-12, 1.0)) / period
         return {"agent": agent_key, "organ": organ, "draws": draws,
                 "median": float(np.median(draws)), "p90": float(np.quantile(draws, 0.90)),
                 "events": events, "dogs": dogs, "kind": E.Kind.TRANSFERRED.value,
@@ -134,10 +168,30 @@ def at_reduced_dose(hazard: np.ndarray, dose_fraction: float, rng: np.random.Gen
     return stats.norm.cdf(z) / CLASS_AT_MTD["per_days"]
 
 
+# Which radiation course each radiation agent is costed as. The late harm of a radiation course is
+# a DOSE-RESPONSE measured across six canine series and 126 dogs, so charging it as a class
+# assumption throws away the one organ in this budget whose harm is best measured -- and it ran
+# AGAINST the agent that decides this line's verdict, which is the direction that goes unchallenged.
+RADIATION_AGENTS = {"radiation": "hypofractionated", "radiation_definitive": "definitive"}
+
+
 def whole_course_load(agent_key: str, organ: str, days: float, dose_fraction: float = 1.0,
                       n: int = 100_000, seed: int = 23) -> dict:
     """The chance of at least one serious event in this organ over the whole exposure."""
-    h = daily_hazard(agent_key, organ, n, seed)
+    if agent_key in RADIATION_AGENTS:
+        from . import bladder_kinetics as _K
+        rp = _K.the_radiation_protocol(RADIATION_AGENTS[agent_key])
+        # Dose is cut by delivering fewer fractions of the same size, so the BED falls with it.
+        bed = _K.radiation_bed3(rp["dose_gy"] * dose_fraction,
+                                max(1, int(round(rp["fractions"] * dose_fraction))))
+        lh = radiation_late_harm(bed, n=n, seed=seed)
+        return {"agent": agent_key, "organ": organ, "days": days,
+                "dose_fraction": dose_fraction, "median": lh["median"], "p90": lh["p90"],
+                "draws": lh["draws"], "kind": E.Kind.DERIVED.value,
+                "basis": f"the measured late-harm dose-response of a canine course at BED3 "
+                         f"{bed:.1f} Gy, fitted across six series and 126 dogs; a whole-course "
+                         f"probability, so it is NOT compounded over cycles"}
+    h = daily_hazard(agent_key, organ, n, seed, over_days=days)
     rng = np.random.default_rng(seed + 1)
     rate = at_reduced_dose(h["draws"], dose_fraction, rng)
     load = 1.0 - np.exp(-rate * days)

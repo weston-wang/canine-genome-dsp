@@ -7,165 +7,141 @@ every way the tumour can get away has an answer.*
 
 The disease is called by its organ here, not by its name, throughout this line.
 
+**This replaces an earlier version of this report. Two of its headline claims were wrong, and the
+work of correcting them turned up something more important than either.** What changed is set out at
+the end, under "What we got wrong and how".
+
 ---
 
 ## The short version
 
-We can close **344 of the 374 ways this tumour can get away**, using **four drugs that a vet can
-prescribe today**, and the dog is **better off than under the best current care at every point from
-one month to ten years**, with the side-effect burden at **less than half** of what the project
-allows itself to spend.
+There are two different questions here, and the first version of this report answered only the first
+one.
 
-What is left open is **two things, not thirty**. The thirty open squares are those two things
-appearing at every site in the body:
+**Question one: can every escape route be covered?** Mostly, yes. **393 of 425 ways the tumour can
+get away are closed**, using **five treatments that exist today** — a COX inhibitor, three drugs a
+specialist can prescribe, and a full course of radiation. The dog is better off than under the best
+current care at **every point** from one month to ten years, and the side-effect burden sits at
+**0.146** against the 0.33 the project allows itself to spend.
 
-**1. A blood supply the tumour builds another way.** One of the drugs works by cutting the signal
-that tells the tumour to grow vessels. A tumour can grow a supply that does not need that signal.
-The things that beat it — radiation, blocking the tumour's artery, zapping it with electricity — are
-all **local** treatments, and for this particular dog they cost more than they give (see below).
+**Question two: is the tumour gone when the treatment stops?** No. And this is the one that decides
+the ten-year question.
 
-**2. Cells that are asleep.** Almost every cancer drug kills a cell while it is dividing. A cell that
-stops dividing is simply not there to be killed, and then wakes up later. This is the hard one, and
-it is the reason this report does not say "closed".
+Here is why the two come apart. "Covering a route" means some treatment is beating the tumour's
+growth **while it is being given**. But no treatment here can be given for ten years — the
+side-effect budget runs out long before that, which this line established months ago. So the course
+has to finish. And when it finishes, what matters is not whether the drugs were winning; it is
+whether anything is left.
 
-## The part of this that is balanced on a knife edge
+## How much there is to kill, and how much we can kill
 
-Every number for how fast a drug shrinks this tumour was measured **in the bladder**, because that
-is where the tumours in the trials were. When the model credits the same drug with the same effect
-on a deposit in the lung or a bone, it is crediting an effect in a place nobody measured.
+A tumour found by screening, before it causes a single symptom, is **1.1 cubic centimetres**. That
+sounds like nothing. It is about **one hundred million to one billion cells**.
 
-Half of that is measured and half is not. That the drug **arrives** at those places is measured — a
-scan with a tracer lit up the deposits in the lymph nodes and the lung, and one antibody put both
-bladder and prostate tumours into remission. What is not measured is whether a deposit **responds**
-the way the primary does. No trial in this disease reports it.
+Across **4,500 different combinations** of these treatments at different doses, **684 pass both hard
+tests** — side effects inside budget, and the dog ahead of current care. **Not one of them gets rid
+of the tumour.** The best any of them manages is to remove **about 1.8 "logs"**: that is, to cut the
+tumour to roughly one sixtieth of what it was. The job is about **eight logs**. We are short by a
+factor of a hundred million.
 
-So we recomputed the whole thing giving the distant sites only **half** the credit. The result
-splits perfectly in two:
+## The check that makes this worth believing
 
-* **the seven sites in and around the bladder stay closed** — 23 to 25 of 27 routes, barely moved;
-* **every distant site goes to zero closed.**
+A model that said these treatments barely work would be wrong, and we would know it, because the
+record says otherwise: on electrical poration, **13 of 21 dogs had their tumour disappear** on the
+scan. So the model has to produce those disappearances, or it is wrong.
 
-The reason is plain once you see the numbers: the best drug that travels in the blood shrinks the
-tumour at 0.0095 a day against a tumour that grows at 0.0097 a day. It is winning by less than two
-per cent. Anything that discounts it tips it over.
+It does — and the reason is the same arithmetic. The smallest lump these studies can see on an
+ultrasound is about **0.04 cubic centimetres**. Getting from 1.1 down to 0.04 is **1.4 logs**. That
+is what "complete remission" means in this disease: not the tumour gone, but the tumour too small to
+find. Our programmes deliver between 0.6 and 1.8 logs, which is exactly that.
 
-That is the real shape of the answer. **The local disease is closed with a wide margin. The distant
-disease is closed by an eyelash, on a number borrowed from the primary.** It is why the addressed
-radioactive drug below matters so much: it is the only thing in sight that would give the distant
-sites a margin instead of an eyelash.
+So the model reproduces every complete remission the literature reports, **and says each one is still
+six and a half logs away from the last cell**. That is not a pessimistic assumption. It is why those
+dogs relapsed, and the relapse times are already in our records: the tumour came back after 175 to
+304 days in every arm we have.
 
-## What it would take to close the asleep-cell problem, as a number
+## What would actually clear it, and for which dog
 
-We did not stop at "we would need something that kills a resting cell". We worked out **how hard it
-would have to hit**, and then went and looked for what has actually been measured.
+Nothing with a drug-sized effect clears eight logs. Radiation-sized effects do.
 
-To kill a resting cell you need something that does not care whether the cell is dividing.
-Radiation is the obvious one — it breaks both strands of the DNA whatever the cell is doing — but
-you cannot aim a radiation beam at a deposit in the lung, the liver and the bone all at once, for
-months. Unless you **send the radiation in the bloodstream with an address on it**, so the tumour
-collects it itself.
+And here the answer is not an average, it is a **cut between dogs**. Tumour samples grown from these
+cancers differ more than tenfold in how much radiation it takes to kill half the cells. So:
 
-Three separate pieces of that already exist, and none of them is a guess:
+| what it would take | clears the tumour in | the dog it works for |
+|---|---|---|
+| a short radiation course (27 Gy, 10 sessions) | about 28% of dogs | the more sensitive quarter |
+| **a full radiation course (57 Gy, 20 sessions)** | **about 54% of dogs** | roughly the sensitive half |
+| **an addressed radioactive drug, at the stronger doses measured** | **about 99.7% of dogs** | nearly all of them |
 
-* **The address.** The folate receptor is on these tumours in dogs, and a scan with a folate tracer
-  lit up not only the bladder tumour but its deposits in the lymph nodes and the lung. That is the
-  address confirmed in the exact places we need it.
-* **The delivery.** Folate-addressed drugs have twice been given to dogs with this very disease, so
-  the dose, the schedule and the organ that limits it are known **in this species**.
-* **The payload.** An alpha particle on that same address wiped out tumours by breaking both DNA
-  strands, which is the one kill a sleeping cell cannot sidestep.
+That last line is the important one. It is not a guess: those doses were **measured, deposit by
+deposit**, in people with tumour deposits of this size class — between 8 and 58 units of dose from a
+single cycle. The addressing has been confirmed in dogs, in exactly these tumours, by scan. The
+drug class has already been given to dogs with this disease.
 
-So the question becomes: **how much radiation would such a thing have to put into a deposit?** Our
-answer, with every assumption set to its worst — the least sensitive tumour any dog's tissue showed,
-the weakest end of what an alpha particle does, the slowest schedule, the fastest-growing tumour the
-data allow — is **9.4 Gy per course**. At a typical sensitivity it is **1.9 Gy**.
+So the honest statement of where this line stands is: **for roughly half of these dogs, a full
+radiation course to the bladder could clear the primary tumour today. For the other half, nothing
+that exists today clears it, and the thing that would is an addressed radioactive drug at the upper
+end of a dose range that has already been measured in people.**
 
-And that number has been **measured**, deposit by deposit, in people given an addressed radioactive
-drug: **8.3 to 58.2 Gy from a single cycle**, in deposits of the same small size as the ones here.
-Even the worst case clears our worst-case requirement, in one cycle out of several.
+A share here is not a bet about your dog. It is a statement about which side of a measured line your
+dog's tumour falls on.
 
-That is not a promise. It is a transfer from a different address, a different particle and a
-different species, and we have written down which way each of those differences pushes — including
-the one that pushes against us, which is that a dog's own white cells carry the folate receptor, so
-the bone marrow will take a bigger share of the dose in a dog than in a person. What it **is** is a
-quantity with a measurement behind it, in the compartment that actually matters, rather than a hope.
+## What is still open
 
-## The thing the audit caught
+32 squares, over six routes rather than the two the first version claimed:
 
-Partway through, we re-checked the list of escape routes the other way round. Instead of asking
-"what are the known ways treatment fails", we asked **"what are all the ways a tumour cell can be
-killed, and does our list have an answer to each one"**.
+* **A blood supply built another way** (7 sites), and **cells that are asleep** (7 sites) — the two
+  from before.
+* **Cells that shrug off radiation** (2 sites), **cells that change type** (7 sites), and
+  **cells that have switched off their own suicide mechanism** (2 sites) — these are radiation's own
+  escapes, and they arrived with the radiation course. A treatment does not only close routes; it
+  brings its own.
 
-That found a hole, and it was a serious one: **nothing in the list opposed the natural killer cell**
-— an immune cell that kills without needing to recognise anything specific, and without needing the
-target to be dividing. The list had been built from the literature of a different kind of immune
-therapy, so the gap was invisible from the direction we had been looking. The same gap had already
-turned up on two other diseases in this project, found the same way.
+The first version listed two routes because the list had been **written down** rather than computed,
+for a plan that had no radiation in it. It is now computed from the ledger every time.
 
-Why it mattered: if a killing mechanism is in the model with **nothing** standing against it, the
-model quietly credits it with always working. Three routes went in to fix it, all with evidence
-behind them:
+## What we got wrong and how
 
-* the tumour shows too few of the "stress flags" that switch such a killer on — measured in canine
-  tumour tissue;
-* the tumour carries a "don't eat me" sign that stops macrophages eating it — the canine version of
-  that sign is known to work, and the canine molecule that blocks it has been made;
-* those stress flags get cut off the surface and float away as decoys, which blunts the killer twice
-  over — documented in human tumours, and carried precisely **because it counts against us**.
+Three faults were raised against this line from the other disease lines in the project. All three
+were real here, and finding them turned up a fourth.
 
-And two treatments came out of the same audit. Expanded natural killer cells **have already been
-given to live dogs**, by two independent groups, with no serious side effect; in another canine
-tumour, 5 of 10 dogs were free of spread six months later and one lived nearly eighteen months.
-Blocking the "don't eat me" sign cured every mouse carrying canine tumour in the study that made the
-canine molecule.
+**We charged side effects as though they repeated every month.** A study reporting "no serious
+events in 55 dogs" was read as a monthly rate and then multiplied up over the whole course — about
+six and a half times over. Thirteen of our sixteen treatments were charged that way. The one that
+mattered most fell from 0.146 to 0.019.
 
-We deliberately did **not** write a kill rate for either of them into the catalogue. On another
-disease in this project, an assumed rate instantly became the best answer to ten of eleven escape
-routes and pushed every measured number out of the way. So their effect is swept over a range
-instead, and reported as a sweep: the range clears the growth rate in 56% of itself. That is an
-honest "maybe", not a closure, and the single thing that decides it is named — how many killer cells
-end up inside a deposit per tumour cell, which nobody has measured in any species.
+**We costed one treatment as four different courses at once.** The response data came from a
+ten-session course; the killing power was computed for a six-session one; the long-term harm was read
+off a twelve-session one; and we charged the dog for **twenty** anaesthetics. A dog goes under
+anaesthetic **once per session**. We also did not reduce the anaesthetics when we reduced the dose,
+so a half course paid for a full course's anaesthetic risk.
 
-## Why radiation is not in the recommended plan
+**And we charged radiation a generic placeholder for its side effects** — a stand-in used when
+nothing is measured — when radiation has the **best-measured** side-effect profile of anything in
+this whole model: six canine studies, 126 dogs, with the risk rising measurably with dose.
 
-Radiation is by far the strongest thing in the catalogue: it shrinks this tumour about ten times
-faster than it grows. Adding it at half dose closes 14 more of the 30 open squares, and it stays
-**within** the side-effect budget.
+Two of those three errors ran **against** radiation, which is the direction nobody questions, because
+it only ever makes a treatment look worse. Put right, **radiation belongs in the plan**, and the
+first version's reason for leaving it out — that the early cost of anaesthetics and scarring
+outweighed the later benefit — was an artefact of our own arithmetic.
 
-It is still left out, and the reason is worth understanding, because it is not the usual one.
-Radiation is not too toxic here; it is **too slow to pay off**. The anaesthetics and the risk of
-scarring the urethra are paid in the first few months, while the benefit of better local control
-arrives later. Scored across the **whole** survival curve, a dog on the radiation plan is slightly
-behind a dog on the best current care at around six months, and only pulls ahead afterwards. If we
-had scored it at one late time point — which is how this is usually reported — it would have looked
-better than standard care, and we would have recommended it.
-
-For a dog whose tumour is **already blocking the outflow**, that calculation flips, because there
-the early cost buys immediate relief rather than only future control. Radiation is recorded as a
-real option for that dog, and not for the screened one.
+**We checked whether the operation was being paid for twice.** It was not: this tumour sits where it
+cannot be removed, so no operation is in the plan and none contributes any benefit in the model.
 
 ## What we will not pretend about
 
-Four things are genuinely open, and they are the four that the audit function returns when it is
-asked. Nothing else should be presented as open, and in particular "nobody has given this to a dog
-with this tumour" is not one of them — the standard for this project is real data **or a sound
-model**, and a transfer that is written down and directed counts.
-
-1. **The brain, the coverings of the brain, and the eye.** Three sites are marked *not reachable* —
-   not closed, and not open either. That mark rests on there being **no measurement at all** of any
-   of these drugs reaching those places, in this disease, in any species. The one number that exists
-   is a ratio from mice with their drug pumps deleted, which says the drug is pushed out of a normal
-   brain and says nothing about the level inside a deposit.
-2. **A dependency on a nutrient.** A cell can learn to live without a signalling pathway; it cannot
-   learn to live without a building block it is unable to make. Nothing of that kind has been
-   measured in this tumour in a dog. It is the most valuable thing on this list and it is recorded as
-   unassessed, not dismissed.
-3. **Differentiation** — pushing the cell to grow up and stop dividing. Untested here in any species.
-4. **No plan can run for ten years.** Every drug with measurable exposure breaks the one-in-three
-   side-effect budget somewhere across ten years. That is not a missing number; it is a result, and
-   it is why the plan has to **clear the tumour and stop**, rather than hold it forever.
-
-One more honest caveat, because it changes the answer: **the plan assumes the drugs add up**. If each
-drug only contributed on its own and the best one on each route carried it alone, 186 squares would
-be open instead of 8. The plan needs the four drugs to be worth meaningfully more together than the
-strongest of them alone, and that assumption is stated rather than buried.
+* **Nothing here clears the tumour.** Every "closed" square in this report means a treatment is
+  winning while it is being given, and the treatments stop.
+* **The side-effect budget, not the drugs, is what forces them to stop.** A full radiation course
+  sits at 0.336 against a 0.33 limit, so even that cannot simply be pushed harder.
+* **Every drug effect here was measured in the bladder and then credited everywhere.** That the drug
+  reaches a deposit in a lung or a bone is measured; that the deposit shrinks the way the bladder
+  tumour does is reported by no study in this disease. Radiation is the exception, and it matters:
+  its effect is computed from the **dose**, and the same dose kills the same share of cells wherever
+  it is aimed. On the drugs alone, every distant site falls apart the moment you discount that
+  transfer by half; with radiation carrying them, it costs 34 squares instead of 178.
+* **The brain, the coverings of the brain, and the eye** have no measured drug concentration behind
+  them, and are listed as open rather than closed.
+* **Two whole kinds of weakness have not been assessed at all** on this line: a metabolic dependency,
+  and forcing the cells to grow up and stop dividing. The first of those is the biggest unexplored
+  thing here.

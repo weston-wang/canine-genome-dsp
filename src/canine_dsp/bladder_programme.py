@@ -22,6 +22,7 @@ Three things happen here.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from itertools import combinations
 
 import numpy as np
@@ -29,6 +30,7 @@ from scipy import stats
 
 from . import bladder_agents as G
 from . import bladder_closure as C
+from . import bladder_escapes as X
 from . import bladder_evidence as E
 from . import bladder_kinetics as K
 from . import bladder_net_survival as N
@@ -143,24 +145,58 @@ DEFAULT_DAYS = {"nk_transfer": 120.0, "sirpa_fc": 180.0, "cox": 365.0, "lapatini
                 "vinblastine": 120.0, "gemcitabine": 120.0, "chlorambucil": 180.0,
                 "mitoxantrone": 120.0, "carboplatin": 120.0, "doxorubicin": 90.0,
                 "azacitidine": 120.0, "folate_vinblastine": 120.0, "folate_tubulysin": 120.0,
-                "radiation": 28.0, "tace": 84.0, "electrochemotherapy": 60.0,
+                "radiation": K.the_radiation_protocol()["delivery_days"],
+                "radiation_definitive": K.the_radiation_protocol("definitive")["delivery_days"],
+                "tace": 84.0, "electrochemotherapy": 60.0,
                 "intravesical_mitomycin": 180.0, "egf_toxin": 60.0,
                 "her2_conjugate": 180.0, "nectin4_conjugate": 180.0, "anti_pdl1": 180.0}
 
-EPISODES_OF = {"radiation": ("anaesthetic, healthy dog", 20),
+# An episode count is read from the protocol being costed, never from "a course". Radiation's is
+# the fraction count, because the dog is anaesthetised once per fraction.
+EPISODES_OF = {"radiation": ("anaesthetic, healthy dog",
+                             K.the_radiation_protocol()["anaesthetic_episodes"]),
+               "radiation_definitive": ("anaesthetic, healthy dog",
+                                       K.the_radiation_protocol("definitive")["anaesthetic_episodes"]),
                "tace": ("arterial session", 3),
                "electrochemotherapy": ("poration session", 3),
                "intravesical_mitomycin": ("anaesthetic, healthy dog", 6),
                "egf_toxin": ("anaesthetic, healthy dog", 4)}
 
 
+def _radiation_bed3(programme) -> float:
+    """The late-harm dose of whichever radiation course the programme contains, 0 if none.
+
+    Two courses are carried as separate agents on purpose: the shorter one has a measured RESPONSE
+    in this disease and no late events in its own 13 dogs, the longer one has a measured LATE-HARM
+    series of 16 in 51 and no published response. Unifying them would have to borrow one half from
+    each, which is how a kill came to be credited for a bigger course than the harm was charged for.
+    """
+    best = 0.0
+    for key, frac in programme.items():
+        if key == "radiation":
+            best = max(best, K.the_radiation_protocol()["bed3"] * float(frac))
+        elif key == "radiation_definitive":
+            best = max(best, K.the_radiation_protocol("definitive")["bed3"] * float(frac))
+    return best
+
+
 def _episodes(programme) -> dict[str, tuple[int, float]]:
+    """How many procedural episodes a programme contains, at the doses it is run at.
+
+    A reduced dose buys fewer episodes, not gentler ones: a half-dose radiation course is five
+    fractions of the same size rather than ten of half the size, and half the sessions of an
+    arterial or poration course rather than half-strength sessions. So the count scales with the
+    dose fraction and rounds UP, and never below one, because a programme that contains a procedure
+    at all pays for at least one of it. Ignoring the dose here would charge a half-dose course the
+    whole course's anaesthetic mortality.
+    """
     out: dict[str, tuple[int, float]] = {}
-    for key in programme:
+    for key, frac in programme.items():
         if key in EPISODES_OF:
             name, count = EPISODES_OF[key]
+            scaled = max(1, math.ceil(count * float(frac)))
             have = out.get(name, (0, 0.0))
-            out[name] = (have[0] + count, 0.0)
+            out[name] = (have[0] + scaled, 0.0)
     return out
 
 
@@ -196,8 +232,16 @@ def course_days(programme: dict[str, float]) -> dict[str, float]:
     """
     out = {}
     for k in programme:
-        days = DEFAULT_DAYS[k]
         anchor = K.OUTCOME_ANCHOR_DAYS.get(k)
+        if k in DEFAULT_DAYS:
+            days = DEFAULT_DAYS[k]
+        elif anchor:
+            days = float(E.value(anchor))
+        else:
+            raise KeyError(
+                f"{k!r} has no course length and no progression anchor. A missing duration is "
+                f"raised rather than defaulted, because a default would silently decide both the "
+                f"kill credited and the toxicity charged for this agent.")
         if anchor:
             days = min(days, float(E.value(anchor)))
         out[k] = days
@@ -209,17 +253,26 @@ def score(programme: dict[str, float], cache: dict, q: float = C.WINNER_TAKES_AL
     """Both gates and the conjunction, for one programme. A programme must pass BOTH."""
     st = C.State(S.Sex.MALE, True, True, False, True, True)
     table = C.conjunction(programme, st, cache=cache, q=q)
-    tox = TOX.survives(programme, days=course_days(programme), n=n)
+    days = course_days(programme)
+    tox = TOX.survives(programme, days=days, n=n)
+    # The THIRD gate. Closing a cell says an agent beats growth while it is given; clearing says the
+    # burden early detection leaves is gone before the course stops. A ten-year question is the
+    # second one, and the two come apart as soon as a kill is bounded by the days it is given.
+    clear = C.clears_the_burden(programme, st, days, cache=cache, q=q)
     closed_share = table["closed"] / max(1, table["closed"] + table["open"])
     curve = N.survival_curve(local_control=min(0.95, closed_share),
                              systemic_control=min(0.95, closed_share * 0.8),
                              episodes=_episodes(programme),
-                             stricture_risk=(TOX.radiation_late_harm(103.4, n=2000)["median"]
-                                             if "radiation" in programme else 0.0),
+                             stricture_risk=(TOX.radiation_late_harm(_rb, n=2000)["median"]
+                                             if (_rb := _radiation_bed3(programme)) else 0.0),
                              obstruction_relief=0.8, n=n)
     return {"programme": programme, "open": table["open"], "closed": table["closed"],
             "survives": tox["survives_at_the_90th"], "worst_organ": tox["worst_organ"],
             "worst_p90": tox["worst_p90"], "ahead_everywhere": curve["ahead_everywhere"],
+            "logs_removed": clear["best_cell_logs_removed"],
+            "logs_needed": (clear["logs_needed_low"], clear["logs_needed_high"]),
+            "clears_at_the_low_burden": clear["cells_that_clear_at_the_low_burden"],
+            "clears_at_the_high_burden": clear["cells_that_clear_at_the_high_burden"],
             "worst_curve_point": curve["worst_point_days"], "worst_net": curve["worst_net"],
             "tier_mix": G.tier_mix(tuple(programme)),
             "passes_both_gates": tox["survives_at_the_90th"] and curve["ahead_everywhere"]}
@@ -422,29 +475,55 @@ def search_greedy(cache: dict | None = None, steps: tuple[float, ...] = (1.0, 0.
 # Every agent in it exists today. It is recorded here so the verdict is a stored CHOICE whose
 # properties are recomputed, never a stored RESULT.
 # =================================================================================================
-REPORTED_PROGRAMME = {"cox": 0.75, "sorafenib": 0.75, "lapatinib": 1.0, "anti_ccr4": 1.0}
+REPORTED_PROGRAMME = {"cox": 1.0, "sorafenib": 0.75, "lapatinib": 0.75, "anti_ccr4": 0.75,
+                      "radiation_definitive": 0.75}
 
 WHAT_THE_GATES_COST = {
-    "radiation at half dose would close 14 more cells": {
-        "closed_with_it": 358, "open_with_it": 16,
-        "worst_organ": "bladder and urethra", "worst_p90": 0.179,
-        "why_it_is_not_in_the_programme": "it passes the ORGAN BUDGET and fails NET SURVIVAL: it is "
-            "behind standard care at day 180 by about 0.7 of a percentage point, because the "
-            "anaesthetic episodes and the stricture risk are paid in the first months while the "
-            "local control accrues later. Scored only at one late time point it would look better "
-            "than standard care, which is why the gate is on the whole curve.",
-        "status": "a real option for a dog whose tumour is already obstructing, where the early "
-                  "cost buys relief rather than only control; it is not part of the programme "
-                  "reported for the screened dog."},
+    "the radiation course is IN the programme, and the exclusion before it was an artefact": {
+        "what_was_reported": "radiation closes 14 more cells, passes the organ budget, and fails "
+                             "net survival by about 0.7 of a point at day 180",
+        "why_that_was_wrong": "three costings of the same agent disagreed. The anaesthetic count "
+            "was twenty where the protocol being costed has ten, and it did not fall when the dose "
+            "was cut, so a half-dose course paid a full course's anaesthetic mortality. The late "
+            "harm was read at the dose of a twelve-fraction course, 0.271 at the 90th percentile "
+            "against 0.049 for the course actually costed. And the organ budget charged radiation "
+            "the CLASS ASSUMPTION, 0.43, while this agent has the best-measured harm in the whole "
+            "budget: a dose-response across six canine series and 126 dogs.",
+        "the_corrected_answer": "a definitive course at three-quarters dose is inside the organ "
+            "budget at 0.146, ahead of standard care at every point on the curve, and closes 393 of "
+            "425 cells. Two of the three errors ran AGAINST the agent, which is the direction that "
+            "goes unchallenged.",
+        "what_still_conditions_it": "the stricture risk of a FULL definitive course is 0.336 at the "
+            "90th percentile, just over the 0.33 budget, so the dose is not free to rise."},
+    "a dog already obstructing is a different calculation": {
+        "why": "the early cost of an anaesthetic course buys relief as well as control in a dog "
+               "whose urethra is closing, so the same programme is scored against a different "
+               "comparator. Conditioned on the dog, not averaged over a cohort."},
 }
 
-THE_TWO_ROUTES_LEFT_OPEN = {
-    "A5": "a blood supply that does not depend on the signal being blocked. Closed only by the "
-          "local agents (radiation, embolisation, poration), which the gates exclude for this dog.",
-    "B5": "cells that are not dividing. The corner: see bladder_corner, where the condition is "
-          "stated as a dose an addressed radionuclide must deposit, with two antigen-independent "
-          "killers as the exists-today partners.",
-}
+def the_routes_left_open(programme: dict[str, float] | None = None, n: int = 2_000) -> dict:
+    """Which routes are still open, COMPUTED from the ledger rather than stored beside it.
+
+    This replaces a stored pair ("A5 and B5 at every site"), which stopped being true the moment the
+    radiation course entered the programme: a course brings its own escapes with it, and a list
+    written for a drug-only programme cannot see them. The spleen line's rule -- a fix lands where
+    the defect was found, not where the figure travelled -- is why this is a function.
+    """
+    programme = REPORTED_PROGRAMME if programme is None else programme
+    st = C.State(S.Sex.MALE, True, True, False, True, True)
+    t = C.conjunction(programme, st, cache=_kills_with_transfers(), q=1.0)
+    per_route: dict[str, list[str]] = {}
+    for (route, site), mark in t["marks"].items():
+        if mark == C.OPEN:
+            per_route.setdefault(route, []).append(site)
+    rows = {r: {"name": X.ROUTES[r].name, "sites": sorted(v), "count": len(v)}
+            for r, v in sorted(per_route.items())}
+    return {"programme": dict(programme), "open_cells": t["open"],
+            "scored_cells": t["closed"] + t["open"], "closed": t["closed"],
+            "routes": rows,
+            "note": "the count of scored cells moves with the programme, because a class that is "
+                    "not in the programme is NOT APPLICABLE rather than closed. Compare the share "
+                    "and the routes, never a bare closed-cell count across two programmes."}
 
 
 def the_reported_programme(n: int = 4_000) -> dict:
@@ -453,7 +532,7 @@ def the_reported_programme(n: int = 4_000) -> dict:
     s = score(REPORTED_PROGRAMME, cache, q=1.0, n=n)
     return {"programme": REPORTED_PROGRAMME, "tier_mix": s["tier_mix"],
             "closed": s["closed"], "open": s["open"],
-            "routes_left_open": sorted(THE_TWO_ROUTES_LEFT_OPEN),
+            "routes_left_open": sorted(the_routes_left_open(REPORTED_PROGRAMME)["routes"]),
             "worst_organ": s["worst_organ"], "worst_p90": round(s["worst_p90"], 3),
             "budget": TOX.BUDGET,
             "ahead_of_standard_care_everywhere": s["ahead_everywhere"],
