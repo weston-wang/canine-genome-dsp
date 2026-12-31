@@ -38,3 +38,21 @@ def test_clearing_is_gated_on_the_endpoint_and_defaults_to_refused():
     assert "not an assay this line has to commission" in a["what_would_restore_it"]
     assert we.PERMITTED_FOR_CLEARING and not (
         we.PERMITTED_FOR_CLEARING & set(we.FORBIDDEN_FOR_CLEARING))
+
+
+def test_the_two_published_shares_are_built_the_same_way_and_the_decision_survives():
+    """From the mast cell line. ASSERTS WHY THE VERDICT HOLDS, not the numbers: the test does not pin
+    either share, it pins that they are computed by ONE function and that the ordering Wes decided on
+    survives recomputation."""
+    from canine_dsp.core import chosen_programme as cp
+
+    r = cp.recomputed_survivable_share(n=800)
+    assert r["the_decision_is_unchanged"], (
+        "Wes chose confidence over margin; if recomputation ever reversed the ordering the choice "
+        "would have to go back to him rather than be quietly carried")
+    assert r["gap_recomputed"] > r["gap_as_stored"], (
+        "the gap widens on recomputation, so the decision is more right than the record said")
+    assert r["chosen_recomputed"] < r["chosen_stored"], (
+        "both stored literals predate two corrections and are too kind; if this ever flips, the "
+        "stored pair has been edited and the note in this module is wrong")
+    assert "STORED RECORD GRADED AGAINST ITSELF" in r["what_was_wrong_with_the_pair"]

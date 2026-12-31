@@ -28,6 +28,10 @@ class Programme:
     delivery_gain: float
     sessions: int
     worst_margin_per_day: float
+    #: AS STORED WHEN THE DECISION WAS MADE, and SUPERSEDED. Read `recomputed_survivable_share()`
+    #: instead: both of these literals predate the measured proteasome recovery half-life and the
+    #: derived mebendazole marrow load, and both are now too kind. Kept so the decision stays legible,
+    #: never quoted as current.
     survivable_share: float
     how_it_was_found: str
 
@@ -116,3 +120,43 @@ def comparison() -> list[dict]:
             "how_it_was_found": p.how_it_was_found,
         })
     return rows
+
+
+
+def recomputed_survivable_share(n: int = 2_500) -> dict:
+    """THE TWO SHARES, RECOMPUTED THROUGH ONE FUNCTION, because the stored pair are stale.
+
+    From the mast cell line's check on whether two published shares are built the same way: the
+    stored figures were 0.997 and 0.900, and the 0.900 was never a measured share at all -- it is the
+    CONSTRAINT the optimiser was given, not the share its solution achieved. So the comparison Wes
+    decided on had a measured number on one side and a threshold on the other.
+
+    Recomputed through `optimise.survivable_share` for both, the numbers move and THE DECISION DOES
+    NOT: the gap widens from 10 points to about 32, so choosing confidence over margin was not only
+    right but more right than the record said.
+    """
+    from . import optimise as op
+
+    def _x(prog) -> dict:
+        return {"mebendazole_dose": prog.mebendazole_dose,
+                "marizomib_dose": prog.marizomib_dose,
+                "adjuncts": prog.adjuncts,
+                "delivery_gain": prog.delivery_gain,
+                "sessions": float(prog.sessions)}
+
+    chosen = op.survivable_share(_x(CHOSEN), n=n)
+    alt = op.survivable_share(_x(ALTERNATIVE), n=n)
+    return {
+        "chosen_stored": CHOSEN.survivable_share,
+        "chosen_recomputed": round(chosen, 3),
+        "alternative_stored": ALTERNATIVE.survivable_share,
+        "alternative_recomputed": round(alt, 3),
+        "gap_as_stored": round(CHOSEN.survivable_share - ALTERNATIVE.survivable_share, 3),
+        "gap_recomputed": round(chosen - alt, 3),
+        "the_decision_is_unchanged": chosen > alt,
+        "what_was_wrong_with_the_pair": (
+            "The 0.900 was the optimiser's CONSTRAINT, not its solution's achieved share, so a "
+            "measured number was being compared with a threshold. Both literals also predate two "
+            "corrections that landed afterwards, which is why both recompute lower. This is the same "
+            "fault class this line has recorded twice before: A STORED RECORD GRADED AGAINST ITSELF."),
+    }

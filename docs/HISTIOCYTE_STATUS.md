@@ -5492,3 +5492,25 @@ share: both present as "the share of drawn worlds in which the programme is acce
 answer different questions, which is why this line reports closure only as closes AND survivable. Two
 of the six axes are ALEATORY (residual burden, genotype prevalence) and never multiply with an
 epistemic share. core/declare_the_axis.py, with the guard in tests/core/test_declare_the_axis.py.
+
+## 2026-12-31 (late): the two published shares were not built the same way
+
+From the mast cell line's check on whether two shares quoted side by side are comparable. THE PAIR
+BEHIND WES'S OWN DECISION WAS NOT. The record said the enumerated programme's toxicity budget holds in
+99.7% of the drawn space against 90% for the chance-constrained optimum, and THE 90% WAS NEVER A
+MEASURED SHARE: it is the CONSTRAINT the optimiser was given, not the share its solution achieved. So a
+measured number was being compared with a threshold. Both figures were also stored literals predating
+the measured proteasome recovery half-life and the derived mebendazole marrow load.
+
+RECOMPUTED THROUGH ONE FUNCTION: 91.4% for the chosen programme and 59.5% for the alternative. Both
+move down and THE DECISION IS UNCHANGED - the gap widens from 10 points to 32, so taking confidence
+over margin was more right than the record said. The report headline is corrected from 99.7% to 91.4%
+with the reason in place; the stored literals stay on the dataclass, marked superseded, so the
+decision stays legible. Same fault class this line has recorded twice: A STORED RECORD GRADED AGAINST
+ITSELF.
+
+TEST DESIGN COPIED FROM THAT LINE, and it is better than what this line was doing: THE TEST ASSERTS WHY
+THE VERDICT HOLDS RATHER THAN THE NUMBERS. It pins neither share. It pins that both come from one
+function, that the ordering Wes decided on survives recomputation, and that the gap widens - so if a
+future correction ever reversed the ordering the suite demands the choice go back to him instead of
+letting it through.

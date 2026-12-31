@@ -98,7 +98,7 @@ histiocytic cell and this line does not close a route on an assumed kill rate.
 Lower-dose mebendazole, marizomib, dordaviprone and anti-PD-1, with transcranial volumetric focused
 ultrasound at one sonication per drug cycle over six cycles. Every agent and the delivery route are
 obtainable for a dog today. Worst-route margin **+0.1490/day**, which is **2.71 times the growth bar
-it has to beat**, and the toxicity budget holds in **99.7%** of the drawn space. Wes chose this over
+it has to beat**, and the toxicity budget holds in **91.4%** of the drawn space (recomputed 2026-12-31; the 99.7% previously printed here was a stored literal predating two corrections). Wes chose this over
 a higher-margin, lower-confidence alternative on 31 December 2026 (section 0n). Liposomal clodronate
 was dropped on 31 December; at a heavily consumed marrow the programme narrows further, to marizomib
 and the checkpoint antibody alone (section 0ab).
