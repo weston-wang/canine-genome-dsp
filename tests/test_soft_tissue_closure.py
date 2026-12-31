@@ -1230,3 +1230,94 @@ def test_the_prize_in_each_state_is_priced_before_any_agent_is_argued_about():
     assert rows[r["most_to_win_at_two_years"]][1825]["whole_pot_over_standard_care"] < 0.11, (
         "and at five years the whole pot over standard care is under eleven points anywhere, "
         "because a dog that is ten at diagnosis is fifteen at the end of the curve")
+
+
+def test_the_records_prose_states_the_numbers_the_code_consumes():
+    """A correction must travel to the paragraph, not only to the value.
+
+    Three had drifted when this was written: the worst organ load (0.300 against a recomputed
+    0.2977), the share of the space inside the budget (41 per cent, beside a 43 in the same block)
+    and the hardest state's spread figure (0.104 against 0.101). Each pin is a regex anchored on the
+    sentence that makes the claim, so the test fails if the code moves and the prose does not, and
+    equally if the prose is edited to a number the code does not produce.
+    """
+    doc = pathlib.Path(__file__).resolve().parents[1] / "docs" / "SOFT_TISSUE_STATUS.md"
+    answer = doc.read_text().split("\n---\n")[0]        # the current-answer block only
+    got = rp.numbers_the_record_asserts(2500)
+    pins = (
+        ("hardest_state_local", r"local comes to (\d\.\d+)", 0.004),
+        ("hardest_state_distant", r"spread to (\d\.\d+)", 0.004),
+        ("worst_organ_load_over_all_states", r"Worst organ, skin and wound, \*\*(\d\.\d+)\*\*", 0.004),
+        ("share_inside_the_budget", r"inside the budget in (\d+) per cent", 0.015),
+        ("holding_closures", r"closes in \*\*(\d+) of 12 states", 0),
+        ("clearing_closures", r"and (\d+) of 12 on the clearing reading", 0),
+        ("ceiling_with_the_cancer_gone_at_two_years",
+         r"The ceiling is (\d\.\d+) at two years", 0.004),
+        ("ceiling_with_the_cancer_gone_at_five_years",
+         r"The ceiling is \d\.\d+ at two years and (\d\.\d+) at five", 0.004),
+        ("biggest_prize_at_two_years",
+         r"runs from \*\*\+(\d\.\d+) at grade III", 0.004),
+        ("smallest_prize_at_two_years",
+         r"down to \*\*\+(\d\.\d+) at\s+grade II", 0.004),
+        ("threshold", r"against a threshold of\s+(\d\.\d+)", 0.0),
+    )
+    missing, wrong = [], []
+    for key, pattern, tol in pins:
+        found = re.search(pattern, answer)
+        if not found:
+            missing.append(f"{key}: no sentence in the current answer makes this claim")
+            continue
+        said = float(found.group(1))
+        want = float(got[key])
+        if tol and "per cent" in pattern:
+            said = said / 100.0
+        if abs(said - want) > (tol if tol else 1e-9):
+            wrong.append(f"{key}: the record says {said}, the code produces {want:.4f}")
+    assert not wrong, "the record's prose has drifted from the code: " + "; ".join(wrong)
+    assert not missing, "; ".join(missing)
+
+
+def test_each_swept_range_is_graded_over_every_verdict_cell_on_both_gates():
+    """A range is load-bearing if it can flip a verdict somewhere in the space, not if it mattered
+    in whichever programme happened to be scored.
+
+    The probe's own history is the point. Its first version read the closure layer alone and
+    reported the four survival ranges as moving no cell, which was a false negative produced by the
+    probe. Both gates are in the cells now, and the survival ranges still flip nothing, for a reason
+    that is a property of the comparison rather than of the ranges.
+    """
+    out = gd.how_many_cells_does_each_caveat_move(700)
+    assert out["cells_in_a_verdict"] == 31, "24 closure marks and 7 net-survival verdicts"
+    assert "false negative" in out["both_gates_are_in_the_cells"]
+    theta = out["by_range"]["THETA_RANGE (how much the elements add up)"]
+    assert not theta["moves_no_cell"], (
+        "additivity is the one range that can flip a verdict, which is why the record says local "
+        "closure depends on partial additivity")
+    assert theta["cells_flipped"]["at the low end"] > theta["cells_flipped"]["at the high end"], (
+        "and it flips them in the direction that LOSES closures, so the midpoint is doing work")
+    assert "DEATH_AFTER_SPREAD" in out["ranges_that_move_no_cell"]
+    assert "LEVEL of both curves" in out["why_the_survival_ranges_flip_nothing"], (
+        "flipping nothing here is not inertness: both arms are drawn against the same nuisance "
+        "stream, so a parameter common to both cannot move a difference")
+
+
+def test_the_guard_registry_is_defined_after_every_guard_it_names():
+    """An ordering fault here fails as a NameError at import, which hides what went wrong.
+
+    Three guards in a row were appended below the registry while being added to it. The module then
+    does not import at all, so every other test errors at collection and none of them says the word
+    "ordering". This one does.
+    """
+    src = pathlib.Path(gd.__file__).read_text()
+    tree = ast.parse(src)
+    registry_line = min(
+        node.lineno for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and any(getattr(t, "id", None) == "GUARDS" for t in node.targets))
+    defined_in_module = {node.name: node.lineno for node in tree.body
+                         if isinstance(node, ast.FunctionDef)}
+    late = {name: line for name, line in defined_in_module.items()
+            if name in gd.GUARDS and line > registry_line}
+    assert not late, (
+        f"these guards are named in GUARDS at line {registry_line} and defined below it: {late}. "
+        f"Move the registry to the end of the file.")

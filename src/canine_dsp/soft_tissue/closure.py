@@ -913,6 +913,10 @@ THE_SHARES_AND_THEIR_AXES = {
     "share_of_the_space_inside_the_budget":
         "PARAMETER uncertainty on the TOXICITY axis: the share of drawn worlds in which every organ "
         "load stays under 0.33. A DIFFERENT AXIS from the one above, not its other half.",
+    "share_inside_the_budget":
+        "the same quantity as the line below, read AT THE BINDING STATE rather than as a maximum "
+        "over the twelve, because a maximum over twelve noisy estimates is biased upward. It is the "
+        "figure the record's own sentence is about. TOXICITY axis.",
     "share_of_the_space_where_the_programme_is_ahead":
         "PARAMETER uncertainty on the SURVIVAL axis: the share of drawn worlds in which the "
         "programme is ahead of standard care at that point of the curve.",

@@ -18,8 +18,9 @@ margin is available, with the bed read during it; then full-course radiation, da
 anthracycline, a vessel vaccine and killer cells. **No warming of the bed** (it changes no number in
 any state and cost 0.044 on the organ that binds the budget) and **no checkpoint antibody** (the
 net-survival gate rejected it on a measured fatal event, one grade 5 pneumonitis in 30 dogs, which
-left the programme behind standard care at 30 days). Worst organ, skin and wound, 0.300 of the 0.33
-budget; inside the budget in 41 per cent of the swept space; 22 anaesthetic or sedation episodes;
+left the programme behind standard care at 30 days). Worst organ, skin and wound, **0.2977** of the 0.33
+budget, read across all twelve states rather than at one; inside the budget in 43 per cent of the
+swept space; 22 anaesthetic or sedation episodes;
 treatment mortality 1.20 per cent, down from 2.64; ahead of standard care at every point of the
 curve, by 0.015 at 30 days.
 
@@ -30,7 +31,7 @@ holding them below the threshold is the daily tablets, whose evidence is that fa
 not that it came less often: 0.031 holding against 0.039 clearing, on a threshold of 0.038. The three
 that close on both are the cells where a width of margin is available and the operation alone carries
 them. Spread closes at grades I and II and not at grade III. At the hardest state, grade III with the
-mass in place and no room for a margin, local comes to 0.115 and spread to 0.104, so **neither
+mass in place and no room for a margin, local comes to 0.116 and spread to 0.101, so **neither
 compartment closes there, and no combination in the search closes either one**.
 
 **The gap this leaves, stated as what it is.** The catalogue is short of a local agent measured by a
@@ -71,6 +72,16 @@ they are discrete verdicts at the central parameter estimate, which is what was 
 odds, and inside a world that closes up to 3.8 per cent of dogs still hold tumour. Each share now
 declares its axis in `closure.THE_SHARES_AND_THEIR_AXES` and a thirteenth guard fails when a new one
 appears undeclared.
+
+**ONE CORRECTION TO THIS RECORD'S OWN WORDING, found by grading the bounds over the cells.** This
+file has called `survival.DEATH_AFTER_SPREAD` the load-bearing bound, because it runs against the
+comparator and neither end of it is anyone's measurement. Graded over all 31 verdict cells it flips
+**none**, and not for want of trying: pinned to 0.50, far outside its declared range, the two-year
+difference falls from +0.144 to +0.089 and the programme is still ahead at every point. The reason is
+by construction -- `net_survival` draws both arms against the same stream of nuisance parameters, so a
+parameter common to both cannot move a verdict that is a DIFFERENCE. **So it moves the LEVEL of both
+curves a great deal and the VERDICT not at all.** Both statements are true of different things; the
+record said the first and the gate consumes the second, and it now says which.
 
 **The two numbers every verdict here turns on, on the face of the record.** The threshold for a
 closed compartment is **0.038**, the 95th percentile of 0 recurrences in 49 dogs after a margin taken
@@ -1287,3 +1298,60 @@ earlier tonight, so the sweep confirms a fix rather than finding nothing. And a 
 nothing: 0 of 119. That second check is a SYNTAX search, which is exactly the weakness the other line
 reported in its own orphan guard, so it is recorded as the weaker of the two and the consumer-style
 checks (`elements_change_a_number`, `charges_are_declared`) are what actually carry the claim.
+
+
+---
+
+## 2026-12-31, pinning the prose to the code, and grading the bounds over the cells
+
+**45. THREE NUMBERS IN THE CURRENT ANSWER HAD DRIFTED FROM THE CODE.** A correction travels to the
+value the code consumes and not to the paragraph beside it. Checked against recomputed values rather
+than against themselves: the worst organ load read **0.300** where the code produces **0.2977** across
+all twelve states; the hardest state's spread figure read **0.104** against **0.101**; and the share
+of the space inside the budget read **41 per cent in one sentence and 43 in another, in the same
+block**. All three corrected. `report.numbers_the_record_asserts()` recomputes eleven load-bearing
+prose claims and a test reads this file, finds each claim by a regex anchored on the sentence that
+makes it, and fails both ways: if the code moves and the prose does not, and if the prose is edited
+to a number the code does not produce.
+
+One thing that fell out of writing it. The share of the space was being read as a MAXIMUM over the
+twelve states, and a maximum over twelve noisy estimates is biased upward, which is the flattering
+artefact this line keeps finding in its own inputs. It is now read **at the state that binds**, which
+is also the state the record's sentence is about.
+
+**46. EVERY SWEPT RANGE GRADED OVER ALL 31 VERDICT CELLS, not against whichever programme was
+scored.** A programme is a SELECTION over the cells, so a range that flips no cell cannot change a
+verdict under any selection: that is a proof over the space where "it did not change the programme I
+scored" is one observation. The cells are 24 closure marks and 7 net-survival verdicts.
+
+| swept range | cells flipped, low end | high end |
+|---|---|---|
+| how much the elements add up (THETA_RANGE) | **4** | 0 |
+| the anthracycline's effect on spread | 0 | 0 |
+| the killer-cell baseline | 0 | 0 |
+| time to spread | 0 | 0 |
+| death after spread | 0 | 0 |
+| death after local recurrence | 0 | 0 |
+| other-cause survival | 0 | 0 |
+
+**Additivity is the only range that can flip a verdict**, it flips four, and it flips them at the LOW
+end -- the direction that loses closures. That is the same statement this record already made in
+words, "local closure depends on partial additivity", now with a count behind it and a direction.
+
+**THE PROBE'S OWN HISTORY IS WORTH MORE THAN THE TABLE.** Its first version read the closure layer
+alone and reported the four survival ranges as moving no cell. **That was a false negative produced
+by the probe**, since those ranges act on the survival gate, which it never evaluated: the same
+guard-shaped failure this family keeps generating, caught here only because the result looked too
+clean. Both gates are in the cells now. The survival ranges still flip nothing, and the second time
+the reason is real and is a property of the COMPARISON rather than of the ranges, which is the
+correction recorded in the current answer above. Two limits stated rather than left implicit: this
+probe reads the CENTRAL ESTIMATE, so a range that matters at the 95th percentile and not at the
+median reads as flipping nothing -- which is exactly the case for the anthracycline prior, whose
+widening was recorded for what it does to grade I spread's upper tail; and a range can carry a large
+share of a figure's variance while flipping no mark, which is why the reliance distribution
+(killer cells at 66.3 per cent of the spread result) is kept beside this and not replaced by it.
+
+**47. THE REGISTRY ORDERING FAULT, now reported as itself.** Three guards in a row have been appended
+below `GUARDS` while being added to it, and the module then fails to import on a NameError, so every
+test errors at collection and none of them says "ordering". A test now asserts by AST that no guard
+named in the registry is defined below it.

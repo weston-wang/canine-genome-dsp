@@ -481,3 +481,66 @@ RETIRED = {
 }
 RETIRED_MAY_APPEAR_ONLY_NEAR = ("SUPERSEDED", "superseded", "retired", "was written", "before",
                                 "challenged", "corrected", "replaced")
+
+
+def numbers_the_record_asserts(n: int = 4000) -> dict[str, float]:
+    """Every load-bearing number the record states in PROSE, recomputed from the code.
+
+    Why this exists. A correction travels to the number the code consumes and not to the paragraph
+    beside it, so a record can go on arguing for a denominator the ledger no longer holds, or read
+    as more conservative than the code is. This line carries more reasoning in prose than any other,
+    which is exactly the exposure. Three numbers had drifted when this was first run: the worst
+    organ load (0.300 against a recomputed 0.2977), the share of the space inside the budget (41 per
+    cent beside a 43 that was also in the text) and the hardest state's spread figure (0.104 against
+    0.101). A test now reads the record and fails when any of these moves away from the code.
+    """
+    import numpy as _np
+    from . import closure as _cl
+    from . import toxicity as _tx
+    from . import survival as _sv
+
+    hardest = _cl.State("III", _cl.INTACT, _cl.NO_ROOM)
+    theta = _np.random.default_rng(1301).uniform(*_cl.THETA_RANGE, n)
+    local = float(_np.median(_cl.local_failure(
+        RECOMMENDED, hardest, _np.random.default_rng(1301), n, theta)))
+    distant = float(_np.median(_cl.distant_failure(
+        RECOMMENDED, hardest, _np.random.default_rng(1301), n, theta)))
+
+    # The share is read AT THE STATE THAT BINDS, not as a maximum over the twelve. A maximum over
+    # twelve noisy estimates is biased upward, which is the kind of flattering artefact this line
+    # keeps finding; the binding state is also the one the record's sentence is about.
+    worst, share_at_worst = 0.0, 0.0
+    for state in _cl.ALL_STATES:
+        r = _tx.passes(_tx.Course(RECOMMENDED.for_state(state), {}), _np.random.default_rng(7), n)
+        if r["worst_load"] > worst:
+            worst = r["worst_load"]
+            share_at_worst = r["share_of_the_space_inside_the_budget"]
+
+    # the headroom any further local element must fit inside, at a scar state
+    scar = _cl.State("III", _cl.SCAR, _cl.NO_ROOM)
+    base = _tx.passes(_tx.Course(RECOMMENDED.for_state(scar), {}),
+                      _np.random.default_rng(7), n)["worst_load"]
+    both = _cl.holding_and_clearing(RECOMMENDED)
+    prize = _sv.what_a_cure_is_worth(RECOMMENDED, max(n // 2, 1500))
+    by_state = prize["by_state"]
+    return {
+        "threshold": _cl.THRESHOLD,
+        "budget": _tx.BUDGET,
+        "hardest_state_local": local,
+        "hardest_state_distant": distant,
+        "worst_organ_load_over_all_states": worst,
+        "share_inside_the_budget": share_at_worst,
+        "headroom_for_a_further_local_element": 1 - (1 - _tx.BUDGET) / (1 - base),
+        "holding_closures": both["holding_closures"],
+        "clearing_closures": both["clearing_closures"],
+        "ceiling_with_the_cancer_gone_at_two_years":
+            by_state[prize["most_to_win_at_two_years"]][730]["cancer_gone"],
+        "ceiling_with_the_cancer_gone_at_five_years":
+            by_state[prize["most_to_win_at_two_years"]][1825]["cancer_gone"],
+        "biggest_prize_at_two_years":
+            by_state[prize["most_to_win_at_two_years"]][730][
+                "prize_left_to_any_further_treatment"],
+        "smallest_prize_at_two_years":
+            by_state[prize["least_to_win_at_two_years"]][730][
+                "prize_left_to_any_further_treatment"],
+    }

@@ -247,6 +247,122 @@ def every_share_declares_its_axis() -> dict[str, object]:
                 "still hold tumour, and that is not an odds statement either")}
 
 
+
+
+# The cells a verdict in this line is assembled from: twelve states by two compartments, plus the
+# net-survival verdict at each of the seven curve points -- BOTH gates, because a range graded only
+# against the closure layer reads as harmless when it acts on the other one. A
+# programme's answer is a SELECTION over these, so a quantity that moves no cell can move no
+# programme, whichever one happened to be scored.
+def _verdict_cells(prog, n: int, seed: int = 1301) -> dict[str, bool]:
+    """Every discrete verdict this line reports, on BOTH gates.
+
+    The first version of this read only the closure layer, and so reported that the four survival
+    ranges move no cell -- which is a FALSE NEGATIVE of exactly the kind this family of guards keeps
+    producing, because those ranges act on the survival gate and the probe never evaluated it. The
+    cells are therefore 24 closure marks AND the net-survival verdict at each curve point.
+    """
+    import numpy as _np
+    from . import survival as _sv
+    from . import toxicity as _tx
+    cells = {}
+    for state in cl.ALL_STATES:
+        theta = _np.random.default_rng(seed).uniform(*cl.THETA_RANGE, n)
+        loc = cl.local_failure(prog, state, _np.random.default_rng(seed), n, theta)
+        dis = cl.distant_failure(prog, state, _np.random.default_rng(seed), n, theta)
+        cells[f"{state.label()} | local"] = float(_np.median(loc)) <= cl.THRESHOLD
+        cells[f"{state.label()} | distant"] = float(_np.median(dis)) <= cl.THRESHOLD
+    # the survival gate, at the state the record reports it at
+    state = cl.State("III", cl.INTACT, cl.NO_ROOM)
+    theta = _np.random.default_rng(seed).uniform(*cl.THETA_RANGE, n)
+    els = prog.for_state(state)
+    care = cl.standard_care_for(state)
+    care_els = care.for_state(state)
+    arms = []
+    for p, e in ((prog, els), (care, care_els)):
+        arms.append(_sv.outcome(
+            cl.local_failure(p, state, _np.random.default_rng(seed), n, theta),
+            cl.distant_failure(p, state, _np.random.default_rng(seed), n, theta),
+            _tx.Course(e, {}), state.grade, _np.random.default_rng(5),
+            any("radiation" in x for x in e)))
+    net = _sv.net_survival(arms[0], arms[1], _np.random.default_rng(11))
+    for day, point in net["points"].items():
+        cells[f"net survival at {day} days"] = point["difference"] > 0
+    return cells
+
+
+def how_many_cells_does_each_caveat_move(n: int = 1200) -> dict[str, object]:
+    """Grade every swept range over all 24 verdict cells, not against one scored programme.
+
+    Why over the cells rather than over the programme. A programme is a SELECTION over the cells, so
+    a range that flips no cell's mark cannot change a verdict under any selection: that is a proof
+    over the space, where "it did not change the programme I scored" is one observation. A range
+    that flips cells is load-bearing structurally, and the count says how widely.
+
+    Each range is pinned to each of its ends in turn and the marks recomputed. The report keeps the
+    direction, because a range that only ever flips cells one way is a range whose midpoint is doing
+    work in that direction.
+    """
+    import numpy as _np
+    from . import report as rp
+    from . import survival as sv
+
+    base = _verdict_cells(rp.RECOMMENDED, n)
+    ranges = {
+        "THETA_RANGE (how much the elements add up)": (cl, "THETA_RANGE"),
+        "ANTHRACYCLINE_PRIOR": (cl, "ANTHRACYCLINE_PRIOR"),
+        "KILLER_CELL_BASELINE_FREE_SHARE": (cl, "KILLER_CELL_BASELINE_FREE_SHARE"),
+        "TIME_TO_SPREAD_RANGE": (sv, "TIME_TO_SPREAD_RANGE"),
+        "DEATH_AFTER_SPREAD": (sv, "DEATH_AFTER_SPREAD"),
+        "DEATH_AFTER_LOCAL_RECURRENCE": (sv, "DEATH_AFTER_LOCAL_RECURRENCE"),
+        "OTHER_CAUSE_MULTIPLIER": (sv, "OTHER_CAUSE_MULTIPLIER"),
+    }
+    out = {}
+    for label, (mod, attr) in ranges.items():
+        lo, hi = getattr(mod, attr)
+        moved = {"at the low end": 0, "at the high end": 0}
+        flipped: list[str] = []
+        for end, value in (("at the low end", lo), ("at the high end", hi)):
+            setattr(mod, attr, (value, value))
+            try:
+                now = _verdict_cells(rp.RECOMMENDED, n)
+            finally:
+                setattr(mod, attr, (lo, hi))
+            for key, was in base.items():
+                if now[key] != was:
+                    moved[end] += 1
+                    flipped.append(f"{key} ({end})")
+        out[label] = {"cells_flipped": moved, "which": sorted(set(flipped)),
+                      "moves_no_cell": sum(moved.values()) == 0}
+    return {
+        "cells_in_a_verdict": len(base),
+        "both_gates_are_in_the_cells": (
+            "24 closure marks and 7 net-survival verdicts. The first version of this probe read the "
+            "closure layer alone and reported the four survival ranges as moving no cell, which was "
+            "a false negative produced by the probe rather than a property of the ranges."),
+        "by_range": out,
+        "ranges_that_move_no_cell": sorted(k for k, v in out.items() if v["moves_no_cell"]),
+        "why_the_survival_ranges_flip_nothing": (
+            "Not inertness, and not a probe failure the second time either: `net_survival` draws "
+            "BOTH ARMS against the same stream of nuisance parameters, on purpose, so a parameter "
+            "common to both cannot move a verdict that is a DIFFERENCE. Pinned to 0.90 the deficit "
+            "is +0.0127 and pinned to 1.00 it is +0.0141; pushed to 0.50, far outside its declared "
+            "range, the two-year difference falls from +0.144 to +0.089 and the programme is still "
+            "ahead at every point. So DEATH_AFTER_SPREAD moves the LEVEL of both curves a great "
+            "deal and the VERDICT not at all. THIS CORRECTS THIS LINE'S OWN RECORD, which called it "
+            "the load-bearing bound because it runs against the comparator: that is true of the "
+            "absolute survival the record quotes and false of the gate the code consumes, and the "
+            "record now says which."),
+        "the_weaker_check_kept": (
+            "`sweep_bounds_are_declared` and `whose_measurement_is_each_bound` say that a range is "
+            "named and whose measurement each end is. Neither says whether it can change an answer. "
+            "They are kept and labelled the weaker checks; this one grades over the space."),
+    }
+
+
+# THE REGISTRY MUST STAY LAST IN THIS FILE. Three times now a guard has been appended after it
+# and the module has failed to import on a NameError; a test asserts the ordering by AST so the
+# fault reports itself as an ordering problem rather than as an import error.
 GUARDS = {
     "audit_grades": ev.audit_grades,
     "entities_are_consumed": ev.entities_are_consumed,
@@ -261,6 +377,7 @@ GUARDS = {
     "sweep_bounds_are_declared": sweep_bounds_are_declared,
     "whose_measurement_is_each_bound": whose_measurement_is_each_bound,
     "every_share_declares_its_axis": every_share_declares_its_axis,
+    "how_many_cells_does_each_caveat_move": how_many_cells_does_each_caveat_move,
 }
 
 WHAT_EACH_ONE_REFUSES = {
@@ -280,6 +397,11 @@ WHAT_EACH_ONE_REFUSES = {
     "every_share_declares_its_axis": "a swept share that does not name the axis it sweeps, which is "
                                      "how a parameter share and a per-dog probability end up "
                                      "multiplied into a number describing no world",
+    "how_many_cells_does_each_caveat_move": "nothing, by raising; it GRADES each swept range over "
+                                           "all 31 verdict cells, so that a range is called "
+                                           "load-bearing because it can flip a verdict somewhere in "
+                                           "the space and not because it mattered in whichever "
+                                           "programme happened to be scored",
 }
 
 
