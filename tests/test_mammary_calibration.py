@@ -401,3 +401,36 @@ def test_a_one_off_depth_is_charged_only_to_the_dogs_in_the_responding_state():
     drawn = rate.draw(np.random.default_rng(3), 20000)
     assert drawn.max() <= 1.0 and drawn.mean() < 1.0, (
         "eleven of eleven is not a measured certainty; the posterior must sit below 1")
+
+
+def test_the_epistemic_and_aleatory_axes_are_separated_and_decompose():
+    """Entry 18's finding, fixed, and the fix is sharper than the finding.
+
+    The clearing condition is binary, so within one drawn world the programme clears everybody or
+    nobody. The epistemic axis therefore decides WHETHER a world clears and the aleatory axis
+    decides WHICH dogs were uncured; the mixed scalar is their product, which describes no world.
+    """
+    import canine_dsp.mammary_net_survival as ns
+    mc = ca
+
+    for stage in ("stage 0", "stage IIIB"):
+        r = mc.nested_recurrence(treated=False, stage=stage, outer=120, inner=300)
+        uncured = 1.0 - float(ns.SURGERY_ALONE[stage].cure_fraction)
+        lo, hi = r["share of dogs, 5th to 95th world"]
+
+        # No world may predict a recurrence share above its own uncured fraction, bar binomial
+        # noise at 300 dogs: a dog the operation cured cannot recur.
+        assert hi <= uncured + 0.06, (
+            f"{stage}: the 95th-percentile world predicts {hi:.3f} against an uncured fraction of "
+            f"{uncured:.3f}; a cured dog cannot recur, so the axes are still entangled")
+
+        # The separation must be VISIBLE, i.e. the function must report a spread and not a point.
+        assert lo <= r["share of dogs, median world"] <= hi
+        assert "lower bound" in r["what is still mixed"].lower(), (
+            "the per-agent kill draws remain on the inner axis and the result must say so")
+
+    # Stage 0 is the case that proves the category error: the median world predicts nobody recurs,
+    # while the mixed scalar is non-zero. An average over a bimodal distribution falls in the gap.
+    r0 = mc.nested_recurrence(treated=False, stage="stage 0", outer=120, inner=300)
+    assert r0["share of dogs, median world"] < r0["mixed scalar, for comparison"], (
+        "at stage 0 the mixed scalar must exceed the median world; that gap IS the category error")

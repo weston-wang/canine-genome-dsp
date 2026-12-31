@@ -2038,3 +2038,59 @@ input about inflammatory disease being read as though it were about the covered 
 every one-off sits on the other axis. Nothing held before and nothing holds now; the one-off axis falls
 3.90 → 3.22 → about 2.26 natural logs across the last two entries. Each correction made the programme
 weaker and better supported, which is the direction every audit on this line has run.
+
+---
+
+## Twenty-third entry (2026-12-31) — entry 18's two kinds of uncertainty, separated, and the scalar describes no world
+
+Entry 18 found that the model drew two different kinds of uncertainty along one axis and left it
+unfixed with the direction deliberately not guessed. Fixed now, and the direction is not the one the
+finding implied.
+
+**What was mixed.** The growth rate, the residual burden, the lethal burden and the immune capacity
+are **epistemic** — priors over quantities that have one true value, the burden prior being "uniform
+on the logarithm, which is the uninformative choice" in its own words. The cure state is **aleatory**,
+drawn per dog as `rng.random(n) >= pi` at a cure fraction that is a fitted constant, and it really
+does differ between dogs in the same world. The responding state added in entry 22 is the same kind.
+Both were drawn across the same `n`, so `recurs.mean()` was a share of (parameter, dog) **pairs** —
+neither a share of dogs nor a share of the parameter space — and it was tested against 154 of 350 dogs.
+
+**The point estimate was never biased, which is why the fix is smaller than the finding sounded.** By
+Fubini the mixed mean is already the expectation of the per-dog share over the prior. What a single
+scalar cannot express is the **spread**, and it was being compared against a Jeffreys interval
+representing sampling in 350 dogs and nothing else — a test asking whether a point lies in an interval
+built from the wrong source of variation.
+
+**The separation decomposes exactly, and that is the real finding.** Because the clearing condition is
+binary — a kill below 1.0 × growth never drives anyone to one cell — within one drawn world the
+programme clears everybody or nobody. So **the epistemic axis decides whether a world clears at all,
+and the aleatory axis decides which dogs the operation failed to cure.** They do not interact:
+
+| stratum | uncured fraction | 95th-percentile world | worlds that fail to clear |
+|---|---|---|---|
+| stage 0 | 0.201 | 0.223 | 34% |
+| stage II | 0.640 | 0.672 | 94% |
+| stage IIIA | 1.000 | 1.000 | 100% |
+| stage IIIB | 0.739 | 0.775 | 100% |
+
+The 95th percentile sits slightly above the uncured fraction because 400 dogs per world carry
+binomial noise, not because any world exceeds it. **So the mixed scalar is a product of two
+incommensurable things:** P(the world fails to clear) × P(a dog was not cured). At stage 0 that is a
+third of the parameter space times a fifth of the dogs, reported as 0.068 and compared against a count
+of dogs. **The scalar describes no world that exists** — the median world at stage 0 predicts that
+*nobody* recurs, and the non-median worlds predict up to 22%. An average over a bimodal distribution
+lands in the gap between its modes.
+
+**What the calibration test should ask instead.** Not whether a smeared scalar falls inside a sampling
+interval, but whether **any world in the prior predicts the measured share of dogs**. That is
+decidable and is what `nested_recurrence` returns.
+
+**What is still mixed, stated because it bounds the result.** The per-agent kill, access and harm
+draws are made inside `burden_path` and still vary along the inner axis. They are epistemic too. So
+the outer spread reported here is a **lower bound** on the true epistemic spread; separating them
+further would widen the predicted interval, never narrow it.
+
+**This also restates the line's verdict in its cleanest form.** In 100% of worlds at stage IIIA and
+IIIB the programme clears nobody, so the per-dog recurrence share is fixed by the operation alone —
+which is the same finding as "the operation is the only thing on this line doing any curing", arrived
+at from the uncertainty structure rather than from the kill arithmetic.

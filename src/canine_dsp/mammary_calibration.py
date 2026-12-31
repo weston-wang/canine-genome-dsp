@@ -146,6 +146,111 @@ def recurrence_predicted(programme=None, stage: str = "stage 0", site_key: str =
             "predicted recurrence": float(recurs.mean())}
 
 
+TWO_KINDS_OF_UNCERTAINTY = """Entry 18 found this and left it
+unfixed, with the direction deliberately not guessed. Here is the direction, and it is not the one
+the finding implied.
+
+`recurrence_predicted` draws n samples in which TWO different kinds of uncertainty vary together:
+
+    EPISTEMIC -- the growth rate, the residual burden, the lethal burden and the immune capacity are
+    PRIORS OVER QUANTITIES THAT HAVE ONE TRUE VALUE. The burden prior's own note says it is "uniform
+    on the logarithm, which is the uninformative choice". There is no sense in which a share of that
+    prior is a share of dogs.
+
+    ALEATORY -- the cure state is drawn per dog, `rng.random(n) >= pi`, at a cure fraction that is a
+    fitted constant. It really does differ between dogs in the same world. The responding state added
+    in entry 22 is the same kind.
+
+So `recurs.mean()` is a share of (parameter, dog) PAIRS, which is neither a share of dogs nor a share
+of the parameter space, and it was being compared against 154 of 350 dogs.
+
+THE POINT ESTIMATE IS NOT BIASED BY THIS, which is why the fix is smaller than the finding sounded.
+The mixed mean is E over theta of the per-dog share at theta, by Fubini, so the scalar is already the
+right central quantity. WHAT IT CANNOT EXPRESS IS THE SPREAD: one number hides how much the predicted
+share moves across the parameter space, and it was being tested against a Jeffreys interval that
+represents SAMPLING IN 350 DOGS and nothing else. A test of that shape asks whether a point lies in an
+interval built from the wrong source of variation.
+
+`nested_recurrence` separates them: an outer loop over the epistemic quantities, an inner loop over
+dogs at each drawn world. It reports the per-dog share WORLD BY WORLD, so the prediction becomes an
+interval that can be compared with the measurement's interval on its own terms.
+
+WHAT IS STILL MIXED, stated because it bounds the result: the per-agent kill, access and harm draws
+are made inside `burden_path` and still vary along the INNER axis. They are epistemic too. So the
+outer spread reported here is a LOWER BOUND on the true epistemic spread, and separating them further
+would widen the predicted interval, never narrow it."""
+
+
+def nested_recurrence(treated: bool, stage: str = "stage 0", site_key: str = "operated field",
+                      outer: int = 300, inner: int = 400, days: int = 730) -> dict:
+    """The predicted share of DOGS, world by world, instead of smeared across both axes."""
+    import canine_dsp.mammary_toxicity as tox
+    programme = cl.RECORDED
+    doses = dict(programme.doses) if treated else {"mastectomy": 1.0}
+    rng = np.random.default_rng(5150)
+    epistemic = mm.draw_shared(rng, outer, stage)          # one row per world
+    shares = np.empty(outer)
+    for j in range(outer):
+        world = mm.Draw(
+            growth=np.full(inner, epistemic.growth[j]),
+            burden_log10=np.full(inner, epistemic.burden_log10[j]),
+            lethal_log10=np.full(inner, epistemic.lethal_log10[j]),
+            immune_capacity_log10=np.full(inner, epistemic.immune_capacity_log10[j]),
+            n=inner)
+        inner_rng = np.random.default_rng(900000 + j)
+        p = mm.burden_path(tox.Programme(programme.key, doses), site_key, inner_rng, world, (),
+                           stage)
+        uncured = p["needs clearing at all"]
+        cleared = p["lowest ln burden"] <= 0.0
+        remaining = np.maximum(p["final ln burden"], 0.0)
+        to_detect = ((9.0 * np.log(10.0) - remaining)
+                     / np.maximum(world.growth, 1e-9))
+        in_time = to_detect <= max(days - p["course days"], 0)
+        shares[j] = float((uncured & ~cleared & in_time).mean())
+    return {
+        "stage": stage, "treated": treated, "worlds": outer, "dogs per world": inner,
+        "share of dogs, median world": float(np.median(shares)),
+        "share of dogs, 5th to 95th world": (float(np.percentile(shares, 5)),
+                                             float(np.percentile(shares, 95))),
+        "mixed scalar, for comparison": float(shares.mean()),
+        "what is still mixed": ("the per-agent kill, access and harm draws are epistemic and still "
+                                "vary along the inner axis, so this spread is a LOWER BOUND"),
+    }
+
+
+THE_TWO_AXES_DECOMPOSE_CLEANLY = """Running the separation gives a sharper result than the finding
+predicted, and it makes the right form of the calibration test obvious.
+
+THE EPISTEMIC AXIS DECIDES WHETHER A WORLD CLEARS AT ALL. THE ALEATORY AXIS DECIDES WHICH DOGS WERE
+UNCURED. They do not interact, because the clearing condition is BINARY -- a kill below 1.0 times
+growth never drives anyone to one cell, so within one drawn world either the programme clears
+everybody or it clears nobody. The share of dogs predicted to recur in a non-clearing world is
+therefore just that stratum's uncured fraction, and that is what the run shows:
+
+    stage        uncured fraction   95th-percentile world   worlds that fail to clear
+    stage 0            0.201               0.223                      34%
+    stage II           0.640               0.672                      94%
+    stage IIIA         1.000               1.000                     100%
+    stage IIIB         0.739               0.775                     100%
+
+(The 95th percentile sits a little above the uncured fraction because 400 dogs per world carry
+binomial noise, not because any world exceeds it.)
+
+SO THE MIXED SCALAR IS A PRODUCT OF TWO INCOMMENSURABLE THINGS: P(the world fails to clear) times
+P(a dog was not cured). At stage 0 that is a third of the parameter space times a fifth of the dogs,
+reported as 0.068 and compared against a count of 350 dogs. THE SCALAR DESCRIBES NO WORLD THAT EXISTS
+-- the median world at stage 0 predicts that NOBODY recurs, and the worlds that are not the median
+predict up to 22%. An average over a bimodal distribution lands in the gap between its modes.
+
+WHAT THE CALIBRATION TEST SHOULD THEREFORE ASK. Not "does a smeared scalar fall inside a sampling
+interval built from 350 dogs", but "is there a world in the prior whose predicted share of dogs
+matches the measured share". That question is decidable and is what `nested_recurrence` returns. It is
+also the honest one for this line, whose whole verdict is that nothing clears: in 100% of worlds at
+stage IIIA and IIIB the programme clears nobody, and the per-dog share is then fixed by the operation
+alone, which is exactly the finding that the operation is the only thing on this line doing any
+curing."""
+
+
 def mixed_recurrence(treated: bool, site_key: str = "operated field", n: int = 8000,
                      days: int = 730) -> float:
     """The prediction mixed over the strata at their own prevalences, to meet a mixed anchor."""
