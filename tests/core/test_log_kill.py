@@ -188,3 +188,23 @@ def test_the_perfused_bar_contradicts_its_own_cohort_and_the_contradiction_is_vi
         "at the small-residual end, which cannot both be true")
     assert 1e6 < r["residual_at_which_they_reconcile"] < 1e8
     assert "no source picks between them" in r["nothing_is_changed"]
+
+
+def test_heterogeneity_between_dogs_is_modelled_and_not_confused_with_the_sweep():
+    """From the bone line: one burden and one rate per dog predicts no dog is ever free of disease."""
+    r = lk.share_of_dogs_that_clear(n=3000)
+    assert 0.29 <= r["share_that_respond"] <= 0.46, "the per-dog response state must be drawn"
+    shares = r["share_of_DOGS_clearing_by_site"]
+    assert all(0.0 < v < 1.0 for v in shares.values()), (
+        "a single-value model gives 0 or 1 everywhere; heterogeneity is what produces a share")
+    assert "aleatory" in r["not_a_cure_rate"] and "epistemic" in r["not_a_cure_rate"], (
+        "this line refused that conflation once already, in the control-share term")
+
+
+def test_every_access_figure_that_closes_a_site_says_whether_engagement_was_measured():
+    """REACHED IS NOT ENGAGED. A measured arrival with no measured effect is worse than absence."""
+    a = lk.ARRIVAL_AGAINST_ENGAGEMENT
+    assert "ENGAGEMENT MEASURED" in a["the proteasome inhibitor"], (
+        "the load-bearing agent's access must be a pharmacodynamic readout, not a concentration")
+    assert "ENGAGEMENT INFERRED" in a["mebendazole"], "and an inference must be named as one"
+    assert len(a) == 3

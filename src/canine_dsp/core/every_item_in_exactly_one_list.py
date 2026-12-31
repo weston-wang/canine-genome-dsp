@@ -49,7 +49,15 @@ EXCLUDED_FROM_THE_LIVE_TOXICITY_GATE: dict[str, str] = {
         "REJECTED it for taking the seizure axis to 1.15 against 0.60 without. It reaches no "
         "current margin because sites.site_kill sums two agents and radiation is not one of them. "
         "No rate is invented: an ordinal budget fraction cannot be back-converted into an event "
-        "rate. NEEDED: a published grade 3+ rate for canine brain irradiation.",
+        "rate. ASKED AND ANSWERED 2026-12-31: another line's six canine radiation series are ALL "
+        "PELVIC -- bladder and urethra late effects, incontinence and stricture, over 126 dogs -- "
+        "and a late effect is organ-specific by definition, so none of it transfers to a "
+        "normal-brain or seizure axis. Sending a pelvic incontinence rate for a seizure axis would "
+        "be the borrowed-cohort fault. WHAT TRANSFERS IS THE METHOD: read late harm from the DOSE "
+        "through a dose-response across this line's own brain series rather than charging a class "
+        "figure, make the LIVE gate read it, and recheck the 1.15 seizure figure AT THE DOSE "
+        "ACTUALLY PROPOSED, since that line's own exclusion turned out to have costed several "
+        "courses at once. Until that derivation exists the exclusion stands with this reason.",
     "CD204 cell therapy":
         "DOES NOT EXIST FOR DOGS, and the buildable screen showed it cannot lift the route the gate "
         "reads, since any construct is antigen-directed by construction. Not in any phase.",

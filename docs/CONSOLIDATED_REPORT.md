@@ -3265,6 +3265,27 @@ total body irradiation and the graft charged, the net gain over standard of care
 days, +0.285 at 60, +0.411 at 90, +0.514 at 180 and +0.557 at a year. It passes at every point, and
 day 30 is the tightest.
 
+**REACHED IS NOT ENGAGED**, checked because a measured arrival with nothing measured downstream of it
+is worse than an acknowledged gap. The two terms carrying every site margin here split cleanly. The
+proteasome inhibitor, which is the load-bearing one, is calibrated to **target knockout in brain
+tissue after systemic dosing** — over 30% proteasome inhibition in primate brain — which is a
+pharmacodynamic readout rather than a concentration, and is the reason the hardest compartment is
+already inside the measurement. Mebendazole's figure is **arrival measured, engagement inferred**: a
+dog spinal-fluid AUC against plasma with the free fraction removed is real arrival, but the step to
+effect runs through the drug's own potency rather than any measured endpoint in brain, and that is
+named as an inference. The standard drug needs neither, because a response rate is an outcome
+downstream of both.
+
+**And the clearance share is now per dog, not per parameter.** One burden and one growth rate for
+every dog predicts that no dog is ever free of disease; heterogeneity between dogs is what produces
+a share at all. Response to the standard drug was already a per-dog state here, drawn at 29–46%;
+the residual burden was not, and now is. At no resistance, **36 to 51% of dogs** have a burden and
+response state that together admit clearance inside the documented window, depending on the site. At
+fourfold, only the periarticular site retains any share at 19%, and the rest fall to zero. This is
+not a cure rate — it is the share of dogs the arithmetic permits to clear, every other assumption at
+its central value — and it is an aleatory share that must not be read as the epistemic one the sweep
+reports.
+
 **On the horizon.** Ten years is a conservative test for cure, not a prediction of ten more years of
 life; the reachable form of the same goal is no recurrence for the rest of the dog's life. No bar
 changes. This line carries no median age at presentation — two searches found none — and the age

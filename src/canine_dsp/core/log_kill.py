@@ -496,3 +496,89 @@ def the_perfused_bar_contradicts_its_own_cohort(days: tuple[float, float] = RELA
             "Three resolutions are live -- a larger residual, a higher perfused bar, or a survival "
             "ratio that does not carry growth -- and no source picks between them."),
     }
+
+
+def share_of_dogs_that_clear(n: int = 20_000, seed: int = 23, fold: float = 1.0) -> dict:
+    """HETEROGENEITY BETWEEN DOGS, not one burden and one rate for all of them.
+
+    From the bone line, confirmed on a second line: ONE BURDEN AND ONE GROWTH RATE PER DOG PREDICTS
+    THAT NO DOG IS EVER FREE OF DISEASE, and their data could not be fitted by a single-value model
+    at any value -- heterogeneity between dogs is REQUIRED to reproduce a measured disease-free
+    share. That is structural, not a refinement.
+
+    This line already had heterogeneity on its dominant axis: response to the standard drug is a
+    state of the DOG, drawn at the published 29-46%, and every site is reported in both states. What
+    it did not have was a per-dog residual. The sweep above draws one residual per sample and asks
+    what share of OUR UNCERTAINTY clears -- an epistemic question. This function draws a residual per
+    DOG and asks what share of DOGS clears, which is the aleatory one, and the two must not be
+    confused: this line has refused that conflation once already, in the control-share term of the
+    mortality gate.
+
+    The output is therefore a share of dogs, and it is NOT a cure rate: it is the share whose burden
+    and response state together admit clearance inside the documented window, with every other
+    assumption at its central value.
+    """
+    import random
+
+    from . import sites
+    from . import target_resynthesis as trs
+
+    rng = random.Random(seed)
+    table = sites.with_the_standard_drug_at_a_reduced_dose()
+    credited = table["lomustine_kill_in_a_responder_per_day"]
+    respond_lo, respond_hi = trs.LOMUSTINE_RESPONSE_SHARE
+    per_site = {site: by[fold] for site, by in table["by_site"].items() if "excluded" not in by}
+
+    cleared = {site: 0 for site in per_site}
+    responders = 0
+    for _ in range(n):
+        lo, hi = (math.log10(v) for v in RESIDUAL_RANGE)
+        residual = 10.0 ** rng.uniform(lo, hi)
+        days = rng.uniform(*RELAPSE_DAYS)
+        responds = rng.random() < rng.uniform(respond_lo, respond_hi)
+        responders += responds
+        kill = _implied_kill(residual, days)
+        need = math.log10(residual)
+        for site, states in per_site.items():
+            margin = states["responds"] if responds else states["does_not_respond"]
+            if responds:
+                margin = margin - credited + kill
+            if margin > 0 and logs_removed(margin, LONGEST_DOCUMENTED_DOSING_DAYS) >= need:
+                cleared[site] += 1
+    return {
+        "dogs": n,
+        "fold": fold,
+        "share_that_respond": round(responders / n, 4),
+        "share_of_DOGS_clearing_by_site": {s: round(c / n, 4) for s, c in cleared.items()},
+        "not_a_cure_rate": (
+            "the share of dogs whose residual burden and response state together ADMIT clearance "
+            "inside the documented window, every other assumption at its central value. It is an "
+            "aleatory share and must not be read as the epistemic share the sweep reports."),
+        "why_heterogeneity_was_already_half_present": (
+            "response to the standard drug is a state of the DOG, drawn at 29-46% and reported in "
+            "both states throughout. What was missing was a per-dog residual, which is added here."),
+    }
+
+
+#: REACHED IS NOT ENGAGED. From the bladder line, whose proxy found a drug at 1.0-6.5 micromolar in
+#: resected brain deposits, 10-20% of plasma behind an intact barrier, with target engagement 0 of 8
+#: -- a measured arrival with no measured effect, which is worse than the absence it replaced. Any
+#: access figure that closes a site has to be checked for whether anything DOWNSTREAM of arrival was
+#: measured. Split for the two terms that carry every site margin here:
+ARRIVAL_AGAINST_ENGAGEMENT = {
+    "the proteasome inhibitor": (
+        "ENGAGEMENT MEASURED, and this is the load-bearing agent. Its kill is calibrated to TARGET "
+        "KNOCKOUT in brain tissue after systemic dosing -- over 30% proteasome inhibition in primate "
+        "brain (PMID 26681765) -- which is a pharmacodynamic readout and not a concentration. That "
+        "is precisely the thing the bladder line found missing, and the reason the hardest "
+        "compartment is already inside the measurement."),
+    "mebendazole": (
+        "ARRIVAL MEASURED, ENGAGEMENT INFERRED. The figure is a dog spinal-fluid AUC against plasma "
+        "with the free fraction taken out (PMID 37701529), so arrival is real; the step to effect "
+        "runs through the drug's own cytotoxic potency rather than through any measured "
+        "pharmacodynamic endpoint in brain. Named as an inference, not a measurement."),
+    "the standard drug": (
+        "NEITHER, AND IT DOES NOT NEED EITHER: its kill is derived from an objective RESPONSE rate "
+        "in dogs with this disease, which is an outcome downstream of both arrival and engagement. "
+        "The one canine brain-site datum is a single case report (PMID 39761568)."),
+}
