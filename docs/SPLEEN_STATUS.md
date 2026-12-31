@@ -2099,3 +2099,110 @@ fits inside the budget with room. So that use is now affordable on the arithmeti
 merely noted, with 0.103 still a ceiling for adjuvant use. The closure verdict is unchanged, and
 nothing disqualified on a per-session charge turns out to have been a one-off in the use it was
 disqualified for.
+
+## The four platform findings imported, and the route gap closed (2026-12-31)
+
+Module `hsa_platform_imports`, 9 tests. Every figure was re-fetched from the primary source;
+nothing was copied from `platform/spleen`. Three of the four had drifted in the secondary
+summary, each in the direction that flattered the finding, and the corrections are recorded with
+the imports rather than quietly applied.
+
+**1. The spinal-fluid access figure: imported as an access calibration, explicitly not an agent.**
+Ten healthy male dogs at 600 mg/m². Infusion arm, 4 dogs: plasma steady state 14.1 ± 4.2 µM,
+spinal-fluid steady state 8.3 ± 1.1 µM, **ratio 0.62 ± 0.14**, fluid half-life 165 ± 28 min. No
+clinically significant toxicity over 21 days (Scott-Moncrieff 1991, PMID 1742843). *Correction:*
+the ratio is from the **four** dogs in the infusion arm, not all ten, and the bolus arm reaches a
+peak of 29 ± 11 µM against the infusion's 8.3 µM steady state, so a summary recommending the
+infusion on this paper is reading a schedule preference into a pharmacokinetic result. The
+preference is defensible on other grounds, since the drug is S-phase specific and time above
+threshold is what matters, but that is an inference. The 80-dog schedule comparison (37 of 41 at
+three months on infusion against 22 of 39 on injections, Lowrie 2016, PMID 27240905) is
+inflammatory brain disease against a historical comparator, so it evidences delivery and
+schedule, not tumour kill. **Transfer direction:** a ceiling, and not for the obvious reason.
+These were healthy dogs with an *intact* barrier, which is the harder case, so for an enhancing
+lesion the real figure is higher and for the non-enhancing margin 0.62 is the right order.
+**Searched for a kill in this tumour and there is none**, so this bounds what CNS access is
+achievable for this drug class without any barrier-opening measure, which bounds route 8's brain
+leg rather than closing it.
+
+**2. The autophagy blocker: imported, and the import argues against itself.** Phase I in 30 pet
+dogs with spontaneous lymphoma, hydroxychloroquine from 72 hours before doxorubicin: response
+rate 93.3%, median progression-free interval 5 months, **100-fold higher drug concentration in
+tumour than plasma** (Barnard 2014, PMID 24991836). *The omission that matters:* the authors' own
+conclusion is a superior response rate and a **comparable** progression-free interval against
+doxorubicin alone. For a line whose entire question is durability, an agent that lifts the
+response rate and leaves time to progression where it was is close to a negative. Recorded, not
+added. Only the exposure transfers, as an order of magnitude, since lysosomal accumulation of a
+weak base is mechanism-level rather than lineage-level.
+
+**3. The non-substrate premise: an assertion replaced by a measurement.** A canine lymphoid line
+driven to doxorubicin resistance became resistant to doxorubicin and vincristine but **not to
+prednisolone**, with P-glycoprotein and rhodamine-123 transport both strongly up, MRP-1 and BCRP
+unchanged, and everything fully reversed by a specific P-glycoprotein inhibitor (Zandvliet 2014,
+PMID 24975508). This line carried the efflux escape route with its answer asserted. What
+transfers is the transporter biology, not a potency: the phenotype is single-pump, reversible,
+and does not recruit the other two pumps. Against that, an earlier reference check found
+P-glycoprotein *not* functional in four canine lines of another tumour, so this licenses the
+non-substrate argument where the pump is shown active, not everywhere.
+
+**4. The checkpoint harm number: the one import that changes a number here.** 12 dogs on a
+canine-chimeric anti-PD-L1 antibody at 2 or 5 mg/kg every two weeks: any-grade treatment-related
+events in 8 of 12, grade 3 transaminase elevation in one and **grade 4 thrombocytopenia in
+another**, objective response 2 of 8 evaluable (Maekawa 2023, PMID 37792729). The dossier did not
+say that **the cohort includes one dog with this tumour**, which makes it the only in-disease
+exposure to the class on record; that dog was not a responder, and one dog is an exposure, not a
+response rate. This programme charged the antibody to the **immune** axis alone at 0.283. A grade
+4 platelet event is a **marrow** event, and marrow is the one axis the optimizer finds binding,
+so the axis assignment was incomplete.
+
+| | before | after |
+|---|--:|--:|
+| marrow budget available to the drugs | 0.330 | **0.218** |
+| worst-clone margin | 1.261 | **1.154** |
+| closing agent's dose, fraction of maximum | 0.43 | **0.39** |
+
+Charged as a one-time course hazard at the Beta posterior on 1 event in 12 (0.143, not the raw
+8.3%, because a single event in a cohort that small is driven by cohort size), it costs 0.107 of
+margin. **The verdict does not flip**, for the reason established earlier today: the margin is
+not near zero, so the dose binds the objective and not the verdict. The correction is still worth
+making, because the next correction on this axis now starts from 0.218 rather than 0.33.
+
+### The route gap: metabolic dependency enumerated as a class
+
+Reaching a class through one instance does not satisfy rule 9, and this line reached metabolic
+escape only through ferroptosis. Searched rather than recalled; the literature is thin and one
+paper carries it, in this disease and this species. In canine cells of this tumour, aerobic
+glycolysis produces excess lactate and lysine lactylation regulates transcription; under glucose
+deprivation global lactylation falls and the remainder redistributes to the transcription start
+sites of ATF4-regulated stress-response, asparagine-synthesis and immune genes; ATF4 knockout
+abrogates that activation; labelled-glutamine tracing shows the cells **synthesise asparagine
+from glutamine when glucose is scarce**; and in patient tissue the mark is heterogeneous with
+M2-like macrophages preferentially infiltrating the **low**-lactylation regions (Suzuki 2026,
+Hokkaido University, PMID 41767677).
+
+Two nodes are named: asparagine synthetase, and ATF4 as the hub. **The obvious agent is the
+wrong one.** Asparaginase is licensed and depletes extracellular asparagine, but the measurement
+says these cells make asparagine intracellularly from glutamine precisely under the scarcity
+asparaginase creates, so an enzyme stripping the supply is defeated by the route that was
+measured. The dependency is the synthetase, which is undrugged in this species. **And the
+polarisation finding cuts against this programme:** low-lactylation regions preferentially
+attract M2-like macrophages, while this programme's second agent is a macrophage activator whose
+purpose is to push polarisation the other way, so lowering the mark would recruit, into the
+regions it acts on, the state the activator is there to reverse. Graded **assessed, not in the
+model**, excluded for two stated mechanistic reasons rather than for absent canine data. What
+would change it: an asparagine-synthetase inhibitor with in-vivo data in any species, or an
+in-vivo measurement that lowering the mark actually shifts polarisation.
+
+### The anti-angiogenic mechanism note
+
+In this disease an anti-angiogenic attacks the malignant **lineage**, not the stroma, because the
+tumour is itself of endothelium. The clinical rejection of the class stands unchanged: the
+single-arm thalidomide series reached a median of 172 days, identical to the negative
+kinase-inhibitor arm, and across the class the split in outcomes runs along the partner drug.
+But the reason recorded here was that it is a microenvironment agent, and that reason is wrong
+for this tumour. Keeping a right conclusion for a wrong reason is how a conclusion survives into
+a setting where it does not hold.
+
+Nothing was pushed the other way. The shared-citation count between the branches is deliberately
+not recorded as a measure of anything, because those modules reason across all 22 diseases at
+once.
