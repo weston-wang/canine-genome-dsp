@@ -1809,3 +1809,26 @@ arithmetic. The TBI component of `total body irradiation + transplant` is CONDIT
 its own, access recorded, toxicity still charged -- which is how the blood line files it; its kind taxonomy
 (RATE / ONE_OFF_CLEARANCE / CONDITIONING) is the one to port rather than invent a second spelling of, and that line has
 been asked for the module.
+
+## M.61 - is any live potency an in-vitro figure wearing the MEASURED grade? No, and here is what each of the two actually carries
+
+Another line found eighteen in-vitro concentrations registered at the grade it reserves for something counted in dogs with
+the disease. A 48-hour cell-line IC50 is a FLOOR on what a dog needs, not a measurement in one, and a provenance helper
+that checks a source exists and was read will not catch it.
+
+Run here over the ELEVEN AGENTS THE REPORTED PROGRAMMES ACTUALLY USE, reading each potency field rather than word-searching
+the record (a grade word anywhere in an agent's prose says nothing about what its potency carries -- six agents in the wider
+catalogue match a naive search and none of them is a live agent):
+
+**Two live agents derive potency against a canine cell-line IC50, and both are graded correctly.**
+
+- `continuous intrathecal cytarabine (pump)`: 1.10/day, graded **TRANSFER**, from a held CSF setpoint of 3 uM against the
+  canine-lymphoma-line IC50 of 0.38 uM at 48 h (PMID 25715778). A concentration-against-potency derivation, which is the
+  uncapped kind, and it does not claim MEASURED. Worth noting beside it that the setpoint is a design choice and the
+  canine CSF volume behind the dose is assumed at ~30 mL; the clearance half-life (113 min) is measured.
+- `cytarabine ocfosfate, oral continuous`: also derived against the 48-hour line IC50, but **the canine OUTCOME ceiling of
+  0.063/day binds instead** (`min(derived, outcome)`, section M.41), so the in-vitro figure is not the number the model
+  consumes.
+
+The other nine carry no in-vitro term in the potency field at all. So this defect class is absent here, which is recorded
+so it is not re-raised -- and the check that found it absent is the one to re-run, not the word search.
