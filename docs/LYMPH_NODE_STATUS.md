@@ -2634,3 +2634,69 @@ Three consequences, recorded so the next session does not re-derive them:
 - Any agent whose value is on the clock rather than on the rate has been systematically under-selected. The graft is one.
   The one-time consolidations are the class: `COURSE_AGENTS` exists precisely because a course that ENDS can leave a
   lineage extinct while its annual average looks small, and the margin objective sees only the average.
+
+## M.82 - arrest then clear: the senescence/senolytic axis, and why the canine resistance data do NOT rule it out
+
+Wes (2026-12-31): *"Can't you stop it then give a senolytic"*, aimed at the B-cell problem of M.75 -- the quiescent
+efflux-high progenitor E5 that no division-dependent drug can finish inside its window. Searched in English and, in
+substance, Chinese: both of the key papers below are from China Pharmaceutical University, Nanjing, and share an author.
+
+**1. The simpler half is ALREADY IN THE RECORD and splits by lineage (rule 1, checked before searching).** A BCL-2
+inhibitor kills a non-dividing lymphoid cell by construction: venetoclax is a catalogued agent on `Axis.APOPTOSIS`, whose
+definition in `core/regimen.py` reads "BCL2 / intrinsic apoptosis (**position-independent, not division-gated**)", and its
+`division_gated` flag is False. The canine measurement (PMID 36433867, doi 10.1111/jvim.16587) is already cited here:
+
+| canine cells | venetoclax EC50 | navitoclax EC50 |
+|---|---|---|
+| neoplastic T, n=7 | **23 ± 18 nM** | 45 ± 42 nM |
+| non-indolent B, 6 of 7 resistant | **288 ± 700 uM** | **225 ± 540 uM** |
+| unclassified leukaemia, n=4 | 490 ± 660 nM | **17 ± 0.12 nM** |
+
+**2. The record had read only the venetoclax half of that paper, and the navitoclax half refutes my own first
+hypothesis.** My reasoning on reading Wes's message was that B-cell venetoclax resistance might BE BCL-xL dependence,
+which would make a dual BCL-2/BCL-xL senolytic the answer. The same paper tested navitoclax and measured 225 uM in canine
+B-cell -- no better than venetoclax, and "malignant B cells did not differ in sensitivity to NAV compared with normal nodal
+B cells (P = .17)". The authors say why: their findings "do not support BCL2-dependence in the majority of non-indolent
+canine B cell cancers", and they name **MCL1** as the dependency to investigate instead. **This is the second paper tonight
+cited here for half its content** (M.73 was the first), and the defect class named there applies unchanged.
+
+**3. And that does NOT rule out what Wes proposed, because those numbers are measured on the wrong cell state.** This is
+the finding. The one-two punch paper (PMID 34603598, doi 10.1155/2021/5529518) shows senescence induction **CREATES** the
+dependency: wogonin at non-lethal concentrations drove T-cell malignancies into p53-dependent senescence (SA-beta-Gal up,
+hTERT and C-MYC suppressed, DNA-damage response), and "we found the **upregulated expression of BCL-2 in senescent T-cell
+malignancies** because of the antiapoptotic properties of senescent cells", after which navitoclax was "highly effective".
+Explicitly: *"the 'one-two punch' approach increased the sensibility of T-cell malignancies **with low expression of BCL-2**
+to Navitoclax."*
+
+So a cell that is BCL-2-independent in its parent state can be made senolytic-sensitive by being driven into senescence.
+The canine B-cell figures bound the PARENT state and bound the induced state only weakly. Excluding the route on them
+would have been failure 8 -- dismissing a class on data from the wrong state -- and it is exactly what I was about to do.
+
+**4. Step one has a measured canine dataset, which is better grounding than most agents on this line.** Wogonin,
+subchronic toxicity and PK in Beagles (PMID 19397969, doi 10.1016/j.jep.2009.04.031, same group): IV 15, 30 and 60 mg/kg
+per day **for 90 days**, no significant organ changes, innocuous dose established at 60 mg/kg, about **38.5x the human
+trial dose by body surface area**; single 20 mg/kg gives AUC-infinity 2137.9 +/- 231.4 ng.h/mL and t1/2 1.51 +/- 0.43 h.
+
+**5. THE DECISIVE SCOPING, and it lands on a stratum this model already carries.** The induction step is **p53-dependent**.
+This line's strata are TP53-clonal or not. So the route is predicted to work in the **TP53-normal** stratum and to **fail by
+mechanism** in the **TP53-clonal** one -- which is the harder stratum and the one the line already flags as where closure
+is thinnest. That is a decidable, stratum-scoped statement rather than a share of dogs (M.79), and it is testable against
+the existing stratification without a new axis.
+
+**6. Three obstacles, named rather than waved past.**
+   - **E5 is EFFLUX-HIGH and wogonin is a flavonoid.** Flavonoids are P-glycoprotein substrates, so step one meets the
+     efflux escape already in this ledger, on the very lineage it is aimed at. That is the first thing to quantify.
+   - **The senolytic's harm goes to PLATELETS, and in the dog specifically.** PMID 36433867's introduction records that
+     venetoclax was developed "after the observation of dose-limiting thrombocytopenia **in both people and dogs** treated
+     with NAV, secondary to the reliance of platelets on BCLxL for survival". So navitoclax is charged to the platelet
+     axis, in a programme whose marrow axis is already the binding one (M.81). Platelet-sparing BCL-xL inhibitors are
+     described as in development, which is a forward path and not a current agent.
+   - **Exposure is unresolved.** t1/2 of 1.51 h against an in-vitro senescence induction measured over days is a real gap;
+     an AUC of 2138 ng.h/mL at 20 mg/kg is about 7.5 uM.h for a 284 Da molecule. Whether the senescence-inducing
+     concentration is reachable and sustainable in a dog is the question, and it is an exposure question with a measurable
+     proxy rather than a concept (rule 14).
+
+**No rate enters the catalogue.** Both steps are mechanism, in human cells for step two and in canine safety only for step
+one, so the route goes on the FORWARD TRACK at tier NEAR-FUTURE with its persistence and kill swept, never catalogued.
+What it would close if both steps work: E5 in the TP53-normal stratum, which is the lineage that currently forces the
+B-cell programme to need the top 0.9% of the transfer prior. What it does not touch: the TP53-clonal stratum, by mechanism.
