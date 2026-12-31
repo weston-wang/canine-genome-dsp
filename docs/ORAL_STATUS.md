@@ -31,6 +31,7 @@ What is settled so far:
 | item | state |
 |---|---|
 | Base branch | `project/spleen` at `b66d240` (see "Why this base" below) |
+| Other lines' disease analyses | **removed from this branch** (see "What was removed" below); only machinery kept |
 | Numbers inherited from another line | **none**, by rule; guarded by a test once the modules land |
 | Pull request | **none, on purpose** (see below) |
 | Literature languages searched | English, Japanese, Chinese, Korean, Italian, German, Spanish/Portuguese, French |
@@ -64,6 +65,66 @@ branches did not argue for a different base, with three findings that the next t
 3. **The brain is a real site for this tumour.** It was found at necropsy in about a third of dogs
    whose brain was examined, so a sanctuary row is needed from the start.
 
+### What was removed from this branch, and what was kept
+
+Branching from `project/spleen` carried that line's whole disease analysis, and (because that branch
+had itself been merged with the histiocyte work) a second line's as well. **Neither disease was ever
+analysed on this branch.** The files were inherited by the branch operation and removed on the day the
+branch was opened, before any modelling work landed on top of them. Nothing was analysed here and then
+deleted, and no result was discarded: both analyses are live on their own branches, listed in
+`CLAUDE.md` under "Where things live".
+
+**Removed** — 154 files, the two other lines' disease-specific content:
+
+| what | files |
+|---|---|
+| The spleen line's analysis | `src/canine_dsp/hsa_*.py` (49 modules) and `tests/test_hsa_*.py` (49 tests) |
+| Its documents | `docs/SPLEEN_STATUS.md`, `docs/SPLEEN_DURABLE_RESPONSE.md`, `docs/platform_view/` |
+| Its diagram | `tools/spleen_flow_page.py`, `tools/spleen_flow/` (4 assets), `tests/test_spleen_flow_page.py` |
+| The histiocyte line's analysis | `histiocytic_origin.py`, `histiocytic_cli.py`, `mapk_resistance.py`, `mapk_scenarios.py`, `mapk_cli.py` |
+| Arguments built on that engine | `antigen_convergence*.py`, `mutational_supply*.py`, `pharmacology*.py`, `single_patient*.py`, `endurance_answer_cli.py` |
+| Its data | the `canine_histiocytic_sarcoma_cell_lines` row of `data/sources.csv` |
+| Their prose | `README.md` sections "MAPK inhibitor resistance in histiocytic sarcoma" and "PI3K/mTOR-inhibitor resistance in canine hemangiosarcoma" (1,528 lines), replaced by a pointer |
+| Their command-line wiring | the subcommands for all of the above in `src/canine_dsp/cli.py`, which was rebuilt from `main`'s copy plus the AlphaFold commands |
+
+**Kept, because it is genuinely shared and carries no disease content** (checked, not assumed: none of
+these imports any disease module, and none holds a disease constant):
+
+- `alphafold.py`, `alphafold_cli.py` — AlphaFold DB client and confidence-track analysis.
+- `uniprot.py` — gene symbol to accession resolution.
+- `dla_binding.py` — canine MHC class I (DLA) peptide-binding prediction via IEDB. This line needs it:
+  the vaccine question here turns on which antigens a dog's own MHC can present.
+- `spectral.bicoherence()` — a generic third-order estimator added on the donor branch.
+- `CLAUDE.md` — the working agreements, byte-identical on every branch by design.
+- Everything already on `main`: the DSP engine, the two benchmarks, their tests and documents. These
+  are not the donor's; they predate every line. **Caution for this line specifically:** `main`'s
+  benchmark is named for *melanoma*, so its numbers are one import away from reading as this disease's
+  own. They are the human skin disease at stages III-IV (see finding 2 above). The import guard
+  fences them off along with the removed modules.
+
+**What could not be kept as files, and is therefore being re-implemented:** the toxicity gate, the
+net-survival gate, the chance-constrained optimiser, the site/mark machinery and the generated-diagram
+harness. The instruction was to keep these, and the honest report is that they do not exist in a
+portable form. Checked module by module rather than assumed:
+
+- `hsa_toxicity.py` — `BUDGET = 0.33` and `phase_load()` are disease-neutral, but `LOADS`, `EFFECTS`,
+  `PROGRAMMES` and the phase definitions are that disease's drug table, and the gate functions read
+  them from module scope.
+- `hsa_net_survival.py` — `DEATH_RISKS`, `DISEASE_BASELINE`, `COMPARATORS` and the published
+  stratification are that disease's cohorts; `net_survival()` defaults to that line's programme.
+- `hsa_optimize.py` — every coefficient is that disease's effect size, and its organ axes are
+  marrow / inflammation / immune / bladder, which are not this disease's limiting organs (jaw bone is).
+- `hsa_site_enumeration.py` — imports `hsa_deterministic_closure` and enumerates that disease's sites.
+
+So the method is separable and the code is not. Keeping any of those files would leave another
+disease's drug table and cohorts one import away from this line's model, which is the defect class
+this project cares most about. They are carried as **method**, re-implemented in `oral_*` against this
+disease's own sources, and the rule-3 inventory of each component as ported, adapted or skipped is
+written as the modules land. Two arguments are worth re-deriving rather than re-importing, and are
+recorded here so they are not lost with the files: that a vaccine covers resistance routes a drug does
+not (`antigen_convergence`), and that a low point-mutation burden should make escape rarer
+(`mutational_supply`). Both need this disease's own mutation data, which it has.
+
 ---
 
 ## Dated record
@@ -73,3 +134,11 @@ branches did not argue for a different base, with three findings that the next t
 Created from `project/spleen` at `b66d240`. First commit is this file. The record of what the
 existing lines taught, which this line is built to carry from the first commit, is in `CLAUDE.md`
 (failures 1 to 11, rules 1 to 15) and is not repeated here.
+
+### 2026-12-31 — the other lines' disease analyses stripped
+
+154 files removed, listed in "What was removed" above. The remaining suite is green: 95 tests pass
+(`PYTHONPATH=src python3 -m pytest tests/`, 47 s). `canine-dsp --help` was rebuilt from `main`'s
+command set plus the two AlphaFold commands, so no removed module is reachable from the command line.
+Dependencies this branch's suite needs, beyond numpy/scipy/pytest: scikit-learn, pandas, matplotlib,
+PyWavelets, xlrd, torch (plain PyPI; `download.pytorch.org` is blocked from this container).
