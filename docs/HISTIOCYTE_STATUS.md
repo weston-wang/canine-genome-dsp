@@ -5423,3 +5423,46 @@ rows stay what they are: HOLDS that can never become CLEARS.
 NOT YET RUN from the same relay: whether this line's genotype tiers file a MISSING TARGET as an escape
 route rather than as a fact about the dog, which on the bladder line let a dog with no target score
 better than a dog with one.
+
+## 2026-12-31 (late): which endpoint the potency figures came from, and the verdict both ways
+
+THE SHARPEST CHALLENGE THIS LINE HAS HAD, relayed from the mammary line, because it reaches the two
+kills everything else rests on. A CYTOSTATIC POTENCY ASSAY LANDS BACK AT THE CEILING: a concentration
+that halves PROLIFERATION has total arrest as its maximum effect, so pairing it with a real exposure
+figure does not escape the growth-rate cap. What escapes is a CYTOTOXIC endpoint, clonogenic survival
+or an LC50, and not any concentration-against-potency pairing as such.
+
+THE ARITHMETIC THAT DECIDES IT IS UNKIND TO THIS LINE'S FIGURES. In a viability assay read at time t
+against a growing control, COMPLETE ARREST ALREADY PRODUCES 2^(-t/T) OF CONTROL. At 24 hours in a line
+doubling in about 24 hours that is 50% of control, so an IC50 at 24 hours is exactly what total arrest
+produces and distinguishes nothing; at 48 hours arrest gives 25%, so an IC50 is reached before full
+arrest. Only a signal below the TIME-ZERO value proves cells were lost. The proteasome inhibitor's
+241/244 nM is a VIABILITY readout at 24 and 48 hours, so THAT FIGURE ALONE CANNOT BE SHOWN TO BE
+CYTOTOXIC; what argues it is, is class mechanism (proteasome inhibition is pro-apoptotic, and the
+screen that put the class forward found the histiocytic line sensitive at 10-16 nM), which is an
+inference and is now labelled as one. The mebendazole potency's endpoint is not named in this line's
+record at all, which is itself the defect. The standard drug is the only one of the three whose
+endpoint is unambiguous about cells being lost, because it is measured shrinkage in dogs.
+
+THE VERDICT UNDER THE STRICT READING, computed rather than feared: if both concentration-derived kills
+are growth-inhibition endpoints, only the shrinkage-derived kill subtracts and CLEARING GOES TO ZERO
+at every site, every response state and every resistance fold -- not because that kill is small but
+because it is the only term left that subtracts, and an arrest term multiplies a positive growth rate
+and can never reach it. HOLDING SURVIVES IN 12 OF 30 ROWS, all responder rows at sites whose own bar
+is below 0.0444/day, with the marrow failing even there because its bar is the highest on the line.
+
+THE DECOMPOSITION PUBLISHED EARLIER SURVIVES IN FORM AND REVERSES IN CONTENT: under the favourable
+reading all 22 holding rows hold on a kill; under the strict reading 12 hold on a kill and the rest
+would hold only because a bar fell. The distinction was the right one to publish. It is the INPUT that
+is in question, not the arithmetic.
+
+WHICH ENDPOINT THE PROTEASOME INHIBITOR'S IC50 IS IS NOW THE SINGLE LARGEST OPEN ITEM ON THIS LINE.
+Nothing else outstanding can move the result this far: it is the difference between 8 clearing rows
+and none. It is answered by a FIGURE and not by an assay this line has to run -- either the cited paper
+reports signal below time zero, or a clonogenic-survival or LC50 figure exists for this class in these
+lines. Until one is in hand the credited rate is unchanged and BOTH verdicts are reported.
+core/which_endpoint.py.
+
+AND THE TWO UNCERTAINTIES ARE NOW WRITTEN DOWN AS A PAIR, never a product, since clearing is binary:
+the swept share says what fraction of our parameter space admits the result, the per-dog share says
+which dogs an operation failed to cure, and a product of the two describes no world that exists.

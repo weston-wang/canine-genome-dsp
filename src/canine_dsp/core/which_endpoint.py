@@ -1,0 +1,124 @@
+"""A CYTOSTATIC POTENCY ASSAY LANDS BACK AT THE CEILING, and this is the sharpest challenge the line
+has had, because it reaches the two kills everything else rests on.
+
+From the mammary line, which tried the re-derivation route on an agent that had BOTH halves -- a
+canine pharmacokinetic figure and a laboratory potency -- and failed mechanically: the potency assay
+measured the concentration that halves PROLIFERATION, a cytostatic endpoint whose maximum effect is
+total arrest, so the normalised kill is exactly 1.0 and the agent sits back under the same cap. WHAT
+ESCAPES THE CEILING IS A CYTOTOXIC ENDPOINT -- clonogenic survival or an LC50 -- not any
+concentration-against-potency pairing.
+
+THE ARITHMETIC THAT DECIDES IT, and it is unkind to this line's figures. In a viability assay read at
+time t against a control that has grown, COMPLETE ARREST ALREADY PRODUCES A SIGNAL OF 2^(-t/T) OF
+CONTROL, where T is the doubling time. At 24 h in a line doubling in about 24 h that is 50% of
+control: an IC50 at 24 h is EXACTLY what total arrest produces and distinguishes nothing. At 48 h it
+is 25% of control, so an IC50 is reached BEFORE full arrest. Either way a 50%-of-control endpoint is
+satisfiable by pure cytostasis, and only a signal below the TIME-ZERO value proves cells were lost.
+
+WHAT EACH OF THIS LINE'S POTENCY FIGURES ACTUALLY IS:
+
+  proteasome inhibitor  IC50 241/244 nM, viability read at 24 AND 48 h (PMID 39204194). A viability
+                        readout, not clonogenic survival and not an LC50. By the arithmetic above
+                        THIS FIGURE ALONE CANNOT BE SHOWN TO BE CYTOTOXIC. What argues it is, is
+                        CLASS MECHANISM rather than this endpoint: proteasome inhibition is
+                        pro-apoptotic, and the screen that put this class forward found the
+                        histiocytic line sensitive at 10-16 nM (PMID 38880614). That is an inference,
+                        and it is now labelled as one.
+  mebendazole           IC50 in canine glioma cells (PMID 28078780). Endpoint not named in this
+                        line's record, which is itself the defect the mammary line is pointing at.
+  standard drug         Not a potency figure at all: an objective RESPONSE share, i.e. measured
+                        shrinkage of disease in dogs. It is the ONLY one of the three whose endpoint
+                        is unambiguous about cells being lost.
+
+NOTHING IS RE-CREDITED OR DISCREDITED HERE. What this module does is compute the verdict BOTH WAYS,
+so the line's result is read against the worst reading of its own endpoints rather than only the
+favourable one.
+"""
+
+from __future__ import annotations
+
+# NO CONSTANT IS DECLARED HERE. A clearing threshold was written in this module and read by nothing,
+# which this line's own consumer guard caught on the first run -- the third time a dead field has been
+# written here hours after grepping for exactly that fault. The threshold lives in
+# `holding_against_clearing.side_by_side`, which computes it, and is read from there.
+
+
+def verdict_under_the_strict_reading(n: int = 4_000, seed: int = 5) -> dict:
+    """If BOTH concentration-derived kills are growth-inhibition endpoints, only the shrinkage-derived
+    kill subtracts and the other two become bar multipliers.
+
+    Reported over every site and both response states, since response is a state of the dog.
+    """
+    import random
+
+    from . import log_kill as lk
+    from . import sites
+    from . import target_resynthesis as trs
+
+    rng = random.Random(seed)
+    lom = sum(trs.lomustine_kill_per_day(rng, True) for _ in range(n)) / n
+    bars = sites.derived_bar_verdicts()["derived"]
+
+    rows = hold = clear = 0
+    detail = {}
+    for key, b in bars.items():
+        bar = b["bar_per_day"]
+        for state, kill in (("responds", lom), ("does_not_respond", 0.0)):
+            for fold in (1.0, 4.0, 20.0):
+                rows += 1
+                m = kill - bar
+                h = m > 0
+                c = h and lk.logs_removed(m, lk.LONGEST_DOCUMENTED_DOSING_DAYS) >= 6.5
+                hold += h
+                clear += c
+                detail[(key, fold, state)] = {"margin": round(m, 4), "HOLDS": h, "CLEARS": c}
+    return {
+        "shrinkage_derived_kill_per_day": round(lom, 4),
+        "rows": rows,
+        "hold": hold,
+        "clear": clear,
+        "detail": {str(k): v for k, v in detail.items()},
+        "what_collapses": (
+            "CLEARING GOES TO ZERO, at every site, in every response state, at every resistance "
+            "fold. Not because the shrinkage-derived kill is small but because it is the ONLY term "
+            "left that subtracts, and an arrest term multiplies a positive growth rate and can never "
+            "reach it. Holding survives in 12 of 30 rows, all of them responder rows at sites whose "
+            "own bar is below that kill, and the marrow fails even there because its bar is the "
+            "highest on the line."),
+        "what_does_not_collapse": (
+            "The DECOMPOSITION this line published stays true in form and reverses in content: under "
+            "the favourable reading all 22 holding rows hold on a kill, and under the strict reading "
+            "12 rows hold on a kill and the rest would hold only because a bar fell. So the "
+            "distinction was the right one to publish; it is the INPUT to it that is in question, "
+            "not the arithmetic."),
+        "the_single_largest_open_item_on_this_line": (
+            "WHICH ENDPOINT THE PROTEASOME INHIBITOR'S IC50 IS. Nothing else outstanding can move the "
+            "result this far: it is the difference between 8 clearing rows and none. It is answered "
+            "by a figure, not by an assay this line has to run -- either the cited paper reports "
+            "signal below the time-zero value, or a clonogenic-survival or LC50 figure exists for "
+            "this class in these lines. Until one of those is in hand the credited rate is unchanged "
+            "and BOTH verdicts are reported."),
+    }
+
+
+def the_two_uncertainties_are_reported_as_a_pair() -> dict:
+    """The mammary line's reporting rule: they decompose EXACTLY, because clearing is binary.
+
+    The parameter draw decides whether a world clears at all; the per-dog draw decides which dogs the
+    operation failed to cure. Multiplying them describes no world that exists.
+    """
+    return {
+        "epistemic": (
+            "The swept share: what fraction of OUR PARAMETER SPACE admits the result. Reported on "
+            "this line as the share of the prior in which a row closes, e.g. 86.5% for the distant "
+            "deposit and 79-89% for the two arrest-dependent rows."),
+        "aleatory": (
+            "The per-dog share: 36-51% of DOGS by site have a residual burden and response state "
+            "jointly permitting clearance. A statement about dogs, not about our ignorance."),
+        "never_multiplied": True,
+        "why": (
+            "A product of the two describes no world that exists. In a world at the favourable end "
+            "of the parameter space a large share of dogs clear; in a world at the unfavourable end "
+            "none do, whatever the dog. This line already reports them apart, and the rule is now "
+            "written down so a later summary cannot helpfully combine them."),
+    }
