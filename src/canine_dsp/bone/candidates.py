@@ -1,0 +1,439 @@
+"""EVERY KIND OF TREATMENT THAT COULD BEAR ON THIS DISEASE, listed before any is scored.
+
+Rule 9: a result is only as complete as the candidate list it searched, so the list is written
+down first, class by class, from the literature and not from memory. Rule 13: a class may be
+dropped only for a stated scientific reason, never because dog data are thin.
+
+NOTHING HERE IS A CLAIM THAT A TREATMENT WORKS. Every entry carries the status NOT YET SCORED.
+What each entry records is what has actually been MEASURED for it in dogs with this disease (or
+the nearest evidence), which tier it is in, and whether a controlled result has already come back
+negative. The negatives matter as much as the positives: they are the candidates the closing work
+must not quietly re-propose.
+
+TIERS (rule 13, the user's words: "include near future ones that are scientifically sound. Just
+nothing that's pure theoretical"):
+  exists today  -- licensed, usable off-label, or already given to dogs in a trial
+  near-future   -- the modality has clinical-stage evidence in people or dogs and a stated path to
+                   the dog
+  theoretical   -- no clinical evidence of the mechanism anywhere. Never counts toward closure.
+
+The tier is an ARGUMENT TO A FUNCTION here, closure_eligible(), from the first commit. On another
+line the tiers were labels no function read, so a theoretical agent could have entered the
+arithmetic unimpeded.
+
+This module imports nothing from any other disease line.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+NOT_YET_SCORED = "NOT YET SCORED"
+
+EXISTS_TODAY = "exists today"
+NEAR_FUTURE = "near-future"
+THEORETICAL = "theoretical"
+TIERS = (EXISTS_TODAY, NEAR_FUTURE, THEORETICAL)
+
+# How a negative result was obtained. Empty string means no negative is on record.
+RANDOMISED = "randomised trial"
+CONTROLLED = "compared with dogs treated at the same centres"
+HISTORICAL = "compared with a historical control"
+SINGLE_ARM = "single group, no control"
+NEGATIVE_BASES = ("", RANDOMISED, CONTROLLED, HISTORICAL, SINGLE_ARM)
+
+
+class UnknownName(KeyError):
+    """A class key, tier or basis this module does not define."""
+
+
+# key -> (plain name, the entry of the rule-9 minimum list it answers, or "")
+CLASSES: dict[str, tuple[str, str]] = {
+    "surgery": ("surgery on the primary and on deposits", ""),
+    "cytotoxic": ("chemotherapy", "cytotoxics"),
+    "targeted": ("targeted drugs", "targeted drugs"),
+    "antibody_adc": ("antibodies and antibody-drug conjugates", "antibodies and ADCs"),
+    "bispecific": ("antibodies that bring T cells to the tumour", "bispecifics"),
+    "cell_therapy": ("cell therapies", "cell therapies"),
+    "transplant": ("marrow or stem-cell transplant", "stem-cell and marrow transplant"),
+    "vaccine": ("vaccines", "vaccines and other active immunotherapy"),
+    "checkpoint_cytokine": ("checkpoint antibodies and immune signalling proteins",
+                            "checkpoint and cytokine agents"),
+    "innate_activator": ("activators of the body's scavenger cells",
+                         "vaccines and other active immunotherapy"),
+    "oncolytic_virus": ("viruses that infect tumour cells", ""),
+    "radiation": ("radiation from outside the body", "radiation"),
+    "radionuclide": ("radioactive drugs", "radiation"),
+    "bone_agent": ("drugs that act on bone", ""),
+    "local_ablation": ("destroying a deposit in place", ""),
+    "delivery": ("putting a drug where the disease is", "sanctuary-site delivery"),
+    "host_directed": ("drugs aimed at the dog's own cells that help the tumour", ""),
+    "metabolic": ("starving the tumour of a fuel", ""),
+    "epigenetic": ("drugs aimed at how genes are switched on and off", ""),
+}
+
+RULE_9_MINIMUM = (
+    "cytotoxics", "targeted drugs", "antibodies and ADCs", "bispecifics", "cell therapies",
+    "stem-cell and marrow transplant", "vaccines and other active immunotherapy",
+    "checkpoint and cytokine agents", "radiation", "sanctuary-site delivery",
+)
+
+
+@dataclass(frozen=True)
+class Candidate:
+    name: str
+    cls: str
+    tier: str
+    what_is_known: str
+    evidence: str
+    negative_basis: str = ""
+    status: str = NOT_YET_SCORED
+
+
+CANDIDATES: tuple[Candidate, ...] = (
+    # ------------------------------------------------------------------ surgery
+    Candidate("amputation of the limb", "surgery", EXISTS_TODAY,
+              "alone, median survival 19.2 weeks in 162 dogs; 72.5% died of spread; 11.5% alive "
+              "at one year and 2.0% at two.",
+              "Spodnick 1992, PMID 1577656."),
+    Candidate("limb-sparing surgery with an implant or graft", "surgery", EXISTS_TODAY,
+              "survival like amputation with chemotherapy (median 289 days in 45 dogs); regrowth "
+              "in the limb 24%, infection 78%, implant problems 36%. 31 of 192 dogs later "
+              "needed the limb removed.",
+              "Mitchell 2016, PMID 26731595, doi 10.1111/vsu.12423; Wustefeld-Janssens 2020, "
+              "PMID 31177624, doi 10.1111/vco.12513."),
+    Candidate("removal of lung deposits", "surgery", EXISTS_TODAY,
+              "36 dogs: relapse-free for a median 128 days afterwards when the first relapse came "
+              "300 days or more after diagnosis, 58 days when it came sooner; 95 days with one "
+              "or two nodules, 53 with three or more.",
+              "O'Brien 1993, PMID 8511842, doi 10.1111/j.1532-950x.1993.tb01682.x."),
+    # ------------------------------------------------------------------ chemotherapy
+    Candidate("carboplatin, six doses, after amputation", "cytotoxic", EXISTS_TODAY,
+              "time to relapse 425 days in one arm of a 50-dog randomised trial; 180 days, with "
+              "survival 282 days, in the standard arm of the largest randomised trial.",
+              "Skorupski 2016, PMID 24118677, doi 10.1111/vco.12069; LeBlanc 2021, PMID 33753454, "
+              "doi 10.1158/1078-0432.CCR-21-0315."),
+    Candidate("carboplatin alternating with doxorubicin", "cytotoxic", EXISTS_TODAY,
+              "WORSE than carboplatin alone: time to relapse 135 against 425 days (P = 0.04).",
+              "Skorupski 2016, PMID 24118677, doi 10.1111/vco.12069.", RANDOMISED),
+    Candidate("carboplatin with gemcitabine", "cytotoxic", EXISTS_TODAY,
+              "time to relapse 203 days, survival 279 days; the authors judge it no better than "
+              "carboplatin alone.",
+              "McMahon 2011, PMID 21488959, doi 10.1111/j.1939-1676.2011.0697.x.", SINGLE_ARM),
+    Candidate("carboplatin as one infusion under the skin", "cytotoxic", EXISTS_TODAY,
+              "survival 196 days in 45 dogs, which the authors call similar to amputation alone.",
+              "Santamaria 2019, PMID 31298641, doi 10.2460/javma.255.3.345.", SINGLE_ARM),
+    Candidate("cisplatin, four doses, after amputation", "cytotoxic", EXISTS_TODAY,
+              "survival 9.8 months in the placebo arm of a randomised trial; 13 of 14 died of "
+              "spread.",
+              "Kurzman 1995, PMID 9815961."),
+    Candidate("ifosfamide for visible spread", "cytotoxic", EXISTS_TODAY,
+              "2 of 17 dogs responded; survival 95 days from the first dose.",
+              "Batschinski 2014, PMID 22985083, doi 10.1111/j.1476-5829.2012.00355.x."),
+    Candidate("daily low-dose cyclophosphamide after carboplatin", "cytotoxic", EXISTS_TODAY,
+              "no gain in time to progression or survival; stopped for bladder inflammation in "
+              "11 of 19 dogs.",
+              "Matsuyama 2018, PMID 29772973, doi 10.2460/javma.252.11.1377.", CONTROLLED),
+    Candidate("trabectedin", "cytotoxic", NEAR_FUTURE,
+              "a licensed human sarcoma drug; cells of this tumour from dogs were more sensitive "
+              "to it in the laboratory than human ones. Not given to dogs with this disease.",
+              "Kono 2026, PMID 42725488, doi 10.1111/cas.70524."),
+    # ------------------------------------------------------------------ targeted drugs
+    Candidate("sirolimus added to standard care", "targeted", EXISTS_TODAY,
+              "no gain: time to relapse 204 against 180 days, survival 280 against 282.",
+              "LeBlanc 2021, PMID 33753454, doi 10.1158/1078-0432.CCR-21-0315.", RANDOMISED),
+    Candidate("toceranib", "targeted", EXISTS_TODAY,
+              "no gain as maintenance in 126 dogs (time to relapse 233 against 215 days); in "
+              "visible lung spread it shrank nothing and held 3 of 17.",
+              "London 2015, PMID 25923466, doi 10.1371/journal.pone.0124889; Laver 2018, "
+              "PMID 28621057, doi 10.1111/vco.12328.", RANDOMISED),
+    Candidate("auranofin added to standard care", "targeted", EXISTS_TODAY,
+              "40 dogs against 26 earlier controls: longer survival (P = 0.036), all of it in "
+              "male dogs; 10 dogs (25%) alive without measurable disease at 806 to 1,525 days.",
+              "Endo-Munoz 2020, PMID 31441983, doi 10.1111/vco.12533."),
+    Candidate("dasatinib", "targeted", EXISTS_TODAY,
+              "a licensed human drug; it reduced survival and invasion of dog tumour cells in the "
+              "laboratory. No outcome in dogs read.",
+              "Marley 2015, PMID 26310368, doi 10.1016/j.tranon.2015.03.006."),
+    # ------------------------------------------------------------------ antibodies and ADCs
+    Candidate("trastuzumab emtansine (an antibody carrying a toxin, aimed at HER2)",
+              "antibody_adc", NEAR_FUTURE,
+              "slowed dog tumours growing in mice; the plain antibody without the toxin did not. "
+              "A licensed human drug, not given to dogs with this disease.",
+              "Sakai 2025, PMID 40128930, doi 10.1292/jvms.24-0201."),
+    # ------------------------------------------------------------------ cell therapies
+    Candidate("vaccine from the dog's own tumour, then its own activated T cells, then "
+              "interleukin-2", "cell_therapy", EXISTS_TODAY,
+              "given WITHOUT chemotherapy after amputation: time to relapse 213 days, survival "
+              "415 days, 5 dogs alive past 730 days.",
+              "Flesner 2020, PMID 32649801, doi 10.1111/jvim.15852."),
+    Candidate("engineered T cells aimed at B7-H3, carrying a homing receptor", "cell_therapy",
+              NEAR_FUTURE,
+              "cleared dog tumours in most mice; the same cells without the homing receptor did "
+              "little. Most dog tumours carry the target and normal dog tissues tested did not.",
+              "Cao 2024, PMID 38554158, doi 10.1007/s00262-024-03642-4."),
+    Candidate("donor engineered killer cells aimed at B7-H3", "cell_therapy", NEAR_FUTURE,
+              "a trial in dogs with lung spread is open at a veterinary school; no result has "
+              "been posted. Laboratory killing shown for a related product.",
+              "University of Pennsylvania trial page, read 2026-12-31; De Maria 2025, "
+              "PMID 40944715, doi 10.1007/s00262-025-04163-4."),
+    Candidate("engineered T cells aimed at HER2", "cell_therapy", NEAR_FUTURE,
+              "dog T cells carrying the receptor killed dog tumour cells in the laboratory.",
+              "Mata 2014, PMID 25198528, doi 10.1097/CJI.0000000000000052."),
+    Candidate("natural killer cells", "cell_therapy", EXISTS_TODAY,
+              "the dog's own cells injected into the tumour after radiation: 5 of 10 dogs free of "
+              "spread at six months. Donor cells by vein were tolerated by 3 dogs with advanced "
+              "solid tumours.",
+              "Canter 2017, PMID 29254507, doi 10.1186/s40425-017-0305-7; Weisnicht 2026, "
+              "PMID 42461253, doi 10.1111/vco.70091."),
+    # ------------------------------------------------------------------ vaccines
+    Candidate("live bacterial vaccine carrying HER2", "vaccine", EXISTS_TODAY,
+              "promising in 18 dogs against earlier controls, then NO significant gain in the "
+              "larger follow-up; 4 of 49 dogs were infected by the vaccine strain.",
+              "Mason 2016, PMID 26994144, doi 10.1158/1078-0432.CCR-16-0088; Mason 2025, "
+              "PMID 39955616, doi 10.1016/j.ymthe.2025.02.023; Musser 2021, PMID 32729979, "
+              "doi 10.1111/vco.12642.", HISTORICAL),
+    Candidate("peptide vaccine made from bacteria-infected tumour cells", "vaccine",
+              EXISTS_TODAY,
+              "20 vaccinated dogs against 34 earlier ones on standard care: time to spread 308 "
+              "against 240 days, tumour-specific survival 621 against 278 days. Not randomised.",
+              "Marconato 2022, PMID 35267655, doi 10.3390/cancers14051347."),
+    Candidate("peptide vaccine against EGFR and HER2", "vaccine", EXISTS_TODAY,
+              "dogs made antibodies that bound both targets, and shrinkage at sites of spread is "
+              "shown; no count was read.",
+              "Doyle 2021, PMID 34419682, doi 10.1016/j.tranon.2021.101205."),
+    # ------------------------------------------------------------------ checkpoint and cytokines
+    Candidate("antibody against PD-L1", "checkpoint_cytokine", EXISTS_TODAY,
+              "a partial response in 1 of the 2 dogs with this tumour among 12 treated; 1 of 12 "
+              "had a grade 4 fall in platelets and 1 a grade 3 rise in a liver enzyme.",
+              "Maekawa 2023, PMID 37792729, doi 10.1371/journal.pone.0291727."),
+    Candidate("inhaled interleukin-15, for visible lung spread", "checkpoint_cytokine",
+              EXISTS_TODAY,
+              "of 18 dogs, one complete response lasting over a year, one partial, five stable.",
+              "Rebhun 2022, PMID 35680383, doi 10.1136/jitc-2022-004493."),
+    Candidate("inhaled interleukin-15, added to amputation and chemotherapy",
+              "checkpoint_cytokine", EXISTS_TODAY,
+              "WORSE than the historical control for both relapse-free and overall survival; the "
+              "trial was stopped.",
+              "Rebhun 2025, PMID 41209004, doi 10.3389/fimmu.2025.1672790.", HISTORICAL),
+    Candidate("inhaled interleukin-2 in liposomes", "checkpoint_cytokine", NEAR_FUTURE,
+              "complete disappearance of lung deposits in 2 of 4 dogs with this tumour, lasting "
+              "more than 12 and more than 20 months.",
+              "Khanna 1997, PMID 9083164."),
+    Candidate("interleukin-2 gene in liposomes, by vein", "checkpoint_cytokine", NEAR_FUTURE,
+              "3 of 20 dogs with chemotherapy-resistant lung spread had partial or complete "
+              "regression.",
+              "Dow 2005, PMID 16076252, doi 10.1089/hum.2005.16.937."),
+    # ------------------------------------------------------------------ innate activators
+    Candidate("macrophage activator in liposomes (L-MTP-PE)", "innate_activator", EXISTS_TODAY,
+              "three randomised trials. After amputation alone: 222 against 77 days (14 and 13 "
+              "dogs). "
+              "After cisplatin: 14.4 against 9.8 months (25 dogs). Given DURING cisplatin: no "
+              "gain (64 dogs).",
+              "MacEwen 1989, PMID 2733037, doi 10.1093/jnci/81.12.935; Kurzman 1995, "
+              "PMID 9815961."),
+    # ------------------------------------------------------------------ oncolytic viruses
+    Candidate("virus carrying interferon, by vein before surgery", "oncolytic_virus",
+              EXISTS_TODAY,
+              "about 35% long-term survivors, a larger share than in two comparison groups.",
+              "Makielski 2023, PMID 37965295, doi 10.1016/j.omto.2023.100736."),
+    Candidate("dog adenovirus built to multiply in bone-forming cells", "oncolytic_virus",
+              EXISTS_TODAY,
+              "11 dogs; no apparent gain in survival.",
+              "Agarwal 2021, PMID 33615011, doi 10.1016/j.heliyon.2021.e06210.", SINGLE_ARM),
+    # ------------------------------------------------------------------ radiation
+    Candidate("focused radiation to the primary instead of surgery", "radiation", EXISTS_TODAY,
+              "survival 233 days in 123 dogs, with fracture in 41%; with chemotherapy 350 days "
+              "against 147 for ordinary palliative radiation with chemotherapy.",
+              "Martin 2021, PMID 33403752, doi 10.1111/vco.12674; Nolan 2020, PMID 32048435, "
+              "doi 10.1111/vco.12576."),
+    Candidate("palliative radiation to the primary", "radiation", EXISTS_TODAY,
+              "survival 119 days with a bone-protecting drug and 109 without, in 165 dogs.",
+              "Ringdahl-Mayland 2022, PMID 35619604, doi 10.3389/fvets.2022.892297."),
+    Candidate("focused radiation to a deposit in a vertebra", "radiation", EXISTS_TODAY,
+              "9 dogs: survival 139 days, pain control 77 days.",
+              "Swift 2018, PMID 29181871, doi 10.1111/vco.12362."),
+    # ------------------------------------------------------------------ radioactive drugs
+    Candidate("bone-seeking samarium-153", "radionuclide", EXISTS_TODAY,
+              "survival 100 days in 35 dogs; 150 days in 15 dogs, none cured.",
+              "Barnard 2007, PMID 17571994, doi 10.2460/javma.230.12.1877; Aas 1999, "
+              "PMID 10541356."),
+    Candidate("targeted radioactive drug with radiation and an immune protein in the tumour",
+              "radionuclide", NEAR_FUTURE,
+              "tolerated in dogs with only mild side effects; the tumour took up at least twice "
+              "the marrow dose in 4 of 5. No outcome measured.",
+              "Magee 2021, PMID 34383787, doi 10.1371/journal.pone.0255798."),
+    # ------------------------------------------------------------------ bone agents
+    Candidate("pamidronate", "bone_agent", EXISTS_TODAY,
+              "pain relief past four months in 12 of 43 dogs. Added to palliative care it did not "
+              "lengthen pain relief (76 against 75 days, 50 dogs); added to carboplatin it "
+              "changed neither relapse nor survival.",
+              "Fan 2007, PMID 17552447; Fan 2009, PMID 19175734, "
+              "doi 10.1111/j.1939-1676.2008.0221.x; Kozicki 2015, PMID 23663234, "
+              "doi 10.1111/vco.12040.", RANDOMISED),
+    Candidate("zoledronate", "bone_agent", EXISTS_TODAY,
+              "with radiation, no fracture in 7 dogs against 37% overall in that series; raised "
+              "kidney values on 8 occasions in 95 dogs.",
+              "Norquest 2022, PMID 35263506, doi 10.1002/vms3.782; Brewer 2022, PMID 34859920, "
+              "doi 10.1111/jvim.16335."),
+    # ------------------------------------------------------------------ local ablation
+    Candidate("focused ultrasound that breaks the tumour up (histotripsy)", "local_ablation",
+              EXISTS_TODAY,
+              "9 dogs treated with the limb kept; pain fell in 4 of the 6 followed.",
+              "Vickers 2026, PMID 41872305, doi 10.1038/s41598-026-42319-z."),
+    Candidate("microwave heating of the primary", "local_ablation", EXISTS_TODAY,
+              "6 dogs: between 30% and 90% of the tumour killed (median 55%).",
+              "Salyer 2020, PMID 32697356, doi 10.1111/vsu.13491."),
+    Candidate("microwave heating of a lung deposit", "local_ablation", EXISTS_TODAY,
+              "feasible in 3 reported dogs; they died 19, 82 and 136 days later.",
+              "Dornbusch 2020, PMID 32521058, doi 10.1111/vsu.13469; Mazzaccari 2017, "
+              "PMID 28940654, doi 10.1111/vsu.12723."),
+    # ------------------------------------------------------------------ delivery
+    Candidate("inhaled gemcitabine", "delivery", EXISTS_TODAY,
+              "20 dogs: dead tissue in the lung deposits and return of a death signal the "
+              "deposits had lost. No survival figure.",
+              "Rodriguez 2010, PMID 19803732, doi 10.1089/jamp.2009.0773."),
+    Candidate("inhaled doxorubicin or paclitaxel", "delivery", EXISTS_TODAY,
+              "responses in 4 of 18 and 2 of 15 dogs with lung tumours, including three with "
+              "this tumour that had failed chemotherapy by vein; lung scarring with doxorubicin.",
+              "Hershey 1999, PMID 10499645."),
+    Candidate("cisplatin into the limb artery, with radiation, before limb-sparing surgery",
+              "delivery", EXISTS_TODAY,
+              "regrowth in the limb within a year in about 8% at 32 Gy or more against 50% at "
+              "28 Gy or less.",
+              "Withrow 1993, PMID 8453572."),
+    Candidate("cisplatin-releasing implant left in the surgical bed", "delivery", EXISTS_TODAY,
+              "80 dogs, randomised: regrowth 53.5% less likely, which did not reach significance "
+              "(P = 0.071).",
+              "Withrow 2004, PMID 15231525, doi 10.1245/ASO.2004.10.008."),
+    # ------------------------------------------------------------------ host-directed
+    Candidate("losartan at ten times the blood-pressure dose, with toceranib", "host_directed",
+              EXISTS_TODAY,
+              "benefit (shrinkage or stable disease) in 50% of 28 dogs with visible lung spread.",
+              "Regan 2022, PMID 34580111, doi 10.1158/1078-0432.CCR-21-2105."),
+    Candidate("blockers of ezrin, a protein the cells need to survive on arrival in the lung",
+              "host_directed", THEORETICAL,
+              "mouse work only.",
+              "Khanna 2004, PMID 14704791, doi 10.1038/nm982; Celik 2016, PMID 27137931, "
+              "doi 10.1074/jbc.M116.718189."),
+    # ------------------------------------------------------------------ metabolic
+    Candidate("metformin", "metabolic", EXISTS_TODAY,
+              "slowed the stem-like cells of dog tumours in the laboratory. Nothing in dogs.",
+              "Gatti 2016, PMID 27506084."),
+    Candidate("blocking the sugar-tagging enzyme the stem-like cells rely on", "metabolic",
+              THEORETICAL,
+              "silencing the enzyme slowed tumours in mice. No drug.",
+              "Wang 2026, PMID 42587769, doi 10.3390/cells15151359."),
+)
+
+# Classes searched and found EMPTY for this disease in the dog. They stay in the universe as
+# classes with no member, which is different from being absent from it.
+SEARCHED_AND_EMPTY = {
+    "bispecific": "searched PubMed for bispecific antibodies in this tumour in the dog: nothing. "
+                  "To be assessed by transfer from the human work on the same targets.",
+    "transplant": "searched PubMed for marrow or stem-cell transplant and for high-dose "
+                  "chemotherapy with rescue in this tumour in the dog: nothing.",
+    "epigenetic": "one gene of this kind is altered in 42% of tumours (Gardner 2019, "
+                  "PMID 31341965), and no drug against it has been tested in dogs. Note that "
+                  "'epigenetic' names a field, not a drug class: any agent entered here must be "
+                  "checked against its own target.",
+}
+
+# Named in the 2025 consensus guideline (PMID 41059462) and NOT read at a primary source this pass.
+NAMED_IN_A_SECONDARY_SOURCE_ONLY = (
+    "a DNA vaccine against CSPG4", "a licensed dog antibody against PD-1", "OX40 activators",
+    "an antibody against nerve growth factor, for bone pain", "radiation with carboplatin",
+)
+
+# Searched once, with nothing found in dogs with this disease.
+DELIVERY_ROUTES_SEARCHED_AND_EMPTY = (
+    "isolated perfusion of the limb", "electric pulses with chemotherapy (one modelling paper)",
+    "heat, light-activated drugs, neutron capture",
+)
+
+
+def validate() -> dict:
+    for c in CANDIDATES:
+        if c.cls not in CLASSES:
+            raise UnknownName(f"{c.name}: unknown class {c.cls!r}")
+        if c.tier not in TIERS:
+            raise UnknownName(f"{c.name}: unknown tier {c.tier!r}")
+        if c.negative_basis not in NEGATIVE_BASES:
+            raise UnknownName(f"{c.name}: unknown negative basis {c.negative_basis!r}")
+        if c.status != NOT_YET_SCORED:
+            raise UnknownName(f"{c.name}: status {c.status!r}; nothing is scored in this module")
+        if not (c.what_is_known and c.evidence):
+            raise UnknownName(f"{c.name}: empty field")
+    for key in SEARCHED_AND_EMPTY:
+        if key not in CLASSES:
+            raise UnknownName(f"SEARCHED_AND_EMPTY names an unknown class {key!r}")
+        if members(key):
+            raise UnknownName(f"{key} is recorded as empty but has members")
+    names = [c.name for c in CANDIDATES]
+    if len(set(names)) != len(names):
+        raise UnknownName("two candidates share a name")
+    return {"candidates": len(CANDIDATES), "classes": len(CLASSES)}
+
+
+def members(cls: str) -> tuple[Candidate, ...]:
+    if cls not in CLASSES:
+        raise UnknownName(f"unknown class {cls!r}")
+    return tuple(c for c in CANDIDATES if c.cls == cls)
+
+
+def candidate_named(name: str) -> Candidate:
+    for c in CANDIDATES:
+        if c.name == name:
+            return c
+    raise UnknownName(f"no candidate is called {name!r}")
+
+
+def closure_eligible(candidate: Candidate) -> bool:
+    """Rule 13: a theoretical agent never counts toward closure. The tier decides, here."""
+    if candidate.tier not in TIERS:
+        raise UnknownName(f"unknown tier {candidate.tier!r}")
+    return candidate.tier != THEORETICAL
+
+
+def eligible_candidates() -> tuple[Candidate, ...]:
+    return tuple(c for c in CANDIDATES if closure_eligible(c))
+
+
+def measured_negatives() -> tuple[Candidate, ...]:
+    """Candidates with a negative result already on record in dogs with this disease."""
+    return tuple(c for c in CANDIDATES if c.negative_basis)
+
+
+def rule_9_coverage() -> dict:
+    """Each entry of the rule-9 minimum list, and whether a class here answers it."""
+    validate()
+    answered: dict[str, list[str]] = {need: [] for need in RULE_9_MINIMUM}
+    for key, (_, need) in CLASSES.items():
+        if need:
+            if need not in answered:
+                raise UnknownName(f"{key} answers {need!r}, which is not in the rule-9 list")
+            answered[need].append(key)
+    missing = [need for need, keys in answered.items() if not keys]
+    if missing:
+        raise UnknownName(f"no class answers: {missing}")
+    return {
+        need: {"classes": tuple(keys),
+               "members": sum(len(members(k)) for k in keys),
+               "searched_and_empty": tuple(k for k in keys if k in SEARCHED_AND_EMPTY)}
+        for need, keys in answered.items()
+    }
+
+
+def headline() -> dict:
+    validate()
+    by_tier = {t: sum(1 for c in CANDIDATES if c.tier == t) for t in TIERS}
+    return {
+        "classes": len(CLASSES),
+        "classes_with_members": sum(1 for k in CLASSES if members(k)),
+        "classes_searched_and_empty": tuple(SEARCHED_AND_EMPTY),
+        "candidates": len(CANDIDATES),
+        "by_tier": by_tier,
+        "eligible_for_closure": len(eligible_candidates()),
+        "with_a_negative_result_on_record": len(measured_negatives()),
+        "scored": sum(1 for c in CANDIDATES if c.status != NOT_YET_SCORED),
+    }
