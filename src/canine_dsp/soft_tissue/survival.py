@@ -232,6 +232,37 @@ WHAT_A_CURE_IS_WORTH_WHY = (
     "priced by what those six states had left, not by how much it moves a probability.")
 
 
+AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH = (
+    "WES, 2026-12-31: 'dont look at age as part of this, im saying that shouldnt be a factor in our "
+    "search from the getgo'. Two uses of age look alike and only one is barred, so the line is drawn "
+    "here rather than left to judgement.\n\n"
+    "ALLOWED, because it is arithmetic on a measured cohort: using age to work out which of a "
+    "cohort's deaths were from something other than this tumour. `other_cause_survival` walks an "
+    "all-cause life table by age for exactly that, and without it the model would charge every "
+    "death in the comparator series to the tumour. That is reading a measurement, not setting a "
+    "goal.\n\n"
+    "BARRED: using the resulting ceiling to decide WHAT IS WORTH DOING. Specifically, bounding what "
+    "a cure is worth by how long the dog would otherwise live, ranking or deprioritising a state "
+    "because its dogs are old, and any argument that ten years from a dog of this presentation age "
+    "exceeds a natural lifespan. `what_a_cure_is_worth` computes a quantity of the barred kind: it "
+    "is kept for reporting a CONSEQUENCE and may not be quoted as a reason to leave an agent out or "
+    "to work on one state before another.\n\n"
+    "UNAFFECTED: treatment mortality and the toxicity budget, which are computed in the real animal "
+    "because the therapy cannot kill the patient.")
+
+WHAT_THIS_STRUCK = (
+    "One decision on this line rested on the barred form and is now withdrawn. The photodynamic "
+    "element was left out, and the reason given as the STRONGER of the two was that the four states "
+    "it closes at grades I and II are worth +0.0195 of two-year survival against a ceiling set by "
+    "the dog's age. That argument is struck. THE DECISION SURVIVES ON THE TWO REASONS THAT DO NOT "
+    "MENTION AGE: it passes the toxicity budget at 0.327 against 0.330, by under a third of a "
+    "percentage point, and cuts the share of the swept space inside the budget from 43 per cent to "
+    "33; and its severe-harm rate is the Jeffreys posterior of ZERO events in TEN dogs, the "
+    "thinnest evidence behind any element in the catalogue, charged in all twelve states to buy a "
+    "closure in six. Wes takes confidence where margin trades against confidence, which is the "
+    "reason this decision was first taken on and is the reason it still stands.")
+
+
 def what_a_cure_is_worth(prog, n: int = 6000, seed: int = 5) -> dict[str, object]:
     """Survival under standard care, under the programme, and with the cancer gone, per state.
 

@@ -48,6 +48,18 @@ cuts the share of the swept space inside the budget from 43 per cent to 33. Its 
 ten dogs behind it. Wes's standing preference where margin trades against confidence is confidence,
 so the programme above stands and this one sits beside it for him to overrule.
 
+**AGE IS NOT A FACTOR IN THE SEARCH, and the line between the two uses of it is drawn in code at
+`survival.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH`.** ALLOWED, because it is arithmetic on a measured
+cohort: using age to work out which of that cohort's deaths were from something other than this
+tumour, which is what the life table does and without which every death in the comparator series
+would be charged to the tumour. BARRED: letting the resulting ceiling decide what is worth doing --
+bounding a cure's value by how long the dog would otherwise live, ranking or deprioritising a state
+because its dogs are old, or arguing that ten years from a dog of this presentation age exceeds a
+natural lifespan. `what_a_cure_is_worth` computes a quantity of the barred kind and is kept for
+reporting a CONSEQUENCE only; **the prize figures below may not be quoted as a reason to leave an
+agent out or to work on one state before another.** Treatment mortality and the toxicity budget are
+unaffected and still computed in the real animal, because the therapy cannot kill the patient.
+
 **THE CEILING BELOW WAS CHALLENGED BY WES AND THE CHALLENGE POINTS THE OTHER WAY HERE.** He rejects a
 population lifespan as the ceiling, because he believes these cancers are part of why dogs do not live
 longer, so cancer deaths sit inside the figure and using it as the competing risk assumes the answer.
@@ -1237,12 +1249,16 @@ space inside the budget falls from 43 per cent to 33. The deciding figure has te
 **Wes has said that where margin trades against confidence he takes confidence, which is what this
 is**, so the recommended programme is unchanged and this sits beside it as the alternative, with the
 trade stated, for him to overrule. The judgement is mine and it is reversible in one line of code.
-**STRENGTHENED the same evening, and this is now the stronger reason:** the six states it closes were
-priced, and at grades I and II a scar state has **under three points of two-year survival left to
-win** (+0.020, and +0.009 at five years). **RE-OPENED against the corrected competing risk and the
-decision survives, slightly strengthened:** on the tumour-only risk the biggest prize falls from
-+0.082 to +0.074 and the four scar states from +0.0195 to +0.0162, so the element buys less than
-before, not more. So the element costs wound harm in all twelve states, and a
+**SUPERSEDED, 2026-12-31 19:24, by Wes: age is not a factor in the search from the start.** What
+stood here was the prize argument, which I had called the stronger of the two reasons: that the four
+states this element closes at grades I and II are worth only +0.0195 of two-year survival (+0.0162 on
+the corrected competing risk), against a ceiling set by how long the dog would otherwise live. **That
+argument is struck, because bounding what a cure is worth by the dog's remaining lifespan is exactly
+the barred form.** The decision stands on the two reasons that never mentioned age, which are the
+reasons it was first taken on: the element passes the toxicity budget by under a third of a
+percentage point, 0.327 against 0.330, and cuts the share of the swept space inside the budget from
+43 per cent to 33; and its severe-harm figure is the Jeffreys posterior of ZERO events in TEN dogs,
+the thinnest evidence behind any element here, charged in all twelve states to buy a closure in six. So the element costs wound harm in all twelve states, and a
 third of the toxicity robustness, to buy at most two points in four of them and six points in the two
 grade III scar states. That is an argument from the size of the prize rather than from a preference
 about margins, and it points the same way.
@@ -1530,8 +1546,11 @@ What to do when the hold lifts, in order:
    cancer-gone arm, and report **dog-years gained** per state, beside the point figures rather than
    instead of them. The curve already runs to 1,825 days; extending it needs the life table past age
    15, which `LIFE_TABLE` does not have and which is the one input to source first.
-2. **Expect the ranking of states to change**, which is what makes this worth doing rather than a
-   presentational fix: on another line this reversed the ranking of strata, and a wide two-year gap
+2. **A CONSEQUENCE ONLY, never a bound on the goal (added 19:24).** Under the age ruling the
+   dog-years figure may be reported and may not be used to rank states or to price an agent out,
+   which demotes the life table past age 15 from the first input to source to a low-priority one.
+   Expect the ranking of states to change nonetheless, which is worth knowing even though it may no
+   longer be acted on: on another line this reversed the ranking of strata, and a wide two-year gap
    in the most advanced stratum bought under one extra year. In this line the states with the biggest
    two-year prize are the grade III ones, whose dogs are also the ones dying soonest, so the states
    that look best now are exactly the ones most likely to shrink.

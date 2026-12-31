@@ -1463,3 +1463,25 @@ def test_no_state_level_term_survives_its_element_being_dropped():
     assert not survived, (
         "these elements act on the local compartment and the answer is identical without them, "
         f"which is what a term hoisted above the element filter looks like: {survived}")
+
+
+def test_age_is_not_used_to_decide_what_is_worth_doing():
+    """Wes: age is not a factor in the search from the start. Two uses look alike; one is barred.
+
+    Allowed: using age to work out which of a measured cohort's deaths were from something else,
+    which is what the life table is for and without which every death in the comparator series
+    would be charged to the tumour. Barred: letting the resulting ceiling decide what is worth
+    doing. The one decision here that rested on the barred form is withdrawn and stands on its two
+    non-age reasons.
+    """
+    assert "BARRED" in sv.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH
+    assert "ALLOWED" in sv.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH
+    assert "therapy cannot kill the patient" in sv.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH
+    assert "withdrawn" in sv.WHAT_THIS_STRUCK
+    # the surviving reasons must be the ones that mention no lifespan
+    for reason in ("0.327 against 0.330", "ZERO events in TEN dogs", "all twelve states"):
+        assert reason in sv.WHAT_THIS_STRUCK, f"the surviving reason {reason!r} is not recorded"
+    # and the element really is still out
+    assert "light_heat_and_local_drug" not in rp.RECOMMENDED.elements
+    # the barred quantity is still computed, for reporting a consequence
+    assert callable(sv.what_a_cure_is_worth)
