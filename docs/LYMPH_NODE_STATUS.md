@@ -2132,3 +2132,52 @@ term in any module or document on this line. Extended to the quieter forms the r
 One correction to how this line's horizon table has been described elsewhere: its columns are **not** points of dogs alive.
 Section M.70 establishes that they are predictive probabilities computed from a share of an input prior, so they are odds,
 and the verdict is the threshold.
+
+## M.72 - the ten-year rows are CLEARANCE, not a hold; and the whole table is conditional on reaching remission
+
+Two checks arrived from the other lines. One finds this line already meeting the standard; the other finds a convention
+holding up the early curve.
+
+### (1) The ten-year figures are clearance, proven inside the dosing window
+
+Another line derived a closed form for a HOLD: the tumour climbs back through exactly the depth the drug removed once the
+budget ends the course, so a hold buys the dosing window times one plus its margin over growth, and ten years there demands
+12.1x each site's own growth rate -- unreachable, with zero of 22 holding rows getting there. **That arithmetic does not
+apply to this line's ten-year column, because these rows are not holding credits.** Section M.67 feeds the CLEARING share
+to the ten-year horizon, and the clearing test is literally "the burden goes below one cell INSIDE every agent's documented
+window". The days are recorded: **the last lineage is gone by day 44 (B body), 48 (B brain), 70 (T body) and 67 (T brain)**
+at the central transfer value, against windows of 49 to 365 days per agent. That is the same standard of proof another line
+used -- the dogs reach zero before the dosing stops, rather than a curve that merely looks flat.
+
+The corollary about early detection also comes out the other way here. Because these are clearing rows, the starting burden
+does NOT cancel: it sets how many e-folds have to be removed, which is why the B-cell brain row clears at no rate at all
+from a clinically obvious burden (section M.57).
+
+### (2) A dog whose disease is controlled is scored ALIVE WITH CERTAINTY, and the whole early curve rests on it
+
+The +0.050 appearing at day 30 in every one of the four rows is not a result. It is `1.00 - 0.95`: disease control is 1.00
+at day 30 and this line's treatment mortality is 0.0000 by then, so every programme is credited with keeping every dog
+alive. Swept:
+
+| day-30 disease control | net at day 30, every row | gate |
+|---|---|---|
+| 1.00 (as carried) | +0.050 | passes |
+| 0.95 | +0.000 | **fails** |
+| 0.84 | -0.110 | **fails** |
+| 0.70 | -0.250 | **fails** |
+
+**Every row passes the day-30 gate only because induction is credited as working in every dog**, and at any response rate a
+canine series actually reports the gate fails. That is load-bearing, and it is the generosity another line named.
+
+**What resolves it, and it must be written down because no code says it.** The comparator is not unselected dogs: the CHOP
+arm of PMID 37700548 (doi 10.1111/jvim.16840) **enrolled only dogs already in complete remission after four doses**. So the
+comparison is already conditional on reaching remission on both sides, which is what makes a disease-control figure near
+1.00 coherent rather than generous -- and it means **every figure in the horizon table, the ten-year column included,
+applies to a dog that reached remission, not to a dog presenting at diagnosis.** Nothing in the model stated that. It is
+stated here, and the induction step is now a named input rather than an implicit 1.0.
+
+### Still owed on this
+
+The induction probability belongs in the table as its own term, derived from canine complete-remission rates for the
+protocols these programmes are built on, with the arm mismatch raised where our programme's agents differ from the arm that
+measured the rate. That is a real piece of work, not a relabelling, and it is next after the persistence route.

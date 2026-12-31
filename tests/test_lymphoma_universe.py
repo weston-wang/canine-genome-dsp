@@ -2495,3 +2495,32 @@ def test_the_ten_year_horizon_is_scored_on_clearing_and_the_earlier_ones_on_hold
     assert net[("T", C.SYSTEMIC)] > 0.5
     assert net[("B", C.SYSTEMIC)] < 0.05 and net[("B", C.CNS)] < 0.05
     assert net[("T", C.SYSTEMIC)] > net[("T", C.CNS)] > net[("B", C.CNS)]
+
+
+def test_the_ten_year_rows_are_clearance_inside_the_window_and_the_early_curve_is_conditional_on_remission():
+    """Two things another line's closed form for a HOLD made worth asserting.
+
+    (a) These rows are not holding credits: the burden reaches zero INSIDE every agent's documented window, with the day
+    recorded, so the arithmetic that makes a ten-year hold unreachable does not apply here.
+    (b) The +0.050 at day 30 in every row is 1.00 - 0.95, i.e. a convention that every dog's disease is controlled from
+    day one. It is coherent only because the comparator arm enrolled dogs already in complete remission. This pins the
+    dependency so that a future change of comparator cannot leave the convention standing."""
+    from canine_dsp import lymphoma_clearing as C
+    from canine_dsp import lymphoma_joint as J
+    from canine_dsp import lymphoma_mortality as Mo
+    from canine_dsp.core import lymphoma_grounded as G
+    from canine_dsp.core.lymphoma_catalogue import BURDEN_EARLY_DETECTED
+
+    for ip, comp in C.PROGRAMMES:
+        hz = G.evaluate_best_schedule(C._regimen(ip, comp, 0.35), J._escapes(ip), compartment=comp,
+                                      burden=BURDEN_EARLY_DETECTED).horizon_strict
+        assert hz.cure_inside_window, (ip, comp, hz.verdict())
+        assert "cleared inside the window" in hz.verdict()
+
+        rows = {r["day"]: r for r in Mo.reported_programme_gate(ip, comp)["against_standard_of_care"]["rows"]}
+        assert rows[30]["alive_under_programme"] == 1.0 and rows[30]["treatment_mortality_by_then"] == 0.0
+        assert abs(rows[30]["net"] - 0.05) < 1e-9, "the day-30 figure is 1.00 minus the comparator, not a result"
+
+    # The convention stands on the comparator being remission-selected. If that arm is ever swapped for an unselected
+    # cohort, this must fail rather than let a credited certainty through.
+    assert "remission" in Mo.STANDARD_OF_CARE["basis"].lower() or "CR" in Mo.STANDARD_OF_CARE["basis"]
