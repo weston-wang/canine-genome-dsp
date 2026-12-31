@@ -10011,3 +10011,24 @@ Two screens imported from the histiocyte line came back clean: **no off-subject 
 74 cited PMIDs real, 73 naming a canine subject; the one exception is a cell-biology paper cited
 for a molecular fact about a drug and graded DERIVED), and **no bound-as-value in any route
 claim statement**.
+
+## Addendum — report 485: the universe of 22 has no recorded selection rule
+
+There is no stated inclusion criterion, incidence threshold or cited survey behind the 22. The
+eight `common` entries are item-for-item the eight-cancer ranking table in `reports/001`, which
+existed to choose ONE Phase-1 anchor and described itself as "not a fixed list"; the fourteen
+`uncommon` have no recorded derivation and arrived with the rest in one commit under the phrase
+"per the mission's comprehensive epidemiological/molecular review", which is not in this
+repository. The catalogue defines `common` as "frequently diagnosed in dogs" and contains zero
+occurrences of incidence, prevalence, selection, inclusion or survey.
+
+Checked against population registries, four real absences: non-oral squamous cell carcinoma
+(1.95% of 63,214 Swiss registry tumours, PMID:27406312); testicular tumours (more frequent in dogs
+than humans, PMID:19385278); perianal/hepatoid gland tumours (adenoma/adenocarcinoma is the single
+largest diagnosis at 18.09%); and prostatic carcinoma (defensibly omitted). Benign leaders
+(lipoma, hair follicle tumour, histiocytoma, each ~12% of skin tumours, PMID:30131007) are out of
+scope only if the universe is malignancies, which the record never states.
+
+**The defect is not the four absences but that no rule exists to judge an absence against.** Every
+verdict inherits this scope, so the published figure should be read as "none of these 22", not
+"no canine cancer".
