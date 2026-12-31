@@ -438,6 +438,27 @@ SOURCES: dict[str, Source] = {s.key: s for s in (
        "metastasis, 1 of 8 evaluated nodes positive, 2 with possible lung nodules. NOTE: the Methods "
        "section says 25 animals while the rest of the paper reports 19",
        "dog", THIS_DISEASE, language="en", read_as="full text (PMC11187584)"),
+    _s("qiu2014",
+       "Qiu F, Chen YR, Liu X, et al. Sci Signal 2014;7:ra31",
+       "24692592", "10.1126/scisignal.2004761",
+       "149 random human breast cancer biosamples scored for argininosuccinate synthetase 1 (ASS1) "
+       "abundance, plus ASS1-deficient breast cancer lines and xenografts exposed to pegylated "
+       "arginine deiminase (ADI-PEG20) or arginine-free medium",
+       "human", "breast carcinoma", language="en", read_as="abstract via PubMed"),
+    _s("chu2021",
+       "Chu CY, Lee YC, Hsieh CH, et al. Theranostics 2021;11:3624-3641",
+       "33664852", "10.7150/thno.51795",
+       "independently derived ADI-PEG20-resistant clones of human breast (MDA-MB-231, BT-549) and "
+       "prostate lines, with genome-wide CRISPR/Cas9 knockout screening and RNA-seq to identify "
+       "the resistance factors",
+       "human", "breast carcinoma", language="en", read_as="abstract via PubMed"),
+    _s("cheng2018",
+       "Cheng CT, Qi Y, Wang YC, et al. Commun Biol 2018;1:178",
+       "30393775", "10.1038/s42003-018-0178-4",
+       "mechanism of arginine-starvation killing in ASS1-deficient cells (asparagine synthetase "
+       "induction, aspartate exhaustion, mitochondrial dysfunction), with dietary arginine "
+       "restriction in an ASS1-deficient breast cancer xenograft",
+       "human", "breast carcinoma", language="en", read_as="abstract via PubMed"),
     _s("valdivia2023",
        "Valdivia G, Alonso-Miguel D, Perez-Alenza MD, et al. Cells 2023;12:2241",
        "37759464", "10.3390/cells12182241",

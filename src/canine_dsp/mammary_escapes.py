@@ -93,11 +93,28 @@ VIRUS = "oncolytic virus"
 ANTIANGIOGENIC = "anti-angiogenic or COX-2 inhibitor"
 BONE_AGENT = "bone-directed agent"
 LOCAL_DELIVERY = "local or regional delivery"
+#: THE SEVENTEENTH CLASS. A metabolic agent was filed under `targeted small molecule`, which was
+#: conservative -- it inherited that class's defeats, including every growth-signal bypass -- but it
+#: is the wrong frame, and the distinction came from a sibling line that had already enumerated it.
+#:
+#: A METABOLIC DEPENDENCY is a dependency on a SUBSTRATE THE CELL CANNOT MAKE FOR ITSELF. That is
+#: categorically unlike a signalling target, because the treatment NEVER HAS TO ARRIVE: depleting the
+#: substrate in plasma starves the cell wherever it is, so no barrier and no efflux pump defeats it.
+#: Its escape is re-expression of the missing enzyme, the canonical case being ASS1 whose silencing
+#: is by CpG island methylation and therefore reversible.
+#:
+#: METABOLIC REWIRING is a different thing wearing the same word. A pyruvate dehydrogenase kinase
+#: inhibitor does not exploit anything the cell cannot make; it pushes flux from glycolysis back into
+#: the mitochondrion. The drug must arrive, and the escape is the reverse shift rather than an enzyme
+#: coming back. So it inherits NEITHER the growth-signal bypasses of a targeted agent NOR the
+#: dependency class's ASS1 route, and giving it its own row is what stops it borrowing either.
+METABOLIC_DEPENDENCY = "metabolic dependency (a substrate the cell cannot make)"
+METABOLIC_REWIRING = "metabolic rewiring (flux pushed, not a dependency exploited)"
 CLASSES = (SURGERY, RADIATION, CYTOTOXIC, HORMONE, TARGETED, ANTIBODY, ENGAGER, CELL_THERAPY,
            TRANSPLANT, VACCINE, CHECKPOINT, INNATE_PHAGOCYTOSIS, VIRUS, ANTIANGIOGENIC,
-           BONE_AGENT, LOCAL_DELIVERY)
+           BONE_AGENT, LOCAL_DELIVERY, METABOLIC_DEPENDENCY, METABOLIC_REWIRING)
 SYSTEMIC_DRUGS = (CYTOTOXIC, HORMONE, TARGETED, ANTIBODY, ENGAGER, CELL_THERAPY, VACCINE,
-                  CHECKPOINT, VIRUS, ANTIANGIOGENIC)
+                  CHECKPOINT, VIRUS, ANTIANGIOGENIC, METABOLIC_DEPENDENCY, METABOLIC_REWIRING)
 IMMUNE_CLASSES = (ENGAGER, CELL_THERAPY, VACCINE, CHECKPOINT)
 
 ALL_OCCUPIED = ("every occupied site",)
@@ -465,6 +482,49 @@ ROUTES: tuple[Route, ...] = (
           direction="a property of combinations; scored by sequencing rules and by drawing "
                     "shared organs together",
           found_by_second_enumeration=True),
+    # ------------------------------------------------- the seventeenth class's own escapes
+    # A metabolic agent was filed under `targeted small molecule` until now, which meant it
+    # inherited every growth-signal bypass and had no escape of its own. These two routes are the
+    # class's own, and they are deliberately NOT shared: a dependency and a rewiring are different
+    # mechanisms with different ways out, and giving them one row would let either borrow the
+    # other's defence.
+    Route("C8", "the missing enzyme comes back", CELL, INSIDE,
+          "an agent that starves the cell of a substrate it cannot make works only while the cell "
+          "still cannot make it. Argininosuccinate synthetase is silenced by methylation of a CpG "
+          "island, which is reversible, and restoring it is the measured route out of arginine "
+          "starvation in breast cancer lines.",
+          SHOWN_IN_CELLS, ALL_OCCUPIED, (METABOLIC_DEPENDENCY,),
+          sources=("chu2021", "qiu2014"),
+          direction="measured in human breast cancer lines selected for resistance; transfers to "
+                    "this disease as a MECHANISM, the enzyme and its silencing being the same, "
+                    "and carries no rate",
+          found_by_effector_audit="metabolic deprivation"),
+    Route("C9", "resistance to substrate starvation that does not need the enzyme back", CELL,
+          INSIDE,
+          "the same screens found a second, independent way out: activation of the TREM1/CCL2 "
+          "axis through AKT, mTOR and STAT3 confers full resistance WITHOUT the enzyme being "
+          "restored, and over-expressing the enzyme alone gave only moderate resistance. So the "
+          "class has two exits and closing the obvious one does not close the class.",
+          SHOWN_IN_CELLS, ALL_OCCUPIED, (METABOLIC_DEPENDENCY,),
+          sources=("chu2021",),
+          direction="genome-wide CRISPR/Cas9 knockout screening plus RNA-seq in MDA-MB-231 and "
+                    "BT-549 breast lines; it is the stronger of the two resistance factors and is "
+                    "the reason a single enzyme-reversal row would have understated this class",
+          found_by_effector_audit="metabolic deprivation"),
+    Route("C10", "the flux shifts back", CELL, INSIDE,
+          "a pyruvate dehydrogenase kinase inhibitor does not exploit anything the cell cannot "
+          "make; it pushes flux out of glycolysis and into the mitochondrion. The way out is the "
+          "reverse shift, which needs no enzyme restored and no new mutation, and the drug must "
+          "still arrive to have any effect at all.",
+          EXPECTED, ALL_OCCUPIED, (METABOLIC_REWIRING,),
+          direction="asserted from the mechanism rather than measured: no selected-resistance "
+                    "experiment for this agent in this disease exists in any species. It is kept "
+                    "EXPECTED rather than shown, and it inherits NEITHER the growth-signal "
+                    "bypasses of a targeted agent NOR C8 and C9, which belong to a dependency"),
+    # NOT claimed as an effector-audit finding. The audit's effector is METABOLIC DEPRIVATION,
+    # which is the dependency mechanism; rewiring is a different thing and this route came from
+    # drawing that distinction, not from the audit. Claiming the audit would have retro-fitted a
+    # frame to make two lists agree, which the validator exists to refuse.
 )
 
 ROUTES_BY_KEY = {r.key: r for r in ROUTES}
@@ -505,7 +565,15 @@ SECOND_ENUMERATION: tuple[SecondListItem, ...] = (
                            "and telomerase is a vaccine target for the catalogue."),
     SecondListItem("hallmark", "inducing or accessing blood vessels", ("B11", "B4")),
     SecondListItem("hallmark", "invasion and metastasis", ("A3", "A4", "A5", "A6", "B4")),
-    SecondListItem("hallmark", "reprogramming metabolism", ("B12",)),
+    SecondListItem("hallmark", "reprogramming metabolism", ("B12", "C10"),
+                   "B12 is the tumour's own reprogramming as a way past a treatment; C10 is the "
+                   "escape from a treatment that ATTACKS metabolism by pushing flux, added with "
+                   "the metabolic classes. C8 and C9 are deliberately NOT listed here even though "
+                   "they are metabolic: they were found by the EFFECTOR AUDIT, and the validator "
+                   "refuses a third-enumeration route that has been retro-fitted into the second "
+                   "list, because that would make the two lists agree by editing one of them. "
+                   "C10 belongs here because it came from drawing the dependency/rewiring "
+                   "distinction rather than from the audit."),
     SecondListItem("hallmark", "avoiding immune destruction", ("C1", "C2", "C3", "C4", "C5",
                                                                "C6")),
     SecondListItem("hallmark", "genome instability and mutation", ("B9", "B13")),
@@ -791,16 +859,16 @@ EFFECTORS: tuple[Effector, ...] = (
              "mutate its way out of its host's osteoclasts being inhibited. That is why this is "
              "recorded as a LEAD and not a hole -- it is the mechanism behind the one agent on "
              "this line whose human evidence lands in exactly this patient's hormonal state."),
+    # THIS EFFECTOR'S LEAD IS NOW CLOSED, and it closed by searching the proxy the lead itself
+    # named: "an auxotrophy -- an enzyme of amino-acid synthesis deleted or silenced". Searched in
+    # the dog: nothing, no canine mammary ASS1 measurement exists. Searched in the counterpart
+    # human disease: ASS1 low or absent in more than 60% of 149 breast cancers, with a
+    # clinical-stage agent and the killing mechanism worked out. So the effector keeps its
+    # structural advantage -- it is still the only one here whose delivery crosses none of this
+    # line's barriers -- and the class is excluded on PREVALENCE rather than on absent canine data,
+    # 60% being unable to carry a closure that must hold in every dog.
     Effector("metabolic deprivation", "a building block the cell cannot make is taken out of the "
-             "blood, so the treatment never has to arrive anywhere", ("B12",),
-             no_specific_escape_enumerated="B12 (the cell changes what it feeds on) is listed, "
-             "but it is weak against this effector and the distinction matters: switching fuel "
-             "helps against a drug that blocks one pathway, and helps not at all when the "
-             "molecule removed is one the cell has no gene to make. The second LEAD, and the "
-             "stronger of the two, because it is the only effector on this list whose delivery "
-             "does not have to cross any of this line's barriers. Proxy to search: an "
-             "auxotrophy -- an enzyme of amino-acid synthesis deleted or silenced -- in canine "
-             "mammary carcinoma."),
+             "blood, so the treatment never has to arrive anywhere", ("B12", "C8", "C9")),
     Effector("differentiation or senescence", "the cell is pushed out of the cycle rather than "
              "killed", ("B3", "B8")),
 )

@@ -18,13 +18,13 @@ Surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhi
 
 ## Reading the verdict two ways, and why the disagreement is the finding
 
-The model scores every escape route at every site the disease can occupy: **695 combinations**. Each gets one of two readings, and the record keeps them apart on purpose.
+The model scores every escape route at every site the disease can occupy: **785 combinations**. Each gets one of two readings, and the record keeps them apart on purpose.
 
 | reading | what it means | result |
 |---|---|---|
 | closed on the arithmetic | the model's own burden curve reaches one cell | **0 sites, 0 cells** |
 | closed on the outcome | dogs in a real trial were measured free of disease at that site | 0 cells |
-| open either way | neither | 695 cells |
+| open either way | neither | 785 cells |
 
 **A response is not a cleared site.** When a trial reports that a tumour shrank or disappeared on a scan, that is not the same as the tumour being gone, and the difference is measurable: in a sibling line's randomised trial the better arm had a complete response in 76% of dogs against 21%, and yet one-year disease-free survival of 23.8% against 7.7%, with local failure in 70% of the better arm.
 
@@ -78,7 +78,7 @@ That last row is the useful one. The thing standing between this programme and a
 
 ## How much of this rests on real measurements
 
-152 separate numbers go into the model, from 90 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
+152 separate numbers go into the model, from 93 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
 
 | grade | meaning | count |
 |---|---|---|
@@ -88,7 +88,7 @@ That last row is the useful one. The thing standing between this programme and a
 | transferred | carried across from another species, disease or drug class, with the direction of the transfer written down | 10 |
 | class assumption | no anchor exists in any species, so the drug class at its maximum tolerated dose is charged, labelled as an assumption | 8 |
 
-The enumeration behind it: **41 sites** (30 of them places this disease actually goes), **44 escape routes** found three independent ways, and **16 classes of treatment** of which 11 are in the model, 1 excluded on a stated scientific ground and 4 honestly not yet assessed. 15 named agents: 12 that exist today, 3 near-future, **0 theoretical**.
+The enumeration behind it: **41 sites** (30 of them places this disease actually goes), **47 escape routes** found three independent ways, and **18 classes of treatment** of which 12 are in the model, 2 excluded on a stated scientific ground and 4 honestly not yet assessed. 15 named agents: 12 that exist today, 3 near-future, **0 theoretical**.
 
 ## What this report does not claim
 

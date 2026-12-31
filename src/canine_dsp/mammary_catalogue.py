@@ -322,7 +322,11 @@ AGENTS: tuple[Agent, ...] = (
           note="A depot at the margin: the delivery axis worked for the one site where a local "
                "route is mechanically available, and it is the only agent on this line with a "
                "measured shrinkage (1 complete and 3 partial responses in 5 dogs)."),
-    Agent("dichloroacetate", "oral sodium dichloroacetate", es.TARGETED, EXISTS_TODAY,
+    # RE-FILED out of `targeted small molecule`, where it inherited every growth-signal bypass and
+    # had no escape of its own, into the seventeenth class. It is REWIRING, not a dependency: it
+    # exploits nothing the cell cannot make, so it must arrive, and its way out is the reverse flux
+    # shift (route C10) rather than an enzyme returning (C8) or the TREM1/CCL2 axis (C9).
+    Agent("dichloroacetate", "oral sodium dichloroacetate", es.METABOLIC_REWIRING, EXISTS_TODAY,
           "small molecule", ONE_OFF, "kill.dichloroacetate_shrinkage",
           responds_in="response.dichloroacetate",
           harms=((GUT, "harm.dichloroacetate_serious"),
@@ -477,6 +481,37 @@ CANDIDATE_UNIVERSE: tuple[ClassVerdict, ...] = (
                  "deposit of this tumour type behind an intact barrier has been measured in "
                  "resected human tissue.",
                  ("lapatinib",)),
+    ClassVerdict(es.METABOLIC_REWIRING, IN_MODEL,
+                 "Oral sodium dichloroacetate, given to 19 bitches with this disease, with volume "
+                 "measured per case. Re-filed out of `targeted small molecule`, where it "
+                 "inherited every growth-signal bypass and had no escape of its own; its escape "
+                 "is the reverse flux shift, route C10. It is NOT in the recorded programme: its "
+                 "anaemia takes the robust share from 97.6% to 64.1% for 0.26 natural logs on the "
+                 "axis that clears nothing.",
+                 ("dichloroacetate",)),
+    ClassVerdict(es.METABOLIC_DEPENDENCY, EXCLUDED,
+                 "Excluded ON PREVALENCE, not for want of canine data, and the distinction is the "
+                 "whole point of rule 13. The class is real and its agent is clinical-stage: ASS1 "
+                 "is silenced in many solid tumours, making them arginine auxotrophs, and "
+                 "pegylated arginine deiminase kills ASS1-deficient breast cancer cells in "
+                 "culture and in xenografts, with the mechanism worked out (asparagine synthetase "
+                 "induced, aspartate exhausted, the malate-aspartate shuttle broken). Its "
+                 "structural value here is unmatched: THE TREATMENT NEVER HAS TO ARRIVE, since "
+                 "depleting a substrate in plasma starves the cell behind any barrier. But ASS1 "
+                 "is low or absent in MORE THAN 60% of 149 human breast cancers, and a closure on "
+                 "this line must hold in EVERY dog -- the same arithmetic that ruled out IGF1R at "
+                 "41%. No canine mammary ASS1 measurement exists at all (searched). It therefore "
+                 "enters with NO kill rate, and its two escapes are enumerated as C8 and C9.",
+                 (),
+                 what_would_change_it="A measured prevalence of ASS1 loss in canine mammary carcinoma "
+                                   "high enough to carry a closure, which means essentially every "
+                                   "dog rather than 60%. Short of that, the class comes in as a "
+                                   "COMPONENT rather than a closure -- it is the only mechanism "
+                                   "here that reaches a cell behind any barrier without having to "
+                                   "cross it, so it is worth carrying for the sanctuary sites even "
+                                   "at a prevalence that cannot close them alone. What it must not "
+                                   "do is enter with an assumed kill rate, which would instantly "
+                                   "become the best answer to every route it touches."),
     ClassVerdict(es.ANTIBODY, NOT_ASSESSED,
                  "Not excluded. The one antigen with a prevalence measurement in this disease is "
                  "HER2, and at the 3+ threshold it was found in 0 of 350 canine tumours, so an "

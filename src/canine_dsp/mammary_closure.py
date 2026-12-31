@@ -357,6 +357,43 @@ So, to the question of which corrections the verdict depends on: NOT this one. R
 the ceiling leaves every stratum short by the same multiple it was short by before."""
 
 
+THE_METABOLIC_DEPENDENCY_CLASS_IS_ASSESSED_AND_EXCLUDED_ON_PREVALENCE = """The seventeenth and
+eighteenth classes. A sibling line supplied the distinction and it is load-bearing: a metabolic
+DEPENDENCY -- a substrate the cell cannot make for itself -- is categorically unlike a signalling
+target, because THE TREATMENT NEVER HAS TO ARRIVE. Depleting the substrate in plasma starves the cell
+wherever it is, so no barrier and no efflux pump defeats it, which on a line whose hardest sites are
+behind barriers is exactly the property worth having.
+
+THE CLASS IS REAL AND HAS A CLINICAL-STAGE AGENT. Argininosuccinate synthetase (ASS1) is silenced in
+many solid tumours, making them arginine auxotrophs, and pegylated arginine deiminase (ADI-PEG20)
+kills ASS1-deficient breast cancer cells in culture and in xenografts; dietary arginine restriction
+alone slowed an ASS1-deficient breast cancer xenograft. The mechanism is worked out -- arginine
+starvation induces asparagine synthetase, exhausts aspartate and breaks the malate-aspartate shuttle.
+So under rule 13 this is NEAR-FUTURE, not theoretical: clinical-stage in the counterpart human
+disease, a stated path to the dog, and a mechanism rather than a hope.
+
+IT IS RULED IN AS A TARGET AND OUT AS A CLOSURE, ON PREVALENCE. ASS1 is low or absent in MORE THAN 60%
+OF 149 human breast cancer biosamples. A closure on this line has to hold in EVERY dog, and 60% cannot
+carry one -- the same arithmetic that ruled out IGF1R at 41% here and PIK3CA at 15% on a sibling line.
+Worse for the transfer, the 60% is in the human counterpart; no canine mammary measurement of ASS1
+exists at all (searched, nothing). So the class enters the record with no kill rate, per the standing
+rule that a new agent's rate stays OUT of the catalogue until it is measured -- an assumed rate would
+instantly become the best answer to every route it touches.
+
+AND THE CLASS HAS TWO EXITS, NOT ONE. The sibling line's enumeration gives enzyme re-expression, which
+is route C8 here. Genome-wide CRISPR/Cas9 knockout screening in two breast lines found a SECOND,
+INDEPENDENT factor: activation of the TREM1/CCL2 axis through AKT, mTOR and STAT3 confers full
+resistance WITHOUT the enzyme coming back, and over-expressing the enzyme alone gave only moderate
+resistance. That is route C9, and it is the stronger of the two. So closing the obvious exit would not
+close the class, and a single enzyme-reversal row would have understated it.
+
+SEPARATELY, THE REWIRING ROW. A pyruvate dehydrogenase kinase inhibitor is not a dependency agent
+wearing another name: it exploits nothing the cell cannot make, it must arrive, and its way out is the
+reverse flux shift. It is re-filed from `targeted small molecule` -- where it inherited every
+growth-signal bypass and had no escape of its own -- into its own class with route C10, inheriting
+neither the targeted class's bypasses nor the dependency class's C8 and C9."""
+
+
 THE_MIDDLE_PEAK_IS_SPECIFIC_TO_A_SPREAD_BASED_AXIS = """Stage IIIA having the most to win -- 62.3
 points against 4.6 in stage 0 and 22.1 in stage IIIB -- is one of the more quotable results on this
 line, and it DOES NOT GENERALISE. A sibling line reproduced the same prize calculation and its prize

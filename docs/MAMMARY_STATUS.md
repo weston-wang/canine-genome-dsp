@@ -14,210 +14,69 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, nineteenth entry)
 
-**The line does not close, and the reason is arithmetic, not an absence of data.** A programme
-assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
-wound bed, a cytokine vaccine, a COX-2 inhibitor and a kinase inhibitor — must kill at a sustained
-multiple of the tumour's growth rate to drive the last cell out. It delivers **0.48**.
+## Current answer — read this first (2026-12-31, twenty-ninth entry)
 
-**The requirement is per stratum, and the figure this line reported for ten entries was the easiest
-of the five (entry 11).** One growth rate was derived from stage IIIB's 163-day median and applied
-to all five strata, which says a stage I dog's residual grows as fast as a stage IIIB dog's and
-contradicts the same cohort's own 1,720-day median. Derived per stratum the rates span seventeen-fold,
-and because growth sits in the denominator of the requirement, the single fast rate handed every
-stratum the easiest requirement it has.
+**THE LINE DOES NOT CLOSE, AND NOTHING EVEN HOLDS.** Holding means killing at the same rate the
+tumour grows, so that the burden stops rising; it is κ = 1.0 and it is the floor, not the goal.
+Clearing is a further question. The recorded programme — the operation, a gene-transfer depot in the
+wound bed, an injected virus, a cytokine vaccine, a COX-2 inhibitor and a kinase inhibitor —
+delivers at most **0.475**, so in every stratum the burden rises throughout.
 
-**Entry 14 then found that those per-stratum rates were themselves built on a broken fit, and it was
-the solver, not the data.** The survival fitter handed a residual to a root-finder that needs a sign
-change; for stage II that residual is positive at both ends with its root in the middle, so the solver
-raised, the code caught the exception, and the stratum was recorded as admitting **no cure fraction at
-all** — with a written explanation of what that meant for the biology. It admits one. The fit now
-reproduces every published point of every stratum exactly, and the requirement moved again:
-
-**Then entry 17 found that the kills were being credited in strata no dog in their cohorts belonged
-to**, which is the same arm mismatch entry 9 found on the calibration side, never checked on the kill
-side. The reductio is decisive: firocoxib's κ of 0.89 was measured against a **63-day** surgery-alone
-comparator in advanced disease, and since κ = 1 − T₀/T, crediting that same 0.89 in stage 0 — where
-surgery alone runs to 1,564 days — implies a survival of **14,220 days**. Thirty-nine years for a dog.
-Scored only where each cohort actually lives:
-
-| stratum | cure fraction | kill needed | delivered | how much stronger the programme must be |
+| stratum | cure fraction (surgery alone) | kill needed to clear | delivered | clearing excess over holding |
 |---|---|---|---|---|
-| stage 0 | 79.9% | **4.31** | 0.06 | **73×** |
-| stage I | 6.3% | **4.31** | 0.06 | **75×** |
-| stage II | 36.0% | 2.14 | 0.39 | 5.5× |
-| stage IIIA | 0% (no non-negative plateau) | 1.74 | 0.48 | 3.6× |
-| stage IIIB | 26.1% | 1.21 | 0.48 | 2.5× |
+| stage 0 | 79.9% | 4.311 | 0.059 | 331% |
+| stage I | 6.3% | 4.311 | 0.057 | 331% |
+| stage II | 36.0% | 2.138 | 0.389 | 114% |
+| stage IIIA | 0% | 1.737 | 0.475 | 74% |
+| stage IIIB | 26.1% | 1.212 | 0.475 | 21% |
 
-**The catalogue is best evidenced where the disease is worst and almost unevidenced where it is most
-curable.** In stages 0 and I the only agent with any cohort is lapatinib, whose own kill is derived
-from five controlled comparisons that found *no survival difference*. Everything this line had been
-crediting in the early strata came from advanced-stage trials.
+**785 route-by-site cells across 47 routes and 30 occupied sites; every one is OPEN on both
+readings.** The site table has **41 rows**, one per barrier class of the body, of which 30 are
+occupied, 3 not applicable and 8 not shown to be occupied. 18 treatment classes (12 in the model, 2 excluded with reasons, 4 not yet assessed), 15
+agents (12 exist today, 3 near-future, none theoretical), 152 inputs, 93 sources, none graded ASSUMED.
 
-**And the first thing to say is not that it fails to clear — it is that nothing holds.** Holding means
-the kill matches growth so the burden stops rising, which is κ = 1.0. Clearing needs the whole growth
-rate removed again on top of that, every day of the course: the excess runs from **21% of the growth
-bar in stage IIIB to 331% in stage 0**, and that ratio is a property of the 540-day window and the
-residual, not of the drugs. The catalogue reaches 0.475 at best. **So the burden rises in every
-stratum under the recorded programme, and the clearing excess is a second question that does not arise
-yet.** Every "N times too weak" figure here is a multiple of what is needed to *clear*; the holding
-verdict is reported beside it so the two are never conflated.
+### Why it does not close, in one line each
 
-**The verdict does not depend on where in the burden prior the residual sits.** The requirement is
-reported across the band, not at one end: at the most favourable corner of all (stage IIIB, a residual
-of 10³) it is still 1.07 against 0.48 delivered. Nothing clears anywhere in the band, in any stratum.
+**The evidence caps the kill at holding.** κ = 1 − T₀/T is mechanism-agnostic, and whenever its
+evidence is a lengthened survival time it cannot exceed 1.0 — stopping a drug that only stalls lets
+growth resume at once. **88% of this catalogue is that kind of evidence.** Only measured shrinkage, or
+a concentration against a **cytotoxic** potency, can pass 1.0 — and the one potency figure here is a
+*proliferation* IC50, whose maximum effect is total arrest, so it lands back at the same ceiling
+(entry 22).
 
-**Earlier detection does not rescue it, and that had to be computed because it is a standing
-assumption of this project.** Two logs of screening benefit takes the stage 0/I requirement from 4.31
-to 2.60 — still 5.4× more than the programme delivers. The requirement reaches 1.0 only at a residual
-of zero, and no amount of screening finds a tumour that is not there.
+**The operation is doing all the curing, and it is credited once** — in the post-operative starting
+burden and the cure fraction, never as a kill.
 
-**Why it does not close is now mechanical rather than a shortfall in degree (entries 15–16).** There
-are two ways to clear a site and the model scores both. A *sustained* kill has to exceed growth and
-stay there; a *one-off* has to clear the whole burden at once.
+**Earlier detection does not rescue it.** Computed with the burden coupled into both ends of the
+requirement, two logs earlier takes stage 0 and I from 4.311 to 2.60 — still 5.4× short.
 
-- **Sustained: 0.868, and every part of it is capped at 1.0 by mechanism.** A drug that stops cells
-  dividing can at best take growth to zero — you cannot remove 150% of a growth rate — so a kill whose
-  only evidence is longer survival cannot pass 1.0 however much is given. The requirement is 1.21 to
-  4.31. So this route cannot be met by the present catalogue at any dose or in any combination.
-- **One-off: 2.53 natural logs against a starting burden of 13.82.** Not close.
+**The prize in the early strata is small whatever the drug.** Curing the cancer outright in stage 0
+moves two-year survival from 0.780 to 0.826: **4.6 percentage points**, the rest of those deaths not
+being from this disease. Stage IIIA has the most to win, 62.3 points — a property of a spread-based
+staging axis, not a general finding (entries 26, 28).
 
-**The search this pointed at found the first agent whose kill is not capped, and it is measured in
-this disease in dogs.** Empty cowpea mosaic virus injected into the lesion: all 11 dogs shrank, 5.8%
-to 63.2% by volume over a fortnight (Valdivia 2023, [DOI](https://doi.org/10.3390/cells12182241)).
-Converted through this line's own identity, even the weakest responder gives 1.53 and the strongest
-9.93 against a requirement of 4.31 — because a measured shrinkage, unlike a survival ratio, has no
-ceiling. It costs almost nothing (skin load 0.139 → 0.141 against a budget of 0.33) and is now in the
-recorded programme.
+### What the programme does buy, stated as its own quantity
 
-**It does not close the line, and the reason is the arm.** The measurement is of an *injected,
-measurable* tumour, and this programme is adjuvant — you cannot inject a deposit you cannot find. It
-is credited only at the operated field, where a bed route already exists, and scored as a one-off,
-which is the conservative of its two readings. Whether the sustained reading applies is a **delivery**
-question — can the virus be given to the bed repeatedly rather than twice — not an efficacy one.
+**Days of delay, in closed form: L/g + Σ κᵢ·Dᵢ** — 31 / 97 / 384 / 390 / 359 days from stage 0 to
+IIIB. Stalling cannot exceed the dosing window; depth is divided by growth. The model is the
+conservative side: firocoxib's trial measured a 507-day gain and this model credits 51. **A delay is
+not a cure** and the ten-year standard is on the clone being gone, not postponed (entry 27).
 
-**And the toxicity budget turned out not to constrain the drugs at all (entry 12).** Every harm
-figure here is a share of *dogs* measured over a trial, and the engine was compounding them as
-per-cycle rates — the vaccine's over nineteen cycles, the kinase inhibitor's over thirteen. With
-every row declaring its own exposure, the binding organ is **skin and the wound at 0.139, charged by
-the operation**, identical at full dose. So the two dose cuts this line reported for ten entries were
-an artefact throughout, every agent now runs at full dose, and the delivered kill rises to 0.48. This
-is the only correction on this line that favours the programme, and what it really does is remove the
-budget as an explanation for anything. Entry 5 establishes the thing that matters more than its size: **the
-gap cannot be closed by adding more agents of the kind this catalogue holds.** Every sustained-kill
-rate in it is derived from a survival-time ratio, and the identity κ = 1 − T₀/T puts every such
-rate below 1 however good the trial was, while clearing needs a rate above 1. So this is not a
-shortage of good drugs; it is a property of the evidence type, and what could close it is measured
-shrinkage, a concentration against a potency, or an outcome calibration — not more potency.
+### Calibration
 
-**And since entry 6, nothing closes on the other reading either.** The 621 cells that read
-"closed on the trial's own outcome" rested on one input, and that input was checked against the
-thing that decides whether an outcome means anything — the length of follow-up. The horizons did
-not match: the treated trial reports 22 of 36 dogs past one year, 13 past two and 4 past three, so
-most of its dogs had not reached two years when its event counts were taken, while both comparison
-cohorts are two-year outcome series. Counting events at a short horizon against events at a long
-one credits a delay as a prevention. Correcting it halves the credit and takes every cell below the
-threshold. **695 of 695 cells are now OPEN.**
+Two anchors, graded on the median world rather than on a smeared scalar: **any progression under
+surgery alone PASSES** (0.487 against a measured 0.389–0.492); **local recurrence in the treated arm
+FAILS** (0.477 against 0.016–0.225). That failure is structural and not a seeding problem — the
+treated and untreated arms predict 0.477 and 0.487, one point apart, because a kill below 1.0 clears
+nobody while the trial measured the slowing (entry 24).
 
-**Five audits were run against this line's code in entry 8, handed over from the sibling lines.
-Three found a real fault here. The largest: the operation was being credited twice** — the starting
-burden is measured *after* a complete excision and the operation's own 3-to-6 log kill was then
-subtracted from it again, worth 4.49 natural logs. **One moved in the programme's favour**, the only
-one that has: a whole-year harm rate was being compounded thirteen times over its own year, so the
-dose cuts this line reported as forced by the budget were an artefact. They are kept anyway, now as
-a stated choice — raising them buys 4% of the gap and spends the headroom the one innate-effector
-agent needs. **Two were latent rather than live** (anaesthetic episodes per radiation fraction, and
-treatment mortality averaged instead of conditioned by stage): both are real in the machinery and
-neither is reached by the programme actually scored, and the record says which. **None of the five
-moves the verdict**, because every cell was already open.
+### No pull request, on purpose
 
-**The stage asymmetry now has its other half.** 87% of any added harm in stage 0 lands on dogs the
-operation already cured, against 12% in stage IIIA — and how much harm there is to spend is itself
-stage-dependent, running the opposite way (0.42% treatment mortality in stage 0 against 7.52% in
-stage IIIB, where one pooled figure read 0.64% for all five). Together: a programme carrying a
-radiation course must clear **13.8% of uncured dogs in stage 0 to pay for itself, against 0.6% in
-stage IIIA.** The stratum where the operation cures most dogs is the hardest one to justify adding
-anything to, even though its own treatment mortality is the lowest.
-
-What the programme still achieves, and the record keeps these apart from closure:
-
-| reading | result |
-|---|---|
-| **closed on the arithmetic** (the burden curve reaches one cell) | **0 of 695 route-by-site cells** |
-| closed on the trial's own outcome (dogs in this arm were measured free of disease at that site) | **0 of 695**, since the horizon correction in entry 6; it was 621 |
-| open on every reading | **695 of 695** |
-| sites open whichever reading is used | **every occupied site**. Bone, brain substance and the linings of the brain and cord were open even before the correction and remain the hardest three |
-| whole-course toxicity budget | passes: 0.20 of 0.33 on the gut, the binding organ |
-| net survival against surgery alone | still ahead at every checkpoint in all five strata, but by +0.0009 (stage 0) to +0.0499 (stage IIIB) once the same correction is applied to the benefit it credits — a dead heat in the earliest stage |
-
-**The distinction between the two readings was the finding, and testing it is what collapsed it.**
-621 cells read "closed" only because a dog in a real trial was free of disease at that site at the
-end of follow-up, while the model's own burden curve said the tumour was never driven below one
-cell. Asking how long that follow-up was settled the disagreement in the arithmetic's favour. A sibling line measured exactly how far
-those two can diverge in the same randomised trial: 76% complete response against 21%, yet
-one-year disease-free survival of 23.8% against 7.7% and local failure of 70% in the better arm. A
-response is not a cleared site. Every "closed on the outcome" cell in this line should be read as
-*the tumour was not detectable*, never as *the tumour is gone*.
-
-**Three sites are open on both readings, each for its own stated reason:**
-
-- **Bone.** Not a delivery problem. The bone agent's effect is published as a hazard ratio of 0.72
-  for a skeletal event, which converts to a kill of about 0.28 times growth — a fifth of what is
-  needed. It also cannot run the distance: at its own measured kidney-injury rate of 2 in 44 dogs
-  per dose, a two-year course spends 0.79 of a 0.33 budget, so about six months is all that fits.
-- **Brain substance.** Lapatinib reaches 1.0–6.5 µM in surgically resected breast-cancer brain
-  metastases against an IC50 of 0.1–3.0 µM in canine mammary carcinoma cells, so the drug does
-  arrive — and the site is still open, because arrival is not kill at 1.33× growth. **Corrected in
-  entry 4, against the programme:** a deposit large enough to resect is one that enhances with
-  gadolinium, and enhancement is the barrier already broken, so that figure is a *ceiling* for a
-  micrometastasis behind an intact barrier rather than a measurement of it. The same objection this
-  line raised against the shunted-children platinum figure applies to its own best number.
-- **The linings of the brain and cord, and their fluid.** Platinum crosses an intact barrier at
-  1.6–3.8% of plasma. The flattering figure in the literature (28%, in children with shunts) was
-  rejected: a shunt is the barrier already broken.
-
-**Nothing here is open for want of a measurement** (rule 11). Every input is graded, 127 of them
-across 87 sources, and **none is ASSUMED**. The three open sites and the 0.90 shortfall are
-failures of the available pharmacology against a computed requirement, which is a different kind
-of answer from "no one has measured this in a dog".
-
-**The stage asymmetry is now arithmetic, not prose.** In stage 0, 87% of any harm an added
-treatment causes lands on dogs the operation already cured, and a treatment that kills 1 dog in 10
-would have to cure *more than all* of the remaining uncured dogs to break even — it cannot pay for
-itself at any efficacy. The same treatment breaks even in stage IIIB by curing 7%. This is why the
-net-survival gate is per stratum and why the programme is deliberately light in the early stages.
-
-| What | State | Where |
-|---|---|---|
-| Which disease the line covers | decided: 14 presentations, each under exactly one mark | `mammary_scope.py`, entry 1 |
-| Which way the neutered-patient assumption runs | decided: both ways, net against the dog | `mammary_scope.NEUTERED_ASSUMPTION`, entry 1 |
-| Site table | 41 rows: 30 occupied, 3 not applicable, 8 not shown occupied; two rows carry more than one access argument and name which one they are scored at | `mammary_sites.py`, entries 1 and 3 |
-| Escape enumeration | **44 routes**, three independent enumerations (literature, blind re-derivation, and against the 16 ways a cell can be killed); 695 cells, 14 conditions. The 44th came from the third enumeration alone, after the first two had missed it twice | `mammary_escapes.py`, entries 1, 3 and 4 |
-| Candidate universe | 15 classes: 10 in the model, 1 excluded on measured grounds, 4 not yet assessed; **13 agents**, 10 that exist today, 3 near-future, 0 theoretical | `mammary_catalogue.py`, entries 3 and 4 |
-| Inputs | **131**, across 87 sources, none ASSUMED | `mammary_inputs.py`, entries 3 and 4 |
-| Whole-course toxicity gate | built, verified to reject: every agent at full dose fails on the gut at 0.996 | `mammary_toxicity.py`, entry 3 |
-| Per-stage net-survival gate | built, verified to reject: the stem-cell-supported arm fails stage 0 | `mammary_net_survival.py`, entry 3 |
-| Verdict | **computed, not stored**: 0 cells closed on the arithmetic, 621 on the outcome, 74 open | `mammary_closure.conjunction()`, entries 3 and 4 |
-| Searches across axes for the three open sites | run: drug class, delivery, dose and schedule, engineered constructs, and the two effector leads. Nine languages. Three findings, none of which closes a site | entry 4 below |
-
-**No pull request exists for this branch, on purpose.** The disease-line branches stay independent
-of `main`: pull requests 3, 4 and 5 for the first three lines were closed unmerged for that reason
-(Wes, 2026-12-28), and the same holds for every new line. The absence of a pull request here is a
-decision, not an oversight. Do not open one.
-
-**Base.** Branched from `project/spleen` at `b66d240` for its machinery: an operation-first
-disease, procedural risk paid on day zero, the whole survival curve scored against standard care.
-One thing is taken from the histiocyte line's pattern instead, because the spleen line never had
-it: a margin computed per site. **No number is inherited.** No `mammary_*` module imports any
-other disease's module, and a test fails if one does.
-
-**The donor line's own analysis has been removed from this branch** (entry 2, 2026-12-31): 120
-files, about 44,800 lines, covering two diseases that were never studied here — hemangiosarcoma
-(the donor) and histiocytic sarcoma (which had reached the donor through an earlier merge). What
-was kept is listed in entry 2, and a test now fails if any of it reappears. Nothing was deleted
-from the lines that own it: both still hold their work on `project/spleen` and
-`project/histiocyte`.
+No pull request exists for this branch, on purpose, by the standing decision that the line
+branches stay independent of `main`.
+Two other diseases' analyses were removed from this branch before any modelling landed on top; both
+still hold their work on `project/spleen` and `project/histiocyte`.
 
 ---
 
@@ -399,8 +258,11 @@ costs only work.
 | P6 the dog is in the wrong stratum | the PROGRAMME fails | stage decides how much treatment is justified, and stage rests on a node that was not examined in two dogs out of three and on whether the pathologist saw cells in a vessel. A dog treated as low-risk who is not gets too little; the reverse gets harm for nothing. | 236 of 350 | SHOWN IN DOGS |
 | P7 an old immune system answers a vaccine weakly | the PROGRAMME fails | the thymus has shrunk by eleven years of age and the pool of fresh T cells is small, so any treatment that works by raising a new immune response starts from less. | no count | EXPECTED |
 | P8 treatments that undo each other | the PROGRAMME fails | marrow-suppressing chemotherapy given alongside a vaccine removes the cells the vaccine needs; steroids given for side effects blunt immune treatments; two drugs cleared by the kidney raise each other's harm. | no count | EXPECTED |
+| C8 the missing enzyme comes back | a CELL survives | an agent that starves the cell of a substrate it cannot make works only while the cell still cannot make it. Argininosuccinate synthetase is silenced by methylation of a CpG island, which is reversible, and restoring it is the measured route out of arginine starvation in breast cancer lines. | no count | SHOWN IN CANINE CELLS |
+| C9 resistance to substrate starvation that does not need the enzyme back | a CELL survives | the same screens found a second, independent way out: activation of the TREM1/CCL2 axis through AKT, mTOR and STAT3 confers full resistance WITHOUT the enzyme being restored, and over-expressing the enzyme alone gave only moderate resistance. So the class has two exits and closing the obvious one does not close the class. | no count | SHOWN IN CANINE CELLS |
+| C10 the flux shifts back | a CELL survives | a pyruvate dehydrogenase kinase inhibitor does not exploit anything the cell cannot make; it pushes flux out of glycolysis and into the mitochondrion. The way out is the reverse shift, which needs no enzyme restored and no new mutation, and the drug must still arrive to have any effect at all. | no count | EXPECTED |
 
-Counted by the code, not by hand: 30 a CELL survives, 6 the DOG dies, 8 the PROGRAMME fails, 44 routes in all, 28 SHOWN IN DOGS, 1 SHOWN IN CANINE CELLS, 15 EXPECTED.
+Counted by the code, not by hand: 33 a CELL survives, 6 the DOG dies, 8 the PROGRAMME fails, 47 routes in all, 28 SHOWN IN DOGS, 3 SHOWN IN CANINE CELLS, 16 EXPECTED.
 <!-- END GENERATED: escapes -->
 
 ### 1.5 The independent second enumeration
@@ -428,7 +290,7 @@ the patient's age, or the decision that ends a dog's life.
 | hallmark: replicative immortality (telomerase) | not a route | it is how a clone persists, not how it survives a treatment. It matters twice elsewhere: it is what makes late relapse (A8) possible, and telomerase is a vaccine target for the catalogue. |
 | hallmark: inducing or accessing blood vessels | B11, B4 |  |
 | hallmark: invasion and metastasis | A3, A4, A5, A6, B4 |  |
-| hallmark: reprogramming metabolism | B12 |  |
+| hallmark: reprogramming metabolism | B12, C10 | B12 is the tumour's own reprogramming as a way past a treatment; C10 is the escape from a treatment that ATTACKS metabolism by pushing flux, added with the metabolic classes. C8 and C9 are deliberately NOT listed here even though they are metabolic: they were found by the EFFECTOR AUDIT, and the validator refuses a third-enumeration route that has been retro-fitted into the second list, because that would make the two lists agree by editing one of them. C10 belongs here because it came from drawing the dependency/rewiring distinction rather than from the audit. |
 | hallmark: avoiding immune destruction | C1, C2, C3, C4, C5, C6 | Not on the first list: C6 |
 | hallmark: genome instability and mutation | B9, B13 |  |
 | hallmark: tumour-promoting inflammation | B11, C3, A4, A7 | the wound-healing half of this is A7. Not on the first list: A7 |
@@ -576,10 +438,10 @@ then ask which enumerated route defeats each one. The answer is in
 | local ablation | the tumour is cut out | A1, A3, A5, A9 |
 | radiation | ionising damage inside a defined volume | A5, B3, B9, B10, B11, S1 |
 | bone-matrix denial | the osteoclast the bone deposit lives off is switched off, so the deposit loses the surface it grows on | **nothing enumerated defeats it** -- *no escape specific to this mechanism is enumerated* |
-| metabolic deprivation | a building block the cell cannot make is taken out of the blood, so the treatment never has to arrive anywhere | B12 -- *no escape specific to this mechanism is enumerated* |
+| metabolic deprivation | a building block the cell cannot make is taken out of the blood, so the treatment never has to arrive anywhere | B12, C8, C9 |
 | differentiation or senescence | the cell is pushed out of the cycle rather than killed | B3, B8 |
 
-16 ways of killing a tumour cell; 15 have at least one enumerated escape against them. Nothing enumerated defeats: bone-matrix denial. Covered only by general routes, with no escape specific to the mechanism enumerated: natural-killer-cell killing, bone-matrix denial, metabolic deprivation.
+16 ways of killing a tumour cell; 15 have at least one enumerated escape against them. Nothing enumerated defeats: bone-matrix denial. Covered only by general routes, with no escape specific to the mechanism enumerated: natural-killer-cell killing, bone-matrix denial.
 <!-- END GENERATED: effectors -->
 
 Two results worth keeping. **Bone-matrix denial is defeated by nothing in the ledger** — no
@@ -622,6 +484,8 @@ wording in code, so the rule is enforced rather than remembered.
 | cytotoxic chemotherapy | IN THE MODEL | carboplatin after surgery, doxorubicin after surgery | Five controlled comparisons in this disease in dogs; the kill they support is near zero but the class is computed rather than dropped, so that the result is the model's and not an opinion. |
 | hormone therapy | EXCLUDED | -- | Two measured grounds, neither of them about missing data. The receptor the drugs act on is absent in 267 of 350 of these tumours, and the one hormonal intervention with a measured survival effect in this disease is removal of the ovaries at or near the operation (755 days against 286 intact and 301 spayed long before) -- which in this patient was done years ago and is therefore already spent. A tumour that arose in a long-spayed dog has also been selected for growing without oestrogen. **What would change it:** An aromatase inhibitor acting on oestrogen made inside the tumour rather than in the ovary is the one sub-option this reasoning does not dispose of, because intratumoural oestrogen is reported to stay high in spayed dogs. It is recorded as unassessed rather than excluded, and the proxy to search is the intratumoural oestradiol concentration in spayed bitches. |
 | targeted small molecule | IN THE MODEL | lapatinib | Lapatinib inhibited every canine mammary carcinoma culture tested, with potency measured in this disease's own cells, and its concentration inside a deposit of this tumour type behind an intact barrier has been measured in resected human tissue. |
+| metabolic rewiring (flux pushed, not a dependency exploited) | IN THE MODEL | oral sodium dichloroacetate | Oral sodium dichloroacetate, given to 19 bitches with this disease, with volume measured per case. Re-filed out of `targeted small molecule`, where it inherited every growth-signal bypass and had no escape of its own; its escape is the reverse flux shift, route C10. It is NOT in the recorded programme: its anaemia takes the robust share from 97.6% to 64.1% for 0.26 natural logs on the axis that clears nothing. |
+| metabolic dependency (a substrate the cell cannot make) | EXCLUDED | -- | Excluded ON PREVALENCE, not for want of canine data, and the distinction is the whole point of rule 13. The class is real and its agent is clinical-stage: ASS1 is silenced in many solid tumours, making them arginine auxotrophs, and pegylated arginine deiminase kills ASS1-deficient breast cancer cells in culture and in xenografts, with the mechanism worked out (asparagine synthetase induced, aspartate exhausted, the malate-aspartate shuttle broken). Its structural value here is unmatched: THE TREATMENT NEVER HAS TO ARRIVE, since depleting a substrate in plasma starves the cell behind any barrier. But ASS1 is low or absent in MORE THAN 60% of 149 human breast cancers, and a closure on this line must hold in EVERY dog -- the same arithmetic that ruled out IGF1R at 41%. No canine mammary ASS1 measurement exists at all (searched). It therefore enters with NO kill rate, and its two escapes are enumerated as C8 and C9. **What would change it:** A measured prevalence of ASS1 loss in canine mammary carcinoma high enough to carry a closure, which means essentially every dog rather than 60%. Short of that, the class comes in as a COMPONENT rather than a closure -- it is the only mechanism here that reaches a cell behind any barrier without having to cross it, so it is worth carrying for the sanctuary sites even at a prevalence that cannot close them alone. What it must not do is enter with an assumed kill rate, which would instantly become the best answer to every route it touches. |
 | antibody or antibody-drug conjugate | NOT YET ASSESSED | -- | Not excluded. The one antigen with a prevalence measurement in this disease is HER2, and at the 3+ threshold it was found in 0 of 350 canine tumours, so an antibody-drug conjugate against it could not carry a closure; the other candidate antigens of the class have no prevalence measurement in this disease at all, so an agent against them would rest on nothing and would be theoretical here, which this line does not count. **What would change it:** A prevalence measurement for TROP2, Nectin-4 or a similar antigen in canine mammary carcinoma, which is an immunohistochemical series that may already exist and has not yet been searched for. Until then the class is listed as unassessed and its absence from the programme is visible. |
 | bispecific T-cell engager | NOT YET ASSESSED | -- | Not excluded. Canine bispecific constructs exist against a haematological antigen, so the modality is buildable in this species, but a construct for this disease needs a surface antigen with a measured prevalence, which is the same gap as the antibody class above. **What would change it:** The same antigen-prevalence series. The engager would then be a near-future agent with its kill transferred from the construct's own canine data and its cytokine-release cost charged on the immune budget. |
 | cell therapy | NOT YET ASSESSED | -- | Not excluded, and the same gap: a chimeric-receptor T cell has been given to dogs, so the modality exists in this species, but the receptor needs a target whose prevalence in this disease is measured. **What would change it:** The antigen series, plus a persistence figure; the neighbouring line found that persistence rather than exhaustion was the real canine limit, so that is the quantity to carry. |
@@ -634,7 +498,7 @@ wording in code, so the rule is enforced rather than remembered.
 | bone-directed agent | IN THE MODEL | zoledronate | The bone route kills by skeletal event in 83% of affected dogs, and the one class that acts there has an 18,766-woman measurement whose benefiting subgroup is the hormonal state this patient is in. |
 | local or regional delivery | IN THE MODEL | suicide-gene and interferon-beta lipoplexes into the tumour bed | The operated field is the one site where a local route is mechanically available, and the depot that fills it has been given to 36 dogs with this disease with no event above grade 1. |
 
-Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a reason, 4 not yet assessed, 15 agents, 12 exists today, 3 near future, 0 theoretical.
+Counted by the code, not by hand: 18 classes, 12 in the model, 2 excluded with a reason, 4 not yet assessed, 15 agents, 12 exists today, 3 near future, 0 theoretical.
 
 | agent | class | tier | what it is | runs for | kill read as |
 |---|---|---|---|---|---|
@@ -647,7 +511,7 @@ Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a
 | firocoxib | anti-angiogenic or COX-2 inhibitor | exists today | A COX-1-sparing COX-2 inhibitor licensed for dogs, given for six months after surgery in both canine trials that measured a benefit here. | 180 d | kappa |
 | zoledronate | bone-directed agent | exists today | An intravenous bisphosphonate given to dogs routinely for bone disease, every three to four weeks. | 730 d | hazard ratio for recurrence |
 | suicide-gene and interferon-beta lipoplexes into the tumour bed | local or regional delivery | exists today | Lipoplexes carrying herpes thymidine kinase and canine interferon-beta injected into the bed at about 0.1 mg of DNA per square centimetre of margin immediately after the operation, with ganciclovir after it. Given to 36 dogs with this disease. | 1 d | a single log-kill paid once |
-| oral sodium dichloroacetate | targeted small molecule | exists today | A pyruvate dehydrogenase kinase inhibitor, 10 mg/kg by mouth every 12 hours. Given to 19 bitches with this disease for 15 days before mastectomy; nine had measured tumour shrinkage, nine were stable, one progressed. | 15 d | a single log-kill paid once |
+| oral sodium dichloroacetate | metabolic rewiring (flux pushed, not a dependency exploited) | exists today | A pyruvate dehydrogenase kinase inhibitor, 10 mg/kg by mouth every 12 hours. Given to 19 bitches with this disease for 15 days before mastectomy; nine had measured tumour shrinkage, nine were stable, one progressed. | 15 d | a single log-kill paid once |
 | empty cowpea mosaic virus injected into the lesion or the bed | local or regional delivery | exists today | Empty plant-virus particles carrying no gene and no drug, 0.2 mg in 0.5 mL through a 25G needle into three to five sites, two injections about a week apart. Given to 11 dogs with this disease and to 9 more alongside an anti-canine PD-1 antibody. | 1 d | a single log-kill paid once |
 | autologous tumour-extract vaccine adjuvanted with interleukin-2 and GM-CSF genes | vaccine or other active immunotherapy | exists today | Formalin-fixed autologous tumour extract with cytokine-gene lipoplexes, five weekly doses then tapering to every six months; given to 36 dogs with this disease, every adverse event grade 1 or less. | 540 d | kappa |
 | caninised anti-PD-L1 antibody | checkpoint or cytokine agent | near future | A caninised monoclonal antibody against PD-L1, given to 29 dogs with metastatic melanoma in Japan; PD-L1 is present in canine mammary carcinoma. | 90 d | kappa |
@@ -748,8 +612,8 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | what | result |
 |---|---|
 | programme scored | surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
-| route-by-site cells | 695 |
-| cells open | 695 |
+| route-by-site cells | 785 |
+| cells open | 785 |
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
 | toxicity budget | 0.14 of 0.33 on the skin and the wound, passes: True |
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0010 |
