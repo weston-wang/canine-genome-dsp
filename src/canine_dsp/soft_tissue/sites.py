@@ -36,7 +36,8 @@ class Site(Enum):
     SCAR_AND_SURGICAL_FIELD = "scar, wound bed, tract and drain site of an earlier operation"
     OVERLYING_SKIN = "skin over the tumour"
     IN_TRANSIT_SUBCUTIS = "subcutaneous lymphatics between the tumour and its node"
-    NERVE_TOWARD_CANAL = "along a limb nerve toward plexus, root and spinal canal"
+    NERVE_IN_LIMB = "along a limb nerve, peripheral to the plexus"
+    NERVE_ROOT_AND_CANAL = "plexus, nerve root and spinal canal reached by that growth"
     BODY_CAVITY_BY_EXTENSION = "chest or abdomen, through the body wall"
     UNDERLYING_BONE = "bone beneath the tumour, by direct invasion"
     REGIONAL_NODE = "regional lymph node"
@@ -86,8 +87,17 @@ SITE_OCCUPANCY: dict[Site, Occupancy] = {
         ("overlying_skin_infiltrated", "overlying_skin_infiltrated_grade2_3")),
     S.IN_TRANSIT_SUBCUTIS: Occupancy(REGIONAL, THIN, ("hicks2023",),
         note="one report, described by its authors as the first in the dog"),
-    S.NERVE_TOWARD_CANAL: Occupancy(CONTIGUOUS, THIN, ("vanstee2017", "narita2020"),
-        note="the group's sanctuary is anatomical and reached by growth along a nerve, not by blood"),
+    S.NERVE_IN_LIMB: Occupancy(CONTIGUOUS, THIN, ("vanstee2017", "narita2020"),
+        note="reached by growth along the nerve, not by blood. A margin around the nerve inside the "
+             "limb is anatomically available, at the cost of the nerve"),
+    S.NERVE_ROOT_AND_CANAL: Occupancy(CONTIGUOUS, THIN, ("stokes2023", "vanstee2017"),
+        note="SPLIT OUT of the limb-nerve row on 2026-12-31. The two were one label and they are two "
+             "different access arguments: inside the limb the barrier is GEOMETRIC, and an operation "
+             "or a radiation field can be put around the nerve; at the root and inside the canal the "
+             "barrier is the body's own, the blood-nerve and blood-spinal-cord barrier, which a "
+             "blood-delivered agent does not cross, and removing the limb does not remove the root. "
+             "In 30 dogs with a nerve-sheath tumour of the plexus or root, taking the limb alone "
+             "left the root behind and the operation had to be extended into the canal"),
     S.BODY_CAVITY_BY_EXTENSION: Occupancy(CONTIGUOUS, THIN, ("narita2020",),
         note="one case; no body-wall resection series for this group was found in this pass"),
     S.UNDERLYING_BONE: Occupancy(CONTIGUOUS, NOT_SHOWN, (),
@@ -162,3 +172,95 @@ def occupancy(site: Site) -> Occupancy:
     if not isinstance(site, Site):
         raise SiteNotDeclared(repr(site))
     return SITE_OCCUPANCY[site]
+
+
+# ---------------------------------------------------------------------------------------------
+# The bundling audit. A row is bundled when two BARRIER CLASSES or two ACCESS ARGUMENTS sit under
+# one label, which is not the same as two organs sitting under one label: liver, spleen and kidney
+# share one access argument (a blood-borne deposit reached systemically) and are not bundled, while
+# "along a nerve toward the canal" held a geometric barrier and the body's own barrier at once and
+# was. A bundled row scores at its WORST half, so the better half's reachability disappears without
+# anyone seeing it go. Every row is declared here, single or bundled; `validate` fails on a row
+# that is not, so a new row cannot be added without this judgement being made.
+# ---------------------------------------------------------------------------------------------
+SINGLE = "one barrier class and one access argument"
+
+BARRIER_ARGUMENTS: dict[Site, tuple[str, ...]] = {
+    S.TRUNK_UPPER_LIMB_SUPERFICIAL: (SINGLE,),
+    S.TRUNK_UPPER_LIMB_DEEP: (
+        "a muscle compartment, where a margin runs along the fascial plane",
+        "fixation to the body wall, where it does not without opening the cavity"),
+    S.LOWER_LIMB: (SINGLE,),
+    S.PERINEUM_ISCHIATIC: (SINGLE,),
+    S.HEAD_NECK_SKIN: (
+        "head and neck skin with a margin available",
+        "the skin beside the eye, where it is not, and where the compartment behind it may not be "
+        "removed at all"),
+    S.SCAR_AND_SURGICAL_FIELD: (SINGLE,),
+    S.OVERLYING_SKIN: (SINGLE,),
+    S.IN_TRANSIT_SUBCUTIS: (SINGLE,),
+    S.NERVE_IN_LIMB: (SINGLE,),
+    S.NERVE_ROOT_AND_CANAL: (SINGLE,),
+    S.BODY_CAVITY_BY_EXTENSION: (SINGLE,),
+    S.UNDERLYING_BONE: (SINGLE,),
+    S.REGIONAL_NODE: (SINGLE,),
+    S.LUNG: (SINGLE,),
+    S.DISTANT_SKIN_SUBCUTIS: (SINGLE,),
+    S.ABDOMINAL_ORGANS: (SINGLE,),
+    S.SKELETON: (SINGLE,),
+    S.BRAIN_AND_CSF: (
+        "brain tissue behind the blood-brain barrier",
+        "the fluid, which a spinal injection reaches without crossing it"),
+    S.EYE: (SINGLE,),
+    S.ORAL_CAVITY: (SINGLE,),
+    S.JOINT_LINING: (SINGLE,),
+    S.ABDOMINAL_VISCERA_PRIMARY: (SINGLE,),
+    S.RETROPERITONEUM: (SINGLE,),
+    S.BONE_FORMING_PRIMARY: (SINGLE,),
+    S.NERVE_PLEXUS_ROOT_CRANIAL: (SINGLE,),
+    S.OTHER_LINES_DISEASES_IN_SKIN: (SINGLE,),
+}
+
+# Why each bundled row is still carried as one row, and what it costs.
+BUNDLES_NOT_SPLIT: dict[Site, str] = {
+    S.TRUNK_UPPER_LIMB_DEEP:
+        "both halves are in the same two series and neither reports its outcome separately, so a "
+        "split would invent two occupancy records out of one. Carried as one row scored at the "
+        "worse half, fixation to the body wall; the cost is that a dog whose tumour sits in muscle "
+        "with a clean plane is being graded on the harder case",
+    S.HEAD_NECK_SKIN:
+        "the periocular half has no series of its own in this group. The eye itself is a row, and "
+        "removing it is off the table on this line, so the eye is covered; what is bundled is the "
+        "SKIN beside it, scored at the harder half",
+    S.BRAIN_AND_CSF:
+        "nothing was ever shown in either half in this group, so the row carries no verdict and the "
+        "bundle costs nothing. If a deposit is ever reported there the row has to be split first, "
+        "because the two halves have different answers",
+}
+
+
+def bundling_audit() -> dict[str, object]:
+    """Which rows hold more than one access argument, and what that costs."""
+    missing = [s.name for s in SITE_ORDER if s not in BARRIER_ARGUMENTS]
+    if missing:
+        raise ValueError(f"these rows are not declared single or bundled: {missing}")
+    bundled = {s.name: list(v) for s, v in BARRIER_ARGUMENTS.items() if v != (SINGLE,)}
+    for s in BARRIER_ARGUMENTS:
+        if BARRIER_ARGUMENTS[s] != (SINGLE,) and s not in BUNDLES_NOT_SPLIT:
+            raise ValueError(f"{s.name} is bundled and carries no reason for not being split")
+    return {
+        "rows": len(SITE_ORDER),
+        "single": sum(1 for v in BARRIER_ARGUMENTS.values() if v == (SINGLE,)),
+        "bundled": bundled,
+        "why_each_is_still_one_row": {s.name: w for s, w in BUNDLES_NOT_SPLIT.items()},
+        "split_already_done": {
+            "NERVE_IN_LIMB and NERVE_ROOT_AND_CANAL":
+                "one label held a geometric barrier and the body's own barrier. Splitting it "
+                "CHANGED the answer: the bundled row had been scored at the canal's argument, so "
+                "an operation, a radiation field, heat, electrodes, beads and light all read as "
+                "not reaching a nerve inside the limb, which they do"},
+        "what_a_bundle_does": (
+            "a bundled row takes the worst mark among its halves, so the better half's "
+            "reachability is spent without appearing anywhere. That is why the count of rows is "
+            "not the thing to report; the count of ACCESS ARGUMENTS is"),
+    }

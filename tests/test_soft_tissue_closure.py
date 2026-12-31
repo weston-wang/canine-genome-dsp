@@ -1,0 +1,299 @@
+"""The soft tissue line's closure machinery: the gates bite, the marks cover, the flags are read.
+
+Every test here exists because something in this project went wrong once without a test like it:
+a gate that was written and never consulted, a headline typed instead of computed, a caveat
+recorded and wired to nothing, two verdicts sharing one mark, a stale count in a sentence.
+"""
+from __future__ import annotations
+
+import ast
+import pathlib
+
+import numpy as np
+import pytest
+
+from canine_dsp.soft_tissue import agents as ag
+from canine_dsp.soft_tissue import closure as cl
+from canine_dsp.soft_tissue import evidence as ev
+from canine_dsp.soft_tissue import report as rp
+from canine_dsp.soft_tissue import routes as rt
+from canine_dsp.soft_tissue import sites as st
+from canine_dsp.soft_tissue import survival as sv
+from canine_dsp.soft_tissue import sweep as sw
+from canine_dsp.soft_tissue import toxicity as tx
+
+HARD = cl.State("III", cl.INTACT, cl.NO_ROOM)
+EASY = cl.State("I", cl.INTACT, cl.ROOM_FOR_A_MARGIN)
+SRC = pathlib.Path(__file__).resolve().parents[1] / "src" / "canine_dsp" / "soft_tissue"
+
+
+# --------------------------------------------------------------------------------------------
+# The catalogue and the record validate at all.
+# --------------------------------------------------------------------------------------------
+def test_the_catalogue_validates():
+    v = ag.validate()
+    assert v["elements"] == len(ag.AGENT_ORDER)
+    assert v["classes_excluded_with_a_reason"] >= 4
+
+
+def test_every_figure_has_a_source_and_a_grade():
+    for name, f in ev.FIGURES.items():
+        assert f.source in ev.SOURCES, f"{name} cites a source that is not registered"
+        assert f.grade in ev.GRADES, f"{name} carries no grade"
+
+
+# --------------------------------------------------------------------------------------------
+# The gates bite. Each of these fails if the gate stops being consulted.
+# --------------------------------------------------------------------------------------------
+def test_the_toxicity_gate_rejects_a_programme_that_should_fail():
+    """Everything at once must be REJECTED, and on a named organ."""
+    everything = cl.Programme("everything", "every element in the catalogue at once",
+                              tuple(k for k in ag.AGENT_ORDER
+                                    if k not in ("marginal_excision", "scar_reexcision",
+                                                 "limb_removal", "hypofractionated_radiation",
+                                                 "root_resection_with_laminectomy")))
+    g = rp.gates(everything, HARD)
+    assert g["passes"] is False, "the budget no longer rejects everything at once"
+    assert g["worst_load"] > tx.BUDGET
+    assert g["worst_organ"]
+
+
+def test_the_toxicity_gate_is_actually_called_by_the_scorer():
+    """A gate in one module and the scorer in another, with no call between them, is the defect
+    this project has already found once. Freeze the budget to zero and every programme must fail."""
+    real = tx.BUDGET
+    try:
+        tx.BUDGET = 0.0
+        s = sw.score(rp.RECOMMENDED.elements, HARD, np.random.default_rng(2), 400)
+        assert s.passes_toxicity is False
+        assert "REJECTED" in s.verdict()
+    finally:
+        tx.BUDGET = real
+    assert sw.score(rp.RECOMMENDED.elements, HARD,
+                    np.random.default_rng(2), 400).passes_toxicity is True
+
+
+def test_treatment_mortality_is_in_the_same_calculation_as_the_tumour():
+    """Hand the gate a programme that should fail and watch it fail, on both halves.
+
+    The deliberately bad programme takes the limb, opens the canal, irradiates, drives a drug into
+    the bed and gives every systemic agent: it buys little that the recommended one does not and
+    pays for it in anaesthetic episodes and organ load.
+    """
+    bad = cl.Programme("deliberately bad", "every element with a procedure in it",
+                       ("limb_removal", "root_resection_with_laminectomy", "definitive_radiation",
+                        "heat_with_radiation", "electrochemotherapy", "platinum_beads",
+                        "light_heat_and_local_drug", "metronomic_oral_chemotherapy",
+                        "anthracycline", "macrophage_activator", "checkpoint_antibody",
+                        "tumour_vessel_vaccine", "killer_cell_transfer"))
+    rng = np.random.default_rng(6)
+    course = rp.course_of(bad, HARD)
+    bites = sv.gate_bites_on(rp.outcome_of(bad, HARD), rp.outcome_of(cl.standard_care_for(HARD),
+                                                                     HARD), course, rng)
+    assert bites["the_gate_bites"] is True, bites
+    # and the recommended programme is not rejected by the same call
+    good = sv.gate_bites_on(rp.outcome_of(rp.RECOMMENDED, HARD),
+                            rp.outcome_of(cl.standard_care_for(HARD), HARD),
+                            rp.course_of(rp.RECOMMENDED, HARD), np.random.default_rng(6))
+    assert good["the_gate_bites"] is False, good
+
+
+def test_the_recommended_programme_passes_both_gates():
+    g = rp.gates(rp.RECOMMENDED, HARD)
+    assert g["passes"] is True
+    net = rp.net_against_standard_care(rp.RECOMMENDED, HARD)
+    assert not net["behind_at"], f"behind standard care at {net['behind_at']}"
+
+
+# --------------------------------------------------------------------------------------------
+# The marks cover every row exactly once, and no two verdicts share a mark.
+# --------------------------------------------------------------------------------------------
+def test_row_marks_cover_every_site_exactly_once():
+    rows = cl.row_marks(rp.RECOMMENDED, HARD, np.random.default_rng(7), 300)
+    assert set(rows) == set(st.SITE_ORDER)
+    assert sum(1 for _ in rows) == len(st.SITE_ORDER)
+    for site, r in rows.items():
+        assert r["mark"] in cl.MARKS, f"{site.name} carries an unknown mark"
+
+
+def test_the_four_structural_marks_mean_four_different_things():
+    """"the compartment is absent in this patient", "nothing was ever shown in it" and "this
+    presentation is a different disease" are three claims, not three ways of saying one."""
+    rows = cl.row_marks(rp.RECOMMENDED, HARD, np.random.default_rng(7), 200)
+    by_status = {}
+    for site, r in rows.items():
+        by_status.setdefault(st.SITE_OCCUPANCY[site].status, set()).add(r["mark"])
+    assert by_status.get(st.OUT_OF_SCOPE) == {cl.OUT_OF_SCOPE_MARK}
+    assert by_status.get(st.NOT_SHOWN) == {cl.NOT_OCCUPIED}
+    assert cl.OUT_OF_SCOPE_MARK != cl.NOT_APPLICABLE != cl.NOT_OCCUPIED
+
+
+def test_the_conjunction_counts_add_up_to_every_cell():
+    c = cl.conjunction(rp.RECOMMENDED, HARD, np.random.default_rng(3), 200)
+    assert sum(c["cells"].values()) == len(rt.ROUTE_ORDER) * len(st.SITE_ORDER)
+    assert sum(c["rows"].values()) == len(st.SITE_ORDER)
+
+
+# --------------------------------------------------------------------------------------------
+# An unrecognised name raises rather than passing silently.
+# --------------------------------------------------------------------------------------------
+def test_an_unknown_name_raises_everywhere_it_can_be_given():
+    with pytest.raises(ev.UnknownFigure):
+        ev.figure("no_such_figure_at_all")
+    with pytest.raises(ev.UnknownFigure):
+        ev.figure("no_such_figure")
+    with pytest.raises(ag.UnknownAgent):
+        ag.agent("no_such_element")
+    with pytest.raises(cl.UnknownState):
+        cl.State("IV", cl.INTACT, cl.NO_ROOM)
+    with pytest.raises(cl.UnknownState):
+        cl.State("III", "halfway out", cl.NO_ROOM)
+    with pytest.raises(rt.UnknownRoute):
+        rt.route("not a route")
+
+
+def test_a_tissue_type_figure_cannot_stand_for_the_group():
+    """consume() raises rather than letting a one-histotype figure carry a group-wide claim.
+
+    This matters more here than on the other lines: the group spans five tissue types, and their
+    immune environments are now MEASURED to differ across 85 tumours, so a figure from one of them
+    standing for all of them is not a formality.
+    """
+    one_type = next(f for f in ev.FIGURES.values()
+                    if ev.SOURCES[f.source].entity in ev.IN_GROUP_TYPES)
+    with pytest.raises(Exception):
+        ev.consume(one_type, ev.GROUP)
+    same = ev.consume(one_type, ev.SOURCES[one_type.source].entity)
+    assert same.name == one_type.name
+
+
+# --------------------------------------------------------------------------------------------
+# A flag that is recorded must change a number. The durable check is to flip it and recompute.
+# --------------------------------------------------------------------------------------------
+def test_flipping_the_grade_condition_changes_the_answer():
+    rng = np.random.default_rng(4)
+    th = np.full(600, 0.5)
+    conditioned = cl.distant_failure(cl.PROGRAMMES["conditioned"], HARD, rng, 600, th)
+    rng = np.random.default_rng(4)
+    uniform = cl.distant_failure(cl.PROGRAMMES["uniform"], HARD, rng, 600, th)
+    assert abs(float(np.median(conditioned)) - float(np.median(uniform))) > 0.05
+
+
+def test_a_counter_changes_which_elements_a_route_deletes():
+    """`counters` exempts an element from the route its own mechanism reverses. Remove the
+    exemption and the deletion must come back, or the field is decoration."""
+    site = st.Site.TRUNK_UPPER_LIMB_SUPERFICIAL
+    prog = cl.PROGRAMMES["uniform"]
+    kept = cl.defeated_elements(rt.Route.T_CELL_SUPPRESSION, prog, HARD, site)
+    assert "checkpoint_antibody" not in kept
+    real = ag.AGENTS["checkpoint_antibody"]
+    ag.AGENTS["checkpoint_antibody"] = type(real)(**{**real.__dict__, "counters": ()})
+    try:
+        again = cl.defeated_elements(rt.Route.T_CELL_SUPPRESSION, prog, HARD, site)
+        assert "checkpoint_antibody" in again
+    finally:
+        ag.AGENTS["checkpoint_antibody"] = real
+
+
+def test_no_figure_from_people_is_graded_as_measured_in_dogs():
+    """The grade string says "measured in this entity in dogs". A figure from a human trial that
+    carries it is claiming two contradictory things at once, which three figures did."""
+    assert ev.audit_grades()["every_cross_species_figure_is_a_transfer_with_a_direction"] is True
+    f = ev.figure("checkpoint_disease_free_hazard_ratio_human")
+    assert f.grade == ev.TRANSFER
+    assert f.direction, "a transfer with no stated direction"
+
+
+# --------------------------------------------------------------------------------------------
+# The enumeration is audited against the effector list and the site labels, not against itself.
+# --------------------------------------------------------------------------------------------
+def test_every_killing_mechanism_has_a_route_against_it():
+    a = ag.effector_audit()
+    assert a["mechanisms_with_no_route_against_them"] == []
+    assert a["elements_not_assigned_to_a_mechanism"] == []
+
+
+def test_the_three_immune_arms_are_not_one_route():
+    """One tag once stood for the T cell, the macrophage and the killer cell at once, and deleted
+    an element that the route in fact helps."""
+    arms = {rt.T_CELL_DEPENDENT, rt.INNATE_KILLER_DEPENDENT, rt.MACROPHAGE_DEPENDENT}
+    assert arms <= set(rt.DEPENDENCIES)
+    defeats = {d for rec in rt.ROUTES.values() for d in rec.defeats}
+    assert arms <= defeats, "an immune arm has no route against it"
+    killer = ag.AGENTS["killer_cell_transfer"]
+    assert "ANTIGEN_PRESENTATION_LOSS" in {r for r, _ in killer.counters}, \
+        "losing class I is what the killer-cell arm kills for; that must not delete it"
+
+
+def test_every_site_is_declared_single_or_bundled():
+    a = st.bundling_audit()
+    assert a["rows"] == len(st.SITE_ORDER)
+    for name in a["bundled"]:
+        assert name in a["why_each_is_still_one_row"]
+
+
+# --------------------------------------------------------------------------------------------
+# Nothing is gated on a test being run, and no other line is imported.
+# --------------------------------------------------------------------------------------------
+def test_no_other_line_is_imported():
+    bad = []
+    for path in sorted(SRC.glob("*.py")):
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                names = [node.module or ""]
+            for nm in names:
+                others = ["hsa_", "mapk_", "mammary", "oral_", "blood_", "bone_", "mast_",
+                          "bladder", "lymph" + "oma", "histio" + "cytic"]
+                if any(p in nm for p in others):
+                    bad.append(f"{path.name}: {nm}")
+    assert not bad, f"this line imports another line's module: {bad}"
+
+
+def test_the_organ_label_is_used_in_everything_a_reader_sees():
+    """The line is named for the organ, never for the disease, in anything public. Prose that a
+    reader sees is checked; a source's own subject may be named inside an evidence note, because
+    saying WHICH other tumour a transfer comes from is the whole point of grading it."""
+    # built by joining halves so this file does not itself carry the words it forbids
+    tail = "sar" + "coma"
+    banned = ["haemangio" + tail, "hemangio" + tail, "histiocytic " + tail, "osteo" + tail]
+    for path in sorted(SRC.glob("*.py")):
+        if path.name == "evidence.py":
+            continue        # the register of sources, where another tumour may be named as such
+        text = path.read_text().lower()
+        for word in banned:
+            assert word not in text, f"{path.name} names another line's disease: {word!r}"
+
+
+def test_nothing_is_gated_on_a_test_being_run():
+    for path in sorted(SRC.glob("*.py")):
+        text = path.read_text().lower()
+        for phrase in ("once measured", "decidable once", "if the assay", "pending a scan",
+                       "when the assay"):
+            assert phrase not in text, f"{path.name} defers to a measurement: {phrase!r}"
+
+
+# --------------------------------------------------------------------------------------------
+# Counts in sentences are computed, not typed.
+# --------------------------------------------------------------------------------------------
+def test_the_interaction_coefficient_count_follows_the_catalogue():
+    k = len(ag.AGENT_ORDER)
+    assert str(k * (k - 1) // 2) in cl.THETA_WHY
+    assert str(k) in cl.THETA_WHY
+
+
+def test_the_threshold_is_tied_to_the_measured_closed_case():
+    f = ev.figure("residual_planned_wide_or_complete")
+    rng = np.random.default_rng(0)
+    draws = f.draw(rng, 40000)
+    assert abs(float(np.quantile(draws, 0.95)) - cl.THRESHOLD) < 0.004
+
+
+def test_both_compartments_are_reported_for_every_state():
+    comp = rp.compartments_by_state(rp.RECOMMENDED, n=200)
+    assert len(comp) == len(cl.ALL_STATES)
+    for row in comp.values():
+        assert row["local_mark"] in cl.MARKS and row["distant_mark"] in cl.MARKS

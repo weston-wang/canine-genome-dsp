@@ -19,11 +19,18 @@ PACKAGE = REPO / "src" / "canine_dsp" / "soft_tissue"
 
 
 def test_the_counts_are_what_the_record_says():
+    """The counts are COMPUTED from the enumeration, never typed.
+
+    They were typed once, as 18 routes and 25 sites, and splitting a bundled immune route into
+    four and a bundled site row into two made the test fail while the record it was guarding was
+    regenerated correctly. A literal here guards the last count, not the current one.
+    """
     f = en.findings()
-    assert f["routes"]["routes"] == 18
-    assert f["sites"]["sites"] == 25
-    assert f["routes"]["cells"] == 18 * 25 == 450
-    assert sum(f["routes"]["letters"].values()) == 450
+    routes, sites = len(rt.ROUTE_ORDER), len(st.SITE_ORDER)
+    assert f["routes"]["routes"] == routes
+    assert f["sites"]["sites"] == sites
+    assert f["routes"]["cells"] == routes * sites
+    assert sum(f["routes"]["letters"].values()) == routes * sites
 
 
 def test_every_site_row_has_exactly_one_status():

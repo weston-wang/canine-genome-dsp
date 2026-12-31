@@ -1,0 +1,30 @@
+:root{--ink:#1a1a18;--mute:#6b6b63;--line:#d8d6cf;--bg:#faf9f6;--card:#fff;
+--closed:#2f7a4f;--partial:#b8762a;--open:#a8322a;--na:#8a8a82;--accent:#2d5d7c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 24px 96px}
+h1{font-size:30px;line-height:1.22;margin:0 0 6px;letter-spacing:-.015em}
+h2{font-size:20px;margin:44px 0 10px;letter-spacing:-.01em}
+h3{font-size:16px;margin:26px 0 6px}
+.sub{color:var(--mute);margin:0 0 30px;font-size:15px}
+.verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+border-radius:3px;padding:18px 20px;margin:0 0 26px}
+.verdict p{margin:0 0 10px}.verdict p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark{font-weight:600;font-size:13px}
+.m-closed{color:var(--closed)}.m-partial{color:var(--partial)}
+.m-open{color:var(--open)}.m-na{color:var(--na)}
+.note{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:13px 15px}
+.tile .big{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tile .lab{color:var(--mute);font-size:13px;margin-top:2px}
+figure{margin:18px 0}figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mute);font-size:13.5px;margin-top:8px}
+ul{padding-left:20px}li{margin:5px 0}
+code{background:#eeece6;padding:1px 5px;border-radius:2px;font-size:13.5px}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:14px}

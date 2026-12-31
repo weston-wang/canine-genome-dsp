@@ -133,9 +133,29 @@ _SOURCE_LIST = [
     _s("vanstee2017", "28911840", "10.1016/j.tvjl.2017.07.002", 2017, NERVE_SHEATH_LIMB, "compartmental resection", 16, where="Netherlands"),
     _s("beebe2023", "36508875", "10.1016/j.neo.2022.100858", 2023, FIBROUS, "proteome of tumour against adjacent tissue", 30, where="Switzerland"),
     _s("avallone2025", "39651618", "10.1177/03009858241300556", 2025, GROUP, "immune infiltrate by tissue type", 87, where="Italy"),
+    _s("avallone2026", "41520222", "10.1177/03009858251409221", 2026, GROUP,
+       "macrophage phenotype by histotype and grade", 85, where="Italy"),
     _s("stevenson2023", "37680007", "10.1111/vco.12934", 2023, GROUP, "checkpoint transcripts by grade", None, where="USA"),
     _s("nururrozi2024", "38936907", "10.21873/invivo.13620", 2024, GROUP, "immune infiltrate and growth signalling", 59, where="Japan"),
+    _s("lopezmontano2023", "37672843", "10.1016/j.vetimm.2023.110647", 2023, OTHER_TUMOUR,
+       "the natural killer cell's activating ligand, and the soluble form that blocks it", 36,
+       where="Mexico"),
+    _s("weiskopf2016", "27856424", "10.1158/2326-6066.CIR-16-0105", 2016, OTHER_TUMOUR,
+       "blocking the do-not-eat-me signal: the dog's own axis, and cures in mice carrying canine "
+       "tumour cells", None, where="USA"),
+    _s("nemec2019", "30854786", "10.1111/vco.12475", 2019, OTHER_TUMOUR,
+       "what the dog's class I molecule actually presents, read by mass spectrometry", None,
+       where="USA"),
+    _s("nemec2018", "30239163", "10.1111/tan.13398", 2018, ALL_DOGS,
+       "the class I repertoire of a predisposed breed", None, where="USA"),
+    _s("kerboeuf2024", "37341055", "10.1177/03009858231179947", 2024, OTHER_TUMOUR,
+       "macrophage phenotype in another tumour of this kind in dogs", 17, where="Norway"),
+    _s("chamel2026", "41474225", "10.1111/vco.70039", 2026, OTHER_TUMOUR,
+       "macrophage phenotype against survival in another tumour of this kind", 84, where="France"),
     # --- entities outside the group (scope evidence) ---------------------------------------------
+    _s("kraft2007", "17236352", "10.1111/j.1740-8261.2007.00195.x", 2007, NERVE_TRUNK,
+       "contrast enhancement of the tumour at the plexus and inside the vertebral canal", 18,
+       where="USA"),
     _s("stokes2023", "37727977", "10.1111/vco.12938", 2023, NERVE_TRUNK, "amputation with or without laminectomy", 30),
     _s("potamopoulou2024", "39315668", "10.1111/vsu.14166", 2024, NERVE_TRUNK, "tumour inside the spinal canal", 9),
     _s("swift2017", "28758278", "10.1111/vru.12535", 2017, NERVE_TRUNK, "cranial nerve, stereotactic radiation", 27),
@@ -177,7 +197,8 @@ _SOURCE_LIST = [
     _s("morales2026", "41956488", "10.1667/RADE-25-00208.1", 2026, GROUP, "bulk disease, randomised lattice radiation", 7),
     _s("gillette1992", "1607736", "10.3109/02656739209021786", 1992, GROUP, "bulk disease, randomised heat with radiation", 64, where="USA"),
     _s("thrall2005", "16033838", "10.1158/1078-0432.CCR-05-0091", 2005, GROUP, "bulk disease, randomised thermal dose with radiation", 122, where="USA"),
-    _s("vujaskovic2000", "10656391", None, 2000, GROUP, "tumour oxygen measured", 13, where="USA"),
+    _s("vujaskovic2000", "10656391", "10.1016/s0360-3016(99)00362-4", 2000, GROUP,
+       "tumour oxygen measured with an electrode before and after heating", 13, where="USA"),
     _s("ramos2026", "42421602", "10.1111/vco.70088", 2026, GROUP, "cut-through margin, low and intermediate grade, with and without electro-chemotherapy", 43),
     _s("spugnini2007", "18019417", None, 2007, GROUP, "high grade, electro-chemotherapy after operation", 22, where="Italy"),
     _s("spugnini2019", "31086772", "10.4314/ovj.v9i1.15", 2019, GROUP, "electro-chemotherapy with two drugs after operation", 30, where="Italy"),
@@ -195,6 +216,57 @@ _SOURCE_LIST = [
     _s("maruo2021", "34602642", None, 2021, OTHER_TUMOUR, "nasal tumours, dye-and-light after marginal resection", 38, where="Japan"),
     # --- operative and anaesthetic risk ----------------------------------------------------------
     _s("brodbelt2008", "18466167", "10.1111/j.1467-2995.2008.00397.x", 2008, ALL_DOGS, "prospective cohort, anaesthetic death within 48 h", 98036, where="UK"),
+    # --- agents aimed at spread, and harm anchors ------------------------------------------------
+    _s("macewen1989", "2733037", "10.1093/jnci/81.12.935", 1989, OTHER_TUMOUR,
+       "randomised double-blind, macrophage activator after amputation", 27, where="USA"),
+    _s("kurzman1995", "9815961", None, 1995, OTHER_TUMOUR,
+       "two randomised double-blind trials, macrophage activator after or with platinum", 89, where="USA"),
+    _s("pervaiz2008", "18521899", "10.1002/cncr.23592", 2008, HUMAN_SAME_GROUP,
+       "meta-analysis of 18 randomised adjuvant chemotherapy trials", 1953, species="human"),
+    _s("mowery2024", "39547252", "10.1016/S0140-6736(24)01812-9", 2024, HUMAN_SAME_GROUP,
+       "randomised, checkpoint antibody added to pre-operative radiation and surgery, grade 2-3 limb",
+       127, species="human"),
+    _s("yang1998", "9440743", "10.1200/JCO.1998.16.1.197", 1998, HUMAN_SAME_GROUP,
+       "randomised post-operative radiation after limb-sparing surgery", 141, species="human"),
+    _s("beane2014", "24756814", "10.1245/s10434-014-3732-4", 2014, HUMAN_SAME_GROUP,
+       "20-year follow-up of that randomised trial", 141, species="human"),
+    _s("maekawa2017", "28827658", "10.1038/s41598-017-09444-2", 2017, GROUP,
+       "canine chimeric anti-PD-L1 antibody, pilot; 2 dogs of the undifferentiated type", 9, where="Japan"),
+    _s("chon2026", "42247661", "10.1093/jvimsj/aalag098", 2026, OTHER_TUMOUR,
+       "licensed caninised anti-PD-1 antibody, multi-centre", 51, where="USA"),
+    _s("igase2020", "33110170", "10.1038/s41598-020-75533-4", 2020, OTHER_TUMOUR,
+       "anti-canine PD-1 antibody, pilot", 30, where="Japan"),
+    _s("hallman2019", "30697816", "10.1111/jvim.15414", 2019, ALL_DOGS,
+       "clinical cardiotoxicity after the anthracycline", 494, where="USA"),
+    _s("burton2011", "21736624", "10.1111/j.1939-1676.2011.0753.x", 2011, GROUP,
+       "oral alkylator 28 days, regulatory T cells and tumour vessels measured", 11, where="USA"),
+    _s("holt2015", "26160347", "10.1117/1.JBO.20.7.076002", 2015, GROUP,
+       "near-infrared imaging of the wound bed during the operation", 15, where="USA"),
+    _s("ye2021", "34173314", "10.1111/vco.12747", 2021, GROUP,
+       "optical coherence tomography of the margin, read by a trained network, outside the body", None),
+    _s("macneill2018", "30060548", "10.3390/v10080398", 2018, GROUP,
+       "oncolytic virus into the tumour or after the operation", 10, where="USA"),
+    _s("rebhun2025", "41209004", "10.3389/fimmu.2025.1672790", 2025, OTHER_TUMOUR,
+       "randomised against a validated control, inhaled cytokine after amputation", None, where="USA"),
+    _s("rebhun2022", "35680383", "10.1136/jitc-2022-004493", 2022, OTHER_TUMOUR,
+       "inhaled cytokine, phase 1, visible lung deposits", 18, where="USA"),
+    _s("canter2017", "29254507", "10.1186/s40425-017-0305-7", 2017, OTHER_TUMOUR,
+       "focal radiation with killer cells into the tumour", 10, where="USA"),
+    _s("mason2025", "39955616", "10.1016/j.ymthe.2025.02.023", 2025, OTHER_TUMOUR,
+       "bacterial vector vaccine after standard care, one arm against a historical control", 118, where="USA"),
+    _s("engbersen2025", "41009669", "10.3390/ijms26189096", 2025, OTHER_TUMOUR,
+       "vaccine against a tumour-vessel protein with the anthracycline", 23, where="Netherlands"),
+    _s("raske2015", "25703832", "10.1111/jsap.12330", 2015, ALL_DOGS,
+       "wound complications after limb amputation; 39 dogs and 28 cats", 39, where="USA"),
+    _s("teng2022", "35484374", "10.1038/s41598-022-10341-6", 2022, ALL_DOGS,
+       "life tables from 30,563 deaths in primary-care practice", 30563, where="UK"),
+    _s("borgatti2020", "31749286", "10.1111/vco.12554", 2020, GROUP,
+       "review of advanced, recurrent and metastatic disease of this family", None),
+    _s("weisnicht2026", "42461253", "10.1111/vco.70091", 2026, OTHER_TUMOUR,
+       "donor killer cells infused after lymphodepletion, phase 1", 3, where="USA"),
+    _s("gentschev2012", "22615950", "10.1371/journal.pone.0037239", 2012, GROUP,
+       "oncolytic virus against a canine cell line of this group, grown in mice", None,
+       species="mouse carrying a canine line"),
 ]
 
 SOURCES: dict[str, Source] = {s.key: s for s in _SOURCE_LIST}
@@ -397,6 +469,122 @@ _FIGURE_LIST = [
        note="ASA 1-2, within 48 h, per anaesthetic or sedation"),
     _f("anaesthetic_death_sick_dog", "brodbelt2008", value=0.0133, lo=0.0107, hi=0.0160,
        note="ASA 3-5, within 48 h, per anaesthetic or sedation"),
+    # --- MEASURED PROGRAMME ENDPOINTS: the share of dogs whose local compartment was shown to
+    # --- still hold live tumour. This line's closure quantity, in the unit the series report. -----
+    _f("residual_planned_wide_or_complete", "milovancev2020", 0, 49, grade=DERIVED,
+       note="pooled: 0 of 30 after complete excision (McSporran 2009) and 0 of 19 after a planned "
+            "wide one (Milovancev 2020). Same programme class: a margin taken on purpose. This is "
+            "the measured closed case the closure threshold is tied to"),
+    _f("residual_after_root_resection", "stokes2023", 13, 28,
+       note="recurrence after taking the limb or the hemipelvis, with the canal opened in 13 of the "
+            "30 dogs. Margins came out clean in only 40 per cent, and NO variable was associated "
+            "with recurrence, the extent of the approach included: opening the canal did not "
+            "measurably lower it in 30 dogs"),
+    _f("root_resection_serious_complication", "stokes2023", 11, 30,
+       note="complications after the operation; 4 of 30 during it. Carried whole as an upper bound "
+            "because the series does not separate the serious ones"),
+    _f("residual_cut_through_alone", "ramos2026", 15, 22,
+       note="surgery-alone arm of the one controlled canine comparison; low and intermediate grade"),
+    _f("residual_cut_through_alone_long_follow_up", "elmslie2008", 55, 55,
+       note="every one of the 55 contemporary control dogs with an incompletely resected tumour "
+            "recurred; median 211 days. The denominator is the whole control arm"),
+    _f("residual_after_operation_and_definitive_radiation", "hildebrandt2025", 90, 429, grade=DERIVED,
+       note="pooled local progression after operation and radiation: 53/222 (Hildebrandt 2025, nine "
+            "centres), 8/48 (McKnight 2000), 10/48 (Kung 2016), 10/56 (Demetriou 2012), 8/41 "
+            "(Crownshaw 2020), 1/14 (Fujita 2012, in Japanese). Entry is an incomplete or close margin"),
+    _f("residual_after_radiation_grade3", "crownshaw2020", 14, 63, grade=DERIVED,
+       note="pooled grade III: 6/22 (Hildebrandt 2025) and 8/41 (Crownshaw 2020, all high grade)"),
+    _f("residual_cut_through_plus_electrochemotherapy", "ramos2026", 7, 21,
+       note="the treated arm of the same controlled comparison; two sessions two weeks apart"),
+    _f("residual_incomplete_plus_electrochemotherapy_uncontrolled", "spugnini2019", 17, 104, grade=DERIVED,
+       note="pooled uncontrolled series: 4/30 (Spugnini 2019), 1/22 (Spugnini 2007, high grade), "
+            "12/52 (Torrigiani 2019). No control arm in any of the three"),
+    _f("residual_after_platinum_beads", "bergman2016", 15, 51),
+    _f("residual_after_light_heat_and_local_drug", "onoyama2014", 3, 10,
+       note="dogs only; repeated 3 to 21 times; follow-up 238 to 1901 days"),
+    _f("residual_after_a_clear_bed_reading", "holt2015", 0, 10,
+       note="the 10 dogs whose wound bed showed no signal during the operation; none recurred at "
+            "more than a year. The 5 with a high signal had tumour confirmed in 4"),
+    _f("bed_reading_finds_residual", "holt2015", 5, 15),
+    _f("residual_after_scar_reexcision_programme", "bacon2007", 6, 39, grade=DERIVED,
+       note="same count as recurrence_after_scar_reexcision, named as a programme endpoint"),
+    # --- EFFECT SIZES used to add an element onto a measured programme -----------------------------
+    _f("time_ratio_metronomic_on_local_failure", "elmslie2008", value=1.943, unit="ratio",
+       grade=DERIVED,
+       note="treated median not reached, predicted minimum 410 days, against 211 days in the "
+            "matched controls (full text). As a hazard ratio under a constant hazard that is "
+            "211/410 = 0.515, and because the treated median is a floor, 0.515 is a CEILING on the "
+            "hazard ratio: the effect is at least this strong"),
+    _f("checkpoint_disease_free_hazard_ratio_human", "mowery2024", value=0.61, lo=0.39, hi=0.96,
+       unit="hazard ratio", grade=TRANSFER, direction=LOWER_BOUND,
+       note="grade 2-3 stage III undifferentiated and pleomorphic tumours of the limb, the same "
+            "histology and stage as this line's grade III; 2-year disease-free survival 52% to 67%. "
+            "TRANSFER from people to dogs, not a measurement in dogs: the direction is that 0.61 is "
+            "a FLOOR for the canine hazard ratio, because a higher ratio means LESS benefit and "
+            "these tumours are described as immune deserts in the dog, so the canine effect is "
+            "taken as no stronger than the human one. What is transferred is the effect of "
+            "releasing the brake, not any canine exposure or dose"),
+    _f("adjuvant_chemotherapy_distant_recurrence_odds_human", "pervaiz2008", value=0.67,
+       lo=0.56, hi=0.82, unit="odds ratio", grade=TRANSFER, direction=LOWER_BOUND,
+       note="TRANSFER from people. It is NOT used as an effect size here: two canine measurements "
+            "in this group show no gain from the same class, and a transfer cannot overrule a "
+            "measurement in the species and disease at issue. Carried so that the contradiction is "
+            "on the record rather than resolved silently"),
+    _f("adjuvant_chemotherapy_local_recurrence_odds_human", "pervaiz2008", value=0.73,
+       lo=0.56, hi=0.94, unit="odds ratio", grade=TRANSFER, direction=LOWER_BOUND,
+       note="the same, for the local endpoint"),
+    _f("macrophage_activator_metastasis_treated", "kurzman1995", 8, 11),
+    _f("macrophage_activator_metastasis_control", "kurzman1995", 13, 14),
+    _f("anti_pd_l1_response_undifferentiated_type", "maekawa2017", 1, 2,
+       note="the only canine checkpoint data in this group: 1 of 2 dogs of the undifferentiated "
+            "type had an objective response. A response rate in visible disease, not a closure"),
+    # --- OCCULT SPREAD AT DIAGNOSIS, by grade -------------------------------------------------------
+    _f("spread_ever_grade1", "kuntz1997", 4, 31, count_reconstructed=True,
+       note="Kuntz 1997 reports 13%, 7% and 41% by grade over 75 dogs with 13 metastases; "
+            "4/31, 2/27 and 7/17 is the only split that reproduces all three percentages and both "
+            "totals. Quoted as 13/7/41% by two open papers (Iwaki 2019; PMC3810003)"),
+    _f("spread_ever_grade2", "kuntz1997", 2, 27, count_reconstructed=True),
+    _f("spread_ever_grade3", "kuntz1997", 7, 17, count_reconstructed=True),
+    # --- HARM, per organ, with the kind of event ------------------------------------------------------
+    _f("anthracycline_clinical_heart_failure", "hallman2019", 20, 494),
+    _f("checkpoint_serious_event", "chon2026", 3, 51,
+       note="anaphylaxis, hypotension or tumour haemorrhage in a licensed caninised antibody"),
+    _f("checkpoint_any_grade_event", "igase2020", 19, 30),
+    _f("checkpoint_fatal_event", "igase2020", 1, 81, grade=DERIVED,
+       note="pooled over both canine series of a checkpoint antibody: one grade 5 pneumonitis in "
+            "the 30-dog pilot and no death among the 51 dogs of the licensed product's trial, which "
+            "reported serious events in 3. A treatment death, charged as mortality and not as a "
+            "severe event, because a reduced dose cannot undo it"),
+    _f("metronomic_grade4_cystitis", "elmslie2008", 1, 30),
+    _f("metronomic_mild_event", "elmslie2008", 12, 30),
+    _f("electrochemotherapy_dehiscence", "spugnini2007", 3, 22),
+    _f("electrochemotherapy_local_inflammation", "ramos2026", 8, 21, count_reconstructed=True,
+       note="reported as mild transient local inflammation in 38%"),
+    _f("radiation_serious_local_complication", "demetriou2012", 3, 56,
+       note="dehiscence, self-trauma and dead bone under the field"),
+    _f("radiation_minor_surgical_complication", "demetriou2012", 4, 56),
+    _f("radiation_second_tumour_in_the_field", "mcknight2000", 1, 48),
+    _f("radiation_injury_any_degree", "fujita2012", 12, 14, count_reconstructed=True,
+       note="reported as 85.7% of 14 dogs, none severe"),
+    _f("radiation_eye_complication_near_the_eye", "tomihari2026", 24, 172,
+       note="per eye in the field, not per dog; acute eyelid and corneal injury"),
+    _f("platinum_bead_local_toxicosis", "bergman2016", 24, 51),
+    _f("operative_major_complication_large_tumour", "davis2023", 5, 39),
+    _f("operative_minor_complication_large_tumour", "davis2023", 10, 39),
+    _f("amputation_wound_infection", "raske2015", 5, 39, count_reconstructed=True,
+       note="reported as 12.8% of the 39 dogs"),
+    _f("amputation_major_complication", "raske2015", 1, 67,
+       note="one major complication across 39 dogs and 28 cats; the species are not split"),
+    # --- COMPETING MORTALITY: all-cause, from the life table ------------------------------------------
+    _f("life_table_death_probability_age_10", "teng2022", value=0.134, unit="per year",
+       note="annual probability of death at age 10-11 in primary-care practice. All causes, so an "
+            "upper bound on death from something other than this tumour"),
+    _f("life_table_death_probability_age_11", "teng2022", value=0.188, unit="per year"),
+    _f("life_table_death_probability_age_12", "teng2022", value=0.244, unit="per year"),
+    _f("life_table_death_probability_age_13", "teng2022", value=0.336, unit="per year"),
+    _f("life_table_death_probability_age_14", "teng2022", value=0.417, unit="per year"),
+    _f("life_table_death_probability_age_15", "teng2022", value=0.515, unit="per year"),
+    _f("life_table_life_expectancy_at_10", "teng2022", value=3.28, unit="years", lo=3.25, hi=3.31),
 ]
 
 FIGURES: dict[str, Figure] = {f.name: f for f in _FIGURE_LIST}
@@ -409,6 +597,32 @@ def add(fig: Figure) -> Figure:
         raise ValueError(f"figure already registered: {fig.name}")
     FIGURES[fig.name] = fig
     return fig
+
+
+def audit_grades() -> dict[str, object]:
+    """No figure from another SPECIES may be graded as measured in dogs, and each needs a direction.
+
+    The grade string says "measured in this entity in dogs", which is true of a figure measured in
+    one tissue type of this group and false of one measured in people. A record that says both at
+    once is the defect this guard exists for: it was in three figures, the checkpoint antibody's
+    effect size among them, and the figure is load-bearing.
+    """
+    wrong, no_direction = [], []
+    for name, f in FIGURES.items():
+        entity = SOURCES[f.source].entity
+        if entity == HUMAN_SAME_GROUP:
+            if f.grade == MEASURED:
+                wrong.append(name)
+            if not f.direction:
+                no_direction.append(name)
+    if wrong:
+        raise ValueError(f"figures from people graded as measured in dogs: {wrong}")
+    if no_direction:
+        raise ValueError(f"cross-species transfers with no stated direction: {no_direction}")
+    return {"figures": len(FIGURES),
+            "from_people": sum(1 for f in FIGURES.values()
+                               if SOURCES[f.source].entity == HUMAN_SAME_GROUP),
+            "every_cross_species_figure_is_a_transfer_with_a_direction": True}
 
 
 def figure(name: str) -> Figure:

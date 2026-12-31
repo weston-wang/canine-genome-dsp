@@ -1,0 +1,177 @@
+"""Competing risks, and whether a programme is worth what it costs.
+
+The dog this line treats is about ten and a half years old and most dogs with this disease die of
+something else, so survival is not the tumour's curve alone. Four risks run at once:
+
+1. death from something else, from the published life table at this dog's age;
+2. death after a local recurrence that is not controlled;
+3. death after spread;
+4. death caused by the treatment, per anaesthetic episode and per agent, each with its own
+   denominator, from `toxicity.treatment_mortality`.
+
+A programme is scored on NET SURVIVAL against standard care across the WHOLE curve, not at one
+late point. A programme that kills more dogs early than the disease would is rejected whatever it
+does to the tumour, and the curve is reported point by point so that an early deficit cannot hide
+behind a late gain.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import evidence as ev
+from . import toxicity as tx
+
+# Where the curve is read. 3650 days is not among them on purpose: a dog of this age has a life
+# expectancy of 3.28 years, so a ten-year point would be answering a question about a different dog.
+CURVE_DAYS = (30, 90, 180, 365, 730, 1095, 1825)
+HORIZON_WHY = (
+    "the published life expectancy at age 10 is 3.28 years (95% CI 3.25-3.31), so the last point of "
+    "the curve, 1825 days, is already past what this dog is expected to live. Reporting a ten-year "
+    "point would be reporting about a younger dog than the one in the base case")
+
+# All-cause annual death probability from age 10 onward, from the life table.
+LIFE_TABLE = {10: "life_table_death_probability_age_10", 11: "life_table_death_probability_age_11",
+              12: "life_table_death_probability_age_12", 13: "life_table_death_probability_age_13",
+              14: "life_table_death_probability_age_14", 15: "life_table_death_probability_age_15"}
+OTHER_CAUSE_MULTIPLIER = (0.7, 1.0)
+OTHER_CAUSE_WHY = (
+    "the life table is ALL-cause, so it already contains the dogs that died of this tumour; the "
+    "multiplier removes that overlap. Its top end, 1.0, charges the whole table to other causes, "
+    "which is the conservative end for a competing risk")
+
+# What a failure costs, derived from the two series that report both failures and causes of death.
+DEATH_AFTER_LOCAL_RECURRENCE = (0.62, 1.00)
+DEATH_AFTER_LOCAL_RECURRENCE_WHY = (
+    "lower end: in first-opinion practice 18 of 104 dogs died of the tumour against 29 that "
+    "recurred locally (Chase 2009), so at most 18 of 29 recurrences were fatal. Upper end: in the "
+    "referral series 25 of 75 died of the tumour while 11 recurred and 13 spread (Kuntz 1997), "
+    "which is only consistent with nearly every failure being fatal")
+DEATH_AFTER_SPREAD = (0.90, 1.00)
+DEATH_AFTER_SPREAD_WHY = (
+    "no salvage of spread is measured in this disease; a review of advanced and metastatic disease "
+    "of this family states the benefit of systemic chemotherapy is minimal (Borgatti 2020)")
+
+# When a failure shows. Medians in days, from the measured times to recurrence and to spread.
+TIME_TO_LOCAL_FAILURE = {"I": 1064.0, "II": 358.0, "III": 398.0}
+TIME_TO_LOCAL_FAILURE_WHY = (
+    "grade II from the 27 dogs whose tumour recurred (median 358 days); grade III from the "
+    "ischiatic series with incomplete margins (398 days); grade I from the large low-grade series, "
+    "whose median follow-up was 1064 days with 2 of 39 recurring, so its time to failure is at "
+    "least that and is used as such")
+TIME_TO_SPREAD = 158.5
+TIME_TO_SPREAD_WHY = "median time to node or lung spread in the tissue type that reports it"
+RADIATION_DELAYS_FAILURE = 700.0 / 358.0
+RADIATION_DELAYS_FAILURE_WHY = (
+    "median time to local recurrence after an operation and radiation was 700 days (McKnight 2000) "
+    "against 358 without it, so radiation moves the time as well as the probability")
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """What a programme produces, as draws over the joint space."""
+    local_failure: np.ndarray      # probability the local compartment still holds live tumour
+    distant_failure: np.ndarray    # probability of spread
+    treatment_death: np.ndarray    # probability the treatment kills the dog
+    median_local_days: np.ndarray
+    median_distant_days: np.ndarray
+
+
+def other_cause_survival(days: float, rng: np.random.Generator, n: int,
+                         start_age: float = 10.6) -> np.ndarray:
+    """Survival of everything that is not this tumour, from the life table, walked year by year."""
+    mult = rng.uniform(*OTHER_CAUSE_MULTIPLIER, n)
+    alive = np.ones(n)
+    remaining = days
+    age = start_age
+    while remaining > 0:
+        year = min(int(np.floor(age)), max(LIFE_TABLE))
+        q = ev.figure(LIFE_TABLE[year]).central()
+        step = min(remaining, 365.0 * (1.0 - (age - np.floor(age))))
+        if step <= 0:
+            step = min(remaining, 365.0)
+        alive *= (1.0 - np.clip(q * mult, 0.0, 0.99)) ** (step / 365.0)
+        remaining -= step
+        age += step / 365.0
+    return alive
+
+
+def survival_curve(out: Outcome, rng: np.random.Generator) -> dict[int, np.ndarray]:
+    """Probability the dog is alive at each point of the curve, all four risks running together."""
+    n = len(out.local_failure)
+    fatal_local = rng.uniform(*DEATH_AFTER_LOCAL_RECURRENCE, n)
+    fatal_distant = rng.uniform(*DEATH_AFTER_SPREAD, n)
+    curve: dict[int, np.ndarray] = {}
+    for day in CURVE_DAYS:
+        # a failure that has not yet shown cannot have killed the dog
+        shown_local = 1.0 - np.exp(-np.log(2.0) * day / np.maximum(out.median_local_days, 1.0))
+        shown_distant = 1.0 - np.exp(-np.log(2.0) * day / np.maximum(out.median_distant_days, 1.0))
+        dead_local = out.local_failure * shown_local * fatal_local
+        dead_distant = out.distant_failure * shown_distant * fatal_distant
+        alive = (1.0 - out.treatment_death) * (1.0 - dead_local) * (1.0 - dead_distant)
+        curve[day] = alive * other_cause_survival(day, rng, n)
+    return curve
+
+
+def net_survival(programme: Outcome, comparator: Outcome, rng: np.random.Generator,
+                 seed: int = 11) -> dict[str, object]:
+    """The whole curve of one programme against another, point by point.
+
+    Both arms are drawn against the same stream of nuisance parameters, so the comparison is of the
+    programmes and not of two different draws of the same unknowns.
+    """
+    a = survival_curve(programme, np.random.default_rng(seed))
+    b = survival_curve(comparator, np.random.default_rng(seed))
+    points = {}
+    for day in CURVE_DAYS:
+        diff = a[day] - b[day]
+        points[day] = {
+            "programme": float(np.median(a[day])),
+            "comparator": float(np.median(b[day])),
+            "difference": float(np.median(diff)),
+            "share_of_the_space_where_the_programme_is_ahead": float(np.mean(diff > 0)),
+        }
+    behind = [d for d in CURVE_DAYS if points[d]["difference"] < 0]
+    return {
+        "points": points,
+        "behind_at": behind,
+        "ahead_everywhere": not behind,
+        "worst_deficit": min((points[d]["difference"] for d in CURVE_DAYS), default=0.0),
+    }
+
+
+def outcome(local: np.ndarray, distant: np.ndarray, course: tx.Course, grade: str,
+            rng: np.random.Generator, radiation: bool = False) -> Outcome:
+    """Assemble an Outcome from a programme's failure probabilities and its own death ledger."""
+    n = len(local)
+    median_local = np.full(n, TIME_TO_LOCAL_FAILURE[grade])
+    if radiation:
+        median_local = median_local * RADIATION_DELAYS_FAILURE
+    return Outcome(local_failure=local, distant_failure=distant,
+                   treatment_death=tx.treatment_mortality(course, rng, n),
+                   median_local_days=median_local,
+                   median_distant_days=np.full(n, TIME_TO_SPREAD))
+
+
+def gate_bites_on(programme, comparator, course: tx.Course,
+                  rng: np.random.Generator) -> dict[str, object]:
+    """Hand it a programme that SHOULD be rejected and watch both halves of the gate reject it.
+
+    Written as its own function because a cap in one module and the quantity it caps in another,
+    with no call between them, is a defect this project has already found: the gate has to be shown
+    to bite, not asserted to. Both halves are checked here, the whole-course budget and the net
+    survival against standard care, because a programme can pass one and fail the other.
+    """
+    over_budget = not tx.passes(course, rng, 4000)["passes"]
+    net = net_survival(programme, comparator, rng)
+    behind = bool(net["behind_at"])
+    return {
+        "over_budget": over_budget,
+        "behind_standard_care_at": tuple(net["behind_at"]),
+        "the_gate_bites": over_budget or behind,
+        "why": ("a programme is rejected when any organ's whole-course load passes the budget OR "
+                "when it is behind standard care at any point of the curve. The second half is what "
+                "stops a cap rejecting a treatment for the size of its trial, and it is the half "
+                "that caught a sibling line being 8 points behind at 30 days"),
+    }

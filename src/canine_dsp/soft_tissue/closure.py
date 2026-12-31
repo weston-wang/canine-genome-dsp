@@ -1,0 +1,561 @@
+"""Whether each escape route is closed at each site, computed rather than stored.
+
+The quantity is the probability that a compartment still holds live tumour once the programme has
+finished. It is NOT a kill rate against a growth rate, which is what the other lines compute; the
+two are answers to different questions and must not be compared.
+
+How a cell is decided:
+
+1. Take the programme's failure probability in this state.
+2. Delete every element whose dependency this route DEFEATS. That is the worst case for the route,
+   and it is what stops an element closing a route that would disable it.
+3. Recompute. The cell is CLOSED when the failure probability is at or below the threshold, PARTIAL
+   when something undefeated still acts but the probability stays above it, OPEN when nothing acts.
+
+Effects compose on the cumulative-incidence scale, not by multiplying probabilities: a ratio `r`
+takes failure `F` to `1 - (1 - F) ** r`. Multiplying probabilities would overstate every benefit
+where the baseline is high, and the hardest state here has a baseline of about nine in ten.
+
+Where two or more elements act, only the strongest is given its full ratio and the rest are raised
+to the power THETA, a single additivity parameter swept from 0 (no gain beyond the best one) to 1
+(each acts independently of the others). One parameter, not a matrix: the interaction coefficients
+for sixteen elements would be 120 numbers and not one of them is measured.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from . import agents as ag
+from . import evidence as ev
+from . import routes as rt
+from .routes import Route
+from .scope import GRADE_STRATA, INTACT, SCAR
+from .sites import (ABSENT_IN_PATIENT, DISTANT, NOT_SHOWN, OUT_OF_SCOPE, REGIONAL, SITE_OCCUPANCY,
+                    SITE_ORDER, Site)
+
+# Margin states of the primary site, which decide which measured endpoint the programme starts from.
+ROOM_FOR_A_MARGIN = "a wide margin is anatomically available"
+NO_ROOM = "no room for a wide margin without removing the limb"
+MARGIN_STATES = (ROOM_FOR_A_MARGIN, NO_ROOM)
+
+# Marks. Each row carries exactly one, and the enumeration test checks they cover every row once.
+CLOSED = "CLOSED"
+PARTIAL = "PARTIALLY CLOSED"
+OPEN = "OPEN"
+NOT_OCCUPIED = "NOT SHOWN OCCUPIED"
+NOT_APPLICABLE = "NOT APPLICABLE"
+OUT_OF_SCOPE_MARK = "OUT OF SCOPE"
+MARKS = (CLOSED, PARTIAL, OPEN, NOT_OCCUPIED, NOT_APPLICABLE, OUT_OF_SCOPE_MARK)
+
+# The closure threshold, tied to the measured closed case rather than chosen.
+THRESHOLD_ANCHOR = "residual_planned_wide_or_complete"
+THRESHOLD = 0.038
+THRESHOLD_WHY = (
+    "the measured closed case is 0 of 49 dogs after an operation that took a margin on purpose "
+    "(0/30 complete, 0/19 planned wide). Its Jeffreys posterior puts 95% of the mass below 0.038, "
+    "so 0.038 is the tightest figure the evidence can call closed. Anything stricter would call the "
+    "measured closed case open")
+THRESHOLD_SENSITIVITY = (0.02, 0.05, 0.10)
+
+THETA_RANGE = (0.0, 1.0)
+THETA_COEFFICIENTS = 1
+def _pairwise_coefficients() -> int:
+    """How many interaction coefficients a pairwise model would need, counted from the catalogue.
+
+    Written as a function rather than typed as a number: the count has to move when an element is
+    added, and a sentence carrying a stale figure is the defect this project keeps finding.
+    """
+    k = len(ag.AGENT_ORDER)
+    return k * (k - 1) // 2
+
+
+THETA_WHY = (
+    f"one parameter. The {len(ag.AGENT_ORDER)} elements in this catalogue would need "
+    f"{_pairwise_coefficients()} pairwise interaction coefficients and not one of them is measured "
+    "in this disease, so the whole question of how elements add is carried as a single exponent and "
+    "swept end to end")
+
+
+class UnknownState(ValueError):
+    """A state outside the declared strata."""
+
+
+@dataclass(frozen=True)
+class State:
+    grade: str                      # I, II or III
+    presentation: str               # INTACT or SCAR
+    margin: str                     # ROOM_FOR_A_MARGIN or NO_ROOM
+
+    def __post_init__(self) -> None:
+        if self.grade not in GRADE_STRATA:
+            raise UnknownState(f"grade {self.grade!r}")
+        if self.presentation not in (INTACT, SCAR):
+            raise UnknownState(f"presentation {self.presentation!r}")
+        if self.margin not in MARGIN_STATES:
+            raise UnknownState(f"margin state {self.margin!r}")
+
+    def label(self) -> str:
+        room = "room for a margin" if self.margin == ROOM_FOR_A_MARGIN else "no room for a margin"
+        where = "mass in place" if self.presentation == INTACT else "scar after an earlier operation"
+        return f"grade {self.grade}, {where}, {room}"
+
+
+ALL_STATES: tuple[State, ...] = tuple(
+    State(g, p, m) for g in GRADE_STRATA for p in (INTACT, SCAR) for m in MARGIN_STATES)
+
+
+@dataclass(frozen=True)
+class Programme:
+    key: str
+    name: str
+    elements: tuple[str, ...]
+    doses: dict[str, float] = field(default_factory=dict)
+    conditioned_on_grade: bool = False
+    conditional_elements: tuple[str, ...] = ()   # added only when the grade is read as high
+    note: str = ""
+
+    def for_state(self, state: State) -> tuple[str, ...]:
+        """The elements actually given in this state."""
+        els = list(self.elements)
+        if "limb_removal" in els and state.margin == ROOM_FOR_A_MARGIN:
+            els.remove("limb_removal")          # never taken when a margin is available
+        if state.presentation == SCAR:
+            if "planned_wide_excision" in els:
+                els[els.index("planned_wide_excision")] = "scar_reexcision"
+            if "marginal_excision" in els:
+                els[els.index("marginal_excision")] = "scar_reexcision"
+        if self.conditioned_on_grade and state.grade in ("II", "III"):
+            els.extend(e for e in self.conditional_elements if e not in els)
+        return tuple(dict.fromkeys(els))
+
+
+# ---------------------------------------------------------------------------------------------
+# The measured starting point: the share of dogs whose local compartment still held live tumour.
+# ---------------------------------------------------------------------------------------------
+def base_local_failure(state: State, elements: tuple[str, ...], rng: np.random.Generator,
+                       n: int, long_follow_up: bool = False) -> tuple[np.ndarray, str]:
+    """Draws of the failure probability of the OPERATION in this state, and which figure it is."""
+    took_a_margin = any(k in elements for k in
+                        ("planned_wide_excision", "scar_reexcision", "limb_removal"))
+    if "root_resection_with_laminectomy" in elements:
+        # the only element that removes tissue at the nerve root, and its endpoint is measured
+        # across every margin status, so it stands wherever it is the operation being done
+        fig = ev.figure("residual_after_root_resection")
+    elif "limb_removal" in elements:
+        fig = ev.figure("residual_planned_wide_or_complete")
+    elif state.presentation == SCAR and took_a_margin:
+        fig = ev.figure("residual_after_scar_reexcision_programme")
+    elif state.margin == NO_ROOM and took_a_margin:
+        # a margin was intended but the anatomy does not allow it: the measured cut-through case
+        fig = ev.figure("residual_cut_through_alone_long_follow_up" if long_follow_up
+                        else "residual_cut_through_alone")
+    elif took_a_margin:
+        fig = ev.figure("residual_planned_wide_or_complete")
+    elif "marginal_excision" in elements:
+        fig = ev.figure(f"recurrence_marginal_grade{GRADE_STRATA.index(state.grade) + 1}")
+    else:
+        # No measured operation endpoint applies here. That is not the same as certainty: when a
+        # route deletes the operation, what is left is microscopic disease at the rate it runs at
+        # when nobody cuts it out, and that rate is MEASURED - 15 of 22 dogs in the one controlled
+        # canine comparison. Reading it as 1.0 was asserting that an untreated microscopic deposit
+        # always becomes a recurrence, which no series shows. The mass being still there is a
+        # different case and it is the one the marginal arm covers.
+        fig = ev.figure("residual_cut_through_alone_long_follow_up" if long_follow_up
+                        else "residual_cut_through_alone")
+        return fig.draw(rng, n), fig.name + " (no operation endpoint applies at this site)"
+    return fig.draw(rng, n), fig.name
+
+
+# ---------------------------------------------------------------------------------------------
+# Ratios. Each is derived from measured arms; none is asserted.
+# ---------------------------------------------------------------------------------------------
+def _ratio_from_two_arms(treated: str, control: str, rng: np.random.Generator,
+                         n: int) -> np.ndarray:
+    """A ratio on the cumulative-incidence scale, from two measured arms, as ln(1-F) ratio."""
+    t = np.clip(ev.figure(treated).draw(rng, n), 1e-4, 1 - 1e-4)
+    c = np.clip(ev.figure(control).draw(rng, n), 1e-4, 1 - 1e-4)
+    return np.clip(np.log1p(-t) / np.log1p(-c), 0.0, 3.0)
+
+
+# An uncontrolled adjuvant series reports only its own endpoint, so the ratio it implies depends on
+# which baseline its dogs came from. Both ends of that are measured, and the ratio is carried as a
+# prior between them rather than as a single number picked from the more flattering end.
+UNCONTROLLED_BASELINES = ("residual_cut_through_alone",        # entry stated as incomplete margins
+                          "marginal_excision_mix")             # the first-opinion marginal mix
+UNCONTROLLED_BASELINE_WHY = (
+    "a series that reports 'after an incomplete excision, X% recurred' is a ratio only once you say "
+    "what those dogs would have done untreated. The dogs are described as incompletely excised, "
+    "which is the cut-through case (15 of 22 in the one controlled comparison), but they are also "
+    "referral dogs and some may have had margins no worse than the first-opinion marginal mix "
+    "(20 of 86). Both ends are measured, so the ratio spans them")
+
+
+def _marginal_mix(rng: np.random.Generator, n: int) -> np.ndarray:
+    """The first-opinion marginal case over its own grade mix: 20 of 86 dogs."""
+    return rng.beta(20 + 0.5, 86 - 20 + 0.5, n)
+
+
+def _ratio_from_an_endpoint(endpoint: str, rng: np.random.Generator, n: int) -> np.ndarray:
+    """The ratio an uncontrolled endpoint implies, spanning both measured baselines."""
+    f = np.clip(ev.figure(endpoint).draw(rng, n), 1e-4, 1 - 1e-4)
+    hard = np.clip(ev.figure("residual_cut_through_alone").draw(rng, n), 1e-4, 1 - 1e-4)
+    soft = np.clip(_marginal_mix(rng, n), 1e-4, 1 - 1e-4)
+    lo = np.log1p(-f) / np.log1p(-hard)          # the flattering end
+    hi = np.log1p(-f) / np.log1p(-soft)          # the unflattering end
+    u = rng.uniform(0.0, 1.0, n)
+    return np.clip(lo + u * (hi - lo), 0.0, 3.0)
+
+
+def local_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generator,
+                 n: int) -> dict[str, np.ndarray]:
+    """What each element multiplies the local failure exponent by. 1.0 means it does nothing."""
+    out: dict[str, np.ndarray] = {}
+    if "electrochemotherapy" in elements:
+        # the one controlled canine comparison: both arms measured in the same cohort
+        out["electrochemotherapy"] = _ratio_from_two_arms(
+            "residual_cut_through_plus_electrochemotherapy", "residual_cut_through_alone", rng, n)
+    for key, endpoint in (("definitive_radiation", "residual_after_operation_and_definitive_radiation"),
+                          ("hypofractionated_radiation", "residual_after_operation_and_definitive_radiation"),
+                          ("platinum_beads", "residual_after_platinum_beads"),
+                          ("light_heat_and_local_drug", "residual_after_light_heat_and_local_drug")):
+        if key in elements:
+            name = ("residual_after_radiation_grade3"
+                    if grade == "III" and key.endswith("radiation") else endpoint)
+            out[key] = _ratio_from_an_endpoint(name, rng, n)
+    if "metronomic_oral_chemotherapy" in elements:
+        tr = ev.figure("time_ratio_metronomic_on_local_failure").central()
+        ceiling = 1.0 / tr
+        out["metronomic_oral_chemotherapy"] = rng.uniform(ceiling * 0.5, ceiling, n)
+    if "checkpoint_antibody" in elements:
+        fig = ev.figure("checkpoint_disease_free_hazard_ratio_human")
+        # transferred from people with its direction stated: no stronger in the dog
+        out["checkpoint_antibody"] = np.clip(
+            rng.uniform(fig.value, 1.0, n) * np.exp(rng.normal(0.0, 0.10, n)), 0.2, 1.0)
+    return out
+
+
+def distant_ratios(elements: tuple[str, ...], rng: np.random.Generator,
+                   n: int) -> dict[str, np.ndarray]:
+    """What each element multiplies the spread exponent by."""
+    out: dict[str, np.ndarray] = {}
+    if "anthracycline" in elements:
+        out["anthracycline"] = rng.uniform(0.95, 1.05, n)        # measured: no gain in this group
+    if "checkpoint_antibody" in elements:
+        fig = ev.figure("checkpoint_disease_free_hazard_ratio_human")
+        out["checkpoint_antibody"] = np.clip(rng.uniform(fig.value, 1.0, n), 0.2, 1.0)
+    if "macrophage_activator" in elements:
+        out["macrophage_activator"] = _ratio_from_two_arms(
+            "macrophage_activator_metastasis_treated", "macrophage_activator_metastasis_control",
+            rng, n)
+    if "tumour_vessel_vaccine" in elements:
+        # derived from one-year survival 44% against 14% in the only canine trial of the modality
+        out["tumour_vessel_vaccine"] = np.clip(
+            np.log(rng.beta(10 + 0.5, 13 + 0.5, n)) / np.log(rng.beta(2 + 0.5, 12 + 0.5, n)),
+            0.2, 1.3)
+    if "killer_cell_transfer" in elements:
+        # single arm: 5 of 10 free of metastasis where about one in ten is, outcome-calibrated
+        out["killer_cell_transfer"] = np.clip(
+            np.log(rng.beta(5 + 0.5, 5 + 0.5, n)) / np.log(rng.uniform(0.05, 0.20, n)),
+            0.2, 1.3)
+    if "metronomic_oral_chemotherapy" in elements:
+        out["metronomic_oral_chemotherapy"] = rng.uniform(0.75, 1.0, n)
+    return out
+
+
+def _compose(base: np.ndarray, ratios: dict[str, np.ndarray], theta: np.ndarray) -> np.ndarray:
+    """Apply the ratios to a failure probability on the cumulative-incidence scale."""
+    if not ratios:
+        return base
+    stack = np.stack(list(ratios.values()))
+    best = stack.min(axis=0)
+    others = np.prod(stack, axis=0) / np.maximum(best, 1e-9)
+    exponent = best * np.power(np.maximum(others, 1e-9), theta)
+    return 1.0 - np.power(np.clip(1.0 - base, 1e-9, 1.0), np.clip(exponent, 0.0, 5.0))
+
+
+# A programme whose exact combination was MEASURED uses that measurement, not a composition of
+# ratios. Rule: a measurement in the compartment at issue outranks any inference into it.
+LOCAL_ANCHORS: dict[frozenset, tuple[str, str]] = {
+    frozenset({"marginal_excision", "definitive_radiation"}): (
+        "residual_after_operation_and_definitive_radiation",
+        "429 dogs over six series: operation then radiation"),
+    frozenset({"marginal_excision", "hypofractionated_radiation"}): (
+        "residual_after_operation_and_definitive_radiation",
+        "the few-large-fraction series are inside the same pool"),
+    frozenset({"marginal_excision", "electrochemotherapy"}): (
+        "residual_cut_through_plus_electrochemotherapy",
+        "the treated arm of the one controlled canine comparison"),
+    frozenset({"marginal_excision", "platinum_beads"}): (
+        "residual_after_platinum_beads", "62 dogs, beads left in the wound"),
+    frozenset({"marginal_excision", "light_heat_and_local_drug"}): (
+        "residual_after_light_heat_and_local_drug",
+        "10 dogs, light and heat and a drug into the bed after an insufficient margin"),
+}
+LOCAL_ACTING = tuple(k for k, a in ag.AGENTS.items() if ag.LOCAL_COMPARTMENT in a.compartments)
+
+
+def _anchor_for(elements: tuple[str, ...], grade: str) -> tuple[str, str] | None:
+    local = frozenset(e for e in elements if e in LOCAL_ACTING)
+    hit = LOCAL_ANCHORS.get(local)
+    if hit and grade == "III" and "radiation" in " ".join(local):
+        return ("residual_after_radiation_grade3", hit[1] + ", grade III rows only")
+    return hit
+
+
+def local_failure(prog: Programme, state: State, rng: np.random.Generator, n: int,
+                  theta: np.ndarray, drop: tuple[str, ...] = (),
+                  long_follow_up: bool = False) -> np.ndarray:
+    """Probability the local compartment still holds live tumour, with `drop` removed."""
+    elements = tuple(e for e in prog.for_state(state) if e not in drop)
+    anchored = _anchor_for(elements, state.grade)
+    if anchored is not None and state.presentation == INTACT:
+        return ev.figure(anchored[0]).draw(rng, n)
+    base, _ = base_local_failure(state, elements, rng, n, long_follow_up)
+    if "intra_operative_bed_reading" in elements:
+        # It kills nothing: it moves the dog whose bed reads clear onto the measured clear endpoint,
+        # and prompts more tissue in the dog whose bed does not. The clear endpoint is 0 of 10 dogs,
+        # so its Jeffreys bound is about 4.5% however good it really is; where the operation's own
+        # endpoint is already tighter than that bound, the operation's figure stands. A weaker
+        # measurement does not get to make a stronger one worse.
+        p_signal = ev.figure("bed_reading_finds_residual").draw(rng, n)
+        f_clear = np.minimum(ev.figure("residual_after_a_clear_bed_reading").draw(rng, n), base)
+        base = (1.0 - p_signal) * f_clear + p_signal * base
+    return _compose(base, local_ratios(elements, state.grade, rng, n), theta)
+
+
+def distant_failure(prog: Programme, state: State, rng: np.random.Generator, n: int,
+                    theta: np.ndarray, drop: tuple[str, ...] = ()) -> np.ndarray:
+    """Probability of spread, from the measured share by grade and the elements that act on it."""
+    elements = tuple(e for e in prog.for_state(state) if e not in drop)
+    grade_index = GRADE_STRATA.index(state.grade) + 1
+    base = ev.figure(f"spread_ever_grade{grade_index}").draw(rng, n)
+    ratios = distant_ratios(elements, rng, n)
+    if "macrophage_activator" in ratios and "anthracycline" not in elements:
+        # its own randomised trials show the benefit only when it FOLLOWS the chemotherapy
+        ratios.pop("macrophage_activator")
+    return _compose(base, ratios, theta)
+
+
+# ---------------------------------------------------------------------------------------------
+# One cell.
+# ---------------------------------------------------------------------------------------------
+SITE_ONLY: dict[Site, tuple[str, ...]] = {
+    Site.NERVE_ROOT_AND_CANAL: ("root_resection_with_laminectomy",),
+}
+SITE_ONLY_WHY = (
+    "an operation at the nerve root is indicated for a tumour AT the nerve root and nowhere else. "
+    "It joins the programme only on that row, and the toxicity it costs is reported in a ledger of "
+    "its own rather than added to every dog's budget, because a dog whose tumour sits on the trunk "
+    "never has it. Charging it to all of them would make the programme look unaffordable for a "
+    "presentation it is not part of")
+
+
+def elements_at(prog: "Programme", state: "State", site: Site) -> tuple[str, ...]:
+    """The programme's elements as they stand at one site, site-only elements included."""
+    extra = tuple(k for k in SITE_ONLY.get(site, ()) if k not in prog.for_state(state))
+    return prog.for_state(state) + extra
+
+
+def defeated_elements(route: Route, prog: Programme, state: State, site: Site) -> tuple[str, ...]:
+    """Which elements this route removes, the worst case for the route."""
+    rec = rt.ROUTES[route]
+    out: list[str] = []
+    here = elements_at(prog, state, site)
+    for key in here:
+        a = ag.agent(key)
+        if ag.reaches(a, site) != ag.REACHES:
+            out.append(key)
+            continue
+        if route.name in {r for r, _ in a.counters}:
+            continue            # the element's own mechanism is to reverse this route
+        if any(d in rec.defeats for d in a.depends_on):
+            out.append(key)
+    if route is Route.GEOGRAPHIC_MISS:
+        # a volume that has to be aimed can miss ONE field; a second, differently aimed element is
+        # not missed by the same error, so only the strongest field-limited element is removed
+        field_limited = [k for k in here
+                         if rt.FIELD_LIMITED in ag.agent(k).depends_on]
+        out = [k for k in out if k not in field_limited]
+        if field_limited:
+            out.append(field_limited[0])
+    if route is Route.GRADE_UNDERESTIMATED and prog.conditioned_on_grade:
+        out.extend(e for e in prog.conditional_elements if e in prog.for_state(state))
+    return tuple(dict.fromkeys(out))
+
+
+def cell(route: Route, site: Site, prog: Programme, state: State, rng: np.random.Generator,
+         n: int = 6000, threshold: float = THRESHOLD,
+         theta: float | None = None) -> dict[str, object]:
+    """The mark for one route at one site, under one programme in one state."""
+    letter = rt.operates(route, site)
+    occ = SITE_OCCUPANCY[site]
+    if letter == rt.SITE_OUT_OF_SCOPE:
+        return {"mark": OUT_OF_SCOPE_MARK, "why": "the presentation is a different disease"}
+    if letter == rt.DOES_NOT:
+        return {"mark": NOT_APPLICABLE, "why": "this mechanism does not operate at this site"}
+    if occ.status == NOT_SHOWN:
+        return {"mark": NOT_OCCUPIED, "why": occ.note or "searched; nothing found in this group"}
+    if occ.status == ABSENT_IN_PATIENT:
+        return {"mark": NOT_APPLICABLE, "why": "the compartment is absent in this patient"}
+
+    th = np.full(n, 1.0 if theta is None else theta) if theta is not None else \
+        np.random.default_rng(1).uniform(*THETA_RANGE, n)
+    drop = defeated_elements(route, prog, state, site)
+    here = elements_at(prog, state, site)
+    if here != prog.for_state(state):
+        prog = Programme(prog.name, prog.note, here,
+                         conditional_elements=(), conditioned_on_grade=False)
+    base_rec = rt.ROUTES[route]
+    long_follow = route is Route.LATE_REGROWTH
+    # The SITE decides which compartment the base comes from where the two disagree. A route whose
+    # default base is the local compartment still describes a blood-borne deposit when it is being
+    # scored at the lung or at an abdominal organ: late regrowth in the lung is regrowth of a
+    # deposit that arrived through the blood, and charging it the local baseline read it as though
+    # a primary tumour were sitting there untreated, which is why that row came out at 0.99.
+    base = base_rec.base
+    if occ.kind == DISTANT and base in (rt.BASE_LOCAL, rt.BASE_FROM_LOCAL):
+        base = rt.BASE_DISTANT
+    elif occ.kind == REGIONAL and base in (rt.BASE_LOCAL, rt.BASE_FROM_LOCAL):
+        base = rt.BASE_NODE
+    if base == rt.BASE_DISTANT:
+        f = distant_failure(prog, state, rng, n, th, drop)
+    elif base == rt.BASE_FROM_LOCAL:
+        local = local_failure(prog, state, rng, n, th, drop, long_follow)
+        f = local * ev.figure("spread_after_scar_reexcision").draw(rng, n)
+    elif base == rt.BASE_NODE:
+        f = ev.figure("mucinous_node_or_lung_spread").draw(rng, n) * 0.5 + \
+            distant_failure(prog, state, rng, n, th, drop) * 0.5
+    else:
+        f = local_failure(prog, state, rng, n, th, drop, long_follow)
+    central = float(np.median(f))
+    acting = [k for k in prog.for_state(state) if k not in drop
+              and ag.reaches(ag.agent(k), site) == ag.REACHES]
+    if central <= threshold:
+        mark = CLOSED
+    elif acting:
+        mark = PARTIAL
+    else:
+        mark = OPEN
+    return {"mark": mark, "failure": central, "acting": acting, "removed": list(drop),
+            "share_below_threshold": float(np.mean(f <= threshold))}
+
+
+# ---------------------------------------------------------------------------------------------
+# The programmes that are scored. Standard care is what practice does today and is the comparator;
+# the rest are candidates. Every element in all of them exists today or is near-future.
+# ---------------------------------------------------------------------------------------------
+STANDARD_WITH_ROOM = Programme(
+    "standard_room", "standard care where a margin is available: a planned wide excision",
+    ("planned_wide_excision",),
+    note="0 of 19 recurred at two years in the prospective series, and 0 of 30 after a complete "
+         "excision in first-opinion practice. This is the comparator, not a candidate")
+STANDARD_NO_ROOM = Programme(
+    "standard_no_room", "standard care where there is no room: an operation and full-course radiation",
+    ("marginal_excision", "definitive_radiation"),
+    note="the measured referral standard; 90 of 429 dogs still progressed locally")
+
+# Heat sits in the local stack because it is the only element that acts ON the poorly oxygenated
+# fraction instead of needing the blood supply to reach it, which is the one mechanism the two
+# oxygen routes describe; it is randomised in 122 dogs of this group and costs no extra anaesthetic.
+LOCAL_STACK = ("planned_wide_excision", "intra_operative_bed_reading", "definitive_radiation",
+               "heat_with_radiation", "electrochemotherapy", "metronomic_oral_chemotherapy")
+SYSTEMIC_STACK = ("anthracycline", "macrophage_activator", "checkpoint_antibody",
+                  "tumour_vessel_vaccine", "killer_cell_transfer")
+
+UNIFORM = Programme(
+    "uniform", "one programme for every dog, with the grade never read",
+    LOCAL_STACK + ("checkpoint_antibody",),
+    note="the programme a dog gets when nothing is conditioned on a grade that the biopsy reads "
+         "correctly in only 59% of dogs")
+CONDITIONED = Programme(
+    "conditioned", "the same core, with the systemic block added when the excision grade is high",
+    LOCAL_STACK, conditioned_on_grade=True,
+    conditional_elements=SYSTEMIC_STACK,
+    note="the grade comes from the tumour the operation removes anyway, so nothing is gated on a "
+         "test being run; but a dog whose grade is misread gets the core alone, which is why the "
+         "uniform programme is scored beside this one")
+LIMB_REMOVAL_ARM = Programme(
+    "limb_removal", "removal of the limb, with the same adjuvants",
+    ("limb_removal",) + LOCAL_STACK[2:] + SYSTEMIC_STACK,
+    note="scored in the states where there is no room for a margin, and judged by what it buys")
+EVERYTHING = Programme(
+    "everything", "every element in the catalogue at once",
+    LOCAL_STACK + SYSTEMIC_STACK,
+    note="not a candidate: the programme the toxicity gate has to reject")
+
+PROGRAMMES: dict[str, Programme] = {p.key: p for p in
+                                    (STANDARD_WITH_ROOM, STANDARD_NO_ROOM, UNIFORM, CONDITIONED,
+                                     LIMB_REMOVAL_ARM, EVERYTHING)}
+
+
+def standard_care_for(state: State) -> Programme:
+    return STANDARD_WITH_ROOM if state.margin == ROOM_FOR_A_MARGIN else STANDARD_NO_ROOM
+
+
+def row_marks(prog: Programme, state: State, rng: np.random.Generator, n: int = 4000,
+              threshold: float = THRESHOLD) -> dict[Site, dict[str, object]]:
+    """One mark per site row: the worst mark of the routes that operate there."""
+    order = {CLOSED: 0, PARTIAL: 1, OPEN: 2}
+    rows: dict[Site, dict[str, object]] = {}
+    for site in SITE_ORDER:
+        occ = SITE_OCCUPANCY[site]
+        # A row's structural mark is decided by the SITE, never by whichever route happens to come
+        # first. "the compartment is absent in this patient", "nothing was ever shown in it" and
+        # "this presentation is a different disease" are three different claims and three marks.
+        if occ.status == OUT_OF_SCOPE:
+            rows[site] = {"mark": OUT_OF_SCOPE_MARK, "deciding_route": None,
+                          "why": "the presentation is a different disease"}
+            continue
+        if occ.status == NOT_SHOWN:
+            rows[site] = {"mark": NOT_OCCUPIED, "deciding_route": None,
+                          "why": occ.note or "searched; nothing found in this group"}
+            continue
+        if occ.status == ABSENT_IN_PATIENT:
+            rows[site] = {"mark": NOT_APPLICABLE, "deciding_route": None,
+                          "why": "the compartment is absent in this patient"}
+            continue
+        worst: dict[str, object] | None = None
+        worst_route = None
+        for route in rt.ROUTE_ORDER:
+            c = cell(route, site, prog, state, rng, n, threshold)
+            if c["mark"] not in order:
+                continue                      # this mechanism does not operate here
+            if worst is None or order[c["mark"]] > order[str(worst["mark"])]:
+                worst, worst_route = c, route
+        if worst is None:
+            rows[site] = {"mark": NOT_APPLICABLE, "deciding_route": None,
+                          "why": "no enumerated mechanism operates at this site"}
+            continue
+        rows[site] = {**worst, "deciding_route": worst_route.name if worst_route else None}
+    return rows
+
+
+def conjunction(prog: Programme, state: State, rng: np.random.Generator,
+                n: int = 4000, threshold: float = THRESHOLD) -> dict[str, object]:
+    """Every route at every site, as a decidable conjunction rather than a probability."""
+    counts = {m: 0 for m in MARKS}
+    cells: dict[str, dict[str, object]] = {}
+    for route in rt.ROUTE_ORDER:
+        for site in SITE_ORDER:
+            c = cell(route, site, prog, state, rng, n, threshold)
+            counts[c["mark"]] += 1
+            cells[f"{route.name}|{site.name}"] = c
+    rows = row_marks(prog, state, rng, n, threshold)
+    row_counts = {m: sum(1 for r in rows.values() if r["mark"] == m) for m in MARKS}
+    if sum(row_counts.values()) != len(SITE_ORDER):
+        raise ValueError("the row marks do not cover every site exactly once")
+    live = [k for k, c in cells.items() if c["mark"] in (OPEN, PARTIAL)]
+    return {
+        "state": state.label(),
+        "programme": prog.name,
+        "cells": counts,
+        "rows": row_counts,
+        "every_cell_closed": counts[OPEN] == 0 and counts[PARTIAL] == 0,
+        "open_cells": [k for k, c in cells.items() if c["mark"] == OPEN],
+        "partial_cells": [k for k, c in cells.items() if c["mark"] == PARTIAL],
+        "worst_cells": sorted(((float(cells[k].get("failure", 0.0)), k) for k in live),
+                              reverse=True)[:6],
+        "row_marks": {s.name: rows[s]["mark"] for s in SITE_ORDER},
+    }

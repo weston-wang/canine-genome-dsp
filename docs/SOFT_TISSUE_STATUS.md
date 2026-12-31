@@ -8,10 +8,31 @@ them from the package and `tests/test_soft_tissue_enumeration.py` fails when the
 
 ## Current answer: read this first
 
-**As of 2026-12-31, first entry.** Scope is fixed, every escape route and every site is enumerated
-and written out cell by cell, and no programme has been scored yet. Nothing below is a verdict on a
-treatment. The closing work (the combination that closes each route and that the dog survives) is
-the next entry.
+**As of 2026-12-31, second entry.** The programme below is searched, not chosen: 192 combinations of
+the local adjuvants and the systemic agents were scored against the whole-course toxicity budget and
+against net survival versus standard care, and 108 of them pass both. The one reported is the best
+of those against spread, which is the compartment that does not close.
+
+**What closes and what does not.** At the hardest state, grade III with the mass in place and no
+room for a margin, the local compartment comes to 0.067 and blood-borne spread to 0.089, against a
+threshold of 0.038. The local compartment CLOSES in nine of the twelve states and the spread
+compartment closes at grades I and II; at grade III neither closes. Taken route by site, no row is
+OPEN and no row is CLOSED at the worst state: every one of the 22 live rows has at least one
+mechanism that leaves it above the threshold, and the mechanism that decides most of them is the
+same one, tumour that has already travelled beyond the planned margin.
+
+**The programme survives the dog.** The worst organ load is 0.187 of a 0.33 budget, it costs 22
+anaesthetic or sedation episodes and 2.6% treatment mortality, and it is ahead of standard care at
+every point of the curve, from +0.021 at 30 days to +0.203 at two years. A sharper programme exists
+that closes the local compartment at the central estimate, by adding a drug driven into the bed by
+electric pulses; it is reported beside this one and NOT recommended, because it sits inside the
+toxicity budget in only 46% of the swept space against 76%, and the standing preference on these
+lines is confidence over margin.
+
+**What the answer rests on.** The ratio each systemic agent carries against spread, 45% of the
+variance; then the spread rate at grade III, 39%; then how the elements add, 21%. Closure of the
+local compartment DEPENDS on partial additivity: it needs the one swept exponent at 0.5 or better
+with the recommended stack, and with the sharper stack it closes at the central estimate.
 
 What the measured figures already say about standard care, before any model:
 
@@ -61,7 +82,7 @@ the unit the literature measures, and its growth rate matters only for when a fa
 ### The enumeration
 
 <!-- enumeration:begin -->
-Computed from the package: 18 routes, 25 sites, 450 route-by-site cells each written out, 81 sources, 58 figures.
+Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 113 sources, 107 figures.
 
 #### Scope
 
@@ -92,24 +113,27 @@ Presentations ruled out as different diseases (their own mark, OUT OF SCOPE):
 
 | # | Route | Family | Evidence | What is known | Operates at | Source |
 |---|---|---|---|---|---|---|
-| 1 | cells left beyond the capsule at a cut-through or close margin | left at or near the primary site | measured in this group | after a marginal first operation 7%, 34% and 75% recur by grade; after a complete one, 0 of 30 | 10 sites | PMID 19429989, doi:10.1354/vp.08-VP-0277-M-FL; PMID 24724565, doi:10.1111/j.1532-950X.2014.12185.x; PMID 31044443, doi:10.1111/vsu.13225; PMID 42421602, doi:10.1111/vco.70088 |
+| 1 | cells left beyond the capsule at a cut-through or close margin | left at or near the primary site | measured in this group | after a marginal first operation 7%, 34% and 75% recur by grade; after a complete one, 0 of 30 | 11 sites | PMID 19429989, doi:10.1354/vp.08-VP-0277-M-FL; PMID 24724565, doi:10.1111/j.1532-950X.2014.12185.x; PMID 31044443, doi:10.1111/vsu.13225; PMID 42421602, doi:10.1111/vco.70088 |
 | 2 | cells spread through wound, scar, tract and drain site by an unplanned operation | left at or near the primary site | measured in this group | tumour was found in 22% of scars at re-excision; first operations are rarely planned on a diagnosis | 8 sites | PMID 17302554, doi:10.2460/javma.230.4.548; PMID 24724565, doi:10.1111/j.1532-950X.2014.12185.x |
-| 3 | deposits beyond any planned margin | left at or near the primary site | searched, thin | in-transit spread is one report; skin over the tumour is infiltrated in half; the margin shrinks a median 5 mm between the dog and the slide, so a clean report can overstate it | 9 sites | PMID 36584319, doi:10.5326/JAAHA-MS-7281; PMID 33423367, doi:10.1111/vco.12676; PMID 29064583, doi:10.1111/vsu.12731 |
-| 4 | a wide margin cannot be taken without removing a limb or an organ | left at or near the primary site | measured in this group | low-grade tumours of the lower limb recur in 11% after marginal excision; higher grades have no such series | 8 sites | PMID 18986313, doi:10.1111/j.1532-950X.2008.00408.x; PMID 33386693, doi:10.1111/vco.12673; PMID 35420253, doi:10.1111/vco.12821 |
-| 5 | poorly oxygenated or slowly cycling cells that survive fractionated radiation | left at or near the primary site | measured in this group | low oxygen is measured in these tumours; after operation and full-course radiation a fifth to a quarter still progress locally, at every grade alike; heat added to radiation lengthens control | 12 sites | PMID 10656391; PMID 39241800, doi:10.2460/javma.24.06.0363; PMID 16033838, doi:10.1158/1078-0432.CCR-05-0091; PMID 1607736, doi:10.3109/02656739209021786 |
-| 6 | cells outside the volume a local treatment actually covers | left at or near the primary site | measured in this group | intensity-modulated planning was followed by less local progression than older planning | 12 sites | PMID 39241800, doi:10.2460/javma.24.06.0363; PMID 29064583, doi:10.1111/vsu.12731 |
-| 7 | regrowth while local treatment is delayed or drawn out | left at or near the primary site | searched, evidence conflicts | a longer radiation course went with worse outcome in one series; starting radiation later than four weeks went with better outcome in another | 12 sites | PMID 32176583, doi:10.2460/javma.256.7.783; PMID 22931399, doi:10.1111/j.1748-5827.2011.01186.x |
-| 8 | slow regrowth after the usual follow-up has ended | left at or near the primary site | measured in this group | recurrence keeps appearing for three years; after radiation the median time to it is about 700 days | 13 sites | PMID 22092634, doi:10.1111/j.1939-1676.2011.00822.x; PMID 36751015, doi:10.1111/avj.13232; PMID 10909459, doi:10.2460/javma.2000.217.205 |
-| 9 | growth along a nerve toward plexus, root and canal | left at or near the primary site | searched, thin | with clean margins on the nerve survival was 2227 days against 487 with infiltrated ones; the tumour that starts in a plexus or root is a different disease and out of scope | 6 sites | PMID 28911840, doi:10.1016/j.tvjl.2017.07.002; PMID 32074518, doi:10.1292/jvms.19-0113; PMID 37727977, doi:10.1111/vco.12938 |
+| 3 | deposits beyond any planned margin | left at or near the primary site | searched, thin | in-transit spread is one report; skin over the tumour is infiltrated in half; the margin shrinks a median 5 mm between the dog and the slide, so a clean report can overstate it | 10 sites | PMID 36584319, doi:10.5326/JAAHA-MS-7281; PMID 33423367, doi:10.1111/vco.12676; PMID 29064583, doi:10.1111/vsu.12731 |
+| 4 | a wide margin cannot be taken without removing a limb or an organ | left at or near the primary site | measured in this group | low-grade tumours of the lower limb recur in 11% after marginal excision; higher grades have no such series | 9 sites | PMID 18986313, doi:10.1111/j.1532-950X.2008.00408.x; PMID 33386693, doi:10.1111/vco.12673; PMID 35420253, doi:10.1111/vco.12821 |
+| 5 | poorly oxygenated or slowly cycling cells that survive fractionated radiation | left at or near the primary site | measured in this group | low oxygen is measured in these tumours; after operation and full-course radiation a fifth to a quarter still progress locally, at every grade alike; heat added to radiation lengthens control | 13 sites | PMID 10656391, doi:10.1016/s0360-3016(99)00362-4; PMID 39241800, doi:10.2460/javma.24.06.0363; PMID 16033838, doi:10.1158/1078-0432.CCR-05-0091; PMID 1607736, doi:10.3109/02656739209021786 |
+| 6 | cells outside the volume a local treatment actually covers | left at or near the primary site | measured in this group | intensity-modulated planning was followed by less local progression than older planning | 13 sites | PMID 39241800, doi:10.2460/javma.24.06.0363; PMID 29064583, doi:10.1111/vsu.12731 |
+| 7 | regrowth while local treatment is delayed or drawn out | left at or near the primary site | searched, evidence conflicts | a longer radiation course went with worse outcome in one series; starting radiation later than four weeks went with better outcome in another | 13 sites | PMID 32176583, doi:10.2460/javma.256.7.783; PMID 22931399, doi:10.1111/j.1748-5827.2011.01186.x |
+| 8 | slow regrowth after the usual follow-up has ended | left at or near the primary site | measured in this group | recurrence keeps appearing for three years; after radiation the median time to it is about 700 days | 14 sites | PMID 22092634, doi:10.1111/j.1939-1676.2011.00822.x; PMID 36751015, doi:10.1111/avj.13232; PMID 10909459, doi:10.2460/javma.2000.217.205 |
+| 9 | growth along a nerve toward plexus, root and canal | left at or near the primary site | searched, thin | with clean margins on the nerve survival was 2227 days against 487 with infiltrated ones; the tumour that starts in a plexus or root is a different disease and out of scope | 7 sites | PMID 28911840, doi:10.1016/j.tvjl.2017.07.002; PMID 32074518, doi:10.1292/jvms.19-0113; PMID 37727977, doi:10.1111/vco.12938 |
 | 10 | micrometastasis already seeded at diagnosis | has left the primary site | measured in this group | lung nodules at presentation in 6%, 6% and 38% by grade | 6 sites | PMID 33405989, doi:10.2460/javma.258.2.179; PMID 30784158, doi:10.1111/vru.12723; PMID 9364229 |
 | 11 | spread to the regional node and the lymphatics on the way | has left the primary site | searched, thin | more node involvement at grade III on imaging; one in four of the mucinous type spreads to node or lung | 2 sites | PMID 39681990, doi:10.1111/vru.13478; PMID 31248415, doi:10.1186/s12917-019-1956-z; PMID 26746803, doi:10.1016/j.trsl.2015.12.001; PMID 36584319, doi:10.5326/JAAHA-MS-7281 |
 | 12 | spread seeded later by a local recurrence | has left the primary site | measured in this group | dogs whose tumour recurred went on to spread sooner | 7 sites | PMID 41375061, doi:10.3390/cancers17233860 |
 | 13 | no measured gain from the standard anthracycline after operation | why a drug or the host fails to kill it | measured in this group | no survival gain from the anthracycline after operation in grade III, nor in high grade with radiation | 8 sites | PMID 16279389, doi:10.2460/javma.2005.227.1442; PMID 32176583, doi:10.2460/javma.256.7.783 |
-| 14 | high vessel-growth signalling that feeds regrowth | why a drug or the host fails to kill it | measured in this group | high expression went with more recurrence and shorter survival in 100 tumours | 18 sites | PMID 37104411, doi:10.3390/vetsci10040256 |
-| 15 | regulatory cells, suppressive macrophages and checkpoint signalling | why a drug or the host fails to kill it | measured in this group | regulatory cells went with a shorter disease-free time; an infiltrated but suppressed tumour recurred sooner; checkpoint transcripts rise with grade; the picture differs by tissue type | 18 sites | PMID 41375061, doi:10.3390/cancers17233860; PMID 42713725, doi:10.1111/vco.70111; PMID 37680007, doi:10.1111/vco.12934; PMID 39651618, doi:10.1177/03009858241300556; PMID 37014656, doi:10.1158/1078-0432.CCR-23-0006 |
-| 16 | no one growth signal is shared across the tissue types | why a drug or the host fails to kill it | measured in this group | different signals are reported in different series and types, and none in all, so an agent aimed at one of them cannot carry a closure that must hold across the group | 18 sites | PMID 41375061, doi:10.3390/cancers17233860; PMID 38936907, doi:10.21873/invivo.13620; PMID 36508875, doi:10.1016/j.neo.2022.100858 |
-| 17 | cells living without oxidative metabolism, out of reach of the blood supply | why a drug or the host fails to kill it | searched, thin | oxidative metabolism is strongly lowered in the fibrous type and low oxygen is measured in the group; no agent that exploits it has a measured effect in the dog | 18 sites | PMID 36508875, doi:10.1016/j.neo.2022.100858; PMID 10656391 |
-| 18 | grade read too low before the operation, so the plan is too small | the plan was made on the wrong facts | measured in this group | the biopsy matched the final grade in 59% and read it too low in 29% | 12 sites | PMID 22617002, doi:10.1111/j.1476-5829.2012.00333.x; PMID 43032204, doi:10.3389/fvets.2026.1948200 |
+| 14 | high vessel-growth signalling that feeds regrowth | why a drug or the host fails to kill it | measured in this group | high expression went with more recurrence and shorter survival in 100 tumours | 19 sites | PMID 37104411, doi:10.3390/vetsci10040256 |
+| 15 | regulatory cells and checkpoint signalling hold the T cell off | why a drug or the host fails to kill it | measured in this group | regulatory cells went with a shorter disease-free time; an infiltrated but suppressed tumour recurred sooner; checkpoint transcripts rise with grade; the picture differs by tissue type | 19 sites | PMID 41375061, doi:10.3390/cancers17233860; PMID 42713725, doi:10.1111/vco.70111; PMID 37680007, doi:10.1111/vco.12934; PMID 39651618, doi:10.1177/03009858241300556; PMID 37014656, doi:10.1158/1078-0432.CCR-23-0006 |
+| 16 | the tumour peptide is not shown on class I for a T cell to see | why a drug or the host fails to kill it | searched, thin | read in the dog but not in this tumour: the class I ligandome of a canine tumour line was sequenced and the tumour-restricted candidates it presented were also expressed in kidney, brain and marrow, and the breed carrying much of this tumour's risk has a RESTRICTED class Ia repertoire, so fewer peptides can be shown at all. Carried as a susceptibility to the route, not as a measured loss in this tumour. It does NOT defeat the killer-cell arm: a cell that stops showing class I is what that arm is built to kill | 19 sites | PMID 30854786, doi:10.1111/vco.12475; PMID 30239163, doi:10.1111/tan.13398 |
+| 17 | the natural killer cell's activating ligand is shed as a decoy | why a drug or the host fails to kill it | searched, thin | measured in the dog in ANOTHER tumour, one that another line here owns: the activating ligands MIC-A and MIC-B were on the tumour cells of 26 and 74 per cent of 27 dogs, and the SOLUBLE forms, which block the synapse between the killer cell and the tumour, were raised in the blood of those dogs. Indirect for this group, and labelled so; the enzymes that shed the ligand are not peculiar to that tumour, so there is no reason to carry it as lower here | 19 sites | PMID 37672843, doi:10.1016/j.vetimm.2023.110647 |
+| 18 | the macrophages present are switched to the tumour's side | why a drug or the host fails to kill it | measured in this group | measured IN this group: across 85 tumours the scavenger-receptor-positive macrophage score differed by tissue type, lowest in the vessel-wall type and highest in the fibrous, mucinous and smooth-muscle types, and total macrophages rose with grade. The same skew is measured in two other tumours of this kind in dogs. Held as a MEASURED route with its sign stated: in the bone tumour a HIGH score went with LONGER survival, so the label does not carry a fixed direction and this route is read as the macrophage arm being blunted, not as the tumour being worse | 19 sites | PMID 41520222, doi:10.1177/03009858251409221; PMID 37341055, doi:10.1177/03009858231179947; PMID 41474225, doi:10.1111/vco.70039 |
+| 19 | no one growth signal is shared across the tissue types | why a drug or the host fails to kill it | measured in this group | different signals are reported in different series and types, and none in all, so an agent aimed at one of them cannot carry a closure that must hold across the group | 19 sites | PMID 41375061, doi:10.3390/cancers17233860; PMID 38936907, doi:10.21873/invivo.13620; PMID 36508875, doi:10.1016/j.neo.2022.100858 |
+| 20 | cells living without oxidative metabolism, out of reach of the blood supply | why a drug or the host fails to kill it | searched, thin | oxidative metabolism is strongly lowered in the fibrous type and low oxygen is measured in the group; no agent that exploits it has a measured effect in the dog | 19 sites | PMID 36508875, doi:10.1016/j.neo.2022.100858; PMID 10656391, doi:10.1016/s0360-3016(99)00362-4 |
+| 21 | grade read too low before the operation, so the plan is too small | the plan was made on the wrong facts | measured in this group | the biopsy matched the final grade in 59% and read it too low in 29% | 12 sites | PMID 22617002, doi:10.1111/j.1476-5829.2012.00333.x; PMID 43032204, doi:10.3389/fvets.2026.1948200 |
 
 Ways a dog dies that are not a surviving tumour cell, each charged with its own denominator:
 
@@ -124,58 +148,62 @@ Ways a dog dies that are not a surviving tumour cell, each charged with its own 
 
 | # | Site | Kind | Occupancy | Routes operating | Note | Source |
 |---|---|---|---|---|---|---|
-| 1 | trunk or upper limb, above the deep fascia | where the tumour sits | OCCUPIED | 12 | a wide margin and one fascial plane are anatomically available | PMID 9364229; PMID 43013973, doi:10.2460/javma.26.07.0608; PMID 31044443, doi:10.1111/vsu.13225 |
-| 2 | trunk or upper limb, in or under muscle, or fixed to the body wall | where the tumour sits | OCCUPIED | 14 | depth and fixation shorten disease-free time; no group series gives a rate by depth | PMID 24048324, doi:10.1177/0300985813503565; PMID 19814769, doi:10.1111/j.1748-5827.2009.00809.x |
-| 3 | limb at or below the elbow or stifle | where the tumour sits | OCCUPIED | 14 | no tissue for a wide margin; more than half of tumours are on a limb | PMID 18986313, doi:10.1111/j.1532-950X.2008.00408.x; PMID 33386693, doi:10.1111/vco.12673; PMID 43013973, doi:10.2460/javma.26.07.0608 |
-| 4 | perineum and ischiatic region | where the tumour sits | OCCUPIED | 14 | margin limited by anus, urethra and sciatic nerve | PMID 35420253, doi:10.1111/vco.12821 |
-| 5 | skin and subcutis of head and neck, including beside the eye | where the tumour sits | SEARCHED, THIN | 14 | no group series by head and neck site was found; beside the eye the organ may not be removed to gain a margin (standing rule), so this row must close by therapy | https://search.bvsalud.org/gim/resource/pt/wpr-65257 |
-| 6 | scar, wound bed, tract and drain site of an earlier operation | what an operation leaves behind | OCCUPIED | 13 | the commonest state at referral: three in four first operations are marginal | PMID 17302554, doi:10.2460/javma.230.4.548; PMID 19429989, doi:10.1354/vp.08-VP-0277-M-FL; PMID 24724565, doi:10.1111/j.1532-950X.2014.12185.x |
-| 7 | skin over the tumour | what an operation leaves behind | OCCUPIED | 11 |  | PMID 33423367, doi:10.1111/vco.12676 |
-| 8 | subcutaneous lymphatics between the tumour and its node | regional spread | SEARCHED, THIN | 11 | one report, described by its authors as the first in the dog | PMID 36584319, doi:10.5326/JAAHA-MS-7281 |
-| 9 | along a limb nerve toward plexus, root and spinal canal | reached by growing into it | SEARCHED, THIN | 12 | the group's sanctuary is anatomical and reached by growth along a nerve, not by blood | PMID 28911840, doi:10.1016/j.tvjl.2017.07.002; PMID 32074518, doi:10.1292/jvms.19-0113 |
-| 10 | chest or abdomen, through the body wall | reached by growing into it | SEARCHED, THIN | 11 | one case; no body-wall resection series for this group was found in this pass | PMID 32074518, doi:10.1292/jvms.19-0113 |
-| 11 | bone beneath the tumour, by direct invasion | reached by growing into it | NOT SHOWN OCCUPIED | 10 | no series read reports invasion of bone by a tumour of the group; bone injury here is a harm of radiation, charged in the toxicity ledger | none found |
-| 12 | regional lymph node | regional spread | OCCUPIED | 12 | more often at grade III and in the mucinous type; no pooled rate for the group was found, so the group rate is a prior | PMID 39681990, doi:10.1111/vru.13478; PMID 31248415, doi:10.1186/s12917-019-1956-z; PMID 26746803, doi:10.1016/j.trsl.2015.12.001 |
-| 13 | lung | distant spread | OCCUPIED | 9 |  | PMID 33405989, doi:10.2460/javma.258.2.179; PMID 30784158, doi:10.1111/vru.12723 |
-| 14 | skin and subcutis elsewhere | distant spread | SEARCHED, THIN | 8 | widespread deposits in single reports | PMID 23782718 |
-| 15 | liver, spleen and kidney, as landing sites | distant spread | SEARCHED, THIN | 8 | widespread deposits in single reports | PMID 23782718 |
-| 16 | skeleton, as a landing site | distant spread | NOT SHOWN OCCUPIED | 8 | the only skeletal deposit found belongs to an entity that is out of scope | https://scholarworks.gnu.ac.kr/item/37a0906b-3a95-4047-8ebe-3fff798f1804 |
-| 17 | brain and cerebrospinal fluid | distant spread | NOT SHOWN OCCUPIED | 8 | not a named category among 177 secondary brain tumours at necropsy | PMID 18289306, doi:10.1111/j.1939-1676.2007.0002.x |
-| 18 | eye | distant spread | NOT SHOWN OCCUPIED | 8 | no report found; the standing rule that the eye is never removed applies to the head and neck row, where a tumour can sit beside it | none found |
-| 19 | mouth | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 30340654, doi:10.1016/j.tvjl.2018.09.005; PMID 39478420, doi:10.1667/RADE-24-00079.1 |
-| 20 | joint | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 7698942 |
-| 21 | abdominal organ as the primary site | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 30666781, doi:10.1111/vco.12456; PMID 41139476, doi:10.1111/avj.70035 |
-| 22 | retroperitoneum | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 38382204 |
-| 23 | bone-forming tumour outside the skeleton | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 9507423; https://scholarworks.gnu.ac.kr/item/37a0906b-3a95-4047-8ebe-3fff798f1804 |
-| 24 | plexus, nerve root or cranial nerve as the primary site | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 37727977, doi:10.1111/vco.12938; PMID 39315668, doi:10.1111/vsu.14166; PMID 28758278, doi:10.1111/vru.12535; PMID 27279132, doi:10.1111/jvim.13970 |
-| 25 | skin presentations of the Spleen and Histiocyte lines' diseases | a presentation that is a different disease | OUT OF SCOPE | 0 |  | none found |
+| 1 | trunk or upper limb, above the deep fascia | where the tumour sits | OCCUPIED | 15 | a wide margin and one fascial plane are anatomically available | PMID 9364229; PMID 43013973, doi:10.2460/javma.26.07.0608; PMID 31044443, doi:10.1111/vsu.13225 |
+| 2 | trunk or upper limb, in or under muscle, or fixed to the body wall | where the tumour sits | OCCUPIED | 17 | depth and fixation shorten disease-free time; no group series gives a rate by depth | PMID 24048324, doi:10.1177/0300985813503565; PMID 19814769, doi:10.1111/j.1748-5827.2009.00809.x |
+| 3 | limb at or below the elbow or stifle | where the tumour sits | OCCUPIED | 17 | no tissue for a wide margin; more than half of tumours are on a limb | PMID 18986313, doi:10.1111/j.1532-950X.2008.00408.x; PMID 33386693, doi:10.1111/vco.12673; PMID 43013973, doi:10.2460/javma.26.07.0608 |
+| 4 | perineum and ischiatic region | where the tumour sits | OCCUPIED | 17 | margin limited by anus, urethra and sciatic nerve | PMID 35420253, doi:10.1111/vco.12821 |
+| 5 | skin and subcutis of head and neck, including beside the eye | where the tumour sits | SEARCHED, THIN | 17 | no group series by head and neck site was found; beside the eye the organ may not be removed to gain a margin (standing rule), so this row must close by therapy | https://search.bvsalud.org/gim/resource/pt/wpr-65257 |
+| 6 | scar, wound bed, tract and drain site of an earlier operation | what an operation leaves behind | OCCUPIED | 16 | the commonest state at referral: three in four first operations are marginal | PMID 17302554, doi:10.2460/javma.230.4.548; PMID 19429989, doi:10.1354/vp.08-VP-0277-M-FL; PMID 24724565, doi:10.1111/j.1532-950X.2014.12185.x |
+| 7 | skin over the tumour | what an operation leaves behind | OCCUPIED | 14 |  | PMID 33423367, doi:10.1111/vco.12676 |
+| 8 | subcutaneous lymphatics between the tumour and its node | regional spread | SEARCHED, THIN | 14 | one report, described by its authors as the first in the dog | PMID 36584319, doi:10.5326/JAAHA-MS-7281 |
+| 9 | along a limb nerve, peripheral to the plexus | reached by growing into it | SEARCHED, THIN | 15 | reached by growth along the nerve, not by blood. A margin around the nerve inside the limb is anatomically available, at the cost of the nerve | PMID 28911840, doi:10.1016/j.tvjl.2017.07.002; PMID 32074518, doi:10.1292/jvms.19-0113 |
+| 10 | plexus, nerve root and spinal canal reached by that growth | reached by growing into it | SEARCHED, THIN | 15 | SPLIT OUT of the limb-nerve row on 2026-12-31. The two were one label and they are two different access arguments: inside the limb the barrier is GEOMETRIC, and an operation or a radiation field can be put around the nerve; at the root and inside the canal the barrier is the body's own, the blood-nerve and blood-spinal-cord barrier, which a blood-delivered agent does not cross, and removing the limb does not remove the root. In 30 dogs with a nerve-sheath tumour of the plexus or root, taking the limb alone left the root behind and the operation had to be extended into the canal | PMID 37727977, doi:10.1111/vco.12938; PMID 28911840, doi:10.1016/j.tvjl.2017.07.002 |
+| 11 | chest or abdomen, through the body wall | reached by growing into it | SEARCHED, THIN | 14 | one case; no body-wall resection series for this group was found in this pass | PMID 32074518, doi:10.1292/jvms.19-0113 |
+| 12 | bone beneath the tumour, by direct invasion | reached by growing into it | NOT SHOWN OCCUPIED | 13 | no series read reports invasion of bone by a tumour of the group; bone injury here is a harm of radiation, charged in the toxicity ledger | none found |
+| 13 | regional lymph node | regional spread | OCCUPIED | 15 | more often at grade III and in the mucinous type; no pooled rate for the group was found, so the group rate is a prior | PMID 39681990, doi:10.1111/vru.13478; PMID 31248415, doi:10.1186/s12917-019-1956-z; PMID 26746803, doi:10.1016/j.trsl.2015.12.001 |
+| 14 | lung | distant spread | OCCUPIED | 12 |  | PMID 33405989, doi:10.2460/javma.258.2.179; PMID 30784158, doi:10.1111/vru.12723 |
+| 15 | skin and subcutis elsewhere | distant spread | SEARCHED, THIN | 11 | widespread deposits in single reports | PMID 23782718 |
+| 16 | liver, spleen and kidney, as landing sites | distant spread | SEARCHED, THIN | 11 | widespread deposits in single reports | PMID 23782718 |
+| 17 | skeleton, as a landing site | distant spread | NOT SHOWN OCCUPIED | 11 | the only skeletal deposit found belongs to an entity that is out of scope | https://scholarworks.gnu.ac.kr/item/37a0906b-3a95-4047-8ebe-3fff798f1804 |
+| 18 | brain and cerebrospinal fluid | distant spread | NOT SHOWN OCCUPIED | 11 | not a named category among 177 secondary brain tumours at necropsy | PMID 18289306, doi:10.1111/j.1939-1676.2007.0002.x |
+| 19 | eye | distant spread | NOT SHOWN OCCUPIED | 11 | no report found; the standing rule that the eye is never removed applies to the head and neck row, where a tumour can sit beside it | none found |
+| 20 | mouth | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 30340654, doi:10.1016/j.tvjl.2018.09.005; PMID 39478420, doi:10.1667/RADE-24-00079.1 |
+| 21 | joint | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 7698942 |
+| 22 | abdominal organ as the primary site | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 30666781, doi:10.1111/vco.12456; PMID 41139476, doi:10.1111/avj.70035 |
+| 23 | retroperitoneum | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 38382204 |
+| 24 | bone-forming tumour outside the skeleton | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 9507423; https://scholarworks.gnu.ac.kr/item/37a0906b-3a95-4047-8ebe-3fff798f1804 |
+| 25 | plexus, nerve root or cranial nerve as the primary site | a presentation that is a different disease | OUT OF SCOPE | 0 |  | PMID 37727977, doi:10.1111/vco.12938; PMID 39315668, doi:10.1111/vsu.14166; PMID 28758278, doi:10.1111/vru.12535; PMID 27279132, doi:10.1111/jvim.13970 |
+| 26 | skin presentations of the Spleen and Histiocyte lines' diseases | a presentation that is a different disease | OUT OF SCOPE | 0 |  | none found |
 
-Row count by occupancy, checked to cover every row exactly once: occupied 8, searched, thin 6, not shown occupied 4, out of scope 7, not applicable 0; total 25.
+Row count by occupancy, checked to cover every row exactly once: occupied 8, searched, thin 7, not shown occupied 4, out of scope 7, not applicable 0; total 26.
 
 #### Route-by-site grid
 
 Y: the mechanism operates there. A dot: it does not. x: the site is a different disease. Columns are the sites in the order of the table above.
 
 ```
-route                              1234567890123456789012345
-margin_residual                    YYYYYYY.YYY.......xxxxxxx
-surgical_field_seeding             YYYYYYY..Y........xxxxxxx
-skip_and_in_transit                YYYYYYYYY.........xxxxxxx
-no_room_for_a_margin               .YYYYY..YYY.......xxxxxxx
-radioresistant_survivors           YYYYYYYYYYYY......xxxxxxx
-geographic_miss                    YYYYYYYYYYYY......xxxxxxx
-regrowth_during_delay              YYYYYYYYYYYY......xxxxxxx
-late_regrowth                      YYYYYYYYYYYYY.....xxxxxxx
-nerve_tracking                     .YYYYY..Y.........xxxxxxx
-blood_borne_before_treatment       ............YYYYYYxxxxxxx
-lymphatic_spread                   .......Y...Y......xxxxxxx
-seeded_from_recurrence             ...........YYYYYYYxxxxxxx
-anthracycline_insensitivity        .......Y...YYYYYYYxxxxxxx
-angiogenic_drive                   YYYYYYYYYYYYYYYYYYxxxxxxx
-immune_suppression                 YYYYYYYYYYYYYYYYYYxxxxxxx
-growth_signal_heterogeneity        YYYYYYYYYYYYYYYYYYxxxxxxx
-low_oxygen_metabolism              YYYYYYYYYYYYYYYYYYxxxxxxx
-grade_underestimated               YYYYY......YYYYYYYxxxxxxx
+route                              12345678901234567890123456
+margin_residual                    YYYYYYY.YYYY.......xxxxxxx
+surgical_field_seeding             YYYYYYY...Y........xxxxxxx
+skip_and_in_transit                YYYYYYYYYY.........xxxxxxx
+no_room_for_a_margin               .YYYYY..YYYY.......xxxxxxx
+radioresistant_survivors           YYYYYYYYYYYYY......xxxxxxx
+geographic_miss                    YYYYYYYYYYYYY......xxxxxxx
+regrowth_during_delay              YYYYYYYYYYYYY......xxxxxxx
+late_regrowth                      YYYYYYYYYYYYYY.....xxxxxxx
+nerve_tracking                     .YYYYY..YY.........xxxxxxx
+blood_borne_before_treatment       .............YYYYYYxxxxxxx
+lymphatic_spread                   .......Y....Y......xxxxxxx
+seeded_from_recurrence             ............YYYYYYYxxxxxxx
+anthracycline_insensitivity        .......Y....YYYYYYYxxxxxxx
+angiogenic_drive                   YYYYYYYYYYYYYYYYYYYxxxxxxx
+t_cell_suppression                 YYYYYYYYYYYYYYYYYYYxxxxxxx
+antigen_presentation_loss          YYYYYYYYYYYYYYYYYYYxxxxxxx
+activating_ligand_shedding         YYYYYYYYYYYYYYYYYYYxxxxxxx
+macrophage_polarisation            YYYYYYYYYYYYYYYYYYYxxxxxxx
+growth_signal_heterogeneity        YYYYYYYYYYYYYYYYYYYxxxxxxx
+low_oxygen_metabolism              YYYYYYYYYYYYYYYYYYYxxxxxxx
+grade_underestimated               YYYYY.......YYYYYYYxxxxxxx
 ```
 
 #### Languages searched
@@ -249,3 +277,212 @@ kept to carry them. After the removal the suite is 107 passed (the two base-engi
 a deep-learning library are not installed in this container and were not run).
 
 So a reader of this branch sees one disease analysed: this one.
+
+---
+
+## 2026-12-31. The closing work: the programme, the gates and the one open compartment
+
+Everything in this section is computed by `canine_dsp.soft_tissue.report.blocks()` and rewritten by
+`tools/soft_tissue_status.py`. Nothing in it is typed.
+
+<!-- answer:begin -->
+#### The quantity, and the threshold
+
+Closure means the probability that a compartment still holds live tumour after the programme is at or below **0.038**. the measured closed case is 0 of 49 dogs after an operation that took a margin on purpose (0/30 complete, 0/19 planned wide). Its Jeffreys posterior puts 95% of the mass below 0.038, so 0.038 is the tightest figure the evidence can call closed. Anything stricter would call the measured closed case open.
+
+#### What the recommended programme is
+
+**a planned wide excision with the bed read during the operation, full-course radiation, daily tablets, and a checkpoint antibody with a vessel vaccine and killer cells.** of 192 searched combinations of the local adjuvants and the systemic agents it is the one that passes the whole-course budget with room to spare, is not behind standard care at any point of the curve, and is best against spread, which is the compartment that does not close.
+
+| Element | Tier | What it is for | What is known |
+|---|---|---|---|
+| an operation planned on a diagnosis, with a wide margin | exists today | the local compartment | 30 mm of lateral margin and one fascial plane: 0 of 19 recurred at two years, and 0 of 30 after a complete excision; the narrowest margin on the slide was still under 1 mm in 7 of 19 |
+| reading the wound bed during the operation and taking more | exists today | the local compartment | residual was classified in 14 of 15 dogs; of the 10 with no signal none recurred beyond a year, and of the 5 with a signal 4 had tumour confirmed in the bed |
+| full-course radiation after the operation | exists today | the local compartment | pooled over six series, 90 of 429 dogs still progressed locally; grade makes almost no difference to that figure (26.7%, 20.7%, 27.3% across 272 dogs at nine centres) |
+| a low dose of an oral alkylator every day with an anti-inflammatory | exists today | the local compartment, cells seeded through the blood | time to local recurrence was prolonged against 55 matched controls, every one of whom recurred (p < .0001); at 28 days it measurably lowered regulatory T cells and the density of tumour vessels in 11 dogs of this group |
+| an antibody that releases the brake on T cells | exists today | the local compartment, the node and the lymphatics, cells seeded through the blood | randomised in PEOPLE in this exact histology and stage: disease-free hazard ratio 0.61, two-year disease-free survival 52% to 67%. A caninised antibody is licensed and its serious-event rate is 3 of 51 dogs; the one canine reading in this group is 1 response in 2 dogs of the undifferentiated type |
+| a vaccine against a protein on the tumour's own blood vessels | near-future | cells seeded through the blood | in 23 dogs with another tumour it raised one-year survival from 14% to 44% beside the anthracycline, with no systemic toxicity; its target is the vessel rather than the tumour type, and high vessel-growth signalling is measured in this group and goes with recurrence |
+| the dog's own or a donor's killer cells, given after focal radiation | near-future | cells seeded through the blood | 5 of 10 dogs with another tumour were free of metastasis at six months after focal radiation with cells into the tumour, against the roughly nine in ten that fail in that disease; a donor product has been infused safely in dogs after lymphodepletion |
+
+#### Both compartments, in every state
+
+| State | Local | Mark | Held in | Spread | Mark | Held in |
+|---|---|---|---|---|---|---|
+| grade I, mass in place, room for a margin | 0.001 | CLOSED | 100.0% | 0.024 | CLOSED | 73.9% |
+| grade I, mass in place, no room for a margin | 0.067 | PARTIALLY CLOSED | 18.4% | 0.024 | CLOSED | 73.5% |
+| grade I, scar after an earlier operation, room for a margin | 0.018 | CLOSED | 87.6% | 0.024 | CLOSED | 73.7% |
+| grade I, scar after an earlier operation, no room for a margin | 0.018 | CLOSED | 87.6% | 0.024 | CLOSED | 73.7% |
+| grade II, mass in place, room for a margin | 0.001 | CLOSED | 100.0% | 0.014 | CLOSED | 90.1% |
+| grade II, mass in place, no room for a margin | 0.067 | PARTIALLY CLOSED | 18.4% | 0.014 | CLOSED | 89.9% |
+| grade II, scar after an earlier operation, room for a margin | 0.018 | CLOSED | 87.6% | 0.014 | CLOSED | 89.7% |
+| grade II, scar after an earlier operation, no room for a margin | 0.018 | CLOSED | 87.6% | 0.014 | CLOSED | 89.7% |
+| grade III, mass in place, room for a margin | 0.001 | CLOSED | 100.0% | 0.090 | PARTIALLY CLOSED | 10.2% |
+| grade III, mass in place, no room for a margin | 0.070 | PARTIALLY CLOSED | 16.4% | 0.089 | PARTIALLY CLOSED | 10.6% |
+| grade III, scar after an earlier operation, room for a margin | 0.019 | CLOSED | 85.8% | 0.088 | PARTIALLY CLOSED | 9.8% |
+| grade III, scar after an earlier operation, no room for a margin | 0.019 | CLOSED | 85.8% | 0.088 | PARTIALLY CLOSED | 9.8% |
+
+The last column of each pair is the share of the swept space in which that verdict holds. It is a statement about the inputs, not about a dog, and it is never the verdict.
+
+#### The conjunction at the state that decides the answer
+
+At **grade III, mass in place, no room for a margin**, over 546 route-by-site cells: 220 partially closed, 46 not shown occupied, 133 not applicable, 147 out of scope.
+
+Row marks, each site exactly once: 15 partially closed, 4 not shown occupied, 7 out of scope.
+
+At the other end, **grade I, mass in place, room for a margin**: 128 closed, 92 partially closed, 46 not shown occupied, 133 not applicable, 147 out of scope; by row, 15 partially closed, 4 not shown occupied, 7 out of scope.
+
+Toxicity gate: the worst organ is **systemic inflammation** at 0.187 against a budget of 0.33, so the programme **passes**. It costs 22 anaesthetic or sedation episodes and its own treatment mortality is 2.6%.
+
+Net survival against standard care, point by point (the share is where the programme is ahead):
+
+| Day | Programme | Standard care | Difference | Ahead in |
+|---|---|---|---|---|
+| 30 | 0.950 | 0.928 | +0.021 | 83.1% |
+| 90 | 0.910 | 0.826 | +0.082 | 97.6% |
+| 180 | 0.858 | 0.710 | +0.144 | 98.7% |
+| 365 | 0.760 | 0.553 | +0.201 | 99.2% |
+| 730 | 0.598 | 0.391 | +0.203 | 99.4% |
+| 1095 | 0.436 | 0.276 | +0.160 | 99.6% |
+| 1825 | 0.171 | 0.104 | +0.065 | 99.7% |
+
+Behind standard care at: no point of the curve.
+
+#### The one thing that does not close
+
+**cells already seeded through the blood when the tumour is found, at grade III.** It starts at 7 of 17 dogs, 41% and the programme takes it to 0.089, against a threshold of 0.038; it is closed in 10.6% of the swept space. no agent with a measured or derivable effect on microscopic spread of THIS disease in dogs takes four dogs in ten down past four in a hundred. The anthracycline is measured at no gain twice in this group; the human meta-analysis that does show a gain is contradicted by those canine measurements and cannot overrule them; and the three agents that do move the figure are all transfers from another tumour.
+
+the route aimed at the lung, an inhaled cytokine, produced responses in visible lung deposits and was then randomised in dogs in exactly this adjuvant setting against a validated control: disease-free and overall survival came out statistically INFERIOR and the trial was halted for futility. That is a measurement against the axis, not an absence of one.
+
+The answer rests most on **the ratio each agent against spread carries** (45.0% of the variance). how the elements add: 20.9%; the spread rate at this grade: 38.9%; the ratio each agent against spread carries: 45.0%.
+
+Classes searched and left out, each for a stated scientific reason and none of them for lacking canine data:
+
+- **inhaled cytokine for the lung.** CONTRADICTED. The modality produced responses in visible lung deposits (1 complete, 1 partial, 5 stable of 18 dogs), and was then randomised in the adjuvant micrometastatic setting against a validated control: disease-free and overall survival were statistically INFERIOR and the trial was halted for futility. The negative is in the setting this line would use it in. (PMID 41209004, doi:10.3389/fimmu.2025.1672790; PMID 35680383, doi:10.1136/jitc-2022-004493).
+- **blocking the do-not-eat-me signal (CD47 and its receptor).** EVALUATED AND NOT PLACED IN THE PROGRAMME, for a stated reason that is NOT absent canine data. The dog's own CD47 axis is conserved in structure and in function, high-affinity receptor variants antagonise canine CD47 and make macrophages eat canine tumour cells, and in mice carrying canine tumour cells the agent worked alone and CURED 100 per cent when paired with an antibody against a surface marker of that tumour. Two things stop it being an element here, and neither is a missing dog trial. First, the cures needed that partner antibody, and this group has no shared surface marker for one to aim at, which is the same route (GROWTH_SIGNAL_HETEROGENEITY) that rules out single-signal drugs. Second, there is no outcome in any species in the ADJUVANT microscopic setting to calibrate an effect against, so an effect size here would be invented, and a new agent's assumed rate stays out of the catalogue. WHAT MAKES IT WORTH KEEPING ON THE RECORD: the macrophage arm of this programme is currently priced out by the budget, on systemic inflammation, and this agent's known limiting organ is the RED CELL, because red cells carry CD47 too. A second macrophage agent charging a different organ is exactly what that arm needs, so this is the most useful unworked candidate on this line rather than a rejected one. (PMID 27856424, doi:10.1158/2326-6066.CIR-16-0105).
+- **oncolytic virus.** NO EFFECT SIZE IS DERIVABLE IN ANY SPECIES for this setting. Ten dogs of this group received it into the tumour or after the operation with no detrimental effect and no efficacy endpoint at all, and the only regression data are in mice carrying a canine cell line of this group. An outcome calibration needs an outcome; there is none to calibrate against, in the dog or in people. (PMID 30060548, doi:10.3390/v10080398; PMID 22615950, doi:10.1371/journal.pone.0037239).
+- **a drug aimed at one growth signal.** DEFEATED BY A NAMED ESCAPE. Route GROWTH_SIGNAL_HETEROGENEITY: different signals are reported in different series and tissue types of this group and none in all of them, so an agent aimed at one cannot carry a closure that has to hold across the group. (PMID 41375061, doi:10.3390/cancers17233860; PMID 38936907, doi:10.21873/invivo.13620; PMID 36508875, doi:10.1016/j.neo.2022.100858).
+- **cytokines injected into the tumour.** IN THE CATALOGUE IN SPIRIT BUT NOT AS A CLOSER: both canine studies in this group are dose-finding with no efficacy endpoint, and their own authors expect the effect to be transient because counter-regulatory genes rose in parallel. Carried as evidence for the immune route, not as an element. (PMID 37014656, doi:10.1158/1078-0432.CCR-23-0006; PMID 35315197, doi:10.1111/vco.12813).
+
+#### Reported both ways: the grade, and the limb
+
+the grade is read on the tumour the operation removes anyway, so nothing waits on a test being ordered. The biopsy taken BEFORE the operation is a different matter: it matched the excision grade in 59% of dogs and read it too low in 29%, so no element is gated on it. a dog whose grade is misread must still be covered, and route GRADE_UNDERESTIMATED deletes every element the conditioned programme added, which is what that row tests.
+
+| State | Conditioned: local, spread | Uniform: local, spread |
+|---|---|---|
+| grade I, mass in place, room for a margin | 0.001, 0.118 | 0.000, 0.100 |
+| grade I, mass in place, no room for a margin | 0.041, 0.118 | 0.037, 0.100 |
+| grade I, scar after an earlier operation, room for a margin | 0.011, 0.119 | 0.010, 0.101 |
+| grade I, scar after an earlier operation, no room for a margin | 0.011, 0.119 | 0.010, 0.101 |
+| grade II, mass in place, room for a margin | 0.000, 0.010 | 0.000, 0.058 |
+| grade II, mass in place, no room for a margin | 0.037, 0.010 | 0.037, 0.059 |
+| grade II, scar after an earlier operation, room for a margin | 0.010, 0.010 | 0.010, 0.059 |
+| grade II, scar after an earlier operation, no room for a margin | 0.010, 0.010 | 0.010, 0.059 |
+| grade III, mass in place, room for a margin | 0.000, 0.066 | 0.000, 0.323 |
+| grade III, mass in place, no room for a margin | 0.039, 0.064 | 0.039, 0.324 |
+| grade III, scar after an earlier operation, room for a margin | 0.010, 0.066 | 0.010, 0.324 |
+| grade III, scar after an earlier operation, no room for a margin | 0.010, 0.066 | 0.010, 0.324 |
+
+the standing instruction rules out removing the eye, not a limb, and nobody has ruled on a limb, so both arms are scored and the choice is left where it belongs. removal takes the local compartment from 0.070 to 0.001, which is a real closure of the local routes, and moves survival at two years by +0.016. The reason the second number is small is that what is left at grade III is spread, which the limb does not carry: the same shape the bone line found, where the strongest possible local measure bought 134 days and the dogs died of spread.
+
+| Arm | Local | Spread | Alive at 1 year | Alive at 2 years | Treatment mortality |
+|---|---|---|---|---|---|
+| limb kept | 0.070 | 0.089 | 0.761 | 0.597 | 2.7% |
+| limb removed | 0.001 | 0.090 | 0.773 | 0.613 | 2.8% |
+
+#### How much of this rests on how the elements add
+
+one parameter. The 18 elements in this catalogue would need 153 pairwise interaction coefficients and not one of them is measured in this disease, so the whole question of how elements add is carried as a single exponent and swept end to end. One coefficient, swept end to end:
+
+| Additivity | Local | Closed | Spread | Closed |
+|---|---|---|---|---|
+| 0.0 | 0.096 | no | 0.142 | no |
+| 0.25 | 0.082 | no | 0.111 | no |
+| 0.5 | 0.068 | no | 0.086 | no |
+| 0.75 | 0.058 | no | 0.067 | no |
+| 1.0 | 0.047 | no | 0.053 | no |
+
+At the other thresholds: 0.020 local open, spread open; 0.038 local open, spread open; 0.050 local open, spread open; 0.100 local closed, spread closed.
+
+#### The horizon
+
+the published life expectancy at age 10 is 3.28 years (95% CI 3.25-3.31), so the last point of the curve, 1825 days, is already past what this dog is expected to live. Reporting a ten-year point would be reporting about a younger dog than the one in the base case. The curve is read at 30, 90, 180, 365, 730, 1095, 1825 days.
+<!-- answer:end -->
+
+### Six things changed in the model while this was being computed, each because an audit said so
+
+1. **The escape list was audited against the list of killing mechanisms, not against the literature
+   it was built from.** One dependency tag, "needs a working anti-tumour immune response", had been
+   standing for the T cell, the macrophage and the natural killer cell at once, with a single route
+   against all three. Those escapes run in OPPOSITE directions: losing class I defeats the T-cell arm
+   and is the very thing the killer cell kills for, while shedding the activating ligand defeats the
+   killer cell and leaves the T cell untouched. One tag was therefore deleting an element that the
+   route in fact helps. The tag is now four (T cell, killer cell, macrophage, host priming) and the
+   one route is now four: regulatory cells and checkpoint signalling, antigen-presentation loss,
+   activating-ligand shedding, and macrophage polarisation. `agents.effector_audit()` checks that
+   every killing mechanism in the catalogue has at least one route against it, and the suite fails if
+   one does not.
+
+2. **A site label was holding two barrier classes.** "Along a limb nerve toward plexus, root and
+   spinal canal" was one row covering a GEOMETRIC barrier inside the limb, where an operation or a
+   radiation field can be put around the nerve, and the body's OWN barrier at the root and in the
+   canal, which a blood-delivered agent does not cross. Scored as one row it took the canal's
+   argument, so an operation, radiation, heat, electrodes, beads and light all read as not reaching a
+   nerve inside the limb, which they do. Split into two rows, the limb half behaves and the root half
+   came out **OPEN**: radiation was the only element reaching it, so any route defeating radiation
+   left it bare. `sites.bundling_audit()` now declares every row single or bundled, with a reason for
+   each bundle that is still one row, and the suite fails on a row that is neither.
+
+3. **The open row closed to PARTIAL by looking up the proxy instead of the concept.** "Can a drug
+   reach a tumour behind the blood-nerve barrier" has an operational definition: a lesion that takes
+   up gadolinium is a lesion whose barrier is open, because gadolinium is a small water-soluble
+   molecule that does not cross an intact one. In 18 dogs with a confirmed nerve-sheath tumour of the
+   plexus, 9 of them reaching into the vertebral canal, EVERY tumour enhanced. So the oral alkylator
+   reaches that compartment; 8 of the 18 enhanced only minimally, so the access is carried for a
+   small molecule only and explicitly NOT for the checkpoint antibody, which is some 300 times the
+   mass of the contrast agent. An operation at the root exists too, and is now in the catalogue with
+   its measured 13 of 28 recurrence and the negative beside it: no variable in that series was
+   associated with recurrence, the extent of the approach included.
+
+4. **A figure from a human trial was graded as measured in dogs.** The grade string says "measured in
+   this entity in dogs"; three figures carried it while their source was a human trial, the checkpoint
+   antibody's own effect size among them, which is load-bearing. They are now TRANSFER with a stated
+   direction (0.61 is a floor for the canine hazard ratio, because these tumours are described as
+   immune deserts in the dog). `evidence.audit_grades()` raises on any cross-species figure graded as
+   measured or carrying no direction.
+
+5. **The audit was run in REVERSE as well, and found five routes set against no way of killing.**
+   A route whose defeats list is empty either describes the state of the disease or is an escape that
+   was filed and never set against any treatment. Five were undeclared: two that describe the state
+   (how fast the tumour builds its blood supply, and where the disease already sits on the day it is
+   found) and three that act through WHICH BASELINE a cell is scored against rather than by deleting
+   an element (residual at the margin, which switches a dog from the 0-of-49 endpoint to the 15-of-22
+   one and is the largest single difference any input makes; spread along the lymphatics, which moves
+   the cell to the node baseline; and seeding from a recurrence, which compounds whatever the local
+   compartment reached). All five are now declared with their mechanism, and `effector_audit()`
+   raises on one that is not. The stratum check is separate: grade is a stratum on this line, and the
+   route that tests a misread grade IS set against real elements, the ones the conditioned programme
+   adds.
+
+6. **A class the catalogue lacked was found and recorded, and it is the most useful unworked
+   candidate on this line.** Blocking the do-not-eat-me signal, CD47 and its receptor: the dog's own
+   axis is conserved in structure and function, high-affinity receptor variants antagonise canine
+   CD47 and make macrophages eat canine tumour cells, and in mice carrying canine tumour cells the
+   agent worked alone and cured 100 per cent of them when paired with an antibody against a surface
+   marker of that tumour. It is NOT placed in the programme, and not for want of canine data: the
+   cures needed that partner antibody and this group has no shared surface marker to aim one at,
+   which is the same route that rules out single-signal drugs, and there is no outcome in any
+   species in the adjuvant microscopic setting to calibrate an effect against. What makes it worth
+   keeping: the macrophage arm of this programme is priced out by the budget on systemic
+   inflammation, and this agent's limiting organ is the RED CELL, because red cells carry CD47 too.
+   A second macrophage agent charging a different organ is exactly what that arm needs.
+
+### What was searched, and in which languages
+
+Languages: English, Japanese, Chinese, Korean, Italian, German and French. The Italian and Japanese
+searches paid: the macrophage-phenotype series across 85 tumours of this group is Italian, and the
+tissue-type immune work is Japanese and Italian.
+
+Axes: drug class and mechanism, delivery (electric pulses into the bed, beads in the bed, light and
+heat, inhaled into the lung, into the tumour, and the blood-nerve barrier), dose and schedule (192
+combinations, a probit on log dose for every reduced dose, the thermal-dose comparison), and
+engineered constructs (the vessel vaccine, the killer-cell product).
