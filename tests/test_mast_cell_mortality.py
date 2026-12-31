@@ -1,6 +1,8 @@
 """The net-survival gate: that it is computed, that it bites, and that the faults it found stay fixed."""
 
 import math
+import os
+import pathlib
 
 import pytest
 
@@ -152,3 +154,18 @@ def test_the_mixture_is_exactly_the_average_of_the_two_states():
         closure.RESPONSE_STATE = "mixture"
         closure._SCALE_CACHE.pop("s", None)
     assert responding * share == pytest.approx(blended)
+
+
+def test_the_flow_page_is_exactly_what_the_code_generates():
+    """The page is built by importing the package, so a drifted page is a failing test and not a stale report.
+
+    Two lines in this repository have published a page that contradicted their own code, and in both cases
+    generating the page FROM the code is what exposed it.
+    """
+    import subprocess
+    import sys
+    root = pathlib.Path(__file__).resolve().parents[1]
+    r = subprocess.run([sys.executable, str(root / "tools" / "mast_cell_flow.py"), "--out", str(root / "out"),
+                        "--check"], capture_output=True, text=True,
+                       env={**os.environ, "PYTHONPATH": str(root / "src")})
+    assert r.returncode == 0, r.stdout + r.stderr

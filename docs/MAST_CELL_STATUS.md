@@ -365,4 +365,7 @@ the prior over which kind of dog is in front of you, and the verdict is given fo
   metabolic dependency. The last of these matters more after MC.6 than before: with every response-derived drug
   out of the programme on mortality grounds, a dependency the cell cannot engineer around is the obvious place to
   look for the systemic kill the line still lacks.
-- The flow page generated from the code, with a byte-for-byte reproduction test, and the artifact.
+- ~~The flow page generated from the code~~ **DONE, MC.9.** `tools/mast_cell_flow.py` imports the package and
+  calls its own functions for every figure; `--check` reproduces `out/mast_cell_flow.html` byte for byte and a
+  test runs it. Artifact: https://claude.ai/artifact/5m8VPsN45ULchMfVqMFmeE (republish that page, never a
+  second one).
