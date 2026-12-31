@@ -789,6 +789,8 @@ def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 60
     last_dose = float(max(brake_end, chl_end, act_end, chk_end, vac_end))
     relapsed = np.zeros(n, bool)
     died_out_on = np.full(n, -1.0)
+    vis_zero_on = np.full(n, -1.0)
+    inv_zero_on = np.full(n, -1.0)
     for t in range(HORIZON):
         if t < BLOCK_DAYS:
             base = block_rate
@@ -824,6 +826,12 @@ def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 60
         total = visible + invisible
         newly = (total == 0) & (died_out_on < 0)
         died_out_on[newly] = t
+        # PER CLONE, added 2026-12-31 when Wes redefined "closed": a route is closed only if the
+        # cells AT THAT ROUTE reach zero inside a course the dog survives, so each route must be
+        # scored against the clone that carries it, not against the pair.
+        for pop, arr in ((visible, vis_zero_on), (invisible, inv_zero_on)):
+            z = (pop == 0) & (arr < 0)
+            arr[z] = t
         relapsed |= (total >= death) | ((t >= 200) & (total >= 1e9))
         np.minimum(visible, death, out=visible)
         np.minimum(invisible, death, out=invisible)
@@ -844,7 +852,18 @@ def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 60
             "share_of_its_cleared_dogs_reaching_zero_before_the_last_dose":
                 (round(float((died_out_on[c] < last_dose).mean()), 4) if c.any() else None),
         }
+    def _clone(arr):
+        ok = (arr >= 0) & ~relapsed
+        return {
+            "reaches_zero_inside_the_course": round(
+                float(((arr >= 0) & (arr < last_dose) & ~relapsed).mean()), 4),
+            "reaches_zero_at_all": round(float(ok.mean()), 4),
+            "median_day": round(float(np.median(arr[ok])), 1) if ok.any() else None,
+        }
+
     return {
+        "by_clone": {"vaccine_visible": _clone(vis_zero_on),
+                     "vaccine_invisible": _clone(inv_zero_on)},
         "by_growth_stratum": by_stratum,
         "last_dose_day": last_dose,
         "cleared_share": round(float(cleared.mean()), 4),

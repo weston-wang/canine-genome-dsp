@@ -5404,3 +5404,46 @@ still hit less hard in absolute terms, and the slowest stratum still clears leas
 tension with a bar asking how long the dog lives; the new bar asks whether the disease is gone, and a
 smaller burden needs fewer logs removed. Early detection is a net help under this bar, and not a free
 one, because the model carries both effects.
+
+### Closed now means zero: the route count is superseded (2026-12-31)
+
+Wes: *"to me they should be the same thing, because if a therapy doesnt kill enough is a therapy that
+didnt work right?"* A route is closed only if the cells at that route reach zero inside a course the
+dog survives. Rate-beats-growth closes nothing. **This line is affected more than its last report
+suggested.** Recount in `hsa_closed_means_zero`.
+
+**Zero cells are closed unconditionally.** Of the 143 cells previously marked CLOSED:
+
+- **83** rest on closers whose kill appears in the extinction model — the vaccine arms, the checkpoint
+  lever, the induction block, the operation. The clone carrying them reaches zero inside the course in
+  0.632 of dogs and the dog survives this programme in 0.898, so those cells are closed in **0.568** of
+  dogs, **0.775** on the pessimistic persistence reading.
+- **60 cannot be graded against the new definition at all**, because their closers have no depth of
+  kill anywhere in this line: lomustine and temozolomide (routes 4, 8, 12b, 14), losartan (routes 6,
+  15) and the kinase pair. They are not closed under it.
+
+The old matrix was not lying: its own output declares the two gates it applies (reach, and kill
+against growth at that site) and lists the clear-and-stop requirement among the gates it does **not**
+apply. The matrix never claimed extinction; every quotation of its headline did.
+
+**The structural finding matters more than the count.** The two layers credit almost disjoint sets of
+agents. The matrix closes cells with lomustine, temozolomide and losartan; the extinction model
+carries the brake, the macrophage activator, the vaccine and the checkpoint lever. The macrophage
+activator — the largest single kill in the extinction model — appears as a closer in the matrix **zero
+times**. That was already on record as "the two layers cannot audit each other". Under the new
+definition it stops being an audit inconvenience and becomes the finding.
+
+**Why the 60 are open, kept as a note under an open route rather than as a kind of closure.** Applying
+the mammary test — count the agents credited at the site, treat the count as the ceiling on the kill
+sum, compare with the requirement — these are **not deep enough**, not unreachable. All three agents
+reach their sites; reach was the matrix's first gate and they passed it. None has a depth. So the work
+is a derivation per agent, not a search for a new one.
+
+**The bone cell, read first as asked.** Under the new definition route 16 at mineralised bone is **not
+a closure at all**, which is clearer than the partial mark it carried. Its three closers — a
+bone-seeking agent, palliative radiotherapy and anti-RANKL — are mitigations of the skeletal event,
+not kills of tumour cells at bone. A fracture prevented is not a cell removed. The tumour cells at bone
+are not a separate problem: already on record, a bone micrometastasis is cleared by the systemic
+programme in the same share of the space as a liver or lung one, so bone's cells sit with the 83 at
+0.568 and bone's event row is a mitigation inside the survival calculation. The partial mark was right
+for a reason this definition sharpens rather than overturns.
