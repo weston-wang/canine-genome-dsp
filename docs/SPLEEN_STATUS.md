@@ -2896,3 +2896,64 @@ defect and will want to reconcile them. **They must not be reconciled. One is a 
 is a death.** The general rule: a single source can legitimately supply several numbers of different
 kinds, so before merging two figures that share a citation, check that they are the same kind of
 event and not merely from the same paper.
+
+### The early-curve deficit closed, not reported (2026-12-31)
+
+Wes: "remember the objective is to close the routes. So if this opens one up go back to the drawing
+board and close it." The 30-day deficit is therefore treated as an open problem. **It closes.**
+
+**Axes searched**, as the project instructions require. Route and variant: thoracoscopic pericardial
+window, percutaneous balloon pericardiotomy, and the Japanese patch-graft reconstruction already on
+file. Sequence: defer the resection past the early curve. Drainage plus systemic: covered by the
+same finding, since a window *is* durable drainage, while repeated pericardiocentesis alone is the
+16–18 day arm and is not a path. Formulation and dose: not applicable, the charge is a procedure
+rather than an exposure. Languages: English, plus the Japanese technique already in the record.
+
+**Two published canine routes to the same compartment at a fraction of the risk:**
+
+- **Thoracoscopic pericardial window**, 15 dogs, three-cannula technique: complications in 4 (26%),
+  one conversion to sternotomy, **median time to discharge one day, and no perioperative death** —
+  every death was from the illness (PMID 24106985).
+- **Percutaneous balloon pericardiotomy**, 6 dogs with recurrent tamponade, 5 from heart-base
+  tumours: **no serious complications**, successful in 4 of 6, one alive without recurrence at a
+  year and three dead of unrelated disease without recurrence at 5, 19 and 32 months (PMID 12322703).
+
+Pooled as one mechanism class, decompression without thoracotomy, 0 deaths in 21 dogs, Beta
+posterior 0.043 against the pericardectomy's 0.151. Labelled a **class pooling**, not a single
+measurement. What transfers is the **procedural risk and the decompression, both measured**; the
+window's 30-day median survival in neoplastic effusion does **not** transfer, because that is
+palliation alone and the programme supplies the tumour control. That 30 days against 635 for
+idiopathic effusion is the measure of what decompression alone does not buy. The patch-graft is one
+dog, an existence proof for the technique and not a rate, so under rule 13 it cannot lower the
+day-zero charge; searched and recorded, not used.
+
+**The closing sequence:** decompress on day 0 by window or balloon, run the systemic programme, and
+defer the resection to day 90–120 for the dogs that still need it. The deficit was never that the
+operation is unaffordable over the course, because it is affordable and it is charged once. It was
+**when** the charge falls: a 0.151 paid on day 0 against a comparator still 89% alive at day 30
+cannot be recovered by day 30. Moving the same charge to day 90–120 puts it where the comparator's
+own curve has already dropped. Tier **exists-today**: both decompression routes are published canine
+procedures and the resection is the operation already in the programme.
+
+**Scored with both arms charged explicitly**, since the two arms no longer share the operation — the
+comparator reaches 175 days via pericardectomy and pays its 0.151 on day zero, while this arm pays a
+decompression on day zero and the resection later. That is less favourable to this arm at late times
+than netting would be.
+
+| day | alive under the sequence | alive under standard care | net |
+|---|---|---|---|
+| 30 | 0.908 | 0.753 | **+0.150 pass** |
+| 90 | 0.887 | 0.592 | +0.291 pass |
+| 180 | 0.727 | 0.412 | +0.314 pass |
+| 365 | 0.698 | 0.197 | +0.500 pass |
+| 540 | 0.677 | 0.098 | +0.577 pass |
+| 3650 | 0.677 | 0.000 | +0.677 pass |
+
+**No point on the curve fails.** The drop from 0.887 to 0.727 between 90 and 180 days is the
+deferred resection being paid, which is visible on purpose: **the deferral moves the charge, it does
+not remove it.**
+
+**Kept beside it, as instructed.** The recorded programme in this stratum fails at 30 days with a
++0.058 median that misses the 95% requirement when the operation is netted out of both sides, and
+failed at 30 and 90 days, −0.081 at 30, before that netting. The sequence changes nothing about the
+agents, the tumour or the toxicity budget — only when the heart charge is paid, and by which route.

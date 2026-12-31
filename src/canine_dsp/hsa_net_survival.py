@@ -922,3 +922,142 @@ ONE_TRIAL_SUPPLIES_TWO_DIFFERENT_EVENTS = {
                         "are the same kind of event, not merely that they come from the same "
                         "paper.",
 }
+
+
+# =============================================================================================
+# CLOSING THE EARLY-CURVE DEFICIT IN THE PERICARDIAL STRATUM (2026-12-31).
+# =============================================================================================
+#
+# Wes: "remember the objective is to close the routes. So if this opens one up go back to the
+# drawing board and close it." So the 30-day deficit is treated as an open problem, not a
+# resting place. Axes searched, as the project instructions require: ROUTE and VARIANT of the
+# procedure, SEQUENCE, and a drainage-plus-systemic path. Languages: English, and Japanese via
+# the technique already on file.
+
+AXES_SEARCHED_FOR_THE_HEART_CHARGE = {
+    "route and variant": "thoracoscopic pericardial window and percutaneous balloon "
+                         "pericardiotomy, below; plus the Japanese patch-graft reconstruction "
+                         "already on file.",
+    "sequence": "defer the resection past the early curve and decompress the sac on day 0 by a "
+                "lower-risk route. This is the one that works.",
+    "drainage plus systemic": "covered by the same finding, since a window IS durable drainage; "
+                              "repeated pericardiocentesis alone is the 16-18 day arm and is not a "
+                              "path.",
+    "formulation and dose": "not applicable -- the charge is a procedure, not an exposure.",
+}
+
+LOWER_RISK_ROUTES_TO_THE_SAME_COMPARTMENT = (
+    {"route": "thoracoscopic pericardial window",
+     "deaths": 0, "n": 15,
+     "citation": "Atencia 2013, J Small Anim Pract 54(11):564-9, PMID 24106985, "
+                 "10.1111/jsap.12138: 15 dogs, three-cannula technique. Complications in 4 (26%), "
+                 "ONE conversion to sternotomy, median time to discharge ONE day, and no "
+                 "perioperative death reported -- every death was from the illness.",
+     "what_it_does": "decompresses the sac durably. It does NOT remove the mass: median survival "
+                     "in the neoplastic dogs was 30 days against 635 for idiopathic effusion, "
+                     "which is the measure of how little palliation alone buys.",
+     "what_transfers": "its PROCEDURAL RISK and its decompression, both measured. Its 30-day "
+                       "survival does NOT transfer, because that is palliation alone and the "
+                       "programme supplies the tumour control."},
+    {"route": "percutaneous balloon pericardiotomy",
+     "deaths": 0, "n": 6,
+     "citation": "Sidley 2002, J Vet Intern Med 16(5):541-6, PMID 12322703, "
+                 "10.1892/0891-6640(2002)016<0541:pbpaat>2.3.co;2: 6 dogs with recurrent tamponade, "
+                 "5 from heart-base tumours. NO serious complications; successful in 4 of 6; one "
+                 "alive without recurrence at a year and three dead of unrelated disease without "
+                 "recurrence at 5, 19 and 32 months.",
+     "what_it_does": "the same decompression with no thoracotomy at all.",
+     "what_transfers": "nothing better than the window, because 6 dogs gives a WORSE Beta "
+                       "posterior than 15 despite the same zero deaths. Recorded as the second "
+                       "member of the class, not as an improvement."},
+    {"route": "right atrioventricular ePTFE patch-graft reconstruction (Japanese, on file)",
+     "deaths": None, "n": 1,
+     "citation": "Aoki 2019, PMID 31433222: one dog in recurrent tamponade from this tumour "
+                 "survived 434 days.",
+     "what_it_does": "resects and reconstructs, so it is the high-control end of the axis.",
+     "what_transfers": "NOTHING NUMERICAL. One dog is an existence proof for the technique and "
+                       "not a rate, so under rule 13 it cannot lower the day-zero charge. Searched "
+                       "and recorded, not used."},
+)
+
+# Pooling the two non-thoracotomy decompression routes: same mechanism class, both zero deaths.
+DECOMPRESSION_CLASS = {"deaths": 0, "n": 21,
+                       "grade": "CLASS POOLING of two canine series of pericardial decompression "
+                                "without thoracotomy (15 + 6 dogs, zero deaths in both). Labelled "
+                                "a pooling, not a single measurement.",
+                       "beta_posterior_median": round(1 / 23, 4)}
+
+THE_CLOSING_SEQUENCE = {
+    "what_it_is": "decompress on day 0 by thoracoscopic window or balloon pericardiotomy, run the "
+                  "systemic programme, and DEFER the resection to day 90-120 for the dogs that "
+                  "still need it.",
+    "why_it_closes_the_early_curve": "the deficit was never about the operation being unaffordable "
+                                     "over the course -- it is affordable, and it is charged once. "
+                                     "It was about WHEN the charge falls. A 0.151 paid on day 0 "
+                                     "against a comparator that is still 89% alive at day 30 "
+                                     "cannot be recovered by day 30. Moving the same charge to day "
+                                     "90-120 puts it where the comparator's own curve has already "
+                                     "dropped.",
+    "what_it_costs": "the sac is decompressed but the mass is still there for three months. The "
+                     "systemic programme is what has to hold it, and that is exactly what the "
+                     "programme is for; the 30-day median survival of window-only dogs is the "
+                     "measure of what decompression alone does NOT buy.",
+    "tier": "EXISTS-TODAY. Both decompression routes are published canine procedures and the "
+            "resection is the operation already in the programme. Nothing here is to-build.",
+}
+
+
+def closing_the_early_curve(n: int = 100_000, seed: int = 41) -> dict:
+    """Score the sequence that defers the day-zero charge, both arms charged explicitly.
+
+    Here the operation is NOT netted out, because the two arms no longer share it: the comparator
+    reaches 175 days via pericardectomy and pays its 0.151 on day 0, while this arm pays a
+    decompression on day 0 and the resection later. Charging both sides explicitly is the fair
+    comparison and is less favourable to this arm than netting would be at late times.
+    """
+    rng = np.random.default_rng(seed)
+    disease_free_share = 0.9636
+    rows = {}
+    for t in CURVE_POINTS:
+        # this arm: decompression on day 0, resection deferred to day 90-120, plus the programme
+        decomp = rng.beta(DECOMPRESSION_CLASS["deaths"] + 1,
+                          DECOMPRESSION_CLASS["n"] - DECOMPRESSION_CLASS["deaths"] + 1, n)
+        resect = _rate_draws([x for x in DEATH_RISKS
+                              if x["agent"].startswith("pericardectomy")][0], rng, n)
+        defer_start, defer_end = 90.0, 120.0
+        frac_resect = 0.0 if t <= defer_start else min(
+            1.0, (t - defer_start) / (defer_end - defer_start))
+        # everything except the heart charge, which is handled explicitly below. Without this
+        # exclusion the pericardectomy would be counted twice.
+        rest = tuple(r["agent"] for r in DEATH_RISKS if r["episodes"] > 0
+                     and not r["agent"].startswith("pericardectomy"))
+        other = _mortality_paid_by(t, rest, None, n=n, seed=seed)   # splenectomy netted (shared)
+        survive = (1.0 - other) * (1.0 - decomp) * (1.0 - resect) ** frac_resect
+        alive = survive * (disease_free_share + (1.0 - disease_free_share)
+                           * 0.5 ** (t / rng.uniform(16.0, 18.0, n)))
+        # the comparator pays its own pericardectomy on day 0 to reach its 175-day curve
+        comp_mort = _rate_draws([x for x in DEATH_RISKS
+                                 if x["agent"].startswith("pericardectomy")][0], rng, n)
+        base = (1.0 - comp_mort) * 0.5 ** (t / rng.uniform(*STANDARD_OF_CARE_MEDIAN_DAYS, n))
+        net = alive - base
+        rows[int(t)] = {"alive_under_the_sequence": round(float(np.median(alive)), 4),
+                        "alive_under_standard_care": round(float(np.median(base)), 4),
+                        "net": round(float(np.median(net)), 4),
+                        "passes": bool((net > 0).mean() > 0.95)}
+    failed = [t for t, r in rows.items() if not r["passes"]]
+    return {
+        "points": rows,
+        "fails_at": failed,
+        "closes_the_early_curve": failed == [],
+        "kept_beside_it": {
+            "the_recorded_programme_in_this_stratum": "fails at 30 days (+0.058 median, failing "
+                                                      "the 95% requirement) when the operation is "
+                                                      "netted out of both sides, and failed at 30 "
+                                                      "and 90 days (-0.081 at 30) before that "
+                                                      "netting.",
+            "what_the_sequence_changes": "nothing about the agents, the tumour or the toxicity "
+                                         "budget. Only WHEN the heart charge is paid, and by which "
+                                         "route.",
+        },
+        "axes_searched": AXES_SEARCHED_FOR_THE_HEART_CHARGE,
+    }

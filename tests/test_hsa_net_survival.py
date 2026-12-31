@@ -258,3 +258,62 @@ def test_the_near_miss_is_recorded_on_its_own_and_says_not_to_reconcile():
     assert "35384462" in d["the_trial"]
     assert "MUST NOT" in d["why_a_future_reader_is_likely_to_make_it"]
     assert "same kind of event" in d["the_general_rule"]
+
+
+def test_the_lower_risk_routes_are_real_canine_procedures_with_denominators():
+    for r in ns.LOWER_RISK_ROUTES_TO_THE_SAME_COMPARTMENT:
+        assert r["citation"] and r["what_it_does"] and r["what_transfers"]
+    window = ns.LOWER_RISK_ROUTES_TO_THE_SAME_COMPARTMENT[0]
+    assert (window["deaths"], window["n"]) == (0, 15) and "24106985" in window["citation"]
+    balloon = ns.LOWER_RISK_ROUTES_TO_THE_SAME_COMPARTMENT[1]
+    assert (balloon["deaths"], balloon["n"]) == (0, 6) and "12322703" in balloon["citation"]
+
+
+def test_the_patch_graft_is_searched_and_explicitly_not_used_as_a_rate():
+    graft = [r for r in ns.LOWER_RISK_ROUTES_TO_THE_SAME_COMPARTMENT if r["n"] == 1][0]
+    assert "NOTHING NUMERICAL" in graft["what_transfers"]
+    assert "rule 13" in graft["what_transfers"]
+
+
+def test_the_window_survival_figure_is_not_transferred_only_its_risk():
+    window = ns.LOWER_RISK_ROUTES_TO_THE_SAME_COMPARTMENT[0]
+    assert "30-day survival does NOT transfer" in window["what_transfers"]
+    assert "30 days against 635" in window["what_it_does"]
+
+
+def test_the_decompression_class_is_labelled_a_pooling():
+    d = ns.DECOMPRESSION_CLASS
+    assert (d["deaths"], d["n"]) == (0, 21)
+    assert "CLASS POOLING" in d["grade"]
+    assert d["beta_posterior_median"] == round(1 / 23, 4)
+
+
+def test_the_deferred_sequence_closes_the_whole_curve():
+    r = ns.closing_the_early_curve()
+    assert r["fails_at"] == []
+    assert r["closes_the_early_curve"]
+    assert r["points"][30]["net"] > 0.1          # was -0.081, then +0.058 failing the 95% test
+    assert r["points"][540]["net"] > 0.5
+
+
+def test_the_deferral_moves_the_charge_rather_than_removing_it():
+    """Visible in the curve: alive drops between 90 and 180 days as the resection is paid."""
+    p = ns.closing_the_early_curve()["points"]
+    assert p[180]["alive_under_the_sequence"] < p[90]["alive_under_the_sequence"] - 0.1
+    assert "Only WHEN the heart charge is paid" in ns.THE_CLOSING_SEQUENCE[
+        "why_it_closes_the_early_curve"] or "WHEN the heart charge is paid" in \
+        ns.closing_the_early_curve()["kept_beside_it"]["what_the_sequence_changes"]
+
+
+def test_the_failing_result_is_kept_beside_the_closing_one():
+    k = ns.closing_the_early_curve()["kept_beside_it"]
+    assert "-0.081" in k["the_recorded_programme_in_this_stratum"]
+    assert "nothing about the agents" in k["what_the_sequence_changes"].lower()
+
+
+def test_the_axes_searched_are_recorded_and_the_sequence_is_the_one_that_works():
+    a = ns.closing_the_early_curve()["axes_searched"]
+    assert set(a) == {"route and variant", "sequence", "drainage plus systemic",
+                      "formulation and dose"}
+    assert "This is the one that works" in a["sequence"]
+    assert ns.THE_CLOSING_SEQUENCE["tier"].startswith("EXISTS-TODAY")
