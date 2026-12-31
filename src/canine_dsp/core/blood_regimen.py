@@ -187,6 +187,33 @@ class PrevalenceSense(Enum):
     NOT_A_PREVALENCE = "related figures that may not be read as a share of dogs carrying it"
 
 
+class Effect(Enum):
+    """WHAT KIND OF THING AN AGENT'S EFFECT IS, which is not the same question as how big it is.
+
+    Three kinds, and conflating them is a defect two other lines have now reported from opposite
+    directions -- one converted a one-off delay into a continuous kill and over-stated an agent
+    elevenfold on a ten-year horizon; another set a measured cure fraction to zero because no curve
+    would fit nine dogs.
+
+    RATE                a kill per day while the agent is being given. Most drugs.
+    ONE_OFF_CLEARANCE   a single event with a MEASURED probability of clearing the compartment it
+                        acts on. A tissue-matched graft replacing the marrow is the only agent in
+                        this catalogue with a measured result at the ten-year end of the question,
+                        and it is not a rate: either the donor marrow takes and holds, or it does
+                        not. Forcing it into a per-day kill would either discard the measurement or
+                        invent a rate to match it.
+    CONDITIONING        no therapeutic kill of its own; it exists to let another agent work.
+                        Whole-body irradiation in this disease's own canine series is conditioning
+                        for the graft, and crediting it with a per-day kill of its own -- in brain
+                        tissue, for ten years, from a single exposure -- is exactly the conversion
+                        the other line found. Its ACCESS is still recorded, because a photon has no
+                        barrier, and its TOXICITY is still charged wherever the beam lands.
+    """
+    RATE = "a kill per day while it is given"
+    ONE_OFF_CLEARANCE = "one event with a measured probability of clearing the compartment"
+    CONDITIONING = "no kill of its own; it lets another agent work"
+
+
 class Presence(Enum):
     CERTAIN = "present in every patient, or a state any cell can enter: must be closed outright"
     PER_DIVISION = "arises by mutation: reachable when enough divisions have happened"
@@ -303,6 +330,8 @@ class Agent:
     division_gated: bool = True
     antigen_targets: frozenset = frozenset()
     vulnerable_to: frozenset = frozenset()     # tags that defeat it outright
+    effect: "Effect" = Effect.RATE
+    clearance_key: str = ""     # ONE_OFF_CLEARANCE only: measured share of dogs cleared
     retains: Mapping = field(default_factory=dict)   # Tag -> ledger key: fraction of kill KEPT
     resists_axis_independence: bool = False
     sources: tuple = ()
@@ -369,6 +398,8 @@ class Agent:
                 f"agent {self.key!r} has no stated access to {compartment.name}. An absent figure "
                 "is not zero and is not full access; state it, with a source, or state zero with a "
                 "reason.")
+        if self.effect is not Effect.RATE:
+            return 0.0           # a one-off clearance and a conditioning agent have no rate
         return get(self.potency[stratum]) * get(self.access[compartment]) * get(self.duty)
 
     def kill_against(self, route, get: Callable[[str], float], stratum: Stratum,

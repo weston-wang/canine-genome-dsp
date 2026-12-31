@@ -339,6 +339,8 @@ ESCAPES = (
            "against the disease goes with it. One of eight healthy dogs did not keep the graft "
            "long term after radio-antibody conditioning.",
            sources=("PMID 22134165", "PMID 35789057"),
+           prevalence_keys=("graft_not_sustained",),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            rate_model=RateModel.HOST_PROBABILITY, host_probability_key="graft_not_sustained",
            confers=frozenset({Tag.DONOR_IMMUNITY_LOST})),
     # ---- the EFFECTOR is blunted although the blast still carries the antigen -----------------

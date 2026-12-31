@@ -8,7 +8,7 @@ from canine_dsp import blood_catalogue as C
 from canine_dsp import blood_escapes as E
 from canine_dsp import blood_routes as R
 from canine_dsp.blood_ledger import LEDGER
-from canine_dsp.core.blood_regimen import Compartment, Regimen, Stratum
+from canine_dsp.core.blood_regimen import Compartment, Effect, Regimen, Stratum
 
 
 def test_every_cell_of_the_table_carries_exactly_one_of_the_four_answers():
@@ -34,7 +34,8 @@ def test_a_compartment_no_agent_reaches_is_not_called_open_or_closed():
 
 
 def test_an_open_cell_names_the_dog_it_is_open_in_and_how_often_that_dog_occurs():
-    a = R.answer(R.EVERYTHING, Stratum.B_ALL, Compartment.SYSTEMIC)
+    # the spinal fluid, because the body is now answered by replacement rather than by a margin
+    a = R.answer(R.EVERYTHING, Stratum.B_ALL, Compartment.CSF)
     assert a["answer"] == R.OPEN
     assert a["paid for"], "an open cell must name the mechanisms the dog pays for"
     assert 0.0 < a["share of dogs"] <= 1.0
@@ -82,7 +83,7 @@ def test_the_course_length_is_declared_provisional_and_is_not_a_literal_in_the_c
     e = LEDGER._entries["course_days_provisional"]
     assert "PROVISIONAL" in e.statement
     assert "toxicity" in e.statement
-    assert R.answer(R.EVERYTHING, Stratum.B_ALL, Compartment.SYSTEMIC)["course allowed"] == \
+    assert R.answer(R.EVERYTHING, Stratum.B_ALL, Compartment.CSF)["course allowed"] == \
         LEDGER.for_a_verdict("course_days_provisional")
 
 
@@ -121,6 +122,13 @@ def test_every_agents_consumed_kill_is_the_recorded_one_through_the_stated_trans
         displayed = C.displayed_antigens(stratum)
         for agent in C.CATALOGUE:
             if not agent.applies_in(stratum):
+                continue
+            if agent.effect is not Effect.RATE:
+                # a one-off clearance and a conditioning agent have no rate at all, which is the
+                # whole point of the distinction; assert that rather than recomputing one
+                for compartment in agent.access:
+                    assert Regimen("one", (agent,)).kill_against(
+                        frozenset(), stratum, compartment, get, displayed) == 0.0
                 continue
             for compartment, access_key in agent.access.items():
                 one = Regimen("one agent", (agent,))

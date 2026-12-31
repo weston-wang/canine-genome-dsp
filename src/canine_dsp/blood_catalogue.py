@@ -30,7 +30,8 @@ stated scientific reason and never for the absence of canine data -- `EXCLUDED` 
 from __future__ import annotations
 
 from .blood_escapes import B_LINEAGE_ANTIGENS, MYELOID_ANTIGENS, T_LINEAGE_ANTIGENS
-from .core.blood_regimen import (Agent, Axis, Compartment, Delivery, Layer, ModelDefect, Stratum,
+from .core.blood_regimen import (
+    Effect,Agent, Axis, Compartment, Delivery, Layer, ModelDefect, Stratum,
                                  Tag, Tier)
 
 B, T, M, U = Stratum.B_ALL, Stratum.T_ALL, Stratum.AML, Stratum.AUL
@@ -154,10 +155,23 @@ Tag.ASPARAGINE_FROM_STROMA: "kill_fraction_kept_against_a_partial_escape",
     Agent("allogeneic_graft", "graft from a tissue-matched donor", Axis.IMMUNE_EFFECTOR,
           Tier.EXISTS_TODAY, Delivery.CELL_INFUSION, _p(BAR),
           {SYS: "access_marrow_donor_occupancy"}, FULL_TIME, division_gated=False,
-          vulnerable_to=frozenset({Tag.MISMATCHED_SET_DELETED, Tag.DONOR_IMMUNITY_LOST,
-                                   Tag.IMMUNOSUPPRESSED_EFFECTOR}),
+          effect=Effect.ONE_OFF_CLEARANCE,
+          clearance_key="graft_clears_the_marrow_in_first_remission",
+          # NOT vulnerable to the unshared tissue-type set being deleted. That escape is a fact
+          # about a HALF-MATCHED graft, where the donor's T cells are aimed mainly at the set the
+          # donor does not share, and the blasts delete exactly that set. A graft from a
+          # tissue-matched LITTERMATE has no unshared set to delete, so the escape cannot operate
+          # against this agent -- it is the reason not to use a half-matched donor, which is a
+          # finding about a class of agent rather than a defeat of this one. It was being charged
+          # here because the tag was wired by name rather than by procedure.
+          vulnerable_to=frozenset({Tag.DONOR_IMMUNITY_LOST}),
           retains={Tag.CLASS_TWO_DOWN: "kill_fraction_kept_against_a_partial_escape",
-                   Tag.CLASS_ONE_LOST: "kill_fraction_kept_against_a_partial_escape"},
+                   Tag.CLASS_ONE_LOST: "kill_fraction_kept_against_a_partial_escape",
+                   # The eight-of-nine result was measured WITH these drugs running, so they cannot
+                   # be abolishing the effect that figure records. A measured outcome bounds the
+                   # escapes that were operating when it was measured.
+                   Tag.IMMUNOSUPPRESSED_EFFECTOR:
+                       "graft_effect_kept_under_its_protective_drugs"},
           sources=("PMID 35789057", "PMID 25875671"),
           note="The only agent in the whole catalogue with a measured canine result at the "
                "ten-year end of the question: of nine dogs grafted in first remission and "
@@ -174,6 +188,7 @@ Tag.ASPARAGINE_FROM_STROMA: "kill_fraction_kept_against_a_partial_escape",
           {SYS: "access_systemic", CSF: "access_radiation_no_barrier",
            BRAIN: "access_radiation_no_barrier", EYE_A: "access_radiation_no_barrier",
            EYE_P: "access_radiation_no_barrier"}, FULL_TIME, division_gated=False,
+          effect=Effect.CONDITIONING,
           retains={
                    # radioresistance shifts the dose-response curve; it does not flatten it
                    Tag.LOW_LET_RESISTANCE: "kill_fraction_kept_against_a_partial_escape",
@@ -194,6 +209,7 @@ Tag.P53_BLOCK: "p53_kill_kept_dogs"},
           {SYS: "access_systemic"}, FULL_TIME, division_gated=False,
           antigen_targets=frozenset({"CD45"}),
           resists_axis_independence=True,
+          retains={Tag.P53_BLOCK: "p53_kill_kept_dogs"},
           sources=("PMID 12070043", "PMID 15316362", "PMID 22134165"),
           note="THE STRONGEST DOG DATA ON THIS LINE, and a measured dose-response with a "
                "threshold: stable engraftment in every evaluable dog at 1.4 to 2.1 mCi/kg of the "
@@ -272,6 +288,8 @@ Tag.P53_BLOCK: "p53_kill_kept_dogs"},
           Tier.NEAR_FUTURE, Delivery.INTRAVITREAL, _p(BAR),
           {EYE_P: "access_eye_by_injection"}, "duty_intravitreal_weekly",
           vulnerable_to=frozenset({Tag.FOLATE_PATHWAY}),
+          retains={  # An antifolate IS handled by efflux transporters.
+                   Tag.EFFLUX_PUMP: "efflux_kill_kept_dogs"},
           sources=("PMID 20464643", "PMID 34211136", "PMID 32397978", "PMID 36963600"),
           note="THE EYE HAS TO CLOSE BY THERAPY: removing the eye is off the table on every line in "
                "this project, so either a treatment reaches it or the site stays open. This is the "

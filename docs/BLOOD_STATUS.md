@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 124 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 126 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 50 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -585,3 +585,69 @@ The search is bounded by occupiability rather than by a step count: a mechanism 
 than the one-in-a-hundred floor allows cannot be a dog the programme is designed for, and cost only
 rises as a set grows, so the search stops there. Without that bound it walks the whole lattice to
 prove a negative.
+
+## B.9 Three kinds of treatment effect, and the body closes by replacement (2026-12-31)
+
+An agent's effect was a per-day kill whatever kind of thing it actually was. Two other lines
+reported the consequence from opposite directions on the same morning: one converted a one-off
+progression delay into a continuous kill and over-stated an agent elevenfold on a ten-year horizon;
+another set a measured cure fraction to zero because no curve would fit nine dogs. New field
+`Effect`, three values:
+
+- **RATE** — a kill per day while the agent is given. Most drugs.
+- **ONE_OFF_CLEARANCE** — one event with a measured probability of clearing the compartment. A graft
+  from a tissue-matched littermate is the only agent in this catalogue with a measured result at the
+  ten-year end of the question, and it is not a rate: either the donor marrow takes and holds, or it
+  does not. Forcing it into a per-day kill would either discard the measurement or invent a rate.
+- **CONDITIONING** — no therapeutic kill of its own; it exists to let another agent work. Whole-body
+  irradiation in this disease's own canine series is conditioning for the graft. Its ACCESS is still
+  recorded, because a photon has no barrier, and its TOXICITY is still charged wherever the beam
+  lands.
+
+**The route table changes shape.** The body is now answered by **CLEARED BY REPLACING THE
+COMPARTMENT, 8 of 9 dogs measured** (PubMed, [DOI](https://doi.org/10.1111/vco.12820) PMID 35789057:
+of nine dogs grafted in first remission, one died of its disease and eight lived past four years;
+every dog that lived past two years lived past four). The remaining problem is entirely the
+sanctuary sites — spinal fluid open at one mechanism in about one dog in three, brain tissue and the
+front of the eye with **no therapeutic agent reaching them at all**, the back of the eye open on one
+agent. That matches this disease's own recorded canine sanctuary relapse, which was in the olfactory
+bulb and the cord with a tumour-free marrow.
+
+**This is not yet a verdict.** The graft's own series carries 2 transplant-related deaths in 15, and
+nothing is reported as closing until it is also survivable. The toxicity and net-survival gates are
+the next module.
+
+### Three figures that were in the model and were never read
+
+Each was found by grepping for fields that only the validator reads — a check another line
+recommended after the same fault there — and each had been standing in for a maximal assumption:
+
+1. **The graft was defeated in every dog** by three escapes charged unconditionally, which
+   contradicted the measured result sitting beside them: eight of nine dogs cannot live past four
+   years if the graft fails in all of them. **A measured outcome bounds the escapes that were
+   operating when it was measured.** The drugs given to prevent graft disease were running in those
+   nine dogs, so they cannot be abolishing the effect that figure records; they are now a retained
+   fraction of one, which is not optimism but a refusal to charge a cost twice.
+2. **A figure for graft failure was already in the ledger and the escape never pointed at it.**
+   Seven of eight dogs held long-term donor chimerism, so one in eight is the rate; the escape was
+   charged to every dog. The duplicate entry written before noticing was removed rather than kept.
+3. **A half-matched graft's escape was charged against a matched one.** Deleting the unshared
+   tissue-type set is a fact about a HALF-matched graft, where the donor's T cells are aimed mainly
+   at the set the donor does not share. A littermate graft has no unshared set to delete. The tag
+   had been wired by name rather than by procedure. That escape is the reason not to use a
+   half-matched donor — a finding about a class of agent, not a defeat of this one.
+
+### The effector audit run in a third direction
+
+Another line closed two brain cells with a checkpoint antibody acting through T cells, against the
+precise escapes defined by losing what a T cell can read: citation, number and toxicity all sound,
+only the pairing wrong. Both a mechanism-by-mechanism and an escape-by-escape audit pass that. Run
+closure by closure here, testing the OUTCOME rather than the wiring — because an escape can defeat an
+agent through its tag, through its position on a serial pathway, or by removing the antigen, and only
+the first is visible in the agent's own vulnerability set — it found two genuine gaps and four pairs
+that need a stated reason. The reasons are in `tests/test_blood_effectors.py` and the test fails on
+any pair that has neither a defeat nor a reason. The two gaps: the targeted radio-antibody kills by
+the same ionising damage as the beam and now carries the same p53 dependence, and an antifolate is
+handled by efflux transporters and now carries that. One apparent gap was not one — the kinase
+inhibitor is defeated by a drug-site mutation and by a downstream bypass through its POSITION on a
+serial pathway rather than through a tag, which the outcome test sees and a wiring test would not.

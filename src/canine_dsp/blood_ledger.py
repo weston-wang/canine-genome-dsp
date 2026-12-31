@@ -693,6 +693,42 @@ convention(
     "made. What radiation does NOT escape is its toxicity, which is charged in the whole-course "
     "budget wherever the beam lands.",
     role=Role.ACCESS)
+transferred(
+    "graft_clears_the_marrow_in_first_remission", (8, 9), "share of dogs", Role.RESPONSE,
+    Species.DOG, Disease.NODAL_B,
+    "dogs grafted from a tissue-matched littermate while in first remission, after 2 x 4 Gy",
+    "PMID 35789057",
+    "Of nine dogs grafted in first remission and followed, one died of its disease and EIGHT LIVED "
+    "PAST FOUR YEARS; every dog that lived past two years lived past four. Transplant-related "
+    "deaths were 2 of 15 over the whole series and BOTH were dogs NOT in remission at transplant.",
+    Direction.EQUAL,
+    "THE ONLY MEASURED RESULT IN THIS PROJECT AT THE TEN-YEAR END OF THE QUESTION, and it must not "
+    "be discarded because nine dogs are too few to fit a curve to -- another line set a measured "
+    "cure fraction to zero for exactly that reason and then predicted 78 per cent recurrence "
+    "against 76 of 350 observed. The transfer is from canine nodal B-cell disease. The MECHANISM is "
+    "replacement of the marrow compartment by donor haematopoiesis, which is if anything better "
+    "matched to a marrow-and-blood disease than to a nodal one, so the direction is at worst equal "
+    "and arguably favourable. What does NOT transfer is the brain: replacement is not access, and "
+    "the brain's resident scavenger cell is self-renewing rather than marrow-derived.",
+    qualifier="Nine dogs. The one failure died OF ITS DISEASE, so it is a failure of this very "
+              "endpoint and not an unrelated death.",
+    lo=0.52, hi=0.998, spread=Spread.UNCERTAIN_CENTRE)
+transferred(
+    "graft_effect_kept_under_its_protective_drugs", 1.0, "fraction of effect kept", Role.KILL,
+    Species.DOG, Disease.NODAL_B,
+    "the same nine dogs grafted in first remission, all of them on immunosuppression",
+    "PMID 35789057",
+    "The eight-of-nine result was obtained WITH the drugs given to prevent graft disease running, "
+    "not without them.",
+    Direction.FLOOR,
+    "A FLOOR OF ONE, which is to say the escape takes nothing away from the figure this line uses, "
+    "because the figure was measured while the escape was operating. This is not optimism about "
+    "immunosuppression; it is refusing to charge a cost twice. Any programme that lengthens or "
+    "intensifies immunosuppression beyond that protocol must re-derive this, and the haploidentical "
+    "series is the warning -- six months of double immunosuppression, 12 of 17 alive past thirty "
+    "days.",
+    qualifier="The effect and the escape were measured together, so they cannot be separated; what "
+              "is stated is that the published result already includes it.")
 convention(
     "dog_type_floor", 0.01, "share of dogs",
     "How common a combination of standing resistance mechanisms has to be before a programme is "

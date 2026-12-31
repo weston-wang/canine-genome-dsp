@@ -41,13 +41,15 @@ from . import blood_escapes as E
 from .blood_escapes import maximal_routes
 from .blood_growth import reported_bar
 from .blood_ledger import LEDGER
-from .core.blood_regimen import Compartment, MissingAccess, Regimen, Stratum, Tier
+from .core.blood_regimen import (Compartment, Effect, MissingAccess, Regimen, Stratum,
+                                 Tier)
 
+REPLACED = "CLEARED BY REPLACING THE COMPARTMENT"
 CLOSED = "CLOSED"            # driven to nothing inside the course
 HOLDS = "HOLDS"              # margin positive but too slow to clear inside the course
 OPEN = "OPEN"                # margin zero or negative
 NO_AGENT = "NO AGENT REACHES THIS COMPARTMENT"
-ANSWERS = (CLOSED, HOLDS, OPEN, NO_AGENT)
+ANSWERS = (CLOSED, REPLACED, HOLDS, OPEN, NO_AGENT)
 
 
 def _burden(stratum: Stratum, mode: str) -> float:
@@ -200,6 +202,40 @@ def worst_occupiable_route_with(get, regimen: Regimen, stratum: Stratum, compart
         share >= floor, math.log(burden) / margin if margin > 0 else math.inf)
 
 
+def _clears_by_replacement(regimen: Regimen, stratum: Stratum, compartment: Compartment,
+                           mode: str, get) -> Optional[dict]:
+    """A compartment can be cleared by REPLACING it rather than by killing into it, and this
+    catalogue holds one agent that does: a graft from a tissue-matched littermate, with the only
+    measured canine result at the ten-year end of the question behind it. That is not a rate, so it
+    is answered here before any margin is computed, and it is reported as what it is -- the share of
+    dogs it cleared, and the named failure in the dogs it did not.
+
+    Scoped to the compartment the graft actually replaces. There is no brain key, because
+    replacement is not access and the brain's resident scavenger cell is self-renewing rather than
+    marrow-derived; that is the same argument that caught a leukaemia figure travelling into another
+    line's brain row on a lineage argument it did not license."""
+    burden = _burden(stratum, mode)
+    costs = E.escape_costs(stratum, burden, mode)
+    free = frozenset(e for e in E.ESCAPES
+                     if stratum in e.strata and costs.get(e.key) == 0.0)
+    displayed = C.displayed_antigens(stratum)
+    for a in regimen.agents:
+        if a.effect is not Effect.ONE_OFF_CLEARANCE or compartment not in a.access:
+            continue
+        if a.defeated_by(free, stratum, displayed) is not None:
+            continue              # defeated in every dog, so it clears nothing
+        share = get(a.clearance_key)
+        e = LEDGER._entries[a.clearance_key]
+        return {"answer": REPLACED, "agent": a.key, "share of dogs cleared": share,
+                "measured as": "%d of %d" % (e.k, e.n), "source": e.source,
+                "failures": e.n - e.k,
+                "why": "%s clears this compartment in %d of %d dogs measured; the %d that did not, "
+                       "%s. That failure is a named route the rest of the programme has to cover, "
+                       "not a residual probability."
+                       % (a.name, e.k, e.n, e.n - e.k, "died of the disease")}
+    return None
+
+
 def answer(regimen: Regimen, stratum: Stratum, compartment: Compartment,
            course_days: Optional[float] = None, mode: str = "conservative",
            q: float = 1.0) -> dict:
@@ -217,7 +253,10 @@ def answer(regimen: Regimen, stratum: Stratum, compartment: Compartment,
     get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
     if course_days is None:
         course_days = get("course_days_provisional")
-    if not any(compartment in a.access for a in regimen.agents):
+    replacement = _clears_by_replacement(regimen, stratum, compartment, mode, get)
+    if replacement is not None:
+        return replacement
+    if not any(compartment in a.access and a.effect is Effect.RATE for a in regimen.agents):
         return {"answer": NO_AGENT, "why": "no agent in this programme has a stated access figure "
                                            "for this compartment"}
     w = worst_occupiable_route(regimen, stratum, compartment, course_days, mode, q)
