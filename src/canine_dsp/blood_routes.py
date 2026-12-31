@@ -71,119 +71,111 @@ class WorstRoute:
     days_to_clear: float
 
 
-def _defeat_map(regimen: Regimen, stratum: Stratum, compartment: Compartment, costs: dict,
-                displayed) -> tuple:
-    """For each agent reaching this compartment: the escapes that can take its kill away, with the
-    ones present in every dog already applied. Returns (always defeated, {agent: {escape keys}})."""
-    free = tuple(e for e in E.ESCAPES
-                 if stratum in e.strata and costs.get(e.key) == 0.0)
-    priced = tuple(e for e in E.ESCAPES
-                   if stratum in e.strata and 0.0 < costs.get(e.key, math.inf) < math.inf)
-    here = [a for a in regimen.agents if compartment in a.access]
-    always, by_agent = [], {}
-    for a in here:
-        if a.defeated_by(frozenset(free), stratum, displayed):
-            always.append(a.key)
-            continue
-        by_agent[a.key] = frozenset(
-            e.key for e in priced
-            if a.defeated_by(frozenset(free) | {e}, stratum, displayed))
-    return tuple(sorted(always)), by_agent, free, priced
-
-
-def _cheapest_cover(targets: frozenset, by_agent: dict, costs: dict) -> Optional[tuple]:
-    """Exact minimum-cost set of escapes that defeats every agent in `targets`, by Dijkstra over
-    the bitmask of agents still standing. None where some agent in `targets` cannot be defeated by
-    any escape at all -- which is itself an answer, and a strong one."""
-    order = sorted(targets)
-    if any(not by_agent.get(k) for k in order):
-        return None
-    index = {k: 1 << n for n, k in enumerate(order)}
-    full = (1 << len(order)) - 1
-    reach = {}
-    for e_key, cost in costs.items():
-        if not (0.0 < cost < math.inf):
-            continue
-        mask = 0
-        for k in order:
-            if e_key in by_agent[k]:
-                mask |= index[k]
-        if mask:
-            reach[e_key] = (mask, cost)
-    best = {0: (0.0, ())}
-    heap = [(0.0, 0, ())]
-    while heap:
-        cost, mask, chosen = heapq.heappop(heap)
-        if cost > best.get(mask, (math.inf,))[0]:
-            continue
-        if mask == full:
-            return chosen, cost
-        for e_key, (m, c) in reach.items():
-            if m & ~mask == 0:
-                continue
-            nm, nc = mask | m, cost + c
-            if nc < best.get(nm, (math.inf,))[0]:
-                best[nm] = (nc, chosen + (e_key,))
-                heapq.heappush(heap, (nc, nm, chosen + (e_key,)))
-    return None
+def _escapes_that_touch(regimen: Regimen, stratum: Stratum, costs: dict) -> tuple:
+    """The escapes that change this programme's kill at all, split into the ones every dog carries
+    and the ones a dog pays for. An escape touching no agent in the programme cannot make a route
+    worse and is left out of the search."""
+    tags = set()
+    for a in regimen.agents:
+        tags |= set(a.vulnerable_to) | set(a.retains)
+    here = [e for e in E.ESCAPES if stratum in e.strata and (e.confers & tags)]
+    free = tuple(e for e in here if costs.get(e.key) == 0.0)
+    priced = tuple(sorted((e for e in here if 0.0 < costs.get(e.key, math.inf) < math.inf),
+                          key=lambda e: costs[e.key]))
+    # escapes that remove an antigen touch an agent without conferring a tag it names
+    extra = [e for e in E.ESCAPES
+             if stratum in e.strata and e.removes_antigens and e not in here
+             and any(a.antigen_targets & e.removes_antigens for a in regimen.agents)]
+    free += tuple(e for e in extra if costs.get(e.key) == 0.0)
+    priced = tuple(sorted(priced + tuple(e for e in extra
+                                         if 0.0 < costs.get(e.key, math.inf) < math.inf),
+                          key=lambda e: costs[e.key]))
+    return free, priced
 
 
 def worst_occupiable_route(regimen: Regimen, stratum: Stratum, compartment: Compartment,
-                           course_days: float, mode: str = "conservative",
-                           q: float = 1.0) -> Optional[WorstRoute]:
-    """THE COMMONEST DOG IN WHICH THIS PROGRAMME FAILS AT THIS SITE, found as a minimum-cost cover
-    rather than by enumerating routes.
+                           course_days: Optional[float] = None, mode: str = "conservative",
+                           q: float = 1.0, acquired: bool = True):
+    get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
+    if course_days is None:
+        course_days = get("course_days_provisional")
+    return worst_occupiable_route_with(get, regimen, stratum, compartment, mode, q, course_days,
+                                       acquired)
+
+
+def worst_occupiable_route_with(get, regimen: Regimen, stratum: Stratum, compartment: Compartment,
+                                mode: str = "conservative", q: float = 1.0,
+                                course_days: Optional[float] = None, acquired: bool = True,
+                                budget: Optional[int] = None):
+    """THE COMMONEST DOG IN WHICH THIS PROGRAMME FAILS AT THIS SITE, found as a cheapest-first
+    search rather than by enumerating routes.
 
     Why a search and not a list. A route is a set of resistance mechanisms; this disease has
-    twenty-six whose prevalence is known or class-assumed, so there are sixty-seven million sets,
-    and the two enumerations tried before this did not finish. More to the point, a list answers the
+    twenty-six whose prevalence is known or class-assumed, so there are sixty-seven million sets and
+    the two enumerations tried before this did not finish. More to the point a list answers the
     wrong question. What decides a site is whether a dog common enough to design for can carry
-    enough mechanisms to leave the programme too weak, so the quantity wanted is the CHEAPEST such
-    dog, where a mechanism's cost is minus the log of the share of dogs carrying it. That is a
-    weighted set cover, it is solved exactly here, and its answer is reportable: a named set of
-    mechanisms, the agents that still work in that dog, and how often such a dog occurs.
-    """
-    get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
+    enough mechanisms to leave the programme too weak, so the quantity wanted is THE CHEAPEST SUCH
+    DOG, where a mechanism costs minus the log of the share of dogs carrying it.
+
+    Why cheapest-first and not a set cover. The first version of this searched for the cheapest set
+    of mechanisms that DEFEATED every agent outright, which only works while every mechanism either
+    abolishes an agent's kill or leaves it untouched. Once the mechanisms that merely REDUCE a kill
+    were wired as reductions -- a pump lowers the concentration, it does not remove the target --
+    a set cover could no longer express the question, and it answered that an anthracycline could
+    never be stopped. Reductions compound, so the real question is the cheapest set of mechanisms
+    whose combined effect leaves the programme at or below the growth bar. Cost is additive and
+    adding a mechanism never raises the kill, so a best-first search over sets by cost returns the
+    cheapest qualifying set exactly, and in practice visits few of them."""
     bar = reported_bar(stratum)
     burden = _burden(stratum, mode)
     floor = get("dog_type_floor")
-    costs = E.escape_costs(stratum, burden, mode)
+    if course_days is None:
+        course_days = get("course_days_provisional")
+    if budget is None:
+        budget = int(get("route_sets_searched_at_most"))
+    costs = E.escape_costs(stratum, burden, mode, acquired)
     displayed = C.displayed_antigens(stratum)
-    always, by_agent, free, _priced = _defeat_map(regimen, stratum, compartment, costs, displayed)
-    if not by_agent:                      # nothing survives even the mechanisms every dog carries
-        return WorstRoute(stratum, compartment, tuple(sorted(e.key for e in free)), (), (),
-                          0.0, -bar, 1.0, True, math.inf)
+    here = tuple(a for a in regimen.agents if compartment in a.access)
+    if not here:
+        return None
+    sub = Regimen(regimen.name, here, regimen.doses)
+    free, priced = _escapes_that_touch(sub, stratum, costs)
+    free_set = frozenset(free)
 
-    def kill_of(keys) -> float:
-        sub = Regimen(regimen.name, tuple(C.BY_KEY[k] for k in keys), regimen.doses)
-        return sub.kill_against(frozenset(free), stratum, compartment, get, displayed, q=q)
+    def kill_and_survivors(extra) -> tuple:
+        route = free_set | frozenset(extra)
+        alive = tuple(a.key for a in here if not a.defeated_by(route, stratum, displayed))
+        return sub.kill_against(route, stratum, compartment, get, displayed, q=q), alive, route
 
-    standing_keys = sorted(by_agent)
-    singles = {k: kill_of((k,)) for k in standing_keys}
-    weakest = min(singles.values()) if singles else 1.0
-    most = max(1, min(len(standing_keys), int(1.0 / weakest) + 1)) if weakest > 0 else len(standing_keys)
     best = None
-    for size in range(0, most + 1):
-        for keep in combinations(standing_keys, size):
-            if kill_of(keep) > 1.0:                      # this many survivors already clears it
+    seen = {frozenset()}
+    tick = 0
+    heap = [(0.0, 0, tick, ())]
+    visited = 0
+    while heap and visited < budget:
+        cost, nxt, _t, chosen = heapq.heappop(heap)
+        visited += 1
+        multiple, alive, route = kill_and_survivors(chosen)
+        if multiple <= 1.0:                       # at or below the growth bar: the site is not cleared
+            best = (cost, chosen, multiple, alive, route)
+            break
+        for j in range(nxt, len(priced)):
+            e = priced[j]
+            key = frozenset(chosen + (e,))
+            if key in seen:
                 continue
-            cover = _cheapest_cover(frozenset(standing_keys) - set(keep), by_agent, costs)
-            if cover is None:
-                continue
-            chosen, cost = cover
-            share = math.exp(-cost)
-            if best is None or share > best[0]:
-                best = (share, chosen, keep)
+            seen.add(key)
+            tick += 1
+            heapq.heappush(heap, (cost + costs[e.key], j + 1, tick, chosen + (e,)))
     if best is None:
-        return None                      # no dog, however rare, is left too weak to clear the site
-    share, chosen, keep = best
-    multiple = kill_of(keep)
+        return None                      # no dog, however rare, is left at or below the bar
+    cost, chosen, multiple, alive, route = best
+    share = math.exp(-cost)
     margin = bar * multiple - bar
     return WorstRoute(
-        stratum, compartment,
-        tuple(sorted([e.key for e in free] + list(chosen))), tuple(sorted(chosen)),
-        tuple(sorted(keep)), multiple, margin, share, share >= floor,
-        math.log(burden) / margin if margin > 0 else math.inf)
+        stratum, compartment, tuple(sorted(e.key for e in route)),
+        tuple(sorted(e.key for e in chosen)), tuple(sorted(alive)), multiple, margin, share,
+        share >= floor, math.log(burden) / margin if margin > 0 else math.inf)
 
 
 @dataclass(frozen=True)

@@ -160,6 +160,21 @@ class Taxon(Enum):
     SANCTUARY = "a place the treatment does not reach"
 
 
+class Reach(Enum):
+    """HOW MUCH OF THE TUMOUR carries a standing escape -- which is a different question from how
+    many DOGS carry it, and the third quantity this line has found sharing a field with another.
+
+    `Presence.CERTAIN` was bundling "every blast in this dog has it" with "some blasts in every dog
+    have it". The difference decides whether a mechanism can stop a RESPONSE. A pre-leukaemic clone
+    that survives chemotherapy, a quiescent stem cell and a blast sheltering against marrow stroma
+    are all present in essentially every dog, and none of them prevents the bulk of the tumour going
+    out of sight; they are why the disease comes back. Charging them against a response made the
+    model say the four-drug backbone cannot produce a remission in half of dogs, against a measured
+    twelve of twenty-one."""
+    WHOLE_TUMOUR = "a property of the blasts in this dog"
+    SUBPOPULATION = "present in every tumour, but only in part of it"
+
+
 class PrevalenceSense(Enum):
     """What an escape's prevalence keys MEAN. A key is decoration until this says otherwise, which
     is deliberate: on this line the keys sat unread for the whole of stage one, and two of them say
@@ -236,6 +251,7 @@ class Escape:
     sources: tuple = ()
     rate_model: RateModel = RateModel.NONE
     host_probability_key: str = ""
+    reach: "Reach" = Reach.WHOLE_TUMOUR
     prevalence_keys: tuple = ()
     prevalence_sense: "PrevalenceSense" = PrevalenceSense.NOT_A_PREVALENCE
     related_figures: tuple = ()      # figures about this escape that are NOT its prevalence

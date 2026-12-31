@@ -136,13 +136,18 @@ def test_every_tag_an_agent_fears_is_a_tag_some_escape_confers():
 
 
 def test_the_effector_side_escapes_reach_the_agents_they_blunt():
-    """The audit's whole point: an antibody can fail with its antigen fully displayed."""
+    """The audit's whole point: an antibody can fail with its antigen fully displayed.
+
+    REACHING an agent is what this tests, not abolishing it. Each of these four brakes removes ONE
+    of an effector's arms and leaves the others -- an antibody that cannot fix complement still
+    recruits a killer cell and still gets the blast eaten -- so they are wired as reductions. The
+    test asks that the escape reaches the agent at all, by either route, because the fault it
+    guards against is an escape reaching no agent."""
     antibody = C.BY_KEY["anti_cd20_antibody"]
-    assert Tag.COMPLEMENT_BRAKE in antibody.vulnerable_to
-    assert Tag.DO_NOT_EAT_ME in antibody.vulnerable_to
     killer = C.BY_KEY["nk_cells"]
-    assert Tag.NK_INHIBITION in killer.vulnerable_to
-    assert Tag.ACTIVATING_LIGAND_SHED in killer.vulnerable_to
+    for agent, tag in ((antibody, Tag.COMPLEMENT_BRAKE), (antibody, Tag.DO_NOT_EAT_ME),
+                       (killer, Tag.NK_INHIBITION), (killer, Tag.ACTIVATING_LIGAND_SHED)):
+        assert tag in agent.vulnerable_to or tag in agent.retains, (agent.key, tag)
 
 
 def test_an_agent_cannot_both_be_defeated_by_a_tag_and_keep_a_fraction_under_it():

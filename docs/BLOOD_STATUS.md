@@ -20,8 +20,8 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 110 | `src/canine_dsp/blood_ledger.py` |
-| of which measured in dogs with this disease | 49 | |
+| numbers, each with its population, source and direction | 123 | `src/canine_dsp/blood_ledger.py` |
+| of which measured in dogs with this disease | 50 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
 | clones a programme must kill, worst burden, per lineage | 20 | computed, not listed |
@@ -414,3 +414,113 @@ above. Entering the killing threshold as a kill made the conservative reading of
 intravitreal duty cycle come out *longer* than its central reading — a caveat that made the
 programme look better, which is how the mapping was found to be wrong. `Role.THRESHOLD` now exists
 with the opposite flattery direction.
+
+## B.6 The dog level is not the cell level (2026-12-31, commit b5f0da4)
+
+The first route table read **every site open in every lineage for every programme**. That is the
+signature of a corner, not of a disease, and following it back found three faults.
+
+**A standing escape was charged to every dog.** A standing mechanism is a fact about the dog: its
+disease either carries it or it does not, and the measured figure is a share of DOGS. A
+per-division escape is a fact about a cell inside one dog, with a mutation rate and a number of
+divisions behind it. The enumeration multiplied the two kinds together and charged every standing
+mechanism as present, which asks a programme to work in a dog carrying all twenty-six at once: **one
+dog in 1.7 billion**. Both of this project's recorded corner lessons say that is not a state
+anything occupies.
+
+**Prevalence keys sat unread for the whole of stage one, and two of them said the opposite of their
+escape.** B02 is "nucleoside transporter ABSENT" and its key is the share of dogs whose blasts still
+HAVE the transporter (0.83), so the escape's prevalence is 0.17. Three more keys on B25 are about
+how many canine cases cannot be typed at all, which is a real figure and not a prevalence of a
+lineage switch. `PrevalenceSense` (AS_GIVEN / COMPLEMENT / NOT_A_PREVALENCE) now defaults to
+NOT_A_PREVALENCE, so a key is decoration until its sense is declared.
+
+**Twenty of the thirty-three standing escapes have no count behind them,** and an unmeasured
+prevalence swept to one is not neutral, it is maximal. Each now carries a class assumption derived
+from the measured prevalences of its own taxon at the highest of them (activation defects 0.37,
+microenvironment 0.60, immune evasion 0.72).
+
+**The escape list bundles properties of the dog with properties of the agent.** "Infused cells do
+not last", "the graft is not sustained" and "the graft is held down by the drug given to protect it"
+are things the programme brings with it. They are correctly charged in every dog and they are not
+dimensions of a dog type.
+
+**The route search is a cheapest-first search, not an enumeration.** Twenty-six priced mechanisms is
+sixty-seven million sets and neither enumeration attempt finished. The question a verdict needs is
+not which sets occur but **which is the commonest dog in which a given programme fails**: price each
+mechanism at minus the log of the share of dogs carrying it, and find the cheapest set whose
+combined effect leaves the programme at or below the growth bar. Its answer is reportable — a named
+set of mechanisms, the agents that still work in that dog, and how often such a dog occurs.
+
+Closure is now three-valued: **CLOSED** (driven below one cell inside the course), **HOLDS** (margin
+positive but too slow) and **OPEN**. That follows from B.3's own cross-check — a ten-year remission
+here allows below one surviving cell, so a margin that merely exceeds the growth rate is not a cure.
+
+## B.7 Calibrated against this disease's own response rates (2026-12-31)
+
+`src/canine_dsp/blood_calibration.py`, `tests/test_blood_calibration.py`.
+
+Read conservatively at every input at once, the model said the four-drug backbone **fails in every
+dog**. That backbone measured twelve complete remissions in twenty-one dogs. A model whose
+conservative reading predicts none of them has read conservatism past what the data allow, which is
+the fault another line reported the same morning: an input that runs against the programme is not
+questioned as hard as one that flatters it. Seven measured rates in this disease were turned into
+tests the model passes or fails, each read as the **exact binomial interval** on its own count,
+because twelve of twenty-one is consistent with anything from a third to four fifths.
+
+Four faults came out of it, every one of them an unmeasured quantity charged at its maximum:
+
+1. **A response is not a cleared site, and the model was computing clearance.** A complete remission
+   is the bulk of the tumour driven out of sight; a resistant subclone of a few thousand cells does
+   not prevent it. The bulk and the whole tumour are now separate populations, and the calibration
+   uses the bulk.
+2. **`Presence.CERTAIN` bundled "every blast in this dog has it" with "some blasts in every dog have
+   it".** A pre-leukaemic clone, a quiescent stem cell and a blast sheltering against marrow stroma
+   are present in essentially every dog and stop no response; they are why the disease comes back.
+   New field `Reach` (WHOLE_TUMOUR / SUBPOPULATION), four escapes marked.
+3. **Most resistance mechanisms were wired as abolishing a drug's kill when the biology is that they
+   reduce it.** A pump lowers the concentration inside the cell and leaves tubulin in place. Fourteen
+   agent-mechanism pairs moved from "defeats outright" to "leaves a stated fraction", each with its
+   reason recorded in the catalogue. All-or-nothing was the flat-maximal choice, in the escape
+   dimension, of exactly the kind this project's own rule forbids in the toxicity dimension.
+4. **A human figure was being charged to every dog.** The efflux prevalence was 0.71, measured in
+   ELDERLY HUMAN acute lymphoid leukaemia. According to PubMed the dog figure, in 91 dogs with a
+   canine lymphoid neoplasm on these same drugs, is **30 of 91 (33%)** before treatment, rising to
+   73–83% at relapse ([DOI](https://doi.org/10.1002/(SICI)1097-0142(19960501)77:9<1892::AID-CNCR20>3.0.CO;2-U),
+   PMID 8646690). The same series gives the effect size: median survival 225 days with the pump
+   against 367 without, which bounds the **kept fraction of kill from below at 0.61** — against a
+   generic prior whose unflattering end was 0.10. A second canine series is a measured negative on
+   the same question: in 63 dogs on a doxorubicin-based protocol, transporter expression before
+   treatment was **not predictive** of the first disease-free interval or of survival
+   ([DOI](https://doi.org/10.1016/j.tvjl.2014.11.002), PMID 25475167). The p53 tag got the same
+   treatment from 43 untreated dogs: response 33% against 88%, survival 67 days against 264
+   ([DOI](https://doi.org/10.1111/jvim.13807), PMID 26678182). And the enzyme's own escape is
+   partial, not total, because those antibodies **bind the PEGylated formulation less**
+   ([DOI](https://doi.org/10.1111/vco.12014), PMID 23253146) — 4 of 7 dogs make them after repeated
+   doses, which is also a prevalence this line was charging to every dog.
+
+**Result: the potency multiple is pinned at 1.0 times the growth bar, and six of the seven measured
+rates are reproduced inside their own intervals.** The seventh, any response to vincristine with the
+steroid, falls in a gap of the bound's resolution — the share comes from a single cheapest route, so
+it can only take the values route costs allow, and the nearest are 0.00 and 0.67 against an interval
+of 0.18–0.62. The miss is 0.05 above the interval's top, in the flattering direction, and it is
+recorded rather than tuned away. The only anchor that bounds potency from ABOVE is the cohort where
+no dog responded to a single drug; without it nothing would stop the multiple rising.
+
+The calibrated value is the conservative end of the prior the catalogue already used, so **no
+verdict number changes**. What changes is the grade behind it: the shared potency is no longer a
+bare prior but a figure this disease's own response rates support.
+
+### Carried in from the other lines, and what it costs here
+
+- **An agent cannot be credited with a kill for longer than it is given.** Recorded as the binding
+  constraint on the toxicity module: `course_days_provisional` is a stand-in and anything turning on
+  it is not a verdict. Per-agent treatment windows come with that module.
+- **Treatment mortality must be conditioned, not averaged.** This line's transplant figure (2 of 15,
+  both dogs NOT in remission at transplant) is already a conditioned figure and must stay one.
+- **Name the site each agent's depth was measured at.** On this line the check is inert by
+  construction for every agent sharing the potency multiple, because that multiple is fitted to
+  whole-dog remission depth. Where it bites is the spinal fluid and the marrow, where access is
+  measured and response is not.
+- **The counts in this document are no longer written by hand.** A test reads this table and
+  compares every row against the live code, so drift fails the suite.

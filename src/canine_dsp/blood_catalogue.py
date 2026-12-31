@@ -53,8 +53,10 @@ CATALOGUE = (
     # ---- the four-drug backbone: the regimen whose 12 of 21 is this line's calibration ---------
     Agent("vincristine", "vincristine", Axis.CYTOTOXIC, Tier.EXISTS_TODAY, Delivery.INTRAVENOUS,
           _p(BAR), {SYS: "access_systemic"}, FULL_TIME,
-          vulnerable_to=frozenset({Tag.TUBULIN_ALTERED, Tag.EFFLUX_PUMP}),
+          vulnerable_to=frozenset({Tag.TUBULIN_ALTERED}),
           sources=("PMID 6579048", "PMID 27402031", "PMID 12322708"),
+          retains={  # a pump lowers the concentration inside the cell; tubulin is still there to bind
+                   Tag.EFFLUX_PUMP: "efflux_kill_kept_dogs"},
           note="Credited with clearing because the pair that cleared 4 of 21 dogs was this drug "
                "with the glucocorticoid, and the glucocorticoid alone cleared none. NO ACCESS KEY "
                "FOR THE BRAIN, and that is a canine measurement rather than an omission: a collie "
@@ -72,8 +74,10 @@ CATALOGUE = (
                "independently associated with about a threefold lower risk of death."),
     Agent("cyclophosphamide", "cyclophosphamide", Axis.CYTOTOXIC, Tier.EXISTS_TODAY, Delivery.ORAL,
           _p(BELOW), {SYS: "access_systemic"}, FULL_TIME,
-          vulnerable_to=frozenset({Tag.ALKYLATOR_DETOXIFICATION}),
-          retains={Tag.P53_BLOCK: "kill_fraction_kept_against_a_partial_escape",
+          retains={
+                   # detoxification competes with adduct formation; DNA is still the target
+                   Tag.ALKYLATOR_DETOXIFICATION: "kill_fraction_kept_against_a_partial_escape",
+Tag.P53_BLOCK: "p53_kill_kept_dogs",
                    Tag.MISMATCH_TOLERANCE: "kill_fraction_kept_against_a_partial_escape"},
           sources=("PMID 6579048", "PMID 27402031"),
           note="Also measured not to clear alone: no complete remission in 3 dogs. Cross-links "
@@ -81,8 +85,13 @@ CATALOGUE = (
                "damage -- hence a retained fraction rather than outright defeat under a lost p53."),
     Agent("doxorubicin", "doxorubicin", Axis.CYTOTOXIC, Tier.EXISTS_TODAY, Delivery.INTRAVENOUS,
           _p(BAR), {SYS: "access_systemic"}, FULL_TIME,
-          vulnerable_to=frozenset({Tag.TOPOISOMERASE_ALTERED, Tag.EFFLUX_PUMP}),
-          retains={Tag.P53_BLOCK: "kill_fraction_kept_against_a_partial_escape"},
+          retains={
+                   # the escape is the enzyme REDUCED, by its own name, not absent
+                   Tag.TOPOISOMERASE_ALTERED: "kill_fraction_kept_against_a_partial_escape",
+
+                   # a pump lowers the concentration inside the cell; the enzyme is still there
+                   Tag.EFFLUX_PUMP: "efflux_kill_kept_dogs",
+Tag.P53_BLOCK: "p53_kill_kept_dogs"},
           sources=("PMID 27402031", "PMID 36153810", "PMID 30697816"),
           note="Carries the measured increment with the alkylator: adding the two to vincristine "
                "and the glucocorticoid took complete remission from 4 of 21 to 12 of 21 in this "
@@ -91,8 +100,11 @@ CATALOGUE = (
     Agent("cytarabine_infusion", "cytarabine by continuous infusion", Axis.CYTOTOXIC,
           Tier.EXISTS_TODAY, Delivery.INFUSION, _p(BAR),
           {SYS: "access_systemic", CSF: "access_csf_cytarabine_infusion"}, FULL_TIME,
-          vulnerable_to=frozenset({Tag.NUCLEOSIDE_UPTAKE, Tag.NUCLEOSIDE_ACTIVATION}),
-          retains={Tag.NUCLEOTIDE_HYDROLYSIS: "kill_fraction_kept_against_a_partial_escape",
+          vulnerable_to=frozenset({Tag.NUCLEOSIDE_ACTIVATION}),
+          retains={
+                   # at infusion concentrations the drug also enters by diffusion, which is why high-dose schedules exist for transporter-poor disease
+                   Tag.NUCLEOSIDE_UPTAKE: "kill_fraction_kept_against_a_partial_escape",
+Tag.NUCLEOTIDE_HYDROLYSIS: "kill_fraction_kept_against_a_partial_escape",
                    Tag.NUCLEOTIDASE: "kill_fraction_kept_against_a_partial_escape"},
           sources=("PMID 1742843", "PMID 36153810", "PMID 20023232", "PMID 31769013"),
           note="THE ONLY AGENT IN THIS CATALOGUE WITH A BARRIER ACCESS FIGURE MEASURED IN A DOG: "
@@ -103,8 +115,11 @@ CATALOGUE = (
     Agent("cytarabine_intrathecal", "cytarabine injected into the spinal fluid", Axis.CYTOTOXIC,
           Tier.EXISTS_TODAY, Delivery.INTRATHECAL, _p(BAR),
           {CSF: "access_by_injection_into_the_compartment"}, FULL_TIME,
-          vulnerable_to=frozenset({Tag.NUCLEOSIDE_UPTAKE, Tag.NUCLEOSIDE_ACTIVATION}),
-          retains={Tag.NUCLEOTIDE_HYDROLYSIS: "kill_fraction_kept_against_a_partial_escape",
+          vulnerable_to=frozenset({Tag.NUCLEOSIDE_ACTIVATION}),
+          retains={
+                   # same: concentration in the fluid substitutes for the transporter
+                   Tag.NUCLEOSIDE_UPTAKE: "kill_fraction_kept_against_a_partial_escape",
+Tag.NUCLEOTIDE_HYDROLYSIS: "kill_fraction_kept_against_a_partial_escape",
                    Tag.NUCLEOTIDASE: "kill_fraction_kept_against_a_partial_escape"},
           sources=("PMID 25041580", "PMID 37732143", "PMID 6547126"),
           note="NO SYSTEMIC ACCESS KEY, deliberately: the dose injected into the fluid is a "
@@ -120,8 +135,15 @@ CATALOGUE = (
     Agent("asparaginase_peg", "pegylated asparagine-depleting enzyme", Axis.METABOLIC,
           Tier.EXISTS_TODAY, Delivery.INTRAVENOUS, _p(BAR), {SYS: "access_systemic"},
           "duty_asparagine_depletion", division_gated=False,
-          vulnerable_to=frozenset({Tag.ASPARAGINE_SELF_SUPPLY, Tag.ENZYME_NEUTRALISED}),
-          retains={Tag.ASPARAGINE_FROM_STROMA: "kill_fraction_kept_against_a_partial_escape"},
+          retains={
+                   # the blast's own synthetase raises the enzyme level needed; it does not stop depletion
+                   Tag.ASPARAGINE_SELF_SUPPLY: "kill_fraction_kept_against_a_partial_escape",
+Tag.ASPARAGINE_FROM_STROMA: "kill_fraction_kept_against_a_partial_escape",
+                   # The antibodies bind the PEGYLATED enzyme LESS (PMID 23253146), so against this
+                   # formulation they reduce the kill rather than abolish it. The model refuses to
+                   # let one tag both defeat an agent outright and leave it a fraction, correctly,
+                   # so the tag moves out of `vulnerable_to` -- which is the substantive claim.
+                   Tag.ENZYME_NEUTRALISED: "enzyme_kill_kept_against_antibodies_pegylated"},
           sources=("PMID 35781075", "PMID 23253146", "PMID 27402031"),
           note="The one agent here that NEVER HAS TO ARRIVE ANYWHERE: it removes an amino acid "
                "from the blood rather than entering a cell, so it is not division-gated and no "
@@ -151,8 +173,10 @@ CATALOGUE = (
           Tier.EXISTS_TODAY, Delivery.WHOLE_BODY_IRRADIATION, _p(BAR),
           {SYS: "access_systemic", CSF: "access_systemic", BRAIN: "access_systemic",
            EYE_A: "access_systemic", EYE_P: "access_systemic"}, FULL_TIME, division_gated=False,
-          vulnerable_to=frozenset({Tag.LOW_LET_RESISTANCE}),
-          retains={Tag.P53_BLOCK: "kill_fraction_kept_against_a_partial_escape"},
+          retains={
+                   # radioresistance shifts the dose-response curve; it does not flatten it
+                   Tag.LOW_LET_RESISTANCE: "kill_fraction_kept_against_a_partial_escape",
+Tag.P53_BLOCK: "p53_kill_kept_dogs"},
           sources=("PMID 35789057", "PMID 22882500"),
           note="REACHES EVERY COMPARTMENT ON THE SAME TERMS AS THE BLOOD, which no drug here does: "
                "a photon has no barrier to cross. It is the only agent in this catalogue entitled "
@@ -181,8 +205,10 @@ CATALOGUE = (
     Agent("car_t_b_lineage", "engineered T cells against two B-lineage antigens",
           Axis.IMMUNE_EFFECTOR, Tier.NEAR_FUTURE, Delivery.CELL_INFUSION, _p(BAR, (B,)),
           {SYS: "access_systemic"}, FULL_TIME, division_gated=False,
+          retains={  # an inhibited T cell kills less, not none; measured as a retained fraction against ligand-high targets
+                   Tag.T_CELL_INHIBITION: "kill_fraction_kept_against_a_partial_escape"},
           antigen_targets=frozenset({"CD19", "CD20"}),
-          vulnerable_to=frozenset({Tag.T_CELL_INHIBITION, Tag.EFFECTOR_NOT_PERSISTING}),
+          vulnerable_to=frozenset({Tag.EFFECTOR_NOT_PERSISTING}),
           sources=("PMID 32002286", "PMID 41376156", "PMID 32081102", "PMID 39314237"),
           note="Two antigens rather than one, because the first cells given to a dog selected "
                "disease that had lost the single antigen they were aimed at AND failed to "
@@ -191,8 +217,10 @@ CATALOGUE = (
     Agent("car_t_t_lineage", "engineered T cells against two T-lineage antigens",
           Axis.IMMUNE_EFFECTOR, Tier.NEAR_FUTURE, Delivery.CELL_INFUSION, _p(BAR, (T,)),
           {SYS: "access_systemic"}, FULL_TIME, division_gated=False,
+          retains={  # an inhibited T cell kills less, not none
+                   Tag.T_CELL_INHIBITION: "kill_fraction_kept_against_a_partial_escape"},
           antigen_targets=frozenset({"CD5", "CD7"}),
-          vulnerable_to=frozenset({Tag.T_CELL_INHIBITION, Tag.EFFECTOR_NOT_PERSISTING}),
+          vulnerable_to=frozenset({Tag.EFFECTOR_NOT_PERSISTING}),
           sources=("PMID 37928520",),
           note="A MEASURED NEGATIVE SITS ON THIS ROW. Cells directed at this disease's T-lineage "
                "form controlled the burden and lengthened survival and FAILED TO CURE, and the "
@@ -204,7 +232,7 @@ CATALOGUE = (
           {s: "bcl2_blockade_multiple_t_lineage" for s in (T, U)},
           {SYS: "access_systemic"}, FULL_TIME,
           vulnerable_to=frozenset({Tag.BCL2_INDEPENDENCE}),
-          retains={Tag.P53_BLOCK: "kill_fraction_kept_against_a_partial_escape"},
+          retains={Tag.P53_BLOCK: "p53_kill_kept_dogs"},
           sources=("PMID 36433867",),
           note="THE ONE AGENT THE CANINE DATA THEMSELVES SPLIT BY STRATUM. Canine neoplastic T "
                "cells of this disease were sensitive at 0.023 micromolar and canine B cells "
@@ -214,8 +242,12 @@ CATALOGUE = (
     Agent("anti_cd20_antibody", "caninised antibody against CD20", Axis.IMMUNE_EFFECTOR,
           Tier.NEAR_FUTURE, Delivery.INTRAVENOUS, _p(BAR, (B,)), {SYS: "access_systemic"},
           FULL_TIME, division_gated=False, antigen_targets=frozenset({"CD20"}),
-          vulnerable_to=frozenset({Tag.COMPLEMENT_BRAKE, Tag.DO_NOT_EAT_ME}),
           sources=("PMID 38662527", "PMID 27856424"),
+          retains={
+                   # removes the phagocytic arm and leaves complement and cell-mediated lysis
+                   Tag.DO_NOT_EAT_ME: "kill_fraction_kept_against_a_partial_escape",
+  # the antibody also kills by cell-mediated lysis and by phagocytosis; the brake removes one arm of three
+                   Tag.COMPLEMENT_BRAKE: "kill_fraction_kept_against_a_partial_escape"},
           note="Charged against BOTH effector-side escapes found by auditing the killing "
                "mechanisms: a naked antibody kills by fixing complement and by handing the cell to "
                "a macrophage, and either arm can be shut off with CD20 still fully displayed. "
@@ -224,8 +256,9 @@ CATALOGUE = (
     Agent("cd47_blockade", "blocking the do-not-eat-me signal", Axis.IMMUNE_EFFECTOR,
           Tier.NEAR_FUTURE, Delivery.INTRAVENOUS, _p(BAR), {SYS: "access_systemic"}, FULL_TIME,
           division_gated=False,
-          vulnerable_to=frozenset({Tag.CLASS_ONE_LOST}),
           sources=("PMID 27856424",),
+          retains={  # class I is a second eat-me brake, not the one this agent releases
+                   Tag.CLASS_ONE_LOST: "kill_fraction_kept_against_a_partial_escape"},
           note="CAME OUT OF THE EFFECTOR AUDIT, not out of the drug literature. The canine "
                "CD47/SIRP-alpha axis is conserved biochemically and functionally; canine "
                "SIRP-alpha variants built as Fc fusions stimulated phagocytosis of canine cancer "
@@ -259,9 +292,13 @@ CATALOGUE = (
     Agent("nk_cells", "infused natural killer cells", Axis.IMMUNE_EFFECTOR, Tier.EXISTS_TODAY,
           Delivery.CELL_INFUSION, _p(BAR), {SYS: "access_systemic"}, FULL_TIME,
           division_gated=False,
-          vulnerable_to=frozenset({Tag.NK_INHIBITION, Tag.ACTIVATING_LIGAND_SHED,
-                                   Tag.EFFECTOR_NOT_PERSISTING}),
+          vulnerable_to=frozenset({Tag.EFFECTOR_NOT_PERSISTING}),
           sources=("PMID 38631708", "PMID 42461253"),
+          retains={
+                   # decoys compete for the receptor; engagement falls, it does not stop
+                   Tag.ACTIVATING_LIGAND_SHED: "kill_fraction_kept_against_a_partial_escape",
+  # inhibitory receptors raise the activation threshold rather than removing the effector
+                   Tag.NK_INHIBITION: "kill_fraction_kept_against_a_partial_escape"},
           note="Needs the brake off AND the accelerator on, and this catalogue now charges it for "
                "both. The second of those, the activating ligand shed as a soluble decoy, was "
                "missing from the escape list until it was audited against the ways of killing."),

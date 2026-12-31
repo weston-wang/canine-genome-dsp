@@ -29,7 +29,7 @@ from itertools import combinations
 
 from .blood_ledger import LEDGER
 from .core.blood_regimen import (
-    ALL_STRATA, PrevalenceSense, Axis, DogEvidence, Escape, Layer, Presence, RateModel,
+    ALL_STRATA, PrevalenceSense, Reach, Axis, DogEvidence, Escape, Layer, Presence, RateModel,
                                  Stratum, Tag, Taxon)
 
 B, T, M, U = Stratum.B_ALL, Stratum.T_ALL, Stratum.AML, Stratum.AUL
@@ -51,7 +51,8 @@ ESCAPES = (
            "and vincristine, but not prednisolone, and a pump blocker reversed it. In people the "
            "pump is already on at diagnosis in 35% of younger and 71% of elderly myeloid cases.",
            sources=("PMID 24975508", "PMID 10419902", "PMID 9129038"),
-           prevalence_keys=("efflux_pump_at_diagnosis_younger", "efflux_pump_at_diagnosis_elderly"),
+           prevalence_keys=("efflux_pump_at_diagnosis_dogs",),
+           related_figures=("efflux_pump_at_diagnosis_younger", "efflux_pump_at_diagnosis_elderly"),
            prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.EFFLUX_PUMP})),
     Escape("B02", "nucleoside transporter absent", Taxon.TRANSPORT, Axis.CYTOTOXIC, CERTAIN,
@@ -206,6 +207,7 @@ ESCAPES = (
            "myeloid stem cells and human lymphoid blasts in mice; the state is reversible, so "
            "every patient has it.",
            sources=("PMID 17952057", "PMID 27916615"),
+           reach=Reach.SUBPOPULATION,    # a quiescent cell is a minority state within the tumour, not the tumour
            requires_division=False),
     Escape("B25", "lineage switch", Taxon.CELL_STATE, Axis.IMMUNE_EFFECTOR, CERTAIN,
            E.HUMAN_THIS_DISEASE,
@@ -225,6 +227,7 @@ ESCAPES = (
            "do and feed asparagine to blasts lying against them, undoing the enzyme treatment "
            "inside the marrow.",
            sources=("PMID 17380207",),
+           reach=Reach.SUBPOPULATION,    # only the blasts in contact with marrow stroma are supplied
            confers=frozenset({Tag.ASPARAGINE_FROM_STROMA})),
     Escape("B26", "anchored to marrow support cells", Taxon.MICROENVIRONMENT, Axis.CYTOTOXIC,
            CERTAIN, E.HUMAN_THIS_DISEASE,
@@ -233,6 +236,7 @@ ESCAPES = (
            "whose blasts carried it did far worse (15 of 25). A second adhesion receptor, CD44, "
            "is raised on the blasts of dogs with this disease.",
            sources=("PMID 12897778", "PMID 24629892"),
+           reach=Reach.SUBPOPULATION,    # only the blasts actually anchored are sheltered
            prevalence_keys=("adhesion_receptor_positive",),
            prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.STROMAL_ADHESION})),
@@ -386,6 +390,8 @@ ESCAPES = (
            sources=("PMID 23253146", "PMID 35781075"),
            rate_model=RateModel.HOST_PROBABILITY,
            host_probability_key="enzyme_antibody_after_one_dose",
+           prevalence_keys=("anti_enzyme_antibodies_after_repeat_dosing",),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.ENZYME_NEUTRALISED})),
     Escape("B38", "graft held down by its own protective drugs", Taxon.HOST_PHARMACOLOGY,
            Axis.HOST, CERTAIN, E.CLASS,
@@ -413,6 +419,7 @@ ESCAPES = (
            "so nothing aimed at the blast touches them; only replacing the blood system does. "
            "Shown for the human myeloid form; not looked for in dogs, and charged as present.",
            sources=("PMID 24522528",),
+           reach=Reach.SUBPOPULATION,    # the ancestral clone is a small reservoir beneath the blast population
            requires_division=False,
            confers=frozenset({Tag.NOT_YET_MALIGNANT})),
 )
@@ -634,13 +641,16 @@ def dog_level_prevalence(escape: Escape, get) -> Optional[float]:
     assumption derived from measurements of its own kind."""
     if escape.presence is PER_DIVISION:
         return None
+    p = measured_prevalence(escape, get)
+    if p is not None:
+        return p                      # a measurement in dogs beats a rule about its taxon
     if escape.taxon in AGENT_PROPERTY_TAXA:
         return None
-    p = measured_prevalence(escape, get)
-    return p if p is not None else class_prevalence(escape.taxon, get)
+    return class_prevalence(escape.taxon, get)
 
 
-def escape_costs(stratum: Stratum, burden: float, mode: str = "conservative") -> dict:
+def escape_costs(stratum: Stratum, burden: float, mode: str = "conservative",
+                 acquired: bool = True) -> dict:
     """What it COSTS a route to contain each escape, in minus-log share of dogs, so that the cost
     of a route is additive and the commonest route is the cheapest one.
 
@@ -652,6 +662,14 @@ def escape_costs(stratum: Stratum, burden: float, mode: str = "conservative") ->
       * a mutation acquired during growth pays nothing if the clone is big enough to contain it and
         is unavailable if it is not -- that is a share of CELLS inside one dog, a different
         denominator from a share of dogs, so it is never multiplied into the same product.
+
+    `acquired=False` withholds both the mutations and the mechanisms held by only PART of a tumour,
+    leaving the bulk: the right population for a RESPONSE, since a complete remission is the bulk
+    driven out of sight and a resistant reservoir of a few thousand cells does not prevent it. With
+    them in, the question becomes whether every clone is cleared, which is what a cure means and
+    what this line's ten-year goal requires. Calibrating a clearance model against measured response
+    rates is the confusion another line reported this morning -- a response is not a cleared site --
+    so the two are computed separately and the calibration uses the bulk.
     """
     get = _get(mode)
     out = {}
@@ -659,7 +677,10 @@ def escape_costs(stratum: Stratum, burden: float, mode: str = "conservative") ->
         if stratum not in e.strata:
             continue
         if e.presence is PER_DIVISION:
-            out[e.key] = 0.0 if reachable((e,), burden, get) else math.inf
+            out[e.key] = (0.0 if acquired and reachable((e,), burden, get) else math.inf)
+            continue
+        if e.reach is Reach.SUBPOPULATION and not acquired:
+            out[e.key] = math.inf          # in every tumour, but not in the bulk of it
             continue
         p = dog_level_prevalence(e, get)
         out[e.key] = 0.0 if p is None else (-math.log(p) if p > 0 else math.inf)

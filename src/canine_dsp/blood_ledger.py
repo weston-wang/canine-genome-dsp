@@ -554,6 +554,133 @@ convention("reference_body_mass_kg", 30, "kg",
 convention("chance_quantile", 0.90, "probability",
            "One-sided posterior quantile at which a counted proportion enters a verdict. A method "
            "parameter, the same one the other lines' chance-constrained programmes use.")
+transferred(
+    "anti_enzyme_antibodies_after_repeat_dosing", (4, 7), "share of dogs", Role.PREVALENCE,
+    Species.DOG, Disease.NODAL_MIXED,
+    "dogs with lymphoid neoplasia on repeated E. coli asparaginase",
+    "PMID 23253146",
+    "Plasma antibodies against the bacterial enzyme in 4 of 7 dogs after repeated doses, and in 3 "
+    "of 10 after a single injection, by an assay whose positive plasma could immunoprecipitate "
+    "enzyme activity; naive dogs were negative.",
+    Direction.EQUAL,
+    "Another canine lymphoid neoplasm, dosed the same way with the same bacterial enzyme. The "
+    "antibody response is to the DRUG, not to the tumour, so the tumour's lineage does not enter "
+    "it; what would change it is the dog's own immune competence, and the acute disease is if "
+    "anything more marrow-suppressed, which pushes the rate DOWN rather than up. Read as equal. "
+    "The repeat-dosing figure is used rather than the single-dose 3 of 10, because every programme "
+    "on this line gives the enzyme more than once.",
+    qualifier="Seven dogs.", lo=0.18, hi=0.90, spread=Spread.UNCERTAIN_CENTRE)
+transferred(
+    "enzyme_kill_kept_against_antibodies_pegylated", 0.5, "fraction of kill kept", Role.KILL,
+    Species.DOG, Disease.NODAL_MIXED,
+    "plasma from the same antibody-positive dogs, tested against both formulations",
+    "PMID 23253146",
+    "The same antibodies showed REDUCED BINDING to the PEGylated formulation of the enzyme.",
+    Direction.FLOOR,
+    "The paper reports the direction -- reduced binding to the PEGylated drug -- and not a "
+    "fraction, so the fraction is a prior and only its SIGN is measured. Carried as a floor at half "
+    "the kill, because the measurement says the escape is PARTIAL against this formulation and the "
+    "catalogue's enzyme IS the PEGylated one. Before this the antibody escape abolished the "
+    "enzyme's kill outright in every dog, which is part of what made the model predict that no "
+    "programme containing the enzyme could ever produce a remission.",
+    qualifier="A direction, not an effect size. The fraction is swept.",
+    lo=0.2, hi=0.9, spread=Spread.UNCERTAIN_CENTRE)
+transferred(
+    "efflux_pump_at_diagnosis_dogs", (30, 91), "share of dogs", Role.PREVALENCE,
+    Species.DOG, Disease.NODAL_MIXED,
+    "91 dogs with lymphoma, retrospective and prospective series combined, stained for the pump",
+    "PMID 8646690",
+    "The pump was NEGATIVE in 61 of 91 dogs: 16 had strong staining in more than half the malignant "
+    "cells and 14 in a tenth to a half of them. Expression was much higher AFTER relapse than before "
+    "treatment (83 per cent against 25 per cent by one antibody, 73 against 27 by another).",
+    Direction.EQUAL,
+    "This replaces a HUMAN figure that was being charged to every dog. The entry used until now was "
+    "the 71 per cent measured in ELDERLY HUMAN acute lymphoid leukaemia, and reading it at its "
+    "unflattering end charged seven dogs in ten with the pump; the dog figure at diagnosis is three "
+    "in ten. A dog measurement in a canine lymphoid neoplasm, on the drugs this line uses, beats a "
+    "human cohort transfer whatever direction the transfer carried. The acute disease is a "
+    "different presentation of lymphoid malignancy, so this is still a transfer, but it is a "
+    "transfer within the species and within the drug class.",
+    qualifier="Counting both the strong and the partial staining as positive, which is the "
+              "unflattering reading of a three-way score.",
+    lo=0.24, hi=0.43, spread=Spread.UNCERTAIN_CENTRE)
+transferred(
+    "efflux_kill_kept_dogs", 225 / 367, "fraction of kill kept", Role.KILL,
+    Species.DOG, Disease.NODAL_MIXED,
+    "the same 91 dogs, pump-positive against pump-negative before treatment",
+    "PMID 8646690",
+    "Median overall survival 225 days with the pump expressed before treatment against 367 days "
+    "without it.",
+    Direction.FLOOR,
+    "A FLOOR on the fraction of kill kept, derived rather than read off: if survival goes as the "
+    "reciprocal of the net rate, the pump-positive dogs ran at 225/367 = 0.61 of the net rate, and "
+    "since the net rate is the kill MINUS the growth bar, the kill itself must have been kept at "
+    "more than 0.61. The figure replaces a generic partial-escape prior whose unflattering end was "
+    "0.10, i.e. a pump that removed nine tenths of every anthracycline and vinca kill in seven dogs "
+    "out of ten -- an assumption with no measurement behind it, in the direction that makes every "
+    "programme fail, which is the kind of input another line warned this morning goes unchallenged "
+    "because it never flatters. A SECOND canine series is a measured negative on the same question: "
+    "in 63 dogs on a doxorubicin-based protocol, transporter expression in the pre-treatment sample "
+    "was NOT predictive of the first disease-free interval or of overall survival (PMID 25475167), "
+    "which if anything puts the kept fraction higher than this floor.",
+    qualifier="A floor, not a value. Derived from survival medians, not from a kill measurement.",
+    lo=0.613, hi=1.0, spread=Spread.UNCERTAIN_CENTRE)
+transferred(
+    "p53_kill_kept_dogs", 67 / 264, "fraction of kill kept", Role.KILL,
+    Species.DOG, Disease.NODAL_MIXED,
+    "43 dogs with untreated high-grade lymphoma, 7 carrying a p53 mutation",
+    "PMID 26678182",
+    "Response after induction 33 per cent with a p53 mutation against 88 per cent without it, and "
+    "median survival 67 days against 264 days. The mutation was present in 7 of 43 untreated dogs.",
+    Direction.FLOOR,
+    "Derived the same way as the pump: a survival ratio of 67/264 = 0.25 bounds the kept fraction "
+    "from BELOW, because the net rate is the kill minus the growth bar. Canine, untreated at "
+    "sampling, and on the same drug classes. Carried in place of the generic partial-escape prior "
+    "for the p53 tag.",
+    qualifier="A floor. Seven dogs carried the mutation.",
+    lo=67 / 264, hi=1.0, spread=Spread.UNCERTAIN_CENTRE)
+measured(
+    "orr_vincristine_prednisone", (8, 21), "share of dogs", Role.RESPONSE,
+    Disease.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED,
+    "21 dogs with the acute lymphoid or undifferentiated disease given vincristine and prednisone",
+    "PMID 6579048",
+    "Any response, complete or partial, in 8 of 21 dogs: 4 complete and 4 partial.",
+    qualifier="The same 21 dogs as the complete-remission figure; this is the wider endpoint.")
+convention(
+    "course_days_provisional", 180.0, "days",
+    "How long a programme is allowed to run while clearing the disease, pending the toxicity gate. "
+    "PROVISIONAL AND NOT A RESULT: the whole-course toxicity budget is what sets this, and until "
+    "that module exists the figure is a stand-in chosen because it spans the induction and "
+    "consolidation of every protocol in this disease's own cohorts. Any verdict that turns on it is "
+    "not a verdict yet.",
+    role=Role.METHOD)
+convention(
+    "route_sets_searched_at_most", 400000, "sets",
+    "A ceiling on how many mechanism sets the cheapest-first search may open before giving up, so "
+    "that a search which cannot finish says so instead of running forever. In practice the search "
+    "settles in tens of sets, because cost is additive and the cheapest qualifying set is found "
+    "first.",
+    role=Role.METHOD)
+convention(
+    "calibration_confidence", 0.95, "probability",
+    "The level of the exact binomial interval each measured response rate is read as. Conventional, "
+    "and stated because a measured rate on twenty-one dogs is an interval rather than a point.",
+    role=Role.METHOD)
+convention(
+    "calibration_multiple_lowest", 0.2, "multiples of the growth bar",
+    "The bottom of the range of potency multiples the calibration scans. Below it an agent kills at "
+    "a fifth of the rate the disease grows, which no cohort in this disease is consistent with.",
+    role=Role.METHOD)
+convention(
+    "calibration_multiple_highest", 60.0, "multiples of the growth bar",
+    "The top of the range scanned. Chosen well above anything the data support so that the scan "
+    "shows the model saturating rather than stopping at the edge of its own grid.",
+    role=Role.METHOD)
+convention(
+    "calibration_grid_points", 24, "points",
+    "How many multiples the scan tests, spaced logarithmically. The modelled share is a step "
+    "function of the multiple, so the grid locates the steps rather than measuring a curve.",
+    role=Role.METHOD)
 convention(
     "dog_type_floor", 0.01, "share of dogs",
     "How common a combination of standing resistance mechanisms has to be before a programme is "

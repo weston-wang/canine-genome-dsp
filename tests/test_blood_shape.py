@@ -272,3 +272,54 @@ def test_the_lineage_cohorts_disagree_which_is_why_nothing_is_gated_on_lineage()
     split = blood_scope.lineage_split()
     b = split["B share of typed lymphoid cases"]
     assert abs(b["US cohort"] - b["Italian cohort"]) > 0.5
+
+
+# ---- the counts in the status document are not written by hand ------------------------------
+# Another line reported two faults worth guarding here: a fix landing where a figure travelled
+# rather than where the defect was, and a table of counts kept beside the code instead of taken
+# from it. This line's status document opens with a table of counts, and nothing stopped it
+# drifting from the code until this test. It does not check the prose; it checks every row of the
+# table that names a quantity the code can produce.
+
+from pathlib import Path
+
+STATUS = Path(__file__).resolve().parents[1] / "docs" / "BLOOD_STATUS.md"
+
+
+def _row(label: str) -> str:
+    for line in STATUS.read_text().splitlines():
+        if line.startswith("| ") and label in line:
+            return line.split("|")[2].strip()
+    raise AssertionError(f"no row of the status table matches {label!r}")
+
+
+def test_the_status_documents_counts_come_from_the_code():
+    from canine_dsp import blood_catalogue as C
+    from canine_dsp import blood_effectors as F
+    from canine_dsp import blood_escapes as Esc
+    from canine_dsp import blood_sites as S
+    from canine_dsp.blood_growth import reported_bar
+    from canine_dsp.blood_ledger import LEDGER
+    from canine_dsp.core.blood_regimen import Stratum, Tier
+
+    live = {
+        "numbers, each with its population": len(LEDGER._entries),
+        "escapes, across": len(Esc.ESCAPES),
+        "sites, each carrying exactly one mark": len(S.SITES),
+        "of which block any claim of closure": len(S.blocks_a_closure_claim()),
+        "ways of killing": len(F.MECHANISMS),
+        "agents, tiered and wired": len(C.CATALOGUE),
+    }
+    for label, n in live.items():
+        assert _row(label) == str(n), (label, _row(label), n)
+    tiers = "%d / %d / %d" % tuple(
+        sum(1 for a in C.CATALOGUE if a.tier is t)
+        for t in (Tier.EXISTS_TODAY, Tier.NEAR_FUTURE, Tier.THEORETICAL))
+    assert _row("of which exist today") == tiers
+    assert _row("growth per day a programme must beat") == "%.4f" % reported_bar(Stratum.B_ALL)
+
+
+def test_the_status_document_names_the_measured_share_of_the_ledger_correctly():
+    from canine_dsp.blood_ledger import LEDGER, Kind
+    measured = sum(1 for e in LEDGER._entries.values() if e.kind is Kind.MEASURED)
+    assert _row("of which measured in dogs with this disease |") == str(measured)
