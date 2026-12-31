@@ -4840,3 +4840,49 @@ the two were put to him. Survivability of the programme of record falls 0.989 to
 delivery baseline falls 0.81 to 0.774; the ordering of delivery routes is unchanged. 566 tests pass,
 with 35 recorded values updated and four regression tests rewritten to assert the new finding rather
 than the old one.
+
+---
+
+## The route is NOT open: the argument Wes remembered, traced (2026-12-31)
+
+He said the brain-access question had been asked and answered on this line with a strong justification
+for borrowing the number. It had been, and it is better than that: it is a reason why NO borrowed
+number belongs there. Second time today his recollection of the branch beat my reading of it.
+
+`pulsed_kill.PEAK_OCCUPANCY` is (0.30, 0.60) and its docstring says "Measured in brain tissue of
+non-human primates: more than 30% of baseline chymotrypsin-like activity (PMID 26681765)". So the kill
+rate is built from TARGET OCCUPANCY MEASURED IN BRAIN, and the drug's arrival is already inside it.
+`independent_mechanism.py` carries marizomib's own 0.30 rat total brain:blood figure and says the
+module INVERTS the question precisely because no exposure figure is derivable for this agent. The
+line's earlier work therefore never borrowed an access ratio. `full_ledger` and `route_verdict`
+multiplied by `_mid((0.31, 1.0))` anyway, from commit fb154e9, a bulk consolidation, with no commit
+message or status section arguing for it. ANY ratio there double-charges the barrier: the model had
+been UNDERSTATING this agent since fb154e9.
+
+The justification Wes remembered is the paxalisib one, in the status table: Kp,uu 0.31 measured,
+confirmed P-gp and BCRP non-substrate (PMID 27638506), ceiling 1.0 as passive equilibrium for a
+compound that is not pumped. Sound, and sound for the class it was made about, oral non-substrates
+whose brain concentration must be inferred from plasma. Marizomib is not in that class.
+
+**CORRECTION TO MY OWN PREVIOUS SECTION.** The prior I built was centred on two anchors said to agree
+at 0.30 from different species, drugs and quantities. THEY ARE THE SAME PAPER, PMID 26681765,
+reporting two different quantities that share a value. An agreement between a number and itself pins
+nothing, and that was the prior's load-bearing claim. Withdrawn.
+
+**VERDICT with the double charge removed** (edge and fluid, per day, bar 0.055): fold 1 +0.1814, 4
++0.0925, 10 +0.0693, 20 +0.0611, 40 +0.0569, 100 +0.0543. Every route closes at every site. The
+hardest row closes at its 20x reachable ceiling with +0.0611 against the +0.0246 originally published
+and the -0.0125 I reported an hour ago. It still asymptotes rather than crossing, now comfortably
+above zero, which is 0d's prediction arriving where it was predicted. `still_open` is back to one row.
+
+Residual uncertainty, a different one from access: the occupancy was measured in PRIMATES and in
+NORMAL brain. Swept as a transfer factor of 0.5 to 1.0, with the ceiling at 1.0 for a reason rather
+than by convention, since tumour vasculature is leakier than normal brain so the measured compartment
+is the conservative one.
+
+**THE LESSON.** An argument that was made and then lost is worse than one never made. The borrowed
+ratio survived three reference passes, an algorithm audit and a citation sweep because every one
+checked whether a number had a source, and none checked whether a number should be in the expression
+at all. `OCCUPANCY_IS_ALREADY_BRAIN_REFERENCED` and
+`test_the_kill_term_is_built_from_an_occupancy_measured_in_brain` now put the argument in the suite
+rather than in the history. 579 tests pass.

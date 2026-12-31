@@ -1,82 +1,111 @@
-"""Marizomib's brain access, as a prior over the TRANSFER rather than a borrowed number.
+"""Marizomib's brain access: why NO access ratio belongs on its kill term at all.
 
-WHY THIS MODULE EXISTS, AND A CORRECTION TO SECTION 0t AS FIRST WRITTEN
+THE HISTORY, TRACED BECAUSE WES REMEMBERED AN ARGUMENT AND HE WAS RIGHT
 
-`full_ledger.margin_with_potency_penalty` computed ONE access figure from the `kp_uu` range and
-applied it in two places. The first reading of that was that the second application -- to a MEASURED
-DOG CSF concentration of mebendazole -- double-discounted a barrier the drug had already crossed.
-THAT READING WAS WRONG, and `survivable._occupancy` is what shows it: there the same factor is applied
-to the edge term and deliberately NOT to the spinal-fluid term.
+He recalled that the brain-access question had been asked and answered on this line with a strong
+justification. It had been, and the justification is not a defence of borrowing a number -- it is a
+reason why no borrowed number belongs there. Three things in the branch say so.
 
-    occ_e += csf * kp / ic50      # invading edge, inside parenchyma
-    occ_c += csf / ic50           # spinal fluid, where no further step is needed
+  1. `independent_mechanism.py` carries `MARIZOMIB_BRAIN_TO_BLOOD = 0.30  # rat, TOTAL drug
+     (PMID 26681765)` and its docstring says the module "INVERTS the question" because no exposure
+     figure can be derived the way the other agents' were. The line's own earlier work therefore
+     never borrowed an access ratio for this agent.
 
-So for mebendazole the factor is a CSF-TO-PARENCHYMA transfer, not a repeat of the plasma-to-brain
-step: a drug measured in spinal fluid still has to enter tissue, and tissue entry from a fluid surface
-is a few millimetres. Removing it would assume free equilibration between fluid and tissue, which
-nothing supports, and would RAISE every edge margin on an assumption. It stays.
+  2. `pulsed_kill.PEAK_OCCUPANCY` is `(0.30, 0.60)`, and its docstring states the source plainly:
+     "Measured in brain tissue of non-human primates: more than 30% of baseline chymotrypsin-like
+     activity (PMID 26681765)." So `kill_rate` is computed from TARGET OCCUPANCY MEASURED IN BRAIN.
+     The drug's arrival in brain is already inside that number.
 
-WHAT IS GENUINELY WRONG is narrower and runs the other way. The real defect is that ONE PRIOR SERVES
-TWO PHYSICALLY DIFFERENT TRANSFERS: plasma-to-unbound-brain for the systemic agents, and
-CSF-to-parenchyma for mebendazole. The `kp_uu` range (0.31, 1.0) was built for the first of those,
-from paxalisib, an oral non-substrate small molecule. Marizomib is a different chemotype, and its own
-reported figure is about a third of that range's midpoint. Reading marizomib's access off paxalisib's
-prior is the flattering half, and marizomib is the ONLY agent carrying the hardest ledger row, so it
-is the half that decides.
+  3. `full_ledger` and `route_verdict` nevertheless multiplied that kill by `_mid((0.31, 1.0))`.
+     That line entered in commit fb154e9, "Bring every enumerated route into the computed model",
+     as part of a bulk consolidation. No commit message and no section of the status document ever
+     argued for it.
 
-THE PRIOR BELOW
+So the defect is the opposite of what the previous section said. It is not that the WRONG ratio was
+borrowed. It is that ANY ratio there DOUBLE-CHARGES THE BARRIER: a measured brain occupancy already
+accounts for what crossed, and discounting it again by a plasma-to-brain ratio charges the same
+crossing twice.
 
-There is no measured unbound brain:plasma ratio for marizomib in any species, so this is a transfer
-whichever way it is done, and the honest treatment is a prior over the transfer rather than a choice
-between two numbers. Two independent anchors:
+WHAT THE STRONG JUSTIFICATION WAS ACTUALLY ABOUT, and why it does not transfer
 
-    0.30    marizomib's own rat brain concentration as a fraction of blood (PMID 26681765). This is a
-            TOTAL brain:blood ratio, not an unbound ratio; where a compound binds tissue the unbound
-            ratio is LOWER, so as an estimate of Kp,uu this one is an over-estimate.
-    0.31    paxalisib's measured Kp,uu, the figure the old range used as its floor, standing for the
-            class of oral non-substrates.
+The status document's own table records "paxalisib | Kp,uu 0.31 | MEASURED, confirmed P-gp/BCRP
+non-substrate (PMID 27638506)", and the prior's text explains the ceiling: 1.0 is passive equilibrium
+for a compound that is not pumped. That argument is sound, and it is sound FOR THE CLASS IT WAS MADE
+ABOUT, oral non-substrate small molecules whose brain concentration has to be inferred from plasma.
+Marizomib is not in that class and its brain effect was not inferred from plasma. This is the same
+compartment-versus-quantity pattern found earlier tonight, one step further back.
 
-The two agree at about 0.30 while coming from different species, different drugs and different
-quantities, which is why the prior is CENTRED there rather than at a chosen value. Log-uniform over
-(0.10, 1.0) has a median of 0.316, so the median is PINNED by the anchors and not selected. The
-ceiling is passive equilibrium for a compound that is not pumped; the floor allows a factor of three
-below the anchors for the tissue binding that makes a total-brain ratio an over-estimate.
+AND A CORRECTION TO MY OWN PREVIOUS ANSWER
+
+The prior that replaced the borrowed figure was centred on two anchors said to agree at about 0.30
+"from different species, different drugs and different quantities". THEY ARE NOT INDEPENDENT. The
+0.30 rat total brain:blood ratio and the 0.30 floor of the brain occupancy range ARE THE SAME PAPER,
+PMID 26681765, reporting two different quantities that happen to share a value. An agreement between
+a number and itself pins nothing. That prior is withdrawn.
+
+WHAT REPLACES IT
+
+No access ratio on the marizomib term. The residual uncertainty is real but it is a different
+uncertainty, and it is bounded ABOVE at 1.0 for a reason rather than by convention:
+
+    species        the occupancy was measured in non-human primates and is being read for a dog
+    compartment    it was measured in NORMAL brain, not in tumour
+
+The second of those runs in the programme's favour. A tumour's vasculature is leaky where normal
+brain's is not, so occupancy measured in normal brain is the CONSERVATIVE compartment and cannot be
+exceeded in the direction that would flatter the model. That is why the transfer factor below has its
+ceiling at 1.0 and its floor at a halving, rather than spanning an order of magnitude.
+
+NOTE ON THE OTHER AGENT, unchanged from the previous section and still correct. The same factor
+applied to mebendazole's MEASURED DOG CSF level is a CSF-to-parenchyma transfer, a real and different
+second step, and `survivable._occupancy` shows the intent by applying it to the edge term and not to
+the fluid term. It stays.
 """
 
-import math
+from __future__ import annotations
+
 import random
 
-#: The two independent anchors, both about 0.30, from different species and quantities.
-ANCHORS = {
-    "marizomib rat total brain:blood (PMID 26681765)": 0.30,
-    "paxalisib measured Kp,uu, oral non-substrate class": 0.31,
-}
+#: No access ratio belongs on the marizomib kill term: the occupancy it is built from was measured in
+#: brain tissue. This constant exists so that the claim is greppable and testable rather than implicit.
+OCCUPANCY_IS_ALREADY_BRAIN_REFERENCED = True
 
-#: Log-uniform. Median 0.316, pinned by the anchors above rather than chosen.
-RANGE = (0.10, 1.0)
+#: Primate to dog, and normal brain to tumour. Ceiling 1.0 because tumour vasculature is leakier than
+#: normal brain, so the measured compartment is the conservative one.
+SPECIES_AND_TUMOUR_TRANSFER = (0.5, 1.0)
 
-#: What the old code used: the midpoint of the paxalisib-derived (0.31, 1.0) range.
+#: What the code did instead, from commit fb154e9 until this correction.
 WHAT_THE_OLD_CODE_USED = 0.655
 
+#: The range it was taken from, and the agent that range was built for.
+THE_RANGE_IT_WAS_BORROWED_FROM = (0.31, 1.0)
+THE_AGENT_THAT_RANGE_WAS_BUILT_FOR = "paxalisib, an oral P-gp and BCRP non-substrate (PMID 27638506)"
 
-def draw(rng: random.Random) -> float:
-    lo, hi = RANGE
-    return math.exp(rng.uniform(math.log(lo), math.log(hi)))
+#: Both 0.30 figures come from here. They are not two anchors; they are one paper.
+THE_PAPER_BEHIND_BOTH_THIRTY_PERCENT_FIGURES = "PMID 26681765"
 
 
-def median() -> float:
-    lo, hi = RANGE
-    return math.sqrt(lo * hi)
+def transfer(rng: random.Random) -> float:
+    lo, hi = SPECIES_AND_TUMOUR_TRANSFER
+    return rng.uniform(lo, hi)
+
+
+def central() -> float:
+    """The central multiplier on the marizomib kill term: no barrier discount."""
+    return 1.0
 
 
 THE_CORRECTION = {
-    "what_was_wrong": "One prior served two physically different transfers. Marizomib's "
-        "plasma-to-brain access was read off paxalisib's Kp,uu range at its midpoint, 0.655, when "
-        "marizomib's own reported figure is about 0.30.",
-    "what_was_NOT_wrong": "The same factor applied to mebendazole's measured dog CSF level is a "
-        "CSF-to-parenchyma transfer, not a repeat of the plasma-to-brain step. `_occupancy` applies "
-        "it to the edge and not to the fluid compartment, which is what shows the intent. It stays.",
-    "direction": "The marizomib half FLATTERS the programme; it is the half that decides, because at "
-        "high tubulin-side resistance mebendazole has stopped contributing and marizomib carries the "
-        "hardest row alone.",
+    "what_was_wrong": "An access ratio was applied to a kill rate already built from occupancy "
+        "MEASURED IN BRAIN TISSUE, which charges the barrier twice.",
+    "where_it_came_from": "commit fb154e9, a bulk consolidation; never argued for in any commit "
+        "message or status section.",
+    "what_the_real_argument_was": "The 0.31 to 1.0 range is paxalisib's, and it is sound for oral "
+        "non-substrate small molecules whose brain concentration must be inferred from plasma. "
+        "Marizomib's brain effect was not inferred from plasma.",
+    "my_own_error": "The replacement prior was centred on two anchors claimed to agree at 0.30. They "
+        "are the SAME PAPER reporting two different quantities. An agreement between a number and "
+        "itself pins nothing, so that prior is withdrawn.",
+    "direction": "Removing the double charge RAISES every margin that contains this agent, including "
+        "the hardest ledger row.",
 }

@@ -51,7 +51,7 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
     #   mebendazole: CSF to PARENCHYMA, a different step and not a repeat of the first, since the
     #              drug is MEASURED in spinal fluid and still has to enter tissue. Unchanged.
     from . import brain_access as ba
-    marizomib_access = ba.median() if mar_access is None else mar_access
+    marizomib_access = ba.central() if mar_access is None else mar_access
     csf_to_tissue = rv._mid((0.31, 1.0))
     from . import pulsed_kill as pulsed
     kill = pulsed.kill_rate(

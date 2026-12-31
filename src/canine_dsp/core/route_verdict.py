@@ -29,6 +29,7 @@ from . import delivery_budget as db
 from . import edge_monte_carlo as emc
 from . import independent_mechanism as im
 from . import potency_model as pm
+from . import brain_access as ba
 from . import pulsed_kill as pulsed
 from . import reachability as rb
 from .catalogue import ESCAPES, LEPTOMENINGEAL, PARENCHYMA
@@ -47,7 +48,8 @@ def _central_kill(route_name: str, lineage_sd: float) -> float:
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
         _mid(pulsed.PEAK_OCCUPANCY), _mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
-        _mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50), _mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * kp
+        _mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
+        _mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * ba.central()   # NO barrier discount: see brain_access
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * 10 ** (0.0 * lineage_sd)
     _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
     csf = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * gain
@@ -87,7 +89,7 @@ def robustness(route_name: str, n: int = 6_000, seed: int = 7,
     for _ in range(n):
         gain = route.effective_gain(rng)
         kp = pri["kp_uu"].draw(rng)
-        kill = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * kp
+        kill = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * ba.transfer(rng)
         ic50 = 10 ** (math.log10(rng.choice(pm.MEBENDAZOLE_CANINE_GLIOMA_NM))
                       + rng.gauss(0.0, pm.ASSAY_NOISE_SD) + rng.gauss(0.0, sd))
         _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]

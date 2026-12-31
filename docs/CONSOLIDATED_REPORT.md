@@ -2007,6 +2007,84 @@ delivery routes is unchanged.
 
 ---
 
+## 0v. The route is NOT open. Wes remembered an argument and the argument was real
+
+Wes said the brain-access question had been asked and answered on this line, with a strong
+justification for borrowing the number. Tracing every commit and status section that touches brain
+access found it, and it is better than a defence of borrowing: it is a reason why NO borrowed number
+belongs there. That makes this the second time today his recollection of the branch beat my reading
+of it.
+
+Three things in the branch say it.
+
+    independent_mechanism.py        carries MARIZOMIB_BRAIN_TO_BLOOD = 0.30, rat, TOTAL drug
+                                    (PMID 26681765), and its docstring says the module "INVERTS the
+                                    question" because no exposure figure can be derived for this
+                                    agent the way the others' were. The line's own earlier work
+                                    never borrowed an access ratio for it.
+    pulsed_kill.PEAK_OCCUPANCY      is (0.30, 0.60), and the docstring states the source: "Measured
+                                    in brain tissue of non-human primates: more than 30% of baseline
+                                    chymotrypsin-like activity (PMID 26681765)". So `kill_rate` is
+                                    built from TARGET OCCUPANCY MEASURED IN BRAIN. The drug's arrival
+                                    in brain is already inside that number.
+    full_ledger and route_verdict   multiplied that kill by `_mid((0.31, 1.0))` anyway. The line
+                                    entered in commit fb154e9, "Bring every enumerated route into the
+                                    computed model", as part of a bulk consolidation. No commit
+                                    message and no status section ever argued for it.
+
+So the defect is the opposite of what section 0u said. The wrong ratio was not borrowed; ANY ratio
+there double-charges the barrier, because a measured brain occupancy already accounts for what
+crossed. The model had been UNDERSTATING this agent since fb154e9.
+
+The strong justification Wes remembered is in the status document's own table, "paxalisib | Kp,uu 0.31
+| MEASURED, confirmed P-gp/BCRP non-substrate (PMID 27638506)", with the ceiling of 1.0 explained as
+passive equilibrium for a compound that is not pumped. That argument is sound, and sound for the class
+it was made about: oral non-substrate small molecules whose brain concentration must be inferred from
+plasma. Marizomib is not in that class and its brain effect was not inferred from plasma. Same
+compartment-versus-quantity pattern as 0q, one step further back.
+
+### A correction to my own previous answer
+
+The prior in 0u was centred on two anchors said to agree at about 0.30 "from different species,
+different drugs and different quantities". THEY ARE NOT INDEPENDENT. The rat total brain:blood ratio
+of 0.30 and the 0.30 floor of the brain occupancy range ARE THE SAME PAPER, PMID 26681765, reporting
+two different quantities that happen to share a value. An agreement between a number and itself pins
+nothing, and that was the load-bearing claim of the prior. It is withdrawn.
+
+### The verdict, with the double charge removed
+
+    fold        edge      fluid
+       1      0.1814     0.1816
+       4      0.0925     0.0925
+      10      0.0693     0.0693
+      20      0.0611     0.0611
+      40      0.0569     0.0569
+     100      0.0543     0.0543
+
+Every route closes at every site, and the hardest row closes at its 20x reachable ceiling with
++0.0611/day, against the +0.0246 originally published and the -0.0125 of section 0u. It still
+asymptotes rather than crossing, and the asymptote is now comfortably above zero at 0.0543, which is
+0d's prediction arriving exactly where it was predicted: beyond a few fold the colchicine-site agent
+stops contributing and the second mechanism carries the row alone. `still_open` is back to one row,
+the second primary.
+
+What remains, and it is a different uncertainty from access: the occupancy was measured in PRIMATES
+and in NORMAL brain. The sweep carries a transfer factor of 0.5 to 1.0 for that. Its ceiling is 1.0
+for a reason rather than by convention, because a tumour's vasculature is leaky where normal brain's
+is not, so normal brain is the conservative compartment and cannot be exceeded in the direction that
+would flatter the model.
+
+### The lesson, which is the one worth keeping
+
+An argument that was made and then lost is worse than one never made. The reason the borrowed ratio
+survived three reference passes, an algorithm audit and a citation sweep is that each checked whether
+a number had a source. None checked whether a number should be in the expression at all. The
+greppable constant `OCCUPANCY_IS_ALREADY_BRAIN_REFERENCED` and the test
+`test_the_kill_term_is_built_from_an_occupancy_measured_in_brain` exist so that the argument is now
+part of the suite rather than part of the history.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

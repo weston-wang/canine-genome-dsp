@@ -1,38 +1,53 @@
-"""The transfer prior that replaced a borrowed brain-access figure."""
+"""Why no access ratio belongs on the marizomib kill term."""
 
 import random
 
 from canine_dsp.core import brain_access as ba
 from canine_dsp.core import full_ledger as fl
-from canine_dsp.core.catalogue import PARENCHYMA
+from canine_dsp.core import independent_mechanism as im
+from canine_dsp.core import pulsed_kill as pk
+from canine_dsp.core.catalogue import GROWTH_PER_DAY, LEPTOMENINGEAL, PARENCHYMA
 
 
-def test_the_median_is_pinned_by_the_anchors_rather_than_chosen():
-    """Both anchors sit at about 0.30 and the log-uniform median lands on them."""
-    for v in ba.ANCHORS.values():
-        assert abs(ba.median() - v) < 0.02
-    assert ba.RANGE[0] < min(ba.ANCHORS.values()) < max(ba.ANCHORS.values()) < ba.RANGE[1]
+def test_the_kill_term_is_built_from_an_occupancy_measured_in_brain():
+    """THE WHOLE ARGUMENT. If this stops being true, the discount has to come back."""
+    assert ba.OCCUPANCY_IS_ALREADY_BRAIN_REFERENCED
+    assert "Measured in brain" in pk.__doc__ and "non-human primates" in pk.__doc__
+    assert pk.PEAK_OCCUPANCY[0] == 0.30
 
 
-def test_the_old_figure_was_above_the_whole_evidence_base():
-    assert ba.WHAT_THE_OLD_CODE_USED > max(ba.ANCHORS.values()) * 2
+def test_the_two_thirty_percent_figures_are_one_paper_not_two_anchors():
+    """The error in the previous answer, kept visible so it is not made again."""
+    assert im.MARIZOMIB_BRAIN_TO_BLOOD == pk.PEAK_OCCUPANCY[0]
+    assert ba.THE_PAPER_BEHIND_BOTH_THIRTY_PERCENT_FIGURES == "PMID 26681765"
+    assert "same paper" in ba.THE_CORRECTION["my_own_error"].lower()
 
 
-def test_draws_stay_inside_the_physical_ceiling():
-    rng = random.Random(3)
-    for _ in range(2000):
-        v = ba.draw(rng)
-        assert ba.RANGE[0] <= v <= ba.RANGE[1]
+def test_the_borrowed_range_belonged_to_a_different_agent_and_a_different_question():
+    assert ba.THE_RANGE_IT_WAS_BORROWED_FROM == (0.31, 1.0)
+    assert "paxalisib" in ba.THE_AGENT_THAT_RANGE_WAS_BUILT_FOR
+    assert ba.WHAT_THE_OLD_CODE_USED == sum(ba.THE_RANGE_IT_WAS_BORROWED_FROM) / 2
 
 
-def test_the_hardest_row_turns_over_inside_the_prior():
-    """It is not open everywhere and not closed everywhere: that is why it needs a sweep."""
-    assert fl.margin_with_potency_penalty(20, PARENCHYMA, ba.RANGE[1]) > 0
-    assert fl.margin_with_potency_penalty(20, PARENCHYMA, ba.RANGE[0]) < 0
-    assert fl.margin_with_potency_penalty(20, PARENCHYMA, ba.median()) < 0
+def test_the_transfer_factor_is_bounded_above_for_a_reason_not_by_convention():
+    """Normal brain is the conservative compartment: tumour vasculature is leakier."""
+    assert ba.SPECIES_AND_TUMOUR_TRANSFER[1] == 1.0
+    assert ba.central() == 1.0
+    rng = random.Random(4)
+    for _ in range(1000):
+        assert 0.5 <= ba.transfer(rng) <= 1.0
 
 
-def test_the_correction_records_what_was_NOT_wrong_as_well():
-    """The CSF-to-parenchyma factor is a different transfer and is deliberately kept."""
-    assert "NOT_wrong" in " ".join(ba.THE_CORRECTION)
-    assert "CSF-to-parenchyma" in ba.THE_CORRECTION["what_was_NOT_wrong"]
+def test_removing_the_double_charge_raises_every_margin_and_closes_the_hardest_row():
+    for site in (PARENCHYMA, LEPTOMENINGEAL):
+        for fold in (1, 4, 10, 20, 40, 100):
+            now = fl.margin_with_potency_penalty(fold, site)
+            then = fl.margin_with_potency_penalty(fold, site, ba.WHAT_THE_OLD_CODE_USED)
+            assert now > then, (site, fold)
+            assert now > 0, (site, fold)
+
+
+def test_it_still_asymptotes_rather_than_crossing():
+    far = fl.margin_with_potency_penalty(100.0, PARENCHYMA)
+    assert 0 < far < fl.margin_with_potency_penalty(20.0, PARENCHYMA)
+    assert far > GROWTH_PER_DAY * 0.9   # the second mechanism carries it on its own
