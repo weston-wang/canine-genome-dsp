@@ -68,6 +68,18 @@ MACHINERY: tuple[tuple[str, str, str], ...] = (
      "bone.scoring.HOW_OFTEN: a site resting on one dog or on a bundled count is left "
      "deliberately unscored rather than closed on a flattering guess or opened on an "
      "unflattering one (the eye and the meninges, 50 cells)"),
+    ("which question each measured delay answered, because two of them shared one label", NEW,
+     "bone.readout: survival and time-to-relapse were one constant in the effect table, so a "
+     "kill could be read off days a dog lived AFTER the disease came back; the two cohorts "
+     "reporting both readouts show the survival reading overstating the kill fivefold"),
+    ("what a piece of evidence licenses, separately from how strong it is", NEW,
+     "bone.readout.what_each_kill_may_be_used_for: a median delay is holding evidence whatever "
+     "its cohort size, and the share still free of disease many course-lengths after the last "
+     "dose is the one quantity here an arrest cannot imitate"),
+    ("a growth rate per prognostic stratum rather than one rate for every dog", NEW,
+     "bone.gates.growth_bar_per_stratum: the two blocks the largest trial randomised on differ "
+     "1.60-fold, measured inside one arm, and the ratio is a ceiling because the intervals are "
+     "measured under treatment"),
     ("one compartment per row in the site table", PORTED, "bone.sites.Site, 37 rows"),
     ("marks cover every row exactly once, so an absent row cannot read as closed", ADAPTED,
      "bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on "

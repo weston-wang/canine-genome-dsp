@@ -551,3 +551,89 @@ HOW_THIS_BAR_WAS_DERIVED = {
         "bone.clearance derives the burden twice and reports the agreement rather than averaging "
         "the two derivations.",
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# A growth rate per stratum, because one rate hands every stratum the easiest target
+# ---------------------------------------------------------------------------------------------
+
+WHY_ONE_RATE_IS_WRONG = (
+    "THE GROWTH RATE IS THE DENOMINATOR OF EVERY CLEARANCE REQUIREMENT ON THIS LINE, so one rate "
+    "across strata hands the worst stratum the easiest target and the best stratum a bar it does "
+    "not need. The prognostic groups in this disease are not a modelling convenience: they are "
+    "stratification factors that the trials themselves randomised on, so each has its own "
+    "measured disease-free interval in the same cohort, under the same protocol, read by the "
+    "same radiologists. That makes the ratio between strata a measurement rather than a transfer."
+)
+
+# Each stratum's own disease-free interval, all from the same arm of the same trial unless said.
+STRATA: dict[str, tuple[float, int, str]] = {
+    "no proximal humerus, normal alkaline phosphatase": (
+        210.0, 0, "the best of the four blocks the trial randomised on"),
+    "proximal humerus, raised alkaline phosphatase": (
+        131.0, 0, "the worst of the four blocks"),
+}
+STRATA_SOURCE = ("LeBlanc 2021, PMID 33753454, doi 10.1158/1078-0432.CCR-21-0315; the "
+                 "disease-free intervals of the four randomisation blocks within one arm, "
+                 "stratified prospectively on tumour location and alkaline phosphatase")
+
+A_SECOND_AXIS = (40.0, "kg", 0.007,
+                 "dogs under 40 kg lived significantly longer, p = 0.007 in 48 dogs (Bergman "
+                 "1996, PMID 8683484, doi 10.1111/j.1939-1676.1996.tb02031.x). A third axis, "
+                 "and not one this line can combine with the other two, because no cohort "
+                 "reports the cross")
+
+
+def growth_bar_per_stratum() -> dict:
+    """The growth rate scaled to each stratum, from the ratio of their measured intervals.
+
+    THE RATIO TRAVELS, NOT THE RATE. Each block's disease-free interval is a time to a detectable
+    burden, so for a common detection threshold the implied growth rates are in inverse ratio to
+    those intervals. That ratio is measured inside one arm of one trial, which is what makes it
+    usable; the absolute rate still comes from this line's own derivation.
+    """
+    base = growth_bar()["per_day"]
+    intervals = {k: v[0] for k, v in STRATA.items()}
+    reference = sum(intervals.values()) / len(intervals)
+    out = {}
+    for name, days in intervals.items():
+        factor = reference / days
+        out[name] = {
+            "disease_free_interval_days": days,
+            "factor_on_the_growth_rate": factor,
+            "median_rate": base["median"] * factor,
+            "p05": base["p05"] * factor,
+            "p95": base["p95"] * factor,
+            "doubling_days": math.log(2.0) / (base["median"] * factor),
+            "note": STRATA[name][2],
+        }
+    spread = max(v["median_rate"] for v in out.values()) / min(
+        v["median_rate"] for v in out.values())
+    return {
+        "by_stratum": out,
+        "one_rate_for_every_dog": base["median"],
+        "spread_between_the_best_and_worst_stratum": spread,
+        "source": STRATA_SOURCE,
+        "a_third_axis_not_combined": A_SECOND_AXIS,
+        "why": WHY_ONE_RATE_IS_WRONG,
+        "the_ratio_is_an_upper_bound_on_the_growth_difference": (
+            "THE INTERVALS ARE MEASURED UNDER TREATMENT, so the 1.60-fold ratio between the best "
+            "and worst block is a composite of how fast each stratum grows and how well each "
+            "responds, and attributing all of it to growth is the generous reading of a "
+            "difference in growth. The trial's own subgroup analysis says the response differs "
+            "too: within the arm that received the extra agent the blocks separated, and within "
+            "the arm that did not they did not, which is itself a statement that the strata "
+            "respond differently rather than only growing differently. So the per-stratum rates "
+            "here are CEILINGS on the spread, and a cohort reporting each block's interval "
+            "WITHOUT adjuvant treatment would be what separates the two halves. None exists: the "
+            "162-dog amputation-alone cohort is not stratified on either axis."),
+        "what_it_does_to_the_requirement": (
+            "the clearance requirement is a BURDEN in logs and does not move with the growth "
+            "rate, but what each agent DELIVERS does, because a one-off kill read off a measured "
+            "delay is g*dt/ln(10). So the worst stratum is credited with MORE logs from the same "
+            "drug, not fewer, and the stratum that needs the most help is the one the arithmetic "
+            "flatters. That is the opposite of the intuition and it is why the per-stratum rate "
+            "has to be carried rather than noted: the correct comparison is per stratum, with "
+            "each stratum's delay measured in that stratum, and no cohort on this line reports "
+            "a per-stratum delay for any agent except the one that supplied these intervals."),
+    }

@@ -55,7 +55,11 @@ def test_the_window_does_not_cap_a_one_off_kill():
     a = "carboplatin, six doses, after amputation"
     window = ki.TREATMENT_WINDOW[a][0][1]
     ceiling = sc.THE_COHORT_GROWTH_RATE * window / math.log(10.0)
-    assert sc.logs_at(a, si.Site.LUNG, sc.draw_one()) > ceiling
+    # On the uncorrected figure, for the reason in verify_the_scoring_bites: the readout
+    # correction lowers this agent's kill on its own grounds and must not be read as the window
+    # being applied as a cap.
+    row = next(x for x in ki.EFFECT_SOURCES if x.agent == a)
+    assert ki.one_off_log_kill(row, sc.THE_COHORT_GROWTH_RATE) > ceiling
 
 
 def test_an_arrest_removes_no_cells_and_the_count_does_not_move():
@@ -151,7 +155,12 @@ def test_robustness_reads_the_dose_distribution_not_the_margin():
     one = sc.how_the_kill_is_distributed(sc.PROGRAMMES[1])
     two = sc.how_the_kill_is_distributed(sc.PROGRAMMES[2])
     assert one["share_from_the_largest"] == 1.0 and one["concentrated"]
-    assert two["share_from_the_largest"] < 0.6 and not two["concentrated"]
+    # AFTER THE READOUT CORRECTION THIS GOT WORSE, and the number is the point: with the
+    # chemotherapy's kill cut to what its relapse interval supports, the activator carries about
+    # three quarters of the programme's logs, so adding a second agent no longer spreads the
+    # dose the way it did when both were read off survival differences.
+    assert 0.70 < two["share_from_the_largest"] < 0.80
+    assert two["concentrated"]
     assert two["herfindahl"] < one["herfindahl"]
 
 

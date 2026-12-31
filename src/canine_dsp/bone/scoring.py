@@ -272,10 +272,51 @@ def logs_at(agent: str, site: Site, d: Draw, backbone_days: float | None = None)
                 f"{agent!r} carries a kill read off a survival difference but records it at "
                 f"{s.measured_at.name}, and survival in this disease is set at "
                 f"{THE_COMPARTMENT_THAT_SETS_SURVIVAL.name}. {WHY_THE_LUNG_SETS_IT}")
-        logs = _kill.one_off_log_kill(s, THE_COHORT_GROWTH_RATE)
+        logs = _readout_corrected_logs(agent, s)
         logs *= _kill.credit_fraction(agent, site, d.distant_credit)
         best = max(best, logs)
     return best
+
+
+PRE_RELAPSE_SHARE = 1.0
+"""The share of a survival difference credited as pre-relapse for agents with no relapse reading.
+
+1.0 is the figure as the bundled label let it through, and it is kept as the DEFAULT only so
+that the sweep has a before-column; bone.readout says why no agent's whole survival difference
+can be cell killing. Set it to a value from
+``readout.PRE_RELAPSE_SHARE_OF_A_SURVIVAL_DIFFERENCE`` to score at a measured share.
+"""
+
+
+def _readout_corrected_logs(agent: str, s) -> float:
+    """The kill at the readout the paper actually reported, not at the bundled label.
+
+    Where the agent's own cohort reports a relapse interval as well as a survival, the relapse
+    reading REPLACES the survival one. Where only a survival exists on one side, the figure is
+    the CEILING of a bracket and this line scores at the FLOOR. See bone.readout.
+    """
+    from . import readout as _rd
+    both = _rd.BOTH_READOUTS_IN_ONE_COHORT.get(agent)
+    if both is None:
+        logs = _kill.one_off_log_kill(s, THE_COHORT_GROWTH_RATE)
+        return logs * PRE_RELAPSE_SHARE
+
+    if both["relapse"][0] is not None:
+        return _rd.kill_from_each_readout(
+            THE_COHORT_GROWTH_RATE)[agent]["logs_from_time_to_relapse"]
+    return _rd.bracket_for_an_agent_with_only_a_survival_reading(
+        both["relapse"][1], s.control_days, THE_COHORT_GROWTH_RATE)["logs"]["floor"]
+
+
+WHICH_END_OF_THE_BRACKET_THIS_LINE_SCORES = (
+    "THE FLOOR, and the choice is the user's own standing preference where a margin trades "
+    "against confidence. It is also the end the evidence points at: the two-year disease-free "
+    "share, which was used in deriving neither end, lands at the floor rather than the ceiling. "
+    "Scoring at the ceiling would have the programme clear three times as many dogs as the "
+    "largest cohort in this disease measured free of disease at two years, which is not a "
+    "difference of opinion about a prior -- a cleared dog is disease-free at every later day, so "
+    "the predicted cleared share cannot exceed a measured disease-free share at any day."
+)
 
 
 THE_WINDOW_IS_NOT_A_CEILING_ON_A_ONE_OFF_KILL = (
@@ -602,8 +643,14 @@ def verify_the_scoring_bites() -> dict:
         logs_at(x, st, fast) == 0.0 for x in LOCAL_AGENTS_WITH_A_SURVIVAL_READOUT
         for st in (Site.PRIMARY, Site.LUNG, Site.DISTANT_BONE))
 
+    # The window must not cap a one-off kill. This is checked on the UNCORRECTED figure, because
+    # the readout correction legitimately brings this agent below its own window ceiling and the
+    # question here is whether the window is being applied as a cap at all, not how large the
+    # kill is. Reading it off logs_at would conflate the two and the check would start passing
+    # for the wrong reason, or failing for one.
+    _row = next(x for x in _kill.EFFECT_SOURCES if x.agent == a)
     checks["the one-off kill is not capped by the treatment window"] = (
-        logs_at(a, Site.LUNG, fast)
+        _kill.one_off_log_kill(_row, THE_COHORT_GROWTH_RATE)
         > THE_COHORT_GROWTH_RATE * _kill.TREATMENT_WINDOW[a][0][1] / math.log(10.0))
 
     checks["an arrest lowers the bar and removes no cells"] = (
@@ -974,4 +1021,49 @@ def programmes_carrying_a_tested_and_failed_agent() -> dict:
             "agent with a measured negative both deliver zero logs and both change no cell. "
             "That is how a failed agent survives in a programme, and it is why the check is a "
             "guard rather than a note."),
+    }
+
+
+def sweep_the_pre_relapse_share() -> dict:
+    """Every programme re-scored at each share of a survival difference that is cell killing.
+
+    The grid did not move when the two CHECKABLE agents were corrected, because the cells that
+    close are carried by the macrophage activator and the agents that fell were already short.
+    That is the finding, not a reassurance: the closure rests on the one kill the correction
+    cannot reach directly. This sweep reaches it by transfer instead.
+    """
+    from . import readout as _rd
+    global PRE_RELAPSE_SHARE
+    shares = {"as carried, the whole survival difference": 1.0}
+    for name, (share, _src) in _rd.PRE_RELAPSE_SHARE_OF_A_SURVIVAL_DIFFERENCE.items():
+        shares[name] = share
+    original, rows = PRE_RELAPSE_SHARE, []
+    try:
+        for label, share in shares.items():
+            PRE_RELAPSE_SHARE = share
+            for programme in PROGRAMMES:
+                marks = score(programme)["marks"]
+                rows.append({"share": share, "share_named": label,
+                             "programme": programme.name,
+                             "closed": marks[CLOSED],
+                             "short": marks[PARTIAL],
+                             "nothing_arrives": marks[OPEN_UNREACHED],
+                             "arrives_with_no_kill": marks[OPEN_NO_KILL]})
+    finally:
+        PRE_RELAPSE_SHARE = original
+    # Ranked by closed cells, then by fewest cells left open, so that a programme which closes
+    # nothing because it REACHES nothing cannot win a tie against one that reaches every site.
+    def rank(r: dict) -> tuple:
+        return (r["closed"], -(r["nothing_arrives"] + r["arrives_with_no_kill"]))
+
+    best = {}
+    for r in rows:
+        key = r["share_named"]
+        if key not in best or rank(r) > rank(best[key]):
+            best[key] = r
+    return {
+        "rows": rows,
+        "best_programme_at_each_share": best,
+        "closure_survives_every_share": all(v["closed"] > 0 for v in best.values()),
+        "direction": _rd.DIRECTION_OF_THE_TRANSFER,
     }

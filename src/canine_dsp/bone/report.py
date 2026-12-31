@@ -525,19 +525,24 @@ def closing_a_route_is_not_clearing_the_tumour() -> str:
                        f"of the requirement, {r['dogs']} dogs)"
                        for r in logs["rows"][:5] if r["logs"] < 11.0)
            + ". " + _cap(logs["what_this_changes"]) + " " + _cap(logs["the_catch"]) + "\n",
-           "**The one check on this line that is not circular, and it passes.** Three quantities, "
-           "each from a different cohort, meet in one prediction: the starting burden from 162 "
-           "dogs amputated and given nothing else, the spread of that burden across dogs from the "
-           "SHAPE of the relapse curve in 48 dogs, and the log kill carboplatin delivers from the "
-           "disease-free interval in those same 48. The share of dogs whose burden sits below the "
-           f"kill comes out at {matched['predicted_share_cleared']:.1%}, against "
-           f"{matched['measured_share_free_of_disease_at_one_year']:.1%} measured free of disease "
-           f"at one year in that same arm, whose interval is "
+           "**The one check on this line that is not circular, and it now FAILS on the figure it "
+           "was written to confirm.** Three quantities, each from a different cohort, meet in one "
+           "prediction: the starting burden from 162 dogs amputated and given nothing else, the "
+           "spread of that burden across dogs from the SHAPE of a relapse curve, and the log kill "
+           "the chemotherapy delivers. Reading that kill off the SURVIVAL difference "
+           f"({matched['logs_delivered_reading_the_survival_difference']:.2f} logs) predicts "
+           f"{matched['predicted_share_cleared']:.1%} of dogs cleared, against "
+           f"{matched['measured_share_free_of_disease']:.1%} measured free of disease at day "
+           f"{matched['at_day']} in {matched['in_dogs']} dogs, whose interval is "
            f"{matched['interval_its_denominator_supports'][0]:.1%} to "
-           f"{matched['interval_its_denominator_supports'][1]:.1%}. It lands inside. "
-           + _cap(matched["nothing_was_fitted_to_it"]) + ". The arm is matched on purpose: "
-             "a sibling line's calibration passed on a coincidence because it compared a "
-             "prediction for one stage against a cohort of every stage.\n",
+           f"{matched['interval_its_denominator_supports'][1]:.1%}. That is not a disagreement "
+           "about a prior: a dog this model calls cleared is free of disease on every later day, "
+           "so the predicted share cannot exceed a measured one. Reading the same agent off its "
+           "cohort's RELAPSE interval "
+           f"({matched['logs_delivered_reading_the_relapse_interval']:.2f} logs) predicts "
+           f"{matched['predicted_share_cleared_at_the_relapse_reading']:.1%} and sits at the "
+           "bottom of that interval. "
+           + _cap(matched["which_reading_survives_the_check"]) + "\n",
            "**Three kinds of effect, which behave differently when the course stops.** "
            f"{len(kinds['a_rate'])} agents here are a rate, which holds only while the agent is "
            f"given; {len(kinds['all_or_nothing'])} are all-or-nothing, a compartment removed or "
@@ -955,6 +960,8 @@ def _bodies() -> dict[str, str]:
         "carrying-a-strength-between-strata": carrying_a_strength_between_strata(),
         "a-tested-and-failed-agent-in-a-programme": a_tested_and_failed_agent_in_a_programme(),
         "what-the-published-condition-is-worth": what_the_published_condition_is_worth(),
+        "a-growth-rate-for-each-kind-of-dog": a_growth_rate_for_each_kind_of_dog(),
+        "what-proves-a-cell-was-lost": what_proves_a_cell_was_lost(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),
@@ -1136,4 +1143,102 @@ def carrying_a_strength_between_strata() -> str:
         _cap(_scoring.TWO_RATIOS_ONE_AGENT),
         "",
         _cap(_scoring.AND_THE_CORRECTION_IS_NEARLY_FREE_HERE),
+    ])
+
+
+def a_growth_rate_for_each_kind_of_dog() -> str:
+    """The per-stratum growth rate, and what it does to the arithmetic."""
+    from . import gates as _gates
+    o = _gates.growth_bar_per_stratum()
+    rows = ["| stratum | disease-free interval | growth rate a day | doubling time |",
+            "|---|---|---|---|"]
+    for name, v in o["by_stratum"].items():
+        rows.append(f"| {name} | {v['disease_free_interval_days']:.0f} days | "
+                    f"{v['median_rate']:.4f} | {v['doubling_days']:.0f} days |")
+    rows.append(f"| every dog, as this line carried it until now | | "
+                f"{o['one_rate_for_every_dog']:.4f} | "
+                f"{0.6931 / o['one_rate_for_every_dog']:.0f} days |")
+    return "\n".join([
+        _cap(o["why"]),
+        "",
+        *rows,
+        "",
+        f"The spread between the best and worst stratum is "
+        f"{o['spread_between_the_best_and_worst_stratum']:.2f}-fold. " +
+        _cap(o["the_ratio_is_an_upper_bound_on_the_growth_difference"]),
+        "",
+        "AND THE CONSEQUENCE RUNS THE OTHER WAY FROM THE INTUITION. " +
+        _cap(o["what_it_does_to_the_requirement"]),
+        "",
+        "A third axis exists and is deliberately not combined with these two: " +
+        o["a_third_axis_not_combined"][3] + ".",
+    ])
+
+
+def what_proves_a_cell_was_lost() -> str:
+    """The readout split, the kills it moves, and the clearing ledger that follows."""
+    from . import clearance as _cl
+    from . import gates as _gates
+    from . import readout as _rd
+    from . import scoring as _sc
+    gr = _gates.growth_bar()["per_day"]["median"]
+    gap = _rd.the_gap_is_life_after_relapse()
+    each = _rd.kill_from_each_readout(gr)
+    ledger = _cl.the_clearing_ledger()
+    inv = _cl.the_kill_the_cure_fraction_implies()
+    sweep = _sc.sweep_the_pre_relapse_share()["best_programme_at_each_share"]
+
+    rows = ["| cohort | days to relapse | days to death | days lived with the disease back |",
+            "|---|---|---|---|"]
+    for agent, v in sorted(gap.items()):
+        rows.append(f"| {agent} | {v['treated_days_to_relapse']:.0f} | "
+                    f"{v['treated_days_to_death']:.0f} | {v['days_lived_after_relapse']:.0f} "
+                    f"({100 * v['share_of_the_treated_arm_spent_with_visible_disease']:.0f}%) |")
+
+    kills = ["| agent | logs as carried | logs its own relapse reading supports |", "|---|---|---|"]
+    for agent, v in sorted(each.items()):
+        kills.append(f"| {agent} | {v['logs_from_overall_survival']:.2f} | "
+                     f"{v['logs_from_time_to_relapse']:.2f} |")
+
+    swept = ["| share of a survival difference read as cell killing | cells closed | cells short |",
+             "|---|---|---|"]
+    for label, v in sweep.items():
+        swept.append(f"| {label} ({v['share']:.3f}) | {v['closed']} | {v['short']} |")
+
+    return "\n".join([
+        _cap(_rd.WHY_THEY_MUST_NOT_SHARE_A_LABEL),
+        "",
+        "The size of the error is measured rather than argued, because two cohorts here report "
+        "both readouts in the same dogs.",
+        "",
+        *rows,
+        "",
+        *kills,
+        "",
+        "THE CLOSURE DID NOT SURVIVE THIS. The cells that close are carried by one agent whose "
+        "trial reports only a survival difference, so the correction cannot reach it directly. "
+        "It is reached by transfer instead, and what transfers is not a kill but the share of a "
+        "survival difference that falls before relapse. " + _cap(_rd.DIRECTION_OF_THE_TRANSFER),
+        "",
+        *swept,
+        "",
+        _cap(_rd.WHAT_AN_ARREST_CANNOT_IMITATE),
+        "",
+        f"So the clearing claim is derived from the tail instead of from any median: "
+        f"{inv['measured_share_free_of_disease']:.1%} of {inv['in_dogs']} dogs free of disease at "
+        f"day {inv['at_day']}, which is {inv['course_lengths_after_the_last_dose']:.1f} course "
+        f"lengths after the last dose, implies {inv['implied_log_kill']:.2f} logs "
+        f"({inv['implied_log_kill_interval'][0]:.2f} to "
+        f"{inv['implied_log_kill_interval'][1]:.2f}). " + _cap(_cl.WHY_RUN_IT_BACKWARDS),
+        "",
+        f"| the ledger | logs |", "|---|---|",
+        f"| required of the adjuvant course | "
+        f"{ledger['logs_required_of_the_adjuvant_course']:.2f} |",
+        f"| supported by clearing evidence | {ledger['logs_clearing_evidence_supports']:.2f} |",
+        f"| the gap | {ledger['the_gap']:.2f} ({ledger['the_gap_as_a_fold']:.0f}-fold) |",
+        f"| the gap at the generous end | {ledger['the_gap_at_the_generous_end']:.2f} |",
+        "",
+        _cap(ledger["the_finding"]),
+        "",
+        _cap(_rd.CLEARING_IS_A_PROPERTY_OF_THE_COURSE_NOT_OF_AN_AGENT),
     ])

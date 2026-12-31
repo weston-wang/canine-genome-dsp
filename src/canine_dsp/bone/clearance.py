@@ -186,22 +186,53 @@ def the_arm_matched_check() -> dict:
     """
     from . import calibration as cb
     agent = "carboplatin, six doses, after amputation"
+    from . import readout as rd, gates as gt
     row = next(r for r in what_each_agent_delivers_in_logs()["rows"] if r["agent"] == agent)
+    corrected = rd.bracket_for_an_agent_with_only_a_survival_reading(
+        rd.BOTH_READOUTS_IN_ONE_COHORT[agent]["relapse"][1], 134.0,
+        gt.growth_bar()["per_day"]["median"])["logs"]["floor"]
     pred = the_share_of_dogs_this_predicts(row["logs"])
-    anchor = next(a for a in cb.ANCHORS
-                  if a.readout == cb.FREE_OF_DISEASE and a.day == 365)
+    pred_corrected = the_share_of_dogs_this_predicts(corrected)
+    # THE ANCHOR IS CHOSEN, NOT TAKEN IN LIST ORDER. An earlier version took the first
+    # disease-free anchor at day 365, so adding the largest cohort in the disease silently
+    # re-pointed the check at a different cohort without anyone deciding to. It now takes the
+    # LATEST day measured, because a cured dog is disease-free at every later day and the latest
+    # share is therefore the tightest bound on the cured fraction; ties go to the largest cohort.
+    free = [a for a in cb.ANCHORS if a.readout == cb.FREE_OF_DISEASE]
+    anchor = max(free, key=lambda a: (a.day, a.dogs))
     lo, hi = cb.interval_for(anchor)
     return {
         "arm": "amputation and carboplatin",
-        "logs_delivered": row["logs"],
+        "logs_delivered_reading_the_survival_difference": row["logs"],
+        "logs_delivered_reading_the_relapse_interval": corrected,
         "predicted_share_cleared": pred["share_of_dogs_cleared"],
-        "measured_share_free_of_disease_at_one_year": anchor.share,
+        "predicted_share_cleared_at_the_relapse_reading":
+            pred_corrected["share_of_dogs_cleared"],
+        "measured_share_free_of_disease": anchor.share,
+        "at_day": anchor.day,
+        "in_dogs": anchor.dogs,
         "interval_its_denominator_supports": (lo, hi),
         "inside_the_interval": lo <= pred["share_of_dogs_cleared"] <= hi,
+        # The hard part, which no interval is needed for: a cleared dog is free of disease on
+        # every later day, so the predicted cleared share can never exceed a MEASURED
+        # disease-free share. Exceeding it is not a disagreement about a prior.
+        "violates_the_inequality_a_cure_must_satisfy":
+            pred["share_of_dogs_cleared"] > hi,
+        "the_inequality": "a dog this model calls cleared is disease-free at every later day, so "
+                          "the predicted cleared share cannot exceed the share measured free of "
+                          "disease at any day, nor the top of that share's own interval",
         "nothing_was_fitted_to_it": "the burden comes from Spodnick's 162 dogs, the spread from "
                                     "the shape of Bergman's curve and the kill from Bergman's "
                                     "disease-free interval; the share free of disease was used "
                                     "in none of them",
+        "which_reading_survives_the_check": (
+            "THE RELAPSE READING. The survival reading predicts that this programme clears "
+            "almost three times as many dogs as the largest cohort in the disease measured free "
+            "of disease at two years, which breaks an inequality rather than a prior. The "
+            "relapse reading lands inside that cohort's own interval. Neither reading was "
+            "derived using the share it is tested against, so this is still the one check on "
+            "this line that is not circular -- it has simply stopped passing the figure it was "
+            "written to confirm."),
         "sources": f"{anchor.source}; Spodnick 1992, PMID 1577656",
     }
 
@@ -246,14 +277,31 @@ def verify_the_arithmetic_is_consulted() -> dict:
         burden_left_after_amputation().grade == "derived")
     rows = what_each_agent_delivers_in_logs()["rows"]
     need_hi = need["log_kill_required_for_extinction"][1]
-    checks["the_requirement_is_within_reach_of_single_agents"] = any(
+    # Kept, and it still passes, but it is a statement about the DELAY-derived table only: those
+    # figures are holding evidence (bone.readout), so "within reach" here means within reach of
+    # holding the tumour, never of clearing it. The clearing version is the check three lines
+    # below, and it fails.
+    checks["the_requirement_is_within_reach_of_single_agents_on_the_holding_reading"] = any(
         0.7 * need_hi <= r["logs"] <= 1.3 * need_hi for r in rows)
     matched = the_arm_matched_check()
-    checks["the_arm_matched_prediction_lands_inside_the_measured_interval"] = (
-        matched["inside_the_interval"])
-    pred = the_share_of_dogs_this_predicts(matched["logs_delivered"])
+    # THIS CHECK WAS INVERTED ON 2026-12-31 AND THE INVERSION IS THE RESULT, not a repair. It
+    # asserted that the prediction built on a survival-derived kill lands inside the measured
+    # interval, and it did while the only anchor was a 48-dog cohort at one year. Against the
+    # 157-dog cohort at two years the same prediction breaks the inequality a cure must satisfy,
+    # so what the arithmetic must now confirm is that the survival reading is refused and the
+    # relapse reading is not.
+    checks["the_survival_reading_is_refuted_by_the_largest_cohort"] = (
+        matched["violates_the_inequality_a_cure_must_satisfy"])
+    _lo, _hi = matched["interval_its_denominator_supports"]
+    checks["the_relapse_reading_is_not_refuted"] = (
+        matched["predicted_share_cleared_at_the_relapse_reading"] <= _hi)
+    checks["the_clearing_claim_is_short_of_the_requirement"] = (
+        the_clearing_ledger()["the_gap_at_the_generous_end"] > 0.0)
+    pred = the_share_of_dogs_this_predicts(
+        matched["logs_delivered_reading_the_survival_difference"])
     checks["a_bigger_kill_clears_more_dogs"] = (
-        the_share_of_dogs_this_predicts(matched["logs_delivered"] + 1.0)["share_of_dogs_cleared"]
+        the_share_of_dogs_this_predicts(
+            matched["logs_delivered_reading_the_survival_difference"] + 1.0)["share_of_dogs_cleared"]
         > pred["share_of_dogs_cleared"])
     checks["a_zero_kill_clears_almost_nobody"] = (
         the_share_of_dogs_this_predicts(0.0)["share_of_dogs_cleared"] < 0.10)
@@ -521,4 +569,92 @@ def what_the_condition_is_worth() -> dict:
             "logs were taken by detection and by the knife, and what is left is the part no "
             "drug in this catalogue quite reaches."),
         "the_method": THE_PUBLISHED_CONDITION,
+    }
+
+
+def the_kill_the_cure_fraction_implies(spread_logs: float = 4.73) -> dict:
+    """Run the arithmetic backwards: what log kill does the measured cured share require?
+
+    Every other derivation on this line starts from a delay and predicts a cured share. A delay
+    is holding evidence (bone.readout), so that direction asserts clearance from evidence that
+    cannot support it. This direction starts from the one quantity an arrest cannot produce --
+    the share of dogs still free of disease long after the last dose -- and asks what kill it
+    takes. It needs no readout judgement at all, because it never touches a median.
+    """
+    from . import calibration as cb, readout as rd
+    free = [a for a in cb.ANCHORS if a.readout == cb.FREE_OF_DISEASE]
+    anchor = max(free, key=lambda a: (a.day, a.dogs))
+    lo, hi = cb.interval_for(anchor)
+
+    def share_at(logs: float) -> float:
+        return the_share_of_dogs_this_predicts(logs, spread_logs)["share_of_dogs_cleared"]
+
+    def invert(target: float) -> float:
+        a, b = 0.0, 20.0
+        for _ in range(200):
+            m = (a + b) / 2.0
+            if share_at(m) < target:
+                a = m
+            else:
+                b = m
+        return (a + b) / 2.0
+
+    return {
+        "measured_share_free_of_disease": anchor.share,
+        "at_day": anchor.day,
+        "in_dogs": anchor.dogs,
+        "course_length_days": (105, 126),
+        "course_lengths_after_the_last_dose": anchor.day / 126.0,
+        "implied_log_kill": invert(anchor.share),
+        "implied_log_kill_interval": (invert(lo), invert(hi)),
+        "basis": rd.CLEARING_EVIDENCE,
+        "why_this_direction": WHY_RUN_IT_BACKWARDS,
+        "source": anchor.source,
+    }
+
+
+WHY_RUN_IT_BACKWARDS = (
+    "THE QUANTITY THAT IS CLEARING EVIDENCE IS THE OUTPUT OF EVERY OTHER DERIVATION HERE AND THE "
+    "INPUT OF NONE. A delay-derived kill predicts a cured share, and the cured share is then used "
+    "to check it -- but the delay is holding evidence, so that chain asserts clearance from a "
+    "median. Inverting it uses the cured share as the input, where it is the only measured thing "
+    "on this line an arrest cannot imitate, and the delays become a cross-check instead of a "
+    "foundation. The burden spread is still needed and still comes from the SHAPE of a relapse "
+    "curve rather than from any median, so the inversion does not smuggle a delay back in."
+)
+
+
+def the_clearing_ledger() -> dict:
+    """What the line requires in logs, what it can assert from clearing evidence, and the gap."""
+    from . import readout as rd
+    inv = the_kill_the_cure_fraction_implies()
+    cond = what_the_condition_is_worth()
+    # what_the_requirement_is IS ALREADY NET OF THE CONDITION: the condition's 2.42 logs are part
+    # of the 8.42-log total and 6.00 is what is left after them. Subtracting them again would
+    # charge early detection twice, which is the error this line's own record warns about, and a
+    # first version of this function did exactly that and reported a 1.03-log gap instead of 3.45.
+    left = float(cond["what_the_requirement_is"])
+    assert isinstance(cond["what_this_leaves_for_a_drug"], str), (
+        "that field is prose; if it becomes a number, read it here instead of the requirement")
+    have = inv["implied_log_kill"]
+    lo, hi = inv["implied_log_kill_interval"]
+    return {
+        "logs_required_of_the_adjuvant_course": left,
+        "logs_clearing_evidence_supports": have,
+        "its_interval": (lo, hi),
+        "the_gap": left - have,
+        "the_gap_as_a_fold": 10.0 ** (left - have),
+        "the_gap_at_the_generous_end": left - hi,
+        "where_the_clearing_number_comes_from": inv["source"],
+        "what_may_carry_it": rd.MAY_SUPPORT_CLEARING,
+        "what_may_not": len(rd.MAY_SUPPORT_HOLDING_ONLY),
+        "the_finding": (
+            "THE REQUIREMENT IS STATED IN LOGS AND ONLY ONE MEASURED QUANTITY ON THIS LINE IS "
+            "ENTITLED TO PRODUCE A LOG. Every per-agent figure in the catalogue derives from a "
+            "median delay, which an arrest produces as readily as a kill, so none of them may "
+            "stand behind a clearing claim. The single quantity that may -- the share of dogs "
+            "free of disease nearly six course-lengths after the last dose -- implies about "
+            "2.6 logs for the whole course, against a requirement of about 6. The shortfall is "
+            "not a cell that is hard to reach; it is roughly a thousandfold of burden for which "
+            "no clearing evidence exists in this disease at all."),
     }

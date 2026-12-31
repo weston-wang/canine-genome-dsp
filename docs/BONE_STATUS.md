@@ -176,9 +176,9 @@ cohort. They are not the donor's, and they are not inherited here either. They a
 re-read at origin, like any other.
 
 <!-- inheritance:begin -->
-Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 14 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
+Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 15 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
 
-14 ported, 8 adapted, 8 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
+14 ported, 8 adapted, 11 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
 
 | Component of the reference method | Status here | Where it lives, or why it waits |
 | --- | --- | --- |
@@ -187,6 +187,9 @@ Branched from `project/spleen at commit e2f49a1`. Numbers carried from another l
 | one place a route may be marked closed, with the guards in front of the scoring | new on this line | bone.closure: the agent's mechanism may not be what the escape removes (111 of 525 pairings refused), the reading is declared, and the operation decides which sites exist |
 | every route scored at every site under a named programme, counted rather than read off the binding cell | new on this line | bone.scoring: 625 cells a programme, open split into nothing-arrives and nothing-that-arrives-kills, both the holding and the clearing verdict on each cell, and robustness read off how the dose is distributed rather than off the margin |
 | how often a site is involved at all, graded before any plan is built for it | new on this line | bone.scoring.HOW_OFTEN: a site resting on one dog or on a bundled count is left deliberately unscored rather than closed on a flattering guess or opened on an unflattering one (the eye and the meninges, 50 cells) |
+| which question each measured delay answered, because two of them shared one label | new on this line | bone.readout: survival and time-to-relapse were one constant in the effect table, so a kill could be read off days a dog lived AFTER the disease came back; the two cohorts reporting both readouts show the survival reading overstating the kill fivefold |
+| what a piece of evidence licenses, separately from how strong it is | new on this line | bone.readout.what_each_kill_may_be_used_for: a median delay is holding evidence whatever its cohort size, and the share still free of disease many course-lengths after the last dose is the one quantity here an arrest cannot imitate |
+| a growth rate per prognostic stratum rather than one rate for every dog | new on this line | bone.gates.growth_bar_per_stratum: the two blocks the largest trial randomised on differ 1.60-fold, measured inside one arm, and the ratio is a ceiling because the intervals are measured under treatment |
 | one compartment per row in the site table | ported | bone.sites.Site, 37 rows |
 | marks cover every row exactly once, so an absent row cannot read as closed | adapted | bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on the row and in MARK_SETS, and the two are compared |
 | OUT OF SCOPE as its own mark, separate from N/A | ported | bone.sites, four rows |
@@ -1168,7 +1171,7 @@ This disease puts that question in its sharpest form, because the operation remo
 
 **And read in logs, the shortfall is quantitative rather than hopeless.** Read as rates, nothing on this line reaches the growth bar and the picture looks closed. The same measurements read over the window each agent is actually given deliver: focused radiation to the primary instead of surgery 7.51 logs (119% of the requirement, 123 dogs); cisplatin, four doses, after amputation 6.07 logs (96% of the requirement, 25 dogs); carboplatin, six doses, after amputation 5.48 logs (87% of the requirement, 324 dogs); macrophage activator in liposomes (L-MTP-PE) 5.37 logs (85% of the requirement, 14 dogs). Read as rates, nothing on this line reaches the growth bar and the picture is hopeless. Read in logs over the window each agent is actually given, the strongest single agents deliver most of what is required. The shortfall is quantitative, and two agents that do not share a mechanism would exceed it on paper, which is what makes the search worth running at all. Adding logs assumes the second agent kills independently of the first, which is the additivity question, and it assumes every cell is reachable by both, which is what the site table is for. Neither is granted here.
 
-**The one check on this line that is not circular, and it passes.** Three quantities, each from a different cohort, meet in one prediction: the starting burden from 162 dogs amputated and given nothing else, the spread of that burden across dogs from the SHAPE of the relapse curve in 48 dogs, and the log kill carboplatin delivers from the disease-free interval in those same 48. The share of dogs whose burden sits below the kill comes out at 40.8%, against 27.5% measured free of disease at one year in that same arm, whose interval is 21.1% to 35.0%. It lands inside. The burden comes from Spodnick's 162 dogs, the spread from the shape of Bergman's curve and the kill from Bergman's disease-free interval; the share free of disease was used in none of them. The arm is matched on purpose: a sibling line's calibration passed on a coincidence because it compared a prediction for one stage against a cohort of every stage.
+**The one check on this line that is not circular, and it now FAILS on the figure it was written to confirm.** Three quantities, each from a different cohort, meet in one prediction: the starting burden from 162 dogs amputated and given nothing else, the spread of that burden across dogs from the SHAPE of a relapse curve, and the log kill the chemotherapy delivers. Reading that kill off the SURVIVAL difference (5.48 logs) predicts 40.8% of dogs cleared, against 14.3% measured free of disease at day 730 in 157 dogs, whose interval is 9.7% to 20.6%. That is not a disagreement about a prior: a dog this model calls cleared is free of disease on every later day, so the predicted share cannot exceed a measured one. Reading the same agent off its cohort's RELAPSE interval (1.70 logs) predicts 9.5% and sits at the bottom of that interval. THE RELAPSE READING. The survival reading predicts that this programme clears almost three times as many dogs as the largest cohort in the disease measured free of disease at two years, which breaks an inequality rather than a prior. The relapse reading lands inside that cohort's own interval. Neither reading was derived using the share it is tested against, so this is still the one check on this line that is not circular -- it has simply stopped passing the figure it was written to confirm.
 
 **Three kinds of effect, which behave differently when the course stops.** 11 agents here are a rate, which holds only while the agent is given; 7 are all-or-nothing, a compartment removed or replaced, which does not stop; and cisplatin into the limb artery, with radiation, before limb-sparing surgery and radiation before limb-sparing surgery are conditioning for another step and carry no kill of their own. The toxicity budget stops every rate, so whatever a rate achieved is spent by the time the horizon starts; an all-or-nothing effect is still in place at ten years. On this line the primary is dealt with by an all-or-nothing effect and the disease that kills is dealt with by rates, which is precisely the wrong way round for a durability question and is the reason the clearance arithmetic above is the one that matters.
 
@@ -1639,7 +1642,7 @@ HOLDING AND CLEARING ARE ANSWERED SEPARATELY ON EVERY CELL. HOLDING AND CLEARING
 
 For the recorded programme, clearing closes 308 cells with 242 short of the 6.18 logs required.
 
-ROBUSTNESS IS A PROPERTY OF HOW THE DOSE IS SPREAD, not of the margin. Standard care rests every log it delivers on one drug; the recorded programme splits them 51/49 between two. If the larger contributor is the uncertain one, the programme's verdict is that agent's verdict however good the total looks, and a margin cannot tell the two apart.<!-- every-route-at-every-site:end -->
+ROBUSTNESS IS A PROPERTY OF HOW THE DOSE IS SPREAD, not of the margin. Standard care rests every log it delivers on one drug; the recorded programme splits them 75/25 between two. If the larger contributor is the uncertain one, the programme's verdict is that agent's verdict however good the total looks, and a margin cannot tell the two apart.<!-- every-route-at-every-site:end -->
 
 ## What the evidence can and cannot say (2026-12-31)
 
@@ -1698,3 +1701,59 @@ EVERY TRIAL THIS LINE READS ENROLLS DOGS 'FREE OF GROSS METASTATIC DISEASE', and
 The condition is worth 2.42 logs of a 8.42 log problem, so 29% of it is solved before a drug is given, and the adjuvant course has to find the remaining 6.00 logs. Carboplatin delivers 5.48 of them. That is the whole arithmetic of this disease in one line, and it says why the gap is small and why it has not closed: the easy logs were taken by detection and by the knife, and what is left is the part no drug in this catalogue quite reaches.
 
 AND THE CONDITION LEAKS, measured rather than assumed: 10 of 66 dogs called clear are not (15.2%), because whole-body CT missed bone lesions that a metabolic scan found suspicious for spread in 10 of 66 dogs at staging. BONE, which is where the cells this programme leaves open sit. The leak and the open cells are the same dogs: a dog with an unseen bone deposit is enrolled as clear, carries a burden above the derived one, and is at the site nothing in the blood reaches.<!-- what-the-published-condition-is-worth:end -->
+
+## A growth rate for each kind of dog (2026-12-31)
+
+<!-- a-growth-rate-for-each-kind-of-dog:begin -->
+THE GROWTH RATE IS THE DENOMINATOR OF EVERY CLEARANCE REQUIREMENT ON THIS LINE, so one rate across strata hands the worst stratum the easiest target and the best stratum a bar it does not need. The prognostic groups in this disease are not a modelling convenience: they are stratification factors that the trials themselves randomised on, so each has its own measured disease-free interval in the same cohort, under the same protocol, read by the same radiologists. That makes the ratio between strata a measurement rather than a transfer.
+
+| stratum | disease-free interval | growth rate a day | doubling time |
+|---|---|---|---|
+| no proximal humerus, normal alkaline phosphatase | 210 days | 0.0692 | 10 days |
+| proximal humerus, raised alkaline phosphatase | 131 days | 0.1109 | 6 days |
+| every dog, as this line carried it until now | | 0.0852 | 8 days |
+
+The spread between the best and worst stratum is 1.60-fold. THE INTERVALS ARE MEASURED UNDER TREATMENT, so the 1.60-fold ratio between the best and worst block is a composite of how fast each stratum grows and how well each responds, and attributing all of it to growth is the generous reading of a difference in growth. The trial's own subgroup analysis says the response differs too: within the arm that received the extra agent the blocks separated, and within the arm that did not they did not, which is itself a statement that the strata respond differently rather than only growing differently. So the per-stratum rates here are CEILINGS on the spread, and a cohort reporting each block's interval WITHOUT adjuvant treatment would be what separates the two halves. None exists: the 162-dog amputation-alone cohort is not stratified on either axis.
+
+AND THE CONSEQUENCE RUNS THE OTHER WAY FROM THE INTUITION. The clearance requirement is a BURDEN in logs and does not move with the growth rate, but what each agent DELIVERS does, because a one-off kill read off a measured delay is g*dt/ln(10). So the worst stratum is credited with MORE logs from the same drug, not fewer, and the stratum that needs the most help is the one the arithmetic flatters. That is the opposite of the intuition and it is why the per-stratum rate has to be carried rather than noted: the correct comparison is per stratum, with each stratum's delay measured in that stratum, and no cohort on this line reports a per-stratum delay for any agent except the one that supplied these intervals.
+
+A third axis exists and is deliberately not combined with these two: dogs under 40 kg lived significantly longer, p = 0.007 in 48 dogs (Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), [doi 10.1111/j.1939-1676.1996.tb02031.x](<https://doi.org/10.1111/j.1939-1676.1996.tb02031.x>)). A third axis, and not one this line can combine with the other two, because no cohort reports the cross.<!-- a-growth-rate-for-each-kind-of-dog:end -->
+
+## What proves a cell was lost, and what only proves it stopped (2026-12-31)
+
+<!-- what-proves-a-cell-was-lost:begin -->
+A KILL IS DERIVED FROM A DELAY, SO THE DELAY HAS TO BE A DELAY IN THE DISEASE. Days before relapse are days the treatment held the burden below detection, and converting them into cell divisions is the whole basis of this line's potency table. Days after relapse are days a dog lived WITH the disease, bought by whatever was done next. Crediting them to the adjuvant drug asserts that a cell was killed by a treatment that had already stopped, in a dog whose tumour was already visible again. The two quantities also move in opposite directions for the same reason: a cohort with good salvage care has a LONGER survival and an UNCHANGED relapse time, so the better the follow-up care, the larger the kill the survival reading invents.
+
+The size of the error is measured rather than argued, because two cohorts here report both readouts in the same dogs.
+
+| cohort | days to relapse | days to death | days lived with the disease back |
+|---|---|---|---|
+| carboplatin, six doses, after amputation | 180 | 282 | 102 (36%) |
+| peptide vaccine made from bacteria-infected tumour cells | 308 | 621 | 313 (50%) |
+
+| agent | logs as carried | logs its own relapse reading supports |
+|---|---|---|
+| peptide vaccine made from bacteria-infected tumour cells | 12.69 | 2.52 |
+
+THE CLOSURE DID NOT SURVIVE THIS. The cells that close are carried by one agent whose trial reports only a survival difference, so the correction cannot reach it directly. It is reached by transfer instead, and what transfers is not a kill but the share of a survival difference that falls before relapse. A FLOOR, because the 1989 trial's control arm received empty liposomes and no salvage treatment, so less of its survival difference can be post-relapse life than in a cohort followed thirty years later. A floor on the share is a floor on the kill.
+
+| share of a survival difference read as cell killing | cells closed | cells short |
+|---|---|---|
+| as carried, the whole survival difference (1.000) | 308 | 242 |
+| measured (0.198) | 0 | 550 |
+| bounded_below (0.311) | 0 | 550 |
+
+A DOG STILL FREE OF DISEASE LONG AFTER THE LAST DOSE. The adjuvant course here runs 105 to 126 days. The measured share free of disease at 730 days therefore sits about five course lengths past the end of treatment, with nothing being given. An arrest that ends when the drug ends cannot put a dog there; only a burden actually removed can. This is why the clearing claim on this line is derived from the TAIL of the measured curve and not from any median, and why the derivation is stronger rather than weaker for being clinical: it is measured in the animal, over the right duration, with the treatment withdrawn, which is the one condition a dish cannot reproduce.
+
+So the clearing claim is derived from the tail instead of from any median: 14.3% of 157 dogs free of disease at day 730, which is 5.8 course lengths after the last dose, implies 2.55 logs (1.73 to 3.42). THE QUANTITY THAT IS CLEARING EVIDENCE IS THE OUTPUT OF EVERY OTHER DERIVATION HERE AND THE INPUT OF NONE. A delay-derived kill predicts a cured share, and the cured share is then used to check it -- but the delay is holding evidence, so that chain asserts clearance from a median. Inverting it uses the cured share as the input, where it is the only measured thing on this line an arrest cannot imitate, and the delays become a cross-check instead of a foundation. The burden spread is still needed and still comes from the SHAPE of a relapse curve rather than from any median, so the inversion does not smuggle a delay back in.
+
+| the ledger | logs |
+|---|---|
+| required of the adjuvant course | 6.00 |
+| supported by clearing evidence | 2.55 |
+| the gap | 3.45 (2801-fold) |
+| the gap at the generous end | 2.58 |
+
+THE REQUIREMENT IS STATED IN LOGS AND ONLY ONE MEASURED QUANTITY ON THIS LINE IS ENTITLED TO PRODUCE A LOG. Every per-agent figure in the catalogue derives from a median delay, which an arrest produces as readily as a kill, so none of them may stand behind a clearing claim. The single quantity that may -- the share of dogs free of disease nearly six course-lengths after the last dose -- implies about 2.6 logs for the whole course, against a requirement of about 6. The shortfall is not a cell that is hard to reach; it is roughly a thousandfold of burden for which no clearing evidence exists in this disease at all.
+
+THE ONE CLEARING NUMBER ON THIS LINE CANNOT BE ATTRIBUTED TO A DRUG. The dogs free of disease at two years had the limb removed AND six doses of carboplatin, and no arm separates them, so the 2.55 logs the tail implies belong to the whole course. Splitting it between the operation and the drug would be an assumption dressed as an allocation. This matters for the grid: a cell may be marked closed by the COURSE, and no single agent in the catalogue carries clearing evidence of its own, so every per-agent closure on this line is a holding statement until a kill assay in this tumour exists or another cohort separates the arms.<!-- what-proves-a-cell-was-lost:end -->

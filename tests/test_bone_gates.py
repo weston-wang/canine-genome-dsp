@@ -241,3 +241,18 @@ def test_the_sign_of_the_coupling_is_stated_with_the_derivation_that_sets_it():
     assert c["so_the_coupling"].startswith("COMPOUNDS")
     assert "cancel" in c["what_would_remove_the_coupling"]
     assert "not independent" in c["the_consequence_for_the_clearance_arithmetic"].lower()
+
+
+def test_the_growth_rate_is_carried_per_stratum():
+    o = g.growth_bar_per_stratum()
+    strata = o["by_stratum"]
+    assert len(strata) == 2
+    worst = strata["proximal humerus, raised alkaline phosphatase"]
+    best = strata["no proximal humerus, normal alkaline phosphatase"]
+    assert worst["median_rate"] > o["one_rate_for_every_dog"] > best["median_rate"]
+    assert 1.5 < o["spread_between_the_best_and_worst_stratum"] < 1.7
+    assert worst["doubling_days"] < best["doubling_days"]
+    # The intervals are measured under treatment, so the spread is a ceiling, and the record
+    # must say so rather than presenting it as a growth difference.
+    assert "CEILINGS" in o["the_ratio_is_an_upper_bound_on_the_growth_difference"]
+    assert "PMID 33753454" in o["source"]

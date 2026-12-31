@@ -44,13 +44,24 @@ def test_in_logs_the_shortfall_is_quantitative_not_qualitative():
     assert "additivity" in d["the_catch"]
 
 
-def test_the_arm_matched_prediction_lands_inside_the_measured_interval():
-    """The one non-circular validation on this line."""
+def test_the_arm_matched_check_refutes_the_survival_reading():
+    """The one non-circular validation on this line, which now fails on the survival reading.
+
+    It was written to confirm a kill derived from a survival difference and it did, against a
+    48-dog cohort whose interval was fourteen points wide. Against the 157-dog cohort at two
+    years it refutes it instead, and the refutation is an inequality rather than a prior: a dog
+    the model calls cleared is free of disease on every later day.
+    """
     m = cz.the_arm_matched_check()
-    assert m["inside_the_interval"]
     lo, hi = m["interval_its_denominator_supports"]
-    assert lo <= m["predicted_share_cleared"] <= hi
-    assert 0.25 < m["measured_share_free_of_disease_at_one_year"] < 0.35
+    assert not m["inside_the_interval"]
+    assert m["violates_the_inequality_a_cure_must_satisfy"]
+    assert m["predicted_share_cleared"] > hi
+    assert m["at_day"] == 730 and m["in_dogs"] == 157
+    assert 0.09 < m["measured_share_free_of_disease"] < 0.20
+    # The relapse reading is what survives, and it sits at the bottom of the same interval.
+    assert m["predicted_share_cleared_at_the_relapse_reading"] < m["predicted_share_cleared"]
+    assert abs(m["predicted_share_cleared_at_the_relapse_reading"] - lo) < 0.03
     assert "PMID" in m["sources"]
 
 
@@ -87,8 +98,14 @@ def test_an_agent_with_no_recorded_kind_is_refused():
 
 def test_the_arithmetic_is_consulted():
     checks = cz.verify_the_arithmetic_is_consulted()
-    assert len(checks) >= 6
+    assert len(checks) >= 8
     assert all(checks.values()), [k for k, v in checks.items() if not v]
+    # The two that replaced the old "the prediction lands inside the interval": one refuses the
+    # survival reading, one keeps the relapse reading, and one says the gap is real at the
+    # generous end of the measured interval rather than only at the central estimate.
+    assert checks["the_survival_reading_is_refuted_by_the_largest_cohort"]
+    assert checks["the_relapse_reading_is_not_refuted"]
+    assert checks["the_clearing_claim_is_short_of_the_requirement"]
 
 
 def test_the_horizon_is_stated_with_the_dogs_expected_life_beside_it():
