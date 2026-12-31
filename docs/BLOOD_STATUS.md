@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 150 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 152 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 50 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -856,3 +856,41 @@ a class assumption rather than a measurement, which is where the next sourcing p
 What this does **not** yet say is which smaller programme fits. That is the dose search, and it is
 the next module: the loads are linear in dose and so is the kill, so it is a constrained
 optimisation and not a search over combinations.
+
+## B.12 Where the backbone's own effect went (2026-12-31)
+
+The sharpest question asked of this design, and it comes from another line that found the same
+shape: **where kills are counted against a growth bar taken from a treated arm, the backbone's own
+effect is credited to neither side, or to both.**
+
+This line's bar is 0.1645/day, derived from a regrowth interval of 56 days measured in dogs who
+were **on the four-drug protocol throughout**. So the bar is not an untreated growth rate. It is
+the rate at which the disease came back *in spite of* the backbone. Every potency is then entered
+as a multiple of that bar — the backbone's own four drugs included.
+
+**The split is not identifiable.** One cohort gives one equation, observed regrowth = true growth
+− what the backbone was doing, with two unknowns. No canine cohort of this disease reports an
+untreated regrowth interval, and the 7.5-day untreated survival figure is a survival time, not a
+regrowth rate, so it cannot close the system either.
+
+Both readings, at the body, in the hardest dog:
+
+| reading | true growth | backbone credited | margin | net logs |
+|---|---|---|---|---|
+| the observed regrowth **is** the growth (the cohort gets the credit) | 0.1645/day | 0.1472/day | **−0.0173/day** | −2.69 |
+| the backbone was doing what the model credits it with (the drugs get the credit) | 0.3117/day | 0.1472/day | **−0.1645/day** | −18.15 |
+
+**The margin is not invariant, and the difference is exactly the backbone's own credited kill.**
+Reading one — which is what this line has been computing — is the flattering one, by a factor of
+about ten in the margin. That is the second time in one day the growth bar has turned out to be
+read in the flattering direction.
+
+**What it does and does not change.** Swept across the whole range, as the share of true growth the
+backbone was cancelling, the net runs −2.69, −6.48, −12.40, −22.96, −47.10, −158.11 logs against
+the 25.33 eradication needs. So **the conclusion survives the unidentifiability in the direction
+that matters**: the backbone falls short at every share and only gets further short. What the
+unidentifiability forbids is the opposite claim — under the flattering reading a −0.017/day
+shortfall reads like a near miss that a small addition would close, and it is not one.
+
+This is reported as a range with its direction named, not resolved, because resolving it would
+mean choosing one of two readings the record cannot separate.

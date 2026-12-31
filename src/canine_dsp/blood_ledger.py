@@ -1925,3 +1925,16 @@ class_assumption(
     "kilogram. The rate itself is the systemic-agent class figure, because the canine study "
     "reports the dose at which the organ fails rather than a rate at a usable dose. Labelled an "
     "assumption for exactly that reason -- a threshold is not a rate, and this line has no rate.")
+
+convention(
+    "attribution_sweep_points", 11.0, "points",
+    "How many shares the attribution sweep tests between the two readings of where the comparator "
+    "arm's own effect went. A sweep over part of a range is a claim and not a sweep, so this runs "
+    "the whole range rather than a flattering part of it.")
+
+convention(
+    "attribution_share_highest", 0.9, "share of true growth",
+    "The top of the attribution sweep: the largest share of the true growth rate that the "
+    "four-drug backbone might have been cancelling. Stops short of one because at one the implied "
+    "true growth is infinite -- a backbone that exactly cancelled growth would make the observed "
+    "regrowth zero, and it was 56 days, so one is excluded by the observation itself.")

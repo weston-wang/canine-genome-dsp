@@ -1,0 +1,139 @@
+"""Where did the backbone's own effect go?
+
+THE QUESTION, put by another line of this project and the sharpest one asked of this design. This
+line's growth bar is derived from a regrowth interval of 56 days measured in dogs who were ON THE
+FOUR-DRUG PROTOCOL THROUGHOUT. So the bar is not an untreated growth rate: it is the rate at which
+the disease came back IN SPITE OF the backbone. Every agent's potency is then entered as a multiple
+of that bar, the backbone's four drugs included. The backbone's own effect is therefore inside the
+growth bar AND credited to the drugs -- or inside the bar and credited to nothing -- depending on
+how the bar is read, and the two readings are not the same.
+
+WHAT IS AND IS NOT IDENTIFIABLE. One cohort gives one equation:
+
+    observed net regrowth = true growth - what the backbone was doing
+
+with two unknowns. Nothing in that cohort separates them, and no other canine cohort of this
+disease reports an untreated regrowth interval. So the split is NOT identifiable from the record,
+and choosing one reading silently is the fault. What the project's standing rule asks for in that
+situation is a stated prior and a sweep, with the direction named -- which is what this module
+does.
+
+THE DIRECTION, WHICH IS THE PART THAT MATTERS. Attributing the backbone's effect to the DRUGS
+makes the true growth faster than the bar and every margin harder. Attributing it to the COHORT --
+treating the observed regrowth as the growth itself -- is the flattering reading, and it is the one
+this line has been using. So the current figures are the generous end of an unidentifiable range,
+and that is the second time in one day that this line's growth bar has turned out to be read in the
+flattering direction.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Optional
+
+from .blood_growth import reported_bar
+from .blood_ledger import LEDGER
+from .core.blood_regimen import Compartment, Stratum
+from . import blood_routes as R
+from . import blood_schedule as S
+
+#: The programme the growth bar's own cohort was given. Named here rather than assumed, because
+#: the whole question is which arm the bar came from.
+THE_COHORTS_OWN_PROGRAMME = R.BACKBONE
+
+
+@dataclass(frozen=True)
+class Attribution:
+    """One reading of where the comparator arm's effect went."""
+
+    name: str
+    true_growth_per_day: float
+    backbone_kill_per_day: float
+    observed_net_per_day: float
+    margin_per_day: float
+    logs_needed: float
+    net_logs: float
+    note: str
+
+
+def _credited_backbone_kill(stratum: Stratum, compartment: Compartment,
+                            mode: str = "conservative") -> float:
+    """What the model currently credits the backbone's four drugs with, in kills per day, in the
+    hardest dog at this site. This is the number the question is about."""
+    get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
+    w = R.worst_occupiable_route_with(get, THE_COHORTS_OWN_PROGRAMME, stratum, compartment, mode,
+                                      1.0, LEDGER.value("course_days_measured_backbone"))
+    if w is None:
+        return 0.0
+    return w.kill_multiple * reported_bar(stratum)
+
+
+def both_readings(stratum: Stratum = Stratum.B_ALL,
+                  compartment: Compartment = Compartment.SYSTEMIC,
+                  mode: str = "conservative") -> tuple:
+    """The two attributions side by side, with the margin under each.
+
+    READING ONE, which this line uses: the observed 56-day regrowth IS the growth, so the bar is
+    0.1645/day and the backbone's drugs are additionally credited with multiples of it.
+
+    READING TWO: the backbone was doing what the model credits it with, so the true growth is the
+    observed regrowth PLUS that, and the drugs are credited with the same kill against a faster
+    tumour.
+
+    The margin is NOT invariant between them, and reading two is harsher by the whole of the
+    backbone's credited kill."""
+    bar = reported_bar(stratum)
+    k_b = _credited_backbone_kill(stratum, compartment, mode)
+    a = S.arithmetic(THE_COHORTS_OWN_PROGRAMME, stratum, compartment, mode=mode)
+    course = a.course_days
+    one = Attribution(
+        "the observed regrowth is the growth (the cohort gets the credit)",
+        bar, k_b, bar, k_b - bar, a.needed, a.net,
+        "What this line computes today. The backbone's effect is inside the bar AND credited to "
+        "its drugs, so it appears on both sides and nets to roughly nothing -- which is why the "
+        "backbone's margin comes out near zero, almost tautologically: the model is reproducing "
+        "the observation that this protocol holds for about eight weeks and then loses.")
+    two = Attribution(
+        "the backbone was doing what the model credits it with (the drugs get the credit)",
+        bar + k_b, k_b, bar, k_b - (bar + k_b), a.needed,
+        a.delivered - (bar + k_b) * course,
+        "The same credited kill, against a tumour whose true growth is the observed regrowth plus "
+        "that kill. Harsher by exactly the backbone's credited kill per day, because the kill "
+        "appears once and the growth it is subtracted from has risen by the same amount.")
+    return (one, two)
+
+
+def the_margin_is_not_invariant(stratum: Stratum = Stratum.B_ALL,
+                               compartment: Compartment = Compartment.SYSTEMIC) -> dict:
+    one, two = both_readings(stratum, compartment)
+    return {
+        "reading one margin per day": one.margin_per_day,
+        "reading two margin per day": two.margin_per_day,
+        "difference per day": one.margin_per_day - two.margin_per_day,
+        "the difference IS": "the backbone's own credited kill, %.4f per day" % one.backbone_kill_per_day,
+        "which reading flatters": "one",
+        "identifiable from the record": False,
+        "why not": "one cohort, one equation, two unknowns; no canine cohort of this disease "
+                   "reports an untreated regrowth interval, and the 7.5-day untreated survival "
+                   "figure is a survival time and not a regrowth rate, so it cannot close the "
+                   "system either.",
+    }
+
+
+def sweep(stratum: Stratum = Stratum.B_ALL, compartment: Compartment = Compartment.SYSTEMIC,
+          steps: Optional[int] = None, mode: str = "conservative") -> tuple:
+    """The whole range between the two readings, as the share of the true growth the backbone was
+    cancelling. At share 0 the backbone did nothing and the bar is the growth; as the share rises
+    the true growth rises as bar / (1 - share) and every margin gets harder. Reported as a range
+    rather than a point, because the split is not identifiable."""
+    bar = reported_bar(stratum)
+    if steps is None:
+        steps = int(LEDGER.value("attribution_sweep_points"))
+    top = LEDGER.value("attribution_share_highest")
+    a = S.arithmetic(THE_COHORTS_OWN_PROGRAMME, stratum, compartment, mode=mode)
+    rows = []
+    for i in range(steps):
+        share = i / (steps - 1) * top
+        true_growth = bar / (1.0 - share)
+        rows.append((share, true_growth, a.delivered - true_growth * a.course_days, a.needed))
+    return tuple(rows)
