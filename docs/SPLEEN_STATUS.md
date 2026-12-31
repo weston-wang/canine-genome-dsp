@@ -2588,3 +2588,91 @@ that were converted into a parameter; the rest are decoration however honest.
 field per record, the one carrying the source id, across the 113 records that cite anything. The
 free-prose fields have never been audited against anything, and the one mismatch found was in one
 of them. A later reader should not take that sweep as a clean bill for the record.
+
+## The no-killing-the-patient constraint made to bind (2026-12-31)
+
+Module `hsa_net_survival`, 11 tests. Wes settled the mortality question and it was a build
+instruction: "isn't the whole point about finding a treatment to keep the patient from mortality",
+and "I thought I set a constraint that the treatment can't kill the patient, also that 20% chance
+is a generalization right? Shouldn't our constraint catch it". He is right on both counts and both
+were defects.
+
+**A cap was the wrong object.** The line carried `MORTALITY_CAP = 0.05` and a bound of 0.0933 with
+nothing comparing them, but comparing them would also have been wrong. A cap asks whether the
+treatment kills more than 5 in 100; the question is whether the dog lives longer with the
+treatment than without. Against a disease that kills essentially every dog inside eighteen months
+a 9% treatment mortality is a cost to be subtracted from a much larger benefit, not a reason to
+withhold. And since 0.0933 is a function of cohort size, a cap would have rejected agents for the
+smallness of their trials. The cap is withdrawn as a gate and survives only where it was ever
+used, bounding chemoembolization sessions.
+
+**The one cohort-average number is replaced by seven conditioned distributions**, each with its
+own denominator and its own written statement of how the published cohort differs from this dog.
+
+| component | paid | source | rate for this dog |
+|---|---|---|---|
+| splenectomy for a ruptured mass | once | 42 of 542 survived-to-discharge failures | **0.136** (10th–90th 0.111–0.160) |
+| pericardectomy with auricular resection | once | 3 of 23 not discharged | **0.151** (0.075–0.257) |
+| targeted toxin, one cycle | once | 0 of 23 | 0.029 |
+| macrophage activator | once | 0 of 16 | 0.040 |
+| epigenetic inhibitor | once | no dog exposure, class anchor 2 of 120 | 0.022 |
+| radioligand | once | no dog exposure, class anchor 1 of 106 | 0.016 |
+| chemoembolization | **per session** | 2 of 27 | 0.074, salvage only |
+
+The splenectomy entry is this line's clearest case of a real number from the wrong cohort. The
+542-dog series reports 7.7% overall, but says itself that haemoperitoneum and hemangiosarcoma were
+commoner among the 240 dogs who were transfused, and that transfused dogs had higher odds of dying
+in hospital. The case under analysis is a ruptured splenic tumour with haemoperitoneum, so it sits
+in that stratum: 7.7% is a floor, not its rate, and the 42 deaths are split with the transfused
+share swept 0.60 to 0.95, giving 0.105 to 0.166. The 136-dog laparoscopic series that lost 1 dog,
+0.7%, was explicitly of dogs **without** haemoabdomen, and is recorded as the floor it is.
+
+The two agents with no dog exposure were previously "recorded as unknown", which excluded the two
+agents carrying the corner from the only mortality figure the line had. Under the standing rule
+that an unmeasured rate gets a derived anchor and never a flat sweep, they now carry Beta
+posteriors on a class anchor, labelled class assumptions.
+
+**The headline number is much larger than the one it replaces: treatment mortality for the
+recorded programme is 0.365, not 0.0933**, 10th to 90th percentile 0.282 to 0.465. The old bound
+omitted both operations, which are the two biggest killers in the programme. Wes's instinct that
+the constraint should catch something was right about the magnitude: the real figure breaks a 5%
+cap seven times over and breaks a 20% reading too.
+
+**It still passes, and the comparator is why.**
+
+| comparator | alive at 540 d | net survival |
+|---|---|---|
+| no treatment (splenectomy alone, median 48–86 d) | 0.004 | **+0.607** |
+| standard of care (splenectomy + doxorubicin, DFI 126 d) | 0.051 | **+0.561** |
+
+**The gate bites, and the first run showed where.** Against *nothing*, almost nothing fails,
+including twenty embolization sessions that kill four dogs in five, because doing nothing leaves
+0.004 alive. So "the treatment must not kill the patient", read literally as a comparison with no
+treatment, cannot bind in this disease at this horizon. That is the finding, not a loose
+threshold, and it is the whole answer to the cap question. The gate discriminates once the
+comparator is the best available alternative:
+
+| programme built to fail | vs nothing | vs standard of care | vs the recorded programme |
+|---|---|---|---|
+| twenty embolization sessions | +0.110 pass | +0.065 **fail** | −0.481 **fail** |
+| two operations, almost no tumour control | +0.032 pass | −0.014 **fail** | −0.576 **fail** |
+| the recorded programme | +0.607 pass | +0.561 pass | ties itself |
+
+Twenty sessions fails against standard of care on the 95% requirement rather than on the median,
+which is the chance-constrained reading this line uses throughout. Both failures are cases neither
+the organ budget nor a mortality cap can catch, because each operation passes both on its own; it
+is the compounding of a per-session hazard and the absence of tumour control that net survival
+sees. **Which comparator governs:** admitting a programme at all is judged against standard of
+care; adding a component to the recorded programme is judged against the recorded programme;
+against nothing is reported for completeness and governs no decision.
+
+**Both operations earn their own mortality.** Splenectomy kills about 1 dog in 8 in the stratum
+this dog belongs to, and every downstream agent depends on it; net survival +0.829. Pericardectomy
+is about 1 in 7 on the Beta posterior, higher than the 13% the record carried because 3 of 23 with
+a +1/+1 posterior is 0.16, not 0.13; net survival +0.813. Both pass for a reason a cap cannot
+express: their comparator is death from the thing they treat. A cap asks whether 16% is too much
+in the abstract. Net survival asks what the 84% buys.
+
+A regression test fails if the mortality term stops changing the answer. The gate does **not**
+replace the per-organ toxicity budget: a dog can be left alive and badly harmed, which is what the
+0.33 limit is for. Both gates are live and neither subsumes the other.
