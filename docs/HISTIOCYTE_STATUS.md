@@ -5354,3 +5354,35 @@ is what buys clearance at the bed. core/adjuvant_route.py.
 TWO CALCULATIONS CONTAINING DIFFERENT AGENTS (spleen line) is now a structural test rather than a
 habit: the clearing arithmetic must take a margin as an argument and never assemble one from an agent
 set of its own, so the holding and clearing layers cannot drift apart agent by agent.
+
+## 2026-12-31 (late): the evidence split is three ways, not two
+
+Corrected from the soft tissue line, and the correction is right: a proportion of dogs whose MASS
+SHRANK is not a proportion free of recurrence, because tumour volume is a RESPONSE readout and a
+response is not a cleared site. So the split is TIME-DERIVED (capped at the whole growth rate),
+RESPONSE-DERIVED (carries no depth of kill at all on its own) and CONCENTRATION AGAINST POTENCY (the
+only kind that carries a depth).
+
+TWO OF THE THREE CREDITED RATES HERE ARE CONCENTRATION AGAINST POTENCY. The third is the standard
+drug's and it is response-derived, so it is the one to examine -- and it survives, for a structural
+reason rather than a lucky one. THE SHARE IS NOT WHAT CARRIES THE DEPTH. The 29-46% is used only as
+the per-dog probability of being in the responding state, never multiplied into a rate and never
+averaged into one, and a non-responder is charged ZERO rather than something small. What carries the
+depth is a GEOMETRIC DEFINITION: a recorded objective response is at least a halving of measurable
+disease by the assessment, so the net rate in a responding dog is at least ln(0.5)/t and the kill is
+the bar less that net rate. That makes it a FLOOR on the depth in a responder rather than a central
+estimate, and it is cut again by the low-dose fraction.
+
+WHAT THE OBJECTION DOES ESTABLISH, and it is already structural here: this rate can never license a
+CLEARED SITE however deep it is, because the measurement behind it bottoms out at the imaging floor.
+The rate enters a HOLDING margin and the clearing arithmetic is a separate module. Honest residual
+caution recorded with it: the cohort is retrospective and multi-institutional, so how each mass was
+measured is not uniform across the 59 dogs and cannot be recovered from the report. That is a reason
+to treat the figure as a floor and cut it again, not a reason to discard the only efficacy
+measurement made in this disease in this species.
+
+THE METABOLIC CANDIDATE CLASSIFIED BEFORE ANY CREDIT, which is the order the correction argues for:
+arginine depletion's strength would come from CONCENTRATION AGAINST POTENCY, since its evidence is a
+measured substrate concentration with a measured functional consequence in brain tissue rather than a
+survival time or a share of shrinking dogs. It is still not credited, because no potency exists for
+any canine histiocytic line; classifying the evidence does not supply the number.

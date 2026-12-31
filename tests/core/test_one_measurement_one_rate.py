@@ -75,3 +75,22 @@ def test_the_holding_layer_and_the_clearing_layer_score_the_same_agents():
     assert "margin" in {a.arg for a in next(
         n for n in ast.walk(tree)
         if isinstance(n, ast.FunctionDef) and n.name == "logs_removed").args.args}
+
+
+def test_the_evidence_split_is_three_ways_and_the_response_rate_is_defended_structurally():
+    """Corrected from two kinds (soft tissue line): a share of dogs whose mass shrank is not a share
+    free of recurrence, so RESPONSE-derived evidence carries no depth on its own."""
+    assert set(lk.THREE_KINDS_OF_EVIDENCE) == {
+        "TIME_DERIVED", "RESPONSE_DERIVED", "CONCENTRATION_AGAINST_POTENCY"}
+    assert "NOT LICENSED TO CARRY A DEPTH" in lk.THREE_KINDS_OF_EVIDENCE["RESPONSE_DERIVED"]
+    r = lk.how_the_standard_drug_s_rate_is_actually_derived()
+    assert "ONLY as the per-dog probability" in r["what_the_share_is_used_for"], (
+        "the share must never be multiplied into a rate")
+    assert "FLOOR" in r["what_carries_the_depth"]
+    assert "never license a CLEARED SITE" in r["what_the_objection_does_establish_here"]
+
+
+def test_the_metabolic_candidate_is_classified_before_anything_is_credited_to_it():
+    c = lk.classify_the_metabolic_candidate()
+    assert c["kind_its_strength_would_come_from"].startswith("CONCENTRATION_AGAINST_POTENCY")
+    assert "still_not_credited" in "".join(c)

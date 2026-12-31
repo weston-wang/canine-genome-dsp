@@ -622,3 +622,82 @@ def a_time_derived_rate_is_capped_at_its_own_CEILING(bar: float = 0.055) -> dict
             "only one of them is entitled to claim the tumour shrank -- and it is the credited one. "
             "The right reading of the cross-check is CONSISTENCY, not corroboration."),
     }
+
+
+#: THE THREE KINDS OF KILL EVIDENCE, corrected from two (soft tissue line, 2026-12-31).
+#:
+#: The earlier split said time-derived evidence is capped and shrinkage-derived evidence is not. That
+#: is too kind to the second. A PROPORTION OF DOGS WHOSE MASS SHRANK IS NOT A PROPORTION FREE OF
+#: RECURRENCE: tumour volume is a RESPONSE readout, and a response is not a cleared site, which is
+#: this line's own rule. The worked example behind the correction is an oral metabolic agent reported
+#: as 9 of 19 dogs shrinking which, read in full, was caliper measurements through the skin with the
+#: authors warning about oedema, five of nine responders carrying benign tumours, no control arm and
+#: 15 days of follow-up.
+THREE_KINDS_OF_EVIDENCE: dict[str, str] = {
+    "TIME_DERIVED":
+        "A survival or progression-free time. CAPPED at the whole growth rate, because no treatment "
+        "can remove more than 100% of a rate. On this line: the regrowth cross-check, ceiling 0.83 "
+        "of the bar.",
+    "RESPONSE_DERIVED":
+        "A SHARE OF DOGS whose measurable disease got smaller. NOT LICENSED TO CARRY A DEPTH OF KILL "
+        "AT ALL, because a share of responders says nothing about how deep the kill went in any one "
+        "of them.",
+    "CONCENTRATION_AGAINST_POTENCY":
+        "Drug concentration at the site against the concentration that kills the cell. The only kind "
+        "that carries a depth. On this line: the proteasome inhibitor and mebendazole.",
+}
+
+
+def how_the_standard_drug_s_rate_is_actually_derived() -> dict:
+    """Answering the soft tissue line's challenge to the third credited rate, and it survives it.
+
+    The challenge is right about what a response SHARE can carry and does not reach this derivation,
+    because the share is not what carries the depth here.
+    """
+    from . import target_resynthesis as trs
+
+    return {
+        "kind": "RESPONSE_DERIVED, and the objection does not bite, for a structural reason",
+        "what_the_share_is_used_for": (
+            "The 29-46% is used ONLY as the per-dog probability of being in the responding state. It "
+            "is never multiplied into a rate and never averaged into one. A non-responder is charged "
+            "ZERO kill, not a small kill, because the measurement says that dog's tumour grew."),
+        "what_carries_the_depth": (
+            "A GEOMETRIC DEFINITION, not a proportion: a recorded objective response is at least a "
+            "halving of measurable disease by the assessment, so in a responding dog the net rate "
+            "over that window is at least ln(0.5)/t and the kill is the growth bar less that net "
+            "rate. That is a depth per responder derived from the THRESHOLD the response definition "
+            "sets, which makes it a FLOOR on the depth in a responder rather than a central estimate "
+            "of it, and it is then cut again by the low-dose fraction."),
+        "response_assessment_days": trs.RESPONSE_ASSESSMENT_DAYS,
+        "what_the_objection_does_establish_here": (
+            "That this rate can never license a CLEARED SITE, however deep it is, because the "
+            "measurement behind it bottoms out at the imaging floor. On this line that is already "
+            "structural rather than remembered: the rate enters a HOLDING margin, and the clearing "
+            "arithmetic is a separate module which shows it reaching 8 of 24 rows. A response is a "
+            "target, not evidence of closure, and the two verdicts are now reported apart."),
+        "the_honest_residual_caution": (
+            "The cohort is retrospective and multi-institutional (PMID 17338159), so how each mass "
+            "was measured is not uniform across the 59 dogs and cannot be recovered from the report. "
+            "That is a reason the figure is treated as a floor and cut again, not a reason to "
+            "discard it: it is the only efficacy measurement made in this disease, in this species."),
+    }
+
+
+def classify_the_metabolic_candidate() -> dict:
+    """Which of the three kinds would the arginine candidate's strength come from? Asked BEFORE any
+    credit, which is the order the soft tissue line's correction argues for."""
+    return {
+        "agent": "arginine depletion (pegylated arginine deiminase)",
+        "kind_its_strength_would_come_from": "CONCENTRATION_AGAINST_POTENCY, and not the other two",
+        "why": (
+            "Its canine-relevant evidence is not a survival time and not a share of dogs with "
+            "smaller tumours. Circulating arginine falls below 1 umol/L with citrulline up more than "
+            "tenfold, and BRAIN is one of only three tissues whose fractional protein synthesis rate "
+            "fell (PMID 25775142) -- a measured substrate concentration with a measured functional "
+            "consequence in the target tissue. That is the kind that can carry a depth."),
+        "but_it_is_still_not_credited": (
+            "No potency exists for any canine histiocytic line, and an auxotrophy is a depletion "
+            "effect an IC50 describes badly, so the rate is SWEPT and the agent is absent from the "
+            "catalogue. Classifying the evidence does not supply the number."),
+    }
