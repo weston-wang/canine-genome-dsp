@@ -546,11 +546,17 @@ def test_the_open_routes_are_computed_not_stored():
     from canine_dsp import bladder_programme as P
     r = P.the_routes_left_open()
     assert r["open_cells"] == sum(v["count"] for v in r["routes"].values())
-    # The point is that the list is COMPUTED, so it moves when the programme does. It was two
-    # routes stored by hand, then six once a radiation course brought its own escapes, and it is two
-    # again now that the arrest agent closes the rest -- B4 and B7, at the brain and the eye only.
-    assert set(r["routes"]) == {"B4", "B7"},         "the computed list is the reported programme's own open routes, whatever their number"
-    assert all(set(v["sites"]) <= {"BRAIN_PARENCHYMA", "EYE"} for v in r["routes"].values()),         "what is left open is the access rows, not a kill shortfall"
+    # The point is that the list is COMPUTED, so it moves when the programme does. It was two routes
+    # stored by hand, then six once a radiation course brought its own escapes, then two again while
+    # the arrest agent was closing the rest -- and it is THREE now that the arrest credit has been
+    # taken away from the two routes that defeat the arrest agent's own axis (B.25). This function
+    # reads the kills as ADDING, where A5 closes; at winner-takes-all A5 is open at the same 14
+    # sites as B5 and the open count is 32. B5 is open under BOTH readings, and it is the honest
+    # headline: a sleeping cell cannot be arrested further.
+    assert set(r["routes"]) == {"B4", "B5", "B7"},         "the computed list is the reported programme's own open routes, whatever their number"
+    assert set(r["routes"]["B4"]["sites"]) <= {"BRAIN_PARENCHYMA", "EYE"}
+    assert set(r["routes"]["B7"]["sites"]) <= {"BRAIN_PARENCHYMA", "EYE"}
+    assert len(r["routes"]["B5"]["sites"]) == 14,         "sleeping cells are open wherever the programme reaches, not at an access row"
     assert not hasattr(P, "THE_TWO_ROUTES_LEFT_OPEN"), "the stored list must be gone, not stale"
 
 
@@ -1029,13 +1035,32 @@ def test_the_radiation_distant_row_carries_its_field():
     assert clears["PRIMARY"]["applies_out_of_field"] is True
 
 
-def test_the_her2_agent_is_inert_for_the_count_over_its_whole_plausible_range():
-    """"Inert" is a claim about a number, so it is tested over the range the number could take."""
+def test_the_her2_agent_is_inert_at_its_pooled_rate_and_load_bearing_at_the_per_dog_rate():
+    """"Inert" is a claim about a number, so it is tested over the range the number could take --
+    AND it stops being true when the model changes around it, which is what happened here.
+
+    While the arrest term was lowering the bar at every route, this agent gained no cell at any
+    value in its range. Taking that credit away from the two routes that defeat the arrest agent
+    (B.25) reopened A5, and A5 is a row this agent can close. So the grade has moved: inert at the
+    POOLED response rate, load-bearing at the rate the same derivation gives a TARGET-POSITIVE dog.
+    The threshold is not a round number chosen here -- it is the per-dog cut's own concentrated
+    rate, which is what makes this the per-dog derivation becoming decision-relevant rather than a
+    coincidence.
+    """
     from canine_dsp import bladder_kinetics as K, bladder_closure as C
     from canine_dsp import bladder_programme as P, bladder_standard_audit as A
     from canine_dsp import bladder_net_survival as NS
     r = C.what_the_inert_agent_would_have_to_be_worth()
-    assert r["kill_at_which_a_cell_is_gained"] is None, r["by_kill"]
+    gained = r["kill_at_which_a_cell_is_gained"]
+    assert gained is not None, "this agent is load-bearing now; B.25 and the audit entry say so"
+    cut = K.the_per_dog_drug_cut(n=4_000)
+    positive = cut["target_positive"]["kill_per_day"] if "target_positive" in cut else None
+    if positive:
+        assert abs(gained - positive) < 0.002, (
+            f"the threshold {gained} should be the per-dog cut's target-positive rate {positive}")
+    low = [v for k, v in r["by_kill"].items() if k < gained]
+    assert low and all(v["cells_gained"] == 0 for v in low), (
+        "it must still gain nothing below that rate, or 'inert at the pooled rate' is wrong")
     assert r["kill_at_which_a_log_is_gained"] is not None
     # live on the clearance axis, and still short of the primary at eight times the pooled rate
     worst = max(r["by_kill"])

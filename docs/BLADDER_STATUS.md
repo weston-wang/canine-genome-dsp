@@ -4,7 +4,7 @@ The disease is referred to by its organ label throughout this line, by the owner
 
 ## Current answer (read this first)
 
-**2026-12-31, fourth pass. The programme is unchanged and the count is now 450 of 561; the items behind
+**2026-12-31, fourth pass. The programme is unchanged and the count is now 422 of 561 with 32 open; the items behind
 them moved, three of them against the programme.** Newest first:
 
 0. **83% of the closed cells are HOLDS, not clears — and that is the biggest qualification on this
@@ -541,6 +541,23 @@ dog, because canine neutrophils carry the folate receptor.
    sits in neither the closed nor the open count, so the old state **under-reported by twelve cells**
    rather than flattering. The hold/kill split moves with it: of **450** closed, **76** close on a
    kill and **374** are holds (83.1%). See B.24.
+8. **THE BIGGEST CORRECTION OF THE PASS, and it runs against the programme. The arrest agent was
+   lowering the growth bar at the two routes that disable it.** An escape takes an agent **off the
+   board** and forces the route onto whatever else can cover it; that is a different thing from a
+   duty number scaling how much the agent delivers. The arrest factor was computed **once for the
+   whole table**, outside the route loop, while the per-route axis filter applied only to the kill
+   sum — so at A5 (a blood supply not needing the blocked signal) and B5 (sleeping cells) the agent
+   was dropped from the kills and its 8.3-fold bar reduction stayed. **B5 is the worse by some way: a
+   cell that is not dividing cannot be arrested further, so the term there was not merely defeated
+   but mechanistically vacuous.** Charged per route: **450 of 561 with 4 open becomes 422 with 32
+   open** at winner-takes-all — A5 and B5 at 14 sites each, plus the two access rows — and 436 with
+   18 open if the kills add. So **A5 closes only on the permissive reading; B5 is open under both**.
+   These are the line's *first* verdict's open pair, which the arrest fix had appeared to close. Two
+   further consequences: the line's dependence on the kills adding is **back** (422 against 436), so
+   B.12's claim that it was gone was itself resting on the mis-credited factor; and the HER2 agent is
+   **no longer inert** — it closes the A5 row, gaining 14 cells at 0.0146/day, which is exactly the
+   per-dog cut's target-positive concentrated rate, so B.15's derivation has stopped being a number
+   with nothing to decide. `failing()` is now **6**. See B.25.
 
 ## Record (append-only, newest at the end)
 
@@ -1394,3 +1411,68 @@ is limited by exactly this in people. It is partly absorbed already: `course_day
 at the progression-free interval measured in its own arm, and the dogs in those arms were making
 whatever antibodies they made, so the measured duration already contains the effect. What is not
 charged is a faster loss in a dog who seroconverts early. Recorded as the next escape to add.
+
+## B.25 An escape takes the agent off the board (2026-12-31)
+
+A duty number scales how much an agent delivers. An **escape** is a different object: it takes the
+agent **off the board** and forces the route onto whatever else can cover it. Sweeping an arrest
+fraction from zero upward asks the first question; it never asks the second, and the second is the
+one a verdict needs. This line had measured the *dependence* — removing the arrest agent takes the
+count to **76 cells that close on a kill alone**, against **346 holds** out of the corrected 422
+(82.0%) — which is the right test, by removal rather than by lowering a rate, and is still not the
+same as asking what closes a route when the agent is absent.
+
+**The defect, which is one level below that.** `_arrest_factor` was computed **once for the whole
+table**, outside the route loop:
+
+```
+growth *= _arrest_factor(programme)      # before any route is considered
+...
+for route in ROUTES:
+    for key in reachers:
+        if any(a in route.defeats for a in agent(key).axes):
+            continue                      # the axis filter applies to the KILL sum only
+```
+
+So at a route defeating an arrest agent's own axis, the agent was dropped from the kills **and its
+bar reduction stayed**. Two routes defeat this line's arrest agent, which sits on the vessel axis:
+**A5**, a blood supply that does not depend on the blocked signal, and **B5**, sleeping cells. B5 is
+much the worse of the two: **a cell that is not dividing cannot be arrested further**, so the arrest
+term there was not merely defeated — it was mechanistically vacuous, and it was lowering the bar at
+that very cell by a factor of 8.3.
+
+**What it costs, computed.** The factor is now taken per route, and any arrest agent the route
+defeats is excluded:
+
+| reading | closed | open | which routes |
+|---|---|---|---|
+| as it stood | 450 of 561 | 4 | B4, B7 at brain and eye |
+| **corrected, winner-takes-all (reported)** | **422 of 561** | **32** | A5 ×14, B5 ×14, B4 ×2, B7 ×2 |
+| corrected, kills add | 436 of 561 | 18 | B5 ×14, B4 ×2, B7 ×2 |
+
+**A5 closes only on the permissive additivity reading. B5 is open under both, and that is the honest
+headline.** These two are the line's *first* verdict's open pair — "A5 (vessel supply not needing the
+blocked signal) and B5 (sleeping cells)" — which the arrest fix of B.12 had appeared to close
+everywhere, taking 236 to 438 at winner-takes-all. A substantial part of that gain was the arrest
+term being credited where the escape had already removed it.
+
+**Two further things moved with it.** The line's **dependence on the kills adding is back**: 422
+against 436, so B.12's statement that the dependence was gone was itself resting on the mis-credited
+factor. And the **HER2 agent is no longer inert**: with A5 reopened it closes that row, gaining 14
+cells (422 to 436) at a kill of **0.0146/day** and nothing below. That threshold is not a round
+number chosen for the sweep — it is the per-dog cut's own **target-positive concentrated rate** from
+B.15, so a derivation that had nothing to decide now decides fourteen cells. The audit entry is
+re-graded rather than deleted: **inert at the pooled response rate, load-bearing at the rate the same
+derivation gives a target-positive dog.**
+
+**What would close the two routes**, named because a verdict change needs the alternatives in hand:
+a kill that works **without division** and **without the blocked vessel signal**. The catalogue has
+four candidates and not one of them has a catalogued kill — the addressed alpha emitter (kills
+without division, swept rather than catalogued, deliberately), the natural-killer transfer and the
+SIRP-alpha fusion (both antigen- and division-independent, neither with a rate), and arginine
+starvation, whose dependency a resting cell still has. That is why this is now the sixth item in
+`failing()` and not a re-grade: the agents that would answer it exist, and their rates do not.
+
+**A note on the fix itself.** Moving the factor inside the loop put a 3,000-draw Monte Carlo in a
+561-iteration loop and took the suite from 11 seconds to over two minutes. The draws are now hoisted
+and memoised. Recorded because it is the kind of thing that gets left in.

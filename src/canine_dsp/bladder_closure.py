@@ -545,14 +545,39 @@ DISTANT_KILL_IS_A_TRANSFER = {
 
 
 
-def _arrest_factor(programme: dict[str, float]) -> float:
-    """What the programme's arrest agents leave of the growth rate. 1.0 when it contains none."""
+_ARREST_ROWS: dict | None = None
+
+
+def _arrest_factor(programme: dict[str, float], route: "X.Route | None" = None) -> float:
+    """What the programme's arrest agents leave of the growth rate. 1.0 when it contains none.
+
+    AN ESCAPE TAKES THE AGENT OFF THE BOARD, which is a different thing from a duty number that
+    scales how much the agent delivers. This factor used to be computed ONCE for the whole table,
+    outside the route loop, while the per-route axis filter applied only to the KILL sum -- so at a
+    route that defeats an arrest agent's own axis the agent was dropped from the kills and its bar
+    reduction stayed. The two routes that defeat this line's arrest agent are A5, a blood supply not
+    needing the blocked signal, and B5, sleeping cells. B5 is much the worse of the two: a cell that
+    is not dividing cannot be arrested FURTHER, so the arrest term is not merely defeated there, it
+    is mechanistically vacuous -- and it was lowering the bar at that very cell 8.3-fold. Passing
+    the route excludes any arrest agent the route defeats, so the bar returns where the agent is off
+    the board. See B.25.
+    """
+    global _ARREST_ROWS
+    if _ARREST_ROWS is None:
+        # Hoisted out of the route loop: this is a 3,000-draw Monte Carlo and the factor is now
+        # asked for once per route, so calling it inside the loop ran it 561 times per conjunction.
+        _ARREST_ROWS = K.arrest_not_kill(n=3_000)["per_arm"]
     best = 0.0
     for key, dose in programme.items():
         if key not in K.ARREST_ARMS:
             continue
-        row = K.arrest_not_kill(n=3_000)["per_arm"].get(key, {})
-        frac = row.get("fraction_of_growth_removed")
+        if route is not None:
+            ag = G.agent(key)
+            if any(a in route.defeats for a in ag.axes):
+                continue
+            if any(c in route.defeats_channels for c in ag.channels):
+                continue
+        frac = _ARREST_ROWS.get(key, {}).get("fraction_of_growth_removed")
         if frac:
             best = max(best, min(1.0, frac) * float(dose))
     return max(0.0, 1.0 - best)
@@ -571,7 +596,7 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
     # ARREST IS NOT A KILL. An agent whose measured effect is to stop division multiplies the rate
     # instead of subtracting from it, so it lowers the bar every other agent must beat rather than
     # joining their sum. Linear in dose, and capped at the dose given, never beyond it.
-    growth *= _arrest_factor(programme)
+    unarrested = growth
     marks: dict[tuple[str, str], str] = {}
     why: dict[tuple[str, str], str] = {}
     # The kill actually available at each cell, kept so that a course can be integrated over the
@@ -585,6 +610,7 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
                 marks[cell] = NOT_A_KILL_TEST
                 why[cell] = IN_THE_SURVIVAL_CALCULATION[route.key]
                 continue
+            growth = unarrested * _arrest_factor(programme, route)
             na = _not_applicable(route, site) or _state_silences(route, st)
             if na:
                 marks[cell] = NOT_APPLICABLE

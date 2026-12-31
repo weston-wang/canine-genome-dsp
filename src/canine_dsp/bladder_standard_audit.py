@@ -78,6 +78,29 @@ _FAILING: dict[str, tuple[str, str, str]] = {
         "does_the_verdict_depend_on_the_curve_shape.",
         "refitting the shape to the comparator arm's own order statistics, or a digitised curve from "
         "the paper's own Figure 8, which reports Kaplan-Meier panels the text does not tabulate"),
+    "SLEEPING CELLS, AND A BLOOD SUPPLY THAT DOES NOT NEED THE BLOCKED SIGNAL, ARE OPEN WHEREVER THE PROGRAMME REACHES": (
+        "a result of the model, not a missing number",
+        "These two routes were the line's FIRST verdict's open pair and were then reported closed "
+        "everywhere. They closed because the arrest term lowered the growth bar 8.3-fold at every "
+        "cell -- including at the two routes that DEFEAT the arrest agent's own axis. An escape takes "
+        "an agent off the board; it is not a duty number scaling what the agent delivers. B5 is the "
+        "worse of the two by some way: a cell that is not dividing cannot be arrested FURTHER, so "
+        "the arrest term there was not merely defeated but mechanistically vacuous. With the credit "
+        "removed per route, the reported programme closes 422 of 561 with 32 open at winner-takes-all "
+        "(A5 and B5 at 14 sites each, plus the two access rows at brain and eye), and 436 with 18 "
+        "open if the kills add. So A5 closes only on the permissive additivity reading; B5 is OPEN "
+        "UNDER BOTH, and that is the honest headline. What would close them is a kill that works "
+        "without division and without the blocked vessel signal: the catalogue's candidates are the "
+        "addressed alpha emitter (kills without division, swept and not catalogued), the natural-"
+        "killer transfer and the SIRP-alpha fusion (both antigen- and division-independent, neither "
+        "with a catalogued kill), and arginine starvation, whose dependency a resting cell still has. "
+        "None of them has a kill in the catalogue, which is why this is a genuine open item and not a "
+        "re-grade. The HER2 agent closes the A5 row at the per-dog target-positive rate, which is how "
+        "that derivation stopped being inert.",
+        "a catalogued kill for any division-independent agent -- the alpha emitter, the natural-"
+        "killer transfer, the SIRP-alpha fusion or arginine starvation -- measured rather than swept, "
+        "which would let the conjunction score it at B5 instead of leaving the route to an arrest "
+        "term that a resting cell is immune to"),
     "ACCESS TO THE COVERINGS AND THE EYE": (
         "no basis at all",
         "TWO sites, not three: the BRAIN row has been answered by its proxy and moved out of this "
@@ -168,13 +191,20 @@ _PASSING: dict[str, tuple[str, str]] = {
         "it: closure._state_silences_agent is the code path, and across_the_state is the check."),
     "THE HER2 AGENT IS IN THE PROGRAMME AND DECIDES NOTHING IN IT": (
         "DERIVED",
-        "NAMED AND INERT, which rule 11 says is not a gap. Swept from half its pooled rate to eight "
-        "times it, the agent changes the closed count at NO value tested, because the four cells that "
-        "stay open are the two access rows at the two sites it cannot reach. It is live on the "
-        "clearance axis above about 0.015/day and even at eight times the pooled rate the primary is "
-        "still short. closure.what_the_inert_agent_would_have_to_be_worth reports the thresholds. "
-        "Removing it is a judgement about harm, not about closure: the worst organ load is 0.145 "
-        "with or without it, so the budget does not bind either way."),
+        "NO LONGER TRUE, AND THE CHANGE IS RECORDED RATHER THAN THE ENTRY DELETED. While the arrest "
+        "term lowered the bar at every route, this agent gained no cell at any value in its range, "
+        "and that is what the entry said. Taking the arrest credit away from the two routes that "
+        "defeat the arrest agent's own axis (B.25) reopened A5, which is a row this agent CAN close. "
+        "It now gains 14 cells, 422 to 436, at a kill of 0.0146/day and above, and still nothing "
+        "below that. The threshold is not a round number: 0.0146/day is the per-dog cut's own "
+        "TARGET-POSITIVE concentrated rate, so this is the per-dog derivation of B.15 becoming "
+        "decision-relevant rather than a coincidence. The grade is therefore: INERT at the pooled "
+        "response rate, LOAD-BEARING at the rate the same derivation gives a target-positive dog. "
+        "What stands from the old entry: it is still short on the clearance axis at eight times the "
+        "pooled rate, and removing it is still a judgement about harm rather than closure, the worst "
+        "organ load being 0.145 either way. Kept in this list because the question 'does this agent "
+        "do anything' has a computed answer that must be read rather than re-asked; it is NOT a "
+        "licence to quote the inert half."),
     "AN ORGAN AXIS CHARGED THE CLASS ANCHOR RATHER THAN THE AGENT'S OWN COHORT": (
         "DERIVED",
         "NAMED AND NOT LOAD-BEARING, which rule 11 says is not a gap. The gate reads an agent's "
