@@ -5690,3 +5690,32 @@ experiment anyone has to run. That is the second time today this line's largest 
 to be a figure someone has already published. And it matters more than the other one: it would license a
 clearing claim for the STANDARD DRUG, the single agent here whose endpoint is unambiguous about cells
 being lost, which is exactly the agent the clearing gate currently refuses.
+
+### The reopened marrow site: CSF1R inhibition, derived and refused
+
+Searched for a therapy to close the marrow now that replacing it is barred. Axes searched: mechanism
+class, LINEAGE DEPENDENCY, delivery, dose and schedule. Languages: English, Japanese, Chinese, Korean.
+The mechanism axis produced the lead and it is right on every count except the one that matters.
+
+CSF1R is the LINEAGE RECEPTOR of the macrophage and histiocyte lineage, which is the lineage this
+tumour IS, so the dependency is on the cell's own survival signalling rather than on an antigen or on
+division. The inhibitor is licensed, so it meets the buildable test outright. Its dose-limiting organ
+is the LIVER, not the marrow, which is the site's actual requirement. And its measured setting is
+anatomically adjacent to one of this line's own sites, since tenosynovial giant cell tumour is a
+CSF1-driven synovial proliferation. According to PubMed, the ENLIVEN phase 3 trial
+(DOI 10.1016/S0140-6736(19)30764-0, PMID 31229240) reports 24 of 61 responding by RECIST at week 25
+against 0 OF 59 ON PLACEBO, p<0.0001, with mixed or cholestatic hepatotoxicity the dose-limiting harm.
+No canine data exists; searched, none found.
+
+DERIVED BY THIS LINE'S OWN CONVENTION, reading the depth from the response THRESHOLD rather than the
+share: a RECIST partial response is at least a 30% fall in longest diameter, a volume ratio of 0.343,
+over a 175-day assessment, giving 0.0061/day. THAT IS A TENTH OF THE 0.0582/day THE MARROW NEEDS, so
+the site does not close on it. The result is still worth more than what it replaces: the previous
+candidate had an ASSUMED rate and closed the site in 62-100% of its prior, while this one has a
+placebo-controlled measurement and REFUSES ITSELF. A MEASURED NEGATIVE BEATS AN ASSUMED POSITIVE.
+Two further notes: the liver is already loaded by this programme's second agent, so the two would
+compete on one axis even if the rate were larger; and the 25-week window belongs to an indolent
+tumour's trial design, so a response measured over a shorter window would license a deeper kill.
+
+THE MARROW SITE THEREFORE STAYS OPEN, with its requirement computed and its best measured candidate
+named and priced. core/lineage_receptor.py.
