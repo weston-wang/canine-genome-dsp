@@ -2743,3 +2743,77 @@ Both constructed failures still fail under either reading, and that is checked r
 asserted: the patient model makes them slightly less bad too, and they fail anyway, because what
 rejects them is a per-session hazard compounding and an absence of tumour control, neither of which
 is a property of the dog's health.
+
+### Scored on the whole curve, not an endpoint, and it fails the first three months (2026-12-31)
+
+From the lymph node line: a dog killed during induction is not redeemed by a better ten-year
+number. That applies here with force, because this path is clear-and-stop, so its cost is
+front-loaded into two operations and an induction block while its benefit accrues over eighteen
+months. The gate is now scored at seven points.
+
+| day | treatment mortality paid by then | alive under the programme | net vs nothing | net vs standard of care |
+|---|---|---|---|---|
+| 30 | 0.185 | 0.807 | +0.076 **fail** | **−0.081 fail** |
+| 90 | 0.194 | 0.788 | +0.394 pass | **+0.089 fail** |
+| 180 | 0.210 | 0.766 | +0.608 pass | +0.276 pass |
+| 365 | 0.242 | 0.732 | +0.706 pass | +0.496 pass |
+| 540 | 0.264 | 0.709 | +0.705 pass | +0.591 pass |
+| 1095 | 0.264 | 0.709 | +0.709 pass | +0.696 pass |
+| 3650 | 0.264 | 0.709 | +0.709 pass | +0.709 pass |
+
+**The programme is behind standard of care for the first three months**, and at 30 days it is
+behind doing nothing on the chance-constrained test. It was only ever scored at 540 days, where it
+is ahead by 0.59. An endpoint gate could not see this.
+
+**Scoring the curve exposed a second error with nothing to do with timing: every arm contains the
+splenectomy.** "No treatment" in this disease means splenectomy alone, which is where the 48–86 day
+figure comes from, and standard of care means splenectomy plus doxorubicin. Charging the operation
+to our programme alone was wrong. It is netted out of both sides of the curve, and still charged in
+full in the whole-course figure, which answers a different question.
+
+**The charge that does it is the heart operation**, 0.151 paid on day 0 against 0.0289 of everything
+else paid by day 30. The finding is therefore stratified: **for a dog without pericardial
+involvement** the programme is +0.073 at 30 days and passes every later point, failing only the 95%
+requirement at 30 days on a positive median. **For a dog with it**, the first three months are a
+real deficit against conventional care.
+
+The likely resolution is that the comparator is the wrong dog for that stratum: a dog in recurrent
+tamponade does not have the doxorubicin survival curve on standard care, it dies of tamponade,
+which standard care does not treat. Building that comparator is owed work, and **until it exists
+the stratum is reported as failing the early curve rather than assuming the fix.** Choosing the
+comparator that makes the gate pass is the move this whole evening has been about not making.
+
+**Standard of care is now the strongest honest version.** It was a disease-free interval of 126
+days. A disease-free interval ends at relapse and survival ends at death, so using the former as a
+survival comparator understates conventional treatment and makes this line's gate easier to pass,
+which is the same category error as summing a relapse with a death. The comparator is now median
+survival of 150–200 days, the top of the record's own standard-of-care range. It raises the bar and
+the programme still clears it from 180 days on; the weaker comparator would have added about two
+points and bought nothing.
+
+### Category audit: are the summed harms the same kind of event?
+
+Six entries checked, **two category errors found, both in the organ-load table and not in the
+mortality ledger**, and both conservative.
+
+- **Cyclophosphamide with furosemide, bladder:** 2 of 55 dogs with cystitis of **any grade**,
+  counted against a budget defined on grade 3 or worse. An any-grade count is not a grade-3 count.
+  Over-charges, so it works against the programme.
+- **Macrophage activator, inflammation:** 20 of 204 **people** with a related **grade 3-to-5**
+  event. The cross-species part was already noted; what was not is that **grade 5 is a death**, so a
+  mortality is summed into an organ load while the same agent also carries 0 of 16 in the mortality
+  ledger. Both push against the programme.
+
+The mortality ledger itself is clean: every entry is a death or a failure to survive to discharge,
+in dogs, except the two class anchors, which are human treatment-related death rates and labelled
+as transferred. One near miss is recorded so it is not later merged: the same 106-patient trial
+supplies 7 of 106 to the marrow module, and that 7 is **severe haematological toxicity, not death**
+— the paper attributes no treatment death. Using it here would have been exactly the error being
+hunted.
+
+**The structural gap, which is the real finding:** `hsa_horizon.LOADS` stores events, dog-days,
+cadence and a citation, and has **no field for what kind of event the count is**. Until it does, an
+any-grade count, a grade 3-4 count and a death can all be added to the same axis with nothing
+noticing. That both errors happen to be conservative is luck, not design. Adding the field is a
+small change with a real guard attached; it is recommended rather than made here, because
+re-deriving the two affected loads would move numbers.

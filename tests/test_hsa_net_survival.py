@@ -155,3 +155,67 @@ def test_the_gate_is_re_run_both_ways_and_neither_verdict_moves():
     # and the constructed failures are CHECKED still to fail, not asserted to
     for row in b["constructed_failures_still_fail"].values():
         assert not any(row.values())
+
+
+def test_the_gate_is_scored_on_the_whole_curve_not_one_endpoint():
+    c = ns.survival_curve()
+    assert set(c["points"]) == {int(t) for t in ns.CURVE_POINTS}
+    assert len(c["points"]) == 7
+
+
+def test_the_programme_fails_the_early_curve_and_that_is_reported():
+    c = ns.survival_curve()
+    assert c["time_points_where_it_fails_either_comparator"] == [30, 90]
+    assert not c["passes_the_whole_curve"]
+    assert c["points"][30]["standard_of_care"]["net"] < 0
+    assert c["points"][540]["standard_of_care"]["net"] > 0.5
+    assert "FAILS THE EARLY CURVE" in ns.WHAT_THE_CURVE_FOUND["the_headline"]
+
+
+def test_the_early_failure_is_the_heart_operation_and_the_stratum_is_separated():
+    without = tuple(r["agent"] for r in ns.DEATH_RISKS
+                    if r["episodes"] > 0 and not r["agent"].startswith("pericardectomy"))
+    c = ns.survival_curve(programme=without)
+    assert c["time_points_where_it_fails_either_comparator"] == [30]
+    assert c["points"][30]["standard_of_care"]["net"] > 0      # positive median, fails only 95%
+    assert c["points"][90]["standard_of_care"]["passes"]
+
+
+def test_the_comparator_fix_for_that_stratum_is_named_and_not_applied():
+    d = ns.WHAT_THE_CURVE_FOUND
+    assert "NOT_applied_here" in "".join(d)
+    assert "owed work" in d["the_likely_resolution_and_why_it_is_NOT_applied_here"]
+
+
+def test_the_splenectomy_is_netted_out_of_both_sides_of_the_curve():
+    """It is in every arm, no treatment included, so charging it to one side was wrong."""
+    assert ns.SHARED_WITH_EVERY_ARM == ("splenectomy for a ruptured splenic mass",)
+    paid = ns._mortality_paid_by(540.0)
+    assert float(paid.mean()) < ns.treatment_mortality()["median"]
+
+
+def test_the_strongest_honest_standard_of_care_is_used():
+    assert ns.STANDARD_OF_CARE_MEDIAN_DAYS == (150.0, 200.0)
+    d = ns.STANDARD_OF_CARE_CHOICE
+    assert "126" in d["what_was_used_before"]
+    assert "easier to pass" in d["why_that_was_the_weak_version"]
+
+
+def test_the_category_audit_found_the_two_real_mismatches():
+    s = ns.CATEGORY_AUDIT_SUMMARY
+    assert s["category_errors_found"] == 2
+    errs = [e for e in ns.CATEGORY_AUDIT if e["verdict"].startswith(("CATEGORY ERROR", "TWO CATEGORY"))]
+    assert len(errs) == 2
+    assert all("LOADS" in e["entry"] for e in errs)
+
+
+def test_the_mortality_ledger_itself_is_category_clean():
+    e = [x for x in ns.CATEGORY_AUDIT if x["entry"] == "every entry in DEATH_RISKS"][0]
+    assert e["verdict"] == "CONSISTENT"
+    assert "No non-fatal harm is summed into the mortality ledger" in e["detail"]
+
+
+def test_the_near_miss_on_the_radioligand_is_recorded():
+    """7 of 106 is haematological toxicity, not death; using it here would be the error."""
+    e = [x for x in ns.CATEGORY_AUDIT if "radioligand" in x["entry"]][0]
+    assert "SEVERE" in e["detail"] and "not death" in e["detail"]

@@ -550,3 +550,227 @@ def net_survival_both_ways(n: int = 200_000, seed: int = 29) -> dict:
                       "above rather than asserted; note that the patient model makes the failing "
                       "programmes slightly LESS bad too, and they fail anyway.")
     return out
+
+
+# =============================================================================================
+# GATE ON THE WHOLE CURVE, NOT AN ENDPOINT (2026-12-31, from the lymph node line).
+# =============================================================================================
+#
+# Its deliberately-failing test programme fails at four of five time points and passes at ten
+# years: a dog killed during induction is not redeemed by a better ten-year number. That applies
+# here with force, because this line's path is CLEAR AND STOP -- the mortality is front-loaded
+# into two operations and an induction block, and the benefit is not.
+#
+# Scoring the curve immediately exposed a second error, which has nothing to do with timing:
+# EVERY ARM CONTAINS THE SPLENECTOMY. "No treatment" in this disease means splenectomy alone, the
+# 48-86 day figure, and standard of care means splenectomy plus doxorubicin. Charging the
+# operation only to our own programme was wrong, and it was wrong in the direction that flatters
+# nothing -- it made the programme look worse than it is at early times and made no difference at
+# 540 days, which is why an endpoint-only gate never showed it.
+
+SHARED_WITH_EVERY_ARM = ("splenectomy for a ruptured splenic mass",)
+
+# When each death risk is paid, as a day on the course. The operations are day 0; the induction
+# block is the first eight weeks; the two long agents are spread over their dosing windows.
+WHEN_PAID = {
+    "splenectomy for a ruptured splenic mass": (0.0, 2.0),
+    "pericardectomy with right-auricular resection": (0.0, 2.0),
+    "targeted toxin, one cycle": (14.0, 28.0),
+    "macrophage activator": (28.0, 532.0),
+    "epigenetic inhibitor": (56.0, 540.0),
+    "radioligand": (56.0, 421.0),
+    "chemoembolization (salvage only, NOT in the programme)": (0.0, 56.0),
+}
+
+CURVE_POINTS = (30.0, 90.0, 180.0, 365.0, 540.0, 1095.0, 3650.0)
+
+
+def _mortality_paid_by(t: float, programme=None, episodes=None, n: int = 100_000,
+                       seed: int = 31, net_out_shared: bool = True) -> np.ndarray:
+    """The share of each component's death risk already paid by day t, linearly over its window."""
+    rng = np.random.default_rng(seed)
+    episodes = episodes or {}
+    live = [r for r in DEATH_RISKS
+            if (programme is None and r["episodes"] > 0) or
+               (programme is not None and r["agent"] in programme)]
+    survive = np.ones(n)
+    for r in live:
+        if net_out_shared and r["agent"] in SHARED_WITH_EVERY_ARM:
+            continue
+        start, end = WHEN_PAID[r["agent"]]
+        frac = 0.0 if t <= start else min(1.0, (t - start) / max(end - start, 1e-9))
+        if frac == 0.0:
+            continue
+        k = episodes.get(r["agent"], max(r["episodes"], 1))
+        p = _rate_draws(r, rng, n)
+        survive *= (1.0 - p) ** (k * frac)
+    return 1.0 - survive
+
+
+# The strongest honest version of standard care, not the weakest. The record's standard-of-care
+# range is 120-180 days of median survival with a doxorubicin-based protocol after splenectomy;
+# the 126-day figure is a DISEASE-FREE interval, which is a shorter event than survival and would
+# make conventional treatment look worse and this line's gate easier to pass. The comparator is
+# therefore built on the TOP of the survival range.
+STANDARD_OF_CARE_MEDIAN_DAYS = (150.0, 200.0)
+
+STANDARD_OF_CARE_CHOICE = {
+    "what_was_used_before": "a disease-free interval of 126 days, swept 110-140.",
+    "why_that_was_the_weak_version": "a disease-free interval ends at RELAPSE and survival ends at "
+                                     "DEATH, so using the former as a survival comparator "
+                                     "understates conventional treatment and makes this line's "
+                                     "gate easier to pass. It is the same category error as "
+                                     "summing a relapse with a death.",
+    "what_is_used_now": "median SURVIVAL of 150-200 days, the top of the record's own "
+                        "standard-of-care range for a doxorubicin-based protocol after "
+                        "splenectomy in stage I-II disease.",
+    "the_effect": "it raises the bar this programme has to clear, and the programme still clears "
+                  "it. Choosing the weaker comparator would have raised the net figure by about "
+                  "two points and bought nothing.",
+}
+
+
+def _comparator_curve(which: str, t: float, rng, n: int) -> np.ndarray:
+    """Share alive at day t under the comparator, with the shared splenectomy netted out."""
+    if which == "nothing":
+        median = rng.uniform(48.0, 86.0, n)
+        return 0.5 ** (t / median)
+    if which == "standard_of_care":
+        median = rng.uniform(*STANDARD_OF_CARE_MEDIAN_DAYS, n)
+        # standard care also pays a doxorubicin course; its own treatment mortality in this
+        # disease is not separately reported, so it is left at zero, which FAVOURS the comparator
+        return 0.5 ** (t / median)
+    raise ValueError(which)
+
+
+def survival_curve(programme=None, episodes=None, disease_free_share: float = 0.9636,
+                   n: int = 100_000, seed: int = 31) -> dict:
+    """Net survival at every point on the curve, against both comparators.
+
+    The programme is a clear-and-stop path, so a dog that survives it and whose tumour it held is
+    alive thereafter; a dog it fails is on the untreated curve from the point of failure. Modelled
+    simply: alive(t) = (1 - mortality paid by t) * (held + (1 - held) * untreated(t)).
+    """
+    rng = np.random.default_rng(seed)
+    rows = {}
+    for t in CURVE_POINTS:
+        paid = _mortality_paid_by(t, programme, episodes, n=n, seed=seed)
+        untreated = 0.5 ** (t / rng.uniform(48.0, 86.0, n))
+        alive = (1.0 - paid) * (disease_free_share + (1.0 - disease_free_share) * untreated)
+        row = {"treatment_mortality_paid_by_then": round(float(np.median(paid)), 4),
+               "alive_under_the_programme": round(float(np.median(alive)), 4)}
+        for c in ("nothing", "standard_of_care"):
+            base = _comparator_curve(c, t, rng, n)
+            net = alive - base
+            row[c] = {"net": round(float(np.median(net)), 4),
+                      "passes": bool((net > 0).mean() > 0.95)}
+        rows[int(t)] = row
+    failed = [t for t, r in rows.items()
+              if not (r["nothing"]["passes"] and r["standard_of_care"]["passes"])]
+    return {
+        "points": rows,
+        "time_points_where_it_fails_either_comparator": failed,
+        "passes_the_whole_curve": failed == [],
+        "the_splenectomy_is_netted_out": "it is in every arm, including no treatment, so charging "
+                                         "it to this programme alone was wrong. Netted out of "
+                                         "both sides here; it is still charged in full in "
+                                         "treatment_mortality(), which answers the different "
+                                         "question of what the whole course costs.",
+    }
+
+
+WHAT_THE_CURVE_FOUND = {
+    "the_headline": "THE PROGRAMME FAILS THE EARLY CURVE. At 30 days it is 8 points BEHIND "
+                    "standard of care and behind doing nothing on the chance-constrained test; at "
+                    "90 days it is still behind standard of care. It passes from 180 days "
+                    "onwards, and at 540 days -- the only point the gate used to be scored at -- "
+                    "it is ahead by 0.59. An endpoint gate could not see this.",
+    "why": "the path is CLEAR AND STOP, so its cost is front-loaded into two operations and an "
+           "induction block while its benefit accrues over eighteen months. A dog killed in the "
+           "first month is not redeemed by a better ten-year number.",
+    "the_curve": {30: -0.0808, 90: 0.0889, 180: 0.2758, 365: 0.4956, 540: 0.5909, 1095: 0.6955,
+                  3650: 0.7091},
+    "which_charge_does_it": "the heart operation. It is 0.151 paid on day 0, against 0.0289 of "
+                            "everything else paid by day 30. For a dog WITHOUT pericardial "
+                            "involvement the programme is +0.073 at 30 days and passes every "
+                            "later point, failing only the 95% requirement at 30 days with a "
+                            "positive median.",
+    "so_the_finding_is_stratified": "two different answers for two different dogs. Without "
+                                    "pericardial involvement the early deficit is noise. WITH it, "
+                                    "the first three months are a real deficit against "
+                                    "conventional care.",
+    "the_likely_resolution_and_why_it_is_NOT_applied_here": (
+        "the comparator is probably the wrong dog for that stratum. A dog in recurrent tamponade "
+        "does not have the doxorubicin survival curve on standard care -- it dies of tamponade, "
+        "which standard care does not treat. Building the right comparator for the "
+        "heart-involvement stratum is owed work, and until it exists this line reports the "
+        "stratum as FAILING THE EARLY CURVE rather than assuming the fix. Choosing the "
+        "comparator that makes the gate pass is the move this whole evening has been about not "
+        "making."),
+    "what_does_not_change": "no route, cell or condition. The 540-day and ten-year figures stand "
+                           "exactly as recorded. What changes is that the gate is now scored at "
+                           "seven points and two of them fail.",
+}
+
+
+# =============================================================================================
+# CATEGORY AUDIT. Are the things being summed the same kind of event?
+# =============================================================================================
+#
+# From the lymph node line, which found a human eye-damage PREVALENCE from years of dosing for an
+# unrelated disease being added to surgical mortality -- neither a death nor a dog. Audited here
+# for that shape rather than for wrong magnitudes.
+
+CATEGORY_AUDIT = (
+    {"entry": "every entry in DEATH_RISKS", "verdict": "CONSISTENT",
+     "detail": "each is a death or a failure to survive to discharge, in dogs, except the two "
+               "class anchors, which are human treatment-related DEATH rates and are labelled as "
+               "transferred. No non-fatal harm is summed into the mortality ledger."},
+    {"entry": "splenectomy 42 of 542, pericardectomy 3 of 23", "verdict": "CONSISTENT, WITH A NOTE",
+     "detail": "both are survived-to-discharge failures, which include euthanasia. Euthanasia is "
+               "a decision as well as an outcome, so these are deaths-or-elected-deaths rather "
+               "than biological deaths. Kept, because for a net-survival question the dog is "
+               "equally not alive, but labelled so it is not read as operative killing."},
+    {"entry": "radioligand class anchor 1 of 106", "verdict": "CHECKED AGAINST A NEAR MISS",
+     "detail": "the same 106-patient trial supplies 7 of 106 to hsa_marrow_axis. That 7 is SEVERE "
+               "HAEMATOLOGICAL TOXICITY, not death; the paper attributes no treatment death. "
+               "Using 7 of 106 here would have been exactly the category error being hunted -- a "
+               "harm count summed into a mortality ledger. It was not done, and the check is "
+               "recorded so the two figures are not later merged."},
+    {"entry": "('cyclophosphamide tablets with furosemide', 'bladder') in hsa_horizon.LOADS",
+     "verdict": "CATEGORY ERROR, conservative in direction",
+     "detail": "2 of 55 dogs with cystitis of ANY GRADE, counted against a budget defined on "
+               "grade 3 or worse. An any-grade count is not a grade-3 count. It OVER-charges the "
+               "bladder axis, so it works against the programme and changes no verdict, but it "
+               "is a mismatch and is now labelled. The honest repair is a grade-3 count, which "
+               "the source does not separate."},
+    {"entry": "('macrophage activator', 'inflammation') in hsa_horizon.LOADS",
+     "verdict": "TWO CATEGORY ERRORS, both conservative",
+     "detail": "20 of 204 PEOPLE with a related grade 3-to-5 event, used as a canine inflammation "
+               "load. First, it is cross-species, which the entry already says. Second, and not "
+               "previously noted, GRADE 5 IS A DEATH, so a mortality is summed into an organ "
+               "load -- the same kind of event sitting in two ledgers, since this agent also "
+               "carries 0 of 16 in the mortality ledger. Both push the same way, against the "
+               "programme. The repair is to split the grade 3-4 events from the grade 5s, which "
+               "the abstract does not do."},
+    {"entry": "('lomustine', 'marrow')", "verdict": "NOT A CATEGORY ERROR BUT NOT A COUNT EITHER",
+     "detail": "'no count found; swept 0-0.5'. Already recorded as a flat sweep over an "
+               "unmeasured rate, which the standing rule forbids. The drug is out of the routine "
+               "block, so it is not load-bearing."},
+)
+
+CATEGORY_AUDIT_SUMMARY = {
+    "entries_checked": 6,
+    "category_errors_found": 2,
+    "both_in_the_organ_load_table_not_the_mortality_ledger": True,
+    "direction": "both over-charge the programme, so neither flatters anything and neither moves "
+                 "a verdict. That is luck rather than design: nothing in the code checks that a "
+                 "summed count is the kind of event its budget is defined on.",
+    "the_structural_gap": "hsa_horizon.LOADS stores (events, dog_days, cadence, citation) and has "
+                         "no field for WHAT KIND OF EVENT the count is. Until it does, an "
+                         "any-grade count, a grade 3-4 count and a death can all be added to the "
+                         "same axis without anything noticing. Adding that field is a small "
+                         "change with a real guard attached, and it is recommended rather than "
+                         "made here, because re-deriving the two affected loads would move "
+                         "numbers.",
+}
