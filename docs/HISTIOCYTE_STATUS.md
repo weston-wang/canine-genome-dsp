@@ -4957,3 +4957,45 @@ the artifact and every margin quoted as +0.149/day or +0.0611/day are about the 
 compartments. They remain true as statements about the brain.
 
 564 core tests pass.
+
+## 2026-12-31, later still: the eye closed by therapy, enucleation withdrawn
+
+Wes: "Eye removal is not an option, look for other therapy". Searching for the therapy turned up the
+series that should have retired enucleation first. 26 dogs with ocular histiocytic sarcoma survived
+5 DAYS TO 6 MONTHS AFTER ENUCLEATION, 16 of 19 with follow-up died of the tumour, and 15 of 26 had no
+concurrent systemic signs at diagnosis; the authors conclude ocular HS is a manifestation of systemic
+disease even when first recognised in the eye (PMID 17445080). Rottweilers 8 of 26, agreeing with the
+CNS cohort's finding that Rottweilers have exclusively disseminated disease. Enucleation is withdrawn
+from the recorded closures and KEPT VISIBLE as sites.WITHDRAWN_COMPARTMENT_REMOVALS.
+
+THAT ALSO DISPOSES OF EVERY LOCAL ROUTE. Enucleation removes the entire compartment, so any route
+delivering drug into the globe is weaker at controlling the globe, and none can control what removing
+the globe did not. core/ocular_routes.py examines five: intravitreal, suprachoroidal,
+sustained-release implant or depot, subconjunctival or retrobulbar, and ocular radiotherapy or plaque
+brachytherapy. All DO NOT CLOSE THE SITE. Intravitreal endophthalmitis 0.03% (PMID 24807232) and
+0.077%, 1 per 1,291 (PMID 19357558), both HUMAN and both SIGHT LOSS NOT DEATH, so charged on the
+toxicity budget and never in net_survival. Eye-sparing radiotherapy for intraocular tumour has NO
+canine series at all.
+
+BLOOD-RETINAL BARRIER IS NOT THE CSF STORY. CSF is SECRETED as a bulk plasma ultrafiltrate by the
+choroid plexus, which is why its ratio lands on the free fraction. The vitreous has no secretory
+inflow: drug enters only by diffusion across the retinal pigment epithelium and retinal capillary
+endothelium, both tight-junctioned and both expressing P-gp and BCRP, so it sits BELOW the free
+fraction. FLAGGED: no measured canine vitreous-to-unbound-plasma ratio exists for any agent here, so
+this is an argument from anatomy and transporter expression, not a measurement. It errs toward
+keeping the site hard. Disease pushes the other way (uveitis breaks the barrier) and is not credited.
+
+WHAT CLOSES THE EYE: the systemic programme, no local route, no operation. The search also supplied
+the bar the eye was missing - it was one of three swept sites, and the ocular series' conclusion that
+the presentation IS systemic makes the disseminated cohort its anchor, so the bar is now DERIVED at
+0.0228/day (0.42x the brain bar), margin +0.1146 / +0.0924 / +0.0861 at 1x/4x/20x. CLOSED, and it
+never depended on enucleation. No site now opens against its own derived bar.
+
+The intraretinal and vitreal compartment is reported as NOT SHOWN TO BE OCCUPIED by this disease in
+its own right, the reported canine ocular tumour being uveal - the occupiability test, not a closure.
+
+Castration is now the only compartment removal. Axes: mechanism, delivery route and formulation,
+dose and schedule, engineered constructs. Languages: English, Japanese, Chinese, Korean; the
+non-English searches returned nothing on eye-sparing therapy for this tumour in dogs.
+
+572 core tests pass.

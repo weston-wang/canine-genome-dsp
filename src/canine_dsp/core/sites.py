@@ -340,12 +340,14 @@ THIN_SITES_AND_HOW_THEY_CLOSE = {
         "why_thin": "the brain's pharmacology with none of the brain's delivery: the same tight "
             "junctions and efflux, and neither the craniotomy nor the transcranial ultrasound "
             "reaches it.",
-        "closure_on_the_delivery_axis": "it is the one sanctuary in the body with a routine direct "
-            "route. Intravitreal injection is an ordinary ophthalmic procedure and delivers drug into "
-            "the compartment at local concentration. Enucleation removes the compartment outright.",
-        "what_it_costs": "an operation or a repeated injection series, each of which must be charged "
-            "as a procedure exactly as the ultrasound sessions are. WIRED in thin_sites_wired(); "
-            "the intravitreal alternative is not, for want of a per-session rate.",
+        "closure_on_the_delivery_axis": "NONE OF THEM CLOSES IT, and enucleation is WITHDRAWN. Five "
+            "routes were examined -- intravitreal, suprachoroidal, sustained-release implant, "
+            "subconjunctival or retrobulbar depot, and ocular radiotherapy or plaque brachytherapy -- "
+            "and every one fails for the same reason removing the whole globe fails: the ocular "
+            "lesion is one lesion of a systemic disease. See core/ocular_routes.py.",
+        "what_it_costs": "nothing, because nothing is charged: no local route is claimed. WIRED in "
+            "thin_sites_wired() only for the testis. The compartment is instead reported as NOT SHOWN "
+            "TO BE OCCUPIED by this disease in its own right, the reported ocular tumour being uveal.",
     },
     TESTICULAR: {
         "why_thin": "Sertoli-cell tight junctions, and the access figures are assumptions rather "
@@ -410,7 +412,10 @@ SITE_PRESENTATION = {
     SYNOVIAL: "localized, resected, adjuvant chemotherapy",
     BONE: "localized, resected, adjuvant chemotherapy",
     MARROW_SITE: "marrow compromised at presentation",
-    UVEAL: None,
+    # The eye is no longer barless. 26 dogs with ocular histiocytic sarcoma, whose authors conclude
+    # the ocular presentation IS systemic disease even when nothing else is detected (PMID 17445080),
+    # so the disseminated cohort is the right survival anchor for it rather than no anchor at all.
+    UVEAL: "disseminated or non-resectable",
     RETINAL_VITREAL: None,
     TESTICULAR: None,
 }
@@ -735,20 +740,27 @@ class CompartmentRemoval:
 #: would be the same error as letting an absent site read as closed.
 COMPARTMENT_REMOVALS = (
     CompartmentRemoval(
-        RETINAL_VITREAL, "enucleation", 0, 0, 1,
-        plainly="the intraretinal and vitreal compartment is not treated. The eye is removed. The "
-                "alternative that keeps the eye is intravitreal injection, which delivers drug into "
-                "the compartment at local concentration and is an ordinary ophthalmic procedure, but "
-                "it is a repeated procedure and each repetition is charged.",
-        source="no canine series gives an attributable mortality for enucleation; the anaesthetic "
-               "episode is charged from the stratified range in core/net_survival.py and the "
-               "procedure itself carries no published death rate to charge"),
-    CompartmentRemoval(
         TESTICULAR, "castration", 0, 0, 1,
         plainly="the testicular compartment is not treated. It is removed. Over half the dogs in the "
                 "654-dog cohort were already neutered, which is part of why the site is rare.",
         source="the lowest-risk operation in this ledger; one anaesthetic episode, charged from the "
                "stratified range"),
+)
+
+#: WITHDRAWN 2026-12-31 and kept visible rather than deleted, because the comparison is informative.
+#: Wes ruled out eye removal, and the evidence agrees with him: 26 dogs with ocular histiocytic
+#: sarcoma survived 5 days to 6 months AFTER enucleation, 16 of 19 with follow-up died of the tumour,
+#: and the authors conclude the ocular presentation is a manifestation of systemic disease even when
+#: first recognised in the eye (PMID 17445080). It removed the compartment and bought nothing. See
+#: core/ocular_routes.py for the therapy search that replaced it and for why no LOCAL route closes the
+#: site either.
+WITHDRAWN_COMPARTMENT_REMOVALS = (
+    CompartmentRemoval(
+        RETINAL_VITREAL, "enucleation", 0, 0, 1,
+        plainly="WITHDRAWN. The eye was removed rather than treated, and removing it does not control "
+                "the disease: local control is not disease control.",
+        source="26 dogs with ocular histiocytic sarcoma, survival 5 days to 6 months after "
+               "enucleation (PMID 17445080)"),
 )
 
 
@@ -782,7 +794,17 @@ def thin_sites_wired(n: int = 20_000) -> dict:
                 "presentation where conventional care already reaches a median survival of 568 days "
                 "with adjuvant lomustine (PMID 19453368).",
         },
-        "eye_and_testis": {
+        "the_eye": {
+            "closes_by": "the systemic programme, with NO local route and NO operation. The uvea is "
+                "outside the inner blood-retinal barrier and is where this disease sits in the eye; "
+                "the eye also now has a DERIVED bar rather than a swept one, because the 26-dog "
+                "ocular series concludes the ocular presentation is systemic disease (PMID 17445080), "
+                "which makes the disseminated cohort its right survival anchor.",
+            "enucleation": "WITHDRAWN. See WITHDRAWN_COMPARTMENT_REMOVALS and core/ocular_routes.py.",
+            "margin_against_its_own_bar": round(
+                margin_at_site(UVEAL, 20.0, growth=growth_bar(UVEAL)), 4),
+        },
+        "the_testis": {
             "closes_by": "removing the compartment, said plainly",
             "treatment_death_without_the_operations": round(base.worst.treatment_death, 4),
             "treatment_death_with_both": round(withop.worst.treatment_death, 4),
@@ -792,9 +814,10 @@ def thin_sites_wired(n: int = 20_000) -> dict:
             "worst_gain_over_standard_of_care": round(
                 withop.worst.gain_over_standard_of_care, 4),
         },
-        "what_is_still_not_wired": "nothing on these three. What remains unwired is the intravitreal "
-            "ALTERNATIVE to enucleation, because a repeated-injection schedule needs a per-session "
-            "rate and no canine series supplies one.",
+        "what_is_still_not_wired": "nothing. No ocular local route is wired because none is claimed: "
+            "five were examined and every one fails for the reason enucleation fails. The "
+            "intraretinal and vitreal compartment is reported as not shown to be occupied by this "
+            "disease in its own right, not as closed.",
     }
 
 

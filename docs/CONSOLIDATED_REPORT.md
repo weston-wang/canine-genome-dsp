@@ -2212,6 +2212,50 @@ Marizomib was the only pass of the twelve-class screen because that screen requi
 
 Every closure verdict this line published before 2026-12-31 was **brain-only**. Sections 0 through 0v, the status document before its site section, the route ledger, the escape-closure artifact, and every margin quoted as +0.149/day or +0.0611/day are statements about the invaded parenchyma and the leptomeningeal compartment. All of them remain true as statements about the brain -- the brain verdicts did not change when the other sites were added. The record said 'site' where it meant 'brain compartment'. This reads worse than a wrong number because a wrong number is visible to a reference check, and an absent site is visible to nothing: the enumeration is what an audit reads from.
 
+## 0z. The eye, closed by therapy, with eye removal withdrawn
+
+    Wes, 2026-12-31: "Eye removal is not an option, look for other therapy"
+
+**Searching for the therapy turned up the series that should have retired enucleation before he did.** 26 dogs with histiocytic sarcoma first detected in the eye, confirmed CD18-positive and Melan-A-negative, survived **5 days to 6 months after enucleation**, and 16 of 19 with follow-up died of causes related to the tumour. In 15 of the 26 there were no concurrent systemic signs at diagnosis. The authors' own conclusion is that ocular histiocytic sarcoma is a manifestation of systemic disease even when it is first recognised in the eye (PMID 17445080). Rottweilers were the commonest breed, 8 of 26, which agrees with the 102-dog central-nervous-system cohort finding that Rottweilers with this disease had exclusively disseminated tumours (PMID 31919895).
+
+Removing the eye removes the compartment and does not touch the disease. The entry is withdrawn from the recorded closures and kept visible as `WITHDRAWN_COMPARTMENT_REMOVALS`, because the comparison is the informative part: an operation that removes the site and buys nothing is the cleanest demonstration on this line that **local control is not disease control**, which is the same lesson the standard-of-care comparator taught in the mortality gate.
+
+### And that disposes of every local route too
+
+Enucleation is the strongest local route there is, since it removes the entire compartment. Any route that delivers drug into the globe is weaker than removing the globe at controlling the globe, so none of them can control what removing the globe did not. Five were examined across the delivery axis and none is claimed as a closure:
+
+| route | reaches | charged as | verdict |
+|---|---|---|---|
+| intravitreal injection | the vitreal compartment directly, at local concentration, bypassing both barriers | 6 anaesthetic episode(s); endophthalmitis 0.03 to 0.077% per injection in people (PMID 24807232, PMID 19357558), carried as a cross-species assumption; plus cataract, raised intraocular pressure and retinal detachment, none with a canine per-injection denominator | DOES NOT CLOSE THE SITE |
+| suprachoroidal injection | the suprachoroidal space, so the choroid and outer retina, with a microneedle | 6 anaesthetic episode(s); no canine series; human experience is in uveitis rather than tumour | DOES NOT CLOSE THE SITE, and is also aimed at the compartment that already closes systemically, since the choroid is fenestrated |
+| sustained-release intraocular implant or depot | the vitreous over months from one placement | 1 anaesthetic episode(s); the whole complication rate is paid AT PLACEMENT, which on this line's own delivery rule is what disqualified the implanted and depot variants of the transcranial route; no cytotoxic intraocular implant exists | DOES NOT CLOSE THE SITE, and is not buildable today as a cytotoxic device |
+| subconjunctival or retrobulbar depot | the uvea by transscleral diffusion | 6 anaesthetic episode(s); minor; no canine denominator for a cytotoxic agent | DOES NOT CLOSE THE SITE, and again aims at the compartment that already closes |
+| ocular radiotherapy or episcleral plaque brachytherapy | the globe, eye-sparing, and is the standard eye-sparing answer for uveal melanoma in people | 1 anaesthetic episode(s); radiation retinopathy and cataract in people; NO CANINE SERIES AT ALL -- searches for brachytherapy or plaque therapy in canine intraocular neoplasia return nothing, so eye-sparing radiotherapy for an intraocular tumour is not established in dogs | DOES NOT CLOSE THE SITE, and cannot be charged honestly either, having no canine denominator of any kind |
+
+Per-injection infectious endophthalmitis after intravitreal injection is 0.03% with povidone-iodine preparation across more than twenty studies (PMID 24807232) and 0.077%, one per 1,291 injections, in a single-centre series (PMID 19357558). Both figures are human and are labelled as a cross-species assumption. **Both are also sight loss rather than death**, so they are charged on the toxicity budget against the ocular organ and must not be summed into the mortality ledger; what would go in the mortality ledger is the anaesthetic episode, because a dog cannot be given an intravitreal injection under topical anaesthesia the way a person can. Eye-sparing radiotherapy for an intraocular tumour has **no canine series at all** -- searches for brachytherapy or plaque therapy in canine intraocular neoplasia return nothing -- so it cannot even be charged honestly.
+
+### Is the blood-retinal barrier the same story as the spinal fluid?
+
+No, and the mechanism is specific rather than a matter of degree. Spinal fluid is **secreted**: the choroid plexus produces it continuously as a bulk plasma ultrafiltrate, so for a passively permeable drug the fluid approaches unbound plasma by bulk flow, which is why the measured ratio lands on the free fraction. The vitreous has no secretory inflow of that kind. Drug enters it only by diffusion across the retinal pigment epithelium and the retinal capillary endothelium, both with tight junctions and both expressing P-glycoprotein and BCRP. A compartment fed by diffusion across two efflux-bearing barriers sits below the free fraction, not at it, so the parenchymal access figures carried for that site are the right order.
+
+**What I could not find, and am asserting from mechanism:** a measured canine vitreous-to-unbound-plasma ratio for any agent in this programme. The conclusion above is an argument from barrier anatomy and transporter expression, not a measurement, and it is flagged in the code rather than left to read as sourced. It errs toward keeping the site hard, which is the direction an unmeasured access figure should err in. The direction disease pushes it is the other way: uveitis is the presenting sign of intraocular neoplasia and inflammation breaks down the blood-retinal barrier, so a diseased eye is more permeable than the figure carried. That is not credited in the margin, because no canine figure quantifies it.
+
+### What actually closes the eye
+
+The systemic programme, with no local route and no operation, and the search also handed the eye the bar it was missing. The eye had been one of three sites with no survival cohort of its own, so its bar was swept; the 26-dog series concluding that the ocular presentation **is** systemic disease makes the disseminated cohort its right anchor, so the bar is now **derived**:
+
+- bar **0.0228/day**, 0.42 times the brain bar
+- margin **+0.1146 / +0.0924 / +0.0861** per day at 1x, 4x and 20x resistance
+- the uvea is outside the inner blood-retinal barrier, because the choriocapillaris is fenestrated, and the reported canine ocular tumour is uveal
+
+**CLOSED, and it never depended on enucleation.** No site now opens against its own derived bar, and the eye is no longer a barless site.
+
+The intraretinal and vitreal compartment, the part behind both barriers, is reported as **not shown to be occupied by this disease in its own right** rather than as closed. That is the occupiability test two of this project's lines have used before, and it is the honest form of the answer: if a canine series reported vitreal or intraretinal involvement by this tumour on its own, the site would be open, and the honest report would be that no real therapy closes it within the toxicity gate, because the only routes that reach it are weaker than an operation already measured and found not to work.
+
+Taking enucleation out leaves castration as the only compartment removal. Whole-course treatment mortality falls to 21.6% and the standard-of-care gate passes at the binding 30-day checkpoint by +0.2022.
+
+**Axes searched:** mechanism class; delivery route and formulation (intravitreal, suprachoroidal, sustained-release implant and depot, subconjunctival and retrobulbar, ocular radiotherapy and plaque brachytherapy); dose and schedule; engineered constructs. **Languages searched:** English, Japanese, Chinese and Korean. The non-English searches returned nothing on eye-sparing therapy for this tumour in dogs; the Korean search re-surfaced the intracranial case report already on this line's record and a cryotherapy report for an eyelid tumour in a dog at high anaesthetic risk, which is a procedure-sparing principle but not an intraocular route.
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

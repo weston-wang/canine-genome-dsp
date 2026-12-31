@@ -95,13 +95,32 @@ def test_every_site_with_a_cohort_gets_its_own_bar_and_the_rest_are_swept():
     assert s["sites_that_survive_the_whole_sweep"] != list(s["swept"])
 
 
-def test_the_thin_sites_are_wired_and_two_close_by_removing_the_compartment():
+def test_the_thin_sites_are_wired_and_the_eye_no_longer_closes_by_removal():
     w = sites.thin_sites_wired(n=3000)
-    assert w["eye_and_testis"]["cost_in_treatment_deaths"] > 0, "an operation must cost something"
-    assert w["eye_and_testis"]["still_passes_the_standard_of_care_gate"]
+    assert w["the_testis"]["cost_in_treatment_deaths"] > 0, "an operation must cost something"
+    assert w["the_testis"]["still_passes_the_standard_of_care_gate"]
     assert w["bone"]["margin_against_its_own_bar"] > 0
+    # The eye closes on the systemic programme, with no operation and no local route.
+    assert w["the_eye"]["margin_against_its_own_bar"] > 0
+    assert "WITHDRAWN" in w["the_eye"]["enucleation"]
     for c in sites.COMPARTMENT_REMOVALS:
         assert "removed" in c.plainly or "not treated" in c.plainly, "say it plainly"
+
+
+def test_enucleation_is_withdrawn_but_kept_visible():
+    """Wes ruled out eye removal, and the evidence agrees: it removed the compartment, not the disease."""
+    assert all(c.site != sites.RETINAL_VITREAL for c in sites.COMPARTMENT_REMOVALS)
+    withdrawn = sites.WITHDRAWN_COMPARTMENT_REMOVALS
+    assert [c.site for c in withdrawn] == [sites.RETINAL_VITREAL]
+    assert "17445080" in withdrawn[0].source
+    assert "local control is not disease control" in withdrawn[0].plainly
+
+
+def test_the_eye_now_has_a_derived_bar_because_its_presentation_is_systemic():
+    d = sites.derived_bar_verdicts()
+    assert sites.UVEAL in d["derived"], "the ocular series supplies the anchor the eye lacked"
+    assert d["sites_that_open_against_their_own_bar"] == []
+    assert sites.UVEAL not in sites.BARLESS_SITES
 
 
 def test_a_second_mechanism_exists_outside_the_skull_and_the_unusable_one_is_named():
