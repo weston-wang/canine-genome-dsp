@@ -46,6 +46,29 @@ def test_no_mammary_module_imports_another_diseases_module():
                 assert ".core." not in f".{n}." or "mammary" in n, f"{f.name} imports {n}"
 
 
+def test_no_other_disease_lines_analysis_is_on_this_branch():
+    """The branch was taken from another line for its machinery, and that line's own analysis came
+    with it. It was removed (entry 2). This fails if any of it comes back, so that a later reader
+    cannot find another disease's modules here and think it was studied on this branch.
+
+    `melanoma_*` and `osteosarcoma_*` are deliberately NOT in this list: they are `main`'s base
+    engine, present on every branch, and they are benchmarks of the engine rather than a disease
+    line with its own escape ledger and gates.
+    """
+    src, docs, tools = ROOT / "src" / "canine_dsp", ROOT / "docs", ROOT / "tools"
+    for prefix in ("hsa_", "mapk_", "histiocytic_", "lymphoma_"):
+        assert not sorted(src.glob(f"{prefix}*.py")), f"{prefix}* is back in src"
+        assert not sorted((ROOT / "tests").glob(f"test_{prefix}*.py")), f"test_{prefix}* is back"
+    for pattern in ("SPLEEN_*", "HSA_*", "HS_*", "LYMPHOMA_*", "CONSOLIDATED_*", "THERAPY_*"):
+        assert not sorted(docs.glob(pattern)), f"{pattern} is back in docs"
+    assert not (docs / "platform_view").exists()
+    assert not sorted(tools.glob("spleen_*")) and not sorted(tools.glob("histiocyte_*"))
+    # and the engine this line does read is still here
+    for kept in ("spectral.py", "signals.py", "qsp.py", "alphafold.py", "uniprot.py",
+                 "dla_binding.py"):
+        assert (src / kept).exists(), f"{kept} was removed; it is shared machinery"
+
+
 def test_public_names_use_the_organ_label():
     for f in _mammary_files() + sorted((ROOT / "docs").glob("MAMMARY_*")):
         low = f.name.lower()

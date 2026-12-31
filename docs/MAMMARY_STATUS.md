@@ -40,6 +40,13 @@ One thing is taken from the histiocyte line's pattern instead, because the splee
 it: a margin computed per site. **No number is inherited.** No `mammary_*` module imports any
 other disease's module, and a test fails if one does.
 
+**The donor line's own analysis has been removed from this branch** (entry 2, 2026-12-31): 120
+files, about 44,800 lines, covering two diseases that were never studied here — hemangiosarcoma
+(the donor) and histiocytic sarcoma (which had reached the donor through an earlier merge). What
+was kept is listed in entry 2, and a test now fails if any of it reappears. Nothing was deleted
+from the lines that own it: both still hold their work on `project/spleen` and
+`project/histiocyte`.
+
 ---
 
 ## Entry 1 (2026-12-31): scope, site table, escape enumeration — before any treatment is chosen
@@ -305,3 +312,56 @@ pleural-effusion cell line; a Japanese-language series of three dogs with brain 
 found and could not be read in full. Korean supplied the vertebral case with cord compression, the
 surgical-margin series, the PD-L1 and macrophage studies and the 191-tumour sequencing study.
 Chinese supplied the BRCA1 promoter study. Spanish, German and French are still to be searched.
+
+---
+
+## Entry 2 (2026-12-31): the donor line's analysis removed from this branch
+
+This branch was cut from `project/spleen` to inherit the **machinery**, and a branch inherits
+everything, so it also arrived carrying that line's entire disease analysis — and, through an
+earlier merge on the donor, a second line's. Both were removed before any closing work was built
+on top of them. The point is not disk space. A reader who finds `hsa_toxicity.py` and
+`docs/SPLEEN_STATUS.md` on this branch has to work out whether this line's verdict reads them, and
+a verdict that cannot be traced to its own inputs is the failure this record exists to prevent.
+
+### 2.1 What was removed, and why each is disease-specific rather than machinery
+
+| Removed | Files | Why it is not machinery |
+|---|---|---|
+| `src/canine_dsp/hsa_*.py` | 45 | The donor's own analysis: its escape ledger, sites, agent tiers, growth bar, toxicity loads, sourced rates, audit layer. Every one is specific to hemangiosarcoma — the classes and that disease's instances are the same objects, which is exactly why this line re-implemented the machinery instead of importing it. |
+| `tests/test_hsa_*.py` | 44 | Tests of the above. |
+| `mapk_*`, `histiocytic_*`, `pharmacology*`, `antigen_convergence*`, `mutational_supply*`, `single_patient*`, `endurance_answer_cli` | 22 | The histiocyte line's analysis, which reached the donor branch through an earlier merge. Each one models or answers a question about histiocytic sarcoma in a Bernese Mountain Dog (the disease words are in every file). |
+| `docs/SPLEEN_STATUS.md`, `docs/SPLEEN_DURABLE_RESPONSE.md`, `docs/platform_view/` | 3 | The donor's settled-results ledger, its report, and the platform dossier written for it ("this line" in that file's name is the donor, not this one). |
+| `tools/spleen_flow_page.py`, `tools/spleen_flow/*`, `tests/test_spleen_flow_page.py` | 6 | The donor's diagram, its assets and the byte-for-byte check on it. The **method** is carried (a page generated from the code, generator committed, reproduction tested); the page is the donor's. |
+| The donor's additions to `README.md` (2,107 lines) and `src/canine_dsp/cli.py` (375 lines), and the histiocytic-sarcoma row in `data/sources.csv` | 3 base files | These were not new files but edits to `main`'s: the repository's front page had become a narrative of the two diseases, and the command line had grown subcommands that call their modules. Both reverted to `main`'s version. |
+
+120 files, 44,819 lines.
+
+### 2.2 What was kept, and on what ground
+
+- **`main`'s base engine, unchanged.** The signal-processing and genomics code, and the melanoma
+  and osteosarcoma benchmarks. These are on every branch and are benchmarks of the engine, not
+  disease lines with their own escape ledgers and gates — which is why they are not in the test's
+  list of prefixes that may not reappear.
+- **The donor's one genuinely general addition to the engine:** `spectral.bicoherence`, a
+  third-order spectral measure that names no disease. Kept.
+- **Four general-purpose utilities** that arrived on the donor branch, name no disease and model
+  no disease: `alphafold.py` and `alphafold_cli.py` (fetch predicted structures), `uniprot.py`
+  (resolve gene symbols), `dla_binding.py` (canine MHC-I peptide binding through the IEDB API).
+  Kept with their tests, and this line has a probable use for the last one, since two of the
+  candidate programmes contain a vaccine. **Nothing on this branch currently calls them.** Said
+  plainly so that their presence is not later read as part of this line's method.
+- **`CLAUDE.md`,** which is deliberately byte-identical on every branch.
+
+### 2.3 What was not touched
+
+Nothing was removed from the lines that own this work. Hemangiosarcoma is complete on
+`project/spleen` and histiocytic sarcoma on `project/histiocyte`; this branch was only ever a copy.
+The machinery this line actually inherited is a **pattern**, not an import: the ledger with graded
+inputs, the whole-course toxicity gate, the net-survival comparison against standard care, the
+marks that must cover every row exactly once, the generated record. Each of those is written fresh
+in `mammary_*` against this disease's own numbers.
+
+**Verified after removal:** the whole suite still passes, 122 tests, which says that nothing kept
+depended on anything removed. (Two base-engine test files need `torch` and are not collected in
+this container; they are unrelated to this line and were not collected before the removal either.)
