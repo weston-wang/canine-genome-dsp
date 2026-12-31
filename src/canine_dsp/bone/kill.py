@@ -114,6 +114,12 @@ class EffectSource:
     dogs_treated: int
     arms: str                  # which arms the two times are, in plain words. NO PubMed IDs.
     covers: str = WHOLE_DOG
+    # THE SITE THE DEPTH WAS ACTUALLY CALIBRATED AT, which is not the same as the compartment the
+    # endpoint covers. For a post-amputation survival arm the endpoint is the whole dog and the
+    # failure mode IS lung metastasis, so the depth is calibrated at the lung and no discount is
+    # owed there. For the two rows where the arms differ in what was done TO THE LIMB, the depth
+    # is calibrated at the limb however broad the endpoint was.
+    measured_at: Site = Site.LUNG
     note: str = ""
 
     @property
@@ -179,6 +185,7 @@ EFFECT_SOURCES: tuple[EffectSource, ...] = (
       147.0, 350.0, 165, 123,
       "350 days with chemotherapy against 147 days for ordinary palliative radiation with "
       "chemotherapy.",
+      measured_at=Site.PRIMARY,
       note="Both arms keep the limb, so the ratio is about the radiation and not about the "
            "surgery. The fracture rate of 41% is the cost and is charged in the gates."),
     S("sirolimus added to standard care", SURVIVAL, WITHIN_TRIAL, 282.0, 280.0, 162, 162,
@@ -199,7 +206,7 @@ EFFECT_SOURCES: tuple[EffectSource, ...] = (
            "drugs of the same kind and is the reason this module refuses to add two effects."),
     S("pamidronate", SURVIVAL, WITHIN_TRIAL, 75.0, 76.0, 25, 25,
       "randomised, added to palliative care: pain relief 76 against 75 days in 50 dogs.",
-      covers=THE_LIMB,
+      covers=THE_LIMB, measured_at=Site.PRIMARY,
       note="The endpoint is PAIN RELIEF, not disease. The row bounds this agent's effect on the "
            "disease at about nothing rather than measuring it, and it is kept because a bone "
            "agent is otherwise easy to credit with a disease effect it has never shown."),
@@ -214,7 +221,7 @@ EFFECT_SOURCES: tuple[EffectSource, ...] = (
       WITHIN_TRIAL, 0.50, 0.08, 20, 20,
       "regrowth in the limb within a year in about 8% at 32 Gy or more against about 50% at 28 Gy "
       "or less. The two figures are SHARES OF DOGS, not days.",
-      covers=THE_LIMB,
+      covers=THE_LIMB, measured_at=Site.KEPT_LIMB,
       note="A local-control readout, which is the strongest kind this line has for the limb: it "
            "counts whether the compartment stayed empty. It cannot be converted to a per-day "
            "effect by the time arithmetic, because its figures are shares, so it is kept here "
@@ -504,24 +511,42 @@ DISTANT_CREDIT_LOW = 0.5
 DISTANT_CREDIT_HIGH = 1.0
 DISTANT_CREDIT_GRADE = "stated prior"
 DISTANT_CREDIT_REASON = (
-    "the share of a distantly-measured effect that holds at a distant site other than the lung. "
-    "The access half is measured and the response half is not. The low end is a half because "
-    "this line's own catalogue records the failure pattern SHIFTING from lung to bone under "
-    "chemotherapy, which is a measured statement that the credit is below one somewhere."
+    "the share of an agent's measured depth that holds at a site OTHER THAN the one its depth was "
+    "calibrated at. The access half is measured and the response half is not. The low end is a "
+    "half because this line's own catalogue records the failure pattern SHIFTING from lung to "
+    "bone under chemotherapy, which is a measured statement that the credit is below one "
+    "somewhere."
 )
-_MEASURED_DISTANT_SITE = Site.LUNG
+
+# NOT A GLOBAL SWITCH, and the difference matters. The first version of this discount halved
+# every distant credit, which on this disease would have CHARGED THE SAME DISCOUNT TWICE: where a
+# depth is calibrated against an arm whose failure mode already IS distant disease -- which is
+# every adjuvant trial in this disease, all of them post-amputation and all failing in the lung --
+# the discount is already inside the calibration. So the comparison is per agent: the site the
+# depth was measured at against the site it is being credited at, and a discount only where they
+# differ.
+_SAME_ARGUMENT = {Site.PRIMARY: _LIMB_SITES, Site.KEPT_LIMB: _LIMB_SITES,
+                  Site.AMPUTATION_BED: _LIMB_SITES}
 
 
-def credit_fraction(site: Site, distant_credit: float = DISTANT_CREDIT_HIGH) -> float:
-    """What share of a distantly-measured effect may be credited at this site.
+def credit_fraction(agent: str, site: Site,
+                    distant_credit: float = DISTANT_CREDIT_HIGH) -> float:
+    """What share of THIS agent's measured depth may be credited at THIS site.
 
-    One at the lung, which carried the measurement. One at the limb for an agent measured there.
-    The swept fraction everywhere else, because the response half of distant credit is an
-    inference at every site the trials did not count.
+    One where the site is the one its depth was calibrated at, or shares the same access
+    argument with it. The swept fraction elsewhere, because the response half of the credit is an
+    inference at every site that agent's own trial did not count.
     """
+    validate()
     if not DISTANT_CREDIT_LOW <= distant_credit <= DISTANT_CREDIT_HIGH:
         raise UnknownName(f"{distant_credit} is outside the declared range for distant credit")
-    return 1.0 if site is _MEASURED_DISTANT_SITE else distant_credit
+    rows = [s for s in EFFECT_SOURCES if s.agent == agent]
+    if not rows:
+        raise UnknownName(f"{agent!r} has no effect source on record")
+    for s in rows:
+        if site is s.measured_at or site in _SAME_ARGUMENT.get(s.measured_at, ()):
+            return 1.0
+    return distant_credit
 
 
 def at_both_credits(growth: float | None = None) -> dict:
@@ -534,16 +559,24 @@ def at_both_credits(growth: float | None = None) -> dict:
     b = both_readings(growth)
     rows = []
     for r in b["agents"]:
-        rows.append({"agent": r["agent"], "arms": r["arms"],
-                     "at_the_lung": r["proportional_per_day"],
+        at = next(s.measured_at for s in EFFECT_SOURCES
+                  if s.agent == r["agent"] and s.arms == r["arms"])
+        rows.append({"agent": r["agent"], "arms": r["arms"], "measured_at": at.name,
+                     "where_it_was_measured": r["proportional_per_day"],
                      "elsewhere_whole_credit": r["proportional_per_day"] * DISTANT_CREDIT_HIGH,
-                     "elsewhere_half_credit": r["proportional_per_day"] * DISTANT_CREDIT_LOW,
+                     "elsewhere_discounted": r["proportional_per_day"] * DISTANT_CREDIT_LOW,
                      "one_off_logs_whole": r["one_off_log10_kill"],
-                     "one_off_logs_half": r["one_off_log10_kill"] * DISTANT_CREDIT_LOW})
+                     "one_off_logs_discounted": r["one_off_log10_kill"] * DISTANT_CREDIT_LOW})
     return {"growth_per_day": b["growth_per_day"], "agents": tuple(rows),
             "distant_credit": (DISTANT_CREDIT_LOW, DISTANT_CREDIT_HIGH),
             "grade": DISTANT_CREDIT_GRADE, "why": DISTANT_CREDIT_REASON,
-            "the_site_that_carries_the_measurement": _MEASURED_DISTANT_SITE.name}
+            "sites_the_depths_were_measured_at": tuple(sorted({s.measured_at.name
+                                                               for s in EFFECT_SOURCES})),
+            "not_a_blanket_discount": (
+                "the discount applies per agent, where the site its depth was calibrated at "
+                "differs from the site it is credited at. A blanket halving would charge the "
+                "same discount twice on this disease, because almost every arm is "
+                "post-amputation and its failure mode already IS the distant disease.")}
 
 
 def what_the_table_cannot_say() -> tuple[str, ...]:
@@ -559,10 +592,11 @@ def what_the_table_cannot_say() -> tuple[str, ...]:
         "the tail, and a ten-year question is entirely a question about the tail. The three "
         "cleared readouts are the only rows that speak to it at all.",
         "A NEGATIVE EFFECT IS AS REAL AS A POSITIVE ONE and is carried with its sign.",
-        "A DISTANTLY-MEASURED EFFECT IS A LUNG EFFECT on this line, because the lung is where "
-        "almost all of the measured spread is. Crediting it at bone or brain is an inference, and "
-        "the catalogue holds one measurement against that inference, so every figure here is also "
-        "reported at half credit away from the lung.",
+        "A DEPTH IS CALIBRATED AT ONE SITE and credited at others. On this line almost every "
+        "depth is calibrated at the lung, because the arms are post-amputation and their failure "
+        "mode is lung metastasis; crediting the same depth at bone or brain is an inference, and "
+        "the catalogue holds one measurement against it. The discount is applied where the two "
+        "sites differ, per agent, and never as a blanket halving, which would charge it twice.",
         "NOTHING HERE IS A VERDICT. An effect without the organ it injures is half a verdict, and "
         "the half that flatters.",
     )

@@ -419,7 +419,15 @@ def how_deeply_each_treatment_kills() -> str:
                "keeping is that distant credit has two halves which were treated alike -- "
                "whether the drug GETS there, which is measured, and whether a cell there DIES as "
                "readily, which is not.\n")
-    out.append("On this line the direction is reversed, and it is worth saying plainly because "
+    out.append("The discount is applied PER AGENT, never as a blanket halving. On this disease a "
+               "blanket halving would charge the same discount twice: where a depth is calibrated "
+               "against an arm whose failure mode already IS the distant disease -- which is "
+               "every adjuvant trial here, all of them after amputation and all failing in the "
+               "lung -- the discount is already inside the calibration. So each row names the "
+               "site its depth was measured at, and the credit is cut only where that differs "
+               "from the site it is being used at. The depths on this line are calibrated at "
+               + ", ".join(both["sites_the_depths_were_measured_at"]) + ".\n")
+    out.append("On this line the direction is reversed too, and it is worth saying plainly because "
                "copying the other line's fix would get it backwards. In this disease the limb "
                "comes off in both arms of almost every trial, so a survival ratio measured after "
                "amputation is a measurement of the DISTANT disease: there is no primary left for "
@@ -433,14 +441,68 @@ def how_deeply_each_treatment_kills() -> str:
                "because this line's own catalogue holds a measurement against the inference: "
                "under cisplatin more dogs were lost to deposits in bone than in lung, so the "
                "drug that holds the lung does not hold bone to the same degree.\n")
-    out.append(_table(("Treatment", "At the lung, per day", "Elsewhere at half credit",
-                       "Elsewhere at whole credit"),
-                      [(r["agent"], f"{r['at_the_lung']:+.4f}",
-                        f"{r['elsewhere_half_credit']:+.4f}",
+    out.append(_table(("Treatment", "Depth calibrated at", "There, per day",
+                       "Elsewhere, discounted", "Elsewhere, whole credit"),
+                      [(r["agent"], r["measured_at"], f"{r['where_it_was_measured']:+.4f}",
+                        f"{r['elsewhere_discounted']:+.4f}",
                         f"{r['elsewhere_whole_credit']:+.4f}") for r in both["agents"]]))
     out.append("**What this table cannot say**, stated here because each one has been assumed "
                "somewhere before:\n")
     out.append("\n".join(f"- {s}" for s in ki.what_the_table_cannot_say()) + "\n")
+    return "\n".join(out)
+
+
+def what_each_treatment_costs() -> str:
+    from . import harms as hm
+
+    f = hm.findings()
+    out = [f"Charged to the ORGAN INJURED and counted over the whole course. "
+           f"{f['harms_on_record']} harms across {f['organs_charged']} organs, "
+           f"{f['measured_in_this_disease']} of them measured in dogs with this disease. The "
+           f"budget is {f['budget_per_organ']:.0%} per organ for the entire course, which is the "
+           "project's standing standard and a stated prior rather than a measurement.\n"]
+    out.append("**No axis here is named after a mechanism.** A sibling line charged a checkpoint "
+               "antibody's grade 4 platelet fall to an axis called \"immune\" and a macrophage "
+               "activator's events to one called \"inflammation\", which spread the load across "
+               "axes no organ owns and left the binding organ looking free. A platelet is made in "
+               "the marrow, so that row is charged to the marrow.\n")
+    rows = [(h.organ, h.agent or "a procedure", f"{h.rate:.0%}", h.per.replace("per ", ""),
+             str(h.dogs), "yes" if h.in_this_disease else "no", h.what_was_counted)
+            for h in sorted(hm.HARMS, key=lambda x: -x.rate)]
+    out.append(_table(("Organ", "Treatment", "Serious events", "Per", "Dogs",
+                       "This disease", "What was counted"), rows))
+    out.append("**A whole-course rate may not be compounded over its own cycles.** A sibling line "
+               "turned 3.9% into 22.4% that way and failed every programme it had. Each rate "
+               "above declares what it is a rate per, and asking the arithmetic to compound one "
+               "that already covers the course raises instead of returning a number.\n")
+    eps = hm.episodes_for(tuple(a for a, _, _, _ in hm.ANAESTHETIC_EPISODES))
+    out.append("**An anaesthetic episode is counted per fraction, not per course of radiation.** "
+               "The same line charged one episode where its programme needed thirty-one, because "
+               "a dog is anaesthetised for every fraction. The counts here are measured in this "
+               "disease where they could be: two fractions for the hypofractionated palliative "
+               "protocol the 165-dog cohort used, four for the four-fraction protocol, one to "
+               f"five for stereotactic. Every treatment with a count, taken together, is "
+               f"{eps['episodes_low']} to {eps['episodes_high']} episodes, which the day-zero "
+               f"charge prices at {eps['charge_low']['median']:.1%} to "
+               f"{eps['charge_high']['median']:.1%}.\n")
+    out.append(_table(("Treatment", "Episodes, fewest", "Episodes, most", "Why"),
+                      [(a, str(lo), str(hi), why)
+                       for a, lo, hi, why in hm.ANAESTHETIC_EPISODES]))
+    worst = max(hm.HARMS, key=lambda h: h.rate)
+    d = hm.dose_that_fits_the_budget(worst)
+    out.append("**A reduced dose gets a derived rate, never a flat one.** A flat prior over an "
+               "unmeasured side-effect rate is generous rather than neutral: it puts as much "
+               "weight on the same rate at a quarter dose as on no events at all. The rate at a "
+               "fraction of the dose comes from a dose-response through the measured full-dose "
+               "rate, with only the steepness swept, between "
+               f"{d['slope_prior'][0]} and {d['slope_prior'][1]} standard deviations per halving "
+               "and graded a stated prior. Worked on the worst row in the table: "
+               f"{worst.agent} injures the {worst.organ} in {worst.rate:.0%} of dogs at full "
+               f"dose, and fits the budget at a median {d['median_share_of_full_dose']:.0%} of "
+               f"full dose ({d['p05']:.0%} to {d['p95']:.0%}).\n")
+    checks = hm.verify_the_budget_bites()
+    out.append("**The gate was handed cases it must reject, and rejected them:** "
+               + "; ".join(k.replace("_", " ") for k, v in checks.items() if v) + ".\n")
     return "\n".join(out)
 
 
@@ -575,6 +637,7 @@ def _bodies() -> dict[str, str]:
         "access-arguments": access_arguments(),
         "the-gates": the_gates(),
         "how-deeply-each-treatment-kills": how_deeply_each_treatment_kills(),
+        "what-each-treatment-costs": what_each_treatment_costs(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),

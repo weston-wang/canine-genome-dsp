@@ -227,17 +227,36 @@ def test_a_post_amputation_effect_cannot_speak_for_a_limb_that_is_still_there():
             ki.credit(agent, site)
 
 
-def test_the_lung_carries_the_measurement_and_everywhere_else_is_swept():
-    assert ki.credit_fraction(Site.LUNG, 0.5) == 1.0
-    assert ki.credit_fraction(Site.MARROW, 0.5) == 0.5
-    assert ki.credit_fraction(Site.MARROW, 1.0) == 1.0
+def test_the_discount_is_per_agent_and_not_a_blanket_halving():
+    """A blanket halving would charge the same discount twice on this disease, because almost
+    every arm is post-amputation and its failure mode already is the distant disease."""
+    carbo = "carboplatin, six doses, after amputation"
+    rad = "focused radiation to the primary instead of surgery"
+    # The chemotherapy depth is calibrated at the lung, so no discount is owed there...
+    assert ki.credit_fraction(carbo, Site.LUNG, 0.5) == 1.0
+    assert ki.credit_fraction(carbo, Site.MARROW, 0.5) == 0.5
+    # ...and the radiation depth is calibrated at the limb, so the lung is where ITS discount bites.
+    assert ki.credit_fraction(rad, Site.KEPT_LIMB, 0.5) == 1.0
+    assert ki.credit_fraction(rad, Site.LUNG, 0.5) == 0.5
+
+
+def test_sites_sharing_an_access_argument_are_not_discounted_against_each_other():
+    rad = "focused radiation to the primary instead of surgery"
+    for site in (Site.PRIMARY, Site.KEPT_LIMB, Site.AMPUTATION_BED):
+        assert ki.credit_fraction(rad, site, 0.5) == 1.0
 
 
 def test_a_credit_outside_the_declared_range_raises():
+    carbo = "carboplatin, six doses, after amputation"
     with pytest.raises(ki.UnknownName, match="outside the declared range"):
-        ki.credit_fraction(Site.MARROW, 1.4)
+        ki.credit_fraction(carbo, Site.MARROW, 1.4)
     with pytest.raises(ki.UnknownName, match="outside the declared range"):
-        ki.credit_fraction(Site.MARROW, 0.1)
+        ki.credit_fraction(carbo, Site.MARROW, 0.1)
+
+
+def test_an_agent_with_no_effect_source_has_no_credit_fraction():
+    with pytest.raises(ki.UnknownName, match="no effect source"):
+        ki.credit_fraction("metformin", Site.LUNG)
 
 
 def test_every_effect_comes_out_at_both_credits_from_one_call():
@@ -246,13 +265,15 @@ def test_every_effect_comes_out_at_both_credits_from_one_call():
     assert out["distant_credit"] == (0.5, 1.0)
     assert out["grade"] == "stated prior"
     for r in out["agents"]:
-        assert r["elsewhere_half_credit"] == pytest.approx(r["at_the_lung"] * 0.5)
-        assert r["one_off_logs_half"] == pytest.approx(r["one_off_logs_whole"] * 0.5)
+        assert r["elsewhere_discounted"] == pytest.approx(r["where_it_was_measured"] * 0.5)
+        assert r["one_off_logs_discounted"] == pytest.approx(r["one_off_logs_whole"] * 0.5)
+        assert r["measured_at"] in out["sites_the_depths_were_measured_at"]
+    assert "same discount twice" in out["not_a_blanket_discount"]
 
 
 def test_the_reason_for_the_low_end_is_a_measurement_in_this_disease():
     assert "lung to bone" in ki.DISTANT_CREDIT_REASON
-    assert any("DISTANTLY-MEASURED" in s for s in ki.what_the_table_cannot_say())
+    assert any("CALIBRATED AT ONE SITE" in s for s in ki.what_the_table_cannot_say())
 
 
 def test_the_pain_endpoint_is_held_to_the_limb():

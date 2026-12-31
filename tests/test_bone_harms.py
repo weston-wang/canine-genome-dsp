@@ -1,0 +1,183 @@
+"""Tests for the harm ledger: the organ axis, the denominators, the episodes, the derived dose."""
+
+from __future__ import annotations
+
+import pytest
+
+from canine_dsp.bone import candidates as cu
+from canine_dsp.bone import harms as ha
+
+
+def test_the_ledger_is_valid():
+    ha.validate()
+
+
+def test_every_row_names_an_organ_and_not_a_mechanism():
+    """A sibling line charged a platelet fall to an axis called 'immune', which left the marrow
+    looking free while the marrow was the binding organ."""
+    for h in ha.HARMS:
+        assert h.organ in ha.ORGANS
+    for banned in ("immune", "inflammation", "epigenetic", "metabolic", "inflammatory"):
+        assert banned not in ha.ORGANS
+
+
+def test_the_platelet_row_is_charged_to_the_marrow():
+    row = next(h for h in ha.HARMS
+               if h.agent == "antibody against PD-L1" and h.organ == ha.MARROW)
+    assert "platelet" in row.what_was_counted
+
+
+def test_every_row_reads_its_source_from_the_catalogue():
+    names = {c.name: c.evidence for c in cu.CANDIDATES}
+    for h in ha.HARMS:
+        if h.agent:
+            assert h.source == names[h.agent]
+            assert "PMID" in h.source
+        assert "PMID" not in h.what_was_counted
+        assert "PMID" not in h.note
+
+
+def test_every_row_states_its_denominator_of_dogs():
+    for h in ha.HARMS:
+        assert h.dogs > 0, h.agent
+
+
+# ---- a whole-course rate may not be compounded over its own cycles ----------------------------
+
+def test_a_course_rate_is_returned_as_it_stands():
+    row = next(h for h in ha.HARMS if h.per == ha.PER_COURSE)
+    assert ha.whole_course_load(row) == row.rate
+
+
+def test_compounding_a_course_rate_raises_and_says_what_it_would_have_given():
+    row = next(h for h in ha.HARMS if h.per == ha.PER_COURSE)
+    with pytest.raises(ha.ARateAlreadyCoversTheCourse, match="already a rate per whole course"):
+        ha.whole_course_load(row, repeats=6)
+
+
+def test_a_per_cycle_rate_does_compound():
+    row = ha.Harm("", ha.MARROW, 0.039, ha.PER_CYCLE, 100, False, "a made-up per-cycle rate")
+    assert ha.whole_course_load(row, 6) == pytest.approx(1 - 0.961 ** 6)
+    assert ha.whole_course_load(row, 6) > 0.20   # 3.9% becomes 21.4%, the sibling line's number
+
+
+def test_two_agents_injuring_one_organ_compound_there():
+    both = ha.load_by_organ(("carboplatin alternating with doxorubicin", "antibody against PD-L1"))
+    one = ha.load_by_organ(("carboplatin alternating with doxorubicin",))
+    assert both["loads"][ha.MARROW] > one["loads"][ha.MARROW]
+    assert both["agents_per_organ"][ha.MARROW] == (
+        "carboplatin alternating with doxorubicin", "antibody against PD-L1")
+
+
+def test_an_agent_with_no_harm_on_record_raises():
+    with pytest.raises(ha.UnknownName, match="no harm on record"):
+        ha.load_by_organ(("metformin",))
+
+
+def test_the_budget_is_declared_as_a_stated_prior_and_not_a_measurement():
+    assert ha.BUDGET_PER_ORGAN == 0.33
+    assert ha.BUDGET_GRADE == "stated prior"
+    assert "not a measurement" in ha.BUDGET_BASIS.lower()
+
+
+def test_the_worst_single_organ_rate_breaks_the_budget_on_its_own():
+    worst = max(ha.HARMS, key=lambda h: h.rate)
+    assert worst.rate > ha.BUDGET_PER_ORGAN
+    assert not ha.load_by_organ((worst.agent,))["passes"]
+
+
+# ---- an anaesthetic episode is counted per fraction -------------------------------------------
+
+def test_a_radiation_course_costs_more_than_one_anaesthetic():
+    """A sibling line charged one episode where its programme needed thirty-one."""
+    out = ha.episodes_for(("palliative radiation to the primary",))
+    assert out["episodes_low"] >= 2 and out["episodes_high"] >= 4
+
+
+def test_the_episode_counts_have_a_basis_and_the_transfer_is_marked():
+    for agent, low, high, why in ha.ANAESTHETIC_EPISODES:
+        assert 1 <= low <= high and why
+    rad = next(r for r in ha.ANAESTHETIC_EPISODES
+               if r[0] == "focused radiation to the primary instead of surgery")
+    assert "not retrieved" in rad[3] and "transfer" in rad[3]
+
+
+def test_the_episode_count_feeds_the_day_zero_charge():
+    few = ha.episodes_for(("amputation of the limb",))
+    many = ha.episodes_for(("amputation of the limb", "palliative radiation to the primary",
+                            "removal of lung deposits"))
+    assert many["episodes_high"] > few["episodes_high"]
+    assert many["charge_high"]["median"] > few["charge_high"]["median"]
+
+
+def test_an_unknown_agent_is_simply_not_counted_rather_than_guessed():
+    out = ha.episodes_for(("metformin",))
+    assert out["episodes_low"] == 0 and out["per_treatment"] == ()
+
+
+# ---- a reduced dose gets a derived rate, never a flat one -------------------------------------
+
+def test_a_lower_dose_gives_a_lower_rate():
+    assert ha.rate_at_a_reduced_dose(0.5, 0.25, 1.0) < ha.rate_at_a_reduced_dose(0.5, 0.5, 1.0)
+    assert ha.rate_at_a_reduced_dose(0.5, 1.0, 1.0) == pytest.approx(0.5, abs=1e-6)
+
+
+def test_a_steeper_dose_response_falls_faster():
+    shallow = ha.rate_at_a_reduced_dose(0.4, 0.25, ha.SLOPE_LOW)
+    steep = ha.rate_at_a_reduced_dose(0.4, 0.25, ha.SLOPE_HIGH)
+    assert steep < shallow
+
+
+def test_the_dose_response_cannot_be_given_impossible_inputs():
+    for bad in (0.0, 1.5, -1.0):
+        with pytest.raises(ha.UnknownName):
+            ha.rate_at_a_reduced_dose(0.4, bad, 1.0)
+    with pytest.raises(ha.UnknownName, match="does not respond"):
+        ha.rate_at_a_reduced_dose(0.4, 0.5, 0.0)
+
+
+def test_the_slope_is_declared_a_stated_prior_with_its_range():
+    assert ha.SLOPE_GRADE == "stated prior"
+    assert 0 < ha.SLOPE_LOW < ha.SLOPE_HIGH
+
+
+def test_the_dose_that_fits_the_budget_is_swept_not_chosen():
+    worst = max(ha.HARMS, key=lambda h: h.rate)
+    out = ha.dose_that_fits_the_budget(worst)
+    assert out["already_inside_the_budget"] is False
+    assert 0.0 < out["p05"] <= out["median_share_of_full_dose"] <= out["p95"] <= 1.0
+    assert out["slope_prior"] == (ha.SLOPE_LOW, ha.SLOPE_HIGH)
+
+
+def test_an_agent_already_inside_the_budget_is_marked_as_such():
+    inside = next(h for h in ha.HARMS if h.rate < ha.BUDGET_PER_ORGAN)
+    assert ha.dose_that_fits_the_budget(inside)["already_inside_the_budget"] is True
+
+
+# ---- the gate bites --------------------------------------------------------------------------
+
+def test_every_gate_check_passes():
+    """This project has shipped a constraint that matched nothing and passed silently."""
+    checks = ha.verify_the_budget_bites()
+    assert all(checks.values()), checks
+
+
+def test_the_heart_row_says_it_is_a_different_cohort_from_the_rows_beside_it():
+    row = next(h for h in ha.HARMS if h.organ == ha.HEART)
+    assert row.in_this_disease is False
+    assert "DIFFERENT COHORT" in row.note
+
+
+def test_the_uncertain_organ_is_charged_twice_rather_than_once():
+    """Where a species difference points a harm at a different organ, both are charged."""
+    rows = [h for h in ha.HARMS if h.agent.startswith("JPH203")]
+    assert {h.organ for h in rows} == {ha.LIVER, ha.RED_CELLS}
+    assert all(h.rate == rows[0].rate for h in rows)
+
+
+def test_findings_are_computed():
+    f = ha.findings()
+    assert f["harms_on_record"] == len(ha.HARMS)
+    assert f["measured_in_this_disease"] >= 6
+    assert f["organs_charged"] >= 7
+    assert all(f["gate_checks"].values())

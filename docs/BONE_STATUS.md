@@ -176,7 +176,7 @@ cohort. They are not the donor's, and they are not inherited here either. They a
 re-read at origin, like any other.
 
 <!-- inheritance:begin -->
-Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 8 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
+Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 9 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
 
 14 ported, 8 adapted, 3 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
 
@@ -1032,21 +1032,23 @@ Every figure here is DERIVED from a published outcome and this line's own growth
 
 **Where a distant effect may be credited, and how much of it.** A sibling line found this quantity inherited as an assumption and load-bearing: halving the credit it gave distant sites took its verdict from 344 cells closed and 30 open to 166 and 208, with every distant site falling to zero. The diagnosis worth keeping is that distant credit has two halves which were treated alike -- whether the drug GETS there, which is measured, and whether a cell there DIES as readily, which is not.
 
-On this line the direction is reversed, and it is worth saying plainly because copying the other line's fix would get it backwards. In this disease the limb comes off in both arms of almost every trial, so a survival ratio measured after amputation is a measurement of the DISTANT disease: there is no primary left for it to be about. Nine of the twelve rows above are therefore barred from speaking for a limb that is still there, which is exactly what a limb-sparing programme leaves in place. And because the great majority of measured spread is in the lung, the lung is the site that carries the measurement; every other distant site is credited by inference, swept between 50% and 100% and graded a stated prior. The low end is a half rather than something closer to one because this line's own catalogue holds a measurement against the inference: under cisplatin more dogs were lost to deposits in bone than in lung, so the drug that holds the lung does not hold bone to the same degree.
+The discount is applied PER AGENT, never as a blanket halving. On this disease a blanket halving would charge the same discount twice: where a depth is calibrated against an arm whose failure mode already IS the distant disease -- which is every adjuvant trial here, all of them after amputation and all failing in the lung -- the discount is already inside the calibration. So each row names the site its depth was measured at, and the credit is cut only where that differs from the site it is being used at. The depths on this line are calibrated at KEPT_LIMB, LUNG, PRIMARY.
 
-| Treatment | At the lung, per day | Elsewhere at half credit | Elsewhere at whole credit |
-| --- | --- | --- | --- |
-| macrophage activator in liposomes (L-MTP-PE) | +0.0557 | +0.0278 | +0.0557 |
-| focused radiation to the primary instead of surgery | +0.0494 | +0.0247 | +0.0494 |
-| peptide vaccine made from bacteria-infected tumour cells | +0.0471 | +0.0235 | +0.0471 |
-| cisplatin, four doses, after amputation | +0.0469 | +0.0234 | +0.0469 |
-| carboplatin, six doses, after amputation | +0.0447 | +0.0224 | +0.0447 |
-| macrophage activator in liposomes (L-MTP-PE) | +0.0272 | +0.0136 | +0.0272 |
-| auranofin added to standard care | +0.0270 | +0.0135 | +0.0270 |
-| toceranib | +0.0066 | +0.0033 | +0.0066 |
-| pamidronate | +0.0011 | +0.0006 | +0.0011 |
-| sirolimus added to standard care | -0.0006 | -0.0003 | -0.0006 |
-| carboplatin alternating with doxorubicin | -0.1831 | -0.0915 | -0.1831 |
+On this line the direction is reversed too, and it is worth saying plainly because copying the other line's fix would get it backwards. In this disease the limb comes off in both arms of almost every trial, so a survival ratio measured after amputation is a measurement of the DISTANT disease: there is no primary left for it to be about. Nine of the twelve rows above are therefore barred from speaking for a limb that is still there, which is exactly what a limb-sparing programme leaves in place. And because the great majority of measured spread is in the lung, the lung is the site that carries the measurement; every other distant site is credited by inference, swept between 50% and 100% and graded a stated prior. The low end is a half rather than something closer to one because this line's own catalogue holds a measurement against the inference: under cisplatin more dogs were lost to deposits in bone than in lung, so the drug that holds the lung does not hold bone to the same degree.
+
+| Treatment | Depth calibrated at | There, per day | Elsewhere, discounted | Elsewhere, whole credit |
+| --- | --- | --- | --- | --- |
+| macrophage activator in liposomes (L-MTP-PE) | LUNG | +0.0557 | +0.0278 | +0.0557 |
+| focused radiation to the primary instead of surgery | PRIMARY | +0.0494 | +0.0247 | +0.0494 |
+| peptide vaccine made from bacteria-infected tumour cells | LUNG | +0.0471 | +0.0235 | +0.0471 |
+| cisplatin, four doses, after amputation | LUNG | +0.0469 | +0.0234 | +0.0469 |
+| carboplatin, six doses, after amputation | LUNG | +0.0447 | +0.0224 | +0.0447 |
+| macrophage activator in liposomes (L-MTP-PE) | LUNG | +0.0272 | +0.0136 | +0.0272 |
+| auranofin added to standard care | LUNG | +0.0270 | +0.0135 | +0.0270 |
+| toceranib | LUNG | +0.0066 | +0.0033 | +0.0066 |
+| pamidronate | PRIMARY | +0.0011 | +0.0006 | +0.0011 |
+| sirolimus added to standard care | LUNG | -0.0006 | -0.0003 | -0.0006 |
+| carboplatin alternating with doxorubicin | LUNG | -0.1831 | -0.0915 | -0.1831 |
 
 **What this table cannot say**, stated here because each one has been assumed somewhere before:
 
@@ -1054,9 +1056,51 @@ On this line the direction is reversed, and it is worth saying plainly because c
 - A NET EFFECT IS NOT A SHARE OF DOGS CLEARED. These are rates on a growing burden; the share cleared also depends on where the burden starts, which is the detection question and sits in the gates.
 - AN EFFECT DERIVED FROM A MEDIAN IS AN EFFECT ON THE MEDIAN DOG. It says nothing about the tail, and a ten-year question is entirely a question about the tail. The three cleared readouts are the only rows that speak to it at all.
 - A NEGATIVE EFFECT IS AS REAL AS A POSITIVE ONE and is carried with its sign.
-- A DISTANTLY-MEASURED EFFECT IS A LUNG EFFECT on this line, because the lung is where almost all of the measured spread is. Crediting it at bone or brain is an inference, and the catalogue holds one measurement against that inference, so every figure here is also reported at half credit away from the lung.
+- A DEPTH IS CALIBRATED AT ONE SITE and credited at others. On this line almost every depth is calibrated at the lung, because the arms are post-amputation and their failure mode is lung metastasis; crediting the same depth at bone or brain is an inference, and the catalogue holds one measurement against it. The discount is applied where the two sites differ, per agent, and never as a blanket halving, which would charge it twice.
 - NOTHING HERE IS A VERDICT. An effect without the organ it injures is half a verdict, and the half that flatters.
 <!-- how-deeply-each-treatment-kills:end -->
+
+### What each treatment costs, charged to the organ injured
+
+<!-- what-each-treatment-costs:begin -->
+Charged to the ORGAN INJURED and counted over the whole course. 12 harms across 10 organs, 6 of them measured in dogs with this disease. The budget is 33% per organ for the entire course, which is the project's standing standard and a stated prior rather than a measurement.
+
+**No axis here is named after a mechanism.** A sibling line charged a checkpoint antibody's grade 4 platelet fall to an axis called "immune" and a macrophage activator's events to one called "inflammation", which spread the load across axes no organ owns and left the binding organ looking free. A platelet is made in the marrow, so that row is charged to the marrow.
+
+| Organ | Treatment | Serious events | Per | Dogs | This disease | What was counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| bladder | daily low-dose cyclophosphamide after carboplatin | 58% | whole course as given in the trial | 19 | yes | treatment stopped for bladder inflammation in 11 of 19 dogs. |
+| the limb and its skin | focused radiation to the primary instead of surgery | 41% | whole course as given in the trial | 123 | yes | the treated bone broke in 41% of 123 dogs. |
+| lung tissue | inhaled doxorubicin or paclitaxel | 20% | whole course as given in the trial | 18 | no | lung scarring with the doxorubicin arm. The share is this line's reading of 'several of 18' and is the weakest number in this table. |
+| liver | JPH203, a blocker of the amino-acid transporter the cell uses to raise that signal | 17% | whole course as given in the trial | 6 | no | grade 3 liver dysfunction in 1 of 6 people at 60 mg/m2, which set the maximum tolerated dose, and in the first person dosed at 85. |
+| red cells | JPH203, a blocker of the amino-acid transporter the cell uses to raise that signal | 17% | whole course as given in the trial | 6 | no | the same rate moved to the organ the species difference points at, rather than removed from the ledger. |
+| gut | carboplatin alternating with doxorubicin | 16% | whole course as given in the trial | 33 | yes | grade 3 to 4 gastrointestinal events in 5 of 33 dogs over the same course, with grade 1 to 2 the highest in a further 47%. |
+| marrow | carboplatin alternating with doxorubicin | 9% | whole course as given in the trial | 33 | yes | grade 3 to 4 neutropenia in 9% of 33 dogs over a course of two doxorubicin doses followed by four carboplatin doses, ALL of it after the doxorubicin. Grade 1 to 2 was the highest in a further 56%. |
+| marrow | antibody against PD-L1 | 8% | whole course as given in the trial | 12 | no | a grade 4 fall in platelets in 1 of 12 dogs. CHARGED TO THE MARROW, because a platelet is made in the marrow. |
+| liver | antibody against PD-L1 | 8% | whole course as given in the trial | 12 | no | a grade 3 rise in a liver enzyme in 1 of 12 dogs. |
+| the dog, as a death | live bacterial vaccine carrying HER2 | 8% | whole course as given in the trial | 49 | yes | 4 of 49 dogs were infected by the vaccine strain itself. |
+| kidney | zoledronate | 8% | whole course as given in the trial | 95 | yes | raised kidney values on 8 occasions in 95 dogs. The denominator is occasions and not dogs, so this is an upper bound on the share of dogs affected. |
+| heart | carboplatin alternating with doxorubicin | 2% | whole course as given in the trial | 133 | no | congestive heart failure in 3 of 133 dogs at a median cumulative dose of 120 mg/m2, with electrocardiographic changes in 16 (12%) against a historical 17.7% of 175, the lower rate being attributed to giving the drug over an hour rather than as a push. |
+
+**A whole-course rate may not be compounded over its own cycles.** A sibling line turned 3.9% into 22.4% that way and failed every programme it had. Each rate above declares what it is a rate per, and asking the arithmetic to compound one that already covers the course raises instead of returning a number.
+
+**An anaesthetic episode is counted per fraction, not per course of radiation.** The same line charged one episode where its programme needed thirty-one, because a dog is anaesthetised for every fraction. The counts here are measured in this disease where they could be: two fractions for the hypofractionated palliative protocol the 165-dog cohort used, four for the four-fraction protocol, one to five for stereotactic. Every treatment with a count, taken together, is 10 to 27 episodes, which the day-zero charge prices at 2.6% to 4.4%.
+
+| Treatment | Episodes, fewest | Episodes, most | Why |
+| --- | --- | --- | --- |
+| amputation of the limb | 1 | 1 | one operation, one anaesthetic. |
+| limb-sparing surgery with an implant or graft | 1 | 3 | one for the operation, and up to two more for the revisions that 31 of 192 dogs needed. |
+| palliative radiation to the primary | 2 | 4 | the 165-dog cohort this line cites was given 8 Gy twice, so two fractions and two anaesthetics; the four-fraction protocol in 24 dogs is four, on days 0, 7, 14 and 21. |
+| focused radiation to the primary instead of surgery | 1 | 5 | stereotactic protocols in this disease ran from one to five fractions. The protocol of the 123-dog cohort itself was not retrieved this pass, so the range is taken from the 9-dog stereotactic series and marked as a transfer within the same disease and modality. |
+| focused radiation to a deposit in a vertebra | 1 | 5 | the same series, which is the source for this row rather than a transfer. |
+| removal of lung deposits | 1 | 2 | one for each thoracotomy; two where both sides are done. |
+| microwave heating of the primary | 1 | 1 | one procedure. |
+| cisplatin into the limb artery, with radiation, before limb-sparing surgery | 2 | 6 | one for each arterial infusion plus the radiation fractions and the operation. |
+
+**A reduced dose gets a derived rate, never a flat one.** A flat prior over an unmeasured side-effect rate is generous rather than neutral: it puts as much weight on the same rate at a quarter dose as on no events at all. The rate at a fraction of the dose comes from a dose-response through the measured full-dose rate, with only the steepness swept, between 0.5 and 2.0 standard deviations per halving and graded a stated prior. Worked on the worst row in the table: daily low-dose cyclophosphamide after carboplatin injures the bladder in 58% of dogs at full dose, and fits the budget at a median 70% of full dose (46% to 79%).
+
+**The gate was handed cases it must reject, and rejected them:** the worst single agent fails; two agents on one organ compound; a course rate cannot be compounded; radiation costs more than one anaesthetic; a lower dose lowers the rate.
+<!-- what-each-treatment-costs:end -->
 
 ### Facts that shape the closing work
 
