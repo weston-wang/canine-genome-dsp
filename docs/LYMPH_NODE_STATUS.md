@@ -2181,3 +2181,46 @@ stated here, and the induction step is now a named input rather than an implicit
 The induction probability belongs in the table as its own term, derived from canine complete-remission rates for the
 protocols these programmes are built on, with the arm mismatch raised where our programme's agents differ from the arm that
 measured the rate. That is a real piece of work, not a relabelling, and it is next after the persistence route.
+
+## M.73 - the candidate universe for the open persistence route
+
+Section M.69 filed "the cell therapy not lasting" OPEN. `lymphoma_persistence.py` writes down its candidate universe before
+anything is claimed closed, as rule 9 requires. **Languages searched: English and Japanese.**
+
+**The route is not this line's invention.** A 2024 review of canine CAR trials names the three challenges that mirrored the
+human ones: autologous manufacturing, **limited CAR T-cell persistence**, and tumour antigen escape (Rotolo & Atherton,
+PMID 38573683, doi 10.1158/1078-0432.CCR-23-3690). Two of the three were already routes here; persistence was the one with
+nothing against it, so the gap is corroborated by the literature's own framing and not only by the M.65 audit.
+
+**The one genuinely new candidate: the human 4-1BB-CD3zeta signalling domain, now with canine evidence.** Goodman 2026
+(PMID 41376156, doi 10.1016/j.ymthe.2025.12.010) is already cited here for "the first canine CD20 CAR-T failed on
+persistence", and the record quoted only that half. The same paper reports the repair: the product that failed used a
+**canine** 4-1BB-CD3zeta domain, and canine CARs built with the **human** domain showed greater cytolysis and CD8 outgrowth
+in repetitive killing assays and in a canine B-cell leukaemia xenograft, with higher granzyme B and IFN-gamma/TNF-alpha.
+The mechanism is pinned rather than inferred: FcERgammaI via Syk-NF-kB, confirmed by CRISPR deletion of FCER1G and by
+Syk/NF-kB inhibition. The construct change was already in `lymphoma_cart_exhaustion.FORWARD_PATHS`; what is new is the
+canine evidence behind it. DEFECT CLASS, now named: **read the whole paper a negative result came from.**
+
+**CORRECTION, caught before this section was committed.** The PD-1/CD28 chimeric switch receptor was first written up here
+as a second find from the Japanese search. It is NOT new: `CD20 CAR-T with PD-1/CD28 switch receptor` has been a catalogued
+agent all along, graded PRECLINICAL, `resists_axis_independence=True`, citing the same PMID 39314237 (Yoshimoto 2024,
+doi 10.1016/j.isci.2024.110863, Azabu University with Pennsylvania). Presenting it as new would have been rule 4. What the
+paper does add is that the construct **preserves the central memory phenotype**, which is the persisting subset, with the
+effect shown to depend on active switch-receptor signalling -- so the paper speaks to PERSISTENCE and the catalogue entry
+only credits it against EXHAUSTION. Two things follow and both are open work: that agent's potency is a bare `0.12` with
+`potency_evidence="ASSUMED."`, and its persistence note still reads "carries the persistence cap that goes with it".
+
+**Host-side, exists today**: bendamustine lymphodepletion before infusion, 880 -> 310 cells/uL in 11 dogs with no
+dose-limiting toxicity (PMID 42969556).
+
+**No rate is catalogued for any of them and the route stays OPEN.** Each is a construct- or host-level change with canine
+evidence of mechanism and no measured persistence duration in a treated dog, so the rate remains swept. What would close
+the route: **a measured persistence duration in a treated dog, long enough to reach extinction inside the dosing window**
+-- under the bar set this session the cells no longer have to last long enough to HOLD anything, only long enough to
+finish the clearing, which is the shorter requirement (clearance days 44 / 48 / 70 / 67 of windows 49 / 270).
+
+**Noted in passing, not a gap**: low-dose-rate half-body irradiation is catalogued (`Axis.DELIVERY`, 0.30/day, duty 28/365,
+OFF_LABEL), so radiation is not missing from the universe. Its evidence string cites PMIDs 42525883 and 40088118 but not
+37700548, whose irradiation arm (56% two-year disease-free, 78% two-year survival, against 0% and 11% in the arm this line
+uses as its comparator) is the strongest case-controlled canine evidence for it. One arm of that paper is the gate and the
+other is a catalogued agent; only the gate arm is cited. B-cell only -- the authors state T-cell was not studied.
