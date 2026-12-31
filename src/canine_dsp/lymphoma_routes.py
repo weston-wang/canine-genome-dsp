@@ -35,16 +35,45 @@ NOT_APPLICABLE = "NOT APPLICABLE (class not used)"
 NOT_REACHABLE = "NOT REACHABLE (under one expected cell)"
 NOT_A_KILL_TEST = "NOT A KILL TEST"
 
-#: Items that are conditions on the programme, not escape routes. Each is marked NOT A KILL TEST and carries what it waits on.
-GATES = {
-    "CD5 + CD7 dual-target CAR-T": ("gated on a test", "flow cytometry on the dog's own tumour must show CD5 and CD7; a "
-                                    "CD5-negative or CD7-negative clone is an antigen-loss route, not a dosing question."),
-    "CD7-directed CAR-T": ("gated on a test", "CD7 expression on the dog's own tumour."),
-    "tandem CD19/CD20 CAR-T": ("gated on a test", "CD19 and CD20 expression on the dog's own tumour."),
-    "allogeneic DLA-identical HCT": ("gated on a donor", "a DLA-identical littermate or unrelated match must exist; without "
-                                     "one the graft is not an option at any dose."),
-    "autologous T-cell add-back": ("gated on manufacture", "enough autologous T cells must be collectable after chemotherapy."),
-}
+#: Section M.52. These rows USED TO READ "gated on a test" -- flow cytometry on the dog's own tumour -- and they still read
+#: that way for several hours after section M.46 had already replaced every one of those gates with a stated prior plus a
+#: sweep. The prose retired the gate; this table kept the gated label; and this table is what generates
+#: `docs/LYMPH_NODE_ROUTES.md`, which is the published verdict table. That is the defect: a prose section can retire a gate
+#: while the code keeps the old wording, and only generating the page FROM the code exposes it.
+#:
+#: The repair is not to retype the labels. GATES is now DERIVED from `lymphoma_ungated.PRIORS` and `lymphoma_ungated.RETIRED`,
+#: so a condition cannot be described here in terms that the module resolving it no longer uses. If a gate were ever
+#: reintroduced there, this table would say so by itself; if one is retired there, it is retired here in the same commit.
+RESOLVED_BY_A_PRIOR = "resolved by a prior, not by a test"
+RETIRED_WITH_ITS_AGENT = "retired with its agent"
+
+
+def _gates() -> dict:
+    """Built from the module that actually resolves these conditions, never typed here (section M.52)."""
+    from . import lymphoma_ungated as UG
+    out = {}
+    for condition, spec in UG.PRIORS.items():
+        lo, hi = spec["bounds"]
+        for agent in spec["drop"]:
+            out.setdefault(agent.split(" (")[0].split(" [")[0], (RESOLVED_BY_A_PRIOR, (
+                "NOT gated on a test being run. The condition is \"%s\", carried as a prior over %.3f-%.3f and swept jointly "
+                "with the others; the verdict is computed with this agent present AND with it removed "
+                "(`lymphoma_ungated.both_ways`). It is marked NOT A KILL TEST because it is a condition on the programme "
+                "rather than a route the tumour mutates into, not because anything is waiting to be measured." % (
+                    condition, lo, hi))))
+    for condition, why in UG.RETIRED.items():
+        out.setdefault(condition.split(" (")[0], (RETIRED_WITH_ITS_AGENT, why))
+    return out
+
+
+def __getattr__(name):
+    """GATES is built LAZILY. Building it at import time created a circular import -- `lymphoma_ungated` imports this module,
+    so calling `_gates()` at module level worked only when this module happened to be imported first, and broke when
+    `lymphoma_ungated` was imported first. Caught by importing them in the other order; worth the note because the test that
+    was supposed to cover this passed either way."""
+    if name == "GATES":
+        return _gates()
+    raise AttributeError(name)
 
 #: Not a kill-versus-growth question, carried so the table is complete.
 STRUCTURAL = (
@@ -131,7 +160,7 @@ def table(ip: str, programme, *, site: str = SYSTEMIC, clonal: bool = True, end:
                      "why": "present in every dog from the start, so it is inside every combination scored; the margin shown "
                             "is the starting state, before any de-novo route is added"})
     for agent in b["names"]:
-        for key, (kind, why) in GATES.items():
+        for key, (kind, why) in _gates().items():
             if key.split(" (")[0].lower() in agent.lower():
                 rows.append({"route": "%s: %s" % (agent, kind), "status": NOT_A_KILL_TEST, "worst_margin": None, "why": why})
                 break

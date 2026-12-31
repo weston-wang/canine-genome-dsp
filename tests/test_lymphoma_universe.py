@@ -2178,3 +2178,71 @@ def test_every_site_the_disease_occupies_is_in_the_record_and_the_uncomputed_one
         assert v["closes"] or v.get("flagged"), name
         if v["status"] in (SI.CLOSES_LOCALLY,):
             assert v.get("closure") and v.get("excluded_for_a_stated_reason"), name
+
+
+def test_no_route_row_is_gated_on_a_test_being_run_and_every_antigen_agent_carries_its_prior():
+    """Section M.52. The defect this guards is not a wrong number, it is a STALE LABEL: section M.46 replaced every
+    test gate with a prior, and the routes table -- which generates the published verdict table -- went on saying
+    'gated on a test' for three CAR-T rows for hours afterwards. A prose section can retire a gate while the code keeps
+    the gated wording. So this test fails if that wording comes back anywhere, and it fails if an antigen-directed agent
+    in a reported programme has no prior behind it."""
+    from canine_dsp import lymphoma_routes as R
+    from canine_dsp import lymphoma_ungated as UG
+    from canine_dsp import lymphoma_sustained as S
+    from canine_dsp.core import lymphoma_grounded as G
+    from canine_dsp.core.lymphoma_catalogue import CNS, SYSTEMIC
+
+    # 1. No row anywhere says a test must be run.
+    for key, (kind, why) in R.GATES.items():
+        assert kind in (R.RESOLVED_BY_A_PRIOR, R.RETIRED_WITH_ITS_AGENT), (key, kind)
+        assert "gated on a test" not in why.lower() or "NOT gated on a test" in why, key
+        assert "must show" not in why and "once measured" not in why, key
+
+    # 2a. Import order. Building GATES at import time created a circular import that only showed up when `lymphoma_ungated`
+    #     was imported FIRST, and the obvious version of this test passed either way because it imported routes first.
+    import subprocess, sys
+    r = subprocess.run([sys.executable, "-c",
+                        "from canine_dsp import lymphoma_ungated, lymphoma_routes as R; assert len(R.GATES) == 5"],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
+
+    # 2. GATES is DERIVED, not typed: every key traces to the module that resolves the condition.
+    traceable = {a.split(" (")[0].split(" [")[0] for sp in UG.PRIORS.values() for a in sp["drop"]}
+    traceable |= {c.split(" (")[0] for c in UG.RETIRED}
+    assert set(R.GATES) <= traceable
+
+    # 3. Every antigen-directed agent in a reported programme has a prior standing behind it, so a new agent cannot
+    #    enter the programme carrying an unstated condition.
+    pool = {}
+    for ip in ("B", "T"):
+        for comp in (SYSTEMIC, CNS):
+            pool.update({a.name: a for a in G.grounded_agents(comp, ip)})
+    assert pool, "the pool must not be empty, or this check passes by finding nothing to check"
+    assert any(getattr(a, "antigen_targets", ()) for a in pool.values()), "and it must contain antigen-directed agents"
+    dropped = {a for sp in UG.PRIORS.values() for a in sp["drop"]}
+    for names in S.REPORTED_PROGRAMME.values():
+        for n in names:
+            a = pool.get(n)
+            if a is not None and getattr(a, "antigen_targets", ()):
+                assert n in dropped, n
+
+
+def test_nothing_defers_a_decision_to_a_measurement_and_the_guard_can_fail():
+    """Section M.52. Two failures on other lines shaped this test. One line shipped a guard that was written but never
+    run; another shipped a module whose prose claimed the line had been searched for the wording while the edit had
+    never been made. So: the guard reads the RECORDS rather than the prose, it runs here, and it is required to CATCH
+    the wordings actually found elsewhere -- otherwise a guard that cannot fail reports clean forever."""
+    from canine_dsp import lymphoma_no_gates as NG
+
+    # It must have something to look at. A clean answer over an empty set is the failure mode this line has already hit.
+    records = NG._records()
+    assert len(records) > 40 and any(k == "escape" for k, _, _ in records), len(records)
+
+    # It must be able to fail: every wording found on another line, plus this line's own stale label, is caught...
+    pc = NG.positive_controls()
+    assert all(pc["caught"].values()), [k for k, v in pc["caught"].items() if not v]
+    # ...and a provenance note or a gate on a COMPUTED constraint is not mistaken for one. Gating a dose on the organ
+    # budget is the model doing its job, and "searched and not found, transferred as a floor" is not an open gap.
+    assert all(pc["correctly_ignored"].values()), [k for k, v in pc["correctly_ignored"].items() if not v]
+
+    assert NG.violations() == [], NG.violations()
