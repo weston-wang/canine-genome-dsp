@@ -251,7 +251,7 @@ _A = (
     # ---- the missing axis. Its depth does NOT come from a response rate, which is why it is priced apart.
     Agent("natural_killer_cells", "Natural killer cells grown from the dog and given with radiation",
           "innate_cells", "near future", _LOCOREGIONAL + ("blood_borne",),
-          cycles=1.0, days=42.0,
+          cycles=1.0, days=42.0, harm_agent="the transferred innate cells",
           note="Ten dogs with spontaneous osteosarcoma, focal radiation and the dog's own natural killer cells into "
                "the tumour: five free of metastasis at six months, one alive at 17.9 months. The readout is freedom "
                "from METASTASIS, not a response, so this agent's depth is derived from an outcome and is the only "

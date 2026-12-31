@@ -75,7 +75,13 @@ class Harm:
     shape: str
     kind: str
     fact_name: str
-    estimate_of: str = ""   # entries sharing (agent, organ, estimate_of) are ALTERNATIVE estimates of one event
+    estimate_of: str = ""
+    #: A treatment class the programme must ALSO contain for this row to apply. A row measuring a combination
+    #: cannot be charged to a programme that does not give the combination, and -- the failure found on
+    #: 2026-12-31 -- it must actually be charged to one that does. The checkpoint antibody's severe-event rate is
+    #: 3 of 51 given alone and 5 of 18 given with radiation, and the reported programme gives it with two
+    #: radiation fields while being charged the solo figure, a 4.7-fold undercharge on the organ that row names.
+    with_class: str = ""   # entries sharing (agent, organ, estimate_of) are ALTERNATIVE estimates of one event
     note: str = ""
 
     @property
@@ -86,7 +92,7 @@ class Harm:
         return fact(self.fact_name).draw(rng, size)
 
 
-def _h(key, agent, organ, owner, shape, kind, fact_name, note="", *, estimate_of=""):
+def _h(key, agent, organ, owner, shape, kind, fact_name, note="", *, estimate_of="", with_class=""):
     if organ not in ORGANS:
         raise UnknownOrgan("harm %s names unknown organ %r; the ledger holds %s" % (key, organ, sorted(ORGANS)))
     if owner not in OWNERS:
@@ -96,7 +102,11 @@ def _h(key, agent, organ, owner, shape, kind, fact_name, note="", *, estimate_of
     if kind not in KINDS:
         raise ValueError("harm %s has unknown kind %r" % (key, kind))
     fact(fact_name)
-    return Harm(key, agent, organ, owner, shape, kind, fact_name, estimate_of or key, note)
+    if with_class:
+        from .agents import AGENTS
+        if with_class not in {a.treatment_class for a in AGENTS.values()}:
+            raise ValueError("harm %s is conditioned on unknown class %r" % (key, with_class))
+    return Harm(key, agent, organ, owner, shape, kind, fact_name, estimate_of or key, with_class, note)
 
 
 _LEDGER = (
@@ -155,19 +165,50 @@ _LEDGER = (
     _h("checkpoint_antibody_serious", "the checkpoint antibody", "immune", "treatment", "whole course",
        "severe clinical event", "checkpoint_antibody_serious_event",
        "Anaphylaxis, low blood pressure and bleeding into the tumour. In THIS disease the last of those is not an "
-       "ordinary infusion reaction: these cells carry the mediators that make a tumour bleed."),
-    _h("checkpoint_antibody_with_radiation", "the checkpoint antibody with radiation", "immune", "treatment",
-       "whole course", "severe clinical event", "checkpoint_antibody_with_radiation_severe_event"),
-    _h("injected_agent_wound", "the injected local agent", "skin_and_wound", "procedure", "per session",
+       "ordinary infusion reaction: these cells carry the mediators that make a tumour bleed.",
+       estimate_of="checkpoint antibody severe event"),
+    _h("checkpoint_antibody_with_radiation", "the checkpoint antibody", "immune", "treatment",
+       "whole course", "severe clinical event", "checkpoint_antibody_with_radiation_severe_event",
+       "5 of 18 when the antibody is given with radiation, against 3 of 51 given alone. Charged to the SAME agent "
+       "as the solo figure and grouped with it, so the two are alternative estimates of one event and the larger "
+       "is taken -- which is the whole point, since the reported programme gives the antibody with two radiation "
+       "fields and was being charged the solo rate.",
+       estimate_of="checkpoint antibody severe event", with_class="radiation"),
+    _h("injected_agent_wound", "the injected local agent", "skin_and_wound", "procedure", "whole course",
        "expected local reaction", "injected_agent_wound_needing_intervention",
        "The wound is expected: the tumour sloughs between days 3 and 14 and the site heals by second intention in "
-       "about a month. Only the five dogs of 117 that needed something done are charged."),
-    _h("injected_agent_serious", "the injected local agent", "immune", "procedure", "per session",
+       "about a month. Only the five dogs of 117 that needed something done are charged. SHAPE CORRECTED "
+       "2026-12-31: the denominator is 117 DOGS, not 117 injections, so charging it per session would compound a "
+       "per-dog figure over its own sessions. It was inert, because this agent is declared at one cycle, but a "
+       "wrong shape sitting on a one-cycle agent bites the moment the schedule changes."),
+    _h("injected_agent_serious", "the injected local agent", "immune", "procedure", "whole course",
        "severe clinical event", "injected_agent_serious_event_human",
        "From the first-in-human trial, because the canine trials report no serious-event count. Both events "
-       "followed injection of a head or neck tumour, so this figure is partly about WHERE it is injected."),
-    _h("electrochemotherapy_serious", "electric-pulse chemotherapy", "skin_and_wound", "procedure", "per session",
-       "severe clinical event", "electrochemotherapy_serious_event"),
+       "followed injection of a head or neck tumour, so this figure is partly about WHERE it is injected. SHAPE "
+       "CORRECTED 2026-12-31: 2 of 22 PATIENTS, not 2 of 22 injections."),
+    _h("electrochemotherapy_serious", "electric-pulse chemotherapy", "skin_and_wound", "procedure",
+       "whole course", "severe clinical event", "electrochemotherapy_serious_event",
+       "SHAPE CORRECTED 2026-12-31: 2 of 21 DOGS, not 2 of 21 sessions."),
+    # THE AGENT THE VERDICT RESTS ON, CHARGED AT LAST. Until 2026-12-31 the transferred natural killer cells were
+    # charged nothing, here and in the mortality ledger, because no figure had been sought. The figures were in the
+    # paper already cited for the kill: toxicity was that trial's primary endpoint, graded on VCOG-CTCAE v1 and
+    # reported dog by dog. See `facts.py` for the direction argument -- the injections were into irradiated bone,
+    # a worse wound bed than skin, so these are ceilings and are charged in full anyway.
+    _h("innate_cells_wound", "the transferred innate cells", "skin_and_wound", "procedure", "whole course",
+       "severe clinical event", "innate_cells_injection_site_infection_needing_surgery",
+       "Two of ten dogs needed surgical debridement of the injection site.", estimate_of="injection site infection"),
+    _h("innate_cells_wound_any", "the transferred innate cells", "skin_and_wound", "procedure", "whole course",
+       "expected local reaction", "innate_cells_injection_site_infection_any",
+       "Three of ten. An alternative estimate of the row above, not a second event.",
+       estimate_of="injection site infection"),
+    _h("innate_cells_cytokine_reaction", "the transferred innate cells", "immune", "treatment", "whole course",
+       "severe clinical event", "innate_cells_grade_three_cytokine_reaction",
+       "Attributed by the authors to the interleukin-2 given with the cells, and charged here anyway because the "
+       "cytokine is part of the treatment as given and the kill was measured with it."),
+    _h("innate_cells_death", "the transferred innate cells", "life", "treatment", "whole course", "death",
+       "innate_cells_death_attributed_to_treatment",
+       "No death attributed to the transfer in ten dogs. Carried as a row rather than as an absence so that the "
+       "mortality ledger reads a zero WITH ITS DENOMINATOR, and the rule-of-three bound is what the gate sees."),
     _h("radiation_late", "radiation", "skin_and_wound", "treatment", "whole course", "organ failure",
        "radiation_severe_late_toxicity", "Years after treatment, which is inside a ten-year horizon."),
 
@@ -197,8 +238,26 @@ _LEDGER = (
 LEDGER: dict = {h.key: h for h in _LEDGER}
 
 
-def harms_of(agent: str) -> tuple:
-    return tuple(h for h in _LEDGER if h.agent == agent)
+def harms_of(agent: str, classes_in_the_programme: tuple = ()) -> tuple:
+    """Rows for this agent, including any that apply only alongside a class the programme also contains."""
+    out = []
+    for h in _LEDGER:
+        if h.agent != agent:
+            continue
+        if h.with_class and h.with_class not in classes_in_the_programme:
+            continue
+        out.append(h)
+    return tuple(out)
+
+
+def companion_rows(classes_in_the_programme: tuple) -> tuple:
+    """Rows whose agent is a COMBINATION, selected by the classes the programme contains.
+
+    Without this, a row measuring a combination is dead: its agent string is one no catalogue agent carries, so
+    nothing ever matches it. The check `every_agent_is_charged_or_excused` now names such rows, and this is how
+    the ones that are real get into the budget.
+    """
+    return tuple(h for h in _LEDGER if h.with_class and h.with_class in classes_in_the_programme)
 
 
 def whole_course_rate(per_cycle_rate: float, cycles: float) -> float:
@@ -240,7 +299,7 @@ def class_assumption_rate_per_cycle() -> float:
 
 def organ_totals(agents_and_cycles: dict, include_disease: bool = True, level: float | None = None,
                  disease_share: float = 1.0, serious_only: bool = True, doses: dict | None = None,
-                 slope: float | None = None) -> dict:
+                 slope: float | None = None, classes: tuple = ()) -> dict:
     """Total load on every organ from a programme, at the chance-constrained quantile of each rate's own posterior.
 
     `agents_and_cycles` maps an agent string from the ledger to how many cycles or sessions it runs.
@@ -275,6 +334,11 @@ def organ_totals(agents_and_cycles: dict, include_disease: bool = True, level: f
             n, scale = 1.0, disease_share
         else:
             if h.agent not in agents_and_cycles:
+                continue
+            if h.with_class and h.with_class not in classes:
+                # A row measuring a COMBINATION applies only to a programme that gives the combination. The
+                # converse is the failure this condition exists for: until 2026-12-31 such a row could never be
+                # selected at all, because its agent string was a combination no catalogue agent carried.
                 continue
             n, scale = agents_and_cycles[h.agent], 1.0
         rate = fact(h.fact_name).upper(level) * scale
@@ -352,3 +416,65 @@ def check() -> dict:
     organs_used = sorted({h.organ for h in _LEDGER})
     return {"entries": len(_LEDGER), "by_owner": by_owner, "by_kind": by_kind, "organs_used": organs_used,
             "organs_with_no_entry": sorted(set(ORGANS) - set(organs_used))}
+
+
+#: Catalogue agents deliberately carrying no harm row, each with the reason. An agent absent from BOTH this list
+#: and the ledger is charged nothing, and a charge of nothing is the most flattering value available -- which is
+#: how the agent this line's verdict rests on came to cost zero until 2026-12-31.
+UNCHARGED_ON_PURPOSE = {
+    "chlorambucil": "Not in the reported programme and contributes no kill to it; its marrow figure is owed before "
+                    "it could be scored in one.",
+    "imatinib": "Same class and same limiting organs as masitinib, which is charged; a second kinase inhibitor "
+                "would be an alternative estimate of one risk rather than a second risk.",
+    "chaperone_inhibitor": "Kill is assumed and swept, so the agent never enters a closure and a harm figure "
+                           "would be scored against nothing.",
+    "bcl2_blocker": "Kill is assumed and swept.",
+    "phagocyte_checkpoint_blocker": "Kill is assumed and swept.",
+    "virus": "Carried but not reported, and no serious-event count exists for the canine product.",
+    "kit_antibody": "OWED, AND IT IS IN THE REPORTED PROGRAMME. The one agent there whose harm cannot yet be "
+                    "priced: no canine anti-KIT antibody has a published serious-event count, and the on-target "
+                    "effect has named organs (normal mast cells, the pacemaker cells of the gut, marrow "
+                    "progenitors) but no rate in any species for this target by this route.",
+}
+
+
+#: Ledger rows whose agent string is a VARIANT rather than a catalogue agent, with what selects each. Three kinds
+#: of conditionality exist here and only one of them had machinery: a companion class (handled by `with_class`), a
+#: site, and a dose. A row in neither this list nor any agent's `harm_agent` is dead -- it matches nothing, spends
+#: nothing and passes silently, which is what the checkpoint antibody's with-radiation rate did until 2026-12-31.
+ROWS_SELECTED_ELSEWHERE = {
+    "removing a deep pelvic node": "Selected by the SITE, not the programme: it applies when the draining basin is "
+                                   "pelvic, which is the perineal and tail-base primaries. Carried as the "
+                                   "mortality of that operation at that site and read by the site work, not by "
+                                   "the organ budget.",
+    "toceranib at the label dose": "Selected by the DOSE. The model runs toceranib at four fifths, which is the "
+                                   "dose the canine registry reports, and the label-dose figures are kept beside "
+                                   "it so a reader can see what the reduction is measured against.",
+}
+
+
+def every_agent_is_charged_or_excused() -> dict:
+    """No catalogue agent may cost nothing by default, and no ledger row may name an agent nothing points at.
+
+    TWO FAILURES IN ONE CHECK, both found here on 2026-12-31. A catalogue agent with no `harm_agent` is charged
+    nothing anywhere -- in this ledger and in the mortality ledger alike -- and nothing said so. And a ledger row
+    whose agent string no catalogue agent names is dead: it matches nothing, spends nothing, and passes silently,
+    which is how the first version of the innate arm's four rows behaved for the twenty minutes they sat under a
+    name the agent record did not carry.
+    """
+    from .agents import AGENTS
+    named_in_ledger = {h.agent for h in _LEDGER if h.owner != "disease"}
+    pointed_at = {a.harm_agent for a in AGENTS.values() if a.harm_agent}
+    silent = sorted(k for k, a in AGENTS.items()
+                    if not a.harm_agent and k not in UNCHARGED_ON_PURPOSE)
+    conditional = {h.agent for h in _LEDGER if h.with_class}
+    orphan = sorted(named_in_ledger - pointed_at - conditional
+                    - set(ROWS_SELECTED_ELSEWHERE) - {"each anaesthetic"})
+    excused_without_a_reason = sorted(k for k, why in UNCHARGED_ON_PURPOSE.items() if not why)
+    return {"agents": len(AGENTS),
+            "charged": len(pointed_at),
+            "excused": len(UNCHARGED_ON_PURPOSE),
+            "charged_nothing_and_not_excused": silent,
+            "ledger_rows_no_agent_points_at": orphan,
+            "excused_without_a_reason": excused_without_a_reason,
+            "passes": not silent and not orphan and not excused_without_a_reason}

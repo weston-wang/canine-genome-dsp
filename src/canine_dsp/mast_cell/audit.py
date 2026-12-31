@@ -302,3 +302,57 @@ def routes_that_only_weaken() -> dict:
                                "worst cell 0.6671 to 0.6778. What it changed is the structural claim -- see "
                                "closure.the_structural_claim, where the route column for the innate cells, the "
                                "kinase inhibitors and vinblastine came out of the wiring rather than the depth."}
+
+
+#: The three agents that can be added to the operation and the two radiation fields, which are fixed: the
+#: operation because every burden in this model is measured after one, the fields because their depth comes from
+#: bed recurrence rather than from a response rate.
+THE_SYSTEMIC_ARM = ("natural_killer_cells", "checkpoint_antibody", "kit_antibody")
+THE_FIXED_PART = {"excision": 1.0, "bed_radiation": 0.5, "node_radiation": 0.25}
+
+
+def what_charging_the_innate_arm_changed() -> dict:
+    """Every combination of the systemic arm under both gates, after the harm corrections of 2026-12-31.
+
+    WHY THIS FUNCTION EXISTS. Until these corrections the agent this line's verdict rested on was charged NOTHING,
+    in the organ budget and in the mortality ledger alike, because no figure had been sought for it. A missing
+    charge is a charge of zero, the most flattering value available. The figures were in the paper already cited
+    for its kill -- toxicity was that trial's primary endpoint, graded prospectively and reported dog by dog.
+
+    WHAT THE TABLE SHOWS, and it reverses the reported answer. Every programme with a systemic arm now fails a
+    gate. The only one that passes both passes BY NOT TREATING THE BODY: it reaches 565 of the cells not at all,
+    which is why the two kinds of empty cell had to be told apart first. Read with one mark for both, that row
+    would show 42 open against 396 and look like the best answer in the table.
+    """
+    import itertools
+
+    from . import mortality
+    rows = []
+    for r in range(len(THE_SYSTEMIC_ARM) + 1):
+        for combo in itertools.combinations(THE_SYSTEMIC_ARM, r):
+            programme = dict(THE_FIXED_PART, **{k: 1.0 for k in combo})
+            c = closure.conjunction(programme)
+            s = closure.survivable(programme)
+            n = mortality.net_survival(programme)
+            rows.append({
+                "added": combo,
+                "worst_cell": round(min((x[2] for x in c["open"]), default=float("nan")), 4),
+                "open": c["counts"][closure.OPEN],
+                "cells_no_agent_reaches": (c["counts"][closure.NOTHING_REACHES]
+                                           + c["counts"][closure.NOT_REACHABLE]),
+                "treatment_mortality": round(n["whole_course_treatment_mortality"], 4),
+                "mortality_gate": n["passes"],
+                "organ_budget": s["passes"],
+                "over_budget": {k: round(v, 3) for k, v in s["totals"].items()
+                                if v > evidence.value("whole_course_organ_budget")},
+                "passes_both": bool(n["passes"] and s["passes"]),
+            })
+    passing = [r for r in rows if r["passes_both"]]
+    return {"rows": rows,
+            "programmes_that_pass_both_gates": [r["added"] for r in passing],
+            "the_only_passing_programme_has_no_systemic_arm":
+                all(not r["added"] for r in passing),
+            "cells_it_does_not_reach": max((r["cells_no_agent_reaches"] for r in passing), default=0),
+            "reading": "Every programme with a systemic arm fails a gate. The one that passes both reaches %d "
+                       "cells not at all, so it passes by not treating the body rather than by treating it "
+                       "safely." % max((r["cells_no_agent_reaches"] for r in passing), default=0)}

@@ -230,3 +230,72 @@ def test_every_local_class_is_on_the_geometry_gradient():
         for cls in local:
             assert cls in e.defeats or cls in e.spares, (
                 "%s says nothing about %s, which is how the virus was missed" % (key, cls))
+
+
+def test_no_catalogue_agent_costs_nothing_by_default():
+    """A missing charge is a charge of zero, which is the most flattering value available.
+
+    This is how the agent the verdict rested on came to cost nothing in the organ budget and in the mortality
+    ledger alike: no figure had been sought, and nothing said so.
+    """
+    from canine_dsp.mast_cell import harm
+    g = harm.every_agent_is_charged_or_excused()
+    assert g["passes"], g
+    assert not g["charged_nothing_and_not_excused"]
+    assert not g["ledger_rows_no_agent_points_at"], (
+        "a ledger row naming an agent nothing points at is dead: it matches nothing and spends nothing")
+
+
+def test_a_combination_row_is_charged_to_a_programme_that_gives_the_combination():
+    """The checkpoint antibody's severe-event rate is 3 of 51 alone and 5 of 18 with radiation.
+
+    The reported programme gives it with two radiation fields and was charged the solo figure, because the
+    combination row's agent string was one no catalogue agent carried, so nothing could ever select it.
+    """
+    from canine_dsp.mast_cell import harm
+    from canine_dsp.mast_cell.evidence import fact
+    with_rt = harm.companion_rows(("radiation",))
+    assert any(h.fact_name == "checkpoint_antibody_with_radiation_severe_event" for h in with_rt)
+    assert not harm.companion_rows(("surgery",)), "the row must not apply without its companion class"
+    solo = fact("checkpoint_antibody_serious_event").value
+    combined = fact("checkpoint_antibody_with_radiation_severe_event").value
+    assert combined > solo, "if the combination were the smaller figure the max rule would hide it"
+    loaded = harm.organ_totals({"the checkpoint antibody": 1.0}, include_disease=False, classes=("radiation",))
+    alone = harm.organ_totals({"the checkpoint antibody": 1.0}, include_disease=False, classes=())
+    assert loaded["immune"] > alone["immune"], "the condition must change a number, not only be recorded"
+
+
+def test_the_only_programme_that_passes_both_gates_has_no_systemic_arm():
+    """The result of charging the innate arm at last, and it reverses what this line reported.
+
+    It also depends on the two kinds of empty cell being told apart: read with one mark for both, the passing row
+    would show 42 open cells against 396 and look like the best answer in the table.
+    """
+    r = audit.what_charging_the_innate_arm_changed()
+    assert r["programmes_that_pass_both_gates"], "something must pass, or the gates are unsatisfiable"
+    assert r["the_only_passing_programme_has_no_systemic_arm"]
+    assert r["cells_it_does_not_reach"] > 500
+    with_innate = [x for x in r["rows"] if x["added"] == ("natural_killer_cells",)][0]
+    assert not with_innate["mortality_gate"], "charging the innate arm must bite, or nothing was charged"
+    assert with_innate["cells_no_agent_reaches"] < 100, (
+        "the systemic arm is what reaches the body, which is why dropping it is not an answer")
+
+
+def test_the_mechanism_check_fails_on_a_planted_fault():
+    """A guard that passes everything looks like one that works.
+
+    This one keys on two declared tables rather than on the prose of a mechanism, which is the right design, but
+    that is only worth asserting if the guard is shown to fail when the tables disagree with `defeats`.
+    """
+    from canine_dsp.mast_cell import escapes as E
+    saved = dict(E.WHAT_A_ROUTE_REMOVES)
+    try:
+        E.WHAT_A_ROUTE_REMOVES["regrowth_between_fractions"] = ("the cell dividing",)
+        planted = E.check_no_route_is_closed_by_what_it_disables()
+        assert not planted["defeats_a_class_whose_mechanism_it_removes"]
+        assert any(m["route"] == "regrowth_between_fractions" and m["class"] == "vinca"
+                   for m in planted["missing_from_defeats"])
+    finally:
+        E.WHAT_A_ROUTE_REMOVES.clear()
+        E.WHAT_A_ROUTE_REMOVES.update(saved)
+    assert E.check_no_route_is_closed_by_what_it_disables()["defeats_a_class_whose_mechanism_it_removes"]

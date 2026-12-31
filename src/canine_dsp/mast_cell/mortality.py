@@ -111,8 +111,16 @@ def anaesthetic_episodes(programme: dict) -> dict:
             else:
                 other_plans += 1.0
     plans = (1.0 if basin_plan else 0.0) + other_plans
+    # THE COMPARATOR HAD THE SAME OPERATION, so one of them is not this programme's cost. Every comparator cohort
+    # here is a cohort of dogs whose tumour was excised, and a published survival curve begins AFTER that
+    # operation, so its perioperative deaths are already outside the curve while this programme's were being
+    # charged. One operation's anaesthetic is netted out of the comparison for that reason. It is a small
+    # correction and it runs the programme's way -- 16 episodes to 15, mortality 0.00797 to 0.00747 -- which is
+    # why it is stated here rather than applied quietly.
+    charged = operations + plans * per_plan
     return {"operations": operations, "radiation_plans": plans, "fractions_per_plan": per_plan,
-            "anaesthetics": operations + plans * per_plan}
+            "anaesthetics": charged,
+            "anaesthetics_beyond_the_comparator": max(charged - (1.0 if operations else 0.0), 0.0)}
 
 
 def _charges(programme: dict, level: float = None, swap: dict = None) -> list:
@@ -132,7 +140,7 @@ def _charges(programme: dict, level: float = None, swap: dict = None) -> list:
         if h.organ != "life" or h.owner == "disease":
             continue
         if h.agent == "each anaesthetic":
-            n = counted["anaesthetics"]
+            n = counted["anaesthetics_beyond_the_comparator"]
             # the operation's own anaesthetic is day zero; a radiation plan's are spread over the plan
             window = 0.0 if counted["radiation_plans"] <= 0 else value("days_an_anaesthetic_course_spans")
         elif h.agent in episodes:

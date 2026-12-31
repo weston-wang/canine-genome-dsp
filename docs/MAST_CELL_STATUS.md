@@ -3,16 +3,24 @@
 Append-only record. **The current position is the block directly below; everything under "Dated record" is
 history, oldest first.** An append-only file reads as its oldest entry unless the answer is kept at the top.
 
-## CURRENT POSITION (2026-12-31, entry MC.12)
+## CURRENT POSITION (2026-12-31, entry MC.13)
 
 **The programme changed completely when treatment mortality entered the same calculation as the tumour.** Every
 cytotoxic and both kinase inhibitors left it, because their depth of kill is derived from response rates and is cut
 by the outcome calibration, while their harm is measured at full strength. What is left is the operation, two
 reduced radiation fields, and three immune agents.
 
-**Reported programme** (`audit.REPORTED_PROGRAMME`): complete excision; radiation to the bed at half dose;
+**THE REPORTED PROGRAMME NO LONGER PASSES ITS OWN GATES, and the reason is MC.13.** The agent the whole verdict
+rested on was charged nothing at all -- in the organ budget and in the mortality ledger alike -- because no harm
+figure had ever been sought for it. The figures were in the paper already cited for its kill: toxicity was that
+trial's primary endpoint. Charged at last, whole-course treatment mortality goes from 0.80% to 13.0% and the
+programme is 10.7 points behind standard care at 60 days. The table below describes the superseded answer; read
+MC.13 first.
+
+**Superseded programme** (`audit.REPORTED_PROGRAMME`): complete excision; radiation to the bed at half dose;
 radiation to the basin at a quarter; transferred natural killer cells; the anti-PD-1 antibody; the anti-KIT
-antibody. Whole-course treatment mortality **0.80%**, 16 anaesthetics, organ budget passed.
+antibody. Whole-course treatment mortality 0.80%, 16 anaesthetics, organ budget passed -- all three figures
+produced by charging two of the six agents nothing.
 
 | what | where it stands |
 |---|---|
@@ -31,6 +39,57 @@ carries no information in the open set. Scored with no route operating at all th
 0.427 logs.** That number is what a search for a further agent can be aimed at. `closure.the_open_set()`.
 
 **Counts.** 42 site rows, 54 escape routes, 24 agents (21 in the catalogue), 204 registered figures.
+
+### MC.13 (2026-12-31): the agent the verdict rested on was charged nothing, and charging it reverses the answer
+
+**A missing charge is a charge of zero, which is the most flattering value available.** Eight catalogue agents had
+no harm row, two of them in the reported programme, including the transferred natural killer cells that supply
+0.56 of its 0.63 logs in the body. The function that the project's own instructions prescribe for this case,
+`harm.class_assumption_rate_per_cycle`, existed, was documented, and **had no caller anywhere** -- writing the
+remedy is not running it.
+
+No class assumption was needed in the end, because the figures were in the paper already cited for the kill.
+Toxicity was that trial's **primary endpoint**, graded prospectively on VCOG-CTCAE v1 and reported dog by dog
+(Canter 2017, doi 10.1186/s40425-017-0305-7): injection-site infection in 3 of 10 dogs and **surgical debridement
+in 2 of 10**, a grade 3 fever-chills-dehydration reaction in 1 of 10 attributed to the interleukin-2 given with
+the cells, and **no death attributed to the transfer in 10 dogs**. The injections were into irradiated appendicular
+osteosarcoma, a lytic lesion with thin soft-tissue cover, so these are ceilings for a skin bed; they are charged
+in full anyway.
+
+**What it does to the answer.** Every programme with a systemic arm now fails a gate
+(`audit.what_charging_the_innate_arm_changed`):
+
+| added to the operation and the two fields | worst cell | open | cells nothing reaches | mortality | over budget |
+|---|---|---|---|---|---|
+| nothing | 0.8163 | 42 | **565** | 0.75% | passes both |
+| natural killer cells | 0.6335 | 396 | 66 | 13.0% | skin 0.496 |
+| anti-PD-1 | 0.3238 | 489 | 118 | 0.75% | immune 0.426 |
+| anti-KIT | 0.3198 | 476 | 131 | 0.75% | passes budget |
+| all three (the superseded programme) | 0.6671 | 396 | 66 | 13.0% | skin 0.496, immune 0.583 |
+
+**The only programme that passes both gates passes by not treating the body**: it reaches 565 cells not at all.
+That reading depends on MC.11 having split the two kinds of empty cell -- with one mark for both, that row shows
+42 open against 396 and looks like the best answer in the table.
+
+**Not an artefact of the quantile.** A zero count in ten dogs read at the chance-constrained 90th percentile is
+12.4%, which would be rejecting an agent for the size of its trial. At the median of each posterior the charge is
+2.2% and the programme still fails, 1.2 points behind at 30 days. The gate holds only below about 0.5%, the 25th
+percentile. **The dominant unknown on this line is now the innate arm's treatment-death rate**, bounded by ten dogs.
+
+**Two more corrections in the same pass, both against the programme.**
+
+- **A combination row that nothing could select.** The anti-PD-1 antibody's severe-event rate is 3 of 51 given
+  alone and **5 of 18 given with radiation**. The reported programme gives it with two radiation fields and was
+  charged the solo figure, because the combination row's agent string was one no catalogue agent carried. New
+  `Harm.with_class` field; the immune load goes from 0.14 to 0.426 and breaks the budget on its own.
+- **Three rows charged a per-dog count per session** (the injected agent's wound, its serious event, and
+  electrochemotherapy's). All three were inert because those agents run one cycle, so the per-session reading
+  equalled the per-dog figure -- but a wrong shape on a one-cycle agent bites the moment the schedule changes.
+
+**One correction ran the programme's way and is stated for that reason**: every comparator cohort is dogs whose
+tumour was excised, and a published curve begins after that operation, so its perioperative deaths sit outside the
+curve while this programme's were charged. One operation's anaesthetic is netted out of the comparison, 16
+episodes to 15, mortality 0.00797 to 0.00747. It changes no verdict.
 
 ### MC.12 (2026-12-31): no route may be closed by an agent whose mechanism the route itself disables
 

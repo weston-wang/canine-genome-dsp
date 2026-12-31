@@ -875,3 +875,31 @@ derived("innate_kill_measured_in_dogs_carrying_the_depletion", 1.0, Q.RATIO,
         note="Applies only to the class whose kill is that outcome. The antibody classes the same route defeats "
              "are still struck out, because their response rates come from other cohorts and the depletion was "
              "not measured in them.")
+
+# --- the innate arm's own harm, from the trial its kill comes from -------------------------------------------------
+#
+# FOUND 2026-12-31: the agent this line's whole verdict rests on was charged NOTHING, in the harm ledger and in the
+# mortality ledger alike, because no figure had been looked for. A missing charge is a charge of zero, which is the
+# most flattering value available. The figures were in the paper already cited for the kill -- toxicity was that
+# trial's PRIMARY ENDPOINT, graded prospectively on VCOG-CTCAE v1, and reported dog by dog in its Table 2.
+#
+# DIRECTION, under the cross-cohort rule: the injections were into irradiated APPENDICULAR OSTEOSARCOMA, a lytic
+# bone lesion with thin soft-tissue cover, and the authors note the infections arose at the NK injection site
+# specifically. An irradiated skin or subcutis bed is a better wound bed than that, so these are CEILINGS for the
+# use modelled here. They are charged in full regardless, because over-charging is the safe direction.
+_frac("innate_cells_injection_site_infection_needing_surgery", 2, 10, "canter2017", "serious clinical event",
+      note="Patients 5 and 6 of 10. The text confirms it: management of these infections required surgical "
+           "debridement in 2 dogs, and they needed a prolonged course of antibiotics and local treatment before "
+           "healing. Ceiling for a skin bed, per the direction argument above.")
+_frac("innate_cells_injection_site_infection_any", 3, 10, "canter2017", "clinical event of any grade",
+      note="Patients 2, 5 and 6. An ALTERNATIVE ESTIMATE of the same event as the figure above, not a second event, "
+           "so the ledger takes the larger of the two rather than adding them.")
+_frac("innate_cells_grade_three_cytokine_reaction", 1, 10, "canter2017", "serious clinical event",
+      note="Patient 5: fever, chills, excessive salivation and dehydration, which the authors attribute to the "
+           "recombinant interleukin-2 given with the cells rather than to the cells. It is charged to this agent "
+           "anyway, because the cytokine is part of the treatment as given and the kill was measured with it.")
+_frac("innate_cells_death_attributed_to_treatment", 0, 10, "canter2017", "death",
+      note="No death was attributed to the transfer. The two deaths from other causes were a perforated ulcer the "
+           "authors attribute to non-steroidal drugs and a pathological fracture of the tumour-bearing bone. A "
+           "COUNT OF ZERO IN TEN IS NOT A RATE OF ZERO: the rule-of-three bound is 3/10, i.e. up to 26% could be "
+           "consistent with this series, and that bound is what the mortality ledger carries.")

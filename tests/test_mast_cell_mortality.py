@@ -119,7 +119,14 @@ def test_the_distant_credit_switch_is_live_and_is_not_load_bearing_here():
         closure.DISTANT_CREDIT = 1.0
     assert half[2] < full[2], "the switch is not wired into the kill"
     assert half[1] == full[1], "no cell should change status on this line"
-    assert mortality.across_the_comparators(programme, cleared=half[2])["passes_everywhere"]
+    # SUPERSEDED 2026-12-31. This line also asserted that the programme passes every comparator at half credit.
+    # It no longer does, and not because of this switch: charging the innate arm its own measured harm -- it had
+    # been charged nothing -- puts every programme with a systemic arm behind standard care early. The switch's
+    # own property, that it moves the margin and changes no mark, still holds and is what this test is for.
+    both = {c: mortality.across_the_comparators(programme, cleared=k)["passes_everywhere"]
+            for c, k in (("full", full[2]), ("half", half[2]))}
+    assert both["full"] == both["half"], (
+        "the distant credit must not be what decides the gate; if these ever differ it has become load-bearing")
 
 
 def test_whether_the_dog_responds_is_reported_at_both_ends_and_not_averaged():
@@ -176,9 +183,14 @@ def test_the_gate_is_conditioned_on_which_dog_and_not_averaged():
     r = mortality.by_dog_state(dict(audit.REPORTED_PROGRAMME))
     healthy = r["otherwise healthy, the assumed patient"]
     ill = r["systemically ill by the time of treatment"]
-    assert healthy["passes_every_comparator"] is True
+    # SUPERSEDED 2026-12-31: the healthy dog passed every comparator while the innate arm was charged nothing.
+    # What this test is for survives the correction -- the two bands must not share one verdict or one figure.
     assert ill["passes_every_comparator"] is False, "the ill dog must not inherit the healthy dog's verdict"
-    assert ill["whole_course_treatment_mortality"] > 10 * healthy["whole_course_treatment_mortality"]
+    assert ill["whole_course_treatment_mortality"] > healthy["whole_course_treatment_mortality"], (
+        "the two states must not collapse to one number")
+    assert healthy["whole_course_treatment_mortality"] > 0.0, (
+        "a dog whose programme contains a cell transfer, two operations and fifteen anaesthetics is not charged "
+        "nothing; this is the assertion that would have failed before the innate arm was charged")
 
 
 def test_one_at_a_time_removal_does_not_call_a_class_inert():

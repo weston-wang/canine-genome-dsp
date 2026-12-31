@@ -425,7 +425,9 @@ def worst_site_for(programme: dict, bar: float = None) -> dict:
 def survivable(programme: dict, disease_share: float = None, level: float = None) -> dict:
     """The hard gate. Nothing in this module is reported as closing unless this passes."""
     share = value("disease_share_early_detection") if disease_share is None else disease_share
-    return harm_module.passes_budget(_episodes(programme), disease_share=share, doses=_doses(programme), level=level)
+    classes = tuple(sorted({agent(k).treatment_class for k, d in programme.items() if d > 0}))
+    return harm_module.passes_budget(_episodes(programme), disease_share=share, doses=_doses(programme),
+                                     level=level, classes=classes)
 
 
 # -------------------------------------------------------------------------------------------------------------
