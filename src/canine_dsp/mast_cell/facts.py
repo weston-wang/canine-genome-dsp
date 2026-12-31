@@ -999,3 +999,32 @@ convention("class_assumption_serious_event_per_cycle", 1.0 / 6.0, quantity=Q.FRA
 convention("stable_disease_diameter_rise_allowed", 1.2, quantity=Q.RATIO,
            why="the response criteria these trials use (VCOG RECIST for dogs) call under a 20% rise in the longest "
                "diameter stable; cubed, it is the volume a tumour may reach and still be called stable")
+
+
+# =====================================================================================================================
+# THE PATHWAY BELOW KIT (Keller 2018, doi 10.1111/vco.12311). Each agent's working concentration against canine mast
+# cell tumour cells, and the peak plasma concentration a clinical dose of it reaches. Registered here, not written as
+# literals in the module that divides them, because they are MEASUREMENTS and the firewall was right to refuse them.
+# IC50 ranges span both canine lines AND primary cells from three dogs, so the high end is the honest one to test a
+# margin against.
+# =====================================================================================================================
+_IC = "concentration halving growth of canine mast cell tumour cells over 48 hours"
+_CMAX = "peak plasma concentration in a person at the stated clinical dose"
+measured("r763_ic50_low_micromolar", 0.005, Q.RATIO, "keller2018", kind=_IC)
+measured("r763_ic50_high_micromolar", 0.05, Q.RATIO, "keller2018", kind=_IC)
+measured("r763_peak_plasma_micromolar", 0.09, Q.RATIO, "keller2018", kind=_CMAX)
+measured("fedratinib_ic50_low_micromolar", 0.1, Q.RATIO, "keller2018", kind=_IC)
+measured("fedratinib_ic50_high_micromolar", 2.0, Q.RATIO, "keller2018", kind=_IC)
+measured("fedratinib_peak_plasma_micromolar", 2.8, Q.RATIO, "keller2018", kind=_CMAX)
+measured("azd1480_ic50_low_micromolar", 0.1, Q.RATIO, "keller2018", kind=_IC)
+measured("azd1480_ic50_high_micromolar", 2.0, Q.RATIO, "keller2018", kind=_IC)
+measured("azd1480_peak_plasma_micromolar", 1.7, Q.RATIO, "keller2018", kind=_CMAX)
+measured("ruxolitinib_ic50_low_micromolar", 10.0, Q.RATIO, "keller2018", kind=_IC)
+measured("ruxolitinib_ic50_high_micromolar", 20.0, Q.RATIO, "keller2018", kind=_IC)
+measured("ruxolitinib_peak_plasma_micromolar", 2.3, Q.RATIO, "keller2018", kind=_CMAX)
+measured("pimozide_ic50_low_micromolar", 0.5, Q.RATIO, "keller2018", kind=_IC)
+measured("pimozide_ic50_high_micromolar", 5.0, Q.RATIO, "keller2018", kind=_IC)
+measured("pimozide_peak_plasma_micromolar", 0.007, Q.RATIO, "keller2018", kind=_CMAX)
+measured("piceatannol_ic50_low_micromolar", 10.0, Q.RATIO, "keller2018", kind=_IC)
+measured("piceatannol_ic50_high_micromolar", 50.0, Q.RATIO, "keller2018", kind=_IC)
+measured("piceatannol_peak_plasma_micromolar", 8.1, Q.RATIO, "keller2018", kind=_CMAX)

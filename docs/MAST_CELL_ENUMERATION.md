@@ -6,7 +6,7 @@
 
 **What this document is.** The list a closing programme has to answer, written down before any closing work. It closes nothing. An absent site reads as closed and is not, so the list comes first.
 
-**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 54 escape routes. 42 candidate treatments. 223 registered figures, of which 168 are counted in dogs with this disease and 26 are labelled transfers.
+**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 54 escape routes. 42 candidate treatments. 241 registered figures, of which 186 are counted in dogs with this disease and 26 are labelled transfers.
 
 ## 1. Site table
 
@@ -257,7 +257,7 @@ Every class that could plausibly matter, so that a later claim of closure can be
 | Kinase inhibitor | Masitinib, licensed for dogs | exists today | evidence in hand | [Hahn 2008](https://doi.org/10.1111/j.1939-1676.2008.0190.x), [Hahn 2010](https://doi.org/10.2460/ajvr.71.11.1354), [Grant 2016](https://doi.org/10.1111/jsap.12480), [Smrkovski 2015](https://doi.org/10.1111/vco.12053) |
 | Kinase inhibitor | Imatinib, a human drug used in dogs | exists today | evidence in hand | [Isotani 2008](https://doi.org/10.1111/j.1939-1676.2008.00132.x), [Macedo 2022](https://doi.org/10.3390/cells11030571) |
 | Kinase inhibitor | Human KIT inhibitors built for the resistance mutations (activation-loop and switch-pocket) *Licensed in people for KIT-driven disease. Whether they bind the canine resistance mutants is the question.* | near future | not yet searched |  |
-| Kinase inhibitor | Inhibitors of the pathway below KIT *The answer to the route where signalling is switched on below KIT.* | near future | not yet searched |  |
+| Kinase inhibitor | Inhibitors of the pathway below KIT *SEARCHED 2026-12-31. The route where signalling is switched on below KIT defeats BOTH of this programme's KIT agents, and this class acts at that node, so it is not defeated by it. Target confirmed in the dog: phosphorylated STAT5 in neoplastic cells of 9 of 9 canine tumours by immunohistochemistry, at every grade, plus phosphorylated JAK2 in two canine lines and growth inhibition in primary cells from three dogs. SIX AGENTS TESTED, AND ONLY THREE CAN REACH THEIR CANINE IC50 AT A CLINICAL DOSE -- see pathway_below_kit.can_it_reach_its_own_concentration(). Lead is fedratinib; the two LICENSED agents cannot reach, which inverts the paper's own rank-order of potency, and the reported synergy all involves one of them.* | near future | evidence in hand | [Keller 2018](https://doi.org/10.1111/vco.12311) |
 | Targeted drug | HSP90 inhibitor *Responses in dogs with this disease in a phase one trial; target present in 27 of 27 tumours.* | near future | evidence in hand | [London 2011](https://doi.org/10.1371/journal.pone.0027018), [Lehmen 2026](https://doi.org/10.1177/10406387261514024), [Takeuchi 2011](https://doi.org/10.1292/jvms.11-0093) |
 | Targeted drug | HDAC inhibitor | near future | not yet searched |  |
 | Targeted drug | Depriving the cell of a nutrient it cannot make *The axis two other lines found missing from their catalogues; named here so it is not missing again.* | near future | not yet searched |  |
@@ -339,6 +339,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Iodence 2021. wound complications, 218 dogs. PMID 34914619. Read as: abstract. [doi:10.2460/javma.20.09.0488](https://doi.org/10.2460/javma.20.09.0488)
 - Isotani 2008. imatinib, 21 dogs. PMID 18564222. Read as: abstract. [doi:10.1111/j.1939-1676.2008.00132.x](https://doi.org/10.1111/j.1939-1676.2008.00132.x)
 - Jones 2021. 12-month follow-up of the tigilanol trial. PMID 33350511. Read as: abstract. [doi:10.1111/jvim.16018](https://doi.org/10.1111/jvim.16018)
+- Keller 2018. JAK2/STAT5 below KIT: two canine lines, primary cells from 3 dogs, tumours from 9. PMID 28397975. Read as: abstract. [doi:10.1111/vco.12311](https://doi.org/10.1111/vco.12311)
 - Kingsbury 2024. case report, intracranial by direct invasion. PMID 38450948. Read as: abstract. [doi:10.1002/vms3.1402](https://doi.org/10.1002/vms3.1402)
 - Kiupel 2004. KIT staining pattern, 100 dogs. PMID 15232137. Read as: abstract. [doi:10.1354/vp.41-4-371](https://doi.org/10.1354/vp.41-4-371)
 - Kiupel 2011. pathology series, 95 dogs. PMID 21062911. Read as: abstract. [doi:10.1177/0300985810386469](https://doi.org/10.1177/0300985810386469)

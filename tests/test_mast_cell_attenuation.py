@@ -9,7 +9,7 @@ import math
 
 import pytest
 
-from canine_dsp.mast_cell import arrest, audit, closure, harm, mortality, sweep
+from canine_dsp.mast_cell import arrest, audit, closure, harm, mortality, pathway_below_kit, sweep
 from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
 from canine_dsp.mast_cell.evidence import fact, value
@@ -487,3 +487,44 @@ def test_every_agent_s_schedule_names_the_source_that_states_it_or_says_it_does_
     assert AGENTS["kit_antibody"].cycles == 1.0 and AGENTS["imatinib"].days <= 63.0
     assert r["not_confirmed_and_still_able_to_move_a_verdict"], \
         "if this ever empties, the open item is closed and this assertion should be inverted"
+
+
+# =====================================================================================================================
+# THE PATHWAY BELOW KIT (2026-12-31), the first of the eight unassessed classes searched.
+# =====================================================================================================================
+
+
+def test_the_class_below_kit_is_not_defeated_by_the_route_that_defeats_both_kit_agents():
+    """Structural, not hopeful: `signal_below_kit` is the only escape here that defeats BOTH KIT agents, and an
+    agent acting AT that node cannot be defeated by that node being switched on."""
+    e = ESCAPES["signal_below_kit"]
+    assert "kit_inhibitor" in e.defeats and "kit_antibody" in e.defeats
+    both = [k for k, x in ESCAPES.items()
+            if "kit_inhibitor" in x.defeats and "kit_antibody" in x.defeats and "surgery" not in x.defeats]
+    assert both == ["signal_below_kit"], both
+
+
+def test_reach_is_checked_against_each_agent_s_own_clinical_dose_not_its_potency():
+    """Rule 14: prefer a measurement in the compartment at issue. The source reports both the canine IC50 and the
+    peak plasma concentration at a clinical dose, so reachability is a division. It inverts the paper's own
+    rank-order and removes both licensed agents but one."""
+    r = pathway_below_kit.can_it_reach_its_own_concentration()
+    assert r["licensed_and_reaching"] == ["fedratinib (TG101348)"], r["licensed_and_reaching"]
+    by_name = {a["agent"]: a for a in r["agents"]}
+    # The two the paper's own discussion names as out of reach must read as out of reach here.
+    for name in ("pimozide", "ruxolitinib", "piceatannol"):
+        assert not by_name[name]["reaches_it"], "%s must not read as reachable; the source says it is not" % name
+    # Pimozide outranks ruxolitinib on potency and is far worse on reach: that is the inversion, asserted.
+    assert by_name["pimozide"]["fold_over_the_hardest_ic50"] < by_name["ruxolitinib"]["fold_over_the_hardest_ic50"]
+    # Every margin is read at the HARDER end of the agent's own IC50 range.
+    for a in r["agents"]:
+        hard, easy = a["fold_over_the_hardest_ic50"], a["fold_over_the_easiest_ic50"]
+        assert hard <= easy, "%s reads its margin at the flattering end" % a["agent"]
+
+
+def test_no_rate_for_the_new_class_enters_the_catalogue():
+    """A 48-hour thymidine IC50 is not logs per day, and an assumed rate became the best answer to almost every
+    route the one time it was catalogued. So the class carries no agent and no kill until a trial exists."""
+    assert not any("fedratinib" in k or "jak" in k.lower() or "stat5" in k.lower() for k in AGENTS), \
+        "the class below KIT must not acquire a catalogued agent on the strength of a cell-line assay"
+    assert "No kill rate" in pathway_below_kit.can_it_reach_its_own_concentration()["what_is_not_claimed"]

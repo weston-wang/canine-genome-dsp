@@ -110,7 +110,15 @@ _C = (
               "near future", "not yet searched",
               note="Licensed in people for KIT-driven disease. Whether they bind the canine resistance mutants is the question."),
     Candidate("pathway_below_kit", "Kinase inhibitor", "Inhibitors of the pathway below KIT", "near future",
-              "not yet searched", note="The answer to the route where signalling is switched on below KIT."),
+              "evidence in hand", ("keller2018",),
+              note="SEARCHED 2026-12-31. The route where signalling is switched on below KIT defeats BOTH of this "
+                   "programme's KIT agents, and this class acts at that node, so it is not defeated by it. Target "
+                   "confirmed in the dog: phosphorylated STAT5 in neoplastic cells of 9 of 9 canine tumours by "
+                   "immunohistochemistry, at every grade, plus phosphorylated JAK2 in two canine lines and growth "
+                   "inhibition in primary cells from three dogs. SIX AGENTS TESTED, AND ONLY THREE CAN REACH THEIR "
+                   "CANINE IC50 AT A CLINICAL DOSE -- see pathway_below_kit.can_it_reach_its_own_concentration(). "
+                   "Lead is fedratinib; the two LICENSED agents cannot reach, which inverts the paper's own "
+                   "rank-order of potency, and the reported synergy all involves one of them."),
     Candidate("chaperone_inhibitor", "Targeted drug", "HSP90 inhibitor", "near future", "evidence in hand",
               ("london2011", "lehmen2026", "takeuchi2011"),
               note="Responses in dogs with this disease in a phase one trial; target present in 27 of 27 tumours."),

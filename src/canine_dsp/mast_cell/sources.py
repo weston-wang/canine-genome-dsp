@@ -137,6 +137,8 @@ _s("martin2026", "Martin 2026", "42680555", "10.1111/vco.70110", "radiation with
 _s("zimmermann2025", "Zimmermann 2025", "40342421", "10.3389/fimmu.2025.1544949",
    "corticosteroid effect on canine immunotherapy response", country="Switzerland")
 _s("london2017", "London 2017", "27815356", "10.1158/1078-0432.CCR-16-2152", "anti-KIT antibody, 13 dogs")
+_s("keller2018", "Keller 2018", "28397975", "10.1111/vco.12311",
+   "JAK2/STAT5 below KIT: two canine lines, primary cells from 3 dogs, tumours from 9", country="Austria")
 _s("london2011", "London 2011", "22073242", "10.1371/journal.pone.0027018", "HSP90 inhibitor prodrug, 25 dogs with any tumour")
 _s("lehmen2026", "Lehmen 2026", "43230532", "10.1177/10406387261514024", "HSP90 staining, 27 tumours", country="Brazil")
 _s("ilyinskaya2018", "Ilyinskaya 2018", "29915788", "10.3389/fvets.2018.00116", "oncolytic Sendai virus, 6 dogs",
