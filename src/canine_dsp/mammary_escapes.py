@@ -82,12 +82,20 @@ CELL_THERAPY = "cell therapy"
 TRANSPLANT = "stem-cell or marrow transplant"
 VACCINE = "vaccine or other active immunotherapy"
 CHECKPOINT = "checkpoint or cytokine agent"
+# A CLASS OF ITS OWN, added after the pairing audit. An agent that releases a MACROPHAGE to eat the
+# cell was sitting in the checkpoint class, and a class is what decides which escapes defeat an
+# agent -- so it inherited the defeats written for a T-cell-directed drug and was being stopped by
+# the two escapes that remove what a T CELL reads, which its effector does not read. Its own record
+# said it was exempt from exactly those, and the exemption field is inert at scoring, so the code
+# won and contradicted the record. Separating the class is what makes the mechanism decide.
+INNATE_PHAGOCYTOSIS = "innate phagocytosis (do-not-eat-me blockade)"
 VIRUS = "oncolytic virus"
 ANTIANGIOGENIC = "anti-angiogenic or COX-2 inhibitor"
 BONE_AGENT = "bone-directed agent"
 LOCAL_DELIVERY = "local or regional delivery"
 CLASSES = (SURGERY, RADIATION, CYTOTOXIC, HORMONE, TARGETED, ANTIBODY, ENGAGER, CELL_THERAPY,
-           TRANSPLANT, VACCINE, CHECKPOINT, VIRUS, ANTIANGIOGENIC, BONE_AGENT, LOCAL_DELIVERY)
+           TRANSPLANT, VACCINE, CHECKPOINT, INNATE_PHAGOCYTOSIS, VIRUS, ANTIANGIOGENIC,
+           BONE_AGENT, LOCAL_DELIVERY)
 SYSTEMIC_DRUGS = (CYTOTOXIC, HORMONE, TARGETED, ANTIBODY, ENGAGER, CELL_THERAPY, VACCINE,
                   CHECKPOINT, VIRUS, ANTIANGIOGENIC)
 IMMUNE_CLASSES = (ENGAGER, CELL_THERAPY, VACCINE, CHECKPOINT)
@@ -852,3 +860,44 @@ def route_or_effector_note(effector_name: str) -> str:
                 raise ValueError(f"{effector_name!r} has an escape enumerated against it")
             return e.no_specific_escape_enumerated
     raise UnknownName(f"no effector {effector_name!r}")
+
+
+#: Words that mark a route as removing what a T CELL reads, as opposed to immunity generally.
+WHAT_A_T_CELL_READS = ("mhc", "antigen", "t cell", "t-cell", "presentation", "neoantigen")
+
+
+def mechanism_pairing_audit() -> tuple[dict, ...]:
+    """Is any agent stopped by an escape that removes something its mechanism does not use?
+
+    THE DEFECT THIS CATCHES, found on a sibling line: two of its brain cells were closed by a
+    checkpoint antibody acting through T cells, against the precise escapes defined by losing what
+    a T cell can read. Citation, number and toxicity were all sound; only the pairing was wrong,
+    and no audit in use caught it. The inverse was live here: an agent that releases a MACROPHAGE
+    sat in the checkpoint class, so it inherited the defeats written for a T-cell drug and was
+    stopped by two escapes its effector does not read -- while its own record claimed exemption
+    from exactly those. A CLASS IS WHAT DECIDES WHICH ESCAPES DEFEAT AN AGENT, so an agent in the
+    wrong class has the wrong escapes, however good its evidence.
+    """
+    from canine_dsp import mammary_catalogue as cat
+    out = []
+    for r in ROUTES:
+        # THE FAMILY, NOT THE WORDS. The first version of this audit matched on the route's text
+        # and returned three false positives, all on the dormancy route -- which mentions marrow
+        # and antigen in passing and whose actual mechanism is NOT DIVIDING. A dormant cell really
+        # does defeat radiation and a cytotoxic, because those kill dividing cells, so that pairing
+        # was correct and the audit was wrong. A text search is not a mechanism, which is the same
+        # lesson this line has now learnt in four places.
+        if not r.family.startswith("immune:"):
+            continue
+        text = (r.name + " " + (r.plainly or "")).lower()
+        if not any(w in text for w in WHAT_A_T_CELL_READS):
+            continue
+        for a in cat.AGENTS:
+            if a.cls not in r.defeats:
+                continue
+            reads_t_cells = a.cls in IMMUNE_CLASSES
+            if not reads_t_cells:
+                out.append({"route": r.key, "agent": a.key, "class": a.cls,
+                            "fault": "stopped by an escape that removes what a T cell reads, "
+                                     "although its effector does not read it"})
+    return tuple(out)

@@ -6,7 +6,7 @@
 
 **The programme does not clear this cancer, and it is not because the drugs are weak.**
 
-To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.43**. The gap is **0.78**.
+To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.48**. The gap is **0.73**.
 
 The reason that gap cannot be closed by finding a better drug is worth two sentences, because it is the most useful thing this line has produced.
 
@@ -40,7 +40,7 @@ Three sites stay open whichever reading you use: **adrenal gland, axillary node,
 
 ## What the treatment costs, and who pays it
 
-Toxicity is a hard limit over the whole course, not per phase: no more than one serious event in three per organ. The recorded programme spends **0.12 of 0.33** on the skin and the wound, its binding organ. Every agent in the catalogue at full dose fails it.
+Toxicity is a hard limit over the whole course, not per phase: no more than one serious event in three per organ. The recorded programme spends **0.14 of 0.33** on the skin and the wound, its binding organ. Every agent in the catalogue at full dose fails it.
 
 Then the harder question: does the treatment leave the dog better off than the operation alone? Scored against surgery alone at six points across the curve, in each of five stages, the programme is ahead everywhere — by +0.0009 at worst and +0.0499 at best.
 
@@ -66,12 +66,12 @@ So instead of inventing a number, the model states the requirement and then swee
 
 | | |
 |---|---|
-| it would have to add, on its own | 0.78 |
-| as a multiple of everything else combined | 1.8× |
+| it would have to add, on its own | 0.73 |
+| as a multiple of everything else combined | 1.5× |
 | most of it the toxicity budget allows | 80% of dose |
-| so, at full strength | 0.98 times growth, alone |
+| so, at full strength | 0.91 times growth, alone |
 | share of the stated prior where the site clears **without** it | 0% |
-| share where it clears **with** it | 39% |
+| share where it clears **with** it | 44% |
 | which unknown decides it | the innate agent's own kill |
 
 That last row is the useful one. The thing standing between this programme and a cleared site is not something about the tumour — not how many cells survive the operation, not how fast it grows. It is **one number about one agent that nobody has measured**. Which means the lever is a second independent mechanism, the schedule, or the toxicity budget, not more drug screening.
@@ -88,7 +88,7 @@ That last row is the useful one. The thing standing between this programme and a
 | transferred | carried across from another species, disease or drug class, with the direction of the transfer written down | 10 |
 | class assumption | no anchor exists in any species, so the drug class at its maximum tolerated dose is charged, labelled as an assumption | 8 |
 
-The enumeration behind it: **41 sites** (30 of them places this disease actually goes), **44 escape routes** found three independent ways, and **15 classes of treatment** of which 10 are in the model, 1 excluded on a stated scientific ground and 4 honestly not yet assessed. 13 named agents: 10 that exist today, 3 near-future, **0 theoretical**.
+The enumeration behind it: **41 sites** (30 of them places this disease actually goes), **44 escape routes** found three independent ways, and **16 classes of treatment** of which 11 are in the model, 1 excluded on a stated scientific ground and 4 honestly not yet assessed. 13 named agents: 10 that exist today, 3 near-future, **0 theoretical**.
 
 ## What this report does not claim
 

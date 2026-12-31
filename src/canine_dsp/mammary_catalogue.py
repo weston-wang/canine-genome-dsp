@@ -332,7 +332,7 @@ AGENTS: tuple[Agent, ...] = (
                "been given for this tumour, not because its effect is unmeasured: it is measured, "
                "in dogs, in another tumour, and transferred downward."),
     Agent("cd47_blockade", "engineered high-affinity SIRP-alpha blocking canine CD47",
-          es.CHECKPOINT, NEAR_FUTURE, "engineered Fc fusion protein", NO_KILL_TERM, "",
+          es.INNATE_PHAGOCYTOSIS, NEAR_FUTURE, "engineered Fc fusion protein", NO_KILL_TERM, "",
           harms=((MARROW, "harm.cd47_blockade_anaemia"),), days=90,
           not_defeated_by=(
               # No site scope, and these three need none: each is a statement about which CELL
@@ -453,6 +453,16 @@ CANDIDATE_UNIVERSE: tuple[ClassVerdict, ...] = (
                  "Two cohorts of dogs with this disease, both showing a survival difference "
                  "against controls, and the only measured shrinkage on this line.",
                  ("cytokine_vaccine",)),
+    ClassVerdict(es.INNATE_PHAGOCYTOSIS, IN_MODEL,
+                 "In the model, as its own class rather than inside the checkpoint one. The "
+                 "separation is not cosmetic: a class is what decides which escapes defeat an "
+                 "agent, and this agent's effector is a MACROPHAGE, which does not read the thing "
+                 "the T-cell escapes remove. Inside the checkpoint class it was defeated by the "
+                 "escapes that stop a T cell, while its own record claimed exemption from exactly "
+                 "those -- and the exemption field is inert at scoring, so the code contradicted "
+                 "the record. NOTHING NUMERICAL MOVES, because the agent carries no kill term; "
+                 "what changes is that the record and the code now say the same thing.",
+                 ("cd47_blockade",)),
     ClassVerdict(es.CHECKPOINT, IN_MODEL,
                  "A caninised antibody with a measured survival effect in dogs in another "
                  "tumour, and the target measured present in this one.",

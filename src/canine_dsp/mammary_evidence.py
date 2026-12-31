@@ -715,6 +715,13 @@ class Input:
             raise SubjectMismatch(
                 f"{self.key}: a harm input must declare its event kind, one of {EVENT_KINDS}; "
                 f"got {self.event_kind!r}")
+        if self.counts_dogs_over_a_trial() and not self.period_days:
+            raise ValueError(
+                f"{self.key}: every counted harm must DECLARE the exposure its figure covers. "
+                f"Pass period_days=28 if it really is a per-cycle rate, or the trial's own "
+                f"duration if it is a share of dogs over a course. Leaving it to a default is how "
+                f"a whole-course proportion gets compounded over its own cycles; an earlier "
+                f"version of this check guessed from the wording, which is not a unit.")
         if self.bound not in ("", "floor", "ceiling"):
             raise UnknownName(f"{self.key}: bound {self.bound!r}")
         if self.kind == "count":
@@ -779,6 +786,18 @@ class Input:
             sigma = (np.log(hi) - np.log(lo)) / (2 * 1.959964)
             return np.exp(rng.normal(np.log(pt), sigma, n))
         return np.full(n, float(self.value))
+
+    def counts_dogs_over_a_trial(self) -> bool:
+        """Does this row have to declare the exposure its figure covers?
+
+        THE UNIT IS IN THE DENOMINATOR AND IT IS EASY TO MISS. "Share of dogs with a grade 3 event"
+        in a 15-dog trial is a WHOLE-COURSE figure; the toxicity engine compounds a per-cycle rate
+        across the course, so such a figure raised to the thirteenth power is the same trial
+        counted thirteen times. This line found one instance of that and fixed it as a one-off; a
+        sibling line found it in 13 of its 16 harm-bearing agents, so it is now an assertion on
+        every row rather than a repair of one.
+        """
+        return self.role == HARM and self.kind == "count"
 
     def bound_is_optimistic(self) -> bool:
         """True when taking this input AT its bound flatters the programme.

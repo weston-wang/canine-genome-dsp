@@ -550,25 +550,22 @@ def test_a_radiation_course_is_anaesthetised_once_per_fraction():
     assert worse > same
 
 
-def test_the_doses_are_now_a_choice_and_the_record_says_which():
-    """Correcting the compounding is the one audit on this line that moves in the programme's
-    favour: the budget now allows full dose and three quarters. The doses are kept low anyway,
-    and the note has to say that this is a choice rather than a limit -- a reader who sees the
-    old wording would think the budget still forces it."""
-    assert "NOW A CHOICE" in cl.RECORDED.note
-    raised = tox.Programme("raised", {**cl.RECORDED.doses, "firocoxib": 1.0, "lapatinib": 0.75})
-    assert tox.gate(raised, np.random.default_rng(11), 20000)["passes at the central estimate"], (
-        "the raise must actually be allowed, or keeping the doses low is not a choice")
-    # and what the raise buys is negligible against the gap
-    bought = (cl.what_the_catalogue_supplies(raised)["kappa delivered"]
-              - cl.what_the_catalogue_supplies(cl.RECORDED)["kappa delivered"])
-    gap = cl.kill_required()["kappa needed"] - cl.what_the_catalogue_supplies()["kappa delivered"]
-    assert 0 < bought < 0.05 * gap, (
-        f"the raise buys {bought:.3f} against a gap of {gap:.3f}; if that ratio ever changes the "
-        f"choice has to be revisited")
-    # the headroom it would spend is the room the closing agent needs
-    assert cl.what_the_innate_arm_would_have_to_deliver(
-        n=2000)["largest dose of it the whole-course budget allows"] > 0.0
+def test_the_dose_cuts_were_an_artefact_and_the_budget_does_not_bind_on_the_drugs():
+    """Carried for ten entries as "the largest pair the budget allows". The gut load behind that
+    was a whole-course proportion compounded over its own cycles. With every harm row declaring
+    the exposure its figure covers, the binding organ is the OPERATION's wound and the load is the
+    same at full dose. The one correction on this line that favours the programme."""
+    assert cl.RECORDED.doses["firocoxib"] == 1.0 and cl.RECORDED.doses["lapatinib"] == 1.0
+    g = tox.gate(cl.RECORDED, np.random.default_rng(11), 8000)
+    assert g["passes at the central estimate"]
+    assert g["binding organ"] == "skin and the wound", (
+        "if a DRUG organ binds again, the dose question is live and the note must be rewritten")
+    cut = tox.Programme("cut", {**cl.RECORDED.doses, "firocoxib": 0.75, "lapatinib": 0.5})
+    assert abs(tox.gate(cut, np.random.default_rng(11), 8000)["worst load"]
+               - g["worst load"]) < 0.01, (
+        "cutting the drug doses must now change the binding load by almost nothing, which is what "
+        "makes the old cut an artefact rather than a constraint")
+    assert "ARTEFACT THROUGHOUT" in cl.RECORDED.note
 
 
 def test_treatment_mortality_is_conditioned_by_stage_not_averaged():
@@ -598,3 +595,27 @@ def test_the_stage_asymmetry_and_the_conditioned_harm_are_the_same_finding():
     assert need["stage 0"] > need["stage I"] > need["stage IIIA"], (
         "the stratum where the operation cures most dogs must be the hardest to justify a "
         "treatment in, even though its own treatment mortality is the lowest")
+
+
+def test_no_agent_is_stopped_by_an_escape_its_mechanism_does_not_read():
+    """A class is what decides which escapes defeat an agent, so an agent in the wrong class has
+    the wrong escapes however good its evidence. The live case here: an agent that releases a
+    MACROPHAGE sat in the checkpoint class and was stopped by the two escapes that remove what a
+    T CELL reads, while its own record claimed exemption from exactly those."""
+    assert es.mechanism_pairing_audit() == ()
+    a = cat.agent("cd47_blockade")
+    assert a.cls == es.INNATE_PHAGOCYTOSIS
+    for key in ("C1", "C2", "C4"):
+        route = [r for r in es.ROUTES if r.key == key][0]
+        assert a.cls not in route.defeats, (
+            f"{key} must not defeat an innate effector through its class, because the record "
+            f"claims exemption from it and the exemption field is inert at scoring")
+
+
+def test_the_pairing_audit_keys_on_the_family_not_on_the_words():
+    """Its first version matched text and returned three false positives on the dormancy route,
+    whose mechanism is NOT DIVIDING -- and a dormant cell really does defeat a cytotoxic."""
+    dormancy = [r for r in es.ROUTES if r.key == "A8"][0]
+    assert not dormancy.family.startswith("immune:")
+    assert es.CYTOTOXIC in dormancy.defeats, (
+        "the pairing the audit wrongly flagged is correct and must stay")

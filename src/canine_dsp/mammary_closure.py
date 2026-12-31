@@ -32,23 +32,24 @@ from canine_dsp.mammary_evidence import LEDGER
 RECORDED = tox.Programme(
     "surgery, a depot in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor",
     {"mastectomy": 1.0, "bed_gene_transfer": 1.0, "cytokine_vaccine": 1.0,
-     "firocoxib": 0.75, "lapatinib": 0.5},
+     "firocoxib": 1.0, "lapatinib": 1.0},
     note="Every member exists today and every member has been given to a dog. The two agents with "
          "the largest measured effects in this disease are in it; the cytotoxics are not, because "
          "their measured kill here is near zero while their marrow and gut charges are real. "
-         "THE TWO DOSE FRACTIONS ARE NOW A CHOICE, AND THEY WERE NOT ALWAYS. This line first "
-         "reported them as the largest pair the budget allowed, at a gut load of 0.19. That was "
-         "an artefact: the COX-2 gut rate -- two of 39 dogs withdrawn OVER 52 WEEKS -- was being "
-         "compounded as though it were a per-cycle rate, thirteen times over its own year. "
-         "Corrected, the budget allows full dose and three quarters, which is the only audit on "
-         "this line that moves in the programme's favour. The doses are kept low anyway, on two "
-         "grounds that have nothing to do with the budget forcing them. First, raising them buys "
-         "0.036 of kill against a shortfall of 0.865, which is nothing, while taking the gut load "
-         "from 0.12 to 0.32 -- 96% of the ceiling, close enough that the gate's own verdict flips "
-         "between random seeds at small sample sizes. Second, that headroom is the only room any "
-         "closing agent has: the one agent in this catalogue whose effector is innate needs the "
-         "marrow and gut budget that a dose raise spends. Margin against confidence, and the "
-         "margin on offer is 4% of the gap.")
+         "EVERY MEMBER IS AT FULL DOSE, AND THE TWO DOSE CUTS THIS LINE CARRIED FOR TEN ENTRIES "
+         "WERE AN ARTEFACT THROUGHOUT. They were reported as the largest pair the toxicity budget "
+         "allowed, at a stated gut load of 0.19. The gut load was wrong: these harm figures are "
+         "shares of DOGS measured over a trial, and the engine was compounding them as though they "
+         "were per-cycle rates -- the vaccine's over nineteen cycles, the kinase inhibitor's over "
+         "thirteen, the COX-2 inhibitor's year-long withdrawal rate over its own year. With every "
+         "row declaring the exposure its figure covers, the budget does not constrain the drug "
+         "doses at all: the binding organ is SKIN AND THE WOUND at 0.139, which the operation "
+         "charges, and it is the same at full dose as at three quarters and a half. This is the "
+         "one correction on this line that runs in the programme's favour, and it runs a long way. "
+         "It changes no verdict. At full dose the catalogue delivers 0.47 against a requirement of "
+         "4.64 in the strata where an adjuvant programme is given -- so the budget was never what "
+         "stood between this programme and a closure, and finding that out cost the line its best "
+         "remaining excuse for the shortfall.")
 
 
 def kill_required(burden_log10: float = 6.0, course_days: int = 540,

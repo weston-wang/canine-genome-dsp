@@ -560,13 +560,14 @@ wording in code, so the rule is enforced rather than remembered.
 | cell therapy | NOT YET ASSESSED | -- | Not excluded, and the same gap: a chimeric-receptor T cell has been given to dogs, so the modality exists in this species, but the receptor needs a target whose prevalence in this disease is measured. **What would change it:** The antigen series, plus a persistence figure; the neighbouring line found that persistence rather than exhaustion was the real canine limit, so that is the quantity to carry. |
 | stem-cell or marrow transplant | IN THE MODEL | high-dose chemotherapy with autologous peripheral-blood stem cell support | The class a first pass would have dropped. High-dose chemotherapy with autologous stem-cell support has a documented recurrence-free survival benefit across 15 randomised trials in the counterpart human disease, most plausible in exactly the receptor-negative subgroup that three-quarters of these canine tumours fall into, and the procedure itself is performed in dogs with a measured in-hospital death rate of 4 in 39. Both halves are therefore numbers, and the gates decide it. |
 | vaccine or other active immunotherapy | IN THE MODEL | autologous tumour-extract vaccine adjuvanted with interleukin-2 and GM-CSF genes | Two cohorts of dogs with this disease, both showing a survival difference against controls, and the only measured shrinkage on this line. |
+| innate phagocytosis (do-not-eat-me blockade) | IN THE MODEL | engineered high-affinity SIRP-alpha blocking canine CD47 | In the model, as its own class rather than inside the checkpoint one. The separation is not cosmetic: a class is what decides which escapes defeat an agent, and this agent's effector is a MACROPHAGE, which does not read the thing the T-cell escapes remove. Inside the checkpoint class it was defeated by the escapes that stop a T cell, while its own record claimed exemption from exactly those -- and the exemption field is inert at scoring, so the code contradicted the record. NOTHING NUMERICAL MOVES, because the agent carries no kill term; what changes is that the record and the code now say the same thing. |
 | checkpoint or cytokine agent | IN THE MODEL | caninised anti-PD-L1 antibody | A caninised antibody with a measured survival effect in dogs in another tumour, and the target measured present in this one. |
 | oncolytic virus | NOT YET ASSESSED | -- | Not excluded. Oncolytic viruses have been given to dogs with other tumours, so the modality exists in this species; nothing has been given for this disease and no replication or kill figure for this tumour exists, so an agent would have no rate to carry. **What would change it:** A canine trial in any solid tumour reporting a response rate would make it a near-future agent by outcome calibration, as the neighbouring line did with its own virus. |
 | anti-angiogenic or COX-2 inhibitor | IN THE MODEL | firocoxib, toceranib phosphate | COX-2 is expressed in 46 of 46 of these carcinomas and a high score halves survival; a COX-2 inhibitor is the only drug in this disease with two independent canine trials pointing the same way. |
 | bone-directed agent | IN THE MODEL | zoledronate | The bone route kills by skeletal event in 83% of affected dogs, and the one class that acts there has an 18,766-woman measurement whose benefiting subgroup is the hormonal state this patient is in. |
 | local or regional delivery | IN THE MODEL | suicide-gene and interferon-beta lipoplexes into the tumour bed | The operated field is the one site where a local route is mechanically available, and the depot that fills it has been given to 36 dogs with this disease with no event above grade 1. |
 
-Counted by the code, not by hand: 15 classes, 10 in the model, 1 excluded with a reason, 4 not yet assessed, 13 agents, 10 exists today, 3 near future, 0 theoretical.
+Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a reason, 4 not yet assessed, 13 agents, 10 exists today, 3 near future, 0 theoretical.
 
 | agent | class | tier | what it is | runs for | kill read as |
 |---|---|---|---|---|---|
@@ -581,7 +582,7 @@ Counted by the code, not by hand: 15 classes, 10 in the model, 1 excluded with a
 | suicide-gene and interferon-beta lipoplexes into the tumour bed | local or regional delivery | exists today | Lipoplexes carrying herpes thymidine kinase and canine interferon-beta injected into the bed at about 0.1 mg of DNA per square centimetre of margin immediately after the operation, with ganciclovir after it. Given to 36 dogs with this disease. | 1 d | a single log-kill paid once |
 | autologous tumour-extract vaccine adjuvanted with interleukin-2 and GM-CSF genes | vaccine or other active immunotherapy | exists today | Formalin-fixed autologous tumour extract with cytokine-gene lipoplexes, five weekly doses then tapering to every six months; given to 36 dogs with this disease, every adverse event grade 1 or less. | 540 d | kappa |
 | caninised anti-PD-L1 antibody | checkpoint or cytokine agent | near future | A caninised monoclonal antibody against PD-L1, given to 29 dogs with metastatic melanoma in Japan; PD-L1 is present in canine mammary carcinoma. | 90 d | kappa |
-| engineered high-affinity SIRP-alpha blocking canine CD47 | checkpoint or cytokine agent | near future | The canine CD47/SIRP-alpha axis was shown to be conserved biochemically and functionally; engineered high-affinity SIRP-alpha variants antagonise canine CD47 and drive phagocytosis of canine cancer cells in vitro. As Fc fusions they were single-agent active in mice carrying canine lymphoma, and curative in 100% of those mice when combined with a canine antibody against CD20. | 90 d | carries no kill in the computed model |
+| engineered high-affinity SIRP-alpha blocking canine CD47 | innate phagocytosis (do-not-eat-me blockade) | near future | The canine CD47/SIRP-alpha axis was shown to be conserved biochemically and functionally; engineered high-affinity SIRP-alpha variants antagonise canine CD47 and drive phagocytosis of canine cancer cells in vitro. As Fc fusions they were single-agent active in mice carrying canine lymphoma, and curative in 100% of those mice when combined with a canine antibody against CD20. | 90 d | carries no kill in the computed model |
 | high-dose chemotherapy with autologous peripheral-blood stem cell support | stem-cell or marrow transplant | near future | Apheresis of CD34+ cells after high-dose cyclophosphamide and G-CSF, then myeloablative treatment and reinfusion. Performed in 39 dogs with lymphoma at a veterinary teaching hospital, so the procedure exists in this species. | 30 d | hazard ratio for recurrence |
 <!-- END GENERATED: catalogue -->
 
@@ -681,17 +682,17 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | route-by-site cells | 695 |
 | cells open | 695 |
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
-| toxicity budget | 0.12 of 0.33 on the skin and the wound, passes: True |
+| toxicity budget | 0.14 of 0.33 on the skin and the wound, passes: True |
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0009 |
 | kill the arithmetic needs | 1.21 times the growth rate, sustained |
-| kill the catalogue delivers | 0.43 |
-| shortfall | 0.78 |
+| kill the catalogue delivers | 0.48 |
+| shortfall | 0.73 |
 
 What is open, with the code path that would change it:
 
 | what | state | why | which code path would change |
 |---|---|---|---|
-| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.43. The shortfall is 0.78, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.73, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
 | an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
 | a single-agent kill rate for CD47 blockade in a dog | NO RATE IN ANY DOG | The agent is in the catalogue and its target escape is now enumerated (C7), but its only quantified result is a COMBINATION in mice carrying canine lymphoma cells, and the partner is an antibody against CD20, a lineage antigen a mammary carcinoma does not carry. Asserting a single-agent rate would transfer the partner's contribution too. The requirement is reported instead: it would have to add 0.82 on its own, about 1.6 times everything else in the catalogue combined, and the whole-course budget allows it at 0.8 of dose, so about 1.03 at full dose. Not impossible; entirely unmeasured. | mammary_closure.what_the_innate_arm_would_have_to_deliver() would be replaced by a kill_key on mammary_catalogue.agent('cd47_blockade'). |
 | CD47 on the surface of THIS tumour's cells | MEASURED ON THE WRONG CELL | The one canine mammary CD47 measurement is in the circulating MONOCYTES of tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding behind it. The escape is carried as EXPECTED on the conserved mechanism, with its prevalence named as unmeasured rather than assumed. The proxy is a CD47 immunostain of canine mammary carcinoma tissue. | the basis of mammary_escapes.route('C7') would move from EXPECTED to SHOWN IN DOGS, and the agent would gain a prevalence to be scaled by. |
@@ -1378,3 +1379,64 @@ value: all of them. That is the next thing to fix, and the two tests stand faili
 argument about the **evidence type, not about the drugs**. An agent whose published result is a
 survival time is not thereby shown to be useless; it is *unquantifiable for closure*, which is a
 different claim. The record should not read as though delay-reported agents have been ruled out.
+
+## Entry 12 — the compounding fault was systemic, the budget never constrained the drugs, and an agent was in the wrong class (2026-12-31)
+
+**Three more, and the first undoes a claim this line made for ten entries.**
+
+**1. The compounding fault was systemic, and I had fixed one instance of it as a one-off.** Entry 8
+found a year-long COX-2 withdrawal rate being raised to the thirteenth power and repaired that row.
+A sibling line found the same fault in 13 of its 16 harm-bearing agents, so it was re-run here as an
+assertion on *every* row rather than a repair of one. **Three more were wrong, including the two
+largest in the recorded programme.** The giveaway is in the denominator: "share of **dogs** with a
+grade 3 event" in a 15-dog trial is a whole-course figure, and the engine was compounding the
+vaccine's over nineteen cycles and the kinase inhibitor's over thirteen.
+
+**With every row declaring the exposure its figure covers, the toxicity budget does not constrain
+the drug doses at all.** The binding organ is **skin and the wound at 0.139**, which the *operation*
+charges, and it is the same at full dose as at three quarters and a half. So the two dose fractions
+this line reported throughout — described in entry 8 as "now a stated choice" — **were an artefact
+from start to finish**, and the programme now runs every member at full dose. This is the one
+correction on this line that runs in the programme's favour and it runs a long way: it removes the
+budget as an explanation for anything. The delivered kill rises from 0.430 to **0.480**, against a
+requirement of **4.642** in the strata where an adjuvant programme is actually given. Finding this
+out cost the line its best remaining excuse for the shortfall.
+
+An intermediate version of the guard inferred the unit from the row's wording and had to be
+discarded: it demanded a period from a genuinely per-cycle row. **A text search is not a unit**, and
+every harm row now states its own explicitly, with 28 days meaning "per cycle, deliberately".
+
+**2. An agent was in the wrong class, and a class is what decides which escapes defeat an agent.**
+The sibling finding was a route closed by an agent whose mechanism the escape itself disables — a
+checkpoint antibody acting through T cells, against the escapes defined by losing what a T cell can
+read. The inverse was live here. The CD47 agent, whose entire structural claim is that its effector
+is a **macrophage**, sat in the "checkpoint or cytokine agent" class, so it inherited the defeats
+written for a T-cell drug and was stopped by two escapes its effector does not read — while its own
+record claimed exemption from exactly those, and the exemption field is inert at scoring, so **the
+code won and contradicted the record.** Innate phagocytosis is now a class of its own, the
+sixteenth. Nothing numerical moves, because the agent carries no kill term; what changes is that the
+record and the code say the same thing. `mechanism_pairing_audit()` returns empty and a test keeps
+it that way.
+
+**Its first version returned three false positives**, all on the dormancy route, because it matched
+on text and that route mentions marrow and antigen in passing while its actual mechanism is *not
+dividing* — and a dormant cell really does defeat radiation and a cytotoxic, so the pairing it
+flagged was correct and the audit was wrong. It keys on the route's family now. That is the fourth
+place in two entries where inferring a mechanism from words produced a wrong answer.
+
+**3. What "disease-free" means, which explains this line's two columns better than either did.**
+Carried from the bladder line and it belongs in the report, not just here: the smallest deposit those
+studies can detect still holds millions of cells, so a published complete remission or disease-free
+interval means **too small to find, not gone**. That is why a dog can be recorded free of disease at
+a site whose burden curve says it was never cleared, and **both records can be honest**. It converts
+this line's 621-against-0 split from an anomaly into a measurement of a detection limit. It also
+constrains the cure-fraction work: a real cure fraction is dogs in whom nothing was left, which is a
+different quantity from dogs recorded disease-free.
+
+### Where the line stands
+
+Toxicity passes with the binding organ at 0.139, charged by the operation. Every agent at full dose.
+The catalogue delivers 0.480. The requirement is 4.642 in stages 0 and I, 3.498 in II, 1.736 in IIIA
+and 1.212 in IIIB — so the programme is **9.7 times too weak where an adjuvant programme is given**,
+and 2.5 times too weak in the one stratum whose growth rate the old single figure came from. All 695
+cells open. Two calibration tests still fail, with the per-site seeding named as the cause.

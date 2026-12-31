@@ -100,7 +100,9 @@ def test_a_transfer_must_state_its_direction_and_a_harm_its_event_kind():
     _input(grade=ev.TRANSFERRED, direction="lower in an operable dog").validate()
     with pytest.raises(ev.SubjectMismatch):
         _input(role=ev.HARM).validate()
-    _input(role=ev.HARM, event_kind=ev.SERIOUS).validate()
+    with pytest.raises(ValueError, match="DECLARE the exposure"):
+        _input(role=ev.HARM, event_kind=ev.SERIOUS).validate()
+    _input(role=ev.HARM, event_kind=ev.SERIOUS, period_days=28).validate()
     with pytest.raises(ev.SubjectMismatch):
         _input(grade=ev.ASSUMED, sources=()).validate()
     with pytest.raises(ev.SubjectMismatch):

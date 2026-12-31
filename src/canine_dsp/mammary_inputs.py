@@ -615,7 +615,7 @@ LEDGER.add(
           ),
     Input("harm.anaesthetic_death_early_stage", "share of anaesthetic episodes followed by an "
           "anaesthetic-related death within 48 hours, in a dog well enough to be ASA 1-2",
-          HARM, MEASURED_OTHER_DOGS, ("brodbelt2008",), "range", (0.0004, 0.0007),
+          HARM, MEASURED_OTHER_DOGS, ("brodbelt2008",), "range", (0.0004, 0.0007), period_days=1,
           event_kind=DEATH, about="any surgical procedure",
           direction="The published healthy-dog band, 0.05% (95% CI 0.04-0.07). A dog with an "
                     "operable mammary mass, no distant disease and no other illness is ASA 1-2 on "
@@ -624,7 +624,7 @@ LEDGER.add(
           ),
     Input("harm.anaesthetic_death_late_stage", "share of anaesthetic episodes followed by an "
           "anaesthetic-related death within 48 hours, in a dog sick enough to be ASA 3-5",
-          HARM, MEASURED_OTHER_DOGS, ("brodbelt2008",), "range", (0.0107, 0.0160),
+          HARM, MEASURED_OTHER_DOGS, ("brodbelt2008",), "range", (0.0107, 0.0160), period_days=1,
           event_kind=DEATH, about="any surgical procedure",
           direction="The published sick-dog band, 1.33% (95% CI 1.07-1.60). Carried for stage "
                     "IIIB, whose dogs have extensive, often ulcerated local disease and 68% "
@@ -634,7 +634,7 @@ LEDGER.add(
           ),
     Input("harm.anaesthetic_death_per_episode", "share of anaesthetic episodes followed by an "
           "anaesthetic-related death within 48 hours, for this patient",
-          HARM, DERIVED, ("brodbelt2008", "brodbelt2008b"), "range", (0.0005, 0.0017),
+          HARM, DERIVED, ("brodbelt2008", "brodbelt2008b"), "range", (0.0005, 0.0017), period_days=1,
           event_kind=DEATH,
           derivation="CEPSAF, 98,036 anaesthetised dogs: 0.05% in healthy dogs of physical "
                      "status 1-2 (1 in 1,849; 0.04-0.07%) and 0.17% over all dogs (1 in 601; "
@@ -649,14 +649,14 @@ LEDGER.add(
                "patient arrives with an intracranial mass or a bleeding spleen does not. The "
                "figure is per EPISODE, so a programme with four operations pays it four times."),
     Input("harm.operative_death", "share of mammary operations followed by a death around the "
-          "time of surgery", HARM, MEASURED, ("kim2024",), "count", (0, 95), event_kind=DEATH,
+          "time of surgery", HARM, MEASURED, ("kim2024",), "count", (0, 95), period_days=1, event_kind=DEATH,
           note="Zero of 95. The Jeffreys posterior still charges about 0.5%, which is the right "
                "treatment of a zero numerator over a small denominator."),
     Input("harm.wound_complication", "share of mammary operations followed by a wound infection",
-          HARM, MEASURED, ("kim2024",), "count", (12, 95), event_kind=SERIOUS),
+          HARM, MEASURED, ("kim2024",), "count", (12, 95), period_days=1, event_kind=SERIOUS),
     Input("harm.cytotoxic_marrow_per_cycle", "share of dogs with a dose-limiting marrow event per "
           "cycle of a cytotoxic at its maximum tolerated dose", HARM, CLASS_ASSUMPTION, (),
-          "count", (1, 6), event_kind=SERIOUS,
+          "count", (1, 6), period_days=28, event_kind=SERIOUS,
           direction="The class at its maximum tolerated dose. A 3+3 design declares the dose "
                     "tolerated when one of six dogs has a dose-limiting event, so one of six is "
                     "what 'tolerated' means, and the Jeffreys posterior over it is the honest "
@@ -667,13 +667,13 @@ LEDGER.add(
                "an agent whose own event rate in this disease is not published."),
     Input("harm.cytotoxic_gut_per_cycle", "share of dogs with a dose-limiting gut event per cycle "
           "of a cytotoxic at its maximum tolerated dose", HARM, CLASS_ASSUMPTION,
-          ("wouda2018",), "count", (1, 6), event_kind=SERIOUS,
+          ("wouda2018",), "count", (1, 6), period_days=28, event_kind=SERIOUS,
           direction="As above; gastrointestinal events were the other dose-limiting category in "
                     "the canine phase I design, so the class charge is carried on both organs "
                     "rather than concentrated on one."),
     Input("harm.anthracycline_platinum_hospitalisation", "share of dogs hospitalised for toxicity "
           "on an accelerated doxorubicin and carboplatin protocol", HARM, MEASURED_OTHER_DOGS,
-          ("frimberger2016",), "count", (2, 38), event_kind=SERIOUS,
+          ("frimberger2016",), "count", (2, 38), period_days=140, event_kind=SERIOUS,
           direction="Measured in 38 dogs with osteosarcoma, not with this disease. The protocol "
                     "is more intense than an adjuvant mammary protocol would be, so as a charge "
                     "for a mammary programme it errs high; the ledger inflates a transferred "
@@ -693,7 +693,7 @@ LEDGER.add(
                     "already under insult, so the rate here is more likely a floor than a "
                     "ceiling, and the ledger inflates it."),
     Input("harm.piroxicam_death", "treatment deaths among dogs given piroxicam after surgery for "
-          "this disease", HARM, MEASURED, ("lavalle2012",), "count", (1, 5), event_kind=DEATH,
+          "this disease", HARM, MEASURED, ("lavalle2012",), "count", (1, 5), period_days=180, event_kind=DEATH,
           note="One of five, acute haemorrhagic gastroenteritis, attributed by the authors to the "
                "drug. THIS NUMBER MAY NOT BE MOVED TO FIROCOXIB. Piroxicam inhibits COX-1 as "
                "well as COX-2 and COX-1 inhibition is the mechanism of gastrointestinal "
@@ -701,7 +701,7 @@ LEDGER.add(
                "dogs on firocoxib for six months had no side effects at all. The comparison is "
                "the reason the catalogue carries firocoxib and not piroxicam."),
     Input("harm.toceranib_serious", "share of dogs with a grade 3 or 4 adverse event on adjuvant "
-          "toceranib", HARM, MEASURED_OTHER_DOGS, ("yamazaki2020",), "count", (5, 42),
+          "toceranib", HARM, MEASURED_OTHER_DOGS, ("yamazaki2020",), "count", (5, 42), period_days=180,
           event_kind=SERIOUS,
           direction="Measured in a randomised adjuvant trial in dogs with solid tumours that "
                     "included no mammary cases; the dose and schedule are the ones a mammary "
@@ -709,12 +709,12 @@ LEDGER.add(
                     "tumour, and the direction is neutral to unfavourable. 18 of 42 dogs had an "
                     "event of any grade and none was grade 5."),
     Input("harm.lapatinib_serious", "share of dogs with a grade 3 adverse event on lapatinib",
-          HARM, MEASURED, ("kim2026lapatinib",), "count", (1, 15), event_kind=SERIOUS,
+          HARM, MEASURED, ("kim2026lapatinib",), "count", (1, 15), period_days=365, event_kind=SERIOUS,
           about=METASTATIC,
           note="One raised ALT of 15 dogs; 9 of 15 had an event of any grade, predominantly "
                "grade 1-2. The cohort is stage IV-V, i.e. sicker than this line's patient."),
     Input("harm.zoledronate_kidney_serious", "share of dogs that stopped zoledronate for "
-          "azotaemia", HARM, MEASURED_OTHER_DOGS, ("vidal2021",), "count", (2, 44),
+          "azotaemia", HARM, MEASURED_OTHER_DOGS, ("vidal2021",), "count", (2, 44), period_days=180,
           event_kind=SERIOUS,
           direction="Measured in 44 dogs given zoledronate for bone disease of other kinds. "
                     "Acute kidney injury of any grade occurred in 6 of 44 and was mostly mild to "
@@ -722,20 +722,20 @@ LEDGER.add(
                     "better kidneys, so this errs high."),
     Input("harm.checkpoint_any_grade", "share of dogs with a treatment-related adverse event of "
           "any grade on a caninised checkpoint antibody", HARM, MEASURED_OTHER_DOGS,
-          ("maekawa2021",), "count", (15, 29), event_kind=ANY_GRADE,
+          ("maekawa2021",), "count", (15, 29), period_days=90, event_kind=ANY_GRADE,
           direction="Measured in 29 dogs with metastatic melanoma. Immune-related toxicity "
                     "depends on the host and the dose rather than on which tumour is being "
                     "treated, so the transfer to another tumour in the same species is close; "
                     "the ledger still inflates it."),
     Input("harm.vaccine_in_the_bed_serious", "share of dogs with a grade 2 or worse event under "
           "lipoplex gene transfer into the tumour bed and the vaccine that follows it",
-          HARM, MEASURED, ("finocchiaro2018",), "count", (0, 36), event_kind=SERIOUS,
+          HARM, MEASURED, ("finocchiaro2018",), "count", (0, 36), period_days=540, event_kind=SERIOUS,
           note="Every adverse event in the trial was grade 1 or less: induration at the vaccine "
                "site in 2 of 36 and reduced activity in 5 of 36, no treatment death. The zero "
                "numerator over 36 dogs still carries a Jeffreys charge of about 1.4%, which is "
                "what keeps this from reading as a free treatment."),
     Input("harm.radiation_field_serious", "share of dogs with a grade 3 or worse event in the "
-          "irradiated field", HARM, CLASS_ASSUMPTION, ("rossi2018",), "count", (1, 6),
+          "irradiated field", HARM, CLASS_ASSUMPTION, ("rossi2018",), "count", (1, 6), period_days=21,
           event_kind=SERIOUS,
           direction="No per-dog rate for chest-wall radiation in this disease was found, so the "
                     "class at its tolerated dose is charged, on the skin and the lung of the "
@@ -867,7 +867,7 @@ LEDGER.add(
 # =================================================================================================
 LEDGER.add(
     Input("harm.transplant_death", "share of dogs that died of the transplant itself",
-          HARM, MEASURED_OTHER_DOGS, ("willcox2012", "warry2014"), "count", (4, 39),
+          HARM, MEASURED_OTHER_DOGS, ("willcox2012", "warry2014"), "count", (4, 39), period_days=30,
           event_kind=DEATH,
           direction="Measured in dogs, in the two published canine autologous peripheral-blood "
                     "transplant series: 2 of 24 with B-cell lymphoma and 2 of 15 with T-cell "
@@ -1007,7 +1007,7 @@ LEDGER.add(
 LEDGER.add(Input(
     "harm.cd47_blockade_anaemia",
     "share of dogs with a serious drop in red cells per 28-day cycle of CD47 blockade",
-    HARM, CLASS_ASSUMPTION, ("weiskopf2016",), "count", (1, 6), event_kind=SERIOUS,
+    HARM, CLASS_ASSUMPTION, ("weiskopf2016",), "count", (1, 6), period_days=28, event_kind=SERIOUS,
     about=THIS_DISEASE,
     direction="CD47 is carried by the dog's own RED CELLS as well as by tumour cells, so blocking "
               "it costs red cells by the drug's own mechanism and not as an off-target surprise. "
