@@ -454,7 +454,15 @@ def distant_credit_span(agent: "Agent") -> tuple[float, float]:  # noqa: C901
     if agent.measured_at is MeasuredAt.MEASURABLE_DISTANT_DISEASE:
         return (1.0, 1.0)
     if agent.measured_at is MeasuredAt.LOCOREGIONAL_AFTER_EXCISION:
-        return (0.6, 1.0)
+        # FULL CREDIT, and a discount here would DOUBLE-CHARGE. The depth was calibrated at the
+        # whole-dog level against an arm whose failure mode IS distant disease, so whatever the agent
+        # fails to do at a lung deposit is already inside the survival figure it was derived from.
+        # Discounting it again charges the same shortfall twice. What stays uncertain is the
+        # endpoint's COMPOSITION, not its credit: a disease-free interval after excision counts local
+        # recurrence too, about 39 of 139 events in a radiation cohort (PMID 12564733), and that is
+        # named in `endpoint_composition` rather than folded into a discount, because folding it in
+        # would make a known mixture look like an unknown effect size.
+        return (1.0, 1.0)
     if agent.measured_at is MeasuredAt.NOT_A_TUMOUR_ENDPOINT:
         return (0.0, 0.0)
     return (0.25, 1.0)
@@ -481,7 +489,16 @@ def the_vaccine_is_the_sharpest_case() -> dict[str, object]:
         "credit_span": distant_credit_span(AGENT_BY_KEY["cspg4_electrovaccination"]),
         "why_not_a_hard_discount": (
             "After a complete excision the primary is not there to recur, so the interval is counting "
-            "the distant and nodal failure this disease is lost to."),
+            "the distant and nodal failure this disease is lost to. A DISCOUNT HERE WOULD CHARGE THE "
+            "SAME SHORTFALL TWICE: whatever the vaccine fails to do at a lung deposit is already "
+            "inside the survival figure its kill was derived from."),
+        "endpoint_composition": (
+            "What stays uncertain is the mixture, not the credit. A disease-free interval after "
+            "excision counts local recurrence as well as distant: 39 of 139 dogs in a radiation "
+            "cohort recurred locally (PMID 12564733), so roughly a quarter to a third of the events "
+            "behind the ratio are local. That is a known composition and is reported as one. Folding "
+            "it into a discount would make it look like an unknown effect size, which is the error "
+            "this field was built to stop."),
         "what_it_does_lose": "the rate reading of its time ratio, because the course stops at two years",
         "the_agents_that_lose_most_instead": [
             a.key for a in all_agents() if a.measured_at is MeasuredAt.PRIMARY_LESION],

@@ -77,7 +77,8 @@ class Per(str, Enum):
     ANAESTHETIC = "per anaesthetic episode"
     RADIATION_COURSE = "per radiotherapy course"
     CYCLE = "per 28-day drug cycle"
-    COURSE = "per treatment course of this agent"
+    COURSE = ("per treatment course of this agent: ALREADY THE WHOLE-COURSE RATE, so it is applied "
+              "ONCE and never multiplied by a cycle count")
     SESSION = "per local-treatment session"
 
 
@@ -472,6 +473,29 @@ def draw_jointly(rng: np.random.Generator, n: int) -> dict[str, np.ndarray]:
     }
 
 
+def repetitions(charge: Charge, given: Given) -> float:
+    """How many times a charge's rate is incurred, which is NOT always the programme's count.
+
+    CORRECTION, 2026-12-31. This function exists because the loop below multiplied EVERY charge by
+    the programme's count, including the whole-course ones. A `Per.COURSE` rate is already the rate
+    over the entire course of that agent, so multiplying it by four cycles charges the same events
+    four times. The mast cell line found the same fault and measured what it costs: a 3.9% rate
+    compounded into 22.4% and failed every programme it touched.
+
+    It is load-bearing here. Carboplatin's marrow charge is the grade 3-4 neutropenia counted over a
+    whole concurrent course of chemotherapy and radiation (Hume 2009, PMID 19175716, 12 of 58 dogs),
+    and the programme gives four cycles, so the uncorrected loop charged it four times over. That is
+    why this line's first gate run reported marrow load 0.84 at the trial's own dose; the true figure
+    is a quarter of it, and WHICH ORGAN BINDS CHANGES as a result.
+
+    A `Per.CYCLE` rate is per cycle and does scale. So do operations, anaesthetic episodes and local
+    sessions, each of which is a fresh exposure with its own chance of the event.
+    """
+    if charge.per is Per.COURSE:
+        return 1.0 if given.count > 0 else 0.0
+    return given.count
+
+
 def organ_loads(programme: Programme, rng: np.random.Generator, n: int = 100_000,
                 shared: dict[str, np.ndarray] | None = None) -> dict[Organ, np.ndarray]:
     """Whole-course load per organ, in budget units, as draws."""
@@ -486,7 +510,7 @@ def organ_loads(programme: Programme, rng: np.random.Generator, n: int = 100_000
                 p = _probit_dose_reduction(rng, n, p, g.dose_fraction / c.anchor_dose_fraction)
             if c.multiplied_by_bone_involvement > 1.0:
                 p = np.clip(p * shared["jaw_harm_multiple"], 0.0, 1 - 1e-9)
-            out[c.organ] = out[c.organ] + load(np.clip(p, 0.0, 1 - 1e-9)) * g.count
+            out[c.organ] = out[c.organ] + load(np.clip(p, 0.0, 1 - 1e-9)) * repetitions(c, g)
     if programme.anaesthetics:
         for c in charges_for("anaesthesia"):
             p = np.clip(c.rate.draw(rng, n), 0.0, 1 - 1e-9)
