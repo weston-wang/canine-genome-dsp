@@ -74,6 +74,10 @@ class Disease(Enum):
     CANINE_LYMPHOMA = "canine multicentric lymphoma"
     CANINE_LYMPHOMA_B = "canine B-cell lymphoma (DLBCL-like)"
     CANINE_LYMPHOMA_T = "canine T-cell lymphoma"
+    # Added on the Mast cell branch (additive, same rule as the three lines above).
+    MAST_CELL_SKIN = "mast cell disease arising in the skin (dermal or subcutaneous primary)"
+    MAST_CELL_OTHER_FORM = "mast cell disease in another form (visceral primary, another species, a cell line)"
+    ANY_TUMOUR = "tumour-bearing, any tumour type"
     HEALTHY = "healthy / normal tissue"
     NONE = "not disease-specific"
 
@@ -92,6 +96,17 @@ class Quantity(Enum):
     DOSE_MG_PER_KG = "dose (mg/kg)"
     DOSE_MG_PER_M2 = "dose (mg/m2)"
     FRACTION_OF_CASES = "fraction of cases"
+    # Added on the Mast cell branch (additive).
+    RESPONSE_FRACTION = "fraction of treated subjects responding"
+    EVENT_FRACTION = "fraction of subjects with the event"
+    SURVIVAL_FRACTION = "fraction alive at a stated time"
+    LOG10_CELLS = "log10 cells"
+    LOG10_KILL = "log10 cell kill"
+    DAYS = "days"
+    CONCENTRATION_NG_ML = "concentration (ng/mL)"
+    COUNT_PER_FIELD = "count per stated microscopic field"
+    RATIO = "dimensionless ratio"
+    GRAY = "radiation dose (Gy)"
 
 
 class BarrierState(Enum):
