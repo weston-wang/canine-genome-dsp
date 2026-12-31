@@ -44,12 +44,6 @@ _FAILING: dict[str, tuple[str, str, str]] = {
         "a measured concentration in one of those three compartments, for any agent on any axis "
         "the sleeping-cell route does not defeat. Until then these sites carry a mark that is "
         "neither closed nor open, and the line says so rather than scoring them."),
-    "DIFFERENTIATION": (
-        "not yet assessed",
-        "No differentiating agent has been tested in this tumour in any species that the search "
-        "found, so the kill-mechanism audit has a mechanism with no agent and no route. Listed "
-        "because the audit found it, not because it is promising.",
-        "any test of a differentiating agent in this tumour."),
     "NO PROGRAMME IN THE CATALOGUE SURVIVES TEN YEARS": (
         "a verdict, not a missing number",
         "Every agent with measurable exposure breaks the one-in-three organ budget somewhere "
@@ -58,10 +52,20 @@ _FAILING: dict[str, tuple[str, str, str]] = {
         "nothing: it is the reason the path has to clear and STOP rather than hold, and it is a "
         "result of the line rather than a gap in it."),
     "NO PROGRAMME IN THE CATALOGUE CLEARS WHAT EARLY DETECTION LEAVES": (
-        "a verdict, not a missing number, and it is THE answer to the ten-year question",
+        "a verdict, not a missing number, and it is THE answer to the ten-year question -- stated "
+        "as the CONDITION and not as either tail, per B.13",
+        "NO DRUG-SIZED KILL CLEARS, AT ANY POINT OF ITS OWN SPREAD -- that is the part of this "
+        "verdict that holds unconditionally. RADIATION CLEARS CONDITIONALLY, and the condition is a "
+        "cut on the dog: a definitive course clears the primary in any dog whose tumour halves at "
+        "or below 2.29 Gy, 53% of the measured spread, and a distant deposit at 2.8 Gy, 62%. The "
+        "earlier wording of this entry read the same measured input at its FIFTH PERCENTILE and "
+        "said nothing clears, which states a one-in-twenty dog as the answer; two code paths were "
+        "reading one input at different points and reporting opposite verdicts. "
         "The screened cohort's tumour is 1.1 cm3 at detection, which at 1e8 to 1e9 cells per cm3 "
-        "is 8.0 to 9.0 log10 of cells. Across 4,500 programmes, the most any of them removes "
-        "inside the days its agents can be given is 1.8 log10. The model is CALIBRATED by that "
+        "is 8.0 to 9.0 log10 of cells, and a deposit too small to see on staging is 6.2 to 7.2. "
+        "Across 4,500 programmes, the most any of them removes with drugs alone "
+        "inside the days its agents can be given is 1.8 log10, 2.3 with the arrest agent. "
+        "The model is CALIBRATED by that "
         "same arithmetic: a complete remission in this disease is about 1.4 log10, because the "
         "smallest mass these trials measure is 0.04 cm3, and 13 of 21 dogs on electrochemotherapy "
         "had one. So the model reproduces the remissions the record reports and says they stop six "
@@ -79,6 +83,19 @@ _FAILING: dict[str, tuple[str, str, str]] = {
 # "has never been measured in this tumour" or "rests on a transfer rather than an effect size".
 # ---------------------------------------------------------------------------------------------
 _PASSING: dict[str, tuple[str, str]] = {
+    "DIFFERENTIATION": (
+        "DERIVED",
+        "ASSESSED, and it may never be re-raised as 'no differentiating agent has been tested'. "
+        "Searching the concept finds nothing, which is why it sat open; searching its MEASURABLE "
+        "PROXY under rule 14 finds it already in the catalogue. The proxy for differentiation -- "
+        "cells leaving the dividing pool without dying -- is growth arrest without shrinkage, and "
+        "two arms have exactly that shape: stable disease in 30 of 37 dogs with a median survival "
+        "of 149 days, which fits as 88% of the growth rate removed, and metronomic chlorambucil at "
+        "52%. Read as a KILL it comes out negative and is floored at zero, because a kill is a "
+        "difference from a comparator that shrinks. Carried as a fraction of growth removed, never "
+        "summed with a kill, it takes the verdict from 236 to 438 of 442 at winner-takes-all. It "
+        "contributes nothing to clearance and cannot, by mechanism: multiplying a rate never drives "
+        "it below zero. See B.12 and kinetics.arrest_not_kill."),
     "THE GROWTH RATE OF THIS TUMOUR": (
         "DERIVED",
         "Not typed in anywhere. Fitted from the progression counts of the cisplatin-alone arms (13 "
