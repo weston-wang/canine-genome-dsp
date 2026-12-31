@@ -392,3 +392,49 @@ THE_CAP_IS_THE_ONE_WES_SET = {
         "that stays live for the 240-schedule search, and as generous relative to the "
         "class-at-MTD anchor of 0.25 that replaced it elsewhere."),
 }
+
+
+# ---------------------------------------------------------------------------
+# 9. zero-event mortality rows: the rule is already implemented, and the
+#    specific criticism of this line does not hold
+# ---------------------------------------------------------------------------
+
+ZERO_EVENT_ROWS_ARE_ALREADY_DISTRIBUTIONS = {
+    "the_relay": "a cohort with no events does not score zero, it scores the statistical ceiling its "
+                 "size allows; and '0 deaths in 21 dogs is doing real work in your early-curve fix "
+                 "-- 21 dogs with no deaths bounds the risk at about 14 per cent, not at zero, and "
+                 "your 4.3 per cent is a pooled figure rather than that ceiling'.",
+    "the_general_form_is_right_and_was_already_in_force_here": (
+        "`_rate_draws` returns `rng.beta(deaths + 1, n - deaths + 1)` for every counted row, so no "
+        "mortality row is a point estimate and no zero-event row enters at zero. The whole "
+        "distribution, ceiling included, is in every draw of the mortality term -- which is Wes's "
+        "standing rule for a bounded unknown rather than a substitution of one number for another."),
+    "but_three_of_the_specifics_do_not_hold": {
+        "there is no 0-of-21 row": "the two zero-event rows are 0 of 23 (targeted toxin) and 0 of "
+                                   "16 (macrophage activator).",
+        "4.3 per cent is not a pooled figure": "it is approximately the posterior MEAN of a "
+                                               "zero-event row -- Beta(1, 24) has mean 0.0400 -- so "
+                                               "the figure the relay reads as pooled is the output "
+                                               "of exactly the treatment it prescribes.",
+        "the heart-sac row is not a zero-event row": "pericardectomy with right-auricular resection "
+                                                     "carries 3 deaths in 23 dogs, posterior mean "
+                                                     "0.1598, so it is charged ABOVE the 13 to 15 "
+                                                     "per cent quoted elsewhere, not below it.",
+    },
+    "the_posteriors_against_their_own_ceilings": {
+        "targeted toxin, 0 of 23": {"posterior_mean": 0.0400, "posterior_95th": 0.1175,
+                                    "rule_of_three": 0.1304},
+        "macrophage activator, 0 of 16": {"posterior_mean": 0.0555, "posterior_95th": 0.1616,
+                                          "rule_of_three": 0.1875},
+    },
+    "the_one_real_residual_and_it_is_small": (
+        "the uniform prior pulls the upper tail in slightly, so each posterior's 95th percentile "
+        "sits one to three points BELOW its rule-of-three ceiling (0.1175 against 0.1304; 0.1616 "
+        "against 0.1875). The sweep therefore covers about 90 per cent of the ceiling rather than "
+        "all of it. Reported rather than changed, because moving to a Jeffreys prior would shift "
+        "every mortality figure in the record for a point or two at one tail."),
+    "the_splenectomy_conditioning_the_relay_cites_is_accurate": (
+        "`42.0 * phi / 240.0` with phi ~ U(0.60, 0.95) gives 10.5 to 16.6 per cent, which is the "
+        "upward correction from conditioning on the transfused group, exactly as relayed. That is "
+        "the same move in the same direction as the lymph node line's transplant cohort."),
+}

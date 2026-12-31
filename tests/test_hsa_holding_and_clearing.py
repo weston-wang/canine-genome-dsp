@@ -100,3 +100,22 @@ def test_the_toxicity_cap_is_one_serious_event_in_three_in_every_module():
             f"{module.__name__}.BUDGET is {module.BUDGET}: the project's standing instruction is "
             "one serious event in three, and a looser cap sits under every margin")
     assert C.THE_CAP_IS_THE_ONE_WES_SET["this_line_s_value"] == 0.33
+
+
+def test_no_mortality_row_is_a_point_estimate_and_none_enters_at_zero():
+    import numpy as np
+    from canine_dsp import hsa_net_survival as N
+    rng = np.random.default_rng(3)
+    for row in N.DEATH_RISKS:
+        draws = N._rate_draws(row, rng, 20_000)
+        assert draws.min() >= 0.0
+        assert draws.std() > 0.0, f"{row['agent']} is carried as a point estimate"
+        if row.get("n") == 0 or row.get("deaths") == 0:
+            assert draws.mean() > 0.0, f"{row['agent']} enters at zero"
+
+
+def test_the_zero_event_posteriors_reach_most_of_their_own_ceiling():
+    rows = C.ZERO_EVENT_ROWS_ARE_ALREADY_DISTRIBUTIONS["the_posteriors_against_their_own_ceilings"]
+    for label, r in rows.items():
+        assert r["posterior_mean"] < r["posterior_95th"] < r["rule_of_three"], label
+        assert r["posterior_95th"] / r["rule_of_three"] > 0.85, label

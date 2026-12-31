@@ -4886,3 +4886,34 @@ serious event over the course compared against it rather than rates divided by a
 there is no second place for a more generous value to sit. Pinned by a test. The 0.5 that does appear
 is the top of a sweep over an unmeasured event rate (the lomustine marrow row and the uncounted-row
 sweep), which is a different quantity and already on the record as the retired flat method.
+
+### Zero-event mortality rows, and a latent defect the check found (2026-12-31)
+
+The relayed rule — a cohort with no events scores the ceiling its size allows, not zero — **was
+already in force here**. `_rate_draws` returns `rng.beta(deaths + 1, n - deaths + 1)` for every
+counted row, so no mortality row is a point estimate and no zero-event row enters at zero; the whole
+distribution including its upper tail is in every draw, which is Wes's standing treatment of a
+bounded unknown rather than one number swapped for another.
+
+Three of the specifics do not hold. There is no 0-of-21 row: the two zero-event rows are **0 of 23**
+(targeted toxin, posterior mean 0.0400, 95th percentile 0.1175, rule-of-three 0.1304) and **0 of 16**
+(macrophage activator, 0.0555 / 0.1616 / 0.1875). The 4.3% read as a pooled figure is approximately
+the posterior mean of a zero-event row, i.e. the output of the prescribed treatment. And the heart-sac
+row is not a zero-event row at all — pericardectomy with right-auricular resection carries 3 deaths
+in 23 dogs, posterior mean 0.1598, so it is charged *above* the 13–15% quoted elsewhere. The
+splenectomy figure the relay cites is accurate: `42 * phi / 240` with `phi ~ U(0.60, 0.95)` gives
+10.5–16.6%.
+
+One real residual, small: the uniform prior pulls each upper tail in by one to three points, so a
+posterior's 95th percentile reaches about 90% of its rule-of-three ceiling. Reported, not changed,
+because a Jeffreys prior would move every mortality figure in the record for a point or two at one
+tail.
+
+**The check found a latent defect of its own, and it was mine from hours earlier.** The craniotomy
+row was written with `"n": None` where every other class-anchor row uses `"n": 0`, so it matched
+neither the class-anchor guard in `_rate_draws` nor the test that counts unexposed agents: it fell
+through into the beta call and would have raised had any programme contained it. It is conditional
+and filtered out before that function sees it, so it was latent — the third instance of that shape
+tonight, after the optimiser's unread `success` field and the pairing guard's uncensused-route
+sentinel. The row is corrected and the guard hardened to `if not risk["n"]`, and the unexposed count
+is now 4.

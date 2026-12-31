@@ -23,13 +23,20 @@ def test_the_agents_with_no_dog_exposure_carry_a_number_not_an_unknown():
     # it never had -- it is a credited closer of route 16 at bone and was in neither the programme
     # list nor the exclusion list, so its charge was zero without anyone setting it to zero. The
     # claim this test makes is unchanged: an unexposed agent carries a number, not an unknown.
+    # 2026-12-31, later: was three and is FOUR. The craniotomy row added the same night was
+    # written with n: None instead of n: 0, so it matched neither this test nor the class-anchor
+    # guard in _rate_draws -- it fell through into the beta call and would have raised had any
+    # programme contained it. Latent, found by a test written for another purpose. The row and
+    # the guard are both corrected.
     unexposed = [r for r in ns.DEATH_RISKS if r["n"] == 0]
-    assert len(unexposed) == 3
+    assert len(unexposed) == 4
     for r in unexposed:
         assert "CLASS ASSUMPTION" in (r["citation"] + r["cohort_gap"]).upper(), r["agent"]
         rng = np.random.default_rng(1)
         p = ns._rate_draws(r, rng, 10_000)
-        assert 0.0 < float(np.median(p)) < 0.10
+        # the craniotomy anchor (16 of 125) sits highest because it is a PROCEDURE mortality
+        # rather than a drug's, which is why this bound is 0.20 and not the earlier 0.10
+        assert 0.0 < float(np.median(p)) < 0.20
 
 
 def test_the_splenectomy_rate_is_the_stratum_not_the_cohort_average():

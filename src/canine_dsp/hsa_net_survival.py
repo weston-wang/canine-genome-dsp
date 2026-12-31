@@ -136,7 +136,7 @@ DEATH_RISKS = (
     {"agent": "craniotomy with resection of a solitary intracranial deposit "
               "(conditional, NOT in the programme)",
      "kind": "session", "episodes": 0,
-     "deaths": None, "n": None,
+     "deaths": None, "n": 0,
      "class_anchor": (16, 125),
      "conditional_on": "an operable solitary intracranial deposit, which is a minority of the "
                        "minority with brain disease. Episodes 0 in the recommended programme.",
@@ -159,7 +159,13 @@ def _rate_draws(risk: dict, rng: np.random.Generator, n: int) -> np.ndarray:
         # the stratum the dog is actually in, not the cohort average
         phi = rng.uniform(0.60, 0.95, n)
         return 42.0 * phi / 240.0
-    if risk["n"] == 0:
+    # `not risk["n"]` rather than `== 0`: a class-anchor row written with n: None instead of
+    # n: 0 fell through this guard into the beta call below and raised. LATENT, found 2026-12-31
+    # by a test written for another purpose -- the craniotomy row added hours earlier that night
+    # is conditional, so treatment_mortality filters it out before this function sees it. Third
+    # instance of that shape tonight. The row is corrected too; the guard is hardened so the next
+    # one cannot do it.
+    if not risk["n"]:
         a, b = risk["class_anchor"]
         return rng.beta(a + 1, b - a + 1, n)
     return rng.beta(risk["deaths"] + 1, risk["n"] - risk["deaths"] + 1, n)
