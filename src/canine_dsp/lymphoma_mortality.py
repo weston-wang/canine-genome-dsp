@@ -110,12 +110,32 @@ MORTALITIES = {
     },
 }
 
-#: How many cycles of a per-cycle agent the reported programme gives. Stated rather than assumed, because the whole point of
-#: the per-cycle shape is that the count is a property of the programme and not of the drug.
-CYCLES = {"rabacfosadine": 5, "doxorubicin": 0, "hydroxychloroquine": 1}
+#: THE DOG ARRIVES HAVING ALREADY HAD THE INDUCTION, AND ITS HARM IS CHARGED HERE (section M.74).
+#: Wes (2026-12-31): *"yes this whole thing is meant to be after debulking"*. In this disease the debulking is done by drugs,
+#: so the entry condition is the comparator arm's own inclusion criterion -- in complete remission after one cycle. The
+#: BENEFIT of that cycle is the entry condition and is credited to no agent, but the HARM is part of what the dog is put
+#: through, and the budget is the whole course. Before M.74 the ledger started at the programme and was short by this block.
+#: Read off Table 1 of PMID 37700548 (control arm, doi 10.1111/jvim.16840), weeks 1-4, which is the "1 cycle" of its
+#: inclusion criterion: vincristine 0.7 mg/m2 IV (wk 1), cyclophosphamide 250 mg/m2 PO over 3 days (wk 2), vincristine
+#: (wk 3), DOXORUBICIN 30 mg/m2 IV (wk 4). So the dog has had exactly ONE doxorubicin dose before the programme starts.
+INDUCTION = {
+    "basis": "PMID 37700548 Table 1, control arm weeks 1-4 = the '1 cycle' of its inclusion criterion.",
+    "doses": {"vincristine": 2, "cyclophosphamide": 1, "doxorubicin": 1},
+    "benefit": "the entry condition, credited to no agent",
+    "harm": "charged, because the budget is the whole course",
+}
+
+#: How many cycles of a per-cycle agent the dog receives, INDUCTION INCLUDED. Stated rather than assumed, because the whole
+#: point of the per-cycle shape is that the count is a property of the course and not of the drug. doxorubicin was 0 until
+#: M.74: the reported programme contains no doxorubicin of its own, but the dog cannot be at the starting line without the
+#: induction dose, so a zero here charged the cardiotoxicity of reaching remission as nothing.
+CYCLES = {"rabacfosadine": 5, "doxorubicin": 0 + INDUCTION["doses"]["doxorubicin"], "hydroxychloroquine": 1}
 
 #: An irreversible harm is not a death. It is charged to survival at this weight, stated as a clinical judgement and swept.
-IRREVERSIBLE_WEIGHT = 0.0
+#: THE DEFAULT WAS 0.0 UNTIL M.74, which charged every irreversible harm as nothing unless a caller passed a sweep value --
+#: the same shape as a bare default carrying a quantity. It is now the middle of its own sweep. That is a judgement and not a
+#: measurement, and it is deliberately the conservative direction: it moves against the programme, never for it.
+IRREVERSIBLE_WEIGHT = 0.25
 IRREVERSIBLE_WEIGHT_SWEEP = (0.0, 0.25, 0.5)
 
 
@@ -130,16 +150,27 @@ def whole_course(programme, *, irreversible_weight: float = IRREVERSIBLE_WEIGHT,
     """Probability that the programme itself kills the dog, by horizon, decomposed. `in_remission` applies the transplant
     cohort's conditioning: the published deaths were all in dogs not in remission at transplant."""
     rows, by_day = [], {}
-    for name in programme:
+    # THE INDUCTION IS CHARGED WHETHER OR NOT THE PROGRAMME NAMES ITS DRUGS (section M.74). The dog cannot be at the entry
+    # condition without it, so its agents are prepended to the course here rather than left to name-matching against the
+    # programme. Setting CYCLES["doxorubicin"] = 1 was NOT enough on its own: this loop only ever charged an agent the
+    # programme itself listed, and the reported programmes contain no doxorubicin, so the count was stated and never
+    # consumed -- the same stated-versus-consumed shape this record has now hit several times.
+    course = [n for n in INDUCTION["doses"] if _match(n) is not None] + list(programme)
+    seen = set()
+    for name in course:
         key = _match(name)
-        if key is None:
+        if key is None or key in seen:
             continue
+        seen.add(key)
         m = MORTALITIES[key]
         if m["k"] is None:
             p = 0.02 if not m["fatal"] else 0.0            # the HCQ figure: an irreversible human prevalence, not a death
         elif key == "allogeneic DLA-identical HCT" and in_remission:
-            p = 3.0 / 13.0                                  # rule of three on the 13 dogs who were in remission: 0 deaths
-            p = 0.0 if False else 0.0                       # point estimate 0; the 23% bound is reported, not charged
+            # Point estimate 0: of the TEN dogs transplanted in remission (PMID 35789057), none died in hospital. The
+            # rule-of-three bound on ten is 30% and is REPORTED beside the verdict rather than charged here. M.62 corrected
+            # this denominator twice -- thirteen was fifteen minus the two deaths, a group constituted by excluding the
+            # events, and nine subtracted the one post-discharge death. The dead branch that carried 3/13 is gone.
+            p = 0.0
         else:
             p = m["k"] / m["n"]
         n_ep = CYCLES.get(key, 1) if m["shape"] == PER_CYCLE else 1

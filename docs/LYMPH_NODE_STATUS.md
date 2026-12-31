@@ -2224,3 +2224,50 @@ OFF_LABEL), so radiation is not missing from the universe. Its evidence string c
 37700548, whose irradiation arm (56% two-year disease-free, 78% two-year survival, against 0% and 11% in the arm this line
 uses as its comparator) is the strongest case-controlled canine evidence for it. One arm of that paper is the gate and the
 other is a catalogued agent; only the gate arm is cited. B-cell only -- the authors state T-cell was not studied.
+
+## M.74 - the harm of reaching the starting line is now charged, and the judgement inside it decides nothing
+
+Wes (2026-12-31): *"yes this whole thing is meant to be after debulking"*. That settles the entry condition and takes the
+chance of reaching remission out of the search: a dog in complete remission after induction is the same starting state the
+other lines use, where the bulk is removed by a knife instead of by drugs. So the horizon table does not have to carry an
+induction term, and section M.72's open question is answered rather than built.
+
+**What does follow is that the harm of getting there is charged, and it was not.** The budget is the whole course, so the
+induction that puts the dog in remission is part of what the dog is put through even though its benefit is the entry
+condition and is credited to no agent. The ledger did carry doxorubicin, correctly conditioned on its own cohort (20 cardiac
+events in 494 dogs, PMID 30697816) and correctly shaped as per-cycle. It was charged **zero** times.
+
+The dose count is read off the comparator's own protocol rather than assumed: PMID 37700548 Table 1, control arm, weeks 1-4
+-- which is the "1 cycle" of its inclusion criterion -- is vincristine 0.7 mg/m2 IV (wk 1), cyclophosphamide 250 mg/m2 PO
+over 3 days (wk 2), vincristine (wk 3), **doxorubicin 30 mg/m2 IV (wk 4)**. One doxorubicin dose, before the programme
+starts.
+
+**Setting the count to one was not enough, and that is the finding worth keeping.** `whole_course` only ever charged an
+agent the programme itself named, and none of the four reported programmes contains doxorubicin, so the corrected count sat
+stated and unconsumed -- the stated-versus-consumed shape this record keeps hitting. The induction is now prepended to the
+course unconditionally. Effect on the four reported programmes, all of which still pass at every horizon:
+
+| programme | whole-course treatment mortality | ten-year net, before -> after |
+|---|---|---|
+| B-cell systemic | 0.2009 -> 0.2090 | +0.0023 -> +0.0022 |
+| T-cell systemic | 0.0000 -> 0.0101 | +0.7776 -> +0.7697 |
+| B-cell CNS | 0.0545 -> 0.0641 | +0.0036 -> +0.0035 |
+| T-cell CNS | 0.0545 -> 0.0641 | +0.1962 -> +0.1942 |
+
+The T-cell systemic programme's treatment mortality was exactly zero and is no longer, which is the more honest figure: a
+programme whose dog has had an anthracycline does not carry no cardiac risk.
+
+**Second fix, and its judgement is NOT load-bearing.** `IRREVERSIBLE_WEIGHT` defaulted to 0.0, so every irreversible harm
+was charged as nothing unless a caller passed a sweep value -- a bare default carrying a quantity. It is now 0.25, the
+middle of its own sweep, stated as a judgement and deliberately in the direction that moves against the programme. Swept,
+it decides nothing: at 0.00 / 0.25 / 0.50 / 0.75 / 1.00 the thinnest margin (B-cell systemic at ten years) reads +0.0023 /
++0.0022 / +0.0021 / +0.0020 / +0.0020 and all four programmes pass throughout. Even charging an irreversible cardiac event
+exactly as if it were a death does not flip a verdict, because the ten-year figures are dominated by whether the programme
+clears rather than by treatment mortality. Saying which path consumes it: `whole_course` -> `net_survival` -> `gate`.
+
+**Dead code removed in passing.** The graft branch read `p = 3.0 / 13.0` and then overwrote it with `p = 0.0` on the next
+line, so a stale denominator M.62 had already corrected twice sat in live code doing nothing. Thirteen was fifteen minus the
+two deaths, a group constituted by excluding the events; the denominator is ten, the point estimate is zero, and the
+rule-of-three bound of 30% is reported beside the verdict rather than charged.
+
+Nine tests covering mortality, net survival, the gate, the horizon split and the clearance convention pass after both fixes.
