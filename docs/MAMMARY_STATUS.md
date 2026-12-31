@@ -14,7 +14,7 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, seventeenth entry)
+## Current answer — read this first (2026-12-31, nineteenth entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
@@ -54,6 +54,15 @@ Scored only where each cohort actually lives:
 curable.** In stages 0 and I the only agent with any cohort is lapatinib, whose own kill is derived
 from five controlled comparisons that found *no survival difference*. Everything this line had been
 crediting in the early strata came from advanced-stage trials.
+
+**And the first thing to say is not that it fails to clear — it is that nothing holds.** Holding means
+the kill matches growth so the burden stops rising, which is κ = 1.0. Clearing needs the whole growth
+rate removed again on top of that, every day of the course: the excess runs from **21% of the growth
+bar in stage IIIB to 331% in stage 0**, and that ratio is a property of the 540-day window and the
+residual, not of the drugs. The catalogue reaches 0.475 at best. **So the burden rises in every
+stratum under the recorded programme, and the clearing excess is a second question that does not arise
+yet.** Every "N times too weak" figure here is a multiple of what is needed to *clear*; the holding
+verdict is reported beside it so the two are never conflated.
 
 **The verdict does not depend on where in the burden prior the residual sits.** The requirement is
 reported across the band, not at one end: at the most favourable corner of all (stage IIIB, a residual
@@ -625,7 +634,7 @@ wording in code, so the rule is enforced rather than remembered.
 | bone-directed agent | IN THE MODEL | zoledronate | The bone route kills by skeletal event in 83% of affected dogs, and the one class that acts there has an 18,766-woman measurement whose benefiting subgroup is the hormonal state this patient is in. |
 | local or regional delivery | IN THE MODEL | suicide-gene and interferon-beta lipoplexes into the tumour bed | The operated field is the one site where a local route is mechanically available, and the depot that fills it has been given to 36 dogs with this disease with no event above grade 1. |
 
-Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a reason, 4 not yet assessed, 14 agents, 11 exists today, 3 near future, 0 theoretical.
+Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a reason, 4 not yet assessed, 15 agents, 12 exists today, 3 near future, 0 theoretical.
 
 | agent | class | tier | what it is | runs for | kill read as |
 |---|---|---|---|---|---|
@@ -638,6 +647,7 @@ Counted by the code, not by hand: 16 classes, 11 in the model, 1 excluded with a
 | firocoxib | anti-angiogenic or COX-2 inhibitor | exists today | A COX-1-sparing COX-2 inhibitor licensed for dogs, given for six months after surgery in both canine trials that measured a benefit here. | 180 d | kappa |
 | zoledronate | bone-directed agent | exists today | An intravenous bisphosphonate given to dogs routinely for bone disease, every three to four weeks. | 730 d | hazard ratio for recurrence |
 | suicide-gene and interferon-beta lipoplexes into the tumour bed | local or regional delivery | exists today | Lipoplexes carrying herpes thymidine kinase and canine interferon-beta injected into the bed at about 0.1 mg of DNA per square centimetre of margin immediately after the operation, with ganciclovir after it. Given to 36 dogs with this disease. | 1 d | a single log-kill paid once |
+| oral sodium dichloroacetate | targeted small molecule | exists today | A pyruvate dehydrogenase kinase inhibitor, 10 mg/kg by mouth every 12 hours. Given to 19 bitches with this disease for 15 days before mastectomy; nine had measured tumour shrinkage, nine were stable, one progressed. | 15 d | a single log-kill paid once |
 | empty cowpea mosaic virus injected into the lesion or the bed | local or regional delivery | exists today | Empty plant-virus particles carrying no gene and no drug, 0.2 mg in 0.5 mL through a 25G needle into three to five sites, two injections about a week apart. Given to 11 dogs with this disease and to 9 more alongside an anti-canine PD-1 antibody. | 1 d | a single log-kill paid once |
 | autologous tumour-extract vaccine adjuvanted with interleukin-2 and GM-CSF genes | vaccine or other active immunotherapy | exists today | Formalin-fixed autologous tumour extract with cytokine-gene lipoplexes, five weekly doses then tapering to every six months; given to 36 dogs with this disease, every adverse event grade 1 or less. | 540 d | kappa |
 | caninised anti-PD-L1 antibody | checkpoint or cytokine agent | near future | A caninised monoclonal antibody against PD-L1, given to 29 dogs with metastatic melanoma in Japan; PD-L1 is present in canine mammary carcinoma. | 90 d | kappa |
@@ -737,7 +747,7 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 <!-- BEGIN GENERATED: verdict -->
 | what | result |
 |---|---|
-| programme scored | surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
+| programme scored | surgery, two depots in the bed, a metabolic tablet, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
 | route-by-site cells | 695 |
 | cells open | 695 |
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
@@ -745,13 +755,13 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0010 |
 | kill the arithmetic needs | 1.21 times the growth rate, sustained |
 | kill the catalogue delivers | 0.48 |
-| shortfall | 0.73 |
+| shortfall | 0.74 |
 
 What is open, with the code path that would change it:
 
 | what | state | why | which code path would change |
 |---|---|---|---|
-| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.73, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.74, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
 | an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
 | a single-agent kill rate for CD47 blockade in a dog | NO RATE IN ANY DOG | The agent is in the catalogue and its target escape is now enumerated (C7), but its only quantified result is a COMBINATION in mice carrying canine lymphoma cells, and the partner is an antibody against CD20, a lineage antigen a mammary carcinoma does not carry. Asserting a single-agent rate would transfer the partner's contribution too. The requirement is reported instead: it would have to add 0.82 on its own, about 1.6 times everything else in the catalogue combined, and the whole-course budget allows it at 0.8 of dose, so about 1.03 at full dose. Not impossible; entirely unmeasured. | mammary_closure.what_the_innate_arm_would_have_to_deliver() would be replaced by a kill_key on mammary_catalogue.agent('cd47_blockade'). |
 | CD47 on the surface of THIS tumour's cells | MEASURED ON THE WRONG CELL | The one canine mammary CD47 measurement is in the circulating MONOCYTES of tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding behind it. The escape is carried as EXPECTED on the conserved mechanism, with its prevalence named as unmeasured rather than assumed. The proxy is a CD47 immunostain of canine mammary carcinoma tissue. | the basis of mammary_escapes.route('C7') would move from EXPECTED to SHOWN IN DOGS, and the agent would gain a prevalence to be scaled by. |
@@ -1804,3 +1814,64 @@ Every other swept axis is a ledger range, drawn through `Input.draw()`, which is
 so on this line "what is swept" and "what the record lists" are the same set by construction, and the
 spleen line's failure mode cannot occur in the same form. The dose-slope sweep is inside the toxicity
 module and is named in its own gate output.
+
+
+---
+
+## Nineteenth entry (2026-12-31) — holding is not clearing, and a second uncapped agent that is systemic
+
+**Holding and clearing come apart, and this line fails the first one.** Two sibling lines re-scored on
+this, both having stored a result with no clearing field. The identity is
+`κ_needed = 1 + ln(10)·B/(g·T)`: the leading **1.0 is holding**, and everything above it is the
+clearing excess — the whole growth rate removed a second time, every day of the course.
+
+| stratum | holds at | clears at | excess, as a fraction of **that stratum's own growth bar** | delivered | holds? |
+|---|---|---|---|---|---|
+| stage 0 | 1.0 | 4.31 | **331%** | 0.059 | no |
+| stage I | 1.0 | 4.31 | **331%** | 0.057 | no |
+| stage II | 1.0 | 2.14 | 114% | 0.389 | no |
+| stage IIIA | 1.0 | 1.74 | 74% | 0.475 | no |
+| stage IIIB | 1.0 | 1.21 | **21%** | 0.475 | no |
+
+The excess falls as growth rises, which is the right direction: a faster tumour needs a smaller
+multiple of its own larger rate. It is a property of the dosing window and the burden, not of the
+drugs — so it is the number that says how far apart holding and clearing are on this line, and it
+belongs beside the 4.31 and the 1.21. A test fails if the ordering inverts.
+
+**A second agent with measured shrinkage, and this one is worth more than the first.** According to
+PubMed, oral sodium dichloroacetate, 10 mg/kg every 12 hours for 15 days before mastectomy in 19
+bitches (Kluthcovsky 2024, [DOI](https://doi.org/10.1292/jvms.23-0393)). Nine shrank, nine were
+stable, one progressed. Per-dog volumes: 13.8→1.3, 34.2→8.2, 95.6→25.7, 1.4→0.5, 52.5→28.9, 33.2→18.8,
+1.0→0.6, 13.9→9.2, 3.9→2.7 cm³ — falls of 90.5% down to 30.8%, which is 2.354 to 0.368 natural logs
+over a fortnight.
+
+**Three reasons it is the most useful measurement on this line, none of them its size.**
+
+1. **It is a tablet.** The injected virus has the same kind of evidence and cannot be given to a
+   deposit nobody can find, which *is* the adjuvant problem. A systemic drug reaches an invisible
+   deposit by construction.
+2. **Its cohort is the only one here that is not advanced disease** — tumours of 1.0 to 107.8 cm³, no
+   abdominal metastasis, 1 of 8 evaluated nodes positive. So after entry 17 emptied the early strata,
+   this is the one kill that can legitimately be credited in them. Not stage 0: every dog in the
+   cohort had a measurable tumour and an in-situ carcinoma does not.
+3. **As a sustained rate even the weakest of the nine responders gives κ = 4.18 in stage I**, against a
+   requirement of 4.31, and the strongest gives 21.3.
+
+**The catch is the response rate, 9 of 19, and it is kept on the face of the record.** That is a
+prevalence problem of the same shape that retired HER2 (0%) and IGF1R (41%) here — with one
+difference that matters: a response is a *state of the dog*, not an unmeasurable antigen. So the
+verdict is reported in both states with the prior and is never gated on finding out which, per the
+standing rule against test-gated modules. It costs almost nothing in harm (no event above grade 1, no
+dog stopped; the swept share inside the budget moves 0.9795 → 0.9690) and is now in the recorded
+programme, scored as a **one-off** over the measured fortnight, which is the conservative of its two
+readings.
+
+**One thing it exposes that is owed: a seventeenth treatment class.** A pyruvate dehydrogenase kinase
+inhibitor does not block a growth signal — it shifts glycolysis back to oxidative phosphorylation — so
+the bypass escapes that defeat a growth-signal inhibitor need not defeat it. It is filed under targeted
+small molecule, which is the conservative choice because it then inherits that class's defeats, but a
+metabolic class with its own escape enumeration under rule 9 is owed, and until it exists this agent
+is scored as more easily defeated than its mechanism warrants.
+
+**The one-off axis now totals 3.90 natural logs** (bed depot 2.00, virus 0.53, tablet 1.37) against a
+starting burden of 13.82. Still not a clearance, and still the right order of magnitude short.

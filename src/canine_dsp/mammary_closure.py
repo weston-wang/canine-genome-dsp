@@ -30,9 +30,10 @@ from canine_dsp.mammary_evidence import LEDGER
 #: The programme this line reports, chosen below by `best_programme` from what passes the
 #: toxicity gate. Named so that every figure in the record is traceable to one object.
 RECORDED = tox.Programme(
-    "surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor",
-    {"mastectomy": 1.0, "bed_gene_transfer": 1.0, "in_situ_cpmv": 1.0, "cytokine_vaccine": 1.0,
-     "firocoxib": 1.0, "lapatinib": 1.0},
+    "surgery, two depots in the bed, a metabolic tablet, the vaccine, a COX-2 inhibitor and a "
+    "kinase inhibitor",
+    {"mastectomy": 1.0, "bed_gene_transfer": 1.0, "in_situ_cpmv": 1.0, "dichloroacetate": 1.0,
+     "cytokine_vaccine": 1.0, "firocoxib": 1.0, "lapatinib": 1.0},
     note="Every member exists today and every member has been given to a dog. The two agents with "
          "the largest measured effects in this disease are in it; the cytotoxics are not, because "
          "their measured kill here is near zero while their marrow and gut charges are real. "
@@ -84,6 +85,50 @@ HOW_EACH_AGENTS_KILL_WAS_MEASURED = {
 
 # The survival gain each time-derived agent's kappa rests on, and the days it was dosed for, both
 # read from the agent's own source. From the spleen line, reached from this line's ceiling result.
+HOLDING_IS_NOT_CLEARING = """HOLDING AND CLEARING COME APART, AND THIS LINE FAILS THE FIRST ONE.
+
+The requirement identity is kappa_needed = 1 + ln(10)*B/(g*T). The leading 1.0 is HOLDING -- the kill
+exactly matching growth, so the burden stops rising. Everything above it is the CLEARING EXCESS, and
+it is the whole growth rate removed a second time, over and over, for the length of the course.
+
+    EXCESS AS A FRACTION OF THE GROWTH BAR = kappa_needed - 1 = ln(10)*B/(g*T)
+
+That ratio is a property of THE DOSING WINDOW AND THE BURDEN, not of the drugs: with 540 days and a
+residual of 10^6, a slow tumour needs a far larger multiple of its own small growth rate than a fast
+one needs of its large one. On this line it runs from 21% of the bar in stage IIIB to 331% in stage 0.
+
+AND THE FIRST THING TO SAY IS THAT NOTHING HOLDS. The catalogue delivers 0.059 to 0.480 depending on
+the stratum, so it does not reach 1.0 anywhere -- the burden rises under the recorded programme in
+every stratum, and the clearing excess is a second question that does not arise yet. Every figure
+this line reports as "N times too weak" is therefore a multiple of what is needed to CLEAR, and the
+holding verdict is reported beside it so the two are never conflated."""
+
+
+def holding_and_clearing() -> dict:
+    """Both thresholds per stratum, with the clearing excess as a fraction of that stratum's bar."""
+    out = {}
+    for stage, v in the_requirement_by_stage().items():
+        needed, have = v["kappa needed"], v["kappa delivered"]
+        out[stage] = {
+            "holding threshold": 1.0,
+            "clearing threshold": needed,
+            "clearing excess as a fraction of this stratum's own growth bar": needed - 1.0,
+            "the catalogue delivers": have,
+            "holds": have >= 1.0,
+            "clears": have >= needed,
+        }
+    return {
+        "by stratum": out,
+        "holds anywhere": any(v["holds"] for v in out.values()),
+        "clears anywhere": any(v["clears"] for v in out.values()),
+        "verdict": (
+            "NOTHING HOLDS. The catalogue reaches 0.480 at best against a holding threshold of 1.0, "
+            "so the burden rises in every stratum and the clearing excess -- 21% of the growth bar "
+            "in stage IIIB, 331% in stage 0 -- is a second question that does not arise yet. The "
+            "excess is a property of the 540-day window and the residual, not of the drugs"),
+    }
+
+
 GAIN_AGAINST_DOSING = {
     # agent: ((gain in days, what the gain is), dosing days, the comparison)
     "cytokine_vaccine": ((209, 624), 540,

@@ -956,6 +956,46 @@ LEDGER.add(
                      "range spans the two readings and is capped at 3 because a complete "
                      "response is a detection limit, not a measurement of zero.",
           note="The only agent on this line with measured shrinkage, and it acts at one site."),
+    Input("kill.dichloroacetate_shrinkage", "reduction in tumour volume, in natural logs, in a dog "
+          "that responds to oral dichloroacetate", EFFICACY, MEASURED, ("kluthcovsky2024",),
+          "range", (0.368, 2.354), about=THIS_DISEASE,
+          derivation="Per-dog volumes before and after 15 days of 10 mg/kg every 12 h, the nine "
+                     "responders of 19: 13.8->1.3, 34.2->8.2, 95.6->25.7, 1.4->0.5, 52.5->28.9, "
+                     "33.2->18.8, 1.0->0.6, 13.9->9.2, 3.9->2.7 cm3, i.e. falls of 90.5% down to "
+                     "30.8%. As natural logs of volume that is 2.354 at the strongest and 0.368 at "
+                     "the weakest. Nine more dogs had stable disease and one progressed.",
+          note="THE MOST USEFUL SHRINKAGE MEASUREMENT ON THIS LINE, for a reason that has nothing to "
+               "do with its size: IT IS AN ORAL DRUG. The injected virus has the same kind of "
+               "evidence but cannot be given to a deposit nobody can find, which is the whole "
+               "adjuvant problem; a tablet reaches an invisible deposit by construction. Its cohort "
+               "also covers the strata this line is least able to evidence -- tumours of 1.0 to "
+               "107.8 cm3, no distant metastasis, 1 of 8 nodes positive -- so unlike every other "
+               "kill here it is not an advanced-disease figure. As a SUSTAINED rate even the "
+               "weakest responder gives kappa 4.18 in stage I against a requirement of 4.31, and "
+               "the strongest 21.3. SCORED AS A ONE-OFF over the measured 15 days, which is the "
+               "conservative reading, with the sustained one stated as the condition. THE CATCH IS "
+               "THE RESPONSE RATE, 9 of 19, and that is a prevalence problem of the same shape that "
+               "retired HER2 and IGF1R here -- except that a response is a STATE OF THE DOG rather "
+               "than an unmeasurable antigen, so the verdict is reported in both states with the "
+               "prior, never gated on finding out which."),
+    Input("response.dichloroacetate", "dogs whose tumour volume fell on oral dichloroacetate, of "
+          "those given it", EFFICACY, MEASURED, ("kluthcovsky2024",), "count", (9, 19),
+          about=THIS_DISEASE,
+          derivation="9 of 19 reduced, 9 stable, 1 progressed, over 15 days.",
+          note="Read as a state of the dog, not as a gate. Tumours scoring COX-2 at 3 and 4 were "
+               "significantly associated with stable disease or progression, which is a direction "
+               "rather than a predictor and is not used."),
+    Input("harm.dichloroacetate_serious", "dogs with a serious adverse event on oral "
+          "dichloroacetate, of those given it", HARM, MEASURED, ("kluthcovsky2024",), "count",
+          (0, 19), period_days=15, event_kind=SERIOUS, about=THIS_DISEASE,
+          derivation="No grade 2 or worse event and no dog stopped the drug. Everything reported was "
+                     "grade 1: vomiting in two dogs after seven days, diarrhoea in one, anaemia in "
+                     "five (26.3%).",
+          note="A zero numerator, so the Jeffreys posterior over-charges. The grade 1 anaemia is "
+               "real and is the row to watch if this drug is ever given for the whole course rather "
+               "than a fortnight: haematocrit fell 47.8% to 43.6% (p=0.02) and leukocytes 11.7 to "
+               "9.6 x10^3/uL (p=0.04) in fifteen days, with no neutropenia or thrombocytopenia. "
+               "Fifteen days is the measured exposure and the whole-course gate compounds over it."),
     Input("harm.in_situ_cpmv_serious", "dogs with a serious adverse event on intratumoral cowpea "
           "mosaic virus, of those given it", HARM, MEASURED, ("valdivia2023",), "count", (0, 11),
           period_days=17, event_kind=SERIOUS, about=THIS_DISEASE,

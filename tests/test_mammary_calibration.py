@@ -292,3 +292,43 @@ def test_every_kill_is_scored_only_where_its_cohort_lives():
         "the catalogue is best evidenced where the disease is WORST and nearly unevidenced where it "
         "is most curable; if that inverts, say which cohort changed")
     assert by_stage["stage 0"]["how many times stronger the programme would have to be"] > 50.0
+
+
+def test_holding_is_distinguished_from_clearing():
+    """Two lines re-scored on this: holding (kill matches growth, burden stops rising) and clearing
+    (burden driven to zero) come apart, and a stored result with no clearing field conflates them.
+    The first thing to say here is that NOTHING HOLDS -- the clearing excess is a second question."""
+    r = cl.holding_and_clearing()
+    assert not r["holds anywhere"], (
+        "if any stratum now holds, the headline changes from 'the burden rises' to 'it is held but "
+        "not cleared', which is a different claim")
+    assert not r["clears anywhere"]
+    for stage, v in r["by stratum"].items():
+        assert v["holding threshold"] == 1.0
+        assert v["clearing threshold"] > 1.0
+        key = "clearing excess as a fraction of this stratum's own growth bar"
+        assert abs(v[key] - (v["clearing threshold"] - 1.0)) < 1e-12
+    # the excess is a property of the dosing window and the burden, so it must FALL as growth rises
+    excess = [r["by stratum"][s]["clearing excess as a fraction of this stratum's own growth bar"]
+              for s in ("stage 0", "stage II", "stage IIIA", "stage IIIB")]
+    assert excess == sorted(excess, reverse=True), (
+        "a faster tumour needs a smaller multiple of its own larger growth rate, so the excess must "
+        "fall from stage 0 to stage IIIB")
+
+
+def test_the_systemic_shrinkage_agent_is_scoped_and_its_response_rate_is_kept_visible():
+    """The oral metabolic agent is the only measured shrinkage here that is also SYSTEMIC, which is
+    why it is worth more than the injected virus: a tablet reaches a deposit nobody can find. Its
+    cohort is also the only non-advanced one, so it is the one kill creditable where entry 17 emptied
+    the strata. Not in stage 0, because every dog in the cohort had a measurable tumour."""
+    from canine_dsp import mammary_catalogue as cat
+    a = cat.agent("dichloroacetate")
+    assert "stage 0" not in a.only_in_stages, "an in-situ carcinoma is not a measurable tumour"
+    assert "stage I" in a.only_in_stages, (
+        "this is the only kill with an early-stage cohort behind it; if it stops being credited "
+        "there, stage I has nothing but an agent whose trials found no survival difference")
+    resp = LEDGER.get("response.dichloroacetate", "the response-state check")
+    assert resp.value == (9, 19), "the response rate must stay on the face of the record"
+    # and it must not be gated on finding out which dogs respond (Wes's standing rule)
+    note = (LEDGER.get("kill.dichloroacetate_shrinkage", "x").note or "").lower()
+    assert "never gated" in note or "both states" in note

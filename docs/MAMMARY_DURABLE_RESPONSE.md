@@ -6,7 +6,7 @@
 
 **The programme does not clear this cancer, and it is not because the drugs are weak.**
 
-To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.48**. The gap is **0.73**.
+To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.48**. The gap is **0.74**.
 
 The reason that gap cannot be closed by finding a better drug is worth two sentences, because it is the most useful thing this line has produced.
 
@@ -14,7 +14,7 @@ Almost every treatment effect published in this disease is a **survival time**: 
 
 ## What the programme is
 
-Surgery, two depots in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor. In full: the operation, a gene-transfer depot left in the wound bed, a cytokine vaccine, a COX-2 inhibitor at three-quarters of dose and a kinase inhibitor at half dose. The two dose cuts are not caution — they are forced by the toxicity budget, which the full-dose version of this programme fails.
+Surgery, two depots in the bed, a metabolic tablet, the vaccine, a COX-2 inhibitor and a kinase inhibitor. In full: the operation, a gene-transfer depot left in the wound bed, a cytokine vaccine, a COX-2 inhibitor at three-quarters of dose and a kinase inhibitor at half dose. The two dose cuts are not caution — they are forced by the toxicity budget, which the full-dose version of this programme fails.
 
 ## Reading the verdict two ways, and why the disagreement is the finding
 
@@ -66,10 +66,10 @@ So instead of inventing a number, the model states the requirement and then swee
 
 | | |
 |---|---|
-| it would have to add, on its own | 0.73 |
+| it would have to add, on its own | 0.74 |
 | as a multiple of everything else combined | 1.5× |
 | most of it the toxicity budget allows | 80% of dose |
-| so, at full strength | 0.91 times growth, alone |
+| so, at full strength | 0.92 times growth, alone |
 | share of the stated prior where the site clears **without** it | 0% |
 | share where it clears **with** it | 44% |
 | which unknown decides it | the innate agent's own kill |
@@ -78,17 +78,17 @@ That last row is the useful one. The thing standing between this programme and a
 
 ## How much of this rests on real measurements
 
-146 separate numbers go into the model, from 89 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
+149 separate numbers go into the model, from 90 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
 
 | grade | meaning | count |
 |---|---|---|
-| measured | measured in this disease, in dogs | 99 |
+| measured | measured in this disease, in dogs | 102 |
 | measured other dogs | measured in dogs, in another disease or setting | 12 |
 | derived | worked out from other measured numbers | 17 |
 | transferred | carried across from another species, disease or drug class, with the direction of the transfer written down | 10 |
 | class assumption | no anchor exists in any species, so the drug class at its maximum tolerated dose is charged, labelled as an assumption | 8 |
 
-The enumeration behind it: **41 sites** (30 of them places this disease actually goes), **44 escape routes** found three independent ways, and **16 classes of treatment** of which 11 are in the model, 1 excluded on a stated scientific ground and 4 honestly not yet assessed. 14 named agents: 11 that exist today, 3 near-future, **0 theoretical**.
+The enumeration behind it: **41 sites** (30 of them places this disease actually goes), **44 escape routes** found three independent ways, and **16 classes of treatment** of which 11 are in the model, 1 excluded on a stated scientific ground and 4 honestly not yet assessed. 15 named agents: 12 that exist today, 3 near-future, **0 theoretical**.
 
 ## What this report does not claim
 

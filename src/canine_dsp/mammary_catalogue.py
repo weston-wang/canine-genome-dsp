@@ -312,6 +312,29 @@ AGENTS: tuple[Agent, ...] = (
           note="A depot at the margin: the delivery axis worked for the one site where a local "
                "route is mechanically available, and it is the only agent on this line with a "
                "measured shrinkage (1 complete and 3 partial responses in 5 dogs)."),
+    Agent("dichloroacetate", "oral sodium dichloroacetate", es.TARGETED, EXISTS_TODAY,
+          "small molecule", ONE_OFF, "kill.dichloroacetate_shrinkage",
+          harms=((GUT, "harm.dichloroacetate_serious"),
+                 (MARROW, "harm.dichloroacetate_serious")),
+          days=15, only_in_stages=("stage I", "stage II", "stage IIIA", "stage IIIB"),
+          what_it_is="A pyruvate dehydrogenase kinase inhibitor, 10 mg/kg by mouth every 12 hours. "
+                     "Given to 19 bitches with this disease for 15 days before mastectomy; nine "
+                     "had measured tumour shrinkage, nine were stable, one progressed.",
+          note="THE ONLY AGENT HERE WITH MEASURED SHRINKAGE THAT IS ALSO SYSTEMIC. That is what "
+               "makes it worth more than the injected virus, whose evidence is of the same kind but "
+               "which cannot be given to a deposit nobody can find -- the whole adjuvant problem. A "
+               "tablet reaches an invisible deposit by construction. Its cohort is also the only one "
+               "here that is NOT advanced disease, so it is the one kill this line can credit in the "
+               "strata entry 17 emptied. NOT in stage 0: every dog in the cohort had a measurable "
+               "tumour, and an in-situ carcinoma does not. Scored as a ONE-OFF over the measured "
+               "fortnight, the conservative of its two readings. CLASS: filed under targeted small "
+               "molecule, which is the conservative choice because it then inherits that class's "
+               "defeats, but the fit is imperfect -- a pyruvate dehydrogenase kinase inhibitor does "
+               "not block a growth signal, it shifts glycolysis back to oxidative phosphorylation, "
+               "so the bypass escapes that defeat a growth-signal inhibitor need not defeat it. A "
+               "SEVENTEENTH CLASS FOR METABOLIC AGENTS IS OWED, with its own escape enumeration "
+               "under rule 9; until that is done this agent is scored as more easily defeated than "
+               "its mechanism warrants."),
     Agent("in_situ_cpmv", "empty cowpea mosaic virus injected into the lesion or the bed",
           es.LOCAL_DELIVERY, EXISTS_TODAY, "biological", ONE_OFF,
           "surgery.log_kill_in_situ_cpmv",
