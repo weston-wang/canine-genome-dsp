@@ -1321,3 +1321,145 @@ def test_the_guard_registry_is_defined_after_every_guard_it_names():
     assert not late, (
         f"these guards are named in GUARDS at line {registry_line} and defined below it: {late}. "
         f"Move the registry to the end of the file.")
+
+
+def test_the_measured_curve_is_consumed_by_the_answer_path_and_not_only_by_a_test():
+    """A calibration target that only a test consults is a correction reported and not wired in.
+
+    `MEASURED_COMPARATOR_CURVE` was read by one test assertion and by no path that states a verdict,
+    which is the same defect as a corrected figure reported beside the live calculation instead of
+    inside it. It is now in `headline()`, so the gap travels with the answer. The gap itself is NOT
+    closed and nothing was tuned to close it.
+    """
+    out = rp.headline()["against_the_one_measured_curve"]
+    assert out["the_layer_is_too_harsh_everywhere"] is True
+    assert out["was_anything_tuned_to_close_it"] is False
+    assert 0.4 < out["worst_ratio"] < 1.0
+    assert sorted(out["arm"]) == sorted(sv.MEASURED_COMPARATOR_ARM)
+    # and the arm check raises rather than quietly comparing two different cohorts
+    kept = sv.MEASURED_COMPARATOR_ARM
+    try:
+        sv.MEASURED_COMPARATOR_ARM = ("limb_removal",)
+        with pytest.raises(ValueError, match="only a check while they match"):
+            sv.against_the_measured_curve(200)
+    finally:
+        sv.MEASURED_COMPARATOR_ARM = kept
+
+
+def test_what_the_measured_curve_bounds_is_answered_for_every_unmeasured_range():
+    """Reproducing a measurement constrains an input correction; here it constrains none of three.
+
+    Each range whose ends are nobody's measurement was tested against the measured curve, and the
+    answer is a stated reason rather than a bound: additivity needs two ratios and the comparator
+    arm has one, so it is identical from theta 0 to 1; the anthracycline is not in that arm and is
+    already bounded by a power calculation on its own trials; and the killer-cell baseline is the
+    divisor of its own calibration, so reproducing it is circular. A negative result with three
+    different reasons is worth more than a bound forced from the wrong cohort.
+    """
+    unmeasured = {k for k, v in gd.whose_measurement_is_each_bound()["by_range"].items()
+                  if "NEITHER END" in v["whose"] or "not a measurement" in v["whose"]}
+    answered = set(sv.WHAT_THE_MEASURED_CURVE_CAN_AND_CANNOT_BOUND)
+    assert unmeasured <= answered, f"no answer recorded for {sorted(unmeasured - answered)}"
+    assert all(v.startswith(("CANNOT", "CAN")) for v in
+               sv.WHAT_THE_MEASURED_CURVE_CAN_AND_CANNOT_BOUND.values())
+    # one of the four IS bounded by the curve, and it is the one that runs against the comparator
+    spread = sv.WHAT_THE_MEASURED_CURVE_CAN_AND_CANNOT_BOUND["survival.DEATH_AFTER_SPREAD"]
+    assert spread.startswith("CAN, DIRECTIONALLY")
+    assert "WORST-FITTING END" in spread and "NEVER CLOSES" in spread, (
+        "the measurement says the declared range is the worst-fitting end, and also that moving it "
+        "cannot close the gap, which is why it is bounded and not changed")
+    # the structural claim is checked, not asserted: theta cannot move a one-ratio arm
+    state = cl.State("III", cl.INTACT, cl.NO_ROOM)
+    care = cl.standard_care_for(state)
+    kept = cl.THETA_RANGE
+    seen = set()
+    try:
+        for th in (0.0, 1.0):
+            cl.THETA_RANGE = (th, th)
+            curve = sv.survival_curve(rp.outcome_of(care, state, n=600),
+                                      np.random.default_rng(21))
+            seen.add(round(float(np.mean(curve[1095])), 3))
+    finally:
+        cl.THETA_RANGE = kept
+    assert len(seen) == 1, (
+        "the comparator arm must be identical at both ends of the additivity range, because the "
+        "operation sets the base and radiation is the only ratio composed onto it")
+
+
+def test_which_arm_each_input_moves_is_classified_before_the_cell_grade_is_read():
+    """A range shared by both arms cannot move a difference; one in a single arm moves it whole.
+
+    Six ranges flip no verdict cell, and that sentence means two different things. Four of them move
+    BOTH arms, so flipping nothing is a property of the construction. Two move the programme arm
+    alone and still flip nothing, which is a substantive statement about their size. The
+    classification has to be read before the grade or the grade is unreadable.
+    """
+    out = sv.which_arm_does_each_input_move(700)
+    by = out["by_range"]
+    both = {k for k, v in by.items() if v == "both arms"}
+    one = {k for k, v in by.items() if v == "the programme only"}
+    assert both == {"survival.TIME_TO_SPREAD_RANGE", "survival.DEATH_AFTER_SPREAD",
+                    "survival.DEATH_AFTER_LOCAL_RECURRENCE", "survival.OTHER_CAUSE_MULTIPLIER"}
+    assert one == {"closure.THETA_RANGE", "closure.ANTHRACYCLINE_PRIOR",
+                   "closure.KILLER_CELL_BASELINE_FREE_SHARE"}
+    assert not [k for k, v in by.items() if v == "neither arm"]
+    # the controls are what make the run a finding; breaking one must break the run
+    kept = sv.OTHER_CAUSE_MULTIPLIER
+    try:
+        sv.OTHER_CAUSE_MULTIPLIER = (1.0, 1.0)      # a range with no width moves nothing
+        with pytest.raises(ValueError, match="controls did not come back"):
+            sv.which_arm_does_each_input_move(400)
+    finally:
+        sv.OTHER_CAUSE_MULTIPLIER = kept
+
+
+def test_a_range_that_flips_no_cell_is_shown_to_be_read_rather_than_ignored():
+    """The strong form: poison the value so reading it raises, then run the answer path.
+
+    "Flips no verdict cell" is a harmlessness claim only if the range is read at all. Poisoned, all
+    five raise, so each is read and the answer does not depend on it. The probe's own first version
+    exercised only the Outcome builder and reported DEATH_AFTER_SPREAD as NOT READ, minutes after a
+    sweep of it had visibly moved the comparator curve: absence of running read as absence of
+    reading. A positive control in each layer now catches that, and a negative control catches the
+    opposite failure of reporting every key as read.
+    """
+    out = gd.is_each_range_actually_read(400)
+    assert all(out["read_by_the_answer_path"].values()), (
+        "a range reported as flipping no cell must at least be read by the answer path")
+    assert out["both_controls_came_back_the_other_way"] is True
+    assert len(out["read_by_the_answer_path"]) == 5
+
+
+def test_no_state_level_term_survives_its_element_being_dropped():
+    """The hoisting signature: a term computed once per STATE escapes a filter that runs per element.
+
+    It is a silent fault because hoisting looks like a correct optimisation, and it shows up as an
+    element whose contribution persists after the element is removed. Checked by dropping each
+    element of the programme in every state where it is given and requiring the answer to move;
+    `for_state` removals are skipped, since an element not given cannot contribute.
+    """
+    survived = []
+    for state in cl.ALL_STATES:
+        given = rp.RECOMMENDED.for_state(state)
+        theta = np.random.default_rng(1301).uniform(*cl.THETA_RANGE, 800)
+        full = float(np.median(cl.local_failure(
+            rp.RECOMMENDED, state, np.random.default_rng(3), 800, theta)))
+        for el in given:
+            if ag.LOCAL_COMPARTMENT not in ag.agent(el).compartments:
+                continue
+            bare = float(np.median(cl.local_failure(
+                rp.RECOMMENDED, state, np.random.default_rng(3), 800, theta, drop=(el,))))
+            if abs(full - bare) < 1e-12:
+                # Two declared exceptions, both of which are the model being RIGHT. An intention to
+                # take a margin changes nothing where no width is available, because the base is
+                # read from the cut-through arm whatever the plan says; and where the exact
+                # combination was MEASURED the anchor outranks any composition, so an element
+                # outside the anchor cannot move it.
+                if el == "planned_wide_excision" and state.margin == cl.NO_ROOM:
+                    continue
+                if cl._anchor_for(rp.RECOMMENDED.for_state(state), state.grade) is not None:
+                    continue
+                survived.append(f"{el} at {state.label()}")
+    assert not survived, (
+        "these elements act on the local compartment and the answer is identical without them, "
+        f"which is what a term hoisted above the element filter looks like: {survived}")

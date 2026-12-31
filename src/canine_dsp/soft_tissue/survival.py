@@ -277,3 +277,156 @@ def what_a_cure_is_worth(prog, n: int = 6000, seed: int = 5) -> dict[str, object
         "ceiling_with_the_cancer_gone": {d: rows[order[0]][d]["cancer_gone"] for d in CURVE_DAYS},
         "why": WHAT_A_CURE_IS_WORTH_WHY,
     }
+
+
+WHAT_THE_MEASURED_CURVE_CAN_AND_CANNOT_BOUND = {
+    "closure.THETA_RANGE": (
+        "CANNOT, and the reason is structural rather than a shortage of data. Additivity needs TWO "
+        "OR MORE ratios to act on, and the measured comparator arm has one: the operation sets the "
+        "BASE, read from the cut-through arm, and radiation is the only ratio composed onto it. "
+        "Pinned anywhere from 0 to 1 the comparator curve is identical to three decimals. A "
+        "two-element arm where one element sets the base has no additivity to sweep."),
+    "closure.ANTHRACYCLINE_PRIOR": (
+        "CANNOT be bounded by this curve, because the comparator arm does not contain the drug. It "
+        "is already bounded as tightly as its own data allow, by a power calculation rather than a "
+        "sweep: against the observed 10 of 41 in arms of 16 and 25 dogs, a true halving of "
+        "metastasis would reach significance in 12 per cent of such trials and a 40 per cent "
+        "increase in 8 per cent, so the two canine nulls exclude almost nothing inside 0.5 to 1.5. "
+        "The data have already spoken here and what they say is that the range stands."),
+    "survival.DEATH_AFTER_SPREAD": (
+        "CAN, DIRECTIONALLY, and this is the one that pays. It is in the comparator arm, so the "
+        "measurement speaks to it. Swept against the curve the fit improves MONOTONICALLY as it "
+        "falls: worst ratio 0.603 at 1.00, 0.641 at the declared 0.90, and 0.870 at 0.30. So THE "
+        "DECLARED RANGE 0.90 TO 1.00 IS THE WORST-FITTING END OF THE WHOLE PLAUSIBLE INTERVAL, "
+        "which the record could not say before and which matters because this bound runs against "
+        "the comparator. But the fit NEVER CLOSES, even at 0.30, and that is the reason not to move "
+        "it: a residual that survives the whole sweep says something else in the layer is also too "
+        "harsh, so lowering this one to fit would be tuning one parameter to absorb another's "
+        "error. The measurement bounds it and does not identify it, which is exactly the shape of a "
+        "transfer: it bounds rather than replaces."),
+    "closure.KILLER_CELL_BASELINE_FREE_SHARE": (
+        "CANNOT, and this one is circular rather than merely absent. The baseline IS the divisor of "
+        "that element's own outcome calibration, so asking the model to reproduce the paper's arm "
+        "is asking it to reproduce the number it was given. No measurement can bound it; what would "
+        "is a counted control arm, which that paper does not have."),
+}
+
+
+def against_the_measured_curve(n: int = 1500, seed: int = 21) -> dict[str, object]:
+    """The survival layer read against the one curve measured in these dogs, in the answer path.
+
+    WHY THIS IS A PRODUCTION FUNCTION AND NOT ONLY A TEST. `MEASURED_COMPARATOR_CURVE` was consumed
+    by a test assertion and by NO path that produces an answer, which is the same defect as a
+    correction that is reported beside a calculation instead of inside it: the calibration target
+    existed and nothing that states a verdict ever consulted it. It is now returned by
+    `report.headline()`, so the gap travels with the answer.
+
+    The gap is reported and NOT closed. The layer is too harsh at every point and no input was
+    tuned to fix that; the one input demonstrably read from the wrong arm was corrected and the
+    residual stands. Reproducing a measurement is also a CONSTRAINT on an input correction and not
+    only a check on it, so each range with no measured end was tested against this curve; what that
+    yielded is in WHAT_THE_MEASURED_CURVE_CAN_AND_CANNOT_BOUND, and the answer for all three is
+    that it bounds none of them, for three different and stated reasons.
+    """
+    from . import closure as cl
+    from . import report as rp
+    state = cl.State("III", cl.INTACT, cl.NO_ROOM)
+    care = cl.standard_care_for(state)
+    if tuple(sorted(care.elements)) != tuple(sorted(MEASURED_COMPARATOR_ARM)):
+        raise ValueError(
+            f"the comparator arm is {sorted(care.elements)} and the measured cohort is "
+            f"{sorted(MEASURED_COMPARATOR_ARM)}; this check is only a check while they match")
+    curve = survival_curve(rp.outcome_of(care, state, n=n), np.random.default_rng(seed))
+    points = {}
+    for day, measured in MEASURED_COMPARATOR_CURVE.items():
+        modelled = float(np.mean(curve[day]))
+        points[day] = {"measured": measured, "modelled": modelled,
+                       "ratio": modelled / measured}
+    worst = min(p["ratio"] for p in points.values())
+    return {
+        "arm": sorted(care.elements),
+        "cohort": "41 dogs, high grade, incomplete excision then definitive radiation",
+        "points": points,
+        "the_layer_is_too_harsh_everywhere": all(p["ratio"] < 1.0 for p in points.values()),
+        "worst_ratio": worst,
+        "was_anything_tuned_to_close_it": False,
+        "what_this_curve_bounds": WHAT_THE_MEASURED_CURVE_CAN_AND_CANNOT_BOUND,
+        "why": MEASURED_COMPARATOR_WHY,
+    }
+
+
+def which_arm_does_each_input_move(n: int = 1200, seed: int = 21) -> dict[str, object]:
+    """Classify every declared range by WHICH ARM of the net-survival gate it moves.
+
+    Run this BEFORE trusting a cell-wise grade of the gate. A range shared by both arms cannot move
+    a difference however large its effect, and a range in one arm only moves the difference by its
+    whole effect; "it flips no verdict cell" means opposite things in the two cases and a grade that
+    does not separate them is unreadable.
+
+    EVERY PROBE NEEDS A CONTROL THAT MUST COME BACK THE OTHER WAY, because the ways of being wrong
+    in the writing outnumber the ways of being right. Two are built in and asserted: the
+    other-cause multiplier is applied to both curves in `survival_curve`, so it MUST classify as
+    both arms; and the anthracycline prior acts on a drug that only the programme contains, so it
+    MUST classify as the programme alone. A run where either control comes back as "neither" is a
+    broken probe, not a finding, and it raises.
+    """
+    from . import closure as cl
+    from . import report as rp
+    state = cl.State("III", cl.INTACT, cl.NO_ROOM)
+    care = cl.standard_care_for(state)
+
+    def arms(tag: str) -> tuple[float, float]:
+        a = survival_curve(rp.outcome_of(rp.RECOMMENDED, state, n=n), np.random.default_rng(seed))
+        b = survival_curve(rp.outcome_of(care, state, n=n), np.random.default_rng(seed))
+        return float(np.mean(a[730])), float(np.mean(b[730]))
+
+    ranges = {
+        "closure.THETA_RANGE": (cl, "THETA_RANGE"),
+        "closure.ANTHRACYCLINE_PRIOR": (cl, "ANTHRACYCLINE_PRIOR"),
+        "closure.KILLER_CELL_BASELINE_FREE_SHARE": (cl, "KILLER_CELL_BASELINE_FREE_SHARE"),
+        "survival.TIME_TO_SPREAD_RANGE": (__import__(__name__, fromlist=["x"]),
+                                          "TIME_TO_SPREAD_RANGE"),
+        "survival.DEATH_AFTER_SPREAD": (__import__(__name__, fromlist=["x"]),
+                                        "DEATH_AFTER_SPREAD"),
+        "survival.DEATH_AFTER_LOCAL_RECURRENCE": (__import__(__name__, fromlist=["x"]),
+                                                  "DEATH_AFTER_LOCAL_RECURRENCE"),
+        "survival.OTHER_CAUSE_MULTIPLIER": (__import__(__name__, fromlist=["x"]),
+                                            "OTHER_CAUSE_MULTIPLIER"),
+    }
+    base_p, base_c = arms("base")
+    eps = 0.002
+    out = {}
+    for label, (mod, attr) in ranges.items():
+        lo, hi = getattr(mod, attr)
+        moved_p = moved_c = False
+        for value in (lo, hi):
+            setattr(mod, attr, (value, value))
+            try:
+                p, c = arms(label)
+            finally:
+                setattr(mod, attr, (lo, hi))
+            moved_p = moved_p or abs(p - base_p) > eps
+            moved_c = moved_c or abs(c - base_c) > eps
+        out[label] = ("both arms" if moved_p and moved_c else
+                      "the programme only" if moved_p else
+                      "standard care only" if moved_c else "neither arm")
+    controls = {
+        "survival.OTHER_CAUSE_MULTIPLIER": "both arms",
+        "closure.ANTHRACYCLINE_PRIOR": "the programme only",
+    }
+    broken = {k: (out[k], want) for k, want in controls.items() if out[k] != want}
+    if broken:
+        raise ValueError(
+            f"this probe's controls did not come back the other way, so the run is a broken probe "
+            f"and not a finding: {broken}. The other-cause multiplier is applied to both curves in "
+            f"survival_curve, and the anthracycline is in the programme and not in standard care.")
+    return {
+        "by_range": out,
+        "controls_that_came_back_right": controls,
+        "how_to_read_it": (
+            "A range moving BOTH arms cannot flip a verdict that is a difference, however large its "
+            "effect on the level: that is why this line's cell-wise grade shows the survival ranges "
+            "flipping nothing, and it is a property of the construction rather than of the ranges. "
+            "A range moving ONE arm moves the difference by its whole effect, so flipping nothing "
+            "there is a real statement about its size."),
+    }

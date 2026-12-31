@@ -360,6 +360,95 @@ def how_many_cells_does_each_caveat_move(n: int = 1200) -> dict[str, object]:
     }
 
 
+def is_each_range_actually_read(n: int = 600) -> dict[str, object]:
+    """The strong form of a harmlessness claim: poison the value so that READING it raises.
+
+    "Flipping no verdict cell" has two very different causes and a sweep cannot tell them apart: the
+    range is read and the answer does not depend on it, or the range is never read at all. Replacing
+    the value with an object that raises on use settles it as a FACT ABOUT THE CODE rather than
+    about the readings tried. A range that is read AND flips nothing is genuinely harmless; one that
+    is never read is an inert placeholder and the claim about it is empty.
+
+    CONTROL, because the first version of this check in another line raised a type error on every
+    key and recorded that as a read: a range known to be read (the additivity range, which flips
+    four cells) must come back as read, and a name that exists nowhere must come back as NOT read.
+    If either control fails the run raises rather than reporting.
+    """
+    import numpy as _np
+    from . import report as rp
+    from . import survival as sv
+
+    class _Poison(tuple):
+        def __iter__(self):
+            raise LookupError("this range was read")
+
+        def __getitem__(self, i):
+            raise LookupError("this range was read")
+
+    def reads(mod, attr) -> bool:
+        kept = getattr(mod, attr)
+        setattr(mod, attr, _Poison((0.0, 1.0)))
+        try:
+            state = cl.State("III", cl.INTACT, cl.NO_ROOM)
+            # THE WHOLE ANSWER PATH. The first version called only `outcome_of`, which builds the
+            # Outcome and never reads the survival curve, so DEATH_AFTER_SPREAD came back NOT READ
+            # although it had been swept successfully minutes earlier. A probe exercising less than
+            # the answer path reports absence of READING where there is absence of RUNNING.
+            out = rp.outcome_of(rp.RECOMMENDED, state, n=n)
+            sv.survival_curve(out, _np.random.default_rng(11))
+            sv.net_survival(out, rp.outcome_of(cl.standard_care_for(state), state, n=n),
+                            _np.random.default_rng(11))
+        except LookupError:
+            return True
+        except Exception as exc:                      # any other error is a broken probe
+            raise ValueError(
+                f"poisoning {mod.__name__}.{attr} raised {type(exc).__name__} rather than the "
+                f"probe's own LookupError, so this run cannot tell a read from a crash") from exc
+        finally:
+            setattr(mod, attr, kept)
+        return False
+
+    targets = {
+        "closure.THETA_RANGE": (cl, "THETA_RANGE"),
+        "closure.ANTHRACYCLINE_PRIOR": (cl, "ANTHRACYCLINE_PRIOR"),
+        "closure.KILLER_CELL_BASELINE_FREE_SHARE": (cl, "KILLER_CELL_BASELINE_FREE_SHARE"),
+        "survival.DEATH_AFTER_SPREAD": (sv, "DEATH_AFTER_SPREAD"),
+        "survival.TIME_TO_SPREAD_RANGE": (sv, "TIME_TO_SPREAD_RANGE"),
+    }
+    out = {label: reads(mod, attr) for label, (mod, attr) in targets.items()}
+    # the negative control: a name nothing reads
+    cl._PROBE_CONTROL_UNREAD = (0.0, 1.0)
+    try:
+        out["closure._PROBE_CONTROL_UNREAD (negative control)"] = reads(
+            cl, "_PROBE_CONTROL_UNREAD")
+    finally:
+        del cl._PROBE_CONTROL_UNREAD
+    # ONE POSITIVE CONTROL PER LAYER. The first version had one, in the closure layer, so it did
+    # not catch that the exercise path never reached the survival layer at all.
+    for control, why in (("closure.THETA_RANGE", "it flips four verdict cells"),
+                         ("survival.DEATH_AFTER_SPREAD",
+                          "sweeping it moved the comparator from 0.603 to 0.870 of the measured "
+                          "value, so it is certainly read")):
+        if not out[control]:
+            raise ValueError(
+                f"the positive control {control} failed, and {why}, so this is a broken probe and "
+                f"not a finding: the exercise path is not reaching the layer it lives in")
+    if out["closure._PROBE_CONTROL_UNREAD (negative control)"]:
+        raise ValueError(
+            "the negative control failed: a name nothing reads came back as read, so this probe "
+            "reports every key as read and its findings are empty")
+    return {
+        "read_by_the_answer_path": {k: v for k, v in out.items() if "control" not in k},
+        "both_controls_came_back_the_other_way": True,
+        "why_it_matters": (
+            "Two of these ranges move the programme arm only and flip no verdict cell. That is a "
+            "substantive harmlessness result ONLY if they are read; poisoned, both raise, so they "
+            "are read and the answer does not depend on them. The four that move both arms cannot "
+            "flip a difference whatever they are, which is a separate statement."),
+    }
+
+
+
 # THE REGISTRY MUST STAY LAST IN THIS FILE. Three times now a guard has been appended after it
 # and the module has failed to import on a NameError; a test asserts the ordering by AST so the
 # fault reports itself as an ordering problem rather than as an import error.
@@ -378,6 +467,7 @@ GUARDS = {
     "whose_measurement_is_each_bound": whose_measurement_is_each_bound,
     "every_share_declares_its_axis": every_share_declares_its_axis,
     "how_many_cells_does_each_caveat_move": how_many_cells_does_each_caveat_move,
+    "is_each_range_actually_read": is_each_range_actually_read,
 }
 
 WHAT_EACH_ONE_REFUSES = {
@@ -402,6 +492,9 @@ WHAT_EACH_ONE_REFUSES = {
                                            "load-bearing because it can flip a verdict somewhere in "
                                            "the space and not because it mattered in whichever "
                                            "programme happened to be scored",
+    "is_each_range_actually_read": "nothing, by raising; it settles whether a range that flips no "
+                                   "cell is READ AND HARMLESS or never read at all, by poisoning "
+                                   "the value so that reading it raises",
 }
 
 

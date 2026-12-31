@@ -296,6 +296,7 @@ def headline() -> dict[str, object]:
         "easiest_state": cl.conjunction(RECOMMENDED, easiest, _rng(), 2500),
         "gates_at_the_hardest_state": gates(RECOMMENDED, hardest),
         "net_survival_at_the_hardest_state": net_against_standard_care(RECOMMENDED, hardest),
+        "against_the_one_measured_curve": sv.against_the_measured_curve(),
     }
 
 
@@ -478,6 +479,17 @@ RETIRED = {
     "0.037": "local with the electric-pulse drug under the same uncorrected inputs; now 0.050",
     "24 searched combinations": "the search covered the systemic block only; it now covers both "
                                 "blocks, 192 combinations",
+    # Added 2026-12-31 after the prose check found three of these still live in the current answer.
+    # A record that keeps superseded blocks beneath the current answer leaves numbers behind, and no
+    # test can fail on prose, so the prose needs a guard of its own.
+    "0.300 of the 0.33": "the worst organ load read at one state; now 0.2977 across all twelve",
+    "spread to 0.104": "the hardest state's spread figure before the spread timing was corrected; "
+                       "now 0.101",
+    "0.407 against": "the electric-pulse agent's load read at another state; now 0.404 at the scar "
+                     "state the sentence is about",
+    "0.406 if it replaces": "the same, for the swap; now 0.405",
+    "inside the budget in 41 per cent": "the share before the margin condition was priced in, and "
+                                        "it sat beside a 43 in the same block; now 43",
 }
 RETIRED_MAY_APPEAR_ONLY_NEAR = ("SUPERSEDED", "superseded", "retired", "was written", "before",
                                 "challenged", "corrected", "replaced")

@@ -48,6 +48,31 @@ cuts the share of the swept space inside the budget from 43 per cent to 33. Its 
 ten dogs behind it. Wes's standing preference where margin trades against confidence is confidence,
 so the programme above stands and this one sits beside it for him to overrule.
 
+**THE CEILING BELOW WAS CHALLENGED BY WES AND THE CHALLENGE POINTS THE OTHER WAY HERE.** He rejects a
+population lifespan as the ceiling, because he believes these cancers are part of why dogs do not live
+longer, so cancer deaths sit inside the figure and using it as the competing risk assumes the answer.
+The life table here IS all-cause (Teng 2022), and `OTHER_CAUSE_MULTIPLIER` of 0.7 to 1.0 is the
+correction for that overlap. Checked against sourced cause-of-death shares from the same
+primary-care data, via PubMed: neoplasia is **33.0 per cent of deaths in Rottweilers, with a further
+7.1 per cent mass-associated** (O'Neill 2017, PMID 29201384,
+[doi](https://doi.org/10.1186/s40575-017-0051-7)) and **15.8 per cent of recorded-cause deaths in
+Boxers** (O'Neill 2023, PMID 37259166, [doi](https://doi.org/10.1186/s40575-023-00129-w)).
+
+**Two ceilings follow, and conflating them was the real error -- mine, and in the generous
+direction.** Curing THIS tumour does not prevent the other cancers a dog can die of, so for scoring
+competing risk must keep every other cancer in it: that is all-cause times about 0.985, and the
+ceiling is **0.645 at two years and 0.149 at five**. The declared 0.7-to-1.0 range has a midpoint
+near 0.85, which is almost exactly the Boxers' WHOLE-CLASS share, so the 0.688 and 0.205 quoted
+below were already closer to a ceiling for closing the entire class of these diseases than for curing
+this one. **So the ceiling was not contaminated against a cure; it was already crediting this
+programme with preventing deaths it cannot prevent.** Stated plainly because the concern was
+reasonable and the direction is the opposite of the one expected.
+
+**And Wes's premise is now quantified rather than argued.** If the whole class were closed, five-year
+survival at the hardest state goes from 0.149 to **0.301 at the Rottweiler neoplasia share and 0.348
+counting mass-associated deaths** -- it roughly doubles. That is a large number and it supports the
+premise. It is not what this one line's programme buys, and the record keeps the two apart.
+
 **WHAT A PERFECT CURE IS WORTH, which bounds every argument about an agent.** Priced before any
 agent is adjudicated, by reading each state's survival with the cancer gone outright against its
 survival under the programme. **The ceiling is 0.688 at two years and 0.205 at five, and it is the
@@ -72,6 +97,15 @@ they are discrete verdicts at the central parameter estimate, which is what was 
 odds, and inside a world that closes up to 3.8 per cent of dogs still hold tumour. Each share now
 declares its axis in `closure.THE_SHARES_AND_THEIR_AXES` and a thirteenth guard fails when a new one
 appears undeclared.
+
+**AND THE MEASURED CURVE NOW BOUNDS IT, which the record could not say before.** Swept against the
+41-dog curve the fit improves MONOTONICALLY as this bound falls: worst ratio 0.603 at 1.00, 0.641 at
+the declared 0.90, 0.870 at 0.30. **So the declared range 0.90 to 1.00 is the worst-fitting end of
+the whole plausible interval** -- which matters, because this is the bound that runs against the
+comparator. It is still not changed, and now for a better reason than "no sourced replacement": the
+fit NEVER CLOSES, even at 0.30, so a residual survives the whole sweep and something else in the
+layer is also too harsh. Moving this one to fit would be tuning one parameter to absorb another's
+error. The measurement bounds it and does not identify it.
 
 **ONE CORRECTION TO THIS RECORD'S OWN WORDING, found by grading the bounds over the cells.** This
 file has called `survival.DEATH_AFTER_SPREAD` the load-bearing bound, because it runs against the
@@ -1013,7 +1047,7 @@ standard care at any point, and every one of them drops the checkpoint antibody.
 is now the operation (or the whole muscle inside its fascia where no width is available), the bed read
 during it, full-course radiation, daily tablets, the anthracycline, the vessel vaccine and killer
 cells: **local 0.1151, spread 0.1040** at the hardest state, worst organ skin and wound 0.300 inside
-the 0.33 budget, inside the budget in 41 per cent of the swept space, **treatment mortality 1.20 per
+the 0.33 budget, inside the budget in 41 per cent (SUPERSEDED: 43 after the later corrections) of the swept space, **treatment mortality 1.20 per
 cent**, and ahead of standard care at every point of the curve, by 0.015 at 30 days.
 
 **29. THE COST OF THAT, STATED RATHER THAN BURIED: SIX OF THE NINE LOCAL CLOSURES NOW REST ON A
@@ -1084,6 +1118,8 @@ PROPORTION IN THIS COMPARTMENT, NOT SHORT OF DOSE.** The one agent it has whose 
 reduced proportion from a controlled comparison is the electric-pulse drug, 7 of 21 against 15 of 22
 in the same cohort, and it takes the delay-dependent closures from six to none. It cannot be
 afforded: 0.407 against the 0.33 budget beside the rest of the programme, and 0.406 if it replaces
+(both figures SUPERSEDED later the same evening, when the load was re-read at the scar state the
+sentence is about: 0.404 and 0.405. The conclusion is unchanged and the numbers are not)
 the tablets. Searched across the axes rather than assumed. So the statement is not that more drug is
 needed; it is that this catalogue has one shrinkage-measured local agent and cannot pay for it, and
 the next thing that would move the clearing count is a local agent measured by proportion whose
@@ -1203,7 +1239,10 @@ is**, so the recommended programme is unchanged and this sits beside it as the a
 trade stated, for him to overrule. The judgement is mine and it is reversible in one line of code.
 **STRENGTHENED the same evening, and this is now the stronger reason:** the six states it closes were
 priced, and at grades I and II a scar state has **under three points of two-year survival left to
-win** (+0.020, and +0.009 at five years). So the element costs wound harm in all twelve states, and a
+win** (+0.020, and +0.009 at five years). **RE-OPENED against the corrected competing risk and the
+decision survives, slightly strengthened:** on the tumour-only risk the biggest prize falls from
++0.082 to +0.074 and the four scar states from +0.0195 to +0.0162, so the element buys less than
+before, not more. So the element costs wound harm in all twelve states, and a
 third of the toxicity robustness, to buy at most two points in four of them and six points in the two
 grade III scar states. That is an argument from the size of the prize rather than from a preference
 about margins, and it points the same way.
@@ -1355,3 +1394,153 @@ share of a figure's variance while flipping no mark, which is why the reliance d
 below `GUARDS` while being added to it, and the module then fails to import on a NameError, so every
 test errors at collection and none of them says "ordering". A test now asserts by AST that no guard
 named in the registry is defined below it.
+
+
+---
+
+## 2026-12-31, a calibration target that only a test consulted, and three probes with controls
+
+**48. THE ONE MEASURED CURVE WAS CONSUMED BY A TEST AND BY NO PATH THAT STATES AN ANSWER.** Checked
+after another line found a correction written as a second function reporting beside the live one.
+Nothing in this line is a parallel SCORER -- `holding_and_clearing` calls the same `local_failure` the
+verdict reads, `headline()` computes every figure live and stores none, and the superseded blocks are
+prose. **But `MEASURED_COMPARATOR_CURVE` was read by one test assertion and by nothing else**, which
+is the same defect in a different place: the calibration target existed and no answer-producing path
+consulted it. Now returned by `headline()` as `against_the_one_measured_curve`, so the gap travels
+with the answer: 0.655 / 0.306 / 0.111 modelled against 0.85 / 0.43 / 0.18 measured, too harsh at
+every point, and nothing tuned to close it. The arm check RAISES rather than quietly comparing two
+cohorts. One stale number was also found in the package's own prose, where the record-pinning test
+does not reach: `closure.py` said the electric-pulse agent fails at 0.407, which tonight's
+recomputation superseded with 0.404.
+
+**49. REPRODUCING A MEASUREMENT AS A CONSTRAINT ON AN INPUT, applied to all FOUR ranges with no
+measured end -- not three.** The count was given to me as three and this line's own guard says four,
+which the test caught. The answers differ and each is stated: **additivity CANNOT be bounded** by this
+curve, for a structural reason worth keeping -- additivity needs two or more ratios to act on and the
+comparator arm has one, the operation setting the base and radiation being the only ratio composed
+onto it, so the curve is identical to three decimals from theta 0 to 1; **the anthracycline CANNOT**,
+being absent from that arm, and is already bounded by a power calculation on its own trials rather
+than by a sweep; **the killer-cell baseline CANNOT, and circularly** -- it IS the divisor of its own
+outcome calibration, so asking the model to reproduce that arm asks it to reproduce the number it was
+given; and **death-after-spread CAN, directionally**, which is the one that pays and is recorded in
+the current answer above.
+
+**50. WHICH ARM EACH INPUT MOVES, CLASSIFIED BEFORE THE CELL GRADE IS READ.** Six ranges flip no
+verdict cell and that sentence means two different things. **Four move BOTH arms** (time to spread,
+death after spread, death after local recurrence, other-cause survival), so flipping nothing is a
+property of the construction -- both arms are drawn against one nuisance stream on purpose. **Three
+move the programme arm alone** (additivity, the anthracycline prior, the killer-cell baseline), and
+of those only additivity flips a cell, so for the other two "flips nothing" is a substantive statement
+about their size rather than an artefact. None moves standard care alone and none moves neither.
+
+**51. AND THE STRONG FORM OF HARMLESSNESS: POISON THE VALUE SO THAT READING IT RAISES.** A sweep
+cannot distinguish "read and the answer does not depend on it" from "never read at all". Replacing
+each range with an object that raises on use settles it as a fact about the code: **all five raise**,
+so each is read and harmless rather than inert.
+
+**EVERY ONE OF THE THREE PROBES WRITTEN TONIGHT WAS WRONG FIRST, in a different way, and each was
+caught only by a control that had to come back the other way.** The cell grade read the closure layer
+alone and called the four survival ranges inert. The share-axis guard scanned its own module and
+matched its own prose. And this poison probe exercised only the Outcome builder, so it reported
+death-after-spread as NOT READ **minutes after a sweep of that very range had visibly moved the
+comparator curve** -- absence of RUNNING read as absence of READING. The fix is now in the shape of
+the probes rather than in care: a positive control in EACH LAYER (the one-layer control is what
+missed it), and a negative control, a name nothing reads, which must come back unread.
+
+**52. DEFINITION OR SELECTION, asked of this line's maximum.** Two different things wear the word.
+Inside one state the budget test is a DEFINITION and carries no bias: `passes` asks whether EVERY
+organ is under budget in that draw, taking no maximum per draw. The upward bias found earlier was a
+SELECTION one level up, across the twelve states, where the reported share was the most favourable
+state's. That is why the fix was to read it at the state that BINDS and not to change the per-draw
+test.
+
+
+---
+
+## 2026-12-31, Wes on the ceiling: the challenge is right in general and reversed here
+
+**53. "THESE DISEASES ARE PART OF THE REASON WHY DOGS DON'T LIVE LONGER, SO 10 YEARS IS AN IMPORTANT
+HOLD."** The objection is to using a population lifespan as the ceiling on what a cure is worth, since
+cancer deaths sit inside that figure. It applies to this line: the life table is all-cause and the
+correction for the overlap, `OTHER_CAUSE_MULTIPLIER`, was asserted at 0.7 to 1.0 rather than derived.
+Derived now, from cause-of-death shares in the same primary-care data (via PubMed): neoplasia is 33.0
+per cent of Rottweiler deaths plus 7.1 per cent mass-associated (PMID 29201384) and 15.8 per cent of
+recorded-cause Boxer deaths (PMID 37259166). A neoplastic share of 16 to 40 per cent implies a
+multiplier of 0.60 to 0.84, so **the top of the declared range, 1.0, is outside what the data
+support** -- 1.0 charges the whole all-cause table to other causes, which is conservative about the
+programme and assumes the answer about the value of a cure.
+
+**But the direction of the error in this line is the opposite of the one feared, and that is the
+finding.** Removing THIS tumour does not remove the rest of the class, so the competing risk must
+retain every other cancer: all-cause times about 0.985, giving **0.645 at two years and 0.149 at
+five**. The declared range's midpoint, near 0.85, is almost exactly the Boxers' whole-class share, so
+**the 0.688 and 0.205 the record quoted were already a whole-class ceiling in a single-disease
+calculation**, crediting this programme with deaths it cannot prevent. The correction owed therefore
+makes the ceiling LOWER, not higher.
+
+**WES'S PREMISE, QUANTIFIED.** If the whole class of these diseases were closed, five-year survival at
+the hardest state goes from 0.149 to 0.301 at the Rottweiler neoplasia share and 0.348 counting
+mass-associated deaths: it roughly doubles. That is the number behind his statement, and it is large.
+It is also a statement about twenty-two lines and not about this one, which is why the record now
+carries both ceilings with the assumption each makes written beside it.
+
+**THE DECISION IT WAS SUPPOSED TO RE-OPEN SURVIVES.** The photodynamic element was left out because
+the four scar states it closes at grades I and II are worth +0.0195 of two-year survival. On the
+corrected risk they are worth +0.0162 and the biggest prize anywhere falls from +0.082 to +0.074, so
+it buys less than before. A decision that survives a corrected input is worth more than one never
+tested, and this one moved in the direction that confirms it.
+
+**ALSO SETTLED FROM THE SAME MESSAGE, with nothing owed here.** Ten years means ten years ALIVE and
+not eradication under another name: this line's quantity is already a residual probability read
+through a survival curve with four competing risks, so the horizon is read in survival. Compartment
+replacement and castration are out as closures everywhere: neither appears in this catalogue. The
+mechanism point that removing a cause of death hands back an AREA BETWEEN CURVES rather than a share
+of deaths is already how this layer reports -- every figure above is a survival probability at a named
+day, never a count of deaths redistributed.
+
+**54. AND A HOISTING CHECK, after another line found a term computed once per route while the filter
+ran inside the loop.** Nothing here is hoisted: every element of the programme was dropped in every
+state where it is given and the answer moved, with two declared exceptions that are the model being
+right -- an intention to take a margin changes nothing where no width is available, because the base
+is read from the cut-through arm whatever the plan says, and where the exact combination was MEASURED
+the anchor outranks any composition, so an element outside the anchor cannot move it.
+
+
+---
+
+## ON HOLD from 2026-12-31 19:06 UTC, by Wes: "focus on the original 3 lines, put others on hold"
+
+**STATE AT THE PAUSE: nothing is part-done.** 211 tests pass, the branch is pushed, and the three
+figures at the top of this file (the twelve-state counts, the in-budget share and the worst organ
+load) are produced by the verdict path and pinned to it by a test that fails both ways.
+
+**ONE NAMED OPEN ITEM, with its method written down so it does not have to be rediscovered.**
+
+**THE TEN-YEAR GAIN MUST BE THE AREA BETWEEN THE TWO SURVIVAL CURVES, NOT A PROBABILITY GAP AT A
+POINT.** Everything in this file prices a cure as a difference in the share alive at two years and at
+five. That is the wrong quantity for a ten-year question, and the reason is mechanical: **removing a
+cause of death does not hand back its share of the deaths as extra years, because the dogs saved then
+die of something else.** The gain in LIFE is the area between the curves, integrated to the horizon.
+It matters here rather than being a technicality, because canine cancer mortality peaks where the
+survival curve is steepest, around eight to eleven years, and the dogs in this line start at 10.6.
+
+What to do when the hold lifts, in order:
+
+1. Integrate `survival_curve` to 3,650 days for the programme, for standard care and for the
+   cancer-gone arm, and report **dog-years gained** per state, beside the point figures rather than
+   instead of them. The curve already runs to 1,825 days; extending it needs the life table past age
+   15, which `LIFE_TABLE` does not have and which is the one input to source first.
+2. **Expect the ranking of states to change**, which is what makes this worth doing rather than a
+   presentational fix: on another line this reversed the ranking of strata, and a wide two-year gap
+   in the most advanced stratum bought under one extra year. In this line the states with the biggest
+   two-year prize are the grade III ones, whose dogs are also the ones dying soonest, so the states
+   that look best now are exactly the ones most likely to shrink.
+3. Re-read the photodynamic decision against dog-years rather than points. It has now survived two
+   pricings (+0.0195 then +0.0162 of two-year survival in the four states it closes) and this is the
+   third and the most demanding.
+
+**AND THE FIGURES THAT ARE ALREADY SUPERSEDED, so nobody quotes a contaminated ceiling.** The ceiling
+of **0.688 at two years and 0.205 at five is a WHOLE-CLASS ceiling** reported in a single-disease
+calculation, as the current-answer block above now records. For this programme alone the competing
+risk retains every other cancer and the ceiling is **0.645 and 0.149**. Both are point figures and
+both are superseded in kind by the area calculation above, not only in value.

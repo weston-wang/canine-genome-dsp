@@ -1163,7 +1163,7 @@ def holding_and_clearing(prog: "Programme", n: int = 4000) -> dict[str, object]:
             "below the threshold and not shown to be rarer than it. The catalogue is short of an "
             "agent in this compartment whose evidence is a reduced PROPORTION rather than a longer "
             "time, and the one such agent it has, the electric-pulse drug, cannot be afforded "
-            "alongside the rest: it fails the toxicity gate at 0.407 against the 0.33 budget. So "
+            "alongside the rest: it fails the toxicity gate at 0.404 against the 0.33 budget. So "
             "this is a gap in the catalogue, not a shortage of dose."),
     }
 
