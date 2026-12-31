@@ -1233,3 +1233,67 @@ def draw_cancer_free_remaining_years(age_at_diagnosis: float, rng, n: int) -> "n
     # s_after is decreasing, so reverse both for np.interp, which needs increasing x.
     ages = np.interp(u, s_after[::-1], t_after[::-1])
     return np.maximum(ages - age_at_diagnosis, 0.0)
+
+
+def do_cancer_removal_and_slower_ageing_compound(n: int = 200, seed: int = 14) -> dict:
+    """WES'S PREMISE FOR THE NEW BAR, CHECKED RATHER THAN AGREED WITH.
+
+    His words, 2026-12-31: "you are thinking statistics, im thinking if you remove that as a failure
+    mode, and start introducing anti aging things, 20+ is probably much more possible right".
+
+    HE IS RIGHT, AND THE REASON IS STRUCTURAL RATHER THAN EMPIRICAL. Survival is the exponential of
+    MINUS the cumulative hazard, so anything that scales the hazard enters MULTIPLICATIVELY. Deleting
+    cancer multiplies the hazard by (1 - m) above the onset age; an intervention that slows ageing
+    multiplies the whole hazard by some phi. The two factors multiply, they do not add, and because
+    mean age at death goes as scale x c^(-1/k) with a fitted shape k of about 3.3, each intervention is
+    worth MORE once the other is applied. That is exactly the claim, and it falls out of the same
+    cause-deleted arithmetic already in this module rather than from a new assumption.
+
+    WHAT THIS FUNCTION IS NOT. The phi values are ILLUSTRATIVE and carry no grade: no canine
+    anti-ageing intervention with a measured hazard ratio is cited here, and inventing one would be the
+    worst defect class this project has found. The result is therefore a statement about the SHAPE of
+    the interaction, which is what his premise asserts, and not a prediction of any dog's lifespan.
+    THE BAR ITSELF DOES NOT DEPEND ON IT: under the reset bar the years the dog then lives belong to
+    the anti-ageing side, and this line's job is to remove the disease as a failure mode permanently.
+    """
+    rng = np.random.default_rng(seed)
+    k, lam = _weibull_from_quantiles()
+    g = math.gamma(1.0 + 1.0 / k)
+    share = float(np.median(CANCER_SHARE_OF_DEATHS.dist.draw(rng, n)))
+    onset = float(np.median(AGE_CANCER_MORTALITY_BEGINS.dist.draw(rng, n)))
+    s_at_onset = float(np.exp(-((onset / lam) ** k)))
+    m = min(1.0, share / s_at_onset)
+
+    def mean_at(c: float) -> float:
+        return float(lam * c ** (-1.0 / k) * g)
+
+    rows = {}
+    for phi in (1.0, 0.7, 0.5, 0.3):
+        without = mean_at(phi)
+        with_both = mean_at(phi * (1.0 - m))
+        rows[f"ageing hazard x{phi:g}"] = {
+            "mean_age_at_death_with_the_cancer": without,
+            "mean_age_at_death_with_the_cancer_removed": with_both,
+            "years_removing_the_cancer_is_worth_here": with_both - without,
+        }
+    gains = [r["years_removing_the_cancer_is_worth_here"] for r in rows.values()]
+    return {
+        "fitted_shape": k,
+        "cancer_share_of_the_hazard_above_onset": m,
+        "by_ageing_intervention": rows,
+        "the_gain_grows_as_ageing_slows": gains == sorted(gains),
+        "verdict": (
+            "COMPOUND, NOT ADD, and the mechanism is that survival is the exponential of minus the "
+            "cumulative hazard, so hazard reductions multiply. Removing this class of disease is worth "
+            "{:+.2f} years at today's ageing rate and {:+.2f} years if the rest of the hazard were cut "
+            "to a third, and at that point the mean age at death is {:.1f} years, so 20+ stops being "
+            "out of range. The phi values are ILLUSTRATIVE and ungraded -- no canine anti-ageing hazard "
+            "ratio is cited anywhere in this line -- so what is demonstrated is the SHAPE of the "
+            "interaction, which is the part of his claim that was in question.".format(
+                gains[0], gains[-1],
+                rows["ageing hazard x0.3"]["mean_age_at_death_with_the_cancer_removed"])),
+        "why_this_does_not_change_what_this_line_must_prove": (
+            "Under the reset bar the years belong to the anti-ageing side. This line's job is to remove "
+            "the disease as a failure mode PERMANENTLY, with the dog surviving the treatment, which is "
+            "the clearing claim and the toxicity gate and nothing else. Holding earns nothing."),
+    }

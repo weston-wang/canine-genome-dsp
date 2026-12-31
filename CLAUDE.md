@@ -189,7 +189,9 @@ Concrete failures (so the rules have a reason):
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
   toxicity etc all need to be considered"
 - "looking for 10+ years of durability"; and whether 2+ years disease-free is a reasonable inference
-  for 10+
+  for 10+. **SUPERSEDED 2026-12-31 by "THE BAR, RESET" below -- kept because it is what the earlier work
+  was graded against. Ten years was always a conservative TEST FOR CURE rather than a survival
+  prediction; the reset makes that explicit and removes the horizon from the test entirely.**
 - "assuming early detection"
 - Reports "in layman's terms"
 - "I'm not asking if it's been demonstrated, I know it's not."
@@ -197,6 +199,29 @@ Concrete failures (so the rules have a reason):
   access figure transferred from another species, disease or a class-level mechanism is acceptable **if the
   transfer is justified in writing** and the number is graded TRANSFERRED (never MEASURED). A number with no
   basis at all stays ASSUMED and does not count as closure. Do not tune any input to force a closure.
+- **THE BAR, RESET (2026-12-31, and it governs everything above it).** *"you are thinking statistics,
+  im thinking if you remove that as a failure mode, and start introducing anti aging things, 20+ is
+  probably much more possible right"*, then *"ok so anchor everything on that"*. **The bar is no longer
+  ten years alive. It is that the disease is removed as a FAILURE MODE, permanently, with the dog
+  surviving the treatment.** Three consequences, and every line is now graded on them:
+  1. **HOLDING EARNS NOTHING AT ALL**, rather than earning a short horizon. A programme that controls a
+     tumour while it is given has not met the bar.
+  2. **Durability is judged by whether the tumour CAN COME BACK, not by how long a dog is observed.** So
+     an observation window is no longer the measure, and a survival horizon is no longer the test.
+  3. **The years the dog then lives belong to the anti-ageing side, not to this search.** Which is why a
+     lifespan may not bound the prize (rule 16) and why no horizon table is the headline.
+  HIS PREMISE IS CORRECT AND IS CHECKED, NOT TAKEN ON FAITH
+  (`oral_net_survival.do_cancer_removal_and_slower_ageing_compound`): survival is the exponential of
+  MINUS the cumulative hazard, so anything that scales the hazard enters MULTIPLICATIVELY. Removing this
+  class of disease is worth +1.47 years at today's ageing rate and +2.12 years if the rest of the hazard
+  were cut to a third, where mean age at death reaches 19.0 years. The gains **compound rather than
+  add**, exactly as he argued, and the anti-ageing factors in that check are ILLUSTRATIVE and ungraded
+  because no canine anti-ageing hazard ratio is cited anywhere in this project.
+  **THE EVIDENCE FORM THAT NOW COUNTS: the day the last cancer cell is gone, inside the documented
+  dosing window, recorded per closing route.** Spleen reports 97.5 per cent of cured dogs reaching zero
+  before its last dose on day 843; lymph node reports days 44 to 70. Only an endpoint that shows cells
+  were LOST can support that figure (see `docs/ENDPOINT_PERMISSION.md`), so each line must say which of
+  its agents qualify before quoting one.
 - **AGE IS NOT A FACTOR IN THE SEARCH** (2026-12-31): "dont look at age as part of this, im saying that
   shouldnt be a factor in our search from the getgo", after "no all of those hold, i believe these
   diseases are part of the reason why dogs dont live longer, so 10 years is an important hold." So the

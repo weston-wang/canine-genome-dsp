@@ -348,3 +348,21 @@ def test_the_ten_year_caveat_keeps_the_data_statement_and_drops_the_lifespan_one
         "the statement about the curve's fitted range was removed; that half is required")
     assert "WITHDRAWN UNDER RULE 16" in label, (
         "the lifespan comparison is either still live or was deleted without a marker")
+
+
+def test_removing_the_cancer_and_slowing_ageing_compound_rather_than_add():
+    """WES'S PREMISE FOR THE RESET BAR. Hazard reductions multiply, so each is worth more with the other.
+
+    The test is on the SHAPE, which is what his claim asserts, not on any lifespan: the anti-ageing
+    factors are illustrative and ungraded, and a test asserting a predicted age would be asserting a
+    number this line has no source for.
+    """
+    r = ns.do_cancer_removal_and_slower_ageing_compound(n=40)
+    assert r["the_gain_grows_as_ageing_slows"], (
+        "removing the cancer is not worth more as ageing slows, so the two are adding not compounding")
+    gains = [row["years_removing_the_cancer_is_worth_here"]
+             for row in r["by_ageing_intervention"].values()]
+    assert gains[-1] > gains[0] * 1.2, (
+        f"the compounding is only {gains[-1] / gains[0]:.2f}x, which is indistinguishable from adding")
+    assert "ILLUSTRATIVE" in r["verdict"], (
+        "the ungraded anti-ageing factors are not labelled, so the figures read as predictions")

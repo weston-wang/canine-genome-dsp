@@ -11,6 +11,45 @@ Branch `project/oral`. **No pull request exists, on purpose:** the line branches
 
 ## CURRENT POSITION (2026-12-31, latest — supersedes the block below it)
 
+### THE BAR WAS RESET (Wes, 2026-12-31) — read this before any figure on this line
+
+*"you are thinking statistics, im thinking if you remove that as a failure mode, and start introducing
+anti aging things, 20+ is probably much more possible right"*, then *"ok so anchor everything on that"*.
+
+**The bar is no longer ten years alive. It is that the disease is removed as a failure mode,
+permanently, with the dog surviving the treatment.** Recorded in `CLAUDE.md` under "THE BAR, RESET".
+
+- **Holding earns nothing at all**, rather than earning a short horizon.
+- **Durability is judged by whether the tumour can come back**, not by how long a dog is observed.
+- **The years the dog then lives belong to the anti-ageing side**, not to this search.
+
+**WHAT THIS MEANS FOR THIS LINE.** The bar is now the **clearing claim and the toxicity gate, and
+nothing else**: the primary at **53 per cent** of draws and a lung deposit at **22 per cent**, against
+the **8.20 log10** needed, with the whole-course gate passing and binding on the jaw at 0.749. The
+**prize table at two, five and ten years is no longer answering the bar** and is withdrawn as a
+headline — including the extrapolated ten-year row. What it is still good for is the question Wes asked
+about canine lifespan, which the cause-deleted life table answers.
+
+**HIS PREMISE IS CORRECT AND IS CHECKED RATHER THAN ASSUMED.** Survival is the exponential of minus the
+cumulative hazard, so anything that scales the hazard enters multiplicatively. Removing this class of
+disease is worth **+1.47 years** at today's ageing rate and **+2.12 years** if the rest of the hazard
+were cut to a third, where mean age at death reaches **19.0 years**. The gains **compound rather than
+add**, which is exactly his argument, and 20+ stops being out of range. The anti-ageing factors in that
+check are **illustrative and ungraded**: no canine anti-ageing hazard ratio is cited anywhere here, so
+what is demonstrated is the shape of the interaction and not any dog's lifespan.
+`oral_net_survival.do_cancer_removal_and_slower_ageing_compound`.
+
+**WHAT THIS LINE NOW OWES WHEN THE HOLD LIFTS: the day the last cancer cell is gone, inside the
+documented dosing window, per closing route.** Spleen reports 97.5 per cent of cured dogs reaching zero
+before its last dose on day 843; lymph node reports days 44 to 70. Only the three agents here whose
+endpoints show cells were **lost** — wide excision and both caninised checkpoint antibodies — can
+support such a figure, and the 0.89 log10 that a shrinkage endpoint licenses is 11 per cent of the
+distance needed, so the figure will rest on the operation plus a rate extrapolated past its measurement
+window. That has to be said on its face. `docs/ENDPOINT_PERMISSION.md`.
+
+---
+
+
 ### AGE IS NOT A FACTOR IN THE SEARCH (Wes, 2026-12-31) — read this before the prize table
 
 *"dont look at age as part of this, im saying that shouldnt be a factor in our search from the
