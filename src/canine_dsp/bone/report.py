@@ -21,7 +21,10 @@ from . import sites as st
 # as safely as a freshly generated table.
 _PMID = re.compile(r"(?<!\[)PMID (\d+)(?!\]\()")
 _PMCID = re.compile(r"(?<!\[)PMCID (PMC\d+)(?!\]\()")
-_DOI = re.compile(r"(?<!\[)doi (10\.\d{4,9}/[^\s,;]+)")
+# A DOI may itself contain a semicolon (10.1892/0891-6640(2006)20[508:cotras]2.0.co;2), so the
+# pattern stops at whitespace or a comma only, and the trailing-punctuation trimmer below does
+# the rest.
+_DOI = re.compile(r"(?<!\[)doi (10\.\d{4,9}/[^\s,]+)")
 
 # Symbols of the route-by-site grid.
 GRID_SYMBOLS = {
@@ -40,8 +43,12 @@ def linkify(text: str) -> str:
         raw = m.group(1)
         if raw.endswith("](") or "](<https://doi.org/" in raw:
             return m.group(0)                      # already a link
+        # Trim the sentence's punctuation off the end, but keep punctuation the DOI itself holds:
+        # a closing bracket that balances one inside the DOI stays, an unbalanced one does not.
         tail = ""
-        while raw and (raw[-1] in ".)" and not (raw[-1] == ")" and raw.count("(") >= raw.count(")"))):
+        while raw and raw[-1] in ".,;)":
+            if raw[-1] == ")" and raw.count(")") <= raw.count("("):
+                break
             tail = raw[-1] + tail
             raw = raw[:-1]
         return f"[doi {raw}](<https://doi.org/{raw}>){tail}"
@@ -311,6 +318,64 @@ def access_arguments() -> str:
     return head + _table(("Row", "The two arguments under its name", "How it is resolved"), rows)
 
 
+def the_gates() -> str:
+    from . import gates as ga
+
+    growth = ga.growth_bar()
+    day_zero = {n: ga.day_zero_charge(n) for n in (1, 6, 10)}
+    curve = ga.comparator_curve()
+    out = ["Fixed before any treatment is entered, so that no gate can be tuned to admit a "
+           "programme that was already chosen. Every figure below is computed by the module.\n"]
+    out.append("**How fast the disease grows.** Derived, not carried from another line: "
+               f"**{growth['per_day']['median']:.3f} per day** (5th to 95th: "
+               f"{growth['per_day']['p05']:.3f} to {growth['per_day']['p95']:.3f}), a doubling "
+               f"every {growth['doubling_days']['median']:.1f} days. A canine line grown in mice "
+               f"gives {growth['independent_check']['mouse_upper_bound_per_day']:.3f} per day as "
+               "an upper bound, which lands inside that range; it is a check, not an input, "
+               "because the host has no immune control and the line was selected for lung "
+               f"spread ({linkify(growth['independent_check']['source'])}).\n")
+    rows = [(q.name, f"{q.low:g} to {q.high:g}", q.grade, linkify(q.source), q.direction)
+            for q in (ga.TIME_FROM_VISIBLE_TO_DEATH, ga.BURDEN_WHEN_FIRST_VISIBLE,
+                      ga.BURDEN_THAT_KILLS, ga.BURDEN_AT_START_UNDER_EARLY_DETECTION)]
+    out.append(_table(("Input", "Range", "Grade", "Source", "Which way an error points"), rows))
+    out.append("Share of the spread each input carries: "
+               + "; ".join(f"{name}, {share:.0%}" for name, share
+                           in growth["variance_share"].items())
+               + ". The dominant one is the only one measured in this disease, which is the "
+                 "right way round.\n")
+    out.append("**What is paid on day zero.** Per anaesthetic episode and compounded, never as "
+               "one cohort average: "
+               + "; ".join(f"{n} episode{'s' if n > 1 else ''} {d['median']:.1%} "
+                           f"({d['p05']:.1%} to {d['p95']:.1%})"
+                           for n, d in day_zero.items())
+               + ". The figure barely moves with the number of procedures, and that is the "
+                 f"finding rather than a rounding: it is dominated by {day_zero[1]['dominated_by']}"
+                 ", so almost all of it would be there for a single operation.\n")
+    rows = [(q.name, f"{q.low:g} to {q.high:g}", q.grade, linkify(q.source), q.direction)
+            for q in (ga.ANAESTHETIC_DEATH_PER_EPISODE, ga.SURGICAL_DEATH_BOUND)]
+    out.append(_table(("Input", "Range", "Grade", "Source", "Which way an error points"), rows))
+    rows = [(what, figure, linkify(src)) for what, figure, src in ga.LIMB_SPARING_COMPLICATIONS]
+    out.append("Harms of keeping the limb that are not deaths:\n")
+    out.append(_table(("Complication", "How often", "Source"), rows))
+    statement, source, caveat = ga.INFECTION_IS_NOT_ONLY_A_COST
+    out.append(f"**One of them points the other way.** {statement} {linkify(source)} {caveat}\n")
+    out.append("**What standard care already achieves.** The comparator is this curve, not a "
+               "median, and the amputation is netted out of both sides because every arm pays "
+               "for it:\n")
+    rows = [(str(day), f"{v['lowest']:.1%} to {v['highest']:.1%}") for day, v in curve.items()]
+    out.append(_table(("Day", "Share of dogs alive under standard care"), rows))
+    rows = [(name, f"{median:g}", str(dogs), linkify(src))
+            for name, (median, dogs, src) in ga.ARMS.items()]
+    out.append(_table(("Arm", "Median survival, days", "Dogs", "Source"), rows))
+    out.append("The ten-year figure is the point of the whole line: under standard care it is "
+               "effectively zero, at most "
+               f"{curve[3650]['highest']:.2%} on the most generous of the four curves and "
+               f"{curve[1095]['highest']:.1%} even at three years.\n")
+    out.append("**Each gate was handed a case it must reject, and rejected it:** "
+               + "; ".join(f"{k}" for k in ga.verify_the_gates_bite()) + ".\n")
+    return "\n".join(out)
+
+
 def gates() -> str:
     rows = [(what, linkify(known)) for what, known in el.MAY_NOT_BECOME_A_GATE]
     return ("None of these may become a branch that waits for a test. Each is carried as a "
@@ -382,6 +447,7 @@ def _bodies() -> dict[str, str]:
         "grid": grid(),
         "coupled-organs": coupled_organs(),
         "access-arguments": access_arguments(),
+        "the-gates": the_gates(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),

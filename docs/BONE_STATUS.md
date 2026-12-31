@@ -153,9 +153,9 @@ cohort. They are not the donor's, and they are not inherited here either. They a
 re-read at origin, like any other.
 
 <!-- inheritance:begin -->
-Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 6 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `pathlib`, `re` and each other.
+Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 7 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
 
-14 ported, 6 adapted, 2 new on this line, 9 not yet: belongs to the closing work, 1 not applicable yet.
+14 ported, 7 adapted, 2 new on this line, 8 not yet: belongs to the closing work, 1 not applicable yet.
 
 | Component of the reference method | Status here | Where it lives, or why it waits |
 | --- | --- | --- |
@@ -184,7 +184,7 @@ Branched from `project/spleen at commit e2f49a1`. Numbers carried from another l
 | sourced kill rates, growth rate and access figures | not yet: belongs to the closing work | no rate is typed anywhere |
 | whole-course harm limit as a hard gate, loads derived from trial event counts | not yet: belongs to the closing work | the organs are declared; no load is typed |
 | treatment mortality per episode, and net survival over the whole curve against standard care | not yet: belongs to the closing work | the comparator figures are recorded; the curve is not built |
-| a procedure charged once, a drug charged per session | not yet: belongs to the closing work | belongs to the toxicity ledger. It matters more on this line than on any other, because the operation at the start is charged once and the drugs after it per cycle |
+| a procedure charged once, a drug charged per session | adapted | bone.gates.day_zero_charge counts ANAESTHETIC EPISODES rather than procedures, which is the form that fits this line: the charge is per episode and compounded, so a construct with revisions and a course of radiation are charged for what they really repeat. The drug half is still to come with the kill rates |
 | chance-constrained optimisation and shadow prices | not yet: belongs to the closing work | needs doses and loads, which do not exist yet. The lesson carried with it: a shadow price prices the margin, not the verdict |
 | one-parameter sweep of how treatments add | not yet: belongs to the closing work | needs two scored treatments to add. The lesson carried with it: state whether the closure depends on them adding, because on two older lines it does |
 | stated prior and Monte Carlo sweep over each bounded unknown, dominant unknown named | not yet: belongs to the closing work | the unknowns are listed in bone.escapes.MAY_NOT_BECOME_A_GATE |
@@ -869,6 +869,64 @@ Routes:
 - R21: Low oxygen and new blood vessels
 - R22: The cell changes what it feeds on
 <!-- grid:end -->
+
+### The gates every verdict is measured against
+
+<!-- the-gates:begin -->
+Fixed before any treatment is entered, so that no gate can be tuned to admit a programme that was already chosen. Every figure below is computed by the module.
+
+**How fast the disease grows.** Derived, not carried from another line: **0.085 per day** (5th to 95th: 0.065 to 0.114), a doubling every 8.1 days. A canine line grown in mice gives 0.099 per day as an upper bound, which lands inside that range; it is a check, not an input, because the host has no immune control and the line was selected for lung spread (Barroga 1999, [PMID 10342286](https://pubmed.ncbi.nlm.nih.gov/10342286/), [doi 10.1292/jvms.61.361](<https://doi.org/10.1292/jvms.61.361>)).
+
+| Input | Range | Grade | Source | Which way an error points |
+| --- | --- | --- | --- | --- |
+| days from the deposits becoming visible to death | 64 to 102 | measured in dogs with this disease | Difference between relapse and death in cohorts reporting both: 180 and 282 days in the standard arm of the 324-dog randomised trial (LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>)) and 257 and 321 days in 48 dogs (Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), [doi 10.1111/j.1939-1676.1996.tb02031.x](<https://doi.org/10.1111/j.1939-1676.1996.tb02031.x>)). | a shorter interval means faster growth, so the low end is the demanding one |
+| log10 of the number of cells in the smallest deposit a chest radiograph shows | 8.26 to 8.58 | derived from measured figures | A nodule of 7 to 9 mm, measured as the threshold for reliable detection on a radiograph in 18 dogs with confirmed lung deposits, at one gram per cubic centimetre and a thousand million cells per gram: 1.8e8 to 3.8e8 cells (Nemanic 2006, [PMID 16734082](https://pubmed.ncbi.nlm.nih.gov/16734082/), [doi 10.1892/0891-6640(2006)20[508:cotras]2.0.co;2](<https://doi.org/10.1892/0891-6640(2006)20[508:cotras]2.0.co;2>)). In 33 dogs, the four whose radiographs were negative while CT was positive were ALL large or giant-breed dogs with this tumour (Armbrust 2012, [PMID 22515629](https://pubmed.ncbi.nlm.nih.gov/22515629/), [doi 10.2460/javma.240.9.1088](<https://doi.org/10.2460/javma.240.9.1088>)), so in this line's own population a radiograph is read LATE rather than early. | reading the radiograph late means the true burden at relapse is higher, which makes the derived growth SLOWER; so this quantity is biased against the programme, in the safe direction, and the low end is the demanding one |
+| log10 of the number of cells at death | 11 to 12 | derived from measured figures | At a thousand million cells per gram, 1e11 to 1e12 cells is 100 g to 1 kg of tumour. In a dog of median weight 38 kg, measured in 90 dogs with this disease (Culp 2014, [PMID 25356715](https://pubmed.ncbi.nlm.nih.gov/25356715/), [doi 10.2460/javma.245.10.1141](<https://doi.org/10.2460/javma.245.10.1141>)), that is 0.3% to 2.6% of body mass. The upper end is about the mass of both lungs, so it is a PHYSICAL CEILING rather than a biological estimate: a dog cannot carry more lung deposit than it has lung. The lower end is where breathing fails rather than where tissue runs out, and no canine series in this disease weighs the deposits at death (searched). | a higher lethal burden means more doublings in the same interval, so faster growth; the upper end is a ceiling on anatomy, so the derived growth cannot be faster than it allows |
+| log10 of the number of cells in the smallest deposit CT shows | 5.7 to 6.3 | derived from measured figures | About 1 mm on CT in the same 18-dog comparison (Nemanic 2006, [PMID 16734082](https://pubmed.ncbi.nlm.nih.gov/16734082/), [doi 10.1892/0891-6640(2006)20[508:cotras]2.0.co;2](<https://doi.org/10.1892/0891-6640(2006)20[508:cotras]2.0.co;2>)); 5.2e5 to 2.0e6 cells. Microscopic deposits sit below this: 2 of 10 dogs with no visible spread had them (Kerboeuf 2021, [PMID 33947432](https://pubmed.ncbi.nlm.nih.gov/33947432/), [doi 10.1186/s13028-021-00608-9](<https://doi.org/10.1186/s13028-021-00608-9>)), so CT is a floor on what is found, not a floor on what is there. | a treatment has to clear what is BELOW this too, so using it as the burden to clear flatters any programme; the microscopic finding is why the closing work sweeps below it |
+
+Share of the spread each input carries: days from the deposits becoming visible to death, 64%; log10 of the number of cells at death, 32%; log10 of the number of cells in the smallest deposit a chest radiograph shows, 3%. The dominant one is the only one measured in this disease, which is the right way round.
+
+**What is paid on day zero.** Per anaesthetic episode and compounded, never as one cohort average: 1 episode 1.6% (0.3% to 3.0%); 6 episodes 2.1% (0.8% to 3.5%); 10 episodes 2.6% (1.1% to 4.1%). The figure barely moves with the number of procedures, and that is the finding rather than a rounding: it is dominated by the unmeasured surgical death, whose bound is set by cohort size, so almost all of it would be there for a single operation.
+
+| Input | Range | Grade | Source | Which way an error points |
+| --- | --- | --- | --- | --- |
+| chance of an anaesthetic or sedation-related death, per episode | 0.0005 to 0.0017 | measured in dogs in general | 98,036 dogs, prospective: 0.05% in healthy dogs (ASA 1-2, 95% CI 0.04-0.07), 0.17% overall (95% CI 0.14-0.19), 1.33% in sick dogs (ASA 3-5). 47% of the deaths happened after the procedure rather than during it (Brodbelt 2008, [PMID 18466167](https://pubmed.ncbi.nlm.nih.gov/18466167/), [doi 10.1111/j.1467-2995.2008.00397.x](<https://doi.org/10.1111/j.1467-2995.2008.00397.x>)). | the healthy-dog figure flatters a programme with several procedures, so it is the floor and the whole-cohort figure the ceiling; the sick-dog figure is NOT used, because this disease does not make a dog systemically ill |
+| chance of a death caused by the operation itself, as an upper bound | 0 to 0.03 | derived from measured figures | No death reported among about 100 limbs in the series that report complications in detail: 45 dogs with a metal implant (Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/), [doi 10.1111/vsu.12423](<https://doi.org/10.1111/vsu.12423>)), 27 limbs (Seguin 2017, [PMID 28792618](https://pubmed.ncbi.nlm.nih.gov/28792618/), [doi 10.1111/vsu.12698](<https://doi.org/10.1111/vsu.12698>)), 20 dogs randomised between two techniques (Liptak 2006, [PMID 16911152](https://pubmed.ncbi.nlm.nih.gov/16911152/), [doi 10.1111/j.1532-950X.2006.00185.x](<https://doi.org/10.1111/j.1532-950X.2006.00185.x>)) and 8 dogs (Hodge 2011, [PMID 21311080](https://pubmed.ncbi.nlm.nih.gov/21311080/), [doi 10.5326/JAAHA-MS-5504](<https://doi.org/10.5326/JAAHA-MS-5504>)). Rule of three on 100 with no event gives 3%. | this is a bound set by the SIZE of the published series, not a measurement of the operation; it cannot fall below about 3% whatever the surgery does, so a gate that rejects a programme on this number alone is rejecting it for the size of its evidence |
+
+Harms of keeping the limb that are not deaths:
+
+| Complication | How often | Source |
+| --- | --- | --- |
+| infection of the implant or graft | 12 of 27 limbs; 62.5% of 8 dogs | Seguin 2017, [PMID 28792618](https://pubmed.ncbi.nlm.nih.gov/28792618/), [doi 10.1111/vsu.12698](<https://doi.org/10.1111/vsu.12698>); Hodge 2011, [PMID 21311080](https://pubmed.ncbi.nlm.nih.gov/21311080/), [doi 10.5326/JAAHA-MS-5504](<https://doi.org/10.5326/JAAHA-MS-5504>) |
+| mechanical failure of the construct | 15 of 27 limbs; implant loosening in 3 of 8 | Seguin 2017, [PMID 28792618](https://pubmed.ncbi.nlm.nih.gov/28792618/); Hodge 2011, [PMID 21311080](https://pubmed.ncbi.nlm.nih.gov/21311080/) |
+| regrowth in the field | 2 of 27 limbs; 2 of 8 dogs; 24% of 45; up to 28% in earlier series | Seguin 2017, [PMID 28792618](https://pubmed.ncbi.nlm.nih.gov/28792618/); Hodge 2011, [PMID 21311080](https://pubmed.ncbi.nlm.nih.gov/21311080/); Mitchell 2016, [PMID 26731595](https://pubmed.ncbi.nlm.nih.gov/26731595/); Withrow 2004, [PMID 15231525](https://pubmed.ncbi.nlm.nih.gov/15231525/), [doi 10.1245/ASO.2004.10.008](<https://doi.org/10.1245/ASO.2004.10.008>) |
+| the bone breaking after focused radiation instead of surgery | 41% of 123 dogs | Martin 2021, [PMID 33403752](https://pubmed.ncbi.nlm.nih.gov/33403752/), [doi 10.1111/vco.12674](<https://doi.org/10.1111/vco.12674>) |
+
+**One of them points the other way.** In 20 dogs randomised between two limb-sparing techniques, median survival was 685 days in the dogs that developed a post-operative infection against 289 days in those that did not (p = 0.034), and the same direction held for construct failure (685 against 322 days, p = 0.042). Liptak 2006, [PMID 16911152](https://pubmed.ncbi.nlm.nih.gov/16911152/), [doi 10.1111/j.1532-950X.2006.00185.x](<https://doi.org/10.1111/j.1532-950X.2006.00185.x>) So a complication of the limb-sparing arm is also an innate-immune activation, which is a treatment class in this line's own catalogue. It is NOT scored as a benefit here: 20 dogs, not randomised ON infection, and the effect could be confounded by how long a dog has to live to develop one. It is carried because any honest charge for this complication has to state that the evidence on its sign is mixed.
+
+**What standard care already achieves.** The comparator is this curve, not a median, and the amputation is netted out of both sides because every arm pays for it:
+
+| Day | Share of dogs alive under standard care |
+| --- | --- |
+| 30 | 92.9% to 99.4% |
+| 90 | 80.2% to 94.7% |
+| 180 | 64.2% to 80.4% |
+| 365 | 31.3% to 45.5% |
+| 730 | 1.0% to 20.7% |
+| 1095 | 0.0% to 9.4% |
+| 3650 | 0.0% to 0.0% |
+
+| Arm | Median survival, days | Dogs | Source |
+| --- | --- | --- | --- |
+| nothing beyond pain relief | 134 | 162 | Amputation alone, median 19.2 weeks in 162 dogs, 72.5% dead of spread already under way (Spodnick 1992, [PMID 1577656](https://pubmed.ncbi.nlm.nih.gov/1577656/)). This is the floor, and it is the same operation the other arms pay for, which is why it is netted out of both sides. |
+| amputation and carboplatin | 282 | 324 | Standard arm of the 324-dog randomised trial: relapse at 180 days, death at 282 (LeBlanc 2021, [PMID 33753454](https://pubmed.ncbi.nlm.nih.gov/33753454/), [doi 10.1158/1078-0432.CCR-21-0315](<https://doi.org/10.1158/1078-0432.CCR-21-0315>)). |
+| amputation and chemotherapy, pooled | 284 | 470 | 470 dogs across protocols: relapse 291 days, death 284; no protocol beat another (Selmic 2014, [PMID 24512451](https://pubmed.ncbi.nlm.nih.gov/24512451/), [doi 10.1111/jvim.12313](<https://doi.org/10.1111/jvim.12313>)). |
+| amputation and cisplatin, single centre | 321 | 48 | 48 dogs: relapse 257 days, death 321 (Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), [doi 10.1111/j.1939-1676.1996.tb02031.x](<https://doi.org/10.1111/j.1939-1676.1996.tb02031.x>)). |
+
+The ten-year figure is the point of the whole line: under standard care it is effectively zero, at most 0.04% on the most generous of the four curves and 9.4% even at three years.
+
+**Each gate was handed a case it must reject, and rejected it:** a programme ahead only at the end is rejected; a programme ahead at every point passes; ten procedures cost more than one; the growth bar responds to its dominant input.
+<!-- the-gates:end -->
 
 ### Facts that shape the closing work
 

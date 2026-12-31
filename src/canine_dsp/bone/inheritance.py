@@ -33,7 +33,8 @@ BRANCHED_FROM = "project/spleen at commit e2f49a1"
 # on purpose rather than quietly.
 NUMBERS_FROM_OTHER_LINES: tuple = ()
 
-ALLOWED_IMPORTS = frozenset({"__future__", "dataclasses", "enum", "re", "ast", "pathlib"})
+ALLOWED_IMPORTS = frozenset({"__future__", "dataclasses", "enum", "re", "ast", "pathlib",
+                             "math", "random"})
 FILE_READING_CALLS = frozenset({"open", "read_csv", "load", "loads", "read_text", "read_bytes"})
 
 
@@ -98,9 +99,11 @@ MACHINERY: tuple[tuple[str, str, str], ...] = (
      "the organs are declared; no load is typed"),
     ("treatment mortality per episode, and net survival over the whole curve against standard "
      "care", NOT_YET, "the comparator figures are recorded; the curve is not built"),
-    ("a procedure charged once, a drug charged per session", NOT_YET,
-     "belongs to the toxicity ledger. It matters more on this line than on any other, because "
-     "the operation at the start is charged once and the drugs after it per cycle"),
+    ("a procedure charged once, a drug charged per session", ADAPTED,
+     "bone.gates.day_zero_charge counts ANAESTHETIC EPISODES rather than procedures, which is "
+     "the form that fits this line: the charge is per episode and compounded, so a construct "
+     "with revisions and a course of radiation are charged for what they really repeat. The "
+     "drug half is still to come with the kill rates"),
     ("chance-constrained optimisation and shadow prices", NOT_YET,
      "needs doses and loads, which do not exist yet. The lesson carried with it: a shadow price "
      "prices the margin, not the verdict"),
@@ -190,6 +193,21 @@ KEPT_ON_PURPOSE: tuple[tuple[str, str], ...] = (
     ("one data row for another line's cell lines in data/sources.csv",
      "an index row pointing at a public dataset, cited by a kept module's context. A pointer, "
      "not a result"),
+)
+
+
+NEW_GATES_ON_THIS_LINE: tuple[tuple[str, str], ...] = (
+    ("the growth bar is derived from this disease's own measured intervals",
+     "bone.gates.growth_bar. Three inputs, swept: how long a dog lives after the deposits become "
+     "visible (measured in this disease), what burden 'visible' means (measured in dogs: 7 to 9 "
+     "mm on a radiograph against about 1 mm on CT), and what burden kills (transferred, and the "
+     "weakest). An independent check from a canine line in mice lands inside the swept range"),
+    ("the comparator is a whole curve and the amputation is netted out of both sides",
+     "bone.gates.beats_standard_care, run at the demanding end of the measured spread by "
+     "default. The arms and their sources are in bone.gates.ARMS"),
+    ("every gate is handed a case it must reject",
+     "bone.gates.verify_the_gates_bite, because this project has shipped a constraint that "
+     "matched nothing and passed silently, and a guard that was never run"),
 )
 
 
