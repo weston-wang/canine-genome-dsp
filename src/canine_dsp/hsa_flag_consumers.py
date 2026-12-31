@@ -56,7 +56,11 @@ WHAT_MY_OWN_CITATION_SWEEP_READ = {
 # =============================================================================================
 
 CONSUMERS = {
-    "readers_of_any_grade_field_in_41_modules": 3,
+    # 3 -> 4 on 2026-12-31. The fourth is hsa_site_enumeration.findings(), which filters
+    # WHERE_THE_DISEASE_PRESENTS on status_before to count the sites that were ABSENT. It is a
+    # TALLY like the other three and discounts nothing, so the headline finding below stands --
+    # but see THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT, which this guard MISSED.
+    "readers_of_any_grade_field_in_41_modules": 4,
     "the_three": (
         "hsa_routes.py:487 -- groups the eight conditions by their status field to produce "
         "conditions_by_grade. A TALLY. Changing a status changes which bucket it is counted in "
@@ -358,4 +362,35 @@ THE_PIPELINE_HEADLINE_IS_A_STORED_LOOKUP_WITH_NO_GENERATOR = {
                                "work on the simulation side and it is the single most valuable "
                                "unbuilt thing on this line, because without it no future "
                                "correction can reach the headline.",
+}
+
+
+# =================================================================================================
+# 2026-12-31. THE HEADLINE OF THIS MODULE IS NOW PARTLY SUPERSEDED, AND BY A CASE ITS OWN GUARD
+# DID NOT CATCH.
+# =================================================================================================
+
+THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT = {
+    "the_finding_this_module_published": "three code paths in 41 modules read a grade, all three "
+        "are TALLIES, and ZERO discount a number: re-grade any input MEASURED -> ASSUMED and every "
+        "output is byte-identical.",
+    "what_changed_today": "hsa_deterministic_closure.occupied() reads SITE_OCCUPANCY -- a judgement "
+        "about whether the literature puts this disease at a site IN ITS OWN RIGHT -- and route_"
+        "status() consults it BEFORE anything else. Flip one site's flag and 15 route-site cells "
+        "change mark. That is the first evidence judgement on this line that is an ARGUMENT TO A "
+        "FUNCTION rather than decoration, which is exactly what this module said did not exist "
+        "here. 30 cells currently carry NOT SHOWN OCCUPIED because of it.",
+    "and_the_guard_missed_it": "test_the_three_readers_are_still_the_only_ones greps for a "
+        "string-keyed lookup, `[\"grade\"]` and its relatives. SITE_OCCUPANCY is keyed by a Site "
+        "enum member and read through a named function, so the pattern never matched. The guard "
+        "fired instead on a BENIGN tally added the same day. So it produced a false positive and a "
+        "false negative in the same run, which is worth more than either on its own: A GREP FOR A "
+        "SYNTAX IS NOT A CENSUS OF CONSUMERS. The durable check is the one this module already "
+        "recommends -- recompute the output with the flag flipped -- and it is now cheap to run "
+        "here, because flipping a site's occupancy visibly moves 15 cells.",
+    "what_the_old_finding_still_says_correctly": "every grade attached to a POTENCY, an EXPOSURE or "
+        "a TOXICITY on this line is still inert: re-grading those changes no number, and the three "
+        "original readers are still tallies. What has appeared is a grade on OCCUPANCY, which is a "
+        "different kind of claim -- about whether a cell should be scored at all rather than how "
+        "large its margin is -- and it is the kind that can be wired in without tuning anything.",
 }

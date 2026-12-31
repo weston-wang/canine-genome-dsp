@@ -39,7 +39,15 @@ def test_no_code_path_discounts_a_number_from_a_grade():
 
 
 def test_the_three_readers_are_still_the_only_ones():
-    """If a fourth appears, this must be re-audited rather than silently passing."""
+    """If a fourth appears, this must be re-audited rather than silently passing.
+
+    2026-12-31: a fourth DID appear -- hsa_site_enumeration.findings(), a benign tally -- and the
+    count is updated to 4. In the SAME run this guard MISSED the reader that actually changes an
+    output, hsa_deterministic_closure.occupied(), because that one is keyed by an enum member and
+    read through a named function rather than by a string subscript. A false positive and a false
+    negative in one run: a grep for a SYNTAX is not a census of CONSUMERS. See
+    hsa_flag_consumers.THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT.
+    """
     pat = re.compile(r"""\[["'](?:grade|status|tier|direction|basis|provenance)""")
     hits = [f"{p.name}:{i}" for p in sorted(SRC.glob("hsa_*.py"))
             for i, line in enumerate(p.read_text().splitlines(), 1) if pat.search(line)]
@@ -119,3 +127,23 @@ def test_the_implied_threshold_arithmetic_is_reproducible():
     k_thresh = hi - share_old * (hi - lo)
     assert round(k_thresh, 4) == 1.0735
     assert round((2.5 - k_thresh) / 2.5, 4) == 0.5706
+
+
+def test_the_first_grade_that_changes_an_output_is_recorded_and_so_is_the_guard_s_miss():
+    r = fc.THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT
+    assert "occupied()" in r["what_changed_today"]
+    assert "A GREP FOR A SYNTAX IS NOT A CENSUS OF CONSUMERS" in r["and_the_guard_missed_it"]
+
+
+def test_flipping_a_site_s_occupancy_really_does_move_cells():
+    """The durable check this module recommends: recompute with the flag flipped."""
+    from canine_dsp import hsa_deterministic_closure as dc
+    before = dc.conjunction()["marks"][dc.NOT_SHOWN_OCCUPIED]
+    saved = dc.SITE_OCCUPANCY[dc.Site.MARROW]
+    try:
+        dc.SITE_OCCUPANCY[dc.Site.MARROW] = (True, "flipped for this test only")
+        after = dc.conjunction()["marks"][dc.NOT_SHOWN_OCCUPIED]
+    finally:
+        dc.SITE_OCCUPANCY[dc.Site.MARROW] = saved
+    assert after < before
+    assert dc.conjunction()["marks"][dc.NOT_SHOWN_OCCUPIED] == before

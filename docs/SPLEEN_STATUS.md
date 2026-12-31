@@ -3453,3 +3453,38 @@ slightly *in our favour*, by 0.4 of a percentage point. That is not a convenient
 consequence: standard care pays a larger deposit rate over a shorter survival, and the earlier figure
 had our arm paying the larger deposit rate too. Either way the skeletal event is not what decides
 this comparison. The earlier figure (net 0.5248, reading A charged to both arms) stays on the record.
+
+## The first grade on this line that actually changes an output (2026-12-31)
+
+`hsa_flag_consumers` published that **three code paths in 41 modules read a grade, all three are
+tallies, and zero discount a number** — re-grade any input MEASURED → ASSUMED and every output is
+byte-identical. The final suite run broke the regression test guarding that, and the two reasons it
+broke are each worth more than the fix.
+
+**A fourth reader appeared, and it is benign.** `hsa_site_enumeration.findings()` filters on
+`status_before` to count the sites that were absent. A tally, like the other three. Count updated to
+four.
+
+**And in the same run the guard missed the reader that does change an output.**
+`hsa_deterministic_closure.occupied()` reads `SITE_OCCUPANCY` — a judgement about whether the
+literature puts this disease at a site *in its own right* — and `route_status()` consults it before
+anything else. Flip one site's flag and **fifteen route-site cells change mark**; thirty currently
+carry NOT SHOWN OCCUPIED because of it. That is the first evidence judgement on this line that is an
+*argument to a function* rather than decoration, which is exactly what that module said did not exist
+here. The guard never matched it because it greps for a string-keyed lookup, and `SITE_OCCUPANCY` is
+keyed by an enum member and read through a named function.
+
+**A false positive and a false negative in one run, which is the useful part: a grep for a syntax is
+not a census of consumers.** The durable check is the one that module already recommends — recompute
+the output with the flag flipped — and it is now cheap here, so it is a test: flipping marrow's
+occupancy must move cells, and restoring it must put them back.
+
+What the old finding still says correctly: every grade attached to a **potency, exposure or
+toxicity** on this line is still inert. What has appeared is a grade on **occupancy**, a different
+kind of claim — about whether a cell should be scored at all rather than how large its margin is —
+and it is the kind that can be wired in without tuning anything.
+
+### Suite
+
+**1,197 passed, 1 failed** against `927f317` (26m 45s). The one failure is the guard above, and it
+fired correctly. Re-run of the affected file after the fix: 15 passed.
