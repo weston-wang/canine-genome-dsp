@@ -82,55 +82,59 @@ still hold their work on `project/spleen` and `project/histiocyte`.
 
 ## What a cure is worth, as years rather than as a probability — the method, for any line
 
-**Transferable, and the three prioritised lines need it, so it is stated here as a method rather than
-only as this line's result (entry 33).**
+**AGE IS NOT A FACTOR IN THE SEARCH.** Wes, 2026-12-31: *"dont look at age as part of this, im saying
+that shouldnt be a factor in our search from the getgo."* That bars bounding what a cure is worth by how
+long the dog would otherwise live, deprioritising a stratum because its dogs are old, and any argument
+that ten years from this disease's presentation age exceeds a natural lifespan. **Treatment mortality
+and the toxicity budget stay, computed in the real animal.** Read the whole of this block under that
+ruling; where an earlier version of it conflicts, this governs.
 
 **The wrong quantity.** A survival-probability gap at a fixed horizon — all-cause against
 cancer-specific survival at two years, say — answers "how many more dogs are alive at two years if the
-cancer is cured". It is a correct quantity and it is the wrong one for a ten-year question, because
-**removing a cause of death does not hand back its share of the deaths as extra years: the dogs saved
-then die of something else.**
+cancer is cured". It is a correct quantity and the wrong one for a ten-year question, because **removing
+a cause of death does not hand back its share of the deaths as extra years: the dogs saved then die of
+something else.** That part of the method is unaffected by the ruling and stands.
 
-**The right quantity is the area between the two curves**, which is years of life, in the units the bar
-is written in. Build the non-cancer survival curve, multiply it by the cancer-specific curve to get
-survival under the disease, and integrate both to the horizon the bar names. The difference is what a
-perfect cure buys. On this line (`mammary_closure.the_prize_as_an_area_not_a_gap`):
+**The right quantity is an area, and under the ruling it is the area against the cancer's own curve
+alone** — the years of life this disease takes, integrated over the horizon the bar names, with no
+competing risk in it (`mammary_closure.the_prize_as_an_area_not_a_gap`, the primary figure):
 
-| stratum | years lived, surgery alone | years a perfect cure buys | the two-year gap it replaces |
+| stratum | **years the cancer takes** | with other mortality also counted | the two-year gap both replace |
 |---|---|---|---|
-| stage 0 | 5.86 | 0.57 | 4.6 pts |
-| stage I | 3.38 | 2.19 | 19.9 pts |
-| stage II | 2.21 | 1.46 | 23.7 pts |
-| stage IIIA | 1.20 | **5.03** | 62.3 pts |
-| stage IIIB | 0.67 | 0.99 | 22.1 pts |
+| stage 0 | 1.01 | 0.57 | 4.6 pts |
+| stage I | 4.73 | 2.19 | 19.9 pts |
+| stage II | 5.05 | 1.46 | 23.7 pts |
+| stage IIIA | **8.63** | 5.03 | 62.3 pts |
+| stage IIIB | **7.10** | 0.99 | 22.1 pts |
 
-**It is not a refinement, because the two disagree on ordering.** The gap ranks stage II above stage I,
-23.7 against 19.9; the area reverses it, 1.46 against 2.19. And the most advanced stratum's wide
-22.1-point gap buys under one year, because the dogs it rescues die of something else almost at once —
-that divergence is the mechanism arriving as a number. Any line ranking strata, or choosing where to
-spend effort, from a one-horizon gap should expect its order to move.
+**Why the third column is reported and never used as a bound.** It is bounded by how long the dog would
+otherwise live. Counting it **demotes stage IIIB from second place to fourth** — 7.10 years lost to the
+cancer, but only 0.99 recoverable once the animal's other mortality is charged — and that demotion is
+*entirely* the "those dogs die of something else anyway" argument. Under the ruling the advanced stratum
+is **not** worth less work: it is worth nearly the most, losing 7.10 years to this disease, second only
+to stage IIIA. An earlier version of this block drew the opposite conclusion and is superseded.
 
-**The headline this produced, which reframes the bar and not the programme: curing this cancer outright
-— every dog, no relapse, no toxicity — reaches 6.44 years alive in the best stratum, against a bar of
-ten years alive.** An upper bound, because the non-cancer hazard is held flat from a single two-year
-point while a real one climbs with age. So past the cure, the thing standing between these dogs and ten
-more years is no longer this cancer.
+**The 6.44-year figure is a consequence, not a ceiling.** Curing this cancer outright reaches 6.44 years
+alive in the best stratum once other mortality is charged. That is a true statement about the animals in
+this cohort and it is **not** a reason to stop searching, nor a reason the bar is unreachable. Stated the
+permitted way: over ten years this cancer takes up to 8.63 years of life, so there is nearly a full bar's
+worth of life inside the disease itself.
 
 **Why this version is not the circular one, which matters because the two look identical from outside.**
 The ceiling must not be a population lifespan: these cancers are *inside* that figure, so using it
-assumes the answer. Here both sides of the subtraction come from **the same 433-bitch cohort that
-supplies the strata** (Chocteau 2019) — all-cause survival in those dogs against the cancer-specific
-curve fitted to those dogs — so the competing risk is this population's own non-cancer deaths and no
-lifespan figure enters. **The test for any line is whether the all-cause side is a figure for these dogs
-or a general one.**
+assumes the answer. Where a competing-risk figure is carried at all, both sides here come from **the same
+433-bitch cohort that supplies the strata** (Chocteau 2019). **The test for any line is whether the
+all-cause side is a figure for these dogs or a general one** — and under the ruling, whether it is being
+used to rank or to bound rather than merely to report.
 
-**The consequence for what anyone should work on, and it is the part that changes priorities: earlier
-detection WITHIN the current presentation age does not move the number.** This line has carried
-"assuming early detection" from the start, and the area calculation shows what that assumption can and
-cannot buy. Shifting a dog from stage IIIA to stage 0 raises the years lived (1.20 → 5.86) but *lowers*
-what any drug can then add (5.03 → 0.57), because the operation has already taken the prize. What moves
-the ten-year number is the disease arising, or being found, **in a younger dog** — a different question
-from stage at diagnosis, and not one this line's cohort can answer.
+**The early-detection consequence, which survives the ruling and is stronger without the competing risk.**
+This line has carried "assuming early detection" from the start. Shifting a dog from stage IIIA to stage 0
+cuts the years this cancer takes from **8.63 to 1.01** — and that figure rests on the stratum's own
+cancer-specific curve, specifically the 79.9% the operation cures, **not on age or remaining life**, so it
+stands as arithmetic about the operation. The consequence for effort is the same either way: in the
+earliest stratum the operation has already taken most of what there is to win, so a drug added there is
+added where least is left. Stage 0's small prize therefore survives the ruling, for a reason the ruling
+permits.
 
 ---
 
@@ -2557,3 +2561,43 @@ recurrence**, which is this line's structure stated from the clinical side — l
 problem. And the search is a clean instance of rule 14 working in the unhelpful direction: naming the
 proxy found the measurement, and the measurement turned out to belong to the wrong arm. A trial that
 reports a tail for its control arm is evidence about that arm.
+
+---
+
+## Thirty-fifth entry (2026-12-31) — age is barred from the search, and it changes the stratum ranking
+
+Wes: *"dont look at age as part of this, im saying that shouldnt be a factor in our search from the
+getgo."* This lands squarely on entry 33, because the competing-risk term in that calculation **is** how
+long the dog would otherwise live. The method survives; two of its conclusions do not.
+
+**What the ruling does not touch.** The area-against-a-gap argument stands: removing a cause of death
+does not hand back its share as extra years, so a probability gap at one horizon is the wrong quantity
+for a ten-year bar. Treatment mortality and the toxicity budget also stand, computed in the real animal —
+the ruling is about what bounds the *search*, not about what a programme may be charged for.
+
+**What is superseded.** The primary figure is now the area against the cancer's own curve alone, with no
+competing risk: the years of life this disease takes. Both figures, with the ranking each produces:
+
+| ranking by | order |
+|---|---|
+| years the cancer takes (now primary) | IIIA 8.63 > **IIIB 7.10** > II 5.05 > I 4.73 > 0 1.01 |
+| years recoverable after other mortality (now reported only) | IIIA 5.03 > I 2.19 > II 1.46 > **IIIB 0.99** > 0 0.57 |
+
+**The competing-risk term demoted stage IIIB from second place to fourth**, and that demotion was
+entirely the "those dogs die of something else anyway" argument. Entry 33 reported it as a finding —
+"the most advanced stratum's wide gap buys under one year, because the dogs it rescues die of something
+else almost at once" — which is now the barred reasoning in plain words. **Withdrawn: the advanced
+stratum is worth nearly the most work, not less.** The entry stays on the record as written, superseded
+rather than deleted.
+
+**The 6.44-year ceiling is withdrawn as a ceiling** and kept as a consequence. It must not be quoted as a
+reason to stop searching or as evidence the bar is unreachable. The permitted statement of the same
+arithmetic is the useful one: over ten years this cancer takes up to 8.63 years of life, so nearly a full
+bar's worth of life sits inside the disease itself.
+
+**Two things checked under the ruling and found clean.** The stage-asymmetry conclusion — that stage 0 is
+the hardest stratum to justify adding anything to — rests on the 79.9% the *operation* cures, which is
+that stratum's own cancer-specific curve and not an age or remaining-life term, so it survives with a
+reason the ruling permits (1.01 years taken, still much the smallest, because surgery already took them).
+And the anaesthetic mortality rows are conditioned on **stage**, derived from the CEPSAF physical-status
+split, which is sickness rather than age; they are treatment mortality and stay.

@@ -702,8 +702,17 @@ def the_prize_as_an_area_not_a_gap(stage: str = "stage 0", horizon_days: float =
     cancer_cured = float(_np.trapezoid(s_non_cancer, grid))
     gain = cancer_cured - with_the_cancer
 
+    # AGE IS NOT A FACTOR IN THE SEARCH (Wes, 2026-12-31: "dont look at age as part of this, im saying
+    # that shouldnt be a factor in our search from the getgo"). The competing-risk term above IS how
+    # long the dog would otherwise live, so using `gain` to rank strata or to bound what the search may
+    # aim for is the barred move. THE PRIMARY FIGURE IS THEREFORE THIS ONE: years of life the CANCER
+    # takes, integrated against its own curve with no competing risk at all. It is what the disease
+    # does, independent of the animal's other mortality.
+    years_the_cancer_takes = float(_np.trapezoid(1.0 - s_cancer, grid)) / 365.0
+
     return {
         "stratum": stage,
+        "years the cancer takes (no competing risk) -- THE PRIMARY FIGURE": years_the_cancer_takes,
         "horizon, years": horizon_days / 365.0,
         "non-cancer survival at two years, from this cohort's own two figures": non_cancer_at_2y,
         "expected days alive, surgery alone": with_the_cancer,
@@ -714,10 +723,15 @@ def the_prize_as_an_area_not_a_gap(stage: str = "stage 0", horizon_days: float =
         "the vertical gap at two years, for comparison, in points":
             what_competing_mortality_allows(stage)["outcome headroom, percentage points"],
         "reading": (
-            f"Over ten years, curing this cancer outright in {stage} buys {gain / 365.0:.2f} years "
-            f"of life per dog on average, against {with_the_cancer / 365.0:.2f} years lived under "
-            f"surgery alone. An UPPER BOUND, because the non-cancer hazard is held flat from a "
-            f"single two-year point while a real one climbs with age."),
+            f"In {stage} this cancer takes {years_the_cancer_takes:.2f} years of life over a "
+            f"ten-year horizon, which is the figure to rank strata and set effort by. Carried "
+            f"beside it, and NOT as a bound on what the search may aim for: with the animal's "
+            f"other mortality also counted, a perfect cure adds {gain / 365.0:.2f} years against "
+            f"{with_the_cancer / 365.0:.2f} lived under surgery alone."),
+        "why the competing-risk figure is not the headline": (
+            "it is bounded by how long the dog would otherwise live, which is barred as an input "
+            "to the search. Counting it DEMOTES stage IIIB from second place to fourth, and that "
+            "demotion is entirely the 'those dogs die of something else anyway' argument"),
     }
 
 

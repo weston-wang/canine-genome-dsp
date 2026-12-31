@@ -763,39 +763,50 @@ def test_the_tail_fractions_are_declared_figures_and_cannot_carry_a_closure():
         "reports that correction as a sensitivity and may not apply it")
 
 
-def test_the_prize_is_an_area_and_a_perfect_cure_still_misses_ten_years_alive():
-    """Entry 33. Removing a cause of death does not hand back its share of the deaths as years.
+def test_the_prize_is_an_area_and_the_primary_figure_carries_no_competing_risk():
+    """Entry 33, rewritten under entry 35's ruling that age is barred from the search.
 
-    The gain is the AREA between the curve with the cancer and the curve without it, so the vertical
-    gap at two years is the wrong quantity for a ten-year question. The two disagree on ORDERING,
-    which is what makes this more than a refinement.
+    THIS TEST PREVIOUSLY ENFORCED THE BARRED REASONING, which is worth recording because it is entry
+    31's fault arriving from a RULING rather than from a correction. It asserted that stage IIIB's
+    wide two-year gap "must not translate into years" and that a perfect cure stays under ten years
+    alive -- the first is the "those dogs die of something else anyway" argument and the second is the
+    withdrawn ceiling. A guard pinned to a superseded conclusion defends that conclusion, and a
+    ruling supersedes conclusions exactly as a correction does.
+
+    What survives is the method: removing a cause of death does not hand back its share of the deaths
+    as years, so a probability gap at one horizon is the wrong quantity for a ten-year bar.
     """
-    area = {s: cl.the_prize_as_an_area_not_a_gap(s) for s in
-            ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB")}
+    stages = ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB")
+    area = {s: cl.the_prize_as_an_area_not_a_gap(s) for s in stages}
+    primary = "years the cancer takes (no competing risk) -- THE PRIMARY FIGURE"
 
-    # Stage IIIB has a wide vertical gap and buys few years, because the dogs it saves die of
-    # something else almost at once. That divergence IS the mechanism.
-    iiib = area["stage IIIB"]
-    assert iiib["the vertical gap at two years, for comparison, in points"] > 20.0
-    assert iiib["years a perfect cure buys"] < 1.5, (
-        "stage IIIB's 22-point two-year gap must not translate into years; if it does, the area is "
-        "not being computed against a competing-risk curve")
+    for s in stages:
+        assert primary in area[s], (
+            "the primary figure must carry no competing-risk term; bounding what a cure is worth by "
+            "how long the dog would otherwise live is barred from the search")
+        assert area[s][primary] >= area[s]["years a perfect cure buys"] - 1e-9, (
+            f"{s}: charging the animal's other mortality can only REDUCE the recoverable years, so "
+            "the primary figure must be the larger of the two; if not, the integration is wrong")
 
-    # And the gap gets stage I against stage II the wrong way round.
+    # THE RANKING MUST COME FROM THE AGE-FREE FIGURE. Under the competing-risk reading stage IIIB
+    # falls to fourth, and that demotion is the barred argument in numeric form.
+    by_primary = sorted(stages, key=lambda s: -area[s][primary])
+    assert by_primary[:2] == ["stage IIIA", "stage IIIB"], (
+        "the two most advanced strata lose the most life to this cancer and must rank first and "
+        "second; if stage IIIB slips, a remaining-life term has re-entered the ranking")
+    by_competing = sorted(stages, key=lambda s: -area[s]["years a perfect cure buys"])
+    assert by_competing.index("stage IIIB") > by_primary.index("stage IIIB"), (
+        "the two readings must still disagree about stage IIIB -- that disagreement IS the reason "
+        "the competing-risk figure may not rank strata, and losing it means the test has stopped "
+        "demonstrating anything")
+
+    # Stage 0's small prize survives the ruling, for a reason the ruling permits: the OPERATION cured
+    # 79.9% of them, which is that stratum's own cancer-specific curve, not an age term.
+    assert area["stage 0"][primary] < 2.0 < area["stage I"][primary], (
+        "stage 0 must still be much the smallest on the age-free reading; if it is not, the stage "
+        "asymmetry was resting on remaining life after all")
+
+    # And the method itself: the area must not collapse back to a one-horizon probability gap.
     assert (area["stage I"]["the vertical gap at two years, for comparison, in points"]
             < area["stage II"]["the vertical gap at two years, for comparison, in points"])
-    assert (area["stage I"]["years a perfect cure buys"]
-            > area["stage II"]["years a perfect cure buys"]), (
-        "the vertical gap ranks stage II above stage I and the area reverses it; losing that "
-        "reversal means the area has collapsed back to a one-horizon reading")
-
-    # The headline: curing this cancer OUTRIGHT does not reach ten years alive in any stratum, and
-    # the non-cancer hazard is held flat, which is generous.
-    best = max(r["expected days alive, cancer cured outright"] for r in area.values()) / 365.0
-    assert best < 10.0, (
-        f"a perfect cure reaches {best:.2f} years in the best stratum; if this ever exceeds ten, "
-        "the ten-years-alive bar has become reachable by curing the cancer alone and the line's "
-        "framing must be rewritten rather than this number trusted")
-    assert area["stage IIIA"]["years a perfect cure buys"] > 4.0, (
-        "stage IIIA has the most to win on the area reading too, which is the middle peak arriving "
-        "from a second direction")
+    assert area["stage I"]["years a perfect cure buys"] > area["stage II"]["years a perfect cure buys"]
