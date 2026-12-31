@@ -216,3 +216,19 @@ def test_every_registered_input_here_states_a_population_or_is_derived():
         if inp.grade in (ev.Grade.DERIVED, ev.Grade.CLASS_ASSUMPTION):
             continue
         assert inp.population, name
+
+
+def test_a_cure_cannot_buy_a_dog_more_life_than_it_had_left():
+    r = ns.what_a_cure_is_worth(n=4000, seed=7)
+    # The two-year prize is where the value is, and it must be large.
+    assert r["horizons"]["730 days"]["the_most_any_treatment_can_win"] > 0.5
+    # And the ten-year test cannot be met by any treatment, because the dog cannot live that long.
+    assert r["share_alive_at_ten_years_even_with_the_tumour_gone"] == 0.0
+
+
+def test_the_remaining_life_prior_is_swept_and_sourced():
+    i = ns.REMAINING_NATURAL_LIFE_YEARS
+    lo, hi = i.dist.interval(1.0)
+    assert 1.0 <= float(lo) < float(hi) <= 6.0, "a dog of eleven does not have ten years left"
+    assert "35484374" in i.sources
+    assert i.grade is ev.Grade.DERIVED

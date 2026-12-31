@@ -47,6 +47,29 @@ programme's strength can be raised by adding vaccine or oral chemotherapy. The
 last of those is settled: every time-derived agent on this line is capped at stopping growth, at the
 ceiling of its own ratio, so the growth-rate deficit cannot be bought from any of them at any dose.
 
+**THE CEILING IS THE DOG, NOT THE TUMOUR, and this reframes the whole line.** This disease presents in
+a dog's eleventh year, and life expectancy at age 0 in 30,563 UK companion dogs is **11.23 years**. So a
+dog at diagnosis is at or past the population mean lifespan, and **a ten-year durability test asks for
+more life than the dog has, whatever the tumour does.** Priced
+(`oral_net_survival.what_a_cure_is_worth`), with remaining natural life swept 1.5 to 4.5 years:
+
+| | alive under standard care | alive if the tumour were gone outright | the most any treatment can win |
+|---|---|---|---|
+| 2 years | 6.9% | 83.3% | **+76.4 points** |
+| 5 years | 0% | 0% | 0 |
+| 10 years | 0% | 0% | 0 |
+
+**So on this line a cure and a ten-year survival are different claims, and the clearing figures answer
+the first: fewer than one tumour cell left inside the dosing window.** This is not a licence to soften
+anything — the log-kill arithmetic for getting below one cell is untouched by it, and the conservative
+ten-year test was chosen precisely so that it could not be gamed. It is the reason the reachable
+statement here has always been written as *no recurrence for the rest of the dog's life*. Read the five-
+and ten-year rows carefully: the cured arm is zero **by construction of the prior**, whose upper bound
+is 4.5 years, rather than by measurement. What is a finding is the **two-year row, where the prize is
+large**, and the ordering: the dog's lifespan binds before the tumour does. Still owed: a
+**stage-stratified** survival cohort, without which the prize cannot be split by stage — and the split
+is what would say whether the stage III rows are worth the effort they get.
+
 **WHAT THE 35 PER CENT RESTS ON, stated precisely.** Three of the seven agents have endpoints that show
 cells were **lost** rather than merely stopped, which four other lines of this project cannot establish
 for any agent: the operation, because the cells leave the dog, and both checkpoint antibodies, because a

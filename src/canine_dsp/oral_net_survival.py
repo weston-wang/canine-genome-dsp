@@ -730,3 +730,88 @@ def the_vaccine_schedule_is_admissible_only_in_the_healthy_stratum() -> dict[str
         "which is the user's own stated premise for this work, so the early-stage branch is the one "
         "the ten-year question is asked about")
     return out
+
+
+# ---------------------------------------------------------------------------
+# What a perfect cure is worth, which is bounded by the dog and not by the tumour.
+# ---------------------------------------------------------------------------
+
+REMAINING_NATURAL_LIFE_YEARS = ev.Input(
+    "remaining_natural_life_at_the_age_this_disease_presents",
+    "years a dog of the age this disease presents at would live if the tumour were removed outright",
+    ev.uniform(1.5, 4.5), Grade.DERIVED,
+    derivation="LIFE EXPECTANCY AT AGE 0 IS 11.23 YEARS (95% CI 11.19-11.27) in 30,563 UK companion "
+               "dogs that died between 2016 and 2020, from a life table built on primary-care records; "
+               "it ranges from 4.53 years in one brachycephalic breed to 12.72 in one terrier. This "
+               "disease presents in a dog's eleventh year, so a dog at diagnosis is AT OR PAST THE "
+               "POPULATION MEAN LIFESPAN. Remaining expectancy at an attained age is always positive "
+               "and larger than mean-minus-age, because the dog has already survived every earlier "
+               "hazard, but it cannot be ten years. The range 1.5 to 4.5 brackets that: the low end is "
+               "a large or brachycephalic dog near the end of its span, the high end a small "
+               "long-lived breed with several years left. SWEPT rather than chosen, because the "
+               "published table's per-age rows were not read and this line does not use a number it "
+               "has not read.",
+    sources=("35484374",),
+    note="WHY THIS BOUNDS EVERY RESULT ON THIS LINE. A ten-year durability test applied to an "
+         "eleven-year-old dog asks for more life than the dog has, whatever the tumour does. So a CURE "
+         "and a TEN-YEAR SURVIVAL are different claims here, and the clearing figures answer the "
+         "first: fewer than one tumour cell left inside the dosing window. That is not a licence to "
+         "soften anything -- the log-kill arithmetic for getting below one cell is untouched by it, "
+         "and the conservative ten-year test was chosen precisely so it could not be gamed. It is "
+         "the reason the reachable statement on this line has always been written as NO RECURRENCE "
+         "FOR THE REST OF THE DOG'S LIFE rather than ten more years of life.",
+)
+
+
+def what_a_cure_is_worth(n: int = 20_000, seed: int = 5) -> dict:
+    """Price the prize before arguing about which agent to add to it.
+
+    THE POINT OF DOING THIS FIRST. Two other lines of this project priced their strata and found the
+    whole prize in the easiest stratum to be a few percentage points, which turns a judgement call
+    about an extra agent into a priced decision. The prize is the gap between surviving the tumour and
+    surviving at all: a cure cannot buy a dog more life than it had left.
+
+    SCOPE, STATED RATHER THAN GLOSSED: this line's survival arms are not stage-stratified, because the
+    cohort behind them does not publish per-stage curves in the record read. So the prize is priced
+    against the single standard-care arm. The per-stage shape -- which on a stage axis should peak in
+    the MIDDLE, since the latest stage's dogs die of the cancer regardless and the earliest stage's
+    mostly survive anyway -- needs a stage-stratified cohort this line has not read, and is named here
+    as the next thing to look for rather than estimated.
+    """
+    rng = np.random.default_rng(seed)
+    years_left = REMAINING_NATURAL_LIFE_YEARS.dist.draw(rng, n)
+    median = _STANDARD_OF_CARE.median_days.draw(rng, n)
+    rows = {}
+    for h in (730, 1825, 3650):
+        under_care = float(np.mean(survival(float(h), median, MEASURED_SHAPE)))
+        if_cured = float(np.mean(years_left * 365.0 >= h))
+        rows[f"{h} days"] = {
+            "alive_under_standard_care": under_care,
+            "alive_if_the_tumour_were_gone_outright": if_cured,
+            "the_most_any_treatment_can_win": if_cured - under_care,
+        }
+    at_ten = float(np.mean(years_left * 365.0 >= 3650))
+    return {
+        "remaining_natural_life_years_swept": REMAINING_NATURAL_LIFE_YEARS.dist.interval(1.0),
+        "shape": MEASURED_SHAPE,
+        "horizons": rows,
+        "share_alive_at_ten_years_even_with_the_tumour_gone": at_ten,
+        "the_ten_year_test_is_a_test_of_cure_not_of_survival": (
+            "At 3,650 days the share of dogs alive EVEN WITH THE TUMOUR GONE OUTRIGHT is {:.1%} across "
+            "the swept range of remaining natural life, because this disease presents in a dog's "
+            "eleventh year and life expectancy at age 0 is 11.23 years. So on this line a CURE and a "
+            "TEN-YEAR SURVIVAL are different claims, and the clearing figures answer the first: fewer "
+            "than one tumour cell left inside the dosing window. The log-kill arithmetic for getting "
+            "below one cell is untouched by this, and the conservative ten-year test was chosen so "
+            "that it could not be gamed -- which is why the reachable statement on this line has "
+            "always been written as NO RECURRENCE FOR THE REST OF THE DOG'S LIFE.".format(at_ten)),
+        "read_the_five_and_ten_year_rows_carefully": (
+            "Both are zero on BOTH arms, and the cured arm is zero BY CONSTRUCTION OF THE PRIOR rather "
+            "than by measurement: the sweep's upper bound is 4.5 years of remaining natural life, so "
+            "no draw reaches 1,825 days. That is the honest statement of what the prior encodes and "
+            "not a finding on top of it. What IS a finding is the two-year row, where the prize is "
+            "large, and the ordering: the dog's lifespan binds before the tumour does."),
+        "what_is_still_owed": (
+            "A stage-stratified survival cohort. Without one the prize cannot be split by stage, and "
+            "the split is what would say whether the stage III rows are worth the effort they get."),
+    }
