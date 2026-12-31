@@ -462,7 +462,14 @@ class Regimen:
             return 0.0
         if math.isinf(q):
             return max(kills)
-        return sum(k ** q for k in kills) ** (1.0 / q)
+        # Factored so a large q cannot underflow to zero: the naive form returns 0.0 for q=50
+        # when every kill is below 1.0, which reads as "no kill at all" where the intended answer
+        # is "credit only the strongest". A conservative-looking wrong number is still wrong.
+        live = [k for k in kills if k > 0.0]
+        if not live:
+            return 0.0
+        top = max(live)
+        return top * sum((k / top) ** q for k in live) ** (1.0 / q)
 
     def margin_against(self, route, stratum, compartment, growth, get, displayed,
                        q: float = 1.0) -> float:

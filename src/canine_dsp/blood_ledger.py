@@ -2106,3 +2106,51 @@ transferred(
               "where the same total dose divided over three days took the harm from 24 of 219 to "
               "0 of 57.",
     lo=0.0104, hi=0.2700, dist="uniform", spread=Spread.BETWEEN_INDIVIDUALS)
+
+transferred(
+    "aqueous_access_relative_to_spinal_fluid", 1.0, "ratio of the two access fractions",
+    Role.ACCESS, DOG, Disease.HEALTHY,
+    "5 healthy dogs given 6 mg/kg orally once daily for 2 weeks, with CEREBROSPINAL FLUID, AQUEOUS "
+    "HUMOUR AND SYNOVIAL FLUID ASSAYED IN THE SAME DOGS AGAINST CONCURRENT PLASMA",
+    "PMID 25691353",
+    "Voriconazole concentrations in the CSF, the aqueous humour and the synovial fluid were all "
+    "13-30% of the concurrent plasma concentration. The three compartments are reported together "
+    "and inside one band: the front of the eye is NOT a tighter compartment than the spinal fluid "
+    "in this species.",
+    UNSIGNED,
+    "THIS IS THE MEASURABLE PROXY FOR A QUESTION THAT WAS BEING TREATED AS UNANSWERABLE. The "
+    "front of the eye had NO THERAPEUTIC AGENT on this line -- only radiation reached it, and "
+    "radiation is conditioning, so it carries no kill. The reason the site was open is that no "
+    "cytotoxic has an anterior-chamber measurement in a dog with this disease, which under this "
+    "project's own rule is not a gap but a search that stopped at the concept instead of its "
+    "proxy. The operational question is whether the BLOOD-AQUEOUS barrier is tighter than the "
+    "BLOOD-BRAIN barrier in a dog, and the way to answer it is to measure both in the same "
+    "animals. Someone did, for another drug class. "
+    "WHAT IS TRANSFERRED IS THE RATIO BETWEEN TWO COMPARTMENTS AND NOT AN ABSOLUTE FRACTION, "
+    "because an absolute fraction is a property of the molecule while the ratio is closer to a "
+    "property of the barriers. Voriconazole is small, lipophilic and designed to penetrate, so its "
+    "absolute 13-30% says nothing about a hydrophilic cytotoxic; what it does say is that the two "
+    "barriers hold the same drug at the same fraction. UNSIGNED, and read for a verdict at the "
+    "unflattering end of the band the series itself permits (13/30 = 0.43), because nothing "
+    "establishes that a different molecule class divides between the two compartments the same "
+    "way -- an actively effluxed cytotoxic could do worse in the eye, and the ciliary epithelium "
+    "is a secretory barrier where the choroid plexus is too.",
+    qualifier="ANOTHER SPECIES' ROUTE WOULD HAVE BEEN WORSE AND IS NOT USED. The rodent "
+              "literature has far more anterior-chamber ratios, but this line's rule is to prefer "
+              "a measurement in the compartment at issue, in the species at issue, over any "
+              "inference into it -- and this is a measurement in the dog, in both compartments, "
+              "in the same dogs, which is the strongest form available for a cross-class "
+              "transfer. It remains a TRANSFER and is never graded as a measurement of a "
+              "cytotoxic's reach.",
+    lo=0.4333, hi=2.3077, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)
+
+derived(
+    "access_aqueous_cytarabine_infusion", "fraction of the plasma concentration", Role.ACCESS,
+    ("access_csf_cytarabine_infusion", "aqueous_access_relative_to_spinal_fluid"),
+    lambda get: (get("access_csf_cytarabine_infusion")
+                 * get("aqueous_access_relative_to_spinal_fluid")),
+    "The one agent on this line with a MEASURED canine spinal-fluid access, carried into the front "
+    "of the eye by the ratio the voriconazole series measured between those two compartments in "
+    "the same dogs. Read for a verdict this is 0.62 times 0.4333, because the spinal-fluid figure "
+    "is itself measured and the ratio is read at the unflattering end of its band. It is a DERIVED "
+    "access and not a measured one, and the site it opens is reported as such.")

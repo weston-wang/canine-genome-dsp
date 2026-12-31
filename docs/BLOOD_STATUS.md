@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 167 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 169 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -1111,3 +1111,52 @@ was an artefact of the probe: **a harm moves an organ load, not a death, so a pr
 load cannot see a harm caveat at all.** It is the same defect in miniature that the function exists
 to catch — an audit reading a subset finds the record innocent of whatever the unread fields
 contain.
+
+## B.17 — The front of the eye, and whether one calibration is being counted many times
+
+**The front of the eye had no therapeutic agent, and the reason was a search that stopped at the
+concept.** Only radiation reached it, and radiation is conditioning, so it carries no kill. No
+cytotoxic has an anterior-chamber measurement in a dog with this disease — which under this
+project's own rule is not a gap but a question asked in the wrong words. The operational question
+is whether the **blood-aqueous barrier is tighter than the blood-brain barrier in a dog**, and the
+way to answer it is to measure both in the same animals. Someone has, for another drug class: in 5
+healthy dogs on oral voriconazole, **cerebrospinal fluid, aqueous humour and synovial fluid were all
+13–30% of the concurrent plasma concentration**, reported together and inside one band
+([PMID 25691353](https://doi.org/10.1111/jvp.12208)). The front of the eye is not a tighter
+compartment than the spinal fluid in this species.
+
+What transfers is **the ratio between two compartments, not an absolute fraction** — an absolute
+fraction is a property of the molecule, while the ratio is closer to a property of the barriers.
+Voriconazole is small, lipophilic and designed to penetrate, so its 13–30% says nothing about a
+hydrophilic cytotoxic; what it says is that the two barriers hold the same drug at the same
+fraction. Carried UNSIGNED and read for a verdict at the unflattering end of the band the series
+itself permits (13/30 = 0.43), because nothing establishes that another molecule class divides
+between the two compartments the same way — an actively effluxed cytotoxic could do worse in the
+eye, and the ciliary epithelium is a secretory barrier as the choroid plexus is. The rodent
+literature has far more anterior-chamber ratios and is deliberately not used: a measurement in both
+compartments, in the dog, in the same dogs, outranks any inference into one of them.
+
+So cytarabine by infusion — the one agent with a **measured** canine spinal-fluid access, 0.62 —
+now carries a DERIVED anterior-chamber access of 0.62 × 0.43 = **0.269** for a verdict. The site it
+opens is reported as derived, never as measured.
+
+**Is one calibration being counted many times?** A sibling line carried one measured killing rate on
+three agents and summed it three times, overstating a programme up to fivefold. This line's potency
+is a *shared* multiple by design, so the fault is available here in its worst form: 47
+agent-compartment pairs read the same key. What prevents it is not the ledger but **the route
+search** — a verdict is read against the worst occupiable route, and the escapes on that route strip
+the catalogue to three or four agents, which is why the all-agents programme and the four-drug
+backbone return the identical −2.689. A test now pins that, because the protection is structural and
+invisible: if the route search ever stopped stripping, the all-agents programme would begin adding
+the same measurement seventeen times.
+
+**At winner-takes-all the net is exactly zero**, and that is an arithmetic identity rather than a
+bug: the combination equals its strongest member, this line's strongest member sits at exactly 1.0
+times the growth bar, so it cancels growth over the course and delivers nothing beyond it. The model
+and the only upper anchor on the line agree — 0 of 6 dogs responded to any single agent in this
+disease.
+
+A latent bug was found while checking that and fixed although it changed no number here: the naive
+(Σv^q)^(1/q) returns **0.0** for q = 50 when every v is below 1.0, which reads as "these agents
+deliver no kill at all" where the intended answer is "credit only the strongest". A
+conservative-looking wrong number is still wrong.

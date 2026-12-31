@@ -134,3 +134,48 @@ def test_arrest_enters_the_bar_as_a_multiplier_and_is_worth_zero_at_a_verdict():
     assert conservative.regrowth == reported_bar(Stratum.B_ALL) * conservative.course_days
     central = S.arithmetic(R.EVERYTHING_TODAY, Stratum.B_ALL, Compartment.SYSTEMIC, mode="central")
     assert central.regrowth < reported_bar(Stratum.B_ALL) * central.course_days
+
+
+def test_no_programme_sums_the_same_calibration_over_many_agents():
+    """A sibling line carried ONE measured killing rate on three agents and summed it three times,
+    overstating a programme up to fivefold. This line's potency is a SHARED multiple by design, so
+    the fault is available here in its worst form: 47 agent-compartment pairs read the same key.
+
+    What prevents it is not the ledger but the ROUTE SEARCH. A verdict is read against the worst
+    occupiable route, and the escapes on that route strip the catalogue to a handful, so no
+    programme ever sums the shared calibration over more than a few agents. This test pins that,
+    because the protection is structural and invisible: if the route search ever stopped stripping,
+    the all-agents programme would start adding the same measurement seventeen times."""
+    from canine_dsp.blood_catalogue import CATALOGUE
+    sharing = sum(1 for a in CATALOGUE if a.effect is Effect.RATE
+                  for k in a.potency.values() if k == "kill_multiple_of_the_bar")
+    assert sharing > 10, "the shared-multiple design is the premise of this test"
+    for prog in R.PROGRAMMES:
+        a = S.arithmetic(prog, Stratum.B_ALL, Compartment.SYSTEMIC)
+        assert len(a.per_agent) <= 8, (
+            f"{prog.name} delivers through {len(a.per_agent)} agents on its worst route; past a "
+            "handful the shared calibration is being added to itself")
+
+
+def test_winner_takes_all_leaves_the_best_single_agent_cancelling_growth_and_no_more():
+    """At winner-takes-all the combination equals its strongest member, and this line's strongest
+    member sits at exactly 1.0 times the growth bar, so it cancels growth over the course and
+    delivers nothing beyond it -- a net of exactly zero. That is an arithmetic identity rather than
+    a coincidence, and it agrees with the only upper anchor the line has: 0 of 6 dogs responded to
+    any single agent in this disease."""
+    a = S.arithmetic(R.EVERYTHING_TODAY, Stratum.B_ALL, Compartment.SYSTEMIC, q=50.0)
+    assert a.net == 0.0
+    assert max(m for _k, m, _d, _l in a.per_agent) == 1.0
+    assert math.isclose(a.delivered, a.regrowth)
+
+
+def test_the_additivity_combination_does_not_underflow_at_a_large_exponent():
+    """A latent bug found while checking the above, and fixed although it changed no number here:
+    the naive (sum v^q)^(1/q) returns 0.0 for q=50 when every v is below 1.0, which reads as 'these
+    agents deliver no kill at all' where the intended answer is 'credit only the strongest'. A
+    conservative-looking wrong number is still wrong."""
+    small = [0.001, 0.002, 0.004]
+    got = S._combine(small, 50.0)
+    assert got > 0.0
+    assert math.isclose(got, max(small), rel_tol=1e-6)
+    assert math.isclose(S._combine(small, 1.0), sum(small))

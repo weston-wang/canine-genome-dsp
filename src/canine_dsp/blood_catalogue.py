@@ -100,7 +100,8 @@ Tag.P53_BLOCK: "p53_kill_kept_dogs"},
                "result, which cleared 3 of the 5 acute cases."),
     Agent("cytarabine_infusion", "cytarabine by continuous infusion", Axis.CYTOTOXIC,
           Tier.EXISTS_TODAY, Delivery.INFUSION, _p(BAR),
-          {SYS: "access_systemic", CSF: "access_csf_cytarabine_infusion"}, FULL_TIME,
+          {SYS: "access_systemic", CSF: "access_csf_cytarabine_infusion",
+           EYE_A: "access_aqueous_cytarabine_infusion"}, FULL_TIME,
           vulnerable_to=frozenset({Tag.NUCLEOSIDE_ACTIVATION}),
           retains={
                    # at infusion concentrations the drug also enters by diffusion, which is why high-dose schedules exist for transporter-poor disease

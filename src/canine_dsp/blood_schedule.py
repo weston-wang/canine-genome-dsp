@@ -41,6 +41,24 @@ from . import blood_routes as R
 
 #: Agents whose rate was pinned by a measured in-disease response, read out of the calibration
 #: itself rather than restated here, so that this stays true if the anchors change.
+def _combine(values, q):
+    """(sum v^q)^(1/q), computed so that a large q does not silently return ZERO.
+
+    The naive form underflows: for v < 1 and q = 50, v**q is 0.0 in double precision, so the sum
+    is 0.0 and the whole combination returns 0.0 -- which reads as "these agents deliver no kill
+    at all" when the intended answer at large q is "credit only the strongest one". It was
+    returning exactly that on this line's winner-takes-all column. Factoring the largest value out
+    first makes every term at most 1.0 and the result exact at both ends.
+    """
+    vs = [v for v in values if v > 0.0]
+    if not vs:
+        return 0.0
+    if q == 1.0:
+        return sum(vs)
+    top = max(vs)
+    return top * sum((v / top) ** q for v in vs) ** (1.0 / q)
+
+
 def anchored_agents() -> frozenset:
     from .blood_calibration import AS_GIVEN_IN_THE_TRIALS
     keys = set()
@@ -185,7 +203,7 @@ def arithmetic(regimen: Regimen, stratum: Stratum, compartment: Compartment,
         active = [r for r in rows if r[2] >= hi]
         ms = [r[1] for r in active]
         combined = 0.0 if not ms else (max(ms) if math.isinf(q)
-                                       else sum(m ** q for m in ms) ** (1.0 / q))
+                                       else _combine(ms, q))
         delivered += combined * bar * (hi - lo)
         pieces.append((lo, hi, tuple(r[0] for r in active), combined))
 
