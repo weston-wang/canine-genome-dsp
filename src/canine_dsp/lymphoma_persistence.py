@@ -138,6 +138,37 @@ FORWARD_TRACK = {
     },
 }
 
+FORWARD_TRACK["senescence induction then senolytic clearance (the one-two punch)"] = {
+    "tier": "NEAR-FUTURE",
+    "parts_demonstrated": "Both halves exist. Step one: wogonin induces p53-dependent senescence in T-cell malignancies "
+                          "at non-lethal concentrations (PMID 34603598), and has a 90-day IV subchronic toxicity and PK "
+                          "study in Beagles -- 15/30/60 mg/kg/day, no organ toxicity, innocuous dose 60 mg/kg = ~38.5x the "
+                          "human trial dose by BSA, AUC 2137.9 ng.h/mL and t1/2 1.51 h at 20 mg/kg (PMID 19397969). Step "
+                          "two: navitoclax is a clinical-stage dual BCL2/BCLxL inhibitor with canine EC50 data already in "
+                          "this record (PMID 36433867).",
+    "property_transferred": "The CREATION of a BCL-2-family dependency, not a kill. Senescent cells upregulate BCL-2, and "
+                            "the cited work states that the one-two punch 'increased the sensibility of T-cell "
+                            "malignancies WITH LOW EXPRESSION OF BCL-2 to Navitoclax'. That is why the canine B-cell "
+                            "resistance figures (VEN 288 uM, NAV 225 uM) do not bound this route: they are measured on the "
+                            "PARENT state and the route changes the state.",
+    "direction": "UPWARD on the senolytic's kill against the induced state, relative to the same agent against the parent "
+                 "state. Unquantified. The transfer is human T-cell in vitro to canine B-cell in vivo, which is two "
+                 "transfers (species and lineage) and must be graded as such.",
+    "enters_as": "A swept two-step route on the forward track, never a catalogued rate. BOTH steps must hold, so it enters "
+                 "as a conjunction and not as an agent. SCOPED BY MECHANISM: the induction is p53-dependent, so the route "
+                 "is predicted to work in the TP53-NORMAL stratum and to FAIL in the TP53-clonal one -- which is this "
+                 "line's harder stratum. That scoping is a prediction the existing stratification can test.",
+    "what_would_quantify_it": "A senescence-associated beta-galactosidase or p21/p16 readout in canine B-cell lymphoma "
+                              "cells after wogonin, paired with a navitoclax EC50 on those same induced cells -- the proxy "
+                              "pair, rather than the concept. Also the efflux question: E5 is efflux-high and wogonin is a "
+                              "flavonoid, so P-glycoprotein handling of wogonin in canine lymphoid cells is the first "
+                              "thing that could defeat step one.",
+    "harm_charged_to": "PLATELETS. Navitoclax's dose-limiting thrombocytopenia through platelet BCLxL dependence is "
+                       "documented in DOGS as well as people (stated in PMID 36433867), and this programme's marrow axis "
+                       "is already the binding one. Platelet-sparing BCLxL inhibitors are described as in development, "
+                       "which is a forward path and not a current agent.",
+}
+
 #: A candidate leaves the forward track only for a stated SCIENTIFIC reason (rule 13): its kill is contradicted, a named
 #: escape defeats it, or its toxicity cannot be afforded. Absence of canine data is NOT a reason and never has been.
 #: Nothing has been retired from this list. An entry here must say which and why; an empty list with candidates missing
