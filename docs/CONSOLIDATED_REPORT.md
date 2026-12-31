@@ -3334,3 +3334,43 @@ being the effective class in myeloma, a low-proliferation disease.
 *Every figure above is a model output computed from cited evidence and re-derived by automated tests.
 Where a number is transferred rather than measured, the grade says so. This is an analysis, not
 veterinary advice; every decision belongs with clinicians who can examine the animal.*
+## 0ag. Holding and clearing come apart (2026-12-31)
+
+Relayed from the lymph node line, whose body result for one lineage **holds in 87 per cent of its
+prior and clears in under one per cent**, and whose clearing code had never been run on the current
+programme because the stored result carried a margin, a death risk and two robustness shares and no
+clearing field at all. The two are not a strong and a weak version of one verdict.
+
+The thresholds are now reported side by side (`core/holding_against_clearing.py`):
+
+| | threshold on the margin | rows of 24 that meet it |
+|---|---|---|
+| **Holding** (kill beats growth while the drug is given) | any margin above **0.0000/day** | **22** |
+| **Clearing** (burden to one cell inside the window the budget allows) | **0.0538/day** | **8** |
+
+The clearing threshold is 98% of the brain growth bar itself, which is why the
+two counts differ by a factor of nearly three. **Every CLOSED mark on this line is a HOLDING
+statement.** That is now written on the face of the function rather than implied, and the clearing
+figures stay in `core/log_kill.py` where a reader has to look at them separately. The marrow is
+outside both tests, because replacing a compartment is not a rate.
+
+### How the dose is distributed decides robustness, and an optimiser cannot see it
+
+Also from the lymph node line: its programme spreading dose across four agents with the uncertain one
+at 73 per cent **clears**, while the one leaning on a single agent at 95 per cent does not, the
+reverse of how the two had always been described. The two rows this line closed last, perfused soft
+tissue and the uvea at twentyfold resistance in a non-responder, lean on one arrest agent whose
+fraction has never been measured in a dog. Tested:
+
+| row | arrest alone | a second mechanism at a third of the shortfall | at half |
+|---|---|---|---|
+| perfused soft tissue | 78% | 86% | 89% |
+| uvea | 73% | 82% | 87% |
+
+The central margin does not move. What moves is **the share of the prior in which the row closes**,
+which is the quantity that matters when the input is unmeasured, and an optimiser maximising margin
+cannot see it. The candidate second mechanism here is arginine depletion, which acts in plasma and is
+therefore stronger peripherally than centrally, the opposite profile to everything else in this
+programme and the right shape for these two peripheral rows. **Its rate is assumed, so nothing is
+credited**: the table above says only how much of the arrest prior a second contributor would buy
+back, and both rows remain closed on arrest alone at the central estimate.

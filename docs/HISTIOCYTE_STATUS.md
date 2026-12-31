@@ -5298,3 +5298,21 @@ is a CONSERVATIVE TEST FOR CURE, not a prediction of ten more years of life, and
 is NO RECURRENCE FOR THE REST OF THE DOG'S LIFE. No bar changes. This line has NO median age at
 presentation, two searches found none, and another line's age figures are for another disease in
 another breed distribution, so they are not imported.
+
+## 2026-12-31 (late): holding and clearing are two verdicts, not one
+
+Relayed from the lymph node line. Twenty-two of twenty-four site rows HOLD (margin above zero, the
+only test any CLOSED mark on this line has ever applied); EIGHT CLEAR (enough logs removed inside the
+window the toxicity budget allows). The clearing threshold is 0.0538/day, 98% of the brain growth bar
+itself, which is why the counts differ by nearly threefold. The marks are now labelled HOLDING on the
+face of core/holding_against_clearing.py instead of leaving a reader to infer it, and the clearing
+figures stay in core/log_kill.py so the two cannot be read as one field.
+
+Second half, the mechanism: HOW ROBUST A PROGRAMME IS TO AN UNCERTAIN INPUT DEPENDS ON HOW ITS DOSE
+IS DISTRIBUTED, and an optimiser maximising margin cannot see it. The two rows closed last lean on one
+arrest agent whose fraction has never been measured in a dog. Giving a second mechanism a third of the
+shortfall takes perfused soft tissue from 79% to 86% of the arrest prior and the uvea from 73% to 82%;
+half the shortfall takes them to 89% and 86%. The central margin does not move at all. The candidate,
+arginine depletion, acts in plasma and is therefore stronger peripherally than centrally, which is the
+opposite profile to everything else here and the right shape for two peripheral rows; its rate is
+ASSUMED, so nothing is credited and both rows still close on arrest alone at the central estimate.

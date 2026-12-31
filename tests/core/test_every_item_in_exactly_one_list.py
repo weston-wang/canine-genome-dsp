@@ -19,7 +19,11 @@ def test_radiation_is_excluded_with_its_reason_and_is_not_in_a_phase():
         "radiation is credited with the largest kill in the catalogue and charged nothing by the "
         "live gate; if it ever enters a phase it needs a load first")
     reason = one.EXCLUDED_FROM_THE_LIVE_TOXICITY_GATE["radiation"]
-    assert "No rate is invented" in reason and "NEEDED" in reason
+    assert "No rate is invented" in reason, "an ordinal budget fraction is not an event rate"
+    assert "WHAT TRANSFERS IS THE METHOD" in reason, (
+        "the exclusion must say what would retire it, not merely that it is excluded")
+    assert "AT THE DOSE" in reason, (
+        "the 1.15 seizure figure has to be rechecked at the dose actually proposed")
 
 
 def test_the_check_bites_on_an_item_added_without_being_priced():
