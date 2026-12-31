@@ -2422,8 +2422,16 @@ def test_the_graft_is_rejected_on_risk_and_benefit_in_the_same_currency():
     # conversion of the benefit into e-folds, which is derived rather than measured.
     b = Gf.benefit_as_the_paper_measures_it()
     assert b["past_four_years"] == 0.8 and b["cohort"] == 10
-    assert Gf.verdict()["stays_out"] is False
-    assert "B-CELL" in Gf.verdict()["disease"]
+    assert b["exact_interval"] == (0.4439, 0.9748)
+    v = Gf.verdict()
+    assert v["stays_out"] is False
+    assert "B-CELL" in v["disease"]
+
+    # ONE COHORT, ONE DENOMINATOR, used on BOTH sides. The other line holding this series was reading ten on the risk
+    # side and nine on the benefit side, each the kinder choice, because the two are chosen in different places.
+    assert Gf.one_denominator() == 10 and v["denominator_on_both_sides"] == 10
+    # And the pairing that decides it is matched-end: the benefit's lower bound against the mortality's upper one.
+    assert v["survives_the_conservative_pairing"] is True
 
 
 def test_every_published_share_declares_the_axis_it_sweeps_and_the_gate_it_speaks_to():

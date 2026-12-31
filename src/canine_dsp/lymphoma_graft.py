@@ -71,10 +71,32 @@ def conditioned_mortality() -> dict:
                          "death, the same move one step further)"}
 
 
+def one_denominator() -> int:
+    """ONE COHORT HAS ONE DENOMINATOR, USED ON BOTH SIDES OF THE LEDGER (section M.66).
+
+    A denominator chosen per use gets chosen favourably every time, without anyone intending it, because the two choices
+    are made in different places for different purposes. The blood line, holding this same series, was reading ten on the
+    risk side and nine on the benefit side -- each the kinder choice. This asserts the two sides here agree.
+    """
+    n_risk = DEATHS_AMONG_DOGS_TRANSPLANTED_IN_REMISSION[1]
+    n_benefit = LIVED_PAST_FOUR_YEARS[1]
+    assert n_risk == n_benefit == POST_DISCHARGE_DEATH_IN_THE_IN_REMISSION_COHORT[1], (n_risk, n_benefit)
+    return n_risk
+
+
 def benefit_as_the_paper_measures_it() -> dict:
-    """The paper's own all-or-nothing outcome, in the same cohort and the same currency as the mortality above."""
+    """The paper's own all-or-nothing outcome, in the same cohort and the same currency as the mortality above.
+
+    WITH ITS INTERVAL, because the mortality beside it is a zero-event CEILING: a bare 0.80 against a 0.30 bound compares a
+    point estimate with a bound, which is the mismatch class this whole re-score exists to remove. The conservative pairing
+    is the benefit's LOWER bound against the mortality's UPPER one.
+    """
+    from scipy.stats import beta
     k, n = LIVED_PAST_FOUR_YEARS
-    return {"past_four_years": round(k / n, 3), "cohort": n,
+    assert n == one_denominator()
+    lo = float(beta.ppf(0.025, k, n - k + 1))
+    hi = float(beta.ppf(0.975, k + 1, n - k))
+    return {"past_four_years": round(k / n, 3), "exact_interval": (round(lo, 4), round(hi, 4)), "cohort": n,
             "the_models_conversion_instead": share_of_the_required_log_kill()["central"],
             "note": "the 2.6 e-folds this model carries is a CONVERSION of plateau fractions, not the measurement; the "
                     "measurement is an outcome in ten dogs, which is also the limit on what it can settle"}
@@ -99,7 +121,11 @@ def verdict() -> dict:
     m = conditioned_mortality()
     b = benefit_as_the_paper_measures_it()
     s = share_of_the_required_log_kill()
-    return {"mortality_ceiling": m["rule_of_three_bound"],
+    return {"conservative_pairing": "benefit at its lower bound %.3f against mortality at its upper bound %.3f"
+                                    % (b["exact_interval"][0], m["rule_of_three_bound"]),
+            "survives_the_conservative_pairing": b["exact_interval"][0] > m["rule_of_three_bound"],
+            "denominator_on_both_sides": one_denominator(),
+            "mortality_ceiling": m["rule_of_three_bound"],
             "mortality_counting_the_post_discharge_death": m["counting_the_post_discharge_death"],
             "benefit_past_four_years": b["past_four_years"],
             "cohort": b["cohort"],

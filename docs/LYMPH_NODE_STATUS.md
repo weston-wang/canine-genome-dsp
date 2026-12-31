@@ -1947,3 +1947,32 @@ which of its statements the code enforces.
 
 96 passed in 57 minutes at commit `fdc51d1`, covering sections through M.63. The four tests added after that run pass as
 a group in 43 s (M.58's cap identity, M.60/M.62's graft, M.63's share declarations, M.64's reseeded robustness).
+
+## M.66 - one cohort has one denominator, and the pairing that decides the graft is matched-end
+
+The blood line, holding this same series, found it had corrected the mortality to ten dogs and left the benefit at eight
+of nine -- **ten on the risk side and nine on the benefit side, each the kinder choice**, because the two are chosen in
+different files for different purposes. The general rule, now asserted here: **one cohort has one denominator and it is
+used on both sides of the ledger.** A denominator chosen per use gets chosen favourably every time without anyone
+intending it.
+
+**Checked here and correct:** `lymphoma_graft` carries ten on the risk side, ten on the benefit side and ten on the
+post-discharge death, and `one_denominator()` now asserts the three agree rather than leaving it to inspection.
+
+**What was missing is the interval.** Reporting a bare 0.80 beside a 0.30 that is a zero-event CEILING compares a point
+estimate against a bound -- the mismatch class this whole re-score exists to remove. Eight of ten gives an exact interval
+of **0.4439 to 0.9748**, so the matched-end reading is the benefit's LOWER bound against the mortality's UPPER one:
+**44.4% past four years against a 30% chance of death.** The graft still survives it, and much more narrowly than 80%
+against 30% suggested.
+
+**The blood line has turned the disagreement into a threshold, by this line's own method applied to a mortality instead of
+a kill.** Its transplant programme passes the net-survival gate at every horizon once the transplant's own death risk is
+at or below **11.5%** (whole-course 16.9%). The two defensible readings of these ten dogs sit either side of it: at the
+30% zero-event ceiling its worst horizon is -0.1431 at day 30; at the 10% reading that counts the post-discharge death it
+is +0.0118 and passes throughout. So the open question is no longer whether the graft works -- the same ten dogs give
+eight alive past four years against 11% at two years on standard care -- but **whether the real risk is above or below
+11.5%**. That is the form the B-cell programme's remaining questions should take.
+
+Worth recording as the cleaner shape of a negative: that line's marrow dose limit still fails independently (0.733 against
+one in three) and nothing in the mortality reading touches it. A programme that passes one gate and fails another on an
+unrelated quantity is in a different position from one failing everything at once.
