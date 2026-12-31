@@ -161,6 +161,18 @@ def solve(budgets: dict | None = None, shared_marrow: bool = True) -> dict:
             for a in (*AXES, *(() if shared_marrow else ("epigenetic_axis",)))]
     r = minimize(neg, x0, method="SLSQP", bounds=bounds, constraints=cons,
                  options={"maxiter": 400, "ftol": 1e-10})
+    # A NUMERICAL FAILURE MAY NOT WRITE A SUBSTANTIVE VALUE, added 2026-12-31 from the mammary
+    # line, where a caught bracketing failure was written down as "this stage admits no cured
+    # fraction" and then explained biologically. Here the failure mode was milder and the same
+    # shape: r.x was taken unconditionally and r.success was reported BESIDE it as a field that
+    # nothing reads, so a failed solve would have produced a margin, a dose schedule and a set of
+    # shadow prices with "success: False" printed next to them. Both solves converge today, so this
+    # was LATENT -- real in the machinery, unreached by the scored programme -- which is not the
+    # same as absent. A caught failure may set a flag; it may never set a parameter.
+    if not r.success:
+        raise RuntimeError(
+            f"the programme optimiser did not converge ({r.message!r}); refusing to return a "
+            "margin, a schedule or a shadow price from a failed solve")
     x = r.x
     return {
         "success": bool(r.success),
@@ -395,6 +407,10 @@ def solve_chance_constrained(q: float = 0.90) -> dict:
     ]
     r = minimize(lambda x: -_worst_margin(x), x0, method="SLSQP", bounds=bounds,
                  constraints=cons, options={"maxiter": 300, "ftol": 1e-9})
+    if not r.success:                       # same rule as solve(); see the note there
+        raise RuntimeError(
+            f"the chance-constrained optimiser did not converge ({r.message!r}); refusing to "
+            "return a margin or a schedule from a failed solve")
     x = r.x
     central = solve(shared_marrow=True)
     return {

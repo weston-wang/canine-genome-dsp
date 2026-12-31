@@ -47,8 +47,11 @@ def test_the_value_in_use_is_checked_against_the_overlap_for_each():
 
 def test_the_three_axis_statement_is_on_the_face_of_the_stored_result():
     from canine_dsp import hsa_horizon as H
-    f = H.STORED["recommended"]["the_ten_year_figure_is_a_function_of_three_assumptions"]
-    assert f["independent_assumptions"] == 3
+    f = H.STORED["recommended"]["the_ten_year_figure_is_a_function_of_four_assumptions"]
+    # CORRECTED the same hour: written as three, and it is four. The arrest discount is a fourth
+    # swept assumption worth 0.236, larger than the growth stratum, and it was missed because it is
+    # swept in the DEFAULT draw rather than held at one end.
+    assert f["independent_assumptions"] == 4
     assert f["correlation_measured_not_assumed"] is True
     assert any("corr -0.794" in k for k in f)
     lo, hi = f["the whole space"]

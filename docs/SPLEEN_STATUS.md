@@ -4711,3 +4711,79 @@ Now on the face of the stored result, in
 
 **Each end is named with the assumption that produces it**, because quoting the middle of a swept
 range reads as a result when it is a point in a space.
+
+## Arrest versus kill, the effect-kind question, and five more relayed checks (2026-12-31)
+
+Module `hsa_arrest_not_kill` (13 tests). Six relays, run in order.
+
+**Arrest is already a multiplier, in both layers.** `hsa_horizon.simulate` computes
+`base = g * (1 - brake)` and `hsa_optimize._worst_margin` scales growth before subtracting the
+kills. The relayed fault is absent and was absent before tonight. What the check produced instead
+is the brake's own worth: cleared 0.555 with no arrest, 0.652 as swept, 0.791 undiscounted, a
+spread of **0.236 that is larger than the growth stratum's 0.221**. The record said the ten-year
+figure was a function of three assumptions; **it is four**, and the fourth was missed because it is
+swept in the default draw rather than held at one end. `hsa_horizon.STORED` now says four.
+Additivity is the smaller question: 0.564 winner-takes-all to 0.709 full addition, spread 0.145, so
+the standing claim that this line's closure *depends* on partial additivity overstates it.
+
+**Is the macrophage activator an arrest agent read through a kill term? The question is
+mechanism-agnostic on this line, and the 0.0342 it produced is an artefact.** Carrying the whole of
+its effect as a multiplier gave 0.0342 against 0.6475, with a cliff at exactly zero rather than a
+slope (0.5152 at a kill share of one quarter). A later relay supplied the identity that voids it:
+where the kill is already normalised by growth, `d(lnN)/dt = g(1 - brake - kappa)`, a kill and an
+arrest give the *same* kappa, because `kappa = 1 - T0/T` either way. The sweep multiplied growth by
+`(1 - m)` where `m` was already growth-normalised, and clipped at zero, so nothing could clear at
+any strength. **Do not quote 0.0342 as a sensitivity.** The mechanism was searched anyway and the
+answer is worth having: the agent's own canine assays report it **both ways**, from one laboratory,
+differing by effector compartment -- cytostatic in blood monocytes (Kurzman 1994, PMID 7529085) and
+cytotoxic in pulmonary alveolar macrophages against canine tumour cells (Kurzman 1999, PMID
+10850295). Its largest randomised canine programme outside this tumour found no disease-free gain
+and a survival gain confined to stage I, 80% alive beyond two years (MacEwen 1999, PMID 10632367).
+
+**The ceiling is the part that binds, and it explains the corner.** A kappa whose evidence is a
+lengthened survival time is capped at 1.0. This line's decisive input is exactly that derivation.
+The cap is *already honoured* on the span attribution and was not imposed: `hsa_delay_to_kill`
+measured a largest value anywhere of 0.92 and a share at or above growth of exactly 0.000. The
+window attribution's median of 1.229 escapes the cap **legitimately**, because a gain exceeding the
+dosing window cannot be explained by a stall -- an arrest held 56 days buys exactly 56 days -- so it
+is itself evidence of shrinkage during dosing, which is uncapped. **The attribution corner is
+therefore the question of whether a gain longer than the dosing window is read as shrinkage or as a
+stall, and nothing else.** The activator is the programme's only survival-derived kill, so no
+summation past the ceiling arises.
+
+**A caught numerical failure may set a flag; it may never set a parameter.** Two except-handlers
+exist on the whole line and both write a flag or an error string. The milder form was found outside
+a handler: both optimisers took `r.x` from scipy unconditionally and reported `r.success` *beside*
+it as a field nothing reads, so a failed solve would have produced a margin, a schedule and a full
+set of shadow prices with `success: False` printed next to them. Both converge today, so it was
+**latent, which is not absent**. Both now raise rather than return.
+
+**Three checks that pass by construction, now held by tests.** Every one of the nine Schedule arms
+has a harm row (the arrest agent included, because the arrest is derived from the cyclophosphamide
+arm and that arm is charged). The kill and the bar come from one draw per dog: there is one `g` per
+draw and both sides of the subtraction use it. No sweep bound on this line is another agent's best
+result standing in for this one's.
+
+**Which kind of bar derivation this line has.** A **burden-to-death traverse**, the kind that makes
+the two ends compound -- but the consequence here is *opposition*, measured not assumed: the time is
+fixed by the data, so a larger residual forces a smaller growth rate, corr = **-0.794**, and
+permuting one against the other moves the headline 0.652 to 0.652. The derivation kind can be read
+off another line; the consequence kind cannot.
+
+**The comparator passes at the far end, and checking it corrected one of tonight's own findings.**
+The constant-hazard form predicts 5.3% alive at one year for a surgery-alone curve of median 86
+days; the measured figure is **6.25%** (Wood 1998, 32 dogs, PMID 9728473). Within one point, so this
+line does not have the bone line's six-to-eight-fold error. The same paper corrects a headline from
+earlier tonight: it is **stage I or II**, the early stratum, and its 86-day median is the *top* of
+this line's 48-to-86 day window. So the window spans both strata rather than being an advanced-
+stratum window, the stratum mismatch is half what was reported, and "no early-stage cohort's own
+surgery-alone survival exists" was **wrong**. The figure to quote for an early-detected dog is the
+slowest tercile's **0.531**, now a derived conditional result rather than a pessimistic reading of a
+spread. The number had travelled three modules away from the record that mis-stated its stratum.
+
+**One dog or many.** The draws *are* a population of dogs differing from one another, so the
+single-value failure found on the bone line cannot arise. The unresolved part: a single prior cannot
+say which of its width is ignorance about one dog and which is variation across dogs, and this
+line's priors mix the two (growth from a cohort spread, the activator's hazard ratio from a trial's
+sampling distribution). Named, not wired in, because separating them changes what every figure in
+the record means.

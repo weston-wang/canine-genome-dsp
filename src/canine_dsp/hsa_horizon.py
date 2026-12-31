@@ -443,13 +443,22 @@ STORED = {
         # the growth stratum separately would double-count the one quantity behind both.
         # Each end of the range is named with the assumption that produces it, because quoting the
         # middle of a swept range reads as a result when it is a point in a space.
-        "the_ten_year_figure_is_a_function_of_three_assumptions": {
+        # CORRECTED WITHIN THE HOUR, 2026-12-31: written as THREE and it is FOUR. Testing whether
+        # growth ARREST is carried as a multiplier (it is, in both layers) also measured what the
+        # brake's own discount is worth, and that is a fourth swept assumption with a spread of
+        # 0.236 -- larger than the growth stratum's 0.221. It was missed because it is swept in the
+        # DEFAULT draw rather than held at one end, which is exactly the reason the persistence
+        # spread went unread for months. Counting axes is the same fault as quoting one number if
+        # the count is not checked against the code.
+        "the_ten_year_figure_is_a_function_of_four_assumptions": {
             "activator persistence (1 day to 8.7 years)": (0.188, 0.865),
             "attribution of the measured survival gain (span to dosing window)": (0.139, 0.656),
+            "the arrest discount (none, to the full measured 0.52-0.66)": (0.555, 0.791),
             "burden-and-growth stratum (ONE axis, corr -0.794 measured)": (0.531, 0.752),
             "the whole space": (0.14, 0.89),
-            "independent_assumptions": 3,
+            "independent_assumptions": 4,
             "correlation_measured_not_assumed": True,
+            "each_range_is_marginal": "one assumption moved at a time, the others left as drawn.",
         },
     },
     "variants_at_persistence_up_to_12_weeks": {"activator 8 weeks": 0.365, "36 weeks": 0.781,
