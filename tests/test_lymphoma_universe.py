@@ -2140,6 +2140,12 @@ def test_every_site_the_disease_occupies_is_in_the_record_and_the_uncomputed_one
     assert len(COMPARTMENTS) == 2                                   # the model computes two compartments, and that is the point
     e = SI.enumeration()
     assert e[SI.COMPUTED] == ["multicentric nodal", "CNS (behind the blood-brain barrier)"]
+    # Section M.51: no row may bundle two organs, two barrier classes or two access arguments, because the enumeration is
+    # what every other number reads from and one row lets one reason cover the other. Two were split: liver from spleen, and
+    # skin-as-a-site from cutaneous lymphoma as its own entity.
+    assert "liver (stage IV)" in SI.SITES and "spleen (stage IV)" in SI.SITES
+    assert not any(" and " in k for k in SI.SITES)
+    assert SI.SITES["cutaneous T-cell lymphoma (a different entity, out of scope)"]["if_it_were_in_scope"]
 
     # The eye is CLOSED on local evidence but NOT yet computed per agent; it must say both.
     eye = SI.SITES["intraocular (vitreous and retina)"]

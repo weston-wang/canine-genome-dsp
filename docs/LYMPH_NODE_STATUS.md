@@ -1315,3 +1315,28 @@ WEAKNESS that the stronger programme no longer has:
 B-cell stratum) than in a full-file test run (1e-3 for one of them). The audit therefore carries state across calls through the
 beam-search and full-space caches that the programme decorators clear. The test asserts the part that holds under both
 readings; pinning the decade would be asserting cache order rather than biology. Worth fixing at the source.
+
+## M.51 - the skin, which was the last weak assignment, and a wrong fact of mine
+
+The cutaneous row was flagged as the weakest of the six in-systemic assignments. Closing it found two faults, one of them mine.
+
+**It bundled two different things.** One row carried both *skin as a site of the nodal disease* and *cutaneous lymphoma as a
+disease in its own right* -- the same defect as the liver-and-spleen row, where one heading lets one reason cover the other.
+They are now separate rows. Skin as a site stays inside the systemic compartment: the dermis is perfused with no
+tight-junctioned barrier, so a small molecule reaches it, with the honest caveat that an antibody and a cell product reach skin
+less efficiently than a node and no canine measurement of that penalty was found.
+
+**And I had a fact wrong.** I had written that the cutaneous presentation is "largely indolent". That is imported from human
+mycosis fungoides and is false in the dog: in 46 dogs with cutaneous T-cell lymphoma, overall survival was **141 days** for the
+epitheliotropic form and **374 days** for the non-epitheliotropic form (PMID 34250731, doi 10.1111/vco.12752). The
+epitheliotropic form is therefore WORSE than this record's own figure for nodal disease on standard chemotherapy, 286 days. It
+is out of scope because it is a distinct entity with its own staging and natural history, **not because it is mild**, and the
+entry now says so.
+
+**What it would cost if it were in scope**, recorded so a scope exclusion cannot be mistaken for coverage: it would not close
+on this catalogue. The one agent with real canine data in that entity is lomustine -- 78% measurable response in 36 dogs but
+only **17% complete response**, median duration 106 days, with liver enzyme rises in up to 86% (PMID 16496933). That is not a
+durable closure by this line's bar, and lomustine is not in the reported programme.
+
+The site table now carries eleven rows and three marks: closed (eight), not applicable by the patient model or by scope (two),
+and none open.

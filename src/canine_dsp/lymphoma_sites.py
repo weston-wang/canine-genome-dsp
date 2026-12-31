@@ -67,11 +67,29 @@ SITES = {
         "why": "Perfused; no barrier distinct from nodal disease. Its clinical hazard is mechanical and metabolic rather "
                "than pharmacological, which is a survival question and not a coverage one.",
     },
-    "cutaneous (epitheliotropic)": {
+    "skin involvement in multicentric disease": {
         "status": INSIDE_SYSTEMIC, "compartment": SYSTEMIC, "closes": True,
-        "why": "The WEAKEST of the in-systemic assignments and flagged as such rather than claimed: skin carries a real "
-               "access penalty for antibodies and cell products that the systemic figures do not represent. It is also a "
-               "largely indolent presentation of a different entity, not the high-grade nodal disease under analysis.",
+        "why": "Skin as a SITE of the high-grade nodal disease under analysis. Scored inside SYSTEMIC. The dermis is perfused "
+               "and has no tight-junctioned barrier, so a small molecule reaches it; the honest caveat is that an antibody "
+               "and a cell product reach skin less efficiently than they reach a node, and no canine measurement of that "
+               "penalty was found. The caveat is carried rather than claimed away.",
+    },
+    "cutaneous T-cell lymphoma (a different entity, out of scope)": {
+        "status": NOT_APPLICABLE, "compartment": None, "closes": None,
+        "not_applicable_because": "Split out in section M.51, and this correction matters twice over. (1) BUNDLING: one row "
+               "previously carried both skin-as-a-site and cutaneous lymphoma as a disease, which is the same defect as the "
+               "liver-and-spleen row -- two cases under one heading, where one reason covers the other. (2) A WRONG FACT OF "
+               "MINE: I had written that this presentation is 'largely indolent', which is imported from human mycosis "
+               "fungoides and is FALSE in the dog. In 46 dogs with cutaneous T-cell lymphoma, overall survival was 141 days "
+               "for the epitheliotropic form and 374 days for the non-epitheliotropic form (PMID 34250731, "
+               "doi 10.1111/vco.12752) -- the epitheliotropic form is WORSE than this record's figure for nodal disease on "
+               "standard chemotherapy (286 days). It is out of scope because it is a distinct entity with its own staging and "
+               "natural history, NOT because it is mild.",
+        "if_it_were_in_scope": "It would NOT close on this catalogue. The one agent with real canine data in this entity is "
+               "lomustine: 78% measurable response in 36 dogs but only 17% COMPLETE response, median duration 106 days, with "
+               "liver enzyme rises in up to 86% (PMID 16496933). A 17% complete-response rate at 106 days is not a durable "
+               "closure by this line's bar, and lomustine is not in the reported programme. Recorded so that the scope "
+               "exclusion cannot be mistaken for coverage.",
     },
     "CNS (behind the blood-brain barrier)": {
         "status": COMPUTED, "compartment": CNS, "closes": True,
@@ -177,7 +195,7 @@ def enumeration() -> dict:
     out["open"] = [k for k, v in SITES.items() if v["closes"] is False]
     out["not_applicable"] = [k for k, v in SITES.items() if v["closes"] is None]
     out["closed_but_not_computed"] = [k for k, v in SITES.items() if v["closes"] and "not_scored_yet" in v]
-    out["weakest_assignment"] = "cutaneous (epitheliotropic)"
+    out["weakest_assignment"] = "skin involvement in multicentric disease"
     out["conditional"] = "bone marrow (stage V): the margin closes but the organ BUDGET assumes an undamaged marrow (M.48)"
     out["note"] = ("Until the eye's margin is computed per agent, no verdict on this line may be read as 'closes at every "
                    "site' without naming which: the computed sites are the nodal compartment and the brain.")
