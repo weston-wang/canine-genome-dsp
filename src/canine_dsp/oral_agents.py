@@ -531,6 +531,27 @@ def kill_from_time_ratio(rng: np.random.Generator, n: int, ratio: np.ndarray | f
     return g * (1.0 - 1.0 / ratio)
 
 
+def log_kill_from_a_complete_response(rng: np.random.Generator, n: int) -> np.ndarray:
+    """THE DEPTH A COMPLETE RESPONSE IMPLIES, which is a floor and only in the responders.
+
+    A response rate is a calibration target for a kill, never evidence of closure -- but it does imply
+    SOME depth, and an agent carrying only a responder fraction contributes none at all, which makes
+    the model predict that electroporation and heat do nothing to a tumour they were measured to clear
+    in nine of ten stage I and II dogs. That is as wrong in the shallow direction as reading the same
+    rate as a cleared site is in the deep one.
+
+    What a complete response means operationally: the lesion went from measurable to not measurable.
+    With a detection threshold of 0.5 to 2 cm and a lesion at the upper end, that is a volume ratio of
+    (2/0.5)^3 = 64, so at least 1.8 log10 of cells are gone. It is a FLOOR because a complete response
+    only says the burden fell below detection, not how far below. The depth is applied to the
+    responder fraction and never to every dog, and it can never by itself mark a site CLOSED, because
+    the readout grading stands: an agent with a RESPONSE readout does not support a closed mark.
+    """
+    diameter = gr.DETECTABLE_DIAMETER_CM.draw(rng, n)
+    floor = np.log10((2.0 / np.maximum(diameter, 0.1)) ** 3)
+    return np.maximum(floor, 0.0)
+
+
 def kill_from_a_delay(rng: np.random.Generator, n: int, ratio: np.ndarray | float,
                       observed_interval_days: float, horizon_days: float,
                       stage: gr.Stage | None = None) -> np.ndarray:
@@ -801,6 +822,25 @@ CYTOKINE_VACCINE_LOCAL_CONTROL = ev.Input(
          "a per-day term.",
 )
 
+ELECTROCHEMOTHERAPY_RESPONSE_PER_STAGE: dict[str, float] = {
+    "I": 1.000, "II": 0.895, "III": 0.577, "IV": 0.364,
+}
+"""THE PUBLISHED RATES, STAGE BY STAGE, used where the state knows the stage.
+
+Tellado 2020 (PMID 32187017), 67 dogs. The pooled input below spans the same four numbers and is what
+a stage-blind consumer gets; a consumer that knows the stage should use this, because drawing across
+the range when the stage is known throws the stratification away. The model was predicting that a
+third of stage II dogs respond against a measured 89.5%, purely from reading the pooled span."""
+
+
+def electrochemotherapy_response(stage) -> float:
+    """The published rate for this stage. Raises on an unknown stage rather than guessing."""
+    key = stage.name if hasattr(stage, "name") else str(stage)
+    if key not in ELECTROCHEMOTHERAPY_RESPONSE_PER_STAGE:
+        raise AgentError(f"no published electrochemotherapy response rate for stage {key!r}")
+    return ELECTROCHEMOTHERAPY_RESPONSE_PER_STAGE[key]
+
+
 ELECTROCHEMOTHERAPY_RESPONSE_BY_STAGE = ev.Input(
     "electrochemotherapy_objective_response_by_stage",
     "objective response rate to electrochemotherapy, stage I through IV",
@@ -923,11 +963,38 @@ class Agent:
     tier: Tier
     effectors: tuple[Effector, ...]
     supplies_links: tuple[Link, ...] = ()
+    """CORRECTION 2026-12-31: four agents claimed to supply `ANTIGEN_PRESENT`, which no agent
+    can. The link is "the target antigen is expressed BY THE CELL", a property of the tumour.
+    A vaccine supplies immunity AGAINST an antigen; it does not make the tumour express it, and
+    43% of these tumours do not (28 of 65, PMID 21482159). Claiming it made the antigen-loss
+    route inert against exactly the agents it defeats, which the closure engine exposed the
+    first time it ran. Only an agent that INDUCES expression could supply this link, and none
+    here does. `MHC_I` is different and the two engineered agents do supply it: a bispecific
+    engager redirects a T cell through CD3 with no presentation, and a CAR reads surface
+    antigen directly."""
+
     """Chain links this agent supplies itself rather than relying on the tumour to provide. An
     engager supplies PRIMING, ANTIGEN_PRESENT and MHC_I because the construct is the synapse."""
     kill_per_day: ev.Input | None = None
     total_log10_kill: ev.Input | None = None
     responder_fraction: ev.Input | None = None
+    targets_antigen: str | None = None
+    also_needs_links: tuple["Link", ...] = ()
+    """Links THIS AGENT needs that its effectors do not need generically.
+
+    The level matters and a per-effector table cannot carry it. Interferon signalling in the tumour
+    cell is not something T cells need in general -- perforin and granzyme work without it -- but it
+    is exactly what PD-1 BLOCKADE needs, because the ligand the drug blocks is INTERFERON-INDUCED, so
+    a cell that cannot respond to interferon gamma expresses no reactive PD-L1 and the drug has
+    nothing to block. Measured both ways in human melanoma: JAK1/JAK2 loss-of-function with deletion
+    of the wild-type allele in 2 of 4 patients relapsing on pembrolizumab, giving insensitivity to
+    interferon gamma including its antiproliferative effect (PMID 27433843), and the same lesions as
+    PRIMARY resistance, with no PD-L1 induced on interferon exposure, in 1 of 23 patients and 2 of 48
+    melanoma cell lines (PMID 27903500). Human skin melanoma, so indirect for this line; the
+    direction is unambiguous."""
+    """The single antigen this agent aims at, where it aims at one. None means polyclonal or
+    antigen-independent: a checkpoint antibody works through the dog's whole repertoire against many
+    neoantigens, so one antigen going missing does not disable it, and a cytotoxic drug needs none."""
     delivery: Delivery = Delivery.SYSTEMIC
     """Where the operator puts it. Defaults to systemic, and every local agent states otherwise."""
     measured_at: MeasuredAt | None = None
@@ -1117,7 +1184,13 @@ _AGENTS: tuple[Agent, ...] = (
           (Effector.T_CELL, Effector.ANTIBODY), supplies_links=(Link.RELEASE,),
           dosing_days=112.0,  # every 2 weeks, median 4 months on study
           measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
-          readout=Readout.RESPONSE,
+          also_needs_links=(Link.IFN_RESPONSE,),
+        # NOT ON THE CTLA-4 ANTIBODY, and the difference is mechanism rather than judgement: CTLA-4
+        # blockade acts at PRIMING, on a receptor carried by the T cell in the draining node, so
+        # nothing about it is induced on the tumour by interferon. Putting interferon dependence on
+        # the T-CELL EFFECTOR instead would have charged it to that antibody too, and to the three
+        # vaccines and the engager, none of which need a reactive ligand on the tumour to work.
+        readout=Readout.RESPONSE,
           kill_per_day=T_CELL_KILL_IN_RESPONDERS, responder_fraction=CHECKPOINT_RESPONDER_FRACTION,
           charged_as="caninised anti-PD-1 antibody",
           sources=("41571458", "42247661", "38311328", "41083373", "35665759"),
@@ -1155,8 +1228,9 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("cspg4_electrovaccination", "CSPG4 DNA vaccine by electroporation",
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.ANTIBODY),
-          supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          supplies_links=(Link.PRIMING,),
           dosing_days=730.0,  # every 2 weeks for 4 doses then monthly, run to about 2 years
+          targets_antigen="CSPG4",
           measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.DISEASE_FREE,
           time_ratio=CSPG4_VACCINE_TIME_RATIO, charged_as="electrochemotherapy",
@@ -1166,8 +1240,9 @@ _AGENTS: tuple[Agent, ...] = (
                "Supplies ANTIGEN_PRESENT only for tumours that express CSPG4."),
     Agent("tyrosinase_dna_vaccine", "xenogeneic tyrosinase DNA vaccine",
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
-          (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT),
+          (Effector.T_CELL,), supplies_links=(Link.PRIMING,),
           dosing_days=730.0,  # 4 doses at 2-week intervals then 6-monthly boosters
+          targets_antigen="tyrosinase",
           measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.SURVIVAL,
           time_ratio=ev.Input(
@@ -1193,7 +1268,7 @@ _AGENTS: tuple[Agent, ...] = (
                                        "periodic tumour-extract cytokine-gene vaccine",
           ModalityClass.VACCINE, Tier.EXISTS_TODAY,
           (Effector.T_CELL, Effector.NK, Effector.MACROPHAGE),
-          supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.IFN_RESPONSE, Link.TRAFFICKING),
+          supplies_links=(Link.PRIMING, Link.IFN_RESPONSE, Link.TRAFFICKING),
           dosing_days=730.0,  # weekly then monthly for 2 years
           measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.CLEARANCE,
@@ -1290,7 +1365,8 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("cspg4_bispecific_engager", "a CD3-engaging bispecific antibody against CSPG4",
           ModalityClass.BISPECIFIC, Tier.NEAR_FUTURE,
           (Effector.T_CELL,),
-          supplies_links=(Link.PRIMING, Link.ANTIGEN_PRESENT, Link.MHC_I, Link.TRAFFICKING),
+          supplies_links=(Link.PRIMING, Link.MHC_I, Link.TRAFFICKING),
+          targets_antigen="CSPG4",
           measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           kill_per_day=BISPECIFIC_ENGAGER_KILL,
@@ -1312,6 +1388,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("cspg4_car_t", "autologous CSPG4-directed chimeric antigen receptor T cells",
           ModalityClass.CELL_THERAPY, Tier.NEAR_FUTURE,
           (Effector.T_CELL,), supplies_links=(Link.PRIMING, Link.MHC_I),
+          targets_antigen="CSPG4",
           measured_at=MeasuredAt.MEASURABLE_DISTANT_DISEASE,
           readout=Readout.RESPONSE,
           kill_per_day=BISPECIFIC_ENGAGER_KILL,
@@ -1329,6 +1406,7 @@ _AGENTS: tuple[Agent, ...] = (
     Agent("podoplanin_adc", "an antibody-drug conjugate against podoplanin",
           ModalityClass.ADC, Tier.NEAR_FUTURE,
           (Effector.ANTIBODY, Effector.CYTOTOXIC),
+          targets_antigen="podoplanin",
           measured_at=MeasuredAt.NOT_A_TUMOUR_ENDPOINT,
           readout=Readout.TARGET_PRESENCE,
           responder_fraction=ev.Input(
@@ -1756,6 +1834,41 @@ def effectors_supplied() -> dict[Effector, tuple[str, ...]]:
     return {e: tuple(a.key for a in _AGENTS if e in a.effectors) for e in Effector}
 
 
+LINKS_NEEDED_BY_EFFECTOR: dict[Effector, frozenset] = {
+    Effector.T_CELL: frozenset({Link.PRIMING, Link.ANTIGEN_PRESENT, Link.MHC_I, Link.TRAFFICKING,
+                                Link.RELEASE, Link.EXECUTION}),
+    Effector.NK: frozenset({Link.TRAFFICKING, Link.EXECUTION}),
+    Effector.ANTIBODY: frozenset({Link.ANTIGEN_PRESENT, Link.EXECUTION}),
+    Effector.MACROPHAGE: frozenset({Link.TRAFFICKING, Link.EXECUTION}),
+}
+"""WHICH CHAIN LINKS EACH KILLING MECHANISM DEPENDS ON, which is a property of the mechanism.
+
+Only the immune effectors have a chain. A photon, a scalpel, an electric field, an alkylating agent
+and a metabolic dependency need none of these, which is exactly why the immune routes cannot defeat
+them and why the immune agents are the ones a chain break removes outright.
+
+THE NK ROW IS NOT THE T-CELL ROW MINUS SOMETHING. A natural killer cell needs no priming and no
+MHC class I presentation -- losing MHC class I is what makes a cell a better NK target, not a worse
+one -- so the two effectors are opposed on that link rather than ordered on it. Writing the NK row
+as a subset of the T-cell row would have made MHC loss disable both, which is the biology backwards
+and would hide the one complementarity this catalogue has.
+"""
+
+
+def links_needed_by(agent: "Agent") -> frozenset:
+    """The links this agent depends on the TUMOUR to provide, after what it supplies itself.
+
+    An agent that carries its own priming does not fail when the tumour fails to prime, which is the
+    whole reason `supplies_links` exists: a vaccine supplies priming, an engager supplies both
+    priming and MHC-independent recognition, and a cytokine supplies trafficking.
+    """
+    needed: set = set()
+    for e in agent.effectors:
+        needed |= LINKS_NEEDED_BY_EFFECTOR.get(e, frozenset())
+    needed |= set(agent.also_needs_links)
+    return frozenset(needed - set(agent.supplies_links))
+
+
 def links_supplied() -> dict[Link, tuple[str, ...]]:
     return {l: tuple(a.key for a in _AGENTS if l in a.supplies_links) for l in Link}
 
@@ -1908,3 +2021,80 @@ def credit_audit() -> dict[str, object]:
             "appendicular skeleton, skin and abdominal wall: 10 of the 36 occupied rows, and the "
             "ones this disease is actually lost to."),
     }
+
+
+UNSUPPLIED_LINKS_AND_WHY: dict[str, str] = {
+    "ANTIGEN_PRESENT": (
+        "NO AGENT IN THIS CATALOGUE CAN SUPPLY IT, and that is a real gap rather than an oversight. "
+        "The link is 'the target antigen is expressed BY THE CELL', a property of the tumour, and 43% "
+        "of these tumours do not express the vaccine's target (28 of 65, PMID 21482159). Four agents "
+        "used to claim this link -- three vaccines and the engager -- and the claim was false: a "
+        "vaccine supplies immunity AGAINST an antigen, it does not make the tumour express one. "
+        "Removing the false claim left the link empty, which is the honest state. WHAT WOULD FILL IT "
+        "is an agent that INDUCES expression, and that is a named target for the closing search: "
+        "hypomethylating agents and histone deacetylase inhibitors are documented to re-express "
+        "silenced tumour antigens, and none has been assessed on this line yet. Recorded as a lead, "
+        "not as a closure."),
+}
+"""Chain links no agent supplies, each with the reason. A link with no agent is a hole in the
+programme and must be visible; a link with a FALSE supplier is worse, because it looks filled."""
+
+
+def links_with_no_agent_and_why() -> dict[str, str]:
+    empty = [l.name for l, ks in links_supplied().items() if not ks]
+    unexplained = [name for name in empty if name not in UNSUPPLIED_LINKS_AND_WHY]
+    if unexplained:
+        raise AgentError(
+            f"these chain links have no agent and no recorded reason: {unexplained}. A hole in the "
+            f"programme is reported with its reason or it is not reported at all")
+    return {name: UNSUPPLIED_LINKS_AND_WHY[name] for name in empty}
+
+
+ROUTES_THAT_DEFEAT_NOTHING: dict[str, str] = {
+    "nkg2d_ligand_shedding": (
+        "A CATALOGUE GAP, NOT A CLASS EXCLUSION, and the two must not be filed together. The route "
+        "defeats the natural-killer effector outright, and five agents carry that effector -- but "
+        "every one of them is a cytokine or a virus acting through T cells as well, so none is "
+        "removed: the route weakens five agents and removes none. THERE IS NO NK-ONLY AGENT IN THIS "
+        "CATALOGUE, no adoptive natural-killer transfer and no NK engager, so this escape can never "
+        "be decisive against what is built and the ledger will never show it binding. That is a "
+        "statement about the catalogue, and it is a lead for the closing search rather than a "
+        "finding about the disease."),
+    "antigen_absent_cancer_testis": (
+        "TRUE AND NOT INERT: no agent in this catalogue is aimed at a cancer-testis antigen, so the "
+        "route removes nothing from the programme. It is not an escape against what is built; it is "
+        "the REASON A WHOLE VACCINE CLASS IS EXCLUDED here. Cancer-testis antigen vaccines work in "
+        "other tumours, and this disease's own expression survey is why one cannot be the answer in "
+        "this one. Recorded as a class exclusion under rule 13, on a stated scientific ground, which "
+        "is the only ground a class may be excluded on."),
+}
+"""Routes that defeat no agent the catalogue holds, each with what that means.
+
+THE MIRROR OF `unopposed_escapes`. A route that removes EVERY agent is an open escape; a route that
+removes NO agent looks inert and is usually one of two things, which must not be confused: a class
+exclusion stated on scientific grounds, or a route named at too broad a level and quietly scoped away
+to nothing. The first is a result, the second is a defect, so each one is recorded with which it is."""
+
+
+def routes_that_defeat_nothing(
+    opposes: "object" = None,
+) -> dict[str, str]:
+    """Report every route that removes no agent, raising if one has no recorded reason.
+
+    `opposes` is injected so this can be called with the closure engine's own filter rather than a
+    copy of it: a check that reimplements the thing it checks tests nothing."""
+    if opposes is None:  # pragma: no cover - the engine always injects its own
+        raise AgentError("pass the closure engine's own `opposes`, do not reimplement it")
+    from .oral_escapes import all_escapes
+    silent: list[str] = []
+    for route in all_escapes():
+        if not (route.breaks or route.breaks_links or route.antigen_specific_to):
+            continue  # an attenuating route is MEANT to remove nothing; it is a multiplier
+        if all(opposes(a, route) for a in all_agents()):
+            silent.append(route.key)
+    missing = [k for k in silent if k not in ROUTES_THAT_DEFEAT_NOTHING]
+    if missing:
+        raise AgentError(
+            f"these routes remove no agent and no reason is recorded: {missing}. A route that bites "
+            f"nothing is either a class exclusion or a mis-scoped route, and which one has to be said")
+    return {k: ROUTES_THAT_DEFEAT_NOTHING[k] for k in silent}

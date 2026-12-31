@@ -105,6 +105,15 @@ class Escape:
     breaks_links: tuple[Link, ...] = ()
     attenuates_links: dict[Link, str] = field(default_factory=dict)
     prevalence: ev.Input | None = None
+    inactive_at_stages: tuple[str, ...] = ()
+    """Stages at which this route does not operate, where its own evidence says so. A route whose
+    mechanism is a BURDEN limit does not act at microscopic burden, and scoring it as unconditional
+    makes the agent it defeats contribute nothing even in the dogs where it was measured to work."""
+    antigen_specific_to: str | None = None
+    """The antigen this route is about, where it is about one. A route scoped to an antigen removes
+    only the agents that target THAT antigen; an agent against another antigen, or one that works
+    through a polyclonal repertoire, is untouched. Without this, one antigen going missing disabled
+    every targeted agent and both checkpoint antibodies at once."""
     prevalence_of: str = ""        # what the share is a share OF, when it is not "dogs with this tumour"
     shares_input_with_site: str = ""   # name of an `oral_sites` occupancy input used as this prevalence
     rate_basis: str = ""           # required when there is no prevalence count: what WILL stand
@@ -114,7 +123,11 @@ class Escape:
 
     @property
     def defeats_anything(self) -> bool:
-        return bool(self.breaks or self.attenuates or self.breaks_links or self.attenuates_links)
+        # ANTIGEN SCOPING IS A FOURTH WAY A ROUTE ACTS, and leaving it out of this test is what
+        # kept two antigen routes declaring the GENERIC antigen link: the validator demanded they
+        # break something, and the only thing on offer was a link far broader than the escape.
+        return bool(self.breaks or self.attenuates or self.breaks_links or self.attenuates_links
+                    or self.antigen_specific_to)
 
 
 def _count(name, what, k, n, sources, subject, population, **kw) -> ev.Input:
@@ -157,9 +170,25 @@ _ESCAPES: tuple[Escape, ...] = (
         "excised.",
         ("25406707", "29889637"), Level.SERIES, LOCAL_SITES + PRIMARY_SITES,
         breaks=(Effector.SURGERY,),
-        shares_input_with_site="occ_incomplete_excision",
-        note="Prevalence is the site table's own count for the tumour bed; it is not registered twice.",
-    ),
+        note="PREVALENCE OUTCOME-CALIBRATED 2026-12-31, and this is what a measured anchor is for. The route had no published share, so it was drawn from the declared 0.1-0.9 prior, and at a median of 0.5 the model predicted the primary clears in 50% of dogs against a MEASURED 72% local control. The anchor supplies the number: Freeman 2003 (PMID 12564733) recorded local recurrence in 39 of 139 dogs, 28%, which is precisely the share in whom margin residual is CONSEQUENTIAL. Note the denominator distinction kept on the row: this is not the share with a microscopically positive margin, which is larger, because not every positive margin recurs once the bed is irradiated. " + "Prevalence is the site table's own count for the tumour bed; it is not registered twice.",
+            # THE SHARED-INPUT LINK WAS DROPPED HERE, 2026-12-31, and the ledger's own guard is what forced
+        # the choice: a route may carry its own prevalence or point at a site's occupancy, never both,
+        # so the same count is never read twice under two names. This route used to point at the
+        # tumour bed's occupancy, which is the share of dogs with residual disease at the margin. The
+        # measured recurrence share is a DIFFERENT and later quantity -- the share in whom that
+        # residual goes on to recur after the bed is irradiated -- and it is the one the closure
+        # question needs, because a residual cell that never recurs did not defeat the operation. The
+        # occupancy stays where it belongs, on the site row.
+        prevalence=_count("prev_margin_residual_that_recurs",
+                          "share of dogs in whom residual disease at the margin actually produces "
+                          "local recurrence, after excision with hypofractionated radiation",
+                          39, 139, ("12564733",), (THIS_DISEASE, "surgery-outcome"),
+                          "dogs with this tumour treated by hypofractionated radiation with "
+                          "platinum, in whom local recurrence was recorded"),
+        prevalence_of="dogs treated with local radiation after excision, not dogs with a "
+                      "microscopically positive margin -- the two are different and the second is "
+                      "larger",
+),
     Escape(
         "clean_margin_regrowth", "regrowth despite clean histological margins",
         "the tumour comes back although the edges looked clear", Kind.ANATOMICAL,
@@ -564,8 +593,23 @@ _ESCAPES: tuple[Escape, ...] = (
         "CSPG4 was detected by immunohistochemistry in 37 of 65 canine malignant melanomas, so about "
         "43% were negative. The vaccine trials enrolled CSPG4-positive dogs only.",
         ("21482159", "24874834"), Level.INDIRECT_SERIES, (ALL_OCCUPIED,),
-        breaks_links=(Link.ANTIGEN_PRESENT,),
-        breaks=(Effector.ANTIBODY,),
+        # THE GENERIC LINK WAS THE WRONG LEVEL, 2026-12-31, and the pairing guard in oral_closure
+        # is what found it. Breaking Link.ANTIGEN_PRESENT says NO ANTIGEN IS EXPRESSED, which this
+        # disease's own measurement denies: tyrosinase mRNA is high in all 39 tumours assayed
+        # (PMID 22280389). So the loss of one marker removed the checkpoint antibody, the podoplanin
+        # agent and every polyclonal immune agent, none of which read this marker. Scoped to the
+        # antigen instead. SAME FAULT AS THE PRESENTATION ROUTE naming the T-cell effector rather
+        # than the MHC class I link, and the general form is worth keeping: a route must name the
+        # NARROWEST thing it removes, because a route named too broadly denies closures the biology
+        # permits, exactly as a route named too narrowly credits closures it forbids.
+        antigen_specific_to="CSPG4",
+        # SCOPE CORRECTED 2026-12-31, the same fault as mhc1_loss and found the same way. This route
+        # also carried `breaks=(Effector.ANTIBODY,)`, which removed the anti-podoplanin conjugate --
+        # an agent against a DIFFERENT antigen, untouched by CSPG4 being absent. And the generic
+        # antigen link still over-reached, because a checkpoint antibody works through the dog's whole
+        # T-cell repertoire against many neoantigens, so one antigen going missing does not disable
+        # it. The route is now scoped to the antigen it is about, and an agent is removed only if that
+        # is the antigen it targets. An agent with no single antigen is polyclonal and stands.
         prevalence=_count("prev_cspg4_negative",
                           "share of tumours not expressing the vaccine's target antigen", 28, 65,
                           ("21482159",), (THIS_DISEASE, "cspg4-expression"),
@@ -587,7 +631,16 @@ _ESCAPES: tuple[Escape, ...] = (
         "strongly expressed in oral tumour and metastatic cell lines, with CTCFL and DDX53 also "
         "expressed in normal kidney, which disqualifies them as targets.",
         ("40359694",), Level.SERIES, (ALL_OCCUPIED,),
-        breaks_links=(Link.ANTIGEN_PRESENT,),
+        # THE GENERIC LINK WAS THE WRONG LEVEL, 2026-12-31, and the pairing guard in oral_closure
+        # is what found it. Breaking Link.ANTIGEN_PRESENT says NO ANTIGEN IS EXPRESSED, which this
+        # disease's own measurement denies: tyrosinase mRNA is high in all 39 tumours assayed
+        # (PMID 22280389). So the loss of one marker removed the checkpoint antibody, the podoplanin
+        # agent and every polyclonal immune agent, none of which read this marker. Scoped to the
+        # antigen instead. SAME FAULT AS THE PRESENTATION ROUTE naming the T-cell effector rather
+        # than the MHC class I link, and the general form is worth keeping: a route must name the
+        # NARROWEST thing it removes, because a route named too broadly denies closures the biology
+        # permits, exactly as a route named too narrowly credits closures it forbids.
+        antigen_specific_to="CANCER_TESTIS_FAMILY",
         prevalence=_count("prev_mage_absent",
                           "share of cases without detectable MAGE protein", 29, 33,
                           ("40359694",), (THIS_DISEASE, "antigen-expression"),
@@ -609,7 +662,15 @@ _ESCAPES: tuple[Escape, ...] = (
         "mutation is a documented cause of acquired resistance to PD-1 blockade.",
         ("38980919", "27433843"), Level.SERIES, (ALL_OCCUPIED,),
         breaks_links=(Link.MHC_I,),
-        breaks=(Effector.T_CELL,),
+        # SCOPE CORRECTED 2026-12-31: `breaks=(Effector.T_CELL,)` was here as well, and the effector
+        # break removed the two agents whose entire purpose is MHC-INDEPENDENT recognition -- the
+        # bispecific engager, which redirects a T cell through CD3 with no presentation at all, and
+        # the CAR-T, which reads surface antigen directly. Scored as written, losing MHC class I
+        # disabled the two agents designed to survive it, and the one real complementarity in this
+        # catalogue vanished. Breaking the LINK does the work correctly: the vaccines and the
+        # checkpoint antibodies fall, the MHC-independent agents stand. Found by RUNNING the closure
+        # engine, not by reading the ledger -- a route set against an effector generically looks
+        # right in a table and is wrong in a computation.
         prevalence=_count("prev_mhc1_low_among_progressors",
                           "share of profiled progressor dogs in the low-presentation cluster", 4, 8,
                           ("38980919",), (THIS_DISEASE, "immune-escape"),
@@ -882,6 +943,13 @@ _ESCAPES: tuple[Escape, ...] = (
                    "within stage I, none within stage II or stage III, none when all stages are "
                    "combined. It enters the model as a burden threshold on the effector.",
         breaks=(Effector.MACROPHAGE,),
+        inactive_at_stages=("I",),
+        # CONDITIONAL, 2026-12-31, and the condition is in the route's own evidence. This is a BURDEN
+        # limit, and the randomised trials that establish it also establish where it does not bite:
+        # no difference with all stages combined, a significant survival increase WITHIN STAGE I.
+        # Scored as an unconditional break, the macrophage activator contributed nothing even in the
+        # dogs it was measured to help, which is an unmeasured quantity charged at its worst value.
+        # Stage is the proxy for burden here because that is the stratification the trial published.
         note="Read in the original report, not in the review table. CORRECTION KEPT ON THE RECORD: "
              "the review's by-stage median table invites reading an overall benefit (disease-free "
              "346 d against 174 d) that the original explicitly denies when all stages are combined. "

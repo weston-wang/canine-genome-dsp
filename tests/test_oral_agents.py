@@ -99,11 +99,23 @@ def test_a_near_future_agent_must_state_its_path_to_the_dog():
         assert a.sources, a.key
 
 
-def test_every_effector_and_every_chain_link_has_at_least_one_agent():
+def test_a_link_with_no_agent_is_reported_with_its_reason():
+    # Four agents used to claim they supply ANTIGEN_PRESENT, which no agent can: the link is a
+    # property of the tumour. Removing the false claim left the link empty, and an empty link is a
+    # hole in the programme that has to be visible rather than filled by a false supplier.
+    empty = ag.links_with_no_agent_and_why()
+    assert "ANTIGEN_PRESENT" in empty
+    assert "real gap" in empty["ANTIGEN_PRESENT"]
+    assert len(empty["ANTIGEN_PRESENT"]) > 200
+
+
+def test_every_effector_has_an_agent_and_every_link_is_supplied_or_explained():
     """The mirror of the escape audit: a route against an effector no agent supplies is as wrong as an
     effector with no route against it. The CDK4/6 inhibitor was added because this check found it."""
     assert [e.name for e, ks in ag.effectors_supplied().items() if not ks] == []
-    assert [l.name for l, ks in ag.links_supplied().items() if not ks] == []
+    unexplained = [l.name for l, ks in ag.links_supplied().items()
+                   if not ks and l.name not in ag.UNSUPPLIED_LINKS_AND_WHY]
+    assert unexplained == []
 
 
 def test_no_escape_route_removes_everything_the_catalogue_supplies():

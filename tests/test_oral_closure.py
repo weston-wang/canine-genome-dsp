@@ -1,0 +1,274 @@
+"""The closure engine: every route at every site, computed, and calibrated against measured outcomes."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from canine_dsp import oral_agents as ag
+from canine_dsp import oral_closure as cl
+from canine_dsp import oral_escapes as esc
+from canine_dsp import oral_growth as gr
+from canine_dsp import oral_sites as st
+from canine_dsp.oral_escapes import Effector, Link
+
+
+def _state(stage=gr.Stage.II, credit=1.0, bone=False):
+    return cl.State(stage, credit, cl.DOSING_WINDOW_DAYS, bone)
+
+
+# ---------------------------------------------------------------------------
+# A route removes an agent only when it really does.
+# ---------------------------------------------------------------------------
+
+def test_mhc_loss_leaves_the_mhc_independent_agents_standing():
+    # The route breaks the MHC class I LINK, not the T-cell effector. The bispecific engager works
+    # through CD3 with no presentation and the CAR reads surface antigen directly.
+    route = next(e for e in esc.all_escapes() if e.key == "mhc1_loss")
+    assert Effector.T_CELL not in route.breaks
+    assert Link.MHC_I in route.breaks_links
+    for key in ("cspg4_bispecific_engager", "cspg4_car_t"):
+        assert cl.opposes(ag.AGENT_BY_KEY[key], route), key
+    for key in ("cspg4_electrovaccination", "anti_pd1_antibody", "tyrosinase_dna_vaccine"):
+        assert not cl.opposes(ag.AGENT_BY_KEY[key], route), key
+
+
+def test_an_antigen_route_removes_only_the_agents_aimed_at_that_antigen():
+    route = next(e for e in esc.all_escapes() if e.key == "antigen_absent_cspg4")
+    assert route.antigen_specific_to == "CSPG4"
+    removed = {a.key for a in ag.all_agents() if not cl.opposes(a, route)}
+    assert removed == {"cspg4_electrovaccination", "cspg4_bispecific_engager", "cspg4_car_t"}
+    # A different antigen, and a polyclonal agent, both stand.
+    assert cl.opposes(ag.AGENT_BY_KEY["podoplanin_adc"], route)
+    assert cl.opposes(ag.AGENT_BY_KEY["anti_pd1_antibody"], route)
+
+
+def test_no_agent_claims_to_supply_the_tumour_s_own_antigen():
+    for a in ag.all_agents():
+        assert Link.ANTIGEN_PRESENT not in a.supplies_links, a.key
+
+
+def test_a_burden_limited_route_does_not_bite_where_its_own_trial_says_it_does_not():
+    route = next(e for e in esc.all_escapes() if e.key == "macrophage_burden_limit")
+    assert route.inactive_at_stages == ("I",)
+    activator = ag.AGENT_BY_KEY["l_mtp_pe"]
+    assert cl.opposes(activator, route, _state(gr.Stage.I))
+    assert not cl.opposes(activator, route, _state(gr.Stage.II))
+
+
+def test_a_chain_fails_at_any_broken_link_not_only_at_all_of_them():
+    # `any`, not `all`: requiring a route to break every link at once would make every immune route
+    # inert, because no route does that.
+    route = next(e for e in esc.all_escapes() if e.key == "mhc1_loss")
+    vaccine = ag.AGENT_BY_KEY["cspg4_electrovaccination"]
+    assert len(ag.links_needed_by(vaccine)) > 1
+    assert not cl.opposes(vaccine, route)
+
+
+def test_the_nk_row_is_not_the_t_cell_row_minus_something():
+    # Losing MHC class I makes a cell a better NK target, not a worse one, so the two effectors are
+    # opposed on that link rather than ordered on it.
+    assert Link.MHC_I in ag.LINKS_NEEDED_BY_EFFECTOR[Effector.T_CELL]
+    assert Link.MHC_I not in ag.LINKS_NEEDED_BY_EFFECTOR[Effector.NK]
+    assert Link.PRIMING not in ag.LINKS_NEEDED_BY_EFFECTOR[Effector.NK]
+
+
+# ---------------------------------------------------------------------------
+# Delivery, access and attenuation.
+# ---------------------------------------------------------------------------
+
+def test_a_local_modality_delivers_nothing_at_a_distant_site():
+    rng = np.random.default_rng(0)
+    lung = cl._site("lung")
+    for key in ("wide_excision", "electrochemotherapy", "intratumoral_viral_nanoparticle"):
+        k = cl.kill_at(ag.AGENT_BY_KEY[key], lung, _state(), rng, 200)
+        assert float(np.max(k)) == 0.0, key
+
+
+def test_attenuation_is_declared_and_swept_not_invented_per_route():
+    # The ledger records WHICH effector a route weakens and WHY, in prose, and no paper numbers any
+    # of them. One declared factor is drawn per attenuation rather than per-route literals.
+    assert cl.ATTENUATION_FACTOR.grade is ag.Grade.ASSUMED
+    lo, hi = cl.ATTENUATION_FACTOR.dist.interval(0.999)
+    assert lo >= 0.2 - 1e-9 and hi <= 1.0 + 1e-9
+
+
+def test_two_attenuations_compound():
+    rng = np.random.default_rng(1)
+    route = next(e for e in esc.all_escapes()
+                 if sum(1 for a in ag.all_agents() if cl.attenuations_acting_on(a, e) >= 2) > 0)
+    agent = next(a for a in ag.all_agents() if cl.attenuations_acting_on(a, route) >= 2)
+    one = float(np.median(cl.ATTENUATION_FACTOR.draw(np.random.default_rng(1), 20000)))
+    both = float(np.median(cl.attenuation(agent, route, rng, 20000)))
+    assert both < one
+
+
+def test_the_burden_and_its_detection_threshold_come_from_one_draw():
+    # Drawing the threshold separately compares the tumour against a different tumour, the same
+    # paired-draw artefact the growth module already corrected once.
+    rng = np.random.default_rng(2)
+    cells, threshold, diameter = cl.burden_and_threshold(cl._site("gingiva_mandible"), rng, 5000)
+    assert np.all(cells >= threshold - 1e-6), "a lesion cannot be smaller than the detection limit"
+    assert np.all(diameter >= cl.SMALLEST_DETECTABLE_CM - 1e-9)
+
+
+def test_a_growing_tumour_grows():
+    # The sign that was wrong: net is kill minus growth, so a negative net must INCREASE the burden.
+    rng = np.random.default_rng(3)
+    nothing = cl.extinction_share("lung", (), _state(), rng, 4000)
+    assert nothing["median_net_per_day"] < 0.0
+    assert nothing["share_extinct"] == 0.0
+    assert nothing["median_log10_cells_left"] > 0.0
+
+
+# ---------------------------------------------------------------------------
+# One mark per row, exactly once.
+# ---------------------------------------------------------------------------
+
+def test_the_marks_cover_every_site_row_exactly_once():
+    cells = cl.ledger(_state(), n=60, seed=0)
+    report = cl.cover_exactly_once(cl.marks(cells))
+    assert report["rows"] == len(st.all_sites())
+    assert sum(report["by_mark"].values()) == report["rows"]
+
+
+def test_a_row_that_is_not_occupied_never_reads_as_closed():
+    the_marks = cl.marks(cl.ledger(_state(), n=60, seed=0))
+    for s in st.all_sites():
+        if s.status is not st.Status.OCCUPIED:
+            assert the_marks[s.key] in (cl.Mark.NOT_APPLICABLE, cl.Mark.NOT_SHOWN_OCCUPIED,
+                                        cl.Mark.OUT_OF_SCOPE), s.key
+
+
+def test_an_unknown_site_in_the_marks_raises():
+    the_marks = cl.marks(cl.ledger(_state(), n=60, seed=0))
+    the_marks["a_site_that_does_not_exist"] = cl.Mark.CLOSED
+    with pytest.raises(cl.ClosureError, match="exactly once"):
+        cl.cover_exactly_once(the_marks)
+
+
+def test_the_ledger_covers_every_expanded_cell():
+    cells = cl.ledger(_state(), n=40, seed=0)
+    assert len(cells) == len(esc.cells())
+
+
+# ---------------------------------------------------------------------------
+# Measured outcomes as tests.
+# ---------------------------------------------------------------------------
+
+def test_each_anchor_is_read_as_the_range_its_denominator_supports():
+    for a in cl.ANCHORS:
+        lo, hi = a.interval
+        assert lo < a.observed < hi
+        assert a.passes(a.observed)
+        # A small cohort constrains loosely and a large one tightly.
+    tight = next(a for a in cl.ANCHORS if a.n > 130)
+    loose = next(a for a in cl.ANCHORS if a.n < 25)
+    assert (tight.interval[1] - tight.interval[0]) < (loose.interval[1] - loose.interval[0])
+
+
+def test_a_circular_anchor_is_excluded_from_the_tests():
+    v = cl.calibration_verdict(n=1500, seed=1)
+    assert set(v["circular_and_excluded"]) == set(cl.CIRCULAR_ANCHORS)
+    assert v["usable_as_tests"] == len(cl.ANCHORS) - len(cl.CIRCULAR_ANCHORS)
+
+
+def test_the_margin_prevalence_is_outcome_calibrated_and_said_so():
+    route = next(e for e in esc.all_escapes() if e.key == "margin_residual")
+    assert route.prevalence is not None
+    assert abs(route.prevalence.central - 39.0 / 139.0) < 0.01
+    assert "OUTCOME-CALIBRATED" in route.note
+    assert not route.shares_input_with_site, "a count must not be read twice under two names"
+
+
+def test_the_failing_anchor_names_what_it_implicates():
+    v = cl.calibration_verdict(n=1500, seed=1)
+    for key in v["failing"]:
+        assert key in v["what_each_failure_implicates"]
+        assert len(v["what_each_failure_implicates"][key]) > 150
+
+
+def test_nothing_was_tuned_to_make_an_anchor_pass():
+    # The honest state: the one genuine test currently FAILS, in the shallow direction, and the
+    # module says which missing term it implicates.
+    v = cl.calibration_verdict(n=1500, seed=1)
+    assert v["all_failures_are_in_the_shallow_direction"]
+
+
+# ---------------------------------------------------------------------------
+# Two different questions.
+# ---------------------------------------------------------------------------
+
+def test_the_share_question_and_the_cell_question_are_not_the_same():
+    rng = np.random.default_rng(7)
+    r = cl.share_of_dogs_clear_at("gingiva_mandible", cl.STANDARD_CARE_AGENTS, _state(),
+                                  rng, n=3000, cell_draws=120)
+    assert 0.0 < r["share_of_dogs_clear"] < 1.0
+    assert r["routes_with_no_measured_prevalence"] > 0
+
+
+def test_an_unmeasured_prevalence_is_declared_and_swept():
+    assert cl.UNMEASURED_PREVALENCE.grade is ag.Grade.ASSUMED
+    lo, hi = cl.UNMEASURED_PREVALENCE.dist.interval(0.999)
+    assert lo >= 0.1 - 1e-9 and hi <= 0.9 + 1e-9
+
+
+def test_the_four_faults_each_have_a_recorded_status():
+    faults = cl.the_four_faults_this_check_looks_for()
+    assert len(faults) == 4
+    for fault, status in faults.items():
+        assert len(status) > 100, fault
+
+
+# ---------------------------------------------------------------------------
+# A closure may not rest on a mechanism its own escape removes.
+# ---------------------------------------------------------------------------
+
+def test_the_pairing_guard_fires_on_the_fault_it_exists_for():
+    r = cl.the_pairing_check_bites()
+    assert r["checkpoint antibody against presentation loss"]
+    assert r["the engager against the loss of its own antigen"]
+    # The agents built to survive presentation loss must not be caught by it.
+    assert r["the engager against presentation loss, which it survives by design"] == ()
+    assert r["the checkpoint antibody against the loss of an antigen it does not use"] == ()
+
+
+def test_no_cell_is_closed_by_an_agent_the_route_disables():
+    cells = cl.ledger(_state(), n=40, seed=0)
+    assert cl.no_closure_rests_on_a_disabled_mechanism(cells) == {}
+
+
+def test_the_guard_catches_a_planted_bad_closure():
+    cells = cl.ledger(_state(), n=40, seed=0)
+    key = next((c.route, c.site) for c in cells if c.closed and c.route == "mhc1_loss")
+    i = next(n for n, c in enumerate(cells) if (c.route, c.site) == key)
+    cells[i] = replace(cells[i], agents_standing=("anti_pd1_antibody",))
+    with pytest.raises(cl.ClosureError, match="mechanism the escape removes"):
+        cl.no_closure_rests_on_a_disabled_mechanism(cells)
+
+
+def test_interferon_dependence_is_per_agent_not_per_effector():
+    # PD-1 blockade needs the ligand interferon induces; CTLA-4 blockade acts at priming and does not.
+    assert Link.IFN_RESPONSE in ag.links_needed_by(ag.AGENT_BY_KEY["anti_pd1_antibody"])
+    assert Link.IFN_RESPONSE not in ag.links_needed_by(ag.AGENT_BY_KEY["anti_ctla4_antibody"])
+    assert Link.IFN_RESPONSE not in ag.LINKS_NEEDED_BY_EFFECTOR[Effector.T_CELL]
+    route = next(e for e in esc.all_escapes() if e.key == "ifn_pathway_loss")
+    removed = {a.key for a in ag.all_agents() if not cl.opposes(a, route)}
+    assert removed == {"anti_pd1_antibody"}
+
+
+def test_a_route_that_removes_nothing_says_which_kind_it_is():
+    silent = ag.routes_that_defeat_nothing(cl.opposes)
+    assert set(silent) == {"antigen_absent_cancer_testis", "nkg2d_ligand_shedding"}
+    assert "class exclusion" in silent["antigen_absent_cancer_testis"]
+    assert "CATALOGUE GAP" in silent["nkg2d_ligand_shedding"]
+
+
+def test_an_attenuating_route_is_not_reported_as_biting_nothing():
+    # Attenuation is a multiplier, so removing no agent is what it is supposed to do.
+    attenuators = [e for e in esc.all_escapes()
+                   if not (e.breaks or e.breaks_links or e.antigen_specific_to)]
+    assert len(attenuators) > 10
+    assert not set(e.key for e in attenuators) & set(ag.routes_that_defeat_nothing(cl.opposes))
