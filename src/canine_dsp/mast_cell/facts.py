@@ -753,7 +753,8 @@ transferred("metastasis_free_six_months_radiation_and_natural_killer_cells", 5 /
                           "which this programme already contains -- radiation raised killing to about 80% at an "
                           "effector-to-target ratio of ten and increased homing into the tumour in the same work.")
 
-prior("metastasis_free_six_months_on_radiation_alone", 0.02, 0.15, Q.EVENT_FRACTION, central=0.08, shape="uniform",
+prior("metastasis_free_six_months_on_radiation_alone", 0.02, 0.39, Q.EVENT_FRACTION, central=0.08, shape="uniform",
+      sources=("barnard2007",),
       kind="share of dogs free of metastasis six months after palliative radiation alone, as the comparator",
       basis="The trial above has no randomised comparator, so the depth attributed to the cells depends on what "
             "radiation alone achieves in that disease. SEARCHED AGAIN AND STILL NOT FOUND as a matched figure: no "
@@ -767,7 +768,20 @@ prior("metastasis_free_six_months_on_radiation_alone", 0.02, 0.15, Q.EVENT_FRACT
             "palliative radiation, which controls the primary less well than removing the limb. SO THE DIRECTION "
             "IS SETTLED EVEN THOUGH THE NUMBER IS NOT: amputation alone is a CEILING on this comparator, which "
             "makes the kill derived from it a FLOOR on the cells' true depth. Kept as a stated range, swept, and "
-            "still named as the input to source, because it sets how far the body is from closing.")
+            "still named as the input to source, because it sets how far the body is from closing.\n\n"
+            "WHOSE MEASUREMENT EACH END IS, asked on 2026-12-31 and the answer changed the range. The ceiling was "
+            "0.15 and that was NOBODY'S measurement -- not this trial's, not the amputation cohort's, not any "
+            "other's. The one measured quantity in this whole argument is the amputation-alone median of 134 days "
+            "in 162 dogs, which leaves about 39% alive at six months, and 0.39 is therefore the only end of this "
+            "range that anyone has observed. It has been widened to it. The two arguments that push BELOW that "
+            "ceiling are both sound and both unquantified: metastasis precedes death, and palliative radiation "
+            "controls the primary less well than removing the limb. So the mass up near 0.39 is a place the "
+            "evidence argues against but does not exclude, and a uniform sweep to the measured ceiling is the "
+            "conservative reading rather than the likely one. WHAT IT COSTS: at 0.39 the cells' depth falls from "
+            "0.5616 to 0.1330 logs and the worst cell from 0.6715 to 0.4122, so the old ceiling was flattering the "
+            "programme by about 2.6x on this input. The floor of 0.02 is also nobody's measurement, but a lower "
+            "floor makes the programme look BETTER, so holding it where it is is not self-serving and widening "
+            "downward would be.")
 
 convention("innate_endpoint_is_six_months", 182.5, quantity=Quantity.DAYS,
            why="THE ENDPOINT'S LENGTH IS A CEILING ON A DURABLE KILL, and it runs the opposite way to the "

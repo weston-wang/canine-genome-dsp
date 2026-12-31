@@ -12,7 +12,7 @@ import pytest
 from canine_dsp.mast_cell import arrest, audit, closure, harm, mortality, sweep
 from canine_dsp.mast_cell.agents import AGENTS, agent
 from canine_dsp.mast_cell.escapes import ESCAPES
-from canine_dsp.mast_cell.evidence import fact
+from canine_dsp.mast_cell.evidence import fact, value
 from canine_dsp.mast_cell.sites import SITES
 
 
@@ -433,3 +433,41 @@ def test_no_depth_on_this_line_rests_on_survival_time_alone():
             assert row["logs"] == 0.0, "the operation must contribute no kill; the burden is measured after it"
         if row["evidence_kind"] == "freedom from disease":
             assert a.treatment_class == "innate_cells"
+
+
+def test_each_end_of_the_deciding_range_is_somebody_s_measurement():
+    """WHOSE MEASUREMENT IS EACH BOUND, not whether the range is sourced. The ceiling was 0.15 and that was nobody's
+    number; the only observed quantity in the whole argument is the amputation-alone cohort, which leaves about 39%
+    alive at six months, so that is where the ceiling belongs. Widening it cost the programme 2.6x on this input,
+    which is why nothing but an explicit check finds it -- the narrow range passed every test in the suite."""
+    f = fact("metastasis_free_six_months_on_radiation_alone")
+    assert f.sources, "the comparator prior argued from Barnard 2007 in prose with an empty sources tuple, so any " \
+                      "reference check that iterates sources saw nothing behind the deciding input"
+    assert f.hi >= 0.39, "the ceiling must be the measured one (amputation alone, 162 dogs), not a chosen number"
+    assert "WHOSE MEASUREMENT EACH END IS" in fact_basis(f), "each end must be attributed in the record"
+
+
+def fact_basis(f):
+    return getattr(f, "why", "") or getattr(f, "_basis", "") or str(f)
+
+
+def test_the_innate_arm_is_reported_across_its_whole_range_and_is_open_at_every_point():
+    """The arm carries the result, so its verdict is a function of its own range and never a point in it. Across the
+    honest range the body is open at EVERY value, which is a stronger statement than being open at the centre."""
+    import math as _m
+    f = fact("metastasis_free_six_months_on_radiation_alone")
+    treated = value("metastasis_free_six_months_radiation_and_natural_killer_cells")
+    bar = value("durability_bar_chance_of_no_survivor")
+    seen = []
+    original = closure._SCALE_CACHE.get("innate")
+    try:
+        for c in (f.lo, (f.lo + f.hi) / 2.0, f.hi):
+            closure._SCALE_CACHE["innate"] = _m.log10(-_m.log(c) / -_m.log(treated))
+            seen.append(closure.objective(audit.REPORTED_PROGRAMME)[2])
+    finally:
+        if original is None:
+            closure._SCALE_CACHE.pop("innate", None)
+        else:
+            closure._SCALE_CACHE["innate"] = original
+    assert all(w < bar for w in seen), "the body must read OPEN across the whole range, or the verdict is a point"
+    assert seen[0] > seen[-1], "a larger comparator must mean a smaller derived depth; if not, the sign is wrong"

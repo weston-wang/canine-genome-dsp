@@ -3,7 +3,69 @@
 Append-only record. **The current position is the block directly below; everything under "Dated record" is
 history, oldest first.** An append-only file reads as its oldest entry unless the answer is kept at the top.
 
-## CURRENT POSITION (2026-12-31, entry MC.13)
+## CURRENT POSITION (2026-12-31, entries MC.14 and MC.15)
+
+**Five of the catalogue's agents carried a kill and were charged NO harm at all**, two of them in the reported
+programme, and every missing figure was already inside a source this catalogue cites. MC.13 found the first
+(the transferred cells); MC.14 found the other four and repaired them. An absent harm reads as a SAFE AGENT
+rather than as a missing number, which is why no reference check caught it: each citation existed, was on topic,
+and only half of it was read.
+
+**The anti-KIT antibody's harm was in Tables 2a and 2b of the same paper as its kill, and reading that half moved
+four things, not one.** The maximum tolerated dose is 10 mg/kg given ONCE -- anti-drug antibodies in 11 of 12 dogs
+within three weeks, serum below detection after a second infusion, hypersensitivity the dose-limiting toxicity of
+both two-dose arms -- while the catalogue ran it for six cycles over 168 days. Its response rate pooled an arm
+above the tolerated dose with arms whose second dose was neutralised, over the toxicity denominator rather than the
+efficacy one. Its histology figure was two measurements in one field over two denominators. And its harm is 2 of 7
+grade 3 marrow, 2 of 7 grade 3 liver, 0 of 13 deaths. **A harm table is where a schedule gets checked, so skipping
+it leaves the schedule unchecked too**: imatinib had the same fault, 180 days against a trial that dosed for one to
+nine weeks.
+
+**Where the verdict stands.** Treatment mortality 21.45%, the net-survival gate fails, the organ budget fails on
+immune (0.5835) and skin (0.4957), and the escape table is unmoved: the worst cell is 0.6715 against a 0.90 bar
+with 396 of 957 kill-test cells open, every one of them in the blood-borne compartment.
+
+**Two readings of the mortality figure, and both belong on the face of it.** Two agents with no death between them,
+over ten dogs and thirteen, produce 21.45%. That is a statement about denominators. `sweep_the_dominant_unknown`
+now draws every zero-count death rate jointly: the median of the joint space is 6.58% and the reported figure sits
+at its 93rd percentile, which is what a chance constraint at the 90th percentile of each charge means when a
+programme carries several.
+
+**THE DECIDING RANGE WAS NOBODY'S MEASUREMENT AT EITHER END, and widening it cost 2.6x.** Asked whose measurement
+each bound of the killer-cell comparator is, the answer was: neither. The only observed quantity in the whole
+argument is amputation alone as sole treatment, 134-day median in 162 dogs, which leaves about 39% alive at six
+months. The ceiling was 0.15. Widened to the measured 0.39, the cells' depth falls from 0.5616 to 0.1330 logs and
+the worst cell from 0.6715 to 0.4122. **The narrow range passed every test in the suite**, which is why only an
+explicit check finds this. Across the honest range the body is OPEN at every value (worst cell 0.437 to 0.721), so
+the verdict is a property of the range and not a point inside it.
+
+**ARREST WAS CREDITED WITH NOTHING, TWICE OVER (MC.15).** A kill subtracts from the burden; an arrest multiplies
+the growth rate; they cannot share a term, and this catalogue made them share one. The prior is bounded near zero
+by design, AND the share it multiplies (`Agent.stable_fact`) is set on no agent, so arrest contributed literally
+zero to every depth. Read through its measurable proxy -- stable disease means under a 20% rise in diameter, so a
+tumour stable for N days grows at most ln(1.728)/N per day -- three canine measurements in this disease agree that
+72.8% to 83.1% of the growth rate is removed while it holds. **That bears on the premise, not the margin**: a
+survivor lands outside the ten-year goal at 73.94% of growth removed, and the three derivations STRADDLE that
+threshold (9.56 years at the conservative end, 11.6 and 15.4 at the others). Read at the conservative end, as used,
+the founding step stands. **What fails is the duration, and it is measured**: every figure bounding the rate is a
+time to PROGRESSION, longest median 127 days against 3,650, and what ends it is secondary KIT mutations -- a route
+already in this line's escape table. So arrest changes the escape table and cannot change the clearance arithmetic.
+
+**Two checks that came back clean, recorded so they are not re-raised.** (1) CAPPED EVIDENCE: an agent whose only
+evidence is a longer median cannot be credited with more than removing all of the growth rate. On this line that
+count is ZERO of 24 -- 13 shrinkage, 5 recurrence, 1 freedom from disease, 5 contributing no depth -- keyed on the
+same declared field `closure._log_kill` branches on, with a test asserting the two agree branch for branch. (2)
+HOLDING VERSUS CLEARING: this line's cell test is `exp(-N*S)`, the chance no founder cell survives, so it is a
+CLEARANCE test and was from the start; that is why the founding step reads the goal as no survivor. A margin of
+kill per day against growth per day is not what the closed-cell count means here.
+
+**Still owed:** the eight unassessed candidate classes, to be searched by TRIAL SIGNATURE rather than by concept,
+with the catalogue already held re-read against each signature first; and per-dog or per-tumour sensitivity panels
+in the Japanese canine literature rather than pooled potencies, since those turn a sweep into a cut on the dog.
+The target is quantified: a systemic agent supplying the shortfall in the blood-borne compartment at a harm cost
+the remaining budget can afford.
+
+## SUPERSEDED POSITION (2026-12-31, entry MC.13)
 
 **The programme changed completely when treatment mortality entered the same calculation as the tumour.** Every
 cytotoxic and both kinase inhibitors left it, because their depth of kill is derived from response rates and is cut
