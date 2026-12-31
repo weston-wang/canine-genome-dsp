@@ -387,7 +387,7 @@ def the_spinal_field() -> dict:
         for mg, frac in ((100, 0.5), (150, 0.75), (200, 1.0)):
             marrow_from_drugs = op.organ_loads(lever._x(frac))[Organ.MARROW]
             rows[f"tablets {mg} mg/kg"] = {
-                "largest_burden_taken_to_zero_logs_by_cells_lost_share": {
+                "largest_burden_taken_to_zero_logs_by_cells_lost_reading": {
                     s: round(field_logs + spine[f"tablets {mg} mg/kg, cells-lost share {s}"]
                              ["largest_burden_taken_to_zero_logs"], 2) for s in ebe.SHARES},
                 "marrow_load_from_the_drugs": round(marrow_from_drugs, 3),
