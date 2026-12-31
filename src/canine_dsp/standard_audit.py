@@ -376,6 +376,14 @@ GRADES: tuple[InputGrade, ...] = (
         "core.toxicity.PROFILES",
         Provenance.ASSUMED,
         Verdict.FLAGGED_UNCITED,
+        "RE-GRADED AGAIN 2026-12-31: THIS IS NOT THE TABLE ANY CURRENT VERDICT READS. The "
+        "whole-course gate, every site verdict and the optimiser read core.survivable.LOADS, graded "
+        "separately below; PROFILES is now read only by the durability layer (durable_regimen, "
+        "microtubule_route, breed_wide_durability, genotype_tiered_durability, "
+        "maintenance_durability). The two tables hold the same quantity in different units, key it "
+        "under different names, and disagree for all seven agents in both by 0.50x to 5.00x; "
+        "core.two_toxicity_tables reconciles them and a test fails if a new disagreement appears "
+        "without a reason. The grade below applies to that reconciliation. "
         "RE-GRADED 2026-12-30, was PASSES. The dose-limiting AXIS named for each agent comes from "
         "its label or class behaviour and that part stands. The 27 per-axis FRACTIONS (0.45, 0.50, "
         "0.70 ...) that the tolerability sums are computed from carry no citation: they are ordinal "
@@ -383,6 +391,25 @@ GRADES: tuple[InputGrade, ...] = (
         "those judgements. Also: 'dordaviprone (ONC201)', 'cobimetinib / trametinib' and the "
         "RGN3067 agent have NO profile, and the full programme given concurrently sums to 2.0 on "
         "the marrow axis; only a phased schedule (kill phase, then hold phase) fits.",
+    ),
+    InputGrade(
+        "the toxicity table actually in force",
+        "core.survivable.LOADS",
+        Provenance.DERIVED,
+        Verdict.PASSES,
+        "ADDED 2026-12-31, and the reason it had to be added is the finding. The audit carried ONE "
+        "toxicity grade, against core.toxicity.PROFILES, written when that was the only table. "
+        "Every current verdict on this line passes through core.survivable.LOADS instead, which the "
+        "audit had never graded at all, so the audit was certifying a collection the solver does "
+        "not read - a guard and a solver reading different objects, which is a fault no walk over "
+        "the code can see, because both look sourced. Graded DERIVED and PASSES on the form of the "
+        "rows rather than on their values: each carries a grade 3+ EVENT RATE with its own source "
+        "and an explicit `backing` field (measured in dogs / measured in people / class assumption "
+        "at the budget ceiling / NONE), and the rate is converted to a load by the stated "
+        "ln(1-p)/ln(1-1/3) at draw time rather than typed in. Three rows still carry backing NONE "
+        "and are swept as labelled class assumptions, which is what retires the forward-looking "
+        "programme. See core.two_toxicity_tables for the seven agents in both tables and which "
+        "value is in force for each.",
     ),
     InputGrade(
         "target-side conservation", "sequence_conservation",
