@@ -100,7 +100,8 @@ class Escape:
     note: str = ""
 
 
-_ALL_LOCAL = ("surgery", "node_surgery", "radiation", "injected", "electro")
+_ALL_LOCAL = ("surgery", "node_surgery", "radiation", "injected", "electro", "virus",
+              "cytokine_local")
 _ALL_SYSTEMIC = ("kit_inhibitor", "vinca", "nitrosourea", "oral_alkylator", "steroid", "checkpoint", "kit_antibody",
                  "chaperone")
 
@@ -111,7 +112,7 @@ _ROUTES = (
            "anatomy", "dogs, this disease",
            "Middle-grade tumours cut incompletely and left alone regrew in 7 of 30. At sites with no spare skin the "
            "cut is incomplete most of the time (25 of 30 conjunctival tumours).",
-           defeats=("surgery",), spares=("radiation", "injected", "electro"),
+           defeats=("surgery",), spares=("radiation", "injected", "electro", "virus", "cytokine_local"),
            facts=("local_recurrence_incomplete_middle_grade", "local_recurrence_conjunctival_primary"),
            sources=("fife2011",)),
     Escape("bed_regrowth_despite_clean_margin", G, "Regrowth in the bed after a clean cut",
@@ -119,29 +120,36 @@ _ROUTES = (
            "pathologist can see, so a clean margin does not predict control.",
            "anatomy", "dogs, this disease",
            "High grade cut out completely regrew in 14 of 39, whatever the margin width; low grade in 2 of 51.",
-           defeats=("surgery",), spares=("radiation",),
+           defeats=("surgery", "injected", "electro", "virus", "cytokine_local"), spares=("radiation",),
            facts=("local_recurrence_complete_high_grade", "local_recurrence_complete_low_grade",
                   "local_recurrence_high_grade_stage_one"),
+           sources=("moore2020", "poirier2006"),
+           note="Radiation is spared on a MEASUREMENT, not on geometry alone: the bed fails in 9 of 49 dogs after a "
+                "complete excision with nothing after it and in 3 of 45 when the bed is irradiated. That is also "
+                "where this line's radiation depth comes from, so the two statements are the same cohort read twice "
+                "and not two independent facts.",
            enriched_in="high grade"),
     Escape("site_without_spare_skin", G, "A primary where a wide cut is impossible",
            "On the muzzle, eyelid, digit, lip and around the anus there is no tissue to spare.",
            "anatomy", "dogs, this disease",
            "Muzzle tumours: local control 75% at one year and 50% at three; 8 of 9 tumour deaths were local or nodal.",
-           defeats=("surgery",), spares=("radiation", "injected", "electro"),
+           defeats=("surgery",), spares=("radiation", "injected", "electro", "virus", "cytokine_local"),
            facts=("local_control_muzzle_one_year",), sources=("gieger2003", "elliott2016")),
     Escape("in_transit_cells", G, "Cells in the skin and lymph channels on the way to the node",
            "Tumour travels in lymphatics between the primary and its node, outside both the cut and the node.",
            "anatomy", "dogs, this disease",
            "Regional spread, swelling or ulceration was the presenting sign in 12 of 16 dogs that developed "
            "systemic disease.",
-           defeats=("surgery", "node_surgery", "injected"), spares=("radiation",), sources=("okeefe1987",)),
+           defeats=("surgery", "node_surgery", "injected", "electro", "virus", "cytokine_local"),
+           spares=("radiation",),
+           sources=("okeefe1987",)),
     Escape("occult_nodal_disease", G, "A seeded node that feels normal",
            "The draining node carries tumour while still normal in size, so examination and needle sampling of an "
            "enlarged node both miss it.",
            "anatomy", "dogs, this disease",
            "48 of 94 normal-sized mapped nodes held tumour. Leaving a known-positive node in place raised the risk "
            "of progression 5.47 times and of tumour death 3.61 times.",
-           defeats=("surgery", "injected", "electro"), spares=("node_surgery", "radiation"),
+           defeats=("surgery", "injected", "electro", "virus"), spares=("node_surgery", "radiation"),
            facts=("occult_nodal_disease_in_normal_sized_node", "nodal_spread_at_presentation",
                   "nodal_relapse_high_grade_stage_one"),
            sources=("marconato2018", "mendez2020", "weishaar2014")),
@@ -183,14 +191,15 @@ _ROUTES = (
            leaves_behind=(("vinca", "barrier_kill_already_priced_by_the_reach_fraction"),
                           ("kit_antibody", "barrier_kill_already_priced_by_the_reach_fraction"),
                           ("checkpoint", "barrier_kill_already_priced_by_the_reach_fraction")),
-           defeats=("vinca", "kit_antibody", "checkpoint"), sources=("tyrrell2001", "boostrom2014", "vonbabo2011"),
+           defeats=("vinca", "kit_antibody", "checkpoint"),
+           sources=("tyrrell2001", "boostrom2014", "vonbabo2011"),
            note="Which drugs are kept out is a class statement here; the access figures are sourced in the closing work."),
     Escape("low_grade_label_high_grade_behaviour", G, "A tumour graded low that behaves as high",
            "Grade is read from one section of one tumour, and behaviour varies inside a grade.",
            "whole tumour", "dogs, this disease",
            "44 of 295 low-grade tumours had already spread at first staging. One-year survival inside the middle "
            "grade splits 94% against 46% on re-grading. A well-differentiated nodule seeded the abdomen in seven months.",
-           defeats=("surgery",), facts=("any_spread_at_presentation_low_grade",),
+           defeats=("surgery", "node_surgery", "radiation"), facts=("any_spread_at_presentation_low_grade",),
            sources=("sabattini2015", "desouza2001", "stefanello2024"),
            note="Why grade is a PRIOR with verdicts both ways and never a gate: a de-escalated low-grade programme "
                 "has to hold for the dog whose label is wrong."),
@@ -256,12 +265,15 @@ _ROUTES = (
            "Membrane pumps export vinblastine, taxanes and steroids before they act.",
            "whole tumour", "dogs, this disease",
            "One or other pump in 14 of 54 tumours. Commonest in the LOWEST grade (5 of 15), absent in the highest "
-           "(0 of 8). Working pumps in two of three canine lines.",
+           "(0 of 8). Working pumps in two of three canine lines. The kinase class is spared on a MEASUREMENT IN "
+           "THIS DISEASE, not on judgement: the C2 mastocytoma line and all three of its toceranib-resistant "
+           "sublines showed minimal P-glycoprotein activity and NO FUNCTIONAL P-gp, so resistance to the kinase "
+           "inhibitor arose there without this pump.",
            defeats=("vinca", "steroid"), spares=("nitrosourea", "oral_alkylator", "radiation", "surgery", "kit_inhibitor"),
            facts=("efflux_pump_either_positive", "efflux_pump_pgp_positive", "efflux_pump_mrp_positive",
                   "efflux_pump_pgp_positive_lowest_grade", "efflux_pump_pgp_positive_middle_grade",
                   "efflux_pump_pgp_positive_highest_grade"),
-           sources=("nakaichi2007",), enriched_in="low grade",
+           sources=("nakaichi2007", "halsey2014"), enriched_in="low grade",
            note="Toceranib-resistant lines had no working pump, so the pump and KIT resistance are separate routes."),
     Escape("steroid_receptor_low", C, "Too little steroid receptor",
            "Prednisolone kills through its receptor; tumours with little of it do not respond.",
@@ -314,7 +326,7 @@ _ROUTES = (
            "The injected agent cleared 61 of 81 tumours with one dose; of those cleared, 57 of 64 stayed clear at "
            "a year in the trial and 64% in everyday use. Electric-pulse chemotherapy cleared 27 of 27 low-grade "
            "tumours and 5 of 12 high-grade ones.",
-           defeats=("injected", "electro"), spares=("surgery", "radiation"),
+           defeats=("injected", "electro", "virus"), spares=("surgery", "radiation"),
            facts=("injected_agent_complete_response_one_dose", "injected_agent_site_clear_at_one_year_trial",
                   "injected_agent_site_clear_at_one_year_field", "electrochemotherapy_complete_response_low_grade",
                   "electrochemotherapy_complete_response_high_grade"),
@@ -326,7 +338,7 @@ _ROUTES = (
            "whole tumour", "dogs, this disease",
            "A median of one PD-1-positive cell per field in high grade and none in low grade. The sponsor's trial "
            "reported 12 of 26 responses; an independent one with radiation saw 13 of 18 progress at a median of 116 days.",
-           defeats=("checkpoint",),
+           defeats=("checkpoint", "cytokine_local"),
            facts=("pd1_positive_cells_per_hotspot_field_high_grade", "checkpoint_antibody_response_sponsor_trial",
                   "checkpoint_antibody_with_radiation_progressed"),
            sources=("costa2022",)),
@@ -474,7 +486,7 @@ _ROUTES = (
            "Measured by spectral flow cytometry in canine tumours, with the same pattern reported in a mast cell "
            "tumour: more regulatory T cells, exhausted PD-1-positive T cells, and fewer cytotoxic CD8 and "
            "natural-killer-T cells inside the tumour.",
-           defeats=("kit_antibody", "checkpoint", "innate_cells"),
+           defeats=("kit_antibody", "checkpoint", "innate_cells", "cytokine_local", "phagocyte_checkpoint"),
            spares=("radiation",),
            neutralised_by=("radiation",), neutralisation_fact="innate_function_restored_by_radiation",
            facts=("innate_effector_populations_reduced",), sources=("hindriks2026",),
@@ -491,7 +503,7 @@ _ROUTES = (
            "whole tumour", "class",
            "Carried at class strength. It is listed because the anti-KIT antibody's only other escape in this "
            "ledger was loss of its target, which covers one of the two ways an antibody fails.",
-           defeats=("kit_antibody", "checkpoint"),
+           defeats=("kit_antibody", "checkpoint", "phagocyte_checkpoint"),
            spares=("kit_inhibitor", "radiation", "vinca"),
            proxy="killing of the dog's own tumour cells by its own blood cells in the presence of the antibody, "
                  "against the same pair without it",
@@ -641,3 +653,157 @@ def generic_escapes_by_class() -> dict:
             for c in e.defeats:
                 out[c].append(e.key)
     return out
+
+
+# =====================================================================================================================
+# A ROUTE MAY NOT BE CLOSED BY AN AGENT WHOSE MECHANISM THE ROUTE ITSELF DISABLES
+# =====================================================================================================================
+#
+# The defect this guards against is invisible to every other check in this package. A cell can be closed by an agent
+# whose citation is right, whose depth is right and whose harm is priced, and the pairing still be wrong, because
+# the escape removes the very thing the agent works through. Found on another line in this repository: two cells
+# were closed by a checkpoint antibody, which acts through T cells, against the two escapes defined by losing what
+# a T cell can read.
+#
+# It cannot be caught by reading `defeats`, because `defeats` is the thing that would be wrong. So the requirement
+# each class works THROUGH and the requirement each route REMOVES are declared separately, from mechanism, and the
+# two tables are crossed. A route that removes something a class needs must defeat that class; if it does not, the
+# table is wrong rather than the programme.
+
+#: What each treatment class works THROUGH. Not what it is, what it needs to be present in order to kill.
+WHAT_A_CLASS_WORKS_THROUGH = {
+    "surgery": ("the cells being inside the primary's field",
+                "the plan having been made for the behaviour the tumour turns out to have"),
+    "node_surgery": ("the cells being inside the regional field",
+                     "the plan having been made for the behaviour the tumour turns out to have"),
+    "radiation": ("the cells being inside the primary's field", "the cells being inside the regional field",
+                  "the cell dying when its DNA is damaged", "the cell dying after irradiation",
+                  "the burden being within what the course can sterilise",
+                  "the plan having been made for the behaviour the tumour turns out to have"),
+    "injected": ("the cells being inside the primary's field", "an agent put into the mass covering all of it"),
+    "electro": ("the cells being inside the primary's field", "an agent put into the mass covering all of it"),
+    "kit_inhibitor": ("the KIT protein carrying the growth signal",
+                      "drug inside the cell, for a drug the pump carries",
+                      "the KIT result from one lesion describing another"),
+    "kit_antibody": ("KIT displayed on the outside of the cell", "an effector cell to do the killing",
+                     "the antibody reaching the cell rather than a decoy",
+                     "engulfment not being switched off at the macrophage",
+                     "the complement cascade running to completion"),
+    "checkpoint": ("a T cell present in the tumour", "the tumour cell displaying its antigens",
+                   "engulfment not being switched off at the macrophage"),
+    "cytokine_local": ("a T cell present in the tumour", "the tumour cell displaying its antigens"),
+    "innate_cells": ("stress ligands displayed on the outside of the cell",),
+    "phagocyte_checkpoint": ("an effector cell to do the killing",
+                             "a signal that says eat me, from something other than a bound antibody"),
+    "virus": ("the cells being inside the primary's field", "the tumour cell displaying its antigens",
+              "an agent put into the mass covering all of it"),
+    "vinca": ("drug inside the cell, for a drug the pump carries", "the cell dividing"),
+    "nitrosourea": ("the O6-alkyl lesion staying in place", "the cell dying when its DNA is damaged"),
+    "oral_alkylator": ("the cell dying when its DNA is damaged",),
+    "steroid": ("drug inside the cell, for a drug the pump carries", "its own receptor in the cell"),
+    "bh3_mimetic": ("one named survival protein being the one in use",),
+    "chaperone": (),
+}
+
+#: What each route REMOVES, in the same words. A route that removes nothing on this list acts some other way --
+#: by putting the cells somewhere else, by exhausting a budget, or by supplying new disease -- and is listed with
+#: an empty tuple so that the table is complete rather than silently partial.
+WHAT_A_ROUTE_REMOVES = {
+    "efflux_pump": ("drug inside the cell, for a drug the pump carries",),
+    "steroid_receptor_low": ("its own receptor in the cell",),
+    "cells_not_dividing": ("the cell dividing",),
+    "alkylation_repair": ("the O6-alkyl lesion staying in place",),
+    "death_threshold_raised": ("the cell dying when its DNA is damaged",),
+    "radiation_resistance": ("the cell dying after irradiation",),
+    "kit_not_the_driver": ("the KIT protein carrying the growth signal",),
+    "activating_mutation_not_inhibited": ("the KIT protein carrying the growth signal",),
+    "second_kit_mutation": ("the KIT protein carrying the growth signal",),
+    "kit_overproduction": ("the KIT protein carrying the growth signal",),
+    "signal_below_kit": ("the KIT protein carrying the growth signal",),
+    "other_drivers": ("the KIT protein carrying the growth signal",),
+    "survival_protein_swapped": ("one named survival protein being the one in use",),
+    "less_kit_on_the_surface": ("KIT displayed on the outside of the cell",),
+    "shed_decoy_receptor": ("the antibody reaching the cell rather than a decoy",),
+    "complement_regulators_raised": ("the complement cascade running to completion",),
+    "effector_engagement_lost": ("an effector cell to do the killing",),
+    "do_not_eat_me_signal": ("engulfment not being switched off at the macrophage",),
+    "nothing_says_eat_me": ("a signal that says eat me, from something other than a bound antibody",),
+    "innate_effectors_depleted": ("an effector cell to do the killing", "a T cell present in the tumour"),
+    "few_killer_cells_to_release": ("a T cell present in the tumour",),
+    "other_brakes": ("a T cell present in the tumour",),
+    "suppressor_cells_recruited": ("a T cell present in the tumour",),
+    "hidden_from_t_cells": ("the tumour cell displaying its antigens",),
+    "activating_ligands_shed": ("stress ligands displayed on the outside of the cell",),
+    "margin_extension": ("the cells being inside the primary's field",),
+    "bed_regrowth_despite_clean_margin": ("the cells being inside the primary's field",),
+    "site_without_spare_skin": ("the cells being inside the primary's field",),
+    "in_transit_cells": ("the cells being inside the primary's field",
+                         "the cells being inside the regional field"),
+    "occult_nodal_disease": ("the cells being inside the regional field",),
+    "basin_and_bed_failure_despite_radiation": ("the burden being within what the course can sterilise",),
+    "spread_that_skips_the_node": ("the cells being inside the primary's field",
+                                   "the cells being inside the regional field"),
+    "viscera_marrow_and_blood": ("the cells being inside the primary's field",
+                                 "the cells being inside the regional field"),
+    "cavity_fluid": ("the cells being inside the primary's field",
+                     "the cells being inside the regional field"),
+    "local_agent_incomplete": ("an agent put into the mass covering all of it",),
+    "regrowth_between_fractions": (),
+    "barrier_sanctuary": (),            # priced in the reach fraction, per class, where it is measured
+    "under_exposure": (),               # a dose and schedule statement, answered in the exposure work
+    "dose_lost_to_side_effects": (),    # answered by the toxicity gate, which cuts the dose
+    "low_grade_label_high_grade_behaviour": ("the plan having been made for the behaviour the tumour turns out to have",),
+    "new_primary": (),                  # supplies new disease rather than disabling a mechanism
+    "lesions_that_differ": ("the KIT result from one lesion describing another",),
+    "evolution_under_treatment": ("the KIT protein carrying the growth signal",),
+    "mediator_release_at_rest": (),
+    "release_when_cells_are_killed": (),
+    "release_triggered_by_other_drugs": (),
+    "marrow_consumed": (),
+    "pressure_from_fluid": (),
+    "steroid_against_immunotherapy": (),
+    "chemotherapy_close_to_surgery": (),
+    "shared_marrow_cost": (),
+    "shared_gut_cost": (),
+    "shared_liver_cost": (),
+    "on_target_harm_to_normal_mast_cells": (),
+}
+
+
+def mechanisms_a_route_disables(route_key: str) -> tuple:
+    """Every class whose mechanism this route removes, derived from the two tables rather than from `defeats`."""
+    removed = set(WHAT_A_ROUTE_REMOVES[route_key])
+    return tuple(sorted(cls for cls, needs in WHAT_A_CLASS_WORKS_THROUGH.items()
+                        if removed.intersection(needs)))
+
+
+def check_no_route_is_closed_by_what_it_disables() -> dict:
+    """Does every route defeat every class whose mechanism it removes? A gap here is a wrong table, not a wrong dose."""
+    missing, extra, spared = [], [], []
+    for key, e in ESCAPES.items():
+        should = set(mechanisms_a_route_disables(key))
+        does = set(e.defeats)
+        # A CLASS EXPLICITLY SPARED IS AN ANSWER, NOT A GAP -- but only if something stands behind it. The kinase
+        # class is spared by the efflux route on a measurement in this disease (no functional P-glycoprotein in the
+        # C2 line or any of its toceranib-resistant sublines), and that half of the citation was sitting unused.
+        for cls in sorted(should.intersection(e.spares)):
+            spared.append({"route": key, "class": cls, "has_a_source": bool(e.sources),
+                           "seen": e.seen})
+        should = should - set(e.spares)
+        for cls in sorted(should - does):
+            missing.append({"route": key, "class": cls, "mechanism": e.mechanism,
+                            "needs": WHAT_A_CLASS_WORKS_THROUGH[cls],
+                            "removed": WHAT_A_ROUTE_REMOVES[key]})
+        for cls in sorted(does - should):
+            extra.append({"route": key, "class": cls,
+                          "why": "defeated for a reason other than losing a mechanism it works through"})
+    return {"routes": len(ESCAPES),
+            "classes": len(WHAT_A_CLASS_WORKS_THROUGH),
+            "spared_with_a_reason": spared,
+            "spared_without_a_source": [r for r in spared if not r["has_a_source"]],
+            "defeats_a_class_whose_mechanism_it_removes": not missing,
+            "missing_from_defeats": missing,
+            "defeated_for_another_reason": extra,
+            "reading": "A class in `missing_from_defeats` can close a cell against a route that removes the very "
+                       "thing it works through. A class in `defeated_for_another_reason` is not an error: a route "
+                       "may defeat a class by geometry or by exhausting a budget without disabling its mechanism."}

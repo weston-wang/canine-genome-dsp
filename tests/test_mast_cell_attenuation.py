@@ -182,3 +182,51 @@ def test_the_shortfall_is_a_number_a_search_can_be_aimed_at(programme):
     assert depth > 0.5 * body["logs_the_programme_has_here"], (
         "the whole body depth rests on one agent, and a test should fail if that stops being true quietly")
     assert deepest == "natural_killer_cells"
+
+
+def test_no_route_is_closed_by_an_agent_whose_mechanism_it_disables():
+    """The one defect no other check in this package can see.
+
+    A cell can be closed by an agent whose citation is right, whose depth is right and whose harm is priced, and
+    the pairing still be wrong, because the escape removes the very thing the agent works through. It cannot be
+    caught by reading `defeats`, since `defeats` is what would be wrong, so the requirement each class works
+    through and the thing each route removes are declared separately and crossed.
+    """
+    from canine_dsp.mast_cell.agents import AGENTS
+    r = ESCAPES and closure and None
+    from canine_dsp.mast_cell import escapes as E
+    check = E.check_no_route_is_closed_by_what_it_disables()
+    assert check["defeats_a_class_whose_mechanism_it_removes"], check["missing_from_defeats"]
+    assert not check["spared_without_a_source"], (
+        "a class spared from a route it mechanistically ought to lose to needs evidence, not a judgement")
+    # the two tables must cover everything, or the check passes by not looking
+    assert sorted(E.WHAT_A_ROUTE_REMOVES) == sorted(ESCAPES)
+    assert sorted(E.WHAT_A_CLASS_WORKS_THROUGH) == sorted({a.treatment_class for a in AGENTS.values()})
+
+
+def test_no_route_both_defeats_and_spares_a_class_or_names_one_twice():
+    """How three bad insertions hid inside one record: nothing forbade a repeat."""
+    for key, e in ESCAPES.items():
+        assert len(set(e.defeats)) == len(e.defeats), key
+        assert len(set(e.spares)) == len(e.spares), key
+        assert not set(e.defeats).intersection(e.spares), key
+
+
+def test_every_local_class_is_on_the_geometry_gradient():
+    """The root cause of seven gaps at once: a constant written before the last local agent joined the catalogue.
+
+    The three geometry routes form a gradient -- immediately past the cut edge, in the surrounding skin and lymph
+    channels, and between the primary and its node -- and every mass-directed agent has to be placed on it.
+    """
+    from canine_dsp.mast_cell.agents import AGENTS
+    local = {a.treatment_class for a in AGENTS.values()
+             if a.reaches == ("primary",) or a.reaches == ("primary", "bed")}
+    for key in ("spread_that_skips_the_node", "viscera_marrow_and_blood", "cavity_fluid"):
+        assert local.issubset(set(ESCAPES[key].defeats)), (
+            "%s puts cells outside every local field, so it must defeat every mass-directed class" % key)
+    for key in ("margin_extension", "site_without_spare_skin", "bed_regrowth_despite_clean_margin",
+                "in_transit_cells"):
+        e = ESCAPES[key]
+        for cls in local:
+            assert cls in e.defeats or cls in e.spares, (
+                "%s says nothing about %s, which is how the virus was missed" % (key, cls))

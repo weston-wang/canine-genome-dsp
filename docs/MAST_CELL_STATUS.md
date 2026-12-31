@@ -3,7 +3,7 @@
 Append-only record. **The current position is the block directly below; everything under "Dated record" is
 history, oldest first.** An append-only file reads as its oldest entry unless the answer is kept at the top.
 
-## CURRENT POSITION (2026-12-31, entry MC.11)
+## CURRENT POSITION (2026-12-31, entry MC.12)
 
 **The programme changed completely when treatment mortality entered the same calculation as the tumour.** Every
 cytotoxic and both kinase inhibitors left it, because their depth of kill is derived from response rates and is cut
@@ -31,6 +31,38 @@ carries no information in the open set. Scored with no route operating at all th
 0.427 logs.** That number is what a search for a further agent can be aimed at. `closure.the_open_set()`.
 
 **Counts.** 42 site rows, 54 escape routes, 24 agents (21 in the catalogue), 204 registered figures.
+
+### MC.12 (2026-12-31): no route may be closed by an agent whose mechanism the route itself disables
+
+A cell can be closed by an agent whose citation is right, whose depth is right and whose harm is priced, and the
+pairing still be wrong, because the escape removes the very thing the agent works through. Nothing in this package
+could see that, because the only record of it is `defeats` and `defeats` is what would be wrong. So the requirement
+each class works THROUGH and the thing each route REMOVES are now declared separately, from mechanism, and crossed
+(`escapes.check_no_route_is_closed_by_what_it_disables`). A class explicitly spared counts as an answer only if
+evidence stands behind it.
+
+**Nineteen pairings were wrong, and the verdict did not move**: 561 closed, 396 open, worst cell 0.6671 before and
+after. Every gap concerned a class that is not in the reported programme. What the exercise bought is that each
+pairing is now stated at mechanism level rather than assumed.
+
+- **One constant caused seven gaps.** `_ALL_LOCAL`, the list of local classes that every "the cells are somewhere
+  else" route defeats, was written before the oncolytic virus and the injected cytokine entered the catalogue, so
+  both silently survived every geometry route. A test now requires every mass-directed class to be placed on the
+  gradient the three geometry routes form: immediately past the cut edge, where a wider local field covers it; in
+  the surrounding skin and lymph channels, where only a bed field reaches; and between the primary and its node.
+- **One field was doing three jobs.** "The cells being inside the field" conflated the primary's field, the
+  regional field and anywhere at all, so a route about strands past the primary margin read as disabling the node
+  operation. Split.
+- **One requirement was inverted.** The do-not-eat-me route was written as removing the effector cell, which made
+  the phagocyte-checkpoint blocker -- the agent whose entire purpose is to remove that signal -- read as defeated
+  by it.
+- **Half a citation was unused.** The efflux route spares the kinase class, and the reason was in its note but the
+  paper was not in its sources: the C2 mastocytoma line and all three of its toceranib-resistant sublines show
+  minimal P-glycoprotein activity and no functional pump (Halsey 2014, doi 10.1186/1746-6148-10-105), so in this
+  disease's own line resistance to the kinase inhibitor arose without the pump. That measured negative is why the
+  check's twelfth candidate gap was rejected rather than added.
+- **Three bad insertions hid inside one record** while I was making these changes, because nothing forbade a class
+  being named twice or being both defeated and spared. Both are now tests.
 
 ### MC.11 (2026-12-31): escapes that weaken rather than cancel, and two facts that were sharing one mark
 
