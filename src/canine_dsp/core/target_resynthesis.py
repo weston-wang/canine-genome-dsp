@@ -493,3 +493,49 @@ def can_the_model_reproduce_the_measured_response() -> dict:
                    "every signalling lesion and metronomic chemotherapy look useless. That was "
                    "already corrected, and this test is what would catch it coming back.",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# A ROUTE CLOSED BY AN AGENT WHOSE MECHANISM THE ESCAPE ITSELF DISABLES.
+#
+# Relayed from the spleen line, where two brain cells were closed by a checkpoint antibody acting
+# through T cells against the precise two escapes defined by losing what a T cell can read. The
+# citation, the number and the toxicity were all sound; only the pairing was wrong.
+#
+# RUN HERE, AND THE FAULT IS ABSENT, with evidence rather than assertion. `Agent.reaches` enforces
+# two mechanism clauses that `Agent.covers` does not -- an antigen-directed effector is refused
+# against an escape with `antigen_intact=False`, and a division-gated agent is refused against an
+# escape with `requires_division=False` -- and `Regimen.margin` sums over `reaches`, not `covers`.
+# Checked at the drug-tolerant persister, the one escape here that stops dividing: six agents cover
+# it and are refused, including lomustine and radiation, the two largest cytotoxic entries. The
+# checkpoint antibody is already refused against antigen loss.
+#
+# BUT LATENT IS NOT ABSENT, which is the other half of the same relay. The agent this line's whole
+# brain verdict rests on, the proteasome inhibitor, IS NOT IN THE CATALOGUE -- it lives in
+# `independent_mechanism` because no rate could be derived for it in the usual way -- so it never
+# passes through `reaches` at all and the check above does not cover it. Stating the answer rather
+# than leaving it latent: it is NOT division-gated, and the reason is the same measurement this
+# module is built on. Proteasome inhibitors are the clinically effective class in myeloma and mantle
+# cell lymphoma (PMID 38619391), and a myeloma plasma cell has a low proliferative index, so the
+# killing does not run through division. Recorded as a judgement from mechanism and clinical
+# setting, not as a measured property in this tumour.
+PROTEASOME_INHIBITOR_IS_DIVISION_GATED = False
+PROTEASOME_INHIBITOR_IS_ANTIGEN_DIRECTED = False
+
+
+def agents_refused_by_mechanism(escape_name: str = "drug-tolerant persister") -> dict:
+    """Which agents cover an escape and are nonetheless refused by the mechanism clauses."""
+    from . import catalogue as cat
+
+    escape = next(e for e in cat.ESCAPES if escape_name in e.name)
+    agents = cat.agents_in(cat.PARENCHYMA)
+    return {
+        "escape": escape.name,
+        "requires_division": escape.requires_division,
+        "antigen_intact": escape.antigen_intact,
+        "covers_but_is_refused": sorted(a.name for a in agents
+                                       if a.covers(escape) and not a.reaches(escape)),
+        "reaches": sorted(a.name for a in agents if a.reaches(escape)),
+        "outside_the_catalogue_and_therefore_unchecked": (
+            "the proteasome inhibitor, division-gated False, antigen-directed False"),
+    }

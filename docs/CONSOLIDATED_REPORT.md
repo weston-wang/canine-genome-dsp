@@ -31,6 +31,22 @@ continuously treated cell lines is clinically active only in myeloma and mantle 
 a treatment failing **with its target fully displayed and permanently bound**, which is the family of
 escape the catalogue was missing, because the catalogue was built by walking the drug classes.
 
+**The closures are mostly REMISSIONS, not clearances, and that is now arithmetic rather than a
+caveat.** A closed route means a treatment beats the tumour's growth *while it is being given*, and
+the toxicity budget forces every course to stop, so the question is what is left when it stops. That
+is log-kill arithmetic, not a comparison of two rates. A presentation found before any symptom is
+about 1.1 cm³, so roughly a billion cells: **nine logs to one cell, and only one log to
+"radiographically undetectable", which means the word remission hides eight logs.** Tested against
+the longest dosing duration this disease has ever documented at this site in a dog — 278 days of
+low-dose lomustine in the single Japanese intracranial case (PMID 39761568) — **2 of 24 site rows
+clear and 20 are remissions.** What clears is a dog that responds to the standard drug at no
+resistance: perfused soft tissue in 215 days and periarticular tissue in 212. Both brain
+compartments also clear at no resistance, the invading edge in 224 days under the beam and the
+spinal fluid in 86 under the intrathecal bolus. At fourfold resistance the requirement runs past a
+year, and at twentyfold in a non-responder nothing closes it. The one closure this arithmetic does
+not touch is the marrow, because replacing a compartment is not a rate that stops when the course
+does. See section 0af.
+
 **A denser schedule cannot pay for it**, and that is computed here rather than left as a caveat: priced
 through the same probit this line uses to come down from a full dose, run upwards on dose intensity, a
 twice-weekly schedule puts grade 3/4 nervous-system events at 77% and psychiatric events at 57%, with
@@ -3148,6 +3164,57 @@ The decade holds if and only if all eight hold. **Six hold. No engineering condi
    inhibitor and a PARP inhibitor. Converts three transfers into measurements, with no new animals.
 3. **A canine Cmax** for the induction drug. Turns the last cross-species transfer into a dog number.
 4. **An observational cohort** of cleared, predisposed dogs, to measure the second-primary rate.
+
+## 0af. Closing a route is not clearing the tumour, and four audit faults found by checking one collection against another
+
+**THE LOG-KILL ARITHMETIC.** `core/log_kill.py`. The burden, the imaging floor and `days_to_clear`
+were all already in `response_duration`, and `treatment_horizon` states the error class in its own
+docstring and computes the requirement for one agent's 84-day neuropathy window. Neither had ever
+been run against the programme of record. Run now: nine logs from a 1.1 cm³ presentation to one
+cell, one log to the imaging limit, **eight logs between "too small to find" and "gone"**. Over the
+278-day window, 2 of 24 site rows clear and 20 are remissions; the two clearances are both a
+responder at no resistance. Both brain compartments clear at no resistance, each under the route
+that serves it, and neither at twentyfold. What this does **not** claim: 278 days is one dog in one
+case report and is lomustine's dosing duration rather than this programme's; the window is not a day
+count in the toxicity model, whose rows are whole-course event shares from trials of different
+lengths; and a margin is a mean over a cycle, so the figure is an upper bound on what a window buys.
+
+**THREE KINDS OF TREATMENT EFFECT, kept apart.** A drug has a kill per day while it is given. **A
+graft is not a rate at all** — either the donor marrow takes and holds or it does not, and
+engraftment in 21 of 24 is a proportion, not a margin. **The 10 Gy is conditioning**, there to let
+the graft take, not a therapy in its own right. That taxonomy is what lets the marrow closure escape
+the arithmetic above, and it is the only closure here of which that is true. It also corrected my own
+first version of that module, which defined a window over which "the ablation's kill may be credited"
+and had nothing consume it. Removed rather than wired in, because the irradiation is conditioning by
+category and the published outcomes already include it.
+
+**THE AUDIT WAS GRADING A TOXICITY TABLE NO CURRENT VERDICT READS.** This line has two collections
+holding the same quantity in different units — `toxicity.PROFILES`, ordinal judgements at full dose,
+and `survivable.LOADS`, event rates with sources and a backing field — keyed under different names,
+so nothing could ever compare them. All ten shared organ rows disagree, from 0.50× to 5.00×. The
+audit's single toxicity grade pointed at the first, which only the durability layer still reads. It
+does not run one way: the judgement table is stricter for the two agents with no safety data and
+looser for the two whose rates are measured and large, which is the live direction — niraparib's
+measured marrow rate puts it alone over the whole marrow budget where the judgement table would have
+admitted it to a combination. `core/two_toxicity_tables.py` lists every disagreement with its reason
+and which value is in force, and fails if a new one appears or a listed one stops disagreeing.
+
+**AN UNBACKED RATE CONFINED TO A THIRD OF ITS RANGE.** Mebendazole at 200 mg/kg carried a marrow row
+labelled backing NONE and swept 0 to 0.10 — mean 5%, below the measured 8.4% charged beside it. The
+identical defect was repaired at the half dose a day earlier and this row, the higher dose, was left
+behind. Derived now from the same class anchor with no dose-reduction credit: 21.9–52.6%, whose
+fifth percentile sits above the old range's ceiling. It retires the full-dose arm on the numbers
+(marrow over budget in 94.4% of draws against 7.0% for the lower dose) and **reverses a ranking claim
+made hours earlier** — that reversal was an artifact of a half-corrected pair of rows, one derived
+and one not. The programme of record was the lower dose throughout and is unchanged.
+
+**NO ROUTE IS CLOSED BY AN AGENT WHOSE MECHANISM THE ESCAPE DISABLES**, checked rather than asserted.
+`Agent.reaches` enforces two clauses `Agent.covers` does not, and `Regimen.margin` sums over
+`reaches`. At the drug-tolerant persister, the one escape that has stopped dividing, six agents cover
+it and are refused, lomustine and radiation among them. But latent is not absent: the proteasome
+inhibitor is outside the catalogue and never passes through that check at all, so its answer is now
+stated rather than left implicit — not division-gated, on the mechanism and on proteasome inhibitors
+being the effective class in myeloma, a low-proliferation disease.
 
 ---
 

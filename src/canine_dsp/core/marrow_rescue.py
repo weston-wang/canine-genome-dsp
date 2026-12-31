@@ -44,12 +44,38 @@ that is exactly the procedure the canine model was built on (PMID 34390541). So 
 tumour the admissible form is the allogeneic one, and the autologous figures above are carried as the
 nearest measured denominator rather than as the right one.
 
-WHAT IS NOT CLAIMED. 10 Gy total body irradiation is not a brain treatment: it is far below the dose
-this disease needs at an intracranial site, so nothing here touches the parenchymal or leptomeningeal
-rows. And the kill is a FINITE ABLATION at one moment, not a rate -- an agent cannot be credited with
-a kill for longer than it is given, which another line found over-stating one of its agents elevenfold
-on a ten-year horizon. It is charged here as a one-off log-kill inside its own window and nothing
-after it.
+THREE KINDS OF TREATMENT EFFECT, AND THIS ROUTE IS THE SECOND. Taxonomy adopted from the blood line,
+which closed its body compartment the same way, because treating the three alike produces nonsense in
+both directions:
+
+  1. A DRUG has a kill per day while it is given, and nothing after it stops.
+  2. A GRAFT IS NOT A RATE AT ALL. Either the donor marrow takes and holds, or it does not.
+     Engraftment in 21 of 24 is the evidence, and it is a proportion, not a margin.
+  3. THE IRRADIATION IS CONDITIONING. In the published canine protocol 10 Gy is there to let the
+     graft take, not as a therapy in its own right.
+
+This is what lets the route escape the "a closed route is not a cleared tumour" objection that the
+bladder line raised and that `log_kill` runs against every other row here: an all-or-nothing
+replacement is not a rate that stops when the course stops, so it is not subject to the arithmetic.
+It is the only closure on this line of which that is true.
+
+WHAT IS NOT CLAIMED, AND ONE CORRECTION TO MY OWN FIRST VERSION. 10 Gy total body irradiation is not
+a brain treatment: it is far below the dose this disease needs at an intracranial site, so nothing
+here touches the parenchymal or leptomeningeal rows. AND NO KILL IS CREDITED TO THE IRRADIATION AT
+ALL. The first version of this module defined ABLATION_WINDOW_DAYS = (1.0, 21.0), "days over which
+the ablation's kill may be credited", and NOTHING CONSUMED IT -- a field read only by its own
+docstring, which is the precise fault the mammary line had sent round two hours earlier and which I
+had just grepped this package for. It is removed rather than wired in, because wiring it in would be
+wrong twice: the irradiation is conditioning by category, and the published outcomes this route
+rests on (engraftment 21 of 24, disease-free interval 271 days) ALREADY INCLUDE IT, so crediting a
+kill on top would count the same 10 Gy a second time.
+
+THE TEN-YEAR EVIDENCE, and it is the strongest in the project, from the blood line: of nine dogs
+transplanted from a tissue-matched littermate while in remission, one died of the disease and eight
+lived past four years, and every dog past two years passed four. Against two treatment-related
+deaths in fifteen. That is a survival SHAPE a rate model cannot produce -- a plateau rather than a
+decay -- and it is the strongest argument that a compartment replacement is categorically different
+from a drug.
 """
 
 from __future__ import annotations
@@ -76,9 +102,24 @@ TRANSPLANT_RELATED_MORTALITY = ns.Episode(
            "irradiation: 2 in-hospital deaths and 1 death at day 45 from delayed engraftment "
            "(PMID 22882500); canine HCT model reviewed in PMID 34390541")
 
-#: Days over which the ablation's kill may be credited. It is a single exposure, so the window is the
-#: conditioning itself plus the aplastic interval before engraftment, NOT the rest of the course.
-ABLATION_WINDOW_DAYS = (1.0, 21.0)
+#: Escapes that apply ONLY to a half-matched (haploidentical) graft and must NOT be charged against a
+#: fully matched littermate, which has no mismatched tissue type to lose. Wiring check copied from the
+#: blood line, where exactly this was being charged against the wrong variant of the procedure.
+ESCAPES_THAT_NEED_A_MISMATCHED_DONOR = (
+    "loss of the mismatched tissue type",
+    "loss of the mismatched HLA haplotype",
+)
+
+#: Which variant of the procedure this line's figures are for. The measured denominators are
+#: AUTOLOGOUS (PMID 22882500) and the admissible form here is ALLOGENEIC from a matched littermate,
+#: because the disease is in the marrow and an autologous harvest can carry it. Neither is
+#: haploidentical, so no escape in the tuple above applies to this route.
+GRAFT_VARIANT = "allogeneic, DLA-matched littermate"
+
+
+def escapes_charged_to_this_route(all_escapes: tuple[str, ...]) -> list[str]:
+    """Escapes admissible against the graft actually used. The mismatch-dependent ones are not."""
+    return [e for e in all_escapes if e not in ESCAPES_THAT_NEED_A_MISMATCHED_DONOR]
 
 
 def the_programme_with_the_rescue() -> tuple:

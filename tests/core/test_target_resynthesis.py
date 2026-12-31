@@ -213,3 +213,40 @@ def test_the_marrow_site_closes_by_replacing_the_compartment_and_the_gate_still_
         "an autologous harvest can carry a marrow-involved tumour, which is the one thing that "
         "decides which graft at THIS site")
     assert "not by a kill rate" in mrr.HOW_THE_SITE_CLOSES["mark"]
+
+
+def test_no_kill_is_credited_to_the_conditioning_irradiation():
+    """Adopted from the blood line: in that protocol the 10 Gy is conditioning, not therapy."""
+    from canine_dsp.core import marrow_rescue as mrr
+
+    assert not hasattr(mrr, "ABLATION_WINDOW_DAYS"), (
+        "a window for 'the ablation's kill' that nothing consumes is the dead-field fault; the "
+        "irradiation is conditioning and its effect is already inside the published outcomes")
+    src = mrr.__doc__
+    assert "CONDITIONING" in src and "NO KILL IS CREDITED" in src
+
+
+def test_an_escape_needing_a_mismatched_donor_is_not_charged_to_a_matched_littermate():
+    from canine_dsp.core import marrow_rescue as mrr
+
+    assert "littermate" in mrr.GRAFT_VARIANT
+    charged = mrr.escapes_charged_to_this_route(
+        ("antigen loss, MHC-I intact", "loss of the mismatched tissue type"))
+    assert charged == ["antigen loss, MHC-I intact"], (
+        "a fully matched littermate has no mismatched tissue type to lose")
+
+
+def test_no_route_is_closed_by_an_agent_whose_mechanism_the_escape_disables():
+    """From the spleen line. Checked at the one escape here that has stopped dividing."""
+    from canine_dsp.core import catalogue as cat
+
+    r = tr.agents_refused_by_mechanism()
+    assert r["requires_division"] is False
+    assert "lomustine (nitrosourea)" in r["covers_but_is_refused"]
+    assert "radiation" in r["covers_but_is_refused"]
+    antigen_loss = next(e for e in cat.ESCAPES if "antigen loss" in e.name)
+    for a in cat.agents_in(cat.PARENCHYMA):
+        if a.reaches(antigen_loss):
+            assert not a.antigen_directed
+        if a.reaches(next(e for e in cat.ESCAPES if "persister" in e.name)):
+            assert not a.division_gated

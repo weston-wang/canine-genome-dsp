@@ -47,6 +47,15 @@ from dataclasses import dataclass
 
 from . import catalogue as cat
 
+#: The resistance ceiling every verdict here is reported at, from the earlier occupiability pruning.
+#: WIRED IN 2026-12-31: this was defined and read by NOTHING while the figure itself was typed as a
+#: literal in eight default arguments, so a change to the pruning would have moved the constant and
+#: left every verdict reported at the old ceiling. Inert at the time -- the literals all equalled it
+#: -- which is how it passed, and latent is not absent.
+RESISTANCE_CEILING_FOLD = 20.0
+DEFAULT_FOLDS = (1.0, 4.0, RESISTANCE_CEILING_FOLD)
+
+
 #: Published site frequencies, 654 dogs (365 Bernese Mountain Dogs, 289 Flat-Coated Retrievers),
 #: Table 4 of PMID 36136714. Abdominal and thoracic shares are of the STAGED subgroup (185 and 167
 #: Bernese, 88 and 73 Flat-Coated), which the authors say understates organ involvement because
@@ -310,11 +319,7 @@ def margin_at_site(site_key: str, fold: float = 1.0, growth: float | None = None
     return min(bl._margins(site_key, site_kill(site_key, fold), 0.0, g, 1.0))
 
 
-#: The resistance ceiling the brain verdict is reported at, from the earlier occupiability pruning.
-RESISTANCE_CEILING_FOLD = 20.0
-
-
-def verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> list[dict]:
+def verdicts(folds: tuple[float, ...] = DEFAULT_FOLDS) -> list[dict]:
     """Closed or open at every site, at the central estimate, at each resistance fold."""
     out = []
     for key in (PARENCHYMA, LEPTOMENINGEAL) + tuple(s.key for s in SITES):
@@ -345,7 +350,7 @@ def verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> list[dict]:
 
 # ------------------------------------------------------------- what the site verdicts rest on
 
-def what_carries_the_non_brain_sites(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
+def what_carries_the_non_brain_sites(folds: tuple[float, ...] = DEFAULT_FOLDS) -> dict:
     """Strip the one non-tubulin agent out and see what is left. The answer is: nothing.
 
     Every non-brain site closes at every resistance fold with the programme as it stands. But the
@@ -383,7 +388,7 @@ def what_carries_the_non_brain_sites(folds: tuple[float, ...] = (1.0, 4.0, 20.0)
 
 
 def the_growth_bar_is_brain_derived(bar_multiple: float = 2.0,
-                                   folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
+                                   folds: tuple[float, ...] = DEFAULT_FOLDS) -> dict:
     """The 0.055/day bar was derived in dogs with brain tumours. No site-specific bar exists.
 
     Doubling it is not a claim that peripheral disease grows twice as fast -- clinically it behaves
@@ -517,7 +522,7 @@ BARLESS_SITES = tuple(k for k, v in SITE_PRESENTATION.items() if v is None)
 BAR_SWEEP = (0.5, 2.0)
 
 
-def derived_bar_verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
+def derived_bar_verdicts(folds: tuple[float, ...] = DEFAULT_FOLDS) -> dict:
     """Every site against ITS OWN bar, where one can be derived.
 
     The direction is the one that was not expected. Doubling the brain bar opened four sites, but
@@ -542,7 +547,7 @@ def derived_bar_verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
     }
 
 
-def swept_bar_verdicts(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
+def swept_bar_verdicts(folds: tuple[float, ...] = DEFAULT_FOLDS) -> dict:
     """The three sites with no cohort: bar swept over half to twice the brain bar, never assumed."""
     lo, hi = (cat.GROWTH_PER_DAY * BAR_SWEEP[0], cat.GROWTH_PER_DAY * BAR_SWEEP[1])
     out = {}

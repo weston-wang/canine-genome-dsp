@@ -5250,3 +5250,30 @@ block at the top of this file for what it cost and what pays for it.
 Searched in English and Japanese for a recovery half-life measured in brain tissue or in a
 non-dividing cell; none exists, which is why the upper end of the sweep is a stated allowance rather
 than a measurement and is named as the dominant unknown on that route.
+
+## 31 December 2026, late: the log-kill arithmetic, and four faults found by checking one collection against another
+
+CLOSING A ROUTE IS NOT CLEARING THE TUMOUR. core/log_kill.py. Nine logs from a 1.1 cm3 presentation
+to one cell, one log to the imaging limit, so EIGHT LOGS sit between "too small to find" and "gone".
+Over the longest dosing duration documented in this disease at this site in a dog (278 days,
+PMID 39761568), 2 of 24 site rows clear and 20 are remissions. The clearances are a responder at no
+resistance: perfused soft tissue 215 days, periarticular 212. Both brain compartments clear at no
+resistance under the route that serves each, the invading edge in 224 days and the fluid in 86, and
+neither at twentyfold. The marrow closure is the only one the arithmetic does not touch.
+
+THREE KINDS OF TREATMENT EFFECT, from the blood line and adopted verbatim: a drug's kill per day; a
+graft, which is NOT A RATE (engraftment in 21 of 24 is a proportion); and conditioning, which is what
+the 10 Gy is. That is why a compartment replacement escapes the arithmetic. It also corrected my own
+module, which had defined a window for "the ablation's kill" that nothing consumed.
+
+THE AUDIT GRADED A TOXICITY TABLE NO CURRENT VERDICT READS. Two collections, same quantity, different
+units, different keys, all ten shared rows disagreeing 0.50x to 5.00x, and the audit's one toxicity
+grade attached to the one only the durability layer reads. core/two_toxicity_tables.py.
+
+AN UNBACKED RATE SWEPT OVER A THIRD OF ITS RANGE is a claim, not a sweep. Fixed at the full
+mebendazole dose, having been fixed at the half dose a day earlier. Reverses a ranking claim of mine
+from hours before; the programme of record is unchanged.
+
+NO ROUTE IS CLOSED BY AN AGENT WHOSE MECHANISM THE ESCAPE DISABLES, verified at the persister escape.
+Latent is not absent: the proteasome inhibitor sits outside the catalogue and its division
+indifference is now stated rather than implicit.
