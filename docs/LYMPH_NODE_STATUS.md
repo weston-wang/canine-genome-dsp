@@ -1883,3 +1883,30 @@ invites precisely the comparison that cannot be made.
 
 Section M.58's cap sweep is deliberately NOT in the table: it publishes thresholds in cap units against holding margins,
 with no prior over the cap at all, which is recorded next to the declarations so it is not mistaken for a missing share.
+
+## M.64 - are the robustness shares measured, or are they the instruction the solver was given? Measured, and reseeding reproduces them
+
+Two faults arrived from other lines, both about a stated convention disagreeing with the arithmetic that implements it.
+Both were checked here; the first is absent, the second is present and runs in the conservative direction.
+
+**(1) A CONSTRAINT IS NOT AN ACHIEVED SHARE -- absent here.** Another line compared a measured 99.7% against a 90% that
+was never measured at all: it was the chance constraint the optimiser had been GIVEN. This line's shares come from
+`verify_over_the_sweep`, which counts `inside / n` over draws with the dose vector held fixed, so they are achieved
+shares. The B-brain figure of 0.902 sitting a fifth of a point from the nominal 0.90 is a coincidence and was the reason
+to check. **Reseeded at 777 against the stored seed: 0.969 / 0.997 / 0.897 / 0.997 against the stored 0.975 / 0.998 /
+0.902 / 1.000, and every closure share stays 1.000.** Reproduced, not echoed.
+
+**(2) A PER-ELEMENT QUANTILE SUMMED IS NOT A JOINT QUANTILE -- present, and it makes the programme look WORSE than the
+convention says.** `chance_constrained` sets `scale = max(quantile(tox, 0.9, axis=0), 1.0)`, which is the 90th percentile
+of **each agent's own** load posterior, and the LP then constrains the SUM of those. Several independent 90th percentiles
+compounded sit above the joint 90th percentile, so the dose vector is feasible at something stricter than "90%".
+
+Here that is partly deliberate and wholly conservative. Section M.45 takes the element-wise maximum against the stored
+rule-of-three bound precisely so a programme cannot be feasible only under the reading that flatters it. And the achieved
+share is measured separately rather than inferred from the constraint, which is why `share_inside_budget` comes out at
+0.902-1.000 **above** the nominal 0.90 rather than at it. The two numbers should not be read as the same quantity: one is
+an instruction to the solver, the other is a count over draws.
+
+**The separation to confirm, and it holds:** the worst-case organ total does sum each load at its own high end, and it is
+never quoted as a confidence level; every published share is drawn jointly, one load vector per draw
+(`draws["tox"][i]`), with the budget checked on that draw's own sum.

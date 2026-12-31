@@ -2445,3 +2445,16 @@ def test_every_published_share_declares_the_axis_it_sweeps_and_the_gate_it_speak
     assert Sh.undeclared(published) == [], Sh.undeclared(published)
     for name, value in published.items():
         assert abs(Sh.DECLARED[name][2] - value) < 1e-9, (name, value, Sh.DECLARED[name][2])
+
+
+def test_the_robustness_shares_are_counted_over_draws_and_not_the_constraint_handed_to_the_solver():
+    """Another line published a 90% that was the chance constraint it had GIVEN the optimiser, against a measured 99.7%.
+    This asserts the shares here are achieved: reseeded they reproduce, and the B-brain figure sitting beside the nominal
+    0.90 is a coincidence. Pins the reproduction, not the number -- a drifted share must still reproduce under a reseed."""
+    from canine_dsp import lymphoma_optimization as O
+    from canine_dsp import lymphoma_sustained as S
+
+    for (ip, comp), stored in S.REPORTED_PROGRAMME_RESULT.items():
+        r = O.verify_over_the_sweep(ip, S.REPORTED_PROGRAMME[(ip, comp)], site=comp, n=400, seed=777)
+        assert abs(r["share_inside_budget"] - stored["share_inside_budget"]) < 0.06, (ip, comp, r, stored)
+        assert r["share_closed"] == 1.0, (ip, comp, r)
