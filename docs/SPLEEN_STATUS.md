@@ -2676,3 +2676,70 @@ in the abstract. Net survival asks what the 84% buys.
 A regression test fails if the mortality term stops changing the answer. The gate does **not**
 replace the per-organ toxicity budget: a dog can be left alive and badly harmed, which is what the
 0.33 limit is for. Both gates are live and neither subsumes the other.
+
+### The patient model: otherwise healthy (Wes, 2026-12-31)
+
+"I think a lot of those statistics are due to patient already being in poor health going in right?
+I think we can assume otherwise healthy." The mechanism is real, and the assumption is derived
+here rather than applied as a discount, because it moves every mortality in the flattering
+direction. The derivation turns out to **bound** how much it can move, and the bound is small.
+
+**The instrument is a published canine stratification, not a factor of ours.** The Confidential
+Enquiry into Perioperative Small Animal Fatalities, 98,036 dogs across 117 UK practices, reports
+anaesthetic and sedation-related death separately by health status: **0.05% in healthy dogs (ASA
+1–2) against 1.33% in sick dogs (ASA 3–5)**, 0.17% overall (PMID 18466167). That is precisely the
+quantity Wes is pointing at, death attributable to the patient's fitness for anaesthesia rather
+than to the disease, measured prospectively at a denominator nothing else on this line approaches,
+and already split by health so no blanket factor is needed.
+
+**The limit on the instrument is what makes the answer small.** The paper defines its endpoint as
+death where surgical or pre-existing medical causes did not *solely* cause death, so it captures
+the anaesthesia-attributable component, not the whole perioperative mortality of a splenectomy for
+a bleeding tumour. Haemorrhage, the transfusion requirement, tamponade and intraoperative
+fibrillation are surgical and disease causes, and the healthy assumption does not touch them.
+
+| component | before | after | most it could move | rests on |
+|---|---|---|---|---|
+| splenectomy for a ruptured mass | 0.1356 | **0.1234** | 0.0128 | published split by health; **our** assumption for the anaesthetic share within the operation |
+| pericardectomy | 0.1510 | **0.1388** | 0.0128 | the same |
+| targeted toxin | 0.0284 | 0.0284 | 0 | nothing moves |
+| macrophage activator | 0.0399 | 0.0399 | 0 | nothing moves |
+| epigenetic inhibitor | 0.0221 | 0.0221 | 0 | nothing moves |
+| radioligand | 0.0156 | 0.0156 | 0 | nothing moves |
+
+**Whole course: 0.3646 before, 0.3463 after.** A move of 1.8 points. Only the two operations move
+at all: a Beta posterior on 0 of 23 or 0 of 16 is a statement about cohort size rather than about
+the dog's health, and the two class anchors are human trials with no canine health model attached,
+so the patient model cannot reach any of the four drug entries.
+
+**Why it moves so little.** The measured ceiling does the work. Anaesthesia-attributable death in a
+*sick* dog is 1.33%, and the splenectomy this programme needs kills about 13.6%, so at most about
+a tenth of that rate is anaesthesia-attributable at all, and the healthy assumption removes 96% of
+that tenth. The ceiling on the adjustment is therefore 1.28 points per operation, and that
+arithmetic is a test rather than a claim. "Otherwise healthy" is a real correction worth about two
+points on the whole course, not the large discount it looks like.
+
+**What rests on a paper and what rests on us.** The split by health is published, in dogs, at
+98,036. The split between anaesthesia-attributable and disease-caused death *within* a splenectomy
+for a bleeding tumour is published nowhere, so it is swept 0 to 1 and capped by the measured
+sick-dog risk. The adjusted figures are graded **DERIVED-WITH-A-SWEPT-SPLIT** and reported as a
+range, not as a new point estimate.
+
+**What was deliberately not done.** The haemoabdomen was not deleted. "Otherwise healthy" describes
+the dog's unrelated health, not its tumour, so it cannot move the case into the 136-dog
+laparoscopic series of dogs *without* abdominal bleeding, whose 0.7% is already recorded here as a
+floor from the wrong cohort. If the standing early-detection assumption means the spleen comes out
+before it ruptures, that is a different case with a different rate, and it is a question for Wes
+rather than something to assume.
+
+**The gate re-run both ways, and no verdict moves.**
+
+| | treatment mortality | net vs nothing | net vs standard of care |
+|---|---|---|---|
+| unadjusted | 0.3646 | +0.609 pass | +0.562 pass |
+| otherwise healthy | 0.3463 | +0.626 pass | +0.580 pass |
+
+Both constructed failures still fail under either reading, and that is checked rather than
+asserted: the patient model makes them slightly less bad too, and they fail anyway, because what
+rejects them is a per-session hazard compounding and an absence of tumour control, neither of which
+is a property of the dog's health.

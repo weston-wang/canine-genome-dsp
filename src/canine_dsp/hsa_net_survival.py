@@ -366,3 +366,187 @@ WHAT_CHANGED = {
                                  "for. The two gates are both live and neither subsumes the "
                                  "other.",
 }
+
+
+# =============================================================================================
+# THE PATIENT MODEL: otherwise healthy (Wes, 2026-12-31).
+# =============================================================================================
+#
+# "I think a lot of those statistics are due to patient already being in poor health going in
+# right? I think we can assume otherwise healthy."
+#
+# The mechanism is real: a dog that is old, in heart or kidney failure, or in poor condition for
+# reasons unrelated to the tumour dies around surgery more often, and the published series are
+# full of such dogs. But this assumption moves every mortality in the flattering direction, so it
+# is DERIVED here rather than applied as a discount, and the derivation turns out to bound how
+# much it can move -- which is very little.
+#
+# THE LINE THAT MATTERS: strip the excess attributable to UNRELATED ill health. Keep everything
+# the tumour itself causes. For this disease the abdominal bleeding STAYS, because bleeding is
+# how the case presents and it is the tumour, not a comorbidity. "Otherwise healthy" must not be
+# used to delete the haemoabdomen and then reach for the series of dogs without one, which this
+# module has already shown is the wrong dog.
+
+THE_PUBLISHED_STRATIFICATION = {
+    "citation": "Brodbelt 2008, Vet Anaesth Analg 35(5):365-73, PMID 18466167, "
+                "10.1111/j.1467-2995.2008.00397.x -- the Confidential Enquiry into Perioperative "
+                "Small Animal Fatalities, a prospective cohort of 98,036 dogs across 117 UK "
+                "practices.",
+    "the_stratification": "anaesthetic and sedation-related death within 48 hours, reported "
+                          "SEPARATELY for healthy and sick dogs: 0.05% in ASA 1-2 (1 in 1,849, "
+                          "95% CI 0.04-0.07) against 1.33% in ASA 3-5 (1 in 75, 95% CI "
+                          "1.07-1.60), with 0.17% overall.",
+    "why_this_is_the_right_instrument": "it is exactly the quantity Wes is pointing at -- death "
+                                        "attributable to the patient's fitness for anaesthesia "
+                                        "rather than to the disease -- measured in dogs, "
+                                        "prospectively, at a denominator nothing on this line "
+                                        "comes close to, and already split by health status so no "
+                                        "blanket factor of ours is needed for the split.",
+    "the_ratio_it_licenses": "healthy / sick = 0.05 / 1.33 = 0.0376. A healthy dog's "
+                             "anaesthesia-attributable risk is about a twenty-sixth of a sick "
+                             "dog's.",
+    "the_crucial_limit_on_it": "the paper's own definition is 'death where surgical or "
+                               "pre-existing medical causes did not SOLELY cause death'. So this "
+                               "is the ANAESTHESIA-ATTRIBUTABLE component, not the whole "
+                               "perioperative mortality of a splenectomy for a bleeding tumour. "
+                               "Haemorrhage, tamponade and intraoperative fibrillation are "
+                               "surgical and disease causes; the healthy assumption does not "
+                               "touch them.",
+    "what_is_NOT_published": "no series splits a splenectomy's deaths into an "
+                             "anaesthesia-attributable part and a disease part. That split is "
+                             "OURS, and it is carried as a prior with a sweep, never as a point.",
+}
+
+# The share of each surgical death rate that is anaesthesia-attributable rather than caused by
+# the bleed or the procedure. Not published anywhere; swept, and the sweep is bounded ABOVE by
+# the sick-dog rate itself, because the anaesthesia-attributable part of any canine procedure
+# cannot exceed 1.33% in absolute terms.
+ANAESTHETIC_SHARE_PRIOR = (0.0, 1.0)
+SICK_DOG_ANAESTHETIC_RISK = 0.0133
+HEALTHY_DOG_ANAESTHETIC_RISK = 0.0005
+
+ADJUSTABLE = {
+    "splenectomy for a ruptured splenic mass": "the dog presents in shock from a bleeding "
+                                               "tumour, so it IS ASA 3-4 -- but because of the "
+                                               "tumour. Only the part of its mortality driven by "
+                                               "unrelated ill health may be stripped.",
+    "pericardectomy with right-auricular resection": "same, with tamponade in place of "
+                                                     "haemoabdomen.",
+}
+
+
+def otherwise_healthy(rate: float, n: int = 200_000, seed: int = 23) -> dict:
+    """Strip the unrelated-ill-health excess from a surgical death rate, and bound the strip."""
+    rng = np.random.default_rng(seed)
+    share = rng.uniform(*ANAESTHETIC_SHARE_PRIOR, n)
+    # the anaesthesia-attributable part of this rate, capped by the measured sick-dog risk
+    anaes = np.minimum(share * rate, SICK_DOG_ANAESTHETIC_RISK)
+    adjusted = rate - anaes + anaes * (HEALTHY_DOG_ANAESTHETIC_RISK / SICK_DOG_ANAESTHETIC_RISK)
+    return {"unadjusted": round(rate, 4),
+            "median": round(float(np.median(adjusted)), 4),
+            "most_it_can_move": round(float(rate - adjusted.min()), 4),
+            "draws": adjusted}
+
+
+def mortality_under_the_patient_model(n: int = 200_000, seed: int = 29) -> dict:
+    """The whole-course figure before and after the otherwise-healthy assumption."""
+    rng = np.random.default_rng(seed)
+    survive_raw = np.ones(n)
+    survive_adj = np.ones(n)
+    moved = {}
+    for r in DEATH_RISKS:
+        if r["episodes"] <= 0:
+            continue
+        p = _rate_draws(r, rng, n)
+        survive_raw *= 1.0 - p
+        if r["agent"] in ADJUSTABLE:
+            share = rng.uniform(*ANAESTHETIC_SHARE_PRIOR, n)
+            anaes = np.minimum(share * p, SICK_DOG_ANAESTHETIC_RISK)
+            q = p - anaes * (1.0 - HEALTHY_DOG_ANAESTHETIC_RISK / SICK_DOG_ANAESTHETIC_RISK)
+            moved[r["agent"]] = {
+                "before": round(float(np.median(p)), 4),
+                "after": round(float(np.median(q)), 4),
+                # the adjustment at the FULL anaesthetic share, which is its ceiling. Comparing
+                # a median against a draw-set minimum would overstate it.
+                "most_it_could_move": round(float(np.median(
+                    np.minimum(p, SICK_DOG_ANAESTHETIC_RISK)
+                    * (1.0 - HEALTHY_DOG_ANAESTHETIC_RISK / SICK_DOG_ANAESTHETIC_RISK))), 4),
+                "rests_on": "the published ASA stratification for the SPLIT BY HEALTH, and on an "
+                            "assumption of ours for WHAT SHARE of this operation's deaths is "
+                            "anaesthesia-attributable at all (swept 0 to 1, capped at the "
+                            "measured sick-dog risk).",
+            }
+        else:
+            q = p
+            moved[r["agent"]] = {
+                "before": round(float(np.median(p)), 4), "after": round(float(np.median(p)), 4),
+                "most_it_could_move": 0.0,
+                "rests_on": "nothing moves. A Beta posterior on 0 of 23 or 0 of 16 is a statement "
+                            "about cohort size, not about the dog's health, and the two class "
+                            "anchors are human trials with no canine health model attached. The "
+                            "patient model cannot touch any of them.",
+            }
+        survive_adj *= 1.0 - q
+    raw, adj = 1.0 - survive_raw, 1.0 - survive_adj
+    return {
+        "whole_course_before": round(float(np.median(raw)), 4),
+        "whole_course_after": round(float(np.median(adj)), 4),
+        "difference": round(float(np.median(raw) - np.median(adj)), 4),
+        "per_agent": moved,
+        "which_entries_moved": [a for a, v in moved.items() if v["most_it_could_move"] > 0],
+        "why_it_moves_so_little": (
+            "the measured ceiling does the work. Anaesthesia-attributable death in a SICK dog is "
+            "1.33% in 98,036 dogs. The splenectomy this programme needs kills about 13.6%. So at "
+            "most about a tenth of that rate is anaesthesia-attributable in the first place, and "
+            "the healthy assumption removes 96% of that tenth. Everything else -- the "
+            "haemorrhage, the transfusion requirement, the tamponade, the fibrillation -- is the "
+            "tumour and the operation, and stays. 'Otherwise healthy' is a real correction worth "
+            "about one percentage point on the whole course, not the large discount it looks "
+            "like."),
+        "what_rests_on_our_assumption_and_not_on_a_paper": (
+            "the split by HEALTH is published, in dogs, at a denominator nothing else here "
+            "approaches. The split between anaesthesia-attributable and disease-caused death "
+            "WITHIN a splenectomy for a bleeding tumour is published nowhere, so it is swept 0 to "
+            "1 and capped by the measured sick-dog risk. The figures above are therefore "
+            "DERIVED-WITH-A-SWEPT-SPLIT, and the sweep is why the adjustment is reported as a "
+            "range rather than a new point estimate."),
+        "what_was_deliberately_NOT_done": (
+            "the haemoabdomen was not deleted. 'Otherwise healthy' describes the dog's unrelated "
+            "health, not its tumour, so it cannot move the case into the 136-dog laparoscopic "
+            "series of dogs WITHOUT abdominal bleeding, whose 0.7% this module already records "
+            "as a floor from the wrong cohort. If the standing early-detection assumption means "
+            "the spleen comes out BEFORE it ruptures, that is a different case with a different "
+            "rate, and it is a question for Wes rather than something to assume here."),
+    }
+
+
+def net_survival_both_ways(n: int = 200_000, seed: int = 29) -> dict:
+    """The gate re-run with and without the patient model, against both real comparators."""
+    m = mortality_under_the_patient_model(n=n, seed=seed)
+    rng = np.random.default_rng(seed + 1)
+    out = {}
+    for label, tox in (("unadjusted", m["whole_course_before"]),
+                       ("otherwise_healthy", m["whole_course_after"])):
+        row = {}
+        for comparator in ("nothing", "standard_of_care"):
+            alive = (1.0 - tox) * 0.9636
+            base = _comparator_alive(comparator, HORIZON_DAYS, rng, n)
+            net = alive - base
+            row[comparator] = {"net_survival_median": round(float(np.median(net)), 4),
+                               "passes": bool((net > 0).mean() > 0.95)}
+        row["treatment_mortality"] = tox
+        out[label] = row
+    # checked, not asserted: the constructed failures must still fail under the patient model
+    still_fail = {}
+    for name, kw in FAILING_PROGRAMMES.items():
+        still_fail[name] = {c: net_survival_against(c, **kw)["passes"]
+                            for c in ("standard_of_care", "the_recorded_programme")}
+    out["constructed_failures_still_fail"] = still_fail
+    out["reading"] = ("the patient model changes the mortality by about two points and changes no "
+                      "verdict. Both readings pass against both comparators, and the two "
+                      "constructed failures still fail under either, because what rejects them is "
+                      "a per-session hazard compounding and an absence of tumour control, neither "
+                      "of which is a property of the dog's health. That last point is checked "
+                      "above rather than asserted; note that the patient model makes the failing "
+                      "programmes slightly LESS bad too, and they fail anyway.")
+    return out

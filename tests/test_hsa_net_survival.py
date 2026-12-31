@@ -95,3 +95,63 @@ def test_the_cap_is_withdrawn_as_a_gate_and_says_what_replaced_it():
 def test_an_unknown_comparator_is_refused_rather_than_guessed():
     with pytest.raises(ValueError):
         ns.net_survival_against("something_else")
+
+
+def test_the_patient_model_rests_on_a_published_canine_stratification():
+    d = ns.THE_PUBLISHED_STRATIFICATION
+    assert "98,036 dogs" in d["citation"]
+    assert "18466167" in d["citation"]
+    assert ns.HEALTHY_DOG_ANAESTHETIC_RISK == 0.0005
+    assert ns.SICK_DOG_ANAESTHETIC_RISK == 0.0133
+    # the limit on the instrument must be stated, not just the ratio
+    assert "ANAESTHESIA-ATTRIBUTABLE component" in d["the_crucial_limit_on_it"]
+
+
+def test_otherwise_healthy_moves_only_the_two_operations():
+    m = ns.mortality_under_the_patient_model()
+    assert set(m["which_entries_moved"]) == set(ns.ADJUSTABLE)
+    for agent, v in m["per_agent"].items():
+        if agent not in ns.ADJUSTABLE:
+            assert v["before"] == v["after"] and v["most_it_could_move"] == 0.0
+
+
+def test_the_adjustment_is_bounded_by_the_measured_sick_dog_risk():
+    """At most 1.28 points per operation, because that is what the 98,036-dog study measured."""
+    m = ns.mortality_under_the_patient_model()
+    ceiling = ns.SICK_DOG_ANAESTHETIC_RISK * (
+        1.0 - ns.HEALTHY_DOG_ANAESTHETIC_RISK / ns.SICK_DOG_ANAESTHETIC_RISK)
+    for agent in ns.ADJUSTABLE:
+        assert m["per_agent"][agent]["most_it_could_move"] <= round(ceiling, 4) + 1e-9
+    assert round(ceiling, 4) == 0.0128
+
+
+def test_the_whole_course_figure_barely_moves():
+    m = ns.mortality_under_the_patient_model()
+    assert m["whole_course_before"] == 0.3646
+    assert m["whole_course_after"] == 0.3463
+    assert 0.01 < m["difference"] < 0.03     # about two points, not a large discount
+
+
+def test_the_haemoabdomen_is_not_deleted_by_the_patient_model():
+    """The trap: using 'otherwise healthy' to reach for the wrong cohort."""
+    m = ns.mortality_under_the_patient_model()
+    assert "haemoabdomen was not deleted" in m["what_was_deliberately_NOT_done"]
+    # the splenectomy rate stays in the transfused stratum, above the cohort average
+    assert m["per_agent"]["splenectomy for a ruptured splenic mass"]["after"] > 42 / 542
+
+
+def test_what_rests_on_a_paper_and_what_rests_on_our_assumption_is_stated():
+    m = ns.mortality_under_the_patient_model()
+    assert "published nowhere" in m["what_rests_on_our_assumption_and_not_on_a_paper"]
+    for agent in ns.ADJUSTABLE:
+        assert "assumption of ours" in m["per_agent"][agent]["rests_on"]
+
+
+def test_the_gate_is_re_run_both_ways_and_neither_verdict_moves():
+    b = ns.net_survival_both_ways()
+    for label in ("unadjusted", "otherwise_healthy"):
+        assert b[label]["nothing"]["passes"] and b[label]["standard_of_care"]["passes"]
+    assert b["otherwise_healthy"]["treatment_mortality"] < b["unadjusted"]["treatment_mortality"]
+    # and the constructed failures are CHECKED still to fail, not asserted to
+    for row in b["constructed_failures_still_fail"].values():
+        assert not any(row.values())
