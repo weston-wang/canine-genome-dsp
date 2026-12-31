@@ -12,18 +12,78 @@ bounded target.
 **Question.** Can a therapy hold for ten or more years against every mechanism and every escape
 route, at every site the disease occupies?
 
-**Answer (corrected 2026-12-30): not yet, at the stated bar.** Coverage holds: all 16 enumerated
-escape routes have a named closing agent and none of those agents is theoretical. The computed
-inequality does not hold. With the induction agent's kill rate derived from its own source, the
-worst-case margin is about **−0.004/day** in invaded brain (range −0.017 to +0.027) and
-**+0.014/day** in the leptomeninges (range +0.000 to +0.045), where +0.59 and +0.61 were reported
-before. Spinal fluid and the surface mass close. The invading edge closes on three of the four
-cell-line values the source reports and sits at breakeven on the fourth, which is the one the model
-uses (section 0). The earlier figures read total drug as free drug and a 144-hour assay as 72 hours.
-Of 29 graded inputs, 21 pass, 2 are contradicted by their own source and 6 are hand-set constants
-with no citation. The full programme does not fit the toxicity budget as a concurrent set; a phased
-kill-then-hold schedule does. The output is a checklist, not a probability, and the checklist is
-not complete. The deciding measurements are the unbound fraction of RGN3067 in brain tissue and its IC50 in canine histiocytic cells.
+**Answer, as it stands on 31 December 2026: every site and every route this line enumerates is
+closed, with the toxicity budget on, the procedures charged, and the net-survival gate passing
+against standard of care.** Nine anatomical sites carry three distinct marks, seven closed by
+arithmetic, one not applicable under the patient model and one not shown to be occupied by this
+disease. The programme of record is obtainable for a dog today. What is **not** closed is a second
+primary of a different genotype from the first, which is a surveillance problem rather than a drug
+problem, and it is named as the one open item.
+
+### Where this stands, in one table
+
+| | Position on 31 December 2026 | Section |
+|---|---|---|
+| **Sites enumerated** | 9. Until 31 December the computed margin model held **two**, both inside the skull, so every "every route closes" verdict this line ever published was **about the brain alone** | 0x |
+| **Brain, invaded parenchyma** | **+0.1814 / +0.0925 / +0.0611 per day** at 1x / 4x / 20x resistance, against a 0.055/day bar. Closed at every fold | 0v, 0x |
+| **Brain, leptomeningeal and spinal fluid** | +0.1816 / +0.0925 / +0.0611 per day. Closed at every fold | 0v, 0x |
+| **Seven extracranial sites** | All closed at every fold against **their own derived bars**, not the brain's. No site opens against its own bar | 0x, 0y |
+| **Bone marrow as a tumour site** | Closed **conditionally on marrow reserve**, with a different agent set at each end of that range. Not a single share | 0y, 0ab |
+| **The eye** | Closed on the **systemic programme**. Eye removal is withdrawn as a closure, on measurement, and kept visible as the superseded answer | 0z |
+| **The testis** | **Not applicable** under the neutered-patient model, which is a different mark from closed. Nothing is now removed from any dog in this programme | 0aa |
+| **Mortality** | A **cap in one module and the quantity it capped in another** is gone. The gate is now net survival against **standard of care** across 30/60/90/180/365 days, computed in the same calculation as the tumour | 0w |
+| **Toxicity** | A hard whole-course gate. Nothing is reported as closing unless it is also survivable | 0c, 0g |
+| **Routes in the ledger** | 39, of which 24 computed, 8 computed here, 3 inapplicable, 2 conditional and 2 not margins | 0l |
+| **Still open** | **One**: a second primary of a different genotype from the first | 0l |
+
+### The programme of record
+
+Lower-dose mebendazole, marizomib, dordaviprone and anti-PD-1, with transcranial volumetric focused
+ultrasound at one sonication per drug cycle over six cycles. Every agent and the delivery route are
+obtainable for a dog today. Worst-route margin **+0.1490/day**, which is **2.71 times the growth bar
+it has to beat**, and the toxicity budget holds in **99.7%** of the drawn space. Wes chose this over
+a higher-margin, lower-confidence alternative on 31 December 2026 (section 0n). Liposomal clodronate
+was dropped on 31 December; at a heavily consumed marrow the programme narrows further, to marizomib
+and the checkpoint antibody alone (section 0ab).
+
+### The net-survival gate, which replaced the mortality cap
+
+Standard of care is 27 dogs with this disease at this site on definitive treatment, median 44 days,
+95% CI 17 to 97 (PMID 31919895, DOI [10.1111/jvim.15673](https://doi.org/10.1111/jvim.15673)).
+
+| Checkpoint | Alive under the programme | Alive under standard of care | Gain |
+|---|---|---|---|
+| 30 days | 0.7883 | 0.5817 | **+0.2066** |
+| 60 days | 0.7883 | 0.3613 | +0.4269 |
+| 90 days | 0.7883 | 0.2360 | +0.5523 |
+| 180 days | 0.7220 | 0.0793 | +0.6427 |
+| 365 days | 0.6917 | 0.0123 | +0.6794 |
+
+The 30-day checkpoint binds everywhere, because treatment mortality is front-loaded and the
+disease's own mortality is not. **The gate bites**: a procedure-heavy programme with no active agent
+is rejected at every checkpoint, worst **−0.486**. Whole-course treatment mortality under Wes's
+otherwise-healthy patient model is **30.9%**, which is **higher** than the 25.3% before that model
+was applied, because the model is derived row by row rather than applied as a discount.
+
+### Superseded, kept visible
+
+> The 2026-12-30 answer below stood for about eighteen hours and is wrong in three ways that later
+> sections correct: its margins carried a **double charge** on brain access (section 0v), its
+> verdicts were **brain-only** (section 0x), and it ends on two laboratory measurements as the thing
+> that would settle the question, which Wes's standing rule forbids (sections 0a, 0b, 0p).
+
+> **Answer (corrected 2026-12-30): not yet, at the stated bar.** Coverage holds: all 16 enumerated
+> escape routes have a named closing agent and none of those agents is theoretical. The computed
+> inequality does not hold. With the induction agent's kill rate derived from its own source, the
+> worst-case margin is about **−0.004/day** in invaded brain (range −0.017 to +0.027) and
+> **+0.014/day** in the leptomeninges (range +0.000 to +0.045), where +0.59 and +0.61 were reported
+> before. Spinal fluid and the surface mass close. The invading edge closes on three of the four
+> cell-line values the source reports and sits at breakeven on the fourth, which is the one the model
+> uses (section 0). The earlier figures read total drug as free drug and a 144-hour assay as 72 hours.
+> Of 29 graded inputs, 21 pass, 2 are contradicted by their own source and 6 are hand-set constants
+> with no citation. The full programme does not fit the toxicity budget as a concurrent set; a phased
+> kill-then-hold schedule does. The output is a checklist, not a probability, and the checklist is
+> not complete. The deciding measurements are the unbound fraction of RGN3067 in brain tissue and its IC50 in canine histiocytic cells.
 
 ---
 
@@ -2355,15 +2415,39 @@ The testis row was bundling two organs, and the lymph node line found a row bund
 
 ## 1. The verdict
 
-| | Full programme | Licensed drugs only |
-|---|---|---|
-| All 16 escape routes have a closing agent | **yes** | **yes** — 3 by margin, 12 structurally, 1 gated, 0 open |
-| Worst computed margin, invaded brain | **about −0.004 / day** (−0.017 to +0.027); was +0.59 | not computed |
-| Worst computed margin, leptomeninges | **about +0.014 / day** (+0.000 to +0.045); was +0.61 | not computed |
-| Drugs used | 11 available today + 3 near-future, **0 theoretical** | 11 available today |
-| Graded inputs not passing | **8 of 29** (2 contradicted by source, 6 uncited constants) | same audit |
-| Items previously mis-reported as open | 9, each now graded and guarded | same |
-| Growth bar beaten | 0.055 / day | same |
+**Current, 31 December 2026.** The table that stood here is superseded on three counts and is quoted
+below it: the route count is now 39 rather than 16, the brain margins carried a double charge on
+access that section 0v reverses, and the verdict was brain-only until section 0x enumerated the
+other seven sites.
+
+| | Position on 31 December 2026 |
+|---|---|
+| Routes in the ledger | **39** — 24 computed, 8 computed here, 3 inapplicable, 2 conditional, 2 not margins |
+| Routes still open | **1** — a second primary of a different genotype from the first |
+| Sites in the computed margin model | **9**, of which 7 closed by arithmetic, 1 not applicable, 1 not shown to be occupied |
+| Worst computed margin, invaded brain | **+0.0611/day** at 20x resistance (+0.1814 at 1x), against a 0.055/day bar |
+| Worst computed margin, leptomeninges | **+0.0611/day** at 20x resistance (+0.1816 at 1x) |
+| Worst computed margin, extracranial | **+0.0303/day** at 20x, at the marrow site against its own 0.0807/day bar |
+| Worst-route margin of the programme of record | **+0.1490/day**, 2.71x the growth bar |
+| Toxicity budget holds in | **99.7%** of the drawn space |
+| Net survival vs standard of care | **passes at every checkpoint**, binding at 30 days by **+0.2066** |
+| Whole-course treatment mortality | **30.9%** under the otherwise-healthy patient model, up from 25.3% before it |
+| Drugs used | obtainable for a dog today, **0 theoretical** |
+| Growth bar beaten | 0.055/day in the brain; six further bars derived per site, 0.0043 to 0.0807 |
+
+<details><summary>Superseded verdict table, as it stood on 30 December 2026</summary>
+
+> | | Full programme | Licensed drugs only |
+> |---|---|---|
+> | All 16 escape routes have a closing agent | **yes** | **yes** — 3 by margin, 12 structurally, 1 gated, 0 open |
+> | Worst computed margin, invaded brain | **about −0.004 / day** (−0.017 to +0.027); was +0.59 | not computed |
+> | Worst computed margin, leptomeninges | **about +0.014 / day** (+0.000 to +0.045); was +0.61 | not computed |
+> | Drugs used | 11 available today + 3 near-future, **0 theoretical** | 11 available today |
+> | Graded inputs not passing | **8 of 29** (2 contradicted by source, 6 uncited constants) | same audit |
+> | Items previously mis-reported as open | 9, each now graded and guarded | same |
+> | Growth bar beaten | 0.055 / day | same |
+
+</details>
 
 **Catalogue the claim is made over:** 64 therapy-modality classes — 17 in the model, 18 excluded,
 **29 assessed candidates, 0 unassessed** (7 of the 29 carry a canine-HS measurement). Every class has

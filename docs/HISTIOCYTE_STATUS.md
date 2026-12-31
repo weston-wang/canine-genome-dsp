@@ -14,6 +14,54 @@ keyword.
 
 ---
 
+## CURRENT POSITION, 31 December 2026 (read this first)
+
+This document is append-only with the latest work at the END, so this block states where the line
+actually stands. Everything below it is in the order it was written, and anything superseded is
+marked where it stands rather than deleted.
+
+**Every site and every route this line enumerates is closed, with the toxicity budget on, the
+procedures charged, and the net-survival gate passing against standard of care.** The one open item
+is a second primary of a DIFFERENT genotype from the first, which is a surveillance problem.
+
+| | Position | Where |
+|---|---|---|
+| Sites enumerated | **9**. Until 2026-12-31 the computed model held **2**, both inside the skull, so every earlier "every route closes" verdict was **BRAIN-ONLY** | report 0x |
+| Brain, invaded parenchyma | +0.1814 / +0.0925 / +0.0611 per day at 1x / 4x / 20x, bar 0.055 | report 0v, 0x |
+| Brain, leptomeningeal and CSF | +0.1816 / +0.0925 / +0.0611 per day | report 0v, 0x |
+| Brain access | The double charge is REVERSED: occupancy was measured IN BRAIN, and an access ratio was multiplied on top of it. Wes remembered the argument and the argument was real | report 0v |
+| Seven extracranial sites | All closed at every fold against **their own derived bars** (0.0043 to 0.0807/day), not the brain's. None opens against its own bar | report 0x, 0y |
+| Marrow as a tumour site | Closed **CONDITIONALLY ON MARROW RESERVE**, different agent set at each end. NOT a single share: the 0.751 mixture hid a failure at 80% consumed | report 0y, 0ab |
+| The eye | Closed on the **systemic programme**. Eye removal WITHDRAWN as a closure, on measurement, kept visible | report 0z |
+| The testis | **NOT APPLICABLE** under the neutered-patient model, which is a different mark from closed | report 0aa |
+| Mortality | The cap in one module and the quantity it capped in another is GONE. Gate = net survival vs **standard of care** at 30/60/90/180/365 days | report 0w |
+| Toxicity | Hard whole-course gate; nothing closes unless also survivable | report 0c, 0g |
+| Routes | 39 in the ledger; **1 open** | report 0l |
+
+**Three marks, kept distinct**, each still showing its computed margin so no mark hides anything:
+CLOSED by arithmetic (7 sites), NOT APPLICABLE by the patient model (testis), NOT SHOWN TO BE
+OCCUPIED by the occupiability test (intraretinal and vitreal).
+
+**Programme of record:** lower-dose mebendazole, marizomib, dordaviprone and anti-PD-1, with
+transcranial volumetric focused ultrasound at one sonication per drug cycle over six cycles. Worst
+margin +0.1490/day, 2.71x the bar, budget holds in 99.7%. Liposomal clodronate dropped 2026-12-31.
+
+**Net survival vs standard of care** (27 dogs, median 44 d, CI 17-97, PMID 31919895): alive under
+the programme 0.7883 / 0.7883 / 0.7883 / 0.7220 / 0.6917 against 0.5817 / 0.3613 / 0.2360 / 0.0793 /
+0.0123 at 30 / 60 / 90 / 180 / 365 days. Binding checkpoint is 30 days, gain **+0.2066**. The gate
+BITES: a procedure-heavy programme with no active agent is rejected at every checkpoint, worst
+-0.486. Whole-course treatment mortality **30.9%**, UP from 25.3% before the otherwise-healthy
+patient model, because that model is derived row by row rather than applied as a discount.
+
+**Superseded headlines, so they are not read as current:** the +0.59/+0.61 per day margins (read
+total drug as free drug); the corrected -0.004 to +0.014 margins that replaced them (carried the
+access double charge); "11 of 11 closed" and "16 escape routes" (brain-only, and the ledger is now
+39 routes); enucleation and castration as closures (withdrawn, for different reasons); any statement
+that a laboratory assay would settle a question (forbidden by Wes's standing rule, replaced by a
+prior and a sweep in every case).
+
+---
+
 ## The delivery mechanism that closes everything (2026-10-02) — and a correction
 
 **It is not a device. It is molecular selection, and the record already said so.**
