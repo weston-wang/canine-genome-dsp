@@ -160,6 +160,18 @@ class Taxon(Enum):
     SANCTUARY = "a place the treatment does not reach"
 
 
+class PrevalenceSense(Enum):
+    """What an escape's prevalence keys MEAN. A key is decoration until this says otherwise, which
+    is deliberate: on this line the keys sat unread for the whole of stage one, and two of them say
+    the OPPOSITE of the escape (the share of dogs whose blasts still HAVE the transporter) while
+    three more are about something else entirely (how many cases cannot be typed). Reading a key
+    without declaring its sense is the same defect this line already found twice -- two different
+    quantities sharing one field."""
+    AS_GIVEN = "the share of dogs whose disease carries this escape"
+    COMPLEMENT = "the share of dogs whose disease does NOT carry it, so the escape is one minus it"
+    NOT_A_PREVALENCE = "related figures that may not be read as a share of dogs carrying it"
+
+
 class Presence(Enum):
     CERTAIN = "present in every patient, or a state any cell can enter: must be closed outright"
     PER_DIVISION = "arises by mutation: reachable when enough divisions have happened"
@@ -225,6 +237,8 @@ class Escape:
     rate_model: RateModel = RateModel.NONE
     host_probability_key: str = ""
     prevalence_keys: tuple = ()
+    prevalence_sense: "PrevalenceSense" = PrevalenceSense.NOT_A_PREVALENCE
+    related_figures: tuple = ()      # figures about this escape that are NOT its prevalence
     layer: Layer = Layer.NONE
     confers: frozenset = frozenset()
     removes_antigens: frozenset = frozenset()

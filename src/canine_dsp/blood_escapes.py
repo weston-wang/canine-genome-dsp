@@ -28,7 +28,8 @@ from dataclasses import dataclass
 from itertools import combinations
 
 from .blood_ledger import LEDGER
-from .core.blood_regimen import (ALL_STRATA, Axis, DogEvidence, Escape, Layer, Presence, RateModel,
+from .core.blood_regimen import (
+    ALL_STRATA, PrevalenceSense, Axis, DogEvidence, Escape, Layer, Presence, RateModel,
                                  Stratum, Tag, Taxon)
 
 B, T, M, U = Stratum.B_ALL, Stratum.T_ALL, Stratum.AML, Stratum.AUL
@@ -51,6 +52,7 @@ ESCAPES = (
            "pump is already on at diagnosis in 35% of younger and 71% of elderly myeloid cases.",
            sources=("PMID 24975508", "PMID 10419902", "PMID 9129038"),
            prevalence_keys=("efflux_pump_at_diagnosis_younger", "efflux_pump_at_diagnosis_elderly"),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.EFFLUX_PUMP})),
     Escape("B02", "nucleoside transporter absent", Taxon.TRANSPORT, Axis.CYTOTOXIC, CERTAIN,
            E.HUMAN_THIS_DISEASE,
@@ -58,6 +60,7 @@ ESCAPES = (
            "absent at diagnosis in 17% of 123 patients, and its absence went with earlier relapse.",
            sources=("PMID 12060121", "PMID 12008078"),
            prevalence_keys=("nucleoside_transporter_present_at_diagnosis",),
+           prevalence_sense=PrevalenceSense.COMPLEMENT,
            confers=frozenset({Tag.NUCLEOSIDE_UPTAKE})),
     # ---- activating the drug, or inactivating it ---------------------------------------------
     Escape("B03", "activating kinase spliced out", Taxon.ACTIVATION, Axis.CYTOTOXIC, CERTAIN,
@@ -80,6 +83,7 @@ ESCAPES = (
            "diagnosis in 37% of 123 patients and went with shorter survival.",
            sources=("PMID 12060121", "PMID 12823345"),
            prevalence_keys=("nucleotidase_high_at_diagnosis",),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.NUCLEOTIDASE})),
     Escape("B06", "nucleotidase gain-of-function mutation", Taxon.ACTIVATION, Axis.CYTOTOXIC,
            PER_DIVISION, E.HUMAN_THIS_DISEASE,
@@ -184,6 +188,7 @@ ESCAPES = (
            "charged as certain rather than as a mutation still to happen.",
            sources=("PMID 18977066", "PMID 31088841"),
            prevalence_keys=("nras_mutated", "kras_mutated", "any_kinase_pathway_mutation"),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            layer=Layer.RAS),
     Escape("B18", "survival no longer depends on BCL2", Taxon.SURVIVAL_SIGNALLING, Axis.APOPTOSIS,
            CERTAIN, E.DOG_OTHER_DISEASE,
@@ -209,8 +214,9 @@ ESCAPES = (
            "therapy. A third to nearly a half of typed canine cases have no assignable lineage to "
            "begin with, so it is charged as certain here.",
            sources=("PMID 35482927", "PMID 26907630", "PMID 27460500"),
-           prevalence_keys=("lineage_switch_among_relapses", "typed_undifferentiated_bennett",
-                            "meets_neither_criterion_harris"),
+           prevalence_keys=("lineage_switch_among_relapses",),
+           related_figures=("typed_undifferentiated_bennett", "meets_neither_criterion_harris"),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            removes_antigens=B_LINEAGE_ANTIGENS | T_LINEAGE_ANTIGENS),
     # ---- protection supplied by the tissue ---------------------------------------------------
     Escape("B11", "marrow support cells supply asparagine", Taxon.MICROENVIRONMENT, Axis.METABOLIC,
@@ -228,6 +234,7 @@ ESCAPES = (
            "is raised on the blasts of dogs with this disease.",
            sources=("PMID 12897778", "PMID 24629892"),
            prevalence_keys=("adhesion_receptor_positive",),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.STROMAL_ADHESION})),
     # ---- hiding from or disarming immune killing ---------------------------------------------
     Escape("B27", "CD19 lost", Taxon.IMMUNE_EVASION, Axis.IMMUNE_EFFECTOR, CERTAIN,
@@ -238,6 +245,7 @@ ESCAPES = (
            sources=("PMID 35482927", "PMID 30275569", "PMID 26516065"),
            prevalence_keys=("antigen_negative_among_relapses",
                             "relapsed_after_single_antigen_cell_therapy"),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            removes_antigens=frozenset({"CD19"}), strata=frozenset({B})),
     Escape("B28", "CD20 lost", Taxon.IMMUNE_EVASION, Axis.IMMUNE_EFFECTOR, CERTAIN,
            E.DOG_OTHER_DISEASE,
@@ -258,6 +266,7 @@ ESCAPES = (
            "carried it, but nobody has counted how often a dog's do not.",
            sources=("PMID 9797079",),
            prevalence_keys=("cd45_negative_B_precursor", "cd45_negative_T_lineage"),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            removes_antigens=PAN_LEUKOCYTE),
     Escape("B31", "T-lineage antigens lost", Taxon.IMMUNE_EVASION, Axis.IMMUNE_EFFECTOR, CERTAIN,
            E.CLASS,
@@ -276,6 +285,7 @@ ESCAPES = (
            "holds natural killer cells off.",
            sources=("PMID 30380364", "PMID 30911134"),
            prevalence_keys=("class_two_down_after_graft",),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.CLASS_TWO_DOWN})),
     Escape("B39", "unshared tissue-type set deleted", Taxon.IMMUNE_EVASION, Axis.IMMUNE_EFFECTOR,
            PER_DIVISION, E.HUMAN_THIS_DISEASE,
@@ -302,6 +312,7 @@ ESCAPES = (
            "what it does there has not been tested.",
            sources=("PMID 30911134", "PMID 39224452"),
            prevalence_keys=("cd80_on_myeloid_blasts",),
+           prevalence_sense=PrevalenceSense.AS_GIVEN,
            confers=frozenset({Tag.T_CELL_INHIBITION})),
     Escape("B35", "natural killer cells held off by self", Taxon.IMMUNE_EVASION,
            Axis.IMMUNE_EFFECTOR, CERTAIN, E.HUMAN_THIS_DISEASE,
@@ -567,17 +578,152 @@ def reachable_mutation_sets(stratum: Stratum, burden: float, mode: str = "conser
     return tuple(out)
 
 
+# ---- the dog level, which is not the cell level ----------------------------------------------
+# A STANDING escape is a fact about the dog: its disease either carries the mechanism or it does
+# not, and the measured prevalence is a share of DOGS. A PER-DIVISION escape is a fact about a cell
+# within one dog, and its frequency comes from a mutation rate and a number of divisions. Charging
+# every dog with every standing mechanism at once confuses the two, and it produces a combination
+# that occurs in about one dog in twenty-five thousand -- the flat worst-case corner this project
+# has twice recorded as not being a state anything occupies. The first route table built that way
+# returned every site OPEN in every lineage for every programme, which is the signature of a corner
+# rather than of a disease.
+
+# Taxa that describe THE AGENT OR THE HOST'S HANDLING OF IT, not a trait of the dog's disease.
+# "Infused cells do not last", "the graft is not sustained" and "the drug given to protect the graft
+# holds the effector down" are properties the programme brings with it; they are charged in every
+# dog, correctly, and they are not dimensions of a dog type. Mixing them into the dog's own traits
+# inflated the type: the escape list bundles properties of the dog with properties of the agent,
+# which is the same shape as the effector audit's finding one level down.
+AGENT_PROPERTY_TAXA = (Taxon.EFFECTOR_FAILURE, Taxon.HOST_PHARMACOLOGY)
+
+
+def measured_prevalence(escape: Escape, get) -> Optional[float]:
+    """Share of DOGS whose disease carries this mechanism, from keys whose SENSE is declared, read
+    at the unflattering end. None where nothing has been measured."""
+    if escape.presence is PER_DIVISION or not escape.prevalence_keys:
+        return None
+    if escape.prevalence_sense is PrevalenceSense.AS_GIVEN:
+        return max(get(k) for k in escape.prevalence_keys)
+    if escape.prevalence_sense is PrevalenceSense.COMPLEMENT:
+        return 1.0 - min(get(k) for k in escape.prevalence_keys)
+    return None
+
+
+def class_prevalence(taxon: Taxon, get) -> float:
+    """The prevalence charged to a mechanism of this kind that nobody has counted, derived from the
+    measured prevalences of the SAME KIND of mechanism, at the highest of them.
+
+    This is the project's standing rule on unmeasured rates applied to the escape dimension: an
+    unmeasured prevalence swept to one is not neutral, it is maximal, and twenty of this line's
+    thirty-three standing escapes have no count behind them. Charging all twenty as present in
+    every dog is what made the first route table read every site open in every lineage for every
+    programme. Where the kind has no measurement either, the highest prevalence measured anywhere
+    in this disease is used, which is still the unflattering end of everything counted. Labelled a
+    class assumption, never a measurement."""
+    same = [p for e in ESCAPES
+            if e.taxon is taxon and (p := measured_prevalence(e, get)) is not None]
+    if same:
+        return max(same)
+    return max(p for e in ESCAPES if (p := measured_prevalence(e, get)) is not None)
+
+
+def dog_level_prevalence(escape: Escape, get) -> Optional[float]:
+    """Share of dogs whose disease carries this standing mechanism. None means CHARGED IN EVERY
+    DOG, which is now reserved for the mechanisms that are properties of the agent rather than of
+    the dog; every trait of the dog's own disease carries either a measurement or a class
+    assumption derived from measurements of its own kind."""
+    if escape.presence is PER_DIVISION:
+        return None
+    if escape.taxon in AGENT_PROPERTY_TAXA:
+        return None
+    p = measured_prevalence(escape, get)
+    return p if p is not None else class_prevalence(escape.taxon, get)
+
+
+def escape_costs(stratum: Stratum, burden: float, mode: str = "conservative") -> dict:
+    """What it COSTS a route to contain each escape, in minus-log share of dogs, so that the cost
+    of a route is additive and the commonest route is the cheapest one.
+
+    Three kinds of cost, and they are kept apart because they are three different quantities:
+      * a trait of the dog's disease pays -log(share of dogs carrying it), measured or class-assumed;
+      * a mechanism the TREATMENT brings with it (the infused cells not lasting, the graft not
+        holding, the drug given to protect the graft) pays nothing, because the programme brings it
+        to every dog;
+      * a mutation acquired during growth pays nothing if the clone is big enough to contain it and
+        is unavailable if it is not -- that is a share of CELLS inside one dog, a different
+        denominator from a share of dogs, so it is never multiplied into the same product.
+    """
+    get = _get(mode)
+    out = {}
+    for e in ESCAPES:
+        if stratum not in e.strata:
+            continue
+        if e.presence is PER_DIVISION:
+            out[e.key] = 0.0 if reachable((e,), burden, get) else math.inf
+            continue
+        p = dog_level_prevalence(e, get)
+        out[e.key] = 0.0 if p is None else (-math.log(p) if p > 0 else math.inf)
+    return out
+
+
+def dog_types(stratum: Stratum, mode: str = "conservative") -> tuple:
+    """Kept for the shape reports: the single commonest standing-escape set, which is every
+    mechanism charged to every dog plus nothing optional. The ROUTE SEARCH does not enumerate dog
+    types -- see `blood_routes.worst_occupiable_route`. Enumerating them was tried and abandoned
+    twice: charging every mechanism to every dog gave a corner that occurs in about one dog in six
+    hundred to fourteen hundred and made every site read open, and enumerating the sets above a
+    floor is 2^26 sets in this disease, which does not finish. The question a verdict needs is not
+    which sets occur but WHICH IS THE COMMONEST DOG IN WHICH A GIVEN PROGRAMME FAILS, and that is a
+    minimum-cost cover, solved exactly in the routes module."""
+    get = _get(mode)
+    always = tuple(e for e in standing(stratum) if dog_level_prevalence(e, get) is None)
+    return ((frozenset(always), 1.0),)
+
+
+def the_corner_that_is_excluded(stratum: Stratum, mode: str = "conservative") -> dict:
+    """The dog carrying every measured mechanism at once: reported, with how often it occurs, and
+    excluded. Reported rather than dropped silently, because the first route table on this line was
+    built on exactly this corner and returned every site open in every lineage."""
+    get = _get(mode)
+    optional = [(e, dog_level_prevalence(e, get)) for e in standing(stratum)]
+    optional = [(e, p) for e, p in optional if p is not None]
+    share = 1.0
+    for _e, p in optional:
+        share *= p
+    kept = dog_types(stratum, mode)
+    return {"mechanisms carrying a prevalence": len(optional),
+            "share of dogs carrying all of them": share,
+            "one dog in": (1.0 / share) if share else math.inf,
+            "floor": get("dog_type_floor"),
+            "excluded": share < get("dog_type_floor"),
+            "largest set kept": max(len(c) for c, _ in kept),
+            "its share of dogs": max(s for _, s in kept),
+            "charged unconditionally": len(standing(stratum)) - len(optional)}
+
+
 def maximal_routes(stratum: Stratum, burden: float, mode: str = "conservative") -> tuple:
-    """The routes a programme has to close: every standing escape together with each maximal
-    reachable set of mutations. A smaller route is defeated by fewer agents, so if the maximal
-    ones close, every route inside them closes."""
-    base = frozenset(standing(stratum))
+    """The routes a programme has to close: each occupiable dog type together with each maximal
+    reachable set of mutations inside it. A smaller route is defeated by fewer agents, so if the
+    maximal ones close, every route inside them closes."""
     routes = set()
-    for s in reachable_mutation_sets(stratum, burden, mode):
-        routes.update(_apply_exclusions(base | s))
+    for base, _share in dog_types(stratum, mode):
+        for s in reachable_mutation_sets(stratum, burden, mode):
+            routes.update(_apply_exclusions(base | s))
     blast = [r for r in routes if not any(r < other for other in routes)]
     blast.sort(key=lambda r: sorted(e.key for e in r))
     return tuple(blast) + second_population_routes(stratum)
+
+
+def routes_with_their_share(stratum: Stratum, burden: float, mode: str = "conservative") -> dict:
+    """Each route with the share of dogs its dog type represents, so an open route can be reported
+    with a weight of dogs rather than as a probability."""
+    out = {}
+    for base, share in dog_types(stratum, mode):
+        for s in reachable_mutation_sets(stratum, burden, mode):
+            for r in _apply_exclusions(base | s):
+                key = tuple(sorted(e.key for e in r))
+                out[key] = max(out.get(key, 0.0), share)
+    return out
 
 
 # ---- audits ----------------------------------------------------------------------------------

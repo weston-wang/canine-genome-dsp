@@ -554,6 +554,16 @@ convention("reference_body_mass_kg", 30, "kg",
 convention("chance_quantile", 0.90, "probability",
            "One-sided posterior quantile at which a counted proportion enters a verdict. A method "
            "parameter, the same one the other lines' chance-constrained programmes use.")
+convention(
+    "dog_type_floor", 0.01, "share of dogs",
+    "How common a combination of standing resistance mechanisms has to be before a programme is "
+    "required to close it. A standing escape is a fact about THE DOG -- its disease either carries "
+    "the mechanism or it does not -- and its measured prevalence is a share of DOGS, not a share of "
+    "cells within one dog. Charging every dog with every mechanism ever reported in this disease "
+    "produces a combination that occurs in about one dog in twenty-five thousand, which is the "
+    "flat worst-case corner this project has twice recorded as not being a state anything occupies. "
+    "One in a hundred is the floor used, it is stated here rather than buried, and it is swept.",
+    role=Role.METHOD)
 convention("reachable_at_expected_cells", 1, "cells",
            "A route is called reachable when the expected number of cells carrying every lesion "
            "in it is at least one.")
