@@ -272,3 +272,46 @@ def test_an_attenuating_route_is_not_reported_as_biting_nothing():
                    if not (e.breaks or e.breaks_links or e.antigen_specific_to)]
     assert len(attenuators) > 10
     assert not set(e.key for e in attenuators) & set(ag.routes_that_defeat_nothing(cl.opposes))
+
+
+# ---------------------------------------------------------------------------
+# One dog's growth rate, used on both sides.
+# ---------------------------------------------------------------------------
+
+def test_a_share_across_dogs_varies_the_growth_rate_between_dogs():
+    # One growth rate per model predicts that no dog is ever free of disease, because a share of dogs
+    # clearing can only come from variation BETWEEN dogs.
+    draws = cl.bar_draws_for(gr.Stage.II, np.random.default_rng(0), 4000)
+    assert draws.std() > 0.01
+    assert abs(float(np.median(draws)) - cl._bar_for(gr.Stage.II)) < 0.01
+
+
+def test_the_route_ledger_still_uses_one_bar_per_stage():
+    # The cached median is right there: a thousand cells comparing one quantity must not each draw it
+    # afresh and pass or fail on the noise.
+    a = cl._bar_for(gr.Stage.II)
+    b = cl._bar_for(gr.Stage.II)
+    assert a == b
+
+
+def test_a_time_ratio_kill_is_paired_with_the_bar_it_is_subtracted_from():
+    # k = g(1 - 1/T) against a bar of g gives net = -g/T, so the net must ALWAYS be negative. Drawing
+    # the two independently lets a fast tumour's drug be scored against a slow tumour's growth and the
+    # net comes out positive by chance.
+    rng = np.random.default_rng(0)
+    g = cl.bar_draws_for(gr.Stage.II, rng, 2000)
+    vaccine = ag.AGENT_BY_KEY["cspg4_electrovaccination"]
+    kill = cl.kill_at(vaccine, cl._site("gingiva_mandible"), _state(), rng, 2000, growth=g)
+    assert np.all(kill - g < 0.0), "a delay-derived kill can never exceed the growth it was derived from"
+
+
+def test_pairing_the_draw_changes_the_answer():
+    # Not a tidiness fix: unpaired draws put part of the space in a state no dog can be in.
+    rng = np.random.default_rng(3)
+    site = cl._site("gingiva_mandible")
+    g = cl.bar_draws_for(gr.Stage.II, rng, 4000)
+    vaccine = ag.AGENT_BY_KEY["cspg4_electrovaccination"]
+    paired = cl.kill_at(vaccine, site, _state(), np.random.default_rng(4), 4000, growth=g)
+    unpaired = cl.kill_at(vaccine, site, _state(), np.random.default_rng(4), 4000)
+    assert float(np.mean(unpaired - g > 0.0)) > 0.0, "unpaired draws make some tumours shrink"
+    assert float(np.mean(paired - g > 0.0)) == 0.0

@@ -505,8 +505,27 @@ def the_vaccine_is_the_sharpest_case() -> dict[str, object]:
     }
 
 
+def _growth(rng, n: int, stage, growth):
+    """The dog's growth rate: THE CALLER'S DRAW IF IT HAS ONE, otherwise a fresh draw.
+
+    THE PAIRED-DRAW RULE, and here it is load-bearing rather than tidy. A kill derived as
+    k = g(1 - 1/T) is subtracted from a bar that IS g, so the net is -g/T: always negative and
+    proportional to the dog's own growth rate. Draw the two independently and a fast-growing tumour
+    can be scored against a slow-growing one, which makes the net come out positive by chance in part
+    of the space -- a tumour appearing to shrink because two numbers that are the same number were
+    drawn twice. The same artefact has been caught twice already on this line, in the growth ceiling
+    and in the detection threshold, which is why the parameter exists rather than being documented."""
+    if growth is not None:
+        return np.asarray(growth, dtype=float)
+    if stage is None:
+        return gr.pooled_growth_draws(rng, n)
+    return gr.pooled_growth_draws(rng, n) * gr.bar_for_stage(stage, n=1000)[
+        "scale_against_the_pooled_bar"]
+
+
 def kill_from_time_ratio(rng: np.random.Generator, n: int, ratio: np.ndarray | float,
-                         stage: gr.Stage | None = None) -> np.ndarray:
+                         stage: gr.Stage | None = None,
+                         growth: "np.ndarray | None" = None) -> np.ndarray:
     """THE RATE READING of a measured time ratio, and a CEILING rather than an estimate.
 
     If a tumour grows at g and a treatment kills continuously at k < g, the net rate is g - k and the
@@ -526,8 +545,7 @@ def kill_from_time_ratio(rng: np.random.Generator, n: int, ratio: np.ndarray | f
     ratio = np.asarray(ratio, dtype=float)
     if np.any(ratio < 1.0):
         raise AgentError("a time ratio below 1 is a treatment that shortens time to progression")
-    g = (gr.pooled_growth_draws(rng, n) if stage is None
-         else gr.pooled_growth_draws(rng, n) * gr.bar_for_stage(stage, n=1000)["scale_against_the_pooled_bar"])
+    g = _growth(rng, n, stage, growth)
     return g * (1.0 - 1.0 / ratio)
 
 
@@ -554,7 +572,8 @@ def log_kill_from_a_complete_response(rng: np.random.Generator, n: int) -> np.nd
 
 def kill_from_a_delay(rng: np.random.Generator, n: int, ratio: np.ndarray | float,
                       observed_interval_days: float, horizon_days: float,
-                      stage: gr.Stage | None = None) -> np.ndarray:
+                      stage: gr.Stage | None = None,
+                      growth: "np.ndarray | None" = None) -> np.ndarray:
     """THE SHIFT READING: the same measurement read as a fixed postponement, which is the
     conservative half of the conversion and the half a finite course supports.
 
@@ -575,8 +594,7 @@ def kill_from_a_delay(rng: np.random.Generator, n: int, ratio: np.ndarray | floa
         raise AgentError("a time ratio below 1 is a treatment that shortens time to progression")
     if horizon_days <= 0 or observed_interval_days <= 0:
         raise AgentError("a horizon and an observed interval must both be positive")
-    g = (gr.pooled_growth_draws(rng, n) if stage is None
-         else gr.pooled_growth_draws(rng, n) * gr.bar_for_stage(stage, n=1000)["scale_against_the_pooled_bar"])
+    g = _growth(rng, n, stage, growth)
     return g * (ratio - 1.0) * observed_interval_days / horizon_days
 
 
@@ -590,8 +608,8 @@ def sustained_kill_is_admissible(agent: "Agent", horizon_days: float) -> bool:
 
 def conservative_kill_from_time_ratio(rng: np.random.Generator, n: int,
                                       ratio: np.ndarray | float, observed_interval_days: float,
-                                      horizon_days: float, stage: gr.Stage | None = None
-                                      ) -> np.ndarray:
+                                      horizon_days: float, stage: gr.Stage | None = None,
+                                      growth: "np.ndarray | None" = None) -> np.ndarray:
     """The lower of the two readings, draw by draw.
 
     NEITHER READING IS UNIFORMLY LOWER, and pretending otherwise would be the same error in the other
@@ -602,8 +620,12 @@ def conservative_kill_from_time_ratio(rng: np.random.Generator, n: int,
     conservative one only inside the first eleven months. The minimum is taken rather than one of them
     being chosen, because the choice is a modelling decision with a margin attached.
     """
-    rate = kill_from_time_ratio(rng, n, ratio, stage=stage)
-    shift = kill_from_a_delay(rng, n, ratio, observed_interval_days, horizon_days, stage=stage)
+    # ONE growth draw feeds both readings and is handed back out to the caller's bar, so the net is
+    # the same dog's kill against the same dog's growth. See `_growth`.
+    g = _growth(rng, n, stage, growth)
+    rate = kill_from_time_ratio(rng, n, ratio, stage=stage, growth=g)
+    shift = kill_from_a_delay(rng, n, ratio, observed_interval_days, horizon_days, stage=stage,
+                              growth=g)
     return np.minimum(rate, shift)
 
 
@@ -1296,8 +1318,17 @@ _AGENTS: tuple[Agent, ...] = (
           targets_antigen="CSPG4",
           measured_at=MeasuredAt.LOCOREGIONAL_AFTER_EXCISION,
           readout=Readout.DISEASE_FREE,
-          time_ratio=CSPG4_VACCINE_TIME_RATIO, charged_as="electrochemotherapy",
+          time_ratio=CSPG4_VACCINE_TIME_RATIO, charged_as="",
           sources=("27146852", "24874834", "35580930", "40059815", "34392602", "40786979"),
+          # THE PROXY WAS MIS-AIMED AND IS REMOVED, 2026-12-31. This vaccine was charged under
+          # ELECTROCHEMOTHERAPY's entry, whose mucosal rate is the severe local reaction of an
+          # INTRATUMORAL ABLATION of an oral lesion. This vaccine is injected INTRAMUSCULARLY and
+          # electroporated there, and its own trials report no clinically relevant local effect in 94
+          # dogs. Charging an intramuscular injection an oral ablation's necrosis rate is wrong even
+          # though it is wrong in the conservative direction, and it was double-charging besides,
+          # since the vaccine now carries its own entry. Found by this line's own closing search,
+          # whose free-organ screen resolved the proxy and read the mucosa at 1.202 of budget when
+          # the gate itself reads 0.554.
           note="About twenty-five anaesthetic episodes over two years on the published schedules, "
                "which is the largest procedural count in the catalogue and is charged as such. "
                "Supplies ANTIGEN_PRESENT only for tumours that express CSPG4."),

@@ -811,3 +811,22 @@ def no_reported_programme_rests_on_an_unpriced_agent(
             f"charged no harm at all: {inside}. Absent is not zero. Either price them or report the "
             f"programme as unscored")
     return inside
+
+
+def no_agent_is_charged_twice() -> tuple[str, ...]:
+    """Raise if an agent has its own charge AND a proxy pointing at a DIFFERENT agent's entry.
+
+    A self-pointing `charged_as` is harmless -- it names the agent's own entry. A proxy pointing
+    elsewhere while the agent also has its own entry charges it twice wherever the proxy is resolved,
+    and the two paths disagree silently: this line's gate read the mucosa at 0.554 while its own
+    free-organ screen read 1.202, because one path resolved the proxy and the other did not."""
+    from .oral_agents import AGENT_BY_KEY, all_agents
+    own = {c.agent_key: c.agent for c in CHARGES if c.agent_key}
+    doubled = tuple(
+        a.key for a in all_agents()
+        if a.key in own and a.charged_as and a.charged_as != own[a.key])
+    if doubled:
+        raise ToxicityError(
+            f"these agents carry their own charge and a proxy at another agent's entry, so they are "
+            f"charged twice wherever the proxy is resolved: {doubled}")
+    return doubled

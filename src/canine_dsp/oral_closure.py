@@ -116,7 +116,8 @@ def access_at(agent: ag.Agent, site: st.Site, rng, n: int):
     return best
 
 
-def kill_at(agent: ag.Agent, site: st.Site, state: State, rng, n: int):
+def kill_at(agent: ag.Agent, site: st.Site, state: State, rng, n: int,
+            growth: "np.ndarray | None" = None):
     """The agent's kill rate delivered at this site, in per-day units, as draws.
 
     Four multipliers, each of which can be zero, and each for a different reason:
@@ -134,7 +135,7 @@ def kill_at(agent: ag.Agent, site: st.Site, state: State, rng, n: int):
         ratio = agent.time_ratio.draw(rng, n)
         observed = agent.dosing_days or 232.0
         kill = ag.conservative_kill_from_time_ratio(
-            rng, n, ratio, observed_interval_days=observed,
+            rng, n, ratio, growth=growth, observed_interval_days=observed,
             horizon_days=state.horizon_days, stage=state.stage)
     else:
         kill = agent.kill_per_day.draw(rng, n)
@@ -249,6 +250,27 @@ def _bar_for(stage: gr.Stage) -> float:
     if stage not in _BAR_CACHE:
         _BAR_CACHE[stage] = float(gr.bar_for_stage(stage, n=20000)["median_per_day"])
     return _BAR_CACHE[stage]
+
+
+_SCALE_CACHE: dict[gr.Stage, float] = {}
+
+
+def bar_draws_for(stage: gr.Stage, rng, n: int) -> "np.ndarray":
+    """A growth rate PER DOG at this stage, for any share that is a share ACROSS DOGS.
+
+    THE DISTINCTION THE CACHE ABOVE DOES NOT MAKE, and getting it wrong is a named defect on another
+    line of this project: ONE BURDEN AND ONE GROWTH RATE PER DOG PREDICTS THAT NO DOG IS EVER FREE OF
+    DISEASE, because a share of dogs clearing can only come from variation BETWEEN dogs. The cached
+    median is right for the route ledger, where a thousand cells comparing one quantity should not
+    each draw it afresh and pass or fail on the noise. It is WRONG for the clearing share, which asks
+    what fraction of dogs run out of cells -- a question that has no answer at a single growth rate.
+    This line drew the burden per dog and the agents' effects per dog and then held the growth rate
+    fixed at its median, so one of the three sources of between-dog variation was missing, and it is
+    the one another line measured as carrying most of the variance.
+    """
+    if stage not in _SCALE_CACHE:
+        _SCALE_CACHE[stage] = float(gr.bar_for_stage(stage, n=20000)["scale_against_the_pooled_bar"])
+    return gr.pooled_growth_draws(rng, n) * _SCALE_CACHE[stage]
 
 
 @dataclass(frozen=True)
@@ -534,7 +556,7 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
     """
     site = _site(site_key)
     log10_cells = np.log10(np.maximum(burden_at(site, rng, n), 1.0))
-    bar = _bar_for(state.stage)
+    bar = bar_draws_for(state.stage, rng, n)   # PER DOG, see bar_draws_for
 
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
@@ -567,7 +589,10 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
         a = ag.AGENT_BY_KEY[key]
         if a.total_log10_kill is not None:
             continue
-        continuous = continuous + kill_at(a, site, state, rng, n)
+        # THE SAME DOG'S GROWTH on both sides: an agent whose kill is derived from a time ratio is
+        # k = g(1 - 1/T), so handing it a different g than the bar it is subtracted from compares one
+        # dog's drug with another dog's tumour.
+        continuous = continuous + kill_at(a, site, state, rng, n, growth=bar)
 
     net_per_day = continuous - bar
     # SIGN: net_per_day is KILL MINUS GROWTH, so a positive net shrinks the burden and a negative
@@ -604,6 +629,7 @@ def below_detection_at(site_key: str, agent_keys: tuple[str, ...], state: State,
     site = _site(site_key)
     cells, threshold, diameter = burden_and_threshold(site, rng, n)
     log10_cells = np.log10(np.maximum(cells, 1.0))
+    bar2 = bar_draws_for(state.stage, rng, n)   # PER DOG, and shared with every agent's kill
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
         if not a.reaches(site.compartment):
@@ -633,8 +659,8 @@ def below_detection_at(site_key: str, agent_keys: tuple[str, ...], state: State,
     for key in agent_keys:
         a = ag.AGENT_BY_KEY[key]
         if a.total_log10_kill is None:
-            continuous = continuous + kill_at(a, site, state, rng, n)
-    net = continuous - _bar_for(state.stage)
+            continuous = continuous + kill_at(a, site, state, rng, n, growth=bar2)
+    net = continuous - bar2
     log10_cells = log10_cells - net * min(day, DOSING_WINDOW_DAYS) / np.log(10.0)
     return float(np.mean(log10_cells < np.log10(np.maximum(threshold, 1.0))))
 
