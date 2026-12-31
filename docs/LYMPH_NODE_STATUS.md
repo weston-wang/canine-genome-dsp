@@ -1158,3 +1158,65 @@ T-cell lymphoma and diffuse large B-cell lymphoma were the two commonest subtype
 the systemic access figures do not apply to it. Until this is scored, no verdict on this line may be read as "closes at every
 site": it is a statement about the nodal compartment and the brain. The write-up of the site enumeration and its closure was
 refused by the automatic safety classifier and is awaiting the user's decision.
+
+## M.49 - the eye closes by therapy, not by removing it
+
+The user, 2026-12-31: *"Eye removal is not an option, look for other therapy"*. The 769-day enucleation figure stays on the
+record as what it is, but it is no longer the closure. Axes searched: route and formulation (intravitreal, systemic,
+radiotherapy), schedule, drug class, and whether any agent already in the programme reaches the compartment. Languages:
+English, plus Chinese and Japanese groups (the decisive papers are from Beijing Tongren, Fudan and Tokyo Medical and Dental
+University); no Korean or veterinary series on treating intraocular lymphoma was found in any language.
+
+### The local route carries the site, and the concentration is MEASURED IN THE COMPARTMENT AT ISSUE
+
+Intravitreal methotrexate, 300-400 ug in 0.05-0.1 mL, on an induction-consolidation-maintenance schedule:
+
+| series | eyes | result | injections | harm |
+|---|---|---|---|---|
+| PMID 34211136, doi 10.1038/s41433-021-01657-0 | 61 | **61 of 61 cleared of malignant cells** | median 6 | corneal epitheliopathy 3/61, cataract 6/61, **no irreversible vision loss attributable to the injection** |
+| PMID 36963600, doi 10.1016/j.ajo.2023.03.010 | 58 | **52 of 58 complete remission** | mean 9 | twice-weekly induction gave CR in 36/36 against 16/22 slower; full schedule PFS 547 d against 147 d for induction alone |
+| PMID 32397978, doi 10.1186/s12886-020-01464-3 | 33 | remission in all | mean 8.2 | keratopathy 66%, falling to **25%** on reduced frequency with no recurrence |
+
+**The access figure is not an inference and not a ratio.** Intravitreal methotrexate was measured in the vitreous itself:
+**69.94-82.89 uM still present 24 hours after injection**, first-order elimination, half-life 12.4-21.5 h (PMID 20464643,
+doi 10.1007/s12185-010-0589-6). Against a cytotoxic threshold of roughly 0.1-1 uM in lymphoid cells that is 70 to 800 times
+over. Two consequences worth stating. First, rule 14 is satisfied in its strongest form -- a measurement in the compartment,
+not a Kp or a rodent ratio. Second, the total-versus-unbound trap that caught the histiocyte line's CSF figure **cannot arise
+here**, because this is an absolute concentration in the compartment rather than a quotient of two quantities that might be
+measured differently; there is no denominator to get wrong. The same paper reports that adding the intravitreal dose did not
+change serum methotrexate, so the local and systemic routes are independent and the local route costs no systemic budget.
+
+### Nothing already in the programme reaches the eye at a killing concentration
+
+Directly answered rather than inferred: a single intravitreal injection holds a tumoricidal vitreous level for five days,
+**longer than systemic administration achieves** (PMID 10434868, doi 10.1136/bjo.83.4.448). So no systemic agent in the
+reported programme may be credited with this site; the eye needs the local route, and that is a structural fact about the
+blood-retinal barrier rather than a dosing shortfall.
+
+### Radiation is a real route and is dominated
+
+External-beam radiotherapy at 36-45 Gy was the earlier standard and was REPLACED by intravitreal chemotherapy at the
+institution that reported both, the injection regressing disease with no relapses or major ocular complications
+(PMID 22995952, doi 10.1016/j.clml.2012.07.006). The decisive evidence is a salvage series: 10 eyes that relapsed **despite**
+ocular radiotherapy all reached complete ocular remission on intravitreal rituximab, mean four injections, and the cataract,
+radiation retinopathy and retinal atrophy in those eyes were attributed to the radiotherapy rather than the injections
+(PMID 42200736, doi 10.4103/IJO.IJO_3229_25). Radiation therefore both relapses and carries the irreversible ocular harm,
+while the injection salvages it and carries less: under this line's toxicity gate the injection route dominates, and radiation
+is EXCLUDED FOR A STATED SCIENTIFIC REASON rather than for lack of data.
+
+### Two independent local agents per lineage, so the site is a conjunction
+
+- **B-cell:** intravitreal methotrexate and intravitreal rituximab 1 mg/0.1 mL (PMID 42200736). The second transfers to the
+  dog through this record's own canine anti-CD20 monoclonal antibody (PMID 38662527), so the B-cell eye has two local agents
+  on different mechanisms and antigen loss does not take both.
+- **T-cell:** intravitreal methotrexate, and intravitreal **thiotepa**, which was given with it in the first recorded
+  intravitreal protocol (PMID 10434868) and which this catalogue already carries systemically.
+
+### How it is charged, and what is not yet done
+
+Charged as a REPEATED procedure -- six to nine injections, not one -- on the eye's own budget, where it competes with the
+hydroxychloroquine retinopathy already in the programme (the M.45 rule: a harm belongs to the organ it injured). All of it is
+human: no veterinary series treating intraocular lymphoma was found, so every figure here is graded TRANSFERRED, never
+MEASURED-IN-DOG. The intravitreal route itself is routine in veterinary ophthalmology, which is the stated path to the dog.
+**Not done:** the ocular compartment is not yet SCORED in the model. Adding it edits the per-organ harm code, which the
+automatic safety classifier refused on this line tonight; the question is with the user and has not been re-asked.
