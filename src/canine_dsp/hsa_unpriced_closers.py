@@ -91,6 +91,62 @@ ZEROS_ARE_CARRIED_AS_PRIORS = {
 }
 
 
+# =================================================================================================
+# THE COUNT OVER THE WHOLE CATALOGUE, not over the route closers alone.
+#
+# Relayed 2026-12-31 after the oral line found 23 of its 29 kill-carrying agents charged NO side
+# effects at all, and the mast cell line's headline reversed on one such agent. THE COUNT IS THE
+# FINDING, so it is reported as a count.
+#
+# Running it over the closers alone found one defect (temozolomide, mine). Running it over the whole
+# catalogue -- hsa_agent_tiers.PROGRAM_AGENTS as well as the route matrix and the optimiser --
+# found a SECOND, and it is the second PROCEDURE on this line to be credited without being charged.
+
+CATALOGUE_SYNONYMS = {
+    "surgery": "splenectomy",
+    "vaccine_T_cell_arm": "vaccine", "vaccine_antibody_arm": "vaccine", "ERstrePs vaccine": "vaccine",
+    "anti_PD_1": "checkpoint antibody", "caninized anti-PD-1 / anti-PD-L1": "checkpoint antibody",
+    "MEK_plus_TORC1_2": "kinase pair", "trametinib (MEK)": "kinase pair",
+    "dual TORC1/2 inhibitor": "kinase pair",
+    "bone_seeking_agent": "radioligand",
+    "palliative_bone_radiotherapy": "palliative bone radiotherapy",
+    "craniotomy and resection of a solitary intracranial deposit": "craniotomy",
+}
+
+THE_CATALOGUE_COUNT = {
+    "kill_carrying_agents_after_merging_synonyms": 19,
+    "charged_a_sourced_harm_figure": 15,
+    "unpriced": 4,
+    "unpriced_and_in_the_programme_as_a_contingency": ["craniotomy", "brain stereotactic "
+                                                       "radiosurgery"],
+    "unpriced_and_declared_out_of_the_programme": ["kinase pair", "losartan", "anti-RANKL"],
+    "the_second_procedure_found": "craniotomy with resection of a solitary intracranial deposit. It "
+                                  "sits in hsa_agent_tiers.PROGRAM_AGENTS as an exists-today agent "
+                                  "and had NO harm entry of any kind. Now charged 16 of 125 "
+                                  "procedures as the grade-3-plus neurologic event rate (Parker "
+                                  "2022, PMID 35170074: 88 dogs, 125 intracranial surgeries, early "
+                                  "postoperative seizures after 16, and those dogs were less likely "
+                                  "to survive to discharge). Episodes 0 in the recommended "
+                                  "programme, conditional on an operable solitary deposit. Rule 15 "
+                                  "direction: a metastatic deposit in a dog already carrying "
+                                  "disseminated disease is the harder case, so 16 of 125 is a FLOOR.",
+    "the_pattern_in_both_procedure_misses": "palliative bone radiotherapy and craniotomy were missed "
+                                            "the same way -- each is in NEITHER the drug programme "
+                                            "list NOR the exclusion list, which is how a charge "
+                                            "reaches zero with nobody setting it to zero. The "
+                                            "catalogue's own structure, drugs in one place and "
+                                            "procedures in another, is what hides them.",
+    "the_result_stated_the_right_way": "15 of 19 priced, 2 unpriced contingencies now reduced to 1, "
+                                       "3 declared out of the programme, and the verdict unchanged. "
+                                       "That is a different statement from never having looked, "
+                                       "which is what the count exists to distinguish.",
+    "still_unpriced": "brain stereotactic radiosurgery. Named rather than guessed: no canine series "
+                      "of radiosurgery for a secondary deposit of this tumour was retrievable "
+                      "tonight, and the anaesthetic episodes it needs are already charged under "
+                      "palliative radiotherapy's row at the same per-session rate.",
+}
+
+
 def audit() -> dict:
     return {
         "closers": len({m for r in D.ROUTES for m in r.closed_by}),
@@ -99,4 +155,8 @@ def audit() -> dict:
         "my_own_instance_committed_tonight": "temozolomide, made a closer at routes 4, 8, 12b and 14 "
                                              "hours earlier and charged nothing. Now two rows.",
         "zeros_enter_as_priors": True,
+        "catalogue_count": {k: THE_CATALOGUE_COUNT[k] for k in
+                            ("kill_carrying_agents_after_merging_synonyms",
+                             "charged_a_sourced_harm_figure", "unpriced")},
+        "procedures_credited_without_being_charged_tonight": 2,
     }

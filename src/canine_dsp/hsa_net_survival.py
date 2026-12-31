@@ -127,6 +127,29 @@ DEATH_RISKS = (
                  "posterior on 1 of 106 is the smallest defensible non-zero rate. CLASS "
                  "ASSUMPTION.",
      "cohort_gap": "humans, prostate cancer, a different carrier. Transferred."},
+    # ADDED 2026-12-31, from the unpriced-harm COUNT over the whole catalogue rather than over the
+    # route closers alone. Craniotomy with resection of a solitary intracranial deposit sits in
+    # hsa_agent_tiers.PROGRAM_AGENTS as an exists-today agent and had NO harm entry of any kind --
+    # the second procedure on this line to be credited without being charged, after palliative bone
+    # radiotherapy earlier tonight. Both were missed the same way: they are in neither the drug
+    # programme list nor the exclusion list.
+    {"agent": "craniotomy with resection of a solitary intracranial deposit "
+              "(conditional, NOT in the programme)",
+     "kind": "session", "episodes": 0,
+     "deaths": None, "n": None,
+     "class_anchor": (16, 125),
+     "conditional_on": "an operable solitary intracranial deposit, which is a minority of the "
+                       "minority with brain disease. Episodes 0 in the recommended programme.",
+     "citation": "Parker 2022, PMID 35170074, 10.1111/jvim.16391: 88 dogs, 125 intracranial "
+                 "surgeries for rostrotentorial brain tumours; early postoperative seizures after "
+                 "16 of 125 procedures (12.8%, 95% CI 7-19%), and the affected dogs were LESS "
+                 "LIKELY TO SURVIVE TO DISCHARGE (p = 0.01). The 16 of 125 is charged as the "
+                 "grade-3-plus neurologic event rate per procedure; the mortality is reported in "
+                 "that paper only as a direction, so no death rate is taken from it. CLASS "
+                 "ASSUMPTION for the death term, measurement for the event term.",
+     "cohort_gap": "rostrotentorial brain tumours of mixed type rather than a secondary deposit of "
+                   "this tumour. Rule 15 direction: a metastatic deposit in a dog already carrying "
+                   "disseminated disease is the harder case, so 16 of 125 is a FLOOR."},
 )
 
 

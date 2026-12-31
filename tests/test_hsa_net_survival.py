@@ -9,11 +9,16 @@ from canine_dsp import hsa_net_survival as ns
 def test_every_death_risk_has_its_own_denominator_and_its_own_cohort_gap():
     for r in ns.DEATH_RISKS:
         assert r["citation"] and r["cohort_gap"]
-        assert (r["n"] > 0) or ("class_anchor" in r), r["agent"]
+        assert ((r["n"] or 0) > 0) or ("class_anchor" in r), r["agent"]
         assert r["kind"] in ("course", "session")
 
 
 def test_the_agents_with_no_dog_exposure_carry_a_number_not_an_unknown():
+    # 2026-12-31, later: a FOURTH joined, craniotomy with resection of a solitary intracranial
+    # deposit, found by running the unpriced-harm check as a COUNT over the whole catalogue rather
+    # than over the route closers alone. It is the SECOND PROCEDURE to be credited without being
+    # charged, and both were missed the same way: in neither the drug programme list nor the
+    # exclusion list.
     # 2026-12-31: was two. A third joined when palliative bone radiotherapy was given the harm row
     # it never had -- it is a credited closer of route 16 at bone and was in neither the programme
     # list nor the exclusion list, so its charge was zero without anyone setting it to zero. The

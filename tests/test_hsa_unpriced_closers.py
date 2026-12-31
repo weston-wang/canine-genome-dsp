@@ -55,3 +55,35 @@ def test_a_planted_unpriced_closer_is_caught():
         assert "planted_agent" in U.NOT_IN_THE_PROGRAMME
     finally:
         U.NOT_IN_THE_PROGRAMME.pop("planted_agent")
+
+
+def test_the_count_over_the_whole_catalogue_is_reported_as_a_count():
+    """The count IS the finding (the oral line: 23 of 29 agents charged nothing at all)."""
+    c = U.THE_CATALOGUE_COUNT
+    assert c["kill_carrying_agents_after_merging_synonyms"] == 19
+    assert c["charged_a_sourced_harm_figure"] + c["unpriced"] == 19
+    assert U.audit()["catalogue_count"]["unpriced"] == 4
+
+
+def test_the_second_procedure_credited_without_being_charged_is_now_charged():
+    from canine_dsp import hsa_net_survival as N
+    rows = [r for r in N.DEATH_RISKS if r["agent"].startswith("craniotomy")]
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["class_anchor"] == (16, 125)
+    assert "35170074" in r["citation"]
+    assert r["episodes"] == 0 and r["kind"] == "session"
+    assert "FLOOR" in r["cohort_gap"]
+
+
+def test_both_procedure_misses_share_one_cause():
+    c = U.THE_CATALOGUE_COUNT
+    assert "NEITHER the drug programme list NOR the exclusion list" in \
+        c["the_pattern_in_both_procedure_misses"]
+    assert U.audit()["procedures_credited_without_being_charged_tonight"] == 2
+
+
+def test_the_result_is_stated_as_priced_and_passing_not_as_never_looked():
+    c = U.THE_CATALOGUE_COUNT
+    assert "different statement from never having looked" in c["the_result_stated_the_right_way"]
+    assert c["still_unpriced"].startswith("brain stereotactic radiosurgery")

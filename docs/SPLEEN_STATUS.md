@@ -4620,3 +4620,54 @@ which does not stop when a course stops. A programme built only of rates must ou
 enough to cover the whole burden inside a budget that forces it to stop. It is not that one disease is
 more tractable; **it is that one of them has an operation.** Where no non-rate effect exists, look for
 one — a resection, an ablation, a compartment deletion — before looking for a stronger drug.
+
+### One unknown entering the arithmetic from both ends
+
+Module `hsa_one_unknown_both_ends`. The burden after splenectomy is inside the growth bar's
+derivation, `g = (log_death − log_left)·ln10/days`, **and** is the burden the 8.08-log requirement
+starts from. **Already swept jointly, by construction rather than by design** — `draw()` produces one
+`log_left` array and both expressions read it — so what was missing is the statement of the coupling,
+now measured: **corr(log_left, g) = −0.794**, a sign forced by the algebra, since a larger residual
+means the tumour covered fewer logs in the same survival window.
+
+**The two effects very nearly cancel.** Permuting g against `log_left`, which is the fault's own
+shape, moves the ten-year figure from 0.652 to 0.652. Across the residual's terciles it runs 0.734
+(smallest residual, fastest growth) to 0.557.
+
+**The consequence is worth more than the check: the residual stratum and the growth stratum are the
+same axis, 79% correlated, not two.** Reporting both as separate sources of uncertainty would
+double-count the one quantity behind them. The ten-year result has **three** axes — persistence,
+attribution, and one burden/growth axis — not four. This was easy to get wrong, having added the
+growth stratum as an axis a few hours earlier.
+
+**Two derivations of one quantity, checked for all four:** the oral chemotherapy's arrest has two
+(0.663 and 0.517) that *are* the stated 0.52–0.66 range, with the value in use at the midpoint, not
+the top; the block has two that agree within 4%; the activator's two **disagree by 37%** and that is
+already recorded as a fault rather than a range; the epigenetic inhibitor has only one and **it sat on
+its own bound**, which is precisely the fragility described, found and corrected earlier.
+
+### The unpriced-harm check run as a count over the whole catalogue
+
+**The count is the finding.** Over the route closers alone it found one defect, mine. Over the whole
+catalogue — `hsa_agent_tiers.PROGRAM_AGENTS` as well as the route matrix and the optimiser — it found
+a second, and **it is the second procedure on this line to be credited without being charged.**
+
+**19 kill-carrying agents after merging synonyms, 15 charged a sourced harm figure, 4 unpriced:** two
+contingencies (craniotomy, brain stereotactic radiosurgery) and three declared out of the programme
+(kinase pair, losartan, anti-RANKL).
+
+Craniotomy with resection of a solitary intracranial deposit is now charged **16 of 125 procedures**
+as the grade-3-plus neurologic event rate — 88 dogs, 125 intracranial surgeries, early postoperative
+seizures after 16 (12.8%, 95% CI 7–19%), and those dogs were **less likely to survive to discharge**
+(Parker 2022, PMID 35170074). Episodes 0 in the recommended programme. Rule 15 direction: a metastatic
+deposit in a dog already carrying disseminated disease is the harder case, so 16 of 125 is a **floor**.
+Brain stereotactic radiosurgery stays unpriced and is named rather than guessed: no canine series for
+a secondary deposit of this tumour was retrievable, and its anaesthetic episodes are already charged
+at the same per-session rate under palliative radiotherapy.
+
+**Both procedure misses share one cause:** each is in neither the drug programme list nor the
+exclusion list, which is how a charge reaches zero with nobody setting it to zero. The catalogue's own
+structure — drugs in one place, procedures in another — is what hides them.
+
+**15 of 19 priced and the verdict unchanged is a different statement from never having looked**, which
+is what the count exists to distinguish.
