@@ -28,6 +28,18 @@ share of that prior in which each row closes, with the dominant unknown named. A
 the model as it stands today, which is why this cannot make anything look worse: it adds a term
 that was previously zero.
 
+WHY A MULTIPLIER IS THE RIGHT TREATMENT HERE, AND WHERE IT WOULD BE WRONG. A reader of the cross-line
+rule will ask, so it is stated: where a kill term is ALREADY NORMALISED BY GROWTH -- kappa = k/g, with
+d(lnN)/dt = g(1 - sum kappa) -- a kill and an arrest give the same kappa through the survival
+identity and there is nothing to correct. This line's bar is an ABSOLUTE burden rate, not a
+normalised one, so the two terms really are different and the multiplier treatment applies.
+WHAT HOLDS IN BOTH FORMS IS THE CEILING: an arrest is bounded by one, so any estimate whose evidence
+is a LENGTHENED SURVIVAL TIME is capped at the whole growth rate however much drug is given, and no
+number of such agents sums past it. On this line no credited kill is of that kind -- see
+log_kill.UNCAPPED_ESTIMATORS -- and the one capped estimate is the regrowth-derived cross-check.
+Lisavanbulin's 44% reduction classified as stable disease is exactly that kind of evidence, which is
+another reason it is recorded here and not credited.
+
 AND IT CANNOT TOUCH THE CLEARANCE QUESTION, which is the honest half. Lowering the bar raises every
 margin and so shortens every time-to-clear, but a tumour whose growth is multiplied toward zero is
 not a tumour being removed. The log requirement is unchanged and the agent contributes nothing to

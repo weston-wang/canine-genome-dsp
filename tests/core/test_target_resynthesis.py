@@ -250,3 +250,20 @@ def test_no_route_is_closed_by_an_agent_whose_mechanism_the_escape_disables():
             assert not a.antigen_directed
         if a.reaches(next(e for e in cat.ESCAPES if "persister" in e.name)):
             assert not a.division_gated
+
+
+def test_the_net_survival_gate_is_scored_at_every_horizon_and_the_earliest_binds():
+    """From the blood line: a treatment death is paid on day one while benefit accrues over months,
+    so a gate read at a single late horizon is not testing what kills these programmes."""
+    from canine_dsp.core import marrow_rescue as mrr
+
+    r = mrr.does_the_gate_still_pass()
+    horizons = r["by_horizon"]
+    assert len(horizons) == 5, "every point on the curve, not a point"
+    nets = [horizons[h]["net_with_it"] for h in
+            ("30 days", "60 days", "90 days", "180 days", "365 days")]
+    assert nets == sorted(nets), "the net gain must grow with the horizon"
+    assert min(nets) == nets[0], "the earliest horizon binds, which is the whole point"
+    assert nets[0] > 0, (
+        "with total body irradiation and a graft charged, the gate must still pass at day 30 or it "
+        "fails the way the blood and spleen lines' programmes did")

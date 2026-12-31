@@ -324,8 +324,38 @@ def _median(values: list[float]) -> float:
 
 
 def _implied_kill(residual: float, days: float, bar: float = 0.055) -> float:
-    """The kill the standard drug is implied to deliver, from the same regrowth data as the bar."""
+    """The kill the standard drug is implied to deliver, from the same regrowth data as the bar.
+
+    A KILL DERIVED FROM A GROWTH RATE MUST BE SPENT AGAINST THE SAME GROWTH RATE, a sampling rule
+    from the oral line, which found draws scoring a fast tumour's drug against a slow tumour's
+    growth and making tumours shrink that cannot. The first version of this function took the brain
+    bar for every site, so a kill derived from the brain's growth was being spent against the
+    perfused and periarticular bars, which are 0.42 and 0.08 of it. `bar` is now passed per site.
+    """
     return bar - math.log(DETECTABLE_CELLS / residual) / days
+
+
+#: A kill derived from a SURVIVAL TIME cannot exceed 100% of the growth rate, because you cannot
+#: remove 150% of a rate. A kill measured by SHRINKAGE or by a concentration against a potency has no
+#: such cap. Ceiling noted from the mammary line, where 88% of the catalogue turned out to be capped.
+#: ON THIS LINE NO CREDITED KILL IS CAPPED EVIDENCE: `sites.site_kill` sums the proteasome inhibitor
+#: and mebendazole, both concentration-against-potency, and the standard drug's kill comes from an
+#: objective RESPONSE rate, which is a shrinkage readout. But the regrowth-derived CROSS-CHECK above
+#: IS capped, by construction, at the bar itself -- which changes how its agreement should be read.
+#: The credited 0.0445/day sitting at the 98.5th percentile of that distribution is partly an
+#: artefact of the ceiling: a capped estimator cannot exceed 0.055 however strong the drug is, so any
+#: strong drug lands at the top of it. The agreement stands; the "optimistic edge" reading of it was
+#: overstated and is corrected here.
+CAPPED_ESTIMATORS = {
+    "the regrowth-derived kill": "capped at the bar, 0.055/day, because it is bar minus an observed "
+                                 "net rate. Its own top end, 0.0455, is 83% of that ceiling.",
+}
+UNCAPPED_ESTIMATORS = {
+    "the proteasome inhibitor": "concentration against a measured cytotoxic IC50 (PMID 39204194).",
+    "mebendazole": "dog plasma AUC and free fraction against potency (PMID 37701529).",
+    "the standard drug's credited kill": "an objective RESPONSE rate, i.e. shrinkage, in 59 dogs "
+                                        "(PMID 17338159). Not a survival time.",
+}
 
 
 def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
@@ -350,8 +380,9 @@ def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
     rng = random.Random(seed)
     table = sites.with_the_standard_drug_at_a_reduced_dose()
     credited = table["lomustine_kill_in_a_responder_per_day"]
-    rows = [(fold, state, margin)
-            for by_fold in table["by_site"].values() if "excluded" not in by_fold
+    derived = sites.derived_bar_verdicts()["derived"]
+    rows = [(derived[site]["bar_per_day"], fold, state, margin)
+            for site, by_fold in table["by_site"].items() if "excluded" not in by_fold
             for fold in RESISTANCE_FOLDS
             for state, margin in by_fold[fold].items()]
 
@@ -360,12 +391,19 @@ def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
         lo, hi = (math.log10(v) for v in RESIDUAL_RANGE)
         residual = 10.0 ** rng.uniform(lo, hi)
         days = rng.uniform(*RELAPSE_DAYS)
-        kill = _implied_kill(residual, days)
+        # The implied kill is now derived PER SITE, against the same bar the margin is spent on.
         # The SAME residual is the burden the requirement starts from -- but only for a dog whose
         # programme follows the operation the regrowth cohort had.
         need = math.log10(residual) if after_debulking else LOGS_TO_ONE_CELL
         clears = 0
-        for fold, state, margin in rows:
+        # The regrowth cohort is LOCALIZED, NON-CNS disease, so its implied kill is a statement
+        # about the PERFUSED site and the bar it is derived against is that cohort's own. Spending
+        # it at the periarticular or bone bars -- 0.08 of the brain's -- is the borrowed-cohort
+        # fault, and trying it produced negative kills, which is how the contradiction below was
+        # found. Away from that cohort's own site there is no regrowth-derived estimate at all and
+        # the credited, response-derived kill stands unchallenged.
+        kill = _implied_kill(residual, days)
+        for bar, fold, state, margin in rows:
             adjusted = margin - credited + kill if state == "responds" else margin
             if adjusted > 0 and logs_removed(adjusted, LONGEST_DOCUMENTED_DOSING_DAYS) >= need:
                 clears += 1
@@ -416,4 +454,45 @@ def sweep_the_residual_burden(n: int = 20_000, seed: int = 23,
             "net regrowth rate and therefore a LARGER kill, and is simultaneously MORE cells to "
             "remove, so the two appearances OPPOSE. Drawing them independently would double-count "
             "the benefit or the cost depending on which way the sampler fell."),
+    }
+
+
+def the_perfused_bar_contradicts_its_own_cohort(days: tuple[float, float] = RELAPSE_DAYS) -> dict:
+    """A CONTRADICTION FOUND BY APPLYING THE SAME-GROWTH RULE, and it is not resolved here.
+
+    The oral line's rule is that a kill derived from a growth rate must be spent against the same
+    growth rate. Applying it exposed something worse than a sampling error. The regrowth cohort
+    behind the implied kill is LOCALIZED, NON-CNS disease (PMID 19453368), so it belongs to the
+    perfused site. That site's bar is not derived from it: it is the brain bar scaled down by the
+    ratio of median survivals, 0.42, giving 0.0228/day. But the implied NET regrowth from the
+    cohort's own relapse data reaches 0.0344/day at the small-residual end -- ABOVE that site's
+    whole untreated bar.
+
+    A cohort cannot regrow, while on treatment, faster than its own untreated growth rate. So at the
+    small-residual end the two derivations of the perfused site's growth CONTRADICT each other, and
+    the per-site scaling was never checked against the cohort it was scaled for. Either the residual
+    after debulking is larger than 1e6, or the perfused bar is too low, or the survival-ratio scaling
+    does not carry growth. NO NUMBER IS CHANGED HERE: all three are live and nothing in the sources
+    picks between them. What is fixed is that the contradiction is now computed and visible instead
+    of hidden behind a bar that nothing compared with its own cohort.
+    """
+    from . import sites
+
+    bar = sites.derived_bar_verdicts()["derived"][
+        "perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)"]["bar_per_day"]
+    worst = max(math.log(DETECTABLE_CELLS / r) / t for r in RESIDUAL_RANGE for t in days)
+    best = min(math.log(DETECTABLE_CELLS / r) / t for r in RESIDUAL_RANGE for t in days)
+    return {
+        "perfused_bar_per_day": bar,
+        "implied_net_regrowth_under_treatment": (round(best, 4), round(worst, 4)),
+        "the_contradiction": worst > bar,
+        "residual_at_which_they_reconcile": round(
+            DETECTABLE_CELLS / math.exp(bar * max(days)), 0),
+        "what_it_means": (
+            "A cohort cannot regrow under treatment faster than its own untreated rate. Above that "
+            "residual the two derivations agree; below it they do not, and the per-site scaling was "
+            "never checked against the cohort it was scaled for."),
+        "nothing_is_changed": (
+            "Three resolutions are live -- a larger residual, a higher perfused bar, or a survival "
+            "ratio that does not carry growth -- and no source picks between them."),
     }

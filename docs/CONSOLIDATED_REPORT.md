@@ -3237,6 +3237,34 @@ means a smaller implied net rate, so a larger implied kill and a bigger margin, 
 being more cells to remove. **The two oppose**, unlike a bar derived from a burden-to-death traverse,
 which compounds. Measured here, the extra-burden term wins.
 
+**NO CREDITED KILL HERE IS CAPPED EVIDENCE, and that changes how the agreement above should be
+read.** A kill derived from a survival time cannot exceed 100% of the growth rate, because you cannot
+remove 150% of a rate; a kill measured by shrinkage, or by a concentration against a potency, has no
+such ceiling. Every term carrying a site margin here is of the second kind: the proteasome inhibitor
+and mebendazole are concentration against potency, and the standard drug's credited kill comes from
+an objective response rate, which is shrinkage rather than survival. **But the regrowth-derived
+cross-check is capped, by construction, at the bar itself** — its top end of 0.0455 is 83% of the
+0.055 ceiling. So the credited value sitting at the 98.5th percentile of that distribution is partly
+an artefact of the ceiling, since a capped estimator cannot exceed the bar however strong the drug
+is. The agreement stands; my "optimistic edge" reading of it was overstated and is corrected.
+
+**And applying the same-growth rule exposed a contradiction the model had been carrying.** A kill
+derived from a growth rate must be spent against the same growth rate. The regrowth cohort behind
+the implied kill is localized, non-CNS disease, so it belongs to the perfused site — and that site's
+bar is not derived from it, but from scaling the brain bar down by the ratio of median survivals, to
+0.0228 per day. The cohort's own relapse data implies net regrowth *under treatment* reaching 0.0344
+per day, **above that site's entire untreated bar**, which cannot both be true. They reconcile above
+a residual of about four million cells and contradict below it. Three resolutions are live — a larger
+residual, a higher perfused bar, or a survival ratio that does not carry growth — and no source picks
+between them, so **no number is changed**. What is fixed is that the contradiction is computed and
+visible rather than hidden behind a bar nothing had compared with its own cohort.
+
+**The survival gate is scored at every horizon and the earliest binds**, which is where programmes
+like this one fail: a treatment death is paid on day one while the benefit accrues over months. With
+total body irradiation and the graft charged, the net gain over standard of care runs +0.065 at 30
+days, +0.285 at 60, +0.411 at 90, +0.514 at 180 and +0.557 at a year. It passes at every point, and
+day 30 is the tightest.
+
 **On the horizon.** Ten years is a conservative test for cure, not a prediction of ten more years of
 life; the reachable form of the same goal is no recurrence for the rest of the dog's life. No bar
 changes. This line carries no median age at presentation — two searches found none — and the age

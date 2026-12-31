@@ -164,3 +164,27 @@ def test_each_end_of_the_sweep_is_attributed_to_the_assumption_that_produces_it(
     assert "artefact" in ends["which_way_it_runs"], (
         "the direction must be named as what it is: deriving the drug's strength from the same "
         "cohort's relapse makes more residual disease read as a better outcome")
+
+
+def test_no_credited_kill_on_this_line_is_capped_evidence():
+    """A kill from a SURVIVAL TIME cannot exceed 100% of the growth rate; shrinkage and
+    concentration-against-potency have no such cap. From the mammary line, where 88% of the
+    catalogue was capped. Here none of the credited terms is."""
+    assert set(lk.CAPPED_ESTIMATORS) == {"the regrowth-derived kill"}, (
+        "if a credited kill becomes capped evidence it must be declared here")
+    assert len(lk.UNCAPPED_ESTIMATORS) == 3
+    assert "RESPONSE rate" in lk.UNCAPPED_ESTIMATORS["the standard drug's credited kill"]
+    assert "Not a survival time" in lk.UNCAPPED_ESTIMATORS["the standard drug's credited kill"]
+
+
+def test_the_perfused_bar_contradicts_its_own_cohort_and_the_contradiction_is_visible():
+    """Found by applying the same-growth rule. Not resolved, and not papered over."""
+    r = lk.the_perfused_bar_contradicts_its_own_cohort()
+    assert r["the_contradiction"], (
+        "if this ever reads False the bar and its cohort agree and the note should be retired")
+    lo, hi = r["implied_net_regrowth_under_treatment"]
+    assert hi > r["perfused_bar_per_day"] > lo, (
+        "the cohort's implied net regrowth under treatment exceeds that site's whole untreated bar "
+        "at the small-residual end, which cannot both be true")
+    assert 1e6 < r["residual_at_which_they_reconcile"] < 1e8
+    assert "no source picks between them" in r["nothing_is_changed"]
