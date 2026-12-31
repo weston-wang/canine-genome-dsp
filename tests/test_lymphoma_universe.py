@@ -2487,14 +2487,25 @@ def test_the_ten_year_horizon_is_scored_on_clearing_and_the_earlier_ones_on_hold
         g = Mo.reported_programme_gate(ip, comp)
         assert g["passes"], (ip, comp)
 
-    net = {}
-    for ip, comp in C.PROGRAMMES:
-        rows = {r["day"]: r["net"] for r in Mo.reported_programme_gate(ip, comp)["against_standard_of_care"]["rows"]}
-        net[(ip, comp)] = rows[3650]
-    # Only the T-cell body programme delivers a ten-year hold; the B-cell rows are level with standard care there.
-    assert net[("T", C.SYSTEMIC)] > 0.5
-    assert net[("B", C.SYSTEMIC)] < 0.05 and net[("B", C.CNS)] < 0.05
-    assert net[("T", C.SYSTEMIC)] > net[("T", C.CNS)] > net[("B", C.CNS)]
+    # SECTION M.75 REPLACED WHAT THIS HALF ASSERTS. It used to pin the ranking of the ten-year NET SURVIVAL figures
+    # (T-body > 0.5, both B rows < 0.05, and an ordering across the four). Under CLAUDE.md rule 17 that is the barred
+    # shape: a probability of being alive at a date mixes the disease with everything else that kills a dog, and it is
+    # not the verdict. The guard was defending the frame the ruling removed, with the suite green -- which is the
+    # failure mode a ruling produces, because a barred line of reasoning breaks no test.
+    #
+    # What replaces it asserts WHY the answer holds rather than the value of a horizon column: the verdict is the
+    # clearing requirement, and the T-cell systemic programme is the one the evidence supports.
+    thresholds = {k: v for k, v in C.holding_versus_clearing().items()}
+    share = {k: v["share_of_prior_above"] for k, v in thresholds.items()}
+    assert thresholds[("T", C.SYSTEMIC)]["clears_from"] < thresholds[("T", C.CNS)]["clears_from"] \
+        < thresholds[("B", C.SYSTEMIC)]["clears_from"], "the clearing requirement is what ranks the programmes now"
+    assert share[("T", C.SYSTEMIC)] > 0.5, "the T-cell systemic programme clears at a rate the transfer prior supports"
+    assert share[("B", C.SYSTEMIC)] < 0.05 and share[("B", C.CNS)] < 0.05, (
+        "the B-cell programmes need a rate the prior nearly rules out -- and they hold BETTER than T-cell, so holding "
+        "and clearing do not rank the lineages the same way")
+    # The horizon rows are kept and still computed, as a sensitivity. They are not read as the verdict here.
+    rows = {r["day"]: r["net"] for r in Mo.reported_programme_gate("T", C.SYSTEMIC)["against_standard_of_care"]["rows"]}
+    assert 3650 in rows
 
 
 def test_the_ten_year_rows_are_clearance_inside_the_window_and_the_early_curve_is_conditional_on_remission():
@@ -2519,7 +2530,12 @@ def test_the_ten_year_rows_are_clearance_inside_the_window_and_the_early_curve_i
 
         rows = {r["day"]: r for r in Mo.reported_programme_gate(ip, comp)["against_standard_of_care"]["rows"]}
         assert rows[30]["alive_under_programme"] == 1.0 and rows[30]["treatment_mortality_by_then"] == 0.0
-        assert abs(rows[30]["net"] - 0.05) < 1e-9, "the day-30 figure is 1.00 minus the comparator, not a result"
+        # Asserted as the IDENTITY rather than as the value 0.05, so the test says WHY the figure holds: with disease
+        # control at one and no treatment mortality yet, the day-30 net IS one minus the comparator and carries no
+        # information about this programme. Under rule 17 the horizon rows are a sensitivity and not the verdict, so a
+        # guard here must characterise the convention, never defend it.
+        assert abs(rows[30]["net"] - (1.0 - rows[30]["alive_under_comparator"])) < 1e-12, (
+            "the day-30 figure is one minus the comparator and carries no information about this programme")
 
     # The convention stands on the comparator being remission-selected. If that arm is ever swapped for an unselected
     # cohort, this must fail rather than let a credited certainty through.
