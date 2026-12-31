@@ -6225,7 +6225,7 @@ Rows outside the 22 computed ones that bear on the brain: tubulin-side resistanc
 
 ---
 
-## 2026-12-31 23:55 UTC. The two brain rows re-scored in code
+## 2026-12-31 23:25 UTC. The two brain rows re-scored in code
 
 The three unsupported credits found by the audit above are now removed where the verdicts are computed. `delivery_budget.time_averaged_log_effect` is the one place a route's gain meets the oral daily drug, and `full_ledger.margin_with_potency_penalty` and `route_verdict` both read it; `as_first_scored=True` reproduces every figure reported before.
 
