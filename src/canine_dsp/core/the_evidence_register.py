@@ -114,6 +114,18 @@ STILL_ASSERTED: dict[str, str] = {
 #: THE FORWARD TRACK. Separate by construction: derived from demonstrated parts, never measured, swept
 #: rather than valued, and barred from the in-hand catalogue and the in-hand count.
 FORWARD: dict[str, dict] = {
+    "a BCL-xL blocker given with the mitotic arrest (stop, then kill the stopped)": {
+        "why_it_can_be_built": "Both parts exist. The arrest itself strips the cell of MCL-1 and leaves it "
+                               "on BCL-xL alone; blocking BCL-xL then took death from 14-95% to 89-100% of "
+                               "cells in four lines (PMID 21546570). Navitoclax has been dosed in people and "
+                               "its parent compound in dogs; a platelet-sparing degrader has a human phase 1 "
+                               "(PMID 41225624).",
+        "what_it_would_close": "Brain tissue across the whole 0.58-0.82 cells-lost share, if a third to two "
+                               "thirds of its in-dish effect is achieved there. Lifts soft organs and joints "
+                               "to 3.4-3.6% short and no further: it kills stopped cells, it does not stop "
+                               "more. Not bone, eye or marrow.",
+        "rate": "DERIVED and swept, never credited; solved as a crossover, ceiling a cells-lost share of 1.0.",
+        "kept_by": "core/arrest_then_senolytic.py"},
     "arginine depletion": {
         "why_it_can_be_built": "A metabolic DEPENDENCY rather than a drug that must arrive: the cell "
                                "cannot make the building block, so the agent works in plasma and never "

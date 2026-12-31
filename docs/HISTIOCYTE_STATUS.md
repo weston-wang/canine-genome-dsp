@@ -6143,3 +6143,31 @@ No row reaches zero at any share. The dominant unknown on the strict reading is 
 **What the comparison turned up that the recent entries had not put side by side.** The "0 of 12 rows" count covers the sites outside the skull. The brain rows, which are what the 22 computed escape rows are, do reach zero at no resistance: the spinal fluid on every reading (day 86 to 154, by injection into the fluid), and brain tissue if at least 71% of mebendazole's effect is cell death (day 162 to 218), falling 32% short at the bottom of the measured 58 to 82% range. Small breeds present in lung and brain, so both halves matter.
 
 **Counts at no resistance:** 12 rows reach zero on every reading, 13 depend on that one share, 9 are open, 12 do not apply and are no longer counted beside closures. 33 of 46 rows read differently from the 17:23 page: 11 because part of the main drug's effect is cells stopped; 10 because the fluid is scored under the route that fills it; 5 relabelled from closed to does-not-apply; 3 because the bar became reaching zero; 2 because the standard drug's kill is response-derived; 1 because its agent was dropped; 1 because the marrow graft was restored and re-scored.
+
+---
+
+## 2026-12-31 23:50 UTC. "Stop it, then give a senolytic" (Wes), scored as a new axis
+
+`core/arrest_then_senolytic.py`. Nothing credited; on the forward list.
+
+**The stopped cell is a target, and earlier than senescence.** A cell held in mitosis runs out of MCL-1 and survives on BCL-xL alone. Blocking BCL-xL during the hold took death from 14-95% to 89-100% of cells in four lines and changed the fate from slipping out alive to dying (PMIDs 21546570, 21220478). So the agent is given WITH the arrest; whether a cell that has already slipped is still vulnerable is the weaker route, and it is the p53-dependent one (PMID 35885908), so that sweep is a named stratum: p53 lost means kill during arrest only.
+
+**Ceiling, by mechanism:** it kills stopped cells and does not stop more, so it raises the cells-lost share to 1.0 at most.
+
+| Place | Without it, low share | With it, at its ceiling |
+|---|---|---|
+| Brain tissue | 32% short | reaches zero |
+| Fluid around brain and spine | reaches zero | reaches zero |
+| Soft organs | 50% short | 3.6% short |
+| Joints | 38% short | 3.4% short |
+| Bone | 70% short | 55% short |
+| Eye | 75% short | 45% short |
+| Marrow | open | open (no stopped cell there, and the harm is to the blood count) |
+
+**Cost.** Navitoclax at full continuous dose: grade 3/4 platelet loss 10 of 26, any grade 3/4 event 17 of 26 (PMID 33236943); the platelet effect is measured in the dog, reversible in days (PMID 17205078). The marrow axis has 0.513 used already. By this line's probit the budget allows 19% / 49% / 68% of the full dose intensity (5th / 50th / 95th). Never the full dose.
+
+**Brain tissue, the one row it decides.** 46% of the share range needs no second drug. At the low share 31% of stopped cells must be killed, which needs 33% (slipped cells stay vulnerable) to 66% (kill during arrest only) of the in-dish effect to be achieved in brain tissue. Robustness 77% to 90% of the joint prior. Dominant unknown: the second drug's exposure in brain tissue, for which no figure was found; it is large and highly protein-bound.
+
+**Still short at the ceiling:** soft organs and joints need the first drug 4-5% more potent, the eye 1.7-fold, bone 3-fold. **Forward construct:** a platelet-sparing BCL-xL degrader, dosed in 20 people with one dose-limiting event (PMID 41225624), removes the blood-count limit and not the ceiling. **Canine evidence** in this tumour for BCL-xL dependence: none found in English, Japanese, Chinese or Korean. Figures from never-arrested canine cells are marked wrong-state and used neither way.
+
+**Owed (relayed lesson):** re-read in full the papers behind this line's negative findings, the CSF1R refusal first.

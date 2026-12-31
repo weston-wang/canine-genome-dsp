@@ -74,6 +74,8 @@ DECLARED: dict[str, str] = {
     "the_evidence_register.the_engager_outside_the_skull": "POTENCY_AND_EXPOSURE",
     "the_marrow_graft_restored.does_it_reach_zero": "POTENCY_AND_EXPOSURE",
     "the_objective_cannot_see_depth.the_strict_reading_term_by_term": "POTENCY_AND_EXPOSURE",
+    "arrest_then_senolytic.brain_tissue": "POTENCY_AND_EXPOSURE",
+    "arrest_then_senolytic.what_it_closes_at_the_ceiling": "POTENCY_AND_EXPOSURE",
     "the_objective_cannot_see_depth.what_a_forward_construct_must_now_supply":
         "POTENCY_AND_EXPOSURE",
     "survivable.closes_and_survivable": "TOXICITY",
