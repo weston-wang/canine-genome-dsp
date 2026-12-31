@@ -1,0 +1,92 @@
+"""The oral dose as the lever left in hand for the brain, once the delivery credit is confined.
+
+The brain-row audit (commit 1161dd8) and the re-score (565a6a3) left brain tissue not held at the
+programme's dose, 100 mg/kg/day of mebendazole. A barrier-opening route cannot help a drug that
+already crosses, so the lever a route was standing in for is the drug's own level, and that is set
+by the dose. The dog's spinal-fluid level is MEASURED at two doses (PMID 37701529), and it rises
+faster than the dose: this module scores brain tissue along that measured segment and prices each
+point on the same whole-course budget every other verdict uses.
+
+Nothing outside the measured segment is scored. Below 100 mg/kg there is less drug; above 200 there
+is no measured level and no measured harm.
+"""
+
+from __future__ import annotations
+
+import math
+
+from . import escape_by_escape as ebe
+from . import full_ledger as fl
+from . import optimise as op
+from . import potency_model as pm
+
+#: Fractions of the 200 mg/kg/day studied dose that are scored. The two ends are the two measured
+#: doses; the interior points are interpolated on a log-log line between them and labelled so.
+DOSE_FRACTIONS = (0.5, 0.625, 0.75, 0.875, 1.0)
+
+HOW_THE_LEVEL_IS_READ = (
+    "The spinal-fluid level is measured in dogs at 100 and 200 mg/kg (PMID 37701529). Between them "
+    "it is interpolated on a straight line in log dose against log level, which is an "
+    "INTERPOLATION BETWEEN TWO MEASUREMENTS and not a fitted pharmacokinetic model. The level rises "
+    "faster than the dose, so a linear scaling, which the optimiser uses, understates it."
+)
+
+
+def _measured_level(mg_kg: int) -> float:
+    _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[mg_kg]
+    return math.sqrt(lo * hi)
+
+
+def level_multiple(dose_fraction: float) -> float:
+    """Spinal-fluid level relative to the level at 100 mg/kg, on the measured segment only."""
+    if not 0.5 <= dose_fraction <= 1.0:
+        raise ValueError("no spinal-fluid level is measured outside 100 to 200 mg/kg")
+    exponent = math.log(_measured_level(200) / _measured_level(100)) / math.log(2.0)
+    return (dose_fraction / 0.5) ** exponent
+
+
+def _x(dose_fraction: float) -> dict:
+    return {"mebendazole_dose": dose_fraction, "marizomib_dose": 1.0, "adjuncts": 1.0,
+            "delivery_gain": 1.0, "sessions": 0.0}
+
+
+def along_the_measured_segment(n: int = 1_200) -> list[dict]:
+    """Brain tissue at each dose, three cells-lost readings, beside what the course costs.
+
+    No barrier-opening sessions are charged: the route is not used, since it does nothing for this
+    drug. `survivable` is the share of the harm priors in which every organ stays inside the
+    whole-course budget, a statement about the inputs and not about a dog.
+    """
+    need = ebe._need(ebe.LOGS_AFTER_THE_OPERATION)
+    out = []
+    for f in DOSE_FRACTIONS:
+        mult = level_multiple(f)
+        margins = [fl.margin_with_potency_penalty(1.0, fl.PARENCHYMA, mebendazole_share=s,
+                                                  oral_level_multiple=mult) for s in ebe.SHARES]
+        loads = op.organ_loads(_x(f))
+        worst = max(loads, key=loads.get)
+        out.append({
+            "mg_per_kg_per_day": round(200 * f),
+            "measured_dose": f in (0.5, 1.0),
+            "level_multiple": round(mult, 2),
+            "margin_per_day_by_cells_lost_reading": dict(zip(ebe.SHARES, (round(m, 4) for m in margins))),
+            "needed_per_day": round(need, 4),
+            "reaches_zero_at_any_reading": any(m >= need for m in margins),
+            "short_if_every_stopped_cell_dies": round(max(0.0, (need - margins[0]) / need), 3),
+            "heaviest_organ": str(worst).split(".")[-1],
+            "heaviest_organ_load": round(loads[worst], 3),
+            "survivable": round(op.survivable_share(_x(f), n), 3),
+        })
+    return out
+
+
+def verdict(n: int = 1_200) -> dict:
+    rows = along_the_measured_segment(n)
+    return {
+        "rows": rows,
+        "how_the_level_is_read": HOW_THE_LEVEL_IS_READ,
+        "any_dose_reaches_zero": any(r["reaches_zero_at_any_reading"] for r in rows),
+        "lowest_dose_that_holds": next((r["mg_per_kg_per_day"] for r in rows
+                                        if r["margin_per_day_by_cells_lost_reading"][1.0] > 0), None),
+        "why_open": ("reachable but not deep enough inside the window" ),
+    }

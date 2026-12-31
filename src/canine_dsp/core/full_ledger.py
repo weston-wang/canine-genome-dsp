@@ -43,7 +43,8 @@ ROUTE = "transcranial focused ultrasound, volumetric, no implant"
 def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
                                 mar_access: float | None = None,
                                 mebendazole_share: float = 1.0,
-                                as_first_scored: bool = False) -> float:
+                                as_first_scored: bool = False,
+                                oral_level_multiple: float = 1.0) -> float:
     """Central-estimate worst margin with the target's IC50 raised by `fold`.
 
     `as_first_scored` reproduces the margin as every commit before the brain-row audit computed it:
@@ -82,7 +83,8 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
         rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * marizomib_access
     ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * fold
     _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
-    oral = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000
+    # `oral_level_multiple` scales the measured 100 mg/kg spinal-fluid level; see the_dose_lever.
+    oral = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * oral_level_multiple
     if as_first_scored:
         kill += mebendazole_share * math.log(1 + oral * gain * csf_to_tissue / ic50) / 3.0
     else:

@@ -6239,3 +6239,19 @@ The three unsupported credits found by the audit above are now removed where the
 **What this does to the other work.** The stop-then-kill axis (16de930) no longer closes brain tissue: it raises the cells-lost share to 1.0 at most and the row is short at 1.0, so the second drug's brain exposure is not the question. The then-and-now page now reads 0 rows reaching zero, 34 open, 12 that do not apply. The delivery question is now which agent the route carries: a barrier-opening route pays for a drug that does not cross on its own and is given at each session, which is how its 5.9-fold figure was measured.
 
 **Not yet re-scored, and named:** eight paths in `delivery_budget.STILL_ON_THE_FIRST_SCORING` (the 95.3% and 93.9% survivability shares, the optimiser's objective, the additivity sweep). No verdict reads them. The lever left in hand is the oral dose: the dog's spinal-fluid level at 200 mg/kg is about three times that at 100 mg/kg (PMID 37701529), against the liver budget, and that is the next thing to solve. 754 core tests pass; seven tests that pinned the withdrawn closure were rewritten to assert the reason.
+
+---
+
+## 2026-12-31 23:40 UTC. The oral dose as the lever left in hand for brain tissue
+
+`core/the_dose_lever.py`. A barrier-opening route does nothing for a drug that already crosses, so the lever is the drug's own level, set by the dose. The dog's spinal-fluid level is measured at 100 and 200 mg/kg (PMID 37701529) and rises 3.15-fold for a doubling of dose. Brain tissue along that segment, interior points interpolated between the two measurements and labelled so, no ultrasound sessions charged:
+
+| mg/kg/day | Level | Margin if every stopped cell dies | at 82% | at 58% | Short of 0.0538 at best | Heaviest organ load | Harm priors inside budget |
+|---|---|---|---|---|---|---|---|
+| 100 (measured) | 1.00x | -0.0076 | -0.0135 | -0.0213 | not held | 0.654 | 91% |
+| 125 | 1.45x | +0.0058 | -0.0025 | -0.0136 | 89% | 0.654 | 79% |
+| 150 | 1.96x | +0.0203 | +0.0094 | -0.0051 | 62% | 0.672 | 65% |
+| 175 | 2.52x | +0.0357 | +0.0220 | +0.0037 | 34% | 0.755 | 54% |
+| 200 (measured) | 3.15x | +0.0515 | +0.0350 | +0.0129 | 4.3% | 0.842 | 22% |
+
+**No dose on the measured segment reaches zero.** The best point is the top measured dose, 4.3% short if every stopped cell dies, in a course whose harm priors stay inside the budget in 22% of draws. Brain tissue is therefore open as reachable but not deep enough, by the same few percent as soft organs and joints, and for the same reason: the first drug's kill. The right-hand column is a share of the harm priors, a statement about the inputs and not about a dog. 756 core tests pass.
