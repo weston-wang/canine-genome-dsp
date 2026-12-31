@@ -169,3 +169,22 @@ def test_the_flow_page_is_exactly_what_the_code_generates():
                         "--check"], capture_output=True, text=True,
                        env={**os.environ, "PYTHONPATH": str(root / "src")})
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_the_gate_is_conditioned_on_which_dog_and_not_averaged():
+    """One cohort figure would hide both conclusions: the two measured bands differ by a factor of 27."""
+    r = mortality.by_dog_state(dict(audit.REPORTED_PROGRAMME))
+    healthy = r["otherwise healthy, the assumed patient"]
+    ill = r["systemically ill by the time of treatment"]
+    assert healthy["passes_every_comparator"] is True
+    assert ill["passes_every_comparator"] is False, "the ill dog must not inherit the healthy dog's verdict"
+    assert ill["whole_course_treatment_mortality"] > 10 * healthy["whole_course_treatment_mortality"]
+
+
+def test_one_at_a_time_removal_does_not_call_a_class_inert():
+    """Two fields of one class are each redundant and jointly essential, and 'inert' would invite dropping both."""
+    lb = mortality.agents_that_are_not_load_bearing(dict(audit.REPORTED_PROGRAMME))
+    assert "bed_radiation" in lb["inert_one_at_a_time"]
+    assert lb["inert_as_a_whole_class"] == []
+    assert "bed_radiation" in lb["redundant_within_a_class_but_jointly_needed"]
+    assert lb["by_class"]["radiation"]["worst_cell_without_the_class"] < lb["base_worst_cell"]

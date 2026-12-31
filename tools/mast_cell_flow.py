@@ -98,6 +98,8 @@ def build() -> str:
     net = mortality.net_survival(prog)
     across = mortality.across_the_comparators(prog)
     state = closure.by_response_state(prog)
+    dog = mortality.by_dog_state(prog)
+    lb = mortality.agents_that_are_not_load_bearing(prog)
     part = sites.check_partition()
     handling = part["by_handling"]
     esc = escapes.check()
@@ -165,6 +167,32 @@ def build() -> str:
                     "closed" if v["worst_net"] >= 0 else "open", v["worst_net"],
                     "closed" if v["passes"] else "open", "AHEAD" if v["passes"] else "BEHIND"))
     o.append("</table>")
+
+    o.append("<h3>And for which dog</h3>")
+    o.append('<p class="note">The verdict above is for the patient this project assumes: a dog that is otherwise '
+             'healthy. That assumption is a derivation from the anaesthetic cohort\u2019s own published '
+             'stratification rather than a discount on its average, and the two bands differ by a factor of %.0f. '
+             'The programme needs %d anaesthetics, so the choice between the bands decides the verdict rather than '
+             'rounding it.</p>'
+             % (dog["systemically ill by the time of treatment"]["times_the_healthy_rate"],
+                net["anaesthetics"]["anaesthetics"]))
+    o.append("<table><tr><th>the dog</th><th class='n'>per anaesthetic</th><th class='n'>treatment deaths</th>"
+             "<th class='n'>at 30 days</th><th class='n'>at 10 years</th><th>verdict</th></tr>")
+    for label in mortality.DOG_STATES:
+        v = dog[label]
+        o.append("<tr><td>%s</td><td class='n'>%.4f</td><td class='n'>%.1f%%</td><td class='n %s'>%+.4f</td>"
+                 "<td class='n %s'>%+.4f</td><td class='%s'>%s</td></tr>"
+                 % (E(label), v["per_anaesthetic"], 100 * v["whole_course_treatment_mortality"],
+                    "closed" if v["net_at_30_days"] >= 0 else "open", v["net_at_30_days"],
+                    "closed" if v["net_at_ten_years"] >= 0 else "open", v["net_at_ten_years"],
+                    "closed" if v["passes_every_comparator"] else "open",
+                    "AHEAD EVERYWHERE" if v["passes_every_comparator"] else "BEHIND EARLY"))
+    o.append("</table>")
+    o.append('<p class="note">A dog that arrives systemically ill is behind standard care for the first months and '
+             'ahead at ten years, and the cost is almost entirely the anaesthetics rather than the drugs. Dropping '
+             'the radiation leaves one anaesthetic and takes the treatment deaths to 1.3%%, but the worst cell falls '
+             'from %.4f to %.4f, so for that dog the two fields are a real trade rather than a free saving.</p>'
+             % (lb["base_worst_cell"], lb["by_class"]["radiation"]["worst_cell_without_the_class"]))
 
     # ---- 2. escape-to-closure map -----------------------------------------------------------------------------
     o.append("<h2>2. Escape to closure</h2>")
@@ -294,11 +322,22 @@ def build() -> str:
              "test are open and the worst reads %.4f "
              "against a bar of %.2f. The mortality gate changed which programme is worth giving, not whether the "
              "disease is closed.</li>" % (n_open, n_closed + n_open, ns["share_cleared"], bar))
+    o.append("<li><strong>Two of the three immune agents are each redundant and jointly needed.</strong> The bed "
+             "field and the basin field read as inert one at a time, because within a treatment class the deepest "
+             "kill is taken rather than the sum. Removing the class as a whole takes the worst cell from %.4f to "
+             "%.4f. Individually redundant and jointly essential is not inert, and a report that said inert would "
+             "invite dropping both.</li>"
+             % (lb["base_worst_cell"], lb["by_class"]["radiation"]["worst_cell_without_the_class"]))
+    o.append("<li><strong>The agent the result rests on was measured at six months.</strong> Freedom from "
+             "metastasis at six months counts a dog whose metastasis arrives in month seven as metastasis-free, so "
+             "reading that share as clearance credits a delay as a kill. One dog in that trial was followed to "
+             "17.9 months and it is a single dog. The comparator choice bounds the same number from the other "
+             "side, and the sweep spans both.</li>")
     o.append("<li><strong>The whole result rests on one agent.</strong> Remove the transferred natural killer cells "
              "and the worst cell falls to %.4f and the programme goes behind standard care again. Its depth is "
              "derived against a comparator carried as a stated prior, not a measurement; swept over that prior's "
              "whole range the gate still passes in every draw.</li>"
-             % ns["load_bearing"]["by_agent"]["natural_killer_cells"]["worst_cell_without_it"])
+             % lb["by_agent"]["natural_killer_cells"]["worst_cell_without_it"])
     o.append("<li><strong>%d candidate classes have not been searched</strong> (%s). A closure claim is only as "
              "complete as the candidate universe behind it, and this one is %d classes wide.</li>"
              % (len(uni["not_yet_searched"]), E(", ".join(uni["not_yet_searched"])), uni["candidates"]))

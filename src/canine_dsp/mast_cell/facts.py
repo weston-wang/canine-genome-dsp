@@ -709,11 +709,29 @@ transferred("metastasis_free_six_months_radiation_and_natural_killer_cells", 5 /
 prior("metastasis_free_six_months_on_radiation_alone", 0.02, 0.15, Q.EVENT_FRACTION, central=0.08, shape="uniform",
       kind="share of dogs free of metastasis six months after palliative radiation alone, as the comparator",
       basis="The trial above has no randomised comparator, so the depth attributed to the cells depends on what "
-            "radiation alone achieves in that disease. Canine appendicular osteosarcoma on palliative radiation "
-            "develops lung metastasis in nearly every dog inside six months, which puts the comparator low, but "
-            "this line has not sourced a matched figure and will not write one it has not read. It is therefore a "
-            "stated range, swept, and it is named as the input to source next, because it sets how much of the "
-            "five-of-ten belongs to the cells.")
+            "radiation alone achieves in that disease. SEARCHED AGAIN AND STILL NOT FOUND as a matched figure: no "
+            "cohort reports freedom from metastasis at six months after palliative radiation alone for canine "
+            "appendicular osteosarcoma. What IS measurable, and what bounds this range, is the strongest local "
+            "treatment there is in that disease: AMPUTATION AS SOLE TREATMENT gave a median survival of 134 days "
+            "in a historical cohort of 162 dogs, and those dogs died of metastasis (Barnard 2007, "
+            "doi 10.2460/javma.230.12.1877, which cites it as the comparator for its own 93-day palliative arm). "
+            "An exponential through that median leaves about 39% alive at six months, and since metastasis "
+            "PRECEDES death the share free of metastasis at six months is below that -- and lower again after "
+            "palliative radiation, which controls the primary less well than removing the limb. SO THE DIRECTION "
+            "IS SETTLED EVEN THOUGH THE NUMBER IS NOT: amputation alone is a CEILING on this comparator, which "
+            "makes the kill derived from it a FLOOR on the cells' true depth. Kept as a stated range, swept, and "
+            "still named as the input to source, because it sets how far the body is from closing.")
+
+convention("innate_endpoint_is_six_months", 182.5, quantity=Quantity.DAYS,
+           why="THE ENDPOINT'S LENGTH IS A CEILING ON A DURABLE KILL, and it runs the opposite way to the "
+               "comparator's. Freedom from metastasis at SIX MONTHS counts a dog whose metastasis arrives in month "
+               "seven as metastasis-free, so reading that share as founder-cell clearance credits a DELAY as a "
+               "KILL. In a disease whose median survival after amputation alone is 134 days, six months is a short "
+               "window. This is the oral line's defect in different clothes -- it converted a progression delay "
+               "into a continuous kill and over-stated an agent elevenfold -- and it is recorded here before the "
+               "number is leaned on rather than after. The one dog alive at 17.9 months is the only evidence past "
+               "the endpoint and it is a single dog. Net of the two directions, the derived depth is bounded below "
+               "by the comparator choice and above by the endpoint's length, and the sweep spans both.")
 
 prior("innate_function_restored_by_radiation", 0.5, 1.0, Q.RATIO, central=0.75, shape="uniform",
       kind="how much of the innate killing an escape removes is given back when radiation runs beside it",

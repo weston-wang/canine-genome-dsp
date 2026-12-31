@@ -79,6 +79,48 @@ comparator that is a stated prior. Rule 14 prefers the measurement in the compar
 measured agent because a transferred one reads deeper is backwards. This is a choice against the line's own
 optimiser and it is recorded as one.
 
+### And for WHICH dog: the verdict splits, and the cost is the anaesthetics
+
+`mortality.by_dog_state` runs the gate for the patient this project assumes and for a dog that arrives
+systemically ill. The anaesthetic cohort stratifies by physical status and the two bands differ by a factor of 27,
+and the programme needs 16 anaesthetics, so the choice between them decides the verdict rather than rounding it.
+
+| the dog | per anaesthetic | treatment deaths | at 30 days | at 10 years | verdict |
+|---|---|---|---|---|---|
+| otherwise healthy, the assumed patient | 0.0005 | 0.8% | +0.0025 | +0.3507 | **ahead everywhere** |
+| systemically ill by the time of treatment | 0.0133 | **19.3%** | **−0.1806** | +0.2255 | **behind all four comparators** |
+
+Using the healthy band is a DERIVATION from the published stratification, which is Wes's own instruction, not a
+discount on an average. The other band is carried so the assumption is a visible choice between two measured
+numbers, and so a programme that works for one kind of dog cannot be reported as working.
+
+For the systemically ill dog the cost is almost entirely the anaesthetics and not the drugs. Dropping the
+radiation leaves one anaesthetic and takes treatment deaths to 1.3%, but the worst cell falls from 0.6671 to
+0.3585, so there the two fields are a real trade rather than a free saving.
+
+### A correction to this line's own audit: one-at-a-time removal called a class inert
+
+`agents_that_are_not_load_bearing` tested each agent alone, and the bed field and the basin field each read as
+INERT, because `surviving_fraction` takes the deepest kill within a treatment class rather than the sum. Removing
+the class as a whole takes the worst cell from 0.6671 to **0.3585**. Individually redundant and jointly essential
+is not inert, and a report saying inert invites dropping both. Every class is now removed as a unit as well, and
+the function reports three lists: inert one at a time, inert as a whole class (empty), and redundant within a
+class but jointly needed.
+
+### The agent the result rests on was measured at six months
+
+Freedom from metastasis at six months counts a dog whose metastasis arrives in month seven as metastasis-free, so
+reading that share as founder-cell clearance credits a DELAY as a KILL. That is the oral line's defect in
+different clothes, and it is recorded here before the number is leaned on rather than after. The endpoint's length
+is therefore a CEILING on the durable depth, running opposite to the comparator choice, which is a FLOOR: searched
+again, no cohort reports freedom from metastasis at six months on palliative radiation alone in canine appendicular
+osteosarcoma, but amputation as sole treatment gave a median of 134 days in 162 dogs and those dogs died of
+metastasis ([Barnard 2007](https://doi.org/10.2460/javma.230.12.1877) cites it as the comparator for its own
+93-day palliative arm). An exponential through that median leaves about 39% alive at six months, and metastasis
+precedes death, so the true comparator is below that and lower again after palliative radiation. So the direction
+is settled even though the number is not: the derived depth is bounded below by the comparator and above by the
+endpoint, and the sweep spans both.
+
 ### Whether the dog responds is a state of the dog, not a parameter of the drug
 
 `closure.by_response_state` reports every programme in three readings instead of one: the mixture, the dog whose

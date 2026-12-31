@@ -115,7 +115,7 @@ def anaesthetic_episodes(programme: dict) -> dict:
             "anaesthetics": operations + plans * per_plan}
 
 
-def _charges(programme: dict, level: float = None) -> list:
+def _charges(programme: dict, level: float = None, swap: dict = None) -> list:
     """Every way the programme itself can kill: its own count, its own denominator, and the window it is paid over.
 
     WHEN a charge falls decides an early horizon as much as how big it is. An operation is paid in the operating
@@ -144,7 +144,7 @@ def _charges(programme: dict, level: float = None) -> list:
             continue
         if n <= 0:
             continue
-        f = fact(h.fact_name)
+        f = fact((swap or {}).get(h.fact_name, h.fact_name))
         per = f.upper(level)
         # A CUT DOSE CUTS THE DEATH RATE TOO, through the same probit the organ loads use, or a dose reduction
         # would buy tolerance in every organ and nothing in the one place it cannot be undone. Found by cutting
@@ -215,14 +215,14 @@ def _share_cleared(programme: dict) -> float:
 
 
 def net_survival(programme: dict, level: float = None, cohort: str = None,
-                 cleared: float = None) -> dict:
+                 cleared: float = None, swap: dict = None) -> dict:
     """The gate. A programme fails if it is behind its comparator at ANY horizon.
 
     A dog the programme fails is given the COMPARATOR'S FAILING ARM, not the comparator's mixture, or the
     programme's failures would be silently credited with standard care's cures.
     """
     cohort = cohort or BINDING_COMPARATOR
-    rows = _charges(programme, level)
+    rows = _charges(programme, level, swap)
     cleared = _share_cleared(programme) if cleared is None else cleared
     hazard = _failing_arm_hazard(cohort)
     horizons = []
@@ -246,7 +246,8 @@ def net_survival(programme: dict, level: float = None, cohort: str = None,
             "worst_horizon": min(horizons, key=lambda r: r["net"])}
 
 
-def across_the_comparators(programme: dict, level: float = None, cleared: float = None) -> dict:
+def across_the_comparators(programme: dict, level: float = None, cleared: float = None,
+                           swap: dict = None) -> dict:
     """The gate against every published standard-care cohort, with the binding one named.
 
     THE POINT OF THIS FUNCTION. A programme that fails one comparator and passes three has not half-passed: it
@@ -255,7 +256,7 @@ def across_the_comparators(programme: dict, level: float = None, cleared: float 
     """
     out = {}
     for name in COMPARATORS:
-        r = net_survival(programme, level, name, cleared)
+        r = net_survival(programme, level, name, cleared, swap)
         out[name] = {"passes": r["passes"], "worst_net": r["worst_horizon"]["net"],
                      "worst_at_days": r["worst_horizon"]["days"], "net_at_ten_years": r["horizons"][-1]["net"],
                      "comparator_cured_share": r["comparator_cured_share"],
@@ -357,7 +358,73 @@ def agents_that_are_not_load_bearing(programme: dict) -> dict:
             "load_bearing": not (o[1] == base_o[1] and abs(o[2] - base_o[2]) < 1e-9
                                  and net["passes_everywhere"] == base_net["passes_everywhere"]),
         }
+    # ONE AT A TIME IS BLIND TO WITHIN-CLASS REDUNDANCY, and this line was caught by it: the bed field and the
+    # basin field each read as inert because `surviving_fraction` takes the DEEPEST kill within a treatment class,
+    # so dropping either leaves the other carrying it. Dropping BOTH takes the worst cell from 0.6671 to 0.3585.
+    # Individually redundant and jointly essential is not inert, and a report that says "inert" invites someone to
+    # drop them both. So every CLASS is removed as a unit too.
+    by_class: dict = {}
+    classes = {agent(k).treatment_class for k in live if agent(k).treatment_class != "surgery"}
+    for cls in sorted(classes):
+        without = {k: v for k, v in live.items() if agent(k).treatment_class != cls}
+        if not any(agent(k).treatment_class in ("surgery", "node_surgery") for k in without):
+            continue
+        o = closure.objective(without)
+        net = across_the_comparators(without, cleared=o[2])
+        by_class[cls] = {"open_cells_without_the_class": -o[1], "worst_cell_without_the_class": round(o[2], 4),
+                         "still_passes_every_gate": net["passes_everywhere"],
+                         "load_bearing": not (o[1] == base_o[1] and abs(o[2] - base_o[2]) < 1e-9)}
+    inert_agents = sorted(k for k, v in out.items() if not v["load_bearing"])
+    inert_classes = sorted(c for c, v in by_class.items() if not v["load_bearing"])
     return {"base_open_cells": -base_o[1], "base_worst_cell": round(base_o[2], 4), "by_agent": out,
-            "inert": sorted(k for k, v in out.items() if not v["load_bearing"]),
+            "by_class": by_class,
+            "inert_one_at_a_time": inert_agents,
+            "inert_as_a_whole_class": inert_classes,
+            "redundant_within_a_class_but_jointly_needed": sorted(
+                k for k in inert_agents if agent(k).treatment_class not in inert_classes),
             "the_verdict_rests_on": sorted(k for k, v in out.items()
                                            if not v["still_passes_every_gate_without_it"])}
+
+
+#: WHICH DOG IS BEING ANAESTHETISED, as the two measured bands of one cohort rather than its average.
+#:
+#: The 98,036-dog cohort behind this line's anaesthetic risk STRATIFIES by physical status, and the two bands differ
+#: by a factor of 27. This project assumes an otherwise healthy dog, which is Wes's own instruction, so the healthy
+#: band is a DERIVATION from the published stratification and not a discount applied to an average. But a dog whose
+#: disease has reached systemic illness is not in that band, and the reported programme contains sixteen
+#: anaesthetics, so the choice between the bands is not a rounding difference: it decides the verdict.
+#:
+#: Reported at both ends for the same reason the response state is, and because one cohort average would hide both.
+DOG_STATES = {
+    "otherwise healthy, the assumed patient": "anaesthetic_death_healthy_dog",
+    "systemically ill by the time of treatment": "anaesthetic_death_sick_dog",
+}
+
+
+def by_dog_state(programme: dict) -> dict:
+    """The mortality gate for the assumed healthy dog and for a dog already systemically ill.
+
+    An average over the two is not a dog. The anaesthetics the reported programme needs cost one share of one kind
+    of dog and a very different share of the other, and a single figure hides which conclusion is being reported.
+    """
+    healthy = fact(DOG_STATES["otherwise healthy, the assumed patient"]).value
+    out = {}
+    for label, fact_name in DOG_STATES.items():
+        swap = {DOG_STATES["otherwise healthy, the assumed patient"]: fact_name}
+        n = net_survival(programme, swap=swap)
+        r = across_the_comparators(programme, cleared=n["share_cleared"], swap=swap)
+        out[label] = {"per_anaesthetic": fact(fact_name).value,
+                      "times_the_healthy_rate": round(fact(fact_name).value / healthy, 1),
+                      "whole_course_treatment_mortality": n["whole_course_treatment_mortality"],
+                      "net_at_30_days": n["horizons"][0]["net"],
+                      "net_at_ten_years": n["horizons"][-1]["net"],
+                      "passes_every_comparator": r["passes_everywhere"],
+                      "fails_against": r["fails_against"]}
+    vals = [v["whole_course_treatment_mortality"] for v in out.values()]
+    out["the_two_states_differ_by"] = round(max(vals) - min(vals), 4)
+    out["what_this_says"] = (
+        "The assumed patient is the healthy band, which is Wes's own instruction and a DERIVATION from this "
+        "cohort's published stratification rather than a discount on its average. The other band is carried so "
+        "that the assumption is visible as a choice between two measured numbers, and so that a programme which "
+        "only works for one kind of dog cannot be reported as working.")
+    return out

@@ -288,3 +288,6 @@ _s("deangelo2021", "DeAngelo DJ, Radia DH, George TI, et al. Safety and efficacy
                    "systemic mastocytosis: the phase 1 EXPLORER trial. Nat Med 2021;27(12):2183-91.",
     pmid="34873347", doi="10.1038/s41591-021-01538-9", kind="phase 1 clinical trial", checked="abstract",
     language="English", country="United States")
+_s("barnard2007", "Barnard 2007", "17571994", "10.2460/javma.230.12.1877",
+   "samarium for canine primary bone tumours, 35 dogs, citing a 162-dog amputation-alone comparator",
+   checked="abstract", language="English", country="Australia")
