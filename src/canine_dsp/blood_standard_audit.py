@@ -244,3 +244,70 @@ def the_inert_caveats() -> tuple:
     numbers proving the inertness stored beside them, so that a later change which makes one
     load-bearing FAILS instead of inheriting this pass."""
     return tuple(c for c in caveat_consumption() if not c["CHANGES A VERDICT NUMBER"])
+
+
+def are_the_four_strata_actually_tested() -> dict:
+    """Whether this line's founding decision -- ONE programme must close in all four strata -- is
+    load-bearing or decorative.
+
+    A sibling line found a stratum check scored over a programme that contained none of the
+    stratum-specific agent, so a 6.7-fold swing in an input moved not one cell while printing rows
+    that read like a tested stratum. This line is the most exposed to that, because its strata
+    differ in which agents even apply. So the check is: swing the one lineage-restricted potency and
+    see what moves.
+
+    THE ANSWER HAS TWO HALVES AND THEY POINT DIFFERENT WAYS.
+    """
+    from . import blood_escapes as E
+    from . import blood_routes as R
+    from . import blood_schedule as S
+    from .blood_ledger import LEDGER as L
+    from .core.blood_regimen import Compartment, Stratum
+
+    key = "bcl2_blockade_multiple_t_lineage"
+    real = L.for_a_verdict
+
+    def nets(multiplier):
+        if multiplier != 1.0:
+            L.for_a_verdict = lambda k: (real(k) * multiplier if k == key else real(k))
+        try:
+            return {st.name: S.arithmetic(R.EVERYTHING_TODAY, st,
+                                          Compartment.SYSTEMIC).net for st in Stratum}
+        finally:
+            L.for_a_verdict = real
+
+    stored = nets(1.0)
+    swung = nets(L.value("stratum_check_swing_factor"))
+    removed = nets(0.0)
+    escapes_per_stratum = {st.name: len(E.standing(st)) for st in Stratum}
+    routes = {}
+    for st in Stratum:
+        a = S.arithmetic(R.EVERYTHING_TODAY, st, Compartment.SYSTEMIC)
+        routes[st.name] = (a.route, tuple(k for k, _m, _d, _l in a.per_agent))
+    return {
+        "the stratum does reach the escape layer": len(set(escapes_per_stratum.values())) > 1,
+        "standing escapes applicable per stratum": escapes_per_stratum,
+        "the worst route and its surviving agents, per stratum": routes,
+        "net logs as stored": stored,
+        "net logs with the lineage potency swung by the stratum-check factor": swung,
+        "net logs with the lineage potency removed entirely": removed,
+        "the lineage potency is INERT": stored == swung == removed,
+        "first half -- WHAT THIS IS NOT": "it is not the sibling line's fault. The stratum reaches "
+            "the escape layer and the applicable escape sets genuinely differ, 30 / 28 / 28 / 27. "
+            "The four strata nevertheless select the SAME worst route with the SAME surviving "
+            "agents, and that is a RESULT rather than a bug: what defeats this programme is "
+            "lineage-agnostic, which is the strongest possible support for the founding decision "
+            "that one programme must close in all four strata.",
+        "second half -- WHAT IS DECORATIVE": "the one lineage-restricted potency is INERT. Swinging "
+            "it 6.7-fold, or deleting it, moves no number in any stratum including the two it "
+            "applies to, because its agent never survives the worst route. So nothing on this line "
+            "tests a stratum-specific kill, and any statement that the T-lineage stratum has been "
+            "tested WITH that agent is decoration. Registered here with the numbers proving the "
+            "inertness, so that a change making it load-bearing fails a test instead of inheriting "
+            "this pass.",
+        "and the blended reading": "where an agent works in only one stratum, the honest figure is "
+            "the blended one with the stratified reading beside it, because about a third of canine "
+            "cases of this disease cannot be typed at all. That is why potency is pinned once "
+            "across the four strata rather than fitted per stratum, and it is also why no closure "
+            "on this line may be claimed from a stratified reading alone.",
+    }

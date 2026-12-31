@@ -1883,14 +1883,24 @@ transferred(
     "a property of the procedure rather than of which white cell is malignant -- but it is "
     "transferred rather than measured because the disease is nodal. What makes it usable is the "
     "CONDITION, not the transfer.",
-    qualifier="CONDITIONED, NEVER AVERAGED. Charging 2 in 15 to a dog grafted in first remission "
-              "contradicts the series it comes from, because neither death was in that group. For "
-              "a first-remission dog the point estimate is 0 of 9 and the honest figure is the "
-              "rule-of-three bound, 3 of 9 = 33%, which is what this line uses and which is far "
-              "WORSE than 2 in 15 -- so conditioning here costs the programme rather than "
-              "flattering it. The series does not stratify further, and nine dogs cannot carry a "
-              "tighter bound.",
-    lo=0.133, hi=0.333, spread=Spread.UNCERTAIN_CENTRE)
+    qualifier="CONDITIONED, NEVER AVERAGED, AND RE-READ FROM THE PAPER AFTER THIS LINE GOT THE "
+              "DENOMINATOR WRONG TWICE. The series is 15 dogs; FIVE had relapsed before transplant "
+              "and so were not in remission, and TWO OF THOSE FIVE died in hospital. The group "
+              "every programme here transplants under is therefore THE TEN WHO HAD NOT RELAPSED, "
+              "among whom nobody died in hospital. One of the ten died soon after discharge of a "
+              "presumed gastric dilatation-volvulus, which is why the paper's own cure rate of 89% "
+              "is 8 of 9 rather than 8 of 10. "
+              "THE THREE DEFENSIBLE READINGS, all worse than the 2-in-15 average: counting no "
+              "treatment death in the ten gives the rule-of-three ceiling 3/10 = 0.300 (exact "
+              "upper bound 0.309); counting the volvulus as a treatment death gives a POINT "
+              "ESTIMATE of 1/10 = 0.100 with an exact upper bound of 0.445. This line reads 0.300, "
+              "the zero-event ceiling, because a volvulus days after discharge is not obviously "
+              "the transplant's doing and the ceiling is the honest reading of a cohort with no "
+              "in-hospital deaths. The earlier figures, 3 of 9 and before that 2 of 15, were both "
+              "wrong: nine removes the dog who died, and fifteen averages over the five who were "
+              "never in the condition. DEFINING A COHORT BY REMOVING ITS EVENTS GUARANTEES ZERO "
+              "EVENTS AND UNDERSTATES THE CEILING.",
+    lo=0.100, hi=0.300, spread=Spread.UNCERTAIN_CENTRE)
 
 class_assumption(
     "class_serious_harm_systemic_agent", 0.242, 0.130, 0.346, "share of dogs, once over a course",
@@ -2173,17 +2183,29 @@ convention(
     "the rate is approximately 3/n. It is why a cohort with no events does not score zero.")
 
 convention(
-    "transplant_cohort_grafted_in_first_remission", 9.0, "dogs",
-    "The dogs in the transplant series actually grafted IN FIRST REMISSION, which is the condition "
-    "every programme on this line transplants under. The same nine of whom eight were alive past "
-    "four years (PMID 35789057). This is the denominator the conditioned bound is taken over.")
+    "transplant_cohort_grafted_in_first_remission", 10.0, "dogs",
+    "The dogs in the transplant series who HAD NOT RELAPSED before transplant, which is the "
+    "condition every programme on this line transplants under: 15 dogs in all, 5 of whom had "
+    "relapsed, so TEN. Nobody in the ten died in hospital; one died soon after discharge of a "
+    "presumed gastric dilatation-volvulus, which is why the paper's own 89% cure rate is 8 of 9 "
+    "(PMID 35789057). Against this denominator the directly reported outcome is EIGHT OF TEN ALIVE "
+    "PAST FOUR YEARS. Corrected from 9, which removed the dog who died and so defined the cohort "
+    "by excluding an event.")
 
 convention(
-    "transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE", 13.0, "dogs",
-    "CARRIED ONLY TO BE REFUTED, and a verdict must never read it. It is the whole series of 15 "
-    "with the 2 treatment deaths removed, which is how a conditioned cohort gets built when the "
-    "group is defined by taking the events out. That is circular: it guarantees zero events and "
-    "understates the ceiling, giving 3 of 13 = 0.231 where the honest denominator -- the nine dogs "
-    "actually grafted in remission -- gives 3 of 9 = 0.333. A sibling line reached the kinder "
-    "figure this way, and the only reason this number is in the ledger at all is so that the "
-    "comparison between the two can be computed rather than asserted.")
+    "transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE", 9.0, "dogs",
+    "CARRIED ONLY TO BE REFUTED, and a verdict must never read it. It is the ten dogs who had not "
+    "relapsed with the one who died after discharge removed -- the denominator THIS LINE ITSELF "
+    "used for one commit, and the denominator behind the paper's own headline 89%. Defining a "
+    "cohort by taking its event out is circular: it guarantees zero events and understates the "
+    "ceiling, giving 3 of 9 = 0.333 as a zero-event bound where the honest ten-dog cohort gives "
+    "either 3 of 10 = 0.300 with no in-hospital death counted or a 1-of-10 point estimate with the "
+    "volvulus counted. A sibling line made the same move one step further, to 15 minus 2 = 13. The "
+    "only reason this number is in the ledger is so the comparison can be computed, not asserted.")
+
+convention(
+    "stratum_check_swing_factor", 6.7, "multiples",
+    "The factor by which a stratum-restricted input is swung to test whether a stratum check is "
+    "load-bearing or decorative. Taken from the swing that exposed a sibling line's inert check, so "
+    "that the two lines' checks are comparable. A check that does not move under this swing is "
+    "registered as inert, with its numbers, rather than reported as a tested stratum.")

@@ -412,17 +412,17 @@ def which_reading_of_the_transplant_death_lets_anything_pass() -> dict:
     needed = 1.0 - soc / disease_alive
     others = 1.0 - (1.0 - v.treatment_death) / (
         1.0 - LEDGER.for_a_verdict("death_from_the_transplant_itself"))
+    three = LEDGER.value("rule_of_three_numerator")
+    ten = LEDGER.value("transplant_cohort_grafted_in_first_remission")
     readings = {
-        "conditioned rule-of-three bound on the 9 dogs actually grafted in first remission "
-        "(what this line reads)":
+        "zero-event ceiling over the TEN dogs who had not relapsed (what this line reads)":
             LEDGER.for_a_verdict("death_from_the_transplant_itself"),
-        "the same bound taken over the 15 minus the 2 who died (NOT ADMISSIBLE: this forms the "
-        "denominator by removing the events, which guarantees zero events and understates the "
-        "ceiling)":
-            LEDGER.value("rule_of_three_numerator")
-            / LEDGER.value("transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE"),
-        "conditioned point estimate (NOT ADMISSIBLE: a cohort with no events scores its ceiling, "
-        "not zero)": 0.0,
+        "point estimate over those ten, counting the post-discharge volvulus as a treatment death":
+            LEDGER.entry("death_from_the_transplant_itself").lo,
+        "the same ceiling over NINE, the ten with the dog who died removed (NOT ADMISSIBLE: it "
+        "forms the denominator by taking the event out, and it is also the denominator behind the "
+        "paper's own headline cure rate of 89%)":
+            three / LEDGER.value("transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE"),
     }
     out = []
     for label, graft_death in readings.items():
@@ -434,12 +434,27 @@ def which_reading_of_the_transplant_death_lets_anything_pass() -> dict:
             "whole-course death it must not exceed to draw level at day 30": needed,
             "death from everything except the graft": others,
             "readings": tuple(out),
-            "answer": "NO ADMISSIBLE READING CLOSES IT. At this line's own figure the programme "
-                      "is 0.181 of mortality over the line. Even at the inadmissible 3-of-13 it "
-                      "is still over. Only a flat zero passes, and a cohort with no events does "
-                      "not score zero. So the graft is not rejected by a shadow price or by a cap "
-                      "it never met -- it is rejected on risk and benefit measured in the same "
-                      "currency, and the amount it misses by is stated.",
+            "answer": "IT TURNS ON WHICH READING OF ONE COHORT'S MORTALITY, AND THE TWO "
+                      "DEFENSIBLE READINGS DISAGREE. At the zero-event ceiling over the ten dogs, "
+                      "0.300, whole-course death is 0.343 and the programme fails day 30. At the "
+                      "point estimate that counts the post-discharge volvulus, 0.100, whole-course "
+                      "death is 0.155 and THE PROGRAMME PASSES. The second is a point estimate "
+                      "with a real event in it, not a zero-event cohort scored at zero, so it is "
+                      "admissible -- which is a correction to this line's earlier claim that no "
+                      "admissible reading closed the gap. Read at the unflattering end, as "
+                      "mortality must be, the ceiling governs and the programme fails; but it is "
+                      "now a CANDIDATE failing one gate on one reading of ten dogs, not a "
+                      "rejection.",
+            "AND THE BENEFIT MUST BE READ THE SAME WAY": "NEVER WEIGH A DERIVED CONVERSION OF AN "
+                "OUTCOME AGAINST A RISK THE SAME PAPER STATES OUTRIGHT. This line credits the "
+                "graft through a cure-fraction key read at its lower bound while reading the "
+                "mortality at its upper bound. Both ends unfavourable is this line's rule for an "
+                "agent property, and it is defensible -- but the paper reports the outcome "
+                "DIRECTLY, in the same dogs as the deaths: eight of the ten who had not relapsed "
+                "alive past four years, against 11 per cent alive at two years under standard "
+                "care. Eighty per cent past four years against a thirty per cent mortality "
+                "ceiling is not a rejection. The cohort is the limit here, not the arithmetic: "
+                "ten dogs, read retrospectively across four hospitals, B-lineage only.",
             "AND A WARNING ABOUT THE DENOMINATOR":
                 "This is where a sibling line reached 3 of 13. THE CONDITIONED COHORT IS NOT THE "
                 "15 MINUS THE 2 WHO DIED. Removing the dogs who died in order to define the group "

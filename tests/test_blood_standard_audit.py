@@ -72,3 +72,32 @@ def test_the_arrest_figure_is_inert_by_design_and_says_so():
     inert = {c["key"] for c in SA.the_inert_caveats()}
     assert "arrest_share_of_growth_kinase_inhibitor" in inert
     assert LEDGER.for_a_verdict("arrest_share_of_growth_kinase_inhibitor") == 0.0
+
+
+def test_the_four_strata_are_checked_by_swinging_an_input_and_not_by_printing_rows():
+    """A sibling line's stratum check was scored over a programme containing none of the
+    stratum-specific agent, so swinging an input moved not one cell while printing rows that read
+    like a tested stratum. Both halves of this line's answer are asserted, because they point
+    different ways and reporting only one of them would be the same defect in a new costume."""
+    out = SA.are_the_four_strata_actually_tested()
+    # the stratum genuinely reaches the escape layer: the applicable sets differ
+    assert out["the stratum does reach the escape layer"]
+    assert len(set(out["standing escapes applicable per stratum"].values())) > 1
+    # and the identical worst route is therefore a result, not a wiring failure
+    routes = out["the worst route and its surviving agents, per stratum"]
+    assert len({r for r, _agents in routes.values()}) == 1, (
+        "if the strata ever select different routes this finding must be restated")
+    # the decorative half, pinned with its numbers so a later change cannot inherit this pass
+    assert out["the lineage potency is INERT"]
+    assert out["net logs as stored"] == out["net logs with the lineage potency removed entirely"]
+
+
+def test_an_inert_input_is_registered_with_the_numbers_that_prove_it():
+    """Where an input is inert the register must carry the proof, so a change that makes it
+    load-bearing fails instead of inheriting the pass."""
+    out = SA.are_the_four_strata_actually_tested()
+    for field in ("net logs as stored", "net logs with the lineage potency swung by the stratum-check factor",
+                  "net logs with the lineage potency removed entirely"):
+        assert len(out[field]) == 4, "all four strata must be shown, not a summary of them"
+    assert "decoration" in out["second half -- WHAT IS DECORATIVE"]
+    assert "lineage-agnostic" in out["first half -- WHAT THIS IS NOT"]

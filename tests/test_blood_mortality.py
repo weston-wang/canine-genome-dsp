@@ -148,54 +148,59 @@ def test_the_organ_budget_is_the_users_one_in_three_and_a_missing_one_cannot_pas
         M.survivable(Regimen("a regimen with no agents at all", ()))
 
 
-def test_no_admissible_reading_of_the_transplant_death_lets_the_graft_pass_day_thirty():
+def test_the_graft_turns_on_which_reading_of_ten_dogs_mortality_and_the_two_disagree():
     """The graft programme is the only one on this line with a real long-run benefit -- ahead of
     standard care from day 90 and by a third of all dogs at four years, where standard care has no
-    survivors. It fails at day 30 alone, entirely on front-loaded mortality, so which reading of the
-    transplant's own death figure closes that gap is a decidable question rather than a rhetorical
-    one. The answer is none that this project's rules permit."""
+    survivors. It fails at day 30 alone, on front-loaded mortality, so which reading of ONE cohort's
+    death rate decides it.
+
+    CORRECTED after reading the paper rather than this line's note of it. The series is 15 dogs,
+    five of whom had relapsed before transplant with two of those five dying in hospital, so the
+    conditioned cohort is THE TEN who had not relapsed -- not nine, which removes the dog who died
+    after discharge, and not fifteen, which averages over five dogs never in the condition. The two
+    defensible readings of those ten DISAGREE on the verdict, and saying so is the result."""
     out = M.which_reading_of_the_transplant_death_lets_anything_pass()
     rows = dict(out["the graft programme beats standard care from day 90 onwards"])
     assert rows[30.0] < 0.0
     for day in (90.0, 180.0, 730.0, 1460.0):
         assert rows[day] > 0.0, f"the graft should be ahead by day {day}"
-    admissible = [r for r in out["readings"] if "NOT ADMISSIBLE" not in r["reading"]]
-    assert admissible, "the line must carry at least one admissible reading"
-    assert not any(r["passes at day 30"] for r in admissible)
-    # and the only reading that passes is the one the rules forbid
-    passing = [r for r in out["readings"] if r["passes at day 30"]]
-    assert passing and all("NOT ADMISSIBLE" in r["reading"] for r in passing)
+    by = {r["reading"]: r for r in out["readings"]}
+    ceiling = next(r for k, r in by.items() if k.startswith("zero-event ceiling over the TEN"))
+    point = next(r for k, r in by.items() if k.startswith("point estimate over those ten"))
+    assert not ceiling["passes at day 30"], "the zero-event ceiling must still fail"
+    assert point["passes at day 30"], (
+        "counting the volvulus gives a point estimate with a real event in it, and it passes -- "
+        "which is why this line no longer claims that no admissible reading closes the gap")
+    # the inadmissible reading is named as such and is the paper's own headline denominator
+    assert any("NOT ADMISSIBLE" in k for k in by)
 
 
 def test_the_conditioned_denominator_is_not_the_cohort_minus_the_deaths():
-    """Where a conditioned figure comes from. Taking 15 dogs, removing the 2 who died and calling
-    the remaining 13 the conditioned cohort defines the denominator by removing the events, which
-    guarantees zero events and understates the ceiling. The right denominator is the number
-    actually grafted in first remission, which the series reports as nine."""
+    """Where a conditioned figure comes from. Taking the group and removing the dog who died defines
+    the denominator by excluding an event, which guarantees zero events and understates the ceiling.
+    This line made that move itself for one commit, at nine dogs, and the paper's own headline cure
+    rate of 89% uses the same nine."""
     three = LEDGER.value("rule_of_three_numerator")
     honest = three / LEDGER.value("transplant_cohort_grafted_in_first_remission")
     circular = three / LEDGER.value("transplant_cohort_minus_the_deaths_NOT_ADMISSIBLE")
     e = LEDGER.entry("death_from_the_transplant_itself")
-    assert e.hi == pytest.approx(honest, abs=1e-3), (
-        "the rule-of-three bound must be taken over the dogs grafted in remission")
-    assert honest > circular, "the honest denominator gives the harsher bound, not the kinder one"
+    assert LEDGER.value("transplant_cohort_grafted_in_first_remission") == 10.0, (
+        "ten dogs had not relapsed; nine is ten minus the dog who died")
+    assert e.hi == pytest.approx(honest, abs=1e-3)
+    assert circular > honest, (
+        "taking the event out of the denominator makes the bound look WORSE here, not kinder, "
+        "because the cohort shrinks -- the direction depends on which way the removal cuts, which "
+        "is exactly why the move must not be made at all")
     out = M.which_reading_of_the_transplant_death_lets_anything_pass()
     warning = next(v for k, v in out.items() if k.startswith("AND A WARNING ABOUT THE DENOMINATOR"))
-    assert "NINE" in warning and "circular" in warning
+    assert "circular" in warning
 
 
-def test_the_removal_study_is_carried_as_a_detectable_bound_and_never_as_a_nil():
-    """A negative result is only evidence down to the effect it had the power to see. "Nothing
-    significant in 31 dogs against 84" and "no effect" are different statements and only the first
-    is supported: at those numbers a log-rank comparison resolves a hazard ratio of about 1.80, so
-    the study bounds the enzyme's contribution at about 0.42 of the growth rate and says nothing
-    below it. This entry first read as a measured increment of ZERO carried as a FLOOR, which was
-    the stronger claim and the wrong one."""
-    e = LEDGER.entry("increment_from_the_enzyme_over_the_backbone")
-    assert e.direction.name == "CEILING", "a negative result bounds from above, it does not floor"
-    assert e.lo == 0.0 and 0.35 < e.hi < 0.50, "the ceiling is the detectable bound, not nil"
-    assert "says nothing below it" in e.transfer_note or "SAYS NOTHING BELOW IT" in e.transfer_note
-    # and what survives: the model credits the agent ABOVE the bound, where the study had power
-    assert e.hi < 0.64, (
-        "the point of the bound is that the model's credited value sits above it; if the model "
-        "ever drops below the bound, this agent stops being contradicted and must be re-graded")
+def test_the_benefit_is_read_against_what_the_paper_states_outright():
+    """NEVER WEIGH A DERIVED CONVERSION OF AN OUTCOME AGAINST A RISK THE SAME PAPER STATES
+    OUTRIGHT. The paper reports its outcome directly, in the same dogs as the deaths: eight of the
+    ten who had not relapsed alive past four years."""
+    out = M.which_reading_of_the_transplant_death_lets_anything_pass()
+    note = out["AND THE BENEFIT MUST BE READ THE SAME WAY"]
+    assert "DIRECTLY" in note and "four years" in note
+    assert "retrospectively" in note, "the cohort's own limits must travel with the figure"

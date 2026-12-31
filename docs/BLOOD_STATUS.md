@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 172 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 173 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 52 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -1252,3 +1252,59 @@ Checked at the same time, from a sibling line's artefact: nothing in this surviv
 ledger value at import. `EPISODES` stores keys as strings and resolves them at call time, which is
 why the caveat probe's overrides demonstrably move numbers. One mislabelled episode was found and
 fixed in passing — the transplant death carried the enzyme's description.
+
+## B.20 — The transplant paper read directly, and a correction to B.19
+
+B.19 said no admissible reading of the transplant's mortality closed the day-30 gap. **That was
+wrong, because the denominator was wrong — twice — and the correction changes the verdict from a
+rejection to a candidate.**
+
+Read from the paper rather than from this line's note of it
+([PMID 35789057](https://doi.org/10.1111/vco.12847)): 15 dogs transplanted at four facilities,
+retrospectively. **Five had relapsed before transplant**, and **two of those five died in hospital**.
+The group every programme here transplants under is therefore **the ten who had not relapsed**, among
+whom **nobody died in hospital**. One of the ten died soon after discharge of a presumed gastric
+dilatation-volvulus, which is why the paper's own cure rate of 89% is 8 of 9 rather than 8 of 10.
+
+Both of this line's earlier denominators were wrong in the same way, one step apart. Fifteen averages
+over five dogs who were never in the condition. Nine takes the ten and removes the dog who died —
+defining a cohort by excluding its event, which guarantees zero events. The honest denominator is ten.
+
+| reading of the ten dogs | transplant death | whole-course | day 30 |
+|---|---|---|---|
+| zero-event ceiling, 3/10 (what this line reads) | 0.300 | 0.343 | fails |
+| point estimate counting the volvulus, 1/10 | 0.100 | 0.155 | **passes** |
+| ceiling over nine (not admissible; the paper's own headline denominator) | 0.333 | 0.374 | fails |
+
+**The two defensible readings disagree, and saying so is the result.** B.19's claim rested on the
+argument that a cohort with no events does not score zero — true, and it does not apply to 1 of 10,
+which is a point estimate with a real event in it. Read at the unflattering end, as mortality must
+be, the ceiling governs and the programme still fails by 0.150 of mortality. But it is now a
+**candidate failing one gate on one reading of ten dogs**, not a rejection.
+
+**And the rule that goes with it: never weigh a derived conversion of an outcome against a risk the
+same paper states outright.** This line credits the graft through a cure-fraction key read at its
+lower bound while reading the mortality at its upper bound. Both ends unfavourable is the rule for
+an agent property and it is defensible — but the paper reports its outcome *directly, in the same
+dogs as the deaths*: **eight of the ten who had not relapsed alive past four years**, against 11%
+alive at two years under standard care. Eighty per cent past four years against a thirty per cent
+mortality ceiling is not a rejection. What limits this is the cohort, not the arithmetic: ten dogs,
+read retrospectively across four hospitals, B-lineage only.
+
+**Also checked: are the four lineage strata actually tested?** A sibling line found a stratum check
+scored over a programme containing none of the stratum-specific agent, so swinging an input moved
+nothing while printing rows that read like a tested stratum. This line's answer has two halves
+pointing different ways, and `blood_standard_audit.are_the_four_strata_actually_tested()` reports
+both.
+
+- **What this is not.** The stratum does reach the escape layer and the applicable escape sets
+  genuinely differ — 30, 28, 28, 27. The four strata nevertheless select the *same* worst route with
+  the *same* surviving agents, and that is a result rather than a bug: **what defeats this programme
+  is lineage-agnostic**, which is the strongest support available for the founding decision that one
+  programme must close in all four strata.
+- **What is decorative.** The one lineage-restricted potency is **inert**. Swinging it by the
+  registered factor, or deleting it, moves no number in any stratum including the two it applies to,
+  because its agent never survives the worst route. So nothing here tests a stratum-specific kill,
+  and any statement that the T-lineage stratum was tested *with that agent* is decoration. It is
+  registered with the numbers proving the inertness, so a change that makes it load-bearing fails a
+  test rather than inheriting this pass.
