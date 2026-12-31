@@ -30,6 +30,33 @@ them from the package and `tests/test_soft_tissue_enumeration.py` fails when the
 > **tripling the number of states that clear at all**, and a trade weighed against the old bar
 > cannot stand on the new one. It is one line of code either way.
 >
+> **2a. AND THE RE-TAKEN DECISION NOW HAS A COMPUTED ANSWER, under the project's own rule rather
+> than a preference (added 19:42).** The whole question turns on how an UNMEASURED severe-harm rate is
+> priced, and the standing instruction is explicit: never swept flat, derived from a measured
+> full-dose rate where one exists, and otherwise **the drug class at its maximum tolerated dose,
+> labelled a class assumption**. Priced all three defensible ways at the binding state:
+>
+> | basis for its severe wound rate | rate | worst organ | passes | inside budget |
+> |---|---|---|---|---|
+> | its own 0 of 10, Jeffreys (what the code uses) | 0.045 | 0.3272 | **yes** | 0.316 |
+> | the comparable local method, 3 of 22 (the rule-15 bound) | 0.136 | 0.4035 | no | 0.096 |
+> | **the class at its MTD, 1 of 6 (the standing rule)** | 0.167 | **0.4390** | **no** | 0.086 |
+>
+> **Two of the three reject it outright, and the only one that admits it is the one that reads zero
+> observed events in ten dogs as near-safety** -- which is the reading the standing instruction
+> warns against in those words. So the element stays out, and the recommendation is no longer a
+> preference: it fails the gate under the project's own rule for an unmeasured rate. The judgement
+> left is narrow and should be stated rather than hidden: a zero count is arguably a count, so
+> whether the class anchor applies at all is the one thing a person has to decide, and the three
+> readings above bracket it.
+>
+> **2b. WHAT THIS MAKES THE REAL OBSTACLE, which is the finding worth carrying.** Both agents that
+> would take the clearing count from 3 of 12 to 9 of 12 are rejected by the SAME ORGAN, and neither
+> is rejected for want of effect. The wound is spent 0.240 of its 0.33 budget by the operation and
+> the bed reading before any adjuvant is considered, leaving 0.046 of headroom, and every local
+> adjuvant in the catalogue costs more than that. **Under the new bar the thing standing between this
+> line and nine of twelve is the wound's toxicity budget, not the catalogue.**
+>
 > **3. RETIRED AS SUPERSEDED: the ten-year area-between-curves item and the life table past age 15.**
 > The bar does not ask how many years the dog gets, so neither is needed. The whole-class figure
 > keeps its place and changes role: five-year survival at the hardest state going from 0.149 to 0.30
@@ -46,8 +73,11 @@ them from the package and `tests/test_soft_tissue_enumeration.py` fails when the
 > clearing claim. The new bar does not require rebuilding the model here; it requires reading the
 > clearing half of an answer this file already computes, and accepting a much lower number.
 
-**As of 2026-12-31, FIFTH entry. Every earlier programme in this file is SUPERSEDED, and so are
-their figures.** Two elements were found mispriced in opposite directions and the net-survival gate
+**As of 2026-12-31. Every earlier programme in this file is SUPERSEDED, and so are their figures.**
+*(This line used to name its own position as an ordinal, the fifth, while the file holds 54 numbered
+findings plus the two unnumbered sections above and below. A block that certifies its own currency by a count it does not
+recompute drifts silently, and no test can fail on it; the count is gone rather than corrected, and a
+test now checks that no self-description of position survives here.)* Two elements were found mispriced in opposite directions and the net-survival gate
 then rejected a third, so the recommended programme has changed; and the headline is now a PAIR of
 counts rather than one, because holding and clearing were scored separately for the first time.
 
@@ -122,6 +152,12 @@ reasonable and the direction is the opposite of the one expected.
 survival at the hardest state goes from 0.149 to **0.301 at the Rottweiler neoplasia share and 0.348
 counting mass-associated deaths** -- it roughly doubles. That is a large number and it supports the
 premise. It is not what this one line's programme buys, and the record keeps the two apart.
+
+**EVERYTHING FROM HERE TO THE END OF THIS BLOCK IS PHRASED IN TWO-YEAR AND FIVE-YEAR POINTS, AND THE
+BAR NO LONGER ASKS THAT QUESTION (marked 2026-12-31 19:42).** The figures are correct as computed and
+are kept because they are the evidence behind two decisions that were taken; none of them is a verdict
+any more, and none may be quoted as a reason to include or exclude an agent. Read the bar-reset block
+at the top first.
 
 **WHAT A PERFECT CURE IS WORTH, which bounds every argument about an agent.** Priced before any
 agent is adjudicated, by reading each state's survival with the cancer gone outright against its

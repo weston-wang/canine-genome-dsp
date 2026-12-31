@@ -1485,3 +1485,52 @@ def test_age_is_not_used_to_decide_what_is_worth_doing():
     assert "light_heat_and_local_drug" not in rp.RECOMMENDED.elements
     # the barred quantity is still computed, for reporting a consequence
     assert callable(sv.what_a_cure_is_worth)
+
+
+def test_the_current_answer_does_not_certify_its_own_position_by_a_count():
+    """A block that says which entry it is, by a number nobody recomputes, drifts silently.
+
+    This file's current answer read "FIFTH entry" while the file held 54 numbered findings. No test
+    anywhere can fail on that, which is why it is checked here rather than assumed.
+    """
+    doc = pathlib.Path(__file__).resolve().parents[1] / "docs" / "SOFT_TISSUE_STATUS.md"
+    text = doc.read_text()
+    answer = text.split("\n---\n")[0]
+    for ordinal in ("FIRST entry", "SECOND entry", "THIRD entry", "FOURTH entry", "FIFTH entry",
+                    "SIXTH entry", "SEVENTH entry"):
+        assert ordinal not in answer, (
+            f"the current answer certifies its own position as the {ordinal}, which nothing "
+            f"recomputes; say the date instead")
+    numbered = [int(m) for m in re.findall(r"^\*\*(\d+)\.", text, re.M)]
+    assert numbered and max(numbered) >= 54, (
+        "the numbered findings should only grow; a drop means a section was overwritten")
+
+
+def test_an_unmeasured_harm_rate_is_priced_by_the_standing_rule_and_not_by_its_absence():
+    """The one open decision, answered under the project's own rule for an unmeasured rate.
+
+    The standing instruction: never swept flat, derived from a measured full-dose rate where one
+    exists, otherwise the drug class at its maximum tolerated dose labelled a class assumption. Two
+    of the three defensible pricings reject the element; only its own zero-of-ten admits it.
+    """
+    state = cl.State("I", cl.INTACT, cl.ROOM_FOR_A_MARGIN)
+    with_it = dataclasses.replace(
+        rp.RECOMMENDED, elements=rp.RECOMMENDED.elements + ("light_heat_and_local_drug",))
+    els = with_it.for_state(state)
+    real = ev.FIGURES["light_heat_severe_wound_event"]
+    verdicts = {}
+    for label, kw in (("own zero of ten", dict(k=0, n=10)),
+                      ("comparable method", dict(k=3, n=22)),
+                      ("class at MTD", dict(k=tx.CLASS_ANCHOR_K, n=tx.CLASS_ANCHOR_N))):
+        ev.FIGURES["light_heat_severe_wound_event"] = dataclasses.replace(real, **kw)
+        try:
+            verdicts[label] = tx.passes(tx.Course(els, {}), np.random.default_rng(7), 3000)
+        finally:
+            ev.FIGURES["light_heat_severe_wound_event"] = real
+    assert verdicts["own zero of ten"]["passes"], "only its own zero count admits it"
+    assert not verdicts["comparable method"]["passes"]
+    assert not verdicts["class at MTD"]["passes"], (
+        "under the standing rule for an unmeasured rate it fails the gate, which is why the "
+        "exclusion is no longer a preference")
+    assert verdicts["class at MTD"]["worst_load"] > tx.BUDGET * 1.2
+    assert "light_heat_and_local_drug" not in rp.RECOMMENDED.elements
