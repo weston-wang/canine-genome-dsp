@@ -56,3 +56,20 @@ def test_p53_stratum_moves_depth_not_verdict():
 def test_the_unread_paper_is_named_as_unread():
     assert "ABSTRACT ONLY" in Z.WHOLE_PAPER_CHECK["Wang 2024 (PMID 38570028)"]
     assert Z.PARENT_STATE_CHECK["does_any_figure_here_rest_on_the_parent_state"].startswith("NO")
+
+
+def test_low_dose_inducer_does_not_close_the_band():
+    d = Z.low_dose_inducer(n=6000)
+    assert d["median_logs"] < 3.0
+    assert d["share_of_prior_closing_the_band"] < 0.1
+    assert d["share_of_prior_closing_the_slow_stratum"] < 0.01
+
+
+def test_splitting_the_dose_loses_depth_because_the_curve_is_convex():
+    assert 2 * float(Z.logs_per_cycle(0.35, 0.8)) < float(Z.logs_per_cycle(0.70, 0.8))
+
+
+def test_measured_kill_of_senescent_cells_and_p53_general_form():
+    k = Z.kill_of_senescent_implied()
+    assert 0.74 < min(k.values()) and max(k.values()) < 0.91
+    assert "GRADED" in Z.P53_IN_GENERAL_FORM

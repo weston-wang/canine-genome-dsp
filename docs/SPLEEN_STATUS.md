@@ -5699,3 +5699,24 @@ per course. So depth per cycle is `-log10(1 - arrested share x kill)`: about 0.2
   cleared, with a more reversible arrest. Forward track, five cycles: p53 intact median 1.19 logs
   (closes the band in 0.025 of prior), p53 lost 0.61 (never). OPEN in both; the stratum moves the
   depth, not the verdict.
+
+### Senolytic axis: low-dose inducer scored, paper read (2026-12-31)
+
+**p53, general form (record this way on every line):** a GRADED property, not an on/off gate. It
+scopes the size of a route, not its existence. Confirmed in this tumour type: the TP53-mutated
+line arrested MORE (0.78) than the other (0.67).
+
+**The paper was obtainable** as its preprint (bioRxiv 10.1101/2023.10.19.563192; published as
+PMID 38570028). Two human lines, in vitro, no regrowth test. Arrested share after cisplatin
+0.67-0.78; kill of arrested cells by the senolytic 0.75-0.90 (derived from before/after marker
+fractions, a ceiling). Per-cycle ceiling 0.30-0.53 logs. "Low dose" there means a third of the
+IC50 held for six days, which a dog's blood does not hold after one infusion.
+
+**Low-dose inducer inside the budget** (`hsa_senolytic.low_dose_inducer`; harm is a CLASS
+ASSUMPTION at maximum tolerated dose for both drugs, probit in dose): best schedule per draw gives
+median 0.78 logs (5-95%: 0.14-2.46) over about 32 cycles at half dose. Middle band 0.73 to 0.83
+cleared at the median; band closes in 0.026 of the prior, slow stratum in 0.001. NOT better than
+five full-dose cycles after doxorubicin (0.94). Reason: depth per cycle is convex in the arrested
+share, so trading dose for cycles loses. The leverage is an arrested share near 1 in one cycle.
+Dominant unknown: the senolytic's own harm at full dose. Verdict unchanged: OPEN, reachable but
+not deep enough.

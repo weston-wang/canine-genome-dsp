@@ -239,3 +239,94 @@ def by_p53_stratum(n: int = 200_000, seed: int = 11) -> dict:
     out["verdict"] = "OPEN in both, reachable but not deep enough. The stratum moves the depth, " \
                      "not the verdict."
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# THE INDUCER IS WHERE THE LEVERAGE IS: LOW-DOSE PLATINUM, SCORED (2026-12-31)
+# ---------------------------------------------------------------------------------------------
+# The paper's full text WAS obtainable, as its preprint (bioRxiv 10.1101/2023.10.19.563192,
+# published as PMID 38570028). Read through a summarising fetch, so figures below are as that
+# read returned them. Two HUMAN lines of this tumour type, in vitro only, no regrowth test:
+WANG_2024 = {
+    "arrested_share_after_cisplatin": (0.67, 0.78),   # SA-beta-gal positive, 6 DAYS continuous
+    "arrested_share_after_paclitaxel": (0.48, 0.61),
+    "senescent_fraction_before_and_after_ABT263": {"line 1": (0.72, 0.23), "line 2": (0.79, 0.28),
+                                                   "paclitaxel": (0.61, 0.28)},
+    "cisplatin_inducing_conc_uM": (2.5, 5.0), "cisplatin_IC50_uM": (7.66, 38.0),
+    "p53": "the line with MUTATED TP53 arrested MORE (0.78), which confirms in this tumour type "
+           "that p53 is not an on/off gate",
+    "readout": "marker-positive fraction and viability at a fixed time; colony assay shown "
+               "without counts. NOT clonogenic depth, so still a prior -- now a narrow one.",
+    "what_low_dose_means": "a third of the in-vitro IC50 held for SIX DAYS. That is 'low' "
+                           "against these resistant lines' IC50, not against what a dog's blood "
+                           "holds after one infusion, where free drug falls within hours. So the "
+                           "in-vitro share is a CEILING in the dog (CLASS REASONING on exposure "
+                           "time; no canine free-platinum curve was retrieved in three searches).",
+}
+
+
+def kill_of_senescent_implied() -> dict:
+    """From before/after marker fractions, if never-arrested cells are untouched and do not grow
+    in the 48 h (if they grow, this OVERSTATES the kill: a ceiling)."""
+    out = {}
+    for name, (b, a) in WANG_2024["senescent_fraction_before_and_after_ABT263"].items():
+        left = a * (1 - b) / (1 - a)
+        out[name] = round(1 - left / b, 3)
+    return out
+
+
+def low_dose_inducer(n: int = 20_000, seed: int = 13) -> dict:
+    """Best (inducer dose, senolytic dose, cycles) per draw inside the whole-course gate.
+
+    Harm, per the standing rule for an unmeasured rate: CLASS AT ITS MAXIMUM TOLERATED DOSE,
+    Beta on 1 of 6, probit in log dose with the slope swept 0.5-2.0 per halving. A CLASS
+    ASSUMPTION, not a measurement, for both drugs. Inducer charged to kidney (room after the
+    recorded 0.094); the forward senolytic to a FREE organ with the whole 0.33 -- generous, and
+    labelled so. Arrested share and kill fall linearly with dose (conservative)."""
+    from scipy.stats import norm
+    r = np.random.default_rng(seed)
+    s_top = r.uniform(*WANG_2024["arrested_share_after_cisplatin"], n)
+    vivo = r.uniform(0.3, 1.0, n)                       # exposure-time discount, labelled prior
+    k_top = r.uniform(0.75, 0.90, n)                    # kill_of_senescent_implied()
+    p1, p2 = r.beta(1.5, 5.5, n), r.beta(1.5, 5.5, n)
+    sl1, sl2 = r.uniform(0.5, 2.0, n), r.uniform(0.5, 2.0, n)
+    keep1 = (1 - 0.33) / (1 - 0.094)
+    keep2 = 1 - 0.33
+    best = np.zeros(n); best_n = np.zeros(n); best_f = np.zeros(n)
+    doses = (1.0, 0.7, 0.5, 0.35, 0.25, 0.125)
+    np.seterr(divide='ignore')
+    for f1 in doses:
+        r1 = norm.cdf(norm.ppf(p1) - sl1 * np.log2(1 / f1))
+        n1 = np.floor(np.log(keep1) / np.log(1 - r1))
+        for f2 in doses:
+            r2 = norm.cdf(norm.ppf(p2) - sl2 * np.log2(1 / f2))
+            n2 = np.floor(np.log(keep2) / np.log(1 - r2))
+            cyc = np.minimum(np.minimum(n1, n2), 34)    # one every three weeks, two years
+            logs = cyc * logs_per_cycle(s_top * vivo * f1, k_top * f2)
+            up = logs > best
+            best[up], best_n[up], best_f[up] = logs[up], cyc[up], f1
+    rk = lambda a: np.argsort(np.argsort(a))
+    return {"median_logs": round(float(np.median(best)), 2),
+            "p5_p95_logs": [round(float(q), 2) for q in np.quantile(best, [0.05, 0.95])],
+            "median_cycles": int(np.median(best_n)),
+            "median_inducer_dose_fraction": float(np.median(best_f)),
+            "share_of_prior_closing_the_band": round(float((best >= 3.0).mean()), 3),
+            "share_of_prior_closing_the_slow_stratum": round(float((best >= 6.0).mean()), 3),
+            "ceiling_per_cycle_in_vitro": [round(float(logs_per_cycle(0.67, 0.75)), 2),
+                                           round(float(logs_per_cycle(0.78, 0.90)), 2)],
+            "dominant_unknown": max(
+                {"dose-response slope of the inducer's harm": abs(np.corrcoef(rk(sl1), rk(best))[0, 1]),
+                 "inducer harm at full dose": abs(np.corrcoef(rk(p1), rk(best))[0, 1]),
+                 "senolytic harm at full dose": abs(np.corrcoef(rk(p2), rk(best))[0, 1]),
+                 "dose-response slope of the senolytic's harm": abs(np.corrcoef(rk(sl2), rk(best))[0, 1]),
+                 "in-dog exposure discount": abs(np.corrcoef(rk(vivo), rk(best))[0, 1])}.items(),
+                key=lambda kv: kv[1])[0],
+            "why_more_cycles_do_not_help": "-log10(1 - share x kill) is CONVEX: halving the dose to "
+                "afford twice the cycles more than halves the depth of each. The leverage is an "
+                "arrested share near 1 in a single cycle, not the cycle count.",
+            "_best": best}
+
+
+P53_IN_GENERAL_FORM = ("A GRADED PROPERTY, NOT AN ON/OFF GATE: it scopes the SIZE of a route, not "
+                       "its existence. Score a stratum like this with two priors, never as "
+                       "works / fails.")
