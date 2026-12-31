@@ -2297,3 +2297,65 @@ survival's length rather than a constant — so it must be set to one where the 
 contain a tail, and swept where no interval is published. No same-dogs interval pair exists in this
 disease in the record: Arenas 2016 reports disease-free survival p=0.015 and overall survival p=0.048
 with no medians, which is the independent sign of the effect and not a measurement of its tail.
+
+---
+
+## Thirty-first entry (2026-12-31) — the assertions pinned to figures the corrections moved
+
+A sibling line found a survival gate still calling a function that used a superseded interval, while
+the corrected value sat in a constant twenty lines below: **the correction had been applied to a second,
+nearly identical function used by a different analysis, and not to the one the gate calls.** Nothing
+caught it because a test asserted the advantage exceeds 0.5, which is what the uncorrected path
+produced. This line has had the most corrections of any tonight and its suite went 200 → 216 across
+them, so most assertions survived every one — and an assertion that survives a correction of that size
+is either testing a structure or testing nothing. Three checks, and two of them found something.
+
+**1. Near-identical function bodies: none.** Every function in the `mammary_*` modules was compared by
+its parsed body rather than its name, twice — once exactly, and once with every constant and identifier
+blanked so that a twin differing only in its numbers would still collide. Zero duplicates on both
+passes, so the sibling line's mechanism cannot have occurred here structurally.
+
+**2. The two scoring paths disagree, and the flattering one reaches the report.** Comparing bodies
+could not find this; comparing outputs did. The report path (`the_two_axes`) sums each agent's kill at
+**full dose, with no site access and no weighting by its share of the course**; the verdict path
+(`what_the_catalogue_supplies`) applies all three.
+
+| stratum | report | verdict | gap |
+|---|---|---|---|
+| stage 0 | 0.085 | 0.059 | 0.026 |
+| stage I | 0.085 | 0.057 | 0.028 |
+| stage II | 0.572 | 0.394 | 0.178 |
+| stage IIIA | 0.859 | 0.475 | 0.384 |
+| stage IIIB | 0.859 | 0.475 | 0.384 |
+
+Neither is wrong — they answer different questions — but the raw sum sits beside a holding threshold of
+**1.0** in the report, so a reader compares 0.859 to 1.0 and reads the line as within 15% of holding
+when the programme delivers less than half. At stage IIIB the upper bound is **81% above** the
+delivered figure. `the_two_axes` now returns both, with the raw sum labelled an upper bound on the face
+of the report, and a test fails if either disappears.
+
+**3. One assertion was pinned, and it is the one written to forbid pinning.** Of 309 assertions only 17
+carry a figure to two decimals, and exactly one pins a figure the corrections moved:
+
+```
+assert abs(cl.what_the_catalogue_supplies()["kappa delivered"] - 0.4800) < 0.01
+```
+
+It sits inside `test_nothing_was_tuned_to_make_a_test_pass`, whose docstring reads *"The delivered kill
+is what a tuner would have reached for. It is untouched."* The delivered kill is now 0.4746 — **54% of
+the way to failing** — and entry 30's relapse correction takes it to 0.460, which breaks it. The cheap
+repair would have been to edit 0.4800 to 0.460: tuning the test instead of the model, inside the test
+written to forbid tuning. **A guard must not be pinned to the quantity it guards.** Repaired as the
+direction it actually means — a tuner raises the delivered kill *toward* the requirement, so the
+assertion is now one-sided, with the baseline named and dated, and a rise needs a written reason here
+rather than a new number in the test.
+
+**4. The growth bar is SAFE on the wrong-time question, for the sibling line's own reason.** Every
+requirement on this line has `g` in the denominator, so a tail in the growth rate would move every
+margin. There is none: `g = ln(lethal / residual) / T`, which carries the residual **up to a fatal
+burden**, and death is therefore the endpoint being modelled rather than a proxy for time to regrowth —
+so the post-relapse months are *part of the interval* rather than an error in it. Two details make it
+safer still: `T` is **cancer-specific** survival, so competing deaths are already out, and it is the
+**fitted exponential component** — the dogs the operation did not cure — so the cure plateau is out too.
+This answers the question entry 30 left open: of the two numbers, the kills were read off the wrong one
+and the growth bar is read off the right one.

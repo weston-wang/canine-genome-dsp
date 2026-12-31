@@ -111,8 +111,23 @@ def test_the_comparator_curve_itself_is_correct_and_that_was_checked():
 def test_nothing_was_tuned_to_make_a_test_pass():
     """The delivered kill is what a tuner would have reached for. It is untouched. The REQUIREMENT
     moved, and only because growth was made per stratum on its own evidence -- which made the
-    verdict worse in four strata of five, so it is a correction and not a tune."""
-    assert abs(cl.what_the_catalogue_supplies()["kappa delivered"] - 0.4800) < 0.01
+    verdict worse in four strata of five, so it is a correction and not a tune.
+
+    ENTRY 31: THIS ASSERTION WAS ITSELF PINNED, which is the fault it exists to catch. It read
+    `abs(delivered - 0.4800) < 0.01`, a TWO-SIDED band, and sat 54% of the way to failing. Entry
+    30's relapse correction takes the delivered kill to 0.460, which breaks it -- and the cheap
+    repair would have been to edit 0.4800 to 0.460, i.e. to tune the test instead of the model,
+    inside the test written to forbid tuning. A guard must not be pinned to the quantity it
+    guards. The direction is what this test actually means: a tuner raises the delivered kill
+    toward the requirement, so an upward move is the fault and a downward move is a correction.
+    One-sided from here, with the baseline named and dated.
+    """
+    THE_FIGURE_WHEN_THIS_TEST_WAS_WRITTEN = 0.4800
+    delivered = cl.what_the_catalogue_supplies()["kappa delivered"]
+    assert delivered <= THE_FIGURE_WHEN_THIS_TEST_WAS_WRITTEN + 0.01, (
+        f"the delivered kill has RISEN to {delivered:.4f} from {THE_FIGURE_WHEN_THIS_TEST_WAS_WRITTEN}. "
+        "That is the direction a tune moves it, toward the requirement. A rise needs a written "
+        "reason in the status document, not a new number here")
     by_stage = cl.the_requirement_by_stage()
     assert by_stage["stage IIIB"]["kappa needed"] < 1.3301, (
         "stage IIIB is where the old single rate came from, so its requirement should be close to "
@@ -683,3 +698,31 @@ def test_the_prize_calculation_is_not_biased_by_the_post_relapse_tail():
     # The headroom is bounded by non-cancer survival, which no cancer treatment can raise.
     assert r["best possible at two years if the cancer were cured outright"] <= (
         r["survival from non-cancer causes alone"] + 1e-9)
+
+
+def test_the_report_cannot_show_a_raw_kill_sum_beside_a_holding_threshold():
+    """Entry 31: the report path and the verdict path answer different questions.
+
+    `the_two_axes` sums each agent's kill at FULL dose with no site access and no weighting by its
+    share of the course; `what_the_catalogue_supplies` applies all three. Neither is wrong, but the
+    raw sum sits beside a holding threshold of 1.0 in the report, so a reader compares it to 1.0.
+    At stage IIIB it is 0.859 against a delivered 0.475 -- 81% high. It must carry both figures.
+    """
+    for stage in ("stage 0", "stage I", "stage II", "stage IIIA", "stage IIIB"):
+        r = cl.the_two_axes(stage=stage)
+        assert "delivered, which IS comparable to 1.0" in r, (
+            "the report must publish the delivered kill beside the raw sum, or the raw sum reads "
+            "as the delivered one")
+        assert "UPPER BOUND" in r["what that sum is"], (
+            "the raw sum must be labelled an upper bound on the face of the report")
+        assert r["sum of it"] >= r["delivered, which IS comparable to 1.0"] - 1e-9, (
+            f"at {stage} the raw sum must not fall BELOW the delivered kill; if it does, the two "
+            "paths have diverged in the other direction and the labelling is wrong")
+        assert r["how far the upper bound sits above it"] >= 0.0
+
+    # The gap is largest where the dose fractions and the course weighting bite hardest, and that
+    # is the advanced strata -- the ones the verdict is quoted from.
+    wide = cl.the_two_axes(stage="stage IIIB")
+    assert wide["how far the upper bound sits above it"] > 0.3, (
+        "the stage IIIB gap was 0.384 when found; a much smaller gap means the verdict path has "
+        "stopped applying dose or course weighting")

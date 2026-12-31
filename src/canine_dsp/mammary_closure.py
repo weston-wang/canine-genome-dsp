@@ -706,10 +706,21 @@ def the_two_axes(programme=None, site_key: str = "operated field",
         logs[key] = 0.0 if key in mm.ONE_OFF_ALREADY_IN_THE_STARTING_BURDEN else lg
     lethal = LEDGER.get("nh.lethal_burden_log10", "the two axes").central()
     burden = LEDGER.get("nh.residual_burden_log10", "the two axes").central()
+    # ENTRY 31. THIS COLUMN IS AN UPPER BOUND AND MUST SAY SO. It sums each agent's kill at FULL
+    # dose, with no site access and no weighting by how much of the course that agent is dosed for,
+    # whereas the verdict path (what_the_catalogue_supplies) applies all three. The two answer
+    # different questions, but the raw sum sits beside a holding threshold of 1.0 in the report, so
+    # a reader compares it to 1.0 and reads the line as closer than it is. Both are now returned.
+    delivered = what_the_catalogue_supplies(prog, "lung", stage=stage)["kappa delivered"]
     return {
         "stratum": stage,
         "sustained kill, as a multiple of growth (capped at 1.0 by arrest)": kappa,
         "sum of it": sum(kappa.values()),
+        "what that sum is": ("AN UPPER BOUND: every agent at full dose, no site access, and no "
+                             "weighting by its share of the course. Not comparable to the holding "
+                             "threshold of 1.0."),
+        "delivered, which IS comparable to 1.0": delivered,
+        "how far the upper bound sits above it": sum(kappa.values()) - delivered,
         "one-off log-kills, in natural logs (uncapped)": logs,
         "sum of those": sum(logs.values()),
         "starting burden in natural logs": burden * float(np.log(10.0)),
