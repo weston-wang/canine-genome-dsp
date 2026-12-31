@@ -73,3 +73,22 @@ def test_the_lineage_note_is_kept_separate_from_the_clinical_rejection():
 def test_nothing_was_pushed_the_other_way_and_the_citation_count_stays_out():
     assert "None of that was pushed" in p.NOTHING_GOES_THE_OTHER_WAY
     assert "NOT recorded as a measure" in p.NOTHING_GOES_THE_OTHER_WAY
+
+
+def test_the_re_read_changes_nothing_excluded_and_says_why_structurally():
+    d = p.WHAT_THE_DE_TRUNCATION_CHANGES
+    assert "never" in d["scope_of_the_re_read"]
+    ch = d["what_does_change_is_something_this_line_already_accepted"]
+    # the one affected input is this line's own, and it does not move, for a stated direction
+    assert ch["does_it_change_the_input"].startswith("NO")
+    assert "already-conservative" in ch["does_it_change_the_input"]
+    assert "HISTORICAL" in ch["the_qualifications_that_were_cut"]
+    assert "NOT significant" in ch["the_qualifications_that_were_cut"]
+
+
+def test_the_truncation_lesson_is_about_bias_not_loss():
+    assert "BIASED" in p.WHAT_THE_DE_TRUNCATION_CHANGES["the_general_lesson"]
+
+
+def test_the_precision_correction_about_the_grade_4_event_is_recorded():
+    assert "PRECISION" in p.__doc__ and "conflated" in p.__doc__

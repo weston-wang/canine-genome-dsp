@@ -16,7 +16,13 @@ the imports rather than quietly applied:
      partner drug alone, which the dossier omitted and which is close to decisive against the
      agent for a DURABILITY question;
   3. the third checkpoint study turns out to contain a dog with THIS tumour, which the dossier
-     did not say, and its grade 4 event lands on the one organ axis that binds here.
+     did not say, and its grade 4 event lands on the one organ axis that binds here. PRECISION
+     CORRECTION, made after the generator was fixed: the grade 4 event ITSELF was in the dossier
+     all along, inside a collapsed per-arm block, and arm sources were never truncated. What was
+     absent was the identification of the in-disease dog, the cohort being described only as
+     "assorted advanced tumours". The reply that reported this conflated the two; the finding
+     that the antibody belongs on the marrow axis stands, and it was absent from THIS LINE rather
+     than from the dossier.
 
 The third is the only one that changes a number in this programme.
 """
@@ -308,3 +314,65 @@ NOTHING_GOES_THE_OTHER_WAY = (
     "two branches is deliberately NOT recorded as a measure of anything: those modules reason "
     "across all 22 diseases at once, so most of their citations concern other diseases."
 )
+
+
+# ---------------------------------------------------------------------------
+# RE-READ after the dossier generator was fixed. The truncation was biased by construction:
+# each route's evidence was cut at 400 characters of a record that puts the favourable statement
+# first and the source, note, load-bearing flag and tags last, so the cut kept the claim and
+# dropped the qualification every time. Only ROUTE evidence was affected, not arm sources, so
+# none of the four imports above rested on a truncated string.
+# ---------------------------------------------------------------------------
+
+WHAT_THE_DE_TRUNCATION_CHANGES = {
+    "scope_of_the_re_read": "two of this disease's ten route rows gained content, L4 and L9. "
+                            "Nothing that was EXCLUDED on this pass changes, and the reason is "
+                            "structural rather than lucky: the metabolic class was excluded on a "
+                            "paper found by searching here, not on the platform's one-line L10 "
+                            "row, and the four imports came from arm sources, which were never "
+                            "truncated. The route comparison rested on labels and mechanisms, "
+                            "which were intact.",
+    "what_does_change_is_something_this_line_already_accepted": {
+        "the_row": "L9, immune evasion, whose evidence is the extracellular-vimentin vaccine "
+                   "trial (PMID 41009669). This line already cites it, in two places.",
+        "the_qualifications_that_were_cut": "the package's own often_misreported flag; that the "
+            "claim is load-bearing there; that the control arm was HISTORICAL doxorubicin-alone "
+            "rather than concurrent; that the median overall survival change, 136 to 235 days, "
+            "was NOT significant while the 1-year survival and restricted mean were; and that "
+            "the sites it leaves open are durable metastatic control and median survival.",
+        "how_this_line_uses_it": "the one-year survival gain (44% against 14%) is converted into "
+            "an implied vaccine kill of about 0.030/day, which this line then reports as FALLING "
+            "SHORT of the 0.0515/day bar. So the trial is used to argue the vaccine is "
+            "insufficient on its own, which is why the programme carries other agents at all.",
+        "does_it_change_the_input": "NO, and the direction is why. A weaker control and a "
+            "non-significant median both push the vaccine's real contribution DOWN, and this "
+            "line already uses the figure to conclude the vaccine does not reach the bar. A "
+            "qualification that strengthens an already-conservative conclusion does not change "
+            "it. If the line had used the trial to credit the vaccine with closing something, "
+            "this would have mattered a great deal.",
+        "the_modelling_point_it_does_raise": "a one-year survival gain with a non-significant "
+            "median shift is a TAIL effect, not a shift of the whole curve. Converting it into a "
+            "constant per-day kill applied to every dog overstates it for the typical dog and "
+            "understates it for the tail. This line's model happens to represent that correctly "
+            "for a different reason: it splits the tumour into a clone the vaccine sees and one "
+            "it does not, and gives the boost only to the first. A concentrated benefit is what "
+            "that split predicts. Recorded as a point in the model's favour that was arrived at "
+            "independently, not as a justification written after the fact.",
+    },
+    "the_other_row": "L4, apoptosis resistance, gained the standard-of-care survival claim with "
+                     "the same two flags. Nothing new to this line: the 4-6 month figure is the "
+                     "baseline it already works against, and its own reference check corrected "
+                     "the doxorubicin disease-free interval to 126 days on this branch.",
+    "a_mismatch_worth_naming_in_passing": "the evidence record attached to L4 is a claim about "
+                                          "SURVIVAL ON STANDARD CARE, not about apoptosis "
+                                          "resistance. Attaching a population outcome to a "
+                                          "mechanism route is not wrong so much as unfalsifiable: "
+                                          "any route could carry that claim. Noted for the other "
+                                          "branch rather than acted on here.",
+    "the_general_lesson": "a truncation that keeps the head of a record and drops the tail is not "
+                          "lossy, it is BIASED, whenever the record is ordered with the assertion "
+                          "first and its qualifications last -- which is how most evidence records "
+                          "are written. Any summary layer that truncates should be checked for "
+                          "which end it keeps before its output is trusted, and that check is "
+                          "cheaper than re-verifying every figure downstream.",
+}

@@ -2206,3 +2206,56 @@ a setting where it does not hold.
 Nothing was pushed the other way. The shared-citation count between the branches is deliberately
 not recorded as a measure of anything, because those modules reason across all 22 diseases at
 once.
+
+### Re-read after the dossier generator was fixed (2026-12-31)
+
+The truncation was **biased by construction**, not merely lossy: each route's evidence was cut at
+400 characters of a record that puts the favourable statement first and the source, note,
+load-bearing flag and tags last, so the cut kept the claim and dropped the qualification every
+time. Only route evidence was affected; arm sources were never truncated, so none of the four
+imports rested on a cut string.
+
+**Nothing excluded changes, and the reason is structural rather than lucky.** The metabolic class
+was excluded on a paper found by searching here, not on the platform's one-line L10 row; the four
+imports came from arm sources; and the route comparison rested on labels and mechanisms, which
+were intact. Two of this disease's ten rows gained content, L4 and L9.
+
+**What does change is something this line already accepted.** L9's evidence is the
+extracellular-vimentin vaccine trial, which this line cites in two places. The cut qualifications
+were: the package's own *often misreported* flag, that the claim is load-bearing there, that the
+control arm was **historical** doxorubicin-alone rather than concurrent, that the median overall
+survival change of 136 to 235 days was **not significant** while the one-year survival and
+restricted mean were, and that the sites it leaves open are durable metastatic control and median
+survival.
+
+It does not change the input, and the direction is why. This line converts the one-year gain into
+an implied vaccine kill of about 0.030/day and then reports that as **falling short** of the
+0.0515/day bar, which is why the programme carries other agents at all. A weaker control and a
+non-significant median both push the vaccine's real contribution down, so a qualification that
+strengthens an already-conservative conclusion does not overturn it. Had this line used the trial
+to credit the vaccine with closing something, it would have mattered a great deal.
+
+The modelling point it does raise: a one-year survival gain with a non-significant median shift
+is a **tail** effect, not a shift of the whole curve, and converting it into a constant per-day
+kill overstates it for the typical dog while understating it for the tail. This line's model
+happens to represent that correctly for an unrelated reason, because it splits the tumour into a
+clone the vaccine sees and one it does not and gives the boost only to the first. A concentrated
+benefit is what that split predicts. Recorded as a point arrived at independently, not as a
+justification written afterwards.
+
+L4 gained the standard-of-care survival claim with the same flags, which is the baseline this
+line already works against. Noted in passing for the other branch: the record attached to L4 is a
+claim about *survival on standard care*, not about apoptosis resistance, and attaching a
+population outcome to a mechanism route makes it unfalsifiable, since any route could carry it.
+
+**Precision correction to my own report.** The grade 4 thrombocytopenia was in the dossier all
+along, inside a collapsed per-arm block. What was absent was the identification of the in-disease
+dog, the cohort being described only as "assorted advanced tumours". The reply that reported this
+conflated the two. The finding that the antibody belongs on the marrow axis stands, and that was
+absent from **this line** rather than from the dossier.
+
+**General lesson, worth carrying to the other two lines.** A truncation that keeps the head of a
+record and drops the tail is not lossy, it is biased, whenever the record is ordered with the
+assertion first and its qualifications last, which is how most evidence records are written. Any
+summary layer that truncates should be checked for which end it keeps before its output is
+trusted, and that check is cheaper than re-verifying every figure downstream.
