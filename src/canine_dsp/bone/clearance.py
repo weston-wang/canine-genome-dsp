@@ -406,30 +406,51 @@ def a_rate_cannot_be_credited_past_its_course(agent: str, horizon_days: float = 
 # THE HORIZON, STATED WITH THE DOG'S OWN EXPECTED LIFE BESIDE IT
 # ---------------------------------------------------------------------------------------------
 
+AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH = (
+    "RULED BY THE USER ON 2026-12-31, IN HIS OWN WORDS: 'no all of those hold, i believe these "
+    "diseases are part of the reason why dogs dont live longer, so 10 years is an important "
+    "hold', and then 'dont look at age as part of this, im saying that shouldnt be a factor in "
+    "our search from the getgo'. THE REASONING IS A STATISTICAL POINT AND IT IS CORRECT. A "
+    "population lifespan figure is built from dogs who died, and the dogs who died of this "
+    "disease are inside it, so using that figure as a ceiling on what curing the disease is worth "
+    "assumes the answer: remove the cancer deaths and the figure itself moves. This line is where "
+    "that argument is strongest, because this tumour kills dogs that are young by the standards "
+    "of their own breeds. So ten years means ten years ALIVE, no stratum is deprioritised for the "
+    "age of its dogs, and no all-cause or age-based curve may bound the prize. What stays is "
+    "treatment mortality and the toxicity budget, computed in the real animal, because the "
+    "therapy cannot kill the patient."
+)
+
+WHAT_THIS_LINE_HAD_TO_CHANGE = (
+    "Three places treated the dog's remaining years as a ceiling and now report them as a "
+    "consequence instead: this horizon note, which argued that ten years is longer than the dog "
+    "will live; the escape route named for natural lifespan, which is kept as a route the "
+    "programme must survive rather than a bound on what it can win; and the site table's note "
+    "that the ceiling is stated for all dogs. The arithmetic does not move, because nothing on "
+    "this line ever multiplied a kill by a lifespan: the log requirement is a property of the "
+    "burden and the growth rate, and the tail readout is a property of the course. That is why "
+    "this line was the least exposed of the ten, and the exposure it did have was in the prose."
+)
+
 THE_HORIZON = {
     "asked_for": "ten or more years of durability, the user's standing standard across this "
-                 "project",
+                 "project, and settled on 2026-12-31 as ten years ALIVE rather than as a test "
+                 "for cure that the dog need not live to see",
     "the_dog_this_line_treats": "median age 8.2 years at diagnosis, median weight 38 kg, in 90 "
                                 "dogs of this disease who lived past a year (Culp 2014, PMID "
-                                "25356715, doi 10.2460/javma.245.10.1141); the 48-dog "
-                                "carboplatin cohort gives the same median weight and found that "
-                                "dogs under 40 kg lived longer than larger ones (p = 0.007, "
-                                "Bergman 1996, PMID 8683484)",
-    "why_it_matters": "a breed that reaches 38 kg at eight years of age does not have ten years "
-                      "of life left. So a ten-year disease-free horizon is longer than the dog "
-                      "will live, and a programme that reaches it has not merely controlled the "
-                      "disease: the dog has died of something else first. The horizon is "
-                      "therefore a statement about the DISEASE, not a prediction about the dog, "
-                      "and every figure on this line is reported that way.",
-    "how_this_line_reports_it": "the arithmetic is run to ten years because that is what was "
-                                "asked for, and the share still alive is reported at 1, 2, 3, 5 "
-                                "and 10 years so that the point where the dog's own lifespan "
-                                "takes over is visible rather than buried.",
-    "not_decided_here": "whether to read the curve to five years instead is a question for the "
-                        "user, because it changes what 'durable' means across every line of this "
-                        "project. A sibling line reads to five on the same reasoning. This line "
-                        "states both and changes nothing until the user says.",
+                                "25356715, doi 10.2460/javma.245.10.1141), and median 8.1 years "
+                                "at 38.8 kg in the 309-dog trial",
+    "why_it_matters": "it fixes what the arithmetic is asked to deliver. It is NOT a licence to "
+                      "bound the prize by how long the dog would otherwise live: " +
+                      AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH,
+    "how_this_line_reports_it": "the arithmetic runs to ten years because that is what was asked "
+                               "for, and the share still alive is reported at 1, 2, 3, 5 and 10 "
+                               "years as a CONSEQUENCE of the programme, never as a ceiling on "
+                               "it. The dog's age enters no gate, no stratum weighting and no "
+                               "prize calculation on this line",
+    "what_changed_and_why_it_moves_no_number": WHAT_THIS_LINE_HAD_TO_CHANGE,
 }
+
 
 
 def the_guards_with_no_production_caller() -> dict:
@@ -604,7 +625,7 @@ def the_kill_the_cure_fraction_implies(spread_logs: float = 4.73) -> dict:
         "at_day": anchor.day,
         "in_dogs": anchor.dogs,
         "course_length_days": (105, 126),
-        "course_lengths_after_the_last_dose": anchor.day / 126.0,
+        "course_lengths_after_the_last_dose": anchor.day / COURSE_LENGTH_DAYS[1],
         "implied_log_kill": invert(anchor.share),
         "implied_log_kill_interval": (invert(lo), invert(hi)),
         "basis": rd.CLEARING_EVIDENCE,
@@ -657,4 +678,86 @@ def the_clearing_ledger() -> dict:
             "2.6 logs for the whole course, against a requirement of about 6. The shortfall is "
             "not a cell that is hard to reach; it is roughly a thousandfold of burden for which "
             "no clearing evidence exists in this disease at all."),
+    }
+
+
+COURSE_LENGTH_DAYS = (105.0, 126.0)
+"""How long the adjuvant course runs: four to six doses three weeks apart, 15 to 18 weeks.
+
+Declared once here because two things divide by it -- how many course lengths the measured tail
+sits past the last dose, and when the residual regrows to a detectable size -- and a figure two
+callers share must not be written twice.
+"""
+
+THE_BAR_IS_REMOVAL_NOT_TIME = (
+    "RESET BY THE USER ON 2026-12-31, IN HIS OWN WORDS: 'you are thinking statistics, im "
+    "thinking if you remove that as a failure mode, and start introducing anti aging things, 20+ "
+    "is probably much more possible right', and then 'ok so anchor everything on that'. THE "
+    "STANDARD IS NO LONGER TEN YEARS ALIVE. It is that the disease is removed as a failure mode, "
+    "permanently, with the dog surviving the treatment. The years the dog then lives belong to "
+    "the ageing side of the problem rather than to this search, because removing a cause of death "
+    "and lowering the rate of ageing compound rather than add. Two consequences bite here. "
+    "HOLDING EARNS NOTHING AT ALL: a programme that beats the tumour while it is being given "
+    "scores zero under this bar, so this line's per-horizon holding result stops being a "
+    "shortfall and becomes irrelevant. And DURABILITY IS JUDGED BY WHETHER THE TUMOUR CAN COME "
+    "BACK rather than by how long a dog was watched, which is what the tail readout measures and "
+    "what a median cannot."
+)
+
+WHAT_A_CLOSURE_MUST_NOW_SHOW = (
+    "Two things, and this line has one of them. GONE BY A RECORDED DAY: the burden driven below "
+    "one cell at a stated day inside the dosing window. STILL GONE LONG AFTER THE DOSING STOPPED: "
+    "a share free of disease many course lengths after the last dose. The second is this line's "
+    "tail readout and it is measured. The first this line CANNOT show, and the reason is the "
+    "arithmetic rather than a missing measurement: the credited clearing kill leaves a residual "
+    "above one cell in the median dog, so no extinction day exists for that dog at all. It exists "
+    "only in the share of dogs the measured tail counts."
+)
+
+
+def is_there_a_day_the_last_cell_is_gone() -> dict:
+    """Under the new bar this replaces the holding question. Computed, not asserted.
+
+    The honest answer on this line is NO for the median dog, and the figure that says so is the
+    same gap the clearing ledger reports. The useful part is what the residual then predicts,
+    because that is falsifiable against a cohort whose median was not used to derive it.
+    """
+    ledger = the_clearing_ledger()
+    required = ledger["logs_required_of_the_adjuvant_course"]
+    credited = ledger["logs_clearing_evidence_supports"]
+    residual_logs = required - credited
+    detectable = _gates.BURDEN_AT_START_UNDER_EARLY_DETECTION
+    growth = _gates.growth_bar_per_stratum()["one_rate_for_every_dog"]
+    midpoint = (detectable.low + detectable.high) / 2.0
+    logs_to_regrow = midpoint - residual_logs
+    days_to_detection = logs_to_regrow * math.log(10.0) / growth
+    course = COURSE_LENGTH_DAYS
+    measured_relapse = 180.0
+    window = (measured_relapse - course[1], measured_relapse - course[0])
+    return {
+        "a_day_exists_for_the_median_dog": residual_logs <= 0.0,
+        "residual_after_the_course_logs": residual_logs,
+        "residual_after_the_course_cells": 10.0 ** residual_logs,
+        "in_what_share_of_dogs_a_day_does_exist": the_kill_the_cure_fraction_implies()[
+            "measured_share_free_of_disease"],
+        "and_that_share_is_measured_not_modelled": "it is the tail itself: dogs free of disease "
+                                                  "at 730 days, which is the only place on this "
+                                                  "line where an extinction day is evidenced",
+        "predicted_days_from_the_end_of_the_course_to_a_detectable_relapse": days_to_detection,
+        "measured_days_from_the_last_dose_to_the_median_relapse": window,
+        "the_prediction_lands_in_the_measured_window": window[0] <= days_to_detection <= window[1],
+        "how_independent_this_check_is": "PARTIALLY. The 2.55 logs come from the cured share at "
+                                        "730 days and from the burden SPREAD, and the spread was "
+                                        "derived from the shape of one relapse curve, so a "
+                                        "relapse curve is upstream of the prediction. What is "
+                                        "NOT upstream is the 180-day median of the other trial's "
+                                        "standard arm, which is the figure the prediction is "
+                                        "tested against. So this is a check across cohorts with "
+                                        "one shared class of input, not an independent "
+                                        "derivation, and it is reported at that strength.",
+        "what_it_would_take_to_falsify_it": "a treated cohort whose median relapse falls much "
+                                           "later than about ten weeks after its last dose "
+                                           "without a larger cured share to go with it, which "
+                                           "would mean the residual is smaller than 3.45 logs "
+                                           "and the kill larger than the tail supports.",
     }

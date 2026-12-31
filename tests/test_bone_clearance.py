@@ -108,12 +108,34 @@ def test_the_arithmetic_is_consulted():
     assert checks["the_clearing_claim_is_short_of_the_requirement"]
 
 
-def test_the_horizon_is_stated_with_the_dogs_expected_life_beside_it():
+def test_the_dogs_remaining_years_bound_nothing():
+    """Rewritten 2026-12-31 to the corrected state, not around it.
+
+    This test used to require that the horizon be stated WITH the dog's expected life beside it,
+    and to assert the words "does not have ten years" in the reason. The user has ruled age out of
+    the search from the start, so the old assertions encoded exactly what is now forbidden.
+    """
     h = cz.THE_HORIZON
     assert "ten" in h["asked_for"]
     assert "8.2 years" in h["the_dog_this_line_treats"]
-    assert "does not have ten years" in h["why_it_matters"]
-    assert "not_decided_here" in h and "user" in h["not_decided_here"]
+    # The dog's age is reported, and it bounds nothing.
+    assert "does not have ten years" not in h["why_it_matters"]
+    assert "NOT a licence to bound the prize" in h["why_it_matters"]
+    assert "CONSEQUENCE" in h["how_this_line_reports_it"]
+    assert "no gate" in h["how_this_line_reports_it"]
+    # The question the old key left to the user (read the curve to five years instead) is settled.
+    assert "not_decided_here" not in h
+    assert "what_changed_and_why_it_moves_no_number" in h
+
+
+def test_the_reason_age_is_excluded_is_recorded_as_the_user_gave_it():
+    bar = cz.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH
+    assert "shouldnt be a factor in our search from the getgo" in bar
+    assert "part of the reason why dogs dont live longer" in bar
+    # And the statistical reason, which is why it is not merely a preference.
+    assert "assumes the answer" in bar
+    # What survives the ruling: the therapy still cannot kill the patient.
+    assert "toxicity budget" in bar and "cannot kill the patient" in bar
 
 
 def test_every_guard_that_can_be_reached_is_called_from_the_scoring_path():
@@ -137,3 +159,37 @@ def test_early_detection_is_worth_about_two_logs_and_is_already_counted():
     assert 1.8 < e["logs"] < 3.0
     assert "not a closure" in e["the_limit"]
     assert "twice" in e["the_limit"]
+
+
+def test_the_bar_is_recorded_in_the_users_own_words():
+    # Rule 2: quote the criteria verbatim rather than paraphrasing them into a looser bar.
+    bar = cz.THE_BAR_IS_REMOVAL_NOT_TIME
+    assert "remove that as a failure mode" in bar
+    assert "anchor everything on that" in bar
+    assert "HOLDING EARNS NOTHING AT ALL" in bar
+
+
+def test_no_extinction_day_exists_for_the_median_dog():
+    d = cz.is_there_a_day_the_last_cell_is_gone()
+    assert d["a_day_exists_for_the_median_dog"] is False
+    # And the reason is arithmetic, not a missing measurement: the residual is above one cell.
+    assert d["residual_after_the_course_cells"] > 1.0
+    assert 3.0 < d["residual_after_the_course_logs"] < 4.0
+    # The share where a day IS evidenced is the measured tail, not a modelled number.
+    assert 0.09 < d["in_what_share_of_dogs_a_day_does_exist"] < 0.21
+
+
+def test_the_residual_predicts_the_observed_relapse_time():
+    d = cz.is_there_a_day_the_last_cell_is_gone()
+    assert d["the_prediction_lands_in_the_measured_window"] is True
+    low, high = d["measured_days_from_the_last_dose_to_the_median_relapse"]
+    assert low < d["predicted_days_from_the_end_of_the_course_to_a_detectable_relapse"] < high
+    # Reported at its real strength: a relapse curve is upstream of the prediction.
+    assert d["how_independent_this_check_is"].startswith("PARTIALLY")
+
+
+def test_the_course_length_is_declared_once_and_both_callers_use_it():
+    # A figure two callers share must not be written twice, and must not arrive from a fallback.
+    assert cz.COURSE_LENGTH_DAYS == (105.0, 126.0)
+    inv = cz.the_kill_the_cure_fraction_implies()
+    assert inv["course_lengths_after_the_last_dose"] == inv["at_day"] / cz.COURSE_LENGTH_DAYS[1]

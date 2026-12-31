@@ -699,8 +699,12 @@ ESCAPES: tuple[Escape, ...] = (
            "derived from Montoya 2023, PMID 36896289, doi 10.3389/fvets.2023.1082102", DERIVED)),
         "a ten-year horizon. Ten years from a diagnosis at 8.3 is 18.3 years of age, which very "
         "few large dogs reach with no cancer at all. As on the other lines, ten years is kept "
-        "as a conservative stand-in for cure, and the dog's natural lifespan is the ceiling a "
-        "programme is scored against.",
+        "as the horizon the user asked for, meaning ten years ALIVE. The dog's natural lifespan "
+        "is NOT a ceiling on what this programme can win -- see "
+        "bone.clearance.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH, since a population lifespan figure "
+        "contains this disease's own deaths and so assumes the answer. It is kept here as a "
+        "route the programme must survive, which is what a programme is scored against. The "
+        "life-table figures below are kept as a reported CONSEQUENCE and enter no gate.",
         ()),
 )
 

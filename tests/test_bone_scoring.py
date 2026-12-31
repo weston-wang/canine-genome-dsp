@@ -240,3 +240,32 @@ def test_the_published_condition_is_priced_before_any_agent():
     assert 0.2 < o["share_of_the_problem_the_condition_solves"] < 0.4
     assert o["how_leaky_it_is"]["share"] == pytest.approx(10 / 66)
     assert "BONE" in o["how_leaky_it_is"]["where_they_sit"]
+
+
+def test_each_horizon_takes_the_holding_figure_that_belongs_to_it():
+    p = next(x for x in sc.PROGRAMMES if "macrophage activator" in x.name)
+    o = sc.holding_over_the_horizons(p)
+    rows = {r["day"]: r for r in o["rows"]}
+    # While the chemotherapy runs, one agent is in the sum; after about day 126 it is not, and
+    # the sum must fall to zero rather than being carried forward to the ten-year answer.
+    assert rows[90.0]["sum_of_the_rates_still_running"] > 0.0
+    assert rows[180.0]["sum_of_the_rates_still_running"] == 0.0
+    assert rows[3650.0]["sum_of_the_rates_still_running"] == 0.0
+    # And it never holds on any day, which is the answer: the sum while dosing is about half the
+    # growth rate, so there is no horizon at which this programme holds the tumour down.
+    assert o["last_day_it_holds"] is None
+    assert o["holds_at_ten_years"] is False
+    assert o["what_is_left_at_ten_years"] == ()
+    assert "SUMMING RATES ACROSS AGENTS" in o["why"]
+
+
+def test_an_agent_with_no_retrieved_schedule_is_not_assumed_to_be_running():
+    p = next(x for x in sc.PROGRAMMES if "macrophage activator" in x.name)
+    at_ten_years = sc.holding_at(3650.0, p)
+    # The activator's schedule was never retrieved. It must appear in its own list rather than
+    # being counted as running or silently dropped, because which of those is true changes the
+    # ten-year answer and nobody has looked it up.
+    assert "macrophage activator in liposomes (L-MTP-PE)" in \
+        at_ten_years["agents_whose_schedule_was_never_retrieved"]
+    assert "macrophage activator in liposomes (L-MTP-PE)" not in \
+        at_ten_years["agents_still_running"]

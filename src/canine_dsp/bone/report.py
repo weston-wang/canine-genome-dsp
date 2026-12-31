@@ -549,9 +549,10 @@ def closing_a_route_is_not_clearing_the_tumour() -> str:
            "replaced, which does not stop; and " + " and ".join(kinds["conditioning"])
            + " are conditioning for another step and carry no kill of their own. "
            + _cap(kinds["why_it_decides_the_verdicts"]) + "\n",
-           "**The horizon, with the dog's own life beside it.** " + _cap(cz.THE_HORIZON["why_it_matters"])
-           + " " + _cap(cz.THE_HORIZON["how_this_line_reports_it"]) + " "
-           + _cap(cz.THE_HORIZON["not_decided_here"]) + "\n"]
+           "**The horizon, and the dog's own life is NOT a bound on it.** "
+           + _cap(cz.THE_HORIZON["why_it_matters"]) + " "
+           + _cap(cz.THE_HORIZON["how_this_line_reports_it"]) + " "
+           + _cap(cz.THE_HORIZON["what_changed_and_why_it_moves_no_number"]) + "\n"]
     return "\n".join(out)
 
 
@@ -961,6 +962,9 @@ def _bodies() -> dict[str, str]:
         "a-tested-and-failed-agent-in-a-programme": a_tested_and_failed_agent_in_a_programme(),
         "what-the-published-condition-is-worth": what_the_published_condition_is_worth(),
         "a-growth-rate-for-each-kind-of-dog": a_growth_rate_for_each_kind_of_dog(),
+        "the-current-answer": the_current_answer(),
+        "age-is-not-a-factor": age_is_not_a_factor(),
+        "the-bar-is-removal-not-time": the_bar_is_removal_not_time(),
         "what-proves-a-cell-was-lost": what_proves_a_cell_was_lost(),
         "an-aimed-route-needs-something-to-aim-at": an_aimed_route_needs_something_to_aim_at(),
         "the-first-kill-measured-by-colonies": the_first_kill_measured_by_colonies(),
@@ -1315,4 +1319,134 @@ def an_aimed_route_needs_something_to_aim_at() -> str:
         *rows,
         "",
         _cap(_reach.AN_AIMED_AGENT_WITH_NO_VISIBLE_TARGET_REACHES_NOTHING),
+    ])
+
+
+def the_current_answer() -> str:
+    """What a reader needs first, and it is a withdrawal followed by one real finding."""
+    from . import clearance as _cl
+    from . import cytotoxic as _cy
+    from . import readout as _rd
+    from . import scoring as _sc
+    ledger = _cl.the_clearing_ledger()
+    inv = _cl.the_kill_the_cure_fraction_implies()
+    best = next(p for p in _sc.PROGRAMMES if "macrophage activator" in p.name)
+    marks = _sc.score(best)["marks"]
+    hold = _sc.holding_over_the_horizons(best)
+    cyt = _cy.credited_contribution()
+    return "\n".join([
+        "**NOTHING ON THIS LINE CLOSES, AND AN EARLIER CLAIM THAT 308 OF 625 CELLS CLOSED IS "
+        "WITHDRAWN.** It rested on reading each drug's strength off how long dogs LIVED, which "
+        "includes the months a dog lives after the disease has already come back. Two cohorts "
+        "here report both that figure and the time to relapse IN THE SAME DOGS, and the survival "
+        "reading overstates the kill fivefold. Corrected, the best programme built from measured "
+        f"agents closes {marks['CLOSED']} cells, leaves {marks[_sc.PARTIAL]} short, and leaves "
+        f"{marks[_sc.OPEN_UNREACHED] + marks[_sc.OPEN_NO_KILL]} open. **The open cells are a "
+        "DELIVERY problem rather than a mechanism problem**, at three places: the distant "
+        "skeleton, the vertebrae and the brain. Nothing in the catalogue arrives at the brain at "
+        "all, now that a beam is no longer credited where nothing can be aimed.\n",
+        "**And the programme never holds the tumour down on any day.** " +
+        f"While the chemotherapy runs, the agents being given remove about "
+        f"{hold['rows'][1]['sum_of_the_rates_still_running'] / hold['rows'][1]['growth']:.0%} of "
+        f"the growth rate between them; after about day 126 they remove none, because the course "
+        f"has ended. " + _cap(_sc.EACH_HORIZON_TAKES_THE_FIGURE_THAT_BELONGS_TO_IT) + "\n",
+        "---\n",
+        "## A median is holding evidence. A tail is clearing evidence.\n",
+        "**This is the finding worth taking from this line, and it needs no new measurement.** A "
+        "treatment that merely stops cells dividing produces, against a growing control, every "
+        "one of the usual readouts: longer survival, longer time to progression, responders, "
+        "tumours that shrink, a lower cell count at a fixed hour. None of them distinguishes a "
+        "cell that died from a cell that stopped, so none may stand behind a claim that a tumour "
+        "was CLEARED. On that reasoning no clinical trial can ever support a cure, which would "
+        "leave the whole question to laboratory assays nobody has run in this tumour.\n",
+        "**The way out is the shape of the curve rather than its middle.** The median of a "
+        "survival curve says how long the tumour was held down, which is exactly what an arrest "
+        "buys and exactly what it stops buying when the drug stops. The TAIL says something an "
+        "arrest cannot produce. " + _cap(_rd.WHAT_AN_ARREST_CANNOT_IMITATE) + "\n",
+        f"The worked example is this disease's own largest trial: "
+        f"{inv['measured_share_free_of_disease']:.1%} of {inv['in_dogs']} dogs free of disease at "
+        f"day {inv['at_day']}, which is {inv['course_lengths_after_the_last_dose']:.1f} course "
+        f"lengths after the last dose. The same arm's relapse hazard FALLS with time (0.667 to "
+        f"0.880) while the operation-alone arm's does not (1.021 to 1.136), and a falling hazard "
+        f"is the signature of a mixture containing dogs who are simply cured. Two readings of "
+        f"one curve, agreeing, in the right control.\n",
+        "**So the arithmetic is run backwards.** " + _cap(_cl.WHY_RUN_IT_BACKWARDS) + "\n",
+        "| | logs |", "|---|---|",
+        f"| required of the adjuvant course | "
+        f"{ledger['logs_required_of_the_adjuvant_course']:.2f} |",
+        f"| supported by clearing evidence | {ledger['logs_clearing_evidence_supports']:.2f} "
+        f"({inv['implied_log_kill_interval'][0]:.2f} to "
+        f"{inv['implied_log_kill_interval'][1]:.2f}) |",
+        f"| the gap | {ledger['the_gap']:.2f}, about {ledger['the_gap_as_a_fold']:.0f}-fold |",
+        f"| the gap at the generous end | {ledger['the_gap_at_the_generous_end']:.2f} |",
+        "",
+        _cap(_rd.CLEARING_IS_A_PROPERTY_OF_THE_COURSE_NOT_OF_AN_AGENT) + "\n",
+        f"**One agent now pays into that gap with evidence of the permitted kind.** A clonogenic "
+        f"colony-forming curve exists for four canine cell lines of this tumour, and the "
+        f"treatment it licenses is not a beam but a bone-seeking radionuclide, which is carried "
+        f"to mineralising bone by its own chemistry and so arrives at a deposit nobody can see. "
+        f"Under three stated conditions it is worth {cyt['logs_credited']:.2f} logs, "
+        f"{cyt['share_of_the_gap_credited']:.0%} of the shortfall, leaving "
+        f"{cyt['still_missing_at_the_bone_sites']:.2f} logs missing at the bone sites and the "
+        f"brain untouched. It changes the kind of problem at those sites rather than closing "
+        f"them.\n",
+        "**What would settle the rest.** The clearing figure belongs to the course, not to a "
+        "drug, because every dog in it had the limb removed AND six doses of chemotherapy and no "
+        "arm separates them. An arm that did would have to report the disease-free share at two "
+        "years after the operation ALONE, in a cohort large enough for an interval narrower than "
+        "the 10 to 21 per cent the present one supports. Short of that, every per-agent closure "
+        "on this line is a holding statement, and the record says so rather than implying it.",
+    ])
+
+
+def age_is_not_a_factor() -> str:
+    """The user's ruling of 2026-12-31, and the three places here that had to change."""
+    from . import clearance as _cl
+    return "\n\n".join([
+        "**" + _cl.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH.replace(
+            "RULED BY THE USER ON 2026-12-31, IN HIS OWN WORDS: ",
+            "Ruled on 2026-12-31, in the user's own words: ").replace(
+            "getgo'. ", "getgo'.").replace(
+            "THE REASONING IS A STATISTICAL POINT AND IT IS CORRECT.",
+            "**\n\nThe reasoning is a statistical point and it is correct.", 1),
+        _cl.WHAT_THIS_LINE_HAD_TO_CHANGE,
+        "**And the tail readout is the reason this line survived both of the night's horizon "
+        "faults.** Two other lines had a ten-year figure collapse because a quantity measured "
+        "WHILE THE TREATMENT WAS BEING GIVEN was read past the end of the course. A share still "
+        "free of disease many course-lengths after the last dose cannot fail that way, because "
+        "the treatment is already withdrawn at the moment the quantity is read. It is the one "
+        "readout on this project whose validity does not depend on when it is quoted, and it is "
+        "worth more to a later reader than any closure count on this line.",
+    ])
+
+
+def the_bar_is_removal_not_time() -> str:
+    """The standard as the user reset it, and what it does to this line's verdict."""
+    from . import clearance as _cl
+    d = _cl.is_there_a_day_the_last_cell_is_gone()
+    return "\n\n".join([
+        "**" + _cl.THE_BAR_IS_REMOVAL_NOT_TIME.replace(
+            "RESET BY THE USER ON 2026-12-31, IN HIS OWN WORDS: ",
+            "Reset on 2026-12-31, in the user's own words: ").replace(
+            "THE STANDARD IS NO LONGER TEN YEARS ALIVE.",
+            "**\n\nThe standard is no longer ten years alive.", 1),
+        _cl.WHAT_A_CLOSURE_MUST_NOW_SHOW,
+        f"**So the question that replaces the holding question has a computed answer, and it is "
+        f"no.** The credited clearing kill leaves "
+        f"{d['residual_after_the_course_cells']:,.0f} cells in the median dog at the end of the "
+        f"course, so there is no day on which that dog's last cell is gone. A day exists only in "
+        f"the {d['in_what_share_of_dogs_a_day_does_exist']:.1%} of dogs the measured tail counts, "
+        f"and for them it is evidenced rather than computed.",
+        f"**And the residual makes a prediction that holds, which is the strongest thing to come "
+        f"out of this correction.** {d['residual_after_the_course_cells']:,.0f} cells regrowing at "
+        f"this tumour's measured rate reach a size a scan can see about "
+        f"{d['predicted_days_from_the_end_of_the_course_to_a_detectable_relapse']:.0f} days after "
+        f"the last dose. The largest trial in this disease puts its median relapse "
+        f"{d['measured_days_from_the_last_dose_to_the_median_relapse'][0]:.0f} to "
+        f"{d['measured_days_from_the_last_dose_to_the_median_relapse'][1]:.0f} days after the "
+        f"last dose. The small kill therefore PREDICTS the relapse time that is actually "
+        f"observed, while the large kill it replaced does not. " +
+        _cap(d["how_independent_this_check_is"]) + " " +
+        _cap(d["what_it_would_take_to_falsify_it"]).replace(
+            "A treated cohort", "What would falsify it: a treated cohort"),
     ])

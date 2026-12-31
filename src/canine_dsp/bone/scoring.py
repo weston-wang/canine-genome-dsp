@@ -756,12 +756,69 @@ def holding_margin(agent: str) -> dict:
         return {"agent": agent, "holds": False, "rate": 0.0,
                 "why": "no retrievable delay, so no rate can be read at all"}
     rate = max(_kill.net_effect_proportional(s, THE_COHORT_GROWTH_RATE) for s in rows)
+    window, basis = _kill.TREATMENT_WINDOW.get(agent, (_kill.UNRETRIEVED, "not retrieved"))
     return {
         "agent": agent, "rate": rate, "growth": THE_COHORT_GROWTH_RATE,
         "holds": rate > THE_COHORT_GROWTH_RATE,
         "share_of_growth_removed": rate / THE_COHORT_GROWTH_RATE,
+        # THE DAY THE RATE STOPS, carried with the rate rather than left in another module.
+        "runs_until_day": None if window == _kill.UNRETRIEVED else float(window[1]),
+        "window_basis": basis,
         "why": "a kill read from a survival difference is g*(1 - T0/T1), below g for any finite "
                "delay, so it can never hold on its own",
+    }
+
+
+EACH_HORIZON_TAKES_THE_FIGURE_THAT_BELONGS_TO_IT = (
+    "A HOLDING MARGIN IS A STATEMENT ABOUT A DAY, NOT ABOUT A PROGRAMME. It says the treatment "
+    "beats the tumour while the treatment is going in, which is the right answer at thirty days "
+    "and the wrong one at ten years, because the toxicity budget forces the course to stop and a "
+    "held tumour resumes the day it does. Worse, SUMMING RATES ACROSS AGENTS ASSERTS THEY ARE ALL "
+    "RUNNING AT ONCE: six doses of chemotherapy end at about day 126, so a sum that includes it "
+    "is a claim about the first four months and nothing later. So the holding verdict is reported "
+    "per horizon, with only the agents actually running on that day in the sum, and the ten-year "
+    "answer is whatever is still being given at day 3,650 -- which on this line is one agent given "
+    "as maintenance, and its measured effect is 8% of the growth rate."
+)
+
+
+def holding_at(day: float, programme: Programme) -> dict:
+    """Which agents are still running on that day, and whether what remains holds."""
+    held = [holding_margin(a) for a in programme.agents]
+    running, stopped, unknown = [], [], []
+    for h in held:
+        if h["rate"] <= 0.0:
+            continue
+        if h["runs_until_day"] is None:
+            unknown.append(h)
+        elif h["runs_until_day"] >= day:
+            running.append(h)
+        else:
+            stopped.append(h)
+    total = sum(h["rate"] for h in running)
+    return {
+        "day": day,
+        "agents_still_running": tuple(h["agent"] for h in running),
+        "agents_already_finished": tuple(h["agent"] for h in stopped),
+        "agents_whose_schedule_was_never_retrieved": tuple(h["agent"] for h in unknown),
+        "sum_of_the_rates_still_running": total,
+        "growth": THE_COHORT_GROWTH_RATE,
+        "holds_on_that_day": total > THE_COHORT_GROWTH_RATE,
+        "note": EACH_HORIZON_TAKES_THE_FIGURE_THAT_BELONGS_TO_IT,
+    }
+
+
+def holding_over_the_horizons(programme: Programme,
+                              days: tuple = (30, 90, 180, 365, 730, 1095, 1825, 3650)) -> dict:
+    """The holding verdict at every horizon this line reports, which is the honest form."""
+    rows = [holding_at(float(d), programme) for d in days]
+    return {
+        "programme": programme.name,
+        "rows": rows,
+        "last_day_it_holds": max((r["day"] for r in rows if r["holds_on_that_day"]), default=None),
+        "holds_at_ten_years": rows[-1]["holds_on_that_day"],
+        "what_is_left_at_ten_years": rows[-1]["agents_still_running"],
+        "why": EACH_HORIZON_TAKES_THE_FIGURE_THAT_BELONGS_TO_IT,
     }
 
 
