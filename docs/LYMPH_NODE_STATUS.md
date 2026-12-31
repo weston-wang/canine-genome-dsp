@@ -2358,3 +2358,48 @@ B-cell clock is spent on -- the clear day falls from 60 to 44 to 40 to 36 to 33 
 which is the shape of a single slow lineage being finished faster, not of coverage improving. An agent that kills a
 non-dividing cell shortens the clock on the B-cell side; a longer-lasting CAR-T relaxes the window. Both are needed and
 they are different pieces of work.
+
+## M.77 - WHAT "CLOSED" MEANS ON THIS LINE, stated plainly because Wes asked for it
+
+Wes (2026-12-31): *"clearly state what closed means"*. Four different things have been called closure on this record at
+different times, and three of them are weaker than the word suggests. They are kept apart here and in the code.
+
+**1. COVERED.** An agent in the programme acts on the axis an escape uses. This is a statement about the ledger, not about
+a dog: it says the escape is not unopposed. `Escape.is_axis_independence` can make a whole axis uncovered at once.
+*Covered is not closed.* CLAUDE.md names "the model contains an agent that covers it" being reported as closure as past
+failure 4 on this project.
+
+**2. HOLDING (the margin is positive).** For every escape lineage, kill minus growth is above zero **while the drugs are
+being given**. The tumour shrinks. This is what a margin like "+0.1093/day" says and all it says. Under the bar Wes set
+tonight, *holding earns nothing*: it defers the failure mode rather than removing it, because the moment the course stops
+the lineage with a positive margin resumes. The four programmes all hold. That is not the answer.
+
+**3. CLEARED, which is what closed now means.** The burden of **every** escape lineage goes below **one cell**, and does so
+**inside every agent's own documented dosing window** -- the window being how long that agent can actually be given before
+its cumulative toxicity stops it (`sustainable_days`, `hard_cap_days`), not how long we would like to give it. Computed by
+`core/lymphoma_horizon.cure_inside_window`, which runs the clock per lineage rather than averaging. It is strictly harder
+than holding in two ways at once: a lineage can hold forever and never reach zero, and a lineage can be on its way to zero
+and run out of window first. Both happen here -- the B-cell programmes are the first (E5 holds at +0.2779 and relapses on
+day 105 when the cytotoxics stop) and the T-cell ones are the second (the bulk reaches zero on day 259 of a 270-day
+window).
+
+**4. CLOSED AS A VERDICT ON THE PROGRAMME**, which is 3 for every route at every site *in the same run*, with the toxicity
+gate on and the dog surviving the whole course. Reported as the conjunction of rule 12 -- every route CLOSED or OPEN,
+named, plus the finite list of conditions and each one's status -- never as a probability. One OPEN route makes the
+programme not closed, whatever the other routes do: all four programmes currently read `closes = False` because the
+persistence route is open.
+
+**And a closure is only as strong as the weakest input underneath it.** Every number carries a grade: MEASURED (in the
+dog, in the compartment at issue), TRANSFERRED (from another species, disease or compound, with the comparison and the
+direction written down, rule 15), DERIVED (computed from measured quantities), ASSUMED (no basis). A closure resting on an
+ASSUMED number is not a closure, and the two things that are genuinely open under Wes's bar are a number with no basis at
+all and a number whose basis is circular, tuned or contradicted. Absence of a canine demonstration is NOT one of them.
+
+**So the one-sentence version.** *Closed means every escape lineage is driven below a single cell inside the time the drugs
+can actually be given, with the dog surviving the course -- not that the tumour is held, not that an agent exists which
+acts on it, and not that it is likely to work.*
+
+**Where this line stands against that definition**, as of M.76: nothing is closed. The T-cell systemic programme clears on
+both halves of its requirement (0.16/day, which 78% of the transfer prior supports, reaching zero on day 259 of a 270-day
+window) and is not closed because the persistence route behind that window is open. The B-cell programmes clear on neither
+half. Saying "the T-cell programme closes" would be failure 4 again.
