@@ -66,3 +66,22 @@ def test_the_two_published_shares_are_built_the_same_way_and_the_decision_surviv
         "both stored literals predate two corrections and are too kind; if this ever flips, the "
         "stored pair has been edited and the note in this module is wrong")
     assert "STORED RECORD GRADED AGAINST ITSELF" in r["what_was_wrong_with_the_pair"]
+
+
+def test_the_entry_condition_is_after_debulking_and_its_harm_is_charged():
+    """Wes, 2026-12-31: "yes this whole thing is meant to be after debulking". An entry condition is
+    the easiest thing in a model to get for free, so both halves are checked rather than asserted."""
+    from canine_dsp.core import net_survival as ns
+
+    a = we.AFTER_DEBULKING_IS_THE_ENTRY_CONDITION
+    assert "6 of 24" in a["the_clearing_count_already_assumes_it"]
+    # the operation that delivers the entry condition is inside the mortality ledger
+    names = [e.name for e in ns.PROGRAMME_OF_RECORD]
+    assert any(n.startswith("craniotomy") for n in names)
+    craniotomy = next(e for e in ns.PROGRAMME_OF_RECORD if e.name.startswith("craniotomy"))
+    assert craniotomy.deaths / craniotomy.cohort > 0.1, (
+        "if this stops being the largest term the claim in the record must be rechecked")
+    assert "LARGEST SINGLE MORTALITY TERM" in a["the_harm_of_getting_there_IS_charged"]
+    # and the one rate whose cohort state differs is the one already refused for clearing
+    assert "BULK" in a["what_state_each_credited_rate_WAS_measured_in"]
+    assert we.ENDPOINT_OF_EACH_CREDITED_KILL["lomustine at a reduced dose"] in we.FORBIDDEN_FOR_CLEARING

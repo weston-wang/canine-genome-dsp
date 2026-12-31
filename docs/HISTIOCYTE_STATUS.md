@@ -5824,3 +5824,48 @@ rest came back clean. CLAUDE.md carries the Oral line's rule verbatim, renumbere
 branch already had a 16, with the divergence noted in the file.
 
 698 core tests pass.
+
+### THE BAR AS WES RESET IT: SIX ROWS REMOVE THE DISEASE AS A FAILURE MODE, WITH THE EXTINCTION DAY
+
+Wes: "if you remove that as a failure mode, and start introducing anti aging things, 20+ is probably
+much more possible", then "ok so anchor everything on that". THE BAR IS NO LONGER TEN YEARS ALIVE. It
+is that the disease is REMOVED AS A FAILURE MODE, PERMANENTLY, with the dog surviving the treatment.
+How long the dog then lives belongs to the anti-ageing side, which also resolves the tension his age
+ruling created: we are no longer asked to count remaining years at all.
+
+HOLDING IS NOW DISQUALIFIED OUTRIGHT rather than scoring a short horizon, and the arithmetic that was
+a near-miss is now the reason. A hold buys window*(1 + margin/bar) and the disease then returns, so it
+POSTPONES the failure mode rather than removing it; the 8.14-year best row is a NON-ANSWER, not a near
+miss. Nothing about the computation changed, only the question, and the position is stronger for it.
+
+ANSWERED IN THE FORM THE BAR ASKS FOR, which is the spleen and lymph node lines' form -- an extinction
+day inside the documented dosing window, not a flat survival curve. Window 278 days (PMID 39761568),
+6.5 logs from the residual after resection, which is the entry condition Wes confirmed.
+
+  day 155  perfused soft tissue, responder, no resistance        (+0.0964/day)
+  day 155  periarticular / synovial, responder, no resistance    (+0.0965/day)
+  day 202  uveal / choroidal, responder, no resistance           (+0.0740/day)
+  day 218  bone, responder, no resistance                        (+0.0687/day)
+  day 240  periarticular / synovial, responder, fourfold          (+0.0624/day)
+  day 276  bone, responder, fourfold                              (+0.0542/day)
+
+SIX OF THE 22 HOLDING ROWS REMOVE THE DISEASE; THE OTHER 16 ONLY HOLD IT OFF. Every extinction day is
+inside the window. THE LAST ROW IS NOT ROBUST AND IS NAMED RATHER THAN COUNTED SILENTLY: bone at
+fourfold reaches extinction on day 276 of a 278-day window, two days inside it.
+
+AND THE DOG SURVIVES THE TREATMENT: 0.692, one minus whole-course treatment mortality. CHECKED that
+the entry condition's own harm is inside that figure rather than assumed: the craniotomy sits in the
+mortality ledger at 21 of 160 dogs by day 30 (PMID 30668253) and is THE LARGEST SINGLE MORTALITY TERM
+ON THE LINE, with ten anaesthetic episodes for the radiation course and six more for the sonications
+beside it. So the operation that delivers the entry condition is paid for; 0.692 is not too kind.
+
+WHICH STATE EACH CREDITED RATE WAS MEASURED IN, since a kill measured in bulk disease is not a kill
+against residual. The proteasome inhibitor is cells in a dish, neither state, so the question does not
+arise for the figure carrying the clearing claim. Mebendazole is a concentration against a potency,
+no cohort. LOMUSTINE IS THE ONE MISMATCH: 46% of 59 dogs with MEASURABLE, i.e. BULK, disease. The
+direction is NOT DETERMINED and is said so rather than guessed -- a residual deposit is small and
+well perfused, which understates a per-cell kill, while a response threshold in measurable disease
+says nothing about the last decade of logs. The consequence is already carried: a response share is on
+the FORBIDDEN list for clearing, so that rate contributes to holding only.
+
+700 core tests pass.

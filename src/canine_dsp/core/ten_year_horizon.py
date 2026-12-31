@@ -223,3 +223,60 @@ def which_rows_meet_wes_s_bar() -> dict:
             "rescue. See which_endpoint for the two caveats that travel with it."),
         "endpoint_admissible": we.clearing_is_admissible()["clearing_admissible"],
     }
+
+
+#: WES RESET THE BAR, 2026-12-31: "you are thinking statistics, im thinking if you remove that as a
+#: failure mode, and start introducing anti aging things, 20+ is probably much more possible right",
+#: then "ok so anchor everything on that". THE BAR IS NO LONGER TEN YEARS ALIVE. It is that the disease
+#: is REMOVED AS A FAILURE MODE, PERMANENTLY, with the dog surviving the treatment. How many years the
+#: dog then lives belongs to the anti-ageing side, not to this search -- which also resolves the
+#: tension his age ruling created, since we are no longer asked to count remaining years at all.
+THE_BAR = (
+    "The disease is removed as a failure mode, permanently, and the dog survives the treatment. Two "
+    "figures answer it and neither is a survival curve: an EXTINCTION DAY inside the documented dosing "
+    "window, and one minus whole-course treatment mortality.")
+
+
+def against_the_bar_as_wes_reset_it() -> dict:
+    """The verdict in the form the new bar asks for: extinction days, not horizons.
+
+    HOLDING IS NOW DISQUALIFIED OUTRIGHT rather than scoring a short horizon. The closed-form result
+    that a hold buys window*(1 + margin/bar) is the REASON it earns nothing: it never removes the
+    failure mode, it postpones it, and the 8.14-year best row is a non-answer rather than a near miss.
+    """
+    from . import holding_against_clearing as hac
+    from . import log_kill as lk
+    from . import net_survival as ns
+
+    table = hac.side_by_side(DOSING_WINDOW_DAYS, after_debulking=True)
+    logs = 6.5
+    rows = []
+    for key, row in table["detail"].items():
+        if not row["CLEARS"]:
+            continue
+        day = lk.days_to_clear(row["margin_per_day"], logs)
+        rows.append({"row": key, "extinction_day": round(day),
+                     "days_inside_the_window": round(DOSING_WINDOW_DAYS - day)})
+    rows.sort(key=lambda r: r["extinction_day"])
+    return {
+        "the_bar": THE_BAR,
+        "rows_removing_the_disease_as_a_failure_mode": len(rows),
+        "rows_merely_holding_it_off": table["holds"] - len(rows),
+        "extinction_days": tuple(rows),
+        "every_extinction_day_is_inside_the_window": all(
+            r["days_inside_the_window"] > 0 for r in rows),
+        "the_window": (
+            f"{DOSING_WINDOW_DAYS:.0f} days, the longest dosing documented in this disease at this "
+            "site in a dog (PMID 39761568). Logs needed from the residual after resection: 6.5."),
+        "and_the_dog_survives_the_treatment": ns.holding_against_clearing_at_wes_s_bar(
+            n=4_000)["alive_at_ten_years_if_the_programme_CLEARS"],
+        "the_one_row_that_is_not_robust": (
+            "Bone at fourfold resistance reaches extinction on day 276 of a 278-day window, two days "
+            "inside it. That row is arithmetically clearing and practically on the edge, and it is "
+            "named here rather than counted silently with the other five."),
+        "why_holding_earns_nothing_now": (
+            "A hold buys window*(1 + margin/bar) and then the disease returns, so it POSTPONES the "
+            "failure mode rather than removing it. Under the previous reading that produced a short "
+            "horizon, 8.14 years at best; under this one it produces no credit at all. The arithmetic "
+            "did not change, the question did, and the result is stronger for it."),
+    }

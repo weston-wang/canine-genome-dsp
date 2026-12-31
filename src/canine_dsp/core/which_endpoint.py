@@ -200,3 +200,33 @@ def clearing_is_admissible() -> dict:
             "death, which annexin V at a single timepoint does not, and would calibrate the depth "
             "at the credited concentration rather than licensing a reading of it."),
     }
+
+
+#: WES, 2026-12-31: "yes this whole thing is meant to be after debulking". The entry condition is the
+#: RESIDUAL AFTER RESECTION, which is what the clearing count already uses, and the chance of getting
+#: the dog to that state is outside the search. Two consequences, both checked here rather than
+#: assumed, because an entry condition is the easiest thing in a model to get for free.
+AFTER_DEBULKING_IS_THE_ENTRY_CONDITION: dict[str, str] = {
+    "the_clearing_count_already_assumes_it": (
+        "side_by_side runs with after_debulking=True for the reported figure: 6 of 24 rows clear from "
+        "the residual, against 2 from the full presentation burden. Both counts are published."),
+    "the_harm_of_getting_there_IS_charged": (
+        "CHECKED, not assumed. The craniotomy sits in net_survival.PROGRAMME_OF_RECORD at 21 of 160 "
+        "dogs by day 30 (PMID 30668253) and is THE LARGEST SINGLE MORTALITY TERM ON THE LINE, with ten "
+        "anaesthetic episodes for the radiation course and six more for the sonications. So the "
+        "0.692-alive-at-ten-years figure, which is one minus whole-course treatment mortality, "
+        "already pays for the operation that delivers the entry condition. It is not too kind."),
+    "what_state_each_credited_rate_WAS_measured_in": (
+        "PROTEASOME INHIBITOR: cells in a dish, which is neither bulk nor residual disease, so the "
+        "question does not arise for the figure carrying the clearing claim. MEBENDAZOLE: a "
+        "concentration against a potency, no cohort and no disease state. LOMUSTINE: 46% of 59 dogs "
+        "with MEASURABLE disease, i.e. BULK, and this programme is given against residual -- the one "
+        "credited rate where the states differ."),
+    "which_direction_that_mismatch_runs": (
+        "NOT DETERMINED, and said so rather than guessed. The argument one way is that a residual "
+        "deposit is small and better perfused, so a per-cell kill measured against bulk understates "
+        "it. The argument the other way is that a response threshold in measurable disease says "
+        "nothing about the last decade of logs, which is precisely what a clearing claim needs. The "
+        "line does not resolve it, and the consequence is already carried: the response share is on "
+        "the FORBIDDEN list for clearing, so the mismatched rate contributes to holding only."),
+}

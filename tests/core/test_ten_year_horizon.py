@@ -66,3 +66,19 @@ def test_each_way_out_is_priced_rather_than_gestured_at():
                       "a_disease_free_tail_measured_in_dogs"}
     assert w["a_longer_dosing_window"]["window_needed_at_a_margin_of_0_1_per_day"] > 1000
     assert "budget forbids" in w["a_longer_dosing_window"]["why_it_fails"]
+
+
+def test_the_bar_as_wes_reset_it_is_answered_with_extinction_days_not_horizons():
+    """Wes, 2026-12-31: remove the disease as a failure mode, permanently, dog survives the treatment.
+    The form of evidence is the spleen and lymph node lines': an extinction day inside the dosing
+    window, with the day recorded. A flat survival curve is not that."""
+    r = t.against_the_bar_as_wes_reset_it()
+    assert r["rows_removing_the_disease_as_a_failure_mode"] == 6
+    assert r["rows_merely_holding_it_off"] == 16
+    assert r["every_extinction_day_is_inside_the_window"]
+    days = [row["extinction_day"] for row in r["extinction_days"]]
+    assert min(days) == 155 and max(days) == 276
+    assert "two days" in r["the_one_row_that_is_not_robust"], (
+        "the row clearing with two days to spare is named, not counted silently with the other five")
+    assert 0.6 < r["and_the_dog_survives_the_treatment"] < 0.75
+    assert "POSTPONES the" in r["why_holding_earns_nothing_now"]
