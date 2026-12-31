@@ -67,7 +67,7 @@ histiocytic cell and this line does not close a route on an assumed kill rate.
 |---|---|---|
 | **Sites enumerated** | 9. Until 31 December the computed margin model held **two**, both inside the skull, so every "every route closes" verdict this line ever published was **about the brain alone** | 0x |
 | **Brain, invaded parenchyma** | **+0.0926 / −0.0004 / −0.0319 per day** at 1x / 4x / 20x against a 0.055/day bar, on the measured recovery half-life. Add low-dose lomustine in a dog that responds and it is **+0.1371 / +0.0441 / +0.0127** | 0ae |
-| **Brain, leptomeningeal and spinal fluid** | The same figures as the parenchyma, to four places | 0ae |
+| **Brain, leptomeningeal and spinal fluid** | **OPEN at every fold**, −0.0035/day at no resistance, once the beam stops being credited with a tissue gain it does not deliver there. Closes on low-dose lomustine in a dog that responds | 0ae |
 | **Seven extracranial sites** | Against **their own derived bars**, three now open: perfused soft tissue and the uvea at twentyfold, and the marrow at every fold. The first two close again on low-dose lomustine in a dog that responds | 0ae |
 | **Bone marrow as a tumour site** | **OPEN.** The closure at +0.0269/day recorded earlier today is withdrawn: all of that margin was the proteasome inhibitor's. The one site where lomustine is inadmissible | 0ae |
 | **The eye** | Closed on the **systemic programme**. Eye removal is withdrawn as a closure, on measurement, and kept visible as the superseded answer | 0z |
@@ -75,7 +75,7 @@ histiocytic cell and this line does not close a route on an assumed kill rate.
 | **Mortality** | A **cap in one module and the quantity it capped in another** is gone. The gate is now net survival against **standard of care** across 30/60/90/180/365 days, computed in the same calculation as the tumour | 0w |
 | **Toxicity** | A hard whole-course gate. Nothing is reported as closing unless it is also survivable | 0c, 0g |
 | **Routes in the ledger** | 43, of which 24 computed, 12 computed here, 3 inapplicable, 2 conditional and 2 not margins | 0l, 0ae |
-| **Still open** | **Four**: mitotic slippage, tubulin-side resistance to the backbone, marrow as a tumour site, and a second primary of a different genotype from the first | 0l, 0ae |
+| **Still open** | Mitotic slippage, tubulin-side resistance to the backbone, marrow as a tumour site, the leptomeningeal and spinal-fluid compartment, and a second primary of a different genotype from the first | 0l, 0ae |
 
 ### The programme of record
 
@@ -2696,6 +2696,22 @@ programme going from 462 open cells to 78 between two states while its worst cel
 twelve-cell grid the count and the worst cell move together, 0 of 12 open at +0.0384 in a responder
 and 2 of 12 at −0.0062 in a dog that does not respond. Recorded as a negative result, because the
 divergence appears where a programme has many agents over many cells and this one has few.
+
+
+**A second correction, found by running another line's bundling check on the brain rows, and it is
+the larger of the two in the parenchyma's sister compartment.** One kill rate was computed from the
+delivery route's **parenchymal** gain and applied to **both** brain compartments, so a transcranial
+focused beam was credited with its full tissue gain in the subarachnoid space. A beam opens the
+microvasculature inside the volume it sonicates; it does not raise bulk drug in the spinal fluid, and
+the spinal leptomeninges — seeded in 19 of 19 dogs — are outside the field entirely. The gain is worth
+about 0.100 per day. The two rows had been agreeing to four decimal places, which is the tell. The
+route now carries a **fluid fraction** swept 0.0 to 0.3 beside its parenchymal fraction, and the
+tissue-entry step is no longer charged inside the fluid, which runs the other way and is also applied.
+Result: the parenchyma is unchanged and closes at the central estimate; **the leptomeningeal and
+spinal-fluid compartment is open at every fold**, −0.0035 per day at no resistance, and closes on
+low-dose lomustine in a dog that responds. This is the defect another line names as the better-accessed
+of two bundled compartments speaking for both, and the general form is worth keeping: when two rows of
+a model agree to four decimal places, one of them is not being computed.
 
 ## 1. The verdict
 

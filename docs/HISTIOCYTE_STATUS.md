@@ -54,8 +54,25 @@ and under inhibition it can build faster through Nrf1/DDI2 (PMIDs 24864455, 2601
   sonications, which another line found short by thirty on its own; and lomustine's harm is charged to
   every dog while its kill is credited only to responders. Both are now tests.
 
-Code: `core/target_resynthesis.py`, `tests/core/test_target_resynthesis.py` (12 tests). Report section
-**0ae**. Commit 030c184.
+**AND A SECOND CORRECTION, from another line's bundling check run on the brain rows.** One kill was
+computed from the delivery route's **parenchymal** gain and applied to **both** brain compartments, so
+a transcranial focused beam was credited with its full tissue gain in the spinal fluid — worth about
+0.100/day, and the reason the two rows agreed to four decimal places. A beam opens the microvasculature
+in the volume it sonicates and does not raise bulk drug in the subarachnoid space; the spinal
+leptomeninges, seeded in 19 of 19 dogs, are outside the field. The route now carries a **fluid
+fraction** swept 0.0–0.3, and the tissue-entry step is no longer charged inside the fluid, which runs
+the other way. **The leptomeningeal and spinal-fluid compartment is now OPEN at every fold**, −0.0035/day
+at no resistance, and closes on low-dose lomustine in a dog that responds. General form worth keeping:
+when two rows of a model agree to four decimal places, one of them is not being computed.
+
+**And lomustine's own depth was measured OUTSIDE the skull** (the 46% response is spleen, liver and
+node) and is credited inside it. No canine nitrosourea brain-to-plasma ratio exists; the transfer is
+swept 0.2–1.0, the floor deliberately not the generic restricted-small-molecule 0.021, since a
+lipophilic nitrosourea is the standard counterexample (PMID 24768122). Across that prior the brain
+closes for a responder in 100% of draws to fourfold, 57% at tenfold, 34% at twentyfold.
+
+Code: `core/target_resynthesis.py`, `tests/core/test_target_resynthesis.py` (15 tests),
+`delivery_budget.Route.fluid_fraction`. Report section **0ae**. Commits 030c184, 837dd89, c2a0857.
 
 ## CURRENT POSITION, earlier on 31 December 2026 (superseded in part by the block above)
 

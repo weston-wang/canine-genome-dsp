@@ -44,7 +44,13 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
                                 mar_access: float | None = None) -> float:
     """Central-estimate worst margin with the target's IC50 raised by `fold`."""
     route = db.ROUTES_BY_NAME[ROUTE]
-    gain = rv._mid(route.local_gain) * route.duty * rv._mid(route.parenchymal_fraction)
+    # SITE-SPECIFIC since 2026-12-31. This read the PARENCHYMAL gain for both brain compartments,
+    # which gave a transcranial beam its full tissue gain in the spinal fluid: worth +0.100/day, and
+    # the reason the two rows used to agree to four decimal places. A beam opens the microvasculature
+    # in the volume it sonicates and does not raise bulk drug in the subarachnoid space, and the
+    # spinal leptomeninges are outside the field. See delivery_budget.Route.fluid_fraction.
+    in_the_fluid = site == cat.LEPTOMENINGEAL
+    gain = route.central_fluid_gain() if in_the_fluid else route.central_parenchymal_gain()
     # TWO DIFFERENT TRANSFERS, no longer one shared figure. See core/brain_access.py.
     #   marizomib: PLASMA to unbound brain. Was read off paxalisib's Kp,uu range at its midpoint,
     #              0.655; now its own prior, median 0.316, pinned by two independent anchors.
@@ -52,7 +58,10 @@ def margin_with_potency_penalty(fold: float, site=PARENCHYMA,
     #              drug is MEASURED in spinal fluid and still has to enter tissue. Unchanged.
     from . import brain_access as ba
     marizomib_access = ba.central() if mar_access is None else mar_access
-    csf_to_tissue = rv._mid((0.31, 1.0))
+    # And the tissue-entry step does not apply in the fluid itself: the drug is MEASURED there, so
+    # charging it to enter tissue would be charging a step the compartment does not require. That
+    # correction runs the other way, in the fluid row's favour, and both are applied.
+    csf_to_tissue = 1.0 if in_the_fluid else rv._mid((0.31, 1.0))
     from . import pulsed_kill as pulsed
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
@@ -204,6 +213,18 @@ def ledger() -> list[LedgerRoute]:
             f"{brain['4x resistance']['share_of_the_prior_that_closes_it']:.0%} of the stated prior "
             f"at 4-fold and {brain['10x resistance']['share_of_the_prior_that_closes_it']:.0%} at "
             f"10-fold."),
+        LedgerRoute(
+            "leptomeningeal and spinal fluid, once the beam stops speaking for it", "COMPUTED HERE",
+            "OPEN",
+            f"Until 2026-12-31 one kill was computed from the route's PARENCHYMAL gain and applied "
+            f"to both brain compartments, so a transcranial focused beam was credited with its full "
+            f"tissue gain in the subarachnoid space. It opens the microvasculature inside the volume "
+            f"it sonicates and does not raise bulk drug in the fluid, and the spinal leptomeninges, "
+            f"seeded in 19 of 19 dogs, are outside the field. Worth about 0.100/day. Margin "
+            f"{margin_with_potency_penalty(1.0, cat.LEPTOMENINGEAL):+.4f}/day at no resistance, "
+            f"against {margin_with_potency_penalty(1.0):+.4f} in parenchyma. Closes on low-dose "
+            f"lomustine in a dog that responds to it; the tissue-entry step is also no longer "
+            f"charged in the fluid, which runs the other way."),
         LedgerRoute(
             "phagocytic uptake shuts down", "COMPUTED HERE", "INAPPLICABLE TO THIS PROGRAMME",
             "The only agent requiring the tumour cell to EAT it, liposomal clodronate, was dropped "

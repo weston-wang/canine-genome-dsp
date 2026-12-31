@@ -28,9 +28,24 @@ def test_the_verdict_is_reported_as_discrete_routes_per_site():
     assert "not a probability" in h["how_to_read_the_robustness"]
 
 
-def test_every_route_closes_at_the_central_estimate():
-    for d in rv.central_verdicts("transcranial focused ultrasound, volumetric, no implant"):
-        assert d["verdict"] == "CLOSED", d["route"]
+def test_the_parenchyma_closes_at_the_central_estimate_and_the_fluid_does_not():
+    """Asserted CLOSED at both brain compartments until 2026-12-31, and that was a bundling fault.
+
+    One kill was computed from the route's PARENCHYMAL gain and applied to both compartments, so a
+    transcranial focused beam was credited with its full tissue gain in the spinal fluid -- worth
+    +0.100/day, which is why the two rows used to agree to four decimal places. A beam opens the
+    microvasculature inside the volume it sonicates; it does not raise bulk drug in the subarachnoid
+    space, and the spinal leptomeninges, seeded in 19 of 19 dogs, are outside the field. The fluid
+    fraction is now swept 0.0 to 0.3 and the tissue-entry step is not charged in the fluid, which
+    runs the other way. The fluid compartment now closes only on low-dose lomustine in a dog that
+    responds; see `target_resynthesis`.
+    """
+    rows = rv.central_verdicts("transcranial focused ultrasound, volumetric, no implant")
+    parenchyma = [d for d in rows if "intact barrier" in d["site"]]
+    fluid = [d for d in rows if "cerebrospinal" in d["site"] or "leptomening" in d["site"]]
+    assert parenchyma and fluid
+    assert all(d["verdict"] == "CLOSED" for d in parenchyma)
+    assert any(d["verdict"] == "OPEN" for d in fluid)
 
 
 def test_the_oral_route_is_reported_the_same_way():

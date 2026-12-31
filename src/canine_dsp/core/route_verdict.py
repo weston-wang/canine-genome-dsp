@@ -40,10 +40,17 @@ SITES = {
 }
 
 
-def _central_kill(route_name: str, lineage_sd: float) -> float:
-    """Kill rate at the central value of every input, with no sampling."""
+def _central_kill(route_name: str, lineage_sd: float, site: str = cat.PARENCHYMA) -> float:
+    """Kill rate at the central value of every input, with no sampling.
+
+    SITE-SPECIFIC since 2026-12-31. It used to compute one kill from the route's PARENCHYMAL gain
+    and apply it to both brain compartments, which handed a transcranial beam its full tissue gain
+    in the spinal fluid -- worth +0.100/day, and the reason the two brain rows used to read
+    identically to four decimal places. See `delivery_budget.Route.fluid_fraction`.
+    """
     route = db.ROUTES_BY_NAME[route_name]
-    gain = (_mid(route.local_gain) * route.duty * _mid(route.parenchymal_fraction))
+    gain = (route.central_fluid_gain() if site == cat.LEPTOMENINGEAL
+            else route.central_parenchymal_gain())
     kp = _mid((0.31, 1.0))
     kill = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
@@ -64,9 +71,9 @@ def _mid(pair) -> float:
 def central_verdicts(route_name: str, lineage_sd: float | None = None) -> list[dict]:
     """Route-by-route verdict at the central estimate, for both brain sites."""
     sd = lineage_sd if lineage_sd is not None else _mid(rb.pruned_lineage_sd())
-    kill = _central_kill(route_name, sd)
     out = []
     for site_name, site in SITES.items():
+        kill = _central_kill(route_name, sd, site)
         margins = bl._margins(site, kill, 0.0, cat.GROWTH_PER_DAY, 1.0)
         for escape, m in zip(ESCAPES, margins):
             out.append({
@@ -87,16 +94,17 @@ def robustness(route_name: str, n: int = 6_000, seed: int = 7,
     pri = {p.name: p for p in emc.PRIORS}
     holds = {(s, e.name): 0 for s in SITES for e in ESCAPES}
     for _ in range(n):
-        gain = route.effective_gain(rng)
+        gains = {cat.PARENCHYMA: route.effective_gain(rng),
+                 cat.LEPTOMENINGEAL: route.fluid_compartment_gain(rng)}
         kp = pri["kp_uu"].draw(rng)
-        kill = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * ba.transfer(rng)
+        base = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * ba.transfer(rng)
         ic50 = 10 ** (math.log10(rng.choice(pm.MEBENDAZOLE_CANINE_GLIOMA_NM))
                       + rng.gauss(0.0, pm.ASSAY_NOISE_SD) + rng.gauss(0.0, sd))
         _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
         csf = math.exp(rng.uniform(math.log(lo), math.log(hi))) / 24.0 / pm.MEBENDAZOLE_MW * 1000
-        kill += math.log(1 + csf * gain * kp / ic50) / 3.0
         other = pri["other_agents_scale"].draw(rng)
         for site_name, site in SITES.items():
+            kill = base + math.log(1 + csf * gains[site] * kp / ic50) / 3.0
             for escape, m in zip(ESCAPES, bl._margins(site, kill, 0.0, cat.GROWTH_PER_DAY, other)):
                 if m > 0:
                     holds[(site_name, escape.name)] += 1

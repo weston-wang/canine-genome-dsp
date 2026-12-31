@@ -72,6 +72,18 @@ class Route:
     #: at a diffusely invading edge. `delivery_answer` handled this by assigning intrathecal
     #: delivery to the fluid compartment only; this field is the same correction made quantitative.
     parenchymal_fraction: tuple[float, float] = (1.0, 1.0)
+    #: THE MIRROR OF THE FIELD ABOVE, added 2026-12-31 and it should have been there from the start.
+    #: What fraction of the route's local gain is felt in the LEPTOMENINGEAL AND SPINAL-FLUID
+    #: compartment. The default of 1.0 is right for a route that fills the fluid: an intrathecal
+    #: bolus loses nothing to tissue entry, which is why it carries a parenchymal fraction of 0.02 to
+    #: 0.15 and a fluid fraction of 1.0. IT IS WRONG FOR A ROUTE AIMED AT TISSUE, and until this
+    #: field existed `fluid_compartment_gain` handed a transcranial focused beam its FULL parenchymal
+    #: gain in the fluid, which is worth +0.100/day and made the two brain rows read identically to
+    #: four decimal places. A beam opens the microvasculature inside the volume it sonicates; it does
+    #: not raise bulk drug in the subarachnoid space, and the spinal leptomeninges -- seeded in 19 of
+    #: 19 dogs -- are outside the field entirely. This is the defect another line names as the
+    #: better-accessed of two bundled compartments speaking for both.
+    fluid_fraction: tuple[float, float] = (1.0, 1.0)
 
     def effective_gain(self, rng: random.Random) -> float:
         """Gain at the invading edge: raw local gain, discounted by duty AND by how much of it
@@ -80,8 +92,16 @@ class Route:
                 * rng.uniform(*self.parenchymal_fraction))
 
     def fluid_compartment_gain(self, rng: random.Random) -> float:
-        """Gain in the cerebrospinal fluid, where a fluid route loses nothing to tissue entry."""
-        return rng.uniform(*self.local_gain) * self.duty
+        """Gain in the cerebrospinal fluid. A FLUID route loses nothing to tissue entry; a route
+        aimed at tissue delivers little or nothing here, which is what `fluid_fraction` carries."""
+        return (rng.uniform(*self.local_gain) * self.duty
+                * rng.uniform(*self.fluid_fraction))
+
+    def central_fluid_gain(self) -> float:
+        return (sum(self.local_gain) / 2 * self.duty * sum(self.fluid_fraction) / 2)
+
+    def central_parenchymal_gain(self) -> float:
+        return (sum(self.local_gain) / 2 * self.duty * sum(self.parenchymal_fraction) / 2)
 
     def dose_ratio_for_equal_exposure(self, rng: random.Random) -> float:
         """How far the systemic dose can come down while holding local exposure."""
@@ -109,6 +129,7 @@ ROUTES: tuple[Route, ...] = (
         "placement and the sonication protocol all exist.",
         "Yes, and in dogs for the opening itself.",
         "Nat Commun 2024, PMC10891097; canine feasibility recorded in delivery_answer.",
+        fluid_fraction=(0.0, 0.3),
         does_not_spare=(Organ.CNS_LOCAL,),
     ),
     Route(
@@ -120,6 +141,7 @@ ROUTES: tuple[Route, ...] = (
         "enhancement figure is TRANSFERRED from the implanted device, not measured for this one.",
         "Partly: geometry and safety yes, the magnitude figure is transferred.",
         "Recorded in delivery_answer as TRANSFERRED provenance.",
+        fluid_fraction=(0.0, 0.3),
         does_not_spare=(Organ.CNS_LOCAL,),
     ),
     Route(
