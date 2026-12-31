@@ -5514,3 +5514,40 @@ THE VERDICT HOLDS RATHER THAN THE NUMBERS. It pins neither share. It pins that b
 function, that the ordering Wes decided on survives recomputation, and that the gap widens - so if a
 future correction ever reversed the ordering the suite demands the choice go back to him instead of
 letting it through.
+
+## 2026-12-31 (late): the bars were scaled from the wrong clinical interval
+
+From the bone line, which withdrew 308 closed cells on this: a survival time includes the months a dog
+lives AFTER the cancer has come back, and no amount of cell killing explains those. A DIFFERENT FAULT
+FROM THE CEILING THIS LINE ALREADY APPLIES - the ceiling caps a time-derived kill at the growth rate,
+this says the time was the wrong time, which no cap repairs.
+
+IT BITES ON THE BARS, NOT ON A KILL. No credited kill here comes from a survival figure. But EVERY
+PER-SITE BAR is scaled from the brain's by the ratio of MEDIAN SURVIVALS, so a survival containing a
+post-relapse tail is too long, the bar derived from it too LOW, and every peripheral margin too
+generous. IT DOES NOT CANCEL IN THE RATIO, which was the first thing checked, because the tail GROWS
+WITH THE SURVIVAL: a dog dead of CNS disease at a median of 44 days has almost no room for one, while
+a localized resected dog spends 58% of its survival after relapse - 568 days against a 243-day
+disease-free interval IN THE SAME DOGS (PMID 19453368). So the correction is largest exactly where the
+bar is lowest, which is where this line's sites clear most easily. Factor MEASURED at 2.34 for the
+localized presentation, ONE where the survival is too short to contain a tail (CNS at 44 days, marrow
+at under a month), and SWEPT between the two for the disseminated presentation, which reports no
+disease-free interval. COST: two more rows stop holding at the unfavourable end, perfused soft tissue
+and the uvea at fourfold resistance in a non-responder. The kills are untouched.
+
+AND IT EXPLAINS THE CONTRADICTION LEFT OPEN EARLIER TODAY. The perfused cohort implied net regrowth
+under treatment of up to 0.0344/day against a whole untreated bar of 0.0228, which cannot both be true.
+With the tail removed the perfused bar reaches 0.0534, above that figure, which is the relation that
+has to hold. The contradiction was a symptom of this fault, and that is the resolution of the three
+that were left open. core/time_to_relapse.py.
+
+THE OTHER HALF, and it is the first answer anyone has offered to the clearing zero: DOGS STILL FREE OF
+DISEASE SEVERAL TREATMENT-LENGTHS AFTER THE LAST DOSE CANNOT HAVE BEEN MERELY HELD, since a multiplier
+on a growth rate does nothing once the drug is gone. Asked of every cohort here. The standard drug's
+243-day disease-free interval is about 1.6 treatment-lengths in total and under one past the last dose,
+so it DOES NOT QUALIFY; the documented intracranial case gained 81 days beyond 278 days of dosing and
+does not either. THE MARROW RESCUE ARM DOES: 5 of 15 dogs in remission at 524 days after a ONE-OFF
+conditioning and graft, with nothing being given, so nothing is being held. That is the one clinical
+clearing endpoint on this line, and it attaches to A PROCEDURE rather than a rate, which is why it was
+already outside both tests - so the finding CONFIRMS that mark rather than changing it. THE DEFAULT
+CLEARING ZERO STANDS FOR THE DRUG PROGRAMME.
