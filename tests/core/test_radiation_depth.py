@@ -91,3 +91,15 @@ def test_the_spine_is_scored_on_tablets_alone_as_a_threshold_burden():
              for mg in (100, 150, 200)]
         assert b == sorted(b)
     assert "NO CANINE SERIES" in rd.AXES_SEARCHED_FOR_THE_FLUID["spinal field"]
+
+
+def test_the_spinal_field_is_charged_to_the_marrow_and_never_scored_free():
+    s = rd.the_spinal_field()
+    for name in rd.SPINAL_COURSES:
+        assert s[name]["below_the_lowest_cord_dose_tested"]
+        for row in s[name]["rows"].values():
+            with_field = row["marrow_load_with_the_field"]
+            # the field can only add to the marrow load, and a larger share of marrow adds more
+            assert all(v > row["marrow_load_from_the_drugs"] for v in with_field.values())
+            assert list(with_field.values()) == sorted(with_field.values())
+    assert "paid" in s["with_the_marrow_graft"]

@@ -334,7 +334,8 @@ AXES_SEARCHED_FOR_THE_FLUID["direct infusion into brain tissue"] = (
     "only): it fills tissue, which the radiation course already takes to zero, and what reaches "
     "the fluid is an uncontrolled intrathecal dose.")
 AXES_SEARCHED_FOR_THE_FLUID["spinal field"] = (
-    "NO CANINE SERIES FOUND of a craniospinal field (PubMed). Scored on the tablets alone in "
+    "NO CANINE SERIES FOUND of a craniospinal field (PubMed), so it is SCORED ON A TRANSFER in "
+    "the_spinal_field, with its cord and marrow harm charged; the tablets alone are in "
     "the_spine_on_the_tablets_alone.")
 
 AXES_SEARCHED_FOR_THE_FLUID["an agent that crosses on its own"] = (
@@ -349,3 +350,57 @@ AXES_SEARCHED_FOR_THE_FLUID["a cell product that persists in the fluid"] = (
 AXES_SEARCHED_FOR_THE_FLUID["still to search"] = (
     "intra-arterial delivery; an infused non-crossing agent for the ultrasound sessions, which "
     "needs a drug with a death readout in these cells that does not cross alone.")
+
+
+#: THE SPINAL FIELD, SCORED ON A TRANSFER RATHER THAN DROPPED. A craniospinal field is the same beam
+#: carried down the cord; the kill per Gy is the class prior already used. What is specific to the
+#: spine is its harm, and both figures are transfers, labelled:
+#: - CORD. In beagles given 4 Gy fractions to 20 cm of thoracic cord the lowest total tested was 44 Gy
+#:   and the dose injuring half was 56.9 Gy (PMIDs 1612954, 9572623, ABSTRACTS ONLY). 20 Gy and 40 Gy
+#:   are both below the lowest dose tested, so no injury rate is measured at them; that is a bound
+#:   from above on the dose, not a measured zero.
+#: - MARROW. The share of a dog's active marrow lying in the vertebral column and sacrum is not
+#:   published in a form found here; the adult human share is roughly 0.25-0.50 depending on which
+#:   bones are counted, used as a CLASS TRANSFER and swept. Marrow in a 20 Gy field is taken as lost
+#:   for the course (marrow progenitors die at one to two Gy per e-fold), so the field is charged to
+#:   the marrow exactly as this line charges marrow the disease has consumed.
+CORD_LOWEST_DOSE_TESTED_GY = 44.0
+MARROW_IN_THE_SPINAL_FIELD = (0.25, 0.375, 0.50)
+SPINAL_COURSES = {"5 x 4 Gy to brain and spine, then 5 x 4 Gy to the bed": ((5, 4.0),),
+                  "10 x 4 Gy to brain and spine": ((10, 4.0),)}
+
+
+def the_spinal_field() -> dict:
+    """A craniospinal field: what it removes, and what it costs the marrow beside the tablets."""
+    from . import optimise as op
+    from .survivable import Organ
+    from . import the_dose_lever as lever
+
+    lo, hi = graft.ALPHA_PER_GY
+    central = (lo + hi) / 2.0
+    spine = the_spine_on_the_tablets_alone()
+    out = {}
+    for name, course in SPINAL_COURSES.items():
+        total = sum(n * d for n, d in course)
+        field_logs = logs_removed(central, course)
+        rows = {}
+        for mg, frac in ((100, 0.5), (150, 0.75), (200, 1.0)):
+            marrow_from_drugs = op.organ_loads(lever._x(frac))[Organ.MARROW]
+            rows[f"tablets {mg} mg/kg"] = {
+                "largest_burden_taken_to_zero_logs_by_cells_lost_share": {
+                    s: round(field_logs + spine[f"tablets {mg} mg/kg, cells-lost share {s}"]
+                             ["largest_burden_taken_to_zero_logs"], 2) for s in ebe.SHARES},
+                "marrow_load_from_the_drugs": round(marrow_from_drugs, 3),
+                "marrow_load_with_the_field": {f: round(marrow_from_drugs + f, 3)
+                                               for f in MARROW_IN_THE_SPINAL_FIELD},
+                "inside_the_marrow_budget": {f: marrow_from_drugs + f <= 1.0
+                                             for f in MARROW_IN_THE_SPINAL_FIELD}}
+        out[name] = {"logs_the_field_removes_at_the_central_radiosensitivity": round(field_logs, 2),
+                     "total_gy": total, "below_the_lowest_cord_dose_tested": total < CORD_LOWEST_DOSE_TESTED_GY,
+                     "rows": rows}
+    out["with_the_marrow_graft"] = (
+        "A graft replaces the marrow, so the field's marrow charge leaves the organ budget and is paid "
+        "once as the graft's own treatment death, which this line derived as 0.43 for a dog with a "
+        "brain mass in remission (the_marrow_graft_restored). The pairing is the same one total-body "
+        "conditioning already is: the conditioning dose would itself irradiate the whole spine.")
+    return out
