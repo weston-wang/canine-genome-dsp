@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from . import harm as harm_module
 from .agents import AGENTS, Agent, agent, catalogue
 from .escapes import ESCAPES, Escape, escape
-from .evidence import value
+from .evidence import fact, value
 from .kinetics import excision_log_kill, growth_bar_for_the_model, radiation_log_kill_on_a_bed
 from .sites import SITES, Handling, Site
 
@@ -142,6 +142,22 @@ KINASE_STRATUM_SCALE = 1.0
 #: escape removes. Kept switchable because that credit is load-bearing and has to be shown to be.
 NEUTRALISATION_OFF = False
 
+#: WHETHER THE DOG RESPONDS IS A STATE OF THE DOG, NOT A PARAMETER OF THE DRUG.
+#:
+#: Every response-derived depth in this catalogue is a share-weighted average over a cohort in which some dogs had
+#: a complete response and some had none. Scoring at that average builds a dog in which every drug works a little,
+#: which is not a state any real dog is in, and a mixture hides a failure whenever the answer differs at the two
+#: ends. The three settings are the mixture (kept so the ends can be shown against it), the dog whose tumour
+#: responds, and the dog whose tumour does not. The two states are weighted by each agent's own measured response
+#: rate, so the mixture is exactly their average and splitting it adds nothing.
+RESPONSE_STATE = "mixture"
+RESPONSE_STATES = ("mixture", "responds", "does not respond")
+
+#: Classes whose depth does NOT come from a response rate, so the response state does not touch them: the operation
+#: contributes no kill, the radiation's depth comes from bed RECURRENCE, and the innate arm's from freedom from
+#: METASTASIS. That those three are the reported programme's backbone is the point -- see `by_response_state`.
+NOT_RESPONSE_DERIVED = ("surgery", "node_surgery", "radiation", "innate_cells")
+
 #: How much of a kill measured at the PRIMARY is credited at a DISTANT site. 1.0 credits it in full.
 #:
 #: WHY THIS SWITCH EXISTS. A response rate is measured on a mass someone could see and measure, which is almost
@@ -173,6 +189,13 @@ class TheOperationIsNotInTheProgramme(ValueError):
     """Raised when a programme is scored against burdens that were measured after an operation it does not contain."""
 
 
+def _responding_share(a: Agent) -> float:
+    """The share of that agent's own cohort that responded at all: the prevalence of the responding state."""
+    overall = fact(a.partial_or_overall_fact).value if a.partial_or_overall_fact else 0.0
+    cr = fact(a.complete_response_fact).value if a.complete_response_fact else 0.0
+    return max(overall, cr)
+
+
 def _log_kill(a: Agent) -> float:
     """An agent's depth of kill.
 
@@ -199,6 +222,14 @@ def _log_kill(a: Agent) -> float:
         # swept through the cache so the comparator behind this transfer can be moved over its stated prior
         return _SCALE_CACHE.get("innate", a.outcome_derived_log_kill())
     raw = a.log_kill()
+    if a.treatment_class not in NOT_RESPONSE_DERIVED and RESPONSE_STATE != "mixture":
+        if RESPONSE_STATE == "does not respond":
+            raw = 0.0
+        else:
+            # conditional on responding: the blended depth divided by the share that responded, so that
+            # prevalence * this + (1 - prevalence) * 0 returns the blend exactly and nothing is added by splitting
+            share = _responding_share(a)
+            raw = raw / share if share > 0.0 else 0.0
     if a.treatment_class == "kit_inhibitor":
         # THE PUBLISHED RATE IS A BLEND OVER A STRATUM. About a quarter of these tumours carry the lesion the drug
         # is matched to, and the trial that measured the response did not select for it. The scale carries which
@@ -539,4 +570,34 @@ def by_kit_stratum(programme: dict) -> dict:
     finally:
         KINASE_STRATUM_SCALE = was
     out["share_of_dogs_carrying_the_lesion"] = v["share_of_dogs_carrying_the_lesion"]
+    return out
+
+
+def by_response_state(programme: dict) -> dict:
+    """The verdict in the dog that responds and in the dog that does not, reported instead of their average.
+
+    WHY THIS IS THE HONEST FORM OF THIS LINE'S CENTRAL FINDING. The calibration says a response is not a cleared
+    site; this says a response is also not a property of a drug. Scored at the mixture, a response-derived agent
+    contributes a small kill in every dog. Split, it contributes its full depth in the dogs whose tumour responds
+    and nothing in the rest, and the second state is the one a durability claim has to survive.
+    """
+    global RESPONSE_STATE
+    original = RESPONSE_STATE
+    out = {}
+    try:
+        for state in RESPONSE_STATES:
+            RESPONSE_STATE = state
+            _SCALE_CACHE.pop("s", None)
+            o = objective(programme)
+            out[state] = {"open_cells": -o[1], "worst_cell": round(o[2], 4),
+                          "survivable": survivable(programme)["passes"]}
+    finally:
+        RESPONSE_STATE = original
+        _SCALE_CACHE.pop("s", None)
+    worsts = [v["worst_cell"] for v in out.values()]
+    out["the_two_ends_differ_by"] = round(max(worsts) - min(worsts), 4)
+    out["what_this_says"] = (
+        "A small spread means the programme does not depend on the dog responding, which is what moving the kill "
+        "onto the operation, the beam and the innate arm was meant to achieve. A large spread means the reported "
+        "verdict is an average over a dog that closes and a dog that does not.")
     return out

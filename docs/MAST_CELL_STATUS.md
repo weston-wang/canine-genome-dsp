@@ -79,6 +79,27 @@ comparator that is a stated prior. Rule 14 prefers the measurement in the compar
 measured agent because a transferred one reads deeper is backwards. This is a choice against the line's own
 optimiser and it is recorded as one.
 
+### Whether the dog responds is a state of the dog, not a parameter of the drug
+
+`closure.by_response_state` reports every programme in three readings instead of one: the mixture, the dog whose
+tumour responds, and the dog whose tumour does not. The two states are weighted by each agent's own measured
+response rate, so the mixture is exactly their average and splitting it adds nothing.
+
+| programme | mixture | responds | does not respond |
+|---|---|---|---|
+| reported (operation, beam, immune) | 396 open, worst 0.6671 | 396 open, worst 0.7092 | 396 open, worst 0.6335 |
+| MC.5 (drug-heavy) | 462 open, worst 0.3437 | **78 open**, worst 0.3533 | 462 open, worst 0.3000 |
+
+Two things follow. The reported programme barely moves between the states, by design: its kill sits on the
+operation, the beam and the innate arm, whose depths come from recurrence and from freedom from metastasis rather
+than from a response rate. The drug-heavy programme moves from 462 open cells to 78 — and the mixture hid that,
+because it hid it in the OPEN-CELL COUNT rather than in the worst cell, which is where anyone would look.
+
+**That does not make the drug-heavy programme the answer for a responding dog**, because choosing it would require
+knowing which state the dog is in, and Wes has ruled out gating anything on a test being run. A programme has to be
+chosen without that knowledge, which is exactly why the one that holds up in the NON-responding dog is the one
+reported.
+
 ### The dominant unknown, swept
 
 The verdict rests on the innate arm, whose depth is derived against a comparator carried as a PRIOR of 2-15%: no

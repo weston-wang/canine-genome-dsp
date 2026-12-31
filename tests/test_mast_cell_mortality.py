@@ -118,3 +118,37 @@ def test_the_distant_credit_switch_is_live_and_is_not_load_bearing_here():
     assert half[2] < full[2], "the switch is not wired into the kill"
     assert half[1] == full[1], "no cell should change status on this line"
     assert mortality.across_the_comparators(programme, cleared=half[2])["passes_everywhere"]
+
+
+def test_whether_the_dog_responds_is_reported_at_both_ends_and_not_averaged():
+    """A mixture over two states hides a failure whenever the states disagree, and here they do.
+
+    The drug-heavy programme this line reported before the mortality gate moves from 462 open cells to 78 when the
+    dog's tumour responds: the mixture was hiding that, and it was hiding it in the open-cell count rather than in
+    the worst cell, which is why looking only at the worst cell would have missed it.
+    """
+    drug_heavy = {"excision": 1.0, "bed_radiation": 1.0, "masitinib": 1.0, "toceranib": 1.0,
+                  "vinblastine": 0.75, "chlorambucil": 1.0}
+    r = closure.by_response_state(drug_heavy)
+    assert r["responds"]["open_cells"] < r["does not respond"]["open_cells"]
+    # the reported programme was built so that it does NOT turn on the dog responding
+    reported = closure.by_response_state(dict(audit.REPORTED_PROGRAMME))
+    assert reported["responds"]["open_cells"] == reported["does not respond"]["open_cells"]
+    assert reported["the_two_ends_differ_by"] < 0.1
+
+
+def test_the_mixture_is_exactly_the_average_of_the_two_states():
+    """Splitting a blend must add nothing: the states are weighted by the agent's own measured response rate."""
+    a = agent("checkpoint_antibody")
+    share = closure._responding_share(a)
+    try:
+        closure.RESPONSE_STATE = "mixture"
+        closure._SCALE_CACHE.pop("s", None)
+        blended = closure._log_kill(a)
+        closure.RESPONSE_STATE = "responds"
+        closure._SCALE_CACHE.pop("s", None)
+        responding = closure._log_kill(a)
+    finally:
+        closure.RESPONSE_STATE = "mixture"
+        closure._SCALE_CACHE.pop("s", None)
+    assert responding * share == pytest.approx(blended)
