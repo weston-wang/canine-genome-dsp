@@ -6,7 +6,7 @@
 
 **What this document is.** The list a closing programme has to answer, written down before any closing work. It closes nothing. An absent site reads as closed and is not, so the list comes first.
 
-**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 54 escape routes. 41 candidate treatments. 195 registered figures, of which 147 are counted in dogs with this disease and 24 are labelled transfers.
+**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 54 escape routes. 41 candidate treatments. 200 registered figures, of which 151 are counted in dogs with this disease and 24 are labelled transfers.
 
 ## 1. Site table
 

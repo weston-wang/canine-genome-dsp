@@ -180,7 +180,7 @@ _LEDGER = (
     _h("deep_node_removal_death", "removing a deep pelvic node", "life", "procedure", "once", "death",
        "deep_pelvic_node_removal_death",
        "A ceiling: that series removed enlarged, known-involved nodes for another tumour."),
-    _h("anaesthesia_death", "each anaesthetic", "life", "procedure", "once", "death", "anaesthetic_death_healthy_dog",
+    _h("anaesthesia_death", "each anaesthetic", "life", "procedure", "per session", "death", "anaesthetic_death_healthy_dog",
        "The healthy band of a 98,036-dog stratification, because this project assumes an otherwise healthy dog. "
        "DERIVED from the stratification, not discounted from the overall rate."),
     _h("ocular_radiation_eye", "radiation to the eye", "eye", "treatment", "whole course",
@@ -204,6 +204,19 @@ def harms_of(agent: str) -> tuple:
 def whole_course_rate(per_cycle_rate: float, cycles: float) -> float:
     """A per-cycle risk compounded over the cycles a programme contains."""
     return 1.0 - math.pow(1.0 - min(max(per_cycle_rate, 0.0), 1.0), max(cycles, 0.0))
+
+
+def charge_over_episodes(rate: float, episodes: float, shape: str) -> float:
+    """Apply a harm rate across the episodes a programme contains, according to what the rate IS.
+
+    THE ONE PLACE THIS RULE LIVES. A rate measured PER CYCLE or PER SESSION compounds over the cycles; a rate
+    measured over a WHOLE COURSE already contains them and must not be compounded again. Writing the rule twice is
+    how a figure gets charged four times: the first net-survival gate compounded a seven-in-179 whole-course
+    liver-failure death over four cycles and made 3.9% into 22.4%, which failed every programme it was shown.
+    """
+    if shape in ("per cycle", "per session"):
+        return whole_course_rate(rate, episodes)
+    return rate * min(episodes, 1.0)
 
 
 def reduced_dose_rate(full_dose_rate: float, dose_fraction: float, slope: float = 1.0) -> float:
@@ -272,7 +285,7 @@ def organ_totals(agents_and_cycles: dict, include_disease: bool = True, level: f
             d = doses.get(h.agent, 1.0)
             if d < 1.0:
                 rate = reduced_dose_rate(rate, d, 1.0 if slope is None else slope)
-        load = whole_course_rate(rate, n) if h.shape in ("per cycle", "per session") else rate * min(n, 1.0)
+        load = charge_over_episodes(rate, n, h.shape)
         key = (h.organ, h.agent, h.estimate_of)
         groups[key] = max(groups.get(key, 0.0), min(max(load, 0.0), 1.0))
     survival = {o: 1.0 for o in ORGANS}

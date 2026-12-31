@@ -776,3 +776,36 @@ transferred("molecular_remission_on_a_matched_kit_inhibitor", 0.36, Q.RESPONSE_F
                           "rates were measured in unselected dogs, most of whose tumours do not carry it. That "
                           "makes the catalogue's kinase depth a BLEND over a stratum, which is the next thing to "
                           "split.")
+
+# ---------------------------------------------------------------------------
+# The comparator curve, and what a radiation course actually costs in anaesthetics.
+#
+# Added when the net-survival gate was built. Two of these were sitting in a NOTE while nothing read them, which is
+# the stated-versus-consumed defect the other lines named: the comparator's own one- and two-year points were
+# written beside its median and the code was fitting an exponential instead of reading them.
+#
+# The third is the one that was wrong in the flattering direction. The programme charges ONE anaesthetic, and a
+# canine radiation course is given under general anaesthesia once per fraction. The fraction count is taken from
+# the very cohort the radiation kill is derived from, so the kill and its cost come from the same protocol.
+# ---------------------------------------------------------------------------
+measured("standard_care_one_year_survival_high_grade_stage_one", 0.793, _S, "moore2020",
+         kind="share alive at one year after excision alone, high grade with no spread found", n=49,
+         note="Published in the same cohort as the 1046-day median. Read directly rather than fitted, because an "
+              "exponential through the median is not this cohort's shape.")
+measured("standard_care_two_year_survival_high_grade_stage_one", 0.729, _S, "moore2020",
+         kind="share alive at two years after excision alone, high grade with no spread found", n=49,
+         note="The curve is nearly flat from one year to two and then falls to the median by 1046 days, so a "
+              "single exponential understates this comparator early and late at once.")
+measured("radiation_fractions_in_the_cohort_the_kill_comes_from", 15.0, Q.COUNT_PER_FIELD, "poirier2006",
+         kind="fractions in the protocol that produced the measured bed recurrence rate", n=45,
+         note="15 fractions of 3.2 Gy to 48 Gy, cobalt 60. The 24 dogs given prophylactic nodal irradiation had it "
+              "inside this same course, so a bed field and a basin field are ONE plan and one set of anaesthetics, "
+              "not two. Every fraction in a dog is given under general anaesthesia, which is what this count is for.")
+measured("radiation_fractions_highest_grade_protocol", 18.0, Q.COUNT_PER_FIELD, "hahn2004",
+         kind="fractions in the alternating-day protocol for incompletely excised highest-grade tumours", n=31,
+         note="52 Gy in 18 fractions. Carried beside the 15 so the anaesthetic count can be read against the other "
+              "published protocol; the 15 is used because the kill figure is derived from that cohort.")
+convention("days_an_anaesthetic_course_spans", 21.0, quantity=Quantity.DAYS,
+           why="A fifteen-fraction course given on weekdays runs three weeks, so the anaesthetic risk of a "
+               "radiation plan is paid across three weeks and not on a single day. Stated as the schedule it is, "
+               "so that the 30-day horizon sees the whole plan rather than a fraction of it.")

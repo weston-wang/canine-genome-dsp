@@ -123,7 +123,9 @@ def surviving_fraction(programme: dict, reaching: tuple, additivity: float = 1.0
     by_class: dict = {}
     for a in reaching:
         dose = programme.get(a.key, 0.0)
-        k = dose * _log_kill(a) * a.reach_fraction(compartment) * (weights or {}).get(a.key, 1.0)
+        credit = DISTANT_CREDIT if (compartment in DISTANT_COMPARTMENTS
+                                    and a.treatment_class not in ("radiation", "innate_cells")) else 1.0
+        k = dose * _log_kill(a) * a.reach_fraction(compartment) * credit * (weights or {}).get(a.key, 1.0)
         by_class[a.treatment_class] = max(by_class.get(a.treatment_class, 0.0), k)
     if not by_class:
         return 1.0
@@ -140,25 +142,62 @@ KINASE_STRATUM_SCALE = 1.0
 #: escape removes. Kept switchable because that credit is load-bearing and has to be shown to be.
 NEUTRALISATION_OFF = False
 
+#: How much of a kill measured at the PRIMARY is credited at a DISTANT site. 1.0 credits it in full.
+#:
+#: WHY THIS SWITCH EXISTS. A response rate is measured on a mass someone could see and measure, which is almost
+#: always the skin primary or a gross nodal mass. Crediting it unchanged at a micrometastasis treats the ACCESS
+#: half of the transfer (which can be argued from perfusion) and the RESPONSE half (which cannot) alike. On the
+#: bladder line halving this credit moved 344 closed and 30 open to 166 and 208, with every distant site falling
+#: to zero -- so it is load-bearing there and had to be tested here.
+#:
+#: WHAT THE TEST FOUND HERE, and the answer differs from the bladder line's for a stateable reason. The outcome
+#: calibration on this line is fitted at the WHOLE-DOG level, on an arm whose failure mode IS distant disease (46%
+#: of twelve high-grade dogs alive at one year after surgery, vinblastine and a steroid). So for every
+#: response-derived agent the distant credit is already calibrated rather than assumed, and halving it again
+#: charges the same discount twice. The two agents that do NOT pass through the calibration are each measured at
+#: the site they are credited at: the radiation's depth comes from bed recurrence and is credited at the bed, and
+#: the innate arm's comes from freedom from METASTASIS and is credited at distant sites. The switch is kept and
+#: reported anyway, because that argument is a claim about where a number was measured and claims like it have
+#: been wrong on this project before.
+DISTANT_CREDIT = 1.0
+
+#: Compartments a kill measured on a visible mass is being transferred INTO when it is credited there.
+DISTANT_COMPARTMENTS = ("blood_borne", "barrier")
+
 #: Set true to score the line WITHOUT the outcome calibration. Kept only so the uncalibrated figures can be shown
 #: beside the calibrated ones, never as the reported verdict.
 UNCALIBRATED = False
 
 
+class TheOperationIsNotInTheProgramme(ValueError):
+    """Raised when a programme is scored against burdens that were measured after an operation it does not contain."""
+
+
 def _log_kill(a: Agent) -> float:
     """An agent's depth of kill.
 
-    Three provenances, deliberately kept apart. The operation's depth is the difference between two burdens.
+    THE OPERATION CONTRIBUTES NO KILL HERE, AND THAT IS THE CORRECTION THIS LINE MOST NEEDED. Every founder count
+    in `BURDEN_FROM_OUTCOMES` is read off what happened AFTER a complete excision: 9 of 49 beds regrew, 6 of 49
+    nodes relapsed, 14 of 20 dogs died of the tumour, all of them already operated on. Applying the excision's six
+    logs on top of those counts charges the operation twice in the dog's favour, and it did: the bed closed on the
+    operation alone, which made the radiation INERT in the search's own answer although the measured recurrence
+    rate falls from 9 of 49 to 3 of 45 when a bed is irradiated. The operation is the REASON the burden is what it
+    is, not a further reduction of it. Its six logs stay on the record in `kinetics.excision_log_kill`, as the
+    explanation of where the burden comes from, and `score` refuses a programme that lacks the operation rather
+    than reading a post-excision burden for a dog that never had one.
+
+    The remaining provenances are deliberately kept apart.
     Radiation's is derived from recurrence in matched cohorts, which is already an outcome. Everything else is
     read off a published RESPONSE rate, and a response is not a cleared site -- so those, and only those, carry
     the outcome calibration derived in `response_kill_scale`.
     """
-    if a.key == "excision":
-        return excision_log_kill()["log_kill"]
+    if a.treatment_class in ("surgery", "node_surgery"):
+        return 0.0
     if a.treatment_class == "radiation":
         return radiation_log_kill_on_a_bed()["log_kill"]
     if a.treatment_class == "innate_cells":
-        return a.outcome_derived_log_kill()
+        # swept through the cache so the comparator behind this transfer can be moved over its stated prior
+        return _SCALE_CACHE.get("innate", a.outcome_derived_log_kill())
     raw = a.log_kill()
     if a.treatment_class == "kit_inhibitor":
         # THE PUBLISHED RATE IS A BLEND OVER A STRATUM. About a quarter of these tumours carry the lesion the drug
@@ -206,6 +245,11 @@ def _reaching(programme: dict, site_key: str, struck: set) -> tuple:
 def score(programme: dict, route_key: str, site_key: str, bar: float = None,
           additivity: float = 1.0) -> Cell:
     """One cell of the conjunction: is this route shut at this site, with the agents it does not defeat?"""
+    if not any(d > 0 and agent(k).treatment_class in ("surgery", "node_surgery")
+               for k, d in programme.items()):
+        raise TheOperationIsNotInTheProgramme(
+            "Every burden in this model is measured after a complete excision, so a programme without one is not "
+            "scoring the same dog. Add the operation, or derive burdens for an unoperated dog.")
     bar = value("durability_bar_chance_of_no_survivor") if bar is None else bar
     r: Escape = escape(route_key)
     s: Site = SITES[site_key]

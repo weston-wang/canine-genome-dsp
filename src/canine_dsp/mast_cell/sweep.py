@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import math
 
-from . import closure
+from . import closure, mortality
 from .evidence import fact, value
 
 
@@ -107,3 +107,43 @@ def joint(programme: dict, draws: int = 20000, seed: int = 20261231) -> dict:
                 "what a complete response is worth": corr(cr, closes_body)},
             "reading": "The share is a statement about the inputs, never about a dog. The verdict is the "
                        "route-by-site table; this says how much of the evidence's own range that table survives."}
+
+
+def sweep_the_dominant_unknown(programme: dict, draws: int = 4000, seed: int = 20261231) -> dict:
+    """The one input the net-survival verdict rests on, swept over its own stated prior.
+
+    THE INNATE ARM CARRIES THE RESULT, and its depth is derived from a comparator that is a PRIOR, not a
+    measurement: no matched arm for metastasis-free survival on palliative radiation alone in canine appendicular
+    osteosarcoma was findable, so the comparator is carried as 2-15% with its range stated. That range moves the
+    innate kill from about 0.44 to about 0.75 logs, and the whole programme's pass depends on where in it the truth
+    sits. Reporting a verdict without sweeping it would be reporting one draw of the deciding input.
+    """
+    f = fact("metastasis_free_six_months_on_radiation_alone")
+    lo, hi = f.lo, f.hi
+    treated = value("metastasis_free_six_months_radiation_and_natural_killer_cells")
+    rng = np.random.default_rng(seed)
+    passes = 0
+    worsts = []
+    original = closure._SCALE_CACHE.get("innate")
+    for _ in range(draws):
+        comparator = float(rng.uniform(lo, hi))
+        logs = math.log10(-math.log(comparator) / -math.log(treated))
+        closure._SCALE_CACHE["innate"] = logs
+        o = closure.objective(programme)
+        net = mortality.across_the_comparators(programme, cleared=o[2])
+        worsts.append(o[2])
+        if net["passes_everywhere"]:
+            passes += 1
+    if original is None:
+        closure._SCALE_CACHE.pop("innate", None)
+    else:
+        closure._SCALE_CACHE["innate"] = original
+    worsts.sort()
+    return {"prior": "%s to %s" % (lo, hi), "draws": draws,
+            "share_passing_every_gate": round(passes / draws, 4),
+            "worst_cell_5th": round(worsts[int(0.05 * draws)], 4),
+            "worst_cell_median": round(worsts[draws // 2], 4),
+            "worst_cell_95th": round(worsts[int(0.95 * draws) - 1], 4),
+            "what_this_says": "The share is a statement about THIS INPUT, never about a dog. The verdict is the "
+                              "route-by-site table at the central estimate; this says how much of the comparator's "
+                              "stated range leaves that table standing."}

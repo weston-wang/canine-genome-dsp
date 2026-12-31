@@ -159,6 +159,90 @@ def wrongly_reported_as_gaps() -> list:
     ]
 
 
+#: The programme this line reports, after the net-survival gate. The three agents the model reads as inert are
+#: KEPT, with the reason stated, and the reason is not sentiment: the radiation's depth is derived from recurrence
+#: measured in THIS disease in dogs (3 of 45 irradiated beds against 9 of 49 unirradiated), while the agent that
+#: makes it look inert carries a transfer from another tumour against a comparator that is a stated prior. Rule 14
+#: prefers the measurement in the compartment at issue over an inference into it, so dropping the measured agent
+#: because a transferred one reads deeper is backwards. The virus is a different case and is marked as such.
+REPORTED_PROGRAMME = {
+    "excision": 1.0,
+    "bed_radiation": 0.5,
+    "node_radiation": 0.25,
+    "natural_killer_cells": 1.0,
+    "checkpoint_antibody": 1.0,
+    "kit_antibody": 1.0,
+}
+
+#: Evaluated, in the catalogue, and deliberately NOT in the reported programme, each with its reason.
+CARRIED_BUT_NOT_REPORTED = {
+    "virus": "The two-gate search adds it while 42 cells are still open and never revisits it; with the innate arm "
+             "in place it changes no cell and no horizon. Its 5-of-6 complete responses are the strongest-looking "
+             "number in the catalogue and the weakest-supported (uncontrolled, six dogs), so an inert agent on "
+             "that evidence is a course of treatment for nothing.",
+    "lomustine": "Contributes NO kill to the computed model at any dose and carries the largest single mortality "
+                 "charge on the line (7 of 179 put down for liver failure). Removing it took the gate from failing "
+                 "three comparators to failing one, and the ten-year net against the hardest comparator from "
+                 "+0.0148 to +0.0368.",
+    "vinblastine": "Response-derived, so its depth is cut by the outcome calibration, while its marrow load is "
+                   "measured at full strength. It cannot pay for itself once mortality is in the same calculation.",
+    "masitinib and toceranib": "Same shape as vinblastine. The kinase arm's depth is a blend over a stratum and "
+                               "survives the calibration no better.",
+}
+
+
+def what_the_net_survival_gate_changed() -> dict:
+    """The faults building the gate exposed, each with the number it moved. None was found by reading the record."""
+    return {
+        "the operation was credited twice": {
+            "what": "Every founder count is read off failures AFTER a complete excision, and the excision's six "
+                    "logs were then applied on top of them.",
+            "direction": "flattering",
+            "what_it_did": "The bed closed on the operation alone, which made the radiation read inert although "
+                           "the measured recurrence rate falls from 9 of 49 to 3 of 45 when a bed is irradiated.",
+            "now": "The operation contributes no kill and `score` REFUSES a programme that lacks it, rather than "
+                   "reading a post-excision burden for a dog that never had the operation.",
+        },
+        "one anaesthetic for thirty-one": {
+            "what": "A canine radiation course is given under general anaesthesia once per fraction, and the "
+                    "cohort this line's radiation kill comes from used fifteen of them.",
+            "direction": "flattering",
+            "what_it_did": "A programme with an excision and two radiation plans was charged one anaesthetic.",
+            "now": "Derived from the programme's own procedures, so it cannot fall out of step with the agents.",
+        },
+        "a whole-course death compounded over its own cycles": {
+            "what": "A seven-in-179 whole-course liver-failure death was raised to the power of four cycles.",
+            "direction": "against the programme",
+            "what_it_did": "3.9% became 22.4% and every programme failed every horizon, which looks like a "
+                           "finding and is a bug. Audit the inputs that run against the programme too.",
+            "now": "The rule lives in ONE place, `harm.charge_over_episodes`, called by the organ budget and the "
+                   "mortality ledger alike.",
+        },
+        "a cut dose bought tolerance and no mortality relief": {
+            "what": "The organ budget read a reduced dose through a probit; the mortality ledger did not.",
+            "direction": "against the programme",
+            "what_it_did": "Lomustine at a quarter dose carried its full-dose death rate.",
+            "now": "Both read the same probit.",
+        },
+    }
+
+
+def net_survival_census() -> dict:
+    """Where the line stands under BOTH gates, computed, never stored."""
+    from . import mortality
+    p = dict(REPORTED_PROGRAMME)
+    r = mortality.across_the_comparators(p)
+    n = mortality.net_survival(p)
+    return {"programme": p,
+            "share_cleared": n["share_cleared"],
+            "whole_course_treatment_mortality": n["whole_course_treatment_mortality"],
+            "anaesthetics": n["anaesthetics"]["anaesthetics"],
+            "passes_every_comparator": r["passes_everywhere"],
+            "net_at_each_horizon_against_the_hardest": [(h["days"], h["net"]) for h in n["horizons"]],
+            "fails_against": r["fails_against"],
+            "load_bearing": mortality.agents_that_are_not_load_bearing(p)}
+
+
 def census() -> dict:
     """One call that answers 'where does this line stand'."""
     table = closure.conjunction(_programme())

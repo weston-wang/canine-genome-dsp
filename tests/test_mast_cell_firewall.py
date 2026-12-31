@@ -36,7 +36,9 @@ PER_FILE_FLOATS = {"evidence.py": {0.006},
                    # top of the additivity range. None of these is a figure about the disease; changing the seed
                    # or the draw count moves a reported share by sampling noise alone, and the additivity range is
                    # stated in the module's own text as 1 (kills add) to 3 (nearly winner-takes-all).
-                   "sweep.py": {3.0},
+                   # 0.05 and 0.95 are which PERCENTILES of a swept quantity get reported, a choice
+                   # about reporting and not a figure about the disease.
+                   "sweep.py": {3.0, 0.05, 0.95},
                    # The reported programme's dose fractions, which are the same grid the search steps over.
                    "audit.py": {0.25, 0.75},
                    }
@@ -50,6 +52,12 @@ MACHINERY_INTS = {"sweep.py"}
 #: guarding.
 SCHEDULE_KEYWORDS = ("cycles", "days")
 
+#: Module-level tuples that are a SCHEDULE OF WHERE A CURVE IS READ, not a measurement of anything. The horizons
+#: the net-survival gate is evaluated at are a choice about reporting -- read the curve at a month, two, three, six
+#: months, a year and the ten-year goal -- and putting them in the fact registry would grade a reporting choice as
+#: evidence. Narrow on purpose: the name is spelled out, so a figure cannot hide in a differently named tuple.
+SCHEDULE_TUPLES = ("HORIZONS_DAYS",)
+
 
 def _schedule_literals(tree) -> set:
     out = set()
@@ -57,6 +65,11 @@ def _schedule_literals(tree) -> set:
         if isinstance(node, ast.keyword) and node.arg in SCHEDULE_KEYWORDS:
             if isinstance(node.value, ast.Constant):
                 out.add(id(node.value))
+        if isinstance(node, ast.Assign) and any(
+                isinstance(t, ast.Name) and t.id in SCHEDULE_TUPLES for t in node.targets):
+            for sub in ast.walk(node.value):
+                if isinstance(sub, ast.Constant):
+                    out.add(id(sub))
     return out
 
 

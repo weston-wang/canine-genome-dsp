@@ -3,36 +3,94 @@
 Append-only record. **The current position is the block directly below; everything under "Dated record" is
 history, oldest first.** An append-only file reads as its oldest entry unless the answer is kept at the top.
 
-## CURRENT POSITION (2026-12-31, entry MC.5)
+## CURRENT POSITION (2026-12-31, entry MC.6)
 
-**The verdict is split, and it is a conjunction, not odds.** Local and regional disease closes. Disseminated
-disease does not, and it misses by less than one point in the one kind of dog where the kinase drugs are matched
-to the tumour's own lesion.
+**The programme changed completely when treatment mortality entered the same calculation as the tumour.** Every
+cytotoxic and both kinase inhibitors left it, because their depth of kill is derived from response rates and is cut
+by the outcome calibration, while their harm is measured at full strength. What is left is the operation, two
+reduced radiation fields, and three immune agents.
+
+**Reported programme** (`audit.REPORTED_PROGRAMME`): complete excision; radiation to the bed at half dose;
+radiation to the basin at a quarter; transferred natural killer cells; the anti-PD-1 antibody; the anti-KIT
+antibody. Whole-course treatment mortality **0.80%**, 16 anaesthetics, organ budget passed.
 
 | what | where it stands |
 |---|---|
-| The primary, its bed, the in-transit skin, the sentinel node and the basin | **CLOSED**, on the operation and radiation, whose depths are derived from recurrence rather than from response |
-| Every blood-borne site | **OPEN**. The binding cell reads 0.8012 against a bar of 0.90 at the blended reading, and 0.8932 in a dog carrying the lesion at the most favourable split the trial's own total allows |
-| Inside the covering of the cord, and the front of the eye | **OPEN**. Both are reachable now, neither closes. The eye closes arithmetically under a radiation field and that field injured the eye severely in 17 of 29 dogs, so it is reported separately rather than counted |
-| The toxicity gate | **PASSES** for the reported programme, at the early-detection share of the disease's own harm |
-| What binds | two routes: raised survival proteins, which defeats every DNA-damaging agent and the steroid, and depletion of the innate killers, which defeats the one agent with a clearance readout |
+| Net survival against standard care | **AHEAD AT EVERY HORIZON AGAINST EVERY PUBLISHED COMPARATOR.** Against the hardest one (complete excision alone, high grade, no spread found, median 1046 days): +0.3 points at 30 days, +1.3 at 60, +2.3 at 90, +5.1 at 180, +10.1 at a year, +35.1 at ten years |
+| The primary, its bed, the in-transit skin, the sentinel node and the basin | **CLOSED** |
+| Every blood-borne site | **OPEN**. The binding cell reads 0.6671 against a bar of 0.90 |
+| Inside the covering of the cord, and the front of the eye | **OPEN**. Both reachable, neither closes |
+| The toxicity gate | **PASSES** |
+| The mortality gate | **PASSES**, and it bites: `mortality.a_programme_that_should_fail()` is refused, with a regression test that fails if the ledger stops being read |
+| What the verdict rests on | ONE agent. Remove the natural killer cells and the worst cell falls 0.6671 to 0.3265 and the gate fails again |
 
-**Counts.** 42 site rows, 54 escape routes, 24 agents (21 in the catalogue, 3 excluded because their kill is
-assumed), 195 registered figures. Of 2268 cells: 561 closed, 462 open, none unreachable.
+**The disease still does not close.** 396 of 2268 cells are open and the worst reads 0.6671 against a 0.90 bar.
+What the gate changed is which programme is worth giving, not whether the disease is closed.
 
-**The correction this line is built on.** Every drug's depth came from a published response rate. Scored that
-way the model predicted 90% of high-grade dogs cleared on surgery, vinblastine and a steroid, where 46% of the
-real twelve were merely alive at one year. A response is not a cleared site; in this disease it is 5.6 times
-shallower than the model read it. Applying the correction reopened 387 cells. `closure.UNCALIBRATED` flips it off
-and a test fails if the over-prediction does not come back.
+**Counts.** 42 site rows, 54 escape routes, 24 agents (21 in the catalogue), 199 registered figures.
 
-**What is open, from `audit.failing()` (3 items).** Read that function before answering any question about
-coverage; `audit.wrongly_reported_as_gaps()` holds 7 items that may not be re-raised as gaps under any phrasing.
+### Four faults the gate exposed, none of them found by reading the record (`audit.what_the_net_survival_gate_changed`)
 
-Superseded headlines, none of which is current: "820 of 832 cells close" (MC.2, before the calibration);
-"every route closes at every site" (never stated, and would have been wrong); the spinal cord read as one
-compartment (MC.1, split into extradural and intradural by the enumeration before this session, then duplicated
-and re-merged in MC.2).
+1. **The operation was credited twice, in the dog's favour.** Every founder count in `BURDEN_FROM_OUTCOMES` is read
+   off what happened AFTER a complete excision (9 of 49 beds regrew, 6 of 49 nodes relapsed, 14 of 20 dogs died of
+   the tumour), and the excision's six logs were then applied on top of them. The bed closed on the operation alone,
+   which made the radiation read inert although the measured recurrence rate falls from 9 of 49 to 3 of 45 when a
+   bed is irradiated. The operation now contributes no kill, and `closure.score` REFUSES a programme that lacks it
+   rather than reading a post-excision burden for a dog that never had the operation.
+2. **One anaesthetic was charged for thirty-one.** A canine radiation course is given under general anaesthesia once
+   per fraction, and the cohort this line's radiation kill is derived from used fifteen of them
+   ([Poirier 2006](https://doi.org/10.5326/0420430), 15 fractions of 3.2 Gy to 48 Gy). A bed field and a basin field
+   are ONE plan, because the 24 dogs in that cohort given prophylactic nodal irradiation had it inside the same
+   course. The count is now derived from the programme's own procedures.
+3. **A whole-course death was compounded over its own cycles** — 3.9% became 22.4% and every programme failed every
+   horizon, which looks like a finding and was a bug. That is the shape to watch: an input running AGAINST the
+   programme does not get questioned. The rule now lives in one place, `harm.charge_over_episodes`, read by the
+   organ budget and the mortality ledger alike.
+4. **A cut dose bought organ tolerance and no mortality relief.** Lomustine at a quarter dose carried its full-dose
+   death rate, because the organ budget read a reduced dose through a probit and the mortality ledger did not.
+
+### How the gate is built
+
+- **Net survival, not a cap.** A cap scores a treatment death against zero and rejects a treatment for the size of
+  its trial. The gate is: alive under the programme against alive under standard care.
+- **Standard care is not one curve.** Four published cohorts are carried (`mortality.COMPARATORS`), each with its
+  own median AND its own cured share, and the BINDING one is named rather than chosen. A programme that fails one
+  and passes three has not half-passed: it has said which dogs it is for.
+- **The comparator is read, not fitted.** Its cohort publishes a one-year share, a two-year share and a median, and
+  an exponential through the median alone matches the first point and then understates the next two. Standard care
+  is a cured share (0.30, from the share of known deaths that were not the tumour) plus a failing arm, the same
+  shape as the programme's arm, so a dog the programme fails is given the comparator's FAILING arm and not its
+  mixture.
+- **Every horizon, because mortality is front-loaded and benefit is not.** 30, 60, 90, 180, 365 and 3650 days.
+  A charge is paid when it falls: an operation on day zero, a radiation plan's anaesthetics across three weeks, an
+  oral drug's liver failure across the months the drug runs.
+
+### What was taken out of the programme, and why (`audit.CARRIED_BUT_NOT_REPORTED`)
+
+| agent | why it is not in the reported programme |
+|---|---|
+| lomustine | NO kill in the computed model at any dose, and the largest single mortality charge on the line (7 of 179 put down for liver failure). Dropping it took the gate from failing three comparators to failing one |
+| vinblastine, masitinib, toceranib | Response-derived depth, cut by the calibration; harm measured at full strength. They cannot pay for themselves once mortality is in the same calculation |
+| the injected virus | The search adds it while 42 cells are open and never revisits it; with the innate arm in place it changes no cell and no horizon. Its 5 of 6 complete responses are the strongest-looking number in the catalogue and the weakest-supported |
+
+**The radiation is KEPT although the model reads it as inert.** Its depth is derived from recurrence measured in
+this disease in dogs; the agent that makes it look inert carries a transfer from another tumour against a
+comparator that is a stated prior. Rule 14 prefers the measurement in the compartment at issue, so dropping the
+measured agent because a transferred one reads deeper is backwards. This is a choice against the line's own
+optimiser and it is recorded as one.
+
+### The dominant unknown, swept
+
+The verdict rests on the innate arm, whose depth is derived against a comparator carried as a PRIOR of 2-15%: no
+matched arm for metastasis-free survival on palliative radiation alone in canine appendicular osteosarcoma was
+findable. That range moves the innate kill from 0.44 to 0.75 logs. Swept over the whole range
+(`mortality.sweep_the_dominant_unknown`): the gate passes in **every draw**, with the worst cell between 0.611 and
+0.740. So the net-survival result does not turn on where in that range the truth sits. Sourcing that comparator is
+still owed, because it sets the worst cell and therefore the distance to closure.
+
+Superseded headlines, none of which is current: "820 of 832 cells close" (MC.2, before the calibration); the MC.5
+programme carrying lomustine, vinblastine and both kinase inhibitors (it fails the mortality gate against three of
+the four comparators); "the binding cell reads 0.8012" (MC.5, computed with the operation credited twice).
 
 ## What this line is
 
@@ -273,7 +331,17 @@ the prior over which kind of dog is in front of you, and the verdict is given fo
 
 ### Still owed
 
-- Net survival against standard care at every horizon, per episode, with its own denominators and a regression
-  test that the gate rejects a programme that should fail.
+- ~~Net survival against standard care at every horizon~~ **DONE, MC.6.** Four comparators, six horizons, per-episode
+  denominators, timed charges, and a regression test that the gate rejects a programme built to fail.
 - A harm figure for the anti-KIT antibody, and a scheduling constraint, which would retire the three inert routes.
+  The antibody is now IN the reported programme, so this is no longer cosmetic: it is the one agent there whose
+  harm the ledger cannot price.
+- The comparator behind the innate transfer: metastasis-free survival on palliative radiation alone in canine
+  appendicular osteosarcoma. Carried as a prior of 2-15%, swept, and the verdict holds across the whole range, but
+  it sets the worst cell and therefore the distance to closure.
+- The eight candidate classes still marked "not yet searched" in `universe.py`: surface radiation, intralesional
+  steroid, freezing, other cytotoxics, next-generation KIT inhibitors, inhibitors below KIT, HDAC inhibitors,
+  metabolic dependency. The last of these matters more after MC.6 than before: with every response-derived drug
+  out of the programme on mortality grounds, a dependency the cell cannot engineer around is the obvious place to
+  look for the systemic kill the line still lacks.
 - The flow page generated from the code, with a byte-for-byte reproduction test, and the artifact.
