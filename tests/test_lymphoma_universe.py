@@ -2333,3 +2333,27 @@ def test_the_record_and_the_optimiser_agree_on_every_rate_or_the_disagreement_is
         ("persistence-engineered canine-binder CAR-T (specification)", 0.35, 0.12),
         ("prednisolone (glucocorticoid)", 0.0098, 0.1),
     }, sorted(seen)
+
+
+def test_holding_is_not_clearing_and_the_clearing_thresholds_are_the_ones_on_the_record():
+    """Every margin this line reports is a rate comparison, which says the programme beats growth WHILE IT IS GIVEN.
+    The course has to stop, so a ten-year claim is a cell count. This asserts the clock was actually run on the
+    programme the line reports (it stores a margin, a death risk and two shares, and no clearing field), that the
+    clock is monotone in the CAR-T rate at every rung rather than by assumption, and that the guard can fail."""
+    from canine_dsp import lymphoma_clearing as C
+
+    got = C.holding_versus_clearing()
+    assert all(v["monotone"] for v in got.values()), got
+
+    # The B-cell programmes need essentially the whole human central value; the T-cell body does not. If this
+    # inverts back, the dose vectors or the pool have moved and the M.57 reading no longer holds.
+    assert got[("B", C.SYSTEMIC)]["clears_from"] == 0.30
+    assert got[("B", C.CNS)]["clears_from"] == 0.30
+    assert got[("T", C.SYSTEMIC)]["clears_from"] == 0.16
+    assert got[("T", C.CNS)]["clears_from"] == 0.23
+    assert got[("B", C.SYSTEMIC)]["share_of_prior_above"] < 0.02 < 0.5 < got[("T", C.SYSTEMIC)]["share_of_prior_above"]
+
+    controls = C.positive_controls()
+    assert all(controls["stored_thresholds_reproduce"].values()), controls["stored_thresholds_reproduce"]
+    # Stripped of its CAR-T, no programme may clear even at the very top of the prior.
+    assert not any(controls["without_the_cart_at_the_top_of_the_prior"].values())

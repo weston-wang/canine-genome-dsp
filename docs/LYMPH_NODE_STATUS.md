@@ -20,7 +20,7 @@ near-future agents count, theoretical ones do not.
 `tests/test_lymphoma_universe.py`, **93 passed in 56 minutes** at commit `45ed768`, which is the finished code of this
 session. The number here is only ever the last validated FULL run, and it is not updated until another one finishes.
 
-### READ THIS FIRST (section M.55): every reported closure depends on a CAR-T rate the record does not state
+### READ THIS FIRST (sections M.55 to M.57): every reported closure depends on a CAR-T rate the record does not state
 
 The four margins below are computed with the CAR-T kill at **0.35/day**, the CENTRAL value of the human model of Kimmel
 2021 (PMID 33757357). The catalogue record for those same agents states **0.12/day**, the LOW end of that model, and
@@ -1669,3 +1669,44 @@ Each of these is a real check with a stated reason, recorded so it is not redisc
    agents sums past that. Each input must be classified by its own derivation.
 6. **A caught numerical failure must never write a substantive value**, and an infeasible or unbounded solve must not
    return a programme.
+
+## M.57 - holding is not clearing, and on the harder test the T-cell line is the robust one
+
+Every margin this line reports is a RATE comparison: kill per day against growth per day. That says a programme beats the
+tumour WHILE IT IS BEING GIVEN. The toxicity budget forces every course to stop and a published complete remission means
+below the limit of detection rather than gone, so a ten-year claim is a statement about the cells left when dosing ends.
+
+**The machinery for that test already existed on this line and predates M.43** -- `core/lymphoma_horizon.py` carries
+`cure_inside_window`, the catalogue carries the two burdens, every toxicity profile carries the longest documented
+exposure. What had never been done is RUNNING IT on the programme the line now reports: `REPORTED_PROGRAMME_RESULT`
+stores a margin, a death risk and two swept shares, and no clearing field. So `lymphoma_clearing.py` adds no test; it
+executes one that was already written. That distinction is the repository's rule 11.
+
+At the early-detection burden the standing assumption names (1e8 cells), with the threshold found on a grid over the
+CAR-T rate and MONOTONICITY ASSERTED AT EVERY RUNG rather than presumed:
+
+| programme | clears from | share of the transfer prior above it | margin crossover (M.56), for comparison |
+|---|---|---|---|
+| B-cell body  | 0.30 /day | **0.9%** | 0.150 /day (87%) |
+| B-cell brain | 0.30 /day | **0.9%** | 0.224 /day (25%) |
+| T-cell body  | 0.16 /day | **78%**  | 0.150 /day (87%) |
+| T-cell brain | 0.23 /day | **21%**  | 0.226 /day (24%) |
+
+**This reverses what M.56 reported for the B-cell line.** Its body closure survives as a rate comparison -- 87% of the
+prior holds the disease -- and clears in under 1%, because clearing needs essentially the whole human central value.
+Holding and clearing are not a strong and a weak form of one verdict here; they part company, and reporting the margin
+alone reported the easier one.
+
+**The T-cell line is the ROBUST one on this test, which inverts how this line has always described the two.** T-cell has
+the lower potency, the harder antigen problem and the worse standard-care survival, and it clears from 0.16/day at the
+early burden and 0.20/day even at a clinically obvious one. The reason is in the dose vectors, not in the biology: the
+T-cell programme runs the add-back, the dTERT vaccine and oral cytarabine at FULL dose with the CAR-T at 0.73, so its
+kill does not come mostly from the agent the prior is about, while the B-cell programme runs its tandem CAR-T at 0.95 and
+leans on it. GENERALISABLE: a programme's robustness to an uncertain input is a property of how its dose is distributed,
+and the chance-constrained optimiser maximises margin without seeing that.
+
+At a clinically obvious burden the B-cell brain clears NOWHERE up to 0.55/day. **Early detection is therefore
+load-bearing there, not a framing assumption** -- worth saying plainly beside a standing instruction that grants it.
+
+The guard can fail: stripped of its CAR-T no programme clears even at the top of the prior, and all eight stored
+thresholds reproduce, both asserted in `test_holding_is_not_clearing_and_the_clearing_thresholds_are_the_ones_on_the_record`.
