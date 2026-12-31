@@ -543,3 +543,29 @@ def test_a_missing_course_length_raises_rather_than_defaulting():
     from canine_dsp import bladder_programme as P
     with _pytest.raises(KeyError):
         P.course_days({"not_an_agent_of_this_catalogue": 1.0})
+
+
+def test_no_route_is_closed_by_an_agent_whose_mechanism_that_escape_disables():
+    """The spleen line's defect class: citation, number and toxicity all sound, the PAIRING wrong.
+
+    A signal blocker cannot close an escape defined by not needing that signal. The conjunction
+    already filters each route's defeated axes before an agent may contribute, so this passes
+    today; it is asserted so it keeps passing, because no audit of citations or numbers can see it.
+    """
+    from canine_dsp import bladder_agents as GG, bladder_closure as CL, bladder_escapes as XX
+    from canine_dsp import bladder_programme as PROG
+    st = CL.State(S.Sex.MALE, True, True, False, True, True)
+    t = CL.conjunction(PROG.REPORTED_PROGRAMME, st, cache=PROG._kills_with_transfers(), q=1.0)
+    mispaired = []
+    for (route, site), mark in t["marks"].items():
+        if mark != CL.CLOSED:
+            continue
+        name = t["why"][(route, site)].split(" at ")[0]
+        key = next((k for k in PROG.REPORTED_PROGRAMME if GG.agent(k).name == name), None)
+        if key is None:
+            continue
+        defeated = set(XX.ROUTES[route].defeats)
+        if [a for a in GG.agent(key).axes if a in defeated]:
+            mispaired.append((route, site, key))
+    assert not mispaired, f"closed by an agent the escape disables: {mispaired[:5]}"
+    assert t["closed"] > 300, "the check must run over a full table, not an empty one"
