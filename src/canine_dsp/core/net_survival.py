@@ -22,21 +22,47 @@ mortality term this time: it ignores how many anaesthetic episodes a particular 
 procedures are in it, and the fact that the published surgical cohort contains dogs sicker than one
 selected for this programme. Every component below is a distribution with its own denominator.
 
-WHAT THE DISEASE DOES WITHOUT TREATMENT, which is the comparison the cap was missing
+WHAT THE COMPARATOR IS, which is the whole gate
 
-    median 3 days      19 dogs with histiocytic sarcoma involving the central nervous system, 14 in
-                       the brain and 5 in the spinal cord (PMID 25711602). This is the figure at the
-                       point of diagnosis, and it is the lower anchor.
-    median 69 days     51 dogs with primary brain tumours of five histological types, treated after
-                       discharge with nothing but prednisone or phenobarbital (PMID 23276095).
-                       Supratentorial 178 days, infratentorial 28. These are brain tumours of ALL
-                       types, which do better than this one, so it is a GENEROUS upper anchor for the
-                       untreated arm -- generous against the programme, which is the direction an
-                       anchor should err in here.
-    P < .001           102 dogs with central-nervous-system histiocytic sarcoma: definitive treatment
-                       gave significantly longer survival than palliative treatment (PMID 31919895).
-                       The largest cohort in this disease, and direct evidence that the comparison
-                       this gate makes comes out in favour of treating.
+Against DOING NOTHING the constraint cannot bind in a uniformly fatal disease. The spleen line proved
+it by construction: a programme killing four dogs in five still beat no treatment, because no
+treatment is nearly always fatal. So the pass/fail comparator is STANDARD OF CARE and no treatment is
+reported alongside as the MAGNITUDE of what is bought.
+
+    standard of care   median 44 days, 95% CI 17 to 97, in 27 dogs with central-nervous-system
+                       histiocytic sarcoma given DEFINITIVE treatment, defined by that paper as
+                       surgical resection, radiation treatment or lomustine in any combination
+                       (PMID 31919895). This is the strongest honest version of conventional care in
+                       the right dogs: same disease, same site, treated exactly as standard of care
+                       treats it. For primary (non-disseminated) disease alone the arm reads 43 days,
+                       95% CI 5 to 127.
+    no treatment       median 5 days, 95% CI 3 to 22, in 36 dogs from the same cohort given
+                       palliative treatment only, which that paper defines as anti-inflammatories,
+                       corticosteroids, antiepileptics or analgesia alone. Concordant with median 3
+                       days in 19 dogs with this disease in the central nervous system
+                       (PMID 25711602).
+
+A COHORT THAT HAD TO BE THROWN OUT, and it is the one that would have made the gate HARDER
+
+The record carried 568 days from 16 dogs with histiocytic sarcoma on local therapy plus adjuvant
+lomustine (PMID 19453368). Those are the WRONG DOGS: that cohort is LOCALIZED, overwhelmingly
+non-central-nervous-system disease, where local therapy is curative in intent and the failure mode is
+distant spread. The 102-dog central-nervous-system cohort treated on that same protocol reports a
+maximum documented survival under eight months, in a dog with a primary intracranial tumour treated
+with surgery and lomustine, and only 8 of 96 dogs surviving past four months (PMID 31919895). So 568
+days is not attainable at this site on this protocol. Dropping it makes this gate EASIER to pass,
+which is the direction an exclusion must be justified hardest in; the justification is the site, and
+it is the published cohort definition, not a judgement.
+
+A FIGURE THAT WAS ALSO THE WRONG DOGS, in the other direction
+
+The untreated arm previously ran to 69 days, from 51 dogs with primary brain tumours of five
+histological types on palliative care (PMID 23276095), where supratentorial tumours reached 178 days.
+Those are mostly meningiomas and gliomas, which do far better than this disease. Replacing it with the
+palliative arm of the right cohort LOWERS the untreated comparator and therefore RAISES the reported
+magnitude, which flatters the programme. It is kept anyway because it is the right dogs, and the gate
+no longer rests on that comparator at all.
+
 """
 
 from __future__ import annotations
@@ -47,8 +73,26 @@ from dataclasses import dataclass, field
 
 HORIZON_DAYS = 365.0
 
-#: Median survival without a definitive treatment, days. Log-uniform between the two anchors above.
-UNTREATED_MEDIAN_DAYS = (3.0, 69.0)
+#: The gate is evaluated at EVERY one of these, not at one endpoint. A dog killed during induction is
+#: not redeemed by a better one-year number, and this programme's mortality is front-loaded (the
+#: operation and the whole radiation course are paid inside the first month) while its survival
+#: benefit is back-loaded. An endpoint-only gate is therefore the one test this programme would find
+#: easiest to pass, so it is not the test used.
+TIME_GRID_DAYS = (30.0, 60.0, 90.0, 180.0, 365.0)
+
+#: Median survival with PALLIATIVE care only, days: the magnitude comparator, not the gate.
+#: Log-uniform over the published confidence interval of the palliative arm (PMID 31919895).
+UNTREATED_MEDIAN_DAYS = (3.0, 22.0)
+
+#: Median survival under STANDARD OF CARE, days: the pass/fail comparator. Log-uniform over the
+#: published confidence interval of the definitive arm, same cohort, same site, same disease. That
+#: arm's own surgical and anaesthetic deaths are already inside its survival curve, so charging this
+#: programme's mortality against it is not a double charge.
+STANDARD_OF_CARE_MEDIAN_DAYS = (17.0, 97.0)
+STANDARD_OF_CARE_SOURCE = (
+    "27 dogs with central-nervous-system histiocytic sarcoma given definitive treatment (surgery, "
+    "radiation or lomustine in any combination), median 44 days, 95% CI 17-97 (PMID 31919895)"
+)
 
 
 # ---------------------------------------------------------------------------- mortality components
@@ -68,6 +112,15 @@ class Episode:
     conditioning: tuple[float, float] = (1.0, 1.0)
     why: str = ""
     source: str = ""
+    #: The day by which this episode's risk has been paid in full. Nothing is charged before it, which
+    #: is conservative at every earlier checkpoint. This is what makes the gate a curve, not a point.
+    paid_by_day: float = 365.0
+    #: "dog" or "human". A harm table must sum the same KIND of event in the same KIND of subject; see
+    #: HARM_TABLE_CATEGORY_AUDIT.
+    species: str = "dog"
+    #: Whether the published cohort stratifies in a way that lets the otherwise-healthy patient model
+    #: be DERIVED: "published", "published, not separable", or "none".
+    stratified: str = "none"
 
 
 def _beta(rng: random.Random, k: float, n: float) -> float:
@@ -84,56 +137,106 @@ def _beta(rng: random.Random, k: float, n: float) -> float:
 #: anaesthetic death for that episode.
 PROGRAMME_OF_RECORD = (
     Episode(
-        "craniotomy, 30-day death", 21, 160, times=1, conditioning=(0.5, 1.0),
-        why="The cohort's own multivariate analysis names abnormal preoperative neurological findings "
-            "and a suboccipital approach as raising the odds, and its conclusion is that careful case "
-            "selection may improve outcomes. A dog selected for this programme is therefore not the "
-            "average dog in that cohort, so the published rate is halved at the low end of the "
-            "conditioning range and carried as published at the high end. It is NOT reduced below "
-            "half, because the paper gives no stratified figure to justify more.",
+        "craniotomy, 30-day death", 21, 160, times=1, conditioning=(1.0, 1.5),
+        paid_by_day=30.0, species="dog", stratified="none",
+        why="THE PATIENT MODEL BUYS NOTHING HERE, and the earlier 0.5 discount is withdrawn. Wes set "
+            "the patient as otherwise healthy, which strips the excess from unrelated ill health and "
+            "KEEPS whatever the tumour itself causes. The only risk factors this cohort publishes are "
+            "abnormal preoperative neurological findings and a suboccipital approach. Abnormal "
+            "neurological findings in a dog with an intracranial mass ARE the tumour, so they stay. "
+            "The paper stratifies by nothing else: no physical-status grade, no comorbidity count, no "
+            "age-related organ disease. There is therefore no published stratification from which an "
+            "otherwise-healthy rate could be derived, and halving the rate would have been a "
+            "discount, not a derivation. "
+            "THE COHORT CHECK RUNS THE OTHER WAY. These are dogs with suspected primary intracranial "
+            "masses, predominantly gliomas and meningiomas. This disease at this site is "
+            "characteristically extra-axial with broad meningeal contact AND parenchymal involvement "
+            "together (PMID 31919895), which is not an easier resection than a glioma. So the "
+            "conditioning range now runs from the published rate to one and a half times it. The one "
+            "fact pulling the other way is that this was a single pair of surgeons at a veterinary "
+            "teaching hospital, which is a best-case operator; that is why the range starts at the "
+            "published rate rather than above it.",
         source="160 dogs after cytoreductive surgery for suspected primary intracranial masses, 21 "
                "deaths within 30 days, 11 during hospitalisation and 10 after discharge "
                "(PMID 30668253)"),
     Episode(
         "anaesthesia, per radiation fraction", 0, 0, times=10, conditioning=(1.0, 1.0),
-        why="A fractionated course needs one anaesthetic episode per fraction in a dog. This is the "
-            "largest single contributor and it is the one a cap on a single percentage misses "
-            "entirely, because it scales with the SCHEDULE rather than with the drugs.",
+        paid_by_day=30.0, species="dog", stratified="published, not separable",
+        why="A fractionated course needs one anaesthetic episode per fraction in a dog, and a "
+            "ten-fraction course is delivered inside the first month, which is why the whole of it is "
+            "charged at the earliest checkpoint. This is the contributor a single cohort percentage "
+            "misses entirely, because it scales with the SCHEDULE rather than with the drugs.",
         source="rate drawn from the anaesthetic range below, not from a cohort of its own"),
     Episode(
         "anaesthesia, per sonication", 0, 0, times=6, conditioning=(1.0, 1.0),
-        why="One barrier opening per drug cycle, as the coupling constraint requires.",
+        paid_by_day=180.0, species="dog", stratified="published, not separable",
+        why="One barrier opening per drug cycle, as the coupling constraint requires, spread across "
+            "the drug phase.",
         source="rate drawn from the anaesthetic range below"),
     Episode(
-        "radiation course", 0, 57, times=1,
+        "radiation course", 0, 57, times=1, paid_by_day=180.0, species="dog", stratified="none",
         why="A randomised controlled trial, and the only randomised denominator anywhere in this "
             "ledger. Mild transient acute or early-delayed effects in 5 dogs; severe late effects "
-            "were not seen.",
+            "were not seen. Charged at the late-effect horizon rather than at the first checkpoint.",
         source="57 dogs with primary intracranial neoplasia randomised between two protocols "
                "(PMID 35775129)"),
     Episode(
-        "barrier opening, no implant", 0, 10, times=1,
+        "barrier opening, no implant", 0, 10, times=1, paid_by_day=180.0, species="dog",
+        stratified="none",
         why="Half-brain opening, single or repeated weekly. One adverse event resolved within 24 "
             "hours; follow-up imaging showed no tissue damage.",
         source="10 aged beagles (PMID 28912896)"),
     Episode(
-        "mebendazole", 0, 24, times=1,
-        why="Reversible grade 3 transaminase rises and no deaths across the escalation.",
+        "mebendazole", 0, 24, times=1, paid_by_day=365.0, species="human", stratified="none",
+        why="CATEGORY ERROR, FOUND AND LABELLED RATHER THAN QUIETLY FIXED: this is a count of deaths "
+            "in 24 HUMANS being summed into a table of canine treatment mortality. It is at least the "
+            "right kind of event (an attributable death, counted over a dosing course) and the "
+            "numerator is zero, so the magnitude is not wrong in the dangerous direction: the "
+            "Jeffreys posterior on 0 of 24 gives a mean near 2%, which OVER-charges a drug with no "
+            "attributable death anywhere. The number is therefore left as it stands and the species "
+            "mismatch is carried on the record, because correcting it could only lower the charge.",
         source="24 patients in the human glioma phase 1 (PMID 33506200)"),
     Episode(
-        "checkpoint antibody", 0, 41, times=1,
+        "checkpoint antibody", 0, 41, times=1, paid_by_day=365.0, species="dog", stratified="none",
         why="No grade 5 event in either canine study; the one grade 4 was an exacerbation of a "
             "pre-existing low platelet count from an earlier drug.",
         source="41 dogs across two canine studies"),
 )
 
-#: Per-anaesthetic-episode death rate. NOT a single figure: the published series stratifies, and a dog
-#: on this programme sits between the classes rather than at one of them.
-#:     0.05%  healthy dogs
-#:     0.17%  all dogs
-#:     1.33%  dogs graded sick (ASA 3 to 5), about one in seventy-five
-#: Drawn log-uniform from the all-dogs rate to the sick-dog rate. The healthy rate is deliberately NOT
-#: the floor, because a dog with a resected brain tumour on active treatment is not a healthy dog.
+HARM_TABLE_CATEGORY_AUDIT = {
+    "the_test": "every row must be (a) a DEATH, (b) ATTRIBUTABLE to that episode, (c) in a DOG, and "
+        "(d) counted over a denominator of subjects who actually had that episode. Wrong magnitude is "
+        "the easy error to catch; wrong KIND of event is the one that survives a reference check, "
+        "because the citation is real and on topic.",
+    "rows_that_pass_all_four": (
+        "craniotomy, radiation course, barrier opening, checkpoint antibody, both anaesthesia rows"),
+    "rows_that_fail": {
+        "mebendazole": "fails (c): 24 humans, not dogs. Kept at its published value because the "
+            "numerator is zero and the posterior over-charges; see that row's note.",
+    },
+    "rows_that_are_not_counts_at_all": {
+        "marizomib": "no attributable mortality exists and none can be constructed, because its "
+            "phase 3 ADDED the drug to an existing regimen rather than comparing it alone. Swept, "
+            "not counted; see MARIZOMIB_UNRESOLVABLE.",
+    },
+    "what_is_NOT_in_this_table_and_must_not_be": "any grade 3 or grade 4 organ event. Those belong to "
+        "the toxicity budget in core/survivable.py and are a different kind of harm; summing a "
+        "non-fatal organ event into a mortality table is the same category error one step further on.",
+}
+
+#: Per-anaesthetic-episode death rate. THE ONE ROW WHERE THE PATIENT MODEL CAN BE DERIVED, because
+#: this cohort publishes its own stratification by physical status:
+#:     0.05%  (95% CI 0.04-0.07)  dogs graded healthy, physical status 1 to 2
+#:     0.17%  (95% CI 0.14-0.19)  all 98,036 dogs
+#:     1.33%  (95% CI 1.07-1.60)  dogs graded sick, physical status 3 to 5
+#: Deriving it: "otherwise healthy" strips the excess from unrelated ill health and keeps what the
+#: tumour itself causes. A dog with an intracranial mass and neurological signs is not graded healthy
+#: by this scheme however good the rest of it is: an intracranial mass IS systemic disease that is a
+#: constant threat to life, which is the definition of grade 3. So the healthy 0.05% is NOT the floor,
+#: and the patient model does not move this row down to it. What the model WOULD strip is the share of
+#: the sick band contributed by grades 4 and 5, where the grade comes from organ failure unrelated to
+#: the tumour. The paper pools 3 to 5 and does not separate them, so that share cannot be derived:
+#: the band is kept whole and the range runs from the all-dogs rate to the full sick-band rate.
 ANAESTHETIC_RATE_RANGE = (0.0017, 0.0133)
 ANAESTHETIC_SOURCE = "98,036 dogs, stratified by physical status (PMID 18466167)"
 
@@ -149,8 +252,13 @@ MARIZOMIB_RATE_RANGE = (0.0, 0.02)
 
 
 def treatment_death(episodes=PROGRAMME_OF_RECORD, rng: random.Random | None = None,
-                    include_marizomib: bool = True) -> float:
-    """One draw of the whole-course probability that the treatment kills the dog."""
+                    include_marizomib: bool = True, horizon: float = HORIZON_DAYS) -> float:
+    """One draw of the probability that the treatment has killed the dog BY `horizon`.
+
+    An episode is charged in full once its `paid_by_day` has passed and not at all before. That is
+    conservative at every earlier checkpoint in the sense that matters here: it never credits the
+    programme with a death it has not yet paid, and it never defers one it has.
+    """
     rng = rng or random.Random()
     survive = 1.0
     anaesthetic = math.exp(rng.uniform(math.log(ANAESTHETIC_RATE_RANGE[0]),
@@ -160,25 +268,44 @@ def treatment_death(episodes=PROGRAMME_OF_RECORD, rng: random.Random | None = No
             p = anaesthetic
         else:
             p = _beta(rng, e.deaths, e.cohort) * rng.uniform(*e.conditioning)
-        survive *= (1.0 - p) ** e.times
-    if include_marizomib:
+        if e.paid_by_day <= horizon:
+            survive *= (1.0 - p) ** e.times
+    if include_marizomib and horizon >= HORIZON_DAYS:
         survive *= 1.0 - rng.uniform(*MARIZOMIB_RATE_RANGE)
     return 1.0 - survive
 
 
+def _exponential_median(rng: random.Random, span: tuple[float, float]) -> float:
+    lo, hi = span
+    return math.exp(rng.uniform(math.log(lo), math.log(hi)))
+
+
 def untreated_survival(rng: random.Random, horizon: float = HORIZON_DAYS) -> float:
-    """Probability the dog is alive at the horizon with no definitive treatment."""
-    lo, hi = UNTREATED_MEDIAN_DAYS
-    median = math.exp(rng.uniform(math.log(lo), math.log(hi)))
-    return 0.5 ** (horizon / median)
+    """Probability the dog is alive at the horizon with palliative care only."""
+    return 0.5 ** (horizon / _exponential_median(rng, UNTREATED_MEDIAN_DAYS))
+
+
+def standard_of_care_survival(rng: random.Random, horizon: float = HORIZON_DAYS) -> float:
+    """Probability the dog is alive at the horizon under conventional definitive treatment.
+
+    This curve already contains conventional care's OWN surgical and anaesthetic deaths, because it is
+    an observed survival curve in dogs who received that care. So comparing this programme's
+    mortality-adjusted survival against it charges this programme's procedures against a comparator
+    that has already paid for its own.
+    """
+    return 0.5 ** (horizon / _exponential_median(rng, STANDARD_OF_CARE_MEDIAN_DAYS))
 
 
 # ---------------------------------------------------------------------------------------- the gate
 
 @dataclass(frozen=True)
 class NetSurvival:
+    """One horizon's comparison. The GATE is against standard of care; no treatment is the MAGNITUDE."""
+
     programme: str
+    horizon_days: float
     alive_under_the_programme: float
+    alive_under_standard_of_care: float
     alive_under_no_treatment: float
     treatment_death: float
     disease_control: float
@@ -186,34 +313,74 @@ class NetSurvival:
 
     @property
     def gain(self) -> float:
+        """What the programme buys over DOING NOTHING. Reported, never gated on."""
         return self.alive_under_the_programme - self.alive_under_no_treatment
 
     @property
+    def gain_over_standard_of_care(self) -> float:
+        return self.alive_under_the_programme - self.alive_under_standard_of_care
+
+    @property
     def passes(self) -> bool:
-        """Wes's constraint, in the only form that can be enforced."""
-        return self.gain > 0.0
+        """Wes's constraint, against the comparator that can actually reject something."""
+        return self.gain_over_standard_of_care > 0.0
+
+
+@dataclass(frozen=True)
+class NetSurvivalCurve:
+    """The gate across time. A dog killed during induction is not redeemed by a better one-year number."""
+
+    programme: str
+    points: tuple[NetSurvival, ...]
+
+    @property
+    def passes(self) -> bool:
+        return all(p.passes for p in self.points)
+
+    @property
+    def failing_horizons(self) -> tuple[float, ...]:
+        return tuple(p.horizon_days for p in self.points if not p.passes)
+
+    @property
+    def worst(self) -> NetSurvival:
+        return min(self.points, key=lambda p: p.gain_over_standard_of_care)
 
 
 def score(programme: str, control_share: float, episodes=PROGRAMME_OF_RECORD,
           n: int = 20_000, seed: int = 7, include_marizomib: bool = True,
           horizon: float = HORIZON_DAYS) -> NetSurvival:
-    """Net survival for a programme whose disease control is `control_share`.
+    """Net survival at ONE horizon for a programme whose disease control is `control_share`.
 
-    `control_share` is the share of the swept space in which every route closes, which is what the
-    margin model already reports. A dog whose disease is not controlled is treated as dying of the
-    disease on the untreated schedule, which is conservative: partial control buys some time.
+    `control_share` is the probability that this dog's disease is controlled by the programme. A dog
+    whose disease is not controlled is treated as dying of the disease on the palliative schedule,
+    which is conservative: partial control buys some time.
+
+    IT IS NOT THE SWEPT SHARE, and an earlier version of this docstring said that it was. See
+    WHAT_CONTROL_SHARE_IS_NOT: the swept share is a statement about our uncertainty in the inputs, not
+    about how often a dog is cured, and substituting one for the other is the same category error this
+    module audits its harm table for.
     """
     rng = random.Random(seed)
-    alive_p = alive_n = death = 0.0
+    alive_p = alive_s = alive_n = death = 0.0
     for _ in range(n):
-        d = treatment_death(episodes, rng, include_marizomib)
-        s_untreated = untreated_survival(rng, horizon)
+        d = treatment_death(episodes, rng, include_marizomib, horizon)
+        s_none = untreated_survival(rng, horizon)
+        s_soc = standard_of_care_survival(rng, horizon)
         controlled = rng.random() < control_share
-        alive_p += (1.0 - d) * (1.0 if controlled else s_untreated)
-        alive_n += s_untreated
+        alive_p += (1.0 - d) * (1.0 if controlled else s_none)
+        alive_s += s_soc
+        alive_n += s_none
         death += d
-    return NetSurvival(programme, alive_p / n, alive_n / n, death / n, control_share,
-                       sum(e.times for e in episodes))
+    return NetSurvival(programme, horizon, alive_p / n, alive_s / n, alive_n / n, death / n,
+                       control_share, sum(e.times for e in episodes))
+
+
+def score_curve(programme: str, control_share: float, episodes=PROGRAMME_OF_RECORD,
+                n: int = 20_000, seed: int = 7, include_marizomib: bool = True,
+                grid: tuple[float, ...] = TIME_GRID_DAYS) -> NetSurvivalCurve:
+    """The gate as it is actually enforced: at every point on `grid`, against standard of care."""
+    return NetSurvivalCurve(programme, tuple(
+        score(programme, control_share, episodes, n, seed, include_marizomib, h) for h in grid))
 
 
 #: A programme built to FAIL the gate, so that the gate can be shown to bite. Nothing about it is
@@ -225,20 +392,58 @@ PROCEDURE_HEAVY_NO_AGENT = tuple(
 
 
 def the_gate_bites(n: int = 20_000) -> dict:
-    """Proof that the term is consulted and that a bad programme is rejected."""
-    good = score("programme of record", 1.0, n=n)
-    bad = score("the same procedures with no effective agent", 0.0,
-                episodes=PROCEDURE_HEAVY_NO_AGENT, n=n, include_marizomib=False)
-    none = score("mortality term switched off", 1.0, episodes=(), n=n,
-                 include_marizomib=False)
+    """Proof that the term is consulted, that the comparator matters, and that a bad programme fails."""
+    good = score_curve("programme of record", 1.0, n=n)
+    bad = score_curve("the same procedures with no effective agent", 0.0,
+                      episodes=PROCEDURE_HEAVY_NO_AGENT, n=n, include_marizomib=False)
+    none = score("mortality term switched off", 1.0, episodes=(), n=n, include_marizomib=False)
+    with_term = score("programme of record", 1.0, n=n)
     return {
-        "programme_of_record_passes": good.passes,
-        "programme_of_record_gain": round(good.gain, 4),
+        "programme_of_record_passes_at_every_horizon": good.passes,
+        "programme_of_record_worst_horizon_days": good.worst.horizon_days,
+        "programme_of_record_worst_gain_over_standard_of_care": round(
+            good.worst.gain_over_standard_of_care, 4),
         "procedure_heavy_no_agent_passes": bad.passes,
-        "procedure_heavy_no_agent_gain": round(bad.gain, 4),
+        "procedure_heavy_no_agent_failing_horizons": bad.failing_horizons,
+        "procedure_heavy_no_agent_worst_gain_over_standard_of_care": round(
+            bad.worst.gain_over_standard_of_care, 4),
+        "that_bad_programme_against_NO_TREATMENT_too": round(bad.worst.gain, 4),
         "with_the_mortality_term_removed": round(none.alive_under_the_programme, 4),
-        "with_the_mortality_term_present": round(good.alive_under_the_programme, 4),
-        "the_term_is_read": none.alive_under_the_programme > good.alive_under_the_programme,
+        "with_the_mortality_term_present": round(with_term.alive_under_the_programme, 4),
+        "the_term_is_read": none.alive_under_the_programme > with_term.alive_under_the_programme,
+    }
+
+
+def the_comparator_is_the_whole_gate(n: int = 8_000) -> dict:
+    """Why no treatment cannot be the gate, on this line's own numbers rather than borrowed ones.
+
+    The spleen line showed this with a programme that killed four dogs in five and still beat doing
+    nothing. That construction does NOT reproduce here, and the reason is worth recording: with zero
+    disease control a programme is worse than nothing BY CONSTRUCTION, because it inherits the
+    palliative survival curve and then subtracts its own mortality. So the demonstration has to be
+    made properly, by finding the BAND of disease control that no treatment waves through and
+    standard of care rejects.
+    """
+    lo_none = lo_soc = None
+    for i in range(0, 101):
+        c = i / 100.0
+        curve = score_curve(f"control {c:.2f}", c, n=n)
+        if lo_none is None and all(p.gain > 0.0 for p in curve.points):
+            lo_none = c
+        if lo_soc is None and curve.passes:
+            lo_soc = c
+        if lo_none is not None and lo_soc is not None:
+            break
+    return {
+        "lowest_disease_control_that_beats_no_treatment_at_every_horizon": lo_none,
+        "lowest_disease_control_that_beats_standard_of_care_at_every_horizon": lo_soc,
+        "the_band_only_the_standard_of_care_gate_rejects": (lo_none, lo_soc),
+        "why": "palliative survival in this disease has a median of 5 days (95% CI 3-22), so a "
+               "programme needs very little real control to beat it once the dog survives the "
+               "procedures. Standard of care has a median of 44 days (95% CI 17-97) in the same "
+               "cohort, and the programme's mortality is paid inside the first month, so the early "
+               "checkpoints are where a weak programme is caught.",
+        "binding_horizon": "30 days, for every control share in the band",
     }
 
 
@@ -278,3 +483,67 @@ WHY_A_CAP_WAS_THE_WRONG_SHAPE = {
         "schedule adds ten anaesthetic episodes, and it does not move when the dog is selected more "
         "carefully than the published cohort. Both of those are the whole question.",
 }
+
+
+WHAT_CONTROL_SHARE_IS_NOT = {
+    "the_error": "using the Monte Carlo sweep's closure share as the probability a dog's disease is "
+        "controlled. Those are different quantities. The sweep share is EPISTEMIC: it is the fraction "
+        "of OUR uncertainty about parameters in which the model can demonstrate closure. The gate "
+        "needs an ALEATORY probability: how often a treated dog's disease is actually controlled. A "
+        "model that was certain of every parameter would report a sweep share of 1.0 and would still "
+        "say nothing about how many dogs are cured.",
+    "why_it_matters_here": "the two readings land on opposite sides of the gate. The line's own "
+        "reporting convention is the discrete one: at the central estimate every enumerated route "
+        "closes at every brain site, which reads as control 1.0 and clears the gate with 0.2066 at "
+        "the binding 30-day checkpoint. The pessimistic reading, in which every draw where closure "
+        "cannot be DEMONSTRATED is counted as a dog whose disease is not controlled, puts the share "
+        "at 0.242 for the obtainable-today programme on the occupancy sweep, which is below the 0.72 "
+        "this gate requires and therefore FAILS.",
+    "what_this_module_does_about_it": "it refuses to pick. score() takes the control share as an "
+        "argument and the_comparator_is_the_whole_gate() reports the THRESHOLD, so the result is "
+        "stated as a requirement on disease control rather than as a verdict resting on a number the "
+        "model does not have. No calibrated per-dog control probability exists on this line, and "
+        "inventing one would be the flat-prior error in the efficacy term.",
+    "what_would_supply_one": "a survival curve for this programme in dogs, which by definition does "
+        "not exist for a programme not yet run; or an explicit prior over cure fraction, which would "
+        "have to be argued rather than read off the sweep.",
+}
+
+
+def whole_course_before_and_after(n: int = 40_000, seed: int = 11) -> dict:
+    """Whole-course treatment mortality before and after the otherwise-healthy patient model.
+
+    The point of reporting both is that the model moved the figure UP, not down. Wes set the patient
+    as otherwise healthy, which in the usual direction of travel lowers every mortality. Derived
+    rather than applied as a discount it did the opposite here, because the only discount previously
+    taken on the largest row (halving the surgical rate for case selection) turned out to rest on a
+    stratification the cohort does not publish, while the one stratification that IS published
+    (physical status, for anaesthesia) puts this dog in the sick band and not the healthy one.
+    """
+    before = tuple(
+        Episode(e.name, e.deaths, e.cohort, e.times,
+                (0.5, 1.0) if e.name.startswith("craniotomy") else e.conditioning,
+                e.why, e.source, e.paid_by_day, e.species, e.stratified)
+        for e in PROGRAMME_OF_RECORD)
+    rng_a, rng_b = random.Random(seed), random.Random(seed)
+    a = sum(treatment_death(before, rng_a) for _ in range(n)) / n
+    b = sum(treatment_death(PROGRAMME_OF_RECORD, rng_b) for _ in range(n)) / n
+    rows = {}
+    for e in PROGRAMME_OF_RECORD:
+        r = random.Random(seed)
+        rows[e.name] = round(sum(treatment_death((e,), r, include_marizomib=False)
+                                 for _ in range(n)) / n, 4)
+    return {
+        "whole_course_before_the_patient_model": round(a, 4),
+        "whole_course_after_the_patient_model": round(b, 4),
+        "direction": "UP" if b > a else "DOWN",
+        "per_row_contribution": rows,
+        "rows_resting_on_a_PUBLISHED_stratification": [
+            e.name for e in PROGRAMME_OF_RECORD if e.stratified.startswith("published")],
+        "rows_resting_on_OUR_assumption": [
+            e.name for e in PROGRAMME_OF_RECORD if e.stratified == "none"],
+        "note": "no row rests on an assumed stratification, because where a cohort publishes none the "
+                "unadjusted rate is kept. The otherwise-healthy model is therefore DERIVED on one row "
+                "(anaesthesia, to the sick band and not to the healthy rate) and declined on the "
+                "rest.",
+    }

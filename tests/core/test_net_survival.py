@@ -21,9 +21,9 @@ def test_the_mortality_term_is_actually_consulted():
 def test_a_programme_that_should_fail_the_gate_is_rejected():
     """The same procedural burden with no effective agent behind it."""
     r = ns.the_gate_bites(n=8000)
-    assert r["programme_of_record_passes"]
+    assert r["programme_of_record_passes_at_every_horizon"]
     assert not r["procedure_heavy_no_agent_passes"]
-    assert r["procedure_heavy_no_agent_gain"] <= 0
+    assert r["procedure_heavy_no_agent_worst_gain_over_standard_of_care"] < 0
 
 
 def test_mortality_scales_with_the_schedule_and_not_only_with_the_drugs():
@@ -42,15 +42,74 @@ def test_no_component_is_a_bare_point_estimate():
     for e in ns.PROGRAMME_OF_RECORD:
         assert e.cohort > 0 or e.conditioning == (1.0, 1.0)
         assert len(e.why) > 40 and len(e.source) > 20
-        if e.conditioning != (1.0, 1.0):
-            assert e.conditioning[0] < e.conditioning[1] <= 1.0
-            assert "cohort" in e.why or "selection" in e.why
 
 
-def test_the_untreated_arm_is_anchored_at_both_ends_and_is_generous_to_itself():
-    """The upper anchor is brain tumours of ALL types, which do better than this one."""
+def test_the_patient_model_is_never_applied_as_a_discount():
+    """Wes set the patient as otherwise healthy. DERIVED, not discounted.
+
+    No conditioning range may run below 1.0, because a multiplier under one is a discount on a
+    published rate, and the only cohort that stratifies at all (physical status, for anaesthesia)
+    puts a dog with an intracranial mass in the SICK band rather than the healthy one.
+    """
+    for e in ns.PROGRAMME_OF_RECORD:
+        assert e.conditioning[0] >= 1.0, f"{e.name} discounts a published rate"
+        assert e.conditioning[0] <= e.conditioning[1]
+    assert ns.ANAESTHETIC_RATE_RANGE[0] > 0.0005, (
+        "the healthy-dog rate of 0.05% must not be the floor: the tumour's own contribution stays")
+    r = ns.whole_course_before_and_after(n=6000)
+    assert r["direction"] == "UP", "the patient model must not have flattered the programme"
+    assert set(r["rows_resting_on_a_PUBLISHED_stratification"])
+
+
+def test_the_harm_table_sums_one_kind_of_event():
+    """Category audit: a death, attributable, in a dog, over a denominator that had that episode."""
+    audit = ns.HARM_TABLE_CATEGORY_AUDIT
+    offenders = [e.name for e in ns.PROGRAMME_OF_RECORD if e.species != "dog"]
+    assert offenders == ["mebendazole"], offenders
+    assert set(audit["rows_that_fail"]) == set(offenders)
+    # The one mismatch must be in the over-charging direction, or it cannot be kept as it stands.
+    meb = next(e for e in ns.PROGRAMME_OF_RECORD if e.name == "mebendazole")
+    assert meb.deaths == 0
+    assert "grade 3 or grade 4" in audit["what_is_NOT_in_this_table_and_must_not_be"]
+
+
+def test_the_gate_is_a_curve_and_not_an_endpoint():
+    """A dog killed during induction is not redeemed by a better one-year number."""
+    assert len(ns.TIME_GRID_DAYS) >= 4 and min(ns.TIME_GRID_DAYS) <= 30.0
+    curve = ns.score_curve("programme of record", 1.0, n=4000)
+    assert len(curve.points) == len(ns.TIME_GRID_DAYS)
+    # Mortality is front-loaded, so the earliest checkpoint must be the hardest one.
+    assert curve.worst.horizon_days == min(ns.TIME_GRID_DAYS)
+    # And a programme passing only at the endpoint must be rejected by the curve.
+    assert not ns.score_curve("no agent", 0.0, episodes=ns.PROCEDURE_HEAVY_NO_AGENT,
+                              n=4000, include_marizomib=False).passes
+
+
+def test_the_gate_is_standard_of_care_and_no_treatment_is_only_the_magnitude():
+    """Against doing nothing the constraint cannot bind in a uniformly fatal disease."""
+    r = ns.the_comparator_is_the_whole_gate(n=1500)
+    lo = r["lowest_disease_control_that_beats_no_treatment_at_every_horizon"]
+    hi = r["lowest_disease_control_that_beats_standard_of_care_at_every_horizon"]
+    assert lo is not None and hi is not None
+    assert hi > lo, "if the two comparators agreed, the choice of comparator would not matter"
+    assert ns.STANDARD_OF_CARE_MEDIAN_DAYS[0] > ns.UNTREATED_MEDIAN_DAYS[1] - 6
+    assert "31919895" in ns.STANDARD_OF_CARE_SOURCE
+
+
+def test_the_sweep_share_is_not_treated_as_a_cure_fraction():
+    """The category error this module declines to make."""
+    assert "EPISTEMIC" in ns.WHAT_CONTROL_SHARE_IS_NOT["the_error"]
+    assert "refuses to pick" in ns.WHAT_CONTROL_SHARE_IS_NOT["what_this_module_does_about_it"]
+    assert "swept share" in ns.score.__doc__
+
+
+def test_both_comparators_are_the_right_kind_of_dog():
+    """Both arms now come from the same 102-dog cohort of this disease at this site."""
     lo, hi = ns.UNTREATED_MEDIAN_DAYS
-    assert lo == 3.0 and hi == 69.0
+    assert (lo, hi) == (3.0, 22.0), "69 days was brain tumours of all types: the wrong dogs"
+    assert ns.STANDARD_OF_CARE_MEDIAN_DAYS == (17.0, 97.0)
+    assert "19453368" in ns.__doc__ and "localized" in ns.__doc__.lower(), (
+        "the excluded cohort and the reason for excluding it must stay on the record")
     rng = random.Random(5)
     s = [ns.untreated_survival(rng) for _ in range(2000)]
     assert max(s) < 0.05, "a year on palliative care alone should be close to nobody"
