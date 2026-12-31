@@ -6352,3 +6352,18 @@ it and are charged a hazard 1.72-2.22 times higher, taking treatment death at a 
 (0.43 and 0.59 with the graft). Every option still passes the net-survival gate at every horizon.
 OPEN: the fluid inside the skull between about 5.3 and 8 logs with nothing visible, which the
 six-session field does not reach and the ten-session field reaches at that price.
+
+## 2026-12-31, last: where the treatment death comes from, and the unseen burden read as a bound
+
+`brain_end_to_end.where_the_treatment_death_comes_from`, `.without_the_operation`,
+`.the_fluid_inside_the_skull_cheaper_than_ten_sessions`. Treatment death at one year, each source alone:
+craniotomy 0.167 (21 of 160); anaesthesia for ten radiation sessions 0.055; ultrasound sessions 0.046
+plus their anaesthetics 0.033; tablets 0.020 (0 of 24); checkpoint antibody 0.012; proteasome inhibitor
+0.010; radiation 0.009 (0 of 57). Programme of record 0.309. THE ULTRASOUND SESSIONS BUY NO KILL since
+the audit and are dropped: 0.251. Without the operation as well: 0.101, paid for in the radiosensitivity
+the bed field needs (0.233 per Gy, 82% of the prior, after the operation; 0.353, 55%, for an unoperated
+mass the size of the anchoring case, which was itself unoperated and clear in field at necropsy).
+The 8-log unseen burden is the imaging limit, a bound, now a prior uniform in logs from 0 to 8. Six
+whole-brain sessions cover 67-79% of it at 100 mg/kg, 89-100% at 125 mg/kg when at least 82% of the
+tablets' effect is cell death (marrow room for the spinal field falls from 0.487 to 0.409), 67% when
+the tablets only arrest. Forward: the senolytic pairing moves that reading towards 1.0.

@@ -32,3 +32,32 @@ def test_the_graft_is_needed_only_above_a_marrow_fraction_and_that_fraction_is_w
     room = m["largest_fraction_of_marrow_in_the_spinal_field_that_fits"]
     assert abs(room - (1.0 - m["load_from_the_drugs"])) < 1e-3
     assert m["fits_at_each_swept_marrow_fraction"] == {f: f <= room for f in m["fits_at_each_swept_marrow_fraction"]}
+
+
+def test_a_modality_that_buys_no_kill_is_not_left_in_the_harm_ledger():
+    d = b.where_the_treatment_death_comes_from(n=4_000)
+    # the sessions are still in the programme of record, and dropping them can only lower the death
+    for name in b.NO_LONGER_GIVEN:
+        assert name in d["each_source"] and not d["each_source"][name]["still_given"]
+    assert d["without_the_ultrasound_sessions"] < d["programme_of_record"]
+    assert d["without_the_ultrasound_sessions_or_the_operation"] < d["without_the_ultrasound_sessions"]
+    # the operation is the largest single source
+    alone = {k: v["alone"] for k, v in d["each_source"].items()}
+    assert max(alone, key=alone.get).startswith("craniotomy")
+
+
+def test_skipping_the_operation_is_paid_for_in_margin_not_hidden():
+    w = b.without_the_operation()
+    op_ = w["after the operation; tablets killing"]
+    none = w["no operation, a mass the size of the anchoring case; tablets killing"]
+    assert none["alpha_needed_per_gy"] > op_["alpha_needed_per_gy"]
+    assert none["robustness_in_the_class_prior"] < op_["robustness_in_the_class_prior"]
+
+
+def test_the_unseen_burden_is_read_as_a_bound_and_more_tablets_cost_marrow_room():
+    f = b.the_fluid_inside_the_skull_cheaper_than_ten_sessions()
+    assert b.UNSEEN_BURDEN_LOGS[0] == 0.0
+    rooms = [f[f"tablets {mg} mg/kg"]["largest_fraction_of_marrow_in_the_spinal_field_that_fits"] for mg in (100, 125, 150)]
+    assert rooms == sorted(rooms, reverse=True)
+    cover = [f[f"tablets {mg} mg/kg"]["by_cells_lost_reading"][1.0]["robustness_in_the_unseen_burden_prior"] for mg in (100, 125, 150)]
+    assert cover == sorted(cover)

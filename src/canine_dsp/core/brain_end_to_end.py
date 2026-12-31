@@ -118,3 +118,97 @@ def the_whole_programme() -> dict:
             "without_the_graft": _alive(k, False),
             "with_the_graft": _alive(k, True)}
     return out
+
+
+#: THE ULTRASOUND SESSIONS ARE PAID FOR AND NOW BUY NOTHING. The audit removed their gain for a drug
+#: taken by mouth every day (delivery_budget.time_averaged_log_effect), and no infused agent is in
+#: hand for them to carry. Their anaesthetics and their own risk stayed in the mortality ledger.
+#: A modality in the harm ledger and absent from the kill calculation is dropped, with this reason.
+NO_LONGER_GIVEN = ("anaesthesia, per sonication", "barrier opening, no implant")
+
+#: The burden in the fluid when nothing is visible. Eight logs is NOT a measurement: it is this
+#: line's imaging limit (one log under a visible 9-log mass, log_kill), so it is a bound from above.
+#: Read at the bound it overstates every dog. Carried as a prior uniform in logs from one cell to
+#: the bound, which puts all its mass below it; the share is robustness over an input, and the
+#: burden also differs between dogs in a way nothing observable names, which is said and not hidden.
+UNSEEN_BURDEN_LOGS = (0.0, 8.0)
+
+
+def where_the_treatment_death_comes_from(n: int = 20_000, seed: int = 5) -> dict:
+    """Each source of treatment death at one year on its own denominator, then three programmes."""
+    def death(episodes, marizomib=True):
+        rng = random.Random(seed)
+        return sum(ns.treatment_death(episodes, rng, marizomib, 365.0) for _ in range(n)) / n
+
+    record = tuple(ns.PROGRAMME_OF_RECORD)
+    each = {e.name: {"alone": round(death((e,), False), 3),
+                     "denominator": f"{e.deaths} of {e.cohort}" if e.cohort else "per-episode range",
+                     "times": e.times, "still_given": e.name not in NO_LONGER_GIVEN} for e in record}
+    each["marizomib"] = {"alone": round(death((), True), 3), "denominator": "range", "times": 1,
+                         "still_given": True}
+    given = tuple(e for e in record if e.name not in NO_LONGER_GIVEN)
+    no_operation = tuple(e for e in given if "craniotomy" not in e.name)
+    return {"each_source": each,
+            "programme_of_record": round(death(record), 3),
+            "without_the_ultrasound_sessions": round(death(given), 3),
+            "without_the_ultrasound_sessions_or_the_operation": round(death(no_operation), 3)}
+
+
+def without_the_operation() -> dict:
+    """What skipping the operation costs: the radiosensitivity the bed field then needs.
+
+    The anchoring case was not operated on and its field held no tumour at necropsy, so this is a
+    measured possibility and not a thought experiment; what it costs is margin in the one borrowed
+    quantity."""
+    lo, hi = graft.ALPHA_PER_GY
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    regrown = rd.GROWTH_PER_DAY * 6.0 / LN10
+    tablets = rd.the_spine_on_the_tablets_alone()[
+        f"tablets {TABLETS_MG_PER_KG} mg/kg, cells-lost share 1.0"]["largest_burden_taken_to_zero_logs"]
+    a, b_, c = rd.CASE_MASS_MM
+    mass_logs = math.log10(math.pi / 6.0 * a * b_ * c * 1e6)   # 1e6 cells per cubic millimetre
+    out = {}
+    for name, logs in (("after the operation", ebe.LOGS_AFTER_THE_OPERATION),
+                       ("no operation, a mass the size of the anchoring case", mass_logs)):
+        for label, t in (("tablets killing", tablets), ("tablets only arresting", 0.0)):
+            need = (logs + regrown - t) * LN10 / bed
+            out[f"{name}; {label}"] = {
+                "logs_to_remove": round(logs, 2), "alpha_needed_per_gy": round(need, 3),
+                "robustness_in_the_class_prior": round(max(0.0, min(1.0, (hi - need) / (hi - lo))), 3)}
+    return out
+
+
+def the_fluid_inside_the_skull_cheaper_than_ten_sessions() -> dict:
+    """Six whole-brain sessions with a modest rise in the tablets, against the unseen-burden prior."""
+    from . import full_ledger as fl
+    from . import optimise as op
+    from . import the_dose_lever as lever
+    from .survivable import Organ
+
+    lo, hi = graft.ALPHA_PER_GY
+    field = rd.logs_removed((lo + hi) / 2.0, ((6, DOSE_PER_SESSION_GY),)) - rd.GROWTH_PER_DAY * 6.0 / LN10
+    top = UNSEEN_BURDEN_LOGS[1]
+    out = {}
+    original = fl.ROUTE
+    try:
+        fl.ROUTE = "oral, systemic (the current best programme)"
+        for mg in (100, 125, 150):
+            f = mg / 200.0
+            row = {}
+            for s in ebe.SHARES:
+                m = fl.margin_with_potency_penalty(1.0, fl.LEPTOMENINGEAL, mebendazole_share=s,
+                                                   oral_level_multiple=lever.level_multiple(f))
+                clears = field + max(0.0, m) * ebe.WINDOW_DAYS / LN10
+                row[s] = {"clears_up_to_logs": round(clears, 2),
+                          "robustness_in_the_unseen_burden_prior": round(min(1.0, clears / top), 3)}
+            marrow = op.organ_loads(lever._x(f))[Organ.MARROW]
+            out[f"tablets {mg} mg/kg"] = {
+                "by_cells_lost_reading": row, "marrow_load_from_the_drugs": round(marrow, 3),
+                "largest_fraction_of_marrow_in_the_spinal_field_that_fits": round(1.0 - marrow, 3)}
+    finally:
+        fl.ROUTE = original
+    out["forward"] = (
+        "A senolytic given with the arrest raises the cells-lost reading towards 1.0 "
+        "(arrest_then_senolytic, FORWARD, nothing credited): at 125 mg/kg that reading clears the "
+        "whole prior. It adds platelet harm on the marrow axis, which the spinal field also loads.")
+    return out
