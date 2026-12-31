@@ -395,15 +395,29 @@ def caveat_reach() -> tuple:
     real = L.for_a_verdict
     for key, caveat in CAVEATS:
         entry = L.entry(key)
-        try:
-            L.for_a_verdict = lambda k: (L.value(k) if k == key else real(k))  # type: ignore
-            moved = every_cell()
-        finally:
-            L.for_a_verdict = real  # type: ignore
-        differing = sorted(c for c in base if base[c] != moved.get(c))
+        # ACROSS THE WHOLE RANGE, NOT ONLY AT THE CENTRE. A sibling line's probe read the central
+        # estimate alone and called four ranges inert, a false negative caught only because the
+        # answer looked too clean: a bound that matters at the far end of its range reads as
+        # flipping nothing when it is moved to the middle. So each key is taken to its centre AND
+        # to both declared ends, and the cells moved are the UNION.
+        readings = [L.value(key)]
+        for end in (entry.lo, entry.hi):
+            if end is not None:
+                readings.append(end)
+        differing_sets = []
+        for reading in readings:
+            try:
+                L.for_a_verdict = (  # type: ignore
+                    lambda k, _r=reading: (_r if k == key else real(k)))
+                moved = every_cell()
+            finally:
+                L.for_a_verdict = real  # type: ignore
+            differing_sets.append({c for c in base if base[c] != moved.get(c)})
+        differing = sorted(set().union(*differing_sets))
         out.append({
             "caveat": caveat, "key": key, "grade": entry.kind.name,
             "cells in the whole model": len(base),
+            "readings tried": tuple(sorted(set(readings))),
             "cells this quantity can move": len(differing),
             "CAN IT MOVE ANYTHING ANYWHERE": bool(differing),
             # NOT TRUNCATED. `differing` is sorted, so cutting it to a fixed width would
@@ -416,6 +430,99 @@ def caveat_reach() -> tuple:
 
 
 def structurally_inert() -> tuple:
-    """A caveat that cannot move ANY cell in the model. Stronger than `the_inert_caveats()`, which
-    can only say that a caveat moved nothing in the programmes it scored."""
+    """A caveat that cannot move ANY cell in the model, at its centre or at either end of its own
+    range. Stronger than `the_inert_caveats()`, which can only say that a caveat moved nothing in
+    the programmes it scored.
+
+    AND THE LIMIT, STATED SO THE PROOF DOES NOT READ AS STRONGER THAN IT IS. Moving a value and
+    finding nothing changed is weaker than showing NOTHING READS THE VALUE AT ALL, because the
+    first is a statement about the readings tried and the second is a statement about the code.
+    `no_consumer_reads_this_value()` is the strong form, and the one item this line reports as
+    structurally inert passes it."""
     return tuple(c for c in caveat_reach() if not c["CAN IT MOVE ANYTHING ANYWHERE"])
+
+
+def no_consumer_reads_this_value(key: str) -> dict:
+    """THE STRONG FORM OF AN INERTNESS CLAIM: not "moving it changed nothing" but "no code path
+    reads it". Proved by POISONING THE KEY -- the getter is replaced so that reading this one key
+    raises -- and then recomputing every cell. If nothing raises, nothing read it, at any value.
+
+    WRITTEN THIS WAY BECAUSE THE FIRST VERSION WAS AN AST WALK AND A CONTROL CAUGHT IT. That walk
+    looked for a call to `value` or `for_a_verdict` with the key as a string literal, and it
+    reported NO CONSUMER for the immune-competence term, which demonstrably moves fifteen cells --
+    because that term reads its key through a module constant and through a getter passed in as an
+    argument, so neither the name nor the literal is where the walk was looking. That is this
+    project's catalogued guard failure of searching for a SYNTAX rather than for CONSUMERS, and it
+    reproduced inside a check written to be the strong form of a claim. Recomputation does not care
+    how the read is spelled.
+    """
+    from .blood_ledger import LEDGER as L
+
+    real_verdict, real_value = L.for_a_verdict, L.value
+
+    class WasRead(Exception):
+        pass
+
+    def poison(k, *args, **kwargs):
+        if k == key:
+            raise WasRead(k)
+        return real_verdict(k, *args, **kwargs)
+
+    def poison_value(k, *args, **kwargs):
+        # *args and **kwargs forwarded because this line's own getters take more than a key --
+        # the first version did not, and every poison run failed with a TypeError that the probe
+        # dutifully reported as "read by", i.e. a FALSE POSITIVE on every key at once. A probe
+        # that answers the same way for everything is answering about itself.
+        if k == key:
+            raise WasRead(k)
+        return real_value(k, *args, **kwargs)
+
+    read_by = []
+    try:
+        L.for_a_verdict, L.value = poison, poison_value   # type: ignore
+        try:
+            _every_cell_for_the_poison_test()
+        except WasRead:
+            read_by.append("a cell computation")
+        except Exception as other:                        # pragma: no cover
+            read_by.append(f"raised something else: {type(other).__name__}: {other}")
+    finally:
+        L.for_a_verdict, L.value = real_verdict, real_value   # type: ignore
+
+    return {
+        "key": key,
+        "NO CONSUMER READS ITS VALUE": not read_by,
+        "read by": tuple(read_by),
+        "how this was established": (
+            "the getter was replaced so that reading this one key raises, and every cell was "
+            "recomputed; nothing raised. Independent of how the read is spelled, which an earlier "
+            "AST version was not."),
+    }
+
+
+def _every_cell_for_the_poison_test() -> None:
+    """Recompute every cell a verdict is assembled from, discarding the values. Separate from
+    `caveat_reach`'s closure so the poison test exercises the same paths without needing one."""
+    from .blood_ledger import LEDGER as L
+    from . import blood_mortality as M
+    from . import blood_routes as R
+    from . import blood_toxicity as T
+    from .blood_catalogue import CATALOGUE, displayed_antigens
+    from .core.blood_regimen import Effect, Regimen, Stratum
+
+    for agent in CATALOGUE:
+        for stratum in Stratum:
+            if not agent.applies_in(stratum):
+                continue
+            displayed = displayed_antigens(stratum)
+            one = Regimen("one agent", (agent,))
+            for compartment in agent.access:
+                one.kill_against(frozenset(), stratum, compartment, L.for_a_verdict, displayed)
+            if agent.effect is Effect.ONE_OFF_CLEARANCE:
+                L.for_a_verdict(agent.clearance_key)
+            if agent.effect is Effect.ARREST:
+                L.for_a_verdict(agent.arrest_key)
+    for programme in R.PROGRAMMES:
+        T.heaviest_organ(programme)
+    for episode in M.EPISODES:
+        L.for_a_verdict(episode.key)

@@ -175,3 +175,77 @@ def test_the_transplant_denominator_in_the_prose_is_the_one_the_code_uses():
     assert "3 of 10" in episode.why
     assert LEDGER.for_a_verdict("death_from_the_transplant_itself") == 0.300
     assert LEDGER.value("transplant_cohort_grafted_in_first_remission") == 10.0
+
+
+def test_a_caveat_is_read_across_its_range_and_not_only_at_its_centre():
+    """A sibling line's probe read the central estimate alone and called four ranges inert, a
+    false negative caught only because the answer looked too clean. Each key is now taken to its
+    centre AND to both declared ends, and the cells moved are the union."""
+    for c in SA.caveat_reach():
+        assert len(c["readings tried"]) >= 2, c["key"]
+
+
+def test_the_strong_form_of_an_inertness_claim_discriminates():
+    """Poison the key so reading it raises, then recompute every cell. The CONTROLS are what make
+    this trustworthy: the one item reported structurally inert must come back with no consumer, and
+    every caveat that moves cells must come back read."""
+    inert = SA.no_consumer_reads_this_value("increment_from_the_enzyme_over_the_backbone")
+    assert inert["NO CONSUMER READS ITS VALUE"], inert["read by"]
+    for key in ("immune_competence_fraction", "arrest_share_of_growth_kinase_inhibitor",
+                "heart_failure_doxorubicin", "clinical_tumour_lysis_on_the_enzyme",
+                "death_from_the_transplant_itself"):
+        control = SA.no_consumer_reads_this_value(key)
+        assert not control["NO CONSUMER READS ITS VALUE"], key
+        assert control["read by"] == ("a cell computation",), (key, control["read by"])
+
+
+def test_no_input_moves_both_arms_of_the_gate():
+    """A sibling line's warning: a parameter common to both arms moves the level greatly and the
+    difference not at all, so "flips no cell" would not mean inert. Measured here rather than
+    assumed -- standard care on this line is built from measured survival data, so no swept input
+    reaches it, and the gate is a difference between one moving arm and one fixed one."""
+    from canine_dsp import blood_mortality as M
+    from canine_dsp import blood_routes as R
+    from canine_dsp.core.blood_regimen import Stratum
+
+    real = LEDGER.for_a_verdict
+
+    def arms(key=None, val=None):
+        try:
+            if key is not None:
+                LEDGER.for_a_verdict = (            # type: ignore
+                    lambda k, *a, **kw: (val if k == key else real(k, *a, **kw)))
+            v = M.net_survival(R.THE_GRAFT_PROGRAMME, Stratum.B_ALL)
+            return (tuple(round(r.standard_care_alive, 9) for r in v.rows),
+                    tuple(round(r.programme_alive, 9) for r in v.rows))
+        finally:
+            LEDGER.for_a_verdict = real             # type: ignore
+
+    base_sc, base_pg = arms()
+    both, programme_only = [], []
+    for key, entry in LEDGER._entries.items():
+        current = real(key)
+        # AWAY FROM THE VERDICT READING, not towards it. The first run of this moved every key to
+        # its `hi`, which for anything in MUST_HOLD_IN_EVERY_DOG is already what a verdict reads,
+        # so it skipped exactly the inputs that matter and reported ONE mover instead of four.
+        ends = [x for x in (entry.lo, entry.hi) if x is not None and x != current]
+        if not ends:
+            continue
+        moved_sc = moved_pg = False
+        for other in ends:
+            try:
+                sc, pg = arms(key, other)
+            except Exception:
+                continue
+            moved_sc |= sc != base_sc
+            moved_pg |= pg != base_pg
+        if moved_sc and moved_pg:
+            both.append(key)
+        elif moved_pg:
+            programme_only.append(key)
+    assert both == [], both
+    assert set(programme_only) == {
+        "graft_clears_the_marrow_in_first_remission",
+        "marrow_harm_cytarabine_infusion_severe",
+        "death_once_febrile_and_neutropenic",
+        "death_from_the_transplant_itself"}, sorted(programme_only)

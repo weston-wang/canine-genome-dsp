@@ -1513,3 +1513,53 @@ fails on the marrow at 0.733 against one in three. Nothing is reported as closin
 survivable, so clearing the survival gate alone would not close the line.
 
 236 blood tests pass; 177 ledger entries.
+
+## B.25 Two limits on cell-wise grading, both tested rather than accepted
+
+The soft tissue line, which ran the same method and had its own probe fail first, sent two limits
+on B.23's "moves no cell". Both are now measured here.
+
+**Limit one — a parameter common to both arms cannot move a difference.** It does not apply to this
+gate, and that is a measurement rather than an assertion: of 44 inputs with a usable opposite end,
+**none moves both arms**, and **none moves standard care at all**, because standard care on this
+line is a measured survival curve rather than anything swept. The gate is therefore a difference
+between one moving arm and one fixed one. Exactly four inputs move the programme arm —
+`graft_clears_the_marrow_in_first_remission`, `marrow_harm_cytarabine_infusion_severe`,
+`death_once_febrile_and_neutropenic` and `death_from_the_transplant_itself` — which is where this
+gate's sensitivity lives.
+
+**Limit two — cell-wise grading reads the central estimate.** Taken: `caveat_reach()` now moves each
+key to its centre **and to both declared ends**, and reports the union of cells moved. Nothing in the
+five caveats changes grade under the wider reading, and the number of readings tried is now on the
+record so a later probe cannot quietly narrow.
+
+**The strong form of the inertness claim.** Moving a value and finding nothing changed is weaker
+than showing nothing reads the value, because the first is about the readings tried and the second
+is about the code. `no_consumer_reads_this_value()` poisons the key — the getter raises for that one
+key — and recomputes every cell. The enzyme increment is the only key of six with **no consumer**;
+all five controls come back read.
+
+**Three probes of my own were wrong in the writing, and controls caught every one.** This is the
+part worth keeping.
+
+1. The first version of the consumer check was an **AST walk** for a call to `value` or
+   `for_a_verdict` with the key as a string literal. It reported NO CONSUMER for the
+   immune-competence term, which demonstrably moves fifteen cells, because that term reads its key
+   through a module constant and a getter passed in as an argument. That is this project's
+   catalogued failure of **searching for a syntax rather than for consumers** — reproduced inside a
+   check written to be the strong form of a claim.
+2. The first poison run failed with a `TypeError` on **every key at once**, because this line's
+   getters take more than a key and the poison did not forward its arguments; the probe dutifully
+   reported that as "read by". **A probe that answers the same way for everything is answering about
+   itself.**
+3. The arm sweep first moved every key to its `hi`, which for anything in `MUST_HOLD_IN_EVERY_DOG`
+   is already what a verdict reads — so it skipped exactly the inputs that matter and reported
+   **one** mover instead of four.
+
+**The maximum-over-states bias does not reach the organ figures.** A maximum over noisy estimates is
+biased upward, but the marrow numbers (0.504 for the standard protocol, 0.886 with every available
+agent) are not a selected maximum over estimates: the gate's semantics are that **any** organ over
+budget fails, so the maximum is the definition of the constraint rather than an estimate of one
+quantity, and the Monte Carlo takes no maximum over organs per draw.
+
+239 blood tests pass.
