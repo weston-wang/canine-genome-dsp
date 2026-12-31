@@ -151,8 +151,15 @@ EXPOSURE_CRITERION = {
     "the_substitution_caveat": "Andersen measured PD0325901; Takada dosed trametinib. Both inhibit "
                                "MEK1/2 and trametinib is generally the more potent, so carrying the "
                                "150/11 nM requirement across is directionally conservative but not "
-                               "rigorous. The number that would settle it -- trametinib's own "
-                               "combination IC50 in canine HSA cells -- has not been measured.",
+                               "rigorous. RESTATED 2026-12-31: this used to end 'the number that "
+                               "would settle it -- trametinib's own combination IC50 in canine HSA "
+                               "cells -- has not been measured', which names a measurement as the "
+                               "answer. Stated as a bounded transfer instead: both inhibit MEK1/2 "
+                               "and trametinib is the more potent of the two, so the transferred "
+                               "requirement is a CEILING on what trametinib needs, and the "
+                               "exposure conclusion survives at the ceiling. The pair is in any "
+                               "case out of the programme on the whole-course toxicity gate, so no "
+                               "closure rests on this number.",
 }
 
 

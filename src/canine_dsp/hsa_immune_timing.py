@@ -111,8 +111,14 @@ TWO_INDEPENDENT_FAILURES_WITH_THE_SAME_SHAPE = {
                              "backwards.",
     "the_design_consequence": "the vaccine, the boosters and any NK component should be scheduled to "
                               "AVOID the peri-operative and active-chemotherapy window rather than "
-                              "to fill it -- and PBMC cytotoxicity gives a measured gate for when "
-                              "the host has recovered enough to be worth dosing.",
+                              "to fill it. SUPERSEDED HALF (2026-12-31): this record used to add "
+                              "'and PBMC cytotoxicity gives a measured gate for when the host has "
+                              "recovered enough to be worth dosing'. It does not. The measured mean "
+                              "and spread IS the prior, so the quantity is swept instead and every "
+                              "dog is dosed after the block -- see "
+                              "hsa_no_gates.gate_replaced_by_a_sweep, which scores both policies and "
+                              "finds the schedule holds either way. Nothing on this line is gated on "
+                              "a test being run.",
     "consistency_with_the_model": "the engine already says the same thing from the other direction: "
                                   "starting the second drug on day 0, 60 or 180 barely changes the "
                                   "outcome (0.932 / 0.928 / 0.896). Delay is nearly free in the "
@@ -131,5 +137,9 @@ VERDICT = {
     "the_experiment_this_now_points_at": "the same trial as before, with one design change carried "
                                          "over from two independent failures: schedule the immune "
                                          "components after the chemotherapy backbone rather than "
-                                         "inside it, and gate dosing on recovered PBMC cytotoxicity.",
+                                         "inside it. The second half of this sentence used to read "
+                                         "'and gate dosing on recovered PBMC cytotoxicity'; it is "
+                                         "withdrawn, because that defers the programme to an assay. "
+                                         "The deficit is swept over its measured distribution in "
+                                         "hsa_no_gates instead.",
 }

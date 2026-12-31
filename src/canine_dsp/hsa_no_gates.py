@@ -222,10 +222,50 @@ def refile_by_injured_organ(n: int = 80_000, seed: int = 23) -> dict:
     }
 
 
+THE_SWEEP_FOUND_THE_GATE_AND_LEFT_THE_RECORDS_STATING_IT = {
+    "what_happened": "the pass that replaced this gate wrote the replacement as prose in THIS "
+                     "module and never edited the records that state the gate. Six fields in four "
+                     "other modules went on saying 'gate dosing on recovered PBMC cytotoxicity', "
+                     "'gated on recovered effector function' and 'one assay now serves both "
+                     "decisions', for hours after NO_OTHER_GATES below asserted the line had been "
+                     "searched. The search had run; the edit had not.",
+    "why_the_search_did_not_catch_it": "NO_OTHER_GATES was written in the same pass as the "
+                                       "replacement, so its author knew the gate was retired and "
+                                       "read the surviving wording as describing the thing just "
+                                       "retired rather than as asserting it. A record cannot be "
+                                       "audited against the intention of the pass that wrote it.",
+    "the_general_shape": "a prose section can retire a gate while the code keeps the gated label. "
+                         "It is the same shape as 'writing a guard is not running a guard' and as a "
+                         "correction recorded in a status document but never applied to the code. "
+                         "Found on the histiocyte line the same night, in two ledger rows still "
+                         "reading as gated on an immunostain.",
+    "what_closes_it_for_good": "not another sweep. A test that greps every module on this line for "
+                               "gated wording and fails unless the matching record also carries a "
+                               "withdrawal marker: tests/test_hsa_no_gates.py::"
+                               "test_no_gated_wording_survives_anywhere_in_the_line.",
+    "fixed_2026_12_31": (
+        "hsa_immune_timing.THE_TIMING_RULE (the design consequence), hsa_immune_timing.VERDICT, "
+        "hsa_alternative_approach.THE_THIRD_FINDING (third of a set), "
+        "hsa_alternative_approach.REVISED_REGIMEN (changed), "
+        "hsa_alternative_approach (the readout converges), "
+        "hsa_open_item_closures (status: a biopsy would settle it), "
+        "hsa_buildable (toxicity: a canine study would settle it), "
+        "hsa_parallel_pathway (the substitution caveat), and the Settled row in "
+        "docs/SPLEEN_STATUS.md."
+    ),
+    "two_of_the_eight_were_not_gates_but_went_the_same_way": "'a canine study would settle it' and "
+        "'the number that would settle it has not been measured' name a measurement as the answer, "
+        "which the standing rule forbids just as plainly. Both are now stated as what they are: a "
+        "derived load with a prior, and a bounded cross-compound transfer with a direction.",
+}
+
+
 NO_OTHER_GATES = (
     "Searched this line for anything else deferring to a test: assay, biopsy, stain, "
     "immunohistochemistry, flow cytometry, sequencing, 'would settle', 'decidable once measured', "
-    "'awaiting', 'pending'. The cytotoxicity gate above is the only decision gate. Two other "
+    "'awaiting', 'pending'. The cytotoxicity gate above is the only decision gate, "
+    "and see THE_SWEEP_FOUND_THE_GATE_AND_LEFT_THE_RECORDS_STATING_IT: this search was right "
+    "and the edit that should have followed it was not made until later the same day. Two other "
     "phrasings were found and are statements rather than gates: that no trial has given these "
     "components for this tumour, which is a scope statement, and that the three routes to the "
     "vaccine requirement are not measured against vaccine kill in this tumour, which is already "

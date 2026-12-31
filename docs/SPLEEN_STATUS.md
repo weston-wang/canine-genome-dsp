@@ -204,7 +204,7 @@ Everything else in the dated sections stands as written.
 | The second drug **cannot be stopped**, so the persistent work moves onto the vaccine | §3g |
 | The requirement is a **ramp, not a cliff**: ~1.40× buys two years, ~1.45× one year | §3g |
 | **Four** levers on vaccine height, with transfer fractions: losartan 7–22%, eBAT 18–23%, anti-PD-L1 23–45%, re-dosing 118–235% (cannot carry it) | §3g |
-| The **timing rule**: immune components after the surgical/chemo backbone, gated on recovered effector function. Three independent findings agree | §3e, §3g |
+| The **timing rule**: immune components after the surgical/chemo backbone. Three independent findings agree. (The words "gated on recovered effector function" stood here until 2026-12-31 and are withdrawn: the recovery deficit is swept, not assayed) | §3e, §3g |
 | Route 8: **"rarity is not a defence"** — 0.000 across five orders of magnitude of starting frequency | §3h |
 | Route 8 closure: compartment is ~1,300 cells needing 7.2 logs; doxorubicin (3.1–5.1) + one early eBAT cycle (5.2–7.8) gives **0.830**, the no-blind-spot baseline, at four seeds | §3h |
 | Route 8 has a closure under **either** branch of genetic-versus-tolerant-state | §3h |
@@ -3650,3 +3650,40 @@ The one set of figures the generator does **not** compute is the corner table (a
 and about 92% with the radioligand), because its own generating code was never kept; those are carried forward
 by arithmetic and are labelled as such on the page itself, in `CARRIED_FORWARD`. Rebuilding that code remains
 the most valuable unbuilt thing on this line.
+
+---
+
+## No gated wording survives in the code (2026-12-31)
+
+Prompted by the histiocyte line, where two ledger rows still read as gated on an immunostain hours after a
+prose section had replaced that gate with a prior. **The same defect was live here, in eight places.**
+
+The pass that removed this line's one real gate (the cytotoxicity gate, replaced by sweeping the measured
+18.2 ± 16.1 point deficit) wrote the replacement as prose in `hsa_no_gates` and **never edited the records
+that state the gate**. `NO_OTHER_GATES` in that same module asserted the line had been searched for exactly
+this, and the search had in fact run — the edit had not. A record cannot be audited against the intention of
+the pass that wrote it.
+
+| where | what it said | now |
+|---|---|---|
+| `hsa_immune_timing.THE_TIMING_RULE` | "PBMC cytotoxicity gives a measured gate for when the host has recovered enough to be worth dosing" | withdrawn, pointer to the sweep |
+| `hsa_immune_timing.VERDICT` | "gate dosing on recovered PBMC cytotoxicity" | withdrawn |
+| `hsa_alternative_approach` (third of a set) | "gated on recovered effector function" | withdrawn |
+| `hsa_alternative_approach.REVISED_REGIMEN` | "gated on recovered PBMC cytotoxicity" | **NOT** gated, with both policies' numbers (0.96 dosing everyone against 0.13 under the gate) |
+| `hsa_alternative_approach` (the readout converges) | "one assay now serves both decisions: when to start, and whether to re-dose" | withdrawn; it is a **correlate of outcome, not a decision gate** |
+| `hsa_open_item_closures` | "OPEN as a confirmation. A biopsy at day 21-28 would settle it" | not load-bearing: the agent is out of the programme on the toxicity gate, and where it is still scored it is a swept arrest fraction |
+| `hsa_buildable` | "the one thing a canine study would settle" | the load is DERIVED (class at MTD, Beta 1-of-6, probit), not pending an experiment |
+| `hsa_parallel_pathway` | "the number that would settle it has not been measured" | restated as a bounded transfer with a direction: the transferred requirement is a **ceiling** |
+| this file, Settled table | "gated on recovered effector function" | withdrawn in place |
+
+**Two of the eight were not gates but failed the same rule.** "A canine study would settle it" and "the number
+that would settle it has not been measured" name a measurement as the answer, which the standing rule forbids
+just as plainly as a gate does.
+
+**The guard is now a test, not a habit.** `tests/test_hsa_no_gates.py::test_no_gated_wording_survives_anywhere_in_the_line`
+greps every `hsa_*` module and fails unless a matching record carries a withdrawal marker in the same breath.
+It distinguishes a gate on a **test** from a gate on a **computed constraint** (gating a construct on the
+toxicity budget is the model working), and three further tests check that the guard itself can fail: it
+catches each of the three wordings actually found here, and it does not fire on a properly withdrawn record.
+Writing a guard is not running a guard, and a guard that cannot fail is not a guard — this line has shipped
+one of each.

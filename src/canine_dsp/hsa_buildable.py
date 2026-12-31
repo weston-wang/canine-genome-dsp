@@ -225,9 +225,15 @@ def corner_with_kdm2b(days: float = 540) -> dict:
     return {"days": days, "share_of_corner_where_it_meets_the_requirement": closes,
             "corner_cleared": corner_cleared, "whole_space_cleared": overall,
             "without_it": {"corner_cleared": 0.222, "whole_space_cleared": 0.865},
-            "toxicity": "passes only because an uncounted chronic load is swept 0 to 0.5 "
-                        "(mean 0.25, under the 0.33 limit). That is the weakest part of this "
-                        "result and it is the one thing a canine study would settle.",
+            "toxicity": "SUPERSEDED WORDING (2026-12-31). This field used to say the load is "
+                        "'swept 0 to 0.5 (mean 0.25)' and that a canine study is 'the one thing "
+                        "that would settle it'. A flat sweep is generous rather than neutral, and "
+                        "naming a study as the answer is what this line does not do. The load is "
+                        "now DERIVED: the class at its maximum tolerated dose, Beta on 1-of-6 per "
+                        "the 3+3 rule, a probit through that anchor with only the slope swept, and "
+                        "a whole-course projection over days given (DERIVED_LOAD_METHOD and "
+                        "DERIVED_LOAD_RESULT below). It is still the weakest input here, and it is "
+                        "weak with a stated prior rather than with a pending experiment.",
             "tier": "NEAR-FUTURE: clinical-stage mechanism, target measured in canine clinical "
                     "cases, in-vivo shrinkage shown; canine dose and safety to be established."}
 

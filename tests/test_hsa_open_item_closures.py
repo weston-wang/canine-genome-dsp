@@ -72,7 +72,11 @@ def test_target_engagement_was_looked_for_before_the_drug_had_arrived():
     assert t["when_they_looked"] == "days 0 and 7"
     assert TRAMETINIB_CANINE_EXPOSURE["time_to_steady_state_days"] == 14
     assert "before the exposure existed" in t["what_this_does_and_does_not_settle"]
-    assert t["status"].startswith("CLOSED as an objection, OPEN as a confirmation")
+    # 2026-12-31: the claim is unchanged, the wording is not. This field used to end "OPEN as a
+    # confirmation. A biopsy at day 21-28 would settle it", which defers to a test; it now says
+    # the confirmation is not load-bearing and why. The objection is still closed.
+    assert t["status"].startswith("CLOSED as an objection")
+    assert "NOT LOAD-BEARING" in t["status"] and "this field read" in t["status"]
 
 
 def test_the_exposure_claim_no_longer_rests_on_the_drug_substitution():

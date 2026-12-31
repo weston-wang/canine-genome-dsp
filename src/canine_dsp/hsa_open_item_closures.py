@@ -126,7 +126,15 @@ TARGET_ENGAGEMENT_WAS_ASSAYED_TOO_EARLY = {
                                           "the assay ran before the exposure existed. It does not "
                                           "supply positive evidence FOR engagement, which remains "
                                           "unmeasured in canine tumours.",
-    "status": "CLOSED as an objection, OPEN as a confirmation. A biopsy at day 21-28 would settle it.",
+    "status": "CLOSED as an objection, and NOT LOAD-BEARING as a confirmation. Until 2026-12-31 "
+              "this field read 'OPEN as a confirmation. A biopsy at day 21-28 would settle it', "
+              "which defers to a test and is forbidden on this line. Two things retire it without "
+              "one. First, the agent is out: the kinase pair fails the whole-course toxicity gate "
+              "(0.84 on marrow and kidney for a one-year course) and was replaced by low-dose oral "
+              "chemotherapy, so no closure claim now rests on its target engagement. Second, where "
+              "the pair is still scored at all it is carried as a swept growth-arrest fraction "
+              "derived from survival (hsa_input_ledger), not as an engagement assumption. Nothing "
+              "in the verdict changes whether engagement is confirmed or not.",
 }
 
 # ---------------------------------------------------------------------------------------------

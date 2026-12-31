@@ -455,8 +455,11 @@ CORTICOSTEROIDS_ARE_A_THIRD_TIMING_CONSTRAINT = {
                           "dosing an immune agent inside that window went backwards twice (Rebhun "
                           "2025, Borgatti 2020); and now corticosteroids blunt the specific axis "
                           "this swap depends on. All three point the same way: the immune "
-                          "components belong after the surgical and chemotherapy backbone, gated "
-                          "on recovered effector function, not inside it.",
+                          "components belong after the surgical and chemotherapy backbone, not "
+                          "inside it. This record used to end 'gated on recovered effector "
+                          "function'; withdrawn 2026-12-31, because the recovery deficit is a "
+                          "measured distribution (18.2 +/- 16.1 points) and is swept in "
+                          "hsa_no_gates rather than read off an assay.",
 }
 
 
@@ -474,8 +477,10 @@ REVISED_REGIMEN = {
     "changed": [
         "the MEK inhibitor becomes a ONE-YEAR INDUCTION rather than indefinite therapy",
         "checkpoint blockade (anti-PD-1) is added to raise the vaccine's height, on a q14-28d "
-        "schedule, started after the chemotherapy backbone and gated on recovered PBMC "
-        "cytotoxicity",
+        "schedule, started after the chemotherapy backbone. NOT gated on recovered PBMC "
+        "cytotoxicity: that wording stood here until 2026-12-31 and is withdrawn, because dosing "
+        "every dog after the block retains 0.96 of the vaccine effect on the swept distribution "
+        "against 0.13 under the gate, and the programme holds either way (hsa_no_gates)",
         "corticosteroids are minimised before and during the checkpoint component",
     ],
     "the_requirement_this_creates": "the vaccine-plus-checkpoint combination must deliver "
@@ -718,10 +723,18 @@ REPEAT_IMMUNISATION_RAISED_RESPONSE_MAGNITUDE_IN_LOW_RESPONDERS = {
     "the_readout_converges_with_the_timing_work": "the correlate that separated elite from "
                                                   "short-term survivors was PBMC cytotoxic activity "
                                                   "-- the same assay Rebhun 2025 found predicts "
-                                                  "outcome and that this analysis already adopted "
-                                                  "as the gate for WHEN to dose immune components. "
-                                                  "One assay now serves both decisions: when to "
-                                                  "start, and whether to re-dose.",
+                                                  "outcome. WITHDRAWN 2026-12-31: this record "
+                                                  "used to call that assay 'the gate for WHEN to "
+                                                  "dose immune components' and to conclude 'one "
+                                                  "assay now serves both decisions: when to start, "
+                                                  "and whether to re-dose.' It is a CORRELATE of "
+                                                  "outcome, not a decision gate. The quantity it "
+                                                  "reads has a measured mean and spread, so it is "
+                                                  "swept (hsa_no_gates.gate_replaced_by_a_sweep) "
+                                                  "and every dog is dosed after the block. Dosing "
+                                                  "everyone retains 0.96 of the vaccine effect "
+                                                  "against 0.13 under the gate, and the schedule "
+                                                  "holds either way.",
 }
 
 THREE_ROUTES_TO_THE_REQUIREMENT = {
