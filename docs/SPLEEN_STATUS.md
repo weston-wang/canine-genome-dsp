@@ -5213,3 +5213,58 @@ quantity this line actually reports** — a share of dogs that cleared, answerin
 than the input, and paying no patient-model penalty. Its correct use is as a bound on the cleared
 share for an early-stage dog, never as a kill fed into the simulation; scoring it as a kill would be
 the cross-compound transfer error in another costume.
+
+### The ten-year figure re-solved: the gate was consuming the wrong kind of share (2026-12-31)
+
+**Ten years, as the gate now reads it.** Net survival against standard care at ten years is **+0.647**
+with the share of dogs that clear, where the gate shipped reading **+0.709**. Scored at the growth
+terciles, which is this line's reporting unit since the single figure was superseded, it is **+0.399
+at the slowest tercile and +0.535 at the fastest**, and the programme is **behind standard care out
+to 180 days in both strata** — a third failing time point the aggregate share hides. The slowest
+tercile is the early-detected dog, so the two standing assumptions pull against each other here:
+earlier detection means a slower tumour, this line's kills are multiples of growth, and a slower
+tumour clears less.
+
+**The fault.** `disease_free_share` is a share of **dogs**. It shipped defaulted to **0.9636 in nine
+places**, which is the corner closure share — the fraction of the **input space** in which the routes
+close. This line had already named that conflation and withdrawn a blended figure for it; it was live
+in the gate the whole time. **A default argument is a stored figure with no record**: consumed
+everywhere, quoted nowhere, and invisible to a check that compares a record against the code it
+describes, because there is no record. The repair is a named constant plus an AST-keyed test, not a
+text match — a text-keyed first version fired on its own explanatory docstring.
+
+**Two findings the correction withdrew, reported rather than re-pinned.** The deferred-resection
+sequence no longer closes the whole curve: 30 days moves from −0.081 to +0.095, a real improvement
+and still short of the 95% requirement, so the honest claim is that deferring the heart charge
+*softens* the early deficit. And the tamponade stratum now fails at 30 **and** 90 days, with the
+90-day median still positive at +0.141.
+
+**0.880 is the right kind of share and still not the figure to lead with**, because it exceeds every
+growth-tercile value (0.543 / 0.671 / 0.728). They are not the same quantity: 0.880 sets the input
+uncertainty aside, the terciles carry it. The defensible statement of the gate is the tercile range.
+
+### Both cross-line faults checked here (2026-12-31)
+
+**Blood's per-course harm table: absent, and the budget refuses a ten-year hold.** Sixteen harm rows,
+eight declared per dog-day and seven per course, the latter all fixed-episode agents that correctly
+do not scale. A course length *is* passed on the live path. Asked for a ten-year course the budget
+answers differently: worst axis goes from immune 0.283 passing to **inflammation 0.835 failing**, with
+marrow 0.172 → 0.456 and bladder 0.134 → 0.483, while the per-course rows are unchanged. The
+consequence cuts against the bar: *"ten years alive means a ten-year hold counts"* does **not** rescue
+a holding programme here, because a ten-year hold is not survivable. Clearing is the right quantity
+because the alternative is forbidden, not because it was preferred.
+
+**Bladder's while-dosing kill carried past its course: absent, and now measured rather than argued.**
+The last dose falls on day 843. Of the dogs counted as cleared, **97.5% reach zero before the last
+dose** and 2.5% need a kill read past its own course; at the pessimistic persistence branch it is
+**100% and zero**. The median extinction day is 554. Extinction is absorbing by arithmetic, and the
+loop restores the full untreated growth rate after the course, so the flatness after year five is
+extinction rather than an unmodelled tail — the two were indistinguishable on the curve and are
+separated by this diagnostic.
+
+**Soft tissue's whole-class ceiling: absent.** The competing risk deletes this tumour alone, 15% of
+breed deaths, and keeps the other cancers, which were 65% of deaths in the same cohort. One
+conservatism is now named: the other-cause median is the all-cause median, which still contains this
+tumour, so the reported gain is a **floor** — inverting it gives 9.86 years against 9.40, about five
+months understated. Reported, not applied, because it moves a figure in the favourable direction on
+an assumed hazard shape.

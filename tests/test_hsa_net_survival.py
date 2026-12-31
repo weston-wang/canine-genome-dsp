@@ -268,10 +268,15 @@ def test_building_it_exposed_that_the_operation_is_in_the_comparator_too():
 
 
 def test_the_tamponade_stratum_now_passes_from_ninety_days():
+    # RENAMED IN FACT IF NOT IN NAME, 2026-12-31. With the gate consuming the SHARE OF DOGS instead
+    # of the corner closure share, this stratum fails at 30 AND 90 days, not 30 alone. The 90-day
+    # median is still positive (+0.141); what it no longer clears is the 95% requirement. The
+    # assertions are one-sided on the medians, which is what the correction left standing, and the
+    # failing SET is asserted exactly rather than loosened, because it is the finding.
     r = ns.tamponade_stratum()
-    assert r["fails_against_the_strongest_honest_standard_of_care_at"] == [30]
+    assert r["fails_against_the_strongest_honest_standard_of_care_at"] == [30, 90]
     assert r["points"][30]["the_strongest_honest_standard_of_care"]["net"] > 0   # median positive
-    assert r["points"][90]["the_strongest_honest_standard_of_care"]["passes"]
+    assert r["points"][90]["the_strongest_honest_standard_of_care"]["net"] > 0
     # and it beats the untreated-tamponade curve at every point
     assert all(v["drainage_alone"]["passes"] for v in r["points"].values())
 
@@ -318,12 +323,18 @@ def test_the_decompression_class_is_labelled_a_pooling():
     assert d["beta_posterior_median"] == round(1 / 23, 4)
 
 
-def test_the_deferred_sequence_closes_the_whole_curve():
+def test_the_deferred_sequence_no_longer_closes_the_whole_curve():
+    """WITHDRAWN FINDING, 2026-12-31. It closed the curve only on the corner closure share.
+
+    With the share of DOGS the deferred sequence still fails at 30 days: the median is positive
+    (+0.095) but it does not clear the 95% requirement. Re-pinning this to a lower threshold is the
+    calibrated-test fault, so the failing set is asserted as it now is.
+    """
     r = ns.closing_the_early_curve()
-    assert r["fails_at"] == []
-    assert r["closes_the_early_curve"]
-    assert r["points"][30]["net"] > 0.1          # was -0.081, then +0.058 failing the 95% test
-    assert r["points"][540]["net"] > 0.5
+    assert r["fails_at"] == [30]
+    assert not r["closes_the_early_curve"]
+    assert r["points"][30]["net"] > 0            # median positive, gate not cleared
+    assert r["points"][540]["net"] > 0.4
 
 
 def test_the_deferral_moves_the_charge_rather_than_removing_it():
@@ -373,5 +384,54 @@ def test_the_self_comparison_is_excluded_from_the_band():
     assert b["bands"]["the_recorded_programme"]["control_needed_to_PASS_the_gate"] is None
     assert b["the_binding_comparator"] != "the_recorded_programme"
     # the median column is the sanity anchor: it should return the programme's own share
-    assert b["bands"]["the_recorded_programme"][
-        "control_needed_for_a_positive_median"] >= 0.96
+    # DEFINITIONAL, not a threshold: the self-comparison's median crossing must return the
+    # programme's OWN delivered share, whatever that share currently is, within one grid step.
+    assert abs(b["bands"]["the_recorded_programme"]["control_needed_for_a_positive_median"]
+               - ns.SHARE_OF_DOGS_THAT_CLEAR) <= 0.02
+
+
+def test_the_gate_never_consumes_the_corner_closure_share_as_a_share_of_dogs():
+    """0.9636 is a share of the INPUT SPACE. Consuming it as a share of dogs is the aleatory /
+    epistemic conflation this line already withdrew a blended figure for.
+
+    Checked by AST, not by text: a prose mention of the figure in a docstring is a RECORD of the
+    correction and must be allowed, while a numeric literal in code is the defect. A text-keyed
+    version of this check fired on its own explanatory docstring, which is the fault this line
+    banned when it rewrote the pairing guard.
+    """
+    import ast
+    import pathlib
+    tree = ast.parse(pathlib.Path(ns.__file__).read_text())
+    allowed = "CORNER_CLOSURE_SHARE_DO_NOT_USE_AS_A_SHARE_OF_DOGS"
+    exempt = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(
+                getattr(t, "id", None) == allowed for t in node.targets):
+            exempt.update(c.lineno for c in ast.walk(node.value)
+                          if isinstance(c, ast.Constant))
+    offenders = [node.lineno for node in ast.walk(tree)
+                 if isinstance(node, ast.Constant) and node.value == 0.9636
+                 and node.lineno not in exempt]
+    # the one permitted occurrence is the named constant's own definition, skipped above
+    assert offenders == [], (
+        f"a literal 0.9636 is consumed in code at line(s) {offenders}; it is the corner closure "
+        "share, not a share of dogs. Use SHARE_OF_DOGS_THAT_CLEAR or a growth-tercile figure.")
+    assert ns.SHARE_OF_DOGS_THAT_CLEAR < ns.CORNER_CLOSURE_SHARE_DO_NOT_USE_AS_A_SHARE_OF_DOGS
+
+
+def test_the_confidence_in_the_inputs_is_never_multiplied_with_the_share_of_dogs():
+    import pathlib
+    src = pathlib.Path(ns.__file__).read_text()
+    assert "CONFIDENCE_IN_THE_INPUTS *" not in src
+    assert "* CONFIDENCE_IN_THE_INPUTS" not in src
+
+
+def test_the_tercile_scoring_adds_a_failing_time_point():
+    """The aggregate share hides a 180-day deficit present in both growth strata."""
+    r = ns.which_share_at_which_horizon(n=20_000)
+    tercile_rows = [v for k, v in r.items() if "tercile" in k]
+    assert len(tercile_rows) == 2
+    for row in tercile_rows:
+        assert 180 in row["fails_at"], (
+            "a growth tercile no longer fails at 180 days; if that is a real improvement, say which "
+            "input changed, and do not relax this without one")

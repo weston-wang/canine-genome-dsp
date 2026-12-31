@@ -701,3 +701,150 @@ def oncolytic_virus_bound(n: int = 200_000, seed: int = 3) -> dict:
                    "moves about one dog in eight into the long-term tail; the corner needs nine "
                    "in ten.",
     }
+
+
+# =================================================================================================
+# THE BLOOD LINE'S CHECK, RUN HERE (2026-12-31): can this budget price a TEN-YEAR HOLD?
+#
+# Blood found all 23 of its harm figures declared once per course, with no exposure dimension, so
+# its budget returned the same injured share for a month as for a decade while the kill scaled with
+# the days -- 388 logs of kill at an identical marrow load. Three steps were asked of every line.
+# =================================================================================================
+
+def can_this_budget_price_a_ten_year_course(n: int = 20_000) -> dict:
+    """Step three of the blood check: ask the budget for a ten-year course and read the answer."""
+    import dataclasses
+    recorded = cumulative_toxicity(RECOMMENDED, n=n)
+    ten = dataclasses.replace(RECOMMENDED, brake_years=10, activator_weeks=521, vaccine_years=10)
+    stretched = cumulative_toxicity(ten, n=n)
+    return {
+        "recorded_course": {"passes": recorded["passes"], "worst_axis": recorded["worst"],
+                            "loads": {k: v["expected"] for k, v in recorded["axes"].items()}},
+        "ten_year_course": {"passes": stretched["passes"], "worst_axis": stretched["worst"],
+                            "loads": {k: v["expected"] for k, v in stretched["axes"].items()}},
+        "the_budget_answers_differently": recorded["passes"] and not stretched["passes"],
+    }
+
+
+THE_TEN_YEAR_HOLD_IS_FORBIDDEN_HERE_AND_THAT_IS_THE_POINT = {
+    "step_1_count_the_harm_rows_by_exposure_unit": (
+        "16 rows: 8 declared DAILY (events per dog-day), 7 declared per COURSE (events per dog over "
+        "one protocol), 1 unbacked and swept. So this line HAS the exposure dimension blood lacks, "
+        "and the seven per-course rows are the fixed-episode agents -- one targeted-toxin course, "
+        "one doxorubicin block, one temozolomide course -- which correctly do not scale with the "
+        "horizon because they are not given over it."),
+
+    "step_2_does_any_caller_pass_a_course_length": (
+        "YES, and it is the live path, not a dead parameter. Schedule.days() returns the days given "
+        "per agent and cumulative_toxicity multiplies the daily rows by it: "
+        "1 - exp(-gamma(events+1, 1/dog_days) * days_given * synergy). On blood no caller ever "
+        "passed one, so the compounding code was dead behind a live-looking parameter. Here the "
+        "recorded schedule passes 730 / 504 / 91 / 843 days for its four chronic agents."),
+
+    "step_3_ask_the_budget_for_a_ten_year_course": (
+        "IT REFUSES. Worst axis goes from immune 0.283 (passing) to inflammation 0.835 (failing), "
+        "with marrow 0.172 -> 0.456, bladder 0.134 -> 0.483 and kidney 0.094 -> 0.343. The per-course "
+        "rows are unchanged, exactly as they should be. The budget prices the hold correctly and "
+        "rejects it."),
+
+    "so_the_answer_to_the_relay_s_narrower_question": (
+        "NOTHING this line would quote as a ten-year figure rests on a load measured over weeks. "
+        "The ten-year figure is the share of dogs whose tumour DIED OUT under a course that ends at "
+        "504-843 days, and the loads are charged over exactly those days."),
+
+    "AND_THE_CONSEQUENCE_FOR_WES_S_BAR_WHICH_CUTS_THE_OTHER_WAY": (
+        "'ten years alive means a ten-year hold counts' does NOT rescue a holding programme on this "
+        "line, because a ten-year hold is NOT SURVIVABLE HERE: 0.835 on inflammation against a 0.33 "
+        "budget. That is why this line's path has to clear and stop, and it is a result of the "
+        "budget rather than a modelling choice. The clearing figure remains the right quantity, not "
+        "by preference but because the alternative is forbidden."),
+}
+
+
+def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 6000, seed: int = 41,
+                                          persistence_max_days: float = 3162.0) -> dict:
+    """THE BLADDER DIAGNOSTIC: find the day the course ends, then ask what is credited after it.
+
+    Re-runs simulate's loop recording the day each population reaches zero, so the ten-year figure
+    can be split into extinctions that happened WHILE AN AGENT WAS BEING GIVEN and extinctions that
+    required a kill to be read past its own course.
+    """
+    s = s or RECOMMENDED
+    p = draw(n, seed, False, persistence_max_days)
+    n = p["g"].size
+    rng = np.random.default_rng(seed + 1)
+    g = p["g"]
+    left, death = 10.0 ** p["log_left"], 10.0 ** p["log_death"]
+    log_n112 = p["log_death"] - g * (p["block_ratio"] * p["days"] - BLOCK_DAYS) / np.log(10)
+    block_rate = (log_n112 - p["log_left"]) * np.log(10) / BLOCK_DAYS
+    invisible = rng.poisson(np.minimum(35.0 * p["loss_rate"] * left, 1e9)).astype(float)
+    visible = left - invisible
+    frac_v, frac_i = np.zeros(n, bool), np.zeros(n, bool)
+    brake_end = BLOCK_DAYS + s.brake_years * 365
+    chl_end = brake_end + s.chlorambucil_years * 365
+    act_start = BLOCK_DAYS if s.activator_after_block else 0
+    act_end = act_start + s.activator_weeks * 7
+    chk_end = BLOCK_DAYS + s.checkpoint_months * 30.4
+    vac_end = s.vaccine_years * 365
+    last_dose = float(max(brake_end, chl_end, act_end, chk_end, vac_end))
+    relapsed = np.zeros(n, bool)
+    died_out_on = np.full(n, -1.0)
+    for t in range(HORIZON):
+        if t < BLOCK_DAYS:
+            base = block_rate
+        elif t < brake_end:
+            base = g * (1.0 - p["brake"])
+        elif t < chl_end:
+            base = g * (1.0 - p["brake"] * p["chlorambucil_fraction"])
+        else:
+            base = g
+        comp = p["immune_competence"]
+        comp_macrophage = 1.0 - MACROPHAGE_SENSITIVITY * (1.0 - comp)
+        if t < act_start:
+            m = np.zeros_like(p["m0"])
+        elif t < act_end:
+            m = p["m0"] * comp_macrophage
+        else:
+            m = p["m0"] * comp_macrophage * np.exp(-(t - act_end) / p["tau"])
+        v = 0.0
+        if 30 <= t < vac_end:
+            ramp = min(1.0, (t - 30) / 21.0)
+            lever = 1.0 + (p["lever"] - 1.0) * comp
+            v = (p["vaccine"] * comp) * ramp * (lever if BLOCK_DAYS <= t < chk_end else 1.0)
+        kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
+        net_v, net_i = base - g * kill_v, base - g * m
+        for pop, net, frac in ((visible, net_v, frac_v), (invisible, net_i, frac_i)):
+            settle = frac & (net >= 0) & (pop < 1e6)
+            if settle.any():
+                pop[settle] = rng.poisson(pop[settle])
+                frac[settle] = False
+            frac |= net < 0
+            pop *= np.exp(np.clip(net, -30, 30))
+        invisible += rng.poisson(np.minimum(p["loss_rate"] * g * visible, 1e7))
+        total = visible + invisible
+        newly = (total == 0) & (died_out_on < 0)
+        died_out_on[newly] = t
+        relapsed |= (total >= death) | ((t >= 200) & (total >= 1e9))
+        np.minimum(visible, death, out=visible)
+        np.minimum(invisible, death, out=invisible)
+    cleared = (died_out_on >= 0) & ~relapsed
+    on = died_out_on[cleared]
+    return {
+        "last_dose_day": last_dose,
+        "cleared_share": round(float(cleared.mean()), 4),
+        "median_day_the_tumour_reached_zero": float(np.median(on)) if on.size else None,
+        "share_of_cleared_dogs_that_reached_zero_BEFORE_the_last_dose":
+            round(float((on < last_dose).mean()), 4) if on.size else None,
+        "share_that_needed_a_kill_read_PAST_its_own_course":
+            round(float((on >= last_dose).mean()), 4) if on.size else None,
+        "extinction_is_absorbing": "once a population is exactly zero, pop *= exp(net) keeps it "
+                                   "zero for every later day REGARDLESS of base returning to the "
+                                   "full untreated growth rate g after the course. So a cleared dog "
+                                   "cannot regrow, and the flatness after year five is extinction "
+                                   "rather than an unmodelled tail.",
+        "and_the_loop_DOES_model_the_post_course_period": (
+            "after chl_end, base = g -- the FULL UNTREATED growth rate, no brake. The vaccine term "
+            "is zero past vac_end and the activator decays as exp(-(t-act_end)/tau). So every agent "
+            "is switched off or decayed on schedule and the tumour is given its own growth back. "
+            "This is the opposite of reading a closure figure at every horizon."),
+    }

@@ -58,3 +58,20 @@ def test_the_gain_per_saved_dog_is_invariant_to_the_diagnosis_age():
         early["mean_years_returned_per_DOG_IT_WOULD_HAVE_KILLED"])
     assert (early["conditioned_on_being_alive_at_diagnosis_age"]["share_of_the_breed_still_alive"]
             > late["conditioned_on_being_alive_at_diagnosis_age"]["share_of_the_breed_still_alive"])
+
+
+def test_the_competing_risk_keeps_the_other_cancers():
+    """Soft tissue's fault, run here: a whole-class ceiling inside a single-disease calculation."""
+    import inspect
+    src = inspect.getsource(L.cause_deleted_gain)
+    assert "SINGLE-DISEASE, NOT WHOLE-CLASS" in src
+    # the share deleted must be this tumour's, never the whole cancer share
+    assert L.KENT_2018["this_tumour_as_a_share_of_ALL_deaths"] < L.KENT_2018[
+        "share_of_deaths_from_cancer"]
+    assert max(L.THIS_TUMOUR_SHARE_OF_ALL_DEATHS_SWEEP) < L.KENT_2018["share_of_deaths_from_cancer"]
+
+
+def test_the_reported_gain_is_a_floor():
+    r = L.other_cause_median_inversion(n=40_000)
+    assert r["the_understatement_in_years_of_median"] > 0.0
+    assert "FLOOR" in r["direction"]

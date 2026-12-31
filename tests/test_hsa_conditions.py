@@ -133,3 +133,31 @@ def test_every_item_disqualified_on_procedural_risk_was_rechecked():
     assert len(moved) == 1
     assert "chemoembolization" in moved[0]["item"]
     assert "closure verdict is unchanged" in moved[0]["rescored"]
+
+
+def test_the_budget_prices_a_ten_year_hold_and_refuses_it():
+    """Blood's defect run here: a per-course-only budget returns the same load for any duration."""
+    from canine_dsp import hsa_horizon as H
+    r = H.can_this_budget_price_a_ten_year_course(n=8_000)
+    assert r["the_budget_answers_differently"], (
+        "the budget returned the same verdict for an 18-month and a ten-year course; if the loads "
+        "no longer scale with days given, the exposure dimension has been lost")
+    assert r["ten_year_course"]["loads"]["inflammation"] > r["recorded_course"]["loads"][
+        "inflammation"]
+    # the per-course rows must NOT scale: they are fixed-episode agents
+    assert r["ten_year_course"]["loads"]["heart"] == r["recorded_course"]["loads"]["heart"]
+    assert r["ten_year_course"]["loads"]["circulation"] == r["recorded_course"]["loads"][
+        "circulation"]
+
+
+def test_the_ten_year_figure_is_extinction_not_a_rate_read_past_its_course():
+    """Bladder's diagnostic: find the day the course ends, ask what is credited after it."""
+    from canine_dsp import hsa_horizon as H
+    r = H.when_does_the_tumour_actually_die_out(n=3_000)
+    assert r["share_of_cleared_dogs_that_reached_zero_BEFORE_the_last_dose"] > 0.90, (
+        "most cleared dogs must reach zero while an agent is still being given; a figure built from "
+        "extinctions after the last dose is a while-dosing kill carried past its course")
+    assert r["median_day_the_tumour_reached_zero"] < r["last_dose_day"]
+    # and the pessimistic persistence branch must need NO post-course credit at all
+    strict = H.when_does_the_tumour_actually_die_out(n=3_000, persistence_max_days=84.0)
+    assert strict["share_that_needed_a_kill_read_PAST_its_own_course"] == 0.0

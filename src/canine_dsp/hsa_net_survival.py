@@ -31,6 +31,30 @@ from __future__ import annotations
 
 import numpy as np
 
+# -------------------------------------------------------------------------------------------------
+# WHICH SHARE THE GATE CONSUMES. Found 2026-12-31 by running the lymph node line's horizon check on
+# this line's own gate, and it is a worse fault than theirs.
+#
+# This gate's `disease_free_share` is a share of DOGS: the fraction of treated animals whose tumour
+# the programme cleared. It shipped defaulted to 0.9636, which is NOT that quantity. 0.9636 is the
+# CORNER CLOSURE SHARE -- the fraction of the INPUT SPACE in which the routes close once the closing
+# agent's kill prior is re-centred (hsa_flag_consumers: "honouring the flag costs under THREE POINTS
+# of closure, 0.9929 -> 0.9636"). It is a statement about OUR UNCERTAINTY, not about dogs.
+#
+# This line had already named that conflation and withdrawn a blended figure for it. It was live in
+# the gate the whole time, as a DEFAULT ARGUMENT in nine places, which is why no value-comparing
+# check saw it: nothing was inconsistent, the wrong quantity was simply the default.
+#
+# The right figure is hsa_horizon.STORED's share_of_dogs_that_clear_at_central_beliefs. The
+# confidence in the inputs (0.676) is reported BESIDE it and never multiplied with it; that product
+# is the withdrawn blend.
+# -------------------------------------------------------------------------------------------------
+
+SHARE_OF_DOGS_THAT_CLEAR = 0.880            # hsa_horizon.STORED, at central beliefs
+CONFIDENCE_IN_THE_INPUTS = 0.676            # reported beside it, NEVER multiplied with it
+CLEARED_SHARE_BY_GROWTH_TERCILE = {"slowest": 0.543, "middle": 0.671, "fastest": 0.728}
+CORNER_CLOSURE_SHARE_DO_NOT_USE_AS_A_SHARE_OF_DOGS = 0.9636
+
 HORIZON_DAYS = 540.0
 TEN_YEARS = 3650.0
 
@@ -236,13 +260,16 @@ def _baseline_alive(horizon: float, rng: np.random.Generator, n: int) -> np.ndar
 
 def net_survival(programme: tuple[str, ...] | None = None,
                  episodes: dict | None = None,
-                 disease_free_share: float = 0.9636,
+                 disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR,
                  horizon: float = HORIZON_DAYS,
                  n: int = 200_000, seed: int = 19) -> dict:
     """Alive under the programme against alive under no treatment. THE GATE.
 
     `disease_free_share` is the share of the space in which the programme controls the tumour --
-    by default the re-centred figure, 0.9636. A dog alive at the horizon is one the programme did
+    by default SHARE_OF_DOGS_THAT_CLEAR; see the note at the top of this module for why the
+    re-centred corner figure 0.9636 that shipped here was the wrong KIND of share.
+
+    A dog alive at the horizon is one the programme did
     not kill AND whose tumour the programme held.
     """
     rng = np.random.default_rng(seed)
@@ -295,12 +322,12 @@ def _comparator_alive(which: str, horizon: float, rng, n: int) -> np.ndarray:
         return 0.5 ** (horizon / median)
     if which == "the_recorded_programme":
         tox = treatment_mortality(None, None, n=n, seed=71)
-        return (1.0 - tox["draws"]) * 0.9636
+        return (1.0 - tox["draws"]) * SHARE_OF_DOGS_THAT_CLEAR
     raise ValueError(which)
 
 
 def net_survival_against(which: str, programme=None, episodes=None,
-                         disease_free_share: float = 0.9636,
+                         disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR,
                          horizon: float = HORIZON_DAYS,
                          n: int = 200_000, seed: int = 19) -> dict:
     """The gate, against a named comparator rather than against nothing."""
@@ -323,7 +350,7 @@ FAILING_PROGRAMMES = {
         programme=("chemoembolization (salvage only, NOT in the programme)",
                    "splenectomy for a ruptured splenic mass"),
         episodes={"chemoembolization (salvage only, NOT in the programme)": 20},
-        disease_free_share=0.9636),
+        disease_free_share=SHARE_OF_DOGS_THAT_CLEAR),
     "two operations and almost no tumour control": dict(
         programme=("splenectomy for a ruptured splenic mass",
                    "pericardectomy with right-auricular resection"),
@@ -343,7 +370,7 @@ def the_gate_bites() -> dict:
     for name, kw in FAILING_PROGRAMMES.items():
         rows[name] = {c: net_survival_against(c, **kw) for c in COMPARATORS}
     rows["the recorded programme"] = {
-        c: net_survival_against(c, disease_free_share=0.9636) for c in COMPARATORS}
+        c: net_survival_against(c, disease_free_share=SHARE_OF_DOGS_THAT_CLEAR) for c in COMPARATORS}
     return {
         "results": {n: {c: (r["net_survival_median"], r["passes"]) for c, r in v.items()}
                     for n, v in rows.items()},
@@ -380,9 +407,9 @@ def the_gate_bites() -> dict:
 def the_two_operations_on_their_own() -> dict:
     """Wes's question applied to the procedures: do they earn their own mortality?"""
     spleen = net_survival(programme=("splenectomy for a ruptured splenic mass",),
-                          disease_free_share=0.9636)
+                          disease_free_share=SHARE_OF_DOGS_THAT_CLEAR)
     heart = net_survival(programme=("pericardectomy with right-auricular resection",),
-                         disease_free_share=0.9636)
+                         disease_free_share=SHARE_OF_DOGS_THAT_CLEAR)
     return {
         "splenectomy": {
             "mortality_median": spleen["treatment_mortality_median"],
@@ -595,7 +622,7 @@ def net_survival_both_ways(n: int = 200_000, seed: int = 29) -> dict:
                        ("otherwise_healthy", m["whole_course_after"])):
         row = {}
         for comparator in ("nothing", "standard_of_care"):
-            alive = (1.0 - tox) * 0.9636
+            alive = (1.0 - tox) * SHARE_OF_DOGS_THAT_CLEAR
             base = _comparator_alive(comparator, HORIZON_DAYS, rng, n)
             net = alive - base
             row[comparator] = {"net_survival_median": round(float(np.median(net)), 4),
@@ -709,7 +736,7 @@ def _comparator_curve(which: str, t: float, rng, n: int) -> np.ndarray:
     raise ValueError(which)
 
 
-def survival_curve(programme=None, episodes=None, disease_free_share: float = 0.9636,
+def survival_curve(programme=None, episodes=None, disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR,
                    n: int = 100_000, seed: int = 31) -> dict:
     """Net survival at every point on the curve, against both comparators.
 
@@ -904,7 +931,7 @@ SHARED_IN_THE_TAMPONADE_STRATUM = ("splenectomy for a ruptured splenic mass",
                                    "pericardectomy with right-auricular resection")
 
 
-def tamponade_stratum(disease_free_share: float = 0.9636, n: int = 100_000,
+def tamponade_stratum(disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR, n: int = 100_000,
                       seed: int = 37) -> dict:
     """The pericardial-involvement group, re-scored against comparators that apply to it.
 
@@ -1082,7 +1109,7 @@ def closing_the_early_curve(n: int = 100_000, seed: int = 41) -> dict:
     comparison and is less favourable to this arm than netting would be at late times.
     """
     rng = np.random.default_rng(seed)
-    disease_free_share = 0.9636
+    disease_free_share = SHARE_OF_DOGS_THAT_CLEAR
     rows = {}
     for t in CURVE_POINTS:
         # this arm: decompression on day 0, resection deferred to day 90-120, plus the programme
@@ -1114,7 +1141,15 @@ def closing_the_early_curve(n: int = 100_000, seed: int = 41) -> dict:
     return {
         "points": rows,
         "fails_at": failed,
+        # WITHDRAWN AS A FINDING 2026-12-31: this computed True only while the gate consumed the
+        # CORNER CLOSURE SHARE as a share of dogs. On the share of DOGS the sequence still fails the
+        # 95% requirement at 30 days with a positive median (+0.095), so deferring the heart charge
+        # SOFTENS the early deficit without closing it. The field is left computing, not re-pinned.
         "closes_the_early_curve": failed == [],
+        "what_the_correction_to_the_share_did_to_this_finding": (
+            "it withdrew it. Deferring the resection moves 30 days from -0.081 to +0.095 -- a real "
+            "improvement and still not a pass. The honest claim is that the deferral SOFTENS the "
+            "early deficit; the claim that it CLOSES the curve rested on the wrong share."),
         "kept_beside_it": {
             "the_recorded_programme_in_this_stratum": "fails at 30 days (+0.058 median, failing "
                                                       "the 95% requirement) when the operation is "
@@ -1166,7 +1201,7 @@ def control_band(programme: tuple[str, ...] | None = None, episodes=None,
                 break
         out[which] = {"control_needed_for_a_positive_median": median_cross,
                       "control_needed_to_PASS_the_gate": gate_cross,
-                      "the_recorded_programme_delivers": 0.9636}
+                      "the_recorded_programme_delivers": SHARE_OF_DOGS_THAT_CLEAR}
     # "the_recorded_programme" is a SELF-comparison and is excluded from the band: a programme
     # cannot beat itself in 95% of draws, so it returns None by construction and would otherwise
     # be read as the binding constraint. Kept in the output as a sanity anchor -- its median
@@ -1178,15 +1213,100 @@ def control_band(programme: tuple[str, ...] | None = None, episodes=None,
         "the_binding_comparator": max(
             real, key=lambda k: real[k]["control_needed_to_PASS_the_gate"] or 1.0),
         "highest_control_any_comparator_demands": worst,
-        "headroom_of_the_recorded_programme": round(0.9636 - worst, 4),
+        "headroom_of_the_recorded_programme": round(SHARE_OF_DOGS_THAT_CLEAR - worst, 4),
         "the_gate_is_doing_work": bool(worst > 0.05),
         "the_self_comparison_is_a_sanity_anchor_not_a_band":
             "comparing the programme with itself can never pass a 95% chance constraint, so its "
             "gate column is None by construction. Its MEDIAN column is the check: it crosses at "
-            "0.97 against a delivered 0.9636, which is the same number back within the grid step.",
+            "the programme's own delivered share back within the grid step.",
         "why_this_replaces_the_zero_control_demonstration":
             "a constructed failure at 0.05 disease control is rejected by every comparator with "
             "any benefit at all, so it never exercises the mortality term. The band does: it is "
             "the control level at which the programme's OWN mortality is exactly paid for. Read "
             "the band, not the single rejection.",
     }
+
+
+# =================================================================================================
+# THE HORIZON CHECK, RUN ON THIS LINE'S OWN GATE (2026-12-31)
+#
+# Ported from the lymph node line, which found its survival calculation answering "is the disease
+# under control" with the HOLDING figure at every horizon. This line's structure survives that
+# check and its NUMBER did not.
+# =================================================================================================
+
+def which_share_at_which_horizon(n: int = 40_000, seed: int = 31) -> dict:
+    """The curve under every candidate share, so the substitution is visible rather than asserted."""
+    out = {}
+    for label, share in (
+            ("the corner closure share, as shipped -- A SHARE OF THE INPUT SPACE",
+             CORNER_CLOSURE_SHARE_DO_NOT_USE_AS_A_SHARE_OF_DOGS),
+            ("the share of DOGS that clear at central beliefs -- the right quantity", 0.880),
+            ("the slowest growth tercile, which is the EARLY-DETECTED dog", 0.543),
+            ("the fastest growth tercile", 0.728)):
+        c = survival_curve(disease_free_share=share, n=n, seed=seed)
+        out[label] = {
+            "share": share,
+            "net_against_standard_care": {t: r["standard_of_care"]["net"]
+                                          for t, r in c["points"].items()},
+            "fails_at": c["time_points_where_it_fails_either_comparator"],
+        }
+    return out
+
+
+THE_HORIZON_CHECK_ON_THIS_LINE = {
+    "what_the_lymph_node_line_found": "its survival calculation answered 'is the disease under "
+                                      "control' with the HOLDING figure at every horizon -- right "
+                                      "at thirty days and wrong at ten years.",
+
+    "this_line_s_STRUCTURE_passes_that_check": (
+        "the path is CLEAR AND STOP, so the share it carries is a CLEARED share, and a cleared "
+        "tumour does not resume when dosing ends. A constant cleared share across horizons is "
+        "therefore correct here, not a defect: the time dependence that matters enters through the "
+        "untreated curve for the dogs it failed and through the mortality paid by each date, and "
+        "both are already functions of t."),
+
+    "but_the_NUMBER_was_wrong_and_this_is_a_worse_fault_than_theirs": (
+        "the gate shipped with disease_free_share defaulted to 0.9636 in NINE places. That is the "
+        "CORNER CLOSURE SHARE -- the fraction of the INPUT SPACE in which the routes close -- and "
+        "it was being consumed as a share of DOGS. This line had already named that exact "
+        "conflation and withdrawn a blended figure for it; it was live in the gate the whole time. "
+        "A DEFAULT ARGUMENT IS WHY NO VALUE-COMPARING CHECK SAW IT: nothing was inconsistent, the "
+        "wrong quantity was simply the default everywhere."),
+
+    "what_it_costs": {
+        "ten_year_net_against_standard_care": "0.709 as shipped -> 0.647 at the share of dogs. "
+                                              "About six points, in the unfavourable direction.",
+        "the_early_curve_is_unchanged_in_its_verdict": "still fails at 30 and 90 days; the heart "
+                                                       "operation's day-zero charge drives that, "
+                                                       "not the cleared share.",
+    },
+
+    "AND_THE_FINDING_THAT_MATTERS_MOST_TONIGHT": (
+        "scored at the GROWTH TERCILES, which is the reporting unit this line adopted when the "
+        "single figure was superseded, the programme is BEHIND STANDARD CARE OUT TO 180 DAYS IN "
+        "BOTH STRATA -- a THIRD failing time point that the aggregate share hides. Ten-year net "
+        "0.399 at the slowest tercile and 0.535 at the fastest. The SLOWEST tercile is the "
+        "EARLY-DETECTED dog, so the two standing assumptions pull against each other in this gate: "
+        "earlier detection means a slower tumour, and this line's kills are multiples of growth, "
+        "so a slower tumour clears LESS. That inversion was already on the record as a closure "
+        "figure; this is the first time it has been carried into the survival gate, where it adds "
+        "a failing time point rather than moving a share."),
+
+    "AND_A_COMPARABILITY_PROBLEM_THE_SUBSTITUTION_EXPOSED": (
+        "0.880 is HIGHER than every growth-tercile figure (0.543 / 0.671 / 0.728), which cannot be "
+        "true of the same quantity. They are not the same quantity: 0.880 is the share of dogs with "
+        "the INPUT uncertainty set aside, and the terciles are the cleared share WITHIN a growth "
+        "third CARRYING it. So 0.880 is the right KIND of share and still not a figure to lead "
+        "with. The defensible statement of the gate is the TERCILE RANGE, and on that range the "
+        "180-day point fails."),
+
+    "what_does_NOT_change": "no route, cell or condition. The conjunction is scored at the corner "
+                           "value and is untouched by which share the survival gate consumes.",
+
+    "the_reusable_rule": "A DEFAULT ARGUMENT IS A STORED FIGURE WITH NO RECORD. It is consumed "
+                         "everywhere, it is quoted nowhere, and a check that compares a record "
+                         "against the code it describes cannot see it because there is no record. "
+                         "Census the default arguments of every function a verdict passes through, "
+                         "and name the quantity each one is -- not just its value.",
+}

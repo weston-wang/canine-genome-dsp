@@ -90,10 +90,23 @@ def cause_deleted_gain(n: int = 200_000, seed: int = 11,
     ZERO for every dog that was never going to die of this tumour.
     """
     rng = np.random.default_rng(seed)
+    # THE COMPETING RISK IS SINGLE-DISEASE, NOT WHOLE-CLASS, and that is deliberate: curing THIS
+    # tumour does not prevent the breed's other cancers, which were 65% of deaths in Kent's cohort
+    # against this tumour's 15%, so the other cancers MUST stay in the competing risk. Deleting the
+    # whole class would be a different and much larger claim. The soft tissue line found the
+    # opposite error -- a whole-class ceiling inside a single-disease calculation -- and it runs the
+    # other way, making its corrected figure LOWER. Checked here and absent.
     median = rng.uniform(*ALL_CAUSE_MEDIAN_SWEEP_YEARS, n)
     shape = rng.uniform(0.25, 0.65, n)             # Gompertz b for large dogs, swept
     share = rng.uniform(*THIS_TUMOUR_SHARE_OF_ALL_DEATHS_SWEEP, n)
 
+    # AND A CALIBRATION THE FIRST VERSION GOT CONSERVATIVE, now stated rather than left implicit.
+    # `median` is the ALL-CAUSE median, which still contains THIS tumour's own deaths, and it is
+    # being used as the OTHER-cause median. So the other-cause hazard carries a share of deaths it
+    # should not, the saved dog is given too little remaining life, and THE GAIN REPORTED HERE IS A
+    # FLOOR. The inversion is reported by other_cause_median_inversion() rather than applied,
+    # because applying it would move a figure in the FAVOURABLE direction on an assumed hazard
+    # shape, which is the move this line does not make.
     other_cause = _gompertz_age_at_death(rng, n, median, shape)
 
     # This tumour's own age at death. Kent puts cancer deaths LATER than other deaths, so it is
@@ -272,3 +285,39 @@ A_MEDIAN_IS_HOLDING_EVIDENCE_AND_A_TAIL_IS_CLEARING_EVIDENCE = {
         "order as this line's 0.54-0.73 cleared share, which is a coincidence worth stating and not "
         "a validation."),
 }
+
+
+def other_cause_median_inversion(n: int = 200_000, seed: int = 11) -> dict:
+    """How much the gain is understated by using an all-cause median as the other-cause median.
+
+    Solved rather than asserted: find the other-cause median which, once this tumour is put back as
+    a competing cause, reproduces the observed all-cause median. The difference between the gain at
+    that median and the gain as reported is the size of the conservatism.
+    """
+    rng = np.random.default_rng(seed)
+    target = float(np.mean(ALL_CAUSE_MEDIAN_SWEEP_YEARS))
+    share = float(np.mean(THIS_TUMOUR_SHARE_OF_ALL_DEATHS_SWEEP))
+    shape = np.full(n, 0.45)
+    lo, hi = target, target + 4.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        other = _gompertz_age_at_death(rng, n, np.full(n, mid), shape)
+        tum = np.clip(rng.normal(KENT_2018["median_age_dying_of_cancer_years"], 1.8, n), 2.0, 18.0)
+        first = tum < other
+        susceptible = rng.random(n) < np.clip(share / float(first.mean()), 0.0, 1.0)
+        observed = np.median(np.where(first & susceptible, tum, other))
+        if observed < target:
+            lo = mid
+        else:
+            hi = mid
+    corrected_median = 0.5 * (lo + hi)
+    return {
+        "all_cause_median_observed": target,
+        "other_cause_median_that_reproduces_it": round(corrected_median, 3),
+        "the_understatement_in_years_of_median": round(corrected_median - target, 3),
+        "direction": "the gain reported by cause_deleted_gain is a FLOOR; the true figure is larger "
+                     "by roughly this much of remaining life per saved dog.",
+        "why_it_is_reported_and_not_applied": "it moves a figure in the FAVOURABLE direction and "
+                                              "rests on an assumed Gompertz shape rather than a "
+                                              "measured other-cause life table. Reported, not wired.",
+    }
