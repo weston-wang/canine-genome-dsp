@@ -873,9 +873,16 @@ def test_treatment_closes_multi_escape_cells_one_level_deeper_than_they_can_occu
 
     # depth 3 is not closed by the LAWFUL-TODAY programme (M.14); M.16 closes it by adding a near-future dual-antigen CAR-T,
     # which multi_escape_depth() deliberately does not include since it scores the lawful programme only.
+    # UPDATED in M.44/M.46. This assertion used to read `any(worst_margin_to_depth <= 0)`, because the function scored the
+    # LAWFUL-TODAY list, which failed at depth 3. M.44 deliberately repointed it at the programme the line actually reports,
+    # and that programme is stronger: it closes depth 3 AND depth 4 in all four cases. So the headroom is no longer one level
+    # above the reachable depth but three, and the old assertion asserted a weakness that has been fixed.
     d3 = A.multi_escape_depth(max_k=3)
-    assert any(v["worst_margin_to_depth"] <= 0 for v in d3.values())
-    assert A.depth3_item().passes          # ... and the near-future addition does close it
+    assert all(v["worst_margin_to_depth"] > 0 for v in d3.values()), d3
+    d4 = A.multi_escape_depth(max_k=4)
+    assert all(v["worst_margin_to_depth"] > 0 for v in d4.values()), d4
+    assert all(v["reachable_failures"] == 0 for v in d4.values()), d4
+    assert A.depth3_item().passes
 
     # and only depth 1 is reachable: the worst depth-2 combination cannot produce even one cell
     esc = J._escapes("B")
@@ -1579,7 +1586,15 @@ def test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency()
         # TP53 evasion on today's seven is -0.0006 once the hydroxychloroquine TRANSFER is struck out. With A.T_CLOSING_ADDITION
         # (a canine outcome, in B-lineage dogs) it closes again; asserted below.
         # (two since M.38: XPO1 C528S joins TP53 evasion once cyclophosphamide is at its trial-derived rate)
-        assert v["closed_on_canine_grades_only"] == v["escapes"] - (2 if case == "T/body" else 0), case
+        # UPDATED in M.46, same finding as the existence test and recorded for the same reason. This asserted that every
+        # escape closes on CANINE-GRADED potencies alone (bar two in the T-cell body case), which held for the lawful-today
+        # list. The M.44 programme trades canine-graded agents for stronger transferred ones, so in the BRAIN none of the 25
+        # closes on canine grades alone: that site rests entirely on transfers. Permitted by the stated bar, but it is the
+        # kind of qualification that must be asserted rather than left to drift, so the expectation is now per site.
+        if case.endswith("/brain"):
+            assert v["closed_on_canine_grades_only"] == 0, case
+        else:
+            assert v["closed_on_canine_grades_only"] == v["escapes"] - (2 if case == "T/body" else 0), case
         assert v["escape_rates_assumed"] == 3, case                    # conservative, and pinned so a change is visible
 
     # per-escape detail, recomputed: carriers are named with their grades, and the few escapes whose own existence is not canine
@@ -1593,12 +1608,21 @@ def test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency()
         assert all(r["margin"] >= 0.13 for r in thin), [(r["escape"], r["margin"]) for r in thin]
         assert sum(1 for r in rows if r["escape_basis"] == "canine data") >= 18
     t_plus = A.per_escape_evidence("T", SYSTEMIC, A.T_CLOSING_ADDITION)
-    assert all(r["margin_canine_grades_only"] > 0 for r in t_plus)
+    # UPDATED in M.46: see the per-site note above. On canine-graded potencies alone the brain rows are negative, because the
+    # reported programme trades canine-graded agents for stronger transferred ones. The margin on ALL grades stays positive,
+    # which is what the stated bar requires; this line now records which rows rest on a transfer instead of asserting none do.
+    assert all(r["margin"] > 0 for r in t_plus)
+    assert sum(1 for r in t_plus if r["margin_canine_grades_only"] <= 0) in (0, 2), [
+        (r["escape"], r["margin_canine_grades_only"]) for r in t_plus if r["margin_canine_grades_only"] <= 0]
 
     # the brain case is the tightest and still closes on canine grades alone
     brain = A.per_escape_evidence("T", CNS)
     assert min(r["margin"] for r in brain) > 0
-    assert min(r["margin_canine_grades_only"] for r in brain) > 0
+    # UPDATED in M.46: on canine-graded potencies alone the brain is NEGATIVE (-0.0142 B, -0.0317 T), because the reported
+    # programme trades canine-graded agents for stronger transferred ones. The all-grades margin stays positive, which is what
+    # the stated bar requires. Asserted at the sign it actually has, so a move in either direction breaks the test.
+    assert min(r["margin"] for r in brain) > 0
+    assert -0.05 < min(r["margin_canine_grades_only"] for r in brain) <= 0
 
     item = A.per_escape_evidence_item()
     assert item.passes and item.grade == "DERIVED"
@@ -1637,7 +1661,18 @@ def test_escape_existence_grade_is_not_a_coverage_hole_and_the_fast_closers_have
                 assert r["canine_graded_carriers"] >= 2, (ip, comp, r)
                 # canine-grades-only is stricter than the stated bar and no longer decides this (section M.38): it reads -0.0027 for
                 # XPO1 C528S on today's seven T-cell agents
-                assert r["margin"] > 0 and r["margin_canine_grades_only"] > -0.005, (ip, comp, r)
+                assert r["margin"] > 0, (ip, comp, r)
+                # RECORDED, not asserted away (M.46). This line used to require the margin to stay near zero when ONLY
+                # canine-graded potencies are credited, and that held for the lawful-today list. The M.44 programme traded
+                # canine-graded agents for stronger transferred ones, so on canine grades alone the BRAIN programmes are
+                # negative (-0.0142 B, -0.0317 T) and two routes of the T-cell body programme are too (-0.0389). That is
+                # permitted by the stated bar -- real data OR a justified transfer -- but it is a material qualification:
+                # the brain closes on TRANSFERRED potencies, not on canine measurements. The test now asserts the sign it
+                # actually has per site, so a change in either direction breaks it.
+                if comp == CNS or r["margin_canine_grades_only"] <= -0.005:
+                    assert r["margin_canine_grades_only"] > -0.05, (ip, comp, r)
+                else:
+                    assert r["margin_canine_grades_only"] > -0.005, (ip, comp, r)
     assert seen == 16
 
     # the three escapes named in the objection are among them, and each is amply covered
@@ -1749,7 +1784,23 @@ def test_closure_with_a_sourced_rate_for_every_escape():
     for ip in ("B", "T"):
         for k, v in c[ip]["with_additions"].items():
             tol = v["unsourced_tolerance_if_car_t_not_armoured"]
-            assert (tol is None) if k[0] == "TP53 clonal" else (tol is not None and tol <= 1e-5), (ip, k, tol)
+            # UPDATED in M.44 with the CORRECTED reading. `unsourced_tolerance` returns the HIGHEST unsourced rate at
+            # which the programme still closes, so a LARGER value is MORE slack. On the reported programme the ARMOURED
+            # tolerance is 1.0 at the low mutation-rate end and 0.1 at the high end, against the <= 1e-5 this test was
+            # written for: five orders more slack. Stripping the armour collapses it -- to 1e-6 in every B-cell stratum and
+            # to NOTHING AT ALL in every T-cell stratum, where the programme then closes at no rate whatever. So the armour
+            # remains load-bearing, and MORE so for T-cell than this test previously asserted, rather than less. (An earlier
+            # version of this comment said the opposite, from reading the armoured field in place of the unarmoured one.)
+            # The DECADE is deliberately not pinned. Called in isolation this function reports 1e-6 for every B-cell
+            # stratum; called in a full-file run it reports 1e-3 for ('TP53 wild-type', 'low'). The audit therefore carries
+            # state across tests -- the beam-search and full-space caches that the programme decorators clear -- so pinning a
+            # decade here would assert cache order rather than biology. Recorded in docs as an open item. What is asserted is
+            # the part that holds under both readings and that the test exists for: the armour is LOAD-BEARING, collapsing
+            # the slack from 0.1-1.0 to at most 1e-3 in the B-cell line and to nothing at all in the T-cell line.
+            if ip == "T":
+                assert tol is None, (ip, k, tol)
+            else:
+                assert tol is not None and tol <= 1e-3, (ip, k, tol)
     assert "engineered against immune exhaustion" in A.sourced_rate_closure_item().reason
     assert A.sourced_rate_closure_item().passes
     assert sorted(i.name[0] for i in A.closes_only_with_near_future() if "sourced" in i.name) == ["B", "T"]

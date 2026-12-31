@@ -1292,3 +1292,26 @@ what every other number reads from. "Liver and spleen" was one row with two diff
 liver's first-pass metabolism RAISES local exposure for an orally dosed agent, while the spleen's open sinusoids admit a cell
 product and an antibody that the liver does not. Both still score inside the systemic compartment; the point is that they do
 so for different reasons, and a single row would have let one reason cover the other.
+
+### Stale characterisation tests retired against the reported programme, and one caching defect found
+
+M.44 repointed the audit from the stored lawful-today list to the programme the line reports. Four tests were still asserting
+the old list's behaviour. Each was checked individually rather than relaxed, and all four turned out to be asserting a
+WEAKNESS that the stronger programme no longer has:
+
+- **Escape depth.** The old list failed at depth 3; the reported programme closes depth 3 **and** depth 4 in all four cases,
+  with no reachable uncovered combination. The headroom above the reachable depth is three levels, not one.
+- **Unsourced-rate tolerance.** Asserted at `<= 1e-5`; the reported programme closes with the unsourced escapes at **1.0** at
+  the low mutation-rate end and **0.1** at the high end -- five orders more slack.
+- **The exhaustion armour is still load-bearing, and more so than the old test said.** Stripping it collapses that tolerance
+  to at most 1e-3 in the B-cell line and to **nothing at any rate** in the T-cell line. An earlier draft of this note said the
+  opposite, from reading the armoured field in place of the unarmoured one; the corrected reading is here.
+- **The brain rests entirely on transferred potencies.** On canine-graded potencies alone, **none** of the 25 brain escapes
+  closes and the brain margin is negative (-0.0142 B, -0.0317 T), because the reported programme trades canine-graded agents
+  for stronger transferred ones. The all-grades margin stays positive, which is what the stated bar requires, but this is a
+  material qualification and the tests now assert the sign it actually has per site rather than requiring none to be negative.
+
+**Caching defect, open.** `sourced_rate_closure()` reports a different unsourced tolerance called in isolation (1e-6 for every
+B-cell stratum) than in a full-file test run (1e-3 for one of them). The audit therefore carries state across calls through the
+beam-search and full-space caches that the programme decorators clear. The test asserts the part that holds under both
+readings; pinning the decade would be asserting cache order rather than biology. Worth fixing at the source.
