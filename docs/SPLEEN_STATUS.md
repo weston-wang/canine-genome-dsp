@@ -4038,3 +4038,71 @@ the 3.9% that became 22.4% on the other line — and compounded over 31 episodes
 that was already in the data do work. **The general form: a per-course rate and a per-session rate
 must not share an interface that multiplies; if they live in one table, the multiplier has to read
 the field that says which is which.**
+
+---
+
+## Two from the oral line (2026-12-31). Both bite, and the second changes a quoted number
+
+Module `hsa_course_length`, 7 tests. **No route, cell or condition moves.** Both findings are about
+figures that get quoted.
+
+### The heart operation was charged to every dog
+
+**The conditioning Wes ordered was done on one procedure and not the other, in the same table.** The
+splenectomy's 42 deaths in 542 are not carried as a cohort average — the draw conditions on the
+transfused share, so the dog is charged its own stratum. The pericardectomy's row carries one episode
+unconditionally, so `treatment_mortality()` charges a heart operation to **every** dog, including the
+91.3% with no cardiac involvement to operate on.
+
+**It hid because it runs against the programme.** Charging an operation nobody needs makes the
+net-survival gate harder, and the gate passed anyway — this line's own monotone rule, in the
+direction nobody argues with.
+
+| | treatment mortality |
+|---|---|
+| no cardiac involvement (91.3% of dogs) | **0.2413** (0.186 to 0.323) |
+| cardiac involvement (8.7%) | 0.3647 (0.282 to 0.464) |
+| as reported | 0.3647, i.e. the late stratum applied to every dog |
+| population mixture | **0.2520** |
+
+The share is the figure this line already uses to mark the myocardium occupied: a concurrent right
+atrial mass in 8.7% at presentation (PMID 21852509). **The stratum was always defined; the mortality
+was never split on it.** The error is 11.3 points. This **sharpens** the early-curve finding rather
+than softening it: the pericardial dog still pays its operation on day zero and still needs the
+resection deferred; what changes is that nine dogs in ten were being charged for it too.
+
+### The recommended course is longer than any trial of the agent, in any species
+
+Where this line is already safe: every agent's effect is charged over its own window and switched off
+at the end of it, and the activator's post-dosing persistence is swept **from one day upward**, so the
+no-effect end is inside the prior. That is "clear and stop" on the efficacy side.
+
+**What is not safe: the activator is given for 72 weeks, and the per-day kill is calibrated by
+solving for the rate that reproduces the trial's survival gain over the trial's own 56-day dosing
+window.** The rate is then collected for 504 days. The two real courses are **8 weeks in dogs**
+(MacEwen 1989, PMID 2733037 — the course the kill is calibrated on) and a **36-week course in people**
+(Anderson 2014, PMID 23997016 — which is the denominator the toxicity side of this same module
+already uses). So the recommendation is **twice the longer of the two and nine times the one the kill
+came from.**
+
+| activator course | tumour cleared |
+|---|---|
+| 8 weeks (the canine calibration) | 0.285 |
+| 24 weeks | 0.508 |
+| 36 weeks (the longest real course, in people) | **0.571** |
+| 72 weeks (recommended) | 0.653 |
+
+**56% of the headline rests on the extrapolation.** Under rule 4 the duration *sensitivity* is not
+news — `hsa_horizon`'s variant table has listed 8, 36, 72 and 104 weeks all along. **What was not on
+the record is that 72 weeks exceeds every trial of this agent in every species**, so the
+recommendation sits outside the evidence rather than inside it.
+
+**Recommendation: report 36 weeks as the defensible course and keep 72 weeks as a labelled
+extrapolation rather than as the headline.** That is not tuning. This line already holds that every
+bound an optimiser is given must be an evidence bound — the rule was adopted in `hsa_optimize` after
+the optimiser ran the activator to 101 weeks because inflammation had room. The same rule applied to
+the schedule gives 36.
+
+**One asymmetry check came out clean:** the harm is charged over the same 504 days, not over 36 weeks,
+so benefit and cost are extrapolated together. The failure the oral line found — benefit extended,
+cost not — is not present here, and a test holds it that way.
