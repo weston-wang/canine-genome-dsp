@@ -117,8 +117,11 @@ def test_an_input_with_no_measurement_is_graded_a_stated_prior():
                              g.BURDEN_THAT_KILLS, g.ANAESTHETIC_DEATH_PER_EPISODE,
                              g.SURGICAL_DEATH_BOUND, g.COMPARATOR_MEDIAN, g.COMPARATOR_SHAPE)
                  if "PMID" not in q.source and "rule of three" not in q.source]
-    assert [q.name for q in unsourced] == ["shape of the comparator's survival curve"]
-    assert all(q.grade == g.STATED_PRIOR for q in unsourced)
+    # The comparator's shape used to be the one unsourced quantity here. It is now identified
+    # from ten measured survival shares across five arms, so nothing in this list is unsourced.
+    assert [q.name for q in unsourced] == []
+    assert g.COMPARATOR_SHAPE.grade == g.MEASURED_IN_THIS_DISEASE
+    assert "PMID 3230557" in g.COMPARATOR_SHAPE.source
     assert g.COMPARATOR_MEDIAN.grade == g.MEASURED_IN_THIS_DISEASE
     assert "PMID 33753454" in g.COMPARATOR_MEDIAN.source      # the pointer sits with the claim
 
@@ -142,17 +145,33 @@ def test_a_programme_ahead_only_at_the_end_fails():
 
 
 def test_a_programme_ahead_everywhere_passes():
-    curve = {d: min(0.999, g.survival(d, 321.0, 2.0) + 0.05) for d in (30, 90, 180, 365, 730)}
+    days = (30, 90, 180, 365, 730)
+    against = g.beats_standard_care({d: 0.0 for d in days})["comparator_at"]
+    curve = {d: min(0.999, against[d] + 0.05) for d in days}
     assert g.beats_standard_care(curve)["passes"]
 
 
-def test_the_gate_runs_at_the_demanding_end_by_default():
-    curve = {30: g.survival(30, 300.0, 1.5)}
-    strict = g.beats_standard_care(curve)
-    assert strict["comparator"] == {"median_days": g.COMPARATOR_MEDIAN.high,
-                                    "shape": g.COMPARATOR_SHAPE.high}
-    assert not strict["passes"]
-    assert g.beats_standard_care(curve, median=282.0, shape=1.0)["passes"]
+def test_the_gate_takes_the_hardest_comparator_at_each_day_not_one_fixed_end():
+    """Which end of the shape is demanding changes with the day, so neither end is the default."""
+    days = (30, 365, 730)
+    at = g.beats_standard_care({d: 0.0 for d in days})["comparator_at"]
+    for d in days:
+        corners = [g.survival(d, m, k)
+                   for m in (g.COMPARATOR_MEDIAN.low, g.COMPARATOR_MEDIAN.high)
+                   for k in (g.COMPARATOR_SHAPE.low, g.COMPARATOR_SHAPE.high)]
+        assert at[d] == pytest.approx(max(corners))
+    # and the two ends disagree about which is harder, which is why a fixed end would be wrong
+    early = g.survival(30, 321.0, g.COMPARATOR_SHAPE.high) - g.survival(
+        30, 321.0, g.COMPARATOR_SHAPE.low)
+    late = g.survival(730, 321.0, g.COMPARATOR_SHAPE.high) - g.survival(
+        730, 321.0, g.COMPARATOR_SHAPE.low)
+    assert early > 0 > late
+
+
+def test_a_programme_at_the_comparator_exactly_passes_and_just_below_fails():
+    at = g.beats_standard_care({365: 0.0})["comparator_at"][365]
+    assert g.beats_standard_care({365: at})["passes"]
+    assert not g.beats_standard_care({365: at - 0.001})["passes"]
 
 
 def test_an_empty_programme_cannot_be_scored():
@@ -182,3 +201,29 @@ def test_the_gates_are_fixed_before_any_treatment_is_entered():
     text = inspect.getsource(g)
     for drug in ("carboplatin dose", "mg/m2", "kill rate ="):
         assert drug not in text
+
+
+# ---- the day-zero charge is conditioned on the dog, not averaged over a cohort -----------------
+
+def test_the_charge_is_conditioned_and_the_two_dogs_are_not_averaged():
+    """A sibling line found the same schedule giving 1.4% mortality in an early-stage dog and
+    28.5% in a late-stage one, where one cohort figure of about 4% hid both."""
+    out = g.day_zero_charge_conditioned(25)
+    well = out["the_dog_this_line_treats"]["median"]
+    ill = out["a_dog_already_systemically_ill"]["median"]
+    assert well < 0.06 < ill
+    assert out["ratio_of_medians"] > 5
+    assert "different dogs" in out["why_not_averaged"]
+
+
+def test_the_ill_dog_figure_is_measured_and_deliberately_not_the_case():
+    q = g.ANAESTHETIC_DEATH_IF_THE_DOG_IS_ILL
+    assert q.grade == g.MEASURED_IN_DOGS
+    assert "NOT treating" in q.direction
+    assert q.low == q.high == 0.0133
+
+
+def test_the_gap_between_the_two_dogs_widens_with_the_number_of_procedures():
+    few = g.day_zero_charge_conditioned(1)["ratio_of_medians"]
+    many = g.day_zero_charge_conditioned(25)["ratio_of_medians"]
+    assert many > few

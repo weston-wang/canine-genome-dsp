@@ -422,6 +422,111 @@ def kills_bigger_than_the_dog(growth: float | None = None) -> dict:
                              "which inflates the ratio without anyone writing a wrong number."}
 
 
+# ---------------------------------------------------------------------------------------------
+# HOW LONG EACH AGENT IS ACTUALLY GIVEN. A sibling line credited a progression delay as a
+# continuous kill over a ten-year horizon and overstated one agent elevenfold; of its 29 agents
+# exactly one is still being given at ten years, and that one carries no kill. An agent cannot be
+# credited with a kill for longer than it is given, so the proportional reading is bounded by the
+# window, and the question becomes whether the tumour goes extinct inside it.
+#
+# Where the trial's schedule is in the catalogue the window is arithmetic. Where it is not, the row
+# says so and the arithmetic REFUSES to run rather than guessing, which also names what to look up.
+UNRETRIEVED = (0, 0)
+
+TREATMENT_WINDOW: dict[str, tuple[tuple[int, int], str]] = {
+    "carboplatin, six doses, after amputation": (
+        (105, 126), "six doses at three-weekly intervals, from the catalogue entry: 5 to 6 "
+                    "intervals of 21 days."),
+    "cisplatin, four doses, after amputation": (
+        (63, 84), "four doses, at the same three-weekly spacing: 3 to 4 intervals of 21 days."),
+    "carboplatin alternating with doxorubicin": (
+        (112, 126), "two doxorubicin doses 14 days apart followed by four carboplatin doses at "
+                    "three-weekly intervals, which is the protocol the harm ledger uses as well."),
+    "toceranib": (
+        (180, 3650), "given continuously as maintenance, so its window is the rest of the dog's "
+                     "life. It is the only agent here in that position and its measured effect is "
+                     "8% of the growth rate, which is the pattern a sibling line also found: the "
+                     "agent you can give for ten years is the one with almost no kill."),
+    "macrophage activator in liposomes (L-MTP-PE)": (
+        UNRETRIEVED, "the dosing schedule of the two randomised trials was NOT retrieved at "
+                     "source this pass. It matters more here than anywhere: this is the strongest "
+                     "effect in the table and the arithmetic below will not run on it until the "
+                     "window is known."),
+    "peptide vaccine made from bacteria-infected tumour cells": (
+        UNRETRIEVED, "the vaccination schedule was not retrieved at source this pass."),
+    "focused radiation to the primary instead of surgery": (
+        (1, 21), "one to five fractions, over a day to three weeks, from the stereotactic series "
+                 "in this disease that the harm ledger cites for its episode counts."),
+    "sirolimus added to standard care": (
+        UNRETRIEVED, "the duration in the randomised arm was not retrieved at source. Its "
+                     "measured effect is zero, so the window cannot change a verdict."),
+    "pamidronate": (
+        UNRETRIEVED, "not retrieved; the measured effect is about zero."),
+    "auranofin added to standard care": (
+        UNRETRIEVED, "not retrieved. This one matters, because the row that makes this agent "
+                     "interesting is a quarter of dogs free of measurable disease past two years, "
+                     "and whether they were still taking it is exactly the question."),
+}
+
+
+def what_the_window_can_buy(agent: str, growth: float | None = None) -> dict:
+    """The delay an agent's measured depth can buy if it is credited ONLY while it is given.
+
+    Within a window of W days the burden grows at (g - k) instead of g, so the tumour arrives at
+    any later size k*W/g days later than it would have. That is the whole of the proportional
+    reading once the window is honoured, and it is usually far less than the trial measured --
+    which is itself a finding, because an effect that outlasts its own administration is either a
+    real durable change or a flattered comparison, and the two are distinguishable only by looking.
+    """
+    validate()
+    g = _gates.growth_bar()["per_day"]["median"] if growth is None else growth
+    rows = [s for s in EFFECT_SOURCES if s.agent == agent and s.agent not in NOT_IN_DAYS]
+    if not rows:
+        raise UnknownName(f"{agent!r} has no effect source in days on record")
+    window, basis = TREATMENT_WINDOW.get(agent, (UNRETRIEVED, "not declared"))
+    if window == UNRETRIEVED:
+        return {"agent": agent, "window": None, "basis": basis,
+                "days_the_window_can_buy": None, "days_the_trial_measured":
+                    tuple(s.days_bought for s in rows),
+                "unresolved": True}
+    out = []
+    for s in rows:
+        k = net_effect_proportional(s, g)
+        out.append({"arms": s.arms, "per_day": k,
+                    "days_the_window_can_buy": (k * window[0] / g, k * window[1] / g),
+                    "days_the_trial_measured": s.days_bought})
+    return {"agent": agent, "window": window, "basis": basis, "rows": tuple(out),
+            "unresolved": False}
+
+
+def effects_that_outlast_their_window(growth: float | None = None) -> dict:
+    """Agents whose measured delay is longer than their own treatment window can account for.
+
+    Not an error and not a dismissal: an effect can genuinely outlast its administration, and one
+    agent here is a vaccine, where that is the entire point. It is a flag on which way the
+    evidence has to be read, and it is the shape a flattered comparison also takes.
+    """
+    validate()
+    flagged, unresolved = [], []
+    for agent in sorted({s.agent for s in EFFECT_SOURCES if s.agent not in NOT_IN_DAYS}):
+        out = what_the_window_can_buy(agent, growth)
+        if out["unresolved"]:
+            unresolved.append({"agent": agent, "why": out["basis"]})
+            continue
+        for row in out["rows"]:
+            if row["days_the_trial_measured"] > row["days_the_window_can_buy"][1]:
+                flagged.append({"agent": agent, "arms": row["arms"],
+                                "measured": row["days_the_trial_measured"],
+                                "window_can_buy_at_most": row["days_the_window_can_buy"][1],
+                                "window": out["window"]})
+    return {"outlasting_their_window": tuple(flagged),
+            "window_not_retrieved": tuple(unresolved),
+            "what_it_means": "either the effect persists after the drug stops, which has to be "
+                             "argued and not assumed, or the comparison is flattered. On a "
+                             "ten-year question the difference is most of the claim, because a "
+                             "kill credited beyond its window is credited for 3,650 days."}
+
+
 def response_ceilings() -> dict:
     """What each shrinkage readout bounds, and what it does not."""
     validate()
@@ -612,3 +717,88 @@ def findings() -> dict:
             "strongest_single_effect": b["strongest"],
             "none_reaches_the_growth_rate": b["none_reaches_the_growth_rate"],
             "growth_per_day": b["growth_per_day"]}
+
+
+# ---------------------------------------------------------------------------------------------
+# WHY NOTHING IN THE TABLE REACHES THE GROWTH RATE, AND HOW MUCH OF THAT IS A THEOREM
+#
+# A sibling line of this project found its whole catalogue topping out at a third of its growth
+# bar and traced it to the readout rather than to the drugs: a published survival TIME converted
+# into a kill rate is below the growth rate by construction, because a tumour that was slowed
+# still grew. The arithmetic is one line. If an agent extends a time-to-event from T0 to T1, the
+# proportional reading gives k = g(1 - T0/T1), and T0/T1 is positive for any finite T1, so
+# k < g always, with a shortfall of exactly g*T0/T1.
+#
+# The consequence is not that those agents are useless. It is that an agent evidenced ONLY by a
+# delay cannot be quantified for closure at all: no trial of that shape, however large or however
+# positive, can produce a number at or above the bar. A closure therefore has to rest on agents
+# with a clearance or disease-free readout, and this line has to say which of its agents those are
+# rather than letting the shortfall read as a fact about the medicine.
+# ---------------------------------------------------------------------------------------------
+
+A_DELAY = "a delay: how long dogs lived, or how long until the disease came back"
+CLEARANCE = "a clearance: whether the site stayed free of tumour"
+DISEASE_FREE_SHARE = "a share of dogs free of disease at a stated day"
+
+READOUT_KIND: dict[str, str] = {
+    "how long dogs lived, or how long until the disease came back": A_DELAY,
+    "whether the treated site stayed free of tumour": CLEARANCE,
+}
+
+
+def a_delay_cannot_reach_the_growth_rate(growth: float) -> dict:
+    """The theorem, with this line's own numbers in it."""
+    rows = []
+    for s in EFFECT_SOURCES:
+        if READOUT_KIND[s.readout] != A_DELAY or not s.control_days or not s.treated_days:
+            continue
+        ratio = s.treated_days / s.control_days
+        rows.append({
+            "agent": s.agent,
+            "time_ratio": ratio,
+            "kill_the_ratio_implies": growth * (1.0 - 1.0 / ratio),
+            "shortfall_from_the_bar": growth / ratio,
+            "ratio_needed_to_reach_the_bar": None,
+        })
+    rows.sort(key=lambda r: -r["kill_the_ratio_implies"])
+    return {
+        "growth_bar": growth,
+        "agents_evidenced_only_by_a_delay": len(rows),
+        "the_best_of_them": rows[0] if rows else None,
+        "rows": tuple(rows),
+        "the_theorem": "k = g(1 - T0/T1) < g for every finite T1, so no delay-derived kill can "
+                       "reach the growth rate at any trial size or any effect size",
+        "what_it_would_take": "a time ratio of infinity, which is what a cure is. A delay of "
+                              "twice the control arm gives half the bar; ten times gives nine "
+                              "tenths; and the agents here run from 1.01 to 2.88.",
+        "so": "the statement 'nothing on record reaches the growth rate' is, for these agents, "
+              "partly a theorem about their readout and not only a finding about the drugs. It "
+              "stays true and it stays decisive for closure, but it may not be reported as "
+              "evidence that the agents are weak.",
+    }
+
+
+def agents_with_a_readout_that_could_close(growth: float) -> dict:
+    """Which agents could in principle produce a number at or above the bar, and which cannot."""
+    delay, clearing = [], []
+    for s in EFFECT_SOURCES:
+        (clearing if READOUT_KIND[s.readout] == CLEARANCE else delay).append(s.agent)
+    return {
+        "cannot_be_quantified_for_closure": tuple(sorted(set(delay))),
+        "could_be": tuple(sorted(set(clearing))),
+        "the_disease_free_share_this_line_holds":
+            "31.2% of 48 dogs free of disease at one year after amputation and carboplatin "
+            "(Bergman 1996, PMID 8683484) and two of nineteen alive past three years after "
+            "amputation with doxorubicin and cisplatin (Mauldin 1988, PMID 3230557). Those are "
+            "shares of DOGS and not depths of kill, so they calibrate a programme rather than "
+            "an agent; they are held in bone.calibration as tests.",
+        "where_a_clearance_readout_actually_exists_in_this_disease":
+            "the local treatments. Removing the limb, removing a lung deposit and destroying a "
+            "deposit in place are all measured as whether the site stayed free of tumour, which "
+            "is why the site table and not the kill table is where this line's closures will "
+            "have to come from.",
+        "consequence_for_the_programme_search":
+            "a programme built only from adjuvant chemotherapy cannot be shown to close "
+            "anything, however good its trials, and that is a property of the evidence rather "
+            "than a judgement about the drugs",
+    }

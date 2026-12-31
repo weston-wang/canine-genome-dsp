@@ -412,3 +412,65 @@ def findings() -> dict:
             "highest_single_organ_rate": max(h.rate for h in HARMS),
             "agents_with_an_episode_count": len(ANAESTHETIC_EPISODES),
             "gate_checks": verify_the_budget_bites()}
+
+
+# ---------------------------------------------------------------------------------------------
+# TWO ASSERTIONS ABOUT HOW A HARM FIGURE IS CARRIED, both from defects found on a sibling line
+# ---------------------------------------------------------------------------------------------
+
+EXPOSURE_UNITS = ("per whole course as given in the trial", "per episode", "per cycle",
+                  "per dog-day")
+
+
+def every_harm_has_an_explicit_exposure_unit() -> dict:
+    """A rate with no unit is the defect that compounds a whole-course figure over its own cycles.
+
+    On a sibling line thirteen of sixteen harm-bearing agents carried a count with no exposure
+    unit and the binding organ load fell from 0.146 to 0.019 once it was fixed -- a correction
+    that FAVOURS the programme, which is why nobody had looked for it. Here every row carries a
+    unit from a closed set, and whole_course_load() already refuses to compound a per-course rate,
+    so the defect cannot arise; this function is what fails if a row ever arrives without one.
+    """
+    missing = tuple(h.agent for h in HARMS if h.per not in EXPOSURE_UNITS)
+    if missing:
+        raise UnknownName(f"harm rows with no recognised exposure unit: {missing}")
+    units = {}
+    for h in HARMS:
+        units[h.per] = units.get(h.per, 0) + 1
+    return {
+        "rows": len(HARMS),
+        "units_in_use": units,
+        "rows_with_no_unit": 0,
+        "the_guard_that_makes_it_safe": "whole_course_load() raises ARateAlreadyCoversTheCourse "
+                                        "if a per-course rate is given a repeat count, and names "
+                                        "the inflated number it would otherwise have produced",
+        "direction": "this correction favours a programme rather than penalising it, which is "
+                     "why it is the kind that survives an audit: nobody checks a number that "
+                     "argues against what they are proposing",
+    }
+
+
+def no_agent_with_its_own_measurement_carries_a_class_assumption() -> dict:
+    """A class figure is a fallback where no anchor exists in any species, never a substitute.
+
+    On a sibling line the strongest agent in the model was wrongly excluded because it was
+    charged a class figure from a three-plus-three anchor while six canine series and 126 dogs
+    sat behind it. Every row here is measured, so there is no class assumption to misapply; the
+    point of the function is that adding one on top of a measured row fails the suite.
+    """
+    offenders = []
+    measured = {h.agent for h in HARMS if h.dogs > 0}
+    for h in HARMS:
+        if h.dogs == 0 and h.agent in measured:
+            offenders.append(h.agent)
+    return {
+        "harm_rows": len(HARMS),
+        "rows_measured_in_dogs": len(measured),
+        "rows_from_a_class_assumption": sum(1 for h in HARMS if h.dogs == 0),
+        "agents_carrying_both": tuple(offenders),
+        "clean": not offenders,
+        "latent_not_absent": "this line has no class assumption today, so the defect is not "
+                             "reachable; that is not the same as the machinery being unable to "
+                             "produce it, and the check stays in the suite for when a class "
+                             "figure is added for an agent that has no canine anchor at all",
+    }

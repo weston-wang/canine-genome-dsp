@@ -290,6 +290,50 @@ def day_zero_charge(episodes: int, rng: random.Random | None = None,
             "dominated_by": "the unmeasured surgical death, whose bound is set by cohort size"}
 
 
+# The rate measured in dogs that are systemically ill, which this line's charge deliberately does
+# NOT use, because the case under analysis is an early-detected dog that is well apart from a
+# lame leg. It is kept here so the charge can be CONDITIONED and shown, rather than averaged: a
+# sibling line found the same schedule giving 1.4% mortality in an early-stage dog and 28.5% in a
+# late-stage one, where the one cohort figure of about 4% hid both conclusions.
+ANAESTHETIC_DEATH_IF_THE_DOG_IS_ILL = Quantity(
+    "chance of an anaesthetic-related death per episode in a dog that is systemically ill",
+    0.0133, 0.0133, MEASURED_IN_DOGS,
+    "1.33% in dogs graded ASA 3 to 5 in the same 98,036-dog prospective study (Brodbelt 2008, "
+    "PMID 18466167, doi 10.1111/j.1467-2995.2008.00397.x). A single figure, not a range, because "
+    "the study reports it as one.",
+    "this is the figure for the dog this line is NOT treating, and it is twelve to twenty-six "
+    "times the figure for the dog it is")
+
+
+def day_zero_charge_conditioned(episodes: int, draws: int = 20000) -> dict:
+    """The same programme priced for the dog it is meant for and for a dog that is already ill.
+
+    Averaging those two is the error: one number hides both conclusions. The case under analysis
+    is the first column; the second is here so that the difference is visible rather than buried,
+    and so that anyone extending this work to a dog with visible spread knows what changes.
+    """
+    well = day_zero_charge(episodes, draws=draws)
+    rng = random.Random(29)
+    ill = []
+    for _ in range(draws):
+        per = ANAESTHETIC_DEATH_IF_THE_DOG_IS_ILL.draw(rng)
+        surgical = SURGICAL_DEATH_BOUND.draw(rng)
+        ill.append(1.0 - (1.0 - per) ** episodes * (1.0 - surgical))
+    ill.sort()
+    return {"episodes": episodes,
+            "the_dog_this_line_treats": {"median": well["median"], "p05": well["p05"],
+                                         "p95": well["p95"]},
+            "a_dog_already_systemically_ill": {"median": ill[draws // 2],
+                                               "p05": ill[int(0.05 * draws)],
+                                               "p95": ill[int(0.95 * draws)]},
+            "ratio_of_medians": (ill[draws // 2] / well["median"]) if well["median"] else None,
+            "why_not_averaged": (
+                "the two are different dogs, not two draws from one population. The case under "
+                "analysis is an early-detected dog, well apart from a lame leg, so the healthy "
+                "bracket is the condition and the ill bracket is shown beside it. A cohort "
+                "average would be a statement about neither.")}
+
+
 # ---------------------------------------------------------------------------------------------
 # 3. WHAT STANDARD CARE ALREADY ACHIEVES.
 #
@@ -339,13 +383,23 @@ COMPARATOR_MEDIAN = Quantity(
 
 COMPARATOR_SHAPE = Quantity(
     "shape of the comparator's survival curve",
-    1.0, 2.0, STATED_PRIOR,
-    "No canine curve for this disease is published in a form this line can read off, so the "
-    "shape is swept between a constant hazard (1) and a hazard rising linearly with time (2), "
-    "the latter being the shape of a cohort whose deaths are nearly all from one progressive "
-    "cause. Both are anchored on the same measured median.",
-    "a rising hazard puts MORE of the comparator's dogs alive early, which is where a programme "
-    "that pays on day zero is weakest, so k = 2 is the demanding end")
+    0.93, 1.15, MEASURED_IN_THIS_DISEASE,
+    "The shapes that NO measured cohort in this disease rules out: ten shares of dogs alive at a "
+    "stated day, across five arms and thirty-six years, each read on its own arm's median and "
+    "against the interval its own denominator supports (calibration.shapes_consistent_with_"
+    "every_anchor). The arms are amputation alone (Spodnick 1992, PMID 1577656; Mauldin 1988, "
+    "PMID 3230557, doi 10.1111/j.1939-1676.1988.tb00313.x), amputation with carboplatin (Bergman "
+    "1996, PMID 8683484), with alternating carboplatin and doxorubicin (Kent 2004, PMID "
+    "15320595), with doxorubicin and cisplatin (Mauldin 1988) and limb sparing with platinum "
+    "(Morello 2003, PMID 14648532). That one shape fits all ten is the finding; it is a constant "
+    "hazard. SUPERSEDES a stated prior of 1.0 to 2.0 swept before these shares were read out of "
+    "this line's own bibliography, and a first correction to 0.96-1.10 taken from the range of "
+    "each cohort's POINT estimate, which is not a fit because it ignores the denominators.",
+    "the correction runs AGAINST any programme this line proposes: the superseded demanding end "
+    "put 2.8% of standard-care dogs alive at two years, where 18%, 22% and 26% were measured, so "
+    "the comparator's tail was six to eight times too thin at exactly the end a ten-year "
+    "durability question is read from. SIX of the ten anchors reject a shape of 2, in four "
+    "different arms, so this is not one cohort's quirk")
 
 
 def survival(day: float, median: float, shape: float) -> float:
@@ -376,17 +430,27 @@ def beats_standard_care(programme: dict[float, float],
     """
     if not programme:
         raise UnknownName("a programme with no survival curve cannot be scored")
-    median = COMPARATOR_MEDIAN.high if median is None else median
-    shape = COMPARATOR_SHAPE.high if shape is None else shape
-    behind, ahead = [], []
+    corners = ([(median, shape)] if median is not None and shape is not None else
+               [(m, k) for m in (COMPARATOR_MEDIAN.low, COMPARATOR_MEDIAN.high)
+                for k in (COMPARATOR_SHAPE.low, COMPARATOR_SHAPE.high)])
+    behind, ahead, at = [], [], {}
     for day in sorted(programme):
-        theirs = survival(day, median, shape)
+        # The hardest comparator to beat AT THIS DAY, not one fixed end of the range. Which end
+        # is demanding changes with the day once the shape is near a constant hazard: a higher
+        # shape puts more of the comparator's dogs alive early and fewer late, so a single end
+        # is demanding at one end of the curve and generous at the other. Taking the maximum per
+        # day removes the choice, and it is the conservative reading everywhere.
+        theirs = max(survival(day, m, k) for m, k in corners)
+        at[int(day)] = theirs
         (ahead if programme[day] >= theirs else behind).append(
             (int(day), round(programme[day] - theirs, 4)))
     return {"passes": not behind,
             "behind_at": tuple(behind),
             "ahead_at": tuple(ahead),
-            "comparator": {"median_days": median, "shape": shape},
+            "comparator": ({"median_days": median, "shape": shape}
+                           if median is not None and shape is not None
+                           else {"swept_corners": tuple(corners)}),
+            "comparator_at": at,
             "worst_point": min(behind, key=lambda x: x[1]) if behind else None}
 
 
@@ -420,8 +484,9 @@ def verify_the_gates_bite() -> dict:
     checks["a programme ahead only at the end is rejected"] = verdict["behind_at"]
 
     # A programme that is ahead everywhere must pass, or the gate rejects everything.
-    everywhere = {d: min(0.999, survival(d, COMPARATOR_MEDIAN.high, COMPARATOR_SHAPE.high) + 0.05)
-                  for d in (30, 90, 180, 365, 730)}
+    days = (30, 90, 180, 365, 730)
+    hardest = beats_standard_care({d: 0.0 for d in days})["comparator_at"]
+    everywhere = {d: min(0.999, hardest[d] + 0.05) for d in days}
     if not beats_standard_care(everywhere)["passes"]:
         raise GateDoesNotBind("a programme ahead at every point was rejected")
     checks["a programme ahead at every point passes"] = True

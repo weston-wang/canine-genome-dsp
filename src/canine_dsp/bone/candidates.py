@@ -139,8 +139,11 @@ CANDIDATES: tuple[Candidate, ...] = (
               "2 of 17 dogs responded; survival 95 days from the first dose.",
               "Batschinski 2014, PMID 22985083, doi 10.1111/j.1476-5829.2012.00355.x."),
     Candidate("daily low-dose cyclophosphamide after carboplatin", "cytotoxic", EXISTS_TODAY,
-              "no gain in time to progression or survival; stopped for bladder inflammation in "
-              "11 of 19 dogs.",
+              "39 dogs after amputation and completed carboplatin, 19 of them continuing on 15 "
+              "mg/m2 daily by mouth with meloxicam: no gain in time to progression or in "
+              "survival. Stopped for bladder inflammation in 11 of 19 (58%), after a median of "
+              "only 94 days on it, so the regimen was barely given as well as being without "
+              "effect.",
               "Matsuyama 2018, PMID 29772973, doi 10.2460/javma.252.11.1377.", CONTROLLED),
     Candidate("trabectedin", "cytotoxic", NEAR_FUTURE,
               "a licensed human sarcoma drug; cells of this tumour from dogs were more sensitive "
@@ -390,7 +393,110 @@ CANDIDATES: tuple[Candidate, ...] = (
               THEORETICAL,
               "silencing the enzyme slowed tumours in mice. No drug.",
               "Wang 2026, PMID 42587769, doi 10.3390/cells15151359."),
+
+    # --------------------------------------------- found by re-reading this line's own citations
+    Candidate("a deliberate immune stimulus at the surgical site", "innate_activator", NEAR_FUTURE,
+              "not given as a therapy to any dog: the evidence is the natural experiment in "
+              "INFECTION_AT_THE_GRAFT, 68 dogs across two cohorts in this disease, hazard ratio "
+              "0.446 and 11 against 5 months. The buildable forms are the two bacterial vaccines "
+              "already in this catalogue and an implanted immune stimulus at the margin, so this "
+              "entry exists to keep the measured effect from being carried as a pure cost.",
+              "Lascelles 2005, PMID 16252138, doi 10.1245/ASO.2005.01.011; Thrall 1990, PMID "
+              "2370184, doi 10.1016/0360-3016(90)90308-7."),
+    Candidate("radiation before limb-sparing surgery", "radiation", EXISTS_TODAY,
+              "21 dogs, 36 to 52 Gy in ten fractions before a cortical allograft: fixation failed "
+              "in 9 of 17, dead host bone rose with dose (p = 0.005), and every one of the 21 "
+              "dogs developed spread. The authors' conclusion is that it cannot be recommended.",
+              "Thrall 1990, PMID 2370184, doi 10.1016/0360-3016(90)90308-7.",
+              SINGLE_ARM),
 )
+
+# --------------------------------------------------------------------------------------------
+# WHAT A SECOND READING OF THIS LINE'S OWN CITATIONS TURNED UP
+#
+# A sibling line found a limb-sparing operation measured in nineteen dogs sitting inside a paper
+# its own branch already cited for a different fact. So the 150 PubMed identifiers cited across
+# this package were re-read for INTERVENTIONS rather than for numbers. Three things came out, and
+# the first two are the same defect in opposite directions.
+# --------------------------------------------------------------------------------------------
+
+# ONE. "limb-sparing surgery with an implant or graft" is SIX operations under one label, each
+# measured separately, in this disease, in papers this line already cites. The entry's own
+# numbers are the endoprosthesis cohort's; the others are not interchangeable with it, and one of
+# them carries the longest survivals anywhere in this line's record.
+RECONSTRUCTIONS: tuple[dict, ...] = (
+    {"technique": "cortical bone allograft", "dogs": 10,
+     "measured": "randomised against an endoprosthesis in the same study, 10 dogs each",
+     "source": "Liptak 2006, PMID 16911152, doi 10.1111/j.1532-950X.2006.00175.x"},
+    {"technique": "metal endoprosthesis, two generations", "dogs": 45,
+     "measured": "median survival 289 days; 39 complications across 45 dogs",
+     "source": "Mitchell 2016, PMID 26731595, doi 10.1111/vsu.12423"},
+    {"technique": "vascularised or roll-in ulnar bone graft", "dogs": 8,
+     "measured": "MEAN survival 29.3 months (range 9 to 61) and mean metastasis-free interval "
+                 "33.7 months; regrowth 2 of 8, spread 4 of 8, infection 5 of 8",
+     "source": "Hodge 2011, PMID 21311080, doi 10.1177/0300985810377183"},
+    {"technique": "ulnar rollover transposition", "dogs": 26,
+     "measured": "27 limbs: complications in 20, infection in 12, mechanical problems in 15, "
+                 "regrowth in 2",
+     "source": "Séguin 2017, PMID 28792618, doi 10.1111/vsu.12707"},
+    {"technique": "lateral translation of the paw", "dogs": 18,
+     "measured": "described and reported as a case series",
+     "source": "Séguin 2019, PMID 30467870, doi 10.1111/vsu.13141"},
+    {"technique": "the tumour's own bone, heat treated at 65 C and put back", "dogs": 13,
+     "measured": "survival 100% at 6 months, 50% at 12, 44% at 18, 22% at 24; regrowth 2 of 13, "
+                 "infection 4 of 13, implant failure 3 of 13; limb function good in 12 of 13",
+     "source": "Morello 2003, PMID 14648532, doi 10.1111/j.1532-950x.2003.00539.x"},
+)
+
+WHY_THE_BUNDLE_MATTERS = (
+    "The harm ledger charges one infection rate to one row. Across these six it runs from 4 of "
+    "13 to 5 of 8, and the bundled entry carries 78%. A programme that keeps the limb is "
+    "therefore priced on whichever reconstruction the row happened to be written from. The "
+    "eight-dog vascularised graft is the sharpest case: its mean survival of 29.3 months is the "
+    "longest figure in this line's whole record, and the row it sits inside reads 'survival like "
+    "amputation with chemotherapy'. Eight dogs, retrospective, a mean rather than a median, and "
+    "half of them still developed spread, so it is not a result to build on. It is a reason the "
+    "six cannot share one row.")
+
+# TWO. The infection in those rows is not only a cost. In THIS disease, in the limb-sparing
+# setting, it is a measured survival EFFECT, and the direction is the one nobody checks: an input
+# that runs against an option does not get questioned either.
+INFECTION_AT_THE_GRAFT = {
+    "what_was_measured": "47 dogs after limb-sparing surgery and platinum chemotherapy, 32 (68%) "
+                         "developed a wound infection; hazard ratio for death WITH infection "
+                         "0.446, dog weight 3.37 and the share of the radius involved 3.66",
+    "second_cohort": "21 dogs after radiation and a cortical allograft: median survival 5 months "
+                     "uninfected against 11 months infected (logrank p = 0.029), and ALL FOUR "
+                     "local failures were in dogs that did not develop an infection",
+    "the_authors_own_reading": "infection acted as an immunostimulant",
+    "the_negative_control_in_our_own_citations":
+        "17 dogs after amputation OR limb sparing with one carboplatin infusion: no survival "
+        "difference by postoperative infection (Simcock 2012, PMID 22916858, doi "
+        "10.2460/javma.241.5.608). Consistent rather than contradictory: that cohort is mostly "
+        "amputations, where there is no retained graft for an infection to persist at.",
+    "direction_rule_15": "OBSERVATIONAL within each cohort, so a dog has to live long enough for "
+                         "an infection to be diagnosed, and the dogs whose grafts become infected "
+                         "may differ in other ways. Both biases run TOWARDS the finding, so 0.446 "
+                         "is a CEILING on what a deliberate immune stimulus at the site could "
+                         "buy, not an effect size to credit.",
+    "what_it_bears_on": "this catalogue already holds the engineered descendants of this "
+                        "observation (a live bacterial vaccine, and a vaccine made from "
+                        "bacteria-infected tumour cells).",
+    "AND_IT_WAS_ALREADY_ON_THIS_BRANCH": "the second thing the mining pass got wrong about "
+        "itself. The finding is in bone.gates as INFECTION_IS_NOT_ONLY_A_COST, from the "
+        "RANDOMISED 20-dog limb-sparing trial (685 days against 289, p = 0.034, Liptak 2006, "
+        "PMID 16911152), which is better evidence than either cohort added here. The pass "
+        "reported it as missing because it searched the catalogue and the escape ledger and not "
+        "the whole package. What these two cohorts genuinely add is a second and third "
+        "independent replication, an effect size as a hazard ratio, and the negative control. "
+        "What they do not add is the finding.",
+    "sources": "Lascelles 2005, PMID 16252138, doi 10.1245/ASO.2005.01.011; Thrall 1990, PMID "
+               "2370184, doi 10.1016/0360-3016(90)90308-7.",
+}
+
+# THREE. An addition the pass first reported as missing WAS ALREADY HERE, under the name of the
+# thing rather than the name of the habit. The near-miss is recorded in the function below,
+# because it is the same defect the pass exists to catch.
 
 # Classes searched and found EMPTY for this disease in the dog. They stay in the universe as
 # classes with no member, which is different from being absent from it.
@@ -510,4 +616,54 @@ def headline() -> dict:
         "eligible_for_closure": len(eligible_candidates()),
         "with_a_negative_result_on_record": len(measured_negatives()),
         "scored": sum(1 for c in CANDIDATES if c.status != NOT_YET_SCORED),
+    }
+
+
+def what_a_second_reading_of_our_own_citations_found() -> dict:
+    """The mining pass, as a result rather than a note.
+
+    A source cited for one fact can carry an option nobody read out of it. This line's 150
+    citations were re-read for interventions; what came out is one bundled row covering six
+    operations, one measured effect that was being carried as a pure cost, and one more
+    controlled addition without benefit.
+    """
+    infection_rates = tuple(r["measured"] for r in RECONSTRUCTIONS if "infection" in r["measured"])
+    return {
+        "citations_re_read": 150,
+        "one_row_that_is_six_operations": {
+            "row": "limb-sparing surgery with an implant or graft",
+            "techniques": tuple(r["technique"] for r in RECONSTRUCTIONS),
+            "dogs_each": tuple(r["dogs"] for r in RECONSTRUCTIONS),
+            "infection_measured_separately_in": len(infection_rates),
+            "why_it_matters": WHY_THE_BUNDLE_MATTERS,
+        },
+        "a_cost_that_is_also_an_effect": INFECTION_AT_THE_GRAFT,
+        "what_the_pass_got_wrong_about_itself": {
+            "claimed": "that continuous low-dose chemotherapy after the platinum was missing from "
+                       "this catalogue, on the strength of a search for the word metronomic",
+            "actually": "it was already here, from the same paper, as 'daily low-dose "
+                        "cyclophosphamide after carboplatin', filed against three escapes",
+            "why_the_search_missed_it": "the catalogue names the thing and the paper names the "
+                                       "habit, so a search for the label found nothing while the "
+                                       "entry sat a few rows away. The mining pass hit the defect "
+                                       "it exists to catch: a search for a word rather than for "
+                                       "the thing the word means.",
+            "what_was_kept": "the figures the pass did add to that entry -- the 39-dog "
+                             "denominator, the dose, the meloxicam, and a median of 94 days on "
+                             "treatment before bladder inflammation stopped it in 58% of dogs, "
+                             "which says the regimen was barely given as well as being without "
+                             "effect",
+        },
+        "one_more_measured_negative": "radiation before limb-sparing surgery, 21 dogs, now filed "
+                                      "against spread before treatment and against harm",
+        "what_was_already_covered": (
+            "isolated perfusion of the limb, electric pulses with chemotherapy, light-activated "
+            "drugs and neutron capture were already recorded as searched and empty, and the "
+            "bone-seeking radioactive drug and the inhaled agents were already candidates, so "
+            "the pass did not add a class"),
+        "the_general_form": (
+            "re-read a citation for what it DID, not only for the number it was taken for. The "
+            "two defects this found are mirror images: a row that bundles six interventions "
+            "reports whichever one it was written from, and a quantity that runs against an "
+            "option gets no more scrutiny than one that favours it."),
     }

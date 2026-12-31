@@ -181,3 +181,38 @@ def test_findings_are_computed():
     assert f["measured_in_this_disease"] >= 6
     assert f["organs_charged"] >= 7
     assert all(f["gate_checks"].values())
+
+
+# ---- how a harm figure is carried --------------------------------------------------------------
+
+def test_every_harm_row_carries_an_exposure_unit_from_a_closed_set():
+    out = ha.every_harm_has_an_explicit_exposure_unit()
+    assert out["rows_with_no_unit"] == 0
+    assert set(out["units_in_use"]) <= set(ha.EXPOSURE_UNITS)
+    assert "favours a programme" in out["direction"]
+
+
+def test_a_row_with_an_invented_unit_fails_the_check(monkeypatch):
+    bad = ha.Harm("carboplatin, six doses, after amputation", ha.MARROW, 0.1,
+                 "per fortnight", 10, True, "made up", 1, "test row")
+    monkeypatch.setattr(ha, "HARMS", ha.HARMS + (bad,))
+    with pytest.raises(ha.UnknownName, match="exposure unit"):
+        ha.every_harm_has_an_explicit_exposure_unit()
+
+
+def test_no_measured_agent_also_carries_a_class_assumption():
+    out = ha.no_agent_with_its_own_measurement_carries_a_class_assumption()
+    assert out["clean"]
+    assert out["agents_carrying_both"] == ()
+    assert "not reachable" in out["latent_not_absent"]
+
+
+def test_the_class_assumption_check_would_catch_one(monkeypatch):
+    measured = next(x for x in ha.HARMS if x.dogs > 0)
+    classy = ha.Harm(measured.agent, measured.organ, 0.25,
+                    "per whole course as given in the trial", 0, False,
+                    "class at its maximum tolerated dose", 1, "class assumption")
+    monkeypatch.setattr(ha, "HARMS", ha.HARMS + (classy,))
+    out = ha.no_agent_with_its_own_measurement_carries_a_class_assumption()
+    assert not out["clean"]
+    assert measured.agent in out["agents_carrying_both"]

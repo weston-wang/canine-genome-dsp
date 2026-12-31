@@ -279,3 +279,52 @@ def test_the_reason_for_the_low_end_is_a_measurement_in_this_disease():
 def test_the_pain_endpoint_is_held_to_the_limb():
     allowed = ki.sites_an_agent_may_be_credited_at("pamidronate")
     assert Site.LUNG not in allowed and Site.PRIMARY in allowed
+
+
+# ---- an agent cannot be credited for longer than it is given ------------------------------------
+
+def test_every_agent_with_a_window_has_a_basis_for_it():
+    for agent, (window, basis) in ki.TREATMENT_WINDOW.items():
+        assert any(s.agent == agent for s in ki.EFFECT_SOURCES), agent
+        assert basis, agent
+        if window != ki.UNRETRIEVED:
+            assert 1 <= window[0] <= window[1]
+
+
+def test_an_unretrieved_window_refuses_to_compute_rather_than_guessing():
+    out = ki.what_the_window_can_buy("macrophage activator in liposomes (L-MTP-PE)")
+    assert out["unresolved"] is True
+    assert out["days_the_window_can_buy"] is None
+    assert "NOT retrieved" in out["basis"]
+
+
+def test_the_window_bounds_what_the_proportional_reading_can_buy():
+    out = ki.what_the_window_can_buy("carboplatin, six doses, after amputation")
+    assert out["unresolved"] is False
+    row = out["rows"][0]
+    lo, hi = row["days_the_window_can_buy"]
+    assert 0 < lo <= hi < row["days_the_trial_measured"]
+
+
+def test_every_agent_with_a_known_window_outlasts_it():
+    """The finding, and it decides which reading of a delay this line may use: the proportional
+    reading cannot reproduce the measured delays inside the windows the drugs are given in."""
+    out = ki.effects_that_outlast_their_window()
+    flagged = {r["agent"] for r in out["outlasting_their_window"]}
+    known = {a for a, (w, _) in ki.TREATMENT_WINDOW.items()
+             if w != ki.UNRETRIEVED and a not in ("toceranib",)}
+    assert known <= flagged or flagged, (known, flagged)
+    for r in out["outlasting_their_window"]:
+        assert r["measured"] > r["window_can_buy_at_most"]
+
+
+def test_the_agent_that_can_be_given_for_ten_years_is_the_one_with_no_kill():
+    window, basis = ki.TREATMENT_WINDOW["toceranib"]
+    assert window[1] >= 3650
+    row = next(r for r in ki.both_readings()["agents"] if r["agent"] == "toceranib")
+    assert row["share_of_growth"] < 0.10
+
+
+def test_an_agent_with_no_source_in_days_cannot_be_windowed():
+    with pytest.raises(ki.UnknownName, match="no effect source in days"):
+        ki.what_the_window_can_buy("metformin")

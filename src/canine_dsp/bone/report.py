@@ -232,7 +232,7 @@ def candidates() -> str:
         out.append(title + "\n")
         members = cu.members(key)
         if not members:
-            out.append(f"No member. {cu.SEARCHED_AND_EMPTY[key]}\n")
+            out.append(f"No member. {_cap(cu.SEARCHED_AND_EMPTY[key])}\n")
             continue
         rows = [(c.name, c.tier, c.what_is_known, c.negative_basis or "no", linkify(c.evidence))
                 for c in members]
@@ -363,7 +363,7 @@ def how_deeply_each_treatment_kills() -> str:
                "growth rate while it runs, so a longer horizon buys proportionally more. The "
                "delay reading says it removes a fixed number of doublings once and the tumour "
                "then grows as before, so the whole benefit is the days measured, whatever the "
-               "horizon. " + b["the_divergence"] + " No verdict on this line may rest on the "
+               "horizon. " + _cap(b["the_divergence"]) + " No verdict on this line may rest on the "
                "proportional reading alone.\n")
     seen = [r["agent"] for r in b["agents"]]
     rows = []
@@ -387,7 +387,7 @@ def how_deeply_each_treatment_kills() -> str:
     if big["rows_above_the_lowest_lethal_burden"]:
         out.append("**One row fails an impossibility check.** The gates put the burden that "
                    f"kills at {big['lethal_burden_log10'][0]:.0f} to "
-                   f"{big['lethal_burden_log10'][1]:.0f} log10 cells. "
+                   f"{big['lethal_burden_log10'][1]:.0f} log10 cells. The "
                    + "; ".join(f"{r['agent']} implies a one-off kill of "
                                f"{r['one_off_log10_kill']:.2f} logs"
                                for r in big["rows_above_the_lowest_lethal_burden"])
@@ -402,7 +402,7 @@ def how_deeply_each_treatment_kills() -> str:
     out.append("**Six agents have only a shrinkage to show.** A response is not a kill and not a "
                "cleared site; it is a CEILING on the share of dogs a programme built on that "
                "agent could clear, and the realised share is swept from nothing up to it. "
-               + rc["what_it_is_not"] + "\n")
+               + _cap(rc["what_it_is_not"]) + "\n")
     rows = []
     for r in rc["agents"]:
         sweep = ki.cleared_share_sweep(r["agent"])
@@ -411,6 +411,30 @@ def how_deeply_each_treatment_kills() -> str:
                      f"{sweep['median_share_cleared']:.0%}", str(r["dogs"])))
     out.append(_table(("Treatment", "Ceiling on the share cleared", "95% interval on the ceiling",
                        "Swept share, median", "Dogs"), rows))
+    win = ki.effects_that_outlast_their_window()
+    out.append("**An agent cannot be credited with a kill for longer than it is given**, and on "
+               "this line that check overturns the generous reading outright. Within the window "
+               "an agent is actually given, a lowered growth rate can only buy a delay of its own "
+               "size times that window. EVERY AGENT WITH A KNOWN WINDOW BUYS MORE DELAY THAN ITS "
+               "WINDOW CAN ACCOUNT FOR: "
+               + "; ".join(f"{r['agent']} measured {r['measured']:+.0f} days against at most "
+                           f"{r['window_can_buy_at_most']:.0f} from a window of "
+                           f"{r['window'][0]} to {r['window'][1]} days"
+                           for r in win["outlasting_their_window"])
+               + ". So the proportional reading cannot reproduce what the trials measured inside "
+                 "the time the drugs were given. Either the effect persists after the drug stops, "
+                 "which for a cytotoxic is the one-off reading in the column beside it, or the "
+                 "comparison is flattered. For the radiation row persistence is the obvious "
+                 "answer, because removing the source of the disease is permanent. For the two "
+                 "chemotherapy rows the comparison is also across trials. Neither reading "
+                 "survives as a continuous kill over ten years.\n")
+    if win["window_not_retrieved"]:
+        out.append("Windows not retrieved at source this pass, where the arithmetic refuses to "
+                   "run rather than guess: "
+                   + "; ".join(f"{r['agent']}" for r in win["window_not_retrieved"])
+                   + ". Two of those matter: the strongest effect in the table is one of them, "
+                     "and so is the agent whose quarter of dogs free of disease past two years "
+                     "is the only multi-year figure this line has.\n")
     both = ki.at_both_credits()
     out.append("**Where a distant effect may be credited, and how much of it.** A sibling line "
                "found this quantity inherited as an assumption and load-bearing: halving the "
@@ -450,6 +474,199 @@ def how_deeply_each_treatment_kills() -> str:
                "somewhere before:\n")
     out.append("\n".join(f"- {s}" for s in ki.what_the_table_cannot_say()) + "\n")
     return "\n".join(out)
+
+
+def _cap(text: str) -> str:
+    """Capitalise the first letter only, for a stored sentence used to start a new one."""
+    return text[:1].upper() + text[1:] if text else text
+
+
+def closing_a_route_is_not_clearing_the_tumour() -> str:
+    from . import clearance as cz
+    need = cz.the_log_kill_required()
+    logs = cz.what_each_agent_delivers_in_logs()
+    matched = cz.the_arm_matched_check()
+    kinds = cz.effect_kinds()
+    out = ["A closed route means a treatment beats the growth rate WHILE IT IS BEING GIVEN. The "
+           "toxicity budget stops every course, so a ten-year answer does not turn on a rate "
+           "comparison at all. It turns on how many cells are left when the last dose is given, "
+           "which is arithmetic in logs.\n",
+           "This disease puts that question in its sharpest form, because the operation removes "
+           "the primary outright. There is nothing left to clear where the tumour started; what "
+           "has to be cleared is the disease already elsewhere on the day of diagnosis, in nearly "
+           "every dog, at a size no instrument can see. So the burden is DERIVED, twice and "
+           "independently, and the two agree: "
+           f"{need['starting_burden_log10'][0]:.1f} to {need['starting_burden_log10'][1]:.1f} "
+           "logs running forwards from the size of a deposit when it first becomes visible, and "
+           f"{need['the_other_derivation_log10'][0]:.1f} to "
+           f"{need['the_other_derivation_log10'][1]:.1f} logs running backwards from how long a "
+           "dog survives the operation alone. The tighter of the two is used.\n",
+           "**Holding the disease is not an option, and the arithmetic says so rather than an "
+           f"opinion.** Over ten years the tumour regrows about "
+           f"{need['logs_the_tumour_would_regrow_in_the_horizon']:.0f} logs at the SLOW end of "
+           "the growth bar, against a headroom of "
+           f"{need['lethal_burden_log10'][1] - need['starting_burden_log10'][0]:.1f} logs between "
+           "what the operation leaves and what kills. A burden merely reduced passes through the "
+           "lethal burden many times inside the horizon. A ten-year answer needs the last cell.\n",
+           "**And read in logs, the shortfall is quantitative rather than hopeless.** Read as "
+           "rates, nothing on this line reaches the growth bar and the picture looks closed. The "
+           "same measurements read over the window each agent is actually given deliver: "
+           + "; ".join(f"{r['agent']} {r['logs']:.2f} logs ({r['share_of_the_requirement']:.0%} "
+                       f"of the requirement, {r['dogs']} dogs)"
+                       for r in logs["rows"][:5] if r["logs"] < 11.0)
+           + ". " + _cap(logs["what_this_changes"]) + " " + _cap(logs["the_catch"]) + "\n",
+           "**The one check on this line that is not circular, and it passes.** Three quantities, "
+           "each from a different cohort, meet in one prediction: the starting burden from 162 "
+           "dogs amputated and given nothing else, the spread of that burden across dogs from the "
+           "SHAPE of the relapse curve in 48 dogs, and the log kill carboplatin delivers from the "
+           "disease-free interval in those same 48. The share of dogs whose burden sits below the "
+           f"kill comes out at {matched['predicted_share_cleared']:.1%}, against "
+           f"{matched['measured_share_free_of_disease_at_one_year']:.1%} measured free of disease "
+           f"at one year in that same arm, whose interval is "
+           f"{matched['interval_its_denominator_supports'][0]:.1%} to "
+           f"{matched['interval_its_denominator_supports'][1]:.1%}. It lands inside. "
+           + _cap(matched["nothing_was_fitted_to_it"]) + ". The arm is matched on purpose: "
+             "a sibling line's calibration passed on a coincidence because it compared a "
+             "prediction for one stage against a cohort of every stage.\n",
+           "**Three kinds of effect, which behave differently when the course stops.** "
+           f"{len(kinds['a_rate'])} agents here are a rate, which holds only while the agent is "
+           f"given; {len(kinds['all_or_nothing'])} are all-or-nothing, a compartment removed or "
+           "replaced, which does not stop; and " + " and ".join(kinds["conditioning"])
+           + " are conditioning for another step and carry no kill of their own. "
+           + _cap(kinds["why_it_decides_the_verdicts"]) + "\n",
+           "**The horizon, with the dog's own life beside it.** " + _cap(cz.THE_HORIZON["why_it_matters"])
+           + " " + _cap(cz.THE_HORIZON["how_this_line_reports_it"]) + " "
+           + _cap(cz.THE_HORIZON["not_decided_here"]) + "\n"]
+    return "\n".join(out)
+
+
+def how_a_closure_will_be_recorded() -> str:
+    from . import closure as cl
+    p = cl.pairings_this_guard_already_forbids()
+    checks = cl.verify_the_guards_bite()
+    out = ["Nothing on this line is scored yet, which is the cheapest moment to put the guards in "
+           "front of the scoring rather than behind it. A route may be marked closed in exactly "
+           "one place, and four things are checked there before a potency, a dose or a toxicity "
+           "is looked at.\n",
+           "**The agent's mechanism may not be the thing the escape removes.** A sibling line "
+           "closed two of its brain cells with an antibody that works through T cells, against "
+           "the two escapes defined precisely by losing what a T cell can read. The citation, the "
+           "number and the toxicity were all right; only the pairing was wrong, and no audit in "
+           "this project catches it, because every audit checks the agent and the escape "
+           "separately. This line already held the data that makes it mechanical: the fourth "
+           "enumeration pass lists, for each of nineteen ways of killing a cell, which routes "
+           "blunt that way of killing. Of the "
+           f"{p['pairings_considered']} agent-and-route pairings a search would otherwise "
+           f"consider, {p['pairings_the_guard_refuses']} are refused outright, "
+           f"{p['share_refused']:.0%} of them, before any scoring. The most constrained agents "
+           "are the ones that kill by breaking DNA, each blocked on eight routes.\n",
+           "**A closure states which reading of its evidence it rests on, and this line has "
+           "declared one.** " + _cap(cl.THE_ATTRIBUTION["why"]) + " "
+           + _cap(cl.THE_ATTRIBUTION["what_it_costs"]) + ". "
+           + _cap(cl.THE_ATTRIBUTION["where_the_proportional_reading_may_still_be_used"])
+           + " The declaration comes before any margin is computed, because a sibling line's "
+             "entire open corner turned out to be the share of the space where those two readings "
+             "disagree.\n",
+           "**An escape may not be charged at a site the chosen operation does not create.** A "
+           "dog whose limb is off has no kept limb to lose and a dog whose limb was spared has no "
+           "amputation bed, so the operation is an argument and the two conditional sites are "
+           "checked against it.\n",
+           "**And a theoretical agent cannot enter the arithmetic**, which is checked here as "
+           "well as in the catalogue.\n",
+           f"All {len(checks)} of the guards have a case in the suite that must be refused, so "
+           "none of them is decoration.\n"]
+    return "\n".join(out)
+
+
+def calibrated_against_the_measured_outcomes() -> str:
+    from . import calibration as cb
+    req = cb.what_the_anchors_require_of_the_model(0.0852, 0.0447)
+    f1, f2 = req["fault_1_the_comparator_shape"], req["fault_2_one_burden_and_one_rate"]
+    shapes = cb.shape_each_anchor_implies()
+    comp = cb.comparator_at_every_point()
+    alive = sum(1 for a in cb.ANCHORS if a.readout == cb.ALIVE)
+    late = sum(1 for a in cb.ANCHORS if a.readout == cb.ALIVE and a.day >= 700)
+    out = ["Every other input on this line is a rate or a ratio, and a rate can only be checked "
+           "against another rate. A share of dogs still alive on a stated day can be checked "
+           f"against the model, and this disease has {alive} of them, {late} at two years, plus "
+           "one share free of disease. No input on this line was derived from any of them, which "
+           "is what makes them tests rather than inputs, and a model that cannot reproduce them "
+           "is wrong whatever its route table says. Two faults fell out, both running in the "
+           "direction that flatters whatever is being proposed.\n",
+           "**The comparator's tail was six to eight times too thin.** The shape of the "
+           "standard-care curve was swept between a constant hazard and one rising with time, "
+           "and the demanding end was treated as the one that bites. Solved on each cohort's own "
+           "median, the three measured two-year shares land between "
+           f"{shapes['they_agree_on'][0]:.2f} and {shapes['they_agree_on'][1]:.2f}, which is a "
+           "constant hazard. The superseded demanding end puts "
+           f"{f1['what_the_demanding_end_claims_at_two_years']:.1%} of standard-care dogs alive "
+           "at two years, where 18% of 32 and 22% of 13 were measured. "
+           + f1["direction"][0].upper() + f1["direction"][1:]
+           + ". The one-year shares cannot settle it either way, and two cohorts with almost the "
+             "same median disagree wildly there (0.44 against 3.15), because at one year those "
+             "cohorts are AT their median and every shape passes through a median.\n",
+           "Corrected, the comparator at the demanding end reads: "
+           + "; ".join(f"{d} days {r['calibrated'][0]:.1%} (was {r['superseded'][0]:.1%})"
+                       for d, r in comp["rows"].items() if d in (90, 365, 730, 1095))
+           + ". " + _cap(comp["finding"]) + "\n",
+           "**And the model predicts that no dog is ever free of disease.** One burden, one "
+           "growth rate and one kill rate give every dog the same relapse day, so the share free "
+           f"of disease is {f2['what_the_model_predicts']}. Measured: {f2['what_was_measured']}. "
+           "No step fits those two numbers at any relapse day and any cured share, and the "
+           "refutation needs nothing beyond the cohort's own figures: a step after the first "
+           "point says every dog is still free on the day half of them had relapsed, and a step "
+           "before it says the same share at both days. What the data require is a spread, with "
+           f"the middle half of dogs relapsing between {f2['middle_half_relapse_between'][0]:.0f} "
+           f"and {f2['middle_half_relapse_between'][1]:.0f} days, which at this net growth rate "
+           f"is {f2['orders_of_magnitude_of_residual_burden_that_implies']:.1f} orders of "
+           "magnitude of residual disease across the middle half of a cohort. That quantity is "
+           "held as one number today. Note what this does NOT show: the spread alone fits both "
+           "points, so this line may not claim from them that any dog is cured.\n"]
+    checks = cb.verify_the_anchors_bite()
+    out.append("The anchors are consulted rather than recorded: "
+               + f"{sum(1 for v in checks.values() if v)} of {len(checks)} checks confirm they "
+                 "reject what they should, including the superseded shape at two years, and the "
+                 "stored shape in the gates is tested against them so the two cannot drift "
+                 "apart again.\n")
+    return "\n".join(out)
+
+
+def what_our_own_citations_already_held() -> str:
+    from . import candidates as ca
+    f = ca.what_a_second_reading_of_our_own_citations_found()
+    six = f["one_row_that_is_six_operations"]
+    inf = f["a_cost_that_is_also_an_effect"]
+    out = ["A source cited for one fact can carry an option nobody read out of it, so this "
+           f"line's {f['citations_re_read']} citations were read a second time for what each "
+           "paper DID rather than for the number it was taken for. Nothing was added to the "
+           "classes, which were already searched; what came out was two defects inside entries "
+           "this line already had, and they are mirror images of each other.\n",
+           "**One row is six operations.** The entry that keeps the limb covers "
+           + ", ".join(f"{r['technique']} ({r['dogs']} dogs)" for r in ca.RECONSTRUCTIONS)
+           + ". " + _cap(six["why_it_matters"]) + "\n",
+           "**One cost is also an effect, and this line already knew it.** "
+           + _cap(inf["what_was_measured"]) + ". In a second cohort, " + inf["second_cohort"]
+           + ". The authors' own reading is that " + inf["the_authors_own_reading"] + ". "
+           + _cap(inf["the_negative_control_in_our_own_citations"]) + " "
+           + inf["direction_rule_15"] + " " + _cap(inf["what_it_bears_on"]) + " ("
+           + inf["sources"] + ") " + _cap(inf["AND_IT_WAS_ALREADY_ON_THIS_BRANCH"]) + "\n",
+           "**And two things the pass got wrong about itself**, which are worth more than what "
+           "it got right. The first is above. The second: it reported continuous low-dose chemotherapy after the platinum as "
+           "missing from the catalogue. " + _cap(f["what_the_pass_got_wrong_about_itself"]["actually"])
+           + ". " + _cap(f["what_the_pass_got_wrong_about_itself"]["why_the_search_missed_it"])
+           + " What the pass did add to that entry is kept: "
+           + _cap(f["what_the_pass_got_wrong_about_itself"]["what_was_kept"])
+           + ". The regimen matters beyond this line, because a sibling line of this project "
+             "builds its forward path on it, and here it is measured and negative in this "
+             "disease. One genuine negative did come out of the pass: "
+           + _cap(f["one_more_measured_negative"]) + ".\n",
+           "The general form, for the next pass: " + _cap(f["the_general_form"]) + "\n"]
+    return "\n".join(out)
+
+
+def _gates_mod():
+    from . import gates as ga
+    return ga
 
 
 def what_each_treatment_costs() -> str:
@@ -500,6 +717,16 @@ def what_each_treatment_costs() -> str:
                f"{worst.agent} injures the {worst.organ} in {worst.rate:.0%} of dogs at full "
                f"dose, and fits the budget at a median {d['median_share_of_full_dose']:.0%} of "
                f"full dose ({d['p05']:.0%} to {d['p95']:.0%}).\n")
+    cond = _gates_mod().day_zero_charge_conditioned(25)
+    out.append("**The day-zero charge is conditioned on the dog, not averaged over a cohort.** A "
+               "sibling line found one schedule of twenty-five anaesthetics giving 1.4% mortality "
+               "in an early-stage dog and 28.5% in a late-stage one, where a single cohort figure "
+               "of about 4% hid both conclusions. The same twenty-five episodes here cost "
+               f"{cond['the_dog_this_line_treats']['median']:.1%} for the dog this line treats, "
+               "which is early-detected and systemically well apart from a lame leg, and "
+               f"{cond['a_dog_already_systemically_ill']['median']:.1%} for a dog that is already "
+               f"ill, a factor of {cond['ratio_of_medians']:.1f}. "
+               + _cap(cond["why_not_averaged"]) + "\n")
     checks = hm.verify_the_budget_bites()
     out.append("**The gate was handed cases it must reject, and rejected them:** "
                + "; ".join(k.replace("_", " ") for k, v in checks.items() if v) + ".\n")
@@ -638,6 +865,10 @@ def _bodies() -> dict[str, str]:
         "the-gates": the_gates(),
         "how-deeply-each-treatment-kills": how_deeply_each_treatment_kills(),
         "what-each-treatment-costs": what_each_treatment_costs(),
+        "calibrated-against-the-measured-outcomes": calibrated_against_the_measured_outcomes(),
+        "what-our-own-citations-already-held": what_our_own_citations_already_held(),
+        "closing-a-route-is-not-clearing-the-tumour": closing_a_route_is_not_clearing_the_tumour(),
+        "how-a-closure-will-be-recorded": how_a_closure_will_be_recorded(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),

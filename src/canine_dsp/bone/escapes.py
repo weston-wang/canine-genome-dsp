@@ -831,6 +831,8 @@ WHAT_EACH_NEGATIVE_TEACHES: dict[str, tuple[str, ...]] = {
     "dog adenovirus built to multiply in bone-forming cells": ("target_missing",
                                                                "spread_before_treatment"),
     "pamidronate": ("bone_shelter",),
+    "radiation before limb-sparing surgery": ("spread_before_treatment",
+                                              "harm_from_drugs_and_radiation"),
 }
 
 

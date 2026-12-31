@@ -48,6 +48,17 @@ class UnknownName(KeyError):
 
 MACHINERY: tuple[tuple[str, str, str], ...] = (
     # (component of the reference, status here, where it lives or why it waits)
+    ("measured outcomes held as TESTS the model must pass, each read as the interval its own "
+     "denominator supports", NEW,
+     "bone.calibration: ten measured survival shares across five arms, arm-matched, which "
+     "identified the comparator's shape and refuted the single-burden model outright"),
+    ("the log-kill arithmetic that a stopped course forces, against a derived starting burden",
+     NEW,
+     "bone.clearance: closing a route is not clearing the tumour. The burden is derived twice "
+     "and the two agree, and the arm-matched prediction lands inside the measured interval"),
+    ("one place a route may be marked closed, with the guards in front of the scoring", NEW,
+     "bone.closure: the agent's mechanism may not be what the escape removes (111 of 525 "
+     "pairings refused), the reading is declared, and the operation decides which sites exist"),
     ("one compartment per row in the site table", PORTED, "bone.sites.Site, 37 rows"),
     ("marks cover every row exactly once, so an absent row cannot read as closed", ADAPTED,
      "bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on "

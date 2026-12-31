@@ -55,7 +55,7 @@ Computed from the package. **Verdict: NOT CLOSED: nothing has been scored yet.**
 - Site table: 37 rows. 30 occupied and not yet scored, 2 not shown occupied, 1 not applicable, 4 out of scope, 0 closed.
 - Escape ledger: 38 entries. 25 cell routes, 2 new-tumour entries, 11 death modes.
 - Route-by-site grid: 575 cells, 0 closed, 575 not yet scored.
-- Treatment candidates: 55 in 20 classes (41 exist today, 12 near-future, 2 theoretical and therefore never counted). 10 already carry a negative result. 0 scored.
+- Treatment candidates: 57 in 20 classes (42 exist today, 13 near-future, 2 theoretical and therefore never counted). 11 already carry a negative result. 0 scored.
 - Numbers carried over from another disease line: 0.
 <!-- summary:end -->
 
@@ -176,12 +176,15 @@ cohort. They are not the donor's, and they are not inherited here either. They a
 re-read at origin, like any other.
 
 <!-- inheritance:begin -->
-Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 9 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
+Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 12 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
 
-14 ported, 8 adapted, 3 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
+14 ported, 8 adapted, 6 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
 
 | Component of the reference method | Status here | Where it lives, or why it waits |
 | --- | --- | --- |
+| measured outcomes held as TESTS the model must pass, each read as the interval its own denominator supports | new on this line | bone.calibration: ten measured survival shares across five arms, arm-matched, which identified the comparator's shape and refuted the single-burden model outright |
+| the log-kill arithmetic that a stopped course forces, against a derived starting burden | new on this line | bone.clearance: closing a route is not clearing the tumour. The burden is derived twice and the two agree, and the arm-matched prediction lands inside the measured interval |
+| one place a route may be marked closed, with the guards in front of the scoring | new on this line | bone.closure: the agent's mechanism may not be what the escape removes (111 of 525 pairings refused), the reading is declared, and the operation decides which sites exist |
 | one compartment per row in the site table | ported | bone.sites.Site, 37 rows |
 | marks cover every row exactly once, so an absent row cannot read as closed | adapted | bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on the row and in MARK_SETS, and the two are compared |
 | OUT OF SCOPE as its own mark, separate from N/A | ported | bone.sites, four rows |
@@ -355,7 +358,7 @@ Five passes that do not depend on each other. Each has a guard in the code that 
 
 **Pass 2, by where the disease was found.** Each of the 30 occupied sites is reached by between 18 and 20 cell routes; none is reached by none.
 
-**Pass 3, by what each failed trial teaches.** 10 negative results on record, each pointing at the escape it is evidence for:
+**Pass 3, by what each failed trial teaches.** 11 negative results on record, each pointing at the escape it is evidence for:
 
 | Treatment that did not work | Escape it points at |
 | --- | --- |
@@ -369,6 +372,7 @@ Five passes that do not depend on each other. Each has a guard in the code that 
 | inhaled interleukin-15, added to amputation and chemotherapy | R22 Surgery and chemotherapy blunt the immune attack; R14 No immune cells inside the tumour; R17 The tumour does not give the natural killer cell its trigger |
 | dog adenovirus built to multiply in bone-forming cells | R12 The target is missing on some of the cells; R1 It has already spread when the limb is treated |
 | pamidronate | R7 Deposits in bone outlast deposits in lung |
+| radiation before limb-sparing surgery | R1 It has already spread when the limb is treated; D9 Harm from the drugs and the radiation |
 
 **Looked at and not given an entry of their own:**
 
@@ -966,13 +970,13 @@ Harms of keeping the limb that are not deaths:
 
 | Day | Share of dogs alive under standard care |
 | --- | --- |
-| 30 | 92.9% to 99.4% |
-| 90 | 80.2% to 94.7% |
-| 180 | 64.2% to 80.4% |
-| 365 | 31.3% to 45.5% |
-| 730 | 1.0% to 20.7% |
-| 1095 | 0.0% to 9.4% |
-| 3650 | 0.0% to 0.0% |
+| 30 | 91.7% to 95.6% |
+| 90 | 78.7% to 85.2% |
+| 180 | 63.3% to 70.0% |
+| 365 | 39.4% to 45.8% |
+| 730 | 12.6% to 22.6% |
+| 1095 | 3.7% to 11.4% |
+| 3650 | 0.0% to 0.1% |
 
 | Arm | Median survival, days | Dogs | Source |
 | --- | --- | --- | --- |
@@ -981,7 +985,7 @@ Harms of keeping the limb that are not deaths:
 | amputation and chemotherapy, pooled | 284 | 470 | 470 dogs across protocols: relapse 291 days, death 284; no protocol beat another (Selmic 2014, [PMID 24512451](https://pubmed.ncbi.nlm.nih.gov/24512451/), [doi 10.1111/jvim.12313](<https://doi.org/10.1111/jvim.12313>)). |
 | amputation and cisplatin, single centre | 321 | 48 | 48 dogs: relapse 257 days, death 321 (Bergman 1996, [PMID 8683484](https://pubmed.ncbi.nlm.nih.gov/8683484/), [doi 10.1111/j.1939-1676.1996.tb02031.x](<https://doi.org/10.1111/j.1939-1676.1996.tb02031.x>)). |
 
-The ten-year figure is the point of the whole line: under standard care it is effectively zero, at most 0.04% on the most generous of the four curves and 9.4% even at three years.
+The ten-year figure is the point of the whole line: under standard care it is effectively zero, at most 0.13% on the most generous of the four curves and 11.4% even at three years.
 
 **Each gate was handed a case it must reject, and rejected it:** a programme ahead only at the end is rejected; a programme ahead at every point passes; ten procedures cost more than one; the growth bar responds to its dominant input.
 <!-- the-gates:end -->
@@ -1009,7 +1013,7 @@ Every figure here is DERIVED from a published outcome and this line's own growth
 
 **Not one agent on record reaches the growth rate.** The strongest is 65% of it. That is the central quantitative fact of this line and it falls out of measured medians: every treatment that has been tried in this disease slows the tumour and none of them, alone, shrinks it. A programme therefore has to add effects, and the table above contains the measurement that says adding is not safe to assume.
 
-**One row fails an impossibility check.** The gates put the burden that kills at 11 to 12 log10 cells. peptide vaccine made from bacteria-infected tumour cells implies a one-off kill of 12.69 logs, which is more cells than the dog ever had, so the comparison is not measuring the treatment alone. Where the endpoint is tumour-specific survival, dogs that died of something else are set aside from the treated arm and not from the control, which inflates the ratio without anyone writing a wrong number.
+**One row fails an impossibility check.** The gates put the burden that kills at 11 to 12 log10 cells. The peptide vaccine made from bacteria-infected tumour cells implies a one-off kill of 12.69 logs, which is more cells than the dog ever had, so the comparison is not measuring the treatment alone. Where the endpoint is tumour-specific survival, dogs that died of something else are set aside from the treated arm and not from the control, which inflates the ratio without anyone writing a wrong number.
 
 **Three readouts count dogs free of disease rather than dogs alive**, and for a ten-year question they are the only rows that speak to it:
 
@@ -1019,7 +1023,7 @@ Every figure here is DERIVED from a published outcome and this line's own growth
 | vaccine from the dog's own tumour, then its own activated T cells, then interleukin-2 | 20% | 25 | 5 dogs alive past 730 days, given WITHOUT chemotherapy after amputation. Time to relapse 213 days and survival 415 days in the same cohort. |
 | virus carrying interferon, by vein before surgery | 35% | 21 | about 35% long-term survivors, a larger share than in two comparison groups. The weakest of the three, because the share is reported without the denominator this table needs and 21 is this line's reading of the cohort size. |
 
-**Six agents have only a shrinkage to show.** A response is not a kill and not a cleared site; it is a CEILING on the share of dogs a programme built on that agent could clear, and the realised share is swept from nothing up to it. a depth of kill, and not a share of dogs cleared either. It is the largest share that could be cleared IF every dog that responded went on to be cleared, which is the assumption that put a sibling line five and a half times too deep.
+**Six agents have only a shrinkage to show.** A response is not a kill and not a cleared site; it is a CEILING on the share of dogs a programme built on that agent could clear, and the realised share is swept from nothing up to it. A depth of kill, and not a share of dogs cleared either. It is the largest share that could be cleared IF every dog that responded went on to be cleared, which is the assumption that put a sibling line five and a half times too deep.
 
 | Treatment | Ceiling on the share cleared | 95% interval on the ceiling | Swept share, median | Dogs |
 | --- | --- | --- | --- | --- |
@@ -1029,6 +1033,10 @@ Every figure here is DERIVED from a published outcome and this line's own growth
 | ifosfamide for visible spread | 12% | 3% to 34% | 7% | 17 |
 | inhaled doxorubicin or paclitaxel | 22% | 9% to 45% | 11% | 18 |
 | microwave heating of the primary | 55% | 19% to 81% | 21% | 6 |
+
+**An agent cannot be credited with a kill for longer than it is given**, and on this line that check overturns the generous reading outright. Within the window an agent is actually given, a lowered growth rate can only buy a delay of its own size times that window. EVERY AGENT WITH A KNOWN WINDOW BUYS MORE DELAY THAN ITS WINDOW CAN ACCOUNT FOR: carboplatin, six doses, after amputation measured +148 days against at most 66 from a window of 105 to 126 days; cisplatin, four doses, after amputation measured +164 days against at most 46 from a window of 63 to 84 days; focused radiation to the primary instead of surgery measured +203 days against at most 12 from a window of 1 to 21 days. So the proportional reading cannot reproduce what the trials measured inside the time the drugs were given. Either the effect persists after the drug stops, which for a cytotoxic is the one-off reading in the column beside it, or the comparison is flattered. For the radiation row persistence is the obvious answer, because removing the source of the disease is permanent. For the two chemotherapy rows the comparison is also across trials. Neither reading survives as a continuous kill over ten years.
+
+Windows not retrieved at source this pass, where the arithmetic refuses to run rather than guess: auranofin added to standard care; macrophage activator in liposomes (L-MTP-PE); pamidronate; peptide vaccine made from bacteria-infected tumour cells; sirolimus added to standard care. Two of those matter: the strongest effect in the table is one of them, and so is the agent whose quarter of dogs free of disease past two years is the only multi-year figure this line has.
 
 **Where a distant effect may be credited, and how much of it.** A sibling line found this quantity inherited as an assumption and load-bearing: halving the credit it gave distant sites took its verdict from 344 cells closed and 30 open to 166 and 208, with every distant site falling to zero. The diagnosis worth keeping is that distant credit has two halves which were treated alike -- whether the drug GETS there, which is measured, and whether a cell there DIES as readily, which is not.
 
@@ -1099,8 +1107,72 @@ Charged to the ORGAN INJURED and counted over the whole course. 12 harms across 
 
 **A reduced dose gets a derived rate, never a flat one.** A flat prior over an unmeasured side-effect rate is generous rather than neutral: it puts as much weight on the same rate at a quarter dose as on no events at all. The rate at a fraction of the dose comes from a dose-response through the measured full-dose rate, with only the steepness swept, between 0.5 and 2.0 standard deviations per halving and graded a stated prior. Worked on the worst row in the table: daily low-dose cyclophosphamide after carboplatin injures the bladder in 58% of dogs at full dose, and fits the budget at a median 70% of full dose (46% to 79%).
 
+**The day-zero charge is conditioned on the dog, not averaged over a cohort.** A sibling line found one schedule of twenty-five anaesthetics giving 1.4% mortality in an early-stage dog and 28.5% in a late-stage one, where a single cohort figure of about 4% hid both conclusions. The same twenty-five episodes here cost 4.2% for the dog this line treats, which is early-detected and systemically well apart from a lame leg, and 29.5% for a dog that is already ill, a factor of 7.1. The two are different dogs, not two draws from one population. The case under analysis is an early-detected dog, well apart from a lame leg, so the healthy bracket is the condition and the ill bracket is shown beside it. A cohort average would be a statement about neither.
+
 **The gate was handed cases it must reject, and rejected them:** the worst single agent fails; two agents on one organ compound; a course rate cannot be compounded; radiation costs more than one anaesthetic; a lower dose lowers the rate.
 <!-- what-each-treatment-costs:end -->
+
+### Calibrated against the measured outcomes, which are tests and not inputs
+
+<!-- calibrated-against-the-measured-outcomes:begin -->
+Every other input on this line is a rate or a ratio, and a rate can only be checked against another rate. A share of dogs still alive on a stated day can be checked against the model, and this disease has 10 of them, 5 at two years, plus one share free of disease. No input on this line was derived from any of them, which is what makes them tests rather than inputs, and a model that cannot reproduce them is wrong whatever its route table says. Two faults fell out, both running in the direction that flatters whatever is being proposed.
+
+**The comparator's tail was six to eight times too thin.** The shape of the standard-care curve was swept between a constant hazard and one rising with time, and the demanding end was treated as the one that bites. Solved on each cohort's own median, the three measured two-year shares land between 0.74 and 1.10, which is a constant hazard. The superseded demanding end puts 2.8% of standard-care dogs alive at two years, where 18% of 32 and 22% of 13 were measured. The swept range is wrong at the end a durability question is read from, and wrong in the direction that flatters a programme, because a comparator with almost nobody alive at two years is easy to beat. The one-year shares cannot settle it either way, and two cohorts with almost the same median disagree wildly there (0.44 against 3.15), because at one year those cohorts are AT their median and every shape passes through a median.
+
+Corrected, the comparator at the demanding end reads: 90 days 78.7% (was 80.2%); 365 days 39.4% (was 31.3%); 730 days 12.6% (was 1.0%); 1095 days 3.7% (was 0.0%). The correction barely moves the first three months and transforms the tail. At two years the demanding end of the comparator goes from under 3% alive to about 14%, and at three years from effectively nobody to a few per cent, so a programme is now judged against a standard arm that still has dogs alive where the old sweep said it had none.
+
+**And the model predicts that no dog is ever free of disease.** One burden, one growth rate and one kill rate give every dog the same relapse day, so the share free of disease is 1 before day 313 and 0 after it. Measured: half free of disease at 257 days, 31.2% at 365, in 48 dogs. No step fits those two numbers at any relapse day and any cured share, and the refutation needs nothing beyond the cohort's own figures: a step after the first point says every dog is still free on the day half of them had relapsed, and a step before it says the same share at both days. What the data require is a spread, with the middle half of dogs relapsing between 142 and 411 days, which at this net growth rate is 4.7 orders of magnitude of residual disease across the middle half of a cohort. That quantity is held as one number today. Note what this does NOT show: the spread alone fits both points, so this line may not claim from them that any dog is cured.
+
+The anchors are consulted rather than recorded: 8 of 8 checks confirm they reject what they should, including the superseded shape at two years, and the stored shape in the gates is tested against them so the two cannot drift apart again.
+<!-- calibrated-against-the-measured-outcomes:end -->
+
+### What this line's own citations already held
+
+<!-- what-our-own-citations-already-held:begin -->
+A source cited for one fact can carry an option nobody read out of it, so this line's 150 citations were read a second time for what each paper DID rather than for the number it was taken for. Nothing was added to the classes, which were already searched; what came out was two defects inside entries this line already had, and they are mirror images of each other.
+
+**One row is six operations.** The entry that keeps the limb covers cortical bone allograft (10 dogs), metal endoprosthesis, two generations (45 dogs), vascularised or roll-in ulnar bone graft (8 dogs), ulnar rollover transposition (26 dogs), lateral translation of the paw (18 dogs), the tumour's own bone, heat treated at 65 C and put back (13 dogs). The harm ledger charges one infection rate to one row. Across these six it runs from 4 of 13 to 5 of 8, and the bundled entry carries 78%. A programme that keeps the limb is therefore priced on whichever reconstruction the row happened to be written from. The eight-dog vascularised graft is the sharpest case: its mean survival of 29.3 months is the longest figure in this line's whole record, and the row it sits inside reads 'survival like amputation with chemotherapy'. Eight dogs, retrospective, a mean rather than a median, and half of them still developed spread, so it is not a result to build on. It is a reason the six cannot share one row.
+
+**One cost is also an effect, and this line already knew it.** 47 dogs after limb-sparing surgery and platinum chemotherapy, 32 (68%) developed a wound infection; hazard ratio for death WITH infection 0.446, dog weight 3.37 and the share of the radius involved 3.66. In a second cohort, 21 dogs after radiation and a cortical allograft: median survival 5 months uninfected against 11 months infected (logrank p = 0.029), and ALL FOUR local failures were in dogs that did not develop an infection. The authors' own reading is that infection acted as an immunostimulant. 17 dogs after amputation OR limb sparing with one carboplatin infusion: no survival difference by postoperative infection (Simcock 2012, [PMID 22916858](https://pubmed.ncbi.nlm.nih.gov/22916858/), [doi 10.2460/javma.241.5.608](<https://doi.org/10.2460/javma.241.5.608>)). Consistent rather than contradictory: that cohort is mostly amputations, where there is no retained graft for an infection to persist at. OBSERVATIONAL within each cohort, so a dog has to live long enough for an infection to be diagnosed, and the dogs whose grafts become infected may differ in other ways. Both biases run TOWARDS the finding, so 0.446 is a CEILING on what a deliberate immune stimulus at the site could buy, not an effect size to credit. This catalogue already holds the engineered descendants of this observation (a live bacterial vaccine, and a vaccine made from bacteria-infected tumour cells). (Lascelles 2005, [PMID 16252138](https://pubmed.ncbi.nlm.nih.gov/16252138/), [doi 10.1245/ASO.2005.01.011](<https://doi.org/10.1245/ASO.2005.01.011>); Thrall 1990, [PMID 2370184](https://pubmed.ncbi.nlm.nih.gov/2370184/), [doi 10.1016/0360-3016(90)90308-7](<https://doi.org/10.1016/0360-3016(90)90308-7>).) The second thing the mining pass got wrong about itself. The finding is in bone.gates as INFECTION_IS_NOT_ONLY_A_COST, from the RANDOMISED 20-dog limb-sparing trial (685 days against 289, p = 0.034, Liptak 2006, [PMID 16911152](https://pubmed.ncbi.nlm.nih.gov/16911152/)), which is better evidence than either cohort added here. The pass reported it as missing because it searched the catalogue and the escape ledger and not the whole package. What these two cohorts genuinely add is a second and third independent replication, an effect size as a hazard ratio, and the negative control. What they do not add is the finding.
+
+**And two things the pass got wrong about itself**, which are worth more than what it got right. The first is above. The second: it reported continuous low-dose chemotherapy after the platinum as missing from the catalogue. It was already here, from the same paper, as 'daily low-dose cyclophosphamide after carboplatin', filed against three escapes. The catalogue names the thing and the paper names the habit, so a search for the label found nothing while the entry sat a few rows away. The mining pass hit the defect it exists to catch: a search for a word rather than for the thing the word means. What the pass did add to that entry is kept: The figures the pass did add to that entry -- the 39-dog denominator, the dose, the meloxicam, and a median of 94 days on treatment before bladder inflammation stopped it in 58% of dogs, which says the regimen was barely given as well as being without effect. The regimen matters beyond this line, because a sibling line of this project builds its forward path on it, and here it is measured and negative in this disease. One genuine negative did come out of the pass: Radiation before limb-sparing surgery, 21 dogs, now filed against spread before treatment and against harm.
+
+The general form, for the next pass: Re-read a citation for what it DID, not only for the number it was taken for. The two defects this found are mirror images: a row that bundles six interventions reports whichever one it was written from, and a quantity that runs against an option gets no more scrutiny than one that favours it.
+<!-- what-our-own-citations-already-held:end -->
+
+### Closing a route is not clearing the tumour
+
+<!-- closing-a-route-is-not-clearing-the-tumour:begin -->
+A closed route means a treatment beats the growth rate WHILE IT IS BEING GIVEN. The toxicity budget stops every course, so a ten-year answer does not turn on a rate comparison at all. It turns on how many cells are left when the last dose is given, which is arithmetic in logs.
+
+This disease puts that question in its sharpest form, because the operation removes the primary outright. There is nothing left to clear where the tumour started; what has to be cleared is the disease already elsewhere on the day of diagnosis, in nearly every dog, at a size no instrument can see. So the burden is DERIVED, twice and independently, and the two agree: 5.7 to 6.3 logs running forwards from the size of a deposit when it first becomes visible, and 4.4 to 8.2 logs running backwards from how long a dog survives the operation alone. The tighter of the two is used.
+
+**Holding the disease is not an option, and the arithmetic says so rather than an opinion.** Over ten years the tumour regrows about 104 logs at the SLOW end of the growth bar, against a headroom of 6.3 logs between what the operation leaves and what kills. A burden merely reduced passes through the lethal burden many times inside the horizon. A ten-year answer needs the last cell.
+
+**And read in logs, the shortfall is quantitative rather than hopeless.** Read as rates, nothing on this line reaches the growth bar and the picture looks closed. The same measurements read over the window each agent is actually given deliver: focused radiation to the primary instead of surgery 7.51 logs (119% of the requirement, 123 dogs); cisplatin, four doses, after amputation 6.07 logs (96% of the requirement, 25 dogs); carboplatin, six doses, after amputation 5.48 logs (87% of the requirement, 324 dogs); macrophage activator in liposomes (L-MTP-PE) 5.37 logs (85% of the requirement, 14 dogs). Read as rates, nothing on this line reaches the growth bar and the picture is hopeless. Read in logs over the window each agent is actually given, the strongest single agents deliver most of what is required. The shortfall is quantitative, and two agents that do not share a mechanism would exceed it on paper, which is what makes the search worth running at all. Adding logs assumes the second agent kills independently of the first, which is the additivity question, and it assumes every cell is reachable by both, which is what the site table is for. Neither is granted here.
+
+**The one check on this line that is not circular, and it passes.** Three quantities, each from a different cohort, meet in one prediction: the starting burden from 162 dogs amputated and given nothing else, the spread of that burden across dogs from the SHAPE of the relapse curve in 48 dogs, and the log kill carboplatin delivers from the disease-free interval in those same 48. The share of dogs whose burden sits below the kill comes out at 40.8%, against 31.2% measured free of disease at one year in that same arm, whose interval is 19.9% to 45.3%. It lands inside. The burden comes from Spodnick's 162 dogs, the spread from the shape of Bergman's curve and the kill from Bergman's disease-free interval; the share free of disease was used in none of them. The arm is matched on purpose: a sibling line's calibration passed on a coincidence because it compared a prediction for one stage against a cohort of every stage.
+
+**Three kinds of effect, which behave differently when the course stops.** 11 agents here are a rate, which holds only while the agent is given; 7 are all-or-nothing, a compartment removed or replaced, which does not stop; and cisplatin into the limb artery, with radiation, before limb-sparing surgery and radiation before limb-sparing surgery are conditioning for another step and carry no kill of their own. The toxicity budget stops every rate, so whatever a rate achieved is spent by the time the horizon starts; an all-or-nothing effect is still in place at ten years. On this line the primary is dealt with by an all-or-nothing effect and the disease that kills is dealt with by rates, which is precisely the wrong way round for a durability question and is the reason the clearance arithmetic above is the one that matters.
+
+**The horizon, with the dog's own life beside it.** A breed that reaches 38 kg at eight years of age does not have ten years of life left. So a ten-year disease-free horizon is longer than the dog will live, and a programme that reaches it has not merely controlled the disease: the dog has died of something else first. The horizon is therefore a statement about the DISEASE, not a prediction about the dog, and every figure on this line is reported that way. The arithmetic is run to ten years because that is what was asked for, and the share still alive is reported at 1, 2, 3, 5 and 10 years so that the point where the dog's own lifespan takes over is visible rather than buried. Whether to read the curve to five years instead is a question for the user, because it changes what 'durable' means across every line of this project. A sibling line reads to five on the same reasoning. This line states both and changes nothing until the user says.
+<!-- closing-a-route-is-not-clearing-the-tumour:end -->
+
+### How a closure will be recorded, with the guards in front of the scoring
+
+<!-- how-a-closure-will-be-recorded:begin -->
+Nothing on this line is scored yet, which is the cheapest moment to put the guards in front of the scoring rather than behind it. A route may be marked closed in exactly one place, and four things are checked there before a potency, a dose or a toxicity is looked at.
+
+**The agent's mechanism may not be the thing the escape removes.** A sibling line closed two of its brain cells with an antibody that works through T cells, against the two escapes defined precisely by losing what a T cell can read. The citation, the number and the toxicity were all right; only the pairing was wrong, and no audit in this project catches it, because every audit checks the agent and the escape separately. This line already held the data that makes it mechanical: the fourth enumeration pass lists, for each of nineteen ways of killing a cell, which routes blunt that way of killing. Of the 525 agent-and-route pairings a search would otherwise consider, 111 are refused outright, 21% of them, before any scoring. The most constrained agents are the ones that kill by breaking DNA, each blocked on eight routes.
+
+**A closure states which reading of its evidence it rests on, and this line has declared one.** Every agent on this line with a retrievable schedule buys MORE delay than its own treatment window can account for under the proportional reading: radiation was measured at +203 days against at most 12 from its window, cisplatin +164 against 46, carboplatin +148 against 66 (bone.kill.effects_that_outlast_their_window). The proportional reading therefore requires each drug to go on lowering the growth rate after it has stopped being given, which for a platinum is not a mechanism anyone claims. The one-off reading needs no such thing. The one-off reading is far less generous: for the strongest agent on this line the two differ by a factor of 47 in the delay they imply (6,873 days against 145), and the one-off reading is the smaller one. As a sensitivity statement, and for an agent that is genuinely given continuously, where the window and the follow-up coincide. It may not be the basis of a closure. The declaration comes before any margin is computed, because a sibling line's entire open corner turned out to be the share of the space where those two readings disagree.
+
+**An escape may not be charged at a site the chosen operation does not create.** A dog whose limb is off has no kept limb to lose and a dog whose limb was spared has no amputation bed, so the operation is an argument and the two conditional sites are checked against it.
+
+**And a theoretical agent cannot enter the arithmetic**, which is checked here as well as in the catalogue.
+
+All 8 of the guards have a case in the suite that must be refused, so none of them is decoration.
+<!-- how-a-closure-will-be-recorded:end -->
 
 ### Facts that shape the closing work
 
@@ -1162,7 +1234,7 @@ Every entry is NOT YET SCORED. "Negative on record" means a controlled result in
 | carboplatin as one infusion under the skin | exists today | survival 196 days in 45 dogs, which the authors call similar to amputation alone. | single group, no control | Santamaria 2019, [PMID 31298641](https://pubmed.ncbi.nlm.nih.gov/31298641/), [doi 10.2460/javma.255.3.345](<https://doi.org/10.2460/javma.255.3.345>). |
 | cisplatin, four doses, after amputation | exists today | survival 9.8 months in the placebo arm of a randomised trial; 13 of 14 died of spread. | no | Kurzman 1995, [PMID 9815961](https://pubmed.ncbi.nlm.nih.gov/9815961/). |
 | ifosfamide for visible spread | exists today | 2 of 17 dogs responded; survival 95 days from the first dose. | no | Batschinski 2014, [PMID 22985083](https://pubmed.ncbi.nlm.nih.gov/22985083/), [doi 10.1111/j.1476-5829.2012.00355.x](<https://doi.org/10.1111/j.1476-5829.2012.00355.x>). |
-| daily low-dose cyclophosphamide after carboplatin | exists today | no gain in time to progression or survival; stopped for bladder inflammation in 11 of 19 dogs. | compared with dogs treated at the same centres | Matsuyama 2018, [PMID 29772973](https://pubmed.ncbi.nlm.nih.gov/29772973/), [doi 10.2460/javma.252.11.1377](<https://doi.org/10.2460/javma.252.11.1377>). |
+| daily low-dose cyclophosphamide after carboplatin | exists today | 39 dogs after amputation and completed carboplatin, 19 of them continuing on 15 mg/m2 daily by mouth with meloxicam: no gain in time to progression or in survival. Stopped for bladder inflammation in 11 of 19 (58%), after a median of only 94 days on it, so the regimen was barely given as well as being without effect. | compared with dogs treated at the same centres | Matsuyama 2018, [PMID 29772973](https://pubmed.ncbi.nlm.nih.gov/29772973/), [doi 10.2460/javma.252.11.1377](<https://doi.org/10.2460/javma.252.11.1377>). |
 | trabectedin | near-future | a licensed human sarcoma drug; cells of this tumour from dogs were more sensitive to it in the laboratory than human ones. Not given to dogs with this disease. | no | Kono 2026, [PMID 42725488](https://pubmed.ncbi.nlm.nih.gov/42725488/), [doi 10.1111/cas.70524](<https://doi.org/10.1111/cas.70524>). |
 
 **Targeted drugs** (answers the standing list's "targeted drugs")
@@ -1182,7 +1254,7 @@ Every entry is NOT YET SCORED. "Negative on record" means a controlled result in
 
 **Antibodies that bring T cells to the tumour** (answers the standing list's "bispecifics")
 
-No member. searched PubMed for bispecific antibodies in this tumour in the dog: nothing. To be assessed by transfer from the human work on the same targets.
+No member. Searched PubMed for bispecific antibodies in this tumour in the dog: nothing. To be assessed by transfer from the human work on the same targets.
 
 **Cell therapies** (answers the standing list's "cell therapies")
 
@@ -1197,7 +1269,7 @@ No member. searched PubMed for bispecific antibodies in this tumour in the dog: 
 
 **Marrow or stem-cell transplant** (answers the standing list's "stem-cell and marrow transplant")
 
-No member. searched PubMed for marrow or stem-cell transplant and for high-dose chemotherapy with rescue in this tumour in the dog: nothing.
+No member. Searched PubMed for marrow or stem-cell transplant and for high-dose chemotherapy with rescue in this tumour in the dog: nothing.
 
 **Vaccines** (answers the standing list's "vaccines and other active immunotherapy")
 
@@ -1223,6 +1295,7 @@ No member. searched PubMed for marrow or stem-cell transplant and for high-dose 
 | Candidate | Tier | What has been measured | Negative on record | Source |
 | --- | --- | --- | --- | --- |
 | macrophage activator in liposomes (L-MTP-PE) | exists today | three randomised trials. After amputation alone: 222 against 77 days (14 and 13 dogs). After cisplatin: 14.4 against 9.8 months (25 dogs). Given DURING cisplatin: no gain (64 dogs). | no | MacEwen 1989, [PMID 2733037](https://pubmed.ncbi.nlm.nih.gov/2733037/), [doi 10.1093/jnci/81.12.935](<https://doi.org/10.1093/jnci/81.12.935>); Kurzman 1995, [PMID 9815961](https://pubmed.ncbi.nlm.nih.gov/9815961/). |
+| a deliberate immune stimulus at the surgical site | near-future | not given as a therapy to any dog: the evidence is the natural experiment in INFECTION_AT_THE_GRAFT, 68 dogs across two cohorts in this disease, hazard ratio 0.446 and 11 against 5 months. The buildable forms are the two bacterial vaccines already in this catalogue and an implanted immune stimulus at the margin, so this entry exists to keep the measured effect from being carried as a pure cost. | no | Lascelles 2005, [PMID 16252138](https://pubmed.ncbi.nlm.nih.gov/16252138/), [doi 10.1245/ASO.2005.01.011](<https://doi.org/10.1245/ASO.2005.01.011>); Thrall 1990, [PMID 2370184](https://pubmed.ncbi.nlm.nih.gov/2370184/), [doi 10.1016/0360-3016(90)90308-7](<https://doi.org/10.1016/0360-3016(90)90308-7>). |
 
 **Viruses that infect tumour cells**
 
@@ -1238,6 +1311,7 @@ No member. searched PubMed for marrow or stem-cell transplant and for high-dose 
 | focused radiation to the primary instead of surgery | exists today | survival 233 days in 123 dogs, with fracture in 41%; with chemotherapy 350 days against 147 for ordinary palliative radiation with chemotherapy. | no | Martin 2021, [PMID 33403752](https://pubmed.ncbi.nlm.nih.gov/33403752/), [doi 10.1111/vco.12674](<https://doi.org/10.1111/vco.12674>); Nolan 2020, [PMID 32048435](https://pubmed.ncbi.nlm.nih.gov/32048435/), [doi 10.1111/vco.12576](<https://doi.org/10.1111/vco.12576>). |
 | palliative radiation to the primary | exists today | survival 119 days with a bone-protecting drug and 109 without, in 165 dogs. | no | Ringdahl-Mayland 2022, [PMID 35619604](https://pubmed.ncbi.nlm.nih.gov/35619604/), [doi 10.3389/fvets.2022.892297](<https://doi.org/10.3389/fvets.2022.892297>). |
 | focused radiation to a deposit in a vertebra | exists today | 9 dogs: survival 139 days, pain control 77 days. | no | Swift 2018, [PMID 29181871](https://pubmed.ncbi.nlm.nih.gov/29181871/), [doi 10.1111/vco.12362](<https://doi.org/10.1111/vco.12362>). |
+| radiation before limb-sparing surgery | exists today | 21 dogs, 36 to 52 Gy in ten fractions before a cortical allograft: fixation failed in 9 of 17, dead host bone rose with dose (p = 0.005), and every one of the 21 dogs developed spread. The authors' conclusion is that it cannot be recommended. | single group, no control | Thrall 1990, [PMID 2370184](https://pubmed.ncbi.nlm.nih.gov/2370184/), [doi 10.1016/0360-3016(90)90308-7](<https://doi.org/10.1016/0360-3016(90)90308-7>). |
 
 **Radioactive drugs** (answers the standing list's "radiation")
 
@@ -1309,9 +1383,9 @@ Coverage of the standing minimum list of treatment classes:
 - bispecifics: 0 candidates (class searched and empty)
 - cell therapies: 6 candidates
 - stem-cell and marrow transplant: 0 candidates (class searched and empty)
-- vaccines and other active immunotherapy: 5 candidates
+- vaccines and other active immunotherapy: 6 candidates
 - checkpoint and cytokine agents: 5 candidates
-- radiation: 5 candidates
+- radiation: 6 candidates
 - sanctuary-site delivery: 4 candidates
 <!-- candidates:end -->
 
