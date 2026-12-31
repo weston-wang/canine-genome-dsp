@@ -4,6 +4,16 @@ The disease is referred to by its organ label throughout this line, by the owner
 
 ## Current answer (read this first)
 
+**THE BAR CHANGED ON 2026-12-31 AND THIS LINE'S ANSWER UNDER IT IS ZERO. See B.29 before reading
+any count below.** The owner's bar is no longer ten years alive; it is that the disease is removed
+as a failure mode, permanently, with the dog surviving the treatment. **Holding earns nothing.** On
+that bar this programme closes **0 of 561**, because 346 of the 422 close only through an arrest
+multiplier that never reaches zero, and all 76 of the rest are closed by a radiation kill read from
+a three-day organoid viability assay, which this line's own endpoint table admits for holding only.
+`clears_the_burden` returns **0 and 0** and would return 0 even with the endpoint rule switched off.
+Every count below is a HOLDING count and is kept because it is what was computed, not because it
+answers the question now being asked.
+
 **THE COUNT IS 422 OF 561 WITH 32 OPEN** (winner-takes-all, the reported reading; 436 with 18 open if
 the kills add). **438 and 450 are SUPERSEDED** and appear below only inside the dated items that
 found them — item 7 took 438 to 450 by scoring a wrongly-declined escape, and item 8 took 450 to 422
@@ -1656,3 +1666,58 @@ ways and the gate would read the disease-specific one, with `other` reported rat
 Nothing in the closure count, the toxicity budget or the mortality ledger changes; only what the
 curve calls the prize. Until that is wired in, read every long-horizon net on this line as
 **compressed by roughly the competing-risk share at that horizon** — about half at ten years.
+
+## B.29 The bar is now removal of the disease, and this line answers zero (2026-12-31)
+
+**The owner reset the premise** (*"you are thinking statistics, im thinking if you remove that as a
+failure mode, and start introducing anti aging things, 20+ is probably much more possible right"*;
+then *"ok so anchor everything on that"*). The bar is **not ten years alive**. It is that the
+**disease is removed as a failure mode, permanently, with the dog surviving the treatment**. The
+reasoning behind it is that removing the cancer and lowering the ageing rate **compound** rather than
+add, so the years the dog then lives belong to the anti-ageing side and not to this search.
+
+Three consequences, and all three cut against this line:
+
+1. **Holding earns nothing.** Not less — nothing. A programme that holds a tumour indefinitely has
+   not removed the failure mode; it has made the dog dependent on continued dosing, which the
+   whole-course toxicity budget already forbids.
+2. **Durability is judged by whether the tumour can come back**, not by how long the dog is
+   observed. So the ten-year comparison is no longer the test, and B.27's finding is now
+   disqualifying **on its own**: a programme that closes nothing from day 149 fails without any
+   survival curve being consulted.
+3. **The verdict is a date, not a share** — the day the last cell is gone, inside the documented
+   dosing window.
+
+**What this line reads under that bar, from functions already in the repo and not re-derived:**
+
+| quantity | value |
+|---|---|
+| cells that clear at the low burden | **0** |
+| cells that clear at the high burden | **0** |
+| what the arithmetic alone would clear, endpoint rule off | **0** |
+| logs removed by the best cell | 2.27 |
+| logs needed | 8.04 – 9.04 |
+| **shortfall** | **5.8 – 6.8 logs** |
+
+So **0 of 561**. And the result does not depend on the endpoint rule: `clears_the_burden` returns
+zero with the rule switched off too, because the arithmetic is short by nearly six orders of
+magnitude. The two readouts in use are a clinical objective-response share and a three-day organoid
+viability reading, and B.21/B.22 admit both for **holding only**, so even the arithmetic it does
+produce could not support a clearing claim.
+
+**Where the 422 went.** 346 of them closed only because the arrest term lowered the bar, and **a
+multiplier never reaches zero** — that is not a near miss, it is a structural impossibility for this
+bar. The other 76 are all closed by radiation, on the viability readout. Nothing in the catalogue
+carries a cytotoxic endpoint: **26 catalogued kills, zero clonogenic**.
+
+**The stent makes the point more sharply under this bar than the old one.** B.27 found the whole
+ten-year advantage was the stent. A stent keeps a dog **alive with its disease**; it does not remove
+the disease. Under the old bar that was an awkward footnote on a positive number. Under this one it
+is the distinction the bar is made of.
+
+**What would change the answer, stated so the next thread does not re-litigate it:** a kill on a
+**clonogenic or true-LC50 endpoint** large enough to cover an 8-log burden inside a course the
+toxicity budget permits. Not a better hold, not a longer hold, and not a bigger arrest factor — none
+of those can reach zero cells. B.28's disease-specific-survival fix remains correct but is now a
+**reporting** improvement rather than a blocking one, because the survival curve is no longer the
+verdict.
