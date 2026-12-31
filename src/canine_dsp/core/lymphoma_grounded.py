@@ -337,10 +337,13 @@ def _new_agents(compartment: str, immunophenotype: str) -> tuple:
         tl = ("TRANSFER-OUTCOME: human CD7 CAR-T gives MRD-negative remission in 19/20 (PMID 35500125) and "
               "94% (PMID 37740926); CD5 CAR-T avoids fratricide by CD5 down-modulation (PMID 38145560, "
               "38986621). Canine biology assumed to match; the kill rate itself is not measured. "
-              "STORED POTENCY 0.12/day, which is the LOW end of the human-model kill range of Kimmel 2021 "
+              "RATE IN FORCE 0.12/day, the LOW end of the human-model kill range of Kimmel 2021 "
               "(PMID 33757357) and is the same figure the intrathecal entry carries; duty 1.0 and access 1.0 in the "
-              "body, so 0.12/day is also the effective rate there (section M.54: this field previously cited the "
-              "remission rates and never stated the rate the model consumes).")
+              "body. SECTION M.55: the linear program's own pool carries 0.35/day for this agent, the CENTRAL value of "
+              "the same model, and all four reported closures depend on the higher figure -- so this field and the "
+              "solver disagreed, and the M.54 pass wrote 0.12 here without catching that. Section M.56 replaces the "
+              "choice with a prior on the human-to-dog transfer: the BODY closure survives it (crossover 0.150/day, 87% "
+              "of the prior above), the BRAIN closure does not (crossover 0.224/day, 25%).")
         out += [
             Agent("CD7-directed CAR-T (canine binder, fratricide-resistant) [buildable]", Axis.IMMUNE_EFFECTOR,
                   Layer.RECEPTOR, 0.12, cell, 1.0, False, division_gated=False, antigen_targets=("CD7",),
@@ -361,8 +364,10 @@ def _new_agents(compartment: str, immunophenotype: str) -> tuple:
               "Penn's bivalent-loop CD19/CD20 canine CAR-T is in laboratory development (ESVONC 2026 abstract, section M.1). "
               "Dual antigen is the point: CD20 escape was observed in treated dogs (5 dogs, PMID 32002286), which is what a "
               "single-target construct cannot answer. Canine biology assumed to match; the kill rate itself is not measured. "
-              "STORED POTENCY 0.12/day, the LOW end of the human-model kill range of Kimmel 2021 (PMID 33757357), the same "
-              "figure the T-lineage construct carries by the same rule; duty 1.0 and access 1.0 in the body (section M.54).")
+              "RATE IN FORCE 0.12/day, the LOW end of the human-model kill range of Kimmel 2021 (PMID 33757357), the same "
+              "figure the T-lineage construct carries by the same rule; duty 1.0 and access 1.0 in the body. SECTION "
+              "M.55: the solver's own pool carries 0.35/day, the CENTRAL value, and the closures depend on it; section "
+              "M.56 replaces the choice with a prior on the transfer into the dog.")
         out += [
             # Added 2026-11-16 (section M.16) to test whether B-cell depth-4 escape combinations can be closed by treatment, the way
             # the CD5+CD7 construct closes them for T-cell. Same potency, same construction, two antigens so single-antigen loss does

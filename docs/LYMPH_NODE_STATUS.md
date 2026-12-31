@@ -1608,3 +1608,64 @@ cyclophosphamide progression-free interval, the two vaccines' survival ratios, t
 extranodal discount is already inside them. Done per agent instead -- the site the depth was measured at against the site it
 is credited at -- the body is largely exempt and the exposure is the brain, where the intrathecal pump and the thiotepa
 consolidation are the only entries with a measurement at that site.
+
+## M.56 - the CAR-T rate is a bounded unknown, so it gets a prior; the body survives it and the brain does not
+
+Section M.55 found the record and the solver disagreeing about the CAR-T kill. The reflex is to ask which number to use,
+and the user has ruled that out: a bounded unknown gets a stated prior and a sweep, with the dominant unknown named. A
+single number chosen by anyone, him included, is what that rule exists to prevent.
+
+**The prior is justified by what is known about CAR-T transfer INTO THE DOG, not by the human model's own spread.** That
+distinction is the whole point. 0.12 / 0.35 / 1.1 are the low, central and high of Kimmel 2021 (PMID 33757357), a model of
+HUMAN kinetics; reading its spread as the dog's uncertainty assumes the transfer is unbiased, and the canine evidence says
+it is not. The group running the dog trials states it plainly in 2026: *"To date, the expansion, persistence, and activity
+of CAR T cells in dogs have been LIMITED"* (Lenz et al., PMID 42969556, doi 10.1093/jvimsj/aalag283). The first-in-dog
+product failed on persistence (doi 10.1016/j.ymthe.2025.12.010). A canine CD19 antibody and CAR construct exist but only
+express in a Jurkat line (PMID 41847725). So the transfer fraction is bounded above by 1.0 and its mass sits low:
+Beta(2,4) on [0.34, 1.0], mode near 0.5, about three quarters below 0.75.
+
+There is a stated path upward, which is what keeps the agent near-future rather than theoretical: bendamustine
+lymphodepletion before infusion took peripheral lymphocytes from a median of 880 to 310 cells/uL in 11 dogs with no
+dose-limiting toxicity, with 8 of 11 showing a short-term fall in nodal burden (PMID 42969556). That is why persistence is
+swept jointly rather than held fixed.
+
+**The result, as a function of the assumptions rather than as a new central figure** (persistence 0.4, the human CNS-trial
+duty this line already uses):
+
+| programme | kill at which it crosses zero | share of the transfer prior above it |
+|---|---|---|
+| B-cell body | 0.150 /day | **0.87** |
+| T-cell body | 0.150 /day | **0.87** |
+| B-cell brain | 0.224 /day | **0.25** |
+| T-cell brain | 0.226 /day | **0.24** |
+
+**The two verdicts part company.** The BODY closure survives: it needs the dog to reach about 0.43 of the human central
+rate, and 87% of the prior is above that, including all of the human model's own lower half. The BRAIN closure does not:
+it needs about 0.64, and only a quarter of the prior reaches it. Neither figure is a probability for a dog; the number to
+quote is the CROSSOVER KILL, because that is what the verdict turns on. The crossover is computed by bisection rather than
+sampled, because the margin is monotone in this rate -- about eight solves give the exact threshold where sampling gives
+only a proportion that hides it.
+
+The M.54 pass had written "STORED POTENCY 0.12/day" into those records, which M.55 then showed the solver does not use.
+Those fields now say the rate in force, name the disagreement, and point at this section.
+
+### Named next, and not done
+
+Each of these is a real check with a stated reason, recorded so it is not rediscovered as news:
+
+1. **Holding is not clearing.** Every margin here is a rate comparison, which says a programme beats growth WHILE IT IS
+   BEING GIVEN. The toxicity budget forces every course to stop, so a ten-year claim is a log-kill arithmetic against the
+   burden at diagnosis. Published complete remission means below the detection limit, not gone. Holding and clearing must
+   be reported as two verdicts, and only the site closures resting on measured canine remission are exempt.
+2. **The allogeneic graft was rejected on the wrong pairing.** Its mortality entered as a population figure and its
+   benefit as a rate. A transplant is not a rate -- the donor marrow takes and holds or it does not -- and the canine
+   mortality is 2 of 15 with BOTH deaths in dogs not in remission at transplant, which this record already states.
+   Re-scored all-or-nothing with the mortality conditioned on being in remission, the conclusion may not survive.
+3. **An agent carrying a kill must carry a sourced harm entry**, with absence failing rather than reading as zero. Other
+   lines found 23 of 29 and 13 of 16 agents charged nothing at all.
+4. **Arrest versus kill, and whether this model's kill term is already normalised by growth.** If any agent here is
+   cytostatic and scored as a kill, the known dependence on partial additivity may be an artefact of the wrong term.
+5. **A kill whose only evidence is longer survival is capped** at removing 100% of the growth rate, and no number of such
+   agents sums past that. Each input must be classified by its own derivation.
+6. **A caught numerical failure must never write a substantive value**, and an infeasible or unbounded solve must not
+   return a programme.
