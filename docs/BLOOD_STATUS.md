@@ -1740,7 +1740,13 @@ Carried forward for whoever lifts the hold. None of these is started.
    budget organ, and the budget carries only drug load.
 7. **The resolution test on the remaining measured negatives**, explicitly including the
    5-azacytidine antagonism (PMID 24033105): did the negative have the power to detect the effect.
-8. A literature question claimed from the lymph node line -- whether any larger canine transplant
+8. **Carry out B.28's decision**: re-centre `immune_competence_fraction` on its own cohort with
+   equal width in both directions, plus the grade check that the draws straddle the centre, and
+   sweep this line's other agent properties for a measurement drawn from an already-penalised
+   cohort. Decided, not open; moves no verdict, which is the only reason it is deferred.
+9. **The shared standing-rules file** was edited on a sibling branch only; this copy needs the same
+   edit.
+10. A literature question claimed from the lymph node line -- whether any larger canine transplant
    series reports an early non-relapse death -- is **moot** under the withdrawal and should not be
    picked up.
 
@@ -1774,12 +1780,38 @@ patient from the start, which is the shape the ruling strikes.
 | every agent, near-future included | −4.799 | −6.095 | **−1.295** |
 
 Four of five programmes are untouched, and the fifth is deeply negative on both readings, so no
-verdict turns on it. **The decision is therefore cheap and is left to whoever lifts the hold:**
-read the term at its ceiling and keep 0.5 as a sensitivity, or drop it. It is genuinely arguable,
-and the argument should be made rather than assumed -- the term is about whether an agent kills in
-the real animal, which is the same family as treatment mortality and the toxicity budget, and those
-the user kept explicitly. What is not arguable is that its *value* comes from aged dogs while the
-line's stated patient is otherwise healthy.
+verdict turns on it.
+
+### The decision, taken 2026-12-31 and NOT to be re-litigated
+
+**Keep the term; stop reading it at half strength.** Deferred to when the hold lifts only because it
+moves no verdict, not because it is open. The reasoning, which is the part that generalises:
+
+- The term belongs to the same family as the toxicity limit -- it decides whether a drug kills in a
+  real animal -- and the user's ruling does not touch that. So it is not dropped.
+- **A one-sided downward discount is justified only where a rate was transferred from a young
+  animal, a cell line or another species, because only there does the baseline contain no ageing at
+  all.** This figure comes from *aged beagles*: the ageing is already inside the measurement, so
+  reading it at its unflattering end charges it a second time. That is a double count, not
+  conservatism.
+- The form to use is the sibling lines': **centred on the cohort the figure came from, with the
+  same width in both directions**, because an individual dog differs from the trial average in both
+  directions and not only downwards. Hold it with a grade check asserting the draws straddle the
+  centre equally.
+- Two sibling lines reached this from different directions and both took their discount back, which
+  is why it is settled rather than arguable: one went 0.650 to 0.50-0.65 and back to 0.650; the
+  other found its four immune agents were outcome-credited in dogs of its own disease at the age it
+  presents, returning its primary figure to 0.53 and its lung figure to 0.22.
+
+**This is the one reading where the user's ruling does bite on this line**, and the barred shape is
+precise: not that the term exists, but that *the default was set by the dog's age before any
+evidence asked for it*. Recorded as that, and not as a preference.
+
+**This refines B.3's own machinery rule.** `Spread.BETWEEN_INDIVIDUALS` on an agent property is read
+at the floor because a programme must work in every dog rather than the median one. That is right
+where the centre contains no ageing. It is **wrong where the measurement is itself drawn from the
+aged population**, and B.21 did not make that distinction. Any other agent property on this line
+sourced from an aged or otherwise already-penalised cohort needs the same check.
 
 **Not an issue, checked:** `efflux_pump_at_diagnosis_elderly`, a human figure, is not a live input.
 B.7 replaced it with the canine 30 of 91 at diagnosis; it survives only in the escape's
