@@ -1832,3 +1832,33 @@ catalogue match a naive search and none of them is a live agent):
 
 The other nine carry no in-vitro term in the potency field at all. So this defect class is absent here, which is recorded
 so it is not re-raised -- and the check that found it absent is the one to re-run, not the word search.
+
+## M.62 - the graft re-score was wrong twice over, and corrected it REVERSES: the graft is not rejected
+
+Section M.60 is withdrawn in both halves. The corrections came from another line working the same cohort, and then from
+reading the paper (PMID 35789057, doi 10.1111/vco.12847) instead of the figure this line had copied out of it.
+
+**(1) The denominator.** M.60 used thirteen: fifteen dogs minus the two who died. That is a group CONSTITUTED BY EXCLUDING
+THE EVENTS, which guarantees zero deaths and flatters the risk -- the fault being corrected, committed while correcting it.
+The paper's own stratification is five dogs who had relapsed before transplant and were therefore not in remission, of whom
+"two ... died in the hospital", against **ten "dogs who had not relapsed"**. So the in-remission denominator is TEN. Nine
+is also wrong, for the same reason one step on: it is ten minus the dog that "died soon after discharge of presumed
+gastric-dilatation-volvulus". Zero in-hospital deaths of ten gives a rule-of-three ceiling of **30%**, and counting the
+post-discharge death in rather than out gives a point estimate of **10%**. Both are worse than the 13.3% carried, so that
+much of M.60 stands.
+
+**(2) The benefit, and this is what reverses it.** M.60 scored the benefit as 2.6 e-folds -- but that figure is THIS
+MODEL'S CONVERSION of plateau fractions, not the measurement. The paper's own outcome, in the same cohort as the
+mortality, is "eight of nine remaining dogs lived >4 yrs post-alloHCT, leading to a cure rate of 89%", which against the
+in-remission denominator of ten is **8 of 10 past four years**. This record's comparator for standard care is 11% alive at
+two years.
+
+**So risk and benefit in the same currency and the same cohort do NOT reject the graft.** Eighty per cent past four years
+against a mortality ceiling of 30% and an in-hospital point estimate of zero is not a rejection; it makes the graft a
+serious candidate. The honest limit is the cohort itself: ten dogs, retrospective, four facilities -- which is the whole of
+what it can settle, and why this is recorded as a candidate rather than put straight into a programme. **The evidence is
+high-grade B-CELL lymphoma only; the T-cell rows cannot use it.**
+
+The general lesson, which is the third time a version of it has appeared on this line: a derived conversion of an outcome
+must never be set against a risk that the outcome's own paper reports directly. Compare the two numbers the paper itself
+measured, in the cohort it measured them in.

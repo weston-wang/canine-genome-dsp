@@ -31,10 +31,23 @@ from __future__ import annotations
 
 import math
 
-#: Both deaths were in dogs not in remission at transplant (PMID 35789057), and every programme here transplants in
-#: remission, so the cohort that answers the question is the other thirteen.
+#: SECTION M.62 CORRECTS THIS. Reading the paper itself (PMID 35789057, doi 10.1111/vco.12847) rather than the figure this
+#: line had copied from it: 15 dogs, of whom FIVE had relapsed before transplant and were not in remission -- "Two of five
+#: dogs, not in remission at transplant, died in the hospital". So the in-remission cohort is the TEN "dogs who had not
+#: relapsed", not thirteen. Thirteen was fifteen minus the two who died, a group constituted by excluding the events, which
+#: guarantees zero deaths and flatters the risk. Nine is also wrong, for the same reason one step further on: it is ten
+#: minus the dog that "died soon after discharge of presumed gastric-dilatation-volvulus".
 DEATHS_IN_THE_WHOLE_SERIES = (2, 15)
-DEATHS_AMONG_DOGS_TRANSPLANTED_IN_REMISSION = (0, 13)
+DEATHS_AMONG_DOGS_NOT_IN_REMISSION = (2, 5)
+DEATHS_AMONG_DOGS_TRANSPLANTED_IN_REMISSION = (0, 10)
+#: The post-discharge death, counted in rather than excluded: presumed GDV, which the authors do not attribute to the
+#: transplant, but a death days after a transplant is not obviously unrelated and excluding it is the very move above.
+POST_DISCHARGE_DEATH_IN_THE_IN_REMISSION_COHORT = (1, 10)
+
+#: THE BENEFIT, AS THE PAPER MEASURES IT RATHER THAN AS THIS MODEL CONVERTED IT. "Eight of nine remaining dogs lived >4 yrs
+#: post-alloHCT, leading to a cure rate of 89%"; against the in-remission denominator of ten that is 8 of 10 past four
+#: years. Standard care in this record's own comparator is 11% alive at two years.
+LIVED_PAST_FOUR_YEARS = (8, 10)
 
 #: The record's own derivation, in e-folds over a 166-day window, central and range.
 EFOLDS = {"low": 0.65, "central": 2.6, "high": 4.2}
@@ -48,9 +61,23 @@ def conditioned_mortality() -> dict:
     """The graft's mortality for the dog the programme treats, under this line's own zero-event rule."""
     k, n = DEATHS_AMONG_DOGS_TRANSPLANTED_IN_REMISSION
     assert k == 0, "the rule-of-three bound applies only to a zero-event cohort"
-    return {"point_estimate": 0.0, "rule_of_three_bound": round(3.0 / n, 3),
+    kp, _ = POST_DISCHARGE_DEATH_IN_THE_IN_REMISSION_COHORT
+    return {"in_hospital_point_estimate": 0.0, "rule_of_three_bound": round(3.0 / n, 3),
+            "counting_the_post_discharge_death": round(kp / n, 3),
             "as_carried_before": 0.133,
-            "direction": "WORSE: conditioning on the right dog shrank the denominator faster than it removed the deaths"}
+            "denominator": n,
+            "direction": "WORSE than the 0.133 carried, and the denominator is ten: not thirteen (fifteen minus the dogs "
+                         "who died, a group defined by excluding the events) and not nine (ten minus the post-discharge "
+                         "death, the same move one step further)"}
+
+
+def benefit_as_the_paper_measures_it() -> dict:
+    """The paper's own all-or-nothing outcome, in the same cohort and the same currency as the mortality above."""
+    k, n = LIVED_PAST_FOUR_YEARS
+    return {"past_four_years": round(k / n, 3), "cohort": n,
+            "the_models_conversion_instead": share_of_the_required_log_kill()["central"],
+            "note": "the 2.6 e-folds this model carries is a CONVERSION of plateau fractions, not the measurement; the "
+                    "measurement is an outcome in ten dogs, which is also the limit on what it can settle"}
 
 
 def share_of_the_required_log_kill(burden: float = BURDEN) -> dict:
@@ -61,12 +88,25 @@ def share_of_the_required_log_kill(burden: float = BURDEN) -> dict:
 
 
 def verdict() -> dict:
-    """Risk and benefit in the same currency, which is the whole point: a share of a cure against a chance of death."""
+    """Risk and benefit in the same currency and the SAME COHORT, which is what the re-score was for.
+
+    SECTION M.62: taking the benefit as the paper's own outcome rather than as this model's e-fold conversion REVERSES the
+    direction. Eight of ten in-remission dogs past four years, against a zero-event mortality ceiling of 30% and a point
+    estimate of 0% in hospital (10% counting the post-discharge death). That is not a rejection. The graft becomes a
+    candidate whose risk and whose benefit are measured in one retrospective cohort of ten dogs at four facilities -- which
+    is also the whole of what it can settle, and why it is reported as a candidate rather than put in a programme here.
+    """
     m = conditioned_mortality()
+    b = benefit_as_the_paper_measures_it()
     s = share_of_the_required_log_kill()
-    return {"mortality": m["rule_of_three_bound"], "share_of_cure_central": s["central"],
-            "share_of_cure_range": (s["low"], s["high"]),
-            "stays_out": s["high"] < 1.0,
-            "why": "a one-off removing %.0f%% of what must be removed (%.0f-%.0f%% across its own range) cannot pay a %.0f%% "
-                   "chance of death; the earlier rejection stands, on better grounds than the shadow price that produced it"
-                   % (100 * s["central"], 100 * s["low"], 100 * s["high"], 100 * m["rule_of_three_bound"])}
+    return {"mortality_ceiling": m["rule_of_three_bound"],
+            "mortality_counting_the_post_discharge_death": m["counting_the_post_discharge_death"],
+            "benefit_past_four_years": b["past_four_years"],
+            "cohort": b["cohort"],
+            "stays_out": False,
+            "disease": "high-grade B-CELL lymphoma only: the T-cell rows cannot use this evidence",
+            "why": "%.0f%% of the in-remission dogs lived past four years against a mortality ceiling of %.0f%% and a point "
+                   "estimate of 0%% in hospital, so risk and benefit in the same cohort do NOT reject the graft. The earlier "
+                   "rejection rested on this model's conversion of the benefit into %.0f%% of a cure's log-kill, which is a "
+                   "derived quantity, not the measurement."
+                   % (100 * b["past_four_years"], 100 * m["rule_of_three_bound"], 100 * s["central"])}

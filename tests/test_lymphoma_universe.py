@@ -2407,10 +2407,20 @@ def test_the_graft_is_rejected_on_risk_and_benefit_in_the_same_currency():
     from canine_dsp import lymphoma_graft as Gf
 
     m = Gf.conditioned_mortality()
-    assert m["point_estimate"] == 0.0 and m["rule_of_three_bound"] == 0.231
+    # The denominator is the TEN dogs the paper says had not relapsed. Thirteen is fifteen minus the dogs who died, a
+    # group constituted by excluding the events; nine is ten minus the post-discharge death, the same move again.
+    assert m["denominator"] == 10 and Gf.DEATHS_AMONG_DOGS_NOT_IN_REMISSION == (2, 5)
+    assert m["in_hospital_point_estimate"] == 0.0 and m["rule_of_three_bound"] == 0.3
+    assert m["counting_the_post_discharge_death"] == 0.1
     assert m["rule_of_three_bound"] > m["as_carried_before"], "conditioning on the right dog raises this, it does not lower it"
 
     s = Gf.share_of_the_required_log_kill()
     assert s["e_folds_required"] == 18.42
     assert s["central"] == 0.141 and s["low"] == 0.035 and s["high"] == 0.228
-    assert Gf.verdict()["stays_out"] and s["high"] < m["rule_of_three_bound"] + 0.01
+
+    # Risk and benefit in the SAME cohort do not reject the graft; the earlier rejection rested on the model's own
+    # conversion of the benefit into e-folds, which is derived rather than measured.
+    b = Gf.benefit_as_the_paper_measures_it()
+    assert b["past_four_years"] == 0.8 and b["cohort"] == 10
+    assert Gf.verdict()["stays_out"] is False
+    assert "B-CELL" in Gf.verdict()["disease"]
