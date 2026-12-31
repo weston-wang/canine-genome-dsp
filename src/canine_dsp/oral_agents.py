@@ -2192,3 +2192,82 @@ def routes_that_defeat_nothing(
             f"these routes remove no agent and no reason is recorded: {missing}. A route that bites "
             f"nothing is either a class exclusion or a mis-scoped route, and which one has to be said")
     return {k: ROUTES_THAT_DEFEAT_NOTHING[k] for k in silent}
+
+
+# ---------------------------------------------------------------------------
+# Which agents may carry an UNCAPPED kill, decided from the trials rather than assumed.
+# ---------------------------------------------------------------------------
+
+#: The control-arm interval each time ratio was measured against, in days, with the comparison it came
+#: from. These numbers are stated inside each input's own `derivation`; they are repeated here because
+#: the test below consumes them, and a figure a test consumes must be a field rather than prose.
+CONTROL_INTERVAL_DAYS: "dict[str, tuple[float, str]]" = {
+    "carboplatin": (180.0, "19 contemporaneous dogs resected only, the surgery-only comparator used "
+                           "throughout this line"),
+    "temozolomide": (110.0, "the same 27-dog cohort's dogs whose owners declined the drug, after an "
+                            "identical radiation course"),
+    "cspg4_electrovaccination": (180.0, "19 contemporaneous dogs resected only"),
+    "tyrosinase_dna_vaccine": (180.0, "the same surgery-only comparator; the vaccine's own positive "
+                                      "comparison is against historical controls and is not used"),
+}
+
+
+def can_this_agent_exceed_an_arrest(key: str) -> dict:
+    """Is a lengthened interval evidence that the tumour SHRANK, or only that it STALLED?
+
+    THE DISCRIMINATOR, and it is decidable from the trials already read. A treatment that merely stops
+    growth postpones the endpoint by at most the time it is given: stop dosing on day 730 and a stalled
+    tumour resumes from where it paused, so the interval cannot gain more than 730 days. A gain LONGER
+    than the dosing period cannot be a stall, because nothing was holding the tumour for the extra
+    time, so the tumour must have been smaller when dosing ended than when it began -- a real kill,
+    and uncapped. A gain SHORTER than the dosing period is fully explained by a stall, so the agent's
+    strength is capped at removing all of the growth and no more, however much drug is given.
+
+    WHY IT MATTERS HERE. The arrest ceiling was put into this engine as the physically conservative
+    choice. This function asks whether the evidence forces it, and on this line it does, for every one
+    of the four time-derived agents, AT THE CEILING OF EACH RATIO rather than at its median. So the
+    missing growth-rate deficit cannot be bought from any of them at any dose, and the only agents that
+    can buy it are the ones measured by shrinkage. That is the whole reason the reported programme is
+    built on the checkpoint antibodies rather than on more vaccine.
+    """
+    a = AGENT_BY_KEY[key]
+    if a.time_ratio is None:
+        return {"applies": False, "why": "this agent's strength is not derived from a time ratio"}
+    control, comparator = CONTROL_INTERVAL_DAYS[key]
+    ceiling = float(a.time_ratio.dist.quantile(1.0))
+    gain = control * (ceiling - 1.0)
+    dosing = float(a.dosing_days)
+    return {
+        "applies": True,
+        "control_interval_days": control,
+        "comparator": comparator,
+        "time_ratio_ceiling": ceiling,
+        "largest_gain_the_trial_supports_days": gain,
+        "dosing_period_days": dosing,
+        "gain_outlasts_dosing": gain > dosing,
+        "verdict": "MAY CARRY AN UNCAPPED KILL" if gain > dosing else "CAPPED AT STOPPING GROWTH",
+    }
+
+
+def every_time_derived_agent_is_capped() -> dict:
+    """Run the discriminator over the whole catalogue and report what can exceed an arrest."""
+    rows = {k: can_this_agent_exceed_an_arrest(k) for k in CONTROL_INTERVAL_DAYS}
+    uncapped = tuple(sorted(k for k, r in rows.items() if r["gain_outlasts_dosing"]))
+    shrinkage_measured = tuple(sorted(
+        a.key for a in all_agents()
+        if a.kill_per_day is not None and a.time_ratio is None))
+    return {
+        "rows": rows,
+        "time_derived_agents_that_may_exceed_an_arrest": uncapped,
+        "all_time_derived_agents_are_capped": uncapped == (),
+        "agents_whose_kill_is_uncapped_because_it_is_measured_another_way": shrinkage_measured,
+        "what_this_settles": (
+            "Every agent on this line whose strength comes from a lengthened interval is capped at "
+            "removing all of the growth and no more, and the cap binds at the CEILING of each "
+            "ratio, not merely at its median -- the largest gain any of these trials supports is "
+            "shorter than the period over which the agent is given. So no number of vaccines or "
+            "oral agents can close a growth-rate deficit; only an agent measured by shrinkage or by "
+            "concentration against potency can. The arrest ceiling in the closure engine is "
+            "therefore a measured property of this catalogue rather than a conservative assumption."
+        ),
+    }

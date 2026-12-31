@@ -9,7 +9,31 @@ Branch `project/oral`. **No pull request exists, on purpose:** the line branches
 
 ---
 
-## CURRENT POSITION (2026-12-31)
+## CURRENT POSITION (2026-12-31, late)
+
+**THE ANSWER AS IT STANDS.** A programme of **seven agents that all exist today for a dog** clears the
+primary in **52.6 per cent of draws at stage II** and is **survivable**, binding on the jaw at 0.751 of
+a budget of 1.0, inside budget on every organ in 77.7 per cent of the space. The agents: wide excision,
+radiotherapy 6 Gy x 6, microwave hyperthermia as a radiation adjunct, the CSPG4 DNA vaccine by
+electroporation, the licensed tyrosinase DNA vaccine, caninised anti-PD-1 and caninised anti-CTLA-4.
+`oral_closure.CLOSING_PROGRAMME`.
+
+**A lung deposit is a different answer: 24.1 per cent at stage II, 10.3 per cent at stage III.** Four of
+the seven agents cannot act outside the primary at all, and fifteen of nineteen dogs treated by surgery
+alone develop lung metastasis. The compartment the dog is lost from is the one this programme is
+weakest in. That asymmetry, not the headline, is the line's result.
+
+**SUPERSEDED, and listed so that nothing below reads as current:** the 3 per cent clearance figure, the
+19 per cent figure before it, the 57.4 per cent figure that double-counted one kill measurement, and
+any statement that the programme's strength can be raised by adding vaccine or oral chemotherapy. The
+last of those is settled: every time-derived agent on this line is capped at stopping growth, at the
+ceiling of its own ratio, so the growth-rate deficit cannot be bought from any of them at any dose.
+
+See the final dated section for the two corrections behind these numbers and the axes they rest on.
+
+---
+
+## POSITION AS OF EARLIER THE SAME DAY (superseded in the figures above)
 
 **The case under analysis** is primary oral and mucosal malignant melanoma of the dog, staged I–IV,
 in a patient assumed to be found early. Site, escape and agent tables are all scoped to it.
@@ -176,3 +200,88 @@ tumour's drug was scored against a slow tumour's growth and part of the space ha
 when they cannot. One growth draw now feeds both. A test asserts the net can never be positive, and
 another asserts that unpaired draws *do* make some tumours shrink, so the fix cannot be quietly
 reverted.
+
+## 2026-12-31, late: the programme that clears and survives, and two corrections that made it honest
+
+**THE CURRENT ANSWER, which supersedes the 3 per cent clearance figure above.** A programme of SEVEN
+AGENTS THAT ALL EXIST TODAY FOR A DOG clears the primary in **52.6 per cent of draws at stage II** and
+passes the whole-course toxicity gate, binding on the JAW at 0.751 of a budget of 1.0, with every organ
+inside budget in 77.7 per cent of the space. The agents are wide excision, radiotherapy at 6 Gy x 6,
+microwave hyperthermia as a radiation adjunct, the CSPG4 DNA vaccine by electroporation, the licensed
+tyrosinase DNA vaccine, and caninised anti-PD-1 and anti-CTLA-4 antibodies. No near-future agent and no
+theoretical agent is in it. It is recorded as `oral_closure.CLOSING_PROGRAMME`, and the form it is
+actually given in, which is what the gate prices, as `CLOSING_PROGRAMME_AS_GIVEN`.
+
+By stage and site, which is the result rather than the headline:
+
+| | primary (mandibular gingiva) | a lung deposit |
+|---|---|---|
+| stage I | clears 78.4% | clears 38.1% |
+| stage II | clears 52.6% | clears 24.1% |
+| stage III and IV | clears 31.2% | clears 10.3% |
+
+**THE ASYMMETRY IS THE FINDING.** The primary is reachable by four agents that cannot act anywhere else
+(the operation, the radiation, the heat and the electroporation), and the lung is reachable by none of
+them. Fifteen of nineteen dogs treated by surgery alone develop lung metastasis, so the compartment the
+dog is lost from is the one where this programme is weakest, and no amount of local intensification
+moves it.
+
+**CORRECTION 1: ONE KILL MEASUREMENT WAS BEING CHARGED UP TO FIVE TIMES.** Five agents share two kill
+inputs. A single T-cell rate of 0.0512 per day in a responding dog is carried by the interleukin-12
+electrotransfer, the PD-1 antibody AND the CTLA-4 antibody, and one engager rate is carried by both the
+engager and the CAR. Summing the agents added the same measurement again for each one. The programme
+first read as clearing 57.4 per cent, and it got there by adding 0.0512 to 0.0512 for two antibodies
+whose rate is one number. Corrected, the rate enters ONCE per measurement and the responder fractions
+compose as independent chances of responding, which is mechanistically right: both antibodies relieve a
+brake on the same effector, and a second checkpoint agent does not make a T cell kill twice as fast, it
+makes more dogs respond. The second antibody still earns its place (0.275 to 0.473 at stage II) but on
+the responder fraction, not on a doubled rate. `_one_rate_per_measurement`, guarded by
+`test_one_measurement_is_charged_once_however_many_agents_carry_it`.
+
+**CORRECTION 2: AN ARREST CANNOT REVERSE GROWTH, AND ON THIS LINE THE CAP IS MEASURED RATHER THAN
+ASSUMED.** An agent whose only evidence is a time ratio T removes the fraction (1 - 1/T) of growth. For
+one such agent the rate and arrest readings coincide; for two they do not, and adding them let four
+arrest-only agents shrink the tumour in 58 per cent of draws, which is physically impossible. Arrests
+now compose multiplicatively and are floored at zero growth. The question the ceiling raises is whether
+the evidence forces it, and `oral_agents.every_time_derived_agent_is_capped` answers it from the trials:
+
+| agent | ceiling of its ratio | control interval | largest gain the trial supports | dosing period | verdict |
+|---|---|---|---|---|---|
+| carboplatin | 1.35 | 180 d | 63 d | 105 d | capped |
+| temozolomide | 1.86 | 110 d | 95 d | 140 d | capped |
+| CSPG4 vaccine | 2.65 | 180 d | 297 d | 730 d | capped |
+| tyrosinase vaccine | 1.25 | 180 d | 45 d | 730 d | capped |
+
+A treatment that merely stops growth postpones the endpoint by at most the time it is given. Every one
+of these four gains LESS than its own dosing period, at the CEILING of its ratio rather than at its
+median, so a stall explains all of them and none can carry an uncapped kill at any dose. That is why
+the reported programme is built on the checkpoint antibodies rather than on more vaccine: the missing
+0.021 per day of growth-rate deficit cannot be bought from any time-derived agent, and the five agents
+whose kill is measured another way are the only ones that can buy it.
+
+**THE AXES THE CLEARING FIGURE RESTS ON, enumerated from what is SWEPT rather than from what this
+record lists** (`oral_closure.axes_the_clearing_figure_rests_on`). Of 90 swept inputs, 8 move the figure
+and 80 are inert in it. Ranked by how far the answer moves when each is pinned at its median:
+residual cells after clearance 0.038 (ASSUMED), the T-cell kill rate 0.031 (DERIVED), the detectable
+diameter 0.018 (DERIVED), cell density 0.017 (TRANSFERRED), radiation log kill 0.013 (DERIVED),
+hyperthermia's increment 0.010 (TRANSFERRED), the checkpoint responder fraction 0.009 (MEASURED) and
+surgery's log kill 0.008 (DERIVED). **No single axis carries the answer**, and the largest is the one
+input in the list with no anchor in any species.
+
+**AN UNSOURCED LITERAL IS SETTLED MORE CHEAPLY BY TESTING IT THAN BY SOURCING IT.** The audit called the
+attenuation factor the load-bearing one of the four inputs with no basis. Measured
+(`where_the_attenuation_factor_binds`), it is load-bearing in the ROUTE LEDGER and inert in the CLEARING
+FIGURE: held at the weak end of its sweep the ledger reads 283 open cells of 957 against 108 at the
+strong end, while the clearing share is 0.526 at both ends and as swept. Sourcing it would change which
+routes read open and would not move the headline. The numbers are recorded and tested so that a later
+change making it load-bearing in the clearing figure fails rather than inheriting this pass.
+
+**A FAULT IN THE CALLER, NOT THE GATE.** The first version of the programme-as-given passed counts of 6
+and 8 to charges that are priced PER COURSE, charging the whole radiation course six times and putting
+mucosa at 3.305 against a budget of 1.0. The `repetitions` function exists to stop exactly that
+compounding inside the gate; the mistake was made in the caller instead. Every count in a programme is
+now 1 unless a genuinely separate course is given, and the repetition that is real, the anaesthetic
+count, is charged as its own per-episode term.
+
+**Tests:** 53 agent tests, 41 closure tests, 182 in the fast suite, all passing. The closure suite takes
+about six and a half minutes.

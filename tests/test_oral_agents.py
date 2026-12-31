@@ -433,3 +433,32 @@ def test_the_local_field_cannot_reach_bone_at_full_strength():
     a = ag.ACCESS_BY_EFFECTOR[Effector.ELECTROCHEMOTHERAPY][Barrier.BONE]
     assert a.dist.interval(0.999)[1] < 1.0
     assert "32187017" in a.sources
+
+
+# ---------------------------------------------------------------------------
+# Shrink or stall: which agents may carry an uncapped kill.
+# ---------------------------------------------------------------------------
+
+def test_every_time_derived_agent_states_the_interval_it_was_measured_against():
+    for a in ag.all_agents():
+        if a.time_ratio is not None:
+            assert a.key in ag.CONTROL_INTERVAL_DAYS, (
+                f"{a.key} carries a time ratio with no control interval recorded, so whether its "
+                f"gain outlasts its dosing period cannot be decided")
+
+
+def test_every_time_derived_agent_on_this_line_is_capped_at_stopping_growth():
+    r = ag.every_time_derived_agent_is_capped()
+    assert r["all_time_derived_agents_are_capped"]
+    for key, row in r["rows"].items():
+        # The cap must hold at the CEILING of the ratio, not merely at its median.
+        assert row["largest_gain_the_trial_supports_days"] < row["dosing_period_days"], key
+
+
+def test_the_uncapped_agents_are_the_ones_measured_another_way():
+    r = ag.every_time_derived_agent_is_capped()
+    uncapped = r["agents_whose_kill_is_uncapped_because_it_is_measured_another_way"]
+    assert uncapped, "some agent must be able to exceed an arrest or no deficit can ever be closed"
+    for key in uncapped:
+        assert ag.AGENT_BY_KEY[key].time_ratio is None
+        assert ag.AGENT_BY_KEY[key].kill_per_day is not None

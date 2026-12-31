@@ -12,6 +12,7 @@ from canine_dsp import oral_closure as cl
 from canine_dsp import oral_escapes as esc
 from canine_dsp import oral_growth as gr
 from canine_dsp import oral_sites as st
+from canine_dsp import oral_toxicity as tox
 from canine_dsp.oral_escapes import Effector, Link
 
 
@@ -315,3 +316,89 @@ def test_pairing_the_draw_changes_the_answer():
     unpaired = cl.kill_at(vaccine, site, _state(), np.random.default_rng(4), 4000)
     assert float(np.mean(unpaired - g > 0.0)) > 0.0, "unpaired draws make some tumours shrink"
     assert float(np.mean(paired - g > 0.0)) == 0.0
+
+
+# ---------------------------------------------------------------------------
+# One measurement, charged once. An arrest bounded by one.
+# ---------------------------------------------------------------------------
+
+def test_five_agents_share_two_kill_measurements():
+    # The fact that makes the rest of this section necessary.
+    from collections import defaultdict
+    shared = defaultdict(list)
+    for a in ag.all_agents():
+        if a.kill_per_day is not None:
+            shared[a.kill_per_day.name].append(a.key)
+    multi = {k: v for k, v in shared.items() if len(v) > 1}
+    assert multi, "this line has kill inputs carried by more than one agent"
+    assert sum(len(v) for v in multi.values()) >= 5
+
+
+def test_one_measurement_is_charged_once_however_many_agents_carry_it():
+    rng = np.random.default_rng(0)
+    site = cl._site("gingiva_mandible")
+    state = _state()
+    bar = cl.bar_draws_for(state.stage, rng, 4000)
+    one = cl.net_rate(("anti_pd1_antibody",), site, state, bar, np.random.default_rng(5), 4000)
+    two = cl.net_rate(("anti_pd1_antibody", "anti_ctla4_antibody"), site, state, bar,
+                      np.random.default_rng(5), 4000)
+    k1 = float(np.median(one["kill_per_day"]))
+    k2 = float(np.median(two["kill_per_day"]))
+    # The second agent adds, because it raises the share of dogs responding, but NOT a second full
+    # measured rate: summing the agents would double it exactly.
+    assert k2 > k1
+    assert k2 < 2.0 * k1, "two agents carrying one measurement must not charge it twice"
+
+
+def test_an_arrest_can_never_reverse_growth():
+    r = cl.arrest_cannot_reverse_growth(n=4000)
+    assert r["share_where_the_composed_form_shrinks_the_tumour"] == 0.0
+    # And the additive form, which this replaced, does exactly that.
+    assert r["share_where_the_additive_form_would_have"] > 0.2
+    assert r["median_growth_remaining"] > 0.0
+
+
+def test_the_arrest_and_kill_terms_are_reported_separately():
+    rng = np.random.default_rng(1)
+    site = cl._site("gingiva_mandible")
+    state = _state()
+    bar = cl.bar_draws_for(state.stage, rng, 2000)
+    prog = cl.VACCINE_PROGRAMME + ("anti_pd1_antibody",)
+    r = cl.net_rate(prog, site, state, bar, rng, 2000)
+    assert "cspg4_electrovaccination" in r["arrest_agents"]
+    assert "anti_pd1_antibody" in r["kill_agents"]
+    assert not set(r["arrest_agents"]) & set(r["kill_agents"])
+
+
+def test_the_axes_the_clearing_figure_rests_on_are_enumerated_from_what_is_swept():
+    r = cl.axes_the_clearing_figure_rests_on(n=600, seed=3)
+    assert r["rows"], "no swept input was found, so the enumeration is reading nothing"
+    # Most swept inputs are inert in any one figure; the point is to say which are not.
+    assert len(r["swept_but_inert_here"]) > len(r["axes_this_figure_rests_on"])
+    assert r["the_dominant_unknown"] is not None
+    # Pinning an axis must not change the answer by more than the answer itself.
+    for row in r["rows"]:
+        assert 0.0 <= row["share_with_this_axis_pinned"] <= 1.0
+
+
+def test_an_unsourced_input_is_settled_by_testing_which_answer_it_moves():
+    r = cl.where_the_attenuation_factor_binds(n=120, seed=4)
+    assert r["binds_in_the_ledger"], (
+        "if this stops moving the ledger the audit's wording must change with it")
+    assert not r["binds_in_the_clearing_figure"]
+    assert r["results"]["held at the weak end"]["open_cells"] > \
+           r["results"]["held at the strong end"]["open_cells"]
+
+
+def test_the_reported_programme_is_every_agent_priced_and_exists_today():
+    for key in cl.CLOSING_PROGRAMME:
+        a = ag.AGENT_BY_KEY[key]
+        assert a.tier is ag.Tier.EXISTS_TODAY, f"{key} is not an agent that exists today for a dog"
+    keys = set(cl.CLOSING_PROGRAMME)
+    unpriced = set(tox.agents_carrying_a_kill_with_no_harm_entry()) & keys
+    assert not unpriced, f"the reported programme rests on unpriced agents: {sorted(unpriced)}"
+
+
+def test_the_reported_programme_is_survivable():
+    g = tox.gate(cl.CLOSING_PROGRAMME_AS_GIVEN, n=3000)
+    assert g["passes"], f"binding organ {g['binding_organ']} at {g['worst_organ_load']:.3f}"

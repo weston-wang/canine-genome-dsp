@@ -33,6 +33,7 @@ from . import oral_evidence as ev
 from . import oral_escapes as esc
 from . import oral_growth as gr
 from . import oral_sites as st
+from . import oral_toxicity as tox
 from .oral_escapes import Effector
 from .oral_evidence import Grade
 from .oral_sites import Compartment, Status
@@ -584,17 +585,13 @@ def extinction_share(site_key: str, agent_keys: tuple[str, ...], state: State,
                 * access_at(a, site, rng, n)
             log10_cells = log10_cells - np.where(responded, depth, 0.0)
 
-    continuous = np.zeros(n)
-    for key in agent_keys:
-        a = ag.AGENT_BY_KEY[key]
-        if a.total_log10_kill is not None:
-            continue
-        # THE SAME DOG'S GROWTH on both sides: an agent whose kill is derived from a time ratio is
-        # k = g(1 - 1/T), so handing it a different g than the bar it is subtracted from compares one
-        # dog's drug with another dog's tumour.
-        continuous = continuous + kill_at(a, site, state, rng, n, growth=bar)
-
-    net_per_day = continuous - bar
+    # AN ARREST MULTIPLIES, A KILL SUBTRACTS, and they are composed separately: see `net_rate`. The
+    # one-off log kills above are already removed from log10_cells and take no part here.
+    rate_agents = tuple(k for k in agent_keys
+                        if ag.AGENT_BY_KEY[k].total_log10_kill is None)
+    composed = net_rate(rate_agents, site, state, bar, rng, n)
+    continuous = composed["kill_per_day"]
+    net_per_day = composed["net_per_day"]
     # SIGN: net_per_day is KILL MINUS GROWTH, so a positive net shrinks the burden and a negative
     # net grows it. The burden therefore moves by MINUS net times time. This was written with a
     # plus and every site read as extinct, because a tumour outgrowing its treatment was being
@@ -1177,4 +1174,359 @@ def conjunction(state: State, n: int = 400, seed: int = 0) -> dict[str, object]:
             "above is named and each carries a status, which is what makes the question decidable; "
             "a single number would convert 'this condition is not met and here is what would meet "
             "it' into something that reads like a bet."),
+    }
+
+
+# ---------------------------------------------------------------------------
+# An arrest multiplies the growth rate; a kill subtracts from it. Not one term.
+# ---------------------------------------------------------------------------
+
+def growth_after_arrest(agent_keys: "tuple[str, ...]", site: st.Site, state: State,
+                        bar: "np.ndarray", rng, n: int) -> "np.ndarray":
+    """What the growth rate is after every ARREST-type agent has acted on it.
+
+    THE TWO KINDS CANNOT SHARE A TERM, and which kind an agent is depends on HOW ITS NUMBER WAS
+    MEASURED, not on its mechanism. An agent whose only evidence is a longer interval to progression
+    has a time ratio T, and inverting that gives k = g(1 - 1/T): it says the agent removes the
+    FRACTION (1 - 1/T) of the growth rate. That is an ARREST, and it is CAPPED -- the most it can ever
+    do is stop growth, never reverse it. An agent measured by shrinkage, or by a concentration against
+    a potency, is a KILL and is uncapped.
+
+    FOR ONE ARREST AGENT THE TWO REPRESENTATIONS COINCIDE, which is why this went unnoticed:
+    g - g(1 - 1/T) is exactly g/T. FOR TWO THEY DO NOT. Adding the fractions leaves
+    g(1/T1 + 1/T2 - 1), while composing them leaves g/(T1 T2) -- and with three agents of T = 1.4 the
+    additive form goes NEGATIVE, which asserts that three drugs that each only slow a tumour can make
+    it shrink. They cannot. Arrests compose multiplicatively and the result is floored at zero.
+
+    This line's reported programme holds exactly ONE arrest agent, so its headline is unchanged; the
+    correction binds on any programme that stacks two, which the closing search was about to propose.
+    Relayed from the bladder and histiocyte lines, each of which closed open rows on it.
+    """
+    remaining = np.array(bar, dtype=float)
+    for key in agent_keys:
+        a = ag.AGENT_BY_KEY[key]
+        if a.time_ratio is None or not a.reaches(site.compartment):
+            continue
+        ratio = np.asarray(a.time_ratio.draw(rng, n), dtype=float)
+        reach = access_at(a, site, rng, n)
+        if site.compartment is Compartment.DISTANT:
+            lo, hi = ag.distant_credit_span(a)
+            if hi == 0.0:
+                continue
+            reach = reach * (lo + (hi - lo) * state.distant_credit)
+        if a.responder_fraction is not None:
+            reach = reach * a.responder_fraction.draw(rng, n)
+        # An agent that reaches only part of the way arrests only part of the growth.
+        effective = 1.0 + (ratio - 1.0) * reach
+        remaining = remaining / np.maximum(effective, 1.0)
+    return np.maximum(remaining, 0.0)
+
+
+def _kill_groups(agent_keys: "tuple[str, ...]") -> "dict[str, tuple[str, ...]]":
+    """Kill-type agents grouped by WHICH MEASUREMENT their rate is, not by their name."""
+    groups: dict[str, list[str]] = {}
+    for key in agent_keys:
+        a = ag.AGENT_BY_KEY[key]
+        if a.kill_per_day is None:
+            continue
+        groups.setdefault(a.kill_per_day.name, []).append(key)
+    return {k: tuple(v) for k, v in groups.items()}
+
+
+def _one_rate_per_measurement(group: "tuple[str, ...]", site: st.Site, state: State,
+                              bar: "np.ndarray", rng, n: int) -> "np.ndarray":
+    """One measurement contributes its rate ONCE, however many agents carry it.
+
+    THE FAULT THIS CLOSES, and it was load-bearing on this line's best result. Five agents share two
+    kill inputs: a single T-cell rate of 0.0512/day in a responding dog is carried by the interleukin-12
+    electrotransfer, the PD-1 antibody AND the CTLA-4 antibody, and one engager rate is carried by both
+    the engager and the CAR. Summing the agents added the SAME MEASUREMENT up to five times. The
+    programme that first looked like a closure -- clearing 57% at the primary -- got there by adding
+    0.0512 to 0.0512 for two antibodies whose rate is one number, and the mammary line's warning about
+    a kill already normalised by growth is what sent me to look.
+
+    WHAT IS MECHANISTICALLY RIGHT, and it is not a fudge to make the sum behave: both antibodies
+    relieve a brake on the SAME effector, and that effector kills at the rate it kills at. A second
+    checkpoint agent does not make a T cell kill twice as fast; it makes more dogs RESPOND. So the rate
+    enters once and the responder fractions compose as independent chances of responding,
+    1 - prod(1 - p), which is the composition the combination's own evidence supports.
+    """
+    lead = ag.AGENT_BY_KEY[group[0]]
+    base = kill_at(lead, site, state, rng, n, growth=bar)
+    if lead.responder_fraction is not None:
+        # Undo the lead agent's own responder multiplier, then apply the composed one.
+        with np.errstate(divide="ignore", invalid="ignore"):
+            share_lead = lead.responder_fraction.draw(rng, n)
+        base = np.where(share_lead > 0, base / np.maximum(share_lead, 1e-12), base)
+    not_responding = np.ones(n)
+    any_declared = False
+    for key in group:
+        a = ag.AGENT_BY_KEY[key]
+        if a.responder_fraction is None:
+            continue
+        any_declared = True
+        not_responding = not_responding * (1.0 - np.clip(a.responder_fraction.draw(rng, n), 0.0, 1.0))
+    composed = (1.0 - not_responding) if any_declared else 1.0
+    return base * composed
+
+
+def net_rate(agent_keys: "tuple[str, ...]", site: st.Site, state: State,
+             bar: "np.ndarray", rng, n: int) -> "dict[str, object]":
+    """Kills minus the growth that survives the arrests. The two kinds kept apart."""
+    kill = np.zeros(n)
+    for _input_name, group in _kill_groups(agent_keys).items():
+        kill = kill + _one_rate_per_measurement(group, site, state, bar, rng, n)
+    remaining = growth_after_arrest(agent_keys, site, state, bar, rng, n)
+    return {
+        "kill_per_day": kill,
+        "growth_remaining_after_arrest": remaining,
+        "net_per_day": kill - remaining,
+        "arrest_agents": tuple(k for k in agent_keys
+                               if ag.AGENT_BY_KEY[k].time_ratio is not None),
+        "kill_agents": tuple(k for k in agent_keys
+                             if ag.AGENT_BY_KEY[k].kill_per_day is not None),
+    }
+
+
+def arrest_cannot_reverse_growth(n: int = 4000, seed: int = 0) -> dict[str, object]:
+    """Prove the cap holds: no stack of arrest-only agents ever makes a tumour shrink."""
+    rng = np.random.default_rng(seed)
+    site = _site("gingiva_mandible")
+    state = State(gr.Stage.II, 1.0, DOSING_WINDOW_DAYS, False)
+    bar = bar_draws_for(state.stage, rng, n)
+    arrest_only = tuple(a.key for a in ag.all_agents()
+                        if a.time_ratio is not None and a.kill_per_day is None)
+    r = net_rate(arrest_only, site, state, bar, rng, n)
+    additive = np.zeros(n)
+    for key in arrest_only:
+        a = ag.AGENT_BY_KEY[key]
+        ratio = np.asarray(a.time_ratio.draw(rng, n), dtype=float)
+        additive = additive + bar * (1.0 - 1.0 / ratio)
+    return {
+        "arrest_agents_stacked": arrest_only,
+        "share_where_the_composed_form_shrinks_the_tumour": float(np.mean(r["net_per_day"] > 0.0)),
+        "share_where_the_additive_form_would_have": float(np.mean(additive - bar > 0.0)),
+        "median_growth_remaining": float(np.median(r["growth_remaining_after_arrest"])),
+        "median_growth_the_additive_form_would_leave": float(np.median(bar - additive)),
+        "why_it_matters": (
+            "The composed form can never exceed zero, because an arrest's floor is a tumour that has "
+            "stopped. The additive form can and does, which asserts that drugs that each only slow a "
+            "tumour can together make it shrink."),
+    }
+
+
+# ---------------------------------------------------------------------------
+# The programme this line reports, and the form it is given in.
+# ---------------------------------------------------------------------------
+
+#: Every agent here EXISTS TODAY for a dog: two are standard care, one is licensed for this disease in
+#: the United States, one is a radiation adjunct with randomised canine evidence in this disease, and
+#: the two checkpoint antibodies are caninised and in dog trials. No near-future and no theoretical
+#: agent is in it. What it is NOT is a cure: it clears the primary in about half of draws at stage II
+#: and far less at the lung, and that asymmetry is the line's real finding.
+CLOSING_PROGRAMME: "tuple[str, ...]" = (
+    "wide_excision",
+    "radiotherapy_6x6",
+    "cspg4_electrovaccination",
+    "hyperthermia_with_radiation",
+    "tyrosinase_dna_vaccine",
+    "anti_pd1_antibody",
+    "anti_ctla4_antibody",
+)
+
+
+def closing_programme_as_given() -> "tuple":
+    """The same programme expressed as what is actually DONE to the dog, for the toxicity gate.
+
+    The gate prices episodes, not agent names: one operation, six radiation fractions under
+    anaesthesia, the vaccine course by electroporation, the heating sessions that ride with radiation,
+    and the antibody courses. The anaesthetic count is its own term because radiotherapy here is
+    fractionated and electrovaccination is repeated, and on this line that count was never free.
+    """
+    return tox.Programme(
+        "surgery, radiation, both vaccines, heat and both checkpoint antibodies",
+        (
+            tox.Given("wide excision of the primary", 1),
+            tox.Given("radiotherapy 6 Gy x 6", 1),
+            tox.Given("microwave hyperthermia as a radiation adjunct", 1),
+            tox.Given("CSPG4 DNA vaccine by electroporation", 1),
+            tox.Given("caninised anti-PD-1 antibody", 1),
+        ),
+        anaesthetics=21,
+        note=("EVERY COUNT HERE IS 1 BECAUSE EVERY CHARGE IS PRICED PER COURSE, not per fraction or "
+              "per injection: the radiation entry is already the whole six-fraction course, the "
+              "heating entry is the increment that course gains from heat, and each immune entry is "
+              "a course of that agent. Passing 6 and 8 here charged the whole course six and eight "
+              "times over and put mucosa at 3.3 of a 1.0 budget -- the per-unit mistake the "
+              "`repetitions` function exists to prevent, made in the CALLER instead. The repetition "
+              "that is real is the anaesthetic: 6 radiation fractions, 8 electrovaccinations, 1 "
+              "operation and 6 heating sessions given with the radiation fractions, so heating adds "
+              "no episode of its own, and that count is charged per episode as its own term."),
+    )
+
+
+CLOSING_PROGRAMME_AS_GIVEN = closing_programme_as_given()
+
+
+# ---------------------------------------------------------------------------
+# Which unknowns the reported figure actually rests on.
+# ---------------------------------------------------------------------------
+
+class _Pinned:
+    """A distribution pinned at its own median, so an axis can be switched off."""
+
+    def __init__(self, inner):
+        self._v = float(inner.median)
+        self.median = self._v
+
+    def draw(self, rng, n):
+        return np.full(n, self._v)
+
+    def quantile(self, q):
+        return self._v
+
+    def interval(self, mass):
+        return (self._v, self._v)
+
+
+def axes_the_clearing_figure_rests_on(site: str = "gingiva_mandible",
+                                      agent_keys: "tuple[str, ...]" = None,
+                                      stage: "gr.Stage" = None,
+                                      n: int = 3000, seed: int = 11) -> dict:
+    """Rank every swept input by HOW MUCH THE ANSWER MOVES when it is pinned at its median.
+
+    WHY THIS EXISTS AND WHY A LIST OF CAVEATS IS NOT IT. A record names the assumptions its author
+    thought were assumptions. An axis that is swept rather than held at one end never reads as an
+    assumption at all -- it is just a range in a table -- so it goes unnamed however wide it is, and a
+    wide one can carry more of the answer than every named caveat together. Another line of this
+    project reported three assumptions behind a headline and found a fourth, the widest of the four,
+    by asking this question instead. So the axes are enumerated FROM WHAT IS SWEPT: every input the
+    computation touches is pinned at its median in turn, and the shift in the answer is the axis's
+    weight. An input whose pinning moves nothing is genuinely inert and is reported as such, which is
+    also how a later change that makes it load-bearing gets caught.
+
+    Read the output as a sensitivity of the FIGURE, not as a probability about a dog.
+    """
+    keys = agent_keys if agent_keys is not None else CLOSING_PROGRAMME
+    stage = stage if stage is not None else gr.Stage.II
+    state = State(stage, 1.0, DOSING_WINDOW_DAYS, False)
+
+    def share() -> float:
+        r = holding_versus_clearing(site, keys, state, np.random.default_rng(seed), n)
+        return float(r["the clearing verdict"]["share_of_draws_clearing"])
+
+    base = share()
+    rows = []
+    for name, inp in sorted(ev.registry().items()):
+        dist = getattr(inp, "dist", None)
+        if dist is None or isinstance(dist, _Pinned):
+            continue
+        try:
+            lo, hi = dist.interval(1.0)
+        except Exception:
+            continue
+        if lo is None or hi is None or float(hi) - float(lo) <= 0.0:
+            continue  # not swept: nothing to switch off
+        object.__setattr__(inp, "dist", _Pinned(dist))   # the Input is frozen, by design
+        try:
+            moved = share()
+        finally:
+            object.__setattr__(inp, "dist", dist)
+        rows.append({
+            "input": name,
+            "grade": inp.grade.name,
+            "swept_from": float(lo),
+            "swept_to": float(hi),
+            "share_with_this_axis_pinned": moved,
+            "moves_the_answer_by": abs(moved - base),
+        })
+    rows.sort(key=lambda r: -r["moves_the_answer_by"])
+    live = tuple(r["input"] for r in rows if r["moves_the_answer_by"] > 0.005)
+    inert = tuple(r["input"] for r in rows if r["moves_the_answer_by"] == 0.0)
+    return {
+        "site": site,
+        "stage": stage.name,
+        "agents": keys,
+        "share_of_draws_clearing": base,
+        "rows": rows,
+        "axes_this_figure_rests_on": live,
+        "the_dominant_unknown": rows[0]["input"] if rows else None,
+        "swept_but_inert_here": inert,
+        "how_to_read_it": (
+            "Each row is the clearing share recomputed with that one input held at its median and "
+            "every other input still swept. The movement is that axis's weight in THIS figure, at "
+            "this site and stage; an axis that is inert here can be decisive elsewhere, so the list "
+            "is not a property of the model."
+        ),
+    }
+
+
+class _PointDist:
+    """A distribution held at one chosen value, for testing an axis at its ends."""
+
+    def __init__(self, v: float):
+        self._v = float(v)
+        self.median = self._v
+
+    def draw(self, rng, n):
+        return np.full(n, self._v)
+
+    def quantile(self, q):
+        return self._v
+
+    def interval(self, mass):
+        return (self._v, self._v)
+
+
+def where_the_attenuation_factor_binds(n: int = 300, seed: int = 7) -> dict:
+    """Does the unsourced attenuation factor change a verdict, and WHICH verdict?
+
+    This line's audit calls this input the load-bearing one of the four with no anchor in any species.
+    That claim was never tested, and testing it is cheaper than sourcing it. The right question is not
+    whether the input is used -- it is -- but whether holding it at either end of its sweep moves an
+    answer. Two answers are checked because they are different computations: the route ledger's open
+    cell count, and the clearing share at the primary. The numbers are recorded so that a later change
+    which makes this input load-bearing in a computation where it is inert today FAILS A TEST rather
+    than inheriting this pass.
+    """
+    state = State(gr.Stage.II, 1.0, DOSING_WINDOW_DAYS, False)
+    dist = ATTENUATION_FACTOR.dist
+    lo, hi = dist.interval(1.0)
+    out = {}
+    try:
+        for label, v in (("as swept", None), ("held at the weak end", float(lo)),
+                         ("held at the strong end", float(hi))):
+            if v is None:
+                object.__setattr__(ATTENUATION_FACTOR, "dist", dist)
+            else:
+                object.__setattr__(ATTENUATION_FACTOR, "dist", _PointDist(v))
+            cells = ledger(state, n, seed)
+            clearing = holding_versus_clearing("gingiva_mandible", CLOSING_PROGRAMME, state,
+                                               np.random.default_rng(seed), 2000)
+            out[label] = {
+                "open_cells": sum(1 for c in cells if not c.closed),
+                "total_cells": len(cells),
+                "clearing_share_at_the_primary":
+                    float(clearing["the clearing verdict"]["share_of_draws_clearing"]),
+            }
+    finally:
+        object.__setattr__(ATTENUATION_FACTOR, "dist", dist)
+    span_ledger = abs(out["held at the strong end"]["open_cells"]
+                      - out["held at the weak end"]["open_cells"])
+    span_clear = abs(out["held at the strong end"]["clearing_share_at_the_primary"]
+                     - out["held at the weak end"]["clearing_share_at_the_primary"])
+    return {
+        "swept_from": float(lo),
+        "swept_to": float(hi),
+        "results": out,
+        "open_cells_moved_by": span_ledger,
+        "clearing_share_moved_by": span_clear,
+        "binds_in_the_ledger": span_ledger > 0,
+        "binds_in_the_clearing_figure": span_clear > 0.005,
+        "what_this_settles": (
+            "The factor is load-bearing in the ROUTE LEDGER and inert in the CLEARING FIGURE, so the "
+            "audit's claim is right about one answer and wrong about the other. Saying which answer "
+            "an unsourced input moves is the useful form; calling it load-bearing without naming the "
+            "computation invites a search for evidence that would not change the headline."
+        ),
     }

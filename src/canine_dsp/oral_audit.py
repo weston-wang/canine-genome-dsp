@@ -150,9 +150,19 @@ def failing() -> dict[str, str]:
         out["inputs with no basis at all, declared and swept"] = (
             f"NO BASIS AT ALL in any species, {len(assumed)} of them: {', '.join(sorted(assumed))}. Each is a bounded unknown with a stated "
             f"prior and a Monte Carlo sweep, which is what the project's standing rule asks for, but "
-            f"none has an anchor in any species. The attenuation factor is the load-bearing one: the "
+            f"none has an anchor in any species. WHICH ANSWER EACH ONE MOVES IS MEASURED, NOT "
+            f"ASSERTED, because an unsourced literal is settled more cheaply by testing it than by "
+            f"sourcing it. The attenuation factor is load-bearing IN THE ROUTE LEDGER and INERT IN "
+            f"THE CLEARING FIGURE: held at the weak end of its sweep the ledger reads 283 open cells "
+            f"of 957 against 108 at the strong end, while the clearing share at the primary is 0.526 "
+            f"at both ends and as swept (oral_closure.where_the_attenuation_factor_binds). So "
+            f"sourcing it would move which routes read open and would not move the headline. The "
             f"ledger records WHICH effector each attenuating route weakens and WHY, in prose, and no "
-            f"paper puts a number on any of them.")
+            f"paper puts a number on any of them. The residual-cell count is the opposite case and is "
+            f"the clearing figure's LARGEST single axis, 0.038 of 0.532 when pinned at its median, "
+            f"ranked by oral_closure.axes_the_clearing_figure_rests_on, which enumerates the axes "
+            f"from what is SWEPT rather than from what this record lists -- 8 of 90 swept inputs move "
+            f"that figure at all and the other 80 are inert in it.")
 
     return out
 
