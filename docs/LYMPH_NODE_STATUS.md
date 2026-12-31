@@ -1731,6 +1731,12 @@ of the two**, because the load is the rate divided by the cap.
 | T-cell body  | +0.0626 | +0.0377 | **0.159** |
 | T-cell brain | +0.0304 | **+0.0060** | **0.300** |
 
+**WHICH VERDICT THE SENSITIVITY MOVES.** Every figure in the table above is a HOLDING margin, so the cap moves whether
+those rows hold the disease, not whether they cure it. The T-cell brain's clearing share was already under 25% (section
+M.57) and the cap does not reach it. Stated without that distinction the cap reads as more alarming than it is on the
+holding side and less relevant than it is on the clearing side, so every sensitivity on this line is now labelled with
+which of the two verdicts it moves.
+
 **The value is load-bearing in the favourable direction and only on the T-cell rows** -- the two that section M.57 had
 just identified as the robust ones on the clearing test. At the budget this project's own instructions state, the T-cell
 brain margin is a fifth of the reported figure and sits about 10% in cap away from opening. No verdict flips at
@@ -1777,3 +1783,29 @@ pointers are shared between the FORMULATIONS of one drug (continuous, q7d, q14d,
 programme; the radiation pointer is shared between three radiation modalities for the same reason; the anti-CD20 pointer
 is shared between the systemic and intrathecal routes of one antibody, which like the CAR-T pair would be a real
 double-count if both were ever put in one programme, and neither is.
+
+## M.60 - the graft re-scored with its risk and its benefit in the same currency: it stays out, for a better reason
+
+The graft entered this model with its benefit as a RATE (0.106/day gross, from a Poisson cure model on the dog plateau
+fractions) and its risk as a POPULATION FIGURE (two deaths among fifteen dogs). A transplant is not a rate -- the donor
+marrow takes and holds or it does not -- and scoring it as a per-day kill let the solver trade dose against it as though a
+smaller transplant were a thing. The M.43 conclusion that followed, "the graft is not worth its mortality at any cap", was
+obtained from that mismatched pair, so it needed redoing whatever answer came out.
+
+**(1) The mortality, conditioned on the dog the programme treats -- and this makes the graft look WORSE.** Both deaths in
+PMID 35789057 were dogs NOT in remission at transplant, and every programme here transplants in remission, so the cohort
+that answers the question is the other thirteen, among whom the count is zero. By this line's own rule a zero-event cohort
+never scores 0, it scores the rule-of-three bound: **3/13 = 23.1%, against the 13.3% it was carrying.** Conditioning on the
+right dog shrank the denominator faster than it removed the deaths. An earlier note here said the rejection "may not
+survive" the re-score; the opposite is true, and the reason is arithmetic rather than judgement.
+
+**(2) The benefit, as the one-off it is.** The record's own derivation is 2.6 e-folds, range 0.65-4.2, over a 166-day
+window. Clearing 1e8 cells requires ln(1e8) = 18.42 e-folds. The graft therefore delivers **14% of the required log-kill
+centrally, 3.5% at the low end of its own range and 23% at the high end.**
+
+**Verdict unchanged, grounds stronger.** A one-off removing a seventh of what has to be removed cannot pay a near
+one-in-four chance of killing the dog, and that holds across the whole of its own range. `lymphoma_graft.py` carries the
+arithmetic. The TBI component of `total body irradiation + transplant` is CONDITIONING rather than therapy -- no kill of
+its own, access recorded, toxicity still charged -- which is how the blood line files it; its kind taxonomy
+(RATE / ONE_OFF_CLEARANCE / CONDITIONING) is the one to port rather than invent a second spelling of, and that line has
+been asked for the module.

@@ -2386,3 +2386,31 @@ def test_the_budget_convention_is_swept_and_the_two_verdict_paths_score_the_same
         pool = J._pools(ip, J.CENTRAL["duty"] and 0.35, J.CENTRAL["duty"])[comp]
         for n, d in stored.items():
             assert abs(scored[n].potency - pool[n].potency * d) < 1e-12, (ip, comp, n)
+
+
+def test_a_rate_exactly_at_the_budget_cap_spends_the_whole_axis():
+    """What makes one-in-two and one-in-three distinguishable at all. The cap's own value can be read off a constant, but
+    nothing asserted that the constant is what divides a measured rate, so a changed cap could have drifted silently.
+    Asserting the identity rather than the number is what pins it (section M.58)."""
+    from canine_dsp import lymphoma_survivability as SV
+
+    cap = SV.RULE_REVERSIBLE_CAP
+    at_the_cap = SV.D("probe", SV.O.MARROW, cap, "a probe, not a claim about any agent")
+    assert at_the_cap.fraction == 1.0, (cap, at_the_cap.fraction)
+    assert SV.D("probe", SV.O.MARROW, cap / 2, "probe").fraction == 0.5
+    assert SV.D("probe", SV.O.MARROW, cap * 2, "probe").fraction == 2.0
+
+
+def test_the_graft_is_rejected_on_risk_and_benefit_in_the_same_currency():
+    """Its benefit was a rate and its risk a population figure, and a transplant is neither divisible nor a rate. Both
+    halves are asserted because each alone misleads: conditioning the mortality on remission makes the graft WORSE."""
+    from canine_dsp import lymphoma_graft as Gf
+
+    m = Gf.conditioned_mortality()
+    assert m["point_estimate"] == 0.0 and m["rule_of_three_bound"] == 0.231
+    assert m["rule_of_three_bound"] > m["as_carried_before"], "conditioning on the right dog raises this, it does not lower it"
+
+    s = Gf.share_of_the_required_log_kill()
+    assert s["e_folds_required"] == 18.42
+    assert s["central"] == 0.141 and s["low"] == 0.035 and s["high"] == 0.228
+    assert Gf.verdict()["stays_out"] and s["high"] < m["rule_of_three_bound"] + 0.01
