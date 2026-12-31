@@ -3969,3 +3969,23 @@ nitrosourea repaired by the same enzyme, so it is not an independent fallback.**
 source is worth more than it was.
 
 Module `hsa_distant_credit`, 8 tests. 111 tests pass across the affected files.
+
+### Addendum: the relay's own correction, and the one thing it asked for that was missing
+
+The correction (halving distant credit wholesale can charge the same discount twice, so the test
+must be per agent) was already satisfied by the pass above: each of the seven rates names its trial
+and its readout site, and only the one whose readout site differs from the site it is credited at was
+discounted. **And the answer is the one the correction predicted:** the macrophage activator is
+whole-dog calibrated against an arm whose failure mode is distant disease, so its distant discount is
+already inside the hazard ratio. Computed, not assumed — the spleen is out in both arms of the 32-dog
+trial, so there was no primary left to measure.
+
+**What it did ask for that was missing: compare cell counts, not only the binding cell.** On this
+line a rate discount moves **zero** cells, and the reason is worth more than the answer. **Neither
+agent that carries the open corner appears as a closer in the route matrix at all.** Every one of the
+143 closed cells is closed by an agent that exists today; the near-future pair buy the margin inside
+the toxicity budget, not the closure of any route. That is the right way round and it had never been
+stated. The structural gap it exposes is that the two layers are scored over different agent sets, so
+**neither can audit the other** — the matrix cannot see a corner-carrier weaken and the optimiser
+cannot see a cell open. Named in `cell_counts_under_the_discount()` rather than merged, because
+merging them would change what every cell means.

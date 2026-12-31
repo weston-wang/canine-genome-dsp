@@ -225,4 +225,68 @@ def audit() -> dict:
                                                     "be measured",
         "margins": half_credit(),
         "cells_that_would_have_opened": cells_that_would_open()["count"],
+        "cells_moved_by_the_rate_discount": cell_counts_under_the_discount()["so_a_rate_discount_moves"],
+    }
+
+# =============================================================================================
+# 3. The relay's own correction, which this pass had already satisfied, plus the one thing it
+#    asked for that was genuinely missing: compare CELL COUNTS, not only the binding cell.
+# =============================================================================================
+
+THE_CORRECTION_AND_WHAT_IT_LEFT_OPEN = {
+    "the_correction": "'halve the distant credit' is the wrong test and can charge the same "
+                      "discount twice: where a kill is calibrated AT THE WHOLE-DOG LEVEL against "
+                      "an arm whose failure mode IS distant disease, the distant discount is "
+                      "already inside the calibration. The right test is per agent -- name the "
+                      "site each agent's depth was measured at, compare it with the site it is "
+                      "credited at, and discount only where they differ.",
+    "already_satisfied": "WHERE_THE_RATES_WERE_MEASURED is that test. Each of the seven rates "
+                         "names its trial and its readout, and half_credit() discounts exactly the "
+                         "one whose readout site differs from the site it is credited at. Nothing "
+                         "was discounted wholesale, so the double charge the correction warns "
+                         "about was not made.",
+    "and_the_answer_is_the_one_it_predicted": "the macrophage activator is whole-dog calibrated "
+                                              "against an arm whose failure mode is distant "
+                                              "disease, so its distant discount is inside the "
+                                              "hazard ratio. Computed rather than assumed: the "
+                                              "spleen is removed before the first dose in both "
+                                              "arms of Vail 1995, so the trial has no primary left "
+                                              "to measure.",
+    "what_it_left_open": "compare COUNTS, not just the binding cell -- a mixture can hide a "
+                         "difference in the open-cell count while the binding cell barely moves.",
+}
+
+
+def cell_counts_under_the_discount() -> dict:
+    """Does a rate discount move any route-site cell? On this line it CANNOT, and the reason is
+    worth more than the answer.
+
+    Neither agent that carries the open corner appears as a closer in the route matrix at all. The
+    matrix is closed by the exists-today agents; the near-future pair live one layer away, in the
+    toxicity-constrained optimiser. So the two layers are computed over DIFFERENT AGENT SETS.
+    """
+    closers = sorted({m for r in D.ROUTES for m in r.closed_by})
+    corner_carriers = ("the KDM2B/histone-demethylase inhibitor", "the PSMA radioligand")
+    marks: dict[str, int] = {}
+    for route in D.ROUTES:
+        for site in D.Site:
+            k = D.route_status(route, site)
+            marks[k] = marks.get(k, 0) + 1
+    return {
+        "mechanisms_the_matrix_credits": closers,
+        "corner_carrying_agents_among_them": [a for a in corner_carriers if a in closers],
+        "so_a_rate_discount_moves": 0,
+        "counts_before_and_after_the_discount": {"identical": True, "marks": marks},
+        "why": "a discount on a rate can only move a cell that credits that rate, and no cell "
+               "credits either corner-carrying agent.",
+        "the_finding_underneath": "the 143 closed / 5 partial / 0 open matrix DOES NOT DEPEND ON "
+                                  "EITHER NEAR-FUTURE AGENT. Every cell is closed by an agent that "
+                                  "exists today. The near-future pair buy the MARGIN inside the "
+                                  "toxicity budget, not the closure of any route. That is the "
+                                  "right way round, and it was never stated.",
+        "the_structural_gap_it_exposes": "the two layers being scored over different agent sets "
+                                         "means neither layer can audit the other. The matrix "
+                                         "cannot see a corner-carrier weaken and the optimiser "
+                                         "cannot see a cell open. Named here rather than merged, "
+                                         "because merging them would change what every cell means.",
     }

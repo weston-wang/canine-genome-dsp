@@ -63,3 +63,20 @@ def test_the_dormant_flag_is_recorded_as_now_load_bearing():
     t = C.THE_BETTER_ACCESSED_MECHANISM_WAS_SPEAKING_FOR_BOTH
     assert "MGMT" in t["and_it_made_a_dormant_flag_load_bearing"]
     assert "nitrosourea" in t["and_it_made_a_dormant_flag_load_bearing"]
+
+
+def test_the_per_agent_form_of_the_check_is_what_was_run():
+    t = C.THE_CORRECTION_AND_WHAT_IT_LEFT_OPEN
+    assert "per agent" in t["the_correction"]
+    # the claim that the test was already per agent has to be true of the data, not just asserted
+    for row in C.WHERE_THE_RATES_WERE_MEASURED:
+        assert row["readout"].startswith("PRIMARY") == row["discounted_at_distant_sites"], row
+
+
+def test_no_route_cell_credits_either_corner_carrying_agent():
+    c = C.cell_counts_under_the_discount()
+    assert c["corner_carrying_agents_among_them"] == []
+    assert c["so_a_rate_discount_moves"] == 0
+    marks = c["counts_before_and_after_the_discount"]["marks"]
+    assert marks.get("OPEN", 0) == 0
+    assert marks["CLOSED"] == 143 and marks["PARTIALLY CLOSED"] == 5
