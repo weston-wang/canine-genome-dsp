@@ -2259,3 +2259,85 @@ record and drops the tail is not lossy, it is biased, whenever the record is ord
 assertion first and its qualifications last, which is how most evidence records are written. Any
 summary layer that truncates should be checked for which end it keeps before its output is
 trusted, and that check is cheaper than re-verifying every figure downstream.
+
+## No gate on a test, and harms filed by injured organ (2026-12-31)
+
+Module `hsa_no_gates`, 8 tests. Two standing rules applied. The first found a real gate whose
+removal costs nothing. The second **breaks the recorded load table**.
+
+### The one gate on a test, and why it goes
+
+Three places on this line said to "gate dosing on recovered PBMC cytotoxicity", one of them going
+as far as "one assay now serves both decisions: when to start, and whether to re-dose." The gate
+was not arbitrary: two independent trials failed by putting an immune agent inside the
+peri-surgical and peri-chemotherapy window, and one measured the mechanism, with mononuclear-cell
+cytotoxicity falling 18.2 ± 16.1 percentage points from start to end of therapy (P<0.001) and dogs
+whose cytotoxicity rose living significantly longer (P=0.004, r=0.62) (Rebhun 2025, PMID 41209004).
+
+**A measured mean and spread is already a prior.** Sweeping it, with the unmeasured post-therapy
+recovery half-time swept log-uniform over 30 to 365 days:
+
+| | gate on the assay | dose everyone after the block |
+|---|--:|--:|
+| share of dogs dosed | **13%** | 100% |
+| vaccine effect retained, mean | 0.13 | **0.96** |
+| retained at the 10th percentile | — | **0.90** |
+| share of the prior where the programme holds | 1.00 | 1.00 |
+
+**The gate is removable twice over.** It is not load-bearing, because the clone that sets the
+verdict is the one the vaccine cannot see, whose margin is +0.89 in units of growth regardless of
+what the assay reads. And had it been load-bearing it would still be the wrong policy, because it
+admits 13% of dogs while dosing everyone after the block retains 96% of the effect on average, the
+vaccine running 840 days against any recovery timescale in the prior. What the two failures argued
+for was the **schedule**, which the programme already follows; neither trial tested gating.
+Dominant unknown is the recovery half-time, swept over an order of magnitude, and the conclusion
+does not turn on it.
+
+Searched the line for anything else deferring to a test. Nothing: two other phrasings are scope
+statements, not gates.
+
+### Every harm re-filed to the organ it injured
+
+Auditing all eleven entries in the load table, the error appears on exactly the two agents whose
+axis was named after a **mechanism** rather than an organ. Every cytotoxic entry already names the
+injured organ, which is why it went unnoticed.
+
+| entry | filed under | organ? | finding |
+|---|---|---|---|
+| checkpoint antibody | immune | no | **misfiled** — the canine series of this class reports its two severe events as one grade 4 thrombocytopenia and one grade 3 transaminase rise, i.e. one marrow and one liver |
+| vaccine | immune | no | same category error, zero events, corrected anyway |
+| macrophage activator | inflammation | no | **misfiled**, and the larger load of the two |
+| eBAT | circulation | yes | correctly filed — hypotension and capillary leak injure the vasculature itself |
+| doxorubicin, lomustine, cyclophosphamide, chlorambucil | an organ each | yes | correctly filed |
+
+Priors for the marrow share, neither swept flat. Checkpoint: Beta(2,2), mean 0.50, anchored on one
+of two severe canine events in this class being thrombocytopenia, wide because two events is few.
+Activator: Beta(1,4), mean 0.20, **skewed low and said so**, because the class's dose-limiting
+effects are constitutional and 83% of the people in the human series were on chemotherapy too, so
+a marrow event there is likelier the chemotherapy's.
+
+**Re-filing conserves load:** the axis of cause loses exactly what the axis of injury gains. A
+first version of this calculation added to marrow without subtracting, which overstates the total;
+it still hurts after the correction, because load moves from two slack axes onto the one binding
+axis.
+
+| axis | before | after, median |
+|---|--:|--:|
+| immune | 0.283 | 0.142 |
+| inflammation | 0.228 | 0.192 |
+| **marrow** | **0.330** | **0.451** (10–90%: 0.390–0.511) |
+
+**Marrow breaks the 0.33 limit in every draw of the prior.** The recorded table does not survive
+charging harms to the organ they injured. The programme absorbs it the only way it can, by giving
+up dose: marrow room for the drugs falls to 0.183, the closing agent goes from 0.43 to 0.37 of
+maximum, and the margin to 1.114. **The verdict survives** because the clone that decides it still
+shrinks at +0.57 with none of the closing agent at all, carried by the activator, the radioligand
+and the brake. The dose this costs is dose the verdict was not using.
+
+This figure **replaces** the 0.218 recorded for the checkpoint antibody alone earlier today rather
+than stacking with it, since the share applies to the whole immune axis including that agent.
+
+**The trend is the real finding.** Marrow room for the drugs has gone 0.330 → 0.218 → 0.183 in one
+day across three independent corrections, every one landing on the same axis. None of the three is
+wrong. What it says is that the single binding axis absorbs every correction this line makes, and
+the record should carry how much room is left rather than only the latest number.
