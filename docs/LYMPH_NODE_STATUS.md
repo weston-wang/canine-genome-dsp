@@ -2460,3 +2460,60 @@ uses for an intrathecal dose". So `PERSISTENCE` is CSF RESIDENCE, not cell lifes
 threshold and clear day are identical at duty 0.15, 0.25, 0.40, 0.60 and 1.00 for both systemic programmes. **Cell lifespan
 enters the model only through `sustainable_days`**, which is item 3, and nowhere else. Two quantities, one name, and the
 record now says which is which.
+
+## M.79 - no share of dogs in a verdict, and what "non-large breed, neutered" resolves
+
+Two rulings from Wes (2026-12-31): *"57% of dogs is still too conditional, the whole point about looking at all escapes is
+to remove the stastical aspect to all this"*, and *"you can assume this is for non-large breeds and fixed dogs if that
+helps for all"*.
+
+**1. The share figures are ROBUSTNESS, not the verdict, and my own last report leaned on one.** The distinction, as it now
+stands on this project: variation BETWEEN DOGS is a stratum and must be named and given its own route-by-site verdict;
+uncertainty in an INPUT is robustness and is reported beside the verdict, never as it; and a share that resolves into
+neither is itself the finding.
+
+"0.16/day, which 78% of the transfer prior supports" is the second kind. It is uncertainty about how much of a human
+CAR-T's effect carries into a dog -- one number, not a population -- so it may not carry a verdict. M.76 reported the
+T-cell systemic programme as the one that clears and rested the claim on that 78%, which is the barred shape even though
+the arithmetic is right. Restated in the permitted form:
+
+> **The verdict is discrete and identical in every stratum**: 15 routes CLOSED, **1 OPEN** (CAR-T persistence in the dog),
+> 9 NOT APPLICABLE, 2 NOT A KILL TEST. The programme is **not closed**, in every stratum, because of that one route.
+> Strata on this line are TP53-clonal or not, crossed with the low and high ends of the mutation rate, and the verdict
+> does not differ across them.
+>
+> **Robustness, stated separately**: the clearing requirement is 0.16/day for the T-cell systemic programme and 0.30/day
+> for the B-cell ones; of the transfer prior, 78% and 0.9% respectively sit at or above those. Those are statements about
+> an input, and they rank the programmes without deciding any of them.
+
+So the honest headline is not "the T-cell programme cures and the B-cell ones do not". It is: **nothing is closed, one
+route is open in all four, and if that route closes the T-cell systemic requirement is the one the evidence comfortably
+reaches.** The share tells you which programme to work on, not whether a dog is cured.
+
+**2. "Non-large breed, neutered" RESOLVES a stratum rather than adding one, and it bites on the induction.** Neutering
+retires the testis site, which was the one site that did not close -- already applied on this line after Wes's earlier
+ruling, and now confirmed as a standing property of the patient rather than an assumption.
+
+Body size is the one that produces new work, and it has a measured canine anchor rather than a judgement. **PMID 7879983**
+(Arrington 1994, Am J Vet Res 55:1587-92) compared doxorubicin at 30 mg/m2 against 1 mg/kg in 17 dogs:
+
+- at **30 mg/m2**, 6 of 7 small dogs (<= 10 kg) became ill while 7 of 10 large dogs (> 10 kg) stayed clinically normal;
+- small dogs at that dose had higher peak plasma, greater AUC, longer elimination half-life and larger volume of
+  distribution, and **5 of 9 developed severe myelosuppression** (< 1,000 granulocytes/uL);
+- at **1 mg/kg**, myelosuppression was not induced in small dogs at all, and pharmacokinetics and toxicity were
+  indistinguishable between small and large dogs.
+
+The induction this line charges is **30 mg/m2**, read off the comparator's Table 1 (PMID 37700548), whose cohorts averaged
+30.2 kg and 27.7 kg -- large dogs, where per-surface-area dosing is sound. For the patient Wes has now specified, that
+protocol as published is the dose at which most small dogs became ill. **The consequence is that the induction must be
+dosed per weight for this patient**, and at 1 mg/kg the measured toxicity matches the large-dog cohort, which is the
+cohort the 20-of-494 cardiotoxicity figure (PMID 30697816) comes from. So the M.74 charge stands, *conditional on
+per-weight dosing*; under per-surface-area dosing in a small dog it would be an understatement, and the understatement
+would be in marrow rather than heart.
+
+That is the shape the ruling was meant to produce: a narrowing that removes width instead of leaving it unresolved. It
+converts "small or large dog" from an unnamed stratum into a stated dosing rule with a measurement behind it.
+
+**Flagged, not resolved**: the comparator arm itself is large dogs (means of 30.2 and 27.7 kg). Its disease-free and
+survival figures are the gate for a non-large patient. Nothing in the record says lymphoma outcome depends on body size,
+but the mismatch is real and is recorded rather than waved past.

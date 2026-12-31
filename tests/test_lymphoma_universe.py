@@ -133,6 +133,24 @@ def _esc(prefix):
     return next(e for e in U.UNIVERSE_ESCAPES if e.name.startswith(prefix))
 
 
+#: THE ONE ROUTE THIS LINE REPORTS AS OPEN (section M.69), held by name so it cannot vanish silently.
+#: Wes's bar is that every escape is closed by real data or a rigorous model; an open route is reported, not excused.
+#: Guards below assert "the only open route is this one", never "there are no open routes" -- the second is what the
+#: suite asserted until M.69 opened this route, and it was defending a closure the model no longer makes.
+THE_OPEN_ROUTE = "CAR-T persistence in the dog"
+
+
+def _only_the_recorded_route_is_open(t, where=""):
+    """Fails if a NEW route opens, if the recorded one closes without its reason being updated, or if its stored
+    explanation stops naming what would close it. Asserts the shape of the answer rather than a count."""
+    from canine_dsp import lymphoma_routes as RT
+    open_rows = [r for r in t["rows"] if r["status"] == RT.OPEN]
+    assert [r["route"] for r in open_rows] == [THE_OPEN_ROUTE], (where, [r["route"] for r in open_rows])
+    why = open_rows[0]["why"]
+    assert "lymphodepletion" in why and "PMID 42969556" in why, (
+        where, "the open route must keep naming the measured canine path that would close it")
+
+
 def test_full_escape_set_is_the_fifteen_plus_the_audits_nine():
     # 15, not 14: the CD5-loss escape was added 2026-11-16 (section M.17) to fill the rule-9 gap that had been carrying the
     # T-cell deep closure -- the catalogue had CD7 loss but no CD5 loss, so a CD5+CD7 construct could never lose both targets.
@@ -1968,7 +1986,7 @@ def test_the_verdict_is_discrete_routes_and_the_five_marks_are_kept_apart():
             ratios = C.posterior_ratios(ip, site=site)
             t = RT.table(ip, res["programme"], site=site, clonal=True,
                          tox_scale=C.scale_vector(ratios, res["programme"]))
-            assert t["counts"][RT.OPEN] == 0, t
+            _only_the_recorded_route_is_open(t)
             assert t["counts"][RT.CLOSED] >= 10, t
             assert t["counts"][RT.NOT_APPLICABLE] >= 1, t    # classes this programme does not use are NOT closure
             gates = [r for r in t["rows"] if r["status"] == RT.NOT_A_KILL_TEST]
@@ -2089,7 +2107,7 @@ def test_the_stored_programme_is_the_one_the_line_reports_and_it_is_survivable()
         assert stored["share_inside_budget"] >= 0.90                          # the chance constraint it was solved under
         t = RT.table(ip, list(doses), site=site, clonal=True,
                      tox_scale=__import__("numpy").array([[d] for d in doses.values()]) * 0 + 1.0)
-        assert t["counts"][RT.OPEN] == 0, (ip, site, t)
+        _only_the_recorded_route_is_open(t, (ip, site))
     # at least one agent is held BELOW full dose somewhere: that is what the equal-cut repair rule could not find
     assert any(d < 1.0 for doses in S.REPORTED_PROGRAMME.values() for d in doses.values())
 
