@@ -667,3 +667,60 @@ def what_a_second_reading_of_our_own_citations_found() -> dict:
             "reports whichever one it was written from, and a quantity that runs against an "
             "option gets no more scrutiny than one that favours it."),
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# The metabolic axis, searched for this disease, and what the search found
+# ---------------------------------------------------------------------------------------------
+
+THE_METABOLIC_AXIS = {
+    "why_it_was_searched": "A metabolic DEPENDENCY is categorically different from every other "
+        "class in this catalogue, because the treatment never has to arrive anywhere in "
+        "particular: a cell that cannot make a building block fails wherever it is. That is the "
+        "shape of the problem on this line, where every open cell is a delivery problem and the "
+        "sites still open are the two a drug in the blood cannot reach.",
+    "what_was_found_in_this_disease": "High glucose drives stemness in cell lines of this tumour, in this species, "
+        "through the hexosamine pathway and O-GlcNAcylation, and knocking down the transferase "
+        "markedly suppressed tumour growth in vivo; the modified proteins sit in the Wnt and "
+        "Notch pathways (Wang 2026, PMID 42587769, doi 10.3390/cells15151359, Northeast "
+        "Agricultural University, Harbin).",
+    "which_route_it_bears_on": "stem_like_cells, which is one of the routes nothing in the "
+        "current programme answers at the sites still open.",
+    "tier": "THEORETICAL as an agent and so it may not count: the target is validated by "
+        "knockdown and by a xenograft, inhibitors of the transferase exist as laboratory tools, "
+        "and there is no dose, no schedule and no exposure in a dog. It is recorded as an "
+        "assessed class with a named target rather than as a candidate, which is this project's "
+        "own rule about an assumed kill becoming the best answer to every route.",
+    "what_would_move_it": "a transferase inhibitor given to a dog with a measured exposure, at "
+        "which point it becomes a near-future agent with a transferred kill rather than a target.",
+    "the_oral_metabolic_agent_searched_separately": "Sodium dichloroacetate has one in-vivo "
+        "canine trial, in mammary tumours rather than this disease: 19 bitches, 10 mg/kg twice "
+        "daily for 15 days before surgery, 9 with reduced tumour volume, 9 stable, 1 "
+        "progressive, with two vomiting, one diarrhoea and significant falls in haematocrit and "
+        "white cells (Kluthcovsky 2024, PMID 38692860, doi 10.1292/jvms.23-0393). THAT FIGURE "
+        "MAY NOT BE USED AS A SHRINKAGE READOUT and the reasons are in the paper's own body "
+        "rather than its abstract: the tumours were measured with CALIPERS THROUGH THE SKIN, the "
+        "authors warn that swelling contributes to the measurement, and FIVE OF THE NINE THAT "
+        "SHRANK WERE BENIGN. A benign tumour shrinking says nothing about a malignant one, and "
+        "a caliper reading through skin is not a tumour volume. The authors' own conclusion is "
+        "safety and POTENTIAL cytoreduction in some cases. In this disease there is nothing in "
+        "vivo: the only canine work is in prostate and bladder cell lines (PMID 27748833, PMID "
+        "34570803). So the class is live, the agent is not, and the lesson is the general one "
+        "about reading an abstract for a number and the body for whether the number means what "
+        "it says.",
+    "languages_searched": "English, and the finding that matters came from a Chinese group "
+        "publishing in English; Japanese and Korean searched for the same axis in this disease "
+        "and empty.",
+}
+
+THE_ONLY_SHRINKAGE_MEASURED_READOUT = (
+    "ONE RESULT IN THIS LINE'S WHOLE RECORD IS MEASURED AS SHRINKAGE RATHER THAN AS A LONGER "
+    "SURVIVAL, and it is at the site that kills these dogs: inhaled interleukin-15 in dogs with "
+    "VISIBLE lung deposits, one complete response lasting over a year, one partial and five "
+    "stable of 18 evaluable. That matters out of proportion to its size, because a shrinkage "
+    "readout is not capped by the growth rate the way a survival readout is, so it is the only "
+    "evidence here that could carry a holding claim rather than a clearing one. Two things keep "
+    "it from doing so. The cohort mixed this tumour with oral melanoma, so the responses are not "
+    "all this disease; and a response is not a clearance, which is a guard this line already runs. "
+    "The same drug in the adjuvant setting did worse than the historical control."
+)

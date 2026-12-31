@@ -275,3 +275,19 @@ def test_the_re_reading_raised_the_charged_count():
     assert out["clean"]
     assert out["of_those_with_a_harm_entry"] >= 11
     assert len(ha.CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER) == 5
+
+
+def test_the_budget_is_the_standing_figure_and_is_never_a_divisor():
+    import pathlib
+    import re
+    out = ha.the_budget_matches_the_standing_figure()
+    assert out["matches_the_standing_figure"]
+    assert out["the_value"] == 0.33
+    # The test reads the source, which the module itself may not: the import fence refuses any
+    # module in the package that opens a file.
+    src = pathlib.Path(ha.__file__).read_text()
+    uses = [ln for ln in src.splitlines()
+            if "BUDGET_PER_ORGAN" in ln and "BUDGET_PER_ORGAN =" not in ln
+            and not ln.strip().startswith("#")]
+    assert len(uses) >= 4
+    assert not [ln for ln in uses if re.search(r"/\s*BUDGET_PER_ORGAN", ln)]

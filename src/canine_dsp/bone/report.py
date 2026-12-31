@@ -953,6 +953,8 @@ def _bodies() -> dict[str, str]:
         "what-the-evidence-can-and-cannot-say": what_the_evidence_can_and_cannot_say(),
         "what-the-agents-own-papers-already-held": what_the_agents_own_papers_already_held(),
         "carrying-a-strength-between-strata": carrying_a_strength_between_strata(),
+        "a-tested-and-failed-agent-in-a-programme": a_tested_and_failed_agent_in_a_programme(),
+        "what-the-published-condition-is-worth": what_the_published_condition_is_worth(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),
@@ -988,6 +990,18 @@ def every_route_at_every_site() -> str:
         "",
         *rows,
         "",
+        "HOLDING IS ASKED FIRST AND CLEARING SECOND, because how far short of curing a "
+        "programme falls is a second question that only arises once the tumour stops growing. "
+        "On this line the first question has a known answer and it is no: NO AGENT HERE HOLDS, "
+        "at any dose, and that is a theorem rather than a finding, since a kill read off a "
+        f"survival difference is g*(1 - T0/T1) and so below g for any finite delay. Summing all "
+        f"of them, which assumes they act independently on the same cells, reaches "
+        f"{both['holding']['sum_of_rates']:.4f} a day against a growth bar of "
+        f"{both['holding']['growth']:.4f}: above it, but only by taking the most generous "
+        "reading of every agent at once. So every closed cell below is a CLEARING verdict, "
+        "about how many cells are left when dosing stops, and none of them is a claim that the "
+        "tumour is being held.",
+        "",
         "AN OPEN CELL IS TWO DIFFERENT PROBLEMS AND THEY ARE COUNTED SEPARATELY. " +
         _cap(_scoring.WHY_OPEN_IS_TWO_MARKS),
         "",
@@ -1008,12 +1022,9 @@ def every_route_at_every_site() -> str:
         "HOLDING AND CLEARING ARE ANSWERED SEPARATELY ON EVERY CELL. " +
         _cap(_scoring.HOLDING_AND_CLEARING),
         "",
-        f"For the recorded programme: no agent holds on its own, the generous reading in which "
-        f"all of them act independently on the same cells sums to "
-        f"{both['holding']['sum_of_rates']:.4f} a day against a growth bar of "
-        f"{both['holding']['growth']:.4f}, and clearing closes "
-        f"{both['clearing']['cells_closed']} cells with {both['clearing']['cells_short']} short "
-        f"of the {both['clearing']['logs_required']:.2f} logs required.",
+        f"For the recorded programme, clearing closes {both['clearing']['cells_closed']} cells "
+        f"with {both['clearing']['cells_short']} short of the "
+        f"{both['clearing']['logs_required']:.2f} logs required.",
         "",
         "ROBUSTNESS IS A PROPERTY OF HOW THE DOSE IS SPREAD, not of the margin. Standard care "
         "rests every log it delivers on one drug; the recorded programme splits them "
@@ -1044,6 +1055,46 @@ def what_the_evidence_can_and_cannot_say() -> str:
         _cap(_scoring.WHAT_TRANSFERS_IS_THE_KILL_NOT_THE_DELAY),
         "",
         _cap(_scoring.WHERE_AN_ARREST_ENTERS),
+    ])
+
+
+def what_the_published_condition_is_worth() -> str:
+    """The condition priced before any agent's strength is judged."""
+    from . import clearance as _clearance
+    o = _clearance.what_the_condition_is_worth()
+    leak = o["how_leaky_it_is"]
+    return "\n".join([
+        _cap(o["the_method"]),
+        "",
+        _cap(o["what_this_leaves_for_a_drug"]),
+        "",
+        f"AND THE CONDITION LEAKS, measured rather than assumed: {leak['dogs_called_clear_who_are_not']} "
+        f"dogs called clear are not ({100 * leak['share']:.1f}%), because {leak['basis']}. " +
+        _cap(leak["where_they_sit"]),
+    ])
+
+
+def a_tested_and_failed_agent_in_a_programme() -> str:
+    """The measured-negative guard, and the programme it caught."""
+    from . import scoring as _scoring
+    from . import candidates as _candidates
+    out = _scoring.programmes_carrying_a_tested_and_failed_agent()
+    caught = [k for k, v in out["by_programme"].items() if "contains" in v]
+    return "\n".join([
+        _cap(out["the_near_miss"]),
+        "",
+        f"The guard runs over all {len(out['by_programme'])} programmes and catches "
+        f"{len(caught)}: " + (", ".join(f"**{c}**" for c in caught) if caught else "none") + ".",
+        "",
+        _cap(_candidates.THE_ONLY_SHRINKAGE_MEASURED_READOUT),
+        "",
+        "THE METABOLIC AXIS WAS SEARCHED FOR THIS DISEASE on the reasoning that a metabolic "
+        "dependency is the one class whose treatment never has to arrive anywhere in "
+        "particular, which is the shape of what is still open here. " +
+        _cap(_candidates.THE_METABOLIC_AXIS["what_was_found_in_this_disease"]) + " " +
+        _cap(_candidates.THE_METABOLIC_AXIS["tier"]) + " " +
+        _cap(_candidates.THE_METABOLIC_AXIS["the_oral_metabolic_agent_searched_separately"]) +
+        " Languages: " + _candidates.THE_METABOLIC_AXIS["languages_searched"] + ".",
     ])
 
 

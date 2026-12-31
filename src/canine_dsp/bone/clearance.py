@@ -463,3 +463,62 @@ THE_EARLY_DETECTION_ASSUMPTION = {
                  "standing assumption on this line and is already inside every figure above; it "
                  "is not an additional lever to be counted twice.",
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# What satisfying the published condition is worth, before any agent is judged
+# ---------------------------------------------------------------------------------------------
+
+THE_PUBLISHED_CONDITION = (
+    "EVERY TRIAL THIS LINE READS ENROLLS DOGS 'FREE OF GROSS METASTATIC DISEASE', and that "
+    "phrase is the condition governing every number in the record. It is worth pricing before "
+    "any agent is judged, because a condition satisfied by a detection threshold rather than by "
+    "a treatment costs nothing to satisfy and may be worth more than the drug. On this line the "
+    "compartment question that governs a soft-tissue sarcoma is answered in our favour by "
+    "construction: an amputation takes the primary whole, so there is no margin to argue about "
+    "and no fraction of tumours sitting where a surgeon cannot reach. What is left for the "
+    "condition to decide is WHICH DOGS ARE ACTUALLY FREE OF SPREAD when it is satisfied."
+)
+
+# How leaky the condition is, measured rather than assumed.
+BETTER_IMAGING_FINDS_MORE = (10, 66, "whole-body CT missed bone lesions that a metabolic scan "
+                                     "found suspicious for spread in 10 of 66 dogs at staging")
+WHEN_A_DEPOSIT_FIRST_SHOWS = (8.26, 8.58, "the burden at which a deposit is first visible, "
+                                          "derived in bone.gates")
+
+
+def what_the_condition_is_worth() -> dict:
+    """The condition priced in logs and in dogs, before any agent's strength is considered."""
+    burden = _gates.BURDEN_AT_START_UNDER_EARLY_DETECTION
+    low, high = burden.low, burden.high
+    visible_low, visible_high, _ = WHEN_A_DEPOSIT_FIRST_SHOWS
+    found, screened, basis = BETTER_IMAGING_FINDS_MORE
+    bought = ((visible_low + visible_high) / 2.0) - ((low + high) / 2.0)
+    required = (low + high) / 2.0
+    return {
+        "the_condition": "free of gross metastatic disease at surgery",
+        "what_it_buys_in_logs": bought,
+        "what_the_requirement_is": required,
+        "share_of_the_problem_the_condition_solves": bought / (bought + required),
+        "and_it_costs_nothing": "this is bought by the imaging threshold and by the owner "
+                                "presenting the dog, not by any treatment, which is why it is "
+                                "priced first",
+        "how_leaky_it_is": {
+            "dogs_called_clear_who_are_not": f"{found} of {screened}",
+            "share": found / screened,
+            "basis": basis,
+            "where_they_sit": "BONE, which is where the cells this programme leaves open sit. "
+                              "The leak and the open cells are the same dogs: a dog with an "
+                              "unseen bone deposit is enrolled as clear, carries a burden above "
+                              "the derived one, and is at the site nothing in the blood reaches.",
+        },
+        "what_this_leaves_for_a_drug": (
+            f"the condition is worth {bought:.2f} logs of a {bought + required:.2f} log problem, "
+            f"so {100 * bought / (bought + required):.0f}% of it is solved before a drug is "
+            f"given, and the adjuvant course has to find the remaining {required:.2f} logs. "
+            "Carboplatin delivers 5.48 of them. That is the whole arithmetic of this disease in "
+            "one line, and it says why the gap is small and why it has not closed: the easy "
+            "logs were taken by detection and by the knife, and what is left is the part no "
+            "drug in this catalogue quite reaches."),
+        "the_method": THE_PUBLISHED_CONDITION,
+    }

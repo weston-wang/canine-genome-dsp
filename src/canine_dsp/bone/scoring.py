@@ -348,7 +348,10 @@ PROGRAMMES: tuple[Programme, ...] = (
         ("amputation of the limb", "carboplatin, six doses, after amputation",
          "macrophage activator in liposomes (L-MTP-PE)",
          "inhaled interleukin-15, for visible lung spread"),
-        "adds a delivery route that reaches the lung without passing through the marrow"),
+        "KEPT AS A FAILED PROGRAMME, NOT AS A CANDIDATE. It adds a delivery route that reaches "
+        "the lung without passing through the marrow, and the drug it uses was tested in exactly "
+        "this setting and did worse than the historical control, so the trial was stopped. The "
+        "guard names it; the row stays so that the next reader sees the test was run"),
     Programme(
         "standard care, the activator and a scavenger-cell release", _closure.AMPUTATED,
         ("amputation of the limb", "carboplatin, six doses, after amputation",
@@ -464,10 +467,16 @@ def score(programme: Programme, d: Draw | None = None) -> dict:
         (carrying if any(e.agent == a and e.control_days and e.treated_days
                          and a not in _kill.NOT_IN_DAYS and a not in _kill.ARREST_AGENTS
                          for e in _kill.EFFECT_SOURCES) else silent).append(a)
+    try:
+        assert_no_agent_is_a_measured_negative_here(programme)
+        negative = ""
+    except AnAgentWithAMeasuredNegativeInThisSetting as exc:
+        negative = str(exc)
     return {
         "programme": programme.name,
         "operation": programme.operation,
         "tier_mix": programme.tier_mix(),
+        "a_measured_negative_in_this_setting": negative,
         "agents_carrying_a_kill_in_logs": tuple(carrying),
         "agents_that_change_no_cell": tuple(silent),
         "cells": len(cells),
@@ -846,4 +855,123 @@ def which_transfers_survive_the_inversion(
         "ceiling_only": tuple(r["agent"] for r in tested if not r["possible"]),
         "the_test": THE_INVERSION_TEST,
         "rows": tuple(sorted(tested, key=lambda r: -r["implied_survival_days"])),
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# Three things the scoring must not do, each from a defect found on another line
+# ---------------------------------------------------------------------------------------------
+
+class TheSameMeasurementChargedTwice(Exception):
+    """Two agents summed on a verdict whose kills come from one measurement."""
+
+
+class AnAgentWithAMeasuredNegativeInThisSetting(Exception):
+    """A programme carrying an agent this disease has already tested and found not to help."""
+
+
+def _input_identity(source) -> tuple:
+    """What a kill IS, independent of which agent is credited with it.
+
+    GROUP BY THE INPUT, NEVER BY THE AGENT. Two agents whose kills come from the same trial arm
+    are two names for one measurement, and summing them charges that measurement twice. On this
+    line it is not hypothetical: sirolimus and carboplatin both read off LeBlanc's 324-dog trial,
+    where the sirolimus arm's comparator IS the carboplatin arm, and toceranib reads off a trial
+    whose control arm is the same backbone again.
+    """
+    return (source.measured_at, round(source.control_days or 0.0, 1),
+            round(source.treated_days or 0.0, 1))
+
+
+def the_same_measurement_twice(programme: Programme) -> dict:
+    """Which agents in this programme would charge one measurement more than once."""
+    seen: dict[tuple, list[str]] = {}
+    for a in programme.agents:
+        for s in _kill.EFFECT_SOURCES:
+            if s.agent != a or not (s.control_days and s.treated_days):
+                continue
+            if a in _kill.NOT_IN_DAYS or a in _kill.ARREST_AGENTS:
+                continue
+            seen.setdefault(_input_identity(s), []).append(a)
+    shared = {k: v for k, v in seen.items() if len(set(v)) > 1}
+    return {
+        "programme": programme.name,
+        "distinct_inputs": len(seen),
+        "inputs_shared_by_more_than_one_agent": len(shared),
+        "the_agents_sharing_them": tuple(tuple(sorted(set(v))) for v in shared.values()),
+        "why": _input_identity.__doc__.split("\n\n")[1].strip() if _input_identity.__doc__ else "",
+    }
+
+
+def assert_no_measurement_is_charged_twice(programme: Programme) -> None:
+    out = the_same_measurement_twice(programme)
+    if out["inputs_shared_by_more_than_one_agent"]:
+        raise TheSameMeasurementChargedTwice(
+            f"{programme.name!r} sums agents whose kills come from one measurement: "
+            f"{out['the_agents_sharing_them']}")
+
+
+def assert_no_agent_is_a_measured_negative_here(programme: Programme) -> None:
+    """A measured negative is the strongest evidence this line holds, and it may not be a zero.
+
+    An agent that a randomised or controlled trial in THIS disease has already tested in THIS
+    setting and found not to help is not merely an agent with no kill: it is an agent with a
+    result. The scorer gives it zero logs either way, so it changes no cell and reads as inert,
+    which is exactly how a tested-and-failed agent survives in a programme.
+    """
+    bad = []
+    for a in programme.agents:
+        for name in _escapes.WHAT_EACH_NEGATIVE_TEACHES:
+            if a == name:
+                bad.append((a, "the entry itself is a measured negative"))
+            elif _same_drug(a, name) and _is_the_adjuvant_setting(name):
+                # The catalogue holds the same drug twice, under two settings, and the
+                # programme used the name measured in the other one.
+                bad.append((a, f"the same drug is a measured negative under the name {name!r}, "
+                               "and this programme gives it in that setting"))
+    if bad:
+        raise AnAgentWithAMeasuredNegativeInThisSetting(
+            f"{programme.name!r} contains {[b[0] for b in bad]}, which this line records as a "
+            f"measured negative")
+
+
+ADJUVANT_WORDING = ("added to amputation", "after amputation", "added to standard care",
+                    "before limb-sparing surgery")
+
+
+def _is_the_adjuvant_setting(name: str) -> bool:
+    return any(w in name for w in ADJUVANT_WORDING)
+
+
+def _same_drug(a: str, b: str) -> bool:
+    """Whether two catalogue entries name the same drug given in different settings."""
+    head_a = a.split(",")[0].strip().lower()
+    head_b = b.split(",")[0].strip().lower()
+    return head_a == head_b and a != b
+
+
+def programmes_carrying_a_tested_and_failed_agent() -> dict:
+    """Run the negative check over every programme and say what it finds."""
+    out = {}
+    for p in PROGRAMMES:
+        try:
+            assert_no_agent_is_a_measured_negative_here(p)
+            out[p.name] = "no agent here has been tested and found not to help"
+        except AnAgentWithAMeasuredNegativeInThisSetting as e:
+            out[p.name] = str(e)
+    return {
+        "by_programme": out,
+        "the_near_miss": (
+            "THE INHALED CYTOKINE IS IN THIS CATALOGUE TWICE and the two entries point opposite "
+            "ways. Given to dogs with visible lung deposits it produced one complete response "
+            "lasting over a year, one partial and five stable of 18, which is the only "
+            "SHRINKAGE-measured result anywhere in this line's record at the site that kills "
+            "these dogs. Added to amputation and chemotherapy, in the adjuvant setting every "
+            "cell here is scored in, it was WORSE than the historical control for both "
+            "relapse-free and overall survival and the trial was stopped. The programme built "
+            "to test a delivery route used the adjuvant name, so it carried a tested-and-failed "
+            "agent, and the scorer could not see it: an agent with no retrievable kill and an "
+            "agent with a measured negative both deliver zero logs and both change no cell. "
+            "That is how a failed agent survives in a programme, and it is why the check is a "
+            "guard rather than a note."),
     }

@@ -185,3 +185,38 @@ def test_the_matched_source_is_used_and_not_the_generous_one():
 
 def test_every_programme_declares_the_backbone_its_kills_are_matched_to():
     assert set(sc.BACKBONE_COMPARATOR) == {p.name for p in sc.PROGRAMMES}
+
+
+def test_a_kill_is_grouped_by_input_and_not_by_agent():
+    for p in sc.PROGRAMMES:
+        sc.assert_no_measurement_is_charged_twice(p)
+    # The guard must refuse something, or it is decoration: build a programme that shares one.
+    import dataclasses
+    rows = list(ki.EFFECT_SOURCES)
+    carbo = next(s for s in rows if s.agent == "carboplatin, six doses, after amputation")
+    twin = dataclasses.replace(carbo, agent="cisplatin, four doses, after amputation")
+    import pytest as _pytest
+    with _pytest.MonkeyPatch().context() as m:
+        m.setattr(ki, "EFFECT_SOURCES", tuple(rows + [twin]))
+        shared = sc.Programme("twinned", "the limb is amputated",
+                              ("carboplatin, six doses, after amputation",
+                               "cisplatin, four doses, after amputation"))
+        with _pytest.raises(sc.TheSameMeasurementChargedTwice):
+            sc.assert_no_measurement_is_charged_twice(shared)
+
+
+def test_an_agent_tested_and_found_not_to_help_here_is_caught():
+    out = sc.programmes_carrying_a_tested_and_failed_agent()
+    caught = [k for k, v in out["by_programme"].items() if "contains" in v]
+    assert caught == ["standard care, the activator and an inhaled cytokine"]
+    assert sc.score(sc.PROGRAMMES[3])["a_measured_negative_in_this_setting"]
+    assert sc.score(sc.PROGRAMMES[2])["a_measured_negative_in_this_setting"] == ""
+
+
+def test_the_published_condition_is_priced_before_any_agent():
+    from canine_dsp.bone import clearance as cle
+    o = cle.what_the_condition_is_worth()
+    assert 2.0 < o["what_it_buys_in_logs"] < 3.0
+    assert 0.2 < o["share_of_the_problem_the_condition_solves"] < 0.4
+    assert o["how_leaky_it_is"]["share"] == pytest.approx(10 / 66)
+    assert "BONE" in o["how_leaky_it_is"]["where_they_sit"]

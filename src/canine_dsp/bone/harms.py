@@ -713,3 +713,36 @@ def no_agent_with_its_own_measurement_carries_a_class_assumption() -> dict:
                              "produce it, and the check stays in the suite for when a class "
                              "figure is added for an agent that has no canine anchor at all",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# Where the budget appears, checked rather than assumed
+# ---------------------------------------------------------------------------------------------
+
+WHERE_THE_BUDGET_APPEARS = (
+    "THE BUDGET IS 0.33 AND IT IS ONLY EVER COMPARED AGAINST, NEVER DIVIDED BY. A sibling line "
+    "found its own cap coded at 0.50 against this project's standing figure of one serious event "
+    "in three, with every load computed as a measured rate divided by that cap, so the generous "
+    "value sat silently under every margin and one of its rows fell from +0.030 to +0.006 when "
+    "corrected. This branch was cut from the line that came back clean, and the check confirms "
+    "it inherited the clean form in both respects: the constant is 0.33, and every use of it is "
+    "a comparison, so a load here is a probability of a serious event accumulated over the whole "
+    "course and tested against the budget directly. There is no second divisor for a generous "
+    "number to hide in. The one place a 0.5 appears on this line is the upper end of a sweep "
+    "over an unmeasured event rate, which is a different quantity and is labelled as one."
+)
+
+
+def the_budget_matches_the_standing_figure() -> dict:
+    """The value itself, checked here; HOW it is used is checked in the test, which may read
+    this file. This module may not: the import fence in bone.inheritance refuses any module in
+    the package that opens a file, because a module that reads a file can read a number from
+    outside the package, and that fence is worth more than the convenience of checking my own
+    source from inside myself."""
+    return {
+        "the_value": BUDGET_PER_ORGAN,
+        "the_standing_figure": 1.0 / 3.0,
+        "matches_the_standing_figure": abs(BUDGET_PER_ORGAN - 1.0 / 3.0) < 0.01,
+        "the_grade": BUDGET_GRADE,
+        "why_it_matters": WHERE_THE_BUDGET_APPEARS,
+    }
