@@ -443,3 +443,125 @@ def by_dog_state(programme: dict) -> dict:
         "that the assumption is visible as a choice between two measured numbers, and so that a programme which "
         "only works for one kind of dog cannot be reported as working.")
     return out
+
+
+def the_comparator_curve_against_the_models_own_growth() -> dict:
+    """Does the comparator's curve let dogs die sooner than this model's own arithmetic allows?
+
+    It does, and the gap is not small. The binding comparator is dogs with a high-grade tumour COMPLETELY EXCISED
+    and no spread found. Its measured one-year survival puts about a fifth of them dead of the tumour inside the
+    year. But this model starts a distant tumour from a FOUNDER, one cell, and at the growth bar the whole project
+    uses that cell needs about 951 days to reach a lethal burden -- the very number that makes "ten years disease
+    free" equal "no survivor". A fifth of the cohort dying in 365 days cannot be reconciled with every one of them
+    starting from one cell.
+
+    TWO RECONCILIATIONS, AND THE RECORD SUPPORTS THE SECOND.
+
+    (a) Growth is faster than the bar. To kill from one cell in 365 days needs roughly 2.6x the bar; to kill from
+        the bed's post-excision residual needs about 1.9x. The bar is the input this project's own notes call its
+        genuinely failing one, a bare literal gating every margin, so this cannot be dismissed. It is also the
+        direction that makes the disease harder.
+
+    (b) The dogs who died inside the year did not start from one cell. "No spread found" is a statement about
+        STAGING, not about absence: a dog that dies of distant disease within twelve months of a complete excision
+        almost certainly carried macroscopic metastasis on the day of surgery that the staging missed. Nothing has
+        to move for this reading, and it is what the cohort description actually says.
+
+    EITHER WAY THE GATE IS FLATTERED, which is why this is reported rather than suspected. Under (a) every margin
+    in the model is measured against a bar that is too low. Under (b) the comparator contains dogs sicker than the
+    one the programme is written for -- Wes's standing instruction is to check that every cohort is the right kind
+    of dog, and here it is the COMPARATOR that fails that check, so standard care is made to look worse early than
+    it would be for the modelled dog, and our net survival at the binding horizon is too generous.
+
+    THE SEPARATE, SMALLER ERROR THE SAME ARITHMETIC EXPOSES. Whatever the resolution, the failing arm is carried as
+    a single exponential fitted to the one-year point, which spreads the year's deaths uniformly from day zero.
+    Under reading (b) the early deaths belong to the occult-metastasis dogs and are real; under (a) they are still
+    forbidden before the climb completes. The gate binds at day 30, where this curve asserts about 2% mortality, so
+    the shape of the early curve is not a detail here: it is the comparison.
+    """
+    from . import kinetics
+    from .evidence import value as _v
+
+    g = kinetics.growth_bar_for_the_model()
+    resid = _v("residual_burden_after_complete_excision_log10_cells")
+    lethal = _v("lethal_burden_log10_cells")
+    one_year = _v("standard_care_one_year_survival_high_grade_stage_one")
+    cured = comparator_cured_share()
+
+    def days_to_climb(logs: float) -> float:
+        return logs * math.log(10.0) / g
+
+    from_one_cell = days_to_climb(lethal)
+    from_the_bed = days_to_climb(lethal - resid)
+    # The year is already a named horizon; writing it again would put a bare literal in a module whose firewall
+    # forbids one, and the guard is right to forbid it.
+    a_year = HORIZONS_DAYS[-2]
+    needed_from_one_cell = lethal * math.log(10.0) / a_year
+    needed_from_the_bed = (lethal - resid) * math.log(10.0) / a_year
+
+    early = {int(d): round(1.0 - comparator_alive(d), 4) for d in HORIZONS_DAYS if d <= a_year}
+    return {
+        "growth_bar_per_day": round(g, 6),
+        "lethal_burden_log10": lethal,
+        "residual_after_complete_excision_log10": resid,
+        "days_from_one_cell_to_lethal": round(from_one_cell, 1),
+        "days_from_the_bed_residual_to_lethal": round(from_the_bed, 1),
+        "measured_one_year_survival": round(one_year, 4),
+        "tumour_deaths_inside_one_year": round(1.0 - one_year, 4),
+        "comparator_says_dead_by_day": early,
+        "earliest_tumour_death_the_growth_arithmetic_allows_days": round(from_the_bed, 1),
+        "the_curve_kills_before_the_arithmetic_allows": bool(min(early) and from_the_bed > a_year),
+        "growth_rate_needed_to_kill_in_a_year_from_one_cell": round(needed_from_one_cell, 5),
+        "growth_rate_needed_to_kill_in_a_year_from_the_bed": round(needed_from_the_bed, 5),
+        "fold_over_the_bar_from_one_cell": round(needed_from_one_cell / g, 2),
+        "fold_over_the_bar_from_the_bed": round(needed_from_the_bed / g, 2),
+        "residual_needed_at_the_bar_to_kill_in_a_year_log10": round(lethal - g * a_year / math.log(10.0), 2),
+        "comparator_cured_share": round(cured, 4),
+        "which_reconciliation_the_record_supports": (
+            "(b) occult metastasis at surgery. 'No spread found' is a staging statement. Nothing has to move for "
+            "this reading, and it makes the COMPARATOR the cohort that fails the right-kind-of-dog check."),
+        "direction_either_way": "the gate is flattered; correcting it makes the already-failing day-30 margin worse",
+        "what_it_costs_the_gate": _gate_under_a_comparator_with_no_occult_disease(),
+    }
+
+
+def _gate_under_a_comparator_with_no_occult_disease(programme: dict = None) -> dict:
+    """What the gate reads once the comparator is restricted to the dog the programme is actually written for.
+
+    Under reading (b) the comparator's early tumour deaths belong to dogs that carried macroscopic metastasis on
+    the day of surgery. The modelled dog does not: Wes's standing assumption for this work is early detection, and
+    the founder model starts every distant tumour from one cell. So for the right kind of dog the comparator has NO
+    tumour death before its burden can climb, and its early survival is its cured share plus its whole failing arm
+    still alive. The programme's own treatment deaths are unchanged, because they are paid when they fall.
+
+    This is reported, not substituted. It names what the comparison would be if the comparator were matched, and
+    the answer is that the day-30 shortfall grows from about 0.172 to about 0.192 -- so the correction does not
+    rescue anything and is not being used to.
+    """
+    from . import audit
+    prog = dict(programme if programme is not None else audit.REPORTED_PROGRAMME)
+    base = net_survival(prog)
+    out = {}
+    from . import kinetics as _k
+    delay = ((value("lethal_burden_log10_cells")
+              - value("residual_burden_after_complete_excision_log10_cells"))
+             * math.log(10.0) / _k.growth_bar_for_the_model())
+    for row in base["horizons"]:
+        d = row["days"]
+        matched = 1.0 if d < delay else comparator_alive(d)
+        as_reported = row["alive_under_standard_care"]
+        out[int(d)] = {"net_as_reported": round(row["net"], 4),
+                       "comparator_as_reported": round(as_reported, 4),
+                       "comparator_if_matched": round(matched, 4),
+                       "net_if_matched": round(row["net"] - (matched - as_reported), 4)}
+    return {"earliest_tumour_death_allowed_days": round(delay, 1),
+            "by_horizon": out,
+            "reading": "Every horizon inside the 679.5-day climb gets worse by exactly the tumour deaths the "
+                       "comparator was credited with before it could have any. The ONE-YEAR point moves MOST, "
+                       "-0.0839 to -0.2908, because 365 days is inside the climb; only the ten-year point is "
+                       "unchanged. The worst horizon therefore moves from day 60 to day 365. Setting the matched "
+                       "comparator to 1.0 is not an over-correction even though it removes every death: this "
+                       "curve is a cured share that never dies plus a failing arm, so it contains no non-tumour "
+                       "mortality to keep. A SENSITIVITY STATEMENT, not a substitution -- the reported gate is "
+                       "unchanged, and the point is that the correction runs AGAINST the programme at every "
+                       "horizon that binds."}

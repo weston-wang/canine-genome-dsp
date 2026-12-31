@@ -949,3 +949,35 @@ def test_the_shared_measurement_check_bites_when_two_classes_really_do_share_one
     finally:
         AGENTS["kit_antibody"] = original
     assert audit.agents_sharing_one_measurement()["any_measurement_counted_twice"] is False, "not restored"
+
+
+def test_the_comparator_curve_kills_sooner_than_the_models_own_growth_allows():
+    """Two layers of one model disagreeing, and it is decidable without any new data.
+
+    The binding comparator is dogs completely excised with no spread found, and its measured one-year survival
+    puts about a fifth of them dead of the tumour inside the year. This model starts a distant tumour from one
+    cell and needs 951 days at the growth bar to reach a lethal burden; even from the bed's post-excision residual
+    it needs 679.5. So the curve kills before the arithmetic allows, and the resolution is either a growth bar
+    1.9 to 2.6 times too low or a comparator containing dogs with occult metastasis at surgery. Both run against
+    the programme, which is why the check is kept.
+    """
+    out = mortality.the_comparator_curve_against_the_models_own_growth()
+    assert out["the_curve_kills_before_the_arithmetic_allows"] is True
+    assert out["comparator_says_dead_by_day"][30] > 0.0, (
+        "the comparator asserts day-30 tumour mortality; if it stops, this check is moot and should be removed")
+    assert out["earliest_tumour_death_the_growth_arithmetic_allows_days"] > mortality.HORIZONS_DAYS[-2]
+    assert out["fold_over_the_bar_from_the_bed"] > 1.0 and out["fold_over_the_bar_from_one_cell"] > 1.0
+
+
+def test_matching_the_comparator_to_the_modelled_dog_makes_every_binding_horizon_worse():
+    """The correction is reported as a sensitivity and must never be the thing that rescues the gate. Asserted in
+    the only direction that matters: no horizon inside the climb may improve."""
+    out = mortality.the_comparator_curve_against_the_models_own_growth()["what_it_costs_the_gate"]
+    delay = out["earliest_tumour_death_allowed_days"]
+    inside = {d: v for d, v in out["by_horizon"].items() if float(d) < delay}
+    assert inside, "no horizon falls inside the climb, so the sensitivity says nothing"
+    for d, v in inside.items():
+        assert v["net_if_matched"] <= v["net_as_reported"] + 1e-9, (
+            "matching the comparator improved the day-%s margin; a correction that helps the programme needs a "
+            "reason of its own, not a refactor" % d)
+    assert all(v["net_if_matched"] < 0 for v in inside.values()), "the gate still fails at every binding horizon"
