@@ -273,7 +273,10 @@ CLASS_LEDGER: tuple[ClassDisposition, ...] = (
         "the class exists in dogs and is not hypothetical -- nonmyeloablative DLA-identical "
         "marrow allografts give stable mixed chimerism in dogs (Zaucha et al. 2001, Biol Blood "
         "Marrow Transplant 7(1):14-24, PMID 11215693). So the exclusion is NOT for absent canine "
-        "data: it is the wrong shape for the escape and the wrong toxicity for the setting"),
+        "data: it is the wrong shape for the escape and the wrong toxicity for the setting. "
+        "SUPERSEDED 2026-12-31: both stated reasons belonged to the holding bar and to a "
+        "toxicity ranking that has since changed. Scored properly in hsa_marrow_graft, where it "
+        "fails on computed depth against computed mortality, not on shape"),
     ClassDisposition(
         "vaccines and active immunotherapy", IN_PROGRAM, DOG_TRIALS,
         "ERstrePs is the load-bearing component and the only permanent mechanism",

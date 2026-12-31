@@ -349,7 +349,11 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
 
 
 def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bool = False,
-             params: dict | None = None, persistence_max_days: float = 3162.0) -> dict:
+             params: dict | None = None, persistence_max_days: float = 3162.0,
+             pulse: tuple | None = None) -> dict:
+    # ``pulse`` = (day, logs): a ONE-OFF, growth-independent removal of that many logs from both
+    # clones on that day (a marrow-ablative conditioning dose with a graft behind it). Default
+    # None changes nothing. Scored in hsa_marrow_graft; never part of the recommended schedule.
     p = params or draw(n, seed, activator_permanent, persistence_max_days)
     n = p["g"].size
     rng = np.random.default_rng(seed + 1)
@@ -368,6 +372,9 @@ def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bo
     vac_end = s.vaccine_years * 365
     relapsed = np.zeros(n, bool)
     for t in range(HORIZON):
+        if pulse is not None and t == int(pulse[0]):
+            visible *= 10.0 ** (-pulse[1])
+            invisible *= 10.0 ** (-pulse[1])
         if t < BLOCK_DAYS:
             base = block_rate
         elif t < brake_end:

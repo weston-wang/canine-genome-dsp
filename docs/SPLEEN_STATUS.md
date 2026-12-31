@@ -5625,3 +5625,23 @@ radiosensitive. In-compartment baseline: 58 dogs with brain metastasis, 53% this
 [DOI](https://doi.org/10.1892/0891-6640(1999)013<0408:hrtobm>2.3.co;2).
 Languages searched this pass: English; Japanese query returned nothing on PubMed. Chinese and Korean not
 yet searched for this question.
+
+### Marrow graft scored, not excluded (2026-12-31)
+
+Wes: "I didn't bar marrow, so long as it's obtainable". The class had been excluded here for two stated
+reasons, neither a prohibition and both now superseded (they belonged to the holding bar and to an older
+toxicity ranking). `hsa_marrow_graft`.
+
+- **Obtainable: yes**, as an autologous graft collected from the dog's own blood, offered to client-owned
+  dogs today; harvest succeeded in 38 of 39 (according to PubMed, Willcox 2012,
+  [DOI](https://doi.org/10.1111/j.1939-1676.2012.00980.x); Warry 2014,
+  [DOI](https://doi.org/10.1111/jvim.12302)). A donor graft is not obtainable for a typical patient.
+- **Depth delivered:** the conditioning radiation removes 0.8 logs of this tumour inside the measured dose
+  range, 1.6 extrapolated, because the line is radioresistant.
+- **Depth needed:** about 3 logs to close the middle band, about 6 to close the slow stratum.
+- **Cost:** 5 of 39 dogs died of the procedure (posterior mean 0.15), a floor for this patient.
+- **Result: fails on computed depth against computed mortality.** Band 0.75 to 0.86-0.93; slow stratum
+  unmoved; pure harm where already closed. A graft rescues one pulse, so it does not free the daily
+  marrow budget. Named risk: this tumour is blood-borne and the graft is collected from blood.
+- **What would change it:** a conditioning agent worth 3 to 6 logs in this tumour when given once.
+  The graft half is in hand; that half is not. High-dose alkylator carried as a class prior of 0-3 logs.
