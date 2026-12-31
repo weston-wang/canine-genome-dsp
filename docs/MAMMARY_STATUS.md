@@ -14,29 +14,43 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, fourth entry)
+## Current answer — read this first (2026-12-31, sixth entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
 wound bed, a cytokine vaccine, a COX-2 inhibitor and a kinase inhibitor — needs to kill at **1.33
-times the tumour's growth rate, sustained**, to drive the last cell out. It delivers **0.51**. The
-shortfall is **0.82** and it is not a rounding error: nothing in the catalogue, at any dose the
-toxicity budget allows, closes a factor of two and a half.
+times the tumour's growth rate, sustained**, to drive the last cell out. It delivers **0.43**. The
+shortfall is **0.90** — and entry 5 establishes the thing that matters more than its size: **the
+gap cannot be closed by adding more agents of the kind this catalogue holds.** Every sustained-kill
+rate in it is derived from a survival-time ratio, and the identity κ = 1 − T₀/T puts every such
+rate below 1 however good the trial was, while clearing needs a rate above 1. So this is not a
+shortage of good drugs; it is a property of the evidence type, and what could close it is measured
+shrinkage, a concentration against a potency, or an outcome calibration — not more potency.
 
-What the programme does achieve is not nothing, and the record keeps the two apart:
+**And since entry 6, nothing closes on the other reading either.** The 621 cells that read
+"closed on the trial's own outcome" rested on one input, and that input was checked against the
+thing that decides whether an outcome means anything — the length of follow-up. The horizons did
+not match: the treated trial reports 22 of 36 dogs past one year, 13 past two and 4 past three, so
+most of its dogs had not reached two years when its event counts were taken, while both comparison
+cohorts are two-year outcome series. Counting events at a short horizon against events at a long
+one credits a delay as a prevention. Correcting it halves the credit and takes every cell below the
+threshold. **695 of 695 cells are now OPEN.**
+
+What the programme still achieves, and the record keeps these apart from closure:
 
 | reading | result |
 |---|---|
 | **closed on the arithmetic** (the burden curve reaches one cell) | **0 of 695 route-by-site cells** |
-| closed on the trial's own outcome (dogs in this arm were measured free of disease at that site) | 621 of 695 |
-| open on every reading | 74 of 695 |
-| sites open whichever reading is used | **bone, brain substance, the linings of the brain and cord** |
+| closed on the trial's own outcome (dogs in this arm were measured free of disease at that site) | **0 of 695**, since the horizon correction in entry 6; it was 621 |
+| open on every reading | **695 of 695** |
+| sites open whichever reading is used | **every occupied site**. Bone, brain substance and the linings of the brain and cord were open even before the correction and remain the hardest three |
 | whole-course toxicity budget | passes: 0.20 of 0.33 on the gut, the binding organ |
-| net survival against surgery alone | ahead at every checkpoint in all five strata, by +0.002 (stage 0) to +0.100 (stage IIIB) |
+| net survival against surgery alone | still ahead at every checkpoint in all five strata, but by +0.0009 (stage 0) to +0.0499 (stage IIIB) once the same correction is applied to the benefit it credits — a dead heat in the earliest stage |
 
-**The distinction in row two is the whole finding.** 621 cells read "closed" only because a dog in
-a real trial was free of disease at that site at the end of follow-up, while the model's own burden
-curve says the tumour was never driven below one cell. A sibling line measured exactly how far
+**The distinction between the two readings was the finding, and testing it is what collapsed it.**
+621 cells read "closed" only because a dog in a real trial was free of disease at that site at the
+end of follow-up, while the model's own burden curve said the tumour was never driven below one
+cell. Asking how long that follow-up was settled the disagreement in the arithmetic's favour. A sibling line measured exactly how far
 those two can diverge in the same randomised trial: 76% complete response against 21%, yet
 one-year disease-free survival of 23.8% against 7.7% and local failure of 70% in the better arm. A
 response is not a cleared site. Every "closed on the outcome" cell in this line should be read as
@@ -60,7 +74,7 @@ response is not a cleared site. Every "closed on the outcome" cell in this line 
   rejected: a shunt is the barrier already broken.
 
 **Nothing here is open for want of a measurement** (rule 11). Every input is graded, 127 of them
-across 81 sources, and **none is ASSUMED**. The three open sites and the 0.82 shortfall are
+across 87 sources, and **none is ASSUMED**. The three open sites and the 0.90 shortfall are
 failures of the available pharmacology against a computed requirement, which is a different kind
 of answer from "no one has measured this in a dog".
 
@@ -628,20 +642,19 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 |---|---|
 | programme scored | surgery, a depot in the bed, the vaccine, a COX-2 inhibitor and a kinase inhibitor |
 | route-by-site cells | 695 |
-| cells closed on the outcome, not on the arithmetic | 621 |
-| cells open | 74 |
-| sites open on every reading | bone, brain substance, linings of the brain and cord, and their fluid |
+| cells open | 695 |
+| sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
 | toxicity budget | 0.20 of 0.33 on the gut, passes: True |
-| net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0019 |
+| net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0009 |
 | kill the arithmetic needs | 1.33 times the growth rate, sustained |
-| kill the catalogue delivers | 0.51 |
-| shortfall | 0.82 |
+| kill the catalogue delivers | 0.43 |
+| shortfall | 0.90 |
 
 What is open, with the code path that would change it:
 
 | what | state | why | which code path would change |
 |---|---|---|---|
-| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.33 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.51. The shortfall is 0.82, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.33 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.43. The shortfall is 0.90, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
 | an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
 | a single-agent kill rate for CD47 blockade in a dog | NO RATE IN ANY DOG | The agent is in the catalogue and its target escape is now enumerated (C7), but its only quantified result is a COMBINATION in mice carrying canine lymphoma cells, and the partner is an antibody against CD20, a lineage antigen a mammary carcinoma does not carry. Asserting a single-agent rate would transfer the partner's contribution too. The requirement is reported instead: it would have to add 0.82 on its own, about 1.6 times everything else in the catalogue combined, and the whole-course budget allows it at 0.8 of dose, so about 1.03 at full dose. Not impossible; entirely unmeasured. | mammary_closure.what_the_innate_arm_would_have_to_deliver() would be replaced by a kill_key on mammary_catalogue.agent('cd47_blockade'). |
 | CD47 on the surface of THIS tumour's cells | MEASURED ON THE WRONG CELL | The one canine mammary CD47 measurement is in the circulating MONOCYTES of tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding behind it. The escape is carried as EXPECTED on the conserved mechanism, with its prevalence named as unmeasured rather than assumed. The proxy is a CD47 immunostain of canine mammary carcinoma tissue. | the basis of mammary_escapes.route('C7') would move from EXPECTED to SHOWN IN DOGS, and the agent would gain a prevalence to be scaled by. |
@@ -792,3 +805,269 @@ It does not say the three sites are now closed; none is. It does not say the sho
 it is stated as a requirement on one agent, which is a decidable claim and not a closure. It does
 not move any class out of NOT YET ASSESSED — the antibody, engager and cell-therapy classes stay
 unassessed, now with a named candidate antigen and its prevalence rather than with nothing.
+
+---
+
+## Entry 5 (2026-12-31): the shortfall is a property of the evidence, not of the drugs
+
+Three corrections, all against the programme, and one of them changes what the negative result
+*means*.
+
+### 5.1 A bound was labelled and not wired in — this line's own defect class, found in its own code
+
+`mammary_evidence` has a `bound` field, its module docstring says in as many words that "an
+efficacy ceiling used as a kill is the dangerous shape", and **`draw()` ignored the field.** Three
+inputs carried a bound and nothing read it. The worst of them is load-bearing: the COX-2
+inhibitor's kill, 0.25–0.89, whose own direction note says *"A CEILING, not an estimate"* — the
+control dogs in both trials are the ones whose owners declined treatment, which selects dogs that
+are older, sicker, or have worse local disease — and it was being drawn flat across the range and
+used as an expected value.
+
+That is precisely the defect class this project has already recorded: a figure labelled a bound and
+used as an expected value, where every label is present and honest and none reaches a number. It is
+now wired in. A ceiling on a benefit draws a uniform prior *under* the drawn bound, which is the
+plainest statement of "the truth is at or below this and nothing says where", and is what the
+standing instruction on bounded unknowns asks for.
+
+**What it cost**, which is the point — a correction that costs nothing has not been made:
+
+| | before | after |
+|---|---|---|
+| COX-2 inhibitor's contribution | 0.142 | 0.063 |
+| kill the catalogue delivers | 0.509 | **0.430** |
+| shortfall against the 1.33 needed | 0.82 | **0.90** |
+
+The brain figure corrected in entry 4 had the same fault in miniature: it said CEILING in prose and
+left the field empty. The field is now set. It changes nothing numerically — the concentration sits
+far enough above the potency that halving it still clears the comparison — and that insensitivity
+is reported rather than taken as reassurance.
+
+A floor on a harm or an occupancy flatters the programme too and **cannot** be corrected the same
+way, because there is no upper limit to put a prior below. Rather than leave that invisible,
+`bounds_not_corrected()` lists every such input with the code paths that read it, so "is it
+load-bearing" is answerable. One input is listed, and nothing reads it.
+
+### 5.2 Why the gap cannot be closed by a better drug
+
+A shortfall of 0.90 reads like a drug problem and invites a search for a stronger drug. It is not
+one, and `why_the_catalogue_cannot_reach_the_requirement()` says why in two lines of algebra.
+
+Every sustained-kill rate in this programme is derived from a survival-time ratio. Writing the
+burden as ln N(t) = ln N₀ + (g − k)t, a cohort that lives T instead of T₀ reaches the same lethal
+burden later, so g·T₀ = (g − k)·T, which gives
+
+> **κ = k/g = 1 − T₀/T**
+
+T₀ and T are both positive, so **κ < 1 for every finite survival ratio, however good the trial.**
+Clearing a site needs κ above 1, because the burden has to *fall* and not merely rise more slowly.
+So no number of survival-calibrated agents can clear anything, and adding more of them cannot close
+the gap — not because each is weak, but because the measurement they rest on *cannot express* a
+kill that exceeds growth.
+
+Only three kinds of evidence can exceed 1: a measured **shrinkage** (carried here as a one-off
+log-kill, not as a rate), a measured **concentration against a measured potency**, and an **outcome
+calibration**. In this programme the operation and the bed depot are the first kind, lapatinib is
+the second, and the 621 cells that read "closed on the outcome" are the third. That is why the
+594-against-0 split reported in entry 3 — now 621 against 0 — is the finding and not a
+presentational quirk: **it is the same disagreement seen from the other end.** The outcome says the
+site was clear; the arithmetic says the tumour was never driven below one cell; and the arithmetic
+is built from rates that are structurally incapable of saying otherwise.
+
+This also disposes of a question worth asking explicitly, because a sibling line found the opposite
+artefact: is the 0.43 too *generous*, from calibrating depth of kill off published response rates?
+**No, and the reason is the same identity.** Nothing in this programme's sustained kill comes from a
+response rate; it all comes from how much longer dogs lived, which is bounded above by growth. The
+0.43 is if anything too generous for a different reason — the ceiling in 5.1 — and correcting that
+made the gap worse, as expected.
+
+### 5.3 The unmeasured kill gets a prior and a sweep, not a request for a trial
+
+Entry 4 ended the CD47 paragraph with "a single-agent trial in one dog would settle it." That is
+the exact answer this project rules out, in the user's own words, twice: nothing is gated on a
+measurement being taken. The unknown is bounded, so it gets a stated prior and a sweep over the
+joint space, and the verdict is reported both ways.
+
+**The prior**, and where each end comes from, since a prior with no stated basis is a guess:
+
+- **Low, 0.27** — the bottom of the range of the two immune agents this line already carries with
+  evidence: the cytokine vaccine (0.27–0.71, derived in this disease) and the caninised checkpoint
+  antibody (0.40–0.62, measured in dogs in another tumour). An innate immunotherapy with no rate is
+  not assumed to be weaker than the two adaptive ones that have rates.
+- **High, 1.50** — *deliberately above what the evidence supports*, so that the sweep can report
+  the share of the space in which the site clears instead of returning zero by construction. The
+  top of this prior is a question, not a claim.
+
+The rate lives in `mammary_closure.INNATE_KAPPA_PRIOR` and **not in the catalogue**, on purpose: an
+assumed kill rate placed in a catalogue instantly becomes the best answer to every open route and
+displaces measured ones, which this project has already done once. A test fails if it appears as an
+agent's `kill_key`.
+
+**The sweep** (20,000 draws, the agent charged at the 0.8 of dose the whole-course budget allows,
+kill scaled linearly by that fraction):
+
+| | |
+|---|---|
+| share of the space where the site clears **without** it | **0%** — which is the headline verdict, arrived at independently |
+| share where it clears **with** it | **28%** |
+| kill it would have to reach at full dose to clear at the median burden and growth | 1.12 |
+| is that inside the stated prior | yes, in its top quarter |
+| **dominant unknown** | **the agent's own kill**, moving the verdict by 0.83 across its range against 0.25 for the residual burden and 0.25 for the growth rate |
+
+So the open corner is an information gap about *one agent*, not a property of the tumour — the same
+shape a sibling line found, and the useful consequence is the same: the levers are a second
+independent mechanism, the schedule, or the toxicity budget, not more drug screening. The 28% is a
+sensitivity statement about inputs and is never the verdict; rule 12 keeps the route-by-route
+conjunction as the headline.
+
+A guard was added in passing, because the first version of the sweep dropped the leading 1.0 of the
+clearing identity and cheerfully reported that the site clears in 74% of the space without any new
+agent at all — contradicting the headline. The sweep now raises if the requirement it computes
+comes out at or below growth.
+
+---
+
+## Entry 6 (2026-12-31): the outcome reading was checked against its horizon, and collapsed
+
+Entry 3 reported 594 cells, later 621, as **closed on the trial's own outcome**, and called the
+disagreement between that reading and the arithmetic the most interesting thing on the line. A
+sibling line's conversion error prompted the right question of it, and the answer removes the
+reading entirely.
+
+### 6.1 The question, and why it is the same error in a different dress
+
+A sibling line found that converting a published **time ratio** — recurrence delayed from x days to
+y — into a proportional reduction in hazard overstates what a delaying treatment buys, because
+postponing an event is not preventing it, and on a ten-year question the difference is most of the
+claimed effect.
+
+This line does not make that conversion. Its sustained-kill rates come from survival ratios and
+become κ, which cannot exceed growth (entry 5), so a delay is never credited as a cure in the
+arithmetic path. Its hazard ratios are published hazard ratios, not converted intervals.
+
+**But the outcome path makes the same error in its event-count form.** The whole of it rests on one
+input, `clear.share_of_sites_cleared_by_the_programme`, derived from two readings of one trial:
+
+- 0 of 29 stage II–III dogs developed distant metastasis, against 44% of 350 untreated dogs
+- 2 of 26 relapsed in the operated field, against 76 of 350
+
+Those are proportions of dogs with an event, not time ratios, which is why the first check passed.
+**The second check is the horizon, and it fails.** According to PubMed, the treated trial reports
+its survival as *"22 > 1 year (where 13 > 2 and 4 > 3 years)"* of 36 dogs
+([DOI](https://doi.org/10.3390/vetsci5030070)). So only 13 of 36 had reached two years when those
+event counts were taken — while **both** comparison cohorts are explicitly two-year outcome series.
+Counting events at a short horizon against events at a long one credits a delay as though it were a
+prevention. It is the same error, arrived at by counting instead of by converting.
+
+### 6.2 What it cost
+
+The input is now flagged `bound="ceiling"`, so the machinery built in entry 5 puts a prior under it
+instead of drawing across it.
+
+| | before | after |
+|---|---|---|
+| central estimate of the clearance share | 0.725 | **0.363** |
+| median of the drawn share | 0.70 | 0.351 |
+| cells closed on the outcome | 621 | **0** |
+| cells open | 74 | **695** |
+| benefit the net-survival gate may credit | 0.725 | 0.363 |
+| net survival against surgery alone, stage 0 | +0.0019 | **+0.0009** |
+| net survival against surgery alone, stage IIIB | +0.0997 | +0.0499 |
+
+The gate still passes in all five strata, which is worth stating plainly: the programme remains
+better than the operation alone everywhere. In the earliest stage it is now a dead heat.
+
+**And on the ten-year question the trial is silent, not merely short.** Four of its 36 dogs passed
+three years and none is reported beyond that. Nothing in the record may be read as though it spoke
+to ten, and the input's note now says so.
+
+### 6.3 A bound was binding in one path and not the other
+
+Fixing the input exposed a second fault of the same family, one level down. `central()` returned
+the raw figure while `draw()` applied the ceiling, so the verdict at the central estimate and the
+sweep around it disagreed about whether a number was a bound. **A bound that binds in one path only
+binds in whichever path the reader does not check.** `central()` now applies the same correction,
+and a test pins the two together.
+
+### 6.4 The second check the sibling line prompted: an effect on a compartment nobody measured
+
+The candidate was lapatinib, whose HER2 rationale had just been removed. It is clean, and the
+reason is worth recording because it is not obvious from the agent's entry. Its kill kind is
+*concentration against potency*, and the measured brain concentration is used **only to decide
+whether the drug arrives**; the kill it then delivers is drawn from `kill.cytotoxic_adjuvant`
+(0–0.17), the smallest kill term on the line. So the agent is not credited with any effect its own
+sources never measured — its own sources set only arrival.
+
+That is a cross-class borrowing, from cytotoxic chemotherapy to a kinase inhibitor, and rule 15
+requires the direction in writing. It is now written, in the model where the borrowing happens: a
+kinase inhibitor given continuously is expected to arrest growth rather than kill outright, so a
+cytotoxic κ is if anything **generous** for it. Lapatinib contributes 0.029 of the programme's
+0.430.
+
+### 6.5 Where this leaves the line
+
+Nothing closes, on either reading. The arithmetic needs 1.33× growth and the catalogue delivers
+0.43, a gap that cannot be crossed by agents of the kind this catalogue holds (entry 5). The
+outcome reading that used to close 621 cells was credited against a shorter follow-up than its
+comparator and is withdrawn. What survives is narrower and firmer: a programme that fits the
+whole-course toxicity budget, that is ahead of surgery alone at every checkpoint in every stratum,
+and whose remaining distance to a cure is now stated as one requirement on one unmeasured agent,
+swept rather than asserted.
+
+---
+
+## Entry 7 (2026-12-31): distant credit, and an exemption that travelled
+
+Two checks prompted by a sibling line, both of which found something.
+
+### 7.1 Access and response are two halves of distant credit, and they were treated alike
+
+Every kill rate on this line comes from a trial whose endpoint was the survival of a dog after
+removal of a **primary** tumour, or its local relapse. **None measured what a drug does to an
+established deposit** in bone, brain, marrow or the coverings of the cord. Access to those sites is
+measured, separately and per barrier class — and until this check, the response was carried over
+whole while only the access half was scaled. Those are two different claims and only one of them
+has a measurement behind it.
+
+`distant_credit` now scales the response half, and the shortfall is reported at both readings
+rather than at the flattering one:
+
+| reading | kill delivered | shortfall against the 1.33 needed | the programme would have to be |
+|---|---|---|---|
+| whole distant credit | 0.430 | 0.900 | about 3× stronger |
+| **half distant credit** | **0.215** | **1.115** | **more than 6× stronger** |
+
+The halving moves no cell's state, because every cell was already open — and that is exactly why
+naming the distance is worth more than repeating that the gap is structural. It says how much of
+the original claim rested on crediting a primary-tumour response at a site nobody measured.
+
+### 7.2 An exemption justified by a measurement was speaking for a compartment it was never made in
+
+The refined bundling question is not only whether two things share a label, but **whether the
+better-accessed of them is speaking for both.** This line already carries brain substance and the
+linings of the brain and cord as separate rows, which is the right shape — but the check found the
+fault one level up, in the agents rather than the sites.
+
+`Agent.not_defeated_by` had **no site scope.** Lapatinib's exemption from the sanctuary route is
+justified entirely by a concentration measured in a resected *parenchymal* deposit, and it applied
+at every site, the leptomeninges included — where that measurement says nothing, because the fluid
+is a secreted plasma ultrafiltrate and the pia is tight-junctioned endothelium. A different
+barrier with different physics, not a nearby part of the same one.
+
+Fixed three ways. The field now takes an optional site scope; lapatinib's exemption is scoped to
+brain substance; and the validator **refuses** an exemption whose reason mentions a measurement or
+a concentration and that names no sites. The three CD47 exemptions correctly need no scope: each is
+a statement about which *cell* does the killing, true wherever a macrophage can reach, not a
+concentration measured somewhere.
+
+### 7.3 And the exemptions turn out to be inert, which the record now says out loud
+
+Tracing the consumers showed that `not_defeated_by` is read by the validator and by one reporting
+line, and **never at scoring time**. An exemption that is recorded and changes no number is the
+shape this project calls a caveat that reaches no decision.
+
+The difference here is the **direction**. An uncredited exemption makes a verdict worse, never
+better: an escape the agent is exempt from is still counted against it. So leaving them unconsumed
+is the conservative choice, and the thing that would be wrong is to imply they bind.
+`exemptions_are_inert()` states it as a fact — how many there are, that nothing consumes them,
+which code path would, and which way the omission cuts — rather than leaving it to be discovered
+again.

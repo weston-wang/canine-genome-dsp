@@ -88,7 +88,19 @@ class Agent:
     days: int = 0                       # days of the course it runs for
     only_at_sites: tuple[str, ...] = ()          # a local agent acts only where it is put
     only_in_stages: tuple[str, ...] = ()
-    not_defeated_by: tuple[tuple[str, str], ...] = ()   # (route key, why it is exempt)
+    # (route key, why it is exempt) or (route key, why, sites the exemption is limited to).
+    #
+    # THE SITE SCOPE IS NOT OPTIONAL DECORATION. An exemption justified by a measurement in one
+    # compartment must not speak for a neighbouring compartment that shares an anatomical name --
+    # a concentration in brain parenchyma says nothing about the coverings or the fluid, which are
+    # a different barrier with different physics. An exemption whose reason names a measurement
+    # must therefore name the sites that measurement was made in.
+    #
+    # NOTHING CONSUMES THIS AT SCORING TIME, and that is deliberate and conservative: not
+    # crediting an exemption can only make a cell's verdict worse, never better. The code path
+    # that would consume it is mammary_model.margin(), which takes a `defeated` tuple; the record
+    # states that it is inert rather than implying it binds. See `exemptions_are_inert()`.
+    not_defeated_by: tuple[tuple[str, ...], ...] = ()
     what_it_is: str = ""
     note: str = ""
 
@@ -118,10 +130,24 @@ class Agent:
                 LEDGER.get(key, consumer=f"catalogue:{self.key}")
         for site in self.only_at_sites:
             st.site(site)
-        for route_key, why in self.not_defeated_by:
+        for row in self.not_defeated_by:
+            if len(row) not in (2, 3):
+                raise ValueError(f"{self.key}: an exemption is (route, why) or (route, why, sites)")
+            route_key, why = row[0], row[1]
             es.route(route_key)
             if not why:
                 raise ValueError(f"{self.key}: exemption from {route_key} with no reason")
+            if len(row) == 3:
+                if not row[2]:
+                    raise ValueError(f"{self.key}: exemption from {route_key} declares a site "
+                                     f"scope and then names no site")
+                for site in row[2]:
+                    st.site(site)
+            elif "measured" in why or "concentration" in why:
+                raise ValueError(
+                    f"{self.key}: the exemption from {route_key} rests on a MEASUREMENT and names "
+                    f"no sites, so it speaks for every compartment including ones that "
+                    f"measurement was not made in; give it a site scope")
         if not self.what_it_is:
             raise ValueError(f"{self.key}: say in a line what the agent actually is")
 
@@ -213,7 +239,14 @@ AGENTS: tuple[Agent, ...] = (
                             "figure stands above the concentration that halves proliferation of "
                             "this disease's own cells -- but the deposit was resected, so the "
                             "figure is a CEILING for a micrometastasis behind an unbroken "
-                            "barrier, and the row is open either way"),),
+                            "barrier, and the row is open either way",
+                            # SCOPED, after the exemption was found speaking for a compartment the
+                            # measurement was never made in. A resected parenchymal deposit says
+                            # nothing about the coverings of the brain and cord or the fluid
+                            # around them: the fluid is a secreted plasma ultrafiltrate and the
+                            # pia is tight-junctioned endothelium, which is a different barrier
+                            # with different physics, not a nearby part of the same one.
+                            ("brain substance",)),),
           what_it_is="An oral dual EGFR/HER2 tyrosine kinase inhibitor, given to 15 dogs with "
                      "metastatic mammary carcinoma in the Korean series and active against every "
                      "canine mammary carcinoma culture tested.",
@@ -297,6 +330,9 @@ AGENTS: tuple[Agent, ...] = (
           es.CHECKPOINT, NEAR_FUTURE, "engineered Fc fusion protein", NO_KILL_TERM, "",
           harms=((MARROW, "harm.cd47_blockade_anaemia"),), days=90,
           not_defeated_by=(
+              # No site scope, and these three need none: each is a statement about which CELL
+              # does the killing, true wherever a macrophage can reach, and not a statement about
+              # a concentration measured anywhere.
               ("C1", "it needs no T cell, so a tumour that has stopped presenting antigen to T "
                      "cells is still edible"),
               ("C2", "the macrophage is the effector, so T-cell exhaustion does not reach it"),
@@ -455,6 +491,32 @@ def verdict(cls: str) -> ClassVerdict:
         if v.cls == cls:
             return v
     raise UnknownName(f"no verdict for class {cls!r}")
+
+
+def exemptions_are_inert() -> dict:
+    """States plainly that `not_defeated_by` changes no cell's verdict, and what would change that.
+
+    An exemption that is recorded and never consumed is the shape this project calls a caveat that
+    changes no number. The difference here is the DIRECTION: an unconsumed exemption makes the
+    verdict worse, never better, so leaving it unconsumed is the conservative choice and the thing
+    that would be wrong is to imply it binds. This function exists so the record answers "does it
+    bind" with a fact instead of a silence.
+    """
+    rows = []
+    for a in AGENTS:
+        for row in a.not_defeated_by:
+            rows.append({"agent": a.key, "route": row[0],
+                         "limited to sites": row[2] if len(row) == 3 else "every site",
+                         "rests on a measurement": "measured" in row[1] or "concentration" in row[1]})
+    return {
+        "exemptions recorded": len(rows),
+        "consumed at scoring time": False,
+        "which code path would consume them": "mammary_model.margin(), via its `defeated` tuple",
+        "direction of leaving them inert": "AGAINST the programme: an escape the agent is exempt "
+                                           "from is still counted against it, so every verdict is "
+                                           "at least as bad as it would be with them wired in",
+        "rows": tuple(rows),
+    }
 
 
 def validate() -> None:

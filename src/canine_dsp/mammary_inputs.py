@@ -638,7 +638,7 @@ LEDGER.add(
                "the brain route has to be chosen on its own measurement, not on this one."),
     Input("access.lapatinib_in_resected_brain_tumour", "concentration of lapatinib measured in "
           "surgically resected brain metastases of this tumour type, micromolar",
-          ACCESS, TRANSFERRED, ("morikawa2015",), "range", (1.0, 6.5),
+          ACCESS, TRANSFERRED, ("morikawa2015",), "range", (1.0, 6.5), bound="ceiling",
           direction="A MEASUREMENT IN THE TISSUE, in human patients, but NOT in the state this "
                     "line treats, and the difference runs against the programme. Four patients "
                     "with breast cancer brain metastases took lapatinib 1250 mg and the drug was "
@@ -836,7 +836,9 @@ LEDGER.add(
     Input("clear.share_of_sites_cleared_by_the_programme", "share of occupied sites the recorded "
           "programme clears, read from the trial's own outcomes rather than from a kill rate",
           EFFICACY, DERIVED, ("finocchiaro2018", "nguyen2018"), "range", (0.50, 0.95),
-          derivation="Two readings of the same trial, each against the untreated series. "
+          bound="ceiling",
+          derivation="A CEILING, AND THE HORIZON IS WHY. Two readings of the same trial, each "
+                     "against the untreated series. "
                      "DISTANT: 0 of 29 stage II-III dogs developed distant metastasis, against "
                      "44% of 350 untreated dogs who progressed -- on the face of it a complete "
                      "clearance of the distant sites, which 29 dogs cannot establish; the top of "
@@ -848,7 +850,19 @@ LEDGER.add(
                      "decade, and because the trial's own stage II dogs gained least.",
           note="THE ONLY INPUT ON THIS LINE THAT CAN CLOSE A SITE, and it is read as a share of "
                "dogs rather than as a kill rate. It enters the model as an outcome calibration, "
-               "beside the rate-based path and never multiplied by it."),
+               "beside the rate-based path and never multiplied by it. "
+               "THE HORIZONS DO NOT MATCH, and that is why it is flagged as a ceiling rather than "
+               "left as a range. The treated trial reports survival as 22 of 36 past one year, 13 "
+               "past two and 4 past three; so most of its dogs had NOT reached two years when the "
+               "event counts were taken, while both comparator cohorts are two-year outcome "
+               "series. Comparing events at a short horizon against events at a long one credits "
+               "a delay as a prevention, which is the same error as converting a time ratio into "
+               "a hazard reduction and is the error this project has recorded on another line. "
+               "Flagging the bound makes the model draw a prior UNDER the range rather than "
+               "across it, which roughly halves the credit. ON THE TEN-YEAR QUESTION IT IS WORSE "
+               "STILL: 4 of 36 dogs passed three years and none is reported past that, so this "
+               "trial says nothing at all about ten, and nothing in the record should be read as "
+               "if it did."),
 )
 
 

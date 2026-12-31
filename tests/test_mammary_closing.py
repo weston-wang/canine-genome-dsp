@@ -6,8 +6,12 @@ each gate actually rejects something, and that a graded input reaching the compu
 grade changes the answer.
 """
 
+import pathlib
+
 import numpy as np
 import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 from canine_dsp import mammary_catalogue as cat
 from canine_dsp import mammary_closure as cl
@@ -148,12 +152,30 @@ def test_a_second_anaesthetic_is_charged_again():
 
 # -------------------------------------------------------------------------------- the model
 def test_a_response_is_not_a_cleared_site():
+    """The two readings stay distinct states, and the outcome reading never hides the arithmetic.
+
+    Since the horizon correction the outcome reading no longer carries any site at the central
+    estimate, so what this pins is the STRUCTURE: four states, kept apart, and a site that the
+    arithmetic does not clear never reports a positive margin whichever state it lands in.
+    """
     assert mm.CLOSED_ON_THE_OUTCOME != mm.CLOSED
     assert set(mm.STATES) == {mm.CLOSED, mm.CLOSED_ON_THE_OUTCOME, mm.PARTIAL, mm.OPEN}
     d = mm.draw_shared(np.random.default_rng(5), 800)
     r = mm.margin(cl.RECORDED, "lung", np.random.default_rng(5), d)
-    assert r["state"] == mm.CLOSED_ON_THE_OUTCOME
+    assert r["state"] in (mm.OPEN, mm.PARTIAL, mm.CLOSED_ON_THE_OUTCOME)
     assert r["margin"] < 0, "the arithmetic does not clear it, and the state must not hide that"
+    o = mm.outcome_calibrated_clearance(cl.RECORDED, "lung", np.random.default_rng(5), 4000)
+    assert o["applies"], "the trial did examine this site; only its horizon is short"
+    assert o["share of dogs in whom the site stays clear"] < 0.5, (
+        "the horizon correction must have moved it below the threshold")
+
+
+def test_a_bound_binds_in_the_central_estimate_as_well_as_in_the_draw():
+    """A bound that binds in one path only binds in whichever path the reader does not check."""
+    i = LEDGER.get("clear.share_of_sites_cleared_by_the_programme", "test")
+    assert i.bound == "ceiling"
+    assert i.central() == pytest.approx(0.5 * i._central_raw())
+    assert i.central() < 0.5, "and it must land below the threshold the outcome reading uses"
 
 
 def test_the_outcome_reading_does_not_reach_a_site_its_trial_never_examined():
@@ -317,3 +339,126 @@ def test_the_brain_figure_is_held_as_a_ceiling_not_a_measurement_of_the_state_at
     i = LEDGER.get("access.lapatinib_in_resected_brain_tumour", "test")
     assert "CEILING" in i.direction
     assert "enhanc" in i.direction.lower(), "the proxy for an intact barrier must be named"
+
+
+# ------------------------------------------- a bound must bind, and nothing waits on a test
+def test_a_ceiling_on_a_benefit_puts_its_mass_below_the_flagged_value():
+    i = LEDGER.get("kill.cox2_inhibitor_adjuvant", "test")
+    assert i.bound == "ceiling" and i.bound_is_optimistic()
+    drawn = i.draw(np.random.default_rng(4), 8000)
+    assert float(np.median(drawn)) < i.value[0], (
+        "a ceiling drawn as a flat range is a bound used as an expected value")
+
+
+def test_wiring_the_bound_in_lowered_what_the_programme_delivers():
+    """The correction has to COST something, or the flag is still decoration."""
+    i = LEDGER.get("kill.cox2_inhibitor_adjuvant", "test")
+    rng = np.random.default_rng(4)
+    corrected = float(np.median(i.draw(rng, 8000)))
+    raw = float(np.median(i._raw(np.random.default_rng(4), 8000)))
+    assert corrected < raw
+    # The median of a product is not the product of the medians, so the correction is near a half
+    # rather than exactly one: what the test pins is that it is a real, large cut and not a nudge.
+    assert 0.3 * raw < corrected < 0.6 * raw
+
+
+def test_every_input_whose_bound_cannot_be_corrected_is_listed_with_its_readers():
+    from canine_dsp.mammary_evidence import bounds_not_corrected
+    rows = bounds_not_corrected(LEDGER)
+    for r in rows:
+        assert r["read by"], "say which code path reads it, or the question is unanswerable"
+        assert r["why it cannot be corrected"]
+
+
+def test_the_brain_figure_carries_its_ceiling_in_the_field_not_only_in_prose():
+    i = LEDGER.get("access.lapatinib_in_resected_brain_tumour", "test")
+    assert i.bound == "ceiling", "a ceiling named in prose and not in the field is not wired in"
+
+
+def test_the_shortfall_is_a_property_of_the_evidence_type_not_of_the_drugs():
+    r = cl.why_the_catalogue_cannot_reach_the_requirement()
+    assert r["kappa the closure needs"] > 1.0
+    assert r["the ceiling that identity puts on any one of them"] == 1.0
+    assert r["is the gap closable by adding more survival-calibrated agents"] is False
+    assert r["agents whose kill is a rate derived from a survival ratio"]
+
+
+def test_the_unmeasured_kill_is_answered_by_a_sweep_and_not_by_asking_for_a_trial():
+    r = cl.what_the_innate_arm_would_have_to_deliver(n=400)
+    joined = " ".join(str(v) for v in r.values())
+    for banned in ("would settle it", "trial that can be run", "a measurement would"):
+        assert banned not in joined, f"nothing may be gated on a measurement: {banned!r}"
+    assert r["answered by"] == "mammary_closure.innate_arm_sweep()"
+
+
+def test_the_sweep_answers_both_ways_and_names_the_dominant_unknown():
+    s = cl.innate_arm_sweep(n=6000)
+    assert s["share of the space where the site clears WITHOUT it"] == 0.0, (
+        "must agree with the headline, which closes nothing on the arithmetic")
+    assert 0.0 < s["share of the space where the site clears WITH it"] < 1.0
+    assert s["the dominant unknown"] == "the innate agent's own kill"
+    assert s["how the unknowns rank, by how much the verdict moves across each"][
+        s["the dominant unknown"]] > 0.5
+
+
+def test_the_innate_agents_rate_is_not_in_the_catalogue():
+    """An assumed rate in a catalogue becomes the best answer to everything. It stays in the sweep."""
+    a = cat.agent("cd47_blockade")
+    assert not a.kill_key
+    assert cl.INNATE_KAPPA_PRIOR[0] < cl.INNATE_KAPPA_PRIOR[1]
+    with pytest.raises(UnknownName):
+        LEDGER.get("kill.cd47_blockade", "test")
+
+
+def test_the_plain_language_report_reproduces_from_the_code():
+    """A summary typed by hand drifts. This one is written by calling the model."""
+    import subprocess
+    import sys as _sys
+    r = subprocess.run([_sys.executable, "tools/mammary_report.py", "--check"],
+                       capture_output=True, text=True, cwd=str(ROOT))
+    assert r.returncode == 0, r.stderr
+
+
+# ------------------------------------- distant credit, and exemptions that must not travel
+def test_halving_the_unmeasured_half_of_distant_credit_widens_the_gap():
+    r = cl.the_shortfall_at_both_distant_readings()
+    whole, half = r["whole distant credit"], r["half distant credit"]
+    assert half["kappa delivered"] < whole["kappa delivered"]
+    assert half["shortfall"] > whole["shortfall"]
+    assert half["shortfall"] > r["kappa the closure needs"] * 0.75, (
+        "at the conservative reading the gap should exceed most of the whole requirement")
+
+
+def test_the_response_half_is_discounted_only_where_no_trial_measured_one():
+    d = mm.draw_shared(np.random.default_rng(7), 600)
+    local = [mm.margin(cl.RECORDED, "operated field", np.random.default_rng(7), d,
+                       distant_credit=x)["margin"] for x in (1.0, 0.5)]
+    assert local[0] == local[1] or "operated field" in \
+        mm.DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED
+    for s in ("bone", "brain substance", "lung"):
+        assert s in mm.DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED
+
+
+def test_an_exemption_resting_on_a_measurement_must_name_the_sites_it_was_measured_in():
+    with pytest.raises(ValueError, match="give it a site scope"):
+        cat.Agent("overreaching", "an agent claiming reach everywhere", es.TARGETED,
+                  cat.EXISTS_TODAY, "small molecule", cat.KAPPA, "kill.cytotoxic_adjuvant",
+                  harms=((cat.GUT, "harm.cytotoxic_gut_per_cycle"),),
+                  not_defeated_by=(("S1", "its concentration was measured inside the tumour"),),
+                  what_it_is="an agent whose exemption rests on a measurement and names no site",
+                  ).validate()
+
+
+def test_the_brain_exemption_does_not_speak_for_the_coverings_of_the_cord():
+    rows = [r for r in cat.agent("lapatinib").not_defeated_by if r[0] == "S1"]
+    assert rows and len(rows[0]) == 3
+    assert rows[0][2] == ("brain substance",)
+    assert "linings of the brain and cord, and their fluid" not in rows[0][2]
+
+
+def test_the_record_says_plainly_that_the_exemptions_are_inert():
+    r = cat.exemptions_are_inert()
+    assert r["consumed at scoring time"] is False
+    assert r["which code path would consume them"]
+    assert "AGAINST the programme" in r["direction of leaving them inert"], (
+        "leaving an exemption uncredited must be the conservative direction, and must say so")

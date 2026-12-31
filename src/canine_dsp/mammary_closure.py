@@ -53,12 +53,18 @@ def kill_required(burden_log10: float = 6.0, course_days: int = 540) -> dict:
 
 
 def what_the_catalogue_supplies(programme: tox.Programme | None = None,
-                                site_key: str = "lung") -> dict:
-    """The average kill the programme actually delivers at a freely perfused site."""
+                                site_key: str = "lung",
+                                distant_credit: float = 1.0) -> dict:
+    """The average kill the programme actually delivers at a freely perfused site.
+
+    `distant_credit` scales the response half of the credit at a site where no trial on this
+    disease measured a response. See mammary_model for why access and response are two halves.
+    """
     programme = programme or RECORDED
     rng = np.random.default_rng(11)
     d = mm.draw_shared(rng, 8000)
-    kappas, _oneoff, _c, T = mm._kill_profile(programme, site_key, rng, d, (), "stage IIIB")
+    kappas, _oneoff, _c, T = mm._kill_profile(programme, site_key, rng, d, (), "stage IIIB",
+                                              distant_credit)
     weighted = sum(float(np.median(k)) * min(days, T) / T for k, days in kappas.values())
     return {"site": site_key, "course days": T, "kappa delivered": weighted,
             "per agent": {k: round(float(np.median(v[0])) * min(v[1], T) / T, 3)
@@ -139,6 +145,84 @@ def break_even_table() -> str:
     return "\n".join(out)
 
 
+def the_shortfall_at_both_distant_readings() -> dict:
+    """The gap under the whole and the halved reading of distant credit. Asked for, not implied.
+
+    Every kill rate on this line was measured in a trial whose endpoint was the survival of a dog
+    after removal of a PRIMARY tumour, or its local relapse. None measured what a drug does to an
+    established deposit in bone, brain, marrow or the coverings of the cord. Access to those sites
+    is measured separately and per barrier class; the RESPONSE is not, and until this was checked
+    the two halves were treated alike -- access scaled per site and the response carried over
+    whole. Halving the unmeasured half is the conservative reading a sibling line adopted after
+    finding the same fault. On this line it can only widen the gap.
+    """
+    need = kill_required()["kappa needed"]
+    out = {"kappa the closure needs": need}
+    for label, dc in (("whole distant credit", 1.0), ("half distant credit", 0.5)):
+        have = what_the_catalogue_supplies(distant_credit=dc)["kappa delivered"]
+        out[label] = {"kappa delivered": have, "shortfall": need - have,
+                      "as a multiple of what is delivered": (need - have) / have if have else
+                      float("inf")}
+    out["what the halving changes about the verdict"] = (
+        "nothing, and that is the point: every one of the route-by-site cells is already OPEN at "
+        "the whole reading, so the halving cannot move a state. What it moves is the DISTANCE, "
+        "and naming that distance is more useful than calling the gap structural -- it says how "
+        "much of the claim rested on crediting a primary-tumour response at a site nobody "
+        "measured.")
+    return out
+
+
+def why_the_catalogue_cannot_reach_the_requirement() -> dict:
+    """The shortfall is not a shortage of good drugs. It is a property of the EVIDENCE TYPE.
+
+    Every sustained-kill term this programme carries is derived from a survival-time ratio. Write
+    the burden as ln N(t) = ln N0 + (g - k)t. A cohort that lives T instead of T0 reaches the same
+    lethal burden later, so g*T0 = (g - k)*T, which gives
+
+        kappa = k/g = 1 - T0/T.
+
+    T0 and T are both positive, so KAPPA < 1 FOR EVERY FINITE SURVIVAL RATIO, however good the
+    trial. Clearing a site needs kappa above 1, because the burden has to fall rather than merely
+    rise more slowly. So no number of survival-calibrated agents can clear a site, and adding more
+    of them cannot close the gap -- not because each is weak, but because a survival ratio is
+    incapable of expressing a kill that exceeds growth.
+
+    Only three kinds of evidence can exceed 1: a measured SHRINKAGE (carried here as a one-off
+    log-kill, not as a rate), a measured CONCENTRATION against a measured potency, and an OUTCOME
+    calibration (dogs observed free of disease). That is why this line reports two readings and
+    keeps them apart, and it is why the 594-against-0 split between them is the finding rather
+    than a presentational quirk.
+    """
+    sustained, one_off, concentration = [], [], []
+    for a_ in cat.AGENTS:
+        if a_.key not in RECORDED.doses:
+            continue
+        if a_.kill_kind == cat.KAPPA:
+            sustained.append(a_.key)
+        elif a_.kill_kind == cat.ONE_OFF:
+            one_off.append(a_.key)
+        elif a_.kill_kind == cat.CONCENTRATION_VS_POTENCY:
+            concentration.append(a_.key)
+    need = kill_required()["kappa needed"]
+    return {
+        "kappa the closure needs": need,
+        "agents whose kill is a rate derived from a survival ratio": tuple(sustained),
+        "the ceiling that identity puts on any one of them": 1.0,
+        "so the most a survival-calibrated catalogue could ever deliver, per agent": 1.0,
+        "agents carrying a one-off log-kill instead": tuple(one_off),
+        "agents carrying a concentration against a potency instead": tuple(concentration),
+        "is the gap closable by adding more survival-calibrated agents": False,
+        "what kind of evidence could close it": (
+            "a measured shrinkage, a measured concentration against a measured potency, or an "
+            "outcome calibration"),
+        "why this matters more than the size of the gap": (
+            "a shortfall of 0.90 reads like a drug problem and invites a search for a stronger "
+            "drug. It is not one. Every rate in this programme comes from how much LONGER dogs "
+            "lived, and that measurement cannot describe a tumour getting smaller. The search "
+            "that could close it is for shrinkage, concentration or clearance -- not for potency."),
+    }
+
+
 def what_the_innate_arm_would_have_to_deliver(programme: tox.Programme | None = None,
                                              n: int = 2000) -> dict:
     """What a CD47-blockade-style innate agent would have to kill at, to close the shortfall.
@@ -185,13 +269,98 @@ def what_the_innate_arm_would_have_to_deliver(programme: tox.Programme | None = 
         "escapes it is not defeated by": tuple(k for k, _ in agent.not_defeated_by),
         "is its rate known": False,
         "why the rate is not asserted": agent.note.split(". ")[0] + ".",
-        "what would settle it": "a single-agent response or survival measurement of CD47 blockade "
-                                "in a dog with a solid tumour -- the reagent exists and has been "
-                                "given to mice carrying canine cells, so this is a trial that can "
-                                "be run, not a molecule that has to be invented. Failing that, an "
-                                "antigen on this tumour with a measured prevalence, to supply the "
-                                "eat-me signal the mechanism needs; the one measured candidate in "
-                                "this disease is IGF1R at 41%.",
+        # NOT "a measurement would settle it". That answer is ruled out on every line in this
+        # project, in the user's own words, twice. The unknown is bounded, so it gets a prior and
+        # a sweep: see innate_arm_sweep() below, which answers the question both ways and reports
+        # the share of the prior where each holds.
+        "answered by": "mammary_closure.innate_arm_sweep()",
+    }
+
+
+# The prior on the innate agent's single-agent kill. It lives HERE and not in the catalogue, on
+# purpose: an assumed kill rate put into a catalogue instantly becomes the best answer to every
+# open route and displaces measured ones, which is a mistake this project has already made once.
+# Nothing reads this but the sweep.
+#
+# How the two ends are set, since a prior with no stated basis is just a guess:
+#   LOW  0.27 -- the bottom of the range of the two IMMUNE agents this line already carries with
+#                evidence, the cytokine vaccine (0.27-0.71, derived in this disease) and the
+#                caninised checkpoint antibody (0.40-0.62, measured in dogs in another tumour).
+#                An innate immunotherapy with no rate is not assumed to be weaker than the two
+#                adaptive ones that do have rates.
+#   HIGH 1.50 -- DELIBERATELY ABOVE WHAT THE EVIDENCE SUPPORTS, so that the sweep can report the
+#                share of the space in which the site clears rather than returning zero by
+#                construction. The top of this prior is a question, not a claim. The only thing
+#                pointing that high is a cure in mice carrying canine cells, which is an
+#                immunodeficient host and a combination, so it anchors nothing on its own.
+INNATE_KAPPA_PRIOR = (0.27, 1.50)
+
+
+def innate_arm_sweep(programme: tox.Programme | None = None, n: int = 20000,
+                     site_key: str = "lung") -> dict:
+    """Sweep the joint space with the innate agent's kill as a bounded unknown.
+
+    Reports the verdict BOTH WAYS -- with the agent and without it -- the share of the prior in
+    which the site clears, and which unknown carries the variance. The agent is charged at the
+    largest dose the whole-course budget allows, because a kill it cannot be dosed to is not a
+    kill, and its kill is scaled linearly by that dose fraction.
+    """
+    programme = programme or RECORDED
+    rng = np.random.default_rng(23)
+    d = mm.draw_shared(rng, n)
+    need = np.asarray(kill_required()["kappa needed"], dtype=float)
+    have = what_the_catalogue_supplies(programme)["kappa delivered"]
+    fits = what_the_innate_arm_would_have_to_deliver(programme, n=1500)[
+        "largest dose of it the whole-course budget allows"]
+
+    lo, hi = INNATE_KAPPA_PRIOR
+    kappa_innate = rng.uniform(lo, hi, n) * fits
+
+    # The requirement varies with the residual burden and the growth rate, both already drawn.
+    burden = d.burden_log10
+    growth = d.growth
+    course = 540.0
+    # The SAME identity kill_required() uses, drawn rather than at the central estimate. The
+    # leading 1.0 is the whole point and must not be dropped: the burden has to FALL, so the kill
+    # must first match growth and only then start removing cells.
+    need_i = 1.0 + np.log(10.0) * burden / (growth * course)
+
+    if float(np.median(need_i)) <= 1.0:
+        raise ValueError("the requirement came out at or below growth, which cannot clear a site; "
+                         "the leading 1.0 of the clearing identity has been dropped")
+    without = have >= need_i
+    with_it = (have + kappa_innate) >= need_i
+
+    # Which unknown carries it: compare the share inside each quartile of each unknown.
+    def spread(v):
+        qs = np.quantile(v, [0.25, 0.5, 0.75])
+        bands = [with_it[v <= qs[0]], with_it[(v > qs[0]) & (v <= qs[1])],
+                 with_it[(v > qs[1]) & (v <= qs[2])], with_it[v > qs[2]]]
+        means = [float(b.mean()) for b in bands if len(b)]
+        return max(means) - min(means)
+
+    axes = {"residual burden after surgery": spread(burden),
+            "growth rate of the tumour": spread(growth),
+            "the innate agent's own kill": spread(kappa_innate)}
+    dominant = max(axes, key=axes.get)
+    return {
+        "site": site_key,
+        "prior on the innate agent's kill, at full dose": INNATE_KAPPA_PRIOR,
+        "dose fraction the budget allows": fits,
+        "share of the space where the site clears WITHOUT it": float(without.mean()),
+        "share of the space where the site clears WITH it": float(with_it.mean()),
+        "share of the prior's own range that would be enough, at the median burden and growth":
+            float(((rng.uniform(lo, hi, n) * fits + have) >= float(np.median(need_i))).mean()),
+        "kill it would have to reach at full dose to clear at the median": float(
+            max(0.0, (float(np.median(need_i)) - have) / fits)),
+        "is that inside the prior": bool(
+            lo <= (float(np.median(need_i)) - have) / fits <= hi),
+        "how the unknowns rank, by how much the verdict moves across each": axes,
+        "the dominant unknown": dominant,
+        "what this is not": "a probability that a dog is cured. It is the share of a stated prior "
+                            "over unmeasured inputs in which the arithmetic clears the site, and "
+                            "rule 12 keeps it as a sensitivity statement beside the "
+                            "route-by-route verdict, never in place of it.",
     }
 
 

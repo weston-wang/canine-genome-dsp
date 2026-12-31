@@ -730,6 +730,17 @@ class Input:
 
     # ------------------------------------------------------------------ sampling at the grade
     def central(self) -> float:
+        """The central estimate, WITH the bound applied.
+
+        A bound that binds in the drawn path and not in the central one is a bound that binds in
+        whichever path the reader does not look at. The same halving is applied here, so the
+        verdict at the central estimate and the sweep around it cannot disagree about whether a
+        figure is a ceiling.
+        """
+        x = self._central_raw()
+        return 0.5 * x if self.bound_is_optimistic() else x
+
+    def _central_raw(self) -> float:
         if self.kind == "direction":
             raise SubjectMismatch(f"{self.key} supports a direction only; it has no number")
         if self.kind == "count":
@@ -765,9 +776,32 @@ class Input:
             return np.exp(rng.normal(np.log(pt), sigma, n))
         return np.full(n, float(self.value))
 
+    def bound_is_optimistic(self) -> bool:
+        """True when taking this input AT its bound flatters the programme.
+
+        A bound is a one-sided statement and the side matters. A CEILING on a benefit (an efficacy
+        or an access figure) says the truth is at most this, so drawing across the whole range and
+        using the result as an expected value credits the programme with the best case it could
+        not exceed. That is the shape this module's docstring calls dangerous and it is the shape
+        this project has recorded as a defect class of its own: a figure labelled a bound, used as
+        an expected value. A FLOOR on a benefit is the opposite and needs no correction -- using
+        the floor already understates the benefit.
+
+        A floor on a HARM or an OCCUPANCY also flatters the programme, but it cannot be corrected
+        the same way: there is no upper limit to inflate towards. Those are reported by
+        `bounds_not_corrected()` instead of being silently left alone.
+        """
+        return self.bound == "ceiling" and self.role in (EFFICACY, ACCESS)
+
     def draw(self, rng: np.random.Generator, n: int) -> np.ndarray:
         """Posterior draws of this input AT ITS GRADE. See the module docstring."""
         x = self._raw(rng, n)
+        if self.bound_is_optimistic():
+            # The truth lies at or below the bound and nothing in the record says where. A uniform
+            # prior under the drawn bound is the plainest statement of that, and it is the one the
+            # standing instruction asks for: a prior with its mass below the flagged value. It
+            # halves the central estimate, which is the cost of having labelled it a ceiling.
+            x = x * rng.uniform(0.0, 1.0, n)
         if self.role == EFFICACY and self.grade in TRANSFER_DISCOUNT:
             lo, hi = TRANSFER_DISCOUNT[self.grade]
             d = rng.uniform(lo, hi, n)
@@ -782,6 +816,24 @@ class Input:
             lo, hi = TRANSFER_INFLATION[self.grade]
             x = np.clip(x * rng.uniform(lo, hi, n), 0.0, 1.0)
         return x
+
+
+def bounds_not_corrected(ledger: "Ledger") -> tuple[dict, ...]:
+    """Inputs whose bound flatters the programme and CANNOT be corrected by a prior under it.
+
+    A floor on a harm or an occupancy says the truth is at least this, and there is no ceiling to
+    put a prior below. Rather than leave that invisible, every such input is listed here with the
+    code path that reads it, so the question "is it load-bearing" is answerable instead of implied.
+    """
+    out = []
+    for k, i in ledger._inputs.items():
+        if i.bound == "floor" and i.role in (HARM, OCCUPANCY):
+            out.append({"input": k, "bound": i.bound, "role": i.role,
+                        "read by": tuple(sorted(ledger._read.get(k, ()))) or ("nothing yet",),
+                        "why it cannot be corrected": "a floor has no upper limit to put a prior "
+                                                      "below; inflating it would need a number "
+                                                      "the record does not have"})
+    return tuple(out)
 
 
 class Ledger:

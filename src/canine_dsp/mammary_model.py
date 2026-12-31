@@ -128,8 +128,14 @@ def _kappa(agent: cat.Agent, rng: np.random.Generator, n: int, d: Draw) -> np.nd
         return LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
     if agent.kill_kind == cat.CONCENTRATION_VS_POTENCY:
         # Carried entirely through access: being above the killing concentration is what the
-        # measurement supports, and the kill it then delivers is taken as the class figure for a
-        # kinase inhibitor, which this line measures as the cytotoxic kappa.
+        # measurement supports, and nothing more. The kill it then delivers is BORROWED from
+        # another class -- the cytotoxic adjuvant kappa -- because no survival-controlled kill
+        # exists for this agent in this disease. Direction of that cross-class transfer, which
+        # rule 15 requires in writing: a kinase inhibitor given continuously is expected to arrest
+        # growth rather than to kill outright, so a cytotoxic kappa measured from adjuvant
+        # chemotherapy is if anything GENEROUS for it, and the figure itself (0 to 0.17) is the
+        # smallest kill term on the line. The agent therefore cannot be credited with an effect
+        # its own sources never measured: its own sources set only whether it ARRIVES.
         return LEDGER.get("kill.cytotoxic_adjuvant", f"model:{agent.key}").draw(rng, n)
     if agent.kill_kind == cat.HAZARD_RATIO:
         hr = LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
@@ -148,10 +154,31 @@ def _one_off_logs(agent: cat.Agent, rng: np.random.Generator, n: int) -> np.ndar
     return LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
 
 
+#: Sites that are NOT where this disease's treatment trials measured their effect. Every kill rate
+#: on this line comes from a trial whose endpoint was the dog's survival or its local relapse after
+#: removal of a PRIMARY tumour; none measured what a drug does to an established deposit in bone,
+#: brain or marrow. Access to those sites is measured, separately and per barrier class -- but
+#: access and response are two different halves of distant credit, and until now they were treated
+#: alike: access was scaled per site and the RESPONSE was carried over whole.
+DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED = (
+    "bone", "bone marrow", "brain substance", "linings of the brain and cord, and their fluid",
+    "eye, uveal tract", "heart", "joint lining", "adrenal gland", "kidney", "urinary bladder",
+    "skeletal muscle", "spleen", "liver", "lung", "intestine", "pleural space", "blood",
+    "distant skin and the fat under it",
+)
+
+
 def _kill_profile(programme: tox.Programme, site_key: str, rng: np.random.Generator,
                   d: Draw, defeated: tuple[str, ...], stage: str,
+                  distant_credit: float = 1.0,
                   ) -> tuple[np.ndarray, np.ndarray, dict, int]:
-    """Per-agent effective kappa at this site, the one-off logs, and the course length."""
+    """Per-agent effective kappa at this site, the one-off logs, and the course length.
+
+    `distant_credit` scales the RESPONSE half of the credit at a site where no trial on this
+    disease measured a response, leaving the access half as measured. 1.0 is the reading this line
+    has used throughout; 0.5 is the reading a sibling line adopted after finding the same fault,
+    and it can only make a verdict worse here, never better.
+    """
     T = max((cat.agent(k).days for k in programme.doses), default=1)
     n = d.n
     kappas: dict[str, tuple[np.ndarray, int]] = {}
@@ -166,9 +193,14 @@ def _kill_profile(programme: tox.Programme, site_key: str, rng: np.random.Genera
         acc = access_at(a, site_key, rng, n)
         if a.cls in es.IMMUNE_CLASSES:
             acc = acc * (d.burden_log10 <= d.immune_capacity_log10)
-        k = _kappa(a, rng, n, d) * acc * fraction
+        # The RESPONSE half of distant credit. Access is already in `acc`, measured per barrier
+        # class; this is the separate question of whether the agent's measured EFFECT was ever
+        # measured against a deposit at this site, and for every distant site it was not.
+        response = (distant_credit
+                    if site_key in DISTANT_SITES_WHERE_RESPONSE_WAS_NEVER_MEASURED else 1.0)
+        k = _kappa(a, rng, n, d) * acc * fraction * response
         kappas[key] = (k, a.days)
-        logs = _one_off_logs(a, rng, n) * acc
+        logs = _one_off_logs(a, rng, n) * acc * response
         oneoff += logs
         contributions[key] = float(np.median(k)) if float(np.median(k)) else float(
             np.median(logs))
@@ -177,7 +209,7 @@ def _kill_profile(programme: tox.Programme, site_key: str, rng: np.random.Genera
 
 def burden_path(programme: tox.Programme, site_key: str, rng: np.random.Generator, d: Draw,
                 defeated: tuple[str, ...] = (), stage: str = "stage IIIB", step: int = 7,
-                horizon: int = 0) -> dict:
+                horizon: int = 0, distant_credit: float = 1.0) -> dict:
     """Follow ln(burden) through the course, day block by day block.
 
     WHY NOT JUST EVALUATE AT THE END. Agents stop at different times, so the burden reaches its
@@ -186,7 +218,7 @@ def burden_path(programme: tox.Programme, site_key: str, rng: np.random.Generato
     would also miss one that cleared it and let it grow back.
     """
     kappas, oneoff, contributions, T = _kill_profile(
-        programme, site_key, rng, d, defeated, stage)
+        programme, site_key, rng, d, defeated, stage, distant_credit)
     horizon = horizon or T
     ln_n = d.burden_log10 * np.log(10.0) - oneoff          # one-off kills land at the start
     lowest = ln_n.copy()
@@ -206,7 +238,8 @@ def burden_path(programme: tox.Programme, site_key: str, rng: np.random.Generato
 
 def margin(programme: tox.Programme, site_key: str, rng: np.random.Generator,
            d: Draw | None = None, defeated: tuple[str, ...] = (),
-           stage: str = "stage IIIB", horizon: int = 0) -> dict:
+           stage: str = "stage IIIB", horizon: int = 0,
+           distant_credit: float = 1.0) -> dict:
     """The computed margin at one site, with the named agent classes defeated.
 
     The margin is the number of natural logs by which the burden passes below one cell at its
@@ -214,7 +247,8 @@ def margin(programme: tox.Programme, site_key: str, rng: np.random.Generator,
     different burdens: positive means cleared.
     """
     d = d or draw_shared(rng)
-    path = burden_path(programme, site_key, rng, d, defeated, stage, horizon=horizon)
+    path = burden_path(programme, site_key, rng, d, defeated, stage, horizon=horizon,
+                       distant_credit=distant_credit)
     lowest, start = path["lowest ln burden"], path["start ln burden"]
     cleared = lowest <= 0.0
     m = -lowest / np.maximum(start, 1e-9)
