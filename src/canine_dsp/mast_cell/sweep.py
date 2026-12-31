@@ -184,3 +184,53 @@ def sweep_the_dominant_unknown(programme: dict, draws: int = 4000, seed: int = 2
             "what_this_says": "The share is a statement about THIS INPUT, never about a dog. The verdict is the "
                               "route-by-site table at the central estimate; this says how much of the comparator's "
                               "stated range leaves that table standing."}
+
+
+def the_programme_level_chance_constraint(programme: dict, draws: int = 600, seed: int = 20261231) -> dict:
+    """The quantile the convention actually names, against the one the gate computes.
+
+    WHY THESE DIFFER, and it is arithmetic rather than judgement. `chance_constraint_quantile` is 0.90 and it names
+    a confidence about THE PROGRAMME. The gate reads each death charge at the 90th percentile of that charge's OWN
+    posterior and then combines them, and two independent 90th percentiles do not make a joint 90th percentile --
+    they make something stricter. With this programme's two zero-count death charges the reported figure lands at
+    the 93.8th percentile of the joint space, so the mortality gate has been running about three points harsher
+    than the convention says, on every horizon, since the charges were first priced.
+
+    THIS CORRECTION RUNS FOR THE PROGRAMME, which is the reason to be careful with it rather than pleased by it. A
+    sibling line put the point sharply: an over-conservative input is as wrong as a flattering one and far less
+    likely to be challenged, because nobody audits a number that makes the answer harder. Every other correction on
+    this line tonight has run the other way, and that asymmetry is itself a signal.
+
+    BOTH FIGURES ARE REPORTED AND NEITHER REPLACES THE OTHER. The per-charge figure is what a reader who audits one
+    charge at a time will reconstruct; the joint figure is what the stated convention means. The gate is not
+    silently moved here, because which one it should use is a modelling decision and not a bug fix.
+    """
+    from . import closure, harm, mortality
+    from .evidence import fact, value
+    level = value("chance_constraint_quantile")
+    eps = closure._episodes(programme)
+    deaths = {h.fact_name: fact(h.fact_name) for h in harm._LEDGER
+              if h.organ == "life" and h.owner == "treatment" and h.agent in eps}
+    per_charge = mortality.net_survival(programme)["whole_course_treatment_mortality"]
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(draws):
+        drawn = {k: float(rng.beta(f.k + 0.5, f.n - f.k + 0.5)) for k, f in deaths.items()}
+        out.append(mortality.net_survival(programme, swap=drawn)["whole_course_treatment_mortality"])
+    a = np.array(out)
+    return {
+        "charges_drawn_together": sorted(deaths),
+        "convention": level,
+        "what_the_gate_computes_per_charge": round(float(per_charge), 4),
+        "what_the_convention_names_jointly": round(float(np.quantile(a, level)), 4),
+        "joint_median": round(float(np.median(a)), 4),
+        "where_the_gate_s_figure_sits_jointly": round(float((a <= per_charge).mean()), 4),
+        "the_gate_is_stricter_than_the_convention_by": round(
+            float(per_charge - np.quantile(a, level)), 4),
+        "reading": ("Each charge read at its own %.0fth percentile gives %.4f, which is the %.1fth percentile of "
+                    "the joint space; the convention's %.0fth percentile of that space is %.4f. The difference is "
+                    "%.4f and it runs FOR the programme. Both are reported; the gate is not moved here, because "
+                    "which one it should use is a modelling decision."
+                    % (100 * level, per_charge, 100 * (a <= per_charge).mean(), 100 * level,
+                       np.quantile(a, level), per_charge - np.quantile(a, level))),
+    }

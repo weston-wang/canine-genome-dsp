@@ -752,3 +752,63 @@ def test_the_arrest_words_would_be_caught_if_one_appeared():
     finally:
         object.__setattr__(f, "note", was)
     assert endpoints.the_clinical_endpoint_behind_every_depth()["the_strict_reading_changes_nothing_here"]
+
+
+# =====================================================================================================================
+# OVER-CONSERVATISM (2026-12-31). An over-conservative input is as wrong as a flattering one and far less likely to
+# be challenged, because nobody audits a number that makes the answer harder.
+# =====================================================================================================================
+
+
+def test_the_gate_is_stricter_than_its_own_convention_and_says_so():
+    """Two independent 90th percentiles do not make a joint 90th percentile, they make something stricter. The
+    convention names a confidence about the PROGRAMME, so the difference has to be computed and reported rather
+    than left as an unexamined margin in the programme's disfavour."""
+    r = sweep.the_programme_level_chance_constraint(audit.REPORTED_PROGRAMME, draws=250)
+    assert r["what_the_gate_computes_per_charge"] > r["what_the_convention_names_jointly"]
+    assert r["where_the_gate_s_figure_sits_jointly"] > r["convention"]
+    assert r["the_gate_is_stricter_than_the_convention_by"] > 0.0
+    assert len(r["charges_drawn_together"]) >= 2, "a joint quantile needs at least two charges"
+    assert "runs FOR the programme" in r["reading"]
+
+
+def test_correcting_it_does_not_rescue_the_programme():
+    """The point of computing a correction that runs for the programme is to find out whether it matters, and the
+    honest answer here is that it does not: the gate fails at every early horizon by far more than the difference,
+    and the organ budget fails independently of the mortality figure altogether."""
+    n = mortality.net_survival(audit.REPORTED_PROGRAMME)
+    r = sweep.the_programme_level_chance_constraint(audit.REPORTED_PROGRAMME, draws=250)
+    worst_early = min(h["net"] for h in n["horizons"] if h["days"] <= 365)
+    assert worst_early < 0.0
+    assert abs(worst_early) > r["the_gate_is_stricter_than_the_convention_by"], \
+        "if the correction exceeded the shortfall, the verdict would turn on it and must be re-reported"
+    budget = closure.survivable(audit.REPORTED_PROGRAMME)
+    assert not budget["passes"], "the organ budget fails independently of any mortality quantile"
+
+
+def test_harm_counted_in_another_tumour_does_not_read_as_measured_here():
+    """Found by scanning every MEASURED fact against its own source description: all four harm figures for the
+    agent carrying the most depth came from a first-in-dog trial in canine SARCOMAS. Dogs, and dogs given this
+    exact treatment, but not dogs with this disease. The values do not move; what moves is what the grade claims."""
+    for name in ("innate_cells_death_attributed_to_treatment", "innate_cells_grade_three_cytokine_reaction",
+                 "innate_cells_injection_site_infection_any",
+                 "innate_cells_injection_site_infection_needing_surgery"):
+        f = fact(name)
+        assert f.grade == "TRANSFERRED", "%s reads as %s" % (name, f.grade)
+        assert f.direction == "either way"
+        assert "sarcoma" in (f.note or "").lower(), "%s must name the cohort it came from" % name
+    # The count itself is untouched: a zero over ten is a zero over ten whatever the tumour was.
+    assert (fact("innate_cells_death_attributed_to_treatment").k,
+            fact("innate_cells_death_attributed_to_treatment").n) == (0, 10)
+
+
+def test_a_note_may_not_state_a_bound_the_code_does_not_consume():
+    """The stated-versus-consumed defect, caught here running in the flattering direction FOR THE RECORD: the note
+    claimed the ledger carried the rule-of-three bound when the ledger carries a Jeffreys quantile less than half
+    its size, which made the ledger read as more conservative than it is."""
+    f = fact("innate_cells_death_attributed_to_treatment")
+    note = f.note or ""
+    assert "THE LEDGER DOES NOT CARRY THAT BOUND" in note
+    carried = f.upper(value("chance_constraint_quantile"))
+    assert carried < 3.0 / f.n, "the note's correction is only true while the quantile is below the bound"
+    assert "%.3f" % carried in note, "the note must state the figure the code actually consumes"

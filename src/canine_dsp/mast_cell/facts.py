@@ -31,6 +31,18 @@ def _frac(name, k, n, source, kind, quantity=Q.FRACTION_OF_CASES, note=""):
     return measured(name, k / n, quantity, source, kind=kind, k=k, n=n, note=note)
 
 
+#: Counted in DOGS BUT NOT IN THIS DISEASE. Added 2026-12-31 after a scan found all four of the transferred-cell
+#: harm figures graded MEASURED off a first-in-dog trial in canine SARCOMAS -- the same grade inflation as the
+#: cultured-cell concentrations, in the agent that carries the most depth in the reported programme. The VALUES do
+#: not move: a count of zero over ten is a count of zero over ten whatever the tumour was. What moves is what the
+#: grade claims, and a harm figure reading MEASURED for this disease when it was counted in another is the defect
+#: class this project calls its worst.
+def _frac_other_tumour(name, k, n, source, kind, why, direction="either way", note=""):
+    return transferred(name, k / n, Q.FRACTION_OF_CASES, source, from_population=_OTHER_TUMOUR_DOG,
+                       direction=direction, justification=why, kind=kind, k=k, n=n, note=note)
+
+
+
 # =====================================================================================================================
 # A. WHERE THE DISEASE IS FOUND
 # =====================================================================================================================
@@ -948,22 +960,28 @@ derived("innate_kill_measured_in_dogs_carrying_the_depletion", 1.0, Q.RATIO,
 # bone lesion with thin soft-tissue cover, and the authors note the infections arose at the NK injection site
 # specifically. An irradiated skin or subcutis bed is a better wound bed than that, so these are CEILINGS for the
 # use modelled here. They are charged in full regardless, because over-charging is the safe direction.
-_frac("innate_cells_injection_site_infection_needing_surgery", 2, 10, "canter2017", "serious clinical event",
+_frac_other_tumour("innate_cells_injection_site_infection_needing_surgery", 2, 10, "canter2017", "serious clinical event",
       note="Patients 5 and 6 of 10. The text confirms it: management of these infections required surgical "
            "debridement in 2 dogs, and they needed a prolonged course of antibiotics and local treatment before "
-           "healing. Ceiling for a skin bed, per the direction argument above.")
-_frac("innate_cells_injection_site_infection_any", 3, 10, "canter2017", "clinical event of any grade",
+           "healing. Ceiling for a skin bed, per the direction argument above.", why="The transferred-cell trial was a first-in-dog study in canine SARCOMAS, so these counts are dogs, and dogs given this exact treatment, but not dogs with this disease. Direction is either way and not a bound: the infusion and cytokine risks are properties of the cells and the interleukin given with them and carry across directly, while the host fragility does not -- that cohort carried fracture risk and non-steroidal exposure specific to a bone tumour, which is why its two non-transfer deaths (a perforated ulcer and a pathological fracture of the tumour-bearing bone) are already outside the numerator. The injection-site figures are the weakest of the four to carry, because the injection there went into or beside a bone tumour in a limb.")
+_frac_other_tumour("innate_cells_injection_site_infection_any", 3, 10, "canter2017", "clinical event of any grade",
       note="Patients 2, 5 and 6. An ALTERNATIVE ESTIMATE of the same event as the figure above, not a second event, "
-           "so the ledger takes the larger of the two rather than adding them.")
-_frac("innate_cells_grade_three_cytokine_reaction", 1, 10, "canter2017", "serious clinical event",
+           "so the ledger takes the larger of the two rather than adding them.", why="The transferred-cell trial was a first-in-dog study in canine SARCOMAS, so these counts are dogs, and dogs given this exact treatment, but not dogs with this disease. Direction is either way and not a bound: the infusion and cytokine risks are properties of the cells and the interleukin given with them and carry across directly, while the host fragility does not -- that cohort carried fracture risk and non-steroidal exposure specific to a bone tumour, which is why its two non-transfer deaths (a perforated ulcer and a pathological fracture of the tumour-bearing bone) are already outside the numerator. The injection-site figures are the weakest of the four to carry, because the injection there went into or beside a bone tumour in a limb.")
+_frac_other_tumour("innate_cells_grade_three_cytokine_reaction", 1, 10, "canter2017", "serious clinical event",
       note="Patient 5: fever, chills, excessive salivation and dehydration, which the authors attribute to the "
            "recombinant interleukin-2 given with the cells rather than to the cells. It is charged to this agent "
-           "anyway, because the cytokine is part of the treatment as given and the kill was measured with it.")
-_frac("innate_cells_death_attributed_to_treatment", 0, 10, "canter2017", "death",
+           "anyway, because the cytokine is part of the treatment as given and the kill was measured with it.", why="The transferred-cell trial was a first-in-dog study in canine SARCOMAS, so these counts are dogs, and dogs given this exact treatment, but not dogs with this disease. Direction is either way and not a bound: the infusion and cytokine risks are properties of the cells and the interleukin given with them and carry across directly, while the host fragility does not -- that cohort carried fracture risk and non-steroidal exposure specific to a bone tumour, which is why its two non-transfer deaths (a perforated ulcer and a pathological fracture of the tumour-bearing bone) are already outside the numerator. The injection-site figures are the weakest of the four to carry, because the injection there went into or beside a bone tumour in a limb.")
+_frac_other_tumour("innate_cells_death_attributed_to_treatment", 0, 10, "canter2017", "death",
       note="No death was attributed to the transfer. The two deaths from other causes were a perforated ulcer the "
            "authors attribute to non-steroidal drugs and a pathological fracture of the tumour-bearing bone. A "
-           "COUNT OF ZERO IN TEN IS NOT A RATE OF ZERO: the rule-of-three bound is 3/10, i.e. up to 26% could be "
-           "consistent with this series, and that bound is what the mortality ledger carries.")
+           "COUNT OF ZERO IN TEN IS NOT A RATE OF ZERO: the rule-of-three bound is 3/10, so up to 30% is "
+           "consistent with this series. THE LEDGER DOES NOT CARRY THAT BOUND, and this note said it did until "
+           "2026-12-31 while the code never read it. What the ledger carries is the 90th percentile of this "
+           "count's own Jeffreys posterior, 0.124, less than half the rule-of-three figure. Stating the harsher "
+           "number while consuming the gentler one is the stated-versus-consumed defect two sibling lines found, "
+           "and here it ran in the flattering direction FOR THE RECORD rather than for the programme: it made the "
+           "ledger read as more conservative than it is. "
+           "THE COHORT IS ALSO THE WRONG DISEASE -- see the transfer note on the grade.", why="The transferred-cell trial was a first-in-dog study in canine SARCOMAS, so these counts are dogs, and dogs given this exact treatment, but not dogs with this disease. Direction is either way and not a bound: the infusion and cytokine risks are properties of the cells and the interleukin given with them and carry across directly, while the host fragility does not -- that cohort carried fracture risk and non-steroidal exposure specific to a bone tumour, which is why its two non-transfer deaths (a perforated ulcer and a pathological fracture of the tumour-bearing bone) are already outside the numerator. The injection-site figures are the weakest of the four to carry, because the injection there went into or beside a bone tumour in a limb.")
 
 
 # =====================================================================================================================
