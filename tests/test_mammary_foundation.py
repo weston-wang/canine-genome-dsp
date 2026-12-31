@@ -374,10 +374,24 @@ def test_no_field_quietly_stops_being_read():
         "Input.what", "Input.derivation", "Route.unread_canine_records", "Input.applies_to",
         # carried by nothing at all
         "Input.inert",
-        # FOUND AND NOT YET FIXED, with the direction recorded in entry 13. Both INFLATE the
-        # problem rather than flatter the programme.
-        "Input.second_hand",                        # three inputs, two of them brain occupancy
-        "Site.only_through_inflammatory_recurrence",  # two sites, 88 of the 695 cells
+        # NOT "unfixed". Entry 13 filed both as found-and-unfixed and entry 29 re-read them: the
+        # counts were right and the FRAMING was wrong. Both are correct in their present state.
+        #
+        # `second_hand` is a FALSE POSITIVE OF THIS AUDIT. Its consumer is Input.validate(), which
+        # REFUSES a second-hand figure in an efficacy or harm role -- the strongest consumer a
+        # field can have, and a hard raise rather than a weighting. The regex above deliberately
+        # strips validate() bodies, so a validator-only field reads as inert by construction. Three
+        # inputs carry it, two of them brain occupancy.
+        "Input.second_hand",
+        # `only_through_inflammatory_recurrence` is GENUINELY inert and that is the right state.
+        # Two sites, vagina and urinary bladder, so 2 x 44 routes = 88 of the 695 cells. Primary
+        # inflammatory carcinoma is out of scope, but inflammatory recurrence AFTER surgery is a
+        # covered escape route, so those cells are legitimately scored and the flag documents WHY
+        # rather than gating anything. Consuming it would drop 88 cells from the denominator, i.e.
+        # make the answer better; leaving it inert keeps them open, which is the conservative side.
+        # (A note in project memory said "4 cells, not 88". The 4 was the count on routes A5 and A7
+        # alone; the site total really is 88, and the memory note was the thing in error.)
+        "Site.only_through_inflammatory_recurrence"
     }
     assert inert, "the audit matched nothing, which means the audit is broken, not that all is well"
     assert inert <= known, f"a field stopped being read: {sorted(inert - known)}"

@@ -2348,3 +2348,39 @@ So the correct statement is: **on a spread-based staging axis the prize peaks be
 because the top stratum's dogs are lost to the disease itself; on a residual-disease axis it does
 not.** Entry 26's conclusion for this line stands. Its generalisation does not, and that is recorded
 because the result is quotable enough to travel without its reason.
+
+---
+
+## Twenty-ninth entry (2026-12-31) — the last open site question was already answered, and two "unfixed" fields were mis-framed rather than unfixed
+
+**The vagina and urinary bladder question closes by reading, and the record already had it right.** The
+open item was whether routes A5 and A7 should drop those two sites, pending the Brazilian necropsy
+series (DOI 10.1590/S0100-736X2010000200014). Read: 1,647 mammary tumours, 132 necropsies, 64 of 120
+malignant cases with distant spread, and the organs enumerated are lung 85.9%, liver 23.4%, heart
+21.9%, kidney 20.3%, adrenal 15.63%, spleen, and bone in 4 cases. **Neither the vagina nor the bladder
+nor the uterus appears.** The site rows already said exactly that — both carry
+`only_through_inflammatory_recurrence=True` with the evidence line "documented only in dogs with the
+inflammatory form" — so the series confirms the record rather than changing it. A check worth running
+and an item that should not have been on the open list.
+
+Two things fall out of reading it. **The site table is complete against this series**: every organ it
+names, heart and adrenal included, is already one of the 41 rows, so there is no absent-site gap — and
+an absent site reads as closed. And the table is built on this very paper: the heart row's "14 of 64"
+is 21.9% × 64 and the adrenal row's "10 of 64" is 15.63% × 64, both exact.
+
+**Two fields filed as "found and not yet fixed" were mis-framed, and the numbers were right.**
+
+- `Input.second_hand` is a **false positive of the inert-field audit**. Its consumer is
+  `Input.validate()`, which *refuses* a second-hand figure in an efficacy or harm role — the strongest
+  consumer a field can have, a hard raise rather than a weighting. The audit deliberately strips
+  `validate()` bodies, so any validator-only field reads as inert by construction.
+- `Site.only_through_inflammatory_recurrence` is **genuinely inert and that is the correct state**.
+  Primary inflammatory carcinoma is out of scope, but inflammatory recurrence *after* surgery is a
+  covered escape route, so those cells are legitimately scored; the flag documents why rather than
+  gating anything. Consuming it would drop 88 cells from the denominator — that is, make the answer
+  better. Leaving it inert keeps them open, which is the conservative side.
+
+**And a correction to my own note rather than to the code.** Project memory recorded "4 cells, not the
+88 entry 13 said". The 88 is right: two sites × 44 routes = 88 of the 695 cells. The 4 was the count on
+routes A5 and A7 *alone*. The memory note conflated the two and was the thing in error; the test's
+comment had it correct all along.
