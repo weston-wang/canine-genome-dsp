@@ -900,3 +900,52 @@ def test_a_cell_leaving_the_open_bucket_is_not_assumed_to_be_a_closure(programme
     not_reachable = counts["NOT REACHABLE BY ANY AGENT"]
     assert not_reachable > 0, "the mark exists and is occupied, so the trap is live rather than hypothetical"
     assert not_reachable + counts["NO AGENT IN THE PROGRAMME REACHES THIS SITE"] > 0
+
+
+def test_no_two_agents_in_the_programme_state_one_measurement_twice(programme):
+    """Kills combine as (sum k^q)^(1/q), so two agents reading ONE derivation would add one measurement to itself.
+
+    The reported programme is clean, and for a structural reason worth stating: both radiation fields read the
+    single derivation `kinetics.radiation_log_kill_on_a_bed`, but they are one CLASS, the model takes one kill per
+    class as the maximum within it, and in this programme they do not even share a compartment (bed field reaches
+    primary and bed, node field reaches node and basin).
+    """
+    out = audit.agents_sharing_one_measurement(programme)
+    assert out["any_measurement_counted_twice"] is False, out["derivations_read_by_more_than_one_agent"]
+    shared = out["derivations_read_by_more_than_one_agent"]
+    assert "kinetics.radiation_log_kill_on_a_bed" in shared, (
+        "the two radiation fields read one derivation; if that stops being true this test is checking nothing")
+    assert shared["kinetics.radiation_log_kill_on_a_bed"]["one_class_so_the_model_takes_the_max"]
+
+
+def test_the_shared_measurement_check_is_keyed_on_the_measurement_and_not_on_the_code_path():
+    """Its first version grouped every response-derived agent under one label and reported the checkpoint antibody
+    and the anti-KIT antibody as sharing a measurement. They share a FUNCTION and read different trials. A check
+    that cries wolf on the reported programme is worse than no check, so the two must come out distinct and each
+    must name its own source."""
+    prov = audit.agents_sharing_one_measurement()["depth_provenance"]
+    assert prov["checkpoint_antibody"] != prov["kit_antibody"]
+    assert "chon2026" in prov["checkpoint_antibody"]
+    assert "london2017" in prov["kit_antibody"]
+
+
+def test_the_shared_measurement_check_bites_when_two_classes_really_do_share_one_source():
+    """Verified rather than asserted: give two agents of DIFFERENT classes the same outcome fact, leave them
+    overlapping in a compartment, and the check must report the measurement as counted twice. Without this the
+    clean result above is indistinguishable from a check that returns False for everything."""
+    import dataclasses
+    from canine_dsp.mast_cell.agents import AGENTS
+    original = AGENTS["kit_antibody"]
+    borrowed = AGENTS["checkpoint_antibody"]
+    AGENTS["kit_antibody"] = dataclasses.replace(
+        original,
+        complete_response_fact=borrowed.complete_response_fact,
+        partial_or_overall_fact=borrowed.partial_or_overall_fact)
+    try:
+        out = audit.agents_sharing_one_measurement()
+        assert out["any_measurement_counted_twice"] is True, (
+            "two agents of different classes now read one trial and overlap in seven compartments, so the check "
+            "must fire; if it does not, the clean result on the real programme means nothing")
+    finally:
+        AGENTS["kit_antibody"] = original
+    assert audit.agents_sharing_one_measurement()["any_measurement_counted_twice"] is False, "not restored"

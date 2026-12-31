@@ -504,3 +504,94 @@ def where_each_schedule_came_from() -> dict:
                                            "across unrelated drug classes is a default, not a protocol, and the "
                                            "firewall cannot see it because `cycles=` and `days=` are exempt from "
                                            "the no-literals rule on the grounds that they come from a protocol."}
+
+
+def agents_sharing_one_measurement(programme: dict = None) -> dict:
+    """Do any two agents in a programme trace their DEPTH to a single measurement, and if so, are they added?
+
+    Kills combine as (sum k^q)^(1/q), so two agents reading one derivation would state one measurement twice. The
+    check has to run on the code path rather than on the declared fields, because `closure._log_kill` branches on
+    treatment class before it ever reads an agent's outcome facts: an operation returns zero, radiation returns a
+    single shared derivation, and the transferred cells come from a swept cache. Auditing the three fact fields
+    alone reports four of the six reported agents as carrying no provenance at all, which is the enumerate-the-
+    fields lesson this project already recorded.
+
+    WHAT IT FINDS HERE, and the answer is not a double count. Both radiation agents read
+    `kinetics.radiation_log_kill_on_a_bed()`, one function, derived from 3 of 45 irradiated beds against 7 of 30
+    left with a steroid. They are not summed, for a structural reason: the model takes ONE KILL PER CLASS, the
+    maximum within the class, and both are class `radiation`. So in any compartment where both reach, the shared
+    figure is counted once. In this programme they never meet at all, because the bed field reaches primary and
+    bed while the node field reaches node and basin.
+
+    What IS undeclared is the other half, and it is a compartment transfer rather than a compound one: a depth
+    DERIVED ON A BED is applied at a node with nothing written about the move. Its direction is at least knowable
+    from the derivation's own caveat -- the figure is small because the bed it was measured on already held very
+    few cells, so carrying it to a compartment that holds more UNDERSTATES what radiation does there. It errs
+    against the programme, which is why it is recorded here rather than corrected.
+    """
+    from . import closure, kinetics
+    from .agents import AGENTS
+
+    prog = dict(programme if programme is not None else REPORTED_PROGRAMME)
+    live = sorted(k for k, d in prog.items() if d > 0)
+
+    # Where each agent's depth actually comes from, named by the code path rather than by a field.
+    def provenance(key: str) -> str:
+        cls = AGENTS[key].treatment_class
+        if cls in ("surgery", "node_surgery"):
+            return "none: an operation contributes no kill here, because every founder count is read AFTER it"
+        if cls == "radiation":
+            return "kinetics.radiation_log_kill_on_a_bed"
+        if cls == "innate_cells":
+            return "Agent.outcome_derived_log_kill, swept through the scale cache"
+        # KEY ON THE MEASUREMENT, NOT ON THE CODE PATH. The first version grouped every response-derived agent
+        # under one label and reported the checkpoint antibody and the anti-KIT antibody as sharing a measurement.
+        # They share a FUNCTION; they read different trials (chon2026 and london2017). A check that cries wolf on
+        # the reported programme is worse than none, so the provenance string carries the sources themselves.
+        from .evidence import fact as _fact
+        srcs = set()
+        a = AGENTS[key]
+        for f in ("complete_response_fact", "partial_or_overall_fact", "stable_fact"):
+            name = getattr(a, f, None)
+            if not name:
+                continue
+            try:
+                srcs.update(_fact(name).sources or ())
+            except Exception:
+                srcs.add("<unreadable:%s>" % name)
+        return "Agent.log_kill on %s" % (", ".join(sorted(srcs)) if srcs else "NO SOURCE")
+
+    by_prov: dict = {}
+    for k in live:
+        by_prov.setdefault(provenance(k), []).append(k)
+
+    shared = {p: sorted(v) for p, v in by_prov.items() if len(v) > 1 and not p.startswith("none")}
+
+    # For each shared derivation, does the model ever ADD the two, or does one-kill-per-class take the max?
+    verdicts = {}
+    for prov, keys in sorted(shared.items()):
+        classes = sorted({AGENTS[k].treatment_class for k in keys})
+        overlap = sorted(set.intersection(*[set(AGENTS[k].reaches) for k in keys]))
+        verdicts[prov] = {
+            "agents": keys,
+            "classes": classes,
+            "one_class_so_the_model_takes_the_max": len(classes) == 1,
+            "compartments_where_both_reach": overlap,
+            "counted_twice": bool(overlap) and len(classes) > 1,
+        }
+
+    return {
+        "programme": live,
+        "depth_provenance": {k: provenance(k) for k in live},
+        "derivations_read_by_more_than_one_agent": verdicts,
+        "any_measurement_counted_twice": any(v["counted_twice"] for v in verdicts.values()),
+        "the_undeclared_transfer_that_remains": (
+            "kinetics.radiation_log_kill_on_a_bed is derived on a BED and applied at the NODE with no written "
+            "comparison. Direction is knowable from the derivation's own caveat: the figure is small because the "
+            "bed already held very few cells, so applying it where more cells sit understates radiation. It errs "
+            "against the programme." if "kinetics.radiation_log_kill_on_a_bed" in shared else ""),
+        "the_shared_value": (kinetics.radiation_log_kill_on_a_bed()["log_kill"]
+                             if any(AGENTS[k].treatment_class == "radiation" for k in live) else None),
+        "fields_this_check_does_not_read": sorted(
+            f for f in ("cycles", "days", "harm_agent", "kill_is_assumed", "note") ),
+    }
