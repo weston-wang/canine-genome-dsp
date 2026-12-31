@@ -80,6 +80,60 @@ still hold their work on `project/spleen` and `project/histiocyte`.
 
 ---
 
+## What a cure is worth, as years rather than as a probability — the method, for any line
+
+**Transferable, and the three prioritised lines need it, so it is stated here as a method rather than
+only as this line's result (entry 33).**
+
+**The wrong quantity.** A survival-probability gap at a fixed horizon — all-cause against
+cancer-specific survival at two years, say — answers "how many more dogs are alive at two years if the
+cancer is cured". It is a correct quantity and it is the wrong one for a ten-year question, because
+**removing a cause of death does not hand back its share of the deaths as extra years: the dogs saved
+then die of something else.**
+
+**The right quantity is the area between the two curves**, which is years of life, in the units the bar
+is written in. Build the non-cancer survival curve, multiply it by the cancer-specific curve to get
+survival under the disease, and integrate both to the horizon the bar names. The difference is what a
+perfect cure buys. On this line (`mammary_closure.the_prize_as_an_area_not_a_gap`):
+
+| stratum | years lived, surgery alone | years a perfect cure buys | the two-year gap it replaces |
+|---|---|---|---|
+| stage 0 | 5.86 | 0.57 | 4.6 pts |
+| stage I | 3.38 | 2.19 | 19.9 pts |
+| stage II | 2.21 | 1.46 | 23.7 pts |
+| stage IIIA | 1.20 | **5.03** | 62.3 pts |
+| stage IIIB | 0.67 | 0.99 | 22.1 pts |
+
+**It is not a refinement, because the two disagree on ordering.** The gap ranks stage II above stage I,
+23.7 against 19.9; the area reverses it, 1.46 against 2.19. And the most advanced stratum's wide
+22.1-point gap buys under one year, because the dogs it rescues die of something else almost at once —
+that divergence is the mechanism arriving as a number. Any line ranking strata, or choosing where to
+spend effort, from a one-horizon gap should expect its order to move.
+
+**The headline this produced, which reframes the bar and not the programme: curing this cancer outright
+— every dog, no relapse, no toxicity — reaches 6.44 years alive in the best stratum, against a bar of
+ten years alive.** An upper bound, because the non-cancer hazard is held flat from a single two-year
+point while a real one climbs with age. So past the cure, the thing standing between these dogs and ten
+more years is no longer this cancer.
+
+**Why this version is not the circular one, which matters because the two look identical from outside.**
+The ceiling must not be a population lifespan: these cancers are *inside* that figure, so using it
+assumes the answer. Here both sides of the subtraction come from **the same 433-bitch cohort that
+supplies the strata** (Chocteau 2019) — all-cause survival in those dogs against the cancer-specific
+curve fitted to those dogs — so the competing risk is this population's own non-cancer deaths and no
+lifespan figure enters. **The test for any line is whether the all-cause side is a figure for these dogs
+or a general one.**
+
+**The consequence for what anyone should work on, and it is the part that changes priorities: earlier
+detection WITHIN the current presentation age does not move the number.** This line has carried
+"assuming early detection" from the start, and the area calculation shows what that assumption can and
+cannot buy. Shifting a dog from stage IIIA to stage 0 raises the years lived (1.20 → 5.86) but *lowers*
+what any drug can then add (5.03 → 0.57), because the operation has already taken the prize. What moves
+the ten-year number is the disease arising, or being found, **in a younger dog** — a different question
+from stage at diagnosis, and not one this line's cohort can answer.
+
+---
+
 ## Entry 1 (2026-12-31): scope, site table, escape enumeration — before any treatment is chosen
 
 Written first, and reported before the closing work, because a site or an escape that the model
@@ -2472,3 +2526,34 @@ it, and what would is the disease arising, or being found, in a younger dog.
 
 The reading of the ten-year standard against an eleven-year-old median was already recorded; the
 **quantity** is new, and the earlier record carried the vertical gap alone.
+
+---
+
+## Thirty-fourth entry (2026-12-31) — the disease-free tail exists, and it belongs to the operation
+
+The last of the relay's checks, and the only route by which a capped agent could become uncapped without
+new data: **a share still free of disease many course-lengths after the last dose is clearing evidence**,
+because an arrested tumour resumes when the drug stops. This catalogue is 88% survival-derived and
+therefore capped at κ = 1.0, so the question is which cohort reports a disease-free *proportion* rather
+than only a median. Classifying every kill in the ledger: both survival-derived κ agents — the COX-2
+inhibitor and the cytokine vaccine — report **medians only**, so neither can be uncapped from its own data.
+
+The tail does exist, and searching for it found it in a cohort already in this record. According to
+PubMed, Simon 2006 reports that **"the recurrence-free interval ranged from 13 to 2,585 days (median not
+reached)"** in 31 dogs with stage II–III disease, against a median overall survival of 370 days
+([DOI](https://doi.org/10.1892/0891-6640(2006)20[1184:patimm]2.0.co;2)). A median not reached, extending
+past seven years, is exactly the form that would uncap an agent.
+
+**It uncaps nothing, and the reason is in the same paper.** That is the cohort whose chemotherapy
+comparison is null on all three endpoints — recurrence-free interval *p* = 0.17, time to metastasis
+*p* = 0.71, overall survival *p* = 0.12 — which is where `kill.cytotoxic_adjuvant`'s 0.0–0.17 comes from.
+So the dogs free of disease at 2,585 days were made so by **the operation**, not by anything in the drug
+catalogue, and this line already credits the operation with a large cure fraction. The tail is evidence
+about surgery, where it is not needed, and silent about every agent, where it would have mattered.
+
+Two things worth carrying. The combination is itself informative: a recurrence-free median not reached
+alongside a 370-day overall survival means these dogs died of distant disease **without local
+recurrence**, which is this line's structure stated from the clinical side — local control is not the
+problem. And the search is a clean instance of rule 14 working in the unhelpful direction: naming the
+proxy found the measurement, and the measurement turned out to belong to the wrong arm. A trial that
+reports a tail for its control arm is evidence about that arm.
