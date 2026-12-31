@@ -637,3 +637,49 @@ def test_the_delay_has_the_closed_form_and_stalling_cannot_outrun_the_dosing_win
         "the total delay runs the same way as every other quantity here, because stalling "
         "dominates; the note must not claim this quantity favours the early strata")
     assert "SAME way" in across["verdict"]
+
+
+def test_the_post_relapse_tail_bites_only_where_the_comparator_is_short():
+    """Entry 30: a survival figure includes the months after the cancer has already come back.
+
+    The result worth protecting is that it does NOT cancel uniformly in a ratio: the tail grows with
+    the survival, so a short comparator has no room for one and only the treated arm shortens.
+    """
+    r = cl.what_the_post_relapse_tail_does(tail=0.58)
+    per = r["per figure"]
+
+    cox = per["kill.cox2_inhibitor_adjuvant"]
+    assert cox["comparator too short to hold a tail"], (
+        "63 days from surgery to death cannot contain a disease-free interval plus a post-relapse "
+        "course; if this stops being true the asymmetry below disappears")
+    assert cox["kappa off relapse"] < cox["kappa as read"] - 0.10, (
+        "the COX-2 figure must fall materially: its comparator is short, so the tail does not "
+        "cancel and the kill was overstated")
+
+    vaccine = per["kill.vaccine_in_the_bed_adjuvant"]
+    assert not vaccine["moves"], (
+        "the vaccine's arms are 579 and 788 days, both long enough to hold a tail, so shortening "
+        "both by the same fraction must leave the ratio almost untouched -- that cancellation IS "
+        "the finding and must not be lost")
+
+    # The null figure may not move on either endpoint, a null being a null.
+    assert per["kill.cytotoxic_adjuvant"]["kappa as read"] is None
+    assert r["which move"] == ("kill.cox2_inhibitor_adjuvant",)
+
+
+def test_the_prize_calculation_is_not_biased_by_the_post_relapse_tail():
+    """The two most quotable results sit on opposite sides of this correction, so each is tested.
+
+    The prize compares survival PROBABILITIES AT A FIXED HORIZON, not medians. A dog who relapses
+    at day 400 and dies of cancer at day 900 is alive at 730 on both curves, and curing her cancer
+    leaves her alive at 730 either way -- so the post-relapse months are inside the quantity by
+    construction rather than inflating it.
+    """
+    r = cl.what_competing_mortality_allows("stage 0")
+    assert "two years" in str(list(r)), "the quantity must stay anchored to a fixed horizon"
+    assert r["alive at two years, cancer-specific"] > r["alive at two years, any cause"], (
+        "cancer-specific survival must exceed all-cause at the same horizon; if it does not, the "
+        "two curves are not what this calculation assumes and the prize must be re-derived")
+    # The headroom is bounded by non-cancer survival, which no cancer treatment can raise.
+    assert r["best possible at two years if the cancer were cured outright"] <= (
+        r["survival from non-cancer causes alone"] + 1e-9)

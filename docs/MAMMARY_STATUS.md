@@ -2248,3 +2248,52 @@ is 21.9% × 64 and the adrenal row's "10 of 64" is 15.63% × 64, both exact.
 88 entry 13 said". The 88 is right: two sites × 44 routes = 88 of the 695 cells. The 4 was the count on
 routes A5 and A7 *alone*. The memory note conflated the two and was the thing in error; the test's
 comment had it correct all along.
+
+---
+
+## Thirtieth entry (2026-12-31) — which survival time each kill was read off, and why the tail does not cancel
+
+A sibling line found that **a survival figure includes the months a dog lives after the cancer has
+already come back**, which no amount of cell killing explains, and measured the error at 2.34-fold
+where it could read both numbers in the same dogs. This is a different fault from the arrest ceiling:
+the ceiling caps a time-derived kill at the whole growth rate, this says the *time itself was the wrong
+time*, and it bites below the ceiling. Since 88% of this catalogue is survival-derived, it was the
+check to run. Every survival-derived kill here, with the number it was read off:
+
+| figure | read off | as read | off time to relapse |
+|---|---|---|---|
+| COX-2 inhibitor | **time to death**, 1 − 63/570 (Lavalle 2012, both figures median survival) | 0.889 | **0.737** |
+| cytokine vaccine | **time to death**, 1 − 579/788 (explicitly median *overall* survival, not even cancer-specific, against historical controls) | 0.265 | 0.265 |
+| cytotoxics | null results across recurrence-free interval, time to metastasis **and** overall survival alike | 0.0–0.17 | unmoved |
+
+**THE TAIL CANCELS IN A RATIO ONLY WHEN BOTH ARMS ARE LONG, and that is the finding.** The tail grows
+with the survival, so a short comparator has no room for one. The vaccine's arms are 579 and 788 days —
+shortening both by the same fraction leaves the ratio untouched, 0.265 either way. The COX-2
+comparator is **63 days**, which cannot contain a disease-free interval *plus* a post-relapse course at
+all, so only the treated arm shortens and the kill falls from 0.889 to 0.737. The correction is real,
+confined to the agent whose comparator is short, and runs against the programme. The cytotoxic figure
+is a null on both endpoints, and a null is a null.
+
+**Applied, it moves the delivered kill from 0.475 to 0.460 at stages IIIA and IIIB** and not at all at
+stage II, where firocoxib is not credited. Holding needs 1.0, so this changes *how far away* the answer
+is, not whether it is reached — which is the honest statement of its size.
+
+**The two most quotable results on this line sit on opposite sides of the correction, and both were
+checked.**
+
+- **The absurdity test is harsher than it needs to be, and survives.** It inverts κ against the
+  destination stratum's own comparator, and that 1,564-day figure is a median *survival* containing a
+  tail. With the tail removed the stage-0 comparator is 657 days, so κ = 0.89 implies **16.2 years**
+  rather than 38.6. A dog is about eleven at surgery, so both readings are absurd; the correction makes
+  the reductio less extreme without rescuing the transfer.
+- **The prize calculation is unaffected, and structurally so.** It compares survival *probabilities at
+  a fixed horizon*, not medians. A dog who relapses at day 400 and dies of cancer at day 900 is alive
+  at 730 days on both curves, and curing her cancer leaves her alive at 730 either way. The
+  post-relapse months are inside the quantity by construction rather than inflating it.
+
+**The general rule, now recorded for this line:** any bar, comparator or threshold derived from a
+survival time needs the same treatment as a kill derived from one, and the tail is a function of the
+survival's length rather than a constant — so it must be set to one where the survival is too short to
+contain a tail, and swept where no interval is published. No same-dogs interval pair exists in this
+disease in the record: Arenas 2016 reports disease-free survival p=0.015 and overall survival p=0.048
+with no medians, which is the independent sign of the effect and not a measurement of its tail.

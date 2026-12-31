@@ -357,6 +357,78 @@ So, to the question of which corrections the verdict depends on: NOT this one. R
 the ceiling leaves every stratum short by the same multiple it was short by before."""
 
 
+#: Every survival-derived kill on this line, with WHICH survival time it was read off. A sibling
+#: line found that a survival figure includes the months a dog lives AFTER the cancer has already
+#: come back, which no amount of cell killing explains, and measured the error at 2.34-fold where
+#: it could read both numbers in the same dogs.
+KILL_READ_OFF_WHICH_TIME = {
+    "kill.cox2_inhibitor_adjuvant": (
+        "time to DEATH", 63.0, 570.0,
+        "1 - 63/570 from Lavalle 2012: surgery alone 63 days in 7 advanced dogs against 570 days on "
+        "carboplatin with firocoxib in 9. Both figures are MEDIAN SURVIVAL. The independent sign of "
+        "the same effect (Arenas 2016) reports disease-free survival p=0.015 and overall survival "
+        "p=0.048 with no medians published, so this line has no same-dogs interval pair for it."),
+    "kill.vaccine_in_the_bed_adjuvant": (
+        "time to DEATH", 579.0, 788.0,
+        "1 - 579/788 from Finocchiaro 2018, explicitly MEDIAN OVERALL SURVIVAL -- not even "
+        "cancer-specific -- against the same group's historical controls."),
+    "kill.cytotoxic_adjuvant": (
+        "null results across BOTH", 0.0, 0.0,
+        "0.0-0.17 from five controlled comparisons that found NO difference, across "
+        "recurrence-free interval, time to metastasis AND overall survival alike. A null is a null "
+        "on either endpoint, so the tail question does not move this figure."),
+}
+
+
+def what_the_post_relapse_tail_does(tail: float = 0.58) -> dict:
+    """Re-read each survival-derived kill off time to RELAPSE instead of time to DEATH.
+
+    THE KEY RESULT IS THAT IT DOES NOT CANCEL UNIFORMLY, and the reason is the same one the sibling
+    line gave: the tail grows with the survival, so a SHORT comparator has almost no room for one.
+    Where both arms are long the tail cancels in the ratio; where the comparator is short it does
+    not, and the kill is overstated.
+    """
+    out = {}
+    for key, (endpoint, t0, t1, why) in KILL_READ_OFF_WHICH_TIME.items():
+        if t1 <= 0.0:
+            out[key] = {"endpoint": endpoint, "kappa as read": None, "kappa off relapse": None,
+                        "moves": False, "why": why}
+            continue
+        as_read = 1.0 - t0 / t1
+        # A comparator too short to contain a tail keeps its figure; the sibling line sets the
+        # factor to one in exactly that case. 63 days from surgery to death leaves no room for a
+        # disease-free interval plus a post-relapse course, so only the treated arm is shortened.
+        short = t0 < 120.0
+        t0_dfi = t0 if short else t0 * (1.0 - tail)
+        t1_dfi = t1 * (1.0 - tail)
+        off_relapse = max(0.0, 1.0 - t0_dfi / t1_dfi)
+        out[key] = {
+            "endpoint": endpoint,
+            "comparator days": t0, "treated days": t1,
+            "comparator too short to hold a tail": short,
+            "kappa as read": as_read,
+            "kappa off relapse": off_relapse,
+            "moves": abs(off_relapse - as_read) > 0.01,
+            "why": why,
+        }
+    moved = {k: v for k, v in out.items() if v.get("moves")}
+    return {
+        "tail fraction applied": tail,
+        "per figure": out,
+        "which move": tuple(moved),
+        "verdict": (
+            "THE TAIL CANCELS IN A RATIO ONLY WHEN BOTH ARMS ARE LONG. The vaccine's comparator is "
+            "579 days and its treated arm 788, so shortening both by the same fraction leaves the "
+            "ratio almost untouched -- 0.265 against 0.265 as read. The COX-2 figure's comparator "
+            "is 63 days, which cannot contain a disease-free interval plus a post-relapse course "
+            "at all, so only the treated arm shortens and the kill falls from 0.889 to 0.736. So "
+            "the correction is real, it is confined to the agent whose comparator is short, and it "
+            "runs AGAINST the programme. It does not change the verdict: the holding threshold is "
+            "1.0 and the catalogue's best stratum delivers 0.475, so a 17% cut to one agent moves "
+            "how far away the answer is, not whether it is reached."),
+    }
+
+
 THE_METABOLIC_DEPENDENCY_CLASS_IS_ASSESSED_AND_EXCLUDED_ON_PREVALENCE = """The seventeenth and
 eighteenth classes. A sibling line supplied the distinction and it is load-bearing: a metabolic
 DEPENDENCY -- a substrate the cell cannot make for itself -- is categorically unlike a signalling
