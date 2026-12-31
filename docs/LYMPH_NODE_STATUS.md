@@ -2035,3 +2035,37 @@ clearing evidence. A share of dogs still disease-free several course-lengths aft
 arrest, because an arrested tumour resumes when the drug stops, and a falling relapse hazard in the same arm says it a
 second way. That is now admissible for a clearing claim, and it is better evidence than any dish assay. The T-cell
 programme's cohorts should be read for it.
+
+## M.68 - went looking for a tail as clearing evidence; found a vaccine whose two endpoints disagree, and it is inert
+
+Under the newly adopted rule that a MEDIAN is holding evidence and a TAIL is clearing evidence, the T-cell programme's
+cohorts were read for disease-free time well past the last dose. Four live agents' sources were checked (PubMed).
+
+**The T-cell agents carry no tail.** The T-cell add-back (O'Connor 2012, PMID 22355761, doi 10.1038/srep00249) reports
+cells that "persisted for 49 days, homed to tumor, and significantly improved survival" -- 49 days is a PERSISTENCE figure,
+which is a duty, not a tail. The CD5.CAR first-in-human (Hill 2024, PMID 38145560, doi 10.1182/blood.2023022204) reports 9
+treated, 44% overall response, 2 complete remissions, and says outright that "more patients and longer follow-up are
+needed".
+
+**The one tail on the line belongs to a B-CELL agent, and reading it demoted the agent.** The dTERT vaccine's 2013 trial
+(Gavazza, PMID 23902422, doi 10.1089/hum.2013.112) followed dogs for 3.5 years and reports overall survival of
+**">76.1 weeks" against 29.3 on COP alone** -- the ">" meaning the median was never reached, which is the tail signature.
+But the same trial's **progression-free ratio is 1.01**: the dogs lived longer and their disease was not held back any
+longer at all. A tail in overall survival with no progression-free effect is not evidence of a cure; it is evidence of
+something other than tumour control, and the record already notes the controls are "historical or owner-selected". The
+2018 repeat of the same vaccine (Impellizeri, PMID 30537967, doi 10.1186/s12967-018-1738-6) reports a REACHED median of
+64.5 weeks in 17 dogs, below the 2013 figure, so the tail does not reproduce.
+
+**This line's stored potency for that vaccine is the MIDPOINT of the two endpoints** -- `k = g(1 - 1/ratio)` gives 0.0 from
+the progression-free ratio and 0.056 from the survival ratio, and 0.028/day is used. Averaging an endpoint that shows
+nothing against one that shows 2.6x is not defensible when the flat endpoint is the one that measures disease control.
+
+**It is inert, and here are the numbers.** Setting that kill to the progression-free-derived zero: the B-cell body clearing
+threshold is **0.30/day either way** and the share of the prior above it stays 0.0091, so nothing in the clearing verdict
+rests on it. The holding margin falls from +0.1093 to +0.0899/day and the row still closes. At the survival-derived 0.056
+the margin is unchanged at +0.1093, because another constraint binds there. Recorded with the figures so a later change
+that makes this load-bearing fails here rather than inheriting the pass.
+
+So the search for admissible clearing evidence came back **empty on this line**, which supports the M.57 table as it
+stands rather than softening it, and it leaves the B-cell cure question exactly where section M.67 put it: on the cell
+therapy, whose own dominant failure has no route in the ledger.
