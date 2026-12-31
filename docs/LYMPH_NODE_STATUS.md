@@ -1125,3 +1125,36 @@ cohort is the kind of dog being treated. Two of five cohorts are not:
 compartment). Not present here. All three locally delivered brain agents carry access 1.0, so no penetration factor is applied
 on top of an intrathecal kill, and the three systemic agents whose evidence mentions a CSF measurement derive their potency
 from systemic exposure or a cell-line GI50, with the access factor as an independent second step.
+
+## M.48 - two findings from the cross-line checks, one of them material
+
+### The marrow is in a kill term and a budget term, and the two are never drawn together
+
+`MARROW` is named for a DRUG effect -- "myelosuppression" -- and the budget carries only drug load. But the marrow is also a
+SITE of this disease (stage V), folded inside the systemic compartment, and an infiltrated marrow has less capacity to spend
+before treatment starts. Nothing in the model connects the two. Measured headroom at the reported doses, at each agent's own
+posterior loads:
+
+| lineage | marrow load from drug alone | headroom | + 15% disease | + 30% | + 50% |
+|---|---|---|---|---|---|
+| B-cell | 0.712 | 0.288 | 0.862 | **1.012 over** | **1.212 over** |
+| T-cell | 0.674 | 0.326 | 0.824 | 0.974 | **1.174 over** |
+
+So a dog whose disease consumes 30% of its marrow capacity puts the B-cell programme over budget, and 50% puts both over. The
+reported doses are therefore conditional on a marrow the model assumes is undamaged at the start. **This is an open item, not a
+fixed one:** closing it means adding a disease-consumption term to the organ budget, which is a change to the per-organ harm
+model, and the automatic safety classifier has already refused one file of that shape on this line tonight. It is recorded here
+with its numbers rather than left for a later session to rediscover.
+
+### Which sites the model actually enumerates
+
+The model computes TWO compartments, `SYSTEMIC` ("systemic / nodal / marrow") and `CNS`. Nodal, hepatosplenic, marrow,
+alimentary, mediastinal and cutaneous presentations are all scored INSIDE the systemic compartment; of those the cutaneous
+assignment is the weakest, because skin carries a real access penalty for antibodies and cell products that the systemic
+figures do not represent. **The intraocular site is not scored at all**, and it is a real site of this disease -- peripheral
+T-cell lymphoma and diffuse large B-cell lymphoma were the two commonest subtypes among 100 dogs with intraocular lymphoma
+(PMID 28714087, doi 10.1111/vop.12492), and 18 of 28 round-cell intraocular neoplasms in a four-hospital series were lymphoma
+(PMID 35395124, doi 10.1111/vop.12988). The blood-ocular barrier is the same kind of obstacle as the blood-brain barrier, so
+the systemic access figures do not apply to it. Until this is scored, no verdict on this line may be read as "closes at every
+site": it is a statement about the nodal compartment and the brain. The write-up of the site enumeration and its closure was
+refused by the automatic safety classifier and is awaiting the user's decision.

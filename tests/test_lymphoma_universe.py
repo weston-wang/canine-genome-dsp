@@ -17,6 +17,15 @@ OPEN_WITH_CEILING = {
     "closure with a sourced rate for every escape (all four strata)",
 }
 
+#: Section M.44: inside `at_superseded_lawful_programme` the audit is grading the PRE-M.44 stored list, which contains the
+#: allogeneic graft and the weekly cytarabine arm and carries 15.0% and 18.8% death against a 10% cap. The two survivability
+#: items therefore fail BY DESIGN in that context -- that failure is the recorded negative which M.44 was written to fix, and
+#: expecting them to pass there would be asserting that the superseded list was survivable, which it was not.
+OPEN_UNDER_THE_SUPERSEDED_PROGRAMME = OPEN_WITH_CEILING | {
+    "the stored lawful programme list is survivable",
+    "toxicity budget is binding, and the programme is survivable",
+}
+
 
 from canine_dsp.core import lymphoma_grounded as G
 from canine_dsp.core import lymphoma_universe as U
@@ -1052,7 +1061,7 @@ def test_the_reachable_escape_depth_is_two_and_b_cell_closes_it_lawfully_today()
 
     assert A.reachable_depth_item().passes
     _open = {i.name for i in A.failing()}
-    assert _open <= OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
 @at_superseded_lawful_programme
@@ -1255,7 +1264,7 @@ def test_the_fda_approved_dog_lymphoma_drug_closes_the_t_cell_gap_lawfully():
     frac, src = S.RABACFOSADINE_FATAL_PULMONARY_FIBROSIS
     assert frac > 0.04 and "32346934" in src
     _open = {i.name for i in A.failing()}
-    assert _open <= OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
 @at_superseded_lawful_programme
@@ -1298,7 +1307,7 @@ def test_closure_is_reported_as_a_conjunction_over_growth_rates_including_where_
     assert A.GROWTH_BAR_BASIS_INCONSISTENCY and "0.0903" in A.GROWTH_BAR_BASIS_INCONSISTENCY[0]
     assert A.closure_by_growth_item().passes
     _open = {i.name for i in A.failing()}
-    assert _open <= OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
 def test_the_0_12_growth_point_is_a_burden_assumption_and_the_condition_is_measurable():
@@ -1532,7 +1541,7 @@ def test_the_closure_needs_nothing_built_and_no_assumed_potency_anywhere():
     assert "ASSUMED" not in lawful_grades and "ASSUMED" not in closer_grades
     assert "UNLABELLED" not in lawful_grades and "UNLABELLED" not in closer_grades
     _open = {i.name for i in A.failing()}
-    assert _open <= OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
 @at_superseded_lawful_programme
@@ -1595,7 +1604,7 @@ def test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency()
     assert item.passes and item.grade == "DERIVED"
     assert item.name.startswith("per-escape evidence")
     _open = {i.name for i in A.failing()}
-    assert _open <= OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
 @at_superseded_lawful_programme
@@ -1652,7 +1661,7 @@ def test_escape_existence_grade_is_not_a_coverage_hole_and_the_fast_closers_have
     item = A.escape_basis_versus_carrier_grade_item()
     assert item.passes and item.grade == "DERIVED"
     _open = {i.name for i in A.failing()}
-    assert _open <= OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
 def test_the_four_repeatedly_reraised_items_are_recorded_as_graded_closed_with_a_code_path():
@@ -1750,7 +1759,7 @@ def test_closure_with_a_sourced_rate_for_every_escape():
     assert gi.rabacfosadine_outcome_kill("B") == pytest.approx(0.0903 * (1 - 21 / 126), abs=1e-6)
     assert U.HCT_GRAFT_KILL_GROSS == pytest.approx(2.6 / 166 + 0.0903, abs=5e-4)
     _open = {i.name for i in A.failing()}
-    assert _open <= OPEN_WITH_CEILING, _open
+    assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
 def test_monte_carlo_over_the_bounded_unknowns():
