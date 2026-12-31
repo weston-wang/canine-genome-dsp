@@ -14,7 +14,7 @@ survival curve (worst margin +0.022 at day 30). The 30 open cells are **two rout
   (radiation, arterial embolisation, electrical poration), which the gates exclude for this dog.
 * **B5, cells that are not dividing.** The corner. It is stated as a condition with a number:
   an addressed radionuclide must deposit **1.9 Gy per course in a distant deposit at a typical
-  canine radiation sensitivity, 9.3 Gy at the worst measured**, against **8.3 to 58.2 Gy measured
+  canine radiation sensitivity, 9.4 Gy at the worst measured**, against **8.3 to 58.2 Gy measured
   lesion by lesion** in human deposits of this size class from one cycle.
 
 **Radiation at half dose would close 14 of those 30 cells and is still inside the organ budget

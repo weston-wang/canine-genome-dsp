@@ -52,7 +52,7 @@ Three separate pieces of that already exist, and none of them is a guess:
 So the question becomes: **how much radiation would such a thing have to put into a deposit?** Our
 answer, with every assumption set to its worst — the least sensitive tumour any dog's tissue showed,
 the weakest end of what an alpha particle does, the slowest schedule, the fastest-growing tumour the
-data allow — is **9.3 Gy per course**. At a typical sensitivity it is **1.9 Gy**.
+data allow — is **9.4 Gy per course**. At a typical sensitivity it is **1.9 Gy**.
 
 And that number has been **measured**, deposit by deposit, in people given an addressed radioactive
 drug: **8.3 to 58.2 Gy from a single cycle**, in deposits of the same small size as the ones here.

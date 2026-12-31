@@ -366,3 +366,23 @@ def test_the_documents_headline_numbers_are_the_code_s_numbers():
     assert str(out["closed"]) in head, f"the document does not carry the computed {out['closed']}"
     assert str(out["open"]) in head
     assert out["passes_both_gates"], "the document claims a programme that does not pass both gates"
+
+
+def test_the_flow_page_matches_the_code():
+    root = Path(__file__).resolve().parents[1]
+    page = root / "docs" / "bladder_flow" / "index.html"
+    assert page.exists(), "the flow page has not been generated"
+    r = subprocess.run([sys.executable, str(root / "tools" / "bladder_flow_page.py"),
+                        "--check", str(page)], capture_output=True, text=True,
+                       env={"PYTHONPATH": str(root / "src"), "PATH": "/usr/bin:/bin:/usr/local/bin"})
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_the_dose_threshold_does_not_move_with_the_sample_size():
+    """It is quoted in two documents and on the page, so it must be the same number everywhere."""
+    a = R.the_candidate(n=1000)["what_would_have_to_be_true"]
+    b = R.the_candidate(n=4000)["what_would_have_to_be_true"]
+    assert a["at_the_worst_canine_sensitivity_and_fastest_growth_Gy"] == \
+        b["at_the_worst_canine_sensitivity_and_fastest_growth_Gy"]
+    doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
+    assert f"{a['at_the_worst_canine_sensitivity_and_fastest_growth_Gy']} Gy" in doc

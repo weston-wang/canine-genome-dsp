@@ -146,7 +146,9 @@ def _threshold_dose(n: int, seed: int) -> dict:
     """
     lo, hi = E.value("radiation.sensitivity_spread")
     worst_alpha = float(np.log(2.0) / (hi + hi ** 2 / 15.0))   # the least sensitive organoid
-    growth_fast = K.growth_prior(n=min(n, 8_000), seed=seed)["p95"]
+    # fixed n and seed: this threshold is quoted in the status document and on the page, so it
+    # must not move with the caller's sample size
+    growth_fast = K.growth_prior(n=8_000, seed=11)["p95"]
     worst_rbe, longest = 3.0, 84.0
     need = growth_fast * longest / (worst_alpha * worst_rbe)
     typical_alpha = float(np.log(2.0) / (np.sqrt(lo * hi) + (lo * hi) / 15.0))

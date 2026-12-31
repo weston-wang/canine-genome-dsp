@@ -140,6 +140,15 @@ _PASSING: dict[str, tuple[str, str]] = {
 }
 
 
+def _corner_condition_text() -> str:
+    """Computed, not stored: the same number the page and the documents quote."""
+    need = R.the_candidate(n=2_000)["what_would_have_to_be_true"]
+    lo, hi = E.value("alpha.lesion_dose_per_cycle_gy")
+    return (f"needs {need['at_a_typical_canine_sensitivity_Gy']} Gy per course at a typical canine "
+            f"sensitivity and {need['at_the_worst_canine_sensitivity_and_fastest_growth_Gy']} Gy at "
+            f"the worst, against {lo} to {hi} Gy measured in a human deposit from one cycle.")
+
+
 def failing() -> dict:
     """Exactly what is genuinely open. The answer to 'what is still open' is this and nothing else."""
     return {k: {"grade": OPEN, "kind": kind, "why": why, "what_would_close_it": closes}
@@ -167,8 +176,7 @@ def conditions() -> dict:
             "tested_by": "bladder_closure.does_the_verdict_depend_on_the_kills_adding"},
         "C2. a distant deposit takes up enough of an addressed radionuclide": {
             "status": "MET BY TRANSFER, and it is the condition the open route turns on",
-            "detail": "needs 1.9 Gy per course at a typical canine sensitivity and 9.3 Gy at the "
-                      "worst, against 8.3 to 58.2 Gy measured in a human deposit from one cycle.",
+            "detail": _corner_condition_text(),
             "tested_by": "bladder_corner.the_candidate"},
         "C3. the programme clears and stops": {
             "status": "MET, and forced",
