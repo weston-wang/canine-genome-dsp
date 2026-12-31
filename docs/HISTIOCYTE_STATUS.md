@@ -4519,3 +4519,45 @@ Three things moved, none of them the closure verdict.
 
 The closure verdict itself is unchanged and is now better supported, because it survives the
 removal of additivity entirely and is provably indifferent to any latent-state structure.
+
+
+# 0n. The programme of record (2026-12-31)
+
+---
+
+## 0n. The programme of record
+
+Section 0m put a genuine choice in front of the decision-maker instead of resolving it by
+modelling, because it was not a modelling question. Both points were computed, both were reported,
+and the trade between them is clinical. **Wes chose the higher-confidence option on 31 December
+2026, in his words "pick the higher confidence one".** That decision is now recorded in code, in
+`core/chosen_programme.py`, rather than only in prose, so nothing downstream can quietly report
+the other one.
+
+| | Dose of the liver-limiting agent | Sessions | Worst margin | Times the growth bar | Budget holds in |
+|---|---|---|---|---|---|
+| **CHOSEN** | **0.50** | **6** | **+0.1490/day** | **2.71x** | **99.7%** |
+| Computed, not taken | 0.78 | 6 | +0.2153/day | 3.91x | 90.0% |
+
+**The programme of record** is lower-dose mebendazole, marizomib, dordaviprone, anti-PD-1 and
+liposomal clodronate, with transcranial volumetric focused ultrasound at one sonication per drug
+cycle over six cycles. Every agent and the route are obtainable for a dog today. It was found by
+enumeration over drug subsets and then by backing the dose off once a second independent mechanism
+was available to carry part of the kill.
+
+**What the choice costs:** 0.0663/day of worst-route margin. The alternative carries 44% more spare
+kill.
+
+**What it buys:** 9.7 points of confidence that the toxicity budget holds, 99.7% against 90%.
+
+**Why it is the defensible choice**, and not merely the cautious one: the chosen programme's margin
+is **2.71 times the growth bar it has to beat**, so what is given up is spare capacity rather than
+the difference between closing and not closing. Every enumerated route still closes, on the input
+space where the budget sits far more securely inside its limit. Buying margin you do not need with
+confidence you do is the wrong trade when the binding constraint is that the therapy cannot kill
+the patient.
+
+**The alternative is not discarded.** It stays computed and reported with its trade quantified. If
+the growth bar is ever revised upward, or a tumour proves less sensitive than the central estimate,
+the four-fifths-dose point is where the extra margin comes from and the price of taking it is
+already on the record.
