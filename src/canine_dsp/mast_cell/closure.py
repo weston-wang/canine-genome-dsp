@@ -46,10 +46,18 @@ CLOSED = "CLOSED"
 OPEN = "OPEN"
 NOT_A_KILL_TEST = "NOT A KILL TEST"
 NOT_REACHABLE = "NOT REACHABLE BY ANY AGENT"
+#: TWO DIFFERENT FACTS WERE SHARING THE MARK ABOVE, and they are not the same news. "Every agent that reaches this
+#: site is defeated by this route" is a result about the ROUTE. "No agent in the programme reaches this site at
+#: all" is a result about the PROGRAMME: it holds for every route equally, the route had nothing to do with it,
+#: and it is the worse of the two, because a hole no route caused is not closed by beating the route. Found on
+#: 2026-12-31 in the reported programme itself, where 28 cells at the eye and the cord read as route defeats while
+#: the programme in fact carries nothing that arrives behind either barrier.
+NOTHING_REACHES = "NO AGENT IN THE PROGRAMME REACHES THIS SITE"
 NOT_APPLICABLE = "NOT APPLICABLE"
 NOT_SHOWN_OCCUPIED = "NOT SHOWN TO BE OCCUPIED"
 OUT_OF_SCOPE = "OUT OF SCOPE"
-MARKS = (CLOSED, OPEN, NOT_A_KILL_TEST, NOT_REACHABLE, NOT_APPLICABLE, NOT_SHOWN_OCCUPIED, OUT_OF_SCOPE)
+MARKS = (CLOSED, OPEN, NOT_A_KILL_TEST, NOT_REACHABLE, NOTHING_REACHES, NOT_APPLICABLE, NOT_SHOWN_OCCUPIED,
+         OUT_OF_SCOPE)
 
 #: Levels of escape that are not a test of kill at a site: they decide which stratum a dog is in, which organ the
 #: disease injures, or whether two parts of a programme can run together. Each is answered elsewhere.
@@ -141,6 +149,14 @@ KINASE_STRATUM_SCALE = 1.0
 #: Set true to score the line WITHOUT the measured credit that radiation gives back part of the innate killing an
 #: escape removes. Kept switchable because that credit is load-bearing and has to be shown to be.
 NEUTRALISATION_OFF = False
+
+#: Set true to score every route as ALL-OR-NOTHING, the reading this table had before 2026-12-31: a route strikes
+#: out every agent of every class it defeats, whatever its mechanism. Kept switchable because the line's structural
+#: claim -- that every systemic class has a route against it that every cell carries -- is exactly the claim an
+#: all-or-nothing wiring produces, so the claim has to be shown to survive the other reading. See
+#: `the_structural_claim`, which reports it both ways, and `audit.routes_that_only_weaken` for the three routes that
+#: carry an attenuation and the twenty-three that do not.
+ATTENUATION_OFF = False
 
 #: WHETHER THE DOG RESPONDS IS A STATE OF THE DOG, NOT A PARAMETER OF THE DRUG.
 #:
@@ -309,8 +325,34 @@ def score(programme: dict, route_key: str, site_key: str, bar: float = None,
                 if agent(k).treatment_class not in r.neutralised_by:
                     weights[k] = share
             struck = {k for k in struck if k not in weights}
+    if r.leaves_behind and not ATTENUATION_OFF:
+        # A ROUTE WHOSE MECHANISM IS QUANTITATIVE DOES NOT REMOVE AN AGENT, IT WEAKENS IT. A pump lowers the
+        # concentration inside the cell and leaves the target in place; a barrier lowers it behind the barrier,
+        # which this model already prices once in the reach fraction; a stratum describes a dog in whom the measured
+        # response was lower, not absent. Each attenuation is derived in `facts.py`, and every other route still
+        # strikes its classes out whole, which is the harsher reading.
+        #
+        # RUN AFTER THE NEUTRALISATION, AND NEVER ON THE SAME CLASS. The first attempt put this block first and a
+        # flat attenuation silently replaced the radiation credit on `innate_effectors_depleted`, turning a credit
+        # that is conditional on radiation being in the programme and swept at three quarters into an unconditional
+        # whole one. A test caught it. The conditional form is both more accurate and stricter, so a class may carry
+        # one mechanism or the other and not both.
+        left = dict(r.leaves_behind)
+        for k in list(struck):
+            cls = agent(k).treatment_class
+            if cls in left:
+                if k in weights:
+                    raise ValueError(
+                        "route %r carries both a neutralisation credit and an attenuation for %s; the two are "
+                        "different arguments about the same kill and only one may apply" % (route_key, cls))
+                weights[k] = value(left[cls])
+                struck.discard(k)
     reaching = _reaching(programme, site_key, struck)
     if not reaching:
+        if not struck:
+            return Cell(route_key, site_key, NOTHING_REACHES, float("nan"), (), (),
+                        reason="No agent in this programme arrives at this site, for any route. The route is not "
+                               "why the cell is empty, and beating the route would not fill it.")
         return Cell(route_key, site_key, NOT_REACHABLE, float("nan"), (), tuple(sorted(struck)),
                     reason="Every agent in the programme that reaches this site is defeated by this route.")
     chance = chance_it_never_regrows(programme, s.compartment, reaching, additivity, weights)
@@ -326,6 +368,7 @@ def conjunction(programme: dict, bar: float = None) -> dict:
             cells.append(score(programme, route_key, site_key, bar))
     open_cells = [c for c in cells if c.mark == OPEN]
     unreachable = [c for c in cells if c.mark == NOT_REACHABLE]
+    unreached = [c for c in cells if c.mark == NOTHING_REACHES]
     counts = {m: sum(1 for c in cells if c.mark == m) for m in MARKS}
     tiers = {}
     for k in programme:
@@ -336,7 +379,8 @@ def conjunction(programme: dict, bar: float = None) -> dict:
             "sites": len(SITES),
             "open": [(c.route, c.site, round(c.chance, 4)) for c in open_cells],
             "not_reachable": [(c.route, c.site) for c in unreachable],
-            "every_route_closed_at_every_site": not open_cells and not unreachable,
+            "sites_no_agent_reaches": sorted({c.site for c in unreached}),
+            "every_route_closed_at_every_site": not open_cells and not unreachable and not unreached,
             "tier_mix": tiers,
             "survivable": survivable(programme)["passes"],
             "bar": value("durability_bar_chance_of_no_survivor") if bar is None else bar}
@@ -601,3 +645,163 @@ def by_response_state(programme: dict) -> dict:
         "onto the operation, the beam and the innate arm was meant to achieve. A large spread means the reported "
         "verdict is an average over a dog that closes and a dog that does not.")
     return out
+
+
+#: Routes whose level says EVERY CELL IN THE TUMOUR CARRIES IT, as against a subclone, a stratum or an anatomical
+#: position. A route at this level is the one that can make a whole class useless rather than merely narrowing it.
+WHOLE_TUMOUR_LEVEL = "whole tumour"
+
+#: A route key that defeats nothing, used to score a class at its ceiling: what it closes with no route operating.
+_NO_ROUTE = None
+
+
+def the_structural_claim(bar: float = None, additivity: float = 1.0) -> dict:
+    """Can any one treatment class carry a closure on its own, and how much of the answer is the wiring?
+
+    THE CLAIM THIS REPLACES was typed into the status document as a count: "Every systemic drug class with trial
+    evidence has at least one whole-tumour route against it (kinase inhibitors five, vinblastine three, steroid
+    three, lomustine two, checkpoint antibody two), so no single class can carry a closure at any dose." A stored
+    count is not a verdict, and this one conflates three separate facts, so all three are computed here.
+
+    WHY IT MATTERS THAT THE WIRING IS REPORTED TOO. If every route removes every agent of every class it defeats,
+    then one route at whole-tumour level empties a single-class programme whatever the dose and whatever the depth.
+    The claim would then be a property of the table rather than of the disease. So each class is reported under both
+    wirings and `classes_the_wiring_was_deciding` names the ones whose answer came from the harsher reading.
+
+    THE THREE FACTS, kept apart because they fail for different reasons and admit different remedies:
+
+        reach       how many of the model's compartments the class arrives in at all. A class that reaches two
+                    compartments cannot carry a closure however deep it is, and no route is involved in that.
+        ceiling     of the cells at the sites it does reach, how many close with NO route operating. This is the
+                    best the class could ever do, and it is set by depth against burden.
+        routes      of the whole-tumour routes that defeat it, how many strike it out entirely and how many only
+                    weaken it. Only this third fact is about escape at all.
+
+    Cells are counted only at sites the class reaches and only for routes that defeat it, so the mandatory
+    operation -- which contributes no kill in this model -- cannot pad or drag any class's numbers.
+    """
+    global ATTENUATION_OFF
+    was = ATTENUATION_OFF
+    classes = sorted({a.treatment_class for a in AGENTS.values()
+                      if a.treatment_class not in ("surgery", "node_surgery")})
+    compartments = sorted({s.compartment for s in SITES.values() if s.compartment})
+    out = {}
+    try:
+        for setting, label in ((False, "routes that only weaken do so"), (True, "every route strikes out whole")):
+            ATTENUATION_OFF = setting
+            per_class = {}
+            for cls in classes:
+                keys = [k for k, a in AGENTS.items() if a.treatment_class == cls and not a.kill_is_assumed]
+                if not keys:
+                    continue
+                programme = dict({"excision": 1.0}, **{k: 1.0 for k in keys})
+                reached = sorted({c for c in compartments
+                                  if any(agent(k).reaches_compartment(c) for k in keys)})
+                sites_here = [sk for sk, st in SITES.items() if st.compartment in reached]
+                routes_here = [rk for rk, r in ESCAPES.items()
+                               if cls in r.defeats and r.level not in NOT_KILL_LEVELS]
+                ceiling = [score(programme, rk, sk, bar, additivity)
+                           for sk in sites_here
+                           for rk in ESCAPES if cls not in ESCAPES[rk].defeats
+                           and ESCAPES[rk].level not in NOT_KILL_LEVELS]
+                ceiling = [c for c in ceiling if c.mark in (CLOSED, OPEN)]
+                against = [score(programme, rk, sk, bar, additivity) for rk in routes_here for sk in sites_here]
+                against = [c for c in against if c.mark in (CLOSED, OPEN, NOT_REACHABLE)]
+                whole = sorted({c.route for c in against if c.mark == NOT_REACHABLE
+                                and ESCAPES[c.route].level == WHOLE_TUMOUR_LEVEL})
+                weakened = sorted({rk for rk in routes_here
+                                   if any(cls == c for c, _f in ESCAPES[rk].leaves_behind)})
+                per_class[cls] = {
+                    "agents": sorted(keys),
+                    "compartments_reached": reached,
+                    "compartments_in_the_model": len(compartments),
+                    "ceiling_closed": sum(1 for c in ceiling if c.mark == CLOSED),
+                    "ceiling_open": sum(1 for c in ceiling if c.mark == OPEN),
+                    "closes_everything_it_reaches_with_no_route": bool(ceiling) and
+                        all(c.mark == CLOSED for c in ceiling),
+                    "routes_against_it": len(routes_here),
+                    "struck_out_whole_by": whole,
+                    "only_weakened_by": [] if setting else weakened,
+                    "closed_against_its_own_routes": sum(1 for c in against if c.mark == CLOSED),
+                    "open_against_its_own_routes": sum(1 for c in against if c.mark == OPEN),
+                }
+            out[label] = per_class
+    finally:
+        ATTENUATION_OFF = was
+    on = out["routes that only weaken do so"]
+    off = out["every route strikes out whole"]
+    moved = sorted(c for c in on
+                   if on[c]["closed_against_its_own_routes"] != off[c]["closed_against_its_own_routes"]
+                   or on[c]["struck_out_whole_by"] != off[c]["struck_out_whole_by"])
+    return {"by_class": out,
+            "classes_that_reach_every_compartment":
+                sorted(c for c, v in on.items()
+                       if len(v["compartments_reached"]) == v["compartments_in_the_model"]),
+            "classes_that_close_everything_they_reach":
+                sorted(c for c, v in on.items() if v["closes_everything_it_reaches_with_no_route"]),
+            "classes_with_no_whole_tumour_route_left_against_them":
+                sorted(c for c, v in on.items() if not v["struck_out_whole_by"]),
+            "classes_the_wiring_was_deciding": moved,
+            "no_class_carries_a_closure_alone":
+                not any(len(v["compartments_reached"]) == v["compartments_in_the_model"]
+                        and v["closes_everything_it_reaches_with_no_route"]
+                        and not v["struck_out_whole_by"] for v in on.values()),
+            "reading": "Carrying a closure alone takes all three: arriving everywhere the disease is, closing "
+                       "every cell it arrives at with no route operating, and having no whole-tumour route left "
+                       "that removes it. The three are reported separately because they fail for different "
+                       "reasons; a class in `classes_the_wiring_was_deciding` is one whose route column came out "
+                       "of the all-or-nothing reading rather than out of its depth."}
+
+
+def the_open_set(programme: dict, bar: float = None, additivity: float = 1.0) -> dict:
+    """What the open cells ARE, as against how many there are. Computed, because the count misleads.
+
+    "396 of 957 kill tests open" reads as a wide escape problem across many routes and many sites. It is not. Every
+    open cell in the reported programme is in ONE compartment, and every kill-test route has exactly the same number
+    of them -- one per site in that compartment -- which means the route axis carries no information in the open set
+    at all. The test that settles it is to score the compartment with NO ROUTE OPERATING: if it is still open there,
+    then no amount of escape-closing closes it, and the shortfall is depth.
+
+    Reporting the shortfall in logs is the point of the function. It converts "the body does not close" into the
+    size of the hole a further agent has to fill, which is what a search for one can be aimed at.
+    """
+    bar = value("durability_bar_chance_of_no_survivor") if bar is None else bar
+    cells = [score(programme, rk, sk, bar, additivity) for rk in ESCAPES for sk in SITES]
+    open_cells = [c for c in cells if c.mark == OPEN]
+    compartments = sorted({SITES[c.site].compartment for c in open_cells})
+    per_route = {}
+    for c in open_cells:
+        per_route[c.route] = per_route.get(c.route, 0) + 1
+    ceilings = {}
+    for comp in compartments:
+        reaching = tuple(agent(k) for k in programme
+                         if programme[k] > 0 and agent(k).reaches_compartment(comp))
+        s = surviving_fraction(programme, reaching, additivity, comp)
+        n = founders(comp)
+        need = -math.log(bar) / n if n > 0 else 0.0
+        ceilings[comp] = {
+            "founder_cells": round(n, 4),
+            "surviving_fraction_with_no_route_operating": round(s, 4),
+            "chance_with_no_route_operating": round(math.exp(-n * s), 4),
+            "open_even_with_no_route_operating": math.exp(-n * s) < bar,
+            "logs_the_programme_has_here": round(-math.log10(s), 3) if s > 0 else float("inf"),
+            "logs_the_bar_needs_here": round(-math.log10(need), 3) if need > 0 else 0.0,
+            "logs_short": round(-math.log10(need) + math.log10(s), 3) if need > 0 and s > 0 else 0.0,
+            "agents_arriving": sorted(a.key for a in reaching),
+            "deepest_agent": max(((a.key, _log_kill(a) * a.reach_fraction(comp)) for a in reaching),
+                                 key=lambda t: t[1], default=("none", 0.0)),
+        }
+    flat = len(set(per_route.values())) == 1 if per_route else True
+    return {"open_cells": len(open_cells),
+            "compartments_they_are_in": compartments,
+            "open_cells_per_route": per_route,
+            "the_route_axis_is_flat": flat,
+            "ceilings": ceilings,
+            "reading": "Every open cell sits in %s. The route axis is %s, so the count of open cells is one fact "
+                       "repeated once per site and per route rather than many findings. %s"
+                       % (" and ".join(compartments) or "no compartment",
+                          "flat -- every route has the same number" if flat else "not flat",
+                          "; ".join("%s is open with no route operating at all, short by %.3f logs"
+                                    % (c, v["logs_short"]) for c, v in ceilings.items()
+                                    if v["open_even_with_no_route_operating"])
+                          or "no compartment is open once routes are set aside")}

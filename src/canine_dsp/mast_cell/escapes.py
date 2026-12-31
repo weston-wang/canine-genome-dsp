@@ -87,6 +87,12 @@ class Escape:
     #: and its own swept share, and the audit reports every one of them.
     neutralised_by: tuple = ()
     neutralisation_fact: str = ""
+    #: Classes this route only WEAKENS, as (treatment class, fact naming the share of its kill left behind) pairs.
+    #: Empty means the route strikes every class it defeats out entirely, which is this table's default and the
+    #: harsher reading. A class listed here keeps its kill at the stored share instead of losing all of it, so an
+    #: entry is a structural claim and needs a derivation of its own -- see `facts.py`, "how much of an agent's
+    #: kill a route LEAVES BEHIND", and `audit.routes_that_only_weaken`.
+    leaves_behind: tuple = ()
     facts: tuple = ()
     sources: tuple = ()
     proxy: str = ""           # the measurable stand-in, where the thing itself is not assayed
@@ -174,6 +180,9 @@ _ROUTES = (
            "Large or pumped-out drugs reach low levels behind the blood-brain and blood-aqueous barriers.",
            "anatomy", "dogs, this disease",
            "Case reports only: cord and cauda equina once, front chamber of the eye once, iris once.",
+           leaves_behind=(("vinca", "barrier_kill_already_priced_by_the_reach_fraction"),
+                          ("kit_antibody", "barrier_kill_already_priced_by_the_reach_fraction"),
+                          ("checkpoint", "barrier_kill_already_priced_by_the_reach_fraction")),
            defeats=("vinca", "kit_antibody", "checkpoint"), sources=("tyrrell2001", "boostrom2014", "vonbabo2011"),
            note="Which drugs are kept out is a class statement here; the access figures are sourced in the closing work."),
     Escape("low_grade_label_high_grade_behaviour", G, "A tumour graded low that behaves as high",
@@ -194,6 +203,7 @@ _ROUTES = (
            "KIT altered in 50 of 191. The duplication is rare in the lowest grade (1 of 12) and in the form under "
            "the skin (12 of 216). In one randomised trial KIT status did not predict response; in another the "
            "survival gain from masitinib was concentrated in mutant tumours.",
+           leaves_behind=(("kit_inhibitor", "kinase_kill_left_in_a_dog_without_the_lesion"),),
            defeats=("kit_inhibitor",),
            spares=("vinca", "nitrosourea", "oral_alkylator", "steroid", "radiation", "surgery"),
            facts=("kit_altered", "kit_duplication_lowest_grade", "kit_duplication_middle_grade",

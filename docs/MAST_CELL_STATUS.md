@@ -3,7 +3,7 @@
 Append-only record. **The current position is the block directly below; everything under "Dated record" is
 history, oldest first.** An append-only file reads as its oldest entry unless the answer is kept at the top.
 
-## CURRENT POSITION (2026-12-31, entry MC.6)
+## CURRENT POSITION (2026-12-31, entry MC.11)
 
 **The programme changed completely when treatment mortality entered the same calculation as the tumour.** Every
 cytotoxic and both kinase inhibitors left it, because their depth of kill is derived from response rates and is cut
@@ -19,15 +19,48 @@ antibody. Whole-course treatment mortality **0.80%**, 16 anaesthetics, organ bud
 | Net survival against standard care | **AHEAD AT EVERY HORIZON AGAINST EVERY PUBLISHED COMPARATOR.** Against the hardest one (complete excision alone, high grade, no spread found, median 1046 days): +0.3 points at 30 days, +1.3 at 60, +2.3 at 90, +5.1 at 180, +10.1 at a year, +35.1 at ten years |
 | The primary, its bed, the in-transit skin, the sentinel node and the basin | **CLOSED** |
 | Every blood-borne site | **OPEN**. The binding cell reads 0.6671 against a bar of 0.90 |
-| Inside the covering of the cord, and the front of the eye | **OPEN**. Both reachable, neither closes |
+| Inside the covering of the cord, and the front of the eye | **NO AGENT IN THIS PROGRAMME ARRIVES THERE.** Corrected at MC.11: these 28 cells read as route defeats, which said the route shut the door when in fact the programme never had a key |
 | The toxicity gate | **PASSES** |
 | The mortality gate | **PASSES**, and it bites: `mortality.a_programme_that_should_fail()` is refused, with a regression test that fails if the ledger stops being read |
 | What the verdict rests on | ONE agent. Remove the natural killer cells and the worst cell falls 0.6671 to 0.3265 and the gate fails again |
 
-**The disease still does not close.** 396 of 2268 cells are open and the worst reads 0.6671 against a 0.90 bar.
-What the gate changed is which programme is worth giving, not whether the disease is closed.
+**The disease still does not close, and MC.11 says what that means.** All 396 open cells are in ONE compartment,
+the blood-borne one, and every kill-test route has exactly 12 of them, one per blood-borne site. The route axis
+carries no information in the open set. Scored with no route operating at all the compartment is still open
+(0.7547 against the 0.90 bar), so **no amount of escape-closing closes the body: the shortfall is depth, and it is
+0.427 logs.** That number is what a search for a further agent can be aimed at. `closure.the_open_set()`.
 
-**Counts.** 42 site rows, 54 escape routes, 24 agents (21 in the catalogue), 199 registered figures.
+**Counts.** 42 site rows, 54 escape routes, 24 agents (21 in the catalogue), 204 registered figures.
+
+### MC.11 (2026-12-31): escapes that weaken rather than cancel, and two facts that were sharing one mark
+
+Four changes, three of them corrections of this line's own wiring rather than new evidence.
+
+1. **A route now may WEAKEN an agent instead of removing it.** The table's default was to strike out every agent of
+   every class a route defeats. That is right for a spatial mechanism, since a cell outside the field is not partly
+   irradiated, and wrong for a quantitative one: a pump lowers the concentration inside the cell and leaves the
+   target in place. It also manufactures this line's own structural claim, because one whole-tumour route is then
+   enough to empty a single-class programme whatever the dose. `Escape.leaves_behind` carries the share of a class's
+   kill a route leaves behind, defaulting to none, and `closure.ATTENUATION_OFF` reproduces the old reading.
+   **Five of 62 class-route pairs carry an attenuation and 57 still strike out whole**, each named in
+   `audit.routes_that_only_weaken()`. A prevalence may not be used as one, and a test enforces that: 14 of 54
+   tumours carrying a pump says how many dogs the route applies to, not how much drug the pump removes from a cell
+   that has one.
+2. **The barrier was being charged at sites that have no barrier.** `barrier_sanctuary` removed the two antibodies
+   at the marrow, the blood and the bone, because the dog was taken to have a lesion behind a barrier somewhere.
+   An antibody still works in the blood whatever is happening in the eye. Behind the barrier itself the figure was
+   also applied twice, once in the measured reach fraction and once by striking the class out. Leaving the kill at
+   the reach fraction fixes both: blood-borne margins rise 0.7186 to 0.7547 and no cell changes status.
+3. **Two different facts were sharing one mark, and the one they hid is the worse of the two.** "Every agent that
+   reaches this site is defeated by this route" is a result about the route; "no agent in the programme reaches this
+   site at all" is a result about the programme, holds for every route equally, and is not fixed by beating the
+   route. 28 cells at the eye and the cord were reading as route defeats. New mark `NOTHING_REACHES`.
+4. **A flat attenuation shadowed a conditional credit that was already in the model, and a test caught it.** The
+   first version gave the natural killer cells back whole on `innate_effectors_depleted`, on the argument that the
+   kill was measured in dogs who carried the depletion. That silently replaced the radiation credit, which is
+   conditional on radiation being in the programme and swept at three quarters. The conditional form is both more
+   accurate and stricter, so it stands and the attenuation was withdrawn; a route may now carry one mechanism or
+   the other for a class and not both, and scoring raises if it carries two.
 
 ### Four faults the gate exposed, none of them found by reading the record (`audit.what_the_net_survival_gate_changed`)
 
@@ -288,10 +321,22 @@ Nothing above is skipped. A row marked owed is not yet built and no claim rests 
 6. *Failure in the highest grade is regional before it is distant.* Of 31 such dogs irradiated to bed and nodes
    with no drug, 16 were put down with regional progression and 1 with distant spread.
 
-**Structure the closing work has to respect.** Every systemic drug class with trial evidence has at least one
-whole-tumour route against it (kinase inhibitors five, vinblastine three, steroid three, lomustine two, checkpoint
-antibody two), so no single class can carry a closure at any dose. The classes with no whole-tumour route are the
-physical ones, which are limited by anatomy instead.
+**Structure the closing work has to respect.** *Superseded at MC.11 by `closure.the_structural_claim()`, which
+computes it. The sentence below counted routes per class and explained the claim by escape alone; the computation
+says escape is the smallest of its three parts.* Carrying a closure alone takes three things: arriving in every
+compartment the disease occupies, closing every cell it arrives at with no route operating, and having no
+whole-tumour route left that removes it. No class has all three, but they fail differently. Five classes reach all
+seven compartments and close almost nothing at their ceiling (kinase inhibitors 56 of 868, vinblastine 58 of 899,
+lomustine, the oral alkylator and the steroid none at all). Two classes close everything they reach and reach two
+compartments of seven (electrochemotherapy, the virus). **Four classes have no whole-tumour route left against them
+at all and still cannot carry a closure** -- which the old sentence's logic cannot account for. And three classes'
+route column came out of the all-or-nothing wiring rather than their depth: the innate cells, the kinase inhibitors
+and vinblastine.
+
+*The superseded sentence, kept because it was reported:* "Every systemic drug class with trial evidence has at
+least one whole-tumour route against it (kinase inhibitors five, vinblastine three, steroid three, lomustine two,
+checkpoint antibody two), so no single class can carry a closure at any dose. The classes with no whole-tumour
+route are the physical ones, which are limited by anatomy instead." 
 
 **Weaknesses of this enumeration, named.**
 

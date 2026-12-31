@@ -827,3 +827,51 @@ convention("days_an_anaesthetic_course_spans", 21.0, quantity=Quantity.DAYS,
            why="A fifteen-fraction course given on weekdays runs three weeks, so the anaesthetic risk of a "
                "radiation plan is paid across three weeks and not on a single day. Stated as the schedule it is, "
                "so that the 30-day horizon sees the whole plan rather than a fraction of it.")
+
+# --- how much of an agent's kill a route LEAVES BEHIND ------------------------------------------------------------
+#
+# A route in this model strikes an agent out. That is right when the mechanism is spatial (a cell outside the field
+# is not partly irradiated) and wrong when the mechanism is quantitative: a pump lowers the concentration inside the
+# cell and leaves the target in place. An all-or-nothing wiring is also what makes a whole class read as unable to
+# close at any dose, so it decides the line's structural claim and cannot stay unexamined. Three attenuations are
+# derivable here without writing a new measurement; the rest of the table stays all-or-nothing and says so.
+
+derived("kinase_kill_left_in_a_dog_without_the_lesion", 0.4015, Q.RATIO,
+        inputs=("toceranib_response_blinded", "kit_altered"), kind="share of a blended response left in the "
+        "stratum the route describes",
+        how="the published response is a blend over an unselected cohort, so blend = p*(rate in lesion-bearing "
+            "dogs) + (1-p)*(rate in the rest); solving at the end where every responder carried the lesion gives "
+            "the lesion-free floor 0.1494 against the blend 0.3721, i.e. 0.4015. Taken from toceranib because it "
+            "is the lowest of the three kinase drugs (masitinib 0.9225, imatinib 0.6098), so one scalar for the "
+            "class is the floor rather than an average",
+        note="This is the same arithmetic strata.verdict_at_each_end already reports; nothing new is measured. It "
+             "replaces striking the class out, which charged a dog without the lesion for a response rate that "
+             "already contains dogs without the lesion.")
+
+derived("barrier_kill_already_priced_by_the_reach_fraction", 1.0, Q.RATIO,
+        inputs=("aqueous_humour_to_plasma_fraction",), kind="share of kill a barrier route leaves behind once the "
+        "reach fraction has been applied",
+        how="Agent.reach_fraction already multiplies every kill behind the barrier by the measured aqueous-to-"
+            "plasma fraction for a small molecule and by zero for an antibody, so a route that also strikes those "
+            "classes out charges the same barrier twice. The route therefore leaves the kill as the reach fraction "
+            "left it",
+        note="TWO DEFECTS, not one, and the second is the larger. (a) Behind the barrier the attenuation was "
+             "applied twice, once in the reach fraction where it is measured and once by striking the class out. "
+             "(b) The route was scored at EVERY site, so an antibody was being removed at the marrow, the blood "
+             "and the bone -- compartments with no barrier in them -- because the dog was taken to have a lesion "
+             "behind one somewhere. An antibody still works in the blood whatever is happening in the eye. Leaving "
+             "the kill at the reach fraction fixes both at once: behind the barrier nothing changes, because an "
+             "antibody arrives at zero there either way, and away from the barrier the route stops biting. Margins "
+             "at blood-borne sites rise from 0.7186 to 0.7547 and no cell changes status.")
+
+derived("innate_kill_measured_in_dogs_carrying_the_depletion", 1.0, Q.RATIO,
+        inputs=("metastasis_free_six_months_radiation_and_natural_killer_cells",
+                "innate_effector_populations_reduced"), kind="share of kill left when the route was present in the "
+        "cohort the kill was measured in",
+        how="the innate arm's depth is freedom from metastasis in dogs with this tumour type's own immune "
+            "environment, and the flow cytometry establishing that the tumour holds fewer cytotoxic and natural-"
+            "killer cells is from that same programme. An outcome measured in dogs who carried the route already "
+            "contains it, so charging it again subtracts it twice",
+        note="Applies only to the class whose kill is that outcome. The antibody classes the same route defeats "
+             "are still struck out, because their response rates come from other cohorts and the depletion was "
+             "not measured in them.")

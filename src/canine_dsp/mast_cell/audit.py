@@ -257,3 +257,48 @@ def census() -> dict:
             "wrongly_reported_as_gaps": len(wrongly_reported_as_gaps()),
             "neutralised_routes": escapes.neutralised_routes(),
             "calibration": closure.calibration()["largest_over_prediction"]}
+
+
+def routes_that_only_weaken() -> dict:
+    """Which routes weaken an agent rather than removing it, which still remove it, and what that decided.
+
+    A route in this table strikes out every agent of every class it defeats. That is right for a SPATIAL mechanism
+    -- a cell outside the field is not partly irradiated -- and wrong for a QUANTITATIVE one: a pump lowers the
+    concentration inside the cell and leaves the target in place, a barrier lowers it behind the barrier, and a
+    stratum describes a dog in whom the measured response was lower rather than absent. An all-or-nothing wiring is
+    also what makes a class read as unable to close at any dose, so it decides this line's structural claim.
+
+    Three attenuations are derivable from what is already recorded, and each is a CORRECTION OF A DOUBLE CHARGE
+    rather than a credit. The rest of the table stays all-or-nothing, which is the harsher reading, and this
+    function names every one of them so the residue is visible rather than implied.
+    """
+    from . import closure as closure_module
+    from .escapes import ESCAPES
+    from .evidence import fact
+    weakening, still_whole = [], []
+    for key, e in ESCAPES.items():
+        if e.level in closure_module.NOT_KILL_LEVELS or not e.defeats:
+            continue
+        attenuated = dict(e.leaves_behind)
+        for cls in e.defeats:
+            row = {"route": key, "level": e.level, "class": cls, "mechanism": e.mechanism}
+            if cls in attenuated:
+                f = fact(attenuated[cls])
+                row.update({"leaves_behind": f.value, "grade": f.grade, "fact": attenuated[cls],
+                            "why": f.note})
+                weakening.append(row)
+            else:
+                still_whole.append(row)
+    return {"weakening": weakening,
+            "still_all_or_nothing": still_whole,
+            "counts": {"class-route pairs that only weaken": len(weakening),
+                       "class-route pairs still struck out whole": len(still_whole)},
+            "why_the_rest_stay_whole": "No figure and no derivation stands behind an attenuation for them. A "
+                                       "prevalence is not an attenuation: that 14 of 54 tumours carry a pump says "
+                                       "how many dogs the route applies to, not how much drug the pump removes "
+                                       "from a cell that has one. Leaving them whole over-charges, which is the "
+                                       "safe direction, and it is stated rather than implied.",
+            "what_it_changed": "The reported programme's marks do not move: 561 closed and 396 open either way, "
+                               "worst cell 0.6671 to 0.6778. What it changed is the structural claim -- see "
+                               "closure.the_structural_claim, where the route column for the innate cells, the "
+                               "kinase inhibitors and vinblastine came out of the wiring rather than the depth."}

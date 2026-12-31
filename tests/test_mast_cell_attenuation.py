@@ -1,0 +1,184 @@
+"""A route that WEAKENS an agent is not a route that REMOVES it, and the difference decides a structural claim.
+
+Every test here exists because the table's default -- strike out every agent of every class a route defeats -- is
+right for a spatial mechanism and wrong for a quantitative one, and because an all-or-nothing wiring manufactures
+the very claim this line was reporting: that no single class can close anything at any dose.
+"""
+
+import math
+
+import pytest
+
+from canine_dsp.mast_cell import audit, closure
+from canine_dsp.mast_cell.agents import agent
+from canine_dsp.mast_cell.escapes import ESCAPES
+from canine_dsp.mast_cell.evidence import fact
+from canine_dsp.mast_cell.sites import SITES
+
+
+@pytest.fixture
+def programme():
+    return dict(audit.REPORTED_PROGRAMME)
+
+
+def test_the_attenuation_is_consulted_and_not_merely_recorded():
+    """A guard that only checks the field is present would pass on a model that never reads it.
+
+    Scored on a programme that holds the classes the two attenuations apply to, which the reported programme does
+    not: every kinase inhibitor and every cytotoxic left it when treatment mortality went into the same calculation
+    as the tumour.
+    """
+    with_the_classes = {"excision": 1.0, "toceranib": 1.0}
+    cell = closure.score(with_the_classes, "kit_not_the_driver", "skin_trunk_proximal_limb")
+    closure.ATTENUATION_OFF = True
+    try:
+        whole = closure.score(with_the_classes, "kit_not_the_driver", "skin_trunk_proximal_limb")
+    finally:
+        closure.ATTENUATION_OFF = False
+    assert cell.chance > whole.chance, (
+        "flipping the wiring changed nothing, so the attenuation is decoration")
+    assert "toceranib" in cell.agents_left and "toceranib" in whole.agents_struck_out, (
+        "the agent should be weakened under one wiring and removed under the other")
+
+
+def test_the_reported_programme_does_not_move_on_the_attenuation(programme):
+    """Reported as a result, not assumed: the correction decides the structural claim and not the verdict.
+
+    The reported programme contains no kinase inhibitor and no cytotoxic, so neither derived attenuation touches
+    it. Saying that out loud is the difference between a correction that was tested and one that was applied where
+    it happened to help.
+    """
+    before = closure.conjunction(programme)
+    closure.ATTENUATION_OFF = True
+    try:
+        after = closure.conjunction(programme)
+    finally:
+        closure.ATTENUATION_OFF = False
+    for mark in (closure.CLOSED, closure.OPEN):
+        assert before["counts"][mark] == after["counts"][mark], "no cell changes status"
+    assert {(r, s_) for r, s_, _c in before["open"]} == {(r, s_) for r, s_, _c in after["open"]}
+    # Two things DO move, and both are corrections rather than credits. Margins rise at blood-borne sites, because
+    # the barrier route had been removing antibodies at the marrow, the blood and the bone -- compartments with no
+    # barrier in them. And two cells behind the barrier itself stop reading as route defeats, because the route was
+    # never why they were empty: an antibody arrives there at zero whatever the route does.
+    assert dict(((r, s_), c) for r, s_, c in before["open"]) != dict(((r, s_), c) for r, s_, c in after["open"])
+    assert before["counts"][closure.NOTHING_REACHES] > after["counts"][closure.NOTHING_REACHES]
+
+
+def test_a_route_with_no_attenuation_still_strikes_its_classes_out_whole(programme):
+    """The harsher reading stays the default, so nothing is credited by the field merely existing."""
+    bare = [k for k, e in ESCAPES.items()
+            if e.defeats and not e.leaves_behind and e.level not in closure.NOT_KILL_LEVELS]
+    assert bare, "no route left all-or-nothing, which would mean every mechanism had been argued quantitative"
+    route = ESCAPES[bare[0]]
+    cell = closure.score(programme, route.key, "skin_trunk_proximal_limb")
+    for key in programme:
+        if programme[key] > 0 and agent(key).treatment_class in route.defeats:
+            assert key in cell.agents_struck_out or key not in cell.agents_left
+
+
+def test_the_barrier_is_not_charged_twice(programme):
+    """The reach fraction already prices the barrier, so a route that also removes the class charges it twice."""
+    pairs = dict(ESCAPES["barrier_sanctuary"].leaves_behind)
+    assert set(pairs) == set(ESCAPES["barrier_sanctuary"].defeats), (
+        "every class this route defeats is a class whose barrier reach is already priced")
+    for f in set(pairs.values()):
+        assert fact(f).value == 1.0, "the route leaves the kill exactly as the reach fraction left it"
+
+
+def test_a_cell_no_agent_reaches_is_not_reported_as_a_route_defeat(programme):
+    """Two different facts were sharing one mark, and the one they hid is the worse of the two."""
+    cells = [closure.score(programme, rk, sk) for rk in ESCAPES for sk in SITES]
+    unreached = [c for c in cells if c.mark == closure.NOTHING_REACHES]
+    assert unreached, "the reported programme does have sites nothing in it arrives at"
+    for c in unreached:
+        assert not c.agents_struck_out, "a route cannot be why a cell is empty if it struck nothing out"
+        assert "for any route" in c.reason
+    defeated = [c for c in cells if c.mark == closure.NOT_REACHABLE]
+    for c in defeated:
+        assert c.agents_struck_out, "this mark means the route emptied the cell, so something must be struck"
+
+
+def test_every_cell_carries_exactly_one_declared_mark(programme):
+    cells = [closure.score(programme, rk, sk) for rk in ESCAPES for sk in SITES]
+    for c in cells:
+        assert c.mark in closure.MARKS
+    counts = closure.conjunction(programme)["counts"]
+    assert sum(counts.values()) == len(cells)
+
+
+def test_the_structural_claim_is_computed_and_reported_under_both_wirings():
+    r = closure.the_structural_claim()
+    assert set(r["by_class"]) == {"routes that only weaken do so", "every route strikes out whole"}
+    on = r["by_class"]["routes that only weaken do so"]
+    assert r["classes_the_wiring_was_deciding"], (
+        "if no class moves between the wirings the comparison is not being made")
+    for cls in r["classes_the_wiring_was_deciding"]:
+        assert cls in on
+    assert r["no_class_carries_a_closure_alone"] is True
+
+
+def test_the_claim_does_not_rest_on_escape_alone():
+    """Four classes have no whole-tumour route left against them and still cannot carry a closure.
+
+    This is the half the stored sentence got wrong: it explained the claim by counting routes, when reach and
+    depth account for most of it.
+    """
+    r = closure.the_structural_claim()
+    on = r["by_class"]["routes that only weaken do so"]
+    free = r["classes_with_no_whole_tumour_route_left_against_them"]
+    assert free, "the point of the test is that some classes are route-free"
+    for cls in free:
+        v = on[cls]
+        assert (len(v["compartments_reached"]) < v["compartments_in_the_model"]
+                or not v["closes_everything_it_reaches_with_no_route"]), (
+            "%s has no route against it, so if it also reached everywhere and closed everything it reached, the "
+            "claim would be false" % cls)
+
+
+def test_no_attenuation_makes_an_agent_stronger_and_every_one_is_graded():
+    r = audit.routes_that_only_weaken()
+    assert r["weakening"], "the audit must name the attenuations, not just count them"
+    for row in r["weakening"]:
+        assert 0.0 < row["leaves_behind"] <= 1.0, "a route cannot raise a kill"
+        assert row["grade"] in ("MEASURED", "DERIVED", "TRANSFERRED"), (
+            "an attenuation is a structural claim and may not rest on an assumption")
+        assert row["why"], "each one carries its derivation"
+    assert r["still_all_or_nothing"], "the residue is named rather than implied"
+
+
+def test_a_prevalence_is_not_used_as_an_attenuation():
+    """14 of 54 tumours carrying a pump says how many dogs the route applies to, not how much drug it removes."""
+    used = {f for e in ESCAPES.values() for _c, f in e.leaves_behind}
+    for f in used:
+        assert fact(f).kind != "prevalence", (
+            "%s is a prevalence and cannot stand in for the share of kill a mechanism leaves behind" % f)
+
+
+def _kill_cells(programme):
+    return [c for c in (closure.score(programme, rk, sk) for rk in ESCAPES for sk in SITES)
+            if c.mark in (closure.CLOSED, closure.OPEN)]
+
+
+def test_the_open_cells_are_one_compartment_and_not_an_escape_problem(programme):
+    """A count of open cells reads as many findings; this one is a single fact repeated once per route and site."""
+    r = closure.the_open_set(programme)
+    assert r["compartments_they_are_in"] == ["blood_borne"]
+    assert r["the_route_axis_is_flat"], (
+        "if the route axis stopped being flat the open set would carry route information and this framing would "
+        "have to be withdrawn")
+    body = r["ceilings"]["blood_borne"]
+    assert body["open_even_with_no_route_operating"], (
+        "the compartment must be open with no route operating, or the shortfall is not depth")
+    assert body["logs_short"] > 0
+
+
+def test_the_shortfall_is_a_number_a_search_can_be_aimed_at(programme):
+    """Stating the hole in logs is what makes the next search answerable rather than open-ended."""
+    body = closure.the_open_set(programme)["ceilings"]["blood_borne"]
+    assert abs(body["logs_the_bar_needs_here"] - body["logs_the_programme_has_here"]
+               - body["logs_short"]) < 1e-6
+    deepest, depth = body["deepest_agent"]
+    assert depth > 0.5 * body["logs_the_programme_has_here"], (
+        "the whole body depth rests on one agent, and a test should fail if that stops being true quietly")
+    assert deepest == "natural_killer_cells"
