@@ -422,3 +422,85 @@ def how_many_agents_cost_nothing() -> dict:
                                          "imatinib ran 180 days against a trial that dosed for one to nine weeks. "
                                          "A harm table is where a schedule gets checked, so skipping it leaves the "
                                          "schedule unchecked too."}
+
+
+# =====================================================================================================================
+# WHERE EACH AGENT'S SCHEDULE CAME FROM. The firewall exempts `cycles=` and `days=` from the no-literals rule, on the
+# stated grounds that "these come from the protocol as published". For the anti-KIT antibody that was FALSE: six
+# cycles over 168 days, against a source whose maximum tolerated dose is one dose. For imatinib it was false too:
+# 180 days against a trial that dosed for one to nine weeks. An exemption whose justification is never checked is
+# not an exemption, it is a blind spot -- so each schedule now names the source that states it, or says plainly
+# that no source was read for it.
+# =====================================================================================================================
+
+#: agent -> (source key, what that source's protocol says). An empty source means NOT CONFIRMED against any paper.
+SCHEDULE_PROVENANCE = {
+    "kit_antibody": ("london2017", "maximum tolerated dose 10 mg/kg as a SINGLE dose; anti-drug antibodies in 11 of "
+                                   "12 dogs within three weeks make a second dose both neutralised and the "
+                                   "dose-limiting toxicity. Corrected 2026-12-31 from 6 cycles over 168 days."),
+    "imatinib": ("isotani2008", "10 mg/kg daily for ONE TO NINE WEEKS, so 63 days is the longest the trial dosed. "
+                                "Corrected 2026-12-31 from 180 days."),
+    "virus": ("ilyinskaya2018", "two or more applications weekly or biweekly, so four over eight weeks is inside "
+                                "what was given."),
+    "chlorambucil": ("", "NOT CONFIRMED. 180 days exceeds the cohort's own 140-day median survival, so the course "
+                         "as modelled outlasts the dogs it was measured in."),
+    "toceranib": ("", "NOT CONFIRMED. 6 cycles over 180 days; the blinded phase of its trial was six WEEKS."),
+    "masitinib": ("", "NOT CONFIRMED. Shares 6/180 with toceranib and chlorambucil, which is the signature of a "
+                      "default rather than a protocol."),
+    "checkpoint_antibody": ("chon2026", "CONFIRMED, and the 'shared default' hypothesis was wrong for this one: "
+                                        "the published protocol is 6 mg/kg every 28 days, so six cycles over 168 "
+                                        "days is exactly it. Its harm is charged too, at the trial's own 3 of 51 "
+                                        "serious events (anaphylaxis, hypotension or tumour haemorrhage)."),
+    "phagocyte_checkpoint_blocker": ("", "NOT CONFIRMED, and inert: this agent's kill is assumed and swept, so it "
+                                         "never enters a closure."),
+    "prednisolone": ("", "NOT CONFIRMED. 14 days, while the cohort it is measured in gave it alongside chlorambucil "
+                         "for months."),
+    "lomustine": ("", "NOT CONFIRMED. 4 cycles over 84 days is a conventional canine lomustine course."),
+    "vinblastine": ("", "NOT CONFIRMED. 4 cycles over 84 days, likewise conventional."),
+    "chaperone_inhibitor": ("", "NOT CONFIRMED, and inert: kill assumed and swept."),
+    "natural_killer_cells": ("canter2017", "the transfer and its interleukin-2 given once over the trial's window."),
+    "injected_agent": ("deridder2021", "a single intratumoral treatment, which is what the randomised trial gave."),
+    "electrochemotherapy": ("", "NOT CONFIRMED. One session over 28 days."),
+    "cytokine_local": ("", "NOT CONFIRMED."),
+    "excision": ("", "one operation; not a protocol figure."),
+    "node_removal": ("", "one operation; not a protocol figure."),
+    "bed_radiation": ("poirier2006", "the fraction count behind the kill, one anaesthetic per fraction."),
+    "bcl2_blocker": ("", "NOT CONFIRMED, and inert: this agent's kill is assumed and swept, so it never enters a "
+                         "closure."),
+    "coarse_radiation": ("poirier2006", "the fraction count behind the kill, one anaesthetic per fraction."),
+    "node_radiation": ("poirier2006", "same plan."),
+    "ocular_radiation": ("poirier2006", "same plan."),
+    "spinal_radiation": ("poirier2006", "same plan."),
+}
+
+
+def where_each_schedule_came_from() -> dict:
+    """How many agents' schedules are confirmed against a paper, and which are not."""
+    from .agents import AGENTS
+    from .sources import SOURCES
+    missing = sorted(k for k in AGENTS if k not in SCHEDULE_PROVENANCE)
+    confirmed, unconfirmed = [], []
+    for key, (src, _what) in sorted(SCHEDULE_PROVENANCE.items()):
+        if src:
+            assert src in SOURCES, "schedule for %s cites unknown source %r" % (key, src)
+            confirmed.append(key)
+        else:
+            unconfirmed.append(key)
+    # Which of the unconfirmed ones can still move a verdict: in a reported programme, or carrying a real kill.
+    from . import closure
+    live = [k for k in unconfirmed if k in REPORTED_PROGRAMME
+            or (k in AGENTS and not AGENTS[k].kill_is_assumed and closure._log_kill(AGENTS[k]) > 0.0)]
+    return {"agents": len(AGENTS), "no_entry_at_all": missing,
+            "confirmed_against_a_paper": confirmed, "not_confirmed": unconfirmed,
+            "not_confirmed_and_still_able_to_move_a_verdict": sorted(live),
+            "two_were_wrong_and_both_flattered_the_programme":
+                {"kit_antibody": "6 cycles over 168 days against a one-dose maximum tolerated dose",
+                 "imatinib": "180 days against a trial that dosed for one to nine weeks"},
+            "why_this_is_not_an_absence_of_demonstration": "A schedule with no source is a NUMBER WITH NO BASIS, "
+                                                           "which is one of the two things this project counts as "
+                                                           "genuinely open. It is not 'undemonstrated in dogs': the "
+                                                           "protocols exist and were simply not read.",
+            "what_the_pattern_looks_like": "Four agents share 6 cycles over 180 or 168 days. A schedule repeated "
+                                           "across unrelated drug classes is a default, not a protocol, and the "
+                                           "firewall cannot see it because `cycles=` and `days=` are exempt from "
+                                           "the no-literals rule on the grounds that they come from a protocol."}

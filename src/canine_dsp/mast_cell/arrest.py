@@ -222,3 +222,52 @@ def split_the_catalogue_by_how_its_depth_was_measured() -> dict:
                        "threatened from that direction. The arrest fault is the live one here, and it runs the "
                        "other way: arrest is credited with nothing rather than over-credited.".format(
                            len(capped), len(rows))}
+
+
+# =====================================================================================================================
+# A DEPTH READ FROM A RESPONSE RATE WHEN THE SAME TRIAL MEASURED CLEARANCE. The anti-KIT antibody's depth comes from
+# its response share and is then cut 5.6x by the outcome calibration, because a response is not a cleared site. But
+# its own trial looked for cells afterwards and reported what it found, and the two disagree in a direction the
+# paper settles without needing any arithmetic.
+# =====================================================================================================================
+
+
+def the_antibody_s_depth_is_a_floor() -> dict:
+    """Why the response-derived figure understates this agent, with the direction fixed and the size unresolvable.
+
+    The sentence that settles it, from London 2017: the primary had no histologic evidence of tumour in 2 of 11
+    dogs "DESPITE THE CONTINUED PRESENCE OF A PALPABLE MASS THROUGHOUT THE STUDY PERIOD". Those dogs contributed
+    NOTHING to the response share -- the mass did not shrink -- and yet no tumour cells were found in it. So this
+    agent's best outcomes occurred in dogs its response rate scores at zero, and a depth derived from that rate is
+    a FLOOR on its true depth rather than an estimate of it.
+
+    WHAT CANNOT BE DONE WITH THE CLEARANCE FIGURES, and the reason is the arm-matching rule. Converting "3 of 4
+    node deposits clear" into logs needs the burden those dogs STARTED from, and they started from gross confirmed
+    deposits while every founder count in this model is read off what remained after a complete excision. Running
+    the Poisson conversion against this model's counts gives -0.151 logs at the primary and +0.622 at the node,
+    and both are artefacts of the wrong denominator: a bigger starting burden means MORE logs were delivered, not
+    fewer. The paper reports no tumour volumes, so the size of the understatement is not recoverable from it.
+    """
+    from . import closure
+    from .agents import AGENTS
+    a = AGENTS["kit_antibody"]
+    return {
+        "depth_the_model_uses": round(closure._log_kill(a), 4),
+        "how_it_was_obtained": "the response share (3 of 6 at the tolerated dose), cut by the outcome calibration",
+        "what_the_same_trial_measured": {
+            "primary clear at histology": "2 of 11, with the mass still palpable in those dogs",
+            "known node deposit clear at histology": "3 of 4"},
+        "direction": "FLOOR. The clearances happened in dogs the response share scores at zero, so the response "
+                     "share cannot be an upper bound on this agent's depth.",
+        "why_the_size_is_not_recoverable": "The clearance was measured in dogs with GROSS disease while every "
+                                           "founder count here is read off what remained after a complete excision. "
+                                           "A larger starting burden means more logs delivered, not fewer, so the "
+                                           "mismatch runs in the agent's favour -- but the paper reports no tumour "
+                                           "volumes, so it cannot be turned into a number from this source.",
+        "what_would_settle_it": "A clearance figure measured in the ADJUVANT setting, after a complete excision, "
+                                "which is the arm this model is built on. Not a new assay of the same kind: the "
+                                "same measurement in the matching arm.",
+        "consequence_for_the_search": "The shortfall in the blood-borne compartment is being computed with this "
+                                      "agent at a floor, so the gap is at most as large as reported and the "
+                                      "search target is an upper bound.",
+    }

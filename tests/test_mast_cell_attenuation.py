@@ -471,3 +471,19 @@ def test_the_innate_arm_is_reported_across_its_whole_range_and_is_open_at_every_
             closure._SCALE_CACHE["innate"] = original
     assert all(w < bar for w in seen), "the body must read OPEN across the whole range, or the verdict is a point"
     assert seen[0] > seen[-1], "a larger comparator must mean a smaller derived depth; if not, the sign is wrong"
+
+
+def test_every_agent_s_schedule_names_the_source_that_states_it_or_says_it_does_not():
+    """The firewall exempts `cycles=` and `days=` from the no-literals rule because "these come from the protocol as
+    published". For two agents that was FALSE -- the antibody ran six cycles against a one-dose maximum tolerated
+    dose, imatinib 180 days against a trial that dosed for one to nine weeks. An exemption whose justification is
+    never checked is a blind spot, so every schedule now either cites the paper or says plainly that it does not."""
+    r = audit.where_each_schedule_came_from()
+    assert r["no_entry_at_all"] == [], r["no_entry_at_all"]
+    # A schedule with no source is a number with no basis, which this project counts as genuinely open -- so the
+    # count is asserted to be VISIBLE, not to be zero. What must not regress is the two that were corrected.
+    assert "kit_antibody" in r["confirmed_against_a_paper"]
+    assert "imatinib" in r["confirmed_against_a_paper"]
+    assert AGENTS["kit_antibody"].cycles == 1.0 and AGENTS["imatinib"].days <= 63.0
+    assert r["not_confirmed_and_still_able_to_move_a_verdict"], \
+        "if this ever empties, the open item is closed and this assertion should be inverted"
