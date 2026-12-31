@@ -75,9 +75,20 @@ class Draw:
     n: int
 
 
-def draw_shared(rng: np.random.Generator, n: int = 20000) -> Draw:
+#: Each stratum's own growth rate. One rate for all five was derived from the FASTEST stratum and
+#: gave every stratum the easiest kill requirement it has, because growth sits in the denominator
+#: of that requirement. See the inputs for the derivation.
+GROWTH_BY_STAGE = {
+    "stage 0": "nh.growth_rate_stage_0", "stage I": "nh.growth_rate_stage_i",
+    "stage II": "nh.growth_rate_stage_ii", "stage IIIA": "nh.growth_rate_stage_iiia",
+    "stage IIIB": "nh.growth_rate_stage_iiib",
+}
+
+
+def draw_shared(rng: np.random.Generator, n: int = 20000,
+                stage: str = "stage IIIB") -> Draw:
     return Draw(
-        growth=LEDGER.get("nh.growth_rate_per_day", "model").draw(rng, n),
+        growth=LEDGER.get(GROWTH_BY_STAGE[stage], "model").draw(rng, n),
         burden_log10=LEDGER.get("nh.residual_burden_log10", "model").draw(rng, n),
         lethal_log10=LEDGER.get("nh.lethal_burden_log10", "model").draw(rng, n),
         immune_capacity_log10=rng.uniform(*IMMUNE_CAPACITY_LOG10, n),

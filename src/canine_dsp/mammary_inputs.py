@@ -562,6 +562,57 @@ LEDGER.add(
           direction="Counted in the cohort this line takes its per-stage outcomes from: "
                     "105 of 433.",
           ),
+    # A GROWTH RATE PER STRATUM. The single rate below it was derived from stage IIIB's median
+    # alone -- the stratum chosen because its plateau is smallest, so its median is least
+    # contaminated by cured dogs -- and then applied to all five. That says a stage I dog's
+    # residual grows as fast as a stage IIIB dog's, which contradicts the SAME COHORT's own
+    # medians: 1,720 days against 163. It also flatters the whole line, because the kill a course
+    # needs goes DOWN as growth goes up (g sits in the denominator of the requirement), so one
+    # rate taken from the fastest stratum gives every stratum the easiest requirement it has.
+    #
+    # Derived identically for each, from that stratum's own fitted exponential component rather
+    # than its raw median, which for stage 0 is contaminated by its 78% plateau: T = ln2 / lambda,
+    # then g = ln(lethal / residual) / T. Same cohort, same formula, five numbers instead of one.
+    Input("nh.growth_rate_stage_0", "net growth rate of the untreated residual tumour in "
+          "stage 0, per day", OCCUPANCY, DERIVED, ("chocteau2019",), "range",
+          (0.00301, 0.01104), about="mammary carcinoma",
+          derivation="g = ln(lethal / residual) / T, with T = ln2 / lambda = 1720 days, the "
+                     "median survival of the dogs this stratum's own fitted curve says the "
+                     "operation did NOT cure (lambda = 0.000403 per day). The ends are the two "
+                     "burden priors: residual 10^9 gives 0.00301 and residual 10^3 gives 0.01104.",
+          ),
+    Input("nh.growth_rate_stage_i", "net growth rate of the untreated residual tumour in "
+          "stage I, per day", OCCUPANCY, DERIVED, ("chocteau2019",), "range",
+          (0.00301, 0.01104), about="mammary carcinoma",
+          derivation="g = ln(lethal / residual) / T, with T = ln2 / lambda = 1720 days, the "
+                     "median survival of the dogs this stratum's own fitted curve says the "
+                     "operation did NOT cure (lambda = 0.000403 per day). The ends are the two "
+                     "burden priors: residual 10^9 gives 0.00301 and residual 10^3 gives 0.01104.",
+          ),
+    Input("nh.growth_rate_stage_ii", "net growth rate of the untreated residual tumour in "
+          "stage II, per day", OCCUPANCY, DERIVED, ("chocteau2019",), "range",
+          (0.00439, 0.01609), about="mammary carcinoma",
+          derivation="g = ln(lethal / residual) / T, with T = ln2 / lambda = 1181 days, the "
+                     "median survival of the dogs this stratum's own fitted curve says the "
+                     "operation did NOT cure (lambda = 0.000587 per day). The ends are the two "
+                     "burden priors: residual 10^9 gives 0.00439 and residual 10^3 gives 0.01609.",
+          ),
+    Input("nh.growth_rate_stage_iiia", "net growth rate of the untreated residual tumour in "
+          "stage IIIA, per day", OCCUPANCY, DERIVED, ("chocteau2019",), "range",
+          (0.01489, 0.05459), about="mammary carcinoma",
+          derivation="g = ln(lethal / residual) / T, with T = ln2 / lambda = 348 days, the "
+                     "median survival of the dogs this stratum's own fitted curve says the "
+                     "operation did NOT cure (lambda = 0.001992 per day). The ends are the two "
+                     "burden priors: residual 10^9 gives 0.01489 and residual 10^3 gives 0.05459.",
+          ),
+    Input("nh.growth_rate_stage_iiib", "net growth rate of the untreated residual tumour in "
+          "stage IIIB, per day", OCCUPANCY, DERIVED, ("chocteau2019",), "range",
+          (0.05176, 0.18979), about="mammary carcinoma",
+          derivation="g = ln(lethal / residual) / T, with T = ln2 / lambda = 100 days, the "
+                     "median survival of the dogs this stratum's own fitted curve says the "
+                     "operation did NOT cure (lambda = 0.006925 per day). The ends are the two "
+                     "burden priors: residual 10^9 gives 0.05176 and residual 10^3 gives 0.18979.",
+          ),
     Input("harm.anaesthetic_death_early_stage", "share of anaesthetic episodes followed by an "
           "anaesthetic-related death within 48 hours, in a dog well enough to be ASA 1-2",
           HARM, MEASURED_OTHER_DOGS, ("brodbelt2008",), "range", (0.0004, 0.0007),

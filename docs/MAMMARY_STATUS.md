@@ -14,13 +14,30 @@ other tumours or from other species is indirect and is labelled as such where it
 
 ---
 
-## Current answer — read this first (2026-12-31, eighth entry)
+## Current answer — read this first (2026-12-31, eleventh entry)
 
 **The line does not close, and the reason is arithmetic, not an absence of data.** A programme
 assembled from the best agents in the catalogue — the operation, a gene-transfer depot left in the
-wound bed, a cytokine vaccine, a COX-2 inhibitor and a kinase inhibitor — needs to kill at **1.33
-times the tumour's growth rate, sustained**, to drive the last cell out. It delivers **0.43**. The
-shortfall is **0.90** — and entry 5 establishes the thing that matters more than its size: **the
+wound bed, a cytokine vaccine, a COX-2 inhibitor and a kinase inhibitor — must kill at a sustained
+multiple of the tumour's growth rate to drive the last cell out. It delivers **0.43**.
+
+**The requirement is per stratum, and the figure this line reported for ten entries was the easiest
+of the five (entry 11).** One growth rate was derived from stage IIIB's 163-day median and applied
+to all five strata, which says a stage I dog's residual grows as fast as a stage IIIB dog's and
+contradicts the same cohort's own 1,720-day median. Derived per stratum the rates span seventeen-fold,
+and because growth sits in the denominator of the requirement, the single fast rate handed every
+stratum the easiest requirement it has:
+
+| stratum | kill needed | delivered | how much stronger the programme must be |
+|---|---|---|---|
+| stage 0 | **4.64** | 0.43 | **10.8×** |
+| stage I | **4.64** | 0.43 | **10.8×** |
+| stage II | 3.50 | 0.43 | 8.1× |
+| stage IIIA | 1.74 | 0.43 | 4.0× |
+| stage IIIB | 1.21 | 0.43 | 2.8× |
+
+In the four strata where an adjuvant programme is actually given, the programme is not three times
+too weak — it is four to eleven times too weak. Entry 5 establishes the thing that matters more than its size: **the
 gap cannot be closed by adding more agents of the kind this catalogue holds.** Every sustained-kill
 rate in it is derived from a survival-time ratio, and the identity κ = 1 − T₀/T puts every such
 rate below 1 however good the trial was, while clearing needs a rate above 1. So this is not a
@@ -666,15 +683,15 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | sites open on every reading | adrenal gland, axillary node, blood, bone, bone marrow, brain substance, distant skin and the fat under it, eye, uveal tract, glands of the other side, heart, intestine, joint lining, kidney, linings of the brain and cord, and their fluid, liver, lung, medial iliac nodes, nodes inside the chest beyond the sternal, operated field, pleural space, popliteal node, remaining glands, same side, skeletal muscle, skin lymph vessels over the chain, spleen, sternal node, superficial inguinal node, urinary bladder, uterus, vagina |
 | toxicity budget | 0.12 of 0.33 on the skin and the wound, passes: True |
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0009 |
-| kill the arithmetic needs | 1.33 times the growth rate, sustained |
+| kill the arithmetic needs | 1.21 times the growth rate, sustained |
 | kill the catalogue delivers | 0.43 |
-| shortfall | 0.90 |
+| shortfall | 0.78 |
 
 What is open, with the code path that would change it:
 
 | what | state | why | which code path would change |
 |---|---|---|---|
-| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.33 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.43. The shortfall is 0.90, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.43. The shortfall is 0.78, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
 | an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
 | a single-agent kill rate for CD47 blockade in a dog | NO RATE IN ANY DOG | The agent is in the catalogue and its target escape is now enumerated (C7), but its only quantified result is a COMBINATION in mice carrying canine lymphoma cells, and the partner is an antibody against CD20, a lineage antigen a mammary carcinoma does not carry. Asserting a single-agent rate would transfer the partner's contribution too. The requirement is reported instead: it would have to add 0.82 on its own, about 1.6 times everything else in the catalogue combined, and the whole-course budget allows it at 0.8 of dose, so about 1.03 at full dose. Not impossible; entirely unmeasured. | mammary_closure.what_the_innate_arm_would_have_to_deliver() would be replaced by a kill_key on mammary_catalogue.agent('cd47_blockade'). |
 | CD47 on the surface of THIS tumour's cells | MEASURED ON THE WRONG CELL | The one canine mammary CD47 measurement is in the circulating MONOCYTES of tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding behind it. The escape is carried as EXPECTED on the conserved mechanism, with its prevalence named as unmeasured rather than assumed. The proxy is a CD47 immunostain of canine mammary carcinoma tissue. | the basis of mammary_escapes.route('C7') would move from EXPECTED to SHOWN IN DOGS, and the agent would gain a prevalence to be scaled by. |
@@ -1302,3 +1319,62 @@ Derive a cure fraction for stages I, II and IIIA from the measured recurrence ra
 mixture fit that fails, and re-run all four tests. Until that is done the three failing tests stand
 on the record as failures with their cause named, which is this line's rule: a fix goes to the input
 that is wrong, with the reason written down, or the failure stands.
+
+## Entry 11 — entry 10's diagnosis was wrong; the faulty input was the growth rate, and the headline requirement was the easiest of the five (2026-12-31)
+
+**Entry 10 blamed the cure fraction and it was wrong.** It said the plateau was zero in three strata
+"because a two-parameter mixture would not fit, and the code then set it to zero." Checked properly,
+**π = 0 is a fit that succeeded.** A pure exponential through stage I's one-year point predicts a
+median of 0.491 against the published 0.500 — those two measurements genuinely admit no plateau, and
+there was no default taken. The reasoning in entry 10 was sound ("the failure of a fit is not
+evidence that the answer is zero") and was applied to a fit that had not failed.
+
+**The faulty input was the growth rate, and it was wrong in a way that flattered everything.** One
+rate, 0.0775/day, was derived from stage IIIB's 163-day median — chosen because its plateau is
+smallest, so its median is least contaminated by cured dogs — and then applied to **all five
+strata**. That says a stage I dog's residual grows as fast as a stage IIIB dog's, which contradicts
+the *same cohort's* own medians: 1,720 days against 163. Derived identically per stratum, from each
+one's own fitted exponential component, the rates span **0.0070 to 0.1208 per day — seventeen-fold.**
+
+**And growth sits in the denominator of the kill requirement, so the single fast rate gave every
+stratum the easiest requirement it has:**
+
+| stratum | kill needed | delivered | shortfall | how much stronger the programme must be |
+|---|---|---|---|---|
+| stage 0 | **4.642** | 0.430 | 4.212 | **10.8×** |
+| stage I | **4.642** | 0.430 | 4.212 | **10.8×** |
+| stage II | 3.498 | 0.430 | 3.068 | 8.1× |
+| stage IIIA | 1.736 | 0.430 | 1.306 | 4.0× |
+| stage IIIB | 1.212 | 0.430 | 0.782 | 2.8× |
+
+The 1.330 this line has reported throughout is stage IIIB's. **It is the most generous of the five,
+and it was being applied to the four strata where an adjuvant programme is actually given.** In
+stage 0 and stage I the programme is not three times too weak, it is nearly eleven times too weak.
+
+**A third kind of arm mismatch, found after stage and adjuvant were fixed: the horizon.** The model
+was predicting a *lifetime state* — is this dog uncured and never cleared — and comparing it with a
+*two-year event*. Every cohort here reports a two-year outcome, and a dog who will recur in year
+four has not recurred in year two. A recurrence is now a detectable deposit by a given day, computed
+at the stratum's own growth rate, which is why the growth rate had to be fixed before this test
+could mean anything. The anchors carry `days` and a mismatch raises.
+
+**That moved two tests and fixed the structural complaint.** Predicted two-year recurrence under
+surgery alone falls from 77.6% to 57.4%, and the treated arm from 77.4% to 46.4%. The fourth test —
+whether the model reproduces the *difference* the trial measured between the arms — **now passes at
+11.0% against a measured 5–30%**, where it had read 0.1%. Entry 9 called that failure structural,
+"the clearing half asks a binary question". Half of that was true and half of it was the horizon:
+once recurrence is a timed event rather than a state, a programme that merely delays detection does
+register.
+
+**Two tests still fail, and the cause is narrowed to one named candidate.** 57.4% against a measured
+17.6–26.3%, and the breakdown by stratum says where it sits: stage 0 21.4%, I 37.4%, II 54.5%, IIIA
+98.7%, IIIB 73.7%. The remaining candidate is the same fault one level further out — **every uncured
+dog is charged a residual burden at every site**, when the measured local and distant recurrences are
+partly disjoint (76 of 350 local against 154 of 350 any progression; 2 of 26 local against 0 of 29
+distant in the treated arm). Which sites are seeded is unmeasured and is being charged at its worst
+value: all of them. That is the next thing to fix, and the two tests stand failing until it is.
+
+**Wording correction carried from the coordinator, and it matters.** The identity κ = 1 − T₀/T is an
+argument about the **evidence type, not about the drugs**. An agent whose published result is a
+survival time is not thereby shown to be useless; it is *unquantifiable for closure*, which is a
+different claim. The record should not read as though delay-reported agents have been ruled out.

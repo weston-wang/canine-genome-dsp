@@ -47,16 +47,16 @@ def _jeffreys(events: int, total: int) -> tuple[float, float]:
 MEASURED = (
     {"result": "local recurrence in the operated field",
      "events": 76, "dogs": 350, "source": "nguyen2018",
-     "stage": None, "operation": "complete excision", "adjuvant": False},
+     "stage": None, "operation": "complete excision", "adjuvant": False, "days": 730},
     {"result": "any progression",
      "events": 154, "dogs": 350, "source": "nguyen2018",
-     "stage": None, "operation": "complete excision", "adjuvant": False},
+     "stage": None, "operation": "complete excision", "adjuvant": False, "days": 730},
     {"result": "local recurrence",
      "events": 2, "dogs": 26, "source": "finocchiaro2018",
-     "stage": None, "operation": "complete excision", "adjuvant": True},
+     "stage": None, "operation": "complete excision", "adjuvant": True, "days": 730},
     {"result": "distant recurrence",
      "events": 0, "dogs": 29, "source": "finocchiaro2018",
-     "stage": None, "operation": "complete excision", "adjuvant": True},
+     "stage": None, "operation": "complete excision", "adjuvant": True, "days": 730},
 )
 
 
@@ -64,7 +64,16 @@ class ArmMismatch(Exception):
     """Raised when a prediction is compared with a measurement from a different arm."""
 
 
-def _check_same_arm(anchor: dict, stage: str | None, adjuvant: bool) -> None:
+def _check_same_arm(anchor: dict, stage: str | None, adjuvant: bool,
+                    days: int | None = None) -> None:
+    """Stage, adjuvant AND HORIZON. The third was found after the first two were fixed: the model
+    was predicting a LIFETIME state (is she uncured and never cleared) and comparing it with a
+    TWO-YEAR event (did she recur by then). Every one of these cohorts reports a two-year outcome,
+    and a dog who will recur in year four has not recurred in year two."""
+    if days is not None and anchor.get("days") not in (None, days):
+        raise ArmMismatch(
+            f"{anchor['result']!r} is measured at {anchor['days']} days and the prediction is at "
+            f"{days}; a lifetime state is not a two-year event")
     if anchor["stage"] is not None and anchor["stage"] != stage:
         raise ArmMismatch(
             f"{anchor['result']!r} is measured in {anchor['stage']!r} and the prediction is for "
@@ -105,7 +114,7 @@ def ranges() -> tuple[dict, ...]:
 
 
 def recurrence_predicted(programme=None, stage: str = "stage 0", site_key: str = "operated field",
-                         n: int = 20000, treated: bool = True) -> dict:
+                         n: int = 20000, treated: bool = True, days: int = 730) -> dict:
     """The share of dogs in whom the model says disease is present and growing at the end.
 
     A dog recurs, in this model's terms, if the operation did not cure her AND the programme does
@@ -114,26 +123,35 @@ def recurrence_predicted(programme=None, stage: str = "stage 0", site_key: str =
     """
     programme = programme or cl.RECORDED
     rng = np.random.default_rng(101)
-    d = mm.draw_shared(rng, n)
+    d = mm.draw_shared(rng, n, stage)
     doses = dict(programme.doses) if treated else {"mastectomy": 1.0}
     import canine_dsp.mammary_toxicity as tox
     p = mm.burden_path(tox.Programme(programme.key, doses), site_key,
                        np.random.default_rng(101), d, (), stage)
     uncured = p["needs clearing at all"]
     cleared = p["lowest ln burden"] <= 0.0
-    recurs = uncured & ~cleared
-    return {"stage": stage, "site": site_key, "treated": treated,
+    # A RECURRENCE IS A DETECTABLE DEPOSIT BY A GIVEN DAY, not a cell that will grow some day.
+    # Time for what is left at the end of the course to reach a deposit anyone would find, at this
+    # stratum's own growth rate -- which is why the growth rate had to be made per stratum before
+    # this test could mean anything.
+    detectable_log10 = 9.0        # about a cubic centimetre; the burden prior's own upper anchor
+    remaining = np.maximum(p["final ln burden"], 0.0)
+    to_detect = (detectable_log10 * np.log(10.0) - remaining) / np.maximum(d.growth, 1e-9)
+    in_time = to_detect <= max(days - p["course days"], 0)
+    recurs = uncured & ~cleared & in_time
+    return {"stage": stage, "site": site_key, "treated": treated, "by day": days,
             "share the operation cured": float(1.0 - uncured.mean()),
             "share the programme clears, among the uncured": float(
                 cleared[uncured].mean()) if uncured.any() else float("nan"),
             "predicted recurrence": float(recurs.mean())}
 
 
-def mixed_recurrence(treated: bool, site_key: str = "operated field", n: int = 8000) -> float:
+def mixed_recurrence(treated: bool, site_key: str = "operated field", n: int = 8000,
+                     days: int = 730) -> float:
     """The prediction mixed over the strata at their own prevalences, to meet a mixed anchor."""
     w = _stage_weights()
-    return sum(v * recurrence_predicted(stage=s, site_key=site_key, n=n,
-                                        treated=treated)["predicted recurrence"]
+    return sum(v * recurrence_predicted(stage=s, site_key=site_key, n=n, treated=treated,
+                                        days=days)["predicted recurrence"]
                for s, v in w.items())
 
 
@@ -148,21 +166,21 @@ def tests(n: int = 8000) -> tuple[dict, ...]:
     by_result = {a["result"]: a for a in MEASURED}
 
     a = by_result["local recurrence in the operated field"]
-    _check_same_arm(a, None, adjuvant=False)
+    _check_same_arm(a, None, False, 730)
     lo, hi = _jeffreys(a["events"], a["dogs"])
     pred = mixed_recurrence(treated=False, n=n)
     out.append({"test": "local recurrence, surgery alone, mixed over the strata",
                 "measured range": (lo, hi), "model says": pred, "inside": lo <= pred <= hi})
 
     a = by_result["local recurrence"]
-    _check_same_arm(a, None, adjuvant=True)
+    _check_same_arm(a, None, True, 730)
     lo, hi = _jeffreys(a["events"], a["dogs"])
     pred = mixed_recurrence(treated=True, n=n)
     out.append({"test": "local recurrence, the treated arm, mixed over the strata",
                 "measured range": (lo, hi), "model says": pred, "inside": lo <= pred <= hi})
 
     # the two halves of the model against each other, which is internal and stage-matched
-    d = mm.draw_shared(np.random.default_rng(7), n)
+    d = mm.draw_shared(np.random.default_rng(7), n, "stage 0")
     p = mm.burden_path(cl.RECORDED, "operated field", np.random.default_rng(7), d, (), "stage 0")
     fitted = float(ns.SURGERY_ALONE["stage 0"].cure_fraction)
     drawn = p["share the operation already cured"]

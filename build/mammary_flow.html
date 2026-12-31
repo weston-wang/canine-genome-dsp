@@ -57,9 +57,9 @@ diagnosis. Every figure on this page is computed by the model and written in by
 <div class="verdict">
 <p><strong>The programme does not clear this cancer, and the reason is arithmetic, not a shortage
 of good drugs.</strong></p>
-<p>Clearing a site needs a sustained kill of <strong>1.33&times;</strong> the tumour's
+<p>Clearing a site needs a sustained kill of <strong>1.21&times;</strong> the tumour's
 growth rate. The whole catalogue, combined and at the highest doses a dog survives, delivers
-<strong>0.43</strong>. The gap is <strong>0.90</strong>, and it cannot be
+<strong>0.43</strong>. The gap is <strong>0.78</strong>, and it cannot be
 closed by adding more agents of the kind this catalogue holds.</p>
 <p>Of 695 route-by-site combinations: <strong>0 closed on the
 arithmetic</strong>, 0 closed only on a trial's own outcome, 695 open either
@@ -72,7 +72,7 @@ way. Open on every reading: <strong>adrenal gland, axillary node, blood, bone, b
 <svg viewBox="0 0 860 330" role="img" aria-label="A kill rate derived from a
  survival-time ratio is mathematically capped below the tumour's growth rate, while clearing a site
  requires a rate above it. The programme's 0.43 sits below the cap; the
- 1.33 it needs sits above it.">
+ 1.21 it needs sits above it.">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
             orient="auto-start-reverse">
@@ -105,13 +105,13 @@ way. Open on every reading: <strong>adrenal gland, axillary node, blood, bone, b
   <rect x="60" y="280" width="150" height="26"
         fill="currentColor" opacity="0.25" stroke="currentColor"/>
   <text x="60" y="322" font-size="12" fill="currentColor">delivered 0.43</text>
-  <rect x="240" y="226" width="150" height="80"
+  <rect x="240" y="233" width="150" height="73"
         fill="#c2410c" opacity="0.30" stroke="#c2410c"/>
-  <text x="240" y="322" font-size="12" fill="currentColor">needed 1.33</text>
-  <line x1="420" y1="226" x2="420" y2="280"
+  <text x="240" y="322" font-size="12" fill="currentColor">needed 1.21</text>
+  <line x1="420" y1="233" x2="420" y2="280"
         stroke="#c2410c" marker-end="url(#a)" marker-start="url(#a)"/>
-  <text x="432" y="257" font-size="12" fill="currentColor">
-    the gap: 0.90, and no number of survival-calibrated agents can cross the dashed line
+  <text x="432" y="261" font-size="12" fill="currentColor">
+    the gap: 0.78, and no number of survival-calibrated agents can cross the dashed line
   </text>
 </svg>
 <figcaption>Almost every treatment effect published in this disease is a survival time. Converting
@@ -166,7 +166,7 @@ than a measured event rate.</p>
 <p><strong>The drug arrives.</strong> Lapatinib was measured at 1.0&ndash;6.5&nbsp;&micro;M inside
 resected brain deposits of the human counterpart disease, against 0.1&ndash;3.0&nbsp;&micro;M needed
 to halve growth of this disease's own cells.</p>
-<p><strong>What fails:</strong> arriving is not killing at 1.33&times; growth.</p>
+<p><strong>What fails:</strong> arriving is not killing at 1.21&times; growth.</p>
 <p><strong>And the figure is a ceiling.</strong> A deposit big enough to resect is one that lights
 up on contrast, and lighting up <em>is</em> the barrier already broken. The dog treated here has a
 microscopic deposit behind an intact barrier.</p>
@@ -240,12 +240,12 @@ states the requirement and sweeps the unknown instead.</p>
 
 <table>
 <tr><th>Question</th><th>Answer</th></tr>
-<tr><td>what it would have to add, on its own</td><td>0.90</td></tr>
+<tr><td>what it would have to add, on its own</td><td>0.78</td></tr>
 <tr><td>most of it the whole-course budget allows</td><td>80% of dose</td></tr>
-<tr><td>so, at full strength</td><td>1.12&times; growth, alone</td></tr>
+<tr><td>so, at full strength</td><td>0.98&times; growth, alone</td></tr>
 <tr><td>share of the stated prior where the site clears <em>without</em> it</td>
     <td>0%</td></tr>
-<tr><td>share where it clears <em>with</em> it</td><td>28%</td></tr>
+<tr><td>share where it clears <em>with</em> it</td><td>39%</td></tr>
 <tr><td>which unknown decides it</td><td><strong>the innate agent's own kill</strong></td></tr>
 </table>
 
@@ -295,10 +295,10 @@ arm it anchors: the stratum, the operation, and whether adjuvant treatment was g
 
 <table>
 <tr><th>test</th><th>what the count supports</th><th>the model says</th><th></th></tr>
-<tr><td>local recurrence, surgery alone, mixed over the strata</td><td>17.6&ndash;26.3%</td><td>77.6%</td><td><strong>FAILS</strong></td></tr>
-<tr><td>local recurrence, the treated arm, mixed over the strata</td><td>1.6&ndash;22.5%</td><td>77.4%</td><td><strong>FAILS</strong></td></tr>
+<tr><td>local recurrence, surgery alone, mixed over the strata</td><td>17.6&ndash;26.3%</td><td>57.4%</td><td><strong>FAILS</strong></td></tr>
+<tr><td>local recurrence, the treated arm, mixed over the strata</td><td>1.6&ndash;22.5%</td><td>46.4%</td><td><strong>FAILS</strong></td></tr>
 <tr><td>the clearing half and the survival half agree on who the operation cured</td><td>76.1&ndash;80.1%</td><td>78.2%</td><td>passes</td></tr>
-<tr><td>the model reproduces the DIFFERENCE the trial measured between the arms</td><td>5.0&ndash;30.0%</td><td>0.1%</td><td><strong>FAILS</strong></td></tr>
+<tr><td>the model reproduces the DIFFERENCE the trial measured between the arms</td><td>5.0&ndash;30.0%</td><td>11.0%</td><td>passes</td></tr>
 </table>
 
 <p><strong>Three of the four fail, and they are left failing with their cause named.</strong> The
@@ -339,7 +339,7 @@ proxy to search next rather than a conclusion.</li>
 </ul>
 
 <footer>
-<p>139 graded inputs across 87 published sources, none assumed; each sampled at
+<p>144 graded inputs across 87 published sources, none assumed; each sampled at
 its grade, with a test proving the grade changes an output rather than decorating it. The dated
 ledger with the reasoning and the citations is <code>docs/MAMMARY_STATUS.md</code>; the
 plain-language report is <code>docs/MAMMARY_DURABLE_RESPONSE.md</code>. Branch

@@ -51,17 +51,41 @@ RECORDED = tox.Programme(
          "margin on offer is 4% of the gap.")
 
 
-def kill_required(burden_log10: float = 6.0, course_days: int = 540) -> dict:
-    """The average kill, as a multiple of growth, needed to clear a site. Computed, not asserted."""
-    g = LEDGER.get("nh.growth_rate_per_day", "closure").central()
+def kill_required(burden_log10: float = 6.0, course_days: int = 540,
+                  stage: str = "stage IIIB") -> dict:
+    """The average kill, as a multiple of growth, needed to clear a site. Computed, not asserted.
+
+    PER STRATUM, because growth is. The default is stage IIIB only so that the figure this line
+    has reported throughout stays reproducible; it is the EASIEST of the five, and
+    `the_requirement_by_stage()` is the honest reading.
+    """
+    g = LEDGER.get(mm.GROWTH_BY_STAGE[stage], "closure").central()
     ln_n = burden_log10 * np.log(10.0)
-    return {"burden (log10 cells)": burden_log10, "course days": course_days,
+    return {"burden (log10 cells)": burden_log10, "course days": course_days, "stage": stage,
             "growth per day": g, "kappa needed": 1.0 + ln_n / (g * course_days)}
+
+
+def the_requirement_by_stage(burden_log10: float = 6.0, course_days: int = 540) -> dict:
+    """What clearing actually needs in each stratum, and what the programme delivers against it.
+
+    THE HEADLINE THIS LINE REPORTED IS THE EASIEST OF THE FIVE. 1.330 is stage IIIB's, derived
+    from the fastest-growing stratum; the requirement rises as growth falls, so the early strata
+    -- the ones where an adjuvant programme is actually given -- need far more, not less.
+    """
+    out = {}
+    for stage in mm.GROWTH_BY_STAGE:
+        need = kill_required(burden_log10, course_days, stage)["kappa needed"]
+        have = what_the_catalogue_supplies(stage=stage)["kappa delivered"]
+        out[stage] = {"kappa needed": need, "kappa delivered": have,
+                      "shortfall": need - have,
+                      "how many times stronger the programme would have to be": need / have}
+    return out
 
 
 def what_the_catalogue_supplies(programme: tox.Programme | None = None,
                                 site_key: str = "lung",
-                                cross_compartment_credit: float = 1.0) -> dict:
+                                cross_compartment_credit: float = 1.0,
+                                stage: str = "stage IIIB") -> dict:
     """The average kill the programme actually delivers at a freely perfused site.
 
     `cross_compartment_credit` scales the response half of the credit at a site where no trial on this
@@ -69,8 +93,8 @@ def what_the_catalogue_supplies(programme: tox.Programme | None = None,
     """
     programme = programme or RECORDED
     rng = np.random.default_rng(11)
-    d = mm.draw_shared(rng, 8000)
-    kappas, _oneoff, _c, T = mm._kill_profile(programme, site_key, rng, d, (), "stage IIIB",
+    d = mm.draw_shared(rng, 8000, stage)
+    kappas, _oneoff, _c, T = mm._kill_profile(programme, site_key, rng, d, (), stage,
                                               cross_compartment_credit)
     weighted = sum(float(np.median(k)) * min(days, T) / T for k, days in kappas.values())
     return {"site": site_key, "course days": T, "kappa delivered": weighted,

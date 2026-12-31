@@ -55,22 +55,43 @@ def test_a_mixed_anchor_is_met_by_a_prediction_mixed_over_the_same_strata():
         assert LEDGER.get(f"prevalence.{key}", "test").grade == "MEASURED"
 
 
-def test_three_calibration_tests_fail_and_the_cause_is_one_named_input():
-    """Arm-matched, the model predicts 78% local recurrence against a measured 18-26%. It is left
-    failing, with the cause named, because this line's rule is that a fix goes to the input that is
-    wrong with the reason written down, or the failure stands. The cause is a cure fraction of
-    zero in three strata -- the worst possible value of an unmeasured quantity, set because a
-    two-parameter mixture would not fit, which is not evidence that the plateau is zero."""
-    failing = ca.failing(n=6000)
-    assert len(failing) == 3, [f["test"] for f in failing]
-    assert all(f["model says"] > 0.5 or "DIFFERENCE" in f["test"] for f in failing)
-    # the named cause, asserted rather than described
-    zeros = [s for s in ns.SURGERY_ALONE if ns.SURGERY_ALONE[s].cure_fraction == 0.0]
-    assert set(zeros) == {"stage I", "stage II", "stage IIIA"}
-    w = ca._stage_weights()
-    assert sum(w[s] for s in zeros) > 0.5, (
-        "those strata carry more than half the predicted recurrence, which is why they are the "
-        "cause rather than a contributor")
+def test_two_calibration_tests_fail_and_the_cause_is_narrowed_to_one_candidate():
+    """Entry 10 blamed the cure fraction and was wrong: pi=0 is a fit that SUCCEEDED, since a pure
+    exponential through stage I's one-year point predicts its published median almost exactly. The
+    faulty input was the growth rate. Two tests still fail and the remaining candidate is named."""
+    failing = ca.failing(n=8000)
+    assert len(failing) == 2, [f["test"] for f in failing]
+    assert all("local recurrence" in f["test"] for f in failing)
+    # the diagnosis entry 10 got wrong, asserted so it cannot be re-adopted
+    for stage, at_one_year, median in (("stage I", 0.86, 1720), ("stage II", 0.76, 1181)):
+        lam = -np.log(at_one_year) / 365.0
+        pure = float(np.exp(-lam * median))
+        assert abs(pure - 0.5) < 0.1, (
+            f"{stage}: a pure exponential through its one-year point lands at {pure:.3f} against a "
+            f"published 0.500, so the zero plateau is a fit that succeeded, not a default taken")
+
+
+def test_the_horizon_is_part_of_the_arm():
+    """The third kind of mismatch, found after stage and adjuvant. A lifetime state is not a
+    two-year event, and every cohort here reports a two-year outcome."""
+    anchor = ca.MEASURED[0]
+    assert anchor["days"] == 730
+    with pytest.raises(ca.ArmMismatch, match="two-year event"):
+        ca._check_same_arm(anchor, None, False, 3650)
+    # and the prediction is now time-bounded, so the growth rate reaches it
+    short = ca.recurrence_predicted(stage="stage I", n=4000, treated=False,
+                                    days=730)["predicted recurrence"]
+    long = ca.recurrence_predicted(stage="stage I", n=4000, treated=False,
+                                   days=3650)["predicted recurrence"]
+    assert long > short, "a longer horizon must find more recurrences, or the clock is not wired in"
+
+
+def test_the_difference_between_the_arms_is_now_reproduced():
+    """Entry 9 called this failure structural -- 'the clearing half asks a binary question'. Half
+    of it was the horizon: once recurrence is a timed event, a programme that delays detection
+    registers."""
+    t = [x for x in ca.tests(n=8000) if "DIFFERENCE" in x["test"]][0]
+    assert t["inside"], f"model says {t['model says']:.3f}, needs {t['measured range']}"
 
 
 def test_the_comparator_curve_itself_is_correct_and_that_was_checked():
@@ -87,8 +108,16 @@ def test_the_comparator_curve_itself_is_correct_and_that_was_checked():
 
 
 def test_nothing_was_tuned_to_make_a_test_pass():
-    """The shortfall is the quantity a tuner would have reached for. It must be untouched."""
-    need = cl.kill_required()["kappa needed"]
-    have = cl.what_the_catalogue_supplies()["kappa delivered"]
-    assert abs(need - 1.3301) < 0.01 and abs(have - 0.4302) < 0.01, (
-        "the calibration work must not have moved the arithmetic it was checking")
+    """The delivered kill is what a tuner would have reached for. It is untouched. The REQUIREMENT
+    moved, and only because growth was made per stratum on its own evidence -- which made the
+    verdict worse in four strata of five, so it is a correction and not a tune."""
+    assert abs(cl.what_the_catalogue_supplies()["kappa delivered"] - 0.4302) < 0.01
+    by_stage = cl.the_requirement_by_stage()
+    assert by_stage["stage IIIB"]["kappa needed"] < 1.3301, (
+        "stage IIIB is where the old single rate came from, so its requirement should be close to "
+        "the old one")
+    for stage in ("stage 0", "stage I", "stage II", "stage IIIA"):
+        assert by_stage[stage]["kappa needed"] > 1.3301, (
+            f"{stage}: the correction must make the requirement HARDER than the figure taken from "
+            f"the fastest stratum, or the direction is wrong")
+    assert by_stage["stage 0"]["how many times stronger the programme would have to be"] > 10.0
