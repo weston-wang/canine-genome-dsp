@@ -3218,3 +3218,42 @@ monitoring, so it spends no marrow at all.
 organ precisely because every systemic agent concentrates there. The coupling costs budget, not
 reach, which is exactly why scoring the two side by side hid it: **each gate passed on its own
 terms.**
+
+## The uncited-figure sweep (2026-12-31)
+
+Run after another line found a measured potency it had been carrying for which PubMed returns nothing
+at all. This line's own field census had already noted that the **free-prose fields have never been
+audited against anything**, so this is the same hole from the other direction: not "does the PMID
+resolve" but "does this figure have a PMID at all".
+
+Method: every string literal over 60 characters in all 41 `hsa_*` modules, filtered to those carrying
+a quantity attached to measurement vocabulary, then filtered again to those with no PMID, DOI or PMC
+within 45 lines. **420 prose strings carry a quantity; 196 survived the measurement filter with no
+citation nearby.** Each was read.
+
+**Result: no figure on this line is carried as a measurement with no citation anywhere.** The 196 are
+almost all model *outputs* — margins, grid values, swept shares — which legitimately have no citation
+because they are computed, plus prose using the words "measured" or "trial" without quoting a figure.
+Two candidates looked real and both resolved at their primary source: the liquid-biopsy sensitivity
+(0.854, 95% CI 0.784–0.909, 1,100 dogs analysed) is cited in `hsa_open_route_closure.CANDID_SCREENING`
+(PMID 35471999), and the rupture-presentation share in `hsa_open_item_closures` (PMID 40334697).
+
+**One real defect, and it is an attribution.** `hsa_condition_closure` attached the name "Ruffoni
+2025" to PMID 36322487, which is **Schick & Grimes 2022**. The number beside it (1,150 dogs) is that
+paper's and is correct; the name is not. Ruffoni 2025 is a different and real paper (PMID 40334697,
+345 dogs, 56.2%) cited correctly elsewhere in the same package, so two sources had been merged into
+one in this module alone.
+
+**And this is the generalisable part: `docs/SPLEEN_STATUS.md` already recorded this exact correction
+on 2026-10-31** — "PMID 36322487 is Schick 2022 (was 'Ruffoni 2025'). Numbers unchanged." — and it was
+applied to the prose and never to the code. **A correction written in a status document is not a
+correction applied**, the same shape as the lesson that writing a guard is not running a guard: the
+record can be right while the artefact it describes is wrong, and an audit that reads the record will
+pass. There is now a test that fails if any module names Ruffoni beside that PMID.
+
+The two cohorts also **disagree** on the share, which had been hidden by their having been one
+source: the 1,150-dog review implies 63.7% (73.0% malignant × 87.3% of malignancies) against the
+345-dog prospective cohort's 56.2%. Both are used as *ceilings* on the post-remission rupture hazard,
+so the lower is the tighter bound; 0.562 is kept as the conservative choice and the disagreement is
+now written down. **Not load-bearing:** C7 closes on the breaking point (26–73% against a swept
+plausible range of 2–10%), not on this ceiling, so correcting the attribution moves no number.

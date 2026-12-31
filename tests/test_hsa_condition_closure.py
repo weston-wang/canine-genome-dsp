@@ -234,7 +234,10 @@ def test_a_met_condition_does_not_promote_a_route_site_cell():
     d = cc.WHY_A_CELL_STAYS_PARTIAL_WHILE_C8_IS_MET
     # the states this test is about really do coexist
     conj = dc.conjunction()
-    assert len(conj["partially_closed_cells"]) == 2   # CNS, and heart since 2026-12-30
+    # 2 until 2026-12-31, when enumerating the sites this disease actually occupies added muscle
+    # (route 5 bleeds there too, on one case) and bone (route 16, the skeletal event). The test's
+    # point is unchanged: a MET condition must not promote a cell.
+    assert len(conj["partially_closed_cells"]) == 4
     # CORRECTED 2026-12-31. This asked the superseded module for its failing conditions
     # without acknowledging that it is superseded, so once the live ledger gained three
     # NOT MET conditions on 2026-12-30 the StaleLedger guard fired -- which is the guard

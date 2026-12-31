@@ -67,3 +67,21 @@ def test_the_repair_is_named_but_not_made_silently():
     r = ca.MORTALITY_BOUND_IS_NEVER_PUT_AGAINST_ITS_CAP
     assert r["is_this_an_open_gap"].startswith("NO")
     assert "NOT done silently" in r["the_right_repair"]
+
+
+def test_no_module_attributes_the_systematic_review_to_the_wrong_author():
+    """A correction recorded in a status document is not a correction applied."""
+    import pathlib
+    for f in pathlib.Path("src/canine_dsp").glob("hsa_*.py"):
+        text = f.read_text()
+        for line in text.split("\n"):
+            if "36322487" in line and "Ruffoni" in line:
+                assert "Schick" in line, f"{f.name}: {line.strip()[:90]}"
+
+
+def test_the_uncited_figure_sweep_is_recorded_with_its_one_defect():
+    from canine_dsp import hsa_citation_audit as ca
+    r = ca.UNCITED_FIGURE_SWEEP
+    assert r["result"].startswith("NO FIGURE ON THIS LINE IS CARRIED AS A MEASUREMENT")
+    assert "40334697" in r["the_one_real_defect_and_it_is_an_attribution"]
+    assert r["load_bearing"].startswith("no")

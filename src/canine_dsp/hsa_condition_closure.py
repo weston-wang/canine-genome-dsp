@@ -110,7 +110,12 @@ C6_IMMUNITY_HALF_LIFE = ConditionClosure(
 # C7 -- the post-remission rupture hazard must be bounded.
 #
 # No cohort measures it. Searches for a post-splenectomy haemorrhage rate return studies of how dogs
-# PRESENT (Ruffoni 2025; the double-two-thirds systematic review, PMID 36322487, 1,150 dogs) or
+# PRESENT (Schick & Grimes 2022, the double-two-thirds systematic review, PMID 36322487,
+# 1,150 dogs, 73.0% malignant of which 87.3% this tumour, i.e. 63.7% overall. ATTRIBUTION
+# CORRECTED 2026-12-31: this line read "Ruffoni 2025" against that PMID. docs/SPLEEN_STATUS.md
+# recorded that very correction on 2026-10-31 and it was never applied to the code. Ruffoni 2025
+# is a DIFFERENT and real paper, PMID 40334697, 345 dogs, 56.2%, cited correctly in
+# hsa_open_item_closures) or
 # studies in cats. So this closes by bounding, not by measurement -- which is what the condition
 # asks for: "must be BOUNDED", not "must be measured".
 # =================================================================================================
@@ -124,7 +129,12 @@ CANDID_SENSITIVITY = (0.784, 0.909)
 TUMOUR_CONTROL_VARIANTS = (0.888, 0.992)
 FAILURE_THRESHOLD = 0.50
 HORIZON_YEARS = 10.0
-RUFFONI_PRESENTING_WITH_RUPTURE = 0.562  # lifetime, spleen intact -- a ceiling, not an annual rate
+# Ruffoni et al. 2025, JAVMA 263(8):985-990, PMID 40334697: prospective, nationwide, 345 dogs with
+# spontaneous haemoperitoneum from a ruptured splenic tumour, 56.2% this tumour. Lifetime, spleen
+# intact -- a ceiling, not an annual rate. The two cohorts disagree on the share (56.2% here
+# against 63.7% implied by the 1,150-dog review above); both are ceilings, so the LOWER is the
+# tighter bound and 0.562 is kept as the conservative choice.
+RUFFONI_PRESENTING_WITH_RUPTURE = 0.562
 
 
 def breaking_point_hazard(tumour_control: float, sensitivity: float,
@@ -161,7 +171,7 @@ def c7_bound() -> dict:
         "best_case_breaking_point": highest,
         "swept_range": SWEPT_HAZARD_RANGE,
         "margin_over_top_of_swept_range": lowest / SWEPT_HAZARD_RANGE[1],
-        "the_ceiling_from_real_data": "Ruffoni 2025 (345 dogs) finds 56.2% of ruptured splenic "
+        "the_ceiling_from_real_data": "Ruffoni 2025 (PMID 40334697, 345 dogs) finds 56.2% of ruptured splenic "
             "masses are hemangiosarcoma, i.e. rupture is how the MAJORITY of these tumours present "
             "-- but that is a lifetime event with the primary intact, not an annual hazard in a dog "
             "whose spleen has been removed. A dog in remission has no spleen to rupture; the only "

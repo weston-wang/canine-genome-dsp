@@ -270,3 +270,47 @@ def findings() -> dict:
                            "at about 9% of allowed dose, and one comparison is named as absent "
                            "without being wired in.",
     }
+
+
+# =================================================================================================
+# THE UNCITED-FIGURE SWEEP (2026-12-31). Run after another line found a measured potency it had been
+# carrying for which PubMed returns nothing at all. This line's own field census had already noted
+# that the FREE-PROSE fields have never been audited against anything, so this is the same hole from
+# the other direction: not "does the PMID resolve" but "does this figure have a PMID at all".
+# =================================================================================================
+
+UNCITED_FIGURE_SWEEP = {
+    "method": "every string literal over 60 characters in all 41 hsa_* modules, filtered to those "
+              "carrying a quantity attached to measurement vocabulary (n of N dogs or patients, "
+              "median survival, IC50, Cmax, a trial), then filtered again to those with no PMID, "
+              "DOI or PMC within 45 lines. 420 prose strings carry a quantity; 196 survived the "
+              "measurement filter with no citation nearby. Each of those was read.",
+    "result": "NO FIGURE ON THIS LINE IS CARRIED AS A MEASUREMENT WITH NO CITATION ANYWHERE. The "
+              "196 are almost all model OUTPUTS -- margins, grid values, swept shares -- which "
+              "legitimately have no citation because they are computed, plus prose using the words "
+              "'measured' or 'trial' without quoting a figure. Two candidates looked real and both "
+              "resolved: the liquid-biopsy sensitivity (0.854, 95% CI 0.784-0.909, 1,100 dogs "
+              "analysed) is cited at its primary source in hsa_open_route_closure.CANDID_SCREENING "
+              "(PMID 35471999), and the rupture-presentation share is cited in "
+              "hsa_open_item_closures (PMID 40334697).",
+    "the_one_real_defect_and_it_is_an_attribution": "hsa_condition_closure line 113 attached the "
+        "name 'Ruffoni 2025' to PMID 36322487, which is Schick & Grimes 2022. The number beside it "
+        "(1,150 dogs) is that paper's and is correct; the NAME is not. Ruffoni 2025 is a different "
+        "and real paper (PMID 40334697, 345 dogs, 56.2%) cited correctly elsewhere in the same "
+        "package, so the two had been merged into one source in this module alone.",
+    "and_this_is_the_generalisable_part": "docs/SPLEEN_STATUS.md ALREADY RECORDED THIS EXACT "
+        "CORRECTION on 2026-10-31 -- 'PMID 36322487 is Schick 2022 (was Ruffoni 2025). Numbers "
+        "unchanged.' -- and it was applied to the prose and never to the code. A correction written "
+        "in a status document is not a correction applied. Same shape as the lesson that writing a "
+        "guard is not running a guard: the record can be right while the artefact it describes is "
+        "wrong, and an audit that reads the record will pass.",
+    "the_two_cohorts_disagree_and_the_conservative_one_is_kept": "the 1,150-dog review implies "
+        "63.7% of ruptured splenic masses are this tumour (73.0% malignant x 87.3% of malignancies) "
+        "against the 345-dog prospective cohort's 56.2%. Both are used as CEILINGS on the "
+        "post-remission rupture hazard, so the LOWER is the tighter bound; 0.562 is kept, which is "
+        "the conservative choice, and the disagreement is now written down rather than hidden by "
+        "the two having been one source.",
+    "load_bearing": "no. The condition it serves (C7) closes on the BREAKING POINT -- the hazard at "
+        "which ten-year durability fails, 26-73% against a swept plausible range of 2-10% -- not on "
+        "this ceiling. Correcting the attribution moves no number.",
+}
