@@ -94,7 +94,18 @@ MACHINERY: tuple[tuple[str, str, str], ...] = (
     ("citation-subject check: the paper cited is about the thing claimed", ADAPTED,
      "run by hand this pass and recorded in docs/BONE_STATUS.md. It is not a committed test "
      "because it reads the abstracts, which are not this project's to republish"),
-    ("sourced kill rates, growth rate and access figures", NOT_YET, "no rate is typed anywhere"),
+    ("sourced kill rates, growth rate and access figures", ADAPTED,
+     "bone.gates for the growth rate and bone.kill for the effects: eleven agents with an effect "
+     "derived from a published outcome, three with a cleared readout, six held as a response "
+     "ceiling only. No rate is typed anywhere and no source string is retyped either -- each row "
+     "reads its source from the candidate entry, after nine of fifteen PubMed IDs typed from "
+     "memory in the first draft turned out wrong. Access figures are still NOT YET: the reach "
+     "table is empty by design"),
+    ("a response rate may not stand as a kill; a delay may not stand as a cure; an agent may not "
+     "be credited where its endpoint never looked", NEW,
+     "bone.kill, three guards that raise. The first two came from sibling lines that had each "
+     "reversed a result on them; the third is the compartment rule, and bone.kill.credit() is "
+     "what the scoring will have to call"),
     ("whole-course harm limit as a hard gate, loads derived from trial event counts", NOT_YET,
      "the organs are declared; no load is typed"),
     ("treatment mortality per episode, and net survival over the whole curve against standard "

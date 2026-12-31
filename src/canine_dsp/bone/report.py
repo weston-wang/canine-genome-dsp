@@ -348,6 +348,102 @@ def access_arguments() -> str:
     return head + _table(("Row", "The two arguments under its name", "How it is resolved"), rows)
 
 
+def how_deeply_each_treatment_kills() -> str:
+    from . import kill as ki
+
+    b = ki.both_readings()
+    out = ["Every figure here is DERIVED from a published outcome and this line's own growth "
+           "rate, by arithmetic stated in the module. Nothing is typed in as a kill rate. No "
+           "source is retyped either: each row reads its source from the catalogue entry, "
+           "because the first draft of that table retyped fifteen PubMed IDs from memory and "
+           "nine were wrong -- wrong author, wrong trial, in one case a different drug's paper "
+           "-- while every number beside them was right.\n"]
+    out.append("**A measured delay can be read two ways, and over ten years they diverge by "
+               "almost everything.** The proportional reading says the treatment lowers the "
+               "growth rate while it runs, so a longer horizon buys proportionally more. The "
+               "delay reading says it removes a fixed number of doublings once and the tumour "
+               "then grows as before, so the whole benefit is the days measured, whatever the "
+               "horizon. " + b["the_divergence"] + " No verdict on this line may rest on the "
+               "proportional reading alone.\n")
+    seen = [r["agent"] for r in b["agents"]]
+    rows = []
+    for r in b["agents"]:
+        # Two rows can be the same agent asked a different question, so the arms go in the name
+        # where that happens rather than leaving two identical-looking rows.
+        name = r["agent"] if seen.count(r["agent"]) == 1 else f"{r['agent']} -- {r['arms']}"
+        rows.append((name, f"{r['share_of_growth']:+.0%}", f"{r['proportional_per_day']:+.4f}",
+                     f"{r['one_off_log10_kill']:+.2f}", f"{r['days_bought']:+.0f}",
+                     str(r["dogs"]), r["comparator"]))
+    out.append(_table(("Treatment", "Share of the growth rate", "Proportional, per day",
+                       "Delay reading, log10 cells once", "Days bought", "Dogs", "Compared with"),
+                      rows))
+    out.append(f"**Not one agent on record reaches the growth rate.** The strongest is "
+               f"{max(r['share_of_growth'] for r in b['agents']):.0%} of it. That is the central "
+               "quantitative fact of this line and it falls out of measured medians: every "
+               "treatment that has been tried in this disease slows the tumour and none of them, "
+               "alone, shrinks it. A programme therefore has to add effects, and the table above "
+               "contains the measurement that says adding is not safe to assume.\n")
+    big = ki.kills_bigger_than_the_dog()
+    if big["rows_above_the_lowest_lethal_burden"]:
+        out.append("**One row fails an impossibility check.** The gates put the burden that "
+                   f"kills at {big['lethal_burden_log10'][0]:.0f} to "
+                   f"{big['lethal_burden_log10'][1]:.0f} log10 cells. "
+                   + "; ".join(f"{r['agent']} implies a one-off kill of "
+                               f"{r['one_off_log10_kill']:.2f} logs"
+                               for r in big["rows_above_the_lowest_lethal_burden"])
+                   + ", which is more cells than the dog ever had, so "
+                   + big["what_it_means"] + "\n")
+    out.append("**Three readouts count dogs free of disease rather than dogs alive**, and for a "
+               "ten-year question they are the only rows that speak to it:\n")
+    out.append(_table(("Treatment", "Share of dogs with no measurable disease", "Dogs", "What was "
+                       "measured"),
+                      [(a_, f"{sh:.0%}", str(n), why) for a_, sh, n, why in ki.CLEARED_SOURCES]))
+    rc = ki.response_ceilings()
+    out.append("**Six agents have only a shrinkage to show.** A response is not a kill and not a "
+               "cleared site; it is a CEILING on the share of dogs a programme built on that "
+               "agent could clear, and the realised share is swept from nothing up to it. "
+               + rc["what_it_is_not"] + "\n")
+    rows = []
+    for r in rc["agents"]:
+        sweep = ki.cleared_share_sweep(r["agent"])
+        rows.append((r["agent"], f"{r['ceiling_on_the_share_cleared']:.0%}",
+                     f"{r['ceiling_95'][0]:.0%} to {r['ceiling_95'][1]:.0%}",
+                     f"{sweep['median_share_cleared']:.0%}", str(r["dogs"])))
+    out.append(_table(("Treatment", "Ceiling on the share cleared", "95% interval on the ceiling",
+                       "Swept share, median", "Dogs"), rows))
+    both = ki.at_both_credits()
+    out.append("**Where a distant effect may be credited, and how much of it.** A sibling line "
+               "found this quantity inherited as an assumption and load-bearing: halving the "
+               "credit it gave distant sites took its verdict from 344 cells closed and 30 open "
+               "to 166 and 208, with every distant site falling to zero. The diagnosis worth "
+               "keeping is that distant credit has two halves which were treated alike -- "
+               "whether the drug GETS there, which is measured, and whether a cell there DIES as "
+               "readily, which is not.\n")
+    out.append("On this line the direction is reversed, and it is worth saying plainly because "
+               "copying the other line's fix would get it backwards. In this disease the limb "
+               "comes off in both arms of almost every trial, so a survival ratio measured after "
+               "amputation is a measurement of the DISTANT disease: there is no primary left for "
+               "it to be about. Nine of the twelve rows above are therefore barred from speaking "
+               "for a limb that is still there, which is exactly what a limb-sparing programme "
+               "leaves in place. And because the great majority of measured spread is in the "
+               "lung, the lung is the site that carries the measurement; every other distant "
+               "site is credited by inference, swept between "
+               f"{both['distant_credit'][0]:.0%} and {both['distant_credit'][1]:.0%} and graded a "
+               f"{both['grade']}. The low end is a half rather than something closer to one "
+               "because this line's own catalogue holds a measurement against the inference: "
+               "under cisplatin more dogs were lost to deposits in bone than in lung, so the "
+               "drug that holds the lung does not hold bone to the same degree.\n")
+    out.append(_table(("Treatment", "At the lung, per day", "Elsewhere at half credit",
+                       "Elsewhere at whole credit"),
+                      [(r["agent"], f"{r['at_the_lung']:+.4f}",
+                        f"{r['elsewhere_half_credit']:+.4f}",
+                        f"{r['elsewhere_whole_credit']:+.4f}") for r in both["agents"]]))
+    out.append("**What this table cannot say**, stated here because each one has been assumed "
+               "somewhere before:\n")
+    out.append("\n".join(f"- {s}" for s in ki.what_the_table_cannot_say()) + "\n")
+    return "\n".join(out)
+
+
 def the_gates() -> str:
     from . import gates as ga
 
@@ -478,6 +574,7 @@ def _bodies() -> dict[str, str]:
         "coupled-organs": coupled_organs(),
         "access-arguments": access_arguments(),
         "the-gates": the_gates(),
+        "how-deeply-each-treatment-kills": how_deeply_each_treatment_kills(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),

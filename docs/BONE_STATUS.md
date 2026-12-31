@@ -12,12 +12,25 @@ from PubMed unless a line says otherwise.
 
 ## Current answer: read this first
 
+No pull request exists for this branch, on purpose: the line branches stay independent of `main`
+by a standing decision (pull requests 3, 4 and 5 were closed unmerged for that reason), so the
+absence of one here is not an oversight.
+
 **As of 2026-12-31.** The case is fixed, every site and every escape is enumerated and written
 out cell by cell, the three gates every verdict will be measured against are fixed, and no
 treatment has been scored. Nothing below is a verdict on a treatment. The closing work, meaning
 the combination that closes each cell and that the dog survives, is the next entry.
 
-Two things were added after the first enumeration. **The gates came first, on purpose**, because
+**The first number that bears on the ten-year question is now computed, and it is not
+encouraging.** Not one treatment on record in this disease reaches this tumour's growth rate. The
+strongest single agent is 65% of it, standard chemotherapy is 52%, and the figures are derived
+from measured medians rather than assumed. Every treatment that has been tried slows this tumour;
+none of them, alone, shrinks it. So a programme has to add effects, and the same table holds the
+measurement that says adding is not safe to assume: a second cytotoxic made the result worse, not
+better. That is the problem the closing work has to solve, stated in the units it will be solved
+in.
+
+Three things were added after the first enumeration. **The gates came first, on purpose**, because
 a gate written after the programme can be tuned to admit it: how fast this disease grows (derived
 from its own measured intervals, 0.085 per day, a doubling every eight days), what is paid on day
 zero (per anaesthetic episode, compounded, not averaged over a cohort), and what standard care
@@ -25,7 +38,11 @@ already achieves (the whole survival curve, on which ten years is effectively ze
 fifth enumeration pass** asked of each way of killing a cell not whether the ledger holds any
 route against it, but whether it holds one that beats it with the target fully displayed. It
 found three that nothing in the ledger covered, and one of them was named in the text of the
-table that was supposed to audit it.
+table that was supposed to audit it. Then **the kill rates were derived**, each from a published
+outcome by arithmetic written in the open, with four conversions the module refuses to make
+silently: a response rate may not stand as a kill, a delay may not stand as a cure, an agent may
+not be credited in a compartment its own endpoint never looked at, and a distantly-measured effect
+may not be credited away from the lung at full strength.
 
 The branch was cut from the Spleen line for its method, which also brought that line's whole
 disease analysis along as files. That is off the branch: 103 files, listed with a reason each
@@ -78,10 +95,6 @@ Three things in the enumeration that a reader might not expect:
 
 What could not be read is listed at the end of the entry. The one that matters is the per-dog
 site table of the 83-dog necropsy series.
-
-No pull request exists for this branch, on purpose. The line branches stay independent of `main`
-by a standing decision (pull requests 3, 4 and 5 were closed unmerged for that reason), so the
-absence of one here is not an oversight.
 
 ---
 
@@ -163,9 +176,9 @@ cohort. They are not the donor's, and they are not inherited here either. They a
 re-read at origin, like any other.
 
 <!-- inheritance:begin -->
-Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 7 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
+Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 8 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
 
-14 ported, 7 adapted, 2 new on this line, 8 not yet: belongs to the closing work, 1 not applicable yet.
+14 ported, 8 adapted, 3 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
 
 | Component of the reference method | Status here | Where it lives, or why it waits |
 | --- | --- | --- |
@@ -191,7 +204,8 @@ Branched from `project/spleen at commit e2f49a1`. Numbers carried from another l
 | current answer at the top of an append-only record | ported | docs/BONE_STATUS.md |
 | tables generated from code, with the generator committed | ported | bone.report and tools/bone_status.py; a test fails when the document is stale |
 | citation-subject check: the paper cited is about the thing claimed | adapted | run by hand this pass and recorded in docs/BONE_STATUS.md. It is not a committed test because it reads the abstracts, which are not this project's to republish |
-| sourced kill rates, growth rate and access figures | not yet: belongs to the closing work | no rate is typed anywhere |
+| sourced kill rates, growth rate and access figures | adapted | bone.gates for the growth rate and bone.kill for the effects: eleven agents with an effect derived from a published outcome, three with a cleared readout, six held as a response ceiling only. No rate is typed anywhere and no source string is retyped either -- each row reads its source from the candidate entry, after nine of fifteen PubMed IDs typed from memory in the first draft turned out wrong. Access figures are still NOT YET: the reach table is empty by design |
+| a response rate may not stand as a kill; a delay may not stand as a cure; an agent may not be credited where its endpoint never looked | new on this line | bone.kill, three guards that raise. The first two came from sibling lines that had each reversed a result on them; the third is the compartment rule, and bone.kill.credit() is what the scoring will have to call |
 | whole-course harm limit as a hard gate, loads derived from trial event counts | not yet: belongs to the closing work | the organs are declared; no load is typed |
 | treatment mortality per episode, and net survival over the whole curve against standard care | not yet: belongs to the closing work | the comparator figures are recorded; the curve is not built |
 | a procedure charged once, a drug charged per session | adapted | bone.gates.day_zero_charge counts ANAESTHETIC EPISODES rather than procedures, which is the form that fits this line: the charge is per episode and compounded, so a construct with revisions and a course of radiation are charged for what they really repeat. The drug half is still to come with the kill rates |
@@ -971,6 +985,78 @@ The ten-year figure is the point of the whole line: under standard care it is ef
 
 **Each gate was handed a case it must reject, and rejected it:** a programme ahead only at the end is rejected; a programme ahead at every point passes; ten procedures cost more than one; the growth bar responds to its dominant input.
 <!-- the-gates:end -->
+
+### How deeply each treatment kills
+
+<!-- how-deeply-each-treatment-kills:begin -->
+Every figure here is DERIVED from a published outcome and this line's own growth rate, by arithmetic stated in the module. Nothing is typed in as a kill rate. No source is retyped either: each row reads its source from the catalogue entry, because the first draft of that table retyped fifteen PubMed IDs from memory and nine were wrong -- wrong author, wrong trial, in one case a different drug's paper -- while every number beside them was right.
+
+**A measured delay can be read two ways, and over ten years they diverge by almost everything.** The proportional reading says the treatment lowers the growth rate while it runs, so a longer horizon buys proportionally more. The delay reading says it removes a fixed number of doublings once and the tumour then grows as before, so the whole benefit is the days measured, whatever the horizon. For macrophage activator in liposomes (L-MTP-PE), the proportional reading buys 6873 days over a ten-year horizon and the delay reading buys 145. The two differ by a factor of 47, which is the whole of the claim, and nothing measured in this disease distinguishes them, because no trial ran long enough to see a curve flatten. No verdict on this line may rest on the proportional reading alone.
+
+| Treatment | Share of the growth rate | Proportional, per day | Delay reading, log10 cells once | Days bought | Dogs | Compared with |
+| --- | --- | --- | --- | --- | --- | --- |
+| macrophage activator in liposomes (L-MTP-PE) -- randomised after amputation alone: placebo 77 days against 222. | +65% | +0.0557 | +5.37 | +145 | 27 | the trial's own control arm |
+| focused radiation to the primary instead of surgery | +58% | +0.0494 | +7.51 | +203 | 288 | another trial's cohort |
+| peptide vaccine made from bacteria-infected tumour cells | +55% | +0.0471 | +12.69 | +343 | 54 | dogs treated earlier at the same centres |
+| cisplatin, four doses, after amputation | +55% | +0.0469 | +6.07 | +164 | 187 | another trial's cohort |
+| carboplatin, six doses, after amputation | +52% | +0.0447 | +5.48 | +148 | 486 | another trial's cohort |
+| macrophage activator in liposomes (L-MTP-PE) -- randomised, given AFTER cisplatin: 9.8 against 14.4 months at 30.44 days a month. | +32% | +0.0272 | +5.18 | +140 | 50 | the trial's own control arm |
+| auranofin added to standard care | +32% | +0.0270 | +4.85 | +131 | 66 | dogs treated earlier at the same centres |
+| toceranib | +8% | +0.0066 | +0.67 | +18 | 126 | the trial's own control arm |
+| pamidronate | +1% | +0.0011 | +0.04 | +1 | 50 | the trial's own control arm |
+| sirolimus added to standard care | -1% | -0.0006 | -0.07 | -2 | 324 | the trial's own control arm |
+| carboplatin alternating with doxorubicin | -215% | -0.1831 | -10.73 | -290 | 50 | the trial's own control arm |
+
+**Not one agent on record reaches the growth rate.** The strongest is 65% of it. That is the central quantitative fact of this line and it falls out of measured medians: every treatment that has been tried in this disease slows the tumour and none of them, alone, shrinks it. A programme therefore has to add effects, and the table above contains the measurement that says adding is not safe to assume.
+
+**One row fails an impossibility check.** The gates put the burden that kills at 11 to 12 log10 cells. peptide vaccine made from bacteria-infected tumour cells implies a one-off kill of 12.69 logs, which is more cells than the dog ever had, so the comparison is not measuring the treatment alone. Where the endpoint is tumour-specific survival, dogs that died of something else are set aside from the treated arm and not from the control, which inflates the ratio without anyone writing a wrong number.
+
+**Three readouts count dogs free of disease rather than dogs alive**, and for a ten-year question they are the only rows that speak to it:
+
+| Treatment | Share of dogs with no measurable disease | Dogs | What was measured |
+| --- | --- | --- | --- |
+| auranofin added to standard care | 25% | 40 | 10 of 40 dogs alive with no measurable disease at 806 to 1,525 days, which is 2.2 to 4.2 years. All of the survival benefit was in male dogs, which the authors state and cannot explain, so a programme using this agent in a bitch is using it outside the result. |
+| vaccine from the dog's own tumour, then its own activated T cells, then interleukin-2 | 20% | 25 | 5 dogs alive past 730 days, given WITHOUT chemotherapy after amputation. Time to relapse 213 days and survival 415 days in the same cohort. |
+| virus carrying interferon, by vein before surgery | 35% | 21 | about 35% long-term survivors, a larger share than in two comparison groups. The weakest of the three, because the share is reported without the denominator this table needs and 21 is this line's reading of the cohort size. |
+
+**Six agents have only a shrinkage to show.** A response is not a kill and not a cleared site; it is a CEILING on the share of dogs a programme built on that agent could clear, and the realised share is swept from nothing up to it. a depth of kill, and not a share of dogs cleared either. It is the largest share that could be cleared IF every dog that responded went on to be cleared, which is the assumption that put a sibling line five and a half times too deep.
+
+| Treatment | Ceiling on the share cleared | 95% interval on the ceiling | Swept share, median | Dogs |
+| --- | --- | --- | --- | --- |
+| inhaled interleukin-15, for visible lung spread | 11% | 3% to 33% | 7% | 18 |
+| inhaled interleukin-2 in liposomes | 50% | 15% to 85% | 21% | 4 |
+| antibody against PD-L1 | 50% | 9% to 91% | 20% | 2 |
+| ifosfamide for visible spread | 12% | 3% to 34% | 7% | 17 |
+| inhaled doxorubicin or paclitaxel | 22% | 9% to 45% | 11% | 18 |
+| microwave heating of the primary | 55% | 19% to 81% | 21% | 6 |
+
+**Where a distant effect may be credited, and how much of it.** A sibling line found this quantity inherited as an assumption and load-bearing: halving the credit it gave distant sites took its verdict from 344 cells closed and 30 open to 166 and 208, with every distant site falling to zero. The diagnosis worth keeping is that distant credit has two halves which were treated alike -- whether the drug GETS there, which is measured, and whether a cell there DIES as readily, which is not.
+
+On this line the direction is reversed, and it is worth saying plainly because copying the other line's fix would get it backwards. In this disease the limb comes off in both arms of almost every trial, so a survival ratio measured after amputation is a measurement of the DISTANT disease: there is no primary left for it to be about. Nine of the twelve rows above are therefore barred from speaking for a limb that is still there, which is exactly what a limb-sparing programme leaves in place. And because the great majority of measured spread is in the lung, the lung is the site that carries the measurement; every other distant site is credited by inference, swept between 50% and 100% and graded a stated prior. The low end is a half rather than something closer to one because this line's own catalogue holds a measurement against the inference: under cisplatin more dogs were lost to deposits in bone than in lung, so the drug that holds the lung does not hold bone to the same degree.
+
+| Treatment | At the lung, per day | Elsewhere at half credit | Elsewhere at whole credit |
+| --- | --- | --- | --- |
+| macrophage activator in liposomes (L-MTP-PE) | +0.0557 | +0.0278 | +0.0557 |
+| focused radiation to the primary instead of surgery | +0.0494 | +0.0247 | +0.0494 |
+| peptide vaccine made from bacteria-infected tumour cells | +0.0471 | +0.0235 | +0.0471 |
+| cisplatin, four doses, after amputation | +0.0469 | +0.0234 | +0.0469 |
+| carboplatin, six doses, after amputation | +0.0447 | +0.0224 | +0.0447 |
+| macrophage activator in liposomes (L-MTP-PE) | +0.0272 | +0.0136 | +0.0272 |
+| auranofin added to standard care | +0.0270 | +0.0135 | +0.0270 |
+| toceranib | +0.0066 | +0.0033 | +0.0066 |
+| pamidronate | +0.0011 | +0.0006 | +0.0011 |
+| sirolimus added to standard care | -0.0006 | -0.0003 | -0.0006 |
+| carboplatin alternating with doxorubicin | -0.1831 | -0.0915 | -0.1831 |
+
+**What this table cannot say**, stated here because each one has been assumed somewhere before:
+
+- TWO EFFECTS DO NOT ADD. Every figure comes from a trial where the agent was given with whatever else that trial gave, so adding two of them assumes an independence that one row measures to be FALSE: a second cytotoxic made the result worse, not better.
+- A NET EFFECT IS NOT A SHARE OF DOGS CLEARED. These are rates on a growing burden; the share cleared also depends on where the burden starts, which is the detection question and sits in the gates.
+- AN EFFECT DERIVED FROM A MEDIAN IS AN EFFECT ON THE MEDIAN DOG. It says nothing about the tail, and a ten-year question is entirely a question about the tail. The three cleared readouts are the only rows that speak to it at all.
+- A NEGATIVE EFFECT IS AS REAL AS A POSITIVE ONE and is carried with its sign.
+- A DISTANTLY-MEASURED EFFECT IS A LUNG EFFECT on this line, because the lung is where almost all of the measured spread is. Crediting it at bone or brain is an inference, and the catalogue holds one measurement against that inference, so every figure here is also reported at half credit away from the lung.
+- NOTHING HERE IS A VERDICT. An effect without the organ it injures is half a verdict, and the half that flatters.
+<!-- how-deeply-each-treatment-kills:end -->
 
 ### Facts that shape the closing work
 
