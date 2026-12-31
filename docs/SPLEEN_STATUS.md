@@ -3257,3 +3257,54 @@ source: the 1,150-dog review implies 63.7% (73.0% malignant × 87.3% of malignan
 so the lower is the tighter bound; 0.562 is kept as the conservative choice and the disagreement is
 now written down. **Not load-bearing:** C7 closes on the breaking point (26–73% against a swept
 plausible range of 2–10%), not on this ceiling, so correcting the attribution moves no number.
+
+### What the strongest local measure at a bone deposit bought (2026-12-31)
+
+Test ported from the other line, where **enucleation** — removing the entire compartment — still
+left dogs dying of the tumour within weeks, which disposed of all five drug-delivery routes into
+that compartment at once: *nothing that delivers into a compartment can control what removing the
+compartment did not*. This line had applied the test at the heart (a pericardial window alone for a
+tumour effusion gives a median of 30 days) and had **not** applied it at bone.
+
+**The strongest measure at a bone deposit in a limb is amputation**, and it bought a **median
+survival of 134 days** (162 dogs with canine appendicular osteosarcoma, amputation as the only
+treatment, reported as the comparator in PMID 17571994). The dogs died of metastatic disease, not of
+the limb.
+
+**The transfer runs the stronger way here.** In that cohort the limb held the *primary*, so
+amputation removed the source and still bought 134 days. Here the bone lesion is itself a
+*metastasis* — one deposit of a disseminated tumour — so removing it removes no source at all. If
+taking out the compartment containing the primary buys 134 days, taking out a compartment containing
+one secondary deposit buys less. The argument strengthens on transfer rather than weakening.
+
+**What it disposes of:** every weaker local route at this site, as a closure candidate — the
+bone-seeking radiopharmaceutical (100 days against that same 134-day amputation comparator, not
+significantly different), the palliative field (analgesia, median ~76 days), and local stabilisation.
+
+**What it does not dispose of**, and the distinction matters: the **anti-RANKL antibody is not a
+local route and does not claim disease control**. It targets the *host* osteoclast that executes the
+lytic damage, and its randomised endpoint is the skeletal event, not survival. A measure aimed at the
+consequence is not refuted by showing that measures aimed at the deposit do not control the disease.
+Nor does the test dispose of the single-dog vertebral resection, which was filed as salvage of an
+event in progress and never as closure.
+
+**So the verdict is sharpened, not changed:** the local measures at bone were never closure
+candidates and are now filed as quality-of-life measures. Closure at this site can come only from the
+systemic programme preventing the deposit — which is what the structural finding already said. This
+test turns that argument into a measurement.
+
+### Which kind of compartment is it? Scoping the ratio correction
+
+The free-fraction correction does **not** generalise to every compartment, and the mechanism is the
+useful part. **Cerebrospinal fluid is secreted** by the choroid plexus as a bulk plasma
+ultrafiltrate, so the inflow already excludes the protein-bound portion, which is why a
+fluid-to-total-plasma ratio for a highly bound drug lands near its free fraction. A compartment with
+**no secretory inflow**, fed only by diffusion across tight-junctioned barriers carrying efflux
+transporters, sits *below* the free fraction — and there a ratio near the free fraction would be a
+real finding rather than an artefact. **Ask which kind the compartment is before applying the
+correction.** For this line: spinal fluid is secreted (correction applies, and the molecule is barely
+bound so the question is moot in that instance); bone and marrow is neither, being perfused by open
+sinusoids with no barrier at all, which is why it is the dose-limiting organ; muscle is
+diffusion-fed with no tight junctions, so interstitial drug approximates unbound plasma; and a
+pericardial effusion is an exudate from a bleeding tumour, where a concentration ratio would measure
+haemorrhage rather than access, which is why this line has never used one.

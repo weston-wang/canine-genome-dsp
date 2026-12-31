@@ -336,3 +336,72 @@ def verdict(n: int = 100_000, seed: int = 53) -> dict:
         },
         "net_survival_still_positive": netted["still_positive"],
     }
+
+
+# =================================================================================================
+# THE STRONGEST LOCAL MEASURE TEST (2026-12-31). Ported from the other line, where enucleation --
+# removing the entire compartment -- still left dogs dying of the tumour within weeks, which
+# disposed of all five drug-delivery routes into that compartment at once: nothing that DELIVERS
+# into a compartment can control what REMOVING the compartment did not. This line had applied the
+# test at the heart (a pericardial window alone for a tumour effusion gives a median of 30 days)
+# and had NOT applied it at bone. Applied here, it sharpens the verdict rather than changing it.
+# =================================================================================================
+
+WHAT_THE_STRONGEST_LOCAL_MEASURE_AT_BONE_BOUGHT = {
+    "the_strongest_measure": "AMPUTATION. For a bone deposit in a limb there is nothing stronger: "
+        "the compartment and its blood supply are removed entirely, with no margin question and no "
+        "delivery question.",
+    "what_it_bought": "a median survival of 134 days, in a historical cohort of 162 dogs with "
+        "canine appendicular osteosarcoma amputated as the ONLY treatment (reported as the "
+        "comparator in PMID 17571994, doi 10.2460/javma.230.12.1877). The dogs died of metastatic "
+        "disease, not of the limb.",
+    "and_the_transfer_runs_the_STRONGER_way_here": "in that cohort the limb held the PRIMARY, so "
+        "amputation removed the source of the disease and still bought 134 days. In this line's "
+        "case the bone lesion is itself a METASTASIS, one deposit of a disseminated tumour, so "
+        "removing it removes no source at all. If taking out the compartment containing the "
+        "primary buys 134 days, taking out a compartment containing one secondary deposit buys "
+        "less. The argument does not weaken on transfer; it strengthens.",
+    "what_it_disposes_of": "every weaker local route at this site, as closure candidates: the "
+        "bone-seeking radiopharmaceutical (its own series: 100 days against that same 134-day "
+        "amputation comparator, not significantly different), the palliative field (analgesia, "
+        "median ~76 days), and local stabilisation. NOTHING THAT DELIVERS INTO BONE, OR REBUILDS "
+        "IT, CAN CONTROL WHAT REMOVING THE BONE DID NOT.",
+    "what_it_does_NOT_dispose_of": "the anti-RANKL antibody, and the distinction matters. That "
+        "agent is not a local route and does not claim disease control: it targets the HOST "
+        "osteoclast that executes the lytic damage, and its randomised endpoint is the skeletal "
+        "EVENT rather than survival. A measure aimed at the consequence is not refuted by showing "
+        "that measures aimed at the deposit do not control the disease. Nor does the test dispose "
+        "of the single-dog vertebral resection, for the same reason: it was offered as SALVAGE of "
+        "an event in progress, never as closure.",
+    "so_the_verdict_is_sharpened_not_changed": "the local measures at bone were never closure "
+        "candidates and are now filed as quality-of-life measures. Closure at this site can come "
+        "only from the systemic programme preventing the deposit, which is exactly what "
+        "verdict()['what_makes_it_STRUCTURAL'] already said. The test turns that from an argument "
+        "into a measurement.",
+}
+
+
+WHICH_KIND_OF_COMPARTMENT_IS_IT = {
+    "why_the_ratio_correction_does_not_generalise": "cerebrospinal fluid is SECRETED by the choroid "
+        "plexus as a bulk plasma ultrafiltrate, which is why a fluid-to-total-plasma ratio for a "
+        "highly bound drug lands near its free fraction: the inflow already excludes the bound "
+        "portion. A compartment with NO secretory inflow, fed only by diffusion across "
+        "tight-junctioned barriers carrying efflux transporters, sits BELOW the free fraction, and "
+        "there a ratio near the free fraction would be a real finding rather than an artefact.",
+    "so_the_question_to_ask_first": "is this compartment fed by SECRETION or by DIFFUSION? Apply "
+        "the free-fraction correction only to the first kind.",
+    "this_line_s_compartments": {
+        "cerebrospinal fluid": "SECRETED. The correction applies, and it is the one this line "
+                               "imported (checked clean; see hsa_site_enumeration.THE_RATIO_CHECK "
+                               "-- and the molecule there is barely bound, so the question is moot "
+                               "in that instance anyway).",
+        "bone and marrow": "neither: marrow is perfused by open sinusoids with no barrier at all, "
+                           "which is why it is the dose-limiting organ. No ratio argument applies.",
+        "skeletal muscle / subcutis": "continuous capillary endothelium, diffusion-fed, no tight "
+                                      "junctions and no relevant efflux. Interstitial drug "
+                                      "approximates unbound plasma; no correction needed.",
+        "pericardial effusion": "an EXUDATE from a bleeding tumour, not a secreted fluid and not a "
+                               "barrier compartment. A concentration ratio there measures "
+                               "haemorrhage, not access, and this line has never used one.",
+    },
+}

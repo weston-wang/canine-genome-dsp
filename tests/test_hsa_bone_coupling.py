@@ -80,3 +80,20 @@ def test_the_languages_and_axes_are_reported():
     doc = bc.__doc__
     assert "Japanese" in doc and "Chinese" in doc and "Korean" in doc
     assert "searched-and-empty" in doc
+
+
+def test_the_strongest_local_measure_at_bone_is_recorded_with_what_it_bought():
+    r = bc.WHAT_THE_STRONGEST_LOCAL_MEASURE_AT_BONE_BOUGHT
+    assert "AMPUTATION" in r["the_strongest_measure"]
+    assert "134 days" in r["what_it_bought"] and "17571994" in r["what_it_bought"]
+    # the transfer runs the stronger way: a metastatic deposit is not the source
+    assert "strengthens" in r["and_the_transfer_runs_the_STRONGER_way_here"]
+    # and it does NOT dispose of the host-directed agent, which aims at the consequence
+    assert "anti-RANKL" in r["what_it_does_NOT_dispose_of"]
+
+
+def test_the_ratio_correction_is_scoped_to_secreted_compartments():
+    k = bc.WHICH_KIND_OF_COMPARTMENT_IS_IT
+    assert "ultrafiltrate" in k["why_the_ratio_correction_does_not_generalise"]
+    assert "SECRETED" in k["this_line_s_compartments"]["cerebrospinal fluid"]
+    assert "no barrier at all" in k["this_line_s_compartments"]["bone and marrow"]
