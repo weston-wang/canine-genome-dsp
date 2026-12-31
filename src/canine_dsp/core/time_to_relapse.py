@@ -31,9 +31,28 @@ relation that has to hold. The contradiction was a symptom of this fault.
 
 from __future__ import annotations
 
-#: Measured in the one cohort reporting both numbers in the same dogs: 568 days of overall survival
-#: against a 243-day disease-free interval (PMID 19453368).
+#: THE ALGEBRA, stated because getting its trigger condition backwards sends a line to correct the
+#: wrong half (mammary line, correcting a relay of this result). Removing a tail of fraction f
+#: multiplies an arm by (1-f). Where a quantity is a RATIO of two such arms, the (1-f) CANCELS EXACTLY
+#: if the fraction is the same in both -- so THE CORRECTION BITES ONLY WHERE THE TWO FRACTIONS DIFFER.
+#: A bar here is a ratio of two survivals at different SITES, so the 2.34 is doing work only to the
+#: extent that the two presentations' tails differ as a fraction of their own survivals.
+#:
+#: THEY DIFFER ENORMOUSLY, AND THIS LINE CAN MEASURE BOTH ENDS RATHER THAN ASSUME THEM COMMON, which
+#: is the one thing it has that the lines carrying this result do not:
+#:   f(localized, resected)  = 1 - 243/568 = 0.572, MEASURED IN THE SAME DOGS (PMID 19453368)
+#:   f(central nervous system) ~ 0, since a median of 44 days (PMID 31919895) leaves no room for one
+#: giving a bar factor of (1 - f_cns)/(1 - f_site) = 1/0.428 = 2.337, which is identically the ratio
+#: below. So the factor is not an assumption of a common fraction; it is two measured fractions, and
+#: the asymmetry between them IS the reason the tail fails to cancel.
 MEASURED_OS_OVER_DFI: float = 568.0 / 243.0
+
+#: The tail fraction itself at each end, kept separately from the ratio so the algebra above is
+#: checkable rather than asserted.
+TAIL_FRACTION: dict[str, float] = {
+    "localized, resected, adjuvant chemotherapy": 1.0 - 243.0 / 568.0,
+    "central nervous system": 0.0,
+}
 
 #: Per presentation: the factor by which its median survival overstates its time to relapse.
 #: MEASURED where both numbers exist; ONE where the survival is too short to contain a tail; SWEPT

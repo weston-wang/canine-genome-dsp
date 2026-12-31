@@ -5583,3 +5583,25 @@ that line carries residual disease to a FATAL amount, so death IS the endpoint b
 post-relapse months are part of the interval rather than an error in it. THIS line scales a survival as
 a PROXY FOR REGROWTH, which is the construction that has the fault. It is now written on the face of
 growth_bar.
+
+### The tail algebra, stated properly
+
+Correcting a relay of the result above. Removing a tail of fraction f multiplies an arm by (1-f), and
+where a quantity is a RATIO of two such arms the (1-f) CANCELS EXACTLY if the fraction is the same in
+both. SO THE CORRECTION BITES ONLY WHERE THE TWO FRACTIONS DIFFER. Getting that condition backwards
+sends a line to correct the half that needs no correction and leave the half that does.
+
+A bar here is a ratio of two survivals at different SITES, so the 2.34 is doing work only to the extent
+that the two presentations' tails differ as a fraction of their own survivals - and THIS LINE CAN
+MEASURE BOTH ENDS rather than assume them common, which is the one thing it has that the other lines
+carrying this result do not. f(localized, resected) = 1 - 243/568 = 0.572, measured IN THE SAME DOGS
+(PMID 19453368); f(central nervous system) is about zero, since a median of 44 days (PMID 31919895)
+leaves no room for one. The bar factor is then (1 - f_cns)/(1 - f_site) = 1/0.428 = 2.337, identically
+the survival ratio, so the figure in use was never an assumption of a common fraction: it is two
+measured fractions, and the asymmetry between them IS why the tail fails to cancel. Both fractions are
+now stored separately from the ratio so the algebra is checkable rather than asserted.
+
+ONE CONSEQUENCE TO STATE PLAINLY: the two rows reported earlier as stopping holding did so at the HIGH
+end of the SWEPT presentation's factor, and the default is now its low end, bounded there by the
+model's own calibrating measurement. So under the default those two rows hold, and the measured part of
+the correction costs two CONDITIONAL CLEARING rows rather than any holding row.

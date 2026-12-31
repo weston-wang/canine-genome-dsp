@@ -77,3 +77,16 @@ def test_the_one_clinical_clearing_endpoint_is_a_procedure_and_stays_outside_the
     assert "DOES NOT QUALIFY" in r["THE_STANDARD_DRUG_COHORT"]["verdict"]
     assert "DEFAULT ZERO STANDS" in r["consequence_for_the_clearing_count"]
     assert "attaches to the COURSE" in r["the_limit_the_bone_line_states_and_it_applies_here"]
+
+
+def test_the_factor_is_two_measured_fractions_and_not_an_assumed_common_one():
+    """The algebra: removing a tail of fraction f multiplies an arm by (1-f), and in a RATIO the
+    (1-f) cancels exactly unless the two fractions differ. So the factor must equal
+    (1 - f_cns)/(1 - f_site) computed from the two measured fractions, or it is assuming what it
+    should be measuring."""
+    f_site = ttr.TAIL_FRACTION["localized, resected, adjuvant chemotherapy"]
+    f_cns = ttr.TAIL_FRACTION["central nervous system"]
+    assert abs((1 - f_cns) / (1 - f_site) - ttr.MEASURED_OS_OVER_DFI) < 1e-9
+    assert f_site > f_cns, (
+        "the tail grows with the survival; if these were ever equal the correction would cancel and "
+        "the whole module would be inert")
