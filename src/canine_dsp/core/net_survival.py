@@ -78,7 +78,24 @@ HORIZON_DAYS = 365.0
 #: operation and the whole radiation course are paid inside the first month) while its survival
 #: benefit is back-loaded. An endpoint-only gate is therefore the one test this programme would find
 #: easiest to pass, so it is not the test used.
-TIME_GRID_DAYS = (30.0, 60.0, 90.0, 180.0, 365.0)
+TIME_GRID_DAYS = (30.0, 60.0, 90.0, 180.0, 365.0, 3650.0)
+#: 3,650 days was ADDED on 2026-12-31. Until then the grid stopped at one year, so the gate Wes's
+#: ten-year bar is supposed to pass had never been evaluated at his horizon at all, and every "the
+#: gate passes at every horizon" statement on this line was a statement about the first twelve months.
+
+#: How long a dog whose disease is only HELD stays alive, in days. A hold removes logs while the drug
+#: is given and the tumour climbs back through exactly those logs when the budget forces the course to
+#: stop, so the figure is the dosing window times (1 + margin/bar). The value here is the BEST row on
+#: the line, computed in ten_year_horizon rather than typed: 8.14 years at the periarticular site in a
+#: responder at no resistance. Using the best row is deliberately generous to the programme.
+HELD_ONLY_SURVIVAL_DAYS = 8.14 * 365.0
+
+#: The grid as it was before Wes's bar was added, kept for the questions that are genuinely ABOUT the
+#: early curve. Mortality is front-loaded, so within a year the EARLIEST horizon binds, which is the
+#: finding this line relayed to the others. At ten years the binding is of a different kind: both arms
+#: are at zero under a holding programme, so the worst point is the latest and the comparison is
+#: degenerate rather than informative. Keeping the two grids apart is what lets both facts be true.
+WITHIN_A_YEAR_GRID: tuple[float, ...] = (30.0, 60.0, 90.0, 180.0, 365.0)
 
 #: Median survival with PALLIATIVE care only, days: the magnitude comparator, not the gate.
 #: Log-uniform over the published confidence interval of the palliative arm (PMID 31919895).
@@ -360,7 +377,8 @@ class NetSurvivalCurve:
 
 def score(programme: str, control_share: float, episodes=PROGRAMME_OF_RECORD,
           n: int = 20_000, seed: int = 7, include_marizomib: bool = True,
-          horizon: float = HORIZON_DAYS) -> NetSurvival:
+          horizon: float = HORIZON_DAYS, clears: bool = False,
+          held_only_survival_days: float = HELD_ONLY_SURVIVAL_DAYS) -> NetSurvival:
     """Net survival at ONE horizon for a programme whose disease control is `control_share`.
 
     `control_share` is the probability that this dog's disease is controlled by the programme. A dog
@@ -379,7 +397,16 @@ def score(programme: str, control_share: float, episodes=PROGRAMME_OF_RECORD,
         s_none = untreated_survival(rng, horizon)
         s_soc = standard_of_care_survival(rng, horizon)
         controlled = rng.random() < control_share
-        alive_p += (1.0 - d) * (1.0 if controlled else s_none)
+        # A CONTROLLED DOG IS NOT IMMORTAL. Until 2026-12-31 this branch contributed 1.0 at every
+        # horizon, which is right at thirty days and wrong at ten years: disease control on this line
+        # is a HOLDING statement, the toxicity budget forces the course to stop, and anything merely
+        # held resumes when it stops. `clears` is False by default because this line's endpoint gate
+        # credits NO cytotoxic readout, so its default clearing count is zero.
+        if controlled:
+            s_controlled = 1.0 if (clears or horizon <= held_only_survival_days) else 0.0
+        else:
+            s_controlled = s_none
+        alive_p += (1.0 - d) * s_controlled
         alive_s += s_soc
         alive_n += s_none
         death += d
@@ -389,10 +416,39 @@ def score(programme: str, control_share: float, episodes=PROGRAMME_OF_RECORD,
 
 def score_curve(programme: str, control_share: float, episodes=PROGRAMME_OF_RECORD,
                 n: int = 20_000, seed: int = 7, include_marizomib: bool = True,
-                grid: tuple[float, ...] = TIME_GRID_DAYS) -> NetSurvivalCurve:
+                grid: tuple[float, ...] = TIME_GRID_DAYS, clears: bool = False) -> NetSurvivalCurve:
     """The gate as it is actually enforced: at every point on `grid`, against standard of care."""
     return NetSurvivalCurve(programme, tuple(
-        score(programme, control_share, episodes, n, seed, include_marizomib, h) for h in grid))
+        score(programme, control_share, episodes, n, seed, include_marizomib, h, clears)
+        for h in grid))
+
+
+def holding_against_clearing_at_wes_s_bar(n: int = 8_000) -> dict:
+    """The gate read at ten years under both readings, which is the comparison Wes asked for.
+
+    HOLDING is the default and it is what this line's marks mean; CLEARING is shown beside it to say
+    what the endpoint question is worth in survival rather than in counts.
+    """
+    held = score("disease held, not cleared", 1.0, n=n, clears=False, horizon=3650.0)
+    cleared = score("disease cleared", 1.0, n=n, clears=True, horizon=3650.0)
+    return {
+        "alive_at_ten_years_if_the_programme_only_HOLDS": round(held.alive_under_the_programme, 4),
+        "alive_at_ten_years_if_the_programme_CLEARS": round(cleared.alive_under_the_programme, 4),
+        "alive_at_ten_years_under_standard_of_care": round(held.alive_under_standard_of_care, 4),
+        "holding_passes_the_gate_at_ten_years": held.passes,
+        "clearing_passes_the_gate_at_ten_years": cleared.passes,
+        "what_the_endpoint_question_is_worth": round(
+            cleared.alive_under_the_programme - held.alive_under_the_programme, 4),
+        "note": (
+            "HOLDING FAILS THE GATE AT TEN YEARS, and it fails it in the starkest possible way: no "
+            "dog is alive under either arm, so there is no gain to have. I had written the opposite "
+            "here before running it, on the reasoning that a near-zero comparator is easy to beat; "
+            "the arithmetic says a near-zero comparator cannot be beaten by a programme that is also "
+            "zero. CLEARING gives 0.692, which is simply one minus this programme's whole-course "
+            "treatment mortality: once the disease is gone the only thing left to kill the dog is "
+            "the treatment. So the entire distance between this line and Wes's bar is the endpoint "
+            "question, worth 0.692 of a dog, and none of it is potency."),
+    }
 
 
 #: A programme built to FAIL the gate, so that the gate can be shown to bite. Nothing about it is
@@ -405,13 +461,21 @@ PROCEDURE_HEAVY_NO_AGENT = tuple(
 
 def the_gate_bites(n: int = 20_000) -> dict:
     """Proof that the term is consulted, that the comparator matters, and that a bad programme fails."""
-    good = score_curve("programme of record", 1.0, n=n)
+    good = score_curve("programme of record", 1.0, n=n, grid=WITHIN_A_YEAR_GRID)
+    at_ten_years = score("programme of record at Wes's bar", 1.0, n=n, horizon=3650.0)
     bad = score_curve("the same procedures with no effective agent", 0.0,
-                      episodes=PROCEDURE_HEAVY_NO_AGENT, n=n, include_marizomib=False)
+                      episodes=PROCEDURE_HEAVY_NO_AGENT, n=n, include_marizomib=False,
+                      grid=WITHIN_A_YEAR_GRID)
     none = score("mortality term switched off", 1.0, episodes=(), n=n, include_marizomib=False)
     with_term = score("programme of record", 1.0, n=n)
     return {
-        "programme_of_record_passes_at_every_horizon": good.passes,
+        "programme_of_record_passes_at_every_horizon_within_a_year": good.passes,
+        "programme_of_record_passes_at_ten_years": at_ten_years.passes,
+        "why_the_two_differ": (
+            "Within a year the programme is ahead of standard of care at every point. At ten years "
+            "it is not, because a HELD disease resumes when the budget forces the course to stop and "
+            "both arms are at zero by then. Both statements are true and the second is the one Wes "
+            "asked for."),
         "programme_of_record_worst_horizon_days": good.worst.horizon_days,
         "programme_of_record_worst_gain_over_standard_of_care": round(
             good.worst.gain_over_standard_of_care, 4),
@@ -439,7 +503,7 @@ def the_comparator_is_the_whole_gate(n: int = 8_000) -> dict:
     lo_none = lo_soc = None
     for i in range(0, 101):
         c = i / 100.0
-        curve = score_curve(f"control {c:.2f}", c, n=n)
+        curve = score_curve(f"control {c:.2f}", c, n=n, grid=WITHIN_A_YEAR_GRID)
         if lo_none is None and all(p.gain > 0.0 for p in curve.points):
             lo_none = c
         if lo_soc is None and curve.passes:

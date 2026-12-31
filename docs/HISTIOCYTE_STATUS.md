@@ -5719,3 +5719,58 @@ tumour's trial design, so a response measured over a shorter window would licens
 
 THE MARROW SITE THEREFORE STAYS OPEN, with its requirement computed and its best measured candidate
 named and priced. core/lineage_receptor.py.
+
+### THE TEN-YEAR ANSWER: NOTHING ON THIS LINE MEETS WES'S BAR, AND THE WHOLE DISTANCE IS THE ENDPOINT
+
+Wes: "10 years is an important hold", and then "dont look at age as part of this". Ten years means the
+dog is ALIVE at ten years, age is not an input, and a breed's usual age at death may not be a ceiling
+because the cancer deaths are inside it. The old HORIZON wording, which called ten years a
+"conservative test for cure" on the grounds that the dog is already old, is SUPERSEDED and kept
+verbatim beside the new one; a test that was asserting the old wording now asserts that it is not what
+the record says.
+
+TWO FAULTS IN THIS LINE'S OWN SURVIVAL GATE, both found by running the lymph node line's horizon check.
+(1) THE GRID STOPPED AT ONE YEAR, so the gate Wes's bar is supposed to pass had never been evaluated at
+his horizon at all; every "passes at every horizon" statement on this line was about the first twelve
+months. (2) A CONTROLLED DOG WAS SCORED AS ALIVE WITH CERTAINTY AT EVERY HORIZON, which is right at
+thirty days and wrong at ten years, because disease control here is a HOLDING statement and anything
+merely held resumes when the budget forces the course to stop. Both are now fixed IN THE LIVE PATH, not
+beside it: net_survival carries a 3,650-day point and a held-only survival term, and the holding table
+carries a REACHES_TEN_YEARS_BY_HOLDING column computed next to the holding count.
+
+THE ARITHMETIC. Over a dosing window D a margin m removes m*D/ln(10) logs, and when dosing stops the
+tumour climbs back through exactly those logs at the site's bar g, taking m*D/g days. So a hold buys
+D*(1 + m/g), and reaching a horizon H demands m >= g*(H/D - 1). With the longest window documented in
+this disease at this site in a dog (278 days) that is 12.1 TIMES THE SITE'S OWN BAR. The multiple is a
+property of the WINDOW against the HORIZON, so no choice of site and no revision of a bar can change it,
+exactly as the clearing threshold was a property of the window rather than of the drugs. Note what
+cancels: the starting burden. EARLY DETECTION DOES NOTHING FOR A HOLDING PROGRAMME'S HORIZON, only for
+a clearing one.
+
+THE RESULT. Of the 22 holding rows, ZERO reach ten years. The best reaches 8.14 YEARS (periarticular,
+responder, no resistance) and the next 6.02, and they are the best not because the drugs work better
+there but because those sites have the lowest bars, 0.0100/day against the marrow's 0.0807
+(PMID 17338159). At ten years a holding programme and standard of care are both at zero alive, so the
+gate does not merely fail, there is no gain to have; if the programme CLEARS, 0.692 are alive, which is
+one minus the whole-course treatment mortality, because once the disease is gone the only thing left to
+kill the dog is the treatment. SO THE ENTIRE DISTANCE BETWEEN THIS LINE AND WES'S BAR IS THE ENDPOINT
+QUESTION, WORTH 0.692 OF A DOG, AND NONE OF IT IS POTENCY. I wrote the opposite in that module's note
+before running it, reasoning that a near-zero comparator is easy to beat; the arithmetic says a
+near-zero comparator cannot be beaten by a programme that is also zero.
+
+THREE CHECKS RELAYED FROM THE PARKED LINES, ALL RUN. (a) Blood's: the toxicity budget has NO exposure
+dimension and not even a parameter to pass, so it cannot price a course of years. REFUSED rather than
+decomposed into an unsourced per-day hazard, and recorded as a real defect with no live consequence,
+because the window already rules out a long course; it is there so nobody later proposes a longer course
+as the route to the bar. (b) Spleen's: a slower tumour here is strictly better and better twice over,
+margin +0.0519 to +0.0615 and requirement halved, the OPPOSITE of spleen, because this line's credited
+kills are absolute rates rather than multiples of growth. The spleen inversion does exist in miniature
+and is named: the margin rises by less than the bar falls, and the gap is the ARREST term, which
+multiplies growth instead of subtracting from it. (c) Spleen's second: every float default in core is
+now declared with a reason, 36 of them, because a default in a signature is a number with no written
+record and is therefore invisible to every other check here. Four carry a growth bar as a literal 0.055
+and were CHECKED rather than assumed consistent: the CNS presentation is the reference the other bars
+are scaled against, so its factor is one and the tail correction did not leave them stale.
+
+core/ten_year_horizon.py, core/a_course_has_a_length.py, tests/core/test_defaults_are_declared.py.
+695 core tests pass.

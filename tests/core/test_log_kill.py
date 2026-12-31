@@ -116,15 +116,22 @@ def test_the_two_routes_to_the_backbone_kill_overlap_and_the_clearances_rest_on_
     assert "residual burden after debulking" in r["the_parameter_it_turns_on"]
 
 
-def test_ten_years_is_a_test_for_cure_and_not_a_prediction_of_ten_more_years():
-    """Wording adopted across the lines, and it is disease-independent.
+def test_ten_years_means_alive_at_ten_years_and_age_is_not_a_factor():
+    """WAS an assertion that ten years is a conservative test for cure rather than ten more years of
+    life, justified by the dog being old at presentation. Wes struck both halves on 2026-12-31: ten
+    years means the dog is ALIVE at ten years, and age is not to be a factor in the search at all.
 
-    This line carries NO median age at presentation: two PubMed searches found none, and the figures
-    another line has are for another disease in another breed distribution, so importing them would
-    be exactly the borrowed-cohort fault the growth-bar check warns about.
-    """
-    assert "conservative test" in lk.HORIZON and "not a prediction" in lk.HORIZON
-    assert "no median age at presentation" in lk.HORIZON
+    This test previously DEFENDED the superseded wording, which is the fault the oral line found in
+    one of its own tests the same evening: an assertion pinning a headline to a literal keeps the
+    error alive through every later correction. The superseded text is kept in the module, and this
+    test now asserts that it is NOT what the live record says."""
+    assert "ALIVE AT TEN YEARS" in lk.HORIZON
+    assert "age is not a factor" in lk.HORIZON
+    assert "conservative test" not in lk.HORIZON
+    assert "conservative test" in lk.HORIZON_AS_IT_READ_BEFORE_WES_RULED, (
+        "the old wording is kept so the change is legible, not deleted")
+    assert "patient-model" in lk.HORIZON.lower(), (
+        "the immune-ageing term survives the ruling and that must be SAID, not inferred")
 
 
 def test_the_residual_is_drawn_once_and_used_at_both_ends():

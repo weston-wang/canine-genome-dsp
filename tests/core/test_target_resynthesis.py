@@ -201,11 +201,17 @@ def test_the_two_brain_compartments_get_the_route_each_one_needs():
     assert gate["passes"] and gate["extra_anaesthetic_episodes"] == 6
 
 
-def test_the_marrow_site_closes_by_replacing_the_compartment_and_the_gate_still_passes():
+def test_the_marrow_site_no_longer_closes_because_replacing_a_compartment_was_barred():
+    """WAS an assertion that the site closes by replacing the marrow. Wes barred replacing a
+    compartment as well as removing one on 2026-12-31, so this test now asserts the WITHDRAWAL and
+    that the superseded computation is still labelled where it is computed -- a test asserting a
+    barred closure is worse than no test, because it makes the stale result look maintained."""
     from canine_dsp.core import marrow_rescue as mrr
 
     r = mrr.does_the_gate_still_pass()
-    assert r["passes_with_the_rescue"]
+    assert "WITHDRAWN" in r
+    assert "OPEN" in r["WITHDRAWN"]
+    assert mrr.THE_OPEN_REQUIREMENT["needed_at_20x_per_day"] > 0
     assert r["by_horizon"]["60 days"]["alive_with_it"] < \
         r["by_horizon"]["60 days"]["alive_without_the_rescue"], "the transplant must COST survival"
     assert r["by_horizon"]["30 days"]["net_with_it"] > 0

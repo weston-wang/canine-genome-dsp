@@ -20,12 +20,20 @@ that silently means one of the two is how a clearing result goes unrun for weeks
 this line that is NEITHER is the marrow, which closes by replacing the compartment: an
 all-or-nothing replacement is not a rate, so it is outside both tests, and that is recorded in
 `marrow_rescue` rather than folded in here.
+
+CORRECTED 2026-12-31, AFTER WES BARRED REPLACING A COMPARTMENT AS WELL AS REMOVING ONE. The marrow no
+longer closes that way: the row is OPEN and needs 0.0582/day from a non-marrow-toxic mechanism. It is
+still outside both tests, but now for want of a closure rather than for having an unusual one. The
+paragraph above is kept because the distinction it draws is still the right one; this note is here
+because a correction that is not written where the stale sentence lives is a correction that has not
+been applied, which is the fault this line found in its own tail module earlier the same day.
 """
 
 from __future__ import annotations
 
 from . import log_kill as lk
 from . import sites
+from . import ten_year_horizon as tyh
 from . import which_endpoint as we
 
 
@@ -38,7 +46,7 @@ def side_by_side(window: float = lk.LONGEST_DOCUMENTED_DOSING_DAYS,
     """
     table = sites.with_the_standard_drug_at_a_reduced_dose()
     rows = {}
-    holds = clears = arith = 0
+    holds = clears = arith = reaches_ten_years = 0
     for site, by_fold in table["by_site"].items():
         if "excluded" in by_fold:
             continue
@@ -54,29 +62,49 @@ def side_by_side(window: float = lk.LONGEST_DOCUMENTED_DOSING_DAYS,
                 # result is reported beside it as `CLEARS_IF_THE_ENDPOINT_IS_CYTOTOXIC`.
                 arithmetic = held and lk.logs_removed(margin, window) >= logs_needed
                 cleared = arithmetic and we.clearing_is_admissible()["clearing_admissible"]
+                # A THIRD COLUMN, added 2026-12-31 for Wes's bar. A hold lasts the dosing window
+                # plus the time to regrow the logs it removed, so it reaches a horizon only if the
+                # margin is a large enough multiple of the site's own bar. This sits here rather
+                # than in a module of its own because a correction a live path does not read is not
+                # a correction, which this line found the hard way in its own tail module.
+                bar = sites.growth_bar(site)
+                ten_years = (bar is not None and margin
+                             >= tyh.margin_needed_to_reach(tyh.TEN_YEARS_DAYS, bar))
                 holds += held
                 clears += cleared
                 arith += arithmetic
+                reaches_ten_years += ten_years
                 rows[(site, fold, state)] = {
                     "margin_per_day": margin,
                     "HOLDS": held,
                     "CLEARS": cleared,
                     "CLEARS_IF_THE_ENDPOINT_IS_CYTOTOXIC": arithmetic,
+                    "REACHES_TEN_YEARS_BY_HOLDING": ten_years,
+                    "years_alive_if_it_only_holds": (
+                        None if bar is None else
+                        round(tyh.survival_after_a_hold(margin, bar) / 365.0, 2)),
                     "margin_needed_to_hold": 0.0,
                     "margin_needed_to_clear": round(logs_needed * lk.LN10 / window, 4),
+                    "margin_needed_for_ten_years": (
+                        None if bar is None else
+                        round(tyh.margin_needed_to_reach(tyh.TEN_YEARS_DAYS, bar), 4)),
                 }
     return {
         "rows": len(rows),
         "holds": holds,
         "clears": clears,
         "clears_if_the_endpoint_is_cytotoxic": arith,
+        "reaches_ten_years_by_holding": reaches_ten_years,
         "holding_threshold_per_day": 0.0,
         "clearing_threshold_per_day": round(
             (6.5 if after_debulking else lk.LOGS_TO_ONE_CELL) * lk.LN10 / window, 4),
         "what_this_line_s_marks_mean": (
             "HOLDING. Every CLOSED in the route ledger and every positive site margin is a holding "
-            "statement, not a clearing one. The marrow is outside both tests because it closes by "
-            "replacing the compartment, which is not a rate."),
+            "statement, not a clearing one. The marrow is outside both tests and is now OPEN: "
+            "replacing the compartment was barred, and a replacement was never a rate anyway, so "
+            "that site needs 0.0582/day from a non-marrow-toxic mechanism and has none. A "
+            "replacement was not a rate in the first place, which is why it was outside both tests "
+            "even while it stood."),
         "detail": {str(k): v for k, v in rows.items()},
     }
 

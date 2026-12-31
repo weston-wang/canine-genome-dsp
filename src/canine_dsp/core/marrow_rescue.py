@@ -135,9 +135,11 @@ def does_the_gate_still_pass(control_share: float = 1.0) -> dict:
     same calculation as the tumour rather than compared against a cap.
     """
     before = ns.score_curve("programme of record", control_share,
-                            episodes=tuple(ns.PROGRAMME_OF_RECORD))
+                            episodes=tuple(ns.PROGRAMME_OF_RECORD),
+                            grid=ns.WITHIN_A_YEAR_GRID)
     after = ns.score_curve("programme of record with marrow rescue", control_share,
-                           episodes=the_programme_with_the_rescue())
+                           episodes=the_programme_with_the_rescue(),
+                           grid=ns.WITHIN_A_YEAR_GRID)
     rows = {}
     for b, a in zip(before.points, after.points):
         rows[f"{b.horizon_days:g} days"] = {
@@ -148,6 +150,11 @@ def does_the_gate_still_pass(control_share: float = 1.0) -> dict:
                                  - a.alive_under_standard_of_care, 4),
         }
     return {
+        "WITHDRAWN": (
+            "Wes barred replacing a compartment as well as removing one (2026-12-31). This "
+            "computation is kept because the figures are real and the reasoning is on the record, "
+            "but the route is not available and the marrow site is OPEN. Read WITHDRAWN and "
+            "THE_OPEN_REQUIREMENT in this module before quoting anything below."),
         "passes_without_the_rescue": before.passes,
         "passes_with_the_rescue": after.passes,
         "failing_horizons_with_it": after.failing_horizons,

@@ -919,8 +919,8 @@ def thin_sites_wired(n: int = 20_000) -> dict:
         stratified="published, not separable",
         why="the superseded charge, computed here only to report what dropping it bought",
         source="one anaesthetic episode, charged from the stratified range")
-    base = ns.score_curve("programme of record", 1.0, n=n)
-    withop = ns.score_curve("with castration, superseded", 1.0,
+    base = ns.score_curve("programme of record", 1.0, n=n, grid=ns.WITHIN_A_YEAR_GRID)
+    withop = ns.score_curve("with castration, superseded", 1.0, grid=ns.WITHIN_A_YEAR_GRID,
                             episodes=ns.PROGRAMME_OF_RECORD + (castration,), n=n)
     whole_base = ns.score("whole course", 1.0, n=n)
     whole_op = ns.score("whole course with castration", 1.0,

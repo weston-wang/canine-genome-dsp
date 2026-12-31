@@ -92,9 +92,11 @@ def by_compartment(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
 def the_gate_with_both_routes(control_share: float = 1.0) -> dict:
     """Net survival once the extra anaesthetic episodes the second route needs are charged."""
     before = ns.score_curve("programme of record", control_share,
-                            episodes=tuple(ns.PROGRAMME_OF_RECORD))
+                            episodes=tuple(ns.PROGRAMME_OF_RECORD),
+                            grid=ns.WITHIN_A_YEAR_GRID)
     after = ns.score_curve("programme of record with both delivery routes", control_share,
-                           episodes=tuple(ns.PROGRAMME_OF_RECORD) + (INTRATHECAL_ANAESTHESIA,))
+                           episodes=tuple(ns.PROGRAMME_OF_RECORD) + (INTRATHECAL_ANAESTHESIA,),
+                           grid=ns.WITHIN_A_YEAR_GRID)
     return {
         "passes": after.passes,
         "failing_horizons": after.failing_horizons,

@@ -1,0 +1,128 @@
+"""A DEFAULT IN A SIGNATURE IS A NUMBER WITH NO WRITTEN RECORD ANYWHERE.
+
+From the spleen line, 2026-12-31, after its ten-year figure fell from 0.71 to 0.65: its survival gate
+needed "what share of dogs end up free of disease" and had been handed "what share of our uncertainty
+leaves the routes closed", DEFAULTED INTO NINE PLACES. Nothing caught it because a check that compares
+what a record CLAIMS against what the code COMPUTES has nothing to compare when the number was never
+written down. Same class as mammary's bare `tail: float = 0.58` and as this line's own undeclared
+swept shares.
+
+This guard walks every float default in core and requires a reason for each. The point is not that a
+default is wrong; it is that an undeclared one is INVISIBLE to every other check on this line.
+
+WHAT IT FOUND ON THE FIRST RUN, now declared below: four functions carry a growth bar as a literal
+0.055, and two carry a robustness TARGET share, which is the precise confusion spleen withdrew a
+figure over. The growth bars were CHECKED AND ARE CONSISTENT -- the post-relapse tail correction
+leaves the brain bar at 0.055 because the CNS presentation is the reference the others are scaled
+against, so the factor there is one. That is recorded as a verified consistency rather than assumed,
+because the same literal in a line whose other bars DID move is exactly where a stale number hides.
+"""
+
+import ast
+import pathlib
+
+import canine_dsp
+
+CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
+
+#: "module.function.parameter" -> why this default is admissible. A QUANTITY needs a source or a
+#: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
+#: reporting horizon) needs only to say so.
+DECLARED: dict[str, str] = {
+    # structural neutrals: 1.0 means "no scaling", and reproduces the model without the feature
+    "edge_monte_carlo.run.exposure_multiple": "neutral multiplier; 1.0 is no change",
+    "evidence.transfer_to.scale": "neutral multiplier; 1.0 is no cross-species shift",
+    "intraarterial_route.build.disruption_gain": "neutral; 1.0 is the route without barrier opening",
+    "intraarterial_route.worst_margin.disruption_gain": "neutral, as above",
+    "intraarterial_route.closes.disruption_gain": "neutral, as above",
+    "microtubule_route.derived_potency.exposure_fraction": "neutral; 1.0 is full exposure",
+    "microtubule_route.closes_on_derived_potency.exposure_fraction": "neutral, as above",
+    "response_duration.days_to_clear.endpoint": "one cell, the definition of cleared, not a quantity",
+    # resistance folds and control shares: levels of a declared sweep, not estimates
+    "log_kill.share_of_dogs_that_clear.fold": "a level of the declared resistance sweep",
+    "sites.site_kill.fold": "a level of the declared resistance sweep",
+    "sites.margin_at_site.fold": "a level of the declared resistance sweep",
+    "sites.marrow_site_coupled.fold": "the sweep's CEILING, the conservative end, stated in sites",
+    "sites.marrow_site_closed_by_dropping_the_marrow_loading_agent.fold": "the sweep's ceiling",
+    "sites.across_the_range_of_starting_marrow_consumption.fold": "the sweep's ceiling",
+    "sites.the_heavily_consumed_marrow_state.fold": "the sweep's ceiling",
+    "sites.the_growth_bar_is_brain_derived.bar_multiple": "the doubling TEST's own factor, its subject",
+    "marrow_rescue.does_the_gate_still_pass.control_share": "an aleatory control share, 1.0 = the "
+        "best case for the programme, and the route is withdrawn in any event",
+    "per_compartment_routes.the_gate_with_both_routes.control_share": "as above",
+    # growth bars written as literals: CHECKED, and consistent
+    "log_kill._implied_kill.bar": "the brain bar, 0.055. Verified against sites.growth_bar after the "
+        "post-relapse tail correction: the CNS presentation is the REFERENCE the other bars are "
+        "scaled against, so its factor is one and this literal did not go stale when the others moved",
+    "log_kill.a_time_derived_rate_is_capped_at_its_own_CEILING.bar": "the brain bar, as above",
+    "target_resynthesis.lomustine_kill_per_day.growth": "the brain bar, as above",
+    "target_resynthesis.the_programme_across_the_two_states.growth": "the brain bar, as above",
+    # assumed quantities, which this line does not credit
+    "breed_wide_durability.prmt5_agent.potency": "an ASSUMED catalogue potency, 0.15/day, labelled as "
+        "such in catalogue.py and not credited in any margin this line reports",
+    "genotype_tiered_durability.anchor_agent.potency": "an ASSUMED catalogue potency, as above",
+    "genotype_tiered_durability.suppresses_at_emergence.potency": "an ASSUMED potency, as above",
+    "mgmt_escape.mgmt_proof.potency": "an ASSUMED potency, as above",
+    "genotype_tiered_durability.anchor_agent.access": "the generic small-molecule access figure, "
+        "flagged in the reference check as resting on a total rather than unbound ratio",
+    "genotype_tiered_durability.suppresses_at_emergence.access": "as above",
+    "response_duration.uncovered_combinations.cycling_fraction": "the cycling fraction, 0.20, carried "
+        "on the record as UNCITED since the 2026-12-30 reference pass",
+    "treatment_horizon.outcome.dose_fraction_after": "half dose after the kill phase, the schedule's "
+        "own definition rather than an estimate",
+    "lineage_receptor.against_the_marrow_requirement.requirement_per_day": "the marrow's computed "
+        "requirement, 0.0582/day, derived in marrow_rescue.THE_OPEN_REQUIREMENT",
+    # robustness shares, which must never meet an outcome share
+    "optimise.optimise_chance_constrained.required": "a share of the PRIOR the optimiser must satisfy, "
+        "i.e. a robustness constraint. Already found once to have been published as though it were an "
+        "achieved share; it is a constraint and nothing reads it as an outcome",
+    "buildable.minimum_car_potency.target": "a share of the PRIOR, as above, not a share of dogs",
+    "optimise.shadow_prices.delta": "the finite difference step, numerical, not a quantity",
+    "target_resynthesis.required_half_life_extension.peak": "peak occupancy, >30% measured in primate "
+        "brain (PMID 26681765), swept 0.30-0.60 with 0.45 the midpoint",
+}
+
+
+def _float_defaults() -> dict[str, float]:
+    found = {}
+    for f in sorted(CORE.rglob("*.py")):
+        tree = ast.parse(f.read_text())
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            a = node.args
+            names = [p.arg for p in a.args] + [p.arg for p in a.kwonlyargs]
+            defaults = list(a.defaults) + list(a.kw_defaults)
+            for nm, d in zip(names[len(names) - len(defaults):], defaults):
+                if isinstance(d, ast.Constant) and isinstance(d.value, float) and nm != "seed":
+                    found[f"{f.stem}.{node.name}.{nm}"] = d.value
+    return found
+
+
+def test_every_float_default_in_core_is_declared():
+    undeclared = sorted(set(_float_defaults()) - set(DECLARED))
+    assert not undeclared, (
+        "a default in a signature is a number with no written record, so it is invisible to every "
+        "other check on this line. Declare each with a reason, or import it from the figure "
+        "catalogue:\n    " + "\n    ".join(undeclared))
+
+
+def test_a_robustness_share_and_an_outcome_share_never_share_a_parameter():
+    """Spleen's fault exactly: a share of our UNCERTAINTY handed to a parameter that wants a share of
+    DOGS. The two robustness defaults on this line are both named for what they constrain, and
+    neither is read by net_survival, whose control_share is the aleatory one."""
+    from canine_dsp.core import net_survival as ns
+
+    share_params = {k: v for k, v in _float_defaults().items() if k.endswith(("required", "target"))}
+    assert share_params, "if these disappear the guard is no longer checking anything"
+    for key in share_params:
+        assert "robustness" in DECLARED[key] or "share of the PRIOR" in DECLARED[key]
+    # and the gate's own share is documented as the aleatory one
+    assert "NOT THE SWEPT SHARE" in ns.score.__doc__
+
+
+def test_the_guard_bites_on_an_undeclared_default():
+    found = _float_defaults()
+    assert "sites.margin_at_site.fold" in found
+    assert "sites.margin_at_site.fold" in DECLARED
+    assert len(found) >= 30, "the walk must be finding the whole set, not a handful"

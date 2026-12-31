@@ -243,18 +243,33 @@ def can_screening_rescue_a_row(margin: float, days: float = LONGEST_DOCUMENTED_D
 # same unknown enters the arithmetic twice, from both ends.
 LOMUSTINE_KILL_IMPLIED_BY_REGROWTH = (0.0206, 0.0455)
 
-#: WHAT THE TEN-YEAR HORIZON MEANS. Wording settled across the lines and adopted here unchanged,
-#: because it is disease-independent and the figures behind it are not.
+#: WHAT THE TEN-YEAR HORIZON MEANS. REWRITTEN TWICE ON 2026-12-31, BOTH TIMES BY WES, AND THE EARLIER
+#: WORDING IS KEPT BELOW AS SUPERSEDED RATHER THAN DELETED.
+#:
+#: (1) "no all of those hold, i believe these diseases are part of the reason why dogs dont live
+#:     longer, so 10 years is an important hold". TEN YEARS MEANS THE DOG IS ALIVE AT TEN YEARS. It is
+#:     not a conservative test standing in for something shorter, and a breed's usual age at death may
+#:     not be used as a ceiling, because the cancer deaths are INSIDE that figure.
+#: (2) "dont look at age as part of this, im saying that shouldnt be a factor in our search from the
+#:     getgo". AGE IS NOT AN INPUT AT ALL. Nothing on this line may bound what a cure is worth by how
+#:     long the dog would otherwise live, rank a stratum because its dogs are old, or argue that ten
+#:     years from an old dog exceeds a natural lifespan.
 HORIZON = (
+    "TEN YEARS MEANS THE DOG IS ALIVE AT TEN YEARS, and age is not a factor in reaching it. On this "
+    "line that is a CLEARING question and not a holding one: a hold lasts the dosing window plus the "
+    "time to regrow the logs it removed, which `ten_year_horizon` computes, and no row on this line "
+    "reaches ten years that way. What survives Wes's ruling and must be said rather than inferred is "
+    "that the immune-ageing term is a PATIENT-MODEL question about whether an agent works in the dog "
+    "it was measured in; it is not a lifespan ceiling and it is not a prize scaled by remaining life. "
+    "No prize, bar or comparator on this line is scaled by remaining life; checked by search, and the "
+    "one record that was has been superseded and is quoted below.")
+
+#: SUPERSEDED, kept verbatim so the change is legible. Nothing reads it.
+HORIZON_AS_IT_READ_BEFORE_WES_RULED = (
     "Ten years is a CONSERVATIVE TEST FOR CURE, not a prediction of ten more years of life. A dog "
     "with this disease is already old at presentation and a large breed's usual age at death leaves "
     "no room for ten more years, so the reachable form of the same goal is NO RECURRENCE FOR THE "
-    "REST OF THE DOG'S LIFE, of which ten years is the conservative test. No bar changes; what "
-    "changes is what the number is said to mean. "
-    "THIS LINE HAS no median age at presentation: two PubMed searches found none, and the age "
-    "figures another line holds are for ANOTHER DISEASE in another breed distribution, so importing "
-    "them as this line's would be the borrowed-cohort fault the growth-bar check warns against. The "
-    "wording above therefore rests on the general shape and not on a number of ours.")
+    "REST OF THE DOG'S LIFE, of which ten years is the conservative test.")
 
 
 def clearances_if_the_backbone_delivers(kill_per_day: float) -> dict:

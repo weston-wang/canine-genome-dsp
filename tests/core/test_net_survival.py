@@ -21,7 +21,10 @@ def test_the_mortality_term_is_actually_consulted():
 def test_a_programme_that_should_fail_the_gate_is_rejected():
     """The same procedural burden with no effective agent behind it."""
     r = ns.the_gate_bites(n=8000)
-    assert r["programme_of_record_passes_at_every_horizon"]
+    # WITHIN A YEAR it passes; AT TEN YEARS it does not, because a held disease resumes when the
+    # budget forces the course to stop. Both are asserted so neither can be quoted alone.
+    assert r["programme_of_record_passes_at_every_horizon_within_a_year"]
+    assert not r["programme_of_record_passes_at_ten_years"]
     assert not r["procedure_heavy_no_agent_passes"]
     assert r["procedure_heavy_no_agent_worst_gain_over_standard_of_care"] < 0
 
@@ -78,8 +81,15 @@ def test_the_gate_is_a_curve_and_not_an_endpoint():
     assert len(ns.TIME_GRID_DAYS) >= 4 and min(ns.TIME_GRID_DAYS) <= 30.0
     curve = ns.score_curve("programme of record", 1.0, n=4000)
     assert len(curve.points) == len(ns.TIME_GRID_DAYS)
-    # Mortality is front-loaded, so the earliest checkpoint must be the hardest one.
-    assert curve.worst.horizon_days == min(ns.TIME_GRID_DAYS)
+    # Mortality is front-loaded, so WITHIN A YEAR the earliest checkpoint is the hardest one. That
+    # was asserted of the whole grid until Wes's ten-year bar was added, and it is no longer true of
+    # the whole grid: at ten years a holding programme and standard of care are both at zero, so the
+    # worst point is the latest and the comparison there is degenerate rather than informative.
+    # Keeping both assertions is what stops either fact being quoted as the other.
+    year = ns.score_curve("programme of record", 1.0, n=4000, grid=ns.WITHIN_A_YEAR_GRID)
+    assert year.worst.horizon_days == min(ns.WITHIN_A_YEAR_GRID)
+    assert curve.worst.horizon_days == 3650.0
+    assert curve.points[-1].alive_under_the_programme == 0.0
     # And a programme passing only at the endpoint must be rejected by the curve.
     assert not ns.score_curve("no agent", 0.0, episodes=ns.PROCEDURE_HEAVY_NO_AGENT,
                               n=4000, include_marizomib=False).passes
