@@ -107,6 +107,7 @@ class Role(Enum):
     REGROWTH_INTERVAL = "how long the disease took to come back"
     PHARMACOKINETIC = "pharmacokinetic"
     RESPONSE = "share of dogs whose disease cleared"
+    THRESHOLD = "a level that has to be EXCEEDED for an agent to work"
     DUTY = "share of the time a kill is on"
     MORTALITY = "share of dogs the treatment itself kills"
     METHOD = "method parameter"
@@ -123,6 +124,12 @@ HIGHER_FLATTERS: Mapping[Role, bool] = {
     # A higher response rate, and a longer duty cycle, both make the programme look better; a
     # higher treatment mortality makes it look worse.
     Role.RESPONSE: True, Role.DUTY: True, Role.MORTALITY: False,
+    # A THRESHOLD runs the other way from a kill and the audit caught the difference: a kill is
+    # better when it is bigger, a threshold is better when it is SMALLER, because a smaller one is
+    # easier to stay above. Entering one as a kill made the conservative reading of a derived duty
+    # cycle come out LONGER than its central reading, which is how the mapping was found to be
+    # wrong -- a caveat that made the programme look better.
+    Role.THRESHOLD: False,
 }
 
 #: Roles where a spread between dogs is NOT read at its centre. A programme has to work in every
@@ -1125,3 +1132,231 @@ transferred(
               "the better half of the dogs. Which reading applies is decided by the role, not by "
               "this note.",
     lo=0.64, hi=1.0, spread=Spread.BETWEEN_INDIVIDUALS)
+
+
+# ---------------------------------------------------------------------------------------------
+# ACCESS: WHAT FRACTION OF THE SYSTEMIC EXPOSURE ARRIVES IN A COMPARTMENT
+#
+# An agent in the catalogue gets a key here for each compartment it is credited in, and for NO
+# OTHER. That is deliberate: a compartment with no stated access raises rather than defaulting, so
+# an agent is never quietly credited with reaching somewhere nobody has measured. Where a route
+# cannot be scored, the route table will report the site OPEN instead of inventing a number.
+# ---------------------------------------------------------------------------------------------
+
+convention(
+    "access_systemic", 1.0, "fraction of the systemic exposure",
+    "The compartment the dose is given into. One by definition, not by measurement.",
+    role=Role.ACCESS)
+transferred(
+    "access_csf_cytarabine_infusion", 0.62, "fraction of the plasma concentration", Role.ACCESS,
+    Species.DOG, Disease.NONE, "healthy dogs on a twelve-hour infusion", "PMID 1742843",
+    "Cytarabine in spinal fluid reached 0.62 of the plasma concentration during a twelve-hour "
+    "infusion. The only barrier access figure on this line measured in a dog.",
+    Direction.EQUAL,
+    "Healthy dogs, and for THIS question that is the right population rather than a compromise. "
+    "The quantity at issue is access to a sanctuary, and a sanctuary is by definition a "
+    "compartment behind an INTACT barrier; a dog with meningeal disease has a barrier already "
+    "broken, so measuring there would overstate what reaches a clone sitting behind an intact one. "
+    "Carried as equal rather than as a floor for that reason, and the species, the route and the "
+    "schedule are the same as the use. Only the drug's own ratio is transferred: nothing here "
+    "licenses the same figure for another compound.")
+convention(
+    "access_by_injection_into_the_compartment", 1.0, "fraction of the dose",
+    "A drug injected into the spinal fluid, or into the eye, is in that compartment. One by route "
+    "rather than by measurement. It says nothing about reaching the tissue BEYOND the fluid, which "
+    "is a separate compartment with no canine figure on this line.",
+    role=Role.ACCESS)
+transferred(
+    "access_marrow_donor_occupancy", 0.95, "fraction of the marrow that becomes donor", Role.ACCESS,
+    Species.DOG, Disease.NODAL_B, "12 dogs tested after a tissue-matched graft",
+    "PMID 35789057; PMID 12070043",
+    "Over 95% donor chimerism within two weeks in 12 of 12 dogs tested after full conditioning. A "
+    "graft does not reach the marrow, it REPLACES it, and this is the measured share of the "
+    "compartment that becomes donor.",
+    Direction.CEILING,
+    "Same species, another disease, and the direction matters: those dogs were grafted in "
+    "remission or with nodal disease, whereas in this disease the marrow is packed with blasts "
+    "competing for the same space, which can only impede occupancy. So the measured share is a "
+    "ceiling here. What is transferred is OCCUPANCY OF THE MARROW and nothing else -- in "
+    "particular it licenses no figure for the brain, where the resident cell is self-renewing and "
+    "not marrow-derived, which is a mistake this project has already made once on another line.",
+    qualifier="THE RANGE IS THE CONDITIONING, AND BOTH ENDS ARE MEASURED IN DOGS. Over 95% is what "
+              "full conditioning achieved. Under the gentler radio-antibody conditioning that this "
+              "line would prefer on toxicity grounds, stable mixed chimerism settled at donor "
+              "contributions of 30% to 70% past 27 weeks. So a graft given gently replaces between "
+              "a third and two thirds of the marrow and the rest stays the dog's own, which "
+              "matters here more than in a nodal disease: what stays is where the blast lives. A "
+              "verdict reads the low end, and the conditioning intensity is a choice the "
+              "programme has to make rather than a number to assume.",
+    lo=0.30, hi=0.95, spread=Spread.UNCERTAIN_CENTRE)
+transferred(
+    "radioantibody_dose_for_stable_engraftment_mci_per_kg", 1.4, "mCi/kg", Role.ACCESS, Species.DOG,
+    Disease.NONE, "15 research dogs in a dose de-escalation, plus 7 in the escalation before it",
+    "PMID 15316362",
+    "Engraftment was stable in every evaluable dog conditioned with 1.4 to 2.1 mCi/kg of the "
+    "alpha-emitter on the anti-CD45 antibody, and EVERY dog below 1.3 mCi/kg rejected its graft. A "
+    "measured canine dose-response with a threshold, which is a rarer thing on this line than a "
+    "potency. The antibody's biodistribution was separately measured to blood, marrow, lymph "
+    "nodes, spleen and liver.",
+    Direction.FLOOR,
+    "Healthy DLA-identical littermates, not dogs with this disease, and the direction is what makes "
+    "the figure usable: a dog whose marrow is full of blasts has more to displace, so the "
+    "healthy-dog threshold is the LEAST dose that could work here. Only the dose threshold "
+    "transfers. The toxicity half does NOT -- mild transient raised liver enzymes in 4 of 15 and no "
+    "graft-versus-host disease is what a research dog's liver does, not a sick dog's, and charging "
+    "that would be transferring the flattering half of one experiment.")
+
+# ---------------------------------------------------------------------------------------------
+# POTENCY BOUNDS FOR THE TWO CASES THE SHARED PRIOR DOES NOT COVER
+# ---------------------------------------------------------------------------------------------
+
+prior(
+    "kill_multiple_below_the_bar", 0.05, 1.0, "loguniform", "multiples of the growth bar", Role.KILL,
+    "For an agent that is MEASURED NOT TO CLEAR this disease on its own. Neither the glucocorticoid "
+    "nor the alkylator produced a single complete remission as a single agent in dogs with this "
+    "disease, so each must kill at less than the growth bar alone -- that is what failing to clear "
+    "means. It is not zero: both are in the four-drug protocol that does clear it in 12 of 21 "
+    "dogs, so they contribute. The range is bounded above by the bar, which is what the measured "
+    "negative says, and below by a twentieth of it, below which an agent could not contribute the "
+    "measured increment. Swept.",
+    source="PMID 6579048 for the negative, PMID 27402031 for the contribution")
+transferred(
+    "bcl2_blockade_multiple_t_lineage", 2.0, "multiples of the growth bar", Role.KILL,
+    Species.CANINE_CELLS, Disease.ACUTE_LYMPHOID,
+    "canine neoplastic lymphoid cells of this disease, outside the body",
+    "PMID 36433867",
+    "Canine neoplastic T cells were sensitive to BCL2 blockade at 0.023 micromolar, canine "
+    "neoplastic B cells essentially insensitive, and the unclassified leukaemias in between. The "
+    "potency is entered for the T-lineage and undifferentiated strata ONLY, and the agent has no "
+    "entry at all for the B-lineage stratum: this is the one place in the catalogue where the dog "
+    "data themselves split the strata.",
+    Direction.CEILING,
+    "Canine cells of this disease in culture, which is the right species and the right disease and "
+    "the wrong setting. A concentration that kills in a dish is a CEILING on what the same "
+    "concentration does in a dog, where the drug has to be free, has to reach the marrow niche and "
+    "has to work on a cell the stroma is protecting. Growth suppression in culture is also not a "
+    "kill per day, so what is transferred is the STRATUM SPLIT with a bounded multiple attached, "
+    "not an effect size: this project has already watched an assumed kill rate become the best "
+    "answer to every route on another line.",
+    lo=0.5, hi=2.0, dist="loguniform", spread=Spread.UNCERTAIN_CENTRE)
+
+
+# ---------------------------------------------------------------------------------------------
+# THE EYE, WHICH HAS TO CLOSE BY THERAPY
+#
+# Removing the eye is off the table on every line in this project, so the eye closes by treatment or
+# it stays open. Nothing systemic in this catalogue has a figure for either eye compartment, and the
+# two are kept apart because their barriers differ in kind: the front of the eye is bathed by a
+# secreted plasma ultrafiltrate, so a drug lands near its free fraction, while the vitreous has no
+# secreted inflow and sits below that. A drug injected INTO the vitreous sidesteps both.
+# ---------------------------------------------------------------------------------------------
+
+transferred(
+    "vitreous_concentration_24h_uM", 69.94, "micromolar", Role.ACCESS, Species.HUMAN,
+    Disease.NODAL_B, "3 eyes of 2 patients with intraocular lymphoma, sampled twice",
+    "PMID 20464643",
+    "Methotrexate in the vitreous was still 69.94 to 82.89 micromolar 24 hours after an "
+    "intravitreal injection, with a vitreous half-life of 12.4 to 21.5 hours, and the serum "
+    "concentration was NOT changed by adding the intravitreal dose to the systemic one.",
+    Direction.EQUAL,
+    "Human, another disease, and for this quantity that matters less than usual, which is the "
+    "reason to use it. This is an ABSOLUTE CONCENTRATION MEASURED IN THE COMPARTMENT AT ISSUE, not "
+    "a ratio into it, so the total-against-unbound trap cannot arise and no rodent partition "
+    "coefficient is involved. What sets it is the dose divided by the volume of a closed "
+    "compartment plus an elimination rate measured in that compartment; a dog's vitreous is "
+    "smaller than a person's, so the same concentration needs a smaller dose, which is "
+    "arithmetic rather than biology. Transferred as equal for that reason. ONLY THE EXPOSURE "
+    "TRANSFERS: the kill against a canine blast does not, and the 61 eyes cleared in that series "
+    "are evidence about a human nodal disease.",
+    qualifier="Read at the floor of the measured range and at the SHORTER half-life, so the "
+              "exposure is the least the measurement supports.")
+transferred(
+    "vitreous_half_life_hours", 12.4, "hours", Role.PHARMACOKINETIC, Species.HUMAN, Disease.NODAL_B,
+    "the same 3 eyes", "PMID 20464643",
+    "Elimination half-life of the antifolate from the vitreous, 12.4 to 21.5 hours, assuming "
+    "first-order kinetics.",
+    Direction.CEILING,
+    "Read at the SHORT end, which is the unflattering one: a faster fall means less time above a "
+    "killing concentration. Human eye, and the canine eye is smaller with a comparable route of "
+    "elimination, which would if anything shorten it further -- so the short end is the safe "
+    "reading rather than the pessimistic one.")
+class_assumption(
+    "antifolate_cytotoxic_threshold_uM", 0.1, 0.01, 0.1, "micromolar", Role.THRESHOLD,
+    "the drug class at the concentrations used in cell killing",
+    "The concentration at which this antifolate kills a lymphoid cell. NO CANINE MEASUREMENT IN "
+    "THIS DISEASE EXISTS, and this is entered as what it is: a CLASS ASSUMPTION, the first in this "
+    "ledger. It is used for one thing only -- to turn the measured vitreous concentration and "
+    "half-life into a duty cycle, by asking how long the compartment stays above a killing level. "
+    "Read at the unflattering end, a tenth of a micromolar, which shortens the duty cycle; at the "
+    "flattering end it would barely shorten it at all, which is itself informative: the measured "
+    "vitreous concentration is between 700 and 7000 times this assumption, so the duty cycle is "
+    "insensitive to it and the assumption is not load-bearing.")
+derived(
+    "duty_intravitreal_weekly", "fraction of the dosing interval", Role.DUTY,
+    ("vitreous_concentration_24h_uM", "vitreous_half_life_hours",
+     "antifolate_cytotoxic_threshold_uM", "hours_per_day"),
+    lambda get: min(1.0, (24.0 + math.log2(get("vitreous_concentration_24h_uM")
+                                          / get("antifolate_cytotoxic_threshold_uM"))
+                          * get("vitreous_half_life_hours")) / (7 * get("hours_per_day"))),
+    "How much of a weekly injection interval the vitreous spends above a killing concentration. "
+    "From the measured concentration at 24 hours, falling at the measured half-life, down to the "
+    "class-assumed threshold. The trial that measured the concentration dosed WEEKLY during "
+    "induction, so the interval is the one the measurement was made under rather than one chosen "
+    "here.")
+convention(
+    "access_eye_by_injection", 1.0, "fraction of the dose",
+    "A drug injected into the vitreous is in the vitreous. One by route. It says nothing about the "
+    "front of the eye, which is a separate compartment.",
+    role=Role.ACCESS)
+transferred(
+    "systemic_cost_of_the_intravitreal_route", 0.0, "fraction of the systemic budget", Role.HARM,
+    Species.HUMAN, Disease.NODAL_B, "the same 3 eyes", "PMID 20464643",
+    "Serum concentration was unchanged by adding the intravitreal injection to the systemic dose, "
+    "so the local route costs nothing against the whole-course toxicity budget.",
+    Direction.CEILING,
+    "Human, and the argument is physical rather than species-specific: the injected quantity is "
+    "microgrammes into a closed compartment, orders below a systemic dose, so it cannot move a "
+    "systemic exposure in any species. Read as a ceiling because the measurement is an absence of "
+    "change in three eyes rather than a demonstration of zero. The LOCAL harms are charged "
+    "separately and are not zero: corneal surface damage in 3 of 61 eyes and cataract in 6 of 61.")
+transferred(
+    "local_eye_harm_rate", 0.636, "share of eyes", Role.HARM, Species.HUMAN, Disease.NODAL_B,
+    "33 eyes of 22 people, split by injection schedule", "PMID 32397978",
+    "Corneal damage in 21 of 33 eyes overall after an average of 8.2 injections, and THE RATE IS "
+    "SET BY THE SCHEDULE: 86.4% on the intensive schedule -- twice weekly for four weeks, then "
+    "weekly for eight, then monthly -- against 25.0% in the eyes switched straight to monthly "
+    "injections once the eye was in remission, WITH NO OCULAR RECURRENCE in the reduced-frequency "
+    "group during follow-up. Visual acuity improved on both.",
+    Direction.UNSIGNED,
+    "People, not dogs, and what transfers is a PROCEDURE harm on the same organ, which is why it "
+    "transfers at all. Unsigned rather than signed, because two differences push opposite ways and "
+    "neither is measured: a dog is anaesthetised for every injection and cannot report the "
+    "surface discomfort that in a person brings the damage to attention early, which pushes the "
+    "rate UP, while a dog's course is shorter than the twelve months here, which pushes the number "
+    "of injections and therefore the rate DOWN. Only the harm transfers; nothing here licenses a "
+    "kill against a canine blast.",
+    qualifier="THIS IS WHAT A DOSE-RESPONSE FOR A LOCAL ROUTE SHOULD LOOK LIKE AND THIS LINE "
+              "RARELY GETS ONE: both ends measured, in the same series, under two stated "
+              "schedules, rather than a full-dose rate with the reduced-dose rate assumed. The "
+              "range is therefore the SCHEDULE and not uncertainty about a single number, and a "
+              "verdict reads the intensive end, because the schedule has not been chosen yet and "
+              "choosing it is the optimiser's job rather than this entry's. All three numbers are "
+              "measured: 21 of 33 eyes across the whole series is the central value, and the two "
+              "schedule arms are its ends. Against it stands a "
+              "measured efficacy cost in another series: twice-weekly induction cleared 36 of 36 "
+              "eyes against 16 of 22 on weekly or less (PMID 36963600), so the eye carries a real "
+              "trade between clearing and keratopathy that the dose search has to resolve.",
+    lo=0.25, hi=0.864, spread=Spread.UNCERTAIN_CENTRE)
+transferred(
+    "local_eye_harm_rate_milder_series", (9, 61), "share of eyes", Role.HARM, Species.HUMAN,
+    Disease.NODAL_B, "61 eyes of 40 people given seven injections", "PMID 34211136",
+    "A second series of the same procedure on a lighter schedule, seven injections in all: corneal "
+    "surface damage in 3 of 61 eyes and cataract in 6 of 61 over 12 to 73 months, with no "
+    "maculopathy, no vitreous haemorrhage, no optic atrophy, no sterile endophthalmitis and no "
+    "irreversible loss of vision attributable to the injections.",
+    Direction.FLOOR,
+    "Carried as the FLOOR of what the procedure costs, and kept as a separate entry rather than "
+    "merged with the schedule range above, because merging two series on different schedules into "
+    "one average would hide exactly the thing that decides this site. Same reasoning on species as "
+    "the entry above.",
+    lo=0.148, hi=0.23, dist="uniform", spread=Spread.UNCERTAIN_CENTRE)

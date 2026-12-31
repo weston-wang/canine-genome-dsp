@@ -20,14 +20,16 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 85 | `src/canine_dsp/blood_ledger.py` |
-| of which measured in dogs with this disease | 41 | |
+| numbers, each with its population, source and direction | 110 | `src/canine_dsp/blood_ledger.py` |
+| of which measured in dogs with this disease | 49 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
 | clones a programme must kill, worst burden, per lineage | 20 | computed, not listed |
 | sites, each carrying exactly one mark | 26 | `src/canine_dsp/blood_sites.py` |
 | of which block any claim of closure until assessed | 0 | the nerve row was split and assigned |
 | ways of killing, each with its escapes | 20 | `src/canine_dsp/blood_effectors.py` |
+| agents, tiered and wired to the escapes that defeat them | 20 | `src/canine_dsp/blood_catalogue.py` |
+| of which exist today / are near-future / are theoretical | 13 / 7 / 0 | |
 | agent classes in the candidate universe | 30 | `docs/BLOOD_UNIVERSE.md` |
 | growth per day a programme must beat, all four strata | 0.1645 | `src/canine_dsp/blood_growth.py` |
 
@@ -340,3 +342,75 @@ cure**, and the surviving cells came back with proliferation, survival and stemn
 up-regulated and behaved as disease-initiating cells (PMID 37928520). That is a measured negative
 against this line's quiescent-stem-cell escape, and it is why the response rates entered in the
 ledger are a calibration target for the kill and never evidence of closure.
+
+
+### B.5 — the agent catalogue (2026-12-31)
+
+`src/canine_dsp/blood_catalogue.py`, tests in `tests/test_blood_catalogue.py`. Twenty agents,
+thirteen that exist today and seven near-future, none theoretical. Seven classes are left out, each
+with a scientific reason recorded in `EXCLUDED` and never for the absence of canine data.
+
+**What a potency in the catalogue is.** Nobody has measured a per-drug kill per day in a dog with
+this disease. What has been measured is which regimens clear it and in what share of dogs, so
+potency is a **multiple of the growth bar drawn from a swept prior, and deliberately the same prior
+for most agents.** That is the honest state of the evidence, and it moves the discriminating
+information to where the evidence actually is: which strata an agent works in, which compartments it
+reaches, which escapes take its kill away, and whether its own trial in this disease showed it
+clearing. A test forbids any potency key from being graded as measured in a dog with this disease.
+
+Three potencies differ from the shared prior, and each difference is a measurement:
+
+| agent | potency | the measurement behind it |
+|---|---|---|
+| the glucocorticoid, the alkylator | bounded **below** the growth bar | each was given alone to dogs with this disease and produced no complete remission (PMID 6579048). Failing to clear is what killing less than the bar means |
+| BCL2 blockade | its own key, **and no B-lineage entry at all** | canine neoplastic T cells of this disease were sensitive at 0.023 µM and canine B cells essentially insensitive (PMID 36433867). Not a low number for the B stratum: no number. Asking for it returns "no kill in this lineage" |
+
+**The access figures, and the three findings that came out of requiring them.** An absent access
+figure raises rather than defaulting to zero or to full access, so an agent is never quietly
+credited with reaching somewhere nobody measured. Filling the table produced three results:
+
+1. **Only whole-body irradiation reaches the brain parenchyma.** A photon has no barrier to cross;
+   every drug in the catalogue either stops at one or has no measured figure. So the parenchyma
+   closes with radiation or it does not close — and radiation is a one-time whole-body exposure,
+   not something that can be repeated for ten years. That is a structural finding about this
+   disease, not a hole in the catalogue.
+2. **A graft replaces between a third and two thirds of the marrow, not all of it.** Over 95% donor
+   chimerism is what full conditioning achieved; under the gentler radio-antibody conditioning this
+   line would prefer on toxicity grounds, donor contribution settled at 30–70% past 27 weeks
+   (PMID 12070043). A verdict reads 0.30. In a nodal disease that would be a detail; here what
+   stays the dog's own is where the blast lives.
+3. **The eye closes by therapy or stays open**, since removing it is off the table on every line in
+   this project. The only agent with an eye figure is an antifolate injected into the vitreous, and
+   its figure is the best kind on this line: an **absolute concentration measured in the compartment
+   at issue**, 69.94–82.89 µM still present 24 hours after injection (PMID 20464643), so no
+   partition ratio and no total-against-unbound question arises. Its duty cycle is derived from
+   that concentration, the measured half-life and a class-assumed killing threshold — the first
+   class assumption in this ledger — and is insensitive to the assumption, because the measured
+   concentration is hundreds to thousands of times it.
+
+**The eye also gives this line something it rarely gets: both ends of a dose-response, measured.**
+Corneal damage ran at 86.4% on the intensive schedule against 25.0% when injections were cut back
+after remission, with no ocular recurrence in the reduced group (PMID 32397978), while a separate
+series found twice-weekly induction cleared 36 of 36 eyes against 16 of 22 on weekly or less
+(PMID 36963600). The project's standing rule is to derive a reduced-dose harm rate from the
+measured full-dose rate rather than sweep it flat; here both arms are measured in the same series,
+so nothing has to be derived, and the schedule is a trade for the dose search to resolve rather
+than a number for this record to pick.
+
+**A measured canine antagonism is enforced, not noted.** The hypomethylating agent increased
+resistance to the asparagine-depleting enzyme in canine lymphoid cells (PMID 24033105). A
+combination search that can put two antagonists together will, because the model only sees two
+kills adding, so `ANTAGONISM` rejects the pair outright: the direction is known and the size is not.
+
+**What the effector audit changed in the catalogue.** Before it, the caninised anti-CD20 antibody
+was vulnerable only to losing its antigen, which made it look stronger than the evidence supports.
+It is now charged against both effector-side escapes, because a naked antibody kills by fixing
+complement and by handing the cell to a macrophage and either arm can be shut off with CD20 fully
+displayed. The infused killer cells are likewise charged for the accelerator as well as the brake.
+
+**A machinery fix the audit caught in passing.** A threshold runs the other way from a kill: a kill
+is better when bigger, a threshold better when smaller, because a smaller one is easier to stay
+above. Entering the killing threshold as a kill made the conservative reading of the derived
+intravitreal duty cycle come out *longer* than its central reading — a caveat that made the
+programme look better, which is how the mapping was found to be wrong. `Role.THRESHOLD` now exists
+with the opposite flattery direction.
