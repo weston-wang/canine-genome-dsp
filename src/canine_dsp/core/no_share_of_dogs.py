@@ -172,6 +172,44 @@ WHAT_IT_DOES_NOT_REMOVE: dict[str, str] = {
     "the craniotomy's mortality": "Its risk factors are the tumour's, not the dog's.",
 }
 
+def mortality_by_presentation(n: int = 20_000, seed: int = 31) -> dict:
+    """Treatment mortality split by WHERE THE DISEASE PRESENTS, which is a property of the dog.
+
+    The single figure this line carried prices a craniotomy, ten radiation anaesthetics and six
+    sonications: the brain presentation. The fixed patient presents in the lung as often as the brain,
+    and that dog has no skull to open and no barrier to open, so it pays one lung operation and the
+    drugs. Thoracoscopic resection of lung masses: 61 of 61 dogs survived to discharge and 1 of 57 had
+    died by one month (PMID 38335731). Conditioned upward 1.0 to 1.5, as the craniotomy row is,
+    because that cohort was 81% carcinomas selected as resectable through a scope, while this
+    disease in these breeds usually involves the mediastinum as well (24 of 29, PMID 32323304).
+    """
+    import random
+
+    from . import net_survival as nsv
+
+    keep = {"mebendazole", "checkpoint antibody"}
+    lung = (nsv.Episode(
+        "lung lobectomy, 30-day death", 1, 57, times=1, conditioning=(1.0, 1.5), paid_by_day=30.0,
+        species="dog", stratified="none",
+        why="see mortality_by_presentation",
+        source="61 dogs, thoracoscopic lung lobectomy, 1 of 57 dead at one month (PMID 38335731)"),
+    ) + tuple(e for e in nsv.PROGRAMME_OF_RECORD if e.name in keep)
+    out = {}
+    for label, episodes in (("brain", nsv.PROGRAMME_OF_RECORD), ("lung", lung)):
+        rng = random.Random(seed)
+        draws = sorted(nsv.treatment_death(episodes, rng) for _ in range(n))
+        out[label] = {"survives_the_treatment": round(1 - sum(draws) / n, 3),
+                      "treatment_death_5th_to_95th": (round(draws[n // 20], 3),
+                                                      round(draws[-n // 20], 3)),
+                      "episodes": [e.name for e in episodes]}
+    out["what_it_changes"] = (
+        "The share that could not be split is split one level: presentation site is observable, so "
+        "it is a NAMED stratum with its own figure. What remains inside each stratum is still a "
+        "chance per procedure. It moves no closure, because no row closes in either stratum; it "
+        "moves what a closure would cost the dog once one exists.")
+    return out
+
+
 STILL_OWED = (
-    "The mortality ledger was built for the brain presentation. A lung presentation pays a lung "
-    "operation instead of a craniotomy, and that operation has no row here yet.")
+    "Re-score the antibody constructs outside the skull, where the reason they were rejected does "
+    "not apply.")

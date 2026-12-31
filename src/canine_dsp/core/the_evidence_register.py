@@ -131,12 +131,13 @@ FORWARD.update({
     "bispecific engager, antibody-drug conjugate and radionuclide against CD204": {
         "why_it_can_be_built": "Same target evidence; the protein, linker, payload and radiolabelling "
                                "chemistries are mature, the caninised antibody is not.",
-        "what_it_would_close": "NOT RE-SCORED, and said so. All three were rejected on antibody access "
-                               "of 0.001 at the brain edge; outside the skull this line's own antibody "
-                               "access is 0.05 to 0.20, so that reason does not transfer. What does "
-                               "transfer: the conjugate's mature payloads and the radionuclide both "
-                               "limit on marrow, and CD204 is on normal macrophages.",
-        "rate": "DERIVED only; not swept here because no payload-specific anchor has been read.",
+        "what_it_would_close": "All three were rejected on antibody access of 0.001 at the brain edge; "
+                               "outside the skull this line's own antibody access is 0.05 to 0.20, "
+                               "so that reason does not transfer. THE ENGAGER IS RE-SCORED in "
+                               "the_engager_outside_the_skull(). The conjugate and the radionuclide "
+                               "add a marrow-limiting payload to the same antibody and are not swept. "
+                               "CD204 is on normal macrophages, which is unpriced for all three.",
+        "rate": "DERIVED and swept for the engager over the cell-kill grid at antibody access.",
         "kept_by": "core/buildable.py",
     },
     "MTA-cooperative PRMT5 inhibitor (brain-penetrant) for the co-deleted subset": {
@@ -180,7 +181,7 @@ DROPPED_WITH_REASONS: dict[str, str] = {
 CELL_KILL_GRID_PER_DAY = (min(buildable.CAR_POTENCY_GRID), max(buildable.CAR_POTENCY_GRID))
 
 
-def what_the_cell_therapy_would_have_to_supply() -> dict:
+def what_the_cell_therapy_would_have_to_supply(modality: str = "cell") -> dict:
     """The forward construct against each open row, solved for the crossover rather than sampled.
 
     Shortfall = the clearing threshold minus the row's margin from cells-lost endpoints alone.
@@ -193,17 +194,21 @@ def what_the_cell_therapy_would_have_to_supply() -> dict:
     rows = {}
     for key, row in r["detail"].items():
         site = next(k for k in sites.SITES_BY_KEY if repr(k) in key)
-        access = sites.SITES_BY_KEY[site].cell
+        access = getattr(sites.SITES_BY_KEY[site], modality)
         short = max(0.0, r["clearing_threshold_per_day"]
                     - row["margin_from_CELLS_LOST_endpoints_only"])
         need = short / access
         rows[key] = {"shortfall_per_day": round(short, 4), "cell_access": access,
                      "potency_needed_per_day": round(need, 4),
                      "share_of_the_grid_at_or_above": round(max(0.0, (hi - need) / (hi - lo)), 3)}
+    closes_nowhere_on_the_grid = [k for k, x in rows.items()
+                                  if x["share_of_the_grid_at_or_above"] == 0.0]
     worst = max(rows.values(), key=lambda x: x["potency_needed_per_day"])
     return {
         "rows": rows,
         "rows_examined": len(rows),
+        "modality": modality,
+        "rows_out_of_reach_of_the_whole_grid": len(closes_nowhere_on_the_grid),
         "hardest_row_needs_per_day": worst["potency_needed_per_day"],
         "smallest_share_of_the_grid": min(x["share_of_the_grid_at_or_above"] for x in rows.values()),
         "moves_the_in_hand_count": False,
@@ -217,6 +222,18 @@ def what_the_cell_therapy_would_have_to_supply() -> dict:
             "manufacturing weeks. Neither has a rate on this line, so neither is priced and the "
             "construct is not reported as survivable."),
     }
+
+
+def the_engager_outside_the_skull() -> dict:
+    """The bispecific engager re-scored where its rejection reason does not apply.
+
+    It was rejected on antibody access of 0.001 at the brain edge. Outside the skull this line's own
+    antibody access is 0.05 to 0.20. It recruits the same killer cell as the cell therapy, so it is
+    swept over the same declared grid; only the access differs. The conjugate and the radionuclide
+    are NOT swept beside it: both add a marrow-limiting payload to the same antibody, so on this
+    line's budget they are the engager plus a charge, and neither has a payload anchor read here.
+    """
+    return what_the_cell_therapy_would_have_to_supply("antibody")
 
 
 def register() -> dict:

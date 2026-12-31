@@ -71,6 +71,7 @@ AXES: dict[str, Axis] = {
 #: undeclared and the guard fails on it.
 DECLARED: dict[str, str] = {
     "the_evidence_register.what_the_cell_therapy_would_have_to_supply": "POTENCY_AND_EXPOSURE",
+    "the_evidence_register.the_engager_outside_the_skull": "POTENCY_AND_EXPOSURE",
     "survivable.closes_and_survivable": "TOXICITY",
     "survivable.share_of_sweep_survivable": "TOXICITY",
     "sites.marrow_gates_coupled": "TOXICITY",

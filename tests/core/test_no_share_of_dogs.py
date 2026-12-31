@@ -40,4 +40,11 @@ def test_a_small_dog_is_over_the_marrow_budget_at_a_surface_area_dose():
 def test_the_patient_removes_what_it_removes_and_no_more():
     assert "the testis site" in ns.WHAT_THE_FIXED_PATIENT_REMOVES
     assert "inherited" in " ".join(ns.WHAT_IT_DOES_NOT_REMOVE)
-    assert "lung" in ns.STILL_OWED
+
+
+def test_treatment_mortality_is_split_by_presentation_site():
+    """A lung presentation pays a lung operation, not a craniotomy and sixteen anaesthetics."""
+    m = ns.mortality_by_presentation(n=6_000)
+    assert m["lung"]["survives_the_treatment"] > m["brain"]["survives_the_treatment"]
+    assert "craniotomy, 30-day death" in m["brain"]["episodes"]
+    assert not any("craniotomy" in e or "sonication" in e for e in m["lung"]["episodes"])

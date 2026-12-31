@@ -63,3 +63,11 @@ def test_the_forward_construct_is_solved_per_row_and_moves_no_in_hand_count():
         assert row["potency_needed_per_day"] >= row["shortfall_per_day"]
     assert "antigen" in w["what_it_does_not_close"]
     assert "not reported as survivable" in w["what_is_not_yet_charged"]
+
+
+def test_the_engager_is_rescored_outside_the_skull_and_is_weaker_than_the_cell():
+    cell = er.what_the_cell_therapy_would_have_to_supply()
+    engager = er.the_engager_outside_the_skull()
+    assert engager["modality"] == "antibody" and engager["moves_the_in_hand_count"] is False
+    assert engager["hardest_row_needs_per_day"] > cell["hardest_row_needs_per_day"]
+    assert engager["rows_out_of_reach_of_the_whole_grid"] >= cell["rows_out_of_reach_of_the_whole_grid"]
