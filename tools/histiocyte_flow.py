@@ -113,6 +113,15 @@ def build() -> str:
     worst = curve.worst
 
     dt = displayed_target()
+    from canine_dsp.core import log_kill as _lk
+    _lkv = _lk.verdict()
+    lk_logs = _lk.LOGS_TO_ONE_CELL
+    lk_undetect = _lk.LOGS_TO_UNDETECTABLE
+    lk_hidden = _lk.LOGS_BETWEEN_UNDETECTABLE_AND_GONE
+    lk_window = _lk.LONGEST_DOCUMENTED_DOSING_DAYS
+    lk_rows = _lkv["rows"]
+    lk_clear = len(_lkv["clearances"])
+    lk_rem = len(_lkv["remission_only"]) + len(_lkv["no_margin_at_all"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -288,6 +297,17 @@ footer{{color:var(--muted);font-size:13px;max-width:78ch}}
       <tr><td>Chance-constrained optimum &mdash; computed, not taken</td><td>{cp.ALTERNATIVE.mebendazole_dose:.2f}</td><td>{cp.ALTERNATIVE.sessions}</td><td class="ok">{cp.ALTERNATIVE.worst_margin_per_day:+.4f} / day</td><td class="ok">{cp.ALTERNATIVE.survivable_share:.1%}</td></tr>
     </tbody>
   </table>
+  <div class="note" style="margin-top:14px">
+    <p style="margin:0 0 6px"><b>A closed route is not a cleared tumour, and the difference is {lk_hidden:.0f} logs.</b>
+    A closed route means the treatment beats growth <i>while it is being given</i>, and the toxicity budget forces every course to stop.
+    A presentation found before any symptom is about 1.1&nbsp;cm&sup3;, so {lk_logs:.0f} logs to one cell &mdash; but only {lk_undetect:.0f} log to
+    &ldquo;radiographically undetectable&rdquo;. That is what the word <i>remission</i> hides.</p>
+    <p class="sub" style="margin:0">Tested against the longest dosing duration ever documented in this disease at this site in a dog,
+    {lk_window:.0f} days (PubMed, <a href="https://doi.org/10.5326/JAAHA-MS-7417">DOI</a>):
+    <b>{lk_clear} of {lk_rows} site rows clear and {lk_rem} are remissions.</b> What clears is a dog that responds to the standard drug
+    at no resistance. Both brain compartments clear at no resistance, each under the route that serves it, and neither at twentyfold.
+    The marrow closure is the only one this arithmetic does not touch, because replacing a compartment is not a rate that stops when the course does.</p>
+  </div>
   <p class="sub" style="margin-top:8px"><b>Where margin traded against confidence, confidence was taken</b>, and that is defensible rather than merely cautious: the chosen margin is <b>2.71 times the growth bar</b> it has to beat, so what is given up is spare capacity and not the difference between closing and not closing. The alternative stays computed and on the record, with its price known, in case the bar is ever revised upward.</p>
 </section>
 

@@ -169,3 +169,45 @@ def verdict(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:
             "remission, and this line has separately computed that one surviving cell reaches "
             "lethal burden in under three years, which is what the remission costs."),
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE ONE AXIS THAT MOVES THE STARTING BURDEN, and it does not rescue the resistant rows.
+#
+# Burden is the NUMERATOR of the log requirement, so the only lever other than a longer window or a
+# bigger margin is finding the tumour smaller. That is not hypothetical in this breed: a screening
+# programme every six months in Bernese Mountain Dogs over four years of age, using diagnostic
+# imaging and serum ferritin, found five dogs with EARLY disseminated disease and no dog became
+# symptomatic without having been detected within six months (PMID 22235831). So the axis is real
+# and documented in the right breed.
+#
+# IT BUYS NOTHING WITHOUT A BETTER TREATMENT, and the same paper says so: median survival for the
+# EARLY-detected dogs was 226 days. The arithmetic here gives the mechanism rather than restating
+# the observation. A screening-detected lump is at best around the imaging floor, 0.04 cm3, which
+# still holds a few million cells. The burden that WOULD make a fourfold-resistant row clear inside
+# the 278-day window is computed by `burden_that_would_clear` and comes out one to two orders of
+# magnitude BELOW that floor. So screening cannot reach the burden the resistant rows need: it moves
+# the numerator by about two logs and they are short by more. The lever on those rows is the margin,
+# not the staging, which is the same conclusion the 226 days reports from the other direction.
+#: The smallest lump these imaging studies can resolve, as volume. From the bladder line's
+#: calibration, which this line adopts rather than re-deriving.
+IMAGING_FLOOR_CM3 = 0.04
+PRESENTATION_CM3 = 1.1
+
+
+def burden_that_would_clear(margin: float, days: float = LONGEST_DOCUMENTED_DOSING_DAYS) -> float:
+    """The starting cell count a given margin could drive to one cell inside the window."""
+    return 10.0 ** logs_removed(margin, days)
+
+
+def can_screening_rescue_a_row(margin: float, days: float = LONGEST_DOCUMENTED_DOSING_DAYS) -> dict:
+    """Whether finding the tumour at the imaging floor would make this row a clearance."""
+    cells_per_cm3 = BURDEN / PRESENTATION_CM3
+    at_the_floor = cells_per_cm3 * IMAGING_FLOOR_CM3
+    needed = burden_that_would_clear(margin, days)
+    return {
+        "cells_at_the_imaging_floor": at_the_floor,
+        "burden_this_margin_could_clear": needed,
+        "logs_still_short": round(math.log10(at_the_floor / needed), 2) if needed > 0 else None,
+        "screening_would_make_it_clear": needed >= at_the_floor,
+    }

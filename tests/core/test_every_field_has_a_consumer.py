@@ -120,3 +120,46 @@ def test_no_numeric_or_callable_name_in_core_is_read_by_nothing():
     assert not dead, (
         "public names in core that nothing reads -- either wire each into a production path, give "
         "it a reason on DEAD_ON_PURPOSE, or delete it:\n  " + "\n  ".join(sorted(dead)))
+
+
+def test_this_guard_fails_on_a_planted_dead_field():
+    """A GUARD THAT PASSES EVERYTHING LOOKS LIKE ONE THAT WORKS.
+
+    From the mammary line, where four new guards inferred a mechanism or a unit from WORDING and
+    each got it wrong, one of them passing everything because its pattern matched nothing. This
+    guard reads the parse tree and the VALUE's type rather than prose, which is the same lesson this
+    line learned when a digits-only citation check reported the wrong records; but reading structure
+    is not the same as biting, so here is the planted fault.
+    """
+    import canine_dsp.core.log_kill as victim
+
+    # Assembled rather than written out, because the guard counts occurrences in the test files
+    # too -- a literal here would make the planted name look consumed and the bite would not fire.
+    planted = "_".join(("ZPLANTED", "WINDOW", "NOTHING", "READS"))
+    setattr(victim, planted, (1.0, 21.0))
+    path = pathlib.Path(victim.__file__)
+    original = path.read_text()
+    path.write_text(original + f"\n{planted} = (1.0, 21.0)\n")
+    try:
+        try:
+            test_no_numeric_or_callable_name_in_core_is_read_by_nothing()
+        except AssertionError as caught:
+            assert planted in str(caught)
+        else:
+            raise AssertionError("the guard did not bite on a planted dead numeric field")
+    finally:
+        path.write_text(original)
+        delattr(victim, planted)
+
+
+def test_this_guard_does_not_bite_on_a_prose_record():
+    """The scope matters as much as the bite: seventy prose records are unreferenced by design."""
+    import canine_dsp.core.log_kill as victim
+
+    path = pathlib.Path(victim.__file__)
+    original = path.read_text()
+    path.write_text(original + '\nA_FINDING_KEPT_VISIBLE = "the answer that was withdrawn"\n')
+    try:
+        test_no_numeric_or_callable_name_in_core_is_read_by_nothing()
+    finally:
+        path.write_text(original)

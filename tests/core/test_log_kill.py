@@ -52,3 +52,45 @@ def test_the_marrow_site_is_not_scored_at_a_margin_it_does_not_have():
     """It closes by clearing and replacing the compartment, which is not a log kill."""
     rows = lk.against_the_programme()
     assert not any("marrow" in site for site, _, _ in rows)
+
+
+def test_no_site_borrows_another_sites_growth_bar():
+    """From the mammary line, and the direction is the counterintuitive part.
+
+    Growth sits in the DENOMINATOR of the clearance requirement, so borrowing the FASTEST stratum's
+    rate makes the requirement look easier everywhere, not harder. A single bar across strata is
+    therefore not the conservative choice it looks like. This line derives a bar per site from that
+    site's own cohort, and the log-kill arithmetic reads the per-site margins rather than the brain
+    ones, so nothing borrows. The test pins that, because the whole of `log_kill` rests on it.
+    """
+    from canine_dsp.core import sites
+
+    bars = {k: row["bar_per_day"] for k, row in sites.derived_bar_verdicts()["derived"].items()
+            if "bar_per_day" in row}
+    assert len(set(round(b, 5) for b in bars.values())) > 1, (
+        "every site reading the same bar would mean one cohort is speaking for all of them")
+    brain_bar = 0.055
+    assert not all(abs(b - brain_bar) < 1e-9 for b in bars.values())
+    # And the arithmetic reads those margins, not a brain-derived one.
+    import inspect
+    src = inspect.getsource(sites.with_the_standard_drug_at_a_reduced_dose)
+    assert "derived_bar_verdicts" in src
+
+
+def test_screening_moves_the_numerator_and_still_does_not_rescue_the_resistant_rows():
+    """The one axis on the starting burden, and the mechanism behind a measured 226 days."""
+    from canine_dsp.core import sites
+
+    key = "perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)"
+    by_fold = sites.with_the_standard_drug_at_a_reduced_dose()["by_site"][key]
+    rescued = lk.can_screening_rescue_a_row(by_fold[1.0]["responds"])
+    assert rescued["screening_would_make_it_clear"], "the row that already clears, clears"
+    for fold in (4.0, 20.0):
+        for state in ("responds", "does_not_respond"):
+            r = lk.can_screening_rescue_a_row(by_fold[fold][state])
+            assert not r["screening_would_make_it_clear"], (
+                "finding the tumour at the imaging floor is worth about two logs and these rows "
+                "are short by more, so the lever is the margin and not the staging")
+            assert r["logs_still_short"] > 1.0
+    assert "22235831" in lk.__doc__ or "22235831" in open(
+        lk.__file__).read(), "the screening evidence must be cited where it is used"
