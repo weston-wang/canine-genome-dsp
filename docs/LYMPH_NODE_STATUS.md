@@ -20,6 +20,25 @@ near-future agents count, theoretical ones do not.
 `tests/test_lymphoma_universe.py`, **93 passed in 56 minutes** at commit `45ed768`, which is the finished code of this
 session. The number here is only ever the last validated FULL run, and it is not updated until another one finishes.
 
+### READ THIS FIRST (section M.55): every reported closure depends on a CAR-T rate the record does not state
+
+The four margins below are computed with the CAR-T kill at **0.35/day**, the CENTRAL value of the human model of Kimmel
+2021 (PMID 33757357). The catalogue record for those same agents states **0.12/day**, the LOW end of that model, and
+section M.54 spent this session pinning the records to 0.12. Re-solved at 0.12 with nothing else changed, **nothing
+closes**: B body -0.0183, T body -0.0183, B brain -0.0307, T brain -0.0294. The threshold is between 0.12 and 0.18/day.
+
+The cause: `lymphoma_citations.unpinned()` read `core.lymphoma_grounded.grounded_agents`, while the linear program reads
+`lymphoma_unknowns_mc.agent_pool`, built from `lymphoma_joint.CENTRAL`. The guard certified the records as pinned while
+the optimiser consumed something else. That is this session's own running lesson landing on its own work one pass later,
+and it is why an audit written in the same pass as the fix is worth very little.
+
+Neither 0.12 nor 0.35 is wrong in itself -- they are the low and central of one published model. What is wrong is that
+the record and the reported verdict disagree about which is in force. **Which may be used is a judgement about how far a
+human CAR-T model transfers to a dog, and it is the user's to make, so it is reported rather than resolved.**
+`lymphoma_which_pool.disagreements()` and `the_verdict_at_the_rate_the_record_states()` compute both; a test fixes the
+known disagreements as a set so a new one cannot appear unnoticed. Section M.40's "the floor clears all four thresholds"
+is about the 0.60 retained-kill fraction under exhaustion, a different quantity, and does not cover this.
+
 ### The programme
 
 `lymphoma_sustained.REPORTED_PROGRAMME`, a mixed-dose chance-constrained programme solved per lineage and site, not a
@@ -1556,3 +1575,36 @@ bundled rather than less. A guard that penalises its own repair is wrong. With d
 the catalogue, 4 of them on agents in the reported programme, and those four are named in the test as a **ratchet**: the
 count cannot grow quietly, and it is not claimed to be zero, because driving it to zero is a rewrite of prose rather than a
 correction of a number.
+
+## M.55 - the guard read a different pool from the one the optimiser uses
+
+Full detail is in `src/canine_dsp/lymphoma_which_pool.py`, and the headline is at the top of this file because it changes
+the verdict. In short: the record says the CAR-T kills at 0.12/day and the solver credits it with 0.35/day; all four
+closures depend on 0.35; the threshold is between 0.12 and 0.18/day; and the M.54 guard missed it because it read
+`grounded_agents` while the linear program reads `agent_pool`.
+
+Three further checks were run in the same pass and are recorded here rather than claimed as clean.
+
+**Escapes audited against the ways of killing, not the papers the catalogue was built from.** Two findings. The
+**B-lineage identity switch** is marked NOT APPLICABLE in every programme at every site, in both lineages -- it is filed
+as a change of STRATUM and is never set against any way of killing, which is the one shape an escape list cannot catch by
+itself. And **E10, the macrophage checkpoint (CD47/SIRPa), has no counter-agent in the catalogue at all**: the paper the
+escape cites, PMID 27856424 (doi 10.1158/2326-6066.CIR-16-0105), is the same paper that reports the counter -- high-affinity
+SIRPa variants antagonising canine CD47 as Fc fusions, single-agent efficacy in a canine-lymphoma xenograft, and with the
+canine anti-CD20 antibody 1E4-cIgGB **cures in 100% of mice**. The citation was being used for half of what it says. Under
+rule 13 a class may be excluded only for a stated scientific reason, and absence is not one; the rate is NOT catalogued and
+stays swept, because a xenograft cure is not a kill per day in a dog.
+
+**The conservative-direction inputs, which nothing questions because they never flatter.** `RULE_REVERSIBLE_CAP = 0.50`
+is a bare literal with a one-line comment and no source anywhere, and it is the denominator that turns every measured
+event rate into an organ load -- so **every load in this model is its trial's event rate doubled**. It is load-bearing:
+the programmes tolerate only about 1.24x the catalogued loads, and the marrow is the binding organ once the disease takes
+its share. It survived every audit because the audit instinct fires on inputs that flatter.
+
+**Distant credit, and why the blanket version of that test is wrong here.** Halving every agent's access takes B body from
++0.1092 to +0.0095 and T body to -0.0138. But that double-charges on this line: the body potencies are whole-dog outcome
+calibrations against arms whose failure mode IS disseminated disease (rabacfosadine progression-free interval,
+cyclophosphamide progression-free interval, the two vaccines' survival ratios, the add-back's tumour-free survival), so the
+extranodal discount is already inside them. Done per agent instead -- the site the depth was measured at against the site it
+is credited at -- the body is largely exempt and the exposure is the brain, where the intrathecal pump and the thiotepa
+consolidation are the only entries with a measurement at that site.

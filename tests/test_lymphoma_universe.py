@@ -2309,3 +2309,27 @@ def test_every_figure_is_pinned_in_the_field_that_carries_it():
         ("cytarabine ocfosfate, oral continuous", "potency_evidence"),
     ], in_live
     assert len(C.bundled()) <= 18, len(C.bundled())
+
+
+def test_the_record_and_the_optimiser_agree_on_every_rate_or_the_disagreement_is_recorded():
+    """Section M.55. The M.54 guard read `grounded_agents`; the linear program reads `agent_pool`, built from
+    `lymphoma_joint.CENTRAL`. For the two CAR-Ts the two disagree -- 0.12/day in the record, 0.35/day in the solver --
+    and all four reported closures depend on the higher figure. The guard certified the records as pinned while the
+    optimiser consumed something else, which is the whole night's lesson landing on my own work one pass later.
+
+    This test does NOT assert agreement, because which value may be used is a judgement about how far a human CAR-T
+    model transfers to a dog, and that is the user's call. It asserts that the disagreement is exactly the known set,
+    so a NEW one cannot appear unnoticed."""
+    from canine_dsp import lymphoma_which_pool as W
+
+    seen = {(d["agent"], d["the_optimiser_uses"], d["the_record_states"]) for d in W.disagreements()}
+    assert seen == {
+        ("CD5 + CD7 dual-target CAR-T (canine binder) [buildable]", 0.35, 0.12),
+        ("CD5 + CD7 dual-target CAR-T, intraventricular/intrathecal [buildable]", 0.35, 0.12),
+        ("CD7-directed CAR-T (canine binder, fratricide-resistant) [buildable]", 0.35, 0.12),
+        ("CD7-directed CAR-T, intraventricular/intrathecal [buildable]", 0.35, 0.12),
+        ("tandem CD19/CD20 CAR-T (canine binder) [buildable]", 0.35, 0.12),
+        ("tandem CD19/CD20 CAR-T, intraventricular/intrathecal [buildable]", 0.35, 0.12),
+        ("persistence-engineered canine-binder CAR-T (specification)", 0.35, 0.12),
+        ("prednisolone (glucocorticoid)", 0.0098, 0.1),
+    }, sorted(seen)
