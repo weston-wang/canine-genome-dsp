@@ -3687,3 +3687,48 @@ toxicity budget is the model working), and three further tests check that the gu
 catches each of the three wordings actually found here, and it does not fire on a properly withdrawn record.
 Writing a guard is not running a guard, and a guard that cannot fail is not a guard — this line has shipped
 one of each.
+
+---
+
+## The CNS figure's pointer, and why the subject sweep passed it (2026-12-31)
+
+Passed on from another line, unverified by them, and **real**. One record carried the CNS figure under
+the wrong paper.
+
+According to PubMed, the two papers are:
+
+- **Snyder 2008**, *Secondary intracranial neoplasia in the dog: 177 cases (1986-2003)*, J Vet Intern Med
+  22(1):172-7, PMID 18289306, [DOI](https://doi.org/10.1111/j.1939-1676.2007.0002.x). 177 dogs at
+  post-mortem; **51 (29%) were this tumour**, ahead of pituitary tumours (25%), lymphosarcoma (12%) and
+  metastatic carcinoma (12%). **This is the source of the figure.**
+- **Marr 2021**, *A Review of Proliferative Vascular Disorders of the Central Nervous System of Animals*,
+  Vet Pathol 58(5):864-880, PMID 33302811, [DOI](https://doi.org/10.1177/0300985820980707). A **review**,
+  whose abstract describes "the highly malignant and invariably multifocal metastatic hemangiosarcoma".
+  **This is the source of the multifocality claim, and it reports no series of 177.**
+
+**What was wrong:** `hsa_site_enumeration`'s CNS row stated *both* claims under the Marr pointer alone.
+**What was not wrong:** the figure, and every primary record. `hsa_escape_audit`,
+`docs/SPLEEN_STATUS.md` §route 9 and `docs/SPLEEN_DURABLE_RESPONSE.md` all cite Snyder 2008 with journal,
+volume and pages. Nothing downstream read the wrong pointer and **no number moves**. Two other records
+stated 51/177 with no pointer at all; both now name Snyder.
+
+**Why the sweep passed it — both reasons are properties of the sweep, not of the record:**
+
+1. **It asked a subject question.** It resolved each PMID and asked whether the paper is on topic. Marr 2021
+   is squarely on topic, canine CNS disease of this tumour, so a subject check cannot fail here. This is the
+   **subject-of-claim** mismatch this line already recorded for the BET-versus-demethylase case, not the
+   wrong-subject kind. The sweep's own conclusion — zero pointers resolve to an unrelated subject — is still
+   true.
+2. **The record did not exist when the sweep ran.** `hsa_site_enumeration` was written later the same night,
+   in a later commit. A sweep covers the record as it stood and cannot cover a record written after it, and
+   nothing re-ran it. That is the same hole that let the gated wording survive earlier tonight.
+
+**Structural cause:** a field holding two claims and one pointer. The pointer then attaches to whichever
+claim the reader happens to check. Same bundling fault as a ledger row holding two organs under one mark.
+
+**Fix is a test, not another sweep.** `hsa_citation_audit.FIGURE_TO_ITS_SOURCE` pins each figure that travels
+between records to the PMID that reports it, and `tests/test_hsa_citation_audit.py` fails if any module states
+the figure without that PMID in the same record. Unlike a sweep it covers records written after it. It found
+two more instances while being written: the cytotoxicity deficit (18.2 ± 16.1 points) travelled through five
+modules with its pointer in only three. Both are now cited. Marr is also labelled a **review** rather than a
+series, since its multifocality claim is load-bearing for route 9's geometry argument.

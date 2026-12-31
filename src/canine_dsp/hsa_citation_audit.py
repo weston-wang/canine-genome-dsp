@@ -314,3 +314,59 @@ UNCITED_FIGURE_SWEEP = {
         "which ten-year durability fails, 26-73% against a swept plausible range of 2-10% -- not on "
         "this ceiling. Correcting the attribution moves no number.",
 }
+
+
+# =============================================================================================
+# WHY THE SUBJECT SWEEP PASSED A WRONG POINTER (2026-12-31). Passed on from another line and
+# confirmed here: the CNS figure "51 of 177" was carried under PMID 33302811 in one record.
+# =============================================================================================
+
+THE_SUBJECT_SWEEP_COULD_NOT_SEE_THIS = {
+    "what_was_wrong": "hsa_site_enumeration's CNS row stated two claims -- that this tumour is the "
+                      "largest single source of secondary brain tumours in dogs at 51 of 177, and "
+                      "that the deposits are invariably multifocal -- under one pointer, PMID "
+                      "33302811. The multifocality is that paper's (Marr 2021, a REVIEW of "
+                      "proliferative vascular disorders of the animal CNS, which says 'highly "
+                      "malignant and invariably multifocal metastatic hemangiosarcoma'). The count "
+                      "is not: it is Snyder 2008, PMID 18289306, 177 dogs at post-mortem, 51 (29%) "
+                      "this tumour, ahead of pituitary tumours at 25%.",
+    "what_was_NOT_wrong": "the figure itself, and the line's primary records. hsa_escape_audit, "
+                          "docs/SPLEEN_STATUS.md and docs/SPLEEN_DURABLE_RESPONSE.md all cite "
+                          "Snyder 2008 with the journal, volume and pages. Nothing downstream read "
+                          "the wrong pointer, and no number moves.",
+    "why_the_sweep_passed_it": (
+        "two reasons, and both are properties of the sweep rather than of the record. "
+        "(1) THE SWEEP ASKED A SUBJECT QUESTION. It resolved each PMID and asked whether the paper "
+        "is on topic. Marr 2021 is squarely on topic -- canine CNS hemangiosarcoma -- so a subject "
+        "check cannot fail here. This is the SUBJECT-OF-CLAIM mismatch already recorded on this "
+        "line for the BET-versus-demethylase case, not the wrong-subject kind found elsewhere. The "
+        "sweep's own conclusion said so: zero pointers resolve to an unrelated subject, which "
+        "remains true. "
+        "(2) THE RECORD DID NOT EXIST WHEN THE SWEEP RAN. hsa_site_enumeration was written later "
+        "the same night, in a later commit. A sweep is a pass over the record as it stood; it "
+        "cannot cover a record written after it, and nothing re-ran it."
+    ),
+    "the_structural_cause": "a field holding TWO claims and ONE pointer. Where a field states a "
+                            "count and a mechanism together, the pointer attaches to whichever "
+                            "claim the reader happens to check. Split the claims or carry both "
+                            "pointers; this is the same bundling fault as a ledger row holding two "
+                            "organs under one mark.",
+    "the_fix_is_a_test_not_another_sweep": "FIGURE_TO_ITS_SOURCE below pins each figure that "
+                                           "travels between records to the PMID that reports it, "
+                                           "and a test fails if any module states the figure "
+                                           "without that PMID nearby. Unlike a sweep it covers "
+                                           "records written after it.",
+    "also_worth_saying": "Marr 2021 is a REVIEW, so even the multifocality claim rests on a "
+                         "secondary source stating it as the authors' characterisation. It is "
+                         "load-bearing for route 9's geometry argument (no focal measure applies), "
+                         "so it is labelled as a review rather than as a series.",
+}
+
+# A figure that travels between records, and the PMID of the paper that actually reports it.
+# Add a row whenever a figure starts appearing in more than one module.
+FIGURE_TO_ITS_SOURCE = {
+    "51 of 177": "18289306",
+    "51/177": "18289306",
+    "8.7%": "21852509",
+    "18.2 +/- 16.1": "41209004",
+}

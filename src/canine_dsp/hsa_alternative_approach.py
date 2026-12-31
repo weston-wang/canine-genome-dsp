@@ -458,7 +458,8 @@ CORTICOSTEROIDS_ARE_A_THIRD_TIMING_CONSTRAINT = {
                           "components belong after the surgical and chemotherapy backbone, not "
                           "inside it. This record used to end 'gated on recovered effector "
                           "function'; withdrawn 2026-12-31, because the recovery deficit is a "
-                          "measured distribution (18.2 +/- 16.1 points) and is swept in "
+                          "measured distribution (18.2 +/- 16.1 points, Rebhun 2025, PMID "
+                          "41209004) and is swept in "
                           "hsa_no_gates rather than read off an assay.",
 }
 

@@ -85,3 +85,64 @@ def test_the_uncited_figure_sweep_is_recorded_with_its_one_defect():
     assert r["result"].startswith("NO FIGURE ON THIS LINE IS CARRIED AS A MEASUREMENT")
     assert "40334697" in r["the_one_real_defect_and_it_is_an_attribution"]
     assert r["load_bearing"].startswith("no")
+
+
+# =============================================================================================
+# THE PAIRING GUARD (2026-12-31). A subject sweep asks whether a pointer is ON TOPIC; it cannot
+# see a pointer that is on topic and still not the source of the claim beside it. And a sweep
+# cannot cover a record written after it ran, which is how this one got through.
+# =============================================================================================
+
+import pathlib
+import re
+
+from canine_dsp import hsa_citation_audit as audit
+
+SRC = pathlib.Path(audit.__file__).resolve().parent
+WINDOW = 1200  # characters either side: roughly one record, so the pointer must sit in it
+# The audit module is the registry itself: it names each figure beside the pointer it pins
+# it to, and its prose quotes the wrong pointer on purpose.
+REGISTRY = "hsa_citation_audit.py"
+
+
+def _offences(figures: dict[str, str], root: pathlib.Path) -> list[str]:
+    out = []
+    for path in sorted(root.glob("hsa_*.py")):
+        if path.name == REGISTRY:
+            continue
+        text = path.read_text()
+        for figure, pmid in figures.items():
+            for m in re.finditer(re.escape(figure), text):
+                near = text[max(0, m.start() - WINDOW):m.end() + WINDOW]
+                if pmid in near:
+                    continue
+                line = text[:m.start()].count("\n") + 1
+                out.append(f"{path.name}:{line}: '{figure}' without PMID {pmid} in the same record")
+    return out
+
+
+def test_every_travelling_figure_names_the_paper_that_reports_it():
+    offences = _offences(audit.FIGURE_TO_ITS_SOURCE, SRC)
+    assert not offences, (
+        "a figure appears without the pointer to the paper reporting it, or beside a different "
+        "pointer. That is a right-number-wrong-pointer, which a subject check cannot catch "
+        "because the other pointer is usually on topic too.\n" + "\n".join(offences)
+    )
+
+
+def test_the_guard_catches_the_pointer_that_was_actually_wrong(tmp_path):
+    """The CNS row carried the count and the multifocality claim under the review's PMID alone."""
+    fake = tmp_path / "hsa_fake.py"
+    fake.write_text('X = "the largest source of secondary brain tumours, 51 of 177; '
+                    'invariably multifocal (PMID 33302811)."\n')
+    assert _offences({"51 of 177": "18289306"}, tmp_path)
+    fake.write_text('X = "51 of 177 (29%) at post-mortem, Snyder 2008 (PMID 18289306)."\n')
+    assert not _offences({"51 of 177": "18289306"}, tmp_path)
+
+
+def test_the_record_says_why_the_sweep_passed_it_not_only_that_it_was_wrong():
+    rec = audit.THE_SUBJECT_SWEEP_COULD_NOT_SEE_THIS
+    why = rec["why_the_sweep_passed_it"]
+    assert "SUBJECT QUESTION" in why and "DID NOT EXIST WHEN THE SWEEP RAN" in why
+    assert "33302811" in rec["what_was_wrong"] and "18289306" in rec["what_was_wrong"]
+    assert "no number moves" in rec["what_was_NOT_wrong"]

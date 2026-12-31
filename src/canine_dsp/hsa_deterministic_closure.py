@@ -305,7 +305,8 @@ ROUTES: tuple[Route, ...] = (
           ("doxorubicin", "eBAT", "lomustine", "temozolomide"), TRANSFERRED,
           "~1,300 cells needing 7.2 logs; doxorubicin 3.1-5.1 plus one early eBAT cycle 5.2-7.8"),
     Route("9", "anatomical sanctuary", ("vaccine_T_cell_arm", "anti_PD_1"), TRANSFERRED,
-          "HSA is the largest single source of secondary brain tumours in dogs, 51/177"),
+          "HSA is the largest single source of secondary brain tumours in dogs, 51/177 "
+          "(Snyder 2008, PMID 18289306)"),
     Route("10", "host immunosenescence", ("vaccine_T_cell_arm",), TRANSFERRED,
           "attacks the PRIMARY response; memory is spared, and re-dosing is the documented fix",
           site_independent=True),
@@ -414,7 +415,8 @@ SITE_OCCUPANCY: dict[Site, tuple[bool, str]] = {
     Site.OMENTUM: (True, "solid abdominal seeding, distinct from free fluid on the surface"),
     Site.MYOCARDIUM: (True, "concurrent right atrial mass in 8.7% at presentation (PMID 21852509)"),
     Site.PERICARDIAL_SPACE: (True, "effusion and tamponade in that same stratum"),
-    Site.CNS: (True, "largest single source of secondary brain tumours in dogs, 51 of 177"),
+    Site.CNS: (True, "largest single source of secondary brain tumours in dogs, 51 of 177 "
+                     "(Snyder 2008, PMID 18289306)"),
     Site.MUSCLE: (True, "metastasis from a primary SPLENIC tumour of this type documented twice: "
                         "temporalis muscle (PMID 39649752) and thoracic/abdominal wall confirmed "
                         "at necropsy (PMID 27699974); named as its own category in PMID 41742582"),

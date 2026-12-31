@@ -57,8 +57,13 @@ WHERE_THE_DISEASE_PRESENTS = (
      "evidence": "a concurrent right atrial mass in 8.7% of dogs presenting with splenic disease "
                  "(PMID 21852509). Has its own stratum in hsa_net_survival.tamponade_stratum()."},
     {"site": "central nervous system", "status_before": "ENUMERATED",
-     "evidence": "the largest single source of secondary brain tumours in dogs, 51 of 177; "
-                 "invariably multifocal (PMID 33302811)."},
+     "evidence": "the largest single source of secondary brain tumours in dogs, 51 of 177 (29%) "
+                 "at post-mortem, Snyder 2008 (PMID 18289306); and invariably multifocal, Marr "
+                 "2021 (PMID 33302811). CORRECTED 2026-12-31: this field carried both claims "
+                 "under the Marr pointer alone. Marr is a REVIEW of proliferative vascular "
+                 "disorders of the animal CNS and reports no series of 177; the count is "
+                 "Snyder's. Right number, wrong pointer -- see "
+                 "hsa_citation_audit.THE_SUBJECT_SWEEP_COULD_NOT_SEE_THIS."},
     # ---- the two that were not there ----
     {"site": "skeletal muscle / subcutis", "status_before": "ABSENT, NOT REJECTED",
      "evidence": "named as its own metastatic category in the 66-dog series -- 'muscular and "
