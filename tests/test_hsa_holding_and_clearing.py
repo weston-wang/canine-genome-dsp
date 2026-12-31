@@ -166,3 +166,21 @@ def test_the_clearing_figure_is_reported_across_the_competence_range():
     assert stored["cleared as swept U(0.5, 1.0)"] == 0.577
     assert H.STORED["recommended"][
         "the_ten_year_figure_is_a_function_of_five_assumptions"]["independent_assumptions"] == 5
+
+
+def test_no_kill_on_this_line_rests_on_a_permitted_endpoint():
+    rows = C.EVERY_KILL_ON_THIS_LINE_AGAINST_THAT_LIST
+    assert len(rows) == 6
+    assert not any(r["admissible for a depth of kill"] for r in rows.values()), (
+        "if a kill becomes admissible, say which cytotoxic magnitude licensed it")
+    assert "10850295" in rows["macrophage activator"][
+        "the partial exception, stated at its real strength"]
+
+
+def test_the_two_kinds_of_uncertainty_are_split_and_both_numbers_recorded():
+    d = C.THE_PUBLISHED_FIGURE_MIXES_TWO_KINDS_OF_UNCERTAINTY
+    got = d["decomposed_properly"]
+    assert got["SHARE OF DOGS that clear, epistemic axes at their medians"] > got[
+        "both swept together, what is published today"]
+    assert "immune_competence" in " ".join(d["the_split_on_this_line"][
+        "aleatory, properties of the dog"])

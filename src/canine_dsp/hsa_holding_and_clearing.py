@@ -586,3 +586,122 @@ IMMUNE_COMPETENCE_IS_NOW_IN_THE_PATIENT_MODEL = {
         "worst-clone margin falls by a quarter of its macrophage-sensitivity-adjusted value, and the "
         "margin was +0.4984 with the agent removed ENTIRELY, so no mark moves."),
 }
+
+
+# ---------------------------------------------------------------------------
+# 13. the forbidden-readout list, applied to this line's own kills
+# ---------------------------------------------------------------------------
+
+PERMITTED_FOR_A_DEPTH_OF_KILL = ("clonogenic survival", "LC50", "a cytotoxicity assay reporting "
+                                 "tumour-cell lysis", "absorbed dose against a dose-kill relation")
+FORBIDDEN_FOR_A_DEPTH_OF_KILL = ("a survival or progression time ratio", "an objective response "
+                                 "share", "a cytostatic or proliferation-halving endpoint",
+                                 "a tumour-volume change")
+
+EVERY_KILL_ON_THIS_LINE_AGAINST_THAT_LIST = {
+    "macrophage activator": {
+        "endpoint behind the number": "a randomised survival hazard ratio (Vail 1995)",
+        "admissible for a depth of kill": False,
+        "the partial exception, stated at its real strength": (
+            "a cytotoxicity assay DOES exist for this agent in this species -- canine pulmonary "
+            "alveolar macrophages from treated dogs lysing canine tumour cells (PMID 10850295) -- so "
+            "the agent is permitted IN KIND. What that assay does not give is a MAGNITUDE, and the "
+            "1.229 the model consumes is still the time ratio. And the window argument licenses the "
+            "SIGN of the net rate during dosing, not its depth."),
+    },
+    "vaccine": {"endpoint behind the number": "a survival ratio, 1 - 136/235",
+                "admissible for a depth of kill": False},
+    "growth arrest (cyclophosphamide tablets)": {
+        "endpoint behind the number": "a survival ratio, 178 days against 60-86",
+        "admissible for a depth of kill": False,
+        "note": "it is an arrest, so it never claimed a depth.",
+    },
+    "induction block (doxorubicin with eBAT)": {
+        "endpoint behind the number": "survival medians, as block_ratio U(1.5, 2.6)",
+        "admissible for a depth of kill": False},
+    "epigenetic inhibitor": {"endpoint behind the number": "in-vivo tumour volume shrinkage",
+                             "admissible for a depth of kill": False},
+    "alpha radioligand": {"endpoint behind the number": "a trial time ratio, 1 - 1/2.56",
+                          "admissible for a depth of kill": False},
+}
+
+WHAT_THE_STRICT_DEFAULT_DOES_TO_THIS_LINE = {
+    "the_relay": "the histiocyte line adopted a forbidden-readout list and its clearing count went "
+                 "to ZERO, with its eight clearing rows reported beside it as conditional on a "
+                 "cytotoxic figure; holding was unaffected, because a viability IC50 and a response "
+                 "share are both admissible evidence that a treatment beats the tumour WHILE IT IS "
+                 "BEING GIVEN. The point is the DEFAULT: the conservative reading should be what the "
+                 "model produces, not something a reader chooses.",
+    "the_answer_here_and_it_is_the_same": (
+        "NOT ONE of the six kills rests on a permitted endpoint. Every one is a survival ratio, a "
+        "progression ratio or a tumour volume. So under the strict default this line's clearing "
+        "figure is UNSUPPORTED BY ENDPOINT, and 0.50 to 0.65 is conditional on a cytotoxic figure "
+        "that nobody has measured."),
+    "but_it_is_not_a_flat_zero_here_and_the_difference_is_real": (
+        "two things stand that a bare count would hide. The activator has a cytotoxicity assay in "
+        "the right species and the right effector compartment, so it is permitted IN KIND and "
+        "unquantified in DEPTH -- a narrower gap than having no cytotoxic evidence at all. And the "
+        "window argument (a gain longer than the dosing period cannot be a stall) licenses the SIGN "
+        "of the net rate during dosing, which is qualitatively what clearing requires, while "
+        "licensing nothing about the magnitude."),
+    "holding_is_unaffected_for_the_same_reason_it_was_there": (
+        "a survival ratio is perfectly good evidence that a treatment beats the tumour while it is "
+        "being given, which is all a holding margin claims. The conjunction's 143 closed cells and "
+        "the +0.4984 worst-clone margin do not move."),
+    "and_it_composes_with_tonight_s_other_findings": (
+        "the ceiling rule said a time-derived kill cannot exceed growth; the three-kind taxonomy "
+        "said a response share licenses no depth; this list says the same thing as a DEFAULT in "
+        "code rather than as a judgement. All three agree, and all three point at the same missing "
+        "object: one cytotoxic magnitude for the agent the clearing figure rests on."),
+}
+
+# ---------------------------------------------------------------------------
+# 14. the share census, and the epistemic/aleatory split the figure mixes
+# ---------------------------------------------------------------------------
+
+THE_SHARE_CENSUS_EXCEEDS_THE_LIST = {
+    "the_relay": "the histiocyte line's own list named fifteen shares and the walk over its code "
+                 "found twenty-seven across six axes; expect your own count to exceed your list.",
+    "it_does": "hsa_monotone_inputs censuses NINE live priors. An AST walk over the line finds 100 "
+               "draw sites across 15 modules, 23 of them in hsa_horizon alone.",
+    "what_the_gap_is_actually_made_of": (
+        "mostly DUPLICATION rather than hidden inputs: the same quantity is re-drawn in the audit "
+        "and superseded layers (the vaccine's 0.42-0.58 appears in four modules), which is tonight's "
+        "duplicate-table finding in another guise. The genuine under-count is in hsa_horizon itself, "
+        "where the census covered `draw()`'s own priors and NOT the three toxicity-rate draws at "
+        "lines 240, 244 and 246 that feed the budget gate -- live, uncertain, and uncensused."),
+}
+
+THE_PUBLISHED_FIGURE_MIXES_TWO_KINDS_OF_UNCERTAINTY = {
+    "the_relay": "two of the six axes are ALEATORY -- spreads over dogs, not over our uncertainty -- "
+                 "and they must NEVER multiply with an epistemic share.",
+    "the_split_on_this_line": {
+        "aleatory, properties of the dog": ("g (growth, from a cohort's survival spread)",
+                                            "log_left (residual burden)", "log_death",
+                                            "immune_competence (the dog's own age and breed)",
+                                            "loss_rate"),
+        "epistemic, our uncertainty about the agents": ("m0 and tau (the activator's effect and "
+                                                        "persistence)", "brake", "vaccine", "lever",
+                                                        "mix (additivity)", "block_ratio",
+                                                        "chlorambucil_fraction", "days"),
+    },
+    "so_the_published_0_577_multiplies_the_two": (
+        "and the five-assumption record lists both kinds side by side as though they were the same "
+        "sort of thing. Immune competence in particular is aleatory -- it is the dog's own age and "
+        "breed -- and it was added to that list beside the activator's hazard-ratio prior, which is "
+        "a trial's sampling distribution."),
+    "decomposed_properly": {
+        "both swept together, what is published today": 0.577,
+        "SHARE OF DOGS that clear, epistemic axes at their medians": 0.755,
+        "CONFIDENCE that the median dog clears, aleatory axes at their medians": 0.601,
+    },
+    "the_two_numbers_to_publish_instead_of_one": (
+        "about three quarters of dogs clear IF the agents work as believed (0.755), and about 60 "
+        "per cent confidence that they work that well for a typical dog (0.601). The single 0.577 "
+        "is neither of those and understates the share of dogs by 18 points. Two lines raised this "
+        "independently -- the bone line asked whether the range was about one dog or many, and this "
+        "relay asked the same thing as an arithmetic rule."),
+    "what_is_NOT_done": "the decomposition is computed and recorded, not substituted for the "
+                        "headline, because changing which number is the headline is a reporting "
+                        "decision for Wes rather than a modelling one.",
+}

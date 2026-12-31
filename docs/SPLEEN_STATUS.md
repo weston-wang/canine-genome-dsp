@@ -5003,3 +5003,50 @@ on independence grounds.
 multiplier. Applying it there would move the stored optimum and all 240 searched schedules, so it is
 reported as a sensitivity rather than rewired — and the worst-clone margin was +0.4984 with the agent
 removed entirely, so no mark moves.
+
+### The forbidden-readout list, and the two kinds of uncertainty (2026-12-31)
+
+**Not one of this line's six kills rests on a permitted endpoint.** Against a list that permits
+clonogenic survival, an LC50, a cytotoxicity assay reporting tumour-cell lysis and absorbed dose
+against a dose–kill relation, and forbids survival or progression time ratios, objective response
+shares, cytostatic endpoints and tumour-volume change: the activator is a survival hazard ratio, the
+vaccine a survival ratio, the arrest a survival ratio, the induction block survival medians, the
+epigenetic inhibitor a tumour volume and the radioligand a progression time ratio. So under the
+strict default **the clearing figure of 0.50 to 0.65 is unsupported by endpoint**, and is conditional
+on a cytotoxic figure nobody has measured.
+
+Two things keep it from being a flat zero, and both are real. The activator **has** a cytotoxicity
+assay in the right species and the right effector compartment — canine alveolar macrophages from
+treated dogs lysing canine tumour cells (PMID 10850295) — so it is permitted *in kind* and
+unquantified in *depth*, a narrower gap than having no cytotoxic evidence at all. And the window
+argument licenses the **sign** of the net rate during dosing, which is qualitatively what clearing
+needs, while licensing nothing about magnitude. Holding is unaffected at 143 closed cells and
++0.4984, because a survival ratio is good evidence that a treatment beats the tumour while it is
+being given, which is all a holding margin claims. This agrees with the ceiling rule and the
+three-kind taxonomy, and all three point at the same missing object: **one cytotoxic magnitude for
+the agent the clearing figure rests on.**
+
+**The share census exceeds the list, as predicted.** `hsa_monotone_inputs` censuses nine live priors;
+an AST walk finds **100 draw sites across 15 modules**, 23 in `hsa_horizon` alone. Most of the gap is
+duplication across audit and superseded layers (the vaccine's 0.42–0.58 appears in four modules) —
+tonight's duplicate-table finding in another guise. The genuine under-count is inside `hsa_horizon`:
+the census covered `draw()`'s own priors and not the three toxicity-rate draws feeding the budget
+gate.
+
+**And the published figure multiplies two kinds of uncertainty.** Growth, residual burden, death
+burden, loss rate and **immune competence** are *aleatory* — properties of the dog. The activator's
+effect and persistence, the arrest discount, the vaccine, the lever, additivity and the block ratio
+are *epistemic* — our uncertainty about the agents. The five-assumption record lists both side by
+side, and immune competence was added to it yesterday beside a trial's sampling distribution.
+Decomposed:
+
+| | cleared |
+|---|---|
+| both swept together (published today) | 0.577 |
+| **share of dogs** that clear, beliefs at their medians | **0.755** |
+| **confidence** that the median dog clears | **0.601** |
+
+So the honest pair is "about three quarters of dogs clear if the agents work as believed, and about
+60% confidence they work that well for a typical dog". The single 0.577 is neither, and understates
+the share of dogs by 18 points. Two lines raised this independently. Computed and recorded, **not**
+substituted for the headline, because which number leads is a reporting decision for Wes.
