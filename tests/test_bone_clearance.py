@@ -105,3 +105,18 @@ def test_every_guard_that_can_be_reached_is_called_from_the_scoring_path():
     for guard, where in out["called_from_the_scoring_path"].items():
         assert where, guard
     assert len(out["called_only_from_tests"]) <= 2
+
+
+def test_the_backbones_own_effect_is_attributed_on_purpose():
+    b = cz.THE_BACKBONE
+    assert "amputation" in b["what_it_is"]
+    assert "COHORT" in b["declared"]
+    assert "no arm" in b["the_other_reading"]
+    assert cz.EFFECT_KIND["amputation of the limb"] == cz.ALL_OR_NOTHING
+
+
+def test_early_detection_is_worth_about_two_logs_and_is_already_counted():
+    e = cz.THE_EARLY_DETECTION_ASSUMPTION
+    assert 1.8 < e["logs"] < 3.0
+    assert "not a closure" in e["the_limit"]
+    assert "twice" in e["the_limit"]

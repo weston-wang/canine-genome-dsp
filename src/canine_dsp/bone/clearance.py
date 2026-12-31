@@ -415,3 +415,51 @@ def the_guards_with_no_production_caller() -> dict:
                     "Every guard above that can be reached from the scoring path is called from "
                     "it, not beside it.",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# WHERE THE BACKBONE'S OWN EFFECT IS CREDITED, DECLARED RATHER THAN LEFT IMPLICIT
+# ---------------------------------------------------------------------------------------------
+
+THE_BACKBONE = {
+    "what_it_is": "the amputation. Every effect size in this line's kill table is measured as "
+                  "amputation PLUS an agent against amputation ALONE, so the comparator arm is "
+                  "what every kill is subtracted from.",
+    "the_trap": "the backbone's own effect is then credited to neither side. Its kill is zero by "
+                "construction, because it is the baseline; and the growth bar comes from a "
+                "different cohort, the time from deposits becoming visible to death, in which "
+                "the amputation was never the variable. A sibling line found that attributing "
+                "that effect to the drug rather than to the cohort moved its closed count and "
+                "changed how far its result depended on kills adding up.",
+    "declared": "this line credits the amputation's effect to the COHORT, not to any drug: the "
+                "134-day median survival of 162 dogs amputated and given nothing else is used to "
+                "DERIVE the starting burden, and the amputation is then carried as an "
+                "all-or-nothing removal of one compartment with no kill rate at all.",
+    "why": "the operation removes the primary outright and does not touch the disease elsewhere, "
+           "which is what kills. Giving it a kill rate would credit it with an effect on "
+           "compartments it never reached, and this line's credit rules already forbid that.",
+    "the_other_reading": "credit the amputation with the difference between an untreated dog and "
+                         "an amputated one. This line does NOT use it, and cannot: no untreated "
+                         "cohort exists, because a dog with this tumour is euthanised for the "
+                         "limb long before the disease kills it, so the comparison has no arm.",
+    "what_changes_if_the_other_reading_is_taken": "the starting burden would no longer be derived "
+                                                  "from the amputation-alone arm, and the growth "
+                                                  "bar would have to come from the same cohort as "
+                                                  "the kills, which it does not. Every figure in "
+                                                  "bone.clearance would move.",
+}
+
+THE_EARLY_DETECTION_ASSUMPTION = {
+    "what_it_buys": "the difference between the burden when a deposit first becomes visible and "
+                    "the burden under early detection, which this line's own gates put at 8.26 "
+                    "to 8.58 logs and 5.7 to 6.3 logs respectively",
+    "logs": 8.42 - 6.0,
+    "agreement": "a sibling line derived the same figure independently from its own imaging "
+                 "floor and put screening at about two logs. Two lines, two derivations, the "
+                 "same answer, which is worth more than either alone.",
+    "the_limit": "about two logs is not nothing and it is not a closure either. The requirement "
+                 "here is five to six logs, so earlier detection moves roughly a third of the "
+                 "way and the rest has to come from treatment. Early detection is the user's "
+                 "standing assumption on this line and is already inside every figure above; it "
+                 "is not an additional lever to be counted twice.",
+}

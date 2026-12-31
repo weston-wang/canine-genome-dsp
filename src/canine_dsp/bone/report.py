@@ -664,6 +664,22 @@ def what_our_own_citations_already_held() -> str:
     return "\n".join(out)
 
 
+def where_the_operations_own_effect_is_credited() -> str:
+    from . import clearance as cz
+    b = cz.THE_BACKBONE
+    e = cz.THE_EARLY_DETECTION_ASSUMPTION
+    return "\n".join([
+        "**The operation's own effect is credited to the cohort, not to a drug, and that is a "
+        "choice worth stating.** " + _cap(b["what_it_is"]) + " " + _cap(b["the_trap"]) + "\n",
+        _cap(b["declared"]) + " " + _cap(b["why"]) + "\n",
+        "The other reading would " + b["the_other_reading"][0].lower()
+        + b["the_other_reading"][1:] + " " + _cap(b["what_changes_if_the_other_reading_is_taken"])
+        + "\n",
+        "**Early detection is already inside every figure above and is worth about "
+        f"{e['logs']:.1f} logs.** " + _cap(e["agreement"]) + " " + _cap(e["the_limit"]) + "\n",
+    ])
+
+
 def _gates_mod():
     from . import gates as ga
     return ga
@@ -727,6 +743,25 @@ def what_each_treatment_costs() -> str:
                f"{cond['a_dog_already_systemically_ill']['median']:.1%} for a dog that is already "
                f"ill, a factor of {cond['ratio_of_medians']:.1f}. "
                + _cap(cond["why_not_averaged"]) + "\n")
+    cover = hm.every_agent_with_a_kill_carries_a_harm()
+    out.append("**An agent with a kill and no harm entry is charged nothing at all**, which is "
+               "how a sibling line credited almost all of its programme's depth to an agent whose "
+               "harm figures sat in the same paper as the kill, toxicity being that trial's "
+               "primary endpoint. Charged, its treatment mortality went from 0.8% to 13% and the "
+               f"programme fell behind standard care. Of the {cover['agents_with_a_kill']} agents "
+               f"carrying a kill here, {cover['of_those_with_a_harm_entry']} now carry a harm. "
+               f"The other {len(cover['uncharged'])} are declared rather than silently zero: "
+               + "; ".join(f"{a} ({cover['why_each_is_still_uncharged'][a]})"
+                           for a in cover["uncharged"])
+               + ". " + _cap(cover["the_direction"]) + ", and a newly added kill without a harm "
+                 "fails the suite rather than passing quietly.\n")
+    if cover["zero_event_rows"]:
+        agent, dogs, bound = cover["zero_event_rows"][0]
+        out.append("**A trial that reported no harm at all is charged a bound, not a zero.** The "
+                   f"randomised trial of {agent} reported no significant toxic effect in {dogs} "
+                   "dogs beyond a few hours of raised temperature. With that denominator the rule "
+                   f"of three puts the upper bound at {bound:.1%}, so the agent is carried at a "
+                   "serious-event rate bounded by that figure rather than known to be nil.\n")
     checks = hm.verify_the_budget_bites()
     out.append("**The gate was handed cases it must reject, and rejected them:** "
                + "; ".join(k.replace("_", " ") for k, v in checks.items() if v) + ".\n")
@@ -869,6 +904,8 @@ def _bodies() -> dict[str, str]:
         "what-our-own-citations-already-held": what_our_own_citations_already_held(),
         "closing-a-route-is-not-clearing-the-tumour": closing_a_route_is_not_clearing_the_tumour(),
         "how-a-closure-will-be-recorded": how_a_closure_will_be_recorded(),
+        "where-the-operations-own-effect-is-credited":
+            where_the_operations_own_effect_is_credited(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),

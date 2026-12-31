@@ -216,3 +216,40 @@ def test_the_class_assumption_check_would_catch_one(monkeypatch):
     out = ha.no_agent_with_its_own_measurement_carries_a_class_assumption()
     assert not out["clean"]
     assert measured.agent in out["agents_carrying_both"]
+
+
+def test_every_agent_with_a_kill_is_either_charged_or_declared_uncharged():
+    out = ha.every_agent_with_a_kill_carries_a_harm()
+    assert out["clean"], (out["undeclared_and_therefore_a_new_defect"],
+                          out["declared_but_now_charged"])
+    assert out["of_those_with_a_harm_entry"] >= 4
+    for agent in out["uncharged"]:
+        assert out["why_each_is_still_uncharged"][agent]
+
+
+def test_a_new_kill_without_a_harm_breaks_the_suite(monkeypatch):
+    from canine_dsp.bone import kill as ki
+    extra = ki.EffectSource("trabectedin", ki.EFFECT_SOURCES[0].readout,
+                            "another trial's cohort", 100.0, 200.0, 10, 10, "made up")
+    monkeypatch.setattr(ki, "EFFECT_SOURCES", ki.EFFECT_SOURCES + (extra,))
+    out = ha.every_agent_with_a_kill_carries_a_harm()
+    assert not out["clean"]
+    assert "trabectedin" in out["undeclared_and_therefore_a_new_defect"]
+
+
+def test_a_zero_event_count_is_charged_as_a_bound_not_as_zero():
+    rows = ha.every_agent_with_a_kill_carries_a_harm()["zero_event_rows"]
+    assert rows
+    agent, dogs, bound = rows[0]
+    assert dogs > 0 and bound == pytest.approx(3.0 / dogs)
+    assert bound > 0.15
+    row = next(h for h in ha.HARMS if h.agent == agent and h.rate == 0.0)
+    assert "never to be read as a zero risk" in row.note
+
+
+def test_a_harm_that_names_no_organ_stays_out_of_the_organ_ledger():
+    assert len(ha.NAMES_NO_ORGAN) >= 1
+    entry = ha.NAMES_NO_ORGAN[0]
+    assert entry["agent"] not in {h.agent for h in ha.HARMS}
+    assert "DEATHS" in entry["why_it_is_not_in_the_ledger"]
+    assert "PMID" in entry["source"]

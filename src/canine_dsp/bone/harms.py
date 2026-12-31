@@ -70,6 +70,23 @@ ORGANS = (MARROW, GUT, HEART, KIDNEY, BLADDER, LIVER, RED_CELLS, THE_LIMB, LUNG_
 PER_EPISODE = "per anaesthetic or procedure episode"
 PER_CYCLE = "per cycle of the drug"
 PER_COURSE = "per whole course as given in the trial"
+
+# A harm figure that names no organ cannot enter an organ ledger, and inventing one would be
+# worse than leaving it out. This is where such a figure is recorded instead, so that it is in
+# the record rather than lost, and so that nobody reads the agent's absence from HARMS as safety.
+NAMES_NO_ORGAN: tuple[dict, ...] = (
+    {"agent": "toceranib",
+     "what_was_counted": "dogs withdrawn from the randomised maintenance trial for "
+                         "treatment-related adverse events: 8 of the toceranib arm against 1 of "
+                         "the control arm",
+     "rate": 8 / 63, "dogs": 63, "in_this_disease": True,
+     "why_it_is_not_in_the_ledger": "a withdrawal is a harm serious enough to stop the drug, but "
+                                    "the trial does not say which organ it hit, and this line "
+                                    "charges harms to the organ injured. Filing it under the "
+                                    "whole dog would put it on the axis this line reserves for "
+                                    "DEATHS and overstate mortality eightfold.",
+     "source": "London 2015, PMID 25923466, doi 10.1371/journal.pone.0124889"},
+)
 DENOMINATORS = (PER_EPISODE, PER_CYCLE, PER_COURSE)
 
 # The budget. The project's standing figure, in the user's own terms: a serious event in one dog
@@ -186,6 +203,23 @@ HARMS: tuple[Harm, ...] = (
            "so 20% is a placeholder that must be replaced before any programme uses this route. "
            "It is deliberately NOT given a smaller value, because the lung is the compartment "
            "this whole line is trying to clear."),
+
+    # ---- added when the kill table was checked against this one, agent by agent ----
+    Harm("macrophage activator in liposomes (L-MTP-PE)", MARROW, 0.0,
+         PER_COURSE, 14, True,
+         "a randomised double-blind trial reporting NO significant toxic effect beyond a rise in "
+         "body temperature of 1 to 2 C for a few hours after each injection",
+         1,
+         "A ZERO-EVENT COUNT, carried as a zero rate and never to be read as a zero risk: with "
+         "14 dogs the rule of three puts the upper bound at 3/14, so this agent's serious-event "
+         "rate is bounded at 21% rather than known to be nil, and zero_event_bound() is what a "
+         "load calculation must use. The figure is the randomised trial's own, read at source."),
+    Harm("pamidronate", KIDNEY, 1 / 33, PER_COURSE, 33, True,
+         "clinically relevant rises in creatinine and urea in 1 of 33 tumour-bearing dogs given "
+         "1.0 mg/kg every 28 days, with kidney function tested before every dose",
+         1,
+         "Ten of the 33 dogs had this disease. The safety cohort is cited in the candidate "
+         "entry, which is where every source on this table is read from."),
 )
 
 # How many anaesthetic episodes each treatment costs. One per radiation FRACTION, because a dog
@@ -417,6 +451,81 @@ def findings() -> dict:
 # ---------------------------------------------------------------------------------------------
 # TWO ASSERTIONS ABOUT HOW A HARM FIGURE IS CARRIED, both from defects found on a sibling line
 # ---------------------------------------------------------------------------------------------
+
+# Agents that carry a kill in bone.kill and have NO harm entry here. An absent harm reads as a
+# charge of zero. A sibling line credited almost all of its programme's depth to an agent with no
+# harm entry at all, whose figures sat in the SAME PAPER as the kill, toxicity being that trial's
+# primary endpoint; charged, its treatment mortality went from 0.8% to 13% and the programme fell
+# behind standard care. This list is declared so the gap is visible in the record and so that a
+# newly added kill without a harm breaks the suite instead of passing quietly.
+KNOWN_UNCHARGED: tuple[str, ...] = (
+    "auranofin added to standard care",
+    "carboplatin, six doses, after amputation",
+    "cisplatin into the limb artery, with radiation, before limb-sparing surgery",
+    "cisplatin, four doses, after amputation",
+    "peptide vaccine made from bacteria-infected tumour cells",
+    "sirolimus added to standard care",
+    "toceranib",
+)
+
+WHY_EACH_IS_STILL_UNCHARGED: dict[str, str] = {
+    "carboplatin, six doses, after amputation":
+        "its own trial names neutropenia as the dose-limiting toxicity and gives no count in the "
+        "abstract read this pass. The figures beside it in this table are for the ALTERNATING "
+        "regimen, a different schedule, and may not stand in for it.",
+    "cisplatin, four doses, after amputation":
+        "the kidney is its limiting organ in this species and the review that says so gives no "
+        "rate for this schedule",
+    "peptide vaccine made from bacteria-infected tumour cells":
+        "no toxicity figure retrieved this pass, and it is the largest entry in the kill table, "
+        "so this is the most load-bearing absence here",
+    "sirolimus added to standard care": "no canine figure retrieved this pass",
+    "auranofin added to standard care": "no canine figure retrieved this pass",
+    "cisplatin into the limb artery, with radiation, before limb-sparing surgery":
+        "filed as conditioning for another step rather than therapy, so it carries no kill of its "
+        "own to charge against; its procedural hazard belongs with the operation",
+    "toceranib": "a withdrawal count exists and is recorded in NAMES_NO_ORGAN, but the trial "
+                 "names no organ, and this table charges harms to the organ injured",
+}
+
+
+def zero_event_bound(dogs: int) -> float:
+    """The upper bound a zero-event count supports, which is what gets charged, never zero."""
+    if dogs <= 0:
+        raise UnknownName("a bound needs a denominator")
+    return 3.0 / dogs
+
+
+def every_agent_with_a_kill_carries_a_harm() -> dict:
+    """An agent with a kill and no harm entry is charged nothing at all.
+
+    Checked against a DECLARED list rather than against zero, so the absences sit in the record
+    and a newly added kill with no harm fails the suite instead of passing quietly.
+    """
+    from . import kill as _kill
+    with_a_kill = {s.agent for s in _kill.EFFECT_SOURCES}
+    with_a_harm = {h.agent for h in HARMS}
+    uncharged = tuple(sorted(with_a_kill - with_a_harm))
+    undeclared = tuple(a for a in uncharged if a not in KNOWN_UNCHARGED)
+    stale = tuple(a for a in KNOWN_UNCHARGED if a not in uncharged)
+    return {
+        "agents_with_a_kill": len(with_a_kill),
+        "of_those_with_a_harm_entry": len(with_a_kill & with_a_harm),
+        "uncharged": uncharged,
+        "undeclared_and_therefore_a_new_defect": undeclared,
+        "declared_but_now_charged": stale,
+        "clean": not undeclared and not stale,
+        "zero_event_rows": tuple((h.agent, h.dogs, zero_event_bound(h.dogs))
+                                for h in HARMS if h.rate == 0.0),
+        "why_each_is_still_uncharged": {
+            a: WHY_EACH_IS_STILL_UNCHARGED.get(
+                a, "NOT DECLARED: this agent carries a kill, has no harm entry, and no reason "
+                   "is on record, so it is being charged nothing at all")
+            for a in uncharged},
+        "the_direction": "an absent harm always favours the agent, so charging these is a "
+                         "correction that runs against every programme that would use one",
+    }
+
 
 EXPOSURE_UNITS = ("per whole course as given in the trial", "per episode", "per cycle",
                   "per dog-day")
