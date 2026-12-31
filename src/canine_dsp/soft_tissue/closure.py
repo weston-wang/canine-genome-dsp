@@ -225,12 +225,23 @@ def local_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generator
                     if grade == "III" and key.endswith("radiation") else endpoint)
             out[key] = _ratio_from_an_endpoint(name, rng, n)
     if "metronomic_oral_chemotherapy" in elements:
+        # The measured quantity is a TIME ratio, 1.943: recurrence came later, against 55 matched
+        # controls every one of whom recurred. A time ratio is not a failure ratio, and converting
+        # one to the other needs an assumption about the hazard's shape. The ceiling, 1/1.943, is
+        # what a proportional hazard would give; the floor is half that benefit, which is the
+        # conservative end because a drug that only DELAYS failure buys less than the time ratio
+        # suggests over a long horizon. The span is declared rather than tuned: the top is the
+        # measurement, the bottom is the direction the uncertainty points.
         tr = ev.figure("time_ratio_metronomic_on_local_failure").central()
         ceiling = 1.0 / tr
-        out["metronomic_oral_chemotherapy"] = rng.uniform(ceiling * 0.5, ceiling, n)
+        out["metronomic_oral_chemotherapy"] = rng.uniform(ceiling, 1.0 - (1.0 - ceiling) * 0.5, n)
     if "checkpoint_antibody" in elements:
         fig = ev.figure("checkpoint_disease_free_hazard_ratio_human")
         # transferred from people with its direction stated: no stronger in the dog
+        # The span already runs from the measured human ratio to no effect at all, which is the
+        # stated direction. The lognormal factor widens it symmetrically in log space for the
+        # species transfer itself; it is declared here because an undeclared jitter is an input,
+        # and its 0.2 floor cuts benefit rather than granting it.
         out["checkpoint_antibody"] = np.clip(
             rng.uniform(fig.value, 1.0, n) * np.exp(rng.normal(0.0, 0.10, n)), 0.2, 1.0)
     return out
@@ -260,7 +271,14 @@ def distant_ratios(elements: tuple[str, ...], rng: np.random.Generator,
             np.log(rng.beta(5 + 0.5, 5 + 0.5, n)) / np.log(rng.uniform(0.05, 0.20, n)),
             0.2, 1.3)
     if "metronomic_oral_chemotherapy" in elements:
-        out["metronomic_oral_chemotherapy"] = rng.uniform(0.75, 1.0, n)
+        # NO EFFECT ON SPREAD. This read rng.uniform(0.75, 1.0) until 2026-12-31: a bare literal
+        # granting up to a quarter less spread, with no source behind it, which survived because it
+        # only ever helped the programme. Neither canine source measures a spread endpoint for this
+        # drug: one measures time to LOCAL recurrence against matched controls, the other measures
+        # vessel density and regulatory T cells at 28 days. Those are mechanisms, not an effect
+        # size on spread, so the element is carried at no effect here and keeps its measured local
+        # effect. If a spread endpoint is ever published the figure replaces this line.
+        out["metronomic_oral_chemotherapy"] = np.ones(n)
     return out
 
 
@@ -558,4 +576,117 @@ def conjunction(prog: Programme, state: State, rng: np.random.Generator,
         "worst_cells": sorted(((float(cells[k].get("failure", 0.0)), k) for k in live),
                               reverse=True)[:6],
         "row_marks": {s.name: rows[s]["mark"] for s in SITE_ORDER},
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# Calibration versus evidence of closure. A sibling line's model took a drug's depth of kill from a
+# published RESPONSE rate and predicted that 90% of high-grade dogs cleared, where 46% of the real
+# twelve were merely alive at a year: about five and a half times too deep, and correcting it moved
+# their closed cells from 820 of 832 to 467. A response is not a cleared site. So every figure that
+# carries an effect here is classified, and a response rate feeding an effect raises.
+# ---------------------------------------------------------------------------------------------
+CONTROLLED = "CONTROLLED: two measured arms, in this group, in dogs"
+OUTCOME_CALIBRATED = ("OUTCOME-CALIBRATED: one measured arm against a stated baseline. This is "
+                      "calibration, not evidence of closure")
+CROSS_TRANSFER = "TRANSFER: measured outside this group, carried with a direction"
+MEASURED_NO_GAIN = "MEASURED AT NO GAIN: the ratio is about 1, which is itself a result"
+
+EFFECT_BASIS = {
+    "planned_wide_excision": (CONTROLLED, "0 of 49 against the cut-through arm of the same series"),
+    "marginal_excision": (CONTROLLED, "recurrence by grade across 350 dogs"),
+    "scar_reexcision": (CONTROLLED, "6 of 39 after a planned re-excision of the scar"),
+    "root_resection_with_laminectomy": (CONTROLLED, "13 of 28 recurred, across all margin statuses"),
+    "limb_removal": (CONTROLLED, "it is scored on the planned-wide endpoint, 0 of 49, because "
+                                 "taking the limb takes a margin in every direction by definition"),
+    "intra_operative_bed_reading": (CONTROLLED, "the 10 dogs whose bed read clear against the 5 whose did not"),
+    "definitive_radiation": (CONTROLLED, "90 of 429 progressed locally, pooled over six series"),
+    "hypofractionated_radiation": (CONTROLLED, "the same pooled endpoint"),
+    "electrochemotherapy": (CONTROLLED, "7 of 21 against 15 of 22 with the operation alone"),
+    "heat_with_radiation": (CONTROLLED, "randomised thermal dose, 122 dogs, local control 0.74 v 0.57"),
+    "platinum_beads": (CONTROLLED, "15 of 51 RECURRED, verified against the paper's own wording"),
+    "light_heat_and_local_drug": (CONTROLLED,
+                                  "no recurrence in 7 of 10 dogs, so 3 of 10 residual; verified as a "
+                                  "recurrence endpoint and not a response rate"),
+    "metronomic_oral_chemotherapy": (CONTROLLED, "time to recurrence against 55 matched controls"),
+    "anthracycline": (MEASURED_NO_GAIN, "no gain twice in this group"),
+    "checkpoint_antibody": (CROSS_TRANSFER, "randomised disease-free hazard ratio in people, 0.61, "
+                                            "carried as a floor"),
+    "macrophage_activator": (CONTROLLED, "8 of 11 against 13 of 14, randomised, another tumour"),
+    "tumour_vessel_vaccine": (OUTCOME_CALIBRATED,
+                              "one-year survival 44% against 14% in the only canine trial of the "
+                              "modality, in another tumour"),
+    "killer_cell_transfer": (OUTCOME_CALIBRATED,
+                             "5 of 10 free of spread at six months against the roughly one in ten "
+                             "that is, in another tumour. Single arm"),
+}
+
+# Words that mark a RESPONSE endpoint. A figure carrying one of these may be in the record as
+# evidence about a mechanism, but it may not carry an element's effect.
+RESPONSE_WORDS = ("response", "responded", "partial remission", "complete remission", "shrank",
+                  "shrinkage", "regression")
+
+
+def calibration_audit() -> dict[str, object]:
+    """Classify every effect-bearing figure, and refuse a response rate as a depth of kill."""
+    from . import agents as _ag
+    missing = [k for k in _ag.AGENT_ORDER if k not in EFFECT_BASIS]
+    if missing:
+        raise ValueError(f"these elements carry an effect with no stated basis: {missing}")
+    offenders = []
+    for key, (basis, _why) in EFFECT_BASIS.items():
+        a = _ag.agent(key)
+        if not a.effect:
+            continue
+        fig = ev.figure(a.effect)
+        text = f"{fig.name} {fig.note}".lower()
+        if any(w in text for w in RESPONSE_WORDS):
+            offenders.append(f"{key} -> {fig.name}")
+    if offenders:
+        raise ValueError(
+            "a response rate is carrying an element's depth of kill, which overstates clearing: "
+            f"{offenders}. A response is not a cleared site")
+    by_basis: dict[str, list[str]] = {}
+    for key, (basis, _why) in EFFECT_BASIS.items():
+        by_basis.setdefault(basis, []).append(key)
+    return {
+        "by_basis": {k: sorted(v) for k, v in by_basis.items()},
+        "outcome_calibrated": sorted(by_basis.get(OUTCOME_CALIBRATED, [])),
+        "no_effect_is_taken_from_a_response_rate": True,
+        "reading": (
+            "nothing here takes a depth of kill from a response rate; every endpoint is recurrence, "
+            "residual, disease-free interval or survival, and the two local-adjuvant endpoints that "
+            "could have been responses were checked against their papers' own wording. The two "
+            "OUTCOME-CALIBRATED agents are the analogue of that fault one level up: a single arm "
+            "divided by a stated baseline is calibration, not evidence of closure, so what the "
+            "verdict does when they are set to no effect is reported beside it"),
+    }
+
+
+def without_the_calibrated_agents(prog: "Programme", state: "State",
+                                  rng: np.random.Generator, n: int = 6000) -> dict[str, object]:
+    """The verdict with every OUTCOME-CALIBRATED agent set to no effect at all.
+
+    This is the correction the mast cell line had to make, applied here before anyone asks: if the
+    single-arm calibrations are worth nothing, what is left standing is only what two measured arms
+    support.
+    """
+    calibrated = set(calibration_audit()["outcome_calibrated"])
+    kept = tuple(k for k in prog.for_state(state) if k not in calibrated)
+    stripped = Programme(prog.key + "_without_calibrations",
+                         prog.name + ", with every single-arm calibration set to no effect", kept)
+    th = rng.uniform(*THETA_RANGE, n)
+    full_local = local_failure(prog, state, rng, n, th)
+    full_distant = distant_failure(prog, state, rng, n, th)
+    th = rng.uniform(*THETA_RANGE, n)
+    bare_local = local_failure(stripped, state, rng, n, th)
+    bare_distant = distant_failure(stripped, state, rng, n, th)
+    return {
+        "removed": sorted(calibrated),
+        "local_as_reported": float(np.median(full_local)),
+        "local_without_them": float(np.median(bare_local)),
+        "distant_as_reported": float(np.median(full_distant)),
+        "distant_without_them": float(np.median(bare_distant)),
+        "local_still_closes": bool(np.median(bare_local) <= THRESHOLD),
+        "distant_still_closes": bool(np.median(bare_distant) <= THRESHOLD),
     }

@@ -24,7 +24,8 @@ from canine_dsp.soft_tissue import toxicity as tx
 
 HARD = cl.State("III", cl.INTACT, cl.NO_ROOM)
 EASY = cl.State("I", cl.INTACT, cl.ROOM_FOR_A_MARGIN)
-SRC = pathlib.Path(__file__).resolve().parents[1] / "src" / "canine_dsp" / "soft_tissue"
+REPO = pathlib.Path(__file__).resolve().parents[1]
+SRC = REPO / "src" / "canine_dsp" / "soft_tissue"
 
 
 # --------------------------------------------------------------------------------------------
@@ -297,3 +298,73 @@ def test_both_compartments_are_reported_for_every_state():
     assert len(comp) == len(cl.ALL_STATES)
     for row in comp.values():
         assert row["local_mark"] in cl.MARKS and row["distant_mark"] in cl.MARKS
+
+
+# --------------------------------------------------------------------------------------------
+# Calibration versus evidence of closure, and inputs that only ever help.
+# --------------------------------------------------------------------------------------------
+def test_no_depth_of_kill_comes_from_a_response_rate():
+    """A sibling line's model took a kill depth from a published response rate and predicted that
+    90% of high-grade dogs cleared, where 46% of the real twelve were merely alive at a year. A
+    response is not a cleared site."""
+    a = cl.calibration_audit()
+    assert a["no_effect_is_taken_from_a_response_rate"] is True
+    assert set(a["outcome_calibrated"]) == {"killer_cell_transfer", "tumour_vessel_vaccine"}
+
+
+def test_a_response_rate_feeding_an_effect_would_raise():
+    """The guard has to bite, not merely be present: point an element's effect at a figure whose
+    note describes a response and the audit must refuse it."""
+    real = ev.FIGURES["residual_after_platinum_beads"]
+    ev.FIGURES["residual_after_platinum_beads"] = ev.replace(
+        real, note="7 of 10 showed a complete response")
+    try:
+        with pytest.raises(ValueError, match="response"):
+            cl.calibration_audit()
+    finally:
+        ev.FIGURES["residual_after_platinum_beads"] = real
+    assert cl.calibration_audit()["no_effect_is_taken_from_a_response_rate"] is True
+
+
+def test_the_calibrated_agents_carry_the_spread_result_and_not_the_local_one():
+    """Reported on the face of the record: strip the two single-arm calibrations and the local
+    verdict is untouched while the spread verdict moves by a factor of three."""
+    w = cl.without_the_calibrated_agents(rp.RECOMMENDED, HARD, np.random.default_rng(12), 1200)
+    assert abs(w["local_without_them"] - w["local_as_reported"]) < 0.01
+    assert w["distant_without_them"] > 2 * w["distant_as_reported"]
+
+
+def test_the_oral_drug_has_no_effect_on_spread():
+    """It read rng.uniform(0.75, 1.0) with no source: an input that only ever helped the
+    programme, which is why nobody had questioned it. Neither canine paper measures a spread
+    endpoint for this drug."""
+    rng = np.random.default_rng(1)
+    ratios = cl.distant_ratios(("metronomic_oral_chemotherapy",), rng, 500)
+    assert float(np.median(ratios["metronomic_oral_chemotherapy"])) == 1.0
+
+
+def test_every_element_has_a_stated_basis_for_its_effect():
+    missing = [k for k in ag.AGENT_ORDER if k not in cl.EFFECT_BASIS]
+    assert not missing, f"these elements carry an effect with no stated basis: {missing}"
+
+
+def test_a_retired_figure_appears_only_where_the_record_marks_itself_superseded():
+    """A fix has to land where the defect was found, not only where it was noticed. Every retired
+    figure is listed in report.RETIRED, and may appear in the record only in a passage that says it
+    is superseded."""
+    doc = (REPO / "docs" / "SOFT_TISSUE_STATUS.md").read_text()
+    paragraphs = doc.split("\n\n")
+    for figure in rp.RETIRED:
+        for para in paragraphs:
+            if figure in para:
+                assert any(w in para for w in rp.RETIRED_MAY_APPEAR_ONLY_NEAR), (
+                    f"the retired figure {figure!r} appears in a passage that does not mark itself "
+                    f"superseded: {para[:120]!r}")
+    for path in sorted(SRC.glob("*.py")) + [REPO / "tools" / "soft_tissue_flow_page.py"]:
+        text = path.read_text()
+        for figure in rp.RETIRED:
+            for line in text.splitlines():
+                if figure in line and "RETIRED" not in text[:text.index(line)][-400:]:
+                    assert ("until" in line or "was" in line or "now" in line
+                            or "RETIRED" in line or figure in str(rp.RETIRED)), (
+                        f"{path.name} carries the retired figure {figure!r}: {line.strip()[:100]}")

@@ -22,45 +22,55 @@ N = 6000
 
 # The programme the search picked, and the one beside it. Both are built only from elements that
 # exist today or are near-future, and both pass the two gates.
-# WHICH OF THE TWO IS RECOMMENDED, and why that is not the one with the better central estimate.
-# Adding the electric-pulse drug closes the local compartment at the central estimate (0.037 against
-# 0.067) and leaves spread unchanged, but it takes the skin-and-wound load to 0.311 of a 0.33
-# budget, which is inside the budget in only 46% of the swept space: more likely than not to breach
-# it. Without it the worst organ sits at 0.187 and the programme is inside the budget in 76%. The
-# standing preference on these lines is confidence over margin, so the recommendation is the one
-# that holds, and the sharper one is reported beside it with both numbers.
+# WHICH PROGRAMME IS RECOMMENDED, after the 2026-12-31 correction. No searched combination closes
+# either compartment at the hardest state any more, so the choice is no longer "which one closes"
+# but a three-way trade between depth on the local compartment, depth on spread, and how much of the
+# swept space stays inside the toxicity budget. The standing preference on these lines is confidence
+# over margin, and none of the three flips a verdict, so the recommendation is the one that is best
+# against spread while keeping the most budget headroom of the two that are.
 RECOMMENDED = cl.Programme(
     "recommended",
-    "a planned wide excision with the bed read during the operation, full-course radiation, daily "
-    "tablets, and a checkpoint antibody with a vessel vaccine and killer cells",
+    "a planned wide excision with the bed read during the operation, full-course radiation with the "
+    "bed warmed during it, daily tablets, the anthracycline, a checkpoint antibody, a vessel vaccine "
+    "and killer cells",
+    ("planned_wide_excision", "intra_operative_bed_reading", "definitive_radiation",
+     "heat_with_radiation", "metronomic_oral_chemotherapy", "anthracycline",
+     "checkpoint_antibody", "tumour_vessel_vaccine", "killer_cell_transfer"),
+    note="best against spread of the 108 combinations that pass both gates: 0.092, at a worst organ "
+         "load of 0.238 which stays inside the budget in 58% of the swept space, 22 anaesthetic or "
+         "sedation episodes and 2.7% treatment mortality. It does NOT close either compartment at "
+         "the hardest state, and neither does anything else in the search")
+SHARPER_ON_THE_LOCAL_COMPARTMENT = cl.Programme(
+    "sharper_locally",
+    "the same with the electric-pulse drug and the macrophage activator in place of the heat and the "
+    "vaccine",
+    ("planned_wide_excision", "intra_operative_bed_reading", "definitive_radiation",
+     "electrochemotherapy", "metronomic_oral_chemotherapy", "anthracycline",
+     "macrophage_activator", "checkpoint_antibody", "killer_cell_transfer"),
+    note="it halves the local figure, 0.050 against 0.101, and is marginally worse against spread. "
+         "The price is budget headroom: 0.311 of 0.33, inside the budget in 37% of the space against "
+         "58%, and two more anaesthetic episodes. It still does not close the local compartment")
+LOWEST_TOXICITY = cl.Programme(
+    "lowest_toxicity",
+    "neither local adjuvant: the operation, the bed reading, radiation, tablets and the three "
+    "systemic agents",
     ("planned_wide_excision", "intra_operative_bed_reading", "definitive_radiation",
      "metronomic_oral_chemotherapy",
      "checkpoint_antibody", "tumour_vessel_vaccine", "killer_cell_transfer"),
-    note="of 192 searched combinations of the local adjuvants and the systemic agents it is the one "
-         "that passes the whole-course budget with room to spare, is not behind standard care at any "
-         "point of the curve, and is best against spread, which is the compartment that does not "
-         "close")
-SHARPER_ON_THE_LOCAL_COMPARTMENT = cl.Programme(
-    "sharper_locally",
-    "the same with a drug driven into the bed by electric pulses added",
-    ("planned_wide_excision", "intra_operative_bed_reading", "definitive_radiation",
-     "electrochemotherapy", "metronomic_oral_chemotherapy",
-     "checkpoint_antibody", "tumour_vessel_vaccine", "killer_cell_transfer"),
-    note="it CLOSES the local compartment at the hardest state, 0.037 against 0.067, and spread is "
-         "the same to within the sweep's noise. The price is the skin-and-wound budget: 0.311 of "
-         "0.33, inside it in 46% of the space against 76%, and two more anaesthetic episodes")
+    note="worst organ 0.187, inside the budget in 76% of the space, 22 episodes. Local 0.130, which "
+         "is the worst of the three, and spread 0.094. The option to take if the budget's class "
+         "assumptions turn out to understate harm")
 FEWER_AGENTS = SHARPER_ON_THE_LOCAL_COMPARTMENT
 
 # Elements that were searched and did NOT make the recommended programme, with the reason. Kept
 # here so that a reader does not have to infer an absence.
 SEARCHED_AND_LEFT_OUT = {
-    "heat_with_radiation": (
-        "it works and it stays in the catalogue, but it charges the same organ as the operation and "
-        "buys less than the electric-pulse drug does for that charge: heat gives local 0.070 against "
-        "0.037, and the recommended programme already declines the electric-pulse drug on budget "
-        "grounds, so heat loses to the cheaper option twice over. Its own randomised trial in 122 "
-        "dogs of this group also missed significance on its primary endpoint (p = 0.28), the "
-        "2.3-fold figure coming from the multivariable model"),
+    "heat_and_the_electric-pulse_drug_together": (
+        "all 48 combinations holding both FAIL the whole-course budget, at 0.349 to 0.378 against "
+        "0.33, because both charge the skin-and-wound budget on top of the operation that already "
+        "does. The gate decides this one, not a judgement: the two local adjuvants are mutually "
+        "exclusive here, and which of them to take is the difference between the recommended "
+        "programme and the one reported beside it"),
     "macrophage_activator": (
         "every combination containing it fails the whole-course budget on systemic inflammation, at "
         "0.359 to 0.375 against 0.33. The rejection rests on a CLASS ASSUMPTION, not a count: no "
@@ -251,6 +261,10 @@ def headline() -> dict[str, object]:
     return {
         "threshold": cl.THRESHOLD,
         "threshold_why": cl.THRESHOLD_WHY,
+        "calibration": cl.calibration_audit(),
+        "without_the_calibrated_agents": {
+            s.label(): cl.without_the_calibrated_agents(RECOMMENDED, s, _rng(), 3000)
+            for s in (hardest, cl.State("I", cl.INTACT, cl.ROOM_FOR_A_MARGIN))},
         "hardest_state": cl.conjunction(RECOMMENDED, hardest, _rng(), 2500),
         "easiest_state": cl.conjunction(RECOMMENDED, easiest, _rng(), 2500),
         "gates_at_the_hardest_state": gates(RECOMMENDED, hardest),
@@ -350,6 +364,38 @@ def blocks() -> dict[str, str]:
     for name, (reason, keys) in corner["excluded_classes"].items():
         a(f"- **{name}.** {reason} ({'; '.join(ev.SOURCES[k].cite() for k in keys)}).")
     a("")
+    a("#### Which figures are calibration, and what the answer does without them")
+    a("")
+    cal = cl.calibration_audit()
+    a("No element here takes its depth of kill from a RESPONSE rate. Every endpoint in the "
+      "catalogue is a recurrence, a residual, a disease-free interval or a survival figure, and the "
+      "two local adjuvants whose endpoints could have been response rates were checked against "
+      "their papers' own wording: the bead series says 15 of 51 tumours RECURRED, and the "
+      "light-and-heat series says no recurrence in 7 of 10 dogs. A response is not a cleared site, "
+      "and nothing is scored as though it were.")
+    a("")
+    for basis, keys in cal["by_basis"].items():
+        a(f"- **{basis}** - {', '.join(k.replace('_', ' ') for k in keys)}.")
+    a("")
+    a("**The two single-arm calibrations carry the whole of the spread result, and the local result "
+      "does not depend on them at all.** Setting the vessel vaccine and the killer cells to no "
+      "effect, which is the correction a sibling line had to make when a response rate was found "
+      "doing a kill rate's work:")
+    a("")
+    a("| State | Local as reported | Local without them | Spread as reported | Spread without them |")
+    a("|---|---|---|---|---|")
+    for label, w in {s.label(): cl.without_the_calibrated_agents(RECOMMENDED, s, _rng(), 3000)
+                     for s in (hardest, cl.State("I", cl.INTACT, cl.ROOM_FOR_A_MARGIN))}.items():
+        a(f"| {label} | {w['local_as_reported']:.3f} | {w['local_without_them']:.3f} "
+          f"| {w['distant_as_reported']:.3f} | {w['distant_without_them']:.3f} |")
+    a("")
+    a("So the local compartment's verdict rests on arms that were measured against controls and "
+      "survives the correction untouched, 0.069 against 0.070. The spread compartment's does not: "
+      "it moves by a factor of three and a half at grade III, and at grade I it stops closing "
+      "altogether. Spread closing at grades I and II is therefore a CALIBRATED result, not a "
+      "measured one, and it is reported as such here and in the current answer at the top of this "
+      "file.")
+    a("")
     a("#### Reported both ways: the grade, and the limb")
     a("")
     a(f"{both['why_the_conditioned_one_is_legitimate']}. {both['why_the_uniform_one_is_reported_beside_it']}.")
@@ -390,3 +436,21 @@ def blocks() -> dict[str, str]:
     a(f"{sv.HORIZON_WHY}. The curve is read at "
       + ", ".join(str(d) for d in sv.CURVE_DAYS) + " days.")
     return {"answer": "\n".join(out) + "\n"}
+
+
+# ---------------------------------------------------------------------------------------------
+# Retired wordings. A fix lands where the defect was found, not where the figure travelled: a
+# sibling line made six corrections and each was left live somewhere else, including in the module
+# the fixing pass itself edited. The counts here are computed rather than stored, which is the first
+# half of the answer; this table is the second. A retired figure may appear ONLY in a line that
+# marks itself superseded, and `tests/test_soft_tissue_closure.py` checks the record for it.
+# ---------------------------------------------------------------------------------------------
+RETIRED = {
+    "0.067": "local at the hardest state before the two favour-granting inputs were challenged; "
+             "now 0.102",
+    "0.037": "local with the electric-pulse drug under the same uncorrected inputs; now 0.050",
+    "24 searched combinations": "the search covered the systemic block only; it now covers both "
+                                "blocks, 192 combinations",
+}
+RETIRED_MAY_APPEAR_ONLY_NEAR = ("SUPERSEDED", "superseded", "retired", "was written", "before",
+                                "challenged", "corrected", "replaced")
