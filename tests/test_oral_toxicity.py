@@ -204,10 +204,26 @@ def test_unpriced_kill_carrying_agents_are_listed_not_treated_as_free():
 
 def test_a_reported_programme_may_not_contain_an_unpriced_agent():
     from canine_dsp import oral_closure as cl
-    assert tox.no_reported_programme_rests_on_an_unpriced_agent(cl.STANDARD_CARE_AGENTS) == ()
-    assert tox.no_reported_programme_rests_on_an_unpriced_agent(cl.VACCINE_PROGRAMME) == ()
+    # The three programmes this line reports are all priced. The hyperthermia arm was REFUSED by this
+    # gate until heat was given its own charge, which is what the gate is for.
+    for prog in (cl.STANDARD_CARE_AGENTS, cl.VACCINE_PROGRAMME, cl.HYPERTHERMIA_ARM):
+        assert tox.no_reported_programme_rests_on_an_unpriced_agent(prog) == ()
+    # And it still refuses one built from an agent nothing has scored.
+    unpriced = next(iter(tox.agents_carrying_a_kill_with_no_harm_entry()))
     with pytest.raises(tox.ToxicityError, match="Absent is not zero"):
-        tox.no_reported_programme_rests_on_an_unpriced_agent(cl.HYPERTHERMIA_ARM)
+        tox.no_reported_programme_rests_on_an_unpriced_agent((unpriced,))
+
+
+def test_heat_carries_its_own_charge_and_its_own_depth():
+    from canine_dsp import oral_agents as ag
+    a = ag.AGENT_BY_KEY["hyperthermia_with_radiation"]
+    assert a.total_log10_kill is not None
+    assert a.total_log10_kill.grade is Grade.TRANSFERRED
+    assert set(a.total_log10_kill.sources) >= {"16033838", "3836269"}
+    # Its own entry, not radiation's: borrowing hid the increment heat adds to the mucosa.
+    own = [c for c in tox.CHARGES if c.agent_key == "hyperthermia_with_radiation"]
+    assert own and own[0].organ is tox.Organ.MUCOSA
+    assert not a.charged_as
 
 
 def test_the_vaccines_own_harm_is_charged_from_its_own_trials():

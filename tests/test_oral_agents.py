@@ -221,8 +221,11 @@ def test_every_agent_cites_registered_sources_and_is_charged_or_declared_uncharg
     for a in ag.all_agents():
         for k in a.sources:
             cite(k)
+        priced_by_key = {c.agent_key for c in tox.CHARGES if c.agent_key}
         if a.charged_as:
             assert tox.charges_for(a.charged_as), a.key
+        elif a.key in priced_by_key:
+            pass  # charged under its OWN entry, which is the better of the two
         else:
             assert a.tier is ag.Tier.NEAR_FUTURE, \
                 f"{a.key} exists today and must be charged before it enters a scored programme"

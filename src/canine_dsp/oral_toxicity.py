@@ -464,6 +464,32 @@ CHARGES: tuple[Charge, ...] = (
                 "this project has now found on five lines. The ANAESTHETIC of each session is a "
                 "separate charge with a genuinely per-episode denominator, and it stays per episode.",
            agent_key="cspg4_electrovaccination"),
+
+    # HYPERTHERMIA'S OWN MUCOSAL CHARGE, added 2026-12-31 with its depth. It previously BORROWED
+    # radiation's entry, which undercharged it by construction: the randomised trial that supplies
+    # its depth also reports that heat significantly enhanced the acute skin and ORAL MUCOSA
+    # reactions and that they needed roughly TWICE the healing time of radiation alone (PMID 2061118).
+    # An agent charged under another agent's entry cannot be separated from it, so the increment heat
+    # adds was invisible however carefully radiation itself was priced.
+    Charge("microwave hyperthermia as a radiation adjunct", Organ.MUCOSA, Per.RADIATION_COURSE,
+           _rate("mucositis_increment_per_hyperthermia_course",
+                 "additional probability of a severe acute mucosal reaction when heat is added",
+                 ev.uniform(0.0596, 0.1192), Grade.DERIVED,
+                 sources=("2061118", "39478420"), subject=("hyperthermia", "radiotherapy"),
+                 note="The randomised trial reports the reaction ENHANCED and needing roughly twice "
+                      "the healing time, without a graded rate for the heated arm alone, so the "
+                      "increment is taken as between half of and all of this disease's own measured "
+                      "radiation mucositis rate (0.1192, PMID 39478420). 'Roughly twice the healing "
+                      "time' is a duration, not an incidence, so reading it as a doubling of the "
+                      "INCIDENCE is the generous-to-the-charge direction and is stated here rather "
+                      "than assumed. The upper end doubles the course's mucosal charge.",
+                 derivation="increment = f x (this disease's measured radiation mucositis rate), "
+                            "f ~ U(0.5, 1.0), so the heated course carries 1.5x to 2.0x the mucosal "
+                            "rate of radiation alone, bracketing the trial's 'roughly twice'."),
+           dose_responsive=False,
+           note="Per RADIATION COURSE, the same unit as the radiation charge it adds to, because the "
+                "trial heated weekly through one course and reports the course's reaction.",
+           agent_key="hyperthermia_with_radiation"),
 )
 
 
@@ -733,15 +759,38 @@ def agents_carrying_a_kill_with_no_harm_entry() -> dict[str, str]:
     line priced 25 anaesthetic episodes to four decimal places while leaving the drug beside them
     uncharged.
     """
-    from .oral_agents import AGENT_BY_KEY, all_agents
+    from .oral_agents import all_agents
     priced = {c.agent_key for c in CHARGES if c.agent_key}
+    entries = {c.agent for c in CHARGES}
     out: dict[str, str] = {}
     for a in all_agents():
         kills = (a.kill_per_day is not None or a.time_ratio is not None
                  or a.total_log10_kill is not None or a.responder_fraction is not None)
-        if kills and a.key not in priced:
-            out[a.key] = f"{a.tier.name}: {a.name}"
+        if not kills or a.key in priced:
+            continue
+        if a.charged_as and a.charged_as in entries:
+            continue  # charged by proxy; a different defect, reported by `charged_under_another_entry`
+        out[a.key] = f"{a.tier.name}: {a.name}"
     return out
+
+
+def charged_under_another_entry() -> dict[str, str]:
+    """Agents whose harm is charged to a DIFFERENT agent's entry, with what they borrow.
+
+    A THIRD CATEGORY, and separating it corrected a count of this module's own making: 22 agents first
+    read as charged nothing, of which 12 are charged by PROXY. A proxy charge is not automatically
+    wrong -- pricing a kinase inhibitor off a cytotoxic's entry is a stated class assumption -- but it
+    cannot be separated from the agent it borrows from, so no programme containing both can price
+    them independently, and some of these borrow in the flattering direction. A macrophage activator
+    and an inhaled cytokine both priced off a checkpoint antibody is the clearest case; a cyclo-
+    oxygenase inhibitor priced off carboplatin with radiation is the opposite, charged far too high.
+    A bilateral node dissection priced off the primary excision is a different operation.
+    """
+    from .oral_agents import all_agents
+    priced = {c.agent_key for c in CHARGES if c.agent_key}
+    entries = {c.agent for c in CHARGES}
+    return {a.key: a.charged_as for a in all_agents()
+            if a.key not in priced and a.charged_as and a.charged_as in entries}
 
 
 def no_reported_programme_rests_on_an_unpriced_agent(

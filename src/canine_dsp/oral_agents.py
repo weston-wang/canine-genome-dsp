@@ -876,6 +876,64 @@ TEMOZOLOMIDE_TIME_RATIO = ev.Input(
          "left, which is exactly the shape of a continuous kill below the growth rate.",
 )
 
+HYPERTHERMIA_LOG_KILL = ev.Input(
+    "hyperthermia_radiosensitisation_log10_kill",
+    "extra log10 kill heat adds to a radiation course, over radiation alone",
+    ev.below(0.40, 0.10), Grade.TRANSFERRED,
+    sources=("16033838", "2061118", "3836269"),
+    subject=("hyperthermia", "radiotherapy"),
+    population="two randomised canine trials of thermoradiotherapy plus this disease's own randomised "
+               "trial, 122 + 43 dogs",
+    transfer=Transfer(
+        from_population="122 dogs with heatable soft tissue sarcoma randomised to low against high "
+                        "thermal dose with radiotherapy, and a randomised series of mixed spontaneous "
+                        "canine malignancies given 49 Gy with or without weekly microwave heat",
+        differs=("tumour type: soft tissue sarcoma and a mixed series, not this disease",
+                 "what is compared: HIGH against LOW thermal dose in one trial, heat against NONE in "
+                 "the other, so they measure different PARTS of the same step",
+                 "era and equipment: 1991 and 2005 microwave applicators",
+                 "endpoint: duration of local control against one-year disease-free survival"),
+        pushes="The tumour-type difference pushes the transferred step DOWN, because soft tissue "
+               "sarcoma is the more heatable tumour and the one whose trial gives the larger figure. "
+               "The partial-step difference would push it UP if taken alone, since part of a step "
+               "cannot exceed the whole, and that the two land within 0.02 log10 of each other is "
+               "precisely the evidence that the tumour type costs something. Era and endpoint push "
+               "neither way: both trials are randomised, so the step is attributable to heat in each.",
+        direction=Direction.CEILING,
+        justification="A CEILING AT 0.40, and the choice is not cosmetic. The quantity transferred "
+                      "INTO this disease is bounded above by THIS DISEASE'S OWN randomised "
+                      "measurement, and must not be pushed up by the other tumour's larger figure. "
+                      "Capped rather than floored because this is a CREDIT: a floor is the flattering "
+                      "direction for an agent being credited with depth. What makes the transfer sound "
+                      "at all is that all three trials are randomised, in dogs, of this modality, "
+                      "against the same adjunct, and the thing carried across is the SENSITISING STEP "
+                      "rather than a kill rate."),
+    note="THIS IS THE TERM THE CALIBRATION NAMED AS MISSING, and finding it required searching the "
+         "PROXY rather than the concept. 'Radiosensitisation' returned nothing; THERMAL DOSE AGAINST "
+         "LOCAL CONTROL returned two randomised canine trials. THE SIZE IS THE RESULT: Thrall 2005 "
+         "(PMID 16033838, 122 dogs randomised to 2-5 against 20-50 CEM43) reports one-year local "
+         "control 0.57 against 0.74, which on control = exp(-N) is a residual ratio of 0.536, i.e. "
+         "0.27 log10. Dewhirst 1985 in THIS disease (PMID 3836269, one-year disease-free 7.7% "
+         "against 23.8%) gives 0.560, i.e. 0.25 log10. TWO INDEPENDENT TRIALS, A DIFFERENT TUMOUR, A "
+         "DIFFERENT DECADE AND A DIFFERENT ENDPOINT, AGREEING TO 0.02 LOG10. The range 0.10-0.40 "
+         "spans Thrall's own confidence corners. So heat is worth about a quarter of a log against a "
+         "clearing requirement of 8.2, and the 24 points of one-year disease-free survival it buys "
+         "are NOT bought with depth. flag=0.40",
+)
+"""The sensitising step heat adds to radiation, now measured rather than missing."""
+
+CEM43_CEILING_NOTE = (
+    "THE DOSE-RESPONSE IS NOT MONOTONIC and a naive 'more heat is better' would be wrong. Denman 1991 "
+    "(PMID 2061118) reports that thermal doses above 120 equivalent minutes at 43 C correlated "
+    "POSITIVELY with skin reactions and NEGATIVELY with the complete response rate, the trend usually "
+    "visible during the dog's first treatment. So the step above cannot be bought twice by heating "
+    "harder; it is the step available inside the thermal dose these trials delivered. The mechanism "
+    "is the one that trial proposes for its own unexpected finding, that longer heating shortened "
+    "local control: heat shuts down tumour perfusion, and a tumour whose blood supply has been cooked "
+    "is a HYPOXIC tumour, which is radioresistant. Heat sensitises and deoxygenates at once, and "
+    "which wins depends on the dose."
+)
+
 HYPERTHERMIA_COMPLETE_RESPONSE = ev.Input(
     "hyperthermia_complete_response_with_radiation",
     "complete response rate when heat is added to radiotherapy",
@@ -1120,10 +1178,15 @@ _AGENTS: tuple[Agent, ...] = (
           delivery=Delivery.LOCAL_AT_THE_PRIMARY,
           measured_at=MeasuredAt.PRIMARY_LESION,
           readout=Readout.RESPONSE,
+          total_log10_kill=HYPERTHERMIA_LOG_KILL,
           responder_fraction=HYPERTHERMIA_COMPLETE_RESPONSE, local_only=True,
-          charged_as="radiotherapy 6 Gy x 6", sources=("3836269", "3385227"),
-          note="Credited with a radiosensitising multiple and nothing else, because its own "
-               "randomised trial separated response from clearance and found the second unchanged."),
+          charged_as="", sources=("3836269", "3385227", "16033838", "2061118"),
+          note="NOW CARRIES ITS OWN DEPTH AND ITS OWN HARM, both added 2026-12-31. It previously "
+               "carried a response rate and borrowed radiation's toxicity entry, which could not be "
+               "separated from radiation's own and undercharged heat by construction, since the "
+               "randomised trial reports that heat roughly DOUBLES the acute mucosal reaction's "
+               "healing time. The depth is HYPERTHERMIA_LOG_KILL, about a quarter of a log, and the "
+               "ceiling on buying more is CEM43_CEILING_NOTE."),
     Agent("electrochemotherapy", "electroporation-assisted intratumoral bleomycin",
           ModalityClass.ELECTROPORATION, Tier.EXISTS_TODAY,
           (Effector.ELECTROCHEMOTHERAPY,), supplies_links=(Link.PRIMING,),

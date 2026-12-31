@@ -765,6 +765,24 @@ def share_of_dogs_clear_at(site_key: str, agent_keys: tuple[str, ...], state: St
     }
 
 
+EVERY_MEASURED_OUTCOME_IN_THIS_DISEASE_IS_DETECTION_LIMITED = (
+    "THE CONCLUSION OF THE WHOLE CALIBRATION, and it is a statement about the literature rather than "
+    "about this model. Four measured outcomes were set up as tests. Two are circular by construction. "
+    "The third, hyperthermia's one-year disease-free rate, survived long enough to name a missing "
+    "term, the term was found in two randomised canine trials, it is worth a quarter of a log, and "
+    "THE ANCHOR STILL FAILS -- because 'disease-free at one year' in a trial of a macroscopic oral "
+    "lesion means the lesion cannot be found, and the smallest findable lesion holds about ten "
+    "million cells. The fourth asks a survival question that belongs to oral_net_survival, which "
+    "reproduces it. SO NO PUBLISHED OUTCOME IN THIS DISEASE CAN TEST CLEARANCE DEPTH, and the reason "
+    "is structural: every endpoint in it is read off an examination or an image. The one measurement "
+    "that could is a long-term disease-free rate after COMPLETE EXCISION, where the starting burden is "
+    "residual rather than visible, and that is what the two-year vaccinated cohort is -- which is why "
+    "it is the survival module's anchor and not this one's. The right response is to say which code "
+    "path would have to change, not to add depth until the anchors move: adding depth to match a "
+    "detection-limited endpoint would be tuning an input to force a closure, which this project "
+    "forbids."
+)
+
 CIRCULAR_ANCHORS = frozenset({
     "local_control_after_coarse_fractions",
     "complete_response_rate_stage_i_ii_electrochemotherapy",
@@ -805,12 +823,21 @@ def calibration_verdict(n: int = 12_000, seed: int = 2) -> dict[str, object]:
             r["verdict"] == "TOO SHALLOW" for r in tests if not r["passes"]),
         "what_each_failure_implicates": {
             "one_year_disease_free_with_hyperthermia": (
-                "THE MISSING TERM IS RADIOSENSITISATION. Hyperthermia is in the catalogue with a "
-                "complete-response rate and no mechanism of action on the radiation it is given with, "
-                "so the model credits it with a response-derived depth and nothing else. Its actual "
-                "mechanism is a dose-modifying factor on the radiation, which is a measurable quantity "
-                "this line has not yet sourced. Until it is, the model under-states this arm and the "
-                "shortfall is about 24 points of one-year disease-free survival."),
+                "THE MISSING TERM WAS FOUND, SOURCED AND IS NOT THE ANSWER, and that is the useful "
+                "result. The term is radiosensitisation, and it was called missing because "
+                "'radiosensitisation' returns nothing; THE MEASURABLE PROXY, thermal dose against "
+                "local control, returns two randomised canine trials. Thrall 2005 (PMID 16033838, 122 "
+                "dogs randomised to 2-5 against 20-50 CEM43) gives one-year local control 0.57 against "
+                "0.74, a residual ratio of 0.536 or 0.27 log10; Dewhirst 1985 in THIS disease gives "
+                "0.560 or 0.25 log10. TWO TRIALS, DIFFERENT TUMOURS, DIFFERENT DECADES, AGREEING TO "
+                "0.02 LOG10. Wired in as HYPERTHERMIA_LOG_KILL, heat moves the primary from 2.38 to "
+                "2.62 logs delivered and clearing from 0.174 to 0.186, and THE ANCHOR STILL FAILS. So "
+                "the 24 points of one-year disease-free survival heat buys are NOT BOUGHT WITH DEPTH: "
+                "a quarter of a log against a requirement of 8.2 cannot buy them. What buys them is "
+                "that one-year disease-free in that trial means BELOW DETECTION, and this model's own "
+                "threshold says the smallest lesion those studies can call gone still holds about ten "
+                "million cells. The anchor is measuring the same thing the electrochemotherapy anchor "
+                "measures, and the model is right to miss it."),
             "complete_response_rate_stage_i_ii_electrochemotherapy": (
                 "CIRCULAR, see CIRCULAR_ANCHORS: the depth derived from a complete response is the "
                 "depth that defines one, so the model sits at the detection threshold by construction "
