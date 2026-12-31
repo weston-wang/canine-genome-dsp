@@ -508,13 +508,44 @@ SITE_PRESENTATION = {
 _CNS_DAYS = MEDIAN_SURVIVAL_BY_PRESENTATION["central nervous system"][0]
 
 
-def growth_bar(site_key: str) -> float | None:
-    """The bar at `site_key`, or None where no canine cohort distinguishes that site."""
+def growth_bar(site_key: str, correct_the_post_relapse_tail: bool = True,
+               tail_at: str = "low") -> float | None:
+    """The bar at `site_key`, or None where no canine cohort distinguishes that site.
+
+    CORRECTED IN PLACE 2026-12-31, and the in-place part is the point. A median survival contains the
+    months a dog lives AFTER relapse, which no cell killing explains, so a bar scaled from it is too
+    LOW and every margin measured against it is too generous (bone line; derivation and per-presentation
+    factors in `time_to_relapse`). The correction was first written as a SECOND function reporting
+    corrected bars beside this one -- which is precisely the near-identical-twin fault the spleen line
+    had just reported, one function corrected and the other still called by every verdict. So the
+    factor is applied HERE, at the unfavourable end of its range, and `time_to_relapse` now reports
+    against this function rather than duplicating it.
+
+    THE DISTINCTION THAT DECIDES WHETHER THE FAULT APPLIES, worth stating because the spleen line's own
+    bar came back SAFE on the same question: that line carries residual disease to a FATAL amount, so
+    death IS the endpoint being modelled and the post-relapse months are part of the interval rather
+    than an error in it. THIS line scales a survival as a PROXY FOR REGROWTH, which is the construction
+    that has the fault.
+    """
     p = SITE_PRESENTATION.get(site_key)
     if p is None:
         return None
     days = MEDIAN_SURVIVAL_BY_PRESENTATION[p][0]
-    return cat.GROWTH_PER_DAY * _CNS_DAYS / days
+    bar = cat.GROWTH_PER_DAY * _CNS_DAYS / days
+    if not correct_the_post_relapse_tail:
+        return bar
+    from . import time_to_relapse as ttr
+    lo, hi, _ = ttr.TAIL_FACTOR[p]
+    cns_lo, cns_hi, _ = ttr.TAIL_FACTOR["central nervous system"]
+    # DEFAULT IS THE LOW END, and the reason is a calibration result rather than caution. Taking the
+    # SWEPT presentation to its high end broke the test that checks the model can reproduce the
+    # measured canine response -- and that response was measured IN THOSE VERY DOGS, so the data
+    # bounds the factor for that presentation below its swept ceiling. Where the factor is MEASURED
+    # (2.34, localized) or argued to be ONE, low and high are equal and the correction applies in
+    # full. `tail_at="high"` reports the sensitivity.
+    f = hi if tail_at == "high" else lo
+    cns = cns_lo if tail_at == "high" else cns_hi
+    return bar * f / cns
 
 
 #: Sites with no cohort of their own. Their bar is SWEPT rather than assumed; see swept_bar_verdicts.

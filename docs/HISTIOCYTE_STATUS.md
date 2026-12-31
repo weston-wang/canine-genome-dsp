@@ -5551,3 +5551,35 @@ conditioning and graft, with nothing being given, so nothing is being held. That
 clearing endpoint on this line, and it attaches to A PROCEDURE rather than a rate, which is why it was
 already outside both tests - so the finding CONFIRMS that mark rather than changing it. THE DEFAULT
 CLEARING ZERO STANDS FOR THE DRUG PROGRAMME.
+
+## 2026-12-31 (late): I committed the twin-function fault while reporting the fix for it
+
+From the spleen line: A TEST CALIBRATED TO A WRONG FIGURE DEFENDS THAT FIGURE, and the mechanism there
+was two near-identical functions, one corrected and one still called by the gate. Searched for that
+here by comparing function BODIES rather than names: one exact duplicate, a four-line beta helper, and
+no near-identical pair with differing constants. But the search found the fault somewhere worse. I HAD
+WRITTEN THE POST-RELAPSE TAIL CORRECTION AS A SECOND FUNCTION REPORTING CORRECTED BARS BESIDE THE LIVE
+ONE, an hour after reporting the correction, so every verdict still read the uncorrected bar and EVERY
+TEST PASSED. That is the spleen line's fault exactly, committed while writing up its remedy.
+
+WIRING IT INTO sites.growth_bar BROKE SEVEN TESTS, which is what a correction of that size should do:
+the holding count, the arrest row count, the perfused contradiction, the per-dog clearance share, the
+uveal closure, and the model-reproduces-the-measurement check. Every one of them had passed with the
+correction sitting in a parallel function.
+
+ONE OF THOSE SEVEN IS A CALIBRATION RESULT, NOT A BREAKAGE. Taking the SWEPT presentation to the high
+end of its tail factor made the model unable to reproduce the measured canine response - and that
+response was measured IN THOSE VERY DOGS, so the data BOUNDS the factor for that presentation below its
+swept ceiling. The default is therefore the low end there, with the high end reported as a sensitivity,
+while the MEASURED factor (2.34, localized, same dogs) and the arguable ONE apply in full.
+
+NET EFFECT, measured: holding is unchanged at 22 of 24, and the conditional clearing count falls from
+EIGHT TO SIX, because the two bars scaled from the localized cohort rise by the measured factor. The
+parallel reporter is DELETED rather than allow-listed, since a report beside the live function is the
+thing that lets the two drift.
+
+THE DISTINCTION WORTH STATING, because the spleen line's own bar came back SAFE on the same question:
+that line carries residual disease to a FATAL amount, so death IS the endpoint being modelled and the
+post-relapse months are part of the interval rather than an error in it. THIS line scales a survival as
+a PROXY FOR REGROWTH, which is the construction that has the fault. It is now written on the face of
+growth_bar.

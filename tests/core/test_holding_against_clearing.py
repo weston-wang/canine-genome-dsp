@@ -11,7 +11,10 @@ def test_the_two_thresholds_are_far_apart_and_the_marks_say_which_they_are():
     # is reported beside it. Holding is unaffected.
     assert r["holds"] == 22
     assert r["clears"] == 0, "no credited kill rests on a cytotoxic endpoint"
-    assert r["clears_if_the_endpoint_is_cytotoxic"] == 8
+    # WAS 8 BEFORE THE POST-RELAPSE TAIL CORRECTION WENT INTO THE LIVE BAR, and this assertion is
+    # kept numeric on purpose: it is the one that would have hidden the correction if the corrected
+    # bars had been left in a parallel function, which is exactly the spleen line's fault.
+    assert r["clears_if_the_endpoint_is_cytotoxic"] == 6
     assert r["clearing_threshold_per_day"] > 0.05, (
         "clearing needs almost the whole brain growth bar as margin, where holding needs any "
         "positive number at all")

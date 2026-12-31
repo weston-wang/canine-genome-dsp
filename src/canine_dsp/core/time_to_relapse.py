@@ -73,55 +73,23 @@ def corrected_bars() -> dict:
         lo, hi, why = TAIL_FACTOR[presentation]
         # The brain anchor is corrected too, by its own factor, so the ratio stays honest.
         cns_lo, cns_hi, _ = TAIL_FACTOR["central nervous system"]
-        as_scaled = cat.GROWTH_PER_DAY * cns / days
+        as_scaled = sites.growth_bar(site.key, correct_the_post_relapse_tail=False)
         out[site.key] = {
             "presentation": presentation,
             "bar_as_scaled_from_survival": round(as_scaled, 4),
-            "bar_corrected_low": round(as_scaled * lo / cns_hi, 4),
-            "bar_corrected_high": round(as_scaled * hi / cns_lo, 4),
+            "bar_corrected_low": round(sites.growth_bar(site.key), 4),
+            # Read from the live function, so this report cannot drift from what the verdicts use.
+            "bar_corrected_high": round(sites.growth_bar(site.key, tail_at="high"), 4),
             "factor": (lo, hi),
             "why": why,
         }
     return out
 
 
-def what_it_does_to_the_holding_count(n: int = 4_000, seed: int = 5) -> dict:
-    """The holding count against the corrected bars, at the unfavourable end of each factor.
-
-    The kills are untouched: this corrects the bar a kill is measured against, nothing else.
-    """
-    import random
-
-    from . import sites
-    from . import target_resynthesis as trs
-
-    rng = random.Random(seed)
-    lom = sum(trs.lomustine_kill_per_day(rng, True) for _ in range(n)) / n
-    bars = corrected_bars()
-    rows = hold_before = hold_after = 0
-    lost = []
-    for key, b in bars.items():
-        for fold in (1.0, 4.0, 20.0):
-            for state in ("responds", "does_not_respond"):
-                rows += 1
-                kill = sites.site_kill(key, fold) + (lom if state == "responds" else 0.0)
-                before = kill - b["bar_as_scaled_from_survival"]
-                after = kill - b["bar_corrected_high"]
-                hold_before += before > 0
-                hold_after += after > 0
-                if before > 0 >= after:
-                    lost.append((key, fold, state, round(before, 4), round(after, 4)))
-    return {
-        "rows": rows,
-        "hold_against_the_survival_scaled_bars": hold_before,
-        "hold_against_the_corrected_bars": hold_after,
-        "rows_that_stop_holding": sorted(str(r) for r in lost),
-        "the_kills_are_untouched": True,
-        "what_this_is_not": (
-            "Not the endpoint question. That one asks whether a kill figure proves cells were lost; "
-            "this one asks whether the growth rate it is measured against was derived from the right "
-            "clinical interval. They are independent and both are now applied."),
-    }
+# `what_it_does_to_the_holding_count` WAS HERE AND IS DELETED, not allow-listed. It existed to report
+# corrected bars BESIDE the live ones, which is the twin-function fault itself; now that the factor is
+# applied inside `sites.growth_bar`, every verdict reads it and a parallel reporter would be the thing
+# that let the two drift. The cost it used to report is asserted directly in the tests instead.
 
 
 def is_there_a_clinical_clearing_ENDPOINT_on_this_line() -> dict:

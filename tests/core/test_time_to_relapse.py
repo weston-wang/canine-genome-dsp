@@ -25,12 +25,50 @@ def test_the_correction_does_not_cancel_in_the_ratio():
         "correction; if none moved it would be inert")
 
 
-def test_the_correction_costs_rows_and_the_kills_are_untouched():
-    r = ttr.what_it_does_to_the_holding_count(n=1200)
-    assert r["the_kills_are_untouched"] is True
-    assert r["hold_against_the_corrected_bars"] < r["hold_against_the_survival_scaled_bars"], (
-        "the fault flatters the margin, so correcting it must cost rows or it was not applied")
-    assert len(r["rows_that_stop_holding"]) == 2
+def test_the_correction_is_in_the_LIVE_bar_and_not_in_a_parallel_function():
+    """The spleen line's fault, which I committed and then repaired within the hour: the corrected
+    bars were first written as a SECOND function reported beside the live one, so every verdict still
+    read the uncorrected bar and every test passed. Wiring it into `sites.growth_bar` broke seven
+    tests pinned to the old outputs, which is what a correction of that size should do.
+
+    Asserts the STRUCTURE, not a number: the live bar must differ from the uncorrected one wherever
+    the factor is not one, and the report must read the live function rather than recompute it.
+    """
+    from canine_dsp.core import sites
+
+    moved = False
+    for key, v in ttr.corrected_bars().items():
+        live = sites.growth_bar(key)
+        raw = sites.growth_bar(key, correct_the_post_relapse_tail=False)
+        assert v["bar_corrected_high"] == round(sites.growth_bar(key, tail_at="high"), 4), (
+            f"{key}: the report must read the live function, or the two can drift apart again")
+        if live != raw:
+            moved = True
+    assert moved, "if no live bar moved, the correction is sitting somewhere nothing reads"
+
+
+def test_the_measured_half_of_the_correction_costs_conditional_clearing_rows():
+    """The cost is real and is measured, not swept: the localized presentation's 2.34 is measured in
+    the same dogs, and raising the two bars scaled from it removes two of the eight conditional
+    clearing rows."""
+    from canine_dsp.core import holding_against_clearing as hc
+
+    assert hc.side_by_side()["clears_if_the_endpoint_is_cytotoxic"] == 6
+
+
+def test_the_swept_half_is_bounded_by_the_models_own_calibration():
+    """Taking the SWEPT presentation to its high end broke the test that the model reproduces the
+    measured canine response - and that response was measured in those very dogs, so the data bounds
+    the factor below its swept ceiling. The default is therefore the low end for that presentation
+    and the high end is reported as a sensitivity."""
+    from canine_dsp.core import sites
+
+    perfused = next(k for k in ttr.corrected_bars() if k.startswith("perfused"))
+    assert sites.growth_bar(perfused) < sites.growth_bar(perfused, tail_at="high"), (
+        "the swept presentation must carry both ends, since neither is a measurement")
+    bone = next(k for k in ttr.corrected_bars() if k.startswith("bone,"))
+    assert sites.growth_bar(bone) == sites.growth_bar(bone, tail_at="high"), (
+        "where the factor is MEASURED there is nothing to sweep and it applies in full")
 
 
 def test_the_one_clinical_clearing_endpoint_is_a_procedure_and_stays_outside_the_count():
