@@ -1862,3 +1862,24 @@ high-grade B-CELL lymphoma only; the T-cell rows cannot use it.**
 The general lesson, which is the third time a version of it has appeared on this line: a derived conversion of an outcome
 must never be set against a risk that the outcome's own paper reports directly. Compare the two numbers the paper itself
 measured, in the cohort it measured them in.
+
+## M.63 - every published percentage now declares the axis it sweeps and the gate it speaks to
+
+Another line published a 43% and a 33% that were the share of drawn worlds in which every organ load stayed inside the
+budget -- the TOXICITY axis -- beside counts that were tumour residual at the central estimate. Two different gates, so
+they neither multiply nor compare, and a reader had to infer which was which. **A toxicity share and a closure share read
+alike and are not comparable.**
+
+This line publishes four kinds of percentage at once, which is worse than publishing two: a share of the transfer prior
+for HOLDING (M.56), a share of **the same prior** for CLEARING (M.57), a budget-feasibility share
+(`share_inside_budget`), and a mortality that is not a share of any prior at all (M.62). `lymphoma_shares.py` declares
+each with its axis (TRANSFER, TOXICITY, JOINT, or a cohort frequency) and its gate (HOLDING, CLEARING, BUDGET, or none),
+and `comparable()` answers whether two of them may be set side by side -- only when they share an axis AND a gate.
+
+Two consequences that matter for how tonight's tables read. **The M.56 holding share and the M.57 clearing share come off
+one prior and are still not comparable**, because the gate differs; quoting 87% and 0.9% as though one qualified the other
+is the error. **The M.62 mortality figures are frequencies in a named cohort of ten dogs**, so printing 30% beside an 87%
+invites precisely the comparison that cannot be made.
+
+Section M.58's cap sweep is deliberately NOT in the table: it publishes thresholds in cap units against holding margins,
+with no prior over the cap at all, which is recorded next to the declarations so it is not mistaken for a missing share.

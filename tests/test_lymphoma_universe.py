@@ -2424,3 +2424,24 @@ def test_the_graft_is_rejected_on_risk_and_benefit_in_the_same_currency():
     assert b["past_four_years"] == 0.8 and b["cohort"] == 10
     assert Gf.verdict()["stays_out"] is False
     assert "B-CELL" in Gf.verdict()["disease"]
+
+
+def test_every_published_share_declares_the_axis_it_sweeps_and_the_gate_it_speaks_to():
+    """A toxicity share and a closure share read alike and are not comparable -- another line published 43% and 33% off
+    the toxicity axis beside counts off the tumour axis, which neither multiply nor compare. This line now publishes four
+    kinds of percentage at once, so each declares its axis and gate, and the stored result's own shares must be declared."""
+    from canine_dsp import lymphoma_shares as Sh
+    from canine_dsp import lymphoma_sustained as S
+
+    pc = Sh.positive_controls()
+    assert pc["holding_vs_clearing_on_one_prior"] is False, "same prior, different gate: not comparable"
+    assert pc["budget_vs_closure"] is False, "different axis and different gate"
+    assert pc["same_axis_same_gate"] is True
+    assert pc["a_mortality_is_not_a_share"] is True
+
+    published = {"share_inside_budget, %s %s" % (ip, "body" if "syst" in comp else "brain"): v["share_inside_budget"]
+                 for (ip, comp), v in S.REPORTED_PROGRAMME_RESULT.items()}
+    published["share_closed, all four"] = 1.00
+    assert Sh.undeclared(published) == [], Sh.undeclared(published)
+    for name, value in published.items():
+        assert abs(Sh.DECLARED[name][2] - value) < 1e-9, (name, value, Sh.DECLARED[name][2])
