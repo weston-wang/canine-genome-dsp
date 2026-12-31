@@ -44,9 +44,16 @@ _FAILING: dict[str, tuple[str, str, str]] = {
         "nothing about a level in either compartment. Another line in this project closed its own "
         "eye row with an ABSOLUTE concentration measured in the vitreous after local injection, "
         "which is the shape of measurement this row needs.",
-        "a measured concentration in the fluid around the brain or in the eye, for any agent on any "
-        "axis the sleeping-cell route does not defeat. Until then these two sites carry a mark that "
-        "is neither closed nor open, and the line says so rather than scoring them."),
+        "OCCUPANCY STATED BESIDE ACCESS, because the two together are what the mark means. The "
+        "necropsy series of 137 dogs reports brain in 1.5% and does NOT report the coverings "
+        "separately at all, and the eye row in this line rests on ONE reported case. So these are "
+        "not merely sites whose access is unmeasured; they are sites whose occupancy is a single "
+        "case report or is not separately counted. That is why they carry a mark which is neither "
+        "closed nor open and are deliberately left unscored, rather than being closed on a "
+        "favourable inference or opened on an unfavourable one. What would move them: a measured "
+        "concentration in the fluid around the brain or in the eye, for any agent on an axis the "
+        "sleeping-cell route does not defeat -- and for the eye, a count of how often it is "
+        "actually involved, which one case cannot supply."),
     "NO PROGRAMME IN THE CATALOGUE SURVIVES TEN YEARS": (
         "a verdict, not a missing number",
         "Every agent with measurable exposure breaks the one-in-three organ budget somewhere "
@@ -86,6 +93,19 @@ _FAILING: dict[str, tuple[str, str, str]] = {
 # "has never been measured in this tumour" or "rests on a transfer rather than an effect size".
 # ---------------------------------------------------------------------------------------------
 _PASSING: dict[str, tuple[str, str]] = {
+    "THE PER-DOG CUT IS COMPUTED FOR RADIATION AND NOT YET FOR THE DRUGS": (
+        "MEASURED",
+        "NOT a missing measurement, and not to be re-raised as one. B.13 established that a verdict "
+        "must be read as a cut on the dog rather than at a tail, and the cut is computed for "
+        "radiation because the sensitivity spread of these tumours' own organoids is in the ledger. "
+        "The DRUG analogue is measured to exist: organoids grown from the urine of individual "
+        "affected dogs responded 'markedly different in each' to cisplatin, vinblastine, gemcitabine "
+        "and a COX inhibitor (Elbadawy 2019). What is absent is not the measurement but its "
+        "EXTRACTION into this ledger as per-agent values. The code path that would change: "
+        "_kill_of would draw each agent's rate from a per-dog sensitivity distribution rather than "
+        "from the pooled response fit, and conjunction would report the cut for drugs as who_clears "
+        "already does for radiation. Direction, recorded: a verdict read at a central estimate is "
+        "optimistic for some dogs and pessimistic for others, so this is not a one-way correction."),
     "ACCESS TO THE BRAIN": (
         "MEASURED",
         "ANSWERED BY ITS PROXY, and it may never be re-raised as 'no agent has a measured level in "

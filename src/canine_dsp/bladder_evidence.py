@@ -136,6 +136,7 @@ SOURCES: dict[str, Source] = {
     "maeda2023rev": _s("Maeda 2023, J Vet Med Sci 85:790", "37380433", "10.1292/jvms.23-0204"),
     "hicks2024": _s("Hicks 2024, Vet Comp Oncol 22:245", "38622074", "10.1111/vco.12972"),
     "morikawa2015": _s("Morikawa 2015, Neuro Oncol 17:289", "25015089", "10.1093/neuonc/nou141"),
+    "elbadawy2019": _s("Elbadawy 2019, Cancer Sci 110:2806", "31254429", "10.1111/cas.14118"),
     "fouladi2013": _s("Fouladi 2013, J Neurooncol 114:173", "23836190", "10.1007/s11060-013-1166-7"),
     "joly2009": _s("Joly 2009, Vet Radiol Ultrasound 50:279", "19507391",
                    "10.1111/j.1740-8261.2009.01534.x"),
@@ -666,6 +667,17 @@ _f("standard.horizon_days", 3650, "days: 'looking for 10+ years of durability'",
 _f("standard.organ_budget", 0.33, "probability of one or more serious events in an organ over the "
    "WHOLE course", PS, "owner", RULE,
    note="The project's one-in-three serious-event budget, a hard gate over the whole course.")
+# BETWEEN-DOG SENSITIVITY TO THE DRUGS IS MEASURED TO EXIST, which is the drug analogue of the
+# tenfold radiosensitivity spread this line already carries. Organoids grown from the urine of
+# individual affected dogs were tested against four agents this catalogue holds, and the response was
+# "markedly different in each" organoid. The individual values are not extracted into this ledger,
+# so the per-dog cut cannot yet be computed for the drugs as it is for radiation -- but the existence
+# of the spread is a measurement, not an assumption, and its direction is that a verdict read at a
+# central estimate is optimistic for some dogs and pessimistic for others.
+_f("standard.drug_sensitivity_varies_between_dogs", True, "organoids from individual affected dogs "
+   "responded markedly differently to cisplatin, vinblastine, gemcitabine and a COX inhibitor in a "
+   "cell-viability assay; the per-organoid values are not extracted here", M, "elbadawy2019", LAB,
+   None)
 _f("standard.nodule_detection_mm", 3.0, "mm, the diameter below which a lung deposit is not reliably seen; nodule size under or over 3 mm did not change detection on narrow-collimation canine CT, so 3 mm is where the measurement stops being a measurement", M, "joly2009", HUM, 2)
 _f("standard.cells_per_cm3", (1e8, 1e9), "tumour cells per cm3, range", T, "delmonte2009", HUM,
    direction="general tumour biology; the upper end is the conservative one (more cells to clear)")

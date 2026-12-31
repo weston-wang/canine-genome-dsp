@@ -107,6 +107,37 @@ The one step toward a distant claim in the whole record: the anti-CCR4 antibody 
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
 
+### The two sites still open, and what each actually rests on
+
+Occupancy stated beside access, because the two together are what the mark means. The necropsy
+series of 137 dogs reports brain in **1.5%** and does **not report the coverings separately at all**,
+and the eye row in this line rests on **one reported case**. So these are not merely sites whose
+access is unmeasured; they are sites whose occupancy is a single case report or is not separately
+counted. That is why they carry a mark which is neither closed nor open and are deliberately left
+unscored, rather than closed on a favourable inference or opened on an unfavourable one.
+
+The method for closing an eye row is known and was not applied here for that reason: inject into the
+compartment, measure the concentration **in** it rather than inferring a ratio, compare with a
+potency measured in your own cells, and charge the injections as repeated procedures on the eye's own
+budget. Another line in this project closed its eye row exactly that way. The potency half does not
+transfer -- what kills a lymphoid cell is not what kills one of these -- and building a closure for a
+site occupied in one reported dog would be answering a question the record has barely asked.
+
+### The per-dog cut is computed for radiation and not yet for the drugs
+
+B.13 established that a verdict is read as a cut on the dog rather than at a tail, and the cut is
+computed for radiation because these tumours' own organoid sensitivity spread is in the ledger. **The
+drug analogue is measured to exist**: organoids grown from the urine of individual affected dogs
+responded "markedly different in each" to cisplatin, vinblastine, gemcitabine and a COX inhibitor
+(Elbadawy 2019, PMID 31254429). What is absent is not the measurement but its **extraction** into
+this ledger as per-agent values.
+
+The code path that would change is named rather than left implicit: `_kill_of` would draw each
+agent's rate from a per-dog sensitivity distribution instead of the pooled response fit, and
+`conjunction` would report the cut for drugs as `who_clears` already does for radiation. Direction
+recorded: a central-estimate verdict is optimistic for some dogs and pessimistic for others, so this
+is **not a one-way correction** and should not be assumed to help.
+
 ### The brain row, answered by its proxy rather than left as an absence
 
 The one genuinely open gap on this line was drug access to the brain, its coverings and the eye, and
