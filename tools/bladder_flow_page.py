@@ -66,6 +66,10 @@ def build() -> str:
     cand = R.the_candidate(n=N)
     need = cand["what_would_have_to_be_true"]
     nk = R.what_the_killer_cells_must_reach(n=N)
+    transfer = C.what_the_distant_transfer_is_worth(P.REPORTED_PROGRAMME,
+                                                    cache=P._kills_with_transfers(), q=1.0,
+                                                    halves=(1.0, 0.5))
+    half = transfer["credit 0.5"]
     failing = AUD.failing()
     conditions = AUD.conditions()
     lit = P.SCORING_LITERALS
@@ -219,6 +223,26 @@ For a dog already obstructing, that trade reverses.</p>
 not reachable, or not a kill test, and the marks cover every cell exactly once.</p>
 </div>
 
+<div class="verdict" style="margin-top:16px; border-left:3px solid var(--open)">
+<h3>And the part of it that is balanced on an eyelash</h3>
+<p>Every kill here was measured where the trials measured it — the bladder, the urethra, the
+prostate. Crediting the same drug with the same effect on a deposit in the lung or a bone is an
+effect in a place nobody measured. That the drug <em>arrives</em> there is measured; that a deposit
+<em>responds</em> like the primary is not reported by any trial in this disease. Recomputed with
+that credit <b>halved</b>, the verdict goes from {prog['closed']}/{prog['open']} to
+<b>{half['closed']} closed and {half['open']} open</b>, and it splits perfectly:</p>
+<ul class="plain">
+<li>the seven sites in and around the bladder: <b>23 to 25 of 27 routes still closed</b></li>
+<li>every distant site: <b>nothing closed</b></li>
+</ul>
+<p>The reason is in the kill table. The best drug that travels in the blood shrinks this tumour at
+0.00954 a day against growth of 0.00965 — it is ahead by under two per cent, so any discount tips
+it. <b>The local disease closes with a wide margin; the distant disease closes by an eyelash, on a
+number borrowed from the primary.</b> Both numbers are on the face of the verdict rather than one
+chosen and the other buried, and it is why the addressed radionuclide below matters: it is the only
+thing in sight that would give a distant deposit a margin instead of an eyelash.</p>
+</div>
+
 <h2>2 · Escape-to-closure map</h2>
 <div class="wrap">{grid}</div>
 <ul class="key">
@@ -281,6 +305,10 @@ then by the drug class at its maximum tolerated dose, labelled as a class assump
 {D.validate()['modes']} death modes and {D.validate()['mitigations']} relief measures, each
 procedure charged per episode with its own denominator. Obstruction sits here, not in the kill
 table.</td></tr>
+<tr><th scope="row">A kill measured in the pelvis, credited outside it</th><td colspan="2">Named,
+with its direction, and reported at full and at half credit: {half['closed']} closed instead of
+{prog['closed']} when halved, with every distant site falling to zero and the pelvis barely
+moving.</td></tr>
 <tr><th scope="row">Does the answer need the drugs to add?</th><td colspan="2"><b>Yes.</b> With the
 whole catalogue at once: 8 cells open if the kills add, 16 in quadrature, <b>186 if only the
 strongest agent counts on each route.</b></td></tr>

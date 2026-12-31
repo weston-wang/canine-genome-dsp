@@ -386,3 +386,33 @@ def test_the_dose_threshold_does_not_move_with_the_sample_size():
         b["at_the_worst_canine_sensitivity_and_fastest_growth_Gy"]
     doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
     assert f"{a['at_the_worst_canine_sensitivity_and_fastest_growth_Gy']} Gy" in doc
+
+
+def test_the_distant_kill_transfer_is_reported_both_ways():
+    """A kill measured in the pelvis, credited at a lung deposit, is the load-bearing transfer."""
+    from canine_dsp import bladder_closure as CL
+    from canine_dsp import bladder_programme as PROG
+    cache = PROG._kills_with_transfers()
+    out = CL.what_the_distant_transfer_is_worth(PROG.REPORTED_PROGRAMME, cache=cache, q=1.0,
+                                                halves=(1.0, 0.5))
+    full, half = out["credit 1"], out["credit 0.5"]
+    assert half["closed"] < full["closed"], "halving the distant credit changes nothing, which " \
+                                            "would mean the discount is not reaching the table"
+    assert half["cells_that_turn_open"] > 0
+    assert out["reading"]["direction"].startswith("FOR")
+    doc = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
+    assert str(half["closed"]) in doc, "the document does not carry the halved verdict"
+
+
+def test_the_pelvis_survives_the_discount_and_the_distant_sites_do_not():
+    from canine_dsp import bladder_closure as CL
+    from canine_dsp import bladder_programme as PROG
+    st = CL.State(S.Sex.MALE, True, True, False, True, True)
+    g = CL.conjunction(PROG.REPORTED_PROGRAMME, st, cache=PROG._kills_with_transfers(), q=1.0,
+                       distant_credit=0.5)
+    per_site: dict[str, int] = {}
+    for (_, site), mark in g["marks"].items():
+        per_site[site] = per_site.get(site, 0) + (1 if mark == "CLOSED" else 0)
+    assert per_site["TRIGONE_WALL"] >= 20, "the pelvis should barely move under the discount"
+    for site in CL.DISTANT_SITES:
+        assert per_site.get(site, 0) == 0, f"{site} should fall to zero under the discount"

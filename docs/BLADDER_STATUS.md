@@ -24,6 +24,25 @@ local control accrues later. Scored only at a late time point it would have look
 standard care. For a dog already obstructing it is a real option, because there the early cost buys
 relief; for the screened dog it is not in the programme.
 
+**THE LOAD-BEARING TRANSFER, and the honest form of the verdict.** Every kill in this model was
+measured where the trials measured it — the bladder, the urethra and the prostate. Applying it
+unchanged at a lung, bone or liver deposit credits an agent with an effect on a compartment its own
+sources never measured. The ACCESS half is measured (conjugate uptake in nodal and lung deposits on
+scintigraphy; remission of both bladder and prostatic tumours on one antibody); the RESPONSE of a
+distant deposit is reported by no trial in this disease. Recomputed with that credit **halved**, the
+verdict goes from 344/30 to **166 closed and 208 open**, and the split is total:
+
+| | routes closed at half credit |
+|---|---|
+| the seven pelvic sites | 23 to 25 of 27 |
+| every distant site | **0** |
+
+So the honest statement is **the pelvis closes robustly; the distant sites close only at full credit
+for a kill measured in the pelvis**. The reason is visible in the kill table: the best systemic
+agent gives 0.00954 per day against a growth bar of 0.00965, so the distant columns sit on a knife
+edge and any discount tips them. This is reported rather than chosen, in
+`bladder_closure.what_the_distant_transfer_is_worth`, with both numbers on the face of the verdict.
+
 **What `standard_audit.failing()` returns** (run it before answering any "is it covered" question):
 four items — access to the brain, its coverings and the eye (three sites marked NOT REACHABLE on the
 absence of any concentration measurement); a metabolic dependency (not yet assessed); differentiation

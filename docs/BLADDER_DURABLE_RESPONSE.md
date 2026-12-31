@@ -28,6 +28,32 @@ all **local** treatments, and for this particular dog they cost more than they g
 stops dividing is simply not there to be killed, and then wakes up later. This is the hard one, and
 it is the reason this report does not say "closed".
 
+## The part of this that is balanced on a knife edge
+
+Every number for how fast a drug shrinks this tumour was measured **in the bladder**, because that
+is where the tumours in the trials were. When the model credits the same drug with the same effect
+on a deposit in the lung or a bone, it is crediting an effect in a place nobody measured.
+
+Half of that is measured and half is not. That the drug **arrives** at those places is measured — a
+scan with a tracer lit up the deposits in the lymph nodes and the lung, and one antibody put both
+bladder and prostate tumours into remission. What is not measured is whether a deposit **responds**
+the way the primary does. No trial in this disease reports it.
+
+So we recomputed the whole thing giving the distant sites only **half** the credit. The result
+splits perfectly in two:
+
+* **the seven sites in and around the bladder stay closed** — 23 to 25 of 27 routes, barely moved;
+* **every distant site goes to zero closed.**
+
+The reason is plain once you see the numbers: the best drug that travels in the blood shrinks the
+tumour at 0.0095 a day against a tumour that grows at 0.0097 a day. It is winning by less than two
+per cent. Anything that discounts it tips it over.
+
+That is the real shape of the answer. **The local disease is closed with a wide margin. The distant
+disease is closed by an eyelash, on a number borrowed from the primary.** It is why the addressed
+radioactive drug below matters so much: it is the only thing in sight that would give the distant
+sites a margin instead of an eyelash.
+
 ## What it would take to close the asleep-cell problem, as a number
 
 We did not stop at "we would need something that kills a resting cell". We worked out **how hard it

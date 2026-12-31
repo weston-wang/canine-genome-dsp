@@ -167,9 +167,34 @@ def _combine(kills: list[float], q: float) -> float:
     return float(sum(k ** q for k in kills) ** (1.0 / q))
 
 
+# Every kill in this model was measured where the trials measured it: the bladder, the urethra and
+# the prostate. Applying it unchanged at a lung, bone or liver deposit credits an agent with an
+# effect on a compartment its own sources never measured. The access half IS measured (conjugate
+# uptake on scintigraphy in nodal and lung deposits; remission of bladder AND prostatic tumours on
+# the anti-CCR4 antibody), but no trial in this disease reports the response of a distant deposit.
+# So the transfer is named, it has a direction -- it runs FOR the programme -- and the verdict is
+# reported with it halved as well as whole.
+DISTANT_SITES = ("DISTANT_NODES", "LUNG", "BONE", "LIVER", "OTHER_VISCERA", "SKIN", "WALL_TRACT",
+                 "JOINT")
+DISTANT_KILL_IS_A_TRANSFER = {
+    "what": "the kill measured at the primary, applied at a distant deposit",
+    "direction": "FOR the programme: it is what closes 8 of the 17 scored columns",
+    "measured": "the ACCESS is measured (uptake in nodal and lung deposits on scintigraphy, and "
+                "remission of both bladder and prostatic tumours on one antibody). The RESPONSE of "
+                "a distant deposit is not reported by any trial in this disease.",
+    "how_it_is_handled": "reported at full credit and at half credit, with the cells that change "
+                         "named, rather than picking one and burying the other",
+}
+
+
 def conjunction(programme: dict[str, float], st: State, growth: float | None = None,
-                cache: dict | None = None, q: float = WINNER_TAKES_ALL) -> dict:
-    """Every route at every scored site, for one kind of dog."""
+                cache: dict | None = None, q: float = WINNER_TAKES_ALL,
+                distant_credit: float = 1.0) -> dict:
+    """Every route at every scored site, for one kind of dog.
+
+    distant_credit scales every kill at a site outside the pelvis, because the kill was measured
+    inside it. 1.0 is full credit; 0.5 is the conservative half.
+    """
     cache = {} if cache is None else cache
     growth = K.growth_prior(n=2000)["median_per_day"] if growth is None else growth
     marks: dict[tuple[str, str], str] = {}
@@ -204,6 +229,8 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
                 if any(ch in route.defeats_channels for ch in ag.channels):
                     continue
                 k = _kill_of(key, cache) * programme[key]
+                if site.name in DISTANT_SITES:
+                    k *= distant_credit
                 if k > 0:
                     kills.append(k)
                 if k > top:
@@ -224,7 +251,7 @@ def conjunction(programme: dict[str, float], st: State, growth: float | None = N
         raise AssertionError("the marks do not cover every cell exactly once")
     opens = sorted(k for k, v in marks.items() if v == OPEN)
     return {"state": st.label, "share": st.share(), "cells": len(marks), "counts": counts,
-            "additivity_q": q,
+            "additivity_q": q, "distant_credit": distant_credit,
             "open_cells": opens, "closed": counts[CLOSED], "open": counts[OPEN],
             "marks": marks, "why": why, "growth": growth}
 
@@ -289,3 +316,24 @@ def validate() -> dict:
                                                   "worst_p90": round(tox["worst_p90"], 3),
                                                   "survives": tox["survives_at_the_90th"]},
             "marks_cover_every_cell_exactly_once": True}
+
+
+def what_the_distant_transfer_is_worth(programme: dict[str, float], st: State | None = None,
+                                       cache: dict | None = None, q: float = 1.0,
+                                       halves: tuple[float, ...] = (1.0, 0.5, 0.25)) -> dict:
+    """How much of the verdict rests on a kill measured in the pelvis being credited outside it."""
+    st = st or State(S.Sex.MALE, True, True, False, True, True)
+    cache = {} if cache is None else cache
+    out, first = {}, None
+    for credit in halves:
+        g = conjunction(programme, st, cache=cache, q=q, distant_credit=credit)
+        out[f"credit {credit:g}"] = {"closed": g["closed"], "open": g["open"]}
+        if first is None:
+            first = g
+        else:
+            changed = sorted(k for k, v in g["marks"].items()
+                             if first["marks"][k] == CLOSED and v == OPEN)
+            out[f"credit {credit:g}"]["cells_that_turn_open"] = len(changed)
+            out[f"credit {credit:g}"]["routes_affected"] = sorted({r for r, _ in changed})
+    out["reading"] = DISTANT_KILL_IS_A_TRANSFER
+    return out
