@@ -2673,6 +2673,30 @@ sweep it replaced: a fix lands where the defect was found, not where the figure 
 itself is now derived, so every caller gets it, and the derived distribution charges **more** than the
 flat one did, which is the standing rule about generous priors confirmed again.
 
+
+**Where each agent's depth was measured against where it is credited (relayed from two other lines,
+run per agent rather than as a global distant discount, because a global one double-charges wherever
+a rate is calibrated at the whole-dog level).** Mebendazole: no mismatch, because its potency is a
+cell-type transfer priced by the lineage spread and the site transfer is carried by each site's own
+access figure. Marizomib: a mismatch that **errs against the programme**, since its occupancy is
+measured in brain, the hardest compartment, and credited at perfused organs that receive more drug.
+Checkpoint antibody: not material at 0.02/day. **Lomustine: the one that needed pricing.** Its 46%
+response is measurable disease in spleen, liver and node, and it is now credited in the brain, where
+it is load-bearing. No unbound brain-to-plasma ratio for a nitrosourea in a dog could be found; the
+transfer is swept from 0.2 to 1.0, the floor deliberately **not** this line's generic unbound
+small-molecule access of 0.021, because that figure describes a drug the barrier restricts and a
+lipophilic nitrosourea is the standard counterexample — single-agent activity in human glioblastoma
+would be impossible at two per cent, and lipophilic alkylators are the mainstay of that disease for
+exactly this reason (PMID 24768122). Across that prior the brain closes for a responder in **100%** of
+draws out to fourfold resistance, **57%** at tenfold and **34%** at twentyfold.
+
+**Open-cell counts between the two response states, checked and negative.** Another line found a
+programme going from 462 open cells to 78 between two states while its worst cell moved only 0.300 to
+0.353, which a verdict read at the binding cell would have missed. It does not reproduce here: on a
+twelve-cell grid the count and the worst cell move together, 0 of 12 open at +0.0384 in a responder
+and 2 of 12 at −0.0062 in a dog that does not respond. Recorded as a negative result, because the
+divergence appears where a programme has many agents over many cells and this one has few.
+
 ## 1. The verdict
 
 **Current, 31 December 2026.** The table that stood here is superseded on three counts and is quoted

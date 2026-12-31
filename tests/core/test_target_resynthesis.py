@@ -139,3 +139,25 @@ def test_the_anaesthetic_episodes_are_counted_per_fraction_not_per_course():
     for e in ns.PROGRAMME_OF_RECORD:
         if e.times > 1:
             assert e.cohort == 0, f"{e.name} repeats a rate that was measured over a whole course"
+
+
+def test_every_agent_states_the_site_its_depth_was_measured_at():
+    """Per agent, not a global distant discount: a global one double-charges a whole-dog rate."""
+    rows = tr.DEPTH_MEASURED_AGAINST_DEPTH_CREDITED
+    assert len(rows) >= 4
+    for r in rows:
+        assert r["measured_at"] and r["credited_at"]
+        assert r["mismatch"].startswith(("YES", "NO", "NOT MATERIAL"))
+    priced = [r for r in rows if r["mismatch"].startswith("YES")]
+    assert any("lomustine" in r["agent"] for r in priced), (
+        "the agent whose response rate was measured outside the skull and is credited inside it "
+        "must be the one that gets priced")
+
+
+def test_the_brain_closes_for_a_responder_across_the_transfer_prior_at_low_fold():
+    r = tr.the_brain_with_the_transfer_priced(4_000)
+    assert r["by_fold"]["4x"]["share_of_the_transfer_prior_that_closes_it"] > 0.95
+    assert r["by_fold"]["20x"]["share_of_the_transfer_prior_that_closes_it"] < 0.5
+    assert tr.LOMUSTINE_BRAIN_TRANSFER[0] > 0.1, (
+        "the floor must not be the generic restricted-small-molecule figure; a lipophilic "
+        "nitrosourea is the standard counterexample to it")

@@ -332,3 +332,112 @@ def the_marrow_site_requirement(n: int = 20_000, seed: int = 19) -> dict:
             "line's existing 0.05 to 0.20/day with access 0.30 to 1.00.",
         "by_fold": shares,
     }
+
+
+# --- where each agent's depth was MEASURED against where it is CREDITED ---------------------------
+
+#: One row per agent carrying kill: the site its depth was measured at, the site it is credited at,
+#: and which way the transfer errs. The test is per agent, NOT a global discount on distant sites: a
+#: global halving double-charges wherever a rate is calibrated at the whole-dog level against an arm
+#: whose failure mode IS distant disease, because the discount is then already inside the
+#: calibration. Only a mismatch between the measured site and the credited site needs pricing.
+DEPTH_MEASURED_AGAINST_DEPTH_CREDITED = (
+    {
+        "agent": "mebendazole (tubulin)",
+        "measured_at": "cell lines, with exposure measured separately in dog plasma and spinal "
+                       "fluid (PMID 37701529)",
+        "credited_at": "every site",
+        "mismatch": "NO. The potency is a CELL-TYPE transfer, priced by `potency_model`'s lineage "
+                    "spread; the SITE transfer is carried by each site's own access figure, so "
+                    "depth is not being moved between sites at all.",
+    },
+    {
+        "agent": "marizomib (proteasome)",
+        "measured_at": "human glioblastoma lines for potency (PMID 39204194); target occupancy "
+                       "measured in PRIMATE BRAIN TISSUE (PMID 26681765)",
+        "credited_at": "every site",
+        "mismatch": "YES, AND IT ERRS AGAINST THE PROGRAMME. The occupancy figure is measured in "
+                    "brain, the hardest compartment, and credited at perfused organs that receive "
+                    "more drug, so the transfer understates the extracranial sites rather than "
+                    "flattering them. No discount is owed; the direction is stated so it is not "
+                    "re-litigated.",
+    },
+    {
+        "agent": "lomustine at a reduced dose",
+        "measured_at": "AN EXTRACRANIAL SITE. The 46% response in 59 dogs (PMID 17338159) is "
+                       "measurable disease in spleen, liver and node, not in brain.",
+        "credited_at": "every site INCLUDING the brain, where it is now load-bearing",
+        "mismatch": "YES, AND IT IS THE ONE THAT NEEDED PRICING. Swept; see "
+                    "LOMUSTINE_BRAIN_TRANSFER below.",
+    },
+    {
+        "agent": "anti-PD-1 (gilvetmab)",
+        "measured_at": "no depth measurement anywhere; potency 0.02/day",
+        "credited_at": "every site",
+        "mismatch": "NOT MATERIAL. No verdict on this line rests on it.",
+    },
+)
+
+#: Share of its extracranial effect that lomustine delivers in brain. ASSERTED, NOT MEASURED, and
+#: swept: no unbound brain-to-plasma ratio for a nitrosourea in a dog could be found from here. The
+#: floor is NOT this line's generic unbound small-molecule access of 0.021, because that figure
+#: describes a drug the barrier restricts and a lipophilic nitrosourea is the standard counterexample
+#: -- single-agent activity in human glioblastoma would be impossible at two per cent, and lipophilic
+#: alkylators are described as the mainstay of that disease precisely for their barrier penetration
+#: (PMID 24768122). The ceiling is 1.0, free drug equilibrating. The one canine brain-site datum is a
+#: single intracranial case that ran 278 days on this dose (PMID 39761568), which is consistent with
+#: the range and does not narrow it.
+LOMUSTINE_BRAIN_TRANSFER = (0.2, 1.0)
+
+
+def the_brain_with_the_transfer_priced(n: int = 20_000, seed: int = 29) -> dict:
+    """The brain verdict for a responder once lomustine's depth is moved to the site it is credited at.
+
+    Reported as a share of the stated prior, with the open-cell COUNT beside the worst cell: a
+    mixture can hide a large difference in how MANY cells are open while the binding cell barely
+    moves, which is how another line's two states differed by 384 open cells at a worst cell that
+    shifted by 0.05.
+    """
+    import random
+
+    from . import full_ledger as fl
+
+    out = {"transfer_prior": LOMUSTINE_BRAIN_TRANSFER, "by_fold": {}}
+    for fold in (1.0, 2.0, 4.0, 10.0, 20.0):
+        base = fl.margin_with_potency_penalty(fold)
+        rng = random.Random(seed)
+        closes = 0
+        for _ in range(n):
+            kill = lomustine_kill_per_day(rng, True) * rng.uniform(*LOMUSTINE_BRAIN_TRANSFER)
+            closes += (base + kill) > 0
+        out["by_fold"][f"{fold:g}x"] = {
+            "margin_without_lomustine": round(base, 4),
+            "share_of_the_transfer_prior_that_closes_it": round(closes / n, 3),
+        }
+    return out
+
+
+def open_cell_counts_between_the_two_states(n: int = 2_000, seed: int = 31) -> dict:
+    """How MANY site-by-fold cells are open in each response state, not just the worst one."""
+    from . import sites as st
+
+    two = st.with_the_standard_drug_at_a_reduced_dose(n, seed)["by_site"]
+    out = {}
+    for state in ("responds", "does_not_respond"):
+        cells = [v[state] for row in two.values() if "excluded" not in row for v in row.values()]
+        out[state] = {"cells": len(cells),
+                      "open": sum(1 for c in cells if c <= 0),
+                      "worst_cell": round(min(cells), 4)}
+    # Checked because another line found a drug-heavy programme going from 462 open cells to 78
+    # between two states while its worst cell moved only 0.300 to 0.353 -- a difference a verdict
+    # read at the binding cell would have missed entirely. IT DOES NOT REPRODUCE HERE, and the
+    # reason is the size of the grid: twelve cells against their own bars, where the count and the
+    # worst cell move together (0 of 12 open at a worst cell of +0.0384 in a responder, 2 of 12 at
+    # -0.0062 in a dog that does not respond). The check is kept and its negative result recorded,
+    # because the divergence appears where a programme has many agents over many cells and this one
+    # has few; a later version of this line with a larger grid should run it again.
+    out["the_point"] = (
+        "The count and the worst cell move together on this grid, so reading the verdict at the "
+        "binding cell does not hide a difference here. That is a fact about a twelve-cell grid and "
+        "not a general one: re-run this if the grid grows.")
+    return out
