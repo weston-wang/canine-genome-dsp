@@ -1743,3 +1743,44 @@ Carried forward for whoever lifts the hold. None of these is started.
 8. A literature question claimed from the lymph node line -- whether any larger canine transplant
    series reports an early non-relapse death -- is **moot** under the withdrawal and should not be
    picked up.
+
+---
+
+## B.28 — age is not a factor in the search (2026-12-31, recorded under the hold)
+
+The user ruled that age is not to be a factor from the start. This section records the check, run
+against the code rather than asserted, and changes nothing: the line was already parked.
+
+**The comparator is clean.** `blood_mortality.standard_of_care_alive` is built from this disease's
+own measured treated median -- 55 days lymphoid, 19 days myeloid -- as an exponential at
+ln(2)/median. There is no all-cause canine curve anywhere in the net-survival gate, no lifespan
+ceiling, and nothing that discounts a programme because the dogs it saves are old. The quieter form
+of the fault is absent here.
+
+**One age-derived input exists, and it is the only one.** `immune_competence_fraction` (B.21) is
+transferred from aged beagles (PMID 29859828, doi 10.1016/j.dci.2018.05.022) and carries
+`Role.KILL`, charged to every agent that recruits the dog's own effectors. A verdict reads it at
+0.5, its unflattering end, with a ceiling of 1.0. So the line does assume an immunologically aged
+patient from the start, which is the shape the ruling strikes.
+
+**It moves no verdict**, measured with the route held fixed (`the_cost_of_the_patients_own_immunity`):
+
+| programme | at full competence | at the verdict reading | cost |
+|---|---|---|---|
+| backbone, with the enzyme | −2.689 | −2.689 | 0.000 |
+| backbone, enzyme left out | −13.741 | −13.741 | 0.000 |
+| backbone, then conditioning and a matched graft | −13.741 | −13.741 | 0.000 |
+| every agent that exists today | −2.689 | −2.689 | 0.000 |
+| every agent, near-future included | −4.799 | −6.095 | **−1.295** |
+
+Four of five programmes are untouched, and the fifth is deeply negative on both readings, so no
+verdict turns on it. **The decision is therefore cheap and is left to whoever lifts the hold:**
+read the term at its ceiling and keep 0.5 as a sensitivity, or drop it. It is genuinely arguable,
+and the argument should be made rather than assumed -- the term is about whether an agent kills in
+the real animal, which is the same family as treatment mortality and the toxicity budget, and those
+the user kept explicitly. What is not arguable is that its *value* comes from aged dogs while the
+line's stated patient is otherwise healthy.
+
+**Not an issue, checked:** `efflux_pump_at_diagnosis_elderly`, a human figure, is not a live input.
+B.7 replaced it with the canine 30 of 91 at diagnosis; it survives only in the escape's
+`related_figures` as the superseded record, which is the intended shape.
