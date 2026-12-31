@@ -192,9 +192,19 @@ def the_programme_level_chance_constraint(programme: dict, draws: int = 600, see
     WHY THESE DIFFER, and it is arithmetic rather than judgement. `chance_constraint_quantile` is 0.90 and it names
     a confidence about THE PROGRAMME. The gate reads each death charge at the 90th percentile of that charge's OWN
     posterior and then combines them, and two independent 90th percentiles do not make a joint 90th percentile --
-    they make something stricter. With this programme's two zero-count death charges the reported figure lands at
-    the 93.8th percentile of the joint space, so the mortality gate has been running about three points harsher
-    than the convention says, on every horizon, since the charges were first priced.
+    they make something stricter. With this programme's two zero-count death charges the reported figure lands
+    around the 93rd to 94th percentile of the joint space, so the mortality gate has been running roughly three
+    points harsher than the convention says, on every horizon, since the charges were first priced.
+
+    THE PRECISION HERE IS WORSE THAN A SINGLE RUN SUGGESTS, AND AN EARLIER VERSION OF THIS DOCSTRING OVERSTATED IT.
+    Every figure below is a Monte Carlo estimate of a tail quantile, and the tail is where a sample is thinnest.
+    Measured across seeds at 2,000 draws and once at 8,000: the gate's own figure sits at the 92.6th, 92.9th,
+    94.1st and 93.6th percentile; the convention's joint 90th comes out at 0.1835 to 0.1908; the difference runs
+    0.0237 to 0.0310 against a per-charge figure of 0.2145 that does not move at all, being arithmetic. So the
+    honest statement is "about three points", never a tenth of a point, and a reader quoting one run's 93.8 or
+    94.1 is quoting sampling noise. THIS IS WHY THE TESTS ASSERT A DIRECTION AND A BOUND RATHER THAN A VALUE: the
+    gate exceeds the convention, the difference is positive, and it is smaller than the shortfall it would have to
+    cover. All three survive the spread; no stated value does.
 
     THIS CORRECTION RUNS FOR THE PROGRAMME, which is the reason to be careful with it rather than pleased by it. A
     sibling line put the point sharply: an over-conservative input is as wrong as a flattering one and far less
@@ -227,8 +237,8 @@ def the_programme_level_chance_constraint(programme: dict, draws: int = 600, see
         "where_the_gate_s_figure_sits_jointly": round(float((a <= per_charge).mean()), 4),
         "the_gate_is_stricter_than_the_convention_by": round(
             float(per_charge - np.quantile(a, level)), 4),
-        "reading": ("Each charge read at its own %.0fth percentile gives %.4f, which is the %.1fth percentile of "
-                    "the joint space; the convention's %.0fth percentile of that space is %.4f. The difference is "
+        "reading": ("Each charge read at its own %.0fth percentile gives %.4f, which is about the %.0fth percentile "
+                    "of the joint space; the convention's %.0fth percentile of that space is %.4f. The difference is "
                     "%.4f and it runs FOR the programme. Both are reported; the gate is not moved here, because "
                     "which one it should use is a modelling decision."
                     % (100 * level, per_charge, 100 * (a <= per_charge).mean(), 100 * level,

@@ -797,6 +797,29 @@ def test_correcting_it_does_not_rescue_the_programme():
     assert not budget["passes"], "the organ budget fails independently of any mortality quantile"
 
 
+def test_the_quantile_gap_survives_the_sampling_noise_it_is_estimated_with():
+    """The figure is a tail quantile estimated by Monte Carlo, so a single run states it far more precisely than
+    the sample supports: across seeds the gate's own position moves about a point and a half and the difference
+    moves by roughly a seventh of its value. What the line claims about it must therefore hold at every seed, not
+    at the one that was run. This is the assertion behind the docstring's statement that a direction and a bound
+    survive the spread while no stated value does -- without it, that statement is prose."""
+    n = mortality.net_survival(audit.REPORTED_PROGRAMME)
+    worst_early = min(h["net"] for h in n["horizons"] if h["days"] <= 365)
+    seen = []
+    for seed in (20261231, 7, 99):
+        r = sweep.the_programme_level_chance_constraint(audit.REPORTED_PROGRAMME, draws=250, seed=seed)
+        assert r["where_the_gate_s_figure_sits_jointly"] > r["convention"], seed
+        assert r["the_gate_is_stricter_than_the_convention_by"] > 0.0, seed
+        assert abs(worst_early) > r["the_gate_is_stricter_than_the_convention_by"], seed
+        assert r["what_the_gate_computes_per_charge"] == pytest.approx(0.2145, abs=5e-4), \
+            "the per-charge figure is arithmetic and must not move with the seed"
+        seen.append(r["where_the_gate_s_figure_sits_jointly"])
+    assert len(set(seen)) > 1, \
+        "if the seed moved nothing, the draws are not being used and this test asserts nothing"
+    assert max(seen) - min(seen) < 0.10, \
+        "a spread this wide would mean the quantile cannot be estimated at this draw count at all"
+
+
 def test_harm_counted_in_another_tumour_does_not_read_as_measured_here():
     """Found by scanning every MEASURED fact against its own source description: all four harm figures for the
     agent carrying the most depth came from a first-in-dog trial in canine SARCOMAS. Dogs, and dogs given this
