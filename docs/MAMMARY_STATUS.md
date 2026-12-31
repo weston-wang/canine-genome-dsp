@@ -2094,3 +2094,40 @@ further would widen the predicted interval, never narrow it.
 IIIB the programme clears nobody, so the per-dog recurrence share is fixed by the operation alone —
 which is the same finding as "the operation is the only thing on this line doing any curing", arrived
 at from the uncertainty structure rather than from the kill arithmetic.
+
+---
+
+## Twenty-fourth entry (2026-12-31) — the two failing calibrations re-tested correctly: one passes, one fails, and my attribution of the second was wrong
+
+Entry 23 established that the calibration test was asking the wrong question — whether a scalar
+smeared across two kinds of uncertainty falls inside an interval built from sampling in 350 dogs.
+Re-asked in the right form, world by world, on the median world rather than on overlap with the tail
+(a prior wide enough to touch any measurement would "predict" everything):
+
+| anchor | measured | median world | old scalar | grade |
+|---|---|---|---|---|
+| any progression, surgery alone | 154 of 350 → 0.389–0.492 | **0.487** | 0.538 | **PASSES at the median world** |
+| local recurrence, treated arm | 2 of 26 → 0.016–0.225 | 0.477 | 0.495 | **FAILS, only the tail reaches it** |
+
+**The first failure was the category error, not the model.** The surgery-alone arm calibrates: 0.487
+against a measured 0.389–0.492. The scalar that failed, 0.538, was a mixture that described no world.
+One of the two long-standing calibration failures is therefore closed, and closed by fixing a
+statistical fault rather than by changing any input.
+
+**The second failure is genuine, and I had attributed it to the wrong cause.** The record has been
+carrying per-site seeding as the named reason the treated arm misses. It is not. The treated and
+untreated arms predict **0.477 and 0.487** — one percentage point apart. The programme barely moves
+the prediction, because the clearing condition is **binary**: a kill below 1.0 × growth drives nobody
+to one cell, so a drug that slows the disease registers as exactly zero. The trial measured the
+slowing. A seeding model would redistribute recurrences between sites; it would not make a
+sub-threshold kill visible, because nothing short of crossing 1.0 is visible to this condition at all.
+
+So the remaining calibration failure and the headline verdict are **the same fact seen twice**: this
+model can represent clearing and cannot represent delay, and the programme only delays. That is worth
+stating plainly rather than leaving on the open list as a seeding task — the open item was aimed at
+the wrong target, and is withdrawn.
+
+**What would actually address it** is a second scored quantity beside clearance — time to a detectable
+deposit, which the model already computes internally as `to_detect` and currently only thresholds. The
+trial's endpoint is that quantity, not the binary one. Recorded as the next thing to build; not built
+here, and nothing in the current verdict depends on it.

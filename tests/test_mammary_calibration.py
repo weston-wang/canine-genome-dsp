@@ -434,3 +434,36 @@ def test_the_epistemic_and_aleatory_axes_are_separated_and_decompose():
     r0 = mc.nested_recurrence(treated=False, stage="stage 0", outer=120, inner=300)
     assert r0["share of dogs, median world"] < r0["mixed scalar, for comparison"], (
         "at stage 0 the mixed scalar must exceed the median world; that gap IS the category error")
+
+
+def test_the_calibrations_graded_on_the_median_world_split_one_pass_one_fail():
+    """Entry 24: re-testing the two failures in the form entry 23 says is correct.
+
+    The grade is the MEDIAN world, never overlap with the tail -- a prior wide enough to touch any
+    measurement would "predict" everything.
+    """
+    mc = ca
+    progression = mc.does_any_world_predict_the_measurement(
+        "any progression", treated=False, outer=120, inner=200)
+    assert progression["median world inside the measurement"], (
+        "the surgery-alone arm must calibrate at the median world; its earlier failure was the "
+        "smeared scalar, not the model")
+    assert not progression["the old scalar test passed"], (
+        "the point of entry 24 is that the scalar failed where the median world passes; if the "
+        "scalar now passes too, this test no longer demonstrates anything")
+
+    recurrence = mc.does_any_world_predict_the_measurement(
+        "local recurrence", treated=True, outer=120, inner=200)
+    assert not recurrence["median world inside the measurement"], (
+        "the treated arm must STILL fail; its cause is structural and is not fixed by separating "
+        "the axes")
+    assert "tail" in recurrence["grade"] or "no world" in recurrence["grade"]
+
+    # THE CAUSE, shown rather than asserted: the programme moves the predicted recurrence by about
+    # one point, because the clearing condition is binary and a kill below 1.0 x growth clears
+    # nobody. The trial measured the slowing, which this model cannot represent at all.
+    gap = abs(progression["median world"] - recurrence["median world"])
+    assert gap < 0.05, (
+        f"the treated and untreated arms differ by {gap:.3f}; the failure is attributed to the "
+        f"binary clearing condition precisely because that gap is near zero, so if the programme "
+        f"starts moving the prediction this attribution must be re-derived")

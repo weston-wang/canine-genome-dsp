@@ -260,6 +260,79 @@ def mixed_recurrence(treated: bool, site_key: str = "operated field", n: int = 8
                for s, v in w.items())
 
 
+def nested_mixed_recurrence(treated: bool, site_key: str = "operated field", outer: int = 240,
+                            inner: int = 300, days: int = 730) -> dict:
+    """The stage-mixed prediction WORLD BY WORLD, to meet a mixed anchor on its own terms.
+
+    A world is one draw of the quantities that are shared across the strata -- the residual burden,
+    the lethal burden, the immune capacity -- together with each stratum's own growth rate, since
+    that prior is per stratum. Aligning on the shared quantities is what makes it one world rather
+    than five unrelated ones; mixing five independent draws would average away exactly the
+    correlation that makes the spread real.
+    """
+    import canine_dsp.mammary_toxicity as tox
+    programme = cl.RECORDED
+    doses = dict(programme.doses) if treated else {"mastectomy": 1.0}
+    w = _stage_weights()
+    shared = mm.draw_shared(np.random.default_rng(24601), outer, "stage IIIB")
+    growth = {s: mm.LEDGER.get(mm.GROWTH_BY_STAGE[s], "nested").draw(
+        np.random.default_rng(777), outer) for s in w}
+
+    shares = np.zeros(outer)
+    for j in range(outer):
+        total = 0.0
+        for stage, weight in w.items():
+            world = mm.Draw(growth=np.full(inner, growth[stage][j]),
+                            burden_log10=np.full(inner, shared.burden_log10[j]),
+                            lethal_log10=np.full(inner, shared.lethal_log10[j]),
+                            immune_capacity_log10=np.full(inner, shared.immune_capacity_log10[j]),
+                            n=inner)
+            p = mm.burden_path(tox.Programme(programme.key, doses), site_key,
+                               np.random.default_rng(31000 + 97 * j), world, (), stage)
+            uncured = p["needs clearing at all"]
+            cleared = p["lowest ln burden"] <= 0.0
+            remaining = np.maximum(p["final ln burden"], 0.0)
+            to_detect = (9.0 * np.log(10.0) - remaining) / np.maximum(world.growth, 1e-9)
+            in_time = to_detect <= max(days - p["course days"], 0)
+            total += weight * float((uncured & ~cleared & in_time).mean())
+        shares[j] = total
+    return {"treated": treated, "worlds": outer, "dogs per world": inner,
+            "median world": float(np.median(shares)),
+            "5th to 95th world": (float(np.percentile(shares, 5)),
+                                  float(np.percentile(shares, 95))),
+            "full range": (float(shares.min()), float(shares.max())),
+            "mixed scalar": float(shares.mean())}
+
+
+def does_any_world_predict_the_measurement(result: str = "any progression", treated: bool = False,
+                                           outer: int = 240, inner: int = 300) -> dict:
+    """The calibration test in the form entry 23 says it should take.
+
+    NOT "does a smeared scalar fall inside an interval built from sampling in 350 dogs", but "is
+    there a world in the prior whose predicted share of DOGS matches the measured share". The two
+    questions have different answers, and only the second is a test of the model.
+    """
+    a = next(x for x in MEASURED if x["result"] == result)
+    lo, hi = _jeffreys(a["events"], a["dogs"])
+    r = nested_mixed_recurrence(treated=treated, outer=outer, inner=inner)
+    wlo, whi = r["full range"]
+    overlaps = not (whi < lo or wlo > hi)
+    median_inside = lo <= r["median world"] <= hi
+    # OVERLAP WITH THE TAIL IS NOT A PASS. A prior wide enough to touch any measurement would
+    # "predict" everything, so the grade is the MEDIAN world; the span is reported beside it to say
+    # how much of the prior has to be given up to reach the measurement.
+    grade = ("PASSES at the median world" if median_inside
+             else "FAILS: only the tail of the prior reaches the measurement" if overlaps
+             else "FAILS: no world in the prior reaches the measurement")
+    return {"anchor": result, "measured": f"{a['events']} of {a['dogs']}",
+            "measured range": (lo, hi), "worlds span": (wlo, whi),
+            "median world": r["median world"], "mixed scalar": r["mixed scalar"],
+            "median world inside the measurement": median_inside,
+            "some world reaches the measurement": overlaps,
+            "grade": grade,
+            "the old scalar test passed": lo <= r["mixed scalar"] <= hi}
+
+
 def tests(n: int = 8000) -> tuple[dict, ...]:
     """Each measured result against the model's prediction FOR THE SAME ARM.
 
