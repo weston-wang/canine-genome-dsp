@@ -316,7 +316,22 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
     #   4 to 13 years; age-related declines in lymphoproliferative responses and in lymphocyte, T,
     #   CD4 and CD8 numbers, and lower responses were SIGNIFICANTLY ASSOCIATED with decreased
     #   likelihood of survival. So competence is tied to outcome in this species.
-    p["immune_competence"] = rng.uniform(0.5, 1.0, n)
+    # CORRECTED 2026-12-31, within hours of being added, and the correction mostly takes it back.
+    # A ONE-SIDED DISCOUNT FROM 1.0 DOUBLE-COUNTS A CLINICALLY DERIVED FIGURE. The exemption is
+    # general: an agent credited with a MEASURED CLINICAL OUTCOME pays no patient-model penalty,
+    # because the dogs in that trial had whatever competence they had and it is already inside the
+    # number. Both kills here are exactly that -- the activator is a hazard ratio from 32 dogs with
+    # THIS disease after splenectomy (Vail 1995), and the vaccine is 1 - 136/235 from a canine trial
+    # in this disease. The dogs in both were the predisposed large breeds at about ten years old,
+    # i.e. the same population and the same age as the dog modelled, so their immunosenescence is
+    # priced in once already. Charging it again was the double count.
+    # WHAT REMAINS IS REAL AND IS A SPREAD, NOT A DECREMENT: an individual dog differs from the
+    # trial's MEAN competence in both directions. So the multiplier is now centred on 1.0 with the
+    # same half-width it had, which keeps the variance and removes the unearned penalty. The
+    # checkpoint lever is the one input the old one-sided form would have been right for, because
+    # its 0.012/day increment is a DERIVED figure rather than a canine outcome -- and it is worth
+    # under a point of the verdict either way (hsa_monotone_inputs.lever_sensitivity).
+    p["immune_competence"] = rng.uniform(0.75, 1.25, n)
     hr = np.minimum(np.exp(rng.normal(-0.80, 0.37, n)), 1.0)
     control = rng.uniform(126, 172, n)
     gained = control * (1.0 / hr - 1.0)
@@ -474,16 +489,18 @@ STORED = {
         # that guards them READ THEM rather than regenerating them, so it passed over a change that
         # moved all three. That is the project's own "a stored record graded against itself" fault,
         # caught here by re-running rather than by the guard. The test now regenerates.
-        "by_growth_tercile": {"slowest": 0.476, "middle": 0.595, "fastest": 0.658},
+        "by_growth_tercile": {"slowest": 0.543, "middle": 0.671, "fastest": 0.728},
         "by_growth_tercile_before_immune_competence": {"slowest": 0.531, "middle": 0.666,
                                                        "fastest": 0.752},
         "host_immune_competence": {
+            # The one-sided U(0.5, 1.0) readings, kept as the superseded column:
+            "SUPERSEDED one-sided 1.00 / 0.875 / 0.75 / 0.625 / 0.50": (0.651, 0.616, 0.578,
+                                                                        0.539, 0.498),
+            # Live, symmetric about the trials' own dogs:
+            "cleared at competence 1.25": 0.717,
             "cleared at competence 1.00": 0.651,
-            "cleared at competence 0.875": 0.616,
             "cleared at competence 0.75": 0.578,
-            "cleared at competence 0.625": 0.539,
-            "cleared at competence 0.50": 0.498,
-            "cleared as swept U(0.5, 1.0)": 0.577,
+            "cleared as swept U(0.75, 1.25)": 0.650,
             "macrophage sensitivity 0.0 / 0.5 / 1.0, swept competence": (0.630, 0.577, 0.516),
             # WITHDRAWN 2026-12-31 as a figure to quote. 0.577 is the product of an ALEATORY share
             # (how dogs differ) and an EPISTEMIC one (how sure we are of the agents), and those do
@@ -491,19 +508,21 @@ STORED = {
             # reporting rule separates them -- a verdict is a discrete result at the central
             # estimate and a swept share is reported beside it as ROBUSTNESS OF THE INPUTS, never
             # as a statement about a dog. So the pair below replaces it.
-            "DO_NOT_QUOTE_THE_BLENDED_FIGURE": 0.577,
-            "share_of_dogs_that_clear_at_central_beliefs": 0.755,
-            "share_of_dogs_as_a_count": "about 3 dogs in every 4",
-            "confidence_in_the_inputs_for_a_central_dog": 0.601,
+            "DO_NOT_QUOTE_THE_BLENDED_FIGURE": 0.650,
+            "share_of_dogs_that_clear_at_central_beliefs": 0.880,
+            "share_of_dogs_as_a_count": "about 9 dogs in every 10",
+            "confidence_in_the_inputs_for_a_central_dog": 0.676,
             "what_this_replaces": "the 0.650 quoted before immune ageing entered the patient model, "
-                                  "and the 0.577 that replaced it. Quote the PAIR: about 3 dogs in "
-                                  "4 clear at central beliefs, with 0.601 confidence in the inputs "
-                                  "behind that.",
+                                  "and the 0.577 that replaced it. Quote the PAIR: about 9 dogs in "
+                                  "10 clear at central beliefs, with 0.676 confidence in the inputs "
+                                  "behind that. Never the blended figure, whatever its value.",
         },
-        "quote_this_instead_of_the_single_figure": "0.48 to 0.66 across the growth strata, with an "
-                                                   "early-detected dog at the low end (was 0.53 to "
-                                                   "0.75 before immune competence entered the "
-                                                   "patient model)",
+        "quote_this_instead_of_the_single_figure": "0.54 to 0.73 across the growth strata, with an "
+                                                   "early-detected dog at the low end. These moved "
+                                                   "TWICE in one session: to 0.48-0.66 under a "
+                                                   "one-sided immune penalty, and back when that "
+                                                   "penalty was found to double-count a clinically "
+                                                   "derived figure.",
         # ON THE FACE OF THE RESULT, 2026-12-31: the ten-year figure is a FUNCTION of exactly THREE
         # independent assumptions, and the third is one axis rather than two BY MEASUREMENT, not by
         # assumption -- corr(log_left, g) = -0.794, because log_left sits inside g's own derivation
@@ -527,7 +546,7 @@ STORED = {
         "the_ten_year_figure_is_a_function_of_five_assumptions": {
             "activator persistence (1 day to 8.7 years)": (0.188, 0.865),
             "attribution of the measured survival gain (span to dosing window)": (0.139, 0.656),
-            "host immune competence (0.5 to 1.0, SWEPT, a dominant unknown)": (0.498, 0.651),
+            "host immune competence (0.75 to 1.25 about the TRIALS' OWN DOGS)": (0.578, 0.717),
             "the arrest discount (none, to the full measured 0.52-0.66)": (0.555, 0.791),
             "burden-and-growth stratum (ONE axis, corr -0.794 measured)": (0.531, 0.752),
             "independent_assumptions": 5,

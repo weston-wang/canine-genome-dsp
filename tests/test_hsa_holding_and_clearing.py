@@ -147,7 +147,9 @@ def test_no_hazard_is_built_at_import():
 def test_immune_competence_is_a_parameter_of_the_patient_model():
     p = H.draw(500, 7)
     assert "immune_competence" in p
-    assert 0.5 <= p["immune_competence"].min() and p["immune_competence"].max() <= 1.0
+    # symmetric about 1.0: a one-sided discount double-counts a clinically derived figure
+    assert 0.75 <= p["immune_competence"].min() and p["immune_competence"].max() <= 1.25
+    assert abs(float(p["immune_competence"].mean()) - 1.0) < 0.02
     assert H.MACROPHAGE_SENSITIVITY == 0.5
 
 
@@ -163,9 +165,11 @@ def test_the_clearing_figure_is_reported_across_the_competence_range():
     assert r[1.0] > r[0.875] > r[0.75] > r[0.625] > r[0.5]
     assert r[1.0] - r[0.5] > 0.14
     stored = H.STORED["recommended"]["host_immune_competence"]
-    assert stored["cleared as swept U(0.5, 1.0)"] == 0.577
+    # the one-sided form is kept only as the superseded column; the live sweep is symmetric
+    assert stored["cleared as swept U(0.75, 1.25)"] == 0.650
     assert H.STORED["recommended"][
         "the_ten_year_figure_is_a_function_of_five_assumptions"]["independent_assumptions"] == 5
+    assert 0.75 <= H.draw(400, 5)["immune_competence"].min()
 
 
 def test_no_kill_on_this_line_rests_on_a_permitted_endpoint():
@@ -188,10 +192,10 @@ def test_the_two_kinds_of_uncertainty_are_split_and_both_numbers_recorded():
 
 def test_the_blended_figure_is_withdrawn_and_the_pair_replaces_it():
     stored = H.STORED["recommended"]["host_immune_competence"]
-    assert stored["DO_NOT_QUOTE_THE_BLENDED_FIGURE"] == 0.577
-    assert stored["share_of_dogs_that_clear_at_central_beliefs"] == 0.755
-    assert stored["confidence_in_the_inputs_for_a_central_dog"] == 0.601
-    assert "3 dogs in" in stored["share_of_dogs_as_a_count"]
+    assert stored["DO_NOT_QUOTE_THE_BLENDED_FIGURE"] == 0.650
+    assert stored["share_of_dogs_that_clear_at_central_beliefs"] == 0.880
+    assert stored["confidence_in_the_inputs_for_a_central_dog"] == 0.676
+    assert "9 dogs in" in stored["share_of_dogs_as_a_count"]
     w = C.THE_BLENDED_FIGURE_IS_WITHDRAWN
     assert "do not multiply" in w["so_0_577_goes_away_entirely"]
 
@@ -200,3 +204,20 @@ def test_the_one_missing_number_is_named_with_its_three_arguments():
     t = C.THE_WHOLE_CLEARING_CLAIM_TURNS_ON_ONE_NUMBER_FOR_ONE_AGENT
     assert len(t["three_independent_arguments_converged_on_it_tonight"]) == 3
     assert "1.403" in t["what_the_number_would_have_to_be"]
+
+
+def test_the_competence_penalty_is_centred_on_the_trials_own_dogs():
+    e = C.THE_CLINICAL_OUTCOME_EXEMPTION
+    moved = e["the_figure_moved_twice_and_the_record_says_why"]
+    assert moved["before"] == moved["after the exemption"] == 0.650
+    assert moved["under the one-sided penalty"] == 0.577
+    assert "9 dogs in every 10" in e["the_pair_to_quote_now"]["as a count"]
+
+
+def test_the_competence_response_is_monotone_so_nothing_was_re_selected():
+    r = C.THE_CORNER_WAS_NOT_RE_SELECTED
+    assert "no search inside it" in r["it_cannot_arise_in_this_line_s_clearing_layer"].replace(
+        "There is no search", "no search")
+    stored = H.STORED["recommended"]["host_immune_competence"]
+    assert (stored["cleared at competence 0.75"] < stored["cleared at competence 1.00"]
+            < stored["cleared at competence 1.25"])

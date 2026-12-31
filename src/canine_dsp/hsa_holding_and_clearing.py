@@ -772,3 +772,72 @@ THE_PERMITTED_MEASUREMENT_ACROSS_THE_LINES = {
                         "branch, and this line does not read another line's branch. Flagged with the "
                         "discriminator so whoever holds it can apply it in one step.",
 }
+
+
+# ---------------------------------------------------------------------------
+# 16. THE PENALTY IS MOSTLY TAKEN BACK, AND FOR A BETTER REASON
+# ---------------------------------------------------------------------------
+
+THE_CLINICAL_OUTCOME_EXEMPTION = {
+    "the_rule": "an agent credited with a MEASURED CLINICAL OUTCOME pays no patient-model penalty, "
+                "because the dogs in that trial had whatever competence they had and it is already "
+                "inside the figure.",
+    "it_applies_to_both_kills_on_this_line": {
+        "macrophage activator": "a hazard ratio from 32 dogs with THIS disease after splenectomy "
+                                "(Vail 1995, PMID 9815908). Those dogs were the predisposed large "
+                                "breeds at about ten years old -- the same population and the same "
+                                "age as the dog modelled. Their immunosenescence is priced in once.",
+        "vaccine": "1 - 136/235 from a canine trial in this disease. Same argument.",
+    },
+    "the_one_input_the_penalty_WOULD_have_been_right_for": (
+        "the checkpoint lever, whose 0.012/day increment is a DERIVED figure rather than a canine "
+        "outcome. It is worth under a point of the verdict either way "
+        "(hsa_monotone_inputs.lever_sensitivity), so nothing turns on it."),
+    "so_the_one_sided_form_was_a_double_count": (
+        "U(0.5, 1.0) charged a decrement against figures that already contain it. WHAT SURVIVES IS "
+        "REAL AND IS A SPREAD RATHER THAN A DECREMENT: an individual dog differs from the trial's "
+        "MEAN competence in both directions. The multiplier is now U(0.75, 1.25), centred on the "
+        "trials' own dogs with the same half-width, which keeps the variance and drops the unearned "
+        "penalty. The mechanism-specific split (half for the macrophage route, full for the T-cell "
+        "routes) was right as far as it went and still applies to the spread."),
+    "the_figure_moved_twice_and_the_record_says_why": {
+        "before": 0.650,
+        "under the one-sided penalty": 0.577,
+        "after the exemption": 0.650,
+        "the_reason_to_record_it_rather_than_quietly_restore_it": (
+            "a figure that moved against the programme for a wrong reason and back for a right one "
+            "is worth more than one that never moved. The wrong reason was mine, found within "
+            "hours, and the right reason is general: a clinically derived figure already contains "
+            "the patient state you are about to charge it for."),
+    },
+    "the_pair_to_quote_now": {
+        "share of dogs that clear at central beliefs": 0.880,
+        "as a count": "about 9 dogs in every 10",
+        "confidence in the inputs behind it, for a central dog": 0.676,
+        "growth strata": {"slowest": 0.543, "middle": 0.671, "fastest": 0.728},
+    },
+    "and_route_10_STAYS_superseded": (
+        "the structural point was right even though the magnitude was not. Immunosenescence is still "
+        "a property of the dog rather than one escape of sixteen, and it is still in the patient "
+        "model. What changed is that its CENTRE is 1.0 and not 0.75."),
+}
+
+THE_CORNER_WAS_NOT_RE_SELECTED = {
+    "the_relay": "halving competence on the blood line IMPROVED a programme, from -4.80 to -1.48 "
+                 "logs, which a penalty cannot do: its escape set is chosen against the programme by "
+                 "a cheapest-first search, so weakening the agents made a DIFFERENT set qualify and "
+                 "the two nets described two different dogs.",
+    "it_cannot_arise_in_this_line_s_clearing_layer": (
+        "`hsa_horizon.simulate` runs a FIXED schedule against a FIXED set of mechanisms. There is no "
+        "search inside it, and the route matrix's `closed_by` entries are authored and audited, not "
+        "selected. The 'corner' on this line is a REGION OF THE DRAW SPACE identified afterwards, "
+        "not a set chosen against the programme, so moving an input cannot re-pick it."),
+    "and_the_layer_that_DOES_search_was_not_touched": (
+        "`hsa_optimize` re-allocates dose under a search, and the competence multiplier was "
+        "deliberately not applied there. So no re-selection occurred in producing either figure. "
+        "Confirmed by construction rather than by re-running."),
+    "the_monotonicity_check_that_would_catch_it_anyway": (
+        "every reading of the competence sweep is monotone in the multiplier -- 0.578, 0.651, 0.717 "
+        "at 0.75, 1.00 and 1.25. A re-selection artefact shows up as a NON-MONOTONE response to a "
+        "monotone input, which is the cheap test to run on any line whose escape set is searched."),
+}

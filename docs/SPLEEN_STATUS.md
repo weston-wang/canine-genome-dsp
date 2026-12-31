@@ -11,11 +11,20 @@ converged on it in one night — the ceiling on a survival-derived kill, the thr
 taxonomy, and the forbidden-readout list as a default in code. It would have to beat **1.403 of the
 growth rate**, which this line has computed.
 
-**The figure to quote is a pair, not one number.** About **3 dogs in every 4** clear at central
-beliefs (0.755), with **0.601** confidence in the inputs behind that for a central dog. The blended
-0.577 is **withdrawn**: it multiplied a spread over dogs by a spread over our own uncertainty, and
-those do not multiply. 0.650 and 0.651 are superseded. Holding is unaffected throughout — 143 closed
-cells and a worst-clone margin of +0.4984 with the activator removed entirely.
+**The figure to quote is a pair, not one number.** About **9 dogs in every 10** clear at central
+beliefs (0.880), with **0.676** confidence in the inputs behind that for a central dog. Across growth
+strata the share runs 0.543 / 0.671 / 0.728. Any blended figure is **withdrawn**, whatever its value:
+multiplying a spread over dogs by a spread over our own uncertainty describes no population that
+exists. Holding is unaffected throughout — 143 closed cells and a worst-clone margin of +0.4984 with
+the activator removed entirely.
+
+**The clearing figure moved twice in one session and the record says why.** It went from 0.650 to
+0.577 when immune ageing was charged as a one-sided penalty, and back to 0.650 when that was found to
+**double-count a clinically derived figure**: both kills here come from canine trials in this disease
+whose dogs were the predisposed large breeds at about ten years old, so their immunosenescence is
+already inside the numbers. What survives is a **spread** rather than a decrement — an individual dog
+differs from the trial's mean in both directions — so the multiplier is now centred on 1.0. Route 10
+stays superseded, because the structural point was right even though the magnitude was not.
 
 Branch-specific state for `project/spleen` (formerly `claude/codex-branch-audit-clfeiz`). Working agreements live in `CLAUDE.md`;
 the full reasoning lives in `docs/SPLEEN_DURABLE_RESPONSE.md`. This file exists so the next thread does
@@ -5067,3 +5076,27 @@ So the honest pair is "about three quarters of dogs clear if the agents work as 
 60% confidence they work that well for a typical dog". The single 0.577 is neither, and understates
 the share of dogs by 18 points. Two lines raised this independently. Computed and recorded, **not**
 substituted for the headline, because which number leads is a reporting decision for Wes.
+
+### The immune penalty is mostly taken back, for a better reason (2026-12-31)
+
+**An agent credited with a measured clinical outcome pays no patient-model penalty**, because the
+dogs in that trial had whatever competence they had and it is already inside the figure. Both kills
+on this line are exactly that: the activator is a hazard ratio from 32 dogs with this disease after
+splenectomy (PMID 9815908) and the vaccine is `1 - 136/235` from a canine trial in it, and in both
+the dogs were predisposed large breeds at about ten years old — the same population and age as the
+dog modelled. So the one-sided `U(0.5, 1.0)` charged a decrement against figures that already contain
+it. The multiplier is now `U(0.75, 1.25)`, same half-width, centred on the trials' own dogs: the
+variance is real, the penalty was not. The one input the old form would have suited is the checkpoint
+lever, whose increment is derived rather than a canine outcome, and it is worth under a point either
+way. The mechanism-specific split still applies to the spread.
+
+Cleared: **0.578 / 0.651 / 0.717** at competence 0.75 / 1.00 / 1.25, **0.650 as swept**. The
+one-sided readings are kept as the superseded column.
+
+**The re-selection artefact cannot arise here.** `simulate` runs a fixed schedule against a fixed
+mechanism set with no search inside it, and the route matrix is authored and audited rather than
+chosen against the programme; the "corner" is a region of the draw space identified afterwards. The
+layer that *does* search, `hsa_optimize`, was deliberately not given the multiplier, so no
+re-selection occurred in producing either figure. The cheap general test for it, for any line whose
+escape set is searched: **a re-selection artefact shows up as a non-monotone response to a monotone
+input.** This line's response is monotone at 0.578 / 0.651 / 0.717.
