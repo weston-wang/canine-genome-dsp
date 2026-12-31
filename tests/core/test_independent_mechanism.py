@@ -54,17 +54,24 @@ def test_dropping_the_unsafe_agent_for_full_dose_is_worse_not_better():
             < c["forward-looking agent plus the proteasome inhibitor"]["both"])
 
 
-def test_the_ranking_moved_when_the_marrow_charge_stopped_being_swept_flat():
-    """The half-dose arm used to win. It no longer does, and the reason is the marrow row.
+def test_the_lower_dose_is_the_best_obtainable_arm_once_BOTH_its_rows_are_derived():
+    """REVERSED LATER THE SAME DAY, and the reversal is the lesson.
 
-    Halving the dose bought its advantage mostly on the LIVER. Once the marrow row was derived from
-    the microtubule class at its MTD rather than swept flat from zero (2026-12-31), the marrow
-    became the binding organ at that dose and the half-dose credit no longer pays for itself, so
-    holding the weekly agent back for the liver at the full dose ranks first instead. The programme
-    OF RECORD is not changed here: Wes chose the higher-confidence option, and a change of ranking
-    is reported to him rather than acted on.
+    Earlier on 2026-12-31 this test asserted that the FULL dose ranked first, on the reasoning that
+    halving the dose bought its advantage mostly on the liver and the marrow had become binding at
+    the reduced dose. That reasoning was an artifact of a HALF-CORRECTED PAIR OF ROWS: the full-dose
+    arm's LIVER row had been derived while its MARROW row was still swept flat from 0 to 10%, a
+    third of the tolerable range, with backing NONE. So the full dose was being compared on a marrow
+    charge nobody had derived against a reduced dose whose marrow charge had been. With the
+    full-dose marrow row derived from the same class anchor with no dose-reduction credit, the
+    ranking reverses: the lower dose leads the obtainable-today arms at 0.31 and the full dose falls
+    to 0.14, failing marrow in 94.4% of draws. This is this line's own recurring fault producing a
+    wrong RANKING CLAIM in work hours old -- a fix landing where the defect was found and not where
+    the figure travelled. The programme OF RECORD was the lower dose throughout and is unchanged.
     """
     c = im.comparison(n=2500)
-    best = max(c, key=lambda k: c[k]["both"])
-    assert best == "the same at the full dose, with the weekly agent held back for the liver"
-    assert "today's agents at the lower dose, plus the proteasome inhibitor" in c
+    obtainable = {k: v for k, v in c.items() if "forward" not in k}
+    best = max(obtainable, key=lambda k: obtainable[k]["both"])
+    assert best == "today's agents at the lower dose, plus the proteasome inhibitor"
+    assert (c["today's agents at the lower dose, plus the proteasome inhibitor"]["both"]
+            > c["the same at the full dose, with the weekly agent held back for the liver"]["both"])

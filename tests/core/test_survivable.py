@@ -17,6 +17,9 @@ def test_every_phase_agent_has_a_load_entry():
             assert sv.LOADS[a], a
 
 
+TOLERABLE = sv.TOLERABLE_EVENT_RATE
+
+
 def test_unbacked_loads_are_labelled_and_swept_not_assumed_zero():
     for loads in sv.LOADS.values():
         for ld in loads:
@@ -24,9 +27,17 @@ def test_unbacked_loads_are_labelled_and_swept_not_assumed_zero():
                                   "bounded by MTD", "NONE",
                                   "derived from the rate at the studied dose",
                                   "class at MTD, probit-transferred to the half dose",
-                                  "class assumption at the budget ceiling")
+                                  "class assumption at the budget ceiling",
+                                  "class at MTD, no dose-reduction credit")
             if ld.backing == "NONE":
                 assert ld.high > ld.low
+            # ADDED 2026-12-31. The label is not enough: an unbacked rate must be swept over the
+            # WHOLE tolerable range, not confined to part of it. mebendazole at 200 mg/kg carried
+            # backing NONE over 0 to 0.10, the bottom third, which is a claim and not a sweep.
+            if ld.backing == "NONE":
+                assert ld.low <= 1e-9 and abs(ld.high - TOLERABLE) < 1e-9, (
+                    f"{ld.organ.name} is unbacked but swept over only {ld.low}-{ld.high}; an "
+                    f"unbacked rate must span 0 to {TOLERABLE}")
 
 
 def test_a_phase_can_be_over_budget_so_the_constraint_bites():

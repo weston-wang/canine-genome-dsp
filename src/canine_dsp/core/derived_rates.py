@@ -185,6 +185,33 @@ MEBENDAZOLE_MARROW_CLASS = DerivedRate(
            "conservative rather than tuned to the result",
 )
 
+#: Mebendazole MARROW at the FULL 200 mg/kg/day dose, added 2026-12-31. THE CORRECTION ABOVE WAS
+#: MADE AT THE HALF DOSE AND LEFT THE FULL-DOSE ROW BEHIND: that row still swept the same unbacked
+#: 0 to 10% range, mean 5%, below the measured 8.4% dordaviprone marrow rate charged beside it, at
+#: the HIGHER dose, where the charge can only be worse. This line's own recurring lesson, for the
+#: fifth time: a fix lands where the defect was FOUND, not where the figure TRAVELLED. Same class
+#: anchor, dose_ratio 1.0, so NO half-dose credit is taken.
+MEBENDAZOLE_MARROW_CLASS_FULL_DOSE = DerivedRate(
+    agent="mebendazole 200 mg/kg/day",
+    organ=Organ.MARROW,
+    numerator=9,
+    denominator=25,
+    dose_ratio=1.0,
+    source="CLASS ASSUMPTION, not a measurement: grade 3+ neutropenia for single-agent microtubule "
+           "inhibitors at MTD, 9 of 25, the same class figure the RGN3067 and half-dose mebendazole "
+           "rows use. This is the MTD dose itself, so there is no dose-reduction credit to take and "
+           "the probit reduces to the reference posterior. The human glioma phase 1 reported no "
+           "grade 3 marrow event at this dose (PMID 33506200) and that clean observation is "
+           "deliberately NOT credited, for the same reason as the half-dose row",
+)
+
+
+def mebendazole_full_dose_marrow_load() -> "DerivedLoad":
+    return DerivedLoad(MEBENDAZOLE_MARROW_CLASS_FULL_DOSE,
+                       MEBENDAZOLE_MARROW_CLASS_FULL_DOSE.source,
+                       backing="class at MTD, no dose-reduction credit")
+
+
 #: Liposomal clodronate HEPATIC. Same flat-from-zero defect as the row above, and no anchor at all:
 #: the 2 of 5 figure in the record is a RESPONSE rate, not a toxicity rate, and a PubMed search in
 #: English found no grade 3+ hepatic rate for this agent or for intravenous liposomal agents cleared
@@ -219,17 +246,19 @@ class DerivedLoad(sv.Load):
     something nobody thought to look at.
     """
 
-    def __init__(self, rate: DerivedRate, source: str):
+    def __init__(self, rate: DerivedRate, source: str,
+                 backing: str = "derived from a measured rate at another dose"):
         s = rate.summary()
         lo, hi = s["derived_p05"], s["derived_p95"]
-        super().__init__(rate.organ, lo, hi, "derived from a measured rate at another dose", source)
+        super().__init__(rate.organ, lo, hi, backing, source)
         object.__setattr__(self, "_rate", rate)
 
     def draw(self, rng: random.Random) -> float:
         return sv.load_from_rate(min(self._rate.draw(rng), 0.999))
 
 
-DERIVED = (MEBENDAZOLE_LIVER, LOMUSTINE_MARROW, RGN3067_MARROW_CLASS, MEBENDAZOLE_MARROW_CLASS)
+DERIVED = (MEBENDAZOLE_LIVER, LOMUSTINE_MARROW, RGN3067_MARROW_CLASS, MEBENDAZOLE_MARROW_CLASS,
+           MEBENDAZOLE_MARROW_CLASS_FULL_DOSE)
 
 
 def table(n: int = 20_000) -> list[dict]:

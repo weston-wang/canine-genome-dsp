@@ -98,14 +98,59 @@ def _m(organ, p, backing, source) -> Load:
 
 
 #: Grade 3-or-worse rates at the planned dose. Every figure was re-read at source on 2026-12-30.
+class _DeferredDerivedLoad(Load):
+    """A row whose rate is derived in `derived_rates`, which imports THIS module.
+
+    The import runs the other way, so the row cannot be built here at module level. Everything --
+    the range shown to a reader and the value drawn -- is taken from the derivation on first use,
+    so no number is restated here and a stated-against-consumed gap cannot open.
+    """
+
+    def __init__(self, factory_name: str, organ: "Organ", backing: str, source: str):
+        super().__init__(organ, 0.0, 0.0, backing, source)
+        object.__setattr__(self, "_factory_name", factory_name)
+        object.__setattr__(self, "_resolved", None)
+
+    def _resolve(self) -> Load:
+        if self._resolved is None:
+            from . import derived_rates as _dr
+            object.__setattr__(self, "_resolved", getattr(_dr, self._factory_name)())
+        return self._resolved
+
+    def __getattribute__(self, name):
+        if name in ("low", "high"):
+            return getattr(object.__getattribute__(self, "_resolve")(), name)
+        return object.__getattribute__(self, name)
+
+    def draw(self, rng: random.Random) -> float:
+        return self._resolve().draw(rng)
+
+    def at_worst(self) -> float:
+        return self._resolve().at_worst()
+
+
+_MEBENDAZOLE_FULL_DOSE_MARROW = _DeferredDerivedLoad(
+    "mebendazole_full_dose_marrow_load", Organ.MARROW,
+    "class at MTD, no dose-reduction credit",
+    "See derived_rates.MEBENDAZOLE_MARROW_CLASS_FULL_DOSE: class assumption, grade 3+ neutropenia "
+    "for single-agent microtubule inhibitors at MTD, 9 of 25, drawn from the Jeffreys posterior "
+    "with no dose-reduction credit because this IS the MTD dose. The clean observation at this dose "
+    "in the human glioma phase 1 (PMID 33506200) is deliberately not credited.")
+
+
 LOADS: dict[str, tuple[Load, ...]] = {
     "mebendazole 200 mg/kg/day": (
         _m(Organ.HEPATIC, 4 / 15, "measured in people",
            "Phase 1 with temozolomide in high-grade glioma: 4 of 15 at 200 mg/kg/day had grade 3 "
            "ALT/AST rises, reversible (PMID 33506200)."),
-        Load(Organ.MARROW, 0.0, 0.10, "NONE",
-             "Marrow suppression is a known high-dose benzimidazole effect; the trial abstract "
-             "gives no rate. Swept."),
+        # CORRECTED 2026-12-31. Was Load(MARROW, 0.0, 0.10, "NONE", "... Swept."): an UNBACKED rate
+        # confined to the bottom third of the tolerable range, which is a claim and not a sweep, and
+        # its mean of 5% sat below the measured 8.4% dordaviprone marrow rate charged beside it. The
+        # identical defect was found and repaired at the HALF dose on 2026-12-30 and this row, the
+        # FULL dose, was left behind -- the fix landing where the defect was found rather than where
+        # the figure travelled. Now the same class-at-MTD derivation with NO dose-reduction credit:
+        # p05-p95 21.9-52.6%, whose FIFTH percentile is above the old range's ceiling.
+        _MEBENDAZOLE_FULL_DOSE_MARROW,
     ),
     "mebendazole 100 mg/kg/day": (
         Load(Organ.HEPATIC, 0.0, 4 / 15, "bounded by MTD",
