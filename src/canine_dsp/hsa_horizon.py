@@ -88,6 +88,28 @@ LOADS = {
     ("vaccine", "immune"): (0, 23 * 235, "daily",
                             "Engbersen 2025, PMID 41009669: 23 dogs, no systemic vaccine-related "
                             "toxicity, boosters every two months"),
+    # ADDED 2026-12-31, AND IT IS MY OWN DEFECT OF THE CLASS THE MAST CELL LINE RELAYED. I made
+    # temozolomide a closer at routes 4, 8, 12b and 14 earlier tonight, to repair a brain closure,
+    # and charged it NOTHING, because no harm figure was ever sought. An absent harm reads as a
+    # safe agent rather than as a missing number, which is why it does not trigger the instinct a
+    # flattering figure does -- the exact complement of this line's monotone-input rule.
+    # The count is a ZERO CARRIED AS A PRIOR, not as a zero: 0 of 12 dogs on 60 mg/m2 for 5 days
+    # every 28 days after radiotherapy, "well tolerated", "a good safety profile" (Cancedda 2016,
+    # PMID 25382434, 10.1111/vco.12122). A Beta(1, 13) enters at about 7%, never at zero.
+    ("temozolomide", "gut"): (0, 12, "course",
+                              "Cancedda 2016, PMID 25382434: 12 dogs, 60 mg/m2 x 5 days q28d after "
+                              "radiotherapy, well tolerated. Zero events over 12 dogs, carried as a "
+                              "Beta posterior"),
+    # Marrow is charged from the one canine series that measures it, with its direction stated per
+    # rule 15: temozolomide was given WITH an anthracycline in 21 dogs and caused significantly
+    # FEWER high-grade haematologic toxicoses than dacarbazine in the same design (Dervisis 2007,
+    # PMID 17696856, 10.2460/javma.231.4.563). The combination means the count is a CEILING for
+    # temozolomide alone, and the anthracycline's own marrow row is already charged separately, so
+    # this row is deliberately the smaller of the two readings: 1 of 21.
+    ("temozolomide", "marrow"): (1, 21, "course",
+                                 "Dervisis 2007, PMID 17696856: 21 dogs, temozolomide with an "
+                                 "anthracycline, fewer high-grade haematologic toxicoses than the "
+                                 "dacarbazine arm. A CEILING for temozolomide alone"),
 }
 
 
@@ -150,6 +172,8 @@ EVENT_KIND = {
     ("macrophage activator", "inflammation"): "grade3to5_human",
     ("checkpoint antibody", "immune"): "grade3plus_dog",
     ("vaccine", "immune"): "grade3plus_dog",
+    ("temozolomide", "gut"): "grade3plus_dog",
+    ("temozolomide", "marrow"): "grade3plus_dog",
 }
 
 KIND_MISMATCH = {

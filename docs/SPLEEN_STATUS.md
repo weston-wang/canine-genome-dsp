@@ -4504,3 +4504,119 @@ reported. The second one was **not** reported: the `"UNCENSUSED"` sentinel was b
 removed set and looked for in the intersection, so an uncensused route whose closer happened to
 require none of the censused faculties read as NO CLASH — the guard passing silently on the one thing
 it exists to report. Fixed to test membership directly. 10 tests.
+
+---
+
+## Body size, duplicate tables, unpriced closers and the backbone (2026-12-31, late)
+
+### Body size is an axis, and its transfer is refused by the paper that reports it
+
+Story 2020 (PMID 32562436): disease-free interval **446 days small breed against 80 large (p = 0.02)**,
+median survival **116 against 97 (p = 0.09, not significant)**, survival with chemotherapy 207 against
+139. **The internal contradiction is the finding.** A 5.6-fold difference in disease-free interval
+that does not show up in survival in the same dogs cannot be a difference in how fast the tumour
+grows; it is about which dogs enter the disease-free denominator, since a dog that dies quickly
+without a documented recurrence contributes to survival and never to disease-free interval. So body
+size is recorded as an axis with its cohort named and **its figure is not transferred into the growth
+bar** — the same treatment the growth stratum got, for a stronger reason, because the paper supplies
+its own refutation. The dog here is large (median 31.5 kg).
+
+**One comparison of mine is withdrawn:** I said the 80-day figure was shorter than the 126-day
+doxorubicin disease-free interval on record. 80 days is every large-breed dog in that series, surgery
+alone and surgery-plus-chemotherapy together; 126 is the doxorubicin arm. A mixed-arm figure below a
+treated-arm figure is what should happen. Asked and unanswerable from the abstract: whether the
+small-breed dogs differed in stage at presentation or in what they were given.
+
+**A staged series finding no significant difference bounds the stage effect, which is more useful
+than a missing per-stage median.**
+
+### A summary that quotes one number standing next to the two that contradict it
+
+Module `hsa_breed_size_and_headlines`. Run over `hsa_horizon.STORED` the check finds a second
+instance immediately, **and a bigger one.** `tumour_died_out` holds 0.651 (persistence swept), 0.865
+(persistence at most 12 weeks) and 0.188 (effect permanent). **The spread across the activator
+persistence assumption is 0.677 — three times the growth-stratum spread of 0.221 that was the whole
+of the earlier correction.** The widest axis on this line is the one nobody was arguing about. No
+figure is wrong and the swept row is the right default; the fault is the summary. **The ten-year
+result is now reported as a function of its three swept assumptions** — persistence 0.188–0.865,
+attribution 0.139–0.656, growth stratum 0.531–0.752, the whole space about 0.14 to 0.89 — never as
+one number. None of the three moves a route, a cell or a condition.
+
+The check itself had the same fault in its first version: it ranked a record holding "240 schedules,
+52 passing" above every probability, because 188 is a bigger number than 0.677. It now requires every
+figure in a record to be a fraction.
+
+### Two tables holding the same quantity under different names
+
+Module `hsa_duplicate_tables`. `hsa_horizon.LOADS` (the live whole-course gate) and
+`hsa_toxicity.LOADS` (per-phase, read by no current verdict) hold events over exposure per agent per
+organ. **Ten shared rows, not one of which matches by name**; seven agree numerically once matched by
+hand. Three disagree:
+
+| row | live | audit table | gap |
+|---|---|---|---|
+| macrophage activator, inflammation | 20 / 40,800 dog-days → 0.227 | 0 / 16 dogs → 0.056 | **4.1×, different units** |
+| doxorubicin, marrow | 0 / 20 dogs → 0.046 | no count, swept 0–0.5 → 0.250 | **5.5×, other direction** |
+| oral chemotherapy, bladder | 2 / 14,960 | 1 / 7,020 | 1.4×, different source |
+
+The two largest run in **opposite** directions, so neither table can be preferred wholesale. The
+activator one is the serious one: it is the agent carrying the verdict, the rows differ in units as
+well as value, and **the audit layer holds the flattering one.** And **the audit table describes a
+superseded programme** — it still carries the kinase pair that programme D replaced, and has no row
+for the vaccine, chlorambucil or lomustine's marrow, all of which the live gate consumes. Not
+unified: unifying would change which schedules pass. Held by a test.
+
+**A sweep over part of a range is a claim, not a sweep.** One instance: a row with no count is still
+swept `uniform(0, 0.5)` in both tables, which is the flat method this line formally retired in favour
+of a probit through a Beta(1 of 6) class-at-MTD anchor. Inert for the recommended programme, which
+drops lomustine, but live for the 240-schedule search that chose it; generous to lomustine, which was
+dropped anyway. The two sweeps that only look partial, `brake` and `lever`, each carry their reason in
+their own record, which is the correct form rather than the fault.
+
+### An agent charged nothing because no harm figure was ever sought
+
+Module `hsa_unpriced_closers`. **I committed this defect tonight.** Repairing the brain closure hours
+earlier I made temozolomide a closer at four routes and charged it nothing. Now charged, with the zero
+carried as a prior rather than as a zero:
+
+- **gut**, 0 of 12 dogs on 60 mg/m² × 5 days every 28 days after radiotherapy, well tolerated
+  (Cancedda 2016, PMID 25382434). Beta(1, 13) enters at about 7%, never at zero.
+- **marrow**, 1 of 21 dogs given **with** an anthracycline, causing significantly fewer high-grade
+  haematologic toxicoses than dacarbazine in the same design (Dervisis 2007, PMID 17696856). A
+  **ceiling** for temozolomide alone, so the smaller reading is used and the anthracycline keeps its
+  own row.
+
+The suite now fails on an unpriced closer rather than reading absent as zero. Three closers remain
+unpriced **by declaration**, each an agent evaluated and then left out of the programme while left in
+a route's `closed_by`: the kinase pair (replaced by programme D), losartan (dropped) and anti-RANKL
+(re-filed as mitigation). **An absent harm looks like a safe agent rather than a missing number,**
+which is the exact complement of this line's monotone-input rule.
+
+### Where the backbone's own measured effect is attributed
+
+Module `hsa_backbone_attribution`. This line has the structure the check targets — margins in units of
+growth, a bar from surgery-alone survival, chemotherapy as the backbone — **and does not have the
+fault.** The bar is g from surgery-alone survival of 48–86 days, the growth rate of an untreated
+tumour from the arm that got no drug; the backbone is credited explicitly as `block_ratio` = U(1.5,
+2.6), the ratio of survival with the block to surgery alone. **The structural reason it cannot arise
+is that the comparator is not the subtraction base:** kills are subtracted from growth, not from the
+chemotherapy arm's outcome, so no arm's own effect is zero by construction. The credit was already
+back-tested tonight at 208 days against a measured 150–200.
+
+Reported both ways: clearance runs 0.614 at the least credit, 0.657 as swept, 0.699 at the most —
+**under nine points, the smallest of the three axes.**
+
+**The one real gap is structural: there is no switch to run the comparator arm.** `Schedule` has no
+"no block" flag, so the model cannot simulate surgery alone and cannot be scored against the cohort
+its own growth bar comes from. Named, not built, because adding an arm the toxicity gate has never
+scored would change what "passes both gates" means.
+
+### The clearance contrast, stated for both records
+
+The histiocyte line clears 2 of 24 site rows and leaves 20 in remission; this line clears in 0.53–0.75
+of the space. **What the difference turns on is whether anything in the programme is a non-rate
+effect.** This line opens with a splenectomy that removes about 8.1 logs as an all-or-nothing effect
+which does not stop when a course stops. A programme built only of rates must out-run growth for long
+enough to cover the whole burden inside a budget that forces it to stop. It is not that one disease is
+more tractable; **it is that one of them has an operation.** Where no non-rate effect exists, look for
+one — a resection, an ablation, a compartment deletion — before looking for a stronger drug.
