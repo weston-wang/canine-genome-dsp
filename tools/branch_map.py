@@ -19,6 +19,7 @@ import html
 import json
 import re
 import subprocess
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
@@ -145,7 +146,9 @@ def read_tree(repo: str, prs: list[dict], remote: str = "origin") -> tuple[Node,
     for name in names:
         sha, when = tips[name]
         line = line_of.get(name)
-        label = line.label if line else LABELS.get(name, "Other branch")
+        copied = next((x.label for x in LINES if x.working == name), None)
+        fallback = f"{copied} thread copy" if copied else "Other branch"
+        label = line.label if line else LABELS.get(name, fallback)
         node = Node(label, name, sha, when, line=line)
         if nodes:
             closest = min(nodes.values(), key=lambda p: count(repo, sha, f"^{p.tip}"))
@@ -180,6 +183,14 @@ def read_tree(repo: str, prs: list[dict], remote: str = "origin") -> tuple[Node,
             by_label[line.label] = node
             result.append(node)
     return nodes[MAIN], result
+
+
+def gone(repo: str, prs: list[dict], nodes: list[Node]) -> list[dict]:
+    """Closed pull requests whose branch was deleted and whose commits no branch still holds."""
+    live = [n for n in nodes if n.branch]
+    return [pr for pr in prs if pr["state"] == "closed" and not pr["merged_at"]
+            and pr["head"]["ref"] not in {n.branch for n in live}
+            and not any(contains(repo, pr["head"]["sha"], n.tip) for n in live)]
 
 
 def day(ts: int) -> str:
@@ -284,7 +295,7 @@ def draw(root: Node) -> str:
             f'<g fill="none" stroke-width="4">{"".join(rails)}</g>{"".join(dots)}{"".join(words)}</svg>')
 
 
-def page(root: Node, nodes: list[Node], built: datetime) -> str:
+def page(root: Node, nodes: list[Node], built: datetime, deleted: Sequence[dict] = ()) -> str:
     lines = [n for n in nodes if n.line]
     first = [n for n in lines if n.line and n.line.planned_parent is None]
     new = [n for n in lines if n not in first]
@@ -302,6 +313,11 @@ def page(root: Node, nodes: list[Node], built: datetime) -> str:
         lost = "; ".join(f"{html.escape(n.label.split(': ')[-1])} {n.unique}" for n in views)
         notes.append(f"<li><b>The {len(views)} platform views are yours to delete.</b> Commits that "
                      f"exist on no other branch: {lost}. Deleting a view drops those.</li>")
+    if deleted:
+        rows = "; ".join(f"<code>{html.escape(p['head']['ref'])}</code> (PR {p['number']})"
+                         for p in sorted(deleted, key=lambda p: p["number"]))
+        notes.append(f"<li><b>Deleted from GitHub:</b> {rows}. No branch holds their last commits "
+                     "now, but each closed pull request still shows them.</li>")
     # A PR whose commits are all on a later branch is redundant, unless that branch is itself
     # waiting to merge into it.
     targets = {p["base"]["ref"] for n in nodes for p in n.prs if p["state"] == "open"}
@@ -314,6 +330,7 @@ def page(root: Node, nodes: list[Node], built: datetime) -> str:
     for key, value in {
         "HEAD": f"{len(first)} lines built, {len(new)} started",
         "LEDE": f"{pushed}. main last changed on {day(root.when)}.",
+        "DASHED": " Dashed means planned, with no branch yet." if waiting else "",
         "SVG": draw(root),
         "NOTES": "".join(notes),
         "BUILT": f"{built.day} {built:%B %Y, %H:%M} UTC",
@@ -348,7 +365,7 @@ svg a{text-decoration:underline;text-underline-offset:2px}
 .m{font-size:14px;margin-top:20px}code{font:13px ui-monospace,Menlo,monospace}
 </style></head><body><main>
 <h1>@@HEAD@@</h1>
-<p>@@LEDE@@ Each branch hangs from the one it left. Dashed means planned, with no branch yet.</p>
+<p>@@LEDE@@ Each branch hangs from the one it left.@@DASHED@@</p>
 @@SVG@@
 <h2>What stays apart</h2>
 <ul>@@NOTES@@</ul>
@@ -363,9 +380,11 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     git(args.repo, "fetch", "--quiet", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
-    root, nodes = read_tree(args.repo, pull_requests())
+    prs = pull_requests()
+    root, nodes = read_tree(args.repo, prs)
     with open(args.out, "w", encoding="utf-8") as handle:
-        handle.write(page(root, nodes, datetime.now(timezone.utc)))
+        handle.write(page(root, nodes, datetime.now(timezone.utc),
+                          gone(args.repo, prs, nodes)))
     for n in nodes:
         left = f"{n.parent.label} @ {n.fork[:8] or 'planned'}" if n.parent else "-"
         print(f"{n.label:28} {n.branch or 'NO BRANCH':42} {n.tip[:8]:9} {left}")

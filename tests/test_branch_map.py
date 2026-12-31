@@ -72,3 +72,26 @@ def test_the_page_refuses_a_disease_name(repo):
     by["Spleen"].label = "Anyoma"
     with pytest.raises(RuntimeError):
         bm.page(root, nodes, datetime.now(timezone.utc))
+
+
+def test_a_thread_copy_is_named_after_its_line(repo):
+    path, branch = repo
+    branch("project/bladder", "origin/project/spleen")
+    branch("claude/project-thread-akpnzf", "origin/project/bladder", 0)
+    _, _, by = tree(path)
+    assert by["Bladder"].branch == "project/bladder"
+    assert by["Bladder thread copy"].own == 0
+
+
+def test_a_deleted_branch_is_reported_only_if_no_branch_holds_it(repo):
+    path, branch = repo
+    branch("old/lost", "origin/main")
+    lost = bm.git(str(path), "rev-parse", "origin/old/lost")
+    kept = bm.git(str(path), "rev-parse", "origin/project/spleen~1")
+    bm.git(str(path), "update-ref", "-d", "refs/remotes/origin/old/lost")
+    prs = [{"number": n, "state": "closed", "merged_at": None, "head": {"ref": ref, "sha": sha}}
+           for n, ref, sha in ((1, "old/lost", lost), (2, "old/kept", kept))]
+    root, nodes = bm.read_tree(str(path), prs)
+    deleted = bm.gone(str(path), prs, nodes)
+    assert [p["number"] for p in deleted] == [1]
+    assert "old/lost" in bm.page(root, nodes, datetime.now(timezone.utc), deleted)
