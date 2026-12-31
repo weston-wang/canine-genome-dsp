@@ -239,6 +239,53 @@ BUNDLES_NOT_SPLIT: dict[Site, str] = {
 }
 
 
+# Which half of a bundled row the row is scored at. HARDER means the row carries the access argument
+# of the half that is harder to reach, so a verdict there is the conservative one; EASIER means the
+# better-accessed half is speaking for both, which overstates reach and has to be justified in words.
+HARDER, EASIER = "HARDER", "EASIER"
+WHICH_HALF_SPEAKS: dict[Site, tuple[str, str]] = {
+    S.TRUNK_UPPER_LIMB_DEEP: (HARDER,
+        "fixation to the body wall, not the clean fascial plane. An element that can only take the "
+        "muscle half therefore reads '-' here: the compartmental operation was given a 'Y' when it "
+        "entered the catalogue and that was corrected the same day, because a tumour fixed to the "
+        "body wall cannot be taken inside its fascia without opening the cavity"),
+    S.HEAD_NECK_SKIN: (HARDER,
+        "the skin beside the eye, where no margin is available and the compartment behind it may not "
+        "be removed at all on this line. The compartmental operation reads '-' here for the same "
+        "reason, although the one canine case in this group was a neck muscle"),
+    S.BRAIN_AND_CSF: (HARDER,
+        "brain tissue behind an intact barrier, not the fluid a spinal injection reaches without "
+        "crossing it. Six blood-delivered elements read 'Y' here until 2026-12-31, which let the "
+        "better-accessed half speak for both: an antibody, a vaccine, a cell product and a "
+        "bacterial-wall agent do not cross an intact barrier, and none of them is a spinal "
+        "injection. Those four now read '-'. The two small molecules keep their 'Y' on the same "
+        "argument the nerve-root row already uses: a deposit that takes up contrast has an open "
+        "barrier, and the mass that crosses it is the thing that decides, which is why 300 times "
+        "the contrast agent's mass does not"),
+}
+
+
+def which_half_speaks() -> dict[str, object]:
+    """For every bundled row, whether the row carries the harder or the easier access argument."""
+    bundled = [s for s, v in BARRIER_ARGUMENTS.items() if v != (SINGLE,)]
+    missing = [s.name for s in bundled if s not in WHICH_HALF_SPEAKS]
+    if missing:
+        raise ValueError(f"these bundled rows do not say which half speaks for them: {missing}")
+    easier = {s.name: WHICH_HALF_SPEAKS[s][1] for s in bundled if WHICH_HALF_SPEAKS[s][0] == EASIER}
+    return {
+        "bundled_rows": len(bundled),
+        "scored_at_the_harder_half": [s.name for s in bundled if WHICH_HALF_SPEAKS[s][0] == HARDER],
+        "scored_at_the_easier_half": easier,
+        "why": {s.name: WHICH_HALF_SPEAKS[s][1] for s in bundled},
+        "reading": (
+            "Sharing a label is not the whole fault. The question is WHICH of the two halves is "
+            "speaking: a row scored at the better-accessed half reports reach the harder half does "
+            "not have. This line's split nerve row had the opposite fault, the canal's argument "
+            "speaking for the limb, which hid reach that was really there. Both directions are "
+            "errors and only one of them flatters the programme"),
+    }
+
+
 def bundling_audit() -> dict[str, object]:
     """Which rows hold more than one access argument, and what that costs."""
     missing = [s.name for s in SITE_ORDER if s not in BARRIER_ARGUMENTS]
@@ -252,6 +299,7 @@ def bundling_audit() -> dict[str, object]:
         "rows": len(SITE_ORDER),
         "single": sum(1 for v in BARRIER_ARGUMENTS.values() if v == (SINGLE,)),
         "bundled": bundled,
+        "which_half_speaks": which_half_speaks(),
         "why_each_is_still_one_row": {s.name: w for s, w in BUNDLES_NOT_SPLIT.items()},
         "split_already_done": {
             "NERVE_IN_LIMB and NERVE_ROOT_AND_CANAL":

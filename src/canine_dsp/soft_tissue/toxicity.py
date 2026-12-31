@@ -106,6 +106,9 @@ COURSE_DAYS = {
     "tumour_vessel_vaccine": 365.0,
     "killer_cell_transfer": 42.0,
     "planned_wide_excision": 1.0,
+    "compartmental_excision": 1.0,
+    "root_resection_with_laminectomy": 1.0,
+    "heat_with_radiation": 28.0,
     "marginal_excision": 1.0,
     "scar_reexcision": 1.0,
     "limb_removal": 1.0,
@@ -181,6 +184,31 @@ def treatment_mortality(course: Course, rng: np.random.Generator, n: int) -> np.
             fig = ev.figure(TREATMENT_DEATHS[key][0])
             alive *= 1.0 - fig.draw(rng, n)
     return 1.0 - alive
+
+
+WHY_MORTALITY_DOES_NOT_VARY_BY_STATE = (
+    "It is decomposed, not averaged: an anaesthetic risk charged once per episode with its own "
+    "denominator, times each agent's own fatal-event figure. It comes out the same in all twelve "
+    "states because the two things that would move it do not move. The episode count is the same "
+    "in every state, since the operation that changes with the state is one operation either way, "
+    "and the only agent carrying a fatal event of its own is given in every state. Two conditionings "
+    "are therefore absent for reasons, not by omission. Conditioning on how sick the dog is would "
+    "contradict this line's own stated assumption of an otherwise-healthy neutered dog, which is "
+    "what makes a stage-conditioned figure out of scope here rather than missing. Conditioning on "
+    "WHICH operation is performed cannot be done from the evidence: not one of the canine series "
+    "behind these operations reports an operative death, 0 of 3, 0 of 16 and 0 of 30, so there is "
+    "nothing to charge beyond the per-episode figure and those denominators cannot resolve a rate "
+    "below a few per cent whatever the operation does. Both are stated so that a flat figure is "
+    "read as a finding about the evidence rather than as a cohort average standing in for a dog."
+)
+
+
+def windows_are_declared() -> dict[str, float]:
+    """Every element's own treatment window. An effect may not outlast the agent that causes it."""
+    missing = [k for k in ag.AGENT_ORDER if k not in COURSE_DAYS]
+    if missing:
+        raise ValueError(f"these elements are charged over no declared window: {missing}")
+    return dict(COURSE_DAYS)
 
 
 def ledger(course: Course, rng: np.random.Generator, n: int = 20000) -> dict[str, object]:

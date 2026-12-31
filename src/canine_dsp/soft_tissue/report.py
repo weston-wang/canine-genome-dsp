@@ -30,16 +30,20 @@ N = 6000
 # against spread while keeping the most budget headroom of the two that are.
 RECOMMENDED = cl.Programme(
     "recommended",
-    "a planned wide excision with the bed read during the operation, full-course radiation with the "
-    "bed warmed during it, daily tablets, the anthracycline, a checkpoint antibody, a vessel vaccine "
-    "and killer cells",
-    ("planned_wide_excision", "intra_operative_bed_reading", "definitive_radiation",
-     "heat_with_radiation", "metronomic_oral_chemotherapy", "anthracycline",
+    "a planned wide excision with the bed read during the operation, or the whole muscle taken "
+    "inside its fascia where no width is available, then full-course radiation with the bed warmed "
+    "during it, daily tablets, the anthracycline, a checkpoint antibody, a vessel vaccine and "
+    "killer cells",
+    ("planned_wide_excision", "compartmental_excision", "intra_operative_bed_reading",
+     "definitive_radiation", "heat_with_radiation", "metronomic_oral_chemotherapy", "anthracycline",
      "checkpoint_antibody", "tumour_vessel_vaccine", "killer_cell_transfer"),
-    note="best against spread of the 108 combinations that pass both gates: 0.092, at a worst organ "
-         "load of 0.238 which stays inside the budget in 58% of the swept space, 22 anaesthetic or "
-         "sedation episodes and 2.7% treatment mortality. It does NOT close either compartment at "
-         "the hardest state, and neither does anything else in the search")
+    note="best against spread of the 108 combinations that pass both gates, at a worst organ load "
+         "that stays inside the budget in most of the swept space, 22 anaesthetic or sedation "
+         "episodes (one operation, eighteen radiation fractions, three infusions) and under three "
+         "per cent treatment mortality. The compartmental operation is not an addition: it REPLACES "
+         "the planned wide excision in the one state where a width is not available, so there is "
+         "still one operation. It does NOT close the local compartment where the mass is in place "
+         "and no width can be taken, and neither does anything else in the search")
 SHARPER_ON_THE_LOCAL_COMPARTMENT = cl.Programme(
     "sharper_locally",
     "the same with the electric-pulse drug and the macrophage activator in place of the heat and the "

@@ -126,6 +126,13 @@ class Programme:
                 els[els.index("planned_wide_excision")] = "scar_reexcision"
             if "marginal_excision" in els:
                 els[els.index("marginal_excision")] = "scar_reexcision"
+        if "compartmental_excision" in els:
+            if state.margin == ROOM_FOR_A_MARGIN or state.grade == "III" or state.presentation == SCAR:
+                els.remove("compartmental_excision")   # see GRADE_CAP_ON_THE_BARRIER
+            else:
+                for operation in ("planned_wide_excision", "marginal_excision", "scar_reexcision"):
+                    if operation in els:
+                        els.remove(operation)          # ONE operation, not two: it is the margin
         if self.conditioned_on_grade and state.grade in ("II", "III"):
             els.extend(e for e in self.conditional_elements if e not in els)
         return tuple(dict.fromkeys(els))
@@ -139,6 +146,13 @@ def base_local_failure(state: State, elements: tuple[str, ...], rng: np.random.G
     """Draws of the failure probability of the OPERATION in this state, and which figure it is."""
     took_a_margin = any(k in elements for k in
                         ("planned_wide_excision", "scar_reexcision", "limb_removal"))
+    if "compartmental_excision" in elements:
+        # for_state only leaves it in place where it applies, and it replaces the operation it
+        # stands in for, so this branch IS the operation endpoint here
+        fallback = ev.figure("residual_cut_through_alone_long_follow_up" if long_follow_up
+                             else "residual_cut_through_alone").draw(rng, n)
+        return (_compartment_instead_of_a_width(fallback, state, rng, n),
+                "a mixture: the eligible share on the compartmental endpoint, the rest cutting through")
     if "root_resection_with_laminectomy" in elements:
         # the only element that removes tissue at the nerve root, and its endpoint is measured
         # across every margin status, so it stands wherever it is the operation being done
@@ -247,15 +261,19 @@ def local_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generator
     return out
 
 
-def distant_ratios(elements: tuple[str, ...], rng: np.random.Generator,
+def distant_ratios(elements: tuple[str, ...], grade: str, rng: np.random.Generator,
                    n: int) -> dict[str, np.ndarray]:
     """What each element multiplies the spread exponent by."""
     out: dict[str, np.ndarray] = {}
     if "anthracycline" in elements:
         out["anthracycline"] = rng.uniform(0.95, 1.05, n)        # measured: no gain in this group
     if "checkpoint_antibody" in elements:
+        # A DISEASE-FREE survival ratio counts local and distant failures alike, so only the distant
+        # share of those failures belongs in this compartment. See WHERE_THE_DEPTH_WAS_READ.
         fig = ev.figure("checkpoint_disease_free_hazard_ratio_human")
-        out["checkpoint_antibody"] = np.clip(rng.uniform(fig.value, 1.0, n), 0.2, 1.0)
+        raw = np.clip(rng.uniform(fig.value, 1.0, n), 0.2, 1.0)
+        share = distant_share_of_failures(grade, rng, n)
+        out["checkpoint_antibody"] = 1.0 - share * (1.0 - raw)
     if "macrophage_activator" in elements:
         out["macrophage_activator"] = _ratio_from_two_arms(
             "macrophage_activator_metastasis_treated", "macrophage_activator_metastasis_control",
@@ -280,6 +298,64 @@ def distant_ratios(elements: tuple[str, ...], rng: np.random.Generator,
         # effect. If a spread endpoint is ever published the figure replaces this line.
         out["metronomic_oral_chemotherapy"] = np.ones(n)
     return out
+
+
+# Where each agent's depth of kill was MEASURED, against where it is CREDITED. A blanket discount on
+# distant credit is the wrong test: where a kill is calibrated at the WHOLE DOG against an arm whose
+# failure mode IS distant disease, the discount is already inside the calibration, and applying it
+# again charges it twice. So the question is resolved one agent at a time.
+WHOLE_DOG, DISTANT_SITE, BOTH_COMPARTMENTS = "whole dog", "distant site", "both compartments"
+WHERE_THE_DEPTH_WAS_READ = {
+    "tumour_vessel_vaccine": (WHOLE_DOG,
+        "one-year survival, 44 per cent against 14. In this group a dog dies of spread, so the "
+        "readout is already an answer about the distant compartment; no cross-site step is taken and "
+        "no discount is owed"),
+    "killer_cell_transfer": (DISTANT_SITE,
+        "5 of 10 free of METASTASIS against about one in ten. Measured at the site it is credited "
+        "at, so there is no transfer here either; what is open about it is the single arm, not the "
+        "site"),
+    "macrophage_activator": (DISTANT_SITE,
+        "a metastasis endpoint in both arms of the same randomised comparison"),
+    "anthracycline": (DISTANT_SITE, "measured at no gain against spread, twice, in this group"),
+    "metronomic_oral_chemotherapy": (BOTH_COMPARTMENTS,
+        "a time ratio to LOCAL recurrence, which is why it carries no effect on spread at all"),
+    "checkpoint_antibody": (BOTH_COMPARTMENTS,
+        "a DISEASE-FREE survival hazard ratio, which counts a local recurrence and a distant deposit "
+        "alike. Crediting the whole of it against spread gives the distant compartment a benefit part "
+        "of which was earned locally. It is discounted by the measured LOCAL share of first failures "
+        "at that grade, which is the one mismatch this resolution found, and it runs against the "
+        "programme"),
+}
+
+
+def distant_share_of_failures(grade: str, rng: np.random.Generator, n: int) -> np.ndarray:
+    """Of the failures a disease-free endpoint counts, the share that are distant. Two measured figures."""
+    i = GRADE_STRATA.index(grade) + 1
+    local = ev.figure(f"recurrence_marginal_grade{i}").draw(rng, n)
+    distant = ev.figure(f"spread_ever_grade{i}").draw(rng, n)
+    return np.clip(distant / np.clip(local + distant, 1e-6, None), 0.0, 1.0)
+
+
+def site_resolution() -> dict[str, object]:
+    """Every element with an effect against spread, and whether its depth was read where it is credited."""
+    credited = tuple(k for k in ag.AGENT_ORDER
+                     if ag.DISTANT_COMPARTMENT in ag.AGENTS[k].compartments)
+    missing = [k for k in credited if k not in WHERE_THE_DEPTH_WAS_READ]
+    if missing:
+        raise ValueError(f"these elements are credited at a distant site with no site named: {missing}")
+    return {
+        "credited_against_spread": list(credited),
+        "where_the_depth_was_read": {k: WHERE_THE_DEPTH_WAS_READ[k][0] for k in credited},
+        "why": {k: WHERE_THE_DEPTH_WAS_READ[k][1] for k in credited},
+        "discounted_for_a_site_mismatch": [k for k in credited
+                                           if WHERE_THE_DEPTH_WAS_READ[k][0] == BOTH_COMPARTMENTS
+                                           and k in ("checkpoint_antibody",)],
+        "reading": (
+            "A blanket halving of distant credit was run first and is WITHDRAWN: for an agent "
+            "calibrated at the whole dog against an arm that fails by spreading, the discount is "
+            "already inside the calibration, so halving it charges the same discount twice. Resolved "
+            "per agent, four of the five need no discount and one does"),
+    }
 
 
 def _compose(base: np.ndarray, ratios: dict[str, np.ndarray], theta: np.ndarray) -> np.ndarray:
@@ -322,6 +398,31 @@ def _anchor_for(elements: tuple[str, ...], grade: str) -> tuple[str, str] | None
     return hit
 
 
+GRADE_CAP_ON_THE_BARRIER = (
+    "Taking an intact fascia counts as a margin only at LOW and INTERMEDIATE grade. That cap is not "
+    "a judgement: it is the finding of the margin system the element's own mechanism comes from, "
+    "measured over 901 operations (Kawaguchi 2004), which accepts a barrier in place of width at low "
+    "grade and requires more than 3 cm at high grade when nothing effective preceded the operation. "
+    "Olimpo 2023 give the mechanism, perforating vessels crossing the fascia in high-grade and "
+    "infiltrative tumours. So this element does NOTHING at grade III, which is exactly the state "
+    "that does not close, and the search cannot be rescued by relaxing it."
+)
+
+
+def _compartment_instead_of_a_width(base: np.ndarray, state: State, rng: np.random.Generator,
+                                    n: int) -> np.ndarray:
+    """Move the eligible share of dogs onto the compartmental endpoint. See GRADE_CAP_ON_THE_BARRIER."""
+    if state.grade == "III":
+        return base
+    if state.margin != NO_ROOM:
+        # where a width IS available the planned wide excision already measures this case; taking the
+        # compartment as well would credit one operation twice
+        return base
+    eligible = ev.figure("compartment_eligible_share").draw(rng, n)
+    taken = ev.figure("residual_after_compartmental_resection").draw(rng, n)
+    return eligible * np.minimum(taken, base) + (1.0 - eligible) * base
+
+
 def local_failure(prog: Programme, state: State, rng: np.random.Generator, n: int,
                   theta: np.ndarray, drop: tuple[str, ...] = (),
                   long_follow_up: bool = False) -> np.ndarray:
@@ -349,7 +450,7 @@ def distant_failure(prog: Programme, state: State, rng: np.random.Generator, n: 
     elements = tuple(e for e in prog.for_state(state) if e not in drop)
     grade_index = GRADE_STRATA.index(state.grade) + 1
     base = ev.figure(f"spread_ever_grade{grade_index}").draw(rng, n)
-    ratios = distant_ratios(elements, rng, n)
+    ratios = distant_ratios(elements, state.grade, rng, n)
     if "macrophage_activator" in ratios and "anthracycline" not in elements:
         # its own randomised trials show the benefit only when it FOLLOWS the chemotherapy
         ratios.pop("macrophage_activator")
@@ -594,6 +695,13 @@ MEASURED_NO_GAIN = "MEASURED AT NO GAIN: the ratio is about 1, which is itself a
 
 EFFECT_BASIS = {
     "planned_wide_excision": (CONTROLLED, "0 of 49 against the cut-through arm of the same series"),
+    "compartmental_excision": (CROSS_TRANSFER,
+        "16 dogs with the compartment taken and the limb kept, one tissue type of the group, "
+        "carried as a FLOOR with a three-fold spread because the series reports survival rather "
+        "than a recurrence count, and because a nerve-sheath tumour has an epineurium of its own "
+        "that another tissue type does not. Three more dogs confirm the margin and the function "
+        "but three is not a depth of kill. The eligible SHARE is a separate transfer, a ceiling "
+        "from 143 human tumours"),
     "marginal_excision": (CONTROLLED, "recurrence by grade across 350 dogs"),
     "scar_reexcision": (CONTROLLED, "6 of 39 after a planned re-excision of the scar"),
     "root_resection_with_laminectomy": (CONTROLLED, "13 of 28 recurred, across all margin statuses"),

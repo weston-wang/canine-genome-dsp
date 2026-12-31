@@ -27,6 +27,7 @@ FAMILIES = (LOCAL, SPREAD, BIOLOGY, INFORMATION)
 # the ones that apply to it; an untagged dependency is an error there, not a silent pass.
 BED_ONLY = "reaches only the immediate wound bed"
 MARGIN_WIDTH = "works by taking a wide margin of normal tissue"
+FASCIAL_BARRIER = "works by taking an intact fascia as the margin, not a width of normal tissue"
 RADIATION = "kills by radiation or light, which needs oxygen and a cycling cell"
 FIELD_LIMITED = "treats a finite volume that has to be aimed"
 PROTRACTED = "delivered over weeks, starting weeks after the operation"
@@ -44,7 +45,8 @@ HOST_PRIMING = "needs the dog to raise a response to an injected antigen"
 SINGLE_TARGET = "aims at one growth signal"
 VASCULAR_SUPPLY = "works by starving the tumour of vessels, or has to arrive by blood"
 GRADE_GATED = "given only when the grade read before the operation is high"
-DEPENDENCIES = (BED_ONLY, MARGIN_WIDTH, RADIATION, FIELD_LIMITED, PROTRACTED, HOLDING, ANTHRACYCLINE,
+DEPENDENCIES = (BED_ONLY, MARGIN_WIDTH, FASCIAL_BARRIER, RADIATION, FIELD_LIMITED, PROTRACTED,
+                HOLDING, ANTHRACYCLINE,
                 T_CELL_DEPENDENT, INNATE_KILLER_DEPENDENT, MACROPHAGE_DEPENDENT, HOST_PRIMING,
                 SINGLE_TARGET, VASCULAR_SUPPLY, GRADE_GATED)
 
@@ -111,7 +113,7 @@ ROUTES: dict[Route, RouteRecord] = {
         ("residual_tumour_found_in_scar", "recurrence_after_scar_reexcision"),
         "tumour was found in 22% of scars at re-excision; first operations are rarely planned on a diagnosis",
         "YYYYYYY---Y--------" + _X),
-    R.SKIP_AND_IN_TRANSIT: RouteRecord(LOCAL, BASE_LOCAL, (BED_ONLY, MARGIN_WIDTH), THIN_ROUTE,
+    R.SKIP_AND_IN_TRANSIT: RouteRecord(LOCAL, BASE_LOCAL, (BED_ONLY, MARGIN_WIDTH, FASCIAL_BARRIER), THIN_ROUTE,
         ("hicks2023", "delmagno2021", "milovancev2018"),
         ("overlying_skin_infiltrated", "margin_shrinkage_median_mm"),
         "in-transit spread is one report; skin over the tumour is infiltrated in half; the margin "

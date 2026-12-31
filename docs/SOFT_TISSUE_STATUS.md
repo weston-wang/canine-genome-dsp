@@ -8,18 +8,53 @@ them from the package and `tests/test_soft_tissue_enumeration.py` fails when the
 
 ## Current answer: read this first
 
-**As of 2026-12-31, third entry. The second entry's figures are SUPERSEDED: it reported local 0.067
-and said spread closes at grades I and II as a measured result.** Two inputs were challenged after it
-was written and both moved the answer against the programme. The numbers below replace them.
+**As of 2026-12-31, fourth entry. The second entry's figures are SUPERSEDED (it reported local 0.067
+and called spread at grades I and II a measured result), and so is the third entry's claim that
+nothing more could be found for the state that fails.** A limb-sparing operation was found for it,
+by searching the margin literature rather than the drug literature, and it narrows that state without
+closing it.
 
 **What closes and what does not.** Local closes in nine of the twelve states and fails in the three
-where the mass is still in place and the anatomy allows no margin. Spread closes at grades I and II
-and not at grade III. At the hardest state, grade III with the mass in place and no room for a
-margin, local comes to 0.102 and spread to 0.098, against a threshold of 0.038, so **neither
+where the mass is still in place and the anatomy allows no width of margin. Spread closes at grades I
+and II and not at grade III. At the hardest state, grade III with the mass in place and no room for a
+margin, local comes to 0.103 and spread to 0.103, against a threshold of 0.038, so **neither
 compartment closes there, and no combination in the search closes either one**. Taken route by site
 no row is OPEN, and none is CLOSED at that state: every one of the 22 live rows has at least one
 mechanism that leaves it above the threshold, and the same mechanism decides most of them, tumour
 that has already travelled beyond the planned margin.
+
+**Why the hardest state does not close, which is now a measured answer rather than a search that
+came up empty.** The operative question was read as a width in centimetres, and it is not: a fascia,
+a vessel sheath or an epineurium is a BARRIER, and taking an intact one is itself a margin, worth
+about 2 cm of normal tissue against 3 to 5 cm for a joint capsule. That is measured, over 901
+operations in the Japanese Orthopaedic Association's margin registry (Kawaguchi 2004, PMID 15021149,
+[doi](https://doi.org/10.1097/00003086-200402000-00027), read through the Japanese-language reviews
+from the same group). The same 901 operations say why the barrier does not rescue grade III: a
+barrier is accepted in place of width only at LOW grade, a high-grade tumour needs more than 3 cm
+when nothing effective preceded the operation, and 2 cm becomes permissible only when the
+pre-operative treatment WORKS. Olimpo 2023 gives the mechanism, perforating vessels crossing the
+fascia in high-grade and infiltrative tumours. So the grade III no-room cell is not open for want of
+searching; it is shut by a property of the tissue that no agent in any catalogue changes.
+
+**The limb-sparing operation this turned up, and what it is worth.** Compartmental excision, taking
+the whole muscle belly inside its own fascia with the limb kept, is in the catalogue as an
+exists-today element: 16 dogs with the compartment taken and the limb kept, margins non-infiltrated
+in the majority, median survival 1303 days against 487 where the margin was infiltrated, good to
+excellent limb function in 14 of 16 (van Stee 2017, PMID 28911840,
+[doi](https://doi.org/10.1016/j.tvjl.2017.07.002)); three more with one muscle belly taken whole,
+margins free and the fascial plane intact on the slide in all three, full function inside a month
+(Olimpo 2023, PMID 36670758, [doi](https://doi.org/10.3390/ani13020218)). **It does not add an
+operation, it replaces one**, so the anaesthetic count is unchanged. At grades I and II with no room
+for a width it takes local from 0.099 to 0.085. It does not close that state either, because only
+about a quarter of tumours are eligible: one third of 143 human tumours could be taken this way and
+the rest arose in the subcutis or had already crossed into the next compartment, and that third is a
+CEILING for dogs, since more canine tumours of this group arise in the subcutis than in muscle.
+
+**Found in the record, not in the literature.** Van Stee 2017 was ALREADY a source on this branch,
+cited as evidence that a limb nerve can hold tumour. The paper's whole subject is the operation, and
+the operation had never been read out of it. A source consulted for what it proves about a SITE and
+never read for the INTERVENTION it reports is a new way to miss something, and it is cheaper to
+check than a fresh search.
 
 **The programme.** Of 192 combinations of the local adjuvants and the systemic agents, 108 pass the
 whole-course toxicity budget and are not behind standard care at any point of the curve. The one
@@ -27,7 +62,9 @@ reported is the best of those against spread: an operation with the bed read dur
 with the bed warmed during it, daily tablets, the anthracycline, a checkpoint antibody, a vessel
 vaccine and killer cells. Worst organ 0.238 of a 0.33 budget, inside the budget in 58% of the swept
 space, 22 anaesthetic or sedation episodes, 2.7% treatment mortality, ahead of standard care at
-every point of the curve. Two alternatives are tabulated beside it: one halves the local figure to
+every point of the curve. The 22 episodes are one operation, EIGHTEEN radiation fractions and three
+infusions: a canine radiation course is anaesthetised once per fraction and is charged that way, not
+once for the course. Two alternatives are tabulated beside it: one halves the local figure to
 0.050 and holds the budget in only 37% of the space, and one keeps 76% of the space and is the worst
 of the three on local. **Heat and the electric-pulse drug cannot be stacked**: all 48 combinations
 holding both fail the budget, so the gate, not a judgement, makes them exclusive.
@@ -41,6 +78,21 @@ whole of the spread result and the local result does not depend on them at all.*
 effect and local moves from 0.070 to 0.071 while spread moves from 0.090 to 0.324 at grade III, and
 at grade I it stops closing. So spread closing at grades I and II is a CALIBRATED result, not a
 measured one.
+
+**Where each agent's depth of kill was read, against where it is credited.** A blanket halving of
+every element's credit at a distant site was run and is WITHDRAWN: where a kill is calibrated at the
+WHOLE DOG against an arm whose failure mode IS distant disease, the discount is already inside the
+calibration, and halving it again charges the same discount twice. Resolved one agent at a time
+instead, four of the six need no discount and one does. The vessel vaccine reads out as one-year
+survival, and in this group a dog dies of spread, so no cross-site step is taken. The killer cells
+read out as freedom from metastasis, the site they are credited at. The macrophage activator and the
+anthracycline likewise. The tablets carry a time ratio to LOCAL recurrence, which is why they carry
+no effect on spread at all. **The checkpoint antibody is the mismatch**: a disease-free survival
+hazard ratio counts a local recurrence and a distant deposit alike, so crediting the whole of it
+against spread gave the distant compartment a benefit part of which was earned locally. It is now
+discounted by the measured distant share of first failures at that grade, 0.64, 0.19 and 0.37 by
+grade from two measured figures. That moved spread at grade III from 0.096 to 0.103, against the
+programme.
 
 **Two inputs were challenged because they ran in the programme's favour.** A bare literal gave the
 oral alkylator up to a quarter less spread, with no source behind it: neither canine paper measures
@@ -103,7 +155,7 @@ the unit the literature measures, and its growth rate matters only for when a fa
 ### The enumeration
 
 <!-- enumeration:begin -->
-Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 113 sources, 107 figures.
+Computed from the package: 21 routes, 26 sites, 546 route-by-site cells each written out, 117 sources, 112 figures.
 
 #### Scope
 
@@ -313,11 +365,12 @@ Closure means the probability that a compartment still holds live tumour after t
 
 #### What the recommended programme is
 
-**a planned wide excision with the bed read during the operation, full-course radiation with the bed warmed during it, daily tablets, the anthracycline, a checkpoint antibody, a vessel vaccine and killer cells.** best against spread of the 108 combinations that pass both gates: 0.092, at a worst organ load of 0.238 which stays inside the budget in 58% of the swept space, 22 anaesthetic or sedation episodes and 2.7% treatment mortality. It does NOT close either compartment at the hardest state, and neither does anything else in the search.
+**a planned wide excision with the bed read during the operation, or the whole muscle taken inside its fascia where no width is available, then full-course radiation with the bed warmed during it, daily tablets, the anthracycline, a checkpoint antibody, a vessel vaccine and killer cells.** best against spread of the 108 combinations that pass both gates, at a worst organ load that stays inside the budget in most of the swept space, 22 anaesthetic or sedation episodes (one operation, eighteen radiation fractions, three infusions) and under three per cent treatment mortality. The compartmental operation is not an addition: it REPLACES the planned wide excision in the one state where a width is not available, so there is still one operation. It does NOT close the local compartment where the mass is in place and no width can be taken, and neither does anything else in the search.
 
 | Element | Tier | What it is for | What is known |
 |---|---|---|---|
 | an operation planned on a diagnosis, with a wide margin | exists today | the local compartment | 30 mm of lateral margin and one fascial plane: 0 of 19 recurred at two years, and 0 of 30 after a complete excision; the narrowest margin on the slide was still under 1 mm in 7 of 19 |
+| taking the whole muscle belly inside its own fascia, with the limb kept | exists today | the local compartment | 16 dogs had the compartment taken with the LIMB KEPT: margins non-infiltrated in the majority, median survival 1303 days, 2227 with a clean margin against 487 without, and good to excellent limb function in 14 of 16. Three more had one muscle belly taken whole with both tendons: margins free and the fascial plane intact on the slide in all three, full function inside a month. The mechanism is Kawaguchi's, measured over 901 human operations: a fascia, a vessel sheath or an epineurium is a THIN BARRIER worth about 2 cm of normal tissue, and a joint capsule or cartilage a THICK one worth 3 to 5 cm, so taking an intact barrier IS taking a margin |
 | reading the wound bed during the operation and taking more | exists today | the local compartment | residual was classified in 14 of 15 dogs; of the 10 with no signal none recurred beyond a year, and of the 5 with a signal 4 had tumour confirmed in the bed |
 | full-course radiation after the operation | exists today | the local compartment | pooled over six series, 90 of 429 dogs still progressed locally; grade makes almost no difference to that figure (26.7%, 20.7%, 27.3% across 272 dogs at nine centres) |
 | the tumour bed warmed while it is irradiated | exists today | the local compartment | randomised in dogs in THIS group, 122 of them: a higher thermal dose with radiation gave one-year local control of 0.74 against 0.57, and dogs in the low-dose arm were 2.3 times as likely to fail locally once volume, grade and heating time were accounted for. BOTH arms were heated, and the unadjusted comparison of local-control duration was NOT significant (1.9 against 1.2 years, p = 0.28); the 2.3 comes from the multivariable model, p = 0.023. So the element is carried as the difference between a near-trivial thermal dose and a full one, which is a FLOOR for what heat adds to radiation alone, and the earlier 64-dog randomised trial in the same group supports the direction |
@@ -331,18 +384,18 @@ Closure means the probability that a compartment still holds live tumour after t
 
 | State | Local | Mark | Held in | Spread | Mark | Held in |
 |---|---|---|---|---|---|---|
-| grade I, mass in place, room for a margin | 0.001 | CLOSED | 99.9% | 0.026 | CLOSED | 69.9% |
-| grade I, mass in place, no room for a margin | 0.099 | PARTIALLY CLOSED | 7.4% | 0.026 | CLOSED | 70.8% |
-| grade I, scar after an earlier operation, room for a margin | 0.027 | CLOSED | 69.1% | 0.026 | CLOSED | 70.2% |
-| grade I, scar after an earlier operation, no room for a margin | 0.027 | CLOSED | 69.1% | 0.026 | CLOSED | 70.2% |
-| grade II, mass in place, room for a margin | 0.001 | CLOSED | 99.9% | 0.015 | CLOSED | 88.3% |
-| grade II, mass in place, no room for a margin | 0.099 | PARTIALLY CLOSED | 7.4% | 0.015 | CLOSED | 88.1% |
-| grade II, scar after an earlier operation, room for a margin | 0.027 | CLOSED | 69.1% | 0.015 | CLOSED | 87.5% |
-| grade II, scar after an earlier operation, no room for a margin | 0.027 | CLOSED | 69.1% | 0.015 | CLOSED | 87.5% |
-| grade III, mass in place, room for a margin | 0.001 | CLOSED | 99.9% | 0.096 | PARTIALLY CLOSED | 8.0% |
-| grade III, mass in place, no room for a margin | 0.103 | PARTIALLY CLOSED | 6.9% | 0.095 | PARTIALLY CLOSED | 8.0% |
-| grade III, scar after an earlier operation, room for a margin | 0.028 | CLOSED | 66.5% | 0.095 | PARTIALLY CLOSED | 7.8% |
-| grade III, scar after an earlier operation, no room for a margin | 0.028 | CLOSED | 66.5% | 0.095 | PARTIALLY CLOSED | 7.8% |
+| grade I, mass in place, room for a margin | 0.001 | CLOSED | 99.9% | 0.028 | CLOSED | 68.2% |
+| grade I, mass in place, no room for a margin | 0.085 | PARTIALLY CLOSED | 11.5% | 0.027 | CLOSED | 69.0% |
+| grade I, scar after an earlier operation, room for a margin | 0.027 | CLOSED | 69.1% | 0.028 | CLOSED | 67.3% |
+| grade I, scar after an earlier operation, no room for a margin | 0.027 | CLOSED | 69.1% | 0.028 | CLOSED | 67.3% |
+| grade II, mass in place, room for a margin | 0.001 | CLOSED | 99.9% | 0.017 | CLOSED | 85.7% |
+| grade II, mass in place, no room for a margin | 0.085 | PARTIALLY CLOSED | 11.5% | 0.017 | CLOSED | 86.5% |
+| grade II, scar after an earlier operation, room for a margin | 0.027 | CLOSED | 69.1% | 0.017 | CLOSED | 85.8% |
+| grade II, scar after an earlier operation, no room for a margin | 0.027 | CLOSED | 69.1% | 0.017 | CLOSED | 85.8% |
+| grade III, mass in place, room for a margin | 0.001 | CLOSED | 99.9% | 0.102 | PARTIALLY CLOSED | 6.0% |
+| grade III, mass in place, no room for a margin | 0.103 | PARTIALLY CLOSED | 6.9% | 0.103 | PARTIALLY CLOSED | 5.6% |
+| grade III, scar after an earlier operation, room for a margin | 0.028 | CLOSED | 66.5% | 0.102 | PARTIALLY CLOSED | 5.7% |
+| grade III, scar after an earlier operation, no room for a margin | 0.028 | CLOSED | 66.5% | 0.102 | PARTIALLY CLOSED | 5.7% |
 
 The last column of each pair is the share of the swept space in which that verdict holds. It is a statement about the inputs, not about a dog, and it is never the verdict.
 
@@ -360,23 +413,23 @@ Net survival against standard care, point by point (the share is where the progr
 
 | Day | Programme | Standard care | Difference | Ahead in |
 |---|---|---|---|---|
-| 30 | 0.948 | 0.928 | +0.019 | 80.8% |
-| 90 | 0.906 | 0.826 | +0.077 | 96.7% |
-| 180 | 0.850 | 0.710 | +0.137 | 98.2% |
-| 365 | 0.750 | 0.553 | +0.191 | 98.7% |
-| 730 | 0.584 | 0.391 | +0.190 | 98.9% |
-| 1095 | 0.425 | 0.276 | +0.148 | 99.0% |
-| 1825 | 0.165 | 0.104 | +0.059 | 99.1% |
+| 30 | 0.948 | 0.928 | +0.019 | 81.3% |
+| 90 | 0.905 | 0.826 | +0.075 | 96.8% |
+| 180 | 0.848 | 0.709 | +0.133 | 98.2% |
+| 365 | 0.746 | 0.554 | +0.186 | 98.7% |
+| 730 | 0.580 | 0.391 | +0.186 | 99.0% |
+| 1095 | 0.423 | 0.276 | +0.145 | 99.1% |
+| 1825 | 0.164 | 0.104 | +0.058 | 99.2% |
 
 Behind standard care at: no point of the curve.
 
 #### The one thing that does not close
 
-**cells already seeded through the blood when the tumour is found, at grade III.** It starts at 7 of 17 dogs, 41% and the programme takes it to 0.094, against a threshold of 0.038; it is closed in 8.4% of the swept space. no agent with a measured or derivable effect on microscopic spread of THIS disease in dogs takes four dogs in ten down past four in a hundred. The anthracycline is measured at no gain twice in this group; the human meta-analysis that does show a gain is contradicted by those canine measurements and cannot overrule them; and the three agents that do move the figure are all transfers from another tumour.
+**cells already seeded through the blood when the tumour is found, at grade III.** It starts at 7 of 17 dogs, 41% and the programme takes it to 0.101, against a threshold of 0.038; it is closed in 6.1% of the swept space. no agent with a measured or derivable effect on microscopic spread of THIS disease in dogs takes four dogs in ten down past four in a hundred. The anthracycline is measured at no gain twice in this group; the human meta-analysis that does show a gain is contradicted by those canine measurements and cannot overrule them; and the three agents that do move the figure are all transfers from another tumour.
 
 the route aimed at the lung, an inhaled cytokine, produced responses in visible lung deposits and was then randomised in dogs in exactly this adjuvant setting against a validated control: disease-free and overall survival came out statistically INFERIOR and the trial was halted for futility. That is a measurement against the axis, not an absence of one.
 
-The answer rests most on **the ratio each agent against spread carries** (47.5% of the variance). how the elements add: 11.7%; the spread rate at this grade: 37.7%; the ratio each agent against spread carries: 47.5%.
+The answer rests most on **the ratio each agent against spread carries** (50.6% of the variance). how the elements add: 10.6%; the spread rate at this grade: 39.5%; the ratio each agent against spread carries: 50.6%.
 
 Classes searched and left out, each for a stated scientific reason and none of them for lacking canine data:
 
@@ -391,16 +444,16 @@ Classes searched and left out, each for a stated scientific reason and none of t
 No element here takes its depth of kill from a RESPONSE rate. Every endpoint in the catalogue is a recurrence, a residual, a disease-free interval or a survival figure, and the two local adjuvants whose endpoints could have been response rates were checked against their papers' own wording: the bead series says 15 of 51 tumours RECURRED, and the light-and-heat series says no recurrence in 7 of 10 dogs. A response is not a cleared site, and nothing is scored as though it were.
 
 - **CONTROLLED: two measured arms, in this group, in dogs** - definitive radiation, electrochemotherapy, heat with radiation, hypofractionated radiation, intra operative bed reading, light heat and local drug, limb removal, macrophage activator, marginal excision, metronomic oral chemotherapy, planned wide excision, platinum beads, root resection with laminectomy, scar reexcision.
+- **TRANSFER: measured outside this group, carried with a direction** - checkpoint antibody, compartmental excision.
 - **MEASURED AT NO GAIN: the ratio is about 1, which is itself a result** - anthracycline.
-- **TRANSFER: measured outside this group, carried with a direction** - checkpoint antibody.
 - **OUTCOME-CALIBRATED: one measured arm against a stated baseline. This is calibration, not evidence of closure** - killer cell transfer, tumour vessel vaccine.
 
 **The two single-arm calibrations carry the whole of the spread result, and the local result does not depend on them at all.** Setting the vessel vaccine and the killer cells to no effect, which is the correction a sibling line had to make when a response rate was found doing a kill rate's work:
 
 | State | Local as reported | Local without them | Spread as reported | Spread without them |
 |---|---|---|---|---|
-| grade III, mass in place, no room for a margin | 0.103 | 0.106 | 0.096 | 0.349 |
-| grade I, mass in place, room for a margin | 0.001 | 0.001 | 0.027 | 0.108 |
+| grade III, mass in place, no room for a margin | 0.103 | 0.103 | 0.100 | 0.394 |
+| grade I, mass in place, room for a margin | 0.001 | 0.001 | 0.027 | 0.117 |
 
 So the local compartment's verdict rests on arms that were measured against controls and survives the correction untouched, 0.069 against 0.070. The spread compartment's does not: it moves by a factor of three and a half at grade III, and at grade I it stops closing altogether. Spread closing at grades I and II is therefore a CALIBRATED result, not a measured one, and it is reported as such here and in the current answer at the top of this file.
 
@@ -410,39 +463,39 @@ the grade is read on the tumour the operation removes anyway, so nothing waits o
 
 | State | Conditioned: local, spread | Uniform: local, spread |
 |---|---|---|
-| grade I, mass in place, room for a margin | 0.001, 0.135 | 0.001, 0.108 |
-| grade I, mass in place, no room for a margin | 0.055, 0.135 | 0.049, 0.109 |
-| grade I, scar after an earlier operation, room for a margin | 0.015, 0.135 | 0.013, 0.109 |
-| grade I, scar after an earlier operation, no room for a margin | 0.015, 0.135 | 0.013, 0.109 |
-| grade II, mass in place, room for a margin | 0.001, 0.010 | 0.001, 0.063 |
-| grade II, mass in place, no room for a margin | 0.049, 0.011 | 0.049, 0.064 |
-| grade II, scar after an earlier operation, room for a margin | 0.013, 0.011 | 0.013, 0.064 |
-| grade II, scar after an earlier operation, no room for a margin | 0.013, 0.011 | 0.013, 0.064 |
-| grade III, mass in place, room for a margin | 0.001, 0.070 | 0.001, 0.345 |
-| grade III, mass in place, no room for a margin | 0.051, 0.069 | 0.051, 0.345 |
-| grade III, scar after an earlier operation, room for a margin | 0.014, 0.070 | 0.014, 0.348 |
-| grade III, scar after an earlier operation, no room for a margin | 0.014, 0.070 | 0.014, 0.348 |
+| grade I, mass in place, room for a margin | 0.001, 0.135 | 0.001, 0.119 |
+| grade I, mass in place, no room for a margin | 0.055, 0.135 | 0.049, 0.118 |
+| grade I, scar after an earlier operation, room for a margin | 0.015, 0.135 | 0.013, 0.119 |
+| grade I, scar after an earlier operation, no room for a margin | 0.015, 0.135 | 0.013, 0.119 |
+| grade II, mass in place, room for a margin | 0.001, 0.012 | 0.001, 0.077 |
+| grade II, mass in place, no room for a margin | 0.049, 0.012 | 0.049, 0.077 |
+| grade II, scar after an earlier operation, room for a margin | 0.013, 0.012 | 0.013, 0.076 |
+| grade II, scar after an earlier operation, no room for a margin | 0.013, 0.012 | 0.013, 0.076 |
+| grade III, mass in place, room for a margin | 0.001, 0.074 | 0.001, 0.390 |
+| grade III, mass in place, no room for a margin | 0.051, 0.074 | 0.051, 0.391 |
+| grade III, scar after an earlier operation, room for a margin | 0.014, 0.074 | 0.014, 0.391 |
+| grade III, scar after an earlier operation, no room for a margin | 0.014, 0.074 | 0.014, 0.391 |
 
 the standing instruction rules out removing the eye, not a limb, and nobody has ruled on a limb, so both arms are scored and the choice is left where it belongs. removal takes the local compartment from 0.103 to 0.001, which is a real closure of the local routes, and moves survival at two years by +0.027. The reason the second number is small is that what is left at grade III is spread, which the limb does not carry: the same shape the bone line found, where the strongest possible local measure bought 134 days and the dogs died of spread.
 
 | Arm | Local | Spread | Alive at 1 year | Alive at 2 years | Treatment mortality |
 |---|---|---|---|---|---|
-| limb kept | 0.103 | 0.095 | 0.750 | 0.583 | 2.6% |
-| limb removed | 0.001 | 0.096 | 0.768 | 0.611 | 2.8% |
+| limb kept | 0.103 | 0.103 | 0.746 | 0.581 | 2.7% |
+| limb removed | 0.001 | 0.102 | 0.765 | 0.608 | 2.8% |
 
 #### How much of this rests on how the elements add
 
-one parameter. The 18 elements in this catalogue would need 153 pairwise interaction coefficients and not one of them is measured in this disease, so the whole question of how elements add is carried as a single exponent and swept end to end. One coefficient, swept end to end:
+one parameter. The 19 elements in this catalogue would need 171 pairwise interaction coefficients and not one of them is measured in this disease, so the whole question of how elements add is carried as a single exponent and swept end to end. One coefficient, swept end to end:
 
 | Additivity | Local | Closed | Spread | Closed |
 |---|---|---|---|---|
 | 0.0 | 0.132 | no | 0.143 | no |
-| 0.25 | 0.118 | no | 0.113 | no |
-| 0.5 | 0.101 | no | 0.092 | no |
-| 0.75 | 0.090 | no | 0.074 | no |
-| 1.0 | 0.077 | no | 0.061 | no |
+| 0.25 | 0.117 | no | 0.118 | no |
+| 0.5 | 0.101 | no | 0.100 | no |
+| 0.75 | 0.088 | no | 0.081 | no |
+| 1.0 | 0.077 | no | 0.067 | no |
 
-At the other thresholds: 0.020 local open, spread open; 0.038 local open, spread open; 0.050 local open, spread open; 0.100 local open, spread closed.
+At the other thresholds: 0.020 local open, spread open; 0.038 local open, spread open; 0.050 local open, spread open; 0.100 local open, spread open.
 
 #### The horizon
 
@@ -527,3 +580,92 @@ Axes: drug class and mechanism, delivery (electric pulses into the bed, beads in
 heat, inhaled into the lung, into the tumour, and the blood-nerve barrier), dose and schedule (192
 combinations, a probit on log dose for every reduced dose, the thermal-dose comparison), and
 engineered constructs (the vessel vaccine, the killer-cell product).
+
+---
+
+## 2026-12-31. Searching the margin literature, and five checks that each named their own answer
+
+Six things were done after the third entry. Two changed a number, one changed the catalogue, and
+three came back clean with the evidence that says so. Languages searched this pass: English and
+Japanese; the decisive source is a Japanese registry published in English, found through
+Japanese-language reviews from the same group (Matsumoto 2004, PMID 15446549; Ae 2014, PMID
+24826389). Axes searched for the state that fails: margin and barrier anatomy, limb-sparing
+operation technique, pre-operative treatment as a way of changing the margin requirement, and
+compartmental resection as a class.
+
+**1. THE AXIS WAS THE MARGIN, NOT THE DRUG.** The state that fails is "the mass is in place and the
+anatomy allows no wide margin", and nine agents had been searched against it. The quantity in that
+sentence is a width in centimetres, and the operative quantity is not a width: it is whether an
+intact barrier bounds the tumour. Searching the barrier found the registry above, 901 operations,
+which both justifies a limb-sparing operation at low and intermediate grade and rules it out at high
+grade. The element is in the catalogue, capped at grades I and II by the same measurement, declared
+in `closure.GRADE_CAP_ON_THE_BARRIER`, and a test fails if the cap stops being applied.
+
+**2. THE COMPARTMENT FIGURE AND THE CELL TABLE MOVE INDEPENDENTLY.** The new operation improves 60
+cells at grade I and crosses the threshold in NONE of them, so the closed-cell count over the twelve
+states is 1002 before and 1002 after while the compartment figure moves from 0.099 to 0.085. Both
+halves are the finding: the element is wired and reaches the four rows it claims, and a compartment
+figure that improves is not a closure. The count is the headline; a test asserts both.
+
+**3. WHICH HALF OF A BUNDLED ROW IS SPEAKING.** Sharing a label is not the whole fault; the question
+is which of the two halves speaks for both. All three bundled rows are scored at the HARDER half
+(`sites.which_half_speaks`, which `bundling_audit` now calls, so it cannot be written and left
+unrun). One row was wrong and it was wrong because of this session's own new element: the
+compartmental operation was given a 'Y' at the deep trunk row, which speaks with "fixation to the
+body wall", a case it cannot take. Corrected the same hour. A second, older fault was found the same
+way: **six blood-delivered elements claimed reach at the brain row**, which speaks with "tissue
+behind an intact barrier" and not with "the fluid a spinal injection reaches". An antibody, a
+vaccine, a cell product and a bacterial-wall agent now read '-' there; the two small molecules keep
+their 'Y' on the contrast-uptake argument the nerve-root row already uses. That row carries no
+verdict today because nothing was ever shown in it, so nothing downstream moved, which is exactly
+what makes it the kind of defect that is load-bearing later rather than now.
+
+**4. A DISCOUNT THAT WAS WRONG, AND THE ONE IT REPLACED IT WITH.** Halving every element's credit at
+a distant site was implemented, run, and withdrawn, for the reason given in the current answer. The
+per-agent resolution that replaced it is `closure.site_resolution`, and it found one real mismatch,
+the checkpoint antibody's disease-free ratio credited whole to spread. A test asserts the blanket
+function is gone and the reason is still on the record, because an attempt that was wrong is worth
+more written down than deleted.
+
+**5. THREE CHECKS THAT CAME BACK CLEAN, WITH WHAT WAS LOOKED AT.** The operation is not credited
+twice: every local adjuvant's ratio is built by `_ratio_from_an_endpoint`, which divides the
+adjuvant's endpoint by the operation-only arms and spans both of them, so what is applied to the
+operation's base is the increment over an operation, by construction. The anaesthetic count is not
+short: the radiation course charges 18 episodes, once per fraction, and the programme's 22 decompose
+as 1 + 18 + 3. No whole-course rate is compounded over its own cycles: only two figures compound at
+all, both belong to the tablets, and both are counted over 5400 dog-days, so the compounding is what
+turns a rate into a probability rather than raising a probability to a power. Tests pin all three.
+
+**6. A CORRECTION THAT RAN THE PROGRAMME'S WAY, STATED AS SUCH.** The new operation's complication
+figure was first written as 1 of 3 dogs and **that failed the toxicity budget at 0.422 on skin and
+wound**, rejecting the element outright. The 1 of 3 was a VCOG grade 2 lameness that resolved in two
+months, and the module charges SERIOUS events only, so it was the wrong kind of event: Olimpo 2023
+report NO major complication in their three dogs. Repooled over both canine series as 2 of 19, using
+van Stee's 2 dogs without good limb function, the element passes at 0.221, below the 0.238 of the
+operation it replaces. The correction helps the programme, which is why it is written here with the
+figure it replaced: what is NOT corrected away is the denominator, since 19 dogs cannot resolve a
+complication rate below about 0.1 whatever the operation does.
+
+**7. EVERY ELEMENT NOW HAS ITS OWN WINDOW, AND THREE DID NOT.** An effect may not outlast the agent
+that causes it. `toxicity.COURSE_DAYS` gives each element the days it is actually given for and the
+chronic loads are charged over that, but the dictionary was consulted only where a harm is chronic,
+so three elements sat in it with no entry at all and raised nothing: the two newest operations and
+the heat. `toxicity.windows_are_declared()` now fails if any element is missing, and a test asserts
+no element in this programme is given for longer than a year. The structural answer to the wider
+question is that this line cannot convert a delay into a continuous kill, because its quantity is a
+PROBABILITY that a compartment still holds tumour and not a rate against a horizon: each ratio is
+applied once, and the survival module uses the median time to failure only to decide WHEN the fixed
+probability shows, never to re-accrue it per year. That is also why the tablets' time ratio needed
+its conversion narrowing rather than its window shortening.
+
+**8. TREATMENT MORTALITY IS THE SAME IN ALL TWELVE STATES, AND THAT IS A FINDING ABOUT THE
+EVIDENCE.** 2.6 per cent central, 5.1 at the 90th, in every state, and it is decomposed rather than
+pooled: an anaesthetic risk charged once per episode against its own denominator, times each agent's
+own fatal-event figure. Two conditionings are absent for stated reasons rather than by omission, and
+`toxicity.WHY_MORTALITY_DOES_NOT_VARY_BY_STATE` carries both. Conditioning on how sick the dog is
+would contradict this line's own assumption of an otherwise-healthy neutered dog. Conditioning on
+WHICH operation is performed cannot be done at all from the evidence: not one of the canine series
+behind these operations reports an operative death, 0 of 3, 0 of 16 and 0 of 30, so there is nothing
+to charge beyond the per-episode figure, and those denominators cannot resolve a rate below a few
+per cent whatever the operation does. A test fails if the figure ever does vary by state, so a
+future conditioning cannot be pooled away silently.

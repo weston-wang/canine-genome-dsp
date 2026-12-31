@@ -23,7 +23,7 @@ from enum import Enum
 from . import evidence as ev
 from .routes import (ANTHRACYCLINE, BED_ONLY, DEPENDENCIES, FIELD_LIMITED, GRADE_GATED, HOLDING,
                      T_CELL_DEPENDENT, INNATE_KILLER_DEPENDENT, MACROPHAGE_DEPENDENT, HOST_PRIMING,
-                     MARGIN_WIDTH, PROTRACTED, RADIATION, SINGLE_TARGET,
+                     FASCIAL_BARRIER, MARGIN_WIDTH, PROTRACTED, RADIATION, SINGLE_TARGET,
                      VASCULAR_SUPPLY)
 from .sites import OUT_OF_SCOPE, SITE_OCCUPANCY, SITE_ORDER, Site
 
@@ -191,6 +191,33 @@ _CATALOGUE: list[Agent] = [
           "major complication in 67 animals",
           note="no amputation series exists for this group, so what it BUYS is computed, not read: "
                "the two arms are scored side by side"),
+    Agent("compartmental_excision",
+          "taking the whole muscle belly inside its own fascia, with the limb kept",
+          "surgery", "one operation", EXISTS_TODAY,
+          (LOCAL_COMPARTMENT,), (FASCIAL_BARRIER,),
+          ENDPOINT, "residual_after_compartmental_resection",
+          "Y-YY----Y----------" + _X,
+          (Harm(SKIN_AND_WOUND, WOUND_BREAKDOWN, "compartmental_resection_serious_complication",
+                note="a transient lameness from the tenotomy needed to reach the far insertion, "
+                     "charged as a serious event although all three resolved"),),
+          1, ("vanstee2017", "olimpo2023", "kawaguchi2004", "bray2017", "matsumoto2004"),
+          "16 dogs had the compartment taken with the LIMB KEPT: margins non-infiltrated in the "
+          "majority, median survival 1303 days, 2227 with a clean margin against 487 without, and "
+          "good to excellent limb function in 14 of 16. Three more had one muscle belly taken whole "
+          "with both tendons: margins free and the fascial plane intact on the slide in all three, "
+          "full function inside a month. The mechanism is Kawaguchi\'s, measured over 901 human "
+          "operations: a fascia, a vessel sheath or an epineurium is a THIN BARRIER worth about 2 cm "
+          "of normal tissue, and a joint capsule or cartilage a THICK one worth 3 to 5 cm, so taking "
+          "an intact barrier IS taking a margin",
+          note="THIS ELEMENT IS CAPPED AT LOW AND INTERMEDIATE GRADE, by the same 901 operations "
+               "that justify it: with no effective treatment before the operation a high-grade "
+               "tumour needs more than 3 cm, and a barrier is accepted in place of width only at low "
+               "grade. Olimpo 2023 give the mechanism, perforating vessels that cross the fascia in "
+               "high-grade and infiltrative tumours. It is also NOT offered at the scar row, because "
+               "the same system calls for a curative procedure after a recurrence whatever the "
+               "grade, nor at the in-transit row, which is the deposit outside the compartment that "
+               "a barrier by definition cannot hold. The grade cap is applied in closure.py and the "
+               "test suite fails if it stops being applied"),
     Agent("root_resection_with_laminectomy",
           "taking the limb or the hemipelvis and opening the vertebral canal to reach the root",
           "operation", "one operation", EXISTS_TODAY,
@@ -375,7 +402,7 @@ _CATALOGUE: list[Agent] = [
           "checkpoint immunotherapy", "intravenous, every two to four weeks", EXISTS_TODAY,
           (LOCAL_COMPARTMENT, NODE_COMPARTMENT, DISTANT_COMPARTMENT), (T_CELL_DEPENDENT,),
           MULTIPLIER, "checkpoint_disease_free_hazard_ratio_human",
-          "YYYYYYYYY-YYYYYYYYY" + _X,
+          "YYYYYYYYY-YYYYYYY-Y" + _X,
           (Harm(IMMUNE, IMMUNE_EVENT, "checkpoint_serious_event"),),
           0, ("mowery2024", "chon2026", "maekawa2017", "igase2020", "stevenson2023"),
           "randomised in PEOPLE in this exact histology and stage: disease-free hazard ratio 0.61, "
@@ -393,7 +420,7 @@ _CATALOGUE: list[Agent] = [
           "innate immune activation", "intravenous, twice weekly for 8 weeks", NEAR_FUTURE,
           (DISTANT_COMPARTMENT,), (MACROPHAGE_DEPENDENT,),
           MULTIPLIER, None,
-          "-------Y----YYYYYYY" + _X,
+          "-------Y----YYYYY-Y" + _X,
           (Harm(SYSTEMIC_INFLAMMATION, FEVER, "macrophage_activator_metastasis_treated",
                 note="no adverse-event count is published for the canine trials beyond mild fever of "
                      "1-2 C for 2-6 hours; the event count here is a placeholder that the toxicity "
@@ -410,7 +437,7 @@ _CATALOGUE: list[Agent] = [
           "active immunotherapy", "subcutaneous, four doses then maintenance", NEAR_FUTURE,
           (DISTANT_COMPARTMENT,), (HOST_PRIMING, VASCULAR_SUPPLY, SINGLE_TARGET),
           MULTIPLIER, None,
-          "-------Y----YYYYYYY" + _X,
+          "-------Y----YYYYY-Y" + _X,
           (Harm(SYSTEMIC_INFLAMMATION, FEVER, "macrophage_activator_metastasis_treated",
                 note="no systemic vaccine-related toxicity was reported in 23 dogs; the same "
                      "placeholder applies and the class assumption replaces it"),),
@@ -424,7 +451,7 @@ _CATALOGUE: list[Agent] = [
           "cell therapy", "into the tumour or intravenous, after lymphodepletion", NEAR_FUTURE,
           (DISTANT_COMPARTMENT,), (INNATE_KILLER_DEPENDENT,),
           MULTIPLIER, None,
-          "-------Y----YYYYYYY" + _X,
+          "-------Y----YYYYY-Y" + _X,
           (Harm(IMMUNE, IMMUNE_EVENT, "checkpoint_serious_event",
                 note="the canine series report no serious event in 13 dogs between them; the "
                      "checkpoint rate is carried in its place as the nearest counted immune rate"),),
@@ -631,7 +658,8 @@ STRATUM_ROUTES = {"GRADE_UNDERESTIMATED": ("GRADE_GATED",)}
 
 EFFECTORS = {
     "removing the tissue": ("planned_wide_excision", "marginal_excision", "scar_reexcision",
-                            "limb_removal", "root_resection_with_laminectomy"),
+                            "limb_removal", "root_resection_with_laminectomy",
+                            "compartmental_excision"),
     "ionising radiation": ("definitive_radiation", "hypofractionated_radiation"),
     "heat as a radiation sensitiser": ("heat_with_radiation",),
     "local cytotoxic chemistry driven into the bed": ("electrochemotherapy", "platinum_beads",

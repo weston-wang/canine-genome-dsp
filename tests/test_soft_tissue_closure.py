@@ -7,7 +7,9 @@ recorded and wired to nothing, two verdicts sharing one mark, a stale count in a
 from __future__ import annotations
 
 import ast
+import dataclasses
 import pathlib
+import re
 
 import numpy as np
 import pytest
@@ -339,7 +341,7 @@ def test_the_oral_drug_has_no_effect_on_spread():
     programme, which is why nobody had questioned it. Neither canine paper measures a spread
     endpoint for this drug."""
     rng = np.random.default_rng(1)
-    ratios = cl.distant_ratios(("metronomic_oral_chemotherapy",), rng, 500)
+    ratios = cl.distant_ratios(("metronomic_oral_chemotherapy",), "II", rng, 500)
     assert float(np.median(ratios["metronomic_oral_chemotherapy"])) == 1.0
 
 
@@ -353,7 +355,11 @@ def test_a_retired_figure_appears_only_where_the_record_marks_itself_superseded(
     figure is listed in report.RETIRED, and may appear in the record only in a passage that says it
     is superseded."""
     doc = (REPO / "docs" / "SOFT_TISSUE_STATUS.md").read_text()
-    paragraphs = doc.split("\n\n")
+    # The blocks between the generator's markers are rewritten from the package on every run, so a
+    # figure cannot go stale inside them; they are also full of computed numbers that collide with a
+    # retired one by coincidence. The check is about PROSE, which is the only part a person writes.
+    prose = re.sub(r"<!-- \w+:begin -->.*?<!-- \w+:end -->", "", doc, flags=re.S)
+    paragraphs = prose.split("\n\n")
     for figure in rp.RETIRED:
         for para in paragraphs:
             if figure in para:
@@ -368,3 +374,152 @@ def test_a_retired_figure_appears_only_where_the_record_marks_itself_superseded(
                     assert ("until" in line or "was" in line or "now" in line
                             or "RETIRED" in line or figure in str(rp.RETIRED)), (
                         f"{path.name} carries the retired figure {figure!r}: {line.strip()[:100]}")
+
+
+# ---------------------------------------------------------------------------------------------
+# Taking the compartment instead of measuring a width, and the checks that bound it.
+# ---------------------------------------------------------------------------------------------
+def _without(prog: cl.Programme, element: str) -> cl.Programme:
+    return dataclasses.replace(prog, elements=tuple(e for e in prog.elements if e != element))
+
+
+def test_the_barrier_counts_as_a_margin_only_below_high_grade():
+    """The cap comes from the same 901 operations that justify the element, so it cannot be dropped."""
+    withit = rp.RECOMMENDED
+    without = _without(rp.RECOMMENDED, "compartmental_excision")
+    theta = np.random.default_rng(5).uniform(0.0, 1.0, 3000)
+    for grade, helps in (("I", True), ("II", True), ("III", False)):
+        state = cl.State(grade, cl.INTACT, cl.NO_ROOM)
+        base = float(np.median(cl.local_failure(without, state,
+                                                np.random.default_rng(11), 3000, theta)))
+        with_it = float(np.median(cl.local_failure(withit, state,
+                                                  np.random.default_rng(11), 3000, theta)))
+        if helps:
+            assert with_it < base, f"the compartment should act at grade {grade}"
+        else:
+            assert with_it == pytest.approx(base), "the barrier must do nothing at high grade"
+
+
+def test_the_compartment_replaces_the_operation_rather_than_adding_one():
+    state = cl.State("I", cl.INTACT, cl.NO_ROOM)
+    els = rp.RECOMMENDED.for_state(state)
+    assert "compartmental_excision" in els
+    assert "planned_wide_excision" not in els, "two operations would charge two anaesthetics"
+    assert len(els) == len(_without(rp.RECOMMENDED, "compartmental_excision").for_state(state))
+
+
+def test_the_compartment_is_not_offered_where_a_width_is_available():
+    for state in (cl.State("I", cl.INTACT, cl.ROOM_FOR_A_MARGIN),
+                  cl.State("III", cl.INTACT, cl.NO_ROOM),
+                  cl.State("I", cl.SCAR, cl.NO_ROOM)):
+        assert "compartmental_excision" not in rp.RECOMMENDED.for_state(state)
+
+
+def test_a_blanket_discount_on_distant_credit_is_withdrawn_not_forgotten():
+    """It was run, it was wrong, and the record has to say why rather than lose the attempt."""
+    assert not hasattr(cl, "at_half_distant_credit"), (
+        "halving every element's distant credit charges the discount twice where the kill was "
+        "calibrated at the whole dog against an arm that fails by spreading")
+    assert "WITHDRAWN" in cl.site_resolution()["reading"]
+
+
+def test_every_bundled_row_says_which_half_speaks_for_it():
+    audit = st.bundling_audit()["which_half_speaks"]
+    assert audit["bundled_rows"] == len([s for s, v in st.BARRIER_ARGUMENTS.items()
+                                         if v != (st.SINGLE,)])
+    assert audit["scored_at_the_easier_half"] == {}, (
+        "a row scored at its better-accessed half claims reach the harder half does not have")
+
+
+def test_a_blood_delivered_agent_does_not_reach_behind_an_intact_barrier():
+    """The brain row speaks with the tissue half, so an antibody or a cell product reads '-'."""
+    column = st.SITE_ORDER.index(st.Site.BRAIN_AND_CSF)
+    for key in ("checkpoint_antibody", "macrophage_activator", "tumour_vessel_vaccine",
+                "killer_cell_transfer"):
+        assert ag.AGENTS[key].reach[column] == "-", key
+    for key in ("metronomic_oral_chemotherapy", "anthracycline"):
+        assert ag.AGENTS[key].reach[column] == "Y", (
+            f"{key} is a small molecule and keeps the contrast-uptake argument the nerve row uses")
+
+
+def test_the_radiation_course_is_anaesthetised_once_per_fraction():
+    assert ag.AGENTS["definitive_radiation"].anaesthetic_episodes == 18
+    state = cl.State("II", cl.INTACT, cl.NO_ROOM)
+    episodes = rp.gates(rp.RECOMMENDED, state, n=600)["anaesthetic_episodes"]
+    assert episodes == 1 + 18 + 3, (
+        "22 episodes is one operation, eighteen fractions and three infusions, not one per element")
+
+
+def test_only_a_rate_counted_over_dog_days_is_compounded_over_the_course():
+    compounded = [(k, h.figure) for k, a in ag.AGENTS.items() for h in a.harms if h.chronic]
+    for key, figure in compounded:
+        assert ev.figure(figure).n is not None
+        assert "dog_days" not in figure
+    assert {k for k, _ in compounded} == {"metronomic_oral_chemotherapy"}, (
+        "a figure already stated for the whole course must not be raised to the power of its cycles")
+
+
+def test_every_agent_credited_against_spread_names_where_its_depth_was_read():
+    res = cl.site_resolution()
+    assert res["discounted_for_a_site_mismatch"] == ["checkpoint_antibody"]
+    for key, where in res["where_the_depth_was_read"].items():
+        assert where in (cl.WHOLE_DOG, cl.DISTANT_SITE, cl.BOTH_COMPARTMENTS), key
+
+
+def test_the_disease_free_ratio_is_discounted_to_the_distant_share_of_failures():
+    """A ratio counting local and distant failures alike may not be credited whole to spread."""
+    rng = np.random.default_rng(7)
+    shares = {g: float(np.median(cl.distant_share_of_failures(g, np.random.default_rng(7), 2000)))
+              for g in ("I", "II", "III")}
+    for g, s in shares.items():
+        assert 0.0 < s < 1.0, g
+    whole = cl.distant_ratios(("checkpoint_antibody",), "II", np.random.default_rng(3), 2000)
+    assert float(np.median(whole["checkpoint_antibody"])) > ev.figure(
+        "checkpoint_disease_free_hazard_ratio_human").value, (
+        "the discounted ratio has to sit ABOVE the undiscounted one, meaning less benefit")
+
+
+def test_the_compartment_moves_cell_numbers_without_moving_a_single_mark():
+    """A compartment figure and the cell table can move independently; the table is the headline."""
+    without = _without(rp.RECOMMENDED, "compartmental_excision")
+    state = cl.State("I", cl.INTACT, cl.NO_ROOM)
+    moved = flipped = 0
+    for route in rt.ROUTE_ORDER:
+        for site in st.SITE_ORDER:
+            a = cl.cell(route, site, without, state, rp._rng(), 400)
+            b = cl.cell(route, site, rp.RECOMMENDED, state, rp._rng(), 400)
+            if a.get("failure") is None or b.get("failure") is None:
+                continue
+            if abs(float(a["failure"]) - float(b["failure"])) > 1e-6:
+                moved += 1
+            if a["mark"] != b["mark"]:
+                flipped += 1
+    assert moved > 0, "the element must reach the cells it claims reach at"
+    assert flipped == 0, (
+        "this is the finding, not an accident: the operation improves 60 cells and crosses the "
+        "threshold in none of them, so the closed-cell count is unchanged")
+
+
+def test_every_element_is_charged_over_its_own_window():
+    """An agent cannot be credited, or charged, for longer than it is given."""
+    windows = tx.windows_are_declared()
+    assert set(windows) >= set(ag.AGENT_ORDER)
+    longest = max(windows[k] for k in ag.AGENT_ORDER)
+    assert longest <= 365.0, (
+        "no element in this programme is given for more than a year, so none may carry an effect "
+        "accrued over the five-year curve")
+
+
+def test_treatment_mortality_is_decomposed_and_says_why_it_is_flat():
+    """A single figure across twelve states has to be explained, not just reported."""
+    figures = {}
+    for state in rp.states_scored():
+        led = rp.gates(rp.RECOMMENDED, state, n=800)
+        figures[state.label()] = round(led["treatment_mortality_central"], 4)
+    spread = max(figures.values()) - min(figures.values())
+    assert spread < 0.002, (
+        f"mortality spans {spread:.4f} across the twelve states; anything above the Monte Carlo "
+        f"noise floor has to be reported per state rather than pooled: {figures}")
+    why = tx.WHY_MORTALITY_DOES_NOT_VARY_BY_STATE
+    assert "0 of 3, 0 of 16 and 0 of 30" in why
+    assert "otherwise-healthy" in why

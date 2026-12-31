@@ -130,7 +130,8 @@ _SOURCE_LIST = [
     _s("godizzi2024", "38727195", "10.1177/03009858241246981", 2024, VESSEL_WALL, "proliferation index", None, where="Italy"),
     _s("iwaki2019", "31248415", "10.1186/s12917-019-1956-z", 2019, MUCINOUS, "retrospective", 32, where="USA"),
     _s("baez2004", "15070059", "10.2460/javma.2004.224.887", 2004, FAT, "retrospective", 56, where="USA"),
-    _s("vanstee2017", "28911840", "10.1016/j.tvjl.2017.07.002", 2017, NERVE_SHEATH_LIMB, "compartmental resection", 16, where="Netherlands"),
+    _s("vanstee2017", "28911840", "10.1016/j.tvjl.2017.07.002", 2017, NERVE_SHEATH_LIMB,
+       "compartmental resection with the limb kept, two institutions", 16, where="Netherlands and USA"),
     _s("beebe2023", "36508875", "10.1016/j.neo.2022.100858", 2023, FIBROUS, "proteome of tumour against adjacent tissue", 30, where="Switzerland"),
     _s("avallone2025", "39651618", "10.1177/03009858241300556", 2025, GROUP, "immune infiltrate by tissue type", 87, where="Italy"),
     _s("avallone2026", "41520222", "10.1177/03009858251409221", 2026, GROUP,
@@ -157,6 +158,15 @@ _SOURCE_LIST = [
        "contrast enhancement of the tumour at the plexus and inside the vertebral canal", 18,
        where="USA"),
     _s("stokes2023", "37727977", "10.1111/vco.12938", 2023, NERVE_TRUNK, "amputation with or without laminectomy", 30),
+    # --- taking the compartment, instead of measuring the margin in centimetres ----------------
+    _s("olimpo2023", "36670758", "10.3390/ani13020218", 2023, GROUP,
+       "complete resection of one muscle belly inside its own fascia", 3, where="Italy"),
+    _s("kawaguchi2004", "15021149", "10.1097/00003086-200402000-00027", 2004, HUMAN_SAME_GROUP,
+       "Japanese Orthopaedic Association margin system, 901 operations", 837, species="human", where="Japan"),
+    _s("matsumoto2004", "15446549", None, 2004, HUMAN_SAME_GROUP,
+       "barrier tissues and the margin, published in Japanese", None, species="human", where="Japan"),
+    _s("bray2017", "28160303", "10.1111/jsap.12629", 2017, GROUP,
+       "review of margins, with the human comparison", None, where="New Zealand"),
     _s("potamopoulou2024", "39315668", "10.1111/vsu.14166", 2024, NERVE_TRUNK, "tumour inside the spinal canal", 9),
     _s("swift2017", "28758278", "10.1111/vru.12535", 2017, NERVE_TRUNK, "cranial nerve, stereotactic radiation", 27),
     _s("hansen2016", "27279132", "10.1111/jvim.13970", 2016, NERVE_TRUNK, "cranial nerve, stereotactic radiation", 8),
@@ -483,6 +493,52 @@ _FIGURE_LIST = [
     _f("root_resection_serious_complication", "stokes2023", 11, 30,
        note="complications after the operation; 4 of 30 during it. Carried whole as an upper bound "
             "because the series does not separate the serious ones"),
+    # --- the compartment as the margin -----------------------------------------------------------
+    _f("residual_after_compartmental_resection", "vanstee2017", 2, 16, grade=TRANSFER,
+       entity=NERVE_SHEATH_LIMB, direction=LOWER_BOUND, spread=(1.0, 3.0),
+       count_reconstructed=True,
+       note="16 dogs, the whole compartment taken and the LIMB KEPT: margins came out non-infiltrated "
+            "in the majority and median survival was 1303 days, 2227 with a clean margin against 487 "
+            "without, one- two- and three-year survival 68.8, 62.5 and 62.5 per cent. The series "
+            "reports survival rather than a recurrence count, so the numerator here is reconstructed "
+            "from the margin status it does report and is carried as a FLOOR with a wide spread. It "
+            "is one tissue type of the group, not the group, and the transfer is up: a nerve-sheath "
+            "tumour sits inside an epineurium, which Kawaguchi grades a thin barrier, so a tumour "
+            "with no sheath of its own has less to hold it"),
+    _f("compartmental_resection_clean_margin", "olimpo2023", 0, 3,
+       note="three dogs, one muscle belly taken whole with both tendons: margins free of tumour and "
+            "the fascial plane intact on the slide in every case, full limb function inside a month, "
+            "no dehiscence and no seroma. Three dogs is a Jeffreys bound of about 0.29, which is why "
+            "this figure is used for the COMPLICATION side and not as a depth of kill"),
+    _f("compartmental_resection_serious_complication", "vanstee2017", 2, 19, grade=DERIVED,
+       entity=GROUP, count_reconstructed=True,
+       note="POOLED serious events over both canine series, 19 dogs. Olimpo 2023 report NO major "
+            "complication in their three: the events were a grade 2 mechanical lameness from the "
+            "tenotomy needed to reach the far insertion, gone by two months, and grade 1 lameness in "
+            "the other two, all self-limiting. Van Stee 2017 report good to excellent limb function "
+            "in 14 of their 16, so 2 are charged. The first version of this figure charged 1 of 3, "
+            "pricing a self-limiting lameness as a serious event, and THAT FAILED THE BUDGET at "
+            "0.422 on skin and wound and so rejected the element outright. The correction runs in "
+            "the programme's favour, which is why it is stated: the module charges SERIOUS events "
+            "only, a VCOG grade 1 or 2 is not one, and no series here reports a grade 3 or worse. "
+            "What is not corrected away is the denominator: 19 dogs cannot resolve a rate below "
+            "about 0.1 whatever the operation does"),
+    _f("compartment_eligible_share", "kawaguchi2004", 48, 143, grade=TRANSFER,
+       entity=HUMAN_SAME_GROUP, direction=UPPER_BOUND, spread=(0.4, 1.0),
+       count_reconstructed=True,
+       note="of 143 human tumours only about one third could be taken compartmentally; the rest arose "
+            "in the subcutis or had already crossed into the next compartment. A CEILING for dogs, and "
+            "the spread runs well below it, because more canine tumours of this group arise in the "
+            "subcutis than in muscle (Olimpo 2023, in their own words). The count is one third of 143 "
+            "as the review states it, read through Olimpo 2023"),
+    _f("margin_needed_at_high_grade_cm", "kawaguchi2004", value=3.0, unit="cm",
+       grade=TRANSFER, entity=HUMAN_SAME_GROUP, direction=LOWER_BOUND, spread=(1.0, 1.0),
+       note="over 901 operations: with no effective treatment before the operation a HIGH-GRADE "
+            "tumour needs more than 3 cm, and a barrier is accepted in place of width only at LOW "
+            "grade. When the treatment before the operation works, 2 cm is permissible. This is the "
+            "measured reason the hardest state does not close: at grade III the fascia is not "
+            "accepted as a margin, and Olimpo 2023 gives the mechanism, perforating vessels that "
+            "cross it"),
     _f("residual_cut_through_alone", "ramos2026", 15, 22,
        note="surgery-alone arm of the one controlled canine comparison; low and intermediate grade"),
     _f("residual_cut_through_alone_long_follow_up", "elmslie2008", 55, 55,

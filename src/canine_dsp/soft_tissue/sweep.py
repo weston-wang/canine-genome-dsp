@@ -187,7 +187,7 @@ def _central_spread(state: cl.State) -> float:
 
 
 def _distant_with_base(prog, state, base, rng, n, th):
-    ratios = cl.distant_ratios(prog.for_state(state), rng, n)
+    ratios = cl.distant_ratios(prog.for_state(state), state.grade, rng, n)
     if "macrophage_activator" in ratios and "anthracycline" not in prog.for_state(state):
         ratios.pop("macrophage_activator")
     return cl._compose(base, ratios, th)
@@ -197,7 +197,7 @@ def _distant_frozen_ratios(prog, state, rng, n, th):
     from . import evidence as ev
     from .scope import GRADE_STRATA
     base = ev.figure(f"spread_ever_grade{GRADE_STRATA.index(state.grade) + 1}").draw(rng, n)
-    ratios = cl.distant_ratios(prog.for_state(state), rng, n)
+    ratios = cl.distant_ratios(prog.for_state(state), state.grade, rng, n)
     if "macrophage_activator" in ratios and "anthracycline" not in prog.for_state(state):
         ratios.pop("macrophage_activator")
     frozen = {k: np.full(n, float(np.median(v))) for k, v in ratios.items()}
