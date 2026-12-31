@@ -59,6 +59,15 @@ MACHINERY: tuple[tuple[str, str, str], ...] = (
     ("one place a route may be marked closed, with the guards in front of the scoring", NEW,
      "bone.closure: the agent's mechanism may not be what the escape removes (111 of 525 "
      "pairings refused), the reading is declared, and the operation decides which sites exist"),
+    ("every route scored at every site under a named programme, counted rather than read off "
+     "the binding cell", NEW,
+     "bone.scoring: 625 cells a programme, open split into nothing-arrives and nothing-that-"
+     "arrives-kills, both the holding and the clearing verdict on each cell, and robustness read "
+     "off how the dose is distributed rather than off the margin"),
+    ("how often a site is involved at all, graded before any plan is built for it", NEW,
+     "bone.scoring.HOW_OFTEN: a site resting on one dog or on a bundled count is left "
+     "deliberately unscored rather than closed on a flattering guess or opened on an "
+     "unflattering one (the eye and the meninges, 50 cells)"),
     ("one compartment per row in the site table", PORTED, "bone.sites.Site, 37 rows"),
     ("marks cover every row exactly once, so an absent row cannot read as closed", ADAPTED,
      "bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on "

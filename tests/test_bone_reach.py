@@ -31,10 +31,24 @@ def test_a_territory_is_needed_as_well_as_a_barrier():
 
 
 def test_mineral_is_crossed_by_two_mechanisms_only():
-    crossing = [m for m in rc.MECHANISMS if rc.reaches(m, si.Site.VERTEBRA)]
+    # BY_CUTTING_IT_OUT is left out on purpose: an operation has no territory of its own, so
+    # reaches() refuses it without an operation named. See reach.WHY_AN_OPERATION_IS_NOT_A_BEAM.
+    crossing = [m for m in rc.MECHANISMS
+                if m != rc.BY_CUTTING_IT_OUT and rc.reaches(m, si.Site.VERTEBRA)]
     assert rc.LOCAL_FIELD in crossing
     assert rc.BONE_SEEKING in crossing
     assert rc.BY_VEIN_OR_MOUTH not in crossing
+
+
+def test_an_operation_reaches_only_what_that_operation_opens():
+    assert not rc.reaches(rc.BY_CUTTING_IT_OUT, si.Site.BRAIN, "amputation of the limb")
+    assert rc.reaches(rc.BY_CUTTING_IT_OUT, si.Site.AMPUTATION_BED, "amputation of the limb")
+    assert rc.reaches(rc.BY_CUTTING_IT_OUT, si.Site.LUNG, "removal of lung deposits")
+    assert not rc.reaches(rc.BY_CUTTING_IT_OUT, si.Site.LUNG, "amputation of the limb")
+    with pytest.raises(rc.UnknownName):
+        rc.reaches(rc.BY_CUTTING_IT_OUT, si.Site.BRAIN)
+    with pytest.raises(rc.UnknownName):
+        rc.reaches(rc.BY_CUTTING_IT_OUT, si.Site.BRAIN, "carboplatin, six doses, after amputation")
 
 
 def test_the_inside_of_the_brain_and_eye_are_reached_only_by_a_beam():

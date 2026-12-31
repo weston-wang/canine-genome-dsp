@@ -62,8 +62,9 @@ RED_CELLS = "red cells"
 THE_LIMB = "the limb and its skin"
 LUNG_TISSUE = "lung tissue"
 WHOLE_ANIMAL = "the dog, as a death"
+IMMUNE = "the immune system, as inflammation or autoimmunity"
 ORGANS = (MARROW, GUT, HEART, KIDNEY, BLADDER, LIVER, RED_CELLS, THE_LIMB, LUNG_TISSUE,
-          WHOLE_ANIMAL)
+          WHOLE_ANIMAL, IMMUNE)
 
 # What a rate is a rate PER. The distinction exists because confusing them cost a sibling line
 # every programme it had.
@@ -142,6 +143,73 @@ HARMS: tuple[Harm, ...] = (
       cycles_in_that_course=6,
       note="The gut is charged separately from the marrow because they are different organs and "
            "a programme can break one budget while the other has room."),
+    # ------------------------------------------------------------- found in the kill's own paper
+    H("carboplatin, six doses, after amputation", MARROW, 0.04, PER_COURSE, 25, True,
+      "grade 3 to 4 neutropenia in 1 of 25 dogs in the carboplatin-alone arm (one grade 4, no "
+      "grade 3), with grade 2 in a further 6 and one grade 2 thrombocytopenia.",
+      cycles_in_that_course=6,
+      note="THIS FIGURE WAS IN THE SAME TABLE AS THE KILL and the agent had been declared "
+           "uncharged for want of one. The 425-day disease-free interval this line reads off "
+           "Skorupski's carboplatin-alone arm and the toxicity count come from one paper, two "
+           "tables apart. Three carboplatin marrow figures now stand in this line's record, 4% "
+           "here, 9% in the alternating course and 18% in a 50-dog series, and the spread is "
+           "the finding: the binding number is a distribution, not a point."),
+    H("carboplatin, six doses, after amputation", GUT, 0.00, PER_COURSE, 25, True,
+      "no grade 3 or 4 vomiting, diarrhoea or anorexia in 25 dogs; one grade 1 vomiting was the "
+      "highest recorded.",
+      cycles_in_that_course=6,
+      note="A ZERO IS CARRIED AS A BOUND and not as a zero: with 25 dogs the rule of three puts "
+           "the upper 95% limit at 12.0% per course, which is what a budget must be charged. "
+           "The row exists so that the gut is not silently free for this agent."),
+    H("peptide vaccine made from bacteria-infected tumour cells", IMMUNE, 0.00, PER_COURSE, 20,
+      True,
+      "no vaccine-associated toxicity recorded in 20 vaccinated dogs given six monthly doses "
+      "alongside amputation and adjuvant carboplatin.",
+      cycles_in_that_course=6,
+      note="A ZERO HERE IS A BOUND AND NEVER A ZERO. THE LARGEST KILL IN THIS LINE'S TABLE HAD "
+           "NO TOXICITY FIGURE AT ALL, and the figure "
+           "was one sentence inside the trial that supplied the kill. Charged as a bound: 3 of "
+           "20 by the rule of three is 15.0% per course, which is the honest charge for an "
+           "unobserved event in a cohort of twenty, and it is larger than anything else this "
+           "programme pays on the immune axis."),
+    H("inhaled interleukin-15, for visible lung spread", LUNG_TISSUE, 0.00, PER_COURSE, 6, True,
+      "no dose-limiting toxicity in the 50 ug twice-daily cohort, which is the dose this trial "
+      "declared tolerated; the two dose-limiting events that set the ceiling were soft-tissue "
+      "necrosis at 70 ug, and of 19 grade 3 to 4 events across all 21 dogs only 5 were judged "
+      "possibly treatment-related, the rest being attributed to the disease.",
+      cycles_in_that_course=1,
+      note="A ZERO AT THE RECOMMENDED DOSE IS A BOUND AND NEVER A ZERO. A DOSE-FINDING TRIAL "
+           "PRICES THE DOSE IT RECOMMENDS, not the dose that failed. "
+           "Charging the 70 ug events against a 50 ug schedule would be charging a dose nobody "
+           "would give. The bound at the recommended dose is 3 of 6 by the rule of three, 50% "
+           "per course, which is wide because the cohort is six dogs, and that width is the "
+           "point: this agent is cheap to give and expensive to be sure about. The attribution "
+           "split matters too, because 19 of 19 charged to the drug would be a figure about "
+           "advanced lung disease rather than about interleukin-15."),
+    H("bone-seeking samarium-153", THE_LIMB, 0.125, PER_COURSE, 32, True,
+      "worsening lameness two weeks after the first dose in 4 of 32 dogs with a primary limb "
+      "tumour, against improvement in 20 and no change in 8.",
+      cycles_in_that_course=4,
+      note="THE AGENT'S OWN SERIES CARRIES BOTH ITS EFFECT AND ITS HARM, and the harm here is a "
+           "worsening of the thing it is given to relieve. Its marrow dose is not in this paper "
+           "and the marrow is where a bone-seeking radionuclide concentrates by the same "
+           "mechanism that takes it to bone, so the limiting organ for this agent is still "
+           "uncharged and is recorded as such. The same series also measures a survival of 93 "
+           "days against 134 for amputation alone, not significantly different, so this agent "
+           "arrives at the one site nothing else reaches and carries no kill when it gets "
+           "there."),
+    H("toceranib", GUT, 0.111, PER_COURSE, 63, True,
+      "withdrawal for treatment-related adverse events in 8 of 63 dogs on toceranib against 1 of "
+      "63 controls on the same backbone, an increment of 7 of 63; the events named are diarrhoea, "
+      "neutropenia and weight loss.",
+      cycles_in_that_course=1,
+      note="CONDITIONED ON THE CONTROL ARM, which is what makes it an increment rather than a "
+           "rate: both arms were on piroxicam and cyclophosphamide, so 8 of 63 counts the "
+           "backbone as well. This line previously held the same 8 of 63 in NAMES_NO_ORGAN "
+           "because the withdrawal count names no organ, and that was right about the count and "
+           "wrong about the paper, which names the organs one sentence later. The gut carries "
+           "the charge because diarrhoea leads the list; the marrow charge for this agent is "
+           "still unseparated from it and is declared, not assumed to be zero."),
     H("carboplatin alternating with doxorubicin", HEART, 0.02, PER_COURSE, 133, False,
       "congestive heart failure in 3 of 133 dogs at a median cumulative dose of 120 mg/m2, with "
       "electrocardiographic changes in 16 (12%) against a historical 17.7% of 175, the lower rate "
@@ -460,12 +528,9 @@ def findings() -> dict:
 # newly added kill without a harm breaks the suite instead of passing quietly.
 KNOWN_UNCHARGED: tuple[str, ...] = (
     "auranofin added to standard care",
-    "carboplatin, six doses, after amputation",
     "cisplatin into the limb artery, with radiation, before limb-sparing surgery",
     "cisplatin, four doses, after amputation",
-    "peptide vaccine made from bacteria-infected tumour cells",
     "sirolimus added to standard care",
-    "toceranib",
     # Added when the audit's scope widened from "carries a kill" to "could contribute to a
     # verdict". Three of these are CHARGED ELSEWHERE and the rest are not sourced.
     "amputation of the limb",
@@ -474,8 +539,6 @@ KNOWN_UNCHARGED: tuple[str, ...] = (
     "focused ultrasound that breaks the tumour up (histotripsy)",
     "microwave heating of the primary",
     "microwave heating of a lung deposit",
-    "bone-seeking samarium-153",
-    "inhaled interleukin-15, for visible lung spread",
     "inhaled interleukin-2 in liposomes",
     "a blocker of the do-not-eat-me signal, built for the dog",
 )
@@ -487,23 +550,14 @@ CHARGED_ELSEWHERE = (
 )
 
 WHY_EACH_IS_STILL_UNCHARGED: dict[str, str] = {
-    "carboplatin, six doses, after amputation":
-        "its own trial names neutropenia as the dose-limiting toxicity and gives no count in the "
-        "abstract read this pass. The figures beside it in this table are for the ALTERNATING "
-        "regimen, a different schedule, and may not stand in for it.",
     "cisplatin, four doses, after amputation":
         "the kidney is its limiting organ in this species and the review that says so gives no "
         "rate for this schedule",
-    "peptide vaccine made from bacteria-infected tumour cells":
-        "no toxicity figure retrieved this pass, and it is the largest entry in the kill table, "
-        "so this is the most load-bearing absence here",
     "sirolimus added to standard care": "no canine figure retrieved this pass",
     "auranofin added to standard care": "no canine figure retrieved this pass",
     "cisplatin into the limb artery, with radiation, before limb-sparing surgery":
         "filed as conditioning for another step rather than therapy, so it carries no kill of its "
         "own to charge against; its procedural hazard belongs with the operation",
-    "toceranib": "a withdrawal count exists and is recorded in NAMES_NO_ORGAN, but the trial "
-                 "names no organ, and this table charges harms to the organ injured",
     "amputation of the limb":
         "CHARGED ELSEWHERE, in bone.gates: an operation's hazard is a death per anaesthetic "
         "episode and a bound on surgical death, paid once rather than over a course, and it is "
@@ -519,13 +573,6 @@ WHY_EACH_IS_STILL_UNCHARGED: dict[str, str] = {
         "no harm figure retrieved: the only canine report in this disease is a first use",
     "microwave heating of the primary": "no canine harm figure retrieved this pass",
     "microwave heating of a lung deposit": "no canine harm figure retrieved this pass",
-    "bone-seeking samarium-153":
-        "its limiting harm is a marrow harm, which this line has not put a rate to; the agent "
-        "reaches marrow by the same mechanism that takes it to bone, so this absence is "
-        "load-bearing wherever the agent is credited",
-    "inhaled interleukin-15, for visible lung spread":
-        "no harm figure retrieved this pass; the inhaled-chemotherapy lung-scarring row in this "
-        "table is a different agent and may not stand in for it",
     "inhaled interleukin-2 in liposomes": "no harm figure retrieved this pass",
     "a blocker of the do-not-eat-me signal, built for the dog":
         "a near-future agent with no dog exposure at all. Under the project's rule its load must "
@@ -533,6 +580,35 @@ WHY_EACH_IS_STILL_UNCHARGED: dict[str, str] = {
         "assumption; this line has no class assumption yet and adding one is the next step here, "
         "because the class's known harm in people is destruction of red cells.",
 }
+
+
+CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER: dict[str, str] = {
+    "carboplatin, six doses, after amputation":
+        "grade 3 to 4 neutropenia 1 of 25, and no grade 3 or 4 gut event in 25, both in the same "
+        "table as the 425-day disease-free interval this line reads off that arm",
+    "peptide vaccine made from bacteria-infected tumour cells":
+        "no vaccine-associated toxicity in 20 dogs, one sentence in the trial that supplied the "
+        "kill; charged as a 15.0% bound by the rule of three",
+    "toceranib":
+        "the withdrawal count names no organ, but the next sentence names diarrhoea, neutropenia "
+        "and weight loss, and the control arm gives the increment, 7 of 63",
+    "bone-seeking samarium-153":
+        "worsening lameness in 4 of 32, in the same series as its survival figure",
+    "inhaled interleukin-15, for visible lung spread":
+        "the dose-finding trial's own table, with the recommended dose's cohort carrying no "
+        "dose-limiting event and the two that set the ceiling given at a higher dose",
+}
+
+WHAT_THE_RE_READING_FOUND = (
+    "FIVE AGENTS WERE DECLARED UNCHARGED FOR WANT OF A HARM FIGURE AND EVERY FIGURE WAS INSIDE A "
+    "PAPER THIS LINE ALREADY CITED, in one case in the same table as the kill. The declaration "
+    "was honest and the reasons were written down, which is exactly why nothing in the record "
+    "showed the gap: a reason for an absence reads like a finding about the drug. The charged "
+    "count went from 6 of 23 contributors to 11 of 23 without a single new search, and the "
+    "agent it mattered most for is the one carrying the largest kill in the table. The lesson is "
+    "procedural: before an agent is declared uncharged, the paper its kill came from is re-read "
+    "for an adverse-event table, and the declaration records that this was done."
+)
 
 
 def zero_event_bound(dogs: int) -> float:

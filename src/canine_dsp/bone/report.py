@@ -949,6 +949,10 @@ def _bodies() -> dict[str, str]:
         "does-the-treatment-get-there": does_the_treatment_get_there(),
         "where-the-operations-own-effect-is-credited":
             where_the_operations_own_effect_is_credited(),
+        "every-route-at-every-site": every_route_at_every_site(),
+        "what-the-evidence-can-and-cannot-say": what_the_evidence_can_and_cannot_say(),
+        "what-the-agents-own-papers-already-held": what_the_agents_own_papers_already_held(),
+        "carrying-a-strength-between-strata": carrying_a_strength_between_strata(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),
@@ -956,3 +960,129 @@ def _bodies() -> dict[str, str]:
         "inheritance": inheritance(),
         "unread": unread(),
     }
+
+
+def every_route_at_every_site() -> str:
+    """The scoring: what each programme closes, and what is left and why."""
+    from . import scoring as _scoring
+    c = _scoring.compare()
+    rows = ["| programme | cells | closed | short | nothing arrives | arrives, no kill |",
+            "|---|---|---|---|---|---|"]
+    for r in c["rows"]:
+        rows.append(f"| {r['programme']} | {r['cells']} | {r['closed']} | {r['partial']} | "
+                    f"{r['open_unreached']} | {r['open_no_kill']} |")
+    best = _scoring.score(_scoring.PROGRAMMES[2])
+    sites = sorted({x["site"] for x in best["cell_rows"]
+                    if x["mark"] == _scoring.OPEN_UNREACHED})
+    dist = {p.name: _scoring.how_the_kill_is_distributed(p) for p in _scoring.PROGRAMMES}
+    both = _scoring.both_verdicts(_scoring.PROGRAMMES[2])
+    d = c["draw"]
+    return "\n".join([
+        "Every escape route is scored at every site it can occupy, under each programme, and "
+        "what is reported is the COUNT of cells in each state. A verdict read off the single "
+        "cell that happens to bind misses most of what a programme did: " +
+        c["why_the_count_and_not_the_binding_cell"] + ".",
+        "",
+        f"At the central dog of this line (growth {d['growth']:.4f} a day, "
+        f"{d['burden']:.2f} logs of burden left after the operation):",
+        "",
+        *rows,
+        "",
+        "AN OPEN CELL IS TWO DIFFERENT PROBLEMS AND THEY ARE COUNTED SEPARATELY. " +
+        _cap(_scoring.WHY_OPEN_IS_TWO_MARKS),
+        "",
+        "Under the best programme built only from agents with a measured effect, every open cell "
+        f"is a delivery problem and none is a mechanism problem: {best['marks'][_scoring.OPEN_NO_KILL]} "
+        f"cells have something arriving that cannot kill, against "
+        f"{best['marks'][_scoring.OPEN_UNREACHED]} where nothing arrives at all. The sites are "
+        + ", ".join(sites) + ". Adding the one agent a mineralised deposit takes up and the one "
+        "thing that reaches behind an intact barrier cuts the unreached count by two thirds and "
+        "closes nothing: the same cells stay open with a different reason written against them, "
+        "which is what tells the next search to look for a kill rather than for a route.",
+        "",
+        "HOW OFTEN EACH OF THOSE SITES IS INVOLVED AT ALL, graded before any plan was built for "
+        "it: " + "; ".join(f"{k} is {v[0]} ({v[1]})" for k, v in _scoring.HOW_OFTEN.items()) + ".",
+        "",
+        _cap(_scoring.WHY_A_THIN_SITE_IS_LEFT_UNSCORED),
+        "",
+        "HOLDING AND CLEARING ARE ANSWERED SEPARATELY ON EVERY CELL. " +
+        _cap(_scoring.HOLDING_AND_CLEARING),
+        "",
+        f"For the recorded programme: no agent holds on its own, the generous reading in which "
+        f"all of them act independently on the same cells sums to "
+        f"{both['holding']['sum_of_rates']:.4f} a day against a growth bar of "
+        f"{both['holding']['growth']:.4f}, and clearing closes "
+        f"{both['clearing']['cells_closed']} cells with {both['clearing']['cells_short']} short "
+        f"of the {both['clearing']['logs_required']:.2f} logs required.",
+        "",
+        "ROBUSTNESS IS A PROPERTY OF HOW THE DOSE IS SPREAD, not of the margin. Standard care "
+        "rests every log it delivers on one drug; the recorded programme splits them "
+        f"{100 * dist['standard care with the macrophage activator']['share_from_the_largest']:.0f}"
+        "/"
+        f"{100 * (1 - dist['standard care with the macrophage activator']['share_from_the_largest']):.0f}"
+        " between two. If the larger contributor is the uncertain one, the programme's verdict is "
+        "that agent's verdict however good the total looks, and a margin cannot tell the two "
+        "apart.",
+    ])
+
+
+def what_the_evidence_can_and_cannot_say() -> str:
+    """Which kills are capped by the way they were measured, and where a survival figure belongs."""
+    from . import scoring as _scoring
+    out = _scoring.what_the_catalogue_can_and_cannot_say()
+    by = "; ".join(f"{v} {k}" for k, v in out["by_how_it_was_measured"].items())
+    return "\n".join([
+        f"EVERY KILL IS CLASSIFIED BY HOW ITS NUMBER WAS MEASURED before any cell is scored on "
+        f"it: {by}. {out['capped_at_the_growth_rate']} of "
+        f"{out['capped_at_the_growth_rate'] + len(out['uncapped'])} rest on a longer survival or "
+        f"a longer disease-free interval, and {_cap(out['what_this_means'])}",
+        "",
+        _cap(_scoring.WHERE_A_SURVIVAL_READOUT_MAY_BE_CREDITED),
+        "",
+        _cap(_scoring.THE_WINDOW_IS_NOT_A_CEILING_ON_A_ONE_OFF_KILL),
+        "",
+        _cap(_scoring.WHAT_TRANSFERS_IS_THE_KILL_NOT_THE_DELAY),
+        "",
+        _cap(_scoring.WHERE_AN_ARREST_ENTERS),
+    ])
+
+
+def what_the_agents_own_papers_already_held() -> str:
+    """The harm figures that were already inside the papers the kills came from."""
+    from . import harms as _harms
+    rows = "\n".join(
+        f"- **{k}**: {v}" for k, v in
+        _harms.CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER.items())
+    cov = _harms.every_agent_with_a_kill_carries_a_harm()
+    return "\n".join([
+        _cap(_harms.WHAT_THE_RE_READING_FOUND),
+        "",
+        rows,
+        "",
+        f"The audit now reads {cov['agents_that_could_contribute_to_a_verdict']} agents that "
+        f"could contribute to a verdict, of which {cov['of_those_with_a_harm_entry']} carry a "
+        f"harm entry and the rest are declared with a reason. Four rows are zero-event counts "
+        f"and every one is charged as the rule-of-three bound its cohort supports, from 12.0% in "
+        f"25 dogs to 50.0% in 6.",
+    ])
+
+
+def carrying_a_strength_between_strata() -> str:
+    """The inversion test, and what it found."""
+    from . import scoring as _scoring
+    near = _scoring.which_transfers_survive_the_inversion("amputation with carboplatin")
+    far = _scoring.which_transfers_survive_the_inversion("the long tail")
+    return "\n".join([
+        _cap(_scoring.THE_INVERSION_TEST),
+        "",
+        f"Carried into the stratum every cell here is scored in, amputation with carboplatin, "
+        f"all {near['tested']} of this line's delay-derived strengths pass: the largest implies "
+        f"{near['rows'][0]['implied_survival_days']:.0f} days against a longest survival ever "
+        f"reported here of {near['rows'][0]['longest_ever_reported']:.0f}. Carried into a dog "
+        f"already in the long tail, {len(far['ceiling_only'])} of {far['tested']} fail, which is "
+        "the test working: a ratio cannot be applied again to a dog that is already an outlier.",
+        "",
+        _cap(_scoring.TWO_RATIOS_ONE_AGENT),
+        "",
+        _cap(_scoring.AND_THE_CORRECTION_IS_NEARLY_FREE_HERE),
+    ])

@@ -34,10 +34,12 @@ BY_VEIN_OR_MOUTH = "given by vein or by mouth, and carried in the blood"
 INTO_THE_LIMB_ARTERY = "infused into the artery that feeds the limb"
 INHALED = "breathed in"
 BONE_SEEKING = "given by vein and taken up by mineralising bone"
-LOCAL_FIELD = "applied to one field: cut out, irradiated, heated or broken up"
+LOCAL_FIELD = "applied to one field: irradiated, heated or broken up"
+BY_CUTTING_IT_OUT = "cut out with a knife, in the territory the operation opens"
 INTO_A_CAVITY = "put into a body cavity"
 
 MECHANISMS = (BY_VEIN_OR_MOUTH, INTO_THE_LIMB_ARTERY, INHALED, BONE_SEEKING, LOCAL_FIELD,
+              BY_CUTTING_IT_OUT,
               INTO_A_CAVITY)
 
 # mechanism -> barrier -> (reaches, the argument, with its citation where there is one)
@@ -176,6 +178,27 @@ BY_BARRIER: dict[str, dict[str, tuple[bool, str]]] = {
         "another presentation": (False, "out of scope on this line"),
         "leaves with the operation": (True, "this is the mechanism that takes it"),
     },
+
+    BY_CUTTING_IT_OUT: {
+        "mineral": (True, "cutting, irradiating or heating reaches mineral as readily as soft "
+                          "tissue, which is why the primary is dealt with this way"),
+        "surgical or radiation field": (True, "the field is the compartment"),
+        "open blood supply": (True, "a deposit inside the field is treated with it; one outside "
+                                    "it is not, which is the whole limitation of this mechanism"),
+        "marrow": (True, "the marrow inside the field is treated with it"),
+        "lining or cavity": (True, "a lining inside the field is treated with it"),
+        "airway and blood": (True, "a lung deposit can be removed or ablated one at a time, which "
+                                  "is measured in this disease (Boston 2006, PMID 16480946)"),
+        "lymphatic": (True, "a node inside the field is treated with it"),
+        "bloodstream": (False, "a cell in the blood is in no field"),
+        "blood-brain barrier": (True, "a brain lesion can be irradiated; the barrier is a barrier "
+                                     "to drugs and not to a beam"),
+        "blood-eye barrier": (True, "the eye can be irradiated, and the user has ruled out "
+                                    "removing it on every line"),
+        "absent": (False, "there is no compartment to reach"),
+        "another presentation": (False, "out of scope on this line"),
+        "leaves with the operation": (True, "this is the mechanism that takes it"),
+    },
     INTO_A_CAVITY: {
         "lining or cavity": (True, "the cavity is the compartment, and what an agent put into it "
                                   "controls is the surface rather than a deposit beneath"),
@@ -212,10 +235,29 @@ TERRITORY: dict[str, tuple[str, ...]] = {
     INHALED: ("chest",),
     BONE_SEEKING: (EVERYWHERE,),
     LOCAL_FIELD: (EVERYWHERE,),
+    BY_CUTTING_IT_OUT: (),              # set per operation; see SURGICAL_TERRITORY
     INTO_A_CAVITY: ("chest", "abdomen"),
 }
 
-ONE_SITE_AT_A_TIME = (LOCAL_FIELD,)
+SURGICAL_TERRITORY: dict[str, tuple[str, ...]] = {
+    "amputation of the limb": ("the limb",),
+    "limb-sparing surgery with an implant or graft": ("the limb",),
+    "removal of lung deposits": ("chest",),
+}
+
+WHY_AN_OPERATION_IS_NOT_A_BEAM = (
+    "AN OPERATION AND A BEAM WERE SHARING ONE DELIVERY MECHANISM, and because a beam can be "
+    "pointed at the head, the amputation came out reaching the brain, the meninges and the eye. "
+    "The two are alike in being applied to one field and unlike in every way that decides a "
+    "territory: a beam goes where it is aimed, a knife goes where the surgeon can cut, and the "
+    "territory of an operation is fixed by which operation it is rather than by the class. So "
+    "cutting is its own mechanism with a per-operation territory. This is the same bundling "
+    "fault this project has caught three times before, and it was found here by a route table "
+    "reporting 105 cells as reached-but-unkillable at five sites no agent in the programme can "
+    "touch: a contradiction in the counts, because reach does not vary by route."
+)
+
+ONE_SITE_AT_A_TIME = (LOCAL_FIELD, BY_CUTTING_IT_OUT)
 
 WHY_TERRITORY_IS_SEPARATE = (
     "A barrier says what a treatment can cross; a territory says where it is put. The limb "
@@ -234,7 +276,7 @@ def expand() -> tuple[dict, dict]:
     """Turn the per-barrier arguments into the per-site table the guard demands."""
     reach: dict[str, dict] = {}
     basis: dict[tuple[str, Site], str] = {}
-    for mech, by_barrier in BY_BARRIER.items():
+    for mech, by_barrier in BY_BARRIER.items():   # BY_CUTTING_IT_OUT is per operation
         declared: dict[Site, bool] = {}
         for r in _sites.SITE_ROWS:
             if r.barrier not in by_barrier:
@@ -263,9 +305,26 @@ def expand() -> tuple[dict, dict]:
 REACH, REACH_BASIS = expand()
 
 
-def reaches(mechanism: str, site: Site) -> bool:
+def reaches(mechanism: str, site: Site, agent: str | None = None) -> bool:
+    """Whether this mechanism gets to this site, and for a knife, which operation it is.
+
+    BY_CUTTING_IT_OUT has no territory of its own: an operation reaches what that operation
+    opens, so the agent has to be named. Asking without one is refused rather than granted,
+    because a silent default here is how an amputation came to reach the brain.
+    """
     if mechanism not in REACH:
         raise UnknownName(f"{mechanism!r} is not a delivery mechanism on this line")
+    if mechanism == BY_CUTTING_IT_OUT:
+        if agent is None:
+            raise UnknownName(
+                "an operation reaches the territory it opens, so name the operation: "
+                f"one of {tuple(SURGICAL_TERRITORY)}")
+        if agent not in SURGICAL_TERRITORY:
+            raise UnknownName(f"{agent!r} has no recorded surgical territory")
+        row = next(r for r in _sites.SITE_ROWS if r.site is site)
+        if row.mark in (_sites.NOT_APPLICABLE, _sites.OUT_OF_SCOPE):
+            return False
+        return row.group in SURGICAL_TERRITORY[agent]
     return REACH[mechanism][site]
 
 

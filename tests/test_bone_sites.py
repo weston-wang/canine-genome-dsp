@@ -174,7 +174,9 @@ def test_reach_values_must_be_true_or_false():
 
 def test_the_two_ways_of_treating_the_limb_leave_different_rows():
     h = st.headline()
-    assert h["rows_that_exist_only_if_the_limb_is_kept"] == ("KEPT_LIMB",)
+    # Five rows are inside the limb and leave with it; see sites.WHAT_LEAVES_WITH_THE_LIMB.
+    assert h["rows_that_exist_only_if_the_limb_is_kept"] == (
+        "PRIMARY", "PRIMARY_SOFT_TISSUE", "SAME_BONE_CAVITY", "ACROSS_THE_JOINT", "KEPT_LIMB")
     assert h["rows_that_exist_only_if_the_limb_is_amputated"] == ("AMPUTATION_BED",)
     assert st.row(Site.AMPUTATION_BED).mark == st.NOT_SHOWN_OCCUPIED
     assert Site.KEPT_LIMB in st.occupied_sites()

@@ -240,16 +240,38 @@ def test_a_new_kill_without_a_harm_breaks_the_suite(monkeypatch):
 def test_a_zero_event_count_is_charged_as_a_bound_not_as_zero():
     rows = ha.every_agent_with_a_kill_carries_a_harm()["zero_event_rows"]
     assert rows
-    agent, dogs, bound = rows[0]
-    assert dogs > 0 and bound == pytest.approx(3.0 / dogs)
-    assert bound > 0.15
-    row = next(h for h in ha.HARMS if h.agent == agent and h.rate == 0.0)
-    assert "never to be read as a zero risk" in row.note
+    # Every zero-event row, not only the first: each must carry the rule-of-three bound and a
+    # note that forbids reading it as a zero. The bound scales with the cohort, so 14 dogs gives
+    # 21.4%, 20 gives 15.0%, 25 gives 12.0% and 6 gives 50.0%.
+    assert len(rows) >= 4
+    for agent, dogs, bound in rows:
+        assert dogs > 0 and bound == pytest.approx(3.0 / dogs)
+        assert 0.10 < bound <= 0.60
+        row = next(h for h in ha.HARMS if h.agent == agent and h.rate == 0.0)
+        assert "bound" in row.note.lower() or "not as a zero" in row.note.lower()
+        assert "zero" in row.note.lower()
 
 
 def test_a_harm_that_names_no_organ_stays_out_of_the_organ_ledger():
     assert len(ha.NAMES_NO_ORGAN) >= 1
     entry = ha.NAMES_NO_ORGAN[0]
-    assert entry["agent"] not in {h.agent for h in ha.HARMS}
+    # The agent may carry an organ-named row from the same paper; what must stay out of the
+    # ledger is this FIGURE, the withdrawal count, which names no organ.
+    assert not any(h.agent == entry["agent"] and abs(h.rate - 8.0 / 63.0) < 1e-9
+                   for h in ha.HARMS)
     assert "DEATHS" in entry["why_it_is_not_in_the_ledger"]
     assert "PMID" in entry["source"]
+
+
+def test_no_agent_is_declared_uncharged_once_its_own_paper_has_been_re_read():
+    for agent in ha.CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER:
+        assert agent not in ha.KNOWN_UNCHARGED
+        assert agent not in ha.WHY_EACH_IS_STILL_UNCHARGED
+        assert any(h.agent == agent for h in ha.HARMS), agent
+
+
+def test_the_re_reading_raised_the_charged_count():
+    out = ha.every_agent_with_a_kill_carries_a_harm()
+    assert out["clean"]
+    assert out["of_those_with_a_harm_entry"] >= 11
+    assert len(ha.CHARGED_AFTER_RE_READING_THE_KILL_S_OWN_PAPER) == 5

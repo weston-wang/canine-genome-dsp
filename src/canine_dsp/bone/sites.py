@@ -184,6 +184,19 @@ EXISTS_IF_AMPUTATED = "only if the limb is amputated"
 EXISTS_IF_LIMB_KEPT = "only if the limb is kept"
 EXISTENCE = (EXISTS_ALWAYS, EXISTS_IF_AMPUTATED, EXISTS_IF_LIMB_KEPT)
 
+WHAT_LEAVES_WITH_THE_LIMB = (
+    "FIVE SITES ARE IN THE LIMB, and under an amputation they leave with it. They were all "
+    "marked as existing always, which is true at diagnosis and false after the operation, and a "
+    "site table is about where disease can be AFTER treatment: the clearance arithmetic on this "
+    "line already starts from what is left once the limb is off. Scored with them present, the "
+    "standard-care programme had 200 open cells, of which 75 were the primary, the soft tissue "
+    "beside it and the joint it had crossed -- cells reported open in a dog whose tumour-bearing "
+    "bone is in a bucket. The guard that refuses this (closure.the_site_exists_under) was built "
+    "and tested before any scoring and still passed, because it reads a field that said ALWAYS. "
+    "A guard is only as good as the declaration it reads, which is the same defect in a new "
+    "place: the machinery was right and the data behind it was not."
+)
+
 
 @dataclass(frozen=True)
 class SiteRow:
@@ -213,7 +226,7 @@ SITE_ROWS: tuple[SiteRow, ...] = (
         "Silver 2023, PMID 37592810, doi 10.1111/vco.12927 (necropsy of 83 dogs from two "
         "multi-centre trials).",
         "pain, then a break through the weakened bone. Removing it does not by itself prolong "
-        "life: see the structural facts in bone.escapes."),
+        "life: see the structural facts in bone.escapes.", EXISTS_IF_LIMB_KEPT),
     SiteRow(
         Site.PRIMARY_SOFT_TISSUE, "the limb", "open blood supply", NOT_YET_SCORED, SECONDARY,
         "a usual feature on X-ray (new bone and swelling pushing into the soft tissue beside the "
@@ -221,21 +234,22 @@ SITE_ROWS: tuple[SiteRow, ...] = (
         "2025 consensus guideline, PMID 41059462, doi 10.3389/fvets.2025.1633593 (secondary); one "
         "dog, with tumours in several bones, whose X-rays showed new bone forming in the soft "
         "tissue beside the bone: Aguado 2014, PMID 24993506, doi 10.1016/j.morpho.2014.05.002.",
-        "pain and swelling; it is the tissue a limb-sparing operation has to cut around."),
+        "pain and swelling; it is the tissue a limb-sparing operation has to cut around.",
+        EXISTS_IF_LIMB_KEPT),
     SiteRow(
         Site.SAME_BONE_CAVITY, "the limb", "marrow", NOT_YET_SCORED, MEASURED,
         "imaging read the tumour as shorter than it was in some limbs: X-ray underestimated "
         "the length substantially in 1 limb and slightly in another, and CT in 1.",
         "Davis 2002, PMID 11990963, doi 10.2460/javma.2002.220.1171.",
         "tumour left in the bone when the limb is kept; the authors tie underestimated length to "
-        "incomplete removal and regrowth."),
+        "incomplete removal and regrowth.", EXISTS_IF_LIMB_KEPT),
     SiteRow(
         Site.ACROSS_THE_JOINT, "the limb", "mineral", NOT_YET_SCORED, SECONDARY,
         "the one stated exception to the rule that this tumour does not cross joints: from the "
         "head of the thigh bone into the hip socket. No count read.",
         "2025 consensus guideline, PMID 41059462, doi 10.3389/fvets.2025.1633593 (secondary).",
         "tumour left in the pelvis after a standard amputation; the guideline calls for part of "
-        "the pelvis to be removed when this is present."),
+        "the pelvis to be removed when this is present.", EXISTS_IF_LIMB_KEPT),
     SiteRow(
         Site.AMPUTATION_BED, "the limb", "surgical or radiation field", NOT_SHOWN_OCCUPIED,
         NO_GRADE,
