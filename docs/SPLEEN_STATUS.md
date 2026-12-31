@@ -5645,3 +5645,15 @@ toxicity ranking). `hsa_marrow_graft`.
   marrow budget. Named risk: this tumour is blood-borne and the graft is collected from blood.
 - **What would change it:** a conditioning agent worth 3 to 6 logs in this tumour when given once.
   The graft half is in hand; that half is not. High-dose alkylator carried as a class prior of 0-3 logs.
+
+### Which question the programme chooser answers (2026-12-31)
+
+This line has two choosers. The schedule came from a search ranked on the share reaching zero, so it was
+already chosen on a clearing objective. The dose solver maximises margin and has the lymph node line's
+defect twice: offered a one-off, time-buying agent it gives it a dose of zero (margin 1.0493 with and
+without), and it credits nothing past 540 days, so its margin is identical at 78 and 120 weeks.
+Re-running the schedule choice on "the slowest tumour that still clears in every dog", for the fixed
+patient, inside the toxicity gate: **macrophage activator 104 weeks, brake 2 years**. Every dog then
+clears above a doubling time of about 17.8 days (12.7 at the stored 72 weeks). 112 weeks fails the gate
+on inflammation. **Not wired in:** 72 weeks was an evidence cap, 104 is a longer extrapolation of the
+agent the verdict rests on, and changing it moves every stored figure. `hsa_objective`.
