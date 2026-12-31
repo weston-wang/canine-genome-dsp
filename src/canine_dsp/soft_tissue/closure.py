@@ -58,6 +58,23 @@ THRESHOLD_WHY = (
     "so 0.038 is the tightest figure the evidence can call closed. Anything stricter would call the "
     "measured closed case open")
 THRESHOLD_SENSITIVITY = (0.02, 0.05, 0.10)
+HOW_LONG_THE_CLOSED_CASE_WAS_WATCHED = (
+    "The threshold rests on 0 of 49 dogs, and the half that records its follow-up records 24 months "
+    "(0 of 19, 30 mm of lateral margin and one fascial plane). A zero at two years is not a "
+    "demonstration of clearance at ten, and this is the one place where a closure here could mean "
+    "'not yet come back' rather than 'gone'. Two measured things bound it. In this disease local "
+    "failure is an EARLY event: every one of the 55 contemporary control dogs with an incompletely "
+    "resected tumour recurred, at a median of 211 days, so 24 months is about three and a half "
+    "median times to failure and covers most of the hazard rather than the start of it. And this "
+    "line does not claim ten years in the first place: the curve is read to 1825 days and 3650 is "
+    "deliberately not among the points, because a dog of this age has a life expectancy of 3.28 "
+    "years, so a ten-year claim would be about a dog that is not there to have it. What this line "
+    "reports is a probability of residual disease measured by recurrence over years of follow-up, "
+    "not a remission read off an image, which is the failure mode this caveat is usually about: "
+    "`calibration_audit` confirms no element takes its depth from a response rate, and "
+    "`readout_audit` classifies all of them."
+)
+
 
 THETA_RANGE = (0.0, 1.0)
 THETA_COEFFICIENTS = 1
@@ -741,6 +758,125 @@ EFFECT_BASIS = {
 # evidence about a mechanism, but it may not carry an element's effect.
 RESPONSE_WORDS = ("response", "responded", "partial remission", "complete remission", "shrank",
                   "shrinkage", "regression")
+
+
+# What KIND of number each element's effect is read from. This is a separate axis from the basis
+# (how many arms) and from the site (where it was read): it is what the trial counted.
+PROPORTION_RECURRED = "a PROPORTION that recurred or still held tumour"
+PROPORTION_SPREAD = "a PROPORTION free of metastasis"
+TIME_RATIO = "a TIME RATIO: failure came later, not less often"
+HAZARD_RATIO = "a HAZARD RATIO over a disease-free endpoint"
+SURVIVAL_SHARE = "a SHARE ALIVE at a fixed time"
+NO_MEASURED_READOUT = "no readout of this endpoint exists; carried at no effect"
+
+READOUT = {
+    "planned_wide_excision": PROPORTION_RECURRED,
+    "compartmental_excision": PROPORTION_RECURRED,
+    "marginal_excision": PROPORTION_RECURRED,
+    "scar_reexcision": PROPORTION_RECURRED,
+    "limb_removal": PROPORTION_RECURRED,
+    "root_resection_with_laminectomy": PROPORTION_RECURRED,
+    "intra_operative_bed_reading": PROPORTION_RECURRED,
+    "definitive_radiation": PROPORTION_RECURRED,
+    "hypofractionated_radiation": PROPORTION_RECURRED,
+    "heat_with_radiation": PROPORTION_RECURRED,
+    "electrochemotherapy": PROPORTION_RECURRED,
+    "platinum_beads": PROPORTION_RECURRED,
+    "light_heat_and_local_drug": PROPORTION_RECURRED,
+    "metronomic_oral_chemotherapy": TIME_RATIO,
+    "anthracycline": PROPORTION_SPREAD,
+    "macrophage_activator": PROPORTION_SPREAD,
+    "killer_cell_transfer": PROPORTION_SPREAD,
+    "checkpoint_antibody": HAZARD_RATIO,
+    "tumour_vessel_vaccine": SURVIVAL_SHARE,
+}
+WEAK_READOUTS = (TIME_RATIO, NO_MEASURED_READOUT)
+READOUT_WHY = (
+    "A delay is the weakest readout a closure can rest on. Converting a published survival or "
+    "progression TIME into a reduction in how OFTEN failure happens needs an assumption about the "
+    "hazard's shape that no trial supplies, and a slowed tumour is still a growing one. This line "
+    "cannot state that as strongly as a line whose quantity is a rate against a growth bar, because "
+    "here the quantity is a probability and a time ratio can in principle map onto any ratio of "
+    "probabilities. What CAN be stated, and is tested, is that no closure in this line rests on one: "
+    "the single time-ratio element is the daily tablets, and removing them leaves all nine local "
+    "closures standing. Their spread readout is the other half of the point, and it is "
+    "NO_MEASURED_READOUT rather than a weak one: no canine paper measures a spread endpoint for that "
+    "drug, so it is carried at no effect on spread, which runs against the programme."
+)
+
+
+# Each measured endpoint, paired with the element set it was measured in. A calibration test that
+# compares a prediction with a figure from a DIFFERENT arm can pass on a coincidence, so the pairing
+# is declared here and `calibration_arms` raises on a set it does not recognise.
+CALIBRATION_ARMS: dict[tuple[str, ...], str] = {
+    ("marginal_excision",): "recurrence_marginal_grade{grade}",
+    ("marginal_excision", "definitive_radiation"): "residual_after_operation_and_definitive_radiation",
+    ("planned_wide_excision",): "residual_planned_wide_or_complete",
+    ("compartmental_excision",): "residual_after_compartmental_resection",
+    ("root_resection_with_laminectomy",): "residual_after_root_resection",
+}
+CALIBRATION_ARMS_WHY = (
+    "A calibration check is only a check while the arm matches. Comparing a planned wide excision's "
+    "prediction with a marginal excision's measured rate compares two operations, and the first run "
+    "of this test did exactly that and read as a four-fold failure. The inverse is worse: two "
+    "unrelated quantities that happen to agree make a broken model look calibrated. So the pairing "
+    "is declared, and asking for an arm that is not in this table RAISES rather than returning a "
+    "figure that might coincide."
+)
+
+
+class UnknownCalibrationArm(KeyError):
+    """A prediction was compared with a figure that was not measured in that arm."""
+
+
+def calibration_arm(elements: tuple[str, ...], grade: str) -> str:
+    """The figure this element set was measured in. Raises rather than guessing."""
+    key = tuple(sorted(elements))
+    for arm, figure_name in CALIBRATION_ARMS.items():
+        if tuple(sorted(arm)) == key:
+            return figure_name.format(grade=GRADE_STRATA.index(grade) + 1)
+    raise UnknownCalibrationArm(
+        f"no measured arm is declared for {sorted(elements)}; a calibration check against any "
+        f"figure would be comparing a prediction with something measured in a different arm")
+
+
+def readout_audit() -> dict[str, object]:
+    """What each element's effect is read from, and which closures rest on a weak readout."""
+    from . import agents as _ag
+    missing = [k for k in _ag.AGENT_ORDER if k not in READOUT]
+    if missing:
+        raise ValueError(f"these elements carry an effect with no readout type: {missing}")
+    weak = [k for k, v in READOUT.items() if v in WEAK_READOUTS]
+    counts: dict[str, int] = {}
+    for v in READOUT.values():
+        counts[v] = counts.get(v, 0) + 1
+    return {
+        "by_readout": counts,
+        "weak_readouts": weak,
+        "why": READOUT_WHY,
+        "spread_carried_at_no_effect": ["metronomic_oral_chemotherapy"],
+    }
+
+
+def closures_without_a_weak_readout(prog: "Programme", n: int = 4000) -> dict[str, object]:
+    """Every state's local verdict with the time-ratio element removed."""
+    import dataclasses as _dc
+    weak = tuple(k for k in prog.elements if READOUT.get(k) in WEAK_READOUTS)
+    stripped = _dc.replace(prog, elements=tuple(e for e in prog.elements if e not in weak))
+    out, kept, lost = {}, 0, 0
+    for state in ALL_STATES:
+        rng = np.random.default_rng(1301)
+        theta = rng.uniform(*THETA_RANGE, n)
+        full = float(np.median(local_failure(prog, state, np.random.default_rng(1301), n, theta)))
+        bare = float(np.median(local_failure(stripped, state, np.random.default_rng(1301), n, theta)))
+        closed_full, closed_bare = full <= THRESHOLD, bare <= THRESHOLD
+        if closed_full:
+            kept += int(closed_bare)
+            lost += int(not closed_bare)
+        out[state.label()] = {"with": full, "without": bare,
+                              "closed_with": closed_full, "closed_without": closed_bare}
+    return {"removed": list(weak), "by_state": out,
+            "closures_that_survive": kept, "closures_that_depend_on_it": lost}
 
 
 def calibration_audit() -> dict[str, object]:

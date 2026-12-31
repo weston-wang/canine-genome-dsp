@@ -685,3 +685,75 @@ two-fold understatement. It understated STANDARD CARE rather than the programme,
 nothing, and it is corrected anyway. The recommended programme is still ahead of standard care at
 every point of the curve, worst margin 0.019 at thirty days. Tests pin every anchor, so a future
 change that stops reproducing a measured endpoint fails the suite.
+
+---
+
+## 2026-12-31, later. Six more checks: two guards that were never called, and the follow-up behind the threshold
+
+**10. A GUARD WRITTEN, TESTED, AND CALLED FROM NOWHERE.** `evidence.consume()` raises when a figure
+measured in one entity is asked to stand for another, which is the guard against one tissue type's
+number carrying a group-wide claim. It was called in two tests that prove it bites and in no
+production path, so the `entity` field was read by nothing that scores anything. Run over the whole
+catalogue by the new `evidence.entities_are_consumed()` it caught two things at once. The checkpoint
+antibody's human hazard ratio stated its direction while keeping the source's entity, so it would
+have raised; it is now converted so the entity IS the group, which is the form the guard expects. And
+`root_resection_with_laminectomy` carries a figure from OUTSIDE the group graded MEASURED with no
+direction, which would be wrong anywhere else: it is legitimate only because that element reaches
+only the two nerve rows, where that entity is the subject, and nothing in the code tied those two
+facts together until it was written into `SITE_SCOPED_EFFECT`. The audit now runs in the suite, so
+the check does not depend on a call site remembering.
+
+**11. NO AGENT IS EXEMPTED FROM EVERY ESCAPE THAT DISABLES ITS MECHANISM.** `counters` exists so that
+an element whose whole mechanism reverses a route is not deleted by it, and the danger is that the
+same field exempts an element from the one thing that really does switch it off. Three of the eight
+exemptions touch the element's own dependency: the bed reading against field seeding, the heat
+against radioresistance, and the checkpoint antibody against T-cell suppression. Each survives for
+the same reason, that the route attacks the element's LIMITATION rather than its mechanism, or one
+half of a two-part dependency whose other half has a route of its own: the antibody is still deleted
+by loss of antigen presentation, the heat by a geographic miss, the bed reading by nerve tracking and
+by a skip deposit. That is prose, so what `agents.counters_audit()` checks is the mechanical
+consequence: after every exemption at least one route must still be able to delete the element. A
+test breaks an element to prove the guard raises.
+
+**12. THE CALIBRATION ARM IS NOW LOOKED UP, NOT CHOSEN.** A calibration check is a check only while
+the arm matches, and the inverse of the error made here earlier is worse: two unrelated quantities
+that happen to agree make a broken model look calibrated. `closure.calibration_arm()` declares which
+figure each element set was measured in and RAISES on a set it does not recognise, so a future anchor
+cannot pass by coincidence.
+
+**13. WHAT EACH EFFECT IS READ FROM, AND WHETHER A CLOSURE RESTS ON A DELAY.** A time ratio says
+failure came later, not less often, and converting one into a reduction in how often failure happens
+needs an assumption about the hazard that no trial supplies. `closure.readout_audit()` records the
+readout of all 19 elements: thirteen are a proportion that recurred, three a proportion free of
+metastasis, one a hazard ratio, one a share alive, and ONE a time ratio, the daily tablets. Removing
+them leaves all nine local closures standing, so no verdict here rests on a delay; that is asserted,
+not observed once. Their spread effect is the other half of the point and is carried at NO effect,
+because no canine paper measures a spread endpoint for that drug.
+
+**14. NO ZERO STANDS IN FOR AN ESTIMATE THAT COULD NOT BE MADE.** Five endpoints have an observed
+zero numerator and every one of them comes out of the Jeffreys posterior above zero: 0.016, 0.025,
+0.010, 0.125 and 0.046. No figure in the package is pinned at exactly zero, and this line never fits
+a curve to recover a cure fraction, so there is no failed fit for a zero to stand in for. A test
+asserts both.
+
+**15. HOW LONG THE CLOSED CASE WAS WATCHED, which had never been stated.** The threshold rests on 0
+of 49 dogs and the half that records its follow-up records 24 months. A zero at two years is not a
+demonstration of clearance at ten, and this is the one place where a closure here could mean "not yet
+come back" rather than "gone". Two measured things bound it, both already in the record and not put
+together until now. Local failure in this disease is EARLY: all 55 contemporary control dogs with an
+incompletely resected tumour recurred at a median of 211 days, so 24 months is about three and a half
+median times to failure and covers most of the hazard rather than its beginning. And this line never
+claimed ten years: the curve is read to 1825 days and 3650 is deliberately not among the points,
+because a dog of this age has a life expectancy of 3.28 years. The failure mode this caveat usually
+describes, a remission read off an image standing in for clearance, is absent here and checked twice:
+no element takes its depth from a response rate, and every readout is classified.
+
+A note on what was NOT done, with the reason. A log-kill calculation against the burden at
+presentation was considered and not built. It is the right instrument for a line whose quantity is a
+kill rate against a growth rate, where a closed route means the treatment wins only while it is being
+given. Here the quantity IS a measured recurrence proportion over years of follow-up, so the question
+"what remains when the course stops" has an empirical answer in this disease rather than a modelled
+one, and replacing it with a modelled log kill would trade a measurement for an assumption about
+burden, doubling time and fractional kill that no series here supplies. What that instrument is
+really guarding against is a remission readout standing in for clearance, and item 15 above answers
+that directly, with the follow-up stated.

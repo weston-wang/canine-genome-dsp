@@ -534,7 +534,10 @@ def test_the_model_reproduces_every_measured_endpoint_it_is_anchored_to():
         return float(np.median(cl.local_failure(prog, state, np.random.default_rng(99), n, theta)))
 
     for grade, index in (("I", "1"), ("II", "2"), ("III", "3")):
-        measured = ev.figure(f"recurrence_marginal_grade{index}").observed()
+        # The arm is looked up, not chosen: asking for an undeclared one raises, so this check
+        # cannot pass by comparing a prediction with a figure from a different arm.
+        measured = ev.figure(cl.calibration_arm(("marginal_excision",), grade)).observed()
+        assert measured == ev.figure(f"recurrence_marginal_grade{index}").observed()
         assert run(("marginal_excision",), grade) == pytest.approx(measured, abs=0.03), grade
         spread_fig = ev.figure(f"spread_ever_grade{index}")
         state = cl.State(grade, cl.INTACT, cl.ROOM_FOR_A_MARGIN)
@@ -543,7 +546,8 @@ def test_the_model_reproduces_every_measured_endpoint_it_is_anchored_to():
                                                     np.random.default_rng(99), 3000, theta)))
         assert spread == pytest.approx(spread_fig.observed(), abs=0.03), grade
 
-    pooled = ev.figure("residual_after_operation_and_definitive_radiation").observed()
+    pooled = ev.figure(cl.calibration_arm(
+        ("marginal_excision", "definitive_radiation"), "I")).observed()
     assert run(("marginal_excision", "definitive_radiation"), "I") == pytest.approx(pooled, abs=0.03)
     assert run(("planned_wide_excision",), "I") < 0.02
 
@@ -561,3 +565,79 @@ def test_a_marginal_excision_where_no_width_was_available_reads_the_cut_through_
         "understated it two-fold, and it understated STANDARD CARE, which flatters nothing but "
         "still has to be right")
     assert narrow == pytest.approx(ev.figure("residual_cut_through_alone").observed(), abs=0.05)
+
+
+def test_every_element_records_what_its_effect_is_read_from():
+    audit = cl.readout_audit()
+    assert audit["weak_readouts"] == ["metronomic_oral_chemotherapy"]
+    assert sum(audit["by_readout"].values()) == len(ag.AGENT_ORDER)
+
+
+def test_no_closure_rests_on_a_delay():
+    """A time ratio says failure came later, not less often. No verdict here may depend on one."""
+    result = cl.closures_without_a_weak_readout(rp.RECOMMENDED, n=2500)
+    assert result["removed"] == ["metronomic_oral_chemotherapy"]
+    assert result["closures_that_depend_on_it"] == 0, (
+        f"a closure resting on a delay would have to be reported as such: {result['by_state']}")
+    assert result["closures_that_survive"] == 9
+
+
+def test_no_observed_zero_is_carried_as_a_zero():
+    """A zero numerator is a bound, not an answer, and this line never fits a curve to get one."""
+    zeros = [f for f in ev.FIGURES.values() if f.k == 0]
+    assert zeros, "the check is only meaningful while some endpoint is an observed zero"
+    for fig in zeros:
+        assert fig.central() > 0.0, fig.name
+        assert fig.n is not None and fig.n > 0, fig.name
+    assert not [f for f in ev.FIGURES.values() if f.value == 0.0], (
+        "a figure pinned at exactly zero would be an estimate that could not be made, wearing the "
+        "clothes of a measurement")
+
+
+def test_no_element_is_exempted_from_every_route_that_disables_it():
+    """A route closed by an agent whose mechanism the escape itself removes."""
+    audit = ag.counters_audit()
+    for key, record in audit["by_element"].items():
+        if record["exemptions_that_touch_its_own_dependency"]:
+            assert record["routes_that_can_still_delete_it"], key
+    assert set(audit["by_element"]) >= {"checkpoint_antibody", "heat_with_radiation"}
+
+
+def test_the_exemption_guard_raises_when_an_element_is_fully_exempted():
+    every = tuple((r.name, "pretending this is justified")
+                  for r in rt.ROUTE_ORDER
+                  if any(d in ag.AGENTS["checkpoint_antibody"].depends_on
+                         for d in rt.ROUTES[r].defeats))
+    broken = dataclasses.replace(ag.AGENTS["checkpoint_antibody"], counters=every)
+    saved = ag.AGENTS["checkpoint_antibody"]
+    ag.AGENTS["checkpoint_antibody"] = broken
+    try:
+        with pytest.raises(ValueError):
+            ag.counters_audit()
+    finally:
+        ag.AGENTS["checkpoint_antibody"] = saved
+
+
+def test_the_entity_guard_runs_over_the_whole_catalogue():
+    """consume() was written, tested, and called from nowhere in the scoring path."""
+    result = ev.entities_are_consumed()
+    assert result["site_scoped"] == ["root_resection_with_laminectomy"]
+    assert "called from nowhere" in result["reading"]
+
+
+def test_a_calibration_check_against_an_undeclared_arm_raises():
+    """Two unrelated quantities that happen to agree make a broken model look calibrated."""
+    with pytest.raises(cl.UnknownCalibrationArm):
+        cl.calibration_arm(("planned_wide_excision", "definitive_radiation", "anthracycline"), "II")
+    assert cl.calibration_arm(("planned_wide_excision",), "III") == "residual_planned_wide_or_complete"
+    assert "four-fold failure" in cl.CALIBRATION_ARMS_WHY
+
+
+def test_the_closed_case_states_how_long_it_was_watched():
+    """A zero recurrence count is only as strong as the follow-up behind it."""
+    why = cl.HOW_LONG_THE_CLOSED_CASE_WAS_WATCHED
+    assert "24 months" in why and "211 days" in why
+    assert "1825" in why, "the horizon this line actually reports has to be in the same sentence"
+    anchor = ev.figure(cl.THRESHOLD_ANCHOR)
+    assert anchor.k == 0 and anchor.n == 49
+    assert "24 months" in ev.figure("recurrence_planned_wide_excision").note

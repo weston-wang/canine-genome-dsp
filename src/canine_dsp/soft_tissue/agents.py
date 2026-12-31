@@ -674,6 +674,46 @@ EFFECTORS = {
 }
 
 
+def counters_audit() -> dict[str, object]:
+    """No element may be exempted from EVERY route that defeats its mechanism.
+
+    The fault this guards against: a route closed by an agent whose mechanism the escape itself
+    disables. `counters` exists because an element whose whole mechanism REVERSES a route should not
+    be deleted by it, and the danger is that the same field quietly exempts an element from the one
+    thing that really does switch it off. The distinction that makes each exemption here legitimate
+    is that the route attacks the element's LIMITATION rather than its mechanism, or attacks one half
+    of a two-part dependency whose other half has a route of its own. That is prose; what is checked
+    is the consequence of it, which is mechanical: after every exemption, at least one route must
+    still be able to delete the element.
+    """
+    from . import routes as _rt
+    report: dict[str, object] = {}
+    for key, agent in AGENTS.items():
+        if not agent.counters:
+            continue
+        against = [r.name for r in _rt.ROUTE_ORDER
+                   if any(d in agent.depends_on for d in _rt.ROUTES[r].defeats)]
+        exempt = [name for name, _ in agent.counters]
+        remaining = [r for r in against if r not in exempt]
+        clashing = [name for name in exempt if name in against]
+        if clashing and not remaining:
+            raise ValueError(
+                f"{key} is exempted from every route that defeats its mechanism ({exempt}); an "
+                "escape that removes what the agent acts through cannot be countered by that agent")
+        report[key] = {
+            "exempted_from": exempt,
+            "routes_that_defeat_its_mechanism": against,
+            "exemptions_that_touch_its_own_dependency": clashing,
+            "routes_that_can_still_delete_it": remaining,
+        }
+    return {"by_element": report,
+            "reading": ("an exemption that touches the element's own dependency is allowed only "
+                        "while another route can still delete it. Where the two coincide the "
+                        "element would be closing a route defined by the loss of the very thing it "
+                        "acts through, which is sound on citation, number and toxicity and wrong "
+                        "only in the pairing")}
+
+
 def effector_audit() -> dict[str, object]:
     """For each killing mechanism: which routes defeat it, and which elements carry it.
 

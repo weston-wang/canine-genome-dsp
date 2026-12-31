@@ -386,6 +386,58 @@ class Figure:
         return src.cite() if src else self.source
 
 
+# An element may carry a figure from outside the group when it only ever acts at rows where that
+# entity IS the subject. That has to be declared, because nothing about a figure says where the
+# element using it reaches, and a reach string is not an argument about evidence.
+SITE_SCOPED_EFFECT = {
+    "root_resection_with_laminectomy": (
+        NERVE_TRUNK,
+        "it reaches only the two nerve rows, and at the plexus and the vertebral canal the "
+        "nerve-sheath tumour of the trunk IS the subject, so its figure is not standing for the "
+        "group. Nothing in the code tied the two together until this was written down: the figure "
+        "is graded MEASURED with no direction, which would have been wrong anywhere else, and "
+        "consume() would have raised on it the first time it was called for the group"),
+}
+
+
+def entities_are_consumed() -> dict[str, object]:
+    """Every element's effect figure, checked as consume() would check it, across the catalogue.
+
+    A guard that is only called in its own test is not a guard. This runs the same check over every
+    element in the catalogue, so a figure cannot stand for the group by nobody asking.
+    """
+    from . import agents as _ag
+    out, declared, raised = {}, [], []
+    for key in _ag.AGENT_ORDER:
+        agent = _ag.AGENTS[key]
+        if not agent.effect:
+            continue
+        fig = figure(agent.effect)
+        if fig.entity == GROUP:
+            out[key] = "about the group"
+            continue
+        if key in SITE_SCOPED_EFFECT:
+            wanted, why = SITE_SCOPED_EFFECT[key]
+            if fig.entity != wanted:
+                raise FigureStandsForAnotherEntity(
+                    f"{key} is declared site-scoped to [{wanted}] but its figure is about "
+                    f"[{fig.entity}]")
+            declared.append(key)
+            out[key] = f"site-scoped: {why}"
+            continue
+        try:
+            consume(fig, GROUP)
+        except FigureStandsForAnotherEntity as exc:
+            raised.append(f"{key}: {exc}")
+    if raised:
+        raise FigureStandsForAnotherEntity("; ".join(raised))
+    return {"by_element": out, "site_scoped": declared,
+            "reading": ("consume() raises when a figure measured in one entity is asked to stand "
+                        "for another. It was written, tested that it bites when called, and called "
+                        "from nowhere in the scoring path. This function calls it over the whole "
+                        "catalogue, so the check runs whether or not a call site remembers")}
+
+
 def consume(fig: Figure, for_entity: str) -> Figure:
     """Return the figure if it may stand for `for_entity`; raise otherwise.
 
@@ -495,7 +547,7 @@ _FIGURE_LIST = [
             "because the series does not separate the serious ones"),
     # --- the compartment as the margin -----------------------------------------------------------
     _f("residual_after_compartmental_resection", "vanstee2017", 2, 16, grade=TRANSFER,
-       entity=NERVE_SHEATH_LIMB, direction=LOWER_BOUND, spread=(1.0, 3.0),
+       entity=GROUP, direction=LOWER_BOUND, spread=(1.0, 3.0),
        count_reconstructed=True,
        note="16 dogs, the whole compartment taken and the LIMB KEPT: margins came out non-infiltrated "
             "in the majority and median survival was 1303 days, 2227 with a clean margin against 487 "
@@ -572,7 +624,7 @@ _FIGURE_LIST = [
             "211/410 = 0.515, and because the treated median is a floor, 0.515 is a CEILING on the "
             "hazard ratio: the effect is at least this strong"),
     _f("checkpoint_disease_free_hazard_ratio_human", "mowery2024", value=0.61, lo=0.39, hi=0.96,
-       unit="hazard ratio", grade=TRANSFER, direction=LOWER_BOUND,
+       unit="hazard ratio", grade=TRANSFER, direction=LOWER_BOUND, entity=GROUP,
        note="grade 2-3 stage III undifferentiated and pleomorphic tumours of the limb, the same "
             "histology and stage as this line's grade III; 2-year disease-free survival 52% to 67%. "
             "TRANSFER from people to dogs, not a measurement in dogs: the direction is that 0.61 is "
