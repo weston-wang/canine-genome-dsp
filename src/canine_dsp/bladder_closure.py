@@ -436,7 +436,23 @@ def clears_the_burden(programme: dict[str, float], st: "State", days: dict[str, 
     clears_lo = sum(1 for v in removed.values() if v >= need_lo)
     clears_hi = sum(1 for v in removed.values() if v >= need_hi)
     best = max(removed.values(), default=0.0)
+    # THE ENDPOINT TABLE IS CONSULTED HERE, in the live path, and not reported beside it. A readout
+    # that cannot separate a dead cell from a resting one is admissible for HOLDING and never for
+    # CLEARING, so a clearing is credited only where some kill rests on a cytotoxic endpoint. On this
+    # catalogue none does, which is why a clearing count of zero is a RESULT OF CONSTRUCTION; the
+    # arithmetic also comes out at zero, and the two agreeing is what makes the claim safe rather
+    # than lucky. If a clonogenic or LC50 figure is ever added the gate lifts and the arithmetic
+    # decides on its own. Written this way because the table was first added as a reporter nothing
+    # read, which is a correction announced and not wired in.
+    endpoints = K.what_endpoint_each_kill_rests_on()
+    forbidden = not endpoints["any_kill_may_support_a_clearing_claim"]
+    arithmetic_lo, arithmetic_hi = clears_lo, clears_hi
+    if forbidden:
+        clears_lo = clears_hi = 0
     return {"logs_needed_low": round(burden["log10_low"], 2),
+            "clearing_is_forbidden_by_the_endpoint": forbidden,
+            "endpoints_in_use": endpoints["endpoints_in_use"],
+            "cells_the_arithmetic_alone_would_clear": (arithmetic_lo, arithmetic_hi),
             "logs_needed_high": round(burden["log10_high"], 2),
             "best_cell_logs_removed": round(best / math.log(10.0), 2),
             "cells": len(removed),
@@ -765,13 +781,25 @@ def does_the_kill_rest_on_a_viability_readout(st: "State | None" = None,
                        f"{out['as_reported']['kill_closed_without_the_arrest_term']} to "
                        f"{out['clinical_only']['kill_closed_without_the_arrest_term']} -- every cell "
                        "this programme closes on a kill alone rests on the dish reading"),
-        "what_does_not_move": ("the reported count stays "
-                               f"{out['clinical_only']['closed_with_the_arrest_term']} of 561 with "
-                               f"{out['clinical_only']['open_with_the_arrest_term']} open, because "
-                               "the arrest term lowers the bar to "
-                               f"{out['clinical_only']['growth_bar_with_arrest']}/day and the short "
-                               "course's own CLINICAL rate clears that bar without any help from "
-                               "the dish"),
+        # STATED AS A COMPARISON, NEVER AS AN ASSERTION OF STABILITY. This sentence used to say the
+        # reported count "stays" at the clinical-only reading, which was true while the arrest term
+        # was lowering the bar at every route -- including the two that defeat the arrest agent. Once
+        # that credit was taken away per route (B.25) the count DID move, and a hard-coded "stays"
+        # would have gone on reading as a finding. It is computed now.
+        "what_the_headline_does": (
+            (f"HOLDS: the reported count is "
+             f"{out['as_reported']['closed_with_the_arrest_term']} of 561 under both readings")
+            if (out["as_reported"]["closed_with_the_arrest_term"]
+                == out["clinical_only"]["closed_with_the_arrest_term"]) else
+            (f"MOVES: {out['as_reported']['closed_with_the_arrest_term']} of 561 with "
+             f"{out['as_reported']['open_with_the_arrest_term']} open as reported, against "
+             f"{out['clinical_only']['closed_with_the_arrest_term']} with "
+             f"{out['clinical_only']['open_with_the_arrest_term']} open on the clinical-only "
+             f"reading -- a difference of "
+             f"{out['as_reported']['closed_with_the_arrest_term'] - out['clinical_only']['closed_with_the_arrest_term']}"
+             f" cells. The arrest term no longer carries the whole difference, because the routes "
+             f"that defeat the arrest agent get no bar reduction (B.25), so at those cells the "
+             f"dish-derived radiation rate is what closes them and the clinical rate does not")),
         "where_it_does_bite": ("the clearance shares -- who_clears reads the same organoid spread "
                                "as a cut on the dog, so 'definitive clears the primary in 53.5% of "
                                "the measured range' is a VIABILITY-derived claim about killing "

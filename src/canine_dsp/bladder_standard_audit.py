@@ -43,11 +43,16 @@ _FAILING: dict[str, tuple[str, str, str]] = {
         "VIABILITY', read at three days, and both radiation agents derive their kill from it. The "
         "definitive course has NO response arm at all, so the dish is its only derivation, at "
         "0.0932/day against 0.0049/day from the short course's own clinical response counts -- the "
-        "dish route is 19.2x larger. Computed rather than argued, and the split is sharp: of the 73 "
-        "cells this programme closes on a KILL alone, 73 rest on the dish, and under a clinical-only "
-        "reading that count falls to ZERO. The reported 438 of 561 with 4 open does NOT move, because "
-        "the arrest term lowers the bar to 0.00116/day and the short course's clinical rate clears "
-        "that bar 4.2x over without any help from the dish. Where it bites is CLEARANCE: who_clears "
+        "dish route is 19.2x larger. Computed rather than argued, and the split is sharp: every cell "
+        "this programme closes on a KILL alone is closed by radiation, so under a clinical-only "
+        "reading that count falls to ZERO. THIS ENTRY ONCE SAID THE HEADLINE DOES NOT MOVE. That was "
+        "true only while the arrest term lowered the bar at every route, the two that defeat the "
+        "arrest agent included; with that credit taken away per route (B.25) the headline DOES move, "
+        "422 of 561 with 32 open as reported against 414 with 40 open on the clinical-only reading. "
+        "The figures here are not retyped from a past run: "
+        "closure.does_the_kill_rest_on_a_viability_readout recomputes all three readings and states "
+        "the comparison rather than asserting stability. Where it bites hardest is CLEARANCE: "
+        "who_clears "
         "reads the same organoid spread as a cut on the dog, so 'the definitive course clears the "
         "primary in 53.5% of the measured range' is a viability-derived claim about killing every "
         "last cell. That share is the thing graded as failing here, not the conjunction. What would "
@@ -216,8 +221,10 @@ _PASSING: dict[str, tuple[str, str]] = {
         "zero-event count in their own cohort. None of the six changes a verdict: four carry no kill "
         "at all, and the two that look like the catalogue's largest kills carry NEGATIVE increments "
         "against the screened comparator (-0.0122 and -0.0115 per day), floored at zero. Added at "
-        "full dose, singly and together, the conjunction stays 438 of 561 with 4 open and clearance "
-        "stays 0 of 442, under kills-add and winner-takes-all alike. The anchor OVER-charges, so it "
+        "full dose, singly and together, the conjunction and the clearance are both UNMOVED under "
+        "kills-add and winner-takes-all alike -- and that holds for a structural reason rather than "
+        "a tested-once one, since every one of the six contributes a kill of exactly zero at every "
+        "cell, which a test asserts. The anchor OVER-charges, so it "
         "cannot have inflated a closure; it can only keep an agent out, and here it keeps out no "
         "agent that would matter. toxicity.what_the_class_anchor_excludes reports the bound."),
     "ACCESS TO THE BRAIN": (
@@ -247,7 +254,9 @@ _PASSING: dict[str, tuple[str, str]] = {
         "of 149 days, which fits as 88% of the growth rate removed, and metronomic chlorambucil at "
         "52%. Read as a KILL it comes out negative and is floored at zero, because a kill is a "
         "difference from a comparator that shrinks. Carried as a fraction of growth removed, never "
-        "summed with a kill, it takes the verdict from 236 to 438 of 442 at winner-takes-all. It "
+        "summed with a kill, it lifts the winner-takes-all verdict substantially -- though SEE B.25, "
+        "which found a large part of that lift was the arrest credit being applied at the two routes "
+        "that DEFEAT the arrest agent, and took it back. It "
         "contributes nothing to clearance and cannot, by mechanism: multiplying a rate never drives "
         "it below zero. See B.12 and kinetics.arrest_not_kill."),
     "THE GROWTH RATE OF THIS TUMOUR": (
@@ -371,14 +380,41 @@ def wrongly_reported_as_gaps() -> dict:
 # The conditions. Rule 12: the verdict is a conjunction with a finite list of conditions, each with
 # a status -- never a probability.
 # ---------------------------------------------------------------------------------------------
+def _additivity_detail() -> dict:
+    from . import bladder_closure as C
+    from . import bladder_programme as P
+    return C.does_the_verdict_depend_on_the_kills_adding(P.REPORTED_PROGRAMME)
+
+
+def _additivity_status() -> str:
+    got = _additivity_detail()
+    return ("NOT MET: the verdict is reported at winner-takes-all and depends on partial addition"
+            if got["depends_on_addition"] else
+            "MET: the verdict holds even when only the strongest agent counts on each route")
+
+
+def _additivity_text() -> str:
+    got = _additivity_detail()
+    by = got["by_additivity"]
+    parts = ", ".join(f"{name} {v['closed']} closed and {v['open']} open" for name, v in by.items())
+    return (f"the reported programme, read three ways: {parts}. "
+            f"{got['cells_that_only_close_if_kills_add']} cells close only if the kills add, and "
+            f"the verdict is reported at {got['the_verdict_is_reported_at']}. The cells that turn on "
+            f"it are the signal-independent blood supply row, which closes on the permissive reading "
+            f"and is open at winner-takes-all; the sleeping-cell row is open under BOTH, so the "
+            f"additivity question does not reach it.")
+
+
 def conditions() -> dict:
     return {
         "C1. the kills add": {
-            "status": "MET at better than squared addition, NOT MET at winner-takes-all",
-            "detail": "with the whole catalogue given at once: 8 cells open if the kills add, 16 if "
-                      "they add in quadrature, 186 if only the strongest agent counts on each "
-                      "route. So the verdict depends on partial additivity, as the lymph-node line "
-                      "does and another line in this project does not.",
+            "status": _additivity_status(),
+            # COMPUTED by the function this entry names, as C2's detail already was. It used to be
+            # hand-typed -- "8 cells open if the kills add, 16 in quadrature, 186 at
+            # winner-takes-all" -- and those were the figures of a run several corrections ago. A
+            # stored number in an audit entry reads as a finding for exactly as long as nobody
+            # recomputes it, and no test can fail on prose.
+            "detail": _additivity_text(),
             "tested_by": "bladder_closure.does_the_verdict_depend_on_the_kills_adding"},
         "C2. a distant deposit takes up enough of an addressed radionuclide": {
             "status": "MET BY TRANSFER, and it is the condition the open route turns on",

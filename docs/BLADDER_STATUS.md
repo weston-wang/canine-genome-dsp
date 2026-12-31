@@ -1476,3 +1476,46 @@ starvation, whose dependency a resting cell still has. That is why this is now t
 **A note on the fix itself.** Moving the factor inside the loop put a 3,000-draw Monte Carlo in a
 561-iteration loop and took the suite from 11 seconds to over two minutes. The draws are now hoisted
 and memoised. Recorded because it is the kind of thing that gets left in.
+
+## B.26 A correction announced is not a correction wired in (2026-12-31)
+
+Three claims made earlier tonight were checked against the code rather than against the sentence that
+made them. **Two of the three were false**, and the method that found them is the one that matters:
+not a search through the text, but wiring the correction into the live path and watching what breaks.
+
+**1. "The forbidden-readout list is adopted as the default, by table, not as an alternative." FALSE
+as written.** `ENDPOINTS` and `what_endpoint_each_kill_rests_on()` existed, and **nothing outside
+their own module read either of them**. The table sat beside the verdict path. It is consulted in
+`clears_the_burden` now: a clearing is credited only where some kill rests on a cytotoxic endpoint,
+the arithmetic's own answer is returned beside the gate's as
+`cells_the_arithmetic_alone_would_clear`, and a test flips every endpoint to cytotoxic and asserts
+the gate responds. Honest residue: wiring it changed **no number**, because the arithmetic already
+gave zero — so the gate is in the live path and currently redundant with the arithmetic. That is
+worth stating plainly rather than presenting as a save.
+
+**2. "The headline does not move under a clinical-only radiation reading, because the arrest term
+clears the bar 4.2x over." NO LONGER TRUE, and B.25 is what broke it.** While the arrest term was
+lowering the bar at every route the claim held. With the credit removed from the two routes that
+defeat the arrest agent, those cells need a real kill, and the only agent with one is radiation on
+its dish-derived rate. Recomputed: **422 of 561 with 32 open as reported, against 414 with 40 open on
+the clinical-only reading** — a difference of eight cells. The function now **states the comparison**
+instead of asserting stability, because a hard-coded "stays" goes on reading as a finding after the
+thing it described has changed.
+
+**3. The audit's stored prose was pinned to old outputs, in four places.** No test can fail on prose.
+The radiation entry still said "of the 73 cells... 73 rest on the dish" and "does NOT move". C1 still
+quoted "8 cells open if the kills add, 16 in quadrature, 186 at winner-takes-all" — figures from
+before three separate corrections. Two more entries carried a bare "438 of 561" and "236 to 438 of
+442", one of them written two hours earlier in this same pass. **C1's detail and status are computed
+now**, by the very function the entry names as its test, which is how C2 was already built; the
+others are restated structurally so there is no count to go stale. And a standing guard asserts that
+the computed closed and open counts appear in the audit text and that five superseded counts do not.
+It found the fourth one on its first run.
+
+**The general rule taken from the same place, and it is worth more than the defect.** A model's
+ability to reproduce its own calibrating measurement is a **constraint on an input correction, not
+merely a check on it**. This line has such a target — the complete-remission calibration, which the
+model must reproduce at about 1.4 log10 because the smallest mass these trials measure is 0.04 cm3
+and 13 of 21 dogs on electrochemotherapy had one. Sweeps here should be bounded by what still
+reproduces that, rather than run to their stated ends. **Not yet applied**, and named as the next
+thing to do rather than claimed: the register's remaining sweeps have not been re-run against it.

@@ -1372,3 +1372,57 @@ def test_the_route_that_was_wrongly_declined_is_inert_for_a_structural_reason():
         assert closer in names, (
             f"A4 at {cell[1]} is closed by {closer!r}, which is on the axis A4 defeats -- the "
             f"inertness of this route rests on the programme not needing the COX inhibitor there")
+
+
+def test_no_audit_entry_quotes_a_headline_number_the_code_no_longer_returns():
+    """A CORRECTION REPORTED BUT NOT WIRED IN is invisible to a test, because prose cannot fail.
+
+    Two entries here carried figures from runs several corrections old -- one still said the
+    headline "does NOT move" after the arrest fix had made it move, and C1 still quoted 8/16/186
+    cells from before three separate corrections. Both are computed now. This guard is the cheap
+    standing version: the counts the code returns must appear in the audit text, and the superseded
+    ones must not appear as a bare count anywhere in it.
+    """
+    from canine_dsp import bladder_closure as C, bladder_programme as P, bladder_sites as SI
+    from canine_dsp import bladder_standard_audit as A
+    st = C.State(SI.Sex.MALE, True, True, False, True, True)
+    got = C.conjunction(P.REPORTED_PROGRAMME, st)
+    text = " ".join(
+        str(v) for v in list(A.failing().values()) + list(A.wrongly_reported_as_gaps().values())
+        + list(A.conditions().values()))
+    assert str(got["closed"]) in text, (
+        f"no audit entry carries the computed closed count {got['closed']}")
+    assert str(got["open"]) in text, f"no audit entry carries the computed open count {got['open']}"
+    # Counts this line has reported in the past and must no longer present as current.
+    for stale in ("344 of", "393 of", "431 of", "438 of 561", "450 of 561"):
+        assert stale not in text, (
+            f"an audit entry still quotes {stale!r}, which a correction has superseded -- a stored "
+            f"number reads as a finding for exactly as long as nobody recomputes it")
+
+
+def test_the_endpoint_table_is_in_the_clearance_path_and_the_gate_responds():
+    """Adopted as the DEFAULT means the verdict path reads it, not that it sits beside the path.
+
+    The table was first added as a reporter nothing outside its own module read, which is the same
+    defect in a different place. It is consulted in clears_the_burden now, and this checks the gate
+    responds to the table rather than merely agreeing with the arithmetic by luck.
+    """
+    from canine_dsp import (bladder_closure as C, bladder_kinetics as K, bladder_programme as P,
+                            bladder_sites as SI)
+    st = C.State(SI.Sex.MALE, True, True, False, True, True)
+    got = C.clears_the_burden(P.REPORTED_PROGRAMME, st, P.DEFAULT_DAYS)
+    assert got["clearing_is_forbidden_by_the_endpoint"] is True
+    assert "cells_the_arithmetic_alone_would_clear" in got, (
+        "the arithmetic must be reported beside the gate, or the two cannot be compared")
+    saved = dict(K.ENDPOINTS)
+    try:
+        for key in K.ENDPOINTS:
+            K.ENDPOINTS[key] = K.FOR_BOTH
+        lifted = C.clears_the_burden(P.REPORTED_PROGRAMME, st, P.DEFAULT_DAYS)
+    finally:
+        K.ENDPOINTS.clear()
+        K.ENDPOINTS.update(saved)
+    assert lifted["clearing_is_forbidden_by_the_endpoint"] is False, (
+        "the gate does not respond to the endpoint table, so the table is not in the live path")
+    assert C.clears_the_burden(P.REPORTED_PROGRAMME, st, P.DEFAULT_DAYS)[
+        "clearing_is_forbidden_by_the_endpoint"] is True, "the table was not restored"
