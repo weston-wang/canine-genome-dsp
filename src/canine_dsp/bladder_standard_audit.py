@@ -137,6 +137,19 @@ _PASSING: dict[str, tuple[str, str]] = {
         "survival calculation where it bites: a stent that kills nothing takes the three-year net "
         "from +0.177 to +0.236. Asking again whether it is a route re-opens a decision that has "
         "four written tests behind it."),
+    "THE HORIZON THE VERDICT IS READ AT": (
+        "DECLARED, and stated rather than used as a constraint",
+        "The owner's criterion is ten or more years and this line does not substitute a shorter "
+        "one. But the criterion has to be said out loud: the screened cohort's own entry rule is "
+        "dogs aged SIX OR MORE, and the predisposed breed's life expectancy at birth is 12.72 years "
+        "-- the LONGEST of any breed across 30,563 dogs in UK life tables, against 11.23 for all "
+        "breeds. So a ten-year durable response in this disease means a dog alive at SIXTEEN. For "
+        "most of these dogs the horizon is longer than the life they have left, which does not "
+        "excuse the eight-log clearance shortfall but does say what else stands between this dog "
+        "and ten more years. The quantity that would refine it is the breed's CONDITIONAL life "
+        "expectancy at the age of diagnosis, which the same life tables contain and this line has "
+        "not read out of them; until it does, the figure here is the at-birth one and is labelled "
+        "as such. Reported beside the verdict, never used to lower the bar."),
     "A METABOLIC DEPENDENCY": (
         "TRANSFERRED, and the highest-value item in the line now that it is assessed",
         "ASSESSED, and the proxy is what made it findable: not 'is this tumour dependent on "

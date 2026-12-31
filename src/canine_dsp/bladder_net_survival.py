@@ -232,7 +232,9 @@ def validate(n: int = 10_000) -> dict:
         raised = False
     if not raised:
         raise AssertionError("an undeclared episode must raise")
-    return {"comparator_median_days": COMPARATOR["median_days"],
+    bites = obstruction_is_where_it_bites(n=4_000)
+    return {
+        "a_stent_moves_the_three_year_net_by": bites.get("gain_at_three_years", bites),"comparator_median_days": COMPARATOR["median_days"],
             "weibull_shape_derived": round(SHAPE, 3),
             "comparator_alive": {t: round(comparator_alive(t), 3) for t in CURVE_POINTS},
             "cause_shares": {k: round(v, 3) for k, v in CAUSES["shares"].items()},

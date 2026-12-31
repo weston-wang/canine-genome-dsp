@@ -267,6 +267,9 @@ def score(programme: dict[str, float], cache: dict, q: float = C.WINNER_TAKES_AL
     # burden early detection leaves is gone before the course stops. A ten-year question is the
     # second one, and the two come apart as soon as a kill is bounded by the days it is given.
     clear = C.clears_the_burden(programme, st, days, cache=cache, q=q)
+    # And WHEN it stops closing: the last epoch is the span after the shortest agent has
+    # stopped, which is the one a ten-year question is decided in.
+    epochs = C.conjunction_over_time(programme, st, days, cache=cache, q=q)
     closed_share = table["closed"] / max(1, table["closed"] + table["open"])
     curve = N.survival_curve(local_control=min(0.95, closed_share),
                              systemic_control=min(0.95, closed_share * 0.8),
@@ -281,6 +284,9 @@ def score(programme: dict[str, float], cache: dict, q: float = C.WINNER_TAKES_AL
             "logs_needed": (clear["logs_needed_low"], clear["logs_needed_high"]),
             "clears_at_the_low_burden": clear["cells_that_clear_at_the_low_burden"],
             "clears_at_the_high_burden": clear["cells_that_clear_at_the_high_burden"],
+            "closed_in_every_epoch": epochs["closed_in_every_epoch"],
+            "closed_at_the_start": epochs["closed_at_the_start"],
+            "epochs": len(epochs["epochs"]),
             "worst_curve_point": curve["worst_point_days"], "worst_net": curve["worst_net"],
             "tier_mix": G.tier_mix(tuple(programme)),
             "passes_both_gates": tox["survives_at_the_90th"] and curve["ahead_everywhere"]}
@@ -547,3 +553,25 @@ def the_reported_programme(n: int = 4_000) -> dict:
             "worst_point_on_the_curve_days": s["worst_curve_point"],
             "net_at_that_point": round(s["worst_net"], 4),
             "passes_both_gates": s["passes_both_gates"]}
+
+
+def validate(n: int = 1_200) -> dict:
+    """Every analysis function in this module has a production caller, and this is it.
+
+    The two searches are kept because they are RECORDED NEGATIVES, not because they are used: the
+    greedy add-then-cut search degenerates to two drugs that close nothing and pass both gates
+    because they do nothing, which is why the refinement runs from maximum coverage downwards
+    instead. A recorded negative still needs a caller, or nobody finds out when it stops running.
+    """
+    table = kill_table()
+    greedy = search_greedy(n=n)
+    refined = refine_from_full(n=n, rounds=3)
+    return {"agents_with_a_catalogued_kill": sum(1 for v in table.values()
+                                                 if isinstance(v, dict) and v.get("kill_per_day")),
+            "the_greedy_search_degenerates": {
+                "programme": greedy.get("programme"),
+                "why_it_is_kept": "a recorded negative: it passes both gates by doing nothing, "
+                                  "which is why the reported search runs from full coverage down"},
+            "refinement_from_full_coverage_reaches": refined["result"]["open"],
+            "the_routes_left_open": sorted(the_routes_left_open(n=n)["routes"]),
+            "course_days_of_the_reported_programme": course_days(REPORTED_PROGRAMME)}

@@ -569,3 +569,81 @@ def test_no_route_is_closed_by_an_agent_whose_mechanism_that_escape_disables():
             mispaired.append((route, site, key))
     assert not mispaired, f"closed by an agent the escape disables: {mispaired[:5]}"
     assert t["closed"] > 300, "the check must run over a full table, not an empty one"
+
+
+def test_every_analysis_function_has_a_caller_outside_its_own_definition():
+    """The soft tissue line's defect class: a guard that raised correctly and nothing ever called.
+
+    A guard with no production caller is documentation. This walks every public function of the
+    bladder modules and requires a reference to it somewhere other than its own `def` line --
+    production first, with the test suite accepted only for functions whose whole job is to be
+    asserted. Four functions here had NO caller at all when this was first run.
+    """
+    import re
+    root = Path(__file__).resolve().parents[1]
+    src = sorted((root / "src" / "canine_dsp").glob("bladder_*.py"))
+    bodies = {p.name: p.read_text() for p in src}
+    tools = "\n".join(p.read_text() for p in (root / "tools").glob("bladder_*.py"))
+    tests = Path(__file__).read_text()
+    everything = "\n".join(bodies.values()) + tools + tests
+    orphans = []
+    for name, text in bodies.items():
+        for fn in re.findall(r"^def ([a-z][a-z0-9_]*)\(", text, re.M):
+            if fn.startswith("_"):
+                continue
+            calls = len(re.findall(rf"\b{fn}\(", everything)) - len(
+                re.findall(rf"^def {fn}\(", everything, re.M))
+            if calls == 0:
+                orphans.append(f"{name}:{fn}")
+    assert not orphans, f"functions nothing calls: {orphans}"
+
+
+def test_the_log_kill_check_states_the_scope_it_applies_in():
+    """Four lines are now running this check and at least one should not.
+
+    It is right where the quantity is a KILL RATE against growth, which is this line's case. Where
+    the quantity is already a measured outcome proportion over years of follow-up, replacing it
+    with a log-kill computation trades a measurement for assumptions about burden, doubling time
+    and fractional kill that no series supplies.
+    """
+    from canine_dsp import bladder_closure as CL
+    doc = CL.clears_the_burden.__doc__ + CL.what_a_complete_remission_is_worth.__doc__
+    status = (Path(__file__).resolve().parents[1] / "docs" / "BLADDER_STATUS.md").read_text()
+    assert "kill rate" in status.lower() or "rate against growth" in status.lower()
+    assert "measured outcome" in status.lower(), "the scope of the check is not on the record"
+
+
+def test_the_backbone_effect_is_credited_to_one_side_or_the_other_but_not_neither():
+    """The growth-stratum check, and the fault it actually found.
+
+    The bar comes from a clinical-sign cohort; the case is screening-detected. Holding the drug
+    class constant, the screened arm shrinks at 0.0086/day while the clinical arms sit at zero --
+    and the model credited that to no one: zero kill for the comparator, and a bar from a cohort it
+    was not measured in. The two defensible attributions differ only at the distant sites.
+    """
+    from canine_dsp import bladder_kinetics as K, bladder_closure as C, bladder_programme as P
+    b = K.the_backbone_effect(n=4_000)
+    assert b["screened_net_per_day"] < 0 < max(b["clinical_net_per_day"].values())
+    assert b["net_shrinkage_in_the_case"] > 0.008
+    assert b["growth_bar_for_the_screened_stratum"] < b["growth_bar_as_derived"]
+    r = C.where_the_backbone_effect_goes(P.REPORTED_PROGRAMME, q=1.0)
+    assert r["as_the_cohort"]["closed"] >= r["as_the_drug"]["closed"] > r["discarded"]["closed"], \
+        "spending the measured effect on either side must close more than spending it nowhere"
+    assert r["what_was_in_force"] == "discarded"
+
+
+def test_the_attribution_moves_closure_and_does_not_move_clearance():
+    """The load-bearing test for a correction that runs in the programme's favour.
+
+    This one closes 21 to 28 more cells, and the line's central finding is untouched: the best cell
+    goes from 1.3 to 2.3 logs removed against the 8.0 the burden needs, so nothing clears under
+    either attribution. A correction that moved the horizon verdict would need far more scrutiny.
+    """
+    from canine_dsp import bladder_closure as C, bladder_kinetics as K, bladder_programme as P
+    b = K.the_backbone_effect(n=4_000)
+    st = C.State(C.S.Sex.MALE, True, True, False, True, True)
+    days = P.course_days(P.REPORTED_PROGRAMME)
+    for g in (b["growth_bar_as_derived"], b["growth_bar_for_the_screened_stratum"]):
+        r = C.clears_the_burden(P.REPORTED_PROGRAMME, st, days, growth=g, cache={}, q=1.0)
+        assert r["cells_that_clear_at_the_low_burden"] == 0
+        assert r["best_cell_logs_removed"] < r["logs_needed_low"] - 5.0

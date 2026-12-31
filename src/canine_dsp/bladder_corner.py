@@ -337,7 +337,14 @@ def validate(n: int = 8_000) -> dict:
     for key in BRAIN_AND_EYE["evidence"]:
         E.fact(key)
     unanswered = sorted(k for k, (v, _) in AXES_SEARCHED.items() if v.startswith("NOT YET"))
-    return {"corner": THE_CORNER,
+    starvation = what_starvation_is_worth()
+    # THE_CORNER's note says this function computes its row; now it actually calls it, so
+    # the note is checkable rather than decorative.
+    from . import bladder_programme as _P   # deferred: programme imports this module
+    still_open = _P.what_is_still_open(n=min(n, 2_000))
+    return {
+        "starvation_clears_the_95th_of_growth_in": round(starvation["share_above_the_95th_of_growth"], 3),
+        "routes_open_with_the_whole_catalogue": still_open.get("open", still_open),"corner": THE_CORNER,
             "requires_per_day": req["kill_required_per_day"],
             "agents_that_survive_B5_and_reach_a_distant_site":
                 req["agents_that_survive_it_and_reach_a_distant_site"],

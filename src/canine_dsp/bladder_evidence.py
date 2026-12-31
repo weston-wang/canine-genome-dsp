@@ -206,6 +206,7 @@ SOURCES: dict[str, Source] = {
                        "10.1158/2326-6066.CIR-16-0105"),
     "fuertes2021": _s("Fuertes 2021, Front Immunol 12:713158", "34394116",
                       "10.3389/fimmu.2021.713158"),
+    "teng2022": _s("Teng 2022, Sci Rep 12:6415", "35484374", "10.1038/s41598-022-10341-6"),
     "allen2014": _s("Allen 2014, Cancer Res 74:896-907", "24285724",
                     "10.1158/0008-5472.CAN-13-1702"),
     "chan2020": _s("Chan 2020, Theranostics 10:11775-11793", "33052246", "10.7150/thno.51655"),
@@ -748,3 +749,22 @@ _f("metabolic.why_arginase_covers_more", "arginine deiminase makes citrulline, w
              "canine lines that recovered from plain deprivation still died to arginase. Transfer "
              "is of the REQUIRED RESCUE PATHWAY, not of any potency figure, and no number is moved "
              "between the two agents.")
+
+
+# ======================================================== the horizon the verdict is read at
+# Raised by another line in this project, which reads its own curve to five years because a dog of
+# its disease's typical age is expected to live about 3.28 more years. The same question has to be
+# answered here, out loud, because a durability horizon longer than the dog's remaining life is not
+# a harder test -- it is a different question.
+_f("horizon.breed_life_expectancy_years", 12.72, "years, life expectancy at birth of the terrier "
+   "breed predisposed to this tumour -- the LONGEST of any breed in the study", M, "teng2022", DOG,
+   30563, note="From UK life tables over 30,563 dogs that died 2016-2020; the all-breed figure is "
+               "11.23 years. This breed is the long-lived end, so the horizon below is the most "
+               "generous one any predisposed dog gets.")
+_f("horizon.ten_years_means_this_age", 16.0, "years of age or more, which is what a ten-year durable "
+   "response means for a dog whose tumour is found at six or later", T, "teng2022", DOG,
+   direction="DERIVED from the screened cohort's own entry criterion (dogs aged six or more) and "
+             "the breed's life expectancy. It is stated rather than used as a constraint: the "
+             "owner's criterion is ten years and this line does not substitute a shorter one. What "
+             "it does is say what the criterion asks for, so that a clearance shortfall is not "
+             "mistaken for the only thing standing between this dog and ten more years.")

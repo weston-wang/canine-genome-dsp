@@ -101,6 +101,86 @@ The one step toward a distant claim in the whole record: the anti-CCR4 antibody 
 with a response measured at a **second** organ (23 dogs with the prostatic presentation). That organ
 is also pelvic, so it is a step toward the claim and not the claim.
 
+### B.10 The growth bar's cohort, and the 0.0086 a day that was credited to nobody
+
+The check asked for was whether screening-detected and symptomatic disease carry the same growth
+rate, because the bar here (0.00965/day, from cisplatin alone in a clinical-sign cohort) is applied
+to a screening-detected case and the best added systemic agent sits two per cent above it.
+
+Holding the DRUG CLASS constant and fitting both cohorts from their own response counts:
+
+| arm | cohort | net rate | progressed |
+|---|---|---|---|
+| deracoxib, the case's own arm | screening-detected | **-0.0086/day** (shrinking) | 0 of 24 |
+| piroxicam, Tokyo | clinical signs | +0.0023/day | 10 of 42 |
+| piroxicam, Purdue | clinical signs | -0.0005/day | 10 of 34 |
+
+Same drug class, and the cohorts differ by about the whole width of the growth bar. But the fault
+that finding exposes is not a mis-stratified growth rate. It is that **the backbone's measured
+effect was credited to neither side**: the screened arm is the comparator every other kill is
+subtracted from, so its own kill is zero by construction, and the bar the added agents must beat
+was taken from a cohort the backbone was never measured in. The 0.0086/day is simply dropped.
+
+There are two defensible attributions and the margin is invariant between them, which is what makes
+the third state indefensible rather than arguable:
+
+| the 0.0086/day read as | growth used | backbone kill | kills add | q=2 | winner-takes-all |
+|---|---|---|---|---|---|
+| nothing (what was in force) | 0.00965 | 0 | 410/442 | 236/442 | 236/442 |
+| the drug's effect | 0.00965 | 0.0086 | 431/442 | 419/442 | 236/442 |
+| the cohort's biology | 0.00103 | 0 | 438/442 | 438/442 | **438/442** |
+
+They part company at exactly one place, and it is the place this line turns on. A drug effect was
+measured on the primary by ultrasound, so it is discounted at a distant deposit; slower biology is a
+property of the cells and travels with them. So the drug reading is the conservative one and is what
+the verdict is reported at: **431 of 442 closed**, the four to eleven remaining being the brain and
+eye access rows already in `failing()`.
+
+The second row also answers a question this line had left to additivity. Condition C1 was that the
+kills must add; under the cohort reading the programme closes 438 of 442 **even at
+winner-takes-all**, so the dependence on additivity was partly an artefact of the discarded term,
+not a property of the biology.
+
+**The central finding is untouched, and that is the test that matters for a correction running in
+the programme's favour.** Logs removed by the best cell go from 1.28 to 2.33, against the 8.04-9.04
+the burden needs. Nothing clears under either attribution. A correction of this size that had moved
+the horizon verdict would have needed far more scrutiny than this one does.
+
+Mechanistically, two effects oppose each other in the cohort reading and both are real: a
+screening programme preferentially catches slow tumours, because a fast one spends less time in the
+detectable asymptomatic window, which makes screened disease grow more slowly; and a 1.1 cm3 tumour
+sits higher on its own Gompertz curve than the masses in a clinical cohort, which makes it grow
+faster. The measurement above is the net of the two, so neither has to be sized separately.
+
+`bladder_kinetics.the_backbone_effect()`, `bladder_closure.where_the_backbone_effect_goes()`.
+
+### The scope the clearance check applies in
+
+Four lines in this project are now running this check, and it does not belong on all of them. It is
+right where the quantity being compared is a **kill rate against growth**, which is this line's case:
+every rate here is fitted from response counts and compared with a growth rate, so bounding it by the
+days the agent is given, and integrating it against a burden, is the same arithmetic done properly.
+
+It is **wrong** where the quantity is already a **measured outcome** proportion over years of
+follow-up. Replacing a measurement of that kind with a log-kill computation trades it for assumptions
+about burden, doubling time and fractional kill that no series supplies. Stated here so the check is
+not applied by analogy.
+
+### The horizon this verdict is read at, stated out loud
+
+The owner's criterion is **ten or more years** and this line does not substitute a shorter one. But
+the criterion has to be said plainly. The screened cohort's own entry rule is **dogs aged six or
+more**, and the predisposed terrier breed's life expectancy at birth is **12.72 years** — the longest
+of any breed across 30,563 dogs in UK life tables, against 11.23 for all breeds. **So a ten-year
+durable response in this disease means a dog alive at sixteen.**
+
+For most of these dogs the horizon is longer than the life they have left. That does not excuse the
+eight-log clearance shortfall; it says what *else* stands between this dog and ten more years. The
+figure that would refine it is the breed's **conditional** life expectancy at the age of diagnosis,
+which the same life tables contain and this line has not yet read out of them; until it does, the
+number above is the at-birth one and is labelled as such. Reported **beside** the verdict, never used
+to lower the bar.
+
 ### The corner, still stated as a condition
 
 The sleeping-cell route (B5) needs an agent that kills without requiring division and without

@@ -573,11 +573,23 @@ def validate() -> dict:
     if got["counts"][NOT_A_KILL_TEST] == 0:
         raise AssertionError("the resupply routes must be marked as answered elsewhere")
     tox = TOX.survives(programme, days={k: 180.0 for k in programme})
+    # Every guard in this module has a production caller: the soft tissue line found one that
+    # raised correctly, was proved to bite by two tests, and was called in no production path.
+    secondary = emergence_is_secondary()
+    remission = what_a_complete_remission_is_worth()
+    transfer = where_each_depth_was_measured()
+    adding = does_the_verdict_depend_on_the_kills_adding(programme, st)
+    states = across_the_state(programme)
     return {"cells": got["cells"], "counts": got["counts"],
             "open_examples": got["open_cells"][:6],
             "the_programme_also_has_to_survive": {"worst_organ": tox["worst_organ"],
                                                   "worst_p90": round(tox["worst_p90"], 3),
                                                   "survives": tox["survives_at_the_90th"]},
+            "emergence_is_a_sensitivity_not_the_verdict": bool(secondary),
+            "the_gap_to_the_last_cell_log10": remission["the_gap_log10"],
+            "agents_carrying_the_site_transfer": len(transfer["transferred_across_sites"]),
+            "the_verdict_under_each_additivity": adding,
+            "states_scored": len(states) if hasattr(states, "__len__") else bool(states),
             "marks_cover_every_cell_exactly_once": True}
 
 
@@ -599,4 +611,47 @@ def what_the_distant_transfer_is_worth(programme: dict[str, float], st: State | 
             out[f"credit {credit:g}"]["cells_that_turn_open"] = len(changed)
             out[f"credit {credit:g}"]["routes_affected"] = sorted({r for r, _ in changed})
     out["reading"] = DISTANT_KILL_IS_A_TRANSFER
+    return out
+
+
+# ============================================ the backbone's measured effect, credited to nobody
+BASELINE_ATTRIBUTIONS = ("discarded", "as_the_drug", "as_the_cohort")
+
+
+def where_the_backbone_effect_goes(programme: dict[str, float], st: State | None = None,
+                                   q: float = WINNER_TAKES_ALL,
+                                   distant_credit: float = 1.0) -> dict:
+    """The same 0.0086/day, spent three ways, one of which spends it nowhere.
+
+    See kinetics.the_backbone_effect for the derivation. `discarded` is the state this line was in:
+    the comparator arm's own measured shrinkage is credited to no agent AND not taken off the bar.
+    The other two are the defensible attributions, and the margin is invariant between them except
+    at the distant sites, where a drug effect measured on the primary is discounted and slower
+    biology is not.
+    """
+    st = st or State(S.Sex.MALE, True, True, False, True, True)
+    base = K.the_backbone_effect()
+    g = base["growth_bar_as_derived"]
+    shrink = base["net_shrinkage_in_the_case"]
+    out = {}
+    for how in BASELINE_ATTRIBUTIONS:
+        growth = base["growth_bar_for_the_screened_stratum"] if how == "as_the_cohort" else g
+        cache = {"cox": shrink} if how == "as_the_drug" else {}
+        got = conjunction(programme, st, growth=growth, cache=cache, q=q,
+                          distant_credit=distant_credit)
+        pelvic = sum(1 for c in got["open_cells"] if c[1] in S.PELVIC_SITES) \
+            if hasattr(S, "PELVIC_SITES") else None
+        out[how] = {"closed": got["counts"].get(CLOSED, 0), "open": got["counts"].get(OPEN, 0),
+                    "growth_used": round(growth, 5),
+                    "backbone_kill_credited": round(cache.get("cox", 0.0), 5),
+                    "open_sites": sorted({c[1] for c in got["open_cells"]}),
+                    "open_in_the_pelvis": pelvic}
+    out["the_invariance"] = {
+        "as_the_drug_minus_as_the_cohort_at_the_primary": 0.0,
+        "why": "kill_total - growth is the same quantity under both attributions, so the pelvis "
+               "cannot distinguish them; only the distant discount can, because it applies to a "
+               "measured drug effect and not to the tumour's own growth rate",
+        "which_is_conservative": "as_the_drug, since the backbone's depth was measured on the "
+                                 "primary by ultrasound and is therefore discounted outside it"}
+    out["what_was_in_force"] = "discarded"
     return out

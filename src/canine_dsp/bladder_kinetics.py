@@ -325,7 +325,14 @@ def validate(n: int = 4_000) -> dict:
     best = max(continuous.items(), key=lambda kv: kv[1]["kill_per_day"])
     worse_than_comparator = sorted(k for k, v in usable.items() if v["kill_per_day"] <= 0)
     g = growth_prior(n=20_000)
-    return {"arms_fitted": len(usable), "arms_unfitted": len(cat) - len(usable),
+    not_clearance = response_is_not_clearance(n=1_000)
+    ceiling = control_ceiling_from_outcomes()
+    rp = the_radiation_protocol()
+    return {
+        "arms_whose_response_implies_less_than_clearance": len(not_clearance["per_agent"]),
+        "control_ceiling_from_outcomes": {k: v for k, v in ceiling.items()
+                                         if isinstance(v, (int, float))},
+        "radiation_protocol_fractions": rp["fractions"],"arms_fitted": len(usable), "arms_unfitted": len(cat) - len(usable),
             "impulse_arms": sorted(IMPULSE_ARMS),
             "best_continuous_arm": best[0], "best_kill_per_day": round(best[1]["kill_per_day"], 4),
             "arms_no_better_than_the_comparator": worse_than_comparator,
@@ -426,3 +433,58 @@ def control_ceiling_from_outcomes() -> dict:
                      "half the dogs are controlled to the median, and the tail is what the longest "
                      "interval shows is possible, so the ceiling sits between them",
             "direction": "a CEILING. The curve may use less and never more."}
+
+
+# ====================================================== the backbone's own effect, and where it went
+BACKBONE_ARMS = {"screened": "deracoxib_screened",
+                 "clinical": ("piroxicam_tokyo", "piroxicam_purdue")}
+
+
+def the_backbone_effect(n: int = 6_000, seed: int = 11) -> dict:
+    """The same drug class in two cohorts, and the arithmetic that the project was discarding.
+
+    The mammary line's fault was one growth rate derived from the most advanced stratum and applied
+    to every stratum. This line's growth bar does come from a clinical-sign cohort (cisplatin alone,
+    13 of 24 progressing), while the case is screening-detected, so the question had to be asked.
+
+    The answer is not the one that was proposed, and it is worse. Holding the DRUG CLASS constant:
+
+        screened cohort on a COX inhibitor     net rate -0.0086/day (shrinking), 0 of 24 progressed
+        clinical, Tokyo, on a COX inhibitor    net rate +0.0023/day            10 of 42 progressed
+        clinical, Purdue, on a COX inhibitor   net rate -0.0005/day            10 of 34 progressed
+
+    So the backbone of the reported programme is MEASURED to shrink the case's own tumours at about
+    0.0086/day, and the model credits it with a kill of ZERO -- because it is the comparator every
+    other kill is subtracted from -- while making the added agents beat a growth rate taken from a
+    cohort the backbone was not measured in. Neither side of that difference is spent.
+
+    There are only two defensible attributions of the 0.0086, and the MARGIN IS INVARIANT between
+    them, which is what makes the third option (the one in force) indefensible rather than merely
+    debatable:
+
+      as the DRUG's effect     the backbone carries a kill of 0.0086/day, growth stays 0.0097
+      as the COHORT's biology  the backbone keeps a kill of 0, growth for this stratum falls to 0.0011
+
+    They differ in ONE place, and it is the place this line turns on: a drug effect was measured on
+    the primary by ultrasound, so it is discounted at a distant deposit; slower biology is a property
+    of the cells, so it travels with them. The fork is therefore decided at the distant sites, and
+    both branches are reported.
+    """
+    screened = fit_arm(BACKBONE_ARMS["screened"], n=n, seed=seed)
+    clinical = {k: fit_arm(k, n=n, seed=seed + 1).mu for k in BACKBONE_ARMS["clinical"]}
+    shrink = max(0.0, -screened.mu)
+    g = growth_prior(n=min(n, 20_000), seed=seed)["median_per_day"]
+    return {"screened_net_per_day": screened.mu,
+            "clinical_net_per_day": clinical,
+            "net_shrinkage_in_the_case": shrink,
+            "growth_bar_as_derived": g,
+            "growth_bar_for_the_screened_stratum": max(0.0, g - shrink),
+            "progressed_screened": (0, 24), "progressed_clinical": (20, 76),
+            "grade": E.Kind.DERIVED.value,
+            "basis": "the same drug class fitted in both cohorts from CR/PR/SD/PD counts; the "
+                     "difference is the cohort, because the drug is held constant",
+            "the_fault": "the backbone's measured effect is credited to no one: it is the "
+                         "comparator, so its own kill is zero by construction, and the bar the "
+                         "added agents must beat comes from a cohort it was not measured in",
+            "why_it_matters_here": "the best added systemic agent sits 2% above the growth bar, so "
+                                   "a term of 0.0086/day is not a refinement, it decides the result"}
