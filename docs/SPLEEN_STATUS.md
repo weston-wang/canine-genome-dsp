@@ -4106,3 +4106,61 @@ the schedule gives 36.
 **One asymmetry check came out clean:** the harm is charged over the same 504 days, not over 36 weeks,
 so benefit and cost are extrapolated together. The failure the oral line found — benefit extended,
 cost not — is not present here, and a test holds it that way.
+
+---
+
+## The model back-tested against the trial it rests on (2026-12-31)
+
+Method from the blood line: **measured outcomes are tests the model must pass, not inputs to it.** A
+model that predicts none of the remissions a trial measured is wrong. This line has the sharpest
+version of that test available, because the decisive open question on it is whether the macrophage
+activator is as strong as its own 32-dog trial measured. Module `hsa_backtest`, 8 tests, which
+instruments a patched copy of the simulation so the arithmetic cannot drift from the model being
+tested.
+
+| arm | median day at the lethal burden | ratio to the block alone | cleared |
+|---|---|---|---|
+| chemotherapy block alone | 208 | 1.00 | 0.011 |
+| + activator, 8 weeks (the trial's own course) | 294 | **1.41** | 0.183 |
+| + activator, 36 weeks (the human course) | 399 | 1.92 | 0.418 |
+| the recommended programme | 908 | 4.37 | 0.653 |
+
+**Test 1 passes.** The chemotherapy arm's 208 days sits just above the top of its measured 150–200
+day range, so the model is about 4% generous to its own comparator — inside the range's own width.
+
+**Test 2 fails, and it is a fault rather than a finding.** At the trial's own eight-week course the
+model extends the median from 208 to 294, a ratio of 1.41, where the trial's own central estimate
+(hazard ratio median exp(−0.80) = 0.449) implies **2.23**. **The model under-delivers its own
+calibrating trial by about 37%, in the direction that runs against the programme.**
+
+Units were checked first, because that is the usual cause: the rate is derived as days-gained per
+day-of-effect and consumed as a multiplier on growth, and over a window W the days gained are m₀·W,
+so the gain is recovered exactly when W equals the calibration window. **The dimensions are
+consistent.** The likely cause is that the activator starts on day zero, so most of its eight weeks
+falls inside the 112-day chemotherapy block when the burden is already collapsing and a quarter of
+the draws hit the model's floor — kill spent on a population that is already collapsing does not
+become days at the far end. 24.6% of block-alone draws are pinned at the day-200 rule, which is where
+that loss shows.
+
+**And it reproduces, in sign, a measured result the model was never fitted to:** benefit when the
+activator follows chemotherapy and none concurrently (Kurzman 1995, PMID 9815961). A back-test that
+reproduces something it was not fitted to is worth more than one that reproduces its own input.
+
+### How this offsets the course-length finding, and what it does not excuse
+
+**These two must be read together or each misleads on its own.** The course-length check says 72 weeks
+is nine times the calibrating course and that 56% of the headline rests on the extrapolation. This
+back-test says the model delivers only 63% of the trial's measured effect at that calibrating course.
+**So the long course is not buying more than the trial measured — it is buying roughly what the trial
+measured, by a longer route.** The model needs about 48 weeks to reach the 2.23 ratio the trial's own
+centre implies.
+
+**This does not license keeping 72 weeks as the headline.** Two wrongs that happen to cancel are still
+two wrongs, and they cancel at the central estimate only; nothing says they cancel in the weak tail,
+which is where the corner lives. The honest statement is that **the schedule is outside the evidence
+and the effect is under-delivered, each named, neither used to excuse the other.**
+
+**The blood line's lesson, in this line's words:** a flat worst case is not conservatism, it is a wrong
+number with a reassuring label. This fault has that shape exactly — the loss of activator effect
+inside the block was never chosen, it is a by-product of the floor, and it has been quietly making
+every figure on this line more pessimistic about the one agent the verdict turns on.
