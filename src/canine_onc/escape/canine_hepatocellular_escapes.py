@@ -191,8 +191,9 @@ def canine_hepatocellular_ledger() -> ClosureLedger:
             "none (regrowth drives repeat embolisation and salvage lobectomy)",
             Claim("hcc-regrowth",
                   "Second embolisation in 11.1% and hepatic lobectomy after embolisation in "
-                  "22.2%; one-, two- and three-year survival after right divisional lobectomy "
-                  "77%, 55% and 12%.",
+                  "22.2%, with 2 of 18 embolised dogs (11.1%) dead within two weeks of the "
+                  "procedure; one-, two- and three-year survival after right divisional "
+                  "lobectomy 77%, 55% and 12%.",
                   Provenance(Grade.MEASURED, source=_TAE + "+" + _LOBECTOMY,
                              note="the three-year figure is unreliable: 65.8% of that cohort was "
                              "lost to follow-up by three years, which the authors report")),

@@ -144,7 +144,7 @@ def canine_pulmonary_ledger() -> ClosureLedger:
             "the failure rate itself is not closed",
             Claim("pulmonary-conversion",
                   "12 intraoperative complications in 11 of 30 dogs, 6 requiring conversion to "
-                  "open thoracotomy; all dogs survived to discharge at a median of 47 hours.",
+                  "open thoracotomy; 29 of 30 dogs survived to discharge, at a median of 47 hours.",
                   Provenance(Grade.MEASURED, source=_THORACOSCOPIC,
                              note="multi-institutional canine retrospective, 30 dogs; the rescue "
                              "is a more invasive version of the same operation, not a different "

@@ -1,3 +1,10 @@
+> **CORRECTED BY REPORT 483.** The defect count below (21 of 70, 11 mis-attributions) is
+> WRONG. The audit read only the statement and the first PMID of a multi-source `source`
+> field, and never read `provenance.note`, which carries the qualifications it reported as
+> missing. The true count is 5. The structural finding of this report — that a route status
+> is a stored field no citation correction can move — is unaffected and was re-verified
+> after the five corrections landed. Read `reports/483_*.md` first.
+
 # Report 482 — 70 claims checked against their papers, and why the corrections move neither verdict
 
 **What was asked:** the organ lines found that this branch's summaries of its sources drift in a

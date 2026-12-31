@@ -9976,3 +9976,17 @@ narrowly.
   equally under any of the ten routes and is therefore unfalsifiable. The repair is not a better citation
   audit but making a status a FUNCTION of its graded claims; until then, auditing citations improves the
   prose and leaves the conclusions untouched.
+
+## Addendum — report 483: the citation audit's own defect count was wrong
+
+Report 482 reported 21 of 70 load-bearing claims defective. **The true count is 5.** The audit
+read the claim statement and the first PMID of `provenance.source`, and never read
+`provenance.note`. Sources are stored as concatenations (`PMID:a+PMID:b`, 25 of 101 claims), so
+9 of the 11 reported mis-attributions cite their second paper in the source field itself; and 20
+of the 21 flagged claims carry a note that discloses exactly what the audit called concealed.
+Five defects survive and are corrected (pulmonary/L1 contradiction, lymphoma/L9 mechanism beyond
+measurement, oral_scc/L11 denominator, hepatocellular/L5 omitted procedural deaths, ctvt/L1
+incomplete provenance). Four make a claim worse; the published verdict is unchanged at
+43 CLOSED / 63 PARTIAL / 165 OPEN, which is report 482's structural point demonstrated rather
+than argued. **Lesson: an audit that reads a subset of a record's fields will find the record
+guilty of whatever the unread fields contain.** State which fields an audit reads.

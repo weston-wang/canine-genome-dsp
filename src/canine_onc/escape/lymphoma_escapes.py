@@ -476,8 +476,10 @@ def candidate_ledger() -> ClosureLedger:
             "caninized anti-CD20 recruits Fc effector killing; checkpoint/MHC evasion not addressed",
             Claim(
                 "candidate-adcc",
-                "An established caninized anti-CD20 antibody engages canine Fc effector cells "
-                "(ADCC/CDC); checkpoint and antigen-presentation evasion remain uncovered.",
+                "An established caninized anti-CD20 antibody depletes circulating B cells in "
+                "dogs, measured by flow cytometry; ADCC/CDC is the presumed mechanism of that "
+                "depletion and was not itself assayed. Checkpoint and antigen-presentation "
+                "evasion remain uncovered.",
                 Provenance(Grade.TRANSFERRED, source="PMID:38662527",
                            transfer_direction="antibody Fc effector mechanism established for canine "
                            "anti-CD20 products; direction: engages effector killing, does not address "

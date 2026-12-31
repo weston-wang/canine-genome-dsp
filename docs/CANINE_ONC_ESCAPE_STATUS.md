@@ -15529,3 +15529,23 @@ never touches `Claim` or `evidence`. The published figure stays 43 CLOSED / 63 P
 the computed path is untouched. The evidence layer is documentation attached to hand-written
 verdicts, which is exactly why a 30% defect rate and "0 citation defects" are both true. The repair
 is to make a status a function of its graded claims; a better citation audit would not reach it.
+
+## Report 483 — the audit's own count retracted, and the five corrections applied
+
+Report 482's "21 of 70 defective" is withdrawn in favour of **5 of 70**. The audit read two
+fields of a five-field record. Detail and the per-claim table are in
+`reports/483_the_audit_read_one_field_of_a_multi_field_record.md`.
+
+Corrections applied, each verified against the paper via PubMed:
+- `pulmonary_carcinoma/L1` — "all dogs survived to discharge" to "29 of 30" (PMID:36168280).
+- `lymphoma/L9` — Fc effector function to measured B-cell depletion, mechanism named as presumed
+  and unassayed (PMID:38662527). The only flagged claim carrying no qualifying note.
+- `oral_scc/L11` — denominator disclosed: 18 of 98 dogs had oral SCC (PMID:39478420).
+- `hepatocellular_carcinoma/L5` — 2 of 18 (11.1%) procedural deaths restored (PMID:42567185).
+- `ctvt/L1` — the transcriptomics source moved into the claim's own provenance (PMID:42001618).
+
+**Verdict after the corrections: 271 routes, 43 CLOSED / 63 PARTIAL / 165 OPEN, no ledger
+closed.** Unchanged, with four of five corrections making a claim worse.
+
+Unaffected and still standing: 109 routes carry no claim and **all 109 are OPEN**; and four
+routes carry a population outcome where a mechanism is required, all the L4 apoptosis row.
