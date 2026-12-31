@@ -170,3 +170,48 @@ def test_the_calibration_is_not_a_tuning():
         closure.UNCALIBRATED = False
         closure._SCALE_CACHE.clear()
     assert calibrated < uncalibrated
+
+
+# ------------------------------------------------------------------------------------------------------- audit
+def test_the_audit_names_what_fails_and_what_may_not_be_re_raised():
+    from canine_dsp.mast_cell import audit
+    failing = audit.failing()
+    graded = audit.wrongly_reported_as_gaps()
+    assert failing and graded
+    for item in failing:
+        assert item["why_it_is_open"] and item["what_would_change_it"]
+    for item in graded:
+        assert item["grade"].startswith("PASSES") and item["reason"]
+    # nothing may appear in both lists
+    open_text = " ".join(i["item"] for i in failing)
+    for item in graded:
+        assert item["item"] not in open_text
+
+
+def test_a_route_that_defeats_no_class_is_either_consumed_or_named_inert():
+    """Not 'is the caveat honest' but 'does it change a number'. The inert ones are the finding, not a pass."""
+    from canine_dsp.mast_cell import audit
+    c = audit.caveat_consumption()
+    assert not c["not_yet_assigned_a_consumer"], c["not_yet_assigned_a_consumer"]
+    assert c["inert_no_code_path_reads_them"], "the check found nothing, which means it stopped looking"
+
+
+def test_every_treatment_class_has_a_route_against_it_and_every_route_is_placed():
+    """A class with no escape against it closes for free, which is the catalogue-level version of an absent site."""
+    from canine_dsp.mast_cell import escapes
+    assert escapes.check()["classes_no_route_defeats"] == []
+
+
+def test_a_structural_credit_is_declared_with_its_evidence_and_is_load_bearing():
+    """A credit that stops a route striking an agent out is the one place an agent changes another's fate."""
+    from canine_dsp.mast_cell import closure, escapes
+    credits = escapes.neutralised_routes()
+    assert credits
+    programme = {"excision": 1.0, "bed_radiation": 1.0, "masitinib": 1.0, "natural_killer_cells": 1.0}
+    on = closure.score(programme, "innate_effectors_depleted", "spleen").chance
+    closure.NEUTRALISATION_OFF = True
+    try:
+        off = closure.score(programme, "innate_effectors_depleted", "spleen").chance
+    finally:
+        closure.NEUTRALISATION_OFF = False
+    assert on > off, "the credit is declared but changes nothing, which makes it decoration"

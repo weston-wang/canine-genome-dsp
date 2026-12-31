@@ -110,7 +110,7 @@ def a_single_survivor_is_lethal_inside_the_goal() -> dict:
 
 
 def surviving_fraction(programme: dict, reaching: tuple, additivity: float = 1.0,
-                       compartment: str = "blood_borne") -> float:
+                       compartment: str = "blood_borne", weights: dict = None) -> float:
     """What share of founder cells lives through the agents that reach this site.
 
     TWO AGENTS OF ONE CLASS ARE NOT TWO KILLS. Found by running the search: it returned a programme holding
@@ -123,7 +123,7 @@ def surviving_fraction(programme: dict, reaching: tuple, additivity: float = 1.0
     by_class: dict = {}
     for a in reaching:
         dose = programme.get(a.key, 0.0)
-        k = dose * _log_kill(a) * a.reach_fraction(compartment)
+        k = dose * _log_kill(a) * a.reach_fraction(compartment) * (weights or {}).get(a.key, 1.0)
         by_class[a.treatment_class] = max(by_class.get(a.treatment_class, 0.0), k)
     if not by_class:
         return 1.0
@@ -131,6 +131,10 @@ def surviving_fraction(programme: dict, reaching: tuple, additivity: float = 1.0
     logs = sum(k ** q for k in by_class.values()) ** (1.0 / q)
     return 10.0 ** (-logs)
 
+
+#: Set true to score the line WITHOUT the measured credit that radiation gives back part of the innate killing an
+#: escape removes. Kept switchable because that credit is load-bearing and has to be shown to be.
+NEUTRALISATION_OFF = False
 
 #: Set true to score the line WITHOUT the outcome calibration. Kept only so the uncalibrated figures can be shown
 #: beside the calibrated ones, never as the reported verdict.
@@ -158,9 +162,10 @@ def _log_kill(a: Agent) -> float:
 _SCALE_CACHE: dict = {}
 
 
-def chance_it_never_regrows(programme: dict, compartment: str, reaching: tuple, additivity: float = 1.0) -> float:
+def chance_it_never_regrows(programme: dict, compartment: str, reaching: tuple, additivity: float = 1.0,
+                            weights: dict = None) -> float:
     n = founders(compartment)
-    s = surviving_fraction(programme, reaching, additivity, compartment)
+    s = surviving_fraction(programme, reaching, additivity, compartment, weights)
     return math.exp(-n * s)
 
 
@@ -208,11 +213,23 @@ def score(programme: dict, route_key: str, site_key: str, bar: float = None,
         return Cell(route_key, site_key, NOT_A_KILL_TEST,
                     reason="Level %r: answered as a stratum, a harm or a programme conflict, not by killing." % r.level)
     struck = {k for k, d in programme.items() if d > 0 and agent(k).treatment_class in r.defeats}
+    weights = {}
+    if r.neutralised_by and not NEUTRALISATION_OFF:
+        # A MEASURED CREDIT, APPLIED IN ONE PLACE AND VISIBLE. If the programme contains an agent of a class that
+        # is measured to give back part of what this route removes, the struck agents come back at the swept share
+        # rather than wholly or not at all. It is the only place in this model where one agent changes another's
+        # fate, and it is load-bearing, so it is switchable and a test fails if it stops being consulted.
+        if any(d > 0 and agent(k).treatment_class in r.neutralised_by for k, d in programme.items()):
+            share = value(r.neutralisation_fact) if r.neutralisation_fact else 0.0
+            for k in list(struck):
+                if agent(k).treatment_class not in r.neutralised_by:
+                    weights[k] = share
+            struck = {k for k in struck if k not in weights}
     reaching = _reaching(programme, site_key, struck)
     if not reaching:
         return Cell(route_key, site_key, NOT_REACHABLE, float("nan"), (), tuple(sorted(struck)),
                     reason="Every agent in the programme that reaches this site is defeated by this route.")
-    chance = chance_it_never_regrows(programme, s.compartment, reaching, additivity)
+    chance = chance_it_never_regrows(programme, s.compartment, reaching, additivity, weights)
     return Cell(route_key, site_key, CLOSED if chance >= bar else OPEN, chance,
                 tuple(sorted(a.key for a in reaching)), tuple(sorted(struck)))
 

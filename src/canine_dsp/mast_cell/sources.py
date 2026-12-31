@@ -274,3 +274,17 @@ _s("judge2020", "Judge SJ, Yanagisawa M, Sturgill IR, et al. Blood and tissue bi
                 "transfer. PLoS One 2020;15(2):e0224775.", pmid="32084139", doi="10.1371/journal.pone.0224775",
     kind="correlative analysis of a clinical trial", checked="abstract", language="English",
     country="United States")
+
+_s("weiskopf2016", "Weiskopf K, Anderson KL, Ito D, et al. Eradication of canine diffuse large B-cell lymphoma in "
+                   "a murine xenograft model with CD47 blockade and anti-CD20. Cancer Immunol Res "
+                   "2016;4(12):1072-87.", pmid="27856424", doi="10.1158/2326-6066.CIR-16-0105",
+    kind="xenograft study with canine-specific reagents", checked="abstract", language="English",
+    country="United States")
+_s("peter2014", "Peter B, Cerny-Reiterer S, Hadzijusufovic E, et al. The pan-Bcl-2 blocker obatoclax promotes the "
+                "expression of Puma, Noxa and Bim mRNA and induces apoptosis in neoplastic mast cells. J Leukoc "
+                "Biol 2014;95(1):95-104.", pmid="24052572", doi="10.1189/jlb.1112609", kind="cell-line study",
+    checked="abstract", language="English", country="Austria")
+_s("deangelo2021", "DeAngelo DJ, Radia DH, George TI, et al. Safety and efficacy of avapritinib in advanced "
+                   "systemic mastocytosis: the phase 1 EXPLORER trial. Nat Med 2021;27(12):2183-91.",
+    pmid="34873347", doi="10.1038/s41591-021-01538-9", kind="phase 1 clinical trial", checked="abstract",
+    language="English", country="United States")

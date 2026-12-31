@@ -714,3 +714,65 @@ prior("metastasis_free_six_months_on_radiation_alone", 0.02, 0.15, Q.EVENT_FRACT
             "this line has not sourced a matched figure and will not write one it has not read. It is therefore a "
             "stated range, swept, and it is named as the input to source next, because it sets how much of the "
             "five-of-ten belongs to the cells.")
+
+prior("innate_function_restored_by_radiation", 0.5, 1.0, Q.RATIO, central=0.75, shape="uniform",
+      kind="how much of the innate killing an escape removes is given back when radiation runs beside it",
+      basis="The one structural credit in this model, and it is deliberately partial and swept rather than granted "
+            "whole. In the same first-in-dog work, radiation raised natural-killer cytotoxicity against canine "
+            "tumour cells in a DOSE-DEPENDENT way to about 80% at an effector-to-target ratio of ten or more, and "
+            "focal radiation increased homing of transferred cells into the tumour in living dogs. So the depletion "
+            "the escape describes is measured to be partly reversed by something this programme already contains. "
+            "What is NOT measured is how much of it is reversed in a dog with this disease, so the share is a "
+            "stated range. It is load-bearing: at the bottom of the range the body does not close and at the top it "
+            "does, which is why the range is reported on the face of the verdict and why a test fails if this "
+            "credit stops being consulted.")
+
+# ---------------------------------------------------------------------------------------------------------------
+# J. THE SHARPER FORM OF THE SAME AUDIT: a treatment failing WITH ITS TARGET FULLY DISPLAYED. Checking for "is
+# there a natural-killer route" passes clean while the other half of the same effector arm is missing, because the
+# ledger's immune routes were all about the tumour HIDING. These four are about the tumour being perfectly visible
+# and nothing killing it: a shed decoy mopping up the antibody, a do-not-eat-me signal, complement regulators, and
+# shed activating ligands.
+# ---------------------------------------------------------------------------------------------------------------
+transferred("canine_lymphoma_cured_in_mice_by_cd47_blockade", 1.0, Q.EVENT_FRACTION, "weiskopf2016",
+            from_population=_OTHER_TUMOUR_DOG, direction="ceiling", kind="existence of the mechanism in the dog",
+            justification="The canine CD47/SIRP-alpha axis is conserved biochemically and functionally; "
+                          "high-affinity SIRP-alpha variants that antagonise CANINE CD47 were made, they drive "
+                          "phagocytosis of canine cancer cells, they work as single agents in a mouse carrying "
+                          "canine lymphoma, and combined with a canine anti-CD20 antibody they cured 100% of those "
+                          "mice. WHAT THIS IS AND IS NOT: it establishes that the molecule exists for dogs and that "
+                          "the axis is real in this species. A cure rate in a mouse carrying canine cells is NOT a "
+                          "kill rate in a dog, and this line's own rule keeps an assumed rate out of the catalogue, "
+                          "so the agent is reported separately and contributes nothing to any closure. A CEILING: a "
+                          "xenograft has no intact immune system to suppress it and no healthy tissue competing for "
+                          "the antibody.")
+
+transferred("obatoclax_half_inhibition_canine_mast_cell_line_micromolar", 0.74, Q.RATIO, "peter2014",
+            from_population=_CANINE_LINE, direction="either way",
+            kind="micromolar concentration halving growth of a canine mast cell line",
+            justification="Neoplastic mast cells express the survival proteins Mcl-1, Bcl-2 and Bcl-xL, which IS "
+                          "the escape this programme cannot answer, and a pan-Bcl-2 blocker halved growth of the "
+                          "canine mastocytoma line C2 at 0.74 micromolar, of a human mast cell leukaemia line at "
+                          "0.72, and of primary human neoplastic mast cells at 0.057. Apoptosis confirmed by TUNEL "
+                          "and caspase cleavage, and forcing the survival proteins back up gave partial resistance, "
+                          "so the effect is on target. It also synergised with kinase inhibitors. WHY IT STILL DOES "
+                          "NOT COUNT: growth inhibition in a line is not a kill per day in a dog. The number is "
+                          "carried so the candidate is on the record with its own figure, and the agent's depth "
+                          "stays ASSUMED and out of the catalogue.")
+
+transferred("molecular_remission_on_a_matched_kit_inhibitor", 0.36, Q.RESPONSE_FRACTION, "deangelo2021",
+            from_population=_HUMAN, direction="either way", k=19, n=53,
+            kind="complete remission share in a mast cell neoplasm on an inhibitor matched to its own KIT lesion",
+            justification="Advanced systemic mastocytosis on avapritinib: overall response 75% of 53, complete "
+                          "remission 36%, at least half the marrow mast cells gone in 92% and serum tryptase down "
+                          "in 99%, with MOLECULAR remission of the driver mutation. THE TRANSFER IS ABOUT THE AXIS "
+                          "AND NOT ABOUT THE DRUG, and rule 15 is why. Avapritinib is selective for the human "
+                          "activation-loop lesion D816V; canine tumours of this kind carry a juxtamembrane "
+                          "duplication in exon 11, a different conformation, and nothing measures avapritinib "
+                          "against it. So its POTENCY does not transfer. What transfers is that in a mast cell "
+                          "neoplasm driven by KIT, an inhibitor MATCHED TO THE ACTUAL LESION cleared the driver in "
+                          "a third of patients -- a clearance readout, not a shrinkage one. The canine drugs "
+                          "toceranib and masitinib ARE matched to the canine lesion, and their published response "
+                          "rates were measured in unselected dogs, most of whose tumours do not carry it. That "
+                          "makes the catalogue's kinase depth a BLEND over a stratum, which is the next thing to "
+                          "split.")

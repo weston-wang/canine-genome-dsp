@@ -37,6 +37,8 @@ PER_FILE_FLOATS = {"evidence.py": {0.006},
                    # or the draw count moves a reported share by sampling noise alone, and the additivity range is
                    # stated in the module's own text as 1 (kills add) to 3 (nearly winner-takes-all).
                    "sweep.py": {3.0},
+                   # The reported programme's dose fractions, which are the same grid the search steps over.
+                   "audit.py": {0.25, 0.75},
                    }
 
 #: Files whose integer literals are counts of draws, seeds and percentiles rather than counts of dogs.

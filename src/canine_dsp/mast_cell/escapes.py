@@ -33,6 +33,8 @@ from .sources import SOURCES
 
 # The classes of treatment a route can defeat or spare. `agents.py` must use these keys; an unknown one raises.
 CLASSES = {
+    "phagocyte_checkpoint": "blockade of the do-not-eat-me signal, as a canine SIRP-alpha fusion",
+    "bh3_mimetic": "a blocker of the survival proteins, given by mouth",
     "innate_cells": "natural killer cells grown from the dog and put back",
     "surgery": "surgical removal",
     "node_surgery": "removal of the draining node",
@@ -80,6 +82,11 @@ class Escape:
     seen: str                 # how often or how strongly, in plain words, at the strength shown
     defeats: tuple = ()
     spares: tuple = ()
+    #: Classes measured to give back part of what this escape removes, and the fact carrying how much. A credit
+    #: here is a structural claim -- it stops a route from striking an agent out -- so it needs its own evidence
+    #: and its own swept share, and the audit reports every one of them.
+    neutralised_by: tuple = ()
+    neutralisation_fact: str = ""
     facts: tuple = ()
     sources: tuple = ()
     proxy: str = ""           # the measurable stand-in, where the thing itself is not assayed
@@ -459,6 +466,7 @@ _ROUTES = (
            "natural-killer-T cells inside the tumour.",
            defeats=("kit_antibody", "checkpoint", "innate_cells"),
            spares=("radiation",),
+           neutralised_by=("radiation",), neutralisation_fact="innate_function_restored_by_radiation",
            facts=("innate_effector_populations_reduced",), sources=("hindriks2026",),
            proxy="the share of cytotoxic and natural-killer cells among tumour-infiltrating lymphocytes, against "
                  "the same dog's blood",
@@ -478,6 +486,74 @@ _ROUTES = (
            proxy="killing of the dog's own tumour cells by its own blood cells in the presence of the antibody, "
                  "against the same pair without it",
            note="Deliberately at class strength and not dressed up. Nothing in this disease measures it."),
+    # ---- THE SHARPER FORM: the treatment fails WITH ITS TARGET FULLY DISPLAYED --------------------------------
+    Escape("shed_decoy_receptor", I, "A shed copy of the target mops the antibody up in the blood",
+           "The cell keeps every copy of the target on its surface, and sheds the outer part of the same receptor "
+           "into the blood, where it binds the antibody before it ever reaches a tumour cell. Checking that the "
+           "target is still displayed does not detect this, because the target IS still displayed.",
+           "whole tumour", "class",
+           "Carried at class strength. A shed ectodomain acting as a decoy is general to receptor-targeting "
+           "antibodies, and this cell type sheds readily. Searched for a measured soluble-receptor figure in mast "
+           "cell neoplasia and did not find one, so no rate is written.",
+           defeats=("kit_antibody",), spares=("kit_inhibitor", "radiation", "innate_cells"),
+           proxy="the concentration of the receptor's outer part in serum, against the dose of antibody given",
+           note="ADDED FROM THE SHARPENED AUDIT. Looking for routes by which a tumour HIDES finds nothing here, "
+                "because this is a tumour in plain sight whose treatment never arrives."),
+    Escape("do_not_eat_me_signal", I, "The cell tells the eater not to eat it",
+           "CD47 on the tumour cell grips SIRP-alpha on a macrophage and switches off engulfment. Every antibody "
+           "that kills by having the cell eaten is blunted, with the antibody bound and the target displayed.",
+           "whole tumour", "other dogs",
+           "The canine CD47/SIRP-alpha axis is conserved in biochemistry and in function, and blocking it drives "
+           "canine cancer cells to be eaten; in canine lymphoma carried in mice, blocking it alone worked and "
+           "blocking it with a tumour-specific antibody cured every mouse.",
+           defeats=("kit_antibody", "checkpoint"), spares=("phagocyte_checkpoint", "innate_cells", "radiation"),
+           neutralised_by=("phagocyte_checkpoint",),
+           facts=("canine_lymphoma_cured_in_mice_by_cd47_blockade",), sources=("weiskopf2016",),
+           proxy="engulfment of the dog's own tumour cells by its own macrophages, with and without the blocker",
+           note="The route and its answer were found in the same paper, which is why the answer is on the record "
+                "with the route rather than left for a later search."),
+    Escape("complement_regulators_raised", I, "The cell turns up its own protection against complement",
+           "An antibody can also kill by starting the complement cascade. A cell carrying more of the regulators "
+           "that switch that cascade off survives it with the antibody bound and the target intact.",
+           "whole tumour", "class",
+           "Carried at class strength, and listed rather than left out, because the ledger had no route for an "
+           "antibody failing while bound.",
+           defeats=("kit_antibody",), spares=("innate_cells", "radiation", "kit_inhibitor"),
+           proxy="killing of the cells by serum complement with the antibody, against the same without the "
+                 "regulators blocked"),
+    Escape("activating_ligands_shed", I, "The cell sheds the handles an innate killer grips",
+           "A natural killer cell grips stress ligands on the target. Shedding them into the blood both removes "
+           "the handle and blunts the killer's receptor, so an innate-cell treatment fails against a cell that is "
+           "still perfectly visible and still carries its own antigens.",
+           "whole tumour", "class",
+           "Carried at class strength. It is the escape that matters most to the one agent in this catalogue with "
+           "a clearance readout, so it is listed even though no figure for it exists in this disease.",
+           defeats=("innate_cells",), spares=("radiation", "kit_inhibitor", "phagocyte_checkpoint"),
+           neutralised_by=("radiation",), neutralisation_fact="innate_function_restored_by_radiation",
+           proxy="the concentration of the shed ligand in serum, and killing of the dog's cells by its own innate "
+                 "cells with and without it"),
+    Escape("survival_protein_swapped", K, "The cell leans on whichever survival protein the blocker covers least",
+           "Blocking the survival proteins only kills if the cell has no spare. Raising the one member of the "
+           "family that the blocker binds weakest restores survival with the drug still bound to the others.",
+           "subclone", "canine cells",
+           "Shown on target in the work that supplies this candidate: forcing Mcl-1, Bcl-xL or Bcl-2 back up gave "
+           "PARTIAL resistance to the pan-blocker in a mast cell line. That is the escape and the proof the "
+           "mechanism is real in the same experiment.",
+           defeats=("bh3_mimetic",), spares=("kit_inhibitor", "radiation", "innate_cells"),
+           facts=("obatoclax_half_inhibition_canine_mast_cell_line_micromolar",), sources=("peter2014",),
+           proxy="growth of the cells under the blocker after one family member is forced up, against the parent "
+                 "line",
+           note="This is also why the candidate is written as a PAN-blocker. A selective Bcl-2 blocker leaves "
+                "Mcl-1 untouched, and Mcl-1 is the member these cells lean on."),
+    Escape("nothing_says_eat_me", I, "Taking the brake off is not the same as pressing the accelerator",
+           "Blocking the do-not-eat-me signal removes a brake. A macrophage still needs a pro-phagocytic signal on "
+           "the target and a macrophage present to read it, and this tumour holds few innate effectors.",
+           "whole tumour", "class",
+           "Carried at class strength and listed because a treatment class may not sit in this catalogue with no "
+           "route against it.",
+           defeats=("phagocyte_checkpoint",), spares=("radiation", "kit_inhibitor"),
+           neutralised_by=("radiation",), neutralisation_fact="innate_function_restored_by_radiation",
+           proxy="surface calreticulin on the dog's tumour cells, and the macrophage count inside the tumour"),
 )
 
 ESCAPES: dict = {e.key: e for e in _ROUTES}
@@ -524,6 +600,26 @@ def check() -> dict:
     undefeated = sorted(c for c in CLASSES if not any(c in e.defeats for e in _ROUTES))
     return {"routes": len(_ROUTES), "by_family": by_family, "by_strength": by_strength, "by_level": by_level,
             "classes_no_route_defeats": undefeated}
+
+
+def escapes_that_defeat_nothing() -> tuple:
+    """Run the audit in REVERSE: a route filed in the ledger and never set against any way of killing.
+
+    An escape with an empty `defeats` list is a statement about the disease that no verdict ever reads. It may be
+    a stratum wearing an escape's clothes, or it may be a real route whose target classes were never filled in.
+    Either way it cannot change a cell of the conjunction, so it is listed rather than counted.
+    """
+    return tuple(e.key for e in _ROUTES if not e.defeats)
+
+
+def neutralised_routes() -> dict:
+    """Every route that some agent class is credited with partly undoing, and the fact carrying how much.
+
+    A credit here is structural: it stops a route striking an agent out. Each one is reported on the face of the
+    verdict, because a credit granted quietly is how a model flatters itself.
+    """
+    return {e.key: {"by": e.neutralised_by, "share_fact": e.neutralisation_fact}
+            for e in _ROUTES if e.neutralised_by}
 
 
 def generic_escapes_by_class() -> dict:

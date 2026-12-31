@@ -6,7 +6,7 @@
 
 **What this document is.** The list a closing programme has to answer, written down before any closing work. It closes nothing. An absent site reads as closed and is not, so the list comes first.
 
-**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 48 escape routes. 41 candidate treatments. 191 registered figures, of which 147 are counted in dogs with this disease and 21 are labelled transfers.
+**Counts.** 42 site rows (31 computed, 4 not shown to be occupied, 1 not applicable, 3 out of scope, 3 injured without being occupied). 54 escape routes. 41 candidate treatments. 195 registered figures, of which 147 are counted in dogs with this disease and 24 are labelled transfers.
 
 ## 1. Site table
 
@@ -185,6 +185,22 @@ A route is a reason a treatment fails. "Whole tumour" routes are strata: each ge
 |---|---|---|---|---|---|---|
 | Too few innate killers inside the tumour | whole tumour | anti-KIT antibody; anti-PD-1 antibody; natural killer cells grown from the dog and put back | radiation | The tumour keeps regulatory T cells and exhausted T cells and holds FEWER cytotoxic and natural-killer cells than the blood or the surrounding tissue, so an agent whose kill is carried out by an innate effector has no effector to work with. Measured by spectral flow cytometry in canine tumours, with the same pattern reported in a mast cell tumour: more regulatory T cells, exhausted PD-1-positive T cells, and fewer cytotoxic CD8 and natural-killer-T cells inside the tumour. *ADDED AFTER AN AUDIT OF THE ESCAPE LIST AGAINST THE LIST OF KILLING MECHANISMS rather than against the literature the ledger was built from. All five immune routes here were about T cells or about an antibody's target; the innate arm had no route at all. Two other lines found the identical hole independently, which says the omission follows from how an escape ledger gets built.* | canine cells | [Hindriks E, Lozano-Andres E, Roos A, Zandvliet MMJM, Sijts EJAM, Broere F. A 16-colour spectral flow cytometry panel to characterise T cell immunophenotypes in canine oral melanoma. Dev Comp Immunol 2026;185:105760.](https://doi.org/10.1016/j.dci.2026.105760) |
 | The antibody binds but nothing kills | whole tumour | anti-KIT antibody; anti-PD-1 antibody | KIT kinase inhibitor (toceranib, masitinib, imatinib); radiation; vinblastine and other spindle poisons | An antibody kills by recruiting an effector cell through its tail. If the effector is absent, unresponsive, or the receptor that grips the tail is blocked by the dog's own circulating antibody, the target is still bound and still alive. Carried at class strength. It is listed because the anti-KIT antibody's only other escape in this ledger was loss of its target, which covers one of the two ways an antibody fails. *Deliberately at class strength and not dressed up. Nothing in this disease measures it.* | class | none found |
+| A shed copy of the target mops the antibody up in the blood | whole tumour | anti-KIT antibody | KIT kinase inhibitor (toceranib, masitinib, imatinib); radiation; natural killer cells grown from the dog and put back | The cell keeps every copy of the target on its surface, and sheds the outer part of the same receptor into the blood, where it binds the antibody before it ever reaches a tumour cell. Checking that the target is still displayed does not detect this, because the target IS still displayed. Carried at class strength. A shed ectodomain acting as a decoy is general to receptor-targeting antibodies, and this cell type sheds readily. Searched for a measured soluble-receptor figure in mast cell neoplasia and did not find one, so no rate is written. *ADDED FROM THE SHARPENED AUDIT. Looking for routes by which a tumour HIDES finds nothing here, because this is a tumour in plain sight whose treatment never arrives.* | class | none found |
+| The cell tells the eater not to eat it | whole tumour | anti-KIT antibody; anti-PD-1 antibody | blockade of the do-not-eat-me signal, as a canine SIRP-alpha fusion; natural killer cells grown from the dog and put back; radiation | CD47 on the tumour cell grips SIRP-alpha on a macrophage and switches off engulfment. Every antibody that kills by having the cell eaten is blunted, with the antibody bound and the target displayed. The canine CD47/SIRP-alpha axis is conserved in biochemistry and in function, and blocking it drives canine cancer cells to be eaten; in canine lymphoma carried in mice, blocking it alone worked and blocking it with a tumour-specific antibody cured every mouse. *The route and its answer were found in the same paper, which is why the answer is on the record with the route rather than left for a later search.* | other dogs | [Weiskopf K, Anderson KL, Ito D, et al. Eradication of canine diffuse large B-cell lymphoma in a murine xenograft model with CD47 blockade and anti-CD20. Cancer Immunol Res 2016;4(12):1072-87.](https://doi.org/10.1158/2326-6066.CIR-16-0105) |
+| The cell turns up its own protection against complement | whole tumour | anti-KIT antibody | natural killer cells grown from the dog and put back; radiation; KIT kinase inhibitor (toceranib, masitinib, imatinib) | An antibody can also kill by starting the complement cascade. A cell carrying more of the regulators that switch that cascade off survives it with the antibody bound and the target intact. Carried at class strength, and listed rather than left out, because the ledger had no route for an antibody failing while bound. | class | none found |
+| The cell sheds the handles an innate killer grips | whole tumour | natural killer cells grown from the dog and put back | radiation; KIT kinase inhibitor (toceranib, masitinib, imatinib); blockade of the do-not-eat-me signal, as a canine SIRP-alpha fusion | A natural killer cell grips stress ligands on the target. Shedding them into the blood both removes the handle and blunts the killer's receptor, so an innate-cell treatment fails against a cell that is still perfectly visible and still carries its own antigens. Carried at class strength. It is the escape that matters most to the one agent in this catalogue with a clearance readout, so it is listed even though no figure for it exists in this disease. | class | none found |
+
+### K. The KIT pathway
+
+| Route | Level | Defeats | Still works | What has been seen | Evidence | Sources |
+|---|---|---|---|---|---|---|
+| The cell leans on whichever survival protein the blocker covers least | subclone | a blocker of the survival proteins, given by mouth | KIT kinase inhibitor (toceranib, masitinib, imatinib); radiation; natural killer cells grown from the dog and put back | Blocking the survival proteins only kills if the cell has no spare. Raising the one member of the family that the blocker binds weakest restores survival with the drug still bound to the others. Shown on target in the work that supplies this candidate: forcing Mcl-1, Bcl-xL or Bcl-2 back up gave PARTIAL resistance to the pan-blocker in a mast cell line. That is the escape and the proof the mechanism is real in the same experiment. *This is also why the candidate is written as a PAN-blocker. A selective Bcl-2 blocker leaves Mcl-1 untouched, and Mcl-1 is the member these cells lean on.* | canine cells | [Peter B, Cerny-Reiterer S, Hadzijusufovic E, et al. The pan-Bcl-2 blocker obatoclax promotes the expression of Puma, Noxa and Bim mRNA and induces apoptosis in neoplastic mast cells. J Leukoc Biol 2014;95(1):95-104.](https://doi.org/10.1189/jlb.1112609) |
+
+### I. The immune system
+
+| Route | Level | Defeats | Still works | What has been seen | Evidence | Sources |
+|---|---|---|---|---|---|---|
+| Taking the brake off is not the same as pressing the accelerator | whole tumour | blockade of the do-not-eat-me signal, as a canine SIRP-alpha fusion | radiation; KIT kinase inhibitor (toceranib, masitinib, imatinib) | Blocking the do-not-eat-me signal removes a brake. A macrophage still needs a pro-phagocytic signal on the target and a macrophage present to read it, and this tumour holds few innate effectors. Carried at class strength and listed because a treatment class may not sit in this catalogue with no route against it. | class | none found |
 
 ## 3. Which classes of treatment a whole-tumour route defeats
 
@@ -192,7 +208,9 @@ A class with a whole-tumour route against it cannot carry a closure alone at any
 
 | Class of treatment | Whole-tumour routes that defeat it |
 |---|---|
-| natural killer cells grown from the dog and put back | Too few innate killers inside the tumour |
+| blockade of the do-not-eat-me signal, as a canine SIRP-alpha fusion | Taking the brake off is not the same as pressing the accelerator |
+| a blocker of the survival proteins, given by mouth | none listed |
+| natural killer cells grown from the dog and put back | Too few innate killers inside the tumour; The cell sheds the handles an innate killer grips |
 | surgical removal | A tumour graded low that behaves as high |
 | removal of the draining node | none listed |
 | radiation | Cells that take the damage and do not die; Cells that survive the radiation dose |
@@ -203,8 +221,8 @@ A class with a whole-tumour route against it cannot carry a closure alone at any
 | lomustine | Repair of the damage lomustine does; Cells that take the damage and do not die |
 | chlorambucil | Cells that take the damage and do not die |
 | prednisolone | Pumps that throw the drug back out; Too little steroid receptor; Cells that take the damage and do not die |
-| anti-PD-1 antibody | Too few exhausted T cells for a checkpoint antibody to release; Brakes other than the one the antibody blocks; Too few innate killers inside the tumour; The antibody binds but nothing kills |
-| anti-KIT antibody | Less KIT on the cell surface for an antibody to find; Too few innate killers inside the tumour; The antibody binds but nothing kills |
+| anti-PD-1 antibody | Too few exhausted T cells for a checkpoint antibody to release; Brakes other than the one the antibody blocks; Too few innate killers inside the tumour; The antibody binds but nothing kills; The cell tells the eater not to eat it |
+| anti-KIT antibody | Less KIT on the cell surface for an antibody to find; Too few innate killers inside the tumour; The antibody binds but nothing kills; A shed copy of the target mops the antibody up in the blood; The cell tells the eater not to eat it; The cell turns up its own protection against complement |
 | interleukin-12 given into the tumour | Brakes other than the one the antibody blocks |
 | tumour-killing virus | none listed |
 | HSP90 inhibitor | none listed |
@@ -358,6 +376,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - O'Keefe 1987. systemic disease, 16 dogs, necropsy. PMID 3506091. Read as: abstract. [doi:10.1111/j.1939-1676.1987.tb01990.x](https://doi.org/10.1111/j.1939-1676.1987.tb01990.x)
 - Ojeda 2026. electrochemotherapy alone, 29 dogs. PMID 41742563. Read as: abstract. [doi:10.1093/jvimsj/aalaf081](https://doi.org/10.1093/jvimsj/aalaf081)
 - Ozaki 2002. gastrointestinal form, 39 dogs. PMID 12243465. Read as: abstract. [doi:10.1354/vp.39-5-557](https://doi.org/10.1354/vp.39-5-557)
+- Peter B, Cerny-Reiterer S, Hadzijusufovic E, et al. The pan-Bcl-2 blocker obatoclax promotes the expression of Puma, Noxa and Bim mRNA and induces apoptosis in neoplastic mast cells. J Leukoc Biol 2014;95(1):95-104.. cell-line study. PMID 24052572. Read as: abstract. [doi:10.1189/jlb.1112609](https://doi.org/10.1189/jlb.1112609)
 - Pizzoni 2018. prospective, 45 dogs, stage IV. PMID 28233400. Read as: abstract. [doi:10.1111/vco.12306](https://doi.org/10.1111/vco.12306)
 - Poirier 2006. irradiated bed after incomplete excision, 45 dogs. PMID 17088389. Read as: abstract. [doi:10.5326/0420430](https://doi.org/10.5326/0420430)
 - Ramdass 2021. case report, fluid in chest and abdomen. PMID 34859469. Read as: abstract. [doi:10.1111/vcp.13050](https://doi.org/10.1111/vcp.13050)
@@ -396,6 +415,7 @@ According to PubMed, from which every record below with a PubMed identifier was 
 - Warland 2014. staging series, 220 dogs. PMID 23240829. Read as: abstract. [doi:10.1111/vco.12012](https://doi.org/10.1111/vco.12012)
 - Weishaar 2014. node classification, 41 cases. PMID 25172053. Read as: abstract. [doi:10.1016/j.jcpa.2014.07.004](https://doi.org/10.1016/j.jcpa.2014.07.004)
 - Weishaar 2018. randomised trial, toceranib against vinblastine, 88 dogs. PMID 29194765. Read as: abstract. [doi:10.1111/jvim.14889](https://doi.org/10.1111/jvim.14889)
+- Weiskopf K, Anderson KL, Ito D, et al. Eradication of canine diffuse large B-cell lymphoma in a murine xenograft model with CD47 blockade and anti-CD20. Cancer Immunol Res 2016;4(12):1072-87.. xenograft study with canine-specific reagents. PMID 27856424. Read as: abstract. [doi:10.1158/2326-6066.CIR-16-0105](https://doi.org/10.1158/2326-6066.CIR-16-0105)
 - Whittemore 2019. randomised trial of prednisone in 24 healthy dogs with endoscopy. PMID 31593364. Read as: abstract. [doi:10.1111/jvim.15630](https://doi.org/10.1111/jvim.15630)
 - Wiley 2023. case report, primary in the heart. PMID 37269789. Read as: abstract. [doi:10.1016/j.jvc.2023.05.005](https://doi.org/10.1016/j.jvc.2023.05.005)
 - Yale 2020. case report with necropsy, heart and pericardium. PMID 33222871. Read as: abstract. [doi:10.1016/j.jcpa.2020.08.006](https://doi.org/10.1016/j.jcpa.2020.08.006)

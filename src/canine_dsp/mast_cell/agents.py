@@ -260,6 +260,27 @@ _A = (
                "granzyme B and NKp46 near 100%), and the path to this disease is the same procedure. Indirect, "
                "because the disease is osteosarcoma. No harm figures are registered in this disease, so it cannot "
                "enter a scored programme until its load is charged."),
+
+    # ---- two candidates aimed at the two routes that bind, both with their kill ASSUMED and therefore OUT of the
+    # ---- catalogue a closure is searched over. They are on the record because a class is excluded only for a
+    # ---- stated scientific reason, never for having no canine number -- and the reason here is that neither has
+    # ---- a depth anybody can derive yet, not that the mechanism is wrong.
+    Agent("phagocyte_checkpoint_blocker", "A canine SIRP-alpha fusion that blocks the do-not-eat-me signal",
+          "phagocyte_checkpoint", "near future", _SYSTEMIC, cycles=6.0, days=168.0, kill_is_assumed=True,
+          note="Aimed squarely at the innate route the body's answer turns on. The canine axis is conserved, the "
+               "canine-specific molecule has been made, it drives phagocytosis of canine cancer cells, it works "
+               "alone in a mouse carrying canine lymphoma, and with a tumour-specific antibody it cured every such "
+               "mouse. What it has no figure for is a depth of kill in a dog, so it contributes nothing to any "
+               "closure here and is reported separately. Its natural partner in this catalogue is the anti-KIT "
+               "antibody, which is the tumour-specific antibody this disease already has."),
+    Agent("bcl2_blocker", "A pan-Bcl-2 blocker", "bh3_mimetic", "near future", _SYSTEMIC_SMALL_MOLECULE,
+          cycles=6.0, days=168.0, kill_is_assumed=True,
+          note="Aimed at the other route that binds, raised survival proteins. Neoplastic mast cells express "
+               "Mcl-1, Bcl-2 and Bcl-xL, and a pan-blocker halved growth of the canine mastocytoma line C2 at 0.74 "
+               "micromolar with apoptosis confirmed and on-target resistance when the proteins were forced back "
+               "up. Growth inhibition in a line is not a kill per day in a dog, so the depth stays assumed. Note "
+               "the pan requirement: a selective Bcl-2 blocker leaves Mcl-1, and Mcl-1 is the one these cells "
+               "lean on."),
 )
 
 AGENTS: dict = {a.key: a for a in _A}
