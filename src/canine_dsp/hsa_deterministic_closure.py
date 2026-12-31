@@ -293,7 +293,7 @@ ROUTES: tuple[Route, ...] = (
     Route("3", "target-site mutation", ("vaccine_T_cell_arm", "vaccine_antibody_arm"), DERIVED,
           "also sets the bar; bounded above by the no-drug ceiling at +6.8%"),
     Route("4", "antigen / MHC-I loss",
-          ("vaccine_antibody_arm", "anti_PD_1", "lomustine", "temozolomide"), TRANSFERRED,
+          ("vaccine_antibody_arm", "lomustine", "temozolomide"), TRANSFERRED,
           "eVim's target needs no MHC. THE BRAIN-PENETRANT ALKYLATORS WERE ADDED 2026-12-31 and "
           "they are what closes this route INSIDE THE CNS. Until then that cell was closed by "
           "anti_PD_1 alone, whose CNS reach is declared True on the argument that the antibody acts "
@@ -304,17 +304,37 @@ ROUTES: tuple[Route, ...] = (
           "withdrawn the same day (see route 14). The alkylators close it A FORTIORI: route 8 is "
           "this escape PLUS drug resistance and they already close that, so a clone that has lost "
           "its badge but not its drug sensitivity is the strictly easier case. "
-          "See hsa_distant_credit.THE_BETTER_ACCESSED_MECHANISM_WAS_SPEAKING_FOR_BOTH."),
+          "See hsa_distant_credit.THE_BETTER_ACCESSED_MECHANISM_WAS_SPEAKING_FOR_BOTH. "
+          "ANTI_PD_1 IS NOW REMOVED FROM THIS ROUTE ALTOGETHER, later the same day: the morning's "
+          "repair treated the fault as a SITE problem and added the alkylators at the brain, but a "
+          "checkpoint antibody works by relieving the brake on a T cell and a T cell reads peptide "
+          "on MHC-I, so it cannot close MHC-I loss AT ANY SITE -- the defect was never about the "
+          "CNS. No mark moves, because the antibody arm (needs no MHC) and the two alkylators "
+          "already cover every occupied cell. hsa_mechanism_pairing is the check that found it."),
     Route("5", "rupture / haemorrhage", ("surgery",), TRANSFERRED,
           "closed by screening converting an emergency into an elective splenectomy. "
           "INTRACRANIAL haemorrhage is a separate lethal event no component treats"),
-    Route("6", "vaccine failure without antigen loss", ("anti_PD_1", "losartan"), TRANSFERRED),
+    Route("6", "vaccine failure without antigen loss", ("anti_PD_1", "losartan"), TRANSFERRED,
+          "THE PAIRING EXEMPTION, written 2026-12-31: this escape removes an unsuppressed T cell "
+          "and checkpoint blockade requires one, the same shape as the brain defect at routes 4 "
+          "and 14. It is sound here and not there for a stated reason: suppression WITHOUT antigen "
+          "loss is the licensed indication of the agent -- relieving it is its mechanism of "
+          "action, not a contradiction of it -- and suppression is a GRADED state where MHC-I loss "
+          "is binary at the clone. hsa_mechanism_pairing.EXEMPTIONS"),
     Route("7", "disease outside the resected compartment",
           ("vaccine_T_cell_arm", "vaccine_antibody_arm"), MEASURED,
           "22% of liver lesions found at surgery were missed on pre-op ultrasound"),
     Route("8", "antigen inadequacy on day zero (antigen-null AND drug-resistant)",
           ("doxorubicin", "eBAT", "lomustine", "temozolomide"), TRANSFERRED,
-          "~1,300 cells needing 7.2 logs; doxorubicin 3.1-5.1 plus one early eBAT cycle 5.2-7.8"),
+          "~1,300 cells needing 7.2 logs; doxorubicin 3.1-5.1 plus one early eBAT cycle 5.2-7.8. "
+          "THE PAIRING EXEMPTION, written 2026-12-31: the escape says drug-resistant and the "
+          "closers are drugs, exactly the shape the pairing check looks for. The resistance meant "
+          "here is to the FIRST-LINE targeted pair, not to alkylators or anthracyclines -- "
+          "day-zero antigen inadequacy is defined against the vaccine and the cytotoxics are the "
+          "independent arm. The one place the exemption does NOT hold is MGMT-driven alkylator "
+          "resistance, which would defeat lomustine and temozolomide together because a "
+          "nitrosourea and a methylator are repaired by the same enzyme; that flag is unsourced "
+          "and now gates four cells. Doxorubicin and eBAT are unaffected by it"),
     Route("9", "anatomical sanctuary", ("vaccine_T_cell_arm", "anti_PD_1"), TRANSFERRED,
           "HSA is the largest single source of secondary brain tumours in dogs, 51/177 "
           "(Snyder 2008, PMID 18289306)"),
@@ -331,7 +351,7 @@ ROUTES: tuple[Route, ...] = (
     Route("13", "dormancy / quiescence", ("vaccine_T_cell_arm", "vaccine_antibody_arm"), TRANSFERRED,
           "immune killing is not growth-dependent"),
     Route("14", "B2M / TAP loss",
-          ("vaccine_antibody_arm", "anti_PD_1", "lomustine", "temozolomide"), TRANSFERRED,
+          ("vaccine_antibody_arm", "lomustine", "temozolomide"), TRANSFERRED,
           "closed by the antibody arm and the checkpoint antibody. THE MISSING-SELF BACKUP IS "
           "WITHDRAWN as a closure argument (2026-12-31): it was the sentence 'badge-less cells also "
           "become visible to natural killer cells' with no rate, no trial and no transfer behind "
@@ -342,9 +362,18 @@ ROUTES: tuple[Route, ...] = (
           "two agents plus a free argument to two agents. CORRECTED LATER THE SAME DAY: that "
           "narrowing left the CNS cell resting on anti_PD_1 alone, i.e. on T cells, against a clone "
           "that has lost the very machinery a T cell reads -- B2M/TAP loss is MHC-I loss one step "
-          "upstream. The brain-penetrant alkylators are added for the reason given at route 4"),
+          "upstream. The brain-penetrant alkylators are added for the reason given at route 4. "
+          "AND ANTI_PD_1 IS NOW REMOVED HERE TOO: the agent that acts through a T cell cannot "
+          "close the loss of what a T cell reads ANYWHERE, not merely in the brain. No mark "
+          "moves"),
     Route("15", "Tregs and MDSCs", ("losartan", "eBAT", "anti_PD_1"), TRANSFERRED,
-          "CCR2 recruitment and uPAR+ myeloid depletion; COX-2 inhibition for the Treg axis"),
+          "CCR2 recruitment and uPAR+ myeloid depletion; COX-2 inhibition for the Treg axis. "
+          "THE PAIRING EXEMPTION, written 2026-12-31: anti_PD_1 requires the unsuppressed T cell "
+          "this escape removes, exempted for the reason at route 6. But PD-1 is ONE suppressive "
+          "axis among several and its blockade can enhance regulatory T cell function rather than "
+          "only relieving it, so this route is sound because of its TWO OTHER closers, which act "
+          "on the myeloid compartment without needing a T cell. If a later change ever leaves "
+          "anti_PD_1 the sole closer here, that is not acceptable"),
     # ADDED 2026-12-31, with the BONE site. This route exists because adding the site exposed that
     # the terminal event at bone is MECHANICAL and no kill term in the model addresses it.
     # closed_by is deliberately EMPTY on entry, so the cell reads OPEN until something real is

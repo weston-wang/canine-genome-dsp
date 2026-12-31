@@ -224,7 +224,22 @@ def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
 
 
 def draw(n: int, seed: int = 41, activator_permanent: bool = False,
-         persistence_max_days: float = 3162.0) -> dict:
+         persistence_max_days: float = 3162.0, attribution: float | str = 1.0) -> dict:
+    """Draw the parameter space.
+
+    ``attribution`` governs the one choice that decides the corner. The activator's trial reports a
+    SURVIVAL GAIN, and a gain has to be attributed to an interval before it can become a rate. At
+    1.0 the whole gain is attributed to the 56-day dosing window plus the swept persistence, which
+    is what this line has always done. At 0.0 it is spread over the whole survival span, which is
+    what a delay with no clearance readout looks like and is the mammary line's conversion; under
+    that reading the rate CANNOT REACH GROWTH for any hazard ratio, by construction. Pass "swept"
+    to put a flat prior over the attribution and carry the disagreement through the model.
+
+    hsa_delay_to_kill.THE_CORNER_IS_THE_DISAGREEMENT has the arithmetic and the reasoning. The
+    short of it: the corner is not a gap in how strong this agent is, it is the share of the space
+    where the two readings of its one trial disagree, and the agent's own 32-dog back-test
+    (hsa_backtest) lands between them.
+    """
     rng = np.random.default_rng(seed)
     cols = {k: np.empty(0) for k in ("days", "log_death", "log_left")}
     while cols["days"].size < n:
@@ -257,7 +272,12 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
     gained = control * (1.0 / hr - 1.0)
     p["tau"] = np.full(n, 1e9) if activator_permanent else 10.0 ** rng.uniform(0.0, np.log10(persistence_max_days), n)
     span = np.maximum(control / hr - 56.0, 1.0)
-    p["m0"] = gained / (56.0 + p["tau"] * (1.0 - np.exp(-span / p["tau"])))
+    window = 56.0 + p["tau"] * (1.0 - np.exp(-span / p["tau"]))
+    whole = control / hr
+    a = rng.uniform(0.0, 1.0, n) if attribution == "swept" else np.full(n, float(attribution))
+    p["attribution"] = a
+    # The interval the measured gain is attributed to, interpolated between the two readings.
+    p["m0"] = gained / (a * window + (1.0 - a) * whole)
     p["mix"] = rng.uniform(0.0, 1.0, n)
     p["loss_rate"] = 10.0 ** rng.uniform(-9.0, -6.0, n)
     return p

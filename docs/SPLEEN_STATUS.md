@@ -4277,3 +4277,87 @@ a prior and the mark records the uncertainty instead of resolving it.
 
 **One genuine instance, and it was found and fixed earlier tonight by a different relay:** palliative
 bone radiotherapy's harm was charged at zero because the row did not exist.
+
+---
+
+## The attribution carried as a prior, the pairing check, and the log-kill bar (2026-12-31, late)
+
+### 1. The attribution is now a swept parameter, and it moves the ten-year number, not the verdict
+
+`hsa_horizon.draw(..., attribution=)` interpolates the interval the activator's measured survival
+gain is attributed to: 1.0 is the dosing window plus swept persistence (what this line has always
+done), 0.0 spreads it over the survival span (the mammary conversion, under which the rate cannot
+reach growth for any hazard ratio). Default is 1.0, so nothing silently changed.
+
+| attribution | median kill, multiple of growth | corner share (m₀ < 1) | tumour dies out |
+|---|---|---|---|
+| dosing window, 1.0 | 1.224 | 0.436 | **0.656** |
+| swept U(0,1) | 0.702 | 0.758 | **0.390** |
+| survival span, 0.0 | 0.550 | 1.000 | **0.139** |
+
+**The route conjunction does not move.** The worst clone's margin is +1.0490 at the activator's
+corner value of 0.59, +1.0121 at the 0.5504 the span attribution implies, and **+0.4984 with the
+agent removed entirely.** The headline stands at 143 CLOSED, 5 PARTIALLY CLOSED, 0 OPEN. The reason
+the two layers disagree so sharply is that the conjunction already scores this agent at its corner
+value, where the ten-year simulation uses the whole distribution, whose median collapses. So the
+conjunction was always robust to the attribution and the ten-year figure never was. Under rule 12
+the conjunction is the verdict and the ten-year figure is the sensitivity statement, which is
+exactly the distinction this result needs.
+
+### 2. A route closed by an agent whose mechanism the escape itself disables
+
+Module `hsa_mechanism_pairing`, 7 tests. For every (route, closer) pair, the faculty the escape
+removes must not be a faculty the closer requires; where they intersect, the route's own note must
+say why. 37 pairs, 31 with no clash, 6 clashing with a written exemption, **0 defects**.
+
+**It found that this morning's repair was scoped to the wrong thing.** `anti_PD_1` was left in
+`closed_by` at routes 4 and 14 and the fault was treated as a CNS problem, fixed by adding two
+brain-penetrant alkylators at that site. But a checkpoint antibody works by relieving the brake on a
+T cell, and a T cell reads peptide on MHC-I, so **it cannot close MHC-I loss or B2M/TAP loss at any
+site.** The brain was only where it had no second closer to hide behind. `anti_PD_1` is now removed
+from both routes; no mark moves, because the antibody arm needs no MHC and the alkylators cover the
+rest. **A pairing defect has no site, and a repair that adds a second closer at one site leaves the
+unsound pair standing everywhere else.**
+
+Four other clashes stand, each now with its reason written where there was none: routes 6 and 15
+(checkpoint blockade against T-cell suppression — relieving suppression is the agent's mechanism of
+action, and suppression is graded where MHC-I loss is binary; 15 is nonetheless carried by its two
+myeloid closers, because PD-1 blockade can enhance regulatory T cell function rather than only
+relieving it) and route 8 three times over (the resistance meant there is to the first-line targeted
+pair, not to alkylators — except under MGMT, which would defeat both alkylators together and is this
+line's one unsourced flag).
+
+### 3. Closing a route is not clearing the tumour
+
+Module `hsa_log_kill`, 7 tests. **The objection does not land here, for a structural reason.**
+`hsa_horizon` carries absolute cell counts, applies each day's net rate to them, and switches to
+Poisson sampling below a million so a population can reach zero. The share that clears and the share
+whose delivered log kill meets the required one agree within a point (0.656 against 0.662), which is
+the check that the headline statistic **is** the log arithmetic rather than a rate comparison in its
+clothes.
+
+| | logs |
+|---|---|
+| required (post-splenectomy residual) | median **8.08** (5–95%: 6.42–9.36) |
+| delivered, window attribution | 19.18 → clears 0.656 |
+| delivered, swept | 5.80 → clears 0.390 |
+| delivered, span attribution | 2.74 → clears 0.139 |
+
+**Two convergences worth more than either figure.** The bladder line needs about eight logs from a
+1.1 cm³ pre-symptom lump; this line's 8.08 comes from a residual prior written months earlier for
+another purpose. And **under the pessimistic attribution this line's programme removes 2.74 logs,
+the same order as their best of 1.8** — so the difference between "this clears" and "this is a deep
+remission" is not a difference of programmes, it is the attribution of one trial's survival gain.
+
+**Three kinds of effect, now named on the face of the verdict:** the two operations are
+ALL-OR-NOTHING and not rates, which is why they survive the objection (a deleted compartment does not
+stop when a course stops); five elements are rates while given, of which the brake is a growth
+arrest and can never clear anything alone; anaesthesia is CONDITIONING, a cost of delivering another
+element, charged per episode from the protocol.
+
+**The two mechanical checks relayed with it both pass.** Compounding was guarded earlier the same
+night from the mast cell line's third fault, and this line was never exposed because its loads are
+whole-course by construction. No harm row carries both its own measurement and a class anchor (8 of
+8); the three class or cross-species anchors each sit where no measurement exists. The variant check
+was already on the record, in a field named `floor_from_the_wrong_cohort` — **a check becomes a
+habit only when the record has somewhere to put the answer.**
