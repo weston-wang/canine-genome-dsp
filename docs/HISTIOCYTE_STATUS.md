@@ -5316,3 +5316,41 @@ half the shortfall takes them to 89% and 86%. The central margin does not move a
 arginine depletion, acts in plasma and is therefore stronger peripherally than centrally, which is the
 opposite profile to everything else here and the right shape for two peripheral rows; its rate is
 ASSUMED, so nothing is credited and both rows still close on arrest alone at the central estimate.
+
+## 2026-12-31 (late): one measurement, one rate; and the row the beam cannot reach
+
+THREE CHECKS RELAYED FROM THE ORAL, MAMMARY AND SPLEEN LINES. Two came back clean and the third found
+a missing row, which is the one that matters.
+
+GROUP KILL INPUTS BY INPUT NAME, NEVER BY AGENT NAME (oral line, where five agents shared two kill
+inputs and the first closure added one antibody's rate twice). CLEAN here: the site margin sums
+exactly three rates and each reads a different measurement of a different chemistry acting DIRECTLY
+on the tumour cell -- a proteasome IC50, a tubulin IC50 against its own measured dog exposure, and an
+objective response share in this disease in dogs. Nothing in the sum relieves a brake on a shared
+effector. WHERE THE LINE IS EXPOSED, now a named record: three agents point at two immune effectors
+(checkpoint antibody at the T cell, CD47 blockade and clodronate at the macrophage) and none carries a
+rate, which is the only reason the sum is clean; two of those three act on the macrophage in OPPOSITE
+directions, since clodronate depletes the cell CD47 blockade would set to work. core/one_measurement_one_rate.py.
+
+THE CAP ON A TIME-DERIVED RATE IS THE CEILING OF ITS OWN RATIO, NOT ITS MEDIAN (oral line). The
+regrowth-derived cross-check has a ceiling of 0.83 of the bar, so a STALL explains the whole band at
+every point in it, and the one case dosed to documentation gained 81 days beyond its 278 days of
+dosing, far short of outlasting the dosing period. NEITHER TOUCHES THE CREDITED RATE, which is a
+measured response share, i.e. shrinkage. The right reading of the cross-check is CONSISTENCY, not
+corroboration, and the line's report now says so.
+
+A SYSTEMIC ROUTE BEATS A STRONGER LOCAL ONE WHENEVER THE QUESTION IS ADJUVANT (mammary line). This
+found a MISSING ROW. The intrathecal bolus is safe on the rule, because it is not aimed: it
+distributes through the whole fluid compartment and reaches invisible leptomeningeal disease by
+construction. The focused-ultrasound beam must be AIMED, and while the resection bed is a known volume
+so the invading-edge row keeps its gain, A DISTANT INTRAPARENCHYMAL DEPOSIT AWAY FROM THE BED HAD NO
+ROW AT ALL. The edge closes only under the beam: +0.0926/day with the gain of 4.95 and -0.0076/day
+without it. Scored rather than assumed either way: the distant deposit is the EASIEST of the three
+rows needing the arrest term, 13.8% of the growth rate against 21.1% and 27.2%, closing in 86.5% of
+the arrest prior -- because systemic exposure alone already covers 86% of the bar there. IT IS A HOLD
+AND NOT A CLEAR, and it is the clearest case on this line of why the two had to be separated: the beam
+is what buys clearance at the bed. core/adjuvant_route.py.
+
+TWO CALCULATIONS CONTAINING DIFFERENT AGENTS (spleen line) is now a structural test rather than a
+habit: the clearing arithmetic must take a margin as an argument and never assemble one from an agent
+set of its own, so the holding and clearing layers cannot drift apart agent by agent.

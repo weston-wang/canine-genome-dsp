@@ -582,3 +582,43 @@ ARRIVAL_AGAINST_ENGAGEMENT = {
         "in dogs with this disease, which is an outcome downstream of both arrival and engagement. "
         "The one canine brain-site datum is a single case report (PMID 39761568)."),
 }
+
+
+#: The dosing period and the survival time of the one canine intracranial case dosed to documentation
+#: (PMID 39761568): 278 days of low-dose lomustine, 359 days of survival.
+DOCUMENTED_DOSING_AND_SURVIVAL: tuple[float, float] = (278.0, 359.0)
+
+
+def a_time_derived_rate_is_capped_at_its_own_CEILING(bar: float = 0.055) -> dict:
+    """THE CAP ON A TIME-DERIVED AGENT IS THE CEILING OF ITS OWN RATIO, NOT ITS MEDIAN (oral line).
+
+    That line's four time-derived agents each gain LESS TIME THAN THEIR OWN DOSING PERIOD -- 63 days
+    against 105 of dosing, 95 against 140, 297 against 730, 45 against 730 -- so a STALL explains
+    every one of them and none closes a growth-rate deficit at any dose.
+
+    Run here against the regrowth-derived cross-check, which this line has already shown to be capped
+    at the bar by construction. The sharper question the oral line asks is where its CEILING sits,
+    because a ceiling below the bar means a stall explains the WHOLE band rather than part of it.
+    """
+    lo, hi = LOMUSTINE_KILL_IMPLIED_BY_REGROWTH
+    dosing, survival = DOCUMENTED_DOSING_AND_SURVIVAL
+    return {
+        "implied_kill_range_per_day": (lo, hi),
+        "ratio_of_its_CEILING_to_the_bar": round(hi / bar, 4),
+        "ratio_of_its_MEDIAN_to_the_bar": round(((lo + hi) / 2.0) / bar, 4),
+        "a_stall_explains_the_whole_band": hi / bar < 1.0,
+        "dosing_days": dosing,
+        "survival_days": survival,
+        "gain_beyond_the_dosing_period_days": round(survival - dosing, 1),
+        "the_gain_outlasts_the_dosing_period": survival - dosing > dosing,
+        "verdict": (
+            "THE TIME TEST IS INCONCLUSIVE FOR THIS DRUG AND SAYS SO. Its ceiling is 0.83 of the "
+            "bar, below 1.0, so a stall rather than shrinkage explains the regrowth band at EVERY "
+            "point in it, not merely at its median; and the one case dosed to documentation gained "
+            "81 days beyond its 278 days of dosing, far short of outlasting the dosing period, "
+            "which is the discriminator. NEITHER FINDING TOUCHES THE CREDITED RATE, because the "
+            "credited rate is not time-derived: it is an objective RESPONSE share, i.e. measured "
+            "shrinkage, which is uncapped evidence. So the two derivations agree in value while "
+            "only one of them is entitled to claim the tumour shrank -- and it is the credited one. "
+            "The right reading of the cross-check is CONSISTENCY, not corroboration."),
+    }
