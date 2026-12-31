@@ -5957,3 +5957,27 @@ and the budget stops the course first. Those two need opposite searches, a new m
 longer or more persistent one.
 
 core/which_kill_carries_the_day.py. 710 core tests pass.
+
+### WHAT CLOSES THE 3.4%: TEN DAYS, A 1.7-FOLD DEEPER DEBULK, OR 0.002/DAY
+
+The strict gap is small enough to price exactly rather than call near. Three ways, and the useful
+finding is that TWO OF THE THREE ARE NOT PHARMACOLOGICAL.
+
+A LONGER COURSE: 288 days against the 278 documented, so TEN DAYS. It CANNOT BE SCORED EITHER WAY,
+because the toxicity budget has no exposure dimension and not even a parameter to pass, so it can
+neither afford nor refuse ten more days. That is the first live consequence of a defect recorded
+earlier tonight as having none.
+
+A DEEPER RESECTION: the documented window affords 6.28 logs at the best cells-lost margin against the
+6.5 needed, so a residual of 1.9 million cells instead of 3.2 million — A DEBULK 1.7 TIMES DEEPER. This
+is the only one of the three that is neither a drug nor a schedule, and the entry condition is already
+an operation this programme pays for in full (21 of 160 dogs by day 30, PMID 30668253). The open
+question is whether a deeper resection costs more mortality than it buys, which this line has the
+machinery to score and has not scored.
+
+MORE KILL: +0.002/day, about 4% of the best cells-lost margin. The smallest requirement this line has
+ever produced and the hardest to meet honestly, because the constraint is the EVIDENCE CLASS rather
+than the size — every agent in the programme has a rate and only one has a qualifying endpoint.
+
+WHICH TO PURSUE: the residual. It is the only one both scoreable with what this line has and not
+blocked by an evidence class.

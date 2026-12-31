@@ -145,3 +145,51 @@ WHY_EACH_OPEN_ROUTE_IS_OPEN: dict[str, dict] = {
                          "-- the drug arrives and kills, and the budget stops the course first."),
     },
 }
+
+
+def what_closes_the_three_point_four_per_cent() -> dict:
+    """The strict gap is small enough to be worth pricing exactly rather than calling it near.
+
+    THREE WAYS, and the useful finding is that two of them are not pharmacological at all.
+    """
+    from . import ten_year_horizon as tyh
+
+    m, logs = 0.0520, 6.5
+    needed_days = logs * lk.LN10 / m
+    affordable_logs = m * tyh.DOSING_WINDOW_DAYS / lk.LN10
+    return {
+        "a_longer_course": {
+            "days_needed": round(needed_days),
+            "extra_days_over_the_documented_window": round(needed_days - tyh.DOSING_WINDOW_DAYS, 1),
+            "verdict": ("TEN DAYS. That is how far this line is from a closure on cells-lost evidence "
+                        "alone: 288 days of dosing against the 278 documented. IT CANNOT BE SCORED "
+                        "EITHER WAY, because the toxicity budget has no exposure dimension and not "
+                        "even a parameter to pass, so it can neither afford nor refuse ten more days. "
+                        "That is the first live consequence of a defect recorded earlier tonight as "
+                        "having none."),
+        },
+        "a_deeper_resection": {
+            "logs_affordable_in_the_documented_window": round(affordable_logs, 2),
+            "residual_that_would_clear": f"{10 ** affordable_logs:.2e} cells",
+            "residual_assumed_now": f"{10 ** logs:.2e} cells",
+            "fold_deeper_debulk_needed": round(10 ** (logs - affordable_logs), 2),
+            "verdict": ("A DEBULK 1.7 TIMES DEEPER, from 3.2 million residual cells to 1.9 million. "
+                        "This is the one route of the three that is neither a drug nor a schedule, "
+                        "and the entry condition is already an operation this programme pays for in "
+                        "full -- 21 of 160 dogs by day 30. So the question is whether a deeper "
+                        "resection costs more mortality than it buys, which is a surgical trade this "
+                        "line has the machinery to score and has not scored."),
+        },
+        "more_kill": {
+            "extra_per_day_needed": 0.002,
+            "verdict": ("+0.002/day, about 4% of the best cells-lost margin, from an agent whose own "
+                        "endpoint shows cells lost. The smallest requirement this line has ever "
+                        "produced, and the hardest to meet honestly, because the constraint is the "
+                        "EVIDENCE CLASS rather than the size: every agent already in the programme "
+                        "has a rate, and only one of them has a qualifying endpoint."),
+        },
+        "which_to_pursue": (
+            "The residual, because it is the only one of the three that is both scoreable with what "
+            "this line has and not blocked by an evidence class. The longer course cannot be priced "
+            "at all and more kill needs a new measurement rather than a new drug."),
+    }

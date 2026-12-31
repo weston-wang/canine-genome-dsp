@@ -45,3 +45,13 @@ def test_the_two_reasons_a_route_is_open_call_for_opposite_work():
     assert "persistence, schedule or window" in w["NOT DEEP ENOUGH"]["means"]
     assert "CATALOGUE problem" in w["NOT REACHABLE"]["on this line"]
     assert "3.4%" in w["NOT DEEP ENOUGH"]["on this line"]
+
+
+def test_the_strict_gap_is_priced_three_ways_and_two_are_not_pharmacological():
+    r = wk.what_closes_the_three_point_four_per_cent()
+    assert r["a_longer_course"]["extra_days_over_the_documented_window"] < 11
+    assert "CANNOT BE SCORED EITHER WAY" in r["a_longer_course"]["verdict"], (
+        "the budget has no exposure dimension, so it can neither afford nor refuse ten more days")
+    assert 1.5 < r["a_deeper_resection"]["fold_deeper_debulk_needed"] < 2.0
+    assert r["more_kill"]["extra_per_day_needed"] == 0.002
+    assert "residual" in r["which_to_pursue"]
