@@ -380,7 +380,13 @@ KILL_READ_OFF_WHICH_TIME = {
 }
 
 
-def what_the_post_relapse_tail_does(tail: float = 0.58) -> dict:
+#: An arm shorter than this cannot hold a disease-free interval plus a post-relapse course, so it
+#: carries no tail. Stated, not fitted: the comparator it bears on is 63 days and the shortest arm
+#: that could plausibly hold both intervals is a few months.
+AN_ARM_TOO_SHORT_TO_HOLD_A_TAIL_DAYS = 120.0
+
+
+def what_the_post_relapse_tail_does(tail: float | None = None) -> dict:
     """Re-read each survival-derived kill off time to RELAPSE instead of time to DEATH.
 
     THE KEY RESULT IS THAT IT DOES NOT CANCEL UNIFORMLY, and the reason is the same one the sibling
@@ -388,6 +394,14 @@ def what_the_post_relapse_tail_does(tail: float = 0.58) -> dict:
     Where both arms are long the tail cancels in the ratio; where the comparator is short it does
     not, and the kill is overstated.
     """
+    # ENTRY 32. THESE WERE A BARE DEFAULT ARGUMENT, `tail: float = 0.58`, which is an UNDECLARED
+    # FIGURE -- no grade, no source, no subject -- and therefore invisible to every guard on this
+    # line, which is the fault this line found twice tonight in other people's fields. Stored as
+    # two ledger figures, separately, because the mechanism IS that the arms differ: one number
+    # applied to both arms asserts the cancellation that is the thing in question.
+    long_arm = LEDGER.get("nh.post_relapse_share_long_arm", "the post-relapse tail")
+    short_arm = LEDGER.get("nh.post_relapse_share_short_arm", "the post-relapse tail")
+    tail = long_arm.central() if tail is None else tail
     out = {}
     for key, (endpoint, t0, t1, why) in KILL_READ_OFF_WHICH_TIME.items():
         if t1 <= 0.0:
@@ -398,7 +412,7 @@ def what_the_post_relapse_tail_does(tail: float = 0.58) -> dict:
         # A comparator too short to contain a tail keeps its figure; the sibling line sets the
         # factor to one in exactly that case. 63 days from surgery to death leaves no room for a
         # disease-free interval plus a post-relapse course, so only the treated arm is shortened.
-        short = t0 < 120.0
+        short = t0 < AN_ARM_TOO_SHORT_TO_HOLD_A_TAIL_DAYS
         # ONE LIMITATION OF THIS TREATMENT, AND IT RUNS TOWARD THE PROGRAMME. The cancellation in
         # the both-arms-long case is exact only if the tail is the SAME FRACTION of each arm. The
         # tail grows with the survival, so a treated arm living 788 days plausibly spends a larger
@@ -406,7 +420,7 @@ def what_the_post_relapse_tail_does(tail: float = 0.58) -> dict:
         # by less than the COX-2 figure. Applying one fraction to both arms is the neutral choice
         # and is therefore slightly generous to the vaccine; no same-dogs pair exists here to
         # resolve it, so it is stated rather than swept into the figure.
-        t0_dfi = t0 if short else t0 * (1.0 - tail)
+        t0_dfi = t0 * (1.0 - short_arm.central()) if short else t0 * (1.0 - tail)
         t1_dfi = t1 * (1.0 - tail)
         off_relapse = max(0.0, 1.0 - t0_dfi / t1_dfi)
         out[key] = {
@@ -421,6 +435,11 @@ def what_the_post_relapse_tail_does(tail: float = 0.58) -> dict:
     moved = {k: v for k, v in out.items() if v.get("moves")}
     return {
         "tail fraction applied": tail,
+        "where that fraction comes from": (
+            f"{long_arm.grade}, second-hand: {long_arm.second_hand}. A second-hand figure may "
+            f"weight or orient and never carry a closure, so this correction is REPORTED and NOT "
+            f"applied to the catalogue"),
+        "is it applied to the catalogue": False,
         "per figure": out,
         "which move": tuple(moved),
         "verdict": (

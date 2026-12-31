@@ -78,13 +78,13 @@ That last row is the useful one. The thing standing between this programme and a
 
 ## How much of this rests on real measurements
 
-152 separate numbers go into the model, from 93 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
+154 separate numbers go into the model, from 93 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
 
 | grade | meaning | count |
 |---|---|---|
 | measured | measured in this disease, in dogs | 105 |
 | measured other dogs | measured in dogs, in another disease or setting | 12 |
-| derived | worked out from other measured numbers | 17 |
+| derived | worked out from other measured numbers | 19 |
 | transferred | carried across from another species, disease or drug class, with the direction of the transfer written down | 10 |
 | class assumption | no anchor exists in any species, so the drug class at its maximum tolerated dose is charged, labelled as an assumption | 8 |
 

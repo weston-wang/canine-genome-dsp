@@ -726,3 +726,38 @@ def test_the_report_cannot_show_a_raw_kill_sum_beside_a_holding_threshold():
     assert wide["how far the upper bound sits above it"] > 0.3, (
         "the stage IIIB gap was 0.384 when found; a much smaller gap means the verdict path has "
         "stopped applying dose or course weighting")
+
+
+def test_the_tail_fractions_are_declared_figures_and_cannot_carry_a_closure():
+    """Entry 32: `tail: float = 0.58` was an undeclared figure, invisible to every guard here.
+
+    Two separate ledger rows, because the mechanism IS that the arms differ -- one number applied to
+    both arms asserts the cancellation that is the question. The long arm is second-hand, so it may
+    weight or orient and never carry a closure.
+    """
+    from canine_dsp.mammary_evidence import LEDGER
+    import canine_dsp.mammary_inputs  # noqa: F401  (registers the ledger)
+
+    long_arm = LEDGER.get("nh.post_relapse_share_long_arm", "test")
+    short_arm = LEDGER.get("nh.post_relapse_share_short_arm", "test")
+    assert long_arm.second_hand, (
+        "the long-arm fraction reached this line through a relay, not a paper read here; dropping "
+        "the flag would let it carry a closure")
+    assert long_arm.role not in ("efficacy", "harm"), (
+        "a tail fraction is natural history; filing it as efficacy would make the validator refuse "
+        "it outright rather than let it weight a sensitivity")
+    assert short_arm.central() == 0.0 and not short_arm.second_hand, (
+        "the short arm is zero BY CONSTRUCTION -- 63 days cannot hold both intervals -- which is "
+        "a derivation, not a borrowed number")
+
+    r = cl.what_the_post_relapse_tail_does()
+    assert r["is it applied to the catalogue"] is False
+    assert abs(r["tail fraction applied"] - long_arm.central()) < 1e-9, (
+        "the function must read the ledger, not a literal; a bare default is what the guards walk "
+        "past")
+
+    # The catalogue must still hold the UNCORRECTED figure, or a second-hand number has carried a
+    # closure through the back door.
+    assert LEDGER.get("kill.cox2_inhibitor_adjuvant", "test").value[1] > 0.85, (
+        "the COX-2 kill has been corrected in the catalogue using a second-hand fraction; entry 30 "
+        "reports that correction as a sensitivity and may not apply it")

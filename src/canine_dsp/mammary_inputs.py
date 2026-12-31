@@ -317,6 +317,57 @@ LEDGER.add(
 # bar is DERIVED from the survival of untreated dogs, and cross-checked against proliferation.
 # =================================================================================================
 LEDGER.add(
+    # THE TWO HALVES OF THE POST-RELAPSE TAIL, STORED SEPARATELY (entry 32). They were a bare
+    # default argument, `tail: float = 0.58`, which is an UNDECLARED FIGURE: no grade, no source,
+    # no `about`, so the subject guard cannot see it and the inert-field audit walks past it. That
+    # is the same fault as the `bound` field nothing read (entry 6) and the orphaned harm row
+    # (entry 26), committed by me in the act of fixing a third one. Two separate figures, because
+    # the whole mechanism is that the two arms differ: a tail cancels in a ratio of two survivals
+    # only when both arms carry the SAME fraction, so storing one number asserts the thing in
+    # question. A sibling line holds a same-dogs pair for its own disease; this one does not, so
+    # the long arm is declared at the grade that honesty allows and therefore CANNOT carry a
+    # closure, which is why the catalogue still holds the uncorrected COX-2 figure.
+    Input("nh.post_relapse_share_short_arm", "share of a SHORT survival that falls after the "
+          "cancer has already come back", NATURAL_HISTORY, DERIVED, (), "range", (0.0, 0.0),
+          derivation="zero by construction, not by assumption: the comparator this bears on is a "
+                     "median of 63 days from surgery to death (Lavalle 2012). A disease-free "
+                     "interval plus a post-relapse course cannot both fit inside 63 days, so "
+                     "there is no tail to remove from that arm. This is what makes the ratio fail "
+                     "to cancel, and it is the whole of the correction in entry 30",
+          note="applies to any arm short enough that the two intervals cannot both fit; the "
+               "threshold used is 120 days, stated in mammary_closure, not fitted"),
+    Input("nh.post_relapse_share_long_arm", "share of a LONG survival that falls after the cancer "
+          "has already come back", NATURAL_HISTORY, DERIVED, (), "range", (0.5722, 0.5722),
+          derivation="1 - 243/568, from a disease-free interval of 243 days inside a 568-day "
+                     "survival. THE ARITHMETIC IS CHECKABLE AND ITS TWO INPUTS ARE NOT: both "
+                     "reached this line through a relay from a sibling line, not from a paper "
+                     "read here, which is what second_hand records. NOT graded ASSUMED, because "
+                     "ASSUMED on this line means a number with NO basis at all and this one has a "
+                     "basis -- a same-dogs measurement -- that is merely unread here. Grading it "
+                     "ASSUMED would also have preserved this line's 'no ASSUMED inputs' property, "
+                     "which is exactly why that was not the reason for choosing",
+          note="A SIBLING LINE REPORTS THIS MEASURED IN THE SAME DOGS, in another disease and at "
+               "another site. Because it is second-hand it may weight or orient and never carry a "
+               "closure, so entry 30's correction is REPORTED as a sensitivity and is NOT applied: "
+               "kill.cox2_inhibitor_adjuvant still holds 0.25-0.89. Once the source is read this "
+               "becomes TRANSFERRED with a written direction and the correction can be applied. "
+               "WHAT THAT TRANSFER WOULD HAVE TO ARGUE: the tail is a function of the survival's "
+               "LENGTH, and 568 days is the same order as this line's 570 and 788, so length is "
+               "the property that matches; disease, site and treatment all differ with no "
+               "direction yet established, so it is carried two-sided. Superseded text kept: "
+               "1 - 243/568 = 0.5722."
+               "0.5722 measured in the SAME DOGS -- a disease-free interval of 243 days inside a "
+               "568-day survival -- but in another disease, at another site, and it reached this "
+               "line through a relay rather than a paper read here. An assumed figure may not "
+               "carry a closure, so entry 30's correction is REPORTED as a sensitivity and is NOT "
+               "applied to the catalogue, which is why kill.cox2_inhibitor_adjuvant still holds "
+               "0.25-0.89. The moment the source is read it becomes TRANSFERRED with a written "
+               "direction and the correction can be applied. WHAT THE TRANSFER WOULD HAVE TO "
+               "ARGUE: the tail is a function of the survival's LENGTH, and 568 days is the same "
+               "order as this line's 570 and 788, so length is the property that matches; what "
+               "differs is disease, site and treatment, and no direction is yet established for "
+               "those, so it is carried two-sided",
+          second_hand=True),
     Input("nh.residual_burden_log10", "log10 of the number of tumour cells left in the dog after "
           "an operation that the pathologist calls complete", NATURAL_HISTORY, DERIVED,
           ("nguyen2018", "kim2024"), "range", (3.0, 9.0),

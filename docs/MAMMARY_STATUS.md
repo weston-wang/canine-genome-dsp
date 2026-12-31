@@ -34,7 +34,7 @@ delivers at most **0.475**, so in every stratum the burden rises throughout.
 **785 route-by-site cells across 47 routes and 30 occupied sites; every one is OPEN on both
 readings.** The site table has **41 rows**, one per barrier class of the body, of which 30 are
 occupied, 3 not applicable and 8 not shown to be occupied. 18 treatment classes (12 in the model, 2 excluded with reasons, 4 not yet assessed), 15
-agents (12 exist today, 3 near-future, none theoretical), 152 inputs, 93 sources, none graded ASSUMED.
+agents (12 exist today, 3 near-future, none theoretical), 154 inputs, 93 sources, none graded ASSUMED.
 
 ### Why it does not close, in one line each
 
@@ -2379,3 +2379,46 @@ living 788 days plausibly spends a larger share after relapse than a comparator 
 case the vaccine's kill also falls, by less than the COX-2 figure. Applying one fraction to both arms is
 the neutral choice and is therefore slightly generous to the vaccine. No same-dogs pair exists in this
 disease to resolve it, so it is stated on the face of the code rather than swept into the figure.
+
+---
+
+## Thirty-second entry (2026-12-31) — the tail fraction was an undeclared figure, in the act of fixing one
+
+A sibling line, having worked its own factor out explicitly, pointed out that the limitation recorded in
+the thirtieth entry's addendum — one fraction applied to both arms — was **stated on the face of the code
+and therefore not computable**, and that this line's own experience tonight is that *a constant never
+declared as a figure is what the guards walk past*. That is right, and it is worse than it looks: the
+fraction lived as `tail: float = 0.58`, a bare default argument, so it had no grade, no source and no
+subject, and nothing on this line could see it. **That is the same fault as the `bound` field only the
+validator read (entry 6) and the harm row no agent claimed (entry 26) — committed by me while fixing a
+third one.** The figure was also another disease's measurement used as a default with no written
+transfer, which is this line's own rule 15.
+
+Both halves are now ledger rows, **stored separately, because the mechanism is that the arms differ** —
+one number applied to both asserts the very cancellation in question:
+
+| row | value | grade | why |
+|---|---|---|---|
+| `nh.post_relapse_share_short_arm` | 0.0 | DERIVED | **zero by construction, not by assumption**: the comparator is 63 days from surgery to death, and a disease-free interval plus a post-relapse course cannot both fit inside it. This is what makes the ratio fail to cancel, and it is the whole of the correction |
+| `nh.post_relapse_share_long_arm` | 0.5722 | DERIVED, `second_hand` | 1 − 243/568, a same-dogs pair in another disease at another site, **reached here through a relay rather than a paper read here** |
+
+**The grade was chosen against the convenient answer.** ASSUMED would also have been available, and would
+have preserved this line's "no ASSUMED inputs" property — which is precisely why that was not the reason
+for choosing. ASSUMED here means *no basis at all*; this figure has a basis that is merely unread, which
+is what `second_hand` records. Grading to protect a property of the record is the same move as editing a
+number in a test, caught one entry earlier.
+
+**The consequence is the point.** A second-hand figure may weight or orient and never carry a closure, so
+entry 30's correction is **reported as a sensitivity and is not applied**: `kill.cox2_inhibitor_adjuvant`
+still holds 0.25–0.89, and a test fails if it is ever corrected using this fraction. Previously that
+restraint was implicit in my having restored the input by hand after measuring the effect; it is now
+enforced. The moment the source is read the row becomes TRANSFERRED with a written direction and the
+correction can be applied — and what that transfer must argue is already written down: the tail is a
+function of the survival's **length**, and 568 days is the same order as this line's 570 and 788, so
+length is the property that matches, while disease, site and treatment all differ with no direction yet
+established, so it is carried two-sided.
+
+Also recorded from the same relay, correcting what reached this line earlier: the sibling's two rows stop
+holding only at the **high** end of its swept factor, and its default is now the low end, bounded by its
+own calibrating measurement — so under the default those rows hold, and the measured part of that
+correction costs conditional-clearing rows rather than any holding row.

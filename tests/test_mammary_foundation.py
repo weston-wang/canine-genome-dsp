@@ -341,6 +341,22 @@ def test_the_current_answer_block_states_the_computed_counts_and_the_missing_pul
     assert f"{len(es.cells_to_score())} route-by-site cells" in head
     assert "No pull request exists for this branch, on purpose" in head
 
+    # ENTRY 32: the input and source counts were NOT guarded here, and they drifted -- the block
+    # read 152 inputs against a live 154 after two tail fractions were registered. A prose claim
+    # that no test computes is a prose claim that will drift; a sibling line found three of its
+    # eleven drifted in one night.
+    from canine_dsp.mammary_evidence import LEDGER, SOURCES
+    import canine_dsp.mammary_inputs  # noqa: F401  (registers the ledger)
+    assert f"{len(LEDGER._inputs)} inputs" in head, (
+        f"the block's input count has drifted from the live {len(LEDGER._inputs)}")
+    assert f"{len(SOURCES)} sources" in head, (
+        f"the block's source count has drifted from the live {len(SOURCES)}")
+    # The "none graded ASSUMED" claim is load-bearing and was deliberately not gamed in entry 32,
+    # where ASSUMED was available and declined because the figure has a basis, merely an unread one.
+    assumed = [k for k, i in LEDGER._inputs.items() if i.grade == "ASSUMED"]
+    assert not assumed, f"the block claims no ASSUMED inputs; these are graded ASSUMED: {assumed}"
+    assert "none graded ASSUMED" in head
+
 
 def test_no_field_quietly_stops_being_read():
     """Entry 6 found a `bound` field that only its own validator read, and a sibling line found a
