@@ -140,6 +140,13 @@ def build() -> str:
     ar_sb = _arr["detail"][str(_ak[1])]["share_of_the_arrest_prior_that_closes"]
     _hd = _lk.share_of_dogs_that_clear(n=4000)["share_of_DOGS_clearing_by_site"]
     hd_lo, hd_hi = min(_hd.values()), max(_hd.values())
+    from canine_dsp.core import holding_against_clearing as _hc
+    _hcr = _hc.side_by_side()
+    hc_hold, hc_clear, hc_rows = _hcr["holds"], _hcr["clears"], _hcr["rows"]
+    hc_thr = _hcr["clearing_threshold_per_day"]
+    _hcf = _hc.does_a_flatter_distribution_make_the_last_two_rows_robust(n=4000)["rows"]
+    _pf = [v["share_of_the_arrest_prior_that_closes"] for k, v in _hcf.items() if "perfused" in k]
+    _uv = [v["share_of_the_arrest_prior_that_closes"] for k, v in _hcf.items() if "uveal" in k]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -351,6 +358,13 @@ footer{{color:var(--muted);font-size:13px;max-width:78ch}}
     disease; heterogeneity between dogs is what produces a share at all. Response to the standard drug was already a per-dog state here, drawn at 29&ndash;46%; the residual burden was not,
     and now is. At no resistance <b>{hd_lo:.0%} to {hd_hi:.0%} of dogs</b> have a burden and response state that together admit clearance inside the documented window, depending on the site.
     This is not a cure rate. It is the share the arithmetic permits, every other assumption at its central value, and it is a statement about dogs rather than about our uncertainty.</p>
+    <p class="sub" style="margin:6px 0 0"><b>Holding and clearing are two verdicts, and this page now says which one every mark is.</b> Of {hc_rows} site rows, <b>{hc_hold} hold</b> and <b>{hc_clear} clear</b>.
+    Holding asks only for a margin above zero; clearing asks for <b>{hc_thr:.4f}/day</b>, which is {hc_thr/0.055:.0%} of the brain growth bar itself, so the two counts differ by nearly threefold.
+    Every CLOSED mark on this line is a <b>holding</b> statement. The marrow is outside both, because replacing a compartment is not a rate.</p>
+    <p class="sub" style="margin:6px 0 0"><b>How the dose is spread decides robustness, and an optimiser maximising margin cannot see it.</b> The two rows closed last lean on one arrest agent whose
+    fraction has never been measured in a dog. Giving a second mechanism a third of the shortfall moves perfused soft tissue from <b>{_pf[0]:.0%} to {_pf[1]:.0%}</b> of the arrest prior and the
+    uvea from <b>{_uv[0]:.0%} to {_uv[1]:.0%}</b>, with <b>no change to the central margin at all</b>. The candidate, arginine depletion, acts in plasma and so is stronger peripherally than
+    centrally, the opposite profile to everything else here. Its rate is assumed, so nothing is credited; both rows still close on arrest alone at the central estimate.</p>
   </div>
   <p class="sub" style="margin-top:8px"><b>Where margin traded against confidence, confidence was taken</b>, and that is defensible rather than merely cautious: the chosen margin is <b>2.71 times the growth bar</b> it has to beat, so what is given up is spare capacity and not the difference between closing and not closing. The alternative stays computed and on the record, with its price known, in case the bar is ever revised upward.</p>
 </section>
