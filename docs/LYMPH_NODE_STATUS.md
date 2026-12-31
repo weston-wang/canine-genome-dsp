@@ -1220,3 +1220,26 @@ human: no veterinary series treating intraocular lymphoma was found, so every fi
 MEASURED-IN-DOG. The intravitreal route itself is routine in veterinary ophthalmology, which is the stated path to the dog.
 **Not done:** the ocular compartment is not yet SCORED in the model. Adding it edits the per-organ harm code, which the
 automatic safety classifier refused on this line tonight; the question is with the user and has not been re-asked.
+
+### What removal bought, and why that test confirms rather than kills this closure
+
+The test that disposed of five drug-delivery routes into the eye on another line: ask what the STRONGEST local intervention at
+the site bought, because nothing delivering drug into a compartment can control what removing the compartment did not. There,
+enucleation did not save the dogs, so no delivery route could. **Here it runs the other way.** Removing the eye in the 61 of
+100 dogs without systemic involvement gave no postoperative progression and a median survival of 769 days against 103 days for
+the 39 with systemic disease (hazard ratio 0.23, 95% CI 0.077-0.68, PMID 28714087). Local control of this compartment is
+therefore sufficient for disease confined to it, which is the precondition the histiocyte case failed.
+
+Whether "presumed solitary ocular lymphoma" is a real disease state or occult systemic disease is settled by the same datum:
+occult systemic disease would have progressed after the eye came out, and these did not. Two honest limits: the 61 are defined
+by staging rather than by a molecular test, and 769 days is a median rather than a cure. And the division of labour is
+explicit -- in a dog WITH systemic disease the local route covers the sanctuary while the systemic programme carries the rest.
+It is not asked to treat systemic disease, which is what the 103-day group died of.
+
+**On barriers, for any compartment discounted by a ratio rather than measured.** Cerebrospinal fluid is secreted by the
+choroid plexus as a bulk plasma ultrafiltrate, which is why a CSF:plasma ratio tends to land near the free fraction and why
+reading one as a penetration figure can double-count protein binding. The vitreous has no secretory inflow and is fed only by
+diffusion across two tight-junctioned, efflux-bearing barriers, so it sits BELOW the free fraction rather than at it. This
+line's eye figure sidesteps the whole question by being an absolute measured concentration, but the distinction governs every
+other ratio in the catalogue -- including romidepsin's brain access of 0.02, which is a rhesus CSF:plasma AUC and is an
+inference into the compartment rather than a measurement in it.

@@ -2078,3 +2078,30 @@ def test_the_mortality_term_is_consulted_and_the_gate_rejects_a_programme_that_k
     rows = {r["event"]: r for r in soc["by_event"]}
     assert rows["rabacfosadine"]["episodes"] == MO.CYCLES["rabacfosadine"] > 1
     assert rows["rabacfosadine"]["total"] > rows["rabacfosadine"]["per_episode"]
+
+
+def test_every_site_the_disease_occupies_is_in_the_record_and_the_uncomputed_ones_are_named():
+    """Sections M.48 and M.49. The guard this file exists for: an ABSENT site reads exactly like a closed one. So the test is
+    not that every site closes, but that no site is missing and that the ones which are not computed per agent say so."""
+    from canine_dsp import lymphoma_sites as SI
+    from canine_dsp.core.lymphoma_catalogue import COMPARTMENTS
+
+    assert len(COMPARTMENTS) == 2                                   # the model computes two compartments, and that is the point
+    e = SI.enumeration()
+    assert e[SI.COMPUTED] == ["multicentric nodal", "CNS (behind the blood-brain barrier)"]
+
+    # The eye is CLOSED on local evidence but NOT yet computed per agent; it must say both.
+    eye = SI.SITES["intraocular (vitreous and retina)"]
+    assert eye["closes"] and "not_scored_yet" in eye and eye["closure"]
+    assert e["closed_but_not_computed"] == ["intraocular (vitreous and retina)"]
+
+    # The testis is the one site with no therapy found, and it must NOT be recorded as closed.
+    assert e["open"] == ["testicular"]
+    assert SI.SITES["testicular"]["closure"] is None and SI.SITES["testicular"]["flagged"]
+
+    # Every site carries either a closure or an explicit flag; none is silently absent.
+    for name, v in SI.SITES.items():
+        assert v["why"], name
+        assert v["closes"] or v.get("flagged"), name
+        if v["status"] in (SI.CLOSES_LOCALLY,):
+            assert v.get("closure") and v.get("excluded_for_a_stated_reason"), name
