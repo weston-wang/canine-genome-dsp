@@ -958,3 +958,31 @@ related fault that CAN happen here is the capped-evidence one, and the catalogue
 how each number was measured: 13 elements read a proportion that recurred, 3 a proportion free of
 metastasis, 1 a hazard ratio, 1 a share alive and 1 a time ratio. The hazard-ratio element was the
 checkpoint antibody, and it has just left the programme for an unrelated and better reason.
+
+
+**31. HOW RELIANCE IS DISTRIBUTED, WHICH IS A DIFFERENT QUESTION FROM HOW BIG THE MARGIN IS.**
+Removing each element of the recommended programme one at a time, the spread result is carried by
+**the killer cells at 66.3 per cent and the vessel vaccine at 33.5**, with every other element at
+essentially zero, and both of those are the OUTCOME-CALIBRATED pair, single arms against a stated
+baseline, which is the weakest evidential class in this catalogue. The local result leans the same
+way on one element: removing the bed reading moves it by 0.269, and that rests on 15 dogs. So this
+programme is the concentrated shape, not the flat one, and no amount of margin makes it robust.
+A flatter one exists and was tested: adding the macrophage activator, whose evidence is two arms of
+a randomised comparison, takes spread from 0.1046 to **0.0756** and the most-relied-on element from
+66.3 to 40.7 per cent of the result -- better on both counts -- and **fails the toxicity gate at
+0.369 on systemic inflammation** against the 0.33 budget. That rejection still rests on a class
+assumption, because neither canine trial of that agent reports an adverse-event count beyond mild
+fever, and it remains the input whose measurement would most change this programme.
+
+**32. WHAT HOLDING VERSUS CLEARING MEANS HERE, since it is the question behind the whole project.**
+A margin of kill per day against growth per day says only that the treatment beats the tumour while
+it is being given, and a budget that forces dosing to stop turns a durability claim into arithmetic
+about the cells left at the end. **This line has no kill rate and no growth rate at all.** Its
+quantity is the measured probability that a compartment still holds live tumour, taken from series
+that followed dogs for years AFTER treatment ended, so the figure is already a clearing figure
+rather than a holding one: 0 of 49 dogs recurring after a margin was taken on purpose is clearance
+observed once dosing had stopped. The honest limit of that is finding 18, and it is the same limit in
+different words: the follow-up behind the threshold is 24 months, and under the programme's own
+timing only 47.8 per cent of the eventual local failure has appeared by then. That is this line's
+version of the holding-and-clearing gap, it is computed rather than asserted, and it is the reason
+the threshold's evidence is weaker than the count 0 of 49 makes it look.
