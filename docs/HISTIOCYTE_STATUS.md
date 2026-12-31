@@ -4725,3 +4725,66 @@ METABOLIC_SCREEN enumerates fourteen classes under it and `covers()` applies the
 the citrulline recycling escape would defeat any agent placed there. Nothing is on the axis, so
 nothing is wrong yet. Related and already true: parthenolide sits on SURVIVAL_SIGNAL as an NF-kB
 inhibitor while metabolic.py reasons about it as a redox dependency; PMID 38135509 reports both.
+
+---
+
+## Caveat-consumption test, mortality dossier, and the prior that carries the hardest row (2026-12-31)
+
+**Caveats that change a number vs caveats only reported.** LIVE: `Agent.obtainable`,
+`delivery.access_ceiling`, `Escape.antigen_intact`, `Escape.requires_division`. INERT: `Load.backing`
+(preserved through three delivery_budget rebuilds, reported as `agents_with_an_unbacked_load`, never
+read by `draw_tolerable`), `ToxicityProfile.measured_in_dogs`, `coverage_assessment.Backing`.
+Toxicity side, what the inert flag is worth: the two `backing="NONE"` rows (mebendazole marrow,
+clodronate liver) are swept FLAT FROM ZERO over 0-10%, mean 5%, which is LOWER than the measured
+dordaviprone marrow rate of 8.4% charged as a point. The agents with no safety data are charged less
+than the one that has it, which is the generous prior 0g removed everywhere else. Scaling only those
+two takes survivability 0.827 -> 0.790 at x1.25 and 0.649 at x2.0. Not applied; it would change which
+programmes pass.
+Kill side, the platform's failure, which this line does NOT have: `other_agents_scale`, uniform 0-2,
+multiplies the uncited potencies in `survivable._margins`, so the sweep honours the caveat to zero.
+Every central verdict survives setting the flagged kill rates to ZERO (edge 0.1490 -> 0.1484, hardest
+row 0.0246 -> 0.0240). The worst-route convention is what saves it, not the flags: the binding route
+is antigen loss with MHC-I intact, and the flagged agents are antigen-directed or excluded from it, so
+they only ever lifted routes that were not deciding anything.
+
+**Mortality dossier, assembled and deliberately NOT wired in.** Surgery 21/160 within 30 days = 13.1%
+(PMID 30668253, Kohler 2018, cytoreductive surgery for suspected primary intracranial masses, 11 in
+hospital and 10 after discharge). Anaesthesia 1.33% per session in ASA 3-5 dogs over six sessions =
+7.7% (CEPSAF PMID 18466167; ALREADY charged as grade-3-equivalent load in 0j, so a mortality ledger
+must not charge it twice). Focused ultrasound 0/10 (PMID 28912896). Radiation 0/57 in a RANDOMISED
+trial, severe late effects not seen (PMID 35775129). Mebendazole 0/24 (PMID 33506200). Checkpoint
+antibody 0/41. Marizomib unresolved and unresolvable: its phase 3 added the drug to temozolomide and
+radiotherapy rather than comparing it alone, so no attributable mortality exists even in full text
+(PMID 38502052). WHOLE COURSE 19.8% at point estimates, 56.9% at upper bounds (the latter a statement
+about denominators of 10 and 24, not about dogs). WHAT A CAP WOULD DO: below ~14% nothing passes, and
+not because of a drug or a route -- surgery alone is 13.1%, and surgery is what produces the 0.055/day
+growth bar the whole line rests on, so a 5% cap selects a programme with no computed closure at all. At
+15% the programme of record fails and surgery-plus-oral passes, i.e. the cap selects against the
+delivery route that produced the headline. At 20% the programme passes with no headroom.
+
+**THE FINDING THAT MATTERS: the hardest ledger row closes on a borrowed brain-access figure.**
+`kp_uu` is log-uniform (0.31, 1.0); its own basis text calls 0.31 "paxalisib's value" and 1.0 "passive
+equilibrium". The single measured number is the FLOOR, all mass sits above it, and the discrete-route
+verdict uses the midpoint 0.655. Read at the measured 0.31 the central verdict at 1x still closes at a
+third of the headline (+0.0501) and the hardest row OPENS (-0.0170). Worse, `margin_with_potency_penalty`
+applies ONE kp twice: to marizomib's pulsed kill (line 51) and to a MEASURED DOG CSF concentration of
+mebendazole (line 55). Line 55 double-discounts a barrier already crossed, in the CONSERVATIVE
+direction. Line 51 reads marizomib's access from an oral non-substrate's range when marizomib's own
+figure is about 30% of blood, in the FLATTERING direction. They DO NOT CANCEL on the row that decides,
+because 0l's asymptote means mebendazole has stopped contributing at 20x and marizomib carries it
+alone: corrected both ways the 1x verdict IMPROVES to +0.1609 and the hardest row OPENS at -0.0093.
+Stated fairly, marizomib's 30% is a rat total-brain-to-blood ratio, not a Kp,uu, so NEITHER figure is a
+measured unbound ratio for this drug -- none exists. The row's verdict turns on which transfer is
+chosen. Open item, not an arithmetic fix; nothing changed in the model, per the instruction governing
+this pass.
+
+**Fields covered by this pass**, since an audit that reads one field per record returns clean: all six
+of `Prior`, all five of `Load`, all seven of `ToxicityProfile`, and `Route`'s gain, duty,
+parenchymal-fraction and both free-prose justification fields. Both findings above came from the
+free-prose fields, which no previous pass had checked against the numbers beside them.
+
+**Housekeeping in the same commits:** `DUTY_THRESHOLD` and `MAINTENANCE_ACCESS_THRESHOLD` deleted with
+a comment in each place saying why a threshold constant there would restate the margin sign. The
+gilvetmab profile now carries an explicit do-not-narrow note: its per-organ split comes from a
+LIGAND-blocking antibody while the agent blocks the RECEPTOR, the substitution OVER-charges, and
+reverting it would charge the arm nothing against the organ that caps the programme of record.

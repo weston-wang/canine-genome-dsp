@@ -96,8 +96,10 @@ LISAVANBULIN = "lisavanbulin (oral)"
 #: CNS access for a brain-penetrant MTA-cooperative PRMT5 inhibitor. NOT measured; swept.
 ACCESS_SWEEP = (0.30, 0.50, 0.80)
 CONSERVATIVE_ACCESS = 0.30
-#: Below this the maintenance arm cannot hold a new clone down on its own.
-MAINTENANCE_ACCESS_THRESHOLD = 0.50
+# No MAINTENANCE_ACCESS_THRESHOLD constant: `suppresses_second_primary()` computes
+# `maintenance_margin(access) > 0`, so the sign of a margin decides it and a threshold constant would
+# only restate that. Note the default CONSERVATIVE_ACCESS of 0.30 is BELOW the access at which the
+# arm holds; BY_ACCESS tabulates where it turns, and the header above says so in words.
 
 #: The presentations this breed actually gets. All carry the same recurrent lesion.
 BREED_PRESENTATIONS = ("primary CNS", "pulmonary", "disseminated")

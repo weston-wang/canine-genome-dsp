@@ -202,9 +202,14 @@ PROFILES = {
         secondary_axis=Organ.SEIZURE, secondary_fraction=0.55),
     "anti-PD-1 (gilvetmab)": ToxicityProfile(
         Organ.IMMUNE_MEDIATED, 0.30, True, "immune-mediated adverse events",
-        source="JVIM 2026 PMID 42247661. SEE core/checkpoint_load.py: the per-organ rates pooled "
-               "from three canine studies of a ligand-blocking antibody move most of this load off "
-               "this axis and onto the liver, which is where the events actually landed.",
+        source="JVIM 2026 PMID 42247661. DO NOT 'CORRECT' THIS BY NARROWING IT. The per-organ "
+               "split comes from three canine studies of a LIGAND-blocking antibody, while this "
+               "agent blocks the RECEPTOR: same pathway, adjacent class, not the same molecule. "
+               "The substitution is deliberate and it OVER-charges, because it moves load ONTO the "
+               "liver. Reverting to the single-axis figure would charge this arm nothing against "
+               "the organ that caps the programme of record, which is the wrong answer in the "
+               "flattering direction. The derivation is in docs/HISTIOCYTE_STATUS.md, NOT in "
+               "core/checkpoint_load.py, which does not exist.",
         secondary_axis=Organ.HEPATIC, secondary_fraction=0.20),
     "arginine depletion (pegylated arginine deiminase)": ToxicityProfile(
         Organ.CNS_LOCAL, 0.25, True,

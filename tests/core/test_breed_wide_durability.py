@@ -93,7 +93,7 @@ def test_clearance_is_faster_than_the_previous_answer():
 # --- maintenance: what ten years is actually made of -------------------------------------------------------------
 
 def test_maintenance_alone_suppresses_above_the_access_threshold():
-    assert bw.suppresses_second_primary(bw.MAINTENANCE_ACCESS_THRESHOLD)
+    assert bw.suppresses_second_primary(0.50)   # the sign of the margin is the gate
     assert bw.suppresses_second_primary(0.80)
 
 

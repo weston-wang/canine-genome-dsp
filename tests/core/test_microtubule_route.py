@@ -67,7 +67,7 @@ def test_the_duty_sweep_is_re_derived():
 
 
 def test_the_duty_threshold_is_where_the_parenchyma_turns_over():
-    assert mt.worst_margin(PARENCHYMA, duty=mt.DUTY_THRESHOLD) > 0
+    assert mt.worst_margin(PARENCHYMA, duty=0.6) > 0   # the sign of the margin is the gate
     assert mt.worst_margin(PARENCHYMA, duty=0.4) < 0
 
 

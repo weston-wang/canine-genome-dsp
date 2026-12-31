@@ -1708,6 +1708,202 @@ mechanisms for it in canine histiocytic cells. One agent, two modules, two axes.
 
 ---
 
+## 0r. Does a caveat change a number, or only get reported?
+
+The complementary test to 0q. For every flag in this line, find the code that consumes it and say whether
+it changes an output. Fields enumerated per record first, because a record read two fields at a time is
+how an audit returns clean.
+
+`Load` carries five fields (organ, low, high, backing, source). `ToxicityProfile` carries seven (axis,
+budget_fraction, measured_in_dogs, dose_limiting_event, source, secondary_axis, secondary_fraction).
+`Agent` carries nine. `Escape` carries seven.
+
+LIVE, changes an output:
+
+    Agent.obtainable          filters the pool in combination_search, deterministic_closure and
+                              delivery; drop it and the licensed-only ledger becomes the full one
+    delivery.access_ceiling   `min(agent.access * multiplier, ceiling)`, a real cap on a real product
+    Escape.antigen_intact     decides whether an antigen-directed agent counts at all, which is the
+                              single field that makes the binding route binding
+    Escape.requires_division  routes the persister row through DormancyModel instead of the margin
+
+INERT, reported and copied forward but never consumed:
+
+    Load.backing              preserved through every delivery_budget transformation (three places
+                              rebuild a Load and carry `ld.backing` across) and reported as
+                              `agents_with_an_unbacked_load`. Nothing in `draw_tolerable` reads it.
+    ToxicityProfile.measured_in_dogs    copied forward when tolerable_search scales a profile. Nothing
+                              branches on it.
+    coverage_assessment.Backing         consumed only as a filter for counting and printing.
+
+### What the inert flags would be worth if they were honoured
+
+TOXICITY SIDE. `backing` is inert as a field, but its consequence is partly encoded in the low/high
+range, and that is where the honest answer is. In the programme of record the ranges are:
+
+    measured in people    dordaviprone        four organs, each a POINT (0.084, 0.024, 0.027, 0.012)
+    measured in dogs      anti-PD-1           a POINT (0.059)
+    bounded by MTD        mebendazole liver   0.000 - 0.267
+    NONE                  mebendazole marrow  0.000 - 0.100
+    NONE                  clodronate liver    0.000 - 0.100
+
+The two NONE rows are swept FLAT FROM ZERO, which is the generous prior this project's own standing
+rule forbids and which section 0g removed everywhere else. A flat 0-10% has a mean of 5%, LOWER than
+the measured dordaviprone marrow rate of 8.4% charged as a point. So the two agents with no safety
+data are charged less, on average, than the agent that has it. Scaling only those two rows takes the
+survivable share from 0.827 to 0.812 at x1.1, 0.790 at x1.25, 0.753 at x1.5 and 0.649 at x2.0.
+Re-deriving them at class-at-MTD, as 0g did for the others, is the fix; it is not applied here because
+it would change which programmes pass.
+
+KILL SIDE, which is the platform's failure, and this line does not have it. catalogue.py states at the
+top that EVERY potency is assumed unless the note says otherwise, so the flag is near-universal. It is
+consumed: `edge_monte_carlo` carries a prior `other_agents_scale`, uniform 0 to 2, and
+`survivable._margins` multiplies the uncited agents' potency by it, so the sweep already honours the
+caveat all the way to zero. The discrete-route VERDICT, though, is taken at a scale of 1.0, which is
+reading a ceiling as a value. Recomputed at the central estimate with the flagged potencies scaled:
+
+    scale   edge 1x   fluid 1x   edge 20x   fluid 20x
+     1.00    0.1490     0.1664     0.0246      0.0420
+     0.90    0.1490     0.1646     0.0245      0.0402
+     0.75    0.1489     0.1619     0.0244      0.0375
+     0.50    0.1487     0.1574     0.0243      0.0330
+     0.00    0.1484     0.1484     0.0240      0.0240
+
+EVERY VERDICT SURVIVES SETTING THE FLAGGED KILL RATES TO ZERO, including the hardest ledger row at its
+20x reachable ceiling. The reason is the worst-route convention, not the flags: the binding route at
+the parenchyma is antigen loss with MHC-I intact, the flagged agents are antigen-directed or otherwise
+excluded from it, so they never contributed to the route that decides. They lift the routes that were
+never going to decide anything. The convention is what saves this line, and it would save any line
+scored on its worst route rather than its mean.
+
+## 0s. The mortality figures, assembled and deliberately not wired in
+
+This line has no mortality term (0q). Below is what would populate one, so the decision is a yes or no
+rather than another evening's work. NOTHING HERE IS IN THE COMPUTED MODEL and no verdict uses it.
+
+    component                       events / dogs      point     95% upper bound where zero
+    debulking surgery, 30-day       21 / 160           13.1%     --
+    anaesthesia, per course         1.33% per session   7.7%     (0.17% overall gives 1.0%)
+    focused ultrasound, no implant   0 / 10             0.0%     30.0%
+    radiation, randomised            0 / 57             0.0%      5.3%
+    mebendazole                      0 / 24             0.0%     12.5%
+    checkpoint antibody              0 / 41             0.0%      7.3%
+    marizomib                        ? / 749            unknown   unknown
+
+    whole course, point estimates                      19.8%
+    whole course, upper bounds                         56.9%
+
+Sources, from PubMed: surgery, Kohler 2018, 160 dogs after cytoreductive surgery for suspected primary
+intracranial masses, 21 deaths within 30 days, 11 in hospital and 10 after discharge, the suboccipital
+approach carrying higher odds (PMID 30668253). Anaesthesia, CEPSAF, 98,036 dogs, 1.33% in ASA 3-5
+animals and 0.17% overall (PMID 18466167); this line already charges that figure as grade-3-equivalent
+load in 0j, so a mortality ledger must not charge it twice. Ultrasound, 10 aged beagles, half-brain
+opening single or four weekly, one adverse event resolved within 24 hours, no tissue damage on
+follow-up imaging, no deaths (PMID 28912896). Radiation, a RANDOMISED controlled trial of 57 dogs with
+primary intracranial neoplasia, mild transient effects in 5 and severe late effects not seen (PMID
+35775129) -- the only randomised denominator in the table. Mebendazole, 24 patients, reversible grade
+3 transaminase rises and no deaths (PMID 33506200). Checkpoint antibody, 0 of 41 dogs across the two
+canine studies read in 0o.
+
+MARIZOMIB IS LEFT UNRESOLVED ON PURPOSE, and not for want of looking. Its phase 3 randomised 749
+patients and reports only that more grade 3/4 events occurred on the marizomib arm (PMID 38502052). Any
+death count in it is confounded by design, because marizomib was added to temozolomide and
+radiotherapy rather than compared alone, so even the full text cannot give a marizomib-attributable
+mortality. That is an analytic limit, not a missing lookup.
+
+### What the whole-course figure would do if it bound
+
+The upper-bound column is uninformative for the same reason the spleen line's is: 56.9% is a statement
+about denominators of 10 and 24, not about dogs. Read the point column.
+
+    a 5% cap    NOTHING PASSES, and not because of a drug or a route. Debulking surgery alone is 13.1%.
+                Surgery is also what produces the 0.055/day growth bar this entire line rests on; drop
+                it and the bar moves toward the untreated 0.19/day at which the hardest ledger row
+                already opens (0o). So a 5% cap does not select a safer programme, it selects a
+                programme with no computed closure at all.
+    a 15% cap   the programme of record fails at 19.8% and surgery with oral agents alone passes at
+                13.1%. The cap would select against the delivery route, which is the thing that
+                produced the headline in 0h.
+    a 20% cap   the programme of record passes at 19.8%, with no headroom whatever.
+
+So the cap is not a parameter to be picked. Any value below about 14% is a decision to treat this
+disease without debulking, and the growth bar moves when it is. That is the question worth putting to
+Wes, rather than a number.
+
+---
+
+## 0t. Every prior that names a bound, checked against where its mass sits
+
+A bound with mass above it is not a bound. Each prior in this line was checked against its own stated
+basis, reading all six fields of `Prior` (name, low, high, shape, basis, grade), not the name alone.
+Fields covered by this pass: for `Prior` all six; for `Load` all five; for `ToxicityProfile` all seven;
+for `Route` the gain, duty and parenchymal-fraction fields and both free-prose justification fields.
+The free-prose fields are where the findings below came from, and they had never been audited against
+the numbers beside them.
+
+CORRECT SHAPE:
+
+    ic50_nM (117-616)       the lowest and highest the source reports across six lines, with the note
+                            that the canine value may lie BELOW the range, which would only help
+    local_gain (4.0-5.9)    the measured 5.9 is the CEILING and all the mass is below it
+    duty (0.6-1.0)          brackets the uncited 0.80 on both sides
+    parenchymal_fraction    1.0 for four routes, but every one of those delivers through vasculature
+                            or directly into tissue, so each default is right for a reason
+
+### The one that carries the hardest row
+
+`kp_uu` is drawn log-uniform over (0.31, 1.0). Its own basis text says "Floor 0.31 is paxalisib's
+value" and "Ceiling 1.0 is passive equilibrium for a compound that is not pumped". So the single
+measured number is the FLOOR, all the mass sits above it, and the central estimate used for the
+discrete-route verdict is the midpoint, 0.655, more than double it. The ceiling is defensible on
+mechanism, since passive equilibrium for a confirmed non-substrate genuinely means the ratio tends to
+1.0, and `floor_sensitivity()` already reruns the sweep at 0.10. What was never done is read the
+VERDICT at the measured value:
+
+    Kp,uu     edge 1x   fluid 1x   edge 20x   fluid 20x
+    0.655      0.1490     0.1664     0.0246      0.0420      <- as reported
+    0.500      0.1063     0.1237     0.0059      0.0233
+    0.310      0.0501     0.0675    -0.0170      0.0004      <- the one measured value
+    0.100     -0.0185    -0.0011    -0.0423     -0.0249
+
+At the measured value the central verdict at 1x still closes, at a third of the headline, and THE
+HARDEST LEDGER ROW OPENS. That is about 0.042/day, three quarters of a growth unit.
+
+### And the reason it matters is a second defect in the same three lines of code
+
+`margin_with_potency_penalty` computes one `kp` and applies it twice:
+
+    line 51   marizomib's pulsed kill, multiplied by kp
+    line 55   a MEASURED DOG CSF concentration of mebendazole, multiplied by the same kp
+
+Line 55 is a double discount in the CONSERVATIVE direction: cerebrospinal fluid is already past the
+barrier, so multiplying a measured level in it by a plasma-to-brain ratio charges the same barrier
+twice. Line 51 is the FLATTERING direction: 0.31 to 1.0 is the range for an oral non-substrate small
+molecule, and marizomib is a different drug whose own figure is about 30% of blood. Separating them:
+
+    variant                                   edge 1x   fluid 1x   edge 20x   fluid 20x
+    as coded, one shared 0.655                 0.1490     0.1664     0.0246      0.0420
+    marizomib at its own 0.30                  0.1108     0.1282    -0.0136      0.0038
+    CSF double discount removed                0.1924     0.2100     0.0289      0.0463
+    both corrections                           0.1609     0.1783    -0.0093      0.0081
+
+THE TWO ERRORS DO NOT CANCEL ON THE ROW THAT DECIDES, and the reason is section 0l's own result. At
+20x resistance mebendazole has stopped contributing and marizomib carries the row alone, so the
+conservative error buys nothing there while the flattering one is fully live. Corrected both ways the
+central verdict at 1x is BETTER than reported, +0.1609, and the hardest row OPENS at -0.0093.
+
+So the closure of tubulin-side resistance at its reachable ceiling rests on reading marizomib's brain
+access from another drug's prior at roughly twice marizomib's own figure.
+
+Stated fairly, and this is why it is not simply corrected here: marizomib's ~30% is a rat
+total-brain-to-blood ratio, not an unbound brain:plasma ratio, so substituting it is a transfer too.
+NEITHER 0.655 NOR 0.30 IS A MEASURED Kp,uu FOR THIS DRUG, because none exists. The row's verdict turns
+on which transfer is chosen, and that is an open item rather than an arithmetic fix. Nothing is changed
+in the model here, per the instruction governing this pass; the correction would move which programmes
+pass in both directions at once.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

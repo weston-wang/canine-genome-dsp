@@ -382,7 +382,9 @@ def headroom(compartment: str = PARENCHYMA) -> float:
 #: microtubule duty -> (parenchyma worst, leptomeningeal worst) at reference potency and access
 BY_DUTY = {0.4: (-0.0064, 0.0112), 0.6: (0.0176, 0.0352), 0.8: (0.0416, 0.0592),
            1.0: (0.0656, 0.0832)}
-DUTY_THRESHOLD = 0.6   # parenchyma closes at or above this; leptomeninges closes lower
+# No DUTY_THRESHOLD constant: the parenchymal margin at duty 0.4 is -0.0064, which already
+# fails `min(margins) > 0`. A named threshold here would be a label on a comparison the margin sign
+# makes, and a reader cannot tell such a label from a gate nothing enforces. Read BY_DUTY instead.
 
 #: doubling time -> (parenchyma worst, leptomeningeal worst) at duty 0.8
 BY_DOUBLING_TIME = {12.6: (0.0416, 0.0592), 10.0: (0.0273, 0.0449), 7.0: (-0.0024, 0.0152),
