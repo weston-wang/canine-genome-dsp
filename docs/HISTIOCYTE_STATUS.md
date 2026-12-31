@@ -6329,3 +6329,26 @@ Reaches zero at the central radiosensitivity wherever the figure is below 0.375.
 tablet dose and on how much of the first drug's effect is cell death. The harm of the higher dose is
 unchanged from the dose-lever section (65% of harm priors inside the budget at 150 mg/kg, 22% at 200).
 The field does not reach the spine. Axes searched and not searched: `AXES_SEARCHED_FOR_THE_FLUID`.
+
+## 2026-12-31, last: the brain site as one programme (`core/brain_end_to_end.py`)
+
+Operation; radiation in three nested fields (bed 10 sessions, whole brain 5/6/10, spine 10, 4 Gy each);
+tablets at the current 100 mg/kg; with and without a marrow graft. Route to the bar on every row: cells
+reach zero on or before the last dose. Largest burden cleared at the central radiosensitivity
+(cells-lost reading 1.0 / 0.82):
+
+| row | field | clears up to (logs) | has to clear |
+|---|---|---|---|
+| brain tissue | bed, 10 sessions | 10.0 / 9.0 | 6.5 |
+| spine | 10 sessions | 10.0 / 9.0 | below 9 when nothing is visible |
+| fluid inside the skull | whole brain 6 sessions | 6.3 / 5.3 | below 8 when nothing is visible |
+| fluid inside the skull | whole brain 10 sessions | 10.0 / 9.0 | as above |
+
+Marrow: drugs 0.513 of the budget, so the spinal field fits while the spine holds no more than 0.487
+of the active marrow (human range 0.25-0.50, a transfer). THE GRAFT IS NEEDED ONLY ABOVE THAT, or if
+the tablet dose is raised. Whole-brain dose priced from 105 dogs (PMID 41420297, read in full): six
+sessions keep the equivalent dose at 25.8-28.6 Gy, under the 30 Gy threshold; ten sessions are above
+it and are charged a hazard 1.72-2.22 times higher, taking treatment death at a year from 0.31 to 0.50
+(0.43 and 0.59 with the graft). Every option still passes the net-survival gate at every horizon.
+OPEN: the fluid inside the skull between about 5.3 and 8 logs with nothing visible, which the
+six-session field does not reach and the ten-session field reaches at that price.
