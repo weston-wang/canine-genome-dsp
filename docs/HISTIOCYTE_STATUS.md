@@ -5774,3 +5774,53 @@ are scaled against, so its factor is one and the tail correction did not leave t
 
 core/ten_year_horizon.py, core/a_course_has_a_length.py, tests/core/test_defaults_are_declared.py.
 695 core tests pass.
+
+### THE ENDPOINT QUESTION, SETTLED FROM THE SOURCE: SIX ROWS NOW CLEAR, AND THEY MEET THE TEN-YEAR BAR
+
+The whole distance to Wes's bar was one question: is the proteasome inhibitor's figure a cytotoxic
+readout, or one that total arrest could satisfy? It was recorded as "viability IC50 against a growing
+control", which arrest satisfies, so the default clearing count was ZERO.
+
+READING THE SOURCE RATHER THAN ITS ABSTRACT SETTLES IT. According to PubMed, the same study
+(DOI 10.3390/ph17081089, PMID 39204194) does not only measure viability. It measures apoptosis
+DIRECTLY: FITC-annexin V with propidium iodide by flow cytometry at 50 and 100 nM over 24 and 48 h,
+caspase 3/7 activity at the same concentrations, cleaved caspase 3 and cleaved PARP by Western blot,
+and -- the interventional half -- the pan-caspase inhibitor Z-VAD-FMK suppressing the apoptosis and
+reducing both cleaved products. ARREST DOES NOT CLEAVE PARP AND CANNOT BE RESCUED BY Z-VAD-FMK. The
+demonstration sits BELOW the credited concentration, 50-100 nM against an IC50 of 241/244 nM, which is
+the strong direction: death is shown under the concentration the model credits.
+
+The permitted-endpoint list was therefore too narrow rather than wrong. Clonogenic survival and LC50
+were a PROXY for the real requirement, which is that the readout distinguishes cells lost from cells
+stopped; an annexin V share with caspase cleavage and a pan-caspase rescue does that directly, so it
+is now on the list. TWO CAVEATS TRAVEL WITH IT AND ARE IN THE CODE. An annexin V share is a share of
+CELLS and not a depth, so the depth still comes from the viability IC50 and the apoptosis data license
+the READING of it rather than replacing it; and the lines are human glioblastoma, so which readout a
+figure is transfers (it is a property of the experiment) while the potency does not. Clonogenic
+survival would still add reproductive death and calibrate the depth at the credited concentration.
+
+CONSEQUENCE: clearing goes from 0 to 6 of 24 rows after debulking, 2 without it. A cleared row MEETS
+WES'S BAR, and by the proof form the spleen line asked for -- not a flat curve asserted afterwards, but
+the burden going below one cell BEFORE the dosing stops, which is exactly what the clearing test
+computes. Alive at ten years in a clearing row is 0.692, one minus whole-course treatment mortality.
+
+WHAT THE SIX HAVE IN COMMON, which is the honest qualification: ALL SIX ARE RESPONDER ROWS and none is
+beyond fourfold resistance. Perfused soft tissue and the uvea clear at no resistance; periarticular and
+bone clear at fourfold too. NOTHING CLEARS IN A NON-RESPONDER AT ANY SITE, and nothing at twentyfold.
+So meeting the bar turns on two facts about the dog rather than about the programme: that it responds
+to the standard drug, measured at 46% of 59 dogs (PMID 17338159), and that its disease is not more than
+fourfold less sensitive than the reference. THE MARROW AS A TUMOUR SITE MEETS NOTHING: it is OPEN.
+
+AGE RULING APPLIED IN CODE at net_survival.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH, with the form test
+(barred: the dog has less life than the horizon; required: the figure lies beyond the fitted range),
+the untouched gates, the comparator check, and the finding that NO closure or exclusion on this line
+has a lifespan-derived reason anywhere in its justification -- so unlike the soft tissue line there is
+no load-bearing instance to withdraw. The comparator is a measured curve in 27 dogs (PMID 31919895),
+not an age-adjusted construction, so there is nothing to strip and nothing to restore. The six
+anaesthetic episodes are conditioned on physical status, which is sickness rather than age, and stay.
+SWEPT THE SUITE for guards encoding the barred reasoning, as mammary advised, because a ruling leaves
+every test green: one was found and repaired (a test asserting the superseded HORIZON wording) and the
+rest came back clean. CLAUDE.md carries the Oral line's rule verbatim, renumbered 17 because this
+branch already had a 16, with the divergence noted in the file.
+
+698 core tests pass.

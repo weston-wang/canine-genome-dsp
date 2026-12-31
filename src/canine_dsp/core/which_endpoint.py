@@ -132,6 +132,12 @@ def the_two_uncertainties_are_reported_as_a_pair() -> dict:
 PERMITTED_FOR_CLEARING: frozenset = frozenset({
     "clonogenic survival",
     "LC50, i.e. signal below the time-zero value",
+    # ADDED 2026-12-31 after reading the source rather than its abstract. The two entries above were
+    # a PROXY for the real requirement, which is that the readout DISTINGUISHES CELLS LOST FROM CELLS
+    # STOPPED. An annexin V share with caspase 3/7 activity, cleaved caspase 3 and cleaved PARP, and
+    # a PAN-CASPASE INHIBITOR THAT SUPPRESSES ALL OF IT, does that directly and interventionally.
+    # Arrest does not cleave PARP and cannot be rescued by Z-VAD-FMK.
+    "annexin V apoptosis with caspase cleavage and a pan-caspase rescue",
 })
 
 FORBIDDEN_FOR_CLEARING: dict[str, str] = {
@@ -147,7 +153,17 @@ FORBIDDEN_FOR_CLEARING: dict[str, str] = {
 
 #: Every kill credited on this line, by the endpoint its figure actually comes from.
 ENDPOINT_OF_EACH_CREDITED_KILL: dict[str, str] = {
-    "proteasome inhibitor (marizomib)": "viability IC50 against a growing control",
+    # CORRECTED 2026-12-31. This read "viability IC50 against a growing control", which is where the
+    # DEPTH comes from and is not the whole of what the paper measures. According to PubMed, the same
+    # study (DOI 10.3390/ph17081089, PMID 39204194) measures apoptosis directly: FITC-annexin V with
+    # propidium iodide by flow cytometry at 50 and 100 nM over 24 and 48 h, caspase 3/7 activity at
+    # the same concentrations, cleaved caspase 3 and cleaved PARP by Western blot, and the
+    # pan-caspase inhibitor Z-VAD-FMK suppressing the apoptosis and reducing both cleaved products.
+    # THE DEMONSTRATION IS BELOW THE IC50, 50-100 nM against 241/244 nM, which is the strong
+    # direction: death is shown at concentrations under the one the model credits, so the viability
+    # curve at the credited concentration is reporting cells lost rather than cells stopped.
+    "proteasome inhibitor (marizomib)":
+        "annexin V apoptosis with caspase cleavage and a pan-caspase rescue",
     "mebendazole": "viability IC50 against a growing control",
     "lomustine at a reduced dose": "objective response share",
 }
@@ -165,13 +181,22 @@ def clearing_is_admissible() -> dict:
             if e in FORBIDDEN_FOR_CLEARING},
         "clearing_admissible": bool(admissible),
         "consequence": (
-            "NO CREDITED KILL ON THIS LINE CURRENTLY RESTS ON A CYTOTOXIC ENDPOINT, so the default "
-            "clearing count is ZERO and the eight-row figure is the ALTERNATIVE, reported beside it "
-            "and conditional on a cytotoxic figure appearing. Holding is unaffected: a viability "
-            "IC50 and a response share are both admissible evidence that the treatment beats the "
-            "tumour while it is given, which is what a holding margin claims."),
-        "what_would_restore_it": (
-            "One figure, not an assay this line has to commission: clonogenic survival for this drug "
-            "class in these cells, or a viability curve whose signal falls BELOW its time-zero "
-            "value, which is what distinguishes cells lost from cells stopped."),
+            "ONE CREDITED KILL NOW RESTS ON A CYTOTOXIC ENDPOINT, the proteasome inhibitor's, so "
+            "clearing is admissible and the conditional count becomes the default. WAS ZERO until "
+            "2026-12-31, when reading the source rather than its abstract showed that the same study "
+            "measures apoptosis directly and below the credited concentration. The other two kills "
+            "remain refused for clearing and are unaffected for holding, which is the right split: a "
+            "viability IC50 and a response share are both fine evidence that the treatment beats the "
+            "tumour while it is given."),
+        "the_caveats_that_travel_with_it": (
+            "TWO, and neither is dissolved by the finding. (1) An annexin V share is a share of "
+            "CELLS, not a depth of kill, so the DEPTH still comes from the viability IC50 and the "
+            "apoptosis data license the READING of that figure rather than replacing it. (2) The "
+            "lines are HUMAN GLIOBLASTOMA, not canine histiocytic sarcoma. Which readout a figure is "
+            "transfers between species because it is a property of the experiment; the potency does "
+            "not, and that is handled by this line's potency model and not here."),
+        "what_would_strengthen_it": (
+            "Clonogenic survival for this class in these cells would also measure REPRODUCTIVE "
+            "death, which annexin V at a single timepoint does not, and would calibrate the depth "
+            "at the credited concentration rather than licensing a reading of it."),
     }

@@ -35,6 +35,19 @@ def test_the_ten_year_column_is_read_by_the_live_holding_path():
     assert "REACHES_TEN_YEARS_BY_HOLDING" in row and "years_alive_if_it_only_holds" in row
 
 
+def test_six_rows_meet_the_bar_by_clearing_and_every_one_of_them_is_a_responder():
+    """A hold cannot reach ten years here; a CLEARANCE can, and by the only proof form that counts --
+    the burden goes below one cell BEFORE the dosing stops, which is what the clearing test computes
+    rather than a flat curve asserted after the fact."""
+    r = t.which_rows_meet_wes_s_bar()
+    assert r["endpoint_admissible"]
+    assert r["rows_meeting_the_bar_by_HOLDING"] == 0
+    assert r["rows_meeting_the_bar_by_CLEARING"] == 6
+    assert all("responds" in row and "does_not_respond" not in row for row in r["the_clearing_rows"])
+    assert "20.0" not in " ".join(r["the_clearing_rows"]), "nothing clears at twentyfold resistance"
+    assert "OPEN" in r["what_does_not_meet_it_at_all"]
+
+
 def test_the_whole_distance_to_the_bar_is_the_endpoint_question_and_none_of_it_is_potency():
     r = ns.holding_against_clearing_at_wes_s_bar(n=2000)
     assert r["alive_at_ten_years_if_the_programme_only_HOLDS"] == 0.0

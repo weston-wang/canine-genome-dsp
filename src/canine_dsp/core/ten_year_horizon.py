@@ -184,3 +184,42 @@ def holding_rows_against_the_ten_year_bar() -> dict:
             "0.0807, PMID 17338159), so the same margin buys far more regrowth time. The marrow "
             "is the worst row for the same reason and by the same factor of eight."),
     }
+
+
+def which_rows_meet_wes_s_bar() -> dict:
+    """THE ANSWER TO THE QUESTION HE ASKED, holding and clearing taken together.
+
+    A HOLD cannot reach ten years on this line at any margin the catalogue can build. A CLEARANCE can,
+    and reaches it by the only proof form that counts: not that a curve is flat, but that the burden
+    goes below one cell BEFORE the dosing stops, which is exactly what the clearing test computes.
+    """
+    from . import holding_against_clearing as hac
+    from . import net_survival as ns
+    from . import which_endpoint as we
+
+    table = hac.side_by_side(DOSING_WINDOW_DAYS, after_debulking=True)
+    clearing = [k for k, v in table["detail"].items() if v["CLEARS"]]
+    return {
+        "rows_meeting_the_bar_by_HOLDING": table["reaches_ten_years_by_holding"],
+        "rows_meeting_the_bar_by_CLEARING": len(clearing),
+        "the_clearing_rows": tuple(clearing),
+        "alive_at_ten_years_in_a_clearing_row": ns.holding_against_clearing_at_wes_s_bar(
+            n=4_000)["alive_at_ten_years_if_the_programme_CLEARS"],
+        "what_every_clearing_row_has_in_common": (
+            "ALL SIX ARE RESPONDER ROWS, and none is beyond fourfold resistance. So meeting the bar "
+            "on this line requires two things about the dog rather than about the programme: that it "
+            "responds to the standard drug, measured at 46% of 59 dogs (PMID 17338159), and that its "
+            "disease is not more than fourfold less sensitive than the reference. Nothing clears in a "
+            "non-responder at any site, and nothing clears at twentyfold."),
+        "what_does_not_meet_it_at_all": (
+            "The marrow as a tumour site, which is OPEN: replacing the compartment was barred and no "
+            "non-marrow-toxic mechanism with a measured rate supplies the 0.0582/day it needs. The "
+            "best candidate found, CSF1R inhibition, refuses itself at a tenth of that."),
+        "why_this_changed_tonight": (
+            "Not potency and not a new agent. The endpoint gate read the proteasome inhibitor's "
+            "figure as a viability IC50, which total arrest can satisfy, so the default clearing "
+            "count was ZERO. Reading the source rather than its abstract showed the same study "
+            "measures apoptosis directly, below the credited concentration, with a pan-caspase "
+            "rescue. See which_endpoint for the two caveats that travel with it."),
+        "endpoint_admissible": we.clearing_is_admissible()["clearing_admissible"],
+    }

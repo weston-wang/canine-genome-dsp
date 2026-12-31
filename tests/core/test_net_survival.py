@@ -140,3 +140,15 @@ def test_the_operation_is_scored_on_net_survival_rather_than_against_a_cap():
     assert d["cost_of_the_operation_in_treatment_deaths"] > 0
     assert d["net_survival_gain_with_debulking"] > 0
     assert "0.055/day bar is measured in dogs who HAD the operation" in d["but_the_growth_bar_without_it"]
+
+
+def test_age_is_not_a_factor_in_the_search_and_the_line_is_drawn_in_code():
+    """Wes, 2026-12-31. The form test matters more than the rule: a qualification that the dog has
+    less life than the horizon is barred; one that a figure lies beyond the fitted range is required."""
+    a = ns.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH
+    assert "could not live that long anyway" in a["barred"]
+    assert "beyond the range the" in a["barred"], "the required form must be stated, not only the barred one"
+    assert "toxicity budget" in a["untouched"]
+    assert "MEASURED survival curve" in a["the_comparator_was_checked_too"], (
+        "removing age from the search is not removing it from a competing risk")
+    assert "read by nothing" in a["no_exclusion_here_rests_on_a_lifespan"]

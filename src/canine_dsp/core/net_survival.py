@@ -623,3 +623,36 @@ def whole_course_before_and_after(n: int = 40_000, seed: int = 11) -> dict:
                 "(anaesthesia, to the sick band and not to the healthy rate) and declined on the "
                 "rest.",
     }
+
+
+#: WES'S RULING, 2026-12-31: "dont look at age as part of this, im saying that shouldnt be a factor in
+#: our search from the getgo". Drawn in code rather than left to judgement, in the form the soft tissue
+#: and oral lines settled on.
+AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH: dict[str, str] = {
+    "barred": (
+        "Bounding what a cure is worth by how long the dog would otherwise live; ranking or dropping "
+        "a stratum because its dogs are old; and any sentence of the form 'the dog could not live "
+        "that long anyway', however well sourced. THE FORM TEST: a qualification that says the dog "
+        "has less life than the horizon is barred; one that says a figure lies beyond the range the "
+        "curve was fitted to is a statement about the DATA and is required."),
+    "untouched": (
+        "Treatment mortality and the toxicity budget, which are about what the therapy does to the "
+        "animal rather than what the animal had left. Wes's standing rule that the therapy cannot "
+        "kill the patient is unaffected, and the 0.692-if-it-clears figure is one minus this "
+        "programme's whole-course treatment mortality, which is on the right side of that line."),
+    "the_comparator_was_checked_too": (
+        "From the soft tissue line: removing age from the SEARCH is not removing it from a COMPETING "
+        "RISK, and stripping it out would charge every death in the comparator series to the cancer, "
+        "flattering doing nothing. This line's comparator is a MEASURED survival curve in 27 dogs "
+        "(PMID 31919895), not an age-adjusted construction, so there is nothing to strip and nothing "
+        "to restore."),
+    "no_exclusion_here_rests_on_a_lifespan": (
+        "Checked by search rather than asserted. The one record that argued from age was log_kill's "
+        "HORIZON wording, which is read by nothing and is now superseded and quoted beside its "
+        "replacement. No closure, exclusion or ordering on this line has a lifespan-derived reason "
+        "anywhere in its justification, so unlike the soft tissue line there is no load-bearing "
+        "instance to withdraw. The 8.14-year best row is arithmetic about the dosing window and "
+        "stands on its own."),
+    "not_quotable_for": (
+        "Excluding an agent, ordering the states, or deciding what is worth doing."),
+}

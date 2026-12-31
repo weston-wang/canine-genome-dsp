@@ -204,6 +204,23 @@ Concrete failures (so the rules have a reason):
    Corollary: a completeness check is a planned step like any other. "It would be better done by someone else"
    is a quality preference, not a reason to leave it unrun — run it and label its provenance.
 
+<!-- Rule 17 here is the Oral line's rule 16, copied verbatim and renumbered because this
+branch already carries a different rule 16. The TEXT is byte-identical; only the number
+differs, and it differs because the files had already diverged, not by choice. -->
+17. **Never let the patient's age bound the prize, and never qualify a horizon by a lifespan.** The
+   Oral line priced what a cure is worth against how long the dog had left, found the ten-year row
+   empty, and reported that "a ten-year test asks for more life than the dog has". The user: *"dont
+   look at age as part of this, im saying that shouldnt be a factor in our search from the getgo."*
+   Two distinct faults sat inside it. The first was CIRCULARITY, caught by the user one message
+   earlier: the ceiling was an ALL-CAUSE lifespan, and the deaths a cancer cure removes are inside
+   that figure, so it assumed its own conclusion. The second is the one this rule bars outright --
+   even a correctly de-contaminated lifespan may not bound the prize, because the search is for a
+   treatment and the dog's age is not a property of the treatment. A qualification that reads "the
+   dog could not live that long anyway" is the barred form however well sourced; a qualification that
+   reads "this figure is beyond the range the curve was fitted to" is a statement about the data and
+   is required. Keep the second, delete the first. The toxicity and mortality gates are untouched:
+   they are about what the treatment does to the animal, not about what the animal had left.
+
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,

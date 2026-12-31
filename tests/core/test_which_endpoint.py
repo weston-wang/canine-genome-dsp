@@ -28,14 +28,24 @@ def test_the_two_uncertainties_are_never_multiplied():
     assert "about dogs" in p["aleatory"] and "PARAMETER SPACE" in p["epistemic"]
 
 
-def test_clearing_is_gated_on_the_endpoint_and_defaults_to_refused():
+def test_clearing_is_gated_on_the_endpoint_and_exactly_one_agent_passes_that_gate():
     """Structural form adopted from the soft tissue line: a cytostatic readout and a response share
-    both enter at the HOLDING reading and never at clearing."""
+    both enter at the HOLDING reading and never at clearing.
+
+    WAS an assertion that NO agent passes, which was right while the proteasome inhibitor's figure
+    was recorded as a viability IC50. Reading that study rather than its abstract showed it measures
+    apoptosis directly, at 50-100 nM against an IC50 of 241/244 nM, with caspase cleavage and a
+    pan-caspase rescue -- so the gate admits it and the two refusals that remain are the response
+    share and the other viability figure. The gate is doing MORE work now, not less: it still refuses
+    two of three."""
     a = we.clearing_is_admissible()
-    assert a["clearing_admissible"] is False
-    assert len(a["agents_refused_for_clearing"]) == 3, (
-        "all three credited kills rest on endpoints satisfiable without losing a cell")
-    assert "not an assay this line has to commission" in a["what_would_restore_it"]
+    assert a["clearing_admissible"] is True
+    assert a["agents_whose_endpoint_permits_a_clearing_claim"] == ["proteasome inhibitor (marizomib)"]
+    assert len(a["agents_refused_for_clearing"]) == 2, (
+        "the other two kills still rest on endpoints satisfiable without losing a cell")
+    assert "share of CELLS, not a depth" in a["the_caveats_that_travel_with_it"]
+    assert "HUMAN GLIOBLASTOMA" in a["the_caveats_that_travel_with_it"], (
+        "the species caveat must travel with the finding, not be dropped by it")
     assert we.PERMITTED_FOR_CLEARING and not (
         we.PERMITTED_FOR_CLEARING & set(we.FORBIDDEN_FOR_CLEARING))
 

@@ -10,7 +10,10 @@ def test_the_two_thresholds_are_far_apart_and_the_marks_say_which_they_are():
     # arithmetic, so the default is ZERO until a cytotoxic figure exists, and the arithmetic result
     # is reported beside it. Holding is unaffected.
     assert r["holds"] == 22
-    assert r["clears"] == 0, "no credited kill rests on a cytotoxic endpoint"
+    # WAS 0 while the proteasome inhibitor's figure was read as a viability IC50. Reading the source
+    # showed the same study measures apoptosis directly, below the credited concentration, with a
+    # pan-caspase rescue, so the endpoint gate now admits it and the conditional count is the default.
+    assert r["clears"] == 6, "one credited kill now rests on a cytotoxic endpoint"
     # WAS 8 BEFORE THE POST-RELAPSE TAIL CORRECTION WENT INTO THE LIVE BAR, and this assertion is
     # kept numeric on purpose: it is the one that would have hidden the correction if the corrected
     # bars had been left in a parallel function, which is exactly the spleen line's fault.
