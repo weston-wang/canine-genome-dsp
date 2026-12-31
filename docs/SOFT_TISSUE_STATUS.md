@@ -8,6 +8,44 @@ them from the package and `tests/test_soft_tissue_enumeration.py` fails when the
 
 ## Current answer: read this first
 
+> **BAR RESET BY WES, 2026-12-31 19:36. Read this before anything below it.** The test is no longer
+> ten years alive. It is that **the disease is removed as a failure mode, permanently, with the dog
+> surviving the treatment**. His reasoning: remove the disease as a failure mode and add anti-ageing
+> work and 20+ years becomes possible, so the years the dog then lives belong to the anti-ageing side
+> and not to this search. Three consequences here, and the first two are large.
+>
+> **1. HOLDING NOW EARNS NOTHING, so this line's headline count falls from 9 to 3.** The pair of
+> readings below stops being a pair: the 9-of-12 holding count is worth nothing under the new bar and
+> **the answer is 3 of 12 states clearing**. That is the honest figure and it is much worse than the
+> one this file has been leading with. The six states that separate were separating for exactly this
+> reason, and the record already said so in words; the bar has now made the distinction decide the
+> verdict rather than qualify it.
+>
+> **2. THE ELEMENT I EXCLUDED TWICE TONIGHT NOW BUYS SIX OF THOSE NINE STATES, so the exclusion
+> needs re-taking and it is not mine to re-take.** With the photodynamic element the clearing count
+> goes from **3 of 12 to 9 of 12**. Both of my surviving reasons for leaving it out still hold -- it
+> passes the toxicity budget by under a third of a percentage point, 0.327 against 0.330, dropping
+> the in-budget share from 43 per cent to 33, and its severe-harm figure is the Jeffreys posterior
+> of zero events in ten dogs. But what it buys has changed from two points of two-year survival to
+> **tripling the number of states that clear at all**, and a trade weighed against the old bar
+> cannot stand on the new one. It is one line of code either way.
+>
+> **3. RETIRED AS SUPERSEDED: the ten-year area-between-curves item and the life table past age 15.**
+> The bar does not ask how many years the dog gets, so neither is needed. The whole-class figure
+> keeps its place and changes role: five-year survival at the hardest state going from 0.149 to 0.30
+> to 0.35 if the whole class is closed is an argument about what the programme of lines is FOR, not a
+> number any single line is scored against. The allowed-versus-barred distinction at
+> `survival.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH` is unchanged, because the competing risk is still
+> needed to avoid charging every cohort death to the tumour. What is dropped is any prize figure
+> computed against a horizon. The toxicity budget and the treatment-death ledger STAY, because
+> "with the dog surviving the treatment" is part of the bar.
+>
+> **WHY THIS LINE IS WELL PLACED FOR THE NEW BAR, stated once and not as comfort.** Its quantity was
+> never a growth rate against a kill rate: it is the probability a compartment still holds live
+> tumour after the programme, against a threshold taken from 0 recurrences in 49 dogs. That IS a
+> clearing claim. The new bar does not require rebuilding the model here; it requires reading the
+> clearing half of an answer this file already computes, and accepting a much lower number.
+
 **As of 2026-12-31, FIFTH entry. Every earlier programme in this file is SUPERSEDED, and so are
 their figures.** Two elements were found mispriced in opposite directions and the net-survival gate
 then rejected a third, so the recommended programme has changed; and the headline is now a PAIR of
