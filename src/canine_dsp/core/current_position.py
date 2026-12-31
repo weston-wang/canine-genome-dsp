@@ -27,10 +27,15 @@ def live_claims() -> dict:
     from . import which_endpoint as we
     from . import which_kill_carries_the_day as wk
 
+    from . import no_share_of_dogs as nsd
+
     strict = wk.both_readings()
+    every_dog = nsd.the_verdict_for_every_dog()
     bar = tyh.against_the_bar_as_wes_reset_it()
     table = hac.side_by_side(tyh.DOSING_WINDOW_DAYS, after_debulking=True)
     return {
+        "rows_per_patient": every_dog["rows_per_patient"],
+        "rows_closed_for_every_dog": every_dog["rows_closed_for_every_dog"],
         "rows_removing_the_disease": bar["rows_removing_the_disease_as_a_failure_mode"],
         "rows_only_holding": bar["rows_merely_holding_it_off"],
         "extinction_days": tuple(r["extinction_day"] for r in bar["extinction_days"]),
@@ -107,10 +112,20 @@ def render() -> str:
         "  treatment mortality. The operation that delivers the entry condition is inside that figure:\n"
         "  the craniotomy is the largest single mortality term on the line, 21 of 160 dogs by day 30\n"
         "  (PMID 30668253), with sixteen anaesthetic episodes beside it.\n"
-        "* **All six rows are responders and none is beyond fourfold resistance.** Nothing reaches zero\n"
-        "  in a non-responder at any site, so the verdict turns on two facts about the DOG: that it\n"
-        "  responds to the standard drug (46% of 59, PMID 17338159) and that its disease is not more than\n"
-        "  fourfold less sensitive. Bone at fourfold clears on day 276 of 278 and is NOT robust.\n"
+        "* **NO VERDICT IS A SHARE OF DOGS (Wes, 31 December).** The six permissive rows are all dogs\n"
+        "  that respond to the standard drug, and NOTHING NAMES A RESPONDER: no genotype, presentation\n"
+        "  or blood finding predicts it (PMIDs 30852355, 25828786, 26155931), and after debulking there\n"
+        "  is no mass left to watch. So the 46% of 59 (PMID 17338159) is an UNNAMED stratum and carries\n"
+        "  no verdict. There is ONE patient, scored as a non-responder, with\n"
+        f"  {c['rows_per_patient']} site-and-resistance rows, and {c['rows_closed_for_every_dog']} of them\n"
+        "  close for every dog. The earlier count of rows was those same rows counted once per\n"
+        "  response state.\n"
+        "* **THE PATIENT IS FIXED: a non-large breed, neutered, otherwise healthy.** That removes the\n"
+        "  testis site and removes body size as a sweep, because the standard drug is then dosed by\n"
+        "  weight: at the same dose per square metre a small dog is over the marrow budget on that drug\n"
+        "  alone (7 of 8 dogs under 14 kg against 3 of 13 above, PMID 3335006). It does NOT remove the\n"
+        "  inherited second primary, since non-large breeds carry a predisposition of their own\n"
+        "  (PMID 28543363).\n"
         f"* **Bone marrow as a tumour site removes nothing and is OPEN.** It needs\n"
         f"  {c['marrow_requirement_per_day']}/day from a non-marrow-toxic mechanism. Replacing the\n"
         "  compartment was barred by Wes; the best candidate searched, CSF1R inhibition, refuses itself\n"

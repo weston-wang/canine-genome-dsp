@@ -52,10 +52,20 @@ is also why age is not an input to this search at all.
   treatment mortality. The operation that delivers the entry condition is inside that figure:
   the craniotomy is the largest single mortality term on the line, 21 of 160 dogs by day 30
   (PMID 30668253), with sixteen anaesthetic episodes beside it.
-* **All six rows are responders and none is beyond fourfold resistance.** Nothing reaches zero
-  in a non-responder at any site, so the verdict turns on two facts about the DOG: that it
-  responds to the standard drug (46% of 59, PMID 17338159) and that its disease is not more than
-  fourfold less sensitive. Bone at fourfold clears on day 276 of 278 and is NOT robust.
+* **NO VERDICT IS A SHARE OF DOGS (Wes, 31 December).** The six permissive rows are all dogs
+  that respond to the standard drug, and NOTHING NAMES A RESPONDER: no genotype, presentation
+  or blood finding predicts it (PMIDs 30852355, 25828786, 26155931), and after debulking there
+  is no mass left to watch. So the 46% of 59 (PMID 17338159) is an UNNAMED stratum and carries
+  no verdict. There is ONE patient, scored as a non-responder, with
+  12 site-and-resistance rows, and 0 of them
+  close for every dog. The earlier count of rows was those same rows counted once per
+  response state.
+* **THE PATIENT IS FIXED: a non-large breed, neutered, otherwise healthy.** That removes the
+  testis site and removes body size as a sweep, because the standard drug is then dosed by
+  weight: at the same dose per square metre a small dog is over the marrow budget on that drug
+  alone (7 of 8 dogs under 14 kg against 3 of 13 above, PMID 3335006). It does NOT remove the
+  inherited second primary, since non-large breeds carry a predisposition of their own
+  (PMID 28543363).
 * **Bone marrow as a tumour site removes nothing and is OPEN.** It needs
   0.0582/day from a non-marrow-toxic mechanism. Replacing the
   compartment was barred by Wes; the best candidate searched, CSF1R inhibition, refuses itself
@@ -6049,3 +6059,13 @@ core/the_deeper_resection.py. 715 core tests pass.
 **Two CLOSED marks withdrawn in the route ledger.** (1) The marrow row "closed by clearing and replacing the compartment" was still standing after replacement was barred. (2) The microenvironment row read CLOSED "carried by anti-PD-1", but its named escape belongs to liposomal clodronate, which carried it and was dropped; the credit had been moved to the agent left standing, whose 0.02/day carries no verdict. The ledger's open rows go from 15 to 16 of 46. No computed margin moves, because the computed path already skipped both dropped agents. Test: no CLOSED row may name a departed agent or barred answer.
 
 **Maintenance dosing as an axis:** contributes nothing under the cells-lost rule and a year of daily dosing is refused by the budget (`core/maintenance_and_asserted_rates.py`). 726 core tests pass.
+
+---
+
+## 2026-12-31 21:15 UTC. No verdict is a share of dogs, and the patient is fixed
+
+**Wes:** "57% of dogs is still too conditional, the whole point about looking at all escapes is to remove the stastical aspect to all this" and "you can assume this is for non-large breeds and fixed dogs".
+
+**Every share on this line, classified** (`core/no_share_of_dogs.py`). The responder share (46% of 59, PMID 17338159) is a stratum with NO property that names it: searched in English, Japanese, Chinese and Korean across genotype, presentation, breed and clinical pathology, and nothing predicts response (PMIDs 30852355, 25828786, 26155931); after debulking it cannot be observed either. So there is one patient, scored as a non-responder: 12 rows, 0 closed for every dog. The earlier 24 was those 12 rows counted once per response state, and the permissive six described a dog nobody can identify. The 36 to 51% of dogs that clear is withdrawn as a verdict. The residual burden and the resistance fold are input uncertainty and stay as robustness. Low platelets and loss of both gene copies are named strata. Treatment mortality, 0.692 surviving, is none of these: a chance paid per procedure that no property of the dog removes, and it is the one share that cannot be split further.
+
+**The fixed patient.** Removes the testis site. Removes body size as a sweep, by a dosing rule: at the same dose per square metre a dog of 5 to 20 kg gets 1.15 to 2.0 times the dose per kilogram of the 30 to 40 kg dogs the cohorts are made of, and marrow harm in dogs follows weight (7 of 8 under 14 kg against 3 of 13 above, PMID 3335006). By this line's own probit the standard drug's marrow rate goes from 0.30 to 0.39 to 0.76, over the one-in-three budget alone, so it is dosed by weight to the measured exposure and no verdict moves. The delivery evidence was already in this patient (beagles of 10 to 14 kg). Does NOT remove the inherited second primary (pedigree evidence in miniature schnauzers, PMID 28543363) or any other site. Still owed: the mortality ledger prices a craniotomy, and the non-large breeds present in the lung as often as the brain; a lung operation has no row yet. 730 core tests pass.
