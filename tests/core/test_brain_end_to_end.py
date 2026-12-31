@@ -61,3 +61,26 @@ def test_the_unseen_burden_is_read_as_a_bound_and_more_tablets_cost_marrow_room(
     assert rooms == sorted(rooms, reverse=True)
     cover = [f[f"tablets {mg} mg/kg"]["by_cells_lost_reading"][1.0]["robustness_in_the_unseen_burden_prior"] for mg in (100, 125, 150)]
     assert cover == sorted(cover)
+
+
+def test_the_operation_is_decided_by_who_is_alive_and_cleared_per_presentation():
+    o = b.the_operation_decided_by_net_survival()
+    p = o["by_presentation"]
+    # with nothing to remove the operation can only cost
+    assert p["disease in the fluid only, no mass"]["winner"] == "not operated"
+    # a bigger unoperated mass asks more of the radiation, so the no-operation arm can only get worse
+    e = [p[k]["alive_and_cleared_over_the_prior"]["not operated"]
+         for k in ("a mass 5 mm across", "a mass 10 mm across", "a mass the size of the anchoring case")]
+    assert e == sorted(e, reverse=True)
+    assert "One animal" in b.the_operation_decided_by_net_survival.__doc__
+
+
+def test_the_senolytic_row_is_forward_and_its_harm_competes_with_the_spinal_field():
+    s = b.the_senolytic_on_the_fluid_row()
+    assert s["track"].startswith("FORWARD")
+    for k, row in s.items():
+        if isinstance(row, dict) and row.get("closes_at_this_axis_ceiling"):
+            room = list(row["marrow_room_left_for_its_platelet_harm"].values())
+            assert room == sorted(room, reverse=True)
+            need = row["in_dish_effect_needed_in_the_fluid"]
+            assert need[0.58] >= need[0.82]

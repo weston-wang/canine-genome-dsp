@@ -6367,3 +6367,16 @@ The 8-log unseen burden is the imaging limit, a bound, now a prior uniform in lo
 whole-brain sessions cover 67-79% of it at 100 mg/kg, 89-100% at 125 mg/kg when at least 82% of the
 tablets' effect is cell death (marrow room for the spinal field falls from 0.487 to 0.409), 67% when
 the tablets only arrest. Forward: the senolytic pairing moves that reading towards 1.0.
+
+## 2026-12-31, last: the operation decided by net survival; the senolytic on the fluid row
+
+`brain_end_to_end.the_operation_decided_by_net_survival`: alive at a year if it clears, 0.749 operated
+and 0.899 not. Fluid-only disease: not operated, by 15 points. With a mass the arms are equal at 5 mm
+across; above it the operation wins (by 7 points at 10 mm, 13 at the anchoring case's size), because
+the unoperated mass needs more of the borrowed radiosensitivity than the operation's death costs. The
+no-operation arm rests on one dog. Skipping the operation moves only the brain-tissue row.
+`.the_senolytic_on_the_fluid_row` (FORWARD): at 100 mg/kg the pairing cannot close the row (ceiling
+6.3 logs); at 125 mg/kg it needs a cells-lost reading of 0.925, i.e. 62-88% of its in-dish effect
+achieved in the fluid by its own crossing, with 0.16 / 0.03 / 0 of the marrow budget left for its
+platelet harm at a spinal marrow fraction of 0.25 / 0.375 / 0.50; at 150 mg/kg it needs 0.712
+(0-34%), with 0.08 / 0 / 0 left. The pairing and the spinal field compete for the marrow.

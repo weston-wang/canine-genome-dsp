@@ -212,3 +212,118 @@ def the_fluid_inside_the_skull_cheaper_than_ten_sessions() -> dict:
         "(arrest_then_senolytic, FORWARD, nothing credited): at 125 mg/kg that reading clears the "
         "whole prior. It adds platelet harm on the marrow axis, which the spinal field also loads.")
     return out
+
+
+def the_operation_decided_by_net_survival() -> dict:
+    """Operate or not, decided by who is alive and cleared, per presentation.
+
+    Clearing depends on one borrowed quantity, the radiosensitivity. So the answer is given as bands
+    of that quantity, which is exact, and then as the expectation over its prior, which is a
+    statement about an input and is labelled so. Alive-and-cleared is against no treatment, under
+    which this disease is not survived at a year (net_survival.UNTREATED_MEDIAN_DAYS, 3-22 days).
+
+    WHAT THE NO-OPERATION ARM RESTS ON: one dog (PMID 34556593), unoperated, no tumour in the
+    irradiated area at necropsy on day 164. One animal bounds the radiosensitivity from below; it
+    does not measure how often an unoperated mass clears.
+
+    WHAT SKIPPING IT CHANGES ELSEWHERE: only the brain-tissue row. The 6.5 logs is what the operation
+    leaves in the bed; the fluid, the spine and every site outside the skull start from their own
+    burdens and are not debulked by a craniotomy. It does depart from the entry condition the user
+    set for the project (after debulking), so it is computed here and not adopted.
+    """
+    d = where_the_treatment_death_comes_from()
+    alive_op = 1.0 - d["without_the_ultrasound_sessions"]
+    alive_no = 1.0 - d["without_the_ultrasound_sessions_or_the_operation"]
+    lo, hi = graft.ALPHA_PER_GY
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    regrown = rd.GROWTH_PER_DAY * 6.0 / LN10
+
+    def robust(logs: float) -> float:
+        need = (logs + regrown) * LN10 / bed          # tablets counted as arresting only
+        return max(0.0, min(1.0, (hi - need) / (hi - lo)))
+
+    r_op = robust(ebe.LOGS_AFTER_THE_OPERATION)
+    out = {"alive_at_a_year_if_it_clears": {"operated": round(alive_op, 3), "not operated": round(alive_no, 3)},
+           "by_presentation": {}}
+    a, b_, c = rd.CASE_MASS_MM
+    case_logs = math.log10(math.pi / 6.0 * a * b_ * c * 1e6)
+    for name, logs in (("disease in the fluid only, no mass", None),
+                       ("a mass 5 mm across", math.log10(math.pi / 6.0 * 5 ** 3 * 1e6)),
+                       ("a mass 10 mm across", math.log10(math.pi / 6.0 * 10 ** 3 * 1e6)),
+                       ("a mass the size of the anchoring case", case_logs)):
+        if logs is None:
+            out["by_presentation"][name] = {
+                "winner": "not operated", "by": round(alive_no - alive_op, 3),
+                "why": "there is nothing for the operation to remove, so it adds only its death"}
+            continue
+        r_no = robust(logs)
+        e_op, e_no = alive_op * r_op, alive_no * r_no
+        out["by_presentation"][name] = {
+            "logs_in_the_mass": round(logs, 2),
+            "radiosensitivity_needed_per_gy": {"operated": round((ebe.LOGS_AFTER_THE_OPERATION + regrown) * LN10 / bed, 3),
+                                               "not operated": round((logs + regrown) * LN10 / bed, 3)},
+            "alive_and_cleared_over_the_prior": {"operated": round(e_op, 3), "not operated": round(e_no, 3)},
+            "winner": "operated" if e_op > e_no else "not operated", "by": round(abs(e_op - e_no), 3)}
+    # the mass at which the two arms are equal
+    lo_l, hi_l = 3.0, 10.0
+    for _ in range(60):
+        mid = (lo_l + hi_l) / 2.0
+        if alive_no * robust(mid) > alive_op * r_op:
+            lo_l = mid
+        else:
+            hi_l = mid
+    out["break_even_mass_mm_across"] = round((10 ** lo_l / 1e6 * 6.0 / math.pi) ** (1.0 / 3.0), 1)
+    return out
+
+
+def the_senolytic_on_the_fluid_row() -> dict:
+    """FORWARD. The pairing on the one row it now decides: the fluid inside the skull.
+
+    Solved, not sampled: the cells-lost reading at which six whole-brain sessions and the tablets
+    clear the whole unseen-burden bound, then how much of the second drug's in-dish conversion has to
+    be achieved IN THE FLUID to get there from each reading. Nothing carries the second drug in: the
+    fluid sees the free level in blood, so what it achieves there is its own crossing, unmeasured,
+    and for a drug more than 99% protein-bound the free level is small. The harm is platelets, on
+    the marrow axis the spinal field also loads, so the room left for it is reported beside it."""
+    from . import arrest_then_senolytic as sen
+    from . import full_ledger as fl
+    from . import optimise as op
+    from . import the_dose_lever as lever
+    from .survivable import Organ
+
+    lo, hi = graft.ALPHA_PER_GY
+    field = rd.logs_removed((lo + hi) / 2.0, ((6, DOSE_PER_SESSION_GY),)) - rd.GROWTH_PER_DAY * 6.0 / LN10
+    target = UNSEEN_BURDEN_LOGS[1]
+    dish = sum(sen.CONVERSION_IN_A_DISH) / 2.0
+    out = {}
+    original = fl.ROUTE
+    try:
+        fl.ROUTE = "oral, systemic (the current best programme)"
+        for mg in (100, 125, 150):
+            f = mg / 200.0
+
+            def clears(share: float) -> float:
+                m = fl.margin_with_potency_penalty(1.0, fl.LEPTOMENINGEAL, mebendazole_share=share,
+                                                   oral_level_multiple=lever.level_multiple(f))
+                return field + max(0.0, m) * ebe.WINDOW_DAYS / LN10
+
+            if clears(1.0) < target:
+                out[f"tablets {mg} mg/kg"] = {"closes_at_this_axis_ceiling": False,
+                                              "clears_up_to_logs_at_the_ceiling": round(clears(1.0), 2)}
+                continue
+            a, b_ = 0.0, 1.0
+            for _ in range(50):
+                mid = (a + b_) / 2.0
+                a, b_ = (a, mid) if clears(mid) >= target else (mid, b_)
+            marrow = op.organ_loads(lever._x(f))[Organ.MARROW]
+            out[f"tablets {mg} mg/kg"] = {
+                "closes_at_this_axis_ceiling": True,
+                "cells_lost_reading_needed": round(b_, 3),
+                "in_dish_effect_needed_in_the_fluid": {
+                    s: round(max(0.0, (b_ - s) / (1.0 - s)) / dish, 3) for s in sen.SHARE_RANGE},
+                "marrow_room_left_for_its_platelet_harm": {
+                    frac: round(max(0.0, 1.0 - marrow - frac), 3) for frac in rd.MARROW_IN_THE_SPINAL_FIELD}}
+    finally:
+        fl.ROUTE = original
+    out["track"] = "FORWARD: nothing here enters the in-hand count"
+    return out
