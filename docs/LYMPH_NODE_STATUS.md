@@ -1710,3 +1710,38 @@ load-bearing there, not a framing assumption** -- worth saying plainly beside a 
 
 The guard can fail: stripped of its CAR-T no programme clears even at the top of the prior, and all eight stored
 thresholds reproduce, both asserted in `test_holding_is_not_clearing_and_the_clearing_thresholds_are_the_ones_on_the_record`.
+
+## M.58 - the toxicity budget's one judgement value, settled by testing it, and it flatters the two rows M.57 called robust
+
+`RULE_REVERSIBLE_CAP = 0.50` is the denominator that turns every measured event rate into an organ load, so **every load in
+this model is its trial's rate divided by it**. It is a CONVENTION, and no measurement settles a convention, so it is
+settled by sweeping it on the production path (`lymphoma_optimization.chance_constrained`, the solve the reported figures
+come from) rather than by hunting for a citation.
+
+Two things it is NOT. It is not a bare uncited literal: the rationale is written in the module and is tied to the engine's
+own mechanism -- at a 50% per-dog probability of a dose-modifying event, de-rating is the normal case rather than the
+exception, and de-rating is exactly what the engine does. And it does not "never flatter", which an earlier note on this
+line claimed. **This project's standing instruction states a ONE-IN-THREE serious-event budget. 0.50 is the more generous
+of the two**, because the load is the rate divided by the cap.
+
+| programme | margin at cap 0.50 | at the stated one-in-three | cap at which it reaches zero |
+|---|---|---|---|
+| B-cell body  | +0.1092 | +0.1079 | closes even at 0.10 |
+| B-cell brain | +0.0383 | +0.0383 | closes even at 0.10 |
+| T-cell body  | +0.0626 | +0.0377 | **0.159** |
+| T-cell brain | +0.0304 | **+0.0060** | **0.300** |
+
+**The value is load-bearing in the favourable direction and only on the T-cell rows** -- the two that section M.57 had
+just identified as the robust ones on the clearing test. At the budget this project's own instructions state, the T-cell
+brain margin is a fifth of the reported figure and sits about 10% in cap away from opening. No verdict flips at
+one-in-three, which is why this is a sensitivity and not a correction; but the T-cell brain row cannot be described as
+having room.
+
+At the stored doses the load totals tell the same story more directly: at cap 0.50 the binding axes read 0.869
+(T body, immune-mediated) and 0.863 (T brain, CNS-local), and at one-in-three they read 1.279 and 1.201 -- over budget
+before the engine's de-rating, which is then what the solve spends the margin on.
+
+Also added here, from the spleen line's finding that its margin layer and its ten-year simulation contained different
+agents: a test asserting that the holding verdict and the clearing verdict score THE SAME AGENT SET AT THE SAME DOSES.
+They are produced by different code paths (a chance-constrained solve against a clock), which is the configuration where
+that defect hides.

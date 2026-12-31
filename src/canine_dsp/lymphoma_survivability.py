@@ -40,7 +40,16 @@ from __future__ import annotations
 
 from .core.lymphoma_toxicity import Organ as O
 
-RULE_REVERSIBLE_CAP = 0.50           # probability of a grade >=3 / dose-modifying event that spends an axis
+#: Probability of a grade >=3 / dose-modifying event that spends an axis. SECTION M.58: tested rather than sourced, because
+#: it is a convention and no measurement settles a convention. Its rationale is written below and is tied to the engine's own
+#: mechanism, so it is not a bare literal -- but this project's standing instruction states a ONE-IN-THREE serious-event
+#: budget, and 0.50 is the MORE GENEROUS of the two (fraction = rate / cap, so a larger cap means a smaller load).
+#: Swept through `canine_dsp.lymphoma_optimization.chance_constrained`, the production path: the B-cell programmes close
+#: down to a cap of 0.10, the T-cell body fails below 0.159, and THE T-CELL BRAIN FAILS BELOW 0.300 -- so at the budget this
+#: project's own instructions state the T-cell brain margin is +0.0060/day, a fifth of what it is here and about 10% away
+#: from the value at which it opens. The value is therefore load-bearing in the FAVOURABLE direction and only on the two
+#: rows section M.57 identified as the robust ones. An earlier note on this line that it "never flatters" was wrong.
+RULE_REVERSIBLE_CAP = 0.50
 DEATH_CAP_SWEEP = (0.05, 0.10, 0.20)  # a clinical choice, not a measurement: swept, never asserted
 DEATH_CAP_DEFAULT = 0.10
 

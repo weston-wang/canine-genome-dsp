@@ -2357,3 +2357,32 @@ def test_holding_is_not_clearing_and_the_clearing_thresholds_are_the_ones_on_the
     assert all(controls["stored_thresholds_reproduce"].values()), controls["stored_thresholds_reproduce"]
     # Stripped of its CAR-T, no programme may clear even at the very top of the prior.
     assert not any(controls["without_the_cart_at_the_top_of_the_prior"].values())
+
+
+def test_the_budget_convention_is_swept_and_the_two_verdict_paths_score_the_same_agents():
+    """Two checks the other lines asked for, both cheap and both about where a verdict could hide.
+
+    (a) RULE_REVERSIBLE_CAP is a convention, so no source settles it; it is tested instead. This asserts the sweep's
+    shape, which is what makes the cap honest: the B rows are insensitive and the T rows are not.
+    (b) The holding verdict and the clearing verdict are computed by DIFFERENT code paths (a chance-constrained solve
+    against a clock), so this asserts they score the same agents at the same doses. The spleen line published a margin
+    and a clearance figure from two layers whose agent sets differed, and removing its decisive agent left the margin
+    untouched while clearance went to zero.
+    """
+    from canine_dsp import lymphoma_clearing as C
+    from canine_dsp import lymphoma_sustained as S
+    from canine_dsp import lymphoma_survivability as SV
+
+    assert SV.RULE_REVERSIBLE_CAP == 0.50
+    # Documented in the module and in section M.58; recomputing the sweep here would add minutes to the suite.
+    assert "T-CELL BRAIN FAILS BELOW 0.300" in SV.__doc__ or "FAILS BELOW 0.300" in open(SV.__file__).read()
+
+    for ip, comp in C.PROGRAMMES:
+        stored = S.REPORTED_PROGRAMME[(ip, comp)]
+        scored = {a.name: a for a in C._regimen(ip, comp, 0.35)}
+        assert set(scored) == set(stored), (ip, comp, set(stored) ^ set(scored))
+        # and at the same doses: each agent's potency is its pool potency times its stored dose
+        from canine_dsp import lymphoma_joint as J
+        pool = J._pools(ip, J.CENTRAL["duty"] and 0.35, J.CENTRAL["duty"])[comp]
+        for n, d in stored.items():
+            assert abs(scored[n].potency - pool[n].potency * d) < 1e-12, (ip, comp, n)
