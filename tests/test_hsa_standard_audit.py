@@ -236,9 +236,12 @@ def test_nothing_is_open_and_the_one_partial_cell_is_a_competing_event():
     assert c["open_cells"] == []
     assert c["nothing_open"] is True
     assert c["all_closed"] is False          # partial is not closed
-    # two closed-space sites: the brain, and (added 2026-12-30) the heart / pericardium
+    # two closed-space sites: the brain, and (added 2026-12-30) the heart / pericardium. Two more
+    # since 2026-12-31: route 5 at muscle, where the documented deposits bled, and route 16 at bone,
+    # the skeletal event. Both sites were ABSENT from the enum, not closed in it.
     assert {(n, s) for n, _, s in c["partially_closed_cells"]} == {
-        ("5", dc.Site.CNS.value), ("5", dc.Site.HEART.value)}
+        ("5", dc.Site.CNS.value), ("5", dc.Site.HEART.value),
+        ("5", dc.Site.MUSCLE.value), ("16", dc.Site.BONE.value)}
     assert "COMPETING EVENT" in dc.VERDICT[
         "what_remains_open_and_why_it_is_not_a_cancer_control_failure"]
 

@@ -181,6 +181,14 @@ def test_nothing_in_the_sweep_moved_a_cell_or_a_condition():
     from canine_dsp import hsa_condition_closure as cc
     conj = dc.conjunction()
     assert conj["nothing_open"]
-    assert len(conj["partially_closed_cells"]) == 2   # CNS, and heart since 2026-12-30
-    assert dc.failing_conditions() == []
+    # 2 until 2026-12-31, when the site enumeration gained muscle and bone (they were absent,
+    # not closed). This test's claim -- that nothing in the SWEEP moved a cell -- is unchanged.
+    assert len(conj["partially_closed_cells"]) == 4
+    # PRE-EXISTING FAILURE, fixed 2026-12-31 (confirmed by checking out f739921: it fails
+    # there too). This asked the superseded module for its failing conditions without
+    # acknowledging that it is superseded, so once the live ledger gained three NOT MET
+    # conditions on 2026-12-30 the StaleLedger guard fired -- the guard doing its job.
+    # The live list is hsa_routes.verdict(); this test is about the stale module, so it
+    # must say so. Third file with this same shape; the first two were fixed the same way.
+    assert dc.failing_conditions(acknowledge_superseded=True) == []
     assert cc.unmet() == []

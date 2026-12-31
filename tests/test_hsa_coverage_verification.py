@@ -24,8 +24,11 @@ def test_the_verdict_counts_match_the_data():
 def test_no_cell_is_open_and_the_heart_joined_the_brain_as_partial():
     conj = dc.conjunction()
     assert conj["open_cells"] == []
+    # 2026-12-31: muscle and bone were ADDED to the enum because they were absent from it and
+    # not closed in it. The claim here is unchanged: no cell is OPEN.
     assert {s for _, _, s in conj["partially_closed_cells"]} == {
-        dc.Site.CNS.value, dc.Site.HEART.value}
+        dc.Site.CNS.value, dc.Site.HEART.value,
+            dc.Site.MUSCLE.value, dc.Site.BONE.value}
     basis = dc.ROUTE_5_HEART_PARTIAL_BASIS
     assert "PMID 21852509" in basis and "8.7%" in basis
     assert "closed space" in basis
@@ -59,7 +62,13 @@ def test_thirteen_conditions_and_exactly_three_are_not_yet_met():
     assert "must exist at all" in whats              # carried by the ledger already
     assert "blunt the vaccine" in whats              # the one new item
     # failing_conditions() is silent about all three, which is why this function exists
-    assert dc.failing_conditions() == []
+    # PRE-EXISTING FAILURE, fixed 2026-12-31 (confirmed by checking out f739921: it fails
+    # there too). This asked the superseded module for its failing conditions without
+    # acknowledging that it is superseded, so once the live ledger gained three NOT MET
+    # conditions on 2026-12-30 the StaleLedger guard fired -- the guard doing its job.
+    # The live list is hsa_routes.verdict(); this test is about the stale module, so it
+    # must say so. Third file with this same shape; the first two were fixed the same way.
+    assert dc.failing_conditions(acknowledge_superseded=True) == []
 
 
 def test_c12_is_partial_and_says_which_half():
@@ -92,8 +101,12 @@ def test_the_brain_rests_on_two_single_mechanisms():
 
 
 def test_most_mechanisms_have_a_backup_everywhere():
+    # 2026-12-31: three bone-directed mechanisms joined REACH with the BONE site, and all three
+    # reach that site, so removing any one leaves two -- which is what this function measures and
+    # is the right answer, not an artefact. Listed explicitly rather than loosened to a count.
     assert cv.mechanisms_with_no_single_point() == [
-        "MEK_plus_TORC1_2", "doxorubicin", "eBAT", "lomustine", "losartan", "temozolomide",
+        "MEK_plus_TORC1_2", "anti_RANKL", "bone_seeking_agent", "doxorubicin", "eBAT",
+        "lomustine", "losartan", "palliative_bone_radiotherapy", "temozolomide",
         "vaccine_antibody_arm"]
 
 
