@@ -463,11 +463,11 @@ def cover_exactly_once(closure_marks: dict[str, str]) -> dict[str, str]:
 def table_markdown() -> str:
     """The site table as written for the report: one row per organ, status, barrier, evidence, source."""
     validate()
-    lines = ["| # | site | compartment | status | barrier | evidence | sources |",
-             "|---|---|---|---|---|---|---|"]
+    lines = ["| # | site | in plain words | compartment | status | barrier | evidence | sources |",
+             "|---|---|---|---|---|---|---|---|"]
     for i, s in enumerate(_SITES, 1):
         cites = "; ".join(f"[{src.cite(k).short}]({src.cite(k).link})" for k in s.sources) or "none"
         body = s.evidence if s.status is Status.OCCUPIED else f"{s.evidence} **Why this status:** {s.reason}"
-        lines.append(f"| {i} | {s.organ} | {s.compartment.value} | {s.status.value} | "
+        lines.append(f"| {i} | {s.organ} | {s.label} | {s.compartment.value} | {s.status.value} | "
                      f"{s.barrier.value} | {body} | {cites} |")
     return "\n".join(lines)

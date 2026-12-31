@@ -21,10 +21,11 @@ it cannot be avoided: the case statement above and the titles of cited papers.
 ## Current answer — read this first (2026-12-31, opening entry)
 
 **Nothing is computed yet, so nothing is closed and nothing may be quoted as closed.** The branch was
-opened on 2026-12-31. The literature pass is done; the escape enumeration and the site table are
-being written into code with their sources; the kill, growth, harm and survival model, the closing
-search and the diagram do not exist yet. Until this block is replaced, the honest answer to "is every
-escape closed at every site" on this line is: **not assessed**.
+opened on 2026-12-31. The literature pass, the site table and the escape enumeration are done and
+committed; the kill, growth, harm and survival model, the closing search and the diagram do not exist
+yet. Until this block is replaced, the honest answer to "is every escape closed at every site" on
+this line is: **not assessed**. The enumeration is the candidate universe, recorded before the
+closing work as rule 9 requires; it contains no verdict, and the ledger's 849 cells are all unmarked.
 
 What is settled so far:
 
@@ -35,8 +36,10 @@ What is settled so far:
 | Numbers inherited from another line | **none**, by rule; guarded by a test once the modules land |
 | Pull request | **none, on purpose** (see below) |
 | Literature languages searched | English, Japanese, Chinese, Korean, Italian, German, Spanish/Portuguese, French |
-| Escape enumeration | in progress |
-| Site table | in progress |
+| Escape enumeration | **done**: 36 routes and 8 host death or serious-harm modes, each sourced |
+| Site table | **done**: 47 rows, 36 occupied, one organ each |
+| Ledger size | 849 (route, site) cells awaiting a computed verdict |
+| Sources / graded inputs | 171 verified sources, 30 graded inputs |
 | Computed verdict | does not exist yet |
 
 ### No pull request exists for this branch, and that is deliberate
@@ -134,6 +137,43 @@ not (`antigen_convergence`), and that a low point-mutation burden should make es
 Created from `project/spleen` at `b66d240`. First commit is this file. The record of what the
 existing lines taught, which this line is built to carry from the first commit, is in `CLAUDE.md`
 (failures 1 to 11, rules 1 to 15) and is not repeated here.
+
+### 2026-12-31 — the escape enumeration and the site table
+
+`oral_sources.py` (171 verified sources), `oral_evidence.py` (the graded-input layer),
+`oral_sites.py` (47 rows) and `oral_escapes.py` (36 routes, 8 host harm modes) are in, with 41 tests
+in `tests/test_oral_enumeration.py`. The report is generated from the package by
+`tools/oral_enumeration_report.py`, so it cannot drift from the code.
+
+**Three things the enumeration itself produced, which are results and not plumbing:**
+
+1. **The ledger had no route against the natural killer cell at all** until the independent audit
+   (rule 9) was run against the effector list rather than against the T-cell literature the immune
+   side had been built from. The same pass added two more: the macrophage effector's burden limit,
+   and the gap between a complete response and a cleared lesion. Three of fourteen killing
+   mechanisms — natural killer, anti-angiogenic, metabolic — still have no route that defeats them
+   OUTRIGHT, only routes that weaken them. That is a lead for the closing search, not a result.
+2. **A second-hand table invited a wrong reading of the only randomised macrophage-activator trial
+   in this disease.** The review's by-stage medians read as an overall benefit (disease-free 346 d
+   against 174 d). The original report of those two trials, 98 dogs, randomised and double-blind,
+   states that with all stages combined there was NO difference in disease-free or overall survival;
+   the significant gain was within stage I, with none within stage II or stage III, and the second
+   trial found no difference anywhere. The route is graded on the randomised comparison. Consequence:
+   that effector may be credited only against a microscopic burden.
+3. **A complete response is not a cleared lesion, and this disease has the randomised measurement
+   that proves it.** 43 dogs randomised to radiotherapy with or without hyperthermia: complete
+   response 76% against 21% (p = 0.001), one-year disease-free survival 23.8% against 7.7% (not
+   significant), local failure 70% even in the better arm, no difference in distant metastasis. The
+   closure model therefore asks whether a site CLEARS, never whether it responds.
+
+**Corrections made against earlier working notes in this session**, recorded so they are not
+re-introduced: the contralateral-dissemination figure (8 of 13) is for node-positive dogs with a
+*lateralised* head malignancy of any type, not for this tumour alone (4 of 13 dogs of this line in
+that series had all four lymph centres involved); the CSPG4-negative share now rests on the primary
+immunohistochemistry series (28 of 65) rather than on a second-hand figure, and is labelled indirect
+because that series' subsite mix is not stated in the abstract read; a claimed "6 of 73 local
+recurrence after complete wide excision" could not be confirmed in the paper it was attributed to and
+is not used anywhere.
 
 ### 2026-12-31 — the other lines' disease analyses stripped
 
