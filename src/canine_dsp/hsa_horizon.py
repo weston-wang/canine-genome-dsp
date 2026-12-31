@@ -829,7 +829,23 @@ def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 60
         np.minimum(invisible, death, out=invisible)
     cleared = (died_out_on >= 0) & ~relapsed
     on = died_out_on[cleared]
+    # BY GROWTH STRATUM, because that is this line's reporting unit and the new bar asks for the
+    # cleared share rather than a share alive. Added 2026-12-31 when Wes reset the bar to "the
+    # disease is removed as a failure mode, permanently, with the dog surviving the treatment".
+    lo, hi = np.quantile(g, [1 / 3, 2 / 3])
+    by_stratum = {}
+    for name, mask in (("slowest", g <= lo), ("middle", (g > lo) & (g <= hi)), ("fastest", g > hi)):
+        c = cleared & mask
+        by_stratum[name] = {
+            "growth_rate_median": round(float(np.median(g[mask])), 4),
+            "cleared_share": round(float(c.sum() / max(mask.sum(), 1)), 4),
+            "median_extinction_day": (round(float(np.median(died_out_on[c])), 1)
+                                      if c.any() else None),
+            "share_of_its_cleared_dogs_reaching_zero_before_the_last_dose":
+                (round(float((died_out_on[c] < last_dose).mean()), 4) if c.any() else None),
+        }
     return {
+        "by_growth_stratum": by_stratum,
         "last_dose_day": last_dose,
         "cleared_share": round(float(cleared.mean()), 4),
         "median_day_the_tumour_reached_zero": float(np.median(on)) if on.size else None,

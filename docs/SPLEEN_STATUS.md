@@ -5357,3 +5357,50 @@ construction.
 did: 0.34 years is the population return, and **2.26 mean / 1.90 median is the years this cancer takes
 from the dogs it kills** — already the restated form, so there is no demotion-by-competing-risk to
 undo here. It remains a floor for the separate reason recorded in `other_cause_median_inversion`.
+
+### The new bar: the disease removed as a failure mode (2026-12-31) — CURRENT VERDICT
+
+Wes: *"im thinking if you remove that as a failure mode, and start introducing anti aging things, 20+
+is probably much more possible right"* / *"ok so anchor everything on that."* The bar is no longer ten
+years alive. It is that **the disease is removed as a failure mode, permanently, with the dog
+surviving the treatment**. The years the dog then lives belong to the anti-ageing side. Nothing new is
+computed for this; `hsa_the_new_bar` restates the verdict in the bar's own currency from quantities
+already on the record.
+
+**The verdict, by growth stratum, with the extinction day beside each.** Last dose falls on day 843.
+
+| growth | disease removed | median extinction day | before the last dose | removed **and** survived |
+|---|---|---|---|---|
+| slowest 0.057/day | 0.551 | 543 | 98.2% | 0.495 |
+| middle 0.091/day | 0.665 | 564 | 96.4% | 0.597 |
+| fastest 0.123/day | 0.735 | 567 | 97.2% | 0.660 |
+
+On the pessimistic persistence reading the removed shares are 0.809 / 0.876 / 0.905 with **100%**
+reaching zero before the last dose. For the cardiac stratum, subtract the heart operation: 0.420 /
+0.507 / 0.560.
+
+**The extinction day is the evidence form of this bar**, and it is why a flat curve is not. A curve
+that stops moving after year five is equally what an unmodelled tail looks like; a population reaching
+zero *before the last dose* is evidence, because nothing is being credited after the course.
+
+**The honest weak half is the second conjunct, not the first.** The disease is removed in 0.55 to 0.74
+of dogs and the day is measured. What costs the verdict most is that this programme's own agents kill
+about **a tenth** of the dogs they treat — 0.102, rising to 0.238 in the cardiac stratum. The 0.365
+whole-course figure answers a different question and must not be used here: it charges the
+splenectomy, which every arm pays including doing nothing, and the pericardectomy, which only 8.7% of
+dogs undergo. Combination rule is independent events across episodes, `1 − Π(1 − p)`.
+
+**Which figure answered which bar**, so a later reader does not mix them. Figures about how long the
+dog *lives* answered the old bar: net survival at ten years (+0.647), the 0.40/0.54 alive-at-ten-years
+range, and the 180-day deficit, all kept as evidence that the programme beats conventional care but
+none of them the verdict. Figures about whether the *tumour is gone* and whether the *dog survived the
+course* answer the new one. The 84%-injured ten-year-hold result **changes role, not value**: it was
+why holding was forbidden here, and holding is now disqualified everywhere by the bar itself, so it
+becomes supporting evidence — kept, because it is the only measured version of that claim on the
+project, and an argument from a toxicity budget is harder to dispute than one from arithmetic.
+
+**The early-detection tension survives but is no longer a tension with the bar.** A slower tumour is
+still hit less hard in absolute terms, and the slowest stratum still clears least. But that was a
+tension with a bar asking how long the dog lives; the new bar asks whether the disease is gone, and a
+smaller burden needs fewer logs removed. Early detection is a net help under this bar, and not a free
+one, because the model carries both effects.
