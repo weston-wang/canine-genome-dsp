@@ -962,6 +962,8 @@ def _bodies() -> dict[str, str]:
         "what-the-published-condition-is-worth": what_the_published_condition_is_worth(),
         "a-growth-rate-for-each-kind-of-dog": a_growth_rate_for_each_kind_of_dog(),
         "what-proves-a-cell-was-lost": what_proves_a_cell_was_lost(),
+        "an-aimed-route-needs-something-to-aim-at": an_aimed_route_needs_something_to_aim_at(),
+        "the-first-kill-measured-by-colonies": the_first_kill_measured_by_colonies(),
         "candidates": candidates(),
         "audit": audit(),
         "gates": gates(),
@@ -1241,4 +1243,76 @@ def what_proves_a_cell_was_lost() -> str:
         _cap(ledger["the_finding"]),
         "",
         _cap(_rd.CLEARING_IS_A_PROPERTY_OF_THE_COURSE_NOT_OF_AN_AGENT),
+    ])
+
+
+def the_first_kill_measured_by_colonies() -> str:
+    """The one permitted readout on this line, and what it is worth where the sites are open."""
+    from . import cytotoxic as _cy
+    o = _cy.credited_contribution()
+    d = _cy.what_a_bone_seeker_delivers(1)
+    alpha, beta = _cy.alpha_and_beta()
+    rows = ["| doses | dose to the bone surface | dose to the marrow | log kill |", "|---|---|---|---|"]
+    for n in (1, 2, 5):
+        v = _cy.what_a_bone_seeker_delivers(n)
+        rows.append(f"| {n} | {v['absorbed_dose_gy_per_course'][0]:.1f} Gy | "
+                    f"{v['marrow_dose_gy_per_course'][0]:.1f} Gy | {v['logs']['median']:.2f} "
+                    f"({v['logs']['low']:.2f} to {v['logs']['high']:.2f}) |")
+    where = ["| in the dogs' own trials | what happened |", "|---|---|"]
+    for k, v in _cy.WHERE_IT_WORKED_IN_DOGS.items():
+        where.append(f"| {k} | {v} |")
+    return "\n".join([
+        "Every other figure in this line's catalogue comes from a clinical time-to-event "
+        "readout, so none of them may stand behind a clearing claim on its own. This is the "
+        "exception, and it was found by searching for the measurable form of the question "
+        "rather than for the question. " + _cap(_cy.WHAT_THE_AUTHORS_CONCLUDED),
+        "",
+        f"Four canine cell lines of this tumour, a colony-forming assay, six radiation doses, a "
+        f"curve fitted to them: a surviving fraction of {_cy.SURVIVING_FRACTION_AT_2_GY:.2f} at 2 "
+        f"Gy and a ratio of {_cy.ALPHA_OVER_BETA:.2f} give {alpha:.4f} per gray and {beta:.4f} "
+        f"per gray squared, with nothing chosen. A colony that never forms is a cell that cannot "
+        f"divide again, which is why this readout is permitted where a survival time is not.",
+        "",
+        "AND THE AGENT IT LICENSES IS NOT THE BEAM. " + _cap(_cy.WHY_THE_PATTERN_IS_THE_POINT),
+        "",
+        *where,
+        "",
+        *rows,
+        "",
+        _cap(_cy.THE_TRANSFER),
+        "",
+        f"**The figure to quote is {o['logs_credited']:.2f} logs**, from "
+        f"{o['doses_credited']} doses, which pays {o['share_of_the_gap_credited']:.0%} of the "
+        f"{o['the_gap_it_is_paying_into']:.2f}-log shortfall and leaves "
+        f"{o['still_missing_at_the_bone_sites']:.2f} logs missing at those sites. " +
+        _cap(o["why_not_more"]),
+        "",
+        _cap(_cy.THE_DOSE_IS_TO_A_SURFACE_NOT_TO_A_VOLUME),
+        "",
+        _cap(_cy.AND_THE_FAVOURABLE_DIRECTION_IS_ITSELF_A_WARNING),
+        "",
+        _cap(_cy.AND_ONE_DOG_CLEARED),
+        "",
+        _cap(_cy.THE_LIMIT_IS_THE_MARROW_AND_THE_CARRIER_DECIDES_IT),
+        "",
+        "Tier: " + _cy.TIER + ". And " + o["not_the_brain"] + ".",
+    ])
+
+
+def an_aimed_route_needs_something_to_aim_at() -> str:
+    """The beam was credited at 31 sites; it reaches four."""
+    from . import reach as _reach
+    from . import scoring as _sc
+    from . import sites as _sites
+    rows = ["| treatment | sites it is credited at now |", "|---|---|"]
+    for agent in sorted(_reach.WHERE_AN_AIMED_AGENT_IS_PUT):
+        mech = _sc._mechanism_of(agent)
+        hits = [s.value for s in _sites.Site if _reach.reaches(mech, s, agent)]
+        rows.append(f"| {agent} | {', '.join(hits) if hits else 'nothing, in this case'} |")
+    return "\n".join([
+        _cap(_reach.WHY_AN_AIMED_ROUTE_IS_GATED),
+        "",
+        *rows,
+        "",
+        _cap(_reach.AN_AIMED_AGENT_WITH_NO_VISIBLE_TARGET_REACHES_NOTHING),
     ])

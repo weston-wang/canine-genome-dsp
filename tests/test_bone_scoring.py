@@ -147,7 +147,15 @@ def test_a_site_resting_on_one_dog_is_not_scored_either_way():
 def test_holding_and_clearing_are_answered_separately():
     b = sc.both_verdicts(sc.PROGRAMMES[2])
     assert b["holding"]["any_agent_alone"] is False
-    assert b["clearing"]["cells_closed"] > 0
+    # ZERO, AND THAT IS THE ANSWER RATHER THAN A BROKEN TEST. Holding is a margin above zero and
+    # is unaffected by the readout correction, because a delay is perfectly good evidence that a
+    # treatment beats the tumour while it is being given. Clearing needs the burden actually
+    # removed, and under the corrected kills no cell on this line clears.
+    assert b["clearing"]["cells_closed"] == 0
+    assert b["clearing"]["cells_short"] > 500
+    # Holding is a margin, not a count of cells, and it is unaffected by the readout correction.
+    assert b["holding"]["all_of_them_together"] > 0.0
+    assert b["they_disagree"]
     assert all(not sc.holding_margin(a)["holds"] for a in sc.HOW_MEASURED)
 
 
@@ -159,8 +167,11 @@ def test_robustness_reads_the_dose_distribution_not_the_margin():
     # chemotherapy's kill cut to what its relapse interval supports, the activator carries about
     # three quarters of the programme's logs, so adding a second agent no longer spreads the
     # dose the way it did when both were read off survival differences.
-    assert 0.70 < two["share_from_the_largest"] < 0.80
-    assert two["concentrated"]
+    # It moved again, and this time in the right direction: the bone-seeker now carries a kill
+    # of its own, derived from a colony-forming assay, so the largest agent's share fell back to
+    # about half. The dose is better spread than at any earlier point in this line's record, and
+    # the reason is a new measurement rather than a new assumption.
+    assert 0.45 < two["share_from_the_largest"] < 0.60
     assert two["herfindahl"] < one["herfindahl"]
 
 

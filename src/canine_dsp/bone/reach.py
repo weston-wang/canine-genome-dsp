@@ -259,6 +259,63 @@ WHY_AN_OPERATION_IS_NOT_A_BEAM = (
 
 ONE_SITE_AT_A_TIME = (LOCAL_FIELD, BY_CUTTING_IT_OUT)
 
+# ---------------------------------------------------------------------------------------------
+# AN AIMED ROUTE NEEDS SOMETHING TO AIM AT, and this is a GATE rather than a sentence.
+#
+# ONE_SITE_AT_A_TIME above was a label: it wrote a clause into the basis string and restricted
+# nothing, so a beam was credited as reaching THIRTY-ONE sites, the lung, the vertebrae, the
+# distant skeleton and the brain among them. That is the defect in its purest form -- the caveat
+# was recorded, honestly, and no line of code read it.
+#
+# The dividing question is not how far a treatment travels but WHETHER IT HAS TO BE POINTED. A
+# drug given by vein or mouth arrives wherever the blood goes, a bone-seeker is carried by the
+# chemistry of mineralising bone, and an inhaled agent fills a lung: none of the three needs a
+# target anyone can see. A beam, a heating probe and a knife must be put somewhere, and nobody
+# can point them at a deposit that does not show on an image.
+#
+# THE CASE THIS LINE ANALYSES SETTLES WHICH SITES THOSE ARE. Every cohort here enrols dogs FREE
+# OF GROSS METASTATIC DISEASE at surgery, so by the case definition the only visible tumour is
+# the primary, and after it is removed, the bed where it was. Any other site holds disease that
+# is invisible by construction. So an aimed route reaches exactly those two, and crediting it
+# anywhere else assumes away the condition the whole analysis is conditioned on.
+AIMED = (LOCAL_FIELD, BY_CUTTING_IT_OUT)
+WHERE_THERE_IS_SOMETHING_TO_AIM_AT = (Site.PRIMARY, Site.PRIMARY_SOFT_TISSUE,
+                                      Site.AMPUTATION_BED, Site.KEPT_LIMB)
+
+# And an aimed route is also put SOMEWHERE, which is a separate fact from what can be seen. A
+# probe aimed at a lung deposit does not become a treatment of the limb because the limb is the
+# only visible thing: it reaches the intersection of where it is placed and what is visible, and
+# in the adjuvant case that intersection is EMPTY, which is the honest answer rather than a
+# flattering one. Each aimed agent therefore declares its placement.
+WHERE_AN_AIMED_AGENT_IS_PUT: dict[str, tuple] = {
+    "focused radiation to the primary instead of surgery": (
+        Site.PRIMARY, Site.PRIMARY_SOFT_TISSUE, Site.AMPUTATION_BED, Site.KEPT_LIMB),
+    "focused ultrasound that breaks the tumour up (histotripsy)": (
+        Site.PRIMARY, Site.PRIMARY_SOFT_TISSUE, Site.KEPT_LIMB),
+    "microwave heating of the primary": (
+        Site.PRIMARY, Site.PRIMARY_SOFT_TISSUE, Site.KEPT_LIMB),
+    "microwave heating of a lung deposit": (Site.LUNG,),
+}
+AN_AIMED_AGENT_WITH_NO_VISIBLE_TARGET_REACHES_NOTHING = (
+    "THE LUNG PROBE IS THE CASE THAT SHOWS THE GATE IS NOT A CONVENIENCE. It is placed in the "
+    "lung and the lung holds nothing visible in a dog enrolled free of gross metastatic disease, "
+    "so it reaches NO SITE AT ALL in the case under analysis. Without the placement half of the "
+    "gate it would have inherited the primary and the limb, which is to say a treatment aimed at "
+    "the chest would have been credited in the leg because the leg is where the visible tumour "
+    "is. Both halves are needed and neither is the whole rule."
+)
+WHY_AN_AIMED_ROUTE_IS_GATED = (
+    "A BEAM CANNOT BE POINTED AT A DEPOSIT NOBODY CAN SEE, and every dog in every cohort on this "
+    "line was enrolled as free of gross metastatic disease, so outside the limb there is nothing "
+    "to point it at. The sites this leaves to an aimed route are the primary, the soft tissue "
+    "around it, the bed it leaves behind and a limb that is kept: all of them visible, all of "
+    "them in the one place the operation already works. Before this gate the beam was credited "
+    "at 31 of 37 sites and it was the thing moving cells out of 'nothing arrives' at the distant "
+    "skeleton, the vertebrae and the brain -- the three sites still open. The gate does not take "
+    "a kill away from the beam; it says where the beam exists, and a radionuclide that bone "
+    "takes up by chemistry keeps every bone site because nothing has to be pointed at it."
+)
+
 WHY_TERRITORY_IS_SEPARATE = (
     "A barrier says what a treatment can cross; a territory says where it is put. The limb "
     "infusion crosses mineral, which almost nothing else here does, and it crosses it in ONE "
@@ -287,6 +344,9 @@ def expand() -> tuple[dict, dict]:
             # A row that is not applicable or out of scope may never be granted, whatever the
             # barrier argument says: the guard in bone.sites refuses it and it would be wrong.
             if r.mark in (_sites.NOT_APPLICABLE, _sites.OUT_OF_SCOPE):
+                reaches = False
+            # An aimed route reaches only what can be seen; see WHY_AN_AIMED_ROUTE_IS_GATED.
+            if reaches and mech in AIMED and r.site not in WHERE_THERE_IS_SOMETHING_TO_AIM_AT:
                 reaches = False
             declared[r.site] = reaches
             if reaches:
@@ -325,6 +385,17 @@ def reaches(mechanism: str, site: Site, agent: str | None = None) -> bool:
         if row.mark in (_sites.NOT_APPLICABLE, _sites.OUT_OF_SCOPE):
             return False
         return row.group in SURGICAL_TERRITORY[agent]
+    # The placement half of the aimed gate, which needs the agent and so cannot live in expand().
+    # A named aimed agent reaches the INTERSECTION of where it is put and what is visible; an
+    # unnamed one keeps the mechanism's own answer, which is already gated on visibility.
+    if mechanism in AIMED and agent is not None:
+        if agent not in WHERE_AN_AIMED_AGENT_IS_PUT:
+            raise UnknownName(
+                f"{agent!r} is delivered by an aimed route and has no recorded placement; "
+                f"add it to WHERE_AN_AIMED_AGENT_IS_PUT rather than letting it inherit the "
+                f"mechanism's sites. {AN_AIMED_AGENT_WITH_NO_VISIBLE_TARGET_REACHES_NOTHING}")
+        if site not in WHERE_AN_AIMED_AGENT_IS_PUT[agent]:
+            return False
     return REACH[mechanism][site]
 
 

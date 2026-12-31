@@ -186,6 +186,21 @@ HARMS: tuple[Harm, ...] = (
            "point: this agent is cheap to give and expensive to be sure about. The attribution "
            "split matters too, because 19 of 19 charged to the drug would be a figure about "
            "advanced lung disease rather than about interleukin-15."),
+    H("bone-seeking samarium-153", MARROW, 0.075, PER_COURSE, 40, True,
+      "no dose-limiting marrow failure in 40 dogs given one or two doses at 37 MBq/kg, so this "
+      "is the bound 40 dogs support (3/40) and not a count. What the trial DID measure is a "
+      "depression of platelets and white cells below baseline for up to four weeks in the "
+      "cohort as a whole, significant at p < 0.05 and transient in every dog.",
+      cycles_in_that_course=2,
+      note="THE LIMITING ORGAN FOR THIS AGENT, PREVIOUSLY UNCHARGED and recorded as such in the "
+           "row below. It is charged here at the bound its cohort size supports, NOT at the "
+           "share of dogs whose counts fell, because a transient depression that recovered in "
+           "four weeks is not a serious event and charging it as one would bar the agent for "
+           "the thing it was shown to survive. The absorbed dose agrees with the mild reading: "
+           "2.1 Gy to the red marrow a course against 11.5 Gy to the bone surface, a ratio of "
+           "about five and a half, which is why a bone-seeker can be given at all. The cohort is "
+           "the forty-dog series already cited for this agent, and the marrow dose comes from "
+           "the dosimetry cited in bone.cytotoxic, at the identical activity per kilogram."),
     H("bone-seeking samarium-153", THE_LIMB, 0.125, PER_COURSE, 32, True,
       "worsening lameness two weeks after the first dose in 4 of 32 dogs with a primary limb "
       "tumour, against improvement in 20 and no change in 8.",

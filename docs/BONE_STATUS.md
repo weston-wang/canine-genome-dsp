@@ -176,9 +176,9 @@ cohort. They are not the donor's, and they are not inherited here either. They a
 re-read at origin, like any other.
 
 <!-- inheritance:begin -->
-Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 15 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
+Branched from `project/spleen at commit e2f49a1`. Numbers carried from another line: 0. The 16 modules of the subpackage import only `__future__`, `ast`, `dataclasses`, `enum`, `math`, `pathlib`, `random`, `re` and each other.
 
-14 ported, 8 adapted, 11 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
+14 ported, 8 adapted, 13 new on this line, 7 not yet: belongs to the closing work, 1 not applicable yet.
 
 | Component of the reference method | Status here | Where it lives, or why it waits |
 | --- | --- | --- |
@@ -190,6 +190,8 @@ Branched from `project/spleen at commit e2f49a1`. Numbers carried from another l
 | which question each measured delay answered, because two of them shared one label | new on this line | bone.readout: survival and time-to-relapse were one constant in the effect table, so a kill could be read off days a dog lived AFTER the disease came back; the two cohorts reporting both readouts show the survival reading overstating the kill fivefold |
 | what a piece of evidence licenses, separately from how strong it is | new on this line | bone.readout.what_each_kill_may_be_used_for: a median delay is holding evidence whatever its cohort size, and the share still free of disease many course-lengths after the last dose is the one quantity here an arrest cannot imitate |
 | a growth rate per prognostic stratum rather than one rate for every dog | new on this line | bone.gates.growth_bar_per_stratum: the two blocks the largest trial randomised on differ 1.60-fold, measured inside one arm, and the ratio is a ceiling because the intervals are measured under treatment |
+| a kill measured by cells failing to form colonies, which is the only readout here entitled to assert clearance from a dish | new on this line | bone.cytotoxic: four canine cell lines of this tumour, a clonogenic colony-forming assay and a linear-quadratic fit, turned into a log kill for a bone-seeking radionuclide that needs no aiming; 1.67 logs credited against a 3.45-log shortfall |
+| an aimed route reaches only what can be seen AND only where it is put | new on this line | bone.reach.AIMED: the previous label restricted nothing and a beam was credited at 31 of 37 sites including the brain; it reaches four, and a lung probe reaches none |
 | one compartment per row in the site table | ported | bone.sites.Site, 37 rows |
 | marks cover every row exactly once, so an absent row cannot read as closed | adapted | bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on the row and in MARK_SETS, and the two are compared |
 | OUT OF SCOPE as its own mark, separate from N/A | ported | bone.sites, four rows |
@@ -1078,7 +1080,7 @@ On this line the direction is reversed too, and it is worth saying plainly becau
 ### What each treatment costs, charged to the organ injured
 
 <!-- what-each-treatment-costs:begin -->
-Charged to the ORGAN INJURED and counted over the whole course. 21 harms across 11 organs, 15 of them measured in dogs with this disease. The budget is 33% per organ for the entire course, which is the project's standing standard and a stated prior rather than a measurement.
+Charged to the ORGAN INJURED and counted over the whole course. 22 harms across 11 organs, 16 of them measured in dogs with this disease. The budget is 33% per organ for the entire course, which is the project's standing standard and a stated prior rather than a measurement.
 
 **No axis here is named after a mechanism.** A sibling line charged a checkpoint antibody's grade 4 platelet fall to an axis called "immune" and a macrophage activator's events to one called "inflammation", which spread the load across axes no organ owns and left the binding organ looking free. A platelet is made in the marrow, so that row is charged to the marrow.
 
@@ -1097,6 +1099,7 @@ Charged to the ORGAN INJURED and counted over the whole course. 21 harms across 
 | liver | antibody against PD-L1 | 8% | whole course as given in the trial | 12 | no | a grade 3 rise in a liver enzyme in 1 of 12 dogs. |
 | the dog, as a death | live bacterial vaccine carrying HER2 | 8% | whole course as given in the trial | 49 | yes | 4 of 49 dogs were infected by the vaccine strain itself. |
 | kidney | zoledronate | 8% | whole course as given in the trial | 95 | yes | raised kidney values on 8 occasions in 95 dogs. The denominator is occasions and not dogs, so this is an upper bound on the share of dogs affected. |
+| marrow | bone-seeking samarium-153 | 8% | whole course as given in the trial | 40 | yes | no dose-limiting marrow failure in 40 dogs given one or two doses at 37 MBq/kg, so this is the bound 40 dogs support (3/40) and not a count. What the trial DID measure is a depression of platelets and white cells below baseline for up to four weeks in the cohort as a whole, significant at p < 0.05 and transient in every dog. |
 | marrow | carboplatin, six doses, after amputation | 4% | whole course as given in the trial | 25 | yes | grade 3 to 4 neutropenia in 1 of 25 dogs in the carboplatin-alone arm (one grade 4, no grade 3), with grade 2 in a further 6 and one grade 2 thrombocytopenia. |
 | gut | sirolimus added to standard care | 3% | whole course as given in the trial | 92 | yes | grade 3 or 4 events in 3 of the 92 dogs that started it, two fevers and one nausea, with no fatal event; 17 of 92 had any event at all, most commonly lethargy in 7, diarrhoea in 6, anorexia in 5 and nausea in 4. |
 | kidney | pamidronate | 3% | whole course as given in the trial | 33 | yes | clinically relevant rises in creatinine and urea in 1 of 33 tumour-bearing dogs given 1.0 mg/kg every 28 days, with kidney function tested before every dose |
@@ -1201,7 +1204,7 @@ The site table has carried an EMPTY reach table since the first commit, with its
 
 **A barrier is not enough on its own, and the first version of this table was wrong because of it.** A drug infused into the limb's artery meets the barrier 'open blood supply' at the kidney exactly as it does at the limb, so granting it on the barrier alone gave that infusion reach to twenty-three sites including the whole abdomen. A reach needs both a barrier the treatment can cross AND a territory the delivery goes to; with the territory in place the infusion reaches seven. A barrier says what a treatment can cross; a territory says where it is put. The limb infusion crosses mineral, which almost nothing else here does, and it crosses it in ONE LIMB. Without the territory it read as reaching the kidney, the liver and the spleen, because those share a barrier with the limb's soft tissue. That is how an absent site becomes a closed one, which is the thing the reach guard exists to stop.
 
-**What each way of delivering reaches**: given by vein or by mouth, and carried in the blood, 25 sites; infused into the artery that feeds the limb, 7 sites; breathed in, 3 sites; given by vein and taken up by mineralising bone, 9 sites; applied to one field: irradiated, heated or broken up, 31 sites; cut out with a knife, in the territory the operation opens, 0 sites; put into a body cavity, 3 sites.
+**What each way of delivering reaches**: given by vein or by mouth, and carried in the blood, 25 sites; infused into the artery that feeds the limb, 7 sites; breathed in, 3 sites; given by vein and taken up by mineralising bone, 9 sites; applied to one field: irradiated, heated or broken up, 4 sites; cut out with a knife, in the territory the operation opens, 0 sites; put into a body cavity, 3 sites.
 
 **And where the choice of delivery, not the choice of drug, decides the answer.** Every occupied site is reached by something, but the inside of the brain and the inside of the eye are reached ONLY by a beam, and a deposit inside mineralised bone is reached by a drug only if that drug is carried there by mineral uptake. Those three are where a programme's choice of delivery, rather than its choice of drug, decides the answer. A beam covers one site at a time, so crediting it at a site charges an application of its own, with its own anaesthetic and its own harm.
 
@@ -1622,10 +1625,10 @@ At the central dog of this line (growth 0.1006 a day, 6.18 logs of burden left a
 |---|---|---|---|---|---|
 | the operation alone | 625 | 0 | 0 | 604 | 21 |
 | standard care | 625 | 0 | 374 | 243 | 8 |
-| standard care with the macrophage activator | 625 | 308 | 242 | 75 | 0 |
-| standard care, the activator and an inhaled cytokine | 625 | 308 | 242 | 75 | 0 |
-| standard care, the activator and a scavenger-cell release | 625 | 308 | 242 | 75 | 0 |
-| the activator, a bone-seeker and a beam | 625 | 308 | 242 | 24 | 51 |
+| standard care with the macrophage activator | 625 | 0 | 550 | 75 | 0 |
+| standard care, the activator and an inhaled cytokine | 625 | 0 | 550 | 75 | 0 |
+| standard care, the activator and a scavenger-cell release | 625 | 0 | 550 | 75 | 0 |
+| the activator, a bone-seeker and a beam | 625 | 0 | 550 | 41 | 34 |
 | the limb kept, with the artery infusion | 725 | 0 | 408 | 235 | 82 |
 
 HOLDING IS ASKED FIRST AND CLEARING SECOND, because how far short of curing a programme falls is a second question that only arises once the tumour stops growing. On this line the first question has a known answer and it is no: NO AGENT HERE HOLDS, at any dose, and that is a theorem rather than a finding, since a kill read off a survival difference is g*(1 - T0/T1) and so below g for any finite delay. Summing all of them, which assumes they act independently on the same cells, reaches 0.1004 a day against a growth bar of 0.0852: above it, but only by taking the most generous reading of every agent at once. So every closed cell below is a CLEARING verdict, about how many cells are left when dosing stops, and none of them is a claim that the tumour is being held.
@@ -1640,9 +1643,9 @@ A SITE RESTING ON ONE DOG IS NOT SCORED EITHER WAY. Marking it closed needs a fl
 
 HOLDING AND CLEARING ARE ANSWERED SEPARATELY ON EVERY CELL. HOLDING AND CLEARING ARE NOT A STRONG AND A WEAK VERSION OF ONE VERDICT, and on this line they come out opposite ways round, which is why both are on every cell. HOLDING asks whether the kill per day beats the growth per day while the drug is being given: no agent here does, and that is a theorem rather than a finding, because a kill read off a survival difference satisfies k = g(1 - T0/T1), which is below g for any finite delay. CLEARING asks how many cells are left when dosing stops: in logs over the window each agent is actually given, the strongest deliver 85-96% of the 5.7-6.3 logs the burden requires, so clearing is nearly reached and is what every closed cell on this line rests on. A sibling line found the reverse, holding in 87% of its prior and clearing in under 1%, and the reason the two lines differ is the course: this disease is treated by taking the limb off and giving a short adjuvant course, so the dosing stops by design and a holding verdict would describe a state no dog is left in. The toxicity budget makes that structural rather than conventional.
 
-For the recorded programme, clearing closes 308 cells with 242 short of the 6.18 logs required.
+For the recorded programme, clearing closes 0 cells with 550 short of the 6.18 logs required.
 
-ROBUSTNESS IS A PROPERTY OF HOW THE DOSE IS SPREAD, not of the margin. Standard care rests every log it delivers on one drug; the recorded programme splits them 75/25 between two. If the larger contributor is the uncertain one, the programme's verdict is that agent's verdict however good the total looks, and a margin cannot tell the two apart.<!-- every-route-at-every-site:end -->
+ROBUSTNESS IS A PROPERTY OF HOW THE DOSE IS SPREAD, not of the margin. Standard care rests every log it delivers on one drug; the recorded programme splits them 51/49 between two. If the larger contributor is the uncertain one, the programme's verdict is that agent's verdict however good the total looks, and a margin cannot tell the two apart.<!-- every-route-at-every-site:end -->
 
 ## What the evidence can and cannot say (2026-12-31)
 
@@ -1757,3 +1760,54 @@ So the clearing claim is derived from the tail instead of from any median: 14.3%
 THE REQUIREMENT IS STATED IN LOGS AND ONLY ONE MEASURED QUANTITY ON THIS LINE IS ENTITLED TO PRODUCE A LOG. Every per-agent figure in the catalogue derives from a median delay, which an arrest produces as readily as a kill, so none of them may stand behind a clearing claim. The single quantity that may -- the share of dogs free of disease nearly six course-lengths after the last dose -- implies about 2.6 logs for the whole course, against a requirement of about 6. The shortfall is not a cell that is hard to reach; it is roughly a thousandfold of burden for which no clearing evidence exists in this disease at all.
 
 THE ONE CLEARING NUMBER ON THIS LINE CANNOT BE ATTRIBUTED TO A DRUG. The dogs free of disease at two years had the limb removed AND six doses of carboplatin, and no arm separates them, so the 2.55 logs the tail implies belong to the whole course. Splitting it between the operation and the drug would be an assumption dressed as an allocation. This matters for the grid: a cell may be marked closed by the COURSE, and no single agent in the catalogue carries clearing evidence of its own, so every per-agent closure on this line is a holding statement until a kill assay in this tumour exists or another cohort separates the arms.<!-- what-proves-a-cell-was-lost:end -->
+
+## An aimed route needs something to aim at (2026-12-31)
+
+<!-- an-aimed-route-needs-something-to-aim-at:begin -->
+A BEAM CANNOT BE POINTED AT A DEPOSIT NOBODY CAN SEE, and every dog in every cohort on this line was enrolled as free of gross metastatic disease, so outside the limb there is nothing to point it at. The sites this leaves to an aimed route are the primary, the soft tissue around it, the bed it leaves behind and a limb that is kept: all of them visible, all of them in the one place the operation already works. Before this gate the beam was credited at 31 of 37 sites and it was the thing moving cells out of 'nothing arrives' at the distant skeleton, the vertebrae and the brain -- the three sites still open. The gate does not take a kill away from the beam; it says where the beam exists, and a radionuclide that bone takes up by chemistry keeps every bone site because nothing has to be pointed at it.
+
+| treatment | sites it is credited at now |
+|---|---|
+| focused radiation to the primary instead of surgery | the primary tumour inside the limb bone, soft tissue around the primary, the amputation bed, the kept limb after limb-sparing surgery or radiation |
+| focused ultrasound that breaks the tumour up (histotripsy) | the primary tumour inside the limb bone, soft tissue around the primary, the kept limb after limb-sparing surgery or radiation |
+| microwave heating of a lung deposit | nothing, in this case |
+| microwave heating of the primary | the primary tumour inside the limb bone, soft tissue around the primary, the kept limb after limb-sparing surgery or radiation |
+
+THE LUNG PROBE IS THE CASE THAT SHOWS THE GATE IS NOT A CONVENIENCE. It is placed in the lung and the lung holds nothing visible in a dog enrolled free of gross metastatic disease, so it reaches NO SITE AT ALL in the case under analysis. Without the placement half of the gate it would have inherited the primary and the limb, which is to say a treatment aimed at the chest would have been credited in the leg because the leg is where the visible tumour is. Both halves are needed and neither is the whole rule.<!-- an-aimed-route-needs-something-to-aim-at:end -->
+
+## The first kill here measured by colonies that never formed (2026-12-31)
+
+<!-- the-first-kill-measured-by-colonies:begin -->
+Every other figure in this line's catalogue comes from a clinical time-to-event readout, so none of them may stand behind a clearing claim on its own. This is the exception, and it was found by searching for the measurable form of the question rather than for the question. That these lines are FAIRLY RADIORESISTANT, with a ratio like late-responding normal tissue. That is a finding against the agent, not for it, and it is the reason the numbers below are modest: a surviving fraction of 0.62 at 2 Gy is high.
+
+Four canine cell lines of this tumour, a colony-forming assay, six radiation doses, a curve fitted to them: a surviving fraction of 0.62 at 2 Gy and a ratio of 3.47 give 0.1516 per gray and 0.0437 per gray squared, with nothing chosen. A colony that never forms is a cell that cannot divide again, which is why this readout is permitted where a survival time is not.
+
+AND THE AGENT IT LICENSES IS NOT THE BEAM. THE AGENT IS BEST EXACTLY WHERE THIS PROGRAMME IS WORST, AND WORST WHERE THE PROGRAMME IS ALREADY FINE. Its poor responders are large primary lesions, and the primary leaves with the limb. Its good responders are small deposits, deposits away from the primary, and lesions of the spine and trunk -- which is a description of the three sites this line leaves open. That is not a coincidence to be grateful for: it follows from the delivery. The agent goes where bone is being laid down, and a small deposit in the skeleton is almost all growing surface, while a large primary is mostly bulk the chemistry never reaches.
+
+| in the dogs' own trials | what happened |
+|---|---|
+| small lesions with little bone destruction | responded well |
+| deposits away from the primary | responded well |
+| lesions of the spine and trunk | responded well |
+| large primary lesions making little bone | responded poorly |
+| primary lesions making a lot of bone | a transient response only |
+
+| doses | dose to the bone surface | dose to the marrow | log kill |
+|---|---|---|---|
+| 1 | 11.5 Gy | 2.1 Gy | 0.84 (0.34 to 1.41) |
+| 2 | 23.0 Gy | 4.2 Gy | 1.67 (0.69 to 2.83) |
+| 5 | 57.5 Gy | 10.5 Gy | 4.18 (1.72 to 7.07) |
+
+HUMAN TO DOG, AND WHAT TRANSFERS IS A PHYSICAL QUANTITY AT AN IDENTICAL DOSE PER KILOGRAM. The canine trials and this dosimetry both give 37 MBq/kg, so no scaling of activity is involved; what could differ between the species is the fraction of that activity the skeleton takes up and how much of the skeleton is marrow. DIRECTION, and it runs in this agent's favour for once: the dog's own biodistribution work reports more than half the administered dose localising in bone, which matches or exceeds the human figure; a dog's skeleton is a larger share of its body mass than an elderly cancer patient's; and the same dosimetry found uptake significantly HIGHER where the lesion is bone-forming than where it is bone-dissolving, while a bone-forming lesion is the defining feature of this tumour. So 11.5 Gy is carried as a FLOOR on the dose to a deposit of this tumour, not as a ceiling, and the kill derived from it is a floor on the kill.
+
+**The figure to quote is 1.67 logs**, from 2 doses, which pays 49% of the 3.45-log shortfall and leaves 1.78 logs missing at those sites. One dose or two a week apart, at 37 MBq/kg (Lattimer 1990, [PMID 2384798](https://pubmed.ncbi.nlm.nih.gov/2384798/), 40 dogs). No canine series retrieved gave more. The marrow budget allows five, but five is an EXTRAPOLATION BEYOND THE EXPOSURE THE HARM FIGURE COVERS, and a bound earned on a course of one or two doses may not be compounded as though each of five were the same event. So the credited number is two and five is reported beside it as what the budget would allow if the harm held, which nothing has shown.
+
+THE FIGURE IS A BONE-SURFACE DOSE, AND THAT IS A GEOMETRIC CONDITION RATHER THAN A UNIT. The radiopharmaceutical fixes to the mineral where bone is being laid down, so the dose is delivered at the growing surface and the beta particle carries it only a millimetre or so further; the dosimetry that reports lesion doses models exactly this, an active shell a few millimetres thick rather than a uniformly loaded sphere. FOR A MICROSCOPIC DEPOSIT THAT IS THE WHOLE DEPOSIT, which is why this derivation is admissible in the adjuvant setting and why the canine trials found small lesions responding and large primaries not. It is NOT admissible for a deposit large enough to have an inside, and the arithmetic above may not be carried to one.
+
+EVERY OTHER CORRECTION ON THIS LINE TONIGHT COST THE PROGRAMME SOMETHING AND THIS ONE PAYS IT, so the three conditions above are stated before the number rather than after it. What survives all three is modest and real: two doses, the dose given to a deposit small enough to be all surface, the quadratic term charged in full for repair, and a dose transferred from human dosimetry at an identical activity per kilogram with the direction argued. That is 1.7 logs, against a shortfall of 3.45. It is the first clearing kill on this line that rests on cells failing to form colonies, and it closes half of what is missing.
+
+A scapular tumour underwent COMPLETE INVOLUTION after a single dose and the dog was free of disease at twenty months (Milner 1998, [PMID 9646255](https://pubmed.ncbi.nlm.nih.gov/9646255/), [doi 10.4102/jsava.v69i1.802](<https://doi.org/10.4102/jsava.v69i1.802>), 9 dogs). Eight of the nine progressed, so this is not a rate and may not be used as one. What it is is an existence proof in the right direction: a tumour that measurably went to nothing lost cells, since no multiplier on a growth rate yields a smaller tumour than you started with. It corroborates the derivation above without being allowed to replace it.
+
+WHAT STOPS THIS AGENT IS NOT ITS KILL BUT HOW OFTEN IT MAY BE GIVEN, and the carrier rather than the isotope decides that. At an EQUIVALENT SKELETAL DOSE, lutetium-177 on a different phosphonate produced no significant change in white cells or platelets in four dogs followed for 84 days, with no microscopic toxicity at necropsy (Bryan 2009, [PMID 19223431](https://pubmed.ncbi.nlm.nih.gov/19223431/), [doi 10.2967/jnmt.108.054700](<https://doi.org/10.2967/jnmt.108.054700>)). Four normal dogs is an existence proof rather than a rate, so no dose count is credited from it; what it establishes is that the marrow ceiling here is a property of the carrier and is therefore movable, which is the difference between an agent that may be given once and one that may be given until the logs are paid for.
+
+Tier: exists-today for the samarium agent, which is licensed and has been given to at least 69 dogs with this tumour across the retrieved trials; NEAR-FUTURE for the lutetium carrier, which has canine safety data and no efficacy data in this tumour. And a bone-seeker does nothing outside bone, so the brain stays open.<!-- the-first-kill-measured-by-colonies:end -->

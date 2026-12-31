@@ -80,6 +80,14 @@ MACHINERY: tuple[tuple[str, str, str], ...] = (
      "bone.gates.growth_bar_per_stratum: the two blocks the largest trial randomised on differ "
      "1.60-fold, measured inside one arm, and the ratio is a ceiling because the intervals are "
      "measured under treatment"),
+    ("a kill measured by cells failing to form colonies, which is the only readout here "
+     "entitled to assert clearance from a dish", NEW,
+     "bone.cytotoxic: four canine cell lines of this tumour, a clonogenic colony-forming assay "
+     "and a linear-quadratic fit, turned into a log kill for a bone-seeking radionuclide that "
+     "needs no aiming; 1.67 logs credited against a 3.45-log shortfall"),
+    ("an aimed route reaches only what can be seen AND only where it is put", NEW,
+     "bone.reach.AIMED: the previous label restricted nothing and a beam was credited at 31 of "
+     "37 sites including the brain; it reaches four, and a lung probe reaches none"),
     ("one compartment per row in the site table", PORTED, "bone.sites.Site, 37 rows"),
     ("marks cover every row exactly once, so an absent row cannot read as closed", ADAPTED,
      "bone.sites.marks_cover_every_row_exactly_once. Tightened: the marks are declared twice, on "

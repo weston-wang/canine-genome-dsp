@@ -278,13 +278,20 @@ def logs_at(agent: str, site: Site, d: Draw, backbone_days: float | None = None)
     return best
 
 
-PRE_RELAPSE_SHARE = 1.0
+PRE_RELAPSE_SHARE = 46.0 / 148.0
 """The share of a survival difference credited as pre-relapse for agents with no relapse reading.
 
-1.0 is the figure as the bundled label let it through, and it is kept as the DEFAULT only so
-that the sweep has a before-column; bone.readout says why no agent's whole survival difference
-can be cell killing. Set it to a value from
-``readout.PRE_RELAPSE_SHARE_OF_A_SURVIVAL_DIFFERENCE`` to score at a measured share.
+THE CORRECTED READING IS THE DEFAULT, not an alternative offered beside it. A sibling line
+recorded that keeping the strict reading as an alternative was itself the wrong default, because
+the standing rule is that a route is not closed on an assumed input and "the whole survival
+difference is cell killing" is an assumption the only two checkable cohorts contradict.
+
+0.311 is the FLOOR from the largest trial in this disease: its treated arm's relapse interval is
+180 days against a control arm's survival of 134, and a cohort's relapse interval cannot exceed
+its own survival, so at least 46 of the 148 days are pre-relapse. It is preferred over the 0.198
+measured in the vaccine cohort because it comes from this disease's own biggest cohort rather
+than by transfer, and because where a margin trades against confidence this project takes
+confidence. 1.0 survives only as the named before-column in sweep_the_pre_relapse_share.
 """
 
 
@@ -613,8 +620,17 @@ def verify_the_scoring_bites() -> dict:
 
     base = score(PROGRAMMES[1], d)
     better = score(PROGRAMMES[2], d)
+    # An agent with a kill must move SOME count. It used to be checked against the closed count
+    # alone, which passed only while kills were read off whole survival differences; with the
+    # readout correction nothing closes, so an agent with a real kill now moves cells out of
+    # OPEN and into SHORT instead. Checking the closed count alone would read "this agent does
+    # nothing" when what changed is the size of every kill on the line.
     checks["an agent with a kill moves the count"] = (
-        better["marks"][CLOSED] > base["marks"][CLOSED])
+        better["marks"][CLOSED] > base["marks"][CLOSED]
+        or better["marks"][PARTIAL] > base["marks"][PARTIAL])
+    checks["and the move is out of open rather than into closed, under the corrected readout"] = (
+        sum(better["marks"][m] for m in OPEN_MARKS)
+        < sum(base["marks"][m] for m in OPEN_MARKS))
 
     checks["an agent with no kill moves no cell"] = (
         score(PROGRAMMES[3], d)["marks"] == better["marks"])
