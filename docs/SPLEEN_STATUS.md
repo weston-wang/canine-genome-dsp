@@ -3116,3 +3116,105 @@ programme, and binds only for one whose control falls below 12%. That is a more 
 "the gate bites". The self-comparison is excluded from the band (a programme cannot beat itself in
 95% of draws) and kept as a sanity anchor: its median column crosses at 0.97 against a delivered
 0.9636, the same number back within the grid step.
+
+## The skeletal event scored where it belongs, and the marrow scored as one tissue (2026-12-31)
+
+Module `hsa_bone_coupling`, 11 tests. Two jobs, both from adding bone as a disease site.
+
+### What kind of thing is route 16? Decided, not left to default
+
+**It is not a kill test.** An escape route is a mechanism by which a *cell* survives something aimed
+at it, and nothing about a pathological fracture helps a cell survive. Left in the route ledger it
+reads as one more compartment a drug failed to reach, which invites the wrong fix — find a drug that
+gets into bone, when every drug gets into bone. **It is a death mode of the dog**, so it is now
+scored in the mortality and net-survival calculation. Route 16 stays in the ledger as a pointer to
+that module so the site is not silently lost.
+
+**And it bites in a direction nothing else in this model does.** Every other hazard here falls when
+disease control rises. This one rises, because the dog has to be *alive* to suffer it, and in the
+comparator arm it is a competing risk hidden behind death from tumour burden. Share of dogs lost to
+it, by control level: **0.005 at 5% control, 0.011 at 12%, 0.046 at 50%, 0.088 at 96%** — a factor of
+19. **Controlling the tumour unmasks it.** That is invisible in a route ledger and invisible in a
+survival curve; it needs the two in one calculation. It is not an argument for controlling less: the
+programme still wins the comparison by a wide margin. It is the one term the margin does not shrink,
+so it sets the floor.
+
+Charged to both arms (it is disease, not treatment), net survival against standard care goes
+**0.5612 → 0.5248**, a cost of 3.6 points, still positive.
+
+The dominant unknown is named and swept, not fixed: **no incidence of bone metastasis in this
+disease exists**. Swept uniform 0.02–0.20. The 66-dog site series names muscular and pulmonary
+categories and not bone, which does *not* bound lifetime incidence, because these deposits are
+metachronous (median 210 days). The conditional probability of the terminal event given a deposit is
+0.83, measured in dogs but in the wrong primary mix.
+
+### Closing it across axes, not on one antibody
+
+| measure | tier | effect | grade |
+|---|---|---|---|
+| caninised anti-RANKL | NEAR-FUTURE | HR 0.83 on the event itself | TRANSFERRED, ceiling (PMID 22975218) |
+| local palliative field | EXISTS-TODAY | 40% of dogs relieved ≥112 d, pain component only | DERIVED from the control arm (PMID 19175734) |
+| en-bloc vertebral resection with cement and screws | EXISTS-TODAY | reversed paraplegia from a lytic L1 deposit **of this tumour type**, >13 months of maintained quality of life | EXISTENCE PROOF, **one dog**, not a rate (PMID 41695824) |
+
+Stacked, the share lost to the event falls **0.088 → 0.047, a 46% reduction**. The field and the
+operation are charged as procedures; the vertebral resection has no canine denominator here, so it
+enters as **salvage** — offered to a dog that already has the event — and never as a prophylactic
+step. **Prevention upstream was tested and is the weakest axis**, because harder systemic
+suppression makes this hazard *larger*. Earlier detection would work, and this line already assumes
+early detection of the primary, so that lever is spent and cannot be claimed twice.
+
+Axes searched: drug class and mechanism, delivery (bone-seeking radiopharmaceutical, local field),
+procedure, dose and schedule, prevention upstream. Languages: English; Japanese, Chinese and Korean
+attempted — **PubMed does not index CJK query strings** (a Japanese query parsed to whitespace and
+matched nothing, which is a tool limit, not a literature result), so those were reached through
+English-indexed terms and institution routes, as on earlier passes. Nothing from those routes bore on
+the skeletal event. Recorded as searched-and-empty.
+
+### Verdict: still PARTIAL, and here is what makes it structural
+
+**Every measure found on every axis acts on a deposit that already exists.** The antibody delays, the
+field palliates, the operation salvages. Nothing on any axis prevents a skeletal deposit arising, and
+the one lever that would — harder systemic suppression — makes this hazard larger. That is not a
+missing drug and no amount of potency reaches it. **The decidable condition: the bone route closes if
+and only if a skeletal deposit is detected before it is structurally load-bearing.** This line
+assumes early detection of the primary; it does not assume surveillance of the skeleton, and that is
+a different and so far unclaimed assumption.
+
+### The marrow drawn together instead of scored side by side
+
+With bone a disease site, the efficacy gate (kill the deposit) and the toxicity gate (do not exceed
+the marrow budget) read the **same organ**, and neither carried **the disease's own consumption of
+it**. In this tumour that is not a hypothesis: dogs with this tumour are named as at increased risk
+of thrombocytopenia in a 2,059-dog cancer cohort, and in 35% of the 214 thrombocytopenic dogs the
+cause was marrow failure, DIC or therapy (PMID 7884725). The mechanism is consumptive — a vascular
+tumour bed destroys platelets and red cells peripherally, so the marrow is already working above
+baseline before any drug is given. The source's own recommendation is to weigh myelosuppressive
+therapy in these dogs, which is the coupling stated in the literature and absent from this model.
+Carried as a prior on the share of the budget already spent, swept 0.05–0.35, not as a point
+estimate.
+
+Re-solving the programme at each level of room, so the coupling moves a **margin** and not only a
+budget line:
+
+| | marrow room | worst margin | closing dose |
+|---|---|---|---|
+| scored side by side | 0.183 | 0.931 | 0.36 of MTD |
+| disease charged | 0.146 | **0.895** | 0.343 |
+| plus the bone-seeking agent | 0.080 | **0.810** | 0.305 |
+
+**The disease itself takes 20% of the binding budget**, costing 0.036 of margin. Unlike the other
+line, where the same error took closes-and-survives from 0.89 to 0.39, **here it costs margin without
+breaking the gate** — every level stays feasible and nothing crosses zero. Saying that plainly
+matters more than dramatising it.
+
+**The fix, and it is free: drop the bone-seeking radiopharmaceutical.** It is the one agent loading
+this organ at this site; it costs 0.085 of margin, more than twice what the disease charge costs; and
+in its own canine series it palliates without extending survival (35 dogs, 63% lameness improvement,
+median 100 days against 134 for amputation alone, not significant, PMID 17571994). The antibody that
+does carry event evidence has a **metabolic** limiting event (hypocalcaemia) and needs no renal
+monitoring, so it spends no marrow at all.
+
+**What does not move: the kill side.** Marrow access was never in doubt — it is the dose-limiting
+organ precisely because every systemic agent concentrates there. The coupling costs budget, not
+reach, which is exactly why scoring the two side by side hid it: **each gate passed on its own
+terms.**

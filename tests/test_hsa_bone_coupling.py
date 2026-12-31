@@ -1,0 +1,82 @@
+"""The skeletal event scored as a death mode, and the marrow scored as one tissue."""
+
+from canine_dsp import hsa_bone_coupling as bc
+
+
+def test_the_route_is_classified_as_a_death_mode_not_a_kill_test():
+    assert bc.WHAT_KIND_OF_ROUTE_IS_IT["decision"].startswith("NOT A KILL TEST")
+
+
+def test_the_hazard_rises_with_disease_control():
+    """The finding. Every other hazard here falls when control rises; this one does not."""
+    r = bc.the_event_is_unmasked_by_success(n=50_000)
+    levels = sorted(r["by_control_level"])
+    values = [r["by_control_level"][k] for k in levels]
+    assert values == sorted(values)          # monotonically increasing in control
+    assert r["ratio_best_to_worst"] > 5
+
+
+def test_the_dominant_unknown_is_named_and_swept_not_fixed():
+    i = bc.INPUTS["share_of_dogs_who_develop_a_skeletal_deposit"]
+    assert "DOMINANT UNKNOWN" in i["grade"]
+    assert "prior" in i and "0.02" in i["prior"]
+
+
+def test_the_stack_reduces_the_event_and_reports_its_tier_mix():
+    s = bc.the_stack(n=30_000)
+    losses = [v for _, v in s["lost_to_the_event_by_stack"]]
+    assert losses == sorted(losses, reverse=True)      # each measure helps
+    assert 0.2 < s["reduction_from_the_full_stack"] < 0.8
+    assert set(s["tier_mix"]) == {"anti_RANKL", "local_field", "stabilisation_salvage"}
+    assert s["tier_mix"]["anti_RANKL"] == "NEAR-FUTURE"
+
+
+def test_net_survival_survives_the_new_term_charged_to_both_arms():
+    r = bc.net_survival_with_the_skeletal_term(n=30_000)
+    assert r["still_positive"] is True
+    assert r["net_after"] < r["net_before_the_skeletal_term"]   # it costs something
+    assert r["cost_of_the_asymmetry"] > 0
+
+
+def test_the_marrow_coupling_moves_the_margin_and_not_only_the_budget():
+    m = bc.the_marrow_drawn_together()
+    g = m["and_it_moves_the_margin_rather_than_only_the_budget"]
+    assert g["side_by_side"]["worst_margin"] > g["disease_charged"]["worst_margin"]
+    assert (g["disease_charged"]["worst_margin"]
+            > g["disease_charged_plus_the_bone_agent"]["worst_margin"])
+    # nothing crosses zero, so the coupling costs margin without breaking the gate -- say so
+    assert all(v["feasible"] for v in g.values())
+    assert all(v["worst_margin"] > 0 for v in g.values())
+
+
+def test_the_disease_takes_a_real_share_of_the_binding_budget():
+    m = bc.the_marrow_drawn_together()
+    assert 0.1 < m["share_of_the_room_the_disease_takes"] < 0.4
+    assert m["marrow_room_once_the_disease_is_charged"] < m["marrow_room_scored_side_by_side"]
+
+
+def test_the_bone_seeking_agent_is_the_one_dropped_and_for_a_stated_reason():
+    m = bc.the_marrow_drawn_together()
+    assert m["the_fix"].startswith("DROP THE BONE-SEEKING RADIOPHARMACEUTICAL")
+    assert "17571994" in bc.INPUTS["bone_seeking_radiopharmaceutical"]["grade"]
+
+
+def test_the_verdict_stays_partial_and_names_what_makes_it_structural():
+    v = bc.verdict(n=30_000)
+    assert v["route_16_status"].startswith("PARTIALLY CLOSED")
+    assert "ALREADY EXISTS" in v["what_makes_it_STRUCTURAL"]
+    assert v["net_survival_still_positive"] is True
+    # the condition is decidable and stated, not expressed as odds
+    assert "if and only if" in v["the_decidable_condition"]
+
+
+def test_the_single_dog_is_not_quoted_as_a_rate():
+    g = bc.INPUTS["stabilisation_rescues_the_event"]
+    assert g["value"] == "EXISTENCE PROOF, NOT A RATE"
+    assert "ONE DOG" in g["grade"]
+
+
+def test_the_languages_and_axes_are_reported():
+    doc = bc.__doc__
+    assert "Japanese" in doc and "Chinese" in doc and "Korean" in doc
+    assert "searched-and-empty" in doc

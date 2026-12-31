@@ -349,6 +349,11 @@ ROUTE_5_CNS_PARTIAL_BASIS = (
 )
 
 
+# Route 16 is a POINTER. The event is classified as a death mode of the dog rather than an escape
+# route, and it is scored in hsa_bone_coupling, inside the mortality and net-survival calculation
+# where it can bite. The ledger keeps the cell so that the site is not silently lost.
+ROUTE_16_IS_SCORED_IN = "canine_dsp.hsa_bone_coupling"
+
 ROUTE_16_BONE_PARTIAL_BASIS = (
     "Added 2026-12-31, with the BONE site itself. PARTIAL and not CLOSED, on four counts that are "
     "not negotiable. (1) The one randomised, placebo-controlled canine trial of the bone-seeking "
