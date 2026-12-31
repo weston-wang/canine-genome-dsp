@@ -313,7 +313,7 @@ CONDITIONS: tuple[Condition, ...] = (
         Status.GATE,
         "This is a GATE, not a gamble: it is decidable before treatment by immunostaining, and it "
         "selects WHICH tier applies rather than whether the plan works. The CFA11q16 deletion is "
-        "measured in 62.8% of canine HS, which bounds the strongest tier from above; the floor tier "
+        "measured in 62.8% of canine HS (PMID 21615919), which bounds the strongest tier from above; the floor tier "
         "exists so no genotype is left with nothing, but it is the weakest and its immune half is "
         "suppressed in MTAP-null tumours (escape_audit.A16).",
         "One MTAP immunostain plus Rb/p16, on tissue already in the freezer. Cheapest decisive step "

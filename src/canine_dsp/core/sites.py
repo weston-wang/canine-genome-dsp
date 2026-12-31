@@ -583,7 +583,7 @@ def marrow_site_coupled(fold: float = 20.0, n: int = 20_000, seed: int = 19) -> 
     combination that cannot exist.
 
     Coupling it has three parts, all of which run against the programme:
-      1. the marrow bar is the one bar above the brain's, 0.0807/day, derived from the sub-one-month
+      1. the marrow bar is the one bar above the brain's, 0.0807/day (PMID 17338159), derived from the sub-one-month
          survival of marrow-compromised dogs;
       2. part of the marrow budget is already spent at presentation, because the dog is in the
          cytopenic stratum more often than not;
@@ -640,10 +640,12 @@ THE_MARROW_COUPLING = {
         "were scored as independent. That is not a caveat, it credits the programme with a "
         "combination of kill and tolerance that cannot co-occur.",
     "what_coupling_changed": "three things, all against the programme: the marrow site's own growth "
-        "bar is the ONLY one of the seven that comes out above the brain's, at 0.0807/day against "
+        "bar is the ONLY one of the seven that comes out above the brain's, at 0.0807/day (PMID "
+        "17338159) against "
         "0.055, because marrow-compromised dogs were predictive of survival under one month in the "
         "59-dog lomustine series; part of the marrow budget is already spent at presentation, since "
-        "56.7% of disseminated cases are thrombocytopenic; and both gates are now drawn together so "
+        "56.7% of disseminated cases are thrombocytopenic (PMID 36136714); and both gates are now "
+        "drawn together so "
         "the correlation is kept.",
     "and_the_agent_that_makes_it_survivable": "marizomib, whose phase 3 excess was neurological and "
         "psychiatric with haematology not different from control. The marrow site is the clearest "

@@ -208,7 +208,7 @@ def summary() -> dict:
 WHAT_THE_MTAP_STAIN_GATES = {
     "the test": "A single immunohistochemical stain for MTAP on the resected tumour, read as "
                 "present or absent. MTAP sits beside CDKN2A/B and is co-deleted with it in most "
-                "tumours that lose that locus, which is 62.8% of canine histiocytic sarcoma.",
+                "tumours that lose that locus, which is 62.8% of canine histiocytic sarcoma (PMID 21615919).",
     "if MTAP is absent": "The PRMT5 or MAT2A reserve becomes conditionally lethal, and two ledger "
                          "rows go live with it: PRMT5-inhibitor resistance without MTAP "
                          "restoration, and MTA-mediated immune suppression. The reserve is a "

@@ -15,8 +15,8 @@ predisposed dog breed, a breed that supplies roughly half of all PIHS cases
 (odds ratio ~21.5) — the signature of a single high-frequency germline
 predisposition. The same lesion (MTAP/CDKN2A deletion, the most recurrent
 genomic event across 104 canine HS cases) also drives the breed's pulmonary /
-disseminated form. Measured benchmark for the intracranial disease: ~44-day
-median survival with definitive therapy (Toyoda 2020), ~5-day palliative.
+disseminated form. Measured benchmark for the intracranial disease: ~44-day median
+survival with definitive therapy (PMID 31919895) (Toyoda 2020), ~5-day palliative.
 
 Four axes are captured:
   * SITES        — anatomical compartments and their occupancy/reachability
@@ -795,7 +795,7 @@ FINAL_REGIMEN = Regimen(
         "A class-and-mechanism argument, not a prescription. The named drugs are "
         "not obtainable (one out-licensed/discontinued, others preclinical and "
         "rodent-only). Three-plus potencies and the tumour growth rate have "
-        "never been measured in this disease. Against a measured 44-day "
+        "never been measured in this disease. Against a measured 44-day (PMID 31919895) "
         "benchmark this is a large improvement; against the model's own history "
         "it is one more step in a build/retract/rebuild arc whose recurring "
         "error is 'two numbers from different contexts multiplied together'."

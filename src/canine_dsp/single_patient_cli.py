@@ -451,7 +451,8 @@ def single_patient_demo(out: Path, breed: str = "bmd",
         },
         "unverified_extrapolations": [
             "lomustine's max_kill is still swept, not measured: no canine HS cell line has a "
-            "published lomustine dose-response, so the 46% response rate has not been converted "
+            "published lomustine dose-response, so the 46% response rate (PMID 17338159) has not been "
+            "converted "
             "into a per-day kill rate. What changed is which constraints bind, not that the potency "
             "became known",
             "lomustine's IC50 and exposure are deliberately set equal to the CDK4/6i arm's "

@@ -1446,8 +1446,10 @@ UNIVERSE: tuple[Modality, ...] = (
         "so the only one that is automatically matched to a second primary. Brain evidence is the "
         "weak point: no MTAP-directed agent has human CNS activity data yet.",
         "NONE IN THIS DISEASE. Zero records for PRMT5 inhibitors in canine cells. The gate is one "
-        "MTAP immunostain; the region containing MTAP is deleted in 62.8% of canine HS "
-        "(PMID 21341759).",
+        "prior on homozygous loss and NOT a stain: the region containing MTAP is deleted in 62.8% of "
+        "canine HS, but the synthetic lethality needs both copies gone and homozygous loss is 2 of "
+        "46 = 4.3% (PMID 21615919). The pointer read PMID 21341759, a graphene paper, until "
+        "2026-12-31.",
         Availability.NEAR_FUTURE,
         "Human Phase I/II only; no veterinary access and no canine PK for either chemotype. This is "
         "condition C7 in deterministic_closure -- a sponsor decision, not a scientific gap. The "

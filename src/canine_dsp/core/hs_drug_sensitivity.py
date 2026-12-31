@@ -213,7 +213,7 @@ IT_EXPLAINS_THE_BREED_CASE_REPORT = {
         "are reversed by the same enzyme and both belong to the class this tumour resists 134-670x. "
         "It is the one substitution that changes nothing about the resistance.",
     "what_it_does_NOT_show": "It is a single dog and there is no counterfactual. It does not prove "
-        "the second drug was why the dog died, and 195 days is well beyond the 44-day benchmark, so "
+        "the second drug was why the dog died, and 195 days is well beyond the 44-day benchmark (PMID 31919895), so "
         "the nitrosourea plainly did something. What it shows is a REAL CLINICAL DECISION that the "
         "class-resistance data argues against.",
 }

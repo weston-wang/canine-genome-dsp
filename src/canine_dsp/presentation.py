@@ -379,7 +379,7 @@ ANATOMICAL_CLINICAL_UNIQUENESS = (
     Fact(
         "Clinically aggressive with short survival: median survival 3 days in one "
         "series (dominated by euthanasia at presentation); definitive-therapy MST "
-        "44 days (95% CI 17-97) vs palliative MST 5 days (95% CI 3-22).",
+        "44 days (95% CI 17-97) vs palliative MST 5 days (95% CI 3-22) (PMID 31919895).",
         EvidenceStatus.VERIFIED,
         ("mariani_2015", "toyoda_2020"),
     ),

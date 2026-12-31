@@ -275,11 +275,14 @@ GRADES: tuple[InputGrade, ...] = (
     InputGrade(
         "MTAP/CDKN2A deletion frequency", "core.genotype_tiered_durability",
         Provenance.MEASURED, Verdict.PASSES,
-        "62.8% region-level CFA11q16 deletion measured in canine HS (PMID 21341759), stated as an "
+        "62.8% region-level CFA11q16 deletion measured in canine HS (PMID 21615919), stated as an "
         "upper bound on the MTAP-null fraction because MTAP co-deletion is common but not universal. "
-        "The MTAP stain is a CONDITIONAL GATE on the arm, not an unbacked number -- a falsifier the "
-        "analysis names and prices. Listing 'nobody has run the stain' as an open gap graded against "
-        "demonstration, not against the stated bar.",
+        "TWO CORRECTIONS, 2026-12-31. The pointer read PMID 21341759, a molecular-dynamics paper on "
+        "graphene nanostructures: a WRONG POINTER CARRYING A RIGHT NUMBER, which is why every "
+        "on-topic citation check passed it. And the bound sits about an order of magnitude above the "
+        "quantity it bounds, because the synthetic lethality needs BOTH copies gone and homozygous "
+        "loss is 2 of 46 = 4.3% in the same paper (PMID 21615919). NO STAIN GATES THE ARM any more: "
+        "its existence is a prior and is swept, per core.stain_prior.",
         previously_reported_as_gap=True,
     ),
     InputGrade(

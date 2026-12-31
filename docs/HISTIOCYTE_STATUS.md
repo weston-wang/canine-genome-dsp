@@ -5119,3 +5119,32 @@ Heart also differs (a pericardial lesion is a space, not perfused tissue) and ch
 1.2%/0.6% of staged cases. Every other row is a single tissue or compartment.
 
 580 core tests pass.
+
+
+## 2026-12-31, later: the reference passes become a test
+
+WHY A TEST AND NOT ANOTHER SWEEP: every reference pass here has been a SNAPSHOT, and a snapshot
+cannot cover a record written after it. tests/core/test_travelling_figures.py pins each travelling
+figure to the paper reporting it and fails the suite if a module states the figure without that
+pointer IN THE SAME RECORD (one whole prose-bearing statement, or one run of comment lines). Plus:
+a retracted pointer may appear only where it is named as wrong; no record may state two claims behind
+fewer pointers than claims; no module may defer to a stain being run.
+
+WHAT IT CAUGHT. (1) The wrong pointer for the deletion frequency, PMID 21341759 (a graphene
+molecular-dynamics paper carrying a correct number), was STILL LIVE IN FOUR MODULES after 0p
+corrected it in one: standard_audit, availability_tiers, candidate_universe, genotype_tiered_
+durability. The audit layer is the worst of the four, since catching this is its job. All now cite
+PMID 21615919 and carry 4.3% homozygous beside the 62.8% bound. (2) Four modules still read "the MTAP
+immunostain remains the gate" or equivalent, hours after 0p retired that gate; one legacy test
+asserted the old GATED label as valid, i.e. asserted the banned wording. Both fixed. (3) BUNDLING,
+in a record written earlier in this same session: sites.py stated the marrow bar and the
+thrombocytopenic share together behind one pointer. Same fault as a site row holding two organs, one
+level down. Twelve further records across nineteen files stated a figure with no pointer at all.
+
+DIGIT COLLISIONS ARE THE ARGUMENT for keying to the claim: 46% is a lomustine response AND a
+neuropathy incidence; 44 is a median in days AND a stable-disease share; 0.077 is a margin per day
+AND an endophthalmitis rate. The test requires the claim's own words within 240 characters of the
+figure before it demands the pointer.
+
+994 tests pass; the one failure and 13 collection errors are pre-existing missing-dependency ones
+(scipy, matplotlib, torch).

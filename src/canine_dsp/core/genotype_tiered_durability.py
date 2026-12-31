@@ -10,13 +10,19 @@ disease. The measured somatic driver landscape of canine histiocytic sarcoma is:
     KRAS activating mutation               ~3%    (same; MAPK pathway)
     MTAP / CDKN2A homozygous deletion      62.8% of HS cases at the REGION level (CFA11q16 deletion
                                            spanning CDKN2A/B: 60.7% of the predisposed breed, 66.7%
-                                           of Flat-Coated Retrievers; PMID 21341759). CORRECTED from
+                                           of Flat-Coated Retrievers; PMID 21615919). CORRECTED from
                                            "recurrent minority" -- it is the MOST recurrent somatic
                                            aberration in this disease, not a minority one. The caveat
                                            is directional, not deflationary: 62.8% is the deleted
                                            REGION, and MTAP co-deletion with CDKN2A is common but not
                                            universal, so 62.8% is an UPPER BOUND on the MTAP-null
-                                           fraction. The MTAP immunostain remains the gate.
+                                           fraction (PMID 21615919) -- and the bound sits about an
+                                           order of magnitude above the quantity it bounds. The
+                                           synthetic lethality needs BOTH copies gone, and of 46
+                                           cases with that deletion examined for loss of
+                                           heterozygosity, 2 had ratios consistent with homozygous
+                                           loss: 4.3% (PMID 21615919). NO STAIN GATES THIS. The
+                                           arm's existence is a prior, swept, per core.stain_prior.
     RB1 deletion                           minority
     PTEN deletion                          minority
 
@@ -131,7 +137,9 @@ TIERS = (
          "absolute (acquired PRMT5i resistance via MAPK reprogramming is documented, with collateral "
          "MEK sensitivity as the defined second line). Frequency CORRECTED from 'recurrent minority': "
          "the CFA11q16 deletion is the most recurrent somatic aberration in canine HS at 62.8% "
-         "(PMID 21341759), which bounds the MTAP-null fraction from above. TWO IMPLICATIONS the old "
+         "(PMID 21615919), which bounds the MTAP-null fraction from above, and bounds it about an "
+         "order of magnitude too high, since homozygous loss is 2 of 46 = 4.3% in that same paper "
+         "(PMID 21615919). TWO IMPLICATIONS the old "
          "label hid: (1) the same deletion removes CDKN2A, so a CDK4/6 inhibitor attacks the SAME "
          "lesion with far better brain evidence than any PRMT5i currently has (see HISTIOCYTE_STATUS "
          "section A) -- for the brain site, lead with abemaciclib and add a PRMT5i if TNG456 reads "
@@ -229,7 +237,8 @@ _COMBINATION_RULES: tuple[tuple[frozenset, str, str], ...] = (
      "PRMT5i + KRAS or RAF inhibitor produced COMPLETE RESPONSES in vivo; resistance to one did "
      "not confer resistance to the other. Priority selection would discard the partner that the "
      "data says to add. This overlap is not an edge case in canine HS: the CFA11q16 deletion is "
-     "62.8% (PMID 21341759) and MAPK drivers ~59%, so most MTAP-null tumours are also MAPK-driven."),
+     "62.8% (PMID 21615919, in which homozygous loss is 2 of 46 = 4.3%) and MAPK drivers ~59%, so "
+     "most tumours carrying that deletion are also MAPK-driven."),
     (frozenset({"MTAP_del", "RB1_intact"}),
      "CDK4/6 inhibitor (abemaciclib) PLUS an MTAP-directed agent",
      "The CFA11q16 deletion removes CDKN2A as well as MTAP, so one lesion licenses two anchors. "

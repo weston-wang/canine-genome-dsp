@@ -68,7 +68,7 @@ _PREEXISTING_PROB_CENTRAL = 0.30
 
 # Two published lomustine (non-targeted chemotherapy) studies in unselected canine HS, included
 # as an automatic sanity check against this module's synthetic MAPK-inhibitor projections. The
-# two studies disagree with each other (29% vs 46% response rate) and report different endpoints
+# two studies disagree with each other (29% vs 46% response rate) and report different endpoints (PMID 17338159)
 # (response duration vs. overall survival) -- a reminder that even a "real" benchmark here is not
 # one settled number, before comparing it to an entirely uncalibrated synthetic model.
 LOMUSTINE_BENCHMARK = {

@@ -440,7 +440,7 @@ def the_comparator_is_the_whole_gate(n: int = 8_000) -> dict:
         "the_band_only_the_standard_of_care_gate_rejects": (lo_none, lo_soc),
         "why": "palliative survival in this disease has a median of 5 days (95% CI 3-22), so a "
                "programme needs very little real control to beat it once the dog survives the "
-               "procedures. Standard of care has a median of 44 days (95% CI 17-97) in the same "
+               "procedures. Standard of care has a median of 44 days (95% CI 17-97, PMID 31919895) in the same "
                "cohort, and the programme's mortality is paid inside the first month, so the early "
                "checkpoints are where a weak programme is caught.",
         "binding_horizon": "30 days, for every control share in the band",

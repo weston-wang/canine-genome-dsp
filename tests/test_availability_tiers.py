@@ -269,7 +269,9 @@ def test_the_ledger_distinguishes_margin_from_structural_closure():
 
 def test_every_route_names_a_carrier_and_a_basis():
     for route, (kind, carrier, basis) in at.PROGRAM_A_ROUTES.items():
-        assert kind in {"MARGIN", "STRUCTURAL", "GATED", "OPEN"}, route
+        # "GATED" was retired on 2026-12-31: no route may defer to a test being run.
+        assert kind in {"MARGIN", "STRUCTURAL", "CONDITIONAL ON A PRIOR", "OPEN"}, route
+        assert kind != "GATED", route
         assert carrier.strip(), route
         assert len(basis) > 60, route
 

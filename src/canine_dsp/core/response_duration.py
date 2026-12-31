@@ -148,7 +148,7 @@ WHAT_DURABLE_MEANS_HERE = (
     "because a permanently positive margin drives the burden to zero and nothing is left to regrow.",
     "THAT IS ALSO WHY IT SHOULD BE DISTRUSTED. A model predicting cure from four unmeasured numbers "
     "is telling you about the model, not about the dog.",
-    "The measured benchmark for this disease remains 44 DAYS with full conventional treatment. This "
+    "The measured benchmark for this disease remains 44 DAYS with full conventional treatment (PMID 31919895). This "
     "model's own prediction is more than eleven times that, and no living dog has received it.",
 )
 

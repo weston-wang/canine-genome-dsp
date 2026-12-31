@@ -149,7 +149,7 @@ THERAPIES: tuple[Therapy, ...] = (
         "margin sign). Considered as an optional early bridge, then demoted. "
         "Also a marrow/liver toxicity axis and defeated by the same alkylator "
         "resistance / MGMT wall.",
-        "finite lomustine course gives ~0.375 durable / ~44-day median benchmark "
+        "finite lomustine course gives ~0.375 durable / ~44-day median benchmark (PMID 31919895) "
         "used as the model's reality gut-check.",
         aliases=("CCNU",),
     ),

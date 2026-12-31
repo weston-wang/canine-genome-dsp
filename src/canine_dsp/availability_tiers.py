@@ -700,7 +700,8 @@ def is_cdk46_a_genotype_anchor() -> dict:
     """
     return {
         "germline_lesion": "CFA11q16 deletion removing MTAP and CDKN2A/B, measured in 62.8% of "
-                           "canine HS (PMID 21341759)",
+                           "canine HS (PMID 21615919); homozygous loss, which the synthetic "
+                           "lethality needs, is 2 of 46 = 4.3% in that same paper (PMID 21615919)",
         "why_cdk46_anchors": "p16 (CDKN2A) is an inhibitor of CDK4/6 and nothing else. A CDK4/6 "
                              "inhibitor substitutes for the deleted gene product's function, so it "
                              "is matched to the INHERITED lesion, not to a somatic driver. Any "
@@ -897,7 +898,7 @@ def program_a() -> dict:
                 f"barrier, at every reported value including the lowest single patient. "
                 f"AND EVERY ROUTE CLOSES TOO, not just every site: program_a_route_ledger() puts "
                 f"all 16 audited routes on licensed agents -- 3 by computed margin, 12 "
-                f"structurally, 1 gated on the immunostain, 0 open. The drug-tolerant persister, "
+                f"structurally, 1 conditional on a prior rather than on any test, 0 open. The persister, "
                 f"which had no licensed carrier because CDK4/6 inhibition is division-gated, is "
                 f"carried by dordaviprone (licensed 2025), whose ClpP-agonist kill collapses "
                 f"oxidative phosphorylation and so does not need the cell to divide. The genotype "
@@ -1064,7 +1065,8 @@ def statement() -> str:
         f"procedure on the critical path, and closes all {led['routes_total']} audited routes -- "
         f"{led['by_kind'].get('MARGIN', 0)} by computed margin, "
         f"{led['by_kind'].get('STRUCTURAL', 0)} structurally, "
-        f"{led['by_kind'].get('GATED', 0)} gated, {len(led['open'])} open. "
+        f"{led['by_kind'].get('CONDITIONAL ON A PRIOR', 0)} conditional on a prior, "
+        f"{len(led['open'])} open. "
         f"ACCESS at the invading edge is MEASURED -- ribociclib 170 nM unbound in "
         f"Gd-non-enhancing tumour against a 40 nM IC50 -- and that is the project's strongest "
         f"input. THE KILL THERE IS NOT COMPUTED, and an earlier version of this module said it was: "
@@ -1166,12 +1168,16 @@ PROGRAM_A_ROUTES: dict[str, tuple[str, str, str]] = {
         "MGMT has no substrate to repair. The alkylator class is excluded on MEASURED resistance in "
         "canine HS (134-670x), which makes this route inapplicable rather than merely survivable."),
     "12 Germline second primary": (
-        "GATED", "ribociclib / abemaciclib / palbociclib, PLUS niraparib on the MTAP half",
+        "CONDITIONAL ON A PRIOR", "ribociclib / abemaciclib / palbociclib, PLUS niraparib on the "
+        "MTAP half",
         "Closed by a LICENSED genotype anchor, which is the finding of this pass: the CFA11q16 "
         "deletion removes CDKN2A as well as MTAP, and p16's only function is to inhibit CDK4/6, so "
         "a CDK4/6 inhibitor replaces the deleted gene product and is matched to the INHERITED "
-        "lesion. Any second primary from the same deletion is met by the same drug. GATED on the "
-        "MTAP/p16/Rb immunostain (condition C5). See is_cdk46_a_genotype_anchor(). AND THE "
+        "lesion. Any second primary from the same deletion is met by the same drug. NO STAIN GATES "
+        "THIS any more (Wes, 2026-12-31): the MTAP half rests on a PRIOR, since the synthetic "
+        "lethality needs both copies gone and homozygous loss is 2 of 46 = 4.3% (PMID 21615919), "
+        "and it is swept rather than deferred to an immunostain. The CDK4/6 half needs no stain at "
+        "all, because the deletion itself is the anchor. See is_cdk46_a_genotype_anchor(). AND THE "
         "DELETION'S OTHER HALF NOW HAS A LICENSED ANCHOR TOO: PARP inhibitors inactivate PRMT5, "
         "and MTAP-deficient tumours are measurably more vulnerable to olaparib in vivo "
         "(PMID 42122132), with MTAP re-introduction REDUCING sensitivity as a genotype control "
@@ -1232,7 +1238,8 @@ def program_a_route_ledger() -> dict:
             f"All {len(PROGRAM_A_ROUTES)} audited routes are closed by agents obtainable today, "
             f"with {kinds.get('MARGIN', 0)} carrying a computed kill margin, "
             f"{kinds.get('STRUCTURAL', 0)} closed structurally (the lesion cannot apply) and "
-            f"{kinds.get('GATED', 0)} gated on the pre-treatment immunostain. "
+            f"{kinds.get('CONDITIONAL ON A PRIOR', 0)} conditional on a prior rather than on a "
+            f"test being run. "
             f"WHAT THIS IS NOT: it is not a computed margin. Programme B's computed margin is "
             f"{_mr_summary()}; Programme A leans much harder "
             f"on structural closure, which is a weaker form of the same claim -- 'the lesion cannot "

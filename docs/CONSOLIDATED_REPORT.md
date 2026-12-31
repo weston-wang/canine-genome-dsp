@@ -2413,6 +2413,60 @@ The testis row was bundling two organs, and the lymph node line found a row bund
 
 **Where it is not shared is the liposome figure**, set to 1.0 on the reticuloendothelial argument. That argument is true of the spleen and the liver and is not true of lung, node, skin, kidney or heart, so one figure in that row rested on an argument holding for two of its seven organs. Exactly the lymph node line's finding, in the same field. It changes nothing, because no liposomal agent is in the current programme and that figure is read by nothing, but it is corrected in place per organ and the limitation is named rather than left for whoever reinstates a liposome. The heart is also doing something slightly different, a pericardial lesion being a space rather than a perfused tissue, and at 1.2% and 0.6% of staged cases it changes no verdict; that is recorded rather than assumed. Every other row is a single tissue or a single compartment.
 
+## 0ac. The reference passes become a test, and the correction that had not travelled
+
+Every reference pass on this line has been a **snapshot**: it read the record as it stood and
+reported what was wrong with it. A snapshot cannot cover a record written afterwards, and that is not
+hypothetical here. Two defects survived their own corrections on 31 December by hours, and the
+pattern is the same in both: the fix was applied where the defect was found and nowhere else.
+
+### What the test checks, and why it is a test
+
+`tests/core/test_travelling_figures.py` pins each figure that travels between records to the paper
+reporting it, and fails the suite when a module states the figure without that pointer **in the same
+record**. A record is one whole statement containing prose, or one run of comment lines, because that
+is the unit a reader checks a pointer in. Three further checks come with it: a retracted pointer may
+appear only where it is named as wrong, no record may state two claims behind fewer pointers than
+claims, and no module may defer to a stain being run.
+
+### The wrong pointer was still live in four modules
+
+Section 0p replaced the pointer for the deletion frequency, which had read PMID 21341759, a
+molecular-dynamics study of graphene nanostructures carrying a correct number. **It was corrected in
+the module where it was found and left standing in four others**: the audit layer, the licensed-only
+ledger, the candidate universe and the genotype tiers, each citing the graphene paper as the live
+source. The audit layer is the worst of the four, because its job is to catch exactly this.
+
+The figure it carried has the same two-part defect everywhere it travelled: 62.8% is segment-level
+deletion at any zygosity, and the synthetic lethality needs **both** copies gone, which is 2 of 46 or
+**4.3%** in that same paper (PubMed, [PMID 21615919](https://doi.org/10.1186/1471-2407-11-201)). Every
+landing site now carries the real pointer and the homozygous figure beside the bound.
+
+### The test gate had not travelled either
+
+Four modules still read "the MTAP immunostain remains the gate", "gated on the pre-treatment
+immunostain" and "the gate is one MTAP immunostain", hours after section 0p retired that gate. Those
+are now stated as a prior that is swept. One legacy test asserted the old `GATED` label as a valid
+route kind, so it was asserting the banned wording; it now asserts the opposite.
+
+### And the structural cause, found in a record written tonight
+
+A field holding two claims and one pointer attaches that pointer to whichever claim the reader
+happens to check. The bundling check found one in `sites.py`, **written hours earlier in this same
+session**: the marrow coupling stated the marrow growth bar and the share of cases arriving
+thrombocytopenic together, carrying only the first paper's pointer. It is the same fault as a site
+row holding two organs, one level down. Twelve other records were stating a figure with no pointer at
+all, in nineteen files, and each now carries it.
+
+### What matching by digits alone shows
+
+The collisions are worth stating because they are the reason a pointer must attach to the **claim**
+and not to the number. 46% is a lomustine response rate and also a neuropathy incidence; 44 is a
+median in days and also a stable-disease share; 0.077 is a margin per day and also an endophthalmitis
+rate per injection. Any check keyed to the figure alone reports the wrong records and misses the
+right ones, which is why the test requires the words identifying the claim within 240 characters of
+the figure before it asks for the pointer.
+
 ## 1. The verdict
 
 **Current, 31 December 2026.** The table that stood here is superseded on three counts and is quoted

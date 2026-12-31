@@ -304,7 +304,7 @@ REQUIREMENT_BY_DOUBLING_TIME = {
 
 THE_GROWTH_RATE_IS_THE_UNPINNED_PARAMETER = (
     "The assumed 0.055/day is a 12.6-DAY DOUBLING. Against a tumour with a 44-day median survival "
-    "that is on the optimistic side.",
+    "(PMID 31919895) that is on the optimistic side.",
     "The requirement DEGRADES GRACEFULLY rather than breaking -- at a five-day doubling the asks are "
     "three- to sixfold on potencies assumed conservatively in the first place. But every row is a "
     "larger bet than the one above it, and NOTHING IN THIS PROJECT PINS WHICH ROW APPLIES.",

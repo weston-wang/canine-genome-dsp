@@ -13,7 +13,8 @@ tumour type, swept, with the verdict reported both ways and the share of the pri
 
 WHAT THE RE-FETCH FOUND, AND IT IS NOT A SMALL CORRECTION
 
-The record carried "<=62.8% region-level CFA11q16 deletion, PMID 21341759, upper bound on MTAP-null".
+The record carried "<=62.8% region-level CFA11q16 deletion, PMID 21341759, upper bound on
+MTAP-null". The real source for that 62.8% is PMID 21615919.
 Two things were wrong with that line.
 
   1. THE CITATION WAS WRONG. PMID 21341759 is a molecular-dynamics paper about graphene nanostructures
@@ -23,7 +24,7 @@ Two things were wrong with that line.
      The figure itself is right; the pointer was to the wrong paper entirely.
 
   2. THE FIGURE IS AN UPPER BOUND ROUGHLY AN ORDER OF MAGNITUDE ABOVE THE QUANTITY THAT MATTERS.
-     62.8% of cases carry deletion of CFA 11q16 at about 44 Mb, the segment containing CDKN2A/B
+     62.8% of cases carry deletion of CFA 11q16 at about 44 Mb (PMID 21615919), the segment containing CDKN2A/B
      (60.7% of Bernese, 66.7% of Flat-Coated). But **the synthetic lethality this reserve arm depends
      on needs HOMOZYGOUS loss**: with one allele left the cell still makes the enzyme, the substrate
      does not accumulate, and the dependency never appears. In the same paper, 46 cases with that
@@ -38,7 +39,7 @@ directions, which is what makes a sweep the right answer rather than a point:
     the biopsy, and admixed stroma pulls the ratio back toward balance. The same paper shows the
     array understates involvement elsewhere: of 11 cases with no apparent loss of this region on
     array, 6 nonetheless showed loss of heterozygosity near the locus.
-  * 62.8% is biased HIGH, because it counts every zygosity and most of these deletions are large
+  * 62.8% is biased HIGH (PMID 21615919), because it counts every zygosity and most of these deletions are large
     regional losses rather than focal homozygous ones.
 
 The prior below spans that bracket. The upper end is a hard ceiling by construction: a locus cannot
@@ -141,7 +142,8 @@ def what_the_gate_was_worth(n: int = 60_000, seed: int = 41) -> dict:
             "anywhere in this line is computed with it; the stain was never capable of changing the "
             "answer, only of labelling a reserve. SECOND, the prior says the dependency is present in "
             "a MINORITY of cases and the record's own figure overstated it by roughly an order of "
-            "magnitude, because 62.8% counts deletions of any zygosity and this synthetic lethality "
+            "magnitude, because 62.8% (PMID 21615919) counts deletions of any zygosity and this "
+            "synthetic lethality "
             "needs both copies gone. A reserve that was described as available to most animals is "
             "available to a minority of them."),
         "what_replaces_the_gate": (

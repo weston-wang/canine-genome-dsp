@@ -45,7 +45,7 @@ AXES: tuple[Axis, ...] = (
         "synthetic lethality against this tumour's own lesions",
         "A kill that is conditional on a lesion the tumour carries, so it spares normal tissue by "
         "construction and therefore loads no shared organ.",
-        "CDKN2A/B deletion is present in 62.8% of canine histiocytic sarcoma and frequently takes "
+        "CDKN2A/B deletion is present in 62.8% of canine histiocytic sarcoma (PMID 21615919) and takes "
         "MTAP with it, which makes PRMT5 or MAT2A inhibition conditionally lethal. TP53 mutation "
         "opens WEE1 or ATR inhibition.",
         "REAL, ALREADY PARTLY IN THE LEDGER, AND GATED ON A STAIN",
