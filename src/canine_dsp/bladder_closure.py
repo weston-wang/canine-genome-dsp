@@ -110,9 +110,18 @@ def _not_applicable(route: X.Route, site: S.Site) -> str | None:
     if route.key == "D3" and site in (S.Site.TRIGONE_WALL, S.Site.LINING_FIELD, S.Site.URETHRA,
                                       S.Site.PROSTATE, S.Site.PERIVESICAL):
         return "spread that is invisible at detection is by definition not the primary"
-    if route.key == "A4" and site not in (S.Site.TRIGONE_WALL, S.Site.LINING_FIELD, S.Site.URETHRA,
-                                          S.Site.PROSTATE, S.Site.PERIVESICAL):
-        return "the prostaglandin argument is made for the primary, where it was measured"
+    # A4 USED TO BE DECLINED OUTSIDE THE PELVIS and it should not have been. Every other decline in
+    # this function is a SCOPE argument -- a cut edge, a barrier, a depth into one wall, a duct, are
+    # properties of a SITE, so a deposit elsewhere genuinely does not have them. A4's reason was
+    # "the prostaglandin argument is made for the primary, where it was measured", which is an
+    # EVIDENCE argument wearing a scope argument's clothes: where a fact was measured says nothing
+    # about where it applies. Growth that does not need prostaglandin is a property of the CLONE, and
+    # a distant deposit can perfectly well have it. Declining it left the backbone drug facing no
+    # escape at any of the twelve sites outside the pelvis. Scored everywhere, the route is carried
+    # at 14 cells by the vessel-directed inhibitor and at 3 by radiation, never by the COX inhibitor,
+    # so charging it CLOSES rather than opens -- 438 of 561 becomes 450, with the open set unchanged
+    # at 4. A declined route is in neither the closed nor the open count, so the old state was
+    # UNDER-reporting by twelve cells rather than flattering. See B.24.
     return None
 
 

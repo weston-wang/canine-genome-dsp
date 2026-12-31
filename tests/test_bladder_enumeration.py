@@ -1290,3 +1290,60 @@ def test_the_class_anchor_claim_holds_over_every_programme_and_not_just_the_repo
             f"{key} now carries a kill, so 'the class anchor excludes no agent that would change a "
             f"verdict' is no longer structural and must be re-tested over the SEARCH, not over the "
             f"reported programme")
+
+
+def test_every_per_site_decline_is_a_property_of_the_site_and_not_of_where_it_was_measured():
+    """WHOSE FACT AN ESCAPE IS. A table read per site hands the same dog a different escape set at
+    each site, which is right for a property of the CLONE and wrong for a fact about the dog or the
+    programme -- and wrong in the flattering direction, since declining a fact at one site makes
+    that site look better and nothing in the per-site answer shows the same dog paid it elsewhere.
+
+    This is the generalisation of B.14's missing target. The guard: every route this model declines
+    at a site must be declined because the SITE lacks the thing (a cut edge, a barrier, a duct, a
+    depth into one wall), never because the evidence for it was gathered somewhere else. A4 failed
+    that and is now scored everywhere.
+    """
+    from canine_dsp import bladder_closure as C, bladder_escapes as X, bladder_sites as SI
+    declined, reasons = {}, {}
+    for route in X.ROUTES.values():
+        for site in SI.scored_sites(SI.Sex.MALE):
+            why = C._not_applicable(route, site)
+            if why:
+                declined.setdefault(route.key, []).append(site.name)
+                reasons[route.key] = why
+    # Only geometric routes may be declined per site at all.
+    assert set(declined) <= {"D1", "D2", "D3", "D4", "D5"}, (
+        f"a non-geometric route is declined per site: {sorted(set(declined) - set('D1 D2 D3 D4 D5'.split()))}"
+        f" -- a fact about the clone, the dog or the programme is charged at EVERY site or it is a "
+        f"state, never declined at some sites and paid at others")
+    # And no decline may rest on where the fact was measured.
+    for key, why in reasons.items():
+        assert not any(w in why.lower() for w in ("measured", "evidence", "argument is made")), (
+            f"{key} is declined on an EVIDENCE argument ({why!r}); where a fact was measured says "
+            f"nothing about where it applies")
+
+
+def test_the_route_that_was_wrongly_declined_is_inert_for_a_structural_reason():
+    """Asserted by checking the agents, not by saying so in prose.
+
+    A4 defeats the COX axis alone, and five of the six agents in the reported programme sit on other
+    axes, so charging A4 at every site removes a kill the programme was not relying on there. The
+    test checks that directly: every A4 cell that closes is closed by an agent NOT on the COX axis.
+    """
+    from canine_dsp import (bladder_agents as G, bladder_closure as C, bladder_escapes as X,
+                            bladder_programme as P, bladder_sites as SI)
+    st = C.State(SI.Sex.MALE, True, True, False, True, True)
+    got = C.conjunction(P.REPORTED_PROGRAMME, st)
+    a4_cells = [(r, s) for (r, s), m in got["marks"].items() if r == "A4"]
+    assert len(a4_cells) == len(SI.scored_sites(SI.Sex.MALE)), (
+        "A4 must be scored at every site, not declined at some")
+    assert all(got["marks"][c] == C.CLOSED for c in a4_cells), (
+        f"A4 no longer closes everywhere: {[c for c in a4_cells if got['marks'][c] != C.CLOSED]}")
+    off_axis = {k for k in P.REPORTED_PROGRAMME
+                if not any(a in X.ROUTES["A4"].defeats for a in G.agent(k).axes)}
+    names = {G.agent(k).name for k in off_axis}
+    for cell in a4_cells:
+        closer = got["why"][cell].split(" at ")[0]
+        assert closer in names, (
+            f"A4 at {cell[1]} is closed by {closer!r}, which is on the axis A4 defeats -- the "
+            f"inertness of this route rests on the programme not needing the COX inhibitor there")

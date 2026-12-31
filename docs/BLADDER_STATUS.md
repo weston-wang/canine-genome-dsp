@@ -4,7 +4,7 @@ The disease is referred to by its organ label throughout this line, by the owner
 
 ## Current answer (read this first)
 
-**2026-12-31, fourth pass. The programme and the 438-cell count are unchanged; four things behind
+**2026-12-31, fourth pass. The programme is unchanged and the count is now 450 of 561; the items behind
 them moved, three of them against the programme.** Newest first:
 
 0. **83% of the closed cells are HOLDS, not clears — and that is the biggest qualification on this
@@ -529,6 +529,18 @@ dog, because canine neutrophils carry the folate receptor.
 4. **No programme in the catalogue clears what early detection leaves.** *A result, not a gap, and
    it is the answer to the ten-year question.* What would move it is an agent with a radiation-sized
    log kill, and the table above says which ones and for which dog.
+7. **An escape was declined at a site because of where its evidence was gathered, not because the
+   site lacks the thing.** Every other per-site decline in this model is geometric — a cut edge, a
+   barrier, a duct, a depth into one wall are properties of a SITE, so a deposit elsewhere genuinely
+   does not have them. A4, growth that does not need prostaglandin, was declined outside the pelvis
+   with the reason "the argument is made for the primary, where it was measured" — an evidence
+   argument wearing a scope argument's clothes. Growth that does not need prostaglandin is a property
+   of the CLONE and a distant deposit can have it. Scored at every site the count goes **438 to 450 of
+   561 with the open set unchanged at 4**, because the route is carried at 14 cells by the
+   vessel-directed inhibitor and at 3 by radiation and never by the COX inhibitor. A declined route
+   sits in neither the closed nor the open count, so the old state **under-reported by twelve cells**
+   rather than flattering. The hold/kill split moves with it: of **450** closed, **76** close on a
+   kill and **374** are holds (83.1%). See B.24.
 
 ## Record (append-only, newest at the end)
 
@@ -1326,3 +1338,59 @@ the 4,500-programme search pick a different programme entirely. It cannot, and t
 structural rather than programme-specific: every one of the six contributes a kill of **exactly
 zero** at every cell, so no combination anywhere can gain from them. That is what the claim actually
 rests on, and it is now the thing asserted.
+
+## B.24 Whose fact an escape is (2026-12-31)
+
+A route table read **per site** hands the same dog a different escape set at each site. That is right
+for a property of the tumour **clone** — a deposit behind a barrier can carry different genetics from
+the one in the bladder — and wrong for a fact about **the dog** or **the programme**, and wrong in
+the flattering direction, because declining such a fact at one site makes that site look better and
+nothing in the per-site answer shows the same dog was charged it elsewhere. This is the
+generalisation of B.14: there a dog-level fact was filed as one route of thirty-two and was therefore
+under-charged by the number of routes, always favourably. Scope asks that question of every entry
+instead of one.
+
+**Audited, all 33 routes against all 17 sites.** This model declines a route at a site in exactly six
+places. Five are geometric and correctly scoped: depth into the bladder wall (D1), a cut edge or
+treated volume (D2), disease invisible at detection not being the primary (D3), a barrier (D4), the
+prostate ducts (D5). Each is declined because **the site lacks the thing**.
+
+**The sixth was not.** A4, growth that does not depend on prostaglandin, was declined at every site
+outside the pelvis with the reason *"the prostaglandin argument is made for the primary, where it was
+measured"*. That is an **evidence** argument wearing a scope argument's clothes: where a fact was
+measured says nothing about where it applies. Growth that does not need prostaglandin is a property
+of the clone, and a distant deposit can perfectly well have it. The consequence was that the backbone
+drug — the COX inhibitor, at full dose in the reported programme, carrying the backbone's 0.0086/day
+— faced **no escape route at any of the twelve sites outside the pelvis**.
+
+**Live, and inert, and the reason is structural rather than stated.** Scored at every site, A4 closes
+at all 17 and the count goes **438 to 450 of 561, with the open set unchanged at the same four cells**
+(B4 and B7 at brain parenchyma and the eye). It closes because A4 defeats the **COX axis alone**, and
+five of the six agents in the programme sit on other axes: the route is carried at **14 cells by the
+vessel-directed inhibitor and at 3 by radiation**, never by the COX inhibitor. A test asserts that by
+checking the closing agent's axis at every A4 cell, not by saying so here. Note the direction: a
+declined route is in neither the closed nor the open count, so the old state was **under-reporting by
+twelve cells**, not flattering — the flattery would only have shown if A4 had been the route that
+opened those sites.
+
+**What moved with it.** The hold/kill split recomputes to **450 closed, 76 on a kill, 374 holds
+(83.1%)**, and the three cells added to the kill side are radiation-carried, so B.21's finding stands
+in the same form: every cell that closes on a kill alone is closed by radiation, and under a
+clinical-only reading that count still falls to zero.
+
+**Two guards, in the form the blood line used.** The first asserts that only the five geometric
+routes may be declined per site at all, and that no decline reason contains the words *measured*,
+*evidence* or *argument is made* — so an evidence argument can never again be filed as a scope
+argument. The second asserts the inertness structurally. And the project's own closing lesson applies
+here exactly: the record said in B.14, nine sections earlier, that a fact about the dog belongs in the
+state rather than in one route, and the code declined A4 per site anyway. **Prose is not a
+constraint.**
+
+**One class is absent from the table, and it is named rather than quietly left out.** No route carries
+the dog making **antibodies against a biologic** — a host-level event, upstream of every compartment
+the drug would reach, which would defeat anti-CCR4 (in the reported programme), both antibody-drug
+conjugates, the checkpoint antibody, the SIRP-alpha fusion and the bacterial-toxin fusion, whose class
+is limited by exactly this in people. It is partly absorbed already: `course_days()` caps every course
+at the progression-free interval measured in its own arm, and the dogs in those arms were making
+whatever antibodies they made, so the measured duration already contains the effect. What is not
+charged is a faster loss in a dog who seroconverts early. Recorded as the next escape to add.
