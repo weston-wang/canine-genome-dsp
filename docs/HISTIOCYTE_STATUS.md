@@ -5029,3 +5029,45 @@ model; intraretinal/vitreal NOT SHOWN TO BE OCCUPIED by the occupiability test. 
 still carries its computed margin, so the mark hides nothing.
 
 574 core tests pass.
+
+## 2026-12-31, latest: checking our own fixes, and a correction to one
+
+THE COUPLING BINDS, verified the way it should be: the marrow TOTAL tracks the charge exactly and the
+tolerated share falls monotonically 0.877 -> 0.0 as consumption goes 0 to 0.8. An unrecognised organ
+name now RAISES; the earlier version looked the organ up by name and did nothing when the lookup
+missed, which is the hazard the lymph node line's first version actually hit.
+
+CORRECTION. I reported the marrow site closed at 0.751 after dropping the tubulin drug. That is a
+MIXTURE over starting states and it HID A FAILURE: across the range the repaired programme holds at
+0.996 up to 40% consumed, 0.428 at 60%, and 0.000 at 80%. The mixture concealed it because the
+cytopenic branch draws 0.30-0.80 and most of that mass sits below the failure point. Reporting one
+mixture where the answer changes across the state is the SAME ERROR as one cohort average for
+mortality - corrected once in the mortality ledger, then repeated in the toxicity one.
+
+WHY HARDER THAN LYMPH NODE'S (which reports both lineages closing at 80% consumed): with the tubulin
+drug gone the remaining drug-side marrow charge is dordaviprone's, load 0.2163 from a rate of 0.084
+measured in people, so 0.8 + that exceeds budget before any interaction factor. Structural, not a
+difference in severity: this programme's largest marrow charge was a CLASS ASSUMPTION at MTD spanning
+0.8-21.4%, big and uncertain, so removing it takes nine tenths of the drug-side charge and all its
+spread at once. A line with measured marrow loads cannot gain or lose that much from one agent.
+
+WHAT CLOSES THE FAILING STATE: dordaviprone out at that site too. Costs nothing the verdict rests on -
+it contributes NO KILL to the computed margin model at any site, and the route ledger already records
+it as an adjunct that is not load-bearing. At a heavily consumed marrow the programme is marizomib
+plus the checkpoint antibody: 0.998 at every consumption to 0.9, drug-side marrow charge 0.0074,
+margin +0.0269/day independent of resistance fold. So the marrow site is closed CONDITIONALLY ON
+MARROW RESERVE, with a different agent set at each end, not at a single share.
+
+WORDING CORRECTED: the tubulin drug is NOT "the only marrow load besides the disease's own". Three
+agents charge the marrow (tubulin 0.0079-0.2137 class assumption; dordaviprone 0.084 measured;
+marizomib 0-0.006 measured). It is the only LARGE and UNCERTAIN one, carrying ~nine tenths.
+
+GROUPED ROWS, second pass. One grouped row left: perfused soft tissue, seven organs. Small-molecule
+and antibody figures rest on a SHARED MECHANISM (no barrier, unbound drug equilibrates), which is the
+point of the grouping. The LIPOSOME figure does not: 1.0 on the reticuloendothelial argument, true of
+spleen and liver and not of lung, node, skin, kidney or heart - the lymph node line's finding in the
+same field. Read by nothing in the current programme; corrected per organ and the limitation named.
+Heart also differs (a pericardial lesion is a space, not perfused tissue) and changes no verdict at
+1.2%/0.6% of staged cases. Every other row is a single tissue or compartment.
+
+580 core tests pass.

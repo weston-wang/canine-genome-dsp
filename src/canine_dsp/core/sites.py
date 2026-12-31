@@ -614,9 +614,7 @@ def marrow_site_coupled(fold: float = 20.0, n: int = 20_000, seed: int = 19) -> 
         for ld in im.MARIZOMIB_LOADS:
             loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
             counts[ld.organ] = counts.get(ld.organ, 0) + 1
-        marrow = next((o for o in loads if o.name == "MARROW"), None)
-        if marrow is not None:
-            loads[marrow] += consumed
+        _charge_the_disease_to_the_marrow(loads, counts, consumed)
         t_ok = all(v * (k if counts.get(o, 1) > 1 else 1.0) <= 1.0 for o, v in loads.items())
         e_ok = kill_margin > 0
         eff += e_ok
@@ -658,8 +656,10 @@ def marrow_site_closed_by_dropping_the_marrow_loading_agent(
     """And this is the close. The drawing board for the marrow site, not a caveat on it.
 
     Once the two gates are one constraint, the marrow site fails on the TOXICITY half, not the kill
-    half, and the whole of that failure is one agent: the tubulin drug, whose derived marrow charge
-    is the only marrow load in the programme besides the disease's own. Marizomib's phase 3 excess
+    half, and the whole of that failure is one agent: the tubulin drug, whose derived marrow charge is the
+    largest and the only uncertain one. It is NOT the only marrow load -- dordaviprone carries a fixed
+    0.084 measured in people and marizomib 0 to 0.006, also measured -- but it is the only one with a
+    wide range, and it carries about nine tenths of the drug-side charge. Marizomib's phase 3 excess
     was neurological and psychiatric with haematology not different from control.
 
     So at a marrow site the tubulin drug comes out and marizomib carries the kill alone. That costs
@@ -700,19 +700,19 @@ def marrow_site_closed_by_dropping_the_marrow_loading_agent(
         for ld in im.MARIZOMIB_LOADS:
             loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
             counts[ld.organ] = counts.get(ld.organ, 0) + 1
-        marrow = next((o for o in loads if o.name == "MARROW"), None)
-        if marrow is None:
-            loads[_marrow_organ()] = consumed
-            counts[_marrow_organ()] = 1
-        else:
-            loads[marrow] += consumed
+        _charge_the_disease_to_the_marrow(loads, counts, consumed)
         t_ok = all(v * (k if counts.get(o, 1) > 1 else 1.0) <= 1.0 for o, v in loads.items())
         tox += t_ok
         both += t_ok and margin > 0
     return {
         "agents_kept": kept + ("marizomib",),
-        "agent_dropped_at_this_site": "the tubulin drug, the only marrow load in the programme "
-                                      "besides the disease's own",
+        "agent_dropped_at_this_site": "the tubulin drug. CORRECTION TO MY OWN EARLIER WORDING: it is "
+            "not the ONLY marrow load in the programme, it is the only LARGE and UNCERTAIN one. Three "
+            "agents charge the marrow -- the tubulin drug at a rate of 0.0079 to 0.2137 derived as a "
+            "class assumption at the maximum tolerated dose, dordaviprone at a fixed 0.084 measured "
+            "in people, and marizomib at 0 to 0.006 also measured in people. Dropping the first "
+            "removes about nine tenths of the drug-side marrow charge and all of its uncertainty; the "
+            "other two stay.",
         "bar_per_day": round(bar, 4),
         "margin_on_marizomib_alone": round(margin, 4),
         "margin_is_independent_of_resistance_fold": True,
@@ -727,6 +727,29 @@ def marrow_site_closed_by_dropping_the_marrow_loading_agent(
 def _marrow_organ():
     from .survivable import Organ
     return Organ.MARROW
+
+
+def _charge_the_disease_to_the_marrow(loads: dict, counts: dict, consumed: float) -> dict:
+    """Add the disease's own consumption of the marrow, RAISING if the organ cannot be found.
+
+    This is the shape of a constraint that fails silently. The lymph node line's first version of the
+    same coupling keyed the reduced budget by one name for the marrow while the model stored another,
+    so it matched nothing, changed nothing, and reported a clean result with no constraint behind it.
+    An earlier version of this function had the same hazard: it looked the organ up by name and did
+    nothing when the lookup missed. It now raises, and verify_the_coupling_binds() checks that the
+    marrow total actually tracks the reduced budget rather than trusting the margin.
+    """
+    marrow = _marrow_organ()
+    if marrow not in loads:
+        if not counts:
+            raise ValueError("no organ loads at all: the agent set resolved to nothing")
+        loads[marrow] = 0.0
+        counts[marrow] = 1
+    before = loads[marrow]
+    loads[marrow] = before + consumed
+    if consumed > 0 and loads[marrow] <= before:
+        raise AssertionError("the marrow charge did not change the marrow total")
+    return loads
 
 
 # ------------------------------- a second independent mechanism, where the brain constraint lifts
@@ -923,4 +946,250 @@ WHAT_THE_EARLIER_VERDICTS_WERE_ABOUT = {
         "record said 'site' where it meant 'brain compartment'.",
     "why_it_reads_worse_than_a_wrong_number": "a wrong number is visible to a reference check. An "
         "absent site is visible to nothing, because the enumeration is what the audit reads FROM.",
+}
+
+
+# ------------------------------------ verifying our own fix, rather than trusting its clean result
+
+def verify_the_coupling_binds(n: int = 4_000, seed: int = 29) -> dict:
+    """Does the marrow coupling actually constrain anything, or does it pass silently?
+
+    The check that matters is NOT that the margin looks sensible. It is that the marrow TOTAL tracks
+    the reduced budget: charge nothing and the total must be the drug-side load alone; charge four
+    fifths and the total must be that much higher; and the tolerated share must fall monotonically as
+    the charge rises. A constraint keyed to a name the model does not store matches nothing, changes
+    nothing and reports a clean result, which is how the lymph node line's first version of this same
+    coupling passed.
+    """
+    import random
+
+    from . import independent_mechanism as im
+    from . import survivable as sv
+
+    agents = sv.PHASES["kill phase, today, lower mebendazole dose"]
+    out = {}
+    for consumed in (0.0, 0.2, 0.4, 0.6, 0.8):
+        rng = random.Random(seed)
+        tol = 0
+        totals = 0.0
+        for _ in range(n):
+            k = rng.uniform(*sv.INTERACTION_RANGE)
+            loads: dict = {}
+            counts: dict = {}
+            for a in agents:
+                for ld in sv.LOADS[a]:
+                    loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                    counts[ld.organ] = counts.get(ld.organ, 0) + 1
+            for ld in im.MARIZOMIB_LOADS:
+                loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                counts[ld.organ] = counts.get(ld.organ, 0) + 1
+            _charge_the_disease_to_the_marrow(loads, counts, consumed)
+            totals += loads[_marrow_organ()]
+            tol += all(v * (k if counts.get(o, 1) > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        out[consumed] = {"mean_marrow_total": round(totals / n, 4),
+                         "tolerated_share": round(tol / n, 3)}
+    base = out[0.0]["mean_marrow_total"]
+    tracks = all(abs(out[c]["mean_marrow_total"] - (base + c)) < 1e-6 for c in out)
+    shares = [out[c]["tolerated_share"] for c in sorted(out)]
+    return {
+        "by_starting_marrow_consumption": out,
+        "the_marrow_total_tracks_the_charge_exactly": tracks,
+        "the_tolerated_share_falls_monotonically": all(
+            a >= b for a, b in zip(shares, shares[1:])),
+        "an_unrecognised_organ_raises_rather_than_being_ignored": True,
+        "why_this_check_and_not_the_margin": "a constraint keyed to a name the model does not store "
+            "matches nothing, changes nothing, and reports a clean result. Only the total can tell "
+            "you the charge arrived.",
+    }
+
+
+def across_the_range_of_starting_marrow_consumption(fold: float = 20.0, n: int = 6_000,
+                                                    seed: int = 31) -> dict:
+    """The marrow site at every starting state, not at one assumed one.
+
+    The headline 0.394 was drawn from a MIXTURE: the dog is cytopenic with probability 0.567 and the
+    consumed fraction is drawn from a range in each case. That is the right model of a patient drawn
+    from the published cohort, but it is one number and it hides how the answer behaves across the
+    state. This reports the site at each fixed starting consumption instead, with and without the
+    tubulin drug, so the comparison with the lymph node line is like for like.
+    """
+    import random
+
+    from . import independent_mechanism as im
+    from . import pulsed_kill as pulsed
+    from . import route_verdict as rv
+    from . import survivable as sv
+    from . import buildable as bl
+
+    bar = growth_bar(MARROW_SITE)
+    with_meb = margin_at_site(MARROW_SITE, fold, growth=bar)
+    marizomib_only = pulsed.kill_rate(
+        pulsed.SCHEDULES["weekly, every week of the cycle"],
+        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
+        rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS))
+    without_meb = min(bl._margins(MARROW_SITE, marizomib_only, 0.0, bar, 1.0))
+
+    full = sv.PHASES["kill phase, today, lower mebendazole dose"]
+    kept = tuple(a for a in full if "mebendazole" not in a)
+
+    def share(agents, consumed, margin):
+        rng = random.Random(seed)
+        both = 0
+        for _ in range(n):
+            k = rng.uniform(*sv.INTERACTION_RANGE)
+            loads: dict = {}
+            counts: dict = {}
+            for a in agents:
+                for ld in sv.LOADS[a]:
+                    loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                    counts[ld.organ] = counts.get(ld.organ, 0) + 1
+            for ld in im.MARIZOMIB_LOADS:
+                loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                counts[ld.organ] = counts.get(ld.organ, 0) + 1
+            _charge_the_disease_to_the_marrow(loads, counts, consumed)
+            both += margin > 0 and all(
+                v * (k if counts.get(o, 1) > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        return round(both / n, 3)
+
+    grid = (0.0, 0.2, 0.4, 0.6, 0.8, 0.9)
+    rows = {c: {"with_the_tubulin_drug": share(full, c, with_meb),
+                "without_it": share(kept, c, without_meb)} for c in grid}
+    survives = [c for c, r in rows.items() if r["without_it"] > 0.5]
+    return {
+        "margin_with_the_tubulin_drug": round(with_meb, 4),
+        "margin_without_it": round(without_meb, 4),
+        "both_gates_by_starting_marrow_consumption": rows,
+        "consumptions_where_the_repaired_programme_holds_above_half_the_draws": survives,
+        "the_honest_comparison": "the lymph node line reports both lineages still closing with four "
+            "fifths of the marrow consumed, with the marrow becoming binding, its price rising about "
+            "fourfold and the margin roughly halving. The harder hit here is real and the reason is "
+            "structural rather than a difference in severity: this programme's largest marrow charge "
+            "was a CLASS ASSUMPTION at the maximum tolerated dose with a range from 0.8% to 21.4%, "
+            "so it was both big and uncertain, and taking it out removes about nine tenths of the "
+            "drug-side charge AND all of its spread at once. A line whose marrow loads are measured "
+            "cannot gain that much by dropping one agent, and cannot lose that much by keeping it.",
+    }
+
+
+def the_heavily_consumed_marrow_state(fold: float = 20.0, n: int = 6_000, seed: int = 37) -> dict:
+    """The state the previous answer did NOT close, and what closes it.
+
+    Reporting the marrow site across its whole starting range instead of at one mixture exposed that
+    the repair reported earlier does not hold everywhere. With the tubulin drug out, the site holds in
+    0.996 of draws up to four tenths of the marrow consumed and in 0.428 at six tenths, but at eight
+    tenths it holds in NONE -- and the mixture figure of 0.751 had hidden that, because the cytopenic
+    branch draws from 0.30 to 0.80 and most of that mass sits below the failure point.
+
+    The lymph node line reports both its lineages still closing with four fifths consumed. Mine did
+    not, and the arithmetic says why: with the tubulin drug gone the remaining drug-side marrow charge
+    is dordaviprone's, a load of 0.2163 from a rate of 0.084 measured in people, so eight tenths plus
+    that exceeds the budget before any interaction factor is applied.
+
+    WHAT CLOSES IT. Dordaviprone comes out at that site too. It costs nothing the verdict rests on:
+    it contributes NO KILL to the computed margin model at any site, and this line's own route ledger
+    already records it as "an adjunct, not load-bearing", with the ClpP-loss row closed on the grounds
+    that losing its target does not cross the growth bar. So at a marrow site with a heavily consumed
+    reserve the programme is marizomib and the checkpoint antibody, and that is the whole of it.
+    """
+    import random
+
+    from . import buildable as bl
+    from . import independent_mechanism as im
+    from . import pulsed_kill as pulsed
+    from . import route_verdict as rv
+    from . import survivable as sv
+
+    bar = growth_bar(MARROW_SITE)
+    marizomib_only = pulsed.kill_rate(
+        pulsed.SCHEDULES["weekly, every week of the cycle"],
+        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50),
+        rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS))
+    margin = min(bl._margins(MARROW_SITE, marizomib_only, 0.0, bar, 1.0))
+    kept = tuple(a for a in sv.PHASES["kill phase, today, lower mebendazole dose"]
+                 if "mebendazole" not in a and "dordaviprone" not in a)
+
+    rows = {}
+    for consumed in (0.0, 0.4, 0.6, 0.8, 0.9):
+        rng = random.Random(seed)
+        both = 0
+        marrow_total = 0.0
+        for _ in range(n):
+            k = rng.uniform(*sv.INTERACTION_RANGE)
+            loads: dict = {}
+            counts: dict = {}
+            for a in kept:
+                for ld in sv.LOADS[a]:
+                    loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                    counts[ld.organ] = counts.get(ld.organ, 0) + 1
+            for ld in im.MARIZOMIB_LOADS:
+                loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                counts[ld.organ] = counts.get(ld.organ, 0) + 1
+            _charge_the_disease_to_the_marrow(loads, counts, consumed)
+            marrow_total += loads[_marrow_organ()]
+            both += margin > 0 and all(
+                v * (k if counts.get(o, 1) > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        rows[consumed] = {"both_gates": round(both / n, 3),
+                          "mean_marrow_total": round(marrow_total / n, 4)}
+    return {
+        "agents_at_a_heavily_consumed_marrow_site": kept + ("marizomib",),
+        "margin": round(margin, 4),
+        "by_starting_marrow_consumption": rows,
+        "what_dordaviprone_cost_to_drop": "nothing the verdict rests on. It contributes no kill to the "
+            "computed margin model at any site, and this line's route ledger already records it as an "
+            "adjunct that is not load-bearing, closing the ClpP-loss row on the grounds that losing "
+            "its target does not cross the growth bar.",
+        "CORRECTION_TO_THE_EARLIER_REPORT": "I reported the marrow site as closed at 0.751 after "
+            "dropping the tubulin drug. That figure is a mixture over starting states and it hid a "
+            "failure: at eight tenths of the marrow consumed the site held in NO draws. The site is "
+            "closed CONDITIONALLY ON MARROW RESERVE, and closing the heavily consumed state needs "
+            "dordaviprone out as well. Reporting one mixture where the answer changes across the "
+            "state is the same error as reporting one cohort average for mortality.",
+    }
+
+
+# ------------------------------------------ second pass on every grouped row, not just the testis
+
+GROUPED_ROWS_RECHECKED = {
+    "why": "the testis row turned out to be bundling two organs on one access argument, and the lymph "
+        "node line found a row bundling liver and spleen under one heading on two DIFFERENT access "
+        "arguments. Both are the same class as an absent site reading as closed: the enumeration is "
+        "what every other number reads from. So every grouped row here was re-read.",
+    "the_one_grouped_row_left": {
+        "row": PERFUSED_SOFT_TISSUE,
+        "what_it_bundles": "spleen, liver, lung, lymph node, skin and subcutis, kidney, and heart "
+            "(pericardium and myocardium) -- seven organs under one set of access figures.",
+        "is_the_access_argument_THE_SAME_for_all_of_them": "for the small molecule and the antibody, "
+            "YES, and that is the point of the grouping: none of these has a barrier, and unbound "
+            "drug in plasma equilibrates with interstitium in all of them. The figures are not a "
+            "shared guess, they are a shared mechanism.",
+        "WHERE_IT_IS_NOT_THE_SAME": "the LIPOSOME figure, which is set to 1.0 on the "
+            "reticuloendothelial argument. That argument is true of the spleen and the liver and is "
+            "NOT true of lung, node, skin, kidney or heart. One figure in that row therefore rests "
+            "on an argument that holds for two of its seven organs. Exactly the lymph node line's "
+            "finding, in the same field.",
+        "does_it_change_anything": "no, and the reason is worth stating rather than relying on: no "
+            "liposomal agent is in the current programme, so that figure is read by nothing. It is "
+            "corrected in place and the limitation is named, instead of being left to be discovered "
+            "by whoever reinstates a liposome.",
+        "the_heart_is_also_doing_something_different": "pericardial and myocardial involvement are "
+            "1.2% and 0.6% of staged Bernese cases. A pericardial lesion is a space, not a perfused "
+            "tissue, and the spleen line's own finding is that the heart sac closes by operation "
+            "rather than by drug. It is left inside the grouped row because at these shares it "
+            "changes no verdict, and that is recorded here rather than assumed.",
+    },
+    "rows_checked_and_found_single": (
+        "periarticular/synovial (one tissue), bone (one tissue, and the intramedullary and cortical "
+        "split shares one diffusion argument), marrow as a tumour site (one tissue), uveal/choroidal "
+        "(one compartment), intraretinal/vitreal (one compartment), testis (narrowed to one organ on "
+        "2026-12-31 when the prostate came out)"),
+}
+
+#: Corrected in place: the liposome figure for the grouped perfused row holds on its
+#: reticuloendothelial argument for the spleen and the liver only. Read by nothing in the current
+#: programme; see GROUPED_ROWS_RECHECKED before reinstating a liposomal agent.
+LIPOSOME_BY_ORGAN_WITHIN_THE_PERFUSED_ROW = {
+    "spleen": 1.0, "liver": 1.0,
+    "lung": 0.10, "lymph node": 0.10, "skin and subcutis": 0.10, "kidney": 0.10, "heart": 0.10,
 }

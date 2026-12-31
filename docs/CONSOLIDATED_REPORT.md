@@ -2169,7 +2169,7 @@ The efficacy gate and the toxicity gate were reading the same tissue and were be
 
 Result: the share where the site closes on kill and the programme stays inside budget **in the same draw** is **0.388**, against the 0.887 the programme reports when the two are scored side by side.
 
-**And this is the close.** The failure is on the toxicity half, and the whole of it is one agent: the tubulin drug, the only marrow load in the programme besides the disease's own. At a marrow site it comes out and marizomib carries the kill alone, which costs nothing because the tubulin term is the fold-dependent one and was contributing almost nothing beyond the first resistance fold anyway. Coupled share goes **0.388 to 0.753**, with a margin of **+0.0269/day that does not depend on the resistance fold at all**. The remaining agents are dordaviprone 625 mg weekly, anti-PD-1 (gilvetmab), marizomib.
+**And this is the close.** The failure is on the toxicity half, and the whole of it is one agent: the tubulin drug, which carries the largest and the only uncertain marrow charge. *(Corrected 2026-12-31: it is not the only marrow load. Three agents charge the marrow -- the tubulin drug at a rate of 0.0079 to 0.2137 derived as a class assumption at the maximum tolerated dose, dordaviprone at a fixed 0.084 measured in people, and marizomib at 0 to 0.006 also measured. Dropping the first removes about nine tenths of the drug-side charge and all of its uncertainty; the other two stay, and the conclusion is unchanged.)* At a marrow site it comes out and marizomib carries the kill alone, which costs nothing because the tubulin term is the fold-dependent one and was contributing almost nothing beyond the first resistance fold anyway. Coupled share goes **0.388 to 0.753**, with a margin of **+0.0269/day that does not depend on the resistance fold at all**. The remaining agents are dordaviprone 625 mg weekly, anti-PD-1 (gilvetmab), marizomib.
 
 ### A growth bar per site
 
@@ -2293,6 +2293,65 @@ The testis row carried "testicle/scrotum 4 of 365 (1.1%); prostate 4 (1.1%)" as 
 | testis / scrotum (inside the blood-testis barrier) | NOT APPLICABLE (not closed) | +0.0592 / +0.0543 / +0.0529 |
 
 Seven sites are **CLOSED**, decided by arithmetic. The testis is **NOT APPLICABLE**, decided by the patient model. The intraretinal and vitreal compartment is **NOT SHOWN TO BE OCCUPIED**, decided by the occupiability test: its margin computes positive against the brain bar but it is the thinnest on the line, it fails at twice that bar, no canine series reports vitreal involvement by this tumour in its own right, and enucleation -- the strongest possible local intervention there -- was measured and bought nothing. Every marked site still carries its computed margin, so the mark hides nothing.
+
+## 0ab. Checking our own fixes, and a correction to one of them
+
+The lymph node line's first version of this same marrow coupling did nothing: it keyed the reduced budget by one name for the marrow while the model stored another, so the constraint matched nothing, changed nothing, and reported a clean result with no constraint behind it. Checking mine the same way found that it binds, and found that **the figure I reported for it was wrong**.
+
+### First, does the coupling bind
+
+The check that matters is not the margin. It is whether the marrow **total** tracks the reduced budget. It does, exactly, and the tolerated share falls monotonically as the charge rises:
+
+| marrow already consumed by the disease | mean marrow total | share tolerated |
+|---|---|---|
+| 0% | 0.5199 | 0.882 |
+| 20% | 0.7199 | 0.628 |
+| 40% | 0.9199 | 0.3 |
+| 60% | 1.1199 | 0.054 |
+| 80% | 1.3199 | 0.0 |
+
+An unrecognised organ name now **raises** instead of being skipped. The earlier version of that function had exactly the hazard the lymph node line hit: it looked the organ up by name and did nothing when the lookup missed.
+
+### Second, and this is a correction
+
+I reported the marrow site as closed at 0.751 after dropping the tubulin drug. **That figure is a mixture over starting states and it hid a failure.** Reported across the range instead:
+
+| marrow already consumed | with the tubulin drug | without it |
+|---|---|---|
+| 0% | 0.879 | 0.996 |
+| 20% | 0.638 | 0.996 |
+| 40% | 0.308 | 0.996 |
+| 60% | 0.049 | 0.431 |
+| 80% | 0.0 | 0.0 |
+| 90% | 0.0 | 0.0 |
+
+At eight tenths consumed the site held in **no draws at all**, in either version. The mixture concealed it because the cytopenic branch draws from 0.30 to 0.80 and most of that mass sits below the failure point. **Reporting one mixture where the answer changes across the state is the same error as reporting one cohort average for mortality**, which this line had already corrected once in the mortality ledger and then repeated in the toxicity one.
+
+The arithmetic says why the hit here is harder than the lymph node line's, which reports both its lineages still closing at four fifths consumed. With the tubulin drug gone the remaining drug-side marrow charge is dordaviprone's: a load of 0.2163 from a rate of 0.084 measured in people. Eight tenths plus that exceeds the budget before any interaction factor is applied. The difference is structural rather than one of severity: this programme's largest marrow charge was a class assumption at the maximum tolerated dose spanning 0.8% to 21.4%, so it was both big and uncertain, and taking it out removes about nine tenths of the drug-side charge and all of its spread at once. A line whose marrow loads are measured cannot gain that much by dropping one agent, and cannot lose that much by keeping it.
+
+### And what closes the state that was failing
+
+Dordaviprone comes out at that site too, and it costs nothing the verdict rests on: it contributes **no kill to the computed margin model at any site**, and this line's own route ledger already records it as an adjunct that is not load-bearing, closing the ClpP-loss row on the grounds that losing its target does not cross the growth bar. At a marrow site with a heavily consumed reserve the programme is marizomib and the checkpoint antibody, and that is the whole of it:
+
+| marrow already consumed | both gates in the same draw | mean marrow total |
+|---|---|---|
+| 0% | 0.998 | 0.0074 |
+| 40% | 0.998 | 0.4074 |
+| 60% | 0.998 | 0.6074 |
+| 80% | 0.998 | 0.8074 |
+| 90% | 0.998 | 0.9074 |
+
+Margin **+0.0269/day**, independent of the resistance fold. The drug-side marrow charge falls to 0.0074. So the marrow site is closed **conditionally on marrow reserve**, with a different agent set at each end of that range, rather than closed at a single share.
+
+### A correction to my own wording
+
+I called the tubulin drug "the only marrow load in the programme besides the disease's own". It is not. Three agents charge the marrow: the tubulin drug at a rate of 0.0079 to 0.2137 derived as a class assumption at the maximum tolerated dose, dordaviprone at a fixed 0.084 measured in people, and marizomib at 0 to 0.006 also measured. It is the only **large and uncertain** one, and it carries about nine tenths of the drug-side charge, which is why dropping it moved the figure as far as it did. The conclusion stands; the wording did not.
+
+### Second pass on every grouped row
+
+The testis row was bundling two organs, and the lymph node line found a row bundling liver and spleen under one heading on two different access arguments. Every grouped row here was re-read. **One grouped row is left**: perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart), seven organs under one set of access figures. For the small molecule and the antibody the argument is genuinely shared, and that is the point of the grouping: none of these has a barrier and unbound drug equilibrates with interstitium in all of them, so those figures rest on a shared mechanism rather than a shared guess.
+
+**Where it is not shared is the liposome figure**, set to 1.0 on the reticuloendothelial argument. That argument is true of the spleen and the liver and is not true of lung, node, skin, kidney or heart, so one figure in that row rested on an argument holding for two of its seven organs. Exactly the lymph node line's finding, in the same field. It changes nothing, because no liposomal agent is in the current programme and that figure is read by nothing, but it is corrected in place per organ and the limitation is named rather than left for whoever reinstates a liposome. The heart is also doing something slightly different, a pericardial lesion being a space rather than a perfused tissue, and at 1.2% and 0.6% of staged cases it changes no verdict; that is recorded rather than assumed. Every other row is a single tissue or a single compartment.
 
 ## 1. The verdict
 

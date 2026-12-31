@@ -177,3 +177,74 @@ def test_the_record_says_the_earlier_verdicts_were_brain_only():
     assert "BRAIN-ONLY" in d["statement"]
     assert "full_ledger" in d["which_verdicts"]
     assert "enumeration" in d["why_it_reads_worse_than_a_wrong_number"]
+
+
+def test_the_marrow_coupling_actually_binds_and_does_not_match_nothing():
+    """THE CHECK THAT MATTERS, and it is not the margin.
+
+    A constraint keyed to a name the model does not store matches nothing, changes nothing, and
+    reports a clean result. Only the marrow TOTAL can tell you the charge arrived.
+    """
+    v = sites.verify_the_coupling_binds(n=1500)
+    assert v["the_marrow_total_tracks_the_charge_exactly"]
+    assert v["the_tolerated_share_falls_monotonically"]
+    rows = v["by_starting_marrow_consumption"]
+    assert rows[0.0]["tolerated_share"] > rows[0.8]["tolerated_share"]
+    assert rows[0.8]["mean_marrow_total"] - rows[0.0]["mean_marrow_total"] == 0.8
+
+
+def test_an_unrecognised_organ_raises_rather_than_being_ignored():
+    """The silent-pass hazard, closed off."""
+    import pytest
+    with pytest.raises(ValueError):
+        sites._charge_the_disease_to_the_marrow({}, {}, 0.5)
+    # And a missing marrow organ in a populated table is created, not skipped.
+    from canine_dsp.core.survivable import Organ
+    loads, counts = {Organ.HEPATIC: 0.1}, {Organ.HEPATIC: 1}
+    sites._charge_the_disease_to_the_marrow(loads, counts, 0.5)
+    assert loads[Organ.MARROW] == 0.5
+
+
+def test_the_marrow_answer_is_reported_across_the_range_and_not_at_one_state():
+    r = sites.across_the_range_of_starting_marrow_consumption(n=1500)
+    rows = r["both_gates_by_starting_marrow_consumption"]
+    # Dropping the tubulin drug helps at every state it helps at all...
+    assert rows[0.4]["without_it"] > rows[0.4]["with_the_tubulin_drug"]
+    # ...and the honest finding is that it does NOT rescue the heavily consumed state.
+    assert rows[0.8]["without_it"] == 0.0
+    assert "structural rather than a difference in severity" in r["the_honest_comparison"]
+
+
+def test_the_heavily_consumed_marrow_state_is_closed_and_the_earlier_figure_corrected():
+    r = sites.the_heavily_consumed_marrow_state(n=1500)
+    rows = r["by_starting_marrow_consumption"]
+    assert all(v["both_gates"] > 0.9 for v in rows.values()), rows
+    assert r["margin"] > 0
+    assert "dordaviprone" not in " ".join(r["agents_at_a_heavily_consumed_marrow_site"])
+    assert "CORRECTION_TO_THE_EARLIER_REPORT" in r
+    assert "hid a failure" in r["CORRECTION_TO_THE_EARLIER_REPORT"]
+
+
+def test_the_tubulin_drug_is_not_claimed_as_the_only_marrow_load():
+    """Correction to my own wording: three agents charge the marrow, not one."""
+    from canine_dsp.core import independent_mechanism as im
+    from canine_dsp.core import survivable as sv
+    charging = [a for a in sv.PHASES["kill phase, today, lower mebendazole dose"]
+                if any(ld.organ.name == "MARROW" for ld in sv.LOADS[a])]
+    assert len(charging) >= 2, charging
+    assert any(ld.organ.name == "MARROW" for ld in im.MARIZOMIB_LOADS)
+    fixed = sites.marrow_site_closed_by_dropping_the_marrow_loading_agent(n=1000)
+    assert "CORRECTION TO MY OWN EARLIER WORDING" in fixed["agent_dropped_at_this_site"]
+
+
+def test_every_grouped_row_was_re_read_not_just_the_testis_one():
+    d = sites.GROUPED_ROWS_RECHECKED
+    one = d["the_one_grouped_row_left"]
+    assert one["row"] == sites.PERFUSED_SOFT_TISSUE
+    assert "NOT true of lung" in one["WHERE_IT_IS_NOT_THE_SAME"]
+    assert "read by nothing" in one["does_it_change_anything"]
+    # The correction is carried per organ rather than left as one figure.
+    lip = sites.LIPOSOME_BY_ORGAN_WITHIN_THE_PERFUSED_ROW
+    assert lip["spleen"] == lip["liver"] == 1.0
+    assert all(v < 1.0 for k, v in lip.items() if k not in ("spleen", "liver"))
+    assert "testis" in d["rows_checked_and_found_single"]
