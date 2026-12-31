@@ -1605,3 +1605,54 @@ treatment this entry gave the arrest term, since a stent is replaced and re-plac
 risk the budget has already spent; and the comparator arm is all-cause survival, which the owner has
 ruled must not be used to cap what a cure is worth, so the non-tumour hazard term wants re-reading
 against disease-specific survival. Both are on the record for when the hold lifts.
+
+## B.28 Does an age curve cap what a cure is worth? (2026-12-31)
+
+**The owner's ruling:** *"dont look at age as part of this, im saying that shouldnt be a factor in
+our search from the getgo"*. So the check is narrow and specific: anywhere an all-cause or age-based
+curve acts as a **ceiling on the prize** rather than as a reported consequence. Treatment mortality
+and the toxicity budget are untouched by this — they are computed in the real animal, because the
+therapy cannot kill the patient.
+
+**One figure is clean.** `horizon.breed_life_expectancy_years` (12.72 years, UK life tables over
+30,563 dogs) and the 16-years-of-age restatement beside it have **no reader anywhere** — not in
+`src/`, `tools/`, `tests/` or the generated pages. They are declared so that a clearance shortfall
+is not mistaken for the only thing between this dog and ten more years, and the register entry says
+so in writing. Declared, never used to lower the bar. That holds.
+
+**One is NOT clean, and it is the quiet form exactly.** The survival curve charges the programme arm
+a `"not the tumour"` hazard, fitted from the cohort's deaths that were not the tumour. Cumulatively
+that term alone reaches **0.0045, 0.0141, 0.0289, 0.0595, 0.0882, 0.1756, 0.4928** at the seven
+curve points. Its effect is best seen by scoring a **perfect cure** — control 1.0 at every horizon,
+every episode and scar removed:
+
+| day | a cured dog reads | standard care | the prize |
+|---|---|---|---|
+| 365 | 0.9405 | 0.6690 | +0.2715 |
+| 1095 | 0.8244 | 0.2820 | +0.5424 |
+| **3650** | **0.5072** | 0.0117 | **+0.4955** |
+
+**A cure reads 50.7% alive at ten years, and the missing 49.3% is that term to four decimal places.**
+So half of what a cure is worth at the owner's own horizon is removed by how long these dogs
+otherwise live. That is the shape the ruling bars.
+
+**Three things follow, and the second is why the ten-year verdict is not affected.**
+
+1. It is **symmetric**: `comparator_alive` is a Weibull fitted to the screened cohort's **all-cause**
+   survival, so non-tumour death is in both arms. It is not double-charged to the programme.
+2. It runs **against** the programme, not for it. Removing it would raise the programme arm and
+   raise the net. **B.27's "no" at ten years therefore does not come from it** — that verdict rests
+   on the control being zero from day 1095, which is a statement about when the treatment stops
+   working, not about when the dog runs out of years. A reader could easily mistake one for the
+   other; they are different claims and only the first is being made.
+3. It cannot bias the **search's ranking**, because it multiplies both arms at each horizon
+   identically, so it compresses every margin rather than reordering programmes. Its only effect on
+   the gate is to make a long horizon harder to pass, which is conservative.
+
+**NAMED, NOT DONE** (the line is on hold; this is the finding, not the fix): the prize should be
+reported on **disease-specific** survival, with the competing-risk figure beside it as a stated
+consequence and never multiplied into it. Concretely, `survival_curve` would return the net both
+ways and the gate would read the disease-specific one, with `other` reported rather than applied.
+Nothing in the closure count, the toxicity budget or the mortality ledger changes; only what the
+curve calls the prize. Until that is wired in, read every long-horizon net on this line as
+**compressed by roughly the competing-risk share at that horizon** — about half at ten years.
