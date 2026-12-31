@@ -15,9 +15,11 @@ Wes, 2026-12-31: *"to me they should be the same thing, because if a therapy doe
 therapy that didnt work right?"* Stated in code in `hsa_what_closed_means`.
 
 **Current count under this definition:** zero cells closed unconditionally. Of 143 previously marked
-closed, 83 are closed in 0.568 of dogs (0.775 on the pessimistic persistence reading), 40 rest on two
-drugs that are in the programme and of which one already has a derived depth, and 20 are closed in the
-old matrix by an agent the programme no longer contains.
+closed, **130** are carried by a clone the cells-to-zero simulation takes to zero and are closed in
+**0.57 of dogs** (0.78 on the pessimistic persistence reading), and **13 are open, not deep enough**:
+the ten cells of the fast-clone route and the brain cell of three antigen-loss routes, whose only live
+closers are two brain chemotherapy drugs that cannot outpace growth anywhere in their range. Run
+`hsa_closed_means_zero.recount_against_extinction()`; earlier 83/60 and 40/20 splits are superseded.
 
 ---
 
@@ -5527,3 +5529,25 @@ kinase pair was credited with, on a measured basis. Its readout is borderline an
 proliferation IC50 is not an LC50, but the apoptosis evidence in the same cells is a cytotoxicity
 readout. Six earlier candidates that fell out are listed with their reasons, and a test fails if the
 forward list empties or a candidate is dropped without one.
+
+
+### Two corrections to the per-agent section above, and the recount that stands (2026-12-31)
+
+**Lomustine's depth was not settled on this line.** The commit cited above, `99cb75a`, is on the
+histiocyte line and its two-route derivation is in another tumour. It surfaced because the history
+search spanned every line's branch and the branch was not checked. On this branch lomustine has no
+kill figure. Done properly it is a transfer with a direction: the other tumour is the drug's best
+canine indication, and in this tumour the one series that added it to an anthracycline reached a
+median of 158 days, inside what doxorubicin reaches alone (according to PubMed, Moore 2017,
+[DOI](https://doi.org/10.2460/javma.251.5.559)). So 0.0445/day is a **ceiling**, the prior is
+U(0, 0.0445), and the whole prior is at most **0.49 of this line's growth rate** against a clearing
+threshold of 1.403. Temozolomide carries the same ceiling as a labelled class assumption. Neither can
+take a population to zero alone anywhere in its range. A test now fails if an agent is called settled
+by a commit that is not an ancestor of this branch.
+
+**Routes 6 and 15 do keep a closer.** Striking losartan leaves the checkpoint antibody on route 6 and
+the checkpoint antibody and targeted toxin on route 15, all in the cells-to-zero simulation.
+
+**The recount, from the matrix with declared sets:** 130 cells graded at 0.57 of dogs (0.78), 13 open
+and not deep enough (route 12b at ten sites; routes 4, 8 and 14 at the brain). The forward PI3K/mTOR
+candidate is aimed at exactly those cells.

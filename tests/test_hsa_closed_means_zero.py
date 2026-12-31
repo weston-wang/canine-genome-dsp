@@ -4,22 +4,30 @@ from canine_dsp import hsa_closed_means_zero as Z
 def test_no_cell_is_closed_unconditionally_under_the_new_definition():
     r = Z.recount_against_extinction(n=3_000)
     assert r["cells_closed_in_EVERY_dog"] == 0
-    assert r["what_the_gradeable_ones_become"][
+    assert r["what_the_graded_ones_become"][
         "closed_under_the_new_definition_in_this_share_of_dogs"] < 1.0
 
 
 def test_the_two_counts_add_up_to_the_old_closed_count():
     """A count is a claim: re-derive it rather than carry it."""
     r = Z.recount_against_extinction(n=3_000)
-    assert (r["cells_that_CAN_be_graded_against_extinction"]
-            + r["cells_that_CANNOT_be_graded_at_all"]) == r["the_old_count"]["CLOSED"]
+    assert (r["cells_graded_against_extinction"]
+            + r["cells_OPEN_not_deep_enough"]) == r["the_old_count"]["CLOSED"]
 
 
-def test_the_ungradeable_cells_name_the_closers_with_no_depth():
+def test_the_open_cells_are_the_ones_resting_on_the_alkylators():
     r = Z.recount_against_extinction(n=3_000)
-    named = {a for row in r["detail"]["ungradeable"]
-             for a in row["closers_with_no_depth_anywhere"]}
-    assert {"lomustine", "temozolomide", "losartan"} <= named
+    routes = {row[0] for row in r["detail"]["OPEN_not_deep_enough"]}
+    assert routes == {"12b", "4", "8", "14"}
+    for route, site, alk in r["detail"]["OPEN_not_deep_enough"]:
+        assert set(alk) <= Z.BELOW_GROWTH_ACROSS_THE_WHOLE_PRIOR and alk
+        if route != "12b":
+            assert site == Z.CNS
+
+
+def test_a_dropped_agent_is_never_counted_as_a_closer():
+    assert {"losartan", "MEK_plus_TORC1_2"} <= Z.DROPPED_FROM_THE_PROGRAMME
+    assert not (Z.DROPPED_FROM_THE_PROGRAMME & Z.AGENTS_WHOSE_KILL_IS_IN_THE_EXTINCTION_MODEL)
 
 
 def test_the_bone_row_is_a_mitigation_and_not_a_closure():

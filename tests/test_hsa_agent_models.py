@@ -4,11 +4,26 @@ from canine_dsp import hsa_agent_models as M
 from canine_dsp import hsa_what_closed_means as W
 
 
-def test_lomustine_is_recorded_as_settled_and_my_claim_as_wrong():
+def test_lomustine_is_not_called_settled_on_another_line_s_commit():
+    """The first version cited commit 99cb75a, which is on the histiocyte line, in another tumour."""
     a = M.AGENT_EVIDENCE["lomustine"]
-    assert a["status"] == M.SETTLED
-    assert a["so_my_claim_that_it_had_no_depth_was_WRONG"] is True
-    assert "99cb75a" in a["settled_by"]
+    assert a["status"] == M.GENUINELY_OPEN
+    assert "ANOTHER TUMOUR" in a["A_CORRECTION_TO_THIS_MODULE_S_FIRST_VERSION"]
+    assert "CEILING" in a["the_transfer_done_properly"]["what_differs_and_which_way_it_pushes"]
+
+
+def test_a_settling_commit_must_be_on_THIS_branch():
+    """Made unaskable: `git log --all` spans every line, so a cited commit is checked for ancestry."""
+    import re
+    import subprocess
+    for name, row in M.AGENT_EVIDENCE.items():
+        for sha in re.findall(r"commit ([0-9a-f]{7})", row.get("settled_by", "")):
+            ok = subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"],
+                                capture_output=True).returncode
+            if ok not in (0, 1):
+                pytest.skip("not a git checkout with history")
+            assert ok == 0, (f"{name} is called settled by commit {sha}, which is not on this "
+                             "branch; another line's commit is another disease's evidence")
 
 
 def test_every_agent_row_names_the_commit_or_states_the_question_is_real():
@@ -18,10 +33,12 @@ def test_every_agent_row_names_the_commit_or_states_the_question_is_real():
             assert "settled_by" in row, f"{name} claims settled without naming the commit"
 
 
-def test_only_one_derivation_is_actually_outstanding():
-    d = M.the_sixty_cells_broken_down()
-    assert "ONE agent, temozolomide" in d["the_correction_to_my_own_report"]
-    assert d["routes_6_and_15__losartan"]["the_agent_IS_in_the_live_programme"] is False
+def test_both_alkylators_carry_a_prior_with_a_ceiling_below_growth():
+    lom = M.AGENT_EVIDENCE["lomustine"]["the_transfer_done_properly"]
+    tem = M.AGENT_EVIDENCE["temozolomide"]
+    assert "U(0, 0.0445)" in lom["the_prior"] and "U(0, 0.0445)" in tem["the_prior_now_stated"]
+    assert 0.0445 / 0.0912 < 1.0          # the ceiling is below growth at the median bar
+    assert "CLASS ASSUMPTION" in tem["the_prior_now_stated"]
 
 
 def test_the_forward_list_is_not_empty_and_every_drop_has_a_reason():

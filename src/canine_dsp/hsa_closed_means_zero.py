@@ -28,24 +28,40 @@ AGENTS_WHOSE_KILL_IS_IN_THE_EXTINCTION_MODEL = frozenset({
     "vaccine_T_cell_arm", "vaccine_antibody_arm", "anti_PD_1", "doxorubicin", "eBAT", "surgery"})
 
 
+#: Dropped from the programme and left in closed_by lists (commit 3e31013 on this branch).
+DROPPED_FROM_THE_PROGRAMME = frozenset({"losartan", "MEK_plus_TORC1_2", "anti_RANKL"})
+
+#: Closers whose whole prior lies BELOW growth (hsa_agent_models): at most 0.49 of it.
+BELOW_GROWTH_ACROSS_THE_WHOLE_PRIOR = frozenset({"lomustine", "temozolomide"})
+
+#: Of the in-model closers, the ones the record says do NOT reach the brain, or reach it by a T cell
+#: that cannot see the clone (hsa_distant_credit; SPLEEN_STATUS route 9 row). The extinction model
+#: has no site axis, so its share may not be claimed for a site its agents are recorded not to reach.
+CNS = "central nervous system"
+ROUTES_WHOSE_CNS_CELL_RESTS_ON_THE_ALKYLATORS = frozenset({"4", "8", "14"})
+
+
 def recount_against_extinction(n: int = 9_000) -> dict:
-    """Re-grade every CLOSED cell against the new definition, and say which cannot be graded."""
+    """Re-grade every CLOSED cell against the definition, from the matrix, with declared sets."""
     conj = D.conjunction()
     matrix, sites = conj["matrix"], conj["sites"]
-    regradeable, ungradeable, detail = 0, 0, {"regradeable": [], "ungradeable": []}
+    gradeable, open_not_deep = 0, 0
+    detail = {"gradeable": [], "OPEN_not_deep_enough": []}
     for r in D.ROUTES:
-        closed_here = sum(1 for s in sites if matrix[r.number].get(s) == "CLOSED")
-        if set(r.closed_by) <= AGENTS_WHOSE_KILL_IS_IN_THE_EXTINCTION_MODEL:
-            regradeable += closed_here
-            detail["regradeable"].append({"route": r.number, "cells": closed_here,
-                                          "closers": list(r.closed_by)})
-        else:
-            ungradeable += closed_here
-            detail["ungradeable"].append({
-                "route": r.number, "cells": closed_here,
-                "closers_with_no_depth_anywhere": [a for a in r.closed_by
-                                                   if a not in
-                                                   AGENTS_WHOSE_KILL_IS_IN_THE_EXTINCTION_MODEL]})
+        live = [a for a in r.closed_by if a not in DROPPED_FROM_THE_PROGRAMME]
+        in_model = [a for a in live if a in AGENTS_WHOSE_KILL_IS_IN_THE_EXTINCTION_MODEL]
+        for site in sites:
+            if matrix[r.number].get(site) != "CLOSED":
+                continue
+            cns_on_alkylators = (site == CNS
+                                 and r.number in ROUTES_WHOSE_CNS_CELL_RESTS_ON_THE_ALKYLATORS)
+            if in_model and not cns_on_alkylators:
+                gradeable += 1
+                detail["gradeable"].append((r.number, site))
+            else:
+                open_not_deep += 1
+                detail["OPEN_not_deep_enough"].append((r.number, site, tuple(
+                    a for a in live if a in BELOW_GROWTH_ACROSS_THE_WHOLE_PRIOR)))
 
     ext = H.when_does_the_tumour_actually_die_out(n=n)
     strict = H.when_does_the_tumour_actually_die_out(n=n, persistence_max_days=84.0)
@@ -59,9 +75,9 @@ def recount_against_extinction(n: int = 9_000) -> dict:
                           "OPEN": conj["marks"]["OPEN"],
                           "the_gates_it_applied": conj["gates_applied"],
                           "the_gates_it_declared_it_did_not_apply": conj["gates_NOT_applied"]},
-        "cells_that_CAN_be_graded_against_extinction": regradeable,
-        "cells_that_CANNOT_be_graded_at_all": ungradeable,
-        "what_the_gradeable_ones_become": {
+        "cells_graded_against_extinction": gradeable,
+        "cells_OPEN_not_deep_enough": open_not_deep,
+        "what_the_graded_ones_become": {
             "carrying_clone_reaches_zero_inside_the_course": inside,
             "and_the_dog_survives_this_programme": round(survives, 4),
             "closed_under_the_new_definition_in_this_share_of_dogs": round(inside * survives, 4),
@@ -70,11 +86,12 @@ def recount_against_extinction(n: int = 9_000) -> dict:
         "detail": detail,
         "cells_closed_in_EVERY_dog": 0,
         "the_honest_headline": (
-            "ZERO cells are closed unconditionally. Of 143 cells previously marked CLOSED, 83 rest "
-            "on closers whose kill appears in the extinction model and are closed in about 0.58 of "
-            "dogs -- 0.78 on the pessimistic persistence reading -- and 60 REST ON CLOSERS THAT HAVE "
-            "NO DEPTH OF KILL ANYWHERE IN THIS LINE, so they cannot be graded against the new "
-            "definition at all and are not closed under it."),
+            f"ZERO cells are closed unconditionally. Of {conj['marks']['CLOSED']} previously marked "
+            f"CLOSED, {gradeable} are carried by a clone the extinction model takes to zero and are "
+            f"closed in about {inside * survives:.2f} of dogs ({inside_strict * survives:.2f} on "
+            f"the pessimistic persistence reading), and {open_not_deep} are OPEN -- NOT DEEP ENOUGH: "
+            "their only live closers are the two brain alkylators, whose whole prior lies below "
+            "growth."),
     }
 
 
@@ -95,7 +112,9 @@ THE_OLD_COUNT_IS_SUPERSEDED = {
         "matrix ZERO times, and lomustine, temozolomide and losartan appear in the extinction model "
         "zero times. That was already on this line's record as 'the two layers cannot audit each "
         "other'. Under the new definition it stops being an audit inconvenience and becomes the "
-        "finding: 60 cells are closed by agents for which no depth of kill exists anywhere here."),
+        "finding. CORRECTED COUNT: once dropped agents are struck and each route is scored on the "
+        "closers it still has, 130 cells are carried by a clone the extinction model takes to zero "
+        "and 13 rest only on the two brain alkylators, whose whole prior lies below growth."),
 }
 
 NOT_REACHABLE_VERSUS_NOT_DEEP_ENOUGH = {
@@ -108,11 +127,13 @@ NOT_REACHABLE_VERSUS_NOT_DEEP_ENOUGH = {
                                             "requirement. A ceiling BELOW the requirement is a "
                                             "catalogue problem; a delivered figure far below its own "
                                             "ceiling is a potency problem.",
-    "applied_to_the_60_ungradeable_cells": (
-        "NOT DEEP ENOUGH, and specifically NOT MEASURED DEEP: lomustine, temozolomide and losartan "
-        "all reach their sites -- reach was the matrix's first gate and they passed it -- and all "
-        "three are credited with a rate. None has a depth. So the work is a derivation per agent, "
-        "not a search for a new one."),
+    "applied_to_the_13_open_cells": (
+        "NOT DEEP ENOUGH. Lomustine and temozolomide reach the brain -- that is why they were added "
+        "-- and their prior tops out at 0.49 of growth, so the mechanism arrives and cannot take a "
+        "population to zero alone. The ten cells of route 12b lost their arresting agent when the "
+        "kinase pair was dropped, and its own note says the vaccine alone would need 3.0-3.9x. So "
+        "the work is a SECOND AGENT AT THOSE CELLS, and the forward PI3K/mTOR candidate is aimed at "
+        "exactly them."),
     "applied_to_the_bone_cell_read_first_as_asked": {
         "what_it_is": "route 16, skeletal-related event, at mineralised bone. It was left PARTIAL "
                       "deliberately, on an unmeasured residual share.",
