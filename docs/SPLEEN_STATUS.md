@@ -1898,3 +1898,144 @@ shows under continuous dosing. The anchor was **not** raised on that basis, beca
 bromodomain readers and the closing agent is a demethylase inhibitor, and raising a load on a
 cross-subclass transfer would mirror the error being corrected. It is recorded as a direction, which
 means the dose fraction the optimizer returns is a ceiling rather than an estimate.
+
+## C3, C4 and C8 run to the ground (2026-12-31)
+
+Wes, twice: "the 8 conditions need to be run to the ground, if any of them fail go look for
+another way to close it", then "I thought I told you to run those 8 conditions to the ground."
+Module `hsa_conditions`, 9 tests. The three worked are the ones `hsa_routes.ledger()` left
+without an answer. `ledger()["with_no_answer_at_all"]` is now `[]`.
+
+### C4 is real and is not where C3 fails, and the refutation was already in the repo
+
+The previous pass recorded C3's gap as "the dose the budget allows, not the mechanism", and
+pointed at the toxicity axis. That was wrong. At the chance-constrained dose that same pass
+derived -- 18% of the maximum tolerated dose -- the worse clone's margin is **+0.85** in units
+of the growth rate, at the corner's own median activator effect. Across the whole feasible
+range the margin runs +0.70 at 10% of the dose to +2.28 at full dose and **never crosses zero**.
+There is no dose at which the worse clone starts growing, so there was no closure for a bigger
+dose to buy. `hsa_optimize` contained this and it was not read off it.
+
+### What is binding, scored properly
+
+Separating failing draws from passing ones, each input standardised against the width of its
+own prior (a raw difference of means ranks the inputs by prior width instead, and on that
+statistic the probit slope comes first purely because its prior is 1.5 wide against the
+activator's 1.0):
+
+| input | mean, failures | mean, passes | standardised |
+|---|---|---|---|
+| activator effect | 0.08 | 0.50 | **1.45** |
+| probit slope of the dose-response | 0.68 | 1.26 | 1.34 |
+| class event rate at the maximum tolerated dose | 0.42 | 0.25 | −1.20 |
+| second agent's kill is additive, not redundant | 0.21 | 0.50 | 1.03 |
+| closing agent's own potency | 1.50 | 1.75 | 0.57 |
+
+Two of those are exposure quantities, so the claim is stated precisely rather than sweepingly:
+the slope and the class rate fix how much dose the budget allows and they discriminate
+strongly, but the lever on them was tested directly and does nothing. Dose enters the budget
+logarithmically and the margin almost linearly, so a shallow slope costs several halvings of
+dose and no affordable amount of extra budget buys a halving back. Those inputs matter and are
+not fixable by the thing that would fix a dose problem. What remains is C2, already the
+decisive condition, plus additivity, already known to be load-bearing on this line.
+
+### The two levers on the marrow budget: both real, both nearly worthless here
+
+1. **Intermittent schedule, 14 on / 7 off.** This is the schedule the class is actually given
+   on: OTX015's recommended phase-I dose was reachable only intermittently, with 2 of 4
+   dose-limiting at 80 mg continuous and 5 of 6 at 40 mg twice daily (Amorim 2016, PMID
+   27063978), and platelets recovered rapidly on discontinuation in the second BET study
+   (Ameratunga 2020, PMID 32989226). The thrombocytopenia is a mechanism-based block on
+   megakaryocyte differentiation rather than cumulative injury, so the gap is a real
+   biological reset. Allowed dose 0.436 → 0.476.
+2. **Thrombopoietin-receptor agonist.** Romiplostim subcutaneously in five dogs with severe
+   refractory immune thrombocytopenia, 3-5 µg/kg weekly: well tolerated, platelets up in all
+   five, four in remission with no relapse over 3-10 months (Kohn 2016, PMID 27283401).
+   **Rule 15 direction, against it:** in immune thrombocytopenia the marrow is capable and
+   platelets are destroyed peripherally, so agonising the receptor recruits a production line
+   that works. A chromatin-directed inhibitor suppresses the production programme itself at a
+   step *downstream* of that receptor, and an agonist above a block does not relieve the block.
+   The canine measurement is a **ceiling**, not a floor. The cruder substitute is worse than
+   unhelpful: allogeneic blood products **shortened** the disease-free interval in 104 dogs
+   with this tumour, 76 against 120 days, p = 0.04 (Ciepluch 2018, PMID 30242852), which an
+   agonist driving the dog's own production does not share.
+
+Priced against the verdict: budget 0.40 and 0.45 move closure by 0.2 and 0.3 of a point;
+intermittent dosing by 0.2 if the effect persists through the gap and **−0.5 if the kill is
+strictly dose × time**, which is recorded rather than dropped. Both together, 0.4 of a point,
+with the dose moving 0.44 → 0.52.
+
+**A shadow price is a price on the objective, not on the verdict.** Organ protection was called
+the highest-value unworked item on the strength of the 0.88 marrow price. The price is real and
+the item is nearly worthless, because the margin it buys is margin the verdict does not need.
+Worth carrying to the other two lines.
+
+Taken on its own merits, intermittent dosing is still the recommendation: it is free, it is
+what the class is dosed on in people, and it costs nothing if the effect persists.
+
+### C8, heart sac: closed on the mechanical axis; the drug axis is a measured negative
+
+The haemostatic axis was **tested against this exact compartment and presentation and failed**.
+67 dogs with echocardiographically identified right atrial masses and pericardial effusion: 16
+on Yunnan Baiyao alone, 8 on it with epsilon aminocaproic acid, 43 pericardiocentesis alone.
+Median time to recurrence of clinical signs 12 days against 14.5, median survival 18 against
+16, neither significant, no attributable side effects (Murphy 2017, PMID 27669112). Under rule
+14 the measurable proxy for "bleeding at the heart sac is controlled" is "time to recurrence of
+pericardial effusion", and that proxy has been assayed against a control arm. A negative in the
+right compartment is evidence about the axis, not a missing number. The in-vitro result does
+not rescue it: Yunnan Baiyao does kill canine cells of this tumour by caspase-mediated
+apoptosis, IC50 276-370 µg/mL across three lines (Wirth 2016, PMID 24976212), but there is no
+canine pharmacokinetic study to say that concentration is reachable and the in-vivo test in the
+right compartment was negative. A separate retrospective model did find it associated with a
+*longer* disease-free interval (p = 0.01, Ciepluch 2018), a different endpoint in an
+uncontrolled model, which does not contradict the controlled negative on bleeding.
+
+**What closes it is the operation.** Pericardectomy with resection of the mass: 23 dogs, 20 of
+23 discharged, complications in 12 described as mostly minor, median survival 175 days with
+adjuvant chemotherapy against 42 without (Weisse 2005, PMID 15742699). It closes where a drug
+does not because the failure mode is *mechanical* -- fluid in a closed sac compresses the heart
+-- and removing the sac removes the compartment the compression happens in. A drug has to
+suppress a rate; the operation deletes the geometry the rate acts on.
+
+**The charge, and the generalisation the delivery pass was one step short of.** 3 of 23 not
+discharged is a 13% peri-operative mortality, *larger* than the per-session figure that
+disqualified chemoembolization. It is affordable only because it is charged **once**. The
+whole-course budget distinguishes a hazard paid per session from a hazard paid once, and a
+one-time procedure that deletes a compartment can be worth a number that the same figure
+repeated would never justify. Second catch kept on the record: the one published primary
+pericardial case survived 18 days after subtotal pericardectomy with pulmonary spread suspected
+at day 12 (DeSandre-Robinson 2018, PMID 30039997) -- local control of the sac does nothing
+about the systemic disease.
+
+### C8, brain: open, for a geometric reason and not a missing measurement
+
+The move that closes the heart sac is the deletion of a compartment, and there is no
+compartment to delete in the brain. The disease's own geometry forbids focal control:
+metastatic disease of this tumour in the canine central nervous system is characterised as
+highly malignant and **invariably multifocal** (Marr 2021, PMID 33302811), so resection,
+radiosurgery and any other focal measure address one lesion in a disease that does not present
+as one lesion. Nothing about the brain makes a systemic antifibrinolytic work better there than
+it did at the pericardium; the barrier makes it worse. What the leg actually rests on is
+prevention: the matched primary-to-metastasis series shows brain lesions retain the primary's
+miRNA-10b overexpression while adjacent and control brain tissue have it at essentially
+undetectable levels (Sabattini 2024, PMID 38112225), so the lesion is seeded from the primary.
+Stated that way the leg is not a separate open route; it is a restatement of whether the
+systemic programme suppresses seeding, which is already scored. It would become a focal problem
+only if canine brain involvement were shown to be solitary at presentation in a meaningful
+fraction of dogs, and the pathology says the opposite.
+
+### Where the eight conditions stand now
+
+MET 3 (C1, C5, C7), NOT MET 3 (C2, C4, C6), PARTIAL 2 (C3, C8). C4 moved from UNKNOWN to NOT
+MET because the BET trials named its limiting organ -- the count got worse while the condition
+got less important, which is the right direction for a ledger to move. Nothing is left with no
+answer at all. **The headline is unchanged**: corner 0.675, whole space 0.946, and the decisive
+condition is still C2, the activator's own effect size.
+
+Axes searched: drug class and mechanism (haemostatic and antifibrinolytic agents, herbal
+haemostatics, thrombopoietin-receptor agonists, allogeneic blood products); dose and schedule
+(continuous against 14-on/7-off, kill scored both as dose × time and as persisting); non-drug
+local control (pericardiocentesis, subtotal and total pericardectomy, resection); delivery not
+re-searched, settled earlier on measured grounds; engineered constructs not applicable as
+posed. Languages: English, Chinese (the herbal haemostatic is a Chinese preparation, its canine
+work published in English), German (the romiplostim work is from Berlin, published in English).

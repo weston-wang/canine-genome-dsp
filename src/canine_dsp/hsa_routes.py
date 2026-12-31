@@ -272,12 +272,17 @@ CONDITIONS = (
      "corner' was."),
     ("C3  if C2 fails, a second agent independent of the activator carries the kill",
      "PARTIAL", "the epigenetic inhibitor plus the radioligand clear about four fifths of "
-     "the region where C2 fails. The remainder is where the budget holds the inhibitor to the "
-     "low end of its dose range."),
+     "the region where C2 fails. CORRECTED, see hsa_conditions: the remainder is NOT where the "
+     "budget holds the inhibitor to a low dose. The margin is positive at every dose the "
+     "budget allows. The remainder is where the activator contributes nothing, which is C2 "
+     "again, and where the second agent is redundant rather than additive."),
     ("C4  the epigenetic inhibitor's limiting organ is not one already loaded",
-     "UNKNOWN", "it has never been dosed in any species; the load is a class assumption at "
-     "the maximum tolerated dose, labelled as such. This is the weakest input in the "
-     "programme and it is what caps C3."),
+     "NOT MET", "ANSWERED on the inhibitor pass and the answer is no: the BET first-in-human "
+     "studies make platelets the limiting toxicity, and marrow is already loaded. It no longer "
+     "caps C3, because the dose is not what C3 turns on. Two real levers were priced "
+     "(intermittent dosing, a thrombopoietin-receptor agonist with measured canine effect) and "
+     "together they move closure by under half a point: binding on the objective, slack on the "
+     "verdict."),
     ("C5  the activator's effect size and the activator's schedule come from the same trial arm",
      "MET", "TESTED AND CORRECTED, see SEQUENCE_TEST. The effect size in use is from Vail "
      "1995, which gave the agent CONCURRENTLY with chemotherapy in this tumour and still "
@@ -295,8 +300,13 @@ CONDITIONS = (
      "permanent effect would make the plan look better, not worse, so the cap is the "
      "conservative choice."),
     ("C8  bleeding at the heart and in the brain is controlled",
-     "PARTIAL", "the two PARTIALLY CLOSED cells. Carried from the earlier audit and "
-     "not affected by anything on this pass."),
+     "PARTIAL", "WORKED, see hsa_conditions. The heart sac CLOSES mechanically: pericardectomy "
+     "with resection, 20 of 23 dogs discharged, charged once at 13% rather than per session; "
+     "and the drug axis is a measured negative in this exact compartment (no difference in "
+     "time to recurrence or survival against pericardiocentesis alone, 67 dogs). The brain leg "
+     "stays open for a geometric reason: the disease is invariably multifocal there, so no "
+     "focal measure applies, and the condition reduces to whether the systemic programme "
+     "suppresses seeding."),
 )
 
 
@@ -368,9 +378,16 @@ CONDITION_LEDGER = (
         "evidence": "the epigenetic inhibitor at the dose the budget allows, with the targeted "
                     "radioligand. Corner cleared 0.675 alone, 0.780 with the radioligand.",
         "status": "PARTIAL",
-        "if_it_fails": "nothing found. The gap is the dose the budget allows, not the mechanism: "
-                       "the agent at full dose would clear 0.962 of the corner. So the way to "
-                       "close it is the toxicity axis, not another drug -- see C4.",
+        "if_it_fails": "CORRECTED ON A LATER PASS (hsa_conditions). This entry said the gap was "
+                       "the dose the budget allows rather than the mechanism, and pointed at "
+                       "the toxicity axis. The model's own margins refute it: at the "
+                       "chance-constrained dose of 0.184 of the maximum tolerated dose the "
+                       "worse clone's margin is +0.85 in units of growth, and it never crosses "
+                       "zero anywhere in the feasible dose range. Separating failing draws from "
+                       "passing ones, what distinguishes them is the activator's effect (0.08 "
+                       "against 0.50) and the second agent's independence (0.21 against 0.50). "
+                       "Neither is an exposure, so neither is closed by dose, schedule, "
+                       "delivery or organ protection.",
     },
     {
         "id": "C4",
@@ -381,13 +398,20 @@ CONDITION_LEDGER = (
                     "their maximum tolerated dose and in both the limiting toxicity was "
                     "platelets (PMIDs 27063978 and 32989226). Marrow is already at 0.203 once "
                     "the radioligand is added.",
-        "status": "NAMED BUT UNFAVOURABLE",
+        "status": "NOT MET, AND NOT BINDING",
         "if_it_fails": "drop the radioligand and give the inhibitor the whole marrow budget, "
-                       "which is corner 0.675 rather than 0.780. That is now the conservative "
-                       "headline. The alternative way to close it is organ protection or "
-                       "rescue, which is the highest-value unworked item and could not be "
-                       "scored until the organ had a name. It now has a likely one, so this is "
-                       "the first time that lever is even addressable.",
+                       "which is corner 0.675 rather than 0.780. SCORED ON A LATER PASS "
+                       "(hsa_conditions): organ protection was called the highest-value "
+                       "unworked item on the strength of the 0.88 shadow price, and that was a "
+                       "misreading. A shadow price is a price on the OBJECTIVE, not on the "
+                       "VERDICT. Freeing the marrow budget from 0.33 to 0.45 raises the allowed "
+                       "dose from 0.44 to 0.50 of the maximum tolerated dose and moves closure "
+                       "by about 0.3 of a point. Both levers are real -- an intermittent "
+                       "schedule is what the class is dosed on in people, and a "
+                       "thrombopoietin-receptor agonist raised platelets in all five dogs it "
+                       "was given to -- and both are nearly worthless here. The agonist also "
+                       "carries a rule-15 direction AGAINST it: it acts upstream of the step "
+                       "this class blocks.",
     },
     {
         "id": "C5",
@@ -428,8 +452,23 @@ CONDITION_LEDGER = (
         "asserts": "bleeding at the heart sac and in the brain is controlled.",
         "evidence": "the two partially closed cells in the route matrix. Cancer control closes "
                     "at both sites; the bleeding does not.",
-        "status": "PARTIAL",
-        "if_it_fails": "A CANDIDATE WAS FOUND ON THIS PASS, which is new. Lipophilic statins "
+        "status": "PARTIAL: HEART SAC CLOSED, BRAIN OPEN",
+        "if_it_fails": "RUN TO THE GROUND ON A LATER PASS (hsa_conditions.C8_HEART_SAC and "
+                       "C8_BRAIN). The heart sac closes on the MECHANICAL axis, not the drug "
+                       "axis: pericardectomy with resection of the mass, 20 of 23 dogs "
+                       "discharged and median survival 175 days with adjuvant chemotherapy "
+                       "(Weisse 2005, PMID 15742699), charged ONCE at 13% rather than per "
+                       "session, which is why a figure larger than the one that disqualified "
+                       "chemoembolization is affordable here. The drug axis is a measured "
+                       "NEGATIVE in this exact compartment and presentation: 67 dogs, no "
+                       "difference in time to recurrence or survival (Murphy 2017, PMID "
+                       "27669112). The brain leg does not close and the reason is geometric "
+                       "rather than a missing number: CNS involvement in this tumour is "
+                       "invariably multifocal (Marr 2021, PMID 33302811), so no focal measure "
+                       "applies, and the brain lesions carry the primary's own marker "
+                       "(Sabattini 2024, PMID 38112225), so the leg reduces to whether the "
+                       "systemic programme suppresses seeding. Also on the earlier pass: "
+                       "lipophilic statins "
                        "reduced tissue factor at both messenger RNA and protein level in cells "
                        "from this tumour, and the target enzyme is present in tumour tissue and "
                        "absent in normal vein and spleen (Kobayashi 2024, PMID 39319370). "

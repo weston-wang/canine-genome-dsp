@@ -44,7 +44,10 @@ def test_every_condition_has_evidence_and_an_answer_if_it_fails():
         assert c["asserts"] and c["evidence"] and c["status"] and c["if_it_fails"]
     led = r.ledger()
     assert led["by_status"]["MET"] == ["C1", "C5", "C7"]
-    assert led["with_no_answer_at_all"] == ["C3"]
+    # C3 was the only condition with nothing in the "what closes it if it fails" column.
+    # The later pass (hsa_conditions) answered it -- by showing the recorded reason was wrong
+    # rather than by finding an agent -- so the list is now empty and must stay empty.
+    assert led["with_no_answer_at_all"] == []
 
 
 def test_the_bleeding_condition_gained_a_candidate_from_the_inhibitor_pass():

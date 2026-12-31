@@ -1,0 +1,91 @@
+"""C3, C4 and C8 run to the ground."""
+
+import numpy as np
+
+from canine_dsp import hsa_conditions as c
+from canine_dsp import hsa_routes as r
+
+
+def test_the_margin_never_crosses_zero_in_the_feasible_dose_range():
+    """This is the whole C3/C4 correction: the dose was never the binding thing."""
+    d = c.dose_is_not_the_binding_constraint()
+    margins = d["worst_clone_margin_by_dose_fraction"]
+    assert all(m > 0 for m in margins.values()), margins
+    assert d["margin_there"] > 0.8
+    # and it is monotone in dose, so there is no interior dose that does better
+    xs = sorted(margins)
+    assert [margins[x] for x in xs] == sorted(margins[x] for x in xs)
+
+
+def test_what_separates_a_failing_draw_is_the_activator_not_the_dose():
+    s = c.sweep()
+    d = s["what_separates_a_failure_from_a_pass"]
+    # Ranked on STANDARDISED separation, because the priors have different widths and a raw
+    # difference of means ranks them by prior width instead. On the raw statistic the probit
+    # slope comes first purely because its prior is 1.5 wide against the activator's 1.0.
+    gap = {k: abs(v["standardised_separation"]) for k, v in d.items()}
+    assert max(gap, key=gap.get) == "activator_effect"
+    assert gap["activator_effect"] > 1.0
+    # the closing agent's own potency is well behind the activator and behind additivity
+    assert gap["closing_agent_kill"] < gap["activator_effect"]
+    assert gap["closing_agent_kill"] < gap["radioligand_independence"]
+
+
+def test_both_levers_are_real_and_neither_closes_anything():
+    w = c.what_the_levers_buy()
+    base = w["as_recorded_continuous_budget_0_33"]
+    for k in ("platelet_support_frees_budget_to_0_40",
+              "platelet_support_frees_budget_to_0_45",
+              "intermittent_effect_persists_through_the_gap",
+              "both_together"):
+        assert w[k] >= base            # each is a gain
+        assert w[k] - base < 0.005     # and each gain is under half a point
+    # scored honestly in the direction that hurts: if the kill does not survive the gap,
+    # intermittent dosing is a net LOSS, and that is recorded rather than dropped
+    assert w["intermittent_kill_strictly_dose_x_time"] < base
+
+
+def test_a_bigger_budget_raises_the_dose_it_is_supposed_to_raise():
+    """Guards the lever itself, so a null result cannot be an artefact of a dead parameter."""
+    lo = c.sweep(budget=0.33)["median_allowed_dose_fraction"]
+    hi = c.sweep(budget=0.45)["median_allowed_dose_fraction"]
+    assert hi > lo
+    assert c.sweep(duty=2 / 3)["median_allowed_dose_fraction"] > lo
+
+
+def test_the_platelet_agonist_carries_a_direction_against_it():
+    agonist = [l for l in c.LEVERS_ON_THE_MARROW_BUDGET if "thrombopoietin" in l["lever"]][0]
+    assert "CEILING" in agonist["rule_15_direction"]
+    assert "upstream" in agonist["rule_15_direction"] or "DOWNSTREAM" in agonist["rule_15_direction"]
+    # the cruder substitute is excluded on measured grounds in this disease, not on a hunch
+    assert "0.04" in agonist["the_cruder_version_carries_a_measured_penalty"]
+
+
+def test_c8_heart_closes_mechanically_and_the_drug_axis_is_a_measured_negative():
+    h = c.C8_HEART_SAC
+    assert h["grade"].startswith("CLOSED")
+    neg = h["the_drug_axis_is_a_measured_negative_in_this_exact_compartment"]
+    assert "67 dogs" in neg["finding"]
+    assert "proxy" in neg["why_this_counts_as_closing_the_search_rather_than_leaving_it_open"]
+    # the one-time vs per-session distinction is the point, so it has to be stated
+    assert "ONCE" in h["what_does_close_it"]["the_toxicity_charge_and_how_it_differs"]
+
+
+def test_c8_brain_stays_open_for_a_reason_and_not_for_a_missing_measurement():
+    b = c.C8_BRAIN
+    assert b["grade"].startswith("OPEN")
+    assert "MULTIFOCAL" in b["why_the_mechanical_answer_does_not_transfer"]
+    # an open leg must not be reported as "nobody has measured it"
+    assert "unmeasured" not in str(b).lower()
+
+
+def test_the_routes_ledger_was_updated_and_no_condition_is_left_unanswered():
+    assert r.ledger()["with_no_answer_at_all"] == []
+    by = r.verdict()["conditions_by_grade"]
+    assert by["NOT MET"] == 3 and "UNKNOWN" not in by
+
+
+def test_every_condition_reworked_here_records_what_changed():
+    for k, v in c.conditions_after_this_pass().items():
+        assert v["was"] and v["now"] and v["change"] and v["closing_path"]
+        assert v["was"] != v["now"], k

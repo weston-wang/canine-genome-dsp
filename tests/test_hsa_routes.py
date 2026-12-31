@@ -66,7 +66,10 @@ def test_delaying_the_activator_was_run_and_costs_clearing():
 def test_the_verdict_is_routes_and_conditions_not_a_percentage():
     v = r.verdict()
     assert v["conditions_total"] == 8
-    assert v["conditions_by_grade"]["NOT MET"] == 2
+    # C4 moved from UNKNOWN to NOT MET once the BET trials named its limiting organ, so the
+    # count went 2 -> 3 while the condition itself became LESS important (hsa_conditions).
+    assert v["conditions_by_grade"]["NOT MET"] == 3
+    assert "UNKNOWN" not in v["conditions_by_grade"]
     assert "SENSITIVITY" in v["sensitivity_only"]
     assert r.CENTRAL_ESTIMATE_MATRIX["open_cells"] == 0
 
