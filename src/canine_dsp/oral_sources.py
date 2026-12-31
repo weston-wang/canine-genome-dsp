@@ -571,6 +571,21 @@ _PUBMED: tuple[Source, ...] = (
     Source('8581548', 'Smith', '1995', 'J Am Anim Hosp Assoc',
            'Surgical approach for lymph node staging of oral and maxillofacial neoplasms in dogs',
            '10.5326/15473317-31-6-514', 'dog', ('nodes', 'oral-tumours')),
+    Source('19175716', 'Hume', '2009', 'J Vet Intern Med',
+           'Adverse effects of concurrent carboplatin chemotherapy and radiation therapy in dogs',
+           '10.1111/j.1939-1676.2008.0224.x', 'dog', ('chemotherapy', 'radiotherapy', 'drug-harm')),
+    Source('39032511', 'Fan', '2024', 'J Am Vet Med Assoc',
+           'Retrospective analysis of carboplatin-induced cumulative neutropenia in cancer-bearing dogs',
+           '10.2460/javma.24.02.0109', 'dog', ('chemotherapy', 'drug-harm')),
+    Source('22339117', 'Lane', '2012', 'Aust Vet J',
+           'Toxicity and efficacy of a novel doxorubicin and carboplatin chemotherapy protocol for the treatment of canine appendicular osteosarcoma following limb amputation',
+           '10.1111/j.1751-0813.2011.00878.x', 'dog', ('chemotherapy', 'drug-harm')),
+    Source('41083373', 'Takagi', '2025', 'J Vet Med Sci',
+           'Clinical efficacy of anti-programmed death ligand 1 antibody HFC-L1/c4G12 in dogs with malignant tumors: an exploratory study',
+           '10.1292/jvms.25-0303', 'dog', ('this-disease', 'anti-pdl1', 'drug-harm')),
+    Source('38311328', 'Igase', '2024', 'J Vet Sci',
+           'Proof-of-concept study of the caninized anti-canine programmed death 1 antibody in dogs with advanced non-oral malignant melanoma solid tumors',
+           '10.4142/jvs.23144', 'dog', ('anti-pd1', 'drug-harm')),
 )
 
 _NOT_ON_PUBMED: tuple[Source, ...] = (
