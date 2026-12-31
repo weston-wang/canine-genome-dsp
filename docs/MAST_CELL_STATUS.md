@@ -3,22 +3,36 @@
 Append-only record. **The current position is the block directly below; everything under "Dated record" is
 history, oldest first.** An append-only file reads as its oldest entry unless the answer is kept at the top.
 
-## CURRENT POSITION (2026-12-31, entry MC.1)
+## CURRENT POSITION (2026-12-31, entry MC.5)
 
-**Nothing is closed yet, and nothing here should be read as a verdict.** What exists is the list a closing
-programme has to answer:
+**The verdict is split, and it is a conjunction, not odds.** Local and regional disease closes. Disseminated
+disease does not, and it misses by less than one point in the one kind of dog where the kinase drugs are matched
+to the tumour's own lesion.
 
-- **42 site rows**, each handled in exactly one way: 31 computed (17 local, 12 reached through the blood, 2 behind
-  a barrier), 4 not shown to be occupied, 1 not applicable (testis, because the dog is assumed neutered), 3 out of
-  scope (different diseases), 3 injured by the disease without being occupied.
-- **46 escape routes** in nine families, 34 of them counted in dogs with this disease.
-- **41 candidate treatments**, tiered exists-today / near-future / theoretical. Eight are marked "not yet searched".
-- **116 registered figures**, every one with a source key, a grade and a kind. No figure is inherited from another line.
+| what | where it stands |
+|---|---|
+| The primary, its bed, the in-transit skin, the sentinel node and the basin | **CLOSED**, on the operation and radiation, whose depths are derived from recurrence rather than from response |
+| Every blood-borne site | **OPEN**. The binding cell reads 0.8012 against a bar of 0.90 at the blended reading, and 0.8932 in a dog carrying the lesion at the most favourable split the trial's own total allows |
+| Inside the covering of the cord, and the front of the eye | **OPEN**. Both are reachable now, neither closes. The eye closes arithmetically under a radiation field and that field injured the eye severely in 17 of 29 dogs, so it is reported separately rather than counted |
+| The toxicity gate | **PASSES** for the reported programme, at the early-detection share of the disease's own harm |
+| What binds | two routes: raised survival proteins, which defeats every DNA-damaging agent and the steroid, and depletion of the innate killers, which defeats the one agent with a clearance readout |
 
-The generated table is `docs/MAST_CELL_ENUMERATION.md`. The closing work, the toxicity and net-survival gates, and
-the sweep are not built.
+**Counts.** 42 site rows, 54 escape routes, 24 agents (21 in the catalogue, 3 excluded because their kill is
+assumed), 195 registered figures. Of 2268 cells: 561 closed, 462 open, none unreachable.
 
-Superseded headlines: none yet.
+**The correction this line is built on.** Every drug's depth came from a published response rate. Scored that
+way the model predicted 90% of high-grade dogs cleared on surgery, vinblastine and a steroid, where 46% of the
+real twelve were merely alive at one year. A response is not a cleared site; in this disease it is 5.6 times
+shallower than the model read it. Applying the correction reopened 387 cells. `closure.UNCALIBRATED` flips it off
+and a test fails if the over-prediction does not come back.
+
+**What is open, from `audit.failing()` (3 items).** Read that function before answering any question about
+coverage; `audit.wrongly_reported_as_gaps()` holds 7 items that may not be re-raised as gaps under any phrasing.
+
+Superseded headlines, none of which is current: "820 of 832 cells close" (MC.2, before the calibration);
+"every route closes at every site" (never stated, and would have been wrong); the spinal cord read as one
+compartment (MC.1, split into extradural and intradural by the enumeration before this session, then duplicated
+and re-merged in MC.2).
 
 ## What this line is
 
@@ -175,3 +189,91 @@ physical ones, which are limited by anatomy instead.
 **Languages searched.** English, Japanese, Chinese, Korean, German, French, Portuguese; work from Russian, Italian,
 Czech, Slovenian and Chilean groups was found published in English. **Axes searched.** Drug class and mechanism,
 delivery, dose and schedule, engineered constructs. Detail in section 5 of the enumeration.
+
+
+### MC.2 (2026-12-31) -- the computed model, and the correction that a response is not a cleared site
+
+Growth derived twice. Forward from the mitotic count through the length of mitosis: 0.0254/day at the diagnostic
+threshold, doubling 27 days. Backward from survival in six cohorts. The first backward pass read every cohort as
+regrowing from a surgical residual, which asked one tumour to cross seven logs in two months; each anchor now
+declares whether the tumour was left in place, and the two derivations then agree inside a factor of 2.4. The one
+anchor that still implies 0.283/day is kept and flagged, reading "this cohort did not die of regrowth from the
+burden assumed for it".
+
+Three harm faults, all found by running the gate rather than by reading it. Summing entries inside an organ put
+the gut at 1.9, which is not a probability: entries now combine as a union. Three cohorts reading vinblastine
+marrow suppression were being added, tripling one risk for a course whose own trial reports one severe event in
+seventeen: entries sharing an agent, an organ and an `estimate_of` group now take the maximum. A symptomless
+endoscopic ulcer in four of six healthy dogs on a steroid was spending the gut budget before any drug acted: the
+budget counts serious kinds only. Two organs added with measured figures of their own, eye and nerve.
+
+**The conjunction is not a ledger of log-cells.** A residual burden is only a prior here, and the outcomes
+contradict it. Each compartment's burden is read off its own failure rate in ONE cohort of 49 high-grade dogs cut
+out completely with no drug after: bed 0.203 founder cells from 9 of 49, node 0.131 from 6 of 49, body 1.204 from
+14 of 20. A compartment is closed when exp(-N*S) clears the bar. That the bar means ten years is computed, not
+asserted: one survivor reaches a lethal burden in 2.6 years.
+
+**The calibration.** Tested against the cohort the founder counts were not built from, the model over-predicted
+clearance by 44 points. Scale 0.179; a complete response is worth 0.36 logs, not 2. Closed cells 820 -> 433.
+
+Two sites came off the unreachable list by searching their measurable proxy. All four reported canine spinal
+tumours of this kind are extradural, and the dog with a primary low-grade one was clinically normal four years
+after surgery with lomustine. The front of the eye sits behind a barrier that passes a small unbound molecule at
+roughly its free fraction, measured in dogs with voriconazole, carried as a ceiling and not applied to antibodies.
+
+A lapse caught by the test harness: the extradural and intradural rows were ALREADY separate, with a note saying
+why, and this session added a duplicate instead of searching the record first. Removed, and the new count folded
+into the row that existed.
+
+### MC.3 (2026-12-31) -- the killing mechanism the escape ledger had no route against
+
+The escape list was audited against the list of killing mechanisms rather than against the literature it was built
+from. All five immune routes were about T cells or about an antibody's target; the innate arm had no route at
+all. The same search produced the only agent here with a clearance readout: natural killer cells grown from the
+dog and given with radiation, five of ten dogs free of metastasis at six months in osteosarcoma, worth 0.562 logs
+against a swept comparator -- more than four times the whole calibrated drug catalogue.
+
+The sweep: the body closed in 0.03% of 6,000 draws and no single input moved it, every correlation under 0.05.
+The bed closed in 100% and the node in 96.6%. The failure is structural, not an information gap about any number.
+
+### MC.4 (2026-12-31) -- a treatment failing with its target fully displayed
+
+The sharper form of the same audit. Four routes added where the target is perfectly displayed and nothing kills
+it: a shed copy of the receptor mopping the antibody up in the blood, the do-not-eat-me signal, complement
+regulators turned up, activating ligands shed. Run in reverse, the audit found ten routes that defeat no treatment
+class; seven are consumed elsewhere and **three are inert** and now sit in `failing()`. It also caught two
+treatment classes with no route against them, which is how a class closes for free.
+
+Two candidates for the two binding routes, both with their kill ASSUMED and therefore out of the catalogue: a
+canine SIRP-alpha fusion against the do-not-eat-me route, and a pan-Bcl-2 blocker against raised survival
+proteins, which halved growth of the canine mastocytoma line C2 at 0.74 micromolar with apoptosis confirmed and
+on-target resistance when the proteins were forced back up.
+
+### MC.5 (2026-12-31) -- the kinase depth is a blend over a stratum
+
+Avapritinib in advanced systemic mastocytosis cleared the driver mutation in a third of patients, which is a
+clearance readout. Its POTENCY does not transfer: it is selective for the human activation-loop lesion and canine
+tumours carry a juxtamembrane duplication, a different conformation. What transfers is that an inhibitor matched
+to the actual lesion clears the driver. The canine drugs are matched to the canine lesion, and their response
+rates were measured in unselected dogs, only about a quarter of whose tumours carry it.
+
+The stratified rate is not in the pivotal trial's abstract -- searched, not found -- so it is not written. What is
+written is the identity that the blend equals the prevalence-weighted mix, which leaves one degree of freedom.
+Sweeping it gives a verdict at each end and no new number anywhere:
+
+| kind of dog | kinase depth, as a multiple of the blend | the binding cell at a blood-borne site | open cells |
+|---|---|---|---|
+| the blended reading, every dog alike | 1.00 | 0.8012 | 462 |
+| carrying the lesion, most favourable split allowed | 2.69 | **0.8932** | 138 |
+| not carrying it, at that same split | 0.40 | 0.7547 | 462 |
+
+So the body misses closing by less than one point in the mutation-bearing dog at the best split the trial's own
+total allows, and is comfortably open otherwise. Nothing here is a test: the measured prevalence, 50 of 191, is
+the prior over which kind of dog is in front of you, and the verdict is given for both.
+
+### Still owed
+
+- Net survival against standard care at every horizon, per episode, with its own denominators and a regression
+  test that the gate rejects a programme that should fail.
+- A harm figure for the anti-KIT antibody, and a scheduling constraint, which would retire the three inert routes.
+- The flow page generated from the code, with a byte-for-byte reproduction test, and the artifact.

@@ -132,6 +132,10 @@ def surviving_fraction(programme: dict, reaching: tuple, additivity: float = 1.0
     return 10.0 ** (-logs)
 
 
+#: Which kind of dog the kinase depth is being scored for, as a multiple of the blended published rate. 1.0 is the
+#: blend. The two ends come from `strata.verdict_at_each_end`, and a verdict is reported at each.
+KINASE_STRATUM_SCALE = 1.0
+
 #: Set true to score the line WITHOUT the measured credit that radiation gives back part of the innate killing an
 #: escape removes. Kept switchable because that credit is load-bearing and has to be shown to be.
 NEUTRALISATION_OFF = False
@@ -156,6 +160,11 @@ def _log_kill(a: Agent) -> float:
     if a.treatment_class == "innate_cells":
         return a.outcome_derived_log_kill()
     raw = a.log_kill()
+    if a.treatment_class == "kit_inhibitor":
+        # THE PUBLISHED RATE IS A BLEND OVER A STRATUM. About a quarter of these tumours carry the lesion the drug
+        # is matched to, and the trial that measured the response did not select for it. The scale carries which
+        # kind of dog is being scored; 1.0 is the blend itself, which is what the model read until now.
+        raw *= KINASE_STRATUM_SCALE
     return raw if UNCALIBRATED else raw * _SCALE_CACHE.setdefault("s", response_kill_scale()["scale"])
 
 
@@ -455,3 +464,35 @@ def response_kill_scale() -> dict:
                          "direction that matters: it cannot be too harsh.",
             "not_applied_to": ("excision -- its depth is the difference between two burdens",
                                "radiation -- its depth is already derived from recurrence, which is an outcome")}
+
+
+def by_kit_stratum(programme: dict) -> dict:
+    """The verdict for each kind of dog, at both ends of what the trial's own total allows.
+
+    No assay anywhere in this. It reports that the answer differs between two kinds of dog and gives both, with
+    the measured prevalence as the prior over which one is in front of you.
+    """
+    global KINASE_STRATUM_SCALE
+    from .strata import verdict_at_each_end
+    v = verdict_at_each_end()
+    blend = v["blended_rate_the_model_reads_today"]
+    ends = {"the blended reading, every dog alike": 1.0,
+            "a dog carrying the lesion, at the most favourable split the trial allows":
+                v["highest_rate_the_lesion_bearing_dogs_could_have"] / blend,
+            "a dog not carrying it, at that same split":
+                v["lowest_rate_the_lesion_free_dogs_could_have"] / blend}
+    out = {}
+    was = KINASE_STRATUM_SCALE
+    try:
+        for name, scale in ends.items():
+            KINASE_STRATUM_SCALE = scale
+            table = conjunction(programme)
+            body = score(programme, "death_threshold_raised", "spleen")
+            out[name] = {"kinase_depth_multiple": round(scale, 3),
+                         "closed": table["counts"][CLOSED], "open": table["counts"][OPEN],
+                         "the_binding_cell_at_a_blood_borne_site": round(body.chance, 4),
+                         "body_closes": body.mark == CLOSED}
+    finally:
+        KINASE_STRATUM_SCALE = was
+    out["share_of_dogs_carrying_the_lesion"] = v["share_of_dogs_carrying_the_lesion"]
+    return out
