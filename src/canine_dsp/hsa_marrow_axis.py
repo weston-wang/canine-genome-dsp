@@ -52,15 +52,17 @@ def reprice_marrow_protection(step: float = 0.02) -> dict:
             "28% and the conclusion did not move. A shadow price is a derivative of the "
             "OBJECTIVE, and a tighter constraint always raises it. What decides the verdict is "
             "whether the margin can reach zero, and over the whole range from 0.183 to 0.40 of "
-            "marrow budget the margin runs 1.114 to 1.321 while the clone that sets the verdict "
+            "marrow budget the margin runs 0.931 to 1.098 while the clone that sets the verdict "
             "shrinks at +0.568 with NONE of the closing agent. Marrow protection is still buying "
             "margin the verdict does not need, so it is still worth under half a point on "
             "closure. The number that changed is the one that was never the deciding number.",
         "where_the_price_WOULD_start_mattering": "the margin would have to be within about one "
-            "price-step of zero for protection to buy closure rather than comfort. At 1.13 per "
-            "unit of budget and a 0.33 budget cap, protection can deliver at most about 0.37 of "
+            "price-step of zero for protection to buy closure rather than comfort. At 0.91 per "
+            "unit of budget and a 0.33 budget cap, protection can deliver at most about 0.30 of "
             "margin, so it becomes decisive only if some future correction brings the margin "
-            "below roughly 0.4. It is 1.11. That is the trigger to watch, and it is now written "
+            "below roughly 0.4. It is 0.93, after the closing agent's kill prior was re-centred "
+            "onto its own bound later the same day, which cost 0.18 of margin and moved this "
+            "price 1.13 -> 0.91. The trigger has not fired and is now closer. It is written "
             "down instead of being re-derived each time.",
     }
 

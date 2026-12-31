@@ -28,8 +28,9 @@ def _sweep_kill(lo, hi, n=60000, seed=11, budget=0.33):
     return round(float((m > 0).mean()), 4)
 
 
-def test_the_recorded_sweep_is_reproduced_before_anything_is_varied():
-    assert _sweep_kill(1.0, 2.5) == hc.sweep()["share_of_the_corner_that_closes"]
+def test_the_live_sweep_now_uses_the_honoured_prior():
+    assert _sweep_kill(0.0, 2.5) == hc.sweep()["share_of_the_corner_that_closes"]
+    assert _sweep_kill(1.0, 2.5) != hc.sweep()["share_of_the_corner_that_closes"]
 
 
 def test_no_code_path_discounts_a_number_from_a_grade():
@@ -46,18 +47,34 @@ def test_the_three_readers_are_still_the_only_ones():
 
 
 def test_the_kill_prior_really_is_centred_on_the_bound():
-    assert opt.EPI_KILL_AT_FULL_DOSE == 1.75
+    assert opt.EPI_KILL_AT_FULL_DOSE == 1.25   # re-centred; was 1.75, the bound's own median
     assert "BOUNDED BY DEMONSTRATED SHRINKAGE" in fc.\
         THE_CLOSING_AGENT_KILL_IS_A_BOUND_READ_AS_A_DISTRIBUTION[
             "the_flag_in_the_line_s_own_words"].upper()
 
 
 def test_honouring_the_bound_costs_under_three_points_and_is_recomputed_not_asserted():
-    recorded = _sweep_kill(1.0, 2.5)
-    honoured = _sweep_kill(0.0, 2.5)
-    assert recorded == 0.9929 and honoured == 0.9636
-    assert round(recorded - honoured, 4) == fc.report()["cost_of_honouring_it"]
-    assert honoured > 0.9
+    before = _sweep_kill(1.0, 2.5)
+    after = _sweep_kill(0.0, 2.5)
+    assert before == 0.9929 and after == 0.9636
+    assert round(before - after, 4) == fc.report()["cost_of_honouring_it"]
+    assert after > 0.9
+    assert fc.report()["wired_in"] is True
+
+
+def test_the_recentring_overturned_the_ranking_of_binding_inputs():
+    """The closing agent's kill ranked LAST only because its prior sat on its own bound."""
+    d = hc.sweep()["what_separates_a_failure_from_a_pass"]
+    assert d["closing_agent_kill"]["standardised_separation"] == 1.15
+    assert d["probit_slope"]["standardised_separation"] == 0.44
+    # the decisive input is unchanged
+    assert d["activator_effect"]["standardised_separation"] == 1.41
+
+
+def test_nothing_crosses_zero_after_the_recentring():
+    margins = hc.dose_is_not_the_binding_constraint()["worst_clone_margin_by_dose_fraction"]
+    assert min(margins.values()) == 0.6532
+    assert all(m > 0 for m in margins.values())
 
 
 def test_the_verdict_does_not_rest_on_the_closing_agent():
@@ -75,3 +92,30 @@ def test_the_field_census_precedes_the_audit_and_my_own_sweep_discloses_its_scop
 def test_every_inert_flag_says_what_would_happen_if_it_were_honoured():
     for f in fc.THE_OTHER_INERT_FLAGS_AND_WHY_NONE_OF_THEM_BITES:
         assert f["inert_how"] and f["if_honoured"]
+
+
+def test_the_pipeline_headline_is_a_stored_lookup_and_is_marked_as_one():
+    """The figure the diagram quotes has no generator in the repository."""
+    import inspect
+    from canine_dsp import hsa_buildable as b
+    src = inspect.getsource(b.corner_with_kdm2b)
+    assert "stored = {" in src
+    d = fc.THE_PIPELINE_HEADLINE_IS_A_STORED_LOOKUP_WITH_NO_GENERATOR
+    assert "NOT in the repository" in d["what_is_actually_there"]
+    assert d["the_repair_that_is_owed"].startswith("rebuild the generator")
+
+
+def test_the_propagated_headline_is_graded_as_propagated_not_simulated():
+    d = fc.THE_PIPELINE_HEADLINE_IS_A_STORED_LOOKUP_WITH_NO_GENERATOR
+    assert "DERIVED-BY-PROPAGATION" in d["how_much_of_this_to_believe"]
+    before, after = d["the_same_propagation_at_the_derived_load_and_with_the_radioligand"][
+        "plus the radioligand, corner"]
+    assert before == 0.780 and after == 0.557
+
+
+def test_the_implied_threshold_arithmetic_is_reproducible():
+    """0.951 of U(1.0, 2.5) clearing a threshold puts the threshold at 1.0735."""
+    share_old, lo, hi = 0.951, 1.0, 2.5
+    k_thresh = hi - share_old * (hi - lo)
+    assert round(k_thresh, 4) == 1.0735
+    assert round((2.5 - k_thresh) / 2.5, 4) == 0.5706

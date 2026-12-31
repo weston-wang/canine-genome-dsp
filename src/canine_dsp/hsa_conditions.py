@@ -43,7 +43,8 @@ the draws where the agent it is supposed to be independent OF has no effect, plu
 where it is not in fact independent.
 
 That has a consequence worth stating plainly, because it corrects a reading of the shadow
-prices made in the same pass: a shadow price of 0.88 on the marrow budget is a price on the
+prices made in the same pass: a shadow price of 0.715 on the marrow budget (0.88 before the
+closing agent's kill prior was re-centred onto its own bound) is a price on the
 OBJECTIVE, not on the VERDICT. Freeing marrow budget buys margin that the verdict does not
 need. Raising the budget from 0.33 to 0.45 moves the share of the corner that closes by
 about 0.3 of a point. Organ protection was called the highest-value unworked item on the
@@ -194,7 +195,9 @@ def sweep(budget: float = 0.33, duty: float = 1.0, kill_keeps: float = 1.0,
     two levers against each other, which is a comparison between its own runs.
     """
     rng = np.random.default_rng(seed)
-    kill_full = rng.uniform(1.0, 2.5, n)
+    # RE-CENTRED 2026-12-31 onto the bound the record's own flag names. Was U(1.0, 2.5),
+    # which put half its mass above the demonstrated shrinkage it was bounded by.
+    kill_full = rng.uniform(0.0, 2.5, n)
     rate_full = rng.beta(2, 6, n)
     slope = rng.uniform(0.5, 2.0, n)
     activator = rng.uniform(0.0, 1.0, n)      # the corner is m0 < 1

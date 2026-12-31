@@ -74,8 +74,11 @@ THE_SCHEDULE_LEVER_CITES_A_CLASS_THIS_MODULE_EXCLUDED = {
     "effect_on_the_verdict": "NONE, and that is why this is a reporting correction and not a "
                              "re-grade. The lever was already priced and already nearly "
                              "worthless: it buys the allowed dose fraction 0.436 -> 0.476, "
-                             "about 9%, and moves closure 0.9929 -> 0.9877 if the kill is "
-                             "strictly dose x time or -> 0.9952 if the mark persists. Both "
+                             "about 9%, and moves closure 0.9636 -> 0.9527 if the kill is "
+                             "strictly dose x time or -> 0.9675 if the mark persists (figures "
+                             "restated after the closing agent's kill prior was re-centred "
+                             "onto its own bound later the same day; they were 0.9929 -> "
+                             "0.9877 / 0.9952 before). Both "
                              "sides of that sweep remain correct because both were computed "
                              "from the model, not from the transferred mechanism.",
     "what_changes_in_the_text": "the lever keeps its schedule evidence and loses its mechanism "

@@ -39,7 +39,12 @@ REQUIRED_DAYS = 540.0   # the corner requires the kill held 18 months
 ACTIVATOR_IN_CORNER = 0.59   # median m0 inside the corner, as a multiple of growth
 VACCINE = 0.50               # U(0.42, 0.58)
 BRAKE_ARREST = 0.59          # U(0.52, 0.66)
-EPI_KILL_AT_FULL_DOSE = 1.75     # median of U(1.0, 2.5), from demonstrated shrinkage
+EPI_KILL_AT_FULL_DOSE = 1.25     # median of U(0.0, 2.5). RE-CENTRED 2026-12-31: the record's
+                                 # own flag calls this kill 'a prior BOUNDED BY demonstrated
+                                 # shrinkage, not a measured rate'. It was drawn U(1.0, 2.5),
+                                 # i.e. centred on the bound with half its mass ABOVE it, which
+                                 # is not a bound. The demonstrated shrinkage is now the MAXIMUM
+                                 # and the prior runs from zero to it. See hsa_flag_consumers.
 EPI_RATE_AT_FULL_DOSE = 0.25     # class at its maximum tolerated dose, 1 event in 6
 EPI_PROBIT_SLOPE = 1.25          # probit units per halving; swept 0.5-2.0 elsewhere
 RAD_KILL_AT_FULL_DOSE = 0.61     # derived from the human radioligand trial
@@ -244,7 +249,7 @@ WHAT_THE_OPTIMIZER_FOUND = {
     "the_shadow_prices": {"marrow": 0.88, "inflammation": 0.0, "immune": 0.0, "bladder": 0.0},
     "what_that_settles": "three passes have called organ protection the highest-value unworked "
                          "item without being able to score it. Now it is scored, and the answer "
-                         "is narrow: PLATELET support is worth 0.88 units of margin per unit of "
+                         "is narrow: PLATELET support is worth 0.715 units of margin per unit of "
                          "budget it frees, and protection of every other organ is worth exactly "
                          "NOTHING, however good the protective agent is, because those "
                          "constraints are not binding. A bladder protectant, a cardioprotectant "

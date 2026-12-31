@@ -33,9 +33,12 @@ def test_the_mechanism_claim_is_withdrawn_from_the_lever_itself():
 
 def test_withdrawing_the_mechanism_does_not_move_the_numbers():
     buys = hc.what_the_levers_buy()
-    assert buys["as_recorded_continuous_budget_0_33"] == 0.9929
-    assert buys["intermittent_kill_strictly_dose_x_time"] == 0.9877
-    assert buys["intermittent_effect_persists_through_the_gap"] == 0.9952
+    # restated after the kill prior was re-centred onto its own bound the same day;
+    # before that they were 0.9929 / 0.9877 / 0.9952. The LEVER is still worth
+    # about a point either way, which is the claim this test exists to hold.
+    assert buys["as_recorded_continuous_budget_0_33"] == 0.9636
+    assert buys["intermittent_kill_strictly_dose_x_time"] == 0.9527
+    assert buys["intermittent_effect_persists_through_the_gap"] == 0.9675
 
 
 def test_every_bound_states_what_it_bounds_and_which_way_it_pushes():

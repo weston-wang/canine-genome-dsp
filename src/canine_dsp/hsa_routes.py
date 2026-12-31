@@ -402,7 +402,7 @@ CONDITION_LEDGER = (
         "if_it_fails": "drop the radioligand and give the inhibitor the whole marrow budget, "
                        "which is corner 0.675 rather than 0.780. SCORED ON A LATER PASS "
                        "(hsa_conditions): organ protection was called the highest-value "
-                       "unworked item on the strength of the 0.88 shadow price, and that was a "
+                       "unworked item on the strength of the then-0.88 shadow price (0.715 after the kill prior was re-centred), and that was a "
                        "misreading. A shadow price is a price on the OBJECTIVE, not on the "
                        "VERDICT. Freeing the marrow budget from 0.33 to 0.45 raises the allowed "
                        "dose from 0.44 to 0.50 of the maximum tolerated dose and moves closure "

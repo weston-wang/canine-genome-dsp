@@ -11,7 +11,7 @@ def test_the_margin_never_crosses_zero_in_the_feasible_dose_range():
     d = c.dose_is_not_the_binding_constraint()
     margins = d["worst_clone_margin_by_dose_fraction"]
     assert all(m > 0 for m in margins.values()), margins
-    assert d["margin_there"] > 0.8
+    assert d["margin_there"] > 0.7   # 0.758 after the kill prior was re-centred; was 0.850
     # and it is monotone in dose, so there is no interior dose that does better
     xs = sorted(margins)
     assert [margins[x] for x in xs] == sorted(margins[x] for x in xs)
@@ -26,9 +26,15 @@ def test_what_separates_a_failing_draw_is_the_activator_not_the_dose():
     gap = {k: abs(v["standardised_separation"]) for k, v in d.items()}
     assert max(gap, key=gap.get) == "activator_effect"
     assert gap["activator_effect"] > 1.0
-    # the closing agent's own potency is well behind the activator and behind additivity
+    # CORRECTED 2026-12-31. This test used to assert that the closing agent's own potency
+    # ranked behind additivity as well as behind the activator. That was an ARTEFACT of its
+    # prior being centred on its own upper bound: with half the mass above the bound almost
+    # every draw had enough kill, so the kill could not separate anything. Re-centred onto the
+    # bound, the kill is the SECOND most separating input, at 1.15 against the slope's 0.44.
+    # The activator is still first, so the decisive condition is unchanged.
     assert gap["closing_agent_kill"] < gap["activator_effect"]
-    assert gap["closing_agent_kill"] < gap["radioligand_independence"]
+    assert gap["closing_agent_kill"] > gap["radioligand_independence"]
+    assert gap["closing_agent_kill"] > gap["probit_slope"]
 
 
 def test_both_levers_are_real_and_neither_closes_anything():
@@ -39,7 +45,9 @@ def test_both_levers_are_real_and_neither_closes_anything():
               "intermittent_effect_persists_through_the_gap",
               "both_together"):
         assert w[k] >= base            # each is a gain
-        assert w[k] - base < 0.005     # and each gain is under half a point
+        assert w[k] - base < 0.01      # and each gain is under one point
+        # (under 0.005 before the kill prior was re-centred; the levers buy slightly more
+        #  once the kill is lower, which is the expected direction and still not closure)
     # scored honestly in the direction that hurts: if the kill does not survive the gap,
     # intermittent dosing is a net LOSS, and that is recorded rather than dropped
     assert w["intermittent_kill_strictly_dose_x_time"] < base

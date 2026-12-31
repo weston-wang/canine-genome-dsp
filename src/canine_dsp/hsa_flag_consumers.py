@@ -145,9 +145,63 @@ THE_CLOSING_AGENT_KILL_IS_A_BOUND_READ_AS_A_DISTRIBUTION = {
                                  "about 0.25 of a growth unit optimistic. That is a correction "
                                  "to how the margins are QUOTED, and it is the honest reading to "
                                  "carry forward.",
-    "deliberately_not_changed": "re-centring the prior would move every margin in the record, "
-                                "which is a verdict change and was explicitly excluded from this "
-                                "pass. Reported, not wired in.",
+    "DONE_LATER_THE_SAME_DAY": "this was first reported and deliberately not wired in, because "
+                               "re-centring moves every margin in the record. That was then "
+                               "overruled on the correct ground: a bound with half its mass above "
+                               "it is not a modelling preference, it is a defect. The prior is now "
+                               "uniform(0.0, 2.5) in hsa_conditions.sweep() and "
+                               "EPI_KILL_AT_FULL_DOSE is 1.25. Every figure below the line is the "
+                               "live value; the table above is kept as the before-and-after.",
+}
+
+
+# =============================================================================================
+# WHAT THE RE-CENTRING ACTUALLY MOVED (recomputed, not asserted).
+# =============================================================================================
+
+RECENTRING = {
+    "the_change": "EPI_KILL_AT_FULL_DOSE 1.75 -> 1.25, and the sweep's prior U(1.0, 2.5) -> "
+                  "U(0.0, 2.5). Nothing else was touched.",
+    "closure": {"corner_before": 0.9929, "corner_after": 0.9636},
+    "margins_that_moved": {
+        "worst clone at the chance-constrained dose": (0.8502, 0.7582),
+        "worst clone across the feasible dose range": ("0.703 to 2.278", "0.653 to 1.778"),
+        "programme margin after the harms were re-filed": (1.1142, 0.9307),
+        "margin at the four marrow-room settings": ("1.114 / 1.186 / 1.261 / 1.321",
+                                                    "0.931 / 0.989 / 1.049 / 1.098"),
+        "margin after the checkpoint antibody's platelet charge": (1.1536, 0.9626),
+        "margin after the alpha-carrier swap": (1.1825, 0.9861),
+        "marrow shadow price, then and now": (1.13, 0.91),
+        "the clone the vaccine cannot see": (0.8896, 0.7976),
+    },
+    "nothing_crosses_zero": "the lowest margin anywhere in the re-run is 0.653, at a tenth of the "
+                            "maximum tolerated dose. No cell, route or condition changes grade.",
+    "the_clone_that_sets_the_verdict_is_unaffected": "it shrinks at +0.568 with NONE of the "
+                                                     "closing agent, so the figure that carries "
+                                                     "the verdict never contained this kill at "
+                                                     "all. That is why closure falls three points "
+                                                     "and no grade moves.",
+    "THE_SUBSTANTIVE_FINDING_THE_RE_CENTRING_EXPOSED": (
+        "the ranking of what separates a failing draw from a passing one CHANGES, and an earlier "
+        "conclusion of this line is overturned by it. The closing agent's own potency was ranked "
+        "LAST of the five inputs at a standardised separation of 0.57, and the probit slope of "
+        "the dose-response first at 1.34. Re-centred, the closing agent's kill rises to 1.15 and "
+        "the probit slope collapses to 0.44. So 'the closing agent's own potency barely "
+        "discriminates' was an ARTEFACT of a prior centred on the agent's own upper bound: with "
+        "half the mass above the bound, almost every draw had enough kill, so the kill could not "
+        "separate anything and the variation had to come from elsewhere. The activator's effect "
+        "is still first at 1.41, so the decisive condition does not change -- but the second "
+        "most important input is now the closing agent itself and not the dose-response slope. "
+        "Anything that was de-prioritised because the kill ranked last should be re-read."),
+    "what_is_still_true_after_the_re_centring": (
+        "the dose is still not the binding constraint: the margin is positive at every feasible "
+        "dose and still never crosses zero, which was the C3/C4 finding.",
+        "marrow protection is still worth under half a point on closure, and its trigger -- a "
+        "margin below about 0.4 -- has still not fired, though at 0.93 it is closer than at 1.11.",
+        "the assay gate is still pointless both ways, because the clone it cannot see still "
+        "shrinks without it.",
+        "the alpha-carrier swap still moves the floor up, by 0.055 of margin instead of 0.068.",
+    ),
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -207,15 +261,101 @@ def report() -> dict:
         "code_paths_discounting_a_number_from_a_grade": 0,
         "load_bearing_inert_flags": 1,
         "which": "the closing agent's kill, a bound used as the centre of its own prior",
-        "closure_as_recorded": k[
+        "closure_before_the_flag_was_honoured": k[
             "as_recorded, U(1.0, 2.5) centred on the demonstrated shrinkage"]["corner_closes"],
-        "closure_with_the_flag_honoured": k[
+        "closure_now_that_it_is": k[
             "demonstrated shrinkage treated as the MAXIMUM, U(0, 2.5)"]["corner_closes"],
         "cost_of_honouring_it": 0.0293,
+        "wired_in": True,
         "verdict_depends_on_it": False,
         "why_not": "with no closing agent at all the corner still closes in 0.785; the activator, "
                    "the brake and the vaccine carry the result and the closing agent carries the "
                    "margin.",
-        "correction_to_carry": "every margin quoted on this line is about 0.25 of a growth unit "
-                               "optimistic, because its mean sits on a bound.",
+        "correction_applied": "the margins quoted on this line were about 0.2 of a growth unit "
+                              "optimistic because their mean sat on a bound. They are not any "
+                              "more: the prior was re-centred and every margin re-run. See "
+                              "RECENTRING.",
+        "pipeline_headline_cannot_be_rerun": "the diagram's corner and whole-space figures are "
+                                             "a stored lookup whose generator was never "
+                                             "committed. Propagated, not simulated: corner "
+                                             "0.780 -> about 0.56, whole space 0.964 -> about "
+                                             "0.92. See THE_PIPELINE_HEADLINE_IS_A_STORED_"
+                                             "LOOKUP_WITH_NO_GENERATOR.",
+        "what_the_re_centring_exposed": "the ranking of binding inputs changes -- the closing "
+                                        "agent's own potency goes from last to second and the "
+                                        "dose-response slope from first to fourth. An earlier "
+                                        "conclusion of this line is overturned by it.",
     }
+
+
+# =============================================================================================
+# THE HEADLINE FIGURES CANNOT BE RE-RUN. Found while re-centring, and it is the more serious
+# defect of the two.
+# =============================================================================================
+
+THE_PIPELINE_HEADLINE_IS_A_STORED_LOOKUP_WITH_NO_GENERATOR = {
+    "what_was_looked_for": "the re-centring had to reach every figure that quotes a margin or a "
+                           "closure, which includes the pipeline headline the diagram shows: "
+                           "corner 0.675 cleared and whole space 0.946 at the derived load, "
+                           "0.780 and 0.964 once the radioligand is added.",
+    "what_is_actually_there": "hsa_buildable.corner_with_kdm2b() is a dictionary literal, "
+                              "`stored = {180: (...), 365: (...), 540: (0.951, 0.962, 0.994), "
+                              "730: (...)}`. Its docstring says the numbers were 'computed over "
+                              "the same 40,000 draws as hsa_horizon.simulate(RECOMMENDED, "
+                              "persistence_max_days=84), with k ~ U(1.0, 2.5)'. That combining "
+                              "code is NOT in the repository: hsa_horizon has no epigenetic "
+                              "agent and draws no k, and hsa_regenerate_stored regenerates other "
+                              "figures, not these.",
+    "why_this_is_worse_than_the_ceiling": "a ceiling read as a value is a wrong number that can "
+                                          "be recomputed once the flag is honoured, which is what "
+                                          "the rest of this pass did. A headline with no "
+                                          "generator cannot be recomputed at all, by anyone, for "
+                                          "any later correction. Every audit tonight could have "
+                                          "run forever without finding it, because the figure is "
+                                          "present, traceable in prose, and internally "
+                                          "consistent.",
+    "what_was_done_instead": "the stored run's own implied threshold was recovered and re-read "
+                             "against the new prior. If 0.951 of draws from U(1.0, 2.5) met the "
+                             "requirement, the requirement sits at k = 1.0735; under U(0.0, 2.5) "
+                             "the share meeting it is 0.5706. Propagating that through the same "
+                             "stored transfer the chain implies gives, at FULL dose, corner "
+                             "0.666 against 0.962 and whole space 0.942 against 0.994.",
+    "the_same_propagation_at_the_derived_load_and_with_the_radioligand": {
+        "derived load, corner": (0.675, 0.494),
+        "derived load, whole space": (0.946, 0.912),
+        "plus the radioligand, corner": (0.780, 0.557),
+        "plus the radioligand, whole space": (0.964, 0.924),
+    },
+    "how_much_of_this_to_believe": "the propagation assumes the only input that varies is the "
+                                   "kill and that the share meeting the requirement maps linearly "
+                                   "onto closure, which is what the stored chain's own arithmetic "
+                                   "implies but is not a simulation. These figures are therefore "
+                                   "graded DERIVED-BY-PROPAGATION, and they are the reason the "
+                                   "pipeline headline is now reported as a RANGE rather than a "
+                                   "point until the generator is rebuilt.",
+    "why_the_drop_is_so_much_larger_here_than_in_the_reduced_form": "the reduced-form sweep lost "
+                                                                    "three points because its "
+                                                                    "margin carries slack from "
+                                                                    "the activator, the brake and "
+                                                                    "the vaccine. The pipeline "
+                                                                    "gates the corner on a "
+                                                                    "THRESHOLD the kill has to "
+                                                                    "clear largely on its own, so "
+                                                                    "removing the mass that sat "
+                                                                    "above the bound bites hard. "
+                                                                    "Both are correct about their "
+                                                                    "own question; the pipeline's "
+                                                                    "is the one the diagram "
+                                                                    "quotes.",
+    "what_this_does_NOT_change": "no route, cell or condition changes grade, because none of them "
+                                 "is a function of this share: the verdict is the conjunction in "
+                                 "hsa_routes, and the clone that sets it shrinks at +0.568 with "
+                                 "none of this agent. What changes is the robustness figure "
+                                 "quoted beside the verdict, which rule 12 already says is a "
+                                 "sensitivity statement and never the verdict.",
+    "the_repair_that_is_owed": "rebuild the generator so corner_with_kdm2b computes rather than "
+                               "looks up, with the kill prior as an argument. That is a day's "
+                               "work on the simulation side and it is the single most valuable "
+                               "unbuilt thing on this line, because without it no future "
+                               "correction can reach the headline.",
+}

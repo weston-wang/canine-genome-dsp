@@ -2486,3 +2486,105 @@ lines it is, but **name the line of code that reads it**; where the answer is no
 output with the caveat honoured rather than arguing about the label. A caveat becomes live only by
 becoming a parameter, and a bound used as the centre of a distribution has half its mass above the
 bound, which is the specific arithmetic error behind reading a ceiling as a value.
+
+## The kill prior re-centred onto its own bound, and every margin re-run (2026-12-31)
+
+The flag found in the pass above is now honoured rather than reported. `EPI_KILL_AT_FULL_DOSE`
+goes 1.75 to 1.25 and the sweep's prior `U(1.0, 2.5)` to `U(0.0, 2.5)`, so the demonstrated
+shrinkage the flag calls a bound is the maximum of the prior instead of its centre. Nothing else
+was touched. A bound with half its mass above it is not a modelling preference, it is a defect.
+
+**Before and after, computed not asserted.**
+
+| | before | after |
+|---|---|---|
+| corner closes (reduced-form sweep) | 0.9929 | 0.9636 |
+| worst clone at the chance-constrained dose | 0.8502 | 0.7582 |
+| worst clone across the feasible dose range | 0.703 to 2.278 | 0.653 to 1.778 |
+| programme margin after harms re-filed by organ | 1.1142 | 0.9307 |
+| margin at marrow room 0.183 / 0.25 / 0.33 / 0.40 | 1.114 / 1.186 / 1.261 / 1.321 | 0.931 / 0.989 / 1.049 / 1.098 |
+| margin after the checkpoint antibody's platelet charge | 1.1536 | 0.9626 |
+| margin after the alpha-carrier swap | 1.1825 | 0.9861 |
+| marrow shadow price | 1.13 | 0.91 |
+| the clone the vaccine cannot see | 0.8896 | 0.7976 |
+
+**Nothing crosses zero.** The lowest margin anywhere in the re-run is 0.653, at a tenth of the
+maximum tolerated dose. No route, cell or condition changes grade, because the clone that sets the
+verdict shrinks at +0.568 with none of this agent, so the figure carrying the verdict never
+contained this kill.
+
+**The re-centring overturned an earlier conclusion of this line.** The ranking of what separates a
+failing draw from a passing one changes. The closing agent's own potency was ranked last of five
+at a standardised separation of 0.57 and the probit slope of the dose-response first at 1.34.
+Re-centred, the kill rises to 1.15 and the slope collapses to 0.44. "The closing agent's own
+potency barely discriminates" was an artefact of a prior centred on the agent's own upper bound:
+with half the mass above the bound, almost every draw had enough kill, so the kill could not
+separate anything and the variation had to come from elsewhere. The activator is still first at
+1.41, so the decisive condition is unchanged, but the second most important input is now the
+closing agent itself and not the dose-response slope. Anything de-prioritised because the kill
+ranked last should be re-read. The test that encoded the old ranking has been corrected rather
+than relaxed.
+
+**Still true after the re-centring:** the dose is still not the binding constraint and the margin
+is positive at every feasible dose, which was the C3/C4 finding; marrow protection is still worth
+under half a point, and its trigger of a margin below about 0.4 has still not fired, though 0.93
+is closer than 1.11; the assay gate is still pointless both ways; the alpha-carrier swap still
+moves the floor up, by 0.055 instead of 0.068.
+
+### The more serious defect, found while re-centring: the pipeline headline has no generator
+
+Reaching every figure that quotes a closure meant reaching the one the diagram shows, the corner
+at 0.675 and whole space at 0.946 under the derived load, 0.780 and 0.964 with the radioligand.
+`hsa_buildable.corner_with_kdm2b()` turns out to be a **dictionary literal**. Its docstring says
+the numbers were computed over the same 40,000 draws as `hsa_horizon.simulate(RECOMMENDED,
+persistence_max_days=84)` with `k ~ U(1.0, 2.5)`, and **that combining code is not in the
+repository**: `hsa_horizon` has no epigenetic agent and draws no `k`, and `hsa_regenerate_stored`
+regenerates other figures.
+
+This is worse than the ceiling. A ceiling read as a value is a wrong number that can be recomputed
+once the flag is honoured, which is what the rest of this pass did. A headline with no generator
+cannot be recomputed at all, by anyone, for any later correction, and every audit tonight could
+have run indefinitely without finding it, because the figure is present, traceable in prose and
+internally consistent.
+
+What was done instead: the stored run's own implied threshold was recovered and re-read against
+the new prior. If 0.951 of draws from U(1.0, 2.5) met the requirement, the requirement sits at
+k = 1.0735; under U(0.0, 2.5) the share meeting it is 0.5706. Propagated through the chain's own
+arithmetic:
+
+| | before | propagated |
+|---|---|---|
+| full dose, corner | 0.962 | 0.666 |
+| full dose, whole space | 0.994 | 0.942 |
+| derived load, corner | 0.675 | 0.494 |
+| derived load, whole space | 0.946 | 0.912 |
+| plus the radioligand, corner | 0.780 | 0.557 |
+| plus the radioligand, whole space | 0.964 | 0.924 |
+
+These are graded **DERIVED-BY-PROPAGATION**, not simulated: the propagation assumes the kill is
+the only input that varies and that the share meeting the requirement maps linearly onto closure,
+which is what the stored chain's own arithmetic implies. Until the generator is rebuilt the
+pipeline figures should be quoted as a range, not a point.
+
+The drop is far larger here than the three points in the reduced-form sweep because the two answer
+different questions: the reduced form has slack from the activator, the brake and the vaccine,
+while the pipeline gates the corner on a threshold the kill must clear largely on its own, so
+removing the mass that sat above the bound bites hard. The pipeline's is the figure the diagram
+quotes. None of it changes a grade, since no route or condition is a function of this share and
+rule 12 already says the swept share is a sensitivity statement and never the verdict.
+
+**Owed, and the most valuable unbuilt thing on this line:** rebuild the generator so
+`corner_with_kdm2b` computes rather than looks up, with the kill prior as an argument. Without it
+no future correction can reach the headline.
+
+### Two formulations to keep
+
+**A caveat becomes live only by becoming a parameter.** A grade sitting beside a hand-typed
+multiplier is still inert, because re-grading the input does not move the number and nothing
+detects the disagreement. The caveats on this line that do change outputs are exactly the ones
+that were converted into a parameter; the rest are decoration however honest.
+
+**The citation sweep was one mismatch in 113 citation fields, not one in 1,483.** It read a single
+field per record, the one carrying the source id, across the 113 records that cite anything. The
+free-prose fields have never been audited against anything, and the one mismatch found was in one
+of them. A later reader should not take that sweep as a clean bill for the record.

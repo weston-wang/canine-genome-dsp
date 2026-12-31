@@ -235,7 +235,14 @@ def test_a_met_condition_does_not_promote_a_route_site_cell():
     # the states this test is about really do coexist
     conj = dc.conjunction()
     assert len(conj["partially_closed_cells"]) == 2   # CNS, and heart since 2026-12-30
-    assert dc.failing_conditions() == []
+    # CORRECTED 2026-12-31. This asked the superseded module for its failing conditions
+    # without acknowledging that it is superseded, so once the live ledger gained three
+    # NOT MET conditions on 2026-12-30 the StaleLedger guard fired -- which is the guard
+    # doing its job, not a regression. The test's own point is that this module is stale,
+    # so it must say so. The live list is hsa_routes.verdict().
+    from canine_dsp import hsa_routes
+    assert dc.failing_conditions(acknowledge_superseded=True) == []
+    assert len(hsa_routes.verdict()["not_met"]) == 3
     assert cc.C8_INTRACRANIAL_HAEMORRHAGE.status == cc.MET
     # and the reason is recorded
     assert "different objects" in d["the_apparent_contradiction"]
