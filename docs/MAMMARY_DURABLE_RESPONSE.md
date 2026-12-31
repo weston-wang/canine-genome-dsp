@@ -6,7 +6,7 @@
 
 **The programme does not clear this cancer, and it is not because the drugs are weak.**
 
-To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.48**. The gap is **0.74**.
+To drive the last tumour cell out of a site, a treatment has to kill at **1.21 times the speed the tumour grows**, and keep doing it for the whole course. Everything in the catalogue with a measured effect, combined and at the highest doses the dog can survive, kills at **0.47**. The gap is **0.74**.
 
 The reason that gap cannot be closed by finding a better drug is worth two sentences, because it is the most useful thing this line has produced.
 
@@ -67,7 +67,7 @@ So instead of inventing a number, the model states the requirement and then swee
 | | |
 |---|---|
 | it would have to add, on its own | 0.74 |
-| as a multiple of everything else combined | 1.5× |
+| as a multiple of everything else combined | 1.6× |
 | most of it the toxicity budget allows | 80% of dose |
 | so, at full strength | 0.92 times growth, alone |
 | share of the stated prior where the site clears **without** it | 0% |
@@ -78,11 +78,11 @@ That last row is the useful one. The thing standing between this programme and a
 
 ## How much of this rests on real measurements
 
-149 separate numbers go into the model, from 90 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
+152 separate numbers go into the model, from 90 published sources. **None is assumed.** Each is graded for what kind of evidence it is, and each is sampled *at its grade* — a figure carried across from another species or another disease is discounted automatically, and a test proves the grade changes the answer rather than decorating it.
 
 | grade | meaning | count |
 |---|---|---|
-| measured | measured in this disease, in dogs | 102 |
+| measured | measured in this disease, in dogs | 105 |
 | measured other dogs | measured in dogs, in another disease or setting | 12 |
 | derived | worked out from other measured numbers | 17 |
 | transferred | carried across from another species, disease or drug class, with the direction of the transfer written down | 10 |

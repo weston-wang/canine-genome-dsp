@@ -754,14 +754,14 @@ beside it. Computed by `mammary_closure.conjunction()`, not stored.
 | toxicity budget | 0.14 of 0.33 on the skin and the wound, passes: True |
 | net survival against surgery alone | ahead at every checkpoint in every stratum; the smallest margin is +0.0010 |
 | kill the arithmetic needs | 1.21 times the growth rate, sustained |
-| kill the catalogue delivers | 0.48 |
+| kill the catalogue delivers | 0.47 |
 | shortfall | 0.74 |
 
 What is open, with the code path that would change it:
 
 | what | state | why | which code path would change |
 |---|---|---|---|
-| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.48. The shortfall is 0.74, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
+| a sustained kill that exceeds the tumour's growth | FAILS | clearing a site needs an average kill 1.21 times the growth rate for the whole course, and every agent in this disease with a measured effect adds up to 0.47. The shortfall is 0.74, so the gap is not a detail of scheduling: no combination of the measured agents holds the tumour still, let alone clears it. | mammary_inputs.kill.* would have to carry a larger measured or transferred kappa, or mammary_catalogue would have to hold an agent that is not there yet. |
 | an escape specific to natural-killer-cell killing | NOT ENUMERATED | C4 (the cell stops showing its identity) is deliberately NOT listed here: losing MHC class I is what makes a cell a target for an NK cell, so the T-cell escape is an NK-cell invitation and counting it twice would be wrong. What is left against NK killing is only the two general suppressive-cell routes. No NK-SPECIFIC escape is enumerated, and three are known in other tumours: shedding of the stress ligands NK cells read, surface HLA-E (MHC-E in the dog) switching off the NKG2A receptor, and loss of the adhesion molecules the synapse needs. Proxy to search: NKG2D-ligand (MIC/ULBP) expression and MHC-E in canine mammary carcinoma. Until that is searched, any closure resting on NK killing is resting on an unenumerated escape. | mammary_escapes.ROUTES would gain a route, and every cell count in the record would change with it. |
 | a single-agent kill rate for CD47 blockade in a dog | NO RATE IN ANY DOG | The agent is in the catalogue and its target escape is now enumerated (C7), but its only quantified result is a COMBINATION in mice carrying canine lymphoma cells, and the partner is an antibody against CD20, a lineage antigen a mammary carcinoma does not carry. Asserting a single-agent rate would transfer the partner's contribution too. The requirement is reported instead: it would have to add 0.82 on its own, about 1.6 times everything else in the catalogue combined, and the whole-course budget allows it at 0.8 of dose, so about 1.03 at full dose. Not impossible; entirely unmeasured. | mammary_closure.what_the_innate_arm_would_have_to_deliver() would be replaced by a kill_key on mammary_catalogue.agent('cd47_blockade'). |
 | CD47 on the surface of THIS tumour's cells | MEASURED ON THE WRONG CELL | The one canine mammary CD47 measurement is in the circulating MONOCYTES of tumour-bearing dogs. A monocyte displaying CD47 is not a tumour cell hiding behind it. The escape is carried as EXPECTED on the conserved mechanism, with its prevalence named as unmeasured rather than assumed. The proxy is a CD47 immunostain of canine mammary carcinoma tissue. | the basis of mammary_escapes.route('C7') would move from EXPECTED to SHOWN IN DOGS, and the agent would gain a prevalence to be scaled by. |
@@ -1930,3 +1930,111 @@ guard. What entry 13 got right was flagging them; what it got wrong was the magn
 characterisation of the other. The audit itself was worth running — the error was in reading "only its
 validator reads it" as "nothing reads it", when a validator that refuses a category is the strongest
 consumer a field can have.
+
+---
+
+## Twenty-first entry (2026-12-31) — the tablet's evidence read critically, and what each kind of evidence bounds
+
+**Two sibling lines read the dichloroacetate paper after entry 19 and both flagged it. One of their
+numbers is wrong and the substance is right.** Checked against the source:
+
+- **The benign responders are three, not five.** The per-case table gives the nine responders as solid
+  carcinoma, complex adenoma, fibroadenoma, benign mixed tumour, carcinoma in mixed tumour grade II,
+  grade I, carcinoma in mixed tumour, solid carcinoma grade I and tubular carcinoma grade I — so three
+  benign. The paper's *Discussion* says five, contradicting its own table, and that is the figure the
+  relay carried. The table is used, being per-case, and both of the paper's internal inconsistencies
+  are now on the record (it also says 25 animals in Methods and 19 everywhere else).
+- **The range does not move; only the rate does.** The strongest responder (−90.5%) and the weakest
+  (−30.8%) are both malignant, and the three benign ones (−76.0%, −64.2%, −44.9%) sit between them. So
+  restricting to malignant dogs leaves 0.368–2.354 natural logs unchanged and takes the response rate
+  from **9 of 19 to 6 of 16**.
+- **The measurement is the real objection and it is now a ceiling.** Volume is width × length × height
+  by **caliper**, no imaging, up to three lesions summed, and the authors warn that *"several factors
+  contribute to the final volume of a solid tumor, such as the estrous cycle, connective tissue
+  edema"* — the same sentence naming inflammation and mastitis — and that it *"should be evaluated
+  with caution"*. They separately report erythema and swelling falling. So part of each fall is oedema
+  resolving. Wired with `bound="ceiling"`, which halves the central estimate: **1.37 → 0.69 natural
+  logs**, and the one-off axis 3.90 → 3.22. There is also no control arm.
+- **The anaemia is now charged, not just noted.** Grade 1 anaemia in 5 of 19 over fifteen days, with
+  haematocrit falling 47.8% → 43.6% (p=0.02). The serious-event row is a true zero and the whole-course
+  budget reads serious events, so without an any-grade row the agent entered the model looking free of
+  harm, which it is not.
+
+**On the three-way split of evidence, stated differently here, because the difference is load-bearing.**
+A sibling line put it as *"response-derived evidence is not licensed to carry a depth of kill at all"*.
+That is too strong in one direction and not strong enough in the other.
+
+- *Too strong*: a volume falling from 13.8 to 1.3 cm³ **is** a measurement of mass removed, and refusing
+  it any depth throws away the only direct measurement of mass removed that exists in this disease. What
+  a response cannot establish is **clearance** — that the last cell went — and this model never asks it
+  to. A response enters on the one-off log-kill axis; clearance is the separate condition
+  `min_t ln N(t) ≤ 0`; `the_two_axes()` reports them apart.
+- *Not strong enough*: the objection that bites is not the evidence **class** but the **measurement**. A
+  caliper reading with the authors' own oedema warning is a ceiling on depth. That is a property of the
+  instrument, and it is now wired as one.
+
+So the split is about **what each kind bounds**: time-derived bounds the *sustained* kill and is capped
+at 1.0; response-derived bounds the *depth* and is not capped; concentration-against-potency establishes
+*arrival* and, on this line, carries no depth at all — entry 16 showed `_kappa` borrows a cytotoxic κ on
+that path, so the third category is **empty here**.
+
+**What survives of entry 19.** The shape, not the figure: an oral metabolic agent, measurable in
+non-advanced dogs, is the right thing to look for, and the route-before-effect-size rule stands — a
+tablet reaches a deposit nobody can find and an injection does not. The agent stays in the recorded
+programme at a halved, bounded, malignant-only figure with its harm charged, which is a weaker claim
+than entry 19 made and a better-supported one.
+
+---
+
+## Twenty-second entry (2026-12-31) — the responding state, the potency endpoint, and two checks that came back clean
+
+Four things, three of them from sibling lines, and the largest is a fault of this line's own.
+
+**A ONE-OFF DEPTH WAS BEING CHARGED TO EVERY DOG (found and fixed; the largest of the four).** A
+one-off log-kill is read off the dogs whose tumours actually fell. The model charged it to every dog,
+which credits the responder's depth to the dogs the same paper records as stable or progressing. The
+catalogue's own words said so and nothing read them: *"nine had measured tumour shrinkage, nine were
+stable, one progressed."* The repair is **not** to multiply the depth by the response rate — that
+charges every dog a fraction of a response nobody had. It is to draw the **state** per dog and charge
+a non-responder **zero**. Agents now carry `responds_in`, naming their cohort's response rate, and an
+agent with no rate must be on `ONE_OFF_CREDITED_TO_EVERY_DOG` with a reason — only the operation
+qualifies, because a complete excision is a margin status, not a tumour that happened to shrink.
+
+| one-off agent | responder depth | charged | dogs charged zero |
+|---|---|---|---|
+| bed gene transfer (4 of 5 responded) | 2.005 logs | 1.495 | 25% |
+| dichloroacetate (6 of 16) | 0.681 | 0.259 | 62% |
+| injected virus (11 of 11) | 0.532 | 0.508 | 4% |
+
+The virus is the control: every dog in its cohort responded, so the gate is **inert by measurement
+rather than by assumption**, and it is still asked of that agent, with its rate registered as 11 of 11
+so a later cohort holding a non-responder changes the model by changing a number. Its 4% is the honest
+remainder — eleven dogs cannot establish a certainty.
+
+**A PROLIFERATION IC50 CANNOT ESCAPE THE ARREST CEILING (the sibling method, refined).** A line
+offered the constructive move: re-derive an agent onto the concentration-against-potency footing
+rather than replace it, using a laboratory potency against the free level achievable in a dog. Sound,
+and available here — lapatinib has both halves. But the potency assay measured *"the concentration
+that halves **proliferation**"*, a **cytostatic** endpoint whose maximum possible effect is 100%
+inhibition of division, which is arrest, which is κ = 1.0 exactly. So the re-derivation lands back at
+the same ceiling, mechanically rather than evidentially. **The general form, and it narrows the
+search:** concentration-against-potency escapes the cap only if the potency is a **cytotoxic**
+endpoint — a clonogenic survival fraction, an LC50, an EC50 for death — never a growth-inhibition
+endpoint. Most published figures are proliferation assays, so most such re-derivations land back at
+the cap. `potency_endpoints()` sorts them and returns none qualifying here.
+
+**THE TOXICITY CAP IS THE STRICT VALUE (checked, clean).** A sibling line found its own organ cap coded
+at 0.5 against the project's one-serious-event-in-three. Here `BUDGET_PER_ORGAN = 0.33`, commented
+*"one serious event in three dogs, over the whole course"*. So the earlier finding that toxicity stopped
+binding once the per-cycle compounding was corrected is a fact about the drugs, not about a generous cap.
+
+**NO IN-VITRO FIGURE IS GRADED AS A MEASUREMENT (checked, clean).** A sibling line had eighteen
+in-vitro concentrations at the MEASURED grade; a cell-line IC50 is a floor on what a dog needs, not a
+measurement in one. Swept all 150 inputs here: two in-vitro figures, both **TRANSFERRED**, none MEASURED.
+The sweep incidentally proved the `SubjectMismatch` guard bites — it stopped the first pass dead on an
+input about inflammatory disease being read as though it were about the covered case.
+
+**What this does to the headline: nothing, and that is the point.** The κ sum is untouched, because
+every one-off sits on the other axis. Nothing held before and nothing holds now; the one-off axis falls
+3.90 → 3.22 → about 2.26 natural logs across the last two entries. Each correction made the programme
+weaker and better supported, which is the direction every audit on this line has run.

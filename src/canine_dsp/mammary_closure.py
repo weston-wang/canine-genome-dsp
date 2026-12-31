@@ -85,6 +85,84 @@ HOW_EACH_AGENTS_KILL_WAS_MEASURED = {
 
 # The survival gain each time-derived agent's kappa rests on, and the days it was dosed for, both
 # read from the agent's own source. From the spleen line, reached from this line's ceiling result.
+# Every potency figure on this line, with the ENDPOINT its assay measured. A re-derivation onto the
+# concentration-against-potency footing escapes the arrest cap only if the endpoint is cytotoxic.
+POTENCY_ENDPOINTS = {
+    "access.lapatinib_ic50_canine_mammary_cells": (
+        "cytostatic",
+        "its own words: 'lapatinib concentration that HALVES PROLIFERATION of canine mammary "
+        "carcinoma cells'. A proliferation IC50's maximum possible effect is no growth at all"),
+}
+
+A_PROLIFERATION_IC50_CANNOT_ESCAPE_THE_CAP = """A SIBLING LINE OFFERS THE CONSTRUCTIVE MOVE: AN AGENT
+CAN BE RE-DERIVED ONTO AN ADMISSIBLE FOOTING RATHER THAN REPLACED -- for a drug, a laboratory potency
+against the free level achievable in a dog, which needs no new trial. The method is sound. On this
+line it does not work, and the reason is mechanistic rather than evidential.
+
+The one agent here with both halves is lapatinib: a measured concentration in resected tumour
+(1.0-6.5 uM, itself already graded a ceiling) and a laboratory potency in this disease's own canine
+cells (0.1-3.0 uM). So the re-derivation is available today. But read what the potency ASSAY measured:
+
+    "lapatinib concentration that HALVES PROLIFERATION of canine mammary carcinoma cells"
+
+That is a CYTOSTATIC endpoint. Its maximum possible effect is 100% inhibition of division -- which is
+arrest, which is kappa = 1.0 exactly. A proliferation IC50 can establish that a drug completely stops
+cells dividing; it cannot establish that the drug kills, because "fewer cells than you started with"
+is not on the assay's scale. So re-deriving lapatinib from concentration against this potency lands
+back at the same ceiling, by the same argument as the survival-derived kills.
+
+THE GENERAL FORM, and it narrows what to search for: concentration-against-potency escapes the arrest
+cap ONLY IF THE POTENCY IS A CYTOTOXIC ENDPOINT -- a clonogenic survival fraction, an LC50, an EC50
+for death -- never a growth-inhibition endpoint (IC50, GI50). Most published figures are proliferation
+assays, so most such re-derivations land back at the cap, and a line counting them as uncapped has
+mis-sorted its own evidence. What this line would need is a clonogenic survival or LC50 figure for a
+catalogued agent in canine mammary carcinoma cells; that is a specific, searchable thing, and it is
+recorded here so the next pass searches for the endpoint rather than for another drug."""
+
+
+def potency_endpoints() -> dict:
+    """Which potency figures could carry an uncapped kill, by the endpoint their assay measured."""
+    cytotoxic = {k: v for k, v in POTENCY_ENDPOINTS.items() if v[0] == "cytotoxic"}
+    return {
+        "by figure": {k: {"endpoint": v[0], "why": v[1]} for k, v in POTENCY_ENDPOINTS.items()},
+        "could carry an uncapped kill": tuple(cytotoxic),
+        "verdict": (
+            f"{len(cytotoxic)} of {len(POTENCY_ENDPOINTS)} potency figures here have a cytotoxic "
+            f"endpoint. A proliferation IC50's ceiling is total arrest, i.e. kappa 1.0, so "
+            f"re-deriving an agent from concentration against one lands back at the same cap. What "
+            f"would change it is a clonogenic survival fraction or an LC50 in this disease's canine "
+            f"cells, which is a specific searchable thing rather than another drug"),
+    }
+
+
+WHAT_EACH_KIND_OF_EVIDENCE_BOUNDS = """THREE KINDS OF EVIDENCE, AND THE SPLIT IS ABOUT WHAT EACH
+ONE BOUNDS RATHER THAN ABOUT WHICH IS LICENSED.
+
+    TIME-DERIVED (a lengthened survival). Bounds the SUSTAINED kill, and is capped at 1.0 -- the whole
+    growth rate removed, no more -- because stopping a drug that only stalls lets growth resume at
+    once. 88% of this catalogue. Only a gain outlasting the dosing window escapes the cap.
+
+    RESPONSE-DERIVED (a measured fall in tumour volume). Bounds the DEPTH of kill -- a one-off
+    log-kill -- and says NOTHING about clearance. It is not capped, because a mass that halves has
+    halved however fast it was growing.
+
+    CONCENTRATION-AGAINST-POTENCY. Establishes ARRIVAL. On this line it carries no depth at all:
+    `_kappa` on that path returns a borrowed cytotoxic kappa (see entry 16), so the third category is
+    EMPTY here, whatever it may be elsewhere.
+
+A SIBLING LINE PUT IT AS "response-derived evidence is not licensed to carry a depth of kill at all",
+and that is too strong in one direction and not strong enough in the other. Too strong: a volume
+falling from 13.8 to 1.3 cm3 IS a measurement of mass removed, and refusing it any depth throws away
+the only direct measurement of mass removed that exists in this disease. The thing a response cannot
+establish is CLEARANCE -- that the last cell went -- and this model never asks it to: a response
+enters on the one-off log-kill axis while clearance is the separate condition min_t ln N(t) <= 0, and
+the two are reported separately by the_two_axes(). Not strong enough: the objection that bites is not
+the evidence CLASS but the MEASUREMENT. A volume read with a caliper, in a paper whose authors warn
+that oedema, inflammation and mastitis contribute and who report swelling falling, is a CEILING on
+depth. That is a property of the instrument, not of the category, and it is now wired as one --
+the ceiling halves the central estimate, taking this agent from 1.37 to 0.69 natural logs."""
+
+
 HOLDING_IS_NOT_CLEARING = """HOLDING AND CLEARING COME APART, AND THIS LINE FAILS THE FIRST ONE.
 
 The requirement identity is kappa_needed = 1 + ln(10)*B/(g*T). The leading 1.0 is HOLDING -- the kill

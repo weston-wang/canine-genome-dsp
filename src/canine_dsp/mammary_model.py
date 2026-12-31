@@ -170,10 +170,34 @@ def _kappa(agent: cat.Agent, rng: np.random.Generator, n: int, d: Draw) -> np.nd
     raise UnknownName(agent.kill_kind)
 
 
+#: An agent whose one-off depth is credited to EVERY dog must say why. Only the operation
+#: qualifies, and only because its figure is a margin status rather than a response: a complete
+#: excision is not a tumour that happened to shrink.
+ONE_OFF_CREDITED_TO_EVERY_DOG = ("mastectomy",)
+
+
 def _one_off_logs(agent: cat.Agent, rng: np.random.Generator, n: int) -> np.ndarray:
+    """The one-off depth, charged ONLY to the dogs in the responding state.
+
+    THE FAULT THIS CLOSES. A one-off log-kill is read off the dogs whose tumours actually fell.
+    Charging it to every dog credits the responder's depth to the dogs the same paper records as
+    stable or progressing -- the per-dog-state-as-a-rate fault, in its generous direction. The
+    repair is NOT to multiply the depth by the response rate, which would charge every dog a
+    fraction of a response nobody had; it is to draw the STATE per dog and charge a non-responder
+    zero, because the measurement says that dog's tumour did not fall.
+    """
     if agent.kill_kind != cat.ONE_OFF:
         return np.zeros(n)
-    return LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
+    logs = LEDGER.get(agent.kill_key, f"model:{agent.key}").draw(rng, n)
+    if not agent.responds_in:
+        if agent.key not in ONE_OFF_CREDITED_TO_EVERY_DOG:
+            raise UnknownName(
+                f"{agent.key} carries a one-off depth with no response rate and is not on the list "
+                f"of agents credited to every dog. Either register its cohort's response rate as "
+                f"`responds_in`, or add it to ONE_OFF_CREDITED_TO_EVERY_DOG with the reason.")
+        return logs
+    p = LEDGER.get(agent.responds_in, f"model:{agent.key}").draw(rng, n)
+    return logs * (rng.random(n) < p)
 
 
 #: Sites that are NOT where this disease's treatment trials measured their effect. Every kill rate

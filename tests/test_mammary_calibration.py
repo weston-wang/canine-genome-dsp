@@ -328,7 +328,76 @@ def test_the_systemic_shrinkage_agent_is_scoped_and_its_response_rate_is_kept_vi
         "this is the only kill with an early-stage cohort behind it; if it stops being credited "
         "there, stage I has nothing but an agent whose trials found no survival difference")
     resp = LEDGER.get("response.dichloroacetate", "the response-state check")
-    assert resp.value == (9, 19), "the response rate must stay on the face of the record"
+    assert resp.value == (6, 16), (
+        "restricted to the malignant dogs: three of the nine responders were benign by the paper's "
+        "own per-case table, and this line's scope makes a benign tumour a precursor state")
     # and it must not be gated on finding out which dogs respond (Wes's standing rule)
     note = (LEDGER.get("kill.dichloroacetate_shrinkage", "x").note or "").lower()
     assert "never gated" in note or "both states" in note
+
+
+def test_a_proliferation_ic50_cannot_be_counted_as_an_uncapped_kill():
+    """The re-derivation a sibling line proposes needs a CYTOTOXIC endpoint, and this line has none.
+
+    The method is sound: a laboratory potency against the free level achievable in a dog turns a
+    survival-derived figure into a concentration-against-potency one without a new trial. Lapatinib
+    has both halves here, so the move is available. But the potency assay measured the concentration
+    that HALVES PROLIFERATION, whose maximum possible effect is total arrest -- kappa 1.0 exactly.
+    So the re-derivation lands back at the same ceiling, and the reason is mechanistic.
+    """
+    r = cl.potency_endpoints()
+    assert r["could carry an uncapped kill"] == (), (
+        "a potency figure may only be called uncapped if its assay endpoint was cytotoxic")
+    for key, row in r["by figure"].items():
+        assert row["endpoint"] in ("cytostatic", "cytotoxic"), key
+        assert row["why"], f"{key} must say how its endpoint was read"
+
+    # The one figure here is read off a proliferation assay, and the ledger's own words say so.
+    ic50 = LEDGER.get("access.lapatinib_ic50_canine_mammary_cells", "the endpoint check")
+    assert "proliferation" in ic50.what.lower(), (
+        "if this input's wording changes, the cytostatic classification must be re-read, not kept")
+
+
+def test_a_one_off_depth_is_charged_only_to_the_dogs_in_the_responding_state():
+    """A kill measured in responders is not a kill every dog gets.
+
+    The repair is NOT to multiply the depth by the response rate, which would charge every dog a
+    fraction of a response nobody had. It is to draw the STATE per dog and charge a non-responder
+    ZERO, because the paper records that dog's tumour as stable or growing.
+    """
+    import canine_dsp.mammary_catalogue as cat
+    import canine_dsp.mammary_model as mm
+
+    for a in cat.AGENTS:
+        if a.kill_kind != cat.ONE_OFF:
+            continue
+        # Every one-off agent either names its cohort's response rate or is on the list of agents
+        # credited to every dog, with a reason. Silence is not allowed.
+        assert a.responds_in or a.key in mm.ONE_OFF_CREDITED_TO_EVERY_DOG, (
+            f"{a.key} carries a one-off depth with neither a response rate nor a stated reason "
+            f"for charging every dog")
+
+    # The gate must BITE, not merely exist: the two agents whose cohorts held non-responders must
+    # charge a real share of dogs nothing at all.
+    rng = np.random.default_rng(11)
+    for key, least_zero in (("dichloroacetate", 0.40), ("bed_gene_transfer", 0.10)):
+        agent = next(a for a in cat.AGENTS if a.key == key)
+        charged = mm._one_off_logs(agent, rng, 40000)
+        share_zero = float((charged == 0.0).mean())
+        assert share_zero >= least_zero, (
+            f"{key}: only {share_zero:.0%} of dogs are charged zero; its cohort's response rate "
+            f"says the non-responding state is commoner than that")
+        responder_depth = LEDGER.get(agent.kill_key, "the responding-state check").draw(
+            np.random.default_rng(11), 40000)
+        assert charged.mean() < responder_depth.mean(), (
+            f"{key}: charging the responding state must deliver LESS than crediting every dog")
+
+    # The virus is the control: every dog in its cohort responded, so the gate is inert BY
+    # MEASUREMENT. It must still be asked, and 11 dogs may not be read as a certainty.
+    virus = next(a for a in cat.AGENTS if a.key == "in_situ_cpmv")
+    assert virus.responds_in, "the gate must be asked of the universal-response agent too"
+    rate = LEDGER.get(virus.responds_in, "the responding-state check")
+    assert rate.value == (11, 11)
+    drawn = rate.draw(np.random.default_rng(3), 20000)
+    assert drawn.max() <= 1.0 and drawn.mean() < 1.0, (
+        "eleven of eleven is not a measured certainty; the posterior must sit below 1")

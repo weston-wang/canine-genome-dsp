@@ -59,7 +59,7 @@ diagnosis. Every figure on this page is computed by the model and written in by
 of good drugs.</strong></p>
 <p>Clearing a site needs a sustained kill of <strong>1.21&times;</strong> the tumour's
 growth rate. The whole catalogue, combined and at the highest doses a dog survives, delivers
-<strong>0.48</strong>. The gap is <strong>0.74</strong>, and it cannot be
+<strong>0.47</strong>. The gap is <strong>0.74</strong>, and it cannot be
 closed by adding more agents of the kind this catalogue holds.</p>
 <p>Of 695 route-by-site combinations: <strong>0 closed on the
 arithmetic</strong>, 0 closed only on a trial's own outcome, 695 open either
@@ -71,7 +71,7 @@ way. Open on every reading: <strong>adrenal gland, axillary node, blood, bone, b
 <figure>
 <svg viewBox="0 0 860 330" role="img" aria-label="A kill rate derived from a
  survival-time ratio is mathematically capped below the tumour's growth rate, while clearing a site
- requires a rate above it. The programme's 0.48 sits below the cap; the
+ requires a rate above it. The programme's 0.47 sits below the cap; the
  1.21 it needs sits above it.">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
@@ -102,13 +102,13 @@ way. Open on every reading: <strong>adrenal gland, axillary node, blood, bone, b
   <text x="0" y="310" font-size="11" fill="currentColor">0.0</text>
   <line x1="36" y1="246" x2="820" y2="246" stroke="currentColor" stroke-dasharray="5 4"/>
   <text x="640" y="241" font-size="11" fill="currentColor">kill = growth: the ceiling a survival ratio cannot pass</text>
-  <rect x="60" y="277" width="150" height="29"
+  <rect x="60" y="278" width="150" height="28"
         fill="currentColor" opacity="0.25" stroke="currentColor"/>
-  <text x="60" y="322" font-size="12" fill="currentColor">delivered 0.48</text>
+  <text x="60" y="322" font-size="12" fill="currentColor">delivered 0.47</text>
   <rect x="240" y="233" width="150" height="73"
         fill="#c2410c" opacity="0.30" stroke="#c2410c"/>
   <text x="240" y="322" font-size="12" fill="currentColor">needed 1.21</text>
-  <line x1="420" y1="233" x2="420" y2="277"
+  <line x1="420" y1="233" x2="420" y2="278"
         stroke="#c2410c" marker-end="url(#a)" marker-start="url(#a)"/>
   <text x="432" y="259" font-size="12" fill="currentColor">
     the gap: 0.74, and no number of survival-calibrated agents can cross the dashed line
@@ -296,9 +296,9 @@ arm it anchors: the stratum, the operation, and whether adjuvant treatment was g
 <table>
 <tr><th>test</th><th>what the count supports</th><th>the model says</th><th></th></tr>
 <tr><td>any progression, surgery alone, mixed over the strata</td><td>38.9&ndash;49.2%</td><td>59.3%</td><td><strong>FAILS</strong></td></tr>
-<tr><td>local recurrence, the treated arm, mixed over the strata</td><td>1.6&ndash;22.5%</td><td>49.8%</td><td><strong>FAILS</strong></td></tr>
+<tr><td>local recurrence, the treated arm, mixed over the strata</td><td>1.6&ndash;22.5%</td><td>51.7%</td><td><strong>FAILS</strong></td></tr>
 <tr><td>the clearing half and the survival half agree on who the operation cured</td><td>77.9&ndash;81.9%</td><td>79.0%</td><td>passes</td></tr>
-<tr><td>the model reproduces the DIFFERENCE the trial measured between the arms</td><td>5.0&ndash;30.0%</td><td>9.5%</td><td>passes</td></tr>
+<tr><td>the model reproduces the DIFFERENCE the trial measured between the arms</td><td>5.0&ndash;30.0%</td><td>7.6%</td><td>passes</td></tr>
 </table>
 
 <p><strong>Three of the four fail, and they are left failing with their cause named.</strong> The
@@ -339,7 +339,7 @@ proxy to search next rather than a conclusion.</li>
 </ul>
 
 <footer>
-<p>149 graded inputs across 90 published sources, none assumed; each sampled at
+<p>152 graded inputs across 90 published sources, none assumed; each sampled at
 its grade, with a test proving the grade changes an output rather than decorating it. The dated
 ledger with the reasoning and the citations is <code>docs/MAMMARY_STATUS.md</code>; the
 plain-language report is <code>docs/MAMMARY_DURABLE_RESPONSE.md</code>. Branch

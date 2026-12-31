@@ -958,12 +958,26 @@ LEDGER.add(
           note="The only agent on this line with measured shrinkage, and it acts at one site."),
     Input("kill.dichloroacetate_shrinkage", "reduction in tumour volume, in natural logs, in a dog "
           "that responds to oral dichloroacetate", EFFICACY, MEASURED, ("kluthcovsky2024",),
-          "range", (0.368, 2.354), about=THIS_DISEASE,
-          derivation="Per-dog volumes before and after 15 days of 10 mg/kg every 12 h, the nine "
-                     "responders of 19: 13.8->1.3, 34.2->8.2, 95.6->25.7, 1.4->0.5, 52.5->28.9, "
-                     "33.2->18.8, 1.0->0.6, 13.9->9.2, 3.9->2.7 cm3, i.e. falls of 90.5% down to "
-                     "30.8%. As natural logs of volume that is 2.354 at the strongest and 0.368 at "
-                     "the weakest. Nine more dogs had stable disease and one progressed.",
+          "range", (0.368, 2.354), bound="ceiling", about=THIS_DISEASE,
+          derivation="Per-dog volumes before and after 15 days of 10 mg/kg every 12 h, restricted to "
+                     "the MALIGNANT responders because this line's scope makes a benign tumour a "
+                     "precursor state and not the disease: case 1 solid carcinoma 13.8->1.3, case 3 "
+                     "solid carcinoma grade I 95.6->25.7, case 6 carcinoma in mixed tumour grade II "
+                     "33.2->18.8, case 7 carcinoma in mixed tumour grade I 1.0->0.6, case 8 "
+                     "carcinoma in mixed tumour 13.9->9.2, case 9 tubular carcinoma grade I "
+                     "3.9->2.7 cm3. Falls of 90.5% down to 30.8% = 2.354 to 0.368 natural logs. THE "
+                     "RANGE IS UNCHANGED BY THE RESTRICTION, because the strongest and the weakest "
+                     "responders are both malignant and the three benign ones (76.0%, 64.2%, 44.9%) "
+                     "sit between them; only the RATE changes, 9 of 19 to 6 of 16. A CEILING RATHER "
+                     "THAN A VALUE: volume is width x length x height by CALIPER on days 0, 7 and "
+                     "15, no imaging, up to three lesions summed, and the authors warn in their own "
+                     "words that \"several factors contribute to the final volume of a solid tumor, "
+                     "such as the estrous cycle, connective tissue edema\" -- the same sentence "
+                     "naming inflammation and mastitis -- and that the variation \"should be "
+                     "evaluated with caution\". They separately report erythema and swelling "
+                     "falling. So an unknown part of each fall is oedema resolving rather than "
+                     "tumour leaving, and the measurement bounds the truth from above. No control "
+                     "arm either.",
           note="THE MOST USEFUL SHRINKAGE MEASUREMENT ON THIS LINE, for a reason that has nothing to "
                "do with its size: IT IS AN ORAL DRUG. The injected virus has the same kind of "
                "evidence but cannot be given to a deposit nobody can find, which is the whole "
@@ -978,13 +992,51 @@ LEDGER.add(
                "retired HER2 and IGF1R here -- except that a response is a STATE OF THE DOG rather "
                "than an unmeasurable antigen, so the verdict is reported in both states with the "
                "prior, never gated on finding out which."),
+    Input("response.bed_gene_transfer", "dogs whose tumour responded to the gene-transfer depot, "
+          "of those in whom a measurable lesion was left to assess", EFFICACY, MEASURED,
+          ("finocchiaro2018",), "count", (4, 5), about=THIS_DISEASE,
+          derivation="One complete and three partial responses in the five dogs with measurable "
+                     "disease left to assess. THE DEPTH FIGURE AND THIS RATE COME FROM THE SAME "
+                     "FIVE DOGS, so the log-kill is what a RESPONDER got and this is the chance of "
+                     "being one. The surrounding trial holds 36 dogs, but the other 31 had no "
+                     "measurable lesion to respond, which is why the denominator is 5 and not 36.",
+          note="Charging the responder's depth to a non-responder is the per-dog-state-as-a-rate "
+               "fault in its generous direction, and it is what this input exists to stop."),
+    Input("response.in_situ_cpmv", "dogs whose injected tumour fell in volume, of those given the "
+          "virus", EFFICACY, MEASURED, ("valdivia2023",), "count", (11, 11), about=THIS_DISEASE,
+          derivation="All 11 dogs given the virus had a fall in the injected lesion's volume, "
+                     "5.8% to 63.2%.",
+          note="EVERY dog in this cohort responded, so the per-dog gate is inert for this agent BY "
+               "MEASUREMENT rather than by assumption. Kept explicit so the gate is seen to have "
+               "been asked of this agent too, and so that a later cohort containing a "
+               "non-responder changes the model by changing this number rather than by needing "
+               "the gate to be invented again."),
     Input("response.dichloroacetate", "dogs whose tumour volume fell on oral dichloroacetate, of "
-          "those given it", EFFICACY, MEASURED, ("kluthcovsky2024",), "count", (9, 19),
+          "those given it", EFFICACY, MEASURED, ("kluthcovsky2024",), "count", (6, 16),
           about=THIS_DISEASE,
-          derivation="9 of 19 reduced, 9 stable, 1 progressed, over 15 days.",
+          derivation="9 of 19 dogs reduced over 15 days, 9 stable, 1 progressed. Restricted to the "
+                     "MALIGNANT dogs, which the paper puts at 16 of 19 (84.2%): three of the nine "
+                     "responders were benign by the per-case table (complex adenoma, fibroadenoma, "
+                     "benign mixed tumour), leaving 6 of 16. TWO INTERNAL INCONSISTENCIES IN THE "
+                     "SOURCE, recorded rather than resolved: its Methods says 25 animals while the "
+                     "rest reports 19, and its Discussion refers to FIVE benign dogs showing "
+                     "reduction where its own per-case table shows THREE. The table is used because "
+                     "it is per-case, and the discrepancy is why this figure is not treated as "
+                     "firmer than it is.",
           note="Read as a state of the dog, not as a gate. Tumours scoring COX-2 at 3 and 4 were "
                "significantly associated with stable disease or progression, which is a direction "
                "rather than a predictor and is not used."),
+    Input("harm.dichloroacetate_anaemia_any_grade", "dogs with anaemia of any grade on oral "
+          "dichloroacetate, of those given it", HARM, MEASURED, ("kluthcovsky2024",), "count",
+          (5, 19), period_days=15, event_kind=ANY_GRADE, about=THIS_DISEASE,
+          derivation="Grade 1 anaemia in five of 19 (26.3%) over fifteen days, with haematocrit "
+                     "falling from a mean 47.8% to 43.6% (p=0.02) and leukocytes from 11.7 to 9.6 "
+                     "x10^3/uL (p=0.04). No neutropenia or thrombocytopenia, and no dog stopped.",
+          note="CHARGED, NOT JUST NOTED. The serious-event row for this agent is a true zero and the "
+               "whole-course budget reads serious events, so without this row the agent would enter "
+               "the model looking free of harm, which it is not. Fifteen days is the measured "
+               "exposure; a drug that moved haematocrit four points in a fortnight is the row to "
+               "watch if it is ever given across the course rather than before one operation."),
     Input("harm.dichloroacetate_serious", "dogs with a serious adverse event on oral "
           "dichloroacetate, of those given it", HARM, MEASURED, ("kluthcovsky2024",), "count",
           (0, 19), period_days=15, event_kind=SERIOUS, about=THIS_DISEASE,

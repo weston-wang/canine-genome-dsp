@@ -91,6 +91,15 @@ class Agent:
     # and says so, so that the same anaesthetic is never charged twice either.
     anaesthetic_episodes: int = 0
     episodes_key: str = ""              # a ledger key where the count is itself an input
+    # A ONE-OFF KILL MEASURED IN RESPONDERS IS NOT A KILL EVERY DOG GETS. The depth figure for a
+    # one-off agent is read off the dogs whose tumours actually fell; the dogs whose tumours were
+    # stable or grew sit in the same cohort and contribute no shrinkage at all. Charging the
+    # responder's depth to every dog is the per-dog-state-as-a-rate fault in its GENEROUS
+    # direction. This names the ledger key holding that cohort's response rate; the model draws a
+    # per-dog Bernoulli from it and charges a NON-RESPONDER ZERO rather than charging every dog a
+    # share. Empty means no measured response rate exists, which is NOT the same as every dog
+    # responding -- an agent whose cohort was universal says so with a rate of n-of-n.
+    responds_in: str = ""
     only_at_sites: tuple[str, ...] = ()          # a local agent acts only where it is put
     only_in_stages: tuple[str, ...] = ()
     # (route key, why it is exempt) or (route key, why, sites the exemption is limited to).
@@ -302,6 +311,7 @@ AGENTS: tuple[Agent, ...] = (
     Agent("bed_gene_transfer", "suicide-gene and interferon-beta lipoplexes into the tumour bed",
           es.LOCAL_DELIVERY, EXISTS_TODAY, "biological", ONE_OFF,
           "surgery.log_kill_local_gene_transfer",
+          responds_in="response.bed_gene_transfer",
           harms=((SKIN, "harm.vaccine_in_the_bed_serious"),),
           days=1, only_at_sites=("operated field",),
           only_in_stages=("stage II", "stage IIIA", "stage IIIB"),
@@ -314,6 +324,7 @@ AGENTS: tuple[Agent, ...] = (
                "measured shrinkage (1 complete and 3 partial responses in 5 dogs)."),
     Agent("dichloroacetate", "oral sodium dichloroacetate", es.TARGETED, EXISTS_TODAY,
           "small molecule", ONE_OFF, "kill.dichloroacetate_shrinkage",
+          responds_in="response.dichloroacetate",
           harms=((GUT, "harm.dichloroacetate_serious"),
                  (MARROW, "harm.dichloroacetate_serious")),
           days=15, only_in_stages=("stage I", "stage II", "stage IIIA", "stage IIIB"),
@@ -338,6 +349,7 @@ AGENTS: tuple[Agent, ...] = (
     Agent("in_situ_cpmv", "empty cowpea mosaic virus injected into the lesion or the bed",
           es.LOCAL_DELIVERY, EXISTS_TODAY, "biological", ONE_OFF,
           "surgery.log_kill_in_situ_cpmv",
+          responds_in="response.in_situ_cpmv",
           harms=((SKIN, "harm.in_situ_cpmv_serious"),),
           days=1, only_at_sites=("operated field",),
           only_in_stages=("stage I", "stage II"),
