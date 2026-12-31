@@ -93,14 +93,30 @@ def _escapes_that_touch(regimen: Regimen, stratum: Stratum, costs: dict) -> tupl
     return free, priced
 
 
+_CACHE: dict = {}
+
+
+def _cached(regimen: Regimen, stratum: Stratum, compartment: Compartment, mode: str, q: float,
+            course_days: float, acquired: bool):
+    """A route table asks the same question twenty times over, so the answer is kept. The key is
+    the programme's CONTENT -- its agents and their doses -- not its name, because two programmes
+    with the same content give the same answer whatever they are called."""
+    key = (tuple(a.key for a in regimen.agents), tuple(sorted(regimen.doses.items())),
+           stratum, compartment, mode, q, course_days, acquired)
+    if key not in _CACHE:
+        get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
+        _CACHE[key] = worst_occupiable_route_with(get, regimen, stratum, compartment, mode, q,
+                                                  course_days, acquired)
+    return _CACHE[key]
+
+
 def worst_occupiable_route(regimen: Regimen, stratum: Stratum, compartment: Compartment,
                            course_days: Optional[float] = None, mode: str = "conservative",
                            q: float = 1.0, acquired: bool = True):
     get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
     if course_days is None:
         course_days = get("course_days_provisional")
-    return worst_occupiable_route_with(get, regimen, stratum, compartment, mode, q, course_days,
-                                       acquired)
+    return _cached(regimen, stratum, compartment, mode, q, course_days, acquired)
 
 
 def worst_occupiable_route_with(get, regimen: Regimen, stratum: Stratum, compartment: Compartment,
@@ -147,6 +163,10 @@ def worst_occupiable_route_with(get, regimen: Regimen, stratum: Stratum, compart
         alive = tuple(a.key for a in here if not a.defeated_by(route, stratum, displayed))
         return sub.kill_against(route, stratum, compartment, get, displayed, q=q), alive, route
 
+    # A set costing more than the floor allows cannot be a dog this programme is designed for, and
+    # cost only rises as a set grows, so the search stops there. That bound is what keeps it quick:
+    # without it the search walks the whole lattice to prove a negative.
+    ceiling = -math.log(floor)
     best = None
     seen = {frozenset()}
     tick = 0
@@ -154,6 +174,8 @@ def worst_occupiable_route_with(get, regimen: Regimen, stratum: Stratum, compart
     visited = 0
     while heap and visited < budget:
         cost, nxt, _t, chosen = heapq.heappop(heap)
+        if cost > ceiling:
+            break
         visited += 1
         multiple, alive, route = kill_and_survivors(chosen)
         if multiple <= 1.0:                       # at or below the growth bar: the site is not cleared
@@ -168,7 +190,7 @@ def worst_occupiable_route_with(get, regimen: Regimen, stratum: Stratum, compart
             tick += 1
             heapq.heappush(heap, (cost + costs[e.key], j + 1, tick, chosen + (e,)))
     if best is None:
-        return None                      # no dog, however rare, is left at or below the bar
+        return None            # no dog common enough to design for is left at or below the bar
     cost, chosen, multiple, alive, route = best
     share = math.exp(-cost)
     margin = bar * multiple - bar
@@ -178,94 +200,80 @@ def worst_occupiable_route_with(get, regimen: Regimen, stratum: Stratum, compart
         share >= floor, math.log(burden) / margin if margin > 0 else math.inf)
 
 
-@dataclass(frozen=True)
-class RouteResult:
-    stratum: Stratum
-    compartment: Compartment
-    route: tuple                 # escape keys
-    surviving: tuple             # agent keys that still kill this clone
-    defeated: dict               # agent key -> why it contributes nothing
-    kill_multiple: float         # combined kill, in multiples of the growth bar
-    margin_per_day: float
-    days_to_clear: float         # infinite where the margin is not positive
+def answer(regimen: Regimen, stratum: Stratum, compartment: Compartment,
+           course_days: Optional[float] = None, mode: str = "conservative",
+           q: float = 1.0) -> dict:
+    """One site in one lineage. Four answers, kept apart:
 
-    @property
-    def carried_by(self) -> int:
-        return len(self.surviving)
-
-
-def evaluate(regimen: Regimen, stratum: Stratum, compartment: Compartment,
-             mode: str = "conservative", q: float = 1.0) -> tuple:
-    """Every maximal route in one lineage at one site, with the agents that survive it."""
+      CLOSED    the commonest dog in which the programme fails is rarer than the floor, AND the
+                programme drives the burden below one cell inside the course it is given.
+      HOLDS     the margin is positive but too slow to clear inside that course. On this line that
+                is a distinct answer and not a soft closure: a ten-year remission here allows below
+                one surviving cell, so holding the disease down is not what is being asked.
+      OPEN      a dog common enough to design for is left at or below the growth bar.
+      NO AGENT  nothing in the programme has a stated access figure for this compartment, which is
+                neither zero access nor full access, and never a closure.
+    """
     get = LEDGER.for_a_verdict if mode == "conservative" else LEDGER.value
-    bar = reported_bar(stratum)
-    burden = _burden(stratum, mode)
-    displayed = C.displayed_antigens(stratum)
-    out = []
-    for route in maximal_routes(stratum, burden, mode):
-        agents = [a for a in regimen.agents if compartment in a.access]
-        surviving, defeated = [], {}
-        for a in agents:
-            why = a.defeated_by(route, stratum, displayed)
-            (defeated.__setitem__(a.key, why) if why else surviving.append(a.key))
-        for a in regimen.agents:
-            if compartment not in a.access:
-                defeated[a.key] = "no stated access to this compartment"
-        here = Regimen(regimen.name, tuple(a for a in agents), regimen.doses)
-        multiple = here.kill_against(route, stratum, compartment, get, displayed, q=q)
-        margin = bar * multiple - bar
-        out.append(RouteResult(
-            stratum, compartment, tuple(sorted(e.key for e in route)), tuple(sorted(surviving)),
-            defeated, multiple, margin,
-            math.log(burden) / margin if margin > 0 else math.inf))
-    return tuple(out)
-
-
-def answer(regimen: Regimen, stratum: Stratum, compartment: Compartment, course_days: float,
-           mode: str = "conservative", q: float = 1.0) -> dict:
-    """One site in one lineage: the worst route decides, and the answer names it."""
+    if course_days is None:
+        course_days = get("course_days_provisional")
     if not any(compartment in a.access for a in regimen.agents):
-        return {"answer": NO_AGENT, "routes": 0, "worst route": None,
-                "why": "no agent in this programme has a stated access figure for this "
-                       "compartment, and an absent figure is neither zero nor full access"}
-    results = evaluate(regimen, stratum, compartment, mode, q)
-    worst = min(results, key=lambda r: r.margin_per_day)
-    if worst.margin_per_day <= 0:
-        verdict = OPEN
-    elif worst.days_to_clear > course_days:
-        verdict = HOLDS
-    else:
-        verdict = CLOSED
-    return {"answer": verdict,
-            "routes": len(results),
-            "worst route": worst.route,
-            "carried by": worst.surviving,
-            "margin per day": worst.margin_per_day,
-            "days to clear": worst.days_to_clear,
-            "course allowed": course_days,
-            "why": ("the slowest route clears in %.0f days against a course of %.0f"
-                    % (worst.days_to_clear, course_days)) if verdict != OPEN else
-                   ("every agent that reaches this compartment is defeated by this route: "
-                    + "; ".join(f"{k} ({v})" for k, v in sorted(worst.defeated.items())))}
+        return {"answer": NO_AGENT, "why": "no agent in this programme has a stated access figure "
+                                           "for this compartment"}
+    w = worst_occupiable_route(regimen, stratum, compartment, course_days, mode, q)
+    if w is None:
+        burden = _burden(stratum, mode)
+        bar = reported_bar(stratum)
+        full = Regimen(regimen.name, tuple(a for a in regimen.agents if compartment in a.access),
+                       regimen.doses)
+        multiple = full.kill_against(frozenset(), stratum, compartment, get,
+                                     C.displayed_antigens(stratum), q=q)
+        days = math.log(burden) / (bar * multiple - bar)
+        return {"answer": CLOSED if days <= course_days else HOLDS,
+                "worst route": None, "share of dogs": 0.0,
+                "margin per day": bar * multiple - bar, "days to clear": days,
+                "course allowed": course_days,
+                "why": "no dog, however rare, is left at or below the growth bar"}
+    if w.occupiable:
+        return {"answer": OPEN, "worst route": w.escapes, "paid for": w.priced,
+                "share of dogs": w.share_of_dogs, "carried by": w.surviving,
+                "margin per day": w.margin_per_day, "days to clear": w.days_to_clear,
+                "course allowed": course_days,
+                "why": "about one dog in %.0f carries %s, and in that dog the programme is left at "
+                       "%.2f times the growth bar"
+                       % (1.0 / w.share_of_dogs, ", ".join(w.priced) or "nothing it pays for",
+                          w.kill_multiple)}
+    return {"answer": CLOSED if w.days_to_clear <= course_days else HOLDS,
+            "worst route": w.escapes, "paid for": w.priced, "share of dogs": w.share_of_dogs,
+            "carried by": w.surviving, "margin per day": w.margin_per_day,
+            "days to clear": w.days_to_clear, "course allowed": course_days,
+            "why": "the cheapest dog this programme fails in occurs about once in %.0f, below the "
+                   "floor of one in %.0f" % (1.0 / w.share_of_dogs, 1.0 / get("dog_type_floor"))}
 
 
-def table(regimen: Regimen, course_days: float, mode: str = "conservative", q: float = 1.0) -> dict:
+def table(regimen: Regimen, course_days: Optional[float] = None, mode: str = "conservative",
+          q: float = 1.0) -> dict:
     return {(s.name, c.name): answer(regimen, s, c, course_days, mode, q)
             for s in C.ALL_FOUR for c in Compartment}
 
 
-def conjunction(regimen: Regimen, course_days: float, mode: str = "conservative",
-                q: float = 1.0) -> dict:
-    """The verdict as a conjunction, never as odds (repository rule 12). Every lineage-and-site
-    cell has one of four answers, and the programme closes only if every cell reads CLOSED."""
+def conjunction(regimen: Regimen, course_days: Optional[float] = None,
+                mode: str = "conservative", q: float = 1.0) -> dict:
+    """The verdict as a conjunction, never as odds (repository rule 12). Every lineage-and-site cell
+    carries one of four answers and the programme closes only if every cell reads CLOSED. The share
+    of dogs beside an open cell is a WEIGHT ON THAT ROUTE, not a probability of success."""
     t = table(regimen, course_days, mode, q)
     counts = {a: sum(1 for v in t.values() if v["answer"] == a) for a in ANSWERS}
-    open_cells = tuple(k for k, v in t.items() if v["answer"] != CLOSED)
     return {"programme": regimen.name,
-            "closes": not open_cells,
+            "closes": all(v["answer"] == CLOSED for v in t.values()),
             "cells": len(t),
             "by answer": counts,
-            "cells that are not closed": open_cells,
+            "open cells": tuple(k for k, v in t.items() if v["answer"] == OPEN),
+            "holding cells": tuple(k for k, v in t.items() if v["answer"] == HOLDS),
+            "cells no agent reaches": tuple(k for k, v in t.items() if v["answer"] == NO_AGENT),
+            "by stratum": {s.name: {a: sum(1 for (st, _c), v in t.items()
+                                           if st == s.name and v["answer"] == a)
+                                    for a in ANSWERS} for s in C.ALL_FOUR},
             "tier mix": {tier.name: sum(1 for a in regimen.agents if a.tier is tier)
                          for tier in Tier},
             "antagonism": C.check_antagonism(a.key for a in regimen.agents)}

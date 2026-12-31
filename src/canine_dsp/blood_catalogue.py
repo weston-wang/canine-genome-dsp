@@ -171,8 +171,9 @@ Tag.ASPARAGINE_FROM_STROMA: "kill_fraction_kept_against_a_partial_escape",
                "scavenger cell is self-renewing rather than marrow-derived."),
     Agent("tbi_conditioning", "whole-body irradiation as conditioning", Axis.RADIATION,
           Tier.EXISTS_TODAY, Delivery.WHOLE_BODY_IRRADIATION, _p(BAR),
-          {SYS: "access_systemic", CSF: "access_systemic", BRAIN: "access_systemic",
-           EYE_A: "access_systemic", EYE_P: "access_systemic"}, FULL_TIME, division_gated=False,
+          {SYS: "access_systemic", CSF: "access_radiation_no_barrier",
+           BRAIN: "access_radiation_no_barrier", EYE_A: "access_radiation_no_barrier",
+           EYE_P: "access_radiation_no_barrier"}, FULL_TIME, division_gated=False,
           retains={
                    # radioresistance shifts the dose-response curve; it does not flatten it
                    Tag.LOW_LET_RESISTANCE: "kill_fraction_kept_against_a_partial_escape",

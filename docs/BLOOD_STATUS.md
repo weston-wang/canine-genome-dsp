@@ -20,7 +20,7 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 123 | `src/canine_dsp/blood_ledger.py` |
+| numbers, each with its population, source and direction | 124 | `src/canine_dsp/blood_ledger.py` |
 | of which measured in dogs with this disease | 50 | |
 | escapes, across 13 independent classes | 43 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
@@ -524,3 +524,64 @@ bare prior but a figure this disease's own response rates support.
   measured and response is not.
 - **The counts in this document are no longer written by hand.** A test reads this table and
   compares every row against the live code, so drift fails the suite.
+
+## B.8 The first route table, and what it says has to be closed (2026-12-31)
+
+`src/canine_dsp/blood_routes.py`, `tests/test_blood_routes.py`. Twenty cells: four lineages by five
+compartments, each carrying exactly one of four answers. Read at the conservative end of every input,
+at the hardest end of the burden prior, with every agent in the catalogue at full dose and before any
+toxicity or survival gate — so this is a ceiling on what the catalogue can do, not a programme.
+
+**Every cell is OPEN.** The table is not a menu of options; it is what every verdict is computed
+under, so each row below is a thing that has to be closed.
+
+| lineage | site | margin per day | commonest failing dog | mechanisms that dog pays for | agents still working |
+|---|---|---|---|---|---|
+| B lineage | body | −0.0374 | 1 in 41 | kinase spliced out, own asparagine, CD45 absent, complement brake | 6 |
+| T lineage | body | −0.0329 | 1 in 29 | kinase spliced out, own asparagine, CD45 absent | 6 |
+| myeloid | body | −0.0538 | 1 in 29 | kinase spliced out, own asparagine, CD45 absent | 5 |
+| undifferentiated | body | −0.0329 | 1 in 29 | kinase spliced out, own asparagine, CD45 absent | 6 |
+| all four | spinal fluid | −0.1227 | 1 in 3 | kinase spliced out | 1 |
+| all four | brain tissue | −0.1227 | every dog | nothing it has to pay for | 1 |
+| all four | front of the eye | −0.1227 | every dog | nothing it has to pay for | 1 |
+| all four | back of the eye | −0.1227 | every dog | nothing it has to pay for | 1 |
+
+Three structural facts come straight off it, and each is a different kind of problem:
+
+1. **The body is the near miss.** It is short by a fifth to a third of the growth rate, and it takes
+   three or four independent mechanisms in one dog to get there, which happens about once in thirty
+   to forty dogs. Six agents are still working in that dog; the shortfall is that each is weakened,
+   not that they are gone.
+2. **Three compartments are reached by exactly one agent, and one agent can never clear anything.**
+   Total-body irradiation is the only thing in the catalogue that reaches brain tissue or either eye
+   compartment, and at the calibrated potency of one times the growth bar a single agent cannot
+   exceed the bar by construction. These cells are open in EVERY dog and no resistance mechanism is
+   needed to make them so. Closing them is an access problem, not a resistance problem.
+3. **Counting agents is not counting independent mechanisms.** The spinal fluid has three agents,
+   but two of them are the same drug in two formulations, so one mechanism — the activating kinase
+   spliced out, in about one dog in three — removes two of the three at once. An agent list
+   overstates a catalogue's independence wherever two entries share an escape set.
+
+Checks run with this table, each from another line's finding:
+
+- **What the solver consumes is what the ledger records, through the stated transformation.** On
+  this line the two are not equal by construction, because a potency is recorded as a multiple of
+  the growth bar and consumed as a rate per day, so a naive equality check would pass whatever
+  happened. The test recomputes the consumed value from the recorded ones for every agent, every
+  lineage and every compartment it has access to, and separately checks that a partial escape
+  reduces the consumed kill by exactly the recorded fraction.
+- **The fluid route is not credited with tissue reach, nor the reverse.** The intrathecal agent
+  reaches the spinal fluid only; nothing credits it in brain tissue. Verified rather than assumed,
+  because it is the inverse of the bundling fault this project keeps finding.
+- **Radiation now carries its own access argument** (`access_radiation_no_barrier`) instead of
+  borrowing `access_systemic` for the brain and the eye. The figure is the same and the argument is
+  not: "blood-borne drug reaches tissue with no barrier" says nothing about the brain, and this
+  project has already recorded one case of an access figure travelling on an argument that did not
+  license it.
+- **The open count is reported per lineage,** not only for the binding cell, because a mixture can
+  hide a difference in the count while the binding cell barely moves.
+
+The search is bounded by occupiability rather than by a step count: a mechanism set costing more
+than the one-in-a-hundred floor allows cannot be a dog the programme is designed for, and cost only
+rises as a set grows, so the search stops there. Without that bound it walks the whole lattice to
+prove a negative.

@@ -682,6 +682,18 @@ convention(
     "function of the multiple, so the grid locates the steps rather than measuring a curve.",
     role=Role.METHOD)
 convention(
+    "access_radiation_no_barrier", 1.0, "fraction of the dose delivered",
+    "Total-body irradiation reaches the spinal fluid, the brain and the eye in full, because a "
+    "photon beam has no barrier to cross. THIS IS A SEPARATE KEY FROM `access_systemic` ON PURPOSE. "
+    "The conditioning agent was borrowing the systemic key for all four of those compartments, and "
+    "`access_systemic` is a statement about blood-borne drug reaching tissue with no barrier -- an "
+    "argument that says nothing about the brain. The figure is the same; the argument is not, and "
+    "this project has already recorded one case where an access figure travelled on an argument "
+    "that did not license it. A reader of the route table must be able to see which claim is being "
+    "made. What radiation does NOT escape is its toxicity, which is charged in the whole-course "
+    "budget wherever the beam lands.",
+    role=Role.ACCESS)
+convention(
     "dog_type_floor", 0.01, "share of dogs",
     "How common a combination of standing resistance mechanisms has to be before a programme is "
     "required to close it. A standing escape is a fact about THE DOG -- its disease either carries "
