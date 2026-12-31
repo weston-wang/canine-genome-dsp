@@ -84,12 +84,26 @@ def test_numbers_live_only_in_the_ledger(path):
                        "population and a source, or not at all.")
 
 
+def test_a_source_outside_pubmed_is_allowed_but_is_listed_as_such():
+    """One canine anchor on this line is a Japanese veterinary society bulletin with no PubMed
+    record. Refusing it would discard the strongest canine evidence that this disease relapses in
+    a sanctuary site, so it is accepted WITH ITS CITATION and reported by the ledger, which is
+    what keeps "cited" and "indexed in PubMed" from being read as the same claim."""
+    outside = LEDGER.sources_without_a_pubmed_id()
+    assert outside, "the reporting function has to show the entry, not hide it"
+    for key in outside:
+        source = LEDGER.entry(key).source
+        assert source.startswith("NO PUBMED ID: ")
+        assert len(source) > len("NO PUBMED ID: ") + 30, (key, "a citation, not a shrug")
+
+
 def test_measured_means_measured_in_dogs_with_this_disease():
     for key in LEDGER.keys():
         e = LEDGER.entry(key)
         if e.kind is Kind.MEASURED:
             assert e.population.measured_here, key
-            assert "PMID" in e.source, key
+            assert ("PMID" in e.source
+                    or e.source.startswith("NO PUBMED ID: ")), key
 
 
 def test_every_transfer_states_its_direction_and_why():

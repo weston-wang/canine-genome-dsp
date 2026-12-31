@@ -9,9 +9,9 @@ Latest state is in the block directly below; dated history follows it and is nev
 being built in two stages, in this order:
 
 1. **Shape** (done, section B.1): the number ledger, the escape enumeration and the site table.
-2. **Closing work** (not started): the agent catalogue, growth bar, route margins, the whole-course
-   toxicity gate, the net-survival gate against standard care, the dose optimisation and the Monte
-   Carlo sweeps.
+2. **Closing work** (in progress): the growth bar is derived (section B.3). Still to come: the
+   agent catalogue, the route margins, the whole-course toxicity gate, the net-survival gate
+   against standard care, the dose optimisation and the Monte Carlo sweeps.
 
 Nothing on this branch may be read as "closed" until stage 2 has computed it. `blood_sites.verdict()`
 raises for any row whose verdict has not been computed, so an unscored row cannot be read as closed.
@@ -20,14 +20,15 @@ The shape, in one table:
 
 | | count | where |
 |---|---|---|
-| numbers, each with its population, source and direction | 79 | `src/canine_dsp/blood_ledger.py` |
-| of which measured in dogs with this disease | 40 | |
+| numbers, each with its population, source and direction | 85 | `src/canine_dsp/blood_ledger.py` |
+| of which measured in dogs with this disease | 41 | |
 | escapes, across 13 independent classes | 40 | `src/canine_dsp/blood_escapes.py` |
 | of which measured in dogs with this disease (or its cells) | 2 | |
 | clones a programme must kill, worst burden, per lineage | 20 | computed, not listed |
 | sites, each carrying exactly one mark | 24 | `src/canine_dsp/blood_sites.py` |
 | of which block any claim of closure until assessed | 1 | the nerve roots row |
 | agent classes in the candidate universe | 28 | `docs/BLOOD_UNIVERSE.md` |
+| growth per day a programme must beat, all four strata | 0.1645 | `src/canine_dsp/blood_growth.py` |
 
 ## What this line covers (scope, stated on the face of the record)
 
@@ -197,3 +198,80 @@ documents (`BLOOD_*`). The clinical terms appear only where the scope has to be 
   Suite after the strip: 139 passed. Two of `main`'s test files cannot be collected in this
   container because `torch` is not installed, which is a dependency of the engine on `main` and
   unrelated to the removal.
+
+
+### B.3 — the growth bar, derived from this disease's own relapse kinetics (2026-12-31)
+
+`src/canine_dsp/blood_growth.py`, tests in `tests/test_blood_growth.py`.
+
+**The number: 0.1645 per day, in all four strata.** Every margin computed on this line is computed
+against it. It is a floor rather than a point estimate, for a reason given below.
+
+**Why it is derived and not typed.** A growth bar multiplies into every margin, so a bare literal
+there is the highest-leverage defect available, and this project has already shipped one: an
+uncited growth figure gating every margin on another line, found only when an audit graded each
+live input. The bar here is computed from canine remission-and-relapse kinetics in this disease:
+
+```
+growth per day = ln(1 / remission depth) / regrowth interval
+```
+
+A clone the treatment did not control regrew from the burden a remission left it at to the burden
+at which the disease becomes visible again. **Both ends are read by the same assay** — blasts on a
+blood and marrow smear — so their ratio is exactly the number of doublings the relapse represents.
+That is why the denominator of the depth is the detection threshold and not the burden at
+diagnosis: remission and relapse are called by the same instrument, which is what makes the ratio
+a clean count of doublings rather than a comparison of two different thresholds.
+
+**The two inputs.**
+
+| input | grade | value | source |
+|---|---|---|---|
+| regrowth interval, lymphoid strata | measured in dogs with this disease | 56 d median (9–218) | PMID 27402031 |
+| regrowth interval, myeloid stratum | transferred, direction unsigned | 56–344 d | PMID 36153810, cross-read against PMID 39291964 |
+| remission depth | stated prior, swept | 10⁻¹ to 10⁻⁴ of the threshold | no canine measurement exists; named as the dominant unknown |
+
+**The finding in this section: the two kinds of range were sharing one pair of fields.** A range in
+the ledger can mean two different things, and reading them the same way moves a verdict. The
+lymphoid interval's 9-to-218-day spread is **variation between dogs** around a measured median —
+a population a programme has to work across. The myeloid interval's 56-to-344-day range is
+**uncertainty about where the central value is**, because its upper anchor comes from a cohort that
+mixes the acute disease with the pre-malignant syndrome. The ledger now requires every range to
+declare which it is (`Spread.BETWEEN_INDIVIDUALS` or `Spread.UNCERTAIN_CENTRE`), and
+`LEDGER.for_a_verdict` reads the first at its measured centre and the second at its unflattering
+end. **Read correctly the myeloid bar is the same 0.1645 as the lymphoid one; read at its own
+cohort's central value it would have been 0.0664, two and a half times slower, and every myeloid
+margin on this line would have been that much easier.** A test flips the field and fails if the
+distinction stops changing the number.
+
+**The fast corner is reported and not used.** Drawing the deepest remission together with the
+shortest response in the cohort gives 1.02 per day. That corner requires the clone to double every
+**16.3 hours**, faster than a mammalian cell divides, and a dog whose response failed in nine days
+did not have a remission four orders of magnitude deep in the first place. The two inputs are
+negatively coupled in reality and nothing measures the coupling, so the spread of each is reported
+separately rather than compounded into one draw. This is the lymph node line's lesson — a corner
+defined by a flat worst-case bound is not a state a dog can occupy — applied before it could bite.
+`fast_corner_is_not_shown_to_be_occupiable()` reports it for every stratum and says whether there
+is a corner to exclude at all (there is for the lymphoid strata; for the myeloid stratum the
+shortest interval is already the value the verdict uses, so no corner arises).
+
+**Why the bar is a floor.** The dogs in the lymphoid cohort were on treatment throughout the
+interval, so any residual activity against the escaping clone lengthened the interval and lowered
+the derived rate. The true growth of an uncontrolled clone is at least this fast.
+
+**Cross-checks** (none of them is the source):
+
+| check | value | what it shows |
+|---|---|---|
+| doublings while an untreated dog is dying | 1.1 | order one is the consistent answer: these dogs die of a failed marrow and of infection, not of bulk |
+| rate implied by the one nervous-system relapse | 0.024 /day | a relapse starting from a few seeded cells needs more doublings, so the same rate gives a longer interval; a site sensitivity, never the systemic bar |
+| days to rebuild the disease from one surviving cell | 165 | short enough to be consistent with dogs relapsing inside the measured interval |
+| surviving cells a ten-year remission allows | below one | **the ten-year question on this line is a question about eradication, not about control** |
+
+That last row is the structural consequence and it shapes everything in stage 2: at this growth
+rate a single surviving cell ends the remission well inside the horizon, so a programme that
+merely holds the disease down does not reach ten years on this line at any dose.
+
+**Site bars.** Every compartment takes the systemic bar. No canine measurement of growth in any
+other compartment exists, and a site-specific bar invented by multiplying the systemic one would be
+a number with no basis — the only thing this line calls a genuine gap.

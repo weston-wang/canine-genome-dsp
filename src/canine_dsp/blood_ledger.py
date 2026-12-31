@@ -103,6 +103,8 @@ class Role(Enum):
     BURDEN = "burden"
     COMPARATOR = "what standard care achieves"
     PREVALENCE = "how often something is seen"
+    REMISSION_DEPTH = "how much disease a remission leaves behind"
+    REGROWTH_INTERVAL = "how long the disease took to come back"
     PHARMACOKINETIC = "pharmacokinetic"
     METHOD = "method parameter"
 
@@ -112,7 +114,21 @@ HIGHER_FLATTERS: Mapping[Role, bool] = {
     Role.KILL: True, Role.ACCESS: True,
     Role.HARM: False, Role.GROWTH: False, Role.ESCAPE_RATE: False, Role.BURDEN: False,
     Role.COMPARATOR: False,
+    # A shallower remission, or a longer one, both mean LESS regrowth per day in the derivation
+    # of the growth bar, so a higher value of either flatters the programme.
+    Role.REMISSION_DEPTH: True, Role.REGROWTH_INTERVAL: True,
 }
+
+
+class Spread(Enum):
+    """What a range means. Two different objects were wearing one pair of fields: the variation
+    BETWEEN DOGS around a measured central value, and uncertainty about where the central value
+    IS. They must not be read the same way -- the first is the population a programme has to work
+    across, the second is a thing nobody has pinned down, so a verdict takes the median of the
+    first and the unflattering end of the second."""
+
+    BETWEEN_INDIVIDUALS = "variation between individuals around a measured central value"
+    UNCERTAIN_CENTRE = "uncertainty about where the central value lies"
 
 
 class Direction(Enum):
@@ -153,6 +169,7 @@ class Entry:
     lo: Optional[float] = None
     hi: Optional[float] = None
     dist: Optional[str] = None
+    spread: Optional[Spread] = None
     inputs: tuple = ()
     formula: Optional[Callable] = None
 
@@ -189,6 +206,14 @@ class Entry:
 
 _DISTS = ("uniform", "loguniform")
 
+#: A source that is citable but not indexed in PubMed must say so in these words, so that the
+#: audit can list every such entry rather than a non-PubMed source passing as an indexed one.
+NO_PUBMED_ID = "NO PUBMED ID"
+
+
+def _traceable(source: str) -> bool:
+    return "PMID" in source or source.startswith(NO_PUBMED_ID)
+
 
 def _check(e: Entry) -> None:
     """Refuse an entry whose kind does not match what it carries. Runs at import."""
@@ -206,6 +231,10 @@ def _check(e: Entry) -> None:
         bad("lo and hi come together")
     if e.lo is not None and not e.lo <= e.hi:
         bad("lo must not exceed hi")
+    if (e.lo is not None) and e.spread is None:
+        bad("a range must say what it is: variation between dogs, or uncertainty about the centre")
+    if e.spread is not None and e.lo is None:
+        bad("only a range has a spread")
     if e.dist is not None and e.dist not in _DISTS:
         bad(f"unknown distribution {e.dist!r}")
 
@@ -213,8 +242,9 @@ def _check(e: Entry) -> None:
         if not e.population.measured_here:
             bad("MEASURED is reserved for dogs with the disease this line covers; "
                 "this population is something else, so the entry is a TRANSFER")
-        if "PMID" not in e.source:
-            bad("a measurement needs a PMID")
+        if not _traceable(e.source):
+            bad("a measurement needs a PubMed identifier, or a citable source marked "
+                f"{NO_PUBMED_ID!r} so the audit can list it")
         if e.value is None and not e.counted:
             bad("a measurement needs a value or a count")
     elif e.kind is Kind.TRANSFERRED:
@@ -222,8 +252,9 @@ def _check(e: Entry) -> None:
             bad("this population IS the line's own; the entry should be MEASURED")
         if e.direction is None or not e.transfer_note.strip():
             bad("a transfer needs a direction and a written reason for it")
-        if "PMID" not in e.source:
-            bad("a transfer needs a PMID")
+        if not _traceable(e.source):
+            bad("a transfer needs a PubMed identifier, or a citable source marked "
+                f"{NO_PUBMED_ID!r} so the audit can list it")
         if e.value is None and not e.counted and e.lo is None:
             bad("a transfer needs a value, a count or a range")
         if e.value is None and not e.counted and e.dist is None:
@@ -370,6 +401,30 @@ class Ledger:
             counts[e.kind] += 1
         return counts
 
+    def for_a_verdict(self, key: str) -> float:
+        """The value a verdict is computed with. Where a range is uncertainty about the centre,
+        that is its unflattering end, because nobody has pinned the number down. Where it is
+        variation between dogs, it is the measured centre, because the spread is a population the
+        programme has to work across and is reported as a sensitivity rather than compounded into
+        every other input at once."""
+        e = self.entry(key)
+        if e.spread is Spread.BETWEEN_INDIVIDUALS:
+            return self._centre(e)
+        return self.conservative(key)
+
+    def ranges_by_what_they_mean(self) -> dict:
+        out = {s: [] for s in Spread}
+        for key, e in self._entries.items():
+            if e.spread is not None:
+                out[e.spread].append(key)
+        return out
+
+    def sources_without_a_pubmed_id(self) -> tuple:
+        """Entries resting on a citable source that PubMed does not index. Listed rather than
+        hidden: a reader checking the record needs to know which figures cannot be looked up the
+        usual way."""
+        return tuple(k for k, e in self._entries.items() if e.source.startswith(NO_PUBMED_ID))
+
     def flattering_transfers(self) -> tuple:
         """Every transfer whose face value would flatter, i.e. where `conservative()` differs
         from the stated figure by construction."""
@@ -406,17 +461,17 @@ def _split(v):
 
 
 def measured(key, v, unit, role, disease, cohort, source, statement, qualifier="", lo=None, hi=None,
-             dist=None):
+             dist=None, spread=None):
     value, k, n = _split(v)
     LEDGER.add(Entry(key, Kind.MEASURED, role, unit, _pop(Species.DOG, disease, cohort), source,
-                     statement, qualifier, value, k, n, None, "", lo, hi, dist))
+                     statement, qualifier, value, k, n, None, "", lo, hi, dist, spread))
 
 
 def transferred(key, v, unit, role, species, disease, cohort, source, statement, direction, why,
-                qualifier="", lo=None, hi=None, dist=None):
+                qualifier="", lo=None, hi=None, dist=None, spread=None):
     value, k, n = _split(v)
     LEDGER.add(Entry(key, Kind.TRANSFERRED, role, unit, _pop(species, disease, cohort), source,
-                     statement, qualifier, value, k, n, direction, why, lo, hi, dist))
+                     statement, qualifier, value, k, n, direction, why, lo, hi, dist, spread))
 
 
 def derived(key, unit, role, inputs, formula, statement):
@@ -426,7 +481,8 @@ def derived(key, unit, role, inputs, formula, statement):
 
 def prior(key, lo, hi, dist, unit, role, statement, source=""):
     LEDGER.add(Entry(key, Kind.PRIOR, role, unit, _pop(Species.NONE, Disease.NONE, "stated prior"),
-                     source, statement, lo=lo, hi=hi, dist=dist))
+                     source, statement, lo=lo, hi=hi, dist=dist,
+                     spread=Spread.UNCERTAIN_CENTRE))
 
 
 def convention(key, value, unit, statement, role=Role.METHOD):
@@ -437,7 +493,7 @@ def convention(key, value, unit, statement, role=Role.METHOD):
 def class_assumption(key, value, lo, hi, unit, role, source, statement):
     LEDGER.add(Entry(key, Kind.CLASS_ASSUMPTION, role, unit,
                      _pop(Species.NONE, Disease.NONE, "drug class"), source, statement,
-                     value=value, lo=lo, hi=hi))
+                     value=value, lo=lo, hi=hi, spread=Spread.UNCERTAIN_CENTRE))
 
 
 DOG, HUMAN, MOUSE = Species.DOG, Species.HUMAN, Species.MOUSE
@@ -451,6 +507,7 @@ D = Disease
 convention("horizon_years", 10, "years",
            "The durability target, in the owner's words: 'looking for 10+ years of durability'.")
 convention("days_per_year", 365.25, "days", "Mean length of a year.")
+convention("hours_per_day", 24, "hours", "Hours in a day, for reading a doubling time.")
 convention("microlitres_per_millilitre", 1000, "uL/mL", "Unit conversion.")
 convention("reference_body_mass_kg", 30, "kg",
            "Reference dog for burden arithmetic only. Burden scales linearly with body mass, so "
@@ -480,7 +537,7 @@ transferred(
     "Healthy dogs, not dogs with this disease. In an anaemic dog red-cell mass falls and plasma "
     "volume rises, so total volume is roughly kept; the sign of what is left is not known. Range "
     "is the mean plus and minus two standard deviations.",
-    lo=76.2, hi=103.4, dist="uniform")
+    lo=76.2, hi=103.4, dist="uniform", spread=Spread.BETWEEN_INDIVIDUALS)
 measured(
     "blasts_per_uL_lymphoid", 73500, "cells/uL", Role.BURDEN, D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED,
     "50 dogs, three US teaching hospitals, 1989-2014",
@@ -623,7 +680,8 @@ measured("neutropenia_at_presentation", (11, 50), "fraction", Role.HARM,
 measured("neutropenia_at_presentation_high_cohort", 0.78, "fraction", Role.HARM, D.ACUTE_ANY,
          "84 acute cases; the abstract gives 64% to 78% across the lymphoid and myeloid groups",
          "PMID 19171020; doi 10.1111/j.1939-165X.2008.00099.x",
-         "Neutropenia in up to 78% of acute cases.", lo=0.64, hi=0.78, dist="uniform")
+         "Neutropenia in up to 78% of acute cases.", lo=0.64, hi=0.78, dist="uniform",
+         spread=Spread.UNCERTAIN_CENTRE)
 measured("pancytopenia_myeloid", 0.44, "fraction", Role.HARM, D.ACUTE_MYELOID, "35 dogs",
          "PMID 29239119; doi 10.1111/vco.12377",
          "Pancytopenia in 44% of dogs; bicytopenia in a further 44%.")
@@ -713,7 +771,7 @@ transferred(
     "a normal fibroblast is not a blast, and a malignant genome is not more stable than a normal "
     "one. So the human figure is a floor; the measured mouse figure is carried as the upper end for "
     "a clone that has not lost mismatch repair, and loss of mismatch repair is charged separately.",
-    lo=2.66e-9, hi=8.1e-9, dist="loguniform")
+    lo=2.66e-9, hi=8.1e-9, dist="loguniform", spread=Spread.UNCERTAIN_CENTRE)
 transferred(
     "mismatch_repair_loss_fold", None, "fold", Role.ESCAPE_RATE, Species.HUMAN_CELLS,
     D.MIXED_CANCER, "human cancer cell lines lacking MLH1, PMS2 or MSH6, against a proficient line",
@@ -724,7 +782,7 @@ transferred(
     "nothing argues the fold should be larger or smaller in a dog. Carried as the whole measured "
     "range and swept; a second line gave 500-fold for substitutions and 2,400-fold for single-base "
     "frameshifts (PMID 9560383), so the top of this range is not generous.",
-    lo=50, hi=750, dist="loguniform")
+    lo=50, hi=750, dist="loguniform", spread=Spread.UNCERTAIN_CENTRE)
 prior(
     "inactivating_positions_per_gene", 300, 1000, "loguniform", "base positions", Role.ESCAPE_RATE,
     "Number of positions in one gene copy where a single change abolishes function. A property of "
@@ -849,3 +907,77 @@ transferred(
     "coming out of induction chemotherapy is more immunosuppressed and rejects a graft less "
     "readily, so the figure is a ceiling. In 12 of 12 dogs tested after a matched graft for "
     "nodal disease the donor share was over 95% within two weeks (PMID 35789057).")
+
+
+# =================================================================================================
+# 10. HOW FAST IT GROWS  (role GROWTH: higher is harder. Derived, never typed -- a bare growth
+#     literal gating every margin is a defect this project has already shipped once)
+# =================================================================================================
+prior(
+    "remission_depth_fraction", 1e-4, 1e-1, "loguniform",
+    "fraction of the burden at which the disease becomes visible again", Role.REMISSION_DEPTH,
+    "How far BELOW THE THRESHOLD AT WHICH IT IS SEEN a remission drives the disease. The "
+    "denominator matters and is deliberately not the burden at diagnosis: remission and relapse "
+    "are both called on the same assay, blasts on a blood and marrow smear, so the ratio between "
+    "the burden at remission and the burden at relapse is exactly the number of doublings the "
+    "relapse represents. One in ten means a remission barely below what a smear can see; one in "
+    "ten thousand is the depth molecular methods reach in people. Nobody has measured residual "
+    "disease in a dog with this disease, so this is a stated prior, it is swept, and it is named "
+    "as the dominant unknown in the growth bar.")
+measured(
+    "regrowth_interval_days_lymphoid", 56, "days", Role.REGROWTH_INTERVAL,
+    D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED,
+    "23 of 36 treated dogs that responded; median 56 days, individual range 9 to 218",
+    "PMID 27402031; doi 10.1111/vco.12251",
+    "Median time from response to failure or relapse, 56 days.",
+    qualifier="The dogs were ON treatment throughout, and the paper says most developed resistance "
+              "within weeks of starting. So the interval is the regrowth of a clone the treatment "
+              "did not control, which is the quantity the growth bar wants; any residual activity "
+              "against that clone makes the derived growth a FLOOR rather than a central estimate.",
+    lo=9, hi=218, dist="loguniform", spread=Spread.BETWEEN_INDIVIDUALS)
+transferred(
+    "regrowth_interval_days_myeloid", None, "days", Role.REGROWTH_INTERVAL, DOG,
+    D.MYELOID_INCLUDING_PREMALIGNANT,
+    "7 responders of 11 dogs on doxorubicin with cytarabine, of whom 3 had the acute disease and 4 "
+    "the pre-malignant syndrome or an intermediate state; median remission 344 days, range 109 to "
+    "1,428",
+    "PMID 36153810; doi 10.1111/vco.12860",
+    "Median duration of remission in the responders, 344 days.",
+    UNSIGNED,
+    "Neither end of this range is a measurement of the quantity wanted, and both are named. The "
+    "upper end, 344 days, is from a cohort that MIXES the acute disease with the pre-malignant "
+    "syndrome, which in a separate cohort had a median survival of 384 days against 6 for the "
+    "acute form (PMID 39291964): it therefore overstates the interval for acute myeloid disease, "
+    "so it is used as a ceiling. The lower end is the lymphoid cohort's own median, carried across "
+    "lineage. The true value sits between a figure inflated by another disease and a figure from "
+    "another lineage, and the bar is reported across that range rather than at a point.",
+    lo=56, hi=344, dist="loguniform", spread=Spread.UNCERTAIN_CENTRE)
+measured(
+    "untreated_survival_days_for_crosscheck", 7.5, "days", Role.REGROWTH_INTERVAL,
+    D.ACUTE_LYMPHOID_OR_UNDIFFERENTIATED,
+    "6 untreated and 8 palliatively treated dogs",
+    "PMID 27402031; doi 10.1111/vco.12251",
+    "Median survival without cytotoxic treatment, 7.5 days.",
+    qualifier="Used only as a CROSS-CHECK on the derived bar, never as its source. A dog with this "
+              "disease dies of a failed marrow and of infection rather than of tumour bulk, so the "
+              "interval from diagnosis to death is not a burden ratio and cannot be inverted into "
+              "a growth rate. What it does bound is the time available: whatever the bar is, it is "
+              "fast enough to kill an untreated dog in about a week.")
+measured(
+    "sanctuary_relapse_interval_days", 240, "days", Role.REGROWTH_INTERVAL, D.ACUTE_LYMPHOID_T,
+    "one dog, reported in Japanese: complete remission by day 18 on an asparagine-enzyme protocol, "
+    "about eight months of remission, then relapse in the olfactory bulb and the lumbar cord with "
+    "a tumour-free marrow",
+    NO_PUBMED_ID + ": Okamoto et al., 89th meeting of the Azabu Veterinary Society, bulletin "
+    "volume 26 page 63 (Japanese)",
+    "About 240 days from remission to relapse inside the nervous system.",
+    qualifier="A dog with this disease and this lineage, so it is a measurement and is graded one "
+              "-- the ledger refused to let it be called a transfer. Two limits sit on it. It is "
+              "ONE dog, and it is the only canine evidence found in any language that the nervous "
+              "system is a LATE sanctuary in this disease, which is why it is kept. And it is NOT "
+              "a site-specific growth rate: a relapse starting from a handful of seeded cells "
+              "needs more doublings to become visible than one starting from residual marrow "
+              "disease, so the same growth rate produces a longer interval there. Used as a "
+              "sensitivity on the site-specific bar and never as the systemic one. The source is "
+              "a national veterinary society meeting abstract that PubMed does not index; "
+              "`sources_without_a_pubmed_id()` lists it.")
