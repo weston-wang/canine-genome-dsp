@@ -2517,3 +2517,67 @@ converts "small or large dog" from an unnamed stratum into a stated dosing rule 
 **Flagged, not resolved**: the comparator arm itself is large dogs (means of 30.2 and 27.7 kg). Its disease-free and
 survival figures are the gate for a non-large patient. Nothing in the record says lymphoma outcome depends on body size,
 but the mismatch is real and is recorded rather than waved past.
+
+## M.80 - the marrow graft was excluded on a bar nobody set, and it closes the B-cell clearing requirement
+
+Wes (2026-12-31): *"I didn't bar marrow, so long as it's obtainable"*. He barred removing the **eye**. This line's own
+working note had generalised that into "replacing a compartment counts as removing one" and filed the allogeneic graft as
+**barred** as an answer. That generalisation was mine, not his. Withdrawn here.
+
+**It matters, because the graft is aimed exactly at what stops the B-cell programme.** M.75 found both B-cell programmes
+stopped by E5, the quiescent efflux-high lymphoid progenitor, relapsing when the cytotoxics reach their window. A marrow
+graft replaces the compartment that progenitor lives in. Adding `allogeneic DLA-identical HCT (graft-versus-lymphoma)` to
+the stored B-cell systemic programme and re-running the clock:
+
+| CAR-T kill | reported programme | + allogeneic graft |
+|---|---|---|
+| 0.12/day (the human model's own LOW end) | does not clear | **clears, day 111** |
+| 0.16 | does not clear | clears, day 91 |
+| 0.20 | does not clear (E5 relapses day 105) | clears, day 74 |
+| 0.25 | does not clear (E5 relapses day 105) | clears, day 55 |
+| 0.30 | clears, day 60 | clears, day 46 |
+
+The clearing requirement falls from **0.30/day, the top 0.9% of the transfer prior, to below 0.12/day**, which is the
+bottom of the human model itself. E5 stops being the binding lineage. Half-body irradiation added instead changes nothing
+(clears only from 0.30, exactly as before), which is the control that says the effect is the graft replacing the
+compartment and not simply more killing.
+
+**And the graft is only affordable under one of two mortality readings, which is the honest core of this.** Scored through
+the net-survival gate:
+
+- conditioned as M.47 derived it -- the two published deaths were **both** in dogs not in remission at transplant, so for
+  a dog transplanted in remission the series gives **0 of 10** -- the graft charges nothing and the programme passes, with
+  the ten-year net going from +0.0022 to +0.7858;
+- on the **unconditioned** cohort figure, 2 of 15 = 13.3%, the programme **FAILS** at day 30, worst net −0.0833.
+
+So the whole result rests on that conditioning. It is defensible and written down, and it rests on ten dogs with a
+rule-of-three bound of 30%. Under rule 5 that is reported as what it is rather than as a closure. `whole_course` already
+flags this cohort in `cohorts_not_the_right_kind_of_dog`, and the flag is correct.
+
+**The organ budget is where it currently fails, and my probe cannot settle it.** Marrow is already at 0.900 of its budget
+in the reported programme, and the graft's conditioning ablates marrow. My probe read 1.500, i.e. 50% over -- but
+`lymphoma_unknowns_mc._build` takes agent NAMES and not doses, so that figure is every agent at full dose, not at the
+stored doses. **This line's own recorded lesson applies: never hand-roll the margin to sweep an input; use
+`lymphoma_optimization.chance_constrained`.** So the affordability question is OPEN and the next computation, not a
+finding. What the probe does establish, at full dose throughout: dropping rabacfosadine takes whole-course treatment
+mortality from **0.2090 to 0.0101** -- five fatal cycles gone -- and the programme still clears at 0.12/day, on day 142.
+That is the cross-line lesson in its usual form: once a second independent mechanism carries part of the kill, back the
+first drug's dose off, because budget buys more than potency.
+
+**Obtainability is a STRATUM, not a probability (M.79).** A DLA-identical graft needs a matched donor, and whether this
+dog has one is a property of the dog, not an uncertainty in an input. So it is named and split, and neither half carries a
+percentage:
+
+- **dog with a DLA-identical donor**: the B-cell clearing requirement is met at any rate the transfer prior supports, and
+  the binding questions become the marrow budget and the 30% mortality bound;
+- **dog without one**: the graft is not available, E5 remains the binding lineage, and the requirement stays 0.30/day --
+  the top 0.9% of the prior, with 0.35 having no prior mass at all.
+
+**What is NOT revisited.** M.43's finding that the graft is not worth its mortality was a computed result against the old
+10% cap, not a prohibition, and the coordinator is right that it is different in kind. It is superseded here not because
+the bar changed but because the gate did: M.47 replaced the cap with net survival and M.62 re-derived the denominator to
+the ten dogs transplanted in remission. Both of those predate tonight.
+
+**Next, in order:** re-solve the B-cell systemic doses with the graft in the agent set through `chance_constrained`, and
+report whether marrow fits; then score the same question for the B-cell CNS programme, where thiotepa already occupies
+much of the same axis.
