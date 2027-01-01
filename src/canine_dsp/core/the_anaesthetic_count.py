@@ -153,3 +153,69 @@ def the_count_solved(logs_needed: float = 6.5) -> dict:
             "sedation": SEDATION_RATHER_THAN_ANAESTHESIA,
         },
     }
+
+
+#: THE SAVING THAT IS AVAILABLE AND NOT TAKEN, recorded in the form it deserves because it is the
+#: largest uncosted saving left on this line. Treating the spine in the same session as each brain
+#: fraction, rather than as its own ten-fraction course, takes the episodes from 26 to 16 and the
+#: treatment death at a year from 0.315 to 0.272: four and a third points of survival, bought with no
+#: loss of dose anywhere, because the spine's own ten fractions are delivered either way.
+THE_SPINE_SAVING = {
+    "episodes": (26, 16),
+    "death_at_a_year": (0.315, 0.272),
+    "what_it_rests_on": "the ABSENCE of any canine craniospinal series, not a measurement. A single "
+                        "long volume treated in one session is ordinary on the machines these dogs "
+                        "are treated on, and the spinal field itself is already scored here on a "
+                        "transfer from beagle cord-tolerance work, but nobody has planned or "
+                        "delivered a craniospinal field in a dog and reported it",
+    "what_would_settle_it": "one canine craniospinal plan, reported with its field length, its "
+                            "session time and whether brain and spine were treated in the same "
+                            "session. That is a planning report, not a trial: it needs no outcome "
+                            "and no cohort, which is why it is worth naming as the cheapest "
+                            "outstanding item on this line",
+    "charged": False,
+}
+
+#: AND THE SAME ARITHMETIC REACHES THE EYE, where it comes out the other way. The uveal row closes on
+#: its own ten-fraction field to the globe, and that field was NOT in the episode count at all - the
+#: same undercharge, one volume later. It nests for free: the globe and the lesion bed both take ten
+#: fractions of 4 Gy, so one plan covering both costs no extra episode and no dose anywhere, because
+#: nesting here shares SESSIONS between two volumes rather than splitting a boost across fractions.
+#: The condition is dose to normal brain from an orbital field, which no canine series reports, so it
+#: is carried as the named condition rather than assumed away.
+THE_EYE_FIELD = {
+    "fractions": 10,
+    "in_the_episode_count_before": False,
+    "extra_episodes_if_it_shares_the_bed_sessions": 0,
+    "extra_episodes_if_it_is_its_own_course": 10,
+    "why_it_nests_where_the_whole_brain_did_not": "the globe and the bed both take ten fractions of "
+                                                 "4 Gy, so the two volumes share sessions at full "
+                                                 "dose; the whole brain could only share FRACTIONS, "
+                                                 "which splits a boost and costs the bed its depth",
+    "the_named_condition": "dose to normal brain from an orbital field, against the 30 Gy "
+                           "whole-brain ceiling. No canine series reports it, so it is a condition "
+                           "and not a credit",
+    "stratum": "only a dog with uveal involvement pays it at all",
+}
+
+
+def every_field_in_the_count() -> dict:
+    """Which fields the episode count contains, and which it should."""
+    present = dict(ns.FRACTIONS_BY_PART)
+    return {
+        "in_the_count": present,
+        "missing_and_why_it_matters": {
+            "the globe": THE_EYE_FIELD,
+        },
+        "episodes_if_the_eye_takes_its_own_course": (
+            sum(present.values()) + SPINE_FRACTIONS - present["spine"]
+            + THE_EYE_FIELD["extra_episodes_if_it_is_its_own_course"]),
+        "episodes_if_the_eye_nests_in_the_bed_sessions": sum(present.values()) + 0,
+        "the_spine_saving": THE_SPINE_SAVING,
+        "verdict": (
+            "The eye's field nests for nothing and the whole brain's does not, and the difference is "
+            "what is being shared. Two volumes treated in ONE SESSION share an anaesthetic at full "
+            "dose; two volumes sharing FRACTIONS split a boost and one of them loses depth. So the "
+            "eye costs no episodes in a dog that needs it, on the named condition, and the count "
+            "stays at 26 for a dog that does not."),
+    }

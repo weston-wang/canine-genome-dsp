@@ -31,3 +31,21 @@ def test_the_one_saving_available_is_labelled_a_transfer_and_not_taken():
     assert s["episodes"] < r["as_charged_now"]["episodes"]
     assert s["death_at_a_year"] < r["as_charged_now"]["death_at_a_year"]
     assert "no canine craniospinal series" in s["why_it_is_not_charged"]
+
+
+def test_the_eye_field_was_missing_from_the_count_and_nests_for_nothing():
+    r = ac.every_field_in_the_count()
+    assert r["missing_and_why_it_matters"]["the globe"]["in_the_episode_count_before"] is False
+    # sharing sessions costs nothing; taking its own course costs ten
+    assert r["episodes_if_the_eye_nests_in_the_bed_sessions"] < r[
+        "episodes_if_the_eye_takes_its_own_course"]
+    # and the reason it differs from the whole brain is stated, not asserted
+    assert "share sessions at full" in ac.THE_EYE_FIELD["why_it_nests_where_the_whole_brain_did_not"]
+    assert ac.THE_EYE_FIELD["the_named_condition"].startswith("dose to normal brain")
+
+
+def test_the_spine_saving_is_recorded_with_what_would_settle_it_and_is_not_charged():
+    s = ac.THE_SPINE_SAVING
+    assert s["charged"] is False
+    assert s["death_at_a_year"][1] < s["death_at_a_year"][0]
+    assert "planning report" in s["what_would_settle_it"]

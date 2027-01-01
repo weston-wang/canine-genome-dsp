@@ -6728,3 +6728,46 @@ count one anaesthetic per fraction. Nothing on this axis.
 sharing each brain session rather than taking its own course, which would give 16 episodes and 0.272.
 That is a planning transfer, not a measurement — there is no canine craniospinal series at all — so it
 is reported and not charged.
+
+## 2027-01-01 — where the line stands (read this section first)
+
+**The programme.** Debulking for any dog with a mass of any size, and not for a dog whose disease is
+in the fluid only (Wes's ruling). Then radiation: ten fractions of 4 Gy to the lesion bed, six to the
+whole brain, ten to the spine, and ten to the globe where there is uveal involvement. Then the
+tablets at 100 mg/kg, the proteasome inhibitor and the checkpoint antibody. No ultrasound: the route
+audit removed its gain and the ledger no longer charges its sessions. A marrow graft is available and
+is not needed unless the spine holds more than 0.487 of active marrow or the tablet dose is raised.
+
+**Treatment death, by presentation, as the corrected ledger now reads it.** A dog presenting in the
+brain survives the treatment with probability 0.686 (5th–95th 0.209–0.434 death); a dog presenting in
+the lung, 0.927 (0.023–0.150). Presentation site is observable, so it is a named stratum and not a
+share of dogs. The largest single charge is the anaesthetic episodes, 26, which was solved for rather
+than assumed and stands at 26.
+
+**Five sites close on agents in hand:** brain tissue, spine, joint, bone and eye — all by reaching
+zero on or before the last dose, each with the radiosensitivity the class prior supports stated beside
+it. **Three close on the forward track:** perfused soft organs, the fluid inside the skull, and the
+marrow, all three carried by depleting a substrate the tumour cannot make, with a targeted cell
+product added for the marrow. The immunogenicity ceiling on that agent is answered by using a
+human-sequence enzyme rather than a bacterial one, with a species-matched canine version as the thing
+to build.
+
+**The one quantity the line turns on** is the depletion's kill rate at full depletion, swept 0.05 to
+0.20 per day with no canine potency in this tumour. Everything on the forward half moves with it.
+
+**Owed to the other lines, all three found here tonight:**
+1. **The window and divisor census.** A course length sat in the divisor of every requirement on this
+   line, credited to an agent the programme does not give, and every audit of the kill rates walked
+   past it. Ask each line what its requirements divide by, which agent that figure was measured on,
+   and whether that agent is still in the programme.
+2. **The immunogenicity question for every biological agent.** Where a ceiling is the body learning
+   to recognise the drug, the axis is the molecule's source species, and the evidence for it is
+   usually in the same literature as the ceiling.
+3. **The anaesthetic-count check wherever a programme gives more than one radiation field.** The
+   count sits in an episode multiplier rather than in a rate, so a rate census cannot see it, and
+   adding a field leaves it behind. Two volumes in one session share an anaesthetic at full dose;
+   two volumes sharing fractions split a boost and one loses depth.
+
+**The cheapest outstanding item** is one canine craniospinal planning report — field length, session
+time, and whether brain and spine were treated in the same session. It needs no cohort and no outcome,
+and it is worth 4.3 points of survival at a year on this programme.
