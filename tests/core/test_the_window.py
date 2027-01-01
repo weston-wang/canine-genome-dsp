@@ -48,3 +48,12 @@ def test_every_window_is_classified_four_ways_and_only_dose_limits_are_the_drugs
     # the only limited parts are the ones paid as dose
     assert s["by_what_binds_it"]["HARM"] == ["radiation, three fields", "the operation"]
     assert "protocol" in w.A_SECOND_DEPARTED_WINDOW_KIND
+
+
+def test_the_older_machinery_is_read_on_the_same_test_and_its_contradiction_is_recorded():
+    o = w.the_older_machinery_on_the_same_test()
+    ccnu = o["found"]["mapk_scenarios.CCNU_EXPOSURE_DAYS"]
+    assert ccnu["kind"] == "HARM" and "350" in ccnu["binds"]
+    # the contradiction with the divisor is stated rather than quietly reconciled
+    assert "400" in o["and_it_disagrees_with_the_divisor"]
+    assert "none today" in o["live_consequence"]

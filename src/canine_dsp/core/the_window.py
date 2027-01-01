@@ -199,3 +199,43 @@ def the_divisor_has_four_definitions() -> dict:
                      "number, and every guard compares a module against itself"),
         "a_second_departed_window": A_SECOND_DEPARTED_WINDOW,
     }
+
+
+#: THE SAME TEST RUN ON THE MACHINERY THAT PREDATES THESE MODULES, where a third window lives.
+#: `mapk_scenarios.CCNU_EXPOSURE_DAYS` is 105 days, and it is THE ONLY WINDOW ON THIS BRANCH ENDED BY
+#: A DOCUMENTED HARM OF ITS OWN DRUG: five cycles at 70 mg/m2 every three weeks to a cumulative
+#: hepatotoxicity threshold of 350 mg/m2. It belongs to lomustine, which this programme does not give,
+#: so it decides nothing here. But it CONTRADICTS the divisor that was taken from the same drug: the
+#: case report dosed for 278 days to a cumulative 400 mg/m2, which is ABOVE that threshold. One of the
+#: two figures must be wrong about lomustine, and both were in this repository at once.
+#: Recorded and not resolved, because nothing in the current programme turns on either.
+OLDER_MACHINERY = {
+    "mapk_scenarios.CCNU_EXPOSURE_DAYS": {
+        "days": 105.0,
+        "kind": "HARM",
+        "binds": "cumulative hepatotoxicity, 5 cycles of 70 mg/m2 to a 350 mg/m2 ceiling",
+        "agent": "lomustine, not in this programme",
+        "contradiction": ("the 278-day case dosed to a cumulative 400 mg/m2, above the 350 mg/m2 "
+                          "ceiling this same repository derived for the same drug"),
+    },
+    "standard_audit._DFI_DAYS and _RELAPSE_DAYS": {
+        "days": (243.0, 201.0),
+        "kind": "NOTHING TO DO WITH THE DRUG",
+        "binds": "a median disease-free interval and a median time to relapse, which are the "
+                 "disease's clock and not a dosing length at all",
+        "agent": "none: these describe the cohort",
+        "contradiction": "",
+    },
+}
+
+
+def the_older_machinery_on_the_same_test() -> dict:
+    """The pre-core modules read for windows, on the same four-way test."""
+    return {
+        "found": OLDER_MACHINERY,
+        "the_only_harm_bound_window_on_this_branch": "mapk_scenarios.CCNU_EXPOSURE_DAYS",
+        "and_it_disagrees_with_the_divisor": OLDER_MACHINERY["mapk_scenarios.CCNU_EXPOSURE_DAYS"][
+            "contradiction"],
+        "live_consequence": ("none today: both figures belong to lomustine, which the programme does "
+                             "not give, and nothing in the current model reads either"),
+    }

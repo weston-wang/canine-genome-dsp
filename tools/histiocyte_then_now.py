@@ -323,6 +323,16 @@ def the_window_section() -> str:
   anyone happened to try, which is not a limit at all.</p>
   <table><thead><tr><th>Part of the programme</th><th>How long it can run</th><th>What sets that</th></tr></thead>
   <tbody>{rows}</tbody></table>
+  <p><b>Re-read for why each course actually ended, not for how long it was:</b> the people on the
+  tablets were still taking them when the paper was written, and the one death was bleeding from their
+  own liver disease. The starvation trials ran until tumours grew, patients withdrew or were lost, with
+  nine of fifteen dying of their cancer and none of a side effect; the second trial stopped early for
+  lack of effect. The dog on lomustine died of its disease. <b>Not one of these is the drug reaching a
+  limit</b>, so each length bounds what is known rather than what a dog can take, and the length is
+  carried as a range with its weight above the longest course anyone has reported. The one real
+  ceiling found is not a toxicity at all: the starvation agent is a bacterial enzyme, and antibodies
+  against it appeared from the fourth week in ten of fifteen people, with the substrate still gone from
+  the blood at every point measured.</p>
   <p>Every open row read at half the old figure, at it, at double, and at the length the tablets' own
   evidence supports. Each cell is the rate still needed per day, and in brackets the share of the swept
   range that supplies it, at the least favourable reading.</p>
