@@ -409,3 +409,94 @@ def the_harm_in_the_fluid_priced(n: int = 40_000, seed: int = 23) -> dict:
             "FORMULATION study of the vehicle's tolerance in the fluid rather than anything about "
             "this disease. That is a refusal on a computed figure, not a gap."),
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# WHICH PART OF A REFUSED OPTION CARRIES ITS REFUSAL
+# ---------------------------------------------------------------------------------------------
+#: Three refusals on this line in one night were carried by a PART rather than by a mechanism, and a
+#: part can be changed: the bacterial enzyme's immunogenicity (answered by a human-sequence enzyme on
+#: the same platform), navitoclax's platelet loss (answered by a platelet-sparing degrader), and now
+#: this vehicle's irritation in the fluid. Recording which part carries each refusal is what tells the
+#: next search whether an option is dead or only dressed wrong.
+WHAT_CARRIES_EACH_REFUSAL = {
+    "the depletion enzyme's antibody ceiling": ("MOLECULE, source species. Answered: a pegylated human "
+                                                "arginase ran more than two years weekly with no "
+                                                "immunogenicity (PMID 29776373); the dog construct is "
+                                                "the species-matched version of the same platform"),
+    "navitoclax's platelet loss": ("CONSTRUCT. The harm is BCL-xL in the platelet, the same protein "
+                                   "the kill uses, so it cannot be engineered away at that target - "
+                                   "but it can be avoided in the PLATELET by a degrader that spares "
+                                   "it (DT2216), which is a different part of the same option"),
+    "clodronate into the fluid": ("VEHICLE. The binding harm is the liposome's own irritation, not "
+                                  "the infection and not the drug, so the axis is the formulation and "
+                                  "the evidence is in the same literature as the ceiling"),
+    "the oral senolytic in the fluid": ("MECHANISM, not a part. 0.74% of total drug crosses and the "
+                                        "drug is over 99% bound (PMID 39286959): that is what the "
+                                        "molecule is, so this one is dead by mouth and only an "
+                                        "injected form survives"),
+    "nesting the radiation fields": ("MECHANISM, not a part. A boost is a share of the fractions "
+                                     "GIVEN, so depth and whole-brain dose move together by "
+                                     "arithmetic; no change of machine or schedule separates them"),
+}
+
+#: THE VEHICLE ANSWERED, ON THE SAME LITERATURE AS THE CEILING. The 5-of-9 figure is one small series
+#: of very young children. The SAME vehicle class, given many more times, reports far less:
+#: 108 intrathecal and intraventricular doses of liposomal cytarabine in 17 patients, mean 6 each and
+#: up to 16, with only THREE administrations associated with arachnoiditis or headache
+#: (PMID 20859651 / DOI 10.1007/s11060-010-0419-y) = 0.028 per dose, and that series is the one that
+#: matters here because it is REPEATED dosing, which the row needs. Steroid cover is named as the
+#: reason by the other series: dexamethasone for 3-5 days "to prevent arachnoiditis", 6 infants, one
+#: grade 2 headache (PMID 19492871 / DOI 10.2165/00003088-200948040-00004).
+IRRITATION_PER_DOSE_ON_THE_LARGER_SERIES = (3.0 / 108.0, 5.0 / 44.0)
+STEROID_COVER = ("dexamethasone for 3-5 days around each injection, named in the infant series as the "
+                 "measure that prevents arachnoiditis. A co-intervention with its own cost, not a "
+                 "free assumption, and it is already a drug this programme gives")
+
+
+def the_vehicle_rather_than_the_drug(n: int = 40_000, seed: int = 41) -> dict:
+    """Re-price the fluid row on the repeated-dosing series for the same vehicle class."""
+    import random as _random
+
+    from . import survivable as sv
+
+    lo, hi = IRRITATION_PER_DOSE_ON_THE_LARGER_SERIES
+    out = {}
+    for injections in (6, 10, 20):
+        rng = _random.Random(seed)
+        vals = sorted(1.0 - (1.0 - rng.uniform(lo, hi)) ** injections for _ in range(n))
+        mid = vals[n // 2]
+        out[injections] = {
+            "irritation_over_the_course": (round(vals[int(0.05 * n)], 3), round(mid, 3),
+                                           round(vals[int(0.95 * n)], 3)),
+            "load_at_the_measured_end": round(sv.load_from_rate(
+                min(0.98, 1.0 - (1.0 - lo) ** injections)), 3),
+            "load_at_the_middle": round(sv.load_from_rate(min(0.98, mid)), 3),
+            "fits_at_the_measured_end": sv.load_from_rate(
+                min(0.98, 1.0 - (1.0 - lo) ** injections)) <= 1.0,
+            "fits_at_the_middle": sv.load_from_rate(min(0.98, mid)) <= 1.0,
+        }
+    return {
+        "track": "FORWARD",
+        "per_dose_prior": (round(lo, 4), round(hi, 4)),
+        "why_the_range_widened_downward": (
+            "the 5 of 9 figure is nine very young children over 44 doses and counts effects 'possibly "
+            "related'; 3 of 108 is the same vehicle class over repeated dosing in 17 patients, which "
+            "is the schedule this row needs"),
+        "steroid_cover": STEROID_COVER,
+        "by_number_of_injections": out,
+        "what_carries_the_refusal": WHAT_CARRIES_EACH_REFUSAL["clodronate into the fluid"],
+        "verdict": (
+            "THE REFUSAL WAS THE VEHICLE AND THE VEHICLE MOVES. On the repeated-dosing series the "
+            f"irritation load at TEN injections is {out[10]['load_at_the_measured_end']} of one "
+            f"organ's budget, inside it, against {out[20]['load_at_the_measured_end']} at twenty, "
+            "which is not. SAID PLAINLY: it fits at the repeated-dosing end of the prior and not at "
+            f"the middle ({out[10]['load_at_the_middle']} at ten), so what the route now turns on is "
+            "which of the two series the dog behaves like, and the repeated-dosing one is the one "
+            "measured on this schedule. Ten injections need 0.32-0.46 of the cells killed per dose, "
+            "inside the 0.18-0.69 range the dish measures but only in its upper part, so the route "
+            "comes back as a FORWARD option conditional on two quantities rather than refused "
+            "outright, and the steroid cover is part of it. It is "
+            "still not the row's closer - the substrate depletion is - and that is the point: a row "
+            "with one closer is a row the next correction can take out."),
+    }

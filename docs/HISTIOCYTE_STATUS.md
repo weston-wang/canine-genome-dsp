@@ -6896,3 +6896,36 @@ move this one is a formulation study of the vehicle, not a dog study.
 on normal scavenger cells is carried in `metabolic.NORMAL_SCAVENGER_HARM_DEATHS` as a class assumption
 at maximum effect, yet `the_marrow_graft_restored` and `the_evidence_register` still described it as
 unpriced. Corrected — the reverse of credit left behind, and just as misleading.
+
+## 2027-01-01 — which part of a refused option carries its refusal
+
+The coordinator's point on the intracisternal row is right and generalises: 76% irritation against 7.6%
+infection means what refused that route is the **carrier the particles are suspended in**, and a carrier
+is the most changeable part of any formulation. So the refusal was re-examined on the formulation axis.
+
+**The vehicle answered, from the same literature as the ceiling.** The 5-of-9 figure is nine very young
+children over 44 doses, counting effects "possibly related". The same vehicle class given on the
+schedule this row actually needs reports far less: 108 intrathecal and intraventricular doses of
+liposomal cytarabine in 17 patients, mean six each and up to sixteen, with **three administrations**
+associated with arachnoiditis or headache (PubMed, PMID 20859651,
+[DOI](https://doi.org/10.1007/s11060-010-0419-y)) — 0.028 per dose. The infant series names the reason:
+dexamethasone for three to five days around each injection, given to prevent arachnoiditis (PubMed,
+PMID 19492871, [DOI](https://doi.org/10.2165/00003088-200948040-00004)).
+
+Re-priced (`all_sites.the_vehicle_rather_than_the_drug`): at the repeated-dosing end of the prior, ten
+injections sit at **0.695** of one organ's budget — inside it — against 1.39 at twenty. Said plainly, it
+fits at that end and **not at the middle** (1.81 at ten), so what the route turns on now is which of the
+two series a dog behaves like, and the repeated-dosing one is the one measured on this schedule. Ten
+injections also need 0.32–0.46 of the cells killed per dose, which the dish's 0.18–0.69 range contains
+only in its upper part. So the route returns as a forward option conditional on two quantities and a
+steroid co-intervention, rather than refused outright. The substrate depletion still closes that row;
+what this buys is a **second** closer, and a row with one closer is a row the next correction can empty.
+
+**The general shape, now recorded in code** (`all_sites.WHAT_CARRIES_EACH_REFUSAL`). A limit belonging to
+a molecule, a vehicle or a construct is answered by changing that part; a limit belonging to a mechanism
+is not. Three of this line's refusals were parts — the bacterial enzyme's immunogenicity (answered by a
+human-sequence enzyme on the same platform), navitoclax's platelet loss (answered by a sparing degrader),
+and this vehicle. Two are mechanisms and stay dead: the oral senolytic in the fluid, where 0.74% of total
+drug crosses and the drug is over 99% bound, and nesting the radiation fields, where depth and whole-brain
+dose move together by arithmetic. Saying which is which is what tells the next search whether an option is
+dead or only dressed wrong.

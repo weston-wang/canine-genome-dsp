@@ -90,6 +90,7 @@ DECLARED: dict[str, str] = {
     "select_on_reaching_zero.chance_constrained_clearing": "RADIOSENSITIVITY",
     "select_on_reaching_zero.the_objective_as_it_should_read": "RADIOSENSITIVITY",
     "all_sites.the_harm_in_the_fluid_priced": "TOXICITY",
+    "all_sites.the_vehicle_rather_than_the_drug": "TOXICITY",
     "one_anaesthetic_or_two.one_episode_or_two": "TOXICITY",
     "one_anaesthetic_or_two.the_episode_count_charged": "TOXICITY",
     "the_anaesthetic_count.every_schedule": "RADIOSENSITIVITY",

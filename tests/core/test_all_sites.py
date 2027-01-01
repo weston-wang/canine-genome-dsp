@@ -85,3 +85,24 @@ def test_the_fluid_harm_is_priced_rather_than_left_as_a_reason_to_stay_open():
     assert r["verdict"].startswith("PRICED, AND PRICING IT REFUSES THE ROUTE")
     # each harm charged to the organ injured
     assert "organ injured" in r["charged_to"]
+
+
+def test_the_vehicle_is_the_part_that_carries_that_refusal_and_it_moves():
+    r = a.the_vehicle_rather_than_the_drug(n=4000)
+    # the repeated-dosing series is the one that bears on a repeated schedule, and it is lower
+    assert r["per_dose_prior"][0] < 5.0 / 44.0
+    # ten fits at that end and twenty does not: the schedule is what the vehicle decides
+    assert r["by_number_of_injections"][10]["fits_at_the_measured_end"]
+    assert not r["by_number_of_injections"][20]["fits_at_the_measured_end"]
+    # and it is honest that the middle of the prior still fails
+    assert not r["by_number_of_injections"][10]["fits_at_the_middle"]
+    assert "not at" in r["verdict"]
+
+
+def test_each_refused_option_records_which_part_carries_the_refusal():
+    # a part can be changed, a mechanism cannot: every entry must say which it is
+    for k, v in a.WHAT_CARRIES_EACH_REFUSAL.items():
+        assert any(w in v for w in ("MOLECULE", "VEHICLE", "CONSTRUCT", "MECHANISM")), k
+    # and the two that are mechanisms must say so rather than offer a part
+    assert "MECHANISM" in a.WHAT_CARRIES_EACH_REFUSAL["the oral senolytic in the fluid"]
+    assert "MECHANISM" in a.WHAT_CARRIES_EACH_REFUSAL["nesting the radiation fields"]
