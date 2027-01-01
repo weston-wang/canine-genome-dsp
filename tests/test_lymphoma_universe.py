@@ -3425,3 +3425,33 @@ def test_a_radiation_sensitiser_has_a_ceiling_of_one_because_the_curve_is_in_vit
         assert gi.rt_kill_per_day(term) > 0.0, term
     # and the unflattering half must still be on the record, since it is the part that runs against closing
     assert "OVER-CREDITED" in MX.RADIATION_SENSITISER["the_unflattering_half"]
+
+
+def test_the_ratio_derived_potencies_are_capped_below_growth_and_nothing_concludes_from_it():
+    """M.130, relayed from spleen. outcome_kill(ratio) = g(1 - 1/ratio) has supremum exactly g, so any potency built
+    that way is strictly below the growth bar at every dose and duration and can never clear alone. Five agents here
+    carry it. The arithmetic is right for an agent measured on a PROGRESSING tumour; the defect is using it in a
+    CLEARING calculation, where 'cannot clear' restates the derivation.
+
+    Asserts the cap is real (so the claim is not rhetorical), that the vaccines are no longer ALSO division-gated
+    (M.129, since both defects landed on the same three agents), and that outcome grading per se is not blamed."""
+    from canine_dsp import lymphoma_vaccines as V
+    from canine_dsp.core import lymphoma_universe as U
+    from canine_dsp import lymphoma_joint as J
+
+    assert V.every_ratio_derived_potency_is_below_growth()
+    # the cap is a property of the form: arbitrarily large ratios never reach g
+    for ratio in (2.0, 10.0, 1e3, 1e9):
+        assert U.outcome_kill(ratio) < V.GROWTH_BAR, ratio
+    assert U.outcome_kill(1e9) == pytest.approx(V.GROWTH_BAR, abs=1e-6)
+
+    # M.129: the same three agents must no longer be barred from the deciding lineages as well.
+    pool = J._pools("B", 0.2, 0.4)["systemic / nodal / marrow"]
+    e5 = [e for e in J._escapes("B") if e.name.startswith("E5")][0]
+    for v in V.VACCINES:
+        if v in pool:
+            assert pool[v].division_gated is False, v
+            assert pool[v].reaches(e5), v
+
+    # and outcome grading itself is not the accusation: agents above the bar must still exist
+    assert any(a.potency > V.GROWTH_BAR for a in pool.values())

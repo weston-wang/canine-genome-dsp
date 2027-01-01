@@ -4879,3 +4879,65 @@ observation argues against.
 
 Forward track back to intact, 5 candidates, no problems. This is the guard doing the job it was written for -- it
 caught a new entry whose reasoning was loose, not a regression in the model.
+
+## M.129-M.130 -- Wes asked whether vaccines are weighed properly. They were not, for two reasons, and neither is the one on the record
+
+> "Are you weighing vaccines properly? I worry some of the conditions you set are ruling out vaccines." (Wes, 2027-01-01)
+
+Three active-immunotherapy agents here: the APAVAC-type autologous tumour vaccine, the dTERT genetic vaccine, and the
+autologous T-cell add-back.
+
+**The antigen-presentation ruling is sound and has NOT over-generalised.** All three need MHC-I, which is why they
+were ruled out of the both-markers-lost case. The flag blocks them against that escape and nothing else, which is
+correct.
+
+**Condition one: `division_gated=True`.** Applied in `Agent.reaches()`, not `covers()` -- an absolute bar, not a
+coverage statement. Exactly two escapes carry `requires_division=False`: **E5, the quiescent progenitor, and the
+non-dividing drug-tolerant persister** -- the two lineages that decide this line's hardest rows. So all three
+vaccines were barred from them at any potency and any dose. The catalogue labels it an assumption in its own words
+(*"no persister effect (assumed, not shown)"*, *"cycle-independence is not shown"*, called "conservative"), which
+under rule 13 is exclusion for absence of data. And it is **inconsistent inside its own axis**: of eight
+IMMUNE_EFFECTOR agents, five are `division_gated=False` -- both CAR-Ts, the engager, the graft and the anti-CD20
+antibody, the last explicitly so it kills the quiescent progenitor. The only three marked True were the three
+active-immunotherapy agents, though a cytotoxic lymphocyte kills by perforin/granzyme and Fas whatever instructed it.
+
+*"Conservative" is the wrong frame for this class.* For a cytotoxic, assuming division-gating removes some kill. For
+an agent whose entire claim under this bar is route two -- a mechanism that keeps killing after dosing stops -- it
+removes the agent from the only lineages where that claim could matter.
+
+**CONTRADICTED by measurement, found via the proxy (rule 14).** "Can immune killing reach a non-dividing tumour
+cell" returns nothing; its proxy is the quiescent CML stem cell, the canonical non-cycling drug-tolerant leukaemic
+cell. PMID 8259165 (Porter, NEJM): 6 of 8 stable-phase CML reached **complete molecular remission, bcr/abl
+undetectable at 1 cell in 1e6**, on interferon plus donor mononuclear cells -- no conditioning, no cytotoxic.
+PMID 9684928: >70% at early relapse. PMID 9372031: relapse under 20% at 3 years. **Corrected in the catalogue.**
+Only cycle-independence OF THE MECHANISM transfers: DLI is allogeneic, so its magnitude does not, and no potency
+changed. It stays conservative because `outcome_kill` already derives the rate from regrowing cells only -- the
+assumption was charged twice and only the absolute bar is removed.
+
+Worth, and labelled as a correction to a bound rather than progress in the medicine: **B systemic day 148.1 → 123.2**
+(same rate); **T systemic 0.05/day day 242.8 → 0.04/day day 213.2**. Both CNS rows unchanged, because of:
+
+**Condition two: brain access is exactly 0, so no vaccine is in either CNS row** -- including the open one. Stated
+reason: *"No brain data, so brain access 0."* The category error: a vaccine given peripherally need not cross the
+barrier; its **effector** does, and the effector is a trafficking lymphocyte. Zero access charges a vaccine with a
+molecule's pharmacokinetics. Proxy to search: activated-lymphocyte entry into CNS. **Named and left UNSCORED**, not
+fixed -- it needs a trafficking fraction into canine CNS, and inventing one would instantly make a vaccine the best
+answer to the one open row.
+
+**M.130, relayed from spleen, and the larger finding.** `outcome_kill(ratio) = g(1 − 1/ratio)` has supremum exactly
+g, never attained, so any potency built that way is **strictly below the growth bar at every dose and duration and
+cannot clear alone**. Five agents here: APAVAC 0.0549, dTERT 0.0278 (half of a capped figure, its PFS arm being
+11.4 vs 11.3 weeks), add-back 0.0713, rabacfosadine 0.0830, cyclophosphamide 0.0808, against g = 0.0903. **The first
+three are exactly the three M.129 found wrongly division-gated** -- the class was suppressed twice over.
+
+*Outcome grading is not the problem*: doxorubicin 0.28, the CAR-Ts 0.20, the engager 0.16, thiotepa 0.13 and the
+graft 0.106 are all outcome-graded and well above the bar. The cap belongs to the ratio-of-durations form alone.
+*The arithmetic is correct* -- a finite prolongation means the tumour progressed, so kill < growth. **The defect is
+the regime:** the figure is then used in a clearing calculation, where a search that offers it and reports "cannot
+clear" restates the derivation. Admissible as a FLOOR, direction UPWARD; inadmissible as grounds that the class
+cannot clear. No number invented -- a cure fraction needs a trial reporting a plateau, not a ratio.
+
+**Do not overclaim.** APAVAC's own entry records *"3-year survival 10% vs 8% (the tail is flat)"*. A flat tail is
+direct evidence of no cure fraction, independent of the derivation, so "a vaccine alone does not remove the disease"
+**stands**. What does not stand is "a vaccine cannot contribute to clearing" -- and that is the claim the two
+conditions were silently supporting.
