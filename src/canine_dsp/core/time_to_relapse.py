@@ -85,9 +85,11 @@ def corrected_bars() -> dict:
     cns = sites.MEDIAN_SURVIVAL_BY_PRESENTATION["central nervous system"][0]
     out = {}
     for site in sites.SITES:
-        presentation = sites.SITE_PRESENTATION.get(site.key)
+        # Indexed, not .get: every member of sites.SITES is in SITE_PRESENTATION by construction, and
+        # if one ever is not, this must fail rather than quietly omit that site from the table.
+        presentation = sites.SITE_PRESENTATION[site.key]
         if presentation is None:
-            continue
+            continue  # deliberate: no canine survival anchor for this presentation
         days = sites.MEDIAN_SURVIVAL_BY_PRESENTATION[presentation][0]
         lo, hi, why = TAIL_FACTOR[presentation]
         # The brain anchor is corrected too, by its own factor, so the ratio stays honest.

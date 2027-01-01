@@ -346,3 +346,23 @@ def test_the_second_closer_does_not_shed_the_radiosensitivity_it_was_meant_to_es
         "has two closers and one dominant unknown"
     )
     assert "DOES NOT REMOVE THE DEPENDENCE" in i["the_answer"]
+
+
+def test_a_key_that_names_no_site_raises_rather_than_defaulting():
+    """A lookup keyed by a name that matches no entry is the same defect class as a figure in a
+    divisor: one wrong string reaches every row that reads it, and it fails in whichever direction
+    the default happens to point. A deliberate None is a different thing and must still be allowed."""
+    import pytest
+
+    from canine_dsp.core import sites as st
+
+    with pytest.raises(KeyError):
+        st.growth_bar("a site nobody declared")
+    # every declared site resolves, and the two with no survival anchor return None ON PURPOSE
+    nones = [s.key for s in st.SITES if st.growth_bar(s.key) is None]
+    for key in nones:
+        assert st.SITE_PRESENTATION[key] is None, (
+            "a None growth bar must come from a declared absence of a canine survival anchor, never "
+            "from a key that failed to match"
+        )
+    assert all(s.key in st.SITES_BY_KEY for s in st.SITES)

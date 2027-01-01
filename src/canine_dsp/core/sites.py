@@ -331,9 +331,16 @@ def verdicts(folds: tuple[float, ...] = DEFAULT_FOLDS) -> list[dict]:
         else:
             row["margins"] = {f: round(margin_at_site(key, f), 4) for f in folds}
             row["note"] = SITES_BY_KEY[key].barrier
-        site_obj = SITES_BY_KEY.get(key)
-        na = site_obj.not_applicable if site_obj else ""
-        nso = site_obj.not_shown_to_be_occupied if site_obj else ""
+        # THE TWO BRAIN COMPARTMENTS ARE NOT SITES and carry no site marks. That is stated here rather
+        # than left to a .get default, because a default cannot tell a compartment that legitimately
+        # has no Site from a key that failed to match: the first is a fact about the model and the
+        # second is a typo reaching every row that reads it.
+        if key in (PARENCHYMA, LEPTOMENINGEAL):
+            na = nso = ""
+        else:
+            site_obj = SITES_BY_KEY[key]
+            na = site_obj.not_applicable
+            nso = site_obj.not_shown_to_be_occupied
         if na:
             row["verdict"] = "NOT APPLICABLE (not closed)"
             row["not_applicable"] = na
@@ -527,7 +534,17 @@ def growth_bar(site_key: str, correct_the_post_relapse_tail: bool = True,
     than an error in it. THIS line scales a survival as a PROXY FOR REGROWTH, which is the construction
     that has the fault.
     """
-    p = SITE_PRESENTATION.get(site_key)
+    # A KEY THAT NAMES NO SITE MUST RAISE, NOT FALL THROUGH. A lookup keyed by a name that matches
+    # nothing is the same defect class as a figure in a divisor: one wrong string reaches every row
+    # that reads it, and it fails in whichever direction the default happens to point. A site whose
+    # presentation is DELIBERATELY None (no canine survival anchor for it) is a different thing and
+    # still returns None; the two are distinguished here rather than merged by a .get default.
+    if site_key not in SITE_PRESENTATION:
+        raise KeyError(
+            f"{site_key!r} names no site in SITE_PRESENTATION. If this is a new site, give it a "
+            f"presentation or an explicit None; do not let it default."
+        )
+    p = SITE_PRESENTATION[site_key]
     if p is None:
         return None
     days = MEDIAN_SURVIVAL_BY_PRESENTATION[p][0]
