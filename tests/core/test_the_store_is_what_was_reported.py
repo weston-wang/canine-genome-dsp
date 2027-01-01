@@ -800,3 +800,35 @@ def test_the_amplifying_axis_fails_on_clearance_rather_than_on_depth():
         "the same rule this line applied to its own one-dog window applies to a three-dog safety series"
     )
     assert "MACROPHAGE" in r["WHY_THIS_TUMOUR_IS_THE_FAVOURABLE_CASE"]
+
+
+def test_the_sensitiser_is_reconciled_against_the_other_lines_refusal_by_premise():
+    """Two proofs of opposite sign cannot stand side by side. The reconciliation has to name the
+    PREMISE escaped, not produce a better figure for the same quantity, and has to keep the leg of
+    that refusal which still applies."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_sensitiser_reconciled_with_the_other_lines_refusal()
+    assert "CONCENTRATION RATIO" in r["THE_PREMISE_ESCAPED"], (
+        "the escape must be that selectivity is not a delivery quantity here"
+    )
+    assert "OXYGEN" in r["THE_PREMISE_ESCAPED"]
+    assert "STILL SELF-DEFEATING" in r["THE_LEG_THAT_STILL_APPLIES"], (
+        "a reconciliation that escapes every leg is a refusal ignored rather than answered"
+    )
+    assert "p53" in r["THE_CONDITION_NOT_CARRIED"]
+    assert "NOT ONE OF ITS NUMBERS" in r["what_was_inherited"], (
+        "machinery inherited, figures never -- a figure from another line does not transfer"
+    )
+
+
+def test_both_new_axes_reach_the_computation_path_and_not_only_a_guard():
+    """The defect found on this line twice: an audit reachable only from a test is a note."""
+    from canine_dsp.core import current_position as cp
+
+    claims = cp.live_claims()
+    for key in ("the_failure_region_with_the_sensitiser",
+                "the_premise_of_the_other_lines_refusal_that_this_candidate_escapes",
+                "what_the_amplifying_agent_fails_on_instead_of_depth"):
+        assert key in claims, f"{key} is computed but reaches no verdict"
+    assert claims["the_failure_region_with_the_sensitiser"] < claims["the_failure_region_without_it"]

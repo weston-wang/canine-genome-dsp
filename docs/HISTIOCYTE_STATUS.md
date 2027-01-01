@@ -9220,3 +9220,41 @@ same rule this line applied to its own one-dog starvation window.
 **Verdict: a real axis, missed entirely, and the first candidate for this row whose limit is neither reach nor
 coverage nor depth.** Forward track, parts demonstrated in dogs with spontaneous intracranial tumours; what it
 needs is a clearance rate rather than a better molecule.
+
+## 2027-01-01 — THE SENSITISER RECONCILED, AND TWO CENSUSES KEPT AS DATA
+
+The spleen line refused the radiation-sensitiser direction on its own brain row **by proof**, so the
+two results had to be reconciled rather than left standing side by side. Its proof bounds the gain by the
+**square of a selectivity that is itself a target density ratio times a washout ratio** — both properties of
+*how much agent sits in each tissue*.
+
+**The premise escaped: a hypoxic-cell sensitiser's selectivity is not a concentration ratio at all.** The
+molecule may sit at equal concentration in both tissues and still act in only one, because its mechanism
+requires the *absence of oxygen* — it substitutes for oxygen at a radiation-induced DNA radical, so in a
+perfused tissue oxygen wins the same reaction. The selectivity is in the chemistry of the target site, not in
+the amount delivered, so no density ratio and no washout ratio enters the arithmetic — and none supports it
+either. That is a different quantity in kind, not a better figure for the same one.
+
+**The leg that still applies**, recorded rather than left out: a sensitiser given to open or exploit the
+vasculature is self-defeating where the barrier is intact. That is an argument about arrival, and this agent
+still has to arrive. It survives for **this line's own reason** — a small nitroimidazole enters the
+parenchyma unaided, the property that admitted the tablets at this site — and not for anything the other
+line measured. **Its p53 condition is not carried:** that leg scored an apoptotic mechanism, and this one is
+a fixed chemical adduct that needs no intact signalling to kill. Machinery inherited, not one figure.
+
+### Two censuses, kept as data rather than as faults
+
+**The analysis nothing but a guard calls.** This line's consumer census already enumerates from the parse
+tree rather than from the report, so it does not have the hole that check was written to find — but it
+passes anything a *test* calls, which is exactly how the eye charge went unconnected. **The scope of that
+category is 119 functions, not one.** Most are legitimate one-off analyses whose finding went into a numbered
+section here. So the census is a declared snapshot and the guard bites on an **addition**: a newly test-only
+public function must be declared as an analysis or wired into the computation path.
+
+**A constant frozen into a default argument** — `def f(x=MODULE_CONSTANT)` binds at definition time. **56
+sites.** How far it bites, stated rather than implied: an ordinary *edit* to the constant does move it,
+because the module is imported afresh next run. It bites only where something reassigns a constant at
+**runtime**, and exactly one place in this repository does — the planted-fault guard of the consumer census.
+So the 56 are **latent, not live**, which is the honest reading and why they are recorded rather than
+rewritten; a guard asserts that exactly one place reassigns a constant, and will say so if that changes. The
+one place it *was* live, the lens constraint, is already repaired.

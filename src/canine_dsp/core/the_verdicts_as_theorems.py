@@ -2261,3 +2261,59 @@ def the_axis_that_arrives_once_and_amplifies(draws: int = 200000) -> dict:
             "than a better molecule."),
         "kept_out_of_the_in_hand_count": True,
     }
+
+
+#: The tumour-to-normal-brain selectivity a sensitiser would have to achieve ON DENSITY OR RETENTION
+#: grounds, which is the quantity the spleen line's refusal proof is written in. Carried here ONLY to
+#: state which premise this line's candidate escapes -- no figure from that line is used.
+SELECTIVITY_PREMISE_OF_THE_OTHER_LINES_PROOF = "TARGET DENSITY RATIO AND WASHOUT RATIO"
+
+
+def the_sensitiser_reconciled_with_the_other_lines_refusal() -> dict:
+    """The spleen line refused the sensitiser direction on its own brain row BY PROOF. Two proofs cannot
+    be left standing side by side, so this says WHICH PREMISE this line's candidate escapes -- and where
+    it does NOT escape, the refusal stands here too.
+
+    That proof bounds the gain by the SQUARE of a selectivity that is itself the product of a target
+    DENSITY ratio and a WASHOUT ratio. Both of those are properties of how much agent sits in each tissue.
+    A HYPOXIC-CELL SENSITISER'S SELECTIVITY IS NOT A CONCENTRATION RATIO AT ALL: the molecule may sit at
+    equal concentration in both tissues and still act in only one, because its mechanism requires the
+    ABSENCE OF OXYGEN -- it substitutes for oxygen at a DNA radical, so in a perfused tissue oxygen wins
+    the same reaction. The selectivity is in the CHEMISTRY OF THE TARGET SITE, not in the amount delivered.
+    So the premise escaped is the one that makes selectivity a delivery quantity, and the escape is
+    mechanistic rather than a better figure for the same quantity.
+
+    WHAT DOES NOT ESCAPE, recorded rather than left out: that proof's vessel-route leg (a sensitiser given
+    to open or exploit the vasculature is self-defeating where the barrier is intact) applies unchanged,
+    because it is an argument about arrival and this agent still has to arrive. Here it is survived for a
+    reason of this line's own and not of that line's: the agent is a SMALL NITROIMIDAZOLE given orally or
+    intravenously whose parenchymal entry is not in question, which is the same property that made the
+    tablets admissible at this site. AND ITS p53 CONDITION IS NOT CARRIED: that leg of the proof required
+    an intact p53 pathway because the mechanism it scored was apoptotic; the mechanism here is a fixed
+    chemical adduct at a radiation-induced radical, which needs no signalling pathway to be intact.
+    """
+    return {
+        "THE_PREMISE_ESCAPED": (
+            "SELECTIVITY AS A CONCENTRATION RATIO (" + SELECTIVITY_PREMISE_OF_THE_OTHER_LINES_PROOF
+            + "). A HYPOXIC-CELL SENSITISER NEED NOT BE SELECTIVELY DELIVERED: equal concentration in both "
+            "tissues, and it still acts in only one, because OXYGEN ITSELF is the competing reagent."
+        ),
+        "why_that_is_not_a_better_figure_for_the_same_quantity": (
+            "The quantity is different in kind. No density ratio and no washout ratio enters it, so no "
+            "value of either refutes it -- and none supports it either."
+        ),
+        "THE_LEG_THAT_STILL_APPLIES": (
+            "THE VESSEL ROUTE IS STILL SELF-DEFEATING WHERE THE BARRIER IS INTACT. This agent survives that "
+            "leg for THIS LINE'S OWN REASON: a small nitroimidazole enters the parenchyma unaided, the same "
+            "property that admitted the tablets here. It is not survived by anything that line measured."
+        ),
+        "THE_CONDITION_NOT_CARRIED": (
+            "NO p53 CONDITION. That leg scored an apoptotic mechanism; this one is a FIXED CHEMICAL ADDUCT "
+            "at a radiation-induced DNA radical, which needs no intact signalling to kill."
+        ),
+        "what_was_inherited": "THE MACHINERY OF THE REFUSAL, NOT ONE OF ITS NUMBERS",
+        "the_verdict_after_reconciliation": (
+            "THE AXIS STANDS HERE. The other line's proof is sound and is not contradicted: it refutes a "
+            "sensitiser whose selectivity is a delivery ratio, and this one's is not."
+        ),
+    }

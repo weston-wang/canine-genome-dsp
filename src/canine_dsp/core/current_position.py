@@ -69,6 +69,35 @@ def live_claims() -> dict:
         **_the_programme_as_adopted(),
         **_the_two_rows_that_were_open(),
         **_the_charges_that_had_no_column(),
+        **_the_two_axes_missed_entirely(),
+    }
+
+
+def _the_two_axes_missed_entirely() -> dict:
+    """The broad search Wes asked for, read into the live claims rather than left in a test.
+
+    Both axes sit in shapes the coverage theorem does not reach, and the first of them had to be
+    reconciled against another line's refusal of the same direction BY PROOF before it could stand."""
+    from . import the_verdicts_as_theorems as thm
+
+    mult = thm.the_axis_that_multiplies_rather_than_adds()
+    amp = thm.the_axis_that_arrives_once_and_amplifies()
+    rec = thm.the_sensitiser_reconciled_with_the_other_lines_refusal()
+    return {
+        "the_sensitiser_is_exempt_from_the_coverage_cap_because":
+            mult["WHY_THE_COVERAGE_THEOREM_DOES_NOT_APPLY_TO_IT"],
+        "the_failure_region_with_the_sensitiser":
+            mult["the_failure_region_shrinks"]["share_failing_with_the_best_class_ratio"],
+        "the_failure_region_without_it":
+            mult["the_failure_region_shrinks"]["share_of_the_interval_failing_without_it"],
+        "where_the_sensitiser_would_fail": mult["THE_HONEST_LIMIT"],
+        "the_premise_of_the_other_lines_refusal_that_this_candidate_escapes":
+            rec["THE_PREMISE_ESCAPED"],
+        "the_leg_of_that_refusal_that_still_applies_here": rec["THE_LEG_THAT_STILL_APPLIES"],
+        "days_for_an_amplifying_agent_to_cover_the_burden":
+            amp["the_amplification_arithmetic"]["days_to_cover_the_burden_median"],
+        "what_the_amplifying_agent_fails_on_instead_of_depth":
+            amp["WHAT_IT_ACTUALLY_FAILS_ON"],
     }
 
 
