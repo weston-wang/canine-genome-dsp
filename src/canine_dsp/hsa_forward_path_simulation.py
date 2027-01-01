@@ -23,6 +23,8 @@ from dataclasses import replace
 
 import numpy as np
 
+from .hsa_horizon import LOG_RESIDUAL_RANGE as _LOG_RESIDUAL_RANGE
+
 from . import hsa_scenarios as hs
 from . import hsa_toxicity as tox
 from .hsa_input_ledger import CLONES, conservative_model
@@ -35,7 +37,7 @@ def draw(n: int, seed: int = 31) -> dict:
     while keep["growth"].size < n:
         days = rng.uniform(48.0, 86.0, 4 * n)
         log_death = rng.uniform(10.0, 11.5, 4 * n)
-        log_left = rng.uniform(6.0, 9.5, 4 * n)
+        log_left = rng.uniform(*_LOG_RESIDUAL_RANGE, 4 * n)   # one definition, hsa_horizon
         g = (log_death - log_left) * np.log(10.0) / days
         ok = (g > 0) & (g <= 0.143)
         keep["growth"] = np.concatenate([keep["growth"], g[ok]])

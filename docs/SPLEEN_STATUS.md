@@ -27,7 +27,7 @@ this line has no hormone-dependent route.
 | stratum (tumour doubling time) | 72-week activator course | 96-week course (passes the toxicity gate) |
 |---|---|---|
 | faster than 11 days (72 wk) / 14 days (96 wk) | CLOSED in every dog | CLOSED in every dog |
-| slower than 21 days (72 wk) / 26 days (96 wk) | OPEN in every dog: not deep enough inside the window | OPEN in every dog |
+| slower than 21 days (72 wk) / 26 days (96 wk) | OPEN in every dog: not deep enough inside the window | **BODY CLOSES** (corrected 2027-01-01: P14 gives 91 weeks, so a 96-week course clears the body; the BRAIN deposit is what stays open here) |
 | the band between | NOT RESOLVED: burden left after surgery, competence, and chance in the last cells | NOT RESOLVED |
 
 The slow tumour is the open one because every kill here is carried as a multiple of growth; that scaling
@@ -35,7 +35,13 @@ is sound for chemotherapy and not established for an immune kill, so the slow st
 a modelling choice and is graded as one. About 1-2% of dogs flip on chance alone in the last few cells:
 that is neither a stratum nor an input and is reported as the finding it is.
 
-**Separately, in every stratum: a tumour deposit in the brain is OPEN** (4 to 13 cells, see below).
+**Separately, in every stratum: a tumour deposit in the brain is OPEN** -- but NOT at 4 to 13 cells.
+**CORRECTED 2027-01-01 by the stale-page sweep.** That figure predates whole-brain radiation being
+assessed at all. With 30 Gy in 5 fractions in the programme, the row is closed up to **484 / 357 / 173
+cells** (slow / band / fast) and open only ABOVE that (`hsa_proofs.p2_brain_deposit`). The occult
+deposit prior puts 96 to 98% of the mass below those counts, so what stays open is the upper tail of a
+between-dog quantity, which is why the stratum stays open rather than the dog. Reason: reachable, NOT
+DEEP ENOUGH.
 
 **Robustness, never the verdict:** the closed verdicts hold if the macrophage activator removes at least
 1.0 of growth (0.99 of that input range); below it they hold in 0.38. That is uncertainty about one
@@ -6643,3 +6649,43 @@ figure could ever buy, which is nothing. What did not change is the verdict, the
 clears, or the closer count. The old reason is marked where it is READ, in the row entry, rather than
 deleted, and the guard asserts the NEW REASON rather than the unchanged state, so a later session
 cannot restore "the partners are weak" without failing a test.
+
+## The placeholder-vs-derived sweep, and the stale-page check (2027-01-01)
+
+Two sweeps asked for together: every catalogue entry whose potency, reach, window or harm reads as
+assumed, placeholder or class-assumption, checked against what this branch has already settled for it;
+and what the status document and the generated page actually import from the model.
+
+**Counts by label across `src/canine_dsp/hsa_*.py`:** ASSUMED 32, PLACEHOLDER 1, CLASS ASSUMPTION 52,
+DERIVED 77, TRANSFERRED 63, MEASURED 103. `hsa_standard_audit.failing()` returns **exactly one** item,
+and the sweep is about that one.
+
+**ONE DEFECT, AND IT IS IN THE AUDIT LAYER, WHICH IS THE LAYER WHOSE JOB IS TO CATCH IT.** The failing
+entry named `RESIDUAL_RANGE = (1e6, 1e7, 1e8)` and was marked `load_bearing=True`. That constant is read
+by **nothing in `src/`** -- only by one test. The quantity is load-bearing, but through **three separate
+literals in three modules**: `rng.uniform(6, 9.5, ...)` in `hsa_horizon`, `rng.uniform(6.0, 9.5, ...)` in
+`hsa_forward_path_simulation` and in `hsa_input_ledger`. So the audit stated **1e6 to 1e8** while the model
+consumed **1e6 to 3.2e9**, and a correction to any one literal would have left the other two reporting the
+old figure while every guard compared a module against itself.
+
+**NO VERDICT OR REFUSAL RESTED ON THE FLATTERING SIDE, AND THE DIRECTION IS WHY.** The consumed range is
+the HARDER one, twice over: a larger residual is more to clear, and `log_left` sits inside `g`'s own
+derivation (`g = (log_death - log_left) ln10 / days`, correlation -0.794), so a larger residual also gives a
+SMALLER growth rate, and this line's own finding is that a slower tumour clears LESS often. The model was
+therefore more conservative than its own audit said. **The label was wrong, not the number**, and no
+refusal anywhere rests on the illustration: `GROWTH_EVIDENCE` (median 0.091/day) is what the verdicts read.
+
+**REPAIR.** One name, `hsa_horizon.LOG_RESIDUAL_RANGE = (6.0, 9.5)`, read by all three modules; the audit
+entry renamed to the consumed range and `RESIDUAL_RANGE_CONSUMED` wired to the constant itself; a test that
+fails if the literal reappears in any module, and three guards re-pointed because they had been keyed to
+the entry's LABEL rather than its identity -- which is how correcting the label broke three tests while the
+wrong range broke none.
+
+**THE STALE-PAGE CHECK FOUND TWO STALE STATEMENTS IN THE HEADLINE BLOCK OF THIS DOCUMENT**, both corrected
+in place above. (1) The brain row read "OPEN (4 to 13 cells)", which predates whole-brain radiation being
+assessed; the row is closed to 484 / 357 / 173 cells and open only above that. (2) The 96-week column said
+the slow stratum is "OPEN in every dog", which P14 superseded: the body half closes from 91 weeks, so at 96
+weeks it is the brain deposit and not the body that stays open. Neither figure was wrong where it was
+computed; both were stale where they were quoted, which is the defect the check exists for. The Artifact
+page is the same shape of risk and cannot be regenerated from this repository, because its build scripts
+were never committed -- recorded here so the next session does not assume the page tracks the model.

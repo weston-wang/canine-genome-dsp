@@ -269,6 +269,16 @@ def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
             "worst": max(out.items(), key=lambda kv: kv[1]["expected"])[0]}
 
 
+# THE POST-SPLENECTOMY RESIDUAL, ONE DEFINITION FOR THE WHOLE LINE.
+# Found 2027-01-01 by the placeholder sweep: this range was written as THREE SEPARATE LITERALS in
+# three modules (here, hsa_input_ledger and hsa_forward_path_simulation), while the audit layer
+# named a constant RESIDUAL_RANGE = (1e6, 1e7, 1e8) that NO production path reads. So the audit
+# reported a range of 1e6 to 1e8 while the model consumed 1e6 to 3.2e9. The consumed range is the
+# HARDER side -- a larger residual is more to clear, and it also makes g smaller, which clears less
+# often -- so no verdict was flattered; the LABEL was wrong, not the number. One name now, read by
+# all three, and a test holds that the literal appears once.
+LOG_RESIDUAL_RANGE = (6.0, 9.5)
+
 def draw(n: int, seed: int = 41, activator_permanent: bool = False,
          persistence_max_days: float = 3162.0, attribution: float | str = 1.0) -> dict:
     """Draw the parameter space.
@@ -289,7 +299,7 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
     rng = np.random.default_rng(seed)
     cols = {k: np.empty(0) for k in ("days", "log_death", "log_left")}
     while cols["days"].size < n:
-        d, ld, ll = rng.uniform(48, 86, 4 * n), rng.uniform(10, 11.5, 4 * n), rng.uniform(6, 9.5, 4 * n)
+        d, ld, ll = rng.uniform(48, 86, 4 * n), rng.uniform(10, 11.5, 4 * n), rng.uniform(*LOG_RESIDUAL_RANGE, 4 * n)
         ok = (ld - ll) * np.log(10) / d <= 0.143
         for k, v in zip(cols, (d, ld, ll)):
             cols[k] = np.concatenate([cols[k], v[ok]])

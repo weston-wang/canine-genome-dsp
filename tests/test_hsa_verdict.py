@@ -480,3 +480,21 @@ def test_the_narrowed_reason_is_guarded_rather_than_the_unchanged_verdict(line):
     from canine_dsp import hsa_verdict as V
     assert P.p29_rows_with_their_closer_counts()["brain_deposit"]["closes_up_to_cells"] == \
         V.STORED["proofs"]["brain_in_hand_closes_up_to_cells"]
+
+
+def test_the_residual_divisor_has_one_definition_and_the_audit_names_what_is_consumed():
+    """The placeholder sweep: a figure filed as assumed, checked against what the code consumes."""
+    import pathlib
+    import canine_dsp
+    from canine_dsp import hsa_horizon as H
+    from canine_dsp import hsa_standard_audit as SA
+    root = pathlib.Path(canine_dsp.__file__).parent
+    # the range must be written once, not as a literal in each module that draws it
+    hits = [f.name for f in root.glob("hsa_*.py")
+            if "uniform(6, 9.5" in f.read_text() or "uniform(6.0, 9.5" in f.read_text()]
+    assert hits == [], hits
+    assert SA.RESIDUAL_RANGE_CONSUMED == H.LOG_RESIDUAL_RANGE
+    # and the audit's failing entry must name the CONSUMED range, not the illustration
+    names = [r.name for r in SA.failing()]
+    assert any("LOG_RESIDUAL_RANGE" in n for n in names), names
+    assert not any("1e6-1e8" in n for n in names), names

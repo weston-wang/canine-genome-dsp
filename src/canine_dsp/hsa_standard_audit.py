@@ -32,6 +32,8 @@ See docs/SPLEEN_DURABLE_RESPONSE.md and docs/SPLEEN_STATUS.md.
 from __future__ import annotations
 
 import math
+
+from . import hsa_horizon as _H
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -68,7 +70,11 @@ class InputGrade:
 DETECTABLE_CELLS = 1e9
 
 # Residual burden after splenectomy is the unmeasured term, so the output is a range, not a point.
+# CORRECTED 2027-01-01: these three points are an ILLUSTRATION and are read only by a test. What
+# the model consumes is hsa_horizon.LOG_RESIDUAL_RANGE, log-uniform 6.0 to 9.5 -- a wider and
+# HARDER range than the illustration states. The grade below now names the consumed range.
 RESIDUAL_RANGE = (1e6, 1e7, 1e8)
+RESIDUAL_RANGE_CONSUMED = _H.LOG_RESIDUAL_RANGE
 
 # Disease-free intervals measured in canine splenic HSA, adjuvant setting -- this plan's setting.
 # CORRECTED 2026-12-30 (reference check): the source gives 126 d as the doxorubicin group's
@@ -293,7 +299,7 @@ GRADES: tuple[InputGrade, ...] = (
             "Listed as one earlier this session; that was wrong.",
     ),
     InputGrade(
-        name="residual burden after splenectomy, 1e6-1e8 cells",
+        name="residual burden after splenectomy, log-uniform 6.0-9.5 (hsa_horizon.LOG_RESIDUAL_RANGE)",
         where="hsa_standard_audit.RESIDUAL_RANGE",
         provenance=ASSUMED,
         verdict=Verdict.FAILS_NO_BASIS,

@@ -47,6 +47,8 @@ from dataclasses import replace
 
 import numpy as np
 
+from .hsa_horizon import LOG_RESIDUAL_RANGE as _LOG_RESIDUAL_RANGE
+
 from . import hsa_scenarios as hs
 from .hsa_gap_stack import corrected_ic50
 from .hsa_parallel_pathway import TRAMETINIB_STEADY_STATE_nM, with_mek_inhibitor
@@ -416,7 +418,7 @@ def draw_growth_evidence_based(n: int, seed: int = 21) -> np.ndarray:
     while out.size < n:
         days = rng.uniform(48.0, 86.0, 4 * n)
         log_death = rng.uniform(10.0, 11.5, 4 * n)
-        log_left = rng.uniform(6.0, 9.5, 4 * n)
+        log_left = rng.uniform(*_LOG_RESIDUAL_RANGE, 4 * n)   # one definition, hsa_horizon
         g = (log_death - log_left) * np.log(10.0) / days
         out = np.concatenate([out, g[(g > 0) & (g <= PAIR_EFFECT_MEASURED[1])]])
     return out[:n]
