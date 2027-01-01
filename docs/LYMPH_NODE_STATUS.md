@@ -4778,3 +4778,30 @@ flag, and all three vanish by reading references from the syntax tree, which ign
 
 **Not claimed:** no verdict is shown to be wrong. Both censuses describe whether a change reaches the computation --
 auditability, not biology. Snapshots are data and the check bites on additions.
+
+## M.124-M.125 -- the census had spleen's blind spot too, and three of the frozen defaults sat under a gate
+
+**M.124, the census matched names package-wide.** Relayed from spleen, which hit it with nineteen functions named
+`audit`, so one call to any made the other eighteen look used. Mine had it and worse: definitions were keyed by NAME
+with `setdefault`, and 15 names here are defined in more than one module (`ok` ×7, `verdict` ×5, `derive` ×3), so
+only the first was censused and **29 definitions were never examined at all** -- `lymphoma_haplo.derive` among the
+names where one call marked all three as called. Fixed by keying on `(module, name)` and resolving every reference
+through the referencing file's own imports; an unresolvable receiver is credited to any module, so the census can
+under-report but not over-report. Totals move from 589 functions and 118 uncalled to **616 and 132**.
+
+That is the fourth bug this detector has had, and all four reported a cleaner bill than the truth: its own `def`
+line, its own declaration table, its own docstring, and now other modules' functions. All four were caught only by
+making it flag a planted case first, which is now a four-case probe the suite asserts.
+
+**M.125, and this is the live one.** Three of the 59 frozen defaults sit under a gate: the death cap
+(`survivable`) and the mortality weight (`whole_course`, `net_survival`). Demonstrated before the fix -- the stored
+B systemic programme sits at 0.133 against a 0.10 cap, and **rebinding the cap to 1.0 left the answer False** while
+passing `cap=1.0` explicitly returned True. So rigging the cap and re-running read a stale value. No wrong answer
+had come out, because every existing test passes the value in by hand, but the next audit would have passed for no
+reason. Spleen found the identical shape in its own survival gate.
+
+All three now resolve the constant at call time, and a guard proves each rig bites. **Note the direction:**
+tightening a cap a programme already breaches proves nothing, since a failing case keeps failing -- the rig has to
+be able to change the answer, so the guard loosens.
+
+No verdict moves. The gates return what they returned; what changes is that an audit of them now works.

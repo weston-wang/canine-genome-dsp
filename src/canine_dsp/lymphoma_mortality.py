@@ -146,10 +146,14 @@ def _match(agent_name: str):
     return None
 
 
-def whole_course(programme, *, irreversible_weight: float = IRREVERSIBLE_WEIGHT, in_remission: bool = True,
+def whole_course(programme, *, irreversible_weight: float | None = None, in_remission: bool = True,
                  induction: bool = True) -> dict:
     """Probability that the programme itself kills the dog, by horizon, decomposed. `in_remission` applies the transplant
     cohort's conditioning: the published deaths were all in dogs not in remission at transplant."""
+    # M.125: resolved at CALL time. Bound as a default it froze at import, so rebinding
+    # IRREVERSIBLE_WEIGHT never reached this function -- the rig-an-input audit read a stale value.
+    if irreversible_weight is None:
+        irreversible_weight = IRREVERSIBLE_WEIGHT
     rows, by_day = [], {}
     # THE INDUCTION IS CHARGED WHETHER OR NOT THE PROGRAMME NAMES ITS DRUGS (section M.74). The dog cannot be at the entry
     # condition without it, so its agents are prepended to the course here rather than left to name-matching against the
@@ -195,13 +199,17 @@ def whole_course(programme, *, irreversible_weight: float = IRREVERSIBLE_WEIGHT,
             "cohorts_not_the_right_kind_of_dog": [r["event"] for r in rows if not r["right_kind_of_dog"]]}
 
 
-def net_survival(programme, *, disease_control: dict, comparator=None, irreversible_weight: float = IRREVERSIBLE_WEIGHT,
+def net_survival(programme, *, disease_control: dict, comparator=None, irreversible_weight: float | None = None,
                  in_remission: bool = True) -> dict:
     """Alive under the programme against alive under the comparator, at every horizon the comparator defines.
 
     `disease_control` is the programme's own probability of still controlling the disease at each horizon -- for a programme
     the route tables mark CLOSED at every reachable route, that is near one, and the caller passes what the model says rather
     than this module assuming it."""
+    # M.125: resolved at CALL time. Bound as a default it froze at import, so rebinding
+    # IRREVERSIBLE_WEIGHT never reached this function -- the rig-an-input audit read a stale value.
+    if irreversible_weight is None:
+        irreversible_weight = IRREVERSIBLE_WEIGHT
     comp = comparator or STANDARD_OF_CARE
     mort = whole_course(programme, irreversible_weight=irreversible_weight, in_remission=in_remission)
     rows = []

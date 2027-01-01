@@ -3370,3 +3370,40 @@ def test_the_two_expected_failure_sets_cannot_drift_apart():
     assert set(THE_AUDIT_ITEMS_EXPECTED_TO_FAIL) <= OPEN_WITH_CEILING, (
         "an item is expected to fail by one guard and not allowed to by another: %s"
         % (set(THE_AUDIT_ITEMS_EXPECTED_TO_FAIL) - OPEN_WITH_CEILING))
+
+
+def test_the_gated_inputs_are_resolved_at_call_time_and_rigging_them_bites():
+    """M.125. Three of the 59 frozen defaults sat UNDER A GATE: the death cap and the two mortality weights. A
+    default is bound at definition, so rebinding the module constant never reached them, and this project's most
+    used audit -- rig an input, re-run, confirm the gate bites -- read a stale value. Demonstrated before the fix:
+    with the stored programme at 0.133 against a 0.10 cap, rebinding the cap to 1.0 left the answer False while
+    passing cap=1.0 explicitly returned True.
+
+    NOTE THE DIRECTION. Tightening a cap a programme already breaches proves nothing, because a failing case keeps
+    failing; the rig has to be able to CHANGE the answer. So this loosens. Relayed from spleen, same shape."""
+    from canine_dsp import lymphoma_survivability as S
+    from canine_dsp import lymphoma_mortality as MO
+    from canine_dsp import lymphoma_sustained as Su
+
+    key = [k for k in Su.CLEARING_PROGRAMME if k[0] == "B" and "systemic" in k[1].lower()][0]
+    prog = {n: d for n, d in Su.CLEARING_PROGRAMME[key].items() if d > 1e-6}
+    agents = list(prog)
+
+    assert S.survivable(agents) is False, "the stored B systemic programme is expected to breach the death cap"
+    old = S.DEATH_CAP_DEFAULT
+    try:
+        S.DEATH_CAP_DEFAULT = 1.0
+        assert S.survivable(agents) is True, (
+            "rigging DEATH_CAP_DEFAULT does not reach survivable() -- the gate is reading a frozen default again")
+    finally:
+        S.DEATH_CAP_DEFAULT = old
+    assert S.survivable(agents) is False, "restoring the cap must restore the verdict"
+
+    before = MO.whole_course(prog)
+    oldw = MO.IRREVERSIBLE_WEIGHT
+    try:
+        MO.IRREVERSIBLE_WEIGHT = 0.0
+        assert MO.whole_course(prog) != before, (
+            "rigging IRREVERSIBLE_WEIGHT does not reach whole_course() -- frozen default again")
+    finally:
+        MO.IRREVERSIBLE_WEIGHT = oldw

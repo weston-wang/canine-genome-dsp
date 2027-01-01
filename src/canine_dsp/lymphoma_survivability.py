@@ -172,7 +172,20 @@ def death_ledger(agent_names) -> list:
     return out
 
 
-def survivable(agent_names, cap: float = DEATH_CAP_DEFAULT) -> bool:
+def survivable(agent_names, cap: float | None = None) -> bool:
+    """M.125: `cap=None` RESOLVES DEATH_CAP_DEFAULT AT CALL TIME, and that is the whole point of the change.
+
+    It used to read `cap: float = DEATH_CAP_DEFAULT`, which Python binds once at definition, so REBINDING
+    DEATH_CAP_DEFAULT did not reach this gate. Demonstrated before the fix: with the stored programme at 0.133
+    against a 0.10 cap this returns False, and rebinding the constant to 1.0 -- a loosening that must flip the
+    answer -- STILL returned False, while passing cap=1.0 explicitly returned True. No wrong answer had ever come
+    out, because every existing test passes the value in by hand; but the next audit that rigged the cap and
+    re-ran would have passed for no reason at all. Relayed from the spleen line, which found the identical shape
+    in its own survival gate. The tightening direction proves nothing here, since a programme already in breach
+    stays in breach -- a rig has to be able to change the answer to be a test.
+    """
+    if cap is None:
+        cap = DEATH_CAP_DEFAULT
     return death_probability(agent_names) <= cap
 
 
