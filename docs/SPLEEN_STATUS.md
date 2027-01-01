@@ -7500,3 +7500,58 @@ course length, so a duration figure entering as persistence is exactly what woul
 closing at 144 weeks is this project's first route — cells to zero inside the dosing window — and
 credits no persistence. A longer course buys depth by running longer, not by lasting after it stops.
 A guard walks that function's source and fails if a post-dosing term is ever added.
+
+## 2027-01-01 — The 144-week reading fails the survivability gate; the limit is 111 weeks (P41)
+
+The previous section read the slow row as closed at 144 weeks of the macrophage activator. That
+reading **inherited** the 72-week programme's whole-course toxicity result instead of computing its
+own, which is the inheritance the standing rule forbids. Computed here, and **withdrawn**.
+
+| activator course | gate | binding axis | that load | inflammation | immune |
+|---|---|---|---|---|---|
+| 36 weeks | passes | immune | 0.283 | 0.122 | 0.283 |
+| 72 weeks | passes | immune | 0.283 | 0.228 | 0.283 |
+| 91 weeks | passes | immune | 0.283 | 0.279 | 0.283 |
+| 104 weeks | passes | inflammation | 0.311 | 0.311 | 0.283 |
+| 111 weeks | passes | inflammation | 0.326 | 0.326 | 0.283 |
+| 112 weeks | **FAILS** | inflammation | 0.331 | 0.331 | 0.283 |
+| 144 weeks | **FAILS** | inflammation | 0.402 | 0.402 | 0.283 |
+
+**The binding organ changes as the course lengthens, and that is the structural point.** To about
+104 weeks the worst axis is the immune one, flat at 0.283, carried by the checkpoint antibody and
+the vaccine, neither of which runs longer when the activator does. From 104 weeks the worst axis is
+inflammation, which is the activator's own charge and rises with its own course. Inflammation at
+the tumour **is** this agent's mechanism of action rather than an off-target effect, so it cannot be
+engineered away at that target. The thing that buys the depth is the thing that spends the budget,
+on the same axis — which is why the course cannot simply be extended until the slow row closes.
+
+**The corner, exactly, at the longest survivable course (111 weeks).** Over the whole residual prior
+(log-uniform 6.0–9.5, `hsa_horizon.LOG_RESIDUAL_RANGE`), g* spans 0.0179 to 0.0283 per day:
+
+- g ≥ 0.0283/day (doubling 24.5 days or faster): **CLOSED** at every residual, survivably
+- g ≤ 0.0179/day (doubling 38.8 days or slower): **OPEN** at every residual and at *every*
+  survivable course length, because no longer course is admissible
+- between: decided by the residual burden alone
+
+The slow stratum median, 0.0287/day, closes at every residual — **by 0.0004/day, a margin of 1.4
+per cent**. Reported as thin rather than comfortable: a correction of that size to any term in the
+inequality reopens it, and the slowest admissible tumour (0.0180/day) closes only for a residual
+below 10^6.05, the very bottom of the prior.
+
+**Which rows the window decides.** The slow row and the lower edge of the band; both move from open
+to closed between 72 and 111 weeks. It does **not** decide the fast row (closed at 36 weeks
+already), the brain row (capped by brain tolerance rather than by course length — P1, and a kill at
+growth closes nothing however long it runs, P4/P14) or the bone row.
+
+**Each agent carries its own length, and what ends it.** 36 weeks is the *human protocol duration*
+for this same agent (Anderson 2014, PMID 23997016, the harm denominator) and 8 weeks is its canine
+trial (MacEwen 1989, PMID 2733037, the kill calibration). Both are protocol durations: they bound
+the evidence, not the drug, which is why the course is swept rather than read at 36. Every other
+agent's length is ended by a documented harm or a dose ceiling, which are limits on the drug in the
+dog — cyclophosphamide tablets 2 years (bladder), vaccine 2.3 years (its own reported course),
+checkpoint antibody 3 months (6 months fails the immune axis), anthracycline block 112 days
+(cumulative cardiac dose), whole-brain radiation 5 fractions (brain tolerance).
+
+Stored as `hsa_proofs.p41_the_survivable_window`, read by `hsa_verdict.STORED["body_rows"]`. Two
+guards: one fails if 144 weeks ever passes the gate (the row must then be re-scored, not kept), one
+fails if the slow margin ever reads comfortable.

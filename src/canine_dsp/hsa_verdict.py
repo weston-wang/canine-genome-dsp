@@ -293,6 +293,21 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "the_band_and_the_failing_input_are_the_same_quantity": True,
         "not_resolved_is_withdrawn_as_a_verdict_form": True,
     }
+    # A course length is not available unless its OWN whole-course load was computed. P40's
+    # 144-week reading inherited the 72-week programme's survivability; P41 computes it and
+    # withdraws that reading. The row is reported at the longest SURVIVABLE course instead.
+    p41 = P.p41_the_survivable_window()
+    out["body_rows"]["survivability_of_each_course_length"] = p41["the_gate_by_course_length"]
+    out["body_rows"]["longest_survivable_course_weeks"] = p41["longest_survivable_course_weeks"]
+    out["body_rows"]["which_organ_binds_as_the_course_lengthens"] = (
+        p41["which_organ_binds_as_the_course_lengthens"])
+    out["body_rows"]["the_corner_at_the_survivable_limit"] = (
+        p41["the_corner_in_the_two_quantities"])
+    out["body_rows"]["the_slow_row_closes_but_thinly"] = p41["the_slow_row_closes_but_thinly"]
+    out["body_rows"]["the_144_week_reading_is_withdrawn"] = p41["what_is_withdrawn"]
+    out["body_rows"]["which_rows_the_window_decides"] = p41["which_rows_the_window_decides"]
+    out["body_rows"]["each_agent_carries_its_own_length"] = (
+        p41["the_window_belongs_to_the_agent_it_was_measured_on"])
     out["corner"]["rescue_corners_holding_of_nine"] = p39["corners_holding"]
     out["corner"]["the_sensitiser_refusal_is_unaffected_by_the_packing_sweep"] = True
     out["corner"]["best_real_schedule_crosses_into_the_hypoxic_region"] = p37[

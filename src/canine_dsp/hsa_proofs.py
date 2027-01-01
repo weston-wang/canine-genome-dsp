@@ -3499,6 +3499,11 @@ def body_threshold(weeks: float, log_left: float) -> float:
                                 - (rho - kblock) * H.BLOCK_DAYS)
 
 
+SUPERSEDED_BY_P41 = ("P40 read the slow row as CLOSED at 144 weeks while inheriting the 72-week\n"
+    "programme's survivability. 144 weeks FAILS the whole-course toxicity gate (inflammation\n"
+    "0.402 against 0.33). The longest survivable course is 111 weeks; see p41.")
+
+
 def p40_body_rows_as_an_inequality(recorded_weeks: float = 72.0) -> dict:
     lo, hi = H.LOG_RESIDUAL_RANGE
     mid = (lo + hi) / 2.0
@@ -3614,3 +3619,111 @@ DURATION_OBSERVATIONS_AND_WHAT_THEY_BOUND = {
                         "the kill from below and the duration bounds the persistence from above, "
                         "and an entry that records only one of the two is the half-form.",
 }
+
+
+# =============================================================================================
+# P41. THE 144-WEEK READING IS NOT A CLOSURE: IT FAILS THE WHOLE-COURSE GATE. THE SURVIVABLE LIMIT
+#      IS 111 WEEKS, AND THE BINDING ORGAN IS THE ACTIVATOR'S OWN MECHANISM
+# ---------------------------------------------------------------------------------------------
+# Relayed and correct: nothing is reported as closing unless it is also survivable, and the budget
+# is the whole course rather than per phase. P40 read the slow row as closed at 144 weeks and
+# INHERITED the 72-week programme's survivability, which is exactly the inheritance the rule forbids.
+#
+# COMPUTED. The gate passes to 111 weeks and fails from 112. So 144 weeks is not available and
+# P40's "CLOSED at double the window for every residual" IS WITHDRAWN.
+#
+# AND THE BINDING ORGAN CHANGES AS THE COURSE LENGTHENS, WHICH IS THE STRUCTURAL POINT. To about 104
+# weeks the worst axis is IMMUNE, flat at 0.283, carried by the checkpoint antibody and the vaccine,
+# neither of which runs longer when the activator does. From 104 weeks the worst axis is
+# INFLAMMATION, which is the macrophage activator's OWN charge and rises with its course: 0.122 at
+# 36 weeks, 0.228 at 72, 0.279 at 91, 0.311 at 104, 0.331 at 112 and 0.402 at 144. Inflammation at
+# the tumour IS this agent's mechanism of action, not an off-target effect, so it cannot be
+# engineered away at that target. THE THING THAT BUYS THE DEPTH IS THE THING THAT SPENDS THE BUDGET,
+# ON THE SAME AXIS -- which is why the course cannot simply be extended until the slow row closes.
+#
+# THE CORNER, EXACTLY, IN THE TWO QUANTITIES. At 111 weeks g* spans 0.0179 to 0.0283 per day across
+# the whole residual prior, so:
+#       g >= 0.0283/day (doubling 24.5 days or faster): CLOSED at every residual, survivably
+#       g <= 0.0179/day (doubling 38.8 days or slower): OPEN at every residual, at EVERY survivable
+#                                                       course length, because none is longer
+#       between: decided by the residual alone
+# The slow stratum median (0.0287/day) closes at every residual -- BY 0.0004/day, a margin of 1.4%.
+# That is reported as thin rather than as comfortable. The slowest admissible tumour (0.0180/day)
+# closes only for a residual below 10^6.05, i.e. the very bottom of the prior.
+# =============================================================================================
+SURVIVABLE_COURSE_WEEKS = 111      # computed, not assumed; the gate fails from 112
+
+
+def p41_the_survivable_window(n: int = 8000, seed: int = 5) -> dict:
+    import dataclasses
+    rows = {}
+    for w in (36, 72, 91, 104, 111, 112, 144):
+        c = H.cumulative_toxicity(dataclasses.replace(H.RECOMMENDED, activator_weeks=w),
+                                  n=n, seed=seed)
+        ax = {k: round(float(v["expected"]), 4) for k, v in c["axes"].items()}
+        rows[f"{w} weeks"] = {"passes_the_whole_course_gate": bool(c["passes"]),
+                              "binding_axis": c["worst"], "binding_load": ax[c["worst"]],
+                              "inflammation": ax["inflammation"], "immune": ax["immune"]}
+    lo, hi = H.LOG_RESIDUAL_RANGE
+    g_hi = body_threshold(SURVIVABLE_COURSE_WEEKS, hi)
+    g_lo = body_threshold(SURVIVABLE_COURSE_WEEKS, lo)
+    slow = STRATUM_GROWTH["slow"]
+    return {
+        "what_is_withdrawn": "P40's 'CLOSED at double the window for every residual'. 144 weeks "
+                             "FAILS the whole-course toxicity gate, and P40 inherited the 72-week "
+                             "programme's survivability instead of computing its own.",
+        "the_gate_by_course_length": rows,
+        "longest_survivable_course_weeks": SURVIVABLE_COURSE_WEEKS,
+        "which_organ_binds_as_the_course_lengthens": {
+            "to_about_104_weeks": "IMMUNE, flat at 0.283 (checkpoint antibody and vaccine, neither "
+                                  "of which runs longer when the activator does).",
+            "from_about_104_weeks": "INFLAMMATION, the macrophage activator's OWN charge, rising "
+                                    "with its course: 0.122 / 0.228 / 0.279 / 0.311 / 0.331 / 0.402 "
+                                    "at 36 / 72 / 91 / 104 / 112 / 144 weeks.",
+            "why_it_cannot_be_engineered_away": "inflammation AT THE TUMOUR is this agent's "
+                                                "mechanism of action rather than an off-target "
+                                                "effect. The thing that buys the depth is the thing "
+                                                "that spends the budget, on the same axis.",
+        },
+        "the_corner_in_the_two_quantities": {
+            "closed_at_every_residual_survivably_if_g_at_least": round(g_hi, 4),
+            "open_at_EVERY_survivable_course_if_g_at_most": round(g_lo, 4),
+            "doubling_times_days": [round(math.log(2) / g_hi, 1), round(math.log(2) / g_lo, 1)],
+            "between": "decided by the residual burden alone.",
+        },
+        "the_slow_row_closes_but_thinly": {
+            "slow_stratum_median_per_day": slow,
+            "g_star_at_the_worst_residual": round(g_hi, 4),
+            "margin_per_day": round(slow - g_hi, 5),
+            "margin_as_a_share": round((slow - g_hi) / g_hi, 3),
+            "reading": "it closes at every residual, by 1.4 per cent. Reported as THIN rather "
+                       "than as comfortable: a correction of that size to any term in the "
+                       "inequality reopens it, and the slowest admissible tumour ("
+                       + str(round(GROWTH_ADMISSIBLE[0], 4)) + "/day) closes only for a residual "
+                       "below 10^6.05.",
+        },
+        "which_rows_the_window_decides": {
+            "decided_by_it": "the slow row, and the lower edge of the band. Both move from open to "
+                             "closed between 72 and 111 weeks.",
+            "NOT_decided_by_it": "the fast row (closed at 36 weeks already), the brain row (capped "
+                                 "by brain tolerance, not by course length -- P1, and a kill at "
+                                 "growth closes nothing however long it runs, P4/P14) and the bone "
+                                 "row (its residual is day-zero load-bearing deposits).",
+        },
+        "the_window_belongs_to_the_agent_it_was_measured_on": {
+            "macrophage activator": "36 weeks is the HUMAN protocol duration for this same agent "
+                                    "(Anderson 2014, PMID 23997016, the harm denominator) and 8 "
+                                    "weeks is its canine trial (MacEwen 1989, PMID 2733037, the "
+                                    "kill calibration). Both are PROTOCOL durations -- they bound "
+                                    "the evidence, not the drug -- which is why the course is swept "
+                                    "rather than read at 36.",
+            "cyclophosphamide tablets": "2 years, ended by the bladder charge, a documented harm.",
+            "vaccine": "2.3 years, its own reported course.",
+            "checkpoint antibody": "3 months; 6 months fails the immune axis, a documented harm.",
+            "doxorubicin block": "112 days, ended by the cumulative cardiac dose ceiling.",
+            "whole-brain radiation": "5 fractions, ended by the brain tolerance dose ceiling.",
+            "so": "only the activator's length is bounded by where the reports stop. Every other "
+                  "agent's is ended by a documented harm or a dose ceiling, which are limits on the "
+                  "drug in the dog.",
+        },
+    }

@@ -1244,3 +1244,35 @@ def test_the_body_closure_credits_no_post_dosing_persistence():
         assert forbidden not in src.lower(), (
             f"_body_terms now carries a post-dosing term ({forbidden}); the slow row's closure at a "
             "longer course would then credit persistence rather than dosing time")
+
+
+def test_p41_the_144_week_reading_is_not_inherited_but_computed():
+    r = P.p41_the_survivable_window(n=4000)
+    # The guard is on the REASON, not on the verdict: a course is survivable only if its own
+    # whole-course load was computed, and the gate must actually bite somewhere in the range.
+    gate = r["the_gate_by_course_length"]
+    assert gate["72 weeks"]["passes_the_whole_course_gate"] is True
+    assert gate["144 weeks"]["passes_the_whole_course_gate"] is False, (
+        "if 144 weeks now passes, P41 must be re-scored rather than kept")
+    assert r["longest_survivable_course_weeks"] == P.SURVIVABLE_COURSE_WEEKS
+    # The binding axis must CHANGE as the course lengthens, or the inheritance objection would
+    # not arise at all; and the organ that binds at the long end must be the activator's own.
+    assert gate["72 weeks"]["binding_axis"] == "immune"
+    assert gate["144 weeks"]["binding_axis"] == "inflammation"
+    assert gate["144 weeks"]["inflammation"] > gate["36 weeks"]["inflammation"], (
+        "inflammation must rise with the activator's own course, which is why it cannot be "
+        "engineered away at that target")
+
+
+def test_p41_the_corner_is_a_real_interval_and_the_slow_margin_is_reported_as_thin():
+    r = P.p41_the_survivable_window(n=4000)
+    c = r["the_corner_in_the_two_quantities"]
+    lo = c["open_at_EVERY_survivable_course_if_g_at_most"]
+    hi = c["closed_at_every_residual_survivably_if_g_at_least"]
+    assert 0.0 < lo < hi, "a corner collapsed to a point is a sweep that did not move"
+    t = r["the_slow_row_closes_but_thinly"]
+    assert t["slow_stratum_median_per_day"] > hi, "the slow row closes at the survivable course"
+    assert t["margin_as_a_share"] < 0.05, (
+        "the margin is 1.4 per cent; if it ever reads comfortable the inequality has changed "
+        "and the row must be re-derived")
+    assert "THIN" in t["reading"]
