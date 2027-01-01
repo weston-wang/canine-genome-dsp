@@ -938,3 +938,135 @@ BRAIN_VERDICT.update({
                    "deposit a T cell cannot read.",
     "still_open": "a largest brain deposit above those sizes, in every growth stratum.",
 })
+
+
+# ---------------------------------------------------------------------------------------------
+# THE RADIATION SENSITISER, FROM THE PAPERS READ (2027-01-01, third pass). Supersedes the class
+# prior in radiosensitiser_depth(), which stays only as the superseded first estimate.
+# ---------------------------------------------------------------------------------------------
+SENSITISER_READ = {
+    "what_was_read": {
+        "Rath 2018, PMID 29483212, DOI 10.1158/1535-7163.MCT-17-1053": "results and discussion, whole",
+        "Katagi 2019, PMID 31227500, DOI 10.1158/1078-0432.CCR-18-3890": "results whole, discussion in part",
+        "Chen 2024, PMID 38354228, DOI 10.1126/scitranslmed.adj5962":
+            "the four results sections on sensitisation, tissue binding, normal brain and genotype; "
+            "not the mechanism sections",
+        "Durant 2018, PMID 29938225, DOI 10.1126/sciadv.aat1719":
+            "properties, brain penetration and in-vitro sensitisation; NOT the in-vivo efficacy "
+            "section, so no in-vivo figure from it is used",
+    },
+    "repair_kinase_inhibitor": {
+        "p53_lost": "colony assays: enhancement 1.9 +/- 0.1 and 2.3-2.4 (Chen), 3.0 (Durant). "
+                    "Prior U(1.9, 3.0). MEASURED in human glioma lines; a class TRANSFER to this "
+                    "tumour, labelled.",
+        "p53_intact": "1.2 in a colony assay (Durant); no colony effect in two intact lines and no "
+                      "survival gain in four intact grafts (Chen). Prior U(1.0, 1.2).",
+        "normal_brain": "30 Gy in 5 to the brain stem with and without the drug, mice followed 15 "
+                        "months: no necrosis, no difference (Chen). Brain factor 1.0. BUT the "
+                        "mouth lining IS sensitised (14% weight loss), so the field must spare it; "
+                        "charged below.",
+        "the_compartment_at_issue": "the paper itself says isolated tumour cells in normal brain "
+                                    "'could have subtherapeutic exposures': free drug 56 then 7 "
+                                    "nM at the tumour rim at 4 and 12 hours in mice, against "
+                                    "about 15 nM held for 12 hours. Mice pump the drug out "
+                                    "(unbound brain ratio 0.04); monkeys do not (0.33) and it is "
+                                    "not a human pump substrate. Reach f ~ U(0.3, 1.0) of the "
+                                    "enhancement above 1, direction stated: the dog's 21.6-hour "
+                                    "half-life (Durant, Table 1) favours holding the level.",
+        "tier": "NEAR-FUTURE: in human trials with brain radiation; dog clearance, half-life, "
+                "bioavailability and protein binding are measured in the paper.",
+    },
+    "demethylase_inhibitor": {
+        "tumour": "enhancement 1.2-1.4 in three unrelated tumour lines given just before "
+                  "irradiation (Rath); 1.19-1.34 in two lines and 0.93-1.06 in a third (Katagi). "
+                  "Prior U(1.0, 1.4).",
+        "normal": "two normal fibroblast lines NOT sensitised (Rath); no cell death in normal "
+                  "brain beside the graft (Katagi). Brain factor 1.0.",
+        "not_used": "a three-fold gain in growth DELAY in grafts (Rath): a delay licenses no depth.",
+        "tier": "FORWARD: a laboratory compound; it is this line's own forward closer.",
+    },
+    "harm": "no dog or human safety figure read, so the sensitiser is charged as its CLASS AT THE "
+            "MAXIMUM TOLERATED DOSE, Beta on 1 of 6, for the one five-fraction course, on top of "
+            "the radiation's own 5.6%. A class assumption.",
+}
+
+
+def sensitiser_from_the_papers(n: int = 200_000, seed: int = 43) -> dict:
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.3, 1.0, n)
+    priors = {"repair-kinase inhibitor / p53 lost": r.uniform(1.9, 3.0, n),
+              "repair-kinase inhibitor / p53 intact": r.uniform(1.0, 1.2, n),
+              "demethylase inhibitor / either": r.uniform(1.0, 1.4, n)}
+    harm = 1 - (1 - r.beta(1.5, 5.5, n)) * (1 - 0.0555)
+    out = {}
+    for name, s in priors.items():
+        se = 1 + f * (s - 1)
+        logs = 5 * (a * se * 6.0 + b * se ** 2 * 36.0) / np.log(10)
+        out[name] = {"logs_median": round(float(np.median(logs)), 2),
+                     "p5_p95": [round(float(q), 2) for q in np.quantile(logs, [0.05, 0.95])],
+                     "share_of_prior_reaching_6_logs": round(float((logs >= 6.0).mean()), 3),
+                     "largest_deposit_closed_median_cells_fast_stratum":
+                         int(min(np.median(10 ** logs * np.exp(-0.102 * RT_DAY)), 1e6))}
+    out["harm_of_the_sensitised_course"] = {
+        "median": round(float(np.median(harm)), 3),
+        "share_of_prior_inside_the_one_in_three_gate": round(float((harm < H.BUDGET).mean()), 3)}
+    out["without_a_sensitiser"] = 2.86
+    return out
+
+
+SUBTRACTING_AGENTS = {
+    "property": "an agent that works by REMOVING something from blood (a nutrient, a growth "
+                "factor, a hormone) is only as deep as the tissue is unable to refill it. Normal "
+                "neighbours that make or recycle the substance refill it locally, so the blood "
+                "level can be near zero while the cell still gets enough. Shown for arginine "
+                "(Rogers 2023); a property of the mechanism, not of that enzyme.",
+    "rows_it_leaves_weakest": ("brain (enzyme-competent astrocytes and vessel lining all round "
+                               "the deposit)",
+                               "liver (the body's main arginine- and asparagine-making organ)",
+                               "bone marrow and any deposit inside normal stroma"),
+    "rows_least_affected": "a bulky mass with little normal tissue inside it, which is the one "
+                           "place this programme does not need the help.",
+    "applies_here_to": ("arginine depletion", "asparagine depletion (already recorded: made "
+                        "inside the cell)", "any future depleting enzyme on the forward list"),
+}
+
+OPERATION_RECORD = {
+    "spleen removal": {
+        "route_it_closes": "NONE. It removes about two logs in a day and no stratum's tumour "
+                           "verdict moves with or without it.",
+        "why_it_is_kept": "BLEEDING, not depth: it ends the haemorrhage in a ruptured dog and "
+                          "removes the rupture hazard in an unruptured one.",
+        "do_not_re_credit": "no later pass may count it toward a closure or as the entry "
+                            "condition of one.",
+    },
+    "heart mass, fast stratum": {
+        "the_credit": "a KILL in the arithmetic, not a margin: the simulation carries cell "
+                      "counts and takes the whole body burden to zero in every fast-stratum "
+                      "dog, with or without the primary removed (operations_as_options).",
+        "what_that_credit_assumes": "the simulation has ONE body compartment. The heart mass "
+                                    "is charged as part of it, on two stated grounds: the right "
+                                    "auricle has no barrier (every agent in the kill set reaches "
+                                    "it by blood), and a mass ten logs in size clears in this "
+                                    "stratum, which bounds a heart mass from above. NOT "
+                                    "site-resolved; said so here.",
+        "the_drain_on_day_0": "CHARGED: 0 deaths in 21 (hsa_net_survival.DECOMPRESSION_CLASS), "
+                              "which enters through a Beta posterior at about 3% (median 1/23 is the "
+                              "figure that module stores), not at zero.",
+        "net": "about 3% in place of 15.1% where the mass clears; the resection returns at day "
+               "90-120 only if a mass is still there.",
+    },
+}
+
+
+BRAIN_VERDICT.update({
+    "third_pass_forward": "radiation with the repair-kinase sensitiser, from the papers read: "
+                          "p53-LOST clone, median 10 logs and at least 6 in 0.93 of the prior, "
+                          "so every occult deposit; p53-INTACT clone, 3.2 logs, still open above "
+                          "a few hundred cells. p53 loss is per clone, so a dog carrying both is "
+                          "decided by the intact one. Forward track only; the in-hand count is "
+                          "unchanged.",
+    "still_open": "in hand: a largest brain deposit above a few hundred cells, every growth "
+                  "stratum. Forward: the same, for a p53-intact clone only.",
+})

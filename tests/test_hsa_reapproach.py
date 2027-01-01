@@ -149,3 +149,26 @@ def test_forward_brain_levers_never_enter_the_in_hand_count():
             b["in_hand"][k]["closed_for_a_largest_deposit_up_to_cells"] < R.OCCULT_CEILING_CELLS
     assert "ABSTRACTS ONLY" in R.RADIOSENSITISER["read"]
     assert R.radiosensitiser_depth(20_000)["share_of_prior_reaching_6_logs"] < 0.5
+
+
+# ---- 2027-01-01, third pass: sensitiser from the papers, operation record -------------------------
+def test_the_sensitiser_closes_only_the_stratum_its_own_papers_support():
+    s = R.sensitiser_from_the_papers(50_000)
+    lost, intact = s["repair-kinase inhibitor / p53 lost"], s["repair-kinase inhibitor / p53 intact"]
+    assert lost["share_of_prior_reaching_6_logs"] > 0.8          # the stratum the papers select
+    assert intact["share_of_prior_reaching_6_logs"] == 0.0       # exactly this one stays open
+    assert s["demethylase inhibitor / either"]["share_of_prior_reaching_6_logs"] == 0.0
+    assert 0 < s["harm_of_the_sensitised_course"]["share_of_prior_inside_the_one_in_three_gate"] < 1
+    read = R.SENSITISER_READ["what_was_read"]
+    assert len(read) == 4 and any("NOT the in-vivo" in v for v in read.values())
+    assert "not_used" in R.SENSITISER_READ["demethylase_inhibitor"]   # a delay licenses no depth
+
+
+def test_spleen_removal_closes_no_route_and_the_drain_is_charged():
+    o = R.OPERATION_RECORD
+    assert o["spleen removal"]["route_it_closes"].startswith("NONE")
+    assert "BLEEDING" in o["spleen removal"]["why_it_is_kept"]
+    h = o["heart mass, fast stratum"]
+    assert "KILL" in h["the_credit"] and "CHARGED" in h["the_drain_on_day_0"]
+    assert "NOT site-resolved" in h["what_that_credit_assumes"]
+    assert len(R.SUBTRACTING_AGENTS["rows_it_leaves_weakest"]) == 3

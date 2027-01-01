@@ -5890,3 +5890,33 @@ named stratum and the prior closes nothing.
   10.1158/1535-7163.MCT-17-1053) and a brain-penetrant repair-kinase inhibitor that selects the
   p53-lost stratum (Durant 2018, PMID 29938225, DOI 10.1126/sciadv.aat1719; Chen 2024, PMID
   38354228, DOI 10.1126/scitranslmed.adj5962). Abstracts only: class prior, counts toward nothing.
+
+## Radiation sensitiser from the papers read; operation record (2027-01-01, third pass)
+
+`hsa_reapproach.sensitiser_from_the_papers`, `SENSITISER_READ`, `OPERATION_RECORD`,
+`SUBTRACTING_AGENTS`. Supersedes the class prior (median 4.2 logs) of the second pass.
+
+According to PubMed, read: Rath 2018 whole (PMID 29483212, DOI 10.1158/1535-7163.MCT-17-1053);
+Katagi 2019 results whole (PMID 31227500, DOI 10.1158/1078-0432.CCR-18-3890); Chen 2024 the
+sensitisation, tissue-binding, normal-brain and genotype results (PMID 38354228, DOI
+10.1126/scitranslmed.adj5962); Durant 2018 properties, brain penetration and in-vitro sensitisation,
+NOT its in-vivo section (PMID 29938225, DOI 10.1126/sciadv.aat1719).
+
+- Repair-kinase inhibitor, near-future (human trials with brain radiation; dog half-life 21.6 h,
+  clearance and binding measured). p53-LOST clone: colony-assay enhancement 1.9 to 3.0, normal brain
+  unchanged at 15 months after 30 Gy in 5. With reach swept 0.3 to 1.0 (the paper itself warns of
+  low exposure for isolated cells in normal brain): median 10 logs, at least 6 in 0.93 of the
+  prior. Closes every occult brain deposit in that stratum, FORWARD TRACK. p53-INTACT clone:
+  enhancement 1.0 to 1.2, 3.2 logs, still open above a few hundred cells. p53 loss is per clone,
+  so a dog carrying both is decided by the intact one.
+- Demethylase inhibitor (the line's forward closer): enhancement 1.0 to 1.4, normal cells not
+  sensitised; 3.6 logs, does not close.
+- Harm: class at maximum tolerated dose on top of the radiation's 5.6%; median 0.23, inside the
+  gate in 0.73 of the prior. The mouth lining is sensitised, so the field must spare it.
+- A transfer from human glioma lines to this tumour, labelled. In-hand count unchanged.
+
+Operation record. Spleen removal closes NO route and is kept for bleeding; not to be re-credited.
+Heart mass in the fast stratum: the credit is a kill (cell counts to zero), in a one-compartment
+simulation, not site-resolved; the day-0 drain is charged at about 3% (0 of 21), in place of 15.1%.
+Subtracting agents (depleting enzymes) are refilled by normal neighbours: weakest in brain, liver
+and marrow.
