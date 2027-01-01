@@ -7877,3 +7877,78 @@ neither the intrathecal route (ceilinged by the S-phase fraction) nor the deplet
 site's growth rate) can be. Everything else widens the band in which the row closes while leaving the
 same number deciding it. That is the durable answer to whether this site is foolproof: it is not, and
 what it is not foolproof about is one measurement rather than a missing treatment.
+
+## 2027-01-01 — THE RADIOSENSITIVITY DERIVED, AND THE CEILING I MISLABELLED
+
+Saying that one measurement would make this site foolproof is the stopping point that has been barred
+four times. `the_cns_stress_test.the_radiosensitivity_derived`. Searched EN on PubMed and JA/ZH/KO on
+the web; the non-English searches returned the same English sources.
+
+**Two bounds, both from dogs with this disease.** Below: the one dog whose treated field was examined —
+an unoperated 22×14×16 mm mass, 1×5 Gy + 4×8 Gy, no tumour in the field at necropsy on day 164, death
+from nodules outside it (PubMed PMID 34556593, [DOI](https://doi.org/10.1292/jvms.21-0206)) — gives
+0.12–0.29/Gy. Above: radiation given as the **primary** treatment of macroscopic periarticular disease,
+34 irradiated against 15 operated, median time to progression 217 days against 336, no significant
+difference (PubMed PMID 32396662, [DOI](https://doi.org/10.1111/vco.12609)). A course that leaves a
+roughly nine-log tumour to progress did not sterilise it, so α × BED/ln10 < 9; the protocol is not
+stated, so the canine palliative span 43.2–58.4 Gy BED₁₀ is swept, giving 0.355–0.48/Gy. The bound is
+weak in one stated way: the series reports time to progression and not whether progression was in-field.
+
+**Derived interval 0.12–0.48/Gy.** The borrowed 0.375 sits at the 71% point of it, not the middle.
+
+| reading | α/Gy | logs the bed field removes | brain tissue on the field alone | fluid row short by |
+|---|---|---|---|---|
+| derived floor | 0.120 | 2.92 | no | 3.73 |
+| **derived centre** | **0.300** | **7.29** | yes | **1.55** |
+| class centre in use | 0.375 | 9.12 | yes | 0.63 |
+| derived ceiling | 0.480 | 11.67 | yes | 0.00 |
+
+**The derivation makes the row harder, not easier.** At the derived centre the visible-deposit fluid row
+is short by 1.55 logs rather than 0.63, which roughly doubles the block it needs and puts that block
+back outside what the soft organs can spare even with a local driving agent. Brain tissue still closes on
+the lesion-bed field alone everywhere above the floor.
+
+**The mechanism points the same way.** The CFA11q16/CDKN2A deletion this line already carries removes
+ARF, which holds p53 up, so the apoptotic yield per unit of radiation damage is blunted — the same
+deletion used to read the cells-lost share at the unfavourable end. Two unfavourable arguments against
+one favourable datum.
+
+**And the one repair genotype measured in this tumour does not transfer.** A hypomorphic FANCG variant
+near the MTAP/CDKN2A locus in Bernese mountain dogs, whose fibroblasts are hypersensitive to cisplatin
+with the DNA-repair defect of a human hypomorphic allele (PubMed PMID 36292578,
+[DOI](https://doi.org/10.3390/genes13101693)). The Fanconi pathway repairs interstrand crosslinks;
+radiation sensitivity is set by double-strand-break rejoining, a different pathway, and the readout is
+cisplatin. The variant is also specific to a large breed, which this patient is not, and the authors
+state it is neither necessary nor sufficient for the disease.
+
+### Which part carries each ceiling — and the second half of what I told Wes was wrong
+
+`which_part_carries_each_ceiling`. The intrathecal agent's ceiling is the fraction of cells copying
+their DNA: that is a **MECHANISM** limit and cannot be engineered away at this target. The depletion's
+growth-rate ceiling is **not** a mechanism limit, and calling it one closed a search that should have
+stayed open. It came from in-vivo readouts that are growth delay rather than regression, and this line's
+own canine time course says why: the agent is cytostatic or cytotoxic **according to the last trace of
+substrate, not according to the tumour**. Every trial holds the substrate at the limit of
+quantification, which is a trace and not zero, and a trace is what the dish says rescues the cells.
+
+**So the third closer is the same agent at complete depletion, and its ceiling is neither.** From the
+canine panel (PubMed PMID 23365669, [DOI](https://doi.org/10.1371/journal.pone.0054464)), non-recovery
+of a 10,000-cell well is at least four logs, reached at 3 days in every lymphoid line and 8 days in the
+slowest osteosarcoma line: **0.50–1.33 logs a day**, twenty to sixty times the soft organs' growth bar.
+It would clear the visible-deposit fluid row in **7 to 18 days alone**, which is the one thing that
+decouples that row from how much the radiation removed. A healthy dog's marrow progenitors recovered
+fully after nine days of the same exposure, so they stay below 0.44 logs a day — a separation of about
+ten per cent at the unfavourable end and threefold at the favourable one, measured in the dog, and it is
+a separation in **time**, collected by stopping at the tumour's clearing day.
+
+What it requires is complete depletion rather than depletion to the limit of quantification, and that is
+a route question. The gradient argument allows two levers — reduce local release, which means harming
+the animal, or **raise local clearance** — and putting the enzyme into the fluid through the access
+device already scored and paid applies the second where it is available. The fluid is the one
+compartment where it is available: there is a reservoir for the inside of the skull and none for seven
+organs in three body cavities. Not in hand: no canine intraventricular dosing of this enzyme in any
+language, and no measurement of the substrate's level in the fluid while the enzyme is there. Parts each
+demonstrated, combination not. **Forward, and a route question rather than a discovery question.**
+
+**Holding is a bridge, not credit.** The depletion covering the soft organs across a pause keeps them
+from losing ground; it closes nothing, and no later pass may read it as a closure.

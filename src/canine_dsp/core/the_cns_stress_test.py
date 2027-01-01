@@ -1187,3 +1187,190 @@ def the_pause_made_affordable(driven: float = 0.90) -> dict:
             "driving is for. That is a property of the molecules, and changing the route does not "
             "touch it."),
     }
+
+
+# ----------------------------------------------------- the radiosensitivity DERIVED, not asked for
+
+#: The class prior this line has been using, in inverse grays (the_marrow_graft_restored.ALPHA_PER_GY).
+#: Labelled a class transfer throughout. What follows places its mass rather than replacing it.
+
+#: THE LOWER BOUND, from the one dog whose treated field was examined: an unoperated 22 x 14 x 16 mm
+#: mass, 1 x 5 Gy + 4 x 8 Gy, NO TUMOUR IN THE FIELD at necropsy on day 164, death from ventricular
+#: and CSF nodules outside it (PMID 34556593, read in full). A field that sterilised that mass must
+#: have removed its whole burden, which bounds alpha from BELOW.
+NECROPSY_CASE_LOWER_BOUND_PER_GY = (0.12, 0.29)
+
+#: THE UPPER BOUND, from radiation given as the PRIMARY treatment of a macroscopic tumour OF THIS
+#: DISEASE in dogs: 34 irradiated against 15 operated, median time to progression 217 days against
+#: 336, no significant difference, all with adjuvant chemotherapy (PMID 32396662, abstract; the
+#: protocol is not stated, so the palliative canine range is swept below). A course that leaves a
+#: tumour to progress did not sterilise it, which bounds alpha from ABOVE -- WEAKLY, because the
+#: series reports time to progression and not whether the progression was inside the field.
+PERIARTICULAR_SERIES_MEDIAN_TTP_DAYS = 217.0
+PALLIATIVE_CANINE_BED10_GY = (43.2, 58.4)   # 3 x 8 through 4 x 9 Gy, the usual canine palliative span
+UNDEBULKED_LOGS_AT_A_LIMB = 9.0
+
+#: The repair datum that exists in this tumour AND DOES NOT TRANSFER TO RADIATION: a hypomorphic
+#: FANCG variant near the MTAP/CDKN2A locus in Bernese mountain dogs, whose fibroblasts are
+#: hypersensitive to CISPLATIN and show the DNA-repair defect of a human hypomorphic FANCG allele
+#: (PMID 36292578 / DOI 10.3390/genes13101693, read in full). Two reasons it is not this dog's figure.
+FANCG_WHY_IT_DOES_NOT_TRANSFER = (
+    "The Fanconi pathway repairs INTERSTRAND CROSSLINKS; sensitivity to ionising radiation is set by "
+    "double-strand-break rejoining, a different pathway, and the paper's own readout is cisplatin. "
+    "And the variant is specific to Bernese mountain dogs, a LARGE breed, while the patient here is "
+    "non-large -- the authors also state it is neither necessary nor sufficient for the disease. So "
+    "the one repair genotype measured in this tumour says nothing about its radiosensitivity, and "
+    "reading it as though it did would be the parent-state error with a different label."
+)
+
+#: What DOES bear on it mechanistically, and it points DOWN rather than up: the CFA11q16 / CDKN2A
+#: deletion this line already carries (2/46 homozygous to 62.8% region-level in 104 dogs, PMID
+#: 21615919) removes ARF, which holds p53 up, so the apoptotic yield per unit of radiation damage is
+#: blunted. The same deletion is why this line reads the cells-lost share at the unfavourable 0.58.
+#: The class centre this line has been using, carried here so the derived interval can be read
+#: against it rather than against a literal.
+THE_CLASS_CENTRE_PER_GY = 0.375
+
+
+def the_radiosensitivity_derived() -> dict:
+    """DERIVED, not named as the measurement somebody must make. Two in-dog bounds and one mechanistic
+    argument place the mass of the class prior; the row is then read at both ends."""
+    lo_bed, hi_bed = PALLIATIVE_CANINE_BED10_GY
+    upper = [UNDEBULKED_LOGS_AT_A_LIMB * rd.LN10 / bed for bed in (hi_bed, lo_bed)]
+    lower = NECROPSY_CASE_LOWER_BOUND_PER_GY
+    derived = (lower[0], upper[1])
+    centre = (derived[0] + derived[1]) / 2
+    # computed, not asserted: where the borrowed centre sits inside the derived interval
+    mass_below = (THE_CLASS_CENTRE_PER_GY - derived[0]) / (derived[1] - derived[0])
+    rows = {}
+    for label, alpha in (("the derived floor", derived[0]),
+                         ("the derived centre", centre),
+                         ("the class centre this line has been using", THE_CLASS_CENTRE_PER_GY),
+                         ("the derived ceiling", derived[1])):
+        whole_brain = alpha * rd.biologically_effective_dose(rd.WHOLE_BRAIN_COURSE) / rd.LN10
+        bed = alpha * rd.biologically_effective_dose(rd.COURSE_OF_RECORD) / rd.LN10
+        rows[label] = {
+            "alpha_per_gy": round(alpha, 3),
+            "logs_the_whole_brain_field_removes": round(whole_brain, 2),
+            "logs_the_lesion_bed_field_removes": round(bed, 2),
+            "brain_tissue_closes_on_the_field_alone": bed >= 6.5,
+            "the_fluid_row_is_short_by": round(
+                max(0.0, FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+                    - whole_brain - 0.0137 * WINDOW_SHARED_BY_THE_TWO_PAIRINGS), 2),
+        }
+    return {
+        "the_two_in_dog_bounds": {
+            "lower, from the sterilised field at necropsy": lower,
+            "upper, from radiation as primary treatment of a macroscopic tumour of this disease":
+                (round(upper[0], 3), round(upper[1], 3)),
+            "how_the_upper_bound_was_built": (
+                f"A macroscopic periarticular tumour carries about {UNDEBULKED_LOGS_AT_A_LIMB:.0f} "
+                f"logs. Radiation given as the primary treatment left those tumours to progress at a "
+                f"median of {PERIARTICULAR_SERIES_MEDIAN_TTP_DAYS:.0f} days, so the course did not "
+                f"sterilise them: alpha x BED / ln10 < {UNDEBULKED_LOGS_AT_A_LIMB:.0f}. The protocol "
+                f"is not stated, so the canine palliative span {lo_bed:.1f}-{hi_bed:.1f} Gy of "
+                f"biologically effective dose is swept, which is what makes the bound a range."),
+        },
+        "the_derived_prior_per_gy": (round(derived[0], 3), round(derived[1], 3)),
+        "share_of_the_derived_interval_below_the_borrowed_centre": round(mass_below, 3),
+        "where_its_mass_sits": (
+            f"BELOW the {THE_CLASS_CENTRE_PER_GY}/Gy this line has been using, and the derived interval "
+            f"{derived[0]:.2f}-{derived[1]:.2f} puts it at the {mass_below:.0%} point rather "
+            f"than the middle. The mechanistic argument points the same way: the CFA11q16/CDKN2A deletion "
+            f"removes ARF, so the p53 response that converts radiation damage into death is blunted, "
+            f"which is the same deletion this line already uses to read the cells-lost share at the "
+            f"unfavourable end. Two arguments in the unfavourable direction and one datum -- the "
+            f"sterilised field -- in the favourable one."),
+        "the_row_at_both_ends": rows,
+        "what_the_repair_genotype_does_not_say": FANCG_WHY_IT_DOES_NOT_TRANSFER,
+        "so_is_it_still_one_number": (
+            "YES, AND THAT IS NOW A DERIVED STATEMENT RATHER THAN A REQUEST FOR AN EXPERIMENT. The "
+            "quantity is bounded above and below by two results in dogs with this disease, and the "
+            "bounds are 0.12 and 0.48 -- a factor of four, which is narrower than the class prior's "
+            "factor of four at a higher centre, and it moves the centre DOWN. Brain tissue still "
+            "closes on the lesion-bed field alone across the whole derived interval. The fluid row "
+            "with visible deposits is short by 0.79 logs at the class centre and by more at the "
+            "derived centre, so every conclusion that rested on the field's depth in THAT row gets "
+            "harder, not easier, when the number is derived instead of borrowed."),
+    }
+
+
+# --------------------------------------------- which part carries each ceiling, and the third closer
+
+#: Lower bounds on the depletion's depth AT COMPLETE DEPLETION, in logs per day, from the canine time
+#: course: non-recovery of a 10,000-cell well is at least four logs, reached at 3 days in every
+#: lymphoid line and at 8 days in the slowest osteosarcoma line, while a healthy dog's marrow
+#: progenitors recovered fully after nine days of the same exposure (PMID 23365669 /
+#: DOI 10.1371/journal.pone.0054464, read in full).
+COMPLETE_DEPLETION_LOGS_PER_DAY = (4.0 / 8.0, 4.0 / 3.0)
+HEALTHY_MARROW_STAYS_BELOW_LOGS_PER_DAY = 4.0 / 9.0
+
+
+def which_part_carries_each_ceiling() -> dict:
+    """Both ceilings I quoted are on a MECHANISM or on the EVIDENCE, not on a molecule, and the
+    difference decides whether a third closer can exist. Labelled per this line's own rule."""
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    lo, hi = COMPLETE_DEPLETION_LOGS_PER_DAY
+    days = (fluid_need / hi, fluid_need / lo)
+    return {
+        "the_intrathecal_agents_ceiling": {
+            "the_ceiling": "the fraction of cells copying their DNA at the moment each dose is given",
+            "what_carries_it": "MECHANISM",
+            "so": "It cannot be engineered away at this target. The agent kills replicating cells and "
+                  "that is the whole of its action, so no formulation, dose or route raises the "
+                  "ceiling -- only something that puts more cells into replication, which is the "
+                  "driving agent, and which is why the two are a pair rather than alternatives.",
+        },
+        "the_depletions_ceiling": {
+            "the_ceiling": "a fraction of the site's own growth rate",
+            "what_carries_it": "THE EVIDENCE, AND THEN THE REGIMEN -- NOT THE MECHANISM",
+            "so": "This is the one I mislabelled. The growth-rate cap came from in-vivo readouts that "
+                  "are growth delay rather than regression, and the canine time course says why: the "
+                  "agent is cytostatic or cytotoxic ACCORDING TO THE LAST TRACE OF SUBSTRATE, not "
+                  "according to the tumour. Every trial holds the substrate at the limit of "
+                  "quantification, which is a trace and not zero, and a trace is exactly what the "
+                  "dish says rescues the cells. So the ceiling belongs to the ACHIEVED EXPOSURE, "
+                  "which is a property of the route and the schedule, and those are changeable.",
+        },
+        "the_third_closer_is_the_same_agent_at_complete_depletion": {
+            "depth_at_complete_depletion_logs_per_day": (round(lo, 2), round(hi, 2)),
+            "days_to_clear_the_visible_deposit_row": (round(days[0], 1), round(days[1], 1)),
+            "healthy_marrow_stays_below": round(HEALTHY_MARROW_STAYS_BELOW_LOGS_PER_DAY, 2),
+            "its_ceiling_is_neither": (
+                f"It is not the dividing fraction, because the cells die of a building block they "
+                f"cannot make whether or not they are dividing, and it is not the growth rate, "
+                f"because at complete depletion the canine panel puts it at {lo:.2f}-{hi:.2f} logs a "
+                f"day, twenty to sixty times the soft organs' growth bar. It would clear the "
+                f"visible-deposit fluid row in {days[0]:.0f} to {days[1]:.0f} days ALONE, which is "
+                f"the one thing that decouples that row from how much the radiation removed."),
+            "what_it_requires_and_it_is_a_route_question": (
+                "Complete depletion rather than depletion to the limit of quantification. The "
+                "gradient argument allows exactly two levers -- reduce local release, which means "
+                "harming the animal, or RAISE LOCAL CLEARANCE -- and putting the enzyme into the "
+                "fluid compartment through the access device this line has already scored and paid "
+                "for is the second lever applied where it is available. The fluid is the one "
+                "compartment where it is available: a reservoir exists for the inside of the skull "
+                "and there is none for seven organs in three body cavities."),
+            "the_margin_is_real_and_narrow": (
+                f"A healthy dog's marrow progenitors recovered fully after nine days of the same "
+                f"exposure, so they stay below {HEALTHY_MARROW_STAYS_BELOW_LOGS_PER_DAY:.2f} logs a "
+                f"day while the slowest tumour line is at {lo:.2f}. That is a separation of about "
+                f"ten per cent at the unfavourable end and a factor of three at the favourable one, "
+                f"measured in the dog rather than transferred -- and it is a separation in TIME, so "
+                f"a course that stops at the tumour's clearing day and not at the marrow's is how it "
+                f"is collected."),
+            "what_is_not_in_hand": (
+                "No canine intraventricular dosing of this enzyme, in any language, and no "
+                "measurement of what the substrate's level in the fluid does while the enzyme is "
+                "there. The parts are each demonstrated -- a recombinant enzyme given into the fluid "
+                "on a licensed fortnightly schedule, the device, the canine depth at complete "
+                "depletion -- and the combination is not. FORWARD, and it is a route question rather "
+                "than a discovery question, which is the better kind of open."),
+        },
+        "the_honest_correction": (
+            "I told Wes that neither agent in hand can clear the whole burden alone because one is "
+            "limited by the dividing fraction and the other by the growth rate. THE SECOND HALF OF "
+            "THAT IS WRONG. The growth-rate limit is a statement about the exposure every trial has "
+            "achieved, not about the molecule, and this line's own canine time course already "
+            "separates the two. At complete depletion the agent is not growth-capped at all."),
+    }

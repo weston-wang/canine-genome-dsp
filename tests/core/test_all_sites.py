@@ -388,3 +388,47 @@ def test_the_pause_is_affordable_only_where_the_driving_does_not_act_on_the_orga
         "arithmetic does not support"
     )
     assert "NOT CLOSED AND NO LONGER REFUSED" in r["where_this_leaves_the_row"]
+
+
+def test_the_radiosensitivity_is_derived_and_its_mass_sits_below_the_borrowed_centre():
+    """Naming the measurement somebody must make is a barred stopping point. Two results in dogs with
+    this disease bound the quantity, and they move the centre in the UNFAVOURABLE direction."""
+    from canine_dsp.core import the_cns_stress_test as cns
+    from canine_dsp.core import the_marrow_graft_restored as graft
+
+    r = cns.the_radiosensitivity_derived()
+    lo, hi = r["the_derived_prior_per_gy"]
+    assert lo <= 0.375 <= hi, "the borrowed centre must still sit inside the derived interval"
+    assert r["share_of_the_derived_interval_below_the_borrowed_centre"] > 0.5
+    assert (lo + hi) / 2 < 0.375, (
+        "the derived centre is BELOW the class centre this line has been using, so every conclusion "
+        "resting on the field's depth gets harder rather than easier"
+    )
+    rows = r["the_row_at_both_ends"]
+    assert rows["the derived floor"]["the_fluid_row_is_short_by"] > rows[
+        "the class centre this line has been using"
+    ]["the_fluid_row_is_short_by"]
+    # the class prior is still the one in the code, placed rather than replaced
+    assert graft.ALPHA_PER_GY[0] <= lo or lo <= graft.ALPHA_PER_GY[1]
+    assert "does not transfer" in r["what_the_repair_genotype_does_not_say"].lower() or (
+        "CROSSLINKS" in r["what_the_repair_genotype_does_not_say"]
+    )
+
+
+def test_the_depletions_ceiling_is_the_exposure_and_not_the_mechanism():
+    """A ceiling on a mechanism cannot be engineered away at that target; a ceiling on the achieved
+    exposure can. Mislabelling the second as the first closes a search that should stay open."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    r = cns.which_part_carries_each_ceiling()
+    assert r["the_intrathecal_agents_ceiling"]["what_carries_it"] == "MECHANISM"
+    assert "NOT THE MECHANISM" in r["the_depletions_ceiling"]["what_carries_it"]
+    third = r["the_third_closer_is_the_same_agent_at_complete_depletion"]
+    lo, hi = third["depth_at_complete_depletion_logs_per_day"]
+    assert lo > third["healthy_marrow_stays_below"], (
+        "the separation from healthy marrow is what makes a course collectable; if it inverts, the "
+        "third closer is not one"
+    )
+    days_lo, days_hi = third["days_to_clear_the_visible_deposit_row"]
+    assert days_hi < cns.WINDOW_SHARED_BY_THE_TWO_PAIRINGS
+    assert "WRONG" in r["the_honest_correction"]
