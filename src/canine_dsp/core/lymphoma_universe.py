@@ -199,12 +199,19 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
                                "against a time-averaged free human concentration; no dog PK found. Brain access 0.25 "
                                "= mouse unbound Kp,uu 0.2-0.3 (PMID 37827699).",
               note="A pump substrate, so it does not reach the quiescent efflux-high progenitor (E5)."),
-        Agent("vorinostat (HDAC inhibitor)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.026, 0.0 if not sys_ else 1.0, 1.0,
+        # M.138: brain access was 0.0 with the reason "no figure found". THE FIGURE WAS IN THE PAPER THIS ENTRY
+        # ALREADY CITES. PMID 39893010 (Zhang/Elmquist, J Pharmacol Exp Ther 2025, DOI 10.1124/jpet.124.002170,
+        # Brain Barriers Research Center, Minnesota) is cited below for "not limited by P-gp/BCRP in mouse", and the
+        # same paper reports vorinostat's UNBOUND CNS-tissue-to-plasma partition coefficient as 0.06 +/- 0.02. That
+        # is the right quantity (rule 15: for brain reach, transfer the UNBOUND ratio). 0.06, not 0.
+        Agent("vorinostat (HDAC inhibitor)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.026, 0.06 if not sys_ else 1.0, 1.0,
               True, division_gated=False, efflux_substrate=False,  # M.136, see lymphoma_gating_reasons.py
               evidence="IN VITRO canine IC50 0.6-4.8 uM, T-cell lines most sensitive (PMID 18593248; per-line values "
                        "and duration not retrieved); not limited by P-gp/BCRP in mouse (PMID 39893010).",
               potency_evidence="TRANSFER: 0.026 /day central (range 0.005-0.09) from human label exposure; the 2-day assay "
-                               "duration is ASSUMED. Brain access 0 (no figure found).",
+                               "duration is ASSUMED. Brain access 0.06 = MEASURED unbound CNS-tissue-to-plasma "
+                               "partition coefficient 0.06 +/- 0.02 in mouse (PMID 39893010), the paper cited "
+                               "beside it; was 0 with the reason 'no figure found' until M.138.",
               note="Not a pump substrate."),
         Agent("bortezomib (proteasome inhibitor)", Axis.BCR_SIGNAL, Layer.NFKB, 0.048, 0.0 if not sys_ else 1.0, 1.0,
               True, division_gated=False, efflux_substrate=True,  # M.136, MEASURED in CLL (PMID 14555532)

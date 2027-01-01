@@ -3684,3 +3684,50 @@ def test_the_radiation_gates_are_contradicted_and_the_budget_gain_is_unscored_fo
     assert pool[R.STILL_GATED_IN_THE_WHOLE_POOL[-2]].division_gated is True
     assert set(n for n, a in pool.items() if a.division_gated) == set(R.STILL_GATED_IN_THE_WHOLE_POOL)
     assert R.the_scope_correction_is_recorded_rather_than_papered_over()
+
+
+def test_the_t_cns_row_does_not_close_and_the_reason_is_an_inequality_rather_than_a_search_gap():
+    """M.138. Wes asked for the last row to be closed. It does not close; it improves, and the corner
+    moves to a different axis. Four things are pinned, and the first is the only one that is a proof.
+
+    (1) NO NON-MARKER-DIRECTED PROGRAMME CLEARS E5 AT ANY DOSE. Of 29 agents in the T CNS pool only
+    twelve reach E5 at all, and every one of those that is not a CD5/CD7-directed cell product, summed
+    AT FULL DOSE, comes to 0.0409/day against a growth bar of 0.0903. A sum of full doses cannot be
+    raised by any dosing decision, so this is unconditional, with a factor-of-2.3 margin. Recomputed
+    here from the live pool rather than read off the table.
+
+    (2) The gain is real and its cost is stated: dropping the intrathecal pump and spending its
+    brain-local allowance on the intraventricular construct takes the row from share 0.694 to 0.783,
+    affordable at both readings, at the price of a longer clearing day.
+
+    (3) The corner holds AT THE CENTRAL ESTIMATE, so it is not M.101's over-charging artefact.
+
+    (4) The third-antigen escape is closed in the dog on sequence and may not be re-raised.
+    """
+    import canine_dsp.lymphoma_t_cns_closure_attempt as A
+    import canine_dsp.lymphoma_joint as J
+
+    assert A.the_proof_holds_by_an_inequality_no_dose_can_overturn()
+    assert A.the_gain_is_real_and_its_cost_is_stated()
+    assert A.the_corner_is_stated_at_the_central_estimate_too()
+    assert A.no_affordable_point_is_a_verdict_and_no_verdict_point_is_affordable()
+    assert A.the_third_antigen_route_is_closed_on_canine_sequence_and_not_re_raised()
+    assert A.the_access_fix_is_reported_as_worth_nothing()
+
+    CNS = "CNS sanctuary (behind the blood-brain barrier)"
+    pool = J._pools("T", 0.2, 0.4)[CNS]
+    e5 = next(e for e in J._escapes("T") if "E5" in e.name)
+
+    # the proof, recomputed against the live catalogue: the table must not drift from the model
+    reach = {n: a.potency * a.access * a.duty for n, a in pool.items() if a.reaches(e5)}
+    assert set(reach) == set(A.REACHES_E5_AT_FULL_DOSE), sorted(set(reach) ^ set(A.REACHES_E5_AT_FULL_DOSE))
+    others = sum(v for n, v in reach.items() if n not in A.MARKER_DIRECTED)
+    assert others < A.GROWTH_PER_DAY, others
+    assert others == __import__("pytest").approx(A.everything_that_is_not_marker_directed(), abs=5e-4)
+    # and the four that carry it really are marker-directed
+    assert all("CD5" in n or "CD7" in n for n in sorted(reach, key=reach.get, reverse=True)[:4])
+
+    # the access fix is in the catalogue, with the measured value and not the zero
+    v = pool["vorinostat (HDAC inhibitor)"]
+    assert v.access == 0.06 and v.efflux_substrate is False and v.division_gated is False
+    assert v.potency * v.access * v.duty < A.GROWTH_PER_DAY     # and it is worth nothing on its own

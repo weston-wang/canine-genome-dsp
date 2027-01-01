@@ -5334,3 +5334,76 @@ Ten agents remain gated, pinned by name. Guard
 `test_the_radiation_gates_are_contradicted_and_the_budget_gain_is_unscored_for_a_named_reason` asserts the flip, the
 reach, thiotepa's retained gate, and — its real job — that the pinned-solve failure can never be read as evidence
 against radiation. **Guard state: 13 of 132 executed across M.129–M.137, all passing; the other 119 are not claimed.**
+
+## M.138 -- the T CNS row, on instruction to close it: it does not close, it improves, and the corner moves axis
+
+Wes, 2027-01-01: *"Close that last row"*. Four axes searched, not four doses.
+
+**Axis 1 — a marker the malignant T cells carry and normal ones do not.** This is the textbook answer to pan-T
+fratricide, and it is **already ruled out in the dog, in this record**: `docs/LYMPH_NODE_UNIVERSE.md:592` —
+canine TRBC1 and TRBC2 have **no extracellular sequence difference** (PMID 41236719), so TRBC1/TRBC2-selective
+antibodies or CAR-T cannot work in dogs. In humans a clonal T-cell tumour is TRBC1-only or TRBC2-only against a
+normal mosaic, which is what makes the target selective; in the dog there is no epitope to discriminate. Not
+re-raised as a gap. CD30 is in the record and answers False for a stated reason: antigen-directed, so it *moves*
+the condition.
+
+**Axis 2 — a kill needing no T-cell marker.** Newly live because M.136/M.137 ungated the inhibitors and the
+radiation. Enumerated **every** agent in the 29-agent T CNS pool against the deciding lineage. **E5 is confirmed as
+the argmax, not assumed**: run one step below the closing rate, exactly one lineage fails and it is E5, relapsing on
+day 84. Of 29 agents only **twelve** reach E5; the four with kill above the noise are **all** CD5- or CD7-directed
+cell products. **Every other E5-reaching agent summed, each at full dose** — the graft, all three radiation entries,
+prednisolone, the T-cell add-back, the vaccine and vorinostat — **comes to 0.0409/day against a growth bar of
+0.0903/day.** A sum of full doses cannot be raised by any dosing decision, so **no combination of
+non-marker-directed agents in this catalogue clears E5 at any dose**, with a factor-of-2.2 margin. An inequality
+between two quantities: no later revision of one rate overturns it.
+
+**Axis 3 — delivery. This is where the gain is.** The intraventricular construct costs half the immune load of the
+systemic one for the same effective kill, so the pump and both constructs were swept jointly. **The move: drop the
+continuous intrathecal cytarabine pump and spend its brain-local allowance on the intraventricular construct at
+half dose.** The pump was consuming **97% of the CNS_LOCAL budget** (load 0.60 at dose 0.306) and is S-phase-gated,
+so it cannot touch E5 at all — brain-local budget moving from an agent that cannot reach the deciding lineage to
+one that can. **0.17/day share 0.694 → 0.16/day share 0.783**, affordable at the 90th percentile *and* centrally
+(CNS_LOCAL 0.992 both). **Honest cost: the clearing day gets longer, 176.9 → 240.6**, because the pump carried
+early kill.
+
+**Axis 4 — the budget rather than the dose, and the corner.** Closure as a *verdict* needs the requirement at or
+below the transfer prior's floor of 0.119/day. The cheapest point reaching it (pump 0.15 / systemic 0.99 /
+intraventricular 0.75) needs CNS_LOCAL **1.316** at the 90th percentile and **1.250 at the central estimate**,
+against a budget of 1.00. **So the shortfall is a factor of 1.250 on the brain-local axis at the central reading.**
+Checked against M.101: **not an over-charging artefact**, since it holds centrally and not only under the chance
+constraint.
+
+**The binding axis has moved, and the corner is narrower.** M.118's corner was IMMUNE_MEDIATED — construct ≥0.95
+against a central immune budget ≤0.70, a gap of 1.36×. It is now CNS_LOCAL at 1.25×. M.118's corner is **superseded,
+not repeated**.
+
+**Still not engineerable, same test as M.118 and the same answer on the new axis.** The CNS_LOCAL charge on the
+intraventricular construct is **ICANS-type neurotoxicity and cytokine release** (30–100% any grade, grade ≥3 about
+0–30% in human intraventricular CAR-T for CNS tumours) — the product's **own** immune activity expressed in the
+brain, not an off-target effect. A better construct against CD5 or CD7 does not remove it. With the proof above,
+the pair closes the search: E5 cannot be cleared without a marker-directed product, and a marker-directed product's
+brain and immune costs *are* its mechanism. The escape is a different target, and the one that exists in humans is
+ruled out in dogs on sequence.
+
+**What would move it** — three things, none a dose and none an assay on this dog. (a) A canine series reporting
+real intraventricular-CAR-T neurotoxicity rates: the 0.30 load is transferred from human CNS-**solid**-tumour
+trials with "lymphoma intrathecal CAR-T: NOT FOUND; dogs: NOT FOUND", so it is **the single number the corner now
+turns on**. (b) A non-marker-directed agent worth more than 0.05/day against a non-dividing efflux-high cell in the
+brain — the proof says exactly how large. (c) A delivery route whose hazard does not land on CNS_LOCAL at all.
+
+**One record defect fixed, worth nothing.** Vorinostat's brain access was **0.0 with the stored reason "no figure
+found"**, and it is the only non-efflux agent among M.136's five, so the only one that could have reached E5. **The
+figure was in the paper the entry already cited**: PMID 39893010 (Zhang/Elmquist, *J Pharmacol Exp Ther* 2025, DOI
+10.1124/jpet.124.002170) gives an unbound CNS-tissue-to-plasma partition coefficient of **0.06 ± 0.02**, and the
+entry cites that paper for the efflux claim one line above. Same defect as M.131 and as CLAUDE.md failure 9.
+Corrected to 0.06, which makes vorinostat the twelfth E5-reaching agent — and is worth **0.00156/day, 1.7% of the
+growth bar. It changes no verdict.** The correction is to the record, not to the medicine.
+
+**Languages:** English (PubMed). The decisive sources this session are a Chinese group (Fudan, PMID 27551505) and a
+US group (Minnesota, PMID 39893010); the canine TRBC finding was already in the record. The non-US T-cell approvals
+(golidocitinib, valemetostat) are already covered in `docs/research_notes/.../human_tcell_lymphoma.md` and nothing
+here turned on a new agent.
+
+Guard `test_the_t_cns_row_does_not_close_and_the_reason_is_an_inequality_rather_than_a_search_gap` recomputes the
+E5-reaching set from the live pool and fails if the stored table drifts from the model. **Guard state: 14 of 133
+executed across M.129–M.138, all passing; the other 119 are not claimed.**
