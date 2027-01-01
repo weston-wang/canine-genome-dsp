@@ -350,7 +350,19 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
 
 def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bool = False,
              params: dict | None = None, persistence_max_days: float = 3162.0,
-             pulse: tuple | None = None) -> dict:
+             pulse: tuple | None = None, birth_rate=None, pulses: tuple = (),
+             immune_scale=None) -> dict:
+    # ``immune_scale`` (one per draw) multiplies the two IMMUNE kills only. At None every kill is a
+    # multiple of the tumour's own growth rate (the line's standing choice). Passing
+    # (g_ref / g) ** (1 - phi) moves the immune kills toward a fixed per-day rate (phi = 0),
+    # which is what a macrophage or T-cell kill is mechanistically. Scored in hsa_reapproach.
+    # ``birth_rate`` (per day, one per draw): turns on BIRTH-AND-DEATH EXTINCTION, the third route
+    # of the bar (a residual too small to regrow). A tumour growing at g with cells dividing at b
+    # loses cells at b - g, so a lineage founded by one cell survives with probability g / b.
+    # Applied ONCE per clone, the first time a shrinking population below a million turns back
+    # to growth, and at the UNTREATED g (conservative: the net rate then is lower). Default None
+    # changes nothing. Scored in hsa_reapproach. ``pulses`` = ((day, logs), ...) is several
+    # one-off removals; logs may be one value per draw.
     # ``pulse`` = (day, logs): a ONE-OFF, growth-independent removal of that many logs from both
     # clones on that day (a marrow-ablative conditioning dose with a graft behind it). Default
     # None changes nothing. Scored in hsa_marrow_graft; never part of the recommended schedule.
@@ -371,10 +383,16 @@ def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bo
     chk_end = BLOCK_DAYS + s.checkpoint_months * 30.4
     vac_end = s.vaccine_years * 365
     relapsed = np.zeros(n, bool)
+    thinned_v, thinned_i = np.zeros(n, bool), np.zeros(n, bool)
+    _pulse_days = {int(d): l for d, l in pulses}
     for t in range(HORIZON):
         if pulse is not None and t == int(pulse[0]):
             visible *= 10.0 ** (-pulse[1])
             invisible *= 10.0 ** (-pulse[1])
+        if t in _pulse_days:
+            for pop, frac in ((visible, frac_v), (invisible, frac_i)):
+                pop *= 10.0 ** (-_pulse_days[t])
+                frac |= pop < 1e6
         if t < BLOCK_DAYS:
             base = block_rate
         elif t < brake_end:
@@ -403,13 +421,21 @@ def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bo
             ramp = min(1.0, (t - 30) / 21.0)
             lever = 1.0 + (p["lever"] - 1.0) * comp     # the checkpoint antibody is T-cell borne
             v = (p["vaccine"] * comp) * ramp * (lever if BLOCK_DAYS <= t < chk_end else 1.0)
+        if immune_scale is not None:
+            m, v = m * immune_scale, v * immune_scale
         kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
         net_v, net_i = base - g * kill_v, base - g * m
-        for pop, net, frac in ((visible, net_v, frac_v), (invisible, net_i, frac_i)):
+        for pop, net, frac, thinned in ((visible, net_v, frac_v, thinned_v),
+                                        (invisible, net_i, frac_i, thinned_i)):
             settle = frac & (net >= 0) & (pop < 1e6)
             if settle.any():
                 pop[settle] = rng.poisson(pop[settle])
                 frac[settle] = False
+                if birth_rate is not None:
+                    once = settle & ~thinned
+                    pop[once] = rng.binomial(pop[once].astype(np.int64),
+                                             np.clip(g[once] / birth_rate[once], 0.0, 1.0))
+                    thinned |= once
             frac |= net < 0
             pop *= np.exp(np.clip(net, -30, 30))
         invisible += rng.poisson(np.minimum(p["loss_rate"] * g * visible, 1e7))
@@ -826,13 +852,21 @@ def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 60
             ramp = min(1.0, (t - 30) / 21.0)
             lever = 1.0 + (p["lever"] - 1.0) * comp
             v = (p["vaccine"] * comp) * ramp * (lever if BLOCK_DAYS <= t < chk_end else 1.0)
+        if immune_scale is not None:
+            m, v = m * immune_scale, v * immune_scale
         kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
         net_v, net_i = base - g * kill_v, base - g * m
-        for pop, net, frac in ((visible, net_v, frac_v), (invisible, net_i, frac_i)):
+        for pop, net, frac, thinned in ((visible, net_v, frac_v, thinned_v),
+                                        (invisible, net_i, frac_i, thinned_i)):
             settle = frac & (net >= 0) & (pop < 1e6)
             if settle.any():
                 pop[settle] = rng.poisson(pop[settle])
                 frac[settle] = False
+                if birth_rate is not None:
+                    once = settle & ~thinned
+                    pop[once] = rng.binomial(pop[once].astype(np.int64),
+                                             np.clip(g[once] / birth_rate[once], 0.0, 1.0))
+                    thinned |= once
             frac |= net < 0
             pop *= np.exp(np.clip(net, -30, 30))
         invisible += rng.poisson(np.minimum(p["loss_rate"] * g * visible, 1e7))

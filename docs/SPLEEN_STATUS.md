@@ -5720,3 +5720,56 @@ five full-dose cycles after doxorubicin (0.94). Reason: depth per cycle is conve
 share, so trading dose for cycles loses. The leverage is an arrested share near 1 in one cycle.
 Dominant unknown: the senolytic's own harm at full dose. Verdict unchanged: OPEN, reachable but
 not deep enough.
+
+## Re-approached by the sequence that closed the Histiocyte line (2027-01-01)
+
+Wes: "Look at how we re approached the histocyte line to close all escapes, do the same for lymph
+and spleen". Module `hsa_reapproach`, 7 tests. Method inherited, no number. THE RECORDED PROGRAMME
+IS NOT CHANGED; what follows is what its verdicts rest on.
+
+**The two things the answer turns on.**
+
+1. **How an immune kill scales with growth.** Every kill here is a multiple of the tumour's growth
+   rate. Right for a cytotoxic; a bare choice for a macrophage or T-cell kill. Carried now as
+   `phi` (1 = fully tied to growth, 0 = a fixed daily kill), cytotoxics left at 1. Cleared share of
+   the SLOW stratum at central inputs, fixed patient:
+
+   | activator weeks | phi 1.0 | 0.9 | 0.8 | 0.7 | 0.6 | 0.5 and below |
+   |---|---|---|---|---|---|---|
+   | 72 (recorded) | 0.00 | 0.01 | 0.32 | 0.82 | 1.00 | 1.00 |
+   | 104 | 0.20 | 0.66 | 0.95 | 0.99 | 1.00 | 1.00 |
+   | 140 | 0.58 | 0.91 | 0.99 | 1.00 | 1.00 | 1.00 |
+
+   The fast stratum stays closed at every phi (it does not reopen at phi 0). The middle band
+   closes at phi 0.7 and below at 72 weeks. No measurement separates the readings, so phi is a flat
+   prior and this is ROBUSTNESS, not a share of dogs. Grade: DERIVED from mechanism.
+
+2. **The activator's course length is the one divisor every verdict moves with**, and its cap was
+   not harm in the dog. Half / recorded / double (36 / 72 / 144 weeks), phi 1: fast 0.84 / 1.00 /
+   1.00; band 0.01 / 0.73 / 1.00; slow 0.00 / 0.00 / 0.56. Halving or doubling the tablets, the
+   vaccine or the checkpoint antibody moves nothing by more than 0.11.
+   - AGAINST the programme: 36 weeks is the longest course reported in any species, and at 36
+     weeks the fast stratum is NOT closed for every dog.
+   - The "fails at 112 weeks" gate projects a human rate (20 of 204, 83% also on chemotherapy) over
+     an exposure recorded as 204 x 200 when the course was 252 days. At the source's own
+     denominator the inflammation load is 0.256 at 104 weeks and 0.328 at 140 (limit 0.33); with
+     half the events attributable, 0.256 at 200 weeks. In dogs: a fever, nothing else, in 14.
+
+**Other steps.**
+- Whole-history search: three earlier rejections overturned or first scored (radionuclide "not
+  derivable", the longer activator course, preventive brain radiation); the rest stand, each with
+  the model it was rejected under (`REJECTIONS_RESCORED`).
+- Every modality: the kill set equals the programme's charged set (test-held). Nothing here has
+  its harm charged and its kill dropped.
+- Third route of the bar (too small to regrow, birth-and-death extinction): band 0.73 to 0.81,
+  slow stratum unchanged. It is the chance share; it closes nothing.
+- Metabolic dependency: in the catalogue as a class; the one node named is made inside the cell, so
+  no blood-depleting agent reaches it. Open as a search.
+- Forward, radionuclide derived as a dose (alpha emitter on the same carrier): 5-8 Gy a cycle,
+  0.14-3.5 logs a cycle between a floor and a ceiling, median 2.8 logs over four cycles; closes the
+  band in 0.48 of its prior and the slow stratum in 0.26. Dominant unknown: evenness of uptake.
+- Mortality: computed per episode already. The ledger charges splenectomy for a RUPTURED mass
+  (13.6%); under the standing "assuming early detection" the applicable rate is the unruptured one
+  the record already holds (0.7% of 136), reported beside it.
+
+**Still open on every reading:** a brain deposit above a few hundred cells.
