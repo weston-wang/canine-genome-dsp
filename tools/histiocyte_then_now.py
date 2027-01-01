@@ -295,6 +295,34 @@ def three_closures_side_by_side() -> str:
   October's. The window is.</p></div>"""
 
 
+def the_rate_it_all_turns_on() -> str:
+    """The forward agent's strength, derived rather than assumed."""
+    from canine_dsp.core import metabolic as met
+
+    r = met.the_rate_derived(n=20_000)
+    d = r["the_three_decisions"]
+    lis = "".join(f"<li><b>{k}</b> — {v}</li>" for k, v in d.items())
+    return f"""<section>
+  <h2>The one number the rest of it rests on</h2>
+  <p>Three of the eight places wait on one treatment: a drug that takes a building block out of the
+  blood, so that cells which cannot make it for themselves starve. How fast it kills had been carried
+  as a wide guess. It is now worked out from four things that can each be pinned down: how quickly the
+  building block actually disappears from the blood (within two doses), what happens to treated tumours
+  in animals, whether the cells die or merely stop, and one specific way it goes wrong.</p>
+  <p><b>The part that matters.</b> Every animal result for this drug is a <i>delay</i> — tumours take
+  longer to appear, animals live longer, growth is held back — and none of them is a tumour that was
+  already there getting smaller. A treatment that only holds growth back can hold a place in the body
+  indefinitely and never empty it. So the optimistic half of the range we had been using is supported by
+  nothing we could find in English, Japanese or Chinese. What keeps these places closable is that in the
+  one cancer of the <i>same cell type</i> as this one, the drug kills outright rather than stalling.</p>
+  <ul>{lis}</ul>
+  <p>The honest summary: this is no longer one unknown number, it is one question — does this tumour
+  behave like its own cell type, or like a tumour in a mouse — and the answer changes one of the three
+  places, not all of them.</p>
+</section>
+"""
+
+
 def every_place_and_what_carries_it() -> str:
     """The eight places, each with the thing that does the work. The account further down this page
     was written when drugs were the only lever, and says so."""
@@ -482,7 +510,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + where_it_stands() + every_place_and_what_carries_it() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + where_it_stands() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
