@@ -2887,3 +2887,39 @@ now matters more for the B-cell row than it did.
 
 **Languages.** This derivation was searched in English. The canine anchor underneath it (PMID 38662527, the measured
 0.099/day) is Japanese veterinary oncology, already in the record.
+
+## M.87 - the induction scored as an option, not assumed as a premise (Wes, 2027-01-01)
+
+Wes: *"Debulking is not a hard condition, if it harms more than helps then ignore it"*. On this line the debulking is the
+**induction to complete remission**, which has been carried as the entry condition since the bar was set, with its harm
+charged unconditionally since M.74. Under the ruling it stops being a premise and becomes an arm. `whole_course` now takes
+`induction=`, and both arms are scored.
+
+**What inducing costs**: the whole-course treatment mortality it adds. **What inducing buys**: a dog in remission starts at
+`BURDEN_EARLY_DETECTED` (1e8 cells), a dog that was not induced at `BURDEN_CLINICALLY_OBVIOUS` (1e11), so the programme has
+a thousand times more to kill. Both sides computed in the same calculation:
+
+| row | requirement induced (share of prior) | requirement NOT induced (share) | mortality cost of inducing |
+|---|---|---|---|
+| B body | 0.30/day (0.009) | 0.45/day (**0.000**) | +0.0081 |
+| T body | 0.16/day (0.783) | 0.20/day (0.427) | +0.0101 |
+| B brain | 0.30/day (0.009) | 0.58/day (**0.000**) | +0.0096 |
+| T brain | 0.23/day (0.213) | 0.28/day (0.032) | +0.0096 |
+
+**Verdict: the induction stays, and now it stays because it was scored rather than because it was assumed.** It costs about
+one percentage point of treatment mortality on every row and buys a large reduction in the required kill rate. Without it
+**both B-cell rows go to a share of 0.000** -- no rate the evidence supports clears a 1e11 burden -- and the T-cell rows lose
+most of their support, 0.783 to 0.427 in the body and 0.213 to 0.032 in the brain. One point of mortality against a row
+going from possible to impossible is not a close call. The B brain row is the most dependent: its requirement nearly
+doubles, 0.30 to 0.58.
+
+**The comparator problem the ruling exposes, which is not resolved.** The standard-of-care curve this line gates against
+(PMID 37700548, doi 10.1111/jvim.16840) **enrolled only dogs already in complete remission after four doses**. So it is the
+comparator for an induced arm and the wrong comparator for an arm that does not induce: net survival for the no-induction
+arm cannot be scored against it at all. That does not change the verdict above, because the verdict turns on the clearing
+requirement rather than on the comparator, but it means the no-induction arm has **no gate** and is reported as such rather
+than as passing one.
+
+**Not yet done, and owed**: the same in-and-out scoring per presentation and per named stratum rather than per row. The nine
+sites in `lymphoma_sites.py` do not all arrive at the same burden, and the eye in particular is treated locally, so the
+induction's value is not uniform across them.

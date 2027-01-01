@@ -146,7 +146,8 @@ def _match(agent_name: str):
     return None
 
 
-def whole_course(programme, *, irreversible_weight: float = IRREVERSIBLE_WEIGHT, in_remission: bool = True) -> dict:
+def whole_course(programme, *, irreversible_weight: float = IRREVERSIBLE_WEIGHT, in_remission: bool = True,
+                 induction: bool = True) -> dict:
     """Probability that the programme itself kills the dog, by horizon, decomposed. `in_remission` applies the transplant
     cohort's conditioning: the published deaths were all in dogs not in remission at transplant."""
     rows, by_day = [], {}
@@ -155,7 +156,11 @@ def whole_course(programme, *, irreversible_weight: float = IRREVERSIBLE_WEIGHT,
     # programme. Setting CYCLES["doxorubicin"] = 1 was NOT enough on its own: this loop only ever charged an agent the
     # programme itself listed, and the reported programmes contain no doxorubicin, so the count was stated and never
     # consumed -- the same stated-versus-consumed shape this record has now hit several times.
-    course = [n for n in INDUCTION["doses"] if _match(n) is not None] + list(programme)
+    # WES, 2027-01-01: "Debulking is not a hard condition, if it harms more than helps then ignore it". For this line the
+    # debulking IS the induction to complete remission, so it stops being a premise and becomes an arm to be scored. With
+    # `induction=False` its harm is not charged -- and the dog is then NOT in remission, so the burden the programme has to
+    # clear is BURDEN_CLINICALLY_OBVIOUS rather than BURDEN_EARLY_DETECTED, which is where the option is really priced.
+    course = ([n for n in INDUCTION["doses"] if _match(n) is not None] if induction else []) + list(programme)
     seen = set()
     for name in course:
         key = _match(name)
