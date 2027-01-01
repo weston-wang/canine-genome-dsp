@@ -4007,7 +4007,7 @@ the finding:
 That is the project's own named failure in a new costume: **computing the closure is not storing the closure.**
 
 **And why I have not simply wired it in.** Adding the graft to the stored programmes changes stored verdicts, which is
-exactly what the 12 audit guards calling `A.failing()` exist to catch -- and **those are among the guards that cannot be
+exactly what the 14 audit guards calling `A.failing()` exist to catch -- and **those are among the guards that cannot be
 run in this container at all**, each running sixteen beam searches. Making a model change I cannot run the regression
 guards against would be the same failure again, one layer up. So the wiring is named as **the blocking next task, with its
 precondition: a run long enough to execute the audit guards.**
