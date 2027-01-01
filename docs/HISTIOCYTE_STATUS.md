@@ -51,6 +51,22 @@ alone and 0.679 under that prior, against
 double it. ONE SUBJECT SUPPORTS NO RATE: neither figure is a measurement, each is a share of a
 swept depth prior.
 
+THE EYE WAS CHARGED NOTHING FOR THE RADIATION. Exactly one agent on this line is
+charged to the eye, and it is a tablet the programme does not give, while the programme
+delivers sixty Gray to the head across three fields. The lens would see
+3 to 60 Gray
+across the planning range against a tolerance of five to twelve, and a well spared plan
+clears it: True. THE REPAIR IS GEOMETRIC AND COSTS NO KILL,
+because the lens lies outside every target. It breaks no survival gate, a cataract being a
+vision harm rather than a death; it belongs because the eye is a tumour site whose removal is
+barred in the user's own words. The harm table also files
+IMMUNE_MEDIATED, METABOLIC, PROCEDURAL by MECHANISM rather than by
+organ, and the cell product that is the marrow's only closer sits under the first of those,
+charged to none of the spleen, liver or lung its own harm lands in. The columns
+RENAL, SEIZURE, CARDIAC carry no agent the
+programme gives, so they read as passing without being asked; the seizure column is the one
+that is not honest, because the programme irradiates a brain that holds a mass.
+
 **THE TWO ROWS THAT WERE OPEN, SCORED ON THE ARITHMETIC THAT FITS A CELL RATHER THAN A
 MOLECULE.** For a cell, encounter is decided by the volume it SWEEPS over its persistence, not by
 the volume the deposit occupies at one instant. The brain margin's inner rim closes in
@@ -9039,3 +9055,54 @@ tablets' fluid term clears a named threshold and 0.353 where it does not**, and 
 is the **cells-lost share** — already this line's named dominant unknown for the drug. The radiosensitivity
 and the cells-lost share are therefore not independent questions for this trio: *the second decides which row
 the first is asked about.*
+
+## 2027-01-01 — THE HARM TABLE CENSUSED BOTH WAYS, AND MY OWN REPAIR WAS NOT WIRED
+
+Four checks from the spleen line's organ census. Three bite here, and the fourth does not apply.
+
+### The repair had not reached anything — found on my own work
+
+`the_eye_charged_against_the_fields_that_irradiate_it` was called by **a test and an axis declaration and
+nothing else.** The finding and its own free repair were both on the record and neither reached the thing
+that chooses the treatment. **This line's consumer guard could not catch it**, because that guard reads the
+names the *report* cites, and a report posted in conversation is not a file it can read — **so a guard that
+checks cited names cannot catch an uncited orphan.** Now called from `current_position._the_charges_that_had_
+no_column`, with a guard asserting the call site rather than the citation.
+
+### A harm filed by mechanism rather than by organ is charged to no organ at all
+
+| row whose label is a mechanism | agents under it |
+|---|---|
+| IMMUNE_MEDIATED | anti-PD-1, **CD204 cell therapy** |
+| METABOLIC | paxalisib (not given) |
+| PROCEDURAL | intra-arterial + osmotic disruption |
+
+**The one that bites:** the CD204 cell product sits under *immune-mediated adverse events*, which is the
+mechanism of the injury and not a place in the dog. This line's own work located that harm precisely —
+**on-target depletion of normal scavenger cells in spleen, liver and lung.** Those are organs, none has a
+column, and the product is charged nothing on any of them. **It is the marrow row's only closer and the rim's
+second closer, so the agent whose harm is least located is the agent two rows depend on.** The other two are
+labels rather than defects: METABOLIC holds an agent the programme does not give, and PROCEDURAL is charged
+through the death ledger and the anaesthetic count, which is where a once-paid risk belongs.
+
+### Empty columns read as passing without being asked
+
+RENAL, SEIZURE and CARDIAC carry no agent at all. **CARDIAC is honest** — the only cardiac liability on the
+forward list is a co-loaded inhibitor already named as charged to an otherwise unloaded heart. **RENAL is a
+true zero** for the agents given. **SEIZURE is not honest:** the programme irradiates a brain that holds a
+mass, and the column exists for exactly that, yet no field is charged on it. And where a column reads zero,
+**no rate-to-share mapping is needed to condemn it, because zero is the smallest charge any accounting can
+produce.**
+
+### Agents given with no column
+
+The operation and the port are charged through the death ledger and the port's own entry count, which is
+correct for a once-paid procedure. **The three radiation fields appear only under local CNS tolerance** —
+which is exactly why the eye was charged nothing: *the fields have one column and they irradiate more than
+one organ.* **An agent needs a column per organ it reaches, not one per agent.**
+
+### The fourth check does not apply
+
+No guard here compares a correction against itself, because every correction on this line was made as an
+**additional key** rather than by changing a value in place, so no "before" call returns the corrected
+figure. Checked rather than assumed.

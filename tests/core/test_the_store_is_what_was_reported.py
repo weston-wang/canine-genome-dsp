@@ -705,3 +705,53 @@ def test_the_trio_requirement_is_an_argmax_argument_and_its_crossover_is_named()
         "the quantity that decides which row binds must be named, and it is already this line's "
         "dominant unknown for the drug"
     )
+
+
+def test_the_eye_charge_is_reached_by_the_computation_path_and_not_only_by_a_test():
+    """THE DEFECT THAT MATTERS MOST IS THE WIRING, NOT THE CHARGE. An audit reachable only from a test
+    is a note, not a verdict. The consumer guard above cannot catch this, because it reads the names the
+    REPORT cites and an uncited orphan cites nothing -- so this guard asserts the CALL SITE."""
+    import pathlib
+
+    from canine_dsp.core import current_position as cp
+
+    claims = cp.live_claims()
+    for key in ("lens_gy_across_the_planning_range", "a_well_spared_plan_clears_the_lens",
+                "harm_rows_labelled_by_mechanism_rather_than_organ",
+                "organ_columns_charged_to_nothing_the_programme_gives"):
+        assert key in claims, f"{key} does not reach the store, so it is a note rather than a verdict"
+    src = (pathlib.Path(__file__).resolve().parents[2] / "src" / "canine_dsp" / "core"
+           / "current_position.py").read_text()
+    assert "the_eye_charged_against_the_fields_that_irradiate_it" in src, (
+        "the eye charge must be called from the computation path, not only from this file"
+    )
+    assert "TOLERANCE" in cp.render().upper() and "GEOMETRIC" in cp.render().upper(), (
+        "the rendered position must carry the charge and its repair, or the page shows neither"
+    )
+
+
+def test_the_harm_table_is_censused_in_both_directions():
+    """An organ column with no agent the programme gives reads as passing without being asked; an agent
+    with no column is charged nothing. And a harm filed by MECHANISM is charged to no organ at all."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_harm_table_censused_both_directions()
+    mech = r["FILED_BY_MECHANISM_RATHER_THAN_BY_ORGAN_AND_ONE_OF_THEM_MATTERS"]
+    assert "CD204 cell therapy" in mech["rows_whose_label_is_a_mechanism"]["IMMUNE_MEDIATED"], (
+        "the agent two rows depend on is the one whose harm is filed by mechanism"
+    )
+    assert "SPLEEN, LIVER AND\nLUNG".replace("\n", " ") in mech["THE_ONE_THAT_BITES"].replace("\n", " ")
+    empty = r["EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED"]
+    assert "SEIZURE" in empty["columns"], (
+        "the programme irradiates a brain holding a mass and nothing is charged on that column"
+    )
+    assert "ZERO IS THE SMALLEST CHARGE" in empty["the_reading"].replace("\n", " "), (
+        "where a column reads zero no rate-to-share mapping is needed to condemn it"
+    )
+    assert "column per organ it reaches" in r["AGENTS_THE_PROGRAMME_GIVES_WITH_NO_COLUMN"], (
+        "the three fields share one column and irradiate more than one organ, which is why the eye was "
+        "charged nothing"
+    )
+    assert "FAILED THE CHECK" in r["AND_THE_REPAIR_HAD_NOT_REACHED_ANYTHING"], (
+        "the wiring check must be recorded as having fired on this line's own work"
+    )

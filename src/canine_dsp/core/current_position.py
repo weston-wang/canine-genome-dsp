@@ -68,6 +68,30 @@ def live_claims() -> dict:
         **_the_allocation_graded_on_every_site(),
         **_the_programme_as_adopted(),
         **_the_two_rows_that_were_open(),
+        **_the_charges_that_had_no_column(),
+    }
+
+
+def _the_charges_that_had_no_column() -> dict:
+    """The eye charge and the harm-table census, read from the modules that compute them.
+
+    Written because both were found, repaired and left UNCALLED: an audit reachable only from a test is
+    a note, not a verdict, and this line's consumer guard could not catch it because that guard reads
+    the names the REPORT cites and an uncited orphan cites nothing."""
+    from . import the_verdicts_as_theorems as thm
+
+    eye = thm.the_eye_charged_against_the_fields_that_irradiate_it()
+    census = thm.the_harm_table_censused_both_directions()
+    return {
+        "lens_gy_across_the_planning_range":
+            eye["the_dose_the_lens_would_see"]["lens_gy_across_the_planning_range"],
+        "a_well_spared_plan_clears_the_lens":
+            eye["the_dose_the_lens_would_see"]["a_well_spared_plan_clears_it"],
+        "harm_rows_labelled_by_mechanism_rather_than_organ": sorted(
+            census["FILED_BY_MECHANISM_RATHER_THAN_BY_ORGAN_AND_ONE_OF_THEM_MATTERS"][
+                "rows_whose_label_is_a_mechanism"]),
+        "organ_columns_charged_to_nothing_the_programme_gives":
+            census["EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED"]["columns"],
     }
 
 
@@ -364,6 +388,21 @@ def render() -> str:
         f"{c['the_row_at_half_the_window']} at half the window and {c['the_row_at_double_the_window']} at\n"
         f"double it. ONE SUBJECT SUPPORTS NO RATE: neither figure is a measurement, each is a share of a\n"
         "swept depth prior.\n"
+        f"\nTHE EYE WAS CHARGED NOTHING FOR THE RADIATION. Exactly one agent on this line is\n"
+        f"charged to the eye, and it is a tablet the programme does not give, while the programme\n"
+        f"delivers sixty Gray to the head across three fields. The lens would see\n"
+        f"{c['lens_gy_across_the_planning_range'][0]:.0f} to {c['lens_gy_across_the_planning_range'][1]:.0f} Gray\n"
+        f"across the planning range against a tolerance of five to twelve, and a well spared plan\n"
+        f"clears it: {c['a_well_spared_plan_clears_the_lens']}. THE REPAIR IS GEOMETRIC AND COSTS NO KILL,\n"
+        f"because the lens lies outside every target. It breaks no survival gate, a cataract being a\n"
+        f"vision harm rather than a death; it belongs because the eye is a tumour site whose removal is\n"
+        f"barred in the user's own words. The harm table also files\n"
+        f"{', '.join(c['harm_rows_labelled_by_mechanism_rather_than_organ'])} by MECHANISM rather than by\n"
+        f"organ, and the cell product that is the marrow's only closer sits under the first of those,\n"
+        f"charged to none of the spleen, liver or lung its own harm lands in. The columns\n"
+        f"{', '.join(c['organ_columns_charged_to_nothing_the_programme_gives'])} carry no agent the\n"
+        f"programme gives, so they read as passing without being asked; the seizure column is the one\n"
+        f"that is not honest, because the programme irradiates a brain that holds a mass.\n"
         "\n"
         "**THE TWO ROWS THAT WERE OPEN, SCORED ON THE ARITHMETIC THAT FITS A CELL RATHER THAN A\n"
         "MOLECULE.** For a cell, encounter is decided by the volume it SWEEPS over its persistence, not by\n"

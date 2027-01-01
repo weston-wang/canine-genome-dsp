@@ -1950,3 +1950,71 @@ def the_trio_requirement_as_an_argmax_rather_than_a_table() -> dict:
             "questions for this trio: the second decides which row the first is asked about."),
         "kept_out_of_the_in_hand_count": True,
     }
+
+
+def the_harm_table_censused_both_directions() -> dict:
+    """Relayed from the spleen line's organ census. Four checks, and three of them bite here.
+
+    (1) A harm filed by MECHANISM rather than by ORGAN is charged to no organ at all.
+    (2) An organ column with no agent the programme gives reads as PASSING WITHOUT BEING ASKED.
+    (3) An agent the programme gives with no column is charged NOTHING by the gate.
+    (4) Where an organ reads zero, no rate-to-share mapping is needed to condemn it, because ZERO IS
+        THE SMALLEST CHARGE ANY ACCOUNTING CAN PRODUCE.
+    """
+    import dataclasses
+
+    from . import toxicity as tox
+    from .toxicity import Organ
+
+    by_organ: dict[str, list[str]] = {o.name: [] for o in Organ}
+    for name, profile in tox.PROFILES.items():
+        organ = next(getattr(profile, f.name) for f in dataclasses.fields(tox.ToxicityProfile)
+                     if isinstance(getattr(profile, f.name), Organ))
+        by_organ[organ.name].append(name)
+
+    mechanism_labelled = ("IMMUNE_MEDIATED", "METABOLIC", "PROCEDURAL")
+    empty = [o for o, agents in by_organ.items() if not agents and o != "NONE"]
+
+    return {
+        "FILED_BY_MECHANISM_RATHER_THAN_BY_ORGAN_AND_ONE_OF_THEM_MATTERS": {
+            "rows_whose_label_is_a_mechanism": {m: by_organ[m] for m in mechanism_labelled},
+            "THE_ONE_THAT_BITES": (
+                "THE CD204 CELL PRODUCT SITS UNDER 'IMMUNE-MEDIATED ADVERSE EVENTS', WHICH IS THE "
+                "MECHANISM OF THE INJURY AND NOT A PLACE IN THE DOG. This line's own work located that "
+                "harm precisely: ON-TARGET DEPLETION OF NORMAL SCAVENGER CELLS IN SPLEEN, LIVER AND "
+                "LUNG. Those are organs, none of them has a column, and the product is charged nothing "
+                "on any of them. IT IS THE MARROW ROW'S ONLY CLOSER AND THE RIM'S SECOND CLOSER, so the "
+                "agent whose harm is least located is the agent two rows depend on."),
+            "the_other_two_are_labels_not_defects": (
+                "METABOLIC holds one agent this programme does not give, and PROCEDURAL is charged "
+                "through the death ledger and the anaesthetic count rather than through this table, "
+                "which is where a once-paid risk belongs. Named so that a later session does not "
+                "re-find them as defects."),
+        },
+        "EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED": {
+            "columns": empty,
+            "the_reading": (
+                "RENAL, SEIZURE and CARDIAC carry no agent at all. CARDIAC is honest -- this line has "
+                "already stated that the only cardiac liability on its forward list is a co-loaded "
+                "inhibitor charged to an otherwise unloaded heart, so the empty column is a true zero. "
+                "SEIZURE IS NOT HONEST: the programme irradiates a brain that holds a mass, and the "
+                "column exists for exactly that, yet no field is charged on it. RENAL is a true zero "
+                "for the agents given. AND WHERE A COLUMN READS ZERO NO RATE-TO-SHARE MAPPING IS NEEDED "
+                "TO CONDEMN IT, BECAUSE ZERO IS THE SMALLEST CHARGE ANY ACCOUNTING CAN PRODUCE."),
+        },
+        "AGENTS_THE_PROGRAMME_GIVES_WITH_NO_COLUMN": (
+            "The operation and the implanted port are charged through the death ledger and the port's "
+            "own entry count rather than here, which is correct for a once-paid procedure. THE THREE "
+            "RADIATION FIELDS ARE IN THE TABLE ONLY UNDER LOCAL CNS TOLERANCE, which is why the eye was "
+            "charged nothing: the fields have ONE column and they irradiate MORE THAN ONE ORGAN. An "
+            "agent needs a column per organ it reaches, not one per agent."),
+        "AND_THE_REPAIR_HAD_NOT_REACHED_ANYTHING": (
+            "CHECKED ON MY OWN WORK, AND IT FAILED THE CHECK. the_eye_charged_against_the_fields_that_"
+            "irradiate_it was called by A TEST AND AN AXIS DECLARATION AND NOTHING ELSE -- the finding "
+            "and its own free repair were both on the record and neither reached the thing that chooses "
+            "the treatment. THE CONSUMER GUARD DID NOT CATCH IT because that guard reads the names the "
+            "REPORT cites, and a report posted in conversation is not a file it can read. SO A GUARD "
+            "THAT CHECKS CITED NAMES CANNOT CATCH AN UNCITED ORPHAN. Now called from current_position, "
+            "and the guard asserts the call site rather than the citation."),
+        "kept_out_of_the_in_hand_count": True,
+    }
