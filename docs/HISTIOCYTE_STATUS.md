@@ -9842,3 +9842,112 @@ enhancement requirement, and the tablets' brain exposure.
 Axes searched: agent class and mechanism, delivery and barrier state, pharmacokinetics (the half-life
 axis, new to this line), immune effector trafficking, and radiation. Languages: English, Japanese, Chinese
 and Korean; the Japanese, Chinese and Korean searches returned nothing that adds a rate on this axis.
+
+## AGENTS THAT ADD NO KILLING OF THEIR OWN (2027-01-01)
+
+Wes: "are you too focused on drugs, is there another angle altogether, an aiding agent of some sort."
+
+**THE CORRECTION THIS OPENS WITH, AND IT IS MINE.** I reported the 19-of-19 meningeal enhancement as a
+new find. It was already on this branch, in `disease.py`, `presentation.py`, `delivery_answer.py`,
+`deterministic_closure.py`, `availability_tiers.py`, `candidate_universe.py` and `core/full_ledger.py`. I
+searched the theorem layer and called it the branch. The substance survives in a narrower and sharper
+form, which is the real finding: **the branch has known the barrier leaks in every dog, and the core
+layer that computes every reported brain verdict prices brain reach as if it were intact.** Third
+instance of this exact defect here, after radiation's stale gating flag and the orphaned clear-then-hold
+design.
+
+**AND THE AIDING AGENTS ARE ALSO ALREADY HERE, AND ALSO ORPHANED.** `delivery_answer.py` holds the whole
+catalogue with measured numbers — multi-emitter ultrasound at 5.9x, a transporter block at 20x,
+intrathecal bolus, convection-enhanced delivery — and sits outside `core/` with one importer,
+`deterministic_closure.py`, also outside `core/`. So the answer to whether this line was too focused on
+drugs is that **it scored the aiding agents and then put them where no verdict could see them.**
+
+**THE THEOREM.** The field is linear in alpha, so an agent multiplying the tumour's effective sensitivity
+by f moves the brain-tissue threshold from 0.279 to 0.279/f, and the failure region [0.12, 0.279/f) is
+empty iff **f >= 2.325**. No sweep, no prior, one number. **The catch that decides the category:** the
+normal brain is in the same field, so an agent sensitising both forces the dose down by the same factor
+it raises the kill and only a *ratio* counts. An agent acting on the *delivery of a partner drug* faces
+no such cancellation, because the partner is not what limits the dose. That splits the category in two.
+
+| Aiding agent | Verdict | Charged in the ledger |
+|---|---|---|
+| Oxygenation | Refused: the residual is 3.87 logs and a hypoxic core needs 4.15; and the oxygen effect is already inside alpha | Nowhere |
+| Repair capacity | Refused on mechanism: targets constitutive in normal brain, ratio ~1 against 2.325 | Nowhere |
+| Field geometry | Real multiplier, escapes the ratio problem, empty here — a field cannot be shrunk around disease nobody can see | Per fraction and per anaesthetic |
+| Burden reduction | Not an aiding agent: removing cells is killing | The debulking, which is the entry condition |
+| **Barrier opening as an intervention** | **The real candidate; misses by 12% alone** | Partly — see below |
+| Driving a quiet deposit into cycle | Zero for the field (the kill is not mitosis-gated) but aimed at the arrest half of the senolytic pair | Nowhere |
+
+**THE REAL CANDIDATE.** The senolytic row closes iff the realised fraction reaches 0.33, so the multiplier
+must take the reach prior's top (0.05) over that line: it needs 6.60x and the measured figure is 5.9x. The
+device alone rescues **none** of the prior — it needs 1.12 times the most reach the prior allows. A twelve
+per cent miss is **thin** and is not a closure, and it is also not the two orders of magnitude the row
+carried this morning. Composed with the transporter block, which acts by a different mechanism and which
+the device does not replace, 5.9 x 20 = 118x meets the requirement over 0.737 of the prior; 330x would
+meet it over all of it. These are access multipliers on one quantity, not a product of enhancement ratios,
+and the ceiling that free drug in tissue cannot exceed free drug in plasma is applied throughout, so the
+stack saturates rather than running away.
+
+**THE NAMED CORNER, AND IT IS AN ORGAN RATHER THAN A NUMBER.** The stack that closes the row costs the
+organ the molecule already fails on. A transporter block is not brain-selective, and this molecule's
+ceiling organ is platelets, where the injury *is* the BCL-xL mechanism and so cannot be engineered away at
+that target. The aiding agent that supplies the missing access pays for it in the one place with no
+headroom. What that points at is a platelet-sparing molecule of the same mechanism, which needs no new
+access at all.
+
+**THE HARM GAP.** An implanted emitter was already refused here because an implant's complication rate is
+paid at implantation; the transcranial variant carries the same multiplier as a transferred figure and
+costs an anaesthetic episode per session, which this line charges. The transporter block is charged
+nowhere. And the missing duration term bites hardest exactly here: an aiding agent given only on the
+treatment days is charged at full dose by a budget with no duration in it, a 23.2-fold over-charge, so the
+category this question opens is the category that defect penalises most.
+
+**NO COUNT MOVES AND NO ROW CLOSES.** What moves is where the row fails. The repair owed is to make the
+core layer read the delivery layer, not to find another agent.
+
+### THE INTERSTITIAL EXCLUSION, RE-DERIVED WITH THE BARRIER AS A VARIABLE
+
+Relayed from the Spleen line as reasoning, and it pays more than it claimed. The exclusion it sent me back
+to is the widest one on this branch: every agent that works by subtracting a diffusible substrate, at
+interstitium, whatever its potency and whatever route delivers it — the starvation course, the port, and
+every future enzyme of that class at once.
+
+**The premise as written says something narrower than the exclusion rests on.** `C_i = C_fluid + R/PS`,
+with the note that the floor does not depend on the *delivered concentration*. True — and not the claim
+that `R/PS` is *fixed*. PS is the permeability–surface-area product of the barrier at that site, a
+property of the tissue rather than of the drug, so a premise about the drug was carrying a conclusion
+about the tissue.
+
+**And the branch was already holding the measurement.** Contrast enhancement *is* a measurement of PS:
+gadolinium appears on a scan only where the barrier passes it. So the 19-of-19 meningeal enhancement is
+not a qualitative note that the barrier leaks, it is a census of the very denominator the exclusion
+divides by. The measurement and the premise that contradicts it were in different files.
+
+**The part that inverts the usual barrier reasoning.** This mechanism never needed the enzyme to get in.
+It acts in plasma and in the fluid spaces; what the floor expresses is whether locally released substrate
+can get *out*, into a compartment the enzyme has already emptied. A raised PS helps on exactly the
+direction that matters, and the enzyme's own size, charge and efflux status are irrelevant to it — every
+property that sinks a small molecule here. That is why this is worth more than the senolytic's access
+question: the senolytic needs the barrier open for itself; this needs it open for a small amino acid going
+the other way.
+
+So the exclusion is **withdrawn as a proof and kept as a requirement**: the class is excluded iff
+PS_breached/PS_intact is below floor_intact/target, one measurable ratio, and the proof as it stood holds
+only at a ratio of one.
+
+**Both unfavourable halves stay attached.** A breach raises permeability far more for large solutes than
+for small ones, and the solute that has to move here is the substrate, a small amino acid — so the
+argument helps, and helps least where the mechanism needs it. And **R does not move with the barrier**:
+local release inside the deposit is set by the cells there and their neighbours, and this project already
+records that depleting enzymes get refilled by normal neighbours, weakest in brain. Raising PS lowers the
+floor and does nothing to resupply, so the failure region is now about R alone — the same residual the
+fluid row already carries.
+
+**No count moves.** What moves is that brain tissue's forward half is no longer a single candidate. Three
+coverings with three different failure modes — radiation on the radiosensitivity, the senolytic on its own
+exposure, the subtracting class on resupply — is what this site has been short of, and none of them is a
+closure yet.
+
+**The defect class it names is worth more than the result.** A definition written into a premise reads
+like a finding once it is a few propositions deep, and no guard catches it because there is nothing to
+disagree with. The repair that worked: stop searching the concept and search its measurable proxy.

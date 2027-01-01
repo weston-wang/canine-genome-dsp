@@ -93,6 +93,8 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.what_each_paper_behind_the_outcome_graded_agent_is_consumed_for": "TOXICITY",
     "the_verdicts_as_theorems.the_persistence_requirement_corrected_and_what_reads_the_forward_list": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.what_the_persistence_route_requires_is_a_half_life_not_a_potency": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.the_agents_that_add_no_killing_of_their_own": "RADIOSENSITIVITY",
+    "the_verdicts_as_theorems.the_interstitial_floor_re_derived_with_the_barrier_as_a_variable": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.is_there_a_measured_hypoxic_fraction_for_this_tumour": "RADIOSENSITIVITY",
     "the_verdicts_as_theorems.the_replicating_candidates_refused_and_why": "RESIDUAL_BURDEN",

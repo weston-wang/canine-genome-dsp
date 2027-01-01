@@ -99,8 +99,42 @@ def _the_two_axes_missed_entirely() -> dict:
     papers = thm.what_each_paper_behind_the_outcome_graded_agent_is_consumed_for()
     corr = thm.the_persistence_requirement_corrected_and_what_reads_the_forward_list()
     halflife = thm.what_the_persistence_route_requires_is_a_half_life_not_a_potency()
+    aiding = thm.the_agents_that_add_no_killing_of_their_own()
+    istl = thm.the_interstitial_floor_re_derived_with_the_barrier_as_a_variable()
     state = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
     return {
+        "the_interstitial_exclusion_rested_on_the_barrier_being_intact":
+            istl["THE_PREMISE_AS_WRITTEN_AND_WHAT_IT_ACTUALLY_SAYS"],
+        "contrast_enhancement_is_a_measurement_of_the_denominator_it_divides_by":
+            istl["*** AND THE BRANCH WAS ALREADY HOLDING THE MEASUREMENT ***"],
+        "why_this_mechanism_never_needed_the_enzyme_to_get_in":
+            istl["*** THE PART THAT INVERTS THE USUAL BARRIER REASONING ***"],
+        "the_interstitial_exclusion_restated_as_a_requirement":
+            istl["the_exclusion_re_stated_as_an_inequality_rather_than_a_proof"],
+        "which_way_the_size_argument_runs_for_the_substrate":
+            istl["THE_DIRECTION_THE_SIZE_ARGUMENT_RUNS"],
+        "the_interstitial_corner_is_now_resupply_alone":
+            istl["*** THE NAMED CORNER, UNCHANGED IN KIND AND NOW THE ONLY ONE ***"],
+        "what_the_interstitial_re_derivation_does_to_the_count":
+            istl["WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_COUNT"],
+        "a_definition_written_into_a_premise_reads_like_a_finding":
+            istl["THE_DEFECT_CLASS_IT_NAMES_AND_IT_IS_WORTH_MORE_THAN_THE_RESULT"],
+        "correction_the_enhancement_finding_was_already_on_the_branch":
+            aiding["*** THE CORRECTION THIS OPENS WITH, AND IT IS MINE ***"],
+        "the_aiding_agents_were_scored_and_then_orphaned":
+            aiding["THE_AIDING_AGENTS_ARE_ALSO_ALREADY_HERE_AND_ALSO_ORPHANED"],
+        "what_an_agent_multiplying_the_field_has_to_reach":
+            aiding["THE_THEOREM_FOR_ANYTHING_THAT_MULTIPLIES_THE_FIELD"],
+        "why_a_field_multiplier_is_really_a_ratio":
+            aiding["THE_CATCH_THAT_DECIDES_THE_WHOLE_CATEGORY"],
+        "oxygenation_as_an_aiding_agent": aiding["oxygenation"],
+        "repair_capacity_as_an_aiding_agent": aiding["repair_capacity"],
+        "field_geometry_as_an_aiding_agent": aiding["field_geometry"],
+        "burden_reduction_is_not_an_aiding_agent": aiding["burden_or_geometry_of_the_tumour"],
+        "barrier_opening_as_an_aiding_agent":
+            aiding["barrier_permeability_as_an_intervention_rather_than_an_accident"],
+        "driving_a_quiet_deposit_into_cycle": aiding["driving_a_quiet_deposit_into_cycle"],
+        "what_the_aiding_agent_sweep_changes": aiding["WHAT_THIS_CHANGES_AND_WHAT_IT_DOES_NOT"],
         "the_persistence_route_asks_for_a_half_life_not_a_potency":
             halflife["THE_PREMISE_NOBODY_WROTE_DOWN"],
         "the_persistence_theorem": halflife["the_theorem"],

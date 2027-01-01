@@ -1472,3 +1472,140 @@ def test_the_second_closer_is_claimed_to_fail_for_a_reason_unrelated_to_the_radi
     assert "nothing to do with alpha" in why
     assert "RESIDUAL'S BARRIER IS INTACT" in why
     assert "only one of them moves" in out["WHAT_IT_DOES_NOT_FIX"]
+
+
+def test_a_field_multiplier_empties_the_failure_region_at_the_ratio_of_the_two_ends():
+    """The aiding-agent theorem's force is that it needs no sweep: the factor that empties the
+    region is the threshold over the bottom of the admissible interval, exactly. Asserted as that
+    relation rather than as 2.325, so a revision of either end has to move it."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    rows = thm.the_radiation_rows_as_theorems()
+    out = thm.the_agents_that_add_no_killing_of_their_own()
+    alpha_lo = thm.ADMISSIBLE_ALPHA_PER_GY[0]
+    threshold = thm._whole_burden_logs() / thm._logs_per_unit_alpha(
+        thm.rd.COURSE_OF_RECORD)
+    assert f"{threshold / alpha_lo:.3f}" in out["THE_THEOREM_FOR_ANYTHING_THAT_MULTIPLIES_THE_FIELD"]
+    assert threshold > alpha_lo, "there must be a failure region for a multiplier to empty"
+    assert rows, "the radiation rows must still compute, since the theorem is read off them"
+
+
+def test_the_field_multiplier_is_stated_as_a_ratio_because_the_brain_is_in_the_same_field():
+    """The catch that decides the category. A later session that drops it would credit a sensitiser
+    at its own factor, which is the error this assertion exists to stop."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    catch = thm.the_agents_that_add_no_killing_of_their_own()["THE_CATCH_THAT_DECIDES_THE_WHOLE_CATEGORY"]
+    assert "NORMAL BRAIN IS IN THE SAME FIELD" in catch
+    assert "ONLY A RATIO COUNTS" in catch
+
+
+def test_the_occult_residual_is_below_the_size_at_which_a_hypoxic_core_can_form():
+    """Why oxygen is refused for the row that would need it: geometry, not potency. Asserted as the
+    inequality between the diffusion-limited size and the residual, and flagged as thin, since the
+    margin is a factor of two rather than orders of magnitude."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    threshold = thm._hypoxic_core_threshold_logs()
+    assert thm.WORST_CASE_FIELD_RESIDUAL_LOGS < threshold, (
+        "the residual must be below the hypoxic-core size for this refusal to hold")
+    assert threshold - thm.WORST_CASE_FIELD_RESIDUAL_LOGS < 1.0, (
+        "and the margin must be reported as thin, not comfortable")
+    assert thm._whole_burden_logs() > threshold, (
+        "while the whole burden is above it, which is why oxygen bears on the burden and not the "
+        "residual")
+    oxygen = thm.the_agents_that_add_no_killing_of_their_own()["oxygenation"]
+    assert "THIN_NOT_COMFORTABLE" in oxygen
+    assert "double-count" in oxygen["why"]
+
+
+def test_the_barrier_device_alone_rescues_none_of_the_reach_prior_and_the_stack_rescues_some():
+    """The whole point of the aiding agent: it is checkable both ways. The measured multiplier must
+    fail over the entire prior, and the composed pair must not, so neither an optimistic nor a
+    dismissive reading survives."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    alone = thm._share_of_the_reach_prior_rescued(thm.ULTRASOUND_ACCESS_MULTIPLIER)
+    stacked = thm._share_of_the_reach_prior_rescued(
+        thm.ULTRASOUND_ACCESS_MULTIPLIER * thm.EFFLUX_BLOCK_MULTIPLIER)
+    assert alone == 0.0, "the measured device alone must rescue none of the prior"
+    assert 0.0 < stacked < 1.0, "and the stack must rescue some of it without closing it outright"
+    need = thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    top = thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]
+    assert need / top > thm.ULTRASOUND_ACCESS_MULTIPLIER, (
+        "the miss must be expressed as the multiplier falling short of the prior's top")
+    assert (need / top) / thm.ULTRASOUND_ACCESS_MULTIPLIER < 1.25, "and it must still be thin"
+
+
+def test_the_access_stack_saturates_rather_than_exceeding_free_plasma():
+    """The ceiling that needs no measurement, and the error the spleen line had to withdraw. The
+    share must never exceed one however large the multiplier, which is what distinguishes composing
+    access multipliers from multiplying enhancement ratios."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    assert thm._share_of_the_reach_prior_rescued(1e6) == 1.0
+    assert thm._share_of_the_reach_prior_rescued(1e12) == 1.0
+    text = thm.the_agents_that_add_no_killing_of_their_own()[
+        "barrier_permeability_as_an_intervention_rather_than_an_accident"]["stacked_with_the_transporter_block"]
+    assert "NOT A\nPRODUCT OF ENHANCEMENT RATIOS" in text or "NOT A PRODUCT OF ENHANCEMENT RATIOS" in text
+
+
+def test_the_aiding_agent_corner_is_an_organ_and_the_harm_gap_is_named():
+    """The corner must stay an organ rather than drifting back to a number, and every category must
+    say whether the ledger charges it -- which is what the question asked for."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_agents_that_add_no_killing_of_their_own()
+    barrier = out["barrier_permeability_as_an_intervention_rather_than_an_accident"]
+    corner = barrier["*** THE NAMED CORNER, AND IT IS AN ORGAN RATHER THAN A NUMBER ***"]
+    assert "PLATELETS" in corner
+    assert "cannot be engineered away" in corner
+    for key, value in out.items():
+        if isinstance(value, dict):
+            assert "charged_in_the_ledger" in value, f"{key} must say whether the ledger charges it"
+    assert "23.2-fold" in barrier["charged_in_the_ledger"], (
+        "the missing duration term must be named where it bites hardest")
+
+
+def test_no_count_moves_on_the_aiding_agent_sweep():
+    """Guard against the most likely misreading: a category sweep that moves where a row fails is
+    not a closure, and every figure in it was already on the branch."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_agents_that_add_no_killing_of_their_own()["WHAT_THIS_CHANGES_AND_WHAT_IT_DOES_NOT"]
+    assert "NO COUNT MOVES AND NO ROW CLOSES" in out
+    assert "already on the branch" in out
+
+
+def test_the_interstitial_exclusion_is_kept_as_a_requirement_and_not_as_a_proof():
+    """The widest exclusion on this branch. The guard asserts the REASON it was withdrawn as a
+    proof -- that PS is a property of the tissue and the premise was about the drug -- so a later
+    session cannot quietly restore it, and cannot quote it as a closure either."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_interstitial_floor_re_derived_with_the_barrier_as_a_variable()
+    premise = out["THE_PREMISE_AS_WRITTEN_AND_WHAT_IT_ACTUALLY_SAYS"]
+    assert "DOES NOT DEPEND ON THE DELIVERED" in premise
+    assert "is FIXED" in premise, "the two readings must both be stated, since only one is true"
+    restated = out["the_exclusion_re_stated_as_an_inequality_rather_than_a_proof"]
+    assert "WITHDRAWN AS A PROOF" in restated and "KEPT AS A REQUIREMENT" in restated
+    # And the original exclusion must still be on record, not deleted.
+    old = thm.what_closes_interstitium_without_radiation()
+    assert "whatever its potency" in old["what_is_excluded_and_why_it_is_mechanism_not_absence"]
+
+
+def test_the_subtracting_mechanism_is_recorded_as_not_needing_to_cross_the_barrier():
+    """The part that inverts the usual reasoning, and the reason this is worth more than the
+    senolytic's access question. If a later session makes the enzyme's own access load-bearing
+    again, this breaks."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_interstitial_floor_re_derived_with_the_barrier_as_a_variable()
+    inverted = out["*** THE PART THAT INVERTS THE USUAL BARRIER REASONING ***"]
+    assert "NEVER NEEDED THE ENZYME TO GET IN" in inverted
+    assert "get OUT" in inverted
+    assert "IRRELEVANT" in inverted
+
+
+def test_the_interstitial_corner_is_resupply_and_the_size_argument_is_reported_against_itself():
+    """Both unfavourable halves have to stay attached: resupply does not move with the barrier, and
+    the size argument helps least exactly where the mechanism needs it."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_interstitial_floor_re_derived_with_the_barrier_as_a_variable()
+    corner = out["*** THE NAMED CORNER, UNCHANGED IN KIND AND NOW THE ONLY ONE ***"]
+    assert "R DOES NOT MOVE WITH THE BARRIER" in corner
+    assert "resupply" in corner
+    direction = out["THE_DIRECTION_THE_SIZE_ARGUMENT_RUNS"]
+    assert "helps least where the mechanism needs it" in direction
+    assert "NO COUNT MOVES" in out["WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_COUNT"]

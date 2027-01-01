@@ -4154,3 +4154,265 @@ def was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in() -> dict
             "requirement, and the tablets' brain exposure. None is reversed here and each is owed the "
             "same question."),
     }
+
+
+# ------------------------------------------------- agents that add no killing of their own
+
+#: The measured access multiplier for multi-emitter ultrasound, already on this branch in
+#: delivery_answer.Option("implanted multi-emitter ultrasound"): a 5.9-fold rise in absolute brain
+#: carboplatin concentration across 90 per-protocol sonications in 33 patients, with canine
+#: transcranial feasibility measured separately (barrier opened in 10 of 10 aged beagles).
+ULTRASOUND_ACCESS_MULTIPLIER = 5.9
+#: The transporter-block multiplier, also already on this branch: mouse, cobimetinib, brain:plasma
+#: 0.3 wild type against 6.0 co-dosed with a P-gp/BCRP inhibitor. A class transfer, labelled.
+EFFLUX_BLOCK_MULTIPLIER = 20.0
+#: Radius at which oxygen stops diffusing from a capillary, and the cell count a sphere of that
+#: radius holds at a packing density of 1e9 cells per cm3.
+OXYGEN_DIFFUSION_LIMIT_CM = 0.015
+
+
+def _hypoxic_core_threshold_logs() -> float:
+    """A deposit cannot carry a hypoxic centre until it is bigger than oxygen's diffusion distance."""
+    volume = 4.0 / 3.0 * math.pi * OXYGEN_DIFFUSION_LIMIT_CM ** 3
+    return math.log10(volume * 1e9)
+
+
+def _share_of_the_reach_prior_rescued(multiplier: float) -> float:
+    """Share of a log-uniform reach prior that meets the row's requirement once multiplied, with the
+    ceiling that free drug in tissue cannot exceed free drug in plasma applied throughout."""
+    need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    lo, hi = UNBOUND_BRAIN_TO_PLASMA_PRIOR
+    threshold = need / multiplier
+    if threshold <= lo:
+        return 1.0
+    if threshold >= hi:
+        return 0.0
+    return math.log(hi / threshold) / math.log(hi / lo)
+
+
+def the_agents_that_add_no_killing_of_their_own() -> dict:
+    """Asked because every search on this row had been a search for a better DRUG.
+
+    An aiding agent contributes no kill, so it is bounded by neither the coverage cap nor any
+    requirement written as a rate. What it does instead is multiply what another modality achieves,
+    or change the state the target is in -- and the two have DIFFERENT arithmetic, which is the
+    thing worth having: a multiplier on the field enters a LINEAR expression, so its requirement is
+    a single number with no sweep in it at all.
+    """
+    alpha_lo, alpha_hi = ADMISSIBLE_ALPHA_PER_GY
+    brain_threshold = (_whole_burden_logs()) / _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    f_to_empty = brain_threshold / alpha_lo
+    need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    hypoxia_logs = _hypoxic_core_threshold_logs()
+    return {
+        "*** THE CORRECTION THIS OPENS WITH, AND IT IS MINE ***": (
+            "I REPORTED THE 19-OF-19 MENINGEAL ENHANCEMENT AS A NEW FIND. IT WAS ALREADY ON THIS "
+            "BRANCH, in disease.py, presentation.py, delivery_answer.py, deterministic_closure.py, "
+            "availability_tiers.py, candidate_universe.py and core/full_ledger.py. I searched the "
+            "theorem layer and called the branch. THE SUBSTANCE SURVIVES IN A NARROWER AND SHARPER "
+            "FORM, which is the real finding: the branch has known the barrier leaks in every dog "
+            "for some time, AND THE CORE LAYER THAT COMPUTES EVERY REPORTED BRAIN VERDICT PRICES "
+            "BRAIN REACH AS IF IT WERE INTACT. Two layers, contradicting, and which one is read "
+            "decides -- the third instance of this exact defect on this branch, after radiation's "
+            "stale gating flag and the orphaned clear-then-hold design."),
+        "THE_AIDING_AGENTS_ARE_ALSO_ALREADY_HERE_AND_ALSO_ORPHANED": (
+            "delivery_answer.py holds a whole catalogue of them with measured numbers -- "
+            f"multi-emitter ultrasound at {ULTRASOUND_ACCESS_MULTIPLIER}x, a transporter block at "
+            f"{EFFLUX_BLOCK_MULTIPLIER}x, intrathecal bolus, convection-enhanced delivery -- and IT "
+            "SITS OUTSIDE core/ WITH ONE IMPORTER, deterministic_closure.py, ALSO OUTSIDE core/. No "
+            "core module reads it. So the answer to whether this line was too focused on drugs is "
+            "that IT SCORED THE AIDING AGENTS AND THEN PUT THEM WHERE NO VERDICT COULD SEE THEM."),
+        "THE_THEOREM_FOR_ANYTHING_THAT_MULTIPLIES_THE_FIELD": (
+            f"The field is linear in alpha, so an agent multiplying the tumour's effective "
+            f"sensitivity by f moves the brain-tissue threshold from {brain_threshold:.3f} to "
+            f"{brain_threshold:.3f}/f, and the failure region [{alpha_lo}, {brain_threshold:.3f}/f) "
+            f"IS EMPTY IFF f >= {f_to_empty:.3f}. NO SWEEP, NO PRIOR, ONE NUMBER -- and it is the "
+            "form to look for first, because it cannot be overturned by a revision of alpha."),
+        "THE_CATCH_THAT_DECIDES_THE_WHOLE_CATEGORY": (
+            "THE NORMAL BRAIN IS IN THE SAME FIELD. An agent that sensitises tumour and brain alike "
+            "forces the dose down by the same factor it raises the kill, so ONLY A RATIO COUNTS, and "
+            f"the requirement is a ratio of {f_to_empty:.2f} rather than a factor. That is what "
+            "separates the two halves of this category: an agent acting on DELIVERY of a partner "
+            "drug faces no such cancellation, because the partner is not what limits the dose."),
+        "oxygenation": {
+            "verdict": "REFUSED, AND FOR THE ONE ROW THAT NEEDS IT ON A REASON OF ITS OWN",
+            "why": (
+                f"A deposit cannot carry a hypoxic centre until it exceeds oxygen's diffusion "
+                f"distance from a capillary: a sphere of radius {OXYGEN_DIFFUSION_LIMIT_CM * 1e4:.0f} "
+                f"micrometres holds {hypoxia_logs:.2f} logs of cells. The field's worst-case residual "
+                f"is {WORST_CASE_FIELD_RESIDUAL_LOGS:.2f} logs, BELOW that, so the thing the row turns "
+                "on is too small to be hypoxic. And the oxygen effect is already inside alpha, which "
+                "was derived from tumours that had whatever oxygen state they had -- applying an "
+                "enhancement ratio on top is the double-count this line already recorded."),
+            "THIN_NOT_COMFORTABLE": (
+                f"The margin is {10 ** (hypoxia_logs - WORST_CASE_FIELD_RESIDUAL_LOGS):.1f}-fold in "
+                "cell number, which is a factor of two and not orders of magnitude. And the WHOLE "
+                f"burden ({_whole_burden_logs():.2f} logs) is far ABOVE the threshold, so oxygen bears "
+                "on the burden the field starts with and not on what it leaves. Read as comfortable "
+                "this is wrong."),
+            "charged_in_the_ledger": "No oxygen-modifying agent is in the harm ledger at all.",
+        },
+        "repair_capacity": {
+            "verdict": "REFUSED ON MECHANISM, RE-DERIVED HERE RATHER THAN TRANSFERRED",
+            "why": (
+                "The repair targets an inhibitor would block are CONSTITUTIVE IN NORMAL BRAIN, so the "
+                "agent sensitises the tissue that sets the dose ceiling as much as the tumour and the "
+                f"ratio is about one, against the {f_to_empty:.2f} the row needs. The spleen line "
+                "proved the same independently, so this is a property of the MECHANISM and not of "
+                "either site; its figures are not borrowed, only its structure."),
+            "charged_in_the_ledger": "No repair inhibitor is in the harm ledger.",
+        },
+        "field_geometry": {
+            "verdict": "EMPTY FOR THIS ROW BY DEFINITION, AND THAT IS WORTH STATING",
+            "why": (
+                "A smaller field spares normal brain and so permits a higher dose inside the same "
+                "late-injury budget, which is a genuine multiplier that escapes the ratio problem "
+                "entirely. BUT THE TARGET HERE IS DISEASE NOBODY CAN SEE: a field cannot be shrunk "
+                "around an occult deposit, so the one row that needs this is the one row where it "
+                "cannot be applied. It remains the right answer for the visible mass."),
+            "charged_in_the_ledger": "Radiation harm is charged per fraction and per anaesthetic.",
+        },
+        "burden_or_geometry_of_the_tumour": {
+            "verdict": "NOT AN AIDING AGENT AT ALL",
+            "why": (
+                f"Lowering the threshold to {alpha_lo} by burden alone needs the burden down to "
+                f"{alpha_lo * _logs_per_unit_alpha(rd.COURSE_OF_RECORD):.2f} logs, i.e. "
+                f"{WORST_CASE_FIELD_RESIDUAL_LOGS:.2f} logs removed. REMOVING CELLS IS KILLING, so "
+                "anything doing it is scored as a kill and is bounded by every rule that bounds one. "
+                "The category closes itself."),
+            "charged_in_the_ledger": "The debulking operation is charged; it is the entry condition.",
+        },
+        "barrier_permeability_as_an_intervention_rather_than_an_accident": {
+            "verdict": "THE REAL CANDIDATE, AND IT MISSES BY TWELVE PER CENT ALONE",
+            "why": (
+                f"This is the deliberate version of the leak the 19-of-19 series observed. It adds no "
+                f"kill, so no rate bounds it; it multiplies a partner's access. The senolytic row "
+                f"closes iff the realised fraction reaches {need:.2f}, so the multiplier must take "
+                f"the reach prior's top ({UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]}) over that line: it needs "
+                f"{need / UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]:.2f}x and the measured figure is "
+                f"{ULTRASOUND_ACCESS_MULTIPLIER}x. THE DEVICE ALONE RESCUES NOTHING -- it requires a "
+                f"reach of {need / ULTRASOUND_ACCESS_MULTIPLIER:.4f} against a prior topping out at "
+                f"{UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]}, so it needs "
+                f"{(need / ULTRASOUND_ACCESS_MULTIPLIER) / UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]:.2f} times "
+                "the most reach the prior allows. A TWELVE PER CENT MISS IS THIN AND IS NOT A CLOSURE, and it is also "
+                "not the two orders of magnitude the row carried this morning."),
+            "stacked_with_the_transporter_block": (
+                f"The device does not defeat efflux and the senolytic is an efflux substrate, so the "
+                f"two act by different mechanisms and compose: "
+                f"{ULTRASOUND_ACCESS_MULTIPLIER} x {EFFLUX_BLOCK_MULTIPLIER} = "
+                f"{ULTRASOUND_ACCESS_MULTIPLIER * EFFLUX_BLOCK_MULTIPLIER:.0f}x, which meets the "
+                f"requirement over {_share_of_the_reach_prior_rescued(ULTRASOUND_ACCESS_MULTIPLIER * EFFLUX_BLOCK_MULTIPLIER):.3f} "
+                f"of the reach prior, and a multiplier of {need / UNBOUND_BRAIN_TO_PLASMA_PRIOR[0]:.0f}x "
+                "would meet it over all of it. THESE ARE ACCESS MULTIPLIERS ON ONE QUANTITY AND NOT A "
+                "PRODUCT OF ENHANCEMENT RATIOS, which is the error the spleen line had to withdraw; "
+                "the ceiling that free drug in tissue cannot exceed free drug in plasma is applied "
+                "throughout, so the stack saturates rather than running away."),
+            "*** THE NAMED CORNER, AND IT IS AN ORGAN RATHER THAN A NUMBER ***": (
+                "THE STACK THAT CLOSES THE ROW COSTS THE ORGAN THE MOLECULE ALREADY FAILS ON. A "
+                "transporter block is not brain-selective, so it raises exposure everywhere, and "
+                "this molecule's ceiling organ is PLATELETS -- where the injury IS the BCL-xL "
+                "mechanism and therefore cannot be engineered away at that target. So the aiding "
+                "agent that supplies the missing access pays for it in the one place that has no "
+                "headroom. THAT IS THE CORNER: not that the access cannot be had, but that having it "
+                "this way costs more than it buys. What it points at is a platelet-sparing molecule "
+                "of the same mechanism, which needs no new access at all."),
+            "charged_in_the_ledger": (
+                "PARTLY, AND THE GAP MATTERS. An IMPLANTED emitter was already refused on this line "
+                "because an implant's complication rate is paid at implantation; the transcranial "
+                "variant carries the same multiplier as a TRANSFERRED figure and costs an anaesthetic "
+                "episode per session, which this line does charge through its anaesthetic count. The "
+                "transporter block is charged nowhere. AND THE DURATION TERM BITES HERE: an aiding "
+                "agent given only on the treatment days is charged at full dose by a budget with no "
+                "duration in it, a 23.2-fold over-charge, so the category this question opens is "
+                "EXACTLY the category that missing term penalises hardest."),
+        },
+        "driving_a_quiet_deposit_into_cycle": {
+            "verdict": "BUYS RADIATION NOTHING AND REPAIRS THE OTHER HALF OF THE SENOLYTIC PAIR",
+            "why": (
+                "This branch settled that the linear-quadratic kill is double-strand breakage and "
+                "does not wait for mitosis, so for the field this agent is worth zero -- which is the "
+                "answer, not a gap. BUT THE SENOLYTIC PAIR IS ARREST THEN KILL, AND THE ARREST IS THE "
+                "MICROTUBULE TABLETS, WHICH DO REQUIRE MITOSIS against a deposit recorded as largely "
+                "out of cycle. An agent that adds no kill and puts a quiet deposit into cycle is "
+                "aimed at precisely the half that the barrier finding above does not touch. Both "
+                "halves of that pair now have a named aiding agent and neither has a rate."),
+            "charged_in_the_ledger": "Nothing of this kind is in the ledger; no rate is catalogued.",
+        },
+        "WHAT_THIS_CHANGES_AND_WHAT_IT_DOES_NOT": (
+            "NO COUNT MOVES AND NO ROW CLOSES. What moves is where the row fails: it was failing on "
+            "an access shortfall of two orders of magnitude, and it now fails by twelve per cent on "
+            "the measured device alone and on an ORGAN rather than an access when the stack is "
+            "allowed. Every figure here was already on the branch; none of it was in core, and the "
+            "repair owed is to make the core layer read the delivery layer rather than to find "
+            "another agent."),
+    }
+
+
+def the_interstitial_floor_re_derived_with_the_barrier_as_a_variable() -> dict:
+    """Relayed from the spleen line as REASONING, and it pays more than it claimed.
+
+    The exclusion it sent me back to is the widest one on this branch: every agent that works by
+    subtracting a diffusible substrate, at interstitium, whatever its potency and whatever route
+    delivers it -- the starvation course, the port, and every future enzyme of that class at once.
+    """
+    return {
+        "THE_PREMISE_AS_WRITTEN_AND_WHAT_IT_ACTUALLY_SAYS": (
+            "C_i = C_fluid + R/PS, with the note that the floor R/PS DOES NOT DEPEND ON THE DELIVERED "
+            "CONCENTRATION. That is true, and it is not the claim the exclusion rests on, which is "
+            "that R/PS is FIXED. PS is the permeability-surface-area product OF THE BARRIER AT THAT "
+            "SITE -- a property of the tissue, not of the drug -- so a premise about the drug was "
+            "carrying a conclusion about the tissue."),
+        "*** AND THE BRANCH WAS ALREADY HOLDING THE MEASUREMENT ***": (
+            "CONTRAST ENHANCEMENT IS A MEASUREMENT OF PS. Gadolinium appears on a scan only where the "
+            "barrier passes it, and the transfer constant read from enhancement IS a "
+            "permeability-surface-area product for that tracer. So the 19-of-19 meningeal "
+            "enhancement this branch has held for some time is not a qualitative note that the "
+            "barrier leaks: IT IS A CENSUS OF THE VERY DENOMINATOR THE EXCLUSION DIVIDES BY. The "
+            "measurement and the premise that contradicts it were in different files."),
+        "*** THE PART THAT INVERTS THE USUAL BARRIER REASONING ***": (
+            "THIS MECHANISM NEVER NEEDED THE ENZYME TO GET IN. It acts in plasma and in the fluid "
+            "spaces; what the floor expresses is whether locally released substrate can get OUT, into "
+            "a compartment the enzyme has already emptied. So a raised PS helps on exactly the "
+            "direction that matters, AND THE ENZYME'S OWN SIZE, CHARGE AND EFFLUX STATUS ARE "
+            "IRRELEVANT TO IT -- every property that sinks a small molecule at this site. That is why "
+            "this is worth more than the senolytic's access question: the senolytic needs the barrier "
+            "open for ITSELF, and this needs it open for a small amino acid going the other way."),
+        "the_exclusion_re_stated_as_an_inequality_rather_than_a_proof": (
+            "The floor falls in exact inverse proportion to PS, so the class is excluded IFF "
+            "PS_breached / PS_intact is below floor_intact / target. ONE MEASURABLE RATIO, and the "
+            "proof as it stood holds only at the ratio of one. THE EXCLUSION IS WITHDRAWN AS A PROOF "
+            "AND KEPT AS A REQUIREMENT."),
+        "THE_DIRECTION_THE_SIZE_ARGUMENT_RUNS": (
+            "FAVOURABLY, AND SAY SO BECAUSE IT IS UNUSUAL. A breach raises permeability far more for "
+            "LARGE solutes than for small ones, since small solutes already cross an intact barrier "
+            "and have least to gain. Here the solute that has to move is the SUBSTRATE, a small amino "
+            "acid, so the gain on the direction that matters is the SMALLER of the two. The argument "
+            "helps and it helps least where the mechanism needs it, and that is the honest reading."),
+        "*** THE NAMED CORNER, UNCHANGED IN KIND AND NOW THE ONLY ONE ***": (
+            "R DOES NOT MOVE WITH THE BARRIER. Local release of the substrate inside the deposit is "
+            "set by the cells there and by their neighbours, and this project has already recorded "
+            "that depleting enzymes get refilled by normal neighbours, weakest in brain. So raising "
+            "PS lowers the floor and does NOTHING to resupply, and the row fails exactly where local "
+            "release exceeds what the raised PS can clear. THE FAILURE REGION IS NOW ABOUT R ALONE, "
+            "which is the same residual the fluid row already carries -- whether complete depletion "
+            "can be MAINTAINED against resupply. One open quantity instead of a closed mechanism."),
+        "WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_COUNT": (
+            "NO COUNT MOVES. What moves is that brain tissue's forward half is no longer a single "
+            "candidate: the arrest-then-senolytic pair was the ONLY forward agent that could act at "
+            "interstitium, because the floor argument had removed the whole subtracting class. That "
+            "class is back, as a requirement rather than a closure, and it fails for a reason "
+            "(resupply) unrelated to the reason the senolytic fails (its own exposure) and unrelated "
+            "to the radiosensitivity. THREE COVERINGS WITH THREE DIFFERENT FAILURE MODES IS WHAT THIS "
+            "SITE HAS BEEN SHORT OF, and none of them is a closure yet."),
+        "what_i_am_not_taking_from_the_other_line": (
+            "Its enhancement census is its own tumour's and does not transfer, and its "
+            "size-independent argument rests on that being a malignancy of endothelial cells, which "
+            "this is not. WHAT TRANSFERRED IS THE QUESTION ONLY: for each refusal on an intracranial "
+            "row, was the barrier state load-bearing, and which state was it derived in."),
+        "THE_DEFECT_CLASS_IT_NAMES_AND_IT_IS_WORTH_MORE_THAN_THE_RESULT": (
+            "A DEFINITION WRITTEN INTO A PREMISE READS LIKE A FINDING once it is a few propositions "
+            "deep, and no guard catches it because there is nothing to disagree with. The repair is "
+            "the one that worked on the other line: stop searching the concept and search its "
+            "MEASURABLE PROXY. 'Is the deposit behind an intact barrier' returns nothing for weeks; "
+            "'does this tumour enhance' returns a complete census in one paper."),
+    }
