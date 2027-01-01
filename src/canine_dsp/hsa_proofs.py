@@ -5125,3 +5125,298 @@ def p52_the_body_window(n_mc: int = 200_000, seed: int = 85) -> dict:
             "sources": COURSE_REPORTS_STOP_AT_WEEKS,
         },
     }
+
+
+# =============================================================================================
+# P53-P55. SCORING THE SHELF P49 REOPENED (2027-01-01)
+#
+# A reopened shelf is not a verdict. P53 splits it by what each class's requirement actually IS,
+# because applying the sensitiser threshold to a dose-delivering agent is the defect P35 was caught
+# by -- grading a new mechanism against an old mechanism's premise. P54 derives the gut and mouth
+# charge at a REDUCED dose from the measured full-dose rate. P55 names the two unknowns whose joint
+# worst corner closes nothing and asks whether any real molecule occupies it.
+# =============================================================================================
+
+# Kp,uu in NORMAL brain bounded from a MEASURED efflux factor plus one physical ceiling. Removing
+# the pumps raised the UNBOUND brain-to-plasma ratio by the factor shown, and no barrier-limited
+# agent's unbound brain concentration can exceed unbound plasma, so Kp,uu(wild type) =
+# Kp,uu(no efflux) / factor <= 1 / factor. No number is invented and no absolute Kp,uu is needed.
+EFFLUX_BOUNDED_KPUU = {
+    "olaparib": {
+        "factor": 8.1,
+        "measured": "brain-to-plasma UNBOUND concentration ratio, Abcb1a/1b;Abcg2 double knockout "
+                    "against wild type, systemic exposure unchanged between strains; Abcg2 alone "
+                    "changed nothing. Song 2022, PMID 35341895, DOI 10.1016/j.ejps.2022.106177.",
+        "READ": "ABSTRACT ONLY -- no PMC record. May not carry a closure on this project.",
+    },
+    "veliparib": {
+        "factor": 5.0,
+        "measured": "Abcb1/Abcg2-mediated efflux at the blood-brain barrier causes a 5-fold "
+                    "reduction of brain penetration (p < 0.0001), FULLY REVERSIBLE BY ELACRIDAR, "
+                    "in orthotopic and spontaneous glioblastoma models. Lin 2014, PMID 24647572, "
+                    "DOI 10.1158/1078-0432.CCR-14-0084.",
+        "READ": "ABSTRACT ONLY -- no PMC record. May not carry a closure on this project.",
+        "note": "the abstract says 'brain penetration', not explicitly unbound, so this factor is "
+                "the weaker of the two in KIND as well as in size.",
+    },
+    "the_transfer_and_its_direction": "both are MOUSE. Canine P-gp is present at the barrier but "
+                                      "substrate status is not identical across species -- this "
+                                      "line has already had to take that seriously once, for "
+                                      "verdinexor. IF CANINE EFFLUX IS WEAKER the agent enters "
+                                      "normal brain more freely, Kp,uu RISES and the requirement "
+                                      "TIGHTENS. That is the unfavourable direction and it is the "
+                                      "one named, per rule 15.",
+    "what_the_bound_rests_on": "Kp,uu without efflux <= 1. That is the project's own "
+                              "physical-impossibility criterion (a tissue unbound concentration "
+                              "above unbound plasma), so the bound needs no further evidence.",
+}
+
+
+def p53_which_class_the_requirement_governs(n_mc: int = 200_000, seed: int = 87) -> dict:
+    """The shelf splits in two and only one half is governed by the Kp,uu threshold."""
+    p50 = p50_the_brain_row_rescored_at_an_enhancing_deposit(n_mc, seed)
+    thresh = p50["the_exact_threshold_in_the_agent_rather_than_in_the_prior"]
+    worst_cell = min(v for row in thresh["every_cell"].values() for v in row.values())
+    worst_at_median = thresh["worst_cell__fast_stratum_five_fractions_R_mech_at_its_median"][
+        "Kp,uu below which it closes at psi = %.2f" % PSI_AT_THE_UNFAVOURABLE_END]
+    bounded = {}
+    for name, rec in EFFLUX_BOUNDED_KPUU.items():
+        if not isinstance(rec, dict) or "factor" not in rec:
+            continue
+        kp = 1.0 / rec["factor"]
+        bounded[name] = {
+            "Kp,uu bounded at": round(kp, 4),
+            "meets every cell at R_mech's sweep maximum (needs <= %.3f)" % worst_cell:
+                bool(kp <= worst_cell),
+            "meets the worst cell at R_mech's median (needs <= %.4f)" % worst_at_median:
+                bool(kp <= worst_at_median),
+            "source": rec["measured"], "read": rec["READ"]}
+    return {
+        "the_split": {
+            "governed_by_the_Kp_uu_threshold": {
+                "which": "agents whose value is a DIFFERENTIAL taken with the radiation -- the "
+                         "repair-kinase, end-joining, PARP and demethylase inhibitors. For these "
+                         "the quantity that closes the row is R = R_mech x R_deliv against R*, so "
+                         "exclusion from normal brain is the whole point and Kp,uu is the handle.",
+                "requirement": thresh["every_cell"],
+            },
+            "NOT_governed_by_it": {
+                "which": "agents whose value is DELIVERED DOSE -- the radioligand, an "
+                         "antibody-drug conjugate, a liposomal or nanoparticle cytotoxic. For "
+                         "these the row asks for ABSOLUTE LOGS, not a ratio against irradiated "
+                         "brain, so there is no differential for a low Kp,uu to win.",
+                "why_applying_the_threshold_to_them_would_be_a_defect": "it is P35's shape exactly: "
+                    "grading a new mechanism against an old mechanism's premise. The threshold is "
+                    "derived from P8's R^2 relation between a DIFFERENTIAL and the logs a "
+                    "fractionation can deliver. An agent carrying its own dose does not enter that "
+                    "relation, and P51 already showed the radioligand is short by 3 logs on dose "
+                    "while a delivery term cannot multiply a dose by a thousand.",
+                "what_the_leak_does_buy_them": "more arrives, which is a RATE multiplier on their "
+                    "kill and is real. It is not what they were short of.",
+            },
+        },
+        "the_governing_class_scored_against_the_requirement": bounded,
+        "which_candidate_carries_the_row": {
+            "answer": "THE RADIOSENSITISER, and specifically a PARP inhibitor chosen for being "
+                      "STRONGLY EFFLUXED at the barrier. It is the only candidate whose binding "
+                      "quantity P49 moved, and within it the only free choice is the molecule.",
+            "why_not_the_others": "the radioligand is dose-limited and the leak does not reach its "
+                                  "limit; the depleting enzyme waits on a dependency not yet "
+                                  "established in this tumour; the cell product waits on "
+                                  "trafficking, where the oedema weakens the premise but does not "
+                                  "supply a number.",
+            "which_has_nothing_behind_it": "THE DEMETHYLASE INHIBITOR. Its R range rests on "
+                                           "MOLECULE-level evidence only (SENSITISER_CLASSES says "
+                                           "so), it has no brain-efflux measurement in any species "
+                                           "on this record, and its stacked figures were withdrawn "
+                                           "by P17 for reading a product of enhancements as a "
+                                           "ratio. It stays on the forward list with that reason "
+                                           "and carries nothing.",
+            "and_one_that_is_excluded_by_its_own_mechanism": "the repair-kinase inhibitor, for a "
+                "p53-INTACT clone: P8's 1.2 cap is the MECHANISM, so no molecule on that target "
+                "lifts it, whatever its Kp,uu. Choosing the molecule only helps where the "
+                "mechanism leaves room.",
+        },
+        "the_honest_grade": "REQUIREMENT WITH BOUNDED CANDIDATES, NOT A CLOSURE. Both efflux "
+                            "factors are ABSTRACT-ONLY and this project does not let an abstract "
+                            "carry a closure, so what is established is: the row's binding "
+                            "quantity is now a published property of a molecule, two real "
+                            "molecules have bounds on it, and one of them sits inside the "
+                            "requirement at R_mech's sweep maximum and outside it at R_mech's "
+                            "median. That is a decidable question about which drug to pick, which "
+                            "is what a reopened shelf owed.",
+    }
+
+
+def p54_the_gut_charge_at_a_reduced_dose(n_mc: int = 200_000, seed: int = 89) -> dict:
+    """The binding organ is not the brain, so derive its rate at a reduced dose, not at the MTD."""
+    r = np.random.default_rng(seed)
+    x = r.beta(2.0, 6.0, n_mc)                 # the MEASURED anchor: class at MTD, 1 of 6 by 3+3
+    # Harm at dose fraction d: d**h * x, h >= 1. h = 1 is the CEILING (harm falls at least
+    # proportionally); mucosal injury has a threshold, so the true curve falls FASTER. A ceiling on
+    # a HARM is the unfavourable direction, hence admissible under the ceiling rule.
+    h = r.uniform(1.0, 3.0, n_mc)
+    # Benefit at dose fraction d: the enhancement SATURATES (P16), so the relative mechanism effect
+    # is CONCAVE in dose. Emax form normalised to 1 at full dose, with the half-point swept.
+    e = r.uniform(0.1, 1.0, n_mc)
+    f = r.uniform(0.3, 1.0, n_mc)
+    S = r.uniform(1.0, 1.4, n_mc)              # PARP class range
+    cyc = r.uniform(0.30, 0.70, n_mc)          # P17: the deposit's cycling share bounds R_mech
+    rows = {}
+    for d in (1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2):
+        rho = d * (1.0 + e) / (d + e)          # concave, rho(1) = 1
+        r_mech = 1.0 + cyc * rho * f * (S - 1.0)
+        charge = (d ** h) * x
+        rows[f"dose {d:g} of the maximum tolerated"] = {
+            "gut and mouth charge, median": round(float(np.median(charge)), 4),
+            "share inside the 0.33 gate": round(float((charge < H.BUDGET).mean()), 3),
+            "R_mech median": round(float(np.median(r_mech)), 4),
+            "R_mech retained": round(float(np.median(r_mech) - 1.0)
+                                     / float(np.median(1.0 + cyc * f * (S - 1.0)) - 1.0), 3),
+        }
+    return {
+        "premises": {
+            "1": "the binding harm on the sensitised course is the GUT AND MOUTH LINING, not the "
+                 "brain. Charged to the organ injured, it is a class assumption at the MAXIMUM "
+                 "TOLERATED DOSE -- Beta on 1 of 6 by the 3+3 rule -- and the earlier reading took "
+                 "it AT the maximum tolerated dose, which is a reading at a bound.",
+            "2": "THE CEILING: grade 3+ mucosal injury falls at least proportionally with dose "
+                 "intensity, so charge(d) <= d x charge(1). Mucosal injury in fact has a "
+                 "threshold, so the real curve falls faster; the exponent is swept h ~ U(1, 3) "
+                 "with h = 1 the ceiling. A ceiling on a HARM is the unfavourable direction.",
+            "3": "THE CONCAVITY: by P16 the enhancement SATURATES, so the mechanism factor is "
+                 "concave in dose. It is written as an Emax form normalised to 1 at full dose with "
+                 "the half-point swept, then bounded by the cycling share per P17.",
+        },
+        "the_inequality": "survivable-and-closing at dose d  <=>  d^h x X < 0.33  AND  "
+                          "[1 + c rho(d) f (S-1)] x R_deliv >= R*.",
+        "the_shape_is_the_result": "harm is CONVEX OR LINEAR in dose and benefit is CONCAVE, so "
+                                   "reducing the dose costs less differential than it saves "
+                                   "charge, and it does so at every dose. The earlier reading "
+                                   "took the harm at the maximum tolerated dose and the benefit "
+                                   "at full effect, which is the worst corner of a trade that has "
+                                   "an interior.",
+        "by_dose": rows,
+        "what_this_does_and_does_not_buy": "it buys BUDGET, not depth. At 0.5 of the maximum "
+                                           "tolerated dose the charge is inside the gate in most "
+                                           "of the prior while most of the mechanism factor is "
+                                           "retained, so the sensitised course stops being "
+                                           "refused by its gut charge. IT DOES NOT CLOSE THE ROW: "
+                                           "the row still needs R_mech x R_deliv >= R*, which is "
+                                           "P55's two unknowns. A harm axis stops binding and the "
+                                           "depth axis does not move.",
+        "honest_limit": "the anchor is ONE EVENT IN SIX at the maximum tolerated dose, a class "
+                        "assumption, so every figure here inherits that denominator. What is "
+                        "derived is the SHAPE of the dose relation, which needs no new "
+                        "measurement; what is assumed is the rate the shape is anchored to.",
+    }
+
+
+def p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied(n_mc: int = 200_000,
+                                                                 seed: int = 91) -> dict:
+    """Name the corner that closes nothing, and ask whether any real molecule sits in it."""
+    need = {s: {n: differential_needed(g, n) for n in (1, 5)}
+            for s, g in STRATUM_GROWTH.items()}
+    mech = p17_parp_ratio_bound()["computed"]
+    easiest = min(need[s][1] for s in need)           # the cheapest requirement anywhere
+    corner_kpuu, corner_psi = 0.30, PSI_AT_THE_UNFAVOURABLE_END
+    corner_R = mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1))
+    bounds = {k: 1.0 / v["factor"] for k, v in EFFLUX_BOUNDED_KPUU.items()
+              if isinstance(v, dict) and "factor" in v}
+    return {
+        "the_two_unknowns": {
+            "psi": "the share of the permeability gap between normal brain and plasma that the "
+                   "breach at the deposit closes. Prior U(%.2f, 1.00). It is NOT a property of the "
+                   "drug; it is the state of the deposit's vessels, and the enhancement census "
+                   "says it is above zero without saying how far."
+                   % PSI_PRIOR[0],
+            "Kp,uu": "the agent's unbound brain-to-plasma ratio in NORMAL brain. Swept U(0.02, "
+                     "0.30) as a class range. THIS ONE IS A PUBLISHED PROPERTY OF A MOLECULE, "
+                     "which is what makes the row decidable rather than unknowable.",
+            "why_only_two": "R_mech is bounded by P17 from this line's own measured cycling share, "
+                            "R* is a closed form in the growth rate and the fractionation, and the "
+                            "harm axis is P54. Those are settled; these two are not.",
+        },
+        "the_inequality_of_the_corner": "closes nothing  <=>  R_mech x [1 + psi (1/Kp,uu - 1)] "
+                                       "< R*_easiest, i.e. psi < (R*_easiest / R_mech - 1) "
+                                       "Kp,uu / (1 - Kp,uu).",
+        "CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION": {
+            "what_was_said": "that the joint worst corner of the two unknowns closes nothing.",
+            "what_is_true": "that holds at R_mech's MEDIAN and NOT at its sweep maximum. At "
+                            "(psi %.2f, Kp,uu %.2f) with R_mech at %.3f the achieved R is %.4f "
+                            "against the easiest requirement anywhere of %.4f, so it CLOSES by "
+                            "%.4f. The dead corner is a conjunction of THREE conditions, not two."
+                            % (corner_psi, corner_kpuu, mech["max_in_the_sweep"],
+                               mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1)),
+                               easiest,
+                               mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1))
+                               - easiest),
+            "and_the_third_is_not_an_unknown_of_the_same_kind": "R_mech's range comes from the "
+                "deposit's CYCLING SHARE, which this line MEASURED -- Ki-67 median 51 per cent in "
+                "31 canine splenic tumours of this tumour (Brigandi 2024, PMID 38214328), swept "
+                "0.30-0.70. So it is a TUMOUR property with a measurement behind it, while psi is "
+                "a DEPOSIT-VESSEL property with only a census behind it and Kp,uu is a MOLECULE "
+                "property with a published bound. Three quantities, three different owners, and "
+                "naming which is which is what says where to look next.",
+            "grade": "a correction against my own report of an hour earlier, applied here rather "
+                     "than footnoted. It runs IN FAVOUR of the programme, which is not a reason "
+                     "to hold it and not a reason to present it as progress.",
+        },
+        "the_corner_itself": {
+            "psi": corner_psi, "Kp,uu": corner_kpuu,
+            "R needed at the easiest cell anywhere": round(float(easiest), 4),
+            "at R_mech's median %.3f" % mech["median"]: {
+                "R achieved": round(float(mech["median"] * (1 + corner_psi
+                                                            * (1 / corner_kpuu - 1))), 4),
+                "verdict": ("CLOSES NOTHING" if mech["median"]
+                            * (1 + corner_psi * (1 / corner_kpuu - 1)) < easiest else "closes"),
+                "psi below which nothing closes": round(
+                    (easiest / mech["median"] - 1) * corner_kpuu / (1 - corner_kpuu), 4),
+            },
+            "at R_mech's sweep maximum %.3f" % mech["max_in_the_sweep"]: {
+                "R achieved": round(float(corner_R), 4),
+                "verdict": ("CLOSES NOTHING" if corner_R < easiest else
+                            "CLOSES the easiest cell -- the corner is OUTSIDE the psi prior here"),
+                "psi below which nothing closes": round(
+                    (easiest / mech["max_in_the_sweep"] - 1) * corner_kpuu / (1 - corner_kpuu), 4),
+                "and_the_psi_prior_starts_at": PSI_PRIOR[0],
+            },
+        },
+        "IS_IT_OCCUPIED": {
+            "answer": "NOT BY EITHER MOLECULE FOR WHICH A MEASUREMENT EXISTS. The corner needs "
+                      "Kp,uu = 0.30; the efflux factors bound olaparib at %.4f and veliparib at "
+                      "%.4f, both BELOW it, so neither agent can stand in this corner."
+                      % (bounds["olaparib"], bounds["veliparib"]),
+            "bounds": {k: round(v, 4) for k, v in bounds.items()},
+            "what_would_occupy_it": "a PARP inhibitor that is NOT strongly effluxed at the "
+                                    "barrier, which is a molecule one would choose for a brain "
+                                    "tumour and would not choose here, or a canine barrier whose "
+                                    "efflux is materially weaker than the mouse's. The second is "
+                                    "the live one and is named as the transfer's unfavourable "
+                                    "direction.",
+            "so_the_corner_is_a_STATE_not_an_AGENT": "at Kp,uu inside the measured bounds the "
+                                                     "binding unknown is psi alone, and psi is a "
+                                                     "property of the deposit, so the remaining "
+                                                     "question is about the disease rather than "
+                                                     "about the pharmacy. That is the opposite of "
+                                                     "where this row sat before P49.",
+            "the_floor_this_rests_on": EFFLUX_BOUNDED_KPUU["what_the_bound_rests_on"],
+        },
+        "psi_needed_at_each_measured_bound": {
+            name: {f"{n} fractions, {s}": round((need[s][n] / mech["max_in_the_sweep"] - 1)
+                                                * kp / (1 - kp), 4)
+                   for s in STRATUM_GROWTH for n in (1, 5)}
+            for name, kp in bounds.items()},
+        "verdict_in_order": {
+            "proof": "the row reduces to psi >= (R*/R_mech - 1) Kp,uu / (1 - Kp,uu), and at the "
+                     "measured bounds on Kp,uu the required psi is a few per cent of the "
+                     "permeability gap.",
+            "failure_region": "psi below that threshold. The corner that closes nothing needs "
+                              "psi at 0.05 AND Kp,uu at 0.30 AND R_mech at its median rather than "
+                              "its maximum -- at R_mech's maximum the threshold falls to 0.032, "
+                              "BELOW where the psi prior starts, so the corner leaves the prior "
+                              "altogether. And NO MEASURED MOLECULE OCCUPIES Kp,uu = 0.30 in any "
+                              "case.",
+            "robustness_third": "see p50; it is not the verdict.",
+        },
+    }

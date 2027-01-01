@@ -1639,3 +1639,82 @@ def test_the_delivery_condition_is_contradicted_rather_than_merely_unmet():
     # enhancement is a measurement of PS itself, which is what makes the contradiction direct
     prem = P.p49_is_the_barrier_intact_at_the_occult_deposit()["premises"]["1"]
     assert "measurement of PS" in prem
+
+
+# =============================================================================================
+# P53-P55. THE SHELF SCORED (2027-01-01). Guards assert the reasons, not the figures.
+# =============================================================================================
+def test_the_requirement_governs_only_the_differential_half_of_the_shelf():
+    """Applying the Kp,uu threshold to a dose-delivering agent would be P35's defect in a new
+    place -- grading a new mechanism against an old mechanism's premise. The guard is that the
+    split exists and names why, because the figures would look fine either way."""
+    out = P.p53_which_class_the_requirement_governs(20_000)
+    gov, not_gov = out["the_split"]["governed_by_the_Kp_uu_threshold"], out["the_split"]["NOT_governed_by_it"]
+    assert "DIFFERENTIAL" in gov["which"]
+    assert "DELIVERED DOSE" in not_gov["which"]
+    assert "P35" in not_gov["why_applying_the_threshold_to_them_would_be_a_defect"]
+    # and the leak is still credited to the dose-delivering half as a rate, not dismissed
+    assert "RATE multiplier" in not_gov["what_the_leak_does_buy_them"]
+
+
+def test_kpuu_is_bounded_from_a_measured_factor_and_not_invented():
+    """Kp,uu(wild type) = Kp,uu(no efflux) / factor <= 1 / factor. The guard asserts the ceiling
+    the bound rests on, so removing the physical argument breaks it even if the number survives."""
+    assert "<= 1" in P.EFFLUX_BOUNDED_KPUU["what_the_bound_rests_on"]
+    for name in ("olaparib", "veliparib"):
+        rec = P.EFFLUX_BOUNDED_KPUU[name]
+        assert rec["factor"] > 1.0
+        assert "ABSTRACT ONLY" in rec["READ"] and "may not carry a closure" in rec["READ"].lower()
+        assert abs(V.STORED["forward_track_for_the_brain_row"][
+            "Kpuu_bounded_from_the_measured_efflux_factor"][name] - 1.0 / rec["factor"]) < 5e-5
+    # the mouse-to-dog transfer carries its direction, and it is the unfavourable one
+    assert "TIGHTENS" in P.EFFLUX_BOUNDED_KPUU["the_transfer_and_its_direction"]
+    # the honest grade must not read as a closure
+    out = P.p53_which_class_the_requirement_governs(20_000)
+    assert "NOT A CLOSURE" in out["the_honest_grade"]
+
+
+def test_reducing_the_sensitiser_dose_buys_budget_because_of_the_two_curvatures():
+    """THE REASON: harm is linear-or-steeper in dose and benefit is concave (P16 saturation), so
+    the gate share must rise monotonically as dose falls while the mechanism factor falls more
+    slowly. A guard on either figure alone would pass on a table with the curvatures reversed."""
+    out = P.p54_the_gut_charge_at_a_reduced_dose(40_000)
+    rows = list(out["by_dose"].values())                      # ordered from full dose downward
+    shares = [r["share inside the 0.33 gate"] for r in rows]
+    retained = [r["R_mech retained"] for r in rows]
+    assert shares == sorted(shares), "gate share must rise as dose falls"
+    assert retained == sorted(retained, reverse=True), "mechanism factor must fall as dose falls"
+    # concavity: at every reduced dose more of the effect is kept than of the dose
+    doses = [1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2]
+    for d, keep in zip(doses, retained):
+        assert keep >= d - 1e-9, f"effect must be concave in dose at d={d}"
+    # and it must not be sold as closing the row
+    assert "DOES NOT CLOSE THE ROW" in out["what_this_does_and_does_not_buy"]
+    assert "ONE EVENT IN SIX" in out["honest_limit"]
+
+
+def test_the_dead_corner_needs_three_conditions_and_no_measured_molecule_occupies_it():
+    """A correction against this session's own earlier report. The guard asserts BOTH readings are
+    carried, so a later session cannot quote the median-R corner as the whole story again."""
+    out = P.p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied()
+    corner = out["the_corner_itself"]
+    med = next(v for k, v in corner.items() if k.startswith("at R_mech's median"))
+    mx = next(v for k, v in corner.items() if k.startswith("at R_mech's sweep maximum"))
+    assert med["verdict"] == "CLOSES NOTHING"
+    assert mx["verdict"].startswith("CLOSES the easiest cell")
+    # the threshold must fall below where the prior starts at the maximum, which is WHY it escapes
+    assert mx["psi below which nothing closes"] < mx["and_the_psi_prior_starts_at"]
+    assert med["psi below which nothing closes"] > P.PSI_PRIOR[0]
+    # the third condition is a MEASURED tumour property, not another unknown of the same kind
+    third = out["CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION"]
+    assert "MEASURED" in third["and_the_third_is_not_an_unknown_of_the_same_kind"]
+    assert "38214328" in third["and_the_third_is_not_an_unknown_of_the_same_kind"]
+    assert "not a reason to hold it" in third["grade"]
+    # occupancy: the corner needs a Kp,uu above both measured bounds
+    bounds = out["IS_IT_OCCUPIED"]["bounds"]
+    assert all(v < 0.30 for v in bounds.values())
+    assert V.STORED["forward_track_for_the_brain_row"][
+        "no_measured_molecule_occupies_the_dead_corner"] is True
+    # and the remaining binding unknown is a property of the disease, not of the pharmacy
+    assert "STATE not an AGENT" in out["IS_IT_OCCUPIED"]["so_the_corner_is_a_STATE_not_an_AGENT"] \
+        or "disease rather than" in out["IS_IT_OCCUPIED"]["so_the_corner_is_a_STATE_not_an_AGENT"]

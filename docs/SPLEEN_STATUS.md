@@ -8096,3 +8096,113 @@ as this line's own rule — key a guard on a declared fact, never on wording —
 that wrote the rule's newest instance.
 
 **Suite: 1,607 passed, 0 failed** (was 1,599), then 115 in the two affected files after these two items.
+
+## 2027-01-01. SCORING THE SHELF, NOT REOPENING IT (P53-P55)
+
+A reopened shelf is not a verdict. `hsa_proofs.p53_which_class_the_requirement_governs`,
+`p54_the_gut_charge_at_a_reduced_dose`, `p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied`,
+all read from `hsa_verdict.STORED["forward_track_for_the_brain_row"]`; four guards.
+
+### The shelf splits in two, and only one half is governed by the Kp,uu threshold
+
+**Governed** — agents whose value is a DIFFERENTIAL taken with the radiation (repair-kinase,
+end-joining, PARP and demethylase inhibitors). The closing quantity is R = R_mech × R_deliv against
+R*, so exclusion from normal brain is the handle.
+
+**Not governed** — agents whose value is DELIVERED DOSE (radioligand, ADC, liposomal or nanoparticle
+cytotoxic). The row asks them for **absolute logs, not a ratio against irradiated brain**, so there is
+no differential for a low Kp,uu to win. Applying the threshold to them would be **P35's defect in a new
+place**: grading a new mechanism against an old mechanism's premise. The leak still buys them a rate
+multiplier — it is just not what they were short of.
+
+### Kp,uu bounded from a measured factor plus one physical ceiling
+
+Removing the pumps raised the unbound brain-to-plasma ratio by the factor shown, and no
+barrier-limited agent's unbound brain concentration can exceed unbound plasma, so
+**Kp,uu(wild type) = Kp,uu(no efflux) / factor ≤ 1 / factor**. No absolute figure is invented.
+
+| molecule | efflux factor | Kp,uu bounded at | meets every cell at R_mech max (≤0.199) | meets worst cell at R_mech median (≤0.0995) |
+|---|---|---|---|---|
+| olaparib | 8.1 | **0.1235** | **yes** | no |
+| veliparib | 5.0 | **0.200** | no, by 0.001 | no |
+
+Olaparib: Song 2022, PMID 35341895, DOI 10.1016/j.ejps.2022.106177 — unbound ratio +5.6× in
+Abcb1a/1b, +8.1× in double knockouts, systemic exposure unchanged, Abcg2 alone changed nothing.
+Veliparib: Lin 2014, PMID 24647572, DOI 10.1158/1078-0432.CCR-14-0084 — 5-fold reduction of brain
+penetration by Abcb1/Abcg2 (p < 0.0001), fully reversible by elacridar. **Both ABSTRACT ONLY (no PMC
+record), so neither may carry a closure here.** Veliparib's figure is also weaker in KIND: its abstract
+says "brain penetration", not explicitly unbound. Its 0.200 against a 0.199 requirement is a miss
+inside the precision of a "5-fold" figure and is reported that way, not as a clean fail.
+**Transfer direction, named:** both are mouse. If canine efflux is materially weaker, Kp,uu **rises**
+and the requirement **tightens**. That is the unfavourable direction and the live one.
+
+### Which candidate carries the row, and which has nothing behind it
+
+**Carries it: the radiosensitiser, specifically a PARP inhibitor chosen for being strongly effluxed.**
+It is the only candidate whose binding quantity P49 moved, and within it the only free choice is the
+molecule. The radioligand is dose-limited and the leak does not reach its limit; the depleting enzyme
+waits on a dependency; the cell product waits on trafficking, where the oedema weakens the premise but
+supplies no number.
+
+**Nothing behind it: the demethylase inhibitor.** Its R range is molecule-level evidence only, it has
+no brain-efflux measurement in any species on this record, and its stacked figures were withdrawn by
+P17 for reading a product of enhancements as a ratio. Stays on the forward list with that reason.
+
+**Excluded by its own mechanism** for a p53-intact clone: the repair-kinase inhibitor. P8's 1.2 cap is
+the MECHANISM, so no molecule on that target lifts it whatever its Kp,uu. Choosing the molecule only
+helps where the mechanism leaves room.
+
+**Honest grade: REQUIREMENT WITH BOUNDED CANDIDATES, NOT A CLOSURE.**
+
+### The gut and mouth charge derived at a reduced dose, not read at the MTD
+
+The binding harm is the gut and mouth lining, **a different organ from the brain**, and it was being
+read at the maximum tolerated dose — a reading at a bound. Two curvatures decide it. **Harm** falls at
+least proportionally with dose (ceiling; mucosal injury has a threshold so the real curve falls
+faster), exponent swept h ~ U(1,3). **Benefit** is concave, because by P16 the enhancement saturates.
+
+| dose (of MTD) | gut charge median | share inside the 0.33 gate | mechanism factor retained |
+|---|---|---|---|
+| 1.0 | 0.229 | 0.733 | 1.000 |
+| 0.8 | 0.146 | 0.940 | 0.922 |
+| 0.6 | 0.080 | 0.996 | 0.817 |
+| **0.5** | **0.055** | **1.000** | **0.749** |
+| 0.3 | 0.019 | 1.000 | 0.563 |
+
+**Harm convex-or-linear and benefit concave means reducing the dose costs less differential than it
+saves charge, at every dose.** The earlier reading took harm at the MTD and benefit at full effect,
+which is the worst corner of a trade that has an interior. **It buys BUDGET, not depth:** at half the
+MTD the sensitised course stops being refused by its gut charge, and the row still needs
+R_mech × R_deliv ≥ R*. A harm axis stops binding and the depth axis does not move. The anchor is still
+**one event in six** at the MTD, a class assumption, so what is derived is the SHAPE, not the rate.
+
+### The two unknowns, and a correction against my own report of an hour earlier
+
+    closes nothing  <=>  psi < (R*_easiest / R_mech - 1) x Kp,uu / (1 - Kp,uu)
+
+**psi** — the share of the permeability gap the breach closes. A property of the deposit's vessels;
+the enhancement census says it is above zero without saying how far. **Kp,uu** — the molecule's
+unbound ratio in normal brain. A published property, which is what makes the row decidable.
+
+**CORRECTION.** I reported that the joint worst corner of those two closes nothing. That holds at
+R_mech's **median** and not at its **sweep maximum**. At (psi 0.05, Kp,uu 0.30) with R_mech at 1.271 the
+achieved R is **1.4193** against the easiest requirement anywhere of **1.3659** — it **closes** by 0.053.
+**The dead corner is a conjunction of three conditions, not two.** The threshold on psi is 0.1284 at
+R_mech's median and **0.0320 at its maximum, below where the psi prior starts (0.05), so at the maximum
+the corner leaves the prior altogether.** Applied here rather than footnoted; it runs in favour of the
+programme, which is not a reason to hold it and not a reason to present it as progress.
+
+**The third condition is not an unknown of the same kind.** R_mech's range comes from the deposit's
+cycling share, which this line MEASURED — Ki-67 median 51% in 31 canine splenic tumours of this tumour
+(Brigandi 2024, PMID 38214328), swept 0.30–0.70. So psi is a **deposit-vessel** property with a census
+behind it, Kp,uu a **molecule** property with a published bound, and R_mech a **tumour** property with a
+measurement. Three quantities, three owners, and naming which is which is what says where to look next.
+
+**Is the dead corner occupied? NOT BY EITHER MOLECULE FOR WHICH A MEASUREMENT EXISTS.** It needs
+Kp,uu = 0.30; the efflux factors bound olaparib at 0.1235 and veliparib at 0.200, both below it. What
+would occupy it is a PARP inhibitor that is *not* strongly effluxed — a molecule one would choose for a
+brain tumour and would not choose here — or a canine barrier with materially weaker efflux. **So at
+Kp,uu inside the measured bounds the binding unknown is psi alone, and psi is a property of the
+deposit: the remaining question is about the disease rather than about the pharmacy.** That is the
+opposite of where this row sat before P49. Required psi at the measured bounds: olaparib 0.011–0.028,
+veliparib 0.019–0.050 across strata and fractionations.

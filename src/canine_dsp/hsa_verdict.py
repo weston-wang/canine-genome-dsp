@@ -369,6 +369,29 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         _p50["the_exact_threshold_in_the_agent_rather_than_in_the_prior"]["every_cell"]
     _fwd["psi_needed_at_the_worst_cell"] = _p50["the_worst_cell_in_the_table"]
     _fwd["which_refusals_were_derived_against_an_intact_barrier"] = _p51["the_count"]
+    # SCORING THE SHELF P49 REOPENED, because a reopened shelf is not a verdict.
+    _p53 = P.p53_which_class_the_requirement_governs()
+    _p54 = P.p54_the_gut_charge_at_a_reduced_dose()
+    _p55 = P.p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied()
+    _fwd["which_candidate_carries_the_row"] = _p53["which_candidate_carries_the_row"]["answer"]
+    _fwd["which_candidate_has_nothing_behind_it"] = \
+        _p53["which_candidate_carries_the_row"]["which_has_nothing_behind_it"]
+    _fwd["Kpuu_bounded_from_the_measured_efflux_factor"] = {
+        k: v["Kp,uu bounded at"]
+        for k, v in _p53["the_governing_class_scored_against_the_requirement"].items()}
+    _fwd["the_gut_charge_by_dose"] = {
+        k: v["share inside the 0.33 gate"] for k, v in _p54["by_dose"].items()}
+    _fwd["mechanism_factor_retained_by_dose"] = {
+        k: v["R_mech retained"] for k, v in _p54["by_dose"].items()}
+    _fwd["the_dead_corner_needs_three_conditions_not_two"] = _p55[
+        "CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION"]["what_is_true"]
+    _fwd["psi_below_which_nothing_closes_at_Kpuu_0.30"] = {
+        "at R_mech's median": _p55["the_corner_itself"]["at R_mech's median 1.051"][
+            "psi below which nothing closes"],
+        "at R_mech's sweep maximum": _p55["the_corner_itself"][
+            "at R_mech's sweep maximum 1.271"]["psi below which nothing closes"]}
+    _fwd["no_measured_molecule_occupies_the_dead_corner"] = \
+        _p55["IS_IT_OCCUPIED"]["answer"].startswith("NOT BY EITHER")
     out["forward_track_for_the_brain_row"] = _fwd
     _p52 = P.p52_the_body_window()
     out["body_rows"]["the_body_window"] = _p52
@@ -696,6 +719,39 @@ STORED["forward_track_for_the_brain_row"] = {
         "R_deliv needed": 1.453,
         "psi needed at Kp,uu = 0.10": 0.0503,
         "against": "the unfavourable end of the psi prior, 0.05."},
+    # THE SHELF SCORED (2027-01-01, P53-P55). The requirement governs the DIFFERENTIAL half of the
+    # shelf only; applying it to a dose-delivering agent would be P35's defect. Kp,uu is bounded
+    # from a MEASURED efflux factor plus one physical ceiling, so no absolute figure is invented.
+    "which_candidate_carries_the_row": (
+        "THE RADIOSENSITISER, and specifically a PARP inhibitor chosen for being "
+        "STRONGLY EFFLUXED at the barrier. It is the only candidate whose binding "
+        "quantity P49 moved, and within it the only free choice is the molecule."),
+    "which_candidate_has_nothing_behind_it": (
+        "THE DEMETHYLASE INHIBITOR. Its R range rests on MOLECULE-level evidence "
+        "only (SENSITISER_CLASSES says so), it has no brain-efflux measurement in "
+        "any species on this record, and its stacked figures were withdrawn by P17 "
+        "for reading a product of enhancements as a ratio. It stays on the forward "
+        "list with that reason and carries nothing."),
+    "Kpuu_bounded_from_the_measured_efflux_factor": {"olaparib": 0.1235, "veliparib": 0.2},
+    "the_gut_charge_by_dose": {
+        "dose 1 of the maximum tolerated": 0.733,
+        "dose 0.8 of the maximum tolerated": 0.94,
+        "dose 0.6 of the maximum tolerated": 0.996,
+        "dose 0.5 of the maximum tolerated": 1.0,
+        "dose 0.4 of the maximum tolerated": 1.0,
+        "dose 0.3 of the maximum tolerated": 1.0,
+        "dose 0.2 of the maximum tolerated": 1.0},
+    "mechanism_factor_retained_by_dose": {
+        "dose 1 of the maximum tolerated": 1.0,
+        "dose 0.8 of the maximum tolerated": 0.922,
+        "dose 0.6 of the maximum tolerated": 0.817,
+        "dose 0.5 of the maximum tolerated": 0.749,
+        "dose 0.4 of the maximum tolerated": 0.666,
+        "dose 0.3 of the maximum tolerated": 0.563,
+        "dose 0.2 of the maximum tolerated": 0.431},
+    "psi_below_which_nothing_closes_at_Kpuu_0.30": {
+        "at R_mech's median": 0.1284, "at R_mech's sweep maximum": 0.032},
+    "no_measured_molecule_occupies_the_dead_corner": True,
     "which_refusals_were_derived_against_an_intact_barrier": (
         "of four, ONE reverses outright (the sensitiser direction, which had been "
         "closed by proof), ONE has its premise weakened without closing (the cell "
