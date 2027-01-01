@@ -35,10 +35,16 @@ def test_the_one_unrecorded_monotone_input_is_named():
     It is now the LARGEST monotone-favourable input on the line, and the only one whose default sits
     at the generous end of its own range. The lever is still the only monotone input whose basis
     lives outside the module that draws it, which is what this assertion is about.
+
+    4 -> 5 on 2027-01-01, the same way: this module's guard reported p["immune_competence"] as an
+    uncensused live prior. It entered when the patient was fixed to a non-large neutered breed and
+    no pass had graded it since. It is monotone favourable and its support does not reach the
+    no-effect point, so it is favourable BY THE PATIENT DEFINITION rather than by an assumption --
+    which is why it is censused and named rather than swept.
     """
     a = M.audit()
     assert a["monotone_and_unrecorded_in_its_own_module"] == ['hsa_horizon.draw p["lever"]']
-    assert a["monotone_favourable"] == 4
+    assert a["monotone_favourable"] == 5
     assert a["monotone_unfavourable"] == 1
 
 

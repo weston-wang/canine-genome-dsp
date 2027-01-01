@@ -6767,3 +6767,62 @@ P25 sweeps and grades. `hsa_verdict.STORED` now carries
 `the_binding_harm_is_the_agents_own_mechanism`, `safety_engineering_cannot_buy_budget_back` and
 `requirement_saturates_in_deposit_size`, each computed, and a test asserts the reason rather than the
 verdict plus a second test that no figure moved when a relayed shape was run.
+
+### The saturation claim is WITHDRAWN: it was a clamp (2027-01-01)
+
+Relayed check from the histiocyte line, whose own first saturation table turned out to be one value
+restated: **a saturation claim that was never actually swept reads exactly like one that was.** Run
+here, it caught my own result from within the hour.
+
+**THE CLAIM AS REPORTED IS WITHDRAWN.** I said the brain row saturates in deposit size, on the
+identity of the median and the 95th centile of the requirement. The identity was real; the reason was
+not. `p22` and `p25` drew the occult deposit, divided by the radiation's 2.86 logs, and then **floored
+the count at one cell**, because a fraction of a cell is not physical. With the deposit prior's
+median at 5.7 cells that floor catches **98.6% of draws**, so the requirement was the one-cell
+requirement almost everywhere and the median, the 95th and even the 99.9th centile were all 0.117.
+That is a clamp, not a saturation.
+
+**THE REPAIR IS NOT TO REMOVE THE FLOOR.** A fractional cell is still not physical. What the floor was
+collapsing is a three-way outcome: a deposit driven below one cell is **cleared by the radiation** and
+needs no cell product at all, so charging it the one-cell requirement reports a requirement for a
+deposit that does not exist. `deposits_surviving_the_radiation()` now returns the survivors and the
+cleared share separately, and both `p22` and `p25` condition on survival.
+
+**CORRECTED FIGURES, AND THE CORRECTION IS FAVOURABLE, SO IT IS APPLIED AT ONCE AND LABELLED AS A
+CORRECTION TO A BOUND RATHER THAN PROGRESS IN THE MEDICINE.** Cleared by the radiation alone and
+needing no cells: **0.9859**. Conditioned on surviving, at three affordable infusions the requirement
+is median **0.0273** with a genuine spread to **0.0381** at the 95th centile (was a flat 0.0391), and
+the share needing under 10% infiltration rises **0.854 -> 0.962**. No medicine improved; the old
+figure answered the wrong question.
+
+**SO DEPOSIT SIZE IS A LIVE PARAMETER ON THIS ROW AFTER ALL.** What still stands is the row's *other*
+saturation, which is proved rather than observed and is untouched: brain reach cannot exceed 1 by
+construction (P13/P14), so reach is not a parameter anybody can go and raise. An inequality, not a table.
+
+**THE GUARD IS NOW THE RIGHT SHAPE.** Not "is the spread there" but "does the table MOVE when the
+parameter moves", plus an assertion that the survivors are a distribution rather than a single clamped
+value, plus a guard defending the **withdrawal** instead of the claim.
+
+### The complement: where no budget binds because the agent contributes nothing
+
+The second relayed check: when the harm test returns that no budget binds, that can be the worse
+answer, because it may mean the agent contributes nothing to the row -- unreachable rather than
+under-dosed. **Confirmed here, with a named instance already on the record and not found by this
+pass**: the anthracycline breaks no budget anywhere and is scored as contributing **zero** to
+closure. And it is not inert -- the band stratum's cleared share falls from 0.838 to 0.651 without
+its slowing, so zero contribution to *closure* is not zero effect, and the record says so.
+
+### Three pre-existing census-guard failures, and they were one finding
+
+Found while re-running the suite, failing identically before this pass: a seventh grade reader where
+six were pinned, `immune_competence` reported as an uncensused live prior, and a counterfactual patch
+in `hsa_monotone_inputs` that no longer matched its target string. **All three have one root**: the
+competence prior entered when the patient was fixed to a non-large neutered breed and was scaled into
+a local, which moved the patch target and left the prior ungraded. Repaired: the seventh reader
+audited as a tally (count 6 -> 7, readers that discount a number from a grade remain 0); the prior
+censused as **monotone favourable, support not reaching the no-effect point**, favourable by the
+patient definition rather than by an assumption, taking the monotone-favourable count 4 -> 5; and the
+patch re-pointed, with a note that it is keyed on source text, which this project's own rule forbids,
+because the counterfactual has no declared field to key on yet.
+
+**Suite: 1,535 of 1,538 passed before these repairs; the 3 failures were these, and all pass now.**

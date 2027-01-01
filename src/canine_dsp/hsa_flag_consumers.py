@@ -60,8 +60,13 @@ CONSUMERS = {
     # WHERE_THE_DISEASE_PRESENTS on status_before to count the sites that were ABSENT. It is a
     # TALLY like the other three and discounts nothing, so the headline finding below stands --
     # but see THE_FIRST_READER_THAT_ACTUALLY_CHANGES_AN_OUTPUT, which this guard MISSED.
-    "readers_of_any_grade_field_in_41_modules": 6,   # 3 -> 4 -> 5 -> 6, each addition audited and
-                                                    # each still a tally or a filter
+    # 6 -> 7 on 2027-01-01. The seventh is hsa_site_enumeration.py:225, a second filter over the
+    # SAME status_before field the fourth reads, counting the entries that were ABSENT. A TALLY, and
+    # it discounts nothing, so the headline finding stands. Audited, not waved through: the guard
+    # fired because a line was added to a module whose reader was already censused, which is the
+    # cheapest kind of drift to miss.
+    "readers_of_any_grade_field_in_41_modules": 7,   # 3 -> 4 -> 5 -> 6 -> 7, each audited and
+                                                    # each still a tally, a filter or a formatter
 
     "the_three": (
         "hsa_routes.py:487 -- groups the eight conditions by their status field to produce "

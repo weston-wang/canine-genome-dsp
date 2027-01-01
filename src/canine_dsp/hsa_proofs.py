@@ -1407,6 +1407,42 @@ def icv_affordable_infusions(tian_scaling: float, radiation: bool = True,
     return n
 
 
+
+# ---------------------------------------------------------------------------
+# THE RADIATION CLAMP, AND WHY IT IS NOT A SATURATION (found 2027-01-01, relayed check from the
+# histiocyte line: a saturation claim that was never actually swept reads exactly like one that was).
+#
+# p22 and p25 drew the occult deposit, divided by the radiation's 2.86 logs, and then FLOORED the
+# count at one cell, because a fraction of a cell is not physical. With the deposit prior's median
+# at 5.7 cells, that floor catches 98.6% of draws -- so the requirement q was the ONE-CELL
+# requirement in 98.6% of the space and its median, 95th and even 99.9th centiles were the same
+# number. I reported that identity as the row SATURATING in deposit size. IT IS A CLAMP, NOT A
+# SATURATION, and the claim is WITHDRAWN as stated.
+#
+# The repair is not to remove the floor (a fractional cell is still not physical) but to split the
+# three-way outcome the floor was collapsing: a deposit driven below one cell is CLEARED BY THE
+# RADIATION and needs no cells at all, so charging it the one-cell requirement reports a requirement
+# for a deposit that does not exist. Conditioned on SURVIVING the radiation, the requirement does
+# vary with deposit size, and it is LOWER than the clamped figure: at three infusions the median
+# falls 0.0391 -> 0.0273 with a genuine spread to 0.0381 at the 95th centile.
+#
+# DIRECTION: this correction is FAVOURABLE, so it is applied at once and labelled as a correction to
+# a bound rather than reported as progress in the medicine. What it actually fixes is that the old
+# figure answered the wrong question.
+# ---------------------------------------------------------------------------
+RADIATION_LOGS_AT_THE_DEPOSIT = 2.86
+
+
+def deposits_surviving_the_radiation(rng, n: int) -> tuple:
+    """Returns (surviving deposit counts, share cleared by the radiation alone).
+
+    Separating these is the whole point: the cleared share needs no cell product, and the survivors
+    are the only draws whose requirement means anything.
+    """
+    post = _deposit_draw(rng, n) / (10 ** RADIATION_LOGS_AT_THE_DEPOSIT)
+    cleared = post < 1.0
+    return np.maximum(post[~cleared], 1.0), float(cleared.mean())
+
 def p22_cells_into_the_brain(n_mc: int = 200_000, seed: int = 22) -> dict:
     rng = np.random.default_rng(seed)
     N0 = _deposit_draw(rng, n_mc)
@@ -1420,15 +1456,23 @@ def p22_cells_into_the_brain(n_mc: int = 200_000, seed: int = 22) -> dict:
                     "note": "no infusion fits the brain budget beside the rest of the programme"}
                 continue
             # with radiation the deposit is 2.86 logs smaller when the cells are given, which
-            # makes q LARGER. Use that, not the flattering pre-radiation size.
-            N = np.maximum(N0 / (10 ** 2.86) if rad else N0, 1.0)
+            # makes q LARGER. Use that, not the flattering pre-radiation size. CORRECTED 2027-01-01:
+            # conditioned on SURVIVING the radiation. The old line floored every draw at one cell,
+            # which charged the one-cell requirement to the 98.6% the radiation had already cleared
+            # and collapsed every centile of q onto one number. See the note above the helper.
+            if rad:
+                N, cleared = deposits_surviving_the_radiation(np.random.default_rng(seed), n_mc)
+            else:
+                N, cleared = np.maximum(N0, 1.0), 0.0
             q = icv_requirement(N, n)
             out[("with" if rad else "without") + " radiation, TIAN x%.1f" % scaling] = {
                 "affordable_infusions": n,
+                "share_cleared_by_the_radiation_alone_needing_no_cells": float("%.4f" % cleared),
                 "requirement_q_median": float("%.3g" % np.median(q)),
                 "requirement_q_p95": float("%.3g" % np.quantile(q, 0.95)),
                 "share_of_deposits_needing_under_1_percent_entry":
                     float("%.3f" % (q < 0.01).mean()),
+                "of_which": "these are the SURVIVING deposits only" if rad else "no radiation given",
             }
     return {
         "proposition": "Delivering the cells into the ventricle removes the blood-to-brain arrival "
@@ -1652,7 +1696,10 @@ def affordable_at(rate: float, radiation: bool, budget: float = 0.33) -> int:
 
 def p25_does_the_inflammation_scale(n_mc: int = 200_000, seed: int = 25) -> dict:
     rng = np.random.default_rng(seed)
-    N = np.maximum(_deposit_draw(rng, n_mc) / (10 ** 2.86), 1.0)
+    # CORRECTED 2027-01-01, same defect as p22: conditioned on surviving the radiation rather than
+    # floored at one cell, which had charged the one-cell requirement to the cleared 98.6%.
+    N_surv, SHARE_CLEARED = deposits_surviving_the_radiation(np.random.default_rng(seed), n_mc)
+    N = np.resize(N_surv, n_mc)
     phi = rng.uniform(0.0, 1.0, n_mc)
     beta = rng.uniform(0.1, 1.0, n_mc)
     trial = np.exp(rng.uniform(np.log(TIAN_SCALING["trial_burden_cells"][0]),
@@ -1671,7 +1718,10 @@ def p25_does_the_inflammation_scale(n_mc: int = 200_000, seed: int = 25) -> dict
             "affordable_infusions_median": int(np.median(n)),
             "affordable_infusions_p5_p95": [int(np.quantile(n, 0.05)), int(np.quantile(n, 0.95))],
             "share_where_no_infusion_fits": float("%.3f" % (n == 0).mean()),
+            "share_cleared_by_the_radiation_alone_needing_no_cells":
+                float("%.4f" % SHARE_CLEARED) if rad else 0.0,
             "requirement_q_median": float("%.3g" % np.median(q)),
+            "requirement_q_p95": float("%.3g" % np.quantile(q, 0.95)),
             "share_needing_under_1_percent_infiltration": float("%.3f" % (q < 0.01).mean()),
             "share_needing_under_10_percent_infiltration": float("%.3f" % (q < 0.10).mean()),
         }
@@ -2336,8 +2386,24 @@ def p31_is_the_brain_row_short_on_depth_or_short_on_budget(n_mc: int = 40_000) -
         },
         "a_which_limiter_binds": limiters,
         "b_does_the_row_saturate": {
+            "WITHDRAWN_2027_01_01": (
+                "I reported this row as SATURATING in deposit size, on the identity of the median "
+                "and the 95th centile of the requirement. THAT IDENTITY WAS A CLAMP, NOT A "
+                "SATURATION: the deposit was floored at one cell after the radiation, and with the "
+                "prior's median at 5.7 cells the floor caught 98.6% of draws, so every centile was "
+                "the one-cell requirement. The claim is withdrawn as stated. Conditioned on "
+                "SURVIVING the radiation the requirement does vary with deposit size (median 0.028, "
+                "95th centile 0.038 at three infusions), so DEPOSIT SIZE IS A LIVE PARAMETER ON "
+                "THIS ROW after all. The relayed check from the histiocyte line is what caught it: "
+                "a saturation claim that was never actually swept reads exactly like one that was."
+            ),
             "in_deposit_size_with_the_radiation_kept": saturates,
             "saturated": saturated_in_deposit_size,
+            "what_still_stands": (
+                "the OTHER saturation on this row is proved rather than observed, and it is "
+                "untouched: brain reach cannot exceed 1 by construction (P13/P14), so reach is not "
+                "a parameter anybody can go and raise. That one is an inequality, not a table."
+            ),
             "so": (
                 "WITH THE RADIATION KEPT THE REQUIREMENT IS THE SAME AT THE MEDIAN AND AT THE 95TH "
                 "CENTILE OF DEPOSIT SIZE, because radiation has already cleared every deposit below "
@@ -2345,7 +2411,29 @@ def p31_is_the_brain_row_short_on_depth_or_short_on_budget(n_mc: int = 40_000) -
                 "GO AND MEASURE on this row -- the same lesson the lymph node row gave about brain "
                 "access. The analogous saturation there was in access; here access is bounded by "
                 "P13/P14 instead (r <= 1 by construction), so neither parameter is the thing to measure."
-            ) if saturated_in_deposit_size else "not saturated; deposit size still moves it.",
+            ) if saturated_in_deposit_size else (
+                "NOT SATURATED. Deposit size moves the requirement once the cleared draws are "
+                "separated out, which is the corrected reading."
+            ),
+        },
+        "c_where_no_budget_binds_and_that_is_the_WORSE_answer": {
+            "the_relayed_complement": (
+                "when the harm test returns that no budget binds, that can mean the agent "
+                "contributes nothing to the row at all -- unreachable rather than under-dosed -- "
+                "which is worse than a budget that binds, because a budget can be rearranged."
+            ),
+            "this_line_has_one_and_it_is_already_on_the_record": (
+                "the anthracycline. It breaks no budget anywhere in the programme and it is scored "
+                "as contributing ZERO to closure: it removes no cells, and what it does is make a "
+                "partner's target 0.7 to 2.5 logs smaller by slowing growth. Recorded in "
+                "hsa_verdict.STORED['doxorubicin']['contributes_to_closure'] = 0. So the complement "
+                "is confirmed here, with a named instance, and it was not found by this pass."
+            ),
+            "and_it_is_NOT_inert": (
+                "the band stratum's cleared share falls from 0.838 to 0.651 without its slowing, so "
+                "zero contribution to CLOSURE is not the same as zero effect, and the record says "
+                "so rather than filing it as dead weight."
+            ),
         },
         "verdict": (
             "THE BRAIN ROW IS SHORT ON BOTH, AND THEY BELONG TO DIFFERENT AGENTS. The agent in hand "

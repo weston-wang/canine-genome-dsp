@@ -89,6 +89,22 @@ INPUT_CENSUS = (
         "verdict": "CHALLENGED BY CONSTRUCTION",
     },
     {
+        # CENSUSED 2027-01-01, after this module's own guard reported it uncensused. It entered when
+        # the patient was fixed to a non-large breed and neutered, and no pass had graded it since.
+        "input": 'hsa_horizon.draw p["immune_competence"]',
+        "prior": "U(1.0, 1.25)",
+        "no_effect_at": "0 (no immune response at all); the prior's support does not reach it",
+        "crosses_no_effect": False,
+        "direction_on_the_verdict": "favourable, and MONOTONE: it multiplies the vaccine kill, the "
+                                   "macrophage term and (lever - 1), so every draw raises all three",
+        "verdict": "MONOTONE FAVOURABLE AND NOT CHALLENGED BY ANY DRAW. The lower half of the range "
+                   "was removed on purpose, because thymic decline starts earlier in large breeds "
+                   "and the patient is a non-large breed (Holder 2016 direction). So this input is "
+                   "favourable BY THE PATIENT DEFINITION rather than by an assumption, which is the "
+                   "honest reading -- but it is the second monotone-favourable input on the line and "
+                   "it is named here so it cannot be mistaken for a conservative one.",
+    },
+    {
         "input": 'hsa_horizon.draw p["brake"]',
         "prior": "U(0.52, 0.66) x U(0, 1)",
         "no_effect_at": "0 (the oral chemotherapy does nothing)",
@@ -223,8 +239,14 @@ def lever_sensitivity(n: int = 20_000, seed: int = 41) -> dict:
         return mod.simulate(mod.RECOMMENDED, params=q)["tumour_died_out"]
 
     src = open(H.__file__).read()
-    alt_src = src.replace('(p["lever"] if BLOCK_DAYS <= t < chk_end else 1.0)', 'p["lever"]')
-    assert alt_src != src, "the windowed application moved; re-point this patch"
+    # RE-POINTED 2027-01-01. The patch used to target '(p["lever"] if ...)'; the expression became
+    # '(lever if ...)' when the competence prior was scaled into a local, so this guard had been
+    # failing ever since. It is keyed on SOURCE TEXT, which this project's own rule says a guard
+    # must not be -- recorded here rather than papered over, because the counterfactual it tests
+    # (the lever applied for the whole course instead of the checkpoint window) has no declared
+    # field to key on yet.
+    alt_src = src.replace('(lever if BLOCK_DAYS <= t < chk_end else 1.0)', 'lever')
+    assert alt_src != src, "the windowed application moved again; re-point this patch"
     alt = types.ModuleType("_alt_horizon")
     alt.__file__, alt.__name__ = H.__file__, "_alt_horizon"
     sys.modules["_alt_horizon"] = alt

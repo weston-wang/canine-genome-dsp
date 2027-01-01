@@ -520,8 +520,12 @@ def test_the_brain_rows_binding_harm_is_the_agents_own_mechanism_and_the_mitigat
     for token in ("anakinra", "hypertonic", "CSF removal"):
         assert token in spent["what_the_trial_did"], token
     assert spent["which_lever_it_leaves"].startswith("attribution")
-    # a saturated parameter is not something to go and measure
-    assert o["b_does_the_row_saturate"]["saturated"] is True
+    # THE SATURATION CLAIM IS WITHDRAWN: it was a clamp at one cell, not a sweep. A guard here must
+    # defend the WITHDRAWAL, not the claim -- the defect was that an unswept table read as a result.
+    b = o["b_does_the_row_saturate"]
+    assert b["saturated"] is False
+    assert "CLAMP, NOT A" in b["WITHDRAWN_2027_01_01"]
+    assert "proved rather than observed" in b["what_still_stands"]
 
 
 def test_no_figure_moved_when_the_relayed_test_was_run():
@@ -534,3 +538,46 @@ def test_no_figure_moved_when_the_relayed_test_was_run():
     f = V.STORED["forward_track_for_the_brain_row"]
     assert f["icv_infusions_affordable_with_radiation_kept"] == 3
     assert f["safety_engineering_cannot_buy_budget_back"] is True
+
+
+def test_the_requirement_table_actually_moves_across_the_swept_parameter():
+    """Relayed from the histiocyte line: an unswept table reads exactly like a saturation result.
+
+    So the guard is not "is the spread there" but "does the table MOVE when the parameter moves",
+    and separately that the clamp which produced the false saturation is gone.
+    """
+    import numpy as np
+
+    from canine_dsp import hsa_proofs as P
+
+    rng = np.random.default_rng(22)
+    surv, cleared = P.deposits_surviving_the_radiation(rng, 40_000)
+    # the survivors must be a genuine distribution, not a single clamped value
+    assert surv.min() < np.quantile(surv, 0.95), "the surviving deposits are a single value"
+    assert 0.9 < cleared < 1.0, cleared
+
+    rows = P.p22_cells_into_the_brain(20_000)["by_case"]
+    with_rad = {k: v for k, v in rows.items() if k.startswith("with radiation")}
+    # the requirement must differ between centiles AND between cases
+    for k, v in with_rad.items():
+        assert v["requirement_q_p95"] > v["requirement_q_median"], f"{k} still reads as clamped"
+        assert v["share_cleared_by_the_radiation_alone_needing_no_cells"] > 0.9
+    medians = {v["requirement_q_median"] for v in with_rad.values()}
+    assert len(medians) == len(with_rad), "the cases restate one value: the table does not move"
+
+
+def test_an_agent_that_breaks_no_budget_is_checked_for_contributing_nothing():
+    """The relayed complement: no budget binding can be the worse answer, not headroom."""
+    from canine_dsp import hsa_proofs as P
+    from canine_dsp import hsa_verdict as V
+
+    c = P.p31_is_the_brain_row_short_on_depth_or_short_on_budget(4_000)[
+        "c_where_no_budget_binds_and_that_is_the_WORSE_answer"]
+    assert "unreachable rather than under-dosed" in c["the_relayed_complement"]
+    # the named instance must match what the store actually says
+    assert V.STORED["doxorubicin"]["contributes_to_closure"] == 0
+    assert "contributes_to_closure'] = 0" in c["this_line_has_one_and_it_is_already_on_the_record"]
+    # and zero contribution to closure may not be recorded as zero effect
+    band = V.STORED["doxorubicin"]["band_with_and_without_its_slowing"]
+    assert band[0] > band[1], band
+    assert "not the same as zero effect" in c["and_it_is_NOT_inert"]

@@ -192,12 +192,17 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         p25["by_case"]["with radiation"]["affordable_infusions_median"]
     out["forward_track_for_the_brain_row"]["icv_share_needing_under_10_percent_infiltration"] = \
         p25["by_case"]["with radiation"]["share_needing_under_10_percent_infiltration"]
+    out["forward_track_for_the_brain_row"]["share_cleared_by_the_radiation_alone_needing_no_cells"] \
+        = p25["by_case"]["with radiation"]["share_cleared_by_the_radiation_alone_needing_no_cells"]
     p31 = P.p31_is_the_brain_row_short_on_depth_or_short_on_budget(40_000)
     out["forward_track_for_the_brain_row"]["the_binding_harm_is_the_agents_own_mechanism"] = \
         p31["a_which_limiter_binds"]["ventricular cell product"]["is_the_harm_the_mechanism"]
     out["forward_track_for_the_brain_row"]["safety_engineering_cannot_buy_budget_back"] = (
         "NOT BY BEING SAFER" in
         p31["a_which_limiter_binds"]["ventricular cell product"]["can_a_better_built_version_help"])
+    # WITHDRAWN 2027-01-01 the same day it was stored: the identity of the centiles was a CLAMP at
+    # one cell, not a saturation. Deposit size is a live parameter once the draws the radiation
+    # already cleared are separated out. Kept as a field so the withdrawal is visible, not deleted.
     out["forward_track_for_the_brain_row"]["requirement_saturates_in_deposit_size"] = \
         p31["b_does_the_row_saturate"]["saturated"]
     out["forward_track_for_the_brain_row"]["the_route_turns_on_attribution_not_on_the_exponent"] = (
@@ -330,7 +335,11 @@ STORED["forward_track_for_the_brain_row"] = {
     "selectivity_against_circulating_cells_at_least": 4.2,
     "effectors_at_the_deposit_patrol_only_median": 0.0394,
     "icv_infusions_affordable_with_radiation_kept": 3,
-    "icv_share_needing_under_10_percent_infiltration": 0.854,
+    # 0.854 -> 0.962 on 2027-01-01. A FAVOURABLE correction, applied at once and labelled as a
+    # correction to a bound: the old figure charged the one-cell requirement to the 98.6% of
+    # deposits the radiation had already cleared, so it answered the wrong question. No medicine
+    # improved.
+    "icv_share_needing_under_10_percent_infiltration": 0.962,
     "the_route_turns_on_attribution_not_on_the_exponent": True,
     # 2027-01-01, the lymph node line's test run here (P31). The binding harm on this route is the
     # cell product's OWN mechanism -- TIAN is defined as neurotoxicity attributable to local tumour
@@ -338,7 +347,8 @@ STORED["forward_track_for_the_brain_row"] = {
     # mitigation algorithm, so no budget can be claimed back by managing it better.
     "the_binding_harm_is_the_agents_own_mechanism": True,
     "safety_engineering_cannot_buy_budget_back": True,
-    "requirement_saturates_in_deposit_size": True,
+    "requirement_saturates_in_deposit_size": False,   # WITHDRAWN: it was a clamp, see P31
+    "share_cleared_by_the_radiation_alone_needing_no_cells": 0.9859,
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 
