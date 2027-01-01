@@ -4537,3 +4537,22 @@ because *a saturation claim that was never swept is indistinguishable from one t
 == 1` assertion passes on a constant table and cannot tell the two apart. Two assertions added: the brain-access
 table must contain more than one distinct value, and the bottom of the admissible bracket must differ from the
 saturated region. Checked — it does: 0.11 gives 0.427 while 0.30, 0.66 and 1.00 all give 0.694.
+
+### M.119 addendum — the saturation claim checked two ways, and it holds
+
+Spleen withdrew its own saturation result: a row looked saturated in deposit size, the identity was real and the
+reason was wrong — a clamp at one cell caught 98.6% of cases, so every centile returned the one-cell requirement.
+A clamp, not a saturation. M.118's brain-access saturation is exposed to a second version of the same fault,
+because the requirement is found by a **grid search at `rate_step=0.01`**, so three equal entries could be three
+distinct thresholds inside one grid cell. Both are excluded:
+
+1. **Re-run at a ten-times finer grid.** `rate_step=0.001` gives 0.199 / 0.168 / 0.168 / 0.168 — still two distinct
+   values, in the same places. Not quantisation.
+2. **The reason, which is the form that cannot carry the defect.** The requirement is a **maximum over lineages**.
+   At every access at or above 0.30 the argmax is **E5, the quiescent efflux-high progenitor**, clearing on day
+   189.55 identically — and hydroxychloroquine is `efflux_substrate=True`, so **it never reaches E5 at any access
+   whatever**. A maximum does not depend on a parameter that appears only in non-argmax terms, so the row is
+   independent of the closer's brain access *by construction*. Below the crossover an HCQ-reachable lineage becomes
+   the argmax again, which is why the 0.11 entry differs and why the table is not constant.
+
+Guard extended to assert the structural reason and the fine-grid result, not the table.

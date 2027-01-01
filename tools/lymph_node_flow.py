@@ -86,6 +86,11 @@ def _conditions() -> str:
     from canine_dsp import lymphoma_coverage as CV
     from canine_dsp import lymphoma_marrow_stratum as MS
     from canine_dsp import lymphoma_sustained as S
+    from canine_dsp import lymphoma_eye as EYE
+
+    _EYE_TOTALS = {k: v["total"]
+                   for k, v in EYE.the_eye_closes_on_two_delivery_changes()["by_configuration"].items()}
+
     from canine_dsp import lymphoma_t_cns_corner as TC
     from canine_dsp.core import lymphoma_grounded as GR
 
@@ -130,6 +135,15 @@ def _conditions() -> str:
         "is %.2fx in dose, or %.3f on that budget. Both loads rest on zero-event rule-of-three bounds, which "
         "over-charge by construction, so one canine series reporting real immune-mediated event rates for "
         "either construct would move this either way.</p>"
+        "<h3>The eye, charged across the whole course</h3>"
+        "<p class=w>Of the thirteen agents in the two stored programmes, only one carried a cost to the eye. "
+        "Charged properly, the eye budget reaches %.3f against the 1.0 the gate allows, so the programme as "
+        "stored did not pass it &mdash; invisibly, because two of the three contributors were charged nothing. "
+        "Two changes pay for it and <b>neither reduces any dose</b>, so no clearing requirement moves: a saline "
+        "eye rinse through each cytarabine infusion, and the same conditioning radiation delivered at a low dose "
+        "rate (which is what decides radiation cataract &mdash; not the total dose, and not the fractionation). "
+        "Neither alone is enough (%.3f and %.3f); together %.3f, inside the budget. A cataract is charged as an "
+        "operation, not as the loss of the eye: 38 of 42 were corrected by lens implantation.</p>"
         "<h3>The one cost that is bounded rather than closed</h3>"
         "<p class=w>The closer's ocular risk. Longest course %s. %s On a cumulative-dose equivalence that is "
         "%s of the exposure at which human risk is still under 1%%, and the course would have to run %.1f years "
@@ -139,6 +153,10 @@ def _conditions() -> str:
             100 * CV.the_intralesional_nk_route_cannot_be_the_systemic_closer()["weakest_requirement"],
             CV.B_CNS_COVERAGE_FLOOR,
             E(marrow["toxicity_side"]), with_closer[1e10]["B"], with_closer[1e10]["T"],
+            _EYE_TOTALS["stored: high dose rate, no eye rinse"],
+            _EYE_TOTALS["eye rinse only"],
+            _EYE_TOTALS["low dose rate only"],
+            _EYE_TOTALS["low dose rate AND the eye rinse"],
             TC.CLOSURE_NEEDS_DUAL_DOSE_AT_LEAST, TC.BUDGET_NEEDS_DUAL_DOSE_AT_MOST,
             TC.the_intervals_are_disjoint()["gap_in_dose"],
             TC.the_intervals_are_disjoint()["gap_on_the_immune_budget"],

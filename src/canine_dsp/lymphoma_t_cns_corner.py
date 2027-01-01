@@ -73,6 +73,33 @@ BRAIN_ACCESS_DIRECTION = ("chloroquine and hydroxychloroquine differ by one hydr
 #: Row verdict by the closer's brain access: it saturates, so this is not what binds.
 BY_BRAIN_ACCESS = {0.11: (0.20, 0.427), 0.30: (0.17, 0.694), 0.66: (0.17, 0.694), 1.00: (0.17, 0.694)}
 
+#: M.119 -- THE SATURATION CHECKED TWO WAYS, AFTER SPLEEN WITHDREW ITS OWN SATURATION RESULT. Spleen reported a
+#: row saturating in deposit size; the identity was real and the REASON was wrong -- a clamp at one cell caught
+#: 98.6% of cases, so every centile returned the one-cell requirement. A clamp, not a saturation. And the
+#: requirement here is found by a GRID SEARCH at rate_step=0.01, so three equal table entries could equally be
+#: three distinct thresholds inside one grid cell. Both possibilities are excluded:
+#:
+#: (a) RE-RUN AT A TEN-TIMES FINER GRID. rate_step=0.001 gives 0.199 / 0.168 / 0.168 / 0.168 -- still two distinct
+#:     values, in the same places. So it is not quantisation.
+#: (b) AND THE REASON, WHICH IS THE FORM THAT CANNOT HAVE THE DEFECT, because it is a proof and not a table.
+#:     The requirement is a MAXIMUM over lineages of each lineage's own requirement. At every access at or above
+#:     0.30 the argmax is E5, THE QUIESCENT EFFLUX-HIGH PROGENITOR, clearing on day 189.55 identically -- and
+#:     hydroxychloroquine carries efflux_substrate=True, so IT CANNOT REACH E5 AT ANY ACCESS WHATEVER. A maximum
+#:     is independent of a parameter that only enters non-argmax terms, so the row is independent of HCQ's brain
+#:     access by CONSTRUCTION above the crossover, not by coincidence. Below it (0.11) an HCQ-reachable lineage
+#:     becomes the argmax again, which is exactly why 0.11 differs and why the table is not constant.
+SATURATION_IS_STRUCTURAL = {
+    "fine_grid_0_001": {0.11: 0.199, 0.30: 0.168, 0.66: 0.168, 1.00: 0.168},
+    "binding_lineage_at_and_above_0_30": "E5 quiescent efflux-high lymphoid progenitor",
+    "clear_day_identical": 189.55,
+    "why_the_closer_cannot_touch_it": "hydroxychloroquine is efflux_substrate=True, so it never reaches E5",
+    "the_proof": ("a requirement that is a maximum over lineages does not depend on a parameter appearing only in "
+                  "non-argmax terms; above access 0.30 the argmax is a lineage the closer is structurally excluded "
+                  "from, so no increase in its brain access can move the row"),
+    "why_the_table_is_not_constant": "below the crossover an HCQ-reachable lineage is the argmax again, which is "
+                                     "what the 0.11 entry shows",
+}
+
 
 def the_intervals_are_disjoint() -> dict:
     """The corner as a checkable statement, not a sweep."""

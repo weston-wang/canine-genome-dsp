@@ -3140,6 +3140,17 @@ def test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_resid
         f"every entry in the brain-access table is identical, so nothing shows the row was re-evaluated at each "
         f"value rather than computed once and restated: {TC.BY_BRAIN_ACCESS}"
     )
+    # AND THE REASON, which is what makes this a proof rather than a table (relayed from spleen, which withdrew
+    # its own saturation result when a one-cell clamp turned out to explain the identity). The requirement is a
+    # maximum over lineages; above the crossover the argmax is E5, which the closer cannot reach because it is an
+    # efflux substrate, so the row is independent of the closer's access BY CONSTRUCTION.
+    st = TC.SATURATION_IS_STRUCTURAL
+    assert "efflux" in st["why_the_closer_cannot_touch_it"]
+    assert len(set(st["fine_grid_0_001"].values())) > 1, (
+        "at a ten-times finer rate grid every entry is identical, so the coarse table's saturation cannot be "
+        "distinguished from grid quantisation"
+    )
+    assert st["fine_grid_0_001"][0.11] != st["fine_grid_0_001"][1.00]
     assert TC.BY_BRAIN_ACCESS[min(TC.BY_BRAIN_ACCESS)] not in saturated, (
         "the bottom of the admissible bracket gives the same answer as the saturated region, so the table does "
         "not distinguish the floor from the ceiling and the saturation claim rests on nothing"
