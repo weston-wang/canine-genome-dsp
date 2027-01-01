@@ -6571,3 +6571,11 @@ Every open row read at 139 / 278 / 556 / 820 days, strict reading, share of the 
 So the two soft rows hold even at half the old divisor, and the marrow is the row the window decides:
 it is the one site whose verdict moves with this figure. No longer course is documented in this disease
 in English, Japanese, Chinese or Korean.
+
+Also found in the same sweep: the divisor is written as four separate literals
+(`the_objective_cannot_see_depth`, `escape_by_escape`, `ten_year_horizon`, `log_kill`), so correcting
+one would leave the others reporting the old figure, and every guard compares a module against itself.
+A test now reads all four and fails if they disagree. And a SECOND window from a departed agent:
+`log_kill.NEUROPATHY_WINDOW_DAYS` is 84 days, four cycles before an epothilone's neuropathy binds, and
+no epothilone is in this programme. It decides nothing today, so it is recorded rather than removed and
+goes live if a future programme adds that class.

@@ -27,3 +27,11 @@ def test_the_open_rows_are_read_at_every_window_and_nothing_closes_by_lengthenin
     marrow = "bone marrow as a TUMOUR site"
     assert t[139][marrow]["rate_needed_at_the_strict_reading"] > t[556][marrow]["rate_needed_at_the_strict_reading"]
     assert t[139][marrow]["share_that_supplies_it"] <= t[556][marrow]["share_that_supplies_it"]
+
+
+def test_the_four_definitions_of_the_divisor_agree_and_the_second_departed_window_is_named():
+    d = w.the_divisor_has_four_definitions()
+    assert d["all_equal"], d["values"]
+    assert set(d["values"]) == set(w.WHERE_IT_IS_WRITTEN)
+    name, days, why = d["a_second_departed_window"]
+    assert days == 84.0 and "not given here" in why

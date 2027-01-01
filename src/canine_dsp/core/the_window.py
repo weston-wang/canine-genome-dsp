@@ -113,3 +113,40 @@ def every_open_row_across_the_window(n: int = 20_000) -> dict:
 def the_requirement_is_one_over_the_window(logs: float = 6.5) -> dict:
     """The arithmetic itself, so the sensitivity is not a claim but a consequence."""
     return {f"{int(w)} days": round(logs * lk.LN10 / w, 4) for w in WINDOWS_READ_AT}
+
+
+#: WHERE THE DIVISOR IS WRITTEN. It is defined in four places, each as its own literal, which is the
+#: single-source defect in the shape that matters: a correction to one of them would have left the
+#: others reporting the old figure, and the guards compare each module against itself.
+WHERE_IT_IS_WRITTEN = (
+    "the_objective_cannot_see_depth.WINDOW_DAYS",
+    "escape_by_escape.WINDOW_DAYS",
+    "ten_year_horizon.DOSING_WINDOW_DAYS",
+    "log_kill.LONGEST_DOCUMENTED_DOSING_DAYS",
+)
+#: ANOTHER WINDOW FROM A DEPARTED AGENT, found in the same sweep: log_kill.NEUROPATHY_WINDOW_DAYS is
+#: 84 days, four cycles before an EPOTHILONE's neuropathy binds, and no epothilone is in this
+#: programme either. It is reported beside the others in log_kill's own tables and decides nothing,
+#: so it is recorded rather than removed; a future programme that adds that class makes it live.
+A_SECOND_DEPARTED_WINDOW = ("log_kill.NEUROPATHY_WINDOW_DAYS", 84.0, "an epothilone, not given here")
+
+
+def the_divisor_has_four_definitions() -> dict:
+    """Read each place the divisor is written and assert they still agree."""
+    from . import escape_by_escape as x
+    from . import ten_year_horizon as tyh
+    from . import the_objective_cannot_see_depth as ocs
+
+    values = {
+        "the_objective_cannot_see_depth.WINDOW_DAYS": ocs.WINDOW_DAYS,
+        "escape_by_escape.WINDOW_DAYS": x.WINDOW_DAYS,
+        "ten_year_horizon.DOSING_WINDOW_DAYS": float(tyh.DOSING_WINDOW_DAYS),
+        "log_kill.LONGEST_DOCUMENTED_DOSING_DAYS": lk.LONGEST_DOCUMENTED_DOSING_DAYS,
+    }
+    return {
+        "values": values,
+        "all_equal": len(set(values.values())) == 1,
+        "the_risk": ("four literals for one figure: correcting one leaves the rest reporting the old "
+                     "number, and every guard compares a module against itself"),
+        "a_second_departed_window": A_SECOND_DEPARTED_WINDOW,
+    }
