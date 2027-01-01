@@ -327,3 +327,13 @@ def the_senolytic_on_the_fluid_row() -> dict:
         fl.ROUTE = original
     out["track"] = "FORWARD: nothing here enters the in-hand count"
     return out
+
+
+#: RULED BY THE USER, 2027-01-01, on a card asking "Allow a no-operation arm when the disease is only
+#: in the spinal fluid?": the option chosen reads "Fluid-only dogs skip it". It covers that
+#: presentation and nothing wider: a dog with a mass is still operated on, whatever its size, and
+#: the project's entry condition (after debulking) stands for every dog with a mass.
+THE_OPERATION_BY_PRESENTATION = {
+    "disease in the fluid only, no mass": "not operated",
+    "a mass of any size": "operated",
+}

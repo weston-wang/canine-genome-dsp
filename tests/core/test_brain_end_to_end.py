@@ -84,3 +84,12 @@ def test_the_senolytic_row_is_forward_and_its_harm_competes_with_the_spinal_fiel
             assert room == sorted(room, reverse=True)
             need = row["in_dish_effect_needed_in_the_fluid"]
             assert need[0.58] >= need[0.82]
+
+
+def test_the_no_operation_ruling_covers_fluid_only_disease_and_nothing_wider():
+    r = b.THE_OPERATION_BY_PRESENTATION
+    assert r["disease in the fluid only, no mass"] == "not operated"
+    assert r["a mass of any size"] == "operated"
+    # the ruling agrees with the computed winner for the presentation it covers
+    assert b.the_operation_decided_by_net_survival()["by_presentation"][
+        "disease in the fluid only, no mass"]["winner"] == "not operated"
