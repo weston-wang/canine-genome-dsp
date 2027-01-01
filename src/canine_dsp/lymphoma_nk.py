@@ -44,9 +44,19 @@ YIELD_CEILING = 259e6                   # one product's measured yield, so a dos
 WEIGHT_KG = (5.0, 15.0)
 #: Burden in remission (the induction arm, M.87).
 BURDEN = 1e8
-#: The dominant unknown: what share of an infused systemic dose reaches the nodal/marrow compartment. Log-uniform and
-#: deliberately wide, because nothing measures it in the dog. The upper end is generous to lymphocyte homing, the lower end
-#: is antibody-like tissue access.
+#: MEASURED (section M.91), so this is no longer a bare prior. PMID 32034075 (doi 10.1158/1078-0432.CCR-19-2897) labelled ex
+#: vivo expanded rhesus macaque NK cells with 89Zr-oxine and tracked them by serial PET/CT after infusing 23.5 +/- 2.0e6
+#: cells/kg -- the same order as the dog trial's 7.5e6/kg. Cells localised to the LUNG FIRST, then liver and spleen, and
+#: reached marrow only at low levels: AT DAY 1, 3.4% OF INFUSED NK CELLS WERE IN MARROW, against 22.1% for haematopoietic
+#: stem and progenitor cells infused the same way. So marrow is one of the WORST compartments for an infused NK cell, not
+#: one of the best, and the intuition that "in marrow the blood is the tissue" is measured to be wrong.
+#: DIRECTION (rule 15): measured in a tumour-free, non-lymphodepleted animal, and both tumour inflammation and
+#: lymphodepletion raise homing, so 3.4% is a FLOOR. The HSPC figure is carried as the generous ceiling -- what marrow would
+#: get if NK cells homed like progenitors, which they demonstrably do not.
+TRAFFICKING_MARROW_MEASURED = 0.034
+TRAFFICKING_CEILING_IF_THEY_HOMED_LIKE_PROGENITORS = 0.221
+#: The prior kept for compartments the imaging study does not resolve separately (peripheral and deep nodes). Its geometric
+#: mean is 0.030, essentially the measured marrow value, so the measurement CONFIRMS the prior rather than moving it.
 TRAFFICKING = (0.003, 0.30)
 #: How lysis scales with effector:target below the reference ratio. 1.0 is linear, 0.5 strongly sub-linear. The paper's own
 #: 12.5:1 -> 60% against 1.6:1 -> "much less" is consistent with this range and rules out a flat (exponent 0) reading.

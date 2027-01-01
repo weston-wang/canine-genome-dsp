@@ -3077,3 +3077,50 @@ the marrow, and those stay on the systemic figure of 4%. So the honest verdict i
 accessible nodal disease is closed by the local route, while marrow and deep nodal disease is not, and that split is the next
 thing to score site by site. It also means the radiation pairing has to be scored per site for the same reason, with its
 fractions and anaesthetic episodes charged, which is not yet done.
+
+## M.91 - the arriving fraction is MEASURED, and it refutes the marrow intuition rather than confirming it
+
+M.90 named trafficking as the dominant unknown and said it was the thing to measure. That is the stopping point Wes has
+barred, so it was derived instead -- and it turns out not to need deriving, because it has been **measured directly by
+imaging**.
+
+**PMID 32034075** (doi 10.1158/1078-0432.CCR-19-2897, NIH): ex vivo expanded **rhesus macaque** NK cells labelled with
+89Zr-oxine and tracked by serial PET/CT after infusion of **23.5 +/- 2.0e6 cells/kg** -- the same order as the dog trial's
+7.5e6/kg. Labelling did not alter phenotype, viability or function. The result:
+
+- cells localise to the **LUNG FIRST**, then liver and spleen, and reach marrow only at low levels;
+- **at day 1, 3.4% of infused NK cells were in bone marrow, against 22.1% for haematopoietic stem and progenitor cells**
+  infused the same way.
+
+**This refutes the natural hypothesis.** It was suggested that marrow might escape the arriving-fraction penalty because in
+marrow the blood is the tissue. Measured, marrow is **one of the worst compartments for an infused NK cell, not one of the
+best** -- six-fold below progenitor cells homing to the same place. The hypothesis was reasonable and it is wrong, and it is
+worth recording as wrong because the opposite assumption would have closed the marrow row for free.
+
+**What it does to the verdict**, with the fraction fixed at its measured value rather than swept:
+
+| arriving fraction | median effector:target | rate/day (p5 / median / p95) | share meeting 0.22/day | meeting 0.30/day |
+|---|---|---|---|---|
+| **3.4%, MEASURED, marrow** | 0.025 | 0.0071 / 0.031 / 0.120 | **0.000** | **0.000** |
+| 22.1%, the generous ceiling (if they homed like progenitors) | 0.166 | 0.042 / 0.125 / 0.330 | 0.227 | 0.085 |
+| 100%, intra-lesional | 0.751 | 0.172 / 0.392 / 0.750 | 0.875 | 0.704 |
+
+**The marrow row is not open at 4% -- it is shut.** M.90's 4% came from a swept prior whose upper tail was doing the work;
+pinning the fraction at the measured value removes that tail and the share goes to **zero at both requirements**. And the
+conclusion is robust across the whole range, because even the deliberately generous progenitor-homing ceiling reaches only
+22.7%.
+
+**Direction, as rule 15 requires.** The 3.4% was measured in a **tumour-free, non-lymphodepleted** animal, and both tumour
+inflammation and lymphodepletion raise homing, so it is a **FLOOR**. That cuts the right way for honesty: the floor already
+gives zero, and the ceiling gives 22.7%, so the row does not close anywhere in between.
+
+**What this names as the lever, and it is the axis search.** The cells go to the lung first. If first-pass pulmonary trapping
+is what consumes the dose, then the productive search is over routes that **bypass the lung** -- intra-lesional, which is
+measured to work, and intra-arterial, which is not yet scored here -- or over a construct engineered to home rather than be
+placed, or over a mechanism that does not require arriving at all, which is the metabolic-dependency axis M.46 identified as
+the one axis in this catalogue with no generic-independence escape. Repeating the systemic route at a higher dose is ruled
+out by arithmetic: the product's own measured yield ceiling is 259e6 cells, so dose cannot buy the missing order of
+magnitude.
+
+**Languages**: English. The three trafficking and mechanism anchors are US and Swedish groups; the corroborating CAR-T
+engineering paper is Chinese, published in English.
