@@ -765,6 +765,46 @@ def the_window_section() -> str:
   English, Japanese, Chinese or Korean.</p></div>"""
 
 
+def the_site_as_theorems() -> str:
+    """Tonight's corrections, generated from the modules that hold them rather than written here.
+
+    The generator had imported NONE of these, so the page could match its own last build and still
+    show a superseded reason. That is the store check one layer out.
+    """
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    rad = thm.the_radiation_rows_as_theorems()
+    rows = "".join(
+        f"<tr><td>{e(k)}</td><td class='num'>{v['threshold_alpha_per_gy']}</td>"
+        f"<td>{e(v['the_failure_region'])}</td></tr>"
+        for k, v in rad.items())
+    axes = thm.the_axes_enumerated_for_the_outer_parenchyma()
+    cov = axes["what_convection_actually_buys_and_it_is_the_surprise"]
+    dev = thm.the_whole_head_field_derived()
+    reach = thm.which_reach_terms_multiply_and_which_cap()
+    cat = thm.the_catalogue_against_what_the_branch_has_derived()
+    pos = cp.render().strip()
+    return f"""<div class="sec"><h2>Every row of this site as a theorem</h2>
+  <p>The field is linear in radiosensitivity, so each field-carried row reduces to a threshold rather
+  than to a share: the row closes if and only if the radiosensitivity clears the figure below.</p>
+  <table><thead><tr><th>Row</th><th>&alpha; needed per Gy</th><th>Where it fails</th></tr></thead>
+  <tbody>{rows}</tbody></table>
+  <h3>Why the outer brain has one closer</h3>
+  <p>{e(cov["the_finding"])}</p>
+  <p><b>{e(cov["THE_DEEP_REASON_THE_ROW_HAS_ONE_CLOSER"])}</b></p>
+  <p>{e(dev["THE_FAILURE_REGION"])}</p>
+  <p>{e(dev["WHAT_IT_DOES_BUY_AND_IT_IS_MORE_THAN_THE_CATHETER"]["why"])}</p>
+  <h3>Access multiplies a rate; coverage caps the total</h3>
+  <p>{e(reach["THE_RIM_ROW_RESTATED_AND_THIS_IS_A_NARROWING"]["the_honest_form"])}</p>
+  <p>{e(reach["THE_RIM_ROW_RESTATED_AND_THIS_IS_A_NARROWING"]["WHY_THE_ROW_STILL_STANDS"])}</p>
+  <h3>What the selection can see</h3>
+  <p>{e(cat["THE_ONE_THAT_MATTERS_AND_IT_IS_THE_LINE_S_ONLY_CLOSER"]["WHY_IT_IS_INVISIBLE_RATHER_THAN_WRONG"])}</p>
+  <p>{e(cat["WHAT_THIS_DOES_NOT_CHANGE"])}</p>
+  <h3>The position as the code holds it</h3>
+  <pre>{e(pos)}</pre></div>"""
+
+
 def main(src: str, out: str) -> None:
     page = open(src).read()
     page = page.replace("</style>", CSS + "</style>", 1)
@@ -777,7 +817,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + where_it_stands() + the_death_charge_and_the_best_version() + the_fluid_row_that_does_not_close() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_time_course_found() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + where_it_stands() + the_death_charge_and_the_best_version() + the_fluid_row_that_does_not_close() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_time_course_found() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + the_site_as_theorems() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 

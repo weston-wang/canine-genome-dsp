@@ -1518,3 +1518,85 @@ def which_reach_terms_multiply_and_which_cap(draws: int = 200000) -> dict:
             "needing a homing receptor. It is NOT admissible anywhere it would enter as a coverage, "
             "because there a ceiling flatters."),
     }
+
+
+# ------------- an agent filed as assumed while the branch has derived it is a search defect with no cost
+
+def the_catalogue_against_what_the_branch_has_derived() -> dict:
+    """Relayed from the lymph node line: a strength filed as assumed while the branch has ALREADY
+    derived it is a search defect WITH NO VISIBLE COST, because no computed figure is wrong anywhere --
+    the damage is entirely to what the selection can see, and a skipped agent leaves no trace.
+
+    Run here against every catalogue entry. The register already holds read depth per source, so this
+    is a comparison rather than a search.
+    """
+    import dataclasses
+
+    from . import catalogue as cat
+    from . import one_measurement_one_rate as omr
+
+    credited = {dataclasses.asdict(c).get("agent", "") for c in omr.CREDITED}
+    rows = {}
+    for a in cat.agents_in(cat.PARENCHYMA):
+        note = a.note or ""
+        rows[a.name] = {
+            "catalogue_effective_logs_per_day": round(a.potency * a.duty * a.access, 5),
+            "labelled_assumed": "ASSUMED" in note,
+            "has_a_credited_rate_on_this_branch": a.name.split(" (")[0] in {
+                c.split(" (")[0] for c in credited},
+        }
+
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    rad = [a for a in cat.agents_in(cat.PARENCHYMA) if a.name == "radiation"][0]
+    cat_eff = rad.potency * rad.duty * rad.access
+
+    return {
+        "rows": rows,
+        "THE_ONE_THAT_MATTERS_AND_IT_IS_THE_LINE_S_ONLY_CLOSER": {
+            "agent": "radiation",
+            "what_the_catalogue_carries": (
+                f"A RATE of {rad.potency}/day at duty {rad.duty:.4f}, which is a 21-day course averaged "
+                f"over a year: {cat_eff:.5f} effective logs a day, {cat_eff * 278:.2f} logs over the "
+                f"window."),
+            "what_the_branch_has_derived": (
+                f"A ONE-TIME DEPTH of {per_alpha:.2f} logs per unit of radiosensitivity over the course "
+                f"of record, i.e. {ADMISSIBLE_ALPHA_PER_GY[0] * per_alpha:.2f} to "
+                f"{ADMISSIBLE_ALPHA_PER_GY[1] * per_alpha:.2f} logs delivered in {rd.COURSE_DAYS:.0f} "
+                f"days -- {ADMISSIBLE_ALPHA_PER_GY[0] * per_alpha / rd.COURSE_DAYS:.3f} to "
+                f"{ADMISSIBLE_ALPHA_PER_GY[1] * per_alpha / rd.COURSE_DAYS:.3f} logs A DAY WHILE IT RUNS."),
+            "the_factor": round(
+                ADMISSIBLE_ALPHA_PER_GY[0] * per_alpha / rd.COURSE_DAYS / cat_eff, 1),
+            "WHY_IT_IS_INVISIBLE_RATHER_THAN_WRONG": (
+                "Every verdict on this line reads the derived depth, so NO REPORTED FIGURE IS WRONG. But "
+                "the SELECTION reads the catalogue, where the same agent appears as a feeble continuous "
+                "rate -- 14 times smaller a day than its own derived floor, and spread across a year "
+                "rather than paid in twelve days. AN OPTIMISER HANDED THIS ROW DISCARDS THE ONE AGENT "
+                "THAT CLOSES THREE SITES, and the discard leaves no trace in any verdict. Same class as "
+                "the margin-objective defect that hid a graft on another line, one level further back: "
+                "THERE THE OBJECTIVE COULD NOT SEE AN AGENT VALUED ON TIME, HERE THE DATA STRUCTURE "
+                "CANNOT HOLD ONE."),
+            "SECOND_DISAGREEMENT_ON_THE_SAME_AGENT": (
+                f"The catalogue carries radiation as division_gated={rad.division_gated}. The branch's "
+                f"own hidden-state work settled that in the linear-quadratic form the kill is DNA "
+                f"double-strand breakage and DOES NOT WAIT FOR MITOSIS. So the catalogue makes the field "
+                f"fail against a quiescent deposit, which is exactly the state the occult rows are in, "
+                f"while the derived model has it reaching them. BOTH DISAGREEMENTS BIAS THE SEARCH "
+                f"AGAINST THE SAME AGENT, and it is the only closer three rows have."),
+        },
+        "the_others_checked_and_clean": (
+            "The fifteen assumed potencies are barred from sites.site_kill by a structural test and "
+            "publish no closure, which the register already states and a guard already holds. The "
+            "checkpoint antibody and the depleting liposome carry sources and are deliberately kept out "
+            "of the sum on READOUT grounds, not for want of a figure. Nothing else is filed as assumed "
+            "while the branch holds a derivation for it."),
+        "WHAT_THIS_DOES_NOT_CHANGE": (
+            "NO VERDICT MOVES. Every closure on this line is computed from the derived depth and the "
+            "theorem thresholds, not from the catalogue row. The finding is about what a search could "
+            "propose, and it is recorded so that a later session re-running the selection does not "
+            "rediscover an empty answer."),
+        "the_repair_is_structural_not_a_value": (
+            "A one-time depth cannot be represented as potency x duty at all: averaging it over a year "
+            "is what destroys it. The catalogue needs a course-agent field of the kind the lymph node "
+            "line already carries, or the field stays a rate and every selection keeps discarding it. "
+            "Named here rather than patched, because changing the number would hide the shape."),
+    }

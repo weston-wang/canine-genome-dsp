@@ -8842,3 +8842,50 @@ self-flattering assumptions rather than netted. **What would change the answer:*
 inherited ceiling raises the required homing fraction above the 0.03 a plain infusion achieves, at which
 point placement stops buying the compartment and the row returns to needing a homing receptor. It is **not**
 admissible anywhere it would enter as a coverage, because there a ceiling flatters.
+
+## 2027-01-01 — THE LINE'S ONLY CLOSER IS INVISIBLE TO ITS OWN SEARCH
+
+Relayed from the lymph node line: **an agent's strength filed as assumed while the branch has already
+derived it is a search defect with no visible cost.** No computed figure is wrong anywhere, because the
+calculation always reads the derived value — the damage is entirely to what the search can see, and a
+skipped agent leaves no trace in any verdict. Run here against every catalogue entry
+(`the_catalogue_against_what_the_branch_has_derived`).
+
+**The one that matters is radiation, and it is the only closer three rows have.**
+
+| | |
+|---|---|
+| what the catalogue carries | a **rate** of 0.30/day at duty 0.0575 — a 21-day course averaged over a year — giving **0.0173 effective logs a day** |
+| what the branch has derived | a **one-time depth** of 24.32 logs per unit α, i.e. 2.92–11.67 logs in 12 days — **0.243–0.973 logs a day while it runs** |
+| the factor | **14×** smaller a day than its own derived floor |
+
+**Why it is invisible rather than wrong.** Every verdict on this line reads the derived depth, so no
+reported figure is wrong. But the *selection* reads the catalogue, where the same agent appears as a feeble
+continuous rate spread across a year rather than paid in twelve days. **An optimiser handed this row
+discards the one agent that closes three sites, and the discard leaves no trace.** Same class as the
+margin-objective defect that hid a graft on another line, one level further back: *there the objective could
+not see an agent valued on time; here the data structure cannot hold one.*
+
+**A second disagreement on the same agent.** The catalogue carries radiation as `division_gated=True`. This
+branch's own hidden-state work settled that in the linear-quadratic form the kill is DNA double-strand
+breakage and does not wait for mitosis. So the catalogue makes the field fail against a quiescent deposit —
+exactly the state the occult rows are in — while the derived model has it reaching them. **Both
+disagreements bias the search against the same agent.**
+
+**What this does not change: no verdict moves.** Every closure is computed from the derived depth and the
+theorem thresholds. The repair is structural rather than a value — a one-time depth cannot be represented as
+potency × duty at all, since averaging it over a year is what destroys it — so it is **named here rather
+than patched**, because changing the number would hide the shape.
+
+Everything else came back clean: the fifteen assumed potencies are barred from `sites.site_kill` by a
+structural test and publish no closure; the checkpoint antibody and the depleting liposome carry sources and
+are kept out of the sum on readout grounds, not for want of a figure.
+
+### The page was stale while its freshness test passed
+
+A page built from the model can be stale **while its freshness test passes**, because such a test compares
+the page against *what the builder reads* rather than against the model. The generator imported **none** of
+today's modules — not the theorem module, not the current-position renderer — so the rim's superseded
+reason, the coverage classification, the marrow closure, the device and the catheter were all absent
+however often it was rebuilt. A section generated from those modules is now in the page, and a guard asserts
+the generator imports them.

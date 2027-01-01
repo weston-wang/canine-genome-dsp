@@ -530,3 +530,42 @@ def test_the_swept_volume_transfer_carries_its_reason_rather_than_disagreeing_si
         "a ceiling used as a ceiling flatters a coverage and penalises an access, so the admissibility "
         "is conditional on which object the term is"
     )
+
+
+def test_the_page_generator_imports_the_modules_the_report_cites():
+    """A page built from the model can be STALE WHILE ITS FRESHNESS TEST PASSES, because such a test
+    compares the page against WHAT THE BUILDER READS rather than against the model. So check the
+    builder's imports, not only that the page matches its last build."""
+    import pathlib
+
+    src = pathlib.Path(__file__).resolve().parents[2] / "tools" / "histiocyte_then_now.py"
+    text = src.read_text()
+    for module in ("the_verdicts_as_theorems", "current_position"):
+        assert module in text, (
+            f"the generator does not import {module}, so every correction held there is invisible to "
+            f"the page however often it is rebuilt"
+        )
+
+
+def test_the_line_s_only_closer_is_not_invisible_to_the_selection():
+    """An agent filed as assumed while the branch has derived it is a search defect WITH NO VISIBLE
+    COST: no computed figure is wrong, and a skipped agent leaves no trace in any verdict."""
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_catalogue_against_what_the_branch_has_derived()
+    one = r["THE_ONE_THAT_MATTERS_AND_IT_IS_THE_LINE_S_ONLY_CLOSER"]
+    assert one["agent"] == "radiation"
+    assert one["the_factor"] > 5.0, (
+        "the gap between the catalogue row and the derived depth must be stated as a factor, so a "
+        "later session cannot read the catalogue row as the agent's strength"
+    )
+    assert "DATA STRUCTURE\nCANNOT HOLD ONE" in one["WHY_IT_IS_INVISIBLE_RATHER_THAN_WRONG"].replace(
+        " ", " ") or "CANNOT HOLD ONE" in one["WHY_IT_IS_INVISIBLE_RATHER_THAN_WRONG"]
+    assert "division_gated=True" in one["SECOND_DISAGREEMENT_ON_THE_SAME_AGENT"], (
+        "the second disagreement is the gating flag and it biases the search against the same agent"
+    )
+    assert "NO VERDICT MOVES" in r["WHAT_THIS_DOES_NOT_CHANGE"], (
+        "every closure is computed from the derived depth, so this is about what a search can propose"
+    )
+    assert rd.COURSE_DAYS < 30.0, "a one-time depth averaged over a year is what destroys it"
