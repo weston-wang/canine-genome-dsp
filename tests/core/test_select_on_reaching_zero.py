@@ -68,3 +68,20 @@ def test_the_route_the_programme_no_longer_gives_cannot_be_bought_by_the_solver(
     without = {**free, **sz.ROUTE_IS_NO_LONGER_GIVEN}
     assert opt.worst_margin(with_route) > 3 * opt.worst_margin(without), (
         "if this ratio collapses the inflation has been fixed at source and the pin can go")
+
+
+def test_the_kill_function_may_only_spend_dose_on_agents_the_programme_gives():
+    # the same invariant the toxicity ledger already holds, on the other side of the calculation
+    r = sz.the_kill_function_reads_the_programmes_agents()
+    assert r["clean"], (
+        "a variable belonging to an agent the programme no longer gives is still free in the kill "
+        f"function: {r['variables_of_a_departed_agent_still_free']}")
+    # and the departed route's own variables are pinned rather than merely absent from a search
+    assert r["variables_pinned_because_their_agent_departed"] == ["delivery_gain", "sessions"]
+
+
+def test_the_two_objectives_do_not_agree_once_both_read_the_same_programme():
+    # reported because the earlier 'the doses do not move' rested on the inflated comparison
+    d = sz.does_the_chosen_point_move(restarts=8)
+    assert not d["the_five_dose_variables_are_unchanged"]
+    assert "adjuncts" in d["dose_variables_that_moved_under_the_adopted_objective"]

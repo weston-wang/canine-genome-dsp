@@ -341,3 +341,42 @@ def the_margin_pick_is_arbitrary_about_clearing(seeds=(3, 4, 5, 6, 7)) -> dict:
                "returns for them is wherever the search began. Whether that point clears is then a "
                "property of the seed rather than of the programme.",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE DURABLE FORM OF THE CHECK: THE KILL FUNCTION READS THE PROGRAMME'S OWN AGENT SET
+# ---------------------------------------------------------------------------------------------
+#: The barrier-opening route was removed from the programme and its harm was taken out of the ledger
+#: hours before its GAIN was taken out of the kill function, which is the fourth instance on this line
+#: of credit outliving the agent that justified it (the others: the window divisor measured on a
+#: departed drug, a ledger row closed by a departed agent, and two notes calling a priced harm
+#: unpriced). A grep for one route's name would not have caught it and will not catch the next one.
+#: The durable check is the one the toxicity ledger already has: the set of agents the kill function
+#: can spend dose on must be the programme's own set.
+VARIABLE_TO_AGENT = {
+    "mebendazole_dose": "tablets",
+    "marizomib_dose": "proteasome inhibitor",
+    "adjuncts": "checkpoint antibody",
+    "delivery_gain": "barrier opening, no implant",
+    "sessions": "anaesthesia, per sonication",
+}
+
+
+def the_kill_function_reads_the_programmes_agents() -> dict:
+    """Which variables the kill function can spend on, and whether any belongs to a departed agent."""
+    from . import net_survival as ns
+
+    departed = set(ns.NO_LONGER_GIVEN)
+    free = {k: v for k, v in VARIABLE_TO_AGENT.items() if k not in ROUTE_IS_NO_LONGER_GIVEN}
+    unpinned_departed = {k: v for k, v in free.items() if v in departed}
+    pinned_departed = {k: v for k, v in VARIABLE_TO_AGENT.items()
+                       if k in ROUTE_IS_NO_LONGER_GIVEN and v in departed}
+    return {
+        "variables_the_kill_function_can_spend_on": sorted(free),
+        "variables_pinned_because_their_agent_departed": sorted(pinned_departed),
+        "variables_of_a_departed_agent_still_free": unpinned_departed,
+        "clean": unpinned_departed == {},
+        "why_this_rather_than_a_grep": (
+            "a name search finds the route that was already found; this asserts the INVARIANT, so "
+            "the next agent to leave the programme is caught by the same check"),
+    }
