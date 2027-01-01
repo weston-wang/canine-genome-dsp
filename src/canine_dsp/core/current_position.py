@@ -137,6 +137,11 @@ def _radiation() -> dict:
 #: fails if any of these reappears in a current-position block. Each carries why it went, because a
 #: bare forbidden list invites someone to delete the entry rather than the claim.
 SUPERSEDED_FIGURES: dict[str, str] = {
+    "the soft organs close at the capped reading": "true only at the two favourable cells-lost "
+        "readings. That share is now DERIVED for this tumour, from the macrophage lineage's normal "
+        "multinucleation and from its own CDKN2A deletion, and it sits at the LOW end - the one "
+        "reading at which the depletion alone supplies none of the requirement. The row closes on the "
+        "senolytic pairing instead, at the dose intensity the marrow budget allows",
     "33.5%": "closes-and-survivable after the half-life correction; the line is no longer scored on "
              "that share, and the bar is now extinction rather than a share of the space",
     "+0.0269": "a marrow margin that was all one drug's, before its recovery rate was measured",

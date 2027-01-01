@@ -1233,3 +1233,171 @@ def the_gradient_as_an_axis(course_days: tuple = (278.0, 820.0)) -> dict:
         },
         "searched": "English, Japanese, Chinese and Korean",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE SOFT-ORGAN ROW: FOUR CANDIDATES SCORED, AND WHERE THIS LINEAGE SITS IN THE CELLS-LOST RANGE
+# ---------------------------------------------------------------------------------------------
+#: The seven organs, with how often each is involved, ALREADY ON THIS LINE'S RECORD in sites.SITES:
+#: spleen 61.0/73.7%, liver 57.3/38.6%, lung 50.9/34.2%, abdominal node 24.3/23.9%, thoracic node
+#: 23.9/20.5%, soft tissue head/neck/trunk 15.9/16.6%, kidney 4.8/5.8%, heart 1.8/4.1% (two series).
+#: SO THE ROW IS NOT SIX RARE ORGANS CARRYING ONE COMMON ONE. Three organs - spleen, liver, lung - are
+#: each involved in between a third and three quarters of dogs, and they sit in THREE DIFFERENT BODY
+#: CAVITIES. Kidney and heart really are rare, so the row is THREE COMMON PLUS FOUR UNCOMMON; but
+#: splitting it changes no rate, because the requirement is per SITE and the site's growth bar is the
+#: same for all seven. The split matters only for a field, and that is what decides radiation below.
+THE_COMMON_THREE = ("spleen", "liver", "lung")
+#: The declared class range for a targeted cell product's kill, swept and never catalogued.
+CELL_PRODUCT_DECLARED_RANGE = (0.0, 0.30)
+#: WHERE THIS LINEAGE SITS IN THE 58-82% CELLS-LOST RANGE, DERIVED RATHER THAN SWEPT. The two ends have
+#: different mechanisms: cells LOST to death in mitosis, against cells that SLIP back into a living
+#: tetraploid state. Two independent arguments put this lineage at the LOW end, and they agree:
+#:   (1) LINEAGE. The monocyte-macrophage lineage becomes multinucleated as a NORMAL physiological
+#:       programme - giant cells and osteoclasts are made by fusion - so surviving as a polyploid cell
+#:       is a differentiation route this lineage already has, not a catastrophe it has to survive.
+#:   (2) GENOTYPE, AND IT IS THIS TUMOUR'S OWN TRACKED LESION. Slipped tetraploid cells are removed by
+#:       a p53-dependent response, and the CFA11q16 deletion this line tracks removes CDKN2A, whose ARF
+#:       product is what holds p53 up. A cell that cannot mount that response survives slippage.
+#: BOTH ARGUMENTS ARE UNFAVOURABLE, which is why they are reported rather than balanced against a
+#: flattering third. THE DERIVED READING IS THE LOW END, 0.58, NOT THE MIDDLE.
+WHERE_THIS_LINEAGE_SITS = 0.58
+#: AND THE SAME LESION CUTS THE OTHER WAY ON THE FIX, so the schedule is forced rather than chosen:
+#: killing an ALREADY-SLIPPED cell needs that same p53-dependent senescence, which this genotype lacks.
+#: So the senolytic must be given DURING the arrest, where the mechanism is p53-INDEPENDENT - the
+#: arrested cell has lost MCL-1 and lives on BCL-xL. It prevents slippage-survival rather than clearing
+#: slipped cells. CONCURRENT DOSING IS A REQUIREMENT OF THE MECHANISM, NOT A PREFERENCE.
+SENOLYTIC_MUST_BE_CONCURRENT = True
+
+
+def _need_at(share: float, needs: dict) -> float:
+    """The soft-organ requirement at an intermediate cells-lost share, interpolated between the three
+    readings this line publishes. Linear because the requirement is the residual the other agents
+    leave, which scales with the share; labelled an interpolation of published points, not a new term."""
+    pts = sorted(((float(k), v) for k, v in needs.items()))
+    if share <= pts[0][0]:
+        return pts[0][1]
+    if share >= pts[-1][0]:
+        return pts[-1][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 <= share <= x1:
+            return y0 + (y1 - y0) * (share - x0) / (x1 - x0)
+    return pts[-1][1]
+
+
+def the_soft_organs_closed(n: int = 20_000, seed: int = 73) -> dict:
+    """The one weak row of the eight, scored against every candidate the gradient argument allows."""
+    import random as _random
+
+    from . import arrest_then_senolytic as ats
+    from . import sites
+
+    rows = the_rate_derived(n=n)["by_site_under_the_in_vivo_cap"]
+    soft = next(v for k, v in rows.items() if k.startswith("perfused"))
+    needs = soft["requirement_left_by_the_rest_of_the_programme"]
+    lo_rate, _, hi_rate = soft["rate_under_the_in_vivo_cap_per_day"]
+    rng = _random.Random(seed)
+    depletion = sorted(rng.uniform(lo_rate, hi_rate) for _ in range(n))
+
+    # (B) the senolytic pairing, at each dose intensity the marrow budget allows
+    allowed = ats.dose_intensity_the_budget_allows(n=4_000)["intensity_allowed_5th_50th_95th"]
+    conv_lo, conv_hi = ats.CONVERSION_IN_A_DISH
+    pairing = {}
+    for label, intensity in zip(("5th", "50th", "95th"), allowed):
+        shares = [ats.share_after(WHERE_THIS_LINEAGE_SITS, intensity * c)
+                  for c in (conv_lo, conv_hi)]
+        need = max(_need_at(s, needs) for s in shares)      # the less favourable of the two
+        pairing[label] = {
+            "dose_intensity_the_budget_allows": round(intensity, 3),
+            "cells_lost_share_after_pairing": (round(shares[0], 3), round(shares[1], 3)),
+            "requirement_at_that_share": round(need, 4),
+            "share_of_the_capped_depletion_range_that_supplies_it":
+                round(sum(1 for d in depletion if d >= need) / n, 3),
+            "reaches_zero": depletion[-1] >= need,
+        }
+
+    # (A) the cell product, which carries no gradient at all
+    cell_lo, cell_hi = CELL_PRODUCT_DECLARED_RANGE
+    product = {k: round((cell_hi - float(v)) / (cell_hi - cell_lo), 3) for k, v in needs.items()}
+
+    return {
+        "the_row": "perfused soft organs, the one weak row of the eight",
+        "its_requirement_by_cells_lost_reading": needs,
+        "the_reading_this_lineage_actually_sits_at": {
+            "derived": WHERE_THIS_LINEAGE_SITS,
+            "why": ("the macrophage lineage becomes multinucleated as a normal programme, so surviving "
+                    "as a polyploid cell is a differentiation route it already has; and the CFA11q16 "
+                    "deletion this line tracks removes CDKN2A, whose ARF product holds up the "
+                    "p53-dependent response that would otherwise remove a slipped tetraploid cell. "
+                    "Two independent arguments, both unfavourable, both pointing at the LOW end"),
+            "so": ("the row must be closed AT 0.58, which is exactly the reading at which the "
+                   "depletion alone supplies none of it. The favourable readings are not available "
+                   "to this tumour and are no longer quoted for it"),
+        },
+        "candidate_A_the_cell_product": {
+            "why_the_gradient_does_not_apply": ("a transferred cell leaves the circulation and works "
+                                                "in the tissue, so it carries no gradient; this site's "
+                                                "access figure for a cell is already 1.0"),
+            "share_of_its_declared_range_that_supplies_each_reading": product,
+            "on_rate": "CLOSES across nearly the whole declared range at every reading, including 0.58",
+            "but_the_harm_gets_WORSE_here_not_better": (
+                "CD204 is the scavenger receptor of the NORMAL macrophage, and the normal scavenger "
+                "cells live in spleen and liver - THE TWO COMMONEST SITES. Aimed at the marrow the "
+                "on-target harm was in a different tissue from the target; aimed at these organs the "
+                "kill and the harm are IN THE SAME TISSUE, so no dose or schedule separates them. "
+                "That is a mechanism-level cost, not an off-target effect that could be engineered "
+                "away, and it is charged at the class's maximum effect as a class assumption "
+                f"({NORMAL_SCAVENGER_HARM_DEATHS[0]} to {NORMAL_SCAVENGER_HARM_DEATHS[1]} of "
+                f"{NORMAL_SCAVENGER_HARM_COHORT} over the course)"),
+            "verdict": "FORWARD, and it closes the row on rate while making the harm worse. Kept on the "
+                       "forward track, not counted, and not the recommended closer",
+        },
+        "candidate_B_the_senolytic_pairing": {
+            "mechanism": ("it kills cells the tablets have STOPPED rather than needing to stop more, "
+                          "so it raises the cells-lost share itself - which is the quantity this row "
+                          "was weak on. Its ceiling by mechanism is a share of 1.0"),
+            "must_be_concurrent": SENOLYTIC_MUST_BE_CONCURRENT,
+            "why": ("killing an already-slipped cell needs the p53-dependent response this genotype "
+                    "lacks, so the dose must land DURING the arrest, where the mechanism is "
+                    "p53-independent: the arrested cell has lost MCL-1 and lives on BCL-xL"),
+            "by_dose_intensity_the_marrow_budget_allows": pairing,
+            "and_the_brain_unknown_does_not_apply_here": (
+                "the dominant unknown when this axis was scored for brain tissue was the senolytic's "
+                "brain exposure. These seven organs are outside the skull, so that unknown is absent "
+                "and the axis is being used where its evidence actually sits"),
+            "verdict": ("THE CLOSER FOR THIS ROW. It closes from the derived 0.58 reading at the "
+                        "central and upper dose intensity the budget allows, and not at the lower end"),
+        },
+        "candidate_C_the_engulfment_agent": {
+            "why_it_fits_here": ("this site's liposome access is 1.0 because the reticuloendothelial "
+                                 "system IS spleen and liver, so a particle concentrates at the two "
+                                 "commonest sites rather than having to be carried there"),
+            "the_corrected_charge": ("on the repeated-dosing series ten injections fit inside one "
+                                     "organ's budget at the measured end of the irritation rate and "
+                                     "not at the middle, so it is affordable only at that end"),
+            "the_same_conflict_as_the_cell_product": ("it depletes the macrophage, which is what the "
+                                                     "tumour is and what the normal scavenger cell is; "
+                                                     "and this line already records that it removes the "
+                                                     "cell a CD47 blockade would set to work"),
+            "verdict": "FORWARD, swept, NOT CREDITED: no kill rate for it in this tumour in any language",
+        },
+        "candidate_D_radiation": {
+            "contribution": 0.0,
+            "why_zero_rather_than_omitted": (
+                "radiation carries five of the eight places and is recorded here as contributing zero "
+                "WITH ITS REASON, per this line's rule. The reason is the organ distribution already "
+                "on this record: spleen, liver and lung are each involved in between a third and "
+                "three quarters of dogs and sit in three different body cavities, so no single field "
+                "covers the row. A field at the spleen leaves liver and lung. Kidney and heart are "
+                "genuinely rare, but dropping them changes no rate, because the requirement is per "
+                "site and the growth bar is the same for all seven"),
+            "the_common_three": THE_COMMON_THREE,
+        },
+        "what_the_row_turns_on_after_this_pass": (
+            "NOT the cells-lost share any more. That question is now answered for this tumour - it "
+            "sits at the low end, derived from its lineage and its own deletion - and the closer is "
+            "the agent whose mechanism is to raise it. What the row turns on instead is HOW MUCH OF "
+            "THAT AGENT THE MARROW BUDGET ALLOWS, which is a different unknown and a better one: it "
+            "has a measured canine anchor, platelets falling during dosing and recovering within days "
+            "of stopping, rather than a class assumption."),
+        "searched": "English, Japanese, Chinese and Korean",
+    }

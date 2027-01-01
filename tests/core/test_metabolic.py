@@ -235,3 +235,26 @@ def test_the_gradient_moves_the_three_rows_in_three_different_directions():
     assert s["the_honest_limit"].startswith("THE ROW THIS FIX SERVES IS ALREADY CLOSED")
     # the local release is named as something measurable, not as a mystery
     assert "protein turnover" in mb.WHAT_KEEPS_A_TISSUE_TOPPED_UP
+
+
+def test_the_soft_organ_row_closes_on_the_pairing_at_the_reading_this_lineage_sits_at():
+    r = mb.the_soft_organs_closed(n=4_000)
+    # the reading is derived, not swept, and it is the unfavourable end
+    assert r["the_reading_this_lineage_actually_sits_at"]["derived"] == 0.58
+    assert "CDKN2A" in r["the_reading_this_lineage_actually_sits_at"]["why"]
+    # at that reading the depletion alone supplies none of the requirement
+    assert r["its_requirement_by_cells_lost_reading"]["0.58"] > 0.02
+    # the pairing closes it at the central and upper allowed intensity and NOT at the lower
+    p = r["candidate_B_the_senolytic_pairing"]["by_dose_intensity_the_marrow_budget_allows"]
+    assert p["5th"]["reaches_zero"] is False
+    assert p["50th"]["reaches_zero"] is True and p["95th"]["reaches_zero"] is True
+    # concurrency is forced by the genotype, not chosen
+    assert r["candidate_B_the_senolytic_pairing"]["must_be_concurrent"] is True
+    # the cell product closes on rate but its harm is in the same tissue as its target
+    assert r["candidate_A_the_cell_product"]["share_of_its_declared_range_that_supplies_each_reading"]["0.58"] > 0.9
+    assert "IN THE SAME TISSUE" in r["candidate_A_the_cell_product"]["but_the_harm_gets_WORSE_here_not_better"]
+    # radiation contributes zero WITH a reason rather than being omitted
+    assert r["candidate_D_radiation"]["contribution"] == 0.0
+    assert "three different body cavities" in r["candidate_D_radiation"]["why_zero_rather_than_omitted"]
+    # and the row no longer turns on the cells-lost share
+    assert r["what_the_row_turns_on_after_this_pass"].startswith("NOT the cells-lost share")

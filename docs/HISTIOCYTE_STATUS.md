@@ -7244,3 +7244,76 @@ and heart at once. The fix is real, obtainable and in the wrong place.
 substrate, so they do not compound — they add a second leftover and a second target for antibodies. That
 is the part-versus-mechanism rule: two agents acting on one quantity enter once, however many agents
 there are.
+
+## 2027-01-01 — the soft organs closed, and the cells-lost share derived rather than swept
+
+The weak row is scored against every candidate the gradient argument allows
+(`metabolic.the_soft_organs_closed`), and the order of the answer matters: **the share this row was weak
+on is now derived, and it lands on the unfavourable end.**
+
+### Where this lineage sits in the 58–82% range
+
+Two independent arguments, both unfavourable, both pointing the same way, so the reading is **0.58 and
+not the middle**:
+
+1. **Lineage.** The monocyte–macrophage lineage becomes multinucleated as a *normal physiological
+   programme* — giant cells and osteoclasts are made by fusion. Surviving as a polyploid cell is a
+   differentiation route this lineage already has, not a catastrophe it must survive. So slippage
+   rather than mitotic death is the expected fate here.
+2. **Genotype, and it is this tumour's own tracked lesion.** A slipped tetraploid cell is removed by a
+   p53-dependent response, and the CFA11q16 deletion this line already tracks removes CDKN2A, whose ARF
+   product is what holds p53 up. A cell that cannot mount that response survives slippage.
+
+**So the favourable readings are not available to this tumour and are no longer quoted for it.** The
+previously reported "soft organs close at the capped reading" is on the superseded list: it was true at
+the two favourable readings and the tumour sits at the third, where the depletion alone supplies **none**
+of the 0.0272/day required.
+
+### The four candidates
+
+**The senolytic pairing is the closer.** Its mechanism is to kill cells the tablets have *stopped* —
+which raises the cells-lost share itself, the exact quantity the row was weak on. And **the same deletion
+forces the schedule**: killing an already-slipped cell needs the p53-dependent response this genotype
+lacks, so the dose must land *during* the arrest, where the mechanism is p53-independent — the arrested
+cell has lost MCL-1 and lives on BCL-xL. Concurrency is a requirement of the mechanism, not a preference.
+Scored at each dose intensity the marrow budget allows, starting from 0.58:
+
+| allowed intensity | share after pairing | requirement | capped depletion range supplying it |
+|---|---|---|---|
+| 5th pct, 0.20 | 0.653–0.664 | 0.0228 | **none — does not close** |
+| 50th pct, 0.49 | 0.759–0.786 | 0.0165 | 0.61 — closes |
+| 95th pct, 0.68 | 0.829–0.866 | 0.0123 | 1.00 — closes |
+
+And **the unknown that dominated this axis in the brain does not exist here**: it was the senolytic's
+brain exposure, and these seven organs are outside the skull. The axis is being used where its evidence
+actually sits.
+
+**The cell product closes the row on rate and makes the harm worse.** It carries no gradient at all — a
+transferred cell leaves the circulation and works in the tissue, and this site's access figure for a cell
+is already 1.0 — and it supplies the requirement across 90.9% of its declared range even at the 0.58
+reading. But CD204 is the scavenger receptor of the *normal* macrophage, and normal scavenger cells live
+in spleen and liver, **the two commonest sites**. Aimed at the marrow, the on-target harm sat in a
+different tissue from the target; aimed at these organs, **the kill and the harm are in the same
+tissue**, so no dose or schedule separates them. That is a mechanism-level cost, not an off-target effect
+that could be engineered away. Kept on the forward track, not counted, not the recommended closer.
+
+**The engulfment agent fits here better than anywhere** — this site's liposome access is 1.0 because the
+reticuloendothelial system *is* spleen and liver, so a particle concentrates at the two commonest sites
+rather than having to be carried there. On the corrected vehicle charge, ten injections fit inside one
+organ's budget at the measured end of the irritation rate and not at the middle. It carries the same
+conflict as the cell product, and no kill rate exists for it in this tumour in any language searched, so
+it stays forward and uncredited.
+
+**Radiation contributes zero here, with its reason.** The organ distribution was already on this record:
+spleen 61.0/73.7%, liver 57.3/38.6%, lung 50.9/34.2% across two series — **three organs each involved in
+between a third and three quarters of dogs, in three different body cavities**, so no single field covers
+the row and a field at the spleen leaves liver and lung. Kidney (4.8/5.8%) and heart (1.8/4.1%) genuinely
+are rare, so the row is three common plus four uncommon; but dropping the rare four changes no rate,
+because the requirement is per site and the growth bar is the same for all seven.
+
+### What the row turns on now
+
+**Not the cells-lost share.** That question is answered for this tumour, and the closer is the agent whose
+mechanism is to raise it. The row turns instead on **how much of that agent the marrow budget allows** —
+a different unknown and a better one, because it has a measured canine anchor: platelets falling during
+dosing and recovering within days of stopping, rather than a class assumption.
