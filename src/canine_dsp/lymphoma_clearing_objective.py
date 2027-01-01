@@ -187,13 +187,25 @@ def solve_around_a_pinned_agent(ip: str, comp: str, agents, pinned: str, *, dose
     q = np.maximum(np.quantile(M._tox_draws(rng, n, b, "derived"), level, axis=0)[:, None], 1.0)
     reserved = {getattr(ax, "name", ax): float(v) for ax, v in zip(b["axis_order"], (b["load"] * q * dose).sum(axis=0))}
     rest = [a for a in agents if a != pinned]
-    left = {k: max(0.0, 1.0 - v) for k, v in reserved.items()}
+    # Reserve only on axes the REST can actually load. dose_lp raises on a budget naming an axis the programme does not have
+    # (the M.50 guard, and it is right to), and a pinned agent often carries an axis no other agent touches -- a transplant
+    # carries PROCEDURAL. Dropping those is safe precisely because nothing in `rest` can load them, so reserving against them
+    # constrains nothing; carrying them would only crash. The pinned agent's own load on them is still charged, in the
+    # mortality ledger rather than the organ budget.
+    try:
+        rb = M._build(ip, (), agents=list(rest), derived_loads=True, comp=comp)
+        rest_axes = {getattr(ax, "name", ax) for ax in rb["axis_order"]}
+    except KeyError:
+        rest_axes = set(reserved)
+    dropped = sorted(set(reserved) - rest_axes)
+    left = {k: max(0.0, 1.0 - v) for k, v in reserved.items() if k in rest_axes}
     lp = OPT.chance_constrained(ip, rest, level=level, site=comp, budget=left)
     if not lp.get("doses"):
         return {"pinned": pinned, "status": lp.get("status", "infeasible"), "clears": False}
     doses = {**lp["doses"], pinned: dose}
     s = score(ip, comp, doses, kill)
     return {"pinned": pinned, "pinned_dose": dose, "organ_budget_reserved": {k: round(v, 3) for k, v in reserved.items() if v > 1e-9},
+            "axes_the_rest_cannot_load_so_not_reserved": dropped,
             "doses": {k: v for k, v in doses.items() if v > 1e-6}, "uncleared_lineages": s[0],
             "clear_day": s[1] if s[0] == 0 else None, "clears": s[0] == 0,
             "worst_margin_of_the_rest": lp.get("worst_margin")}

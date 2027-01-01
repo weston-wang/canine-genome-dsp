@@ -3201,3 +3201,50 @@ no longer true that everything else at those sites is already closed.
 **Note on the objective.** This used the margin objective knowingly, because a negative maximum is a valid bound for any
 objective; the repaired clearing objective (M.88) cannot improve on a set whose best achievable margin is below the growth
 rate, since an agent that never out-paces growth never reaches zero either.
+
+## M.94 - the impossibility bound re-tested on the clearing objective, and it holds; the graft scored per stratum
+
+**The challenge, which was right to make.** M.93 called the bound firm because the LP's max-min margin is negative. But this
+line's own M.81 finding is that the margin objective cannot see an agent whose value is in time or depth, so a margin-based
+refusal must not stand as a proof of impossibility on the very line that found the defect. Re-tested.
+
+**Where the challenge bites, precisely.** For an agent the LP represents as a constant kill rate, the bound *is* airtight:
+the LP maximises the worst route's margin over the whole feasible dose set, so a negative maximum means every affordable dose
+vector leaves some lineage growing, and a growing lineage never reaches zero. The gap is not the objective, it is
+**representation**: an agent whose effect is structural -- compartment replacement, a course that ends -- has no kill term for
+the LP to allocate, which is exactly why M.81's graft took dose 0.000 and yet changed clearing when added by hand. The 18-agent
+set contains two such agents: **total body irradiation + transplant**, and **half-body irradiation**.
+
+**Re-run with each pinned at full dose and the rest solved around it, scored on clearing:**
+
+| pinned | lineages left uncleared | clears | worst margin of the rest | reserved |
+|---|---|---|---|---|
+| total body irradiation + transplant | 12 | **no** | -0.0903 | MARROW **1.043**, PROCEDURAL 1.478 |
+| half-body irradiation | 12 | **no** | -0.0851 | GI 0.522, MARROW 0.522 |
+
+**The bound holds under both objectives, and is now recorded with both named.** Pinning changes nothing here, and the reason
+is visible in the reservation: **total body irradiation with transplant consumes MARROW 1.043 on its own** -- more than the
+entire marrow budget, before any other agent is given -- so the solver can afford exactly one agent and the remaining margin
+sits at -0.0903, which is precisely the growth rate, i.e. zero coverage. The one agent that could replace the binding organ
+cannot be given alongside anything that touches it.
+
+## The marrow graft scored on net survival, in and out, per stratum
+
+Procedures are options rather than premises (M.87), and Wes barred removing the **eye** and nothing else, so the graft is an
+option to score rather than a bar to carry. Scored on whole-course treatment mortality with the graft in and out:
+
+| stratum | mortality with graft | without | cost of grafting |
+|---|---|---|---|
+| **in remission at transplant** | 0.2090 | 0.2090 | **+0.0000** |
+| not in remission (the raw 2 of 15 series) | 0.3144 | 0.2090 | +0.1054 |
+
+**For the dog this line actually treats -- one in remission, which is the entry condition -- the graft costs nothing in
+mortality.** Its charge is a point estimate of 0 because both published deaths were in dogs *not* in remission at transplant
+(M.47, PMID 35789057), leaving 0 of 10, with the rule-of-three bound of 30% reported beside the verdict rather than charged.
+The shape is **once per course**, not per cycle, which is what lets a procedure carry a risk a repeated exposure could not.
+
+**So the graft's obstacle is not mortality and never was -- it is the organ budget**, at 1.043 of MARROW on its own under the
+strict reading and 1.148 even at a quarter dose alongside the reported programme (M.88). That is the honest statement of where
+this option stands: **free on the survival gate for a dog in remission, and refused by the toxicity gate.** The two were
+being conflated, and M.81's "not worth its mortality at any cap" -- computed against the superseded cap -- is superseded by
+this: at the current conditioning it has no mortality to be worth.
