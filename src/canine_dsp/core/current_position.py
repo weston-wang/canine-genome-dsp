@@ -86,6 +86,11 @@ def _the_allocation_graded_on_every_site() -> dict:
             at150["shortest_block_the_fluid_row_needs_by_driven_fraction"]["90%"],
         "driven_fractions_with_a_feasible_block_at_150":
             at150["driven_fractions_with_a_feasible_block"],
+        "block_the_organs_spare_with_a_local_driver":
+            cns.the_pause_made_affordable(0.90)["the_block_the_organs_tolerate"][
+                "driving into the fluid only, the depletion holds them"],
+        "the_driven_fraction_a_local_block_needs":
+            cns.the_pause_made_affordable(0.90)["the_driven_fraction_a_local_block_needs"],
         "radiosensitivity_still_moves_it_more_than_the_new_agent": (
             inherits["moved_by_radiosensitivity"] > inherits["moved_by_the_driven_cycling_fraction"]),
     }
@@ -293,8 +298,19 @@ def render() -> str:
         f"{c['shortest_block_the_fluid_row_needs_at_the_top_of_the_driving_prior']} days even at the "
         f"top of the driving prior, so the feasible set at this dose is "
         f"{c['driven_fractions_with_a_feasible_block_at_150'] or 'EMPTY'}. A block that closes the "
-        f"fluid while opening the soft organs has closed nothing. The row is OPEN, in the "
-        f"reachable-but-not-deep-enough sense. See `core/the_cns_stress_test.py`.\n"
+        f"fluid while opening the soft organs has closed nothing. THEN THE SHAPE OF THAT REFUSAL SAID "
+        f"WHERE TO SEARCH, AND IT WAS NOT AT THE FLUID: the driving agent never had to be systemic, "
+        f"being a ligand for the lineage's own receptor acting on cells suspended in the fluid, which "
+        f"the killer's own port reaches directly and out of which what escapes is diluted more than a "
+        f"hundredfold before any clearance; and the substrate depletion, which needs no arrival at "
+        f"all, can HOLD those seven organs through a short pause although it cannot gain on them. With "
+        f"both, the organs spare {c['block_the_organs_spare_with_a_local_driver']} days against the "
+        f"{c['shortest_block_the_fluid_row_needs_at_the_top_of_the_driving_prior']} the fluid needs, "
+        f"affordable from a driven cycling fraction of "
+        f"{c['the_driven_fraction_a_local_block_needs']:.1%}, about a third of that agent's own prior. "
+        f"THE ROW IS NOT CLOSED AND NO LONGER REFUSED. What would make this site foolproof is ONE "
+        f"MEASUREMENT AND NOT ANOTHER DRUG: the radiosensitivity of these cells, which sets the bar "
+        f"every second closer must clear. See `core/the_cns_stress_test.py`.\n"
         "\n"
         "**WHAT EACH ROW THAT WAITS NOW TURNS ON, and the three answers are different.** The MARROW "
         "turns on an EXPOSURE CONDITION rather than a rate: the depleting enzyme held at the assay's "

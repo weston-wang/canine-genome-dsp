@@ -566,7 +566,11 @@ def the_fluid_row_that_does_not_close() -> str:
     charged = cns.the_growth_term_charged_at_every_site()["readings"]["150 mg/kg"]
     at150 = per_dose["readings"]["150 mg/kg"]
     inherits = cns.does_the_second_closer_inherit_the_same_unknown()
-    return f"""<div class="verdict now"><h2>The one place inside the skull that does not close, and why</h2>
+    affordable = cns.the_pause_made_affordable(0.90)
+    cap = affordable["the_block_the_organs_tolerate"][
+        "driving into the fluid only, the depletion holds them"]
+    needs = affordable["the_block_the_fluid_row_needs_at_this_driven_fraction"]
+    return f"""<div class="verdict now"><h2>The one place inside the skull that is not yet certain, and why</h2>
   <p>Asked whether the inside of the skull is foolproof, the honest answer is that it is for most dogs
   and is not for one group: dogs with deposits already visible in the fluid spaces around the brain and
   cord. For them the radiation field and the daily tablets between them remove 8.37 of the 9.14 logs
@@ -606,9 +610,29 @@ def the_fluid_row_that_does_not_close() -> str:
   {inherits['moved_by_the_driven_cycling_fraction']:.2f} for the driving agent's own strength. Two ways
   in, one unknown still deciding it. What would genuinely be a second answer is something deep enough
   to clear the whole burden on its own, rather than something that finishes what the field started.</p>
-  <p><b>So this row is open, and it is open in the better of the two ways.</b> Every agent reaches the
-  compartment; the concentrations are measured, not assumed; nothing here is a delivery failure. What
-  is missing is depth inside a course the dog survives.</p>
+  <p><b>Then the shape of that refusal said where to look, and it was not at the fluid.</b> What binds
+  is that the seven organs have the tablets as their only treatment. So two things were scored that had
+  not been. First, the driving agent never had to be given through the whole body: it is a protein that
+  acts on the tumour's own growth receptor, and the cells it has to wake up are floating in the fluid
+  &mdash; the one place an injection reaches directly, by the same port the killer already uses. What
+  escapes that compartment into the bloodstream is diluted more than a hundredfold before the body even
+  clears it, so the growth it speeds up everywhere, which is what refused the block, does not follow a
+  local injection. Second, the starvation treatment, which needs no delivery at all because it works by
+  taking a building block out of the blood, can hold those seven organs steady through a short pause. It
+  cannot gain ground on them, but holding is all a pause of a few days asks.</p>
+  <p><b>With both of those, the organs can spare
+  {cap} days and the fluid needs {needs} days, so the pause works.</b> It works from the point where
+  the driving agent wakes about three quarters of the cells, which is roughly a third of what is
+  plausible for that agent. So this is not a closure and it is no longer a refusal: it closes in about
+  a third of the range and not in the rest, and the quantity that decides it is how hard that agent
+  drives division, which has never been measured in this tumour.</p>
+  <p><b>What would make this site genuinely foolproof is one measurement, not another drug.</b> Every
+  route into that compartment has to clear a bar set by how much the radiation already removed, and that
+  is a number borrowed from a class of tumours rather than measured in this one. Measure it in these
+  cells and the bar stops moving. The only alternative is a treatment deep enough to clear the whole
+  burden on its own, which neither of the two in hand can be: one is limited by how many cells are
+  copying their DNA at any moment, the other by the tumour's own growth rate. Everything else widens the
+  range in which this works and leaves the same number deciding it.</p>
   </div>
 """
 
