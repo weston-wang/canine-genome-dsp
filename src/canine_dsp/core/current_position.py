@@ -95,7 +95,30 @@ def _the_two_axes_missed_entirely() -> dict:
     routes = thm.which_of_the_bars_three_routes_each_closure_takes()
     flags = thm.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided()
     cth = thm.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic()
+    route_c = thm.is_the_small_residual_route_empty_or_satisfied()
+    papers = thm.what_each_paper_behind_the_outcome_graded_agent_is_consumed_for()
+    corr = thm.the_persistence_requirement_corrected_and_what_reads_the_forward_list()
     return {
+        "correction_to_the_persistence_requirement_i_reported_twice": corr["*** THE CORRECTION ***"],
+        "why_indefinitely_was_the_wrong_specification": corr["why_the_wrong_half_matters"],
+        "what_does_not_change_about_the_persistence_requirement": corr["what_does_not_change"],
+        "what_reads_the_forward_list": corr["WHAT_READS_THE_FORWARD_LIST"],
+        "what_the_one_canine_trial_behind_route_b_is_consumed_for": papers["counts"],
+        "the_kill_behind_route_bs_door_cites_nothing":
+            papers["*** THE KILL IT STANDS BEHIND CITES NOTHING AT ALL ***"],
+        "so_route_b_is_shut_by_an_absent_agent_not_a_failing_one":
+            papers["why_the_rate_cannot_be_taken_from_it"],
+        "the_second_independent_canine_negative_in_a_blood_lineage":
+            papers["*** THE SECOND INDEPENDENT CANINE NEGATIVE IN A BLOOD LINEAGE ***"],
+        "and_what_that_pair_is_not_allowed_to_establish": papers["held_to_what_it_is"],
+        "is_the_small_residual_route_empty_or_satisfied": route_c["THE_ANSWER_IS_NEITHER_WORD"],
+        "one_residual_cell_dies_out_on_its_own_with_probability":
+            route_c["SATISFIED_AT_ONE_CELL"]["the_closed_form"],
+        "but_the_relief_it_gives_a_closure": route_c["EMPTY_AS_RELIEF"]["THE_READING"],
+        "why_the_small_residual_route_cannot_be_bought":
+            route_c["*** WHY IT IS A CEILING AND NOT A GAP ***"],
+        "correction_to_my_own_wording_on_the_small_residual_route":
+            route_c["*** WHERE MY EARLIER WORDING WAS WRONG RATHER THAN LOOSE ***"],
         "was_clear_then_hold_discarded": cth["WAS_IT_DISCARDED"],
         "where_the_clear_then_hold_design_is": cth["where_it_is"],
         "it_was_orphaned_outside_core_the_same_way_radiation_was":

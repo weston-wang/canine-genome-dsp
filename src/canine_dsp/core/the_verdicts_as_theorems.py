@@ -3685,3 +3685,264 @@ def was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic() -> di
             "requirement the RNA-particle candidate should be taken to, a single infusion being the "
             "shape the clearing form cannot hold. FORWARD TRACK."),
     }
+
+
+def is_the_small_residual_route_empty_or_satisfied() -> dict:
+    """RELAYED CHALLENGE TO MY OWN WORDING, AND IT WAS RIGHT TO ASK: I reported the small-residual
+    route as PROVABLY EMPTY, below one cell at every ratio, and was asked whether "below one cell" means
+    the route is SATISFIED rather than empty, those being opposite conclusions.
+
+    THE ANSWER IS NEITHER WORD, AND THE PAIR IS THE FINDING: THE ROUTE IS SATISFIED AT ONE CELL AND
+    EMPTY AS RELIEF. Both halves are exact and they do not conflict.
+
+    SATISFIED, AND THE RELAY IS RIGHT ABOUT THE MECHANISM. The probability that a single surviving cell
+    founds no regrowing clone is exactly death/birth, so at a ratio of 0.9 ONE RESIDUAL CELL DIES OUT
+    NINE TIMES IN TEN WITHOUT ANY TREATMENT AT ALL. Stochastic extinction is real, it is large, and it
+    needs no agent whose killing exceeds growth -- so the spleen line's inequality, that a lasting agent
+    holds a residual only where its kill beats the untreated growth rate, GOVERNS THE SECOND ROUTE AND
+    NOT THIS ONE. That distinction is correct and is why the challenge was worth running.
+
+    EMPTY AS RELIEF, WHICH IS WHAT I MEANT AND SAID BADLY. What a closure needs from this route is LOGS
+    OFF THE REQUIREMENT, and the cells allowed are log(confidence)/log(death/birth), so the relief is the
+    LOGARITHM OF A LOGARITHM OF A PROBABILITY. At a ratio of 0.9 it is 0.82 logs at a 50% confidence bar,
+    0.33 at 80%, and EXACTLY ZERO at 90% or above. Against 6.787 logs, under one log at the most
+    permissive defensible bar is noise. SO THE ROUTE DOES NOT REDUCE THE REQUIREMENT AND THE CLOSURE
+    STILL HAS TO REACH ZERO.
+
+    *** AND THE PART THAT MAKES IT A CEILING RATHER THAN A GAP: THE RELIEF CONTAINS NO TREATMENT
+    PARAMETER. *** log(confidence)/log(death/birth) holds only a confidence bar, which is ours to choose
+    and not to improve, and the untreated tumour's death-to-birth ratio. NOTHING A PROGRAMME DOES
+    APPEARS IN IT. An agent that raises death/birth is by definition an agent that kills, which is route
+    (a) or route (b) and is counted there. SO ROUTE (c) CANNOT BE BOUGHT, and no search should be opened
+    for an agent that buys it.
+
+    WHERE MY EARLIER WORDING WAS GENUINELY WRONG RATHER THAN LOOSE: "the strict and general readings
+    cannot disagree through it" is right for the relief and wrong for the mechanism. THEY DO DISAGREE AT
+    ONE CELL -- the strict reading calls one surviving cell a failure and the general reading calls it a
+    nine-in-ten success. The disagreement is simply worth less than a log, which is why it changes no
+    verdict and why it must not be reported as though the question does not arise.
+    """
+    import math
+
+    rows = {}
+    for conf in (0.50, 0.80, 0.90, 0.95, 0.99):
+        allowed = {f"death/birth {r}": round(math.log(conf) / math.log(r), 2)
+                   for r in (0.5, 0.7, 0.9)}
+        best = math.log(conf) / math.log(0.9)
+        rows[f"confidence bar {conf:.0%}"] = {
+            "cells_allowed": allowed,
+            "logs_of_relief_at_the_most_permissive_ratio":
+                round(max(0.0, math.log10(best)), 2) if best > 0 else 0.0,
+        }
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    return {
+        "THE_ANSWER_IS_NEITHER_WORD": (
+            "THE ROUTE IS SATISFIED AT ONE CELL AND EMPTY AS RELIEF. Both halves are exact and they do "
+            "not conflict."),
+        "SATISFIED_AT_ONE_CELL": {
+            "the_closed_form": "P(no regrowing clone from one survivor) = death/birth, exactly",
+            "at_a_ratio_of_0.9": "ONE RESIDUAL CELL DIES OUT NINE TIMES IN TEN WITH NO TREATMENT AT ALL",
+            "and_the_relayed_distinction_is_correct": (
+                "This needs no agent whose kill exceeds growth, so the inequality that a lasting agent "
+                "holds a residual only where its kill beats untreated growth GOVERNS THE SECOND ROUTE "
+                "AND NOT THIS ONE."),
+        },
+        "EMPTY_AS_RELIEF": {
+            "the_closed_form": "cells allowed = log(confidence) / log(death/birth)",
+            "by_confidence_bar": rows,
+            "against": f"{round(need, 3)} logs",
+            "THE_READING": (
+                "The relief is the LOGARITHM OF A LOGARITHM OF A PROBABILITY: 0.82 logs at a 50% bar, "
+                "0.33 at 80%, EXACTLY ZERO at 90% or above. Under one log at the most permissive "
+                "defensible bar is noise, SO THE CLOSURE STILL HAS TO REACH ZERO."),
+        },
+        "*** WHY IT IS A CEILING AND NOT A GAP ***": (
+            "THE RELIEF CONTAINS NO TREATMENT PARAMETER. log(confidence)/log(death/birth) holds only a "
+            "confidence bar, which is ours to choose and not to improve, and the UNTREATED tumour's "
+            "death-to-birth ratio. An agent that raises death/birth is by definition an agent that "
+            "kills, which is route (a) or (b) and is counted there. SO ROUTE (c) CANNOT BE BOUGHT AND NO "
+            "SEARCH SHOULD BE OPENED FOR AN AGENT THAT BUYS IT."),
+        "*** WHERE MY EARLIER WORDING WAS WRONG RATHER THAN LOOSE ***": (
+            "I wrote that the strict and general readings CANNOT DISAGREE through this route. That is "
+            "right for the relief and WRONG FOR THE MECHANISM: they do disagree at one cell, the strict "
+            "reading calling it a failure and the general reading a nine-in-ten success. The "
+            "disagreement is worth under a log, which is why it changes no verdict -- and it must not be "
+            "reported as though the question does not arise."),
+    }
+
+
+#: Every place in core that consumes PubMed 42247661, the one canine trial of the agent standing behind
+#: route (b)'s only door, and WHAT each place consumes it for.
+WHAT_THE_CHECKPOINT_PAPER_IS_CONSUMED_FOR = (
+    ("survivable.LOADS", "HARM", "serious adverse events in 3 of 51 dogs"),
+    ("toxicity.PROFILES", "HARM", "the immune-mediated load and its per-organ split"),
+    ("two_toxicity_tables", "HARM", "cited as the best-provenanced row in either table"),
+    ("buildable.CAR_LOADS", "HARM", "the floor of the cell therapy's immune-mediated load"),
+)
+
+
+def what_each_paper_behind_the_outcome_graded_agent_is_consumed_for() -> dict:
+    """RELAYED CHECK, RUN FIRST BECAUSE IT LANDS ON THE AGENT BEHIND ROUTE (b)'s ONLY DOOR: for each
+    outcome-graded agent, list every paper cited for it and what each paper is consumed FOR. THE
+    ASYMMETRY IS TOTAL HERE AND WORSE THAN THE RELAY PREDICTED.
+
+    THE ONE CANINE TRIAL OF THIS AGENT IS CONSUMED FOUR TIMES AND EVERY ONE IS A HARM. According to
+    PubMed, the gilvetmab trial (PMID 42247661, DOI 10.1093/jvimsj/aalag098, Merck Animal Health and
+    twelve clinics) is read in core for the serious-event rate, for the immune-mediated load and its
+    organ split, as the best-provenanced row in either toxicity table, and as the floor of the cell
+    therapy's immune load. IT IS NEVER READ FOR A KILL.
+
+    *** AND THE KILL IT STANDS BEHIND CITES NOTHING AT ALL. *** The catalogue carries 0.02 logs a day
+    and calls it "this project's measured two-point figure", which names no paper, no cohort and no
+    readout, and no other module in core supplies one. SO THE ONLY AGENT BEHIND THE PERSISTENCE ROUTE'S
+    DOOR IS HELD THERE BY AN UNCITED NUMBER, while its harm is measured in fifty-one dogs of this
+    species. The useful provenance does the toxicity and the kill has none -- the same shape the lymph
+    node line found, where the paper carrying a cure fraction was cited for side effects while the
+    killing came from a survival ratio.
+
+    WHAT THE PAPER ACTUALLY REPORTS, AND WHY THE RATE CANNOT HONESTLY BE TAKEN FROM IT: objective
+    response rate 20% in 25 dogs with melanoma at a median time to progression of 56 days, and 46% in 26
+    dogs with mast cell tumour with the median not reached. BOTH ARE A RESPONSE SHARE AND A TIME, WHICH
+    THIS LINE'S READOUT RULE REFUSES FOR A CLEARING SUM. So under this line's own rules the honest entry
+    for this agent is NOT 0.02 a day -- IT IS NO RATE AT ALL, and route (b) is shut by the absence of an
+    agent rather than by an agent that fails. That is a different and more tractable position, because
+    what it needs is a rate of the admissible kind rather than a better figure of an inadmissible one.
+
+    *** AND THE FINDING I DID NOT GO LOOKING FOR, WHICH BEARS DIRECTLY ON WHAT WES ASKED THIS MORNING:
+    THE ONE ARM OF THIS TRIAL IN A BLOOD-LINEAGE TUMOUR HAD NO OBJECTIVE RESPONSES AT ALL. *** Fifteen
+    dogs with stage III-V lymphoma, zero responses, in a trial where the melanocytic and mast-cell arms
+    both responded. That is the SECOND independent canine negative in a haematopoietic lineage on this
+    line today: the dendritic-cell vaccine's B-cell arm failed to prime while its squamous arm primed,
+    and now a checkpoint antibody's lymphoma arm fails to respond while its melanoma and mast-cell arms
+    do. TWO EXPERIMENTS, DIFFERENT MECHANISMS, SAME SPLIT, SAME SPECIES.
+    HELD TO WHAT IT IS, BECAUSE THE TEMPTATION IS TO OVERREAD IT. Neither experiment is in histiocytic
+    sarcoma, and this tumour is a MACROPHAGE lineage while lymphoma is LYMPHOID, so these are
+    lineage-ADJACENT negatives and not measurements in this disease. Two observations of one direction
+    by two mechanisms is stronger than one and is still not a mechanism. What it does do is stop the
+    immune axis being treated as unexamined here: every canine immune readout this line can find in a
+    blood-lineage tumour is negative, and that is worth stating whenever the axis is raised again.
+    """
+    rows = {place: {"consumed_for": kind, "what": what}
+            for place, kind, what in WHAT_THE_CHECKPOINT_PAPER_IS_CONSUMED_FOR}
+    harms = [p for p, k, _ in WHAT_THE_CHECKPOINT_PAPER_IS_CONSUMED_FOR if k == "HARM"]
+    kills = [p for p, k, _ in WHAT_THE_CHECKPOINT_PAPER_IS_CONSUMED_FOR if k == "KILL"]
+    return {
+        "the_agent": "anti-PD-1 (gilvetmab), the only agent behind route (b)'s door",
+        "the_paper": "PubMed 42247661, DOI 10.1093/jvimsj/aalag098",
+        "where_it_is_consumed": rows,
+        "counts": {"consumed_for_harm": len(harms), "consumed_for_a_kill": len(kills)},
+        "*** THE KILL IT STANDS BEHIND CITES NOTHING AT ALL ***": (
+            "The catalogue carries 0.02 logs a day as 'this project's measured two-point figure', which "
+            "names no paper, no cohort and no readout, and no other core module supplies one. THE ONLY "
+            "AGENT BEHIND THE PERSISTENCE ROUTE'S DOOR IS HELD THERE BY AN UNCITED NUMBER, while its "
+            "harm is measured in fifty-one dogs of this species."),
+        "what_the_paper_reports": (
+            "Objective response 20% in 25 dogs with melanoma, median time to progression 56 days; 46% "
+            "in 26 dogs with mast cell tumour, median not reached; serious adverse events 3 of 51."),
+        "why_the_rate_cannot_be_taken_from_it": (
+            "BOTH EFFICACY FIGURES ARE A RESPONSE SHARE AND A TIME, which this line's readout rule "
+            "refuses for a clearing sum. So the honest entry is NOT 0.02 a day, IT IS NO RATE AT ALL, "
+            "and route (b) is shut by the ABSENCE OF AN AGENT rather than by an agent that fails -- a "
+            "more tractable position, because it needs a rate of the admissible kind rather than a "
+            "better figure of an inadmissible one."),
+        "*** THE SECOND INDEPENDENT CANINE NEGATIVE IN A BLOOD LINEAGE ***": (
+            "FIFTEEN DOGS WITH STAGE III-V LYMPHOMA, ZERO OBJECTIVE RESPONSES, in a trial whose "
+            "melanocytic and mast-cell arms both responded. With this morning's dendritic-cell vaccine "
+            "result -- the B-cell arm failing to prime while the squamous arm primed -- that is TWO "
+            "EXPERIMENTS, DIFFERENT MECHANISMS, SAME SPLIT, SAME SPECIES."),
+        "held_to_what_it_is": (
+            "Neither experiment is in histiocytic sarcoma, and this tumour is a MACROPHAGE lineage while "
+            "lymphoma is LYMPHOID, so these are lineage-ADJACENT negatives, not measurements in this "
+            "disease. Two observations of one direction by two mechanisms is stronger than one and is "
+            "STILL NOT A MECHANISM. What it does is stop the immune axis being treated as unexamined: "
+            "every canine immune readout this line can find in a blood-lineage tumour is negative."),
+        "THE_DATING_SWEEP_ALONGSIDE_IT": (
+            "Relayed with it: date every module against the RULING dates rather than against the tip, "
+            "because a module goes stale when the question it answers is retired. Of 86 core modules, 13 "
+            "were last touched on 2026-08-22, before every ruling this project has made. The instance "
+            "that mattered was found directly -- maintenance_and_asserted_rates, whose one "
+            "refusal-looking clause set suppression aside on a reading of Wes's words rather than on a "
+            "computation -- and it is corrected in "
+            "was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic."),
+    }
+
+
+def the_persistence_requirement_corrected_and_what_reads_the_forward_list() -> dict:
+    """TWO RELAYED CHECKS. THE FIRST CORRECTS A NUMBER I REPORTED TWICE TODAY AND THE CORRECTION COMES
+    OUT OF MY OWN TABLE.
+
+    *** "0.055 LOGS A DAY ON ITS OWN AND INDEFINITELY" IS WRONG IN ITS SECOND HALF. *** I reported that
+    requirement for the persistence route this morning and repeated it against the clear-then-hold
+    result this evening, and the clear-then-hold arithmetic refutes it: the residual falls below one
+    cell once m * T >= ln(N), so a persisting agent must EXCEED the growth rate -- that inequality
+    stands -- but only FOR AS LONG AS IT TAKES TO FINISH, which is a computed and finite number of days
+    and not forever. At twice growth against the field's worst-case residual that is 162 days.
+    WHY THE WRONG HALF MATTERS: an agent asked to hold a result forever is being selected against a
+    specification nobody set, and the bar changed exactly that -- it asks for the disease removed as a
+    failure mode, which a finite course can achieve, not for a state maintained in perpetuity. A
+    CANDIDATE REJECTED FOR NOT LASTING FOREVER WAS REJECTED AGAINST THE RETIRED BAR. The same
+    observation in the lymph node line's arithmetic refuted clear-WEAKLY-then-hold-forever while leaving
+    clear-then-hold standing, and the two lines now agree on the shape from different directions.
+    WHAT DOES NOT CHANGE: the inequality itself. An agent whose kill never exceeds the untreated growth
+    rate holds nothing and finishes nothing, however long it lasts, because lasting longer multiplies
+    the duration and never the depth. Both halves belong on the record together, because quoting the
+    first without the second is how "holding earns nothing" became a bar on consolidation in the first
+    place.
+
+    THE SECOND CHECK, AND IT REPRODUCES: THE FORWARD LIST HAS NO CONSUMER IN THE COMPUTATION PATH. Ten
+    named candidates sit in `the_evidence_register.FORWARD` and the only things that read that module
+    are TWO TEST FILES and one core function that reads a different name from it (the cell-kill grid,
+    not the list). NOTHING ITERATES THE LIST.
+    BUT THE EXPOSURE HERE IS NOT THE ONE THE RELAY DESCRIBES, AND THE DIFFERENCE IS WORTH STATING
+    PRECISELY RATHER THAN ACCEPTING THE WORSE READING. The candidates themselves are not unscored: eight
+    of the ten are named and worked through in core modules of their own -- the arrest-then-senolytic
+    pair, arginine depletion, CSF1R inhibition, the translation block, the CD204 product, the PRMT5
+    inhibitor, paxalisib and the marrow graft all have derivations on this branch. SO THE LIST IS A
+    ROSTER, NOT AN INPUT. The real defect is that the roster and the scoring are kept in step BY HAND:
+    nothing would catch a candidate listed and never scored, or scored and never listed, and the rule
+    that the forward list must never empty is satisfied by the roster alone. A ROSTER THAT NOTHING
+    ITERATES CANNOT BE TOLD APART FROM A ROSTER THAT IS COMPLETE, which is the same epistemic position
+    the relay names even though the underlying work here exists.
+    """
+    import math
+
+    from . import radiation_depth as radiation
+
+    g = radiation.the_other_two_ways_to_meet_the_bar()[
+        "b_keeps_killing_after_dosing"]["what_it_must_do_alone_per_day"]
+    finish = round(math.log(10 ** RESIDUAL_AT_THE_UNFAVOURABLE_END_LOGS) / g)
+    return {
+        "*** THE CORRECTION ***": (
+            "I reported the persistence route's requirement as '0.055 logs a day ON ITS OWN AND "
+            "INDEFINITELY', twice today. THE SECOND HALF IS WRONG. The residual falls below one cell "
+            f"once m * T >= ln(N), so the agent must EXCEED {g} a day -- that inequality stands -- but "
+            f"only FOR AS LONG AS IT TAKES TO FINISH: {finish} days at twice growth against the field's "
+            "worst-case residual, a computed and finite number, not forever."),
+        "why_the_wrong_half_matters": (
+            "An agent asked to hold a result forever is selected against a specification nobody set. The "
+            "bar asks for the disease REMOVED AS A FAILURE MODE, which a finite course can achieve, not "
+            "for a state maintained in perpetuity. A CANDIDATE REJECTED FOR NOT LASTING FOREVER WAS "
+            "REJECTED AGAINST THE RETIRED BAR."),
+        "what_does_not_change": (
+            "THE INEQUALITY ITSELF. An agent whose kill never exceeds the untreated growth rate holds "
+            "nothing and finishes nothing however long it lasts, because lasting longer multiplies the "
+            "duration and never the depth. Both halves belong on the record together: quoting the first "
+            "without the second is how 'holding earns nothing' became a bar on consolidation."),
+        "WHAT_READS_THE_FORWARD_LIST": {
+            "consumers_in_the_computation_path": "NONE -- nothing iterates it",
+            "what_does_read_the_module": (
+                "two test files, and one core function that reads a DIFFERENT name from it (the "
+                "cell-kill grid, not the list)"),
+            "*** BUT THE EXPOSURE IS NARROWER THAN THE WORSE READING ***": (
+                "The candidates are NOT unscored: eight of the ten are named and worked through in core "
+                "modules of their own -- the arrest-then-senolytic pair, arginine depletion, CSF1R "
+                "inhibition, the translation block, the CD204 product, the PRMT5 inhibitor, paxalisib "
+                "and the marrow graft all have derivations on this branch. SO THE LIST IS A ROSTER, NOT "
+                "AN INPUT."),
+            "THE_REAL_DEFECT": (
+                "The roster and the scoring are kept in step BY HAND. Nothing would catch a candidate "
+                "listed and never scored, or scored and never listed, and the rule that the forward "
+                "list must never empty is satisfied by the roster alone. A ROSTER THAT NOTHING ITERATES "
+                "CANNOT BE TOLD APART FROM A ROSTER THAT IS COMPLETE."),
+        },
+    }

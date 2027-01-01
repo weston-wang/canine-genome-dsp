@@ -9716,3 +9716,60 @@ route still needs a rate beating growth **evidenced** rather than assumed, which
 What changes is which requirement a candidate is measured against: 0.055 logs a day sustained rather
 than 6.787 logs delivered. That is the requirement the RNA-particle candidate should be taken to, a
 single infusion being the shape the clearing form cannot hold. Forward track.
+
+## FOUR CHECKS AFTER THE CLEAR-THEN-HOLD FINDING (2027-01-01)
+
+**Is the small-residual route empty or satisfied?** Challenged on my own wording, and the answer is
+neither word: **it is satisfied at one cell and empty as relief.** The probability a single survivor
+founds no regrowing clone is exactly death/birth, so at a ratio of 0.9 one residual cell dies out nine
+times in ten with no treatment at all — and the inequality that a lasting agent must out-kill untreated
+growth therefore governs the *second* route and not this one. But what a closure needs from this route
+is logs off the requirement, and the cells allowed are log(confidence)/log(death/birth), so the relief
+is 0.82 logs at a 50% confidence bar, 0.33 at 80% and **exactly zero at 90% or above**. Against 6.787
+logs that is noise, so the closure still has to reach zero. **And it is a ceiling, not a gap: the
+relief contains no treatment parameter** — only a confidence bar, which is ours to choose and not to
+improve, and the untreated tumour's death-to-birth ratio. An agent that raises that ratio is an agent
+that kills, counted under the other routes. So route (c) cannot be bought and no search should open for
+an agent that buys it. My earlier "the strict and general readings cannot disagree through it" was right
+for the relief and **wrong for the mechanism** — they do disagree at one cell, by less than a log.
+
+**What is each paper behind the outcome-graded agent consumed for?** The asymmetry is total. According
+to PubMed, the gilvetmab trial ([DOI](https://doi.org/10.1093/jvimsj/aalag098)) is read in core four
+times — the serious-event rate, the immune-mediated load and its organ split, the best-provenanced row
+in either toxicity table, and the floor of the cell therapy's immune load — **and never once for a
+kill.** Meanwhile the 0.02 logs a day it stands behind cites nothing at all: the catalogue calls it
+"this project's measured two-point figure", naming no paper, cohort or readout. **The only agent behind
+the persistence route's door is held there by an uncited number while its harm is measured in fifty-one
+dogs of this species.** The paper's efficacy figures are a response share and a time to progression,
+which this line's readout rule refuses, so the honest entry is not 0.02 a day — **it is no rate at all**,
+and route (b) is shut by the absence of an agent rather than by an agent that fails. That is a more
+tractable position.
+
+**And the finding I was not looking for:** the one arm of that trial in a blood-lineage tumour had
+**zero objective responses** — fifteen dogs with stage III–V lymphoma — while its melanoma and mast-cell
+arms responded. With this morning's dendritic-cell result, that is two canine experiments, two different
+mechanisms, the same split. Held to what it is: neither is in histiocytic sarcoma, and this tumour is a
+**macrophage** lineage while lymphoma is lymphoid, so these are lineage-adjacent negatives and two
+observations of one direction is still not a mechanism. What it does is stop the immune axis being
+treated as unexamined here.
+
+**A correction to a number I reported twice today.** I gave the persistence requirement as "0.055 logs a
+day on its own **and indefinitely**". The second half is wrong, and the clear-then-hold arithmetic above
+refutes it: the residual falls below one cell once m·T ≥ ln(N), so the agent must exceed the growth rate
+— that inequality stands — but only **for as long as it takes to finish**, 162 days at twice growth
+against the field's worst-case residual. An agent asked to hold a result forever is selected against a
+specification nobody set; the bar asks for the disease removed as a failure mode, which a finite course
+achieves. **A candidate rejected for not lasting forever was rejected against the retired bar.** What
+does not change is the inequality: an agent whose kill never exceeds untreated growth finishes nothing
+however long it lasts, because lasting longer multiplies the duration and never the depth.
+
+**What reads the forward list?** Nothing in the computation path — only two test files, and one core
+function that reads a different name from that module. But the exposure is narrower than the worst
+reading: eight of the ten candidates are named and worked through in core modules of their own. **So the
+list is a roster, not an input**, and the real defect is that roster and scoring are kept in step by
+hand — nothing would catch a candidate listed and never scored, or scored and never listed, and the rule
+that the forward list must never empty is satisfied by the roster alone. A roster that nothing iterates
+cannot be told apart from a roster that is complete.
+
+**Dating sweep:** of 86 core modules, 13 were last touched on 2026-08-22, before every ruling this
+project has made. The instance that mattered was found directly and is corrected above.

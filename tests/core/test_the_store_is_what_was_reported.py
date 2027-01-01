@@ -1271,3 +1271,116 @@ def test_the_rescoring_is_not_allowed_to_move_a_count():
     r = thm.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic()
     assert "SUPPLIES NO AGENT AND MOVES NO COUNT" in r["WHAT_THIS_DOES_NOT_DO"]
     assert "DID NOT PRIME" in r["WHAT_THIS_DOES_NOT_DO"]
+
+
+def test_the_small_residual_route_is_recorded_as_both_satisfied_and_empty():
+    """The relayed challenge: 'below one cell' could mean satisfied or empty, which are opposite. The
+    record must keep BOTH halves, because dropping either one is a different wrong answer."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.is_the_small_residual_route_empty_or_satisfied()
+    assert "SATISFIED AT ONE CELL AND EMPTY AS RELIEF" in r["THE_ANSWER_IS_NEITHER_WORD"]
+    assert "NINE TIMES IN TEN" in r["SATISFIED_AT_ONE_CELL"]["at_a_ratio_of_0.9"]
+    assert "STILL HAS TO REACH ZERO" in r["EMPTY_AS_RELIEF"]["THE_READING"]
+
+
+def test_the_small_residual_relief_holds_no_treatment_parameter():
+    """WHY it is a ceiling: the relief is log(confidence)/log(death/birth) and a programme appears
+    nowhere in it. Assert the arithmetic, so nobody opens a search for an agent that buys it."""
+    import math
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.is_the_small_residual_route_empty_or_satisfied()
+    for conf, bar in ((0.50, "50%"), (0.80, "80%"), (0.90, "90%"), (0.95, "95%")):
+        row = r["EMPTY_AS_RELIEF"]["by_confidence_bar"][f"confidence bar {bar}"]
+        for ratio in (0.5, 0.7, 0.9):
+            assert abs(row["cells_allowed"][f"death/birth {ratio}"]
+                       - round(math.log(conf) / math.log(ratio), 2)) < 1e-9
+    # Relief is under one log even at the most permissive bar and ratio, so it cannot close anything.
+    assert r["EMPTY_AS_RELIEF"]["by_confidence_bar"]["confidence bar 50%"][
+        "logs_of_relief_at_the_most_permissive_ratio"] < 1.0
+    assert r["EMPTY_AS_RELIEF"]["by_confidence_bar"]["confidence bar 90%"][
+        "logs_of_relief_at_the_most_permissive_ratio"] == 0.0
+    assert "CANNOT BE BOUGHT" in r["*** WHY IT IS A CEILING AND NOT A GAP ***"]
+
+
+def test_the_earlier_cannot_disagree_wording_is_corrected_in_place():
+    """A withdrawn statement surviving in the function that renders it has caught this line twice."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.is_the_small_residual_route_empty_or_satisfied()
+    assert "WRONG FOR THE MECHANISM" in (
+        r["*** WHERE MY EARLIER WORDING WAS WRONG RATHER THAN LOOSE ***"])
+
+
+def test_the_one_canine_trial_behind_the_persistence_route_is_consumed_only_for_harm():
+    """The citation asymmetry, asserted as a count rather than as prose. If a later session credits a
+    kill to this paper it must change this guard deliberately."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.what_each_paper_behind_the_outcome_graded_agent_is_consumed_for()
+    assert r["counts"]["consumed_for_harm"] >= 4
+    assert r["counts"]["consumed_for_a_kill"] == 0
+    assert all(k == "HARM" for _p, k, _w in thm.WHAT_THE_CHECKPOINT_PAPER_IS_CONSUMED_FOR)
+
+
+def test_the_kill_behind_that_door_is_recorded_as_uncited_rather_than_as_measured():
+    """The catalogue calls 0.02/day a measured figure and names no source. The honest entry is no rate
+    at all, which is a DIFFERENT position from an agent that fails."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.what_each_paper_behind_the_outcome_graded_agent_is_consumed_for()
+    assert "UNCITED NUMBER" in r["*** THE KILL IT STANDS BEHIND CITES NOTHING AT ALL ***"]
+    assert "ABSENCE OF AN AGENT" in r["why_the_rate_cannot_be_taken_from_it"]
+
+
+def test_the_two_blood_lineage_negatives_are_not_promoted_to_a_mechanism():
+    """Two canine experiments, two mechanisms, one direction. Neither is in this tumour and this one is
+    a macrophage lineage, so the guard holds the pair to a direction."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.what_each_paper_behind_the_outcome_graded_agent_is_consumed_for()
+    assert "ZERO OBJECTIVE RESPONSES" in (
+        r["*** THE SECOND INDEPENDENT CANINE NEGATIVE IN A BLOOD LINEAGE ***"])
+    assert "STILL NOT A MECHANISM" in r["held_to_what_it_is"]
+    assert "MACROPHAGE lineage while" in r["held_to_what_it_is"]
+
+
+def test_the_persistence_requirement_keeps_both_halves_of_its_correction():
+    """The inequality stands and 'indefinitely' does not. Dropping either half is a different wrong
+    answer: without the first, a weak lasting agent looks adequate; without the second, a finite
+    consolidation is rejected against the retired bar."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_persistence_requirement_corrected_and_what_reads_the_forward_list()
+    assert "THE SECOND HALF IS WRONG" in r["*** THE CORRECTION ***"]
+    assert "not forever" in r["*** THE CORRECTION ***"]
+    assert "THE INEQUALITY ITSELF" in r["what_does_not_change"]
+    assert "REJECTED AGAINST THE RETIRED BAR" in r["why_the_wrong_half_matters"]
+
+
+def test_the_forward_list_has_no_consumer_and_that_is_reported_as_a_roster_not_as_unscored():
+    """Checkable both ways: nothing in core iterates the list, AND the candidates do have derivations.
+    Reporting only the first would overstate it; reporting only the second would hide the defect."""
+    import ast
+    import pathlib
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    core = pathlib.Path(__file__).resolve().parents[2] / "src" / "canine_dsp" / "core"
+    readers = []
+    for path in core.glob("*.py"):
+        if path.name == "the_evidence_register.py":
+            continue
+        for node in ast.walk(ast.parse(path.read_text())):
+            if isinstance(node, ast.ImportFrom) and any(
+                    a.name == "the_evidence_register" for a in node.names):
+                readers.append(path.name)
+    # One core module imports it, and for the grid rather than for the list.
+    assert len(readers) <= 1, f"the list gained consumers: {readers}"
+    r = thm.the_persistence_requirement_corrected_and_what_reads_the_forward_list()[
+        "WHAT_READS_THE_FORWARD_LIST"]
+    assert r["consumers_in_the_computation_path"].startswith("NONE")
+    assert "ROSTER, NOT" in r["*** BUT THE EXPOSURE IS NARROWER THAN THE WORSE READING ***"]
+    assert "BY HAND" in r["THE_REAL_DEFECT"]
