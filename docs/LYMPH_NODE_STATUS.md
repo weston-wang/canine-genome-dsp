@@ -4362,8 +4362,12 @@ graft-type replacement cannot close the both-lost row, the coverage theorem with
 B-brain coverage floor, the marrow stratum with the closer's result at 1e10, and the ocular bound with its
 assumption named. Page regenerated and the guard re-run: passed in 492 s.
 
-**Suite state after M.111–M.117.** All 16 audit guards re-run against the new store, all passing. Of the other
-100 tests, 83 have been run in batches and pass; the remaining 17 have not been executed in this session and are
-named rather than counted as passing: the contents of `/tmp/dd_ab` onward, i.e. the tail of the collected order
-after `test_the_flow_page_is_generated_from_the_model_and_has_not_drifted`. They are the slowest in the file,
-which is why they are last.
+**Suite state after M.111–M.117: GREEN, all 116 tests executed in this session.** Run in batches because the
+file cannot complete inside one command: the 16 audit guards in pairs (250–550 s each) and the other 100 in
+chunks. One real failure in the whole run, the flow-page drift above, fixed and re-run. Nothing is counted as
+passing that was not executed — the earlier note in this section said 17 remained unrun, and they have since
+been run: `test_the_graft_is_rejected_on_risk_and_benefit_in_the_same_currency` through
+`test_a_compartment_replacing_name_that_matches_no_agent_fails_loudly` (8 passed in 146 s, 8 in 21 s, 1 in
+0.1 s). Method worth keeping for a file this slow: collect node IDs, strip the slow audit guards, split into
+chunks, and feed each chunk with `xargs -d '\n'` because parametrised IDs contain spaces and break both `-k`
+and shell word-splitting.
