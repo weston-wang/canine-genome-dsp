@@ -8756,3 +8756,43 @@ nothing measured in a dog — they need no concentration and are continuous, so 
 them from the division-gating objection — and they are named as open with no number rather than scored.
 Everything else is refused with a computed reason. **So the outer brain and the spine rest on one measured
 quantity, and the search for a partner is closed with reasons rather than unfinished.**
+
+### The one axis that had no number, derived rather than left open
+
+Reporting an axis as unmeasured in a dog is the barred stopping point, so the electric-field device is
+bounded from mechanism and arithmetic instead (`the_whole_head_field_derived`).
+
+**How the number was got without a dog.** The trial publishes a **survival increment**, not a kill. A delay
+converts to logs removed only through the growth rate of the disease it delayed: 149 days of delay against
+a 30–50 day doubling time is 0.90–1.50 logs, divided by the **137 days the device was actually worn** rather
+than by the survival it bought. That gives **0.0066–0.0109 logs a day**. It is **division-gated** — the
+mechanism acts at the spindle — so against an occult deposit the cycling fraction (0.10–0.50) discounts it;
+unlike the tablets it is continuous, duty 1.00, so the transient-agent objection does not apply.
+
+**The failure region.** The row needs 0.0244 logs a day sustained over the window. **It does not close the
+row alone at any reading**: short by 2.2-fold at its most favourable end, 3.7-fold at its least, and 4.5 to
+37-fold under the division gate. **It fails for every admissible value of every prior at once**, which makes
+it a bound rather than a sampled share.
+
+**What it does buy, and it is more than the catheter.** The α the field must reach falls from **0.279 alone**
+to **0.217** (division-gated) or **0.154** (ungated) — against the catheter's **0.258**. *It beats the
+catheter despite a rate an order of magnitude smaller, and the logarithm is the whole reason:* it covers the
+**whole** target, so a small daily rate accumulates against the entire burden, while partial coverage caps
+the catheter at 0.52 logs no matter how potent the infusate. **The crossover is one inequality**: a
+whole-target method beats 70% coverage as soon as its rate exceeds **0.0019 logs a day** over the window,
+and the derived rate clears that bar 3–6 fold. **Coverage is worth less than a feeble rate applied
+everywhere.**
+
+**It does not remove the dependence.** At the bottom of the admissible radiosensitivity the field removes
+2.92 logs; with the device's ungated best that reaches 5.96 against 6.79. Still short — it lowers the
+threshold without removing the dependence on that one quantity.
+
+**Harm lands on scalp and a worn device** — dermatitis under the arrays, and on a dog, clipped skin and
+continuous wear. Not an organ this programme otherwise loads, which makes it the cheapest partner on the
+line in budget terms and the dearest in feasibility. The obstacle is a **construct and vehicle** question
+(array geometry for a canine skull, tolerance of continuous wear), not a molecule or mechanism one, and it
+is recorded at that label.
+
+**So the enumeration is now complete with a computation on every axis.** The outer brain and the spine rest
+on one measured quantity; the catheter and the device both reduce the requirement and neither replaces it;
+and the search for a partner is closed with reasons rather than unfinished.

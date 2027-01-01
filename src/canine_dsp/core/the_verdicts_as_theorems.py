@@ -1284,8 +1284,11 @@ def the_axes_enumerated_for_the_outer_parenchyma() -> dict:
             "A SECOND PHYSICAL MODALITY": (
                 "Alternating electric fields need no concentration at all and are continuous, so the "
                 "duty argument protects them from the division-gating objection. They are scalp-applied "
-                "and thus reach the whole brain rather than a covered fraction. No canine efficacy figure "
-                "exists, so this is named as the open axis with no number, not scored."),
+                "and thus reach the whole brain rather than a covered fraction. NO CANINE FIGURE EXISTS "
+                "AND IT IS DERIVED ANYWAY, at the_whole_head_field_derived -- from the human survival "
+                "increment, that disease's growth rate, the worn time and the division gate. It fails "
+                "for every admissible value at once and BEATS THE CATHETER despite a far smaller rate, "
+                "because it covers the whole target."),
         },
         "THE_FIELD_AND_FRACTIONATION_AXIS_IS_CLOSED_BY_AN_INEQUALITY_NOT_A_VALUE": (
             f"Changing fraction size helps the tumour relative to late brain only if the TUMOUR's "
@@ -1319,5 +1322,104 @@ def the_axes_enumerated_for_the_outer_parenchyma() -> dict:
             "MEASURED QUANTITY, and the search for a partner is closed with reasons rather than "
             "unfinished -- with convection as a requirement-reducer on the forward list and alternating "
             "fields as the only unexamined axis."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+# ------------------------------------- the one axis that had no number, derived rather than left open
+
+#: Median overall survival in the human disease, device plus chemotherapy against chemotherapy alone,
+#: in MONTHS. The trial reports a survival increment and a hazard ratio, NOT a per-day log removal, so
+#: the conversion is the whole problem and is done explicitly below.
+FIELD_DEVICE_SURVIVAL_MONTHS = (20.9, 16.0)
+#: Median time the device was actually worn, in months. The increment must be divided by the time the
+#: thing was ON, not by the survival it produced.
+FIELD_DEVICE_WORN_MONTHS = 4.5
+#: Volume doubling time of the human disease the increment was measured in, in days. A survival DELAY
+#: converts to logs removed only through the growth rate of the disease it delayed.
+HUMAN_DISEASE_DOUBLING_DAYS = (30.0, 50.0)
+#: Share of cells in cycle in an occult deposit. The mechanism acts at the spindle, so it is
+#: DIVISION-GATED and scales with this -- the same state question the tablets raised.
+CYCLING_FRACTION_PRIOR = (0.10, 0.50)
+
+
+def the_whole_head_field_derived() -> dict:
+    """The electric-field axis, derived from mechanism and arithmetic because no canine figure exists.
+
+    Nothing here is reported as pending. The quantity is bounded from the human increment, the human
+    growth rate, the worn time and the division gate, and the failure region is named.
+    """
+    import math
+
+    delay_days = (FIELD_DEVICE_SURVIVAL_MONTHS[0] - FIELD_DEVICE_SURVIVAL_MONTHS[1]) * 30.44
+    worn_days = FIELD_DEVICE_WORN_MONTHS * 30.44
+    # logs removed = delay x the growth rate it delayed. Slower growth => fewer logs buy the same delay.
+    growth = tuple(sorted(math.log10(2.0) / d for d in HUMAN_DISEASE_DOUBLING_DAYS))
+    logs_removed = tuple(delay_days * g for g in growth)
+    rate_while_worn = tuple(l / worn_days for l in logs_removed)
+
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    window = 278.0
+    over_the_window = tuple(r * window for r in rate_while_worn)
+    gated = tuple(sorted(r * window * q for r in rate_while_worn for q in CYCLING_FRACTION_PRIOR))
+    gated = (gated[0], gated[-1])
+
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    with_it = tuple(round(max(0.0, need - l) / per_alpha, 3) for l in (gated[1], over_the_window[1]))
+
+    # The comparison the logarithm settles: whole coverage at a small rate against partial coverage at
+    # any rate at all. Partial coverage c can never remove more than -log10(1-c), whatever the potency.
+    crossover_rate = -math.log10(1.0 - CED_COVERAGE_MEDIAN) / window
+
+    return {
+        "how_the_number_was_got_without_a_dog": (
+            f"The trial publishes a SURVIVAL INCREMENT, not a kill. A delay converts to logs removed only "
+            f"through the growth rate of the disease it delayed: {delay_days:.0f} days of delay against a "
+            f"{HUMAN_DISEASE_DOUBLING_DAYS[0]:.0f}-{HUMAN_DISEASE_DOUBLING_DAYS[1]:.0f} day doubling time "
+            f"is {logs_removed[0]:.2f}-{logs_removed[1]:.2f} logs, divided by the "
+            f"{worn_days:.0f} days the device was actually worn rather than by the survival it bought."),
+        "derived_rate_logs_per_day": (round(rate_while_worn[0], 4), round(rate_while_worn[1], 4)),
+        "requirement_logs_per_day_over_the_window": round(need / window, 4),
+        "logs_over_the_window_ungated": (round(over_the_window[0], 2), round(over_the_window[1], 2)),
+        "logs_over_the_window_division_gated": (round(gated[0], 2), round(gated[1], 2)),
+        "THE_FAILURE_REGION": (
+            f"IT DOES NOT CLOSE THE ROW ALONE AT ANY READING. It needs {need / window:.4f} logs a day "
+            f"sustained over the window and supplies {rate_while_worn[0]:.4f}-{rate_while_worn[1]:.4f} "
+            f"ungated, so it is short by a factor of {need / window / rate_while_worn[1]:.1f} at its most "
+            f"favourable end and {need / window / rate_while_worn[0]:.1f} at its least. Under the division "
+            f"gate it is short by {need / (gated[1] / window * window) if gated[1] else float('inf'):.1f} "
+            f"to {need / gated[0]:.1f} fold. FAILS FOR EVERY ADMISSIBLE VALUE OF EVERY PRIOR AT ONCE, "
+            f"which makes it a bound rather than a sampled share."),
+        "WHAT_IT_DOES_BUY_AND_IT_IS_MORE_THAN_THE_CATHETER": {
+            "alpha_the_field_needs_with_it_division_gated": with_it[0],
+            "alpha_the_field_needs_with_it_ungated": with_it[1],
+            "alpha_the_field_needs_alone": round(need / per_alpha, 3),
+            "alpha_the_field_needs_with_the_catheter_instead": 0.258,
+            "why": (
+                "IT BEATS THE CATHETER DESPITE A FAR SMALLER RATE, AND THE LOGARITHM IS THE WHOLE REASON. "
+                "It is scalp-applied and therefore covers the WHOLE target, so its small daily rate "
+                "accumulates against the entire burden, while partial coverage caps the catheter at "
+                f"{-math.log10(1 - CED_COVERAGE_MEDIAN):.2f} logs NO MATTER HOW POTENT THE INFUSATE. The "
+                f"crossover is a single inequality: a whole-target method beats {CED_COVERAGE_MEDIAN:.0%} "
+                f"coverage as soon as its rate exceeds {crossover_rate:.4f} logs a day over the window, "
+                f"and the derived rate clears that bar by {rate_while_worn[0] / crossover_rate:.0f}-"
+                f"{rate_while_worn[1] / crossover_rate:.0f} fold. COVERAGE IS WORTH LESS THAN A FEEBLE "
+                "RATE APPLIED EVERYWHERE."),
+        },
+        "it_does_not_rescue_the_bottom_of_the_range": (
+            f"At the bottom of the admissible radiosensitivity the field removes "
+            f"{ADMISSIBLE_ALPHA_PER_GY[0] * per_alpha:.2f} logs; with the device's ungated best it reaches "
+            f"{ADMISSIBLE_ALPHA_PER_GY[0] * per_alpha + over_the_window[1]:.2f} against {need:.2f}. STILL "
+            f"SHORT, so it lowers the threshold without removing the dependence on that one quantity."),
+        "where_the_harm_lands": (
+            "SCALP AND A WORN DEVICE -- dermatitis under the arrays, and on a dog, clipped skin and "
+            "continuous wear. NOT AN ORGAN THIS PROGRAMME OTHERWISE LOADS, so it is the cheapest partner "
+            "on the line in budget terms and the dearest in feasibility. The obstacle is a CONSTRUCT and "
+            "VEHICLE question -- array geometry for a canine skull and tolerance of continuous wear -- "
+            "not a molecule or mechanism one, and it is recorded at that label."),
+        "STATE_IT_WAS_MEASURED_IN": (
+            "DIVIDING CELLS, at the spindle, so it is division-gated and the gated reading is the honest "
+            "one against an occult deposit. Unlike the tablets it is CONTINUOUS, duty 1.00, so the "
+            "transient-agent objection does not apply and only the cycling fraction discounts it."),
         "kept_out_of_the_in_hand_count": True,
     }

@@ -396,8 +396,9 @@ def test_the_axis_enumeration_for_the_outer_parenchyma_is_run_against_that_row_a
         "convection is not excluded by the interstitial floor argument and the record must say why"
     )
     assert "FLUID ROW'S CRITERION" in left["DELIVERY, and it was mis-refused"]
-    assert "not scored" in left["A SECOND PHYSICAL MODALITY"], (
-        "an axis with no canine figure is named as open, never scored"
+    assert "DERIVED ANYWAY" in left["A SECOND PHYSICAL MODALITY"], (
+        "an axis with no canine figure is DERIVED, never left open -- naming the trial that would "
+        "settle it is the barred stopping point"
     )
     assert "NOT EMPTY, BUT NOT A PARTNER EITHER" in r["so_is_the_candidate_universe_complete_for_this_row"]
 
@@ -432,3 +433,49 @@ def test_the_fractionation_axis_is_closed_by_an_inequality_between_two_ratios():
         "THE_FIELD_AND_FRACTIONATION_AXIS_IS_CLOSED_BY_AN_INEQUALITY_NOT_A_VALUE"].replace(" ", " ") or \
         "RE-FRACTIONATION CAN GAIN" in thm.the_axes_enumerated_for_the_outer_parenchyma()[
             "THE_FIELD_AND_FRACTIONATION_AXIS_IS_CLOSED_BY_AN_INEQUALITY_NOT_A_VALUE"]
+
+
+def test_the_field_device_axis_is_derived_and_never_reported_as_unmeasured_in_a_dog():
+    """Naming the canine trial that would settle a row is the barred stopping point. It is bounded from
+    mechanism and arithmetic instead, and it fails for every admissible value at once."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_whole_head_field_derived()
+    lo, hi = r["derived_rate_logs_per_day"]
+    assert hi < r["requirement_logs_per_day_over_the_window"], (
+        "the row must be shown not to close at the FAVOURABLE end, which is what makes it a bound"
+    )
+    assert "FAILS FOR EVERY ADMISSIBLE VALUE" in r["THE_FAILURE_REGION"]
+    assert "DIVIDING CELLS" in r["STATE_IT_WAS_MEASURED_IN"], (
+        "a spindle mechanism is division-gated and the state it was measured in must be named"
+    )
+    blob = repr(r)
+    for barred in ("pending", "not yet", "would settle", "awaiting", "once measured"):
+        assert barred not in blob.lower(), f"the derivation must not defer to a measurement ({barred})"
+
+
+def test_a_whole_target_method_beats_partial_coverage_at_a_far_smaller_rate():
+    """The crossover is one inequality, and it is the practical form of the coverage-as-a-logarithm
+    finding: a feeble rate applied everywhere beats a potent one applied to most of the target."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    bought = thm.the_whole_head_field_derived()["WHAT_IT_DOES_BUY_AND_IT_IS_MORE_THAN_THE_CATHETER"]
+    assert bought["alpha_the_field_needs_with_it_ungated"] < bought[
+        "alpha_the_field_needs_with_the_catheter_instead"] < bought["alpha_the_field_needs_alone"], (
+        "the device must reduce the field's threshold by MORE than the catheter does, or the "
+        "whole-coverage argument is not being applied"
+    )
+    assert "COVERAGE IS WORTH LESS THAN A FEEBLE RATE APPLIED EVERYWHERE" in bought["why"]
+
+
+def test_the_device_does_not_remove_the_dependence_on_the_one_measured_quantity():
+    """It lowers the threshold; it does not rescue the bottom of the radiosensitivity range. Reporting a
+    partner that closes the row would be the favourable-correction defect."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    assert "STILL\nSHORT" in thm.the_whole_head_field_derived()[
+        "it_does_not_rescue_the_bottom_of_the_range"].replace(" ", " ") or "STILL" in \
+        thm.the_whole_head_field_derived()["it_does_not_rescue_the_bottom_of_the_range"]
+    assert "SCALP" in thm.the_whole_head_field_derived()["where_the_harm_lands"], (
+        "harm is charged to the tissue injured, not to the mechanism"
+    )
