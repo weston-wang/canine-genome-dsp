@@ -42,6 +42,11 @@ OPEN_WITH_CEILING = {
     "sequential escape stacking (one escape after the next, under selection)",
     "closure with a sourced rate for every escape (all four strata)",
     THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS,
+    # M.123: M.119 named a SECOND failing item (the closer is not affordable on the T systemic row, MARROW 1.192)
+    # and updated THE_AUDIT_ITEMS_EXPECTED_TO_FAIL, but this guard carries its OWN narrower set and was not
+    # updated with it. It was not re-run until M.123, so the inconsistency sat in the suite undetected -- a guard
+    # that disagrees with its sibling about what is expected to fail. Both now name the same two items.
+    THE_AUDIT_ITEM_THE_CLOSER_IS_UNAFFORDABLE_ON_THE_T_ROW,
 }
 
 #: Section M.44: inside `at_superseded_lawful_programme` the audit is grading the PRE-M.44 stored list, which contains the
@@ -3354,3 +3359,14 @@ def test_the_binding_time_censuses_are_snapshotted_and_bite_on_additions():
 
     assert B.frozen_defaults()["count"] >= 59
     assert B.the_load_bearing_figures_are_still_found()
+
+
+def test_the_two_expected_failure_sets_cannot_drift_apart():
+    """M.123. The suite holds TWO lists of what `failing()` is expected to return -- THE_AUDIT_ITEMS_EXPECTED_TO_FAIL
+    and OPEN_WITH_CEILING -- read by different guards. M.119 added a second failing item to the first and not the
+    second, and because that guard was not re-run the disagreement sat in the suite undetected. This asserts they
+    agree, so the next item added to one must be added to the other or this breaks immediately rather than at the
+    next full run. Costs nothing: it touches no model."""
+    assert set(THE_AUDIT_ITEMS_EXPECTED_TO_FAIL) <= OPEN_WITH_CEILING, (
+        "an item is expected to fail by one guard and not allowed to by another: %s"
+        % (set(THE_AUDIT_ITEMS_EXPECTED_TO_FAIL) - OPEN_WITH_CEILING))
