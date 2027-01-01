@@ -5801,3 +5801,48 @@ not be one stored literal. `hsa_reapproach.joint_sweep`, `grid`, `rupture_strata
 - **Forward radionuclide:** decay energies were not looked up, so they are a class assumption and
   the dose is swept 3-12 Gy: median 3.0 logs over four cycles, closes the band in 0.50 of its prior
   and the slow stratum in 0.25. No rate from it enters any catalogue.
+
+## Brain row scored on every axis; growth-scaling derived; anthracycline recorded (2027-01-01)
+
+Module `hsa_reapproach` (functions `brain_row`, `wbrt_harm`, `radiation_fractionation_ceiling`,
+`phi_prior`, `joint_sweep_derived`, `anthracycline_counterfactual`). Recorded programme unchanged.
+
+**What the answer turns on.** (1) Whether a T cell can read the brain deposit. (2) How an immune
+kill scales with growth (phi), now derived instead of swept flat.
+
+**Brain deposit: OPEN, reachable but not deep enough.** Verdict by stratum, read with the activator
+given no reach into the brain (it never had a brain entry on this line):
+
+| deposit at the operation | slow | band | fast |
+|---|---|---|---|
+| up to 485 / 357 / 174 cells | closed by whole-brain radiation (30 Gy in 5, day 14), route 1 | closed | closed |
+| larger, T cell cannot read it (routes 4, 14) | open | open | open |
+| larger, T cell can read it | open unless phi <= 0.16 | open | open |
+
+- Radiation cannot close it at any fractionation: under the brain's tolerance the most any scheme
+  removes is 3.75 logs (3.3 in one fraction, 2.9 in five) against 6 for the occult range.
+- Harm charged per fraction: five anaesthetics 1.3% (log-uniform between the healthy and sick-dog
+  rates), late brain injury 0.9% at 25 Gy in 5 and 3.5% at 30 Gy in 5, derived down from 12 of 83
+  dogs at 38 Gy (Brearley 1999, PMID 10499721, DOI 10.1892/0891-6640(1999)013<0408:hrtobm>2.3.co;2).
+  Total 3.0% and 5.6%; inside the gate.
+- Other axes, each with its reason in `BRAIN_AXES`: spinal-fluid delivery fails on geometry
+  (deposit is in tissue); barrier opening has nothing deep to deliver and no target to aim at;
+  depot and convection have no target; brain alkylators add no depth; activator course length
+  moves nothing here. Metabolic dependency stays on the forward list: according to PubMed, one
+  review reports most sarcomas lack the arginine-making enzyme (Frith 2013, PMID 23661264,
+  DOI 10.1007/s11912-013-0319-3), abstract only and not this tumour, so nothing is credited.
+- What would close it: about three more logs at the brain, or a brain-reaching kill held above
+  growth. The activator would if 36% to 97% of its body kill arrives there (prior mean 25%).
+- Languages searched: English, Japanese, Chinese, Korean. The last three added nothing here.
+
+**Phi derived (`PHI_DERIVED`).** Kill per cell per day = effector supply x kill per contact. The
+contact step does not need a cycling target (exponent 0); supply and recognition of resting cells
+each get U(0, 0.5) as labelled class assumptions. Phi is triangular on 0 to 1 and phi = 1 is its
+corner. Robustness of "every dog clears" over course length x phi x attributable harm: slow 0.79,
+band 0.90, fast 0.96 (was 0.72 / 0.88 / 0.95 flat). Phi decides the slow stratum, the band at 72
+weeks or less, and a readable brain deposit in the slow stratum. It does not decide the fast
+stratum or any deposit a T cell cannot read.
+
+**Anthracycline.** Removes no cells (median -1.44 logs over the block) and closes no row alone;
+harm stays charged. It is NOT inert: with the block doing nothing the band stratum clears in 0.65
+of its dogs instead of 0.84; slow and fast do not move. Recorded that way rather than as "zero".

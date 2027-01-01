@@ -61,3 +61,51 @@ def test_the_anthracycline_block_counts_toward_no_closure():
     d = R.anthracycline_block_depth(n=5000)
     assert d["logs_removed_over_the_block_median"] < 0
     assert "no closure" in d["grade"]
+
+
+# ---- 2027-01-01: derived scaling, anthracycline record, brain row --------------------------------
+def test_phi_prior_is_derived_and_puts_full_growth_tying_in_the_corner():
+    phi = R.phi_prior(100_000)
+    assert 0.0 <= phi.min() and phi.max() <= 1.0
+    # WHY: phi = 1 needs both factors fully growth-tied at once, so mass near 1 must be thin
+    assert (phi > 0.9).mean() < 0.03 < (phi < 0.6).mean()
+    assert R.phi_prior(100_000, cell="macrophage").max() <= 0.75
+
+
+def test_anthracycline_removes_no_cells_but_is_not_recorded_as_inert():
+    d = R.anthracycline_block_depth(4000)
+    assert d["logs_removed_over_the_block_median"] < 0          # why it closes nothing alone
+    rec = R.ANTHRACYCLINE_RECORD
+    assert rec["cells_it_removes"] == 0 and rec["rows_it_closes_alone"] == 0
+    assert "CHARGED" in rec["harm"]
+    cf = R.anthracycline_counterfactual(2000)
+    moved = {k for k in cf["as_recorded"]
+             if abs(cf["as_recorded"][k] - cf["block_does_nothing"][k]) > 0.05}
+    assert moved == set(rec["rows_its_slowing_moves"])          # exactly the band, nothing else
+
+
+def test_whole_brain_harm_is_charged_per_fraction():
+    h = R.wbrt_harm(20_000)
+    five, ten = h["25 Gy in 5"], h["25 Gy in 10 (the human preventive course)"]
+    assert ten["anaesthetic_death_median"] > 1.8 * five["anaesthetic_death_median"]
+    assert h["30 Gy in 5"]["late_brain_injury_median"] > five["late_brain_injury_median"]
+    assert all(v["inside_the_one_in_three_gate"] for v in h.values())
+
+
+def test_radiation_cannot_close_the_brain_row_at_any_fractionation():
+    c = R.radiation_fractionation_ceiling()
+    assert max(c["logs_at_the_brain_ceiling"].values()) <= c["limit_no_scheme_can_pass"]
+    assert c["limit_no_scheme_can_pass"] < c["needed_for_the_whole_occult_range"]
+
+
+def test_brain_row_open_because_not_deep_enough_and_a_T_cell_cannot_help_where_it_cannot_read():
+    args = dict(gref=0.0923, m=1.3, v=0.5, wbrt_logs=2.9)
+    for g in (0.0287, 0.0505, 0.102):
+        # a deposit a T cell cannot read gets nothing from phi or from the vaccine at reach 0
+        lims = {R._deposit_limit(g, phi=p, r=0.0, visible=0, **args) for p in (0.0, 0.5, 1.0)}
+        assert len(lims) == 1 and lims.pop() < R.OCCULT_CEILING_CELLS
+    # the one exception is the slow, readable deposit at a fixed daily kill
+    assert R._deposit_limit(0.0287, phi=0.0, r=0.0, visible=1, **args) >= R.OCCULT_CEILING_CELLS
+    assert R._deposit_limit(0.102, phi=0.0, r=0.0, visible=1, **args) < R.OCCULT_CEILING_CELLS
+    assert "NOT DEEP ENOUGH" in R.BRAIN_VERDICT["reason_open"]
+    assert set(R.BRAIN_AXES["languages_searched"]) >= {"English", "Japanese", "Chinese", "Korean"}

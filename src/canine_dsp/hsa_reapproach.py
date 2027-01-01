@@ -22,6 +22,7 @@ import dataclasses
 
 import numpy as np
 
+from . import hsa_brain_prophylaxis as BP
 from . import hsa_horizon as H
 from . import hsa_strata as S
 
@@ -163,7 +164,7 @@ MODALITIES = {
     "pericardectomy with right-auricular resection": "CREDITED as the closure of the heart site, "
                                                      "in the 8.7% of dogs that have it; charged "
                                                      "only to them (hsa_course_length).",
-    "chemotherapy block (anthracycline + targeted toxin)": "CREDITED in the kill arithmetic.",
+    "chemotherapy block (anthracycline + targeted toxin)": "IN the arithmetic as a SLOWING. Contributes ZERO to every closure, with the reason in ANTHRACYCLINE_RECORD; its harm stays charged.",
     "low-dose tablets": "CREDITED as an arrest (swept from nothing).",
     "macrophage activator": "CREDITED in the kill arithmetic.",
     "vaccine": "CREDITED in the kill arithmetic.",
@@ -409,3 +410,296 @@ def anthracycline_block_depth(n: int = 20_000, seed: int = 41) -> dict:
                                 "this figure anyway: the outcome in dogs already bounds what the "
                                 "drug does at its tolerated dose.",
             "grade": "DERIVED (outcome-calibrated). Counts toward no closure."}
+
+
+# ---------------------------------------------------------------------------------------------
+# THE SCALING, DERIVED (2027-01-01). A flat prior on phi is replaced by one built from mechanism.
+# ---------------------------------------------------------------------------------------------
+PHI_DERIVED = {
+    "the_decomposition": "an immune kill per tumour cell per day = (effector cells arriving per "
+                         "tumour cell per day) x (chance a contact kills). phi is the sum of the "
+                         "exponents by which each factor follows the tumour's growth rate.",
+    "the_killing_step": "exponent 0. A macrophage or a T cell kills on contact; neither needs "
+                        "the target to be in cycle. (Abstract-level support only, so it CARRIES "
+                        "nothing: normal macrophages lysed labelled targets while the targets' "
+                        "proliferation ran independently of the lysis, Evans 1983 PMID 6580500.) "
+                        "The derivation rests on the mechanism, not on that paper.",
+    "effector_supply_a": "U(0, 0.5), CLASS ASSUMPTION. Recruitment follows necrosis, hypoxia and "
+                         "chemokine signals, which rise with growth but less than in proportion. "
+                         "a = 1 would need effector density exactly proportional to growth rate.",
+    "recognition_of_resting_cells_b": "U(0, 0.5) for a T cell (resting cells can lower what a T "
+                                      "cell reads), U(0, 0.25) for a macrophage (eat-me signals "
+                                      "follow stress more weakly). CLASS ASSUMPTION.",
+    "what_is_consumed": "phi = a + b with the T CELL's b for BOTH immune kills, although the "
+                        "activator (a macrophage kill) is the larger of the two. That is the "
+                        "unfavourable choice. Triangular on 0 to 1, mean 0.5, and phi = 1 is the "
+                        "CORNER of the prior, not its centre.",
+    "what_the_old_flat_prior_got_wrong": "it gave phi = 1 the same weight as every other value. "
+                                         "phi = 1 needs BOTH factors to be fully growth-tied at "
+                                         "once, so a flat prior overweights the worst corner "
+                                         "AND the best one.",
+    "no_measurement_separates_it": "the two canine trials of the activator are in tumours with "
+                                   "similar growth (surgery-alone intervals 77 d and 48-86 d), "
+                                   "so they do not identify phi. Searched, recorded.",
+    "rows_phi_decides": ("slow stratum (doubling over 21 days) at every body site",
+                         "band stratum at courses of 72 weeks or less",
+                         "a T-cell-VISIBLE brain deposit in the slow and band strata"),
+    "rows_phi_does_not_decide": ("fast stratum at any body site",
+                                 "a T-cell-INVISIBLE brain deposit (routes 4 and 14): no T-cell "
+                                 "kill to scale",
+                                 "any brain deposit in the fast stratum"),
+    "grade": "DERIVED from mechanism with two class-assumption ranges. Not measured.",
+}
+
+
+def phi_prior(n: int, seed: int = 23, cell: str = "t_cell") -> np.ndarray:
+    r = np.random.default_rng(seed)
+    return r.uniform(0.0, 0.5, n) + r.uniform(0.0, 0.5 if cell == "t_cell" else 0.25, n)
+
+
+def joint_sweep_derived(table: np.ndarray | None = None, n: int = 200_000, seed: int = 23) -> dict:
+    """joint_sweep() with the DERIVED phi prior in place of the flat one. Robustness, not dogs."""
+    from scipy.interpolate import RegularGridInterpolator
+    table = grid() if table is None else table
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.17, 1.0, n)
+    weeks = r.uniform(36.0, np.minimum(280.0, 150.0 / f))
+    out = {}
+    for cell in ("t_cell", "macrophage"):
+        phi = phi_prior(n, seed + 1, cell)
+        out[cell] = {}
+        for k, name in enumerate(("slow", "band", "fast")):
+            v = RegularGridInterpolator((WEEKS, PHIS), table[:, :, k])(np.c_[weeks, phi])
+            out[cell][name] = round(float((v >= 0.995).mean()), 3)
+    out["consumed"] = "t_cell (the unfavourable one)"
+    out["dominant_unknown"] = "phi; see PHI_DERIVED['rows_phi_decides']"
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# THE ANTHRACYCLINE: ZERO TO EVERY CLOSURE, WITH THE REASON, HARM STILL CHARGED
+# ---------------------------------------------------------------------------------------------
+ANTHRACYCLINE_RECORD = {
+    "cells_it_removes": 0,
+    "rows_it_closes_alone": 0,
+    "rows_its_slowing_moves": ("band",),
+    "reason": "derived from its own outcome in dogs it SLOWS the tumour and removes no cells: "
+              "median -1.44 logs over the block (the tumour is larger at the end in 93% of "
+              "draws). An agent that never shrinks a population cannot take one to zero.",
+    "what_it_still_does_in_the_arithmetic": "its slowing is in the simulation, so the immune "
+                                            "kills meet a smaller tumour than they otherwise "
+                                            "would. NOT INERT: with the block doing nothing the "
+                                            "band stratum clears in 0.65 of its dogs instead "
+                                            "of 0.84 (anthracycline_counterfactual(), n=4000); "
+                                            "fast and slow do not move. So 'zero to every "
+                                            "closure' is true of DEPTH and false of the band "
+                                            "row's verdict, and is recorded that way.",
+    "harm": "STAYS CHARGED: heart, marrow and gut loads in hsa_horizon's ledger, and five cycles.",
+    "brain": "does not reach the brain (hsa_deterministic_closure.REACH). Zero there for a "
+             "second reason.",
+}
+
+
+def anthracycline_counterfactual(n: int = 4000, seed: int = 41) -> dict:
+    """Cleared share by stratum with the block as recorded and with the block doing NOTHING."""
+    pc, g, masks = _setup(n, seed)
+    none = {k: v.copy() for k, v in pc.items()}
+    none["block_ratio"] = np.ones_like(none["block_ratio"])
+    return {"as_recorded": _run(pc, masks, seed), "block_does_nothing": _run(none, masks, seed)}
+
+
+# ---------------------------------------------------------------------------------------------
+# THE BRAIN ROW: every axis, scored (2027-01-01)
+# ---------------------------------------------------------------------------------------------
+BRAIN_AXES = {
+    "what_reaches_the_brain_in_the_programme": {
+        "vaccine": "T cells cross. Kills only what a T cell can read, so ZERO on routes 4 and 14 "
+                   "(loss of the molecule a T cell reads).",
+        "macrophage activator": "NEVER GIVEN A BRAIN ENTRY on this line (it is absent from the "
+                                "reach table). The liposome does not cross; what could arrive is "
+                                "the activated blood monocyte. Blood-derived macrophages do "
+                                "enter brain deposits, but a deposit under a millimetre sits "
+                                "behind an intact barrier. Reach r ~ Beta(1, 3), mean 0.25, "
+                                "CLASS ASSUMPTION; the verdict is read at r = 0.",
+        "anthracycline, targeted toxin, checkpoint antibody": "do not reach (reach table).",
+        "tablets": "arrest only; no depth.",
+    },
+    "whole-brain preventive radiation": "SCORED below with field (whole brain), fractionation "
+                                        "and one anaesthetic per fraction.",
+    "intrathecal / intraventricular": "FAILS ON GEOMETRY, computed not assumed: a blood-borne "
+                                      "deposit sits in brain tissue, and a drug in spinal fluid "
+                                      "penetrates tissue on the order of a millimetre. It "
+                                      "covers the lining, not the deposit. Not reachable.",
+    "barrier opening": "pays only for an agent that does not already cross. The candidates are "
+                       "the anthracycline (removes no cells anywhere, so nothing to deliver), "
+                       "the targeted toxin (one cycle fits the circulation budget) and the "
+                       "activator liposome (its effector is the monocyte, which the opening "
+                       "does not carry). Also needs a target to aim at; the deposit is occult. "
+                       "Reachable in principle, nothing deep to deliver.",
+    "convection / depot / implant": "no target: the deposit is occult and can be anywhere.",
+    "brain alkylators": "reach; each removes at most 0.49 of growth (ceiling from another line, "
+                        "labelled). Slows regrowth between fractions, adds no depth.",
+    "metabolic dependency": "in the catalogue as a CLASS (hsa_platform_imports): the node is "
+                            "asparagine made from glutamine inside the cell, which blood "
+                            "depletion does not reach. Searched again for an arginine or "
+                            "methionine dependency in this tumour: one review says most "
+                            "sarcomas lack the arginine-making enzyme (Frith 2013, PMID "
+                            "23661264, DOI 10.1007/s11912-013-0319-3), ABSTRACT ONLY and not "
+                            "this tumour in the dog, so nothing is credited and nothing ruled "
+                            "out. It stays on the forward list: a depleting enzyme never has "
+                            "to arrive, which is exactly what this row needs.",
+    "different mechanism, forward": "alpha radioligand (ALPHA_RADIOLIGAND): small molecules "
+                                    "cross poorly into a sub-millimetre deposit behind an "
+                                    "intact barrier; carried at the activator's reach prior.",
+    "languages_searched": ("English", "Japanese", "Chinese", "Korean"),
+    "what_the_other_languages_added": "nothing for this row. Case reports of brain spread only; "
+                                      "no preventive or whole-brain series in this tumour.",
+}
+
+WBRT_LATE_INJURY_ANCHOR = {"events": 12, "dogs": 83, "bed2": 38.0 * (1 + 7.6 / 2),
+                           "source": "Brearley 1999, PMID 10499721: 38 Gy in five weekly "
+                                     "fractions to a brain mass. Derived DOWN from this measured "
+                                     "rate by a probit on log dose, slope swept 0.5 to 2.0 per "
+                                     "halving (the line's standing method)."}
+
+
+def wbrt_harm(n: int = 100_000, seed: int = 5) -> dict:
+    """Mortality of a five-fraction whole-brain course: anaesthesia per fraction + late injury."""
+    from scipy.stats import norm
+    r = np.random.default_rng(seed)
+    from .hsa_net_survival import (HEALTHY_DOG_ANAESTHETIC_RISK as LO,
+                                             SICK_DOG_ANAESTHETIC_RISK as HI)
+    per = np.exp(r.uniform(np.log(LO), np.log(HI), n))      # ends an order apart: log-uniform
+    a = WBRT_LATE_INJURY_ANCHOR
+    z0 = norm.ppf(r.beta(a["events"] + 0.5, a["dogs"] - a["events"] + 0.5, n))
+    slope = r.uniform(0.5, 2.0, n)
+    out = {}
+    for name, (nfx, d) in BP.SCHEMES.items():
+        bed = nfx * d * (1 + d / 2.0)
+        late = norm.cdf(z0 - slope * np.log2(a["bed2"] / bed))
+        anaes = 1 - (1 - per) ** nfx
+        tot = 1 - (1 - anaes) * (1 - late)
+        out[name] = {"anaesthetic_episodes": nfx,
+                     "anaesthetic_death_median": round(float(np.median(anaes)), 4),
+                     "late_brain_injury_median": round(float(np.median(late)), 4),
+                     "total_median": round(float(np.median(tot)), 4),
+                     "total_p95": round(float(np.quantile(tot, 0.95)), 4),
+                     "inside_the_one_in_three_gate": bool(np.quantile(tot, 0.95) < H.BUDGET)}
+    return out
+
+
+OCCULT_CEILING_CELLS = 1e6       # a deposit above this is visible on a scan (line's own record)
+
+
+RT_DAY = 14.0    # earliest day after the operation: the objective is zero soonest, and every day
+#                   of delay lets an unopposed deposit grow by g
+
+
+def _deposit_limit(g, gref, phi, r, visible, m, v, wbrt_logs, weeks=72, rt_day=RT_DAY,
+                   vac_scale=1.0):
+    """Largest deposit AT THE OPERATION (cells) taken to zero by the end of the course."""
+    sc = (gref / g) ** (1 - phi)
+    act_end, vac0, vac_end = weeks * 7.0, 30.0, 30.0 + vac_scale * H.RECOMMENDED.vaccine_years * 365
+    ts = sorted({0.0, vac0, rt_day, act_end, vac_end})
+    ln, best = 0.0, 0.0                 # ln of (N / N0); best = most negative reached
+    for t0, t1 in zip(ts[:-1], ts[1:]):
+        if t0 == rt_day:
+            ln -= wbrt_logs * np.log(10)
+            best = min(best, ln)
+        k = r * m * g * sc * (t0 < act_end) + visible * v * g * sc * (vac0 <= t0 < vac_end)
+        ln += (g - k) * (t1 - t0)
+        best = min(best, ln)
+    return float(min(np.exp(-best), 1e30))
+
+
+def brain_row(n: int = 4000, seed: int = 41, n_prior: int = 20_000) -> dict:
+    """The brain deposit, by growth stratum x what a T cell can see x deposit size.
+
+    The verdict for each cell of that table is the largest occult deposit taken to zero, read at
+    activator reach r = 0 and the agents' medians. The prior share beside it is ROBUSTNESS.
+    """
+    pc, g, masks = _setup(n, seed)
+    gref = float(np.median(g))
+    m = float(np.median(H.draw(n, seed)["m0"]))
+    v = float(np.median(pc["vaccine"]))
+    depth = BP.depth_by_scheme()
+    schemes = {"no radiation": 0.0,
+               "25 Gy in 5": depth["25 Gy in 5"]["logs_removed_central"],
+               "30 Gy in 5": depth["30 Gy in 5"]["logs_removed_central"]}
+    r = np.random.default_rng(seed + 3)
+    phis, reach = phi_prior(n_prior, seed + 4), r.beta(1.0, 3.0, n_prior)
+    out = {"inputs": {"activator_multiple_of_growth": round(m, 3), "vaccine": round(v, 3),
+                      "reference_growth_per_day": round(gref, 4)}}
+    for name, mask in zip(("slow", "band", "fast"), masks):
+        gs = float(np.median(g[mask]))
+        for visible in (1, 0):
+            key = f"{name} / {'T-cell-visible' if visible else 'T-cell-invisible (routes 4, 14)'}"
+            row = {"growth_per_day": round(gs, 4)}
+            for sname, logs in schemes.items():
+                lim = {phi: _deposit_limit(gs, gref, phi, 0.0, visible, m, v, logs)
+                       for phi in (1.0, 0.5, 0.0)}
+                whole = np.array([_deposit_limit(gs, gref, p_, r_, visible, m, v, logs)
+                                  >= OCCULT_CEILING_CELLS for p_, r_ in zip(phis[:4000], reach[:4000])])
+                row[sname] = {
+                    "largest_deposit_to_zero_at_reach_0": {
+                        f"phi {phi:g}": ("every occult deposit" if x >= OCCULT_CEILING_CELLS
+                                         else f"{x:,.0f} cells") for phi, x in lim.items()},
+                    "share_of_prior_where_every_occult_deposit_clears": round(float(whole.mean()), 3),
+                }
+            row["vaccine_course_half_at_double__30Gy_phi_0.25_reach_0"] = {
+                f"x{w:g}": f"{min(_deposit_limit(gs, gref, 0.25, 0.0, visible, m, v, schemes['30 Gy in 5'], vac_scale=w), 1e6):,.0f}"
+                for w in (0.5, 1.0, 2.0)}
+            row["activator_course_36_72_144_wk"] = ("moves nothing at reach 0 (it is not there); "
+                                                    "inside the robustness share only")
+            out[key] = row
+    return out
+
+
+BRAIN_VERDICT = {
+    "turns_on": ("whether a T cell can read the deposit (routes 4 and 14 cannot be read)",
+                 "how an immune kill scales with growth (phi), for the readable deposits"),
+    "reason_open": "REACHABLE BUT NOT DEEP ENOUGH for a deposit a T cell cannot read: the only "
+                   "kill that certainly arrives is whole-brain radiation, worth 2 to 2.9 logs "
+                   "in this radioresistant tumour against an occult range of 6 logs.",
+    "route_of_the_bar": "where it closes, route 1 (cells at zero by the last dose).",
+}
+
+
+def radiation_fractionation_ceiling() -> dict:
+    """The fractionation axis, exhausted: the most ANY whole-brain scheme can remove.
+
+    logs = n(alpha d + beta d^2)/ln10 and brain late-effect dose = n d (1 + d/2) <= 120. Both are
+    dominated by n d^2, so at the brain's ceiling logs -> 2 beta (120 - n d)/ln10, whose limit as
+    the total dose is packed into fewer, larger fractions is 240 beta/ln10.
+    """
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+    rows = {}
+    for nfx in (10, 5, 3, 2, 1):
+        d = -1 + np.sqrt(1 + 2 * BP.BRAIN_BED_CEILING / nfx)      # n d (1 + d/2) = ceiling
+        rows[f"{nfx} fraction(s) of {d:.1f} Gy"] = round(float(nfx * (a * d + b * d * d) / np.log(10)), 2)
+    return {"logs_at_the_brain_ceiling": rows,
+            "limit_no_scheme_can_pass": round(float(240 * b / np.log(10)), 2),
+            "needed_for_the_whole_occult_range": 6.0,
+            "caveats": "fractions above 5 Gy are extrapolated beyond the measured curve; the "
+                       "ceiling of 120 is a class assumption (hsa_brain_prophylaxis).",
+            "verdict": "radiation alone cannot close the row at ANY fractionation: its limit is "
+                       "under four logs against six. Not a scheduling problem."}
+
+
+BRAIN_VERDICT.update({
+    "in_hand": "OPEN in every growth stratum for a deposit above a few hundred cells at the "
+               "operation (30 Gy in 5 on day 14: 485 / 357 / 174 cells in slow / band / fast). "
+               "CLOSED below that size, by radiation, route 1.",
+    "the_one_exception": "slow stratum, T-cell-readable deposit: every occult deposit clears if "
+                         "phi <= 0.16 (with 30 Gy in 5). Inside the derived prior but in its "
+                         "tail, so reported as robustness, not as a closure.",
+    "what_would_close_it": "about three more logs at the brain, or any brain-reaching kill held "
+                           "above growth. The activator would do it if 36% to 97% of its body "
+                           "kill arrives there (lowest in the slow stratum at phi 0, highest in "
+                           "the fast), which is above the centre of its reach prior.",
+    "forward_track": ("a depleting enzyme for a building block the cell cannot make (never has "
+                      "to arrive; dependency in this tumour not yet established)",
+                      "a radiosensitiser given with the whole-brain course",
+                      "a barrier-crossing radioligand"),
+})
