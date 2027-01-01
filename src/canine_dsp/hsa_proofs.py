@@ -302,3 +302,217 @@ def all_propositions() -> dict:
             "P4 a slowing closes nothing": P4_A_SLOWING_CLOSES_NOTHING,
             "P5 starvation has a floor": P5_STARVATION_HAS_A_FLOOR,
             "P6 body sites": p6_body_sites()}
+
+
+# =============================================================================================
+# THE ONE CORNER NO REAL COMBINATION CLOSES, ATTACKED ON ITS FOUR CONDITIONS (2027-01-01)
+# Corner: brain deposit, clone kept p53, above x_c cells, too little activator kill in brain.
+# =============================================================================================
+def p7_deposit_size_is_a_prior_not_a_reading(x=(173, 484, 1602, 4472, 1e6)) -> dict:
+    """The corner's size threshold is what the TREATMENT closes up to. The detection limit is the
+    TOP of the range (10^6) and is a bound. Read as a bound: mass below it, by the seeding law."""
+    return {
+        "premises": {"1": "seeds leave the tumour in proportion to its size, and the tumour grows "
+                          "exponentially, so P(one deposit > x cells) = x^(-1/rho), rho = brain "
+                          "growth relative to the primary, in [0.67, 1.5]. CLASS ASSUMPTION.",
+                     "2": "k deposits, 1 to 10; the largest decides. No lag (a lag makes them smaller)."},
+        "statement": "P(largest deposit > x) = 1 - (1 - x^(-1/rho))^k <= k x^(-1/rho) "
+                     "<= 10 x^(-2/3) for every admissible rho and k.",
+        "bound_at_the_unfavourable_end": {f"x = {int(v):,}": round(min(1.0, 10 * v ** (-2 / 3)), 4) for v in x},
+        "at_rho_1_and_3_deposits": {f"x = {int(v):,}": round(1 - (1 - 1 / v) ** 3, 5) for v in x},
+        "what_the_corner_becomes": "not 'deposits up to the scan limit' but the tail above x_c: at "
+                                   "most 4% to 7% of the deposit prior at its worst admissible end "
+                                   "and about 0.1% to 0.2% at its centre. It is variation BETWEEN "
+                                   "DOGS, so it stays a named stratum and closes nothing; it says "
+                                   "how small the stratum is.",
+        "what_was_wrong_before": "theorem a of P2 was stated against 10^3.75 to 10^6 cells as if "
+                                 "that range were occupied evenly. The range is a bound.",
+    }
+
+
+def differential_needed(g: float, n: int, target_logs: float = OCCULT_LOGS) -> float:
+    """Smallest tumour-to-brain enhancement ratio R closing every occult deposit in n fractions at
+    the brain's tolerance."""
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+    d = -1 + math.sqrt(1 + 2 * BRAIN_TOLERANCE_BED / n)
+    qa, qb, qc = n * b * d * d, n * a * d, -(target_logs * LN10 + g * R.RT_DAY)
+    return (-qb + math.sqrt(qb * qb - 4 * qa * qc)) / (2 * qa)
+
+
+SENSITISER_CLASSES = {
+    "repair-kinase (ATM) inhibitor": {
+        "tumour": "1.9 to 3.0 if p53 lost; 1.0 to 1.2 if kept", "brain": "1.0 to 1.2",
+        "limit_carried_by": "MECHANISM. Without the kinase a cell with p53 still stops and repairs; "
+                            "another molecule on the same target inherits the cap.",
+        "R_p53_intact": (1.0, 1.2)},
+    "end-joining (DNA-PK) inhibitor": {
+        "tumour": "1.7 in one colony assay (Sharma 2024, read in full; a p53-mutant glioma line)",
+        "brain": "no radiation-tolerance data in the paper. Non-dividing brain cells repair breaks "
+                 "by this same pathway, so the brain is sensitised too. CLASS ASSUMPTION.",
+        "limit_carried_by": "MECHANISM, and it is not p53: the pathway is the normal brain's own. "
+                            "The differential R, not the enhancement, is what P8 needs.",
+        "R_p53_intact": (1.0, 1.3)},
+    "PARP inhibitor": {
+        "tumour": "adds to radiation in colony assays of a p53-INTACT and a p53-mutant line; the "
+                  "paper gives no ratio and calls the interaction mostly additive; in vivo it "
+                  "delayed growth without regression (Buck 2021, read in full).",
+        "brain": "1.0: the damage is made at replication forks and neurons do not replicate.",
+        "limit_carried_by": "MECHANISM gives the differential and does not read p53. The SIZE is "
+                            "unquantified in the paper read: CLASS ASSUMPTION U(1.0, 1.4).",
+        "R_p53_intact": (1.0, 1.4)},
+    "demethylase inhibitor": {
+        "tumour": "1.0 to 1.4 (Katagi 2019)", "brain": "1.0 assumed",
+        "limit_carried_by": "MOLECULE-level evidence only.", "R_p53_intact": (1.0, 1.4)},
+}
+
+
+def p8_the_differential(n_mc: int = 200_000, seed: int = 71) -> dict:
+    sup = p1_radiation_ceiling()["supremum_logs"]
+    need = {s: {f"{n} fractions": round(differential_needed(g, n), 3) for n in (1, 2, 3, 5)}
+            for s, g in STRATUM_GROWTH.items()}
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.3, 1.0, n_mc)
+
+    def eff(lo, hi):
+        return 1 + f * (r.uniform(lo, hi, n_mc) - 1)
+    atm, dem, parp = eff(1.0, 1.2), eff(1.0, 1.4), eff(1.0, 1.4)
+    stacks = {"PARP inhibitor alone": parp, "PARP + demethylase": parp * dem,
+              "PARP + demethylase + repair-kinase": parp * dem * atm}
+    brain = r.uniform(1.0, 1.2, n_mc)
+    gate = {k: float((r.beta(2.0, 6.0, (i + 1, n_mc)) < H.BUDGET).all(axis=0).mean())
+            for i, k in enumerate(stacks)}
+    share = {}
+    for k, s in stacks.items():
+        R_ = s / np.where("kinase" in k, brain, 1.0)
+        share[k] = {
+            "largest_admissible_R": round(float({"PARP inhibitor alone": 1.4, "PARP + demethylase": 1.96,
+                                                 "PARP + demethylase + repair-kinase": 2.352}[k]), 3),
+            "share_of_prior_with_R_enough__fast_stratum": {
+                f"{n} fractions": round(float((R_ >= differential_needed(0.102, n)).mean()), 3)
+                for n in (1, 3, 5)},
+            "share_of_prior_inside_the_harm_gate": round(gate[k], 3),
+        }
+    return {
+        "premises": {"1": "P1's premises.",
+                     "2": "a sensitiser multiplies the dose the tumour feels by S_t and the dose "
+                          "the brain feels by S_b; R = S_t / S_b."},
+        "statement": "for every schedule inside the brain's tolerance, logs < R^2 x %.2f. So every "
+                     "occult deposit closes only if R >= R*(n) below, and NEVER if R <= %.2f."
+                     % (sup, math.sqrt((OCCULT_LOGS) / sup)),
+        "proof": "substitute d' = S_b d in P1: the tolerance is n d'(1 + d'/2) <= 120 and the kill "
+                 "is n(alpha R d' + beta R^2 d'^2) <= R^2 (240 beta) for R >= 1.",
+        "consequence": "what closes the row is the DIFFERENTIAL between tumour and brain, not the "
+                       "enhancement. A sensitiser the brain shares earns nothing however strong.",
+        "R_needed": need,
+        "fewer_larger_fractions_need_less": "true of the depth, by P1; the brain's acute "
+                                            "tolerance of one or two very large fractions is "
+                                            "outside premise 2 and is not claimed.",
+        "which_part_carries_the_limit": SENSITISER_CLASSES,
+        "p53_intact_stacks": share,
+        "verdict": "the 1.2 cap is the repair-kinase MECHANISM, so a different molecule on that "
+                   "target does not lift it. A different mechanism does: a PARP inhibitor's "
+                   "differential comes from replication, not p53. Alone its admissible range "
+                   "(<= 1.4) is below R* in five fractions: PROVED OPEN alone. Stacked with the "
+                   "demethylase inhibitor the range reaches 1.96 and crosses R*, so the row is no "
+                   "longer proved open: it closes in the part of the prior shown, and each added "
+                   "agent costs a class-level harm charge that fails the gate more often.",
+    }
+
+
+def p9_activator_reach(L: float | None = None) -> dict:
+    """What share r of the activator's body kill must arrive in brain."""
+    L = BP.depth_by_scheme()["30 Gy in 5"]["logs_removed_central"] if L is None else L
+    pc, g, _ = R._setup(4000, 41)
+    gref = float(np.median(g))
+    m = float(np.median(pc["m0"] * (1 - H.MACROPHAGE_SENSITIVITY * (1 - pc["immune_competence"]))))
+    out = {}
+    for s, gs in STRATUM_GROWTH.items():
+        row = {}
+        for weeks in (72, 144):
+            kap = 1 + (OCCULT_LOGS - L) * LN10 / (gs * weeks * 7.0)
+            row[f"{weeks} weeks"] = {f"phi {phi:g}": round(kap / (m * (gref / gs) ** (1 - phi)), 2)
+                                     for phi in (1.0, 0.5, 0.0)}
+        out[s] = row
+    return {
+        "premises": {"1": "P2.", "2": "the activator's body kill is m = %.2f times growth at the "
+                                      "line's central inputs." % m},
+        "inequality": "every occult deposit closed  <=>  r >= r* = [1 + (6 - L) ln10 / (g A)] / "
+                      "[m (g_ref/g)^(1 - phi)]",
+        "r_star": out,
+        "theorem": "where r* > 1 NO delivery route closes the row, because no route delivers more "
+                   "than the whole body kill. That is the slow stratum at phi = 1 on the recorded "
+                   "course. Everywhere r* < 1, delivery is the lever and the threshold is exact.",
+        "delivery_axes": {
+            "intravenous (as given)": "the liposome does not cross; the effector is the activated "
+                                      "monocyte. r ~ Beta(1, 3), CLASS ASSUMPTION.",
+            "into the spinal fluid": "reaches lining macrophages; tissue depth about a millimetre. "
+                                     "A blood-borne deposit is in tissue. Fails on geometry.",
+            "through the nose": "labelled drug accumulated in mouse BRAIN after nasal instillation "
+                                "(Fogler 1985, PMID 4008926, ABSTRACT ONLY, no amount given). So "
+                                "nothing is credited and nothing ruled out; it is the one route "
+                                "that puts the agent on brain macrophages with no added organ "
+                                "load. Carried on the FORWARD track at r ~ U(0, 1).",
+            "barrier opening": "needs a target; the deposit is occult.",
+        },
+        "needs_data": "the threshold needs none beyond m. Which side r falls on is not known.",
+    }
+
+
+def p10_unreadable_is_an_induced_state() -> dict:
+    p = H.draw(20_000, 41)
+    loss = float(np.median(p["loss_rate"]))
+    x = 173.0
+    return {
+        "premises": {"1": "a cell loses what a T cell reads at a rate per division (the line's "
+                          "loss rate, median %.1e; graded 'transferred from another population', "
+                          "the record does not say in which state it was measured; the model applies "
+                          "it per division in every state)." % loss,
+                     "2": "a deposit grows from one seed."},
+        "statement": "P(a deposit of N0 cells holds an unreadable clone of more than x cells at the "
+                     "operation) <= loss x N0 / x + 35 x loss.",
+        "proof": "a mutant clone exceeds x only if the mutation fell when the deposit was smaller "
+                 "than N0 / x; the expected number of such mutations is loss x N0 / x. The second "
+                 "term is the chance the seed itself was unreadable.",
+        "bound": {"N0 = 10^6 (the scan limit), x = 173": float("%.2g" % (loss * 1e6 / x + 35 * loss)),
+                  "N0 = 4,472, x = 173": float("%.2g" % (loss * 4472 / x + 35 * loss))},
+        "so": "at the operation an unreadable deposit above the size radiation clears has a prior "
+              "below two in ten thousand. Unreadable is a state the VACCINE selects for later, not "
+              "one the brain row starts in.",
+        "and_it_barely_defines_the_corner": "in brain the vaccine's own kill is v (g_ref/g)^(1-phi) "
+                                            "with v about 0.56 of growth: below growth unless "
+                                            "g < g_ref v^(1/(1-phi)). By P4 it closes nothing "
+                                            "there, readable or not. So the corner is NOT "
+                                            "conditional on being unreadable, except in a slow "
+                                            "tumour at low phi.",
+        "what_else_reads_the_deposit": {
+            "macrophage activator": "reads no badge; the only in-hand kill that does not need one "
+                                    "and is not radiation. Its reach is P9.",
+            "radiation, sensitisers": "read nothing.",
+            "targeted toxin, antibody arm": "read other molecules; neither reaches brain.",
+            "natural killer cells": "PARP inhibition with radiation raised the ligands they read "
+                                    "in a glioma model (Guo 2025, ABSTRACT ONLY): not credited; "
+                                    "the line's own record holds an escape against this effector.",
+        },
+    }
+
+
+KEPT_AGAINST_A_FORWARD_OPTION = {
+    "finding": "on the joint prior the sensitised course takes the brain deposit to zero inside a "
+               "survivable course in 0.72 of the space (one sensitiser) and 0.53 (two), against "
+               "0.97 to 0.99 for plain radiation.",
+    "reason": "its depth is needed only in the tail of the deposit prior (P7), while its gut and "
+              "mouth charge, a class assumption at the class's tolerated dose, fails the one-in-"
+              "three gate in 27% of the prior per agent.",
+    "so": "it is NOT an upgrade on plain radiation for a dog whose deposit size is unknown; it is "
+          "the right course only for the stratum above the plain-radiation size.",
+    "do_not_drop": True,
+}
+
+
+def corner_propositions() -> dict:
+    return {"P7 deposit size": p7_deposit_size_is_a_prior_not_a_reading(),
+            "P8 the differential": p8_the_differential(),
+            "P9 activator reach": p9_activator_reach(),
+            "P10 unreadable is induced": p10_unreadable_is_an_induced_state(),
+            "kept against a forward option": KEPT_AGAINST_A_FORWARD_OPTION}

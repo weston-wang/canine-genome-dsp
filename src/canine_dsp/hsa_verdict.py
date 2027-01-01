@@ -135,6 +135,21 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "inequality_vs_simulation_worst_disagreement": max(
             max(v.values()) for v in p6["the_inequality_against_the_simulation"].values()),
     }
+    p7, p8, p9, p10 = (P.p7_deposit_size_is_a_prior_not_a_reading(), P.p8_the_differential(),
+                       P.p9_activator_reach(), P.p10_unreadable_is_an_induced_state())
+    out["corner"] = {
+        "deposit_tail_bound_above_1602_and_4472_cells": (
+            p7["bound_at_the_unfavourable_end"]["x = 1,602"],
+            p7["bound_at_the_unfavourable_end"]["x = 4,472"]),
+        "differential_needed_five_fractions": {s: p8["R_needed"][s]["5 fractions"] for s in STRATA},
+        "parp_alone_largest_admissible_differential": 1.4,
+        "parp_alone_proved_open": all(1.4 < p8["R_needed"][s]["5 fractions"] for s in STRATA),
+        "stack_crosses_the_threshold": p8["p53_intact_stacks"]["PARP + demethylase"][
+            "largest_admissible_R"] > max(p8["R_needed"][s]["5 fractions"] for s in STRATA),
+        "activator_reach_needed_72_weeks_phi_1": {s: p9["r_star"][s]["72 weeks"]["phi 1"] for s in STRATA},
+        "unreadable_at_the_operation_bound": p10["bound"]["N0 = 10^6 (the scan limit), x = 173"],
+        "sensitised_course_is_not_an_upgrade_on_the_joint_prior": P.KEPT_AGAINST_A_FORWARD_OPTION["do_not_drop"],
+    }
     if robustness:                                  # ~45 s; input uncertainty, never a share of dogs
         out["robustness_course_x_scaling"] = R.joint_sweep_derived()["t_cell"]
         j = R.open_rows_joint()
@@ -177,6 +192,15 @@ STORED["proofs"] = {
     "sensitiser_threshold": {"slow": 1.474, "band": 1.49, "fast": 1.527},
     "p53_intact_one_sensitiser_open_for_every_admissible_value": True,
     "body_growth_threshold_at_72_weeks": 0.0349,
+}
+STORED["corner"] = {
+    "deposit_tail_bound_above_1602_and_4472_cells": (0.073, 0.0368),
+    "differential_needed_five_fractions": {"slow": 1.474, "band": 1.49, "fast": 1.527},
+    "parp_alone_proved_open": True,
+    "stack_crosses_the_threshold": True,
+    "activator_reach_needed_72_weeks_phi_1": {"slow": 1.09, "band": 0.93, "fast": 0.83},
+    "unreadable_at_the_operation_bound": 0.00019,
+    "sensitised_course_is_not_an_upgrade_on_the_joint_prior": True,
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 

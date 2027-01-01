@@ -6029,3 +6029,48 @@ survivable course in 0.97 to 0.99 of the joint prior in hand, dominant unknown d
 assumption, so the forward course LOSES to plain radiation on the joint prior because its harm fails
 the gate more often than its depth is needed. Corner no real combination closes: p53-intact,
 unreadable, above about 1,600 to 4,500 cells, activator reach below about 0.4.
+
+## The one brain corner, attacked on its four conditions (2027-01-01)
+
+`hsa_proofs.corner_propositions()`, read by `hsa_verdict.verdict()["corner"]`. Languages searched:
+English, Japanese, Chinese, Korean (the last three added nothing).
+
+P7. Deposit size. The corner's threshold is what the treatment closes up to; the scan limit is the
+TOP of the range and is a bound. P(largest deposit > x) <= 10 x^(-2/3) for every admissible growth
+ratio and deposit count: at most 7.3% above 1,602 cells and 3.7% above 4,472; 0.19% and 0.07% at
+the prior's centre. Between-dog variation, so it stays a named stratum; it closes nothing.
+
+P8. The differential. With R = enhancement in tumour / enhancement in brain, every schedule inside
+the brain's tolerance removes fewer than R^2 x 3.75 logs. Every occult deposit closes only if
+R >= 1.47 / 1.49 / 1.53 in five fractions (1.37 to 1.41 in one), and never if R <= 1.27.
+The 1.2 cap for a p53-intact clone is the repair-kinase MECHANISM, not the molecule. An end-joining
+inhibitor (Sharma 2024, PMID 37723046, DOI 10.1158/1535-7163.MCT-23-0026, read in full: 1.7 in one
+colony assay) uses the pathway the non-dividing brain itself uses, so its differential is near 1.
+A PARP inhibitor's differential comes from replication and does not read p53 (Buck 2021, PMID
+33996894, DOI 10.3389/fmolb.2021.633344, read in full: adds to radiation in a p53-intact and a
+p53-mutant line, no ratio reported, mostly additive, delay without regression in vivo). Alone its
+admissible range (<= 1.4, class assumption) is below the threshold: PROVED OPEN alone. Stacked with
+the demethylase inhibitor the range reaches 1.96 and crosses it: closes in 8% of the prior in five
+fractions (19% in one), with the harm gate passed in 54% (39% with three agents).
+
+P9. Activator reach. Every occult deposit closes iff r >= [1 + (6 - L) ln10/(gA)] / [m (g_ref/g)^(1-phi)].
+At 72 weeks and phi = 1: 1.09 (slow), 0.93 (band), 0.83 (fast). Above 1 no delivery route can close
+it; below 1 delivery is the lever. Routes: spinal fluid fails on geometry; nasal instillation put
+labelled drug in mouse brain (Fogler 1985, PMID 4008926, ABSTRACT ONLY, no DOI on record): nothing
+credited, nothing ruled out, carried forward at r ~ U(0, 1).
+
+P10. Unreadable is an induced state. P(unreadable clone above x in a deposit of N0) <= loss N0/x +
+35 loss: below 2 in 10,000 at the scan limit. And the vaccine's kill in brain is below growth
+unless the tumour is slow and phi low, so by P4 the corner is not conditional on being unreadable.
+What reads the deposit without a badge: the activator (P9) and radiation. Natural killer cells
+after PARP inhibition with radiation (Guo 2025, PMID 40207661, DOI 10.1093/neuonc/noaf097):
+ABSTRACT ONLY, not credited.
+
+KEPT AGAINST A FORWARD OPTION: the sensitised course scores 0.72 (one agent) and 0.53 (two) against
+0.97 to 0.99 for plain radiation on the joint prior, because its depth is needed only in the tail
+(P7) while each agent's class-level harm fails the gate in 27% of the prior. It is the course for
+the stratum above the plain-radiation size only.
+
+THE CORNER NOW: p53-intact clone, above about 1,600 to 4,500 cells (at most 4% to 7% of the deposit
+prior), in a slow tumour at phi near 1 (where no delivery of the activator suffices), or elsewhere
+with reach below the P9 value. Reachable, not deep enough.

@@ -117,3 +117,32 @@ def test_the_body_inequality_brackets_the_simulation(line):
     assert line["verdict"]["proofs"]["inequality_vs_simulation_worst_disagreement"] <= 0.01
     lo, hi = P.R.S.BOUNDARIES[72]
     assert lo <= line["verdict"]["proofs"]["body_growth_threshold_at_72_weeks"] <= hi
+
+
+# ---- the corner: four propositions ----------------------------------------------------------------
+def test_the_differential_bound_holds_for_every_schedule_and_ratio():
+    import numpy as np
+    from canine_dsp import hsa_brain_prophylaxis as BP
+    from canine_dsp import hsa_proofs as P
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+    sup = P.p1_radiation_ceiling()["supremum_logs"]
+    for R_ in (1.0, 1.2, 1.5, 2.5):
+        for n in (1, 3, 5, 30):
+            d = -1 + np.sqrt(1 + 2 * P.BRAIN_TOLERANCE_BED / n)      # at the brain's tolerance
+            assert n * (a * R_ * d + b * R_ ** 2 * d * d) / np.log(10) < R_ ** 2 * sup
+    # a sensitiser the brain shares (R = 1) is P1 again: it earns nothing
+    assert P.differential_needed(0.102, 5) > 1.0
+    # fewer, larger fractions need a smaller differential, never a larger one
+    need = [P.differential_needed(0.102, n) for n in (1, 2, 3, 5, 10)]
+    assert need == sorted(need)
+
+
+def test_the_corner_is_read_from_the_store_and_the_negative_result_is_kept(line):
+    c = line["verdict"]["corner"]
+    assert c["parp_alone_proved_open"] and c["stack_crosses_the_threshold"]
+    assert c["activator_reach_needed_72_weeks_phi_1"]["slow"] > 1.0      # WHY no delivery closes it there
+    assert c["activator_reach_needed_72_weeks_phi_1"]["fast"] < 1.0      # and why delivery is the lever here
+    assert c["sensitised_course_is_not_an_upgrade_on_the_joint_prior"] is True
+    hi, lo = c["deposit_tail_bound_above_1602_and_4472_cells"]
+    assert lo < hi < 0.1                                                 # a tail, not an evenly filled range
