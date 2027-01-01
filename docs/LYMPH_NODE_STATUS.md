@@ -4440,3 +4440,100 @@ Audited as `standard_audit.t_cns_corner_item()` (DERIVED, passes — naming a co
 `test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_residue`, which asserts the sweep contains both
 a closing dose and an affordable dose and that `min(closing) > max(affordable)` — so if a future edit makes the
 intervals overlap, the guard breaks and the row must be re-scored rather than kept as a corner.
+
+## M.119 — the eye, charged across the whole course; and a breach the re-run surfaced
+
+Opened to score the induction's ocular cost beside the closer's, because Wes barred removing the eye and the
+closer's ocular cost was bounded rather than settled, so the two land on the same organ. `lymphoma_eye.py`.
+
+**The induction is not the eye problem.** The induction is vincristine ×2, cyclophosphamide ×1, doxorubicin ×1.
+Only vincristine has an ocular effect on the record and **no series reports a rate** — two case reports in about
+fifty years, both recovering on withdrawal, and one of those on a five-agent regimen where attribution is not
+possible. Recorded as present and unquantified, not swept flat: a flat prior on an effect seen twice in fifty
+years is not neutral, it is a fabricated number.
+
+**What asking the question found instead.** Of the thirteen agents in the two stored programmes, **exactly one
+carried an ocular load** — hydroxychloroquine at 0.30 — and the two agents with the largest documented ocular harm
+in the whole course carried zero.
+
+**THE ORDERING THEOREM, which needs no fraction.** `core/lymphoma_toxicity.py` says its budgets are ordinal
+judgements and states no rule converting a rate into a fraction, so a new fraction cannot be derived and inventing
+one would be tuning. The verdict does not need one. Every admissible mapping from rate to fraction is monotone, and
+a monotone map preserves order, so: the measured cytarabine ocular rate (47.2% grade 3) exceeds the transferred
+hydroxychloroquine rate (<1%) by 47× *in the same organ*, therefore under **every** such mapping the cytarabine
+charge exceeds the one the ledger already carries. The eye budget held the programme's **smallest** ocular risk and
+omitted its **largest**. That is an inequality between the rates, not a reading of the fractions, so no later
+revision of either can overturn it.
+
+**The evidence, and it is the programme's own combination.** Grade 3 kerato-conjunctivitis in 25 of 53 (47.2%),
+any grade in 41 of 53 (77.4%), in patients given cytarabine 3 g/m² q12h × 4 days **after 12 Gy TBI as conditioning
+for allogeneic HSCT** — the same three-part combination this programme gives — and **every one of them was already
+on betamethasone eye drops** (Mori 2008, PMID 18500372, doi 10.1038/bmt.2008.152, Keio University, Tokyo). For the
+cataract, canine anchors: 18% unilateral cataract in dogs alive past 6 months after 27–30 Gy in 3 fractions or 20 Gy
+in 1, globe in the field (PMID 30779620), and 28% cataract, 41% severe keratitis, 24% KCS at 36.8–50 Gy (PMID
+3102420).
+
+**The correction is applied, not noted, and it breaks the gate.** Charged by the ledger's own convention — a
+measured grade-3+ rate against the one-in-three serious-event budget, checked against the one entry where the same
+drug's rate and fraction are both on the record (cytarabine GI 0.55 for a measured 19.2%; 0.192/(1/3) = 0.576,
+reproducing 0.55 to within 0.03) — the eye reaches **3.336 against the 1.0 the gate allows**. It did not pass, and
+that was invisible only because two of three contributors were charged zero.
+
+**What pays for it costs nothing in kill, and it is the delivery axis again.** This pass first reached for
+reduced-intensity conditioning, which would have cost the graft its >95%-donor chimerism. Searching the
+radiation-cataract literature properly says the deciding variable is not total dose and **not fractionation** but
+**instantaneous dose rate**: 5-year cataract 3.5% below 0.048 Gy/min against 30% and 54% in the higher bands, dose
+rate independent in multivariate (p = 0.001) while fractionation was not (PMID 8641927, n=494; replicated 0%/27%/33%
+in PMID 9487372, n=326, and 30% LDR vs 59% HDR at ten years in the EBMT registry, PMID 9635717, n=1063). Dose rate
+is free — the same dose delivered more slowly is the same conditioning. The second lever is a saline eye rinse
+through each cytarabine infusion: grades 2–3 from 66.0% to 17.4%, **same centre, same protocol, the control arm is
+the 2008 cohort** (PMID 21853271), P < 0.001.
+
+| configuration | ocular total | passes |
+|---|---|---|
+| as stored: high dose rate, no rinse | 3.336 | no |
+| eye rinse only | 2.293 | no |
+| low dose rate only | 1.821 | no |
+| **low dose rate AND the eye rinse** | **0.778** | **yes, 0.222 to spare** |
+
+Both levers are load-bearing and neither alone suffices. Neither reduces any dose, so **no clearing requirement on
+any row moves**, and reduced-intensity conditioning is not needed. Charged into the profiles: cytarabine (all three
+forms) OCULAR 0.373, the graft OCULAR 0.105 — both conditional on those two components, which are now parts of the
+protocol rather than optional supportive care. Not taken into the charge, and recorded as unclaimed headroom:
+heparin for veno-occlusive-disease prophylaxis is a replicated protective factor (5-year 16% vs 28%, p = 0.01).
+
+**The cataract is not the loss of the eye.** Wes's words bar removing the eye, not operating on it, and generalising
+the one into the other is the inference that wrongly excluded the marrow graft until he said *"I didn't bar marrow,
+so long as it's obtainable"*. Measured: 38 of 42 such cataracts were corrected by extracapsular extraction with lens
+implantation, with 10% late opacification over 39 months (PMID 8641927); 15.7% in the registry (PMID 9635717). So it
+is charged as a procedure with its own anaesthetic and surgical risk, which the ledger already prices.
+
+### The second finding, and it is a defect in the store rather than an analysis
+
+Re-running the stored rows to confirm the ocular change showed **the T systemic row was already failing its marrow
+budget, at 1.192 in phase 2 against 1.0, before this change touched anything**. Verified by stripping the new ocular
+loads and re-running: the figure is unchanged, so the eye pass did not cause it, it only ran the budget again.
+
+The closer costs 0.193 on that axis and the T row has **0.001** to spare without it. So M.116's claim that the
+closer shuts the marrow-infiltrated stratum and the both-antigens-lost row holds **on the B lineage and not on the
+T lineage**. The cause is named: the budget was verified on the B row when the closer was added and the agent was
+then written into both systemic rows of the store — a figure checked on one row and applied to another, which is
+exactly the computing-rather-than-storing defect, and it sat in the store for three sections. Every alternative was
+tested: dropping cyclophosphamide gives 1.094, the T-cell add-back and dTERT give 1.194 (no help at all), the
+dual-target CAR-T gives GI 1.061 and is the row's main kill, oral cytarabine passes at IMMUNE_MEDIATED 0.905 but
+M.113 records it as load-bearing, and dropping the closer passes at MARROW 0.999 — a near-miss, not slack, the same
+shape M.113 flagged at 0.9998. Audited as `standard_audit.t_row_closer_affordability_item()`, which **FAILS by
+name**, and `THE_AUDIT_ITEMS_EXPECTED_TO_FAIL` now names both expected failures so a quiet re-closure of either
+breaks the suite.
+
+Which kind of limiter this is, per the distinction relayed from spleen: MARROW 1.192 is an **event budget** scored
+from measured myelosuppression rates, not a dose ceiling, so the harm test is the right test here and the figure
+means what it says.
+
+### Guard strengthened, per a defect relayed from histiocyte
+
+Histiocyte's first saturation table was one value restated three times and read exactly like a saturation result,
+because *a saturation claim that was never swept is indistinguishable from one that was*. M.118's `len(saturated)
+== 1` assertion passes on a constant table and cannot tell the two apart. Two assertions added: the brain-access
+table must contain more than one distinct value, and the bottom of the admissible bracket must differ from the
+saturated region. Checked — it does: 0.11 gives 0.427 while 0.30, 0.66 and 1.00 all give 0.694.

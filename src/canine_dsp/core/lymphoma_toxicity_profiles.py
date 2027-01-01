@@ -130,6 +130,15 @@ PROFILES["cytarabine CRI (q14d)"] = P(
     source="Dog, PMID 31769013 (26 dogs). Healthy dogs: no clinically significant toxicity in 21 days "
            "after 600 mg/m2 over 12 h (PMID 1742843, n=10). A 14-day repeat interval is an ASSUMED schedule.",
     secondary_axis=O.MARROW, secondary_fraction=0.35,
+    # M.119 -- THE EYE. Cytarabine is secreted in tears and is toxic to the corneal epithelium. Grade 3
+    # kerato-conjunctivitis in 47.2% and any grade in 77.4% of 53 patients given high-dose cytarabine after TBI as
+    # conditioning for allogeneic HSCT -- THE SAME THREE-PART COMBINATION THIS PROGRAMME GIVES -- and all of them
+    # were ALREADY on steroid eye drops (PMID 18500372). A saline eye rinse through the infusion cuts grades 2-3
+    # from 66.0% to 17.4% in the same centre and protocol (PMID 21853271); THE RINSE IS A REQUIRED PART OF THIS
+    # PROTOCOL, so the charge is 0.472 x (0.174/0.660) / (1/3) = 0.373. WITHOUT the rinse it is 1.416 and breaches
+    # the eye on its own. The 3 g/m2 IV dose bounds the oral route from above, so this is a CEILING. Derived in
+    # lymphoma_eye.py; charged here, because a harm the ledger does not carry is a harm nobody pays.
+    extra_loads=((O.OCULAR, 0.373),),
     sustainable_days=84.0, hard_cap_days=None, reversible=True)
 
 PROFILES["cytarabine CRI (q7d)"] = P(
@@ -137,6 +146,15 @@ PROFILES["cytarabine CRI (q7d)"] = P(
     "as the q14d schedule, doubled for weekly repetition: NOT measured, weekly CRI tolerability not found",
     source="ASSUMED doubling of the single-dose incidence in PMID 31769013.",
     secondary_axis=O.MARROW, secondary_fraction=0.60,
+    # M.119 -- THE EYE. Cytarabine is secreted in tears and is toxic to the corneal epithelium. Grade 3
+    # kerato-conjunctivitis in 47.2% and any grade in 77.4% of 53 patients given high-dose cytarabine after TBI as
+    # conditioning for allogeneic HSCT -- THE SAME THREE-PART COMBINATION THIS PROGRAMME GIVES -- and all of them
+    # were ALREADY on steroid eye drops (PMID 18500372). A saline eye rinse through the infusion cuts grades 2-3
+    # from 66.0% to 17.4% in the same centre and protocol (PMID 21853271); THE RINSE IS A REQUIRED PART OF THIS
+    # PROTOCOL, so the charge is 0.472 x (0.174/0.660) / (1/3) = 0.373. WITHOUT the rinse it is 1.416 and breaches
+    # the eye on its own. The 3 g/m2 IV dose bounds the oral route from above, so this is a CEILING. Derived in
+    # lymphoma_eye.py; charged here, because a harm the ledger does not carry is a harm nobody pays.
+    extra_loads=((O.OCULAR, 0.373),),
     sustainable_days=84.0, hard_cap_days=None, reversible=True)
 
 PROFILES["intrathecal cytarabine"] = P(
@@ -372,7 +390,18 @@ PROFILES["allogeneic DLA-identical HCT (graft-versus-lymphoma)"] = P(
     "with ANC >1000 by day 9-18; cyclosporine diabetes 1/15",
     source="DOG: PMID 35789057 (15 dogs). HUMAN comparator NRM 31% vs 3% allo vs auto in T-cell lymphoma (PMID 39270145). "
            "docs/universe/SWEEP_hct_model.md s5, s7.",
-    secondary_axis=O.MARROW, secondary_fraction=0.60, sustainable_days=166.0, hard_cap_days=166.0, reversible=False)
+    secondary_axis=O.MARROW, secondary_fraction=0.60,
+    # M.119 -- THE EYE. The 2 x 4 Gy TBI conditioning causes radiation cataract, and the variable that decides it
+    # is INSTANTANEOUS DOSE RATE, not total dose and not fractionation: 5-year incidence 3.5% below 0.048 Gy/min
+    # against 30% and 54% in the higher bands, dose rate independent in multivariate (p = 0.001) while
+    # FRACTIONATION WAS NOT (PMID 8641927, n=494; replicated in PMID 9487372 and the EBMT registry PMID 9635717).
+    # A LOW DOSE RATE IS A REQUIRED PART OF THIS PROTOCOL and costs nothing in kill, so the charge is
+    # 0.035 / (1/3) = 0.105; at a high dose rate it is 1.62 and breaches alone. TRANSFERRED from humans on
+    # mechanism (lens epithelium is the target cell in both species; dose-rate sparing of a late-responding tissue
+    # is general radiobiology). NOT charged as loss of the eye: 38 of 42 such cataracts were corrected by lens
+    # implantation with 10% late opacification, so it is a procedure -- Wes barred removing the eye, not operating.
+    extra_loads=((O.OCULAR, 0.105),),
+    sustainable_days=166.0, hard_cap_days=166.0, reversible=False)
 PROFILES["dTERT genetic vaccine (Tel-eVax-type)"] = P(
     O.IMMUNE_MEDIATED, 0.05, True,
     "no adverse effects in 52 vaccinated dogs; electroporation under anaesthesia at each cycle",
@@ -382,6 +411,15 @@ PROFILES["cytarabine ocfosfate, oral continuous"] = P(
     O.GI, 0.50, True,
     "GI toxicity 65% (grade 3-4 19%) and neutropenia 35% on cytarabine infusion in 26 dogs; oral prodrug tolerability in dogs: 4 dogs, no events reported",
     source="DOG: PMIDs 31769013, 37670479.", secondary_axis=O.MARROW, secondary_fraction=0.35,
+    # M.119 -- THE EYE. Cytarabine is secreted in tears and is toxic to the corneal epithelium. Grade 3
+    # kerato-conjunctivitis in 47.2% and any grade in 77.4% of 53 patients given high-dose cytarabine after TBI as
+    # conditioning for allogeneic HSCT -- THE SAME THREE-PART COMBINATION THIS PROGRAMME GIVES -- and all of them
+    # were ALREADY on steroid eye drops (PMID 18500372). A saline eye rinse through the infusion cuts grades 2-3
+    # from 66.0% to 17.4% in the same centre and protocol (PMID 21853271); THE RINSE IS A REQUIRED PART OF THIS
+    # PROTOCOL, so the charge is 0.472 x (0.174/0.660) / (1/3) = 0.373. WITHOUT the rinse it is 1.416 and breaches
+    # the eye on its own. The 3 g/m2 IV dose bounds the oral route from above, so this is a CEILING. Derived in
+    # lymphoma_eye.py; charged here, because a harm the ledger does not carry is a harm nobody pays.
+    extra_loads=((O.OCULAR, 0.373),),
     sustainable_days=84.0, hard_cap_days=None, reversible=True)
 PROFILES["CD3xCD20 bispecific T-cell engager (canine-specific) [needs development]"] = P(
     O.IMMUNE_MEDIATED, 0.35, False,

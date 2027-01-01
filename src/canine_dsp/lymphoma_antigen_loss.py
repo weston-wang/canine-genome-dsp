@@ -196,3 +196,57 @@ MARROW_STRATUM_WITH_THE_CLOSER = {
     1e9:  {"B": (0.04, 1.000, 192.5), "T": (0.07, 1.000, 235.3)},
     1e10: {"B": (0.06, 1.000, 248.1), "T": (0.08, 1.000, 242.6)},
 }
+
+#: M.119 -- A SCOPE CORRECTION TO M.116, FOUND WHILE CHARGING THE EYE AND REPORTED AGAINST THE PROGRAMME.
+#: M.116 recorded that the closer shuts the marrow-infiltrated stratum on BOTH systemic rows. The budget was
+#: verified on the B row and the agent was then applied to both. It is not affordable on the T row.
+T_ROW_MARROW = {
+    "with_the_closer": 1.192,
+    "without_the_closer": 0.999,
+    "allowed": 1.0,
+    "cost_of_the_closer_on_this_axis": 0.193,
+    "headroom_without_it": 0.001,
+    "phase": "phase 2, after engraftment; phase 1 is 0.600 either way",
+    "which_kind_of_limiter": (
+        "AN EVENT BUDGET, not a dose ceiling. Relayed from spleen, 2027-01-01: the two are different limiters and "
+        "only the second is a budget, and applying the harm test to a depth problem blames the wrong thing. Here "
+        "the axis is myelosuppression scored from measured event rates, so the harm test IS the right test and "
+        "the figure means what it says.",
+    ),
+}
+
+
+def the_closer_is_not_affordable_on_the_t_row() -> dict:
+    """The closer costs 0.193 of marrow and the T row has 0.001 to spare, so M.116's claim halves in scope.
+
+    Note the shape of the number it leaves behind: 0.999 against 1.0 is A NEAR-MISS, NOT SLACK -- the same shape
+    M.113 flagged when dropping cyclophosphamide left 0.9998. A protocol sitting exactly on a constraint is not
+    one anybody delivers, so the T row does not become comfortable by removing the closer; it becomes marginal.
+    """
+    t = T_ROW_MARROW
+    return {
+        "marrow": t,
+        "what_M116_claimed": "the closer shuts the marrow-infiltrated stratum on both systemic rows, at every "
+                             "residual to 1e10, and the both-antigens-lost row",
+        "what_survives": "all of it on the B row, none of it on the T row",
+        "why_it_was_missed": (
+            "The budget was checked on the B row when the closer was added, and the agent was then written into "
+            "both systemic rows of the store. A figure verified on one row and applied to another is the defect "
+            "the standing rules name as computing rather than storing, and it sat in the store for three "
+            "sections. It was not the eye pass that created it; the eye pass is only what ran the budget again."
+        ),
+        "alternatives_tested": {
+            "drop cyclophosphamide": "1.094, still over",
+            "drop the T-cell add-back": "1.194, no help",
+            "drop dTERT": "1.194, no help",
+            "drop the dual-target CAR-T": "GI 1.061, still over and it is the row's main kill",
+            "drop oral cytarabine": "passes at IMMUNE_MEDIATED 0.905, but M.113 records it as load-bearing",
+            "drop the closer": "passes at MARROW 0.999, a near-miss rather than slack",
+        },
+        "verdict": (
+            "On the T systemic row the closer is NOT affordable, so the marrow-infiltrated stratum and the "
+            "both-antigens-lost row close on the B lineage and NOT on the T lineage. That is a genuine narrowing "
+            "of M.116 and it is recorded as such rather than left in the store."
+        ),
+    }
+

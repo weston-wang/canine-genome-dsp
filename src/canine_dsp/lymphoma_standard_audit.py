@@ -1765,6 +1765,61 @@ def t_cns_corner_item() -> Item:
     )
 
 
+def the_eye_item() -> Item:
+    """The ocular axis, charged across the whole course (M.119). PASSES, and only on two delivery changes.
+
+    Fails if either the eye rinse or the low TBI dose rate is dropped, which is the point: both are components of
+    the protocol now, not optional supportive care.
+    """
+    from canine_dsp import lymphoma_eye as EYE
+
+    r = EYE.the_eye_closes_on_two_delivery_changes()
+    stored = r["by_configuration"]["stored: high dose rate, no eye rinse"]["total"]
+    fixed = r["by_configuration"]["low dose rate AND the eye rinse"]
+    return Item(
+        name="the eye, charged across the whole course, closes on two delivery changes and nothing else",
+        grade="TRANSFERRED",
+        passes=not fixed["breaches"] and len(r["breaches_in"]) == 3,
+        reason=(
+            f"Wes barred removing the eye, so the ocular ledger has to be right, and it was not: of the thirteen "
+            f"agents in the two stored programmes exactly ONE carried an ocular load. Charged by the ledger's own "
+            f"convention the eye reached {stored} against 1.0 -- it did not pass, invisibly, because two of three "
+            f"contributors were charged zero. The repair is two DELIVERY changes with measured effect sizes and "
+            f"zero cost in kill: a saline eye rinse through each cytarabine infusion (grades 2-3 from 66.0% to "
+            f"17.4%, same centre and protocol, PMID 21853271) and a low instantaneous TBI dose rate (5-year "
+            f"cataract 3.5% below 0.048 Gy/min against 30% and 54% above, dose rate independent in multivariate "
+            f"while FRACTIONATION WAS NOT, PMID 8641927). Neither alone suffices ({r['by_configuration']['eye rinse only']['total']} "
+            f"and {r['by_configuration']['low dose rate only']['total']}); together {fixed['total']}, inside with "
+            f"{fixed['headroom']} to spare. Reduced-intensity conditioning is therefore NOT needed, so the graft "
+            f"keeps the >95% donor chimerism its kill was calibrated on. The cataract is charged as a procedure, "
+            f"not as loss of the eye: 38 of 42 were corrected by lens implantation with 10% late opacification."
+        ),
+    )
+
+
+def t_row_closer_affordability_item() -> Item:
+    """M.119's scope correction to M.116. FAILS, by name, because the store claims a row the budget refuses."""
+    from canine_dsp import lymphoma_antigen_loss as AL
+
+    v = AL.the_closer_is_not_affordable_on_the_t_row()
+    m = v["marrow"]
+    return Item(
+        name="the closer is affordable on every row the store gives it to",
+        grade="MEASURED",
+        passes=False,
+        reason=(
+            f"NO. On the T systemic row the programme reaches MARROW {m['with_the_closer']} in phase 2 against "
+            f"{m['allowed']}. The closer costs {m['cost_of_the_closer_on_this_axis']} on that axis and the row has "
+            f"{m['headroom_without_it']} to spare without it, so it does not fit. M.116's claim that the closer "
+            f"shuts the marrow-infiltrated stratum and the both-antigens-lost row holds on the B lineage and NOT "
+            f"on the T lineage. The budget was verified on the B row and the agent written into both -- a figure "
+            f"checked on one row and applied to another, which is the computing-rather-than-storing defect, and "
+            f"it sat in the store for three sections. Removing the closer leaves MARROW {m['without_the_closer']}, "
+            f"a near-miss rather than slack. {m['phase']}."
+        ),
+    )
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1779,7 +1834,8 @@ def failing() -> list:
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item(),
                   coverage_is_a_logarithm_item(), marrow_infiltrated_stratum_item(),
-                  antigen_loss_strata_item(), t_cns_corner_item()):
+                  antigen_loss_strata_item(), t_cns_corner_item(),
+                  the_eye_item(), t_row_closer_affordability_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):

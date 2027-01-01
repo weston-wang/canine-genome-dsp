@@ -27,7 +27,12 @@ THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS = "every route is closed at both sites, in t
 THE_AUDIT_ITEM_THE_MARROW_STRATUM = "the marrow-infiltrated stratum: OPEN in the first store, CLOSED with the stored closer"
 
 #: The complete set of items `failing()` is expected to return, in order. Asserted as a list, never as a length.
-THE_AUDIT_ITEMS_EXPECTED_TO_FAIL = [THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS]
+#: M.119 added a second expected failure, and it is named rather than counted, so that a quiet re-closure of
+#: either one breaks the suite. The second is a REAL defect in the store, not a new analysis: the closer was
+#: verified on the B systemic row and written into both, and the T row's marrow budget refuses it.
+THE_AUDIT_ITEM_THE_CLOSER_IS_UNAFFORDABLE_ON_THE_T_ROW = "the closer is affordable on every row the store gives it to"
+THE_AUDIT_ITEMS_EXPECTED_TO_FAIL = [THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS,
+                                    THE_AUDIT_ITEM_THE_CLOSER_IS_UNAFFORDABLE_ON_THE_T_ROW]
 
 OPEN_WITH_CEILING = {
     "every escape combination reachable within the division budget (depth <= 2)",
@@ -3126,6 +3131,19 @@ def test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_resid
     access = TC.brain_exposure_is_not_what_binds()
     saturated = {v for k, v in TC.BY_BRAIN_ACCESS.items() if k >= TC.BRAIN_ACCESS_STORED}
     assert len(saturated) == 1, f"the row does not saturate in brain access: {TC.BY_BRAIN_ACCESS}"
+    # AND THE TABLE MUST MOVE SOMEWHERE. Relayed from histiocyte, 2027-01-01: its first saturation table was one
+    # value restated three times and read exactly like a saturation result, because A SATURATION CLAIM THAT WAS
+    # NEVER SWEPT IS INDISTINGUISHABLE FROM ONE THAT WAS. The assertion above passes on a constant table, so it
+    # cannot tell the two apart on its own. This one can: if the evaluation did not respond to the parameter at
+    # all, every entry would be equal and the sweep would be decoration.
+    assert len(set(TC.BY_BRAIN_ACCESS.values())) > 1, (
+        f"every entry in the brain-access table is identical, so nothing shows the row was re-evaluated at each "
+        f"value rather than computed once and restated: {TC.BY_BRAIN_ACCESS}"
+    )
+    assert TC.BY_BRAIN_ACCESS[min(TC.BY_BRAIN_ACCESS)] not in saturated, (
+        "the bottom of the admissible bracket gives the same answer as the saturated region, so the table does "
+        "not distinguish the floor from the ceiling and the saturation claim rests on nothing"
+    )
     assert TC.BRAIN_ACCESS_BRACKET[0] <= TC.BRAIN_ACCESS_STORED <= TC.BRAIN_ACCESS_BRACKET[1]
     assert "PMID" in access["source"] and "CEILING" in access["direction"]
 
