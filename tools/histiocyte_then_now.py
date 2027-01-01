@@ -650,8 +650,23 @@ def the_fluid_row_that_does_not_close() -> str:
   systemic dose &mdash; the body keeps replacing it locally &mdash; but it can be done inside the fluid,
   through the same implanted port already costed here. Every part of that exists: the enzyme, the port,
   the fortnightly schedule, the canine measurement of how fast the cells die without the trace. The
-  combination has not been done in a dog, and that is now the honest statement about this site: not that
-  it waits on a measurement, but that it waits on a route whose parts are all in hand.</p>
+  combination has not been done in a dog.</p>
+  <p><b>Costed properly, what limits it is the marrow and not the port, and it is close.</b> A course of
+  days needs five to twenty entries through the port against the sixty one device took, and the
+  infection cost over that length is about one in seven hundred; the implantation is the real cost and is
+  paid once. The marrow is the tight one. Clearing the whole burden takes seven to eighteen days, and a
+  healthy dog's marrow is known to survive nine days of this and has never been tested past that. Across
+  the range of how fast the tumour dies and how long the marrow lasts, the treatment finishes in time in
+  about two fifths of cases against the nine days anyone has actually tested. So the margin is real and it
+  is not generous, and it is reported at the tested limit rather than at a comfortable guess beyond it.</p>
+  <p><b>And this is the choice your question comes down to.</b> Used after the radiation, the starvation
+  only has to finish off what the radiation left, which it does comfortably &mdash; but then it still
+  depends on the radiation number, and the site is exactly as certain as that borrowed figure. Used on
+  its own it has to clear the whole thing, needs no radiation at all, and works in about two fifths of
+  the range. So the inside of the skull can have one treatment that does not depend on the borrowed
+  number, in two fifths of cases, or two treatments that both do, in nearly all of them. That is the
+  first time this site has had that option, and it is a choice worth making deliberately rather than
+  splitting the difference.</p>
   </div>
 """
 
