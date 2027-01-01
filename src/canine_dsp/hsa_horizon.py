@@ -852,8 +852,6 @@ def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 60
             ramp = min(1.0, (t - 30) / 21.0)
             lever = 1.0 + (p["lever"] - 1.0) * comp
             v = (p["vaccine"] * comp) * ramp * (lever if BLOCK_DAYS <= t < chk_end else 1.0)
-        if immune_scale is not None:
-            m, v = m * immune_scale, v * immune_scale
         kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
         net_v, net_i = base - g * kill_v, base - g * m
         for pop, net, frac, thinned in ((visible, net_v, frac_v, thinned_v),
