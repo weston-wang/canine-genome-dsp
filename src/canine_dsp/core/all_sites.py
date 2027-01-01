@@ -231,61 +231,79 @@ def the_open_sites_with_the_forward_pair(n: int = 40_000, seed: int = 71) -> dic
             "variance_explained_by": drivers, "dominant_term": max(drivers, key=drivers.get)}
 
 
-#: THE PER-DOSE PRIOR, NARROWED FROM THE DOGS THEMSELVES, AND SPLIT INTO ITS STRATUM. Two of five dogs
-#: regressed after two or three doses over about ten weeks; three did not. "Regressed" is at least
-#: the response threshold, a 30% fall in diameter = volume to 0.343. If the tumour did not grow
-#: meanwhile that is 35% killed per dose over 2.5 doses; if it grew at this site's own bar for ten
-#: weeks it is 66%. The dish gave 45% and 69% in two lines. So in a dog whose tumour takes the
-#: liposome up, the fraction killed per dose is 0.35-0.69; in one whose tumour does not, it is
-#: taken as zero. The stratum is named by something seen without any assay: whether the lesions
-#: shrink on imaging after the first two doses.
-def clodronate_per_dose_in_a_responder() -> tuple:
-    remaining = 0.7 ** 3
-    doses = 2.5
-    still = 1.0 - remaining ** (1.0 / doses)
-    grown = math.exp(sites.growth_bar(sites.PERFUSED_SOFT_TISSUE) * 70.0)
-    growing = 1.0 - (remaining / grown) ** (1.0 / doses)
-    return (round(still, 3), round(min(growing, CLODRONATE_KILLED_PER_DOSE[1]), 3))
+#: WITHDRAWN 2027-01-01, the same hour it was written: a stratum named "lesions shrink after the first
+#: two doses" and a per-dose kill of 0.35-0.66 read from the two dogs whose tumours regressed. The
+#: first is a TEST GATE (the user barred gating anything on a measurement being made) and the second
+#: is a RESPONSE, which this line does not let carry a depth of kill: a tumour that shrank is not a
+#: tumour whose cells were counted dead. Both are replaced below.
+#:
+#: WHICH ENDPOINT EACH END OF THE PER-DOSE RANGE COMES FROM (PMID 19760220, read in full):
+#:   death readout  annexin V with propidium iodide, DH82: early-apoptotic cells 3.5% -> 21.6% at
+#:                  48 h, so 18% above baseline. A snapshot, so a FLOOR on cells dead by 72 h.
+#:   viability      MTT down 45% (MH-1) and 69% (DH82) at 72 h. A CEILING, not a kill.
+#:   shrinkage      two of five dogs. A ceiling at most; used for nothing here.
+#: Both dish figures are at 5% by volume. A vein dose gives about 0.6% in blood, below the 1% under
+#: which the paper saw "minimal specific killing", and how far the tumour cell concentrates the
+#: liposome by engulfing it is not measured: carried as a factor from 0.1 to 1.0, log-uniform.
+CLODRONATE_DEATH_READOUT_PER_DOSE = 0.216 - 0.035
+CLODRONATE_VIABILITY_CEILING_PER_DOSE = 0.69
+IN_VIVO_FACTOR_BY_VEIN = (0.1, 1.0)
+#: THE PROPERTY THAT DECIDES IT, named as biology and not as an observation: whether the tumour cell
+#: still engulfs particles. The paper ties killing to uptake, and non-phagocytic tumour lines were
+#: refractory. All three canine lines of this tumour took liposomes up, to different degrees. No
+#: property of the dog that predicts it is known, so the verdict is given both ways.
+ENGULFS_PARTICLES = ("the tumour cell still engulfs particles", "the tumour cell has lost that ability")
+
+
+def _robust_loguniform(need: float, lo: float, hi: float) -> float:
+    if need <= lo:
+        return 1.0
+    if need >= hi:
+        return 0.0
+    return math.log(hi / need) / math.log(hi / lo)
 
 
 def soft_organs_by_stratum() -> dict:
-    """FORWARD. Soft organs per named stratum, so no verdict is a share of dogs."""
-    lo, hi = clodronate_per_dose_in_a_responder()
+    """FORWARD. Soft organs both ways on the deciding property, per-dose kill from the death readout
+    up to the viability ceiling, with the in-vivo factor swept."""
     need = soft_organs()["forward"]["liposomal clodronate every two weeks"]["by_cells_lost_reading"]
-    worst = max(v["killed_per_dose_needed"] for v in need.values())
-    return {
-        "lesions shrink after the first two doses": {
-            "killed_per_dose_in_this_stratum": (lo, hi), "most_needed_at_any_reading": worst,
-            "verdict": "REACHES ZERO at every cells-lost reading" if lo >= worst else "OPEN",
-            "route_to_the_bar": "cells reach zero on or before the last dose"},
-        "lesions do not shrink after the first two doses": {
-            "verdict": "OPEN on this agent; stop it after two doses",
-            "next": soft_organs()["forward"]["whole-body conditioning with the marrow graft"]},
-        "track": "FORWARD: the per-dose figure is derived, not measured",
-    }
+    lo = CLODRONATE_DEATH_READOUT_PER_DOSE * IN_VIVO_FACTOR_BY_VEIN[0]
+    hi = CLODRONATE_VIABILITY_CEILING_PER_DOSE * IN_VIVO_FACTOR_BY_VEIN[1]
+    rows = {s: {"killed_per_dose_needed": v["killed_per_dose_needed"],
+                "closes_at_the_death_readout_with_no_in_vivo_loss":
+                    CLODRONATE_DEATH_READOUT_PER_DOSE >= v["killed_per_dose_needed"],
+                "robustness_in_the_per_dose_prior": round(_robust_loguniform(v["killed_per_dose_needed"], lo, hi), 3)}
+            for s, v in need.items()}
+    return {ENGULFS_PARTICLES[0]: {"per_dose_prior": (round(lo, 3), hi), "by_cells_lost_reading": rows,
+                                   "verdict": "OPEN: closes in part of the prior only",
+                                   "dominant_term": "how much of the dish's kill a vein dose achieves in the organ"},
+            ENGULFS_PARTICLES[1]: {"verdict": "OPEN: the agent does nothing; next is whole-body conditioning with the graft",
+                                   "next": soft_organs()["forward"]["whole-body conditioning with the marrow graft"]},
+            "track": "FORWARD"}
 
 
-#: THE SAME AGENT GIVEN INTO THE FLUID. Parts, each demonstrated: the agent kills this tumour's cells
-#: by apoptosis at 5% by volume (PMID 19760220); injection into the cisterna magna is routine in
-#: dogs (PMID 25041580); a dog of 10 kg has roughly 20 mL of spinal fluid, so 1 mL gives the 5% the
-#: dish used with no barrier in the way. Not demonstrated: this agent by this route in a dog, so its
-#: harm to the normal macrophages of the meninges is unpriced and it is FORWARD. Uptake takes hours
-#: and death follows it, so the fluid's turnover does not cut the exposure the way it would a drug.
+#: THE SAME AGENT GIVEN INTO THE FLUID. Here the dish concentration (5% by volume) is reached
+#: directly: roughly 1 mL into roughly 20 mL of spinal fluid in a 10 kg dog, with no barrier and no
+#: in-vivo factor for concentration. So the per-dose figure runs from the death readout (0.18) to
+#: the viability ceiling (0.69) and nothing lower is needed. Not demonstrated: this agent by this
+#: route in a dog; its chemical tolerance in the fluid is the unpriced half.
 def clodronate_into_the_fluid() -> dict:
     from . import brain_end_to_end as b
     from . import net_survival as ns
 
     fluid = b.the_whole_programme()["by_whole_brain_sessions"][6][
         "fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
-    lo, hi = clodronate_per_dose_in_a_responder()
-    out = {"track": "FORWARD", "per_dose_in_a_responder": (lo, hi), "by_number_of_injections": {}}
+    lo, hi = CLODRONATE_DEATH_READOUT_PER_DOSE, CLODRONATE_VIABILITY_CEILING_PER_DOSE
+    out = {"track": "FORWARD", "per_dose_from_death_readout_to_viability_ceiling": (round(lo, 3), hi),
+           "by_number_of_injections": {}}
     for k in (6, 10, 20):
         row = {}
         for s, cleared in fluid.items():
             short = max(0.0, b.UNSEEN_BURDEN_LOGS[1] - cleared)
             f = 1.0 - 10 ** (-short / k)
-            row[s] = {"killed_per_dose_needed": round(f, 3), "closes_at_the_low_end": lo >= f,
-                      "closes_at_the_high_end": hi >= f}
+            row[s] = {"killed_per_dose_needed": round(f, 3), "closes_at_the_death_readout": lo >= f,
+                      "closes_at_the_viability_ceiling": hi >= f,
+                      "robustness_in_the_per_dose_prior": round(_robust_loguniform(f, lo, hi), 3)}
         mid = math.sqrt(ns.ANAESTHETIC_RATE_RANGE[0] * ns.ANAESTHETIC_RATE_RANGE[1])
         out["by_number_of_injections"][k] = {
             "by_cells_lost_reading": row,

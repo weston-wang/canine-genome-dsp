@@ -52,13 +52,16 @@ def test_the_forward_pair_is_one_joint_sweep_and_adding_an_agent_never_lowers_th
     assert r["track"] == "FORWARD" and r["dominant_term"] in r["variance_explained_by"]
 
 
-def test_the_clodronate_verdict_is_per_named_stratum_and_the_range_never_exceeds_the_dish():
-    lo, hi = a.clodronate_per_dose_in_a_responder()
-    assert 0.0 < lo < hi <= a.CLODRONATE_KILLED_PER_DOSE[1]
+def test_no_stratum_is_named_by_an_observation_and_no_kill_is_read_from_shrinkage():
     s = a.soft_organs_by_stratum()
-    assert set(s) == {"lesions shrink after the first two doses",
-                      "lesions do not shrink after the first two doses", "track"}
-    assert s["lesions do not shrink after the first two doses"]["verdict"].startswith("OPEN")
+    assert set(s) == set(a.ENGULFS_PARTICLES) | {"track"}
+    for key in s:
+        assert "shrink" not in key and "imaging" not in key
+    assert not hasattr(a, "clodronate_per_dose_in_a_responder")
+    # the floor is the death readout and the top is a viability ceiling, in that order
+    assert a.CLODRONATE_DEATH_READOUT_PER_DOSE < a.CLODRONATE_VIABILITY_CEILING_PER_DOSE
+    assert s[a.ENGULFS_PARTICLES[0]]["verdict"].startswith("OPEN")
+    assert s[a.ENGULFS_PARTICLES[1]]["verdict"].startswith("OPEN")
 
 
 def test_more_injections_into_the_fluid_ask_less_of_each_and_cost_more_anaesthetics():
@@ -66,3 +69,6 @@ def test_more_injections_into_the_fluid_ask_less_of_each_and_cost_more_anaesthet
     need = [c[k]["by_cells_lost_reading"][0.58]["killed_per_dose_needed"] for k in (6, 10, 20)]
     cost = [c[k]["added_treatment_death_from_the_anaesthetics"] for k in (6, 10, 20)]
     assert need == sorted(need, reverse=True) and cost == sorted(cost)
+    for k in c:
+        for row in c[k]["by_cells_lost_reading"].values():
+            assert row["closes_at_the_viability_ceiling"] or not row["closes_at_the_death_readout"]

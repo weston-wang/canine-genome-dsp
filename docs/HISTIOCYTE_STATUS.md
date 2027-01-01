@@ -6450,3 +6450,16 @@ effect is ZERO and the marrow row is open. Donor lymphocytes primed to the recip
 more than 98% donor in 2-12 weeks: at least 0.038-0.230/day against marrow growth of 0.0807, holding in
 78% of that range (up from 50% on class figures), with graft-versus-host disease in 2 of 8 and marrow
 aplasia in 1 of 8. Measured against normal host cells, not this tumour.
+
+## 2027-01-01: the clodronate stratum and range withdrawn and replaced
+
+The stratum "lesions shrink after two doses" was a test gate, and the 0.35-0.66 per-dose kill was read
+from shrinkage. Both withdrawn. `all_sites.soft_organs_by_stratum` now splits on the biological property
+(the tumour cell still engulfs particles, or not; no predictor in the dog is known, so both ways) and
+takes the per-dose range from the death readout (annexin, 18% above baseline at 48 h, a floor) to the
+viability reading (69%, a ceiling), times an in-vivo factor of 0.1-1.0 because a vein dose gives ~0.6%
+by volume against the dish's 5%. SOFT ORGANS ARE OPEN ON THE FORWARD TRACK TOO: the row closes in
+90% / 40% / 22% of the per-dose prior at cells-lost reading 1.0 / 0.82 / 0.58, and not at all where the
+cell no longer engulfs. Into the fluid the dish concentration is reached directly: 20 injections need
+0.18-0.27 per dose (closes at the death readout only at reading 1.0; 72-100% of the prior), 10 need
+0.32-0.46 (30-57%). Chemical tolerance in the fluid is unpriced.
