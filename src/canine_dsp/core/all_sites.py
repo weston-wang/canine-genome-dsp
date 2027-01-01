@@ -296,6 +296,10 @@ INTO_THE_FLUID_WHAT_IS_KNOWN = {
     "rabbit, three into the cisterna 12 h apart (PMID 10505976)": "meningeal macrophages down 77%",
     "mouse, into the cisterna then infected (PMID 40988032)":
         "9 of 12 reached the end point against 1 of 9: the fluid loses its defence against bacteria",
+    "nearest injected liposomal drug, CLASS ASSUMPTION (PMID 19381444, abstract)":
+        "liposomal cytarabine by lumbar puncture with steroid cover: neurological side effects possibly "
+        "related in 5 of 9 young children over 44 doses. A different payload, so a ceiling on the "
+        "vehicle's irritation and no statement about the infection harm",
     "not found in any language": "repeated dosing beyond three, any dog, any chemical-irritation rate",
     "what that means for the plan": "dosing every two weeks holds the fluid without macrophages for the "
                                     "whole course while a needle enters it 10-20 times; that infection "
