@@ -2625,3 +2625,69 @@ def do_the_two_size_thresholds_separate_here() -> dict:
             "the carried interval is CONSERVATIVE for it. Direction only: the anchor's own starved "
             "fraction was never measured, AND THE FLOOR IS NOT RAISED ON ONE CASE."),
     }
+
+
+def is_there_a_measured_hypoxic_fraction_for_this_tumour() -> dict:
+    """ASKED DIRECTLY BY ANOTHER LINE, WHICH HAS LOGGED ITS OWN OVER-CREDITING OF RADIATION AS AN
+    UNCORRECTED LEAN AND WILL NOT INVENT A FRACTION. THE ANSWER IS NO, AND THAT IS THE USEFUL ANSWER.
+
+    WHAT EXISTS HERE IS GEOMETRY AND NOTHING ELSE. No hypoxic fraction has been measured in canine
+    histiocytic sarcoma, at any site, in any language searched (English, Japanese, Chinese, Korean,
+    German and French veterinary). What this line derived is a different quantity: THE SIZE AT WHICH A
+    STARVED CORE CAN EXIST AT ALL, which is a bound on WHERE a fraction can be non-zero, not a value of
+    the fraction.
+
+    THE DERIVATION, which is the part that transfers:
+      1. Oxygen reaches 100-200 um from a capillary. That is a PHYSIOLOGICAL CONSTANT -- consumption
+         against diffusion, the Krogh-cylinder result -- and is NOT a figure of this disease or this
+         species. It is swept rather than chosen, because the two ends differ fourfold in cell count.
+      2. Cells per cubic centimetre of packed tumour, 1e8 to 1e9, swept because packing is not measured
+         here and the two ends differ tenfold.
+      3. The smallest deposit that can hold a starved core is the sphere of that radius:
+         (4/3) * pi * r^3 * density, giving 419 to 33,500 cells, 2.6 to 4.5 logs.
+    NOTHING IN THAT CHAIN IS A MEASUREMENT OF A TUMOUR. It is two swept physical quantities and a volume.
+
+    ABOVE THAT SIZE THIS LINE HAS NO FRACTION EITHER, AND SAYS SO: the sweep uses a log-uniform prior
+    from 1e-4 to 0.30, whose top end is a CLASS figure from tumours in general and not from this
+    disease. SO THE LEAN CANNOT BE CLOSED BY BORROWING FROM THIS LINE.
+
+    WHAT CAN BE BORROWED IS THE PROVENANCE RULE, AND IT IS WHY THREE LINES NOW GIVE THREE ANSWERS TO THE
+    SAME AGENT. A radiosensitivity read off a CELL-SURVIVAL CURVE IN A DISH assumes full oxygenation,
+    because a dish is air-saturated -- so a sensitiser's ceiling there is exactly 1 and the lean is real.
+    A radiosensitivity derived IN VIVO already contains the starved fraction of the tumour it was read
+    from, so the correct comparison is the deposit's fraction against THE ANCHOR'S, and where the anchor
+    was bulkier than the deposit the carried figure is CONSERVATIVE rather than optimistic. THE SIGN OF
+    THE DEFECT IS SET BY THE PROVENANCE OF THE FIGURE, NOT BY THE BIOLOGY, which is the whole of what
+    separates the three answers.
+    """
+    import math
+
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    cores = sorted(4.0 / 3.0 * math.pi * (d * 1e-4) ** 3 * dens
+                   for d in OXYGEN_DIFFUSION_DISTANCE_UM for dens in CELLS_PER_CM3_RANGE)
+    return {
+        "IS_THERE_A_MEASURED_FRACTION": "NO. NOT IN THIS DISEASE, AT ANY SITE, IN ANY LANGUAGE SEARCHED.",
+        "what_was_derived_instead": (
+            "THE SIZE AT WHICH A STARVED CORE CAN EXIST AT ALL -- a bound on WHERE a fraction can be "
+            "non-zero, not a value of the fraction."),
+        "the_derivation_in_three_steps": (
+            "1) oxygen reaches 100-200 um from a capillary, a PHYSIOLOGICAL CONSTANT (consumption "
+            "against diffusion), not a figure of this disease, SWEPT because the ends differ fourfold "
+            "in cell count; 2) packing 1e8-1e9 cells/cm3, SWEPT because it is not measured here; "
+            "3) the sphere of that radius, (4/3)*pi*r^3*density."),
+        "smallest_deposit_that_can_hold_a_starved_core_cells": (
+            float(f"{cores[0]:.4g}"), float(f"{cores[-1]:.4g}")),
+        "in_logs_of_cells": (round(math.log10(cores[0]), 2), round(math.log10(cores[-1]), 2)),
+        "ABOVE_THAT_SIZE_WE_HAVE_NO_FRACTION_EITHER": (
+            "The sweep uses a log-uniform prior from 1e-4 to 0.30 whose top end is a CLASS figure from "
+            "tumours in general, not from this disease. NOTHING HERE PUTS A FRACTION ON A REAL DEPOSIT, "
+            "SO THE LEAN CANNOT BE CLOSED BY BORROWING FROM THIS LINE."),
+        "WHAT_CAN_BE_BORROWED_IS_THE_PROVENANCE_RULE": (
+            "A radiosensitivity read off a DISH curve assumes full oxygenation, because a dish is "
+            "air-saturated, so a sensitiser's ceiling there is exactly 1 and the lean is real. One "
+            "derived IN VIVO already contains the starved fraction of the tumour it was read from, so "
+            "the comparison is the deposit's fraction against THE ANCHOR'S -- and where the anchor was "
+            "bulkier, the carried figure is CONSERVATIVE rather than optimistic. THE SIGN OF THE DEFECT "
+            "IS SET BY THE PROVENANCE OF THE FIGURE, NOT BY THE BIOLOGY."),
+        "the_field_reach_for_comparison_logs_per_unit_alpha": round(per_alpha, 2),
+    }

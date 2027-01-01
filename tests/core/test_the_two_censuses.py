@@ -494,3 +494,103 @@ def test_no_guard_rigs_a_quantity_that_is_frozen_at_import():
         "a guard moves a constant that is bound into a default argument, so the rig is ignored and the "
         "guard passes whatever it is shown: " + ", ".join(overlap))
     assert rigged, "the scan found no rigged constant at all, so it is reading nothing"
+
+
+#: Public METHODS on core classes that nothing references. The census above walks module level only,
+#: so 62 class methods were never examined at all -- and this module has had the defect before
+#: (`survivable.Load.is_measured`, defined and read by nothing). Each entry says what it is, because
+#: an accessor nobody needs and an EVIDENCE GRADE nobody consumes are different findings.
+UNREFERENCED_METHODS_ON_CORE_CLASSES = {
+    # Plain accessors: a dict view and two set/tuple helpers. Nothing rests on them.
+    "chosen_programme.py::Programme.decisions",
+    "evidence.py::Registry.for_population",
+    "regimen.py::Regimen.axes_covered",
+    "regimen.py::Regimen.vertical_pairs",
+    "schedule_coherence.py::Schedule.grants_gain",
+    # THE TWO THAT MATTER, and neither moves a verdict only because nothing reads them:
+    # `reaches_persisters` is a predicate about a real escape -- whether any agent is not
+    # division-gated and so reaches a cell that has stopped dividing. The persister row is closed
+    # elsewhere, by name, on the proteasome inhibitor (arrest_not_kill), so the verdict does not
+    # depend on this; but a predicate written for that escape and consulted nowhere is the shape
+    # this project calls a caveat that changes no number.
+    "regimen.py::Regimen.reaches_persisters",
+    # `derived` distinguishes a MEASURED backing from an assumed one -- an evidence grade. The
+    # grading that reaches verdicts lives in coverage_assessment, which reads `backing` directly,
+    # so this one is a second spelling of a live idea rather than the live one.
+    "survivable.py::Load.derived",
+}
+
+
+def _unreferenced_methods() -> set[str]:
+    """Public methods on core classes that nothing anywhere refers to by attribute.
+
+    Kept deliberately crude -- a bare `.name` match across the package -- because a method can be
+    reached through any instance, so resolving the owner is not possible from the text. A crude
+    check that OVER-reports is the safe direction here; the census above is the one that must be
+    precise, because it is the one whose clean result would be trusted.
+    """
+    prod = {p: p.read_text() for p in PKG.rglob("*.py")}
+    tests = {p: p.read_text() for p in TESTS.rglob("*.py")}
+    out: set[str] = set()
+    for f in sorted(CORE.rglob("*.py")):
+        for n in ast.parse(prod[f]).body:
+            if not isinstance(n, ast.ClassDef):
+                continue
+            for m in n.body:
+                if not isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    continue
+                if m.name.startswith("_"):
+                    continue
+                pattern = rf"\.{re.escape(m.name)}\b"
+                if not any(re.search(pattern, t) for t in {**prod, **tests}.values()):
+                    out.add(f"{f.name}::{n.name}.{m.name}")
+    return out
+
+
+def test_a_method_on_a_class_is_examined_too():
+    """THE CATEGORY THE CENSUS NEVER LOOKED AT. Another line found 29 functions never examined at all
+    because of how its list was keyed; here the gap is class methods, 62 of them."""
+    undeclared = sorted(_unreferenced_methods() - UNREFERENCED_METHODS_ON_CORE_CLASSES)
+    assert not undeclared, (
+        "nothing refers to these methods. Wire each in, delete it, or declare it with what it is:\n  "
+        + "\n  ".join(undeclared))
+
+
+def test_the_method_sweep_bites_on_a_planted_method():
+    import canine_dsp.core.survivable as victim
+
+    path = pathlib.Path(victim.__file__)
+    original = path.read_text()
+    planted = "_".join(("zplanted", "method", "nothing", "refers", "to"))
+    marker = "\nclass ZPlantedHolder:\n    def " + planted + "(self):\n        return 1.0\n"
+    try:
+        path.write_text(original + marker)
+        assert f"survivable.py::ZPlantedHolder.{planted}" in _unreferenced_methods(), (
+            "the method sweep did not bite on a planted method")
+    finally:
+        path.write_text(original)
+
+
+def test_a_planted_fault_rigs_in_the_direction_that_must_flip_the_verdict():
+    """THE CHEAP RULE: A RIG ONLY TESTS SOMETHING IF IT COULD HAVE CHANGED THE ANSWER.
+
+    From the lymph node line, which first rigged its death cap TIGHTER and proved nothing -- a
+    programme already failing keeps failing. Every rig in this suite is checked here for shape: it
+    must assert that the answer DIFFERS between the two settings, not merely that it is still wrong.
+    The guard that rigs a LIMIT rather than an agent is the one at risk, and on this line that is the
+    lens planning constraint, which asserts clears True against False and a charge of zero against a
+    positive one -- a flip in both directions.
+    """
+    lens = (TESTS / "core" / "test_the_condition_is_not_prose.py").read_text()
+    assert 'adopted_clears == "True" and dropped_clears == "False"' in lens, (
+        "the lens rig must assert the verdict FLIPS between the two settings; asserting that it still "
+        "fails either way would prove nothing"
+    )
+    assert "float(adopted_charge) == 0.0 < float(dropped_charge)" in lens, (
+        "and that the charge moves with it, so the flip is not cosmetic"
+    )
+    rigs = [p for p in (TESTS / "core").rglob("*.py")
+            if re.search(r"\b[a-z_]+\.[A-Z][A-Z_0-9]{2,}\s*=(?!=)", p.read_text())]
+    assert [p.name for p in rigs] == ["test_the_condition_is_not_prose.py"], (
+        "a new guard rigs a constant; check it rigs in the direction that must flip the verdict, then "
+        f"add it here: {[p.name for p in rigs]}")

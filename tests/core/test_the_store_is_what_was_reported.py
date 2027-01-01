@@ -928,3 +928,23 @@ def test_the_separation_rescue_is_reported_as_failing_here():
     assert "FLOOR IS NOT RAISED" in r["WHAT_THE_COMPARISON_ACTUALLY_IS"], (
         "a favourable direction is still not allowed to move a population floor on one case"
     )
+
+
+def test_the_hypoxic_fraction_is_recorded_as_geometry_with_no_measured_value():
+    """Asked directly by another line. A bound on WHERE a fraction can be non-zero is not a value of
+    the fraction, and saying so plainly is what tells them their lean cannot be closed by borrowing."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.is_there_a_measured_hypoxic_fraction_for_this_tumour()
+    assert r["IS_THERE_A_MEASURED_FRACTION"].startswith("NO")
+    assert "not a value of the fraction" in r["what_was_derived_instead"]
+    assert "PHYSIOLOGICAL CONSTANT" in r["the_derivation_in_three_steps"], (
+        "the diffusion distance must be labelled as a constant of physiology rather than a figure of "
+        "this disease, or a later session will cite it as canine evidence"
+    )
+    assert "CANNOT BE CLOSED BY BORROWING" in r["ABOVE_THAT_SIZE_WE_HAVE_NO_FRACTION_EITHER"]
+    assert "PROVENANCE OF THE FIGURE, NOT BY THE BIOLOGY" in \
+        r["WHAT_CAN_BE_BORROWED_IS_THE_PROVENANCE_RULE"], (
+        "the rule is what separates three lines' three answers to the same agent, so it is the thing "
+        "that transfers"
+    )

@@ -80,6 +80,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_budget_cannot_charge_an_agent_that_multiplies": "TOXICITY",
     "the_verdicts_as_theorems.what_the_hypoxic_fraction_does_to_the_sensitiser": "RADIOSENSITIVITY",
     "the_verdicts_as_theorems.do_the_two_size_thresholds_separate_here": "RADIOSENSITIVITY",
+    "the_verdicts_as_theorems.is_there_a_measured_hypoxic_fraction_for_this_tumour": "RADIOSENSITIVITY",
     "the_verdicts_as_theorems.the_replicating_candidates_refused_and_why": "RESIDUAL_BURDEN",
     "current_position._the_two_axes_missed_entirely": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.the_axis_that_multiplies_rather_than_adds": "RESIDUAL_BURDEN",

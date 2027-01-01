@@ -9420,3 +9420,52 @@ bites on a planted collision — a function nothing calls, named `summary`.
 every constant a guard rigs is read *inside* a function, and nothing bound into a default argument is rigged,
 so the two sets are disjoint. The moment they intersect, a planted fault stops biting — another line found
 exactly that, its survival gate reading a frozen copy of the input its own gate test varies.
+
+## 2027-01-01 — NO MEASURED HYPOXIC FRACTION HERE, AND THE CENSUS HAD NEVER LOOKED AT A CLASS METHOD
+
+### The hypoxic fraction, asked directly by another line: geometry, and no measured value
+
+**No hypoxic fraction has been measured in this disease, at any site, in any language searched** (English,
+Japanese, Chinese, Korean, German and French veterinary). What this line derived is a different quantity —
+**the size at which a starved core can exist at all**, which bounds *where* a fraction can be non-zero and is
+not a value of the fraction.
+
+The derivation, which is the part that transfers:
+
+1. Oxygen reaches **100–200 µm** from a capillary. That is a **physiological constant** — consumption against
+   diffusion, the Krogh-cylinder result — **not a figure of this disease or this species**, and it is swept
+   rather than chosen because the two ends differ fourfold in cell count.
+2. Packing of **10⁸ to 10⁹ cells/cm³**, swept because it is not measured here and the ends differ tenfold.
+3. The sphere of that radius: (4/3)·π·r³·density = **419 to 33,500 cells**, 2.6 to 4.5 logs.
+
+**Nothing in that chain is a measurement of a tumour** — two swept physical quantities and a volume. And
+above that size this line has no fraction either: the sweep uses a log-uniform prior from 10⁻⁴ to 0.30 whose
+top end is a class figure from tumours in general. **No fraction has ever been put on a real deposit here, so
+another line's lean cannot be closed by borrowing from this one.**
+
+**What can be borrowed is the provenance rule, and it is why three lines now give three answers to the same
+agent.** A radiosensitivity read off a cell-survival curve **in a dish** assumes full oxygenation, because a
+dish is air-saturated — so a sensitiser's ceiling there is exactly 1 and the over-crediting is real. One
+derived **in vivo** already contains the starved fraction of the tumour it was read from, so the comparison is
+the deposit's fraction against **the anchor's**, and where the anchor was bulkier the carried figure is
+conservative rather than optimistic. **The sign of the defect is set by the provenance of the figure, not by
+the biology.**
+
+### Two more holes in the checking, both found by comparison rather than by the suite
+
+**The census had never examined a class method.** It walks module level only, so **62 public methods on core
+classes were outside it entirely**, seven of them referenced nowhere at all. Five are plain accessors. The two
+that matter are `Regimen.reaches_persisters` — a predicate about a real escape, whether any agent is not
+division-gated and so reaches a cell that has stopped dividing — and `Load.derived`, which distinguishes a
+measured backing from an assumed one. Neither moves a verdict, and only because nothing reads them: the
+persister row is closed elsewhere by name, and the evidence grading that reaches verdicts reads `backing`
+directly. **Both are second spellings of live ideas**, which is the shape this project calls a caveat that
+changes no number. This module has had the defect before (`Load.is_measured`, defined and read by nothing).
+Declared, with what each is, and the sweep bites on a planted method.
+
+**And every rig in the suite is now checked for direction.** A rig only tests something if it could have
+changed the answer — another line rigged a death cap *tighter* and proved nothing, since a programme already
+failing keeps failing. The guard at risk is the one that rigs a **limit** rather than an agent, and on this
+line that is the lens planning constraint: it asserts the verdict flips in both directions, True against
+False with the charge moving from zero to positive. A guard now fails if a new rig appears without being
+checked for direction.
