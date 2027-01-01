@@ -8005,3 +8005,51 @@ experiment; the implanted device with its own insertion and infection record; a 
 intraventricular schedule for a recombinant enzyme. **The combination nobody has run in a dog:** this
 enzyme into the fluid of a dog, and what the substrate's level there does while it is present. One
 experiment, and it is a route question — every part demonstrated, the arrangement not.
+
+## 2027-01-01 — BOTH CLOSERS AT ONCE: UNPRICED, NOT UNAFFORDABLE
+
+`the_cns_stress_test.both_closers_at_once`. The option not offered: give the radiation **and** run the
+starvation course sized to the whole burden, so the site closes if either works and the verdict stops
+hanging on the borrowed radiosensitivity even though one of its closers still does. Redundancy rather
+than a compromise — and that is the structure the question was asking for.
+
+**It does not fit as the programme stands, and the reason is that the charge is unpriced rather than
+too large.** At 150 mg/kg the programme has already spent 0.922 of one organ's marrow budget at the
+most favourable reading of how much active marrow the spine holds, 1.047 and 1.172 at the other two:
+
+| | marrow spent | headroom |
+|---|---|---|
+| 150 mg/kg, spine holds 0.250 | 0.922 | 0.078 |
+| 150 mg/kg, spine holds 0.375 | 1.047 | over |
+| 150 mg/kg, spine holds 0.500 | 1.172 | over |
+
+Complete depletion — as against depletion to the limit of quantification — **has never been given to an
+animal in any species.** The trials reporting no dose-limiting toxicity held the substrate at that
+limit and their harm was hepatic, not marrow. The only marrow datum for complete depletion is one
+healthy dog's progenitors in culture recovering fully after nine days: a single subject, supporting no
+rate, and a rule-of-three bound on n = 1 is vacuous and is not computed. This line's rule then applies —
+no anchor in any species means the class at its maximum tolerated dose, labelled a class assumption —
+and any such charge exceeds 0.078.
+
+**What has to give, and what each costs.** Dropping the spinal field frees 0.25–0.50 and leaves 0.328 of
+headroom, at the cost of the spine row losing the only field that addresses it, which in the
+deposits-visible stratum does not close on tablets alone — the same CNS-against-body trade as the pause,
+one level up, and it must not be taken twice without noticing. Replacing the marrow removes the charge
+altogether and both closers fit, at a once-paid treatment death of 0.427 for a dog with a brain mass
+against 0.203 without — the largest single charge on this line, paid on day zero whether or not either
+closer works. Running the starvation course without the radiation is cheapest in marrow and is **not**
+the both-closers option: it is the independent closer alone, fitting in 0.406 at the tested marrow
+bound, and it gives up the five sites the fields carry.
+
+**The nine days classified.** It is **where the reports stop** — the third of the four categories — not
+where harm was found: the experiment assessed recovery after defined days and nine was its longest arm.
+So it bounds the evidence and gets a prior with mass above it, reported both ways (0.406 at the tested
+nine days, 0.886 under a prior carrying mass to 27), which is the same correction applied to the
+radiosensitivity running in the opposite direction, because here mass above the bound is the favourable
+side.
+
+**The asymmetry, on the face of the answer rather than inside the sweep.** The killing rates are **lower
+bounds, not estimates**: they come from wells that failed to recover, which witnesses at least four logs
+and says nothing about how many more. So every share reported for this route can only move **up** as the
+quantity is pinned down, while the radiosensitivity, derived between two bounds, can move either way and
+has already moved down. Those two unknowns are not symmetrical and must not be read as one band.

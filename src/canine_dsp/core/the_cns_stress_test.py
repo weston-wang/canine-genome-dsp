@@ -1506,3 +1506,93 @@ def the_local_depletion_route_charged(draws: int = 6_000) -> dict:
             "Recorded again because it is the thing a later pass will misread: the depletion covering "
             "the soft organs across a pause keeps them from losing ground and closes nothing."),
     }
+
+
+# ------------------------------------------------------- both closers at once, and what it costs
+
+#: Marrow already spent by the programme, from radiation_depth.the_spinal_field: tablets at
+#: 100/150/200 mg/kg plus the spinal field at each share of active marrow in the spine.
+MARROW_ALREADY_SPENT = {100: 0.513, 150: 0.672, 200: 0.842}
+SPINE_SHARE_OF_MARROW = (0.25, 0.375, 0.50)
+ONE_ORGANS_BUDGET = 1.0
+
+#: WHY THE NINE DAYS IS A BOUND ON THE EVIDENCE AND NOT ON THE DOG. Classified against this line's four
+#: categories. The canine time course assessed recovery AFTER DEFINED DAYS and nine was the longest
+#: arm; no marrow injury was found at nine, and nothing longer was tried. So it is WHERE THE REPORTS
+#: STOP -- the third category -- which gets a prior with its mass above the bound, never a reading at
+#: it. And the cohort is ONE healthy dog's progenitors in culture, so it supports no rate at all: a
+#: rule-of-three bound on n = 1 is vacuous and is not computed here.
+WHY_NINE_DAYS_STOPS = "WHERE THE REPORTS STOP"
+MARROW_COHORT_FOR_COMPLETE_DEPLETION = 1
+
+
+def both_closers_at_once() -> dict:
+    """The option nobody had scored: give the radiation AND run the starvation course sized to the
+    WHOLE burden. Then the site closes if either works and the verdict stops hanging on the borrowed
+    figure even though one of its closers still does. That is redundancy rather than a compromise -- if
+    the programme can afford it."""
+    rows = {}
+    for mg, spent in MARROW_ALREADY_SPENT.items():
+        for share in SPINE_SHARE_OF_MARROW:
+            with_field = spent + share
+            rows[f"{mg} mg/kg, spine holds {share:.3f} of active marrow"] = {
+                "marrow_spent_by_the_programme": round(with_field, 3),
+                "headroom_left": round(ONE_ORGANS_BUDGET - with_field, 3),
+                "inside_the_budget_before_the_starvation_course": with_field <= ONE_ORGANS_BUDGET,
+            }
+    at150 = rows["150 mg/kg, spine holds 0.250 of active marrow"]
+    return {
+        "readings": rows,
+        "what_the_starvation_course_adds_and_why_it_cannot_be_bounded": (
+            "NOTHING ANCHORS IT. Complete depletion, as against depletion to the limit of "
+            "quantification, has never been given to an animal in any species: the trials that report "
+            "no dose-limiting toxicity held the substrate AT that limit, and their harm was hepatic "
+            "rather than marrow. The only marrow datum for COMPLETE depletion is one healthy dog's "
+            "progenitors in culture recovering fully after nine days, which is a single subject and "
+            "supports no rate. This line's own rule then applies: no anchor in any species means the "
+            "drug class at its maximum tolerated dose, labelled a class assumption -- and any such "
+            f"charge exceeds the {at150['headroom_left']:.3f} of marrow left at 150 mg/kg with the "
+            "spinal field at its most favourable share."),
+        "so_both_does_not_fit_as_the_programme_stands": (
+            f"At the tablet dose the fluid row needs, the programme has already spent "
+            f"{at150['marrow_spent_by_the_programme']:.3f} of one organ's budget at the most "
+            f"favourable reading of how much active marrow the spine holds, and 1.047 to 1.172 at the "
+            f"other two. There is no room for a course whose marrow cost has no anchor. THE ANSWER IS "
+            f"NOT THAT IT IS UNAFFORDABLE, IT IS THAT IT IS UNPRICED, and those call for different "
+            f"work."),
+        "what_has_to_give_and_what_it_costs": {
+            "drop the spinal field": (
+                "Frees the whole 0.25 to 0.50 and leaves 0.328 of headroom at 150 mg/kg. COST: the "
+                "spine row loses the only field that addresses it, and in the stratum with deposits "
+                "visible it does not close on tablets alone. So this trades the CNS row the "
+                "starvation route was brought in for against the spine row -- the same trade as the "
+                "pause, one level up, and it should not be taken twice without noticing."),
+            "replace the marrow": (
+                "The graft was bought for exactly this: it lifts the dose limit rather than killing "
+                "anything, so it removes the marrow charge altogether and both closers fit. COST: a "
+                "once-paid treatment death of 0.427 for a dog with a brain mass against 0.203 "
+                "without, which is the largest single charge available on this line and is paid on "
+                "day zero whether or not either closer turns out to work."),
+            "run the starvation course and not the radiation": (
+                "Cheapest in marrow and it is NOT the both-closers option: it is the independent "
+                "closer alone, fitting in 0.406 of the space at the tested marrow bound, and it gives "
+                "up the five sites the fields carry. Recorded so it is not confused with redundancy."),
+        },
+        "the_nine_days_classified": {
+            "category": WHY_NINE_DAYS_STOPS,
+            "cohort": MARROW_COHORT_FOR_COMPLETE_DEPLETION,
+            "so": (
+                "It bounds the EVIDENCE, not the dog, exactly as the radiosensitivity's class prior "
+                "did in the other direction -- and the correction runs the opposite way here, because "
+                "mass above the bound is the favourable side. Reported both ways throughout: 0.406 at "
+                "the tested nine days, 0.886 under a prior carrying mass to 27. Neither is the answer "
+                "alone."),
+        },
+        "the_asymmetry_that_belongs_on_the_face_of_it": (
+            "THE KILLING RATES ARE LOWER BOUNDS, NOT ESTIMATES. They come from wells that failed to "
+            "recover, which witnesses at least four logs and says nothing about how many more. So "
+            "every share reported for this route can only move UP as the quantity is pinned down, "
+            "while the radiosensitivity -- derived between two bounds -- can move either way and has "
+            "already moved down. Those two unknowns are not symmetrical and should not be read as a "
+            "single band of uncertainty."),
+    }

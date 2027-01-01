@@ -456,3 +456,24 @@ def test_the_local_route_is_charged_whole_and_the_marrow_is_what_binds_it():
         "the line must state the choice rather than average it"
     )
     assert r["forward_with_its_requirement_named"]["stays_forward"] is True
+
+
+def test_both_closers_at_once_is_unpriced_rather_than_unaffordable():
+    """The redundant version is the one worth having, and it fails on a marrow charge with no anchor
+    in any species rather than on a computed shortfall. The two are different findings."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    r = cns.both_closers_at_once()
+    at150 = r["readings"]["150 mg/kg, spine holds 0.250 of active marrow"]
+    assert at150["inside_the_budget_before_the_starvation_course"], (
+        "the programme itself must fit before a further course is even asked about"
+    )
+    assert 0 < at150["headroom_left"] < 0.1, (
+        "the headroom is what decides this; if it widens, re-score whether both fit without the graft"
+    )
+    assert "UNPRICED" in r["so_both_does_not_fit_as_the_programme_stands"]
+    assert r["the_nine_days_classified"]["category"] == "WHERE THE REPORTS STOP"
+    assert r["the_nine_days_classified"]["cohort"] == 1, (
+        "a rule-of-three bound on one subject is vacuous and must not be computed"
+    )
+    assert "lower bounds" in r["the_asymmetry_that_belongs_on_the_face_of_it"].lower()
