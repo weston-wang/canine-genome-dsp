@@ -339,3 +339,47 @@ def test_the_margin_row_is_proved_on_this_lines_own_burdens_and_the_relayed_trad
     assert withdrawn.startswith("*** WITHDRAWN"), (
         "a withdrawn conclusion must be marked in the function that renders it"
     )
+
+
+def test_the_rim_is_not_reported_as_the_row():
+    """Brain tissue is two rows wearing one name. Reporting the rim's gain as the row's gain would be the
+    same error as reporting a corner as a region."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    o = thm.what_covers_the_outer_parenchyma()
+    assert "SOLE CLOSER FOR THE OUTER PARENCHYMA" in o["THE_STATEMENT_FOR_THE_FACE_OF_THE_REPORT"]
+    covers = o["what_covers_it"]
+    assert all(k in covers for k in ("the field", "the ported cell", "the senolytic"))
+    for name, text in covers.items():
+        if name == "the field":
+            continue
+        assert text.startswith(("NOTHING", "DOES NOT", "ONLY IN A CORNER", "EXCLUDED")), name
+
+
+def test_the_marrow_is_scored_by_swept_volume_with_its_flattering_assumptions_stated():
+    """A cell is not a molecule, and the correction is large enough that the flattering assumptions must
+    be named rather than folded in."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    m = thm.the_marrow_by_swept_volume(draws=4000)
+    assert m["the_homing_fraction_that_suffices"] < m["against_the_fraction_an_infusion_achieves"], (
+        "the whole point of the swept-volume correction is that the requirement drops below what a plain "
+        "infusion already achieves"
+    )
+    assert m["share_of_the_joint_prior_that_closes"] > 0.5
+    flattering = m["three_ways_this_arithmetic_flatters_itself_and_they_are_stated_not_netted"]
+    assert "not sufficient" in flattering and "overstates" in flattering and "CEILING" in flattering
+    assert "DIFFERENT CLAIMS" in m["what_intraosseous_placement_is_for"]
+
+
+def test_the_store_carries_the_two_rows_that_were_open():
+    """The store guard, run again because three figures changed tonight."""
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    stored = cp.live_claims()
+    assert stored["the_marrow_closes_in"] == thm.the_marrow_by_swept_volume(
+        draws=2000)["share_of_the_joint_prior_that_closes"]
+    block = cp.render()
+    assert str(stored["the_marrow_closes_in"]) in block
+    assert "SOLE CLOSER FOR THE OUTER PARENCHYMA" in block

@@ -1124,3 +1124,109 @@ def the_margin_row_in_proof_form(draws: int = 8000) -> dict:
             "honest end point and it is named rather than sampled away."),
         "kept_out_of_the_in_hand_count": True,
     }
+
+
+# --------------------------------------------- the outer parenchyma, and the marrow by swept volume
+
+def what_covers_the_outer_parenchyma() -> dict:
+    """The rim is not the row. This is the part of brain tissue outside the migration shell."""
+    rows = the_radiation_rows_as_theorems()
+    return {
+        "what_it_is": (
+            "The parenchyma beyond the millimetre or so a cell crawls from a fluid surface -- tumour that "
+            "infiltrated past the rim before the operation."),
+        "what_covers_it": {
+            "the field": rows["brain tissue (lesion bed field)"]["the_inequality"],
+            "the tablets": (
+                "NOTHING AT THE ADOPTED DOSE. Brain tissue carries no tablet term in the field "
+                "arithmetic, so there is nothing here to lose or to count."),
+            "the ported cell": (
+                "DOES NOT REACH IT, by the distance argument that earns it the rim: outside the shell is "
+                "defined as where the cell does not arrive."),
+            "the senolytic": (
+                "DOES NOT REACH IT, by the ceiling that needs no measurement -- free drug in brain cannot "
+                "exceed free drug in blood and this molecule is pumped out."),
+            "the brain-targeted carrier": (
+                "ONLY IN A CORNER, 1.0 to 6.9 per cent of its joint prior, and the demonstration behind it "
+                "was in a compartment whose barrier the tumour had already broken."),
+            "the starvation course": (
+                "EXCLUDED BY MECHANISM, whatever the route: an agent that subtracts a diffusible substrate "
+                "cannot lower an interstitial floor."),
+        },
+        "THE_STATEMENT_FOR_THE_FACE_OF_THE_REPORT": (
+            "THE FIELD IS THE SOLE CLOSER FOR THE OUTER PARENCHYMA AND HAS A PARTNER ONLY AT THE RIM. "
+            "Brain tissue is therefore two rows wearing one name: an inner rim with two closers that fail "
+            "for unrelated reasons, and an outer parenchyma with one. Reporting the rim's gain as the "
+            "row's gain would be the same error as reporting a corner as a region."),
+    }
+
+
+#: THE ARRIVAL ARITHMETIC THAT ACTUALLY APPLIES TO A CELL, inherited as machinery from another line and
+#: re-derived here on this line's quantities. A cell crawls for the whole persistence window, so what
+#: decides encounter is THE VOLUME IT SWEEPS, not the volume the deposit occupies.
+CRAWLING_SPEED_PRIOR_UM_PER_MIN = (0.5, 7.7)   # ceiling from an inflamed brain, six cells tracked
+DETECTION_RADIUS_UM = 10.0                      # contact range of one effector, about one cell radius
+MARROW_VOLUME_ML_PER_KG = 20.0                  # marrow as about 2 per cent of body mass
+#: Fraction of an infused or placed dose that ends up in marrow. Infusion is the poor end; direct
+#: intraosseous placement and a homing receptor are the two things that move it.
+MARROW_HOMING_FRACTION_PRIOR = (0.03, 0.50)
+
+
+def the_marrow_by_swept_volume(draws: int = 8000) -> dict:
+    """The marrow's closer scored on the arithmetic that fits a cell rather than a molecule."""
+    import math
+    import random
+
+    rng = random.Random(55555)
+    from . import escape_by_escape as ebe
+
+    delivered = CELLS_INFUSED_PER_KG * PATIENT_WEIGHT_KG
+    marrow_mm3 = MARROW_VOLUME_ML_PER_KG * PATIENT_WEIGHT_KG * 1000.0
+    hits, swept_each = 0, []
+    for _ in range(draws):
+        speed_mm_min = rng.uniform(*CRAWLING_SPEED_PRIOR_UM_PER_MIN) / 1000.0
+        days = rng.uniform(14.0, ebe.WINDOW_DAYS)
+        path_mm = speed_mm_min * days * 24 * 60
+        swept = path_mm * math.pi * (DETECTION_RADIUS_UM / 1000.0) ** 2
+        swept_each.append(swept)
+        homing = math.exp(rng.uniform(*(math.log(x) for x in MARROW_HOMING_FRACTION_PRIOR)))
+        hits += delivered * homing * swept >= marrow_mm3
+    swept_each.sort()
+    median_swept = swept_each[len(swept_each) // 2]
+    cells_needed = marrow_mm3 / median_swept
+    return {
+        "why_the_old_arithmetic_was_the_wrong_shape": (
+            "An effector-to-target ratio asks what fraction of the compartment the deposit occupies at one "
+            "instant. That is right for a MOLECULE, which must be where the cell is when it acts. A cell "
+            "MOVES, so over a persistence window it sweeps a tube of tissue and meets whatever is in it."),
+        "the_inequality": (
+            f"the marrow closes iff delivered x homing fraction x swept volume per cell >= the marrow "
+            f"volume, i.e. {delivered:,.0f} x f x s >= {marrow_mm3:,.0f} mm3"),
+        "swept_volume_per_cell_mm3_median": round(median_swept, 4),
+        "cells_needed_to_sweep_the_compartment_once": f"{cells_needed:,.0f}",
+        "the_homing_fraction_that_suffices": round(cells_needed / delivered, 4),
+        "against_the_fraction_an_infusion_achieves": MARROW_HOMING_FRACTION_PRIOR[0],
+        "share_of_the_joint_prior_that_closes": round(hits / draws, 3),
+        "what_intraosseous_placement_is_for": (
+            "It is the once-paid analogue of the ventricular port, and it raises the fraction at ONE bone. "
+            "It does not by itself cover a compartment distributed through every bone, because cells "
+            "placed in open marrow sinusoids egress into blood and redistribute. SO PLACEMENT AND HOMING "
+            "ARE DIFFERENT CLAIMS: placement buys the first bone, a homing receptor buys the compartment."),
+        "harm_where_it_actually_lands": (
+            "On-target against normal scavenger cells, which live in spleen, liver and lung rather than in "
+            "marrow -- so the marrow budget, which every other part of this programme spends, is the one "
+            "budget this agent does not touch. The placement itself is charged as a procedure, once."),
+        "three_ways_this_arithmetic_flatters_itself_and_they_are_stated_not_netted": (
+            "It counts coverage of the compartment ONCE, which is necessary and not sufficient -- the "
+            "effector must also kill on contact. It treats swept tubes as non-overlapping, which "
+            "overstates coverage at high cell numbers. And the crawling speed is a CEILING measured in "
+            "inflamed brain in six cells and transferred to marrow, a different tissue. The prior's floor "
+            "is set an order of magnitude below that ceiling for exactly this reason, and the three are "
+            "named rather than folded into a single fudge."),
+        "the_failure_corner_named_with_its_computation": (
+            f"Where the crawling speed sits at the bottom of its prior AND the window is short AND homing "
+            f"is at the infusion end, the swept volume per cell falls far enough that even the whole dose "
+            f"does not cover the compartment. That corner is where a cell product behaves like a molecule, "
+            f"and it is the honest end point for this row."),
+        "kept_out_of_the_in_hand_count": True,
+    }

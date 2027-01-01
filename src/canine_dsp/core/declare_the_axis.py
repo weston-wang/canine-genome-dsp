@@ -76,7 +76,10 @@ AXES: dict[str, Axis] = {
 
 #: Every swept share this line publishes, and the axis it is a share of. A share absent from here is
 #: undeclared and the guard fails on it.
-DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_margin_row_in_proof_form": "POTENCY_AND_EXPOSURE",
+DECLARED: dict[str, str] = {    "current_position._the_two_rows_that_were_open": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.what_covers_the_outer_parenchyma": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.the_marrow_by_swept_volume": "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.the_margin_row_in_proof_form": "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_ported_cell_for_the_margin": "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_wrong_state_finding_retracted": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.the_fluid_delivered_cell_scored": "POTENCY_AND_EXPOSURE",
