@@ -106,3 +106,46 @@ def test_each_refused_option_records_which_part_carries_the_refusal():
     # and the two that are mechanisms must say so rather than offer a part
     assert "MECHANISM" in a.WHAT_CARRIES_EACH_REFUSAL["the oral senolytic in the fluid"]
     assert "MECHANISM" in a.WHAT_CARRIES_EACH_REFUSAL["nesting the radiation fields"]
+
+
+# ------------------------------------------------- the three CNS rows, stress-tested separately
+
+def test_each_cns_row_is_scored_on_its_own_and_at_every_window():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    s = cst.the_joint_space()
+    assert set(s["readings"]) == {"window x0.5", "window x1", "window x2"}
+    for reading in s["readings"].values():
+        # five rows, because the fluid and the spine each split by an OBSERVABLE stratum
+        assert len(reading) == 5
+        for row in reading.values():
+            assert 0.0 <= row["share_of_the_joint_space_that_reaches_zero"] <= 1.0
+    # and the window moves every row in the same direction, which is what makes it a window
+    half = s["readings"]["window x0.5"]
+    double = s["readings"]["window x2"]
+    for k in half:
+        assert (double[k]["share_of_the_joint_space_that_reaches_zero"]
+                > half[k]["share_of_the_joint_space_that_reaches_zero"])
+
+
+def test_the_weakest_cns_row_is_named_with_what_moves_it_and_has_no_second_closer():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    w = cst.the_weakest_link()
+    assert w["the_weakest_row"].startswith("fluid inside the skull, deposits visible")
+    # it is the weakest BECAUSE it is a single draw from one class prior
+    assert w["what_moves_it_most"].startswith("alpha")
+    # and the record says so rather than leaving the gap implied
+    assert w["is_there_a_second_independent_closer"]["fluid inside the skull"].startswith("NO")
+
+
+def test_the_dose_lever_inverts_once_the_budget_is_joined():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    j = cst.the_dose_lever_joined_to_the_budget()
+    rows = j["readings"]
+    # the row alone rises with dose and the joint does not: assert both halves
+    assert (rows["200 mg/kg"]["share_of_the_joint_space_the_weakest_row_reaches_zero_in"]
+            > rows["100 mg/kg"]["share_of_the_joint_space_the_weakest_row_reaches_zero_in"])
+    assert rows["200 mg/kg"]["joint"] < rows["100 mg/kg"]["joint"]
+    assert j["the_joint_optimum"] == "150 mg/kg"

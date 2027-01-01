@@ -7500,3 +7500,57 @@ factors. So the prior is U(0, 0.03): the zero end earned by that work, the upper
 zero-of-24 posterior because the field reports have no denominator and this programme doses for 278
 days against the 60 the safety work covers. **No row moves** — the charge goes from 0.274 to 0.267.
 The category error was real and its consequence was nil, which is worth saying in those words.
+
+## 2027-01-01 — THE THREE CNS ROWS STRESS-TESTED SEPARATELY, AND A CORRECTION TO THE FRACTIONATION GAIN
+
+**First the correction, because it is to work published on this page an hour earlier.** The
+fractionation table applied the whole-brain 30 Gy ceiling to the lesion bed as well. The bed is a
+small volume whose limit is the 11.5 cm³ dose-volume constraint instead, and the course of record
+delivers it 40 Gy in 4 Gy fractions — 120 Gy₂ in late units, anchored in 110 dogs. Scored against its
+own ceiling the programme of record is **0.537, not 0.397**, and the gain from finer fractionation is
+**+0.033, not +0.073**. The direction is unchanged in both readings and both are now reported; the
+larger figure was the wrong one. A second bug was found in the same place: the bed ceiling was held at
+its central-ratio value while the late α/β was swept, which made the advantage vanish at the top of the
+range for an arithmetic reason rather than a biological one. Recomputing the ceiling at each ratio, the
+gain is **+0.053 / +0.033 / +0.021** at α/β 1 / 2 / 3 — it holds at both ends.
+
+**The episode charge is carried and not inherited.** Each row recomputes treatment death from its own
+count: 16 episodes at 4 Gy, 22 at 3 Gy, 28 at 2.5 Gy and 36 at 2 Gy, against 0.274, 0.296, 0.317 and
+0.343. The adopted plan carries twelve more anaesthetic episodes than the course of record and still
+wins. One episode per fraction is the ledger's rule and the alternative was searched in English,
+Japanese, Chinese and Korean; none exists. The objective is nearly flat between 2 and 3 Gy (0.572,
+0.570, 0.564), so by this line's own flatness rule the selection inside that band is arbitrary and is
+made on the two things that are not flat: 2.5 Gy has a 56-dog canine brain anchor and costs eight
+fewer episodes than 2 Gy.
+
+**Now the three rows, each on its own, over the whole joint space** (`core/the_cns_stress_test.py`).
+Swept: radiosensitivity 0.15–0.60/Gy (class transfer), late α/β 1–3 (class transfer), the cells-lost
+fraction 0.58–1.0, the residual after the operation over two decades, the fluid burden by stratum, the
+spine's share of active marrow 0.25–0.50 (human transfer), and the dosing window at half, at and
+double 278 days. Share of the joint space reaching zero, at the documented window and 150 mg/kg:
+
+| row | ×0.5 window | ×1 | ×2 |
+|---|---|---|---|
+| brain tissue | 0.716 | **0.905** | 0.906+ |
+| fluid inside the skull, nothing visible | 0.809 | **0.879** | 0.945 |
+| **fluid inside the skull, deposits visible** | 0.492 | **0.606** | 0.783 |
+| spine, nothing visible | 0.905 | **0.925** | 0.952 |
+| spine, deposits visible | 0.728 | **0.792** | 0.874 |
+
+**The single weakest link is the fluid inside the skull with deposits visible on imaging, at 0.606.**
+It is weakest for a structural reason, not a numerical one: radiosensitivity moves it by **0.93**
+between the bottom and top third of its prior, so the row is effectively one draw from one class
+prior. **No second independent closer exists for it.** All four candidates searched are still outside:
+an intrathecal injectable has a canine route and no kill figure in these cells in any language; dasatinib
+has a potency in two canine lines of this tumour and a viability-only readout; a ventricular access
+device was scored and serves a row that is already closed rather than the one that needs it; and no
+cell product is evidenced to persist in dog cerebrospinal fluid.
+
+**And the dose lever inverts once the budget is joined to it, which is the result to carry.** Read
+alone the lever looks decisive — the weakest row goes 0.412 → 0.606 → 0.808 from 100 to 200 mg/kg. The
+share of the space in which the dog survives the course goes 0.92 → 0.648 → 0.23 over the same segment.
+The joint reads **0.379, 0.393, 0.186**, so 150 mg/kg is the optimum and 200 mg/kg is the worst of the
+three. Reporting the row's 0.81 at 200 mg/kg without the budget beside it would have been the same
+error as reporting 0.724 against a poor comparator. The joint is itself nearly flat between 100 and
+150, and what is not flat there is evidence class: 100 and 200 mg/kg are the two **measured** canine
+doses and 150 is an interpolation.

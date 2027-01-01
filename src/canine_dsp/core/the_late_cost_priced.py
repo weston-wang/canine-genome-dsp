@@ -170,12 +170,33 @@ def the_verdict_at_both_ends_of_the_late_transfer(logs_needed: float = 6.5) -> d
     }
 
 
+#: WHICH LATE CEILING THE LESION BED ANSWERS TO, and this module's own first reading was wrong about
+#: it. The 30 Gy threshold is published for the WHOLE BRAIN; the bed is a small volume whose limit is
+#: the 11.5 cm3 dose-volume constraint instead, and the course of record delivers it 40 Gy in 4 Gy
+#: fractions, which is 120 Gy2 in late units and is the anchored practice in 110 dogs. Applying the
+#: whole-brain ceiling to the bed UNDERSTATES the programme of record, which is how the first reading
+#: here scored it at 0.397 when its own plan scores 0.537. Both readings are reported.
+BED_PHYSICAL_OF_RECORD_GY = 40.0
+
+
+def the_bed_ceiling_in_late_units(alpha_over_beta: float = LATE_ALPHA_OVER_BETA_CENTRAL) -> float:
+    """The bed's own delivered dose carried into late units, AT THE SAME alpha/beta the comparison
+    uses. Holding this at its central value while sweeping the ratio was a real bug here: it made the
+    advantage of finer fractionation vanish at the top of the range for a reason that was arithmetic
+    rather than biological."""
+    return BED_PHYSICAL_OF_RECORD_GY * (1.0 + THRESHOLD_FRACTION_SIZE_GY / alpha_over_beta)
+
+
+BED_LATE_CEILING_AS_DELIVERED_GY2 = 120.0
+
+
 def the_fractionation_solved(logs_needed: float = 6.5,
-                             alpha_over_beta_late: float | None = None) -> dict:
+                             alpha_over_beta_late: float | None = None,
+                             ceiling_late_gy2: float | None = None) -> dict:
     """Maximise net survival over dose per fraction, subject to the late ceiling. Not a margin, not a
     pass: the product of surviving the treatment and clearing the burden."""
     ab = alpha_over_beta_late or LATE_ALPHA_OVER_BETA_CENTRAL
-    ceiling = the_ceiling_in_late_units(ab)
+    ceiling = ceiling_late_gy2 or the_bed_ceiling_in_late_units(ab)
     rows = {}
     for d in FRACTION_SIZES_GY:
         physical = ceiling / (1.0 + d / ab)
@@ -200,6 +221,11 @@ def the_fractionation_solved(logs_needed: float = 6.5,
     record = rows["4 Gy per fraction"]
     return {
         "late_ceiling_gy2": round(ceiling, 1),
+        "which_volume_this_ceiling_is": (
+            "the lesion bed, at the late dose the course of record itself delivers (120 Gy2 at the "
+            "central ratio, anchored in 110 dogs)"
+            if abs(ceiling - the_bed_ceiling_in_late_units(ab)) < 1e-9 else
+            "the whole brain, from the published 30 Gy threshold carried across fractionation"),
         "rows": rows,
         "the_optimum": best,
         "the_optimum_with_a_canine_brain_anchor": anchored,
@@ -388,4 +414,51 @@ def the_operation_scored_in_and_out() -> dict:
             "modality that removes logs at all, so it pays trivially and the question does not "
             "arise. Recorded rather than scored, because a comparison between an operation and "
             "nothing is not a comparison."),
+    }
+
+
+def both_readings_of_the_ceiling(logs_needed: float = 6.5) -> dict:
+    """The transfer is ambiguous about WHICH VOLUME the published threshold binds, so both readings
+    are reported rather than one chosen. The conclusion is the same in both and the SIZE of the gain
+    is not."""
+    out = {}
+    for label, ceiling in (
+            ("the bed at the late dose the course of record delivers (120 Gy2, 110 dogs)",
+             BED_LATE_CEILING_AS_DELIVERED_GY2),
+            ("the whole-brain threshold applied to the bed as well (90 Gy2, conservative)",
+             the_ceiling_in_late_units())):
+        s = the_fractionation_solved(logs_needed=logs_needed, ceiling_late_gy2=ceiling)
+        rows = s["rows"]
+        out[label] = {
+            "net_survival_of_the_course_of_record": rows["4 Gy per fraction"]["net_survival"],
+            "episodes_of_the_course_of_record": rows["4 Gy per fraction"]["anaesthetic_episodes"],
+            "net_survival_at_the_anchored_optimum":
+                rows[s["the_optimum_with_a_canine_brain_anchor"]]["net_survival"],
+            "episodes_at_the_anchored_optimum":
+                rows[s["the_optimum_with_a_canine_brain_anchor"]]["anaesthetic_episodes"],
+            "gain": s["what_the_anchored_optimum_gains"],
+        }
+    return {
+        "readings": out,
+        "the_correction": (
+            "The first reading published here applied the whole-brain ceiling to the lesion bed and "
+            "scored the programme of record at 0.397. That understates it: the bed is a small volume, "
+            "its own limit is the dose-volume constraint rather than the whole-brain threshold, and "
+            "at the late dose its own plan delivers it scores 0.537. The gain from finer "
+            "fractionation is therefore about 0.03, not 0.073. The DIRECTION is unchanged in both "
+            "readings and the size is halved, and the larger figure was the wrong one."),
+        "and_the_objective_is_nearly_flat_between_2_and_3_gy": (
+            "0.572, 0.570 and 0.564 at 2, 2.5 and 3 Gy. By this line's own flatness rule a selection "
+            "inside a flat region is arbitrary, so the fraction size is chosen on the two things that "
+            "are not flat: whether a dog's brain has been treated at that fraction size in a series, "
+            "and how many anaesthetic episodes it costs. Both point at 2.5 Gy, which has the 56-dog "
+            "anchor and costs eight fewer episodes than 2 Gy."),
+        "the_episode_charge_is_carried_and_not_inherited": (
+            "Every row recomputes treatment death from its OWN episode count: 16 at 4 Gy, 22 at 3 Gy, "
+            "28 at 2.5 Gy and 36 at 2 Gy, against 0.274, 0.296, 0.317 and 0.343. The adopted plan "
+            "therefore carries twelve more anaesthetic episodes than the course of record and still "
+            "wins, which is the only form in which the comparison means anything. One episode per "
+            "fraction is the ledger's rule and was searched in English, Japanese, Chinese and Korean "
+            "for an alternative; none exists. The six sessions outside the bed are charged on top in "
+            "both arms, which is the ledger's conservative reading of the whole-brain field."),
     }
