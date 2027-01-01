@@ -3438,3 +3438,42 @@ protocol demonstrated in the target species with a named, quantified obstacle, r
 would carry the reactivity without the conditioning and so would be charged on SKIN and IMMUNE only; and off-the-shelf
 allogeneic products, which this line has already shown are attacked by the recipient's own NK cells precisely because they
 are mismatched (M.89, PMID 39856752) -- so the reactivity is real in both directions and the open question is how to aim it.
+
+## M.99 - the same two-phase question on the other three rows: the T-cell body row CLOSES, both brain rows do not
+
+M.95 closed the B-cell body row by charging the marrow once for the conditioning and once for the rest of the course instead
+of adding the two together. That is a question about the charge, not about the B lineage, so it is owed on every row.
+
+**Result, at the clearing rate each row needs, with the graft pinned and the LP solving the rest:**
+
+| row | clears at | share of prior | last lineage to zero | budget | whole-course mortality |
+|---|---|---|---|---|---|
+| **T body, as reported** | 0.16/day | 0.783 | day 259 | ok | 0.0101 |
+| **T body + graft** | **0.11/day** | **1.000** | **day 186** | **ok** | **0.0101** |
+| B brain, as reported | 0.30/day | 0.009 | day 75 | **OVER** | 0.0641 |
+| B brain + graft | 0.21/day | 0.348 | day 83 | **OVER** | 0.0641 |
+| T brain, as reported | 0.23/day | 0.213 | day 207 | **OVER** | 0.0641 |
+| T brain + graft | 0.22/day | 0.276 | day 212 | **OVER** | 0.0641 |
+
+**THE T-CELL BODY ROW CLOSES, and it is the second row to do so.** Verified in full rather than from the requirement
+alone: **22 of 22 lineages cleared, every one inside its own agent's documented dosing window, the last reaching zero on
+day 186.1, at 0.11/day which the whole transfer prior supports (share 1.000)**, whole-course treatment mortality
+**0.0101**. Two-phase: phase 1 MARROW 0.600, phase 2 MARROW 0.999. **Single-phase would report MARROW 1.592 and refuse
+it** -- so as on the B row, the charge is what decided this, not the pharmacology, and the refusal was an artefact of
+adding a conditioning dose to a whole maintenance course as though the same marrow took both.
+
+**Antigen robustness on the T lineage, which reads CD5 and CD7.** Losing **either** antigen alone changes nothing at all:
+22 of 22, day 186.1, identical. Losing **both** fails: 18 of 22 and no clearing. So this row has the same shape as the
+B row after M.95 -- single-antigen redundancy, and a both-lost hole. The hole is the same one, and it is one hole across
+two rows rather than two, which is worth knowing: a single target-free agent reaching the bulk would close it on both.
+
+**BOTH BRAIN ROWS REMAIN OVER BUDGET, and the graft does not rescue them.** It helps the requirement (B brain 0.30 ->
+0.21, share 0.009 -> 0.348; T brain 0.23 -> 0.22) but not the affordability, and their mortality stays at 0.0641 against
+the body rows' 0.0101 -- these are the rows carrying the thiotepa-containing variants. So the brain is now the line's
+binding site on BOTH lineages, and it is binding on **harm, not on potency**: the requirements are within reach of the
+prior and the budget is not. That is a delivery problem, which is the axis this project's instructions name for exactly
+this case, and it is the next search.
+
+**Count, in hand, after this section: the B-cell body row and the T-cell body row close; both brain rows are open on the
+toxicity budget; the no-donor stratum is open on both body rows and has no in-hand closer (M.98).** Nothing on the
+forward track moves those.
