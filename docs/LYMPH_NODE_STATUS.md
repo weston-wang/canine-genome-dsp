@@ -3163,3 +3163,41 @@ apart. Finding the affordable subset is the next computation, and it is the one 
   and no affordable combination demonstrated yet.
 - **the B-cell row's verdict is the one that survives target loss**, since that is the hole the cells were brought in for, so
   the figure to quote is **70%**, not 88%.
+
+## M.93 - CORRECTION TO M.92: at doses that can actually be given, the non-homing set closes almost nothing
+
+M.92 reported that 18 antigen-free, non-cellular agents clear 22 of 23 escape lineages, and flagged separately that the set
+was tenfold over the marrow budget at full dose. Re-solving the doses against the budget rather than taking them at full dose
+shows the flag was not a footnote: **it removes the result.**
+
+`chance_constrained` over those 18 agents, doses solved against every organ budget at the 90% reading:
+
+| | full dose (M.92) | doses that can be given |
+|---|---|---|
+| agents actually given | 18 | **3** -- the rest are priced out |
+| what they are | all | half-body irradiation 1.000, craniospinal radiotherapy 0.957, total body irradiation 0.138 |
+| worst-route margin | - | **-0.081/day** |
+| lineages cleared | **22 of 23** | **11 of 23** |
+| inside every window | no | no |
+
+**And the bound is objective-independent, which is why this is decisive.** The LP maximises the worst route's margin, so if
+its optimum is **negative** then no dose vector over that agent set beats the tumour's growth on the worst route -- not at any
+allocation. So the statement is not "the margin objective did not find it": **no affordable combination of those 18 agents
+even HOLDS the disease, let alone clears it.** The only agents the budget can afford are three overlapping radiation fields,
+which are division-gated and leave every resistance lineage in the ledger untouched.
+
+**So M.92's per-site verdict is withdrawn.** "Reachable, and not deep enough on exactly one lineage" was a full-dose
+statement and does not survive the budget. The corrected verdict for the deep nodes, spleen and marrow under antigen loss is
+**OPEN, with toxicity as the binding reason rather than coverage** -- the agents that could cover those escapes exist and do
+reach those compartments, and they cannot be given together at doses that work. That is a different problem from the one M.92
+described and it calls for a different search: not more depth in one cell state, but **either a non-homing agent with a far
+better kill-per-organ-load ratio, or a delivery route that buys the same kill at lower systemic load.**
+
+**What survives M.92 unchanged**, because it did not depend on the full-dose run: the lung-trapping figure bounds infused
+cells and not molecules; and the convergence of four independent routes on E5, the quiescent efflux-high progenitor, which is
+still the single lineage that the *reported* programme cannot clear. The E5 work is still the right next step -- it is simply
+no longer true that everything else at those sites is already closed.
+
+**Note on the objective.** This used the margin objective knowingly, because a negative maximum is a valid bound for any
+objective; the repaired clearing objective (M.88) cannot improve on a set whose best achievable margin is below the growth
+rate, since an agent that never out-paces growth never reaches zero either.
