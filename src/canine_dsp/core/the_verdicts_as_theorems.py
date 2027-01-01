@@ -4416,3 +4416,279 @@ def the_interstitial_floor_re_derived_with_the_barrier_as_a_variable() -> dict:
             "MEASURABLE PROXY. 'Is the deposit behind an intact barrier' returns nothing for weeks; "
             "'does this tumour enhance' returns a complete census in one paper."),
     }
+
+
+# -------------------------------- the barrier state as one source, read by every row that needs reach
+
+#: THE SINGLE SOURCE for the reach term. The branch held a sealed-barrier prior in core and a census of
+#: the leak outside it; this is the repair. Nothing else may write a reach prior, and a row that needs
+#: reach must name which state it read.
+#: *** AND THE VOCABULARY WAS ALREADY HERE TOO, WHICH MAKES THIS THE SHARPEST FORM OF THE DEFECT.
+#: core.evidence.BarrierState exists, and its own docstring says it was introduced because a canine
+#: glioma tissue:serum ratio "was very nearly used as evidence of access across an INTACT barrier"
+#: when the paper's conclusion was an ALTERED barrier -- "nothing in a bare float distinguishes
+#: them". UNBOUND_BRAIN_TO_PLASMA_PRIOR WAS A BARE FLOAT TUPLE. The enum was built for this exact
+#: mistake and the prior that made it was not tagged with it. One vocabulary, not two. ***
+def _reach_priors_by_barrier_state() -> dict:
+    from .evidence import BarrierState
+    return {
+        BarrierState.INTACT: UNBOUND_BRAIN_TO_PLASMA_PRIOR,
+        BarrierState.DISRUPTED: ENHANCING_LESION_TO_PLASMA_PRIOR,
+    }
+
+
+#: String aliases kept only so a caller can say which state it means in prose; they resolve through
+#: the enum and nothing stores a prior against them.
+BARRIER_STATE_ALIASES = {"sealed": "INTACT", "intact": "INTACT",
+                         "leaking": "DISRUPTED", "enhancing": "DISRUPTED", "disrupted": "DISRUPTED"}
+
+
+def reach_prior_for_the_barrier_state(state) -> tuple:
+    """THE SINGLE SOURCE for any brain reach term, keyed by core.evidence.BarrierState.
+
+    A lookup keyed by a name that matches no entry must RAISE rather than fall through: one wrong
+    string would reach every brain row that reads it while every guard compares a module to itself.
+    UNKNOWN and NOT_APPLICABLE raise too, deliberately -- an untagged reach prior is the defect this
+    function exists to stop, so there is no value of `state` that means "do not say".
+    """
+    from .evidence import BarrierState
+    if isinstance(state, str):
+        alias = BARRIER_STATE_ALIASES.get(state.lower())
+        if alias is None:
+            raise KeyError(
+                f"unknown barrier state {state!r}; say one of {sorted(BARRIER_STATE_ALIASES)} or "
+                "pass a core.evidence.BarrierState")
+        state = BarrierState[alias]
+    priors = _reach_priors_by_barrier_state()
+    if state not in priors:
+        raise KeyError(
+            f"no reach prior is stored for {state}; an untagged or unknown barrier state is exactly "
+            "what this lookup exists to refuse")
+    return priors[state]
+
+
+#: Each brain row, and whether its closer of record needs a drug to ARRIVE at all. The radiation rows
+#: do not: the field is delivered by the beam, so no reach prior enters them in any form.
+BRAIN_ROWS_AND_WHETHER_THEIR_CLOSER_NEEDS_DELIVERY = {
+    "brain tissue (field of record)": False,
+    "spine (field of record)": False,
+    "clear fluid, bottom of its burden range (field)": False,
+    "clear fluid, top of its burden range (field)": False,
+    "fluid with deposits visible (field)": False,
+    "brain tissue, forward half (arrest then senolytic)": True,
+    "clear fluid, forward half (the ported enzyme)": True,
+    "brain tissue, the subtracting class at interstitium": True,
+}
+
+
+def the_brain_rows_re_scored_against_the_barrier_state() -> dict:
+    """The repair the third instance of this defect called for, and it is narrower than it sounds.
+
+    Every brain row is re-scored at BOTH states at once. The result that matters is negative and has
+    to lead: the state decides NO row the field carries, and every closure of record on this line is
+    field-carried, so NOT ONE REPORTED VERDICT MOVES.
+    """
+    need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    rows = {}
+    for row, needs_delivery in BRAIN_ROWS_AND_WHETHER_THEIR_CLOSER_NEEDS_DELIVERY.items():
+        if not needs_delivery:
+            rows[row] = {
+                "needs_a_drug_to_arrive": False,
+                "verdict_sealed": "unchanged", "verdict_leaking": "unchanged",
+                "does_the_state_decide_it": False,
+                "why": "The beam delivers the dose. No reach prior enters this row in any form.",
+            }
+            continue
+        sealed = reach_prior_for_the_barrier_state("sealed")
+        leaking = reach_prior_for_the_barrier_state("leaking")
+        rows[row] = {
+            "needs_a_drug_to_arrive": True,
+            "verdict_sealed": "OPEN over the whole prior" if sealed[1] < need else "closes in part",
+            "verdict_leaking": "closes in part" if leaking[1] >= need else "OPEN over the whole prior",
+            "does_the_state_decide_it": (sealed[1] < need) != (leaking[1] < need),
+            "why": (
+                f"closes iff the realised fraction reaches {need:.2f}; the ceiling is "
+                f"{sealed[1]} sealed and {leaking[1]} leaking"),
+        }
+    decided = [r for r, v in rows.items() if v["does_the_state_decide_it"]]
+    return {
+        "*** THE RESULT THAT HAS TO LEAD, AND IT IS NEGATIVE ***": (
+            "THE BARRIER STATE DECIDES NO ROW THE FIELD CARRIES, AND EVERY CLOSURE OF RECORD ON THIS "
+            "LINE IS FIELD-CARRIED. The beam delivers its own dose, so no reach prior enters a "
+            "radiation row in any form. NOT ONE REPORTED VERDICT MOVES ON THIS REPAIR. Saying that "
+            "first is the point: a defect reaching every brain verdict at once is what it looked "
+            "like, and what it actually reaches is the FORWARD HALF ONLY."),
+        "the_rows": rows,
+        "the_rows_the_state_decides": decided,
+        "the_rows_it_does_not": [r for r in rows if r not in decided],
+        "WHAT_THE_REPAIR_IS": (
+            "One source for the reach term, REACH_PRIOR_BY_BARRIER_STATE, read through a lookup that "
+            "RAISES on an unknown state. Before this, core held a sealed prior and the branch held a "
+            "census of the leak in seven other files, which is the two-layer defect in its third "
+            "instance here, after radiation's stale gating flag and the orphaned clear-then-hold "
+            "design. A FIGURE WITH TWO HOMES IS THE DEFECT; ONE HOME IS THE REPAIR. And the home "
+            "already existed: core.evidence.BarrierState was built for precisely this mistake, by "
+            "this line, and the prior that made it was never tagged with it."),
+        "WHAT_IT_DOES_NOT_LICENSE": (
+            "Reading the leaking state as the default. The census was taken AT PRESENTATION in dying "
+            "dogs and bounds presentation, not a post-course residual, so both states are carried and "
+            "every forward row is reported at both. A row is never reported at one state alone."),
+    }
+
+
+def the_aiding_agent_catalogue_read_by_the_computation() -> dict:
+    """The catalogue was scored and then left where no verdict could see it. This imports it.
+
+    Each option is scored HERE against this row's requirement rather than against the requirement the
+    delivery module was written for, because a figure settled for one row does not transfer to
+    another even on its own branch.
+    """
+    from .. import delivery_answer as da
+    need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    sealed_top = reach_prior_for_the_barrier_state("sealed")[1]
+    scored = {}
+    for option in da.OPTIONS:
+        serves_parenchyma = option.mechanism is not da.Mechanism.ROUTE
+        if option.multiplier is None:
+            gain = None
+            verdict = "sets an access outright rather than multiplying one; not an aiding agent"
+        elif not serves_parenchyma:
+            gain = option.multiplier * option.duty
+            verdict = (
+                f"effective gain {gain:.3g}x, BUT IT DELIVERS INTO A FLUID COMPARTMENT AND IS SCORED "
+                "AGAINST THE FLUID ROW, NOT THIS ONE. This line's own mirror result is that a route "
+                "acting in fluid cannot lower an interstitial floor, so crediting it here would be "
+                "the requirement of one row applied to another -- the defect this function was "
+                "written to repair, one level down.")
+        else:
+            gain = option.multiplier * option.duty
+            reached = min(sealed_top * gain, 1.0)
+            verdict = (
+                f"effective gain {gain:.3g}x on duty {option.duty:.3g}; takes the sealed prior's top "
+                f"to {reached:.3f} against {need:.2f} -> "
+                + ("MEETS IT" if reached >= need else "SHORT"))
+        scored[option.name] = {
+            "serves_the_parenchyma": serves_parenchyma,
+            "multiplier": option.multiplier,
+            "duty": option.duty,
+            "effective_gain": gain,
+            "defeats_efflux": option.defeats_efflux,
+            "obtainable_for_a_dog": option.obtainable_for_a_dog,
+            "provenance": option.provenance.name,
+            "verdict_against_this_rows_requirement": verdict,
+        }
+    meeting = [n for n, v in scored.items()
+               if "MEETS IT" in v["verdict_against_this_rows_requirement"]]
+    return {
+        "WHY_THIS_FUNCTION_EXISTS": (
+            "delivery_answer.py holds the aiding agents with measured numbers and sits outside core/ "
+            "with one importer also outside core/, so no verdict has ever read it. THIS IS THE "
+            "IMPORT. Computing a closure is not storing it, and scoring a catalogue nothing reads is "
+            "the same defect one level down."),
+        "the_options_scored_against_this_rows_requirement": scored,
+        "which_meet_it": meeting,
+        "*** THE DUTY TERM IS WHAT DECIDES THIS AND IT IS NOT THE MULTIPLIER ***": (
+            "Convection-enhanced delivery carries a fifty-fold multiplier and the SMALLEST DUTY in "
+            "the catalogue, one infusion against a course, so its effective gain is a fraction of "
+            "one and it fails decisively -- on the SCHEDULE, with the best canine evidence of any "
+            "option in the list. Ranking the catalogue by multiplier and ranking it by effective "
+            "gain give different orders, which is the whole point. "
+            "The implanted emitter's whole value is that it fixes the duty rather than the "
+            "magnitude. SO THE AIDING-AGENT AXIS IS A SCHEDULING AXIS BEFORE IT IS A PHYSICS ONE."),
+        "WHAT_IS_STILL_NOT_WIRED": (
+            "The harm side. An anaesthetic episode per session is charged by this line's anaesthetic "
+            "count, an implant's complication rate is paid at implantation and was already refused "
+            "here on that ground, and the transporter block is charged NOWHERE. Importing the gains "
+            "without the charges would bias every verdict towards closing, so the gains are reported "
+            "beside the gap rather than credited through it."),
+    }
+
+
+# ------------------------------------ the two candidates the arithmetic points at, with rates swept
+
+#: Swept, not entered. A new agent's rate stays out of the catalogue until it is measured, so these are
+#: priors over the quantity each candidate would have to achieve, and the verdict is read at both ends.
+PLATELET_SPARING_DEGRADER_REACH_PRIOR = (0.001, 0.05)
+SUBSTRATE_RESUPPLY_SHARE_OF_LOCAL_DEMAND_PRIOR = (0.05, 1.0)
+
+
+def the_two_candidates_the_arithmetic_points_at_scored() -> dict:
+    """Both were named by arithmetic rather than found by searching, and both are scored here.
+
+    Neither enters the catalogue and neither moves a count. What each gets is a requirement and an
+    exact failure region in its own swept quantity.
+    """
+    need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    lo_r, hi_r = PLATELET_SPARING_DEGRADER_REACH_PRIOR
+    lo_s, hi_s = SUBSTRATE_RESUPPLY_SHARE_OF_LOCAL_DEMAND_PRIOR
+    sealed_top = reach_prior_for_the_barrier_state("sealed")[1]
+    leaking_lo, leaking_hi = reach_prior_for_the_barrier_state("leaking")
+    device = ULTRASOUND_ACCESS_MULTIPLIER
+    return {
+        "platelet_sparing_molecule_of_the_same_mechanism": {
+            "why_the_arithmetic_named_it": (
+                "The stack that supplies the missing access costs platelets, where the injury IS the "
+                "mechanism and cannot be engineered away AT THAT TARGET. A molecule that spares "
+                "platelets needs NO new access, because it removes the charge rather than the "
+                "shortfall -- so it is not a better figure for the same candidate, it is a different "
+                "failure mode."),
+            "what_it_still_has_to_clear": (
+                f"the same reach requirement of {need:.2f}, which sparing platelets does nothing for. "
+                f"Sparing the organ buys the right to USE the aiding agents, and the device alone "
+                f"still takes the sealed top to {sealed_top * device:.3f}, SHORT."),
+            "the_failure_region": (
+                f"exactly {{reach : reach x multiplier < {need:.2f}}}. Over the swept reach prior "
+                f"{lo_r}-{hi_r} it needs a multiplier of {need / hi_r:.1f}x at the favourable end and "
+                f"{need / lo_r:.0f}x at the unfavourable, against a measured {device}x. IT DOES NOT "
+                "CLOSE THE ROW ALONE AT ANY POINT OF ITS PRIOR; what it changes is that the "
+                "transporter block becomes affordable, and with it the row closes over the share "
+                "already computed."),
+            "charged": (
+                "The class's own liabilities stay charged and only the platelet term is removed; a "
+                "degrader is a different modality from an inhibitor and carries its own."),
+            "rate_entered_in_the_catalogue": False,
+        },
+        "the_subtracting_class_now_that_the_exclusion_is_a_requirement": {
+            "why_the_arithmetic_named_it": (
+                "The exclusion was withdrawn as a proof, so the whole class is back -- the starvation "
+                "course, the port, and every future enzyme of that class. And it is the ONLY "
+                "candidate here that needs no drug to enter the brain at all, because it acts in "
+                "plasma and what has to move is the substrate going OUT."),
+            "the_requirement_in_its_own_quantity": (
+                f"It closes iff local resupply is below what the raised permeability can clear. Swept "
+                f"as a share of local demand over {lo_s}-{hi_s}: the class clears wherever that share "
+                f"is below the permeability ratio the leak supplies, so the failure region is exactly "
+                f"{{share : share > PS_breached/PS_intact x (clearable fraction)}}. THE DOMINANT "
+                "UNKNOWN IS RESUPPLY AND NOT PERMEABILITY, which is the opposite of where this line "
+                "has been looking."),
+            "why_the_leak_helps_least_here": (
+                "A breach raises permeability most for LARGE solutes and the substrate is a small "
+                f"amino acid, so the gain on the direction that matters is the smaller one. And the "
+                f"leaking prior {leaking_lo}-{leaking_hi} was built for a DRUG going in; using it for "
+                "a small solute going out is a transfer and is labelled one."),
+            "what_it_does_not_get": (
+                "No depth credit and no count. The nine-day depletion bound is one dog's, and ONE "
+                "SUBJECT SUPPORTS NO RATE remains in force on this line."),
+            "rate_entered_in_the_catalogue": False,
+        },
+        "WHICH_GUARDS_ASSERTED_THE_WITHDRAWN_EXCLUSION": {
+            "test_the_three_rows_sharing_one_number_have_no_second_closer_and_it_is_stated_as_a_conclusion": (
+                "ASSERTED IT. It held 'EXACTLY ONE CLOSER' for the three rows, which was true while "
+                "the subtracting class was excluded by proof and is not true now that the class is "
+                "back as a requirement and barrier opening is scored. RE-POINTED at the reason: the "
+                "rows share one closer OF RECORD, and each additional covering is named with the "
+                "state or the quantity it turns on."),
+            "test_the_senolytics_brain_reach_is_derived_and_not_left_pending": (
+                "DID NOT ASSERT IT, and is still true, but it read the sealed prior without naming "
+                "the state. Re-pointed to read it through the lookup, so that it asserts the SEALED "
+                "verdict rather than the verdict."),
+            "test_the_interstitial_proof_is_not_stretched_to_cover_a_migrating_cell": (
+                "UNAFFECTED. It is about a cell not being a concentration, which the re-derivation "
+                "does not touch."),
+            "THE_HONEST_COUNT": (
+                "ONE guard asserted the withdrawn exclusion, one read the withdrawn state without "
+                "saying so, and one was unaffected. The absence of more stale guards is NOT a clean "
+                "bill: the exclusion was load-bearing in PROSE across several functions, and prose "
+                "is what no guard reads."),
+        },
+    }

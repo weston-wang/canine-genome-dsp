@@ -101,8 +101,29 @@ def _the_two_axes_missed_entirely() -> dict:
     halflife = thm.what_the_persistence_route_requires_is_a_half_life_not_a_potency()
     aiding = thm.the_agents_that_add_no_killing_of_their_own()
     istl = thm.the_interstitial_floor_re_derived_with_the_barrier_as_a_variable()
+    rescore = thm.the_brain_rows_re_scored_against_the_barrier_state()
+    cat = thm.the_aiding_agent_catalogue_read_by_the_computation()
+    two = thm.the_two_candidates_the_arithmetic_points_at_scored()
     state = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
     return {
+        "the_barrier_state_repair_moves_no_reported_verdict":
+            rescore["*** THE RESULT THAT HAS TO LEAD, AND IT IS NEGATIVE ***"],
+        "which_brain_rows_the_barrier_state_decides": rescore["the_rows_the_state_decides"],
+        "which_brain_rows_it_does_not": rescore["the_rows_it_does_not"],
+        "what_the_barrier_state_repair_is": rescore["WHAT_THE_REPAIR_IS"],
+        "what_the_barrier_state_repair_does_not_license": rescore["WHAT_IT_DOES_NOT_LICENSE"],
+        "the_aiding_agent_catalogue_now_read_by_the_computation":
+            cat["the_options_scored_against_this_rows_requirement"],
+        "which_aiding_agents_meet_this_rows_requirement": cat["which_meet_it"],
+        "the_aiding_agent_axis_is_a_scheduling_axis_first":
+            cat["*** THE DUTY TERM IS WHAT DECIDES THIS AND IT IS NOT THE MULTIPLIER ***"],
+        "what_of_the_aiding_agents_is_still_not_wired": cat["WHAT_IS_STILL_NOT_WIRED"],
+        "the_platelet_sparing_molecule_scored":
+            two["platelet_sparing_molecule_of_the_same_mechanism"],
+        "the_subtracting_class_scored_as_a_requirement":
+            two["the_subtracting_class_now_that_the_exclusion_is_a_requirement"],
+        "which_guards_asserted_the_withdrawn_exclusion":
+            two["WHICH_GUARDS_ASSERTED_THE_WITHDRAWN_EXCLUSION"],
         "the_interstitial_exclusion_rested_on_the_barrier_being_intact":
             istl["THE_PREMISE_AS_WRITTEN_AND_WHAT_IT_ACTUALLY_SAYS"],
         "contrast_enhancement_is_a_measurement_of_the_denominator_it_divides_by":

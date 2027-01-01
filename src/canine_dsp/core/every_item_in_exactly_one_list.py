@@ -111,4 +111,35 @@ def audit() -> dict:
         "in_both_without_a_pointer": sorted(in_both),
         "procedures_in_the_mortality_ledger": PROCEDURES_IN_THE_MORTALITY_LEDGER,
         "radiation_is_in_a_phase": _in_a_phase("radiation"),
+        **_the_aiding_agents_audited(),
+    }
+
+
+#: Aiding agents contribute no kill, so they appear in NEITHER of the two lists above by
+#: construction -- and that is exactly how a whole catalogue of them sat outside the computation for
+#: as long as it did. An agent with no kill still has a HARM, so the audit owes the same
+#: in-exactly-one-list question about the charge rather than about the kill.
+def _the_aiding_agents_audited() -> dict:
+    from . import the_verdicts_as_theorems as thm
+    scored = thm.the_aiding_agent_catalogue_read_by_the_computation()
+    options = scored["the_options_scored_against_this_rows_requirement"]
+    charged, uncharged = [], []
+    for name, entry in options.items():
+        if entry["multiplier"] is None:
+            continue
+        # An option is charged where this line already prices what it costs: a procedure through the
+        # anaesthetic count, an implant at implantation. A co-dosed drug is priced nowhere.
+        if "inhibitor co-dose" in name:
+            uncharged.append(name)
+        else:
+            charged.append(name)
+    return {
+        "aiding_agents_now_read_by_the_computation": sorted(options),
+        "aiding_agents_whose_cost_this_line_prices": sorted(charged),
+        "AIDING_AGENTS_CHARGED_NOWHERE": sorted(uncharged),
+        "why_they_were_in_neither_kill_list": (
+            "They contribute no kill, so the two lists above cannot hold them by construction. THAT "
+            "IS HOW A SCORED CATALOGUE STAYED OUTSIDE EVERY VERDICT: an audit that asks which kill "
+            "list an agent is on cannot see an agent that does not kill. The question it owes is "
+            "about the CHARGE."),
     }

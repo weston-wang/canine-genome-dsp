@@ -188,12 +188,26 @@ def test_a_single_case_is_not_allowed_to_raise_the_population_floor():
 
 
 def test_the_three_rows_sharing_one_number_have_no_second_closer_and_it_is_stated_as_a_conclusion():
-    """A substrate-subtracting agent is excluded at interstitium by mechanism, so a second closer would
-    have to kill there. None does in hand."""
+    """RE-POINTED. This guard asserted the WITHDRAWN exclusion: it held "EXACTLY ONE CLOSER" for the
+    three rows, which was true while a substrate-subtracting agent was excluded at interstitium BY
+    PROOF, and is not true now that the exclusion is a requirement and barrier opening is scored. The
+    claim it defends now is the one that survives -- one closer OF RECORD -- and every additional
+    covering must name the state or the quantity it turns on, so a silent promotion to a closure
+    breaks it."""
     from canine_dsp.core import the_verdicts_as_theorems as thm
 
     r = thm.what_closes_interstitium_without_radiation()
     assert "EXACTLY ONE CLOSER" in r["THE_CONCLUSION_RATHER_THAN_A_CAVEAT"]
+    # The withdrawal must be visible where the exclusion is rendered, not only where it was made.
+    floor = thm.the_interstitial_floor_re_derived_with_the_barrier_as_a_variable()
+    assert "WITHDRAWN AS A PROOF" in floor[
+        "the_exclusion_re_stated_as_an_inequality_rather_than_a_proof"]
+    # And each further covering names what decides it, rather than being counted as a closure.
+    rescore = thm.the_brain_rows_re_scored_against_the_barrier_state()
+    assert rescore["the_rows_the_state_decides"], (
+        "the forward coverings must be reported as state-decided, not as closures")
+    assert "NOT ONE REPORTED VERDICT MOVES" in rescore[
+        "*** THE RESULT THAT HAS TO LEAD, AND IT IS NEGATIVE ***"]
     assert r["the_only_forward_candidate_that_kills_in_interstitium"]["its_failure_region"]
     assert "forward track only" in (
         r["the_only_forward_candidate_that_kills_in_interstitium"]["what_it_is_not"])
@@ -206,7 +220,10 @@ def test_the_senolytics_brain_reach_is_derived_and_not_left_pending():
     from canine_dsp.core import the_verdicts_as_theorems as thm
 
     r = thm.the_senolytics_brain_reach_derived()
-    assert thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR[1] < thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0], (
+    # RE-POINTED: read through the lookup so that this asserts the SEALED verdict and not "the"
+    # verdict. Reading a prior without naming its state is how the wrong state went unnoticed.
+    assert thm.reach_prior_for_the_barrier_state("sealed") == thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR
+    assert thm.reach_prior_for_the_barrier_state("sealed")[1] < thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0], (
         "if the top of the reach prior reached the bottom of the requirement the row would be open "
         "rather than proved"
     )
@@ -1609,3 +1626,126 @@ def test_the_interstitial_corner_is_resupply_and_the_size_argument_is_reported_a
     direction = out["THE_DIRECTION_THE_SIZE_ARGUMENT_RUNS"]
     assert "helps least where the mechanism needs it" in direction
     assert "NO COUNT MOVES" in out["WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_COUNT"]
+
+
+def test_no_brain_reach_figure_can_be_read_without_naming_the_barrier_state():
+    """The repair for the third instance of the two-layer defect, asserted as the REASON rather than
+    as a value: there is no argument to the lookup that means "do not say which state". UNKNOWN and
+    NOT_APPLICABLE raise as surely as a typo does, because an untagged reach prior is the defect."""
+    import pytest
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core.evidence import BarrierState
+
+    assert thm.reach_prior_for_the_barrier_state(BarrierState.INTACT) \
+        == thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR
+    assert thm.reach_prior_for_the_barrier_state(BarrierState.DISRUPTED) \
+        == thm.ENHANCING_LESION_TO_PLASMA_PRIOR
+    for refused in (BarrierState.UNKNOWN, BarrierState.NOT_APPLICABLE, "ajar", "open"):
+        with pytest.raises(KeyError):
+            thm.reach_prior_for_the_barrier_state(refused)
+    # And the two states must disagree about this row, or the lookup is decorative.
+    need = thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    assert thm.reach_prior_for_the_barrier_state(BarrierState.INTACT)[1] < need
+    assert thm.reach_prior_for_the_barrier_state(BarrierState.DISRUPTED)[1] >= need
+
+
+def test_the_barrier_state_repair_is_reported_as_moving_no_field_carried_row():
+    """The negative result has to lead, because the defect looked like it reached every brain verdict
+    and reaches the forward half only. Asserted as the reason -- the beam delivers its own dose."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_brain_rows_re_scored_against_the_barrier_state()
+    for row, entry in out["the_rows"].items():
+        if not entry["needs_a_drug_to_arrive"]:
+            assert entry["does_the_state_decide_it"] is False
+            assert "beam delivers" in entry["why"]
+    assert out["the_rows_the_state_decides"], "the forward rows must be decided by it"
+    assert all(out["the_rows"][r]["needs_a_drug_to_arrive"]
+               for r in out["the_rows_the_state_decides"])
+    assert "NOT ONE REPORTED VERDICT MOVES" in out[
+        "*** THE RESULT THAT HAS TO LEAD, AND IT IS NEGATIVE ***"]
+    assert "not as the default" in out["WHAT_IT_DOES_NOT_LICENSE"] or \
+        "default" in out["WHAT_IT_DOES_NOT_LICENSE"]
+
+
+def test_an_aiding_agent_is_scored_against_the_row_it_serves_and_not_another():
+    """The defect one level down: crediting a fluid route at a parenchymal requirement. The guard
+    asserts that a route into a fluid compartment is refused HERE for the mirror result's reason."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    scored = thm.the_aiding_agent_catalogue_read_by_the_computation()
+    options = scored["the_options_scored_against_this_rows_requirement"]
+    fluid = [n for n, v in options.items() if v["serves_the_parenchyma"] is False]
+    assert fluid, "the catalogue must still contain a fluid route, or this check is vacuous"
+    for name in fluid:
+        verdict = options[name]["verdict_against_this_rows_requirement"]
+        assert "FLUID ROW, NOT THIS ONE" in verdict
+        assert name not in scored["which_meet_it"]
+
+
+def test_the_duty_term_and_not_the_multiplier_decides_the_aiding_agents():
+    """The finding inside the import: the largest multiplier in the catalogue fails decisively on its
+    schedule. Asserted as the inequality between gain and multiplier, so a later session cannot drop
+    the duty term and credit a one-off infusion at its physics."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    options = thm.the_aiding_agent_catalogue_read_by_the_computation()[
+        "the_options_scored_against_this_rows_requirement"]
+    multipliers = {n: v for n, v in options.items() if v["multiplier"] is not None}
+    by_multiplier = sorted(multipliers, key=lambda n: multipliers[n]["multiplier"], reverse=True)
+    by_gain = sorted(multipliers, key=lambda n: multipliers[n]["effective_gain"], reverse=True)
+    assert by_multiplier != by_gain, (
+        "ranking by physics and ranking by effective gain must give different orders, or the duty "
+        "term is doing no work")
+    worst_duty = min(multipliers, key=lambda n: multipliers[n]["duty"])
+    assert multipliers[worst_duty]["multiplier"] > 1.0, (
+        "the option with the worst schedule must still carry a real multiplier")
+    assert multipliers[worst_duty]["effective_gain"] < 1.0, (
+        "and must still fail outright on the schedule alone")
+
+
+def test_the_audit_sees_the_aiding_agents_and_says_which_are_charged_nowhere():
+    """Importing gains without charges would bias every verdict towards closing. The audit must name
+    the uncharged ones, and must say why its two kill lists could never have held them."""
+    from canine_dsp.core import every_item_in_exactly_one_list as lists
+
+    out = lists.audit()
+    assert out["aiding_agents_now_read_by_the_computation"]
+    assert out["AIDING_AGENTS_CHARGED_NOWHERE"], (
+        "at least the transporter block is priced nowhere and the audit must say so")
+    assert "does not kill" in out["why_they_were_in_neither_kill_list"]
+
+
+def test_neither_new_candidate_enters_the_catalogue_with_a_rate():
+    """A new agent's rate stays out and swept until measured. Both candidates were named by
+    arithmetic rather than found, which is exactly when that rule is easiest to forget."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_two_candidates_the_arithmetic_points_at_scored()
+    for key in ("platelet_sparing_molecule_of_the_same_mechanism",
+                "the_subtracting_class_now_that_the_exclusion_is_a_requirement"):
+        assert out[key]["rate_entered_in_the_catalogue"] is False
+    assert "DOES NOT CLOSE THE ROW ALONE AT ANY POINT OF ITS PRIOR" in out[
+        "platelet_sparing_molecule_of_the_same_mechanism"]["the_failure_region"]
+    assert "DOMINANT UNKNOWN IS RESUPPLY" in out[
+        "the_subtracting_class_now_that_the_exclusion_is_a_requirement"][
+            "the_requirement_in_its_own_quantity"]
+
+
+def test_the_guards_that_asserted_the_withdrawn_exclusion_are_named_with_their_verdicts():
+    """Reported rather than quietly repaired, and the count must carry its own caveat: the absence of
+    further stale guards is not a clean bill, because the exclusion was load-bearing in prose."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    named = thm.the_two_candidates_the_arithmetic_points_at_scored()[
+        "WHICH_GUARDS_ASSERTED_THE_WITHDRAWN_EXCLUSION"]
+    assert any("ASSERTED IT" in v for k, v in named.items() if k != "THE_HONEST_COUNT")
+    assert any("UNAFFECTED" in v for v in named.values())
+    assert "NOT a clean bill" in named["THE_HONEST_COUNT"]
+    # Every guard it names must exist in this file.
+    import pathlib
+    text = pathlib.Path(__file__).read_text()
+    for key in named:
+        if key.startswith("test_"):
+            assert f"def {key}(" in text, f"{key} is named as re-pointed but is not in this file"

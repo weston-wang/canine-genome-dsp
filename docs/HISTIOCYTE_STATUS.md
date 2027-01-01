@@ -9951,3 +9951,60 @@ closure yet.
 **The defect class it names is worth more than the result.** A definition written into a premise reads
 like a finding once it is a few propositions deep, and no guard catches it because there is nothing to
 disagree with. The repair that worked: stop searching the concept and search its measurable proxy.
+
+### THE REPAIR: ONE SOURCE FOR THE REACH TERM, AND THE CATALOGUE WIRED IN (2027-01-01)
+
+**The sharpest form of the defect, found while repairing it.** `core/evidence.py` already has a
+`BarrierState` enum, and its own docstring says it was introduced because a canine glioma tissue:serum
+ratio "was very nearly used as evidence of access across an INTACT barrier" when the paper's conclusion
+was an *altered* barrier — "nothing in a bare float distinguishes them". `UNBOUND_BRAIN_TO_PLASMA_PRIOR`
+was a bare float tuple. **The enum was built by this line for this exact mistake, and the prior that made
+it was never tagged with it.**
+
+Repaired: `reach_prior_for_the_barrier_state()` is now the single source for any brain reach term, keyed
+on that enum. `UNKNOWN` and `NOT_APPLICABLE` raise as surely as a typo does — there is no argument that
+means "do not say which state".
+
+**AND THE NEGATIVE RESULT HAS TO LEAD.** Re-scoring every brain row at both states: **the barrier state
+decides no row the field carries, and every closure of record on this line is field-carried.** The beam
+delivers its own dose, so no reach prior enters a radiation row in any form. **Not one reported verdict
+moves.** A defect that looked like it reached every brain verdict at once reaches the forward half only —
+three rows: brain tissue's arrest-then-senolytic pair, the clear-fluid row's ported enzyme, and the
+subtracting class at interstitium. Neither state is the default: the census was taken at presentation in
+dying dogs, so every forward row is reported at both.
+
+**THE AIDING-AGENT CATALOGUE IS NOW AN INPUT.** `the_aiding_agent_catalogue_read_by_the_computation()`
+imports `delivery_answer.OPTIONS` and scores each against *this* row's requirement. Two findings from the
+import itself:
+
+- **Scored against the row it serves, not another.** The intrathecal bolus reaches the requirement
+  arithmetically and is refused here, because it delivers into a fluid compartment and this line's own
+  mirror result is that a route acting in fluid cannot lower an interstitial floor. Crediting it would be
+  the requirement of one row applied to another — the same defect one level down.
+- **The duty term decides this axis, not the multiplier.** Convection-enhanced delivery carries a
+  fifty-fold multiplier and the smallest duty in the catalogue, so its effective gain is 0.137 and it
+  fails outright — on the *schedule*, with the best canine evidence of any option in the list. Ranking by
+  physics and ranking by effective gain give different orders. **The aiding-agent axis is a scheduling
+  axis before it is a physics one.**
+
+**AND THE AUDIT NOW SEES THEM.** An aiding agent contributes no kill, so the audit's two kill lists could
+never have held it — which is how a scored catalogue stayed outside every verdict. The audit now asks the
+in-exactly-one-list question about the *charge*: the procedures are priced through the anaesthetic count
+and at implantation, and **the transporter block is charged nowhere.** Gains are reported beside that gap
+rather than credited through it.
+
+**THE TWO CANDIDATES THE ARITHMETIC POINTED AT, BOTH SWEPT AND NEITHER ENTERED.** The platelet-sparing
+molecule of the same mechanism **does not close the row alone at any point of its prior** — sparing the
+organ does nothing for reach; what it buys is the right to *use* the aiding agents. The subtracting class
+is back as a requirement, and its dominant unknown is **resupply, not permeability**, which is the
+opposite of where this line has been looking; the leaking prior was built for a drug going in, and using
+it for a small solute going out is labelled a transfer.
+
+**WHICH GUARDS ASSERTED THE WITHDRAWN EXCLUSION.** One asserted it
+(`test_the_three_rows_sharing_one_number_have_no_second_closer...`, which held "EXACTLY ONE CLOSER";
+re-pointed at the claim that survives, one closer *of record*, with each further covering naming what
+decides it). One read the withdrawn state without saying so
+(`test_the_senolytics_brain_reach_is_derived_and_not_left_pending`; re-pointed through the lookup so it
+asserts the *sealed* verdict). One was unaffected (`test_the_interstitial_proof_is_not_stretched_to_cover_a_migrating_cell`).
+**The absence of more stale guards is not a clean bill:** the exclusion was load-bearing in prose across
+several functions, and prose is what no guard reads.
