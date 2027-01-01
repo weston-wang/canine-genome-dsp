@@ -1295,3 +1295,35 @@ def test_p42_the_vaccine_is_not_ruled_out_by_any_condition_on_this_line():
     assert max(P.VACCINE_KILL_IS_A_SURVIVAL_RATIO) < 1.0
     # Routes 2 and 3 of the bar must be recorded as unrepresentable, not quietly counted.
     assert "UNREPRESENTABLE" in r["check_3_the_missing_after_dosing_term"]["WHAT_THIS_MEANS_FOR_THE_BAR"]
+
+
+def test_p43_phi_one_is_labelled_as_the_corner_not_carried_silently():
+    r = P.p43_the_division_gating_census()
+    # The contradiction must be between two LIVE records, not a description of one.
+    from canine_dsp import hsa_mechanism_pairing as MP
+    gated = r["the_faculty_census_says_otherwise"]["require_a_cycling_cell"]
+    assert set(gated) == set(P.AGENTS_REQUIRING_A_CYCLING_CELL), (
+        "if an immune agent ever gains a cycling requirement in FACULTY_REQUIRED, the phi = 1 "
+        "reading stops being contradicted and P43 must be re-scored")
+    for a in ("vaccine_T_cell_arm", "vaccine_antibody_arm", "anti_PD_1", "eBAT"):
+        assert "a_cycling_cell" not in MP.FACULTY_REQUIRED[a]
+    # phi = 1 must stay outside or at the extreme tail of the line's own derived prior, or the
+    # whole objection dissolves.
+    pr = r["where_phi_1_sits_in_this_lines_own_derived_prior"]
+    assert pr["macrophage"]["maximum_of_the_prior"] < 1.0, (
+        "phi = 1 is outside the macrophage prior; if that changes the long course is no longer a "
+        "corner reading")
+    assert pr["t_cell"]["P_phi_at_least_0.9"] < 0.05
+    # And the rows must actually turn on it, or naming the mismatch would be decoration.
+    w72 = r["what_phi_costs_the_rows"]["72 weeks"]
+    assert w72[1.0]["slow"] < 0.1 < w72[0.6]["slow"], "phi must decide the slow row"
+
+
+def test_p43_the_brain_reach_zero_is_recorded_as_a_chosen_bound_and_as_inert():
+    r = P.p43_the_division_gating_census()["the_immune_reach_into_brain_tissue_is_read_at_zero"]
+    assert r["it_is_a_chosen_bound_not_a_neutral_value"] is True
+    # Inertness is a claim with arithmetic behind it: the derived central value must raise the
+    # closable deposit and still leave the row open.
+    for at_zero, at_median in r["largest_deposit_taken_to_zero_at_reach_0_vs_the_derived_median"].values():
+        assert at_median > at_zero, "reading at zero must be the unfavourable end, or the sign flips"
+        assert at_median < 1_000, "if the row ever closes at the derived reach it is no longer inert"

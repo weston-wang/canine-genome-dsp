@@ -7617,3 +7617,62 @@ nobody later reads 2.31 as measured.
 
 Stored as `hsa_proofs.p42_is_the_vaccine_weighed_properly`, read by `hsa_verdict.STORED["body_rows"]`,
 with guards on which checks bite.
+
+## 2027-01-01 — The division-gating census: φ = 1 is contradicted by this line's own faculty record (P43)
+
+Relayed from the lymph node line as reasoning, not numbers: census the division-gated flags for
+consistency across agents sharing a kill mechanism, and for any that were assumed. The consequence
+here is total rather than marginal.
+
+This line has **no per-agent flag**. It has φ, one exponent applied to every immune kill at once
+(`immune_scale = (gref/g)**(1-φ)`), so φ = 1 makes every immune kill proportional to growth, which
+is division-gating, and φ = 0 makes it a fixed daily kill.
+
+**The contradiction is inside this line's own record.** `hsa_mechanism_pairing.FACULTY_REQUIRED`
+lists `a_cycling_cell` for three agents and three only — doxorubicin, lomustine, temozolomide, the
+cytotoxics. It lists no cycling requirement for the vaccine's T-cell arm, the vaccine's antibody arm,
+anti-PD-1, the targeted toxin or radiotherapy. That is correct biology. So φ = 1 charges five agents
+as division-gated that this line's own faculty census says require no division. Two modules disagree,
+and the one reaching the verdict is the one contradicting the biology.
+
+**Where φ = 1 sits in this line's own derived prior** (`hsa_reapproach.phi_prior`): median 0.500 for
+a T cell and 0.374 for a macrophage; P(φ ≤ 0.6) = 0.681 and 0.910; P(φ ≥ 0.9) = 0.020 and 0.000. So
+φ = 1 is in the top 2 per cent of the T-cell prior and **outside the macrophage prior altogether**,
+whose maximum is 0.75 — and the activator, which the long course exists to prolong, is the macrophage
+agent.
+
+**What φ costs the rows** (`hsa_reapproach.scaling`, share of the swept space that clears):
+
+| φ | 72 wk slow | 72 wk band | 111 wk slow | 111 wk band |
+|---|---|---|---|---|
+| 1.0 | 0.000 | 0.820 | 0.480 | 1.000 |
+| 0.9 | 0.066 | 0.937 | 0.816 | 1.000 |
+| 0.8 | 0.421 | 0.995 | 0.980 | 1.000 |
+| 0.7 | 0.895 | 1.000 | 1.000 | 1.000 |
+| 0.6 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+The slow row closes for every dog at 72 weeks from φ ≤ 0.6, inside the recorded programme and with
+no long course at all. **So P41's 111-week requirement, and the whole survivability corner it turns
+on, exist only at φ = 1.**
+
+**Already covered and not re-raised as a finding:** that the slow row is open only at φ near 1, that
+it closes for every dog at φ ≤ 0.6 and the band at ≤ 0.7, and that the φ prior is derived with φ = 1
+as the corner. All in `hsa_reapproach.PHI_DERIVED` and earlier sections here. **New:** the
+faculty-census contradiction, which nobody had cross-read, and which moves φ = 1 from the
+unfavourable corner of a prior to a reading this line's own record argues against; and that P40 and
+P41, written tonight, are φ = 1 readings, so the 111-week course and its 1.4 per cent margin inherit
+the corner rather than the derived central value.
+
+**Not rewired, deliberately.** Changing φ's default moves every stored figure on the line, and the
+standing rule is to name a mismatch rather than invent the number that resolves it. Instead
+`hsa_verdict.STORED["body_rows"]["the_phi_these_rows_are_read_at"]` now records 1.0 explicitly, so
+the corner is labelled rather than carried silently.
+
+**Second half: the immune reach into brain tissue is read at zero.** `brain_row` reports every
+deposit limit at `reach = 0.0` while sweeping the derived Beta(1, 3) prior (median 0.205, mean 0.249)
+inside the robustness share only. At the derived median instead of at the bound, the largest deposit
+taken to zero goes 485 → 509 cells (slow), 357 → 389 (band), 174 → 207 (fast). So the bound costs 5
+to 19 per cent of the closable deposit and does not change the row, which is open above a few hundred
+cells either way. On this line the zero is the **unfavourable** bound, so it biases against closing
+rather than for it — the opposite direction from the lymph node case. It bites as a defect class and
+is inert on the row. Both stated.

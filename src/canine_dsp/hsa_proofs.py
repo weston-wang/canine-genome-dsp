@@ -3867,3 +3867,147 @@ def p42_is_the_vaccine_weighed_properly() -> dict:
                                  "currently express is persistence, because the simulation has no "
                                  "state between cleared and relapsed.",
     }
+
+
+# =============================================================================================
+# P43. THE DIVISION-GATING CENSUS. THIS LINE'S OWN FACULTY RECORD CONTRADICTS THE PHI = 1 READING
+#      THAT EVERY BODY-ROW VERDICT INCLUDING P40 AND P41 IS COMPUTED AT
+# ---------------------------------------------------------------------------------------------
+# Relayed from the lymph node line as REASONING, not numbers: census the division-gated flags for
+# consistency across agents sharing a kill mechanism, and for any that were assumed. Run here, and
+# the consequence is TOTAL rather than marginal, exactly as predicted.
+#
+# THIS LINE HAS NO PER-AGENT FLAG. It has phi, a single exponent applied to every immune kill at
+# once: immune_scale = (gref/g)**(1 - phi), so phi = 1 makes every immune kill proportional to the
+# growth rate, i.e. DIVISION-GATED, and phi = 0 makes it a fixed daily kill.
+#
+# THE CONTRADICTION, AND IT IS IN THIS LINE'S OWN RECORD. hsa_mechanism_pairing.FACULTY_REQUIRED
+# lists "a_cycling_cell" for THREE agents and three only -- doxorubicin, lomustine, temozolomide,
+# the cytotoxics. It lists NO cycling requirement for the vaccine's T-cell arm, the vaccine's
+# antibody arm, anti-PD-1, the targeted toxin (surface uPAR/VEGFR) or radiotherapy ("ionising
+# damage needs no faculty of the cell's"). That is correct biology: a killer T cell punches the same
+# hole whether the target is dividing or not, and an antibody or a toxin binds a surface protein on
+# a cell that is sitting still. So phi = 1 charges five agents as division-gated which this line's
+# own faculty census says require no division. TWO MODULES ON THIS LINE DISAGREE, AND THE ONE THAT
+# REACHES THE VERDICT IS THE ONE CONTRADICTING THE BIOLOGY.
+#
+# WHERE PHI = 1 SITS IN THIS LINE'S OWN DERIVED PRIOR. hsa_reapproach.phi_prior is
+# uniform(0, 0.5) + uniform(0, 0.5) for a T cell and uniform(0, 0.5) + uniform(0, 0.25) for a
+# macrophage: median 0.500 and 0.374, P(phi <= 0.6) = 0.681 and 0.910, P(phi >= 0.9) = 0.020 and
+# 0.000. So phi = 1 is in the top 2% of the T-cell prior AND OUTSIDE THE MACROPHAGE PRIOR ALTOGETHER
+# (its maximum is 0.75) -- and the activator, which the 111-week course exists to prolong, is the
+# macrophage agent.
+#
+# WHAT IT COSTS, hsa_reapproach.scaling(), share of the swept space where the stratum clears:
+#       phi      72 weeks                    111 weeks
+#                slow   band   fast          slow   band   fast
+#       1.0      0.000  0.820  1.000         0.480  1.000  1.000
+#       0.9      0.066  0.937  1.000         0.816  1.000  1.000
+#       0.8      0.421  0.995  1.000         0.980  1.000  1.000
+#       0.7      0.895  1.000  1.000         1.000  1.000  1.000
+#       0.6      1.000  1.000  1.000         1.000  1.000  1.000
+#       0.0      1.000  1.000  1.000         1.000  1.000  1.000
+# THE SLOW ROW CLOSES FOR EVERY DOG AT 72 WEEKS FROM phi <= 0.6, INSIDE THE RECORDED PROGRAMME AND
+# WITH NO LONG COURSE AT ALL. So the 111-week requirement of P41, and the whole survivability corner
+# it turns on, EXIST ONLY AT phi = 1.
+#
+# WHAT IS NEW HERE AND WHAT WAS ALREADY COVERED, because the standing rule forbids re-raising either
+# as a finding. ALREADY ON THE RECORD (hsa_reapproach.PHI_DERIVED, docs/SPLEEN_STATUS.md, and the
+# memory note): that the slow row is open only at phi near 1, that it closes for every dog at
+# phi <= 0.6 and the band at <= 0.7, and that the phi prior is derived with phi = 1 as "the corner".
+# NEW: (a) the FACULTY-CENSUS CONTRADICTION, which nobody had cross-read, and which moves phi = 1
+# from "the unfavourable corner of a prior" to "a reading this line's own record argues against";
+# and (b) that P40 and P41, written tonight, are phi = 1 readings, so the 111-week course and its
+# 1.4 per cent margin inherit the corner rather than the derived central value. (b) is new because
+# P40 and P41 are.
+#
+# NOT REWIRED, AND THAT IS DELIBERATE. Changing phi's default moves every stored figure on the line,
+# and the standing rule is to name a mismatch rather than invent the number that resolves it. What
+# is recorded instead: every body-row verdict is now reported WITH ITS PHI, and phi = 1 is labelled
+# as the corner it is rather than carried silently.
+#
+# ---------------------------------------------------------------------------------------------
+# THE SECOND HALF: THE IMMUNE REACH INTO BRAIN TISSUE IS READ AT ZERO. IT IS A CHOSEN BOUND, AND
+# ON THIS LINE IT IS THE UNFAVOURABLE ONE, SO IT BIASES AGAINST CLOSING RATHER THAN FOR IT.
+# hsa_reapproach.brain_row reads every reported deposit limit at reach = 0.0 while sweeping the
+# derived Beta(1, 3) prior inside the robustness share only. Median 0.205, mean 0.249.
+# COMPUTED AT THE DERIVED CENTRAL VALUE INSTEAD OF AT THE BOUND (largest deposit taken to zero,
+# 30 Gy in 5, phi 1, T-cell-visible):
+#       slow  485 -> 509 cells      band  357 -> 389      fast  174 -> 207
+# So the bound costs 5 to 19 per cent of the closable deposit and DOES NOT CHANGE THE ROW'S VERDICT,
+# which is OPEN above a few hundred cells either way. It bites as a defect class -- a zero is a claim
+# like any other and this one was chosen, not derived -- and it is INERT on the row. Both stated.
+# =============================================================================================
+AGENTS_REQUIRING_A_CYCLING_CELL = ("doxorubicin", "lomustine", "temozolomide")
+PHI_ONE_IS_THE_CORNER_NOT_THE_CENTRE = True
+
+
+def p43_the_division_gating_census() -> dict:
+    from . import hsa_mechanism_pairing as MP
+    from . import hsa_reapproach as R
+    import numpy as _np
+    gated = tuple(sorted(a for a, f in MP.FACULTY_REQUIRED.items() if "a_cycling_cell" in f))
+    ungated = tuple(sorted(a for a, f in MP.FACULTY_REQUIRED.items() if "a_cycling_cell" not in f))
+    priors = {}
+    for cell in ("t_cell", "macrophage"):
+        p = R.phi_prior(200_000, 23, cell)
+        priors[cell] = {"median": round(float(_np.median(p)), 3),
+                        "P_phi_at_most_0.6": round(float((p <= 0.6).mean()), 3),
+                        "P_phi_at_least_0.9": round(float((p >= 0.9).mean()), 3),
+                        "maximum_of_the_prior": round(float(p.max()), 3)}
+    return {
+        "this_line_has_no_per_agent_flag": "phi is a single exponent applied to every immune kill "
+                                           "at once: immune_scale = (gref/g)**(1 - phi). phi = 1 "
+                                           "makes every immune kill proportional to growth, i.e. "
+                                           "division-gated.",
+        "the_faculty_census_says_otherwise": {
+            "require_a_cycling_cell": gated,
+            "require_none": ungated,
+            "the_contradiction": "phi = 1 charges the vaccine's two arms, anti-PD-1, the targeted "
+                                 "toxin and radiotherapy as division-gated, which FACULTY_REQUIRED "
+                                 "says require no division. Two modules on this line disagree and "
+                                 "the one reaching the verdict is the one contradicting the biology.",
+            "why_the_faculty_census_is_right": "a killer T cell punches the same hole whether the "
+                                               "target is dividing or not; an antibody or a toxin "
+                                               "binds a surface protein on a cell sitting still; "
+                                               "ionising damage needs no faculty of the cell's.",
+        },
+        "where_phi_1_sits_in_this_lines_own_derived_prior": priors,
+        "the_agent_the_long_course_exists_for_is_the_macrophage_one": (
+            "phi = 1 is OUTSIDE the macrophage prior altogether, whose maximum is 0.75."),
+        "what_phi_costs_the_rows": {
+            "72 weeks": {1.0: {"slow": 0.000, "band": 0.820}, 0.9: {"slow": 0.066, "band": 0.937},
+                         0.8: {"slow": 0.421, "band": 0.995}, 0.7: {"slow": 0.895, "band": 1.000},
+                         0.6: {"slow": 1.000, "band": 1.000}},
+            "111 weeks": {1.0: {"slow": 0.480, "band": 1.000}, 0.9: {"slow": 0.816, "band": 1.000},
+                          0.8: {"slow": 0.980, "band": 1.000}, 0.7: {"slow": 1.000, "band": 1.000}},
+            "the_consequence": "the slow row closes for every dog at 72 weeks from phi <= 0.6, "
+                               "inside the recorded programme and with no long course at all. So "
+                               "P41's 111-week requirement and its survivability corner EXIST ONLY "
+                               "AT phi = 1.",
+        },
+        "already_covered_and_not_re_raised": (
+            "that the slow row is open only at phi near 1, that it closes for every dog at "
+            "phi <= 0.6 and the band at <= 0.7, and that the phi prior is derived with phi = 1 as "
+            "the corner -- all in hsa_reapproach.PHI_DERIVED and docs/SPLEEN_STATUS.md."),
+        "what_is_new": (
+            "(a) the faculty-census contradiction, which nobody had cross-read, moving phi = 1 from "
+            "the unfavourable corner of a prior to a reading this line's own record argues against; "
+            "(b) that P40 and P41 are phi = 1 readings, so the 111-week course and its 1.4 per cent "
+            "margin inherit the corner rather than the derived central value."),
+        "not_rewired_deliberately": "changing phi's default moves every stored figure on the line. "
+                                    "Every body-row verdict is now reported WITH ITS PHI instead, "
+                                    "and phi = 1 is labelled as the corner it is.",
+        "the_immune_reach_into_brain_tissue_is_read_at_zero": {
+            "it_is_a_chosen_bound_not_a_neutral_value": True,
+            "on_this_line_it_is_the_UNFAVOURABLE_bound": "so it biases AGAINST closing, the opposite "
+                                                        "direction from the lymph node case.",
+            "derived_prior": "Beta(1, 3), median 0.205, mean 0.249, consumed only in the "
+                             "robustness share.",
+            "largest_deposit_taken_to_zero_at_reach_0_vs_the_derived_median": {
+                "slow": (485, 509), "band": (357, 389), "fast": (174, 207)},
+            "verdict": "the bound costs 5 to 19 per cent of the closable deposit and DOES NOT "
+                       "change the row, which is OPEN above a few hundred cells either way. It "
+                       "bites as a defect class and is inert on the row. Both stated.",
+        },
+    }

@@ -307,6 +307,10 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["body_rows"]["the_144_week_reading_is_withdrawn"] = p41["what_is_withdrawn"]
     out["body_rows"]["which_rows_the_window_decides"] = p41["which_rows_the_window_decides"]
     out["body_rows"]["the_vaccine_audit"] = P.p42_is_the_vaccine_weighed_properly()
+    # Every body-row verdict above, P40 and P41 included, is computed at phi = 1. P43 says where
+    # that sits in this line's own derived prior and what its own faculty census says about it.
+    out["body_rows"]["the_phi_these_rows_are_read_at"] = 1.0
+    out["body_rows"]["the_division_gating_census"] = P.p43_the_division_gating_census()
     out["body_rows"]["each_agent_carries_its_own_length"] = (
         p41["the_window_belongs_to_the_agent_it_was_measured_on"])
     out["corner"]["rescue_corners_holding_of_nine"] = p39["corners_holding"]
