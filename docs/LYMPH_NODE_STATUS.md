@@ -4745,3 +4745,36 @@ worked around. Same family as M.81 -- a formalism blind to a kind of value -- bu
 
 **Corner unchanged: OPEN at 0.17/day, share 0.694.** Stored as `lymphoma_replicating_agents.py`, VSV added to
 `FORWARD_TRACK`, guarded by `test_the_replicating_axis_is_searched_and_no_member_is_excluded_for_missing_canine_data`.
+
+## M.122 -- two censuses of whether a repair reaches the computation, and three bugs in the detector
+
+Both aimed at the audit this project runs most: rig an input, re-run, confirm the gate bites. M.119 found a cache
+that made that audit return a confident false negative; these look for the other routes to the same outcome.
+
+**Census one, public functions no computation calls** (`tools/uncalled_census.py`, snapshot in
+`data/uncalled_snapshot.json`). Of 589 public functions, 45 are referenced nowhere and 73 only by tests -- **118
+with no caller in `src/` or `tools/`**. A reference from a test is not a caller: a guard asserting an invariant is
+the right shape, but a REPAIR only a test touches computes a value nothing consumes.
+
+The payoff on the first correct run: **`lymphoma_haplo.derive_species_factor`**, docstring *"the species factor,
+derived from the mechanism instead of assumed"*, is the only occurrence of a species factor anywhere in the package.
+Nothing consumes its output. The derivation was written and never connected, while this line's own owed-list still
+names that factor as outstanding -- so the work was done, the store still holds the unimproved value, and the
+owed-list still asks for it. `lymphoma_survivability.death_ledger` is a second candidate, left UNDER REVIEW.
+
+**Census two, constants frozen in default arguments** (`data/frozen_defaults.json`). Python binds a default at
+definition time, so `def f(x=SOME_CONSTANT)` captures the value once and rebinding the constant afterwards never
+reaches `f`. That is the M.119 cache defect with no cache. **59 call sites** freeze a same-module constant, and they
+include the figures CLAUDE.md names as load-bearing: the growth bar (`lymphoma_pkpd.derive`), the burden
+(`lymphoma_nk.derive`, `lymphoma_graft.share_of_the_required_log_kill`), the death cap
+(`lymphoma_survivability.survivable`), and `lawful_brain_window(verdinexor_access=VERDINEXOR_CNS_ACCESS_MEASURED)` --
+pointed, since M.119's rule-15 lesson was about exactly that access figure.
+
+**Three bugs in the detector, all one shape, and this is the more useful half.** It kept counting its own
+*description* of a function as a *use* of it: first its own `def` line (a `.strip()` that deleted the space so
+`startswith("def ")` never fired -- clean bill for all 589), then its own DECLARED table, then its own docstring.
+Each returned a cleaner bill than the truth. All three were caught only by probing the detector with cases it had to
+flag, and all three vanish by reading references from the syntax tree, which ignores string contents.
+
+**Not claimed:** no verdict is shown to be wrong. Both censuses describe whether a change reaches the computation --
+auditability, not biology. Snapshots are data and the check bites on additions.
