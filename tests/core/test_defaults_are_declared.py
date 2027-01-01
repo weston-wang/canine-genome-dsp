@@ -29,6 +29,11 @@ CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
 #: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
 #: reporting horizon) needs only to say so.
 DECLARED: dict[str, str] = {
+    "select_on_reaching_zero.chance_constrained_clearing.required": "0.90, a share of the PRIOR on "
+        "radiosensitivity and never of dogs: the robustness the selection is required to hold at, "
+        "the same share this project's other lines chance-constrain at",
+    "select_on_reaching_zero.alpha_at_the_quantile.required": "0.90, the same share of the PRIOR, "
+        "passed through; reported as robustness and never as a share of dogs",
     "the_anaesthetic_count._death.horizon": "a year, the horizon the ledger's other charges are "
         "read at, so the schedules are compared at the same point",
     "the_anaesthetic_count.every_schedule.logs_needed": "6.5 logs, the burden after the operation "

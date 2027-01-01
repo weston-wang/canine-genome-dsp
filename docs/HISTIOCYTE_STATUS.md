@@ -6771,3 +6771,42 @@ to build.
 **The cheapest outstanding item** is one canine craniospinal planning report — field length, session
 time, and whether brain and spine were treated in the same session. It needs no cohort and no outcome,
 and it is worth 4.3 points of survival at a year on this programme.
+
+## 2027-01-01 — the selection objective rewritten
+
+`core/select_on_reaching_zero.py`. The old objective was the worst margin, which is the holding
+question; the bar is reaching zero inside a course the dog survives. An agent can move that three
+ways — raise the margin, remove logs once, or lengthen the window — and a margin objective sees only
+the first, so an operation, a field, a graft and a longer window all take a dose of zero whatever
+they are worth.
+
+**The defence for leaving it does not hold.** Over this line's five dose variables the day of zero is
+logs × ln10 / margin with the logs fixed, so the two objectives pick the same point. That is a fact
+about this menu, not a property of the solver: it says nothing reported is wrong and nothing about
+whether the next agent is chosen correctly. The menu is about to change in exactly the way that
+bites.
+
+Three objectives on one menu, the one-time agents now among the variables:
+
+| objective | resection | field | window | tablets | margin/day | holds across 90% of the prior |
+| --- | --- | --- | --- | --- | --- | --- |
+| worst margin (as it was) | arbitrary | arbitrary | arbitrary | 1.00 | +0.199 | yes |
+| soonest to zero at the central radiosensitivity | 0.00 | 0.99 | 0.00 | 0.09 | −0.039 | **no** |
+| soonest to zero across 90% of the prior | 1.00 | 1.00 | 0.50 | 1.00 | +0.199 | yes |
+
+Two results. First, the margin objective is **exactly flat** in all three one-time agents — proved by
+moving each across its whole range and reading the objective, not inferred from a low dose — so
+whatever it returns for them is arbitrary. Second, selecting at the **central** radiosensitivity is
+what goes wrong once they are selectable: the field alone removes 9.12 logs there, so the solver
+drops the drugs and accepts a negative margin. Correct arithmetic at that alpha, worthless at the
+bottom of the prior where the same field removes 3.65. So the adopted objective is the day of zero
+that holds across 90% of the radiosensitivity prior, and because the day falls monotonically in alpha
+that quantile is closed form rather than sampled — which is the only reason it is cheap enough to sit
+inside the solver instead of being a check run afterwards.
+
+Under the adopted objective **the five doses do not move** and the menu does: the operation, the field
+and the window are taken, and the drugs are kept. An unchanged programme under a corrected objective
+is the result, not a reason to have skipped the correction. One guard fix along the way: a field is
+not instant, so zero cannot be reached before the last fraction — without that the solver reported a
+day of zero of nought, which is an artefact and not an answer. Wes's entry condition pins the
+resection anyway, so this is a finding about the objective and not a proposal to skip the operation.
