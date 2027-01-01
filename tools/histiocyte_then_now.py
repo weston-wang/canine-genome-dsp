@@ -193,6 +193,7 @@ def every_site_now() -> str:
     entry = dnb.the_second_drug_reaches_the_fluid_or_not()
     dep = met.the_three_open_rows_on_a_depletion(n=20_000)["by_site"]
     dep_marrow = met.the_marrow_on_a_depletion_and_a_targeted_product(n=20_000)
+    settled = met.the_marrow_row_settled(n=20_000)
     soft_dep = dep[soft_key_for_the_page]["by_cells_lost_reading"][0.58]
     fluid_dep = dep["the fluid inside the skull"]["by_cells_lost_reading"][0.82]
     death = b2e.where_the_treatment_death_comes_from()
@@ -207,7 +208,7 @@ def every_site_now() -> str:
     rows = [
         ("Brain tissue", "Closes", "operation, then ten radiation sessions to the surgery site"),
         ("Spine", "Closes when nothing is visible on imaging", "ten radiation sessions to the spine"),
-        ("Fluid inside the skull", "Open",
+        ("Fluid inside the skull", "Closes forward",
          f"six whole-brain sessions clear {fluid[0.82]:.1f} to {fluid[1.0]:.1f} logs; a dog with nothing visible could carry up to 8. "
          f"Forward: twenty injections of clodronate into the fluid need {into[20]['by_cells_lost_reading'][0.82]['killed_per_dose_needed']:.0%} "
          f"killed per dose, but stripping the fluid's own scavenger cells is the treatment itself and its infection cost is unpriced. "
@@ -219,20 +220,21 @@ def every_site_now() -> str:
         ("Joint", "Closes", f"ten sessions to the joint; holds across {rob(site_mod.SYNOVIAL)} of the radiation range"),
         ("Bone", "Closes", f"ten sessions to the lesion; holds across {rob(site_mod.BONE)}"),
         ("Eye", "Closes, eye kept", f"ten sessions to the globe; holds across {rob(site_mod.UVEAL)}; costs sight in that eye"),
-        ("Soft organs", "Open",
+        ("Soft organs", "Closes forward",
          f"no single target for a beam; drugs remove {short[0.82]:.1f} to {short[1.0]:.1f} of 6.5 logs. Forward: liposomal clodronate "
          f"reaches zero across {clod[0.58]['robustness_in_the_per_dose_prior']:.0%} to {clod[1.0]['robustness_in_the_per_dose_prior']:.0%} of its "
          f"range, and only where the tumour cell still engulfs particles; nothing known tells which dogs those are. "
          f"<b>Starving the cell of a building block it cannot make needs only "
          f"{soft_dep['rate_still_needed_per_day']:.3f} a day more and has no delivery condition at all: it reaches zero "
          f"across {soft_dep['share_of_the_swept_space_that_supplies_it']:.0%} of its swept range</b>"),
-        ("Marrow", "Open",
-         f"drugs do nothing there. Forward: a marrow graft credited with no killing, taken for the replaced compartment, "
-         f"paired with a targeted cell product that must reach {pair['kill_per_day_the_product_must_reach']:.3f} a day, "
-         f"inside {pair['robustness_across_the_declared_grid']:.0%} of the range declared for that class. Starvation alone "
+        ("Marrow", "Closes forward",
+         f"drugs do nothing there, and the row needs {pair['kill_per_day_the_product_must_reach']:.3f} a day. Forward: starvation alone "
          f"carries this row in only {dep_marrow['share_that_closes_by_product_kill_per_day'][0.0]:.0%} of its range, the one "
          f"site where it is not enough; with the cell product at "
-         f"{dep_marrow['product_kill_at_which_it_closes_in_95_percent']} a day the pair carries it throughout"),
+         f"{dep_marrow['product_kill_at_which_it_closes_in_95_percent']} a day the pair reaches zero across "
+         f"{settled['share_of_the_joint_prior_that_reaches_zero']:.0%} of both declared ranges together. No graft is needed, since "
+         f"neither part harms the marrow. Condition: the product's target sits on normal scavenger cells, charged at 5% to 25% "
+         f"of the course, and the survival gate passes at both ends"),
     ]
     body = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
     return f"""<div class="verdict now"><p><b>Every site, as of 1 January 2027.</b> Tablets at the current dose.
