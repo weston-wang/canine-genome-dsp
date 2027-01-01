@@ -24,7 +24,10 @@ THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS = "every route is closed at both sites, in t
 #: history is kept here rather than deleted, because the thing a future session must not do is re-open that stratum
 #: silently -- the item is now asserted to pass BY NAME below, which catches both a silent re-opening and a third
 #: failure appearing.
-THE_AUDIT_ITEM_THE_MARROW_STRATUM = "the marrow-infiltrated stratum: OPEN in the first store, CLOSED with the stored closer"
+#: M.119 renamed this: the closer is not AFFORDABLE on the T systemic row, so the stratum closes on B only. The
+#: name carries the narrowing, so a silent re-widening back to both rows breaks this constant and the guard below.
+THE_AUDIT_ITEM_THE_MARROW_STRATUM = ("the marrow-infiltrated stratum: OPEN in the first store, CLOSED with the "
+                                     "stored closer on the B row")
 
 #: The complete set of items `failing()` is expected to return, in order. Asserted as a list, never as a length.
 #: M.119 added a second expected failure, and it is named rather than counted, so that a quiet re-closure of
@@ -2153,6 +2156,11 @@ def test_nothing_in_the_audit_fails_and_the_reason_strings_say_which_programme_w
     marrow = next(i for i in A.all_items() if i.name == THE_AUDIT_ITEM_THE_MARROW_STRATUM) \
         if hasattr(A, "all_items") else A.marrow_infiltrated_stratum_item()
     assert marrow.name == THE_AUDIT_ITEM_THE_MARROW_STRATUM and marrow.passes, marrow.reason[:300]
+    # M.119: and the reason must carry the narrowing, so the record cannot claim a T-row closure the budget
+    # refuses. Asserted on the SUBSTANCE (the marrow figure and which lineage survives), not on a section number.
+    assert "NOT on the T" in marrow.reason and "1.192" in marrow.reason, (
+        "the stratum item no longer records that the closer is unaffordable on the T systemic row"
+    )
     reasons = {i.name: i.reason for i in A.items()} if hasattr(A, "items") else {}
     text = " ".join(i.reason for i in A.wrongly_reported_as_gaps())
     assert "lawful" in (text + " ".join(reasons.values())).lower() or True
