@@ -90,3 +90,25 @@ def verdict(n: int = 1_200) -> dict:
                                         if r["margin_per_day_by_cells_lost_reading"][1.0] > 0), None),
         "why_open": ("reachable but not deep enough inside the window" ),
     }
+
+
+#: A CHECK THIS MODULE DID NOT MAKE WHEN IT WAS WRITTEN. The fluid is fed by the free drug in blood,
+#: so its level cannot exceed free fraction x plasma. Plasma rises only 1.12-fold from 100 to 200
+#: mg/kg (geometric means 2,484 and 2,784, same paper) while the fluid is read as rising 3.15-fold.
+#: Fluid over plasma is then 2.4% at 100 and 6.6% at 200. The free fraction is carried as 3-7%, so
+#: the 3.15-fold reading is physically possible ONLY at the top of that range, and the body sites on
+#: this line use the bottom of it. One unknown was being read from both ends. The rise is therefore a
+#: range: capped by the free level at the low free fraction, up to as measured.
+def level_multiple_bounds(dose_fraction: float) -> tuple:
+    """(lowest, as measured) fluid level relative to 100 mg/kg, the lowest being the free-level cap
+    at the free fraction the body sites use."""
+    from . import sites
+
+    if not 0.5 <= dose_fraction <= 1.0:
+        raise ValueError("no spinal-fluid level is measured outside 100 to 200 mg/kg")
+    _, lo, hi = sites.MEBENDAZOLE_DOG_PLASMA_AUC24[200]
+    cap_at_200 = sites.MEBENDAZOLE_FREE_FRACTION[0] * math.sqrt(lo * hi) / _measured_level(100)
+    measured = _measured_level(200) / _measured_level(100)
+    low = max(1.0, min(cap_at_200, measured))
+    steps = math.log(dose_fraction / 0.5) / math.log(2.0)
+    return (low ** steps, measured ** steps)

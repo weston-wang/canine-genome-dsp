@@ -6380,3 +6380,21 @@ no-operation arm rests on one dog. Skipping the operation moves only the brain-t
 achieved in the fluid by its own crossing, with 0.16 / 0.03 / 0 of the marrow budget left for its
 platelet harm at a spinal marrow fraction of 0.25 / 0.375 / 0.50; at 150 mg/kg it needs 0.712
 (0-34%), with 0.08 / 0 / 0 left. The pairing and the spinal field compete for the marrow.
+
+## 2027-01-01: every site outside the skull, all modalities credited (`core/all_sites.py`)
+
+In hand, route to the bar = cells reach zero by the last dose, tablets at the current 100 mg/kg:
+- JOINT: CLOSES with a 10 x 4 Gy field to the joint. Drugs remove 4.0-6.3 of 6.5 logs, the field 9.1;
+  holds across the whole radiosensitivity prior at every cells-lost reading.
+- BONE: CLOSES with a field to the lesion. Drugs 1.9-2.9 logs; holds in 91-100% of the prior.
+- EYE (uveal): CLOSES with a field to the globe, the eye kept. Drugs 1.7-3.6 logs; 88-100% of the
+  prior. Cost: sight in that eye, on the toxicity budget.
+- SOFT ORGANS: OPEN, not deep enough. No field has an address for seven organs. Drugs remove 6.27 of
+  6.5 logs at 100 mg/kg and 6.51 at 125 when all of the tablets' effect is cell death; 5.0-5.6 at 82%.
+- MARROW: OPEN, not reachable by the drugs (0 logs). Candidate is the graft: its continuing donor
+  effect is derived as 0.046-0.115/day against a bar of 0.0807 (derived_not_blank), holding in 50%.
+CORRECTION TO TONIGHT'S DOSE LEVER: the fluid level was read as rising 3.15-fold from 100 to 200 mg/kg
+while plasma rises 1.12-fold; that is possible only at the top of the 3-7% free-fraction range, and the
+body sites use the bottom. The rise is now a range, 1.42- to 3.15-fold
+(the_dose_lever.level_multiple_bounds). Fluid inside the skull, six whole-brain sessions, 125 mg/kg:
+clears 7.0 / 5.8 logs at the capped end against 8.6 / 7.2 as measured.
