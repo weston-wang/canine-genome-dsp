@@ -3356,3 +3356,45 @@ dosed away from the other -- but the representation is an approximation and is r
 and CD20, at any kill rate the evidence supports, last cell gone on day 174, treatment mortality 1.0% and below the reported
 programme's even at the 95th percentile of the graft's own mortality prior, with every organ budget holding in 99.0% of the
 sampled space. Open for a dog without a donor, and open for a tumour that has lost both antigens.
+
+## M.97 - autologous rescue does not answer the no-donor dog, and a naming bug that failed OPEN
+
+**First, a correction to M.96.** I reported that the catalogue does not carry autologous stem-cell rescue for the systemic
+compartment. It does. The name carries a `[human regimen]` suffix (`lymphoma_sustained.THIOTEPA`) and I had queried it
+without. The agent is present, with potency 0.1300 on `Axis.CYTOTOXIC`, **division-gated True**, efflux_substrate False.
+
+**Worse, the same misspelling was in my own new code.** `COMPARTMENT_REPLACING` keyed the agent without the suffix, so
+`two_phase_budget` did not recognise it as compartment-replacing and charged it across the whole course. **A key that matches
+nothing fails OPEN here** -- the same defect class as the budget keyed by an `Organ` enum that M.50 caught, and it produced a
+wrong answer silently in the direction of refusing the row. Key corrected.
+
+**Scored properly, autologous rescue fails the no-donor dog twice over, and the two reasons are independent.**
+
+| | phase 1 (conditioning alone) | phase 2 | overall | requirement |
+|---|---|---|---|---|
+| allogeneic graft (M.95) | MARROW **0.600**, inside | 0.999, inside | **passes** | 0.11/day, share 1.000 |
+| autologous thiotepa consolidation | MARROW **1.735**, over | 0.999, inside | **refused** | **0.30/day, unchanged** |
+
+1. **It is refused in its own phase, not by stacking.** High-dose thiotepa consumes 1.735 of the marrow budget *alone*, so
+   two-phase charging cannot rescue it -- and that is the mechanistic difference from the graft, whose conditioning in the
+   canine series is not myeloablative and comes in at 0.600. The stored audit note "high-dose thiotepa alone consumes the
+   whole marrow budget" was right, and unlike the graft's marrow objection it is not an artefact of single-phase charging.
+2. **Even if it were affordable it would buy nothing.** Adding it leaves the clearing requirement at **0.30/day, unchanged**,
+   because it is **division-gated** and the binding lineage is a **dormant** cell. Autologous rescue replaces the compartment
+   for dose-limiting purposes but carries no donor reactivity, so it cannot kill E5 the way the matched graft does. The
+   distinction the coordinator drew is exactly what the numbers show.
+
+**Direction of the harm figure, checked rather than assumed.** Thiotepa's mortality is 3 of 55, from **human** high-dose
+chemotherapy with autologous rescue (PMID 42486133), `right_kind_of_dog: False`, and the stored reason transfers it as a
+**FLOOR** for the dog because supportive care after myeloablation is worse in veterinary practice than in a human transplant
+unit. So the canine figure cannot be lower, and the refusal above is computed at the **most favourable** end of that
+transfer. That makes it firmer, not softer.
+
+**So the no-donor stratum's verdict stands at OPEN**, best position 0.22/day at share 0.276 (the reported programme plus the
+antibody at its derived nodal figure, M.86). There is no compartment-replacing option for a dog without a donor in this
+catalogue that is both affordable and able to reach the dormant cell.
+
+**The rabacfosadine dependency, recorded so no later pass drops the drug on its own.** Removing rabacfosadine cuts
+whole-course treatment mortality from 0.2090 to 0.0101 **only where the graft replaces its killing**. Without a donor the
+same removal takes the requirement from 0.30/day to 0.36/day and makes the row worse. **This is a dependency between two
+choices, not a free improvement**: drop rabacfosadine if and only if the graft is given.

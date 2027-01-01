@@ -238,7 +238,10 @@ def pinning_beats_the_margin_objective(ip: str = "B", comp: str = SYSTEMIC, kill
 COMPARTMENT_REPLACING = {
     "allogeneic DLA-identical HCT (graft-versus-lymphoma)": "MARROW",
     "total body irradiation + transplant": "MARROW",
-    "high-dose thiotepa-based consolidation with autologous stem-cell rescue": "MARROW",
+    # The catalogue name carries a "[human regimen]" suffix. Spelling it without the suffix meant two_phase_budget silently
+    # did not recognise this agent as compartment-replacing and charged it across the whole course -- a key that matches
+    # nothing fails OPEN here, which is the same defect class as the budget keyed by an Organ enum that M.50 caught.
+    "high-dose thiotepa-based consolidation with autologous stem-cell rescue [human regimen]": "MARROW",
 }
 
 
