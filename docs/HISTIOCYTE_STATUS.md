@@ -6489,3 +6489,15 @@ against 6.5 logs in the 278-day window: inside the declared 0-0.30/day grid at 0
 55% of it. Graft death once paid 0.203 without a brain mass, 0.427 with one and the gate passes there.
 Row stays OPEN: no canine construct has produced a kill rate, and CD204 sits on normal macrophages,
 which is still unpriced.
+
+## 2027-01-01: the senolytic's entry into the fluid, measured instead of assumed
+
+`derived_not_blank.the_second_drug_reaches_the_fluid_or_not`. The entry figure was a declared prior
+spanning a factor of ten. The licensed BCL-2 inhibitor of the same class, with the same protein-binding
+problem, has been measured in the fluid beside plasma in the same subjects: median 16.7 against
+2,030 ng/mL, a ratio of 0.74% of TOTAL drug on both sides, 13 paired samples (PMID 39286959). Applied
+as a labelled class transfer, an oral dose puts 0.007-0.037 uM in the fluid against the 1-10 uM its own
+dish effect was measured at: SHORT BY 27 TO 1,350 FOLD. The senolytic pairing therefore cannot be
+credited in the fluid from oral dosing at any tablet dose; that answer is available only by injecting
+into the fluid, and no product of this class is made for it. The prior being swept was generous by more
+than an order of magnitude at its low end.
