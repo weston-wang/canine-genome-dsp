@@ -285,3 +285,51 @@ def test_exactly_one_place_reassigns_a_module_constant_at_runtime():
     assert reassigns == ["test_every_field_has_a_consumer.py"], (
         "something now moves a module constant at runtime, which makes every frozen default argument "
         f"a live defect rather than a latent one: {reassigns}")
+
+
+def test_each_census_bites_on_a_planted_fault():
+    """A CLEAN RESULT FROM A SELF-REFERENTIAL SWEEP IS UNPROVEN UNTIL A PLANTED FAULT IS FOUND.
+
+    The lymph node line's uncalled-function detector returned a clean bill across 589 functions and was
+    wrong three times running, each time reporting things CLEANER than they were, and each time because
+    the tool counted its own description of something as a use of it: a declaration in its notes, a
+    mention in a write-up, a single character. This line's own scanner did the same when it matched its
+    own source. Both censuses here count occurrences across the package AND the tests, so both are in
+    that family by construction -- which is why neither is allowed to pass on a clean sweep alone.
+
+    Both faults are planted in a real core module and removed in a finally block, and the NAMES ARE
+    ASSEMBLED FROM PARTS for the same reason the cache scanner's markers are: a literal in this file
+    would be counted as a use and the bite would not fire.
+    """
+    import canine_dsp.core.log_kill as victim
+
+    path = pathlib.Path(victim.__file__)
+    original = path.read_text()
+    analysis = "_".join(("zplanted", "analysis", "only", "a", "guard", "calls"))
+    constant = "_".join(("ZPLANTED", "FROZEN", "CONSTANT"))
+    frozen_fn = "_".join(("zplanted", "reads", "a", "frozen", "default"))
+    try:
+        path.write_text(
+            original
+            + f"\n{constant} = 3.0\n"
+            + f"\n\ndef {analysis}():\n    return 1.0\n"
+            + f"\n\ndef {frozen_fn}(x: float = {constant}):\n    return x\n")
+        only_a_guard, frozen = _census()
+        assert f"log_kill.py::{analysis}" not in only_a_guard, (
+            "a function NOTHING calls at all is the other census's business, not this one")
+        # Make it test-only the way the real ones are: referenced from a test file and nowhere else.
+        probe = pathlib.Path(__file__).with_name("zplanted_probe_test_file.py")
+        probe.write_text(f"# {analysis}\n# {frozen_fn}\n")
+        try:
+            only_a_guard, frozen = _census()
+            assert f"log_kill.py::{analysis}" in only_a_guard, (
+                "the test-only census did not bite on a function referenced only from a test file")
+            assert f"log_kill.py::{frozen_fn}::{constant}" in frozen, (
+                "the frozen-default census did not bite on a constant bound into a default argument")
+            assert f"log_kill.py::{analysis}" not in ANALYSES_WHOSE_ONLY_CONSUMER_IS_A_GUARD
+            assert f"log_kill.py::{frozen_fn}::{constant}" \
+                not in CONSTANTS_FROZEN_INTO_A_DEFAULT_ARGUMENT
+        finally:
+            probe.unlink()
+    finally:
+        path.write_text(original)

@@ -83,13 +83,21 @@ def _the_two_axes_missed_entirely() -> dict:
     mult = thm.the_axis_that_multiplies_rather_than_adds()
     amp = thm.the_axis_that_arrives_once_and_amplifies()
     rec = thm.the_sensitiser_reconciled_with_the_other_lines_refusal()
+    hypoxia = thm.what_the_hypoxic_fraction_does_to_the_sensitiser()
     return {
         "the_sensitiser_is_exempt_from_the_coverage_cap_because":
             mult["WHY_THE_COVERAGE_THEOREM_DOES_NOT_APPLY_TO_IT"],
-        "the_failure_region_with_the_sensitiser":
-            mult["the_failure_region_shrinks"]["share_failing_with_the_best_class_ratio"],
-        "the_failure_region_without_it":
-            mult["the_failure_region_shrinks"]["share_of_the_interval_failing_without_it"],
+        "the_sensitiser_failure_region_is":
+            "WITHDRAWN -- the same oxygen was credited twice; read the ceiling instead",
+        "the_ceiling_of_a_perfect_sensitiser_is":
+            hypoxia["THE_CEILING_OF_A_PERFECT_SENSITISER"],
+        "what_the_brain_tissue_threshold_silently_assumed": hypoxia["WHAT_THE_ROW_ASSUMED"],
+        "logs_the_field_loses_at_one_per_cent_hypoxic":
+            hypoxia["the_loss_where_it_exists"]["at_alpha_0.279_with_one_per_cent_hypoxic"],
+        "share_of_the_joint_prior_where_hypoxia_alone_breaks_a_closure":
+            hypoxia["the_loss_where_it_exists"][
+                "share_of_the_joint_prior_where_hypoxia_alone_turns_a_closure_into_a_failure"],
+        "the_sensitiser_axis_restated": hypoxia["THE_AXIS_RESTATED"],
         "where_the_sensitiser_would_fail": mult["THE_HONEST_LIMIT"],
         "the_premise_of_the_other_lines_refusal_that_this_candidate_escapes":
             rec["THE_PREMISE_ESCAPED"],
@@ -98,6 +106,12 @@ def _the_two_axes_missed_entirely() -> dict:
             amp["the_amplification_arithmetic"]["days_to_cover_the_burden_median"],
         "what_the_amplifying_agent_fails_on_instead_of_depth":
             amp["WHAT_IT_ACTUALLY_FAILS_ON"],
+        "the_amplifying_agents_survivability_is":
+            thm.the_budget_cannot_charge_an_agent_that_multiplies()["HOW_THE_SILENCE_FAILS"],
+        "replicating_candidates_refused_and_the_ground_each_was_refused_on": {
+            name: row["refused_on"] for name, row
+            in thm.the_replicating_candidates_refused_and_why().items()
+            if isinstance(row, dict)},
     }
 
 

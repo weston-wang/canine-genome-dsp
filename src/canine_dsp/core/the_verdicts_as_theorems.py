@@ -2155,7 +2155,13 @@ def the_axis_that_multiplies_rather_than_adds(draws: int = 200000) -> dict:
             f"the top of the class range it closes from alpha >= {alpha_floor_with_the_best_ratio:.3f}."),
         "required_ratio_at_the_bottom_of_the_range": round(needed_at_the_bottom, 2),
         "class_range_of_the_ratio": SENSITISER_ENHANCEMENT_RATIO,
-        "the_failure_region_shrinks": {
+        "*** WITHDRAWN, READ what_the_hypoxic_fraction_does_to_the_sensitiser ***": (
+            "THE SHARES BELOW ARE WITHDRAWN. They priced the sensitiser as MULTIPLYING the measured "
+            "radiosensitivity, and that figure already contains the oxygen effect of the tumours it was "
+            "read from, so the same oxygen was counted twice. A perfect sensitiser's CEILING is the "
+            "h = 0 reading, which is the figure this row already carries. Kept visible rather than "
+            "deleted, as this line keeps every superseded result."),
+        "the_failure_region_shrinks_WITHDRAWN": {
             "share_of_the_interval_failing_without_it": round(failure_before, 3),
             "share_failing_with_the_best_class_ratio": round(failure_after, 3),
             "share_of_the_joint_prior_that_closes": round(closes / draws, 3),
@@ -2315,5 +2321,239 @@ def the_sensitiser_reconciled_with_the_other_lines_refusal() -> dict:
         "the_verdict_after_reconciliation": (
             "THE AXIS STANDS HERE. The other line's proof is sound and is not contradicted: it refutes a "
             "sensitiser whose selectivity is a delivery ratio, and this one's is not."
+        ),
+    }
+
+
+def the_budget_cannot_charge_an_agent_that_multiplies() -> dict:
+    """CHECKED BEFORE THE REPLICATING AGENT IS ALLOWED TO CARRY ANY WEIGHT, on the lymph node line's
+    reasoning and none of its figures.
+
+    THE BUDGET'S ONE LEVER IS DE-RATING: `toxicity.derated_potency` cuts an agent's dose by the factor
+    its axis demands and cuts its kill by the same factor. BOTH HALVES OF THAT IDENTITY FAIL FOR A
+    REPLICATING AGENT, AND THEY FAIL IN OPPOSITE DIRECTIONS, which is worse than either alone:
+
+      - THE HARM IS NOT DOSE-LINEAR. Halving an inoculum of something that multiplies to the same level
+        does not halve the damage; it delays it by one or two cycles. So the lever that makes room in the
+        budget DOES NOT EXIST FOR THIS CLASS.
+      - THE KILL IS NOT DOSE-LINEAR EITHER, and this line's own arithmetic says so. The amplification
+        above needs n = need / log10(burst) cycles FROM ONE FOUNDER -- the founder count does not appear
+        in the expression at all. A model whose kill is independent of dose cannot be de-rated to fit.
+
+    WHICH DIRECTION THE SILENCE FAILS IN, AND IT IS THE DANGEROUS ONE: this agent is on the forward track
+    and carries NO ToxicityProfile, so `axis_loads` sums nothing for it and `tolerable` returns True.
+    AN OMITTED CHARGE READS AS A PASS. Its survivability is therefore NOT ASSESSED rather than assessed
+    and cleared, and that is what this function exists to say in the place a verdict is read.
+
+    WHAT A HONEST CHARGE WOULD NEED -- stated so the gap is a shape rather than a shrug: a harm term in
+    the units the agent actually works in, which is PEAK REPLICATION IN NORMAL TISSUE AND ITS DURATION,
+    not milligrams per kilogram. This line has no such term and no canine figure for one.
+    """
+    return {
+        "THE_LEVER_THAT_DOES_NOT_EXIST": (
+            "DE-RATING. toxicity.derated_potency cuts dose and kill by one factor; for a replicating "
+            "agent NEITHER the harm NOR the kill is proportional to the inoculum, so the factor is "
+            "meaningless in both the numerator and the denominator."
+        ),
+        "the_proof_that_the_kill_is_dose_independent_in_this_model": (
+            "n = need / log10(burst) CONTAINS NO FOUNDER COUNT. The arithmetic was written from a single "
+            "founder, which is the honest form for an agent that amplifies -- and it is exactly why the "
+            "budget's dose lever has nothing to act on."
+        ),
+        "HOW_THE_SILENCE_FAILS": (
+            "TOWARD A PASS. The agent carries no ToxicityProfile, so axis_loads sums nothing and "
+            "tolerable() returns True. AN OMITTED CHARGE READS AS A CLEARED ONE. ITS SURVIVABILITY IS "
+            "NOT ASSESSED, AND IS REPORTED AS NOT ASSESSED RATHER THAN AS CLEARED."
+        ),
+        "what_an_honest_charge_would_be_in_the_units_of": (
+            "PEAK REPLICATION IN NORMAL TISSUE AND ITS DURATION, not milligrams per kilogram. No canine "
+            "figure for it exists on this line or in what was searched."
+        ),
+        "the_effect_on_the_axis_verdict": (
+            "THE AXIS STANDS AS A FORWARD CANDIDATE AND ITS BURDEN ARITHMETIC IS UNCHANGED -- the 6.79 "
+            "logs in a median 5.3 days is a statement about replication, not about safety. What is "
+            "withdrawn is any reading of it as survivable."
+        ),
+    }
+
+
+def the_replicating_candidates_refused_and_why() -> dict:
+    """Three further candidates in the same class, each refused on its own ground rather than by the
+    class argument -- because a class refusal would also have taken the two that survive.
+
+    CANINE DISTEMPER IS THE INSTRUCTIVE ONE AND THE REASON THIS SEARCH ENDS HERE. It is the single virus
+    that naturally reaches the dog brain, and it infects most lymphoma cells taken from real dogs. But
+    IT GETS IN BY BEING THE VIRUS THAT INFLAMES THE BRAIN: the entry and the harm are one mechanism, so
+    no attenuation, carrier or route separates them. And that is not an inference. According to PubMed,
+    the VACCINE strain itself has been confirmed in brain lesions: two litters with the vaccine strain
+    identified in affected tissue, two of five puppies developing neurological signs with encephalitis
+    at autopsy (PMID 38142559, DOI 10.1016/j.cimid.2023.102114), and nine New Zealand puppies with
+    encephalitis or meningoencephalitis whose whole genome sequencing matched a vaccine vial at 99.9%
+    (PMID 40204343, DOI 10.1080/00480169.2025.2481896). THE ATTENUATED FORM REACHES THE BRAIN AND CAUSES
+    THE LESION. Same test this line used on the marrow product and the ported enzyme: where the toxicity
+    IS the mechanism, it cannot be engineered away at that target.
+    """
+    return {
+        "reovirus": {
+            "refused_on": "MEASUREMENT, NOT MECHANISM",
+            "the_figure": "four of ten canine lymphoma lines susceptible",
+            "why_that_is_fatal_here": (
+                "A coin-flip on susceptibility is a STRATUM this line cannot observe in the patient, and "
+                "an unobservable stratum is not a stratum. It would reintroduce a share of dogs."
+            ),
+        },
+        "newcastle_disease_virus": {
+            "refused_on": "BIODISTRIBUTION",
+            "the_figure": (
+                "after a large intravenous dose, recovered from kidney, salivary gland, lung and stomach "
+                "AND NOWHERE IN THE BRAIN"
+            ),
+            "why_that_is_fatal_here": (
+                "The row being searched is the OUTER BRAIN. A measured absence at the one site that "
+                "matters is not a dose question."
+            ),
+        },
+        "canine_distemper_virus": {
+            "refused_on": "MECHANISM IS THE TOXICITY",
+            "the_figure": (
+                "the attenuated VACCINE strain confirmed in brain lesions of puppies with "
+                "post-vaccinal encephalitis, by immunohistochemistry and by whole genome sequencing "
+                "matching a vaccine vial at 99.9% (PMID 38142559; PMID 40204343)"
+            ),
+            "why_that_is_fatal_here": (
+                "ITS WAY IN IS ITS WAY OF DOING HARM. The neurotropism that makes it the one virus "
+                "reaching the dog brain is the same property that inflames it, so no better version "
+                "helps -- the refusal survives any future attenuation."
+            ),
+        },
+        "WHAT_SURVIVES_AND_ON_WHAT_CONDITION": (
+            "The Zika candidate, which reaches the brain and SPARES NORMAL NEURONS -- the one report in "
+            "this class where the entry and the harm come apart -- and the adenovirus only where "
+            "pre-existing immunity is handled. BOTH ARE FORWARD, AND NEITHER IS SURVIVABILITY-ASSESSED: "
+            "read the_budget_cannot_charge_an_agent_that_multiplies before quoting either."
+        ),
+        "THE_VACCINE_STRAIN_QUESTION_IS_OURS_TOO": (
+            "The adenovirus candidate is itself a core-vaccine organism, flagged here as a CLEARANCE "
+            "liability. The distemper finding shows the other edge of the same coin: a vaccine strain "
+            "can be both cleared fast AND capable of the lesion. The two readings are not in tension -- "
+            "immunity bounds the KILL and does not bound the HARM."
+        ),
+    }
+
+
+#: Oxygen enhancement ratio: how many times more dose a fully anoxic cell needs for the same kill.
+#: A textbook constant of radiobiology, 2.5-3.0, not a figure of this disease.
+OXYGEN_ENHANCEMENT_RATIO = (2.5, 3.0)
+#: Oxygen diffusion distance from a capillary, micrometres. The distance beyond which a cell is
+#: starved -- so a deposit smaller than this has NO hypoxic core to attack.
+OXYGEN_DIFFUSION_DISTANCE_UM = (100.0, 200.0)
+#: Cells per cubic centimetre of solid tumour, swept because packing is not measured here.
+CELLS_PER_CM3_RANGE = (1e8, 1e9)
+
+
+def what_the_hypoxic_fraction_does_to_the_sensitiser(draws: int = 200000) -> dict:
+    """*** THIS WITHDRAWS THE FAILURE-REGION FIGURE REPORTED FOR THE SENSITISER EARLIER TODAY. ***
+
+    Prompted by the spleen line's argument that an agent acting on a subgroup cannot beat the size of
+    that subgroup. Taking it seriously found a worse defect, and it is mine: THE SENSITISER WAS PRICED
+    AS MULTIPLYING THE MEASURED RADIOSENSITIVITY, AND THE MEASURED RADIOSENSITIVITY ALREADY CONTAINS
+    WHATEVER OXYGEN EFFECT THE TUMOURS IT WAS READ FROM HAD. Multiplying it by an enhancement ratio
+    credits the same oxygen twice.
+
+    THE CORRECT TWO-COMPARTMENT FORM. With a hypoxic fraction h and an oxygen enhancement ratio q,
+        surviving = (1 - h) * 10^(-a*BED/ln10) + h * 10^(-a*BED/(q*ln10))
+    and a perfect sensitiser sets the second exponent equal to the first. SO ITS CEILING IS EXACTLY THE
+    h = 0 READING AND NOT ONE LOG BEYOND IT.
+
+    WHICH TURNS THE RESULT INSIDE OUT, AND THIS IS THE FINDING:
+      - The 0.279 threshold this line carries for brain tissue IS AN h = 0 THRESHOLD. It was derived
+        with no hypoxic compartment at all, so it assumed the very thing the sensitiser would supply.
+      - Therefore the sensitiser BUYS NOTHING ABOVE THE FIGURE ALREADY CARRIED. It only protects that
+        figure from being wrong. IT IS INSURANCE AGAINST A LOSS THE ROW HAS NOT PRICED, NOT A GAIN.
+      - And the loss is large where it exists: at a = 0.279, a hypoxic fraction of one per cent takes
+        the field from 6.785 logs to 4.711. THE ROW WAS OVERSTATED, NOT UNDERSTATED, wherever h > 0.
+    So the spleen argument is right in sign and the honest statement is stronger than its version: THE
+    SUBGROUP'S SIZE BOUNDS THE LOSS RATHER THAN THE GAIN, and the loss is what was assumed away.
+
+    WHETHER h > 0 HERE IS A GEOMETRY QUESTION WITH A DEFINITE ANSWER. Oxygen reaches 100-200 um from a
+    capillary, so a deposit smaller than that has no starved core: the smallest cluster that can hold one
+    is 2.6 to 4.5 logs of cells depending on packing. A MARGIN RESIDUAL OF INFILTRATING SINGLE CELLS HAS
+    NO HYPOXIC COMPARTMENT AT ALL, and the row stands as scored with the sensitiser UNNECESSARY. A
+    residual left as a few macroscopic nodules does, and there the row was overstated and the sensitiser
+    is needed merely to return it to par. THE AXIS IS THEREFORE EITHER UNNECESSARY OR INDISPENSABLE AND
+    NEVER MARGINAL -- which is why a failure-region share was the wrong form for it in the first place.
+    """
+    import math
+    import random
+
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+
+    def delivered(alpha: float, h: float, q: float, sensitised: bool) -> float:
+        oxic = 10.0 ** (-alpha * per_alpha)
+        hypoxic = oxic if sensitised else 10.0 ** (-alpha * per_alpha / q)
+        return -math.log10((1.0 - h) * oxic + h * hypoxic)
+
+    rng = random.Random(20270103)
+    overstated = 0
+    worst_loss = 0.0
+    for _ in range(draws):
+        alpha = rng.uniform(lo, hi)
+        q = rng.uniform(*OXYGEN_ENHANCEMENT_RATIO)
+        h = 10.0 ** rng.uniform(-4.0, math.log10(0.30))
+        loss = delivered(alpha, 0.0, q, False) - delivered(alpha, h, q, False)
+        worst_loss = max(worst_loss, loss)
+        if delivered(alpha, 0.0, q, False) >= need > delivered(alpha, h, q, False):
+            overstated += 1
+
+    smallest_cluster = tuple(sorted(
+        round(math.log10(4.0 / 3.0 * math.pi * (d * 1e-4) ** 3 * dens), 2)
+        for d in OXYGEN_DIFFUSION_DISTANCE_UM for dens in CELLS_PER_CM3_RANGE))
+
+    return {
+        "*** THIS WITHDRAWS THE SENSITISER FAILURE REGION OF 0.442 TO 0.054 ***": (
+            "IT PRICED THE SENSITISER AS MULTIPLYING THE MEASURED RADIOSENSITIVITY, AND THE MEASURED "
+            "RADIOSENSITIVITY ALREADY CONTAINS THE OXYGEN EFFECT OF THE TUMOURS IT WAS READ FROM. The "
+            "same oxygen was credited twice. No share replaces it, because the axis is not marginal."
+        ),
+        "THE_CEILING_OF_A_PERFECT_SENSITISER": (
+            "EXACTLY THE h = 0 READING. It sets the hypoxic exponent equal to the oxic one and can do "
+            "nothing further, so it cannot exceed the figure this row already carries."
+        ),
+        "WHAT_THE_ROW_ASSUMED": (
+            "THE 0.279 THRESHOLD IS AN h = 0 THRESHOLD, derived with no hypoxic compartment -- it "
+            "ASSUMED the very thing a sensitiser would supply. THE ROW WAS OVERSTATED WHEREVER h > 0."
+        ),
+        "the_loss_where_it_exists": {
+            "at_alpha_0.279_with_one_per_cent_hypoxic": round(
+                delivered(0.279, 0.0, 2.75, False) - delivered(0.279, 0.01, 2.75, False), 3),
+            "largest_loss_over_the_joint_prior": round(worst_loss, 3),
+            "share_of_the_joint_prior_where_hypoxia_alone_turns_a_closure_into_a_failure":
+                round(overstated / draws, 3),
+        },
+        "WHETHER_A_HYPOXIC_COMPARTMENT_EXISTS_HERE_IS_GEOMETRY": {
+            "oxygen_diffusion_distance_um": OXYGEN_DIFFUSION_DISTANCE_UM,
+            "smallest_cluster_that_can_hold_a_starved_core_logs_of_cells": smallest_cluster,
+            "the_reading": (
+                "A MARGIN RESIDUAL OF INFILTRATING SINGLE CELLS HAS NO HYPOXIC COMPARTMENT AT ALL: every "
+                "cell is inside the diffusion distance, h = 0, the row stands as scored and THE "
+                "SENSITISER IS UNNECESSARY. A residual left as a few macroscopic nodules does have one, "
+                "and there the row was OVERSTATED and the sensitiser is needed to return it to par."),
+        },
+        "THE_AXIS_RESTATED": (
+            "EITHER UNNECESSARY OR INDISPENSABLE, NEVER MARGINAL, and which of the two is decided by the "
+            "SIZE DISTRIBUTION OF THE RESIDUAL rather than by any property of the drug. That is why a "
+            "failure-region share was the wrong form: it averaged over a dichotomy."
+        ),
+        "WHAT_THE_TWO_RANDOMISED_HUMAN_TRIALS_DO_NOT_SUPPORT": (
+            "Both were in LARGE BULKY TUMOURS, which is exactly where the hypoxic fraction is large. They "
+            "bound the class's effect in the nodule case and say NOTHING about a microscopic oxic margin "
+            "-- and in the microscopic case the mechanism itself says the effect is zero."
+        ),
+        "the_fourth_instance_of_one_family": (
+            "THE PROPERTY AN AGENT WORKS BY IS THE PROPERTY BEING OCCULT TAKES AWAY. Dividing, inflaming, "
+            "growing vessels, and now BEING HYPOXIC. A small deposit is well oxygenated for the same "
+            "reason it is out of cycle and does not recruit vessels: IT IS SMALL."
         ),
     }

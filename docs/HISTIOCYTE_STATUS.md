@@ -9258,3 +9258,109 @@ because the module is imported afresh next run. It bites only where something re
 So the 56 are **latent, not live**, which is the honest reading and why they are recorded rather than
 rewritten; a guard asserts that exactly one place reassigns a constant, and will say so if that changes. The
 one place it *was* live, the lens constraint, is already repaired.
+
+## 2027-01-01 — THE REPLICATING AGENT IS NOT SURVIVABILITY-ASSESSED, AND THREE MORE REFUSALS
+
+The lymph node line searched the same class and found that the safety budget cannot charge an agent that
+multiplies. Checked here before the candidate carried any weight; none of its figures used.
+
+**The budget's one lever is de-rating, and both halves of that identity fail for a replicating agent — in
+opposite directions.** `toxicity.derated_potency` cuts dose and kill by a single factor. The harm is not
+dose-linear, because halving an inoculum of something that grows back to the same level delays the damage
+rather than halving it. **And the kill is not dose-linear either, by this line's own expression:** the
+amplification needs `n = need / log10(burst)` cycles *from one founder* — the founder count does not appear
+in it at all. A model whose kill does not move with dose has nothing for the budget's lever to act on.
+
+**Which direction the silence fails in, and it is the dangerous one:** the agent is on the forward track and
+carries no toxicity profile, so `axis_loads` sums nothing for it and `tolerable()` returns True. **An omitted
+charge reads as a cleared one.** Its survivability is therefore recorded as **not assessed**, not as cleared,
+in the place a verdict is read. The burden arithmetic is unchanged — 6.79 logs in a median 5.3 days is a
+statement about replication, not about safety — and what is withdrawn is any reading of it as survivable. An
+honest charge would be in units of **peak replication in normal tissue and its duration**, not mg/kg, and no
+canine figure for one exists in what was searched.
+
+### Three further candidates, each refused on its own ground
+
+A class refusal would also have taken the two that survive, so each names its own.
+
+| candidate | refused on | the figure |
+|---|---|---|
+| reovirus | **measurement** | four of ten canine lymphoma lines susceptible — a coin flip on susceptibility is a stratum this line cannot observe in the patient, and that reintroduces a share of dogs |
+| Newcastle disease virus | **biodistribution** | after a large intravenous dose, recovered from kidney, salivary gland, lung and stomach **and nowhere in the brain** — a measured absence at the one site that matters |
+| canine distemper | **the mechanism is the toxicity** | see below |
+
+**Distemper is the instructive failure and the reason this search ends here.** It is the one virus that
+naturally reaches the dog brain, and it infects most lymphoma cells taken from real dogs — but **it gets in
+by being the virus that inflames the brain**, so entry and harm are one mechanism. That is not an inference.
+According to PubMed the **attenuated vaccine strain itself** has been confirmed in brain lesions: two litters
+with the vaccine strain identified in affected tissue and encephalitis at autopsy
+([DOI](https://doi.org/10.1016/j.cimid.2023.102114), PMID 38142559), and nine New Zealand puppies with
+encephalitis whose whole genome sequencing matched a vaccine vial at **99.9%**
+([DOI](https://doi.org/10.1080/00480169.2025.2481896), PMID 40204343). No better version helps — the same
+test that decided the marrow product and the ported enzyme.
+
+**And the vaccine-strain question is ours too.** The adenovirus candidate is itself a core-vaccine organism,
+flagged here as a clearance liability. Distemper shows the other edge of the same coin: a vaccine strain can
+be both cleared quickly *and* capable of the lesion. The two readings are not in tension — **immunity bounds
+the kill and does not bound the harm.**
+
+What survives is the Zika candidate, the one report in this class where entry and harm come apart (normal
+neurons spared), and the adenovirus only where pre-existing immunity is handled. Both forward, neither
+survivability-assessed.
+
+## 2027-01-01 — THE SENSITISER'S FAILURE REGION IS WITHDRAWN, AND THE ROW WAS OVERSTATED NOT UNDERSTATED
+
+The spleen line argued that an agent acting on a subgroup cannot beat the size of that subgroup. Taking it
+seriously found a worse defect, and it is mine.
+
+**I priced the sensitiser as multiplying the measured radiosensitivity, and the measured radiosensitivity
+already contains whatever oxygen effect the tumours it was read from had.** The same oxygen was credited
+twice. With a hypoxic fraction *h* and an oxygen enhancement ratio *q*, the correct form is
+
+    surviving = (1 − h)·10^(−α·BED/ln10) + h·10^(−α·BED/(q·ln10))
+
+and a perfect sensitiser sets the second exponent equal to the first. **So its ceiling is exactly the h = 0
+reading and not one log beyond it.** The shares 0.442 → 0.054 are withdrawn, kept visible rather than
+deleted, and no share replaces them.
+
+**Which turns the result inside out.** The 0.279 threshold this line carries for brain tissue **is an h = 0
+threshold** — derived with no hypoxic compartment at all, so it assumed the very thing a sensitiser would
+supply. Therefore the sensitiser **buys nothing above the figure already carried; it protects that figure
+from being wrong.** It is insurance against a loss the row has not priced, not a gain. And the loss is large
+where it exists: at α = 0.279 a hypoxic fraction of **one per cent** takes the field from 6.785 logs to
+4.711, a **2.32-log** loss, and over the joint prior hypoxia alone turns a closure into a failure in **0.46**
+of draws. **The row was overstated wherever h > 0.** The spleen argument is right in sign, and the honest
+statement is stronger than its version: **the subgroup's size bounds the loss rather than the gain, and the
+loss is what was assumed away.**
+
+**Whether a hypoxic compartment exists here is geometry with a definite answer.** Oxygen reaches 100–200 µm
+from a capillary, so a deposit smaller than that has no starved core: the smallest cluster that can hold one
+is **2.6 to 4.5 logs of cells** depending on packing, against a residual of 6.5 logs. A margin residual of
+infiltrating single cells has **no hypoxic compartment at all** — every cell is inside the diffusion distance,
+the row stands as scored and the sensitiser is **unnecessary**. A residual left as a few macroscopic nodules
+does have one, and there the row was overstated and the sensitiser is needed merely to return it to par.
+
+**So the axis is either unnecessary or indispensable and never marginal**, and which it is turns on the size
+distribution of the residual rather than on any property of the drug. That is why a failure-region share was
+the wrong form: it averaged over a dichotomy. The class's two randomised human trials were both in large
+bulky tumours, which is exactly where the hypoxic fraction is large; they bound the nodule case and say
+nothing about a microscopic oxic margin, where the mechanism itself says the effect is zero.
+
+**Fourth instance of one family: the property an agent works by is the property being occult takes away** —
+dividing, inflaming, growing vessels, and now being hypoxic. A small deposit is well oxygenated for the same
+reason it is out of cycle and does not recruit vessels: it is small.
+
+### Both censuses now bite on a planted fault
+
+A clean result from a self-referential sweep is unproven until a planted fault is found — another line's
+uncalled-function detector returned a clean bill across 589 functions and was wrong three times running, each
+time because the tool counted its own description of something as a use of it. Both censuses here count
+occurrences across the package *and* the tests, so both are in that family by construction. A fault is now
+planted in a real core module for each, with the names assembled from parts so this file's own text is not
+counted as a use, and each census is asserted to bite. **Also checked and found absent here:** a function
+whose docstring claims to derive a quantity the model still takes as assumed. One candidate came up and is a
+genuine back-test of the model against a measured response, not a stranded derivation.
+
+None of the 56 frozen defaults sits on a quantity any guard here rigs at runtime, which is asserted rather
+than claimed: exactly one place in the repository reassigns a module constant, and it plants a new name
+rather than moving an existing figure.

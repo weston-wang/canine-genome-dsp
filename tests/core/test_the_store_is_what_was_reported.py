@@ -766,11 +766,13 @@ def test_the_multiplying_axis_is_not_capped_by_coverage_and_shrinks_the_failure_
     assert "HAS NONE" in r["WHY_THE_COVERAGE_THEOREM_DOES_NOT_APPLY_TO_IT"], (
         "the record must say WHY the cap does not bind, not merely that it does not"
     )
-    shrink = r["the_failure_region_shrinks"]
-    assert shrink["share_failing_with_the_best_class_ratio"] < shrink[
-        "share_of_the_interval_failing_without_it"], (
-        "the axis must reduce the failure region or it is not worth the name"
+    withdrawn = [k for k in r if "WITHDRAWN" in k and "hypoxic" in (k + str(r[k]))]
+    assert withdrawn, (
+        "the failure-region shares were withdrawn on 2027-01-01 because they credited the same oxygen "
+        "twice; this guard used to assert the shrink and now asserts the withdrawal is recorded where "
+        "the figure is read, so a later session cannot quietly take the shares back"
     )
+    assert "the_failure_region_shrinks_WITHDRAWN" in r, "the superseded shares stay visible, not deleted"
     assert any("MECHANISM_NOT_DELIVERY" in k for k in r), (
         "the selectivity must be mechanistic, since a sensitiser that raised normal brain equally buys "
         "nothing"
@@ -827,8 +829,79 @@ def test_both_new_axes_reach_the_computation_path_and_not_only_a_guard():
     from canine_dsp.core import current_position as cp
 
     claims = cp.live_claims()
-    for key in ("the_failure_region_with_the_sensitiser",
+    for key in ("the_ceiling_of_a_perfect_sensitiser_is",
+                "what_the_brain_tissue_threshold_silently_assumed",
                 "the_premise_of_the_other_lines_refusal_that_this_candidate_escapes",
-                "what_the_amplifying_agent_fails_on_instead_of_depth"):
+                "what_the_amplifying_agent_fails_on_instead_of_depth",
+                "the_amplifying_agents_survivability_is"):
         assert key in claims, f"{key} is computed but reaches no verdict"
-    assert claims["the_failure_region_with_the_sensitiser"] < claims["the_failure_region_without_it"]
+    assert "WITHDRAWN" in claims["the_sensitiser_failure_region_is"], (
+        "the withdrawal has to reach the verdict too, not only the module that computes it"
+    )
+
+
+def test_the_replicating_agent_is_not_reported_as_survivable():
+    """THE DANGEROUS DIRECTION IS A PASS BY OMISSION. Carrying no toxicity profile makes axis_loads sum
+    nothing and tolerable() return True, so the reading has to be NOT ASSESSED rather than cleared."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_budget_cannot_charge_an_agent_that_multiplies()
+    assert "NOT ASSESSED" in r["HOW_THE_SILENCE_FAILS"]
+    assert "TOWARD A PASS" in r["HOW_THE_SILENCE_FAILS"], (
+        "which direction an absent charge fails in is the whole point of recording it"
+    )
+    assert "NEITHER the harm NOR the kill" in r["THE_LEVER_THAT_DOES_NOT_EXIST"], (
+        "both halves of the de-rating identity fail, not just the harm half"
+    )
+    assert "NO FOUNDER COUNT" in r["the_proof_that_the_kill_is_dose_independent_in_this_model"], (
+        "the dose-independence must be shown from this line's own expression, not asserted"
+    )
+    assert "UNCHANGED" in r["the_effect_on_the_axis_verdict"], (
+        "the burden arithmetic is a statement about replication and is not withdrawn by a safety gap"
+    )
+
+
+def test_each_refused_replicating_candidate_is_refused_on_its_own_ground():
+    """A class refusal would have taken the two that survive, so each refusal names its own ground."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_replicating_candidates_refused_and_why()
+    grounds = {name: row["refused_on"] for name, row in r.items() if isinstance(row, dict)}
+    assert len(set(grounds.values())) == len(grounds), (
+        "three candidates refused on three distinct grounds, or the class argument is doing the work"
+    )
+    assert "MECHANISM IS THE TOXICITY" in grounds["canine_distemper_virus"]
+    distemper = r["canine_distemper_virus"]["the_figure"]
+    assert "VACCINE" in distemper and "99.9%" in distemper, (
+        "the refusal rests on the attenuated strain being found in the lesion, which is the "
+        "measurement that makes it survive any future attenuation"
+    )
+    assert "bounds the KILL and does not bound the HARM" in r["THE_VACCINE_STRAIN_QUESTION_IS_OURS_TOO"]
+
+
+
+def test_the_sensitisers_ceiling_is_the_no_hypoxia_reading_and_the_row_assumed_it():
+    """The repair that replaced the withdrawn shares. A perfect sensitiser sets the hypoxic exponent
+    equal to the oxic one, so it cannot pass the figure the row already carries -- and that figure was
+    derived with no hypoxic compartment, so the row ASSUMED what the sensitiser would supply."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.what_the_hypoxic_fraction_does_to_the_sensitiser(draws=20000)
+    assert "h = 0 READING" in r["THE_CEILING_OF_A_PERFECT_SENSITISER"]
+    assert "OVERSTATED" in r["WHAT_THE_ROW_ASSUMED"], (
+        "the direction matters: hypoxia makes the row worse than scored, not better"
+    )
+    loss = r["the_loss_where_it_exists"]
+    assert loss["at_alpha_0.279_with_one_per_cent_hypoxic"] > 1.0, (
+        "if one per cent hypoxic cost less than a log the dichotomy would not be worth stating"
+    )
+    geometry = r["WHETHER_A_HYPOXIC_COMPARTMENT_EXISTS_HERE_IS_GEOMETRY"]
+    smallest = geometry["smallest_cluster_that_can_hold_a_starved_core_logs_of_cells"]
+    assert min(smallest) > 2.0 and max(smallest) < 6.5, (
+        "the starved-core threshold must sit BELOW the residual burden and above a single cell, or the "
+        "geometry decides nothing"
+    )
+    assert "INFILTRATING SINGLE CELLS HAS NO HYPOXIC COMPARTMENT" in geometry["the_reading"]
+    assert "NEVER MARGINAL" in r["THE_AXIS_RESTATED"], (
+        "a failure-region share averages over a dichotomy, which is why it was the wrong form"
+    )
