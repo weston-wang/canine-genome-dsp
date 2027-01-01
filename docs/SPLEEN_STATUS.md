@@ -7862,3 +7862,51 @@ the vaccine, so the recalibrated κ is a floor for the combination rather than a
 **The stage I row, recorded and not used:** 3 of 3 alive at one year against 14%, median 469 days
 against 139 (p = 0.0333), κ = 0.704. Striking, and n = 3. This line does not let a handful of cases
 raise a population parameter.
+
+## 2027-01-01 — The plateau shape, built and scored (P48)
+
+**What the gap actually was, which is not what I first said.** It is *not* a missing outcome state:
+route 3 already exists as birth-and-death extinction (`too_small_to_regrow`, `simulate(birth_rate=)`)
+and `tumour_died_out` already is a cure fraction. The gap is the **shape of the prior**.
+`p["vaccine"] ~ U(0.42, 0.58)` is a narrow band about the population mean, so every dog receives
+almost the same modest effect, and a distribution with no mass above growth produces no tail at any
+value. **A plateau is a mixture, not a mean.**
+
+The trial says the effect is not uniform, in its own results (Engbersen 2025, PMID 41009669, read in
+full): every dog seroconverted but there was "considerable inter-individual variability in antibody
+titers", the median barely moved while 44% passed one year, and the authors record no correlation
+between titre and outcome, in this study or two earlier ones.
+
+**Built with nothing tuned.** `vaccine_mixture` holds the mean at 0.50, the centre of the recorded
+prior, and changes only the shape: a share s respond at r, the rest at (0.50 − s·r)/(1 − s).
+s ~ U(0.10, 0.60); r swept from the recorded top (0.58) past growth (1.0).
+
+| setting | slow | band | fast |
+|---|---|---|---|
+| recorded uniform U(0.42, 0.58) | 0.000 | 0.820 | 1.000 |
+| responders 10% at 0.58 of growth | 0.000 | 0.815 | 1.000 |
+| responders 25% at 1.00 of growth | 0.132 | 0.761 | 1.000 |
+| responders 25% at 1.60 of growth | 0.237 | 0.607 | 0.999 |
+| responders 44% at 1.00 of growth | 0.197 | 0.682 | 0.999 |
+| responders 60% at 0.80 of growth | 0.118 | 0.742 | 0.999 |
+
+**1. The shape is real.** A tail-shaped effect with the same mean produces slow-stratum cures where a
+uniform effect produces none. So P47's finding was a genuine representational gap, not a preference.
+
+**2. It is a trade, not a gain — and this is the part worth keeping.** Every setting that lifts the
+slow row lowers the band, and at 25% / 1.60 the band loses 0.213 while the slow row gains 0.237,
+roughly a wash. That is the signature of a mean-preserving spread: holding the mean means giving some
+dogs more is giving the rest less, and the non-responders who used to clear stop clearing. **A plateau
+does not manufacture cures; it moves them from the dogs the mean was carrying.**
+
+**3. No row's verdict changes**, for two independent reasons. Every responder effect at or below the
+recorded top (0.58) leaves the slow row at 0.000 exactly — the row moves only once responders are put
+*above growth*, which is P45's inequality again, and no measurement puts the vaccine there; that
+region is swept past the top of the record rather than read from it. And responder status is **not
+observable** (the trial found no titre-to-outcome correlation), so under the standing rule it is a
+prior, not a stratum. The mixture is robustness and never a verdict.
+
+**What would change it**, named rather than left open: a measurement putting the *responders' own*
+effect above growth, or an observable marker making responder status a stratum. The titre assay is
+disqualified for the second by the authors' own negative correlation, so the marker would have to be
+something else.

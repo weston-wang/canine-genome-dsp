@@ -332,6 +332,7 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         STORED["forward_track_for_the_brain_row"]["neither_track_moves_the_other"]
     out["forward_track_for_the_brain_row"] = _fwd
     out["body_rows"]["clear_then_hold"] = P.p45_clear_then_hold()
+    out["body_rows"]["the_plateau_shape"] = P.p48_the_plateau_shape()
     out["body_rows"]["which_endpoint_the_vaccine_potency_came_from"] = \
         P.p47_which_endpoint_the_vaccine_potency_came_from()
     out["body_rows"]["the_maintenance_module"] = \

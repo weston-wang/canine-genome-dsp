@@ -1477,3 +1477,59 @@ def the_corrected_reading(n: int = 8000, seed: int = 41) -> dict:
                                     "which is an immune kill"),
         "labelled_as_a_correction_to_a_bound": True,
     }
+
+
+# =============================================================================================
+# THE MISSING SHAPE, BUILT (2027-01-01, P48). A POPULATION-AVERAGE EFFECT APPLIED TO EVERY DOG
+# CANNOT PRODUCE A PLATEAU, WHATEVER ITS VALUE
+# ---------------------------------------------------------------------------------------------
+# P47 found that the vaccine trial's three endpoints disagree, which means the benefit is
+# tail-concentrated rather than proportional. The model could not hold that shape. THE GAP IS NOT A
+# MISSING OUTCOME STATE -- route 3 already exists as birth-and-death extinction (too_small_to_regrow,
+# simulate(birth_rate=)) and tumour_died_out already IS a cure fraction. THE GAP IS THE PRIOR'S SHAPE:
+# p["vaccine"] ~ U(0.42, 0.58) is a narrow band about the POPULATION MEAN, so every dog receives
+# almost the same modest effect, and a distribution with no mass above growth can produce no tail at
+# any value. A PLATEAU IS A MIXTURE, NOT A MEAN.
+#
+# THE TRIAL SAYS THE EFFECT IS NOT UNIFORM, in its own results (Engbersen 2025, PMID 41009669):
+# every dog seroconverted but "there was considerable inter-individual variability in antibody
+# titers", the median barely moved while 44% passed one year, and the authors record NO correlation
+# between titre and outcome in this or two earlier studies. So responder status is real and NOT
+# OBSERVABLE from the assay -- which under the standing rule makes it a PRIOR, never a stratum.
+#
+# THE CONSTRUCTION, with no invented central figure. The mean is held at the centre of the recorded
+# prior, 0.50, so nothing is tuned: only its SHAPE changes. A share s of dogs respond at r and the
+# rest at (mean - s*r)/(1 - s), floored at zero. s ~ U(0.10, 0.60) and r is swept from the recorded
+# top (0.58) up past growth (1.0), which is the only region where P45's inequality can be met.
+# =============================================================================================
+VACCINE_MEAN_HELD_AT = 0.50          # centre of the recorded U(0.42, 0.58); NOT tuned
+
+
+def vaccine_mixture(n: int, responder_share: float, responder_effect: float,
+                    mean: float = VACCINE_MEAN_HELD_AT, seed: int = 11) -> np.ndarray:
+    """A responder/non-responder mixture with the SAME MEAN as the recorded uniform prior."""
+    s, r = float(responder_share), float(responder_effect)
+    rest = (mean - s * r) / (1.0 - s)
+    out = np.where(np.random.default_rng(seed).random(n) < s, r, max(rest, 0.0))
+    return out.astype(float)
+
+
+def the_plateau_shape(n: int = 8000, seed: int = 41) -> dict:
+    """Does a tail-shaped vaccine effect change any row's VERDICT, or only its robustness?"""
+    pc, g, masks = _setup(n, seed)
+    base = _run(pc, masks, seed)
+    rows = {}
+    for s in (0.10, 0.25, 0.44, 0.60):
+        for r in (0.58, 0.80, 1.00, 1.30, 1.60):
+            if (VACCINE_MEAN_HELD_AT - s * r) / (1.0 - s) < 0.0:
+                continue            # the mixture would need a negative non-responder effect
+            p = {k: v.copy() for k, v in pc.items()}
+            p["vaccine"] = vaccine_mixture(len(g), s, r, seed=seed + 3)
+            rows[f"responders {s:.0%} at {r:.2f} of growth"] = _run(pc=p, masks=masks, seed=seed)
+    return {
+        "the_recorded_uniform": base,
+        "by_mixture": rows,
+        "the_mean_is_held": VACCINE_MEAN_HELD_AT,
+        "nothing_is_tuned": "only the SHAPE of the prior changes; its mean is the centre of the "
+                            "recorded U(0.42, 0.58).",
+    }

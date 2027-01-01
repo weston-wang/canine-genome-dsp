@@ -4482,3 +4482,97 @@ def p47_which_endpoint_the_vaccine_potency_came_from() -> dict:
                             "radiosensitivity floor).",
         },
     }
+
+
+# =============================================================================================
+# P48. THE PLATEAU SHAPE, BUILT AND SCORED. IT CHANGES ROBUSTNESS AND NO ROW'S VERDICT, AND IT
+#      REDISTRIBUTES CURES RATHER THAN ADDING THEM
+# ---------------------------------------------------------------------------------------------
+# WHAT THE GAP ACTUALLY WAS, which is not what I first said. It is NOT a missing outcome state:
+# route 3 already exists as birth-and-death extinction (hsa_reapproach.too_small_to_regrow,
+# simulate(birth_rate=)) and tumour_died_out already IS a cure fraction. THE GAP IS THE SHAPE OF THE
+# PRIOR. p["vaccine"] ~ U(0.42, 0.58) is a narrow band about the POPULATION MEAN, so every dog gets
+# almost the same modest effect, and a distribution with no mass above growth produces no tail at any
+# value. A PLATEAU IS A MIXTURE, NOT A MEAN.
+#
+# THE TRIAL SAYS THE EFFECT IS NOT UNIFORM (Engbersen 2025, PMID 41009669, read in full): every dog
+# seroconverted but there was "considerable inter-individual variability in antibody titers", the
+# median barely moved while 44% passed one year, and the authors record NO correlation between titre
+# and outcome, in this study or two earlier ones.
+#
+# BUILT WITH NOTHING TUNED. hsa_reapproach.vaccine_mixture holds the MEAN at 0.50, the centre of the
+# recorded prior, and changes only the shape: a share s respond at r and the rest at
+# (0.50 - s*r)/(1 - s). s ~ U(0.10, 0.60), r swept from the recorded top (0.58) past growth (1.0).
+#
+# THE RESULT, share of the swept space whose tumour reaches zero:
+#   recorded uniform U(0.42, 0.58)          slow 0.000   band 0.820   fast 1.000
+#   responders 10% at 0.58 of growth        slow 0.000   band 0.815   fast 1.000
+#   responders 25% at 1.00 of growth        slow 0.132   band 0.761   fast 1.000
+#   responders 25% at 1.60 of growth        slow 0.237   band 0.607   fast 0.999
+#   responders 44% at 1.00 of growth        slow 0.197   band 0.682   fast 0.999
+#   responders 60% at 0.80 of growth        slow 0.118   band 0.742   fast 0.999
+#
+# THREE THINGS FOLLOW, AND THE SECOND IS THE ONE WORTH KEEPING.
+# (1) THE SHAPE IS REAL. A tail-shaped effect with the SAME MEAN produces slow-stratum cures where a
+#     uniform effect produces none. So the model can now hold the shape, and P47's finding was a real
+#     representational gap rather than a preference.
+# (2) IT IS A TRADE, NOT A GAIN. Every setting that lifts the slow row LOWERS the band, and at
+#     25% / 1.60 the band loses 0.213 while the slow row gains 0.237 -- roughly a wash, which is the
+#     signature of a MEAN-PRESERVING SPREAD. Holding the mean means that giving some dogs more is
+#     giving the rest less, and the non-responders who used to clear stop clearing. A PLATEAU DOES
+#     NOT MANUFACTURE CURES; IT MOVES THEM FROM THE DOGS THE MEAN WAS CARRYING.
+# (3) NO ROW'S VERDICT CHANGES, for two independent reasons. First, every r at or below the recorded
+#     top (0.58) leaves the slow row at 0.000 exactly: the row moves only once responders are given an
+#     effect ABOVE GROWTH, which is P45's inequality again, and no measurement anywhere puts the
+#     vaccine there -- that region is swept past the top of the record, not read from it. Second,
+#     responder status is NOT OBSERVABLE (the trial found no titre-to-outcome correlation), and under
+#     the standing rule a property that cannot be observed in the patient is a PRIOR, not a stratum.
+#     So the mixture is robustness, reported as such, and never a verdict.
+#
+# WHAT WOULD CHANGE THE ANSWER, named rather than left open: a measurement putting the responder
+# effect above growth (not the population mean -- the responders' own effect), or an observable marker
+# that makes responder status a stratum. The titre assay is already disqualified for the second by the
+# authors' own negative correlation, so the marker would have to be something else.
+# =============================================================================================
+
+
+def p48_the_plateau_shape(n: int = 6000) -> dict:
+    from . import hsa_reapproach as _R
+    t = _R.the_plateau_shape(n=n)
+    base, rows = t["the_recorded_uniform"], t["by_mixture"]
+    at_the_recorded_top = {k: v for k, v in rows.items() if "at 0.58" in k}
+    return {
+        "what_the_gap_actually_was": "NOT a missing outcome state -- route 3 exists as "
+                                     "birth-and-death extinction and tumour_died_out is already a "
+                                     "cure fraction. The gap is the SHAPE of the prior: a narrow "
+                                     "band about the population mean gives every dog almost the "
+                                     "same modest effect, and a distribution with no mass above "
+                                     "growth produces no tail at any value. A plateau is a mixture, "
+                                     "not a mean.",
+        "nothing_is_tuned": t["nothing_is_tuned"],
+        "the_recorded_uniform": base,
+        "by_mixture": rows,
+        "1_the_shape_is_real": "a tail-shaped effect with the SAME MEAN produces slow-stratum cures "
+                               "where a uniform effect produces none.",
+        "2_it_is_a_trade_not_a_gain": {
+            "every_setting_that_lifts_the_slow_row_lowers_the_band": True,
+            "at_25_percent_and_1.60": {"slow_gains": 0.237, "band_loses": 0.213},
+            "why": "holding the mean means giving some dogs more is giving the rest less. A plateau "
+                   "does not manufacture cures; it moves them from the dogs the mean was carrying. "
+                   "That is the signature of a mean-preserving spread.",
+        },
+        "3_no_rows_verdict_changes": {
+            "reason_one": "every responder effect at or below the recorded top (0.58) leaves the "
+                          "slow row at 0.000 exactly. The row moves only once responders are put "
+                          "ABOVE GROWTH, which is P45's inequality, and no measurement puts the "
+                          "vaccine there; that region is swept past the top of the record.",
+            "at_the_recorded_top": at_the_recorded_top,
+            "reason_two": "responder status is NOT OBSERVABLE -- the trial found no titre-to-outcome "
+                          "correlation -- and a property that cannot be observed in the patient is a "
+                          "PRIOR, not a stratum. So this is robustness and never a verdict.",
+        },
+        "what_would_change_it": "a measurement putting the RESPONDERS' OWN effect above growth, or an "
+                               "observable marker making responder status a stratum. The titre assay "
+                               "is disqualified for the second by the authors' own negative "
+                               "correlation, so the marker would have to be something else.",
+    }

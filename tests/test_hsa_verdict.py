@@ -1467,3 +1467,21 @@ def test_p47_the_recalibrated_endpoints_stay_inside_the_prior_and_below_growth()
         "if the endpoints converge, the non-proportionality argument is withdrawn")
     # The floors must stay floors.
     assert "FLOOR" in r["all_three_figures_are_floors"]["direction"]
+
+
+def test_p48_the_plateau_is_a_mean_preserving_trade_and_not_a_verdict():
+    r = P.p48_the_plateau_shape(n=3000)
+    base, rows = r["the_recorded_uniform"], r["by_mixture"]
+    # (1) The shape must be representable at all, or the build did nothing.
+    assert any(v["slow"] > base["slow"] for v in rows.values())
+    # (2) It must be a TRADE: no setting may lift the slow row without costing the band, or the
+    # mean is not being held and the prior has been tuned.
+    for k, v in rows.items():
+        if v["slow"] > base["slow"] + 0.01:
+            assert v["band"] < base["band"], (
+                f"{k} gains slow cures without losing band cures, so the mean is not held")
+    # (3) At the recorded top of the prior the slow row must stay shut: the row turns on an effect
+    # ABOVE growth, which no measurement supplies.
+    for k, v in r["3_no_rows_verdict_changes"]["at_the_recorded_top"].items():
+        assert v["slow"] == 0.0, f"{k} is inside the record and must not open the slow row"
+    assert "PRIOR, not a stratum" in r["3_no_rows_verdict_changes"]["reason_two"]
