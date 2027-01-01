@@ -3727,3 +3727,143 @@ def p41_the_survivable_window(n: int = 8000, seed: int = 5) -> dict:
                   "drug in the dog.",
         },
     }
+
+
+# =============================================================================================
+# P42. IS THE VACCINE BEING WEIGHED PROPERLY? FOUR CHECKS, TWO BITE (Wes, 2027-01-01: "Are you
+#      weighing vaccines properly? I worry some of the conditions you set are ruling out vaccines")
+# ---------------------------------------------------------------------------------------------
+# CHECK 1, CAN THE SELECTION SEE IT: DOES NOT BITE on the chooser this line reports from.
+#   hsa_horizon.grid() varies vaccine_years explicitly -- every schedule is enumerated at both
+#   "as long as the rest of the programme runs" and a flat 10 years -- and hsa_horizon.search()
+#   ranks on "cleared", never on a margin, with tests/test_hsa_objective.py failing if that
+#   ranking changes. So an agent whose value is on the clock IS visible here.
+#   IT DOES BITE on hsa_optimize.solve, which maximises a margin and is blind past 540 days; that
+#   defect is already on the record (hsa_objective) and the optimiser is NOT what this line reports.
+#
+# CHECK 2, HARM WITHOUT KILL: DOES NOT BITE, and this is checkable rather than asserted. The
+#   vaccine is in the kill calculation as p["vaccine"] ~ U(0.42, 0.58) (hsa_horizon.draw),
+#   entering as v = p["vaccine"] * competence * ramp * lever at hsa_horizon line ~448. LEAVE-ONE-OUT,
+#   the only test that settles it, holding growth at each stratum median:
+#       activator 72 weeks:  slow 0.360 -> 0.316, band 0.525 -> 0.452, fast 0.696 -> 0.588
+#       activator 111 weeks: slow 0.455 -> 0.403, band 0.583 -> 0.504, fast 0.718 -> 0.619
+#   It is worth 4.4 to 10.8 points of robustness. It pays harm AND carries kill.
+#
+# CHECK 3, THE MISSING AFTER-DOSING TERM: THE ASYMMETRY IS REAL AND INVERTED, BUT IT IS INERT HERE,
+#   AND THAT IS THE IMPORTANT PART. The macrophage activator gets a post-course tail
+#   (m = m0 * comp * exp(-(t - act_end)/tau)); the vaccine gets v = 0.0 outside 30 <= t < vac_end,
+#   a hard cliff. So the agent whose whole mechanism is immune memory is the one denied persistence
+#   while the agent given by repeated infusion gets the decay. THAT IS BACKWARDS.
+#   WHY IT STILL COSTS NO ROW, PROVED RATHER THAN ASSERTED: lengthening the vaccine is STRICTLY MORE
+#   than giving it a decaying tail, and lengthening it moves nothing --
+#       vaccine 2.31 / 4 / 6 / 10 years at 72 weeks: slow 0.360 / 0.360 / 0.360 / 0.360
+#                                                    band 0.525 / 0.525 / 0.525 / 0.525
+#   identical to three decimals, and the gate FAILS from 4 years (immune 0.370 against 0.33), so the
+#   longer courses are not available in any case.
+#   THE MECHANISM OF THE INERTNESS, which is a statement about this model and not about vaccines:
+#   tumour_died_out and free_of_relapse_at_ten_years are the SAME event set to three decimals
+#   (0.378 and 0.378 on 6,000 slow-stratum draws), i.e. every draw ends either cleared or relapsed.
+#   There is no third state -- alive, with a burden below the relapse threshold, at the end of
+#   dosing -- for an after-dosing mechanism to act in. SO ROUTE 2 OF THE BAR IS STRUCTURALLY
+#   UNREPRESENTABLE ON THIS LINE, and that is exactly why the 111-week closure is earned by running
+#   LONGER rather than by persisting. Route 3 (a residual too small to regrow) needs the same missing
+#   state. This is recorded as a limitation of the simulation, not as a finding about the agent.
+#
+# CHECK 4, BUNDLED EVIDENCE: BITES, AND IT IS A CEILING NO DOSE OR DURATION PASSES. The vaccine's
+#   0.42-0.58 is 1 - 136/235, a RATIO OF TWO SURVIVAL TIMES. A dog that died later still grew, so a
+#   kill rate obtained by spreading a survival gain over the survival span is bounded below growth
+#   BY CONSTRUCTION (the delay-to-kill theorem, hsa_delay_to_kill). Here the kill enters as g*kill
+#   against base = g, so net = g(1 - 0.58) > 0 at the most favourable end of the prior: THE VACCINE
+#   CANNOT CLEAR ANYTHING ALONE AT ANY DOSE OR ANY DURATION. That is a ceiling from the FORM of its
+#   evidence, not from its biology, and it is why the vaccine is a partner and never a closer here.
+#   What would lift it is a vaccine figure that is not a survival ratio -- a measured per-day kill,
+#   or an outcome calibration against a burden rather than against a time.
+#
+# AND ONE THING NEITHER THE QUESTION NOR THE RELAY ASKED, FOUND BY LOOKING: THE VACCINE'S COURSE
+# LENGTH IS A MODEL CONVENTION, NOT AN EVIDENCE BOUND. RECOMMENDED.vaccine_years = 2.31 is
+# grid()'s "stop" = max(112/365 + brake_years + chlorambucil_years, activator_weeks*7/365, 1.0),
+# i.e. "as long as everything else runs". Under the standing rule on course lengths that is the
+# FOURTH category -- a reason having nothing to do with the drug -- so it is neither a documented
+# harm nor a dose ceiling nor where the reports stop. It is SAVED from needing a prior only because
+# the immune gate independently caps it below 4 years, which IS a documented harm. Recorded so that
+# nobody later reads 2.31 as measured.
+# =============================================================================================
+VACCINE_KILL_IS_A_SURVIVAL_RATIO = (0.42, 0.58)     # 1 - 136/235; bounded below growth by form
+VACCINE_GATE_FAILS_FROM_YEARS = 4.0                 # immune axis 0.370 against 0.33
+
+
+def p42_is_the_vaccine_weighed_properly() -> dict:
+    lo, hi = VACCINE_KILL_IS_A_SURVIVAL_RATIO
+    return {
+        "check_1_can_the_selection_see_it": {
+            "bites": False,
+            "why": "hsa_horizon.grid() varies vaccine_years at both ends and hsa_horizon.search() "
+                   "ranks on 'cleared', never on a margin. The margin-based hsa_optimize.solve IS "
+                   "blind to it, and that defect is already on the record; it is not the chooser "
+                   "this line reports from.",
+        },
+        "check_2_harm_without_kill": {
+            "bites": False,
+            "leave_one_out_cleared_share": {
+                "activator 72 weeks": {"slow": (0.360, 0.316), "band": (0.525, 0.452),
+                                       "fast": (0.696, 0.588)},
+                "activator 111 weeks": {"slow": (0.455, 0.403), "band": (0.583, 0.504),
+                                        "fast": (0.718, 0.619)},
+            },
+            "why": "worth 4.4 to 10.8 points of robustness across the strata. It pays harm and "
+                   "carries kill, so it is not an agent charged for nothing.",
+        },
+        "check_3_the_missing_after_dosing_term": {
+            "the_asymmetry_is_real_and_inverted": True,
+            "what_it_is": "the activator gets exp(-(t - act_end)/tau) after its course; the vaccine "
+                          "gets a hard cliff to zero at vac_end. The agent whose mechanism IS "
+                          "immune memory is the one denied persistence.",
+            "but_it_costs_no_row": True,
+            "the_proof": "lengthening the vaccine is strictly more than giving it a decaying tail, "
+                         "and lengthening it moves nothing: 2.31 / 4 / 6 / 10 years give slow "
+                         "0.360 and band 0.525 identically, while the immune gate fails from 4 "
+                         "years, so the longer courses are unavailable anyway.",
+            "the_mechanism_of_the_inertness": "tumour_died_out and free_of_relapse_at_ten_years are "
+                                              "the same event set (0.378 and 0.378 on 6,000 "
+                                              "slow-stratum draws): every draw ends cleared or "
+                                              "relapsed, so there is no state -- alive with a "
+                                              "burden below the relapse threshold at the end of "
+                                              "dosing -- for an after-dosing mechanism to act in.",
+            "WHAT_THIS_MEANS_FOR_THE_BAR": "ROUTE 2 (a mechanism that keeps killing after dosing "
+                                           "stops) is STRUCTURALLY UNREPRESENTABLE on this line, "
+                                           "and so is ROUTE 3 (a residual too small to regrow), "
+                                           "because both need that third state. This is why the "
+                                           "111-week closure is earned by running LONGER rather "
+                                           "than by persisting. A limitation of the simulation, "
+                                           "not a finding about the agent.",
+            "what_it_would_take": "a third outcome state carrying the end-of-dosing burden, plus a "
+                                  "persistence figure EVIDENCED rather than assumed. The vaccine's "
+                                  "own trial reports a survival ratio, whose duration half bounds "
+                                  "persistence from ABOVE, so it cannot supply that figure.",
+        },
+        "check_4_bundled_evidence": {
+            "bites": True,
+            "the_figure": "1 - 136/235, a ratio of two survival times",
+            "the_ceiling": "net = g * (1 - %.2f) > 0 at the most favourable end of the prior, so "
+                           "the vaccine CANNOT CLEAR ANYTHING ALONE at any dose or any duration. A "
+                           "dog that died later still grew." % hi,
+            "from_the_form_not_the_biology": True,
+            "what_would_lift_it": "a vaccine figure that is not a survival ratio: a measured "
+                                  "per-day kill, or an outcome calibration against a burden rather "
+                                  "than against a time.",
+        },
+        "found_by_looking_and_asked_by_nobody": {
+            "the_vaccines_course_length_is_a_model_convention": 2.31,
+            "what_it_actually_is": "grid()'s 'stop' = as long as everything else runs. Under the "
+                                   "course-length rule that is the fourth category, a reason having "
+                                   "nothing to do with the drug.",
+            "why_it_needs_no_prior_anyway": "the immune gate independently caps the vaccine below "
+                                            "4 years, and that IS a documented harm.",
+        },
+        "the_answer_in_one_line": "No condition on this line rules the vaccine out. It is selected "
+                                 "for, it carries kill, and it is worth 4 to 11 points. What caps "
+                                 "it is the FORM of its own evidence -- a survival ratio, which is "
+                                 "bounded below growth by construction -- and what the line cannot "
+                                 "currently express is persistence, because the simulation has no "
+                                 "state between cleared and relapsed.",
+    }

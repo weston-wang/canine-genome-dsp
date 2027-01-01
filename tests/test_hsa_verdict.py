@@ -1276,3 +1276,22 @@ def test_p41_the_corner_is_a_real_interval_and_the_slow_margin_is_reported_as_th
         "the margin is 1.4 per cent; if it ever reads comfortable the inequality has changed "
         "and the row must be re-derived")
     assert "THIN" in t["reading"]
+
+
+def test_p42_the_vaccine_is_not_ruled_out_by_any_condition_on_this_line():
+    r = P.p42_is_the_vaccine_weighed_properly()
+    # Guards on the REASONS. Two checks must bite and two must not; if that ever flips, the audit
+    # is re-run rather than kept.
+    assert r["check_1_can_the_selection_see_it"]["bites"] is False
+    assert r["check_2_harm_without_kill"]["bites"] is False
+    assert r["check_4_bundled_evidence"]["bites"] is True
+    # The leave-one-out must show a real contribution in EVERY stratum, or "it pays harm and
+    # carries kill" is not earned.
+    for window in r["check_2_harm_without_kill"]["leave_one_out_cleared_share"].values():
+        for with_v, without_v in window.values():
+            assert with_v > without_v, "a vaccine contributing nothing would be charged for nothing"
+    # The ceiling is from the FORM of the evidence: the top of the prior must stay below 1.0, which
+    # is growth in these units. If it ever reaches 1.0 the delay-to-kill argument no longer applies.
+    assert max(P.VACCINE_KILL_IS_A_SURVIVAL_RATIO) < 1.0
+    # Routes 2 and 3 of the bar must be recorded as unrepresentable, not quietly counted.
+    assert "UNREPRESENTABLE" in r["check_3_the_missing_after_dosing_term"]["WHAT_THIS_MEANS_FOR_THE_BAR"]

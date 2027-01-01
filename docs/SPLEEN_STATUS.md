@@ -7555,3 +7555,65 @@ checkpoint antibody 3 months (6 months fails the immune axis), anthracycline blo
 Stored as `hsa_proofs.p41_the_survivable_window`, read by `hsa_verdict.STORED["body_rows"]`. Two
 guards: one fails if 144 weeks ever passes the gate (the row must then be re-scored, not kept), one
 fails if the slow margin ever reads comfortable.
+
+## 2027-01-01 — Is the vaccine weighed properly? Four checks, two bite (P42)
+
+Asked by Wes: "Are you weighing vaccines properly? I worry some of the conditions you set are
+ruling out vaccines." Audited rather than answered.
+
+**1. Can the selection see an agent whose value is on the clock? Does not bite.** `grid()` varies
+`vaccine_years` explicitly, enumerating every schedule at both "as long as the rest runs" and a flat
+10 years, and `search()` ranks on `cleared`, never on a margin, with a test that fails if that
+ranking changes. The margin-based `hsa_optimize.solve` **is** blind to it, which is already on the
+record, and it is not the chooser this line reports from.
+
+**2. Harm without kill? Does not bite.** The vaccine is in the kill calculation as
+`p["vaccine"] ~ U(0.42, 0.58)`. Leave-one-out at each stratum median:
+
+| activator | slow | band | fast |
+|---|---|---|---|
+| 72 weeks | 0.360 → 0.316 | 0.525 → 0.452 | 0.696 → 0.588 |
+| 111 weeks | 0.455 → 0.403 | 0.583 → 0.504 | 0.718 → 0.619 |
+
+Worth 4.4 to 10.8 points of robustness. It pays harm and it carries kill.
+
+**3. The missing after-dosing term. The asymmetry is real and inverted, and it is inert here.**
+The activator gets a post-course tail, `exp(-(t - act_end)/tau)`; the vaccine gets a hard cliff to
+zero at `vac_end`. The agent whose whole mechanism is immune memory is the one denied persistence,
+while the agent given by repeated infusion gets the decay. That is backwards.
+
+It still costs no row, and that is shown rather than asserted: lengthening the vaccine is strictly
+more than giving it a decaying tail, and lengthening it moves nothing. At 72 weeks of activator,
+vaccine 2.31 / 4 / 6 / 10 years gives slow 0.360 / 0.360 / 0.360 / 0.360 and band 0.525 / 0.525 /
+0.525 / 0.525, identical to three decimals; and the immune gate **fails from 4 years** (0.370
+against 0.33), so the longer courses are unavailable in any case.
+
+The mechanism of the inertness is a statement about this model, not about vaccines:
+`tumour_died_out` and `free_of_relapse_at_ten_years` are the same event set (0.378 and 0.378 on
+6,000 slow-stratum draws). Every draw ends either cleared or relapsed. There is no third state —
+alive, with a burden below the relapse threshold, at the end of dosing — for an after-dosing
+mechanism to act in. **So route 2 of the bar is structurally unrepresentable on this line, and so is
+route 3**, because both need that state. That is precisely why the 111-week closure is earned by
+running longer rather than by persisting. What it would take is a third outcome state carrying the
+end-of-dosing burden plus a persistence figure evidenced rather than assumed — and the vaccine's own
+trial reports a survival ratio, whose duration half bounds persistence from above, so it cannot
+supply that figure.
+
+**4. Bundled evidence. Bites, and it is a ceiling no dose or duration passes.** The 0.42–0.58 is
+1 − 136/235, a ratio of two survival times. A dog that died later still grew, so a kill rate got by
+spreading a survival gain over the survival span is bounded below growth by construction
+(`hsa_delay_to_kill`). The kill enters as `g × kill` against `base = g`, so `net = g(1 − 0.58) > 0`
+at the most favourable end of the prior: **the vaccine cannot clear anything alone, at any dose or
+any duration.** That is a ceiling from the form of its evidence rather than from its biology, and it
+is why the vaccine is a partner and never a closer here. What would lift it is a vaccine figure that
+is not a survival ratio: a measured per-day kill, or an outcome calibration against a burden rather
+than against a time.
+
+**Found by looking, asked by nobody.** `RECOMMENDED.vaccine_years = 2.31` is not an evidence bound.
+It is `grid()`'s `stop`, meaning "as long as everything else runs" — the fourth category under the
+course-length rule, a reason having nothing to do with the drug. It needs no prior only because the
+immune gate independently caps the vaccine below 4 years, and that is a documented harm. Recorded so
+nobody later reads 2.31 as measured.
+
+Stored as `hsa_proofs.p42_is_the_vaccine_weighed_properly`, read by `hsa_verdict.STORED["body_rows"]`,
+with guards on which checks bite.

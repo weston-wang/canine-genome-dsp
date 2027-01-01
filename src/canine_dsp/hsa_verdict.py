@@ -306,6 +306,7 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["body_rows"]["the_slow_row_closes_but_thinly"] = p41["the_slow_row_closes_but_thinly"]
     out["body_rows"]["the_144_week_reading_is_withdrawn"] = p41["what_is_withdrawn"]
     out["body_rows"]["which_rows_the_window_decides"] = p41["which_rows_the_window_decides"]
+    out["body_rows"]["the_vaccine_audit"] = P.p42_is_the_vaccine_weighed_properly()
     out["body_rows"]["each_agent_carries_its_own_length"] = (
         p41["the_window_belongs_to_the_agent_it_was_measured_on"])
     out["corner"]["rescue_corners_holding_of_nine"] = p39["corners_holding"]
