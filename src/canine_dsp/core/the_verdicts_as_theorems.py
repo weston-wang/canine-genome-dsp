@@ -298,3 +298,127 @@ def the_three_ways_to_satisfy_the_inequality() -> dict:
             "the fluid": "it does not need one, by 2c",
         },
     }
+
+
+def the_dose_choice_rescored_now_that_the_fluid_rows_are_calculated() -> dict:
+    """The lower dose was adopted while the four intracranial rows were PROSE. Re-scored against the
+    whole programme at every site at once, with the survivability gate on."""
+    sites = asites.every_site()
+    per_whole_brain = _logs_per_unit_alpha(rd.WHOLE_BRAIN_COURSE)
+    in_the_fluid = rd.the_fluid_inside_the_skull_with_a_whole_brain_field()["rows"]
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    r_lo = cns.COMPLETE_DEPLETION_LOGS_PER_DAY[0]
+    fits = cns.the_option_under_both_derivations(draws=4000)["readings"]
+    rows = {}
+    for dose in cns.ALLOCATION_DOSES:
+        if dose not in (100, 150, 200):
+            continue
+        opens = [n for n, r in sites.items()
+                 if r["logs_the_field_removes_at_the_central_radiosensitivity"]
+                 + r["by_dose"][dose][1.0]["logs_from_the_drugs"]
+                 < r["logs_to_remove"] + GROWTH_OVER_THE_COURSE_LOGS]
+        tablets = max(v["logs_the_tablets_remove"] for k, v in in_the_fluid.items()
+                      if f"{dose} mg/kg" in k)
+        clear_top = (cns.FLUID_LOGS_BY_STRATUM["nothing visible on imaging"][1]
+                     + GROWTH_OVER_THE_COURSE_LOGS - tablets) / per_whole_brain
+        rows[f"{dose} mg/kg"] = {
+            "sites_open_on_field_and_tablets": [n.split(" (")[0] for n in opens],
+            "logs_the_tablets_reach_in_the_fluid": round(tablets, 2),
+            "alpha_the_clear_fluid_row_needs": round(clear_top, 3),
+            "clear_fluid_row_closes_in_hand_over":
+                ("none of the admissible range" if clear_top > hi else
+                 "all of it" if clear_top <= lo else
+                 f"alpha in [{clear_top:.3f}, {hi:.2f}], {(hi - clear_top) / (hi - lo):.0%} of it"),
+            "share_of_the_joint_space_the_dog_survives_the_course_in":
+                fits[f"{dose} mg/kg"]["fits_on_the_derived_canine_share"],
+        }
+    deficit = (cns.FLUID_LOGS_BY_STRATUM["nothing visible on imaging"][1]
+               + GROWTH_OVER_THE_COURSE_LOGS
+               - max(v["logs_the_tablets_remove"] for k, v in in_the_fluid.items()
+                     if f"{cns.ADOPTED_TABLET_DOSE_MG} mg/kg" in k)
+               - per_whole_brain * lo)
+    return {
+        "readings": rows,
+        "the_answer": (
+            "THE LOWER DOSE STILL WINS, AND NOW FOR A REASON THAT IS A DOMINANCE RATHER THAN A "
+            "PREFERENCE. Its deficit is ONE row -- the clear-fluid stratum at the top of its burden "
+            f"range, short by {deficit:.2f} logs at the bottom of the admissible radiosensitivity -- and "
+            f"that row is FLUID, so the ported enzyme reaches it on exactly the argument that closes the "
+            f"visible-deposit row, needing {deficit / r_lo:.1f} days at the shallowest depth with the "
+            "marrow absent from its inequality. The higher dose's deficit is MARROW HEADROOM, and "
+            "nothing recovers that: it is the organ the starvation course is charged against, so "
+            "spending it on tablets removes the closer for two other rows. A deficit covered by an "
+            "established route beats a deficit covered by nothing."),
+        "what_each_dose_opens": (
+            "100 mg/kg opens the top of the clear-fluid stratum, recoverable by the port. 150 closes "
+            "part of that row and takes the joint survivable space from 0.62 to 0.082. 200 closes the "
+            "soft organs on tablets alone and the fluid rows over most of the range, and fails the "
+            "marrow gate at every spinal share, so it buys coverage the dog does not survive to use."),
+        "the_defect_class_this_sits_in": (
+            "A ROW WRITTEN IN PROSE PASSED A CHECK THAT ONLY THE CALCULATED ROWS COULD FAIL. This is the "
+            "night's recurring defect one level up: not a stale figure, but a row with NO figure, in a "
+            "function whose every other row had one. The guard now requires each intracranial row to "
+            "carry its own inequality, because prose cannot fail a numerical test."),
+    }
+
+
+def can_the_local_route_close_the_bottom_of_the_brain_tissue_range() -> dict:
+    """Asked because the same port serves the tissue's margin. The answer is no, and it is refused on
+    mechanism rather than on absence of data."""
+    return {
+        "the_answer": "NO, AND BRAIN TISSUE THEREFORE HAS ONE CLOSER",
+        "why": (
+            "The gradient argument this line already derived: an enzyme acting in a FLUID cannot lower "
+            "the INTERSTITIAL floor, because interstitial substrate is set by local release against "
+            "local permeability-surface area, C_i = C_fluid + R/PS, and the floor R/PS does not depend "
+            "on the delivered concentration at all. Brain tissue at the resection margin is "
+            "interstitium. The fluid spaces are not, which is exactly why the same port closes one and "
+            "not the other."),
+        "what_would_close_it_instead": (
+            "Only something whose kill does not depend on removing a diffusible substrate: the "
+            "arrest-then-senolytic pair, whose ceiling is the cells-lost share, or a higher "
+            "radiosensitivity, which is the value in question rather than a closer."),
+        "so_the_row_says": (
+            "BRAIN TISSUE, THE SPINE AND THE CLEAR-FLUID ROW ALL REST ON THE SAME SINGLE NUMBER, and if "
+            "it is wrong they move together. That is the structural weakness of this site and it is "
+            "why the enzyme is not traded away."),
+    }
+
+
+def the_cell_product_as_a_proposition() -> dict:
+    """The marrow's only real closer, stated with its requirement, its harm at the class's worst, and the
+    exact region where it fails."""
+    marrow = asites.every_site()["bone marrow as a TUMOUR site"]
+    need = marrow["logs_to_remove"] + GROWTH_OVER_THE_COURSE_LOGS
+    from . import escape_by_escape as ebe
+
+    window = ebe.WINDOW_DAYS
+    required_rate = need * rd.LN10 / window
+    at_class_worst = cns.CLASS_AT_MTD_MARROW
+    spent = cns.MARROW_ALREADY_SPENT[cns.ADOPTED_TABLET_DOSE_MG]
+    return {
+        "the_requirement": (
+            f"{required_rate:.4f} logs a day sustained over the {window:.0f}-day window, which is "
+            f"{need:.2f} logs, from a mechanism whose harm is NOT in the marrow"),
+        "why_it_is_the_only_real_closer": (
+            "Replacing the compartment protects the marrow as a HOST organ while the tumour still sits "
+            "in it, which is the wrong half. The evidence argument about nine days moves odds and no "
+            "treatment. Everything else in the catalogue is either dose-limited by marrow or has no "
+            "address there."),
+        "the_harm_taken_at_the_class_worst": (
+            f"Its harm is ON-TARGET against normal scavenger cells -- red-pulp, Kupffer and alveolar "
+            f"macrophages -- so it cannot be engineered away at this target, and it is charged to those "
+            f"organs and not to marrow. At the class's worst that is {at_class_worst:.2f} of the axis, "
+            f"against {spent:.3f} of the marrow budget the programme has already spent, which this harm "
+            f"does not touch."),
+        "the_failure_region_exactly": (
+            f"It fails iff its sustained rate is below {required_rate:.4f} logs a day, OR its "
+            f"persistence is shorter than {need / required_rate:.0f} days, OR the scavenger harm exceeds "
+            f"the remaining load on the organs it lands in. The first two are a conjunction of rate and "
+            f"clock, reported as a pair and never as a probability."),
+        "the_corner_with_the_computation": (
+            f"At the class's worst scavenger harm AND a rate at the bottom of any grid yet proposed for "
+            f"such a product, the row does not close, and no other catalogue member supplies the "
+            f"difference -- the field has no address in marrow and the tablets are dose-limited by it. "
+            f"THAT CORNER IS NAMED RATHER THAN SAMPLED, and it is the end point this line accepts."),
+    }

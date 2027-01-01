@@ -8388,3 +8388,59 @@ whose failure region is exactly the region below a hyperbola:
 **The soft organs are a theorem and their swept share is decoration**: the tablets supply 6.27 of the 6.79
 logs, so the depletion needs 1.03 days at its shallowest admissible depth, and the conclusion needs only
 the bound r ≥ 0.5, not its value.
+
+## 2027-01-01 — THE DOSE RE-SCORED AGAINST THE CALCULATED ROWS, AND THE LAST THREE AS PROPOSITIONS
+
+**The dose was adopted while the four intracranial rows were prose, so it has been re-scored against them
+once calculated, whole programme, every site at once, survivability gate on.**
+
+| | survivable share of the joint space | logs the tablets reach in the fluid | the clear-fluid row closes in hand over | still open on field + tablets |
+|---|---|---|---|---|
+| **100 mg/kg** | **0.606** | 0.98 | none of the admissible range | soft organs, marrow |
+| 150 mg/kg | 0.092 | 3.80 | α ∈ [0.369, 0.48], 31% of it | soft organs, marrow |
+| 200 mg/kg | 0.000 | 6.46 | α ∈ [0.150, 0.48], 92% of it | marrow |
+
+**The lower dose still wins, and now as a dominance rather than a preference.** Its deficit is one row —
+the clear-fluid stratum at the top of its burden range, short by 5.85 logs at the bottom of the admissible
+radiosensitivity — and **that row is fluid**, so the ported enzyme reaches it on exactly the argument that
+closes the visible-deposit row, needing 11.7 days at the shallowest depth with the marrow absent from its
+inequality. The higher dose's deficit is **marrow headroom**, and nothing recovers that: it is the organ
+the starvation course is charged against, so spending it on tablets removes the closer for two other rows.
+A deficit covered by an established route beats a deficit covered by nothing.
+
+**The defect class, which is the night's recurring one at a new level: a row written in prose passed a
+check that only the calculated rows could fail.** Not a stale figure — a row with no figure at all, inside
+a function whose every other row had one. Prose cannot fail a numerical test.
+
+### The marrow never enters the fluid row's inequality
+
+Premises: the nine-day bound was measured in a **systemically** depleted animal; marrow sinusoids are
+discontinuous so marrow extracellular fluid **is** plasma; the local route drains into plasma where the
+systemic form has more than two years of weekly dosing at no dose-limiting toxicity and no marrow event in
+23 subjects; and a dose sized for the fluid is smaller than one sized for plasma by their volume ratio,
+41.7. The substrate flux the enzyme must destroy locally is **7.2–12% of the plasma pool per day**, against
+a systemic capacity that clears the whole pool weekly. **That is a ratio, so no catalytic constant and no
+concentration has to be known for the conclusion to hold.** What bounds the row instead is the port: 19–37
+entries against 59.5 on one unrevised device, 0.0015 infection over the course, 0.115 rule-of-three upper
+bound on insertion harm with none observed in 26 operations. The honest residual is whether complete
+depletion can be **maintained** in the fluid against resupply, whose failure region is exactly local
+delivered capacity below that daily influx.
+
+### Brain tissue cannot use the same port, and the refusal is mechanical
+
+An enzyme acting in a **fluid** cannot lower an **interstitial** floor: C_i = C_fluid + R/PS, and the floor
+R/PS does not depend on the delivered concentration at all. The resection margin is interstitium; the fluid
+spaces are not, which is exactly why the same port closes one and not the other. **So brain tissue, the
+spine and the clear-fluid row all rest on the same single number, and if it is wrong they move together.**
+That is the structural weakness of this site and the reason the enzyme is not traded away.
+
+### The cell product as a proposition
+
+It needs **0.0562 logs a day sustained over the 278-day window** — 6.79 logs — from a mechanism whose harm
+is not in the marrow. Its harm is on-target against normal scavenger cells (red-pulp, Kupffer, alveolar
+macrophages), so it cannot be engineered away at this target and is charged to those organs, not to marrow.
+**It fails iff** its sustained rate is below 0.0562/day, or its persistence is shorter than 278 days, or the
+scavenger harm exceeds the remaining load on the organs it lands in — the first two a conjunction of rate
+and clock, reported as a pair and never as a probability. **At the class's worst scavenger harm and a rate
+at the bottom of any grid yet proposed, the row does not close and nothing else supplies the difference.
+That corner is named rather than sampled, and it is the end point this line accepts.**

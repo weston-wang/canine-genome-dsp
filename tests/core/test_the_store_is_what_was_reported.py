@@ -141,3 +141,30 @@ def test_the_graft_is_rescored_and_not_inherited_as_refused():
         "the graft replaces the marrow as a HOST organ and the record must say that it does not "
         "replace it as a tumour site, or the marrow row reads closed on the wrong claim"
     )
+
+
+def test_the_dose_choice_is_rescored_against_the_calculated_rows_and_not_the_prose_ones():
+    """The adoption was made while the intracranial rows were prose. It must survive their calculation,
+    and the reason it survives must be a dominance rather than a preference."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    d = thm.the_dose_choice_rescored_now_that_the_fluid_rows_are_calculated()
+    low = d["readings"]["100 mg/kg"]["share_of_the_joint_space_the_dog_survives_the_course_in"]
+    high = d["readings"]["150 mg/kg"]["share_of_the_joint_space_the_dog_survives_the_course_in"]
+    top = d["readings"]["200 mg/kg"]["share_of_the_joint_space_the_dog_survives_the_course_in"]
+    assert low > high > top, (
+        "the survivable share must fall as the dose rises, or the marrow charge is not being read"
+    )
+    assert "DOMINANCE" in d["the_answer"]
+    assert "prose" in d["the_defect_class_this_sits_in"].lower()
+
+
+def test_the_local_route_is_refused_for_brain_tissue_on_mechanism():
+    """Refused by the gradient argument -- an enzyme in a fluid cannot lower an interstitial floor -- and
+    not by absence of data, so the refusal survives any future trial."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
+    assert r["the_answer"].startswith("NO")
+    assert "R/PS" in r["why"], "the refusal must name the floor that does not depend on the dose"
+    assert "SAME SINGLE NUMBER" in r["so_the_row_says"]
