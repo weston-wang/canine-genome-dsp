@@ -28,6 +28,27 @@ from __future__ import annotations
 
 from .regimen import Agent, Axis, Escape, Layer
 
+
+#: M.116. Seventeen entries in this file carried the bare literal "ASSUMED" as their potency evidence, and for
+#: NINE of them `lymphoma_grounded_inputs` had already derived a graded figure that the pool serves instead --
+#: doxorubicin and vincristine REGIMEN-CALIBRATED, cyclophosphamide and rabacfosadine OUTCOME, prednisolone
+#: BRACKET, craniospinal radiotherapy and total-body-irradiation-plus-transplant PARTIAL, the
+#: chemosensitiser MECHANISM, and the anti-CD20 antibody MEASURED. Hydroxychloroquine was a tenth, and it cost
+#: this line two sections: the agent that eventually closed the both-antigens-lost row kept reading as
+#: unusable, so it was passed over in every selection, and an agent passed over leaves no trace in any verdict.
+#:
+#: NO VERDICT EVER RESTED ON AN ASSUMED POTENCY -- checked across all four pools, zero agents are SERVED with
+#: that grade, so the computation was always right. The damage was to SEARCH, which reads the label.
+#:
+#: This sentinel replaces the bare literal so that nobody reads it as a finding. It means: the figure in this
+#: entry is a placeholder, and the grade that matters is whatever `lymphoma_grounded_inputs` derives for this
+#: agent -- read `potency_grade(pool[name])`, never this field. Where the grounded layer derives nothing, the
+#: figure really is assumed, and the guard in tests/test_lymphoma_universe.py asserts that no such agent is
+#: served into a programme.
+ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT = (
+    "ASSUMED (placeholder; the served grade is whatever lymphoma_grounded_inputs derives -- see M.116)"
+)
+
 # The per-day growth rate the regimen must out-kill, from `lymphoma_scenarios` /
 # `lymphoma_durable_response_analysis`: the P-glycoprotein efflux clone under full CHOP.
 GROWTH_PER_DAY = 0.0903
@@ -130,32 +151,32 @@ def agents_in(compartment: str) -> tuple:
     return (
         # --- the CHOP backbone -------------------------------------------------------------------
         Agent("doxorubicin", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.28, sm, 0.35, True,
-              efflux_substrate=True, evidence="MEASURED (regimen outcome)", potency_evidence="ASSUMED",
+              efflux_substrate=True, evidence="MEASURED (regimen outcome)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="The most active CHOP cytotoxic and a P-gp SUBSTRATE, so the clone that sets the "
                    "bar pumps it out. Duty 0.35 reflects q21d dosing and the cumulative "
                    "cardiotoxicity cap. Regimen-level outcome measured (PMID 26279153)."),
         Agent("vincristine", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.15, sm, 0.35, True,
-              efflux_substrate=True, evidence="MEASURED (regimen outcome)", potency_evidence="ASSUMED",
+              efflux_substrate=True, evidence="MEASURED (regimen outcome)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Also a P-gp substrate -- the same pump defeats both, which is why P-gp is one "
                    "lesion that covers the two most active drugs (PMID 24975508)."),
         Agent("cyclophosphamide", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.12, sm, 0.35, True,
-              efflux_substrate=False, evidence="MEASURED (regimen outcome)", potency_evidence="ASSUMED",
+              efflux_substrate=False, evidence="MEASURED (regimen outcome)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="An alkylator and NOT a classical P-gp substrate, so it survives the efflux "
                    "clone that defeats doxorubicin and vincristine."),
         Agent("prednisolone (glucocorticoid)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.10, steroid, 1.0, True,
               division_gated=False, efflux_substrate=False,
-              evidence="MEASURED in canine lymphoma (efflux-independence)", potency_evidence="ASSUMED",
+              evidence="MEASURED in canine lymphoma (efflux-independence)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="THE QUIETLY IMPORTANT AGENT. Kills lymphocytes by inducing apoptosis, so it is "
                    "NOT division-gated and reaches persisters; and the P-gp-selected canine "
                    "lymphoid line was resistant to doxorubicin and vincristine but NOT to "
                    "prednisolone -- measured, PMID 24975508. Defeated only by apoptosis evasion."),
         # --- other real cytotoxics ---------------------------------------------------------------
         Agent("rabacfosadine", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.20, sm, 0.30, True,
-              efflux_substrate=False, evidence="MEASURED in canine lymphoma", potency_evidence="ASSUMED",
+              efflux_substrate=False, evidence="MEASURED in canine lymphoma", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="ORR 87%, median PFI 122 d as a single agent in naive dogs (Saba et al. 2020, "
                    "PMID 32346934). Duty capped by the delayed fatal pulmonary-fibrosis signal."),
         Agent("lomustine (CNS-penetrant nitrosourea)", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.12,
-              cnspen, 0.25, True, efflux_substrate=False, evidence="MEASURED in canine lymphoma", potency_evidence="ASSUMED",
+              cnspen, 0.25, True, efflux_substrate=False, evidence="MEASURED in canine lymphoma", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="A real rescue agent (PMID 38961691) and LIPOPHILIC, so it is one of the few "
                    "cytotoxics that enters the CNS sanctuary. Duty capped by cumulative "
                    "hepatotoxicity/myelosuppression."),
@@ -167,19 +188,19 @@ def agents_in(compartment: str) -> tuple:
         # clinical answer to that gap, and they are how CNS lymphoma is actually treated.
         Agent("high-dose methotrexate", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.22,
               HIGH_DOSE_ACCESS[compartment], 0.20, True, efflux_substrate=False,
-              evidence="TRANSFER (human CNS lymphoma standard)", potency_evidence="ASSUMED",
+              evidence="TRANSFER (human CNS lymphoma standard)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="The backbone of human CNS-lymphoma therapy precisely because high dosing "
                    "saturates the barrier and achieves cytotoxic CNS concentrations. Division-"
                    "gated, so it does not reach persisters. Requires leucovorin rescue and renal "
                    "monitoring; the duty cycle reflects that it cannot be given continuously."),
         Agent("intrathecal cytarabine", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.20,
               INTRATHECAL_ACCESS[compartment], 0.15, True, efflux_substrate=False,
-              evidence="TRANSFER (human/veterinary CNS prophylaxis)", potency_evidence="ASSUMED",
+              evidence="TRANSFER (human/veterinary CNS prophylaxis)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Delivered INTO the sanctuary, so its access asymmetry runs the opposite way "
                    "from every systemic agent here: ~1.0 in the CNS and poor systemically. That is "
                    "why it is a sanctuary agent and not a systemic one. Division-gated."),
         Agent("craniospinal radiotherapy", Axis.DELIVERY, Layer.RECEPTOR, 0.30, rad, 21 / 365, True,
-              efflux_substrate=False, evidence="TRANSFER (radiobiology)", potency_evidence="ASSUMED",
+              efflux_substrate=False, evidence="TRANSFER (radiobiology)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Access 1.0 by physics and antigen-indifferent by physics, so it covers the "
                    "antigen-loss escapes the immune arm cannot. Still DIVISION-GATED, and its duty "
                    "is a 21-day course against a year -- which is why it contributes far less than "
@@ -187,12 +208,12 @@ def agents_in(compartment: str) -> tuple:
         # --- the immune arms ---------------------------------------------------------------------
         Agent("anti-CD20 monoclonal antibody", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR, 0.10, ab, 1.0,
               False, division_gated=False, antigen_targets=("CD20",), evidence="ASSUMED",
-              potency_evidence="ASSUMED",
+              potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="ANTIBODY ACCESS -- essentially excluded from the CNS sanctuary (0.002). No "
                    "efficacious caninized anti-CD20 product is currently established."),
         Agent("CD20 CAR-T", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR, 0.12, cell, 1.0, True,
               division_gated=False, antigen_targets=("CD20",),
-              evidence="MEASURED in canine lymphoma (feasibility)", potency_evidence="ASSUMED",
+              evidence="MEASURED in canine lymphoma (feasibility)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="First-in-dog CD20 CAR-T was WELL TOLERATED but its TRANSIENT RNA construct gave "
                    "only a transient response -- stable expression is needed for durability "
                    "(Panjwani et al. 2016, PMID 27401141). Kills CD20+ and spares CD20-negative "
@@ -200,7 +221,7 @@ def agents_in(compartment: str) -> tuple:
                    "the CNS under its own power, unlike the antibody. Potency ASSUMED."),
         Agent("tandem CD19/CD20 CAR-T", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR, 0.12, cell, 1.0,
               False, division_gated=False, antigen_targets=("CD19", "CD20"),
-              evidence="MEASURED (construct)", potency_evidence="ASSUMED",
+              evidence="MEASURED (construct)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Built for canine lymphoma to defeat single-antigen loss (Peng et al. 2026, "
                    "PMID 42480604). Modelled as antigen-directed still -- losing BOTH antigens "
                    "defeats it -- but the search treats CD20 loss and CD19 loss as separate "
@@ -208,7 +229,7 @@ def agents_in(compartment: str) -> tuple:
                    "one alone. Not yet obtainable as a product."),
         Agent("anti-PD-1 / anti-PD-L1 checkpoint blockade", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR,
               0.04, ab, 1.0, True, division_gated=False,
-              evidence="TRANSFER (canine melanoma)", potency_evidence="ASSUMED",
+              evidence="TRANSFER (canine melanoma)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Not itself antigen-directed, but it works by relieving exhaustion of an "
                    "existing T-cell response. Antibody access, so excluded from the sanctuary."),
         # --- the position-independent, non-division-gated agents (the persister answers) ---------
@@ -251,7 +272,7 @@ def agents_in(compartment: str) -> tuple:
                    "`venetoclax_potency_for`."),
         Agent("acalabrutinib (BTK)", Axis.BCR_SIGNAL, Layer.BTK, 0.06, sm, 1.0, True,
               division_gated=False, efflux_substrate=False,
-              evidence="MEASURED in canine lymphoma (Phase I/II)", potency_evidence="ASSUMED",
+              evidence="MEASURED in canine lymphoma (Phase I/II)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="A real 20-dog canine B-cell lymphoma trial: well tolerated, ORR 25%, median PFS "
                    "22.5 days (Harrington et al. 2016, PMID 27434128). The modest single-agent "
                    "result is itself informative -- it does not clear the bar alone. Acts at BTK, "
@@ -259,7 +280,7 @@ def agents_in(compartment: str) -> tuple:
                    "derives rather than asserts."),
         # --- efflux reversal ---------------------------------------------------------------------
         Agent("P-gp / TGF-beta-inhibitor chemosensitiser", Axis.CYTOTOXIC, Layer.RECEPTOR, 0.08, sm,
-              1.0, False, efflux_substrate=False, evidence="MEASURED in canine DLBCL (in vitro)", potency_evidence="ASSUMED",
+              1.0, False, efflux_substrate=False, evidence="MEASURED in canine DLBCL (in vitro)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Attacks the efflux clone from the DRUG side: PSC833 fully reversed doxorubicin "
                    "and vincristine resistance in vitro (PMID 24975508), and a TGF-beta inhibitor "
                    "raised intracellular doxorubicin and LOWERED P-gp expression in a "
@@ -269,7 +290,7 @@ def agents_in(compartment: str) -> tuple:
         # --- consolidation -----------------------------------------------------------------------
         Agent("total body irradiation + transplant", Axis.DELIVERY, Layer.RECEPTOR, 0.35, rad,
               14 / 365, True, efflux_substrate=False,
-              evidence="MEASURED in canine lymphoma", potency_evidence="ASSUMED",
+              evidence="MEASURED in canine lymphoma", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Mechanism-agnostic and ANTIGEN-INDIFFERENT by physics, and it reaches the CNS "
                    "if the field includes it. But DIVISION-GATED, so it does not reach persisters, "
                    "and DUTY IS TINY -- a single ~14-day conditioning window against a year, which "
@@ -307,7 +328,7 @@ def t_cell_effector(compartment: str) -> Agent:
     return Agent("CD5/CD52-directed cellular effector (T-lineage)", Axis.IMMUNE_EFFECTOR,
                  Layer.RECEPTOR, 0.12, CELL_ACCESS[compartment], 1.0, False,
                  division_gated=False, antigen_targets=("CD5",), evidence="NONE (does not exist)",
-                 potency_evidence="ASSUMED",
+                 potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
                  note="Structurally the T-cell analogue of the CD20 CAR. NO CANINE PRODUCT EXISTS. "
                       "Included so the T-cell search is not silently handed the B-cell arm, and so "
                       "the gap it leaves is visible rather than hidden. A further hazard the model "

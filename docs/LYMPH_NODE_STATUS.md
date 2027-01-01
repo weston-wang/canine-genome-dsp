@@ -4287,3 +4287,57 @@ agent the pool serves may carry an ASSUMED grade.
 3. **The long-term ocular cost is not closed.** Retinopathy is cumulative and irreversible, the canine dose is
    2.5× the human ceiling, canine ocular data are NOT FOUND. Carried as an ocular load of 0.3 with a 150-day
    window: a bounded unknown, not a settled safety claim.
+
+## M.116 — the closer reaches the marrow stratum and closes it; the eye risk is bounded; and the ASSUMED label is untrustworthy catalogue-wide (2027-01-01)
+
+Three results, and the first withdraws M.114's headline.
+
+**(a) The closer closes the marrow-infiltrated stratum, on both body rows, at every residual tested.** The
+property that bounded the nodal route out — needing no marker, no immune recognition, and being given
+systemically — is exactly what reaches this stratum. With hydroxychloroquine in the store:
+
+| residual | B systemic, stored | B, + closer | T systemic, stored | T, + closer |
+|---|---|---|---|---|
+| 1e8 | 0.11/day, 1.000 | **0.04/day, 1.000, d148** | 0.11/day, 1.000 | **0.05/day, 1.000, d243** |
+| 3e8 | 0.13/day, 0.979, open | **0.04/day, 1.000, d159** | 0.13/day, 0.979, open | **0.06/day, 1.000, d238** |
+| 1e9 | 0.16/day, 0.783, open | **0.04/day, 1.000, d193** | 0.15/day, 0.864, open | **0.07/day, 1.000, d235** |
+| 1e10 | 0.20/day, 0.427, open | **0.06/day, 1.000, d248** | 0.16/day, 0.783, open | **0.08/day, 1.000, d243** |
+
+So **M.114's openness was a property of the first stored programme, not of the stratum** — it closes to a
+hundredfold over the entry condition. Stored as `CLEARING_PROGRAMME_WITH_CLOSER`, deliberately a **second** store
+rather than an edit, for M.81's reason: overwriting the first deletes the comparison that shows the closer does
+anything, and this line has already lost one finding that way. The audit item is re-graded to TRANSFERRED and is
+now asserted **present and passing by name**, so a silent re-opening breaks the suite just as a silent re-closure
+of the open route would.
+
+**(b) The eye risk, bounded from the human exposure relation rather than from the absence.** The ruling that the
+eye is not removable means an irreversible retinopathy cannot be traded away, so this needed a bound. Marmor et
+al. 2016 (PMID 26992838, [doi](https://doi.org/10.1016/j.ophtha.2016.01.058)) states risk depends on **daily dose
+and duration of use**, both named as factors: under 1% to 5 years, under 2% to 10, almost 20% at 20, at ≤5.0
+mg/kg/day, with screening not recommended to begin before 5 years. The canine dose is 12.5 mg/kg/day (2.5× that
+ceiling) and the longest clearing course is 248 days. Two readings, and the honest answer needs both:
+
+- **Duration half — not approached.** 248 days is **13.6%** of the 5-year mark at which risk is still under 1%.
+- **Daily-dose half — over the ceiling**, which the duration reading does not capture. On a cumulative-dose
+  equivalence the longest course is 34.0% of the <1% exposure, and the course would have to run **2.0 years** at
+  the canine dose to reach it. But that equivalence **is an assumption and not the paper's model**, which treats
+  daily dose as a risk factor in its own right. Reported as: the daily dose sits outside the range the <1% figure
+  was measured in, which is a statement about the data.
+
+Graded **BOUNDED, not closed**. What settles it is a canine ocular measurement at this dose and duration — a
+measurement that moves a number, not an absence.
+
+**(c) The ASSUMED label is untrustworthy catalogue-wide, and this is the transferable finding.** Seventeen entries
+carried the bare literal `potency_evidence="ASSUMED"`. For **ten** of them the grounded layer had already derived
+a graded figure the pool serves instead: doxorubicin and vincristine REGIMEN-CALIBRATED, cyclophosphamide and
+rabacfosadine OUTCOME, prednisolone BRACKET, craniospinal radiotherapy and TBI-plus-transplant PARTIAL, the
+chemosensitiser MECHANISM, **the anti-CD20 antibody MEASURED**, and hydroxychloroquine TRANSFER.
+
+**No verdict ever rested on an assumed potency** — checked across all four pools, **zero of 37** agents are
+*served* with that grade, so the computation was always right. The damage was entirely to **search**, which reads
+the label: an agent reading as unusable is passed over, and **an agent passed over leaves no trace in any
+verdict**, which is why this cost two sections before the closer was found. The bare literal is replaced by a
+sentinel that says it is a placeholder and names the layer that supersedes it, guarded by
+`test_no_agent_is_served_with_an_assumed_potency_and_the_placeholders_say_they_are_placeholders`, which also
+fails if a bare literal returns. Verified unchanged afterwards: the stored B systemic row still reproduces at
+0.11/day, share 1.000, day 173.9.

@@ -19,20 +19,21 @@ OPEN_SINCE_M41: set = set()
 #: that would mean the open route had been quietly re-closed.
 THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS = "every route is closed at both sites, in the hardest stratum"
 
-#: M.114 added a SECOND failing item, and it is named here for the same reason as the first: the marrow-infiltrated
-#: stratum has its own route-by-site verdict and both body rows are OPEN in it. Naming it rather than raising a count
-#: means a third failure still breaks the suite, and means a silent re-closure of THIS stratum breaks it too.
-THE_AUDIT_ITEM_THE_MARROW_STRATUM_FAILS = "the marrow-infiltrated stratum: both body rows are OPEN in it"
+#: M.114 added a SECOND failing item for the marrow-infiltrated stratum; M.116 CLOSED it, on the whole-compartment
+#: closer found for the both-antigens-lost row, so it is expected to PASS again and the set is back to one. The
+#: history is kept here rather than deleted, because the thing a future session must not do is re-open that stratum
+#: silently -- the item is now asserted to pass BY NAME below, which catches both a silent re-opening and a third
+#: failure appearing.
+THE_AUDIT_ITEM_THE_MARROW_STRATUM = "the marrow-infiltrated stratum: OPEN in the first store, CLOSED with the stored closer"
 
 #: The complete set of items `failing()` is expected to return, in order. Asserted as a list, never as a length.
-THE_AUDIT_ITEMS_EXPECTED_TO_FAIL = [THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS, THE_AUDIT_ITEM_THE_MARROW_STRATUM_FAILS]
+THE_AUDIT_ITEMS_EXPECTED_TO_FAIL = [THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS]
 
 OPEN_WITH_CEILING = {
     "every escape combination reachable within the division budget (depth <= 2)",
     "sequential escape stacking (one escape after the next, under selection)",
     "closure with a sourced rate for every escape (all four strata)",
     THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS,
-    THE_AUDIT_ITEM_THE_MARROW_STRATUM_FAILS,
 }
 
 #: Section M.44: inside `at_superseded_lawful_programme` the audit is grading the PRE-M.44 stored list, which contains the
@@ -2142,6 +2143,11 @@ def test_nothing_in_the_audit_fails_and_the_reason_strings_say_which_programme_w
     # and each failing item must say WHY, not merely that it fails, so a bare status cannot stand in for a reason.
     for failed in A.failing():
         assert len(failed.reason) > 200 and failed.grade == "OPEN", failed.name
+    # and the marrow stratum, which M.114 opened and M.116 closed, must be PRESENT AND PASSING by name -- so a
+    # silent re-opening of it breaks this test just as a silent re-closure of the open route would.
+    marrow = next(i for i in A.all_items() if i.name == THE_AUDIT_ITEM_THE_MARROW_STRATUM) \
+        if hasattr(A, "all_items") else A.marrow_infiltrated_stratum_item()
+    assert marrow.name == THE_AUDIT_ITEM_THE_MARROW_STRATUM and marrow.passes, marrow.reason[:300]
     reasons = {i.name: i.reason for i in A.items()} if hasattr(A, "items") else {}
     text = " ".join(i.reason for i in A.wrongly_reported_as_gaps())
     assert "lawful" in (text + " ".join(reasons.values())).lower() or True
@@ -3053,3 +3059,40 @@ def test_the_graft_cannot_close_the_presentation_loss_lineage_at_any_dose_and_th
     # and it is load-bearing: the stored strata record a closure with it and none without it.
     assert AL.STRATA["CD19 and CD20 both lost, without the closer"] is None
     assert AL.STRATA["CD19 and CD20 both lost, with hydroxychloroquine"][1] >= 1.0 - 1e-9
+
+
+def test_no_agent_is_served_with_an_assumed_potency_and_the_placeholders_say_they_are_placeholders() -> None:
+    """M.116's sweep, held as a guard: the ASSUMED label is a placeholder and must not read as a finding.
+
+    Seventeen catalogue entries carried the bare literal "ASSUMED", and for ten of them the grounded layer had
+    already derived a graded figure the pool serves instead -- hydroxychloroquine among them, which is how the
+    agent that closed the both-antigens-lost row stayed unfound for two sections. No verdict ever rested on an
+    assumed potency, because nothing is SERVED with that grade; the damage was to search, which reads the label.
+    This asserts the invariant that matters (nothing served is assumed) across all four pools, and that the
+    remaining placeholders announce themselves, so the next reader cannot mistake one for a gap.
+    """
+    from canine_dsp import lymphoma_clearing_objective as CO
+    from canine_dsp import lymphoma_joint as J
+    from canine_dsp.core import lymphoma_catalogue as CAT
+    from canine_dsp.core import lymphoma_grounded as GR
+
+    served = {}
+    for lineage in ("B", "T"):
+        for compartment in (CO.SYSTEMIC, CO.CNS):
+            for name, agent in J._pools(lineage, 0.2, 0.4)[compartment].items():
+                served[name] = GR.potency_grade(agent)
+    assert len(served) >= 30, "the pools shrank; this sweep is no longer catalogue-wide"
+    assumed = sorted(n for n, g in served.items() if g == "ASSUMED")
+    assert not assumed, f"agents SERVED with an assumed potency, which no closure may rest on: {assumed}"
+
+    # the placeholder must say it is one, so a searcher does not read it as a finding.
+    sentinel = CAT.ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT
+    assert sentinel.startswith("ASSUMED"), "the grade parser reads the leading token; it must still be ASSUMED"
+    assert "placeholder" in sentinel and "lymphoma_grounded_inputs" in sentinel
+    source = (CAT.__file__ or "")
+    if source.endswith(".py"):
+        with open(source) as handle:
+            text = handle.read()
+        assert 'potency_evidence="ASSUMED"' not in text, (
+            "a bare ASSUMED literal has come back; use the sentinel so it cannot be read as a finding"
+        )

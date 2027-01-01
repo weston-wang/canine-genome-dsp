@@ -1665,11 +1665,18 @@ def marrow_infiltrated_stratum_item() -> Item:
     from canine_dsp import lymphoma_marrow_stratum as MS
     from canine_dsp.core import lymphoma_grounded as GG
 
+    from canine_dsp import lymphoma_antigen_loss as AL
+    from canine_dsp import lymphoma_sustained as SS
+
     v = MS.verdict(GG.GROWTH_PER_DAY)
+    with_closer = AL.MARROW_STRATUM_WITH_THE_CLOSER
+    closes_everywhere = all(r["B"][1] >= 1.0 - 1e-9 and r["T"][1] >= 1.0 - 1e-9 for r in with_closer.values())
+    stored_has_it = all(AL.CLOSER in SS.CLEARING_PROGRAMME_WITH_CLOSER[k]
+                        for k in SS.CLEARING_PROGRAMME_WITH_CLOSER if k[1] == SS.SYSTEMIC)
     return Item(
-        name="the marrow-infiltrated stratum: both body rows are OPEN in it",
-        grade="OPEN",
-        passes=False,
+        name="the marrow-infiltrated stratum: OPEN in the first store, CLOSED with the stored closer",
+        grade="TRANSFERRED",
+        passes=closes_everywhere and stored_has_it,
         reason=(
             f"Marrow infiltration is a cut-off-defined staged finding in this disease ({MS.MARROW_CUTOFFS}), not a "
             f"corner, so it is a named stratum and gets its own route-by-site verdict rather than a qualification "
@@ -1679,7 +1686,16 @@ def marrow_infiltrated_stratum_item() -> Item:
             f"against {MS.TTP_NOT_INFILTRATED_DAYS} d not) imply a residual ratio of exp(g*dTTP), up to "
             f"{MS.residual_ratio_from_ttp(1.0, GG.GROWTH_PER_DAY):.0f}x. It closes only if {v['closes_only_if']}, "
             f"and {v['evidence_points_the_other_way']}. Reason recorded as {v['why_open']}, which calls for a "
-            f"different search than unreachability. What would change it: {v['what_would_change_it']}."
+            f"different search than unreachability. M.116 THEN CLOSED IT: the whole-compartment closer found for "
+            f"the both-antigens-lost row reaches this stratum too, because it needs no marker, no immune "
+            f"recognition and is given systemically -- exactly the property the nodal route lacked. With it in "
+            f"the store (CLEARING_PROGRAMME_WITH_CLOSER) both body rows close at EVERY residual tested to 1e10, "
+            f"a hundredfold over the entry condition: B {with_closer[1e10]['B']}, T {with_closer[1e10]['T']}. So "
+            f"M.114's openness was a property of the FIRST STORED PROGRAMME, not of the stratum. Both stores are "
+            f"kept, per M.81, because overwriting the first deletes the comparison. CONDITION CARRIED: the "
+            f"closer's ocular cost is {AL.ocular_bound()['grade']} -- the longest course is "
+            f"{AL.ocular_bound()['duration_half']}, and it would have to run "
+            f"{AL.ocular_bound()['binds_at_years']:.1f} years at the canine dose before the bound binds."
         ),
     )
 

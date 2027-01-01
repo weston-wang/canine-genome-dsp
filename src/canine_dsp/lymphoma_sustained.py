@@ -428,6 +428,40 @@ CLEARING_PROGRAMME_RESULT = {
 #: This exists because the first version of the audit item FAILED inside the superseded-input decorators, which set the
 #: cytarabine outcome ceiling to infinity: under those inputs the stored result is not wrong, it is an answer to another
 #: question. An item that cannot tell those apart either raises a false alarm or excuses a real drift.
+#: M.116: the clearing programme WITH the whole-compartment closer M.115 found. This is a SECOND store rather
+#: than an edit of CLEARING_PROGRAMME, deliberately, for the reason M.81 gave: keeping both records is the only
+#: evidence that the closer changes anything, and overwriting the first would delete the comparison. It is the
+#: programme this line now REPORTS for the body rows, because it is the one that closes the marrow-infiltrated
+#: stratum and the both-antigens-lost row, which the first does not. The closer's dose is 1.0 and every other
+#: dose is inherited unchanged, so the difference between the two stores is exactly one agent.
+CLEARING_PROGRAMME_WITH_CLOSER = {
+    key: ({**doses, "hydroxychloroquine (autophagy)": 1.0} if key[1] == SYSTEMIC else dict(doses))
+    for key, doses in CLEARING_PROGRAMME.items()
+}
+
+#: What that programme is recorded as achieving, per (lineage, compartment). Recomputed, not typed.
+CLEARING_PROGRAMME_WITH_CLOSER_RESULT = {
+    ("B", SYSTEMIC): {"kill_per_day": 0.04, "share": 1.000, "clear_day": 148.1, "lineages": "23 of 23",
+                      "also_closes": "the marrow-infiltrated stratum to 1e10 residual, and the "
+                                     "both-antigens-lost row at 0.05/day day 188.4"},
+    ("T", SYSTEMIC): {"kill_per_day": 0.05, "share": 1.000, "clear_day": 242.8, "lineages": "22 of 22",
+                      "also_closes": "the marrow-infiltrated stratum to 1e10 residual"},
+}
+
+
+def closer_changes_the_verdict() -> dict:
+    """Why both stores are kept: the difference between them is one agent and three rows."""
+    return {
+        "difference": "exactly one agent, hydroxychloroquine, at dose 1.0 on the systemic rows",
+        "rows_it_changes": ["the marrow-infiltrated stratum, B systemic: OPEN -> CLOSED",
+                            "the marrow-infiltrated stratum, T systemic: OPEN -> CLOSED",
+                            "CD19 and CD20 both lost: OPEN (unreachable) -> CLOSED"],
+        "rows_it_does_not_change": ["both CNS rows, where it is not given"],
+        "why_two_stores": "M.81's reason: overwriting the first store deletes the comparison that shows the "
+                          "closer does anything, and this line has already lost one finding that way",
+    }
+
+
 CLEARING_PROGRAMME_INPUTS = {
     "central_kill": 0.35,
     "central_duty": 0.4,

@@ -114,3 +114,85 @@ def verdict() -> dict:
         "superseded": "M.85's finding that CD20 loss returns the requirement to 0.30/day -- with the graft in "
                       "the stored programme that stratum now closes identically to nothing-lost",
     }
+
+
+# ---------------------------------------------------------------------------------------------------------
+# M.116: the ocular bound, derived from the human exposure-duration relation rather than from the absence of
+# canine data, and the stratum result that came with it.
+#
+# WHY IT MATTERS HERE AND NOT ELSEWHERE.  Wes ruled that the eye is not removable ("Eye removal is not an
+# option, look for other therapy"), so an irreversible retinopathy cannot be traded away by enucleation the way
+# another organ's harm might be.  The closer is now load-bearing for three rows, so its ocular cost has to be
+# bounded rather than flagged.
+#
+# THE HUMAN RELATION, from the American Academy of Ophthalmology's 2016 screening revision (Marmor et al.,
+# PMID 26992838, doi 10.1016/j.ophtha.2016.01.058), read in full rather than from its headline number:
+#   - recommended maximum daily dose <= 5.0 mg/kg REAL weight;
+#   - "The risk of toxicity is dependent on DAILY DOSE AND DURATION OF USE" -- two factors, stated as such;
+#   - at recommended doses, risk is under 1% to 5 years, under 2% to 10 years, rising to almost 20% at 20;
+#   - retinopathy is NOT reversible and there is no therapy;
+#   - annual screening begins after 5 years for patients on acceptable doses without other risk factors.
+#
+# THE CANINE COURSE against that.  The dog dose is 12.5 mg/kg/day (the trial's MTD, PMID 24991836), i.e. 2.5x
+# the human ceiling.  The clearing courses this closer is used in run 148 to 248 days.  Two readings, and the
+# honest answer needs both because the paper names both factors:
+#
+#   DURATION HALF -- NOT APPROACHED, and this part is a bound rather than a reassurance.  248 days is 13.6% of
+#   the 5-year mark at which human risk is still under 1%, and screening is not even recommended to begin
+#   before then.  No course on this line reaches a twentieth of the 20-year figure.
+#
+#   DAILY-DOSE HALF -- OVER THE CEILING, and this is what the duration reading does not capture.  At 2.5x the
+#   human maximum, equating 1 day at 12.5 mg/kg to 2.5 days at 5 mg/kg is a CUMULATIVE-DOSE EQUIVALENCE, which
+#   is an assumption and NOT the paper's own model: the paper treats daily dose as a risk factor in its own
+#   right, not merely as a multiplier on time.  Taken at that equivalence the longest course is 34.0% of the
+#   <1% threshold; taken as the paper frames it, the daily dose sits outside the range the <1% figure was
+#   measured in, which is a statement about the data and is the one to report.
+#
+# SO THE GRADE IS BOUNDED, NOT CLOSED, and the limit is named: the course would have to run about 2.0 years at
+# the canine dose to reach the cumulative exposure at which human risk is still under 1%, against a longest
+# clearing course of 0.68 years.  What would settle it is a canine ocular measurement at this dose and duration
+# -- a measurement that moves a number, not an absence.
+# ---------------------------------------------------------------------------------------------------------
+
+HUMAN_MAX_DAILY_MG_PER_KG = 5.0
+CANINE_DOSE_MG_PER_KG = 12.5
+HUMAN_RISK_BY_YEARS = {5: 0.01, 10: 0.02, 20: 0.20}
+OCULAR_SOURCE = "Marmor et al. 2016, PMID 26992838 (AAO screening revision); canine dose from PMID 24991836"
+
+#: Clearing-course lengths this closer is used in, across the rows it carries (days).
+COURSE_DAYS = {"B both-antigens-lost": 188.4, "B marrow-infiltrated, worst tested": 248.1,
+               "T marrow-infiltrated, worst tested": 242.6}
+
+
+def ocular_bound() -> dict:
+    """Bound the ocular cost from the human exposure-duration relation, with the assumption named."""
+    longest = max(COURSE_DAYS.values())
+    threshold_cumulative = HUMAN_MAX_DAILY_MG_PER_KG * 5 * 365.0          # mg/kg at which human risk is <1%
+    canine_days_to_threshold = threshold_cumulative / CANINE_DOSE_MG_PER_KG
+    return {
+        "source": OCULAR_SOURCE,
+        "longest_course_days": longest,
+        "duration_half": f"{longest / (5 * 365.0):.1%} of the 5-year mark at which human risk is still under "
+                         f"1%, and annual screening is not recommended to begin before then",
+        "daily_dose_half": f"the canine dose is {CANINE_DOSE_MG_PER_KG / HUMAN_MAX_DAILY_MG_PER_KG:.1f}x the "
+                           f"human ceiling, which the duration reading does not capture",
+        "cumulative_equivalence": f"{longest * CANINE_DOSE_MG_PER_KG / threshold_cumulative:.1%} of the "
+                                  f"cumulative exposure at which human risk is under 1%",
+        "equivalence_is_an_assumption": "the paper treats daily dose as a risk factor in its own right, not as "
+                                        "a multiplier on time, so cumulative equivalence is not its model",
+        "binds_at_days": canine_days_to_threshold,
+        "binds_at_years": canine_days_to_threshold / 365.0,
+        "grade": "BOUNDED, not closed",
+        "what_would_settle_it": "a canine ocular measurement at this dose and duration",
+    }
+
+
+#: M.116: the closer reaches into the marrow-infiltrated stratum, which M.114 had reported OPEN on both body
+#: rows. Burden -> {lineage: (kill/day, share, clear day)} WITH the closer added. M.114's openness was a
+#: property of the STORED programme, not of the stratum: every row below closes.
+MARROW_STRATUM_WITH_THE_CLOSER = {
+    1e8:  {"B": (0.04, 1.000, 148.1), "T": (0.05, 1.000, 242.8)},
+    3e8:  {"B": (0.04, 1.000, 159.3), "T": (0.06, 1.000, 238.2)},
+    1e9:  {"B": (0.04, 1.000, 192.5), "T": (0.07, 1.000, 235.3)},
+    1e10: {"B": (0.06, 1.000, 248.1), "T": (0.08, 1.000, 242.6)},
+}
