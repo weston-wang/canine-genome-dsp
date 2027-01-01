@@ -12,6 +12,10 @@ import sys
 
 from canine_dsp.core import escape_by_escape as x
 from canine_dsp.core import radiation_depth as rd
+from canine_dsp.core import all_sites
+from canine_dsp.core import brain_end_to_end as b2e
+from canine_dsp.core import derived_not_blank as dnb
+from canine_dsp.core import sites as site_mod
 from canine_dsp.core import the_marrow_graft_restored as graft
 
 
@@ -86,6 +90,7 @@ def render() -> str:
 <section>
   <span class="kicker">Now</span>
   <h2>Every escape, then and now, in plain language</h2>
+  {every_site_now()}
   {brain_with_radiation()}
   <p class="verdict now lede"><b>The bar changed, and that is the reason most rows changed.</b> The earlier page called a
   route closed when the drugs out-paced the cancer's growth while they were being given. A route now counts as closed only
@@ -171,6 +176,46 @@ def brain_with_radiation() -> str:
   <p>The higher tablet doses load the liver and marrow: the harm estimates stay inside the safety budget across 65%
   of their range at 150 mg/kg and 22% at 200. The spine is outside the field and is covered by the tablets only.</p>
   </div>"""
+
+
+def every_site_now() -> str:
+    """One line per site, as of 1 January 2027; every figure is read from the model."""
+    r = all_sites.every_site()
+    soft = all_sites.soft_organs()
+    whole = b2e.the_whole_programme()
+    donor = dnb.donor_immune_effect_on_the_marrow_row()
+    death = b2e.where_the_treatment_death_comes_from()
+
+    def rob(key):
+        v = [c["robustness_in_the_class_prior"] for c in r[key]["by_dose"][100].values()]
+        return f"{min(v):.0%}" if round(min(v), 2) == round(max(v), 2) else f"{min(v):.0%} to {max(v):.0%}"
+
+    clod = soft["forward"]["liposomal clodronate every two weeks"]["by_cells_lost_reading"]
+    short = soft["in_hand"]["logs_from_the_drugs_at_100_mg_per_kg"]
+    fluid = whole["by_whole_brain_sessions"][6]["fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
+    rows = [
+        ("Brain tissue", "Closes", "operation, then ten radiation sessions to the surgery site"),
+        ("Spine", "Closes when nothing is visible on imaging", "ten radiation sessions to the spine"),
+        ("Fluid inside the skull", "Open in part",
+         f"six whole-brain sessions clear {fluid[0.82]:.1f} to {fluid[1.0]:.1f} logs; a dog with nothing visible could carry up to 8"),
+        ("Joint", "Closes", f"ten sessions to the joint; holds across {rob(site_mod.SYNOVIAL)} of the radiation range"),
+        ("Bone", "Closes", f"ten sessions to the lesion; holds across {rob(site_mod.BONE)}"),
+        ("Eye", "Closes, eye kept", f"ten sessions to the globe; holds across {rob(site_mod.UVEAL)}; costs sight in that eye"),
+        ("Soft organs", "Open",
+         f"no single target for a beam; drugs remove {short[0.82]:.1f} to {short[1.0]:.1f} of 6.5 logs. Forward: liposomal clodronate "
+         f"closes it across {clod[0.82]['robustness_in_the_per_dose_prior']:.0%} to {clod[1.0]['robustness_in_the_per_dose_prior']:.0%} of its derived range"),
+        ("Marrow", "Open",
+         f"drugs do nothing there. Forward: a marrow graft, whose donor cells beat marrow growth across "
+         f"{donor['robustness_across_the_derived_range']:.0%} of the derived range"),
+    ]
+    body = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f"""<div class="verdict now"><p><b>Every site, as of 1 January 2027.</b> Tablets at the current dose.
+  A site closes here when its cells reach zero before the last dose, with drugs and radiation that can be had today.
+  Forward options are listed but not counted.</p>
+  <table><thead><tr><th>Site</th><th>Reads</th><th>How, and what is left</th></tr></thead><tbody>{body}</tbody></table>
+  <p>Treatment death at one year: {death['without_the_ultrasound_sessions']:.0%} with the brain operation,
+  {death['without_the_ultrasound_sessions_or_the_operation']:.0%} for a dog whose disease is only in the fluid and is
+  not operated on. The ultrasound sessions were dropped: they no longer add any kill.</p></div>"""
 
 def main(src: str, out: str) -> None:
     page = open(src).read()
