@@ -2969,3 +2969,67 @@ Written to assert why rather than what a number equals. Passes.
 came from the M.83-M.85 hand re-score. A complete fix would search over which agents to pin, and that search is the thing
 still owed. Until then the honest description is that the objective is repaired for a NAMED clock agent, not that the
 programme is now clearing-optimal.
+
+## M.89 - the CD20-independent closer: NK cells, and this line had rejected them on an inverted mechanism
+
+M.85 left the B-cell rows with no closer independent of CD19/CD20. Searching across axes rather than across drug names, as
+the instructions require, found the answer and found that **this branch had already rejected it, for a stated reason that is
+backwards**.
+
+**First, the computation that narrowed the target.** M.85's claim was scoped to the programme's five antigen-free members; the
+catalogue has **23 antigen-free agents available in B systemic**. Re-run properly -- all 23 offered, the graft pinned, the LP
+solving the rest -- the best antigen-free programme clears **17 of 19 escape lineages, CD20 antigen loss and CD19 antigen
+loss among them**, and fails on exactly two, both on `Axis.IMMUNE_EFFECTOR`:
+
+- **T-cell exhaustion / immunosuppressive microenvironment**
+- **antigen-presentation loss (MHC-I/II, B2M, CD58)**
+
+So the requirement is not "an antigen-free agent". It is an agent that survives those two, and the catalogue's own note on the
+second one names the property: *"Does not defeat a CAR or an antibody, which are MHC-independent."* The antigen-directed
+agents and the antigen-free ones are **complementary**, each defeated by what the other survives.
+
+**The stored rejection, and why it is wrong.** `lymphoma_ungated.RESCUE_CLASSES` contains:
+
+> "NK-cell or gamma-delta effector product": answers **False** -- "Not T-cell-exhaustion-bound in the same way, but it is
+> still defeated by antigen-presentation loss on the record's own coverage rule, which is one of the four open routes."
+
+That applied a coverage rule mechanically -- an immune effector is defeated by antigen-presentation loss -- to the one class
+for which **the rule's direction is inverted**. NK cells are not defeated by MHC class I loss; they are **licensed by it**.
+Evidence, and the first citation is from the group that formulated the hypothesis:
+
+- **PMID 15162434** (doi 10.1002/eji.200424913), titled "**Loss or mismatch of MHC class I is sufficient to trigger NK
+  cell-mediated rejection of resting lymphocytes in vivo**": beta-2-microglobulin-deficient **resting haematopoietic cells**
+  were *rapidly rejected* in unmanipulated mice; MHC-negative tumour cells were eliminated more efficiently still; activating
+  the NK cells enhanced rejection further. The targets are **lymphocytes**, this disease's own cell type, and **resting**
+  ones.
+- **PMID 9413748** (doi 10.1016/S0171-2985(97)80081-2): MHC-I expression determines whether **haematopoietic progenitor
+  cells** are NK targets; beta-2-microglobulin-deficient marrow progenitors show significantly increased susceptibility, with
+  "almost complete loss of proliferation" in CFU assays after co-incubation with NK cells. That speaks directly to **E5, the
+  quiescent efflux-high lymphoid progenitor**, which is the lineage that stops both B-cell programmes.
+- **PMID 39856752** (doi 10.1186/s13046-025-03273-2, Chinese Academy of Medical Sciences) corroborates from the opposite
+  direction: building HLA-I/II-knockout universal CAR-T cells, the authors had to **engineer in an NK inhibitory ligand
+  (LLT1)** because "NK cell rejection due to the loss of self-recognition remains unresolved". The field treats MHC loss to
+  NK killing as reliable enough that it must be defended against.
+
+**So NK covers both uncleared lineages**: antigen-presentation loss makes it work *better*, and on exhaustion the record's
+own rejection concedes it is "not T-cell-exhaustion-bound in the same way".
+
+**And it exists in dogs, which is why it is not a theoretical rescue.**
+- **PMID 38631708** (doi 10.1136/jitc-2023-007963, UC Davis, 2024): preclinical work plus **two first-in-dog clinical
+  trials**, **autologous and allogeneic**, CD3-NKp46+ product from unmanipulated PBMCs at day 14, **no serious adverse
+  events** and preliminary efficacy.
+- **PMID 29254507** (doi 10.1186/s40425-017-0305-7): 19-fold expansion, 259 x 10^6 cells; **radiotherapy raises NK
+  cytotoxicity dose-dependently to about 80% at effector:target >= 10:1** and increases NK homing to tumour in vivo;
+  first-in-dog trial, 10 dogs, 5 metastasis-free at six months. Radiation is **already in this catalogue as an antigen-free
+  delivery agent**, so the pairing needs no new class.
+- **PMID 32084139** (doi 10.1371/journal.pone.0224775): the follow-up, one dog alive at 17.9 months, product ~100% granzyme
+  B and NKp46 at day 17-19.
+
+**What is NOT established, stated plainly.** There is **no canine NK kill rate against lymphoma** -- the dog trials are
+osteosarcoma and melanoma. This line's own repeated lesson applies: an assumed rate instantly becomes the best answer to
+every route and displaces every measured one, so **no rate is catalogued here**. The next step is a graded TRANSFER or an
+outcome calibration with a written direction, then a sweep, and only then a verdict. Tier: **NEAR-FUTURE** -- clinical-stage
+in the target species, a stated path, dose and kill still to be derived.
+
+**Languages**: searched in English. One of the three mechanism anchors is from a Chinese institution, published in English.
+A non-English search specifically for canine NK work is owed and is not claimed here.
