@@ -6528,3 +6528,22 @@ transferred cell needs to reach and bind. Against 0.1345/day: depletion alone 33
 0.05/day 70.9%; at 0.10/day 100% of the joint space, a third of the top of that class's declared range,
 against the 0.135 the product needs when it carries the row alone. Both rates are unmeasured, so the
 row is OPEN on measurement and not on arithmetic.
+
+## 2027-01-01: the marrow row stated one way
+
+`metabolic.the_marrow_row_settled`. Two statements were standing as the verdict at once: that the pair
+carries the row throughout, and that it is open because neither rate is measured. Under this line's own
+rules an unmeasured forward rate is a declared range, swept, so the rates are not the blocker.
+CLOSES ON THE FORWARD TRACK. Swept jointly over depletion kill 0.05-0.20/day, depletion access
+0.80-1.00 and product kill 0-0.30/day, it reaches zero in 90% of the joint prior; the 10% that does not
+is the corner where both rates sit near their floors at once, which nothing rules out, so it is
+reported as robustness and not as the verdict. The product alone carries it in 55%.
+THE GRAFT IS NOT IN THIS PAIR: it was bought for the dose limit, and neither a substrate depletion nor
+a transferred cell is marrow-toxic by chemistry, so the matched-sibling stratum and the graft's
+once-paid death leave this row. Net against standard care at 30 days: +0.42 without the graft, +0.25
+with it, passing at every horizon at both ends.
+THE NAMED CONDITION, priced: the product's target sits on normal scavenger cells. No harm rate exists
+for a CD204-directed product in any species, so the class is taken at its maximum effect and labelled
+a class assumption: 5% to 25% over the course, charged to the immune compartment and not to the
+marrow. The gate passes at both ends. The line's one remaining quantity is the depletion's kill rate at
+full depletion.

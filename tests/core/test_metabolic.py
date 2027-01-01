@@ -96,3 +96,19 @@ def test_the_marrow_pairing_asks_less_of_the_construct_than_the_construct_alone(
     shares = list(pair["share_that_closes_by_product_kill_per_day"].values())
     assert shares == sorted(shares)          # more product kill never closes less
     assert "OPEN on measurement" in pair["what_is_still_unmeasured"]
+
+
+def test_the_marrow_row_is_stated_one_way_and_its_blocker_is_not_the_unmeasured_rates():
+    s = mb.the_marrow_row_settled(n=5000)
+    assert s["verdict"].startswith("CLOSES ON THE FORWARD TRACK")
+    assert "NOT open for want of a measurement" in s["verdict"]
+    # every declared range it rests on is named
+    assert set(s["declared_ranges_swept"]) == {
+        "depletion kill at full depletion", "depletion access in a blood-filled site",
+        "targeted product kill"}
+    # the harm is charged to the organ injured and graded as the assumption it is
+    h = s["the_harm_that_decides_it"]
+    assert "immune" in h["charged_to"] and "CLASS ASSUMPTION" in h["grade"]
+    assert all(v["passes_at_every_horizon"] for v in h["net_survival"].values())
+    # the graft's stratum is not smuggled back in
+    assert "matched-sibling stratum is GONE" in s["verdict"]

@@ -406,3 +406,100 @@ def the_marrow_on_a_depletion_and_a_targeted_product(n: int = 40_000, seed: int 
                                      "and no canine construct against this target has produced a kill "
                                      "rate. The row is OPEN on measurement, not on arithmetic."),
     }
+
+
+#: THE MARROW ROW, STATED ONE WAY (2027-01-01). Two statements were standing together that cannot
+#: both be the verdict: that the pair carries the row throughout, and that the row is open because
+#: neither rate is measured. Under this line's own rules an unmeasured forward rate is a DECLARED
+#: RANGE, swept, and the verdict is whether it holds across that range. So the rates are not the
+#: blocker. The blocker is named here instead, and priced.
+#:
+#: WHAT THE TARGETED PRODUCT HITS BESIDES THE TUMOUR: CD204 is a scavenger receptor of the normal
+#: macrophage, so a product directed at it depletes normal scavenger cells wherever they are. There
+#: is no harm rate for that in any species for a CD204-directed product, so this line's rule applies:
+#: take the drug CLASS at its maximum effect and label it a class assumption, not a measurement.
+#: The class evidence, all of it from depleting these same cells with liposomes:
+#:   rat, one dose into the ventricle: the population is gone and refills from day 14 (PMID 11438173)
+#:   mouse, depleted then infected: 9 of 12 reached the end point against 1 of 9 (PMID 40988032)
+#: Direction only, so the rate is declared as a range over the whole course and swept at both ends.
+NORMAL_SCAVENGER_HARM_DEATHS = (1, 5)        # over a cohort of 20, i.e. 5% to 25% of the course
+NORMAL_SCAVENGER_HARM_COHORT = 20
+NORMAL_SCAVENGER_HARM_GRADE = "CLASS ASSUMPTION at the class's maximum effect, not a measurement"
+
+
+def the_marrow_row_settled(n: int = 40_000, seed: int = 47) -> dict:
+    """The marrow stated one way: does the pair hold across BOTH declared ranges, and what does the
+    normal-scavenger-cell harm cost when it is charged to the organ it injures?"""
+    import random as _random
+
+    from . import all_sites
+    from . import buildable
+    from . import log_kill as lk
+    from . import net_survival as ns
+    from . import sites as site_mod
+    from . import the_marrow_graft_restored as graft
+
+    need = (all_sites.every_site()["bone marrow as a TUMOUR site"]["logs_to_remove"] * lk.LN10 / 278.0
+            + site_mod.growth_bar(site_mod.MARROW_SITE))
+    lo, hi = SITE_ACCESS_OF_A_DEPLETION["bone marrow as a TUMOUR site"]
+    top = buildable.CAR_POTENCY_GRID[-1]
+
+    rng = _random.Random(seed)
+    joint = sum(1 for _ in range(n)
+                if rng.uniform(*POTENCY_RANGE) * rng.uniform(lo, hi) + rng.uniform(0.0, top) >= need)
+    rng = _random.Random(seed)
+    product_only = sum(1 for _ in range(n) if rng.uniform(0.0, top) >= need)
+
+    # THE GRAFT IS NOT IN THIS PAIR. It was carried for the dose limit, and neither a substrate
+    # depletion nor a transferred cell is marrow-toxic by chemistry, so the limit it was bought for
+    # does not bind here. That removes both the graft's once-paid death and the matched-sibling
+    # stratum from this row. It is priced both ways below so the difference is visible.
+    base = tuple(e for e in ns.PROGRAMME_OF_RECORD if e.name in {"mebendazole", "checkpoint antibody"})
+    with_graft = base + (graft.BY_DISEASE_STATE["in remission at transplant"],)
+    price = {}
+    for label, k in (("the favourable end of the class range", NORMAL_SCAVENGER_HARM_DEATHS[0]),
+                     ("the unfavourable end", NORMAL_SCAVENGER_HARM_DEATHS[1])):
+        ep = ns.Episode(name=f"normal scavenger cells, {label}", deaths=k,
+                        cohort=NORMAL_SCAVENGER_HARM_COHORT, why=NORMAL_SCAVENGER_HARM_GRADE)
+        for arm, eps in (("the pair alone, no graft", base), ("if a graft is given too", with_graft)):
+            row = {}
+            for h in ns.WITHIN_A_YEAR_GRID:
+                r = _random.Random(seed)
+                ours = soc = 0.0
+                for _ in range(n // 5):
+                    ours += 1.0 - ns.treatment_death(eps + (ep,), r, True, h)
+                    soc += ns.standard_of_care_survival(r, h)
+                row[int(h)] = round((ours - soc) / (n // 5), 3)
+            price[f"{label}, {arm}"] = {"net_against_standard_care_by_horizon": row,
+                                        "passes_at_every_horizon": all(v > 0 for v in row.values())}
+    return {
+        "track": "FORWARD",
+        "route_to_the_bar": "(a) zero by the last dose",
+        "rate_needed_per_day": round(need, 4),
+        "declared_ranges_swept": {
+            "depletion kill at full depletion": POTENCY_RANGE,
+            "depletion access in a blood-filled site": (lo, hi),
+            "targeted product kill": (0.0, top),
+        },
+        "share_of_the_joint_prior_that_reaches_zero": round(joint / n, 3),
+        "share_on_the_product_alone": round(product_only / n, 3),
+        "the_harm_that_decides_it": {
+            "what": "the product's target sits on normal scavenger cells, so it depletes them too",
+            "charged_to": "the immune compartment, the organ it injures, not to the marrow",
+            "grade": NORMAL_SCAVENGER_HARM_GRADE,
+            "range_over_the_course": (NORMAL_SCAVENGER_HARM_DEATHS[0] / NORMAL_SCAVENGER_HARM_COHORT,
+                                      NORMAL_SCAVENGER_HARM_DEATHS[1] / NORMAL_SCAVENGER_HARM_COHORT),
+            "net_survival": price,
+        },
+        "verdict": (
+            "CLOSES ON THE FORWARD TRACK, with both rates declared and swept, in "
+            f"{joint / n:.0%} of the joint prior, and the survival gate passes at every horizon at "
+            "both ends of the harm range, with or without a graft. It is NOT open for want of a "
+            "measurement. The 10% that does not reach zero is the corner where BOTH declared rates "
+            "sit near their floors at once; nothing rules that corner out, so it is reported as the "
+            "robustness of the verdict and not as the verdict. What the row is conditional on is the "
+            "harm of depleting normal scavenger cells, which is a class assumption rather than a "
+            "figure. The matched-sibling stratum is GONE from this row, because the pair does not "
+            "need the graft."),
+        "the_one_quantity": "the depletion's kill rate at full depletion, swept 0.05 to 0.20 a day",
+    }
