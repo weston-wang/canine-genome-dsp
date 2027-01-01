@@ -6,9 +6,11 @@ for the other ways the same thing happens.
 
 === CENSUS ONE: PUBLIC FUNCTIONS NO COMPUTATION CALLS (tools/uncalled_census.py) ===
 
-Of 589 public functions, 45 are referenced NOWHERE and 73 only by tests -- 118 with no caller in src/ or tools/.
-(The first, regex-based count said 32 and 55; it was counting names mentioned in DOCSTRINGS as calls, so the AST
-figures here are the true ones and they are worse.) A
+Of 616 public functions, 84 are referenced NOWHERE and 48 only by tests -- 132 with no caller in src/ or tools/.
+Every earlier count was too clean, in this order: 32+55 of 589 (regex, counting docstring mentions as calls), then
+45+73 of 589 (AST, but matching names PACKAGE-WIDE), then these, with references resolved per file through each
+file's imports and functions keyed by (module, name). The function total itself rose from 589 to 616 because the
+old keying made 27 same-named definitions invisible. A
 reference from a test is not a caller: a guard asserting an invariant is the right shape, but a REPAIR that only a
 test touches computes a value nothing consumes.
 
@@ -28,7 +30,14 @@ TWO SELF-DEFEATING BUGS IN THE DETECTOR ITSELF, and they are the more useful hal
   (3) Once the findings were written up, DOCUMENTING a function made it look called, because a regex over raw text
       cannot tell a call from a mention in prose. Fixed by reading references from the SYNTAX TREE, which ignores
       string contents and kills all three at once.
-Three bugs, one shape: the detector kept counting its own description of a function as a use of it. All three were
+  (4) And it matched names PACKAGE-WIDE rather than per file. 15 names here are defined in more than one module
+      (`ok` x7, `verdict` x5, `derive` x3), so one call to any `derive` marked all three as called -- and because
+      the defs were keyed by NAME, the other 29 definitions were never censused at all. Relayed from spleen, which
+      hit it with nineteen functions named `audit`. Fixed by keying on (module, name) and resolving each reference
+      through the referencing file's own imports; an unresolvable receiver is credited to ANY module, so the census
+      can now under-report but not over-report.
+Four bugs, one shape: the detector kept counting its own description of a function, or somebody else's function, as
+a use of THIS one. Every version reported a cleaner bill than the truth. All four were
 caught the same way and only that way: by offering the detector a case it was known to have to flag. A
 detector that returns a clean bill is the one to distrust, and the standing rule about proving a stand-in works is
 what saved both.
