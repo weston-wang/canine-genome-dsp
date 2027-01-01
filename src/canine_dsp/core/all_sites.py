@@ -287,6 +287,22 @@ def soft_organs_by_stratum() -> dict:
 #: in-vivo factor for concentration. So the per-dose figure runs from the death readout (0.18) to
 #: the viability ceiling (0.69) and nothing lower is needed. Not demonstrated: this agent by this
 #: route in a dog; its chemical tolerance in the fluid is the unpriced half.
+#: WHAT IS KNOWN ABOUT THIS AGENT IN THE FLUID (searched English on PubMed, Japanese, Chinese and
+#: Korean on the web; the three Asian-language searches returned nothing specific). ABSTRACTS ONLY.
+INTO_THE_FLUID_WHAT_IS_KNOWN = {
+    "formulation": "research-grade liposomes only; no product made or licensed for injection into the fluid",
+    "rat, one injection into the ventricle (PMID 11438173)":
+        "every meningeal and perivascular macrophage gone, microglia spared, refilling from day 14",
+    "rabbit, three into the cisterna 12 h apart (PMID 10505976)": "meningeal macrophages down 77%",
+    "mouse, into the cisterna then infected (PMID 40988032)":
+        "9 of 12 reached the end point against 1 of 9: the fluid loses its defence against bacteria",
+    "not found in any language": "repeated dosing beyond three, any dog, any chemical-irritation rate",
+    "what that means for the plan": "dosing every two weeks holds the fluid without macrophages for the "
+                                    "whole course while a needle enters it 10-20 times; that infection "
+                                    "harm and the chemical irritation are UNPRICED, so the row stays open",
+}
+
+
 def clodronate_into_the_fluid() -> dict:
     from . import brain_end_to_end as b
     from . import net_survival as ns
@@ -294,7 +310,9 @@ def clodronate_into_the_fluid() -> dict:
     fluid = b.the_whole_programme()["by_whole_brain_sessions"][6][
         "fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
     lo, hi = CLODRONATE_DEATH_READOUT_PER_DOSE, CLODRONATE_VIABILITY_CEILING_PER_DOSE
-    out = {"track": "FORWARD", "per_dose_from_death_readout_to_viability_ceiling": (round(lo, 3), hi),
+    out = {"track": "FORWARD", "verdict": "OPEN: harm in the fluid unpriced",
+           "what_is_known": INTO_THE_FLUID_WHAT_IS_KNOWN,
+           "per_dose_from_death_readout_to_viability_ceiling": (round(lo, 3), hi),
            "by_number_of_injections": {}}
     for k in (6, 10, 20):
         row = {}

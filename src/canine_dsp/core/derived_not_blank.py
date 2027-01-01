@@ -180,38 +180,79 @@ def the_split_back_tested_on_the_cleared_mice() -> dict:
     return out
 
 
-#: THE DONOR EFFECT, TIGHTENED FROM DOGS AND SPLIT INTO ITS STRATUM (PMID 10807798, Blood 2000,
-#: ABSTRACT ONLY, so forward and labelled). In matched littermate dogs with stable mixed blood
-#: chimerism: lymphocytes from an UNPRIMED donor changed nothing in 8 of 8 over 10-47 weeks, so under
-#: tolerance the donor effect on host blood-forming cells is zero; lymphocytes from a donor PRIMED to
-#: the recipient's minor antigens took 8 of 8 to more than 98% donor within 2 to 12 weeks, at the
-#: price of graft-versus-host disease in 2 and marrow aplasia in 1. The earlier range (class figures
-#: from assay depth) put no stratum on this; the dog data say the effect is all or nothing by
-#: whether the donor cells are primed.
-HOST_SHARE_BEFORE = 0.5          # a mixed chimera; the paper's dogs were stable mixed chimeras
-HOST_SHARE_AFTER = 0.02          # "greater than 98% donor": a bound, the true depth is at least this
-CONVERSION_WEEKS = (2.0, 12.0)
-PRIMED_DONOR_HARM = {"graft-versus-host disease": (2, 8), "marrow aplasia": (1, 8)}
+#: THE DONOR EFFECT, FROM THE SEATTLE CANINE SERIES. Whether the donor cells are primed to the
+#: recipient is a CHOICE OF THE PROGRAMME, not a property of the dog, so it is not a stratum: the
+#: programme primes. What each source is and how deep it was read:
+#:   PMID 10807798 (Blood 2000; ABSTRACT ONLY, publisher page refused the fetch): unprimed donor
+#:     lymphocytes changed nothing in 8 of 8 mixed chimeras over 10-47 weeks; donors primed by skin
+#:     grafts took 8 of 8 to more than 98% donor in 2-12 weeks; graft-versus-host disease 2, aplasia 1.
+#:   PMID 12774055 (abstract): interleukin-2 with unprimed cells left 6 of 6 mixed. Priming is required.
+#:   Graves et al., kidney grafts in trichimeric dogs (READ IN FULL, repository copy): cells the donor
+#:     was primed against fell from 49-68% to 0-6% in a median 14 days (range 9-28); ALL 3 dogs got
+#:     graft-versus-host disease of liver, skin and gut and ALL 3 were euthanised 3.5-8 weeks later.
+#:     It cites an earlier kidney-primed series with graft-versus-host disease in 2 of 5.
+#: THE HARM IS THE MECHANISM: the cells that clear host blood cells are the cells that attack host
+#: skin, gut and liver, through the same shared antigens. It cannot be engineered away at this target.
+CELLS_PRIMED_AGAINST_BEFORE_AFTER = ((0.68, 0.01), (0.49, 0.05), (0.62, 0.04))   # Graves, per dog
+GRAVES_DAYS = (9.0, 28.0)
+HOST_SHARE_BEFORE = 0.5          # Georges: a stable mixed chimera
+HOST_SHARE_AFTER = 0.02          # "greater than 98% donor": where the assay stopped, so a floor
+GEORGES_WEEKS = (2.0, 12.0)
+PRIMED_DONOR_GVHD = (2 + 3 + 2, 8 + 3 + 5)
+PRIMED_DONOR_DEATHS_KNOWN = (3, 16)          # the three euthanised dogs
+PRIMED_DONOR_DEATHS_IF_EVERY_EVENT_IS_FATAL = (2 + 1 + 3 + 2, 16)   # outcomes not read for 5 events
 
 
-def donor_effect_by_whether_the_donor_is_primed() -> dict:
-    """The marrow row by named stratum, route to the bar = a mechanism that keeps killing."""
+def the_primed_donor_on_the_marrow_row(n: int = 8_000, seed: int = 67) -> dict:
+    """The marrow row with a primed donor: rate against growth, and the harm charged in the same run.
+
+    Route to the bar = a mechanism that keeps killing after dosing. FORWARD: measured against normal
+    blood cells the donor was primed to, not against this tumour.
+    """
+    import dataclasses
+    import random
+
+    from . import net_survival as ns
     from . import sites
+    from . import the_marrow_graft_restored as graft
 
     bar = sites.growth_bar(sites.MARROW_SITE)
-    logs = math.log10(HOST_SHARE_BEFORE / HOST_SHARE_AFTER)
-    fast = logs * LN10 / (CONVERSION_WEEKS[0] * 7.0)
-    slow = logs * LN10 / (CONVERSION_WEEKS[1] * 7.0)
+    logs = [math.log10(b / a) for b, a in CELLS_PRIMED_AGAINST_BEFORE_AFTER]
+    graves = (min(logs) * LN10 / GRAVES_DAYS[1], max(logs) * LN10 / GRAVES_DAYS[0])
+    g_logs = math.log10(HOST_SHARE_BEFORE / HOST_SHARE_AFTER)
+    georges = (g_logs * LN10 / (GEORGES_WEEKS[1] * 7), g_logs * LN10 / (GEORGES_WEEKS[0] * 7))
+    lo, hi = min(graves[0], georges[0]), max(graves[1], georges[1])
+    robust = (math.log(hi / bar) / math.log(hi / lo)) if lo < bar < hi else float(lo >= bar)
+
+    base = graft.BY_DISEASE_STATE["in remission at transplant"]
+    keep = {"mebendazole", "checkpoint antibody"}
+    body = tuple(e for e in ns.PROGRAMME_OF_RECORD if e.name in keep) + (base,)
+    price = {}
+    for label, (k, m) in (("deaths known", PRIMED_DONOR_DEATHS_KNOWN),
+                          ("every event fatal", PRIMED_DONOR_DEATHS_IF_EVERY_EVENT_IS_FATAL)):
+        primed = dataclasses.replace(base, name=f"primed donor cells, {label}", deaths=k, cohort=m)
+        row = {}
+        for h in ns.WITHIN_A_YEAR_GRID:
+            rng = random.Random(seed)
+            ours = soc = 0.0
+            for _ in range(n):
+                ours += 1.0 - ns.treatment_death(body + (primed,), rng, True, h)
+                soc += ns.standard_of_care_survival(rng, h)
+            row[int(h)] = {"alive_if_it_clears": round(ours / n, 3),
+                           "net_against_standard_care": round((ours - soc) / n, 3)}
+        price[label] = {"by_horizon_days": row,
+                        "passes_at_every_horizon": all(v["net_against_standard_care"] > 0 for v in row.values())}
     return {
-        "donor cells not primed to the recipient": {
-            "rate_per_day": 0.0, "verdict": "OPEN: under tolerance the donor cells leave host cells alone"},
-        "donor cells primed to the recipient": {
-            "rate_per_day_at_least": (round(slow, 4), round(fast, 4)),
-            "marrow_growth_bar_per_day": round(bar, 4),
-            "beats_growth_at_the_slow_end": slow > bar, "beats_growth_at_the_fast_end": fast > bar,
-            "robustness_across_the_range": round(max(0.0, min(1.0, (fast - bar) / (fast - slow))), 3),
-            "why_at_least": "98% donor is where the assay stopped counting, so the depth is a floor",
-            "harm": PRIMED_DONOR_HARM,
-            "verdict": "closes by the second route where the rate exceeds growth; not at the slow end"},
-        "track": "FORWARD: abstract only, and measured against normal host cells, not this tumour",
+        "track": "FORWARD",
+        "unprimed_donor_cells": "ZERO effect in 8 of 8, and in 6 of 6 with interleukin-2: never the plan",
+        "rate_per_day": {"directly primed against, read in full": tuple(round(x, 3) for x in graves),
+                         "host cells, abstract, a floor": tuple(round(x, 3) for x in georges)},
+        "marrow_growth_bar_per_day": round(bar, 4),
+        "beats_growth_on_the_full_text_series_at_both_ends": graves[0] > bar,
+        "robustness_across_both_series": round(robust, 3),
+        "graft_versus_host_disease": PRIMED_DONOR_GVHD,
+        "the_harm_is_the_mechanism": True,
+        "treatment_death_charged": price,
+        "not_shown": "that the tumour keeps the antigens the donor is primed to; a cell that drops its "
+                     "presenting molecules escapes this and is the recorded antigen-loss route",
     }

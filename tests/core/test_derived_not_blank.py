@@ -40,10 +40,13 @@ def test_the_cleared_mice_are_a_back_test_and_nothing_is_credited_from_them():
     assert "neither is credited" in r["what_it_settles"]
 
 
-def test_the_donor_effect_is_all_or_nothing_by_a_named_stratum_and_its_harm_is_carried():
-    g = d.donor_effect_by_whether_the_donor_is_primed()
-    assert g["donor cells not primed to the recipient"]["rate_per_day"] == 0.0
-    p = g["donor cells primed to the recipient"]
-    assert p["beats_growth_at_the_fast_end"] and not p["beats_growth_at_the_slow_end"]
-    assert set(p["harm"]) == {"graft-versus-host disease", "marrow aplasia"}
-    assert g["track"].startswith("FORWARD")
+def test_the_primed_donor_is_charged_for_its_own_mechanism_in_the_same_run():
+    g = d.the_primed_donor_on_the_marrow_row(n=1500)
+    # priming is the programme's choice, so no verdict is split on it
+    assert "stratum" not in " ".join(g)
+    assert g["the_harm_is_the_mechanism"] and g["track"] == "FORWARD"
+    known, worst = (g["treatment_death_charged"][k]["by_horizon_days"][365]["alive_if_it_clears"]
+                    for k in ("deaths known", "every event fatal"))
+    assert worst < known < 1.0
+    # the abstract-only series can only be a floor; the full-text series decides the rate
+    assert g["rate_per_day"]["host cells, abstract, a floor"][0] < g["marrow_growth_bar_per_day"]

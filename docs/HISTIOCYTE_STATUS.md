@@ -6463,3 +6463,16 @@ by volume against the dish's 5%. SOFT ORGANS ARE OPEN ON THE FORWARD TRACK TOO: 
 cell no longer engulfs. Into the fluid the dish concentration is reached directly: 20 injections need
 0.18-0.27 per dose (closes at the death readout only at reading 1.0; 72-100% of the prior), 10 need
 0.32-0.46 (30-57%). Chemical tolerance in the fluid is unpriced.
+
+## 2027-01-01: the primed donor charged; clodronate in the fluid, what is known
+
+`derived_not_blank.the_primed_donor_on_the_marrow_row`. Priming is the programme's choice, not a stratum.
+Full-text series (Graves et al., kidney grafts in trichimeric dogs): cells the donor was primed against
+fell 49-68% -> 0-6% in 9-28 days = 0.082-0.469/day, above marrow growth 0.0807 at both ends; the
+abstract-only series (PMID 10807798) is a floor at 0.038-0.230. Graft-versus-host disease 7 of 16 across
+three series, and all 3 full-text dogs were euthanised: the harm IS the mechanism. Charged in the same
+run for a body presentation: alive if it clears 0.59-0.61 on deaths known (3 of 16), passes net survival
+at every horizon; 0.30-0.31 if every event is fatal (8 of 16), FAILS at 30 and 60 days. Marrow stays
+OPEN on the forward track: rate shown against normal cells only, and the harm range straddles the gate.
+Clodronate into the fluid: research-grade only; rodent and rabbit depletion data, no dog, no repeated
+dosing, and the mouse infection result means the needle count matters. Row open, harm unpriced.
