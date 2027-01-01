@@ -979,3 +979,101 @@ SUPERSEDED_BY_P17 = {
 
 def survivors() -> dict:
     return {"P16 washout window": p16_washout_window(), "P17 PARP ratio": p17_parp_ratio_bound()}
+
+
+# =============================================================================================
+# P18. A KILL BY RECOGNITION RATHER THAN BY REPLICATION: THE ONE CLASS THE REFUSALS DO NOT TOUCH
+# Every refusal on this row is one of three: radiation capped by brain tolerance (P1), sensitisers
+# capped by selectivity (P8, P12, P15, P16, P17), and an immune kill scaled to growth (P4, P14).
+# None of them touches an agent that kills a NON-CYCLING cell at a FIXED per-day rate.
+# =============================================================================================
+RECOGNITION_MARKERS = {
+    "measured_in_this_tumour_in_this_species": "canine hemangiosarcoma cells COEXPRESS haematopoietic-"
+        "precursor determinants (CD34, CD133, c-kit, CD45) AND endothelial-commitment determinants "
+        "(CD105, CD146, alphavbeta3), which is what distinguishes them from normal white cells; "
+        "0.5-1.25% of blood cells in affected dogs against under 0.3% in unaffected ones "
+        "(Lamerato-Kozicki 2006, PMID 16797414, DOI 10.1016/j.exphem.2006.04.013). Flow cytometry "
+        "of cell lines and dog blood; ABSTRACT READ, full text not retrieved, so the marker SET is "
+        "taken and no rate is.",
+    "why_the_combination_matters_here": "P15 closed the single endothelial handle BECAUSE the "
+                                        "barrier defining this row is brain endothelium. Brain "
+                                        "endothelium does NOT carry the haematopoietic-precursor "
+                                        "determinants. So a receptor that requires BOTH has a "
+                                        "density ratio above 1 against the very tissue that "
+                                        "defeated the single handle. That is a property of the "
+                                        "CONSTRUCT, which is the kind P15 says can be engineered.",
+    "where_the_harm_lands": "normal marrow progenitors carry the precursor determinants, so the "
+                            "binding organ is MARROW, not brain. That is a different axis from the "
+                            "one the radiation course loads, and the line already holds an "
+                            "autologous graft scored as OBTAINABLE (38/39 harvests) -- which "
+                            "rescues one pulse, not a daily budget.",
+    "what_is_NOT_established": "no kill rate, no persistence figure and no CNS entry figure for any "
+                               "such construct in this tumour in any species. Nothing is credited.",
+}
+
+
+def p18_recognition_kill(windows=(84.0, 168.0, 365.0)) -> dict:
+    """The requirement, named as a number: a fixed per-day kill that clears the deposit."""
+    L = BP.depth_by_scheme()["30 Gy in 5"]["logs_removed_central"]
+    rows = {}
+    for s, g in STRATUM_GROWTH.items():
+        rows[s] = {}
+        for T in windows:
+            # with radiation first (L logs on day RT_DAY), the rest must come from the product
+            left = OCCULT_LOGS - L + g * R.RT_DAY / LN10
+            k = g + LN10 * left / T
+            rows[s][f"{int(T)} days"] = {
+                "kill_per_day_needed": round(k, 4),
+                "as_a_multiple_of_this_tumour_growth": round(k / g, 2),
+                "logs_per_day_it_must_deliver": round(LN10 * left / T / LN10, 4),
+            }
+    return {
+        "why_this_class_is_untouched_by_the_refusals": {
+            "radiation cap (P1)": "does not apply: the kill is not radiation.",
+            "selectivity caps (P8, P12, P15-P17)": "do not apply: the kill is not an enhancement of "
+                                                   "radiation, so no tumour-to-brain ratio of dose "
+                                                   "enters. Recognition IS the selectivity.",
+            "growth scaling (P4, P14)": "does not apply: a cytotoxic lymphocyte kills by perforin "
+                                        "and granzyme on contact, which does not require the "
+                                        "target to divide. In this model that is phi = 0, a FIXED "
+                                        "per-day rate -- the end of the phi prior at which the "
+                                        "brain row already closes.",
+        },
+        "the_barrier_question_answered_separately": {
+            "premise": "P12's theorem is about BARRIER-LIMITED PASSIVE distribution: numerator and "
+                       "denominator fed through the same tight junctions from the same plasma.",
+            "why_a_cell_product_is_not_bound_by_it": "a lymphocyte does not diffuse across the "
+                                                     "barrier; it crosses it by the adhesion "
+                                                     "cascade and transmigration, which is how CNS "
+                                                     "immune surveillance happens at all. THIS "
+                                                     "LINE ALREADY GRANTS IT: the vaccine's entry "
+                                                     "in brain is declared as 'T cells cross'. So "
+                                                     "the brain row is NOT closed to every systemic "
+                                                     "class, and saying so would be the same error "
+                                                     "as applying a passive-diffusion argument to "
+                                                     "an active one.",
+            "what_is_still_unknown": "HOW MANY cross, and whether they traffic to a deposit too "
+                                     "small to have inflamed its vessels. Reviews of this class in "
+                                     "brain tumours report better trafficking after LOCOREGIONAL "
+                                     "administration (Leruste 2021, PMID 34920793, DOI "
+                                     "10.1016/j.bulcan.2021.06.002, ABSTRACT ONLY), which is the "
+                                     "same geometry objection the line already raised for drugs and "
+                                     "which does not transfer to a cell that can migrate.",
+        },
+        "markers": RECOGNITION_MARKERS,
+        "the_requirement": rows,
+        "the_requirement_in_words": "after whole-brain radiation has taken its %.2f logs, the "
+                                    "product must remove the rest: about 0.2 per day sustained for "
+                                    "twelve weeks, or about 0.05 per day for a year, in a deposit "
+                                    "below the imaging threshold. Expressed against the slow "
+                                    "tumour's own growth that is roughly %.1f times growth over "
+                                    "twelve weeks." % (L, rows["slow"]["84 days"]["as_a_multiple_of_this_tumour_growth"]),
+        "which_route_of_the_bar": "route 1 if it clears inside the dosing window; route 2 (a "
+                                  "mechanism that keeps killing after dosing stops) only with "
+                                  "persistence EVIDENCED, which on the sister line was the real "
+                                  "risk for this class in dogs rather than exhaustion.",
+        "status": "FORWARD, UNSCORED, REQUIREMENT NAMED. It is the only class on this row whose "
+                  "refusal is not already proved, and it may not be credited with anything until a "
+                  "kill rate exists. It may equally not be dropped: the forward list never empties, "
+                  "and this is now the only entry on it for the brain row.",
+    }

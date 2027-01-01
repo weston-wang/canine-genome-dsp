@@ -229,3 +229,28 @@ def test_the_body_row_is_stated_as_its_own_verdict(line):
     # and the brain row carries the reason a longer course cannot rescue it
     assert "A KILL AT GROWTH CLOSES NOTHING" in line["verdict"]["in_hand"][
         "brain_why_a_longer_course_cannot_rescue_it"]
+
+
+def test_the_forward_track_for_the_brain_row_is_never_empty_and_credits_nothing(line):
+    from canine_dsp import hsa_proofs as P
+    f = line["verdict"]["forward_track_for_the_brain_row"]
+    assert f["harm_organ"].startswith("marrow")                 # outside the organ radiation loads
+    # the requirement is a NUMBER, and a longer window asks less of it (a fixed rate, not a ratio)
+    req = P.p18_recognition_kill()["the_requirement"]
+    for st in P.STRATUM_GROWTH:
+        k = [req[st][w]["kill_per_day_needed"] for w in ("84 days", "168 days", "365 days")]
+        assert k == sorted(k, reverse=True)
+        assert req[st]["84 days"]["as_a_multiple_of_this_tumour_growth"] > 1.0
+    # nothing is credited: no kill rate may enter the catalogue from this class
+    p18 = P.p18_recognition_kill()
+    assert "no kill rate" in p18["markers"]["what_is_NOT_established"]
+    assert p18["status"].startswith("FORWARD, UNSCORED")
+    # and the barrier theorem is NOT extended to it
+    assert "NOT closed to every systemic class" in \
+        p18["the_barrier_question_answered_separately"]["why_a_cell_product_is_not_bound_by_it"]
+
+
+def test_what_would_overturn_the_sensitiser_closure_is_recorded_as_this_tumours_own(line):
+    w = line["verdict"]["corner"]["what_would_overturn_the_sensitiser_closure"]
+    assert "THIS tumour" in w["1"] and "THIS tumour" in w["2"]
+    assert "class range" in w["why_no_class_anchor_can_supply_either"]

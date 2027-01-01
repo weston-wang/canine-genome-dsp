@@ -6200,3 +6200,51 @@ ON THE FACE OF THE BRAIN ROW: A KILL AT GROWTH CLOSES NOTHING HOWEVER LONG IT RU
 here is scaled to growth, so below the reach at which the brain kill exceeds growth (1/m = 0.725) no
 course length closes the row. This generalises to every row on every line whose agent is scaled to
 growth.
+
+## The one class the refusals do not touch: a kill by recognition (2027-01-01)
+
+Every refusal on the brain row is one of three: radiation capped by brain tolerance (P1), sensitisers
+capped by selectivity (P8, P12, P15, P16, P17), and an immune kill scaled to growth (P4, P14). None
+touches an agent that kills a NON-CYCLING cell at a FIXED per-day rate. P18 scores that class.
+
+WHY THE CAPS DO NOT APPLY. No tumour-to-brain ratio of dose enters, because recognition IS the
+selectivity. And a cytotoxic lymphocyte kills by perforin and granzyme on contact, which does not
+require the target to divide: in this model that is phi = 0, the end of the scaling prior at which the
+brain row already closes.
+
+THE BARRIER DOES NOT REFUSE IT, and saying otherwise would repeat the error P11 caught. P12's theorem
+is about barrier-limited PASSIVE distribution, fed through the same tight junctions from the same
+plasma. A lymphocyte crosses by the adhesion cascade and transmigration, which is how CNS immune
+surveillance happens at all, and THIS LINE ALREADY GRANTS IT: the vaccine's brain entry is declared
+as "T cells cross". So the brain row is NOT closed to every systemic class. What remains unknown is
+how many cross and whether they traffic to a deposit too small to have inflamed its vessels; reviews
+of this class in brain tumours report better trafficking after locoregional administration (Leruste
+2021, PMID 34920793, DOI 10.1016/j.bulcan.2021.06.002, ABSTRACT ONLY).
+
+THE MARKER SET, MEASURED IN THIS TUMOUR IN THIS SPECIES. Canine hemangiosarcoma cells COEXPRESS
+haematopoietic-precursor determinants (CD34, CD133, c-kit, CD45) and endothelial-commitment
+determinants (CD105, CD146, alphavbeta3), which is what distinguishes them from normal white cells
+(Lamerato-Kozicki 2006, PMID 16797414, DOI 10.1016/j.exphem.2006.04.013; abstract read, full text not
+retrieved, so the marker SET is taken and no rate is). WHY THE COMBINATION MATTERS: P15 closed the
+single endothelial handle because the barrier defining this row IS brain endothelium, and brain
+endothelium does not carry the precursor determinants. A receptor requiring BOTH has a density ratio
+above 1 against the very tissue that defeated the single handle, and that is a property of the
+construct, which P15 says is the engineerable kind. HARM LANDS IN MARROW, not brain, because normal
+marrow progenitors carry the precursor determinants: a different axis from the one the radiation
+course loads, and the line already holds an autologous graft scored as obtainable (38/39 harvests),
+which rescues one pulse and not a daily budget.
+
+THE REQUIREMENT, NAMED. After whole-brain radiation takes its 2.86 logs, the product must remove the
+rest of the occult range: 0.120 / 0.145 / 0.205 per day over twelve weeks (slow / band / fast), 0.074
+/ 0.098 / 0.154 over six months, 0.050 / 0.072 / 0.126 over a year. Against each tumour's own growth
+that is 4.2 / 2.9 / 2.0 times growth at twelve weeks. Route 1 if it clears inside the dosing window;
+route 2 only with persistence EVIDENCED, which on the sister line was the real risk for this class in
+dogs rather than exhaustion.
+
+STATUS: FORWARD, UNSCORED, REQUIREMENT NAMED. Nothing is credited until a kill rate exists, and it may
+not be dropped: it is now the only entry on the forward list for the brain row.
+
+WHAT WOULD OVERTURN THE SENSITISER CLOSURE: a measured enhancement above 1.53 in a p53-intact clone of
+THIS tumour, or a cycling share above 0.40 in an occult deposit of THIS tumour. Both are measurements
+of this tumour in this state, which is why no class anchor can supply either: a transfer from another
+tumour bounds the class range, and the class range is the quantity already swept.

@@ -163,6 +163,20 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "unreadable_at_the_operation_bound": p10["bound"]["N0 = 10^6 (the scan limit), x = 173"],
         "sensitised_course_is_not_an_upgrade_on_the_joint_prior": P.KEPT_AGAINST_A_FORWARD_OPTION["do_not_drop"],
     }
+    p18 = P.p18_recognition_kill()
+    out["forward_track_for_the_brain_row"] = {
+        "the_only_class_whose_refusal_is_not_proved": "a kill by RECOGNITION of a non-cycling cell "
+            "at a fixed per-day rate (phi = 0), which no refusal on this row touches.",
+        "kill_per_day_needed": {st: p18["the_requirement"][st]["84 days"]["kill_per_day_needed"]
+                                for st in STRATA},
+        "as_a_multiple_of_growth_12_weeks": {
+            st: p18["the_requirement"][st]["84 days"]["as_a_multiple_of_this_tumour_growth"]
+            for st in STRATA},
+        "barrier_does_NOT_refuse_it": "P12 is about passive, barrier-limited distribution; a "
+            "lymphocyte crosses by transmigration, which this line already grants for the vaccine.",
+        "harm_organ": "marrow, not brain",
+        "status": "FORWARD, UNSCORED, REQUIREMENT NAMED. Nothing credited; not droppable.",
+    }
     p16, p17 = P.p16_washout_window(), P.p17_parp_ratio_bound()
     out["corner"]["timing_can_never_exceed_the_mechanism_factor"] = (
         "TIMING CAN NEVER BUY MORE" in p16["theorem"])
@@ -174,6 +188,13 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         p17["computed"]["max_in_the_sweep"] < 1.27
         and p16["so_the_window_has_a_maximum_and_it_is_interior"]["p95"] < 1.27)
     out["corner"]["stack_crosses_the_threshold"] = False     # WITHDRAWN: S read as R (P17)
+    out["corner"]["what_would_overturn_the_sensitiser_closure"] = {
+        "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
+        "2": "a cycling share above 0.40 in an occult deposit of THIS tumour",
+        "why_no_class_anchor_can_supply_either": "both are measurements of this tumour in this "
+                                                 "state; a transfer from another tumour bounds the "
+                                                 "class range, which is the quantity already swept.",
+    }
     p11 = P.p11_R_is_a_product()
     out["corner"]["R_deliv_that_would_close_it"] = p11["the_correction"]["R_deliv_that_would_close_it"]
     out["corner"]["parp_alone_proved_open"] = False      # CORRECTED: only under R_deliv <= ~1.01
@@ -254,9 +275,23 @@ STORED["corner"] = {
     "timing_can_never_exceed_the_mechanism_factor": True,
     "parp_mechanism_ratio_max_in_the_sweep": 1.154,
     "sensitiser_direction_closed_by_proof": True,
+    "what_would_overturn_the_sensitiser_closure": {
+        "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
+        "2": "a cycling share above 0.40 in an occult deposit of THIS tumour",
+        "why_no_class_anchor_can_supply_either": "both are measurements of this tumour in this "
+                                                 "state; a transfer from another tumour bounds the "
+                                                 "class range, which is the quantity already swept.",
+    },
     "activator_reach_needed_72_weeks_phi_1": {"slow": 1.09, "band": 0.93, "fast": 0.83},
     "unreadable_at_the_operation_bound": 0.00019,
     "sensitised_course_is_not_an_upgrade_on_the_joint_prior": True,
+}
+STORED["forward_track_for_the_brain_row"] = {
+    "the_only_class_whose_refusal_is_not_proved": "a kill by RECOGNITION of a non-cycling cell "
+        "at a fixed per-day rate (phi = 0), which no refusal on this row touches.",
+    "kill_per_day_needed": {"slow": 0.1196, "band": 0.145, "fast": 0.2051},
+    "as_a_multiple_of_growth_12_weeks": {"slow": 4.17, "band": 2.87, "fast": 2.01},
+    "harm_organ": "marrow, not brain",
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 
