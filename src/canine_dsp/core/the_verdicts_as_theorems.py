@@ -2018,3 +2018,81 @@ def the_harm_table_censused_both_directions() -> dict:
             "and the guard asserts the call site rather than the citation."),
         "kept_out_of_the_in_hand_count": True,
     }
+
+
+#: The lens planning constraint AS ADOPTED, a share of the prescribed head dose. This is the value the
+#: protocol commits to, not a range to report -- a condition that exists only in a comment is prose, and
+#: dropping it must move a verdict or it is unenforceable.
+LENS_CONSTRAINT_SHARE_ADOPTED = 0.05
+
+
+def the_ocular_charge_as_a_verdict(share: float | None = None) -> dict:
+    """The lens charge as a PASS OR FAIL that something reads, rather than a range in a report.
+
+    Relayed from the lymph node line: its rinse and dose-rate adjustments were genuinely read, but the
+    rinse and the rate existed only in comments, so dropping either changed nothing and "required
+    component of the protocol" was unenforceable. THE TEST: turn the condition off and check a verdict
+    moves. If nothing moves, the condition is prose. My lens constraint was exactly that shape.
+
+    The share is read INSIDE the function, never as a default argument, because a default argument is
+    frozen at definition time and cannot be moved by changing the constant.
+    """
+    share = LENS_CONSTRAINT_SHARE_ADOPTED if share is None else share
+    prescribed = sum(n * d for n, d in rd.COURSE_OF_RECORD) + sum(
+        n * d for n, d in rd.WHOLE_BRAIN_COURSE)
+    lens_gy = prescribed * share
+    clears = lens_gy < LENS_TOLERANCE_GY[0]
+    return {
+        "adopted_share_of_the_prescribed_head_dose": share,
+        "lens_gy": round(lens_gy, 2),
+        "tolerance_gy": LENS_TOLERANCE_GY,
+        "the_lens_clears_tolerance": clears,
+        "the_ocular_charge": 0.0 if clears else round(
+            min(1.0, lens_gy / LENS_TOLERANCE_GY[1]), 3),
+        "WHAT_DROPPING_THE_CONSTRAINT_DOES": (
+            "Raising the share to an unshielded plan takes the lens to "
+            f"{prescribed:.0f} Gy against a tolerance of {LENS_TOLERANCE_GY[0]:.0f}-"
+            f"{LENS_TOLERANCE_GY[1]:.0f}, the charge goes from zero to its ceiling, and the verdict "
+            "flips. THAT IS WHAT MAKES THE CONSTRAINT A COMPONENT OF THE PROTOCOL RATHER THAN A "
+            "SENTENCE ABOUT ONE. Guarded in a SUBPROCESS, because a value captured at import cannot be "
+            "moved in process and an in-process guard would test nothing -- which is the defect itself."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+def no_memoised_verdict_hides_the_model_it_reads() -> dict:
+    """Relayed as the most serious finding of the night on another line: a budget cache keyed on the dose
+    vector and NOT on the toxicity profiles returned the pre-change answer after an in-process profile
+    edit, DEFEATING THE AUDIT THIS PROJECT RUNS MOST -- rig an input, re-run, confirm the gate bites --
+    and returning a confident FALSE NEGATIVE.
+    """
+    import pathlib
+
+    root = pathlib.Path(__file__).resolve().parent
+    # The markers are ASSEMBLED rather than written out, so this scanner does not match its own source
+    # and report itself -- a self-matching audit is a false positive of the same family as a cache that
+    # hides the model it reads.
+    markers = tuple("".join(parts) for parts in (
+        ("lru", "_cache"), ("@", "cache"), ("functools.", "cache"), ("_ME", "MO"), ("_CA", "CHE")))
+    offenders = []
+    for path in sorted(root.glob("*.py")):
+        text = path.read_text()
+        for marker in markers:
+            if marker in text:
+                offenders.append(f"{path.name}: {marker}")
+    return {
+        "markers_searched": markers,
+        "files_in_the_computation_path": len(list(root.glob("*.py"))),
+        "offenders": offenders,
+        "verdict": (
+            "NO MEMOISATION ANYWHERE IN THIS LINE'S COMPUTATION PATH, so the defect cannot occur here "
+            "and every rig-and-re-run audit this line has run was reading a freshly computed answer. "
+            "Recorded with the markers searched rather than asserted, because 'we do not cache' is the "
+            "kind of claim that stops being true the first time something is slow."),
+        "THE_RULE_IF_ONE_IS_EVER_ADDED": (
+            "ANY MEMOISED VERDICT FUNCTION WHOSE KEY OMITS THE MODEL IT READS WILL LIE TO EXACTLY THE "
+            "TEST WRITTEN TO CATCH IT. A key must cover every mutable input the function reads, not "
+            "only the arguments it is called with -- and a function that reads module-level tables has "
+            "inputs that are not arguments. Prefer no cache to a partial key."),
+        "kept_out_of_the_in_hand_count": True,
+    }

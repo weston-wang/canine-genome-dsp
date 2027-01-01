@@ -82,6 +82,8 @@ def _the_charges_that_had_no_column() -> dict:
 
     eye = thm.the_eye_charged_against_the_fields_that_irradiate_it()
     census = thm.the_harm_table_censused_both_directions()
+    ocular = thm.the_ocular_charge_as_a_verdict()
+    caches = thm.no_memoised_verdict_hides_the_model_it_reads()
     return {
         "lens_gy_across_the_planning_range":
             eye["the_dose_the_lens_would_see"]["lens_gy_across_the_planning_range"],
@@ -92,6 +94,10 @@ def _the_charges_that_had_no_column() -> dict:
                 "rows_whose_label_is_a_mechanism"]),
         "organ_columns_charged_to_nothing_the_programme_gives":
             census["EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED"]["columns"],
+        "the_lens_clears_tolerance_under_the_adopted_constraint":
+            ocular["the_lens_clears_tolerance"],
+        "the_ocular_charge_under_the_adopted_constraint": ocular["the_ocular_charge"],
+        "memoised_verdicts_whose_key_omits_their_model": caches["offenders"],
     }
 
 

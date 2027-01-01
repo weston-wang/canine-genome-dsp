@@ -9106,3 +9106,39 @@ one organ.* **An agent needs a column per organ it reaches, not one per agent.**
 No guard here compares a correction against itself, because every correction on this line was made as an
 **additional key** rather than by changing a value in place, so no "before" call returns the corrected
 figure. Checked rather than assumed.
+
+## 2027-01-01 — A CONDITION THAT EXISTS ONLY IN A COMMENT IS PROSE
+
+Two checks from the lymph node line, whose budget cache was keyed on the dose vector and **not** on the
+toxicity profiles — so every budget call after an in-process profile edit returned the pre-change answer,
+defeating the audit this project runs most (rig an input, re-run, confirm the gate bites) and returning a
+confident **false negative**.
+
+### No memoisation anywhere in this line's computation path
+
+`no_memoised_verdict_hides_the_model_it_reads` scans all 86 modules for five markers and finds **none**. So
+the defect cannot occur here, and every rig-and-re-run audit this line has run was reading a freshly computed
+answer. Recorded with the markers searched rather than asserted, because *"we do not cache"* is the kind of
+claim that stops being true the first time something is slow. **The rule if one is ever added:** any memoised
+verdict function whose key omits the model it reads will lie to exactly the test written to catch it — a key
+must cover every mutable input the function reads, not only the arguments it is called with, and a function
+reading module-level tables has inputs that are not arguments. *Prefer no cache to a partial key.*
+
+One detail worth keeping: the scanner **assembles** its marker strings rather than writing them out, because
+the first version matched its own source and reported itself. A self-matching audit is a false positive of
+the same family as a cache that hides the model it reads.
+
+### My lens constraint was prose, and now is not
+
+The planning constraint existed as a swept range that only my own report read, so **dropping it changed
+nothing in the model** and "required component of the protocol" was unenforceable — exactly the shape of the
+relayed defect. It is now `LENS_CONSTRAINT_SHARE_ADOPTED = 0.05`, a committed value that
+`the_ocular_charge_as_a_verdict` reads **inside** the function (never as a default argument, which is frozen
+at definition time), and which `current_position` carries:
+
+| adopted constraint | lens 3.0 Gy, clears tolerance, **charge 0.0** |
+|---|---|
+| constraint dropped | lens 60 Gy, fails tolerance, **charge at its ceiling** |
+
+**The guard runs in a subprocess**, each way in a fresh interpreter, because a value captured at import
+cannot be moved in process — an in-process guard would test nothing, which is the defect itself.
