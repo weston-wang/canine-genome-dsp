@@ -4253,3 +4253,110 @@ def p45_clear_then_hold() -> dict:
                             "above growth is needed. Route 3 is the right home for a post-clearance "
                             "hold here, and it is computed.",
     }
+
+
+# =============================================================================================
+# P46. THE DESIGN HAS A MODULE OF ITS OWN, IT ALREADY HELD TONIGHT'S THEOREM, AND IT IS STALE BY
+#      RULING DATE RATHER THAN BY CODE
+# ---------------------------------------------------------------------------------------------
+# Relayed check: SWEEP FOR A MODULE LAST TOUCHED BEFORE A RULING THAT CHANGES WHAT ITS OUTPUT MEANS.
+# Dated every hsa_ module against the ruling dates rather than against the tip, and it lands on the
+# exact module Wes was remembering.
+#
+# hsa_vaccine_maintenance.py -- "Vaccine height vs persistence: waning immunity, booster schedules,
+# and 10-year durability" -- IS the clear-then-hold-with-a-vaccine design. Last commit touching it:
+# 2026-12-30 15:13 UTC. The bar changed on 2026-12-31 at about 23:27 and "no verdict is a share of
+# dogs" was ruled at 20:50 the same evening. SO EVERY FIGURE IN IT IS A SHARE OF DOGS ALIVE AT TEN
+# YEARS, which is retired currency, and three of its functions sit in the uncalled census
+# (immunity_schedule, required_booster_interval, run_with_schedule). THE CODE IS NOT WRONG; THE
+# QUESTION IT ANSWERS WAS RETIRED. That is the whole defect and it is worth finding.
+#
+# WHAT IT ALREADY HELD, AND I MUST NOT REPORT IT AS NEW (rule 1):
+#   DURABILITY_BAR_PER_DAY = 0.0515          the rate a persistent mechanism must OUT-KILL
+#   REAL_TRIAL_IMPLIED_MAX_KILL = 0.03       what the real trials imply, labelled in the module
+#                                            itself as an UPPER BOUND because the trials report
+#                                            survival while the engine reports progression-free
+#   BOOSTERS_DO_NOT_SUBSTITUTE_FOR_POTENCY   "height and persistence are independent requirements"
+# 0.03 / 0.0515 = 0.583. TONIGHT'S P45 GOT 0.58 FROM 1 - 136/235 BY A COMPLETELY DIFFERENT ROUTE,
+# and P45's theorem -- persistence multiplies duration, never depth -- is this module's
+# BOOSTERS_DO_NOT_SUBSTITUTE_FOR_POTENCY, written on 30 December. So P45 RE-DERIVED A RESULT THE
+# LINE ALREADY HELD. What P45 adds is the mechanism of the cap (the kill is a ratio of two survival
+# times, so it is bounded below growth by construction) and the exact crossing, 1.72x. The AGREEMENT
+# of two independent derivations to three figures is worth more than either on its own.
+#
+# AND THE PERSISTENCE HALF IS ALREADY CLOSED, which is the part a reader would assume was the gap.
+# hsa_standard_audit grades "immunity half-life" (where = hsa_vaccine_maintenance) TRANSFERRED /
+# PASSES, and the reasoning is rule 14 done properly: the SEROLOGICAL proxy was DISQUALIFIED by a
+# randomised ganglioside trial (PMID 36215947) that raised titre durably in surgically disease-free
+# sarcoma and moved neither RFS nor OS, so the admissible proxy had to be FUNCTIONAL -- persistence
+# of vaccine-induced T-cell memory -- and that is measured: neoantigen-specific T cells at a median
+# of almost four years after NeoVax in SURGICALLY RESECTED melanoma, with ex vivo memory phenotype,
+# tumour infiltration by the vaccine-induced clones and epitope spreading (Hu 2021, PMID 33479501).
+# The plan boosts every 60 to 180 days, 8 to 24 times inside that. TRANSFERRED, not measured: n = 8,
+# single-arm, human.
+#
+# SO THE DESIGN'S TWO HALVES SEPARATE CLEANLY, AND THIS IS THE ANSWER TO THE QUESTION:
+#   PERSISTENCE: closed, evidenced rather than assumed, graded TRANSFERRED.
+#   HEIGHT:      fails, by 0.03 against 0.0515 on the module's own figures and by 0.58 against 1.0
+#                on P45's, which are the same statement in two currencies.
+# A vaccine that lasts long enough is available; a vaccine that kills fast enough is not. The
+# missing input was never the persistence.
+# =============================================================================================
+THE_MODULE_PREDATES_THE_RULINGS = {
+    "module": "hsa_vaccine_maintenance.py",
+    "last_touched": "2026-12-30T15:13:51+00:00",
+    "the_bar_changed": "2026-12-31, about 23:27",
+    "share_of_dogs_retired_as_a_verdict": "2026-12-31, 20:50",
+}
+MAINTENANCE_BAR_AND_WHAT_THE_TRIALS_IMPLY = (0.0515, 0.03)   # per day; ratio 0.583
+
+
+def p46_the_maintenance_module_against_the_ruling_dates() -> dict:
+    from . import hsa_vaccine_maintenance as VM
+    bar, implied = VM.DURABILITY_BAR_PER_DAY, VM.REAL_TRIAL_IMPLIED_MAX_KILL
+    return {
+        "the_design_has_a_module_of_its_own": THE_MODULE_PREDATES_THE_RULINGS,
+        "stale_by_ruling_date_not_by_code": "every figure in it is a share of dogs alive at ten "
+                                            "years, which is retired currency, and three of its "
+                                            "functions sit in the uncalled census. The code is not "
+                                            "wrong; the question it answers was retired.",
+        "what_it_already_held": {
+            "durability_bar_per_day": bar,
+            "what_the_real_trials_imply_per_day": implied,
+            "the_module_labels_that_an_upper_bound": "the trials report survival while the engine "
+                                                     "reports progression-free.",
+            "ratio": round(implied / bar, 3),
+            "boosters_do_not_substitute_for_potency": "height and persistence are independent "
+                                                      "requirements -- this module's own words, "
+                                                      "written 2026-12-30.",
+        },
+        "so_P45_re_derived_it": {
+            "P45_reached": 0.58, "this_module_reached": round(implied / bar, 3),
+            "by_different_routes": "P45 from 1 - 136/235, a ratio of two survival times; this "
+                                   "module from a per-day bar against a trial-implied per-day kill.",
+            "what_P45_adds": "the MECHANISM of the cap (a kill built from a survival ratio is "
+                             "bounded below growth by construction) and the exact crossing, 1.72x.",
+            "reported_as_already_covered_not_as_a_finding": True,
+        },
+        "the_persistence_half_is_already_closed": {
+            "graded": "TRANSFERRED / PASSES in hsa_standard_audit, name 'immunity half-life'.",
+            "the_serological_proxy_was_disqualified": "a randomised ganglioside trial (PMID "
+                                                      "36215947) raised titre durably in surgically "
+                                                      "disease-free sarcoma and moved neither RFS "
+                                                      "nor OS.",
+            "the_admissible_proxy_is_functional_and_measured": "neoantigen-specific T cells at a "
+                                                               "median of almost four years after "
+                                                               "NeoVax in surgically resected "
+                                                               "melanoma, with memory phenotype, "
+                                                               "tumour infiltration by the "
+                                                               "vaccine-induced clones and epitope "
+                                                               "spreading (Hu 2021, PMID 33479501).",
+            "the_plan_sits_inside_it": "boosts every 60 to 180 days, 8 to 24 times inside that.",
+            "grade_honestly": "TRANSFERRED, not measured: n = 8, single-arm, human.",
+        },
+        "the_answer": "the design's two halves separate cleanly. PERSISTENCE is closed, evidenced "
+                      "rather than assumed. HEIGHT fails, by 0.03 against 0.0515 on this module's "
+                      "figures and by 0.58 against 1.0 on P45's, which are the same statement in "
+                      "two currencies. A vaccine that lasts long enough is available; a vaccine "
+                      "that kills fast enough is not. The missing input was never the persistence.",
+    }

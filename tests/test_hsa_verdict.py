@@ -1412,3 +1412,36 @@ def test_p45_the_vaccine_tau_default_keeps_the_old_behaviour():
     b = HZ.simulate(HZ.RECOMMENDED, params={k: v.copy() for k, v in p.items()}, seed=3,
                     vaccine_tau=None)["tumour_died_out"]
     assert a == b, "vaccine_tau=None must be the cliff, or every figure written before this moved"
+
+
+def test_the_forward_list_is_read_by_production_code_and_not_only_by_a_test():
+    import inspect
+    from canine_dsp import hsa_verdict as VV, hsa_reapproach as RA
+    # The defect this guards: a candidate list read only by its own tests cannot be told apart from
+    # a list that was considered and rejected. So the verdict's own source must reference it.
+    src = inspect.getsource(VV)
+    assert 'BRAIN_VERDICT["forward_track"]' in src, (
+        "the forward list must be imported by the verdict path, not only asserted in a test")
+    stored = VV.STORED["forward_track_for_the_brain_row"]
+    assert tuple(stored["the_classes_this_row_carries"]) == tuple(RA.BRAIN_VERDICT["forward_track"])
+    # Every named class must carry a figure or a stated reading, never a bare name.
+    for key in ("barrier_crossing_radioligand", "depleting_enzyme"):
+        assert stored[key], f"{key} is named without a derivation"
+    # And the tracks must stay separate.
+    assert "never summed" in stored["neither_track_moves_the_other"]
+
+
+def test_p46_the_two_derivations_of_the_vaccine_cap_agree():
+    from canine_dsp import hsa_vaccine_maintenance as VM
+    r = P.p46_the_maintenance_module_against_the_ruling_dates()
+    # The guard is on the AGREEMENT, which is what makes either derivation worth quoting.
+    bar, implied = P.MAINTENANCE_BAR_AND_WHAT_THE_TRIALS_IMPLY
+    assert (VM.DURABILITY_BAR_PER_DAY, VM.REAL_TRIAL_IMPLIED_MAX_KILL) == (bar, implied)
+    assert abs(r["so_P45_re_derived_it"]["P45_reached"]
+               - r["so_P45_re_derived_it"]["this_module_reached"]) < 0.01, (
+        "two independent derivations of the vaccine's cap must agree; if they diverge, one of them "
+        "has moved and the report must say which")
+    # And the re-derivation must be labelled as already covered, never re-raised as a finding.
+    assert r["so_P45_re_derived_it"]["reported_as_already_covered_not_as_a_finding"] is True
+    # The persistence half must stay closed, or the answer's two halves collapse into one.
+    assert "TRANSFERRED" in r["the_persistence_half_is_already_closed"]["graded"]

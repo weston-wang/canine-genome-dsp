@@ -7755,3 +7755,58 @@ every agent whose length varies (the two tablets, the activator, the checkpoint 
 vaccine), and one declared `unbacked` row (lomustine marrow). That is why the activator's inflammation
 charge runs 0.122 → 0.402 from 36 to 144 weeks and why the vaccine's immune load caps it below four
 years.
+
+## 2027-01-01 — The maintenance module: it already held tonight's theorem, and it is stale by ruling date (P46)
+
+Relayed check: sweep for a module last touched before a ruling that changes what its output means.
+Dated every `hsa_` module against the ruling dates rather than against the tip, and it lands on the
+exact module Wes was remembering.
+
+`hsa_vaccine_maintenance.py` — "Vaccine height vs persistence: waning immunity, booster schedules,
+and 10-year durability" — **is** the clear-then-hold-with-a-vaccine design. Last commit touching it:
+**2026-12-30 15:13 UTC**. The bar changed on 2026-12-31 at about 23:27, and "no verdict is a share of
+dogs" was ruled at 20:50 the same evening. So every figure in it is a share of dogs alive at ten
+years, which is retired currency, and three of its functions sit in the uncalled census. **The code
+is not wrong; the question it answers was retired.**
+
+**What it already held, and is not reported here as new:**
+
+- `DURABILITY_BAR_PER_DAY = 0.0515`, the rate a persistent mechanism must out-kill
+- `REAL_TRIAL_IMPLIED_MAX_KILL = 0.03`, labelled in the module itself as an upper bound because the
+  trials report survival while the engine reports progression-free
+- `BOOSTERS_DO_NOT_SUBSTITUTE_FOR_POTENCY`: "height and persistence are independent requirements"
+
+0.03 / 0.0515 = **0.583**. P45 tonight got **0.58** from 1 − 136/235 by a completely different route,
+and P45's theorem — persistence multiplies duration, never depth — is this module's
+`BOOSTERS_DO_NOT_SUBSTITUTE_FOR_POTENCY`, written on 30 December. **So P45 re-derived a result the
+line already held.** What P45 adds is the mechanism of the cap (a kill built from a survival ratio is
+bounded below growth by construction) and the exact crossing, 1.72×. The agreement of two
+independent derivations to three figures is worth more than either alone.
+
+**And the persistence half is already closed**, which is the part a reader would assume was the gap.
+`hsa_standard_audit` grades "immunity half-life" (where = `hsa_vaccine_maintenance`) TRANSFERRED /
+PASSES, by rule 14 done properly: the *serological* proxy was disqualified by a randomised ganglioside
+trial (PMID 36215947) that raised titre durably in surgically disease-free sarcoma and moved neither
+RFS nor OS, so the admissible proxy had to be *functional* — persistence of vaccine-induced T-cell
+memory — and that is measured: neoantigen-specific T cells at a median of almost four years after
+NeoVax in surgically resected melanoma, with memory phenotype, tumour infiltration by the
+vaccine-induced clones and epitope spreading (Hu 2021, PMID 33479501). The plan boosts every 60 to 180
+days, 8 to 24 times inside that. TRANSFERRED, not measured: n = 8, single-arm, human.
+
+**The answer.** The design's two halves separate cleanly. **Persistence is closed**, evidenced rather
+than assumed. **Height fails**, by 0.03 against 0.0515 on this module's figures and by 0.58 against
+1.0 on P45's, which are the same statement in two currencies. A vaccine that lasts long enough is
+available; a vaccine that kills fast enough is not. The missing input was never the persistence.
+
+## 2027-01-01 — The forward list was read only by a test
+
+`hsa_reapproach.BRAIN_VERDICT["forward_track"]` names four classes for the brain row and **no
+production code read that dict** — one test touched a different key of it. So the verdict store showed
+one forward class (the cell therapy) where the line has four, which is indistinguishable from three
+classes having been considered and rejected. Each one's derivation already existed in
+`hsa_reapproach`; only the import was missing, so this is the computing-versus-storing defect in the
+forward track. Now imported into `STORED["forward_track_for_the_brain_row"]`: the barrier-crossing
+radioligand (median 2.97 logs over four cycles, closing the band in 0.496 of its prior and the slow
+stratum in 0.25), the radiosensitiser with the whole-brain course, and the depleting enzyme. The two
+tracks still cannot move each other's totals; a guard asserts the verdict path references the list and
+that no class is named without a derivation.

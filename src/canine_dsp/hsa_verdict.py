@@ -310,15 +310,36 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # Every body-row verdict above, P40 and P41 included, is computed at phi = 1. P43 says where
     # that sits in this line's own derived prior and what its own faculty census says about it.
     out["body_rows"]["the_division_gating_census"] = P.p43_the_division_gating_census()
+    from . import hsa_reapproach as _R
     out["body_rows"]["the_follow_up_checks"] = P.p44_follow_up_checks_on_the_coupling()
+    # THE FORWARD LIST WAS READ ONLY BY A TEST (2027-01-01, relayed check). hsa_reapproach's
+    # BRAIN_VERDICT["forward_track"] names four classes for the brain row and NO PRODUCTION CODE
+    # READ THAT DICT -- one test touched a different key of it. The store therefore showed ONE
+    # forward class where the line has four, which is indistinguishable from three classes having
+    # been considered and rejected. Each one's own derivation DID exist in hsa_reapproach; what was
+    # missing was the import, so this is the computing-versus-storing defect in the forward track.
+    # The two tracks still cannot move each other's totals: nothing below enters an in-hand verdict.
+    _fwd = dict(out["forward_track_for_the_brain_row"])
+    _fwd["the_classes_this_row_carries"] = tuple(_R.BRAIN_VERDICT["forward_track"])
+    _rl = _R.alpha_radioligand()
+    _fwd["barrier_crossing_radioligand"] = {
+        "median_logs_over_four_cycles": _rl["median_logs_over_four_cycles"],
+        "share_of_prior_closing_the_band": _rl["share_of_prior_closing_the_band"],
+        "share_of_prior_closing_the_slow_stratum": _rl["share_of_prior_closing_the_slow_stratum"]}
+    _fwd["radiosensitiser_with_the_whole_brain_course"] = _R.sensitiser_from_the_papers()
+    _fwd["depleting_enzyme"] = _R.arginine_for_the_brain()["reading"]
+    _fwd["neither_track_moves_the_other"] = \
+        STORED["forward_track_for_the_brain_row"]["neither_track_moves_the_other"]
+    out["forward_track_for_the_brain_row"] = _fwd
     out["body_rows"]["clear_then_hold"] = P.p45_clear_then_hold()
+    out["body_rows"]["the_maintenance_module"] = \
+        P.p46_the_maintenance_module_against_the_ruling_dates()
     # THE CORRECTION IS APPLIED, NOT NAMED (2027-01-01). The single division-coupling exponent is
     # SUPERSEDED by a per-agent one, because FACULTY_REQUIRED requires a cycling cell of the three
     # cytotoxics and of no immune agent. It runs in favour of the programme, which is not a reason
     # to hold it. Labelled as a correction to a BOUND, not as progress in the medicine.
     # THE PROSE COMES FROM THE STORE AND THE NUMBERS FROM THE COMPUTATION, so a disagreement in a
     # FIGURE still fires the report-versus-store guard while a reworded sentence does not.
-    from . import hsa_reapproach as _R
     corrected = _R.the_corrected_reading()
     _stored_phi = STORED["body_rows"]["the_phi_these_rows_are_read_at"]
     out["body_rows"]["the_phi_these_rows_are_read_at"] = dict(_stored_phi)
@@ -572,6 +593,23 @@ STORED["bone_row"] = {
                                  "worst_margin_at_each_end": {"0.1826": 0.9307, "0.1464": 0.8946}},
 }
 STORED["forward_track_for_the_brain_row"] = {
+    # ALL FOUR CLASSES, STORED (2027-01-01). Before this the store held the cell-therapy class
+    # alone while BRAIN_VERDICT["forward_track"] named four and no production code read it, so a
+    # reader of the store could not tell three unscored classes from three rejected ones. Each
+    # derivation already existed in hsa_reapproach; only the import was missing.
+    "the_classes_this_row_carries": (
+        "a depleting enzyme for a building block the cell cannot make (never has to arrive; "
+        "dependency in this tumour not yet established)",
+        "a radiosensitiser given with the whole-brain course",
+        "a barrier-crossing radioligand"),
+    "barrier_crossing_radioligand": {"median_logs_over_four_cycles": 2.97,
+                                     "share_of_prior_closing_the_band": 0.496,
+                                     "share_of_prior_closing_the_slow_stratum": 0.25},
+    "depleting_enzyme": "share of the agent prior where every occult deposit clears, IF the tumour "
+                        "lacks the enzyme. Robustness, not dogs. The depleting enzyme is a partner "
+                        "for the vaccine on a readable deposit and nothing else.",
+    "neither_track_moves_the_other": "nothing in this block enters an in-hand verdict; the two "
+                                     "tracks are reported side by side and never summed.",
     "the_only_class_whose_refusal_is_not_proved": "a kill by RECOGNITION of a non-cycling cell "
         "at a fixed per-day rate (phi = 0), which no refusal on this row touches.",
     "kill_per_day_needed": {"slow": 0.1196, "band": 0.145, "fast": 0.2051},
