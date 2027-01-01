@@ -278,3 +278,32 @@ def two_phase_budget(ip: str, comp: str, doses: dict, *, level: float = 0.90) ->
             "ok": bool(ok1 and ok2),
             "single_phase_would_say": {"ok": okc, "worst_axis": str(axc), "value": round(wc, 3)},
             "the_difference_is_real_here": bool((ok1 and ok2) and not okc)}
+
+
+def every_replacing_name_exists() -> dict:
+    """Assert that every key of `COMPARTMENT_REPLACING` names a real catalogue agent, in some lineage and compartment.
+
+    Section M.97: one key was spelled without the catalogue's "[human regimen]" suffix, so `two_phase_budget` did not
+    recognise high-dose thiotepa as compartment-replacing and charged it across the whole course.  A LOOKUP BY NAME THAT
+    FINDS NO ENTRY FELL THROUGH TO THE DEFAULT PATH INSTEAD OF RAISING, and the default path was the stricter one, so the
+    mistake silently REFUSED a row rather than passing it -- a wrong answer in the safe-looking direction, which is the hard
+    kind to notice.  Same shape as a figure written as separate literals in separate modules: one wrong string reaches every
+    row that reads it while the guards compare a module against itself.
+
+    Raises rather than returning False, because a caller that ignores a return value is how the original defect survived.
+    """
+    known = set()
+    for comp in (SYSTEMIC, CNS):
+        for ip in ("B", "T"):
+            try:
+                known |= set(J._pools(ip, 0.20, 0.4)[comp])
+            except Exception:                                  # a compartment a lineage does not have is not an error here
+                continue
+    missing = sorted(set(COMPARTMENT_REPLACING) - known)
+    if missing:
+        raise KeyError(
+            "COMPARTMENT_REPLACING names agents that are in no catalogue pool, so two_phase_budget would silently charge "
+            "them across the whole course: %s. Catalogue names are exact, including suffixes such as '[human regimen]'."
+            % missing)
+    return {"checked": len(COMPARTMENT_REPLACING), "all_present": True,
+            "names": {k: COMPARTMENT_REPLACING[k] for k in sorted(COMPARTMENT_REPLACING)}}

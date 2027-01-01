@@ -2618,3 +2618,29 @@ def test_the_objective_selects_on_reaching_zero_and_keeps_an_agent_that_works_by
     # agent comes back at a reduced dose, which is the thing greedy forward selection cannot do and the LP can.
     others = {k: v for k, v in r["doses_under_pinning"].items() if k != r["agent_whose_value_is_on_the_clock"]}
     assert any(0.0 < v < 1.0 for v in others.values()), others
+
+
+def test_a_compartment_replacing_name_that_matches_no_agent_fails_loudly():
+    """Section M.97. The defect was not a typo, it was a lookup that fell through to the default path: a key spelled without
+    the catalogue's '[human regimen]' suffix meant two_phase_budget did not recognise the agent as compartment-replacing and
+    charged it across the whole course, silently REFUSING a row. This asserts the names are right AND that a wrong one
+    raises, so the failure mode cannot return quietly."""
+    import pytest
+    from canine_dsp import lymphoma_clearing_objective as CO
+
+    out = CO.every_replacing_name_exists()
+    assert out["all_present"] and out["checked"] >= 3, out
+
+    original = dict(CO.COMPARTMENT_REPLACING)
+    try:
+        CO.COMPARTMENT_REPLACING["high-dose thiotepa-based consolidation with autologous stem-cell rescue"] = "MARROW"
+        with pytest.raises(KeyError) as exc:
+            CO.every_replacing_name_exists()
+        assert "silently charge" in str(exc.value), str(exc.value)
+    finally:
+        CO.COMPARTMENT_REPLACING.clear()
+        CO.COMPARTMENT_REPLACING.update(original)
+
+    # And the guard must agree with what two_phase_budget actually keys on, not merely with a copy of the list.
+    from canine_dsp import lymphoma_sustained as S
+    assert S.THIOTEPA in CO.COMPARTMENT_REPLACING, sorted(CO.COMPARTMENT_REPLACING)
