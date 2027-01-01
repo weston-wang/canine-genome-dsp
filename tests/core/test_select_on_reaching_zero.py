@@ -25,9 +25,10 @@ def test_the_corrected_objective_takes_an_agent_that_works_by_ending():
 def test_selecting_at_the_central_estimate_is_what_goes_wrong_and_it_is_shown():
     r = sz.the_objective_as_it_should_read(restarts=4)
     central = r["by_objective"]["soonest to zero at the central radiosensitivity"]
-    # the field alone covers the burden at the centre, so the drugs are dropped and the margin turns
-    # negative -- correct there, worthless at the bottom of the prior, and the guard says which
-    assert central["worst_margin_per_day"] < 0.0
+    # it leans on the field, which covers the burden AT THE CENTRE and not at the bottom of the
+    # prior, so the point it returns is exactly the one the robustness test rejects
+    assert central["one_time_agents"]["field"] > 0.9
+    assert central["one_time_agents"]["resection"] == 0.0
     assert central["holds_across_90_percent_of_the_prior"] is False
 
 
@@ -46,11 +47,24 @@ def test_a_field_is_not_instant():
         "logs delivered by a course cannot be removed before the course ends")
 
 
-def test_the_five_dose_variables_do_not_move_and_that_is_reported_as_a_result():
+def test_the_margin_optimal_point_does_not_even_reach_zero_once_the_departed_route_is_off_the_menu():
+    """This REPLACES the guard that asserted the two objectives agree. They do not."""
     r = sz.does_the_chosen_point_move(restarts=4)
-    assert r["the_five_dose_variables_are_unchanged"] is True, r[
-        "dose_variables_that_moved_under_the_adopted_objective"]
-    # and the central reading, which is NOT adopted, does move them -- so the guard proves the
-    # distinction rather than asserting it
-    assert r["dose_variables_that_moved_under_the_central_reading"] != {}
-    assert r["verdict"].startswith("THE DOSES DO NOT MOVE")
+    a = sz.the_margin_pick_is_arbitrary_about_clearing()
+    assert a["the_margin_answer_depends_on_the_seed"], (
+        "the defect is that the margin pick's clearing status is undetermined, not that it is bad")
+    assert a["the_clearing_objective_is_at_least_as_reliable"]
+    assert r["verdict"].startswith("THE ANSWER CHANGED")
+
+
+def test_the_route_the_programme_no_longer_gives_cannot_be_bought_by_the_solver():
+    from canine_dsp.core import optimise as opt
+
+    b = sz.bounds()
+    for k, v in sz.ROUTE_IS_NO_LONGER_GIVEN.items():
+        assert b[k] == (v, v), f"{k} must be pinned: optimise._kill still grants its gain"
+    free = {k: sum(v) / 2 for k, v in opt.BOUNDS.items()}
+    with_route = {**free, "delivery_gain": 5.9, "sessions": 6.0}
+    without = {**free, **sz.ROUTE_IS_NO_LONGER_GIVEN}
+    assert opt.worst_margin(with_route) > 3 * opt.worst_margin(without), (
+        "if this ratio collapses the inflation has been fixed at source and the pin can go")

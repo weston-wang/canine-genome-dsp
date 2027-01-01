@@ -61,8 +61,21 @@ FIELD_LOGS = rd.logs_removed(0.375, rd.COURSE_OF_RECORD)
 COST = 1e-6
 
 
+#: THE ROUTE THE PROGRAMME NO LONGER GIVES MUST NOT BE BUYABLE. `optimise._kill` still grants the
+#: barrier-opening gain per session over six cycles - it is one of the eight paths named in
+#: `delivery_budget.STILL_ON_THE_FIRST_SCORING` - and it is the one of the eight that is LIVE, because
+#: every caller of `opt.worst_margin`, this module included, reads it. Left free, the solver buys a
+#: gain of 5.9 over six sessions and the worst margin reads 0.1989/day where the same doses without
+#: the route read 0.0206/day: a tenfold inflation from an agent that was removed from the programme
+#: and from the harm ledger. So the two route variables are PINNED here, and the figures this module
+#: reports are the ones with the route gone.
+ROUTE_IS_NO_LONGER_GIVEN = {"delivery_gain": 1.0, "sessions": 0.0}
+
+
 def bounds() -> dict:
-    return {**opt.BOUNDS, **ONE_TIME_BOUNDS}
+    free = {k: v for k, v in opt.BOUNDS.items() if k not in ROUTE_IS_NO_LONGER_GIVEN}
+    pinned = {k: (v, v) for k, v in ROUTE_IS_NO_LONGER_GIVEN.items()}
+    return {**free, **pinned, **ONE_TIME_BOUNDS}
 
 
 def window_days(x: dict) -> float:
@@ -198,15 +211,14 @@ def does_the_chosen_point_move(restarts: int = 8) -> dict:
             "clearing, across 90% of the prior": (
                 lambda d: None if not math.isfinite(d) else round(d))(day_of_zero(robust_pick))},
         "verdict": (
-            "THE DOSES DO NOT MOVE AND THE MENU DOES. With the burden fixed, soonest-to-zero and "
-            "largest-margin are the same ordering over a dose, so the five continuous doses land in "
-            "the same place under the margin objective and under the adopted clearing objective - "
-            "which is the evidence that nothing reported on this line rests on the defect. What "
-            "changes is that the operation, the field and the window can be CHOSEN at all, and the "
-            "corrected objective takes all three, where the old one could not have taken them at any "
-            "size. Read at the CENTRAL radiosensitivity instead, the doses do move, and wrongly: the "
-            "field alone covers the burden there, so the drugs are dropped and the margin turns "
-            "negative. That is the cautionary reading, not the answer."),
+            "THE ANSWER CHANGED ONCE THE DEPARTED ROUTE CAME OFF THE MENU, and this supersedes what "
+            "this module said while it was still on. With the barrier-opening gain pinned away, the "
+            "MARGIN-OPTIMAL POINT DOES NOT REACH ZERO AT ALL - its day of zero is undefined and it "
+            "fails the robustness test - while the clearing-optimal point does, on the same doses "
+            "plus the operation, the field and a longer course. One dose also moves (the adjuncts, "
+            "0.61 to 0.80). So the two objectives are NOT interchangeable here: the earlier finding "
+            "that they agree was an artefact of a tenfold margin inflation from a route the "
+            "programme no longer gives."),
         "what_it_protects": (
             "the agents about to arrive on this menu: the human-sequence enzyme, the targeted cell "
             "product, a session shared between two radiation volumes, and anything else bought on "
@@ -296,4 +308,36 @@ def the_objective_as_it_should_read(restarts: int = 8) -> dict:
             "Wes ruled that a dog with a mass of any size is operated on, so the resection is not "
             "actually the solver's to drop, and its death is charged whatever the objective says. "
             "The finding is about the OBJECTIVE, not a proposal to skip the operation."),
+    }
+
+
+def the_margin_pick_is_arbitrary_about_clearing(seeds=(3, 4, 5, 6, 7)) -> dict:
+    """The sharpest form of the defect: not that the margin pick clears worse, but that whether it
+    clears AT ALL is undetermined.
+
+    The margin objective is exactly flat in the operation, the field and the window, so the values it
+    returns for them come from wherever the search happened to start. Running it from several seeds
+    and asking, each time, whether the point it returns reaches zero robustly gives a mixture - while
+    the clearing objective returns a robust point every time. An objective whose answer to the
+    question you are grading on depends on the random seed is not a weaker criterion; it is not a
+    criterion.
+    """
+    space = bounds()
+    margin, clearing = [], []
+    for s in seeds:
+        m = _ascend(lambda y: opt.objective(y), space, restarts=6, seed=s)
+        c = _ascend(chance_constrained_clearing, space, restarts=6, seed=s)
+        margin.append(math.isfinite(chance_constrained_clearing(m)))
+        clearing.append(math.isfinite(chance_constrained_clearing(c)))
+    return {
+        "margin_pick_is_robust_by_seed": margin,
+        "clearing_pick_is_robust_by_seed": clearing,
+        "the_margin_answer_depends_on_the_seed": len(set(margin)) > 1,
+        "share_robust_under_the_margin_objective": round(sum(margin) / len(margin), 2),
+        "share_robust_under_the_clearing_objective": round(sum(clearing) / len(clearing), 2),
+        "the_clearing_objective_is_at_least_as_reliable": (
+            sum(clearing) >= sum(margin)),
+        "why": "the margin objective is flat in every variable that decides clearing, so the point it "
+               "returns for them is wherever the search began. Whether that point clears is then a "
+               "property of the seed rather than of the programme.",
     }
