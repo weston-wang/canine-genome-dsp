@@ -8932,3 +8932,48 @@ A **hundredfold** rise in penetration moves the threshold by under a twentieth o
 because the term that access multiplies is nil at interstitium whatever the concentration. **So barrier
 penetration is not the quantity to go and measure for this row — the radiosensitivity is, and it is the one
 quantity three rows share.**
+
+## 2027-01-01 — EVERY CLAMP IN THE PATH, AND A DIFFERENT DEFECT WITH THE SAME SYNTAX
+
+Relayed back from the spleen line, which withdrew its own saturation when it turned out to be a floor
+catching 98.6% of draws. **A clamp looks exactly like a saturation**, so no saturation is believed until
+the path is audited (`every_clamp_in_the_path_and_how_often_it_binds`).
+
+| clamp | binds |
+|---|---|
+| the theorem table's threshold floor, `max(0, (need − drugs)/per_alpha)` | **never** — 0 of 3 rows; the one row holding for every admissible α holds at a *positive* 0.021, not a floored zero |
+| the device's residual floor, `max(0, need − logs)` | **never** — best ungated reading removes 3.04 logs against a 6.79 requirement |
+| the rim's coverage clamp, `min(1, shell/margin)` | **18.6% of draws** — and those are reported separately as the share where s ≥ m, not folded into the median, which is the same repair the spleen line made |
+
+**The saturation table is clean, for a checkable reason rather than by inspection.** It moves at every step,
+which a clamped quantity cannot do, and the only clamp downstream never binds on that row: even a
+thousandfold drug term leaves the threshold positive at 0.229. **The flatness is the smallness of the term,
+not a floor under it.**
+
+### Looking for clamps found a different defect with the same syntax
+
+`fluid_drugs = max(logs_the_tablets_remove over the cells-lost shares)` is **not a floor on a value — it is a
+choice of which reading to use, and it picks the most favourable.** At the share of 1.0 the tablets supply
+0.98 logs; at **both** lower shares they supply **zero**. So three fluid thresholds were reported at the
+flattering end of a bound, which this project's own rule forbids. Both ends now appear in the table:
+
+| row | reported | least favourable reading |
+|---|---|---|
+| fluid, nothing visible, top of burden | 0.601 | **0.681** |
+| fluid, nothing visible, bottom of burden | 0.272 | **0.353** |
+| fluid, deposits visible | 0.683 | **0.764** |
+
+**No verdict flips** — the top and deposits rows fail over the whole admissible set at either reading — but
+the bottom-of-burden row's failure share rises from **0.42 to 0.65** of the interval, so the flattering
+figure must not be quoted alone.
+
+**Also recorded: the two halves of one table use different formulas.** The three looped rows clamp the
+threshold at zero; the five intracranial rows added afterwards do not. Neither binds today, so no figure is
+affected, but a table whose halves disagree on whether a negative threshold is possible is one drug-term
+revision away from reporting two different things under one heading. Recorded rather than unified, because
+unifying it would change no number and hide that the halves were written apart.
+
+**The form that cannot have this defect** is a saturation proved from a bound rather than read off a table.
+This line has one: free drug in brain cannot exceed free drug in plasma without active uptake, and the
+molecule is an efflux substrate, so the unbound ratio is bounded above by one **by construction** — no
+sweep, no table, no clamp to hide in.

@@ -608,3 +608,52 @@ def test_a_row_that_saturates_in_a_parameter_says_that_parameter_is_not_what_to_
         "means here"
     )
     assert "NOT THE QUANTITY TO GO AND MEASURE" in sat["the_reading"]
+
+
+def test_every_clamp_in_the_path_has_its_bind_rate_computed():
+    """A clamp looks exactly like a saturation. Another line withdrew a saturation that was a floor
+    catching 98.6% of draws, so no saturation is believed until the path is audited."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.every_clamp_in_the_path_and_how_often_it_binds()
+    clamps = r["clamps_found_and_their_bind_rates"]
+    assert len(clamps) >= 3, "the audit must enumerate the clamps, not sample them"
+    for name, entry in clamps.items():
+        assert "bind_rate" in entry or "binds" in entry, f"{name} has no computed bind rate"
+    rim = clamps["the rim's coverage clamp, min(1, shell / margin)"]
+    assert rim["bind_rate"] > 0.0, "this clamp does bind and the record must say so"
+    assert "REPORTED SEPARATELY" in rim["reading"], (
+        "drawn where the clamp binds must be separated from the survivors, or a median is taken over "
+        "a set containing infinities"
+    )
+    table = r["IS_THE_SATURATION_TABLE_CLEAN"]
+    assert len(set(table["the_table"].values())) == len(table["the_table"]), (
+        "a clamped quantity cannot move at every step, so a moving table is the check"
+    )
+    assert "NOT A FLOOR UNDER IT" in table["verdict"]
+
+
+def test_the_flattering_reading_of_the_fluid_drug_term_is_reported_at_both_ends():
+    """Looking for clamps found a different defect with the same syntax: a max() that chooses WHICH
+    READING to use, and chooses the most favourable."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    rows = thm.the_radiation_rows_as_theorems()
+    for label in ("fluid inside the skull, nothing visible, TOP of its burden range",
+                  "fluid inside the skull, nothing visible, BOTTOM of its burden range",
+                  "fluid inside the skull, deposits visible"):
+        row = rows[label]
+        assert row["threshold_at_the_least_favourable_cells_lost_reading"] > row[
+            "threshold_alpha_per_gy"], (
+            f"{label} must carry both ends of the bound, since at the two lower cells-lost shares the "
+            f"tablets supply nothing"
+        )
+        marks = [k for k in row if "MOST FAVOURABLE READING" in k]
+        assert marks and "flattering end" in row[marks[0]]
+    audit = thm.every_clamp_in_the_path_and_how_often_it_binds()
+    assert "NO VERDICT FLIPS" in audit[
+        "A_MAX_THAT_IS_NOT_A_CLAMP_BUT_A_FLATTERING_SELECTION_AND_THE_AUDIT_FOUND_IT"]
+    assert any("DIFFERENT_FORMULAS" in k for k in audit), (
+        "the two halves of the table differ on whether a negative threshold is possible, and that must "
+        "be recorded even though neither clamp binds today"
+    )

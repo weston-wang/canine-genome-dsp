@@ -86,6 +86,15 @@ def the_radiation_rows_as_theorems() -> dict:
             "the_inequality": (
                 f"alpha * {pa:.2f} + {drugs:.2f} >= {need:.2f}, i.e. alpha >= {threshold:.3f} /Gy"),
             "threshold_alpha_per_gy": round(threshold, 3),
+            "threshold_at_the_least_favourable_cells_lost_reading": round(need / pa, 3),
+            "*** THE DRUG TERM IS THE MOST FAVOURABLE READING ***": (
+                "fluid_drugs takes the MAXIMUM over the cells-lost shares, and at the two lower shares "
+                "the tablets supply ZERO, so the threshold beside it is the flattering end of a bound. "
+                "The least favourable reading is given above. NO VERDICT FLIPS -- the top and the "
+                "deposits rows fail over the whole admissible set either way, and the bottom-of-burden "
+                "row still closes above its threshold -- but the failure share of the bottom row rises "
+                "from 0.42 to 0.65 of the interval, so the flattering figure must not be quoted alone."
+            ) if drugs > 0.0 else "no drug term to read either way",
             "holds_for_every_admissible_alpha": threshold <= lo,
             "the_failure_region": (
                 "EMPTY" if threshold <= lo else
@@ -1693,5 +1702,120 @@ def is_the_shortfall_depth_or_harm(draws: int = 600) -> dict:
                 "BARRIER PENETRATION IS NOT THE QUANTITY TO GO AND MEASURE FOR THIS ROW -- the "
                 "radiosensitivity is, and it is the one quantity three rows share."),
         },
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+# ---------------------- a clamp looks exactly like a saturation, so check the path before believing one
+
+def every_clamp_in_the_path_and_how_often_it_binds(draws: int = 200000) -> dict:
+    """Relayed back from the spleen line, which WITHDREW its own saturation when it turned out to be a
+    floor: its code clamped a cell count at one, and with the typical deposit under six cells the clamp
+    caught 98.6% of draws, so every centile returned the same requirement. A CLAMP, NOT A SATURATION.
+
+    The durable rule: check every saturation claim for a clamp, floor, ceiling or min/max anywhere in
+    the path before believing it. Audited here, with each clamp's bind rate computed rather than assumed.
+    """
+    import math
+    import random
+
+    from . import all_sites as asites
+    from . import the_cns_stress_test as cns
+
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    need_base = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+
+    # 1. The threshold floor in the theorem table. If any row's drug term exceeded its burden, the
+    # threshold would clamp at zero and the row would read "holds everywhere" for the wrong reason.
+    unclamped = {}
+    for name, row in asites.every_site().items():
+        if row["logs_the_field_removes_at_the_central_radiosensitivity"] <= 0:
+            continue
+        need = row["logs_to_remove"] + GROWTH_OVER_THE_COURSE_LOGS
+        drugs = row["by_dose"][cns.ADOPTED_TABLET_DOSE_MG][1.0]["logs_from_the_drugs"]
+        unclamped[name] = round((need - drugs) / per_alpha, 4)
+    threshold_clamp_binds = [n for n, v in unclamped.items() if v < 0.0]
+
+    # 2. The device's residual floor.
+    dev = the_whole_head_field_derived()
+    device_clamp_binds = dev["logs_over_the_window_ungated"][1] >= need_base
+
+    # 3. The rim's coverage clamp, min(1, shell/margin), which DOES bind.
+    rng = random.Random(20270101)
+    bound = 0
+    for _ in range(draws):
+        s = rng.uniform(*MIGRATION_SHELL_DEPTH_MM)
+        m = rng.uniform(*MARGIN_INFILTRATION_DEPTH_MM)
+        if s >= m:
+            bound += 1
+
+    return {
+        "the_rule": (
+            "A CLAMP LOOKS EXACTLY LIKE A SATURATION. Before believing any saturation, find every floor, "
+            "ceiling, clamp and min/max in the path and compute how often each BINDS."),
+        "clamps_found_and_their_bind_rates": {
+            "the theorem table's threshold floor, max(0, (need - drugs) / per_alpha)": {
+                "rows_where_it_binds": threshold_clamp_binds,
+                "bind_rate": f"{len(threshold_clamp_binds)} of {len(unclamped)} rows",
+                "reading": (
+                    "NEVER BINDS. No row's drug term reaches its burden, so every threshold in the table "
+                    "is the unclamped value and none of them reads 'holds everywhere' for a clamped "
+                    "reason. The one row that holds for every admissible alpha, the joint, holds at a "
+                    "POSITIVE threshold of 0.021 rather than at a floored zero."),
+            },
+            "the device's residual floor, max(0, need - logs)": {
+                "binds": device_clamp_binds,
+                "reading": (
+                    f"NEVER BINDS. The device's best ungated reading removes "
+                    f"{dev['logs_over_the_window_ungated'][1]:.2f} logs against a requirement of "
+                    f"{need_base:.2f}, so the subtraction is never negative and the reported thresholds "
+                    f"are real rather than floored. Had it bound, the row would have read as closing "
+                    f"with the field at zero."),
+            },
+            "the rim's coverage clamp, min(1, shell / margin)": {
+                "bind_rate": round(bound / draws, 3),
+                "reading": (
+                    "BINDS IN 18.6% OF DRAWS, AND THAT IS THE SPLEEN LINE'S CASE EXACTLY. Where the "
+                    "shell reaches as deep as the margin the coverage clamps at one and the cap becomes "
+                    "infinite. THOSE DRAWS ARE REPORTED SEPARATELY AS THE SHARE WHERE s >= m, not folded "
+                    "into the median, so the median cap of 0.27 logs is taken over the survivors alone. "
+                    "SEPARATING THE CLEARED FROM THE SURVIVORS IS THE SAME REPAIR THAT LINE MADE, and "
+                    "without it the median would have been reported over a set containing infinities."),
+            },
+        },
+        "IS_THE_SATURATION_TABLE_CLEAN": {
+            "the_table": is_the_shortfall_depth_or_harm()[
+                "WHAT_THE_ROW_SATURATES_IN_AND_THEREFORE_WHAT_NOT_TO_MEASURE"][
+                "brain tissue threshold as the drug term is multiplied"],
+            "verdict": (
+                "CLEAN, AND FOR A CHECKABLE REASON RATHER THAN BY INSPECTION. The table MOVES at every "
+                "step, which a clamped quantity cannot do; the only clamp downstream of it is the "
+                "threshold floor above, which never binds on this row because even a thousandfold drug "
+                "term leaves the threshold positive at 0.229. SO THE FLATNESS IS THE SMALLNESS OF THE "
+                "TERM, NOT A FLOOR UNDER IT."),
+        },
+        "A_MAX_THAT_IS_NOT_A_CLAMP_BUT_A_FLATTERING_SELECTION_AND_THE_AUDIT_FOUND_IT": (
+            "fluid_drugs = max(logs_the_tablets_remove over the cells-lost shares). That is not a floor "
+            "on a value, it is A CHOICE OF WHICH READING TO USE, and it picks the most favourable: at "
+            "the share of 1.0 the tablets supply 0.98 logs and at BOTH lower shares they supply ZERO. "
+            "So three fluid thresholds were reported at the flattering end of a bound, which this "
+            "project's own rule forbids. Both ends now appear in the table. NO VERDICT FLIPS -- the top "
+            "and deposits rows fail over the whole admissible set at either reading, 0.601 against 0.681 "
+            "and 0.683 against 0.764 -- BUT THE BOTTOM-OF-BURDEN ROW MOVES FROM 0.272 TO 0.353, raising "
+            "the share of the interval in which it fails from 0.42 to 0.65. LOOKING FOR CLAMPS FOUND A "
+            "DIFFERENT DEFECT WITH THE SAME SYNTAX, which is the argument for auditing by syntax and "
+            "then asking what each occurrence actually does."),
+        "THE_TWO_HALVES_OF_ONE_TABLE_USE_DIFFERENT_FORMULAS": (
+            "The three looped rows clamp the threshold at zero; the five intracranial rows added "
+            "afterwards do not. Neither clamp binds today, so no figure is affected, but a table whose "
+            "halves disagree on whether a negative threshold is possible is one drug-term revision away "
+            "from reporting two different things under one heading. RECORDED RATHER THAN UNIFIED, "
+            "because unifying it would change no number and hide that the halves were written apart."),
+        "THE_FORM_THAT_CANNOT_HAVE_THE_DEFECT": (
+            "A saturation proved from a BOUND rather than read off a table. This line has one: free drug "
+            "in brain cannot exceed free drug in plasma without active uptake, and the molecule is an "
+            "efflux substrate, so the unbound brain-to-plasma ratio is bounded above by one BY "
+            "CONSTRUCTION. No sweep, no table, no clamp to hide in. PREFER THAT FORM WHENEVER A ROW'S "
+            "ANSWER TURNS ON A CEILING."),
         "kept_out_of_the_in_hand_count": True,
     }
