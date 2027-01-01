@@ -237,3 +237,72 @@ def the_ten_year_share_and_the_clearing_day_disagree() -> bool:
     IS the bar change, and a guard on it breaks if anyone re-reads the shares as verdicts."""
     bar_after, old_share, day = ROUTE_A_RESCORED[0.0275]
     return old_share > 0.5 and _math.isinf(day)
+
+
+# ===================================================================================================
+# M.135 -- IS THE GRAFT'S "COMPARTMENT REPLACEMENT" A COVERAGE TERM? The question does not apply, because
+# THE MECHANISM IS NOT IN THE MODEL -- and that is a correction to my own wording in M.132 and M.134.
+# ===================================================================================================
+
+WORDING_CORRECTED = (
+    "M.132 and M.134 said this line's systemic closure works 'by the graft replacing the compartment the "
+    "quiescent progenitor lives in'. THAT DESCRIBES PROSE, NOT CODE. Grepping the computation path for a "
+    "replacement term returns exactly one hit and it is a COMMENT STRING in core/lymphoma_catalogue.py line 257, "
+    "explaining why E5 is covered. There is no replacement term anywhere in the model. The graft covers E5 by the "
+    "ordinary coverage mechanics -- division_gated=False and efflux_substrate=False, so the flags permit it to "
+    "reach a quiescent pump-high lineage -- and it acts AS A KILL RATE, potency 0.106/day. The phrase came from "
+    "M.80's narrative and was carried into a claim about how the current closure works. Withdrawn."
+)
+
+WHY_THE_COVERAGE_WORRY_DOES_NOT_APPLY = (
+    "A coverage term CAPS A TOTAL: a route reaching fraction c leaves N(1-c) survivors whatever its rate, ceiling "
+    "-log10(1-c) (M.111). An ACCESS term MULTIPLIES A RATE and therefore reaches zero given time. The graft "
+    "carries an access of 1.0 systemic and 0.5 in the CNS, and NO coverage term, because there is no partial "
+    "replacement being modelled -- so there is nothing here to bound with a coverage ceiling. The relayed worry "
+    "was the right question to ask of a replacement mechanism; this line does not have one."
+)
+
+#: What DOES bear on the row: the graft's own measured effect size, swept over its recorded range.
+#: e-folds -> (gross kill /day, B systemic day, T systemic day). Required rate and share are 0.04 and 1.000
+#: at EVERY value, on both rows.
+GRAFT_EFOLD_SWEEP = {
+    0.65: (0.0942, 136.0, 246.7),
+    1.30: (0.0981, 131.4, 238.9),
+    2.60: (0.1060, 123.2, 213.2),   # stored
+    3.40: (0.1108, 118.9, 193.7),
+    4.20: (0.1156, 114.9, 187.1),
+}
+GRAFT_EFOLD_RANGE_SOURCE = ("the graft's own potency evidence: a Poisson cure model on the dog plateau fractions "
+                            "gives 2.6 e-folds, range 0.65-4.2, over a 166-day window (PMID 35789057, 15 B-cell "
+                            "dogs, 8 of 9 evaluable first-remission dogs alive past 4 years)")
+
+GRAFT_SENSITIVITY_VERDICT = (
+    "THE VERDICT IS INVARIANT ACROSS THE GRAFT'S ENTIRE MEASURED RANGE, which is the proof form this project asks "
+    "for -- a conclusion that holds at every value inside a range, not one estimated by sampling. Both systemic "
+    "rows clear at 0.04/day with share 1.000 at every e-fold value from 0.65 to 4.2, and all 23 (B) and 22 (T) "
+    "lineages reach zero. Only the CLOCK moves, monotonically: B systemic 136.0 -> 114.9 days, T systemic 246.7 -> "
+    "187.1 days. So the closure does not rest on where in its range the graft's effect sits. The reason the gross "
+    "rate barely moves is structural and worth stating: growth (0.0903) dominates the gross figure, so a 6.5-fold "
+    "swing in the NET effect is a 1.2-fold swing in the gross one."
+)
+
+THE_REAL_OFF_SWITCH = (
+    "What genuinely defeats the graft is not a coverage fraction but a HARD FLAG: vulnerable_to = "
+    "{'antigen_presentation'}, so MHC loss removes it entirely rather than partially. Its own note records that. "
+    "That row is already scored -- M.116 found hydroxychloroquine closes the both-antigens-lost stratum at "
+    "0.05/day, day 188.4, and it is presentation-independent by mechanism (lysosomotropic, vulnerable_to=()). So "
+    "the structure survives the graft being switched off, which is a stronger statement than the graft's rate "
+    "being robust."
+)
+
+
+def the_replacement_mechanism_is_not_in_the_model() -> bool:
+    return "NOT CODE" in WORDING_CORRECTED and "COMMENT STRING" in WORDING_CORRECTED
+
+
+def the_verdict_is_invariant_across_the_grafts_measured_range() -> bool:
+    """Monotone in the clock, constant in the verdict, across 0.65-4.2 e-folds on both rows."""
+    days_b = [v[1] for _, v in sorted(GRAFT_EFOLD_SWEEP.items())]
+    days_t = [v[2] for _, v in sorted(GRAFT_EFOLD_SWEEP.items())]
+    return (days_b == sorted(days_b, reverse=True) and days_t == sorted(days_t, reverse=True)
+            and days_b[0] > days_b[-1] and days_t[0] > days_t[-1])

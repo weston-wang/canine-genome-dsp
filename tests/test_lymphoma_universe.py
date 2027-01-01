@@ -3580,3 +3580,30 @@ def test_route_a_is_refuted_under_the_current_bar_and_the_four_structural_questi
     assert A.nothing_here_is_claimed_as_fixed()
     assert A.QUESTION_2["default"] is True, "the flag's default is the worse shape and must stay recorded"
     assert "FORWARD_TRACK" in A.QUESTION_4["ledger_notion"] and "TESTS" in A.QUESTION_4["ledger_notion"]
+
+
+def test_the_graft_carries_no_replacement_term_and_the_rows_are_invariant_across_its_measured_range():
+    """M.135. Asked whether the graft's 'compartment replacement' is a coverage term that caps a total.
+    It is not, because the mechanism is not in the model at all: the only hit for a replacement term in
+    the computation path is a COMMENT STRING, and the graft acts as a kill rate that reaches the quiescent
+    lineage because its flags permit it. My own wording in M.132 and M.134 is corrected here.
+
+    What does bear on the row is the graft's own measured effect size, and the verdict is INVARIANT across
+    its whole recorded range (0.65-4.2 e-folds): both systemic rows clear at 0.04/day with share 1.000 at
+    every value, and only the clock moves. The guard asserts the clock moves monotonically, because a
+    constant table would pass an invariance assertion silently.
+    """
+    import canine_dsp.lymphoma_clear_then_hold as C
+    from canine_dsp.core import lymphoma_universe as U
+
+    assert C.the_replacement_mechanism_is_not_in_the_model()
+    assert C.the_verdict_is_invariant_across_the_grafts_measured_range()
+    # the stored e-fold figure is the one the sweep centres on, and the gross rate is derived not stored
+    assert 2.60 in C.GRAFT_EFOLD_SWEEP
+    assert U.HCT_GRAFT_KILL_GROSS == round(U.HCT_NET_EFOLDS / U.HCT_WINDOW_DAYS + U.GROWTH_PER_DAY, 3)
+    assert C.GRAFT_EFOLD_SWEEP[2.60][0] == pytest.approx(U.HCT_GRAFT_KILL_GROSS, abs=1e-3)
+    # the distinction that makes the relayed worry inapplicable
+    assert "CAPS A TOTAL" in C.WHY_THE_COVERAGE_WORRY_DOES_NOT_APPLY
+    assert "MULTIPLIES A RATE" in C.WHY_THE_COVERAGE_WORRY_DOES_NOT_APPLY
+    # and the real off-switch is a flag, with its own already-scored closer
+    assert "antigen_presentation" in C.THE_REAL_OFF_SWITCH

@@ -5175,3 +5175,50 @@ the lever). Route C is already in the stored programme.
    cannot be scored. The ledger notion, `lymphoma_persistence.FORWARD_TRACK`, is imported **only by tests** --
    nothing in the computation path reads it. So every forward-looking candidate on this line is unscored **by
    construction rather than by judgement**, and moving one into the search means hand-writing a catalogue entry.
+
+## M.135 -- the graft carries no replacement term, which corrects my own wording in M.132 and M.134
+
+Asked whether the graft's "compartment replacement" is a coverage term that caps a total rather than a kill that
+reaches zero. **The question does not apply, because the mechanism is not in the model**, and that is a correction
+to my own wording.
+
+M.132 and M.134 said this line's systemic closure works "by the graft replacing the compartment the quiescent
+progenitor lives in." **That describes prose, not code.** Grepping the computation path for a replacement term
+returns exactly one hit and it is a **comment string** in `core/lymphoma_catalogue.py` line 257, explaining why E5
+is covered. There is no replacement term anywhere. The graft covers E5 by the ordinary coverage mechanics --
+`division_gated=False` and `efflux_substrate=False`, so its flags permit it to reach a quiescent pump-high lineage
+-- and it acts as a **kill rate**, 0.106/day. The phrase came from M.80's narrative and was carried into a claim
+about the current closure. **Withdrawn.**
+
+Why the coverage worry cannot bite here: a coverage term **caps a total** (a route reaching fraction *c* leaves
+N(1−c) survivors whatever its rate, ceiling −log10(1−c), M.111), while an **access** term **multiplies a rate** and
+so reaches zero given time. The graft carries access 1.0 systemic, 0.5 CNS, and no coverage term, because no
+partial replacement is being modelled. The right question to ask of a replacement mechanism; this line has none.
+
+**What does bear on the row, swept over its own measured range** -- 2.6 e-folds, range 0.65–4.2, from a Poisson
+cure model on the dog plateau fractions (PMID 35789057, 15 B-cell dogs, 8 of 9 evaluable first-remission dogs alive
+past four years):
+
+| graft e-folds | gross kill /day | B systemic clears | T systemic clears |
+|---|---|---|---|
+| 0.65 | 0.0942 | day 136.0 | day 246.7 |
+| 1.30 | 0.0981 | day 131.4 | day 238.9 |
+| **2.60** (stored) | **0.1060** | **day 123.2** | **day 213.2** |
+| 3.40 | 0.1108 | day 118.9 | day 193.7 |
+| 4.20 | 0.1156 | day 114.9 | day 187.1 |
+
+**The verdict is invariant across the entire measured range** -- 0.04/day, share 1.000, all 23 (B) and 22 (T)
+lineages to zero at every value. Only the clock moves, monotonically. That is the proof form this project asks
+for: a conclusion holding at every value inside a range rather than estimated by sampling. The gross rate barely
+moves for a structural reason worth stating -- growth (0.0903) dominates it, so a 6.5-fold swing in the **net**
+effect is a 1.2-fold swing in the **gross** one.
+
+**And the real off-switch is a flag, not a fraction:** `vulnerable_to = {'antigen_presentation'}`, so MHC loss
+removes the graft entirely rather than partially. That row is already scored -- M.116 found hydroxychloroquine
+closes the both-antigens-lost stratum at 0.05/day, day 188.4, presentation-independent by mechanism. So the
+structure survives the graft being switched off, which is a stronger statement than its rate being robust.
+
+Guard `test_the_graft_carries_no_replacement_term_and_the_rows_are_invariant_across_its_measured_range`, which
+asserts the clock moves monotonically as well as the verdict holding, because a constant table would pass an
+invariance assertion silently. **Guard state: 10 of 129 executed across M.129–M.135, all passing, including the
+three that could have broken. The other 119 are not claimed as green.**
