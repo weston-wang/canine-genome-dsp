@@ -3607,3 +3607,46 @@ def test_the_graft_carries_no_replacement_term_and_the_rows_are_invariant_across
     assert "MULTIPLIES A RATE" in C.WHY_THE_COVERAGE_WORRY_DOES_NOT_APPLY
     # and the real off-switch is a flag, with its own already-scored closer
     assert "antigen_presentation" in C.THE_REAL_OFF_SWITCH
+
+
+def test_the_gated_inhibitors_carry_reasons_and_the_deciding_lineage_stays_shut_for_a_measured_reason():
+    """M.136. Six agents were gated with no reason recorded, which rule 13 forbids. Five are contradicted
+    via the CLL proxy -- the circulating CLL cell being the canonical non-dividing malignant B cell -- and
+    one, oral cytarabine, is correctly gated because it is an S-phase antimetabolite, now with its reason
+    in the catalogue beside the flag.
+
+    The guard asserts the structural reason no verdict moved, which is the part worth protecting: only
+    vorinostat reaches E5, because it alone is not an efflux substrate, and its potency is below growth.
+    And it asserts that the naive-addition result is labelled as the M.88 search artefact it is, so nobody
+    later reads "adding them makes it worse" as a finding about the agents.
+    """
+    import canine_dsp.lymphoma_gating_reasons as R
+    from canine_dsp.core import lymphoma_universe as U
+    import canine_dsp.lymphoma_joint as J
+
+    assert R.five_are_open_and_one_stays_gated_for_a_mechanism()
+    assert R.the_deciding_lineage_stays_shut_for_a_measured_reason()
+    assert R.the_naive_addition_result_is_labelled_as_a_search_artefact()
+
+    # the catalogue agrees with the table for the six this section covers
+    SYS = "systemic / nodal / marrow"
+    pool = J._pools("T", 0.2, 0.4)[SYS]
+    for name in R.POTENCIES:                       # the five corrected
+        assert pool[name].division_gated is False, name
+    assert pool["cytarabine ocfosfate, oral continuous"].division_gated is True
+    # AND the scope correction: M.134 counted six because it read the universe modules only. The serving
+    # pool carries thirteen, the rest from core/lymphoma_grounded. Asserted so the widened scope cannot be
+    # lost, and so a later session cannot read this section as having cleared the whole pool.
+    gated = [n for n, a in pool.items() if a.division_gated]
+    assert len(gated) == len(R.STILL_GATED_IN_THE_WHOLE_POOL), sorted(gated)
+    assert set(gated) == set(R.STILL_GATED_IN_THE_WHOLE_POOL), sorted(gated)
+    assert R.THE_SCOPE_WAS_WIDER_THAN_M134_COUNTED.startswith("M.134 COUNTED SIX")
+
+    # and the reach claim is recomputed rather than read off the table
+    esc5 = [e for e in J._escapes("T") if e.requires_division is False]
+    assert len(esc5) == 2, "only the persister and E5 carry requires_division False"
+    e5 = next(e for e in esc5 if "E5" in e.name)
+    reach = [n for n, a in pool.items() if n in R.POTENCIES and a.reaches(e5)]
+    assert len(reach) == 1 and "vorinostat" in reach[0], reach
+    assert pool[reach[0]].efflux_substrate is False
+    assert pool[reach[0]].potency < R.GROWTH_PER_DAY

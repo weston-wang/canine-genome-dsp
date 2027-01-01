@@ -5222,3 +5222,58 @@ Guard `test_the_graft_carries_no_replacement_term_and_the_rows_are_invariant_acr
 asserts the clock moves monotonically as well as the verdict holding, because a constant table would pass an
 invariance assertion silently. **Guard state: 10 of 129 executed across M.129–M.135, all passing, including the
 three that could have broken. The other 119 are not claimed as green.**
+
+## M.136 -- the gated agents given reasons: five contradicted, one correct, and the scope was wider than M.134 counted
+
+M.134 found six agents carrying `division_gated=True` with no reason recorded, which rule 13 forbids. Done a class
+at a time, as M.129 did for the vaccines.
+
+**The proxy (rule 14).** "Does this drug kill a non-dividing malignant lymphocyte" has no direct assay. Its
+operational form is the **circulating chronic lymphocytic leukaemia cell** -- the canonical non-dividing malignant
+B cell, overwhelmingly in G0, which is *why* CLL resists cycle-dependent cytotoxics. Freshly isolated CLL
+lymphocytes are a resting population by construction.
+
+- **Romidepsin -- CONTRADICTED, measured.** PMID 12649137 (Aron, *Blood* 2003, Ohio State). LC50 **0.038 µM** in
+  cultured CLL cells, at the concentrations producing H3/H4 acetylation and HDAC inhibition. The death route is the
+  decisive part: **caspase-8 via the TNF-receptor (extrinsic) pathway with c-FLIP down-regulation, and explicitly
+  no change in Bcl-2, Bax, Mcl-1 or XIAP.** A death-receptor pathway is not S-phase dependent.
+- **Bortezomib -- CONTRADICTED, measured, largest series.** PMID 14555532 (Pahler, *Clin Cancer Res* 2003, MD
+  Anderson). Isolated CLL lymphocytes from **more than 100 patients**; apoptosis **more rapid than glucocorticoid
+  or fludarabine**, via SMAC/AIF/cytochrome c. *Unfavourable half kept:* in vivo only "marginally elevated" in 2 of
+  5 refractory patients -- which bounds the **potency** (unchanged here) and not the gate.
+- **Vorinostat, belinostat, panobinostat -- TRANSFERRED, mechanism only.** Same target, same acetylation
+  consequence, and romidepsin's measured route does not depend on replication. **Cycle-independence transfers and
+  nothing else does** -- no potency, exposure or efflux status moves between compounds.
+- **Oral continuous cytarabine -- the gate is CORRECT and now carries its reason.** An S-phase-specific
+  antimetabolite: phosphorylated to ara-CTP and incorporated into DNA *during replication*, so a cell not
+  replicating does not incorporate it. One of six right -- and a default that is right sometimes is still a default.
+
+**What the correction opens, and why the deciding lineage stays shut.** Exactly two escapes carry
+`requires_division=False`. Four of the five now reach the **non-dividing persister**, three at potencies well above
+the 0.0903/day bar (belinostat 0.470, romidepsin 0.230, panobinostat 0.115). But **only vorinostat reaches E5**,
+because it alone is not an efflux substrate, **and its potency is 0.026/day**. So E5 stays unreachable by this class
+for a **measured** reason -- efflux -- rather than an assumed one. Same net effect as M.120: the unreachability
+claim becomes structural rather than a modelling choice, a strictly stronger basis even though no verdict moved.
+
+**Not claimed.** Adding the five at full dose *without re-solving* makes three of four rows worse (T CNS 0.17 →
+0.22, share 0.694 → 0.276; B systemic day 123.2 → 139.8) and breaches the budget on all four. **That is the M.88
+defect, not a result about the agents** -- greedy addition cannot reduce an agent already placed, so it spends
+organ budget on the newcomer and shortens the best schedule through the newcomer's own window. The proper test pins
+the clock agent and lets the LP re-solve. Not run, so the gain against the persister is **unscored, not zero**.
+
+**SCOPE CORRECTION, found by the guard written for this section -- which is what a guard is for.** M.134 counted
+six because it read the **universe modules only**. The pool actually served to the solver carries **thirteen**, the
+other seven from `core/lymphoma_grounded`. Triaged, not searched:
+
+- *Mechanistically gated, almost certainly right:* doxorubicin, vincristine, cyclophosphamide, rabacfosadine,
+  cytarabine CRI q7d and q14d -- cycle-dependent cytotoxics.
+- **Questionable and load-bearing, needs the proxy search next:** craniospinal radiotherapy, TBI + transplant,
+  half-body irradiation, high-dose thiotepa consolidation. **Ionising radiation breaks DNA in a resting cell too**;
+  what differs with cycle phase is repair and the timing of death, not whether the lesion is made. If those gates
+  are wrong they are wrong on **the agents that carry this line's consolidations**. Not searched, not changed.
+- *Unclear:* verdinexor, and the chemosensitiser whose potency is 0.0 so its gate decides nothing.
+
+So the six above are a **class, not the population**, and this section has not cleared the pool. Guard
+`test_the_gated_inhibitors_carry_reasons_and_the_deciding_lineage_stays_shut_for_a_measured_reason` pins all
+thirteen by name. **Guard state: 11 of 131 executed across M.129–M.136, all passing. The other 120 are not claimed
+as green.**

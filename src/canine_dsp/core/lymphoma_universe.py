@@ -192,7 +192,7 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
     # transferred value exists, both conservative. Substrate status from the label / mouse studies.
     out += [
         Agent("panobinostat (HDAC inhibitor)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.115, 0.25 if not sys_ else 1.0, 1.0,
-              True, division_gated=True, efflux_substrate=True,
+              True, division_gated=False, efflux_substrate=True,  # M.136, see lymphoma_gating_reasons.py
               evidence="IN VITRO canine CLBL-1 IC50 5.4 nM (PMID 29983882) and 18.32 nM (PMID 37711439), both 24 h; "
                        "human label exposure 20 mg three times weekly; P-gp and BCRP substrate (label; mouse, PMID 37827699).",
               potency_evidence="TRANSFER: 0.115 /day central (range 0.017-0.38) from the geometric-mean IC50 9.95 nM "
@@ -200,14 +200,14 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
                                "= mouse unbound Kp,uu 0.2-0.3 (PMID 37827699).",
               note="A pump substrate, so it does not reach the quiescent efflux-high progenitor (E5)."),
         Agent("vorinostat (HDAC inhibitor)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.026, 0.0 if not sys_ else 1.0, 1.0,
-              True, division_gated=True, efflux_substrate=False,
+              True, division_gated=False, efflux_substrate=False,  # M.136, see lymphoma_gating_reasons.py
               evidence="IN VITRO canine IC50 0.6-4.8 uM, T-cell lines most sensitive (PMID 18593248; per-line values "
                        "and duration not retrieved); not limited by P-gp/BCRP in mouse (PMID 39893010).",
               potency_evidence="TRANSFER: 0.026 /day central (range 0.005-0.09) from human label exposure; the 2-day assay "
                                "duration is ASSUMED. Brain access 0 (no figure found).",
               note="Not a pump substrate."),
         Agent("bortezomib (proteasome inhibitor)", Axis.BCR_SIGNAL, Layer.NFKB, 0.048, 0.0 if not sys_ else 1.0, 1.0,
-              True, division_gated=True, efflux_substrate=True,
+              True, division_gated=False, efflux_substrate=True,  # M.136, MEASURED in CLL (PMID 14555532)
               evidence="IN VITRO canine CLBL-1 IC50 15.1 nM at 48 h (thesis, PMID 38237918); NF-kB abolished (PMID "
                        "23337362); dog blood proteasome inhibition 66-90% at 1 h, n=2 (PMID 23579193).",
               potency_evidence="TRANSFER: 0.048 /day central (range 0.026-0.13) from human label exposure; below the bar "
@@ -376,6 +376,9 @@ def reassessed_agents(compartment: str, immunophenotype: str) -> tuple:
         "cytarabine ocfosfate, oral continuous", Axis.CYTOTOXIC, Layer.RECEPTOR,
         min(ara["kill_per_day"], _ARAC_CEIL), 1.0, 1.0, True,
         division_gated=True, efflux_substrate=False, vulnerable_to=frozenset({"nucleoside_activation"}),
+        # M.136: THIS GATE IS CORRECT AND NOW CARRIES ITS REASON. Cytarabine is an S-phase-specific
+        # antimetabolite -- it is phosphorylated to ara-CTP and incorporated into DNA during replication,
+        # so a cell that is not replicating its DNA does not incorporate it. Mechanistic, not an absence.
         evidence="DOG: oral cytarabine ocfosfate serum Cmax 1.88-2.98 uM, half-life 23-29 h, CSF:serum 0.54-1.2, measured CSF troughs "
                  "0.04-0.27 uM after 7 daily doses (PMID 37670479, 4 healthy dogs); "
                  "IV cytarabine CSF 8.3 uM at CSF:plasma 0.62 (PMID 1742843).",
@@ -415,14 +418,14 @@ def inhibitor_agents(compartment: str, immunophenotype: str) -> tuple:
     if immunophenotype == "T":
         out += [
             Agent("romidepsin (HDAC inhibitor, human-licensed for PTCL)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.23,
-                  1.0 if sys_ else 0.02, 1.0, True, division_gated=True, efflux_substrate=True,
+                  1.0 if sys_ else 0.02, 1.0, True, division_gated=False, efflux_substrate=True,  # M.136
                   evidence="HUMAN PTCL: ORR 25%, CR/CRu 15%, 89% of CR/CRu progression-free at 13.4 months (PMID 22271479, n=130). Dog: not studied.",
                   potency_evidence="TRANSFER: 0.23 /day (range 0.14-0.31) = label exposure (28-day mean 12.8 nM total, fu 0.07) against human "
                                    "T-cell line MOLT-4 GI50 2.06 nM at 72 h (PMID 26331334); brain access 0.02 (rhesus CSF:plasma AUC, PMID 15042312). "
                                    "P-gp substrate by label.",
                   note="Human-licensed; usable off-label in dogs."),
             Agent("belinostat (HDAC inhibitor, human-licensed for PTCL)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.47,
-                  1.0 if sys_ else 0.0, 1.0, True, division_gated=True, efflux_substrate=True,
+                  1.0 if sys_ else 0.0, 1.0, True, division_gated=False, efflux_substrate=True,  # M.136
                   evidence="HUMAN PTCL: ORR 25.8%, CR 10.8%, median duration of response 13.6 months, longest >=36 months (PMID 26101246, n=129).",
                   potency_evidence="TRANSFER: 0.47 /day (range 0.17-0.60) from a label clearance 74.4 L/h and an assumed 1.8 m2 body surface "
                                    "(ASSUMED for the AUC), fu 0.05, against Jurkat IC50 70 nM at 48 h (PMID 29533873). P-gp substrate; brain access not found (0)."),
