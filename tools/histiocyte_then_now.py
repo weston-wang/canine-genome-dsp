@@ -295,6 +295,45 @@ def three_closures_side_by_side() -> str:
   October's. The window is.</p></div>"""
 
 
+def where_it_stands() -> str:
+    """The current answer, ahead of every account of how it got here."""
+    from canine_dsp.core import no_share_of_dogs as nsd
+    from canine_dsp.core import the_anaesthetic_count as anc
+
+    m = nsd.mortality_by_presentation()
+    fields = anc.every_field_in_the_count()
+    sp = anc.THE_SPINE_SAVING
+    return f"""<div class="verdict now"><h2>Where this stands</h2>
+  <p><b>The treatment.</b> Take the mass out, for any dog that has one, and not for a dog whose
+  disease is only in the fluid. Then radiation, in ten daily sessions: the bed the mass came out of,
+  the whole brain, the spine, and the eye where the eye is involved. Then the tablets and the two
+  other drugs by mouth and by vein. No ultrasound sessions: they were removed once it was clear they
+  were buying nothing.</p>
+  <p><b>What the treatment itself costs.</b> A dog whose disease showed up in the brain comes through
+  it {m['brain']['survives_the_treatment']:.0%} of the time; one whose disease showed up in the lung,
+  {m['lung']['survives_the_treatment']:.0%}. That is not a guess about which dog you have &mdash;
+  where the disease appears is something you can see, so each gets its own figure. The single biggest
+  part of that cost is the anaesthetics, one per radiation session, and that count was solved rather
+  than assumed.</p>
+  <p><b>What closes.</b> Five sites close with medicine that exists today: the brain itself, the
+  spine, the joints, the bone and the eye. Three close on the forward track &mdash; the soft organs,
+  the fluid inside the skull and the marrow &mdash; all three by starving the tumour of a building
+  block it cannot make, with a targeted cell therapy added for the marrow.</p>
+  <p><b>What it all turns on.</b> One number: how fast that starvation kills these cells once the
+  block is gone. Nothing in this disease measures it yet, so it is carried as a range and every
+  forward answer moves with it.</p>
+  <p><b>The cheapest thing anyone could do next.</b> Publish one radiation plan for a dog treated over
+  the brain and the spine together, saying whether the two were treated in the same session. No trial,
+  no outcome, no group of dogs. It is worth {(sp['death_at_a_year'][0] - sp['death_at_a_year'][1]) * 100:.1f}
+  points of survival at a year on this programme, because the anaesthetics would fall from
+  {sp['episodes'][0]} to {sp['episodes'][1]}. Until someone does, the higher count is the one charged.</p>
+  <p>The eye's own sessions, by contrast, cost nothing extra:
+  {fields['episodes_if_the_eye_nests_in_the_bed_sessions']} sessions either way, because the eye and
+  the bed both want ten, so one plan can cover both at full dose.</p>
+  </div>
+"""
+
+
 def the_antibody_section() -> str:
     """The one real drug-own ceiling on the forward half, and what answers it."""
     r = met.the_forward_half_after_the_antibody_question(n=20_000)
@@ -401,7 +440,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + where_it_stands() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
