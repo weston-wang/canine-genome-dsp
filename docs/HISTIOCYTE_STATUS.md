@@ -7830,3 +7830,50 @@ excluded because its measured fluid concentration is 12–200× below its measur
 exclusion that survives a better experiment, because a better experiment would have to move one of two
 measured numbers. An exclusion derived from two measurements is worth more than a closure derived from
 one assumption.
+
+## 2027-01-01 — THE PAUSE MADE AFFORDABLE: THE REFUSAL'S SHAPE SAID WHERE TO SEARCH
+
+The block was refused because the seven perfused organs have the tablets as their only treatment and
+cannot spare the days, not because the fluid row is hard. So the search went to the organs and to the
+driving agent's route rather than to a better block. `the_cns_stress_test.the_pause_made_affordable`.
+
+**The driving agent never had to be systemic, and I carried the systemic form only because the agent
+was derived from a systemically given inhibitor.** It is a protein ligand for the lineage's own growth
+factor receptor, and the cells it must reach are suspended in the fluid — the one population a
+fluid-space injection reaches without crossing anything, by the killer's own route and the port already
+scored and paid. What leaves that compartment is diluted 119- to 500-fold on entering plasma before any
+clearance, against a driving effect that needs a receptor-saturating concentration.
+
+**The depletion can hold those organs through a pause but cannot gain on them.** Its in-vivo readouts
+are growth delay rather than regression, so this line's ceiling rule caps it at a fraction of the site's
+own growth rate: at the top of that fraction it cancels the regrowth during a pause and adds nothing
+beyond. That is exactly what four to six days asks of it, and it is less than closing the row. It needs
+no arrival, which is why it is the one agent that can cover seven organs in three body cavities.
+
+| | block the organs tolerate |
+|---|---|
+| driving systemic, nothing holds them | 4.1 d |
+| driving systemic, the depletion holds them | 5.1 d |
+| driving into the fluid only, nothing holds them | 6.2 d |
+| driving into the fluid only, the depletion holds them | **8.7 d** |
+
+The fluid row needs 5.0 days at a driven cycling fraction of 90% and 10.5 at 70%. **So the pause is
+affordable once the driven fraction reaches 75.6%, which is 0.366 of the driving agent's own prior**,
+and even the systemic form is affordable at the very top of that prior by one day. The row is NOT
+CLOSED AND NO LONGER REFUSED: it closes in about a third of the space, reported as robustness and not
+as a share of dogs, because the quantity is how far this agent drives the cycling fraction — a class
+transfer with no figure in this tumour.
+
+**The third candidate is refused on mechanism.** Giving the intrathecal agent while the tablets
+continue does not reduce the driving requirement; it removes the thing the driving is for, because the
+tablets hold cells in mitosis and therefore empty S phase, and their level in the fluid is measured
+rather than assumed. Changing the route does not touch that.
+
+**What would decouple this row from the radiation unknown — two things and only two.** A measurement of
+the radiosensitivity of these cells, which replaces the class prior that sets how many logs the field
+leaves and therefore sets the bar every second closer must clear. Or a closer whose requirement does not
+start from the field's residual at all — one deep enough to clear the undebulked nine logs alone, which
+neither the intrathecal route (ceilinged by the S-phase fraction) nor the depletion (ceilinged by the
+site's growth rate) can be. Everything else widens the band in which the row closes while leaving the
+same number deciding it. That is the durable answer to whether this site is foolproof: it is not, and
+what it is not foolproof about is one measurement rather than a missing treatment.

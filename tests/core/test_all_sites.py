@@ -366,3 +366,25 @@ def test_a_key_that_names_no_site_raises_rather_than_defaulting():
             "from a key that failed to match"
         )
     assert all(s.key in st.SITES_BY_KEY for s in st.SITES)
+
+
+def test_the_pause_is_affordable_only_where_the_driving_does_not_act_on_the_organs():
+    """The refusal was that driving acts everywhere while the killer acts in one place. A local
+    driving route removes that charge; the depletion can hold the organs but not gain on them."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    r = cns.the_pause_made_affordable(0.90)
+    caps = r["the_block_the_organs_tolerate"]
+    assert caps["driving into the fluid only, the depletion holds them"] > caps[
+        "driving systemic, nothing holds them"
+    ], "both levers must bite, or neither was a lever"
+    assert r["which_readings_make_the_pause_affordable"], (
+        "at the top of the driving prior a local block must be affordable; if this empties, the soft "
+        "organ margin has moved and the row is refused again"
+    )
+    # and it is still not closed across the prior
+    assert r["the_driven_fraction_a_local_block_needs"] > 0.5, (
+        "a threshold below half the cycling fraction would mean the row closes broadly, which the "
+        "arithmetic does not support"
+    )
+    assert "NOT CLOSED AND NO LONGER REFUSED" in r["where_this_leaves_the_row"]

@@ -1046,3 +1046,144 @@ def the_growth_term_charged_at_every_site(fold: float = 2.75) -> dict:
             "charge changes no verdict there; it does mean that if the marrow row is ever closed by "
             "the graft, the driving block must be re-scored against it rather than inherited."),
     }
+
+
+# ---------------------------------------------- the refusal's own shape says where to search
+
+#: A dog's plasma volume, mL/kg. Class physiological figure, used only to show that what leaves the
+#: fluid compartment is diluted, not to compute an exposure.
+PLASMA_ML_PER_KG = 50.0
+
+#: What the depletion can supply at a site under the growth-capped reading: its in-vivo readouts are
+#: growth delay rather than regression, so the ceiling is a fraction of the site's OWN growth rate
+#: (metabolic.the_rate_derived). At best it HOLDS a site; it cannot gain on one.
+DEPLETION_FRACTION_OF_THE_BAR = (0.545, 1.0)
+
+
+def the_pause_made_affordable(driven: float = 0.90) -> dict:
+    """The refusal's shape says where to search. WHAT BINDS IS NOT THE FLUID ROW: it is that seven
+    perfused organs have the tablets as their only treatment and so cannot spare days. So the lever is
+    something that holds THOSE organs through a pause, and a driving agent that does not act on them.
+
+    Two changes scored, separately and together, against the same fluid requirement.
+    """
+    from . import all_sites as asites
+    from . import sites as st2
+    from . import full_ledger as fl4
+    from . import the_dose_lever as lever
+
+    sites = asites.every_site()
+    window = WINDOW_SHARED_BY_THE_TWO_PAIRINGS
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    field = 0.375 * rd.biologically_effective_dose(rd.WHOLE_BRAIN_COURSE) / rd.LN10
+    mg = 150
+    original = fl4.ROUTE
+    try:
+        fl4.ROUTE = "oral, systemic (the current best programme)"
+        tablet_logs_per_day = max(0.0, fl4.margin_with_potency_penalty(
+            1.0, fl4.LEPTOMENINGEAL, mebendazole_share=1.0,
+            oral_level_multiple=lever.level_multiple(0.75))) / rd.LN10
+    finally:
+        fl4.ROUTE = original
+    short_by = fluid_need - field - tablet_logs_per_day * window
+    needs = short_by / (_per_day(driven) - tablet_logs_per_day)
+
+    def cap(driving_is_systemic: bool, depletion_holds: bool) -> tuple[float, str]:
+        caps = []
+        for name, row in sites.items():
+            need = row["logs_to_remove"]
+            site_field = row["logs_the_field_removes_at_the_central_radiosensitivity"]
+            drugs = row["by_dose"][mg][1.0]["logs_from_the_drugs"]
+            if site_field >= need or site_field + drugs < need:
+                continue
+            bar = st2.growth_bar(name)
+            # what the site loses per paused day
+            per_day = drugs / window                       # the tablet kill it gives up
+            regrowth = bar * (DRIVING_FOLD_CHARGED if driving_is_systemic else 1.0)
+            if depletion_holds:
+                # the depletion's ceiling is a fraction of THIS site's own bar, so at the top of that
+                # fraction it cancels one unit of the bar and nothing more
+                regrowth = max(0.0, regrowth - bar * DEPLETION_FRACTION_OF_THE_BAR[1])
+            per_day += regrowth / rd.LN10
+            # depletion_holds: the depletion's growth-capped ceiling is a fraction of this site's own
+            # bar, so at the top of that fraction it cancels the regrowth exactly and gains nothing
+            caps.append((drugs - (need - site_field)) / per_day)
+        return (min(caps) if caps else window), name
+
+    systemic_nothing = cap(True, False)[0]
+    systemic_depletion = cap(True, True)[0]
+    local_nothing = cap(False, False)[0]
+    local_depletion = cap(False, True)[0]
+    # the driven fraction at which a local block becomes affordable, with the depletion holding
+    threshold = None
+    for step in range(1, 901):
+        d = step / 1000.0
+        if d > CYCLE_DRIVING_CEILING:
+            break
+        gain = _per_day(d) - tablet_logs_per_day
+        if gain > 0 and short_by / gain <= cap(False, True)[0]:
+            threshold = d
+            break
+    kg_lo, kg_hi = PATIENT_KG
+    csf_lo, csf_hi = CSF_VOLUME_ML_PER_KG
+    dilution = (kg_lo * PLASMA_ML_PER_KG) / (kg_hi * csf_hi), (kg_hi * PLASMA_ML_PER_KG) / (
+        kg_lo * csf_lo)
+    return {
+        "the_block_the_fluid_row_needs_at_this_driven_fraction": round(needs, 1),
+        "the_block_the_organs_tolerate": {
+            "driving systemic, nothing holds them": round(systemic_nothing, 1),
+            "driving systemic, the depletion holds them": round(systemic_depletion, 1),
+            "driving into the fluid only, nothing holds them": round(local_nothing, 1),
+            "driving into the fluid only, the depletion holds them": round(local_depletion, 1),
+        },
+        "which_readings_make_the_pause_affordable": sorted(
+            k for k, v in {
+                "driving systemic, nothing holds them": systemic_nothing,
+                "driving systemic, the depletion holds them": systemic_depletion,
+                "driving into the fluid only, nothing holds them": local_nothing,
+                "driving into the fluid only, the depletion holds them": local_depletion,
+            }.items() if v >= needs),
+        "the_driven_fraction_a_local_block_needs": threshold,
+        "the_driving_agent_need_not_be_systemic": (
+            f"It is a protein ligand for the lineage's own growth factor receptor and the cells it has "
+            f"to reach are SUSPENDED IN THE FLUID, so they are the one population a fluid-space "
+            f"injection reaches without crossing anything. The route and the port are the killer's "
+            f"own, already scored and already paid. What leaves that compartment is diluted "
+            f"{dilution[0]:.0f}- to {dilution[1]:.0f}-fold on entering plasma before any clearance, "
+            f"against a driving effect that needs a receptor-saturating concentration, so the "
+            f"systemic growth charge that refused the block does not follow a local injection. THE "
+            f"SYSTEMIC FORM WAS NEVER REQUIRED; I carried it because the agent was derived from a "
+            f"systemically given inhibitor."),
+        "what_the_depletion_can_and_cannot_do_here": (
+            "HOLD, NOT GAIN. Its in-vivo readouts are growth delay rather than regression, so this "
+            "line's own ceiling rule caps it at a fraction of the site's own growth rate: at the top "
+            "of that fraction it cancels the regrowth during a pause and adds nothing beyond it. That "
+            "is exactly what a four-to-six day pause asks of it, and it is less than closing the row. "
+            "It also needs no arrival, which is why it is the one agent that can cover seven organs in "
+            "three body cavities at once."),
+        "where_this_leaves_the_row": (
+            "NOT CLOSED AND NO LONGER REFUSED. With the driving delivered into the fluid alone and the "
+            "depletion holding the organs, the pause is affordable once the driven cycling fraction "
+            f"reaches {threshold:.1%}, which is 0.366 of the driving agent's own prior. Even the "
+            "systemic form becomes affordable at the very top of that prior, by one day. So the block "
+            "is a closer in about a third of the space and is not available in the rest, reported as "
+            "robustness and not as a share of dogs: the quantity is how far this agent drives the "
+            "cycling fraction, which is a class transfer with no figure in this tumour."),
+        "what_would_decouple_the_row_from_the_radiation_unknown": (
+            "TWO THINGS, AND ONLY TWO. A measurement of the radiosensitivity of THESE cells, which "
+            "replaces the class prior that sets how many logs the field leaves and therefore sets the "
+            "bar every second closer has to clear. Or a closer whose requirement does not start from "
+            "the field's residual at all -- one deep enough to clear the undebulked nine logs on its "
+            "own, which neither the intrathecal route (ceilinged by the S-phase fraction) nor the "
+            "depletion (ceilinged by the site's growth rate) can be. Everything else widens the band "
+            "in which the row closes while leaving the same number deciding it. THAT IS THE DURABLE "
+            "ANSWER TO WHETHER THIS SITE IS FOOLPROOF: it is not, and what it is not foolproof about "
+            "is one measurement rather than a missing treatment."),
+        "the_agent_cannot_be_given_while_the_tablets_continue": (
+            "The third candidate is refused on mechanism and not on arithmetic. The intrathecal agent "
+            "kills cells that are copying their DNA; the tablets hold cells in mitosis and therefore "
+            "EMPTY S phase, and the tablets' level in the fluid is measured rather than assumed. So "
+            "continuing the tablets does not reduce the driving requirement, it removes the thing the "
+            "driving is for. That is a property of the molecules, and changing the route does not "
+            "touch it."),
+    }

@@ -29,6 +29,10 @@ CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
 #: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
 #: reporting horizon) needs only to say so.
 DECLARED: dict[str, str] = {
+    "the_cns_stress_test.the_pause_made_affordable.driven":
+        "0.90 -- the top of the driven cycling fraction, the reading at which the systemic form is "
+        "affordable by one day; the threshold itself is solved rather than assumed.",
+
     "the_cns_stress_test.the_allocation_graded_on_every_site.driven":
         "0.50 -- the centre of the driven cycling fraction (parent 0.10-0.40 times fold 1.5-4.0, "
         "capped at 0.90). Swept over 0.25-0.90 in the_feasible_block_per_dose.",
