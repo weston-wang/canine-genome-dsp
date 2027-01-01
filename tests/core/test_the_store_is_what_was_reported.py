@@ -1203,3 +1203,71 @@ def test_a_gated_flag_that_nobody_ever_set_is_reported_as_undecided_not_as_conse
         "*** THE SHARPEST FINDING, AND IT IS ABOUT PROVENANCE ***"]
     assert len(p["flagged_true_that_simply_inherited_it"]) > len(p["flagged_true_that_say_why"])
     assert "A DEFAULT IS NOT A JUDGEMENT" in p["THE_RULE"]
+
+
+def test_clear_then_hold_is_recorded_as_never_refuted_and_not_as_rejected():
+    """Wes's recollection was right and the record must keep the distinction: the design left by being
+    orphaned and by a sentence, NOT by a computation. A guard asserting it 'fails' would encode the
+    very widening this function found."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic()
+    assert r["WAS_IT_DISCARDED"].startswith("NO")
+    assert "NEVER REFUTED" in r["WAS_IT_DISCARDED"]
+    assert "EXCLUDED BY A SENTENCE" in (
+        r["*** HOW_IT_LEFT_SECOND_WAY, A PROHIBITION WIDENED FROM WES'S OWN WORDS ***"])
+
+
+def test_the_design_it_names_is_still_on_the_branch_and_still_outside_the_computation_path():
+    """The orphan claim is checkable. If a later session wires maintenance_durability into core this
+    test must be updated deliberately, not pass by accident."""
+    import ast
+    import pathlib
+
+    root = pathlib.Path(__file__).resolve().parents[2] / "src" / "canine_dsp"
+    assert (root / "maintenance_durability.py").exists(), "the design must still be on the branch"
+    core = root / "core"
+    # A MENTION IS EXACTLY WHAT AN ORPHAN HAS: three core modules name it in prose. Only a real
+    # import puts a module in the computation path, so the check walks the parse tree.
+    importers = []
+    for path in core.glob("*.py"):
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and any(
+                    a.name == "maintenance_durability" for a in node.names):
+                importers.append(path.name)
+            elif isinstance(node, ast.Import) and any(
+                    "maintenance_durability" in a.name for a in node.names):
+                importers.append(path.name)
+    assert importers == [], f"no core module imported it when this was written; now {importers}"
+
+
+def test_the_suppression_requirement_is_logarithmic_in_the_residual_not_linear():
+    """THE reason clear-then-hold is worth re-scoring here: its requirement moves with ln(N), so the
+    quantity three rows rest on enters logarithmically. Assert the SHAPE, not the days."""
+    import math
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic()
+    a = r["*** THE ARITHMETIC: THE REQUIREMENT TAKES THE LOGARITHM OF THE RESIDUAL ***"]
+    g = a["growth_to_beat_per_day"]
+    for multiple in (1.5, 2.0, 3.0, 5.0):
+        row = a["table"][f"margin {multiple:.1f}x the growth rate"]
+        m = g * multiple - g
+        assert row["days_to_clear_the_fields_worst_case_residual"] == round(
+            math.log(10 ** thm.RESIDUAL_AT_THE_UNFAVOURABLE_END_LOGS) / m)
+    # A burden 2.9 logs larger costs a factor of ln(N) only, never a factor of N.
+    whole = a["table"]["margin 2.0x the growth rate"]["days_to_clear_the_whole_burden"]
+    part = a["table"]["margin 2.0x the growth rate"]["days_to_clear_the_fields_worst_case_residual"]
+    assert whole / part < 2.0, "a 735-fold larger burden must cost under 2x the days"
+
+
+def test_the_rescoring_is_not_allowed_to_move_a_count():
+    """It supplies no agent. The vaccine refusal of the same day stands, and this guard fails if the
+    finding is ever written up as progress in the medicine."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic()
+    assert "SUPPLIES NO AGENT AND MOVES NO COUNT" in r["WHAT_THIS_DOES_NOT_DO"]
+    assert "DID NOT PRIME" in r["WHAT_THIS_DOES_NOT_DO"]

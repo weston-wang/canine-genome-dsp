@@ -88,6 +88,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded": "RESISTANCE_FOLD",
     "the_verdicts_as_theorems.which_of_the_bars_three_routes_each_closure_takes": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided": "ARREST_FRACTION",
+    "the_verdicts_as_theorems.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.is_there_a_measured_hypoxic_fraction_for_this_tumour": "RADIOSENSITIVITY",
     "the_verdicts_as_theorems.the_replicating_candidates_refused_and_why": "RESIDUAL_BURDEN",
     "current_position._the_two_axes_missed_entirely": "RESIDUAL_BURDEN",

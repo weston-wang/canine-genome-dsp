@@ -9651,3 +9651,68 @@ to keep killing after treatment stops it deletes the agent from the only rooms w
 counts.
 
 Languages searched: English and Japanese; Chinese and Korean returned nothing on this axis.
+
+## WAS CLEAR-THEN-HOLD DISCARDED (2027-01-01)
+
+Wes: "I'm pretty sure an original strategy in these repos were clear the cells, then hold it with
+something like vaccine. Is that discarded altogether". **His recollection is right, the design is in
+the history, and it was never refuted.** Computed in
+`the_verdicts_as_theorems.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic`, read
+by `current_position.live_claims`.
+
+**Where it is.** `src/canine_dsp/maintenance_durability.py`, commits `b6d9c80` through `46e2517`. It is
+a branching-process suppression model: a residual founding cell divides at net growth g and is killed
+at k_eff, and where the margin m = k_eff − g is positive the process is subcritical, so the lineage
+goes extinct with probability one and — the module's own words — **the horizon length and the
+unmeasured emergence rate drop out.** That is not a hold. It is the bar's own second and third routes.
+
+**It left two ways at once.** First, structurally: the file sits in `src/canine_dsp/` and not in
+`core/`, and no core module *imports* it — three name it in prose, which is exactly what an orphan has.
+**This is the same defect that hid radiation**, the only closer three rows have, found the same way. A
+second instance of one defect class is a property of the repository, not an accident.
+
+Second, and this is what Wes is asking about: when the axis was re-enumerated inside core,
+`maintenance_and_asserted_rates` opens by setting suppression aside in one clause — *"The case worth
+testing is not suppression, since a hold earns nothing under Wes's definition"* — and then scores only
+the weaker thing, maintenance that keeps killing at a low rate. **So the suppression route was never
+scored in core at all; it was excluded by a sentence.** Wes's words were that *holding* earns nothing,
+which is true of a treatment that out-paces a tumour while being given and removes no failure mode.
+They are not a bar on a clearing course followed by a mechanism that stops a residual regrowing, which
+the bar admits in its own text. A prohibition was widened from the first into the second, and this
+line's rule is that an option excluded by a bar must name the words that bar it.
+
+**And neither computed refusal reaches a consolidation.** The budget refuses *a year of daily dosing*,
+and its own refusal text says a per-course figure **over-charges a short course** exactly as it
+under-charges a long one — the duration defect found earlier the same day. A consolidation is the short
+course: what persists is not being given. The readout refusal is narrower too — an anti-angiogenic or
+immunological mechanism read off a hazard ratio witnesses no cell lost, but a suppression claim needs a
+rate that beats growth, **not a depth**. A different evidential demand, not the same one failed twice.
+
+### The arithmetic, and it is the strongest result this row has had
+
+The residual falls below one cell iff **m · T ≥ ln(N)** — so the requirement takes the **logarithm** of
+the residual where the clearing requirement takes the residual itself. Growth to beat: 0.055/day.
+
+| margin over growth | days to clear the whole burden | days to clear the field's worst-case residual |
+| --- | --- | --- |
+| 1.5× | 568 | 324 |
+| 2× | 284 | 162 |
+| 3× | 142 | 81 |
+| 5× | 71 | 41 |
+
+Against the clearing route, which needs 6.787 logs inside a twelve-day field. A burden 735 times
+larger costs under twice the days.
+
+**The consequence that matters most here:** across the whole failure region of the radiosensitivity —
+the bottom 44% of the admissible interval, the one quantity brain tissue, the spine and the clear-fluid
+row all share — the residual runs from 0 to 3.87 logs, so the days required run from 0 to 324 at a
+1.5-fold margin. **A partner whose requirement moves logarithmically with the quantity those three rows
+rest on is the independence this site has been short of**, and it is a property of the arithmetic
+rather than of any agent.
+
+**What this does not do.** It supplies no agent and moves no count. The vaccine verdict of the same day
+stands — the lysate-primed dendritic-cell vaccine did not prime in this tumour — and a suppression
+route still needs a rate beating growth **evidenced** rather than assumed, which nothing in hand has.
+What changes is which requirement a candidate is measured against: 0.055 logs a day sustained rather
+than 6.787 logs delivered. That is the requirement the RNA-particle candidate should be taken to, a
+single infusion being the shape the clearing form cannot hold. Forward track.

@@ -3546,3 +3546,142 @@ def the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_dec
         "consumer_of_the_flag": "dormancy.DormancyModel.kill_from",
         "model_checked": dormancy.CYCLING_FRACTION_DEFAULT,
     }
+
+
+#: The residual the field leaves at the UNFAVOURABLE end of the admissible radiosensitivity, in logs.
+#: Above the row's threshold the field closes outright, so this is the top of the failure region and
+#: the only place a suppressing partner is needed at all.
+RESIDUAL_AT_THE_UNFAVOURABLE_END_LOGS = 3.87
+
+
+def was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic() -> dict:
+    """WES: "I'm pretty sure an original strategy in these repos were clear the cells, then hold it
+    with something like vaccine. Is that discarded altogether". HIS RECOLLECTION IS RIGHT, THE DESIGN
+    IS IN THE HISTORY, IT WAS NEVER REFUTED, AND IT WENT TWO WAYS AT ONCE -- ONE STRUCTURAL AND ONE
+    THAT IS A PROHIBITION WIDENED FROM HIS OWN WORDS.
+
+    WHERE IT IS. `src/canine_dsp/maintenance_durability.py`, commits b6d9c80 through 46e2517. It is a
+    BRANCHING-PROCESS SUPPRESSION MODEL and its form is exactly the bar's second and third routes: a
+    residual founding cell divides at net growth g and is killed at k_eff, and where the margin
+    m = k_eff - g is positive the process is SUBCRITICAL, so the lineage goes extinct with probability
+    one and -- the module's own words -- THE HORIZON LENGTH AND THE UNMEASURED EMERGENCE RATE DROP OUT.
+    That is not a hold. It is a computed closure of the kind this project's bar explicitly admits.
+
+    HOW IT LEFT, FIRST WAY: IT WAS ORPHANED, NOT REFUTED. The file lives in `src/canine_dsp/` and not
+    in `core/`, and nothing in the current computation path imports it -- only `emergence.py`, itself
+    outside core, still reads it. THIS IS THE SAME DEFECT THAT HID RADIATION, the only closer three rows
+    have, and it was found the same way: the original work was outside the directory the audit walks.
+    A SECOND INSTANCE OF ONE DEFECT CLASS IS A PROPERTY OF THE REPOSITORY, NOT AN ACCIDENT.
+
+    HOW IT LEFT, SECOND WAY, AND THIS IS THE ONE WES IS ASKING ABOUT. When the axis was re-enumerated
+    inside core, `maintenance_and_asserted_rates` opens by setting suppression aside in one clause:
+    "The case worth testing is NOT SUPPRESSION, SINCE A HOLD EARNS NOTHING UNDER WES'S DEFINITION." IT
+    THEN SCORES ONLY THE WEAKER THING -- maintenance that keeps killing at a low rate to lengthen the
+    window -- and refuses that on the readout rule and the budget. SO THE SUPPRESSION ROUTE WAS NEVER
+    SCORED IN CORE AT ALL; IT WAS EXCLUDED BY A SENTENCE. Wes's words were that HOLDING EARNS NOTHING,
+    which is true of a treatment that out-paces a tumour while being given and removes no failure mode.
+    THEY ARE NOT A BAR ON A CLEARING COURSE FOLLOWED BY A MECHANISM THAT STOPS A RESIDUAL REGROWING,
+    which the bar admits in its own text. A prohibition was widened from one to the other, and this
+    line's own rule is that an option excluded by a bar must name the words that bar it.
+
+    AND THE TWO REFUSALS THAT DID GET COMPUTED DO NOT REACH A CONSOLIDATION, which is why re-scoring is
+    owed rather than optional. The budget refuses a YEAR OF DAILY DOSING, and its refusal says in so
+    many words that a per-course figure OVER-CHARGES A SHORT COURSE exactly as it under-charges a long
+    one -- the duration defect found an hour ago, already written there. A CONSOLIDATION IS THE SHORT
+    COURSE, NOT THE LONG ONE: what persists is not being given, so the refusal that killed metronomic
+    dosing does not touch clear-then-hold. The readout refusal is narrower too: an anti-angiogenic or
+    immunological mechanism read off a hazard ratio witnesses no cell lost, but a SUPPRESSION claim
+    needs only a rate that beats growth, not a depth, so it is a different evidential demand.
+
+    *** THE ARITHMETIC, AND IT IS THE STRONGEST RESULT THIS ROW HAS HAD: THE SUPPRESSION REQUIREMENT
+    TAKES THE LOGARITHM OF THE RESIDUAL WHERE THE CLEARING REQUIREMENT TAKES THE RESIDUAL ITSELF. ***
+    With persistence T and margin m the residual falls below one cell iff m*T >= ln(N). At a margin of
+    HALF the growth rate the field's worst-case residual is extinguished in 324 days; at one growth
+    rate, 162; at twice, 81. Against the clearing route, which needs 6.787 logs inside a twelve-day
+    field. AND THE CONSEQUENCE THAT MATTERS MOST HERE: across the WHOLE failure region of the
+    radiosensitivity -- the bottom 44% of the admissible interval, the one quantity brain tissue, the
+    spine and the clear-fluid row all share -- the residual runs from 0 to 3.87 logs, so the days
+    required run from 0 to 324 at a 1.5-fold margin. A PARTNER WHOSE REQUIREMENT MOVES LOGARITHMICALLY
+    WITH THE QUANTITY THOSE THREE ROWS REST ON IS THE INDEPENDENCE THIS SITE HAS BEEN SHORT OF, and it
+    is a property of the arithmetic rather than of any agent.
+
+    WHAT THIS DOES NOT DO, STATED BEFORE THE GAIN IS QUOTED ANYWHERE. It does not supply an agent. The
+    in-hand answer is unchanged and the vaccine verdict of this same day stands: the lysate-primed
+    dendritic-cell vaccine DID NOT PRIME in this tumour, and a suppression route still needs a rate
+    that beats growth EVIDENCED rather than assumed, which no agent in hand has. What the re-scoring
+    changes is WHICH REQUIREMENT A CANDIDATE IS MEASURED AGAINST -- 0.055 logs a day sustained rather
+    than 6.787 logs delivered -- and that is the requirement the RNA-particle candidate should be taken
+    to, since a single infusion is the shape the clearing form cannot hold. FORWARD TRACK, NOT A COUNT.
+    """
+    import math
+
+    from . import radiation_depth as radiation
+
+    g = radiation.the_other_two_ways_to_meet_the_bar()[
+        "b_keeps_killing_after_dosing"]["what_it_must_do_alone_per_day"]
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    table = {}
+    for multiple in (1.5, 2.0, 3.0, 5.0):
+        m = g * multiple - g
+        table[f"margin {multiple:.1f}x the growth rate"] = {
+            "days_to_clear_the_whole_burden": round(math.log(10 ** need) / m),
+            "days_to_clear_the_fields_worst_case_residual":
+                round(math.log(10 ** RESIDUAL_AT_THE_UNFAVOURABLE_END_LOGS) / m),
+        }
+    return {
+        "WAS_IT_DISCARDED": (
+            "NO -- IT WAS NEVER REFUTED. The design is in the history and it went two ways at once: "
+            "ORPHANED OUTSIDE core/, and then SET ASIDE IN CORE BY A SENTENCE rather than by a "
+            "computation."),
+        "where_it_is": (
+            "src/canine_dsp/maintenance_durability.py, commits b6d9c80 through 46e2517. A "
+            "BRANCHING-PROCESS SUPPRESSION MODEL: where m = k_eff - g > 0 the process is subcritical, "
+            "the founding cell's lineage goes extinct with probability one, and the horizon length and "
+            "the unmeasured emergence rate DROP OUT. That is the bar's second and third routes, not a "
+            "hold."),
+        "HOW_IT_LEFT_FIRST_WAY_STRUCTURAL": (
+            "ORPHANED, NOT REFUTED. It sits outside core/ and nothing in the computation path imports "
+            "it. THE SAME DEFECT THAT HID RADIATION, the only closer three rows have. A SECOND INSTANCE "
+            "OF ONE DEFECT CLASS IS A PROPERTY OF THE REPOSITORY, NOT AN ACCIDENT."),
+        "*** HOW_IT_LEFT_SECOND_WAY, A PROHIBITION WIDENED FROM WES'S OWN WORDS ***": (
+            "maintenance_and_asserted_rates opens: 'The case worth testing is NOT SUPPRESSION, SINCE A "
+            "HOLD EARNS NOTHING UNDER WES'S DEFINITION', then scores only low-rate killing. SO "
+            "SUPPRESSION WAS NEVER SCORED IN CORE; IT WAS EXCLUDED BY A SENTENCE. His words were that "
+            "HOLDING earns nothing -- true of a treatment that out-paces a tumour while being given. "
+            "THEY ARE NOT A BAR ON A CLEARING COURSE FOLLOWED BY A MECHANISM THAT STOPS A RESIDUAL "
+            "REGROWING, which the bar admits in its own text. An option excluded by a bar must name the "
+            "words that bar it, and these words do not bar it."),
+        "WHY_THE_TWO_COMPUTED_REFUSALS_DO_NOT_REACH_A_CONSOLIDATION": {
+            "the budget": (
+                "It refuses A YEAR OF DAILY DOSING, and its own refusal says a per-course figure "
+                "OVER-CHARGES A SHORT COURSE exactly as it under-charges a long one. A CONSOLIDATION "
+                "IS THE SHORT COURSE: what persists is not being given."),
+            "the readout rule": (
+                "An anti-angiogenic or immunological mechanism read off a hazard ratio witnesses no "
+                "cell lost. A SUPPRESSION claim needs a rate that beats growth, NOT A DEPTH -- a "
+                "different evidential demand, not the same one failed twice."),
+        },
+        "*** THE ARITHMETIC: THE REQUIREMENT TAKES THE LOGARITHM OF THE RESIDUAL ***": {
+            "the_closed_form": "the residual falls below one cell iff m * T >= ln(N)",
+            "growth_to_beat_per_day": g,
+            "table": table,
+            "against_the_clearing_route": f"{round(need, 3)} logs inside a twelve-day field",
+            "THE_CONSEQUENCE_THAT_MATTERS_MOST_HERE": (
+                "Across the WHOLE failure region of the radiosensitivity -- the bottom 44% of the "
+                "admissible interval, the one quantity brain tissue, the spine and the clear-fluid row "
+                "all share -- the residual runs from 0 to "
+                f"{RESIDUAL_AT_THE_UNFAVOURABLE_END_LOGS} logs, so the days required run from 0 to "
+                f"{table['margin 1.5x the growth rate']['days_to_clear_the_fields_worst_case_residual']}"
+                " at a 1.5-fold margin. A PARTNER WHOSE REQUIREMENT MOVES LOGARITHMICALLY WITH THE "
+                "QUANTITY THOSE THREE ROWS REST ON IS THE INDEPENDENCE THIS SITE HAS BEEN SHORT OF, and "
+                "it is a property of the arithmetic rather than of any agent."),
+        },
+        "WHAT_THIS_DOES_NOT_DO": (
+            "IT SUPPLIES NO AGENT AND MOVES NO COUNT. The vaccine verdict of this same day stands -- "
+            "the lysate-primed dendritic-cell vaccine DID NOT PRIME in this tumour -- and a suppression "
+            "route still needs a rate beating growth EVIDENCED rather than assumed, which nothing in "
+            "hand has. What changes is WHICH REQUIREMENT A CANDIDATE IS MEASURED AGAINST: "
+            f"{g} logs a day sustained rather than {round(need, 3)} logs delivered. That is the "
+            "requirement the RNA-particle candidate should be taken to, a single infusion being the "
+            "shape the clearing form cannot hold. FORWARD TRACK."),
+    }

@@ -94,7 +94,19 @@ def _the_two_axes_missed_entirely() -> dict:
     vaxscore = thm.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded()
     routes = thm.which_of_the_bars_three_routes_each_closure_takes()
     flags = thm.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided()
+    cth = thm.was_clear_then_hold_discarded_and_does_it_survive_its_own_arithmetic()
     return {
+        "was_clear_then_hold_discarded": cth["WAS_IT_DISCARDED"],
+        "where_the_clear_then_hold_design_is": cth["where_it_is"],
+        "it_was_orphaned_outside_core_the_same_way_radiation_was":
+            cth["HOW_IT_LEFT_FIRST_WAY_STRUCTURAL"],
+        "and_then_excluded_by_a_sentence_rather_than_a_computation":
+            cth["*** HOW_IT_LEFT_SECOND_WAY, A PROHIBITION WIDENED FROM WES'S OWN WORDS ***"],
+        "why_the_budget_and_readout_refusals_do_not_reach_a_consolidation":
+            cth["WHY_THE_TWO_COMPUTED_REFUSALS_DO_NOT_REACH_A_CONSOLIDATION"],
+        "the_suppression_requirement_takes_the_logarithm_of_the_residual":
+            cth["*** THE ARITHMETIC: THE REQUIREMENT TAKES THE LOGARITHM OF THE RESIDUAL ***"],
+        "what_the_clear_then_hold_rescoring_does_not_do": cth["WHAT_THIS_DOES_NOT_DO"],
         "the_division_gated_flag_is_a_divisor_not_a_label":
             flags["THE_FLAG_IS_A_DIVISOR_NOT_A_LABEL"],
         "the_catalogue_and_the_theorem_layer_disagree_about_radiation":
