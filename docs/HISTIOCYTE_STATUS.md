@@ -6501,3 +6501,21 @@ dish effect was measured at: SHORT BY 27 TO 1,350 FOLD. The senolytic pairing th
 credited in the fluid from oral dosing at any tablet dose; that answer is available only by injecting
 into the fluid, and no product of this class is made for it. The prior being swept was generous by more
 than an order of magnitude at its low end.
+
+## 2027-01-01: the metabolic dependency re-scored against the three open rows
+
+`metabolic.the_three_open_rows_on_a_depletion`. The axis was built against a one-compartment brain
+model and had never been put to the seven-site table; it fell out of nothing, because the agent is
+deliberately outside the catalogue while its rate is swept. It is the right shape for exactly these
+three rows, because every blocker they carry is a delivery blocker (engulfing a particle, dosing the
+fluid by needle, a transferred cell reaching and binding) and a substrate depletion has none: the agent
+destroys the substrate in blood. Access kept at 0.80-1.00 for blood-filled and perfused sites, at the
+parenchymal 0.30-1.00 for the fluid. Requirement carries the site's growth where the drugs supply no
+margin, which is the marrow.
+  SOFT ORGANS: needs 0.002-0.027/day more. Reaches zero at the fifth percentile at every reading,
+    100% of the swept space. CLOSES on the forward track with no condition on the dog.
+  FLUID INSIDE THE SKULL: needs 0.014-0.022/day. 98.6-100%, zero at the fifth percentile. CLOSES.
+  MARROW: needs 0.1345/day, growth included. 33.5% of the swept space, not at the median. STAYS OPEN.
+Turns on the kill rate at full depletion, swept 0.05-0.20/day, with no measurement in any canine line
+of this tumour. The escape is measured and already on the ledger: the silenced enzyme returns at
+progression (PMID 35466524). The immune arm of the radiation paper stays scored at zero.

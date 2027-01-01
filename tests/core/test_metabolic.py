@@ -75,3 +75,14 @@ def test_the_languages_and_axes_searched_are_recorded():
     for lang in ("ENGLISH", "JAPANESE", "CHINESE", "KOREAN"):
         assert lang in joined
     assert "DELIVERY" in joined
+
+
+def test_the_depletion_is_rescored_against_todays_rows_and_charges_growth_where_the_drugs_do_not():
+    r = mb.the_three_open_rows_on_a_depletion(n=4000)
+    marrow = r["by_site"]["bone marrow as a TUMOUR site"]["by_cells_lost_reading"][1.0]
+    soft = r["by_site"]["perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)"][
+        "by_cells_lost_reading"][1.0]
+    # the marrow gets no margin from the drugs, so its requirement carries the growth bar too
+    assert marrow["rate_still_needed_per_day"] > 0.12 > soft["rate_still_needed_per_day"]
+    assert "never has to arrive" in r["no_delivery_condition"] or "destroys the substrate" in r["no_delivery_condition"]
+    assert r["track"] == "FORWARD"

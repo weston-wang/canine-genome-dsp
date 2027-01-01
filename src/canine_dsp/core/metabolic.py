@@ -278,3 +278,88 @@ SEARCHED = (
     "and schedule (weekly intramuscular, as in the randomised trial), and engineered constructs "
     "(none needed; the candidate is clinical-stage).",
 )
+
+
+#: RE-SCORED AGAINST THE SITES AS THEY READ ON 1 JANUARY 2027. This module predates the seven-site
+#: model and was written against one brain compartment, so it had never been put to the three rows
+#: that are open now. It has fallen out of nothing: the agent is deliberately absent from the
+#: catalogue because its rate is swept, and that is why it never appeared in a site table.
+#:
+#: WHY IT IS THE RIGHT SHAPE FOR EXACTLY THESE THREE ROWS. Every blocker the three carry is a
+#: DELIVERY blocker: whether the cell engulfs a particle (soft organs), whether a needle can dose the
+#: fluid often enough (fluid), whether a transferred cell reaches and binds (marrow). A substrate
+#: depletion has none of those conditions, because the agent destroys the substrate in blood and the
+#: tumour starves wherever it is. Arginine in the fluid follows plasma, since it is carried there by
+#: the same transporter that the depletion empties.
+#:
+#: WHAT IS STILL ASSUMED, unchanged and swept, not hidden: the kill rate (POTENCY_RANGE) and the
+#: access of the depletion (ACCESS_RANGE). The escape is measured and is the enzyme coming back
+#: (PMID 35466524), which is a named route already on the ledger, not a new hole.
+SITE_ACCESS_OF_A_DEPLETION = {
+    "bone marrow as a TUMOUR site": (0.80, 1.00),
+    "perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)": (0.80, 1.00),
+    "the fluid inside the skull": (0.30, 1.00),
+}
+WHY_EACH_ACCESS = {
+    "bone marrow as a TUMOUR site": "blood-filled; the substrate there is the substrate in blood",
+    "perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)": "the same, by perfusion",
+    "the fluid inside the skull": "carried in by a transporter the depletion empties, so it follows "
+                                  "plasma, but the parenchymal range is kept as the floor",
+}
+
+
+def the_three_open_rows_on_a_depletion(n: int = 40_000, seed: int = 37) -> dict:
+    """The only axis whose agent never has to arrive, against the three rows that are open."""
+    import math
+
+    from . import all_sites
+    from . import brain_end_to_end as b2e
+    from . import log_kill as lk
+    from . import sites as site_mod
+
+    every = all_sites.every_site()
+    soft_key = "perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)"
+    marrow_key = "bone marrow as a TUMOUR site"
+    fluid_cleared = b2e.the_whole_programme()["by_whole_brain_sessions"][6][
+        "fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
+
+    need = {}
+    for key, site in ((soft_key, site_mod.PERFUSED_SOFT_TISSUE), (marrow_key, site_mod.MARROW_SITE)):
+        row = every[key]
+        for reading, cell in row["by_dose"][100].items():
+            left = row["logs_to_remove"] - cell["logs_from_the_drugs"]
+            # Where the drugs supply no margin at all, as in the marrow, the new agent must cover the
+            # site's growth as well as the burden. Where they beat growth already, its kill adds.
+            floor = site_mod.growth_bar(site) if cell["logs_from_the_drugs"] <= 0.0 else 0.0
+            need[(key, reading)] = left * lk.LN10 / 278.0 + floor
+    for reading, cleared in fluid_cleared.items():
+        left = max(0.0, b2e.UNSEEN_BURDEN_LOGS[1] - cleared)
+        need[("the fluid inside the skull", reading)] = left * lk.LN10 / 278.0
+
+    out = {}
+    for (key, reading), r in need.items():
+        lo, hi = SITE_ACCESS_OF_A_DEPLETION[key]
+        rng = random.Random(seed)
+        draws = sorted(rng.uniform(*POTENCY_RANGE) * rng.uniform(lo, hi) for _ in range(n))
+        share = sum(1 for d in draws if d >= r) / n
+        out.setdefault(key, {"access_range": (lo, hi), "why": WHY_EACH_ACCESS[key],
+                             "median_rate_supplied": round(draws[n // 2], 4),
+                             "by_cells_lost_reading": {}})
+        out[key]["by_cells_lost_reading"][reading] = {
+            "rate_still_needed_per_day": round(r, 4),
+            "share_of_the_swept_space_that_supplies_it": round(share, 3),
+            "reaches_zero_at_the_median": draws[n // 2] >= r,
+            "reaches_zero_at_the_fifth_percentile": draws[int(0.05 * n)] >= r,
+        }
+    return {
+        "track": "FORWARD",
+        "route_to_the_bar": "(a) zero by the last dose, on a course that ends",
+        "no_delivery_condition": ("the agent destroys the substrate in blood, so none of the three "
+                                  "rows' delivery blockers applies to it"),
+        "by_site": out,
+        "escape_already_on_the_ledger": "the silenced enzyme coming back at progression (PMID 35466524)",
+        "harm_not_carried_over": "the immune arm of the radiation paper is scored at zero here, "
+                                 "because this tumour IS of the myeloid lineage that arm recruits",
+        "what_it_turns_on": "the kill rate at full depletion, which has no measurement in any canine "
+                            "line of this tumour and is swept over 0.05 to 0.20 a day",
+    }
