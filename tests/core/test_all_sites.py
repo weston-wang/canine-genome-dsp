@@ -477,3 +477,31 @@ def test_both_closers_at_once_is_unpriced_rather_than_unaffordable():
         "a rule-of-three bound on one subject is vacuous and must not be computed"
     )
     assert "lower bounds" in r["the_asymmetry_that_belongs_on_the_face_of_it"].lower()
+
+
+def test_the_marrow_harm_is_derived_from_the_partial_anchor_and_not_swept_flat():
+    """An unmeasured side-effect rate is never swept flat. The floor is the rule-of-three bound on the
+    partial depletion the trials achieved, carried across by a MEASURED multiplier; the ceiling is the
+    class at its maximum tolerated dose, labelled."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    r = cns.the_marrow_harm_of_complete_removal(draws=2_000)
+    lo, hi = r["the_derived_marrow_charge"]
+    assert lo == round(3.0 / cns.PARTIAL_DEPLETION_COHORT
+                       * cns.NORMAL_MARROW_MULTIPLIER_WITHIN_THE_TESTED_WINDOW, 3)
+    assert hi == round(cns.CLASS_AT_MTD_MARROW, 3) and cns.CLASS_ASSUMPTION
+    rows = r["readings"]
+    # the option exists at exactly one reading, and the spine's borrowed share is what decides it
+    fitting = [k for k, v in rows.items() if v["share_of_the_derived_harm_prior_that_fits"] > 0]
+    assert fitting == ["100 mg/kg, spine 0.250"], (
+        "if this widens, the harm prior or the spine share has moved and the both-option must be "
+        "re-scored rather than inherited"
+    )
+    assert rows["100 mg/kg, spine 0.375"]["headroom"] < lo, (
+        "at the middle share the headroom is below the derived FLOOR, so no reading of the harm fits"
+    )
+    assert "off-target" in r["the_harm_is_the_mechanism"], (
+        "the record must say this harm is the agent's own mechanism, because that is what decides it "
+        "cannot be engineered away at this target"
+    )
+    assert max(r["the_liver_does_not_bind_and_nothing_had_charged_it"]["hepatic_load"]) < 1.0

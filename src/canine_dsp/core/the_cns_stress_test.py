@@ -1596,3 +1596,111 @@ def both_closers_at_once() -> dict:
             "already moved down. Those two unknowns are not symmetrical and should not be read as a "
             "single band of uncertainty."),
     }
+
+
+# --------------------------------- the marrow harm of complete removal, derived rather than swept flat
+
+#: THE ANCHOR, at the depletion the trials actually achieved: weekly pegylated arginase holding the
+#: substrate at the limit of quantification, 23 subjects, NO dose-limiting toxicity and no marrow
+#: event, with grade 3 events limited to transaminitis or tumour pain in up to 15% (PMIDs 34287772,
+#: 34735674, 33856599). Zero of 23 is read as a rule-of-three bound, not as zero.
+PARTIAL_DEPLETION_COHORT = 23
+PARTIAL_DEPLETION_MARROW_EVENTS = 0
+PARTIAL_DEPLETION_HEPATIC_RATE = 0.15
+
+#: THE COUPLING, AND IT IS MEASURED RATHER THAN ASSUMED. The trace is what rescues a cell, which is the
+#: same fact that gives the kill, so harm and kill move together -- and the canine time course measured
+#: BOTH sides of that move in the same experiment: every tumour line went from recoverable to not when
+#: the trace was catabolised, while a healthy dog's marrow progenitors recovered FULLY after nine days
+#: of the same exposure. So the regime change multiplied the effect in the TUMOUR and, up to nine days,
+#: NOT in the normal marrow. The multiplier on normal marrow over that window is measured at 1.0.
+NORMAL_MARROW_MULTIPLIER_WITHIN_THE_TESTED_WINDOW = 1.0
+
+#: BEYOND NINE DAYS there is no anchor in any species, so this line's rule applies: the class at its
+#: maximum tolerated dose, labelled here as a class assumption and not as a measurement. The figure is
+#: the one this branch already carries for a cytotoxic class at MTD (9 of 25 grade 3+ neutropenia,
+#: derived_rates). It is almost certainly pessimistic for a depleting enzyme, whose class harms are
+#: hepatic and pancreatic rather than marrow, and it is used because the rule forbids a flat sweep.
+CLASS_AT_MTD_MARROW = 9.0 / 25.0
+CLASS_ASSUMPTION = True
+
+#: HEPATIC, which nothing had charged: mebendazole's own measured rate at the top of the segment plus
+#: the enzyme's transaminitis. survivable.LOADS carries 0.267 at 200 mg/kg and 0-0.267 at 100.
+MEBENDAZOLE_HEPATIC_AT_200 = 4.0 / 15.0
+
+
+def the_marrow_harm_of_complete_removal(draws: int = 6_000) -> dict:
+    """Derived from the measured rate at the partial removal the trials achieved, scaled by the
+    mechanism, charged to marrow, and the both-option reported ACROSS that prior rather than against a
+    single figure. THE HARM IS THE AGENT'S OWN MECHANISM: starving the marrow of the same building
+    block is how the agent works, so it cannot be engineered away at this target."""
+    rng = random.Random(71)
+    rule_of_three = 3.0 / PARTIAL_DEPLETION_COHORT
+    lo_charge = rule_of_three * NORMAL_MARROW_MULTIPLIER_WITHIN_THE_TESTED_WINDOW
+    hi_charge = CLASS_AT_MTD_MARROW
+    rows = {}
+    for mg, spent in MARROW_ALREADY_SPENT.items():
+        for share in SPINE_SHARE_OF_MARROW:
+            headroom = ONE_ORGANS_BUDGET - (spent + share)
+            fits = sum(1 for _ in range(draws)
+                       if rng.uniform(lo_charge, hi_charge) <= headroom) / draws
+            rows[f"{mg} mg/kg, spine {share:.3f}"] = {
+                "headroom": round(headroom, 3),
+                "share_of_the_derived_harm_prior_that_fits": round(fits, 3),
+            }
+    hepatic_lo = PARTIAL_DEPLETION_HEPATIC_RATE
+    hepatic_hi = PARTIAL_DEPLETION_HEPATIC_RATE + MEBENDAZOLE_HEPATIC_AT_200
+    return {
+        "the_derived_marrow_charge": (round(lo_charge, 3), round(hi_charge, 3)),
+        "how_it_was_derived": (
+            f"NOT SWEPT FLAT, because a flat prior is generous rather than neutral. The floor is the "
+            f"rule-of-three bound on the partial depletion the trials achieved -- "
+            f"{PARTIAL_DEPLETION_MARROW_EVENTS} marrow events in {PARTIAL_DEPLETION_COHORT} subjects, "
+            f"so {rule_of_three:.3f} -- carried across the regime change by a multiplier that is "
+            f"MEASURED rather than assumed: the canine time course moved the tumour from recoverable "
+            f"to not when the trace was catabolised and did NOT move healthy marrow over nine days, so "
+            f"the multiplier on normal marrow within the tested window is 1.0. The ceiling is the "
+            f"class at its maximum tolerated dose, {hi_charge:.2f}, labelled a class assumption, "
+            f"because beyond nine days nothing is measured in any species."),
+        "the_harm_is_the_mechanism": (
+            "Starving the marrow of the same building block IS how this agent works, so this is not an "
+            "off-target effect and cannot be engineered away at this target. What can be changed is "
+            "WHERE the depletion is complete, which is the whole point of giving it into the fluid -- "
+            "and the leak back into plasma is the part of that which the marrow still pays."),
+        "readings": rows,
+        "the_fit_across_the_prior": (
+            f"THE OPTION EXISTS AT ONE READING AND NOT AT THE OTHERS. At 150 mg/kg -- the tablet dose "
+            f"the fluid row needs when the starvation is only a second TERM -- the headroom is 0.078 "
+            f"at the most favourable spine share and negative at the other two, so the both-option "
+            f"fits in {rows['150 mg/kg, spine 0.250']['share_of_the_derived_harm_prior_that_fits']:.0%}"
+            f" of the derived harm prior. At 100 mg/kg, which is enough when the starvation course is "
+            f"sized to the WHOLE burden and the tablets are only covering the soft organs, the "
+            f"headroom is 0.237 and it fits in "
+            f"{rows['100 mg/kg, spine 0.250']['share_of_the_derived_harm_prior_that_fits']:.0%} -- and "
+            f"still nothing at the middle share, where the headroom of "
+            f"{rows['100 mg/kg, spine 0.375']['headroom']:.3f} is below the derived floor itself."),
+        "the_spine_share_is_what_decides_whether_the_option_exists": (
+            "IT IS A HUMAN TRANSFER AND I HAD BEEN READING IT AT ITS FAVOURABLE END. No canine figure "
+            "for the share of active marrow in the spine exists in any language; the range 0.25-0.50 "
+            "is human. At 0.25 the both-option is available at 100 mg/kg; at 0.375 and 0.50 it is "
+            "available at no tablet dose, because the programme is already at or over the budget "
+            "before the starvation course is asked about. So the thing deciding whether this option "
+            "exists at all is a borrowed anatomical fraction, not a drug -- and it decides the spinal "
+            "field's affordability on its own, which is the older finding it reaches."),
+        "the_liver_does_not_bind_and_nothing_had_charged_it": {
+            "hepatic_load": (round(hepatic_lo, 3), round(hepatic_hi, 3)),
+            "in_words": (
+                f"Complete removal injures liver where partial removal injured liver -- transaminitis "
+                f"was the trials' only recurring grade 3 event -- so the charge is real and was "
+                f"missing. With mebendazole's own measured hepatic rate at the top of the segment it "
+                f"comes to {hepatic_lo:.2f}-{hepatic_hi:.2f} of one organ's budget, which is inside. "
+                f"THE LIVER DOES NOT BIND; the marrow does. Worth saying because the trials' own "
+                f"headline harm is hepatic, so the organ the evidence talks about is not the organ "
+                f"that decides this."),
+        },
+        "the_asymmetry_again_because_it_belongs_on_the_face_of_it": (
+            "The kill figures are LOWER BOUNDS and can only move up. This harm figure is bounded BELOW "
+            "by a rule of three on zero events and above by a class assumption, so it can move either "
+            "way and its floor is an artefact of cohort size rather than of biology. Both move toward "
+            "the option existing if they move at all from measurement, and neither is an estimate."),
+    }

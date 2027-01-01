@@ -8053,3 +8053,55 @@ bounds, not estimates**: they come from wells that failed to recover, which witn
 and says nothing about how many more. So every share reported for this route can only move **up** as the
 quantity is pinned down, while the radiosensitivity, derived between two bounds, can move either way and
 has already moved down. Those two unknowns are not symmetrical and must not be read as one band.
+
+## 2027-01-01 — THE DECIDING CHARGE PRICED, AND THE BOTH-OPTION EXISTS AT ONE READING
+
+`the_cns_stress_test.the_marrow_harm_of_complete_removal`. A choice offered while the deciding charge is
+a blank is a choice made on a blank, so it is derived rather than swept flat — a flat prior being
+generous, not neutral.
+
+**Derived, 0.130–0.360 of one organ's marrow budget.** The floor is the rule-of-three bound on the
+partial depletion the trials achieved — 0 marrow events in 23 subjects — carried across the regime change
+by a multiplier that is **measured rather than assumed**: the canine time course moved every tumour line
+from recoverable to not when the trace was catabolised, and did **not** move a healthy dog's marrow
+progenitors over nine days, so the multiplier on normal marrow within the tested window is 1.0. The
+ceiling is the class at its maximum tolerated dose, 0.360, labelled in code as a class assumption because
+beyond nine days nothing is measured in any species. It is probably pessimistic for a depleting enzyme,
+whose class harms are hepatic and pancreatic, and it is used because the rule forbids a flat sweep.
+
+**The harm is the agent's own mechanism.** Starving the marrow of the same building block is how it
+works, so it is not an off-target effect and cannot be engineered away at this target. What can change is
+**where** the depletion is complete — the point of giving it into the fluid — and the leak back into
+plasma is the part the marrow still pays.
+
+| | headroom | share of the derived harm prior that fits |
+|---|---|---|
+| 100 mg/kg, spine 0.250 | +0.237 | **0.462** |
+| 100 mg/kg, spine 0.375 | +0.112 | 0.000 |
+| 100 mg/kg, spine 0.500 | −0.013 | 0.000 |
+| 150 mg/kg, spine 0.250 | +0.078 | 0.000 |
+| 150 mg/kg, spine 0.375 | −0.047 | 0.000 |
+| 200 mg/kg, any share | negative | 0.000 |
+
+**The option exists at exactly one reading.** At 100 mg/kg — which is enough when the starvation course
+is sized to the whole burden and the tablets are only covering the soft organs — it fits in 0.462 of the
+derived harm prior at the favourable spine share. At the middle share the headroom of 0.112 is below the
+derived **floor**, so no reading of the harm fits. At 150 mg/kg, the dose the fluid row needs when the
+starvation is only a second term, nothing fits at any share.
+
+**And the thing deciding whether this option exists is a borrowed anatomical fraction, not a drug.** No
+canine figure for the share of active marrow in the spine exists in any language; 0.25–0.50 is human, and
+I had been reading it at its favourable end to get 0.922. At 0.375 and 0.50 the programme is at or over
+the marrow budget before the starvation course is even asked about — which is also the spinal field's own
+affordability, an older finding this reaches from a new direction.
+
+**The liver does not bind, and nothing had charged it.** Complete removal injures liver where partial
+removal injured liver — transaminitis was the trials' only recurring grade 3 event — so the charge is real
+and was missing. With mebendazole's own measured hepatic rate it comes to 0.15–0.417 of one organ's
+budget, inside. Worth stating because the organ the evidence talks about is not the organ that decides
+this.
+
+**The asymmetry, again on the face of it.** The kill figures are lower bounds and can only move up. This
+harm figure is bounded below by a rule of three on zero events and above by a class assumption, so its
+floor is an artefact of cohort size rather than of biology. Both move toward the option existing if they
+move at all from measurement, and neither is an estimate.
