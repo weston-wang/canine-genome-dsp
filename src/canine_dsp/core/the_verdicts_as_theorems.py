@@ -1,0 +1,300 @@
+"""Every verdict restated as a theorem rather than as a share of a sampled space.
+
+Wes: "for the computational side, what I'm looking for is as if you are proving a math theorem".
+
+A Monte Carlo share answers HOW MUCH OF A PRIOR AGREES. A theorem answers WHETHER THE CONCLUSION HOLDS
+FOR EVERY ADMISSIBLE VALUE, and where it does not, it characterises the failure region EXACTLY by an
+inequality in the parameters instead of estimating it by sampling. The second claim is strictly stronger
+and it cannot move when a prior is re-read.
+
+Two arguments already on this line have this shape and are the model. The fractionation ordering came
+from an inequality BETWEEN TWO RATIOS and never from their values, so no revision of either can flip it.
+The S-phase ceiling needed no dose at all, because the mechanism caps the fraction whatever the
+concentration. Neither is a percentage.
+
+THE SWEEPS ARE KEPT. They are the robustness statement. They are no longer the answer.
+"""
+
+from __future__ import annotations
+
+from . import all_sites as asites
+from . import radiation_depth as rd
+from . import the_cns_stress_test as cns
+
+#: The radiosensitivity interval DERIVED for this disease from two canine anchors, superseding the
+#: borrowed class prior as the admissible set (cns.the_radiosensitivity_derived).
+ADMISSIBLE_ALPHA_PER_GY = (0.12, 0.48)
+#: Logs the tumour adds back over the radiation course itself, at the CNS growth bar.
+GROWTH_OVER_THE_COURSE_LOGS = rd.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+
+
+def _logs_per_unit_alpha(course) -> float:
+    """The field is LINEAR in alpha, which is what makes every radiation row a closed-form threshold
+    rather than a simulation: logs = alpha * BED / ln10, with BED fixed by the fractionation."""
+    return rd.biologically_effective_dose(course) / rd.LN10
+
+
+def the_radiation_rows_as_theorems() -> dict:
+    """Each field-carried row reduces to ONE inequality in alpha, and the failure region is an interval
+    with an exact endpoint. No sampling enters."""
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    rows = {}
+    for name, row in asites.every_site().items():
+        if row["logs_the_field_removes_at_the_central_radiosensitivity"] <= 0:
+            continue
+        need = row["logs_to_remove"] + GROWTH_OVER_THE_COURSE_LOGS
+        drugs = row["by_dose"][cns.ADOPTED_TABLET_DOSE_MG][1.0]["logs_from_the_drugs"]
+        threshold = max(0.0, (need - drugs) / per_alpha)
+        rows[name] = {
+            "the_inequality": (
+                f"alpha * {per_alpha:.2f} + {drugs:.2f} >= {need:.2f}, i.e. alpha >= "
+                f"{threshold:.3f} /Gy"),
+            "threshold_alpha_per_gy": round(threshold, 3),
+            "holds_for_every_admissible_alpha": threshold <= lo,
+            "the_failure_region": ("EMPTY" if threshold <= lo else
+                                   f"alpha in [{lo:.2f}, {threshold:.3f})"),
+            "share_of_the_derived_interval_in_which_it_fails":
+                0.0 if threshold <= lo else round((threshold - lo) / (hi - lo), 3),
+        }
+    # the two intracranial compartments and the spine, which every_site does not carry
+    brain_tissue = (asites.BRAIN_TISSUE_LOGS if hasattr(asites, "BRAIN_TISSUE_LOGS") else 6.5)
+    # THE TABLETS' CONTRIBUTION IN THE FLUID IS READ FROM THE FIELD MODULE AT THE ADOPTED DOSE, not
+    # assumed. At 100 mg/kg it is about one log at the most favourable cells-lost share and zero below
+    # it, which is why adopting the lower dose is not free in this compartment.
+    in_the_fluid = rd.the_fluid_inside_the_skull_with_a_whole_brain_field()["rows"]
+    fluid_drugs = max(
+        v["logs_the_tablets_remove"] for k, v in in_the_fluid.items()
+        if f"{cns.ADOPTED_TABLET_DOSE_MG} mg/kg" in k)
+    for label, burden, course, drugs in (
+        ("brain tissue (lesion bed field)", brain_tissue, rd.COURSE_OF_RECORD, 0.0),
+        ("spine, nothing visible in the fluid", 6.5, rd.COURSE_OF_RECORD, 0.0),
+        ("fluid inside the skull, nothing visible, TOP of its burden range",
+         cns.FLUID_LOGS_BY_STRATUM["nothing visible on imaging"][1], rd.WHOLE_BRAIN_COURSE,
+         fluid_drugs),
+        ("fluid inside the skull, nothing visible, BOTTOM of its burden range",
+         cns.FLUID_LOGS_BY_STRATUM["nothing visible on imaging"][0], rd.WHOLE_BRAIN_COURSE,
+         fluid_drugs),
+        ("fluid inside the skull, deposits visible",
+         cns.FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0],
+         rd.WHOLE_BRAIN_COURSE, fluid_drugs),
+    ):
+        pa = _logs_per_unit_alpha(course)
+        need = burden + GROWTH_OVER_THE_COURSE_LOGS
+        threshold = (need - drugs) / pa
+        rows[label] = {
+            "the_inequality": (
+                f"alpha * {pa:.2f} + {drugs:.2f} >= {need:.2f}, i.e. alpha >= {threshold:.3f} /Gy"),
+            "threshold_alpha_per_gy": round(threshold, 3),
+            "holds_for_every_admissible_alpha": threshold <= lo,
+            "the_failure_region": (
+                "EMPTY" if threshold <= lo else
+                f"THE WHOLE ADMISSIBLE SET -- no alpha in [{lo:.2f}, {hi:.2f}] satisfies it"
+                if threshold > hi else f"alpha in [{lo:.2f}, {threshold:.3f})"),
+            "share_of_the_derived_interval_in_which_it_fails":
+                0.0 if threshold <= lo else 1.0 if threshold > hi
+                else round((threshold - lo) / (hi - lo), 3),
+        }
+    return rows
+
+
+def the_forward_rows_as_theorems() -> dict:
+    """The three forward rows reduce to a product inequality in two parameters: the depletion's depth r
+    in logs a day and the length T of the starvation course. The failure region is exactly the region
+    BELOW A HYPERBOLA r*T = B, which is a statement about the whole quadrant and not a sampled share."""
+    r_lo, r_hi = cns.COMPLETE_DEPLETION_LOGS_PER_DAY
+    t_lo, t_hi = cns.STARVATION_WINDOW_PRIOR_DAYS
+    sites = asites.every_site()
+    soft = sites["perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)"]
+    marrow = sites["bone marrow as a TUMOUR site"]
+    out = {}
+    for label, need, drugs in (
+        ("the seven perfused soft organs", soft["logs_to_remove"],
+         soft["by_dose"][cns.ADOPTED_TABLET_DOSE_MG][1.0]["logs_from_the_drugs"]),
+        ("the marrow as a tumour site", marrow["logs_to_remove"],
+         marrow["by_dose"][cns.ADOPTED_TABLET_DOSE_MG][1.0]["logs_from_the_drugs"]),
+        ("the fluid inside the skull, deposits visible",
+         cns.FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0], 0.0),
+    ):
+        shortfall = need + GROWTH_OVER_THE_COURSE_LOGS - drugs
+        worst_corner = r_lo * t_lo
+        out[label] = {
+            "the_inequality": f"r * T >= {shortfall:.2f} logs",
+            "what_the_drugs_already_supply_logs": round(drugs, 2),
+            "holds_at_the_unfavourable_end_of_every_prior_at_once":
+                worst_corner >= shortfall,
+            "the_verdict_at_that_corner": (
+                f"r = {r_lo:.2f} logs/day and T = {t_lo:.1f} days gives {worst_corner:.2f} logs against "
+                f"{shortfall:.2f} needed, so it "
+                f"{'HOLDS' if worst_corner >= shortfall else 'FAILS'} there"),
+            "the_failure_region": (
+                "EMPTY over the whole admissible rectangle" if worst_corner >= shortfall
+                else f"exactly {{(r, T) : r*T < {shortfall:.2f}}}, i.e. T < {shortfall:.2f}/r"),
+            "the_shortest_course_that_suffices_at_the_shallowest_depth_days":
+                round(shortfall / r_lo, 2),
+            "the_shallowest_depth_that_suffices_at_the_reports_own_window":
+                round(shortfall / cns.STARVATION_WINDOW_DAYS, 3),
+            "is_that_depth_admissible": shortfall / cns.STARVATION_WINDOW_DAYS <= r_hi,
+        }
+    out["the corner no real combination closes"] = (
+        f"r at its floor {r_lo:.2f} AND T at the bottom of the window prior {t_lo:.1f} days AND the "
+        f"marrow needing its whole burden from the depletion. The product is {r_lo * t_lo:.2f} logs "
+        f"against {marrow['logs_to_remove'] + GROWTH_OVER_THE_COURSE_LOGS:.2f}, and NO agent in the "
+        f"catalogue supplies the difference in the marrow, because the one field with an address does "
+        f"not reach it and the tablets are dose-limited by it. That corner is named rather than "
+        f"sampled, and it is the honest end point.")
+    return out
+
+
+def which_rows_need_only_a_bound() -> dict:
+    """The strongest results on the line: those whose conclusion needs no value at all, only that the
+    parameter stays inside a bound. A conclusion that survives every value in a range outranks one that
+    holds across most of it."""
+    radiation = the_radiation_rows_as_theorems()
+    forward = the_forward_rows_as_theorems()
+    proven = [k for k, v in radiation.items() if v["holds_for_every_admissible_alpha"]]
+    proven += [k for k, v in forward.items()
+               if isinstance(v, dict) and v["holds_at_the_unfavourable_end_of_every_prior_at_once"]]
+    return {
+        "rows_that_hold_for_every_admissible_value": sorted(proven),
+        "rows_whose_failure_region_is_the_whole_admissible_set": sorted(
+            k for k, v in radiation.items()
+            if v["the_failure_region"].startswith("THE WHOLE")),
+        "the_standing_lesson": (
+            "A row that holds at the unfavourable end of every prior at once is CLOSED as a theorem and "
+            "its swept share is decoration. A row that fails there is open, and the share says only how "
+            "much of a prior happens to sit on the favourable side of an inequality nobody has measured."),
+    }
+
+
+# ---------------------------------------------------------------- closing the last three rows
+
+#: Dog cerebrospinal fluid volume, mL/kg, and its daily turnover. Used only as a FLUX RATIO, so the
+#: conclusion needs the order of magnitude and not the value.
+CSF_ML_PER_KG = 1.2
+CSF_TURNOVERS_PER_DAY = (3.0, 5.0)
+
+
+def does_the_marrow_reach_the_fluid_rows_inequality() -> dict:
+    """THE PROPOSITION THAT DECIDES THE FLUID ROW, and the answer is no.
+
+    Premise 1. The marrow charge on this line is the charge of COMPLETE substrate depletion, and the
+    nine days bounding it were measured in a SYSTEMICALLY depleted animal.
+    Premise 2. Marrow sinusoids are discontinuous, so marrow extracellular fluid IS plasma: the marrow's
+    exposure is set by the PLASMA substrate level and by nothing else. (This is the anatomical exception
+    already recorded against the gradient rule.)
+    Premise 3. The local route acts inside the fluid spaces and drains into plasma, where the
+    SYSTEMICALLY given form of the same agent has more than two years of weekly dosing at no
+    dose-limiting toxicity and no marrow event in 23 subjects -- an exposure this line has already priced.
+    Premise 4. A dose sized for the fluid compartment is smaller than a dose sized for plasma in the
+    ratio of their volumes.
+
+    CONCLUSION. The marrow enters the fluid row's inequality only if local dosing drives the PLASMA pool
+    to complete depletion. By premise 4 it cannot: the local dose is about a fortieth of a plasma-sized
+    dose, and the flux the enzyme must destroy inside the fluid is about a tenth of the flux the systemic
+    regimen already destroys safely. SO NINE DAYS DOES NOT BOUND THE FLUID ROW. What bounds it is the
+    PORT, which is priced and cheap over a course of days.
+    """
+    plasma_ml_per_kg = cns.PLASMA_ML_PER_KG
+    volume_ratio = plasma_ml_per_kg / CSF_ML_PER_KG
+    lo, hi = CSF_TURNOVERS_PER_DAY
+    # substrate delivered into the fluid per day, relative to the plasma pool the systemic form clears
+    influx_ratio = (CSF_ML_PER_KG * hi / plasma_ml_per_kg, CSF_ML_PER_KG * lo / plasma_ml_per_kg)
+    return {
+        "the_question": "does the marrow charge reach this row, and by what path",
+        "the_answer": "NO, not at the exposure the local route creates",
+        "plasma_to_fluid_volume_ratio": round(volume_ratio, 1),
+        "the_flux_the_enzyme_must_destroy_locally_as_a_share_of_the_plasma_pool_per_day":
+            (round(influx_ratio[1], 3), round(influx_ratio[0], 3)),
+        "why_it_needs_no_catalytic_constant": (
+            "The systemic form destroys the whole plasma pool on a weekly schedule. The local route must "
+            "destroy only the substrate entering the fluid, which is that pool times the fluid's share of "
+            f"the volume times its turnover: {influx_ratio[1]:.1%} to {influx_ratio[0]:.1%} of the plasma "
+            "pool per day. The demonstrated capacity therefore exceeds the local requirement by about an "
+            "order of magnitude, and THAT IS A RATIO, so no rate constant and no concentration has to be "
+            "known for the conclusion to hold."),
+        "the_path_by_which_it_could_still_reach_the_row": (
+            "Only by the leak raising PLASMA substrate destruction to completeness. The leak is diluted "
+            f"{volume_ratio:.0f}-fold by volume before clearance, and the priced systemic exposure is "
+            "PARTIAL depletion held at the limit of quantification for more than two years. Complete "
+            "plasma depletion is a different regime and the local dose cannot produce it."),
+        "what_bounds_the_row_instead": (
+            "THE PORT. A course of 18 to 19 days needs 19 to 37 entries against the 59.5 punctures one "
+            "unrevised device took, at 0.0015 infection over the course and a 0.115 rule-of-three upper "
+            "bound on insertion harm with none observed in 26 operations."),
+        "the_residual_this_leaves_and_it_is_the_honest_one": (
+            "That complete depletion can be MAINTAINED inside the fluid against resupply, which is the "
+            "flux comparison above rather than a depth question. Its failure region is exactly: the "
+            "enzyme's delivered local capacity below the daily influx, i.e. below about a tenth of the "
+            "systemic capacity already demonstrated."),
+    }
+
+
+def the_three_ways_to_satisfy_the_inequality() -> dict:
+    """All three open rows reduce to: days to clear the burden <= days the exposure can run. There are
+    exactly three ways to satisfy it, and they are different claims about different things."""
+    forward = the_forward_rows_as_theorems()
+    marrow = forward["the marrow as a tumour site"]
+    fluid = forward["the fluid inside the skull, deposits visible"]
+    soft = forward["the seven perfused soft organs"]
+    r_lo, r_hi = cns.COMPLETE_DEPLETION_LOGS_PER_DAY
+    return {
+        "1 SHORTEN THE LEFT SIDE -- remove logs before the depletion starts": {
+            "the proposition": (
+                "Each log removed by a partner shortens the clearing requirement by 1/r days, which at "
+                f"the shallowest admissible depth is {1 / r_lo:.1f} days a log and at the deepest "
+                f"{1 / r_hi:.2f}."),
+            "the soft organs": (
+                f"ALREADY DONE and it is why that row is a theorem: the tablets supply "
+                f"{soft['what_the_drugs_already_supply_logs']:.2f} of its logs, leaving "
+                f"{soft['the_shortest_course_that_suffices_at_the_shallowest_depth_days']:.2f} days of "
+                f"depletion at the shallowest depth. No partner is needed."),
+            "the marrow": (
+                f"Needs {marrow['the_shortest_course_that_suffices_at_the_shallowest_depth_days']:.1f} "
+                f"days at the shallowest depth, against nine tested. Four logs from a partner would "
+                f"bring it to {(marrow['the_shortest_course_that_suffices_at_the_shallowest_depth_days'] - 4 / r_lo):.1f} "
+                f"days, inside the tested window at EVERY admissible depth. NO SUCH PARTNER EXISTS IN "
+                f"THE CATALOGUE: the one field with an address does not reach marrow and the tablets are "
+                f"dose-limited BY marrow, which is the same statement twice."),
+            "the fluid": (
+                f"The field is the partner, and it is already counted: it leaves "
+                f"{fluid['the_inequality']} against the full nine logs undebulked."),
+            "the failure region": "a partner exists for the fluid and the soft organs and not for the marrow",
+        },
+        "2a RAISE THE RIGHT SIDE BY EVIDENCE -- the window is where the reports stop": {
+            "the proposition": (
+                "Nine days is not a harm limit, so a prior carrying mass above it is legitimate and "
+                "changes no treatment. It moves the fluid row from 0.41 to 0.69 on the prior alone."),
+            "what it is not": (
+                "It does not make any row a theorem. It moves a share, and a share is robustness."),
+        },
+        "2b RAISE THE RIGHT SIDE BY TAKING THE MARROW OUT -- replace, protect or spare it": {
+            "the proposition": (
+                "The graft left this programme when nothing it was bought to permit still bound. If the "
+                "marrow is now the binding organ for the depletion, that premise is false and the graft "
+                "must be re-scored rather than inherited as refused."),
+            "its own cost, unchanged": (
+                "treatment death 0.20 without a brain mass and 0.43 with one, and a donor stratum of one "
+                "full sibling in four -- so for the brain presentation it is the most expensive single "
+                "item on the line and it is bought to permit a course of days."),
+            "the failure region": (
+                "The graft replaces the marrow as a HOST organ. It does not replace the marrow as a "
+                "TUMOUR site: conditioning must still clear the tumour there, which is the same "
+                "inequality with the same left side. SO IT CLOSES THE SOFT-ORGAN AND FLUID ROWS' "
+                "MARROW CHARGE AND NOT THE MARROW ROW ITSELF."),
+        },
+        "2c RAISE THE RIGHT SIDE BECAUSE THE MARROW IS NOT IN THAT ROW AT ALL":
+            does_the_marrow_reach_the_fluid_rows_inequality(),
+        "3 A CLOSER THAT DOES NOT READ THE AGENT AT ALL": {
+            "the marrow": (
+                "The CD204-directed cell product, requirement named at 0.0582/day from a mechanism that "
+                "spares marrow. Its harm is on-target against normal scavenger cells and that harm is "
+                "NOT in the marrow, which is the whole point of naming it here."),
+            "the soft organs": (
+                "Anything whose ceiling is neither the dividing fraction nor the growth rate. The "
+                "arrest-then-senolytic pair qualifies by mechanism -- the arrest creates the dependency "
+                "and the partner kills the held cell -- and its ceiling is the cells-lost share, not "
+                "either of those two."),
+            "the fluid": "it does not need one, by 2c",
+        },
+    }

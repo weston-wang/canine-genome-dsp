@@ -1396,12 +1396,15 @@ def the_local_depletion_route_charged(draws: int = 6_000) -> dict:
     short_after_the_field = the_radiosensitivity_derived()["the_row_at_both_ends"][
         "the derived centre"]["the_fluid_row_is_short_by"]
     lo_rate, hi_rate = COMPLETE_DEPLETION_LOGS_PER_DAY
-    lo_tol, hi_tol = MARROW_TOLERANCE_PRIOR_DAYS
+    # SINGLE SOURCE. This draw is the STARVATION COURSE'S WINDOW, the same quantity
+    # the_window_as_the_dominant_unknown puts a prior on, so it draws from that prior and not from a
+    # second one of its own. Two priors on one quantity is the divisor defect in another form: it
+    # reported 0.902 here against 0.690 there for the same question.
     fits_alone = fits_as_a_term = fits_at_the_tested_floor = 0
     days_alone = []
     for _ in range(draws):
         rate = rng.uniform(lo_rate, hi_rate)
-        tolerated = rng.uniform(lo_tol, hi_tol)
+        tolerated = a_draw_from_the_windows_prior(rng)
         d_alone = fluid_need / rate
         days_alone.append(d_alone)
         fits_alone += d_alone <= tolerated
@@ -2049,6 +2052,14 @@ def the_whole_programme_graded_again() -> dict:
             in_hand.append(name)
         else:
             forward.append(name)
+    # THE DEFECT THIS CATCHES, AND IT CAUGHT ONE: the four CNS rows were stated here in PROSE while
+    # every other row was computed, so adopting the lower tablet dose could open one of them without
+    # this function noticing. They are now read from the theorem module, which solves each row's own
+    # inequality at the ADOPTED dose.
+    from . import the_verdicts_as_theorems as thm
+
+    cns_rows = {k: v for k, v in thm.the_radiation_rows_as_theorems().items()
+                if "fluid" in k or "brain tissue" in k or "spine" in k}
     window = the_new_window_censused()
     return {
         "programme_as_adopted": (
@@ -2062,6 +2073,9 @@ def the_whole_programme_graded_again() -> dict:
             f"{len(in_hand) + 2} of eight close with medicine in hand and {len(forward) + 1} wait on "
             f"the forward track. The two are counted on separate tracks and are never added: an "
             f"in-hand closure and a forward one are different claims about what exists."),
+        "the_cns_rows_computed_not_stated": {
+            k: {"closes_iff": v["the_inequality"], "fails_on": v["the_failure_region"]}
+            for k, v in cns_rows.items()},
         "the_two_brain_compartments": {
             "brain tissue": "closes on the lesion-bed field alone at every radiosensitivity above the "
                             "derived floor of 0.12/Gy",
@@ -2120,6 +2134,17 @@ STARVATION_WINDOW_PRIOR_MASS_AT_OR_ABOVE_THE_REPORTS = 0.75
 ONE_SUBJECT_SUPPORTS_NO_RATE = True
 
 
+def a_draw_from_the_windows_prior(rng) -> float:
+    """The ONE prior on the starvation course's window. Every function that needs a window length for
+    this agent draws from here, so a correction to it cannot leave a second copy reporting the old
+    figure. MARROW_TOLERANCE_PRIOR_DAYS is superseded for this use and kept only for the marrow-harm
+    side, where the quantity is how long marrow tolerates the exposure rather than how long it was run."""
+    floor, ceiling = STARVATION_WINDOW_PRIOR_DAYS
+    if rng.random() < STARVATION_WINDOW_PRIOR_MASS_AT_OR_ABOVE_THE_REPORTS:
+        return rng.uniform(STARVATION_WINDOW_DAYS, ceiling)
+    return rng.uniform(floor, STARVATION_WINDOW_DAYS)
+
+
 def the_window_as_the_dominant_unknown(draws: int = 8000) -> dict:
     """The governing quantity of the forward half of this line, reported both ways."""
     import random
@@ -2133,10 +2158,7 @@ def the_window_as_the_dominant_unknown(draws: int = 8000) -> dict:
         depth = rng.uniform(lo, hi)
         if depth * STARVATION_WINDOW_DAYS >= fluid_need:
             met_at_the_reports += 1
-        if rng.random() < STARVATION_WINDOW_PRIOR_MASS_AT_OR_ABOVE_THE_REPORTS:
-            days = rng.uniform(STARVATION_WINDOW_DAYS, ceiling)
-        else:
-            days = rng.uniform(floor, STARVATION_WINDOW_DAYS)
+        days = a_draw_from_the_windows_prior(rng)
         if depth * days >= fluid_need:
             met_under_the_prior += 1
     at_the_reports = met_at_the_reports / draws

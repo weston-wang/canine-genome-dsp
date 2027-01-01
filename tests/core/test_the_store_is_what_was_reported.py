@@ -1,0 +1,143 @@
+"""Two guards written after the lymph node line found that COMPUTING A CLOSURE IS NOT STORING IT.
+
+A figure is not corrected when a function returns the new value. It is corrected when the function that
+renders the stored answer READS that value from the store. Until then the report and the store disagree
+and only the report has moved, which is how a line can describe where it stood before the session.
+"""
+
+from __future__ import annotations
+
+#: Tonight's public names, each of which the report cites. Every one must have a caller in the
+#: COMPUTATION path. declare_the_axis is excluded deliberately: it is a registry of axis labels, so a
+#: declaration there satisfies the older consumer guard while the figure still reaches no verdict.
+NAMES_THE_REPORT_CITES = (
+    "ADOPTED_TABLET_DOSE_MG",
+    "ADOPTED_FIELD",
+    "THE_SCORED_ALTERNATIVE",
+    "THE_FLUID_ROW_AS_TAKEN",
+    "WHICH_CLOSER_INHERITS_THE_RADIOSENSITIVITY",
+    "ONE_SUBJECT_SUPPORTS_NO_RATE",
+    "STARVATION_WINDOW_DAYS",
+    "the_new_window_censused",
+    "the_whole_programme_graded_again",
+    "the_window_as_the_dominant_unknown",
+    "the_radiosensitivity_derived",
+    "the_spinal_share_derived_for_a_dog",
+    "the_breed_correction_applied",
+    "the_sparing_plan_as_delivered",
+    "the_marrow_harm_of_complete_removal",
+    "the_local_depletion_route_charged",
+    "the_option_under_both_derivations",
+)
+
+NOT_A_COMPUTATION_PATH = ("declare_the_axis.py", "the_cns_stress_test.py")
+
+
+def test_every_name_the_report_cites_has_a_caller_in_the_computation_path():
+    """A module written and called by nothing is a computation, not a change to the model."""
+    import pathlib
+
+    src = pathlib.Path(__file__).resolve().parents[2] / "src" / "canine_dsp" / "core"
+    bodies = {
+        f.name: f.read_text()
+        for f in src.glob("*.py")
+        if f.name not in NOT_A_COMPUTATION_PATH
+    }
+    orphans = [name for name in NAMES_THE_REPORT_CITES
+               if not any(name in body for body in bodies.values())]
+    assert not orphans, (
+        "these names are cited in the report and read by nothing that computes a verdict, so the "
+        f"store still answers as it did before they were written: {orphans}"
+    )
+
+
+def test_the_store_and_the_report_do_not_disagree_on_a_figure_named_as_corrected():
+    """Each figure is recomputed from the function that owns it and compared with what the stored
+    answer carries. A drift in either direction fails, which also catches a figure quoted from a
+    throwaway run rather than from the store."""
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    stored = cp.live_claims()
+    assert stored["adopted_tablet_dose_mg"] == cns.ADOPTED_TABLET_DOSE_MG
+    assert stored["the_derived_canine_spinal_share"] == (
+        cns.the_spinal_share_derived_for_a_dog()["the_derived_canine_range"])
+    assert stored["the_marrow_harm_of_complete_depletion"] == (
+        cns.the_marrow_harm_of_complete_removal(draws=2000)["the_derived_marrow_charge"])
+    assert stored["the_row_at_the_reports_alone"] == (
+        cns.the_window_as_the_dominant_unknown(draws=2000)["read_at_the_reports_alone"])
+
+    block = cp.render()
+    for figure in (str(cns.ADOPTED_TABLET_DOSE_MG),
+                   str(stored["the_row_under_the_windows_own_prior"]),
+                   str(stored["places_in_hand_as_regraded"])):
+        assert figure in block, (
+            f"{figure} is reported but does not appear in the generated block, so the document the "
+            f"reader sees still carries the earlier answer"
+        )
+
+
+def test_one_prior_governs_the_starvation_window_everywhere():
+    """Two priors on one quantity is the divisor defect in another form: before this was single-sourced
+    the same question read 0.902 in one function and 0.690 in another."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    under_the_prior = cns.the_local_depletion_route_charged(draws=8000)[
+        "second_closer_or_second_term_which_is_the_question_asked"][
+        "share_where_it_fits_as_an_independent_closer_under_the_prior"]
+    governing = cns.the_window_as_the_dominant_unknown(draws=8000)["read_under_the_prior"]
+    assert abs(under_the_prior - governing) < 0.03, (
+        "the two functions answer the same question about the same window and must draw from the same "
+        f"prior: {under_the_prior} against {governing}"
+    )
+
+
+def test_the_cns_rows_are_computed_by_the_grading_and_not_stated_in_prose():
+    """The defect this caught: the four intracranial rows were PROSE inside a function whose every other
+    row was computed, so adopting the lower tablet dose opened one of them without the grading noticing.
+    Each must now carry the inequality it closes by and the region it fails on."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    rows = cns.the_whole_programme_graded_again()["the_cns_rows_computed_not_stated"]
+    assert len(rows) >= 4
+    for name, row in rows.items():
+        assert "alpha >=" in row["closes_iff"], name
+        assert row["fails_on"], name
+
+
+def test_a_row_that_holds_at_the_unfavourable_corner_is_separated_from_one_that_merely_scores_well():
+    """A theorem and a share are different claims and may not be reported in the same column."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    proven = thm.which_rows_need_only_a_bound()
+    assert "periarticular / synovial" in proven["rows_that_hold_for_every_admissible_value"]
+    assert any("fluid" in k for k in proven["rows_whose_failure_region_is_the_whole_admissible_set"])
+
+
+def test_the_marrow_is_shown_absent_from_the_fluid_rows_inequality_by_a_ratio_not_a_rate():
+    """The conclusion must need no catalytic constant and no concentration: it is a flux RATIO, which is
+    what makes it a theorem rather than an estimate."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    d = thm.does_the_marrow_reach_the_fluid_rows_inequality()
+    lo, hi = d["the_flux_the_enzyme_must_destroy_locally_as_a_share_of_the_plasma_pool_per_day"]
+    assert 0.0 < lo < hi < 0.3, (
+        "if the local requirement were not an order of magnitude below the demonstrated systemic "
+        "capacity the argument would need a rate constant and would stop being a theorem"
+    )
+    assert "NO" in d["the_answer"]
+    assert d["the_residual_this_leaves_and_it_is_the_honest_one"]
+
+
+def test_the_graft_is_rescored_and_not_inherited_as_refused():
+    """It left when nothing it was bought to permit still bound. That premise is false once the marrow is
+    the binding organ, so it returns -- but scored, including what it does NOT close."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    ways = thm.the_three_ways_to_satisfy_the_inequality()
+    key = [k for k in ways if k.startswith("2b")][0]
+    graft = ways[key]
+    assert "TUMOUR site" in graft["the failure region"], (
+        "the graft replaces the marrow as a HOST organ and the record must say that it does not "
+        "replace it as a tumour site, or the marrow row reads closed on the wrong claim"
+    )

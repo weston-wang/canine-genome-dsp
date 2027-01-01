@@ -66,6 +66,58 @@ def live_claims() -> dict:
         **_the_brain(),
         **_what_the_death_charge_is_made_of(),
         **_the_allocation_graded_on_every_site(),
+        **_the_programme_as_adopted(),
+    }
+
+
+def _the_programme_as_adopted() -> dict:
+    """Everything settled on 1 January: the dose and field adopted, the derived anatomy, the charges, and
+    the fluid row's two closers. Written because a figure reported as corrected is not corrected until
+    the function that renders the stored answer reads it from the store."""
+    from . import the_cns_stress_test as cns
+
+    graded = cns.the_whole_programme_graded_again()
+    window = cns.the_window_as_the_dominant_unknown(draws=2000)
+    censused = cns.the_new_window_censused()
+    share = cns.the_spinal_share_derived_for_a_dog()
+    breed = cns.the_breed_correction_applied(draws=2000)
+    sparing = cns.the_sparing_plan_as_delivered(draws=2000)
+    harm = cns.the_marrow_harm_of_complete_removal(draws=2000)
+    local = cns.the_local_depletion_route_charged(draws=2000)
+    both_derivations = cns.the_option_under_both_derivations(draws=2000)
+    at_once = cns.both_closers_at_once()
+    inherits = [k for k, v in cns.WHICH_CLOSER_INHERITS_THE_RADIOSENSITIVITY.items()
+                if v.startswith("INHERITS")][0]
+    does_not = [k for k, v in cns.WHICH_CLOSER_INHERITS_THE_RADIOSENSITIVITY.items()
+                if v.startswith("DOES NOT INHERIT")][0]
+    return {
+        "adopted_tablet_dose_mg": cns.ADOPTED_TABLET_DOSE_MG,
+        "adopted_field": cns.ADOPTED_FIELD,
+        "the_scored_alternative": cns.THE_SCORED_ALTERNATIVE,
+        "the_fluid_row_as_taken": cns.THE_FLUID_ROW_AS_TAKEN,
+        "the_closer_that_inherits_the_radiosensitivity": inherits,
+        "the_closer_that_does_not": does_not,
+        "places_in_hand_as_regraded": len(graded["in_hand_sites"]),
+        "places_forward_as_regraded": len(graded["sites_that_wait_on_the_forward_track"]),
+        "starvation_window_days": cns.STARVATION_WINDOW_DAYS,
+        "what_ends_the_starvation_window": censused["what_ends_it"],
+        "the_row_at_half_the_window": censused["rows"]["half the window"][
+            "share_of_the_measured_depth_range_that_supplies_it"],
+        "the_row_at_double_the_window": censused["rows"]["double the window"][
+            "share_of_the_measured_depth_range_that_supplies_it"],
+        "the_row_at_the_reports_alone": window["read_at_the_reports_alone"],
+        "the_row_under_the_windows_own_prior": window["read_under_the_prior"],
+        "one_subject_supports_no_rate": cns.ONE_SUBJECT_SUPPORTS_NO_RATE,
+        "the_derived_canine_spinal_share": share["the_derived_canine_range"],
+        "the_spinal_share_with_the_breed_correction": breed["corrected_for_a_non_large_breed"],
+        "the_marrow_harm_of_complete_depletion": harm["the_derived_marrow_charge"],
+        "the_hepatic_load_the_depletion_adds": harm["the_liver_does_not_bind_and_nothing_had_charged_it"]["hepatic_load"],
+        "the_fit_on_the_derived_share": both_derivations["readings"][f"{cns.ADOPTED_TABLET_DOSE_MG} mg/kg"]["fits_on_the_derived_canine_share"],
+        "the_fit_with_the_sparing_plan": sparing["the_fit_with_everything_applied"][f"{cns.ADOPTED_TABLET_DOSE_MG} mg/kg"],
+        "the_sparing_plan_fits_one_episode_in": sparing["what_it_does_to_the_session_and_therefore_to_the_anaesthetic_count"]["share_inside_the_tolerable_episode"],
+        "the_local_route_fits_the_tested_bound_in": local["second_closer_or_second_term_which_is_the_question_asked"]["share_where_it_fits_as_an_independent_closer_at_the_tested_bound"],
+        "the_local_route_as_a_second_term": local["second_closer_or_second_term_which_is_the_question_asked"]["share_where_it_fits_as_a_term_after_the_field"],
+        "marrow_headroom_with_both_closers": at_once["readings"][f"{cns.ADOPTED_TABLET_DOSE_MG} mg/kg, spine holds 0.375 of active marrow"]["headroom_left"],
     }
 
 
@@ -257,6 +309,42 @@ def render() -> str:
     days = ", ".join(str(d) for d in c["extinction_days"])
     return (
         "## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)\n"
+        f"\n"
+        f"**THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are\n"
+        f"given at {c['adopted_tablet_dose_mg']} mg/kg and the field is {c['adopted_field']}. The\n"
+        f"marrow-sparing modulated plan is the SCORED ALTERNATIVE and not the recommendation: it takes\n"
+        f"the redundant programme to {c['the_fit_with_the_sparing_plan']} of the joint space against\n"
+        f"{c['the_fit_on_the_derived_share']} without it, and it holds inside one anaesthetic episode in\n"
+        f"only {c['the_sparing_plan_fits_one_episode_in']} of the space. Graded whole on that programme,\n"
+        f"{c['places_in_hand_as_regraded']} places close in hand and {c['places_forward_as_regraded']}\n"
+        "wait forward, and the two are never summed.\n"
+        "\n"
+        f"**THE SPINE'S SHARE OF ACTIVE MARROW IS DERIVED FOR A DOG, NOT BORROWED FROM A HUMAN**:\n"
+        f"{c['the_derived_canine_spinal_share']} of the active pool, and\n"
+        f"{c['the_spinal_share_with_the_breed_correction']} once the breed correction is applied, which\n"
+        f"moves AGAINST the programme and is applied for that reason. Complete substrate depletion is\n"
+        f"charged at {c['the_marrow_harm_of_complete_depletion']} of the marrow budget, derived rather\n"
+        f"than swept flat, leaving {c['marrow_headroom_with_both_closers']} of headroom; it also adds\n"
+        f"{c['the_hepatic_load_the_depletion_adds']} of hepatic load, which nothing had charged and which\n"
+        "does not bind.\n"
+        "\n"
+        f"**THE FLUID INSIDE THE SKULL WITH DEPOSITS VISIBLE TAKES {c['the_fluid_row_as_taken'].upper()}.**\n"
+        f"The version that DOES NOT inherit the borrowed radiosensitivity is\n"
+        f"{c['the_closer_that_does_not']}, fitting in {c['the_local_route_fits_the_tested_bound_in']} of\n"
+        f"the space at the only window anyone has run; the version that DOES inherit it is\n"
+        f"{c['the_closer_that_inherits_the_radiosensitivity']}, fitting in\n"
+        f"{c['the_local_route_as_a_second_term']}. Taking both is what makes the site redundant, because\n"
+        "the two coverings fail for unrelated reasons.\n"
+        "\n"
+        f"**THE GOVERNING QUANTITY OF THE FORWARD HALF is {c['starvation_window_days']} days**, which is\n"
+        f"how long complete depletion has ever been run, in ONE healthy dog's progenitors. What ends it\n"
+        f"is {c['what_ends_the_starvation_window']}, so it bounds the evidence and carries a prior rather\n"
+        f"than a reading at the bound: the row reads {c['the_row_at_the_reports_alone']} at the reports\n"
+        f"alone and {c['the_row_under_the_windows_own_prior']} under that prior, against\n"
+        f"{c['the_row_at_half_the_window']} at half the window and {c['the_row_at_double_the_window']} at\n"
+        f"double it. ONE SUBJECT SUPPORTS NO RATE: neither figure is a measurement, each is a share of a\n"
+        "swept depth prior.\n"
+
         "\n"
         "*Generated by `core/current_position.render()`. Every figure here is recomputed from the\n"
         "package, and a test fails if this block drifts from it or if a superseded figure returns.*\n"
