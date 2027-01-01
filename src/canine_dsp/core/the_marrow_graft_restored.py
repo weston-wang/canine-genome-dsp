@@ -275,6 +275,9 @@ def the_graft_for_budget_and_a_targeted_product_for_depth(window_days: float = 2
         "with_a_brain_mass_too": gate["with_a_brain_mass_too"],
         "primed_donor_not_given": PRIMED_DONOR_NOT_GIVEN,
         "verdict": ("OPEN: the requirement is inside the declared grid but no canine construct has "
-                    "produced a kill rate, and CD204 sits on normal macrophages, which is unpriced."),
+                    "produced a kill rate. CD204 sitting on normal scavenger cells is PRICED, not open: "
+                    "metabolic.NORMAL_SCAVENGER_HARM_DEATHS carries it as a class assumption at "
+                    "maximum effect, 1 to 5 deaths over a cohort of 20, charged to the immune "
+                    "compartment, and the gate passes at both ends."),
         "what_it_turns_on": "the product's own kill rate, swept, and the harm of hitting normal macrophages",
     }

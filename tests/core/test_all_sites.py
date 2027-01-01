@@ -72,3 +72,16 @@ def test_more_injections_into_the_fluid_ask_less_of_each_and_cost_more_anaesthet
     for k in c:
         for row in c[k]["by_cells_lost_reading"].values():
             assert row["closes_at_the_viability_ceiling"] or not row["closes_at_the_death_readout"]
+
+
+def test_the_fluid_harm_is_priced_rather_than_left_as_a_reason_to_stay_open():
+    r = a.the_harm_in_the_fluid_priced(n=4000)
+    # the frightening harm is not the binding one, and the arithmetic says why
+    twenty = r["by_number_of_injections"][20]
+    assert (twenty["chemical_irritation_over_the_course"][1]
+            > 5 * twenty["infection_over_the_course"][1])
+    # and pricing it REFUSES the route rather than leaving it open
+    assert not twenty["inside_one_organ_budget_alone"]
+    assert r["verdict"].startswith("PRICED, AND PRICING IT REFUSES THE ROUTE")
+    # each harm charged to the organ injured
+    assert "organ injured" in r["charged_to"]

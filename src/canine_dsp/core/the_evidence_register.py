@@ -181,7 +181,9 @@ FORWARD.update({
                                "so that reason does not transfer. THE ENGAGER IS RE-SCORED in "
                                "the_engager_outside_the_skull(). The conjugate and the radionuclide "
                                "add a marrow-limiting payload to the same antibody and are not swept. "
-                               "CD204 is on normal macrophages, which is unpriced for all three.",
+                               "CD204 is on normal macrophages; that harm is PRICED in "
+                               "metabolic.NORMAL_SCAVENGER_HARM_DEATHS as a class assumption at "
+                               "maximum effect and the gate passes at both ends.",
         "rate": "DERIVED and swept for the engager over the cell-kill grid at antibody access.",
         "kept_by": "core/buildable.py",
     },

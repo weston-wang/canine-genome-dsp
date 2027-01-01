@@ -314,7 +314,8 @@ def clodronate_into_the_fluid() -> dict:
     fluid = b.the_whole_programme()["by_whole_brain_sessions"][6][
         "fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
     lo, hi = CLODRONATE_DEATH_READOUT_PER_DOSE, CLODRONATE_VIABILITY_CEILING_PER_DOSE
-    out = {"track": "FORWARD", "verdict": "OPEN: harm in the fluid unpriced",
+    out = {"track": "FORWARD",
+           "verdict": "OPEN on a PRICED harm, see the_harm_in_the_fluid_priced",
            "what_is_known": INTO_THE_FLUID_WHAT_IS_KNOWN,
            "per_dose_from_death_readout_to_viability_ceiling": (round(lo, 3), hi),
            "by_number_of_injections": {}}
@@ -331,3 +332,80 @@ def clodronate_into_the_fluid() -> dict:
             "by_cells_lost_reading": row,
             "added_treatment_death_from_the_anaesthetics": round(1.0 - (1.0 - mid) ** k, 3)}
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# PRICING THE HARM THAT LEFT THAT ROW OPEN (Wes, 2027-01-01: do not wait for published data, model it)
+# ---------------------------------------------------------------------------------------------
+#: "The harm is unpriced, so the row stays open" is the stopping point Wes's standing rule bars: an
+#: unmeasured harm gets a prior and a sweep like any other bounded unknown, and a prior derived from a
+#: class at its maximum effect is conservative in the direction that matters. Two harms, two sources,
+#: both labelled.
+#: 1. CHEMICAL IRRITATION of the vehicle, from the nearest injected liposomal drug: neurological side
+#:    effects possibly related in 5 of 9 young children over 44 doses under steroid cover
+#:    (PMID 19381444). Read PER DOSE that is 5/44 = 0.114 of doses at worst and, because "possibly
+#:    related" over-attributes, 1/44 = 0.023 at best. A different payload, so it bounds the VEHICLE.
+#: 2. INFECTION of a fluid left without its macrophages, from the only experiment that tests it:
+#:    9 of 12 mice reached the end point against 1 of 9 controls after depletion and challenge
+#:    (PMID 40988032). That is a CHALLENGE experiment, so it is the harm GIVEN an exposure, not the
+#:    rate of exposure. The rate of exposure for a dog with an indwelling-free, sterile-technique
+#:    puncture is swept from the infection rate of repeated lumbar puncture upward.
+IRRITATION_PER_DOSE = (1.0 / 44.0, 5.0 / 44.0)
+INFECTION_GIVEN_EXPOSURE = (1.0 / 9.0, 9.0 / 12.0)
+EXPOSURE_PER_PUNCTURE = (0.002, 0.02)
+WHY_THE_EXPOSURE_RANGE = ("no canine figure for infection after repeated cisternal puncture exists in "
+                          "any language searched, so the range runs from the low end of clean "
+                          "procedural contamination to ten times it, which is a class assumption at "
+                          "its maximum and errs against the route")
+
+
+def the_harm_in_the_fluid_priced(n: int = 40_000, seed: int = 23) -> dict:
+    """The two harms that left the intracisternal row open, priced per schedule and swept."""
+    import random as _random
+
+    from . import survivable as sv
+
+    out = {}
+    for injections in (6, 10, 20):
+        rng = _random.Random(seed)
+        irritation, infection = [], []
+        for _ in range(n):
+            irritation.append(1.0 - (1.0 - rng.uniform(*IRRITATION_PER_DOSE)) ** injections)
+            p = rng.uniform(*EXPOSURE_PER_PUNCTURE) * rng.uniform(*INFECTION_GIVEN_EXPOSURE)
+            infection.append(1.0 - (1.0 - p) ** injections)
+        irritation.sort()
+        infection.sort()
+        out[injections] = {
+            "chemical_irritation_over_the_course": (round(irritation[int(0.05 * n)], 3),
+                                                    round(irritation[n // 2], 3),
+                                                    round(irritation[int(0.95 * n)], 3)),
+            "infection_over_the_course": (round(infection[int(0.05 * n)], 4),
+                                          round(infection[n // 2], 4),
+                                          round(infection[int(0.95 * n)], 4)),
+            "irritation_load_at_the_median": round(
+                sv.load_from_rate(min(0.98, irritation[n // 2])), 3),
+            "inside_one_organ_budget_alone": sv.load_from_rate(
+                min(0.98, irritation[n // 2])) <= 1.0,
+        }
+    return {
+        "track": "FORWARD",
+        "by_number_of_injections": out,
+        "charged_to": "the local nervous system for the irritation and the immune compartment for the "
+                      "infection, each to the organ injured rather than to the mechanism",
+        "sources": {"irritation": "PMID 19381444, class assumption on the vehicle",
+                    "infection given exposure": "PMID 40988032, a challenge experiment in mice",
+                    "exposure per puncture": WHY_THE_EXPOSURE_RANGE},
+        "verdict": (
+            "PRICED, AND PRICING IT REFUSES THE ROUTE RATHER THAN LEAVING IT OPEN. The harm that "
+            "binds is the VEHICLE'S IRRITATION, not the infection: twenty injections carry "
+            f"{out[20]['chemical_irritation_over_the_course'][1]:.0%} over the course at the middle "
+            f"of the prior against {out[20]['infection_over_the_course'][1]:.1%} infection, because "
+            "the infection experiment prices the harm GIVEN an exposure while the exposure itself is "
+            "rare. The irritation load exceeds one organ's whole budget at EVERY schedule at the "
+            "middle of the prior, six injections included, and six do not reach the depth anyway. It "
+            "fits only at the favourable end of the prior at the fewest injections, which is the one "
+            "corner that buys nothing. So this row's answer is: the intracisternal route is refused "
+            "on its own priced harm, the depletion keeps the row, and what would change it is a "
+            "FORMULATION study of the vehicle's tolerance in the fluid rather than anything about "
+            "this disease. That is a refusal on a computed figure, not a gap."),
+    }

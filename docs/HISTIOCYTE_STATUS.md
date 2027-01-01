@@ -87,7 +87,7 @@ is also why age is not an input to this search at all.
   A hold buys the window times one plus margin over growth and the disease then returns, so it
   postpones the failure mode rather than removing it. 0 rows
   reach even ten years that way; the best reaches 8.14, which is a non-answer and not a near miss.
-* **The dog survives the treatment in 0.688**, one minus whole-course
+* **The dog survives the treatment in 0.726**, one minus whole-course
   treatment mortality. The operation that delivers the entry condition is inside that figure:
   the craniotomy is the largest single mortality term on the line, 21 of 160 dogs by day 30
   (PMID 30668253), with sixteen anaesthetic episodes beside it.
@@ -6850,3 +6850,49 @@ different molecule. A rate that clears a row it cannot reach is the reached-is-n
 and CSF1 recruits the histiocytoid bulk, so the measured shrinkage is largely loss of *recruited*
 cells of our tumour's lineage rather than of a clone — the right cell type, the wrong clonality. It is
 carried on the forward track as a labelled transfer and swept.
+
+## 2027-01-01 — the one-session question derived, not waited for
+
+Wes: *"I told you to not wait for published data, remember you were supposed to computationally model
+it in these scenarios."* He is right, and the spine-and-brain session was the clearest breach of that
+rule left on the line: a saving worth 4.3 points of survival at a year, parked as uncharged pending
+one canine craniospinal planning report. Naming the publication that would settle a question is the
+same stopping point as proposing the assay.
+
+`core/one_anaesthetic_or_two.py` derives it from machine specifications and anatomy, because this one
+is physics and geometry. A fraction is setup and imaging per isocentre plus beam-on for the dose, and
+a linear accelerator's field size does not depend on the species, so human craniospinal geometry and
+the machine limits transfer, labelled. What does not transfer is how long a dog may be held under,
+which is charged as a class assumption at 45–90 minutes and named as the dominant unknown. Target
+length is derived from this line's own anchor — the beagle cord studies irradiated 20 cm of cord — plus
+the brain, giving 40–62 cm for a non-large breed.
+
+| machine | isocentres | minutes under (median, 5th–95th) | share treatable in one episode |
+| --- | --- | --- | --- |
+| C-arm linear accelerator | 2 (target exceeds the 40 cm field) | 41.0 (33.7–48.3) | **99%** |
+| helical tomotherapy | 1 (no junction) | 47.9 (37.5–59.9) | **90%** |
+
+The two machines differ exactly as the physics says: a C-arm needs a junction and pays in setup, a
+helical machine treats the length continuously and pays in beam-on. Both fit inside one episode across
+almost all of the swept space, so **the saving is charged**: `net_survival.SPINE_SHARES_THE_SESSION`
+is now true, the episode count is **16** rather than 26, and a dog presenting in the brain now survives
+the treatment with probability **0.724** rather than 0.686. Both ends stay reported — 16 episodes and
+0.272, against 26 and 0.315 — and the stratum that decides it is the **machine**, not the dog; body
+length enters only through the C-arm field limit, where a non-large breed binds least.
+
+### Swept the branch for the same shape, and found two
+
+**The intracisternal row read "open because the harm is unpriced."** Now priced
+(`all_sites.the_harm_in_the_fluid_priced`), with the vehicle's irritation from the nearest injected
+liposomal drug (5 of 9 children over 44 doses, PMID 19381444, a ceiling on the vehicle) and infection
+from the only experiment that tests it (9 of 12 mice against 1 of 9 after depletion and challenge,
+PMID 40988032 — the harm *given* an exposure, with the exposure itself swept). **Pricing it refuses the
+route rather than leaving it open**: the binding harm is the irritation, not the infection — 76% over
+the course at twenty injections against 7.6% infection — and the irritation load exceeds one organ's
+whole budget at every schedule that reaches the depth. The depletion keeps that row, and what would
+move this one is a formulation study of the vehicle, not a dog study.
+
+**Two stale notes said a harm was unpriced when it had been priced.** The CD204 cell product's effect
+on normal scavenger cells is carried in `metabolic.NORMAL_SCAVENGER_HARM_DEATHS` as a class assumption
+at maximum effect, yet `the_marrow_graft_restored` and `the_evidence_register` still described it as
+unpriced. Corrected — the reverse of credit left behind, and just as misleading.

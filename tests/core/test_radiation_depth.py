@@ -9,8 +9,9 @@ from canine_dsp.core import the_marrow_graft_restored as graft
 def test_the_course_being_credited_is_the_one_the_programme_already_pays_for():
     paid = [e for e in ns.PROGRAMME_OF_RECORD if "radiation" in e.name]
     # one anaesthetic per fraction, over every field the programme gives, not the bed alone
-    expected = (ns.FRACTIONS_BY_PART["lesion bed"] + ns.FRACTIONS_BY_PART["whole brain"]
-                + ns.FRACTIONS_BY_PART["spine"])
+    expected = ns.FRACTIONS_BY_PART["lesion bed"] + ns.FRACTIONS_BY_PART["whole brain"]
+    if not ns.SPINE_SHARES_THE_SESSION:
+        expected += ns.FRACTIONS_BY_PART["spine"]
     assert any(e.times == expected for e in paid), (
         "the anaesthetic count must follow the radiation plan: bed, whole brain and spine")
     assert rd.COURSE_OF_RECORD == ((10, 4.0),)

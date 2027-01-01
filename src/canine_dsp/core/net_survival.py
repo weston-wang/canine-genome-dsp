@@ -242,15 +242,30 @@ FRACTIONS_BY_PART = {"lesion bed": 10, "whole brain": 6, "spine": 10}
 ANAESTHETIC_EPISODES_WERE_COUNTED_FOR = "the lesion bed alone"
 
 
-def radiation_anaesthesia(whole_brain_sessions: int = 6) -> Episode:
+#: THE SPINE RIDES ALONG, AND IT IS COMPUTED RATHER THAN PARKED. Whether the spine can be treated in
+#: the same anaesthetic as a brain fraction was derived from machine specifications and anatomy in
+#: `one_anaesthetic_or_two` rather than left waiting on a canine craniospinal report: the time under
+#: comes out at 34-60 minutes against a 45-90 minute episode, and the whole target shares one episode
+#: in 90% of the swept space on a helical machine and 99% on a C-arm machine with two isocentres. So
+#: the spine's ten fractions ride with ten of the sixteen brain fractions and the count is 16, not 26.
+#: The share is robustness over the inputs; the dominant unknown is the anaesthetic tolerance.
+SPINE_SHARES_THE_SESSION = True
+
+
+def radiation_anaesthesia(whole_brain_sessions: int = 6,
+                          spine_shares_the_session: bool = SPINE_SHARES_THE_SESSION) -> Episode:
     """One anaesthetic episode per fraction, counted over every field the programme gives."""
-    times = FRACTIONS_BY_PART["lesion bed"] + whole_brain_sessions + FRACTIONS_BY_PART["spine"]
+    times = FRACTIONS_BY_PART["lesion bed"] + whole_brain_sessions
+    if not spine_shares_the_session:
+        times += FRACTIONS_BY_PART["spine"]
     return Episode(
         "anaesthesia, per radiation fraction", 0, 0, times=times, conditioning=(1.0, 1.0),
         paid_by_day=30.0, species="dog", stratified="published, not separable",
         why="A dog is anaesthetised once per fraction, and this programme gives three fields: the "
             f"lesion bed ({FRACTIONS_BY_PART['lesion bed']}), the whole brain "
-            f"({whole_brain_sessions}) and the spine ({FRACTIONS_BY_PART['spine']}). The count was "
+            f"({whole_brain_sessions}) and the spine ({FRACTIONS_BY_PART['spine']}), the last of "
+            "which rides in the same episode as a brain fraction where the derived session time "
+            "allows, which it does across most of the swept space. The count was "
             f"previously {FRACTIONS_BY_PART['lesion bed']}, which was "
             f"{ANAESTHETIC_EPISODES_WERE_COUNTED_FOR}: an undercharge left behind when the two wider "
             "fields were added. This is the contributor a single cohort percentage misses entirely, "
