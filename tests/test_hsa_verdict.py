@@ -450,3 +450,33 @@ def test_each_row_reports_how_many_closers_it_has(line):
         assert len(r[row]["what_every_other_agent_fails_for"]) >= 5
     # the brain row's forward list must never be empty
     assert r["brain_deposit"]["forward_closers"] >= 1
+
+
+def test_a_ceiling_may_be_taken_for_access_and_never_for_coverage():
+    from canine_dsp import hsa_proofs as P
+    assert P.ceiling_is_admissible("access") is True
+    assert P.ceiling_is_admissible("coverage") is False
+    for unnamed in ("reach", "", "penetration", None):
+        with pytest.raises((ValueError, TypeError)):
+            P.ceiling_is_admissible(unnamed)
+    # the rule must settle BOTH uses of the crawling speed by one property, not case by case
+    r = P.THE_CEILING_RULE["why_it_settles_this_line_s_caution"]
+    assert "FLOOR" in r and "never" in r
+    # and the object is filed per agent-and-target pair, not per agent
+    pair = P.THE_OBJECT_BELONGS_TO_THE_PAIR
+    assert "per pair" in pair["consequence_for_the_ledger"]
+    assert "ACCESS below its particle range" in pair["this_line_s_instance"]
+
+
+def test_the_narrowed_reason_is_guarded_rather_than_the_unchanged_verdict(line):
+    from canine_dsp import hsa_proofs as P
+    n = P.NARROWED_REASON_UNMOVED_ROW
+    assert "narrowed WHY" in n["the_instance_on_this_line"]
+    # the guard is on the REASON: restoring "the partners are weak" must fail a test
+    which = P.p29_rows_with_their_closer_counts()["brain_deposit"]["which"]
+    assert "only modality covering the whole target" in which
+    assert "weak" not in which
+    # and the row itself is unmoved, read from the store
+    from canine_dsp import hsa_verdict as V
+    assert P.p29_rows_with_their_closer_counts()["brain_deposit"]["closes_up_to_cells"] == \
+        V.STORED["proofs"]["brain_in_hand_closes_up_to_cells"]

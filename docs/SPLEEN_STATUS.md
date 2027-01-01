@@ -6604,3 +6604,42 @@ row. A row with a single closer is one correction from opening -- and on both ro
 is the agent with the MOST evidence behind it, not the least: the activator has a randomised trial in
 this tumour, the radiation has this tumour's own clonogenic curve. The fragility is structural, not
 evidential.
+
+## The ceiling rule, the object as a property of the pair, and a narrowed reason (2027-01-01)
+
+P31. A CEILING FLATTERS A COVERAGE AND PENALISES AN ACCESS. A transferred figure entering as ACCESS may
+be taken at its ceiling, because using a ceiling as a ceiling moves the answer against the conclusion.
+Entering as COVERAGE it is inadmissible, because there a ceiling flatters. Stated generally by the
+histiocyte line; it is the rule behind what this line said about its own crawling speed.
+IT SETTLES THE HARDER HALF THIS LINE HAD LEFT AS A CAUTION, and more tidily than the argument it
+replaces. The speed enters as ACCESS everywhere here, on the arrival row and inside the ventricular
+requirement alike, so the ceiling is admissible in both places and the consequence is the reading
+already recorded: every infiltration requirement is a FLOOR, "at least this much" and never "this much
+suffices". I had justified the two uses separately, one by the direction of its conclusion, when one
+property of the figure covers both.
+AUDIT OF EVERY TRANSFERRED FIGURE ON THIS LINE AGAINST THE RULE: the crawling speed, the nasal transfer
+factor and the PARP class selectivity are all ACCESS, all read at their ceiling, all still failing
+their requirement. The marker density ratio is a FLOOR by construction, since its comparison number is
+a detection limit. The vaccine's antigen positivity is COVERAGE and the record already refuses to let
+sample-level positivity bound cell-level coverage. The inhaled deposition is COVERAGE read near 1,
+which is the flattering end the rule forbids for a transfer -- and is admissible here only because it
+is MEASURED in dogs by that route. RESULT: no coverage figure on this line is a transfer read at its
+ceiling.
+
+THE OBJECT IS A PROPERTY OF THE AGENT-AND-TARGET PAIR, NOT OF THE AGENT. Two lines found this
+independently from opposite sides: their locally released enzyme is ACCESS for the fluid, which is
+connected and bulk-flowing, and COVERAGE against a visible deposit sitting in that fluid, because
+release inside the deposit sets its own interstitial floor; this line's alpha emitter is ACCESS below
+its particle range, where crossfire covers the deposit and even the target-negative cells in it, and a
+CAP above it. So no figure is filed as access or coverage once and for all: it is filed per pair, and a
+row that changes the target's size or state re-files it.
+
+A CORRECTION THAT NARROWS A REASON WITHOUT MOVING A ROW, recorded in the histiocyte line's shape. P27
+did not move the brain row. It narrowed WHY the row has a single closer: before, the radiation was the
+only closer and the partners happened to be weak; after, the radiation is the only modality covering
+the WHOLE target and every partial-coverage method is bounded by what it misses, so the partners cannot
+be strengthened into closers at all. What changed is the reason, and with it what a better delivery
+figure could ever buy, which is nothing. What did not change is the verdict, the deposit sizes the field
+clears, or the closer count. The old reason is marked where it is READ, in the row entry, rather than
+deleted, and the guard asserts the NEW REASON rather than the unchanged state, so a later session
+cannot restore "the partners are weak" without failing a test.

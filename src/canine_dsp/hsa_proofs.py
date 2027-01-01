@@ -2136,3 +2136,92 @@ THE_MIGRATION_SPEED_TRANSFER = {
                              "claim could stand. Reporting the route as live with a floor does not "
                              "need that; reporting it as closed does.",
 }
+
+
+# =============================================================================================
+# P31. THE CEILING RULE, AND THE OBJECT AS A PROPERTY OF THE AGENT-AND-TARGET PAIR
+# =============================================================================================
+# Stated generally by the histiocyte line; it is the rule behind what this line said about its own
+# use of the crawling speed, and it settles the harder half that was left as a caution.
+THE_CEILING_RULE = {
+    "statement": "A CEILING FLATTERS A COVERAGE AND PENALISES AN ACCESS. A transferred figure "
+                 "entering as ACCESS may be taken at its ceiling, because using a ceiling as a "
+                 "ceiling moves the answer against the conclusion. Entering as COVERAGE it is "
+                 "inadmissible, because there a ceiling flatters.",
+    "why_it_settles_this_line_s_caution": "the crawling speed enters as ACCESS everywhere on this "
+                                          "line -- on the arrival row and inside the ventricular "
+                                          "requirement alike -- so taking it at its ceiling is "
+                                          "admissible in both places, and the consequence is "
+                                          "exactly the reading already recorded: every infiltration "
+                                          "requirement is a FLOOR. 'At least this much', never "
+                                          "'this much suffices'. That is now a rule rather than a "
+                                          "caution, and it is tidier than the argument it replaces: "
+                                          "I had justified the two uses separately, one by the "
+                                          "direction of the conclusion, when one property of the "
+                                          "figure covers both.",
+    "the_test_to_apply": "name the object first, then ask whether the ceiling is being used as a "
+                         "ceiling. A ceiling read as a value is the defect in either object.",
+    "audit_of_every_transferred_figure_on_this_line": {
+        "the crawling speed (7.7 um/min, mouse, inflamed brain, 6 cells)": "ACCESS. Ceiling "
+            "admissible, and it makes every requirement it touches a floor.",
+        "the nasal transfer factor (1.0 to 2.1, rodent small molecules)": "ACCESS. Ceiling "
+            "admissible, and the row fails anyway because the required reach exceeds 1.",
+        "the PARP class selectivity range (1.0 to 1.4)": "ACCESS-like, a ratio. Read at the TOP of "
+            "the class range and the row still fails, which is the ceiling used as a ceiling.",
+        "the marker density ratio (at least 4.2)": "a FLOOR by construction, because the comparison "
+            "number is a detection limit, so the ceiling question does not arise.",
+        "the inhaled deposition (about 1 within the lung)": "COVERAGE -- and it is MEASURED in dogs "
+            "by that route, not transferred, which is why reading it near 1 is admissible. Had it "
+            "been a transfer, this value is precisely the flattering end the rule forbids.",
+        "the vaccine's antigen positivity": "COVERAGE, and the record already says sample-level "
+            "positivity does NOT bound cell-level coverage, which is the same refusal the rule "
+            "makes.",
+        "result": "NO COVERAGE FIGURE ON THIS LINE IS A TRANSFER READ AT ITS CEILING. The one "
+                  "coverage value near 1 is measured in the species and by the route.",
+    },
+}
+
+
+def ceiling_is_admissible(object_kind: str) -> bool:
+    """True where a transferred figure may be taken at its ceiling. Raises on an unnamed object."""
+    if object_kind not in ("access", "coverage"):
+        raise ValueError("name the object: 'access' or 'coverage', not %r" % object_kind)
+    return object_kind == "access"
+
+
+THE_OBJECT_BELONGS_TO_THE_PAIR = {
+    "finding": "a single figure can be BOTH objects depending on what it faces, so the object is a "
+               "property of the AGENT-AND-TARGET PAIR and not of the agent. Two lines found this "
+               "independently, from opposite sides.",
+    "their_instance": "a locally released enzyme is ACCESS for the fluid, which is connected and "
+                      "bulk-flowing, and COVERAGE against a visible deposit sitting in that fluid, "
+                      "because release inside the deposit sets its own interstitial floor.",
+    "this_line_s_instance": "the alpha emitter, from the other side: ACCESS below its particle range, "
+                            "where crossfire covers the whole deposit and even the target-negative "
+                            "cells in it, and a CAP above that range, where the unbound fraction "
+                            "beyond the crossfire is not covered. Same figure, same agent, object "
+                            "decided by the size of what it faces (P30).",
+    "consequence_for_the_ledger": "no figure may be filed as access or coverage once and for all. "
+                                  "It is filed per pair, and a row that changes the target's size or "
+                                  "state re-files it.",
+}
+
+# ---------------------------------------------------------------------------------------------
+# A CORRECTION THAT NARROWS A REASON WITHOUT MOVING A ROW. Copied from the histiocyte line's
+# handling, which is the right shape: mark the superseded share WHERE IT IS READ, and add a guard
+# asserting the new reason rather than the unchanged verdict.
+# ---------------------------------------------------------------------------------------------
+NARROWED_REASON_UNMOVED_ROW = {
+    "the_instance_on_this_line": "P27 did not move the brain row. It narrowed WHY the row has a "
+                                 "single closer. Before: the radiation is the only closer and the "
+                                 "partners happen to be weak. After: the radiation is the only "
+                                 "modality covering the WHOLE target, and every partial-coverage "
+                                 "method is bounded by what it misses, so the partners cannot be "
+                                 "strengthened into closers at all.",
+    "what_changed": "the reason, and with it what a better delivery figure could ever buy: nothing.",
+    "what_did_not": "the verdict, the deposit sizes the field clears, and the closer count.",
+    "how_it_is_recorded": "the old reason is marked where it is READ, in p29's row entry, rather "
+                          "than deleted; and the guard asserts the new reason, not the unchanged "
+                          "state, so a later session cannot restore 'the partners are weak' without "
+                          "failing a test.",
+}
