@@ -54,7 +54,12 @@ swept depth prior.
 **THE TWO ROWS THAT WERE OPEN, SCORED ON THE ARITHMETIC THAT FITS A CELL RATHER THAN A
 MOLECULE.** For a cell, encounter is decided by the volume it SWEEPS over its persistence, not by
 the volume the deposit occupies at one instant. The brain margin's inner rim closes in
-0.911 of its joint prior, on a budget that allows a median of
+0.911 of its joint prior -- NARROWED: that share read the migration shell
+depth as an access term when it is a coverage, so on its own the cell product clears the rim
+only where the shell reaches as deep as the margin, in 0.186 of draws, and below that it is
+capped near 0.27 logs against the rim's 3.87. The row stands because the rim lies inside the
+radiation field, which makes the product a partial second closer of the same order as the
+catheter. The budget allows a median of
 2 infusions, with no infusion affordable in
 0.089 of the space. The MARROW, the one genuinely open
 place, closes in 0.946 once arrival is computed that way: it needs a marrow
@@ -8796,3 +8801,44 @@ is recorded at that label.
 **So the enumeration is now complete with a computation on every axis.** The outer brain and the spine rest
 on one measured quantity; the catheter and the device both reduce the requirement and neither replaces it;
 and the search for a partner is closed with reasons rather than unfinished.
+
+## 2027-01-01 — ACCESS MULTIPLIES A RATE; COVERAGE CAPS THE TOTAL
+
+Relayed from the lymph node line, and **it narrows a verdict here**. An access figure of one half halves the
+speed and still reaches zero given time. A coverage figure of one half **caps** the total logs removable and
+no time, dose or potency recovers it. A record carrying only the first credits every focal, depot, ported or
+image-guided agent in the wrong shape. Every reach term on this line is now classified
+(`which_reach_terms_multiply_and_which_cap`):
+
+| term | which object |
+|---|---|
+| the ported cell at the rim | **BOTH, and I had only said the first** |
+| the catheter at the outer parenchyma | coverage, already stated as a ceiling |
+| the local enzyme in the fluid | access for the fluid; **coverage against a visible deposit in it** |
+| the barrier-opening gain | moot — carries no term, duty 0.16% |
+| the field | neither; it covers the whole target |
+| the marrow by swept volume | access — the homing fraction multiplies arrivals |
+
+### The rim row restated, and this is a narrowing
+
+I reported the inner rim closing in **0.917** of its joint prior. That share treated the migration shell
+depth as an access term. **It is a coverage term**: a cell that crawls no deeper than the shell never
+encounters what lies beyond it, at any effector-to-target ratio and for any lifetime. On its own the product
+clears the rim **only where the shell reaches as deep as the margin**, a depth inequality the prior satisfies
+in **0.186** of draws, and below that it is capped at about **0.27 logs against the rim's 3.87**.
+
+**The row still stands, and its reason has changed.** The rim lies inside the radiation field, which covers
+it wholly, so the field is the rim's closer and the cell product is a **partial second closer of the same
+order as the catheter** — about a quarter of a log — for the same logarithmic reason. The verdict is
+unchanged; what was wrong was why.
+
+### Why the swept-volume transfer is admissible for marrow, so the two lines do not disagree silently
+
+The lymph node line declined the same crawling-speed transfer because it is a ceiling from six cells in
+inflamed brain with no canine figure. It is taken here for one reason: **for marrow it enters as an access
+term**, so a ceiling used as a ceiling moves the answer in the **unfavourable** direction — it makes the
+required homing fraction look smaller than it is — and it was reported with that named as one of three
+self-flattering assumptions rather than netted. **What would change the answer:** a canine speed below the
+inherited ceiling raises the required homing fraction above the 0.03 a plain infusion achieves, at which
+point placement stops buying the compartment and the row returns to needing a homing receptor. It is **not**
+admissible anywhere it would enter as a coverage, because there a ceiling flatters.

@@ -479,3 +479,54 @@ def test_the_device_does_not_remove_the_dependence_on_the_one_measured_quantity(
     assert "SCALP" in thm.the_whole_head_field_derived()["where_the_harm_lands"], (
         "harm is charged to the tissue injured, not to the mechanism"
     )
+
+
+def test_every_reach_term_is_classified_as_access_or_coverage():
+    """Access multiplies a rate and time recovers a shortfall; coverage caps a total and nothing does.
+    A catalogue carrying only the first credits every focal or ported agent in the wrong shape."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.which_reach_terms_multiply_and_which_cap()
+    terms = r["every_reach_term_on_this_line_classified"]
+    for name, verdict in terms.items():
+        assert any(w in verdict for w in ("ACCESS", "COVERAGE", "NEITHER", "Moot")), (
+            f"{name} carries a reach figure without saying which object it is"
+        )
+    assert "BOTH" in terms["the ported cell at the rim"], (
+        "the rim carries an access term and a coverage term and they must not share a prior"
+    )
+    assert "COVERAGE against a VISIBLE DEPOSIT" in terms["the local enzyme in the fluid"], (
+        "an enzyme acting in fluid has full coverage of the fluid and not of a deposit sitting in it"
+    )
+
+
+def test_the_rim_share_is_marked_as_narrowed_where_it_is_read():
+    """The verdict is unchanged and its reason is not, which is exactly the case a guard must catch."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    margin = thm.the_margin_row_in_proof_form()
+    marks = [k for k in margin if "NARROWED" in k]
+    assert marks, "the share must carry its narrowing in the dict the report reads"
+    assert "COVERAGE term" in margin[marks[0]]
+    restated = thm.which_reach_terms_multiply_and_which_cap()[
+        "THE_RIM_ROW_RESTATED_AND_THIS_IS_A_NARROWING"]
+    assert restated["share_of_the_prior_with_s_at_or_above_m"] < margin[
+        "share_of_the_joint_prior_that_closes_the_rim"], (
+        "reading the depth term as a coverage must REDUCE what the product closes on its own"
+    )
+    assert restated["median_cap_logs"] < restated["rim_burden_logs"]
+    assert "INSIDE THE RADIATION FIELD" in restated["WHY_THE_ROW_STILL_STANDS"]
+
+
+def test_the_swept_volume_transfer_carries_its_reason_rather_than_disagreeing_silently():
+    """Another line declined the same transfer. The record must say why it is taken here and what would
+    change the answer, or two lines hold opposite choices with no reason between them."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    why = thm.which_reach_terms_multiply_and_which_cap()[
+        "WHY_THE_SWEPT_VOLUME_IS_ADMISSIBLE_FOR_MARROW_AND_THE_TWO_LINES_DO_NOT_SILENTLY_DISAGREE"]
+    assert "ACCESS term" in why and "WHAT WOULD CHANGE THE ANSWER" in why
+    assert "NOT admissible anywhere it would enter as a coverage" in why, (
+        "a ceiling used as a ceiling flatters a coverage and penalises an access, so the admissibility "
+        "is conditional on which object the term is"
+    )

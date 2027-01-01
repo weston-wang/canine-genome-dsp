@@ -1107,6 +1107,14 @@ def the_margin_row_in_proof_form(draws: int = 8000) -> dict:
             "share_allowing_none": round(sum(1 for n in infusions if n < 1) / len(infusions), 3),
         },
         "share_of_the_joint_prior_that_closes_the_rim": round(clears / draws, 3),
+        "*** NARROWED, READ which_reach_terms_multiply_and_which_cap ***": (
+            "THE SHARE ABOVE TREATED THE SHELL DEPTH AS AN ACCESS TERM. It is a COVERAGE term: a cell "
+            "that crawls no deeper than the shell never encounters what lies beyond it, at any "
+            "effector-to-target ratio and for any lifetime. On its own the product clears the rim only "
+            "where the shell reaches as deep as the margin, which the prior gives in 0.186 of draws, and "
+            "below that it is capped at about 0.27 logs against the rim's 3.87. THE ROW STILL STANDS "
+            "because the rim lies inside the radiation field, so the product is a PARTIAL second closer "
+            "of the same order as the catheter, not the rim's closer."),
         "THE_ANSWER": (
             "THE RADIATION AND THE INFUSIONS COEXIST ON THIS LINE TOO, so brain tissue gains a second "
             "closer for its inner rim that fails for a DISTANCE reason while the first closer is "
@@ -1422,4 +1430,91 @@ def the_whole_head_field_derived() -> dict:
             "one against an occult deposit. Unlike the tablets it is CONTINUOUS, duty 1.00, so the "
             "transient-agent objection does not apply and only the cycling fraction discounts it."),
         "kept_out_of_the_in_hand_count": True,
+    }
+
+
+# ------------------------------- access multiplies a rate; coverage caps a total. They are not the same.
+
+def which_reach_terms_multiply_and_which_cap(draws: int = 200000) -> dict:
+    """Relayed from the lymph node line and it CHANGES A VERDICT HERE.
+
+    An ACCESS figure of one half halves the speed and still reaches zero given time. A COVERAGE figure
+    of one half CAPS the total logs removable and no time, dose or potency recovers it. A catalogue
+    carrying only the first credits every focal, depot, ported or image-guided agent in the wrong shape.
+    """
+    import math
+    import random
+
+    rng = random.Random(20270101)
+    rim_burden_logs = math.log10(7382.0)
+
+    # The rim. A cell crawling in from the resection surface reaches a SHELL of depth s; the margin is
+    # infiltrated to depth m. Cells deeper than s are never encountered at any effector-to-target ratio,
+    # so s/m is a COVERAGE, not an access multiplier -- which I had not said.
+    cleared, caps = 0, []
+    for _ in range(draws):
+        s = rng.uniform(*MIGRATION_SHELL_DEPTH_MM)
+        m = rng.uniform(*MARGIN_INFILTRATION_DEPTH_MM)
+        c = min(1.0, s / m)
+        if s >= m:
+            cleared += 1
+        caps.append(float("inf") if c >= 1.0 else -math.log10(1.0 - c))
+    finite = sorted(x for x in caps if x != float("inf"))
+    median_cap = finite[len(finite) // 2] if finite else float("inf")
+
+    return {
+        "the_distinction": (
+            "ACCESS MULTIPLIES A RATE; COVERAGE CAPS THE TOTAL. The first is recoverable by time, dose "
+            "or potency and the second is not, so the two may not share a field or a prior."),
+        "every_reach_term_on_this_line_classified": {
+            "the ported cell at the rim": (
+                "BOTH, AND I HAD ONLY SAID THE FIRST. The infiltrating fraction is an ACCESS term and "
+                "multiplies how many effectors arrive. The migration shell depth against the margin "
+                "infiltration depth is a COVERAGE term and caps the total."),
+            "the catheter at the outer parenchyma": "COVERAGE, stated as a ceiling already.",
+            "the local enzyme in the fluid": (
+                "ACCESS for the fluid itself, which is a connected, bulk-flowing compartment, so full "
+                "coverage is defensible there. BUT COVERAGE against a VISIBLE DEPOSIT in that fluid, "
+                "because local release inside the deposit sets its own interstitial floor by the same "
+                "argument that excludes the enzyme from brain tissue. The clear-fluid row is unaffected; "
+                "the deposits row inherits a depth limit and that is where its port bound already sits."),
+            "the barrier-opening gain": (
+                "Moot: it carries no term at all, its duty being 0.16% of the course, and it was "
+                "zeroed long before this distinction arose."),
+            "the field": "NEITHER. It covers the whole target, which is why it cannot be replaced.",
+            "the marrow by swept volume": (
+                "ACCESS. The homing fraction multiplies arrivals and the swept volume is a RATE of "
+                "encounter, so time recovers a shortfall -- which is why the requirement came out as a "
+                "homing fraction below what a plain infusion achieves rather than as a ceiling."),
+        },
+        "THE_RIM_ROW_RESTATED_AND_THIS_IS_A_NARROWING": {
+            "what_I_reported": "closes in 0.917 of the joint prior",
+            "the_honest_form": (
+                f"THE CELL PRODUCT CLEARS THE RIM ON ITS OWN ONLY WHERE THE SHELL REACHES AS DEEP AS THE "
+                f"MARGIN, s >= m. That is a DEPTH INEQUALITY, not a share: below it the product is capped "
+                f"at -log10(1 - s/m) logs however many cells arrive and however long they live. The "
+                f"prior satisfies s >= m in {cleared / draws:.3f} of draws, and at median geometry the cap "
+                f"is {median_cap:.2f} logs against the rim's {rim_burden_logs:.2f}."),
+            "share_of_the_prior_with_s_at_or_above_m": round(cleared / draws, 3),
+            "median_cap_logs": round(median_cap, 2),
+            "rim_burden_logs": round(rim_burden_logs, 2),
+            "WHY_THE_ROW_STILL_STANDS": (
+                "THE RIM IS INSIDE THE RADIATION FIELD, which covers it wholly. So the field is the rim's "
+                "closer and the cell product is a PARTIAL SECOND CLOSER that reduces the requirement by "
+                f"about {median_cap:.2f} logs at median geometry -- the same order as the catheter buys "
+                "outside the field, and for the same logarithmic reason. The 0.917 was the share of a "
+                "prior in which I had treated a coverage as an access; the verdict is unchanged and ITS "
+                "REASON IS NOT."),
+        },
+        "WHY_THE_SWEPT_VOLUME_IS_ADMISSIBLE_FOR_MARROW_AND_THE_TWO_LINES_DO_NOT_SILENTLY_DISAGREE": (
+            "The lymph node line declined the same transfer because the crawling speed is a ceiling taken "
+            "from six cells in inflamed brain and it has no canine figure. TAKEN HERE FOR ONE REASON: for "
+            "MARROW it enters as an ACCESS term, so a ceiling used as a ceiling moves the answer in the "
+            "UNFAVOURABLE direction for the closure -- it makes the required homing fraction look SMALLER "
+            "than it is, and the result was reported with that named as one of three self-flattering "
+            "assumptions rather than netted. WHAT WOULD CHANGE THE ANSWER: a canine speed BELOW the "
+            "inherited ceiling raises the required homing fraction above the 0.03 a plain infusion "
+            "achieves, at which point placement stops buying the compartment and the row returns to "
+            "needing a homing receptor. It is NOT admissible anywhere it would enter as a coverage, "
+            "because there a ceiling flatters."),
     }
