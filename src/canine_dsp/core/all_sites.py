@@ -165,3 +165,129 @@ def soft_organs() -> dict:
         "moves the cells-lost reading towards 1.0, where the row is still 0.23 logs short at 100 "
         "mg/kg: it narrows the row and does not close it alone")
     return out
+
+
+def the_open_sites_with_the_forward_pair(n: int = 40_000, seed: int = 71) -> dict:
+    """FORWARD. Soft organs with the stop-then-kill pairing, liposomal clodronate, and both.
+
+    Every term is drawn from its derived prior in one joint sweep: the tablets' own cells-lost
+    reading (0.58-0.82), the second drug's achieved fraction of its in-dish effect (no barrier at
+    these organs, so entry is 1.0, the free level in blood), the dose intensity the marrow budget
+    allows it, and clodronate's fraction killed per dose. The pairing is credited only while the
+    cell is held in arrest, the conservative end of the one thing that cannot be derived. The
+    result is robustness over inputs, and the dominant term is named; it is not a share of dogs."""
+    import random
+
+    from . import arrest_then_senolytic as sen
+    from . import derived_not_blank as dnb
+
+    rng = random.Random(seed)
+    row = every_site()[sites.PERFUSED_SOFT_TISSUE]
+    need = row["logs_to_remove"]
+    at = {s: row["by_dose"][100][s]["logs_from_the_drugs"] for s in ebe.SHARES}
+    slope = (at[1.0] - at[0.58]) / (1.0 - 0.58)            # logs per unit of the cells-lost reading
+
+    def drug_logs(share: float) -> float:
+        return at[0.58] + slope * (share - 0.58)
+
+    allowed = sen.dose_intensity_the_budget_allows(n, seed)["draws"]
+    doses = ebe.WINDOW_DAYS / CLODRONATE_DOSE_INTERVAL_DAYS
+    hits = {"in hand": 0, "pairing": 0, "clodronate": 0, "both": 0}
+    cols = {"tablets' own reading": [], "pairing achieved": [], "pairing intensity": [], "clodronate per dose": []}
+    both = []
+    for _ in range(n):
+        share = rng.uniform(*sen.SHARE_RANGE)
+        plasma = dnb._loguniform(rng, *dnb.PLASMA_TOTAL_UM)
+        dish = dnb._loguniform(rng, *dnb.DISH_TOTAL_UM)
+        k = dnb._loguniform(rng, *dnb.DISH_EC50_OVER_DISH_LEVEL)
+        ratio = plasma / (dish * dnb.SERUM_DILUTION_IN_THE_DISH)
+        achieved = min(1.0, (ratio / (ratio + k)) * (1.0 + k))
+        duty = rng.choice(allowed)
+        conv = rng.uniform(*sen.CONVERSION_IN_A_DISH) * achieved * duty
+        f = dnb._loguniform(rng, *CLODRONATE_KILLED_PER_DOSE)
+        clod = -doses * math.log10(1.0 - f)
+        base, paired = drug_logs(share), drug_logs(sen.share_after(share, conv))
+        hits["in hand"] += base >= need
+        hits["pairing"] += paired >= need
+        hits["clodronate"] += base + clod >= need
+        ok = paired + clod >= need
+        hits["both"] += ok
+        both.append(1.0 if ok else 0.0)
+        for key, v in zip(cols, (share, achieved, duty, math.log(f))):
+            cols[key].append(v)
+    mean = sum(both) / n
+    var = mean * (1.0 - mean) or 1.0
+
+    def r2(xs):
+        mx = sum(xs) / n
+        vx = sum((x - mx) ** 2 for x in xs) / n or 1.0
+        cov = sum((x - mx) * (y - mean) for x, y in zip(xs, both)) / n
+        return cov * cov / (vx * var)
+
+    drivers = {k: round(r2(v), 3) for k, v in cols.items()}
+    return {"site": "soft organs", "track": "FORWARD",
+            "route_to_the_bar": "cells reach zero on or before the last dose",
+            "robustness": {k: round(v / n, 3) for k, v in hits.items()},
+            "variance_explained_by": drivers, "dominant_term": max(drivers, key=drivers.get)}
+
+
+#: THE PER-DOSE PRIOR, NARROWED FROM THE DOGS THEMSELVES, AND SPLIT INTO ITS STRATUM. Two of five dogs
+#: regressed after two or three doses over about ten weeks; three did not. "Regressed" is at least
+#: the response threshold, a 30% fall in diameter = volume to 0.343. If the tumour did not grow
+#: meanwhile that is 35% killed per dose over 2.5 doses; if it grew at this site's own bar for ten
+#: weeks it is 66%. The dish gave 45% and 69% in two lines. So in a dog whose tumour takes the
+#: liposome up, the fraction killed per dose is 0.35-0.69; in one whose tumour does not, it is
+#: taken as zero. The stratum is named by something seen without any assay: whether the lesions
+#: shrink on imaging after the first two doses.
+def clodronate_per_dose_in_a_responder() -> tuple:
+    remaining = 0.7 ** 3
+    doses = 2.5
+    still = 1.0 - remaining ** (1.0 / doses)
+    grown = math.exp(sites.growth_bar(sites.PERFUSED_SOFT_TISSUE) * 70.0)
+    growing = 1.0 - (remaining / grown) ** (1.0 / doses)
+    return (round(still, 3), round(min(growing, CLODRONATE_KILLED_PER_DOSE[1]), 3))
+
+
+def soft_organs_by_stratum() -> dict:
+    """FORWARD. Soft organs per named stratum, so no verdict is a share of dogs."""
+    lo, hi = clodronate_per_dose_in_a_responder()
+    need = soft_organs()["forward"]["liposomal clodronate every two weeks"]["by_cells_lost_reading"]
+    worst = max(v["killed_per_dose_needed"] for v in need.values())
+    return {
+        "lesions shrink after the first two doses": {
+            "killed_per_dose_in_this_stratum": (lo, hi), "most_needed_at_any_reading": worst,
+            "verdict": "REACHES ZERO at every cells-lost reading" if lo >= worst else "OPEN",
+            "route_to_the_bar": "cells reach zero on or before the last dose"},
+        "lesions do not shrink after the first two doses": {
+            "verdict": "OPEN on this agent; stop it after two doses",
+            "next": soft_organs()["forward"]["whole-body conditioning with the marrow graft"]},
+        "track": "FORWARD: the per-dose figure is derived, not measured",
+    }
+
+
+#: THE SAME AGENT GIVEN INTO THE FLUID. Parts, each demonstrated: the agent kills this tumour's cells
+#: by apoptosis at 5% by volume (PMID 19760220); injection into the cisterna magna is routine in
+#: dogs (PMID 25041580); a dog of 10 kg has roughly 20 mL of spinal fluid, so 1 mL gives the 5% the
+#: dish used with no barrier in the way. Not demonstrated: this agent by this route in a dog, so its
+#: harm to the normal macrophages of the meninges is unpriced and it is FORWARD. Uptake takes hours
+#: and death follows it, so the fluid's turnover does not cut the exposure the way it would a drug.
+def clodronate_into_the_fluid() -> dict:
+    from . import brain_end_to_end as b
+    from . import net_survival as ns
+
+    fluid = b.the_whole_programme()["by_whole_brain_sessions"][6][
+        "fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
+    lo, hi = clodronate_per_dose_in_a_responder()
+    out = {"track": "FORWARD", "per_dose_in_a_responder": (lo, hi), "by_number_of_injections": {}}
+    for k in (6, 10, 20):
+        row = {}
+        for s, cleared in fluid.items():
+            short = max(0.0, b.UNSEEN_BURDEN_LOGS[1] - cleared)
+            f = 1.0 - 10 ** (-short / k)
+            row[s] = {"killed_per_dose_needed": round(f, 3), "closes_at_the_low_end": lo >= f,
+                      "closes_at_the_high_end": hi >= f}
+        mid = math.sqrt(ns.ANAESTHETIC_RATE_RANGE[0] * ns.ANAESTHETIC_RATE_RANGE[1])
+        out["by_number_of_injections"][k] = {
+            "by_cells_lost_reading": row,
+            "added_treatment_death_from_the_anaesthetics": round(1.0 - (1.0 - mid) ** k, 3)}
+    return out

@@ -6412,3 +6412,21 @@ FORWARD, derived and in no count:
 - Whole-body conditioning with the graft: needs 0.03 / 0.18 / 0.38 per Gy; 100% / 94% / 49% of the prior.
 MARROW: drugs 0 logs; closes only by the second route to the bar, the donor cells' continuing kill,
 derived at 0.046-0.115/day against growth of 0.0807: holds in 50% of that range.
+
+## 2027-01-01: the three open sites, forward track, per named stratum (`core/all_sites.py`)
+
+One joint sweep for soft organs (`the_open_sites_with_the_forward_pair`): in hand 0%; the stop-then-kill
+pairing alone 0% (it only moves the reading towards 1.0, where the row is still 0.23 logs short);
+clodronate 41%; both 56%; dominant term clodronate's fraction killed per dose (68% of the variance).
+That term narrowed from the dogs (`clodronate_per_dose_in_a_responder`): 0.35-0.66 per dose where
+lesions shrink, zero where they do not. PER STRATUM, named by imaging after two doses:
+- lesions shrink: SOFT ORGANS REACH ZERO at every cells-lost reading (most needed 0.32 per dose).
+- lesions do not shrink: OPEN on this agent; whole-body conditioning with the graft is next
+  (needs 0.03-0.38 per Gy, 49-100% of the prior).
+FLUID INSIDE THE SKULL: the same agent injected into the cisterna (`clodronate_into_the_fluid`), every
+part demonstrated, the combination not. Ten injections close the band at the high end of the per-dose
+range at every reading and at the low end when all the tablets' effect is cell death; twenty close it
+at both ends; added treatment death 4.7% and 9.1% from the anaesthetics, against 19 points for four more
+whole-brain sessions. Harm to the normal macrophages of the meninges is unpriced.
+MARROW: forward only, by the second route to the bar; donor effect holds in 50% of its derived range,
+not narrowed tonight. Clodronate alone would need 0.68 per dose there, above its range.

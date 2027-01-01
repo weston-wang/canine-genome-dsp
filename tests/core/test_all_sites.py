@@ -42,3 +42,27 @@ def test_soft_organs_stay_open_in_hand_and_the_derived_agent_is_kept_on_the_forw
     assert need == sorted(need) and rob == sorted(rob, reverse=True)
     assert a.CLODRONATE_KILLED_PER_DOSE[1] == 0.69      # never above what the dish showed
     assert "takes up" in a.CLODRONATE_STRATUM
+
+
+def test_the_forward_pair_is_one_joint_sweep_and_adding_an_agent_never_lowers_the_result():
+    r = a.the_open_sites_with_the_forward_pair(n=6_000)
+    rob = r["robustness"]
+    assert rob["in hand"] == 0.0
+    assert rob["both"] >= max(rob["pairing"], rob["clodronate"])
+    assert r["track"] == "FORWARD" and r["dominant_term"] in r["variance_explained_by"]
+
+
+def test_the_clodronate_verdict_is_per_named_stratum_and_the_range_never_exceeds_the_dish():
+    lo, hi = a.clodronate_per_dose_in_a_responder()
+    assert 0.0 < lo < hi <= a.CLODRONATE_KILLED_PER_DOSE[1]
+    s = a.soft_organs_by_stratum()
+    assert set(s) == {"lesions shrink after the first two doses",
+                      "lesions do not shrink after the first two doses", "track"}
+    assert s["lesions do not shrink after the first two doses"]["verdict"].startswith("OPEN")
+
+
+def test_more_injections_into_the_fluid_ask_less_of_each_and_cost_more_anaesthetics():
+    c = a.clodronate_into_the_fluid()["by_number_of_injections"]
+    need = [c[k]["by_cells_lost_reading"][0.58]["killed_per_dose_needed"] for k in (6, 10, 20)]
+    cost = [c[k]["added_treatment_death_from_the_anaesthetics"] for k in (6, 10, 20)]
+    assert need == sorted(need, reverse=True) and cost == sorted(cost)
