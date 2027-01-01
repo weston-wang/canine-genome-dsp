@@ -8702,3 +8702,57 @@ is the one budget this agent does not touch.**
 | fluid, deposits visible | **two forward**: the local enzyme alone, or as a second term | depletion depth and window; radiation sensitivity |
 | seven soft organs | tablets + depletion, holding at the worst corner of every prior | nothing in the admissible set |
 | marrow | **one forward**: the compartment-homing cell product | homing fraction and persistence, not a ceiling |
+
+## 2027-01-01 — THE AXIS ENUMERATION FOR THE OUTER PARENCHYMA, RUN AGAINST THAT ROW ALONE
+
+Five refusals by five different mechanisms is the signature of either a closed search or an unexamined
+axis, so the axes were enumerated against this row by itself. **It does not come back empty, and it does
+not come back with a partner either.** Searched in English, and in Japanese and Chinese for the delivery and
+field axes; the canine convection literature is English-language, and the Japanese veterinary groups this
+project has mined repeatedly publish on lymphoma and histiocytic lines rather than on intracranial delivery.
+
+**One candidate was refused on the wrong row's criterion.** According to PubMed, convection-enhanced
+delivery exists in dogs with spontaneous intracranial tumours, is delivered **peritumorally** as well as
+intratumorally — which is this row's target — and its target coverage is measured rather than assumed:
+median 0.70, range 0.40–0.94 in 17 dogs, with no dose-limiting toxicity over a hundredfold dose range
+([DOI](https://doi.org/10.1093/neuonc/noaa196), PMID 32812637); 8 dogs with two mild complications and a
+median 54.9% tumour reduction ([DOI](https://doi.org/10.1007/s11060-018-2764-1), PMID 29350351); 9 of 10
+without complication ([DOI](https://doi.org/10.1016/j.wneu.2018.06.114), PMID 29960096). **It is bulk flow,
+not diffusion, so the interstitial floor argument does not apply to it at all.** This branch had refused it
+because its infusate leaks into the fluid spaces — which is the **fluid row's** criterion, not the tissue
+row's, and is the rejection-valid-only-for-its-own-model defect.
+
+### What convection actually buys, which is the surprise
+
+| | coverage | logs still left for the field | α the field then needs |
+|---|---|---|---|
+| worst coverage reported | 0.40 | 6.56 | 0.270 |
+| measured median | 0.70 | 6.26 | 0.258 |
+| best coverage reported | 0.94 | 5.56 | 0.229 |
+
+**GEOMETRIC COVERAGE IS NEARLY WORTHLESS AGAINST A LOGARITHMIC REQUIREMENT.** Covering 70% of the target
+removes 0.52 logs of the 6.79 the row needs, so the field's threshold falls only from 0.279 to 0.258 per Gy.
+Even the best coverage anyone has reported leaves 5.56 logs for the field. **A delivery method that reaches
+most of a target is not most of an answer.**
+
+**THE DEEP REASON THIS ROW HAS ONE CLOSER** is therefore not that the other modalities are weak. **It is
+that the field is the only one that covers the whole target, and coverage enters the requirement as a
+logarithm.** Any partial-coverage delivery — convection, a catheter, a depot, a migrating cell — is bounded
+by the part it misses, and the part it misses is almost the whole logarithm.
+
+### The field and fractionation axis is closed by an inequality, not a value
+
+Changing fraction size helps the tumour relative to late brain only if the **tumour's** α/β is the
+**smaller** of the two. The tumour is carried at 10 and late brain at 2, so larger fractions cost the brain
+faster than they gain the tumour **at every dose**. The existing schedule is already on the correct side of
+that inequality and **no re-fractionation can gain** — the same shape as this line's ordering result, an
+inequality between two ratios that no revision of either value can flip.
+
+### The answer for this row
+
+**Not empty, but not a partner either.** Convection is a real candidate, refused here for the wrong row, and
+it **reduces** the requirement rather than replacing it. Alternating electric fields are the one axis with
+nothing measured in a dog — they need no concentration and are continuous, so the duty argument protects
+them from the division-gating objection — and they are named as open with no number rather than scored.
+Everything else is refused with a computed reason. **So the outer brain and the spine rest on one measured
+quantity, and the search for a partner is closed with reasons rather than unfinished.**

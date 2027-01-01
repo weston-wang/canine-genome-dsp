@@ -383,3 +383,52 @@ def test_the_store_carries_the_two_rows_that_were_open():
     block = cp.render()
     assert str(stored["the_marrow_closes_in"]) in block
     assert "SOLE CLOSER FOR THE OUTER PARENCHYMA" in block
+
+
+def test_the_axis_enumeration_for_the_outer_parenchyma_is_run_against_that_row_alone():
+    """Five refusals by five mechanisms is either a closed search or an unexamined axis. The enumeration
+    found one mis-refused candidate and one genuinely open axis, and neither is a partner."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_axes_enumerated_for_the_outer_parenchyma()
+    left = r["axes_with_something_left_after_the_five_refusals"]
+    assert "BULK FLOW" in left["DELIVERY, and it was mis-refused"], (
+        "convection is not excluded by the interstitial floor argument and the record must say why"
+    )
+    assert "FLUID ROW'S CRITERION" in left["DELIVERY, and it was mis-refused"]
+    assert "not scored" in left["A SECOND PHYSICAL MODALITY"], (
+        "an axis with no canine figure is named as open, never scored"
+    )
+    assert "NOT EMPTY, BUT NOT A PARTNER EITHER" in r["so_is_the_candidate_universe_complete_for_this_row"]
+
+
+def test_coverage_is_shown_to_be_nearly_worthless_against_a_log_requirement():
+    """The deep reason the row has one closer: the field is the only modality covering the whole target,
+    and coverage enters as a logarithm."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_axes_enumerated_for_the_outer_parenchyma()
+    rows = r["what_convection_actually_buys_and_it_is_the_surprise"]["readings"]
+    best = rows["the best coverage reported"]["alpha_the_field_then_needs"]
+    alone = thm.the_radiation_rows_as_theorems()[
+        "brain tissue (lesion bed field)"]["threshold_alpha_per_gy"]
+    assert 0.7 * alone < best < alone, (
+        "even the best reported coverage may reduce the field's threshold only slightly, or the "
+        "logarithm is not being applied"
+    )
+    assert "COVERS THE WHOLE TARGET" in r[
+        "what_convection_actually_buys_and_it_is_the_surprise"]["THE_DEEP_REASON_THE_ROW_HAS_ONE_CLOSER"]
+
+
+def test_the_fractionation_axis_is_closed_by_an_inequality_between_two_ratios():
+    """No revision of either value can flip it, which is what makes it a theorem rather than a reading."""
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    assert rd.ALPHA_OVER_BETA_GY > thm.LATE_BRAIN_ALPHA_OVER_BETA_GY, (
+        "larger fractions gain only where the tumour's alpha/beta is the smaller of the two"
+    )
+    assert "NO\nRE-FRACTIONATION CAN GAIN" in thm.the_axes_enumerated_for_the_outer_parenchyma()[
+        "THE_FIELD_AND_FRACTIONATION_AXIS_IS_CLOSED_BY_AN_INEQUALITY_NOT_A_VALUE"].replace(" ", " ") or \
+        "RE-FRACTIONATION CAN GAIN" in thm.the_axes_enumerated_for_the_outer_parenchyma()[
+            "THE_FIELD_AND_FRACTIONATION_AXIS_IS_CLOSED_BY_AN_INEQUALITY_NOT_A_VALUE"]

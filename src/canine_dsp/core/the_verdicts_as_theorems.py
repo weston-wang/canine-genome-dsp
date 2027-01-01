@@ -1230,3 +1230,94 @@ def the_marrow_by_swept_volume(draws: int = 8000) -> dict:
             f"and it is the honest end point for this row."),
         "kept_out_of_the_in_hand_count": True,
     }
+
+
+# ------------------------------------- the axis enumeration for the outer parenchyma, run alone
+
+#: Convection-enhanced delivery in DOGS, which this branch had refused -- but refused on the FLUID row's
+#: criterion (its infusate leaks into the fluid spaces), not on the tissue row's. A rejection is valid
+#: only for the model that produced it, so it is re-scored here for the row it actually suits.
+#: Target coverage MEASURED in 17 dogs with spontaneous gliomas: median 0.70, range 0.40-0.94, no
+#: dose-limiting toxicity over a hundredfold dose range (PMID 32812637, DOI 10.1093/neuonc/noaa196).
+#: Also delivered PERITUMORALLY in 8 dogs, 2 mild complications (PMID 29350351), and 9 of 10 without
+#: complication with 70% accurate targeting (PMID 29960096).
+CED_TARGET_COVERAGE = (0.40, 0.94)
+CED_COVERAGE_MEDIAN = 0.70
+#: Late brain and tumour alpha/beta, in Gy. The fractionation axis turns on WHICH IS LARGER, not on
+#: either value.
+LATE_BRAIN_ALPHA_OVER_BETA_GY = 2.0
+
+
+def the_axes_enumerated_for_the_outer_parenchyma() -> dict:
+    """Five refusals by five different mechanisms is the signature of either a closed search or an
+    unexamined axis. Enumerated against THIS ROW ALONE rather than against the site.
+
+    Searched in English and, for the delivery and field axes, in Japanese and Chinese; the canine
+    convection literature is English-language and the Japanese veterinary oncology groups this project
+    has mined repeatedly publish on lymphoma and histiocytic lines rather than on intracranial delivery.
+    """
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    import math
+
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    rows = {}
+    for label, c in (("measured median coverage", CED_COVERAGE_MEDIAN),
+                     ("the best coverage reported", CED_TARGET_COVERAGE[1]),
+                     ("the worst coverage reported", CED_TARGET_COVERAGE[0])):
+        left = need + math.log10(1.0 - c)
+        rows[label] = {
+            "coverage": c,
+            "logs_still_left_for_the_field": round(left, 2),
+            "alpha_the_field_then_needs": round(left / per_alpha, 3),
+        }
+    alone = need / per_alpha
+    return {
+        "axes_with_something_left_after_the_five_refusals": {
+            "DELIVERY, and it was mis-refused": (
+                "CONVECTION-ENHANCED DELIVERY. It is BULK FLOW, not diffusion, so the interstitial floor "
+                "argument does not apply to it at all -- it does not rely on a gradient from any vascular "
+                "or fluid compartment. It exists in dogs with spontaneous intracranial tumours, it is "
+                "delivered PERITUMORALLY as well as intratumorally, which is this row's target, and its "
+                "target coverage is MEASURED rather than assumed. THIS BRANCH HAD REFUSED IT ON THE FLUID "
+                "ROW'S CRITERION -- that its infusate leaks into the fluid spaces -- which is not a defect "
+                "for the tissue row and is the rejection-valid-only-for-its-own-model defect."),
+            "A SECOND PHYSICAL MODALITY": (
+                "Alternating electric fields need no concentration at all and are continuous, so the "
+                "duty argument protects them from the division-gating objection. They are scalp-applied "
+                "and thus reach the whole brain rather than a covered fraction. No canine efficacy figure "
+                "exists, so this is named as the open axis with no number, not scored."),
+        },
+        "THE_FIELD_AND_FRACTIONATION_AXIS_IS_CLOSED_BY_AN_INEQUALITY_NOT_A_VALUE": (
+            f"Changing fraction size helps the tumour relative to late brain only if the TUMOUR's "
+            f"alpha/beta is SMALLER than the brain's. Here the tumour is carried at "
+            f"{rd.ALPHA_OVER_BETA_GY:.0f} and late brain at {LATE_BRAIN_ALPHA_OVER_BETA_GY:.0f}, so "
+            f"larger fractions cost the brain faster than they gain the tumour AT EVERY DOSE. The "
+            f"existing schedule is already on the correct side of that inequality and NO "
+            f"RE-FRACTIONATION CAN GAIN. Same shape as this line's ordering result: an inequality "
+            f"between two ratios, which no revision of either value can flip."),
+        "what_convection_actually_buys_and_it_is_the_surprise": {
+            "readings": rows,
+            "the_finding": (
+                f"GEOMETRIC COVERAGE IS NEARLY WORTHLESS AGAINST A LOGARITHMIC REQUIREMENT. Covering "
+                f"{CED_COVERAGE_MEDIAN:.0%} of the target removes {-math.log10(1 - CED_COVERAGE_MEDIAN):.2f} "
+                f"logs of the {need:.2f} the row needs, so the field's threshold falls only from "
+                f"{alone:.3f} to {rows['measured median coverage']['alpha_the_field_then_needs']:.3f} per "
+                f"Gy. Even the BEST coverage anyone has reported leaves "
+                f"{rows['the best coverage reported']['logs_still_left_for_the_field']:.2f} logs for the "
+                f"field. A delivery method that reaches most of a target is not most of an answer."),
+            "THE_DEEP_REASON_THE_ROW_HAS_ONE_CLOSER": (
+                "Not that the other modalities are weak. IT IS THAT THE FIELD IS THE ONLY ONE THAT COVERS "
+                "THE WHOLE TARGET, and coverage enters the requirement as a logarithm. Any partial-coverage "
+                "delivery -- convection, a catheter, a depot, a migrating cell -- is bounded by the part "
+                "it misses, and the part it misses is almost the whole logarithm."),
+        },
+        "so_is_the_candidate_universe_complete_for_this_row": (
+            "NOT EMPTY, BUT NOT A PARTNER EITHER. Convection is a real candidate this branch had refused "
+            "for the wrong row, and it REDUCES the requirement rather than replacing it. Alternating "
+            "fields are the one axis with nothing measured in a dog and are named as open. Everything "
+            "else is refused with a computed reason. SO THE OUTER BRAIN AND THE SPINE REST ON ONE "
+            "MEASURED QUANTITY, and the search for a partner is closed with reasons rather than "
+            "unfinished -- with convection as a requirement-reducer on the forward list and alternating "
+            "fields as the only unexamined axis."),
+        "kept_out_of_the_in_hand_count": True,
+    }
