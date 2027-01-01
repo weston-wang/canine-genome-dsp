@@ -124,7 +124,7 @@ def the_whole_programme() -> dict:
 #: taken by mouth every day (delivery_budget.time_averaged_log_effect), and no infused agent is in
 #: hand for them to carry. Their anaesthetics and their own risk stayed in the mortality ledger.
 #: A modality in the harm ledger and absent from the kill calculation is dropped, with this reason.
-NO_LONGER_GIVEN = ("anaesthesia, per sonication", "barrier opening, no implant")
+NO_LONGER_GIVEN = ns.NO_LONGER_GIVEN  # the ledger itself now drops them; kept for the comparison
 
 #: The burden in the fluid when nothing is visible. Eight logs is NOT a measurement: it is this
 #: line's imaging limit (one log under a visible 9-log mass, log_kill), so it is a bound from above.
@@ -140,7 +140,8 @@ def where_the_treatment_death_comes_from(n: int = 20_000, seed: int = 5) -> dict
         rng = random.Random(seed)
         return sum(ns.treatment_death(episodes, rng, marizomib, 365.0) for _ in range(n)) / n
 
-    record = tuple(ns.PROGRAMME_OF_RECORD)
+    # read the ledger AS IT STOOD, so the decomposition still shows what the sessions cost
+    record = tuple(ns.PROGRAMME_AS_IT_READ_WITH_THE_ULTRASOUND)
     each = {e.name: {"alone": round(death((e,), False), 3),
                      "denominator": f"{e.deaths} of {e.cohort}" if e.cohort else "per-episode range",
                      "times": e.times, "still_given": e.name not in NO_LONGER_GIVEN} for e in record}
@@ -149,7 +150,12 @@ def where_the_treatment_death_comes_from(n: int = 20_000, seed: int = 5) -> dict
     given = tuple(e for e in record if e.name not in NO_LONGER_GIVEN)
     no_operation = tuple(e for e in given if "craniotomy" not in e.name)
     return {"each_source": each,
-            "programme_of_record": round(death(record), 3),
+            "programme_of_record_as_it_read": round(death(record), 3),
+            "programme_of_record": round(death(tuple(ns.PROGRAMME_OF_RECORD)), 3),
+            "what_the_two_corrections_did": (
+                "dropping the ultrasound sessions lowers the charge and counting an anaesthetic per "
+                "fraction over all three radiation fields raises it; the second is the larger, so the "
+                "corrected ledger charges MORE than the one it replaces"),
             "without_the_ultrasound_sessions": round(death(given), 3),
             "without_the_ultrasound_sessions_or_the_operation": round(death(no_operation), 3)}
 

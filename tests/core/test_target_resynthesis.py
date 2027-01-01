@@ -133,8 +133,15 @@ def test_the_anaesthetic_episodes_are_counted_per_fraction_not_per_course():
     from canine_dsp.core import net_survival as ns
 
     rows = {e.name: e for e in ns.PROGRAMME_OF_RECORD}
-    assert rows["anaesthesia, per radiation fraction"].times == 10
-    assert rows["anaesthesia, per sonication"].times == 6
+    assert rows["anaesthesia, per radiation fraction"].times == (
+        ns.FRACTIONS_BY_PART["lesion bed"] + ns.FRACTIONS_BY_PART["whole brain"]
+        + ns.FRACTIONS_BY_PART["spine"])
+    # and it is more than the bed alone, which is what it used to be
+    assert rows["anaesthesia, per radiation fraction"].times > ns.FRACTIONS_BY_PART["lesion bed"]
+    # the sonication episodes have left the ledger with the agent that bought nothing
+    assert "anaesthesia, per sonication" not in rows
+    assert {e.name for e in ns.PROGRAMME_AS_IT_READ_WITH_THE_ULTRASOUND} - set(rows) == set(
+        ns.NO_LONGER_GIVEN)
     # Every row that repeats must carry a PER-EPISODE rate, never a whole-course one.
     for e in ns.PROGRAMME_OF_RECORD:
         if e.times > 1:

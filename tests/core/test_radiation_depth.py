@@ -8,7 +8,11 @@ from canine_dsp.core import the_marrow_graft_restored as graft
 
 def test_the_course_being_credited_is_the_one_the_programme_already_pays_for():
     paid = [e for e in ns.PROGRAMME_OF_RECORD if "radiation" in e.name]
-    assert any(e.times == 10 for e in paid), "ten fractions, ten anaesthetics, are in the ledger"
+    # one anaesthetic per fraction, over every field the programme gives, not the bed alone
+    expected = (ns.FRACTIONS_BY_PART["lesion bed"] + ns.FRACTIONS_BY_PART["whole brain"]
+                + ns.FRACTIONS_BY_PART["spine"])
+    assert any(e.times == expected for e in paid), (
+        "the anaesthetic count must follow the radiation plan: bed, whole brain and spine")
     assert rd.COURSE_OF_RECORD == ((10, 4.0),)
     # and the catalogue carries it as a rate over a short duty, the form a one-time depth vanishes in
     radiation = next(a for a in cat.agents_in(cat.LOCAL) if a.name == "radiation")

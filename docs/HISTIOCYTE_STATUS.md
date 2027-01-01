@@ -87,7 +87,7 @@ is also why age is not an input to this search at all.
   A hold buys the window times one plus margin over growth and the disease then returns, so it
   postpones the failure mode rather than removing it. 0 rows
   reach even ten years that way; the best reaches 8.14, which is a non-answer and not a near miss.
-* **The dog survives the treatment in 0.693**, one minus whole-course
+* **The dog survives the treatment in 0.688**, one minus whole-course
   treatment mortality. The operation that delivers the entry condition is inside that figure:
   the craniotomy is the largest single mortality term on the line, 21 of 160 dogs by day 30
   (PMID 30668253), with sixteen anaesthetic episodes beside it.
@@ -119,8 +119,6 @@ is also why age is not an input to this search at all.
   and the count was zero. The same study measures apoptosis directly, below the credited
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
-
-<details><summary>The block that stood here until the bar was reset, kept so the change is legible</summary>
 
 ## CURRENT POSITION, LATE 31 December 2026 (read this first; it supersedes the block below)
 
@@ -6659,3 +6657,27 @@ at the middle of the swept rate it does not — 333 days against a series that s
 168. The other seven rows are unchanged and were examined rather than assumed: the five in-hand rows
 are radiation and the tablets, whose lengths are dose limits a longer window cannot extend, and the
 two soft forward rows clear between 5 and 82 days, well inside every length in the prior.
+
+## 2027-01-01 — two corrections to the harm ledger, pulling opposite ways
+
+Both were owed, and neither could be left for the other.
+
+**The ultrasound sessions buy nothing and were still charged.** The route audit took the barrier
+opening's gain away, because it had been applied every day to an oral daily drug while six sessions
+are paid and the barrier reseals in about an hour. `brain_end_to_end` named the two episodes; the
+ledger itself still carried them, so every consumer of the ledger charged harm to an agent the
+programme no longer gives. They now leave `net_survival.PROGRAMME_OF_RECORD`, which keeps the old
+tuple as `PROGRAMME_AS_IT_READ_WITH_THE_ULTRASOUND` for the comparison.
+
+**The anaesthetic count was for one field while the programme pays for three.** Ten fractions was the
+lesion bed alone. The brain programme gives the bed (10), a whole-brain field (5, 6 or 10) and the
+spine (10), and a dog is anaesthetised once per fraction, so the count follows the plan:
+`net_survival.radiation_anaesthesia` builds it from `FRACTIONS_BY_PART`, 26 at the six-session plan.
+
+The second correction is the larger, so the corrected ledger charges **more** than the one it
+replaces: treatment death at a year 0.309 → 0.315, and at 30 days 0.213 → 0.276. The net-survival
+gate still passes at every horizon on every whole-brain plan (net against standard care +0.138 at
+30 days, +0.673 at a year on six sessions; +0.121 and +0.479 on ten). Three guards were pinned to the
+old state and were rewritten to assert why the figure holds — the anaesthetic count equals the
+fractions in the plan, and the departed episodes are absent from the ledger while the comparison
+stays visible.

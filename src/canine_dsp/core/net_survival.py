@@ -159,7 +159,7 @@ def _beta(rng: random.Random, k: float, n: float) -> float:
 #: one sonication per drug cycle. Anaesthesia is counted ONCE PER EPISODE and the surgical figure is
 #: NOT double-charged with it, because a 30-day post-operative death rate already contains the
 #: anaesthetic death for that episode.
-PROGRAMME_OF_RECORD = (
+PROGRAMME_AS_IT_READ_WITH_THE_ULTRASOUND = (
     Episode(
         "craniotomy, 30-day death", 21, 160, times=1, conditioning=(1.0, 1.5),
         paid_by_day=30.0, species="dog", stratified="none",
@@ -226,6 +226,46 @@ PROGRAMME_OF_RECORD = (
             "pre-existing low platelet count from an earlier drug.",
         source="41 dogs across two canine studies"),
 )
+
+#: TWO CORRECTIONS TO THE LEDGER, BOTH OWED AND BOTH IN CODE RATHER THAN IN PROSE, and they pull in
+#: OPPOSITE directions, which is why neither could be left for the other.
+#: (1) THE ULTRASOUND SESSIONS BUY NOTHING AND WERE STILL CHARGED. The route audit took the barrier
+#: opening's gain away (it was applied every day to an oral daily drug while six sessions are paid and
+#: the barrier reseals in about an hour), so the two episodes it brings are harm charged to an agent
+#: the programme no longer gives. brain_end_to_end named them; the ledger itself still carried them,
+#: so every consumer of the ledger charged them. They leave here.
+#: (2) THE ANAESTHETIC COUNT WAS FOR ONE FIELD WHEN THE PROGRAMME NOW PAYS FOR THREE. Ten fractions
+#: was the lesion bed alone; the brain programme gives the bed (10), a whole-brain field (5, 6 or 10)
+#: and the spine (10). A dog is anaesthetised once per fraction, so the count follows the plan.
+#: Correction (1) lowers the charge and (2) raises it. Reported together and at every plan.
+FRACTIONS_BY_PART = {"lesion bed": 10, "whole brain": 6, "spine": 10}
+ANAESTHETIC_EPISODES_WERE_COUNTED_FOR = "the lesion bed alone"
+
+
+def radiation_anaesthesia(whole_brain_sessions: int = 6) -> Episode:
+    """One anaesthetic episode per fraction, counted over every field the programme gives."""
+    times = FRACTIONS_BY_PART["lesion bed"] + whole_brain_sessions + FRACTIONS_BY_PART["spine"]
+    return Episode(
+        "anaesthesia, per radiation fraction", 0, 0, times=times, conditioning=(1.0, 1.0),
+        paid_by_day=30.0, species="dog", stratified="published, not separable",
+        why="A dog is anaesthetised once per fraction, and this programme gives three fields: the "
+            f"lesion bed ({FRACTIONS_BY_PART['lesion bed']}), the whole brain "
+            f"({whole_brain_sessions}) and the spine ({FRACTIONS_BY_PART['spine']}). The count was "
+            f"previously {FRACTIONS_BY_PART['lesion bed']}, which was "
+            f"{ANAESTHETIC_EPISODES_WERE_COUNTED_FOR}: an undercharge left behind when the two wider "
+            "fields were added. This is the contributor a single cohort percentage misses entirely, "
+            "because it scales with the SCHEDULE rather than with the drugs.",
+        source="rate drawn from the anaesthetic range below, not from a cohort of its own")
+
+
+#: Agents the programme no longer gives. Their harm leaves with them; nothing they were credited with
+#: is left behind either, because the audit had already taken their gain away.
+NO_LONGER_GIVEN = ("anaesthesia, per sonication", "barrier opening, no implant")
+
+PROGRAMME_OF_RECORD = tuple(
+    radiation_anaesthesia() if e.name == "anaesthesia, per radiation fraction" else e
+    for e in PROGRAMME_AS_IT_READ_WITH_THE_ULTRASOUND if e.name not in NO_LONGER_GIVEN)
+
 
 HARM_TABLE_CATEGORY_AUDIT = {
     "the_test": "every row must be (a) a DEATH, (b) ATTRIBUTABLE to that episode, (c) in a DOG, and "
