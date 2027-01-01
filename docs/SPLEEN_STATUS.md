@@ -7141,3 +7141,127 @@ so.
 Languages searched: English and Japanese. No PMC full text exists for the three older anchors
 (PMIDs 2808061, 7438321, 2525001 returned no PMCID), so those are abstract-level and nothing is
 credited beyond the bounds their abstracts state.
+
+## The uncalled sweep audited itself, and the gate's own input was frozen (2027-01-01)
+
+Two checks relayed from the lymph node line's census. Both bit here.
+
+### 1. The uncalled-function sweep was reporting cleaner than the code was
+
+The relayed finding is that an uncalled-function detector reported zero problems across 589
+functions and was wrong three times running, always in the direction of looking cleaner, and was
+only caught because it was made to find a planted fault first. This line's sweep had the same
+defect in its own form. It keyed on the **bare function name across the whole package**, so a
+function counted as reached whenever any module called something of the same name. Thirteen public
+names here are defined in more than one module, `audit` in nineteen of them, so one call to any
+`audit` marked the other eighteen as reached. Ten of the thirteen were hidden that way.
+
+Repaired by resolving each call against the caller's own import aliases; unresolvable bare names
+still count as reaching every definition of that name, which keeps the answer a floor rather than a
+claim. The snapshot moves from 167 to 176 uncalled public functions. The nine added are not new
+code; they are definitions the bare-name key had been hiding. Four were hidden behind a same-named
+call in another module, and `hidden_by_the_bare_name_key()` keeps them as a standing field rather
+than deleting the evidence.
+
+**The planted-fault requirement is now a test.** `planted_fault_is_found()` writes a module
+carrying the three shapes that fooled the other line's detector, and the guard fails unless this
+sweep reports all three while leaving a genuinely called function alone. Adopted as a standing rule
+for this line: no enumeration counts as clean until a planted fault has been found by that
+enumeration.
+
+### 2. What it then found: the bone route's own verdict, read by nothing
+
+`hsa_bone_coupling.verdict()` computes that row's status, and nothing in production read it. The
+only pointer to the module sat in `hsa_deterministic_closure`, which `hsa_routes.STALE_LAYER`
+already records as stale. The same shape as the budget function nothing called here, one level
+further out: the derivation done, the answer unread, and the pointer in the stale layer.
+
+Three repairs, none of which moves a verdict:
+
+- **The bone row now reaches the store** as `STORED["bone_row"]`, recorded as **OPEN** rather than
+  as the module's own wording of "partially closed". Preventing a consequence is not a closure and
+  there is no partial one. The reason is recorded with it: bone has the least access problem of any
+  site here, so a bone deposit is cleared for the same reason and in the same share of the space as
+  a liver or lung one. What stays open is deposits already structurally load-bearing before the
+  programme can act. Every measure found on every axis acts on a deposit that already exists.
+- **`BONE_DEPOSIT_SHARE = 0.0066` in `hsa_double_charge` was a transcribed literal** with a comment
+  naming its source module. The same travelling-literal defect as the residual range: a correction
+  in the deriving module would have left this copy reporting the old number while every guard
+  compared this module against itself. It is now checked against the deriving function by a test.
+- **A marrow-budget divergence, reported at both ends rather than silently wired.** The solver
+  reads 0.1826, the room left after the treatment's own marrow charges are refiled to the organs
+  injured. `hsa_bone_coupling.the_marrow_drawn_together()` computes **0.1464**, which also charges
+  the disease's own marrow burden against the same room. Whether a disease burden belongs in a
+  budget defined as treatment-caused serious events is not settled here, so both are computed:
+  worst margin 0.9307 at 0.1826 against **0.8946** at 0.1464. It costs dose, not a verdict, which
+  is the same result as the refiling itself. The code path that would have to change is named
+  (`hsa_optimize.MARROW_ROOM_AFTER_REFILING`).
+
+### 3. The frozen default that sits on what the gate rigs
+
+Of the 53 constants frozen as function defaults, 20 touch a quantity an audit would rig, and one
+pair is exactly the case the relay warns about: `net_survival` and `net_survival_against` took
+`disease_free_share` and `horizon` as **defaults**, and `disease_free_share` is the quantity
+`the_gate_bites()` exists to rig. Demonstrated rather than argued: rigging
+`SHARE_OF_DOGS_THAT_CLEAR` to 0.0 and calling the gate bare left the answer at 0.5539, unmoved.
+All four consumers now read it inside the body; the same call after the repair moves to −0.0038.
+No false negative was produced, because every existing rig site passes the share explicitly, but
+the next one would have passed vacuously. The standing rule is now held by a test: a constant a
+guard will flip is read inside the function body, never taken as a default argument.
+
+Languages searched: not applicable to this pass, which is an audit of this line's own code.
+
+## The oxygen effect was already inside the measurement (2027-01-01, correction to P35)
+
+Relayed from the histiocyte line against its own result, within the hour of mine, and it lands here.
+The check is general and worth keeping: **before crediting an agent that multiplies a measured
+parameter, ask what that measurement already contains.**
+
+Every log figure on this row rests on α = 0.00351/Gy and β = 0.03595/Gy², solved through SF2 = 0.86
+and SF5 = 0.40 from a clonogenic assay of a canine line of this tumour (Maeda 2016, PMID 27257868).
+A clonogenic assay is run in a dish under air, so those are **oxic** parameters and this line's
+survival model carries no hypoxic compartment at all. Two consequences, pulling opposite ways, both
+applied.
+
+**Against my own P35, and the refusal gets stronger.** The correct two-compartment form is
+S(h) = (1−h)·10^(−logs) + h·10^(−logs/q). A perfect hypoxic-cell sensitiser sets the second exponent
+equal to the first, returning S to exactly the h = 0 reading, and the h = 0 reading is what the model
+already uses. So the ceiling is **R ≤ 1 exactly**, for every SER and every hypoxic fraction. P35's
+bound R = 1 + (SER − 1)·h is withdrawn as stated; it credited the agent for restoring an oxygen
+effect the measured parameters had already granted. The verdict does not change and the proof is
+shorter: the cheapest corner needs R ≥ 1.366 and the ceiling is 1, so no enhancement ratio, dose,
+schedule or deposit size closes it, with no appeal to how big the hypoxic fraction is.
+
+**Against the programme, which is why it is applied at once rather than recorded as a caveat.**
+Where a deposit does have a hypoxic compartment, the recorded 2.86 logs at the deposit overstates
+what the field removes. At the worst oxygen enhancement ratio of 3.0:
+
+| hypoxic fraction | logs removed | logs lost | deposit closed |
+|---|---|---|---|
+| 0 | 2.86 | 0 | 724 cells |
+| 0.01 | 2.61 | 0.25 | 403 |
+| 0.05 | 2.16 | 0.70 | 145 |
+| 0.12 | 1.84 | 1.02 | 68 |
+| 0.30 | 1.46 | 1.40 | 29 |
+
+The subgroup's size bounds the **loss**, not the gain, which is this line's coverage-in-the-log
+argument applied to the resistant fraction rather than the reached one.
+
+**Why no closed cell moves, and this is the result rather than a reassurance.** The deposit sizes
+the field closes sit strictly inside the normoxic region: 10^2.86 = 724 cells against a 150 µm
+diffusion sphere of 1,767 cells, a margin of 2.44. So no deposit this field closes has a hypoxic
+compartment, and no deposit with one is closed by it. The correction lands entirely in a region
+already open, which it makes worse. Had the threshold exceeded the sphere, the closed thresholds
+would have been computed on the wrong compartment.
+
+**The dichotomy, not a share.** Either the deposit is inside the diffusion sphere, in which case it
+has no hypoxic compartment and the sensitiser is unnecessary, or it is outside, in which case the
+sensitiser is needed merely to return the row to the oxic reading the model already assumed, and
+that reading is itself short of closure. Never marginal, and in neither branch a closer.
+
+**Audit of the other sensitiser proofs, which is part of the check and not an exemption.** P3, P8,
+P15, P16 and P17 are unaffected. The assay contains the cell's own intact repair machinery, so an
+ATM, PARP, DNA-PK or demethylase inhibitor reduces sensitivity *below* that measured baseline, which
+is a legitimate multiplier on the measured curve. The double count is specific to the oxygen axis,
+and that distinction is now stated in code with a guard, so a later session cannot quietly extend
+P36 to every sensitiser.

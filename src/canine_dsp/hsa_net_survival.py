@@ -287,8 +287,8 @@ def _baseline_alive(horizon: float, rng: np.random.Generator, n: int) -> np.ndar
 
 def net_survival(programme: tuple[str, ...] | None = None,
                  episodes: dict | None = None,
-                 disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR,
-                 horizon: float = HORIZON_DAYS,
+                 disease_free_share: float | None = None,
+                 horizon: float | None = None,
                  n: int = 200_000, seed: int = 19) -> dict:
     """Alive under the programme against alive under no treatment. THE GATE.
 
@@ -299,6 +299,14 @@ def net_survival(programme: tuple[str, ...] | None = None,
     A dog alive at the horizon is one the programme did
     not kill AND whose tumour the programme held.
     """
+    # READ INSIDE THE BODY, not taken as a default: this is the quantity
+    # the_gate_bites() rigs, and a default is frozen at definition time, so a
+    # rig-and-re-run that flips the module constant and calls this bare would
+    # have passed vacuously. Demonstrated on 2027-01-01, then repaired.
+    if disease_free_share is None:
+        disease_free_share = SHARE_OF_DOGS_THAT_CLEAR
+    if horizon is None:
+        horizon = HORIZON_DAYS
     rng = np.random.default_rng(seed)
     tox = treatment_mortality(programme, episodes, n=n, seed=seed)
     alive_treated = (1.0 - tox["draws"]) * disease_free_share
@@ -354,10 +362,18 @@ def _comparator_alive(which: str, horizon: float, rng, n: int) -> np.ndarray:
 
 
 def net_survival_against(which: str, programme=None, episodes=None,
-                         disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR,
-                         horizon: float = HORIZON_DAYS,
+                         disease_free_share: float | None = None,
+                         horizon: float | None = None,
                          n: int = 200_000, seed: int = 19) -> dict:
     """The gate, against a named comparator rather than against nothing."""
+    # READ INSIDE THE BODY, not taken as a default: this is the quantity
+    # the_gate_bites() rigs, and a default is frozen at definition time, so a
+    # rig-and-re-run that flips the module constant and calls this bare would
+    # have passed vacuously. Demonstrated on 2027-01-01, then repaired.
+    if disease_free_share is None:
+        disease_free_share = SHARE_OF_DOGS_THAT_CLEAR
+    if horizon is None:
+        horizon = HORIZON_DAYS
     rng = np.random.default_rng(seed)
     tox = treatment_mortality(programme, episodes, n=n, seed=seed)
     alive = (1.0 - tox["draws"]) * disease_free_share
@@ -764,7 +780,7 @@ def _comparator_curve(which: str, t: float, rng, n: int) -> np.ndarray:
     raise ValueError(which)
 
 
-def survival_curve(programme=None, episodes=None, disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR,
+def survival_curve(programme=None, episodes=None, disease_free_share: float | None = None,
                    n: int = 100_000, seed: int = 31) -> dict:
     """Net survival at every point on the curve, against both comparators.
 
@@ -772,6 +788,12 @@ def survival_curve(programme=None, episodes=None, disease_free_share: float = SH
     alive thereafter; a dog it fails is on the untreated curve from the point of failure. Modelled
     simply: alive(t) = (1 - mortality paid by t) * (held + (1 - held) * untreated(t)).
     """
+    # READ INSIDE THE BODY, not taken as a default: this is the quantity
+    # the_gate_bites() rigs, and a default is frozen at definition time, so a
+    # rig-and-re-run that flips the module constant and calls this bare would
+    # have passed vacuously. Demonstrated on 2027-01-01, then repaired.
+    if disease_free_share is None:
+        disease_free_share = SHARE_OF_DOGS_THAT_CLEAR
     rng = np.random.default_rng(seed)
     rows = {}
     for t in CURVE_POINTS:
@@ -959,12 +981,18 @@ SHARED_IN_THE_TAMPONADE_STRATUM = ("splenectomy for a ruptured splenic mass",
                                    "pericardectomy with right-auricular resection")
 
 
-def tamponade_stratum(disease_free_share: float = SHARE_OF_DOGS_THAT_CLEAR, n: int = 100_000,
+def tamponade_stratum(disease_free_share: float | None = None, n: int = 100_000,
                       seed: int = 37) -> dict:
     """The pericardial-involvement group, re-scored against comparators that apply to it.
 
     The previous result is kept alongside, so the change is legible rather than silent.
     """
+    # READ INSIDE THE BODY, not taken as a default: this is the quantity
+    # the_gate_bites() rigs, and a default is frozen at definition time, so a
+    # rig-and-re-run that flips the module constant and calls this bare would
+    # have passed vacuously. Demonstrated on 2027-01-01, then repaired.
+    if disease_free_share is None:
+        disease_free_share = SHARE_OF_DOGS_THAT_CLEAR
     rng = np.random.default_rng(seed)
     programme = tuple(r["agent"] for r in DEATH_RISKS if r["episodes"] > 0)
     rows = {}

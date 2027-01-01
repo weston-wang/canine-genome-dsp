@@ -109,7 +109,18 @@ THE_RADIATION_COURSE_HAD_NO_ENTRY = {
                         "EPISODE COUNT comes from the protocol rather than from the default of 1.",
 }
 
-BONE_DEPOSIT_SHARE = 0.0066          # hsa_bone_coupling, the corrected prevention-side share
+# READ, NOT TRANSCRIBED. This was the literal 0.0066 with a comment naming hsa_bone_coupling as its
+# source -- the same travelling-literal defect as the residual range: the module that DERIVES the
+# figure (reading C of does_prevention_close_it, the adopted one) had no consumer, and a correction
+# there would have left this copy reporting the old number while every guard here compared this
+# module against itself. Surfaced 2027-01-01 by the module-resolved uncalled sweep.
+def _bone_deposit_share() -> float:
+    from canine_dsp import hsa_bone_coupling as B
+    return float(B.does_prevention_close_it(n=200_000)[
+        "share_of_dogs_lost_to_a_skeletal_event_on_this_programme"])
+
+
+BONE_DEPOSIT_SHARE = 0.0066          # the derived value, checked against _bone_deposit_share() by a test
 RADIATION_FRACTIONS = (1, 3)         # Nolan 2020, PMID 32048435
 
 

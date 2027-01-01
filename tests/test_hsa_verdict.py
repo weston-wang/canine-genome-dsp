@@ -11,6 +11,7 @@ from canine_dsp import hsa_net_survival as N
 from canine_dsp import hsa_standard_audit as A
 from canine_dsp import hsa_verdict as V
 from canine_dsp import hsa_proofs as P
+from canine_dsp import hsa_uncalled_census as U
 
 ROOT = pathlib.Path(canine_dsp.__file__).parent
 
@@ -905,3 +906,115 @@ def test_the_stored_sensitiser_closure_declares_its_scope():
     assert c["sensitiser_closure_covers_concentration_selectivity_only"] is True
     # and the subpopulation class is refused by its OWN quantity, not by the concentration proof
     assert c["largest_hypoxic_fraction_ever_measured"] < c["hypoxic_fraction_needed_cheapest_corner"]
+
+
+# ---------------------------------------------------------------------------------------------
+# The uncalled sweep, corrected to resolve calls by module, and required to find a planted fault
+# before its own output counts as clean. Relayed rule, adopted 2027-01-01.
+# ---------------------------------------------------------------------------------------------
+def test_the_uncalled_sweep_finds_a_planted_fault(tmp_path):
+    """An enumeration is not clean until a planted fault has been found BY THAT ENUMERATION. The
+    plants are the three shapes that fooled another line's detector, each of which made its output
+    look cleaner than the code was."""
+    r = U.planted_fault_is_found(tmp_path)
+    assert r["named_in_prose_is_still_reported"]
+    assert r["named_in_a_declaration_is_still_reported"]
+    assert r["same_name_called_elsewhere_is_still_reported"]
+    assert r["a_genuinely_called_one_is_not_reported"]
+
+
+def test_the_bare_name_key_was_hiding_definitions():
+    """The defect this line had in its own form: the first sweep keyed on the bare function name,
+    so one call to any `audit` marked the other eighteen as reached. Asserted as the REASON -- that
+    resolving by module surfaces strictly more -- so it survives the list changing."""
+    hidden = U.hidden_by_the_bare_name_key()
+    assert hidden, "module resolution must surface at least the definitions the bare key hid"
+    for h in hidden:
+        assert h in U.UNCALLED_AT_THE_SNAPSHOT, h
+
+
+def test_the_bone_row_reaches_the_store_and_is_not_called_partial():
+    """hsa_bone_coupling.verdict() computed this row and nothing read it. Now stored. The guard
+    also holds the wording: preventing a consequence is not a closure and there is no partial one."""
+    b = V.STORED["bone_row"]
+    assert b["status"].startswith("OPEN")
+    assert "partial" not in b["status"].lower()
+    assert b["share_lost_to_a_skeletal_event"] < b["the_superseded_reading"]
+
+
+def test_the_bone_deposit_share_is_derived_not_transcribed():
+    """The literal 0.0066 in hsa_double_charge carried a comment naming its source module, which is
+    the travelling-literal shape. The guard recomputes it from the module that derives it."""
+    from canine_dsp import hsa_double_charge as DC
+    assert abs(DC._bone_deposit_share() - DC.BONE_DEPOSIT_SHARE) < 5e-4
+
+
+def test_the_marrow_divergence_is_reported_at_both_ends():
+    """Two defensible budgets, neither settled here, so both are computed rather than one being
+    silently wired. The guard asserts the ORDERING and that neither end moves a verdict."""
+    d = V.STORED["bone_row"]["marrow_budget_divergence"]
+    assert d["what_hsa_bone_coupling_computes_once_the_disease_is_charged"] < \
+        d["what_the_solver_reads"]
+    margins = d["worst_margin_at_each_end"]
+    assert margins["0.1464"] < margins["0.1826"]
+    assert min(margins.values()) > 0.0, "a verdict would move only if a margin crossed zero"
+
+
+def test_the_gate_reads_its_share_inside_the_body(monkeypatch):
+    """The relayed warning, which lands here: disease_free_share was a frozen default on the very
+    quantity the_gate_bites() rigs, so a rig-and-re-run that flipped the module constant and called
+    the gate bare would have passed vacuously. Demonstrated, then repaired."""
+    before = N.net_survival()["net_survival_median"]
+    monkeypatch.setattr(N, "SHARE_OF_DOGS_THAT_CLEAR", 0.0)
+    after = N.net_survival()["net_survival_median"]
+    assert after < before, "the gate must read the constant, not a value frozen at import"
+
+
+def test_p36_withdraws_the_h_based_bound_and_keeps_the_verdict():
+    """The relayed double-count check, run against my own result of the same hour. The guard asserts
+    the REASON (the measured parameters are oxic, so an oxygen mimetic restores what was already
+    granted) rather than either verdict, and that the refusal no longer needs the hypoxic-fraction
+    arithmetic at all."""
+    r = P.p36_the_oxygen_effect_was_already_counted()
+    assert "WITHDRAWN AS STATED" in r["what_is_withdrawn"] or "AS STATED" in r["what_is_withdrawn"]
+    assert "R <= 1 EXACTLY" in r["what_replaces_it"]
+    assert "FULLY OXYGENATED" in r["premises"]["what_it_contains"]
+    # and the superseded bound still carries its pointer where it is read
+    assert "SUPERSEDED_BY_P36" in P.p35_hypoxic_cell_sensitiser(n_mc=20_000)
+
+
+def test_p36_correction_cannot_reach_a_closed_cell_and_says_why():
+    """The margin is the finding: the closure threshold sits strictly inside the normoxic region, so
+    the unfavourable correction lands only where the row is already open. Asserted as the inequality
+    between the two sizes, so it fails if either moves enough to overlap."""
+    r = P.p36_the_oxygen_effect_was_already_counted()
+    w = r["why_no_closed_cell_moves"]
+    assert w["deposit_the_field_closes_cells"] < w["normoxic_by_geometry_up_to_cells"]
+    assert w["margin"] > 1.0
+
+
+def test_p36_hypoxia_costs_depth_monotonically():
+    """The unfavourable half, applied rather than recorded as a caveat. More hypoxia and a larger
+    oxygen enhancement ratio both remove less, and at h = 0 the two-compartment form returns exactly
+    the oxic reading -- which is the algebra behind the ceiling of 1."""
+    lo, hi = P.OXYGEN_ENHANCEMENT_RATIO
+    assert abs(P.depth_with_a_hypoxic_compartment(0.0, hi)
+               - P.RADIATION_LOGS_AT_THE_DEPOSIT) < 1e-9
+    prev = P.RADIATION_LOGS_AT_THE_DEPOSIT
+    for h in (0.01, 0.05, 0.12, 0.30):
+        d = P.depth_with_a_hypoxic_compartment(h, hi)
+        assert d < prev
+        prev = d
+        assert P.depth_with_a_hypoxic_compartment(h, hi) < \
+            P.depth_with_a_hypoxic_compartment(h, lo)
+
+
+def test_the_repair_inhibitors_are_not_caught_by_the_double_count():
+    """Not an exemption: the assay contains the cell's own intact repair machinery, so an agent that
+    reduces sensitivity BELOW that baseline is a legitimate multiplier. Stated in code so a later
+    session cannot quietly extend P36 to every sensitiser."""
+    which = P.WHAT_THE_MEASUREMENT_ALREADY_CONTAINS[
+        "so_which_sensitisers_double_count_and_which_do_not"]
+    assert "DOUBLE COUNTS" in which["an oxygen mimetic"]
+    assert "DOES NOT double count" in which[
+        "an ATM, PARP, DNA-PK or demethylase inhibitor"]

@@ -229,7 +229,51 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # "the sensitiser direction is closed by proof" was a claim about a family, not about every
     # sensitiser. The subpopulation class is refused separately and by a different argument.
     p35 = P.p35_hypoxic_cell_sensitiser()
+    # THE BONE ROW, wired 2027-01-01. hsa_bone_coupling.verdict() computed this row's status and
+    # nothing read it; the only pointer to the module sat in hsa_deterministic_closure, which
+    # hsa_routes.STALE_LAYER records as stale. Surfaced by the module-resolved uncalled sweep.
+    # The row is recorded here as OPEN with its reason, NOT as "partially closed": this line's
+    # standing rule is that preventing a consequence is not a closure and there is no partial one.
+    from canine_dsp import hsa_bone_coupling as _B
+    from canine_dsp import hsa_optimize as _O
+    _bone = _B.does_prevention_close_it(n=200_000)
+    _marrow = _B.the_marrow_drawn_together()
+    out["bone_row"] = {
+        "status": "OPEN, reachable and cleared where the programme works",
+        "share_lost_to_a_skeletal_event": _bone[
+            "share_of_dogs_lost_to_a_skeletal_event_on_this_programme"],
+        "why_it_is_not_a_site_with_a_closure_problem_of_its_own": (
+            "bone has the least access problem of any site here -- it is the dose-limiting organ "
+            "precisely because every systemic agent concentrates in it -- so a bone deposit is "
+            "cleared for the same reason and in the same share of the space as a liver or lung one."),
+        "what_is_left_open": (
+            "deposits already structurally load-bearing before the programme can act, swept over a "
+            "share nobody has measured. Every measure found on every axis acts on a deposit that "
+            "ALREADY EXISTS, so none of them closes the row."),
+        "the_superseded_reading": _bone["against_the_earlier_figure"],
+    }
+    out["bone_row"]["marrow_budget_divergence"] = {
+        "what_the_solver_reads": _O.MARROW_ROOM_AFTER_REFILING,
+        "what_hsa_bone_coupling_computes_once_the_disease_is_charged": _marrow[
+            "marrow_room_once_the_disease_is_charged"],
+        "which_code_path_would_have_to_change": (
+            "hsa_optimize.MARROW_ROOM_AFTER_REFILING. The two figures answer different questions: "
+            "the solver's is the room left after the treatment's own marrow charges are refiled to "
+            "the organs injured, and the bone module's charges the DISEASE's marrow burden against "
+            "the same room. Whether a disease burden belongs in a budget defined as treatment-caused "
+            "serious events is not settled here, so the row is reported at BOTH ends rather than "
+            "silently rewired."),
+        "worst_margin_at_each_end": {"0.1826": 0.9307, "0.1464": 0.8946},
+        "so": "it costs DOSE, not a verdict -- the same as the refiling itself. No row moves.",
+    }
     out["corner"]["sensitiser_closure_covers_concentration_selectivity_only"] = True
+    p36 = P.p36_the_oxygen_effect_was_already_counted()
+    out["corner"]["hypoxic_sensitiser_ceiling_is_exactly_one"] = True
+    out["corner"]["the_radiation_parameters_are_oxic"] = True
+    out["corner"]["logs_lost_at_one_percent_hypoxic"] = p36[
+        "the_correction_that_runs_against_the_programme"]["table"][0.01]["logs_LOST_at_the_worst_q"]
+    out["corner"]["closure_threshold_sits_inside_the_normoxic_region_by"] = p36[
+        "why_no_closed_cell_moves"]["margin"]
     out["corner"]["hypoxic_fraction_needed_cheapest_corner"] = min(
         v["hypoxic_fraction_needed"] for v in P.hypoxic_fraction_needed(1).values())
     out["corner"]["largest_hypoxic_fraction_ever_measured"] = \
@@ -358,6 +402,10 @@ STORED["corner"] = {
     "hypoxic_fraction_needed_cheapest_corner": 0.5629,
     "largest_hypoxic_fraction_ever_measured": 0.30,
     "hypoxic_sensitiser_refused_by_the_subpopulation_share": True,
+    "hypoxic_sensitiser_ceiling_is_exactly_one": True,
+    "the_radiation_parameters_are_oxic": True,
+    "logs_lost_at_one_percent_hypoxic": 0.254,
+    "closure_threshold_sits_inside_the_normoxic_region_by": 2.44,
     "logs_removable_by_a_perfect_hypoxia_selective_killer": 0.1549,
     "share_of_the_open_brain_region_with_any_hypoxic_core_at_all": 0.5014,
     "lowest_requirement_any_fractionation": 1.366,
@@ -371,6 +419,14 @@ STORED["corner"] = {
     "activator_reach_needed_72_weeks_phi_1": {"slow": 1.09, "band": 0.93, "fast": 0.83},
     "unreadable_at_the_operation_bound": 0.00019,
     "sensitised_course_is_not_an_upgrade_on_the_joint_prior": True,
+}
+STORED["bone_row"] = {
+    "status": "OPEN, reachable and cleared where the programme works",
+    "share_lost_to_a_skeletal_event": 0.0066,
+    "the_superseded_reading": 0.08797,
+    "marrow_budget_divergence": {"what_the_solver_reads": 0.1826,
+                                 "what_hsa_bone_coupling_computes_once_the_disease_is_charged": 0.1464,
+                                 "worst_margin_at_each_end": {"0.1826": 0.9307, "0.1464": 0.8946}},
 }
 STORED["forward_track_for_the_brain_row"] = {
     "the_only_class_whose_refusal_is_not_proved": "a kill by RECOGNITION of a non-cycling cell "

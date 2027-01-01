@@ -24,7 +24,10 @@ import ast
 import collections
 import pathlib
 
-#: Snapshot taken 2027-01-01. Audit and report entry points, called by the report and the tests.
+#: Snapshot RETAKEN 2027-01-01 after the sweep was corrected to resolve calls by MODULE rather
+#: than by bare name (see uncalled_public_functions). The count moved 167 -> 176; the nine added
+#: are not new code, they are definitions the bare-name key had been hiding behind a same-named
+#: call in another module. Audit and report entry points, called by the report and the tests.
 UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_age_is_not_a_factor.py:barred_rows",
     "hsa_age_is_not_a_factor.py:what_moves_in_the_numbers",
@@ -40,6 +43,7 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_agent_tiers.py:tmz_brain_interstitium_exposure",
     "hsa_agent_tiers.py:unassessed_classes",
     "hsa_alternative_approach.py:clears_duration_criterion",
+    "hsa_alternative_approach.py:exposure_fraction",
     "hsa_antigen_adequacy.py:effective_height_uniform",
     "hsa_antiproliferative.py:antiproliferative_schedule",
     "hsa_arrest_not_kill.py:audit",
@@ -51,6 +55,7 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_bone_coupling.py:net_survival_with_the_corrected_skeletal_term",
     "hsa_bone_coupling.py:the_constraint_binds",
     "hsa_bone_coupling.py:the_event_is_unmasked_by_success",
+    "hsa_bone_coupling.py:verdict",
     "hsa_breed_size_and_headlines.py:audit",
     "hsa_buildable.py:corner_with_kdm2b",
     "hsa_buildable.py:frontier",
@@ -102,6 +107,7 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_input_ledger.py:growth_tolerance",
     "hsa_input_ledger.py:joint_engine_monte_carlo",
     "hsa_input_ledger.py:joint_margin_monte_carlo",
+    "hsa_input_ledger.py:sweep",
     "hsa_log_kill.py:audit",
     "hsa_maintenance_axis.py:does_extending_maintenance_buy_anything",
     "hsa_margin_analysis.py:implied_exponential_rate",
@@ -178,20 +184,22 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_standard_audit.py:growth_sensitivity",
     "hsa_standard_audit.py:line_verdict",
     "hsa_standard_audit.py:statement",
+    "hsa_stated_vs_consumed.py:divergences",
     "hsa_strata.py:robustness",
     "hsa_strata.py:strata",
     "hsa_sweep_oct2026.py:angles_that_returned_nothing",
     "hsa_sweep_oct2026.py:credited",
     "hsa_sweep_oct2026.py:excluded_for_absent_canine_data",
     "hsa_the_new_bar.py:the_verdict",
-    "hsa_uncalled_census.py:conditions_whose_flip_moves_a_verdict",
-    "hsa_uncalled_census.py:constants_frozen_as_function_defaults",
-    "hsa_uncalled_census.py:harm_columns_by_agent",
-    "hsa_uncalled_census.py:uncalled_public_functions",
     "hsa_toxicity.py:closing_programmes",
     "hsa_toxicity.py:what_closes_the_worst_corner",
     "hsa_two_collections.py:audit",
     "hsa_two_collections.py:f",
+    "hsa_uncalled_census.py:conditions_whose_flip_moves_a_verdict",
+    "hsa_uncalled_census.py:constants_frozen_as_function_defaults",
+    "hsa_uncalled_census.py:harm_columns_by_agent",
+    "hsa_uncalled_census.py:hidden_by_the_bare_name_key",
+    "hsa_uncalled_census.py:planted_fault_is_found",
     "hsa_unpriced_closers.py:audit",
     "hsa_vaccine_maintenance.py:immunity_schedule",
     "hsa_vaccine_maintenance.py:required_booster_interval",
@@ -200,24 +208,129 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
 })
 
 
-def uncalled_public_functions() -> list:
-    """Every public function on this line that nothing in the package calls."""
-    root = pathlib.Path(__file__).parent
-    defs = set()
+def _definitions(root: pathlib.Path) -> set:
+    out = set()
     for f in sorted(root.glob("hsa_*.py")):
         for n in ast.walk(ast.parse(f.read_text())):
             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_"):
-                defs.add((f.name, n.name))
-    calls: collections.Counter = collections.Counter()
+                out.add((f.name, n.name))
+    return out
+
+
+def _call_sites(root: pathlib.Path) -> tuple:
+    """(calls resolved to a module, bare-name counts that could not be resolved).
+
+    Resolving matters because the bare name is not unique: `audit` is defined in nineteen modules on
+    this line, so ONE call to any of them marked the other eighteen as reached.
+    """
+    stem = {f.stem: f.name for f in sorted(root.glob("*.py"))}
+    resolved, bare = set(), collections.Counter()
     for f in sorted(root.glob("*.py")):
-        for n in ast.walk(ast.parse(f.read_text())):
-            if isinstance(n, ast.Call):
-                fn = n.func
+        tree = ast.parse(f.read_text())
+        alias = {}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ImportFrom):
+                for a in n.names:
+                    if a.name in stem:
+                        alias[a.asname or a.name] = stem[a.name]
+            elif isinstance(n, ast.Import):
+                for a in n.names:
+                    short = a.name.split(".")[-1]
+                    if short in stem:
+                        alias[a.asname or short] = stem[short]
+        local = {n.name for n in ast.walk(tree)
+                 if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        for n in ast.walk(tree):
+            if not isinstance(n, ast.Call):
+                continue
+            fn = n.func
+            if isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) \
+                    and fn.value.id in alias:
+                resolved.add((alias[fn.value.id], fn.attr))
+            elif isinstance(fn, ast.Name) and fn.id in local:
+                resolved.add((f.name, fn.id))
+            else:
                 nm = fn.attr if isinstance(fn, ast.Attribute) else (
                     fn.id if isinstance(fn, ast.Name) else None)
                 if nm:
-                    calls[nm] += 1
-    return sorted(f"{m}:{fn}" for (m, fn) in defs if calls[fn] == 0)
+                    bare[nm] += 1
+    return resolved, bare
+
+
+def uncalled_public_functions(root: pathlib.Path | None = None) -> list:
+    """Every public function on this line that nothing in the package calls.
+
+    CORRECTED 2027-01-01, second pass, after the lymph node line reported its own detector clean
+    three times running and wrong each time, always in the direction of looking cleaner. This one
+    had the same defect in its own form: it keyed on the BARE FUNCTION NAME across the package, so a
+    function was marked reached whenever ANY module called something of the same name. Thirteen
+    public names are defined in more than one module here and ten of them were marked called that
+    way. Module resolution is the repair; the unresolvable bare names are still counted as reaching
+    every definition of that name, which keeps the answer a FLOOR rather than a claim.
+    """
+    root = root or pathlib.Path(__file__).parent
+    defs = _definitions(root)
+    resolved, bare = _call_sites(root)
+    return sorted(f"{m}:{fn}" for (m, fn) in defs
+                  if (m, fn) not in resolved and bare[fn] == 0)
+
+
+def hidden_by_the_bare_name_key(root: pathlib.Path | None = None) -> list:
+    """The functions the first version of this sweep reported as reached and were not.
+
+    Kept as a field rather than deleted, because the count is the evidence that the sweep was
+    reporting cleaner than the code was.
+    """
+    root = root or pathlib.Path(__file__).parent
+    defs = _definitions(root)
+    resolved, bare = _call_sites(root)
+    by_name = collections.defaultdict(set)
+    for m, fn in defs:
+        by_name[fn].add(m)
+    return sorted(f"{m}:{fn}" for (m, fn) in defs
+                  if (m, fn) not in resolved and bare[fn] == 0
+                  and any((other, fn) in resolved for other in by_name[fn] if other != m))
+
+
+def planted_fault_is_found(tmp_root: pathlib.Path) -> dict:
+    """Write a module into `tmp_root` carrying the three shapes that fooled the other line's sweep,
+    and return what this one makes of each. The guard requires the sweep to FIND the plants.
+
+    THE RULE THIS ENFORCES, relayed and adopted: an enumeration is not clean until a planted fault
+    has been found BY THAT ENUMERATION. A sweep that passes everything looks like one that works,
+    and this line has already shipped one guard keyed on its own prose.
+    """
+    (tmp_root / "hsa_planted.py").write_text(
+        '"""A planted module. audit() is called below; the rest are not."""\n'
+        "def audit():\n"
+        "    return reached_from_prose()\n"
+        "def reached_from_prose():\n"
+        "    return 1\n"
+        "# This comment names never_called_mentioned_in_prose() as though it were invoked.\n"
+        "NOTES = {'declared': 'never_called_named_in_a_declaration'}\n"
+        "def never_called_mentioned_in_prose():\n"
+        "    return 2\n"
+        "def never_called_named_in_a_declaration():\n"
+        "    return 3\n"
+        "def never_called_shares_a_name_with_a_called_one():\n"
+        "    return 4\n")
+    (tmp_root / "hsa_other.py").write_text(
+        "def never_called_shares_a_name_with_a_called_one():\n"
+        "    return 5\n"
+        "def run():\n"
+        "    return never_called_shares_a_name_with_a_called_one()\n")
+    found = set(uncalled_public_functions(tmp_root))
+    return {
+        "named_in_prose_is_still_reported":
+            "hsa_planted.py:never_called_mentioned_in_prose" in found,
+        "named_in_a_declaration_is_still_reported":
+            "hsa_planted.py:never_called_named_in_a_declaration" in found,
+        "same_name_called_elsewhere_is_still_reported":
+            "hsa_planted.py:never_called_shares_a_name_with_a_called_one" in found,
+        "a_genuinely_called_one_is_not_reported":
+            "hsa_planted.py:reached_from_prose" not in found,
+        "found": sorted(found),
+    }
 
 
 #: An axis named for the MECHANISM of injury rather than for the organ injured. The structural cause

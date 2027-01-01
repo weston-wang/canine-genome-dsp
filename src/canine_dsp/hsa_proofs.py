@@ -2845,8 +2845,12 @@ HYPOXIC_FRACTION_MEASURED = {"RIF-1": 0.015, "KHT small 50-200 mm3": (0.07, 0.12
 def hypoxic_fraction_needed(n_fractions: int = 1, ser: float = BEST_MEASURED_SER) -> dict:
     """h such that R = 1 + (SER - 1) h reaches R*(n) in each stratum.
 
-    This is P17's form with the brain side set to exactly 1, which is what the relay's premise
-    buys the class: an oxygen mimetic does nothing in oxygenated normal brain at any concentration.
+    SUPERSEDED AS A BOUND BY P36, kept as a measurement. This is P17's form with the brain side set
+    to exactly 1, which is what the relay's premise buys the class. It is NOT the operative ceiling:
+    P36 shows that alpha and beta come from a clonogenic dish assay and are therefore OXIC, so a
+    hypoxic-cell sensitiser multiplying them counts the same oxygen twice and its real ceiling is
+    R <= 1 exactly. What this function still answers is how large the hypoxic fraction would have to
+    be for the NAIVE pricing to close the row, which is the quantity the refusal no longer needs.
     """
     out = {}
     for s, g in STRATUM_GROWTH.items():
@@ -2913,6 +2917,11 @@ def p35_hypoxic_cell_sensitiser(n_mc: int = 400_000, seed: int = 35) -> dict:
                                     "mechanism, so the class still has to produce R, and R is what "
                                     "the hypoxic fraction caps.",
         },
+        "SUPERSEDED_BY_P36": "the inequality below is WITHDRAWN AS STATED: it multiplies a "
+                             "radiosensitivity measured in a dish under air, so it credits the "
+                             "agent for restoring an oxygen effect already granted. The ceiling is "
+                             "R <= 1 exactly. The VERDICT below is unchanged and its proof is now "
+                             "shorter. See p36_the_oxygen_effect_was_already_counted.",
         "the_inequality": "R_mech = [1 + (SER - 1) h] / [1 + (SER - 1) . 0] = 1 + (SER - 1) h, "
                           "because normal brain is oxygenated and the oxygen mimetic is inert "
                           "there at any concentration. The brain side is EXACTLY 1, which is "
@@ -2976,4 +2985,143 @@ def p35_hypoxic_cell_sensitiser(n_mc: int = 400_000, seed: int = 35) -> dict:
                                          for v in hypoxic_fraction_needed(1).values()),
                                      int(lo), max(differential_needed(g, 1)
                                                   for g in STRATUM_GROWTH.values())),
+    }
+
+
+# =============================================================================================
+# P36. THE OXYGEN EFFECT WAS ALREADY INSIDE THE MEASUREMENT. P35'S BOUND IS WITHDRAWN AS STATED
+#      AND REPLACED BY A STRONGER ONE; THE RADIATION DEPTH IS CORRECTED AGAINST THE PROGRAMME
+# ---------------------------------------------------------------------------------------------
+# Relayed from the histiocyte line on 2027-01-01, against its own sensitiser result and within the
+# hour of mine. The defect: it had priced a hypoxic-cell sensitiser as MULTIPLYING the measured
+# radiosensitivity, and that measurement already contains the oxygen status of the cells it was read
+# from. The same oxygen counted twice. The general check it states is the durable part: BEFORE
+# CREDITING AN AGENT THAT MULTIPLIES A MEASURED PARAMETER, ASK WHAT THAT MEASUREMENT ALREADY
+# CONTAINS.
+#
+# IT LANDS HERE. Every log figure on this row rests on alpha = 0.00351/Gy and beta = 0.03595/Gy^2,
+# solved through SF2 = 0.86 and SF5 = 0.40 from a CLONOGENIC ASSAY of a canine line of this tumour
+# (Maeda 2016, PMID 27257868). A clonogenic assay is run in a dish under air. So alpha and beta are
+# OXIC parameters and this line's survival model HAS NO HYPOXIC COMPARTMENT AT ALL -- it assumes
+# every cell is oxygenated. Two consequences, pulling opposite ways, and both are applied here.
+#
+# (1) AGAINST P35 AS I STATED IT, AND THE REFUSAL GETS STRONGER. The correct two-compartment form is
+#         S(h) = (1 - h) 10^(-logs/1) + h 10^(-logs/q),   q = the oxygen enhancement ratio,
+#     and a PERFECT hypoxic-cell sensitiser sets the second exponent equal to the first, which
+#     returns S to exactly the h = 0 reading. The h = 0 reading is what the model already uses. So
+#     the sensitiser's ceiling against this model is R = 1 EXACTLY, for every SER and every hypoxic
+#     fraction. P35's bound R = 1 + (SER - 1) h is WITHDRAWN AS STATED: it credited the agent for
+#     restoring an oxygen effect the measured alpha and beta had already granted. The verdict is
+#     unchanged and its proof is now shorter and harder -- R* >= 1.366 is unreachable because the
+#     ceiling is 1, with no appeal to how big the hypoxic fraction is.
+#
+# (2) AGAINST THE PROGRAMME, WHICH IS WHY IT IS APPLIED AT ONCE. Where a deposit DOES have a hypoxic
+#     compartment, the recorded 2.86 logs at the deposit overstates what the field removes, because
+#     it was computed with oxic parameters. The subgroup's size bounds the LOSS, not the gain --
+#     coverage-in-the-log (P27) applied to the resistant fraction rather than the reached one.
+#
+# WHAT SAVES THE ROW'S CLOSED CELLS, AND IT IS A MEASURED MARGIN RATHER THAN AN ASSUMPTION: the
+# deposit sizes the field closes sit STRICTLY INSIDE the normoxic region. 10^2.86 = 724 cells
+# against a 150-micrometre diffusion sphere of 1,767 cells (P23), a factor of 2.4. So no deposit
+# this field closes has a hypoxic compartment, and no deposit with one is closed by it. The
+# correction therefore cannot reach a closed cell; it lands entirely in a region already OPEN, which
+# it makes worse. THE TWO BOUNDARIES NOT OVERLAPPING IS THE RESULT -- had 724 exceeded 1,767 the
+# closed thresholds would have been computed on the wrong compartment.
+# =============================================================================================
+OXYGEN_ENHANCEMENT_RATIO = (2.5, 3.0)   # CLASS ASSUMPTION: the classical range, swept not chosen
+
+WHAT_THE_MEASUREMENT_ALREADY_CONTAINS = {
+    "the_parameters": "alpha 0.00351/Gy, beta 0.03595/Gy^2, solved through SF2 = 0.86 and SF5 = 0.40 "
+                      "(Maeda 2016, PMID 27257868), a clonogenic assay of a canine line of this "
+                      "tumour.",
+    "what_it_contains": "cells in a dish under air, i.e. FULLY OXYGENATED. Every log on this row is "
+                        "an oxic reading and the model carries no hypoxic compartment.",
+    "so_which_sensitisers_double_count_and_which_do_not": {
+        "an oxygen mimetic": "DOUBLE COUNTS. Its entire mechanism is to make a hypoxic cell behave "
+                             "like the oxygenated cell the assay already measured, so multiplying "
+                             "the measured parameter credits the same oxygen twice. Ceiling R = 1.",
+        "an ATM, PARP, DNA-PK or demethylase inhibitor": "DOES NOT double count. The assay contains "
+                                                         "the cell's own intact repair machinery, "
+                                                         "and these agents reduce sensitivity BELOW "
+                                                         "that baseline, which is a legitimate "
+                                                         "multiplier on the measured curve. P3, P8, "
+                                                         "P15, P16 and P17 are unaffected, and "
+                                                         "saying so is part of the check rather "
+                                                         "than an exemption.",
+    },
+    "the_general_form": "before crediting an agent that multiplies a measured parameter, ask what "
+                        "that measurement already contains. Relayed, and it is the reusable half.",
+}
+
+
+def depth_with_a_hypoxic_compartment(h: float, q: float,
+                                     logs_oxic: float = RADIATION_LOGS_AT_THE_DEPOSIT) -> float:
+    """Logs actually removed when a share h of the deposit is hypoxic and needs q times the dose."""
+    s = (1.0 - h) * 10.0 ** (-logs_oxic) + h * 10.0 ** (-logs_oxic / q)
+    return -math.log10(s)
+
+
+def p36_the_oxygen_effect_was_already_counted() -> dict:
+    lo_q, hi_q = OXYGEN_ENHANCEMENT_RATIO
+    sphere = pre_angiogenic_ceiling(DIFFUSION_LIMIT_UM[0])
+    closed = 10.0 ** RADIATION_LOGS_AT_THE_DEPOSIT
+    table = {}
+    for h in (0.0, 0.01, 0.05, 0.12, 0.30):
+        table[h] = {
+            "logs_removed_q_%.1f" % lo_q: round(depth_with_a_hypoxic_compartment(h, lo_q), 3),
+            "logs_removed_q_%.1f" % hi_q: round(depth_with_a_hypoxic_compartment(h, hi_q), 3),
+            "logs_LOST_at_the_worst_q": round(
+                RADIATION_LOGS_AT_THE_DEPOSIT - depth_with_a_hypoxic_compartment(h, hi_q), 3),
+            "deposit_closed_at_the_worst_q_cells": int(
+                10.0 ** depth_with_a_hypoxic_compartment(h, hi_q)),
+        }
+    return {
+        "what_is_withdrawn": "P35's bound R = 1 + (SER - 1) h, AS STATED. It priced the agent as "
+                             "multiplying a measured radiosensitivity that already contains the "
+                             "oxygen effect, so the same oxygen was counted twice.",
+        "what_replaces_it": "R <= 1 EXACTLY, for every SER and every hypoxic fraction. In "
+                            "S(h) = (1-h) 10^(-logs) + h 10^(-logs/q) a perfect sensitiser sets the "
+                            "second exponent equal to the first, returning S to the h = 0 reading, "
+                            "and the h = 0 reading is what this model already uses.",
+        "so_the_verdict_is_unchanged_and_the_proof_is_shorter": "the row needs R >= %.3f at its "
+                                                                "cheapest corner and the ceiling is "
+                                                                "1, so no SER, dose, schedule or "
+                                                                "deposit size can close it. The "
+                                                                "hypoxic-fraction arithmetic is no "
+                                                                "longer needed for the refusal and "
+                                                                "is kept only as the measurement of "
+                                                                "what hypoxia COSTS."
+                                                                % min(differential_needed(g, 1)
+                                                                      for g in STRATUM_GROWTH.values()),
+        "the_correction_that_runs_against_the_programme": {
+            "table": table,
+            "reading": "the recorded 2.86 logs at the deposit is an OXIC figure. Where a deposit has "
+                       "a hypoxic compartment the field removes less, and one per cent hypoxic "
+                       "already costs %.2f logs." % (RADIATION_LOGS_AT_THE_DEPOSIT
+                                                     - depth_with_a_hypoxic_compartment(0.01, hi_q)),
+            "the_subgroup_bounds_the_LOSS_not_the_gain": "this is P27's coverage-in-the-log applied "
+                                                         "to the RESISTANT fraction rather than the "
+                                                         "reached one. Relayed, and it is the right "
+                                                         "way round for this row.",
+        },
+        "why_no_closed_cell_moves": {
+            "deposit_the_field_closes_cells": int(closed),
+            "normoxic_by_geometry_up_to_cells": int(sphere),
+            "margin": round(sphere / closed, 2),
+            "statement": "the closure threshold lies STRICTLY INSIDE the normoxic region, by a "
+                         "factor of %.2f. So no deposit this field closes has a hypoxic compartment "
+                         "and no deposit with one is closed by it. The correction lands entirely in "
+                         "a region already OPEN, which it makes worse, and cannot reach a closed "
+                         "cell. Had the threshold exceeded the sphere, the closed thresholds would "
+                         "have been computed on the wrong compartment." % (sphere / closed),
+        },
+        "the_dichotomy": "either the deposit is inside the diffusion sphere, in which case it has no "
+                         "hypoxic compartment and the sensitiser is UNNECESSARY, or it is outside, "
+                         "in which case the sensitiser is needed merely to return the row to the "
+                         "oxic reading the model already assumed -- and that reading is itself "
+                         "short of what closure needs. Never marginal, and in neither branch a "
+                         "closer. Decided by the residual's size distribution, which P7 gives.",
+        "audit_of_my_other_sensitiser_proofs": WHAT_THE_MEASUREMENT_ALREADY_CONTAINS[
+            "so_which_sensitisers_double_count_and_which_do_not"],
+        "premises": WHAT_THE_MEASUREMENT_ALREADY_CONTAINS,
     }
