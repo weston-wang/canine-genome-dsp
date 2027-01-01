@@ -1631,7 +1631,8 @@ def coverage_is_a_logarithm_item() -> Item:
     return Item(
         name="the B-cell brain closure carries a coverage floor, and no focal route clears a compartment alone",
         grade="DERIVED",
-        passes=closes_at_floor and fails_below and alone["coverage_required"] > 0.9999,
+        passes=(closes_at_floor and fails_below and alone["coverage_required"] > 0.9999
+                and C.the_intralesional_nk_route_cannot_be_the_systemic_closer()["holds_across_the_admissible_set"]),
         reason=(
             f"A route covering fraction c removes at most -log10(1-c) logs, whatever its kill rate or window, "
             f"because its survivors are N(1-c); so clearing {alone['burden_cells']:.3g} CNS cells alone would need "
@@ -1640,7 +1641,15 @@ def coverage_is_a_logarithm_item() -> Item:
             f"by coverage, the B-brain row CLOSES at c >= {floor} and does NOT close at c = 0.25 (required kill "
             f"{C.B_CNS_BY_COVERAGE[0.25][0]}/day, share {C.B_CNS_BY_COVERAGE[0.25][1]:.3f}). The verdict is "
             f"therefore reported conditional on a coverage floor of one half, a statement about a delivery route "
-            f"and not about a dog. NOT a gap under rule 11: the condition is derived and its code path is named."
+            f"and not about a dog. NOT a gap under rule 11: the condition is derived and its code path is named. "
+            f"THE SAME THEOREM ON THE OTHER FOCAL ROUTE (M.112): the intra-lesional NK route needs the injected "
+            f"peripheral nodes to hold over "
+            f"{C.the_intralesional_nk_route_cannot_be_the_systemic_closer()['weakest_requirement']:.1%} of the "
+            f"body burden to beat a weaker whole-compartment route, at the least favourable corner of the "
+            f"admissible set, which is contradicted wherever the marrow is infiltrated at the established "
+            f"cut-off. No stored closure is withdrawn (the NK product is in no programme); what is removed is "
+            f"the local route as a candidate closer for the both-antigens-lost row, which stays OPEN and now "
+            f"needs a WHOLE-COMPARTMENT target-free closer."
         ),
     )
 

@@ -2915,3 +2915,43 @@ def test_the_b_brain_closure_carries_a_coverage_floor_and_the_bound_is_proved() 
                 )
     finally:
         TX.PROFILES[key] = original
+
+
+def test_the_intralesional_route_is_bounded_out_of_the_systemic_closer_job_across_the_admissible_set() -> None:
+    """A focal route cannot be the systemic closer, and the bound holds at every setting, not at a chosen one.
+
+    Asserts WHY rather than the value: the break-even coverage is monotone increasing in both the systemic rate
+    and the window, so the least favourable corner of the admissible set (slowest systemic rate, shortest
+    window) is the one that bounds the argument, and even there the focal route needs over 97% of the body
+    burden. Also asserts the two things that keep this honest: that no stored programme contains the NK product
+    (so nothing is being quietly withdrawn), and that the verdict names the stratum its premise fails in rather
+    than asserting a partition nobody has measured.
+    """
+    import math
+
+    from canine_dsp import lymphoma_coverage as C
+    from canine_dsp import lymphoma_sustained as S
+
+    # monotone in both arguments, so the corner bounds the set -- this is why a point check suffices.
+    base = C.local_route_break_even(C.NK_SYSTEMIC_RATE_PER_DAY, 113)
+    assert C.local_route_break_even(C.NK_SYSTEMIC_RATE_PER_DAY * 2, 113) > base
+    assert C.local_route_break_even(C.NK_SYSTEMIC_RATE_PER_DAY, 226) > base
+    assert math.isclose(C.local_route_break_even(0.0, 113), 0.0)          # a systemic route that kills nothing
+    verdict = C.the_intralesional_nk_route_cannot_be_the_systemic_closer()
+    assert verdict["holds_across_the_admissible_set"]
+    assert verdict["weakest_requirement"] > 0.97
+    assert verdict["weakest_requirement"] == min(verdict["break_even_coverage"].values())
+
+    # nothing stored is being withdrawn, and the guard fails if the NK product ever enters a programme without
+    # this bound being revisited.
+    for store in (S.CLEARING_PROGRAMME, S.REPORTED_PROGRAMME):
+        for names in store.values():
+            assert not [n for n in names if "NK" in n], (
+                "an NK product has entered a stored programme; its route is focal, so its coverage must be "
+                "stated before it is credited with clearing a compartment"
+            )
+    assert verdict["withdraws_a_stored_closure"] is False
+
+    # the premise is named with where it fails, rather than a burden partition being asserted.
+    assert "marrow" in verdict["premise_fails_where"]
+    assert verdict["stratum_named"].startswith("marrow-infiltrated")

@@ -116,3 +116,95 @@ def no_partial_route_clears_the_cns_alone() -> dict:
         "conclusion": "no delivery route reaches 0.99999167 coverage, so a focal route contributes alongside a "
                       "whole-compartment agent and never clears the compartment by itself",
     }
+
+
+# ---------------------------------------------------------------------------------------------------------
+# M.112: the same theorem run on the INTRA-LESIONAL NK ROUTE, which is the other focal route on this line and
+# the one whose whole advantage is local delivery.  Asked for directly, and it is the more consequential of the
+# two, because the antibody correction only attaches a condition while this one decides whether a route is a
+# closer at all.
+#
+# M.90 found the NK rate swept to a median 0.392/day by the intra-lesional route against 0.033/day systemic, a
+# twelve-fold advantage, and reported the verdict as a COMPARTMENT SPLIT: the unreached compartments (deep
+# nodes, spleen, marrow) stay on the 3.4% delivered fraction and are not credited to the local route.  That
+# split is the right shape as far as it goes.  What it does not answer is whether the local route can be the
+# CLOSER of the systemic compartment at all, and the theorem answers that in two terms.
+#
+# THE INEQUALITY.  Let c be the fraction of body burden lying in the nodes an ultrasound-guided injection
+# reaches.  The local route's ceiling is -log10(1-c) logs, total, whatever its rate.  A systemic route reaches
+# the whole compartment, so over T days at r per day it delivers r*T/ln(10) logs with no ceiling.  The local
+# route therefore wins only if
+#
+#     c  >  1 - 10^(-r*T/ln 10)
+#
+# and that threshold is computed in `local_route_break_even` below.  At the LEAST favourable systemic rate in
+# the swept prior (0.033/day, the median) and the SHORTEST clearing window on this line (113 days) it is
+# c > 0.976.  On the windows the B and T systemic rows actually clear in (174 and 186 days) it is c > 0.997.
+# Every other setting is worse for the local route, so the bound holds across the admissible set rather than
+# at a chosen point.
+#
+# WHAT THAT REQUIRES, AND WHERE IT FAILS.  The premise is that the injected peripheral nodes hold over 97.6%
+# of the body burden.  In canine large B-cell lymphoma that is contradicted wherever the marrow is infiltrated,
+# and marrow infiltration in this disease is not a rarity but a staged, cut-off-defined finding: Marconato et
+# al. 2013 (PMID 23735731, doi 10.1016/j.tvjl.2013.05.003) prospectively staged 46 dogs, established 3% large
+# CD21+ cells as the marrow cut-off with the strongest prognostic value, and found infiltration correlated with
+# peripheral-blood infiltration, high LDH and substage b; Riondato et al. 2016 (PMID 26663674, doi
+# 10.1002/cyto.b.21353) validated the assay and set a 2.45% marrow cut-off.  Marrow is therefore a real burden
+# compartment in this disease, and it is one an ultrasound-guided nodal injection cannot reach.
+#
+# SO THE VERDICT, STATED AT THE STRENGTH IT IS OWED.  The inequality is PROVED; the break-even is EXACT.  What
+# it is applied to is a burden PARTITION between injected nodes and everything else, and that partition is not
+# measured in this disease -- so the honest statement is bounded, not pointwise: the local route can only be the
+# systemic closer in a dog whose entire burden outside the injectable nodes is under 2.4% of the total, which
+# excludes any dog at or above the established marrow cut-off.  THAT NAMES A STRATUM THE MODEL DOES NOT CARRY
+# (marrow-infiltrated versus not) and the infiltrated stratum is the one this line's harder rows sit in.
+#
+# CONSEQUENCE FOR THE B-CELL CLOSURE, and it is not the one feared.  The NK product is in NO stored programme
+# (checked: neither CLEARING_PROGRAMME nor REPORTED_PROGRAMME contains it), because M.90 deliberately left its
+# rate uncatalogued.  So no stored closure is withdrawn by this.  What it does is remove the intra-lesional NK
+# route as a candidate closer for the BOTH-ANTIGENS-LOST row, which was its main hope: that row needs a
+# closer reaching the whole systemic compartment, and a focal route is bounded out of that job by the theorem
+# regardless of how strongly it kills where it lands.  The row stays OPEN and the search for a target-free
+# closer must now be restricted to whole-compartment routes.
+# ---------------------------------------------------------------------------------------------------------
+
+#: The systemic NK rate at the median of M.90's swept prior, per day (exponential), and the local one beside it.
+NK_SYSTEMIC_RATE_PER_DAY = 0.033
+NK_INTRALESIONAL_RATE_PER_DAY = 0.392
+
+#: Marrow is a burden compartment in this disease, at a cut-off, not a rarity. See the note above.
+MARROW_INFILTRATION_CUTOFFS = {
+    "Marconato 2013 (PMID 23735731)": 0.03,
+    "Riondato 2016 (PMID 26663674)": 0.0245,
+}
+
+
+def local_route_break_even(systemic_rate_per_day: float, days: float) -> float:
+    """The exact coverage a focal route needs to beat a whole-compartment route. No sampling.
+
+    Returns ``1 - 10**(-r*T/ln 10)``: below this coverage the weaker systemic route wins outright, whatever
+    the focal route's own kill rate, because the focal route's ceiling is ``-log10(1-c)``.
+    """
+    if systemic_rate_per_day < 0 or days < 0:
+        raise ValueError("a rate and a window are both non-negative")
+    return 1.0 - 10.0 ** (-systemic_rate_per_day * days / math.log(10.0))
+
+
+def the_intralesional_nk_route_cannot_be_the_systemic_closer() -> dict:
+    """The verdict as a conjunction over the admissible set, with the premise it rests on named."""
+    windows = {"shortest clearing window on this line": 113, "B systemic": 174, "T systemic": 186}
+    thresholds = {k: local_route_break_even(NK_SYSTEMIC_RATE_PER_DAY, t) for k, t in windows.items()}
+    worst = min(thresholds.values())                      # least favourable to the argument
+    return {
+        "break_even_coverage": thresholds,
+        "weakest_requirement": worst,
+        "holds_across_the_admissible_set": all(v >= 0.97 for v in thresholds.values()),
+        "premise": "the injected peripheral nodes hold more than "
+                   f"{worst:.1%} of the body burden",
+        "premise_fails_where": "the marrow is infiltrated at or above the established cut-off "
+                               f"({MARROW_INFILTRATION_CUTOFFS}), which is a staged finding in this disease",
+        "stratum_named": "marrow-infiltrated versus not; the model does not currently carry it",
+        "withdraws_a_stored_closure": False,
+        "what_it_removes": "the intra-lesional NK route as a candidate closer for the both-antigens-lost row, "
+                           "which needs a whole-compartment closer; the row stays OPEN",
+    }

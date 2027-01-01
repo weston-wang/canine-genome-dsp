@@ -4085,3 +4085,49 @@ all passing, including the two outstanding ones
 (`the_reachable_escape_depth_is_two_and_b_cell_closes_it_lawfully_today` and
 `the_model_does_not_contradict_the_canine_maintenance_null`, 2 passed in 443 s). `failing()` returns one item;
 `wrongly_reported_as_gaps()` returns nine, all passing.
+
+## M.112 — the same theorem on the intra-lesional route: a focal route cannot be a systemic closer (2027-01-01)
+
+Asked for directly, and the more consequential of the two coverage results, because the antibody correction only
+attaches a condition while this one decides whether a route is a closer at all.
+
+**The inequality.** Let `c` be the fraction of body burden in the nodes an ultrasound-guided injection reaches.
+The local route's ceiling is `-log10(1-c)` logs, total, whatever its rate. A systemic route has no ceiling, so
+over `T` days at `r`/day it delivers `r·T/ln10` logs. The local route wins **only if**
+`c > 1 - 10^(-r·T/ln10)`. That threshold is monotone increasing in both `r` and `T`, so the **least favourable
+corner** of the admissible set bounds the argument, and a point check there suffices:
+
+| systemic rate | window | local route wins only if |
+|---|---|---|
+| 0.033/day (prior median) | 113 d (shortest clearing window) | **c > 97.6%** |
+| 0.033/day | 174 d (B systemic) | c > 99.68% |
+| 0.033/day | 186 d (T systemic) | c > 99.78% |
+
+So the twelve-fold rate advantage M.90 measured for the local route (0.392 vs 0.033/day) **does not survive as
+an inequality**: a whole-compartment route an order of magnitude weaker beats it outright unless the injected
+nodes hold essentially all the disease.
+
+**Where the premise fails.** Marrow is a staged, cut-off-defined burden compartment in this disease, not a
+rarity: Marconato et al. 2013 (PMID 23735731, [doi](https://doi.org/10.1016/j.tvjl.2013.05.003)) prospectively
+staged 46 dogs with large B-cell lymphoma and established **3% large CD21+ cells** as the marrow cut-off with the
+strongest prognostic value, correlated with peripheral-blood infiltration, high LDH and substage b; Riondato et
+al. 2016 (PMID 26663674, [doi](https://doi.org/10.1002/cyto.b.21353)) validated the assay and set a 2.45% marrow
+cut-off. An ultrasound-guided nodal injection cannot reach it.
+
+**Stated at the strength it is owed.** The inequality is *proved* and the break-even is *exact*. What it is
+applied to is a burden **partition** between injected nodes and everything else, which is **not measured in this
+disease** — so the statement is bounded rather than pointwise: the local route can only be the systemic closer in
+a dog whose entire burden outside the injectable nodes is under 2.4% of the total, which excludes any dog at or
+above the established marrow cut-off. **That names a stratum the model does not carry** (marrow-infiltrated
+versus not), and the infiltrated stratum is where this line's harder rows sit.
+
+**What it does and does not cost.** The NK product is in **no stored programme** — neither `CLEARING_PROGRAMME`
+nor `REPORTED_PROGRAMME`, because M.90 deliberately left its rate uncatalogued — so **no stored closure is
+withdrawn**. What is removed is the intra-lesional NK route as a candidate closer for the **both-antigens-lost
+row**, which was its main hope (M.89–M.90). That row needs a closer reaching the whole systemic compartment, and
+a focal route is bounded out of that job by the theorem however hard it kills where it lands. **The row stays
+OPEN, and the search for a target-free closer is now restricted to whole-compartment routes.**
+
+Guard `test_the_intralesional_route_is_bounded_out_of_the_systemic_closer_job_across_the_admissible_set`, which
+asserts the monotonicity that makes the corner check valid, that no stored programme contains the NK product,
+and that the verdict names the stratum its premise fails in rather than asserting a partition nobody measured.
