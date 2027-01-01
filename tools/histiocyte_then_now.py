@@ -245,6 +245,55 @@ def every_site_now() -> str:
   {death['without_the_ultrasound_sessions_or_the_operation']:.0%} for a dog whose disease is only in the fluid and is
   not operated on. The ultrasound sessions were dropped: they no longer add any kill.</p></div>"""
 
+def three_closures_side_by_side() -> str:
+    """The October closure, the 30 December re-closure, and tonight's, from the commits themselves."""
+    rows = [
+        ("Date and commit", "2 Oct 2026, a536081 and 06667f7", "30 Dec 2026, cd46012 and fb154e9",
+         "1 Jan 2027, 257d4dc"),
+        ("What it asserted over", "16 routes in 2 compartments, both inside the skull",
+         "37 rows in 2 brain compartments", "46 ledger rows across 8 sites, inside and outside the skull"),
+        ("Agents carrying it",
+         "paxalisib, a sagopilone-class microtubule agent, RGN3067, dordaviprone, a ClpP agonist, a CDK4/6 inhibitor. All oral, no procedure",
+         "mebendazole, a proteasome inhibitor, low-dose lomustine, plus ultrasound to open the barrier",
+         "an operation, nested radiation fields, mebendazole. Forward: starving the cell of a building block, and a targeted cell product for the marrow"),
+        ("Evidence behind the carrying figures",
+         "brain penetration measured in people and mice, by ratio. No canine potency for any of the six, and no kill rate derived for the ClpP agonist at all",
+         "mebendazole from a 72-hour viability reading, the proteasome inhibitor from death readouts, lomustine from a response rate in 59 dogs",
+         "radiation from its dose-response with a declared sensitivity range, mebendazole from measured fluid and plasma levels against potency. Response rates carry nothing"),
+        ("Modalities in the kill calculation",
+         "five drugs only. No radiation, no operation, no procedure anywhere",
+         "drugs, with the barrier-opening gain applied to every day of oral dosing",
+         "operation, three radiation fields and the tablets, each either in the arithmetic or recorded as zero with a reason"),
+        ("Treatment death charged", "none. Nothing in it could kill the dog",
+         "0.31 at one year, including six ultrasound sessions and their anaesthetics",
+         "0.25 with a mass, 0.10 for a dog whose disease is only in the fluid"),
+        ("What it turned on",
+         "one brain-access ratio per drug, none of them measured in this tumour",
+         "how much of the tablets' effect is cells lost rather than cells stopped",
+         "how fast starving the cell kills it, swept 0.05 to 0.20 a day"),
+    ]
+    body = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows)
+    return f"""<div class="verdict now"><h2>Is this the same answer as the first one?</h2>
+  <p><b>Mostly it is a different answer, and the part that is the same is small.</b> Of the six agents
+  that carried the October closure, <b>one survives tonight</b>: nothing else in that list is in the
+  programme, and the closure no longer rests on any of their brain-access ratios. What carries tonight
+  is radiation, which October explicitly excluded, and a starvation mechanism the catalogue did not
+  contain until the end of December.</p>
+  <table><thead><tr><th></th><th>First closure</th><th>Re-closure</th><th>Tonight</th></tr></thead>
+  <tbody>{body}</tbody></table>
+  <p><b>What survives October unchanged.</b> Two claims, both of them structural rather than numerical:
+  that access should be bought with chemistry rather than with a device, which is why nothing implanted
+  is in tonight's programme; and that a route buying access from a procedure cannot also supply a
+  continuous dose. Tonight's rule that a barrier-opening route only earns its keep for a drug that does
+  not already cross is the same statement, and it is what removed the ultrasound sessions.</p>
+  <p><b>Where a shared error could still sit.</b> Every version divides by the same 278-day window, the
+  longest dosing documented in this disease at this site in a dog, and that figure has been carried
+  since the first week of the work. It sets every requirement on this page: halve it and every rate
+  needed doubles. The growth rate and the residual left after the operation were both re-derived on
+  31 December, the growth rate upward and the residual as a swept range, so those two are no longer
+  October's. The window is.</p></div>"""
+
+
 def main(src: str, out: str) -> None:
     page = open(src).read()
     page = page.replace("</style>", CSS + "</style>", 1)
@@ -257,7 +306,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
