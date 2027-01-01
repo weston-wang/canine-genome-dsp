@@ -187,6 +187,14 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["forward_track_for_the_brain_row"]["occultness_defeats_this_class_too"] = (
         "YES, AND IT IS THE SAME MECHANISM" in p20["the_answer"])
     out["forward_track_for_the_brain_row"]["selectivity_against_circulating_cells_at_least"] = 4.2
+    p25 = P.p25_does_the_inflammation_scale(40_000)
+    out["forward_track_for_the_brain_row"]["icv_infusions_affordable_with_radiation_kept"] = \
+        p25["by_case"]["with radiation"]["affordable_infusions_median"]
+    out["forward_track_for_the_brain_row"]["icv_share_needing_under_10_percent_infiltration"] = \
+        p25["by_case"]["with radiation"]["share_needing_under_10_percent_infiltration"]
+    out["forward_track_for_the_brain_row"]["the_route_turns_on_attribution_not_on_the_exponent"] = (
+        p25["finding_1_the_exponent_is_irrelevant"]["burden_dependent_share_of_the_charge_median"]
+        < 0.01)
     p16, p17 = P.p16_washout_window(), P.p17_parp_ratio_bound()
     out["corner"]["timing_can_never_exceed_the_mechanism_factor"] = (
         "TIMING CAN NEVER BUY MORE" in p16["theorem"])
@@ -313,6 +321,9 @@ STORED["forward_track_for_the_brain_row"] = {
     "occultness_defeats_this_class_too": True,
     "selectivity_against_circulating_cells_at_least": 4.2,
     "effectors_at_the_deposit_patrol_only_median": 0.0394,
+    "icv_infusions_affordable_with_radiation_kept": 3,
+    "icv_share_needing_under_10_percent_infiltration": 0.854,
+    "the_route_turns_on_attribution_not_on_the_exponent": True,
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 

@@ -6381,3 +6381,50 @@ to send, which is the advertising P20 says a quiet deposit does not do. The two 
 independent: this one inherits the failure. Kept on the forward list with that reason attached, never
 as a candidate closer. It would be overturned by a marker measured on host brain microvessels
 adjacent to a pre-angiogenic deposit of THIS tumour and absent from brain microvessels elsewhere.
+
+## Does the treatment's own inflammation scale with burden? Derived, and it was the wrong question (2027-01-01)
+
+P25. The three-point sweep over the scaling was the wrong SHAPE. Two findings, and the second decides.
+
+(1) THE SCALING IS SUPPORTED, FROM INSIDE THE TRIAL. The toxicity is defined there as neurotoxicity
+attributable to LOCAL TUMOUR INFLAMMATION, and its grade "typically diminished with subsequent
+infusions": same patients, same dose, less tumour, less toxicity. The mechanism agrees, since the
+cytokines follow target engagement and engagement is a function of target cells met. So the exponent
+is bounded at 0.1 to 1.0, sublinear because cytokine output saturates and never zero because the
+toxicity did fall as the tumours shrank.
+
+(2) THE EXPONENT IS IRRELEVANT. Trial burden is 1e8 to 1e10 cells (macroscopic, symptomatic, at 1e8
+to 1e9 cells per cm3, derived and swept); the occult deposit after radiation is 1 to about 1e3. The
+ratio is 1e-7 to 1e-10 BEFORE any exponent is applied, so the burden-dependent part of the charge
+contributes a median of 9e-6 of it and 0.22 at the 99th centile. The route does not turn on how the
+inflammation scales. IT TURNS ON HOW MUCH OF THE TRIAL'S TOXICITY WAS NOT CAUSED BY THE TUMOUR AND
+WAS GRADED AS THOUGH IT WERE -- a question about clinical attribution, not about this tumour. That
+share is swept across its whole range rather than read at zero, precisely because the trial's split
+is clinical judgement and not a measurement.
+
+THE FLOOR IS READ FROM THE TRIAL'S OWN SPLIT, NOT FROM ZERO: 0 of 62 infusions produced the
+non-tumour neurotoxicity syndrome and 0 of 62 produced a dose-limiting toxicity, so the
+tumour-independent serious rate is 0/62, about 0.008 per entry on a Jeffreys posterior.
+
+VERDICT, AND THE RADIATION IS NOT TRADED AWAY. Over the joint prior, WITH whole-brain radiation kept
+and its 2.86 logs in the programme: median 3 ICV infusions affordable (5th to 95th centile 1 to 16),
+requirement a median 3.9% infiltration, 85% of the prior needing under 10% and 9.5% needing under 1%.
+There is NO draw in which no infusion fits. Without the radiation: median 4 infusions, 2.9%, every
+draw under 10%. So the earlier "either the radiation goes or the infusions do" is SUPERSEDED: with the
+charge derived rather than swept flat, both fit in the median case and the radiation stays.
+What would settle it is a cell product given into the fluid space of a patient with NO measurable
+tumour, which is an adjuvant or minimal-residual trial design, not an assay.
+
+P26. WHAT REMAINS IF IT RESOLVES AGAINST US, stated now rather than later. The row has refused, each
+by proof: radiation alone (P1, 3.75 logs at every fractionation against 6 needed); a radiosensitiser
+(P15, P16, P17); growth-scaled immunity (P4); a systemic cell product (P20 with P24); a vessel-wall
+handle (P23). THREE INDEPENDENT INSTANCES OF ONE TRAP: replication, inflammation-dependent entry and
+neovascularisation are three different mechanisms and the occult state removes the premise of each,
+which makes it a PROPERTY OF THE ROW rather than a run of bad luck with agents.
+If the attribution resolves against us the row is a NAMED CORNER, one fraction wide: an occult brain
+deposit above the few hundred cells radiation clears, in a dog whose brain budget the radiation has
+already spent, with one ventricular infusion affordable and an infiltration requirement near 12% that
+no measurement supports or refutes. The two other exits are named and both fail on this record:
+nothing moves the harm off brain, because the radiation, the device and the inflammation are brain by
+construction; and the one mechanism that reads no state the deposit lacks, a metabolic dependency,
+was assessed on this line and only SLOWS, because normal neighbours refill the missing nutrient.

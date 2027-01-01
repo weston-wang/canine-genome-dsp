@@ -339,3 +339,24 @@ def test_the_two_forward_routes_are_propositions_with_requirements(line):
     lo, hi = p23["the_arithmetic"]["share_of_deposits_below_it"]
     assert min(lo, hi) > 0.9
     assert p23["verdict"].startswith("NOT a second route")
+
+
+def test_the_inflammation_scaling_is_derived_and_the_exponent_is_shown_irrelevant(line):
+    from canine_dsp import hsa_proofs as P
+    f = line["verdict"]["forward_track_for_the_brain_row"]
+    assert f["the_route_turns_on_attribution_not_on_the_exponent"] is True
+    # the radiation's 2.86 logs are NOT traded away: infusions are affordable with it kept
+    assert f["icv_infusions_affordable_with_radiation_kept"] >= 1
+    p25 = P.p25_does_the_inflammation_scale(20_000)
+    # the floor is tumour-independent and is read from the trial's own split, not from zero
+    assert "0/62" in p25["premises"]["the_floor_from_the_trial_itself"]
+    assert P.tian_per_infusion(0.0, 1.0, 1.0, 1e9) > 0.0          # never zero: there is a floor
+    # a higher misattribution share can only cost infusions, never buy them
+    hi = P.affordable_at(P.tian_per_infusion(1.0, 0.5, 1e3, 1e9), True)
+    lo = P.affordable_at(P.tian_per_infusion(0.0, 0.5, 1e3, 1e9), True)
+    assert hi <= lo
+    # and what remains if it resolves against us is named, with every refusal carrying its proof
+    r = P.p26_what_remains_if_the_scaling_resolves_against_us()
+    assert len(r["refused_by_proof_so_far"]) >= 5
+    assert all(v.startswith("P") for v in r["refused_by_proof_so_far"].values())
+    assert "NAMED CORNER" in r["honest_end_point"]

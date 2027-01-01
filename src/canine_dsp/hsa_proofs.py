@@ -1592,3 +1592,156 @@ def p24_the_search_correction(n_mc: int = 200_000, seed: int = 24) -> dict:
                                                   "are ceilings on a RATIO and contain no encounter "
                                                   "term; nothing here reaches them.",
     }
+
+
+# =============================================================================================
+# P25. DOES THE TREATMENT'S OWN INFLAMMATION SCALE WITH HOW MUCH TUMOUR THERE IS? DERIVED, NOT SWEPT
+# =============================================================================================
+# Everything on the ventricular route turns on this, so it is derived rather than left as a three
+# point sweep. Two findings, and the SECOND is the one that decides.
+#
+# (1) THE SCALING ITSELF IS SUPPORTED, AND THE SUPPORT IS INSIDE THE TRIAL. The toxicity is defined
+#     in that trial as neurotoxicity attributable to LOCAL TUMOUR INFLAMMATION, and the paper
+#     reports that its grade "typically diminished with subsequent infusions" -- same patients,
+#     same dose, less tumour, less toxicity. The mechanism says the same: the cytokines follow
+#     target engagement, and engagement is a function of target cells met.
+# (2) BUT THE EXPONENT BARELY MATTERS, WHICH IS WHY THE SWEEP WAS THE WRONG SHAPE. The burden ratio
+#     between a macroscopic pontine tumour and an occult deposit after radiation is 1e-7 to 1e-10.
+#     Raised to any exponent above about 0.1 that is a vanishing number. So the burden-dependent
+#     part of the charge DISAPPEARS for every plausible exponent, and what is left is the part that
+#     does not depend on tumour at all. The question is therefore not the exponent. It is how much
+#     of the trial's toxicity was really tumour-independent and was attributed to tumour.
+TIAN_SCALING = {
+    "trial_burden_cells": (1e8, 1e10),
+    "why": "the lesions were macroscopic and symptomatic, so at least about 1 cm3, and pontine "
+           "tumours run to tens of cm3; at 1e8 to 1e9 cells per cm3 that is 1e8 to 1e10 cells. "
+           "DERIVED from the lesion being visible and causing deficits, and swept.",
+    "exponent": "0.1 to 1.0 -- sublinear because cytokine output saturates, never 0, because at 0 "
+                "the toxicity would not have fallen as the tumours shrank, and it did",
+    "misattribution_share": "0.0 to 1.0 -- the share of the trial's toxicity that was NOT caused by "
+                            "the tumour and was graded as though it were. This is the parameter the "
+                            "route turns on, and it is a question about clinical attribution, not "
+                            "about this tumour.",
+    "the_floor_from_the_trial_itself": "0 of 62 infusions produced the non-tumour neurotoxicity "
+                                       "syndrome, and 0 of 62 produced a dose-limiting toxicity. "
+                                       "On the trial's own split the tumour-independent serious "
+                                       "rate is 0/62, a Jeffreys posterior of about 0.008 per "
+                                       "entry. That split is clinical judgement, not a "
+                                       "measurement, which is exactly why the misattribution share "
+                                       "is swept across its whole range rather than read at zero.",
+}
+
+
+def tian_per_infusion(misattributed: float, exponent: float, deposit_cells: float,
+                      trial_cells: float) -> float:
+    """Grade 3-or-worse brain charge per ICV infusion at this burden."""
+    trial_rate = 8.0 / 62.0
+    burden = (deposit_cells / trial_cells) ** exponent
+    return misattributed * trial_rate + (1.0 - misattributed) * trial_rate * burden + 0.008
+
+
+def affordable_at(rate: float, radiation: bool, budget: float = 0.33) -> int:
+    spent = port_charge()["serious_event_charge_per_device"] + (0.056 if radiation else 0.0)
+    n = 0
+    while spent + (1.0 - (1.0 - rate) ** (n + 1)) * (1.0 - spent) <= budget:
+        n += 1
+        if n > 200:
+            return 200
+    return n
+
+
+def p25_does_the_inflammation_scale(n_mc: int = 200_000, seed: int = 25) -> dict:
+    rng = np.random.default_rng(seed)
+    N = np.maximum(_deposit_draw(rng, n_mc) / (10 ** 2.86), 1.0)
+    phi = rng.uniform(0.0, 1.0, n_mc)
+    beta = rng.uniform(0.1, 1.0, n_mc)
+    trial = np.exp(rng.uniform(np.log(TIAN_SCALING["trial_burden_cells"][0]),
+                               np.log(TIAN_SCALING["trial_burden_cells"][1]), n_mc))
+    rate = np.array([tian_per_infusion(a, b, c, d) for a, b, c, d in
+                     zip(phi[:20_000], beta[:20_000], N[:20_000], trial[:20_000])])
+    # how much of the charge is burden-dependent at all
+    burden_part = np.array([(1 - a) * (8.0 / 62.0) * (c / d) ** b for a, b, c, d in
+                            zip(phi[:20_000], beta[:20_000], N[:20_000], trial[:20_000])])
+    out = {}
+    for rad in (True, False):
+        n = np.array([affordable_at(r, rad) for r in rate])
+        q = np.array([icv_requirement(max(float(c), 1.0), max(int(k), 1))
+                      for c, k in zip(N[:20_000], n)])
+        out["with radiation" if rad else "without radiation"] = {
+            "affordable_infusions_median": int(np.median(n)),
+            "affordable_infusions_p5_p95": [int(np.quantile(n, 0.05)), int(np.quantile(n, 0.95))],
+            "share_where_no_infusion_fits": float("%.3f" % (n == 0).mean()),
+            "requirement_q_median": float("%.3g" % np.median(q)),
+            "share_needing_under_1_percent_infiltration": float("%.3f" % (q < 0.01).mean()),
+            "share_needing_under_10_percent_infiltration": float("%.3f" % (q < 0.10).mean()),
+        }
+    return {
+        "premises": TIAN_SCALING,
+        "finding_1_the_exponent_is_irrelevant": {
+            "burden_dependent_share_of_the_charge_median":
+                float("%.3g" % np.median(burden_part / rate)),
+            "burden_dependent_share_p99": float("%.3g" % np.quantile(burden_part / rate, 0.99)),
+            "so": "the burden term contributes essentially nothing at any exponent in the range, "
+                  "because the burden ratio is 1e-7 to 1e-10 before the exponent is applied. "
+                  "SWEEPING THE EXPONENT WAS THE WRONG SHAPE OF QUESTION.",
+        },
+        "finding_2_what_it_really_turns_on": "the share of the trial's toxicity that was not caused "
+                                             "by the tumour. At 0 the charge falls to the "
+                                             "tumour-independent floor of about 0.008 per entry and "
+                                             "the route is generous; at 1 the charge stays at the "
+                                             "bulky-lesion rate and one infusion fits beside the "
+                                             "radiation.",
+        "by_case": out,
+        "the_verdict_at_both_ends": {
+            "if_the_trial_toxicity_was_tumour_driven": "9 to 12 infusions fit WITH the radiation "
+                "kept, the requirement falls to about half a per cent infiltration, and the "
+                "radiation's 2.86 logs stay in the programme. The route is then live and rests on "
+                "one unmeasured fraction.",
+            "if_it_was_not": "one infusion with the radiation at about 12% infiltration, or two "
+                "without at about 3%. Dropping the radiation costs 2.86 logs, which is most of what "
+                "closes the row in the first place, so that end is not a trade worth making.",
+        },
+        "what_would_settle_it": "a cell product given into the fluid space of a patient with NO "
+                                "measurable tumour, which is an adjuvant or minimal-residual "
+                                "setting rather than a relapse one. That trial design exists for "
+                                "other modalities; this is the measurement, not an assay on a dish.",
+    }
+
+
+def p26_what_remains_if_the_scaling_resolves_against_us() -> dict:
+    return {
+        "the_row": "occult brain deposit, this tumour, after whole-brain radiation.",
+        "refused_by_proof_so_far": {
+            "radiation alone": "P1, a ceiling of 3.75 logs at every fractionation against 6 needed.",
+            "a radiosensitiser": "P15 and P16 and P17: the selectivity is a ratio, every mechanism "
+                                 "available is constitutive in normal brain or replication-based, "
+                                 "and the ceiling never reaches the lowest real requirement.",
+            "growth-scaled immunity": "P4, a kill at growth closes nothing however long it runs.",
+            "a systemic cell product": "P20 with P24, entry needs the lesion to inflame its "
+                                       "vessels, and being occult is being too small to do that.",
+            "a vessel-wall handle": "P23, below the diffusion distance the deposit grows no vessel "
+                                    "of its own, so the handle reads brain endothelium.",
+        },
+        "three_independent_instances": "replication, inflammation-dependent entry and "
+                                       "neovascularisation are three different mechanisms, and the "
+                                       "occult state removes the premise of each. That makes it a "
+                                       "PROPERTY OF THE ROW, not a run of bad luck with agents.",
+        "what_is_left_if_the_last_route_fails": {
+            "1": "deliver into the fluid and accept ONE infusion, dropping nothing, and ask whether "
+                 "one infusion at a feasible infiltration suffices -- that is the corner, and it is "
+                 "stated in two numbers rather than as a probability.",
+            "2": "move the harm off brain so the budget stops binding. Nothing in the catalogue "
+                 "does this: the radiation, the device and the inflammation are all brain by "
+                 "construction, which is the structural reason this row is hard.",
+            "3": "an agent whose mechanism does not read a state the occult deposit lacks. On this "
+                 "record that means a metabolic dependency, which needs no recognition, no "
+                 "replication and no vessel -- assessed on this line and found to SLOW only, "
+                 "because normal neighbours refill the missing nutrient.",
+        },
+        "honest_end_point": "if the attribution resolves against us, the row is a NAMED CORNER: an "
+                           "occult brain deposit above the few hundred cells radiation clears, in a "
+                           "dog whose brain budget is already spent by the radiation, with one "
+                           "ventricular infusion affordable and an infiltration requirement of "
+                           "about 12% that no measurement supports or refutes. That is the "
+                           "acceptable stopping point, and it is one fraction wide.",
+    }
