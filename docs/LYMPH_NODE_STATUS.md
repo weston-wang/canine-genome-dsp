@@ -4941,3 +4941,127 @@ cannot clear. No number invented -- a cure fraction needs a trial reporting a pl
 direct evidence of no cure fraction, independent of the derivation, so "a vaccine alone does not remove the disease"
 **stands**. What does not stand is "a vaccine cannot contribute to clearing" -- and that is the claim the two
 conditions were silently supporting.
+
+## M.131 -- the brain access DERIVED, because zero was a chosen value
+
+M.129 named the stored brain access of exactly 0 on all three active-immunotherapy agents and left it, on the
+grounds that filling it would instantly make a vaccine the best answer to the one open row. **That is a good reason
+not to pick a flattering value and not a reason to leave it at zero.** Zero is the most extreme point of the
+admissible range, not the absence of a choice, and it was load-bearing on the only row still open. Derived.
+
+**The proxy (rule 14).** "Does a vaccine reach the brain" has no measurement; its operational form does -- the
+concentration of T lymphocytes in CSF against the concentration in blood OF THE SAME PATIENTS. PMID 34150651
+(Cimino, Front Oncol 2021, IRCCS Regina Elena, DOI 10.3389/fonc.2021.685786): 138 CSF samples from 127 non-Hodgkin
+lymphoma patients, every one negative for infiltration by cytology AND flow cytometry, paired blood in 104, first
+drops discarded and 24 blood-contaminated samples excluded. CSF 1 cell/uL (range 1-35), 78% lymphocytes, 94% of
+those CD3+; blood 1100 lymphocytes/uL, 72% CD3+. **Ratio 9.26e-4.** The paper's own conclusion is that the barrier
+ACTIVELY SELECTS -- CSF 78% lymphocyte against blood's 19%, CD4/CD8 shifting 1.4 to 2.0, B cells absent from 90% of
+samples, all p<0.0001 -- which is the mechanism the stored zero denied.
+
+**Direction, per rule 15.** Measured in a compartment with NO TUMOUR, and recruitment rises with disease, so for the
+T CNS row it is a **FLOOR, direction UPWARD**. The same cohort supplies the recruited end without leaving the
+study: the 8% above the reference value, median 22/uL, is 2.04e-2, and the top of the range is 3.24e-2. Above
+3.24e-2 the prior is **unmeasured** and labelled so; parity (1.0) is the ceiling because PMID 35167655 (Frigault,
+Blood 2022, MGH) shows an infused product trafficking to the CNS in the absence of systemic disease and reports no
+ratio. A high access flatters, so parity is inadmissible as a stored value -- the floor is stored and the range
+swept.
+
+**Not claimed:** CSF is not parenchyma, and for a CELL they are different ROUTES rather than one penetration --
+parenchymal entry is across post-capillary venules while the CSF count reads the meningeal route. Recorded in
+`ROUTE_CAVEAT`, not worked around.
+
+**What it is worth, computed.** Stored rows reproduced first (T CNS 0.17/day day 176.9, 22 lineages; B CNS 0.15/day
+day 194.7, 23), so the rig can change an answer. At full dose the vaccines **breach phase-2 IMMUNE_MEDIATED** on
+both rows (T 1.092, B 1.401), so the sweep runs at the largest affordable dose -- T 0.75, B 0.05, the B ceiling
+being twenty times tighter because its phase-2 immune axis already sits at 0.956. **What bounds them now is a
+computed toxicity breach, not an assumed zero**, which is the only admissible way to rule a class out.
+
+| access | T CNS rate / day / share | B CNS rate / day / share |
+|---|---|---|
+| 0 (no vaccine) | 0.17 / 176.9 / 0.694 | 0.15 / 194.7 / 0.864 |
+| 3.09e-4 (floor) | 0.17 / 176.8 / 0.694 | 0.15 / 194.7 / 0.864 |
+| 9.26e-4 (**stored**) | 0.17 / 176.5 / 0.694 | 0.15 / 194.7 / 0.864 |
+| 3.24e-2 (top of measured) | 0.17 / 161.1 / 0.694 | 0.15 / 193.2 / 0.864 |
+| 0.30 | 0.15 / 83.0 / 0.864 | 0.14 / 192.5 / 0.931 |
+| 1.00 (parity, unmeasured) | 0.08 / 80.8 / **1.000** | 0.11 / 195.2 / **1.000** |
+
+**THE VERDICT AT THE ADMISSIBLE END IS UNCHANGED ON BOTH ROWS.** Across the entire measured range the required kill
+rate does not move at all. What moves is the clock: the T row's clearing day falls 176.9 to 161.1 across the
+measured range and to 83.4 at access 0.10. So correcting the zero did not close the open row; it put the three
+agents into both rows with a derived figure and named the inequality that would decide them.
+
+**The failure region, exactly.** Whole-prior closure at an affordable dose requires **access >= 0.668 (T)** and
+**>= 0.910 (B)**, bisected to 1e-3 -- 21x and 28x above the top of the measured range. Reported as a conditional
+closure with its condition named, never as a closure.
+
+**Why the width of the prior cannot change the headline.** By M.130's cap, access x potency <= 1 x 0.0713 = 0.0713
+< 0.0903 = g at every point of the prior, with no free parameter. **No vaccine out-paces growth in the brain at any
+admissible access**, so none closes either CNS row on its own whatever this derivation returns.
+
+`src/canine_dsp/lymphoma_vaccine_brain_access.py`; guard
+`test_the_vaccine_brain_access_is_derived_and_the_budget_binds_before_the_access_does`. Regression: the T CNS
+corner guard, the stored-clearing-programme guard and the B-brain coverage-floor guard all pass (3 passed, 338.9 s),
+so the wiring is verdict-neutral on the stored rows. **The full suite has NOT been run since the M.127 tip; M.129
+through M.131 are covered by those three guards plus the two new ones, and the other 121 are not claimed as green.**
+
+## M.132 -- Wes asked whether clear-then-hold was discarded. It was never refused, and it is this line's own design
+
+> "I'm pretty sure an original strategy in these repos were clear the cells, then hold it with something like
+> vaccine. Is that discarded altogether" (Wes, 2027-01-01)
+
+The record was searched first: every file, `git log --all`, and the superseded sections of this document. He is
+right and nothing refuses it. It is `lymphoma_gap_closure.py`, whose three routes are exactly that shape -- Route A
+`LOWER_THE_BAR` holds the effector DELIBERATELY BELOW the bar (0.06 against 0.0903) and adds a persistent
+mechanism-agnostic second term, because the bar is growth minus kill and a persistent term clears it from the other
+side (at agnostic kill 0.0459 the bar falls to 0.0444); Route B is the consolidation; Route C the tandem construct.
+`PERSISTENT_AGNOSTIC_CANDIDATE` states the holding agent's requirement and its trap -- it must not itself be
+effluxed by the P-gp clone it is meant to suppress. The module's own conclusion: *"consolidation sets up the
+response; a persistent immune mechanism carries it."*
+
+**Three things happened to it, none of them a refusal.**
+
+1. **It was never re-scored under the current bar.** `git log -1` on the module returns 86eb614e, 2026-12-30, and
+   that commit only renamed report files. The bar changed on 2026-12-31. Every figure in it is a TEN-YEAR
+   DURABLE-RESPONSE SHARE, which rule 12 bars as a verdict, so the module answers the superseded question and its
+   numbers stand as what they are.
+2. **Route B's refusal was against a decade of holding.** Its stated reason is "a duration-capped kill term, however
+   strong, does not clear A BAR THAT PERSISTS FOR A DECADE". Rule 17(c) is explicit that under the current bar a
+   persistence requirement GETS SHORTER: an agent must last long enough to FINISH THE CLEARING. That is no longer
+   the test. Checked: the phrase "holding earns nothing" appears nowhere in that module, and no commit, guard or
+   audit item refuses the design -- so it was **not** dropped because the word "hold" was in it.
+3. **Its holding agent was emptied by the two defaults M.129 and M.130 found**, and both hit this design
+   specifically. A clear-then-hold programme needs its holding agent to act on what survives the clearing course,
+   and what survives is quiescent -- so `division_gated=True` removed every holding agent from exactly those
+   lineages. And a potency derived from a ratio of durations is bounded above by the growth rate, so no holding
+   agent built that way could ever hold.
+
+**THE DEFECT THE SEARCH FOUND, and it is the sharp one. A CURE FRACTION IS THE ONE READOUT THE RATIO CAP CANNOT
+BOUND, AND THIS LINE HAS ONE, CONSUMED ONLY FOR HARM.** PMID 34950726 (Gareau 2021) reports **4 of 10 dogs
+disease-free at two years or more** after autologous transplant plus adoptive T-cell therapy -- a plateau, which is
+precisely the evidence M.130 said a duration ratio can never supply. In this package it is cited four times: twice
+for harm (`lymphoma_survivability`, "no complications in 10 transplanted dogs"; `core/lymphoma_toxicity_profiles`,
+the same plus the 49-day window), once in prose, and once in `core/lymphoma_grounded` with the words **"no kill
+rate"**. Meanwhile the T-cell add-back's potency comes from PMID 22355761's tumour-free-survival RATIO, 338/71 =
+4.76, capped at 0.0713/day. **The capped readout was used for the kill and the uncapped one for the harm.**
+
+**What the cure fraction may and may not do.** It may NOT become a potency: a fraction is not a rate, and "40% of
+dogs" is an unnamed stratum, which this line's own rule forbids as a verdict. It DOES establish, non-circularly,
+that a plateau exists for this combination -- and that narrows M.129's non-overclaim correctly. APAVAC's flat
+3-year tail is direct evidence of no cure fraction **for a vaccine given alone without a clearing course**, and
+does not transfer to consolidation plus a persistent effector. So "a vaccine alone does not remove the disease"
+stands, and it was never a statement about clear-then-hold.
+
+**Closure routes, since this was asked.** Route TWO (a mechanism that keeps killing after dosing stops) is the only
+route these agents can take, and M.129 is what lets them take it. Route ONE is not theirs. **Route THREE (a
+residual too small to regrow) is not representable anywhere in this model**: `cure_inside_window` tests burden
+below one cell, so a sub-one-cell residual is the clearing criterion itself, and a non-zero residual with a
+regrowth probability has no term -- there is no stochastic extinction in the lineage solver. Persistence bounds
+route two unevenly: the T-cell add-back's own series measures persistence to 49 days, so it cannot carry a
+post-dosing kill beyond that; the two vaccines have no measured persistence limit and no measured persistence
+either.
+
+**STILL OWED, and not claimed as done:** re-score `lymphoma_gap_closure`'s three routes under the current bar with
+the division-gating correction in, reporting the clearing day and the window it has to happen inside rather than a
+ten-year share.
+
+`src/canine_dsp/lymphoma_clear_then_hold.py`.

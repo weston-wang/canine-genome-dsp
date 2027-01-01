@@ -3455,3 +3455,58 @@ def test_the_ratio_derived_potencies_are_capped_below_growth_and_nothing_conclud
 
     # and outcome grading itself is not the accusation: agents above the bar must still exist
     assert any(a.potency > V.GROWTH_BAR for a in pool.values())
+
+
+def test_the_vaccine_brain_access_is_derived_and_the_budget_binds_before_the_access_does():
+    """M.131. The stored brain access of exactly 0 on all three active-immunotherapy agents was a CHOSEN
+    value at the extreme of the admissible range, not an absence, and it was load-bearing on the one open
+    row. It is now derived from a paired CSF/blood T-lymphocyte density measurement in this line's own
+    disease (PMID 34150651), graded TRANSFERRED as a FLOOR with direction UPWARD, and swept to parity.
+
+    Four things are asserted, and the third is the one that stops the repair being read as progress:
+      (1) the derived figure is read by the catalogue, so this is a stored verdict and not a computation;
+      (2) the prior is ordered and its measured part is identified separately from its unmeasured part;
+      (3) across the WHOLE measured range the required kill rate on both CNS rows is UNCHANGED -- so
+          correcting the zero did not close the open row, and a guard breaks if anyone records that it did;
+      (4) no vaccine out-paces growth in the brain at ANY access, by the M.130 ratio cap, which is why the
+          width of the prior cannot change the headline.
+    """
+    import canine_dsp.lymphoma_vaccine_brain_access as V
+    from canine_dsp.core import lymphoma_universe as U
+
+    # (1) the catalogue reads the derived figure, not a literal of its own
+    assert U.VACCINE_BRAIN_ACCESS == V.VACCINE_BRAIN_ACCESS == V.patrol_ratio()
+    assert V.VACCINE_BRAIN_ACCESS > 0.0, "the repair is that this is no longer zero"
+    cns = "CNS sanctuary (behind the blood-brain barrier)"
+    served = [a for a in U.universe_agents(cns, "B") + U.reassessed_agents(cns, "B")
+              if "vaccine" in a.name or "add-back" in a.name]
+    assert served, "the three agents must still be offered to the CNS compartment"
+    assert all(a.access == V.VACCINE_BRAIN_ACCESS for a in served)
+    assert all(a.division_gated is False for a in served), "M.129 must not be silently re-applied"
+
+    # (2) the prior states where measurement stops
+    assert V.the_prior_is_ordered_and_its_measured_part_is_identified()
+    assert V.PRIOR["unmeasured_sub_range"][0] == V.highest_measured_ratio()
+    assert "not" in V.PRIOR["why_the_top_is_included"].lower()
+
+    # (3) the repair buys NO change of verdict anywhere the evidence reaches -- only a shorter clock
+    assert V.the_budget_binds_before_the_access_does()
+    assert V.the_clock_moves_even_where_the_rate_does_not(), "a constant table would pass (1) and (2) silently"
+    assert V.the_threshold_is_far_above_anything_measured()
+    for ip, thr in V.WHOLE_PRIOR_CLOSURE_NEEDS_ACCESS_AT_LEAST.items():
+        assert thr > V.highest_measured_ratio(), ip
+        assert V.SWEEP_AT_THE_AFFORDABLE_DOSE[ip][1.00][2] == 1.0
+        assert V.SWEEP_AT_THE_AFFORDABLE_DOSE[ip][0.0][2] < 1.0
+    # what bounds them is a COMPUTED breach, which is the only admissible way to rule a class out
+    assert set(V.AFFORDABLE_VACCINE_DOSE) == {"T", "B"}
+    assert V.AFFORDABLE_VACCINE_DOSE["B"] < V.AFFORDABLE_VACCINE_DOSE["T"]
+    assert all("IMMUNE_MEDIATED" in s for s in V.AFFORDABLE_DOSE_EVIDENCE.values())
+
+    # (4) the cap makes the width of the prior irrelevant to the headline
+    assert V.no_vaccine_out_paces_growth_in_the_brain_at_any_access()
+    assert V.PARITY_CEILING * V.STRONGEST_VACCINE_POTENCY < V.GROWTH_PER_DAY
+
+    # the limitations are recorded where the code is read, not only in a report
+    assert "post-capillary venules" in V.ROUTE_CAVEAT
+    assert "not representable" in V.CLOSURE_ROUTE.lower()
+    assert "bound correction" in V.WHAT_IS_NOT_CLAIMED

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from ..lymphoma_vaccine_brain_access import VACCINE_BRAIN_ACCESS  # M.131: derived, replaces a stored 0.0
 from .lymphoma_catalogue import GROWTH_PER_DAY
 from .regimen import Agent, Axis, Escape, Layer
 
@@ -165,7 +166,7 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
     if immunophenotype == "B":
         out.append(Agent(
             "autologous tumour vaccine (APAVAC-type, HSPPC + hydroxyapatite)", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR,
-            outcome_kill(APAVAC_TTP_RATIO), 1.0 if sys_ else 0.0, 1.0, True, division_gated=False,  # M.129: was True as an ASSUMPTION ('no persister effect (assumed, not shown)'), which barred this agent
+            outcome_kill(APAVAC_TTP_RATIO), 1.0 if sys_ else VACCINE_BRAIN_ACCESS, 1.0, True, division_gated=False,  # M.129: was True as an ASSUMPTION ('no persister effect (assumed, not shown)'), which barred this agent
             # from E5 and the non-dividing persister -- the only two escapes with requires_division=False, and the two that
             # decide this line. CONTRADICTED: donor lymphocyte infusion cleared the quiescent CML stem cell to complete
             # MOLECULAR remission, bcr/abl undetectable at 1 cell in 1e6, on lymphocytes with no conditioning and no
@@ -215,7 +216,7 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
     ]
     out.append(Agent(
         "autologous T-cell add-back after chemotherapy", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR,
-        outcome_kill(CD8_ADDBACK_TFS_RATIO), 1.0 if sys_ else 0.0, 1.0, True, division_gated=False,  # M.129, see above
+        outcome_kill(CD8_ADDBACK_TFS_RATIO), 1.0 if sys_ else VACCINE_BRAIN_ACCESS, 1.0, True, division_gated=False,  # M.129, see above
         antigen_targets=(), vulnerable_to=frozenset({"antigen_presentation"}),
         evidence="DOG: 8 infused vs 12 matched historical controls, tumour-free survival 338 vs 71 d, OS 392 vs 167 d; "
                  "cells persisted up to 49 d and reached tumour nodes (PMID 22355761).",
@@ -351,7 +352,7 @@ def reassessed_agents(compartment: str, immunophenotype: str) -> tuple:
               note="Needs a DLA-identical littermate (25% per sibling) and a transplant centre. MHC loss is its open escape. "
                    "Includes the 2x4 Gy TBI conditioning, so it replaces the autologous TBI+transplant entry."),
         Agent("dTERT genetic vaccine (Tel-eVax-type)", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR, VACCINE_DTERT_KILL,
-              1.0 if sys_ else 0.0, 1.0, True, division_gated=False, antigen_targets=(),  # M.129, see above
+              1.0 if sys_ else VACCINE_BRAIN_ACCESS, 1.0, True, division_gated=False, antigen_targets=(),  # M.129, see above
               vulnerable_to=frozenset({"antigen_presentation"}),
               evidence="DOG: immune response in 13/14 and 19/21 dogs; OS 76.1 vs 29.3 weeks with COP (PMID 23902422); OS "
                        ">97.8 vs 37 weeks (PMID 20531395); OS 64.5 weeks with CHOP, n=17 (PMID 30537967); no adverse effects in 52 dogs.",

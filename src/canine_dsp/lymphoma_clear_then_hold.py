@@ -1,0 +1,148 @@
+"""M.132 -- Wes asked whether clear-then-hold was discarded. IT WAS NEVER REFUSED, AND IT IS THIS LINE'S OWN DESIGN.
+
+> "I'm pretty sure an original strategy in these repos were clear the cells, then hold it with something like
+> vaccine. Is that discarded altogether" (Wes, 2027-01-01)
+
+The record was searched before answering, as rule 1 requires: every file on the branch, `git log --all`, and the
+superseded sections of docs/LYMPH_NODE_STATUS.md. He is right, and nothing in the record refuses the design.
+
+WHERE IT LIVES. `lymphoma_gap_closure.py`, whose three routes are exactly this shape:
+  * Route A, LOWER_THE_BAR: hold the immune effector DELIBERATELY BELOW the bar (0.06/day against 0.0903) and add
+    a persistent, mechanism-agnostic second kill term, because the bar is growth minus kill and a persistent term
+    clears it from the other side (`bar_after_persistent_kill`). At an agnostic kill of 0.0459 the bar falls to
+    0.0444 and the row reaches 1.000.
+  * Route B, TBI_CONSOLIDATION_IS_NOT_PERSISTENT: a one-time high-intensity consolidation does NOT carry
+    durability alone. THIS IS THE ENTRY THAT READS LIKE A REFUSAL AND IS NOT ONE -- its own conclusion is that
+    consolidation plus a persisting mechanism is the answer, not that consolidation is useless.
+  * Route C, DUAL_TARGET: two antigens on one receptor.
+And `PERSISTENT_AGNOSTIC_CANDIDATE` names the holding agent's requirement and its trap: the persistent agent must
+not itself be effluxed by the P-glycoprotein clone it is meant to suppress, so adding more of an effluxed
+cytotoxic does not lower the bar for the clone that sets it.
+
+THE MODULE'S OWN WORDS, which settle the question:
+    "Gareau et al. 2021 (PMID 34950726) reached a 40% cure fraction by adding ADOPTIVE T-CELL THERAPY to CHOP +
+     transplant -- i.e. a persistent immune effector on top of the consolidation. Transplant alone relapses ~70%.
+     The model and the real protocol agree: consolidation sets up the response; a persistent immune mechanism
+     carries it."
+
+SO THE ANSWER IS NO, NOT DISCARDED. Two things did happen to it, and neither is a refusal.
+
+(1) IT WAS NEVER RE-SCORED UNDER THE CURRENT BAR. `git log -1 -- src/canine_dsp/lymphoma_gap_closure.py` returns
+86eb614e, 2026-12-30 -- and that commit only renamed report files. The bar changed on 2026-12-31, when "10+ years
+of durability" was superseded by the disease removed as a failure mode. EVERY FIGURE IN THAT MODULE IS A TEN-YEAR
+DURABLE-RESPONSE SHARE ("ten_year_durable", "on_chop_alone_10yr"), which rule 12 bars from being quoted as a
+verdict at all. So the module is not wrong; it answers the superseded question, and its numbers stand as what they
+are. Route B's refusal in particular reads "a duration-capped kill term, however strong, does not clear A BAR THAT
+PERSISTS FOR A DECADE" -- and rule 17(c) is explicit that a persistence requirement GETS SHORTER under the new bar:
+an agent must last long enough to FINISH THE CLEARING, not long enough to hold a result. Route B was refused
+against a decade of holding, which is no longer the test.
+
+(2) THE HOLDING AGENT WAS WEAKENED BY TWO CONDITIONS THAT M.129 AND M.130 HAVE SINCE FOUND, AND BOTH HIT EXACTLY
+THIS DESIGN. A clear-then-hold programme needs its holding agent to act on what survives the clearing course, and
+what survives is quiescent -- so division_gated=True (M.129) removed the holding agents from the only lineages
+where holding could matter. And the holding agent's potency came from a ratio of durations, which M.130 proved is
+bounded above by the growth rate by construction, so no holding agent built that way could ever hold. Neither
+condition was a judgement about this design; both were defaults that silently emptied it.
+
+THE DEFECT THIS SEARCH FOUND, AND IT IS THE SHARP ONE. A CURE FRACTION IS THE ONE READOUT THE RATIO CAP CANNOT
+TOUCH, AND THIS LINE HAS ONE, CITED ONLY FOR ITS TOXICITY. PMID 34950726 reports 4 of 10 dogs disease-free at two
+years or more -- a PLATEAU, which is exactly the evidence M.130 said a ratio of durations can never supply. In
+this package that paper is cited four times: twice for harm (`lymphoma_survivability`, "no complications in 10
+transplanted dogs"; `core/lymphoma_toxicity_profiles`, the same plus the 49-day window), once in a prior-art
+document, and once in `core/lymphoma_grounded` with the words "NO KILL RATE". Meanwhile the T-cell add-back's
+potency is derived from PMID 22355761's tumour-free-survival RATIO, 338/71 = 4.76, which the cap bounds at
+0.0713/day against g = 0.0903. So the capped readout was used for the kill and the uncapped one for the harm.
+
+WHAT IS AND IS NOT CLAIMED ABOUT THE CURE FRACTION. It does NOT become a potency: a fraction is not a rate, and
+"40% of dogs" is an unnamed stratum, which this line's own rule forbids as a verdict. What it does establish,
+non-circularly, is that A PLATEAU EXISTS FOR THIS COMBINATION. That matters because M.129's non-overclaim rested
+on APAVAC's flat 3-year tail (10% vs 8%) as direct evidence of no cure fraction -- and that evidence is about a
+VACCINE GIVEN ALONE WITHOUT A CLEARING COURSE. It does not transfer to consolidation plus a persistent effector,
+which has a measured plateau. So "a vaccine alone does not remove the disease" stands, and it was never a
+statement about clear-then-hold.
+"""
+
+from __future__ import annotations
+
+WES_ASKED = ("I'm pretty sure an original strategy in these repos were clear the cells, then hold it with "
+             "something like vaccine. Is that discarded altogether")
+
+ANSWER = "NOT DISCARDED, AND NEVER REFUSED. It is this line's own design, in lymphoma_gap_closure.py."
+
+WHERE_IT_LIVES = {
+    "module": "src/canine_dsp/lymphoma_gap_closure.py",
+    "route_A": "LOWER_THE_BAR + bar_after_persistent_kill -- the effector held BELOW the bar on purpose and a "
+               "persistent second term clearing it from the other side; at agnostic kill 0.0459 the bar falls "
+               "0.0903 -> 0.0444",
+    "route_B": "TBI_CONSOLIDATION_IS_NOT_PERSISTENT -- reads like a refusal of consolidation and is not one; its "
+               "own conclusion is 'consolidation sets up the response; a persistent immune mechanism carries it'",
+    "route_C": "DUAL_TARGET -- the tandem CD19/CD20 construct",
+    "the_holding_agent_requirement": "PERSISTENT_AGNOSTIC_CANDIDATE -- persistent, not duration-capped, and NOT "
+                                     "itself effluxed by the P-gp clone it is meant to suppress",
+    "also": "docs/LYMPH_NODE_STATUS.md line 144 lists 'Lower-the-bar, tandem CD19/CD20, and a one-time "
+            "consolidation is not persistence' together, so all three were recorded as one design",
+}
+
+WHY_IT_LOOKS_GONE = {
+    "not_re_scored_under_the_current_bar": (
+        "git log -1 on the module returns 86eb614e, 2026-12-30, and that commit only renamed report files. The bar "
+        "changed on 2026-12-31. Every figure in the module is a TEN-YEAR DURABLE-RESPONSE SHARE, which rule 12 "
+        "bars as a verdict, so the module answers the superseded question. Its numbers stand as what they are."),
+    "route_B_was_refused_against_a_decade_of_holding": (
+        "Its stated reason is 'a duration-capped kill term, however strong, does not clear A BAR THAT PERSISTS FOR "
+        "A DECADE'. Rule 17(c): under the current bar a persistence requirement GETS SHORTER -- an agent must last "
+        "long enough to FINISH THE CLEARING, not long enough to hold a result. That is no longer the test."),
+    "the_holding_agent_was_emptied_by_two_defaults": (
+        "M.129 (division_gated=True barred every holding agent from the quiescent lineages, which are precisely "
+        "what survives a clearing course) and M.130 (a potency derived from a ratio of durations is bounded above "
+        "by the growth rate, so no holding agent built that way can hold). Neither was a judgement about this "
+        "design; both were defaults that silently emptied it."),
+    "was_it_dropped_because_the_word_hold_appeared": (
+        "NO. No commit, guard or audit item on this branch refuses it, and the phrase 'holding earns nothing' does "
+        "not appear anywhere in lymphoma_gap_closure.py. The ruling was never applied to it either way."),
+}
+
+#: The defect the search found. A cure fraction is the one readout the M.130 cap cannot bound, and this line has
+#: one -- consumed only for harm. Each entry is (file, what it is cited for).
+THE_CURE_FRACTION_IS_CITED_ONLY_FOR_HARM = {
+    "pmid": "34950726",
+    "what_it_reports": "4 of 10 dogs disease-free at >= 2 years after autologous transplant plus adoptive T-cell "
+                       "therapy -- a PLATEAU, i.e. a cure fraction, not a duration ratio",
+    "cited_in": {
+        "lymphoma_survivability.py": "HARM -- 'no complications in 10 transplanted dogs'",
+        "core/lymphoma_toxicity_profiles.py": "HARM, plus the 49-day persistence window",
+        "core/lymphoma_grounded.py": "explicitly 'no kill rate'",
+        "docs/LYMPH_NODE_PRIOR_ART_TREATMENTS.md": "prose: 'disease-free for >=2 years post-autoPBHSCT: 4/10 (40%)'",
+    },
+    "meanwhile_the_kill_comes_from": "PMID 22355761's tumour-free-survival RATIO 338/71 = 4.76, which the M.130 cap "
+                                     "bounds at 0.0713/day against g = 0.0903",
+    "the_shape": "The capped readout was used for the kill and the uncapped one for the harm.",
+}
+
+WHAT_THE_CURE_FRACTION_MAY_AND_MAY_NOT_DO = (
+    "MAY NOT become a potency: a fraction is not a rate, and '40% of dogs' is an unnamed stratum, which this "
+    "line's own rule forbids as a verdict. MAY establish, non-circularly, that A PLATEAU EXISTS FOR THIS "
+    "COMBINATION -- which is what M.130 said a ratio of durations can never supply. Consequence for M.129's "
+    "non-overclaim: APAVAC's flat 3-year tail is direct evidence of no cure fraction FOR A VACCINE GIVEN ALONE "
+    "WITHOUT A CLEARING COURSE, and does not transfer to consolidation plus a persistent effector. So 'a vaccine "
+    "alone does not remove the disease' stands, and it was never a statement about clear-then-hold."
+)
+
+STILL_OWED = (
+    "Re-score lymphoma_gap_closure's three routes under the current bar, with the division-gating correction in, "
+    "reporting the clearing day and the window it has to happen inside rather than a ten-year share. Not done in "
+    "this section, and not claimed as done."
+)
+
+
+def clear_then_hold_was_never_refused() -> bool:
+    """No refusal exists in the record; what exists is a module answering the superseded question."""
+    return ANSWER.startswith("NOT DISCARDED") and "NO." in WHY_IT_LOOKS_GONE[
+        "was_it_dropped_because_the_word_hold_appeared"]
+
+
+def the_cure_fraction_has_no_kill_consumer() -> bool:
+    """The defect: every consumer of PMID 34950726 in the computation path reads it for harm or for a window."""
+    cited = THE_CURE_FRACTION_IS_CITED_ONLY_FOR_HARM["cited_in"]
+    code = {k: v for k, v in cited.items() if k.endswith(".py")}
+    return len(code) == 3 and all(("HARM" in v or "no kill rate" in v) for v in code.values())
