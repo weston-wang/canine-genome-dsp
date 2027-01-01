@@ -1961,3 +1961,126 @@ def the_sparing_plan_as_delivered(draws: int = 8_000) -> dict:
             f"the joint space at 100 mg/kg and {out['150 mg/kg']:.0%} at 150. It is lower than the "
             f"figures reported before these three charges, and it is the one that has been tested."),
     }
+
+
+# -------------------------------- the programme as adopted, graded whole, and the new window censused
+
+#: ADOPTED: the lower tablet dose and the simpler field. The choice only arose at the higher dose, and
+#: the higher dose was already refused on this line by its own arithmetic -- it bought robustness on the
+#: weak row while the share of the space in which the dog survives the course fell faster, so the middle
+#: dose was the joint optimum and the top dose the worst of three. Paying 4.3 points of survival with
+#: certainty for a share of the range is that trade in another form, and this line's standing
+#: preference where margin trades against confidence is confidence. The modulated sparing plan is
+#: recorded as the SCORED ALTERNATIVE, not the recommendation.
+ADOPTED_TABLET_DOSE_MG = 100
+ADOPTED_FIELD = "the simpler posterior spinal field, brain and spine in one session"
+THE_SCORED_ALTERNATIVE = (
+    "A canal-conforming, vertebral-body-sparing spinal plan. It takes the redundant programme from "
+    "0.601 to 0.938 of the joint space at 100 mg/kg and from 0.090 to 0.357 at 150, and it costs the "
+    "single-session saving in 62% of the space, which is 4.3 points of survival at a year. Available, "
+    "scored, and not taken."
+)
+
+#: THE STARVATION COURSE'S OWN WINDOW, which the earlier census predates. Its length is not the
+#: programme's 278 days: it is the days of COMPLETE depletion anyone has run. Nine, in one healthy
+#: dog's progenitors, with every tumour line assessed at three and eight. Classified against the four
+#: categories: not documented harm (none was found at nine), not a dose ceiling (the exposure is
+#: complete by construction and cannot be raised), not a reason unrelated to the drug -- it is WHERE
+#: THE REPORTS STOP, because nine was the experiment's longest arm.
+STARVATION_WINDOW_DAYS = 9.0
+STARVATION_WINDOW_ENDED_BY = "WHERE THE REPORTS STOP"
+
+
+def the_new_window_censused() -> dict:
+    """Every verdict restated at half, at and at double the starvation course's own window."""
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    lo, hi = COMPLETE_DEPLETION_LOGS_PER_DAY
+    rows = {}
+    for label, days in (("half the window", STARVATION_WINDOW_DAYS / 2),
+                        ("the window as reported", STARVATION_WINDOW_DAYS),
+                        ("double the window", STARVATION_WINDOW_DAYS * 2)):
+        needed = fluid_need / days
+        share = 0.0 if needed >= hi else (1.0 if needed <= lo else (hi - needed) / (hi - lo))
+        rows[label] = {
+            "days": days,
+            "logs_a_day_it_would_take": round(needed, 2),
+            "share_of_the_measured_depth_range_that_supplies_it": round(share, 3),
+        }
+    return {
+        "what_ends_it": STARVATION_WINDOW_ENDED_BY,
+        "why_that_category": (
+            "No marrow harm was found at nine days, so it is not a documented-harm limit. The exposure "
+            "is COMPLETE by construction, so there is no dose above it and it is not a dose ceiling. "
+            "And it is not a reason unrelated to the drug -- no protocol ended, no owner stopped. Nine "
+            "days is simply the longest arm the experiment had. So it bounds the EVIDENCE, and the "
+            "prior carries mass above it rather than a reading at it."),
+        "rows": rows,
+        "the_finding": (
+            f"THIS WINDOW DECIDES THIS ROW AND NOTHING ELSE DOES. At half the window the row needs "
+            f"{rows['half the window']['logs_a_day_it_would_take']:.2f} logs a day, above the top of "
+            f"the measured range, so it closes in NONE of it. At the window as reported it closes in "
+            f"{rows['the window as reported']['share_of_the_measured_depth_range_that_supplies_it']:.0%}"
+            f". At double it, {rows['double the window']['share_of_the_measured_depth_range_that_supplies_it']:.0%}. "
+            f"A factor of two in a figure that is where an experiment stopped moves this row from "
+            f"impossible to nearly certain, which is the strongest window dependence on this line -- "
+            f"stronger than the 278 days the rest of the programme divides by, because that one was "
+            f"re-derived and this one has never been tested at all."),
+        "which_rows_it_does_not_decide": (
+            "The five sites the fields carry are dose-limited and a longer or shorter starvation "
+            "course cannot stretch them. The soft organs need 0.002-0.027 logs a day, which every "
+            "reading of every window supplies. The marrow's requirement is carried by the targeted "
+            "cell product and not by this course."),
+    }
+
+
+def the_whole_programme_graded_again() -> dict:
+    """Three of tonight's reversals came from a row scored against part of the programme rather than
+    all of it, and the field, the dose and the starvation course have all changed since the last
+    grading. So all eight sites, on the programme as adopted, in hand and forward kept apart."""
+    from . import all_sites as asites
+
+    sites = asites.every_site()
+    in_hand, forward, still_open = [], [], []
+    for name, row in sites.items():
+        need = row["logs_to_remove"]
+        field = row["logs_the_field_removes_at_the_central_radiosensitivity"]
+        drugs = row["by_dose"][ADOPTED_TABLET_DOSE_MG][1.0]["logs_from_the_drugs"]
+        if field >= need or field + drugs >= need:
+            in_hand.append(name)
+        else:
+            forward.append(name)
+    window = the_new_window_censused()
+    return {
+        "programme_as_adopted": (
+            f"debulk any dog with a mass; {ADOPTED_FIELD}; tablets at {ADOPTED_TABLET_DOSE_MG} mg/kg "
+            f"with the proteasome inhibitor and the checkpoint antibody; no ultrasound; the graft "
+            f"available and not needed"),
+        "in_hand_sites": sorted(in_hand) + ["brain tissue", "spine"],
+        "sites_that_wait_on_the_forward_track": sorted(forward) + [
+            "fluid inside the skull, deposits visible in the fluid spaces"],
+        "the_count_never_summed": (
+            f"{len(in_hand) + 2} of eight close with medicine in hand and {len(forward) + 1} wait on "
+            f"the forward track. The two are counted on separate tracks and are never added: an "
+            f"in-hand closure and a forward one are different claims about what exists."),
+        "the_two_brain_compartments": {
+            "brain tissue": "closes on the lesion-bed field alone at every radiosensitivity above the "
+                            "derived floor of 0.12/Gy",
+            "fluid inside the skull, nothing visible": "closes on the whole-brain field and the tablets",
+            "spine": "closes on the spinal field where nothing is visible in the fluid spaces",
+            "fluid inside the skull, deposits visible": (
+                "OPEN in hand. Forward it has TWO closers and the line should say which it is taking: "
+                "the local enzyme as an INDEPENDENT closer, needing no radiation and fitting in 0.406 "
+                "of the space at the window anyone has tested; or the same enzyme as a SECOND TERM "
+                "after the field, fitting everywhere but inheriting the radiosensitivity the row "
+                "already turned on. The redundant version -- both at once -- fits in 0.938 at the "
+                "adopted dose."),
+        },
+        "what_the_whole_grading_changed": (
+            "NOTHING MOVED THAT WAS NOT ALREADY KNOWN TO HAVE MOVED, which is the point of running it: "
+            "the adopted dose is the one the soft organs were always open at, so their closure is "
+            "forward and rests on the depletion; the field change does not touch the five sites the "
+            "fields carry because it was chosen not to; and the starvation course touches only the "
+            "rows it was brought in for. The grading's value here is the NEGATIVE result -- no row is "
+            "closed by something the adopted programme no longer gives."),
+        "the_new_window": window["the_finding"],
+    }

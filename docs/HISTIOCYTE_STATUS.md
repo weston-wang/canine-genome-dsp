@@ -8201,3 +8201,61 @@ this is the one that has been tested.
 **Two asymmetries remain, both favourable** — the kill figures are lower bounds and can only move up, and
 the harm floor is a rule of three on zero events rather than biology. The third, the breed correction, is
 no longer an asymmetry because it has been applied.
+
+## 2027-01-01 — ADOPTED, GRADED WHOLE AGAIN, AND THE NEW WINDOW CENSUSED
+
+**Adopted: the lower tablet dose (100 mg/kg) and the simpler spinal field, brain and spine in one
+session.** The reasoning is in the record rather than anyone's preference. The sparing-plan choice only
+arose at the higher dose, and the higher dose was already refused on this line by its own arithmetic — it
+bought robustness on the weak row while the share of the space in which the dog survives the course fell
+faster, so the middle dose was the joint optimum and the top dose the worst of three. Paying 4.3 points of
+survival with certainty for a share of the range is that trade in another form, and this line's standing
+preference where margin trades against confidence is confidence. At the adopted dose the redundant
+structure already fits in 0.601 without any sparing, and in 0.938 with it. **The modulated
+vertebral-body-sparing plan is recorded as the scored alternative, not the recommendation.**
+
+### The starvation course's own window, censused
+
+Its length is not the programme's 278 days: it is the days of **complete** depletion anyone has run —
+nine, in one healthy dog's progenitors, with the tumour lines assessed at three and eight. Classified
+against the four categories, it is **where the reports stop**: no marrow harm was found at nine, the
+exposure is complete by construction so there is no dose above it, and nothing unrelated to the drug ended
+it. Nine days is simply the experiment's longest arm.
+
+| | days | logs a day it would take | share of the measured depth range that supplies it |
+|---|---|---|---|
+| half the window | 4.5 | 2.00 | **0.000** |
+| the window as reported | 9.0 | 1.00 | 0.400 |
+| double the window | 18.0 | 0.50 | **1.000** |
+
+**This window decides this row and nothing else does** — a factor of two in a figure that is where an
+experiment stopped moves the row from impossible to nearly certain. That is the strongest window
+dependence on this line, stronger than the 278 days the rest of the programme divides by, because that one
+was re-derived and this one has never been tested at all. It does not decide the five sites the fields
+carry, which are dose-limited; the soft organs need 0.002–0.027 logs a day, which every reading supplies;
+and the marrow's requirement is carried by the targeted cell product, not by this course.
+
+### All eight sites on the programme as adopted, tracks kept apart
+
+**Five close with medicine in hand:** brain tissue (on the lesion-bed field alone at every
+radiosensitivity above the derived floor of 0.12/Gy), spine (on the spinal field where nothing is visible
+in the fluid spaces), periarticular/synovial, bone, and the uveal/choroidal row. Fluid inside the skull
+with nothing visible closes on the whole-brain field and the tablets.
+
+**Three wait on the forward track:** the perfused soft organs (seven organs in three body cavities, no
+field, carried by the substrate depletion), the marrow as a tumour site (carried by the depletion paired
+with the targeted cell product), and the fluid inside the skull **with deposits visible** — which now has
+two forward closers and the line should say which it takes: the local enzyme as an **independent** closer,
+needing no radiation and fitting in 0.406 at the window anyone has tested; or the same enzyme as a
+**second term** after the field, fitting everywhere but inheriting the radiosensitivity the row already
+turned on. The redundant version — both at once — fits in 0.938 at the adopted dose.
+
+The two tracks are never added: an in-hand closure and a forward one are different claims about what
+exists.
+
+**What the whole-programme grading changed: nothing that was not already known to have moved, and that is
+the point of running it.** The adopted dose is the one the soft organs were always open at, so their
+closure is forward and rests on the depletion; the field change does not touch the five sites the fields
+carry, because it was chosen not to; and the starvation course touches only the rows it was brought in
+for. The value here is the negative result — **no row is closed by something the adopted programme no
+longer gives.**

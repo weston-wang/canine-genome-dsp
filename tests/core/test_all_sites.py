@@ -557,3 +557,38 @@ def test_the_breed_correction_is_applied_even_though_it_moves_against_the_progra
         "less often than the unmodulated one; equal would mean the cost was not charged"
     )
     assert "4.3 points" in r["the_trade_the_sparing_plan_creates_and_it_is_a_real_one"]
+
+
+def test_the_new_window_is_censused_and_it_decides_one_row_and_only_one():
+    """The starvation course's window postdates the line's window census, so it gets the same four-way
+    classification and the same half/at/double reporting."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    w = cns.the_new_window_censused()
+    assert w["what_ends_it"] == "WHERE THE REPORTS STOP", (
+        "no harm was found at nine days and the exposure cannot be raised above complete, so neither "
+        "of the two categories that bound the drug applies"
+    )
+    rows = w["rows"]
+    assert rows["half the window"]["share_of_the_measured_depth_range_that_supplies_it"] == 0.0
+    assert rows["double the window"]["share_of_the_measured_depth_range_that_supplies_it"] > 0.9
+    assert rows["the window as reported"][
+        "share_of_the_measured_depth_range_that_supplies_it"
+    ] < rows["double the window"]["share_of_the_measured_depth_range_that_supplies_it"]
+
+
+def test_the_whole_programme_graded_again_keeps_the_two_tracks_apart():
+    """Three reversals tonight came from grading a row against part of the programme. The grading's
+    value here is the negative result: no row is closed by something the adopted programme no longer
+    gives."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    g = cns.the_whole_programme_graded_again()
+    assert len(g["in_hand_sites"]) == 5 and len(g["sites_that_wait_on_the_forward_track"]) == 3
+    assert not set(g["in_hand_sites"]) & set(g["sites_that_wait_on_the_forward_track"]), (
+        "a site may not appear on both tracks"
+    )
+    assert str(cns.ADOPTED_TABLET_DOSE_MG) in g["programme_as_adopted"]
+    assert "not taken" in cns.THE_SCORED_ALTERNATIVE, (
+        "the modulated plan is the scored alternative and must not read as the recommendation"
+    )
