@@ -84,6 +84,7 @@ def _the_two_axes_missed_entirely() -> dict:
     amp = thm.the_axis_that_arrives_once_and_amplifies()
     rec = thm.the_sensitiser_reconciled_with_the_other_lines_refusal()
     hypoxia = thm.what_the_hypoxic_fraction_does_to_the_sensitiser()
+    sep = thm.do_the_two_size_thresholds_separate_here()
     return {
         "the_sensitiser_is_exempt_from_the_coverage_cap_because":
             mult["WHY_THE_COVERAGE_THEOREM_DOES_NOT_APPLY_TO_IT"],
@@ -98,6 +99,8 @@ def _the_two_axes_missed_entirely() -> dict:
             hypoxia["the_loss_where_it_exists"][
                 "share_of_the_joint_prior_where_hypoxia_alone_turns_a_closure_into_a_failure"],
         "the_sensitiser_axis_restated": hypoxia["THE_AXIS_RESTATED"],
+        "do_the_closure_and_starved_core_thresholds_separate": sep["DOES_IT_SEPARATE"],
+        "what_the_hypoxia_comparison_actually_is": sep["WHAT_THE_COMPARISON_ACTUALLY_IS"],
         "where_the_sensitiser_would_fail": mult["THE_HONEST_LIMIT"],
         "the_premise_of_the_other_lines_refusal_that_this_candidate_escapes":
             rec["THE_PREMISE_ESCAPED"],

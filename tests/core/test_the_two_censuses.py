@@ -26,12 +26,19 @@ the function, and its guard runs the verdict in a SUBPROCESS each way for this r
 
 import ast
 import pathlib
+import re
 
 PKG = pathlib.Path(__file__).resolve().parents[2] / "src" / "canine_dsp"
 CORE = PKG / "core"
 TESTS = pathlib.Path(__file__).resolve().parents[1]
 
 ANALYSES_WHOSE_ONLY_CONSUMER_IS_A_GUARD = {
+    "one_measurement_one_rate.py::audit",
+    "full_ledger.py::summary",
+    "escape_by_escape.py::summary",
+    "durable_regimen.py::organ_loads",
+    "declare_the_axis.py::summary",
+    "arrest_then_senolytic.py::brain_tissue",
     "a_course_has_a_length.py::does_a_slower_tumour_help",
     "a_course_has_a_length.py::does_the_budget_take_a_course_length",
     "all_sites.py::clodronate_into_the_fluid",
@@ -212,15 +219,56 @@ CONSTANTS_FROZEN_INTO_A_DEFAULT_ARGUMENT = {
     "treatment_horizon.py::outcome::TOLERABLE_WINDOW_DAYS",
 }
 
+def _aliases(text: str, stem: str) -> set[str]:
+    """Every local name bound to the module `stem` here, under any import form -- relative ones
+    included, because `from . import radiation_depth as rd` is how this package imports."""
+    out: set[str] = set()
+    for n in ast.walk(ast.parse(text)):
+        if isinstance(n, ast.ImportFrom):
+            for a in n.names:
+                if a.name == stem:
+                    out.add(a.asname or a.name)
+        elif isinstance(n, ast.Import):
+            for a in n.names:
+                if a.name.split(".")[-1] == stem:
+                    out.add(a.asname or a.name.split(".")[-1])
+    return out
+
+
+def _imports_the_name(text: str, stem: str, name: str) -> bool:
+    for n in ast.walk(ast.parse(text)):
+        if isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[-1] == stem:
+            if any(a.name == name for a in n.names):
+                return True
+    return False
+
+
 def _census() -> tuple[set[str], set[str]]:
-    texts = {f: f.read_text() for f in sorted(CORE.rglob("*.py"))}
+    """NAMES ARE RESOLVED PER FILE WHERE THEY COLLIDE.
+
+    A bare occurrence count hides a collision: this package defines `worst_margin` in seven modules
+    and `summary` in five, so ONE call made the other six look used. For a name defined in more than
+    one module, a use counts only where the referring file binds THAT module (under any alias) or
+    from-imports the name from it. Twelve names were hidden this way, six of them called by nothing
+    at all. Unique names keep the cheap global count, which cannot collide.
+    """
+    prod = {p: p.read_text() for p in PKG.rglob("*.py")}
     tests = {p: p.read_text() for p in TESTS.rglob("*.py")}
-    outside = {f: f.read_text() for f in PKG.rglob("*.py") if CORE not in f.parents}
+    core_files = sorted(CORE.rglob("*.py"))
+    texts = {f: prod[f] for f in core_files}
+
+    defined: dict[str, list] = {}
+    for f in core_files:
+        for n in ast.parse(texts[f]).body:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_"):
+                defined.setdefault(n.name, []).append(f)
+
     only_a_guard: set[str] = set()
     frozen: set[str] = set()
-    for f, text in texts.items():
+    for f in core_files:
         if f.name == "__init__.py":
             continue
+        text = texts[f]
         tree = ast.parse(text)
         consts = {n.targets[0].id for n in tree.body
                   if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
@@ -229,11 +277,26 @@ def _census() -> tuple[set[str], set[str]]:
             if not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 continue
             if not n.name.startswith("_"):
-                elsewhere = (sum(o.count(n.name) for g, o in texts.items() if g != f)
-                             + sum(o.count(n.name) for o in outside.values()))
-                in_tests = sum(t.count(n.name) for t in tests.values())
-                if elsewhere == 0 and text.count(n.name) <= 1 and in_tests > 0:
-                    only_a_guard.add(f"{f.name}::{n.name}")
+                name = n.name
+                if len(defined.get(name, ())) > 1:
+                    aliases = {p: _aliases(t, f.stem) for p, t in {**prod, **tests}.items()}
+                    elsewhere = sum(
+                        1 for p, t in prod.items() if p != f and (
+                            _imports_the_name(t, f.stem, name)
+                            or any(re.search(rf"\b{re.escape(a)}\.{re.escape(name)}\b", t)
+                                   for a in aliases[p])))
+                    in_tests = sum(
+                        1 for p, t in tests.items() if (
+                            _imports_the_name(t, f.stem, name)
+                            or any(re.search(rf"\b{re.escape(a)}\.{re.escape(name)}\b", t)
+                                   for a in aliases[p])))
+                    own = len(re.findall(rf"\b{re.escape(name)}\b", text))
+                else:
+                    elsewhere = (sum(t.count(name) for p, t in prod.items() if p != f))
+                    in_tests = sum(t.count(name) for t in tests.values())
+                    own = text.count(name)
+                if elsewhere == 0 and own <= 1 and in_tests > 0:
+                    only_a_guard.add(f"{f.name}::{name}")
             for d in list(n.args.defaults) + list(n.args.kw_defaults):
                 target = None
                 if isinstance(d, ast.Name) and d.id in consts:
@@ -333,3 +396,101 @@ def test_each_census_bites_on_a_planted_fault():
             probe.unlink()
     finally:
         path.write_text(original)
+
+
+#: Public functions that NOTHING calls -- not production, not a test -- and that the consumer census
+#: could not see because another module defines the same name and its call made these look used.
+#: Each is a presentation rollup ("everything the write-up quotes, from one place"), so no verdict
+#: moves; what moved is that the census was blind to them. Checked and NONE carries a derived
+#: quantity the model still takes as assumed, which is the case that would have been a repair.
+UNCALLED_BECAUSE_A_NAME_COLLISION_HID_THEM = {
+    "delivery_budget.py::table",
+    "derived_rates.py::table",
+    "edge_monte_carlo.py::report",
+    "genotype_tiered_durability.py::summary",
+    "independent_mechanism.py::report",
+    "two_toxicity_tables.py::summary",
+}
+
+
+def _uncalled_where_a_name_collides() -> set[str]:
+    """The same resolution, reporting the names nothing calls AT ALL.
+
+    Kept separate from the main consumer guard because that guard also counts occurrences globally
+    and is therefore blind in exactly this way: these six were invisible to it.
+    """
+    prod = {p: p.read_text() for p in PKG.rglob("*.py")}
+    tests = {p: p.read_text() for p in TESTS.rglob("*.py")}
+    core_files = sorted(CORE.rglob("*.py"))
+    defined: dict[str, list] = {}
+    for f in core_files:
+        for n in ast.parse(prod[f]).body:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_"):
+                defined.setdefault(n.name, []).append(f)
+    out: set[str] = set()
+    for name, files in defined.items():
+        if len(files) < 2:
+            continue
+        for f in files:
+            own = len(re.findall(rf"\b{re.escape(name)}\b", prod[f]))
+            if own > 1:
+                continue
+            reached = False
+            for p, t in {**prod, **tests}.items():
+                if p == f:
+                    continue
+                if _imports_the_name(t, f.stem, name) or any(
+                        re.search(rf"\b{re.escape(a)}\.{re.escape(name)}\b", t)
+                        for a in _aliases(t, f.stem)):
+                    reached = True
+                    break
+            if not reached:
+                out.add(f"{f.name}::{name}")
+    return out
+
+
+def test_a_name_collision_does_not_hide_an_uncalled_function():
+    undeclared = sorted(_uncalled_where_a_name_collides()
+                        - UNCALLED_BECAUSE_A_NAME_COLLISION_HID_THEM)
+    assert not undeclared, (
+        "nothing calls these, and a same-named function elsewhere made them look used. Wire each in, "
+        "delete it, or declare it:\n  " + "\n  ".join(undeclared))
+
+
+def test_the_resolver_bites_on_a_planted_collision():
+    """The collision defect planted directly: a function nothing calls, sharing its name with one
+    that is called everywhere. Under a global occurrence count it is invisible."""
+    import canine_dsp.core.log_kill as victim
+
+    path = pathlib.Path(victim.__file__)
+    original = path.read_text()
+    colliding = "summary"   # defined in five modules already, and called in several
+    try:
+        path.write_text(original + f"\n\ndef {colliding}():\n    return 1.0\n")
+        found = _uncalled_where_a_name_collides()
+        assert f"log_kill.py::{colliding}" in found, (
+            "the resolver did not bite on a function hidden behind a name defined in five other "
+            "modules -- which is the whole defect it exists for")
+    finally:
+        path.write_text(original)
+
+
+def test_no_guard_rigs_a_quantity_that_is_frozen_at_import():
+    """THE CHECK THAT MAKES THE 56 FROZEN DEFAULTS SAFE TO LEAVE ALONE.
+
+    Another line found its survival gate reading a frozen copy of the very input its gate test varies:
+    setting that input to zero left the answer unchanged, so the rig was silently ignored and the gate
+    passed a programme it should have failed. Here the two sets are disjoint -- every constant a guard
+    rigs is read INSIDE a function, and nothing in a default argument is rigged -- and that is asserted
+    rather than claimed, because the moment the sets intersect a planted fault stops biting.
+    """
+    rigged = set()
+    for p in TESTS.rglob("*.py"):
+        text = p.read_text()
+        rigged.update(re.findall(r"\b[A-Za-z_]+\.([A-Z][A-Z_0-9]{2,})\s*=(?!=)", text))
+    frozen_constants = {entry.split("::")[2] for entry in CONSTANTS_FROZEN_INTO_A_DEFAULT_ARGUMENT}
+    overlap = sorted(rigged & frozen_constants)
+    assert not overlap, (
+        "a guard moves a constant that is bound into a default argument, so the rig is ignored and the "
+        "guard passes whatever it is shown: " + ", ".join(overlap))
+    assert rigged, "the scan found no rigged constant at all, so it is reading nothing"

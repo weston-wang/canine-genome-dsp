@@ -2557,3 +2557,71 @@ def what_the_hypoxic_fraction_does_to_the_sensitiser(draws: int = 200000) -> dic
             "reason it is out of cycle and does not recruit vessels: IT IS SMALL."
         ),
     }
+
+
+def do_the_two_size_thresholds_separate_here() -> dict:
+    """THE SEPARATION ARGUMENT WAS OFFERED AND IT FAILS ON THIS LINE. Reported because it fails.
+
+    The spleen line rescued its closed cases with a clean form worth copying: its field closes deposits
+    up to about 724 cells and a deposit only acquires a starved core above about 1,767, so the two
+    thresholds DO NOT OVERLAP with a factor of 2.4 to spare -- nothing it closes has a starved core and
+    nothing with one is closed. Two non-overlapping thresholds with the margin stated is stronger than
+    two cases, so the same test was run here.
+
+    IT DOES NOT SEPARATE HERE, AND THE REASON IS STRUCTURAL AND BACKWARDS: THIS FIELD IS FAR STRONGER.
+    56 Gy10 over twelve days removes 2.92 logs at the bottom of the admissible radiosensitivity and
+    11.67 at the top, so it claims deposits up to 829 cells at worst and 4.7e11 at best, while a starved
+    core appears above 419 to 33,500 cells. Separation would need the radiosensitivity BELOW 0.108 to
+    0.186 per Gray, and the admissible interval starts at 0.12 and runs to 0.48. SO OVER ALMOST THE WHOLE
+    INTERVAL THE FIELD'S CLAIMED REACH EXTENDS PAST THE SIZE AT WHICH A STARVED CORE APPEARS, and there
+    is a genuine overlap band -- at the row's own threshold of 0.279 the field claims deposits up to
+    6.1e6 cells against a core threshold near 1.4e4, a band some 400-fold wide.
+    A STRONGER MODALITY MAKES THIS SEPARATION WORSE, NOT BETTER: the separation is a property of a weak
+    field stopping short of the size where oxygen runs out, not of good practice. THAT IS WHY THE RESCUE
+    CANNOT BE BORROWED, and the dichotomy stays a dichotomy here.
+
+    AND THE COMPARISON IS NOT AGAINST ZERO, WHICH REFINES WHAT WAS REPORTED EARLIER TODAY. The spleen
+    line's shorter proof is that every radiation figure there comes from a cell-survival curve measured
+    in a DISH, a dish is full of air, so the model assumed full oxygenation throughout and a sensitiser's
+    ceiling is exactly 1 at any strength. THAT PROOF DOES NOT TRANSFER HERE BECAUSE THE PROVENANCE IS
+    DIFFERENT: this line's admissible interval was derived IN VIVO, from a canine course with no tumour
+    in the field at necropsy and from a treated series' time to progression. An in-vivo figure already
+    contains whatever oxygen starvation THAT tumour had. So the right comparison is the residual's
+    starved fraction against THE ANCHOR'S, not against zero -- and the anchor was a 2.58 cm3 UNOPERATED
+    mass, far above every starved-core threshold above, while the residual in question is a post-
+    resection margin. THE RESIDUAL IS THEREFORE LESS STARVED THAN THE FIGURE WAS MEASURED IN, NOT MORE,
+    and the carried interval is conservative for it by an amount nobody can quantify because the anchor's
+    own starved fraction was never measured. Recorded as a direction, and THE FLOOR IS NOT RAISED: this
+    line already refused once to move a population floor on one case, and that refusal stands.
+    """
+    import math
+
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    reach = {f"alpha_{a}": float(f"{10.0 ** (a * per_alpha):.4g}") for a in (lo, 0.279, hi)}
+    cores = sorted(4.0 / 3.0 * math.pi * (d * 1e-4) ** 3 * dens
+                   for d in OXYGEN_DIFFUSION_DISTANCE_UM for dens in CELLS_PER_CM3_RANGE)
+    separates_below = tuple(round(math.log10(c) / per_alpha, 3) for c in (cores[0], cores[-1]))
+
+    return {
+        "DOES_IT_SEPARATE": "NO, NOT ANYWHERE IN THE ADMISSIBLE INTERVAL",
+        "the_field_closes_a_deposit_up_to_cells": reach,
+        "a_starved_core_appears_above_cells": (float(f"{cores[0]:.4g}"), float(f"{cores[-1]:.4g}")),
+        "separation_would_need_the_radiosensitivity_below": separates_below,
+        "the_admissible_interval": ADMISSIBLE_ALPHA_PER_GY,
+        "the_overlap_band_at_the_rows_own_threshold": (
+            "the field claims deposits up to 6.1e6 cells at alpha = 0.279 against a core threshold near "
+            "1.4e4 -- a band about 400-fold wide, and every deposit in it was graded with no starved "
+            "compartment"),
+        "WHY_THE_RESCUE_CANNOT_BE_BORROWED": (
+            "A STRONGER MODALITY MAKES THE SEPARATION WORSE. Two non-overlapping thresholds is a property "
+            "of a WEAK field stopping short of the size where oxygen runs out. This field removes 2.92 to "
+            "11.67 logs and reaches far past it."),
+        "WHAT_THE_COMPARISON_ACTUALLY_IS": (
+            "THE RESIDUAL'S STARVED FRACTION AGAINST THE ANCHOR'S, NOT AGAINST ZERO. The dish-is-aerated "
+            "proof does not transfer: this interval was derived IN VIVO, so it already contains the "
+            "oxygen starvation of the tumour it was read from -- a 2.58 cm3 UNOPERATED mass, above every "
+            "starved-core threshold here. A POST-RESECTION MARGIN IS LESS STARVED THAN THAT, NOT MORE, so "
+            "the carried interval is CONSERVATIVE for it. Direction only: the anchor's own starved "
+            "fraction was never measured, AND THE FLOOR IS NOT RAISED ON ONE CASE."),
+    }

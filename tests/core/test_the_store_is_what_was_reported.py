@@ -905,3 +905,26 @@ def test_the_sensitisers_ceiling_is_the_no_hypoxia_reading_and_the_row_assumed_i
     assert "NEVER MARGINAL" in r["THE_AXIS_RESTATED"], (
         "a failure-region share averages over a dichotomy, which is why it was the wrong form"
     )
+
+
+def test_the_separation_rescue_is_reported_as_failing_here():
+    """Another line rescued its closed cases by showing two non-overlapping size thresholds. The same
+    test here FAILS, and a rescue that does not transfer is reported rather than quietly dropped."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.do_the_two_size_thresholds_separate_here()
+    assert r["DOES_IT_SEPARATE"].startswith("NO")
+    lo_needed, hi_needed = r["separation_would_need_the_radiosensitivity_below"]
+    assert max(lo_needed, hi_needed) < thm.ADMISSIBLE_ALPHA_PER_GY[1], (
+        "separation must be shown to lie outside the admissible interval, not merely asserted"
+    )
+    assert "STRONGER MODALITY MAKES THE SEPARATION WORSE" in r["WHY_THE_RESCUE_CANNOT_BE_BORROWED"], (
+        "the reason has to be structural, or a later session will try to borrow the rescue again"
+    )
+    assert "IN VIVO" in r["WHAT_THE_COMPARISON_ACTUALLY_IS"], (
+        "the dish-is-aerated shortcut does not transfer to an in-vivo interval, and the comparison is "
+        "against the anchor's own starved fraction rather than against zero"
+    )
+    assert "FLOOR IS NOT RAISED" in r["WHAT_THE_COMPARISON_ACTUALLY_IS"], (
+        "a favourable direction is still not allowed to move a population floor on one case"
+    )

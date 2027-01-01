@@ -9364,3 +9364,59 @@ genuine back-test of the model against a measured response, not a stranded deriv
 None of the 56 frozen defaults sits on a quantity any guard here rigs at runtime, which is asserted rather
 than claimed: exactly one place in the repository reassigns a module constant, and it plants a new name
 rather than moving an existing figure.
+
+## 2027-01-01 — THE SEPARATION RESCUE FAILS HERE, AND TWELVE NAMES WERE HIDDEN BY A COLLISION
+
+### The rescue that does not transfer, reported because it fails
+
+The spleen line rescued its closed cases with a clean form: its field closes deposits up to about 724 cells
+and a deposit only acquires a starved core above about 1,767, so **the two thresholds do not overlap**, with a
+factor of 2.4 to spare. Two non-overlapping thresholds with the margin stated is stronger than two cases, so
+the same test was run here.
+
+**It does not separate, and the reason is structural and backwards: this field is far stronger.**
+
+| | |
+|---|---|
+| field closes a deposit up to | **829** cells at α = 0.12, 6.1 × 10⁶ at 0.279, 4.7 × 10¹¹ at 0.48 |
+| a starved core appears above | **419 to 33,500** cells |
+| separation would need α below | **0.108 to 0.186** per Gray |
+| the admissible interval is | **0.12 to 0.48** |
+
+So over almost the whole interval the field's claimed reach extends *past* the size at which a starved core
+appears. At the row's own threshold the overlap band is about 400-fold wide, and every deposit in it was
+graded with no starved compartment. **A stronger modality makes this separation worse, not better** — two
+non-overlapping thresholds is a property of a weak field stopping short of where oxygen runs out. That is why
+the rescue cannot be borrowed, and the dichotomy stays a dichotomy here.
+
+### And the comparison is not against zero, which refines this morning's statement
+
+The spleen line's shorter proof is that every radiation figure there comes from a cell-survival curve measured
+in a **dish**, a dish is full of air, so full oxygenation was assumed throughout and a sensitiser's ceiling is
+exactly 1 at any strength. **That proof does not transfer here, because the provenance differs:** this line's
+admissible interval was derived **in vivo**, from a canine course with no tumour in the field at necropsy and
+from a treated series' time to progression. An in-vivo figure already contains whatever oxygen starvation
+*that* tumour had.
+
+So the right comparison is the residual's starved fraction against **the anchor's**, not against zero — and
+the anchor was a 2.58 cm³ **unoperated** mass, far above every starved-core threshold above, while the
+residual is a post-resection margin. **The residual is therefore less starved than the figure was measured in,
+not more, and the carried interval is conservative for it.** Recorded as a direction only: the anchor's own
+starved fraction was never measured, and **the floor is not raised on one case** — that refusal stands.
+
+### Twelve names were hidden by a name collision, six called by nothing at all
+
+The consumer census counted occurrences across the package, and this package defines `worst_margin` in seven
+modules and `summary` in five — so **one call made the other six look used**. Names are now resolved per file
+where they collide: a use counts only where the referring file binds that module, under any alias, relative
+imports included. **Twelve names surfaced, six of them reached by nothing at all** (`delivery_budget.table`,
+`derived_rates.table`, `edge_monte_carlo.report`, `genotype_tiered_durability.summary`,
+`independent_mechanism.report`, `two_toxicity_tables.summary`). Each is a presentation rollup, so **no verdict
+moves; what moved is that the census was blind to them.** Checked: none carries a derived quantity the model
+still takes as assumed, which is the case that would have been a repair rather than an analysis. The resolver
+bites on a planted collision — a function nothing calls, named `summary`.
+
+**And the check that makes the 56 frozen defaults safe to leave alone** is now asserted rather than claimed:
+every constant a guard rigs is read *inside* a function, and nothing bound into a default argument is rigged,
+so the two sets are disjoint. The moment they intersect, a planted fault stops biting — another line found
+exactly that, its survival gate reading a frozen copy of the input its own gate test varies.
