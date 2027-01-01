@@ -64,6 +64,33 @@ def live_claims() -> dict:
         "how_far_short_the_best_strict_row_is": strict["how_far_short_the_best_row_is"],
         "what_the_response_rate_contributes": strict["what_the_response_rate_contributes_per_day"],
         **_the_brain(),
+        **_what_the_death_charge_is_made_of(),
+    }
+
+
+def _what_the_death_charge_is_made_of() -> dict:
+    """Wes asked why 0.72 was reported as good enough. It is not, and the repair is to publish the
+    decomposition rather than the total, because the total reads as a pass against a poor comparator
+    while the decomposition says plainly what each charge buys."""
+    from . import the_death_charge_itemised as dci
+
+    itemised = dci.itemised()
+    floor = dci.the_floor_for_a_dog_with_a_brain_mass()
+    variants = dci.the_variant_that_maximises_net_survival()
+    record = variants["variants"][0]
+    best = min((v for v in variants["variants"] if v["operation_charged"]),
+               key=lambda v: v["treatment_death"])
+    return {
+        "death_carried_by_the_operation_and_the_anaesthetics":
+            itemised["carried_by_the_operation_and_the_anaesthetics"],
+        "death_carried_by_every_drug_together": itemised["carried_by_every_drug_together"],
+        "the_floor_with_the_operation_charged": floor["the_floor_with_the_operation_charged"],
+        "the_programmes_own_charge_on_the_entry_condition_as_set":
+            floor["the_floor_with_the_entry_condition_read_as_set"],
+        "death_on_the_lower_mortality_variant": best["treatment_death"],
+        "robustness_on_the_lower_mortality_variant":
+            best["share_of_the_class_prior_that_clears_it"],
+        "robustness_on_the_programme_of_record": record["share_of_the_class_prior_that_clears_it"],
     }
 
 
@@ -206,6 +233,26 @@ def render() -> str:
         f"{c['survives_presenting_in_the_brain']}. See `core/escape_by_escape.py` and\n"
         "`core/one_anaesthetic_or_two.py`. Every bullet below this one was written against the earlier\n"
         "two-compartment, drugs-only position and is kept as the record of how it got here.\n"
+        "\n"
+        f"**WHY {c['survives_presenting_in_the_brain']} IS NOT REPORTED AS GOOD ENOUGH, and what the "
+        f"death charge is actually made of.** The figure was reported against standard care, and "
+        f"standard care in this disease is so poor that a gate against it passes almost anything: a "
+        f"comparison is not a justification. Decomposed, "
+        f"{c['death_carried_by_the_operation_and_the_anaesthetics']} of the charge is the operation "
+        f"and the anaesthetic episodes and {c['death_carried_by_every_drug_together']} is every drug "
+        f"in the programme together, so four fifths of it is not pharmacology. "
+        f"{c['the_floor_with_the_operation_charged']} IS THE FLOOR FOR A DOG WITH A BRAIN MASS once "
+        f"the debulking is charged, and no schedule, dose or agent reaches it; on the entry condition "
+        f"as it was actually set, after debulking, this programme's OWN charge is "
+        f"{c['the_programmes_own_charge_on_the_entry_condition_as_set']}, and both figures are true "
+        f"of different questions. A LOWER-MORTALITY VARIANT EXISTS AND IS ALSO DEEPER: five fractions "
+        f"everywhere rather than ten carries {c['death_on_the_lower_mortality_variant']} and clears "
+        f"the burden across {c['robustness_on_the_lower_mortality_variant']} of the radiosensitivity "
+        f"class prior against {c['robustness_on_the_programme_of_record']} for the course of record, "
+        f"because the biologically effective dose rises with dose per fraction while the anaesthetic "
+        f"count falls with the number of fractions. That is a dominance, not a trade, and it was "
+        f"invisible while radiation contributed zero to the kill arithmetic. See "
+        f"`core/the_death_charge_itemised.py`.\n"
         "\n"
         "**WHAT EACH ROW THAT WAITS NOW TURNS ON, and the three answers are different.** The MARROW "
         "turns on an EXPOSURE CONDITION rather than a rate: the depleting enzyme held at the assay's "

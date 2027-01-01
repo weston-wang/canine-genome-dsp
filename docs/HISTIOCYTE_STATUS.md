@@ -34,6 +34,8 @@ presenting in the brain survives the treatment with probability
 `core/one_anaesthetic_or_two.py`. Every bullet below this one was written against the earlier
 two-compartment, drugs-only position and is kept as the record of how it got here.
 
+**WHY 0.724 IS NOT REPORTED AS GOOD ENOUGH, and what the death charge is actually made of.** The figure was reported against standard care, and standard care in this disease is so poor that a gate against it passes almost anything: a comparison is not a justification. Decomposed, 0.2216 of the charge is the operation and the anaesthetic episodes and 0.033 is every drug in the programme together, so four fifths of it is not pharmacology. 0.2014 IS THE FLOOR FOR A DOG WITH A BRAIN MASS once the debulking is charged, and no schedule, dose or agent reaches it; on the entry condition as it was actually set, after debulking, this programme's OWN charge is 0.0439, and both figures are true of different questions. A LOWER-MORTALITY VARIANT EXISTS AND IS ALSO DEEPER: five fractions everywhere rather than ten carries 0.2387 and clears the burden across 0.822 of the radiosensitivity class prior against 0.739 for the course of record, because the biologically effective dose rises with dose per fraction while the anaesthetic count falls with the number of fractions. That is a dominance, not a trade, and it was invisible while radiation contributed zero to the kill arithmetic. See `core/the_death_charge_itemised.py`.
+
 **WHAT EACH ROW THAT WAITS NOW TURNS ON, and the three answers are different.** The MARROW turns on an EXPOSURE CONDITION rather than a rate: the depleting enzyme held at the assay's floor across the days the canine time course requires, in a site where plasma IS the extracellular fluid, which marrow is because its sinusoids are discontinuous. The FLUID INSIDE THE SKULL is carried by the radiation field for most of its burden and the remainder is supplied across the whole capped range, so it turns on nothing further; putting the enzyme into the fluid through an implanted access device is scored and affordable, and is an upgrade rather than a necessity. THE SOFT ORGANS ARE THE WEAK ROW OF THE EIGHT and the only one whose closure rests on anything else: the cells-lost share of the tablets' effect is now DERIVED for this tumour rather than swept, at 0.58, the bottom of its range, from the macrophage lineage's normal multinucleation and from this tumour's own CDKN2A deletion. At that reading the depletion alone supplies none of the requirement, the senolytic pairing carries it, and that pairing DOES NOT CLOSE the row at the lowest dose intensity the marrow budget allows, supplies it across 0.604 of the capped range at the central allowance, and across 1.0 of it on the platelet-sparing variant, which is FORWARD and therefore does not move the in-hand count. So the row reads: needs the central allowance in hand, closes across the whole range only on a forward agent. See `core/metabolic.the_soft_organs_closed` and `.the_dose_limit_raised`.
 
 **WHAT CLOSED MEANS ON THIS LINE.** The bar is the disease REMOVED AS A FAILURE MODE,
@@ -7374,3 +7376,66 @@ In dog-measurable terms the gap is a platelet count: what must be shown is that 
 half of full continuous dose intensity alongside a marrow already carrying 0.513 of its budget — a
 platelet nadir and its recovery time, which is a complete blood count on a schedule and nothing more
 exotic. With the sparing variant the question does not arise, because full intensity fits.
+
+## 2027-01-01 — WHAT THE 0.28 TREATMENT DEATH IS MADE OF, AND WHETHER A LOWER-MORTALITY PROGRAMME CLOSES THE SAME SITES
+
+Wes asked why 0.724 was being reported as good enough. It was not good enough and should never have
+been reported flat. The defect is the comparison itself: the gate asks whether the programme beats an
+observed curve in dogs given conventional care, that curve already contains its own surgical and
+anaesthetic deaths, and its median is short — so the gate passes almost anything and a comparison is
+not a justification. `core/the_death_charge_itemised.py` publishes the decomposition instead.
+
+**Per episode, leave-one-out, against a whole charge of 0.2723.** Craniotomy 0.1525 (56.0%);
+sixteen anaesthetic episodes 0.0691 (25.4%); mebendazole 0.0145 (5.3%); marizomib 0.0098 (3.6%);
+checkpoint antibody 0.0087 (3.2%); radiation course 0.0075 (2.8%). The rows do not add to the whole,
+because survival multiplies; each figure is what the programme loses by keeping that row while
+everything else stays. **The operation and the anaesthetics carry 0.2216; every drug together carries
+0.033.** Four fifths of the charge is not pharmacology.
+
+**What would remove each, and what that costs in depth.** The craniotomy: not operating, which has a
+real canine precedent — the necropsy-confirmed case of record was an unoperated dog (PMID 34556593) —
+at the cost of the burden rising from 6.5 to 9.0 logs and the share of the radiosensitivity class
+prior that clears it falling from 0.739 to 0.511. The anaesthetics: fewer fractions. The radiation
+course: nothing, it is the cheapest charge in the ledger and buys the most. Mebendazole: charging it
+correctly, since that row sums 0 deaths in 24 **humans** into a canine table and the Jeffreys
+posterior over-charges it — **the one charge removable at zero cost in depth, worth 0.014.**
+
+**The floor, in those words.** With the debulking charged, **0.20 is the floor for a dog with a brain
+mass.** The operation alone carries 0.1616, from 21 deaths in 160 dogs within 30 days (PMID 30668253)
+conditioned upward to 1.5× because this disease is extra-axial with parenchymal involvement together
+and is not an easier resection than that cohort's gliomas and meningiomas. The fewest anaesthetic
+episodes a fractionated canine course can need is five, which adds the rest. No schedule, dose or
+agent reaches it; the only thing that removes it is not opening the skull. **And the honest other
+half:** on the entry condition as Wes actually set it — after debulking — the dog in front of this
+programme has already survived the operation, and the programme's *own* charge is 0.044. Both figures
+are true of different questions, 0.20 of the whole path from diagnosis and 0.044 of what this
+programme adds to an already-operated dog. Reporting only the first charges this line for a death it
+did not cause; reporting only the second hides a death a dog really dies of. Both are now carried.
+
+**The variant table** (death, logs at the central class estimate, logs needed, share of the prior):
+ten fractions as recorded 0.2723 / 9.12 / 6.5 / 0.739; category error removed 0.2578 / same / 0.739;
+five-fraction bed 0.2520 / 10.60 / 6.5 / 0.822; five fractions everywhere 0.2387 / 10.60 / 6.5 /
+0.822; unoperated at ten fractions 0.1198 / 9.12 / **9.0** / 0.511; unoperated at five 0.0849 / 10.60
+/ 9.0 / 0.626; entry condition as set 0.1198 / 9.12 / 6.5 / 0.739; entry as set with five fractions
+0.0849 / 10.60 / 6.5 / 0.822. Not operating and reading the entry condition as set remove the same
+ledger row and are **not** the same variant: the first raises the burden to 9.0, the second leaves it
+at 6.5, and collapsing them would credit a debulked burden while refusing to pay for the debulking.
+
+**AND THE FIVE-FRACTION VARIANT IS NOT A DOMINANCE, which corrects this module's own first reading.**
+Late brain tissue has an α/β near 2 against the tumour's 10, so dose per fraction is worth *more* to
+the late effect than to the kill: the five-fraction schedule raises the tumour biologically effective
+dose 1.16× and the late-effect dose **1.48×** (120.0 → 177.5 Gy₂). The ledger charges neither — every
+episode in it is a death from a procedure or a drug and a late brain injury appears in no row — so
+comparing two schedules on treatment death compares an unequal accounting. `the_anaesthetic_count`
+had already searched this axis and its answer stands: ten fractions of 4 Gy **is** the hypofractionated
+arm, tested against twenty of 2.5 Gy in 56 dogs with no difference (PMID 30308086); three fractions of
+8–10 Gy in 21 dogs names fewer anaesthetics as its point (PMID 32011065); and strongly hypofractionated
+canine brain protocols did not improve outcomes and raised toxicity. **So the programme that maximises
+net survival on the accounting this line has is the course of record with the human category error
+removed, 0.258 at no cost in depth** — and adopting the lower-charge variant because the charge against
+it is unrecorded would be the same error as reporting 0.724 as a pass.
+
+**What would settle it, by computation and not by waiting.** The Zurich series publishes a constraint
+(11.5 cm³ of brain outside the tumour at ≥32 Gy) and a survival split across it (240 days against
+873). That is a two-point canine dose-response for late brain injury and can be fitted as one rather
+than cited as a constraint. Figures already on this line; no new experiment.

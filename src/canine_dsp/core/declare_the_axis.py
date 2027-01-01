@@ -97,6 +97,8 @@ DECLARED: dict[str, str] = {
     "metabolic.the_gradient_as_an_axis": "POTENCY_AND_EXPOSURE",
     "metabolic.the_soft_organs_closed": "ARREST_FRACTION",
     "metabolic.the_dose_limit_raised": "TOXICITY",
+    "the_death_charge_itemised.itemised": "TOXICITY",
+    "the_death_charge_itemised.the_variant_that_maximises_net_survival": "RADIOSENSITIVITY",
     "the_anaesthetic_count.the_orbital_field_on_the_brain": "TOXICITY",
     "escape_by_escape.where_each_row_stands_on_the_whole_programme": "POTENCY_AND_EXPOSURE",
     "one_anaesthetic_or_two.one_episode_or_two": "TOXICITY",
