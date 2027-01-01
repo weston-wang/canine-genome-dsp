@@ -5846,3 +5846,47 @@ stratum or any deposit a T cell cannot read.
 **Anthracycline.** Removes no cells (median -1.44 logs over the block) and closes no row alone;
 harm stays charged. It is NOT inert: with the block doing nothing the band stratum clears in 0.65
 of its dogs instead of 0.84; slow and fast do not move. Recorded that way rather than as "zero".
+
+## Operations scored as options; brain shortfall second pass (2027-01-01)
+
+Wes, 2027-01-01: "Debulking is not a hard condition, if it harms more than helps then ignore it".
+Module `hsa_reapproach` (`operations_as_options`, `brain_shortfall`, `arginine_for_the_brain`,
+`radiosensitiser_depth`, `deposit_size_prior`, `anthracycline_what_the_partners_meet`).
+
+**Operations.** Removing the spleen buys no depth: with the whole primary left in, no growth
+stratum's tumour verdict moves (slow 0.00, band 0.84, fast 1.00 either way; the no-operation arm is
+flattered). It is kept for the bleeding.
+- Found ruptured: KEEP (13.6% operative death against bleeding to death).
+- Found before rupture: KEEP (0.7% now against 4% to 12% from a later rupture; break-even is a 5%
+  chance of rupture, class prior 30% to 90%).
+- Heart-sac operation (15.1%, the 8.7% with a heart mass): DROPPED in the fast stratum, where the
+  programme takes the heart mass to zero; decompress on day 0 and resect at day 90-120 only if a
+  mass remains. KEPT (deferred) in the band and slow strata, where drainage alone gives a median of
+  16 to 18 days (according to PubMed, Murphy 2017, PMID 27669112, DOI 10.1111/vec.12529).
+
+**Anthracycline, restated.** Contributes zero to closure: a slowing earns nothing. Every cell that
+reaches zero is killed by the activator or the vaccine. The block only makes what they meet at day
+112 smaller by 0.7 / 1.25 / 2.5 logs (slow / band / fast), worth about 72 days of their kill. A
+longer activator course buys the same days.
+
+**Brain row.** The million-cell "occult range" was a scan detection limit read at the bound. Derived
+prior: seeding goes with tumour size, so P(deposit > x cells) = x^(-1/rho); 96% to 98% of it lies
+below what radiation alone takes to zero. That is variation between dogs, so the verdict stays a
+named stratum and the prior closes nothing.
+- In hand: CLOSED for a largest deposit up to 484 / 357 / 173 cells (slow / band / fast), route 1.
+  OPEN above, reachable but not deep enough. Continuation or a persisting kill helps only a deposit
+  a T cell can read, and only in the slow stratum (0.07 / 0.16 / 0.23 of the prior at 1x / 2x / 4x
+  the vaccine course).
+- Arginine starvation, both papers read in full (according to PubMed: Bean 2016, PMID 27735949,
+  DOI 10.1038/cddis.2016.232; Rogers 2023, PMID 37339179, DOI 10.1158/1078-0432.CCR-22-2642): kills
+  in a dish, only slows in an animal because normal neighbours feed the tumour; with chloroquine or
+  imipramine it slows more, never regresses. Prior strictly below growth, so zero depth on a deposit
+  a T cell cannot read. The dependency itself is a ceiling here (606 of 701 sarcomas, but vessel
+  lining was the paper's enzyme-positive control and is this tumour's cell of origin). Forward,
+  partner for the vaccine only.
+- Forward, radiation with a sensitiser: median 4.2 logs (2.6 to 6.3), closed up to roughly 3,600 to
+  10,000 cells. Candidates: the line's own forward demethylase inhibitor (Katagi 2019, PMID
+  31227500, DOI 10.1158/1078-0432.CCR-18-3890; Rath 2018, PMID 29483212, DOI
+  10.1158/1535-7163.MCT-17-1053) and a brain-penetrant repair-kinase inhibitor that selects the
+  p53-lost stratum (Durant 2018, PMID 29938225, DOI 10.1126/sciadv.aat1719; Chen 2024, PMID
+  38354228, DOI 10.1126/scitranslmed.adj5962). Abstracts only: class prior, counts toward nothing.

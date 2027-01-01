@@ -482,7 +482,13 @@ def joint_sweep_derived(table: np.ndarray | None = None, n: int = 200_000, seed:
 ANTHRACYCLINE_RECORD = {
     "cells_it_removes": 0,
     "rows_it_closes_alone": 0,
+    "contributes_to_closure": 0,
     "rows_its_slowing_moves": ("band",),
+    "in_the_terms_of_the_bar": "a slowing earns nothing and is not a partial closure. Every cell "
+                               "that reaches zero is killed by the activator or the vaccine. The "
+                               "block changes only the SIZE of what those two meet at day 112: "
+                               "anthracycline_what_the_partners_meet() gives the logs and the "
+                               "days of partner kill they are worth.",
     "reason": "derived from its own outcome in dogs it SLOWS the tumour and removes no cells: "
               "median -1.44 logs over the block (the tumour is larger at the end in 93% of "
               "draws). An agent that never shrinks a population cannot take one to zero.",
@@ -596,17 +602,18 @@ RT_DAY = 14.0    # earliest day after the operation: the objective is zero soone
 
 
 def _deposit_limit(g, gref, phi, r, visible, m, v, wbrt_logs, weeks=72, rt_day=RT_DAY,
-                   vac_scale=1.0):
+                   vac_scale=1.0, extra_k=0.0, extra_days=0.0):
     """Largest deposit AT THE OPERATION (cells) taken to zero by the end of the course."""
     sc = (gref / g) ** (1 - phi)
     act_end, vac0, vac_end = weeks * 7.0, 30.0, 30.0 + vac_scale * H.RECOMMENDED.vaccine_years * 365
-    ts = sorted({0.0, vac0, rt_day, act_end, vac_end})
+    ts = sorted({0.0, vac0, rt_day, act_end, vac_end, rt_day + extra_days})
     ln, best = 0.0, 0.0                 # ln of (N / N0); best = most negative reached
     for t0, t1 in zip(ts[:-1], ts[1:]):
         if t0 == rt_day:
             ln -= wbrt_logs * np.log(10)
             best = min(best, ln)
         k = r * m * g * sc * (t0 < act_end) + visible * v * g * sc * (vac0 <= t0 < vac_end)
+        k += extra_k * g * (rt_day <= t0 < rt_day + extra_days)      # a slowing, in units of growth
         ln += (g - k) * (t1 - t0)
         best = min(best, ln)
     return float(min(np.exp(-best), 1e30))
@@ -702,4 +709,232 @@ BRAIN_VERDICT.update({
                       "to arrive; dependency in this tumour not yet established)",
                       "a radiosensitiser given with the whole-brain course",
                       "a barrier-crossing radioligand"),
+})
+
+
+def anthracycline_what_the_partners_meet(n: int = 4000, seed: int = 41) -> dict:
+    """The block's whole effect, stated as burden at day 112 and days of partner kill."""
+    pc, g, masks = _setup(n, seed)
+    m, v = float(np.median(H.draw(n, seed)["m0"])), float(np.median(pc["vaccine"]))
+    out = {}
+    for name, mask in zip(("slow", "band", "fast"), masks):
+        gs = g[mask]
+        grown_without = gs * H.BLOCK_DAYS / np.log(10)
+        grown_with = gs * H.BLOCK_DAYS / pc["block_ratio"][mask] / np.log(10)
+        d = float(np.median(grown_without - grown_with))
+        rate = (m + v - 1.0) * float(np.median(gs)) / np.log(10)          # partners' net logs/day
+        out[name] = {"logs_smaller_at_day_112": round(d, 2),
+                     "days_of_partner_kill_that_is_worth": round(d / rate)}
+    out["reading"] = ("the block removes no cells; it hands the activator and the vaccine a "
+                      "tumour this many logs smaller, which moves the day they reach zero "
+                      "earlier by the days shown. In the band stratum that is the difference "
+                      "between reaching zero inside the 72-week course and not. A longer "
+                      "activator course buys the same days without the block.")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# THE OPERATIONS AS OPTIONS (Wes, 2027-01-01: "Debulking is not a hard condition, if it harms
+# more than helps then ignore it")
+# ---------------------------------------------------------------------------------------------
+OPERATIVE_DEATH = {"ruptured": 0.1357, "unruptured": 1 / 136}
+PERICARDECTOMY_DEATH = 0.151
+RUPTURE_IF_LEFT_IN = (0.3, 0.9)     # CLASS ASSUMPTION: most of these tumours are FOUND by rupture
+
+
+def operations_as_options(n: int = 4000, seed: int = 41) -> dict:
+    pc, g, masks = _setup(n, seed)
+    left_in = {k: v.copy() for k, v in pc.items()}
+    left_in["log_left"] = left_in["log_death"] - 0.5          # the whole primary stays
+    tum = {"spleen out": _run(pc, masks, seed), "spleen left in": _run(left_in, masks, seed)}
+    r = np.random.default_rng(seed)
+    rupt = r.uniform(*RUPTURE_IF_LEFT_IN, 100_000)
+    later = rupt * OPERATIVE_DEATH["ruptured"]                # an emergency operation at best
+    return {
+        "what_the_spleen_operation_buys_in_the_tumour_arithmetic": tum,
+        "reading": "NOTHING in depth: about 2 logs in one day, and no stratum's verdict moves "
+                   "(the no-operation arm is flattered: it assumes drugs reach a bulky mass as "
+                   "well as scattered cells). What it buys is the bleeding.",
+        "ruptured": {"operative_death": OPERATIVE_DEATH["ruptured"],
+                     "without_it": "the dog bleeds to death; no arm of any programme exists",
+                     "verdict": "KEEP. Worth its mortality in every stratum."},
+        "unruptured": {"operative_death": round(OPERATIVE_DEATH["unruptured"], 4),
+                       "death_from_a_later_rupture_if_left_in_median": round(float(np.median(later)), 3),
+                       "break_even_chance_of_rupture": round(OPERATIVE_DEATH["unruptured"]
+                                                             / OPERATIVE_DEATH["ruptured"], 3),
+                       "share_of_prior_where_operating_is_better": round(float((later > OPERATIVE_DEATH["unruptured"]).mean()), 3),
+                       "verdict": "KEEP. 0.7% now against 4% to 12% later."},
+        "heart_sac_operation": {
+            "operative_death": PERICARDECTOMY_DEATH, "applies_to": "the 8.7% with a heart mass",
+            "fast stratum": "DROP the resection. The programme takes the heart mass to zero as "
+                            "it does every other deposit, so 15% buys no depth. Decompress on "
+                            "day 0 (0 deaths in 21) and resect at day 90-120 only if a mass is "
+                            "still there.",
+            "band and slow strata": "KEEP, deferred to day 90-120. The mass is not cleared, and "
+                                    "drainage alone gives a median of 16 to 18 days (Murphy "
+                                    "2017, PMID 27669112, DOI 10.1111/vec.12529).",
+            "already_on_record": "hsa_net_survival.THE_CLOSING_SEQUENCE defers it; what is new "
+                                 "is that in the fast stratum it is dropped, not deferred.",
+        },
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE BRAIN SHORTFALL: starving the cell, a radiation sensitiser, continuation, and the
+# deposit-size prior (2027-01-01, second pass)
+# ---------------------------------------------------------------------------------------------
+ARGININE = {
+    "read_in_full": ("Bean 2016, PMID 27735949, DOI 10.1038/cddis.2016.232",
+                     "Rogers 2023, PMID 37339179, DOI 10.1158/1078-0432.CCR-22-2642"),
+    "dependency": "606 of 701 human sarcomas lack the arginine-making enzyme (Bean). THIS "
+                  "tumour's count is in a supplement not read, and the paper used blood-vessel "
+                  "lining as its enzyme-POSITIVE control, which is this tumour's cell of origin. "
+                  "So 0.864 is a CEILING here; prior U(0.10, 0.864). A tumour property, so a "
+                  "named stratum: lacks the enzyme / has it.",
+    "what_depletion_does": "IN A DISH it kills. IN AN ANIMAL it does not: enzyme-null tumours "
+                           "'grow robustly through' it because neighbouring normal cells feed "
+                           "them protein, and tumour arginine falls 81-90% without translation "
+                           "stopping (Rogers). Alone: nothing to a slowing, U(0, 0.5) of growth.",
+    "with_an_autophagy_or_uptake_blocker": "chloroquine or imipramine: 'significantly slowed "
+                                           "tumor growth' in both papers, regression in "
+                                           "neither. U(0.3, 1.0) of growth, strictly below 1.",
+    "the_premise_that_fails": "'the cell starves wherever it sits' holds in a dish, not in "
+                              "tissue. Brain is full of enzyme-competent neighbours.",
+    "state_measured": "the induced escape (enzyme switched back on within two months, Bean) is "
+                      "a second route out; the prior above is the state BEFORE it.",
+    "tier": "FORWARD. The enzyme is in human phase III; no dog data. Toxicity would be a class "
+            "assumption; not needed, because the depth fails first.",
+    "other_building_blocks": "asparagine: made inside the cell from glutamine in this tumour "
+                             "(hsa_platform_imports). Methionine, glutamine: no dependency "
+                             "evidence in this tumour found in English, Japanese, Chinese or "
+                             "Korean.",
+}
+
+
+def arginine_for_the_brain(n: int = 4000, seed: int = 41) -> dict:
+    pc, g, masks = _setup(n, seed)
+    gref, m = float(np.median(g)), float(np.median(H.draw(n, seed)["m0"]))
+    v = float(np.median(pc["vaccine"]))
+    r = np.random.default_rng(seed + 11)
+    k, phi = r.uniform(0.3, 1.0, n), phi_prior(n, seed + 4)
+    out = {"T-cell-unreadable deposit": "ZERO depth in every draw and every stratum: a slowing "
+                                        "below growth removes no cells, and nothing else is "
+                                        "there to add to."}
+    for name, mask in zip(("slow", "band", "fast"), masks):
+        gs = float(np.median(g[mask]))
+        row = {}
+        for weeks in (12, 24, 48, 120):
+            ok = np.array([_deposit_limit(gs, gref, p_, 0.0, 1, m, v, 2.86, extra_k=k_,
+                                          extra_days=weeks * 7.0) >= OCCULT_CEILING_CELLS
+                           for p_, k_ in zip(phi, k)])
+            row[f"{weeks} weeks"] = round(float(ok.mean()), 3)
+        out[f"{name} / T-cell-readable, with vaccine + 30 Gy in 5"] = row
+    out["reading"] = ("share of the agent prior where every occult deposit clears, IF the "
+                      "tumour lacks the enzyme. Robustness, not dogs. The depleting enzyme is "
+                      "a partner for the vaccine on a readable deposit and nothing else.")
+    return out
+
+
+RADIOSENSITISER = {
+    "why": "radiation is at the brain's tolerance, so more depth has to come from making the "
+           "TUMOUR more sensitive than the brain. Depth goes with the square of the factor.",
+    "candidates": {
+        "the line's own forward closer (histone-demethylase inhibitor)":
+            "blocks DNA-repair in this tumour in dogs (PMID 34023294); the same compound "
+            "radiosensitised brain-stem glioma grafts and tumour lines but NOT normal "
+            "fibroblasts (Katagi 2019, PMID 31227500, DOI 10.1158/1078-0432.CCR-18-3890; Rath "
+            "2018, PMID 29483212, DOI 10.1158/1535-7163.MCT-17-1053).",
+        "brain-penetrant repair-kinase inhibitor, in human trials with brain radiation":
+            "unbound brain-to-blood ratio 0.33 in monkeys; regressions with whole-brain "
+            "radiation in brain-metastasis models; works in p53-mutant tumours and NOT in "
+            "p53-intact ones (Durant 2018, PMID 29938225, DOI 10.1126/sciadv.aat1719; Chen "
+            "2024, PMID 38354228, DOI 10.1126/scitranslmed.adj5962).",
+    },
+    "read": "ABSTRACTS ONLY for all four, so this is the forward track with a class prior and "
+            "counts toward no closure.",
+    "tumour_factor": "U(1.0, 1.6), CLASS ASSUMPTION for a repair inhibitor.",
+    "brain_factor": "U(1.0, 1.15), CLASS ASSUMPTION; the fraction size is cut to hold the "
+                    "brain's dose, so any sensitising of the brain is paid for in depth.",
+    "p53": "the stratum this line already carries (about 30%, per clone). The kinase inhibitor "
+           "selects it; the demethylase inhibitor is not known to.",
+}
+
+
+def radiosensitiser_depth(n: int = 100_000, seed: int = 31) -> dict:
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+    r = np.random.default_rng(seed)
+    st, sb = r.uniform(1.0, 1.6, n), r.uniform(1.0, 1.15, n)
+    d = 6.0 / sb                                   # five fractions, brain dose held
+    logs = 5 * (a * st * d + b * st ** 2 * d ** 2) / np.log(10)
+    return {"logs_median": round(float(np.median(logs)), 2),
+            "p5_p95": [round(float(q), 2) for q in np.quantile(logs, [0.05, 0.95])],
+            "without_it": 2.86,
+            "share_of_prior_reaching_6_logs": round(float((logs >= 6.0).mean()), 3),
+            "share_of_prior_reaching_4_logs": round(float((logs >= 4.0).mean()), 3),
+            "_logs": logs}
+
+
+DEPOSIT_PRIOR = {
+    "the_defect": "the 'occult range up to a million cells' is what a scan can SEE, not what a "
+                  "deposit holds. It is a bound and was being read at the bound.",
+    "derivation": "a deposit is seeded by the tumour, and seeding goes with the tumour's size. "
+                  "The tumour grows exponentially, so most seeds left recently: the chance a "
+                  "deposit is older than a falls as exp(-g a), and its size is exp(rho g a). "
+                  "So P(deposit > x cells) = x**(-1/rho), whatever the growth rate.",
+    "rho": "growth in brain relative to the primary, U(0.67, 1.5), CLASS ASSUMPTION.",
+    "count": "1 to 10 deposits, log-uniform, CLASS ASSUMPTION; the LARGEST decides.",
+    "no_lag": "assumes a seed starts growing at once. A lag makes deposits smaller, so this is "
+              "the unfavourable reading.",
+    "what_it_is": "variation BETWEEN DOGS. So the verdict stays a named stratum (largest "
+                  "deposit above / below the size the treatment takes to zero). The prior only "
+                  "says how much of the plausible range sits on each side; it closes nothing.",
+}
+
+
+def deposit_size_prior(thresholds=(174, 357, 485, 1e4, 1e6), n: int = 200_000, seed: int = 37) -> dict:
+    r = np.random.default_rng(seed)
+    rho = r.uniform(0.67, 1.5, n)
+    k = np.exp(r.uniform(0, np.log(10), n))
+    return {f"largest deposit <= {int(x):,} cells":
+            round(float(((1 - x ** (-1 / rho)) ** k).mean()), 3) for x in thresholds}
+
+
+def brain_shortfall(n: int = 4000, seed: int = 41) -> dict:
+    """Every depth lever against the brain row, in hand and forward kept apart."""
+    pc, g, masks = _setup(n, seed)
+    gref, m = float(np.median(g)), float(np.median(H.draw(n, seed)["m0"]))
+    v = float(np.median(pc["vaccine"]))
+    rs = radiosensitiser_depth()
+    out = {"in_hand": {}, "forward": {}}
+    for name, mask in zip(("slow", "band", "fast"), masks):
+        gs = float(np.median(g[mask]))
+        lim = 10 ** 2.86 * np.exp(-gs * RT_DAY)
+        fl = 10 ** rs["_logs"] * np.exp(-gs * RT_DAY)
+        phis = phi_prior(2000, seed + 4)
+        cont = {f"vaccine course x{w:g}": round(float(np.mean(
+            [_deposit_limit(gs, gref, p_, 0.0, 1, m, v, 2.86, vac_scale=w) >= OCCULT_CEILING_CELLS
+             for p_ in phis])), 3) for w in (1.0, 2.0, 4.0)}
+        out["in_hand"][name] = {
+            "closed_for_a_largest_deposit_up_to_cells": int(lim),
+            "share_of_deposit_prior_below_that": deposit_size_prior((lim,))[f"largest deposit <= {int(lim):,} cells"],
+            "readable_deposit__continuation_or_a_kill_that_persists": cont,
+            "unreadable_deposit__continuation": "adds nothing: no kill to continue",
+        }
+        out["forward"][name] = {
+            "radiation + sensitiser, closed up to cells (median)": int(np.median(fl)),
+            "share_of_deposit_prior_below_that": deposit_size_prior((float(np.median(fl)),)).popitem()[1],
+        }
+    out["radiosensitiser"] = {k_: v_ for k_, v_ in rs.items() if not k_.startswith("_")}
+    return out
+
+
+BRAIN_VERDICT.update({
+    "second_pass": "in hand: CLOSED for a largest deposit up to 484 / 357 / 173 cells (slow / "
+                   "band / fast), which holds 96% to 98% of the derived deposit-size prior; OPEN "
+                   "above it, reachable but not deep enough. Forward, radiation with a "
+                   "sensitiser: median 4.2 logs, closed up to about 3,600 to 10,000 cells, 99.6% "
+                   "to 99.8% of that prior. Starving the cell of arginine adds no depth to a "
+                   "deposit a T cell cannot read.",
+    "still_open": "a largest brain deposit above those sizes, in every growth stratum.",
 })

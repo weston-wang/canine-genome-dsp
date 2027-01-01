@@ -109,3 +109,43 @@ def test_brain_row_open_because_not_deep_enough_and_a_T_cell_cannot_help_where_i
     assert R._deposit_limit(0.102, phi=0.0, r=0.0, visible=1, **args) < R.OCCULT_CEILING_CELLS
     assert "NOT DEEP ENOUGH" in R.BRAIN_VERDICT["reason_open"]
     assert set(R.BRAIN_AXES["languages_searched"]) >= {"English", "Japanese", "Chinese", "Korean"}
+
+
+# ---- 2027-01-01, second pass: operations as options, brain shortfall ------------------------------
+def test_a_slowing_is_never_recorded_as_a_closure():
+    rec = R.ANTHRACYCLINE_RECORD
+    assert rec["contributes_to_closure"] == 0 and "earns nothing" in rec["in_the_terms_of_the_bar"]
+    w = R.anthracycline_what_the_partners_meet(2000)
+    assert all(w[k]["logs_smaller_at_day_112"] > 0 for k in ("slow", "band", "fast"))
+    # WHY arginine depletion adds no depth where nothing else kills: its whole prior is below growth
+    assert "strictly below 1" in R.ARGININE["with_an_autophagy_or_uptake_blocker"]
+    assert R._deposit_limit(0.05, 0.0923, 1.0, 0.0, 0, 1.3, 0.5, 2.86, extra_k=0.99,
+                            extra_days=840.0) < 10 ** 2.86
+
+
+def test_operations_are_scored_as_options_not_assumed():
+    o = R.operations_as_options(2000)
+    t = o["what_the_spleen_operation_buys_in_the_tumour_arithmetic"]
+    # the operation is kept for the bleeding, not for depth: no stratum's tumour verdict moves
+    assert all(abs(t["spleen out"][k] - t["spleen left in"][k]) < 0.05 for k in t["spleen out"])
+    u = o["unruptured"]
+    assert u["operative_death"] < u["death_from_a_later_rupture_if_left_in_median"]
+    assert o["heart_sac_operation"]["fast stratum"].startswith("DROP")
+    assert o["heart_sac_operation"]["band and slow strata"].startswith("KEEP")
+
+
+def test_the_deposit_ceiling_is_a_bound_with_the_mass_below_it():
+    d = R.deposit_size_prior()
+    vals = list(d.values())
+    assert vals == sorted(vals) and vals[0] > 0.9 and vals[-1] == 1.0
+    assert "closes nothing" in R.DEPOSIT_PRIOR["what_it_is"]          # it stays a named stratum
+
+
+def test_forward_brain_levers_never_enter_the_in_hand_count():
+    b = R.brain_shortfall(2000)
+    assert set(b) >= {"in_hand", "forward"}
+    for k in ("slow", "band", "fast"):
+        assert b["forward"][k]["radiation + sensitiser, closed up to cells (median)"] > \
+            b["in_hand"][k]["closed_for_a_largest_deposit_up_to_cells"] < R.OCCULT_CEILING_CELLS
+    assert "ABSTRACTS ONLY" in R.RADIOSENSITISER["read"]
+    assert R.radiosensitiser_depth(20_000)["share_of_prior_reaching_6_logs"] < 0.5
