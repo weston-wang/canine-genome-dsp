@@ -126,3 +126,55 @@ GENUINELY_NOT_DERIVABLE = {
         "p53-dependent property of the individual tumour); it is a named stratum, swept at 0, 0.5 "
         "and 1 in arrest_then_senolytic, and what would settle it is the tumour's p53 status.",
 }
+
+
+#: HOW MUCH OF THE TABLETS' EFFECT IS CELL DEATH: what the source says on a full re-read
+#: (PMID 40568681, DOI 10.1093/noajnl/vdaf066, read in full 2027-01-01), and a back-test.
+#: Two things in it bear on the split and neither was used when the 0.58-0.82 range was set from
+#: the height of a viability curve:
+#:  - a pan-caspase inhibitor RESTORED proliferation in cells exposed for 24 h (its Figure 3E). A
+#:    cell that is merely held in division is not released by blocking caspases, so the loss it
+#:    reverses is death. The paper gives the result as a figure with no number in the text.
+#:  - in mice, the drug with ONE 5 Gy fraction left 6 of 11 brains alive past 290 days with no
+#:    tumour on histology, against 1 of 11 on either alone, from 3 x 10^5 implanted cells. That is
+#:    cells reaching zero, observed, for this drug paired with radiation, in brain.
+#: The second is back-tested below against this line's own additive arithmetic. It is at mouse
+#: exposure, which is higher than the dog's, so it tests the SPLIT and not the dog's depth.
+MOUSE_IMPLANTED_CELLS = 3e5
+MOUSE_UNTREATED_MEDIAN_DAYS = 100.0
+MOUSE_TREATED_DAYS = 165.0
+MOUSE_FRACTION_GY = 5.0
+MOUSE_FREE_LEVEL_OVER_IC50 = (0.25, 1.75)   # free brain level over the line's own IC50, swept
+
+
+def the_split_back_tested_on_the_cleared_mice() -> dict:
+    """The smallest cells-lost reading at which this line's arithmetic reproduces the cleared brains.
+
+    If the answer is above 1.0 the additive model cannot produce the observation at any split, which
+    means the drug also deepens the radiation's own kill (the paper's mechanism: unrepaired DNA
+    damage); if it is below 0.58 the observation does not constrain the range."""
+    from . import the_marrow_graft_restored as graft
+
+    growth = math.log(1e9 / MOUSE_IMPLANTED_CELLS) / MOUSE_UNTREATED_MEDIAN_DAYS
+    start_logs = math.log10(MOUSE_IMPLANTED_CELLS) + growth * 10.0 / LN10      # ten days to radiation
+    out = {"tumour_growth_per_day_in_the_model": round(growth, 3), "logs_at_radiation": round(start_logs, 2),
+           "rows": {}}
+    for alpha in graft.ALPHA_PER_GY:
+        rt_logs = (alpha * MOUSE_FRACTION_GY + alpha / 10.0 * MOUSE_FRACTION_GY ** 2) / LN10
+        for ratio in MOUSE_FREE_LEVEL_OVER_IC50:
+            rate = math.log(1.0 + ratio) / 3.0
+            needed = (growth + (start_logs - rt_logs) * LN10 / MOUSE_TREATED_DAYS) / rate
+            out["rows"][f"radiosensitivity {alpha}/Gy, free level {ratio} x IC50"] = {
+                "logs_from_the_one_fraction": round(rt_logs, 2),
+                "cells_lost_reading_needed": round(needed, 2),
+                "reading": ("additive model cannot do it: the drug must also deepen the radiation's kill"
+                            if needed > 1.0 else "consistent with a reading at or above this")}
+    needs = [r["cells_lost_reading_needed"] for r in out["rows"].values()]
+    out["lowest_reading_consistent_with_the_cleared_mice"] = min(needs)
+    out["what_it_settles"] = (
+        "Not the number. Across the swept exposure the cleared brains need a reading from "
+        f"{min(needs)} upward, and at the low-exposure end more than the additive model can give at "
+        "any split. So either the split is high or the drug and radiation are more than additive; "
+        "both move every irradiated row this line's way, and neither is credited. What would turn "
+        "the direction into a number is the values behind the paper's Figure 3E.")
+    return out

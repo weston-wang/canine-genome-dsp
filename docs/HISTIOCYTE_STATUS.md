@@ -6430,3 +6430,14 @@ at both ends; added treatment death 4.7% and 9.1% from the anaesthetics, against
 whole-brain sessions. Harm to the normal macrophages of the meninges is unpriced.
 MARROW: forward only, by the second route to the bar; donor effect holds in 50% of its derived range,
 not narrowed tonight. Clodronate alone would need 0.68 per dose there, above its range.
+
+## 2027-01-01: the cells-lost split, attacked directly (`derived_not_blank.the_split_back_tested_on_the_cleared_mice`)
+
+Re-read in full: PMID 40568681. A pan-caspase inhibitor restored proliferation after 24 h of the drug
+(a held cell is not released by blocking caspases, so that loss is death; figure only, no number), and
+the drug with one 5 Gy fraction left 6 of 11 mouse brains tumour-free on histology past 290 days
+against 1 of 11 on either alone. Back-tested against this line's additive arithmetic across the swept
+mouse exposure and the radiosensitivity prior: the cleared brains need a cells-lost reading of 0.40 to
+2.09, above 1.0 at the low-exposure end. So the split is high or the pairing is more than additive.
+NOT CREDITED and the 0.58-0.82 range NOT narrowed: the direction is evidence, the number is not in the
+text. It is the first observation of this drug with radiation taking a brain tumour to zero.

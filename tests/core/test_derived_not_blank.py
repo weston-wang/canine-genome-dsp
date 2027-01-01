@@ -27,3 +27,14 @@ def test_the_donor_effect_is_a_rate_against_growth_and_is_not_credited_at_its_fl
     assert not g["beats_growth_at_the_floor"] and g["beats_growth_at_the_top"]
     assert 0.0 < g["robustness_across_the_derived_range"] < 1.0
     assert d.GENUINELY_NOT_DERIVABLE
+
+
+def test_the_cleared_mice_are_a_back_test_and_nothing_is_credited_from_them():
+    r = d.the_split_back_tested_on_the_cleared_mice()
+    # more radiosensitivity or more drug can only lower the reading the observation demands
+    rows = r["rows"]
+    lo_a, hi_a = sorted({float(k.split()[1].split("/")[0]) for k in rows})
+    for ratio in d.MOUSE_FREE_LEVEL_OVER_IC50:
+        assert (rows[f"radiosensitivity {hi_a}/Gy, free level {ratio} x IC50"]["cells_lost_reading_needed"]
+                <= rows[f"radiosensitivity {lo_a}/Gy, free level {ratio} x IC50"]["cells_lost_reading_needed"])
+    assert "neither is credited" in r["what_it_settles"]
