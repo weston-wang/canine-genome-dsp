@@ -2757,3 +2757,37 @@ harm. The graft stays on the record as the first demonstration that the margin o
 `lymphoma_coverage_ledger` in September, it was dropped when the programme was re-derived, and it was never re-scored when
 the verdict changed from holding to clearing. The commit that settled its measured rate is the one that sourced
 PMID 38662527; the commit that lost it is the M.43/M.44 rewrite to the chance-constrained programme.
+
+## M.84 - step 1 applied to the other three compartments, and the lineages part company
+
+Same re-score, run on T systemic, B CNS and T CNS. Every compartment has discarded agents that clear below its
+requirement, so the M.81 defect was never specific to the B-cell body; it is the whole line.
+
+| compartment | requirement was | becomes | with | tier | clear day | budget, stored / strict |
+|---|---|---|---|---|---|---|
+| B systemic | 0.30/day (0.9% of prior) | **0.04 (100%)** | anti-CD20 monoclonal antibody | **trial in dogs** | 125 | 0.687 / **1.522** |
+| B CNS | 0.30 (0.9%) | 0.04 (100%) | CD3xCD20 bispecific engager | needs development | 81 | - |
+| B CNS | 0.30 (0.9%) | 0.18 (60%) | anti-CD20, intraventricular/intrathecal | buildable route | 113 | no harm entry |
+| T systemic | 0.16 (78%) | 0.09 (100%) | CD7-directed CAR-T (canine binder) | buildable | 237 | **1.369** / **1.782** |
+| T systemic | 0.16 (78%) | 0.11 (100%) | allogeneic DLA-identical HCT | exists | 186 | **1.312** / **1.594** |
+| T CNS | 0.23 (21%) | 0.14 (93%) | CD7-directed CAR-T, intraventricular | buildable | 246 | - |
+
+**The two lineages now differ in kind, and this is the finding.** The B-cell body requirement is met by an agent that
+exists, whose rate is measured in dogs, and which is **inside the organ budget at stored doses** -- only the strict 90%
+reading puts it over, which is a dose question. Both T-cell body options are **over budget at the stored doses**, before any
+quantile is applied, so for the T-cell lineage the binding constraint has moved from potency to harm. That is a different
+problem needing a different search (rule: when the budget rather than potency binds, the lever is delivery), and it is why
+the T-cell intraventricular route is the more interesting of the two T rows.
+
+**Tiers, kept on separate tracks as the instructions require.** In hand: the anti-CD20 antibody (B systemic) and the
+allogeneic graft (T systemic). Forward-buildable: the CD7-directed CAR-T in both its systemic and intraventricular forms,
+the intraventricular antibody, and the CD3xCD20 engager. **The only compartment whose requirement collapses on an
+exists-today agent is B systemic.** The other three still depend on the forward track, and nothing here lets the forward
+totals move the in-hand ones.
+
+**Two blanks this exposed, both recorded rather than closed.** The intraventricular antibody has **no harm entry at all**,
+so its budget cannot be computed -- the same defect class as the tandem CAR-T's missing `sustainable_days`. And its potency
+is a TRANSFER of the measured canine 0.099/day into the CSF compartment at access 1.0, whose own string says "Kill of a
+quiescent progenitor is NOT measured"; under rule 15 the direction is that CSF is a better-mixed compartment than a solid
+node, so for the CSF the transfer is more defensible than it is for the nodal case, which is the opposite of the systemic
+caveat in M.83 and must not be conflated with it.
