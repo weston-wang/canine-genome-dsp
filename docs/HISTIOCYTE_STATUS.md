@@ -7070,3 +7070,52 @@ Reported as three decisions rather than one unknown, against what the rest of th
 
 So the line no longer turns on a factor of four in an undeclared rate. It turns on a discriminator the
 model already carries: whether this tumour behaves like its own lineage or like a solid xenograft.
+
+## 2027-01-01 — the Korean search found a canine time course, and it changes the question
+
+The standing instruction to search Korean earned its keep rather than being a formality: it surfaced
+PubMed PMID 23365669 ([DOI](https://doi.org/10.1371/journal.pone.0054464)), read in full — **twelve canine
+tumour lines and a healthy dog's marrow progenitors**, with recovery assessed after defined days of
+exposure. A time course, in the right species, for the right agent class.
+
+**What it measured.** Six days in arginine-free medium *alone*: only 4 of 12 lines failed to recover; the
+other 8 came back fully. That is a cytostatic result and it matches the animal readouts. **Add the enzyme
+to catabolise the traces and none of those 8 recovered** — and 5 of the 8, including every remaining
+lymphoid line, were unrecoverable after just **three days**. Osteosarcoma lines needed three to eight. A
+healthy dog's marrow progenitors recovered fully after **nine** days of the same high dose.
+
+**The resolution, which is worth more than the number.** The authors name the mechanism: trace arginine,
+below their detection limit, is what had been rescuing the cells, and the enzyme's job is to remove it.
+So the agent is cytostatic or cytotoxic **according to the last trace of substrate, not according to the
+tumour**. Every human trial holds arginine at 2.5 µM — the limit of quantification, a trace, not zero —
+which is precisely the condition the dish says permits recovery. That is why the animal readout is delay
+while the dish readout is death.
+
+Unrecoverability from a well seeded with 10,000 cells implies at least four logs, so the lower bounds are
+**3.07/day** for the lymphoid lines at three days and **1.15/day** for the slowest osteosarcoma line at
+eight, with the healthy marrow staying below 1.02/day across nine. Every row on this line needs between
+0.014 and 0.1345/day. So the two readings are not a factor of four apart — they are **two regimes**, and
+what separates them is exposure, not potency. **The requirement to state is a concentration, not a rate.**
+
+### The polyamine escape scored as an axis, with a frequency
+
+Loss of methylthioadenosine phosphorylase and *elevated* ornithine decarboxylase travel together — 2.8 to
+6.3-fold down and 3.6 to 3.9-fold up in the same tumours — and the decarboxylase inhibitor caused growth
+arrest **and apoptosis** in two phosphorylase-deleted lines (PMID 15534104). That gene sits beside CDKN2A,
+and the CFA11q16 deletion covering both is carried by 62.8% of 104 canine histiocytic sarcomas at region
+level, 2 of 46 homozygous (PMID 21615919) — **a frequency already on this line's record**, so the stratum
+is not a coin toss.
+
+The blocker is now scored (`metabolic.the_polyamine_partner`). Honestly: **it removes a negative rather
+than adding depth** — it stops the depletion being reversed where the spare ornithine is usable, raising
+that stratum's floor from below zero to zero and leaving the ceiling alone. **So the marrow row does not
+move**; it still rests on the cell product. Its cost is a bound from a zero-event cohort — 750 mg/m²
+twice daily added to maintenance and then continued *alone for two years* in 15 subjects with no
+unexpected related events (PMID 35355452) — charged to hearing and the nervous system, the organs the
+class injures. Two years of continuous dosing sits inside this line's 278–820 day window, which is rare
+among the agents on this record.
+
+**What the genotype does not answer, said plainly:** the enzyme that would let the cell *remake* arginine
+is not in that deleted region, so co-deletion is not the explanation and is not claimed. What answers it
+is the canine time course itself — 2 of 12 lines could use citrulline to keep growing and **none** could
+use ornithine, so 10 of 12 cannot remake it. Measured, not inferred from a chromosome.

@@ -168,3 +168,32 @@ def test_the_failing_stratum_has_a_named_answer_rather_than_being_a_stopping_poi
     assert "inhibitor of that enzyme restored suppression" in r["term_4_stratum"]
     # the delay in reaching full depletion costs a few per cent of the window and decides nothing
     assert max(r["term_1_share_of_the_window_it_costs"]) < 0.06
+
+
+def test_the_canine_time_course_makes_the_question_an_exposure_one():
+    r = mb.the_canine_time_course()
+    rates = r["implied_rate_per_day_lower_bound"]
+    # in dog cells the enzyme is far faster than any requirement on this line
+    assert min(v for k, v in rates.items() if "marrow" not in k) > 8 * 0.1345
+    # deprivation alone is cytostatic and the enzyme is what kills: that is the whole resolution
+    assert "8 of 12" in r["deprivation_alone_is_cytostatic"]
+    assert "LAST TRACE" in r["the_resolution"]
+    # the healthy control is measured in the dog rather than assumed from a class
+    assert "IN THE DOG" in r["the_harm_side_in_the_same_experiment"]
+    # and the two readings are regimes, not a range
+    assert "CONCENTRATION, not a rate" in r["what_it_does_to_the_three_decisions"]
+
+
+def test_the_polyamine_blocker_is_scored_as_a_partner_not_recorded_as_an_explanation():
+    r = mb.the_polyamine_partner()
+    # it removes a negative rather than adding depth, and the marrow row is told so plainly
+    assert "REMOVES A NEGATIVE" in r["what_it_buys"]
+    assert r["so_does_the_marrow_row_move"].startswith("NO")
+    # the stratum has a frequency from this line's own lesion, not a coin toss
+    lo, hi = r["stratum_and_its_frequency"]["share_of_canine_histiocytic_sarcomas"]
+    assert 0.0 < lo < hi <= 0.628
+    # its cost is a bound from a zero-event cohort, charged to the organ the class injures
+    assert r["what_it_costs"]["rule_of_three_bound"] == round(3.0 / 15.0, 3)
+    assert "hearing" in r["what_it_costs"]["charged_to"]
+    # and the make-your-own question is answered by measurement, not by co-deletion
+    assert "measured rather than inferred" in r["can_the_cell_remake_the_substrate"]["so"]

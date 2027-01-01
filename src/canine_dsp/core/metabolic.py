@@ -815,3 +815,164 @@ def the_rate_derived(n: int = 40_000, seed: int = 67) -> dict:
                           "the pairing is not optional - the product carries it.",
         },
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE CANINE TIME COURSE, WHICH EXISTS, AND WHAT IT SAYS THE RATE REALLY TURNS ON
+# ---------------------------------------------------------------------------------------------
+#: Found on the Korean-language search (PMID 23365669 / DOI 10.1371/journal.pone.0054464, read in
+#: full): twelve CANINE lines - five lymphoid, seven osteosarcoma - and a healthy dog's marrow
+#: progenitors, with recovery assessed after defined days of exposure. This is a time course in the
+#: right species for the right agent class, and it resolves the apparent contradiction between a
+#: cytostatic animal readout and a cytotoxic lineage claim.
+#: WHAT IT MEASURED. Six days of arginine-free medium ALONE: only 4 of 12 lines failed to recover, the
+#: other 8 recovered fully, which is a cytostatic result. ADD ARGINASE to catabolise the traces and
+#: NONE of those 8 recovered at 10 U/ml; 5 of the 8, including every remaining lymphoid line, were
+#: unrecoverable after just THREE days. Osteosarcoma lines needed 3 to 8 days. A healthy dog's marrow
+#: progenitors recovered fully after NINE days of the same high dose.
+#: WHY THAT MATTERS MORE THAN THE NUMBER. The authors state the mechanism plainly: trace arginine,
+#: below the detection of their amino-acid method, is what let the cells survive arginine-free medium,
+#: and the enzyme's job is to remove it. So THE AGENT IS CYTOSTATIC OR CYTOTOXIC DEPENDING ON THE LAST
+#: TRACE, not depending on the tumour. Every human trial holds arginine at the LOWER LIMIT OF
+#: QUANTIFICATION - 2.5 uM, a trace, not zero - which is exactly the condition the dish says permits
+#: recovery. That is why the in-vivo readout is delay while the dish readout is death.
+CANINE_LINES = {"lymphoid": 5, "osteosarcoma": 7}
+RECOVERED_AFTER_SIX_DAYS_WITHOUT_ARGININE = (8, 12)
+DAYS_TO_PREVENT_RECOVERY_WITH_THE_ENZYME = {"lymphoid": 3.0, "osteosarcoma": (3.0, 8.0)}
+HEALTHY_MARROW_RECOVERED_AFTER_DAYS = 9.0
+CELLS_SEEDED_PER_WELL = 10_000.0
+ENZYME_ACTIVITY_LOST_BY_DAY_THREE = 0.78
+TRACE_ARGININE_IN_THE_TRIALS_UM = 2.5
+
+
+def the_canine_time_course() -> dict:
+    """The rate implied by non-recovery in dog cells, and what the animal readout is really measuring."""
+    import math
+
+    ln10 = math.log(10.0)
+    logs = math.log10(CELLS_SEEDED_PER_WELL)          # recovery fails once no clonogenic cell remains
+    lymphoid = logs * ln10 / DAYS_TO_PREVENT_RECOVERY_WITH_THE_ENZYME["lymphoid"]
+    slowest = logs * ln10 / DAYS_TO_PREVENT_RECOVERY_WITH_THE_ENZYME["osteosarcoma"][1]
+    marrow_spared = logs * ln10 / HEALTHY_MARROW_RECOVERED_AFTER_DAYS
+    return {
+        "species": (f"dog: {CANINE_LINES['lymphoid']} lymphoid and {CANINE_LINES['osteosarcoma']} "
+                    "osteosarcoma lines, plus one healthy marrow control"),
+        "deprivation_alone_is_cytostatic": (
+            f"{RECOVERED_AFTER_SIX_DAYS_WITHOUT_ARGININE[0]} of "
+            f"{RECOVERED_AFTER_SIX_DAYS_WITHOUT_ARGININE[1]} lines recovered fully after six days "
+            "with no arginine in the medium"),
+        "with_the_enzyme_none_recovered": True,
+        "implied_rate_per_day_lower_bound": {
+            "lymphoid lines, unrecoverable by day 3": round(lymphoid, 2),
+            "slowest osteosarcoma line, day 8": round(slowest, 2),
+            "the rate the healthy marrow stayed BELOW across 9 days": round(marrow_spared, 2),
+        },
+        "why_these_are_lower_bounds": (
+            f"recovery fails once no clonogenic cell is left in a well seeded with "
+            f"{CELLS_SEEDED_PER_WELL:,.0f}, so the true depth is at least {logs:.0f} logs, and the "
+            f"enzyme had lost more than {ENZYME_ACTIVITY_LOST_BY_DAY_THREE:.0%} of its activity by "
+            "day three, so sustained exposure does more"),
+        "the_resolution": (
+            "THE AGENT IS CYTOSTATIC OR CYTOTOXIC ACCORDING TO THE LAST TRACE OF SUBSTRATE, NOT "
+            "ACCORDING TO THE TUMOUR. Arginine-free medium left the lines alive and recoverable; "
+            "adding the enzyme to catabolise the traces killed them, the authors naming trace arginine "
+            f"as what had been rescuing them. Every human trial holds arginine at {TRACE_ARGININE_IN_THE_TRIALS_UM} "
+            "uM, the limit of quantification - a trace, not zero - which is the very condition the "
+            "dish says permits recovery. So the growth-rate cap derived from animal readouts is a "
+            "statement about ACHIEVED EXPOSURE, not about the molecule, and the line's dominant "
+            "unknown changes from a kill rate to a pharmacokinetic question: can dosing hold the "
+            "substrate below the trace that rescues. That question has a measured handle already - "
+            "weekly dosing sustained depletion at the limit of quantification for two weeks."),
+        "the_harm_side_in_the_same_experiment": (
+            f"a healthy dog's marrow progenitors recovered fully after {HEALTHY_MARROW_RECOVERED_AFTER_DAYS:.0f} "
+            "days of the same high-dose exposure that killed tumour lines in three, which is a "
+            "measured normal-tissue margin IN THE DOG rather than a class assumption"),
+        "what_it_does_to_the_three_decisions": (
+            "All three rows need between 0.014 and 0.1345 a day. The dog-cell lower bounds are 1.15 "
+            "to 3.07 a day, ten to two hundred times the largest requirement, so IF the substrate can "
+            "be held below the trace that rescues, every row clears with room to spare - including "
+            "the marrow, which the capped reading could not touch. If it cannot, the capped reading "
+            "stands and only the fluid row closes. The two readings are not a factor of four apart; "
+            "they are two different regimes, and what separates them is exposure rather than potency. "
+            "The requirement to state is therefore a CONCENTRATION, not a rate."),
+        "searched": "English, Japanese, Chinese and Korean. This paper surfaced on the KOREAN search, "
+                    "which is the standing instruction earning its keep rather than a formality",
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE POLYAMINE ESCAPE AS AN AXIS, WITH ITS BLOCKER AS A PARTNER RATHER THAN AN EXPLANATION
+# ---------------------------------------------------------------------------------------------
+#: A resistance mechanism with a licensed blocker is the cheapest kind of resistance to have, so the
+#: blocker is scored rather than left in the record as the reason the escape happens.
+#: THE ESCAPE: four of five lung xenografts grew FASTER on the depletion alone, the spare ornithine
+#: being run through ornithine decarboxylase into polyamines; adding that enzyme's inhibitor restored
+#: suppression, doubled median survival against control and enhanced apoptosis (PMID 30066894).
+#: THE GENOTYPE, WHICH THIS LINE ALREADY TRACKS: loss of methylthioadenosine phosphorylase and
+#: ELEVATED ornithine decarboxylase occur together - activity 2.8 to 6.3-fold down and decarboxylase
+#: 3.6 to 3.9-fold up in the same tumours - and the inhibitor caused decreased growth AND increased
+#: apoptosis in two phosphorylase-deleted lines (PMID 15534104). That gene sits beside CDKN2A, and the
+#: CFA11q16 deletion covering both is carried by 62.8% of 104 canine histiocytic sarcomas at region
+#: level with 2 of 46 homozygous calls (PMID 21615919) - a frequency already on this line's record.
+#: SO THE STRATUM HAS A FREQUENCY RATHER THAN BEING A COIN TOSS.
+#: WHAT THE GENOTYPE DOES NOT ANSWER, said plainly: the enzyme that would let the cell REMAKE arginine
+#: is argininosuccinate synthase, which is not in that deleted region (it sits on the other arm in the
+#: human map), so co-deletion is not the explanation and must not be claimed. What answers that
+#: question is the canine time course itself: 2 of 12 canine lines could use citrulline to keep
+#: growing and NONE could use ornithine, so 10 of 12 cannot remake it (PMID 23365669, read in full).
+DECARBOXYLASE_UP_FOLD = (3.6, 3.9)
+PHOSPHORYLASE_DOWN_FOLD = (2.8, 6.3)
+REGION_DELETED_SHARE = (2.0 / 46.0, 0.628)
+BLOCKER_YEARS_CONTINUOUS = 2.0
+BLOCKER_COHORT_WITHOUT_AN_EVENT = 15
+CANINE_LINES_THAT_CAN_REMAKE_ARGININE = (2, 12)
+
+
+def the_polyamine_partner() -> dict:
+    """The decarboxylase inhibitor scored as a partner: what it buys, what it costs, which row moves."""
+    bound = 3.0 / BLOCKER_COHORT_WITHOUT_AN_EVENT
+    lo, hi = REGION_DELETED_SHARE
+    return {
+        "track": "FORWARD, paired with the depletion",
+        "the_escape_it_answers": "the spare ornithine run into polyamines, which made four of five "
+                                "xenografts grow faster on the depletion alone",
+        "stratum_and_its_frequency": {
+            "property": "loss of methylthioadenosine phosphorylase, which travels with elevated "
+                        "ornithine decarboxylase",
+            "share_of_canine_histiocytic_sarcomas": (round(lo, 3), hi),
+            "why_that_range": "homozygous calls at the bottom, region-level deletion at the top; the "
+                              "line already carries both ends for this same lesion",
+            "decarboxylase_up_fold": DECARBOXYLASE_UP_FOLD,
+            "phosphorylase_down_fold": PHOSPHORYLASE_DOWN_FOLD,
+        },
+        "what_it_buys": (
+            "IT REMOVES A NEGATIVE RATHER THAN ADDING DEPTH. The inhibitor does not supply kill of its "
+            "own on any figure found; what it does is stop the depletion being reversed in the stratum "
+            "where the spare ornithine is usable. So it raises the FLOOR of the depletion's effect "
+            "from below zero to zero in that stratum, and leaves the ceiling where it was."),
+        "so_does_the_marrow_row_move": (
+            "NO, and that is the honest answer. Under the capped reading the marrow needs 1.67 times "
+            "its own growth bar and the blocker adds no depth, so the row still rests on the targeted "
+            "cell product. What the blocker changes is the chance that the depletion delivers anything "
+            "at all in a phosphorylase-deleted tumour, which is most of them."),
+        "what_it_costs": {
+            "continuous_dosing_shown_for_years": BLOCKER_YEARS_CONTINUOUS,
+            "cohort_without_a_related_event": BLOCKER_COHORT_WITHOUT_AN_EVENT,
+            "rule_of_three_bound": round(bound, 3),
+            "charged_to": "hearing and the nervous system, the organs this drug class injures, not to "
+                          "the marrow and not to the mechanism",
+            "source": "750 mg/m2 twice daily added to maintenance then continued ALONE FOR TWO YEARS "
+                      "in 15 subjects, well tolerated with no unexpected related events "
+                      "(PMID 35355452 / DOI 10.1002/cnr2.1616). A zero-event cohort, so a bound",
+            "why_the_duration_matters_here": "this line's window runs 278 to 820 days, and two years "
+                                             "of continuous dosing is inside it, which is rare among "
+                                             "the agents on this record",
+        },
+        "can_the_cell_remake_the_substrate": {
+            "canine_lines_that_could_use_citrulline": CANINE_LINES_THAT_CAN_REMAKE_ARGININE,
+            "canine_lines_that_could_use_ornithine": (0, CANINE_LINES_THAT_CAN_REMAKE_ARGININE[1]),
+            "so": "10 of 12 canine tumour lines cannot remake it, which is the genotype answer to the "
+                  "lineage question and is measured rather than inferred from a chromosome",
+        },
+        "searched": "English, Japanese, Chinese and Korean",
+    }
