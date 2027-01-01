@@ -86,7 +86,68 @@ def _the_two_axes_missed_entirely() -> dict:
     hypoxia = thm.what_the_hypoxic_fraction_does_to_the_sensitiser()
     sep = thm.do_the_two_size_thresholds_separate_here()
     frac = thm.is_there_a_measured_hypoxic_fraction_for_this_tumour()
+    floor = thm.the_geometry_is_a_floor_only_for_diffusion_limited_hypoxia()
+    spill = thm.the_axis_whose_kill_spills_past_the_cell_it_reached()
+    vharm = thm.the_replicating_agents_harm_derived_in_its_own_units()
+    bounds = thm.which_quantity_each_canine_observation_bounds_and_in_which_direction()
+    vax = thm.are_vaccines_being_ruled_out_by_the_conditions_rather_than_by_a_verdict()
+    vaxscore = thm.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded()
+    routes = thm.which_of_the_bars_three_routes_each_closure_takes()
+    flags = thm.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided()
     return {
+        "the_division_gated_flag_is_a_divisor_not_a_label":
+            flags["THE_FLAG_IS_A_DIVISOR_NOT_A_LABEL"],
+        "the_catalogue_and_the_theorem_layer_disagree_about_radiation":
+            flags["*** DEFECT ONE, A CONTRADICTION BETWEEN TWO LAYERS OF THIS LINE ***"][
+                "DOES_A_REPORTED_VERDICT_MOVE"],
+        "what_the_stale_radiation_flag_costs_against_a_persister":
+            flags["*** DEFECT ONE, A CONTRADICTION BETWEEN TWO LAYERS OF THIS LINE ***"][
+                "what_the_stale_flag_costs"],
+        "two_agents_of_one_mechanism_carry_opposite_flags":
+            flags["*** DEFECT TWO, TWO AGENTS OF ONE MECHANISM WITH OPPOSITE FLAGS ***"],
+        "which_gated_flags_were_never_a_decision":
+            flags["*** THE SHARPEST FINDING, AND IT IS ABOUT PROVENANCE ***"][
+                "flagged_true_that_simply_inherited_it"],
+        "a_default_is_not_a_judgement":
+            flags["*** THE SHARPEST FINDING, AND IT IS ABOUT PROVENANCE ***"]["THE_RULE"],
+        "why_conservative_is_the_wrong_word_for_this_flag": flags["THE_WORD_TO_REFUSE"],
+        "is_any_vaccine_on_either_list": vax["IS_THERE_A_VACCINE_ON_EITHER_LIST"],
+        "what_the_rate_times_duty_form_costs_a_vaccine":
+            vax["THE_REPRESENTATION_DEFECT"]["THE_READING"],
+        "the_penalty_factor_on_an_agent_given_on_three_days":
+            vax["THE_REPRESENTATION_DEFECT"]["the_penalty_factor"],
+        "the_budget_has_no_duration_term_and_this_corrects_my_sensitiser_claim":
+            vax["THE_BUDGET_IS_DURATION_BLIND_AND_THIS_ALSO_CORRECTS_MY_OWN_CLAIM"][
+                "*** MY EARLIER CLAIM CORRECTED ***"],
+        "the_evidence_rule_excludes_the_whole_vaccine_readout_class":
+            vax["THE_EVIDENCE_RULE_EXCLUDES_THE_WHOLE_READOUT_CLASS"],
+        "the_antigen_presenting_lineage_cuts_both_ways":
+            vax["WHAT_IS_A_GENUINE_VERDICT_AND_IT_CUTS_BOTH_WAYS"],
+        "the_vaccine_axis_has_a_measurement_in_this_tumour":
+            vaxscore["THE_MEASUREMENT_IS_IN_THIS_TUMOUR"],
+        "and_it_carries_its_own_positive_control":
+            vaxscore["IT_CARRIES_ITS_OWN_POSITIVE_CONTROL"],
+        "why_a_failure_to_prime_is_a_verdict_and_not_a_structural_exclusion":
+            vaxscore["WHY_THIS_IS_A_VERDICT_AND_NOT_A_STRUCTURAL_EXCLUSION"],
+        "what_the_three_arms_do_not_establish":
+            vaxscore["*** THE NARROWING THAT CUTS AGAINST THE TIDIEST READING ***"],
+        "the_forward_vaccine_class_candidate":
+            vaxscore["THE_FORWARD_CANDIDATE_THAT_DOES_NOT_TAKE_THE_STEP_THAT_FAILED"],
+        "all_three_routes_to_the_bar_are_computed_here":
+            routes["ALL_THREE_ROUTES_ARE_COMPUTED_HERE"],
+        "the_small_residual_route_is_provably_empty_here":
+            routes["ROUTE_C_IS_PROVABLY_EMPTY_AND_THAT_IS_A_THEOREM"]["THE_READING"],
+        "the_persistence_route_exists_and_its_only_door_is_the_catalogue":
+            routes["ROUTE_B_EXISTS_AND_THE_ONLY_DOOR_INTO_IT_IS_THE_CATALOGUE"][
+                "*** THE VACCINE ANSWER SHARPENED ***"],
+        "the_two_routes_carry_different_requirements":
+            routes["THE_TWO_ROUTES_CARRY_DIFFERENT_REQUIREMENTS"],
+        "every_closure_of_record_takes_the_first_route":
+            routes["EVERY_CLOSURE_OF_RECORD_TAKES_ROUTE_A"],
+        "is_any_credited_kill_a_ratio_of_survival_times":
+            routes["THE_SURVIVAL_RATIO_CHECK"]["in_the_credited_kills"],
+        "a_ratio_of_times_in_a_divisor_is_not_the_same_defect":
+            routes["THE_SURVIVAL_RATIO_CHECK"]["THE_DISTINCTION_WORTH_CARRYING"],
         "the_sensitiser_is_exempt_from_the_coverage_cap_because":
             mult["WHY_THE_COVERAGE_THEOREM_DOES_NOT_APPLY_TO_IT"],
         "the_sensitiser_failure_region_is":
@@ -114,6 +175,23 @@ def _the_two_axes_missed_entirely() -> dict:
             amp["the_amplification_arithmetic"]["days_to_cover_the_burden_median"],
         "what_the_amplifying_agent_fails_on_instead_of_depth":
             amp["WHAT_IT_ACTUALLY_FAILS_ON"],
+        "the_starved_core_floor_holds_only_for":
+            [k for k in floor if "NARROWED" in k][0],
+        "logs_the_field_loses_at_the_measured_hypoxic_fraction":
+            floor["logs_lost_at_the_measured_fraction"]["median"],
+        "the_fourth_shape_that_breaks_the_coverage_cap":
+            spill["WHY_THE_COVERAGE_CAP_IS_THE_WRONG_MODEL_HERE"],
+        "what_the_outer_brain_gets_from_the_crossfire_axis":
+            spill["BRAIN_TISSUE_GETS_NOTHING_FROM_THIS"],
+        "where_the_crossfire_axis_lands_instead": spill["WHERE_IT_LANDS_INSTEAD"],
+        "fold_selectivity_a_replicating_agent_needs":
+            vharm["fold_selectivity_required"],
+        "the_replicating_agents_harm_verdict": vharm["THE_READING"],
+        "the_amplification_arithmetic_is": [k for k in bounds if "NARROWED" in k][0],
+        "harm_per_log_killed_for_a_replicating_agent":
+            bounds["the_exchange_rate_between_depth_and_harm"]["THE_THEOREM"],
+        "what_the_budget_must_become_to_charge_a_replicating_agent":
+            vharm["WHAT_THE_BUDGET_MUST_BECOME"],
         "the_amplifying_agents_survivability_is":
             thm.the_budget_cannot_charge_an_agent_that_multiplies()["HOW_THE_SILENCE_FAILS"],
         "replicating_candidates_refused_and_the_ground_each_was_refused_on": {

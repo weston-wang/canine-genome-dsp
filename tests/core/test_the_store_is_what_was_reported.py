@@ -948,3 +948,258 @@ def test_the_hypoxic_fraction_is_recorded_as_geometry_with_no_measured_value():
         "the rule is what separates three lines' three answers to the same agent, so it is the thing "
         "that transfers"
     )
+
+
+def test_the_starved_core_floor_is_narrowed_to_the_chronic_mechanism():
+    """A correction against this line's own claim, applied rather than noted: acute hypoxia has no
+    size threshold, so the geometric floor covers two of three measured patterns."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_geometry_is_a_floor_only_for_diffusion_limited_hypoxia(draws=20000)
+    narrowed = [k for k in r if "NARROWED" in k]
+    assert narrowed, "the floor must be recorded as narrowed where it is read"
+    assert "ACUTE HYPOXIA HAS NO SIZE THRESHOLD" in r[narrowed[0]]
+    assert len(r["the_three_measured_patterns"]) == 3
+    assert "10944611" in r["the_citation_that_was_missing"], (
+        "the diffusion distance must cite a subject and a measurement, not a textbook value"
+    )
+    assert "SPECIES AND TUMOUR TRANSFER" in r["the_citation_that_was_missing"], (
+        "and the transfer must be labelled, since the series is human head and neck"
+    )
+    assert r["logs_lost_at_the_measured_fraction"]["median"] > \
+        r["logs_lost_at_the_old_low_end_for_comparison"]["median"], (
+        "the measured fraction must cost MORE than the old prior's unsupported low end, or the "
+        "correction is not running against the programme"
+    )
+    assert "THE SURVIVAL COMES FROM" in r["WHY_THIS_CHAIN_SURVIVED_WHERE_ANOTHER_LINES_DID_NOT"]
+
+
+def test_the_crossfire_axis_breaks_the_cap_and_is_refused_on_access_for_the_brain():
+    """The fourth shape. It must be shown to break the cap AND to fail on the row it was sought for,
+    because an axis credited where it does not reach is the defect this line watches for."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_axis_whose_kill_spills_past_the_cell_it_reached(draws=20000)
+    arith = r["the_crossfire_arithmetic"]
+    lo, hi = arith["coverage_needed_to_irradiate_every_cell"]
+    assert hi < 0.05, "a few per cent coverage must suffice, or there is no crossfire argument"
+    assert arith["what_that_coverage_would_be_worth_under_the_cap_logs"] < 0.05, (
+        "and that same coverage must be worth almost nothing under the cap, which is what makes the "
+        "cap the wrong model rather than a loose one"
+    )
+    assert "DOES NOTHING FOR ACCESS" in r["BRAIN_TISSUE_GETS_NOTHING_FROM_THIS"]
+    assert "MARROW" in r["WHERE_IT_LANDS_INSTEAD"]
+    marrow = r["the_marrow_requirement"]
+    assert marrow["fold_short_median"] > 1.0, (
+        "the marrow row is not closed by this today, and the shortfall is the statement"
+    )
+
+
+def test_the_replicating_agents_harm_is_derived_rather_than_left_unassessed():
+    """'Not assessed' is a barred stopping point. The harm must be in the agent's own units, with a
+    prior, a sweep, and a verdict at both ends."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_replicating_agents_harm_derived_in_its_own_units(draws=20000)
+    assert "TROPISM REQUIREMENT, NOT A DOSE" in r["THE_REQUIREMENT_IN_CLOSED_FORM"]
+    folds = r["fold_selectivity_required"]
+    assert min(folds.values()) > 1000, (
+        "the requirement must be severe at every end of the prior, which is the finding"
+    )
+    assert 0.0 < r["share_of_the_joint_prior_that_meets_it"] < 1.0, (
+        "a sweep that meets the requirement everywhere or nowhere would not be a sweep"
+    )
+    bounds = r["what_the_canine_series_bound"]
+    assert bounds["zero_events_in_3_dogs"] > r["against_the_budget_of_one_serious_event_in_three"]
+    assert bounds["zero_events_in_10_dogs"] < r["against_the_budget_of_one_serious_event_in_three"], (
+        "the two series fall on opposite sides of the budget, and that is the verdict"
+    )
+    assert "DIFFERENT CANDIDATES" in r["THE_READING"]
+    assert "NAMED" in " ".join(k for k in r if "CORNER" in k)
+    assert "GIVE LESS" in r["WHAT_THE_BUDGET_MUST_BECOME"], (
+        "saying the budget cannot charge the class is only admissible with what it must become"
+    )
+
+
+def test_each_canine_observation_states_which_quantity_it_bounds_and_which_way():
+    """One heading was carrying two findings of opposite sign, and a duration recorded as persistence
+    would have credited the agent with the property the observation argues against."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.which_quantity_each_canine_observation_bounds_and_in_which_direction()
+    table = r["each_observation_and_what_it_bounds"]
+    for key, text in table.items():
+        assert "BOUNDS" in text or "NOT ADMISSIBLE" in text, (
+            f"{key} does not say which quantity it bounds and in which direction")
+    duration = [v for k, v in table.items() if "duration" in k][0]
+    assert "NOT ADMISSIBLE AS A PERSISTENCE FIGURE" in duration
+    both_ways = [v for k, v in table.items() if "shrinkage" in k][0]
+    assert "FROM BELOW" in both_ways and "FROM ABOVE" in both_ways, (
+        "the response observation bounds the kill from below AND the staying power from above; "
+        "bundling them under one heading is the defect this guard exists for"
+    )
+    narrowed = [k for k in r if "NARROWED" in k]
+    assert narrowed, "the amplification arithmetic carried no clearance term and must say so"
+    assert "NO CLEARANCE TERM" in r[narrowed[0]]
+    rate = r["the_exchange_rate_between_depth_and_harm"]
+    assert rate["fold_selectivity_needed_at_the_observed_depth"] < \
+        rate["fold_selectivity_needed_at_the_full_burden_for_one_per_cent_involvement"], (
+        "less replication means less harm too, so the requirement must scale with the depth achieved"
+    )
+    assert "HARM PER LOG KILLED IS A CONSTANT FIXED BY TROPISM ALONE" in rate["THE_THEOREM"]
+
+
+def test_the_vaccine_exclusion_is_reported_as_structural_and_not_as_a_verdict():
+    """The three exclusions are defects in this line's machinery. A later session must not read any of
+    them as evidence about a vaccine's merit."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.are_vaccines_being_ruled_out_by_the_conditions_rather_than_by_a_verdict()
+    assert "EVER SCORED AND FAILED" in r["IS_THERE_A_VACCINE_ON_EITHER_LIST"]
+    assert "REPRESENTATION DEFECT, NOT A FINDING ABOUT VACCINES" in (
+        r["THE_REPRESENTATION_DEFECT"]["THE_READING"])
+    assert "STRUCTURAL EXCLUSION, NOT A VERDICT" in (
+        r["THE_EVIDENCE_RULE_EXCLUDES_THE_WHOLE_READOUT_CLASS"])
+
+
+def test_the_penalty_falls_on_the_property_that_makes_a_vaccine_qualify():
+    """WHY the rate-times-duty form excludes it: the discount is proportional to how FEW days it is
+    given, which is the property the bar's second route rewards. A guard on the number alone would pass
+    if the form were repaired and the number happened to survive."""
+    from canine_dsp.core import escape_by_escape as ebe
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.are_vaccines_being_ruled_out_by_the_conditions_rather_than_by_a_verdict()
+    d = r["THE_REPRESENTATION_DEFECT"]
+    # The penalty IS the reciprocal of the duty, so it GROWS as the dosing days shrink.
+    assert abs(d["the_penalty_factor"] - ebe.WINDOW_DAYS / thm.VACCINE_DOSING_DAYS) < 0.05
+    assert d["logs_per_day_it_would_have_to_show_through_that_form"] > (
+        90.0 * d["logs_per_day_if_persistence_is_credited"])
+
+
+def test_the_duration_blind_budget_is_recorded_as_correcting_this_lines_own_claim():
+    """The same missing term that over-charges a vaccine over-charges the sensitiser, and this line
+    reported the sensitiser's short exposure as a saving. The correction must stay attached."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.are_vaccines_being_ruled_out_by_the_conditions_rather_than_by_a_verdict()
+    b = r["THE_BUDGET_IS_DURATION_BLIND_AND_THIS_ALSO_CORRECTS_MY_OWN_CLAIM"]
+    assert b["duration_term_in_axis_loads"] == "NONE"
+    assert "SAME MISSING TERM" in b["*** MY EARLIER CLAIM CORRECTED ***"]
+
+
+def test_the_vaccine_refusal_rests_on_a_negative_with_its_own_positive_control():
+    """A negative finding in this tumour counts only because the same experiment primed another tumour.
+    Assert the control, not the verdict: a later session quoting the refusal without it is quoting an
+    assay that may simply not work."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    primed = [a for a in thm.THE_DC_VACCINE_ARMS if a[1]]
+    failed = [a for a in thm.THE_DC_VACCINE_ARMS if not a[1]]
+    assert primed and failed, "the refusal needs both a failing arm and a primed arm"
+    assert any("HISTIOCYTIC" in name for name, ok, _ in thm.THE_DC_VACCINE_ARMS if not ok)
+    r = thm.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded()
+    assert "BOUNDS IT FROM ABOVE" in r["WHY_THIS_IS_A_VERDICT_AND_NOT_A_STRUCTURAL_EXCLUSION"]
+
+
+def test_the_three_arms_are_not_allowed_to_establish_the_lineage_mechanism():
+    """Two of three arms failed and both are haematopoietic, so the antigen-presenting story is not
+    established. This guard fails if a later session promotes the direction to a mechanism."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    failed = [name for name, ok, _ in thm.THE_DC_VACCINE_ARMS if not ok]
+    assert len(failed) == 2, "both haematopoietic arms failed; one failing arm would be a different claim"
+    r = thm.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded()
+    assert "NOT evidence" in r["*** THE NARROWING THAT CUTS AGAINST THE TIDIEST READING ***"]
+
+
+def test_the_forward_candidate_is_kept_for_skipping_the_step_that_failed():
+    """It stays on the list for a MECHANISTIC reason, not because canine data exist. A candidate kept
+    for having a dog behind it would be the defect this line has already been caught in."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    f = thm.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded()[
+        "THE_FORWARD_CANDIDATE_THAT_DOES_NOT_TAKE_THE_STEP_THAT_FAILED"]
+    assert "THE STEP THIS DESIGN DOES NOT TAKE" in f["mechanism"]
+    assert "NOTHING IS CREDITED" in f["what_each_observation_bounds_and_in_which_direction"]
+
+
+def test_the_small_residual_route_is_empty_by_a_closed_form_and_not_by_a_sweep():
+    """Route (c) is below one cell at every ratio swept, which is a theorem. Assert the closed form
+    bites, so a later session cannot reopen it by choosing a friendlier ratio."""
+    import math
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.which_of_the_bars_three_routes_each_closure_takes()
+    for ratio in (0.5, 0.7, 0.9):
+        assert math.log(0.95) / math.log(ratio) < 1.0
+    assert "BELOW ONE CELL AT EVERY RATIO SWEPT" in (
+        r["ROUTE_C_IS_PROVABLY_EMPTY_AND_THAT_IS_A_THEOREM"]["THE_READING"])
+
+
+def test_the_persistence_route_is_expressed_and_a_vaccine_never_reached_its_door():
+    """The worse reading of the two: the machinery exists, so the exclusion is the catalogue being the
+    only entrance. A guard asserting 'the route cannot be expressed' would have encoded my first,
+    wrong answer."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.which_of_the_bars_three_routes_each_closure_takes()
+    assert r["ALL_THREE_ROUTES_ARE_COMPUTED_HERE"] is True
+    b = r["ROUTE_B_EXISTS_AND_THE_ONLY_DOOR_INTO_IT_IS_THE_CATALOGUE"]
+    assert b["meets_it"] is False
+    assert "sitting there unused" in b["*** THE VACCINE ANSWER SHARPENED ***"]
+    # The two routes must not be quoted against each other.
+    two = r["THE_TWO_ROUTES_CARRY_DIFFERENT_REQUIREMENTS"]
+    assert "INDEFINITELY" in two["persisting after dosing"]
+
+
+def test_no_credited_kill_is_a_ratio_of_survival_times_and_the_divisors_carry_their_direction():
+    """The relayed defect caps an agent below growth BY CONSTRUCTION. It does not reproduce in this
+    line's rates; it does occur twice in divisors, and each of those must keep its direction."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    c = thm.which_of_the_bars_three_routes_each_closure_takes()["THE_SURVIVAL_RATIO_CHECK"]
+    assert c["in_the_credited_kills"].startswith("CLEAN")
+    d = c["in_the_divisors_twice_both_already_found"]
+    assert "UNFAVOURABLE DIRECTION" in d["the per-site growth bars"]
+    assert "from ABOVE" in d["the radiosensitivity ceiling"]
+    assert "BY CONSTRUCTION" in c["THE_DISTINCTION_WORTH_CARRYING"]
+
+
+def test_the_division_gated_flag_is_checked_as_a_divisor_and_not_as_a_label():
+    """The flag multiplies a gated agent's persister kill by its duty, so a stale flag is a silent
+    discount. Assert the mechanism, so a later session cannot demote this to a naming question."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import dormancy
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided()
+    m = dormancy.DormancyModel()
+    for a in cat.agents_in(cat.LOCAL):
+        expected = a.effective_kill * (a.duty if a.division_gated else 1.0)
+        assert abs(m.kill_from(a) - expected) < 1e-12
+    assert r["counts"]["gated"] + r["counts"]["not_gated"] == r["counts"]["total"]
+
+
+def test_the_stale_radiation_flag_is_recorded_without_claiming_a_verdict_moved():
+    """Two layers of this line disagree about radiation. The record must keep BOTH halves: that the
+    catalogue flag is wrong, and that no reported verdict rests on it."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    d = thm.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided()[
+        "*** DEFECT ONE, A CONTRADICTION BETWEEN TWO LAYERS OF THIS LINE ***"]
+    assert "DOUBLE-STRAND BREAKAGE" in d["the_theorem_layer_says"]
+    assert d["what_the_stale_flag_costs"] > 10.0
+    assert d["DOES_A_REPORTED_VERDICT_MOVE"].startswith("NO")
+
+
+def test_a_gated_flag_that_nobody_ever_set_is_reported_as_undecided_not_as_conservative():
+    """The provenance finding: the flag defaults true, so most were never a judgement. This guard
+    fails if a later session re-describes an inherited default as a conservative choice."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    p = thm.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided()[
+        "*** THE SHARPEST FINDING, AND IT IS ABOUT PROVENANCE ***"]
+    assert len(p["flagged_true_that_simply_inherited_it"]) > len(p["flagged_true_that_say_why"])
+    assert "A DEFAULT IS NOT A JUDGEMENT" in p["THE_RULE"]

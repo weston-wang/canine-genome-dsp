@@ -9469,3 +9469,185 @@ failing keeps failing. The guard at risk is the one that rigs a **limit** rather
 line that is the lens planning constraint: it asserts the verdict flips in both directions, True against
 False with the charge moving from zero to positive. A guard now fails if a new rig appears without being
 checked for direction.
+
+## 2027-01-01 — A FOURTH SHAPE, THE VIRUS HARM DERIVED, AND THE STARVED-CORE FLOOR NARROWED
+
+### The starved-core floor was resting on a textbook value, and the measurement narrows it
+
+Asked whether the 100–200 µm holding up the whole geometry chain carried a citation naming a subject and a
+measurement, it did not. **It does now, and the measurement does not support the floor as stated.** According
+to PubMed, 21 patients were given pimonidazole with their vessels and hypoxia stained together and read by
+image analysis ([DOI](https://doi.org/10.1054/bjoc.2000.1325), PMID 10944611). Three patterns were found, not
+one: viable hypoxia beyond 200 µm; a band at 50–200 µm; and **hypoxia already within 50 µm of a vessel**,
+which the authors read as **acute** — transient perfusion failure rather than diffusion distance.
+
+**Acute hypoxia has no size threshold at all.** A cell beside a vessel that stops flowing is starved whatever
+the size of the deposit around it. So the geometric floor holds for the diffusion-limited mechanism only, and
+"a microscopic margin residual has no starved compartment" is **narrowed to the two chronic patterns**. The
+same paper also measures the fraction itself at **0.02 to 0.29** — human head and neck, so a species and
+tumour transfer, labelled — which means **this line's prior was generous at its low end**: it ran from 10⁻⁴,
+two hundred times below anything measured. Re-read at the measured range the field loses a median of **3.75
+logs** against **0.72** at the old low end.
+
+What keeps the row standing is **not the geometry, it is the provenance**: the carried radiosensitivity was
+derived in vivo from a tumour whose own fraction was in this same measured range, so the loss is already
+inside it. The row's exposure is a **difference of two unmeasured fractions** rather than a level. And said
+plainly because it separates this line from another: this chain survived where the spleen line's did not
+**because both parameters were swept** — distance and packing. That survival comes from the sweep, not from
+the tumour.
+
+### The fourth shape: a kill that spills past the cell it reached
+
+The coverage theorem assumes **a cell the agent did not reach is not killed**. A short-range emitter breaks
+that outright: an alpha particle deposits its energy over **50–80 µm, a few cell diameters**
+([DOI](https://doi.org/10.1118/1.4921997)), so a labelled cell kills its unlabelled neighbours.
+
+| | |
+|---|---|
+| mean cell spacing at 10⁸–10⁹/cm³ | 10–21 µm |
+| cells inside one lethal sphere | **52 to 2,144** |
+| coverage needed to irradiate every cell | **0.05% to 1.9%** |
+| what that coverage is worth under the cap | **0.008 logs** |
+
+**The cap is not loosened, it is the wrong model for this class.** And it exists in dogs with the dose
+*measured* rather than modelled: nine healthy dogs given astatine-211 anti-CD45 antibody as the only
+conditioning, lymph node sections read by single-particle autoradiography at **9 ± 4 Gy** in high-rate regions
+and 1.2 ± 0.8 Gy in low-rate ([DOI](https://doi.org/10.1038/s41598-022-22664-5), PMID 36289434;
+[DOI](https://doi.org/10.4161/chim.20726)). CD45 is pan-haematopoietic and this tumour is of macrophage
+lineage, so **the antigen is a lineage property**, not a target that can be lost.
+
+**The outer brain gets nothing from it**, stated first because that is the row the search was for: crossfire
+fixes coverage and does nothing for access, and antibody access to the parenchyma here is 0.001. **Where it
+lands is the marrow** — a second closer for the one genuinely open place on this line, whose only closer was a
+directed cell product, failing for an unrelated reason (a radiation dose rather than an effector ratio). Not
+closed today: 6.787 logs needs **15.6 to 52.1 Gy** at the class kill coefficient against 5–13 Gy measured, a
+median **2.9-fold** short. The activity is a choice and not a ceiling, but raising it raises the same marrow
+injury the conditioning was dosed to cause.
+
+### The replicating agent's harm, derived rather than left unassessed
+
+"Not assessed" is a barred stopping point here, and saying the budget cannot charge this class is a statement
+about **the budget's form**. In the agent's own units: covering the burden takes 6.787 logs of replication, so
+normal brain receives *s* × 6.787 where *s* is the normal-to-tumour replication ratio, and staying under a
+tolerated involvement *t* requires **selectivity above 6.787 / −log10(1−t) fold** — **1,555-fold at 1% and
+156,000-fold at 0.01%**. It is a **tropism requirement, not a dose**. Kill and harm share one governing
+quantity, the net replication rate, so only tropism separates them: no amount, no fractionation and no carrier
+moves this row.
+
+The two canine series fall on **opposite sides of the budget** — zero events in ten dogs bounds the rate at
+0.259, inside the one-in-three budget; zero in three bounds it at 0.632, outside. And the three-dog series is
+the candidate with no vaccine liability and the route this line already has, so **the safety evidence and the
+delivery evidence point at different candidates.** The unfavourable corner is named: selectivity under about
+1,555-fold at the low end of the tolerated prior is closed by nothing, because a carrier, a smaller dose and a
+different route all act on the amount and none on the tropism. **What the budget must become:** an organ load
+computed from selectivity and window rather than a dose fraction, with de-rating replaced by a tropism
+parameter — a budget whose only lever is "give less" cannot score an agent that makes more of itself.
+
+**And every canine observation is now labelled with the quantity it bounds and the direction.** Shrinkage of
+76% and 86% with no durable clearance bounds the kill from **below** (0.62 and 0.85 logs, done in a living
+dog) and the staying power from **above**. Virus recovered from 3 of 9 tumours with particle counts tracking
+antibody bounds replication from above and names the mechanism doing it. **Any reported duration of response
+is not admissible as a persistence figure** — a response that fades bounds staying power from above, and
+recorded as persistence it would credit the agent with the property the observation argues against.
+
+That forced a correction to this line's own arithmetic: **the amplification model carried no clearance term at
+all**, so its 6.787 logs in 5.3 days is an upper bound under unchecked replication, and the measured depth
+with clearance acting is **eight times smaller in logs**. The gap between them is the clearance. And the
+symmetry that follows is the real result: the selectivity requirement is **proportional to the logs actually
+achieved**, so **harm per log killed is a constant fixed by tropism alone**. You cannot buy depth without
+buying harm in exact proportion, and no schedule changes the exchange rate. **The agent's whole merit is its
+tropism** — which is why the Zika report of sparing normal neurons is the only observation in this class that
+speaks to the quantity that decides it.
+
+## ARE VACCINES BEING WEIGHED PROPERLY (2027-01-01)
+
+Wes asked whether the conditions set on this line rule vaccines out. **They do, in three places, and
+only one of the three is a verdict.** Computed in
+`the_verdicts_as_theorems.are_vaccines_being_ruled_out_by_the_conditions_rather_than_by_a_verdict`,
+`.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded`,
+`.which_of_the_bars_three_routes_each_closure_takes` and
+`.the_division_gated_flags_censused_for_consistency_and_for_whether_anyone_decided`, all read by
+`current_position.live_claims`.
+
+**There is no vaccine on either list.** Not in the in-hand catalogue, not among the ten forward
+candidates. None was ever scored and failed; one was never enumerated.
+
+**The catalogue cannot represent a vaccine.** Every agent is stored as a rate times a duty over the
+278-day window. A vaccine is given on about three days, duty 0.0108, so its credited contribution is
+discounted **92.7-fold** — and the discount falls on exactly the property that makes it qualify, which
+is that the killing continues when the dosing stops. Through that form it would have to show 2.26 logs
+a day; credited as a persisting mechanism, 0.0244. The structure turns the bar's second closure route
+into a ninety-two-fold penalty. A representation defect, not a finding about vaccines.
+
+**The toxicity budget is duration-blind, and that corrects this line's own claim.** `budget_fraction`
+is a share of an organ's tolerable burden at full dose and `axis_loads` has no duration term anywhere,
+so a three-day agent is charged as a 278-day one. This line reported that the radiosensitiser's harm is
+small because it is given only on the twelve radiation days. **True of the biology and false of the
+model as coded** — the budget charges it in full, a 23.2-fold over-charge. Both are the same missing
+term.
+
+**The evidence rule excludes the whole vaccine readout class.** A kill is credited here only from a
+cells-lost measurement; a response share and a survival time are refused. Vaccine trials publish
+exactly those. So the rule rejects the evidence class before any vaccine is scored, while the bar's
+second route admits precisely such an agent. The two rules conflict and the evidence rule has been
+winning silently.
+
+### The axis has a real verdict of its own, measured in this tumour
+
+PubMed 17917377, DOI 10.1292/jvms.69.925 (Nippon Veterinary and Life Science University, Tokyo; found
+by searching the Japanese veterinary literature, which has now paid on this line four times).
+Autologous dendritic cells pulsed with lysate of the canine histiocytic sarcoma line CHS-5, given to
+dogs: **delayed-type hypersensitivity undetectable and neither CD8 nor CD4 T cells at the challenge
+site.** The squamous carcinoma arm of the same experiment primed, with both subsets present — **so the
+negative carries its own positive control.**
+
+**Why this is a verdict and not a structural exclusion: a failure to prime is the one vaccine readout
+the cells-lost rule cannot block.** A response share and a survival time are refused because each
+bounds the kill from below. An absent response bounds it from above — if the first step did not happen,
+nothing downstream can, whatever the potency. The rule is asymmetric: it blocks a vaccine's credit and
+cannot block a vaccine's refusal.
+
+**The honest narrowing.** Two of three arms failed and both are haematopoietic — the B-cell leukaemia
+failed too — and the one that primed is epithelial. So this is not evidence that the
+antigen-presenting lineage is the cause; it is equally consistent with a property shared by
+blood-lineage tumours. Three arms support a direction, not a mechanism.
+
+**Forward, repairing the gap:** RNA lipid-particle aggregates (PubMed 38697107, DOI
+10.1016/j.cell.2024.04.003; PubMed 30259750, DOI 10.1021/acs.nanolett.8b02179) work by RIG-I
+activation in stromal cells rather than by a dendritic cell presenting a tumour lysate — **the step
+that failed in CHS-5 is the step this design does not take** — and a single infusion turned the tumour
+microenvironment hot within days in client-owned dogs with terminal gliomas. Nothing is credited:
+"improved survivorship" bounds persistence from above and "hot within days" bounds onset.
+
+### Which of the bar's three routes this line can express
+
+**All three are computed here**, which was not what I expected. Route (c), a residual too small to
+regrow, is **provably empty**: survivors allowed for a 95% chance of no regrowth is
+log(0.95)/log(death/birth) = 0.07, 0.14 and 0.49 cells at ratios of 0.5, 0.7 and 0.9 — below one cell
+at every ratio swept, so it is the same number as reaching zero. Route (b), a kill that persists after
+dosing, **exists, is general, and returns false**: the only agent behind its door is the checkpoint
+antibody at 0.02 logs a day against the 0.055 the brain's growth bar demands. **A vaccine would have
+been scored by exactly this function** — so the exclusion is narrower and worse than "the route cannot
+be expressed": the route is expressed, the only door into it is the catalogue, and the machinery has
+been sitting there unused. The two routes carry different requirements (0.0244 a day inside the window
+against 0.055 a day indefinitely after it) and quoting one against the other is the error to avoid.
+**Every closure of record takes route (a).**
+
+### The division-gated census, and a contradiction between two layers
+
+The flag is a divisor, not a label: `dormancy.kill_from` multiplies a gated agent's kill by its duty.
+Seven of fifteen agents are gated. **The catalogue still flags radiation as division-gated** while this
+line's theorem layer has established the opposite — the linear-quadratic kill is double-strand breakage
+and does not wait for mitosis — costing it a **17.4-fold discount**, the largest on the line, against
+the agent carrying five sites. No reported verdict moves, because the field rows are computed by
+`radiation_depth` and never through `dormancy`; the defect is that an agent priced through the other
+layer gets the wrong radiation. **Two agents of one mechanism carry opposite flags**: the CSF1R
+inhibitor is gated and parthenolide is not, on the same argument, the catalogue's own CSF1R note saying
+it removes a survival input. And the sharpest part is provenance — **the flag defaults to true, and of
+the seven flagged true only one says anything at all, which is the one that is wrong.** A default is
+not a judgement, and a default that always falls the same way is not neutral. Calling it conservative
+is wrong for one class of agent: for a cytotoxic it shaves strength, but for an agent whose purpose is
+to keep killing after treatment stops it deletes the agent from the only rooms where that purpose
+counts.
+
+Languages searched: English and Japanese; Chinese and Korean returned nothing on this axis.
