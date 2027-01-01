@@ -6155,3 +6155,48 @@ range top is a CLASS ASSUMPTION, not a measurement), and timing radiation to a w
 is a property of the schedule rather than of the construct.
 
 KEPT VISIBLE: "a PARP inhibitor alone is PROVED open" was wrong as stated and is withdrawn (P11).
+
+## The two survivors scored: the sensitiser direction closes by proof (2027-01-01)
+
+P16. TIMING THE BEAM TO A WASHOUT WINDOW. Enhancement saturates, so the dose-modifying factor is
+1 + f(S - 1) with f the share of the measured effect reached at the concentration present.
+THEOREM: R_eff(t) = [1 + f_t(S-1)] / [1 + f_b(S-1)] < S for every time, every pair of washout rates
+and every depot, because f_t <= 1 bounds the numerator by S and f_b >= 0 bounds the denominator by 1.
+Timing can never buy more than the mechanism's own full-effect factor. Over the timing sweep the
+largest achievable ratio is 1.04 at the median and 1.12 at the 95th centile, and NO part of the prior
+reaches the 1.27 impossibility floor. It costs nothing in harm or agents, which is why it was worth
+bounding rather than assuming.
+
+P17. THE PARP MECHANISM'S OWN RATIO, BOUNDED. Its selectivity is not density (PARP1 is constitutive
+in normal brain and present in 46 of 47 angiosarcoma samples, PMID 34085099) but REPLICATION: the
+lesion left behind becomes a double-strand break at a fork, and a neuron does not replicate. So
+R_mech = [1 + (S-1)(dep x cyc + (1-dep))] / [1 + (S-1)(1-dep)], bounded by 1 + 0.4(S-1) because the
+occult deposit's cycling share is at most 0.40. Over the whole sweep: median 1.02, 95th centile 1.08,
+MAXIMUM 1.15 — below 1.27 everywhere. The replication dependence that makes the agent selective at
+all is bought back by the deposit's own low cycling share.
+The measured pair, kept with its state: 3.0 micromol/L in brain TUMOUR against 0.71 in normal mouse
+brain, a ratio of 4.2, quoted second-hand in Buck 2021 (PMID 33996894, DOI
+10.3389/fmolb.2021.633344; primaries Donawho 2007 and Gupta 2016 not read). It was measured in an
+orthotopic xenograft of 5 x 10^5 cells, i.e. a DISRUPTED lesion, so by P12 it is the enhancing case
+and belongs to a different stratum.
+
+SUPERSEDED BY P17: P8's "largest admissible R" for a stack (1.96 for two sensitisers, 2.35 for three)
+read a product of ENHANCEMENT factors as a RATIO. The claim that a stack crosses the threshold is
+WITHDRAWN; the test that asserted it is re-pointed at the reason, as with the PARP withdrawal.
+
+CONSEQUENCE: for a p53-intact occult (non-enhancing) brain deposit the SENSITISER DIRECTION IS CLOSED
+BY PROOF over the stated class ranges — mechanism cap (P8), delivery cap (P12), retention cap (P15),
+timing cap (P16), replication cap (P17). What would overturn it is a measured enhancement above 1.53
+for a p53-intact clone of this tumour, or a cycling share above 0.40 in an occult deposit. Neither
+exists on this record, and both are measurements of this tumour.
+
+## The body row, stated as its own verdict
+
+INEQUALITY: closed <=> g >= g*(A), equivalently A >= A*(g).
+SLOW STRATUM: CLOSED for every dog of the stratum at a course from 91 weeks, route 1 (cells at zero
+by the last dose), inside the whole-course harm cap across 71% of the window's prior.
+This is a separate verdict from the brain row and is not described by it.
+ON THE FACE OF THE BRAIN ROW: A KILL AT GROWTH CLOSES NOTHING HOWEVER LONG IT RUNS. Every immune kill
+here is scaled to growth, so below the reach at which the brain kill exceeds growth (1/m = 0.725) no
+course length closes the row. This generalises to every row on every line whose agent is scaled to
+growth.

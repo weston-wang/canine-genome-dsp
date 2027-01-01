@@ -143,7 +143,10 @@ def test_the_corner_is_read_from_the_store_and_the_negative_result_is_kept(line)
     # WITHDRAWN 2027-01-01 the same session: this line asserted parp_alone_proved_open is True,
     # which was the claim the delivery decomposition corrected. A test pinned to a conclusion
     # defends that conclusion, so it is re-pointed at the reason instead of the verdict.
-    assert c["stack_crosses_the_threshold"]
+    # WITHDRAWN 2027-01-01, later the same session: stack_crosses_the_threshold read a product of
+    # ENHANCEMENT factors as a RATIO (hsa_proofs.SUPERSEDED_BY_P17). Re-pointed at the reason.
+    assert c["stack_crosses_the_threshold"] is False
+    assert c["sensitiser_direction_closed_by_proof"] is True
     assert c["activator_reach_needed_72_weeks_phi_1"]["slow"] > 1.0      # WHY no delivery closes it there
     assert c["activator_reach_needed_72_weeks_phi_1"]["fast"] < 1.0      # and why delivery is the lever here
     assert c["sensitised_course_is_not_an_upgrade_on_the_joint_prior"] is True
@@ -201,3 +204,28 @@ def test_the_retention_ceiling_is_a_bound_and_it_bites(line):
     # and what survives must stay named, so the direction is not recorded as closed outright
     assert "washout" in p15["consequence"] and "CLASS ASSUMPTION" in p15["consequence"]
     assert p15["kept_visible"].startswith("the withdrawal stands")
+
+
+def test_neither_timing_nor_the_parp_mechanism_can_reach_the_impossibility_floor(line):
+    from canine_dsp import hsa_proofs as P
+    c = line["verdict"]["corner"]
+    assert c["timing_can_never_exceed_the_mechanism_factor"]
+    assert c["washout_window_largest_ratio_p95"] < 1.27
+    assert c["parp_mechanism_ratio_max_in_the_sweep"] < 1.27      # the WHOLE sweep, not its centre
+    assert c["sensitiser_direction_closed_by_proof"] is True
+    # the measured 4.2 ratio must stay attached to the state it was measured in
+    a = P.PARP_RATIO_ANCHOR
+    assert "ORTHOTOPIC XENOGRAFT" in a["which_state_it_was_measured_in"]
+    assert "SECOND-HAND" in a["measured_pair"]
+    # and what would overturn the bound must be named
+    assert "cycling share" in P.p17_parp_ratio_bound()["what_would_overturn_it"]
+
+
+def test_the_body_row_is_stated_as_its_own_verdict(line):
+    b = line["verdict"]["body_row_stated_on_its_own"]
+    assert b["verdict"].startswith("CLOSED") and "route 1" in b["verdict"]
+    assert 36 < b["slow_stratum_closes_from_weeks"] < 150
+    assert b["inside_the_harm_cap_in_this_share_of_the_window_prior"] > 0.5
+    # and the brain row carries the reason a longer course cannot rescue it
+    assert "A KILL AT GROWTH CLOSES NOTHING" in line["verdict"]["in_hand"][
+        "brain_why_a_longer_course_cannot_rescue_it"]

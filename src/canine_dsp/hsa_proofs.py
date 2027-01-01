@@ -838,3 +838,144 @@ def p15_retention_ceiling() -> dict:
 def two_parameter_and_ceiling() -> dict:
     return {"P14 course length and reach": p14_course_length_and_reach(),
             "P15 retention ceiling": p15_retention_ceiling()}
+
+
+# =============================================================================================
+# P16. TIMING THE BEAM TO A WASHOUT WINDOW, AND WHY IT CANNOT EXCEED THE MECHANISM ITSELF
+# =============================================================================================
+def p16_washout_window(n_mc: int = 200_000, seed: int = 89) -> dict:
+    """The cheapest survivor: no new agent, no new harm, only the hour the beam is given."""
+    r = np.random.default_rng(seed)
+    S = r.uniform(1.0, 1.4, n_mc)                 # PARP class range, CLASS ASSUMPTION
+    ratio = np.exp(r.uniform(0.0, np.log(8.0), n_mc))   # tumour / brain free concentration at t
+    K = 1.0                                        # the concentration the mechanism figure was read at
+    best = np.zeros(n_mc)
+    for c_b in (2.0, 1.0, 0.5, 0.25, 0.1, 0.03):   # brain free concentration, in units of K
+        c_t = c_b * ratio
+        f_t, f_b = c_t / (c_t + K), c_b / (c_b + K)
+        best = np.maximum(best, (1 + f_t * (S - 1)) / (1 + f_b * (S - 1)))
+    floor = math.sqrt(OCCULT_LOGS / p1_radiation_ceiling()["supremum_logs"])
+    need5 = max(differential_needed(g, 5) for g in STRATUM_GROWTH.values())
+    need1 = max(differential_needed(g, 1) for g in STRATUM_GROWTH.values())
+    return {
+        "premises": {
+            "1": "enhancement rises with concentration and SATURATES: the dose-modifying factor is "
+                 "1 + f (S - 1) with f in [0, 1] the share of the measured effect reached at the "
+                 "concentration present, and S the factor at full effect.",
+            "2": "after dosing, free drug in both compartments decays from the same peak, the "
+                 "tumour cell more slowly if it holds a depot (P15 case b).",
+            "3": "the beam can be given at any time t after the dose, every fraction.",
+        },
+        "theorem": "R_eff(t) = [1 + f_t(t)(S - 1)] / [1 + f_b(t)(S - 1)] < S for every t, every "
+                   "pair of washout rates and every depot. So TIMING CAN NEVER BUY MORE THAN THE "
+                   "MECHANISM'S OWN FULL-EFFECT FACTOR.",
+        "proof": "f_t <= 1 gives the numerator <= S; f_b >= 0 gives the denominator >= 1. Both "
+                 "bounds are independent of the decay rates. Equality needs full effect in the "
+                 "tumour and none in the brain at the same instant, which the common peak and "
+                 "finite decay forbid: as t grows f_t falls to 0 as well and R_eff returns to 1.",
+        "so_the_window_has_a_maximum_and_it_is_interior": {
+            "largest_R_eff_over_the_timing_sweep_median": round(float(np.median(best)), 3),
+            "p95": round(float(np.quantile(best, 0.95)), 3),
+            "share_of_the_prior_above_the_impossibility_floor_%.2f" % floor:
+                round(float((best > floor).mean()), 3),
+            "share_above_R*_one_fraction_%.3f" % need1: round(float((best >= need1).mean()), 3),
+            "share_above_R*_five_fractions_%.3f" % need5: round(float((best >= need5).mean()), 3),
+        },
+        "consequence": "the washout window is NOT a new lever: it is bounded by the same S that "
+                       "P8 already tests. For the PARP class range (top 1.4, a CLASS ASSUMPTION) "
+                       "it cannot reach R* in five fractions at all, and reaches R* in one "
+                       "fraction only in the part of the prior shown. COMBINED WITH P15 THIS "
+                       "CLOSES RETENTION AND TIMING BOTH: neither form of selectivity can exceed "
+                       "the mechanism's own factor, so the row turns on S alone.",
+        "what_it_costs": "nothing in harm or agents; it is an hour in the schedule. That is why it "
+                         "was worth bounding rather than assuming.",
+    }
+
+
+# =============================================================================================
+# P17. THE PARP MECHANISM'S OWN RATIO, BOUNDED RATHER THAN ASSUMED
+# =============================================================================================
+PARP_RATIO_ANCHOR = {
+    "measured_pair": "peak 3.0 micromol/L in brain TUMOUR against 0.71 in normal mouse brain on "
+                     "the same schedule, a ratio of 4.2 (quoted in Buck 2021, PMID 33996894, DOI "
+                     "10.3389/fmolb.2021.633344, read in full; the primary reports are Donawho "
+                     "2007 and Gupta 2016 and were NOT read, so this is SECOND-HAND).",
+    "which_state_it_was_measured_in": "an ORTHOTOPIC XENOGRAFT of 5 x 10^5 implanted cells, i.e. a "
+                                      "macroscopic lesion with disrupted vasculature. By P12 that "
+                                      "is the ENHANCING case, and the figure is a ceiling for THAT "
+                                      "lesion, not for a non-enhancing deposit.",
+    "transfer_written_out__rule_15": "mouse to dog, xenograft to spontaneous, small molecule to the "
+                                     "same class. It transfers as an EXPOSURE ratio and as a "
+                                     "CEILING; no kill figure travels with it.",
+    "target_density": "PARP1 present in 46 of 47 angiosarcoma samples and SLFN11 in 80% (the line's "
+                      "own record, PMID 34085099); PARP1 is constitutive in normal brain. So the "
+                      "DENSITY ratio is near 1 and contributes nothing.",
+    "dependence": "the dependence is on replication: the lesion PARP inhibition leaves behind is "
+                  "converted to a double-strand break at a replication fork. A neuron does not "
+                  "replicate. So the ratio comes from CYCLING FRACTION, not from density.",
+}
+
+
+def p17_parp_ratio_bound(n_mc: int = 200_000, seed: int = 97) -> dict:
+    r = np.random.default_rng(seed)
+    cyc = r.uniform(0.05, 0.40, n_mc)             # share of deposit cells in cycle over the course
+    dep = r.uniform(0.3, 1.0, n_mc)               # share of the enhancement that needs replication
+    S_full = r.uniform(1.0, 1.4, n_mc)            # class range at full effect, CLASS ASSUMPTION
+    # brain keeps only the replication-independent part; the tumour gets all of it, in its
+    # cycling share
+    S_t = 1 + (S_full - 1) * (dep * cyc + (1 - dep))
+    S_b = 1 + (S_full - 1) * (1 - dep)
+    Rm = S_t / S_b
+    floor = math.sqrt(OCCULT_LOGS / p1_radiation_ceiling()["supremum_logs"])
+    need = {s: differential_needed(g, 5) for s, g in STRATUM_GROWTH.items()}
+    return {
+        "anchor": PARP_RATIO_ANCHOR,
+        "premises": {
+            "1": "the enhancement has a replication-dependent share (dep) and a rest; only the "
+                 "first can be selective, because a neuron does not replicate.",
+            "2": "the share of deposit cells in cycle over the course is 0.05 to 0.40. CLASS "
+                 "ASSUMPTION, from this tumour's proliferation index on the line's record.",
+            "3": "S at full effect is 1.0 to 1.4. CLASS ASSUMPTION, and the thing being bounded.",
+        },
+        "the_bound": "R_mech = [1 + (S - 1)(dep x cyc + (1 - dep))] / [1 + (S - 1)(1 - dep)] "
+                     "<= S, with equality only at dep = 1 and cyc = 1, i.e. every cell cycling. "
+                     "Because cyc <= 0.40, R_mech <= 1 + 0.4 (S - 1) / 1 <= %.3f at the top of the "
+                     "class range." % (1 + 0.4 * 0.4),
+        "computed": {"median": round(float(np.median(Rm)), 3),
+                     "p95": round(float(np.quantile(Rm, 0.95)), 3),
+                     "max_in_the_sweep": round(float(Rm.max()), 3),
+                     "share_above_the_impossibility_floor": round(float((Rm > floor).mean()), 3),
+                     "share_above_R*_five_fractions": round(float(
+                         (Rm >= max(need.values())).mean()), 4)},
+        "verdict": "BELOW the impossibility floor of %.2f over the whole sweep: the replication "
+                   "dependence that makes a PARP inhibitor selective at all is bought back by the "
+                   "deposit's own low cycling share. So the row is CLOSED TO SENSITISERS for a "
+                   "p53-intact occult deposit, by proof over the class range, not by absence of "
+                   "data. The 4.2 measured ratio belongs to a DISRUPTED lesion and says what the "
+                   "same agent would do for a deposit big enough to enhance -- a different "
+                   "stratum, and one radiation already closes less easily because it is larger."
+                   % floor,
+        "what_would_overturn_it": "a measured S above %.2f for a p53-intact clone of this tumour, "
+                                  "or a cycling share above 0.4 in an occult deposit. Both are "
+                                  "measurements of this tumour, and neither exists on this record."
+                                  % max(need.values()),
+    }
+
+
+SUPERSEDED_BY_P17 = {
+    "what": "P8's 'largest admissible R' for a STACK of sensitisers: 1.96 for PARP plus the "
+            "demethylase inhibitor, 2.35 with the repair kinase.",
+    "why_it_is_wrong": "those are products of ENHANCEMENT factors (S), and they were read as "
+                       "RATIOS (R). A ratio needs the brain side: P17 shows that for the one "
+                       "mechanism on this row with a stated selectivity basis, the selective part "
+                       "is bought back by the deposit's cycling share, giving R <= 1.16 rather "
+                       "than 1.4. Multiplying unstated selectivities compounds the same error.",
+    "so": "the claim that a stack CROSSES the threshold is WITHDRAWN. The stack still raises S, and "
+          "S is not what the row turns on.",
+    "the_test_that_asserted_it": "tests/test_hsa_verdict.py asserted stack_crosses_the_threshold; "
+                                 "re-pointed at the reason, as with the PARP withdrawal.",
+}
+
+
+def survivors() -> dict:
+    return {"P16 washout window": p16_washout_window(), "P17 PARP ratio": p17_parp_ratio_bound()}

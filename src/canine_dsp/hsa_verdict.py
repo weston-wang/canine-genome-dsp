@@ -87,6 +87,10 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
             "body_sites": {s: body_verdict(body["spleen out"][s]) for s in STRATA},
             "band_share_cleared_at_the_recorded_course": body["spleen out"]["band"],
             "brain": "OPEN above the deposit size below; reachable, not deep enough",
+            "brain_why_a_longer_course_cannot_rescue_it":
+                "A KILL AT GROWTH CLOSES NOTHING HOWEVER LONG IT RUNS. Every immune kill here is "
+                "scaled to growth, so below the reach at which the brain kill exceeds growth, no "
+                "course length closes the row (P4, P14).",
             "brain_largest_deposit_closed_cells": cells,
         },
         "operations": {
@@ -135,6 +139,15 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "inequality_vs_simulation_worst_disagreement": max(
             max(v.values()) for v in p6["the_inequality_against_the_simulation"].values()),
     }
+    out["body_row_stated_on_its_own"] = {
+        "inequality": "closed  <=>  g >= g*(A), and for a given growth rate  <=>  A >= A*(g)",
+        "slow_stratum_closes_from_weeks": float(p6["weeks_needed"][f"g = {P.STRATUM_GROWTH['slow']}"]),
+        "inside_the_harm_cap_in_this_share_of_the_window_prior":
+            P.p14_course_length_and_reach()["share_of_the_joint_prior"]["body_closes"],
+        "verdict": "CLOSED for every dog of the slow stratum at a course from that length, route 1 "
+                   "(cells at zero by the last dose). This is a separate verdict from the brain "
+                   "row and is not described by it.",
+    }
     p7, p8, p9, p10 = (P.p7_deposit_size_is_a_prior_not_a_reading(), P.p8_the_differential(),
                        P.p9_activator_reach(), P.p10_unreadable_is_an_induced_state())
     out["corner"] = {
@@ -150,6 +163,17 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "unreadable_at_the_operation_bound": p10["bound"]["N0 = 10^6 (the scan limit), x = 173"],
         "sensitised_course_is_not_an_upgrade_on_the_joint_prior": P.KEPT_AGAINST_A_FORWARD_OPTION["do_not_drop"],
     }
+    p16, p17 = P.p16_washout_window(), P.p17_parp_ratio_bound()
+    out["corner"]["timing_can_never_exceed_the_mechanism_factor"] = (
+        "TIMING CAN NEVER BUY MORE" in p16["theorem"])
+    out["corner"]["washout_window_largest_ratio_p95"] = p16[
+        "so_the_window_has_a_maximum_and_it_is_interior"]["p95"]
+    out["corner"]["parp_mechanism_ratio_p95"] = p17["computed"]["p95"]
+    out["corner"]["parp_mechanism_ratio_max_in_the_sweep"] = p17["computed"]["max_in_the_sweep"]
+    out["corner"]["sensitiser_direction_closed_by_proof"] = bool(
+        p17["computed"]["max_in_the_sweep"] < 1.27
+        and p16["so_the_window_has_a_maximum_and_it_is_interior"]["p95"] < 1.27)
+    out["corner"]["stack_crosses_the_threshold"] = False     # WITHDRAWN: S read as R (P17)
     p11 = P.p11_R_is_a_product()
     out["corner"]["R_deliv_that_would_close_it"] = p11["the_correction"]["R_deliv_that_would_close_it"]
     out["corner"]["parp_alone_proved_open"] = False      # CORRECTED: only under R_deliv <= ~1.01
@@ -184,6 +208,10 @@ STORED = {
         "band_share_cleared_at_the_recorded_course": 0.838,
         "brain": "OPEN above the deposit size below; reachable, not deep enough",
         "brain_largest_deposit_closed_cells": {"slow": 485, "band": 357, "fast": 174},
+        "brain_why_a_longer_course_cannot_rescue_it":
+            "A KILL AT GROWTH CLOSES NOTHING HOWEVER LONG IT RUNS. Every immune kill here is "
+            "scaled to growth, so below the reach at which the brain kill exceeds growth, no "
+            "course length closes the row (P4, P14).",
     },
     "operations": {
         "spleen_removal_moves_a_tumour_verdict": False,
@@ -222,7 +250,10 @@ STORED["corner"] = {
     "slow_brain_needs_reach_above_at_any_course_length": 0.725,
     "slow_brain_share_of_joint_prior": 0.061,
     "retention_ceiling_closes_repair_and_endothelial_targets": True,
-    "stack_crosses_the_threshold": True,
+    "stack_crosses_the_threshold": False,
+    "timing_can_never_exceed_the_mechanism_factor": True,
+    "parp_mechanism_ratio_max_in_the_sweep": 1.154,
+    "sensitiser_direction_closed_by_proof": True,
     "activator_reach_needed_72_weeks_phi_1": {"slow": 1.09, "band": 0.93, "fast": 0.83},
     "unreadable_at_the_operation_bound": 0.00019,
     "sensitised_course_is_not_an_upgrade_on_the_joint_prior": True,
