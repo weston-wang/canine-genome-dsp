@@ -157,7 +157,7 @@ def solve(budgets: dict | None = None, shared_marrow: bool = True) -> dict:
         return -_worst_margin(x)
 
     cons = [{"type": "ineq",
-             "fun": (lambda x, a=a: b.get(a, BUDGET) - _loads(x, shared_marrow).get(a, 0.0))}
+             "fun": (lambda x, a=a: b.get(a, BUDGET) - _loads(x, shared_marrow)[a])}
             for a in (*AXES, *(() if shared_marrow else ("epigenetic_axis",)))]
     r = minimize(neg, x0, method="SLSQP", bounds=bounds, constraints=cons,
                  options={"maxiter": 400, "ftol": 1e-10})

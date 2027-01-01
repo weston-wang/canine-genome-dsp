@@ -195,12 +195,22 @@ def _rate_draws(risk: dict, rng: np.random.Generator, n: int) -> np.ndarray:
     return rng.beta(risk["deaths"] + 1, risk["n"] - risk["deaths"] + 1, n)
 
 
+def _known_or_raise(programme, episodes) -> None:
+    """A name that matches no mortality row must RAISE (2027-01-01). It used to be dropped
+    silently, which charged a mis-spelled procedure nothing."""
+    names = {r["agent"] for r in DEATH_RISKS}
+    unknown = (set(programme or ()) | set(episodes or {})) - names
+    if unknown:
+        raise KeyError(f"no mortality row for: {sorted(unknown)}")
+
+
 def treatment_mortality(programme: tuple[str, ...] | None = None,
                         episodes: dict | None = None,
                         n: int = 200_000, seed: int = 19) -> dict:
     """P(a treatment kills the dog), as a distribution over the programme's own components."""
     rng = np.random.default_rng(seed)
     episodes = episodes or {}
+    _known_or_raise(programme, episodes)
     live = [r for r in DEATH_RISKS
             if (programme is None and r["episodes"] > 0) or
                (programme is not None and r["agent"] in programme)]
@@ -683,6 +693,7 @@ def _mortality_paid_by(t: float, programme=None, episodes=None, n: int = 100_000
     """The share of each component's death risk already paid by day t, linearly over its window."""
     rng = np.random.default_rng(seed)
     episodes = episodes or {}
+    _known_or_raise(programme, episodes)
     live = [r for r in DEATH_RISKS
             if (programme is None and r["episodes"] > 0) or
                (programme is not None and r["agent"] in programme)]

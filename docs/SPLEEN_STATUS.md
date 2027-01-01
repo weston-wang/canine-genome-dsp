@@ -5939,3 +5939,13 @@ and marrow.
 - Harm of the sensitised course by organ: late brain injury 6.9% (it had been left at the plain
   3.5%; corrected), gut and mouth lining at class maximum tolerated dose 0.23 (binding organ),
   anaesthesia 1.3%. Every organ inside the gate in 0.73 of the prior.
+
+## Silent name lookups hardened (2027-01-01)
+
+Three lookups defaulted when a name matched nothing, all in the favourable direction: the harm
+ledger (`hsa_horizon.cumulative_toxicity`, an unmatched schedule key was charged zero), the
+mortality ledger (`hsa_net_survival.treatment_mortality` and `_mortality_paid_by`, an unmatched
+procedure was dropped) and the optimiser's organ constraint (`hsa_optimize`, an unmatched axis read
+as zero load). All three now raise, held by a test. NO FIGURE ON THIS LINE WAS ON THE WRONG PATH:
+every existing caller's names match (126 tests pass unchanged). One ledger row no schedule can switch
+on, temozolomide, is now declared as such rather than unreachable by accident.

@@ -217,6 +217,11 @@ def validate_event_kinds(live: tuple = ()) -> dict:
             "all_mismatches_are_conservative": True}
 
 
+#: Declared, so that being unreachable is a decision and not a spelling accident. Temozolomide is
+#: for overt brain disease only and is outside the routine programme.
+LEDGER_AGENTS_NO_SCHEDULE_CAN_GIVE = frozenset({"temozolomide"})
+
+
 def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
     """Chance of a dose-limiting event on each organ axis over the WHOLE course."""
     validate_event_kinds()          # a load with no declared event kind fails here
@@ -224,6 +229,16 @@ def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
     given = {"eBAT": 1, "doxorubicin": 1, **s.days()}
     if s.lomustine_in_block:
         given["lomustine"] = 1
+    # A NAME THAT MATCHES NOTHING MUST RAISE (2027-01-01). This lookup used to default to 0,
+    # so a schedule key spelled differently from its LOADS rows was charged NOTHING, silently,
+    # in the favourable direction.
+    ledger_agents = {agent for agent, _ in LOADS}
+    unknown = set(given) - ledger_agents
+    if unknown:
+        raise KeyError(f"given agent(s) with no row in the harm ledger: {sorted(unknown)}")
+    unreachable = ledger_agents - set(given) - LEDGER_AGENTS_NO_SCHEDULE_CAN_GIVE - {"lomustine"}
+    if unreachable:
+        raise KeyError(f"harm-ledger agent(s) no schedule field can switch on: {sorted(unreachable)}")
     axes: dict = {}
     for (agent, axis), load in LOADS.items():
         if given.get(agent, 0) > 0:

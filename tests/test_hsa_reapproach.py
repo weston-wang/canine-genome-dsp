@@ -199,3 +199,28 @@ def test_the_sensitiser_raises_the_brain_charge_and_gut_is_the_binding_organ():
     assert h["brain (late injury), sensitised"]["median"] > h["brain (late injury), plain radiation"]["median"] > 0
     assert h["gut and mouth lining (class at MTD)"]["share_of_prior_inside_the_gate"] < 1.0
     assert "CLASS AT THE MAXIMUM TOLERATED DOSE" in R.SENSITISED_HARM["gut and mouth lining"]
+
+
+# ---- 2027-01-01: a name that matches nothing must fail loudly -------------------------------------
+def test_unknown_names_raise_in_the_harm_ledger_and_the_mortality_ledger():
+    import dataclasses
+    import pytest
+    from canine_dsp import hsa_net_survival as N
+
+    class Misspelt(H.Schedule):
+        def days(self):
+            d = dict(super().days())
+            d["activater"] = d.pop(next(iter(d)))
+            return d
+    bad = Misspelt(**dataclasses.asdict(H.RECOMMENDED))
+    with pytest.raises(KeyError):
+        H.cumulative_toxicity(bad, n=100)
+    with pytest.raises(KeyError):
+        N.treatment_mortality(programme=("splenectomy for a ruptured spleen",), n=100)
+    with pytest.raises(KeyError):
+        N.treatment_mortality(episodes={"no such procedure": 3}, n=100)
+    # and the real names still go through
+    assert H.cumulative_toxicity(H.RECOMMENDED, n=500)
+    assert N.treatment_mortality(n=500)["median"] > 0
+    assert {a for a, _ in H.LOADS} - set(H.RECOMMENDED.days()) - {"eBAT", "doxorubicin", "lomustine"} \
+        == set(H.LEDGER_AGENTS_NO_SCHEDULE_CAN_GIVE)
