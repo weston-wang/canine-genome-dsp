@@ -8444,3 +8444,49 @@ scavenger harm exceeds the remaining load on the organs it lands in — the firs
 and clock, reported as a pair and never as a probability. **At the class's worst scavenger harm and a rate
 at the bottom of any grid yet proposed, the row does not close and nothing else supplies the difference.
 That corner is named rather than sampled, and it is the end point this line accepts.**
+
+## 2027-01-01 — THE ONE NUMBER THREE ROWS SHARE, READ AT BOTH ENDS
+
+**The floor was derived against the wrong burden, and correcting it does not move the range.** The floor
+of 0.12/Gy came from asking what radiosensitivity the anchoring case's course needed to clear **our**
+burden of 6.5 logs. That case's own mass was 22 × 14 × 16 mm and **unoperated** — 2.58 cm³, about 9.41
+logs — and its course delivered 28.27 logs per unit α, so clearing its own burden required **α ≥ 0.333**,
+with 164 days of growth to necropsy making that a floor on the floor.
+
+**It is refused as a narrowing, and the reason matters more than the number. A single case bounds an
+individual, not a population floor.** It establishes that at least one dog with this disease had α ≥ 0.333;
+it says nothing about the dog whose tumour is least sensitive. Raising the interval on it would mean
+treating the radiosensitivity as a constant of the **disease** rather than of the **tumour**, which this
+line has never assumed and will not assume in order to close a row. What it does establish is that the
+derived floor is **conservative by construction**, understating by a factor of 2.8 the sensitivity that
+case demonstrated.
+
+**The ceiling is a bound, not a gap.** It comes from a periarticular series' median time to progression
+against a swept biologically effective dose, so it bounds the sensitivity only if that course delivered
+what it prescribed, and delivery is not reported. The sweep already carries that ignorance in the right
+direction: a course that under-delivered implies a *higher* α, so the ceiling is conservative for any row
+needing α to be low — and there is no such row.
+
+**At the unfavourable end, none of the three rows survives.** Brain tissue 0.279, spine 0.279, clear fluid
+at the bottom of its burden range 0.272, against α = 0.12. **They fail together and for the same reason,
+which is the whole content of the warning: this is one number, not three.** All three close from α ≥ 0.279,
+44% of the way up the derived interval.
+
+### What closes interstitium without radiation, which is the question the proof raises
+
+Every agent that works by **subtracting a diffusible substrate** is excluded at interstitium by the floor
+argument, whatever its potency and whatever route delivers it — the spleen line derived the same result
+independently, so it is a property of the mechanism and not of this site. That removes the starvation
+course, the port, and any future enzyme of that class at once. What remains in hand is **the tablets**,
+dose-limited by the budget rather than by the brain.
+
+One forward candidate kills in interstitium rather than removing a substrate: the **arrest-then-senolytic
+pair**, where mitotic arrest depletes MCL-1 so the held cell survives on BCL-xL and a BCL-xL inhibitor
+given during the arrest took death from 14–95% to 89–100% in four lines. Its failure region is an exposure
+and not a potency: **brain exposure of the inhibitor is unmeasured**, and that is its dominant unknown. It
+is counted on the forward track only.
+
+**THE CONCLUSION, NOT A CAVEAT: brain tissue, the spine and the clear-fluid row have exactly one closer
+between them and it is the same one. No second closer exists in hand, and the single forward candidate is
+blocked by an exposure nobody has measured rather than by a mechanism. If the radiosensitivity is wrong,
+those three rows move together and nothing catches them.** That outranks any share on this line.

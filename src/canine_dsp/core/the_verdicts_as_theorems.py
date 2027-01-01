@@ -422,3 +422,115 @@ def the_cell_product_as_a_proposition() -> dict:
             f"difference -- the field has no address in marrow and the tablets are dose-limited by it. "
             f"THAT CORNER IS NAMED RATHER THAN SAMPLED, and it is the end point this line accepts."),
     }
+
+
+# ---------------------------------------------------------------- the one number three rows share
+
+#: The anchoring necropsy case (PMID 34556593, DOI 10.1292/jvms.21-0206): a spayed Pembroke Welsh Corgi
+#: with an UNOPERATED intracranial mass, 22 x 14 x 16 mm, given 1 x 5 Gy then 4 x 8 Gy, with NO TUMOUR IN
+#: THE FIELD at necropsy on day 164. The mass dimensions are the part this line never used.
+NECROPSY_CASE_MASS_MM = (22.0, 14.0, 16.0)
+NECROPSY_CASE_COURSE = ((1, 5.0), (4, 8.0))
+NECROPSY_CASE_DAY_OF_NECROPSY = 164.0
+#: Cells per gram of solid tumour, the conventional figure this line uses elsewhere.
+CELLS_PER_GRAM = 1e9
+
+
+def what_each_end_of_the_radiosensitivity_range_actually_bounds() -> dict:
+    """The bottom 44% of the derived range is where brain tissue fails, and the same figure carries the
+    spine and the clear fluid. So both ends are re-read for what they actually bound."""
+    import math
+
+    a, b, c = (d / 20.0 for d in NECROPSY_CASE_MASS_MM)     # semi-axes in cm
+    volume_cm3 = 4.0 / 3.0 * math.pi * a * b * c
+    logs_in_that_mass = math.log10(volume_cm3 * CELLS_PER_GRAM)
+    per_alpha = _logs_per_unit_alpha(NECROPSY_CASE_COURSE)
+    implied = logs_in_that_mass / per_alpha
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    rows = the_radiation_rows_as_theorems()
+    three = {k: v["threshold_alpha_per_gy"] for k, v in rows.items()
+             if k.startswith(("brain tissue", "spine", "fluid inside the skull, nothing visible, BOTTOM"))}
+    return {
+        "the_floor": {
+            "as_this_line_derived_it": f"alpha >= {lo:.2f} /Gy",
+            "what_it_actually_bounds": (
+                "The floor was derived by asking what alpha that course needed to clear THE BURDEN THIS "
+                "PROGRAMME FACES. But the case's own burden was larger: an UNOPERATED mass of "
+                f"{volume_cm3:.2f} cm3, which at {CELLS_PER_GRAM:.0e} cells per gram is "
+                f"{logs_in_that_mass:.2f} logs, not 6.5. Its course delivered "
+                f"{per_alpha:.2f} logs per unit alpha, so clearing its own burden required alpha >= "
+                f"{implied:.3f} /Gy -- and the growth over {NECROPSY_CASE_DAY_OF_NECROPSY:.0f} days to "
+                "necropsy makes that a floor on the floor."),
+            "alpha_the_case_demonstrates_in_that_dog": round(implied, 3),
+            "WHY_IT_DOES_NOT_RAISE_THE_RANGE": (
+                "A SINGLE CASE BOUNDS AN INDIVIDUAL, NOT A POPULATION FLOOR. It establishes that at "
+                f"least one dog with this disease had alpha >= {implied:.3f}; it says nothing about the "
+                "dog with the least sensitive tumour. Raising the interval's floor on it would require "
+                "treating alpha as a constant of the DISEASE rather than of the TUMOUR, which this line "
+                "has never assumed and will not assume to make a row close."),
+            "what_it_does_establish": (
+                f"That the derived floor of {lo:.2f} is CONSERVATIVE BY CONSTRUCTION -- it was computed "
+                f"against a smaller burden than the case actually had, so it understates the "
+                f"sensitivity that case demonstrated by a factor of {implied / lo:.1f}."),
+        },
+        "the_ceiling": {
+            "as_this_line_derived_it": f"alpha <= {hi:.2f} /Gy",
+            "what_it_actually_bounds": (
+                "The ceiling comes from a periarticular series' median time to progression against a "
+                "SWEPT biologically effective dose, so it bounds the sensitivity only if that course "
+                "DELIVERED what it prescribed. Delivery is not reported, which is why the dose was swept "
+                "rather than taken as a value."),
+            "can_it_be_narrowed": (
+                "NO, AND IT IS A BOUND RATHER THAN A GAP. Narrowing needs per-dog delivered dose, which "
+                "the report does not carry. The sweep already carries that ignorance in the right "
+                "direction: a course that under-delivered implies a HIGHER alpha, so the ceiling is the "
+                "conservative end for any row that needs alpha to be LOW, and there is no such row."),
+        },
+        "which_of_the_three_rows_survives_at_the_unfavourable_end": {
+            "at_alpha_" + f"{lo:.2f}": {k: "FAILS" for k in three},
+            "the_plain_statement": (
+                f"NONE OF THE THREE. At alpha = {lo:.2f} brain tissue, the spine and the clear-fluid row "
+                f"all fail, because their thresholds are {', '.join(f'{v:.3f}' for v in three.values())} "
+                f"and all three exceed it. They fail TOGETHER and for the SAME REASON, which is the "
+                f"whole content of the warning: this is one number, not three."),
+            "where_all_three_close": (
+                f"alpha >= {max(three.values()):.3f}, which is "
+                f"{(max(three.values()) - lo) / (hi - lo):.0%} of the way up the derived interval."),
+        },
+    }
+
+
+def what_closes_interstitium_without_radiation() -> dict:
+    """The question this line's own proof raises. The port cannot serve interstitium and no
+    substrate-subtracting agent can lower an interstitial floor, so a second closer has to KILL there."""
+    return {
+        "what_is_excluded_and_why_it_is_mechanism_not_absence": (
+            "Every agent that works by SUBTRACTING a diffusible substrate is excluded at interstitium by "
+            "the floor argument, whatever its potency and whatever route delivers it. That is a property "
+            "of the mechanism, not of this site -- the spleen line derived the same result independently."
+            " It removes the starvation course, the port, and any future enzyme of that class at once."),
+        "what_remains_in_hand": (
+            "THE TABLETS, and they are dose-limited by the budget rather than by the brain. That is the "
+            "one closer."),
+        "the_only_forward_candidate_that_kills_in_interstitium": {
+            "what_it_is": (
+                "The arrest-then-senolytic pair. Mitotic arrest depletes MCL-1 so the held cell survives "
+                "on BCL-xL, and a BCL-xL inhibitor given DURING the arrest killed 14-95% -> 89-100% in "
+                "four lines. It kills a cell rather than removing a substrate, so the floor argument does "
+                "not touch it."),
+            "its_failure_region": (
+                "Brain exposure of the BCL-xL inhibitor is UNMEASURED, and that is the dominant unknown "
+                "rather than its depth. Its platelet harm is documented in dogs and is charged to an axis "
+                "this programme already loads. So it fails exactly where delivered brain exposure is "
+                "below what the arrest window requires -- an exposure question, not a potency one."),
+            "what_it_is_not": (
+                "Not a second closer in hand. It is a forward candidate and is counted on the forward "
+                "track only."),
+        },
+        "THE_CONCLUSION_RATHER_THAN_A_CAVEAT": (
+            "BRAIN TISSUE, THE SPINE AND THE CLEAR-FLUID ROW HAVE EXACTLY ONE CLOSER BETWEEN THEM, AND IT "
+            "IS THE SAME ONE. No second closer exists in hand, and the single forward candidate is "
+            "blocked by an exposure nobody has measured rather than by a mechanism. If the "
+            "radiosensitivity is wrong, those three rows move together and nothing catches them. That is "
+            "the structural fact about this site, and it outranks any share on this line."),
+    }

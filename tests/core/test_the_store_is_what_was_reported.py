@@ -168,3 +168,32 @@ def test_the_local_route_is_refused_for_brain_tissue_on_mechanism():
     assert r["the_answer"].startswith("NO")
     assert "R/PS" in r["why"], "the refusal must name the floor that does not depend on the dose"
     assert "SAME SINGLE NUMBER" in r["so_the_row_says"]
+
+
+def test_a_single_case_is_not_allowed_to_raise_the_population_floor():
+    """The necropsy case demonstrates a far higher sensitivity than the floor this line carries, and it
+    would close three rows at once. It is refused: a single case bounds an individual, and raising the
+    interval on it would require treating the radiosensitivity as a constant of the DISEASE."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.what_each_end_of_the_radiosensitivity_range_actually_bounds()
+    demonstrated = r["the_floor"]["alpha_the_case_demonstrates_in_that_dog"]
+    assert demonstrated > thm.ADMISSIBLE_ALPHA_PER_GY[0] * 2, (
+        "the case's own burden implies a much higher alpha than the floor derived against our burden"
+    )
+    assert thm.ADMISSIBLE_ALPHA_PER_GY[0] == 0.12, (
+        "the admissible floor must NOT have been raised on a single case"
+    )
+    assert "NOT A POPULATION FLOOR" in r["the_floor"]["WHY_IT_DOES_NOT_RAISE_THE_RANGE"]
+
+
+def test_the_three_rows_sharing_one_number_have_no_second_closer_and_it_is_stated_as_a_conclusion():
+    """A substrate-subtracting agent is excluded at interstitium by mechanism, so a second closer would
+    have to kill there. None does in hand."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.what_closes_interstitium_without_radiation()
+    assert "EXACTLY ONE CLOSER" in r["THE_CONCLUSION_RATHER_THAN_A_CAVEAT"]
+    assert r["the_only_forward_candidate_that_kills_in_interstitium"]["its_failure_region"]
+    assert "forward track only" in (
+        r["the_only_forward_candidate_that_kills_in_interstitium"]["what_it_is_not"])
