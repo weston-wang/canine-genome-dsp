@@ -4014,8 +4014,8 @@ precondition: a run long enough to execute the audit guards.**
 
 ### Which guards cannot be run here, stated rather than implied
 
-**40 of 107 run and pass (38 from M.107 plus the two new ones); 0 failures.** The 67 not run are the audit tests: **12
-call `A.failing()` directly**, each executing sixteen beam searches, and the file as a whole exceeds what one command can
+**40 of 107 run and pass (38 from M.107 plus the two new ones); 0 failures.** The 67 not run are the audit tests: **14 of them
+call `A.failing()` directly, over 16 call sites**, each executing sixteen beam searches, and the file as a whole exceeds what one command can
 finish in this container (it was killed at 590 s three times, and one single test,
 `test_the_model_does_not_contradict_the_canine_maintenance_null`, takes 198 s on its own). **"40 of 107 passed and none
 failed" is the honest statement; the suite is not green and is not claimed to be.**
