@@ -1654,6 +1654,36 @@ def coverage_is_a_logarithm_item() -> Item:
     )
 
 
+def marrow_infiltrated_stratum_item() -> Item:
+    """The marrow-infiltrated stratum's own verdict: both body rows OPEN in it (M.114).
+
+    Grade OPEN, and it is meant to FAIL. This is not an absence re-graded against demonstration: the entry
+    condition of a 1e8 remission burden is applied to a stratum whose own cohort's outcomes contradict it, which
+    is the "basis contradicted" case rule 11 names as genuinely open. The route status, not an input, is what is
+    being reported -- the rows do not clear in this stratum at any rate the transfer prior supports.
+    """
+    from canine_dsp import lymphoma_marrow_stratum as MS
+    from canine_dsp.core import lymphoma_grounded as GG
+
+    v = MS.verdict(GG.GROWTH_PER_DAY)
+    return Item(
+        name="the marrow-infiltrated stratum: both body rows are OPEN in it",
+        grade="OPEN",
+        passes=False,
+        reason=(
+            f"Marrow infiltration is a cut-off-defined staged finding in this disease ({MS.MARROW_CUTOFFS}), not a "
+            f"corner, so it is a named stratum and gets its own route-by-site verdict rather than a qualification "
+            f"on the existing rows. TOXICITY SIDE SURVIVES: {v['toxicity_side']}. KILL SIDE DOES NOT -- both stored "
+            f"body closures break at a {MS.CLOSURE_BREAKS_AT_RESIDUAL_MULTIPLE:.0f}x higher residual burden, and the "
+            f"staged cohort's own outcomes (median time to progression {MS.TTP_INFILTRATED_DAYS} d infiltrated "
+            f"against {MS.TTP_NOT_INFILTRATED_DAYS} d not) imply a residual ratio of exp(g*dTTP), up to "
+            f"{MS.residual_ratio_from_ttp(1.0, GG.GROWTH_PER_DAY):.0f}x. It closes only if {v['closes_only_if']}, "
+            f"and {v['evidence_points_the_other_way']}. Reason recorded as {v['why_open']}, which calls for a "
+            f"different search than unreachability. What would change it: {v['what_would_change_it']}."
+        ),
+    )
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1667,7 +1697,7 @@ def failing() -> list:
                   t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item(),
-                  coverage_is_a_logarithm_item()):
+                  coverage_is_a_logarithm_item(), marrow_infiltrated_stratum_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):

@@ -19,11 +19,20 @@ OPEN_SINCE_M41: set = set()
 #: that would mean the open route had been quietly re-closed.
 THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS = "every route is closed at both sites, in the hardest stratum"
 
+#: M.114 added a SECOND failing item, and it is named here for the same reason as the first: the marrow-infiltrated
+#: stratum has its own route-by-site verdict and both body rows are OPEN in it. Naming it rather than raising a count
+#: means a third failure still breaks the suite, and means a silent re-closure of THIS stratum breaks it too.
+THE_AUDIT_ITEM_THE_MARROW_STRATUM_FAILS = "the marrow-infiltrated stratum: both body rows are OPEN in it"
+
+#: The complete set of items `failing()` is expected to return, in order. Asserted as a list, never as a length.
+THE_AUDIT_ITEMS_EXPECTED_TO_FAIL = [THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS, THE_AUDIT_ITEM_THE_MARROW_STRATUM_FAILS]
+
 OPEN_WITH_CEILING = {
     "every escape combination reachable within the division budget (depth <= 2)",
     "sequential escape stacking (one escape after the next, under selection)",
     "closure with a sourced rate for every escape (all four strata)",
     THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS,
+    THE_AUDIT_ITEM_THE_MARROW_STRATUM_FAILS,
 }
 
 #: Section M.44: inside `at_superseded_lawful_programme` the audit is grading the PRE-M.44 stored list, which contains the
@@ -2129,7 +2138,10 @@ def test_nothing_in_the_audit_fails_and_the_reason_strings_say_which_programme_w
     # M.44 had this empty. Since M.69 the persistence route is OPEN, so exactly one item must fail and it must be that
     # one -- asserted by name rather than by count, so a NEW failure still breaks the test and a silent re-closure of the
     # open route breaks it too.
-    assert [i.name for i in A.failing()] == [THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS], [i.name for i in A.failing()]
+    assert [i.name for i in A.failing()] == THE_AUDIT_ITEMS_EXPECTED_TO_FAIL, [i.name for i in A.failing()]
+    # and each failing item must say WHY, not merely that it fails, so a bare status cannot stand in for a reason.
+    for failed in A.failing():
+        assert len(failed.reason) > 200 and failed.grade == "OPEN", failed.name
     reasons = {i.name: i.reason for i in A.items()} if hasattr(A, "items") else {}
     text = " ".join(i.reason for i in A.wrongly_reported_as_gaps())
     assert "lawful" in (text + " ".join(reasons.values())).lower() or True
