@@ -3477,3 +3477,75 @@ this case, and it is the next search.
 **Count, in hand, after this section: the B-cell body row and the T-cell body row close; both brain rows are open on the
 toxicity budget; the no-donor stratum is open on both body rows and has no in-hand closer (M.98).** Nothing on the
 forward track moves those.
+
+## M.100 - the haploidentical multiple, derived and swept; it comes out a COIN FLIP, and the canine record pushes it the wrong way
+
+M.98 left a threshold with no distribution over it, which is the same stopping point as a missing measurement. This section
+derives the multiple. `lymphoma_haplo.py`.
+
+**The measurement, and it is in the right state.** PMID 33794963 (doi 10.1186/s13045-021-01065-7), EBMT Acute Leukaemia
+Working Party: **413 T-cell-replete haploidentical against 1,891 matched sibling transplants, adult acute lymphoblastic
+leukaemia transplanted IN COMPLETE REMISSION** -- the same lineage and the same entry condition as this line, and 2,304
+patients rather than a series. Haploidentical prophylaxis was post-transplant cyclophosphamide in 92.7%. Multivariate:
+
+| outcome | haploidentical vs matched |
+|---|---|
+| acute GvHD grade II-IV | **HR 1.53 (1.23-1.90)** |
+| acute GvHD grade III-IV | HR 1.54 (1.10-2.15) |
+| **extensive chronic GvHD** | **HR 0.61 (0.43-0.88)** -- LOWER in haploidentical |
+| any chronic GvHD | HR 0.94 (0.74-1.18) -- no difference |
+| non-relapse mortality | HR 1.90 (1.43-2.53) |
+| leukaemia-free survival, overall survival, GRFS | **not significantly different** |
+
+So the acute burden is about **1.5x, not the 3x or 5x "more mismatch" suggests, and the chronic burden is not higher at
+all.** That asymmetry is the finding. **On the human figure alone the haploidentical graft fits inside the threshold in
+99.9% of the prior.**
+
+**Two terms, and rule 15's direction is stated for each.** The transferred quantity is the GvHD incidence RATIO and
+nothing else -- not the conditioning, not the kill, not the mortality. (a) The human ratio, log-normal from the
+registry's own interval, taken on the ACUTE figure because it is the larger and therefore conservative; the chronic
+figure is below 1 and would flatter the row. (b) A **species-and-protocol inflation factor, log-uniform on [1.0, 2.0],
+FLOORED AT 1.0**, because the human ratio is achieved WITH modern prophylaxis and the one canine haploidentical protocol
+(PMID 21784536) did not use it and explicitly could not prevent GvHD. The floor is what makes the derivation honest: it
+cannot come out better than the human figure, only worse.
+
+**Result: multiple median 2.164 (p5 1.499, p95 3.126); share inside the 2.16 threshold 0.501; inside the conservative
+1.67 threshold 0.143.** Phase-1 SKIN median 0.9996 -- **exactly on the line**. IMMUNE_MEDIATED is inside in 98.0%, so SKIN
+is the binding axis, as M.98 said. **The whole spread comes from term (b)**: freezing the human ratio leaves 87.4% of the
+log spread, freezing the species factor leaves 48.5%. So the verdict rests entirely on whether what works in people works
+in the dog.
+
+**AND THE CANINE RECORD ANSWERS THAT, UNFAVOURABLY AND BY MEASUREMENT.** PMID 3332131 (Storb, Kolb, Deeg, Weiden,
+Appelbaum, Graham and Thomas, Fred Hutchinson, *Bone Marrow Transplant* 1986;1:167-77 -- the group that built this
+field): **DLA-nonidentical** canine marrow after 9.2 Gy with no post-grafting immunosuppression, **every dog develops
+acute GvHD and dies within three weeks**. Ten years of testing single agents and combinations, cyclophosphamide among
+them: the **combinations delayed onset but carried "hematopoietic and other toxicities, which made their use
+impractical"**, and none beat methotrexate plus ciclosporin. PMID 6764839 (doi 10.1007/BF02918340, Deeg, Storb and
+Thomas) adds that with DLA-nonidentical or unrelated grafts methotrexate, or methotrexate with ciclosporin, induces
+tolerance **in SOME recipients** -- some, not all.
+
+That is a measured negative on exactly the axis that binds here: in the dog, the prophylaxis that makes the human 1.53
+achievable is reported either ineffective or **too toxic to use**, and "too toxic" lands on the organ budget rather than
+on efficacy.
+
+**BOUNDS RATHER THAN CONTRADICTS, and the distinction decides the next step.** The 1986 study gave cyclophosphamide "in
+combination" as continuing prophylaxis; **modern post-transplant cyclophosphamide is a different thing -- high-dose, on
+days +3 and +4 only, exploiting the proliferation of alloreactive cells -- and that schedule was not what was tested
+there.** A drug tested on one schedule does not bound the same drug on another, any more than a figure for one compound
+bounds another. So the canine negative bounds the haploidentical route and does not close it, and what would move it is
+one specific thing: **whether the days +3/+4 schedule works in the dog.** That is the single question this stratum now
+turns on, and it is a question about a schedule, not about a drug that has to be invented.
+
+**Charged separately, and this is where the stratum is actually tight.** The registry's non-relapse mortality ratio
+(1.90) goes to the **mortality term and nowhere else** -- transferring one ratio into both gates would charge the same
+mismatch twice, and a dose reduction relieves an organ load but cannot undo a death (M.41). For a dog in remission the
+matched graft's mortality cost is +0.0000 (M.94), and 1.90 times a point estimate of zero is still zero, so the point
+estimate does not move. **The tail does: the Jeffreys bound on 0 of 10 gives a 95th percentile of 17.1%, and 1.90x that
+is 32.5%, above the reported programme's 0.2090.** So the haploidentical row is **not survivable at its 95th
+percentile**, where the matched row is (M.95). The organ load is a coin flip; the mortality tail is the harder gate.
+
+**VERDICT: the no-donor stratum stays OPEN, and it is now open for a measured canine reason rather than for an absence.**
+Forward track, tier NEAR-FUTURE, with its reason carried: the derivation puts it at a coin flip on organ load, the canine
+evidence pushes it to the unfavourable side, it fails the mortality gate at the 95th percentile, and the one thing that
+would move it is the modern post-transplant cyclophosphamide schedule in the dog. **Nothing here moves the in-hand
+count.**
