@@ -1,0 +1,155 @@
+"""The largest single charge in the harm ledger, computed rather than assumed.
+
+Correcting the ledger put the anaesthetic episodes at 26: ten fractions to the lesion bed, six to
+the whole brain and ten to the spine, delivered as three courses in sequence, one anaesthetic each.
+That made it the largest single contributor to treatment death, which earns it the same treatment the
+window got: the schedule is a DECISION, so it is solved for rather than assumed.
+
+THREE AXES, each searched and each answered from a source rather than from practice:
+
+1. NESTING. Treating nested volumes to different doses inside ONE course is documented in dogs, in
+   the brain, at exactly this fractionation: 26 of 110 dogs in the Zurich ten-fraction protocol were
+   given an 11% simultaneously integrated boost to the gross tumour volume, and 10 more a
+   risk-adapted heterogeneous prescription with maxima to 130% (PMID 42304866, read in full). So the
+   bed and the whole brain do not need separate courses.
+   BUT IT IS NOT FREE, AND THE PAPER MEASURES THE COST TWICE OVER. The boost arm had a shorter time
+   to progression and survival than the homogeneous arm (weight-adjusted hazard 2.20-2.41), and the
+   mechanism the authors name is dose to normal brain: 40% of the boost arm exceeded the constraint
+   of 11.5 cm3 of brain outside the tumour receiving 32 Gy or more, against 17% of the homogeneous
+   arm, and exceeding that constraint carried median survival 240 days against 873. The hazard is
+   therefore charged as an UPPER BOUND on nesting, because the series cannot separate nesting itself
+   from the constraint breach, and the same authors' recommendation - keep whole-brain gEUD under
+   30 Gy - is the constraint this programme already carries from a different series.
+   AND NESTING COSTS DEPTH. Three courses in sequence give the bed its own ten fractions PLUS the
+   whole-brain fractions that pass through it; one nested course gives it ten fractions at the
+   boosted dose. The bed's biologically effective dose falls from 89.6 Gy to 64.3 Gy.
+
+2. HYPOFRACTIONATION. Ten fractions of 4 Gy is ALREADY the hypofractionated arm here: it was tested
+   against 20 x 2.5 Gy in 56 dogs with no difference in progression or survival (PMID 30308086), and
+   the Zurich group chose 4 Gy rather than the model-derived 4.35 Gy deliberately, for safety. Going
+   further is documented - 21 dogs had frameless stereotactic radiotherapy at 3 x 8-10 Gy, and that
+   paper names fewer anaesthetic episodes as the point (PMID 32011065) - but the same literature
+   records that STRONGLY hypofractionated brain protocols in dogs did not improve outcomes and
+   raised toxicity. So fewer fractions is available and carries a harm signal, not a free saving.
+
+3. SEDATION INSTEAD OF ANAESTHESIA. Searched and NOT FOUND: no canine radiation series in English,
+   Japanese, Chinese or Korean reports fractions delivered under sedation rather than general
+   anaesthesia, and the series that discuss the burden count one anaesthetic per fraction. This axis
+   yields nothing, and the count stays per fraction.
+
+WHAT IS A TRANSFER AND WHAT IS NOT. Nesting the bed inside the whole-brain field is documented. The
+SPINE sharing the same session is not: there is no canine craniospinal series at all, which this line
+already scored as an absence. A long single volume treated in one session is ordinary on the machines
+these dogs are treated on, but nothing measures it in a dog, so both readings are reported.
+"""
+
+from __future__ import annotations
+
+import random
+
+from . import net_survival as ns
+from . import radiation_depth as rd
+from .log_kill import LN10
+
+#: The boost the series used, and the heterogeneous maximum it also allows.
+BOOST_TO_THE_BED = {"none": 1.0, "11% simultaneous boost": 1.11, "heterogeneous maximum": 1.30}
+#: Weight-adjusted hazard ratios for the boost arm against the homogeneous arm, PMID 42304866
+#: Table 3. Carried as an upper bound: the series cannot separate the boost from the breach of the
+#: brain dose-volume constraint that 40% of that arm incurred.
+BOOST_HAZARD_AS_AN_UPPER_BOUND = {"time to progression": 2.38, "overall survival": 2.20,
+                                  "disease-specific survival": 2.41}
+#: The constraint both series agree on, and the one that decides whether the hazard above applies.
+BRAIN_OUTSIDE_THE_TUMOUR_V32GY_CM3 = 11.5
+WHOLE_BRAIN_GEUD_CEILING_GY = 30.0
+#: Fractions the spine needs, and whether it can share a session with the brain plan.
+SPINE_FRACTIONS = 10
+THE_SPINE_IN_THE_SAME_SESSION = ("documented for the brain fields only; for the spine this is a "
+                                 "planning transfer, since no canine craniospinal series exists")
+#: Fraction counts with a canine brain anchor.
+FRACTIONS_WITH_AN_ANCHOR = {10: "PMIDs 42304866 (110 dogs), 30308086 (56 dogs)",
+                            3: "PMID 32011065 (21 dogs, frameless stereotactic)"}
+SEDATION_RATHER_THAN_ANAESTHESIA = "searched EN/JA/ZH/KO, nothing found; the count stays per fraction"
+
+
+def _death(episodes: int, seed: int = 5, n: int = 6_000, horizon: float = 365.0) -> float:
+    record = tuple(
+        ns.Episode(e.name, e.deaths, e.cohort, times=episodes, conditioning=e.conditioning,
+                   paid_by_day=e.paid_by_day, species=e.species, stratified=e.stratified,
+                   why=e.why, source=e.source)
+        if e.name == "anaesthesia, per radiation fraction" else e
+        for e in ns.PROGRAMME_OF_RECORD)
+    rng = random.Random(seed)
+    return sum(ns.treatment_death(record, rng, True, horizon) for _ in range(n)) / n
+
+
+def every_schedule(logs_needed: float = 6.5) -> dict:
+    """Each schedule: anaesthetic episodes, the bed's depth, the whole-brain dose, and the death."""
+    out = {}
+    for fractions in (5, 6, 10):
+        for label, boost in BOOST_TO_THE_BED.items():
+            whole_brain_gy = fractions * 4.0
+            if label == "none":
+                # three courses in sequence: the bed gets its own ten plus the whole-brain fractions
+                bed_course = ((10 + fractions, 4.0),)
+                episodes_together = 10 + fractions
+            else:
+                bed_course = ((fractions, 4.0 * boost),)
+                episodes_together = fractions
+            bed = rd.biologically_effective_dose(bed_course)
+            alpha_needed = logs_needed * LN10 / bed
+            out[f"{fractions} fractions, {label}"] = {
+                "anaesthetics_with_the_spine_sharing_the_session": episodes_together,
+                "anaesthetics_with_the_spine_as_its_own_course": episodes_together + SPINE_FRACTIONS,
+                "bed_biologically_effective_dose_gy": round(bed, 1),
+                "logs_at_the_central_class_alpha": round(rd.logs_removed(0.375, bed_course), 2),
+                "alpha_needed_for_the_burden": round(alpha_needed, 3),
+                "robustness_in_the_class_prior": rd._prior_above(alpha_needed),
+                "whole_brain_gy": whole_brain_gy,
+                "inside_the_whole_brain_ceiling": whole_brain_gy <= WHOLE_BRAIN_GEUD_CEILING_GY,
+                "the_boost_hazard_applies": label != "none",
+                "the_hazard_if_it_does": BOOST_HAZARD_AS_AN_UPPER_BOUND if label != "none" else None,
+                "brain_outside_the_tumour_constraint_cm3": BRAIN_OUTSIDE_THE_TUMOUR_V32GY_CM3,
+            }
+    return out
+
+
+def the_count_solved(logs_needed: float = 6.5) -> dict:
+    """The schedule to charge, and what the saving comes from. THE ANSWER IS: IT STAYS AT 26."""
+    rows = every_schedule(logs_needed)
+    floor = rd._prior_above(logs_needed * LN10 / rd.biologically_effective_dose(((10, 4.0),)))
+    keeps_depth = {k: v for k, v in rows.items() if v["robustness_in_the_class_prior"] >= floor}
+    nested_and_inside = {k: v for k, v in keeps_depth.items()
+                         if v["the_boost_hazard_applies"] and v["inside_the_whole_brain_ceiling"]}
+    as_charged = 10 + ns.FRACTIONS_BY_PART["whole brain"] + SPINE_FRACTIONS
+    return {
+        "as_charged_now": {"episodes": as_charged, "death_at_a_year": round(_death(as_charged), 3)},
+        "by_schedule": rows,
+        "depth_floor_the_bed_course_alone_sets": floor,
+        "nested_schedules_that_keep_the_depth_and_the_brain_ceiling": sorted(nested_and_inside),
+        "verdict": (
+            "THE COUNT STAYS AT 26 ON DOCUMENTED GROUND. Nesting is real and documented in dogs, but "
+            "it does not pay here, and the reason is arithmetic rather than practice. A boost is a "
+            "percentage of the fractions actually given, so nesting the bed inside a FIVE- or "
+            "SIX-fraction whole-brain plan leaves the bed 32-47 Gy of biologically effective dose "
+            "against the 56 Gy its own ten fractions deliver, and the radiosensitivity it then needs "
+            "rises from 0.267 to 0.32-0.47/Gy. Nesting inside a TEN-fraction whole-brain plan does "
+            "keep the depth (robustness 0.81-0.91) and would halve the episodes to ten, but forty "
+            "gray to the whole brain breaks the 30 Gy ceiling both series agree on, and that breach "
+            "is exactly the thing carrying the hazard the boost arm showed. So no nested schedule "
+            "both keeps the depth and stays inside the ceiling."),
+        "the_only_saving_available_and_it_is_a_transfer": {
+            "what": "the spine sharing each brain session rather than taking its own course",
+            "episodes": as_charged - SPINE_FRACTIONS,
+            "death_at_a_year": round(_death(as_charged - SPINE_FRACTIONS), 3),
+            "why_it_is_not_charged": THE_SPINE_IN_THE_SAME_SESSION,
+        },
+        "axis_by_axis": {
+            "nesting": "documented (PMID 42304866) and blocked by the brain dose ceiling where it "
+                       "would help; it also costs bed depth where it is affordable",
+            "hypofractionation": "ten fractions IS the hypofractionated arm (PMID 30308086); below "
+                                 "it a canine brain anchor exists at three fractions "
+                                 "(PMID 32011065) but strongly hypofractionated brain protocols in "
+                                 "dogs raised toxicity without improving outcome",
+            "sedation": SEDATION_RATHER_THAN_ANAESTHESIA,
+        },
+    }

@@ -6681,3 +6681,50 @@ gate still passes at every horizon on every whole-brain plan (net against standa
 old state and were rewritten to assert why the figure holds — the anaesthetic count equals the
 fractions in the plan, and the departed episodes are absent from the ledger while the comparison
 stays visible.
+
+## 2027-01-01 — the anaesthetic count solved, and it stays at 26
+
+Correcting the ledger made the anaesthetic episodes its largest single charge, so the schedule gets
+the same treatment the window got: it is a decision, and it is solved for. `core/the_anaesthetic_count.py`,
+three axes, each answered from a source.
+
+**Nesting.** Treating nested volumes to different doses inside one course is documented in dogs, in
+the brain, at this exact fractionation: of 110 dogs on the Zurich ten-fraction protocol, 26 had an
+11% simultaneously integrated boost to the gross tumour volume and 10 a risk-adapted heterogeneous
+prescription with maxima to 130% (PMID 42304866, DOI 10.1111/vco.70081, read in full). It still does
+not pay here, for an arithmetic reason rather than a practical one:
+
+| schedule | anaesthetics | bed BED | α needed | robustness | whole brain |
+| --- | --- | --- | --- | --- | --- |
+| 5 fractions, separate courses | 15 | 84.0 Gy | 0.178 | 0.94 | 20 Gy ✓ |
+| 5 fractions, 11% boost | 5 | 32.1 Gy | 0.467 | 0.30 | 20 Gy ✓ |
+| 6 fractions, separate courses | 16 | 89.6 Gy | 0.167 | 0.96 | 24 Gy ✓ |
+| 6 fractions, 11% boost | 6 | 38.5 Gy | 0.389 | 0.47 | 24 Gy ✓ |
+| 10 fractions, 11% boost | 10 | 64.1 Gy | 0.233 | 0.81 | 40 Gy ✗ |
+| 10 fractions, heterogeneous | 10 | 79.0 Gy | 0.189 | 0.91 | 40 Gy ✗ |
+
+A boost is a percentage of the fractions actually given, so nesting the bed inside a five- or
+six-fraction whole-brain plan leaves it 32–47 Gy of biologically effective dose against the 56 Gy its
+own ten fractions deliver. Nesting inside a ten-fraction whole-brain plan does keep the depth and
+would halve the episodes, but forty gray to the whole brain breaks the 30 Gy ceiling both series
+agree on — and that breach is exactly what carries the hazard the boost arm showed (weight-adjusted
+2.20–2.41 against the homogeneous arm; 40% of the boost arm exceeded the constraint of 11.5 cm³ of
+brain outside the tumour at ≥32 Gy, against 17% homogeneous, and exceeding it gave median survival
+240 days against 873). The hazard is carried as an upper bound, because the series cannot separate
+nesting itself from the breach.
+
+**Hypofractionation.** Ten fractions of 4 Gy is already the hypofractionated arm: tested against
+20 × 2.5 Gy in 56 dogs with no difference (PMID 30308086), and 4 Gy was chosen over the model-derived
+4.35 Gy for safety. Below it there is a canine brain anchor at three fractions of 8–10 Gy in 21 dogs,
+which names fewer anaesthetic episodes as the point (PMID 32011065), but the same literature records
+that strongly hypofractionated canine brain protocols raised toxicity without improving outcome. Not
+a free saving.
+
+**Sedation instead of anaesthesia.** Searched in English, Japanese, Chinese and Korean: no canine
+radiation series reports fractions delivered under sedation, and the series that discuss the burden
+count one anaesthetic per fraction. Nothing on this axis.
+
+**So the count stays at 26 and death at a year stays 0.315.** The one saving available is the spine
+sharing each brain session rather than taking its own course, which would give 16 episodes and 0.272.
+That is a planning transfer, not a measurement — there is no canine craniospinal series at all — so it
+is reported and not charged.

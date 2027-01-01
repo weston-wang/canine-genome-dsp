@@ -29,6 +29,12 @@ CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
 #: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
 #: reporting horizon) needs only to say so.
 DECLARED: dict[str, str] = {
+    "the_anaesthetic_count._death.horizon": "a year, the horizon the ledger's other charges are "
+        "read at, so the schedules are compared at the same point",
+    "the_anaesthetic_count.every_schedule.logs_needed": "6.5 logs, the burden after the operation "
+        "(log_kill), the same figure every site row divides",
+    "the_anaesthetic_count.the_count_solved.logs_needed": "6.5 logs, passed through to "
+        "every_schedule so one call states the burden for both",
     # structural neutrals: 1.0 means "no scaling", and reproduces the model without the feature
     "edge_monte_carlo.run.exposure_multiple": "neutral multiplier; 1.0 is no change",
     "evidence.transfer_to.scale": "neutral multiplier; 1.0 is no cross-species shift",

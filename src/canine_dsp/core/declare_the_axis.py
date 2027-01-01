@@ -33,6 +33,13 @@ AXES: dict[str, Axis] = {
         "every organ's load, from its own rate distribution",
         "the share of drawn worlds in which NO organ exceeds one serious event in three",
         "epistemic"),
+    "RADIOSENSITIVITY": Axis(
+        "RADIOSENSITIVITY",
+        "the tumour's alpha in the linear-quadratic model, over the class prior 0.15-0.60/Gy, "
+        "because no canine histiocytic figure exists and the one case bounds it only from below",
+        "the share of that class prior in which the field removes the burden, reported as the "
+        "robustness of a verdict and never as a share of dogs",
+        "epistemic"),
     "ARREST_FRACTION": Axis(
         "ARREST_FRACTION",
         "the fraction of the growth rate the arrest agent removes, uniform on 0 to 1",
@@ -76,6 +83,8 @@ DECLARED: dict[str, str] = {
     "metabolic.does_the_antibody_ceiling_bite": "POTENCY_AND_EXPOSURE",
     "metabolic.the_marrow_under_the_length_prior": "POTENCY_AND_EXPOSURE",
     "metabolic.the_forward_half_after_the_antibody_question": "POTENCY_AND_EXPOSURE",
+    "the_anaesthetic_count.every_schedule": "RADIOSENSITIVITY",
+    "the_anaesthetic_count.the_count_solved": "RADIOSENSITIVITY",
     "the_evidence_register.what_the_cell_therapy_would_have_to_supply": "POTENCY_AND_EXPOSURE",
     "the_evidence_register.the_engager_outside_the_skull": "POTENCY_AND_EXPOSURE",
     "the_marrow_graft_restored.does_it_reach_zero": "POTENCY_AND_EXPOSURE",
