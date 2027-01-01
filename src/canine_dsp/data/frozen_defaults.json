@@ -1,0 +1,477 @@
+{
+ "count": 59,
+ "sites": [
+  {
+   "module": "dla_binding.py",
+   "function": "fetch_consensus_binding_predictions",
+   "parameter": "methods",
+   "constants": [
+    "CONSENSUS_METHODS"
+   ]
+  },
+  {
+   "module": "hsa_scenarios.py",
+   "function": "hsa_combination_scenarios",
+   "parameter": "ebat_max_kill_values",
+   "constants": [
+    "HSA_EBAT_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "hsa_scenarios.py",
+   "function": "hsa_vaccine_followon_scenarios",
+   "parameter": "vaccine_max_kill_values",
+   "constants": [
+    "HSA_VACCINE_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "lymphoma_cart_exhaustion.py",
+   "function": "triangular_mean",
+   "parameter": "p",
+   "constants": [
+    "ARMOURED"
+   ]
+  },
+  {
+   "module": "lymphoma_clearing_objective.py",
+   "function": "the_solver_keeps_an_agent_that_works_by_ending",
+   "parameter": "comp",
+   "constants": [
+    "SYSTEMIC"
+   ]
+  },
+  {
+   "module": "lymphoma_clearing_objective.py",
+   "function": "pinning_beats_the_margin_objective",
+   "parameter": "comp",
+   "constants": [
+    "SYSTEMIC"
+   ]
+  },
+  {
+   "module": "lymphoma_gap_closure.py",
+   "function": "bar_after_persistent_kill",
+   "parameter": "bar",
+   "constants": [
+    "DURABILITY_BAR_PER_DAY"
+   ]
+  },
+  {
+   "module": "lymphoma_graft.py",
+   "function": "share_of_the_required_log_kill",
+   "parameter": "burden",
+   "constants": [
+    "BURDEN"
+   ]
+  },
+  {
+   "module": "lymphoma_grounded_inputs.py",
+   "function": "_cells",
+   "parameter": "disease",
+   "constants": [
+    "LYM"
+   ]
+  },
+  {
+   "module": "lymphoma_grounded_inputs.py",
+   "function": "_dog",
+   "parameter": "disease",
+   "constants": [
+    "LYM"
+   ]
+  },
+  {
+   "module": "lymphoma_joint.py",
+   "function": "joint_report",
+   "parameter": "kill",
+   "constants": [
+    "CENTRAL"
+   ]
+  },
+  {
+   "module": "lymphoma_joint.py",
+   "function": "joint_report",
+   "parameter": "duty",
+   "constants": [
+    "CENTRAL"
+   ]
+  },
+  {
+   "module": "lymphoma_joint.py",
+   "function": "escape_matrix",
+   "parameter": "kill",
+   "constants": [
+    "CENTRAL"
+   ]
+  },
+  {
+   "module": "lymphoma_joint.py",
+   "function": "escape_matrix",
+   "parameter": "duty",
+   "constants": [
+    "CENTRAL"
+   ]
+  },
+  {
+   "module": "lymphoma_joint.py",
+   "function": "clock_table",
+   "parameter": "kill",
+   "constants": [
+    "CENTRAL"
+   ]
+  },
+  {
+   "module": "lymphoma_joint.py",
+   "function": "clock_table",
+   "parameter": "duty",
+   "constants": [
+    "CENTRAL"
+   ]
+  },
+  {
+   "module": "lymphoma_mortality.py",
+   "function": "whole_course",
+   "parameter": "irreversible_weight",
+   "constants": [
+    "IRREVERSIBLE_WEIGHT"
+   ]
+  },
+  {
+   "module": "lymphoma_mortality.py",
+   "function": "net_survival",
+   "parameter": "irreversible_weight",
+   "constants": [
+    "IRREVERSIBLE_WEIGHT"
+   ]
+  },
+  {
+   "module": "lymphoma_nk.py",
+   "function": "derive",
+   "parameter": "burden",
+   "constants": [
+    "BURDEN"
+   ]
+  },
+  {
+   "module": "lymphoma_pkpd.py",
+   "function": "derive",
+   "parameter": "target_kill",
+   "constants": [
+    "GROWTH_PER_DAY"
+   ]
+  },
+  {
+   "module": "lymphoma_scenarios.py",
+   "function": "lymphoma_combination_scenarios",
+   "parameter": "rab_max_kill_values",
+   "constants": [
+    "LYMPHOMA_RAB_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "lymphoma_scenarios.py",
+   "function": "lymphoma_immunotherapy_followon_scenarios",
+   "parameter": "immunotherapy_max_kill_values",
+   "constants": [
+    "LYMPHOMA_IMMUNOTHERAPY_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "lymphoma_survivability.py",
+   "function": "survivable",
+   "parameter": "cap",
+   "constants": [
+    "DEATH_CAP_DEFAULT"
+   ]
+  },
+  {
+   "module": "lymphoma_sustained.py",
+   "function": "it_mtx_agent",
+   "parameter": "mean_kill",
+   "constants": [
+    "IT_MTX_MEAN_KILL_DEFAULT"
+   ]
+  },
+  {
+   "module": "lymphoma_sustained.py",
+   "function": "minimal_it_mtx_window",
+   "parameter": "it_mtx_kill",
+   "constants": [
+    "IT_MTX_MEAN_KILL_DEFAULT"
+   ]
+  },
+  {
+   "module": "lymphoma_sustained.py",
+   "function": "it_mtx_derived_kill",
+   "parameter": "dose_mg",
+   "constants": [
+    "DOG_IT_MTX_DOSE_MG"
+   ]
+  },
+  {
+   "module": "lymphoma_sustained.py",
+   "function": "lawful_brain_window",
+   "parameter": "verdinexor_access",
+   "constants": [
+    "VERDINEXOR_CNS_ACCESS_MEASURED"
+   ]
+  },
+  {
+   "module": "mapk_resistance.py",
+   "function": "_dominant_mechanism",
+   "parameter": "clone_names",
+   "constants": [
+    "CLONE_NAMES"
+   ]
+  },
+  {
+   "module": "mapk_resistance.py",
+   "function": "run_monte_carlo_fixed_patient",
+   "parameter": "clone_names",
+   "constants": [
+    "CLONE_NAMES"
+   ]
+  },
+  {
+   "module": "mapk_resistance.py",
+   "function": "run_monte_carlo_two_compartment",
+   "parameter": "clone_names",
+   "constants": [
+    "CLONE_NAMES"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "localized_pihs_scenarios",
+   "parameter": "debulking_fraction",
+   "constants": [
+    "DEBULKING_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "combination_scenarios",
+   "parameter": "debulking_fraction",
+   "constants": [
+    "DEBULKING_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "combination_scenarios",
+   "parameter": "max_kill_2_values",
+   "constants": [
+    "CDK46_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "ccnu_combination_scenarios",
+   "parameter": "debulking_fraction",
+   "constants": [
+    "DEBULKING_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "ccnu_combination_scenarios",
+   "parameter": "max_kill_2_values",
+   "constants": [
+    "CCNU_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "ccnu_combination_scenarios",
+   "parameter": "exposure_days",
+   "constants": [
+    "CCNU_EXPOSURE_DAYS"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "csf1r_combination_scenarios",
+   "parameter": "debulking_fraction",
+   "constants": [
+    "DEBULKING_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "csf1r_combination_scenarios",
+   "parameter": "csf1r_max_kill_values",
+   "constants": [
+    "CSF1R_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "csf1r_combination_scenarios",
+   "parameter": "downstream_escape_fraction",
+   "constants": [
+    "CSF1R_DOWNSTREAM_ESCAPE_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "vaccine_followon_scenarios",
+   "parameter": "debulking_fraction",
+   "constants": [
+    "DEBULKING_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "vaccine_followon_scenarios",
+   "parameter": "vaccine_max_kill_values",
+   "constants": [
+    "VACCINE_MAX_KILL_SWEEP"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "localized_pulmonary_scenarios",
+   "parameter": "debulking_fraction",
+   "constants": [
+    "DEBULKING_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "localized_pulmonary_scenarios",
+   "parameter": "nodal_involvement_prob_values",
+   "constants": [
+    "NODAL_INVOLVEMENT_PROB_SWEEP"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "pulmonary_full_regimen_scenarios",
+   "parameter": "debulking_fraction",
+   "constants": [
+    "DEBULKING_FRACTION"
+   ]
+  },
+  {
+   "module": "mapk_scenarios.py",
+   "function": "pulmonary_full_regimen_scenarios",
+   "parameter": "nodal_involvement_prob_values",
+   "constants": [
+    "NODAL_INVOLVEMENT_PROB_SWEEP"
+   ]
+  },
+  {
+   "module": "melanoma_benchmark.py",
+   "function": "run_melanoma_benchmark",
+   "parameter": "anchors_path",
+   "constants": [
+    "DEFAULT_ANCHORS"
+   ]
+  },
+  {
+   "module": "melanoma_dsp.py",
+   "function": "nadina_schedule",
+   "parameter": "horizon",
+   "constants": [
+    "SURGERY_DAY"
+   ]
+  },
+  {
+   "module": "mutational_supply.py",
+   "function": "mutational_supply_report",
+   "parameter": "tmb_ratios",
+   "constants": [
+    "TMB_RATIO_SWEEP"
+   ]
+  },
+  {
+   "module": "osteosarcoma_benchmark.py",
+   "function": "_model_inputs",
+   "parameter": "horizon",
+   "constants": [
+    "MODEL_HORIZON_STEPS"
+   ]
+  },
+  {
+   "module": "osteosarcoma_benchmark.py",
+   "function": "_run_osteosarcoma_benchmark_staged",
+   "parameter": "anchors",
+   "constants": [
+    "DEFAULT_ANCHORS"
+   ]
+  },
+  {
+   "module": "osteosarcoma_benchmark.py",
+   "function": "run_osteosarcoma_benchmark",
+   "parameter": "anchors",
+   "constants": [
+    "DEFAULT_ANCHORS"
+   ]
+  },
+  {
+   "module": "single_patient.py",
+   "function": "driver_conditioned_arms",
+   "parameter": "driver_frequency",
+   "constants": [
+    "CANINE_HS_DRIVER_FREQUENCY"
+   ]
+  },
+  {
+   "module": "core/lymphoma_dormancy.py",
+   "function": "persister_margin",
+   "parameter": "f",
+   "constants": [
+    "CYCLING_FRACTION_DEFAULT"
+   ]
+  },
+  {
+   "module": "core/lymphoma_dormancy.py",
+   "function": "persister_margin",
+   "parameter": "r",
+   "constants": [
+    "RETAINED_TOLERANCE_DEFAULT"
+   ]
+  },
+  {
+   "module": "core/lymphoma_grounded.py",
+   "function": "escapes_to_close",
+   "parameter": "escapes",
+   "constants": [
+    "GROUNDED_ESCAPES"
+   ]
+  },
+  {
+   "module": "core/lymphoma_grounded.py",
+   "function": "search",
+   "parameter": "max_n",
+   "constants": [
+    "MAX_COMBO"
+   ]
+  },
+  {
+   "module": "core/lymphoma_search.py",
+   "function": "coverage_complete_combos",
+   "parameter": "max_n",
+   "constants": [
+    "MAX_COMBO"
+   ]
+  },
+  {
+   "module": "core/lymphoma_search.py",
+   "function": "closing_combos",
+   "parameter": "max_n",
+   "constants": [
+    "MAX_COMBO"
+   ]
+  },
+  {
+   "module": "core/lymphoma_universe.py",
+   "function": "brain_agents",
+   "parameter": "car_duty",
+   "constants": [
+    "IT_CAR_T_DUTY_CONSERVATIVE"
+   ]
+  }
+ ]
+}

@@ -3328,3 +3328,29 @@ def test_the_replicating_axis_is_searched_and_no_member_is_excluded_for_missing_
 
     # And the structural limit must still be recorded, since it is why nothing here is scored.
     assert "LINEAR" in R.THE_GATE_CANNOT_CHARGE_A_REPLICATING_AGENT["how_the_gate_charges"]
+
+
+def test_the_binding_time_censuses_are_snapshotted_and_bite_on_additions():
+    """M.122. Two ways a repair fails to reach the computation: a public function nothing calls, and a constant
+    frozen into a default argument at definition time. Both snapshots are DATA and this bites on ADDITIONS -- a
+    newly uncalled function must be declared with a reason, and the frozen-default census must still find the
+    figures CLAUDE.md names as load-bearing (if one vanishes the census has stopped looking)."""
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+    import uncalled_census as U
+    from canine_dsp import lymphoma_binding_time as B
+
+    # The detector must still catch a case it is known to have to flag. Two self-defeating bugs were caught
+    # only this way; without it a clean bill means nothing.
+    assert U.the_detector_catches_a_known_case(), "the uncalled detector has gone blind again"
+
+    d = U.undeclared(B.uncalled_snapshot(), U.census())
+    assert d["new_and_undeclared"] == [], (
+        "new public function with no computation caller and no declared reason: %s" % d["new_and_undeclared"])
+
+    # The unconnected repair this census was born to find must stay named until it is wired or withdrawn.
+    assert "derive_species_factor" in U.DECLARED
+    assert U.DECLARED["derive_species_factor"].startswith("UNCONNECTED REPAIR")
+
+    assert B.frozen_defaults()["count"] >= 59
+    assert B.the_load_bearing_figures_are_still_found()
