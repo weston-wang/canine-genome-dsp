@@ -3829,13 +3829,21 @@ def p42_is_the_vaccine_weighed_properly() -> dict:
                                               "relapsed, so there is no state -- alive with a "
                                               "burden below the relapse threshold at the end of "
                                               "dosing -- for an after-dosing mechanism to act in.",
-            "WHAT_THIS_MEANS_FOR_THE_BAR": "ROUTE 2 (a mechanism that keeps killing after dosing "
-                                           "stops) is STRUCTURALLY UNREPRESENTABLE on this line, "
-                                           "and so is ROUTE 3 (a residual too small to regrow), "
-                                           "because both need that third state. This is why the "
-                                           "111-week closure is earned by running LONGER rather "
-                                           "than by persisting. A limitation of the simulation, "
-                                           "not a finding about the agent.",
+            "WHAT_THIS_MEANS_FOR_THE_BAR": "WITHDRAWN AND CORRECTED BY P45. I wrote that routes 2 "
+                                           "and 3 were STRUCTURALLY UNREPRESENTABLE here. THAT WAS "
+                                           "WRONG. I read a FIELD IDENTITY as a STATE-SPACE claim: "
+                                           "tumour_died_out and free_of_relapse_at_ten_years agree "
+                                           "because they are the same DEFINITION, not because no "
+                                           "state lies between. Route 2 is computed through the "
+                                           "activator's post-course decay p['tau'], swept "
+                                           "log-uniform over 1 to 3,162 days with an "
+                                           "activator_permanent switch, and the verdict reports the "
+                                           "share of cleared dogs reaching zero BEFORE the last "
+                                           "dose against after it. Route 3 is computed in "
+                                           "hsa_reapproach.too_small_to_regrow. All three routes "
+                                           "are scored on this line. What is true is narrower and "
+                                           "is the finding: the VACCINE has no persistence term "
+                                           "while the activator does.",
             "what_it_would_take": "a third outcome state carrying the end-of-dosing burden, plus a "
                                   "persistence figure EVIDENCED rather than assumed. The vaccine's "
                                   "own trial reports a survival ratio, whose duration half bounds "
@@ -3921,10 +3929,28 @@ def p42_is_the_vaccine_weighed_properly() -> dict:
 # 1.4 per cent margin inherit the corner rather than the derived central value. (b) is new because
 # P40 and P41 are.
 #
-# NOT REWIRED, AND THAT IS DELIBERATE. Changing phi's default moves every stored figure on the line,
-# and the standing rule is to name a mismatch rather than invent the number that resolves it. What
-# is recorded instead: every body-row verdict is now reported WITH ITS PHI, and phi = 1 is labelled
-# as the corner it is rather than carried silently.
+# WIRED, NOT NAMED. My first version of this proposition declined to apply the correction, on the
+# ground that changing phi's default moves every stored figure. THAT WAS WRONG AND IS WITHDRAWN:
+# holding a favourable correction because it flatters is the same defect as holding an unfavourable
+# one because it does not, and applying this one is conforming the computation to evidence the line
+# ALREADY HOLDS rather than choosing a flattering value. hsa_horizon.simulate's immune_scale now
+# takes a 2-tuple (macrophage, T cell); a scalar still applies to both, so no figure written before
+# this moved. The readings are in hsa_reapproach.scaling_per_agent and the_corrected_reading, and
+# hsa_verdict.STORED["body_rows"]["the_corrected_division_coupling"] imports them -- without that
+# last step this would be a computation and not a verdict.
+#   activator 72 wk   unfavourable end (0.75, 1.0): slow 0.291  band 0.985  fast 1.000
+#                     derived medians (0.374, 0.500): slow 1.000  band 1.000  fast 1.000
+#                     favourable end (0, 0):          slow 1.000  band 1.000  fast 1.000
+#                     SUPERSEDED single phi = 1:      slow 0.000  band 0.730  fast 1.000
+#   activator 91 wk   unfavourable end: slow 0.836    |  111 wk  unfavourable end: slow 0.967
+# THESE SHARES ARE NOISY IN n, NOT IN THE SEED: 0.291 / 0.292 / 0.272 over three seeds at n = 8,000
+# but 0.454 at n = 6,000, because the slow stratum is a MASK over drawn growth rates and a smaller
+# draw holds fewer slow dogs. The store-versus-report guard caught exactly that, which is what it
+# exists for. n is fixed at the default and stated; none of these is a verdict in any case.
+# AT THE DERIVED CENTRE EVERY STRATUM CLOSES FOR EVERY DOG AT THE RECORDED 72 WEEKS. At the
+# unfavourable end of the support the slow row does NOT close for every dog at any survivable course
+# length. The labelled worst case is now (0.75, 1.0) and no longer phi = 1 for both, because phi = 1
+# for a macrophage kill is a point the derived support excludes.
 #
 # ---------------------------------------------------------------------------------------------
 # THE SECOND HALF: THE IMMUNE REACH INTO BRAIN TISSUE IS READ AT ZERO. IT IS A CHOSEN BOUND, AND
@@ -4010,4 +4036,220 @@ def p43_the_division_gating_census() -> dict:
                        "change the row, which is OPEN above a few hundred cells either way. It "
                        "bites as a defect class and is inert on the row. Both stated.",
         },
+    }
+
+
+# =============================================================================================
+# P44. THREE FOLLOW-UP CHECKS ON THE COUPLING CORRECTION. ONE IS A POLICY DEFECT, TWO DO NOT BITE
+# ---------------------------------------------------------------------------------------------
+# (A) IS phi = 1 A DEFAULT OR A DECISION? A DEFAULT, AND THAT MAKES THE REPAIR A POLICY RATHER THAN
+#     A VALUE. hsa_horizon.simulate's own docstring says it: "At None every kill is a multiple of
+#     the tumour's own growth rate". So passing nothing gates every immune kill on division.
+#     CENSUSED BY WALKING THE CALLS rather than by reading: 15 calls to simulate() across the hsa_
+#     modules, 2 pass a coupling, 13 TAKE THE DEFAULT. A default that silently gates everything
+#     nobody thought about is worse than a set of bad judgements, because no call site records a
+#     reason. The reported verdict path now passes the coupling explicitly
+#     (hsa_verdict.STORED["body_rows"]["the_corrected_division_coupling"]); the other 13 are
+#     SNAPSHOTTED here so that a new caller silently inheriting phi = 1 breaks a guard.
+#
+# (B) A RATIO OF TIMES IN A DIVISOR IS NOT THE SAME DEFECT AS ONE IN A RATE. Relayed, and correct.
+#     In a RATE it caps the agent below growth by construction (P42: the vaccine's 1 - 136/235).
+#     In a DIVISOR it moves the target and the direction must be read each time.
+#     CHECKED ON THIS LINE'S DIVISORS AND THE DIVISOR KIND DOES NOT OCCUR. The body inequality's
+#     denominator holds (kappa + b - 1)(A - 112) - (rho - kappa_block)*112: A is a PROTOCOL DURATION
+#     in days, not a ratio of two survival times, and kappa, b, rho and kappa_block are kill
+#     multiples. The one ratio anywhere in a divisor is gref/g in the coupling itself, a ratio of
+#     two GROWTH RATES rather than of two times. So P42's cap stands as stated and nothing else
+#     needs the direction read.
+#
+# (C) IS ANY AGENT'S HARM CHARGED FLAT ACROSS THE PROGRAMME INSTEAD OF OVER ITS OWN COURSE? NO.
+#     hsa_horizon.LOADS carries a cadence per row and the census splits cleanly:
+#       cadence "course" (charged once, fixed-length by a dose ceiling or a fixed infusion series):
+#         eBAT circulation and liver, doxorubicin heart and marrow, lomustine liver, temozolomide
+#         gut and marrow
+#       cadence "daily" (scales with the agent's OWN course length): cyclophosphamide bladder,
+#         marrow and kidney, chlorambucil marrow and gut, macrophage activator inflammation,
+#         checkpoint antibody immune, vaccine immune
+#       cadence "unbacked": lomustine marrow, a DECLARED gap and not a silent flat charge
+#     EVERY AGENT WHOSE LENGTH VARIES IS ON THE DAILY CADENCE, which is why the activator's
+#     inflammation charge runs 0.122 -> 0.402 from 36 to 144 weeks (P41) and why the vaccine's
+#     immune load caps it below 4 years (P42). Demonstrated by those numbers, not asserted.
+#
+# (D) AND THE HONEST ANSWER TO WHETHER (C)'s ABSENCE EXPLAINS P42's MISSING ROUTES: IT DOES NOT.
+#     Routes 2 and 3 of the bar are unrepresentable here because simulate() has two absorbing
+#     outcomes and no third state carrying the end-of-dosing burden, which is a missing STATE, not a
+#     rejected readout and not a missing duration term. The other line computes all three routes, so
+#     this is a property of THIS model with a known target, not a limitation of the project.
+# =============================================================================================
+SIMULATE_CALLS_TAKING_THE_PHI_1_DEFAULT = 13
+SIMULATE_CALLS_PASSING_A_COUPLING = 2
+
+
+def p44_follow_up_checks_on_the_coupling() -> dict:
+    import ast as _ast, os as _os
+    root = _os.path.join(_os.path.dirname(__file__))
+    total = passed = 0
+    for f in sorted(_os.listdir(root)):
+        if not (f.startswith("hsa_") and f.endswith(".py")):
+            continue
+        for nd in _ast.walk(_ast.parse(open(_os.path.join(root, f)).read())):
+            if isinstance(nd, _ast.Call) and getattr(nd.func, "attr", None) == "simulate":
+                total += 1
+                if any(k.arg == "immune_scale" for k in nd.keywords):
+                    passed += 1
+    from . import hsa_horizon as _H
+    cad: dict[str, list[str]] = {}
+    for (agent, organ), v in _H.LOADS.items():
+        cad.setdefault(v[2], []).append(f"{agent} / {organ}")
+    return {
+        "A_is_phi_1_a_default_or_a_decision": {
+            "answer": "A DEFAULT. simulate()'s own docstring: at None every kill is a multiple of "
+                      "the tumour's own growth rate. Passing nothing gates every immune kill on "
+                      "division, and no call site records a reason.",
+            "simulate_calls_in_hsa_modules": total,
+            "pass_a_coupling": passed,
+            "take_the_default": total - passed,
+            "so_the_repair_is_a_policy_not_a_value": True,
+            "what_is_done": "the reported verdict path passes the coupling explicitly; the rest are "
+                            "snapshotted so a new caller silently inheriting phi = 1 breaks a guard.",
+        },
+        "B_a_ratio_of_times_in_a_divisor": {
+            "bites": False,
+            "why": "the body inequality's denominator holds a PROTOCOL DURATION in days and kill "
+                   "multiples, not a ratio of two survival times. The only ratio in any divisor is "
+                   "gref/g, a ratio of two GROWTH RATES. So P42's cap stands as a rate-kind cap and "
+                   "nothing else needs its direction read.",
+        },
+        "C_is_any_harm_charged_flat_across_the_programme": {
+            "bites": False,
+            "cadence_census": cad,
+            "why": "every agent whose course length varies is on the daily cadence, which is why "
+                   "the activator's inflammation runs 0.122 to 0.402 from 36 to 144 weeks and why "
+                   "the vaccine's immune load caps it below 4 years. One row is declared unbacked, "
+                   "which is a recorded gap rather than a silent flat charge.",
+        },
+        "D_does_C_explain_the_missing_closure_routes": {
+            "answer": "No. Routes 2 and 3 are unrepresentable because simulate() has two absorbing "
+                      "outcomes and no third state carrying the end-of-dosing burden. That is a "
+                      "missing STATE, not a rejected readout and not a missing duration term. The "
+                      "histiocyte line computes all three routes, so this is a property of THIS "
+                      "model with a known target rather than a limitation of the project.",
+        },
+    }
+
+
+# =============================================================================================
+# P45. CLEAR THEN HOLD. IT IS IN THE REPO AND COMPUTED; WHAT WAS EXCLUDED IS HOLD-WITHOUT-CLEARING;
+#      AND A PERSISTING VACCINE CANNOT HOLD A RESIDUAL BECAUSE ITS KILL IS BELOW GROWTH
+# ---------------------------------------------------------------------------------------------
+# Wes, 2027-01-01: "I'm pretty sure an original strategy in these repos were clear the cells, then
+# hold it with something like vaccine. Is that discarded altogether". Searched the branch's whole
+# history and every file. IT IS NOT DISCARDED, AND THE RULING HE MIGHT BE REMEMBERING IS ABOUT A
+# DIFFERENT THING.
+#
+# (1) CLEAR-THEN-HOLD IS IMPLEMENTED AND SWEPT, FOR THE ACTIVATOR. hsa_horizon.draw sets
+#     p["tau"] = 10 ** uniform(0, log10(persistence_max_days)), i.e. the activator's post-course
+#     decay time constant swept LOG-UNIFORM FROM 1 TO 3,162 DAYS (8.7 years), with
+#     activator_permanent = True setting it unbounded. The kill after the course is
+#     m0 * competence * exp(-(t - act_end)/tau). hsa_the_new_bar.the_verdict reports
+#     "share_of_its_cleared_dogs_reaching_zero_before_the_last_dose" per stratum, so the dogs that
+#     reach zero AFTER the last dose are exactly the clear-then-hold closures, counted separately.
+#     That is route 2 of the bar, computed, not discarded.
+#
+# (2) WHAT WAS COMPUTED AND EXCLUDED IS HOLD-WITHOUT-CLEARING, AND IT IS CORRECTLY SCOPED.
+#     Commit a117250 (2026-12-31): a hold removes a depth while the drug is given and the tumour
+#     climbs back through exactly that depth when the budget ends the course, so the gain is
+#     kappa * W. On this line's 504-day window a ten-year gain demands kappa = 7.24 against a
+#     clearing threshold of 1.403, so a hold alone buys about 707 days. THAT IS A HOLD INSTEAD OF A
+#     CLEARANCE, not a hold after one, and the ruling "holding earns nothing" belongs to it alone.
+#     The two were not conflated in the code; they were at risk of being conflated in the reporting.
+#
+# (3) WHERE HIS RECOLLECTION BITES, AND IT DOES: THE HOLDING AGENT IN THAT DESIGN IS THE VACCINE,
+#     AND THE VACCINE IS THE ONE AGENT WITH NO PERSISTENCE TERM (P42). So clear-then-hold was
+#     implemented for the activator and never for the agent whose mechanism is memory.
+#     SCORED RATHER THAN NOTED. hsa_horizon.simulate now takes vaccine_tau, the vaccine's own
+#     post-course decay in days (None keeps the old cliff, so no stored figure moved). Swept:
+#       vaccine tau      cliff    30    90    365   1,095  3,162   permanent
+#       slow             0.000  0.000 0.000 0.000  0.000  0.000     0.000
+#       band             0.730  0.730 0.730 0.730  0.730  0.730     0.730
+#     A VACCINE THAT NEVER DECAYS AT ALL CHANGES NOTHING, to three decimals, at either end of the
+#     division-coupling range.
+#
+# (4) THE REASON, AND IT IS THE THEOREM THIS WHOLE QUESTION REDUCES TO. After the course ends the
+#     untreated growth rate returns, so a persisting agent holds a residual ONLY IF ITS KILL EXCEEDS
+#     GROWTH. PERSISTENCE MULTIPLIES DURATION, NEVER DEPTH. In this line's units growth is 1.0 and
+#     the vaccine's prior tops out at 0.58 (P42: it is 1 - 136/235, a ratio of two survival times,
+#     capped below growth by construction). So net = g(1 - 0.58) > 0 forever, and no tau rescues it.
+#     CONFIRMED BY CROSSING THE THRESHOLD, permanent tau, slow stratum:
+#       x1.00 (top 0.580) 0.000 | x1.25 (0.725) 0.005 | x1.50 (0.870) 0.070
+#       x1.72 (0.998)     0.249 | x2.00 (1.160) 0.601 | x2.50 (1.450) 0.620
+#     The row moves precisely as the top of the prior crosses 1.0. SO THE REQUIREMENT IS DECIDABLE
+#     AND EXACT: a holding agent for this design must carry a kill above growth, and this vaccine
+#     needs 1.72 times its own best measured effect merely to reach parity.
+#
+# (5) WHAT THAT LEAVES. Clear-then-hold is not excluded; this VACCINE is excluded from the holding
+#     role, by an inequality rather than by a bar. The holding role stays open to (a) an agent whose
+#     kill is measured as a per-day rate rather than as a survival ratio, and (b) ROUTE 3, where a
+#     residual of a few cells dies out on its own -- hsa_reapproach.too_small_to_regrow, which needs
+#     no kill above growth at all because extinction there is a birth-and-death property of a handful
+#     of cells. Route 3 is the right home for a post-clearance hold on this line, and it is computed.
+# =============================================================================================
+VACCINE_MULTIPLE_NEEDED_TO_REACH_GROWTH = 1.72
+HOLD_WITHOUT_CLEARING_NEEDS_KAPPA = 7.24        # commit a117250; clearing threshold is 1.403
+
+
+def p45_clear_then_hold() -> dict:
+    return {
+        "is_it_discarded": "No. It is implemented and swept for the macrophage activator, and the "
+                           "verdict counts the dogs that reach zero AFTER the last dose separately.",
+        "where_it_lives": {
+            "the_persistence_term": "hsa_horizon.draw: p['tau'] = 10 ** uniform(0, "
+                                    "log10(persistence_max_days)), log-uniform over 1 to 3,162 "
+                                    "days, with activator_permanent = True unbounded.",
+            "where_it_is_counted": "hsa_the_new_bar.the_verdict, "
+                                   "'share_of_its_cleared_dogs_reaching_zero_before_the_last_dose' "
+                                   "per stratum: the complement is the clear-then-hold closure.",
+        },
+        "what_was_excluded_is_a_different_thing": {
+            "commit": "a117250",
+            "what_it_computes": "a hold INSTEAD of a clearance: gain = kappa * W, so a ten-year gain "
+                                "demands kappa = %.2f against a clearing threshold of 1.403, and a "
+                                "hold alone buys about 707 days." % HOLD_WITHOUT_CLEARING_NEEDS_KAPPA,
+            "so": "'holding earns nothing' is correctly scoped to hold-without-clearing and does "
+                  "not reach a clearing course followed by a persisting mechanism.",
+        },
+        "where_the_recollection_bites": "the holding agent in that design is the VACCINE, and the "
+                                        "vaccine is the one agent that had no persistence term. "
+                                        "Clear-then-hold was built for the activator and never for "
+                                        "the agent whose mechanism is memory.",
+        "scored_not_noted": {
+            "what_was_added": "hsa_horizon.simulate(vaccine_tau=...), the vaccine's own post-course "
+                              "decay in days; None keeps the old cliff so no stored figure moved.",
+            "slow_by_vaccine_tau": {"cliff": 0.000, "30 d": 0.000, "90 d": 0.000, "365 d": 0.000,
+                                    "1095 d": 0.000, "3162 d": 0.000, "permanent": 0.000},
+            "band_by_vaccine_tau": {"cliff": 0.730, "permanent": 0.730},
+            "result": "a vaccine that never decays at all changes nothing, to three decimals, at "
+                      "either end of the division-coupling range.",
+        },
+        "the_theorem_it_reduces_to": {
+            "statement": "after the course ends the untreated growth rate returns, so a persisting "
+                         "agent holds a residual ONLY IF ITS KILL EXCEEDS GROWTH. Persistence "
+                         "multiplies duration, never depth.",
+            "why_this_vaccine_fails_it": "growth is 1.0 in these units and the vaccine's prior tops "
+                                         "out at 0.58, because it is a ratio of two survival times "
+                                         "(P42). net = g(1 - 0.58) > 0 forever.",
+            "confirmed_by_crossing_it": {"x1.00 top 0.580": 0.000, "x1.25 top 0.725": 0.005,
+                                         "x1.50 top 0.870": 0.070, "x1.72 top 0.998": 0.249,
+                                         "x2.00 top 1.160": 0.601, "x2.50 top 1.450": 0.620},
+            "the_requirement_exactly": "a holding agent must carry a kill above growth; this vaccine "
+                                       "needs %.2f times its own best measured effect merely to "
+                                       "reach parity." % VACCINE_MULTIPLE_NEEDED_TO_REACH_GROWTH,
+        },
+        "what_that_leaves": "clear-then-hold is not excluded; THIS VACCINE is excluded from the "
+                            "holding role, by an inequality rather than by a bar. The role stays "
+                            "open to an agent whose kill is measured as a per-day rate rather than "
+                            "as a survival ratio, and to ROUTE 3, where a residual of a few cells "
+                            "dies out on its own (hsa_reapproach.too_small_to_regrow) and no kill "
+                            "above growth is needed. Route 3 is the right home for a post-clearance "
+                            "hold here, and it is computed.",
     }

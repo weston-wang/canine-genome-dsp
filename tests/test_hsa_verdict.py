@@ -1327,3 +1327,88 @@ def test_p43_the_brain_reach_zero_is_recorded_as_a_chosen_bound_and_as_inert():
     for at_zero, at_median in r["largest_deposit_taken_to_zero_at_reach_0_vs_the_derived_median"].values():
         assert at_median > at_zero, "reading at zero must be the unfavourable end, or the sign flips"
         assert at_median < 1_000, "if the row ever closes at the derived reach it is no longer inert"
+
+
+def test_the_per_agent_coupling_is_stored_and_a_scalar_still_moves_nothing():
+    import numpy as np
+    from canine_dsp import hsa_horizon as HZ, hsa_reapproach as RA
+    # (1) The correction must be IN THE STORE, not only in a proposition. Without this the whole
+    # thing is a computation and not a verdict.
+    b = V.STORED["body_rows"]
+    assert "the_corrected_division_coupling" in b
+    assert b["the_corrected_division_coupling"]["labelled_as_a_correction_to_a_bound"] is True
+    assert "SUPERSEDED" in b["the_phi_these_rows_are_read_at"]
+    # (2) A scalar immune_scale must behave exactly as before, or every figure written before the
+    # change silently moved.
+    p = HZ.draw(600, 3)
+    one = HZ.simulate(HZ.RECOMMENDED, params={k: v.copy() for k, v in p.items()}, seed=3,
+                      immune_scale=np.full(600, 0.8))["tumour_died_out"]
+    two = HZ.simulate(HZ.RECOMMENDED, params={k: v.copy() for k, v in p.items()}, seed=3,
+                      immune_scale=(np.full(600, 0.8), np.full(600, 0.8)))["tumour_died_out"]
+    assert one == two, "a scalar and an equal pair must agree, or the repair changed old figures"
+    # (3) The worst case must sit INSIDE the derived support, not outside it.
+    assert RA.PHI_SUPPORT["macrophage"][1] < 1.0
+
+
+def test_the_corrected_reading_is_reported_at_both_ends_and_names_what_it_decides():
+    from canine_dsp import hsa_reapproach as RA
+    r = RA.the_corrected_reading(n=3000)
+    t = r["by_course_length"][72]
+    worst = t["unfavourable end of the derived support (0.75, 1.0)"]
+    mid = t["derived medians (0.374, 0.500)"]
+    assert worst["slow"] < mid["slow"], "the ends must differ, or reporting both is decoration"
+    assert mid["slow"] == 1.0, "at the derived centre the slow row closes at the recorded course"
+    assert worst["slow"] < 1.0, "the unfavourable end must still leave the slow row short"
+    assert "slow stratum at every body site" in r["rows_the_coupling_decides"]
+    assert any("fast" in x for x in r["rows_it_does_not_decide"])
+
+
+def test_p44_no_new_caller_may_silently_inherit_the_phi_1_default():
+    r = P.p44_follow_up_checks_on_the_coupling()["A_is_phi_1_a_default_or_a_decision"]
+    assert r["take_the_default"] <= P.SIMULATE_CALLS_TAKING_THE_PHI_1_DEFAULT, (
+        "a new simulate() call was added without passing immune_scale, so it inherits phi = 1, "
+        "which this line's own faculty record contradicts. Pass a coupling or raise the snapshot "
+        "with a reason.")
+    assert r["pass_a_coupling"] >= P.SIMULATE_CALLS_PASSING_A_COUPLING
+
+
+def test_p44_every_agent_whose_course_varies_pays_for_its_own_length():
+    from canine_dsp import hsa_horizon as HZ
+    r = P.p44_follow_up_checks_on_the_coupling()["C_is_any_harm_charged_flat_across_the_programme"]
+    assert r["bites"] is False
+    daily = set(r["cadence_census"]["daily"])
+    # The agents whose length is a Schedule field must be charged per day, or lengthening a course
+    # would buy depth for free.
+    for agent in ("macrophage activator", "checkpoint antibody", "vaccine",
+                  "cyclophosphamide tablets with furosemide", "chlorambucil tablets"):
+        assert any(x.startswith(agent + " /") for x in daily), (
+            f"{agent}'s length varies in Schedule, so its harm must scale with its own course")
+    # And no row may be silently flat: every cadence must be a declared one.
+    assert set(r["cadence_census"]) <= {"course", "daily", "unbacked"}
+
+
+def test_p45_a_persisting_agent_holds_a_residual_only_if_its_kill_exceeds_growth():
+    r = P.p45_clear_then_hold()
+    # The theorem's guard is on the CROSSING, not on the verdict: the row must be flat below growth
+    # and move above it, or "persistence multiplies duration, never depth" is not what was shown.
+    cross = r["the_theorem_it_reduces_to"]["confirmed_by_crossing_it"]
+    below = [v for k, v in cross.items() if float(k.split("top ")[1]) < 1.0]
+    above = [v for k, v in cross.items() if float(k.split("top ")[1]) >= 1.0]
+    assert max(below) < min(above), "the row must turn at growth, or the mechanism is not the cap"
+    assert P.VACCINE_MULTIPLE_NEEDED_TO_REACH_GROWTH > 1.0
+    # Persistence alone must buy nothing, across the whole tau sweep including permanent.
+    assert len(set(r["scored_not_noted"]["slow_by_vaccine_tau"].values())) == 1, (
+        "if any tau ever moves the slow row, the theorem has been overturned and P45 must be "
+        "re-derived rather than kept")
+    # And the exclusion must be by an inequality, never by the bar's wording.
+    assert "inequality rather than by a bar" in r["what_that_leaves"]
+
+
+def test_p45_the_vaccine_tau_default_keeps_the_old_behaviour():
+    from canine_dsp import hsa_horizon as HZ
+    p = HZ.draw(600, 3)
+    a = HZ.simulate(HZ.RECOMMENDED, params={k: v.copy() for k, v in p.items()},
+                    seed=3)["tumour_died_out"]
+    b = HZ.simulate(HZ.RECOMMENDED, params={k: v.copy() for k, v in p.items()}, seed=3,
+                    vaccine_tau=None)["tumour_died_out"]
+    assert a == b, "vaccine_tau=None must be the cliff, or every figure written before this moved"

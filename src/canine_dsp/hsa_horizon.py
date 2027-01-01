@@ -376,7 +376,7 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
 def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bool = False,
              params: dict | None = None, persistence_max_days: float = 3162.0,
              pulse: tuple | None = None, birth_rate=None, pulses: tuple = (),
-             immune_scale=None) -> dict:
+             immune_scale=None, vaccine_tau=None) -> dict:
     # ``immune_scale`` (one per draw) multiplies the two IMMUNE kills only. At None every kill is a
     # multiple of the tumour's own growth rate (the line's standing choice). Passing
     # (g_ref / g) ** (1 - phi) moves the immune kills toward a fixed per-day rate (phi = 0),
@@ -442,12 +442,31 @@ def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bo
         else:
             m = p["m0"] * comp_macrophage * np.exp(-(t - act_end) / p["tau"])
         v = 0.0
+        # VACCINE PERSISTENCE AFTER ITS LAST DOSE (2027-01-01, P45). Wes: the original design was
+        # clear the cells, then hold with something like a vaccine. The activator has carried a
+        # post-course decay (p["tau"]) since the start; the vaccine had a HARD CLIFF, so the one
+        # agent whose mechanism is memory was the one given no memory. vaccine_tau is the vaccine's
+        # own decay time constant in days after vac_end; None keeps the cliff, so every figure
+        # written before this is unchanged.
+        if vaccine_tau is not None and t >= vac_end:
+            ramp = min(1.0, (vac_end - 30) / 21.0)
+            lever = 1.0 + (p["lever"] - 1.0) * comp
+            v = ((p["vaccine"] * comp) * ramp
+                 * np.exp(-(t - vac_end) / np.asarray(vaccine_tau, dtype=float)))
         if 30 <= t < vac_end:
             ramp = min(1.0, (t - 30) / 21.0)
             lever = 1.0 + (p["lever"] - 1.0) * comp     # the checkpoint antibody is T-cell borne
             v = (p["vaccine"] * comp) * ramp * (lever if BLOCK_DAYS <= t < chk_end else 1.0)
         if immune_scale is not None:
-            m, v = m * immune_scale, v * immune_scale
+            # PER-AGENT FROM 2027-01-01 (P43). A 2-tuple applies its own coupling to each immune
+            # kill: (macrophage_scale, t_cell_scale). hsa_mechanism_pairing.FACULTY_REQUIRED lists
+            # "a_cycling_cell" for the three cytotoxics and for NO immune agent, so charging one
+            # exponent to both contradicts this line's own faculty record. A scalar still applies to
+            # both, so every stored figure written before this is unchanged.
+            if isinstance(immune_scale, tuple):
+                m, v = m * immune_scale[0], v * immune_scale[1]
+            else:
+                m, v = m * immune_scale, v * immune_scale
         kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
         net_v, net_i = base - g * kill_v, base - g * m
         for pop, net, frac, thinned in ((visible, net_v, frac_v, thinned_v),

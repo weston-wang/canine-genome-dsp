@@ -7676,3 +7676,82 @@ to 19 per cent of the closable deposit and does not change the row, which is ope
 cells either way. On this line the zero is the **unfavourable** bound, so it biases against closing
 rather than for it — the opposite direction from the lymph node case. It bites as a defect class and
 is inert on the row. Both stated.
+
+## 2027-01-01 — Clear then hold: not discarded, and the vaccine cannot be the holding agent (P45)
+
+Wes: "I'm pretty sure an original strategy in these repos were clear the cells, then hold it with
+something like vaccine. Is that discarded altogether". Searched the whole history and every file.
+
+**It is not discarded. It is implemented and swept, for the macrophage activator.** `hsa_horizon.draw`
+sets `p["tau"] = 10 ** uniform(0, log10(persistence_max_days))`, the activator's post-course decay
+time constant, swept log-uniform over 1 to 3,162 days (8.7 years), with `activator_permanent = True`
+making it unbounded. `hsa_the_new_bar.the_verdict` reports
+`share_of_its_cleared_dogs_reaching_zero_before_the_last_dose` per stratum, so the dogs reaching zero
+*after* the last dose are counted separately, and those are exactly the clear-then-hold closures.
+That is route 2 of the bar, computed.
+
+**What was computed and excluded is a different thing, and is correctly scoped.** Commit `a117250`
+computes a hold *instead of* a clearance: the tumour climbs back through exactly the depth the drug
+removed once the budget ends the course, so the gain is κ × W, and a ten-year gain on this line's
+504-day window demands κ = 7.24 against a clearing threshold of 1.403 — a hold alone buys about 707
+days. "Holding earns nothing" belongs to that and does not reach a clearing course followed by a
+persisting mechanism.
+
+**Where the recollection bites, and it does.** The holding agent in that design is the vaccine, and
+the vaccine is the one agent with no persistence term at all (P42). Clear-then-hold was built for the
+activator and never for the agent whose mechanism is memory. Scored rather than noted:
+`simulate(vaccine_tau=...)` now gives the vaccine its own post-course decay (`None` keeps the old
+cliff, so no stored figure moved).
+
+| vaccine τ | cliff | 30 d | 90 d | 365 d | 1,095 d | 3,162 d | permanent |
+|---|---|---|---|---|---|---|---|
+| slow | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| band | 0.730 | 0.730 | 0.730 | 0.730 | 0.730 | 0.730 | 0.730 |
+
+A vaccine that never decays at all changes nothing, at either end of the division-coupling range.
+
+**The theorem this reduces to.** After the course ends the untreated growth rate returns, so a
+persisting agent holds a residual **only if its kill exceeds growth**. Persistence multiplies
+duration, never depth. Growth is 1.0 in these units and the vaccine's prior tops out at 0.58, because
+it is 1 − 136/235, a ratio of two survival times (P42). So `net = g(1 − 0.58) > 0` forever and no τ
+rescues it. Confirmed by crossing the threshold, permanent τ, slow stratum: ×1.00 (top 0.580) → 0.000,
+×1.25 (0.725) → 0.005, ×1.50 (0.870) → 0.070, ×1.72 (0.998) → 0.249, ×2.00 (1.160) → 0.601, ×2.50
+(1.450) → 0.620. The row turns precisely as the top of the prior crosses growth. **A holding agent
+must carry a kill above growth, and this vaccine needs 1.72 times its own best measured effect merely
+to reach parity.**
+
+**What that leaves.** Clear-then-hold is not excluded; *this vaccine* is excluded from the holding
+role, by an inequality rather than by a bar. The role stays open to an agent whose kill is measured
+as a per-day rate rather than as a survival ratio, and to **route 3**, where a residual of a few cells
+dies out on its own (`hsa_reapproach.too_small_to_regrow`) and no kill above growth is needed. Route
+3 is the right home for a post-clearance hold here, and it is computed.
+
+### Correction to P42, made in the same session
+
+P42 said routes 2 and 3 were **structurally unrepresentable** on this line. **That was wrong and is
+withdrawn.** I read a field identity as a state-space claim: `tumour_died_out` and
+`free_of_relapse_at_ten_years` agree because they are the same definition, not because no state lies
+between. Route 2 is computed through the activator's `tau`; route 3 in `too_small_to_regrow`. All
+three routes are scored here. What survives is narrower and is the real finding: the vaccine has no
+persistence term while the activator does.
+
+### Three follow-up checks on the coupling correction (P44)
+
+**φ = 1 is a default, not a decision, so the repair is a policy.** `simulate`'s own docstring says it:
+at `None` every kill is a multiple of growth. Censused by walking the calls: **15 calls to `simulate`
+across the `hsa_` modules, 2 pass a coupling, 13 take the default.** A default that silently gates
+anything nobody thought about is worse than a set of bad judgements, because no call site records a
+reason. The reported verdict path now passes the coupling explicitly, and the other 13 are
+snapshotted so a new caller silently inheriting φ = 1 breaks a guard.
+
+**A ratio of times in a divisor is not the same defect as one in a rate — and the divisor kind does
+not occur here.** The body inequality's denominator holds a protocol duration in days and kill
+multiples, not a ratio of two survival times; the only ratio in any divisor is `gref/g`, a ratio of
+two growth rates. So P42's cap stands as a rate-kind cap.
+
+**No agent's harm is charged flat across the programme.** `LOADS` carries a cadence per row:
+`course` for the fixed-length agents (eBAT, doxorubicin, lomustine liver, temozolomide), `daily` for
+every agent whose length varies (the two tablets, the activator, the checkpoint antibody, the
+vaccine), and one declared `unbacked` row (lomustine marrow). That is why the activator's inflammation
+charge runs 0.122 → 0.402 from 36 to 144 weeks and why the vaccine's immune load caps it below four
+years.

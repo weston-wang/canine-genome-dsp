@@ -1401,3 +1401,79 @@ def body_rows_joint(table: np.ndarray | None = None, n: int = 200_000, seed: int
             "at_the_recorded_point__72_weeks_phi_1": round(float(table[WEEKS.index(72), -1, k]), 3),
         }
     return out
+
+
+# =============================================================================================
+# PER-AGENT DIVISION COUPLING, WIRED (2027-01-01, P43). THE CORRECTION IS APPLIED, NOT NAMED.
+# ---------------------------------------------------------------------------------------------
+# scaling() charged ONE phi to both immune kills. hsa_mechanism_pairing.FACULTY_REQUIRED lists
+# "a_cycling_cell" for the three cytotoxics and for NO immune agent, so one exponent across both
+# contradicts this line's own faculty record. The correction happens to run IN FAVOUR of the
+# programme, which is not a reason to hold it: holding a favourable correction because it flatters
+# is the same defect as holding an unfavourable one because it does not. It is applied here and
+# labelled as a correction to a BOUND, not reported as progress in the medicine.
+#
+# THE RANGE AND ITS SOURCE. phi_prior(cell=...) is uniform(0, 0.5) + uniform(0, 0.5) for a T cell
+# and uniform(0, 0.5) + uniform(0, 0.25) for a macrophage: supports [0, 1.0] and [0, 0.75],
+# medians 0.500 and 0.374. Derived from a supply exponent and a recognition exponent (PHI_DERIVED),
+# graded DERIVED, not measured. The activator is the MACROPHAGE agent; the vaccine's T-cell arm and
+# the checkpoint antibody are the T-CELL agents.
+# =============================================================================================
+PHI_SUPPORT = {"macrophage": (0.0, 0.75), "t_cell": (0.0, 1.0)}
+PHI_MEDIAN = {"macrophage": 0.374, "t_cell": 0.500}
+
+
+def scaling_per_agent(n: int = 8000, seed: int = 41, weeks=(72, 91, 111)) -> dict:
+    """scaling() with a separate coupling for the macrophage kill and the T-cell kill.
+
+    Reported at BOTH ENDS of the derived support and at its medians, with the old single-exponent
+    phi = 1 reading kept as the labelled worst case.
+    """
+    pc, g, masks = _setup(n, seed)
+    gref = float(np.median(g))
+    readings = {
+        "unfavourable end of the derived support (0.75, 1.0)": (0.75, 1.0),
+        "derived medians (0.374, 0.500)": (PHI_MEDIAN["macrophage"], PHI_MEDIAN["t_cell"]),
+        "favourable end of the derived support (0.0, 0.0)": (0.0, 0.0),
+        "SUPERSEDED single exponent phi = 1 (1.0, 1.0)": (1.0, 1.0),
+    }
+    out = {}
+    for w in weeks:
+        s = dataclasses.replace(H.RECOMMENDED, activator_weeks=w)
+        out[w] = {}
+        for label, (pm, pt) in readings.items():
+            sc = ((gref / g) ** (1 - pm), (gref / g) ** (1 - pt))
+            out[w][label] = _run(pc, masks, seed, s, immune_scale=sc)
+    return out
+
+
+def the_corrected_reading(n: int = 8000, seed: int = 41) -> dict:
+    """What course length the corrected reading needs, and what the single exponent cost."""
+    t = scaling_per_agent(n=n, seed=seed, weeks=(72, 91, 111))
+    worst = "unfavourable end of the derived support (0.75, 1.0)"
+    old = "SUPERSEDED single exponent phi = 1 (1.0, 1.0)"
+    return {
+        "what_was_wrong": "one division-coupling exponent charged to both immune kills, against "
+                          "hsa_mechanism_pairing.FACULTY_REQUIRED, which requires a cycling cell of "
+                          "the three cytotoxics and of no immune agent.",
+        "the_range_and_its_source": {"support": PHI_SUPPORT, "medians": PHI_MEDIAN,
+                                     "source": "PHI_DERIVED: a supply exponent and a recognition "
+                                               "exponent. Graded DERIVED, not measured.",
+                                     "which_agent_is_which": "the activator is the macrophage "
+                                                             "agent; the vaccine's T-cell arm and "
+                                                             "the checkpoint antibody are the "
+                                                             "T-cell agents."},
+        "by_course_length": t,
+        "the_worst_case_is_now_inside_the_support": (
+            "the labelled worst case is the UNFAVOURABLE END of the derived support, (0.75, 1.0), "
+            "not phi = 1 for both. phi = 1 for the macrophage kill is OUTSIDE its support, so the "
+            "old reading was not a corner of the prior but a point the prior excludes."),
+        "rows_the_coupling_decides": ("slow stratum at every body site",
+                                      "band stratum at courses of 72 weeks or less"),
+        "rows_it_does_not_decide": ("fast stratum at any body site",
+                                    "a T-cell-INVISIBLE brain deposit (routes 4 and 14): there is "
+                                    "no T-cell kill to couple",
+                                    "any row carried by radiation or by an operation, neither of "
+                                    "which is an immune kill"),
+        "labelled_as_a_correction_to_a_bound": True,
+    }

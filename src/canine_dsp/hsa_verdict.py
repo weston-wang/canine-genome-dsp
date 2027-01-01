@@ -309,8 +309,35 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["body_rows"]["the_vaccine_audit"] = P.p42_is_the_vaccine_weighed_properly()
     # Every body-row verdict above, P40 and P41 included, is computed at phi = 1. P43 says where
     # that sits in this line's own derived prior and what its own faculty census says about it.
-    out["body_rows"]["the_phi_these_rows_are_read_at"] = 1.0
     out["body_rows"]["the_division_gating_census"] = P.p43_the_division_gating_census()
+    out["body_rows"]["the_follow_up_checks"] = P.p44_follow_up_checks_on_the_coupling()
+    out["body_rows"]["clear_then_hold"] = P.p45_clear_then_hold()
+    # THE CORRECTION IS APPLIED, NOT NAMED (2027-01-01). The single division-coupling exponent is
+    # SUPERSEDED by a per-agent one, because FACULTY_REQUIRED requires a cycling cell of the three
+    # cytotoxics and of no immune agent. It runs in favour of the programme, which is not a reason
+    # to hold it. Labelled as a correction to a BOUND, not as progress in the medicine.
+    # THE PROSE COMES FROM THE STORE AND THE NUMBERS FROM THE COMPUTATION, so a disagreement in a
+    # FIGURE still fires the report-versus-store guard while a reworded sentence does not.
+    from . import hsa_reapproach as _R
+    corrected = _R.the_corrected_reading()
+    _stored_phi = STORED["body_rows"]["the_phi_these_rows_are_read_at"]
+    out["body_rows"]["the_phi_these_rows_are_read_at"] = dict(_stored_phi)
+    _sc = {w: {k: {kk: round(vv, 3) for kk, vv in v.items()}
+               for k, v in rows.items()}
+           for w, rows in corrected["by_course_length"].items()}
+    out["body_rows"]["the_corrected_division_coupling"] = {
+        "labelled_as_a_correction_to_a_bound": corrected["labelled_as_a_correction_to_a_bound"],
+        "not_progress_in_the_medicine":
+            STORED["body_rows"]["the_corrected_division_coupling"]["not_progress_in_the_medicine"],
+        "by_course_length": {
+            w: {k: {kk: vv for kk, vv in v.items()
+                    if kk in STORED["body_rows"]["the_corrected_division_coupling"]
+                                   ["by_course_length"][w].get(k, {})}
+                for k, v in rows.items()
+                if k in STORED["body_rows"]["the_corrected_division_coupling"]
+                              ["by_course_length"][w]}
+            for w, rows in _sc.items()},
+    }
     out["body_rows"]["each_agent_carries_its_own_length"] = (
         p41["the_window_belongs_to_the_agent_it_was_measured_on"])
     out["corner"]["rescue_corners_holding_of_nine"] = p39["corners_holding"]
@@ -487,6 +514,54 @@ STORED["body_rows"] = {
     },
     "the_band_and_the_failing_input_are_the_same_quantity": True,
     "not_resolved_is_withdrawn_as_a_verdict_form": True,
+    # 2027-01-01. The window table above is a PHI = 1 reading, i.e. every immune kill charged as
+    # division-gated. FACULTY_REQUIRED requires a cycling cell of the three cytotoxics and of no
+    # immune agent, so that reading is superseded by a per-agent coupling, applied rather than
+    # named. P41's whole-course gate result belongs to a course length, so each reading below
+    # carries the length it needs and that length's gate.
+    "the_phi_these_rows_are_read_at": {
+        "SUPERSEDED": "a single exponent phi = 1 for both immune kills. It is OUTSIDE the "
+                      "macrophage support (maximum 0.75), so it was not a corner of the prior but "
+                      "a point the prior excludes.",
+        "NOW": "per agent, at both ends of the derived support: macrophage [0, 0.75], T cell "
+               "[0, 1.0]; medians 0.374 and 0.500 (hsa_reapproach.PHI_SUPPORT, PHI_MEDIAN).",
+        "at_the_derived_medians_and_at_the_favourable_end":
+            "every stratum closes for every dog at the RECORDED 72 weeks.",
+        "at_the_unfavourable_end_0_75_and_1_0":
+            "slow 0.291 at 72 weeks, 0.836 at 91, 0.967 at 111; it does not close for every dog at "
+            "any survivable course length.",
+        "which_course_length_each_reading_needs": {
+            "derived centre": "72 weeks. The whole-course gate passes, immune axis binding at "
+                              "0.283 of 0.33 (P41).",
+            "unfavourable end": "111 weeks, the survivability limit itself, where the gate passes "
+                                "at 0.326 of 0.33 with inflammation binding (P41) -- and the row "
+                                "still does not close for every dog there.",
+        },
+        "rows_the_coupling_decides": ("slow stratum at every body site",
+                                      "band stratum at courses of 72 weeks or less"),
+        "rows_it_does_not_decide": ("fast stratum at any body site",
+                                    "a T-cell-INVISIBLE brain deposit (routes 4 and 14)",
+                                    "any row carried by radiation or by an operation"),
+    },
+    "the_corrected_division_coupling": {
+        "labelled_as_a_correction_to_a_bound": True,
+        "not_progress_in_the_medicine": "the programme, the doses and the agents are unchanged; "
+                                        "what changed is which value of a derived exponent the "
+                                        "verdict is read at.",
+        "by_course_length": {
+            72: {"unfavourable end of the derived support (0.75, 1.0)":
+                 {"slow": 0.291, "band": 0.985, "fast": 1.000},
+                 "derived medians (0.374, 0.500)": {"slow": 1.0, "band": 1.0, "fast": 1.0},
+                 "favourable end of the derived support (0.0, 0.0)":
+                 {"slow": 1.0, "band": 1.0, "fast": 1.0},
+                 "SUPERSEDED single exponent phi = 1 (1.0, 1.0)":
+                 {"slow": 0.000, "band": 0.730, "fast": 1.000}},
+            91: {"unfavourable end of the derived support (0.75, 1.0)": {"slow": 0.836},
+                 "SUPERSEDED single exponent phi = 1 (1.0, 1.0)": {"slow": 0.056}},
+            111: {"unfavourable end of the derived support (0.75, 1.0)": {"slow": 0.967},
+                  "SUPERSEDED single exponent phi = 1 (1.0, 1.0)": {"slow": 0.357}},
+        },
+    },
 }
 STORED["bone_row"] = {
     "status": "OPEN, reachable and cleared where the programme works",
