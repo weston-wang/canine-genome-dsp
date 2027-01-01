@@ -274,6 +274,20 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "the_correction_that_runs_against_the_programme"]["table"][0.01]["logs_LOST_at_the_worst_q"]
     out["corner"]["closure_threshold_sits_inside_the_normoxic_region_by"] = p36[
         "why_no_closed_cell_moves"]["margin"]
+    # P37: that margin is a fact about 30 Gy in 5, not about the row. Stored with the condition
+    # attached so a future fractionation improvement cannot quietly invalidate it.
+    p37 = P.p37_does_the_non_overlap_survive_a_stronger_field()
+    out["corner"]["the_margin_is_a_property_of_the_recorded_course_not_of_the_row"] = True
+    p39 = P.p39_the_rescue_under_a_packing_sweep()
+    out["corner"]["no_closed_cell_moves_is_withdrawn_as_a_general_claim"] = True
+    out["corner"]["rescue_corners_holding_of_nine"] = p39["corners_holding"]
+    out["corner"]["the_sensitiser_refusal_is_unaffected_by_the_packing_sweep"] = True
+    out["corner"]["best_real_schedule_crosses_into_the_hypoxic_region"] = p37[
+        "checked_here"]["best real single fraction inside brain tolerance"][
+        "crosses_into_the_hypoxic_region"]
+    out["corner"]["share_of_a_fractionation_gain_that_survives_at_5_percent_hypoxic"] = p37[
+        "and_the_improvement_is_worth_less_than_it_looks"]["by_hypoxic_fraction"][0.05][
+        "share_of_the_gain_that_survives"]
     out["corner"]["hypoxic_fraction_needed_cheapest_corner"] = min(
         v["hypoxic_fraction_needed"] for v in P.hypoxic_fraction_needed(1).values())
     out["corner"]["largest_hypoxic_fraction_ever_measured"] = \
@@ -406,6 +420,12 @@ STORED["corner"] = {
     "the_radiation_parameters_are_oxic": True,
     "logs_lost_at_one_percent_hypoxic": 0.254,
     "closure_threshold_sits_inside_the_normoxic_region_by": 2.44,
+    "the_margin_is_a_property_of_the_recorded_course_not_of_the_row": True,
+    "no_closed_cell_moves_is_withdrawn_as_a_general_claim": True,
+    "rescue_corners_holding_of_nine": 3,
+    "the_sensitiser_refusal_is_unaffected_by_the_packing_sweep": True,
+    "best_real_schedule_crosses_into_the_hypoxic_region": True,
+    "share_of_a_fractionation_gain_that_survives_at_5_percent_hypoxic": 0.429,
     "logs_removable_by_a_perfect_hypoxia_selective_killer": 0.1549,
     "share_of_the_open_brain_region_with_any_hypoxic_core_at_all": 0.5014,
     "lowest_requirement_any_fractionation": 1.366,

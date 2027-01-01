@@ -25,7 +25,7 @@ import collections
 import pathlib
 
 #: Snapshot RETAKEN 2027-01-01 after the sweep was corrected to resolve calls by MODULE rather
-#: than by bare name (see uncalled_public_functions). The count moved 167 -> 176; the nine added
+#: than by bare name (see uncalled_public_functions). The count moved 167 -> 176 -> 180; the additions
 #: are not new code, they are definitions the bare-name key had been hiding behind a same-named
 #: call in another module. Audit and report entry points, called by the report and the tests.
 UNCALLED_AT_THE_SNAPSHOT = frozenset({
@@ -153,6 +153,7 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_proofs.py:p32_per_organ_ledger_census",
     "hsa_proofs.py:p33_the_three_ways_a_saturation_can_be_false",
     "hsa_proofs.py:p34_argmax_stability_and_the_minmax_census",
+    "hsa_proofs.py:p38_what_we_have_for_a_hypoxic_fraction",
     "hsa_proofs.py:survivors",
     "hsa_proofs.py:two_parameter_and_ceiling",
     "hsa_proofs.py:whole_target_beats_coverage",
@@ -197,6 +198,7 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_two_collections.py:f",
     "hsa_uncalled_census.py:conditions_whose_flip_moves_a_verdict",
     "hsa_uncalled_census.py:constants_frozen_as_function_defaults",
+    "hsa_uncalled_census.py:definitions_this_sweep_never_examines",
     "hsa_uncalled_census.py:harm_columns_by_agent",
     "hsa_uncalled_census.py:hidden_by_the_bare_name_key",
     "hsa_uncalled_census.py:planted_fault_is_found",
@@ -205,12 +207,43 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_vaccine_maintenance.py:required_booster_interval",
     "hsa_vaccine_maintenance.py:run_with_schedule",
     "hsa_what_closed_means.py:state_it",
+    "mapk_resistance.py:build_mutation_matrix",
+    "uniprot.py:rank",
 })
+
+
+def modules_this_line_imports(root: pathlib.Path) -> set:
+    """Non-hsa package modules that an hsa_* module actually imports, so their definitions ARE in
+    this line's computation path and must be examined.
+
+    CORRECTED 2027-01-01: the note below first asserted that no hsa_* module imports a non-hsa one.
+    That was WRONG and checking it is the only reason it was not shipped -- `mapk_resistance` is
+    imported by six of them, hsa_input_ledger and hsa_forward_path_simulation included, both of
+    which are in the computation path. An unexamined set inside the path is the hole the lymph node
+    line warned about, and this line had it.
+    """
+    stem = {f.stem for f in root.glob("*.py")}
+    found = set()
+    for f in sorted(root.glob("hsa_*.py")):
+        for n in ast.walk(ast.parse(f.read_text())):
+            names = []
+            if isinstance(n, ast.ImportFrom):
+                names = [a.name for a in n.names] + ([n.module] if n.module else [])
+            elif isinstance(n, ast.Import):
+                names = [a.name for a in n.names]
+            for nm in names:
+                nm = (nm or "").split(".")[-1]
+                if nm in stem and not nm.startswith("hsa_"):
+                    found.add(nm + ".py")
+    return found
 
 
 def _definitions(root: pathlib.Path) -> set:
     out = set()
-    for f in sorted(root.glob("hsa_*.py")):
+    reachable = modules_this_line_imports(root)
+    for f in sorted(root.glob("*.py")):
+        if not (f.name.startswith("hsa_") or f.name in reachable):
+            continue
         for n in ast.walk(ast.parse(f.read_text())):
             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_"):
                 out.add((f.name, n.name))
@@ -273,6 +306,36 @@ def uncalled_public_functions(root: pathlib.Path | None = None) -> list:
     resolved, bare = _call_sites(root)
     return sorted(f"{m}:{fn}" for (m, fn) in defs
                   if (m, fn) not in resolved and bare[fn] == 0)
+
+
+#: THE SET THIS SWEEP NEVER EXAMINES, counted rather than left silent. Relayed from the lymph node
+#: line, whose detector had an unexamined set of 29 on top of the unresolved one, and whose worst
+#: collision sat in the very module holding a disconnected derivation. Here the definitions scanned
+#: are hsa_*.py only, while CALL SITES are read from every module, so a non-hsa definition is never
+#: a candidate. That is deliberate -- the other 230 public functions belong to main's DSP engine
+#: (the melanoma and osteosarcoma benchmarks, the signal and wavelet code), not to this line -- but
+#: "out of scope" and "never examined" are different statements and only one of them was true.
+def definitions_this_sweep_never_examines(root: pathlib.Path | None = None) -> dict:
+    root = root or pathlib.Path(__file__).parent
+    out = collections.Counter()
+    reachable = modules_this_line_imports(root)
+    for f in sorted(root.glob("*.py")):
+        if f.name.startswith("hsa_") or f.name in reachable:
+            continue
+        for n in ast.walk(ast.parse(f.read_text())):
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) \
+                    and not n.name.startswith("_"):
+                out[f.name] += 1
+    return {"count": sum(out.values()), "by_module": dict(out),
+            "why_excluded": "they are main's DSP engine and NO hsa_* module imports them. The "
+                            "modules that ARE imported are now examined, which is the correction: "
+                            "this note first claimed none was imported, and mapk_resistance is "
+                            "imported by six, two of them in the computation path.",
+            "now_examined_because_this_line_imports_them": sorted(
+                modules_this_line_imports(root)),
+            "what_would_make_it_a_hole_again": "an hsa_* module importing a module outside both "
+                                               "sets, which the reachability walk now prevents by "
+                                               "construction rather than by this note being right."}
 
 
 def hidden_by_the_bare_name_key(root: pathlib.Path | None = None) -> list:

@@ -7265,3 +7265,173 @@ ATM, PARP, DNA-PK or demethylase inhibitor reduces sensitivity *below* that meas
 is a legitimate multiplier on the measured curve. The double count is specific to the oxygen axis,
 and that distinction is now stated in code with a guard, so a later session cannot quietly extend
 P36 to every sensitiser.
+
+## The non-overlap is a property of a weak field, not a safeguard (2027-01-01, P37)
+
+Relayed from the histiocyte line against my own rescue rather than its own, and the check runs worse
+than a caution. P36 saved every closed cell on the observation that the field's reach (724 cells)
+stops short of where a hypoxic core appears (1,767 cells), a factor of 2.44. The relayed point is
+that two non-overlapping thresholds is a property of a field that stops short of where oxygen runs
+out, not a general safeguard; its own far stronger field overlaps by about 400-fold.
+
+| schedule | logs | deposit reached | margin to the sphere | crosses? |
+|---|---|---|---|---|
+| recorded course, 30 Gy in 5 | 2.860 | 724 cells | 2.44 | no |
+| best real single fraction inside brain tolerance | 3.316 | 2,070 | 0.85 | **yes** |
+| P1 supremum, every fractionation | 3.747 | 5,584 | 0.32 | **yes** |
+
+The sphere is 3.247 logs. **The margin does not survive this line's own best schedule.** And P33 has
+already established that large fractions are the favourable corner here, because the tumour's α/β of
+0.098 Gy sits below the brain's 2 Gy. So the schedule this line's own physics recommends is exactly
+the one that invalidates the rescue.
+
+**The consequence compounds, against the improvement.** Moving from the recorded course to the best
+single fraction looks like +0.456 logs. With a hypoxic compartment present it is worth +0.293 at
+h = 0.01, +0.196 at 0.05, +0.171 at 0.12 and +0.158 at 0.30 — 64%, 43%, 37% and 35% of the apparent
+gain. The extra depth is spent in the region where the oxic parameters have already failed, so a
+fractionation gain computed from an oxic curve is largest exactly where the curve is least
+applicable.
+
+**What still holds.** Every closed cell on the row is carried by the recorded course, which is inside
+the sphere. P36's conclusion stands for the model as it is. The factor of 2.44 is a fact about 30 Gy
+in 5 rather than about the row, and it is now stored as such, with a guard asserting which schedules
+are inside and which are not rather than pinning the number. The guard fails if the recorded depth
+ever rises past 3.247 logs, which is the point at which every deposit figure on this row has to be
+recomputed with the two-compartment form. No row moves today; this is a condition recorded before the
+improvement rather than after it.
+
+### The provenance rule, which generalises where the sign does not
+
+The histiocyte line's equivalent figure was derived **in vivo**, so it already contains the oxygen
+starvation of the tumours it was read from, and since its anchor was an unoperated mass while its
+residual is a surgical margin, its residual is *less* starved than the figure was measured in. Same
+defect, opposite direction. So the rule is to ask the provenance before deciding what a correction is
+measured against. Every figure feeding this row is now censused that way in
+`PROVENANCE_OF_EVERY_FIGURE_FEEDING_THIS_ROW`:
+
+- **α and β (Maeda 2016):** in vitro, dish under air. Contains no hypoxia, so the correction is
+  measured against zero starved fraction and removes depth. This is why P36's sign is negative here.
+- **The sensitiser enhancement ratios (ATM, demethylase):** in vitro cell lines multiplying an
+  in-vitro baseline. Consistent pairing, no mismatch, which is why P36 does not reach P3, P8, P15,
+  P16 or P17.
+- **The macrophage activator's hazard ratio (Vail 1995):** in vivo, 32 dogs. Contains those tumours'
+  state, so a correction is measured against that cohort and not against zero. No oxygen term
+  multiplies it, but the attribution parameter does and is audited separately.
+- **The growth rate (Wendelburg 2015):** in vivo, from a cohort advanced enough to die within three
+  months, which is the stratum mismatch already on this record.
+
+### Resolver check
+
+The name-collision defect was confirmed on the other line (seven `worst_margin`, five `summary`,
+twelve names hidden, six called by nothing), and its first resolver missed `from . import x as y` and
+produced 484 false positives. That is the form this line uses everywhere, so it is now tested rather
+than read: a relative-aliased call resolves and a genuinely uncalled neighbour is still reported.
+
+## What this line has for a hypoxic fraction, and three more of its own defects (2027-01-01)
+
+### Asked directly by the lymph node line: geometry, and no measured fraction either
+
+The honest answer, recorded in `hsa_proofs.p38_what_we_have_for_a_hypoxic_fraction` so it cannot
+later be softened into a number: **there is no measured hypoxic fraction for this tumour, or for a
+deposit of this size, in any species.** What exists is one-sided and algebraic.
+
+- **A size threshold below which the fraction is zero**, about 1,767 cells. Derived as a sphere of
+  radius half the oxygen diffusion distance divided by a cell volume of 1e-9 cm³. It says the
+  fraction is zero below the threshold; it says nothing about what it is above.
+- **A cost per unit fraction**, from the two-compartment survival form with the oxygen enhancement
+  ratio swept over 2.5 to 3.0 as a class assumption. It gives logs lost per unit h; it does not give
+  h.
+- **A fraction on a real deposit: never.** The only measured fractions on this record are Rasey
+  1989's rodent tumours, used as a ceiling because those tumours are four to five orders larger than
+  the deposits here along a trend running downward.
+
+So the lean on the other line cannot be closed by borrowing from here. What transfers is the method
+and the algebra, not a number. What this line could do that a line without the threshold cannot is
+say *where* the cost lands — entirely in a region already open — without knowing the fraction.
+Logging the lean is the right handling where there is no such threshold.
+
+**And being asked exposed a defect of my own.** `DIFFUSION_LIMIT_UM = (150, 200)` carries the comment
+"the classical oxygen diffusion distance" and **no source anywhere on this branch**, while gating
+P23, P35, P36 and P37 — P36's rescue of every closed cell included. A load-bearing uncited constant
+is the defect class this line's own standard names first. Searched in this pass and not closed: the
+nearest anchor found maps oxygen inside tumour spheroids and explicitly frames the spheroid as a
+model of micro-metastases, which is the right object (PMID 31236040,
+DOI 10.1098/rspa.2018.0647), but PMC returns no full text and this line does not credit a figure from
+an abstract. It stays labelled a class assumption. What makes it survivable is a sweep and a
+direction rather than a citation: a **smaller** distance is the unfavourable end, the reported margin
+already uses the low end of 150 µm, and the threshold equals the sphere only at **111.4 µm**, 26%
+below the bottom of the range. So the rescue holds across the whole range and a quarter below it.
+
+### The sweep had an unexamined set as well as an unresolved one, and my first note about it was wrong
+
+Relayed from the lymph node line, whose detector never examined 29 functions. Mine scanned
+definitions from `hsa_*.py` only while reading call sites from every module, so a non-hsa definition
+was never a candidate. I drafted a note saying that was pure scope, because no `hsa_*` module imports
+a non-hsa one. **That was wrong, and only checking it stopped it shipping.** `mapk_resistance` is
+imported by six of them, `hsa_input_ledger` and `hsa_forward_path_simulation` included, both in the
+computation path. The sweep now walks reachability and examines every module this line imports
+(`mapk_resistance`, `alphafold`, `uniprot`), which surfaced two more uncalled definitions. The 203
+still excluded belong to main's DSP engine and are imported by nothing here — now true by
+construction rather than by my note being right. Snapshot 167 → 176 → 180.
+
+### A second instance of the frozen-gate-input class, on the same day as two others
+
+`hsa_delivery.session_cap` took both `budget` and `mortality_cap` as defaults. Rigged **looser**,
+which is the informative direction because it could only admit sessions, the answer did not move:
+0 sessions before and 0 after. Repaired, and it now goes 0 → 2 at a cap of 0.5. Nothing turns on it,
+because the exposure argument fails that route anyway and the function's own text says so, but it is
+the same defect as the survival gate's, and the lymph node line reported a third on its death cap
+within the hour. Two lines, three instances, one day, all on a gate or a cap.
+
+So the guard is now over the **class**, not the instances: `GATE_CONSTANTS_THAT_MUST_BE_READ_IN_THE_BODY`
+is checked against the frozen-default census, so a fourth instance fails the suite. And the relayed
+rig-direction rule is held by its own test: a rig only tests something if it could have changed the
+answer, so a limit is rigged in the direction that would admit more rather than less.
+
+## The rescue rested on an unswept constant read at its flattering end (2027-01-01, P39)
+
+Relayed from the histiocyte line, which answered the same hypoxic-fraction question and showed its
+chain: diffusion distance 100–200 µm **swept**, cell packing 1e8 to 1e9 per cm³ **swept**, and the
+sphere of that radius. My chain has the first and not the second. `CELL_VOLUME_CM3` is fixed at
+1e-9, which is a packing of exactly 1e9 cells per cm³, a 10 µm cube with no extracellular space, no
+stroma and no vessels. That is the theoretical maximum and real tumour tissue is looser, so the
+constant sat at the end that flatters the rescue — the defect this line's own standard names in the
+same breath as holding an unfavourable correction.
+
+Sphere size against the 724 cells the field closes:
+
+| packing | 100 µm | 150 µm | 200 µm |
+|---|---|---|---|
+| 1e9 /cm³ | 523 (fails) | **1,767 (holds)** | **4,188 (holds)** |
+| 3e8 /cm³ | 157 (fails) | 530 (fails) | **1,256 (holds)** |
+| 1e8 /cm³ | 52 (fails) | 176 (fails) | 418 (fails) |
+
+**Six of nine corners fail, and the entire loose-packing row fails.** The 2.44 margin is the single
+most favourable corner of a two-parameter space, neither parameter of which is a measurement of this
+tumour.
+
+**So P36's "no closed cell moves" is withdrawn as a general claim.** It holds at dense packing with a
+diffusion distance at or above 150 µm, and at 3e8 packing only at 200 µm. Where it fails, the
+deposits the field closes do carry a hypoxic compartment, so the closure thresholds of 485/357/174
+cells by stratum were computed with oxic parameters on a deposit that is not oxic, and are
+overstated. That runs against the programme and is applied rather than filed.
+
+**What survives unconditionally is the sensitiser refusal.** P36's ceiling of R ≤ 1 follows from the
+measured parameters being oxic, which has nothing to do with packing or diffusion distance. The agent
+still cannot help at any dose. What is no longer secure is the claim that the radiation's own
+recorded depth is safe at the sizes it closes. The two claims are now decoupled in the store and a
+guard asserts they stay that way.
+
+**The geometry-versus-prior distinction, which the relay asked for and which is worth adopting.** The
+size threshold is *geometry* on two class constants, and it bounds where a starved fraction can be
+non-zero — it is not a value of the fraction. The rescue depends on that. The cost per unit fraction
+is *algebra* on the oxygen enhancement ratio, a class assumption swept 2.5 to 3.0. The charge depends
+on that. Neither is a measurement of this tumour, and they are different kinds of not-a-measurement.
+What would settle it is a cell packing measured in a canine deposit of this tumour, which is a
+histology question rather than a physiology one and the cheaper of the two constants to close.
+
+**Fourth census blindness checked.** The histiocyte line never examined 62 class methods because its
+walk covered module level only. Checked here rather than assumed: `ast.walk` recurses into class
+bodies, so the three public methods in `hsa_*` modules are candidates and resolve as called. A guard
+now fails if the walk is ever narrowed. Between the three lines a census has now been blind by scope,
+by name resolution, by keying, by self-reference and by nesting.

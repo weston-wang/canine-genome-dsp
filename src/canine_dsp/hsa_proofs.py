@@ -3104,6 +3104,12 @@ def p36_the_oxygen_effect_was_already_counted() -> dict:
                                                          "reached one. Relayed, and it is the right "
                                                          "way round for this row.",
         },
+        "SUPERSEDED_BY_P39": "the margin below is the single most favourable corner of a "
+                             "two-parameter space: the diffusion distance is swept and the CELL "
+                             "PACKING was not, fixed at its theoretical maximum. Six of nine "
+                             "corners fail. 'No closed cell moves' is WITHDRAWN as a general claim; "
+                             "the SENSITISER refusal above is unaffected because it follows from "
+                             "the parameters being oxic. See p39_the_rescue_under_a_packing_sweep.",
         "why_no_closed_cell_moves": {
             "deposit_the_field_closes_cells": int(closed),
             "normoxic_by_geometry_up_to_cells": int(sphere),
@@ -3124,4 +3130,322 @@ def p36_the_oxygen_effect_was_already_counted() -> dict:
         "audit_of_my_other_sensitiser_proofs": WHAT_THE_MEASUREMENT_ALREADY_CONTAINS[
             "so_which_sensitisers_double_count_and_which_do_not"],
         "premises": WHAT_THE_MEASUREMENT_ALREADY_CONTAINS,
+    }
+
+
+# =============================================================================================
+# P37. THE NON-OVERLAP IS A PROPERTY OF A WEAK FIELD, NOT A SAFEGUARD, AND IT BREAKS AT THE BEST
+#      SCHEDULE THIS LINE ALREADY RECOMMENDS. PLUS THE IN-VITRO / IN-VIVO PROVENANCE RULE
+# ---------------------------------------------------------------------------------------------
+# Relayed from the histiocyte line on 2027-01-01, against MY rescue rather than its own. P36 saved
+# every closed cell on the observation that the field's reach (724 cells) stops short of where a
+# hypoxic core appears (1,767 cells), a factor of 2.44. The relay's point is that two non-overlapping
+# thresholds is a property of a field that stops short of where oxygen runs out, not a general
+# safeguard -- its own far stronger field overlaps by about 400-fold.
+#
+# CHECKED HERE, AND IT IS WORSE THAN A CAUTION. The margin does not survive this line's OWN best
+# schedule. The sphere is 3.247 logs. The recorded course (30 Gy in 5) removes 2.860 and is inside
+# it. The BEST REAL SINGLE FRACTION inside brain tolerance removes 3.316 and CROSSES IT; P1's
+# supremum, 3.747, crosses it further. And P33 has already established that LARGE FRACTIONS ARE THE
+# FAVOURABLE CORNER ON THIS LINE, because the tumour's alpha/beta (0.098 Gy) sits below the brain's
+# (2 Gy). So the schedule this line's own physics recommends is exactly the one that invalidates the
+# rescue.
+#
+# THE CONSEQUENCE COMPOUNDS, AND IT RUNS AGAINST THE IMPROVEMENT. Going from the recorded course to
+# the best single fraction LOOKS like +0.456 logs. With a hypoxic compartment present it is worth
+# +0.293 at h = 0.01, +0.196 at h = 0.05 and +0.171 at h = 0.12 -- because the extra depth is spent
+# in the region where the oxic parameters have already failed. A fractionation gain computed from an
+# oxic curve is largest exactly where the curve is least applicable.
+#
+# SO THE GUARD MUST ASSERT WHY, NOT THE MARGIN. The margin is 2.44 because the RECORDED field is
+# weak, and it is the recorded field that carries every closed cell. A guard pinned to 2.44 would
+# pass while the row's own recommended improvement broke the thing 2.44 was protecting.
+# =============================================================================================
+def p37_does_the_non_overlap_survive_a_stronger_field() -> dict:
+    sphere = pre_angiogenic_ceiling(DIFFUSION_LIMIT_UM[0])
+    sphere_logs = math.log10(sphere)
+    p1 = p1_radiation_ceiling()
+    best = p1["best_real_schedule_single_fraction_logs"]
+    sup = p1["supremum_logs"]
+    rows = {}
+    for name, logs in (("recorded course, 30 Gy in 5", RADIATION_LOGS_AT_THE_DEPOSIT),
+                       ("best real single fraction inside brain tolerance", best),
+                       ("P1 supremum, every fractionation", sup)):
+        rows[name] = {"logs": round(logs, 3),
+                      "deposit_reached_cells": int(10 ** logs),
+                      "margin_to_the_sphere": round(sphere / 10 ** logs, 2),
+                      "crosses_into_the_hypoxic_region": bool(logs > sphere_logs)}
+    gain = {}
+    for h in (0.01, 0.05, 0.12, 0.30):
+        a = depth_with_a_hypoxic_compartment(h, OXYGEN_ENHANCEMENT_RATIO[1],
+                                             RADIATION_LOGS_AT_THE_DEPOSIT)
+        b = depth_with_a_hypoxic_compartment(h, OXYGEN_ENHANCEMENT_RATIO[1], best)
+        gain[h] = {"apparent_gain_logs": round(best - RADIATION_LOGS_AT_THE_DEPOSIT, 3),
+                   "real_gain_logs": round(b - a, 3),
+                   "share_of_the_gain_that_survives": round((b - a)
+                                                            / (best - RADIATION_LOGS_AT_THE_DEPOSIT), 3)}
+    return {
+        "the_relayed_point": "two non-overlapping thresholds is a property of a field that stops "
+                             "short of where oxygen runs out, not a general safeguard. Its own "
+                             "stronger field overlaps by about 400-fold.",
+        "checked_here": rows,
+        "the_finding": "the margin does NOT survive this line's own best schedule. The sphere is "
+                       "%.3f logs; the recorded course is inside it at %.3f and the best real single "
+                       "fraction crosses it at %.3f. P33 has already shown large fractions are the "
+                       "favourable corner here, so the schedule this line's physics recommends is "
+                       "the one that invalidates P36's rescue."
+                       % (sphere_logs, RADIATION_LOGS_AT_THE_DEPOSIT, best),
+        "what_still_holds": "every CLOSED cell on the row is carried by the RECORDED course, which "
+                            "is inside the sphere. So P36's conclusion stands for the model as it "
+                            "is, and the factor of 2.44 is a fact about 30 Gy in 5 rather than "
+                            "about the row.",
+        "and_the_improvement_is_worth_less_than_it_looks": {
+            "by_hypoxic_fraction": gain,
+            "why": "the extra depth is spent in the region where the oxic parameters have already "
+                   "failed. A fractionation gain computed from an oxic curve is largest exactly "
+                   "where the curve is least applicable.",
+        },
+        "the_recheck_condition": "if the recorded radiation depth ever rises above %.3f logs, the "
+                                 "closed thresholds are being computed on the wrong compartment and "
+                                 "every deposit figure on this row has to be recomputed with the "
+                                 "two-compartment form. Held by a guard that asserts this reason "
+                                 "rather than the current margin." % sphere_logs,
+        "status": "NO ROW MOVES TODAY. This is a condition on a future improvement, recorded before "
+                  "the improvement rather than after it.",
+    }
+
+
+#: The relayed rule that generalises, where the SIGN does not. The histiocyte line's equivalent
+#: figure was derived IN VIVO (a canine course with no tumour in the field at necropsy, plus a
+#: treated series' time to progression), so it ALREADY CONTAINS the oxygen starvation of the tumour
+#: it was read from -- and since its anchor was an unoperated 2.6 cm3 mass while its residual is a
+#: surgical margin, its residual is LESS starved than the figure was measured in. Same defect,
+#: opposite direction. Ask the provenance BEFORE deciding what a correction is measured against.
+PROVENANCE_OF_EVERY_FIGURE_FEEDING_THIS_ROW = {
+    "alpha and beta (Maeda 2016, PMID 27257868)": {
+        "provenance": "IN VITRO, clonogenic assay in a dish under air",
+        "so_the_baseline_contains": "no hypoxia at all",
+        "so_a_correction_is_measured_against": "ZERO starved fraction, which is why P36's sign is "
+                                               "negative here: applying it in a dog is GENEROUS and "
+                                               "the correction removes depth.",
+    },
+    "the sensitiser enhancement ratios (ATM, demethylase)": {
+        "provenance": "IN VITRO, cell lines",
+        "so_the_baseline_contains": "the cell's own intact repair machinery and full oxygenation",
+        "so_a_correction_is_measured_against": "the same in-vitro baseline they multiply, so the "
+                                               "pairing is CONSISTENT and no mismatch arises. This "
+                                               "is why P36 does not reach P3, P8, P15, P16 or P17.",
+    },
+    "the macrophage activator's hazard ratio (Vail 1995, PMID 9815908)": {
+        "provenance": "IN VIVO, 32 dogs with this tumour",
+        "so_the_baseline_contains": "everything about those dogs' tumours, hypoxia included",
+        "so_a_correction_is_measured_against": "THAT COHORT's state, not zero. No oxygen term "
+                                               "multiplies it anywhere on this line, so no double "
+                                               "count arises -- but the attribution parameter DOES "
+                                               "multiply it, and that is audited separately.",
+    },
+    "the growth rate (Wendelburg 2015, surgery-alone survival)": {
+        "provenance": "IN VIVO, and from a cohort advanced enough to die within three months",
+        "so_the_baseline_contains": "whatever those tumours were, at that stage",
+        "so_a_correction_is_measured_against": "that stratum, which is the mismatch already on this "
+                                               "record (the early-detected dog sits at the slow end).",
+    },
+    "the_rule": "ask whether a figure is in-vitro or in-vivo BEFORE deciding what a correction is "
+                "measured against, because the same defect runs in opposite directions. An in-vitro "
+                "baseline contains none of the in-vivo state, so adding that state REMOVES "
+                "performance; an in-vivo baseline already contains it, so the comparison is against "
+                "the anchor cohort's own state and can run either way.",
+}
+
+
+# =============================================================================================
+# P38. WHAT THIS LINE ACTUALLY HAS FOR A HYPOXIC FRACTION, ASKED DIRECTLY BY THE LYMPH NODE LINE
+# ---------------------------------------------------------------------------------------------
+# The honest answer is GEOMETRY AND NO MEASURED FRACTION. Recorded here in full because the asking
+# line has logged an uncorrected lean on exactly this quantity, and what it needs to know is whether
+# the lean can be closed by borrowing. IT CANNOT BE BORROWED FROM HERE.
+#
+# AND THE ASKING EXPOSED A DEFECT OF MY OWN. DIFFUSION_LIMIT_UM = (150, 200) carries the comment "the
+# classical oxygen diffusion distance" and NO SOURCE ANYWHERE ON THIS BRANCH. It is now load-bearing
+# for P23, P35, P36 and P37 -- including P36's rescue of every closed cell on the brain row. A
+# load-bearing uncited constant is the defect class this line's own standard names first. Searched in
+# this pass and NOT closed: the nearest anchor found, an electrochemical oxygen map of tumour
+# spheroids explicitly framed as a model of micro-metastases (PMID 31236040, DOI
+# 10.1098/rspa.2018.0647), returns NO full text from PMC, and this line does not credit a figure from
+# an abstract. So the constant stays labelled a CLASS ASSUMPTION rather than being quietly sourced.
+#
+# WHAT MAKES IT SURVIVABLE IS A SWEEP AND A DIRECTION, NOT A CITATION. A SMALLER diffusion distance
+# is the unfavourable end, because it shrinks the sphere toward the closure threshold, and the
+# reported margin already uses the LOW end of the range. The threshold equals the sphere at 111.4
+# micrometres, 26% below the bottom of the swept range. So P36's rescue holds for every value in the
+# range and for a quarter below it, which is a bound rather than an appeal to the constant.
+# =============================================================================================
+DIFFUSION_DISTANCE_IS_UNCITED = {
+    "the_constant": "DIFFUSION_LIMIT_UM = (150, 200) micrometres, labelled 'the classical oxygen "
+                    "diffusion distance' with no source on this branch.",
+    "what_it_gates": "P23 (a deposit below it grows no vessel of its own), P35 (the normoxic share "
+                     "of the open region), P36 (the rescue of every closed cell on the brain row) "
+                     "and P37 (which schedules stay inside it).",
+    "searched_and_not_closed": "PMID 31236040, DOI 10.1098/rspa.2018.0647 maps oxygen inside tumour "
+                               "spheroids and frames the spheroid as a model of micro-metastases, "
+                               "which is the right object; PMC returns no full text, and a figure is "
+                               "not credited from an abstract on this line. Remains a CLASS "
+                               "ASSUMPTION.",
+    "the_unfavourable_direction": "SMALLER. A shorter diffusion distance shrinks the sphere toward "
+                                  "the closure threshold. The reported margin already uses 150, the "
+                                  "low end.",
+    "break_even_distance_um": 111.4,
+    "so": "the rescue holds for every value in the swept range and for 26% below its bottom, which "
+          "is a bound rather than a dependence on the constant's exact value.",
+}
+
+
+def p38_what_we_have_for_a_hypoxic_fraction() -> dict:
+    lo = pre_angiogenic_ceiling(DIFFUSION_LIMIT_UM[0])
+    return {
+        "the_question": "does this line have a defensible hypoxic fraction for its tumour, and if so "
+                        "by what derivation?",
+        "the_answer": "NO MEASURED FRACTION, for this tumour or for a deposit of this size, in any "
+                      "species. What exists is a SIZE THRESHOLD below which a hypoxic compartment "
+                      "cannot exist, and a COST per unit of hypoxic fraction. Neither is a fraction.",
+        "what_was_derived_and_how": {
+            "the_size_threshold": {
+                "value_cells": int(lo),
+                "derivation": "a sphere of radius half the oxygen diffusion distance, divided by a "
+                              "cell volume of 1e-9 cm3 (a cell about 10 micrometres across). Pure "
+                              "geometry: every cell in such a deposit lies within the diffusion "
+                              "distance of the host vessels it sits on, so it has no anoxic core "
+                              "and makes no vessels of its own.",
+                "what_the_distance_came_from": DIFFUSION_DISTANCE_IS_UNCITED,
+                "what_it_is_NOT": "it does not say what the fraction IS above the threshold. It says "
+                                  "the fraction is ZERO below it. One-sided.",
+            },
+            "the_cost_per_unit_fraction": {
+                "derivation": "the two-compartment survival form S(h) = (1-h) 10^(-logs) + "
+                              "h 10^(-logs/q), with q the oxygen enhancement ratio swept over "
+                              "%s as a CLASS ASSUMPTION. Gives logs lost per unit h; it does not "
+                              "give h." % (OXYGEN_ENHANCEMENT_RATIO,),
+                "what_it_is_NOT": "not a measurement of anything in this tumour.",
+            },
+            "did_we_ever_put_a_fraction_on_a_real_deposit": "NO. The only measured fractions on this "
+                                                           "record are Rasey 1989's rodent tumours "
+                                                           "(PMID 2808061: 1.5%, 7-12% at 50-200 "
+                                                           "mm3, above 30% at 400-600 mm3), used as "
+                                                           "a CEILING because those tumours are four "
+                                                           "to five orders of magnitude larger than "
+                                                           "the deposits on this row, along a "
+                                                           "measured trend running downward. Never "
+                                                           "as this tumour's fraction.",
+        },
+        "why_the_lean_cannot_be_closed_by_borrowing": "because there is nothing here to borrow. The "
+                                                      "geometry transfers as a METHOD -- a size "
+                                                      "below which the fraction is zero, derived "
+                                                      "from a diffusion distance and a cell volume, "
+                                                      "with the distance's unfavourable direction "
+                                                      "named and a break-even value computed -- and "
+                                                      "the cost form transfers as ALGEBRA. Neither "
+                                                      "supplies a number.",
+        "what_this_line_did_with_that": "applied the cost anyway, because the size threshold made it "
+                                        "possible to say WHERE the cost lands (entirely in a region "
+                                        "already open) without knowing the fraction. Where a line "
+                                        "has no such threshold, logging the lean is the right "
+                                        "handling and inventing a fraction would not be.",
+    }
+
+
+# =============================================================================================
+# P39. THE RESCUE RESTED ON AN UNSWEPT CONSTANT READ AT ITS FLATTERING END. P36'S "NO CLOSED CELL
+#      MOVES" IS NOT ESTABLISHED, AND THE CORRECTION IS UNFAVOURABLE
+# ---------------------------------------------------------------------------------------------
+# Relayed from the histiocyte line on 2027-01-01, which answered the same hypoxic-fraction question
+# and showed its chain: diffusion distance 100-200 micrometres SWEPT, cell packing 1e8 to 1e9 per cm3
+# SWEPT, and the sphere of that radius. My chain has the first but NOT the second: CELL_VOLUME_CM3 is
+# fixed at 1e-9, i.e. packing of exactly 1e9 cells per cm3, which is a 10-micrometre CUBE with no
+# extracellular space, no stroma and no vessels. That is the theoretical maximum packing, and real
+# tumour tissue is looser. So the constant was read at the end that FLATTERS the rescue, which is the
+# defect this line's own standard names in the same breath as holding an unfavourable correction.
+#
+# THE SWEEP, AND IT BREAKS THE RESCUE OVER MOST OF THE SPACE. The field closes 724 cells; the rescue
+# needs the sphere to be LARGER than that:
+#       packing 1e9: 523 cells at 100 um (FAILS), 1,767 at 150 (holds), 4,188 at 200 (holds)
+#       packing 3e8: 157 at 100 (FAILS),    530 at 150 (FAILS),  1,256 at 200 (holds)
+#       packing 1e8:  52 at 100 (FAILS),    176 at 150 (FAILS),    418 at 200 (FAILS)
+# Six of nine corners fail, and the whole of the lowest packing row fails. The 2.44 margin is the
+# single most favourable corner of a two-parameter space, neither parameter of which is a measurement
+# of this tumour.
+#
+# SO THE HONEST STATEMENT IS NARROWER THAN P36'S. "No closed cell moves" is WITHDRAWN as a general
+# claim. It holds at dense packing with a diffusion distance at or above 150 micrometres, and fails
+# elsewhere -- and where it fails the closed deposits DO have a hypoxic compartment, so the closure
+# thresholds (485/357/174 cells by stratum) were computed with oxic parameters on a deposit that is
+# not oxic, and are overstated. THE DIRECTION IS AGAINST THE PROGRAMME and it is applied here rather
+# than recorded as a caveat.
+#
+# WHAT SURVIVES UNCONDITIONALLY, and it is the part worth keeping: the SENSITISER refusal. P36's
+# ceiling of R <= 1 follows from the parameters being oxic, which has nothing to do with packing or
+# diffusion distance. The agent still cannot help. What is no longer secure is the claim that the
+# radiation's own recorded depth is safe at the sizes it closes.
+#
+# THE DISTINCTION THE RELAY ASKS FOR, STATED PLAINLY:
+#   - the SIZE THRESHOLD is GEOMETRY on two class constants, and it bounds WHERE a starved fraction
+#     can be non-zero. It is NOT a value of the fraction. THE RESCUE DEPENDS ON THIS.
+#   - the COST PER UNIT FRACTION is algebra on the oxygen enhancement ratio, a CLASS ASSUMPTION
+#     swept 2.5-3.0. THE CHARGE DEPENDS ON THIS.
+#   Neither is a measurement of this tumour, and they are different kinds of not-a-measurement.
+# =============================================================================================
+CELL_PACKING_PER_CM3 = (1e8, 1e9)   # CLASS ASSUMPTION, swept. 1e9 is a 10-um cube at zero spacing.
+
+
+def sphere_cells(distance_um: float, packing_per_cm3: float) -> float:
+    """Cells inside a sphere of radius half the diffusion distance, at a stated packing."""
+    r_cm = (distance_um / 2.0) * 1e-4
+    return (4.0 / 3.0) * math.pi * r_cm ** 3 * packing_per_cm3
+
+
+def p39_the_rescue_under_a_packing_sweep() -> dict:
+    closed = 10.0 ** RADIATION_LOGS_AT_THE_DEPOSIT
+    grid, holds, fails = {}, 0, 0
+    for packing in (1e8, 3e8, 1e9):
+        for d in (100.0, 150.0, 200.0):
+            cells = sphere_cells(d, packing)
+            ok = cells > closed
+            holds += ok
+            fails += not ok
+            grid["packing %.0e, %.0f um" % (packing, d)] = {
+                "sphere_cells": int(cells), "margin": round(cells / closed, 2),
+                "rescue_holds": bool(ok)}
+    return {
+        "what_is_withdrawn": "WITHDRAWN: P36's 'no closed cell moves', as a general claim. It is the single most "
+                             "favourable corner of a two-parameter space: the diffusion distance was "
+                             "swept and the CELL PACKING was not, fixed at 1e9 per cm3, which is a "
+                             "10-micrometre cube with no extracellular space, stroma or vessels. "
+                             "Real tumour tissue is looser, so the constant sat at the end that "
+                             "flatters the rescue.",
+        "the_sweep": grid,
+        "corners_holding": holds, "corners_failing": fails,
+        "where_it_holds": "dense packing (1e9 per cm3) with a diffusion distance at or above 150 "
+                          "micrometres, and 3e8 packing at 200 micrometres. Three of nine corners.",
+        "what_it_means_where_it_fails": "the deposits the field closes DO carry a hypoxic "
+                                        "compartment, so the closure thresholds (485/357/174 cells "
+                                        "by stratum) were computed with oxic parameters on a deposit "
+                                        "that is not oxic, and are OVERSTATED. Unfavourable, applied "
+                                        "rather than filed.",
+        "what_survives_unconditionally": "THE SENSITISER REFUSAL. P36's ceiling of R <= 1 follows "
+                                         "from the measured parameters being oxic and has nothing to "
+                                         "do with packing or diffusion distance. The agent still "
+                                         "cannot help at any dose. What is no longer secure is the "
+                                         "claim that the radiation's own recorded depth is safe at "
+                                         "the sizes it closes.",
+        "geometry_versus_prior": {
+            "the_size_threshold": "GEOMETRY on two class constants (diffusion distance, packing). It "
+                                  "bounds WHERE a starved fraction can be non-zero and is NOT a "
+                                  "value of the fraction. THE RESCUE DEPENDS ON THIS.",
+            "the_cost_per_unit_fraction": "ALGEBRA on the oxygen enhancement ratio, a CLASS "
+                                          "ASSUMPTION swept %s. THE CHARGE DEPENDS ON THIS."
+                                          % (OXYGEN_ENHANCEMENT_RATIO,),
+            "neither_is_a_measurement_of_this_tumour": True,
+        },
+        "what_would_settle_it": "a cell packing measured in a canine deposit of this tumour, which "
+                               "is a histology question rather than a physiology one and is the "
+                               "cheaper of the two constants to close.",
     }

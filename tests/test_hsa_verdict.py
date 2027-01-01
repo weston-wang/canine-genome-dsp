@@ -1018,3 +1018,178 @@ def test_the_repair_inhibitors_are_not_caught_by_the_double_count():
     assert "DOUBLE COUNTS" in which["an oxygen mimetic"]
     assert "DOES NOT double count" in which[
         "an ATM, PARP, DNA-PK or demethylase inhibitor"]
+
+
+def test_p37_the_margin_is_asserted_as_a_reason_not_as_a_number():
+    """P36's rescue rests on the field stopping short of the diffusion sphere. That is a fact about
+    30 Gy in 5, and this line's own best schedule crosses it. The guard asserts the REASON -- which
+    schedules are inside and which are not -- so it fires if the recorded depth ever rises, instead
+    of passing while the row's recommended improvement breaks what the margin protected."""
+    import math
+    r = P.p37_does_the_non_overlap_survive_a_stronger_field()
+    rows = r["checked_here"]
+    assert rows["recorded course, 30 Gy in 5"]["crosses_into_the_hypoxic_region"] is False
+    assert rows["best real single fraction inside brain tolerance"][
+        "crosses_into_the_hypoxic_region"] is True
+    assert rows["P1 supremum, every fractionation"]["crosses_into_the_hypoxic_region"] is True
+    sphere_logs = math.log10(P.pre_angiogenic_ceiling(P.DIFFUSION_LIMIT_UM[0]))
+    assert P.RADIATION_LOGS_AT_THE_DEPOSIT < sphere_logs, (
+        "the recorded depth has risen past the diffusion sphere: every deposit figure on this row "
+        "must be recomputed with the two-compartment form")
+
+
+def test_p37_a_fractionation_gain_is_worth_less_than_it_looks():
+    """The correction runs against a future improvement, which is the useful direction. Asserted as
+    the inequality, so it holds whatever the depths become."""
+    g = P.p37_does_the_non_overlap_survive_a_stronger_field()[
+        "and_the_improvement_is_worth_less_than_it_looks"]["by_hypoxic_fraction"]
+    prev = 1.01
+    for h in (0.01, 0.05, 0.12, 0.30):
+        assert g[h]["real_gain_logs"] < g[h]["apparent_gain_logs"]
+        assert g[h]["share_of_the_gain_that_survives"] < prev
+        prev = g[h]["share_of_the_gain_that_survives"]
+
+
+def test_the_provenance_of_each_figure_is_recorded_with_its_direction():
+    """The relayed rule that generalises where the sign does not: an in-vitro baseline contains none
+    of the in-vivo state, so adding it removes performance; an in-vivo baseline already contains it.
+    The guard requires each figure to name which it is and what a correction is measured against."""
+    prov = P.PROVENANCE_OF_EVERY_FIGURE_FEEDING_THIS_ROW
+    for k, v in prov.items():
+        if k == "the_rule":
+            continue
+        assert v["provenance"].startswith(("IN VITRO", "IN VIVO")), k
+        assert v["so_a_correction_is_measured_against"], k
+    assert "ZERO starved fraction" in prov[
+        "alpha and beta (Maeda 2016, PMID 27257868)"]["so_a_correction_is_measured_against"]
+
+
+def test_the_resolver_handles_the_relative_alias_import(tmp_path):
+    """`from . import hsa_horizon as H` is the form this line actually uses everywhere. The other
+    line's first resolver missed it and produced 484 false positives, so it is tested rather than
+    read."""
+    (tmp_path / "hsa_target.py").write_text(
+        "def reached_via_relative_alias():\n    return 1\n"
+        "def not_reached():\n    return 2\n")
+    (tmp_path / "hsa_caller.py").write_text(
+        "from . import hsa_target as T\n"
+        "def go():\n    return T.reached_via_relative_alias()\n")
+    out = set(U.uncalled_public_functions(tmp_path))
+    assert "hsa_target.py:reached_via_relative_alias" not in out
+    assert "hsa_target.py:not_reached" in out
+
+
+# ---------------------------------------------------------------------------------------------
+# The frozen-gate-input class. Two instances on this line, and the lymph node line reported a third
+# within the hour, all on a survival gate or a cap -- so this is a standing guard over the CLASS
+# rather than a fix for either instance.
+# ---------------------------------------------------------------------------------------------
+GATE_CONSTANTS_THAT_MUST_BE_READ_IN_THE_BODY = {
+    ("hsa_net_survival.py", "SHARE_OF_DOGS_THAT_CLEAR"),
+    ("hsa_net_survival.py", "HORIZON_DAYS"),
+    ("hsa_delivery.py", "BUDGET"),
+    ("hsa_delivery.py", "MORTALITY_CAP"),
+}
+
+
+def test_no_gate_constant_is_frozen_as_a_default():
+    """A constant a guard will flip must be read inside the function body. Keyed on the frozen-
+    default census rather than on either known instance, so a third one fails here too."""
+    where = U.constants_frozen_as_function_defaults()["where"]
+    offenders = [w for w in where
+                 if any(w.startswith(mod) and f"({const})" in w
+                        for mod, const in GATE_CONSTANTS_THAT_MUST_BE_READ_IN_THE_BODY)]
+    assert not offenders, (
+        "a gate or cap constant is frozen at definition time, so a rig-and-re-run on it would pass "
+        f"vacuously: {offenders}")
+
+
+def test_the_delivery_cap_moves_when_rigged_in_the_informative_direction():
+    """Rigged LOOSER, which is the direction that could admit sessions. A rig only tests something
+    if it could have changed the answer -- rigging a limit tighter on a route that already fails
+    proves nothing, which is the rule relayed from the lymph node line."""
+    from canine_dsp import hsa_delivery as D
+    import pytest as _pytest
+    before = D.session_cap()["sessions_allowed"]
+    after = D.session_cap(mortality_cap=0.5)["sessions_allowed"]
+    assert after > before, "a looser cap must admit more sessions, or the cap is not being read"
+
+
+def test_the_sweep_examines_every_module_this_line_imports():
+    """The unexamined set, counted rather than left silent. The first version of this note asserted
+    that no hsa_* module imports a non-hsa one, which was WRONG -- mapk_resistance is imported by
+    six, two in the computation path. The guard now checks reachability by construction."""
+    from canine_dsp import hsa_uncalled_census as _U
+    import pathlib as _p
+    root = _p.Path(_U.__file__).parent
+    reachable = _U.modules_this_line_imports(root)
+    assert "mapk_resistance.py" in reachable
+    d = _U.definitions_this_sweep_never_examines()
+    for m in reachable:
+        assert m not in d["by_module"], f"{m} is imported by this line and must be examined"
+
+
+def test_p38_says_plainly_that_there_is_no_measured_fraction():
+    """Asked directly by another line, which has logged a lean on this quantity. The guard holds the
+    honest answer so a later session cannot soften it into a number, and holds the uncited constant's
+    direction and break-even value rather than its citation."""
+    r = P.p38_what_we_have_for_a_hypoxic_fraction()
+    assert r["the_answer"].startswith("NO MEASURED FRACTION")
+    assert r["what_was_derived_and_how"][
+        "did_we_ever_put_a_fraction_on_a_real_deposit"].startswith("NO.")
+    d = P.DIFFUSION_DISTANCE_IS_UNCITED
+    assert d["the_unfavourable_direction"].startswith("SMALLER")
+    assert d["break_even_distance_um"] < P.DIFFUSION_LIMIT_UM[0], (
+        "the reported margin must use the unfavourable end of the swept range")
+
+
+def test_p39_withdraws_the_rescue_and_keeps_the_sensitiser_refusal_separate():
+    """An unfavourable correction to my own result of the same hour. The guard asserts the two
+    claims are decoupled: the rescue depends on geometry (swept, and mostly failing), the sensitiser
+    refusal depends only on the parameters being oxic and is untouched."""
+    r = P.p39_the_rescue_under_a_packing_sweep()
+    assert r["corners_failing"] > r["corners_holding"]
+    assert "WITHDRAWN" in r["what_is_withdrawn"]
+    # the REASON, not the word: the margin is one corner of a two-parameter space
+    assert "CELL PACKING was not" in r["what_is_withdrawn"]
+    assert "R <= 1" in r["what_survives_unconditionally"]
+    # the withdrawal is attached where the superseded margin is read
+    assert "SUPERSEDED_BY_P39" in P.p36_the_oxygen_effect_was_already_counted()
+
+
+def test_p39_packing_is_the_unswept_parameter_and_its_direction_is_named():
+    """Keyed on the mechanism: looser packing means fewer cells in the same sphere, so it shrinks the
+    threshold toward the closure depth. Fails if anyone re-fixes the packing."""
+    closed = 10.0 ** P.RADIATION_LOGS_AT_THE_DEPOSIT
+    lo, hi = P.CELL_PACKING_PER_CM3
+    assert lo < hi
+    for d in (100.0, 150.0, 200.0):
+        assert P.sphere_cells(d, lo) < P.sphere_cells(d, hi)
+    # the old fixed value was the flattering end
+    assert abs(P.sphere_cells(150.0, hi)
+               - P.pre_angiogenic_ceiling(150.0)) < 1.0, (
+        "the legacy constant must equal the DENSEST packing, which is what made it flattering")
+    assert P.sphere_cells(150.0, lo) < closed, (
+        "at the loose end the sphere is smaller than what the field closes, which is the finding")
+
+
+def test_the_census_reaches_methods_inside_classes():
+    """A fourth census blindness reported on another line: its walk covered module level only and
+    never examined 62 class methods. Checked here rather than assumed -- ast.walk recurses into
+    class bodies, so the three public methods in hsa_* modules are candidates and are resolved as
+    called. The guard fails if the walk is ever narrowed to module level."""
+    import ast as _ast, pathlib as _p
+    from canine_dsp import hsa_uncalled_census as _U
+    root = _p.Path(_U.__file__).parent
+    methods = set()
+    for f in sorted(root.glob("hsa_*.py")):
+        for n in _ast.walk(_ast.parse(f.read_text())):
+            if isinstance(n, _ast.ClassDef):
+                for c in n.body:
+                    if isinstance(c, (_ast.FunctionDef, _ast.AsyncFunctionDef)) \
+                            and not c.name.startswith("_"):
+                        methods.add((f.name, c.name))
+    assert methods, "expected public methods inside classes in this package"
+    defs = _U._definitions(root)
+    for m in methods:
+        assert m in defs, f"{m} is a public method the census never examined"

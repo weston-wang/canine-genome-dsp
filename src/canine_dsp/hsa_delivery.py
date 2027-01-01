@@ -143,13 +143,24 @@ NON_ENGLISH_SEARCH_THIS_PASS = {
 # ---------------------------------------------------------------------------
 
 def session_cap(events: int = 3, treatments: int = 27, deaths: int = 2,
-                budget: float = BUDGET, mortality_cap: float = MORTALITY_CAP) -> dict:
+                budget: float | None = None, mortality_cap: float | None = None) -> dict:
     """How many embolization sessions fit inside the whole-course limits.
 
     Posterior mean of a Beta(events+1, treatments-events+1) on the per-session rate,
     then 1 - (1-rate)^n against the budget.  Same arithmetic as hsa_horizon, applied
     to a procedure instead of a drug.
     """
+    # READ INSIDE THE BODY. Second instance on this line of the frozen-gate-input
+    # class, found 2027-01-01 after the lymph node line reported the same defect on
+    # its death cap within the hour of this line's. Rigging either limit LOOSER (the
+    # informative direction, since it could only admit sessions) left the answer
+    # unchanged, so a rig-and-re-run on this route's cap would have passed vacuously.
+    # Nothing turns on it here -- the exposure argument fails the route anyway, as
+    # this function's own text says -- but the defect is the same one.
+    if budget is None:
+        budget = BUDGET
+    if mortality_cap is None:
+        mortality_cap = MORTALITY_CAP
     major = (events + 1) / (treatments + 2)
     fatal = (deaths + 1) / (treatments + 2)
     n_major = log(1 - budget) / log(1 - major)
