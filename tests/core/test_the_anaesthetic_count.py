@@ -118,3 +118,82 @@ def test_not_operating_is_on_the_table_and_refused_for_a_computed_reason():
     assert (max(x["share_of_the_class_prior_that_clears_it"] for x in unoperated)
             < max(x["share_of_the_class_prior_that_clears_it"] for x in operated))
     assert "34556593" in v["the_unoperated_variant_is_not_recommended_and_why"]
+
+
+# ---------------------------------------------------------- the late charge, and fractionation
+
+def test_a_slope_in_dose_per_fraction_is_refused_by_arithmetic_not_by_taste():
+    from canine_dsp.core import the_late_cost_priced as lc
+
+    f = lc.a_slope_in_dose_per_fraction_cannot_be_fitted()
+    # the refusal must be BECAUSE the implied hazard is absurd, not because nobody tried
+    assert f["hazard_ratio_it_implies_for_the_five_fraction_plan"] > 20
+    assert f["verdict"].startswith("REJECTED")
+    # and the volume constraints it DOES support stay in force
+    assert "11.5 cm3" in f["what_the_contrasts_do_bound"]
+
+
+def test_finer_fractionation_wins_on_net_survival_and_the_adopted_one_has_an_anchor():
+    from canine_dsp.core import the_late_cost_priced as lc
+
+    s = lc.the_fractionation_solved()
+    rows = s["rows"]
+    # the mechanism: at a fixed late ceiling, tumour dose falls monotonically with fraction size
+    beds = [rows[f"{d:g} Gy per fraction"]["tumour_bed_gy"] for d in lc.FRACTION_SIZES_GY]
+    assert beds == sorted(beds, reverse=True)
+    # and death falls the other way, so the optimum is interior rather than at a bound
+    deaths = [rows[f"{d:g} Gy per fraction"]["treatment_death"] for d in lc.FRACTION_SIZES_GY]
+    assert deaths == sorted(deaths, reverse=True)
+    # the course of record is beaten, and what is ADOPTED is the anchored one
+    assert s["what_the_anchored_optimum_gains"] > 0.0
+    assert rows[s["the_optimum_with_a_canine_brain_anchor"]]["has_a_canine_brain_anchor"]
+    assert not rows[s["the_optimum"]]["has_a_canine_brain_anchor"]
+
+
+def test_the_one_canine_comparison_is_answered_with_power_rather_than_dismissed():
+    from canine_dsp.core import the_late_cost_priced as lc
+
+    p = lc.against_the_one_canine_comparison()
+    # a null in 56 dogs is compatible with the predicted difference, and the guard asserts WHY
+    assert p["power_that_trial_had_to_see_it"] < 0.3
+    assert p["difference_the_model_predicts"] > 0.0
+    assert "not evidence FOR it" in p["verdict"] or "NOT EVIDENCE AGAINST IT" in p["verdict"]
+
+
+def test_the_human_row_is_replaced_by_a_canine_prior_and_nothing_moves():
+    from canine_dsp.core import the_late_cost_priced as lc
+
+    m = lc.the_mebendazole_row_priced()
+    # the prior's zero end is earned by canine safety work, not assumed
+    assert lc.MEBENDAZOLE_CANINE_DEATH_PRIOR[0] == 0.0
+    assert "110 times" in lc.MEBENDAZOLE_PRIOR_REASONING or "hundred and ten" in lc.MEBENDAZOLE_PRIOR_REASONING
+    # and the honest result is that the defect was real and changed nothing
+    assert m["how_much_any_row_moves"] < 0.02
+    assert m["verdict"].startswith("NO ROW MOVES")
+
+
+def test_the_operation_is_scored_as_an_option_and_not_as_an_entry_condition():
+    from canine_dsp.core import the_late_cost_priced as lc
+
+    r = lc.the_operation_scored_in_and_out()
+    rows = r["rows"]
+    # both arms are scored on the SAME internal quantity; no comparator enters
+    assert "no comparator enters the comparison" in r["and_the_comparator_is_not_what_decides_it"]
+    # the unoperated arm really is lower in death and really is less likely to clear
+    central = rows["4 Gy per fraction, operation leaves 6.5 logs"]
+    assert central["treatment_death_unoperated"] < central["treatment_death_operated"]
+    assert central["net_survival_unoperated"] < central["net_survival_operated"]
+    # and the answer is conditional on the operation's DEPTH, which is what Wes's ruling asks for
+    assert r["it_does_not_pay_in"] >= 1
+    assert all("8 logs" in k for k in r["where_it_does_not_pay"])
+    assert "log and a half" in r["the_rule_for_when_to_skip_the_operation"]
+
+
+def test_the_late_transfer_is_swept_to_both_ends_and_cannot_flip_the_ordering():
+    from canine_dsp.core import the_late_cost_priced as lc
+
+    v = lc.the_verdict_at_both_ends_of_the_late_transfer()
+    assert v["the_result_holds_at_both_ends"]
+    # the reason is an inequality between two ratios, not a value -- assert the reason, not the number
+    assert "INEQUALITY" in v["why_it_cannot_flip"]
+    assert len(v["readings"]) == 3

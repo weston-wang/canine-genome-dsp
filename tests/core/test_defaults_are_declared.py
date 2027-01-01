@@ -122,6 +122,11 @@ DECLARED: dict[str, str] = {
     "which_kill_carries_the_day.both_readings.logs": "logs from the residual after resection, 6.5, the "
         "entry condition Wes confirmed; the same figure the clearing threshold is built from",
     "optimise.shadow_prices.delta": "the finite difference step, numerical, not a quantity",
+    "the_late_cost_priced.the_fractionation_solved.logs_needed": "the burden after debulking, 6.5 "
+        "logs, the entry condition Wes confirmed; the same figure every other brain row is scored "
+        "against, repeated here as a default and passed through from the caller",
+    "the_late_cost_priced.the_verdict_at_both_ends_of_the_late_transfer.logs_needed": "the same 6.5 "
+        "logs, passed straight to the_fractionation_solved and never read here",
     "target_resynthesis.required_half_life_extension.peak": "peak occupancy, >30% measured in primate "
         "brain (PMID 26681765), swept 0.30-0.60 with 0.45 the midpoint",
 }

@@ -7439,3 +7439,64 @@ it is unrecorded would be the same error as reporting 0.724 as a pass.
 (11.5 cm³ of brain outside the tumour at ≥32 Gy) and a survival split across it (240 days against
 873). That is a two-point canine dose-response for late brain injury and can be fitted as one rather
 than cited as a constraint. Figures already on this line; no new experiment.
+
+## 2027-01-01 — THE LATE CHARGE PRICED, THE FRACTIONATION SOLVED, AND THE OPERATION SCORED AS AN OPTION
+
+Three corrections, two of them to work published an hour earlier on this same page.
+
+**A slope in dose per fraction cannot be fitted from the canine evidence, and that was checked rather
+than asserted.** Forcing a log-linear hazard through the two canine threshold contrasts — the Zurich
+dose-volume constraint with its 240-against-873-day survival split, and the 30 Gy whole-brain
+threshold with hazard ratios 1.72–2.22 — returns a hazard ratio of **113** for a five-fraction plan.
+No radiation schedule in any species carries a hazard of that size, so the assumption is false, not
+the plan: both contrasts differ in **volume and plan at a fixed 4 Gy per fraction** and identify no
+slope in dose per fraction at all. The charge is therefore enforced as a **ceiling in late-effect
+units** — 30 Gy delivered in 4 Gy fractions is 30 × (1 + 4/2) = **90 Gy₂** — which transfers one
+number rather than inventing a dose-response. The volume limits both series do support remain in force.
+
+**And that reverses last hour's answer on fractionation.** At a fixed late ceiling the physical dose a
+schedule may give is ceiling/(1 + d/2) while the tumour dose it buys is that times (1 + d/10), so the
+product **falls** with dose per fraction: every extra gray per fraction costs late brain more than it
+buys the tumour. Net survival, the product of surviving the treatment and clearing 6.5 logs:
+
+| d (Gy) | fractions | tumour BED | episodes | death | share of prior | net |
+|---|---|---|---|---|---|---|
+| 2.0 | 22.5 | 54.0 | 29 | 0.321 | 0.717 | **0.487** |
+| 2.5 | 16.0 | 50.0 | 22 | 0.296 | 0.668 | **0.471** |
+| 3.0 | 12.0 | 46.8 | 18 | 0.282 | 0.623 | 0.448 |
+| 4.0 (of record) | 7.5 | 42.0 | 14 | 0.266 | 0.541 | 0.397 |
+| 8.0 | 2.2 | 32.4 | 9 | 0.245 | 0.307 | 0.232 |
+
+The optimum is the finest schedule; the one **adopted** is 2.5 Gy, the finest with a canine brain
+anchor — twenty fractions of 2.5 Gy was the comparator arm in 56 dogs and was neither worse nor more
+toxic than ten of 4 Gy (PMID 30308086). That is **+0.073 of net survival over the course of record**,
+and the whole gain is in robustness rather than in the central estimate. The one canine comparison
+found no difference, and that is **not evidence against this**: it had about **8% power** to see a
+difference of this size. The result holds at both ends of the late α/β transfer (1–3) and cannot flip,
+because the ordering comes from the *inequality* between the late and tumour ratios rather than from
+their values; the ratio would have to exceed 10 to reverse it, and no late-responding tissue is
+described that way.
+
+**The operation is now an option, not an entry condition** (Wes, 2027-01-01: "Debulking is not a hard
+condition, if it harms more than helps then ignore it"). Scored in and out at every fraction size
+across the whole residual range, both arms on the same internal quantity so that no comparator enters
+the comparison: **it pays in 34 of 36 readings.** At 4 Gy and a 6.5-log residual the operated arm is
+0.397 against 0.210 — not operating saves 0.145 of death and costs 2.5 logs, and the logs are worth
+more, because leaving live tumour is the failure mode the bar is written against. **It stops paying
+only where it leaves 8 logs**, that is where it removes less than about a log and a half; below that
+the right answer is to irradiate an unoperated mass, as the one necropsy-confirmed canine case did.
+The rule is therefore about the operation's **depth**, not about the dog. The fluid-only arm Wes
+approved earlier is the same rule derived rather than assumed: no mass, no logs bought, charge
+unopposed. The two-number split published an hour ago stands as arithmetic and **falls as a defence** —
+wherever the programme gives the operation, the programme pays for it.
+
+**And the human mebendazole row is replaced by a canine prior, in both directions.** According to
+PubMed, PMID 6874531 (Van Cauteren et al., JAVMA 1983, abstract only) dosed Irish Setters and Toy
+Poodles at 1, 3 and 5× the 22 mg/kg therapeutic dose for 17 days with no hepatic effect, and
+mixed-breed dogs at **11 to 110×** for two months with none either; deliberate glutathione depletion,
+microsomal induction, carbon tetrachloride injury and a hypoxic episode all failed to reveal any
+mechanism. The authors still record rare field cases of hepatic dysfunction with unrecognised
+factors. So the prior is U(0, 0.03): the zero end earned by that work, the upper end above the human
+zero-of-24 posterior because the field reports have no denominator and this programme doses for 278
+days against the 60 the safety work covers. **No row moves** — the charge goes from 0.274 to 0.267.
+The category error was real and its consequence was nil, which is worth saying in those words.
