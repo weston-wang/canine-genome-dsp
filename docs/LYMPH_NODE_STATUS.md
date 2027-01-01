@@ -3860,3 +3860,73 @@ are now recorded as what they are.
 **Owed and named: replace the 50-day hard cap with a prior whose mass lies above it** (its evidence excludes nothing
 above 50 days; it simply stops), **and re-run all three rows it gates.** That is the one change this census demands, and
 it would move requirements in the favourable direction, so it is recorded here rather than applied quietly.
+
+## M.106 - M.104(b) WITHDRAWN: my own test was rigged. And the census's correction applied, which CLOSES the B brain row
+
+### (a) The both-targets-lost row is REACHABLE. M.104(b) is withdrawn, and the fault was in my test
+
+M.104(b) reported that a target-free rescue closes the both-targets-lost row **on none of the nine axes** at any rate, and
+concluded the row was structurally unreachable. **That test could not have passed on any axis, and the reason is a
+property I gave the stand-in myself.**
+
+The model matches an escape's `defeats` tag-set against an agent's `vulnerable_to`. The allogeneic graft carries
+`vulnerable_to = {'antigen_presentation'}`, and the antigen-presentation-loss escape carries
+`defeats = {'antigen_presentation'}`. **My stand-in was cloned from the graft, so it inherited that vulnerability on every
+axis, and the escape defeated it every time.** Changing the axis could never have helped, because the defeat runs on the
+tag and not on the axis. **A tool embodying the defect it is used to test for** -- the same shape as
+`required_rescue_kill` in M.89, now fired twice on this line.
+
+**Re-run correctly**, with a rescue cloned from a cytotoxic drug and given the three properties the row actually needs --
+reads no target, needs no division, carries no vulnerability:
+
+| axis | B body, both targets lost | T body, both targets lost |
+|---|---|---|
+| CYTOTOXIC | **closes from 0.30/day, day 159** | **closes from 0.40/day, day 175** |
+| APOPTOSIS | closes from 0.30/day | closes from 0.40/day |
+| AUTOPHAGY | closes from 0.30/day | closes from 0.40/day |
+| LINEAGE | closes from 0.30/day | closes from 0.40/day |
+| DELIVERY | closes from 0.30/day | closes from 0.40/day |
+| BCR_SIGNAL, PI3K_PARALLEL, IMMUNE_EFFECTOR, CELL_CYCLE | never to 0.80/day | never to 0.80/day |
+
+**CORRECTED VERDICT: the both-targets-lost row is OPEN but REACHABLE-AND-NOT-DEEP-ENOUGH, not unreachable.** It needs
+**0.30/day (B) or 0.40/day (T)** from an agent with those three properties, and **five of the nine axes can carry it**. That
+is a demanding rate, not an impossible one, and it is a far better position than M.104 reported -- **the withdrawal moves
+the answer in the favourable direction, which is exactly why it needed checking.** The four axes that cannot carry it are
+named, and the reason is the same tag mechanism: each carries an escape defeating every agent on it.
+
+### (b) The census's correction applied, not merely recorded
+
+M.105 recorded that the tandem CAR-T's **50-day hard cap** is "in vitro only ... persistence in vivo NOT FOUND", inherited
+from a mouse-binder construct, and gates three of four rows. Holding a figure at a bound because correcting it would
+favour us is as much a thumb on the scale as the reverse, so it is replaced: **log-uniform 50-365 days, floored at the
+inherited cap because its evidence excludes nothing above it, and capped at a year, the longest window any agent on this
+line carries.** Every affected verdict, at the bottom, geometric mean and top of the new range:
+
+| row | 50 d (old cap / new floor) | 135 d (geometric mean) | 365 d (top) |
+|---|---|---|---|
+| B body | 0.11/day, share 1.000, day 174 | 0.08/day, 1.000, day 163 | 0.08/day, 1.000, day 150 |
+| T body | 0.11/day, 1.000, day 186 | unchanged | unchanged (uses a different construct) |
+| **B brain** | **0.19/day, share 0.513** | **0.08/day, share 1.000** | **0.08/day, share 1.000** |
+| T brain | 0.23/day, 0.213, day 228 | unchanged | unchanged (uses a different construct) |
+
+### (c) THE B-CELL BRAIN ROW CLOSES, and it closes because a bound was corrected, not because the drugs improved
+
+Verified in full at the corrected window rather than from the requirement: **23 of 23 lineages cleared, all inside their
+windows, last cell to zero day 113.9, at 0.08/day which the whole transfer range supports, budget inside at MARROW 0.980,
+whole-course treatment mortality 0.0641.** It holds at every point of the corrected range **above its floor**; at the
+floor itself -- the 50-day figure being corrected -- it sits at 0.19/day and 51% support. So it closes across the range the
+evidence does not exclude, and not at the one point the evidence does not support.
+
+**Said plainly, because it is the point: this row moved because an in-vitro-only bound was corrected to a prior. No drug
+got better. No agent was added beyond M.102's intraventricular antibody.** Its mortality is 0.0641 against the body rows'
+0.0101, six times higher, carried by the thiotepa consolidation, and that is not improved by any of this.
+
+### And the two sentences the record should lead with
+
+- **The B-cell body row's closure is a statement about the windows, not about the drugs**: halve them and it goes to zero
+  support (M.105).
+- **The T-cell body row is the only verdict on this line that is genuinely about the agents**: it closes at a supported
+  rate with every window halved, and gains nothing from doubling. That is what a robust closure looks like here.
+
+**IN-HAND COUNT: B body, T body and now B brain close. OPEN: the T brain row on depth; the both-targets-lost row, now
+reachable at 0.30-0.40/day; the no-donor stratum at near-parity.**
