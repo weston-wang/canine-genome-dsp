@@ -6306,3 +6306,78 @@ requirement, and may not carry a closure.
 
 HARM, KEPT: marrow, not brain; a different axis from the one the radiation course loads; and the
 autologous graft rescues ONE PULSE, not a daily budget.
+
+## The two forward routes, and a correction to the arrival arithmetic (2027-01-01, later)
+
+P24 IS A CORRECTION OF MY OWN RESULT REPORTED HOURS EARLIER, AND IT RUNS FOR THE PROGRAMME, SO IT IS
+APPLIED AND LABELLED RATHER THAN REPORTED AS PROGRESS. P19, P20 and P22 computed encounters as
+arrivals times the deposit's share of brain VOLUME. That asks whether a cell happens to be inside the
+deposit at the instant it arrives. An effector is not a drug molecule: it crawls, for weeks, so the
+deciding quantity is the volume it SWEEPS. The snapshot form is a LOWER BOUND and was reported as a
+verdict.
+THE SPEED IS MEASURED, IN THE COMPARTMENT AT ISSUE, IN AN IMMUNE CELL: uninfected CD45-positive cells
+crawled through mouse brain parenchyma at 7.70 +/- 1.71 micrometres per minute (n = 6 cells), cells
+carrying cargo at 3.35 +/- 1.70 (n = 14), by two-photon imaging through a cranial window in living
+mice (Schneider and colleagues, PMID 36445695, DOI 10.1128/mbio.02838-22, read in full). Direction
+written per rule 15: an acutely infected brain is an inflamed one and n is small, so 7.7 is a CEILING
+on speed in a quiet brain, not its value; the sweep runs down to 1.0. Mouse to dog is a species
+transfer of a cell-autonomous crawling speed in the same tissue, labelled. Nothing about killing,
+barrier entry or T cells specifically is taken from it.
+encounters = A . pi (r_deposit + r_cell)^2 . v t c / V_brain, against A . N / N_brain before. The
+ratio is about 410 and does not depend on the dose. Swept: speed 1.0-7.7 um/min, residence 7-60 days,
+re-coverage 0.1-1.0 (a crawling path turns back on itself), brain 60-100 cm3.
+WHAT MOVED: patrol-only entry clears 6.5% of the joint prior, not 0.003%. WHAT DID NOT: the failure
+is still ARRIVAL in 93% of the prior, and the inflammation binary is untouched, because it sits in
+ARRIVALS and the correction multiplies arrivals. WITHDRAWN as stated: "not one cell arrives". The
+sensitiser proofs are untouched -- P1, P12, P15, P16 and P17 are ceilings on a RATIO and contain no
+encounter term. A test now asserts the corrected term is the default, that the snapshot form is the
+smaller of the two, and that P17's bound still sits below the lowest real requirement.
+
+P22. CELLS INTO THE BRAIN RATHER THAN INTO THE BLOOD. NEAR-FUTURE, not theoretical: in humans,
+intravenous then intracerebroventricular GD2-CAR T cells for H3K27M-mutant diffuse midline glioma
+(PMID 39537919, DOI 10.1038/s41586-024-08171-9, read in full; correction Nature 2024;636(8043):E6).
+11 patients given IV product, 9 then given ICV infusions, 10-30 x 10^6 cells per dose, 62 ICV
+infusions, median 4 per patient (range 1-17) over 1.0-29.4 months.
+THE GEOMETRY QUESTION IS ANSWERED BY MEASUREMENT, NOT INFERENCE (rule 14). The targets were a
+PONTINE lesion and a SPINAL CORD lesion, which are parenchyma, not the fluid space, and ventricular
+infusion produced volumetric reductions of 52, 54, 91 and 100%, the complete response sustained past
+30 months, with one patient progressing after the IV dose and then responding to ICV. So cells
+delivered into fluid do reach and kill in parenchyma. What it does NOT give is a penetration
+FRACTION, and every lesion was enhancing and inflamed.
+THE DEVICE CHARGE, RE-DERIVED FOR THIS PROGRAMME rather than inherited as a number. Canine
+ventriculoperitoneal shunt series: 73 animals, 26 complications, 10 deaths or euthanasias from
+shunt-related complications (Gradner, Kaefinger and Dupre, PMID 30747447, DOI 10.1111/jvim.15422,
+read in full). A port does not drain, so obstruction by parenchyma, overshunting and brain collapse,
+kinking, coiling, windlass migration and valve disconnection have no substrate: 21 of 26
+complications and 8 of 10 deaths belong to a limb we are not implanting. What transfers is infection
+(3 of 73, 2 deaths) and the placement itself (one dog died from a punctured ependymal vessel at
+placement). Mortality ceiling 4.1% per device, serious-event charge 8.2%. THE DIRECTION THAT RUNS
+AGAINST US IS APPLIED: these were congenital-hydrocephalus patients with ENLARGED ventricles, and a
+normal adult dog is a harder cannulation target, so placement injury transfers UPWARD. Per-ENTRY
+infection has no canine anchor at all; the human trial gives 0 device infections in 62 entries,
+a Jeffreys posterior of about 0.008 per entry, and that is the exposure this programme needs.
+THE INEQUALITY: q >= 1 / (n . D . s), q the share of infused cells entering parenchyma, n the
+affordable infusions, D the dose, s one cell's own search probability. One met encounter then
+multiplies, which is why the bar is ONE cell and not a concentration.
+THE TRADE, AND IT IS ON ONE AXIS: TIAN, the device and the radiation all land on BRAIN. TIAN grade 3
+or 4 ran at 8 of 62 infusions. Affordable infusions and the requirement, at three TIAN scalings
+(1.0 takes the bulky-lesion rate at face value; lower values are the burden argument, since TIAN is
+inflammation AT the tumour and an occult deposit has almost nothing to inflame, which makes the trial
+rate a ceiling -- swept, never asserted):
+  with radiation:    1 infusion, q >= 0.117 | 3, q >= 0.039 | 9, q >= 0.013
+  without radiation: 2 infusions, q >= 0.028 | 4, q >= 0.014 | 12, q >= 0.005
+So either the radiation goes or the infusions do, unless TIAN really does scale with burden. q is the
+only unknown left on this route, and what would settle it is a measured fluid-to-parenchyma entry
+fraction for T cells at a NON-enhancing site.
+
+P23. THE VESSEL-WALL HANDLE IS NOT A SECOND ROUTE. A deposit below the oxygen diffusion distance
+needs no new vessels and makes none: the largest pre-angiogenic deposit is 1,767 to 4,188 cells at a
+150 to 200 micrometre limit, and 99.3 to 99.6% of the deposit prior sits below it. So there is no
+vessel of its own to read; the deposit sits on CO-OPTED host vessels, and a co-opted vessel in brain
+IS brain endothelium, which is P12's theorem again -- the thing that would give selectivity is the
+thing the site is made of, and the double-mark logic does not rescue it because both marks are then
+on the normal cell. Any tumour-induced change in a co-opted wall is itself a signal the deposit has
+to send, which is the advertising P20 says a quiet deposit does not do. The two routes are not
+independent: this one inherits the failure. Kept on the forward list with that reason attached, never
+as a candidate closer. It would be overturned by a marker measured on host brain microvessels
+adjacent to a pre-angiogenic deposit of THIS tumour and absent from brain microvessels elsewhere.

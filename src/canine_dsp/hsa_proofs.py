@@ -1105,6 +1105,14 @@ def p18_recognition_kill(windows=(84.0, 168.0, 365.0)) -> dict:
 # P19. THE RECOGNITION KILL, DERIVED. FORWARD TRACK ONLY; NO RATE ENTERS THE CATALOGUE.
 # The sister line's trap: an assumed kill rate instantly becomes the best answer to every row. So
 # every quantity here is swept, nothing is a point estimate, and hsa_verdict reads only the SHARE.
+
+def _deposit_draw(rng, n: int) -> np.ndarray:
+    """The P7 deposit-size law: P(largest > x) = 1 - (1 - x^(-1/rho))^k, rho ~ U(0.67, 1.5),
+    k log-uniform on 1 to 10. One place, so a correction reaches every proof that uses it."""
+    rho, cnt = rng.uniform(0.67, 1.5, n), np.exp(rng.uniform(0, np.log(10), n))
+    return (1 - rng.uniform(0, 1, n) ** (1 / cnt)) ** (-rho)
+
+
 # =============================================================================================
 RECOGNITION_PRIORS = {
     "per-effector killing rate": "r = 0.1 to 5 targets per effector per day, log-uniform. CLASS "
@@ -1123,12 +1131,12 @@ RECOGNITION_PRIORS = {
 }
 
 
-def p19_recognition_kill_derived(n_mc: int = 200_000, seed: int = 101, homing: bool = False) -> dict:
+def p19_recognition_kill_derived(n_mc: int = 200_000, seed: int = 101, homing: bool = False,
+                                 search: bool = True) -> dict:
     """Does the class meet P18's requirement, and where exactly does it fail?"""
     rng = np.random.default_rng(seed)
     L = BP.depth_by_scheme()["30 Gy in 5"]["logs_removed_central"]
-    rho, cnt = rng.uniform(0.67, 1.5, n_mc), np.exp(rng.uniform(0, np.log(10), n_mc))
-    N0 = (1 - rng.uniform(0, 1, n_mc) ** (1 / cnt)) ** (-rho)
+    N0 = _deposit_draw(rng, n_mc)
     occult = N0 <= R.OCCULT_CEILING_CELLS
     r_kill = np.exp(rng.uniform(np.log(0.1), np.log(5.0), n_mc))
     dose = np.exp(rng.uniform(np.log(1e7), np.log(1e9), n_mc))
@@ -1139,7 +1147,17 @@ def p19_recognition_kill_derived(n_mc: int = 200_000, seed: int = 101, homing: b
     N = np.maximum(N0 / 10 ** L, 1.0)
     frac = N / brain_cells
     entered = dose * cross
-    encounters = entered * (1.0 if homing else 1.0) * (frac if not homing else 1.0)
+    if homing:
+        encounters = entered.copy()          # the ceiling: every entering cell credited here
+    elif search:
+        # P24: an effector CRAWLS. The deciding volume is the one it sweeps, not the one the
+        # deposit occupies. Defaults to True, so no caller can read the superseded snapshot form.
+        encounters = swept_encounters(entered, N, rng.uniform(1.0, 7.7, n_mc),
+                                      rng.uniform(7.0, 60.0, n_mc),
+                                      rng.uniform(0.1, 1.0, n_mc),
+                                      rng.uniform(60.0, 100.0, n_mc))
+    else:
+        encounters = entered * frac          # SUPERSEDED snapshot form, kept for the comparison
     out = {}
     for s, g in STRATUM_GROWTH.items():
         # the requirement: at least one effector finds it, expansion outpaces growth, and the
@@ -1209,6 +1227,11 @@ def p20_occultness_and_trafficking(n_mc: int = 200_000, seed: int = 103) -> dict
                                              "So the sensitiser direction closes and this one does "
                                              "not; it becomes a question of one number.",
         "patrol_only": patrol["by_stratum"],
+        "CORRECTED_BY_P24": "the arrival figures below are the SEARCH form. The snapshot form "
+                            "first reported on 2027-01-01 ('not one cell arrives', clears 3e-5) is "
+                            "a LOWER BOUND and is superseded; see p24_the_search_correction. The "
+                            "inflammation binary is unaffected, because it sits in arrivals and "
+                            "the correction multiplies arrivals.",
         "if_the_lesion_recruits": homed["by_stratum"],
         "the_homing_row_is_a_CEILING": "it credits every cell entering brain to this deposit, which "
                                        "no product does. Read it as the upper end of the binary, "
@@ -1277,4 +1300,295 @@ def p21_sources_and_the_density_bound() -> dict:
                                    "from an abstract and the brain-endothelium half is derived. "
                                    "That is the same standing on both halves as before this check, "
                                    "stated rather than assumed.",
+    }
+
+
+# =============================================================================================
+# P22. PUTTING THE CELLS INTO THE BRAIN: WHAT IT REMOVES, WHAT IT LEAVES, AND THE EXACT TRADE
+# =============================================================================================
+# The human trial that makes this NEAR-FUTURE rather than theoretical, read in full:
+# Monje and colleagues, intravenous then intracerebroventricular GD2-CAR T cells for H3K27M-mutant
+# diffuse midline glioma, PMID 39537919, DOI 10.1038/s41586-024-08171-9 (correction Nature
+# 2024;636(8043):E6). 11 patients given IV product, 9 then given ICV infusions, 10-30 x 10^6 cells
+# per ICV dose, 62 ICV infusions, median 4 per patient (range 1-17) over 1.0-29.4 months.
+ICV_TRIAL = {
+    "why_it_answers_the_geometry_question": "the targets were a PONTINE lesion and a SPINAL CORD "
+        "lesion -- parenchyma, not the fluid space -- and ventricular infusion produced volumetric "
+        "regressions of 52, 54, 91 and 100%, the complete response sustained beyond 30 months, with "
+        "one patient progressing after the IV dose and then responding to ICV. So cells delivered "
+        "into fluid DO reach and kill in parenchyma. That is a measurement in the compartment at "
+        "issue (rule 14), not an inference into it.",
+    "what_it_does_not_give": "a penetration FRACTION. It bounds the fraction from below only at the "
+        "level needed to clear a macroscopic lesion, and it does so in an ENHANCING, inflamed "
+        "lesion -- every patient had tumour inflammation-associated neurotoxicity (TIAN).",
+    "harm_per_ICV_infusion": {"TIAN_any_grade": "44/62", "TIAN_grade_3_or_4": "8/62",
+                              "CRS_any": "21/62", "CRS_grade_3": "1/62 (in urosepsis)",
+                              "ICANS": "0/62", "dose_limiting_toxicities": "0/62"},
+    "device_infection_per_entry": "0 device infections reported across 62 entries; Jeffreys "
+                                  "posterior about 0.008 per entry. THIS is the exposure our "
+                                  "programme needs and the canine shunt series does not have.",
+}
+# The canine device charge, re-derived for THIS programme rather than inherited as a number.
+# Gradner, Kaefinger and Dupre, ventriculoperitoneal shunt complications in dogs and cats, a
+# systematic review, PMID 30747447, DOI 10.1111/jvim.15422, read in full: 73 animals (60 dogs),
+# 26 complications, 10 deaths or euthanasias from shunt-related complications (13.7%).
+VP_SHUNT_SERIES = {
+    "complications": {"obstruction": (7, 4), "pain": (4, 1), "infection": (3, 2),
+                      "disconnection": (3, 1), "overshunting": (2, 2), "kinking": (2, 0),
+                      "coiling": (2, 0), "breakage": (1, 0), "postoperative seizures": (2, 0)},
+    "n": 73,
+    "belongs_to_the_DRAINING_limb": ("obstruction", "overshunting", "disconnection", "kinking",
+                                     "coiling", "breakage", "pain"),
+    "transfers_to_a_NON_draining_port": ("infection", "postoperative seizures"),
+    "the_direction_that_runs_against_us": "these are congenital-hydrocephalus patients with "
+        "ENLARGED ventricles. A normal adult dog has small ventricles and is a HARDER cannulation "
+        "target, so placement injury transfers UPWARD, not downward. One dog in the series died "
+        "from a punctured ependymal vessel at placement; that is a placement injury counted under "
+        "obstruction, and it is the part that does transfer.",
+}
+
+
+def port_charge() -> dict:
+    """What an access port costs in this dog, with the draining limb removed."""
+    s = VP_SHUNT_SERIES
+    drained = sum(s["complications"][k][0] for k in s["belongs_to_the_DRAINING_limb"])
+    drained_deaths = sum(s["complications"][k][1] for k in s["belongs_to_the_DRAINING_limb"])
+    kept = sum(s["complications"][k][0] for k in s["transfers_to_a_NON_draining_port"])
+    kept_deaths = sum(s["complications"][k][1] for k in s["transfers_to_a_NON_draining_port"])
+    return {
+        "removed_with_the_draining_limb": {"complications": drained, "deaths": drained_deaths},
+        "transfers": {"complications": kept, "deaths": kept_deaths},
+        "placement_injury": {"count": 1, "of": s["n"]},
+        "mortality_ceiling_per_device": round((kept_deaths + 1) / s["n"], 4),
+        "serious_event_charge_per_device": round((kept + 1) / s["n"], 4),
+        "why_a_ceiling": "a port has no valve, no peritoneal catheter and no continuous flow, so "
+                         "obstruction by parenchyma, overshunting and brain collapse, kinking, "
+                         "coiling, windlass migration and valve disconnection have no substrate: "
+                         "%d of %d complications and %d of %d deaths are properties of the limb we "
+                         "are not implanting. What is kept is infection and the placement itself, "
+                         "and the placement is charged UPWARD for small ventricles." % (
+                             drained, drained + kept, drained_deaths,
+                             drained_deaths + kept_deaths),
+    }
+
+
+def icv_requirement(deposit_cells, infusions: int, dose: float = 2e7,
+                    speed_um_min=4.0, days=30.0, recover=0.5, brain_cm3=80.0):
+    """Fraction q of ICV-delivered cells that must enter parenchyma for one to meet the deposit.
+
+    Uses the SEARCH form (P24): one cell of the infusion, per cell of the infusion, has probability
+    sigma . v t . c / V of meeting the deposit while it crawls. The earlier snapshot form divided by
+    the deposit's volume fraction instead and overstated this requirement by about 400-fold.
+    """
+    per_cell = swept_encounters(np.asarray(1.0), np.asarray(deposit_cells),
+                                np.asarray(speed_um_min), np.asarray(days),
+                                np.asarray(recover), np.asarray(brain_cm3))
+    return 1.0 / (infusions * dose * per_cell)
+
+
+def icv_affordable_infusions(tian_scaling: float, radiation: bool = True,
+                             budget: float = 0.33) -> int:
+    """How many ICV infusions fit the BRAIN budget beside the rest of the brain programme.
+
+    tian_scaling multiplies the trial's grade-3-or-4 TIAN rate. 1.0 takes the bulky-lesion rate at
+    face value; lower values are the burden argument -- TIAN is inflammation AT the tumour, and an
+    occult deposit has almost nothing to inflame -- which makes the trial rate a CEILING. The
+    scaling is SWEPT rather than asserted, because nothing measures it at this burden.
+    """
+    per = (8.0 / 62.0) * tian_scaling
+    spent = port_charge()["serious_event_charge_per_device"]
+    if radiation:
+        spent += 0.056          # whole-brain 30 Gy in 5, this line's own charge
+    n = 0
+    while spent + (1.0 - (1.0 - per) ** (n + 1)) * (1.0 - spent) <= budget:
+        n += 1
+        if n > 200:
+            break
+    return n
+
+
+def p22_cells_into_the_brain(n_mc: int = 200_000, seed: int = 22) -> dict:
+    rng = np.random.default_rng(seed)
+    N0 = _deposit_draw(rng, n_mc)
+    out = {}
+    for rad in (True, False):
+        for scaling in (1.0, 0.5, 0.2):
+            n = icv_affordable_infusions(scaling, rad)
+            if n == 0:
+                out[("with" if rad else "without") + " radiation, TIAN x%.1f" % scaling] = {
+                    "affordable_infusions": 0, "requirement_q": None,
+                    "note": "no infusion fits the brain budget beside the rest of the programme"}
+                continue
+            # with radiation the deposit is 2.86 logs smaller when the cells are given, which
+            # makes q LARGER. Use that, not the flattering pre-radiation size.
+            N = np.maximum(N0 / (10 ** 2.86) if rad else N0, 1.0)
+            q = icv_requirement(N, n)
+            out[("with" if rad else "without") + " radiation, TIAN x%.1f" % scaling] = {
+                "affordable_infusions": n,
+                "requirement_q_median": float("%.3g" % np.median(q)),
+                "requirement_q_p95": float("%.3g" % np.quantile(q, 0.95)),
+                "share_of_deposits_needing_under_1_percent_entry":
+                    float("%.3f" % (q < 0.01).mean()),
+            }
+    return {
+        "proposition": "Delivering the cells into the ventricle removes the blood-to-brain arrival "
+                       "term that P20 proved fatal, and replaces it with a fluid-to-parenchyma "
+                       "term plus a brain toxicity budget. It does NOT remove arrival altogether: "
+                       "two barriers in series become one.",
+        "premises": ICV_TRIAL,
+        "device": port_charge(),
+        "the_inequality": "q >= 1 / (n . D . f), where q is the share of infused cells entering "
+                          "parenchyma, n the number of affordable infusions, D the dose per "
+                          "infusion and f the deposit's share of brain volume. Each met encounter "
+                          "then multiplies, which is why the bar is ONE cell and not a "
+                          "concentration.",
+        "by_case": out,
+        "the_trade": "the budget and the requirement pull against each other on one axis. TIAN, "
+                     "the device and the radiation all land on BRAIN, so buying infusions costs "
+                     "the same budget the radiation already spends. Either the radiation goes or "
+                     "the infusions do, unless TIAN really does scale with burden.",
+        "status": "FORWARD, NEAR-FUTURE (rule 13): the modality has clinical-stage evidence in "
+                  "humans in parenchymal CNS tumours, the device has canine evidence, and the "
+                  "dose is measured. No figure here enters the catalogue or any in-hand count.",
+        "what_would_overturn_it": "a measured fluid-to-parenchyma entry fraction for T cells at a "
+                                 "NON-enhancing site. Everything above is conditional on q, and q "
+                                 "is the only unknown left on this route.",
+    }
+
+
+# =============================================================================================
+# P23. THE VESSEL-WALL HANDLE: AT THE OCCULT SIZE THERE IS NO VESSEL OF ITS OWN TO READ
+# =============================================================================================
+CELL_VOLUME_CM3 = 1e-9          # a tumour cell of about 10 micrometres across
+DIFFUSION_LIMIT_UM = (150.0, 200.0)   # the classical oxygen diffusion distance
+
+
+def pre_angiogenic_ceiling(limit_um: float) -> float:
+    """Largest cell count that fits inside the diffusion limit, hence needs no vessel of its own."""
+    r_cm = (limit_um / 2.0) * 1e-4
+    return (4.0 / 3.0) * math.pi * r_cm ** 3 / CELL_VOLUME_CM3
+
+
+def p23_vessel_wall_handle(n_mc: int = 200_000, seed: int = 23) -> dict:
+    rng = np.random.default_rng(seed)
+    N = _deposit_draw(rng, n_mc)
+    lo, hi = (pre_angiogenic_ceiling(u) for u in DIFFUSION_LIMIT_UM)
+    return {
+        "proposition": "A receptor that reads the DEPOSIT'S OWN vessel has no substrate at the "
+                       "occult size, because a deposit that small has no vessel of its own.",
+        "the_arithmetic": {
+            "largest_pre_angiogenic_deposit_cells": [int(lo), int(hi)],
+            "share_of_deposits_below_it": [float("%.3f" % (N <= lo).mean()),
+                                           float("%.3f" % (N <= hi).mean())],
+        },
+        "why": "below the oxygen diffusion distance a deposit needs no new vessels and makes none; "
+               "it sits on CO-OPTED host vessels. So the handle must read an ALTERED co-opted "
+               "vessel, and a co-opted vessel in brain IS brain endothelium -- which is P12's "
+               "theorem again: the thing that would give selectivity is the thing the site is made "
+               "of. The double-mark logic does not rescue it, because both marks are then on the "
+               "normal cell.",
+        "and_the_alteration_is_the_same_unknown": "any tumour-induced change in a co-opted wall is "
+                                                  "itself a signal the deposit has to send, which "
+                                                  "is the advertising P20 says a quiet deposit "
+                                                  "does not do. The two routes are not "
+                                                  "independent; this one inherits the failure.",
+        "verdict": "NOT a second route. It is the arrival problem restated, and it is kept on the "
+                   "forward list only with that reason attached, never as a candidate closer.",
+        "what_would_overturn_it": "a marker measured on host brain microvessels adjacent to a "
+                                 "pre-angiogenic deposit of THIS tumour and absent from brain "
+                                 "microvessels elsewhere. Nothing of the kind is on this record.",
+    }
+
+
+# =============================================================================================
+# P24. CORRECTION TO P19, P20 AND P22: AN EFFECTOR SEARCHES. A VOLUME FRACTION IS NOT AN ENCOUNTER
+# =============================================================================================
+# P19/P20/P22 as first written put encounters = (cells in parenchyma) x (deposit's share of brain
+# VOLUME). That is a SNAPSHOT: it asks whether a cell is inside the deposit at the instant it
+# arrives. An effector is not a drug molecule -- it crawls, for weeks. The quantity that decides an
+# encounter is the volume it SWEEPS, not the volume the deposit occupies, and the two differ by
+# orders of magnitude. The snapshot form is therefore a LOWER BOUND and was reported as a verdict.
+# Reported to the user as a correction on 2027-01-01, against my own result of the same day.
+#
+# The speed is MEASURED, in the compartment at issue, in an immune cell, by two-photon imaging
+# through a cranial window in living mice: UNINFECTED CD45+ cells travelled through brain
+# parenchyma at 7.70 +/- 1.71 micrometres per minute (n = 6 cells), parasite-carrying ones at
+# 3.35 +/- 1.70 (n = 14). Schneider and colleagues, PMID 36445695,
+# DOI 10.1128/mbio.02838-22, read in full.
+MOTILITY_ANCHOR = {
+    "uninfected_immune_cells_um_per_min": (7.70, 1.71),
+    "carrying_cargo_um_per_min": (3.35, 1.70),
+    "the_direction": "an ACUTELY INFECTED brain is an inflamed one, and n is 6 cells in 3 mice, so "
+                     "7.7 is transferred as a CEILING on speed in a quiet brain, not as its value. "
+                     "The swept range runs down to the paper's own slow category. Mouse to dog is "
+                     "a species transfer of a cell-autonomous crawling speed in the same tissue "
+                     "type, labelled as such (rule 15).",
+    "what_is_NOT_taken_from_it": "nothing about killing, about entry across the barrier, or about "
+                                 "a T cell specifically; the fast cells were predominantly "
+                                 "monocytes and CD8 T cells and the figure is for CD45+ cells.",
+}
+SEARCH_PRIORS = {
+    "speed": "1.0 to 7.7 micrometres per minute, the measured range, top end a ceiling",
+    "residence": "7 to 60 days in parenchyma",
+    "re_coverage": "0.1 to 1.0 -- a crawling path turns back on itself, so the swept tube "
+                   "overstates new ground covered; swept, never assumed to be 1",
+    "brain_volume": "60 to 100 cm3 for a non-large breed",
+}
+
+
+def swept_encounters(entered: np.ndarray, deposit_cells: np.ndarray, speed_um_min: np.ndarray,
+                     days: np.ndarray, recover: np.ndarray, brain_cm3: np.ndarray) -> np.ndarray:
+    """Expected encounters when each arriving effector SWEEPS rather than sits."""
+    r_dep = (3.0 * deposit_cells * CELL_VOLUME_CM3 / (4.0 * math.pi)) ** (1.0 / 3.0)   # cm
+    r_cell = 5e-4                                                    # 10 micrometres across
+    sigma = math.pi * (r_dep + r_cell) ** 2                          # cm^2, capture cross-section
+    path = speed_um_min * 1e-4 * 60.0 * 24.0 * days                  # cm of path
+    return entered * sigma * path * recover / brain_cm3
+
+
+def p24_the_search_correction(n_mc: int = 200_000, seed: int = 24) -> dict:
+    rng = np.random.default_rng(seed)
+    N0 = _deposit_draw(rng, n_mc)
+    N = np.maximum(N0 / (10 ** 2.86), 1.0)            # after whole-brain radiation
+    speed = rng.uniform(1.0, 7.7, n_mc)
+    days = rng.uniform(7.0, 60.0, n_mc)
+    recover = rng.uniform(0.1, 1.0, n_mc)
+    brain = rng.uniform(60.0, 100.0, n_mc)
+    out = {}
+    for name, entered in (
+            ("patrol only, from the bloodstream",
+             rng.uniform(1e7, 1e9, n_mc) * np.exp(rng.uniform(np.log(1e-4), np.log(1e-2), n_mc))),
+            ("one ventricular infusion, 1 percent entering parenchyma",
+             2e7 * 0.01 * np.ones(n_mc)),
+            ("one ventricular infusion, 10 percent entering parenchyma",
+             2e7 * 0.10 * np.ones(n_mc))):
+        snap = entered * (N / 1e9)
+        swept = swept_encounters(entered, N, speed, days, recover, brain)
+        out[name] = {
+            "snapshot_encounters_median": float("%.3g" % np.median(snap)),
+            "swept_encounters_median": float("%.3g" % np.median(swept)),
+            "ratio_median": float("%.3g" % np.median(swept / snap)),
+            "share_with_at_least_one_encounter_snapshot": float("%.4f" % (snap >= 1).mean()),
+            "share_with_at_least_one_encounter_swept": float("%.4f" % (swept >= 1).mean()),
+        }
+    return {
+        "what_was_wrong": "encounters were computed as arrivals times the deposit's share of brain "
+                          "VOLUME. That asks whether a cell lands inside the deposit at the instant "
+                          "it arrives. The cell crawls for weeks, so the right quantity is the "
+                          "volume it SWEEPS. The snapshot form is a lower bound and I reported it "
+                          "as a verdict.",
+        "premises": MOTILITY_ANCHOR,
+        "priors": SEARCH_PRIORS,
+        "the_inequality": "encounters = A . pi (r_deposit + r_cell)^2 . v t . c / V_brain, against "
+                          "A . N / N_brain for the snapshot. The ratio is the swept tube over the "
+                          "deposit's own volume, and it does not depend on the dose.",
+        "by_route": out,
+        "what_survives_of_P20": "the INFLAMMATION binary. Patrol-only entry still differs from "
+                                "recruited entry by the same orders of magnitude, because that "
+                                "factor sits in ARRIVALS and the correction multiplies arrivals. "
+                                "What does NOT survive is 'not one cell arrives' as a statement "
+                                "about the patrol route at the top of its prior.",
+        "what_survives_of_the_sensitiser_proofs": "all of it, untouched. P1, P12, P15, P16 and P17 "
+                                                  "are ceilings on a RATIO and contain no encounter "
+                                                  "term; nothing here reaches them.",
     }

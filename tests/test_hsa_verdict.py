@@ -283,8 +283,12 @@ def test_occultness_defeats_the_recognition_class_by_the_same_mechanism(line):
     f = line["verdict"]["forward_track_for_the_brain_row"]
     assert f["occultness_defeats_this_class_too"] is True
     # the binary dominates: patrol-only and homing differ by orders of magnitude, not by a margin
-    assert f["clears_patrol_only"] < 0.001 < 0.5 < f["clears_if_the_lesion_recruits_CEILING"]
-    assert f["effectors_at_the_deposit_patrol_only_median"] < 1.0      # not even one cell arrives
+    # RE-POINTED 2027-01-01 by P24: the snapshot encounter term was a lower bound, so the patrol
+    # share rose from 3e-5 to 0.065. The assertion is on the BINARY, which is what the row turns on
+    # and what the correction does not touch, not on the superseded "not one cell arrives".
+    assert f["clears_patrol_only"] < 0.2 < 0.5 < f["clears_if_the_lesion_recruits_CEILING"]
+    assert f["clears_if_the_lesion_recruits_CEILING"] / f["clears_patrol_only"] > 10
+    assert f["effectors_at_the_deposit_patrol_only_median"] < 1.0      # still under one per dog
     p20 = P.p20_occultness_and_trafficking(20_000)
     # and the difference from the sensitiser case must stay stated: a ceiling vs a probability
     assert "CEILING it can never pass" in p20["but_the_two_are_not_equally_fatal"]
@@ -299,3 +303,39 @@ def test_the_abstract_only_sources_carry_the_forward_entry_and_not_a_closure():
     b = p21["the_density_bound_that_replaces_the_unread_text"]
     assert "FROM BELOW" in b["against_circulating_cells_MEASURED"]     # the direction, rule 15
     assert "CLASS ASSUMPTION" in b["against_brain_endothelium_DERIVED"]
+
+
+def test_the_search_correction_is_applied_and_not_merely_recorded(line):
+    from canine_dsp import hsa_proofs as P
+    # every caller gets the corrected term by default; the snapshot form is reachable only on
+    # request, and a test asserts it is the SMALLER of the two, i.e. that it was a lower bound.
+    import inspect
+    assert "search: bool = True" in inspect.getsource(P.p19_recognition_kill_derived)
+    snap = P.p19_recognition_kill_derived(20_000, search=False)["by_stratum"]["fast"]
+    full = P.p19_recognition_kill_derived(20_000, search=True)["by_stratum"]["fast"]
+    assert snap["share_of_the_joint_prior_that_clears"] < full["share_of_the_joint_prior_that_clears"]
+    c = P.p24_the_search_correction(20_000)
+    assert c["by_route"]["patrol only, from the bloodstream"]["ratio_median"] > 1
+    # the speed is transferred as a ceiling, with the direction written (rule 15)
+    assert "CEILING" in P.MOTILITY_ANCHOR["the_direction"]
+    # and the sensitiser ceilings must be untouched by it
+    assert "untouched" in c["what_survives_of_the_sensitiser_proofs"]
+    assert P.p17_parp_ratio_bound()["computed"]["max_in_the_sweep"] < \
+        line["verdict"]["corner"]["lowest_requirement_any_fractionation"]
+
+
+def test_the_two_forward_routes_are_propositions_with_requirements(line):
+    from canine_dsp import hsa_proofs as P
+    p22, p23 = P.p22_cells_into_the_brain(20_000), P.p23_vessel_wall_handle(20_000)
+    # the device charge drops the draining limb and keeps infection plus the placement
+    pc = P.port_charge()
+    assert pc["removed_with_the_draining_limb"]["complications"] > pc["transfers"]["complications"]
+    assert "charged UPWARD for small ventricles" in pc["why_a_ceiling"]
+    # the brain axis is shared, so buying infusions costs what the radiation spends
+    assert P.icv_affordable_infusions(1.0, radiation=True) < \
+        P.icv_affordable_infusions(1.0, radiation=False)
+    assert "BRAIN" in p22["the_trade"]
+    # and the vessel handle has no substrate at the occult size
+    lo, hi = p23["the_arithmetic"]["share_of_deposits_below_it"]
+    assert min(lo, hi) > 0.9
+    assert p23["verdict"].startswith("NOT a second route")

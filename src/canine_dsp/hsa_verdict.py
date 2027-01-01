@@ -308,10 +308,11 @@ STORED["forward_track_for_the_brain_row"] = {
     "kill_per_day_needed": {"slow": 0.1196, "band": 0.145, "fast": 0.2051},
     "as_a_multiple_of_growth_12_weeks": {"slow": 4.17, "band": 2.87, "fast": 2.01},
     "harm_organ": "marrow, not brain",
-    "clears_patrol_only": 3e-05,
+    "clears_patrol_only": 0.06511,
     "clears_if_the_lesion_recruits_CEILING": 1.0,
     "occultness_defeats_this_class_too": True,
     "selectivity_against_circulating_cells_at_least": 4.2,
+    "effectors_at_the_deposit_patrol_only_median": 0.0394,
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 
