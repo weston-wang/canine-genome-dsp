@@ -373,6 +373,14 @@ def wrongly_reported_as_gaps() -> list[InputGrade]:
     return [g for g in GRADES if g.previously_reported_as_gap and g.verdict is Verdict.PASSES]
 
 
+def line_verdict(**kw) -> dict:
+    """The line's stored verdict, and the check that it is what was reported. Imported here so the
+    audit's computation path contains every module the report cites (hsa_verdict says why)."""
+    from . import hsa_verdict as V
+    v = V.verdict(**kw)
+    return {"verdict": v, "report_and_store_disagree_on": V.disagreements(v)}
+
+
 def statement() -> str:
     bad = failing()
     d = growth_bar_derivation()

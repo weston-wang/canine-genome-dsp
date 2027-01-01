@@ -105,6 +105,23 @@ DEATH_RISKS = (
      "deaths": 0, "n": 16,
      "citation": "randomised arm of Vail 1995, PMID 9815908.",
      "cohort_gap": "same disease and species. No gap."},
+    # ADDED 2027-01-01 so that hsa_verdict can READ the strata it reports from this ledger instead
+    # of carrying them as constants in a module nothing called. episodes 0: the default programme
+    # (ruptured, resected) is unchanged, and a stratum programme names them explicitly.
+    {"agent": "elective removal of an unruptured spleen",
+     "kind": "course", "episodes": 0,
+     "deaths": 1, "n": 136,
+     "citation": "McGaffey 2022, JAVMA 260(11):1309-1315, PMID 35482563, "
+                 "10.2460/javma.21.12.0536: 136 dogs without haemoabdomen, 1 death.",
+     "cohort_gap": "laparoscopic-assisted, selected for no bleed; it is the early-detected "
+                   "stratum the user assumes, and the wrong cohort for a ruptured dog."},
+    {"agent": "pericardial decompression without thoracotomy (day 0)",
+     "kind": "course", "episodes": 0,
+     "deaths": 0, "n": 21,
+     "citation": "class pooling of two canine series, 15 + 6 dogs, no deaths; see "
+                 "DECOMPRESSION_CLASS below.",
+     "cohort_gap": "a pooling, labelled as one. Enters through a Beta posterior at about 3%, "
+                   "not at zero."},
     {"agent": "chemoembolization (salvage only, NOT in the programme)",
      "kind": "session", "episodes": 0,
      "deaths": 2, "n": 27,

@@ -32,14 +32,19 @@ def _instrumented():
     """
     src = open(H.__file__).read()
     anchor = '        relapsed |= (total >= death) | ((t >= 200) & (total >= 1e9))'
-    if src.count(anchor) != 1:
+    # The rule now appears twice: in simulate() and, since 2026-12-31, in the extinction-day
+    # function that copies its loop. This guard had been FAILING since that commit (found
+    # 2027-01-01). Only simulate()'s copy, the first, is instrumented.
+    first = src.find(anchor)
+    if first < 0 or not (src.find("\ndef simulate(") < first
+                         < src.find("\ndef when_does_the_tumour_actually_die_out(")):
         raise AssertionError("the relapse rule moved; re-point hsa_backtest._instrumented")
     patched = src.replace(anchor,
                           '        _d = (total >= death) & ~died\n'
                           '        death_day[_d] = t\n'
                           '        died |= total >= death\n'
                           '        _n = ((total >= death) | ((t >= 200) & (total >= 1e9))) & ~relapsed\n'
-                          '        relapse_day[_n] = t\n' + anchor)
+                          '        relapse_day[_n] = t\n' + anchor, 1)
     patched = patched.replace(
         '    relapsed = np.zeros(n, bool)',
         '    relapsed = np.zeros(n, bool)\n    relapse_day = np.full(n, np.inf)\n'

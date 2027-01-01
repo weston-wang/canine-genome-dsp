@@ -1,0 +1,204 @@
+"""THE STORED VERDICT OF THIS LINE, AND THE ONLY PLACE A REPORT MAY READ IT FROM (2027-01-01).
+
+WHY THIS EXISTS. Checked on request after the lymph node line found it on itself: COMPUTING A
+CLOSURE IS NOT STORING IT. On this line every result of the 2027-01-01 re-approach lived in
+`hsa_reapproach`, a module imported by NOTHING outside its own test file. The audit
+(`hsa_standard_audit`) imported none of it. The mortality ledger still charged the heart operation
+to a fast-stratum dog although the report said it was dropped, and had no row at all for an
+unruptured spleen or for the day-0 drain. Whole-brain radiation, which the report credits with
+closing small brain deposits, was in no stored programme. So the model's own answer described the
+line as it stood before the session.
+
+WHAT THIS MODULE DOES. `programme()` is the stored programme, per stratum. `verdict()` computes
+every reported figure by CALLING the functions that derive it, and `STORED` holds what was reported;
+`disagreements()` compares the two and a test fails if they differ. `hsa_standard_audit.
+line_verdict()` calls `verdict()`, which puts `hsa_reapproach`, `hsa_strata`,
+`hsa_brain_prophylaxis` and `hsa_net_survival` in the audit's computation path; a second test walks
+the import graph from the audit and fails if a module the report cites is not reachable.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from . import hsa_horizon as H
+from . import hsa_net_survival as N
+from . import hsa_reapproach as R
+
+STRATA = ("slow", "band", "fast")
+SPLEEN = {True: "splenectomy for a ruptured splenic mass",
+          False: "elective removal of an unruptured spleen"}
+HEART_RESECTION = "pericardectomy with right-auricular resection"
+HEART_DRAIN = "pericardial decompression without thoracotomy (day 0)"
+IN_HAND_DRUG_ROWS = ("targeted toxin, one cycle", "macrophage activator")
+BRAIN_COURSE = "30 Gy in 5"     # whole-brain, day R.RT_DAY; in hand
+
+#: Modules the status file cites for the current answer. Each must be reachable from the audit.
+MODULES_THE_REPORT_CITES = ("hsa_verdict", "hsa_reapproach", "hsa_strata", "hsa_brain_prophylaxis",
+                            "hsa_net_survival", "hsa_horizon")
+
+
+def programme(stratum: str, heart_mass: bool, ruptured: bool) -> dict:
+    """What this dog is given. Operations are OPTIONS scored on net survival (Wes, 2027-01-01:
+    'Debulking is not a hard condition, if it harms more than helps then ignore it')."""
+    if stratum not in STRATA:
+        raise KeyError(stratum)
+    ops = [SPLEEN[ruptured]]                       # kept for BLEEDING; closes no route
+    if heart_mass:
+        ops.append(HEART_DRAIN)
+        if stratum != "fast":                      # fast: the programme clears the mass; 15% buys no depth
+            ops.append(HEART_RESECTION)
+    return {
+        "schedule": H.RECOMMENDED,                 # activator length is SWEPT; 72 weeks is the recorded point
+        "block": ("doxorubicin", "eBAT"),
+        "mortality_ledger_rows": tuple(ops) + IN_HAND_DRUG_ROWS,
+        "brain": BRAIN_COURSE,
+        "credited_with_closure": {"doxorubicin": R.ANTHRACYCLINE_RECORD["contributes_to_closure"],
+                                  "spleen removal": 0},
+    }
+
+
+def treatment_death(stratum: str, heart_mass: bool, ruptured: bool, n: int = 50_000) -> float:
+    """Median treatment death for that dog: the ledger rows its programme names, and the radiation
+    course's own anaesthetic and late-injury charge."""
+    rows = programme(stratum, heart_mass, ruptured)["mortality_ledger_rows"]
+    ledger = N.treatment_mortality(programme=rows, episodes={r: 1 for r in rows}, n=n)["median"]
+    rt = R.wbrt_harm()[BRAIN_COURSE]["total_median"]
+    return round(1.0 - (1.0 - ledger) * (1.0 - rt), 3)
+
+
+def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
+    """The line's answer, computed. Nothing here is typed in."""
+    ops = R.operations_as_options(n=n, seed=seed)
+    body = ops["what_the_spleen_operation_buys_in_the_tumour_arithmetic"]
+    anth = R.anthracycline_counterfactual(n=n, seed=seed)
+    brain = R.brain_row(n=n, seed=seed)
+    sens, intact, p53 = R.sensitiser_from_the_papers(), R.p53_intact_depth(), R.p53_prior()
+    harm = R.sensitised_harm()
+    cells = {k.split(" / ")[0]: int(v[BRAIN_COURSE]["largest_deposit_to_zero_at_reach_0"]["phi 1"]
+                                    .split()[0].replace(",", ""))
+             for k, v in brain.items() if k.endswith("T-cell-visible")}
+
+    def body_verdict(x):
+        return "CLOSED" if x == 1.0 else ("OPEN" if x == 0.0 else "NOT RESOLVED")
+
+    out = {
+        "in_hand": {
+            "body_sites": {s: body_verdict(body["spleen out"][s]) for s in STRATA},
+            "band_share_cleared_at_the_recorded_course": body["spleen out"]["band"],
+            "brain": "OPEN above the deposit size below; reachable, not deep enough",
+            "brain_largest_deposit_closed_cells": cells,
+        },
+        "operations": {
+            "spleen_removal_moves_a_tumour_verdict": any(
+                body_verdict(body["spleen out"][s]) != body_verdict(body["spleen left in"][s])
+                for s in STRATA),
+            "heart_resection_given": {s: HEART_RESECTION in programme(s, True, False)[
+                "mortality_ledger_rows"] for s in STRATA},
+            "treatment_death_with_heart_mass_unruptured": {
+                s: treatment_death(s, True, False) for s in STRATA},
+            "treatment_death_no_heart_mass": {
+                "unruptured": treatment_death("fast", False, False),
+                "ruptured": treatment_death("fast", False, True)},
+        },
+        "doxorubicin": {
+            "contributes_to_closure": R.ANTHRACYCLINE_RECORD["contributes_to_closure"],
+            "band_with_and_without_its_slowing": (anth["as_recorded"]["band"],
+                                                  anth["block_does_nothing"]["band"]),
+        },
+        "forward_brain": {
+            "p53_lost": {"logs_median": sens["repair-kinase inhibitor / p53 lost"]["logs_median"],
+                         "verdict": p53["verdict_if_lost"]},
+            "p53_intact": {"logs_median_both_sensitisers": intact["both sensitisers"]["logs_median"],
+                           "verdict": p53["verdict_if_intact"]},
+            "weight_on_lost_median": p53["prior_that_the_brain_deposit_is_p53_lost_median"],
+            "late_brain_injury_sensitised": harm["brain (late injury), sensitised"]["median"],
+            "late_brain_injury_plain": harm["brain (late injury), plain radiation"]["median"],
+            "binding_organ_gut_and_mouth": harm["gut and mouth lining (class at MTD)"]["median"],
+            "every_organ_inside_the_gate_share_of_prior": harm["every_organ_inside_the_gate"],
+        },
+    }
+    if robustness:                                  # ~25 s; input uncertainty, never a share of dogs
+        out["robustness_course_x_scaling"] = R.joint_sweep_derived()["t_cell"]
+    return out
+
+
+#: WHAT WAS REPORTED to the user on 2027-01-01. `disagreements()` compares this with `verdict()`.
+STORED = {
+    "in_hand": {
+        "body_sites": {"slow": "OPEN", "band": "NOT RESOLVED", "fast": "CLOSED"},
+        "band_share_cleared_at_the_recorded_course": 0.838,
+        "brain": "OPEN above the deposit size below; reachable, not deep enough",
+        "brain_largest_deposit_closed_cells": {"slow": 485, "band": 357, "fast": 174},
+    },
+    "operations": {
+        "spleen_removal_moves_a_tumour_verdict": False,
+        "heart_resection_given": {"slow": True, "band": True, "fast": False},
+    },
+    "doxorubicin": {"contributes_to_closure": 0,
+                    "band_with_and_without_its_slowing": (0.838, 0.651)},
+    "forward_brain": {
+        "p53_lost": {"logs_median": 10.18, "verdict": "forward: CLOSED, every occult deposit"},
+        "p53_intact": {"logs_median_both_sensitisers": 3.81,
+                       "verdict": "forward: OPEN above a few hundred to a few thousand cells"},
+        "weight_on_lost_median": 0.30,
+        "late_brain_injury_sensitised": 0.069,
+        "late_brain_injury_plain": 0.035,
+        "binding_organ_gut_and_mouth": 0.228,
+        "every_organ_inside_the_gate_share_of_prior": 0.732,
+    },
+}
+STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
+
+
+def _diff(stored, computed, path=""):
+    if isinstance(stored, dict):
+        for k, v in stored.items():
+            if k not in computed:
+                yield f"{path}{k}: reported, not computed"
+            else:
+                yield from _diff(v, computed[k], f"{path}{k}.")
+    elif isinstance(stored, (tuple, list)):
+        for i, (a, b) in enumerate(zip(stored, computed)):
+            yield from _diff(a, b, f"{path}{i}.")
+    elif isinstance(stored, float):
+        if not np.isclose(stored, computed, atol=0.006):
+            yield f"{path[:-1]}: reported {stored}, computed {computed}"
+    elif stored != computed:
+        yield f"{path[:-1]}: reported {stored!r}, computed {computed!r}"
+
+
+def disagreements(computed: dict | None = None) -> list[str]:
+    """Every figure where the report and the computation differ. Must be empty."""
+    return list(_diff(STORED, computed or verdict()))
+
+
+WHAT_THE_CHECK_FOUND = {
+    "modules_with_no_caller_in_the_computation_path_before_this_commit": (
+        "hsa_reapproach (everything reported on 2027-01-01)", "hsa_strata (reached only through "
+        "it)", "hsa_brain_prophylaxis (same)", "hsa_senolytic", "hsa_marrow_graft", "hsa_objective",
+        "hsa_agent_models", "hsa_closed_means_zero", "hsa_course_length"),
+    "wired_now": MODULES_THE_REPORT_CITES,
+    "still_uncalled_and_why_that_is_right": {
+        "hsa_senolytic": "a partner scored and REJECTED as a closer; a test forbids importing it, "
+                         "so its rate cannot enter the catalogue.",
+        "hsa_marrow_graft": "scored, fails on depth against mortality; not in the programme.",
+        "hsa_objective": "records the 104-week alternative; the recorded point stays 72 weeks.",
+        "hsa_closed_means_zero": "SUPERSEDED as a headline: its answer is a share of dogs. Kept as "
+                                 "the record of the recount; this module is the answer now.",
+    },
+    "store_and_report_disagreed_on": (
+        "the heart operation: reported dropped in the fast stratum, still charged to every dog "
+        "with a heart mass by the mortality ledger. Now read per stratum by programme().",
+        "the unruptured spleen at 0.7% and the day-0 drain at about 3%: reported, with no row in "
+        "the mortality ledger. Rows added.",
+        "whole-brain radiation: credited in the report, in no stored programme. Now in programme() "
+        "with its harm in treatment_death().",
+    ),
+    "computed_but_never_stored_as_a_programme_change": (
+        "activator course length: H.RECOMMENDED still says 72 weeks, by ruling; the sweep is "
+        "robustness.",
+        "the sensitised radiation course and the p53 answer: FORWARD track, by design not in the "
+        "in-hand programme.",
+    ),
+}

@@ -5949,3 +5949,37 @@ procedure was dropped) and the optimiser's organ constraint (`hsa_optimize`, an 
 as zero load). All three now raise, held by a test. NO FIGURE ON THIS LINE WAS ON THE WRONG PATH:
 every existing caller's names match (126 tests pass unchanged). One ledger row no schedule can switch
 on, temozolomide, is now declared as such rather than unreachable by accident.
+
+## Computing a closure is not storing it: the check on this line (2027-01-01)
+
+FOUND, THE SAME DEFECT AS THE LYMPH NODE LINE. Everything reported on 2027-01-01 was computed in
+`hsa_reapproach`, which nothing outside its own test file imported. `hsa_standard_audit` imported
+none of it. So the line's stored answer was the one from before the session.
+
+Where the store and the report disagreed:
+- The heart operation was reported dropped in the fast stratum; the mortality ledger still charged it.
+- The unruptured spleen (0.7%) and the day-0 drain (about 3%) were reported; the ledger had no row.
+- Whole-brain radiation was credited with closing small brain deposits; it was in no stored programme.
+
+No reported NUMBER was wrong: `hsa_verdict.disagreements()` is empty against what was reported.
+What was wrong is that they were computations, not the stored verdict.
+
+FIXED. `hsa_verdict.programme(stratum, heart_mass, ruptured)` is the stored programme;
+`hsa_verdict.verdict()` computes every reported figure by calling the functions that derive it;
+`hsa_standard_audit.line_verdict()` calls it. Treatment death is now read per stratum from the
+ledger: with a heart mass, 0.316 (slow, band) against 0.182 (fast); no heart mass, 0.144 unruptured
+and 0.251 ruptured. These are dominated by zero-death cohorts of 16 to 23 dogs entering through a
+Beta posterior, as recorded before.
+
+Guards (tests/test_hsa_verdict.py): the report must equal the computation, with a planted
+disagreement proving the check fails; every module the report cites must be reachable from the
+audit by import; the heart-operation charge must move because the row left the programme.
+
+Also found: `tests/test_hsa_backtest.py` had been FAILING since 2026-12-31, when the extinction-day
+function copied the simulation loop and the back-test's source anchor matched twice. Repaired to
+instrument the simulation's copy only. No back-test figure was reported in that interval.
+
+Still uncalled, deliberately: `hsa_senolytic`, `hsa_marrow_graft` (scored and rejected as closers),
+`hsa_objective` (the 104-week alternative), `hsa_closed_means_zero` (superseded: its headline is a
+share of dogs). Forward results (sensitised radiation, the p53 two-ended answer) are in the verdict
+on the forward track and, by design, not in the in-hand programme. Activator length stays a sweep.
