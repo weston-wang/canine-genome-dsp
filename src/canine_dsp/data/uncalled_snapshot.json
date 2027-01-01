@@ -1,6 +1,19 @@
 {
- "public_functions": 616,
+ "public_functions": 671,
  "referenced_nowhere": [
+  "Agent.antigen_directed",
+  "DormancySweep.closes_at_hs_assumption",
+  "DormancySweep.closes_everywhere",
+  "DormancySweep.closes_under_old_wall_model",
+  "Measurement.supersede",
+  "Measurement.value_for",
+  "Population.matches",
+  "Regimen.reaches_persisters",
+  "Registry.audit",
+  "Registry.for_population",
+  "ResidualGRU.forward",
+  "VolterraCrossKernel.surface",
+  "VolterraTransitionKernels.input_dim",
   "allowed_two_dose_day_pairs",
   "antigen_directed",
   "audit",
@@ -66,6 +79,7 @@
   "take_weighted_durable",
   "the_extra_mortality_is_charged_separately",
   "the_multiplier_axis_was_searched_and_closed_then_withdrawn",
+  "the_radiation_sensitiser_adds_nothing_here",
   "the_replicating_axis_was_searched",
   "the_solver_keeps_an_agent_that_works_by_ending",
   "the_verdict_at_the_rate_the_record_states",
@@ -87,6 +101,9 @@
   "withdrawn_pointers_still_live"
  ],
  "referenced_only_by_tests": [
+  "DerivedPotency.fully_measured",
+  "DormancySweep.threshold_cycling_fraction",
+  "Regimen.assumed_inputs",
   "assumed_inputs",
   "calibration_chop",
   "closes_only_with_near_future",

@@ -6,11 +6,13 @@ for the other ways the same thing happens.
 
 === CENSUS ONE: PUBLIC FUNCTIONS NO COMPUTATION CALLS (tools/uncalled_census.py) ===
 
-Of 616 public functions, 84 are referenced NOWHERE and 48 only by tests -- 132 with no caller in src/ or tools/.
-Every earlier count was too clean, in this order: 32+55 of 589 (regex, counting docstring mentions as calls), then
-45+73 of 589 (AST, but matching names PACKAGE-WIDE), then these, with references resolved per file through each
-file's imports and functions keyed by (module, name). The function total itself rose from 589 to 616 because the
-old keying made 27 same-named definitions invisible. A
+Of 671 public functions and methods, 98 are referenced NOWHERE and 51 only by tests -- 149 with no caller in src/
+or tools/. EVERY EARLIER COUNT WAS TOO CLEAN, in this order, and the sequence is the lesson: 32+55 of 589 (regex,
+counting docstring mentions as calls); 45+73 of 589 (AST, but matching names PACKAGE-WIDE); 84+48 of 616 (resolved
+per file through each file's imports, keyed by module and name); and these, keyed by module and QUALIFIED name so
+two classes carrying a method of the same name are both seen. The denominator rose 589 -> 616 -> 671 as each keying
+fix made previously invisible definitions appear. Between three lines a census has now been blind by SCOPE (walking
+module level only, 62 methods unexamined on histiocyte), by NAME RESOLUTION, by KEYING, and by SELF-REFERENCE. A
 reference from a test is not a caller: a guard asserting an invariant is the right shape, but a REPAIR that only a
 test touches computes a value nothing consumes.
 

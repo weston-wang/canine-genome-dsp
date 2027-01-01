@@ -4832,3 +4832,28 @@ which this line does not have, and inventing one would be tuning. Recorded as a 
 Guarded by `test_a_radiation_sensitiser_has_a_ceiling_of_one_because_the_curve_is_in_vitro`, which asserts the
 PREMISE and not only the conclusion -- if the radiation kill ever stops being priced off an in-vitro curve the
 ceiling argument dissolves and a sensitiser would have to be scored.
+
+## M.127 -- the census keyed methods by bare name too, and the hypoxic lean stays recorded
+
+Checked against the scope variant relayed from histiocyte, whose census walked module level only and never examined
+62 class methods. **Mine already walks methods** (`ast.walk` recurses into `ClassDef`) -- all 54 public methods here
+were covered. But the M.124 keying bug lived one level down: methods were keyed by `(module, bare name)`, so two
+classes in one module carrying a method of the same name collapsed to one entry. One real instance, `describe` on
+both `Population` and `Measurement` in `core/evidence.py`. Now keyed by qualified name, while references still match
+on the bare name since `obj.describe()` carries no class -- so a method is credited generously and this census
+under-reports rather than over-reports, which is the safe direction.
+
+Denominator 589 → 616 → **671**; with no computation caller, **149**. Every earlier figure was too clean.
+
+**The hypoxic lean cannot be closed by borrowing.** Histiocyte has no measured hypoxic fraction in its disease at any
+site in any language, so M.126's named lean stays exactly as recorded. What it offers is *geometry*, and it is
+careful that this is a different quantity -- the size at which a starved core can exist bounds where a fraction can
+be non-zero and is not a value of the fraction. Nothing in that chain (oxygen diffusing 100-200 µm, a physiological
+constant; cell packing 1e8-1e9/cm³, unmeasured there) is a measurement of a tumour, so it does not transfer here
+either as a number or as a closure.
+
+**The provenance rule, in its final form, and it confirms M.126.** The sign of the defect is set by the provenance of
+the figure, not by the biology. A **dish** curve grants full oxygenation, so the sensitiser ceiling is exactly 1 and
+the over-crediting lean is real -- which is this line's case, since `RT_SURVIVAL` is clonogenic. An **in-vivo** figure
+already contains the starved fraction of the tumour it was read from, so the comparison is against that anchor rather
+than against zero, and where the anchor was bulkier the carried figure is conservative.

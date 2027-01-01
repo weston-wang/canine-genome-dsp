@@ -43,19 +43,27 @@ def _py(base):
 
 
 def _public_defs() -> dict:
-    """Every public function, keyed by (module, name).
+    """Every public function and method, keyed by (module, QUALIFIED name) -> the bare name used for matching.
 
-    M.124: KEYED BY THE PAIR, NOT BY THE NAME. The first version used `setdefault(name, path)`, so where a name is
-    defined in several modules only the FIRST was censused and the rest were INVISIBLE -- 29 public functions on
-    this package, because 15 names are defined more than once (`ok` x7, `verdict` x5, `derive` x3, ...). Relayed
-    from spleen, which hit the same blind spot in a sharper form: nineteen functions named `audit`, so one call to
-    any of them made the other eighteen look used.
+    M.124 keyed by (module, name). M.127 qualifies it, because the same bug lives one level down: two classes in a
+    module can carry a method of the same name and only one was censused -- `describe` on both Population and
+    Measurement in core/evidence.py. Methods are included (ast.walk recurses into ClassDef), which is the scope
+    variant the histiocyte line was blind to: its census walked module level only and never examined 62 methods.
+    Between three lines a census has now been blind by SCOPE, by NAME RESOLUTION, by KEYING and by SELF-REFERENCE.
+
+    Matching still happens on the BARE name, since `obj.describe()` carries no class, so a method is credited
+    generously -- this census under-reports rather than over-reports, which is the safe direction for it.
     """
     out = {}
     for path in _py(SRC):
-        for n in ast.walk(ast.parse(open(path).read())):
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_"):
-                out[(path, n.name)] = True
+        tree = ast.parse(open(path).read())
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ClassDef):
+                for m in n.body:
+                    if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and not m.name.startswith("_"):
+                        out[(path, n.name + "." + m.name)] = m.name
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_"):
+                out.setdefault((path, n.name), n.name)
     return out
 
 
@@ -111,10 +119,10 @@ def census() -> dict:
     comp_any = {n for m, n in comp if m is None}
     test_any = {n for m, n in test if m is None}
     never, tests_only = [], []
-    for (home, name) in sorted(defs):
-        c = (home, name) in comp or name in comp_any
-        t = (home, name) in test or name in test_any
-        row = {"name": name, "module": home.replace(SRC + "/", "")}
+    for (home, qual), bare in sorted(defs.items()):
+        c = (home, bare) in comp or bare in comp_any
+        t = (home, bare) in test or bare in test_any
+        row = {"name": qual, "module": home.replace(SRC + "/", "")}
         if not c and not t:
             never.append(row)
         elif not c:
