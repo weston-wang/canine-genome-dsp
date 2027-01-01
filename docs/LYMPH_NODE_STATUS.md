@@ -3124,3 +3124,42 @@ magnitude.
 
 **Languages**: English. The three trafficking and mechanism anchors are US and Swedish groups; the corroborating CAR-T
 engineering paper is Chinese, published in English.
+
+## M.92 - the open rows reduce to ONE cell state, and the lung-trapping limit does not reach molecules
+
+Two questions were outstanding: whether the deep nodes, spleen and marrow are **unreachable by any agent** or **reachable and
+not deep enough**, and whether M.91's first-pass lung trapping had been allowed to bound classes it does not apply to.
+
+**The lung-trapping figure bounds infused cells, not molecules, and this is shown constructively rather than asserted.**
+Taking the 18 catalogue agents that are antigen-free **and** non-cellular -- ordinary drugs and radiation fields, which reach
+deep nodes, spleen and marrow by pharmacokinetics and by field rather than by homing -- and scoring them at full dose against
+the B-cell body:
+
+**22 of 23 escape lineages clear. One does not: E5, the quiescent efflux-high lymphoid progenitor.**
+
+So M.91's 3.4% is a statement about where an infused cell ends up and has no bearing on the antibody, the chemotherapy or the
+radiation. It must not be generalised, and the 18-agent result is the check that it has not been.
+
+**The answer to the per-site question, for each of the three open sites: REACHABLE, AND NOT DEEP ENOUGH ON EXACTLY ONE
+LINEAGE.** Not unreachable. Every other escape at those sites -- including **both CD20 and CD19 antigen loss**, both
+immune-evasion routes, and every resistance mechanism in the ledger -- falls to agents that do not need to home. The hole
+that NK cells were brought in to fill is therefore **much narrower than M.89 implied**: it is not "no target-independent
+closer at the deep sites", it is "no target-independent closer **for one dormant cell state** at the deep sites".
+
+**And that state is the same one this record keeps arriving at.** E5 is what stops both B-cell programmes (M.77), what the
+allogeneic graft closes by replacing the compartment it lives in (M.80), what the marrow-progenitor missing-self measurement
+speaks to (M.89, PMID 9413748: beta-2-microglobulin-deficient marrow progenitors far more susceptible, CFU proliferation
+almost abolished), and what Wes's arrest-then-senolytic idea was aimed at (M.82). **Four independent routes in this record
+converge on one cell state, which is the thing to attack.**
+
+**The second, separate finding: feasibility, not coverage.** At full dose those 18 agents read **MARROW 10.210** against a
+budget of 1.0 -- tenfold over. So even the coverage result above is not a programme; it says the escapes are *coverable* by
+non-homing agents, not that any affordable combination covers them. Those are different claims and the record keeps them
+apart. Finding the affordable subset is the next computation, and it is the one the repaired objective (M.88) exists for.
+
+**Where this leaves the line**, stated as a conjunction rather than a share:
+- **accessible peripheral nodes**: closed, including under antigen loss, by the local NK route (M.90, 88% / 70% of the prior).
+- **deep nodes, spleen, marrow**: every lineage but E5 closed by non-homing agents; **E5 open**, reachable but not deep enough;
+  and no affordable combination demonstrated yet.
+- **the B-cell row's verdict is the one that survives target loss**, since that is the hole the cells were brought in for, so
+  the figure to quote is **70%**, not 88%.
