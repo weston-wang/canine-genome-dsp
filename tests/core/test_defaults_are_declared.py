@@ -28,7 +28,10 @@ CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
 #: "module.function.parameter" -> why this default is admissible. A QUANTITY needs a source or a
 #: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
 #: reporting horizon) needs only to say so.
-DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_vehicle_scored.draws": "Monte Carlo draws over the joint log-uniform space of free-drug brain reach and carrier enhancement; 8000 settles the third decimal",
+DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_margin_row_in_proof_form.draws": "Monte Carlo draws over attribution harm, neurological budget, infiltrating fraction and geometry; 8000 settles the third decimal",
+    "the_verdicts_as_theorems.the_ported_cell_for_the_margin.draws": "Monte Carlo draws over the joint space of infiltrating fraction, shell depth and rim depth; 8000 settles the third decimal",
+    "the_verdicts_as_theorems.the_fluid_delivered_cell_scored.draws": "Monte Carlo draws over the joint space of migration shell depth and margin rim depth; 8000 settles the third decimal",
+    "the_verdicts_as_theorems.the_vehicle_scored.draws": "Monte Carlo draws over the joint log-uniform space of free-drug brain reach and carrier enhancement; 8000 settles the third decimal",
     "the_cns_stress_test.the_window_as_the_dominant_unknown.draws": "Monte Carlo draws over the joint space of depletion depth and the window's own prior; 8000 settles the third decimal",
 
     "the_cns_stress_test.the_pause_made_affordable.driven":

@@ -701,7 +701,10 @@ def are_the_hidden_rows_closed_in_the_wrong_state() -> dict:
                 "out of cycle -- the growth bar this line uses for the CNS is a BULK doubling rate and "
                 "does not describe a hundred quiescent cells."),
             "the_verdict": (
-                "CREDITED IN THE WRONG STATE. The 0.98 logs the tablets contribute to the clear-fluid row "
+                "*** WITHDRAWN -- SEE the_wrong_state_finding_retracted(). A dormant cell is not growing "
+                "either, and a CONTINUOUS division-gated agent meets it at re-entry, so the right "
+                "adjustment is duty scaling and at duty 1.00 it is nil. The text below is kept as the "
+                "withdrawn reasoning. *** CREDITED IN THE WRONG STATE. The 0.98 logs the tablets contribute to the clear-fluid row "
                 "at the adopted dose are derived from potency against cycling cells and are charged "
                 "against a burden defined by NOT being bulk. This is the parent-versus-induced-state rule "
                 "in another guise, and it is a real instance rather than a caution."),
@@ -717,7 +720,9 @@ def are_the_hidden_rows_closed_in_the_wrong_state() -> dict:
                 "SYNTHESIS. Starving a cell of a building block kills it when it is building."),
             "what_hiding_takes_away": "The same property, to a lesser degree than mitosis does.",
             "the_verdict": (
-                "PARTLY IN THE WRONG STATE, and this matters more than the tablets because the depletion "
+                "*** NARROWED BY the_wrong_state_finding_retracted(): the depletion is also continuous, "
+                "so the same duty argument applies to it, and what survives is only that its DEPTH was "
+                "measured on proliferating lines. *** PARTLY IN THE WRONG STATE, and this matters more than the tablets because the depletion "
                 "is the forward closer for three rows. The depth measured in dish was measured on "
                 "PROLIFERATING lines. Against a quiet deposit the honest reading is the BOTTOM of the "
                 "depth prior, not its middle -- which is exactly where every forward row already fails, "
@@ -800,5 +805,322 @@ def can_a_cell_in_the_fluid_reach_a_deposit_in_tissue() -> dict:
             "Exactly where the deposit lies deeper into parenchyma than cells migrate from a fluid "
             "surface. Nothing on this branch measures that distance in a dog, so it is named as the "
             "quantity to derive next rather than assumed in either direction."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+# ------------------------------------------- RETRACTION, and the fluid-delivered cell scored
+
+def the_wrong_state_finding_retracted() -> dict:
+    """MY OWN FINDING OF AN HOUR AGO, WITHDRAWN, AND THE BRANCH HAD ALREADY ANSWERED IT BETTER.
+
+    I reported that the microtubule tablets are credited in the wrong state against a sub-imaging
+    deposit, because their mechanism needs mitosis. core/dormancy.py had already worked this through and
+    reached the opposite conclusion on two grounds I did not check before reporting -- which is the
+    defect this project names explicitly: never report a gap found only in the module you are reading.
+    """
+    from . import dormancy
+
+    return {
+        "what_i_reported": (
+            "that the tablets' contribution to the clear-fluid row is credited in a state that burden "
+            "does not occupy, and should be removed"),
+        "why_it_is_wrong": {
+            "first": (
+                "A DORMANT CELL IS NOT GROWING EITHER. The row charges growth at the dividing-population "
+                "rate. You may charge bulk growth OR claim quiescence, NOT BOTH in the same row, and if "
+                "the deposit is quiet its growth term falls with its cycling fraction, which LOWERS the "
+                "burden the field has to clear. My correction took the unfavourable half of a pair."),
+            "second": (
+                dormancy.THE_ERROR_THIS_CORRECTS["THE_ONE_LINE"] + " The tablets are given DAILY and "
+                "CONTINUOUSLY, duty 1.00, so they are present when a quiet cell re-enters cycle. The "
+                "right adjustment for a division-gated agent is to scale it BY ITS DUTY, and at duty "
+                "1.00 that adjustment is nil."),
+        },
+        "so_the_clear_fluid_row_does_not_move": (
+            "The tablets keep their 0.98 logs and the row's thresholds stand: alpha >= 0.272 at the "
+            "bottom of its burden range and 0.601 at the top. Nothing reported to anyone needs "
+            "correcting on this point, and the earlier correction of it does."),
+        "where_the_check_still_bites": (
+            "Only where an agent is TRANSIENT as well as division-gated -- a short course rather than a "
+            "continuous one. On this programme that is the radiation, whose kill is not division-gated "
+            "at all, so nothing on this line is caught. THE FIELD IS EXEMPT FOR THE REASON ALREADY GIVEN "
+            "AND THE CORRECTION MUST NOT BE RE-APPLIED TO IT LATER."),
+        "the_lesson_against_myself": (
+            "A relayed defect class is a hypothesis to test on this branch, not a finding to report from "
+            "it. I reported it as a finding before searching the branch's own history for the answer, "
+            "and the answer was there, in a module written to correct the same mistake in the opposite "
+            "direction."),
+    }
+
+
+#: How far a cell delivered into the cerebrospinal fluid penetrates parenchyma from that surface, in mm.
+#: A stated prior, swept, because nothing on this branch measures it in a dog.
+MIGRATION_SHELL_DEPTH_MM = (0.3, 3.0)
+#: How deep the residual actually sits at a resection margin, in mm.
+MARGIN_INFILTRATION_DEPTH_MM = (1.0, 5.0)
+
+
+def the_fluid_delivered_cell_scored(draws: int = 8000) -> dict:
+    """The first mechanism all night that could reach TISSUE from the ported route, because a cell moves
+    under its own power and the interstitial proof does not bind it."""
+    import random
+
+    rng = random.Random(4242)
+    covered = []
+    for _ in range(draws):
+        shell = rng.uniform(*MIGRATION_SHELL_DEPTH_MM)
+        rim = rng.uniform(*MARGIN_INFILTRATION_DEPTH_MM)
+        covered.append(min(1.0, shell / rim))
+    covered.sort()
+    median = covered[len(covered) // 2]
+    whole = sum(1 for c in covered if c >= 0.999) / draws
+    half = sum(1 for c in covered if c >= 0.5) / draws
+    return {
+        "why_it_is_not_excluded": (
+            "The interstitial floor argument is about the PASSIVE CONCENTRATION of a soluble agent. A "
+            "cell is not a concentration. It crosses the ependymal or pial boundary and migrates."),
+        "the_geometry_that_decides_it": (
+            "After a craniotomy the resection bed communicates with the fluid spaces, so the margin sits "
+            "at a fluid surface. The reachable volume is a SHELL of depth s around that surface, and the "
+            "residual occupies a rim of depth d. The fraction of the residual reachable is min(1, s/d)."),
+        "the_shell_prior_mm": MIGRATION_SHELL_DEPTH_MM,
+        "the_rim_prior_mm": MARGIN_INFILTRATION_DEPTH_MM,
+        "fraction_of_the_margin_residual_reachable": {
+            "median": round(median, 3),
+            "share_of_the_joint_prior_covering_the_whole_rim": round(whole, 3),
+            "share_covering_at_least_half_of_it": round(half, 3),
+        },
+        "what_it_does_and_does_not_buy": (
+            f"IT IS A PARTIAL SECOND CLOSER AND THAT IS STILL A CHANGE OF KIND. It covers a median "
+            f"{median:.0%} of the margin residual and the whole rim in {whole:.0%} of the joint prior, so "
+            f"it does not close brain tissue by itself. But the part it covers is covered by something "
+            f"that fails for a DISTANCE reason, not a radiation reason, so over that part the site stops "
+            f"resting on one number."),
+        "THE_STRUCTURAL_ANSWER_CHANGES_THIS_MUCH": (
+            "Before: brain tissue, the spine and the clear fluid rest on one number with no candidate "
+            "second. Now: the INNER RIM of the brain-tissue row has a candidate second closer that is "
+            "independent of the radiosensitivity, and the rest of that row and the spine still do not. "
+            "That is a smaller claim than independence and a larger one than nothing."),
+        "what_is_charged": (
+            "The port is ALREADY COSTED and is not re-derived: 19-37 entries against 59.5 on one "
+            "unrevised device, 0.0015 infection over the course, 0.115 rule-of-three upper bound on "
+            "insertion harm with none observed in 26 operations. The cell product's own on-target harm "
+            "against normal scavenger cells is charged where it lands, and in the fluid route that is "
+            "the leptomeninges rather than the marrow."),
+        "the_failure_region": (
+            "Exactly where the rim is deeper than the shell, d > s, which the joint prior puts at "
+            f"{1 - whole:.0%} for full coverage. Nothing on this branch measures either quantity in a "
+            "dog, so both are stated priors and are swept, and the quantity to derive next is the shell "
+            "depth, because it is the one that is a property of the construct rather than of the "
+            "disease."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+def the_compartment_homing_product_scored() -> dict:
+    """A compartment-homing construct is a different claim from a lesion-homing one, and the marrow's
+    limit being arrival rather than a ceiling is what makes the difference actionable."""
+    return {
+        "the_difference_that_matters": (
+            "A LESION-homing product needs the deposit to advertise itself -- inflamed vessels, leak, "
+            "bulk-driven antigen display -- and a sub-imaging deposit is defined by not doing that. A "
+            "COMPARTMENT-homing product needs only the address, which marrow has whether or not anything "
+            "in it has inflamed. That is why the arrival limit is addressable and a ceiling would not be."),
+        "the_once_paid_route": (
+            "Direct intraosseous delivery is to marrow what the ventricular port is to the fluid: a "
+            "procedure paid ONCE that converts a per-encounter arrival problem into a placement problem. "
+            "The port's costing transfers as a METHOD and not as a number -- the harm of an intraosseous "
+            "placement is its own and is not inherited from a ventricular one."),
+        "what_still_has_to_be_true": (
+            "The requirement of 0.0562 logs a day is a rate of ENCOUNTERS, so it needs an "
+            "effector-to-target ratio at the delivery site and persistence across the window. Both are "
+            "conjunctions, reported as a pair, and neither is a mechanism ceiling."),
+        "the_inherited_direction_not_the_number": (
+            "Infused effectors reached marrow poorly in a primate against a much better figure for "
+            "haematopoietic progenitors given the same way. Direct placement is the answer to exactly "
+            "that, which is why it is the construct named rather than a better infusion."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+# ------------------- the existence question settled, the arrival arithmetic corrected, and the trade
+
+#: Relayed and read in full on another line: ventricular infusion of engineered T cells shrank BRAINSTEM
+#: and spinal cord tumours by 52, 54, 91 and 100 per cent across 62 infusions, the complete response
+#: holding past 30 months (DOI 10.1038/s41586-024-08171-9). THE PONS IS PARENCHYMA, NOT FLUID, so the
+#: EXISTENCE question is settled: a cell put into the fluid reaches and kills inside tissue.
+#: What it does not give is the fraction that gets in -- and every lesion there was INFLAMED.
+CELLS_FROM_FLUID_REACH_TISSUE = True
+#: Crawling speed of an immune cell in brain tissue, micrometres a minute. Taken as a CEILING: the brain
+#: imaged was inflamed and six cells were tracked. Inherited as machinery, not as a number of ours.
+CRAWLING_SPEED_UM_PER_MIN_CEILING = 7.7
+#: The fraction of an infused dose that infiltrates parenchyma from the fluid. A stated prior, swept.
+INFILTRATING_FRACTION_PRIOR = (0.005, 0.10)
+#: Infusions the brain budget can carry BESIDE the radiation course, against the radiation the three rows
+#: depend on. The inflammation an infusion causes, the port and the field spend the SAME budget.
+BRAIN_BUDGET_INFUSIONS_WITHOUT_THE_FIELD = 8
+BRAIN_BUDGET_INFUSIONS_WITH_THE_FIELD = 3
+
+
+def the_ported_cell_for_the_margin(draws: int = 8000) -> dict:
+    """Scored with the existence question SETTLED rather than open, the infiltrating fraction swept, and
+    the brain budget traded against the only closer three rows have."""
+    import random
+
+    rng = random.Random(8181)
+    geometry = the_fluid_delivered_cell_scored(draws=draws)
+    reach = geometry["fraction_of_the_margin_residual_reachable"]["median"]
+    lo, hi = INFILTRATING_FRACTION_PRIOR
+    delivered = []
+    for _ in range(draws):
+        infiltrating = rng.uniform(lo, hi)
+        delivered.append(infiltrating * rng.uniform(*MIGRATION_SHELL_DEPTH_MM)
+                         / rng.uniform(*MARGIN_INFILTRATION_DEPTH_MM))
+    delivered.sort()
+    return {
+        "the_existence_question_is_settled": (
+            "A cell put into the fluid reaches and kills inside PARENCHYMA -- the pons is not a fluid "
+            "space. That replaces my distance ARGUMENT with a demonstrated fact, and it is the first "
+            "mechanism on this line that reaches tissue from the ported route."),
+        "what_the_demonstration_does_not_give": (
+            "THE FRACTION THAT GETS IN, and every lesion in it was INFLAMED. This line's clear-fluid and "
+            "margin rows are defined by a burden that has inflamed nothing, so the inflamed-lesion "
+            "result is a CEILING for them and not an estimate. The same caution applies to the crawling "
+            f"speed of {CRAWLING_SPEED_UM_PER_MIN_CEILING} micrometres a minute, measured in an inflamed "
+            "brain in six cells and inherited as a ceiling."),
+        "the_arrival_arithmetic_corrected": (
+            "Arrival computed as the chance a cell is inside the deposit on entry is right for a MOLECULE "
+            "and wrong for a CELL: a cell crawls for weeks, so what decides encounter is THE VOLUME IT "
+            "SWEEPS, not the volume the deposit occupies. On the other line that correction multiplied "
+            "arrival by about 400. Inherited as machinery; no number of theirs is carried here."),
+        "the_fraction_of_the_margin_residual_it_reaches": {
+            "geometric_reach_median": reach,
+            "times_the_infiltrating_fraction_median": round(delivered[len(delivered) // 2], 4),
+            "the_prior_swept": INFILTRATING_FRACTION_PRIOR,
+        },
+        "THE_TRADE_THAT_DECIDES_IT_AND_IT_IS_SHARP": (
+            "*** WITHDRAWN -- SEE the_margin_row_in_proof_form(). The burden-driven part of this harm "
+            "cannot matter at a burden of thousands of cells against trials of billions, whatever the "
+            "exponent, so the radiation and the infusions COEXIST and the trade below does not arise. "
+            "Kept as the withdrawn reasoning. *** "
+            f"The inflammation an infusion causes, the port, and the brain field ALL SPEND THE SAME BRAIN "
+            f"BUDGET. Beside the field this programme can carry about "
+            f"{BRAIN_BUDGET_INFUSIONS_WITH_THE_FIELD} infusions; without it, about "
+            f"{BRAIN_BUDGET_INFUSIONS_WITHOUT_THE_FIELD}. SO ON THIS LINE THE CELL PRODUCT BUYS ITS "
+            f"INDEPENDENCE FROM THE RADIOSENSITIVITY BY SPENDING THE RADIATION -- and the radiation is "
+            f"the ONLY closer brain tissue, the spine and the clear-fluid row have. Trading it for a "
+            f"partial cover of the inner rim is a bad trade at every reading of the priors."),
+        "which_combination_closes_what": {
+            "field plus up to three infusions": (
+                "Brain tissue, spine and clear fluid close as they did, on alpha alone; the inner rim "
+                "additionally gains a cover that is independent of alpha, at the infiltrating fraction "
+                "above. THE RECOMMENDED COMBINATION, because it adds independence without spending the "
+                "closer."),
+            "infusions alone, field dropped": (
+                "All three rows lose their only closer and nothing replaces it: the reachable fraction "
+                "covers a rim, not a row. FAILS AT BOTH ENDS OF EVERY PRIOR."),
+            "field plus the full eight infusions": (
+                "Not available: the budget does not hold both, which is the whole content of the trade."),
+        },
+        "the_port_charged_from_this_lines_own_costing": (
+            "19-37 entries against 59.5 on one unrevised device, 0.0015 infection over the course, 0.115 "
+            "rule-of-three upper bound on insertion harm with none observed in 26 operations. The other "
+            "line re-derived its own canine figure and found most of a drainage shunt's harm belongs to "
+            "the draining tube, which a port does not have -- consistent with this costing and derived "
+            "independently, so neither number is borrowed."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+# ------------- the margin row in proof form, with the harm term derived on this line's own quantities
+
+#: Cells infused per kilogram in the canine cell-product trials this line has already read, and the
+#: patient weight this line's rulings fix. Used to get the NUMBER OF CELLS DELIVERED, which is what the
+#: requirement is really about.
+CELLS_INFUSED_PER_KG = 7.5e6
+PATIENT_WEIGHT_KG = 10.0
+#: The effector-to-target ratio at which deep lysis was measured, taken as the requirement.
+REQUIRED_EFFECTOR_TO_TARGET = 10.0
+#: Per-entry harm that has NOTHING TO DO WITH THE TUMOUR and would be attributed as though it did. A
+#: PRIOR, not a measurement, with its floor from this line's own port costing rather than from zero.
+TUMOUR_INDEPENDENT_PER_ENTRY_PRIOR = (0.002, 0.10)
+#: What is left on the neurological axis at the adopted dose once the nested fields are charged. Swept.
+BRAIN_BUDGET_LEFT_FOR_INFUSIONS = (0.05, 0.20)
+
+
+def the_margin_row_in_proof_form(draws: int = 8000) -> dict:
+    """Derived on this line's quantities, not borrowed. THE RADIATION-VERSUS-INFUSIONS TRADE I RELAYED IS
+    WITHDRAWN: the burden-driven part of the harm cannot matter here either."""
+    import math
+    import random
+
+    rng = random.Random(31337)
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    lo_alpha = ADMISSIBLE_ALPHA_PER_GY[0]
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    # the burden the cell product actually faces is what the field LEAVES where the field is weakest
+    rim_logs = max(0.0, need - per_alpha * lo_alpha)
+    rim_cells = 10 ** rim_logs
+    delivered = CELLS_INFUSED_PER_KG * PATIENT_WEIGHT_KG
+    geometry = the_fluid_delivered_cell_scored(draws=draws)
+    reach = geometry["fraction_of_the_margin_residual_reachable"]["median"]
+    infusions, clears = [], 0
+    lo_f, hi_f = INFILTRATING_FRACTION_PRIOR
+    for _ in range(draws):
+        harm = rng.uniform(*TUMOUR_INDEPENDENT_PER_ENTRY_PRIOR)
+        budget = rng.uniform(*BRAIN_BUDGET_LEFT_FOR_INFUSIONS)
+        n = int(budget / harm)
+        infusions.append(n)
+        f = math.exp(rng.uniform(math.log(lo_f), math.log(hi_f)))
+        clears += n >= 1 and n * f * delivered * reach >= REQUIRED_EFFECTOR_TO_TARGET * rim_cells
+    infusions.sort()
+    required_f_at_one = REQUIRED_EFFECTOR_TO_TARGET * rim_cells / (delivered * reach)
+    return {
+        "why_the_trade_i_relayed_is_withdrawn": (
+            "The inflammation a cell product causes scales with TUMOUR BURDEN. The trials that graded it "
+            "carried a hundred million to ten billion cells. The burden this product would face here is "
+            f"what the field LEAVES where the field is weakest: {rim_logs:.2f} logs, about "
+            f"{rim_cells:,.0f} cells. That is a ratio of about 1 in "
+            f"{1e8 / max(rim_cells, 1):,.0f} before any scaling, so the burden-driven part of the harm "
+            "vanishes WHATEVER THE EXPONENT -- the exponent cannot matter, which is why deriving it "
+            "would have been wasted work."),
+        "what_the_row_actually_turns_on": (
+            "How much of the graded harm was NOT caused by the tumour and was attributed as though it "
+            "were. That is a question about clinical attribution, not about the tumour, so it is a PRIOR "
+            f"and is swept across {TUMOUR_INDEPENDENT_PER_ENTRY_PRIOR} per entry, with its floor from "
+            "THIS line's own port costing rather than from zero."),
+        "the_inequality": (
+            f"the row closes iff n x f x {delivered:,.0f} x {reach:.2f} >= "
+            f"{REQUIRED_EFFECTOR_TO_TARGET:.0f} x {rim_cells:,.0f}, i.e. n x f >= "
+            f"{required_f_at_one:.2e}"),
+        "the_failure_region": (
+            f"f < {required_f_at_one:.2e}/n. At a single infusion that is an infiltrating fraction of "
+            f"{required_f_at_one:.2e}, which is BELOW the bottom of the swept prior "
+            f"{INFILTRATING_FRACTION_PRIOR}. SO THE INFILTRATION REQUIREMENT IS NOT WHAT FAILS: the "
+            "binding term is GEOMETRY -- whether the rim lies inside the migration shell -- and the "
+            "number of infusions the budget allows being at least one."),
+        "infusions_the_budget_allows": {
+            "median": infusions[len(infusions) // 2],
+            "range_5th_to_95th": (infusions[int(0.05 * len(infusions))],
+                                  infusions[int(0.95 * len(infusions))]),
+            "share_allowing_none": round(sum(1 for n in infusions if n < 1) / len(infusions), 3),
+        },
+        "share_of_the_joint_prior_that_closes_the_rim": round(clears / draws, 3),
+        "THE_ANSWER": (
+            "THE RADIATION AND THE INFUSIONS COEXIST ON THIS LINE TOO, so brain tissue gains a second "
+            "closer for its inner rim that fails for a DISTANCE reason while the first closer is "
+            "untouched. The independence is partial -- it covers the rim, not the row -- but it is real, "
+            "and it was bought without spending the only closer three rows have."),
+        "what_is_still_charged": (
+            "Each port entry is charged at this line's own figures, and an infusion that needs sedation "
+            "is charged as an anaesthetic episode against a count already at sixteen -- which is the "
+            "reason the affordable number is single digits rather than the trial's sixty-two."),
+        "the_corner_named_with_its_computation": (
+            f"Where the attribution prior sits at its top and the neurological budget at its bottom, the "
+            f"budget allows NO infusion at all, which happens in "
+            f"{sum(1 for n in infusions if n < 1) / len(infusions):.1%} of the joint prior. There the rim "
+            "has no second closer and the site returns to resting on one number. That corner is the "
+            "honest end point and it is named rather than sampled away."),
         "kept_out_of_the_in_hand_count": True,
     }

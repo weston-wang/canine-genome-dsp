@@ -8596,3 +8596,49 @@ programme's residual is.** That is a real candidate for the independence those t
 different construct from the vehicle because it is a cell rather than a particle. Its failure region is
 exactly where a deposit lies deeper than cells migrate, and nothing on this branch measures that distance in
 a dog, so it is named as the next quantity to derive rather than assumed either way.
+
+## 2027-01-01 — A SECOND CLOSER FOR THE BRAIN MARGIN, AND TWO OF MY OWN FINDINGS WITHDRAWN
+
+**Withdrawn, first: my wrong-state finding of an hour ago.** I reported that the microtubule tablets are
+credited in the wrong state against a sub-imaging deposit. `core/dormancy.py` had already worked this
+through and reached the opposite conclusion on two grounds I did not check before reporting — the defect
+this project names explicitly, a gap found only in the module being read. **A dormant cell is not growing
+either**, so a row may charge bulk growth or claim quiescence but not both, and I took the unfavourable
+half of a pair. And **a division-gated agent does not fail against persisters; a transient one does** — the
+tablets are daily and continuous, duty 1.00, so they are present at re-entry and the duty adjustment is
+nil. The clear-fluid row does not move: thresholds stand at α ≥ 0.272 at the bottom of its burden range and
+0.601 at the top. **The field stays exempt from that check for the reason already given, and the correction
+must not be re-applied to it later.**
+
+**Withdrawn, second: the radiation-versus-infusions trade.** The inflammation a cell product causes scales
+with tumour burden, and the trials that graded it carried 10⁸–10¹⁰ cells. The burden here is what the field
+**leaves where the field is weakest**: 3.87 logs, about 7,400 cells — a ratio of about 1 in 13,500 before
+any scaling, so **the burden-driven part of the harm vanishes whatever the exponent.** Deriving that
+exponent would have been wasted work. What the row turns on instead is how much graded harm was *not*
+caused by the tumour and was attributed as though it were — clinical attribution, a prior, swept 0.002–0.10
+per entry with its floor from this line's own port costing rather than from zero.
+
+### The margin row in proof form
+
+The existence question is settled rather than argued: cells infused into the ventricles shrank **brainstem**
+tumours, and the pons is parenchyma, not fluid. What that does not give is the infiltrating fraction, and
+every lesion there was inflamed, so it is a **ceiling** for rows defined by a burden that has inflamed
+nothing. The arrival arithmetic is corrected too: for a cell, encounter is decided by **the volume it
+sweeps** over weeks of crawling, not by the volume the deposit occupies.
+
+**The row closes iff n × f × 75,000,000 × 0.55 ≥ 10 × 7,382, i.e. n × f ≥ 1.8 × 10⁻³.** At one infusion
+that is an infiltrating fraction of 0.0018, **below the bottom of the swept prior of 0.005–0.10. So
+infiltration is not what fails.** The binding terms are geometry — whether the rim lies inside the migration
+shell — and the budget allowing at least one infusion. The budget allows a median of 2, range 0 to 18.
+**The rim closes in 0.917 of the joint prior.**
+
+**THE ANSWER: the radiation and the infusions coexist here too, so brain tissue gains a second closer for
+its inner rim that fails for a distance reason while the first closer is untouched.** The independence is
+partial — it covers the rim, not the row — but it is real, and it was bought **without spending the only
+closer three rows have.** Each port entry is charged at this line's own figures, and an infusion needing
+sedation is charged as an anaesthetic episode against a count already at sixteen, which is why the
+affordable number is single digits rather than the trial's sixty-two.
+
+**The corner, named rather than sampled away:** where the attribution prior sits at its top and the
+neurological budget at its bottom, the budget allows no infusion at all — 8.3% of the joint prior — and
+there the rim has no second closer and the site returns to resting on one number.

@@ -274,3 +274,68 @@ def test_the_interstitial_proof_is_not_stretched_to_cover_a_migrating_cell():
     assert "can migrate" in r["what_the_interstitial_proof_does_not_settle"]
     assert r["kept_out_of_the_in_hand_count"] is True
     assert "named as the quantity to derive next" in r["the_failure_region"]
+
+
+def test_the_withdrawn_wrong_state_finding_is_marked_where_it_is_read():
+    """A withdrawn conclusion must be withdrawn in the function that renders it, not only in the one that
+    withdraws it -- this line has been caught by that twice."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    rows = thm.are_the_hidden_rows_closed_in_the_wrong_state()
+    assert "WITHDRAWN" in rows["the_microtubule_tablets"]["the_verdict"]
+    assert "NARROWED" in rows["the_substrate_starvation_course"]["the_verdict"]
+    r = thm.the_wrong_state_finding_retracted()
+    assert "thresholds stand" in r["so_the_clear_fluid_row_does_not_move"]
+    assert "duty" in r["why_it_is_wrong"]["second"]
+
+
+def test_the_fluid_delivered_cell_is_a_partial_second_closer_and_says_so():
+    """It covers the inner rim and not the row, and the part it covers fails for a distance reason rather
+    than a radiation one, which is the independence those three rows lack."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    c = thm.the_fluid_delivered_cell_scored(draws=4000)
+    frac = c["fraction_of_the_margin_residual_reachable"]
+    assert 0.0 < frac["share_of_the_joint_prior_covering_the_whole_rim"] < frac["median"], (
+        "full coverage must be rarer than the median fraction covered, or the geometry is not being read"
+    )
+    assert c["kept_out_of_the_in_hand_count"] is True
+    assert "PARTIAL SECOND CLOSER" in c["what_it_does_and_does_not_buy"]
+    assert "not re-derived" in c["what_is_charged"], "the port is already costed"
+
+
+def test_the_cell_product_does_not_buy_independence_by_spending_the_only_closer():
+    """The inflammation an infusion causes, the port and the field spend one brain budget, so infusions
+    trade against the radiation -- which is the only closer three rows have."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_ported_cell_for_the_margin(draws=4000)
+    assert thm.BRAIN_BUDGET_INFUSIONS_WITH_THE_FIELD < thm.BRAIN_BUDGET_INFUSIONS_WITHOUT_THE_FIELD
+    assert "bad trade" in r["THE_TRADE_THAT_DECIDES_IT_AND_IT_IS_SHARP"]
+    assert "FAILS AT BOTH ENDS" in r["which_combination_closes_what"]["infusions alone, field dropped"]
+    assert "CEILING" in r["what_the_demonstration_does_not_give"], (
+        "every lesion in the demonstration was inflamed and these rows are defined by not being"
+    )
+    assert thm.CELLS_FROM_FLUID_REACH_TISSUE is True
+
+
+def test_the_margin_row_is_proved_on_this_lines_own_burdens_and_the_relayed_trade_is_withdrawn():
+    """A relayed constraint is a hypothesis for this branch, not a finding from it. The burden-driven harm
+    cannot matter at this burden, so the radiation and the infusions coexist here."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_margin_row_in_proof_form(draws=4000)
+    assert "whatever the exponent" in r["why_the_trade_i_relayed_is_withdrawn"].replace(
+        "WHATEVER THE EXPONENT", "whatever the exponent")
+    assert "NOT WHAT FAILS" in r["the_failure_region"], (
+        "the infiltration requirement sits below the bottom of its own prior, so geometry binds"
+    )
+    assert r["share_of_the_joint_prior_that_closes_the_rim"] > 0.5
+    assert r["infusions_the_budget_allows"]["share_allowing_none"] > 0.0, (
+        "the corner where the budget allows no infusion must be named, not sampled away"
+    )
+    withdrawn = thm.the_ported_cell_for_the_margin(draws=1000)[
+        "THE_TRADE_THAT_DECIDES_IT_AND_IT_IS_SHARP"]
+    assert withdrawn.startswith("*** WITHDRAWN"), (
+        "a withdrawn conclusion must be marked in the function that renders it"
+    )
