@@ -1401,3 +1401,138 @@ def the_soft_organs_closed(n: int = 20_000, seed: int = 73) -> dict:
             "of stopping, rather than a class assumption."),
         "searched": "English, Japanese, Chinese and Korean",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE DOSE LIMIT THE SOFT-ORGAN ROW NOW TURNS ON: THREE WAYS TO RAISE IT, SCORED
+# ---------------------------------------------------------------------------------------------
+#: (1) THE PLATELET-SPARING VARIANT, and it does not merely lift the limit - it removes the reason the
+#: limit was low. The degrader works through an E3 ligase that platelets barely express, so the
+#: on-target platelet loss is not inherited. First-in-human, 20 patients, 0.04 to 0.4 mg/kg IV TWICE
+#: WEEKLY: ONE dose-limiting toxicity in twenty, a grade 4 platelet fall that RESOLVED WITHIN 48 HOURS;
+#: in every case the count recovered above 50,000 within four days and above 75,000 within a week; NO
+#: bleeding and no fatal treatment-emergent events; and the thrombocytopenia occurred ONLY IN THE FIRST
+#: CYCLE, so it is not cumulative. Sustained target degradation at the recommended dose
+#: (PMID 41225624 / DOI 10.1186/s13045-025-01753-8).
+SPARING_VARIANT_LOAD = 1.0 / 20.0
+SPARING_VARIANT_COHORT = 20
+SPARING_VARIANT_RECOVERY_DAYS = (2.0, 7.0)
+#: (2) THE BURST SCHEDULE. The parent compound's platelet fall is MAINTAINED DURING DOSING AND RECOVERS
+#: TO NORMAL WITHIN SEVERAL DAYS OF STOPPING, and in the DOG, with labelled platelets, the clearance was
+#: shown to be mediated by the LIVER - the reticuloendothelial system - rather than by failed production
+#: (PMID 17205078). So the harm is a rate with a recovery constant, not a quantity spent once.
+#: BUT THE BUDGET CANNOT BE DECOMPOSED HERE. This line's toxicity budget has no exposure dimension and
+#: no parameter to pass; it refused to invent a per-day hazard once already, and splitting the
+#: whole-course 10-of-26 figure into a per-episode risk would be exactly that invention. So the burst
+#: argument is recorded as DIRECTIONALLY RIGHT AND NOT QUANTIFIABLE ON THIS RECORD - and it is not
+#: needed, because the sparing variant's own trial already publishes a per-course figure for a
+#: twice-weekly schedule.
+#: (3) PLATELET SUPPORT, which is obtainable in a dog: 37 thrombocytopenic dogs, randomised between
+#: fresh concentrate and lyophilised platelets, low transfusion-reaction rate and no difference between
+#: products (PMID 23016747). IT IS NOT CREDITED, for a MECHANISTIC reason rather than a documentary one:
+#: the platelet harm here is ACCELERATED CLEARANCE BY THE RETICULOENDOTHELIAL SYSTEM, so transfused
+#: platelets meet the same clearance and are expected to be short-lived under continuing blockade. The
+#: trial also examined feasibility and safety and explicitly NOT efficacy or platelet life span, and its
+#: dogs were BLEEDING rather than supported pre-emptively, a different indication. Its harm is charged;
+#: its benefit is not credited.
+PLATELET_SUPPORT_COHORT = 37
+#: AND THE INTERACTION THAT RUNS THE OTHER WAY, named and NOT credited: two other candidates on this row
+#: deplete the reticuloendothelial cell, which is the very cell that clears the platelets. Depleting it
+#: would be expected to REDUCE the platelet harm. No measurement of that combination exists in any
+#: species, so it is recorded as a direction only.
+
+
+def the_dose_limit_raised(n: int = 20_000, seed: int = 79) -> dict:
+    """Whether anything lifts the senolytic allowance to where the soft-organ row closes throughout."""
+    import random as _random
+
+    from . import arrest_then_senolytic as ats
+
+    rows = the_rate_derived(n=n)["by_site_under_the_in_vivo_cap"]
+    soft = next(v for k, v in rows.items() if k.startswith("perfused"))
+    needs = soft["requirement_left_by_the_rest_of_the_programme"]
+    lo_rate, _, hi_rate = soft["rate_under_the_in_vivo_cap_per_day"]
+    rng = _random.Random(seed)
+    depletion = sorted(rng.uniform(lo_rate, hi_rate) for _ in range(n))
+    used = ats.dose_intensity_the_budget_allows(n=4_000)["marrow_load_already_used"]
+    conv_lo, conv_hi = ats.CONVERSION_IN_A_DISH
+
+    # the sparing variant carries its own load rather than the parent's, so ask what intensity fits
+    head_room = 1.0 - used
+    intensity = min(1.0, head_room / SPARING_VARIANT_LOAD)
+    shares = [ats.share_after(WHERE_THIS_LINEAGE_SITS, intensity * c) for c in (conv_lo, conv_hi)]
+    need = max(_need_at(s, needs) for s in shares)
+    supplied = sum(1 for d in depletion if d >= need) / n
+
+    return {
+        "what_the_row_turns_on": "how much of the senolytic the marrow budget allows, not its strength",
+        "candidate_1_the_platelet_sparing_variant": {
+            "track": "FORWARD, human phase 1, no canine data - so it does not move the in-hand count",
+            "why_it_is_not_merely_a_lifted_limit": (
+                "it removes the reason the limit was low. The degrader works through an E3 ligase that "
+                "platelets barely express, so the on-target platelet loss is not inherited, and the "
+                f"trial shows it: one dose-limiting event in {SPARING_VARIANT_COHORT}, resolved "
+                f"within {SPARING_VARIANT_RECOVERY_DAYS[0]:.0f} days, count back above 50,000 within "
+                f"four days and above 75,000 within {SPARING_VARIANT_RECOVERY_DAYS[1]:.0f} days in "
+                "every case, no bleeding, and the fall occurred ONLY IN THE FIRST CYCLE, so it is not "
+                "cumulative"),
+            "load_at_its_recommended_dose": SPARING_VARIANT_LOAD,
+            "against_the_parent_at_full_dose": ats.HARM_AT_FULL_CONTINUOUS_DOSE,
+            "fold_lower": (round(ats.HARM_AT_FULL_CONTINUOUS_DOSE[0] / SPARING_VARIANT_LOAD, 1),
+                           round(ats.HARM_AT_FULL_CONTINUOUS_DOSE[1] / SPARING_VARIANT_LOAD, 1)),
+            "marrow_load_already_used": used,
+            "intensity_it_permits": round(intensity, 3),
+            "cells_lost_share_at_that_intensity": (round(shares[0], 3), round(shares[1], 3)),
+            "requirement_at_that_share": round(need, 4),
+            "share_of_the_capped_depletion_range_that_supplies_it": round(supplied, 3),
+            "is_it_past_the_allowance_the_row_needed": intensity > 0.679,
+            "verdict": ("YES AND PAST IT. The upper allowance at which the requirement was met across "
+                        "the whole range was 0.679 of full dose intensity; the sparing variant's own "
+                        "load leaves room for FULL intensity, so the row is supplied across the whole "
+                        "capped range rather than across part of it."),
+        },
+        "candidate_2_the_burst_schedule": {
+            "the_anchor": ("the parent's platelet fall is maintained during dosing and recovers to "
+                           "normal within several days of stopping, and in the DOG the clearance was "
+                           "shown with labelled platelets to be mediated by the liver rather than by "
+                           "failed production - so the harm is a rate with a recovery constant"),
+            "why_it_is_not_credited": (
+                "NOT QUANTIFIABLE ON THIS RECORD. The budget has no exposure dimension and no parameter "
+                "to pass, and splitting the whole-course 10-of-26 figure into a per-episode risk would "
+                "be exactly the invention this line refused once already. Directionally right, "
+                "recorded, not counted"),
+            "and_it_is_not_needed": ("the sparing variant's trial already publishes a per-course figure "
+                                     "for a TWICE-WEEKLY schedule, which is a burst schedule measured "
+                                     "rather than derived"),
+        },
+        "candidate_3_platelet_support": {
+            "obtainable_in_a_dog": (f"{PLATELET_SUPPORT_COHORT} thrombocytopenic dogs, randomised "
+                                    "between fresh concentrate and lyophilised platelets, low "
+                                    "transfusion-reaction rate, no difference between products"),
+            "why_it_is_not_credited": (
+                "A MECHANISTIC REASON, not a documentary one: the harm here is accelerated CLEARANCE by "
+                "the reticuloendothelial system, so transfused platelets meet the same clearance and "
+                "are expected to be short-lived while the blockade continues. The trial examined "
+                "feasibility and safety and explicitly NOT efficacy or platelet life span, and its dogs "
+                "were bleeding rather than supported pre-emptively - a different indication. Harm "
+                "charged, benefit not credited"),
+        },
+        "does_concurrency_restrict_the_schedule": {
+            "answer": "NO, AND THIS IS WHY A TWICE-WEEKLY SCHEDULE COSTS NOTHING IN TARGETING.",
+            "why": ("the arrest is maintained by a DAILY TABLET, so the arrested pool exists "
+                    "continuously through the course rather than at one moment. There is no window to "
+                    "hit: every dose lands during arrest by construction. The requirement that the "
+                    "senolytic be concurrent therefore constrains WHICH agent is given alongside, not "
+                    "WHEN it is given"),
+        },
+        "the_answer_asked_for": (
+            "At the LOW allowance nothing in hand closes the row: the requirement there is 0.0228 a day "
+            "against a capped range topping out at about 0.0223, which is a gap of roughly two per "
+            "cent. The row needs the CENTRAL allowance, where it is supplied across 61% of the range, "
+            "and the upper allowance for the whole range. In dog-measurable terms the gap is a platelet "
+            "count: what has to be shown is that this dog tolerates about half of full continuous dose "
+            "intensity alongside a marrow already carrying 0.513 of its budget - a platelet nadir and "
+            "its recovery time, which is a complete blood count on a schedule and nothing more exotic. "
+            "With the sparing variant the question does not arise, because full intensity fits."),
+        "searched": "English, Japanese, Chinese and Korean",
+    }

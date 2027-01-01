@@ -258,3 +258,22 @@ def test_the_soft_organ_row_closes_on_the_pairing_at_the_reading_this_lineage_si
     assert "three different body cavities" in r["candidate_D_radiation"]["why_zero_rather_than_omitted"]
     # and the row no longer turns on the cells-lost share
     assert r["what_the_row_turns_on_after_this_pass"].startswith("NOT the cells-lost share")
+
+
+def test_the_sparing_variant_lifts_the_limit_past_the_allowance_the_row_needed():
+    r = mb.the_dose_limit_raised(n=4_000)
+    c = r["candidate_1_the_platelet_sparing_variant"]
+    # it is a lifted DOSE LIMIT, not a lifted ceiling: its own load is far below the parent's
+    assert min(c["fold_lower"]) > 5.0
+    assert c["intensity_it_permits"] == 1.0 and c["is_it_past_the_allowance_the_row_needed"] is True
+    assert c["share_of_the_capped_depletion_range_that_supplies_it"] == 1.0
+    # and it stays on the forward track, so the in-hand count does not move
+    assert c["track"].startswith("FORWARD")
+    # the burst argument is recorded as directional and refused for the reason the line already gave
+    assert "NOT QUANTIFIABLE ON THIS RECORD" in r["candidate_2_the_burst_schedule"]["why_it_is_not_credited"]
+    # platelet support is refused on mechanism, not on paperwork
+    assert "A MECHANISTIC REASON" in r["candidate_3_platelet_support"]["why_it_is_not_credited"]
+    # concurrency does not restrict the schedule, because the arrest is continuous
+    assert r["does_concurrency_restrict_the_schedule"]["answer"].startswith("NO")
+    # and the gap at the low allowance is stated in dog-measurable terms
+    assert "platelet count" in r["the_answer_asked_for"]

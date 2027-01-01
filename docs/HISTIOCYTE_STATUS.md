@@ -7317,3 +7317,58 @@ because the requirement is per site and the growth bar is the same for all seven
 mechanism is to raise it. The row turns instead on **how much of that agent the marrow budget allows** —
 a different unknown and a better one, because it has a measured canine anchor: platelets falling during
 dosing and recovering within days of stopping, rather than a class assumption.
+
+## 2027-01-01 — the dose limit the soft-organ row turns on: three ways to raise it, scored
+
+The row turns on how much senolytic the marrow budget allows, not on the drug's strength
+(`metabolic.the_dose_limit_raised`). Three candidates, and only one of them counts.
+
+**The platelet-sparing variant does not merely lift the limit — it removes the reason the limit was
+low.** The degrader works through an E3 ligase platelets barely express, so the on-target platelet loss
+is not inherited, and its own trial shows it: 20 patients at up to 0.4 mg/kg twice weekly, **one**
+dose-limiting event, a grade 4 platelet fall that **resolved within 48 hours**; in every case the count
+recovered above 50,000 within four days and above 75,000 within a week; no bleeding, no fatal
+treatment-emergent events; and the fall occurred **only in the first cycle**, so it is not cumulative
+(PubMed PMID 41225624, [DOI](https://doi.org/10.1186/s13045-025-01753-8)). Its load is **0.05** against
+the parent's 0.385–0.654 at full continuous dose — **7.7 to 13.1 fold lower**. Against a marrow already
+carrying 0.513, that leaves room for **full dose intensity**, which is past the 0.679 the row needed:
+the cells-lost share goes to **0.945–1.00**, the requirement falls to **0.0052 a day**, and the capped
+depletion range supplies it across **all** of its width. It stays on the forward track — human phase 1,
+no canine data — so the in-hand count does not move.
+
+**The burst schedule is directionally right and not quantifiable here.** The parent's platelet fall is
+maintained during dosing and recovers to normal within several days of stopping, and in the **dog**, with
+labelled platelets, the clearance was shown to be mediated by the **liver** — the reticuloendothelial
+system — rather than by failed production (PMID 17205078). So the harm genuinely is a rate with a
+recovery constant rather than a quantity spent once. But this line's budget has no exposure dimension and
+no parameter to pass, and splitting the whole-course 10-of-26 figure into a per-episode risk would be
+exactly the invention it refused once already. Recorded, not counted — and **not needed**, because the
+sparing variant's trial already publishes a per-course figure for a twice-weekly schedule, which is a
+burst schedule measured rather than derived.
+
+**Platelet support is refused on mechanism, not on paperwork.** It is obtainable in a dog: 37
+thrombocytopenic dogs randomised between fresh concentrate and lyophilised platelets, low
+transfusion-reaction rate, no difference between products (PMID 23016747). But the harm here is
+*accelerated clearance* by the reticuloendothelial system, so transfused platelets meet the same
+clearance and are expected to be short-lived while the blockade continues. The trial also examined
+feasibility and safety and explicitly **not** efficacy or platelet life span, and its dogs were bleeding
+rather than supported pre-emptively — a different indication. Harm charged, benefit not credited.
+
+**An interaction running the other way, named and not credited:** two other candidates on this row
+deplete the reticuloendothelial cell, which is the cell that clears the platelets. Depleting it would be
+expected to *reduce* the platelet harm. No measurement of that combination exists in any species.
+
+**Concurrency does not restrict the schedule.** The arrest is maintained by a **daily tablet**, so the
+arrested pool exists continuously through the course rather than at one moment. There is no window to
+hit — every dose lands during arrest by construction. The concurrency requirement constrains *which*
+agent is given alongside, not *when*.
+
+### The answer asked for
+
+**At the low allowance nothing in hand closes the row.** The requirement there is 0.0228 a day against a
+capped range topping out near 0.0223 — a gap of roughly **two per cent**. The row needs the **central**
+allowance, where it is supplied across 61% of the range, and the **upper** allowance for the whole range.
+In dog-measurable terms the gap is a platelet count: what must be shown is that this dog tolerates about
+half of full continuous dose intensity alongside a marrow already carrying 0.513 of its budget — a
+platelet nadir and its recovery time, which is a complete blood count on a schedule and nothing more
+exotic. With the sparing variant the question does not arise, because full intensity fits.
