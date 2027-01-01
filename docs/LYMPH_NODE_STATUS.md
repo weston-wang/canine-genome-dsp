@@ -3736,3 +3736,60 @@ near-parity little room.
 M.100's "coin flip": the coin flip was the convention's answer and the derivation is harsher. **Nothing here moves the
 in-hand count.** The mortality finding of M.101(b) stands unchanged and still favours the route -- 86.9% of the prior
 below the comparator -- so this stratum is tight on **graft-versus-host organ load**, not on deaths.
+
+## M.104 - the B brain route WAS already charged as a device; and the both-targets-lost hole is STRUCTURAL, not a matter of potency
+
+### (a) The intraventricular route's cost, checked rather than assumed
+
+M.102's 0.19/day at share 0.513 was queried as "a kill without its cost". **Checked: the route is already charged, and
+charged as a device rather than as punctures.** The agent carries `ToxicityProfile(axis=CNS_LOCAL,
+budget_fraction=0.1, sustainable_days=365)` and its own dose-limiting event reads: **"grade 3 neurotoxicity ~4-8% in
+children after intraventricular rituximab; chronic CSF-access hazards (reservoir infection ~0.2% per device-year in one
+human series; 100x spread across series)"**, source "HUMAN: PMID 24190981 ... Dogs: NOT FOUND. **Window limited by
+access-device hazards, not by drug toxicity.**"
+
+So the charge is a **reservoir/port charge already**, the once-paid form rather than the per-puncture one, and it is the
+device and not the drug that sets the window. **The 51% figure therefore does carry its cost**, at CNS_LOCAL 0.100 of
+the axis, which is why the row stayed inside the budget.
+
+**Two limits stated rather than left implicit.** The load is `measured_in_dogs=False` -- a human paediatric transfer, so
+graded TRANSFERRED, and the infection rate's own source admits a hundredfold spread across series, which is the widest
+uncertainty on any load this row uses. And `sustainable_days=365` is a device-hazard window, which under the project's
+denominator rule is **"where the reports stop" rather than a limit on the drug in the dog**, so it gets a prior with its
+mass on the side the evidence does not exclude and must not be read at the bound. Neither changes the verdict -- the row
+is open on depth, not on this -- but both are now on the record against the figure.
+
+### (b) The both-targets-lost hole: one row across both lineages, and STRUCTURALLY unreachable
+
+Scored as one row, as it should be, since a single target-free closer would shut it on both. In the both-antigens-lost
+state, with the **closing** programmes (M.95 / M.99) rather than the superseded ones:
+
+| | surviving agents | cleared | still uncleared |
+|---|---|---|---|
+| B body | 5 | 20 of 23 | drug-sensitive bulk; T-cell exhaustion / immunosuppressive microenvironment; antigen-presentation loss |
+| T body | 5 | 18 of 22 | the same three, **plus E5**, the quiescent efflux-high progenitor |
+
+**A target-free, non-division-gated rescue does not close it at any rate up to 0.80/day -- on either lineage.** And the
+reason is not potency. Offered the same rescue on **every one of the nine axes the catalogue has** -- CYTOTOXIC,
+BCR_SIGNAL, PI3K_PARALLEL, APOPTOSIS, AUTOPHAGY, IMMUNE_EFFECTOR, LINEAGE, DELIVERY, CELL_CYCLE -- **none closes it at
+any rate to 0.80/day.** The answer does not depend on the axis, because every axis carries an escape that defeats
+everything on it.
+
+**That is M.46's structural finding, reconfirmed in the state that matters and against the programmes that now close.**
+M.46 established it on the superseded programme and with all antigens absent; this repeats it in the
+both-antigens-lost state against the closing programmes, so the result is not an artefact of the old set.
+
+**THE CORNER, NAMED WITH THE COMPUTATION.** The both-targets-lost row cannot be closed by a better or stronger agent on
+any axis this catalogue has. It requires **an axis the catalogue does not contain**, and M.46 already named which kind: a
+**metabolic dependency**, because a dependency cannot be made independent the way a pathway can -- the cell cannot decide
+to stop needing a building block. The candidate on record is glutaminase inhibition (CB-839), canine anchor PMID 40988645
+(doi 10.1002/vms3.70601): glutaminase high in three canine large-cell alimentary T-cell lines against normal blood cells,
+dose-dependent proliferation suppression, G0/G1 arrest, apoptosis in two of three, with glutamine accumulating and the
+TCA cycle depleted. **Its rate is deliberately not catalogued** (growth suppression in a cell line is not a kill per day
+-- the histiocyte line's lesson), so it is swept and stays on the forward track.
+
+**So this hole is reported as: OPEN, UNREACHABLE by the present candidate universe, with the missing class named and its
+canine anchor cited -- not as "no agent is strong enough".** The two calls for opposite searches and this is the second.
+
+**In-hand count unchanged: B body and T body close where at least one target is retained; both brain rows open on depth;
+both-targets-lost open and unreachable; no-donor stratum open at near-parity.**
