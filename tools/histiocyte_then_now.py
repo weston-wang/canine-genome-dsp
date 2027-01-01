@@ -455,8 +455,9 @@ def the_death_charge_and_the_best_version() -> str:
     itemised = dci.itemised()
     floor = dci.the_floor_for_a_dog_with_a_brain_mass()
     ops = lcp.the_operation_scored_in_and_out()
-    ceiling = lcp.both_readings_of_the_ceiling()["readings"][
-        "the bed at the late dose the course of record delivers (120 Gy2, 110 dogs)"]
+    anchored = lcp.the_anchored_schedule_scored()["readings"]
+    record_net = anchored["10 x 4 Gy, the course of record"]["net_survival"]
+    anchored_net = anchored["20 x 2.5 Gy, the 56-dog comparator arm"]["net_survival"]
     weakest = cst.the_weakest_link()
     lever = cst.the_dose_lever_joined_to_the_budget()["readings"]
     comparison = evc.the_comparison()
@@ -493,16 +494,21 @@ def the_death_charge_and_the_best_version() -> str:
   stops being worth it only when it would remove less than about a thirtieth of what is there &mdash;
   and then the right answer is to irradiate the mass where it sits, which is what the one dog with a
   confirmed clearance at autopsy actually had done.</p>
-  <h3>The schedule was inherited rather than chosen, and it is not the best one</h3>
+  <h3>The schedule was inherited rather than chosen, and it survives being asked</h3>
   <p>Radiation is given in daily sessions, and this programme gives ten of four units each. That came
   from work on the field and the marrow, at a time when radiation was contributing nothing to the
   killing arithmetic at all, so nobody ever asked what the schedule itself bought. Asked now: healthy
-  brain is hurt far more by a big daily dose than the tumour is helped by one, so <b>more, smaller
-  sessions deliver more killing for the same lasting harm</b>. Twenty sessions of two and a half units
-  scores {ceiling['net_survival_at_the_anchored_optimum']:.3f} against
-  {ceiling['net_survival_of_the_course_of_record']:.3f} for the schedule on record, and it carries
-  twelve more anaesthetics while winning. That is the best version of this treatment and it is not yet
-  the one written down.</p>
+  brain is hurt far more by a big daily dose than the tumour is helped by one, so in principle more,
+  smaller sessions deliver more killing for the same lasting harm. Scored as a real published
+  protocol actually gives it &mdash; twenty sessions of two and a half units, the comparison arm in
+  fifty-six dogs &mdash; the advantage is about one point of survival:
+  {anchored_net:.3f} against {record_net:.3f}. Two things eat it: a published protocol stops short of
+  the harm ceiling rather than sitting on it, and a course twice as long gives the tumour twice as
+  long to grow back during it, on top of ten more anaesthetics. One point is inside the noise of this
+  choice, so it comes down to which schedule has the better safety evidence &mdash; and that is the
+  one already in use, tested in a randomised trial that found no severe late damage in fifty-seven
+  dogs at exactly this schedule. <b>So the schedule stays, not because it was chosen well, but
+  because it holds up when finally examined.</b></p>
   <h3>The one part that is not foolproof</h3>
   <p>Each part of the nervous system was scored on its own, across every uncertain number at once, at
   half and at double every window. The share of that whole space in which the cells actually reach
