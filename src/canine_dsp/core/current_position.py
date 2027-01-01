@@ -65,6 +65,29 @@ def live_claims() -> dict:
         "what_the_response_rate_contributes": strict["what_the_response_rate_contributes_per_day"],
         **_the_brain(),
         **_what_the_death_charge_is_made_of(),
+        **_the_allocation_graded_on_every_site(),
+    }
+
+
+def _the_allocation_graded_on_every_site() -> dict:
+    """The drive-then-kill allocation, graded as one programme rather than two CNS rows."""
+    from . import the_cns_stress_test as cns
+
+    per_dose = cns.the_feasible_block_per_dose()
+    charged = cns.the_growth_term_charged_at_every_site()
+    inherits = cns.does_the_second_closer_inherit_the_same_unknown()
+    at150 = per_dose["readings"]["150 mg/kg"]
+    return {
+        "block_the_soft_organs_tolerate_at_150_uncharged":
+            charged["readings"]["150 mg/kg"]["cap_with_the_pause_charged_as_lost_kill_only"],
+        "block_the_soft_organs_tolerate_at_150_with_driven_growth_charged":
+            charged["readings"]["150 mg/kg"]["cap_with_the_driven_growth_charged_too"],
+        "shortest_block_the_fluid_row_needs_at_the_top_of_the_driving_prior":
+            at150["shortest_block_the_fluid_row_needs_by_driven_fraction"]["90%"],
+        "driven_fractions_with_a_feasible_block_at_150":
+            at150["driven_fractions_with_a_feasible_block"],
+        "radiosensitivity_still_moves_it_more_than_the_new_agent": (
+            inherits["moved_by_radiosensitivity"] > inherits["moved_by_the_driven_cycling_fraction"]),
     }
 
 
@@ -250,9 +273,28 @@ def render() -> str:
         f"the burden across {c['robustness_on_the_lower_mortality_variant']} of the radiosensitivity "
         f"class prior against {c['robustness_on_the_programme_of_record']} for the course of record, "
         f"because the biologically effective dose rises with dose per fraction while the anaesthetic "
-        f"count falls with the number of fractions. That is a dominance, not a trade, and it was "
-        f"invisible while radiation contributed zero to the kill arithmetic. See "
-        f"`core/the_death_charge_itemised.py`.\n"
+        f"count falls with the number of fractions. IT IS NOT A DOMINANCE, and calling it one was "
+        f"wrong: late brain injury has a fraction-size sensitivity of about 2 against the tumour's "
+        f"10, so five fractions carry 1.48 times the late dose to buy 1.16 times the tumour dose, and "
+        f"neither this ledger nor the harm anchor behind it charges that. The deeper-and-cheaper "
+        f"reading holds only where the late cost is zero, which is not a reading anyone should take. "
+        f"See `core/the_death_charge_itemised.py` and `core/the_late_cost_priced.py`.\n"
+        "\n"
+        f"**THE DRIVE-THEN-KILL BLOCK FOR THE FLUID ROW IS WITHDRAWN, and what withdrew it was "
+        f"grading it on every site instead of two.** The block buys the visible-deposit fluid row the "
+        f"0.79 logs it lacks by pausing the tablets, and the seven perfused organs have no radiation "
+        f"field at all, so they are carried by those tablets alone. Charged as lost kill only, they "
+        f"tolerate a pause of "
+        f"{c['block_the_soft_organs_tolerate_at_150_uncharged']} days; charged also with the driving "
+        f"agent's own growth, which it raises everywhere it acts and not only in the compartment it "
+        f"was aimed at, they tolerate "
+        f"{c['block_the_soft_organs_tolerate_at_150_with_driven_growth_charged']}. The fluid row's "
+        f"shortest block is "
+        f"{c['shortest_block_the_fluid_row_needs_at_the_top_of_the_driving_prior']} days even at the "
+        f"top of the driving prior, so the feasible set at this dose is "
+        f"{c['driven_fractions_with_a_feasible_block_at_150'] or 'EMPTY'}. A block that closes the "
+        f"fluid while opening the soft organs has closed nothing. The row is OPEN, in the "
+        f"reachable-but-not-deep-enough sense. See `core/the_cns_stress_test.py`.\n"
         "\n"
         "**WHAT EACH ROW THAT WAITS NOW TURNS ON, and the three answers are different.** The MARROW "
         "turns on an EXPOSURE CONDITION rather than a rate: the depleting enzyme held at the assay's "

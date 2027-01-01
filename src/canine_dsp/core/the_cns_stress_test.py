@@ -634,13 +634,25 @@ def the_two_pairings_scheduled(alpha_per_gy: float = 0.375) -> dict:
             "weakest of the three outside the skull. The allocation therefore trades a CNS row "
             "against a body row, which is a different trade from the one it looks like."),
         "the_ordering_within_the_feasible_region": (
-            "Indifferent in logs and not indifferent in risk. Logs add, so which block runs first does "
-            "not change the total; what changes is WHEN the tissue is left untreated. Running the "
-            "drive-then-kill block FIRST puts the pause immediately after the radiation course, when "
-            "the field has just removed its logs and the residual is at its smallest, so the regrowth "
-            "charge is paid on the smallest burden. Running it last pays the same charge on a "
-            "compartment that has had five months to repopulate if anything was missed. First, "
-            "therefore, on the same argument that puts a once-paid procedure before a per-session one."),
+            "WITHDRAWN AND REVERSED: THE BLOCK GOES LAST. I argued for first on the ground that the "
+            "residual is smallest straight after the field, so the regrowth charge is paid on the "
+            "smallest burden. That confuses a compartment being HELD with one that is FINISHED. At the "
+            "central radiosensitivity the bed field alone removes 9.12 logs against the 6.64 the "
+            "tissue row needs, so brain tissue reaches zero during the radiation course itself and a "
+            "site that has reached zero cannot regrow at all. Placed last, the block is paid only by "
+            "whatever has not yet finished; placed first, every site pays the regrowth and the tablet "
+            "course then spends itself removing it again. Ordering is NOT indifferent in logs once a "
+            "site can extinguish mid-course, which is the case the first reading did not have."),
+        "the_upper_bound_here_is_superseded": (
+            f"The {allows:.0f}-day cap in these rows comes from charging the brain tissue row as if it "
+            f"needed the tablets for the whole window. It does not: it closes on the field. The cap "
+            f"that actually binds the allocation is the SOFT ORGAN row, seven organs with no field at "
+            f"all, and with the driving agent's own growth charged there it is 4.1 days at 150 mg/kg "
+            f"rather than {allows:.0f}. See the_feasible_block_per_dose, which supersedes the "
+            f"'any_allocation_closes_both' column below -- under the binding cap no driven fraction "
+            f"gives a feasible block at any dose the dog reliably survives. The figures here are kept "
+            f"because the per-day arithmetic and the threshold are unchanged; only the bound moved, "
+            f"and it moved against the result."),
     }
 
 
@@ -733,4 +745,304 @@ def _the_puncture_at_both_readings() -> dict:
             f"closure verdict is unchanged, because the route's kill does not depend on how the dog "
             f"is held still. The question decides a procedure, not a row, and that is why it is "
             f"recorded as an open search rather than as a condition on anything."),
+    }
+
+
+# -------------------------------------- the allocation graded on every site, not on the two CNS rows
+
+#: Tablet dose and cells-lost share the allocation is graded at: 150 mg/kg, the joint optimum once the
+#: budget is joined to the row, and a share of 1.0 because the arrest-then-senolytic pairing raises it
+#: to 1.0 BY MECHANISM. Both are figures this line already carries.
+ALLOCATION_DOSE_MG = 150
+ALLOCATION_SHARE = 1.0
+
+#: Block lengths to grade, in days, out of the shared window.
+BLOCK_LENGTHS_DAYS = (0.0, 13.0, 27.0, 44.0, 90.0, 140.0, 188.0, 240.0)
+
+
+def the_allocation_graded_on_every_site(driven: float = 0.50) -> dict:
+    """A BLOCK THAT CLOSES THE FLUID WHILE OPENING THE SOFT ORGANS HAS CLOSED NOTHING, so the
+    allocation is graded on every site at once rather than on the two rows it was designed around.
+
+    THE ORDERING QUESTION ANSWERS ITSELF HERE AND THE EARLIER ANSWER WAS WRONG. A site that has
+    reached zero cannot regrow, so putting the driving block LAST protects every site that finishes
+    during the tablet block, while putting it first makes every site pay the regrowth and then removes
+    it again. The argument for running it first -- that the residual is smallest straight after the
+    field -- confused a site that is being HELD with one that is FINISHED.
+    """
+    from . import all_sites as asites
+
+    sites = asites.every_site()
+    window = WINDOW_SHARED_BY_THE_TWO_PAIRINGS
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    out = {}
+    for block in BLOCK_LENGTHS_DAYS:
+        active = window - block
+        closes, opens = [], []
+        for name, row in sites.items():
+            need = row["logs_to_remove"]
+            field = row["logs_the_field_removes_at_the_central_radiosensitivity"]
+            drugs_full = row["by_dose"][ALLOCATION_DOSE_MG][ALLOCATION_SHARE]["logs_from_the_drugs"]
+            drugs = drugs_full * active / window
+            # a site that has not finished by the time the block starts regrows through it, at the
+            # DRIVEN rate if the driving agent raises the cycling fraction systemically
+            # A SITE THAT HAS REACHED ZERO CANNOT REGROW, and with the block placed LAST every site
+            # that closes does so during the tablet course, so no regrowth term applies to a closed
+            # site at all. That is the whole reason the block goes last.
+            (closes if field + drugs >= need else opens).append(name)
+        fluid_from_the_block = _per_day(driven) * block
+        fluid_total = (0.375 * rd.biologically_effective_dose(rd.WHOLE_BRAIN_COURSE) / rd.LN10
+                       + 0.0137 * active + fluid_from_the_block)
+        fluid_closes = fluid_total >= fluid_need
+        out[f"block of {block:g} days"] = {
+            "days_the_tablets_run": active,
+            "sites_that_close": sorted(closes),
+            "sites_that_open": sorted(opens),
+            "the_fluid_row_logs": round(fluid_total, 2),
+            "the_fluid_row_closes": fluid_closes,
+            "every_site_and_the_fluid_close": fluid_closes and not opens,
+        }
+    works = [k for k, v in out.items() if v["every_site_and_the_fluid_close"]]
+    baseline = out["block of 0 days"]
+    return {
+        "graded_at": f"{ALLOCATION_DOSE_MG} mg/kg, cells-lost share {ALLOCATION_SHARE:g}, "
+                     f"driven cycling fraction {driven:.0%}",
+        "readings": out,
+        "block_lengths_that_close_everything": works,
+        "sites_open_before_any_block": baseline["sites_that_open"],
+        "the_answer": (
+            f"THE TRADE IS NOT BETWEEN THE FLUID AND THE SOFT ORGANS, because the soft organs and the "
+            f"marrow ARE ALREADY OPEN WITH NO BLOCK AT ALL: {len(baseline['sites_that_open'])} of "
+            f"{len(sites)} sites do not close on the programme as it stands, and they are the two "
+            f"carried by no field. So the block cannot open them; it can only fail to help them. "
+            f"What a long block DOES cost is the tablet logs at those same two sites, which moves "
+            f"them further from closing rather than out of a closure."
+            if baseline["sites_that_open"] else
+            "every site closes with no block, so any block must be checked for what it opens"),
+        "which_lengths_close_everything": (
+            f"{works if works else 'NONE at this driven fraction'}. The fluid row needs a block and "
+            f"the two fieldless sites need the tablets, so the allocation is a genuine interior "
+            f"problem and not a corner."),
+        "the_ordering_corrected": (
+            "THE BLOCK GOES LAST, and the earlier recommendation to run it first is withdrawn. A site "
+            "that has reached zero cannot regrow, so a block placed after the tablet course protects "
+            "everything that finished during it. Running it first charges every site the regrowth and "
+            "then spends the tablet course removing it again. The 'smallest residual' argument for "
+            "running it first applies to a compartment being HELD, not to one that is FINISHED."),
+    }
+
+
+def does_the_second_closer_inherit_the_same_unknown() -> dict:
+    """The whole point of looking for a second closer was to stop the row hanging on one borrowed
+    number. This asks whether it worked, and answers mostly no."""
+    rng = random.Random(37)
+    lo_fold, hi_fold = CYCLE_DRIVING_FOLD
+    lo_parent, hi_parent = S_PHASE_FRACTION
+    draws = []
+    for _ in range(DRAWS):
+        alpha = rng.uniform(*rd.graft.ALPHA_PER_GY)
+        driven = min(CYCLE_DRIVING_CEILING,
+                     rng.uniform(lo_parent, hi_parent) * rng.uniform(lo_fold, hi_fold))
+        threshold = the_two_pairings_scheduled(alpha)["the_threshold_that_decides_it"][
+            "cycling_fraction_needed"]
+        draws.append((alpha, driven, threshold is not None and driven >= threshold))
+    def spread(index):
+        values = sorted(d[index] for d in draws)
+        low, high = values[len(values) // 3], values[2 * len(values) // 3]
+        bottom = [d for d in draws if d[index] <= low]
+        top = [d for d in draws if d[index] >= high]
+        return (sum(1 for d in top if d[2]) / len(top)
+                - sum(1 for d in bottom if d[2]) / len(bottom))
+    by_alpha, by_driven = spread(0), spread(1)
+    return {
+        "share_where_an_allocation_exists": round(sum(1 for d in draws if d[2]) / len(draws), 3),
+        "moved_by_radiosensitivity": round(by_alpha, 3),
+        "moved_by_the_driven_cycling_fraction": round(by_driven, 3),
+        "the_answer": (
+            f"IT DOES NOT REMOVE THE DEPENDENCE; IT WIDENS THE BAND, and that is a smaller claim than "
+            f"the one I made. Radiosensitivity still moves whether an allocation exists by "
+            f"{by_alpha:.2f} between the bottom and top third of its prior, against {by_driven:.2f} "
+            f"for the driving agent's own quantity. THE KILL of the intrathecal route is genuinely "
+            f"independent of radiosensitivity -- it is an S-phase argument with no radiation in it. "
+            f"But HOW MUCH of it the row needs, and for how long the tablets can be spared to get it, "
+            f"are both set by how many logs the field removed, so the THRESHOLD inherits the same "
+            f"borrowed number even though the agent does not."),
+        "what_it_does_buy": (
+            "A band of radiosensitivity in which the row closes only because of it: the field and the "
+            "tablets alone close the visible-deposit row above about 0.44/Gy, and with a driving "
+            "block it closes from about 0.25/Gy. That band is real and is most of the middle of the "
+            "prior. Below about 0.20/Gy the threshold exceeds what any driving can reach, so the "
+            "bottom of the prior is NOT rescued: the row still fails there and it fails for the same "
+            "reason it always did."),
+        "so_the_honest_verdict": (
+            "THE ROW HAS TWO CLOSERS AND ONE DOMINANT UNKNOWN. It is better than one closer and one "
+            "unknown, and it is not what 'a second, independent closer' was meant to mean. The "
+            "quantity that would make a closer truly independent is one that does not enter through "
+            "the number of logs the field leaves behind -- which means an agent whose own depth is "
+            "large enough to clear the undebulked burden alone, not one that finishes what the field "
+            "started."),
+    }
+
+
+#: Tablet doses the allocation is graded at, with the share of the space in which the dog survives the
+#: whole course at each (core/the_dose_lever.along_the_measured_segment).
+ALLOCATION_DOSES = (100, 125, 150, 200)
+
+#: The driving fold charged as raised growth everywhere the driving agent acts: the centre of
+#: CYCLE_DRIVING_FOLD. A systemically raised cycling fraction raises every site's bar, not the one row
+#: the block was designed around.
+DRIVING_FOLD_CHARGED = 2.75
+
+
+def the_feasible_block_per_dose() -> dict:
+    """The allocation's real constraint, found by grading every site rather than two rows: THE SOFT
+    ORGAN ROW'S MARGIN, which is thin enough that a block of days opens it.
+
+    For each tablet dose: the longest block every tablet-dependent site tolerates, against the
+    shortest block the fluid row needs at each driven cycling fraction. Where the first is smaller
+    than the second there is no allocation, whatever the ordering.
+    """
+    from . import all_sites as asites
+    from . import full_ledger as fl3
+    from . import the_dose_lever as lever
+    from . import sites as st2
+
+    sites = asites.every_site()
+    window = WINDOW_SHARED_BY_THE_TWO_PAIRINGS
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    field = 0.375 * rd.biologically_effective_dose(rd.WHOLE_BRAIN_COURSE) / rd.LN10
+    survivable = {row["mg_per_kg_per_day"]: row["survivable"]
+                  for row in lever.along_the_measured_segment()}
+    original = fl3.ROUTE
+    out = {}
+    try:
+        fl3.ROUTE = "oral, systemic (the current best programme)"
+        for mg in ALLOCATION_DOSES:
+            fraction = {100: 0.5, 125: 0.625, 150: 0.75, 200: 1.0}[mg]
+            tablet_logs_per_day = max(0.0, fl3.margin_with_potency_penalty(
+                1.0, fl3.LEPTOMENINGEAL, mebendazole_share=1.0,
+                oral_level_multiple=lever.level_multiple(fraction))) / rd.LN10
+            caps, already_open = [], []
+            for name, row in sites.items():
+                need = row["logs_to_remove"]
+                site_field = row["logs_the_field_removes_at_the_central_radiosensitivity"]
+                drugs = row["by_dose"][mg][1.0]["logs_from_the_drugs"]
+                if site_field >= need:
+                    continue                     # carried by the field: a block cannot touch it
+                if site_field + drugs < need:
+                    already_open.append(name)    # open before any block; a block cannot open it twice
+                    continue
+                slack = drugs - (need - site_field)
+                caps.append(slack / (drugs / window
+                                     + st2.growth_bar(name) * DRIVING_FOLD_CHARGED / rd.LN10))
+            cap = min(caps) if caps else window
+            short_by = fluid_need - field - tablet_logs_per_day * window
+            needed = {}
+            for driven in (0.25, 0.40, 0.50, 0.70, 0.90):
+                gain = _per_day(driven) - tablet_logs_per_day
+                if short_by <= 0:
+                    needed[f"{driven:.0%}"] = 0.0
+                elif gain <= 0:
+                    needed[f"{driven:.0%}"] = None
+                else:
+                    needed[f"{driven:.0%}"] = round(short_by / gain, 1)
+            out[f"{mg} mg/kg"] = {
+                "longest_block_every_tablet_dependent_site_tolerates": round(cap, 1),
+                "sites_already_open_at_this_dose": sorted(already_open),
+                "logs_the_fluid_row_is_short_by_with_no_block": round(max(0.0, short_by), 2),
+                "shortest_block_the_fluid_row_needs_by_driven_fraction": needed,
+                "driven_fractions_with_a_feasible_block": sorted(
+                    k for k, v in needed.items() if v is not None and v <= cap),
+                "share_of_the_space_the_dog_survives_the_course_in": survivable[mg],
+            }
+    finally:
+        fl3.ROUTE = original
+    return {
+        "readings": out,
+        "what_actually_binds_it": (
+            "THE SOFT ORGAN ROW, not the scheduling and not the CNS. Seven organs at once have no "
+            "field, so they are carried by the tablets alone, and with the driving agent's own growth "
+            "charged where it acts they tolerate a block of 0.2 days at 125 mg/kg, 4.1 at 150 and "
+            "10.3 at 200. The fluid row's shortest block is 5.0 days at the top of the driving prior "
+            "and 21.9 days at its centre. SO AT 150 MG/KG, THE ONLY DOSE AT WHICH BOTH THE ROW AND THE "
+            "BUDGET ARE IN REACH, NO BLOCK IS FEASIBLE AT ANY DRIVEN FRACTION: a block long enough to "
+            "close the fluid opens the soft organs. The coordinator's check is what found it."),
+        "the_one_place_it_is_easy_and_why_that_does_not_help": (
+            "At 200 mg/kg the fluid row closes with NO BLOCK AT ALL, because the tablets alone supply "
+            "it. That is not a solution: the share of the space in which the dog survives the whole "
+            "course at that dose is 0.23, and the joint with the row was already computed as the "
+            "worst of the three doses. The allocation question only arises at a dose the dog "
+            "survives, which is why it is graded at 150."),
+        "the_verdict": (
+            "NO DOSE CLOSES EVERY SITE. At 100 mg/kg a block is 'feasible' only because the soft "
+            "organs never close there at all, so there is nothing for it to open -- an artefact of an "
+            "open row, not a tolerance. At 125 and 150 mg/kg no driven fraction gives a feasible "
+            "block. At 200 mg/kg the fluid row closes with no block, and the dog survives the whole "
+            "course in 0.23 of the space. So the visible-deposit fluid row is OPEN, and it is open in "
+            "the reachable-but-not-deep-enough sense: every agent arrives, the field and the tablets "
+            "between them remove 8.37 of the 9.14 logs, and the 0.79 that remain cannot be bought "
+            "from the tablet course without opening seven organs that have no field."),
+        "at_100_mg_per_kg_the_soft_organs_are_already_open": (
+            "So the cap there reads as the whole window, and that is an artefact of the row being "
+            "open rather than of it being robust. A block cannot open a site twice, and reporting a "
+            "278-day tolerance for a site that never closes would be the same error as crediting a "
+            "verdict to an agent the programme no longer gives."),
+    }
+
+
+def the_growth_term_charged_at_every_site(fold: float = 2.75) -> dict:
+    """CHECK THAT WAS OWED AND CHANGES THE ANSWER: the driving agent raises the cycling fraction
+    SYSTEMICALLY, so every site's growth bar rises with it, not only the CNS row the block was
+    designed for. The first reading of the block length charged the pause as lost KILL and never as
+    gained GROWTH, which is the denominator fault in another guise -- a quantity raised globally while
+    the guard reads one row.
+
+    Charged properly: a site that has not closed when the block starts loses its margin AND regrows at
+    its own bar times the driving fold, so the logs it gives up over a block of B days are
+    (margin + bar x fold) x B / ln10 rather than margin x B / ln10.
+    """
+    from . import all_sites as asites
+    from . import sites as st
+
+    sites = asites.every_site()
+    window = WINDOW_SHARED_BY_THE_TWO_PAIRINGS
+    rows = {}
+    for mg in ALLOCATION_DOSES:
+        uncharged, charged = [], []
+        for name, row in sites.items():
+            need = row["logs_to_remove"]
+            field = row["logs_the_field_removes_at_the_central_radiosensitivity"]
+            drugs = row["by_dose"][mg][1.0]["logs_from_the_drugs"]
+            if field >= need or field + drugs < need:
+                continue
+            slack = drugs - (need - field)
+            per_day_of_margin = drugs / window
+            per_day_of_growth = st.growth_bar(name) * fold / rd.LN10
+            uncharged.append(slack / per_day_of_margin)
+            charged.append(slack / (per_day_of_margin + per_day_of_growth))
+        rows[f"{mg} mg/kg"] = {
+            "cap_with_the_pause_charged_as_lost_kill_only": round(min(uncharged), 1) if uncharged else None,
+            "cap_with_the_driven_growth_charged_too": round(min(charged), 1) if charged else None,
+        }
+    return {
+        "driving_fold_applied": fold,
+        "readings": rows,
+        "what_it_changes": (
+            "IT REVERSES THE RESULT, and the charge was the whole of it. The block every site tolerates "
+            "roughly halves once the driving agent's growth term is paid where the agent acts, which is "
+            "everywhere: 8.7 days to 4.1 at 150 mg/kg, 21.3 to 10.3 at 200, 0.4 to 0.2 at 125. The "
+            "fluid row's shortest block is 5.0 days even at a driven cycling fraction of 90%, the top "
+            "of its prior. SO AT THE ONLY DOSE THE DOG RELIABLY SURVIVES THERE IS NO FEASIBLE BLOCK AT "
+            "ANY DRIVEN FRACTION, and the allocation I reported as closing the row does not close it."),
+        "the_result_withdrawn": (
+            "The drive-then-kill block is WITHDRAWN as a closer of the visible-deposit fluid row. What "
+            "stands is the arithmetic: the row needs 0.79 logs it does not have, a block buys them at "
+            "the cost of the tablet course, and the seven organs carried by the tablets alone cannot "
+            "spare more than about four days. That is not a scheduling problem to be solved by "
+            "ordering, it is a budget that does not balance."),
+        "the_site_it_bites_hardest": (
+            "THE MARROW, by its bar of 0.081/day against the soft organs' 0.023 -- three and a half "
+            "times the regrowth per day of driving. The marrow is already open at every dose, so the "
+            "charge changes no verdict there; it does mean that if the marrow row is ever closed by "
+            "the graft, the driving block must be re-scored against it rather than inherited."),
     }

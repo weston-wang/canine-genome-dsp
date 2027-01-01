@@ -297,3 +297,52 @@ def test_a_schedule_scored_at_the_ceiling_is_not_reported_as_a_protocol():
     assert r["net_survival_at_the_ceiling"] > r["net_survival_as_delivered"]
     assert r["share_of_the_reported_gain_that_was_the_ceiling_artefact"] > 0.5
     assert "SCORE THE PROTOCOL SOMEBODY DELIVERS" in r["the_rule"]
+
+
+def test_the_allocation_is_graded_on_every_site_and_the_block_goes_last():
+    """A block that closes the fluid while opening the soft organs has closed nothing, and a site that
+    has reached zero cannot regrow, which is why the block is placed last."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    r = cns.the_allocation_graded_on_every_site()
+    baseline = r["readings"]["block of 0 days"]
+    # the marrow is open before any block, so a block cannot be blamed for it
+    assert "bone marrow as a TUMOUR site" in baseline["sites_that_open"], (
+        "the marrow row is carried by no field and no tablet dose; if it has closed, the block must "
+        "be re-scored against it rather than inherited"
+    )
+    # a short block opens a site the programme was closing: that is the trade being checked
+    assert len(r["readings"]["block of 13 days"]["sites_that_open"]) > len(
+        baseline["sites_that_open"]
+    ), "the soft organ row's tolerance is what makes this a real allocation problem"
+    assert "LAST" in r["the_ordering_corrected"]
+
+
+def test_the_driving_agents_growth_is_charged_at_every_site_and_it_reverses_the_result():
+    """A quantity raised globally while the guards read one row is the denominator fault in another
+    guise. Charged properly it halves the tolerable block and the verdict flips."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    g = cns.the_growth_term_charged_at_every_site()
+    at150 = g["readings"]["150 mg/kg"]
+    assert at150["cap_with_the_driven_growth_charged_too"] < 0.6 * at150[
+        "cap_with_the_pause_charged_as_lost_kill_only"
+    ], "the charge must bite, or it was not a charge"
+    per_dose = cns.the_feasible_block_per_dose()
+    assert per_dose["readings"]["150 mg/kg"]["driven_fractions_with_a_feasible_block"] == [], (
+        "at the dose the budget prefers no driven fraction gives a feasible block; if this passes "
+        "again, the soft organ row's margin has moved and the withdrawal must be revisited"
+    )
+    assert "WITHDRAWN" in g["the_result_withdrawn"]
+
+
+def test_the_second_closer_does_not_shed_the_radiosensitivity_it_was_meant_to_escape():
+    """It widens the band in which the row closes; it does not remove the unknown."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    i = cns.does_the_second_closer_inherit_the_same_unknown()
+    assert i["moved_by_radiosensitivity"] > i["moved_by_the_driven_cycling_fraction"], (
+        "radiosensitivity still moves the answer more than the new agent's own quantity, so the row "
+        "has two closers and one dominant unknown"
+    )
+    assert "DOES NOT REMOVE THE DEPENDENCE" in i["the_answer"]

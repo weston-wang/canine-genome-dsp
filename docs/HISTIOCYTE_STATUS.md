@@ -34,7 +34,9 @@ presenting in the brain survives the treatment with probability
 `core/one_anaesthetic_or_two.py`. Every bullet below this one was written against the earlier
 two-compartment, drugs-only position and is kept as the record of how it got here.
 
-**WHY 0.724 IS NOT REPORTED AS GOOD ENOUGH, and what the death charge is actually made of.** The figure was reported against standard care, and standard care in this disease is so poor that a gate against it passes almost anything: a comparison is not a justification. Decomposed, 0.2216 of the charge is the operation and the anaesthetic episodes and 0.033 is every drug in the programme together, so four fifths of it is not pharmacology. 0.2014 IS THE FLOOR FOR A DOG WITH A BRAIN MASS once the debulking is charged, and no schedule, dose or agent reaches it; on the entry condition as it was actually set, after debulking, this programme's OWN charge is 0.0439, and both figures are true of different questions. A LOWER-MORTALITY VARIANT EXISTS AND IS ALSO DEEPER: five fractions everywhere rather than ten carries 0.2387 and clears the burden across 0.822 of the radiosensitivity class prior against 0.739 for the course of record, because the biologically effective dose rises with dose per fraction while the anaesthetic count falls with the number of fractions. That is a dominance, not a trade, and it was invisible while radiation contributed zero to the kill arithmetic. See `core/the_death_charge_itemised.py`.
+**WHY 0.724 IS NOT REPORTED AS GOOD ENOUGH, and what the death charge is actually made of.** The figure was reported against standard care, and standard care in this disease is so poor that a gate against it passes almost anything: a comparison is not a justification. Decomposed, 0.2216 of the charge is the operation and the anaesthetic episodes and 0.033 is every drug in the programme together, so four fifths of it is not pharmacology. 0.2014 IS THE FLOOR FOR A DOG WITH A BRAIN MASS once the debulking is charged, and no schedule, dose or agent reaches it; on the entry condition as it was actually set, after debulking, this programme's OWN charge is 0.0439, and both figures are true of different questions. A LOWER-MORTALITY VARIANT EXISTS AND IS ALSO DEEPER: five fractions everywhere rather than ten carries 0.2387 and clears the burden across 0.822 of the radiosensitivity class prior against 0.739 for the course of record, because the biologically effective dose rises with dose per fraction while the anaesthetic count falls with the number of fractions. IT IS NOT A DOMINANCE, and calling it one was wrong: late brain injury has a fraction-size sensitivity of about 2 against the tumour's 10, so five fractions carry 1.48 times the late dose to buy 1.16 times the tumour dose, and neither this ledger nor the harm anchor behind it charges that. The deeper-and-cheaper reading holds only where the late cost is zero, which is not a reading anyone should take. See `core/the_death_charge_itemised.py` and `core/the_late_cost_priced.py`.
+
+**THE DRIVE-THEN-KILL BLOCK FOR THE FLUID ROW IS WITHDRAWN, and what withdrew it was grading it on every site instead of two.** The block buys the visible-deposit fluid row the 0.79 logs it lacks by pausing the tablets, and the seven perfused organs have no radiation field at all, so they are carried by those tablets alone. Charged as lost kill only, they tolerate a pause of 8.7 days; charged also with the driving agent's own growth, which it raises everywhere it acts and not only in the compartment it was aimed at, they tolerate 4.1. The fluid row's shortest block is 5.0 days even at the top of the driving prior, so the feasible set at this dose is EMPTY. A block that closes the fluid while opening the soft organs has closed nothing. The row is OPEN, in the reachable-but-not-deep-enough sense. See `core/the_cns_stress_test.py`.
 
 **WHAT EACH ROW THAT WAITS NOW TURNS ON, and the three answers are different.** The MARROW turns on an EXPOSURE CONDITION rather than a rate: the depleting enzyme held at the assay's floor across the days the canine time course requires, in a site where plasma IS the extracellular fluid, which marrow is because its sinusoids are discontinuous. The FLUID INSIDE THE SKULL is carried by the radiation field for most of its burden and the remainder is supplied across the whole capped range, so it turns on nothing further; putting the enzyme into the fluid through an implanted access device is scored and affordable, and is an upgrade rather than a necessity. THE SOFT ORGANS ARE THE WEAK ROW OF THE EIGHT and the only one whose closure rests on anything else: the cells-lost share of the tablets' effect is now DERIVED for this tumour rather than swept, at 0.58, the bottom of its range, from the macrophage lineage's normal multinucleation and from this tumour's own CDKN2A deletion. At that reading the depletion alone supplies none of the requirement, the senolytic pairing carries it, and that pairing DOES NOT CLOSE the row at the lowest dose intensity the marrow budget allows, supplies it across 0.604 of the capped range at the central allowance, and across 1.0 of it on the platelet-sparing variant, which is FORWARD and therefore does not move the in-hand count. So the row reads: needs the central allowance in hand, closes across the whole range only on a forward agent. See `core/metabolic.the_soft_organs_closed` and `.the_dose_limit_raised`.
 
@@ -7773,3 +7775,58 @@ per-session charges. Here the point on the constraint was 21.3 fractions against
 that difference plus the longer course accounted for **0.798 of the gain reported from it**. Same
 shape as crediting a delivery gain for more hours than it lasts: a figure true of the arithmetic and
 of nothing anybody does. Held by a test.
+
+## 2027-01-01 — THE ALLOCATION GRADED ON EVERY SITE, AND THE DRIVE-THEN-KILL BLOCK WITHDRAWN
+
+Three checks were owed on the allocation result before it could be reported as the answer. All three
+were run, and two of them moved it.
+
+**1. Grade it as one programme, not two rows.** `the_cns_stress_test.the_allocation_graded_on_every_site`
+scores all five site rows of `all_sites.every_site()` plus the fluid strata at once, with the whole
+budget reported. Before any block, exactly one site is open — the marrow, which is carried by no field
+and by no tablet dose. A block of 13 days opens a second: the perfused soft tissue row, seven organs at
+once with no radiation field, carried by the tablets alone.
+
+**2. Charge the driving agent's growth at every site.** The first reading charged a pause as lost kill
+and never as gained growth, while the driving agent raises the cycling fraction systemically. Charged
+properly, a site that has not closed when the block starts gives up `(margin + bar × fold) × B / ln10`
+logs rather than `margin × B / ln10`. The tolerable block roughly halves:
+
+| tablet dose | block tolerated, lost kill only | with driven growth charged | fluid row's shortest block at 90% driven | feasible | dog survives the course |
+|---|---|---|---|---|---|
+| 100 mg/kg | (soft organs already open) | — | 24.8 d | artefact of an open row | 0.92 |
+| 125 mg/kg | 0.4 d | 0.2 d | 15.1 d | none | 0.786 |
+| 150 mg/kg | 8.7 d | **4.1 d** | **5.0 d** | **none** | 0.648 |
+| 200 mg/kg | 21.3 d | 10.3 d | 0 d (closes without a block) | yes | 0.23 |
+
+**THE RESULT IS WITHDRAWN.** At 150 mg/kg — the joint optimum of the row and the budget — no driven
+cycling fraction gives a feasible block. At 200 mg/kg the fluid row closes with no block at all, and
+the dog survives the whole course in 0.23 of the space. The visible-deposit fluid row is OPEN, in the
+reachable-but-not-deep-enough sense: every agent arrives, the field and the tablets remove 8.37 of the
+9.14 logs, and the 0.79 that remain cannot be bought out of the tablet course without opening seven
+organs that have no field.
+
+**The 167-day cap is superseded and the ordering is reversed.** The cap came from charging the brain
+tissue row as if it needed the tablets for the whole window; at the central radiosensitivity the bed
+field alone removes 9.12 logs against the 6.64 that row needs, so brain tissue reaches zero during the
+radiation course and a site that has reached zero cannot regrow. The binding cap is the soft organ row,
+4.1 days, in a different site. And the block goes **last**, not first: I argued for first because the
+residual is smallest straight after the field, which confuses a compartment being held with one that is
+finished. Placed last, the block is paid only by what has not yet finished.
+
+**3. Does the second closer shed radiosensitivity?** `does_the_second_closer_inherit_the_same_unknown`:
+no. The intrathecal route's own kill is genuinely independent — it is an S-phase argument with no
+radiation in it — but how much of it the row needs, and how long the tablets can be spared to get it,
+are both set by how many logs the field removed, so the **threshold** inherits the same borrowed number
+even though the agent does not. Across 4,000 draws radiosensitivity moves whether an allocation exists
+by 0.415 between the bottom and top third of its prior, against 0.305 for the driving agent's own
+quantity. The row has two closers and one dominant unknown. That is better than one closer and one
+unknown; it is not what "a second, independent closer" was meant to mean. What would be independent is
+an agent whose own depth clears the undebulked burden alone, not one that finishes what the field
+started.
+
+**General rule worth writing down, from the port result:** a rejection can be the evidence. Dasatinib is
+excluded because its measured fluid concentration is 12–200× below its measured canine potency — an
+exclusion that survives a better experiment, because a better experiment would have to move one of two
+measured numbers. An exclusion derived from two measurements is worth more than a closure derived from
+one assumption.

@@ -29,6 +29,13 @@ CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
 #: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
 #: reporting horizon) needs only to say so.
 DECLARED: dict[str, str] = {
+    "the_cns_stress_test.the_allocation_graded_on_every_site.driven":
+        "0.50 -- the centre of the driven cycling fraction (parent 0.10-0.40 times fold 1.5-4.0, "
+        "capped at 0.90). Swept over 0.25-0.90 in the_feasible_block_per_dose.",
+    "the_cns_stress_test.the_growth_term_charged_at_every_site.fold":
+        "2.75 -- the centre of CYCLE_DRIVING_FOLD (1.5-4.0), charged as raised growth at every site "
+        "because the driving agent acts systemically.",
+
     "lineage_receptor.re_read_in_full.marrow_requirement_per_day": "0.1345/day, the marrow's "
         "requirement under the seven-site model (burden over the window PLUS the site's growth bar, "
         "because the drugs supply no margin there), so the re-read is graded against the current "
