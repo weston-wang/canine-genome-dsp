@@ -2749,3 +2749,231 @@ def p34_argmax_stability_and_the_minmax_census(n_mc: int = 8_000) -> dict:
             ),
         },
     }
+
+
+# =============================================================================================
+# P35. THE HYPOXIC-CELL SENSITISER: IT ESCAPES P15 AND P16 ON A NAMED PREMISE, AND IS REFUSED
+#      BY P17'S FORM WITH THE SUBPOPULATION SHARE SUPPLIED BY THIS LINE'S OWN GEOMETRY
+# ---------------------------------------------------------------------------------------------
+# Relayed to this line on 2027-01-01 with the premise stated correctly and worth answering on its
+# own terms: a hypoxic-cell sensitiser's selectivity "is not a concentration ratio at all -- the
+# molecule can sit at equal concentration in tumour and normal brain and still act in only one,
+# because oxygen is the reagent it competes with at a radiation-induced DNA radical".
+#
+# THREE SUB-POINTS OF THE RELAY, AND ALL THREE ARE CORRECT:
+#   (a) P15 and P16 bound selectivity built from a CONCENTRATION property -- a density ratio
+#       (rho_t / rho_b) or a washout ratio (exp(t/tau_b - t/tau_t)). A nitroimidazole needs
+#       neither. Its selectivity is a SUBPOPULATION SHARE. P15 and P16 DO NOT APPLY to it, and
+#       saying they did would be grading a new mechanism against an old mechanism's premise.
+#   (b) the p53 condition on this row scored an APOPTOTIC mechanism (ATM inhibition feeding a
+#       signalling-dependent death). An oxygen-mimetic fixes a radiation-induced DNA radical as a
+#       stable adduct. That needs no intact signalling, so the p53 stratum does not gate it. Correct.
+#   (c) the vessel leg (P23) is an argument about a RECEPTOR HANDLE on the deposit's own vessel,
+#       and a small neutral nitroimidazole needs no handle to arrive. Correct as an argument about
+#       ARRIVAL -- with one measured qualification recorded under THE_ARRIVAL_QUALIFICATION below.
+#
+# SO THE CLASS REACHES THE ROW. It is refused by the NEXT proposition in the chain, P17, whose
+# FORM -- not whose parameter -- is general: a mechanism whose selectivity is a subpopulation share
+# is bounded by that share. For the PARP inhibitor the share was the cycling fraction. Here it is
+# the HYPOXIC FRACTION, and this line's own geometry (P23) fixes it at the occult size.
+#
+# WHAT IS NEW AND WORSE FOR THE CLASS THAN FOR PARP: the brain side of the ratio is exactly 1.
+# Normal brain is oxygenated, so an oxygen-mimetic does nothing there at any concentration. That
+# REMOVES P17's bought-back denominator and makes the bound cleaner, which is the relay's point
+# granted in full -- and the bound is still not met, because the numerator is the thing that fails.
+# =============================================================================================
+# EVIDENCE. PubMed, searched in English and Japanese; PMC full text is not available for the two
+# 1980s anchors (convert_article_ids returned no PMCID for 2808061, 7438321 or 2525001), so those
+# are ABSTRACT-LEVEL and nothing is credited beyond the bounds their abstracts state. The two
+# randomised trials below were read at abstract level for their effect sizes only, which is all
+# that is used from them; no kill figure travels from either.
+HYPOXIC_SENSITISER_ANCHORS = {
+    "the_decisive_one__hypoxic_fraction_SCALES_WITH_TUMOUR_SIZE": {
+        "source": "Rasey and colleagues, PMID 2808061, DOI 10.1016/0360-3016(89)90146-6. ABSTRACT "
+                  "LEVEL (no PMC full text).",
+        "what_it_measured": "fluoromisonidazole binding is oxygen-dependent -- 50% inhibited at "
+                            "1000-2000 ppm O2, anoxic-to-oxic binding ratio 12-27 -- and RETENTION "
+                            "tracked hypoxic fraction ACROSS TUMOUR SIZES: greater in large KHT "
+                            "tumours (400-600 mm3, hypoxic fraction above 30%) than in small ones "
+                            "(50-200 mm3, hypoxic fraction 7-12%), and least in RIF-1 tumours at a "
+                            "hypoxic fraction of 1.5%.",
+        "why_it_is_the_anchor": "it is a MEASUREMENT OF THE QUANTITY THE BOUND TURNS ON, in the "
+                               "direction that decides this row, and it includes spontaneous DOG "
+                               "tumours imaged by PET against normal brain as the comparator.",
+        "the_size_gap": "50 mm3 is about 5 x 10^7 cells. The occult deposits on this row are four "
+                        "to five orders of magnitude SMALLER than the smallest tumour in which a "
+                        "hypoxic fraction was measured, and the measured trend runs DOWNWARD with "
+                        "size. So 7-12% is a CEILING here, transferred as a ceiling (rule 15).",
+    },
+    "the_arrival_qualification__RULE_15_DIRECTION": {
+        "source": "Workman, PMID 7438321. ABSTRACT LEVEL.",
+        "what_it_says": "neurotoxicity tracks tissue exposure, and the less toxic HYDROPHILIC "
+                        "derivatives (the SR-2508 / etanidazole direction) penetrate nervous tissue "
+                        "comparatively SLOWLY.",
+        "direction": "this cuts AGAINST the relay's arrival premise rather than for it: the members "
+                     "of the class safe enough to give beside a whole-brain course are the ones "
+                     "that reach brain LEAST. Misonidazole itself, which does reach brain, failed "
+                     "clinically on neurotoxicity (Mori and colleagues, PMID 2525001, Japanese, "
+                     "abstract level, which also reports SER 1.65 for KU-2285 at 200 mg/kg).",
+        "how_it_is_used": "NOT as a refusal. The refusal below holds at FULL arrival and full "
+                          "effect, so this qualification is recorded and then set aside: granting "
+                          "the relay's premise in full is what makes the bound decisive.",
+    },
+    "the_clinical_effect_size__THE_CLASS_WORKS_WHERE_THE_FRACTION_IS_LARGE": {
+        "nimorazole_DAHANCA_5_85": "PMID 9510041, DOI 10.1016/s0167-8140(97)00220-x. 414 eligible "
+                                   "patients, loco-regional control 49% against 33% placebo, "
+                                   "multivariate relative risk 0.69 (0.52-0.90).",
+        "nimorazole_NIMRAD_era_trial": "PMID 41138857, DOI 10.1016/j.radonc.2025.111227. 194 "
+                                       "patients, three-year locoregional failure 20.7% against "
+                                       "33.8%, adjusted HR 0.51 (0.27-0.95).",
+        "what_this_establishes_and_what_it_does_not": "it establishes that the MECHANISM IS REAL IN "
+                                                      "PATIENTS and is a licensed exists-today "
+                                                      "agent, which is why the class had to be "
+                                                      "scored rather than waved off. It does NOT "
+                                                      "transfer an effect size here: both trials "
+                                                      "are bulky T3-T4 head and neck tumours, i.e. "
+                                                      "the large end of the very size relationship "
+                                                      "Rasey measured, and the benefit is a "
+                                                      "locoregional CONTROL rate, not a log kill.",
+    },
+}
+BEST_MEASURED_SER = 1.65        # KU-2285 at 200 mg/kg, PMID 2525001 (Japanese, abstract level)
+HYPOXIC_FRACTION_MEASURED = {"RIF-1": 0.015, "KHT small 50-200 mm3": (0.07, 0.12),
+                             "KHT large 400-600 mm3": 0.30}
+
+
+def hypoxic_fraction_needed(n_fractions: int = 1, ser: float = BEST_MEASURED_SER) -> dict:
+    """h such that R = 1 + (SER - 1) h reaches R*(n) in each stratum.
+
+    This is P17's form with the brain side set to exactly 1, which is what the relay's premise
+    buys the class: an oxygen mimetic does nothing in oxygenated normal brain at any concentration.
+    """
+    out = {}
+    for s, g in STRATUM_GROWTH.items():
+        need_R = differential_needed(g, n_fractions)
+        out[s] = {"R_star": round(need_R, 4),
+                  "hypoxic_fraction_needed": round((need_R - 1.0) / (ser - 1.0), 4)}
+    return out
+
+
+def p35_hypoxic_cell_sensitiser(n_mc: int = 400_000, seed: int = 35) -> dict:
+    rng = np.random.default_rng(seed)
+    N0 = _deposit_draw(rng, n_mc)
+    surv = N0 / (10 ** RADIATION_LOGS_AT_THE_DEPOSIT)
+    open_region = surv >= 1.0                      # what the whole-brain course does NOT clear
+    lo, hi = (pre_angiogenic_ceiling(u) for u in DIFFUSION_LIMIT_UM)
+    # Of the deposits radiation leaves behind, how many are even large enough to HAVE a hypoxic
+    # core? A deposit inside the oxygen diffusion distance has every cell within reach of the host
+    # vessels it sits on, so h = 0 by construction -- P23's own geometry, used here in the
+    # direction it cuts.
+    geometry = {}
+    for name, ceiling in (("150 um diffusion limit", lo), ("200 um diffusion limit", hi)):
+        big = open_region & (N0 > ceiling)
+        geometry[name] = {
+            "largest_deposit_with_no_hypoxic_core_cells": int(ceiling),
+            "share_of_the_OPEN_region_large_enough_to_have_one":
+                round(float(big.sum() / max(open_region.sum(), 1)), 4),
+            "share_of_ALL_deposits": round(float(big.mean()), 5),
+        }
+    # Coverage in the log: a PERFECT hypoxia-selective killer, at unbounded potency, can remove no
+    # more than the hypoxic cells. This is the line's own coverage law and it needs no dose at all.
+    coverage = {k: round(-math.log10(1.0 - (v if isinstance(v, float) else v[1])), 4)
+                for k, v in HYPOXIC_FRACTION_MEASURED.items()}
+    return {
+        "proposition": "A hypoxic-cell sensitiser escapes P15 and P16 on a named premise and is "
+                       "refused on this row by P17's FORM, with the subpopulation share supplied "
+                       "by the deposit's own geometry. Two independent bounds, neither needing a "
+                       "dose: as a SENSITISER it is capped by R = 1 + (SER - 1) h, and as a "
+                       "SELECTIVE KILLER of any potency it is capped by -log10(1 - h).",
+        "which_premises_of_my_own_proof_it_escapes": {
+            "P15 retention ceiling": "ESCAPES. P15's two cases are a target-density ratio and a "
+                                     "washout window, both CONCENTRATION properties. The relay is "
+                                     "right that this mechanism needs neither: equal concentration "
+                                     "in both compartments still gives action in only one. P15 is "
+                                     "NOT APPLICABLE to this class and was never a refusal of it.",
+            "P16 washout window": "ESCAPES, for the same reason. P16 bounds what TIMING can buy "
+                                  "over a concentration difference. Oxygen status is not a "
+                                  "concentration difference and does not decay with the drug.",
+            "P12 non-enhancing delivery": "ESCAPES in the direction that matters. P12 says "
+                                          "R_deliv <= 1 at a non-enhancing deposit; this class "
+                                          "needs no R_deliv above 1, because its selectivity is "
+                                          "not in delivery. A small neutral molecule at parity "
+                                          "delivery is all the mechanism asks for.",
+            "the p53 condition": "ESCAPES, and the relay's reason is the right one. The p53 "
+                                 "stratum was written for a mechanism that kills through "
+                                 "signalling; a fixed chemical adduct at a DNA radical needs none. "
+                                 "So this class is the first sensitiser on the row that is "
+                                 "indifferent to the p53 prior.",
+            "P17 subpopulation bound": "DOES NOT ESCAPE. This is the refusal. P17's PARAMETER was "
+                                       "the cycling share; its FORM is that a selectivity resting "
+                                       "on a subpopulation cannot exceed that subpopulation. The "
+                                       "hypoxic fraction is the subpopulation here.",
+            "P1 radiation ceiling": "DOES NOT ESCAPE, and cannot: P1 bounds total logs by "
+                                    "R^2 x 3.747 for ANY enhancement quantity whatever its "
+                                    "mechanism, so the class still has to produce R, and R is what "
+                                    "the hypoxic fraction caps.",
+        },
+        "the_inequality": "R_mech = [1 + (SER - 1) h] / [1 + (SER - 1) . 0] = 1 + (SER - 1) h, "
+                          "because normal brain is oxygenated and the oxygen mimetic is inert "
+                          "there at any concentration. The brain side is EXACTLY 1, which is "
+                          "strictly better for the class than P17's PARP case. Closure needs "
+                          "R >= R*(n), so it needs h >= (R*(n) - 1) / (SER - 1).",
+        "what_h_would_have_to_be": {
+            "one fraction, the cheapest corner": hypoxic_fraction_needed(1),
+            "five fractions": hypoxic_fraction_needed(5),
+            "at the best SER measured anywhere in the class": BEST_MEASURED_SER,
+        },
+        "what_h_actually_is": {
+            "measured_hypoxic_fractions": HYPOXIC_FRACTION_MEASURED,
+            "the_largest_tumour_ever_measured": "above 0.30, in 400-600 mm3 rodent tumours -- "
+                                                "which is still BELOW the share this row needs, so "
+                                                "the class fails even at a size four orders of "
+                                                "magnitude larger than the deposit in question.",
+            "and_the_deposit_is_smaller_than_the_smallest_measured": "by four to five orders of "
+                                                                     "magnitude, along a measured "
+                                                                     "trend that runs downward.",
+        },
+        "the_geometry_makes_it_zero_not_merely_small": geometry,
+        "why_geometry_and_not_a_prior": "h is not an unmeasured parameter needing a sweep here. A "
+                                        "deposit smaller than the oxygen diffusion sphere has "
+                                        "every cell within the diffusion distance of the host "
+                                        "vessels it sits on, so it has no anoxic core to sensitise "
+                                        "-- P23's own construction, used in the direction it cuts. "
+                                        "Most of the region radiation leaves open is NORMOXIC BY "
+                                        "CONSTRUCTION, and the part that is not is the upper tail "
+                                        "of the deposit prior, where the class's own measured "
+                                        "trend gives it the most to work with. That tail is where "
+                                        "the relay is right, and it is a minority of an already "
+                                        "small open region.",
+        "the_second_bound_needs_no_dose_at_all": {
+            "statement": "even a PERFECT hypoxia-selective agent of unbounded potency -- a "
+                         "hypoxia-activated prodrug rather than a sensitiser, which is the "
+                         "strongest form this mechanism can take -- removes at most "
+                         "-log10(1 - h) logs, because it can only kill the cells that are hypoxic.",
+            "logs_removable_at_each_measured_hypoxic_fraction": coverage,
+            "against": "%.2f logs needed." % OCCULT_LOGS,
+            "so": "at the LARGEST hypoxic fraction ever measured in any tumour the ceiling is "
+                  "%.3f logs. This is coverage-in-the-log and it is independent of potency, dose, "
+                  "schedule, arrival and p53 together." % coverage["KHT large 400-600 mm3"],
+        },
+        "verdict": "THE CLASS DOES NOT CLOSE THE BRAIN ROW, and the reason is NOT absence of canine "
+                   "data: it is an exists-today licensed agent with two randomised human trials "
+                   "behind the mechanism. It is refused because the subpopulation its selectivity "
+                   "rests on is smallest exactly at the deposit size this row is about, and is "
+                   "zero by construction below the oxygen diffusion distance. Both bounds hold at "
+                   "full arrival, full effect and every dose.",
+        "what_it_IS_worth_and_where": "a deposit large enough to enhance on imaging is large enough "
+                                      "to have a hypoxic core, and that is the stratum the human "
+                                      "trials measured. So this class belongs to the ENHANCING "
+                                      "stratum, which is a different row -- the same split P17 "
+                                      "found for the 4.2 measured PARP ratio. Recorded on the "
+                                      "forward list with that scope, not deleted.",
+        "what_would_overturn_it": "a measured hypoxic fraction above %.2f in a deposit below %d "
+                                  "cells, or a measured SER above %.2f in an oxygenated cell -- "
+                                  "the second being a contradiction in terms, since an oxygen "
+                                  "mimetic that worked in an oxygenated cell would not be one."
+                                  % (min(v["hypoxic_fraction_needed"]
+                                         for v in hypoxic_fraction_needed(1).values()),
+                                     int(lo), max(differential_needed(g, 1)
+                                                  for g in STRATUM_GROWTH.values())),
+    }

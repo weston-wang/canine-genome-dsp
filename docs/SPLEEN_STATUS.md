@@ -7054,3 +7054,90 @@ The list is kept rather than the absence asserted, because most of the 52 are mo
 horizons and are harmless today -- the list stays true, "none of them matters" would not.
 
 **Suite after these repairs: 1,547 passed, 0 failed.**
+
+## The hypoxic-cell sensitiser class, scored against the brain row (2027-01-01)
+
+Relayed to this line with its premise stated correctly: this class's selectivity is not a
+concentration ratio. The molecule can sit at equal concentration in tumour and in normal brain
+and still act in only one, because oxygen is the reagent it competes with at a radiation-induced
+DNA radical. Scored in `hsa_proofs.p35_hypoxic_cell_sensitiser`, read by `hsa_verdict`, with eight
+guards in `tests/test_hsa_verdict.py`.
+
+**Which premises of this line's own proof it escapes, and which it does not.**
+
+| premise | verdict |
+|---|---|
+| P15 retention ceiling | **ESCAPES.** P15's two cases are a target-density ratio and a washout ratio, both concentration properties. This mechanism needs neither, so P15 was never a refusal of it. |
+| P16 washout window | **ESCAPES**, same reason. Oxygen status is not a concentration difference and does not decay with the drug. |
+| P12 non-enhancing delivery | **ESCAPES** in the direction that matters: the class needs no delivery ratio above 1. |
+| the p53 condition | **ESCAPES.** That condition was written for a mechanism that kills through signalling. A fixed chemical adduct needs none. This is the first sensitiser on the row indifferent to the p53 prior. |
+| P1 radiation ceiling | **DOES NOT ESCAPE**, and cannot: P1 caps total depth at R² × 3.747 logs for any enhancement quantity whatever its mechanism. |
+| P17 subpopulation bound | **DOES NOT ESCAPE.** This is the refusal. |
+
+So three of the relay's sub-points are granted in full. The refusal comes from the next
+proposition in the chain, whose **form** is general even though its parameter was not: a
+selectivity resting on a subpopulation cannot exceed that subpopulation. For the PARP inhibitor
+the subpopulation was the cycling share; here it is the hypoxic fraction.
+
+**The inequality.** Normal brain is oxygenated, so an oxygen mimetic is inert there at any
+concentration. The brain side of the ratio is therefore exactly 1, which is strictly better for
+this class than the PARP case, and grants the relay's premise in full:
+
+    R = 1 + (SER − 1) · h,  so closure needs  h ≥ (R*(n) − 1) / (SER − 1)
+
+At the best sensitiser enhancement ratio measured anywhere in the class (SER 1.65, KU-2285 at
+200 mg/kg, PMID 2525001, Japanese, abstract level), one fraction — the cheapest corner — needs a
+hypoxic fraction of **0.563 / 0.585 / 0.638** (slow / band / fast). Five fractions need
+0.730 / 0.754 / 0.810.
+
+**What the hypoxic fraction actually is.** Rasey and colleagues (PMID 2808061,
+DOI 10.1016/0360-3016(89)90146-6, abstract level) measured the quantity the bound turns on, in the
+direction that decides this row: fluoromisonidazole retention tracked hypoxic fraction across
+tumour sizes — above 30% in 400–600 mm³ tumours, **7–12% in 50–200 mm³ tumours**, and 1.5% in the
+least hypoxic line. Spontaneous dog tumours were imaged in the same work with normal brain as the
+comparator. **Even the largest hypoxic fraction ever measured in any tumour, 0.30, falls below the
+cheapest requirement of 0.563**, so the refusal does not depend on the size transfer at all. The
+occult deposits on this row are four to five orders of magnitude smaller than the smallest tumour
+in which a hypoxic fraction was measured, along a measured trend that runs downward.
+
+**The geometry makes it zero rather than merely small.** A deposit inside the oxygen diffusion
+sphere has every cell within the diffusion distance of the host vessels it sits on, so it has no
+anoxic core to sensitise. That is this line's own construction from the vessel-handle proposition,
+used here in the direction it cuts. Of the deposits the whole-brain course leaves behind, **half
+are below the 150 µm sphere (1,767 cells) and three quarters below the 200 µm sphere (4,188
+cells)**, hence normoxic by construction. The part that is not is the upper tail of the deposit
+prior, which is where the relay is right and where the class has the most to work with.
+
+**A second bound that needs no dose at all.** Take the strongest form the mechanism can have — a
+hypoxia-activated prodrug of unbounded potency rather than a sensitiser. It still removes at most
+−log₁₀(1 − h) logs, because it can only kill the cells that are hypoxic. At the three measured
+hypoxic fractions that is **0.007 / 0.056 / 0.155 logs** against 6.00 needed. This is
+coverage-in-the-log and it is independent of potency, dose, schedule, arrival and p53 together.
+
+**Recorded against the class, in its favour.** It is an exists-today licensed agent with the
+mechanism carried by two randomised human trials: nimorazole, loco-regional control 49% against
+33% with multivariate relative risk 0.69 (PMID 9510041,
+DOI 10.1016/s0167-8140(97)00220-x, 414 patients) and three-year locoregional failure 20.7% against
+33.8%, adjusted HR 0.51 (PMID 41138857, DOI 10.1016/j.radonc.2025.111227, 194 patients). So it is
+**not refused for lacking canine data**. Both trials are bulky T3–T4 head and neck tumours, which
+is the large end of the very size relationship Rasey measured — the class works where the
+fraction is large. One qualification cuts against the relay's arrival premise and is recorded
+rather than used: the hydrophilic derivatives safe enough to give beside a whole-brain course
+penetrate nervous tissue comparatively slowly, and misonidazole itself failed clinically on
+neurotoxicity (PMID 7438321, abstract level). The refusal above holds at full arrival and full
+effect, so granting the premise is what makes the bound decisive.
+
+**Where the class does belong.** A deposit large enough to enhance on imaging is large enough to
+have a hypoxic core, and that is the stratum the human trials measured. This is the same split
+found for the 4.2 measured PARP exposure ratio: the figure belongs to a disrupted lesion. Kept on
+the forward list with that scope attached, not deleted.
+
+**Scope correction to a standing field.** `hsa_verdict.STORED["corner"]
+["sensitiser_direction_closed_by_proof"]` was computed over concentration selectivity only. It now
+carries `sensitiser_closure_covers_concentration_selectivity_only = True` beside it, and a guard
+fails if that qualifier is dropped. Nothing is reversed; the claim was about a family and now says
+so.
+
+Languages searched: English and Japanese. No PMC full text exists for the three older anchors
+(PMIDs 2808061, 7438321, 2525001 returned no PMCID), so those are abstract-level and nothing is
+credited beyond the bounds their abstracts state.

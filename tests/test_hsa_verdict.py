@@ -10,6 +10,7 @@ import canine_dsp
 from canine_dsp import hsa_net_survival as N
 from canine_dsp import hsa_standard_audit as A
 from canine_dsp import hsa_verdict as V
+from canine_dsp import hsa_proofs as P
 
 ROOT = pathlib.Path(canine_dsp.__file__).parent
 
@@ -800,3 +801,107 @@ def test_no_guard_flips_a_constant_that_is_frozen_as_a_default_argument():
     assert "SUBPROCESS" in r["the_rule_going_forward"]
     # the markers are listed, not the absence asserted
     assert "lru_cache" in U.CACHE_MARKERS_SEARCHED
+
+
+# ---------------------------------------------------------------------------------------------
+# P35, the hypoxic-cell sensitiser. Every guard below asserts WHY the class is refused, never that
+# it is refused: each one is written so that a later measurement moving the deciding quantity makes
+# the guard report closure rather than keeping the refusal alive. The planted-fault case at the end
+# proves that.
+# ---------------------------------------------------------------------------------------------
+def test_p35_does_not_refuse_the_class_on_a_concentration_premise():
+    """P15 and P16 bound CONCENTRATION selectivity. This mechanism has none, so neither may be
+    cited against it. The guard fires if a later edit re-attaches either as a refusal."""
+    r = P.p35_hypoxic_cell_sensitiser()
+    esc = r["which_premises_of_my_own_proof_it_escapes"]
+    for premise in ("P15 retention ceiling", "P16 washout window",
+                    "P12 non-enhancing delivery", "the p53 condition"):
+        assert esc[premise].startswith("ESCAPES"), premise
+    assert esc["P17 subpopulation bound"].startswith("DOES NOT ESCAPE")
+
+
+def test_p35_brain_side_of_the_ratio_is_exactly_one():
+    """The relay's premise, granted in full: an oxygen mimetic is inert in oxygenated brain, so the
+    denominator is 1 and the bound is R = 1 + (SER - 1) h. Recomputed here independently of the
+    module, so a change to the formula fails rather than being read back."""
+    for n in (1, 5):
+        got = P.hypoxic_fraction_needed(n)
+        for s, g in P.STRATUM_GROWTH.items():
+            r_star = P.differential_needed(g, n)
+            assert abs(got[s]["R_star"] - r_star) < 1e-4
+            want = (r_star - 1.0) / (P.BEST_MEASURED_SER - 1.0)
+            assert abs(got[s]["hypoxic_fraction_needed"] - want) < 1e-4
+            # and the inverted bound really does reach R* at that h
+            assert abs((1.0 + (P.BEST_MEASURED_SER - 1.0) * want) - r_star) < 1e-9
+
+
+def test_p35_the_requirement_moves_the_right_way_with_both_parameters():
+    """Monotonicity is the durable part: more fractions need a larger hypoxic fraction (the brain
+    tolerance buys less depth per fraction), and a stronger sensitiser needs a smaller one."""
+    one, five = P.hypoxic_fraction_needed(1), P.hypoxic_fraction_needed(5)
+    for s in P.STRATUM_GROWTH:
+        assert five[s]["hypoxic_fraction_needed"] > one[s]["hypoxic_fraction_needed"]
+    weak = P.hypoxic_fraction_needed(1, ser=1.30)
+    strong = P.hypoxic_fraction_needed(1, ser=2.50)
+    for s in P.STRATUM_GROWTH:
+        assert strong[s]["hypoxic_fraction_needed"] < weak[s]["hypoxic_fraction_needed"]
+
+
+def test_p35_is_refused_because_the_measured_fraction_falls_short_of_the_requirement():
+    """The reason, stated as the inequality. Note it uses the LARGEST hypoxic fraction ever
+    measured in any tumour, four orders of magnitude above the deposit size at issue -- so the
+    refusal does not depend on the size transfer at all."""
+    largest_measured = P.HYPOXIC_FRACTION_MEASURED["KHT large 400-600 mm3"]
+    cheapest = min(v["hypoxic_fraction_needed"]
+                   for v in P.hypoxic_fraction_needed(1).values())
+    assert largest_measured < cheapest
+
+
+def test_p35_coverage_bound_is_independent_of_potency():
+    """The second refusal: a perfect hypoxia-selective killer of unbounded potency still removes at
+    most -log10(1 - h). Asserted as the inequality against the line's own required depth."""
+    import math
+    for h in (0.015, 0.12, 0.30):
+        assert -math.log10(1.0 - h) < P.OCCULT_LOGS
+    # and it stays short even at a hypoxic fraction nobody has ever measured
+    assert -math.log10(1.0 - 0.50) < P.OCCULT_LOGS
+
+
+def test_p35_the_geometry_leg_reports_a_share_not_a_verdict():
+    """A deposit inside the oxygen diffusion sphere has no hypoxic core, by P23's construction. The
+    guard checks that the module reports this as a SHARE of the open region and that the larger
+    diffusion distance (the more generous one) leaves a smaller share with a core -- the ordering,
+    not the number, because the prior behind it is swept."""
+    r = P.p35_hypoxic_cell_sensitiser(n_mc=60_000)
+    g = r["the_geometry_makes_it_zero_not_merely_small"]
+    a, b = g["150 um diffusion limit"], g["200 um diffusion limit"]
+    assert b["largest_deposit_with_no_hypoxic_core_cells"] > \
+        a["largest_deposit_with_no_hypoxic_core_cells"]
+    assert b["share_of_the_OPEN_region_large_enough_to_have_one"] < \
+        a["share_of_the_OPEN_region_large_enough_to_have_one"]
+    assert 0.0 < a["share_of_the_OPEN_region_large_enough_to_have_one"] < 1.0
+
+
+def test_p35_a_planted_measurement_flips_the_requirement_leg():
+    """The guard must fail on a planted fault, not pass everything. Plant an SER high enough that
+    the largest measured hypoxic fraction would suffice, and confirm the requirement leg reports
+    the row as reachable -- which proves the refusal above is computed from the parameters rather
+    than written into the test."""
+    largest_measured = P.HYPOXIC_FRACTION_MEASURED["KHT large 400-600 mm3"]
+    planted = P.hypoxic_fraction_needed(1, ser=3.0)
+    assert min(v["hypoxic_fraction_needed"] for v in planted.values()) < largest_measured, \
+        "planted SER of 3.0 should bring the requirement below the largest measured fraction"
+    # and the real class range does NOT reach it, which is the whole finding
+    real = P.hypoxic_fraction_needed(1, ser=P.BEST_MEASURED_SER)
+    assert min(v["hypoxic_fraction_needed"] for v in real.values()) > largest_measured
+
+
+def test_the_stored_sensitiser_closure_declares_its_scope():
+    """The standing field says the sensitiser direction is closed by proof. P35 shows that claim
+    covers CONCENTRATION selectivity only. The guard fails if the scope qualifier is dropped, so
+    the broad-sounding field can never stand alone again."""
+    c = V.STORED["corner"]
+    assert c["sensitiser_direction_closed_by_proof"] is True
+    assert c["sensitiser_closure_covers_concentration_selectivity_only"] is True
+    # and the subpopulation class is refused by its OWN quantity, not by the concentration proof
+    assert c["largest_hypoxic_fraction_ever_measured"] < c["hypoxic_fraction_needed_cheapest_corner"]

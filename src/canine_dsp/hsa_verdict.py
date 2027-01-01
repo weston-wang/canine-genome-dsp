@@ -224,6 +224,25 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         p17["computed"]["max_in_the_sweep"] < lowest_requirement
         and p16["so_the_window_has_a_maximum_and_it_is_interior"]["p95"] < lowest_requirement)
     out["corner"]["stack_crosses_the_threshold"] = False     # WITHDRAWN: S read as R (P17)
+    # P35, 2027-01-01. SCOPE CORRECTION to the field above, not a reversal of it. P15/P16/P17 bound
+    # selectivity built from a CONCENTRATION property; a hypoxic-cell sensitiser has none, so
+    # "the sensitiser direction is closed by proof" was a claim about a family, not about every
+    # sensitiser. The subpopulation class is refused separately and by a different argument.
+    p35 = P.p35_hypoxic_cell_sensitiser()
+    out["corner"]["sensitiser_closure_covers_concentration_selectivity_only"] = True
+    out["corner"]["hypoxic_fraction_needed_cheapest_corner"] = min(
+        v["hypoxic_fraction_needed"] for v in P.hypoxic_fraction_needed(1).values())
+    out["corner"]["largest_hypoxic_fraction_ever_measured"] = \
+        P.HYPOXIC_FRACTION_MEASURED["KHT large 400-600 mm3"]
+    out["corner"]["hypoxic_sensitiser_refused_by_the_subpopulation_share"] = bool(
+        P.HYPOXIC_FRACTION_MEASURED["KHT large 400-600 mm3"]
+        < min(v["hypoxic_fraction_needed"] for v in P.hypoxic_fraction_needed(1).values()))
+    out["corner"]["logs_removable_by_a_perfect_hypoxia_selective_killer"] = \
+        p35["the_second_bound_needs_no_dose_at_all"][
+            "logs_removable_at_each_measured_hypoxic_fraction"]["KHT large 400-600 mm3"]
+    out["corner"]["share_of_the_open_brain_region_with_any_hypoxic_core_at_all"] = \
+        p35["the_geometry_makes_it_zero_not_merely_small"]["150 um diffusion limit"][
+            "share_of_the_OPEN_region_large_enough_to_have_one"]
     out["corner"]["what_would_overturn_the_sensitiser_closure"] = {
         "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
         "2": "a cycling share above 0.40 in an occult deposit of THIS tumour",
@@ -335,6 +354,12 @@ STORED["corner"] = {
     "timing_can_never_exceed_the_mechanism_factor": True,
     "parp_mechanism_ratio_max_in_the_sweep": 1.271,
     "sensitiser_direction_closed_by_proof": True,
+    "sensitiser_closure_covers_concentration_selectivity_only": True,
+    "hypoxic_fraction_needed_cheapest_corner": 0.5629,
+    "largest_hypoxic_fraction_ever_measured": 0.30,
+    "hypoxic_sensitiser_refused_by_the_subpopulation_share": True,
+    "logs_removable_by_a_perfect_hypoxia_selective_killer": 0.1549,
+    "share_of_the_open_brain_region_with_any_hypoxic_core_at_all": 0.5014,
     "lowest_requirement_any_fractionation": 1.366,
     "what_would_overturn_the_sensitiser_closure": {
         "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
