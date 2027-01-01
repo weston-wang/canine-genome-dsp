@@ -3306,3 +3306,53 @@ denominator, which is the robustness statement rather than the verdict.
    histiocyte line's finding. It is credited with one kill and charged one harm; neither can be engineered away from the
    other at this target.
 5. Residual open stratum: **CD19 and CD20 both lost**, which no combination clears.
+
+## M.96 - the two-phase charge implemented, and the four challenges to M.95 settled
+
+`lymphoma_clearing_objective.two_phase_budget` now implements what M.95 depended on, with `COMPARTMENT_REPLACING` naming the
+agents it applies to and the rule that membership requires **the organ whose budget the agent consumes to be the organ it
+then replaces**. On the M.95 programme: phase 1 (graft alone) MARROW 0.600, phase 2 (the rest, new compartment)
+IMMUNE_MEDIATED 0.999, **both inside**, against the single-phase reading of **1.297 and refused**. With no replacing agent in
+the programme it is identical to the single-phase charge, so it can be used unconditionally and cannot quietly relax
+anything. It credits no other organ and separates no harm from its mechanism.
+
+**1. The apparent contradiction, resolved: the programme is CLOSED WITH A HOLE, not closed for every dog.** Saying it "does
+not care if the tumour drops its target" was loose and is corrected. Losing **one** target changes nothing -- every figure is
+identical under CD20 loss, because E5's closer is the graft, which reads no antigen. Losing **both** targets removes the
+tandem CAR-T's entire contribution, and nothing else carries the bulk, so it never clears. Those are different states and
+both results stand: **single-antigen loss is covered, dual-antigen loss is open.**
+
+**2. The 0.999 is not a coincidence, and the number that shows it is 0.990.** `budget_ok` reports the deliberately
+over-charging reading -- the element-wise maximum of each load's 90% posterior quantile and its stored rule-of-three bound
+(M.45) -- so 0.999 is the worst reading, not the expected one. Sampling the joint space instead: **every organ budget holds in
+99.0% of draws**, with IMMUNE_MEDIATED at median **0.834**, 90th percentile 0.960 and 99th 1.000. The axis is carried by the
+tandem CAR-T (0.333 of the 0.388 total), whose load is a rule-of-three bound from a **zero-event** trial, so it over-charges
+by construction and the direction of that error is conservative. The robustness statement is therefore 99.0%, reported beside
+the verdict and not as it.
+
+**3. The donor stratum gets its own verdict, and it is OPEN.** For a dog **without** a DLA-identical donor:
+
+| programme | clears from | share of prior | verdict |
+|---|---|---|---|
+| with the graft (donor available) | 0.11/day | **1.000** | CLOSED |
+| minus rabacfosadine, no graft | 0.36/day | **0.000** | OPEN |
+| reported programme + antibody at the derived nodal figure (M.86) | 0.22/day | 0.276 | OPEN |
+
+So the no-donor stratum's best available position is **0.22/day at share 0.276 -- open**, and note that dropping rabacfosadine
+*hurts* that stratum (0.30 to 0.36) even though it cuts mortality twentyfold, because without the graft the programme needs
+the drug's kill. **Autologous stem-cell rescue does not answer it**: that agent is not available in the systemic compartment
+of this catalogue at all, so it could not be tested rather than having been tested and failed. Getting it catalogued for this
+compartment is the concrete next step for the no-donor dog, because it is the one compartment-replacing option that needs no
+donor.
+
+**4. The graft carries one kill and one harm, and the representation is flagged.** The model has no separate
+compartment-replacement mechanic: the graft's replacement of the marrow is *represented* as a non-division-gated kill, which
+is why zeroing its potency removes its effect entirely rather than leaving a replaced compartment behind. So it cannot be
+credited with replacement-without-killing in the current model. What matters for double-counting is satisfied -- one kill,
+one harm, and since the graft-versus-lymphoma effect and the graft-versus-host harm are the same reactivity neither can be
+dosed away from the other -- but the representation is an approximation and is recorded as one.
+
+**Corrected headline for the B-cell body**: closed for a dog **with a donor** whose tumour retains **at least one** of CD19
+and CD20, at any kill rate the evidence supports, last cell gone on day 174, treatment mortality 1.0% and below the reported
+programme's even at the 95th percentile of the graft's own mortality prior, with every organ budget holding in 99.0% of the
+sampled space. Open for a dog without a donor, and open for a tumour that has lost both antigens.

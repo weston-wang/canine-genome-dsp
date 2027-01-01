@@ -229,3 +229,49 @@ def pinning_beats_the_margin_objective(ip: str = "B", comp: str = SYSTEMIC, kill
             "pinned_clear_day": pin.get("clear_day"),
             "margin_programme_clears": score(ip, comp, margin.get("doses", {}), kill)[0] == 0,
             "doses_under_pinning": pin.get("doses")}
+
+
+#: Agents whose effect is to REPLACE a compartment rather than to load it for the rest of the course. The marrow allowance
+#: before and after engraftment are not the same allowance, so charging one figure across the whole course double-counts
+#: (section M.95, which is where the B-cell body closed). Membership is a statement about mechanism, not about size: an agent
+#: belongs here only if the organ whose budget it consumes is the organ it then replaces.
+COMPARTMENT_REPLACING = {
+    "allogeneic DLA-identical HCT (graft-versus-lymphoma)": "MARROW",
+    "total body irradiation + transplant": "MARROW",
+    "high-dose thiotepa-based consolidation with autologous stem-cell rescue": "MARROW",
+}
+
+
+def two_phase_budget(ip: str, comp: str, doses: dict, *, level: float = 0.90) -> dict:
+    """Charge the organ budget in two phases where the programme contains a compartment-replacing agent.
+
+    Phase 1 is the conditioning and the period before engraftment: the replacing agent alone, and the replaced organ's
+    allowance is genuinely spent, so nothing else may load it.  Phase 2 is after engraftment: the compartment is new and its
+    limit is RE-DERIVED rather than inherited.  A programme passes only if BOTH phases are inside every budget -- this is not
+    a relaxation that lets a programme spend an organ twice, it is a refusal to charge one organ's exhaustion to a course
+    that has since replaced that organ.
+
+    Where the programme contains no replacing agent this is identical to the single-phase charge, so it can be used
+    unconditionally.
+
+    WHAT IT DOES NOT DO: it does not credit the replacing agent with sparing any OTHER organ, and it does not separate the
+    graft's anti-tumour effect from its graft-versus-host harm -- those come from the same reactivity (the histiocyte line's
+    finding), so the agent carries one kill and one harm and the two cannot be engineered apart.
+    """
+    live = {k: v for k, v in doses.items() if v > 1e-9}
+    replacing = {k: v for k, v in live.items() if k in COMPARTMENT_REPLACING}
+    if not replacing:
+        ok, axis, worst = budget_ok(ip, comp, live, level=level)
+        return {"phases": 1, "ok": ok, "worst_axis": str(axis), "worst_axis_value": round(worst, 3),
+                "note": "no compartment-replacing agent, so this is the ordinary single-phase charge"}
+    rest = {k: v for k, v in live.items() if k not in COMPARTMENT_REPLACING}
+    ok1, ax1, w1 = budget_ok(ip, comp, replacing, level=level)
+    ok2, ax2, w2 = budget_ok(ip, comp, rest, level=level) if rest else (True, None, 0.0)
+    okc, axc, wc = budget_ok(ip, comp, live, level=level)
+    return {"phases": 2,
+            "replacing_agents": {k: COMPARTMENT_REPLACING[k] for k in replacing},
+            "phase_1_conditioning_and_pre_engraftment": {"ok": ok1, "worst_axis": str(ax1), "value": round(w1, 3)},
+            "phase_2_after_engraftment": {"ok": ok2, "worst_axis": str(ax2), "value": round(w2, 3)},
+            "ok": bool(ok1 and ok2),
+            "single_phase_would_say": {"ok": okc, "worst_axis": str(axc), "value": round(wc, 3)},
+            "the_difference_is_real_here": bool((ok1 and ok2) and not okc)}
