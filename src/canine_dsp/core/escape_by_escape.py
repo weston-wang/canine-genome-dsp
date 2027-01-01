@@ -484,3 +484,129 @@ def summary() -> dict:
             "rows_unchanged": len(rows) - changed, "by_cause": by_cause,
             "what_the_rows_read_now": by_now,
             "share_needed_for_brain_tissue": round(crossover_share(), 3)}
+
+
+# ---------------------------------------------------------------------------------------------
+# THE ENTRIES ABOVE READ AS IF DRUGS WERE THE ONLY LEVER
+# ---------------------------------------------------------------------------------------------
+#: Every entry and every row above was written before the radiation fields were credited and before
+#: the substrate depletion was scored against the eight-site model, so each one reports what the
+#: TABLETS AND THE INFUSED DRUGS do and calls a row open when a field or the depletion closes it. The
+#: rows are not wrong about the drugs; they are answering a narrower question than the one asked. They
+#: are kept because the then-and-now account is what they are for, and re-read here against the whole
+#: programme. The lever that carries each row is named, because a row carried by a field and a row
+#: carried by a drug need opposite searches.
+BY_A_FIELD = "a radiation field with an address"
+BY_THE_DRUGS = "the tablets and the infused drugs"
+BY_A_DEPLETION = "the substrate depletion (forward)"
+BY_A_PRODUCT = "the depletion plus the targeted cell product (forward)"
+
+
+def where_each_row_stands_on_the_whole_programme() -> dict:
+    """Each site re-read with every modality the programme gives, beside the drugs-only reading."""
+    from . import all_sites as asite
+    from . import brain_end_to_end as b
+    from . import metabolic as met
+
+    every = asite.every_site()
+    whole = b.the_whole_programme()
+    brain_rows = whole["by_whole_brain_sessions"][6]
+    depletion = met.the_three_open_rows_on_a_depletion()["by_site"]
+    marrow = met.the_marrow_row_settled()
+
+    def _drugs_only(key: str) -> dict:
+        return {str(s): round(body(key, 1.0, s)["margin"], 4) for s in SHARES}
+
+    out: dict[str, dict] = {}
+    tis = whole["brain_tissue"]["clears_up_to_logs_by_cells_lost_reading"]
+    spi = whole["the_spine"]["clears_up_to_logs_by_cells_lost_reading"]
+    flu = brain_rows["fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
+    need = LOGS_AFTER_THE_OPERATION
+    out["Brain tissue around the removed mass"] = {
+        "drugs_only_margin_per_day": {str(s): round(brain("tissue", 1.0, s)["margin"], 4)
+                                      for s in SHARES},
+        "with_the_whole_programme": {"logs_cleared": {str(k): round(v, 1) for k, v in tis.items()},
+                                     "logs_needed": need},
+        "reads_now": ZERO if max(tis.values()) >= need else OPEN,
+        "carried_by": BY_A_FIELD,
+        "why_the_entry_above_says_otherwise": (
+            "it reports the drugs alone, which do not keep pace here; the ten fractions to the bed "
+            "remove more than the whole requirement at the central radiosensitivity"),
+    }
+    out["The spine"] = {
+        "drugs_only_margin_per_day": "not scored as a drug row: the tablets alone take about one log",
+        "with_the_whole_programme": {"logs_cleared": {str(k): round(v, 1) for k, v in spi.items()},
+                                     "logs_needed": need},
+        "reads_now": ZERO if max(spi.values()) >= need else OPEN,
+        "carried_by": BY_A_FIELD,
+        "why_the_entry_above_says_otherwise": "the spine was not a row at all until the field was scored",
+    }
+    out["Fluid around the brain and spine"] = {
+        "drugs_only_margin_per_day": {str(s): round(brain("fluid", 1.0, s)["margin"], 4)
+                                      for s in SHARES},
+        "with_the_whole_programme": {"logs_cleared": {str(k): round(v, 1) for k, v in flu.items()},
+                                     "logs_needed": need,
+                                     "unseen_burden_is_a_bound": b.UNSEEN_BURDEN_LOGS},
+        "reads_now": ZERO_IF,
+        "carried_by": f"{BY_A_FIELD}, and {BY_A_DEPLETION} for the part of the burden it cannot reach",
+        "why_the_entry_above_says_otherwise": (
+            "it credits an injected form of the tablets that does not exist, and a barrier-opening "
+            "route that was withdrawn; the field and the depletion are what carry it now"),
+    }
+    for key in SITES_SCORED:
+        plain = next(v for k, v in PLAIN_SITE.items() if key.startswith(k))
+        row = every[key]
+        at_100 = row["by_dose"][100]
+        closes_in_hand = any(c["reaches_zero_with_the_field"] or c["reaches_zero_on_drugs_alone"]
+                             for c in at_100.values())
+        d = depletion.get("perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)")
+        out[plain] = {
+            "drugs_only_margin_per_day": _drugs_only(key),
+            "with_the_whole_programme": {
+                "field": row["field"],
+                "logs_the_field_removes": row["logs_the_field_removes_at_the_central_radiosensitivity"],
+                "robustness_in_the_class_prior": {
+                    str(s): at_100[s]["robustness_in_the_class_prior"] for s in SHARES}},
+            "reads_now": ZERO if closes_in_hand else OPEN,
+            "carried_by": BY_A_FIELD if closes_in_hand else BY_A_DEPLETION,
+            "why_the_entry_above_says_otherwise": (
+                "it reports the drugs alone" if closes_in_hand else
+                "no field has an address for seven organs at once, so this row waits on the "
+                f"depletion, which supplies what it needs in "
+                f"{d['by_cells_lost_reading'][0.58]['share_of_the_swept_space_that_supplies_it']:.0%} "
+                "of the swept space at the least favourable reading"),
+        }
+    out["Bone marrow as a tumour site"] = {
+        "drugs_only_margin_per_day": "zero: no credited agent reaches it",
+        "with_the_whole_programme": {"field": "none; its field is the graft's conditioning",
+                                     "requirement_per_day": marrow["rate_needed_per_day"],
+                                     "share_of_the_joint_prior_that_reaches_zero":
+                                         marrow["share_of_the_joint_prior_that_reaches_zero"]},
+        "reads_now": OPEN,
+        "carried_by": BY_A_PRODUCT,
+        "why_the_entry_above_says_otherwise": (
+            "the entry above was written while replacing the compartment was thought to be barred, "
+            "which was never the user's words; the graft is available and is bought for the dose "
+            "limit, not for kill"),
+    }
+    return out
+
+
+def the_count_by_lever() -> dict:
+    """How many rows each lever carries. A row carried by a field and a row carried by a drug need
+    opposite searches, so the counts are kept apart rather than summed into 'closed'."""
+    rows = where_each_row_stands_on_the_whole_programme()
+    by_lever: dict[str, int] = {}
+    in_hand = forward = 0
+    for r in rows.values():
+        by_lever[r["carried_by"]] = by_lever.get(r["carried_by"], 0) + 1
+        if r["reads_now"] in (ZERO, ZERO_IF) and "forward" not in r["carried_by"]:
+            in_hand += 1
+        elif "forward" in r["carried_by"]:
+            forward += 1
+    return {"places": len(rows), "reach_zero_on_agents_in_hand": in_hand,
+            "wait_on_a_forward_agent": forward, "by_lever": by_lever,
+            "why_the_entries_above_differ": (
+                "every entry and row above reports the drugs alone. It is kept as the then-and-now "
+                "account it was written to be, and this is the reading against the whole programme."),
+            "kept_apart": "in-hand and forward totals cannot move each other"}

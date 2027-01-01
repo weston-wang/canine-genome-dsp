@@ -295,6 +295,39 @@ def three_closures_side_by_side() -> str:
   October's. The window is.</p></div>"""
 
 
+def every_place_and_what_carries_it() -> str:
+    """The eight places, each with the thing that does the work. The account further down this page
+    was written when drugs were the only lever, and says so."""
+    from canine_dsp.core import escape_by_escape as ebe
+
+    rows = ebe.where_each_row_stands_on_the_whole_programme()
+    c = ebe.the_count_by_lever()
+    plain = {ebe.ZERO: "reaches zero", ebe.ZERO_IF: "reaches zero, on one unknown",
+             ebe.OPEN: "still open"}
+    trs = "".join(
+        f"<tr><td>{place}</td><td>{plain.get(r['reads_now'], r['reads_now'])}</td>"
+        f"<td>{r['carried_by']}</td></tr>"
+        for place, r in rows.items())
+    return f"""<section>
+  <h2>Every place in the body, and what does the work there</h2>
+  <p>Eight places, counted apart rather than added up: <b>{c['reach_zero_on_agents_in_hand']}</b> get to
+  zero on treatments that exist and are given today, and <b>{c['wait_on_a_forward_agent']}</b> wait on a
+  treatment that still has to be built. The two totals are never summed, because a place that needs
+  something built is not half closed.</p>
+  <table><thead><tr><th>Place</th><th>Where it stands</th><th>What carries it</th></tr></thead>
+  <tbody>{trs}</tbody></table>
+  <p>Five of the eight are carried by <b>radiation aimed at a place you can point to</b>, not by a drug.
+  That is the single biggest difference from the account further down this page, which was written when
+  drugs were the only thing being counted and therefore reads as though brain tissue, the joints, the
+  bone and the eye were open. They are not: the drugs alone do not keep pace in brain tissue, and ten
+  sessions of radiation to where the mass was remove more than the whole requirement. The two places
+  with no address — seven organs at once, and the marrow, which is everywhere — are exactly the two
+  that wait on the drug that never has to arrive, because it works by taking a building block out of
+  the blood.</p>
+</section>
+"""
+
+
 def where_it_stands() -> str:
     """The current answer, ahead of every account of how it got here."""
     from canine_dsp.core import no_share_of_dogs as nsd
@@ -449,7 +482,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + where_it_stands() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + where_it_stands() + every_place_and_what_carries_it() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 

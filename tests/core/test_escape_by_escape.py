@@ -53,3 +53,28 @@ def test_nothing_that_does_not_apply_is_counted_as_a_closure():
     for e in x.entries():
         if e.now in (x.NOT_A_CLOSURE, x.NOT_SHOWN, x.CONDITIONAL):
             assert "REACHES ZERO" not in e.now
+
+
+def test_the_rows_are_re_read_against_every_modality_not_the_drugs_alone():
+    rows = x.where_each_row_stands_on_the_whole_programme()
+    # the eight places of the current model, not the two compartments the entries were written for
+    assert len(rows) == 8
+    # every row names the lever that carries it, because a field row and a drug row need opposite
+    # searches, and says why the entry above reads differently
+    for place, r in rows.items():
+        assert r["carried_by"], place
+        assert r["why_the_entry_above_says_otherwise"], place
+    # brain tissue is the clearest case: open on the drugs, zero with the field
+    tissue = rows["Brain tissue around the removed mass"]
+    assert max(tissue["drugs_only_margin_per_day"].values()) < 0.054
+    assert tissue["reads_now"] == x.ZERO and "field" in tissue["carried_by"]
+
+
+def test_in_hand_and_forward_rows_are_counted_apart():
+    c = x.the_count_by_lever()
+    assert c["places"] == c["reach_zero_on_agents_in_hand"] + c["wait_on_a_forward_agent"]
+    # the line's position: five in hand, three waiting on a forward agent
+    assert c["reach_zero_on_agents_in_hand"] == 5
+    assert c["wait_on_a_forward_agent"] == 3
+    # and the two totals may not be summed into one "closed" figure
+    assert "cannot move each other" in c["kept_apart"]

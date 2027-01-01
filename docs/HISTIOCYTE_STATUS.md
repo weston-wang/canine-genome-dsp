@@ -6929,3 +6929,29 @@ and this vehicle. Two are mechanisms and stay dead: the oral senolytic in the fl
 drug crosses and the drug is over 99% bound, and nesting the radiation fields, where depth and whole-brain
 dose move together by arithmetic. Saying which is which is what tells the next search whether an option is
 dead or only dressed wrong.
+
+## 2027-01-01 — the escape account re-read against every modality
+
+`escape_by_escape` was written before the radiation fields were credited and before the substrate
+depletion was scored against the eight-site model, so every entry in it reports what the **drugs** do and
+calls a place open when a field closes it. The entries are not wrong about the drugs; they answer a
+narrower question than the one asked. They are kept, because the then-and-now account is what they are
+for, and `where_each_row_stands_on_the_whole_programme` now re-reads each place against everything the
+programme gives, with the drugs-only figure beside it and the **lever** named.
+
+| Place | Stands | Carried by |
+| --- | --- | --- |
+| Brain tissue around the removed mass | reaches zero | the field to the bed |
+| The spine | reaches zero | the spinal field |
+| Fluid around the brain and spine | reaches zero on one unknown | the whole-brain field, depletion for the rest |
+| Spleen, liver, lung, node, skin, kidney, heart | open | the depletion (forward) |
+| Around the joints | reaches zero | the field |
+| Bone | reaches zero | the field |
+| Blood-rich layer of the eye | reaches zero | the field (sight in that eye charged) |
+| Marrow as a tumour site | open | the depletion plus the cell product (forward) |
+
+**Five of eight are carried by a field, not by a drug**, and the in-hand and forward totals are counted
+apart with a guard that forbids summing them. The two places with no address — seven organs at once, and
+the marrow, which is everywhere — are exactly the two that wait on the agent that never has to arrive,
+because it works by removing a building block from the blood. A row carried by a field and a row carried
+by a drug need opposite searches, which is why the lever is recorded per row rather than implied.
