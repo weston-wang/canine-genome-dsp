@@ -432,3 +432,27 @@ def test_the_depletions_ceiling_is_the_exposure_and_not_the_mechanism():
     days_lo, days_hi = third["days_to_clear_the_visible_deposit_row"]
     assert days_hi < cns.WINDOW_SHARED_BY_THE_TWO_PAIRINGS
     assert "WRONG" in r["the_honest_correction"]
+
+
+def test_the_local_route_is_charged_whole_and_the_marrow_is_what_binds_it():
+    """A route is not reported until the port, the marrow and the leak are charged, and the share is
+    read at the bound somebody tested as well as under the prior that extends past it."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    r = cns.the_local_depletion_route_charged(draws=2_000)
+    b = r["the_binding_comparison_is_the_marrow_not_the_port"]
+    assert b["share_inside_the_NINE_DAYS_ACTUALLY_TESTED"] < b[
+        "share_inside_the_tolerance_prior_that_carries_mass_above_nine"
+    ], "reading at the tested bound must be the stricter of the two, or the prior is doing the work"
+    p = r["the_port_is_not_what_binds_it"]
+    assert p["doses_over_a_course_of_that_length"][1] < p[
+        "against_the_median_punctures_one_device_took"
+    ], "a course of days must sit inside what one device took, or the port binds after all"
+    q = r["second_closer_or_second_term_which_is_the_question_asked"]
+    assert q["share_where_it_fits_as_a_term_after_the_field"] > q[
+        "share_where_it_fits_as_an_independent_closer_at_the_tested_bound"
+    ], (
+        "independence is paid for in robustness: the same agent fits more easily as a second term, and "
+        "the line must state the choice rather than average it"
+    )
+    assert r["forward_with_its_requirement_named"]["stays_forward"] is True

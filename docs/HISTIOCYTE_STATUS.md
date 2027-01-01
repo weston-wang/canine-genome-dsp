@@ -7952,3 +7952,56 @@ demonstrated, combination not. **Forward, and a route question rather than a dis
 
 **Holding is a bridge, not credit.** The depletion covering the soft organs across a pause keeps them
 from losing ground; it closes nothing, and no later pass may read it as a closure.
+
+## 2027-01-01 — THE LOCAL DEPLETION ROUTE CHARGED WHOLE, AND THE QUESTION IT ACTUALLY ANSWERS
+
+`the_cns_stress_test.the_local_depletion_route_charged`. Not reported until the port, the marrow and
+the leak are charged over the whole course.
+
+**The marrow is what binds it, not the port, and the comparison is uncomfortably close.** Clearing the
+whole 9.14-log burden at complete depletion takes 6.8 to 18.0 days (median 9.8) against a healthy dog's
+marrow progenitors that are **known** to survive nine days of the same exposure and are untested beyond.
+Swept over the tumour's depth and the marrow's tolerance jointly: the clearing day lands inside the
+**nine days actually tested in 0.406 of draws**, and inside a tolerance prior carrying mass above nine —
+nothing longer having been tried — in 0.886. Both are reported and the first is the one with a
+measurement behind it. So the margin is not collected by stopping when the tumour is gone as a general
+matter: at the measured bound it is collected in about two fifths of the space and the rest is the
+prior's own extension past what anyone has done. The depth figures are **lower bounds** from a dish, so
+the space may be wider than this and cannot be narrower.
+
+**The port is cheap because the course is short, and those two facts are not independent.** A course of
+days needs 4.9 to 19.6 entries (the fluid's turnover of the enzyme is swept at a 12–48 h interval, no
+canine figure existing) against the median 59.5 punctures one unrevised device took; infection over that
+length is 0.0015. The implantation is the real cost and is paid once: no complications or deaths at
+insertion in 26 operations, so 0.115 as a rule-of-three upper bound with nothing observed. The same
+shortness that makes the port cheap is what makes the marrow comparison tight.
+
+**Does the local removal leak? Yes, toward an exposure already priced.** The fluid drains into blood, so
+enzyme leaving the compartment acts in plasma — which is the systemically given form of the same agent,
+measured at no dose-limiting toxicity and no immunogenicity over more than two years of weekly dosing.
+The leak moves exposure from an unpriced place to a priced one. It does not help: the gradient argument
+says a plasma-acting enzyme cannot lower the tissue floor, so it buys nothing outside the skull and is
+charged at zero benefit.
+
+### Second closer or second term — the question Wes actually asked
+
+**Both are available and they are different claims.** As a **second term** the route need only remove the
+1.55 logs the field leaves at the derived centre, which takes a day or two and fits inside the marrow's
+tested window in 1.000 of draws — but then its requirement **starts from the radiation's residual** and
+the row still turns on the radiosensitivity, exactly as before. As an **independent closer** it must
+remove the whole 9.14 logs, needs no radiation at all, and fits in **0.406** at the tested marrow bound
+(0.886 under the prior that extends past it).
+
+**So the independence is real and it is paid for in robustness.** The row can have one closer that does
+not inherit the borrowed number, in about two fifths of the space, or two closers that both do, in
+nearly all of it. That is a choice to state rather than average, and it is the first time this row has
+had the option at all.
+
+**Forward, with its requirement named:** ≥ 1.00 logs a day of kill at complete depletion, which is what
+puts the clearing day inside the nine days the marrow is known to survive; the canine panel's lower
+bounds are 0.50–1.33, so the requirement sits in the upper part of what is already measured. In hand:
+the enzyme with a measured canine depth at complete depletion and a marrow margin from the same
+experiment; the implanted device with its own insertion and infection record; a licensed fortnightly
+intraventricular schedule for a recombinant enzyme. **The combination nobody has run in a dog:** this
+enzyme into the fluid of a dog, and what the substrate's level there does while it is present. One
+experiment, and it is a route question — every part demonstrated, the arrangement not.

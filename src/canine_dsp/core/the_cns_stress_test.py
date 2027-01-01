@@ -1374,3 +1374,135 @@ def which_part_carries_each_ceiling() -> dict:
             "achieved, not about the molecule, and this line's own canine time course already "
             "separates the two. At complete depletion the agent is not growth-capped at all."),
     }
+
+
+# ------------------------------------ the local depletion route charged whole, before it is reported
+
+#: Days of COMPLETE depletion a healthy dog's marrow progenitors are known to survive: they recovered
+#: FULLY after nine days of the same high-dose exposure (PMID 23365669). NINE IS A FLOOR ON TOLERANCE,
+#: NOT A CEILING -- nothing longer was tested -- so beyond it the prior carries mass on the side the
+#: evidence does not exclude rather than a reading at the bound.
+MARROW_SURVIVED_DAYS_OF_COMPLETE_DEPLETION = 9.0
+MARROW_TOLERANCE_PRIOR_DAYS = (9.0, 27.0)   # tested floor to three times it; nothing measured above 9
+
+
+def the_local_depletion_route_charged(draws: int = 6_000) -> dict:
+    """The route is not reported until it is charged whole: the port, the marrow, the leak, and the one
+    comparison that actually binds it."""
+    from . import metabolic as mb
+
+    rng = random.Random(53)
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    short_after_the_field = the_radiosensitivity_derived()["the_row_at_both_ends"][
+        "the derived centre"]["the_fluid_row_is_short_by"]
+    lo_rate, hi_rate = COMPLETE_DEPLETION_LOGS_PER_DAY
+    lo_tol, hi_tol = MARROW_TOLERANCE_PRIOR_DAYS
+    fits_alone = fits_as_a_term = fits_at_the_tested_floor = 0
+    days_alone = []
+    for _ in range(draws):
+        rate = rng.uniform(lo_rate, hi_rate)
+        tolerated = rng.uniform(lo_tol, hi_tol)
+        d_alone = fluid_need / rate
+        days_alone.append(d_alone)
+        fits_alone += d_alone <= tolerated
+        fits_at_the_tested_floor += d_alone <= MARROW_SURVIVED_DAYS_OF_COMPLETE_DEPLETION
+        fits_as_a_term += (short_after_the_field / rate) <= tolerated
+    days_alone.sort()
+    # what the port costs over a course of that length
+    per_year = mb.DEVICE_CSF_INFECTIONS / (
+        mb.VENTRICULAR_DEVICE_COHORT[0] * mb.DEVICE_MEDIAN_SURVIVAL_DAYS / 365.25)
+    median_days = days_alone[len(days_alone) // 2]
+    lo_h, hi_h = mb.DOSING_INTERVAL_IN_THE_FLUID_HOURS
+    doses = (median_days * 24 / hi_h, median_days * 24 / lo_h)
+    infection = per_year * median_days / 365.25
+    insertion_bound = 3.0 / mb.VENTRICULAR_DEVICE_COHORT[1]    # rule of three, 0 observed in 26
+    return {
+        "the_binding_comparison_is_the_marrow_not_the_port": {
+            "days_the_route_needs_alone": (round(days_alone[0], 1),
+                                           round(median_days, 1),
+                                           round(days_alone[-1], 1)),
+            "days_of_complete_depletion_the_marrow_is_known_to_survive":
+                MARROW_SURVIVED_DAYS_OF_COMPLETE_DEPLETION,
+            "share_inside_the_NINE_DAYS_ACTUALLY_TESTED":
+                round(fits_at_the_tested_floor / draws, 3),
+            "share_inside_the_tolerance_prior_that_carries_mass_above_nine":
+                round(fits_alone / draws, 3),
+            "in_words": (
+                f"UNCOMFORTABLY CLOSE AND SWEPT RATHER THAN READ AT EITHER END. Clearing the whole "
+                f"{fluid_need:.2f}-log burden takes {days_alone[0]:.1f} to {days_alone[-1]:.1f} days "
+                f"against a marrow that is KNOWN to survive nine and is untested beyond. Across the "
+                f"joint space the clearing day lands inside the nine days ACTUALLY TESTED in "
+                f"{fits_at_the_tested_floor / draws:.0%} of draws, and inside a tolerance prior that "
+                f"carries mass above nine -- nothing longer having been tried -- in "
+                f"{fits_alone / draws:.0%}. BOTH ARE REPORTED AND THE FIRST IS THE ONE WITH A "
+                f"MEASUREMENT BEHIND IT. So the margin is NOT collected by stopping when the tumour is "
+                f"gone as a general matter: at the measured bound it is collected in about a third of "
+                f"the space, and the rest of the {fits_alone / draws:.0%} is the prior's own "
+                f"extension past what anyone has done. The deciding quantity is how fast these cells "
+                f"die with the last trace gone, and that is a LOWER BOUND from a dish rather than a "
+                f"measurement of the rate, so the space may be wider than this and cannot be narrower."),
+        },
+        "the_port_is_not_what_binds_it": {
+            "doses_over_a_course_of_that_length": (round(doses[0], 1), round(doses[1], 1)),
+            "against_the_median_punctures_one_device_took": mb.DEVICE_MEDIAN_PUNCTURES,
+            "infection_over_the_course": round(infection, 4),
+            "insertion_harm_upper_bound_with_none_observed": round(insertion_bound, 3),
+            "in_words": (
+                f"A course of days rather than months needs {doses[0]:.0f} to {doses[1]:.0f} entries "
+                f"against the {mb.DEVICE_MEDIAN_PUNCTURES:.1f} one unrevised device took, and the "
+                f"infection charge over that length is {infection:.4f}. The implantation itself is "
+                f"the real cost and it is paid once: no complications or deaths at insertion in 26 "
+                f"operations, so {insertion_bound:.3f} as a rule-of-three upper bound with nothing "
+                f"observed. THE SHORTNESS OF THE COURSE IS WHAT MAKES THE PORT CHEAP, and that is the "
+                f"same fact that makes the marrow comparison tight -- they are not independent."),
+        },
+        "does_the_local_removal_leak": (
+            "YES, AND TOWARD AN EXPOSURE ALREADY PRICED, WHICH IS WHY IT IS NOT A NEW CHARGE. The "
+            "fluid drains into blood, so enzyme leaving the compartment acts in plasma -- which is "
+            "exactly the systemically given form of the same agent, measured at no dose-limiting "
+            "toxicity and no immunogenicity over more than two years of weekly dosing. The leak "
+            "therefore moves exposure from an unpriced place to a priced one. What it does NOT do is "
+            "help: the gradient argument says a plasma-acting enzyme cannot lower the tissue floor, "
+            "so the leak buys nothing outside the skull and is charged at zero benefit."),
+        "second_closer_or_second_term_which_is_the_question_asked": {
+            "share_where_it_fits_as_an_independent_closer_at_the_tested_bound":
+                round(fits_at_the_tested_floor / draws, 3),
+            "share_where_it_fits_as_an_independent_closer_under_the_prior":
+                round(fits_alone / draws, 3),
+            "share_where_it_fits_as_a_term_after_the_field": round(fits_as_a_term / draws, 3),
+            "the_answer": (
+                f"BOTH ARE AVAILABLE AND THEY ARE DIFFERENT CLAIMS, which is the structural point. "
+                f"Taken as a SECOND TERM it need only remove the {short_after_the_field:.2f} logs the "
+                f"field leaves at the derived centre, which takes a day or two and fits inside the "
+                f"marrow's tested window in {fits_as_a_term / draws:.0%} of draws -- but then its "
+                f"requirement STARTS FROM THE RADIATION'S RESIDUAL and the row still turns on the "
+                f"radiosensitivity, exactly as before. Taken as an INDEPENDENT CLOSER it must remove "
+                f"the whole {fluid_need:.2f} logs, needs no radiation at all, and fits in "
+                f"{fits_at_the_tested_floor / draws:.0%} of the space at the marrow bound anyone has "
+                f"actually tested ({fits_alone / draws:.0%} under the prior that extends past it). SO THE INDEPENDENCE IS REAL AND IT IS PAID FOR IN "
+                f"ROBUSTNESS: the row can have one closer that does not inherit the borrowed number, "
+                f"in about half the space, or two closers that both do, in nearly all of it. That is "
+                f"a choice the line should state rather than average."),
+        },
+        "forward_with_its_requirement_named": {
+            "requirement": (
+                f">= {fluid_need / MARROW_SURVIVED_DAYS_OF_COMPLETE_DEPLETION:.2f} logs a day of kill "
+                f"at complete depletion, which is what puts the clearing day inside the nine days the "
+                f"marrow is known to survive. The canine panel's lower bounds are 0.50 to 1.33, so "
+                f"the requirement sits inside the upper part of what is already measured."),
+            "in_hand": (
+                "the enzyme itself, with a measured canine depth at complete depletion and a measured "
+                "marrow margin in the same experiment; the implanted ventricular access device, with "
+                "its own published insertion and infection record; a licensed fortnightly "
+                "intraventricular schedule for a recombinant enzyme; and the dosing interval swept "
+                "because no canine figure for the fluid's turnover of the enzyme exists"),
+            "the_combination_nobody_has_run_in_a_dog": (
+                "this enzyme given into the fluid of a dog, and what the substrate's level in that "
+                "fluid does while it is there. That is the single experiment the route rests on, and "
+                "it is a ROUTE question: every part is demonstrated and the arrangement is not."),
+            "stays_forward": True,
+        },
+        "the_bridge_is_not_a_closure": (
+            "Recorded again because it is the thing a later pass will misread: the depletion covering "
+            "the soft organs across a pause keeps them from losing ground and closes nothing."),
+    }
