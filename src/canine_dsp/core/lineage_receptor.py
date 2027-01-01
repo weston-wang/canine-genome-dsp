@@ -108,3 +108,123 @@ def against_the_marrow_requirement(requirement_per_day: float = 0.0582) -> dict:
             "kill. The 25-week window is doing much of the work here and it belongs to an indolent "
             "tumour's trial design, not to this one."),
     }
+
+
+# =============================================================================================
+# RE-READ IN FULL, 2027-01-01, AND THE FIGURE WAS UNDERSTATED SEVERAL-FOLD
+# =============================================================================================
+# The refusal above was derived from the abstract's response SHARE and the RECIST partial-response
+# THRESHOLD. The full text (PMC6860022) carries three things the threshold reading could not see,
+# and they are the defect class this project has now found five times: a negative finding accepted
+# on less than the whole paper.
+#
+# 1. COMPLETE RESPONSES EXIST. 9 of 61 (15%) were COMPLETE by RECIST at week 25, and 3 of 61 by
+#    tumour volume score. A complete response is not a 30% fall; it is target lesions no longer
+#    detectable. Reading the PR threshold as the depth treats those nine patients as if they had
+#    shrunk by 30%.
+# 2. THE RESPONSES DEEPEN AFTER WEEK 25. Best overall response rose from 39% to 53% by RECIST and
+#    from 56% to 64% by volume score at 22 months, and the paper states the rise "reflects
+#    additional tumour size decrease that occurred with longer treatment". So week 25 is not the
+#    asymptote, which is the opposite of what a single-timepoint threshold assumes.
+# 3. THE RESPONSES PERSIST. No responder had progressed at six months; median duration of response
+#    was NOT REACHED at 22 months by either measure. That is a statement about the clock, which the
+#    margin reading of this agent never had.
+#
+# WHAT IT DOES NOT CHANGE: the direction. Even read from the complete responses the agent supplies
+# less than the marrow needs, so the refusal stands - now on a full read rather than an inherited
+# one, which is the difference between a documented rejection and a borrowed one.
+#
+# AND THE CELL-IDENTITY CAVEAT THE FULL TEXT SUPPLIES, which cuts BOTH ways and is why this figure
+# stays out of the catalogue: in this tumour "a minority of cells are neoplastic", and dysregulated
+# CSF1 "attracts histiocytoid and inflammatory cells that compose the bulk of the tumour". So the
+# measured shrinkage is largely the loss of RECRUITED cells of our tumour's lineage rather than of a
+# clone. The right cell type, the wrong clonality. In histiocytic sarcoma the tumour cell IS the
+# lineage cell, so the target is present; whether it is a survival dependency in a transformed cell
+# is the open question, and this trial cannot answer it either way.
+
+#: A complete response is target lesions undetectable on MRI. Turning that into a depth needs a
+#: DETECTION FLOOR, which is not measured, so it is a stated prior swept over the range an MRI of a
+#: joint can resolve, against the trial's own minimum eligible lesion of 20 mm.
+MINIMUM_ELIGIBLE_LESION_MM = 20.0
+MRI_DETECTS_RESIDUAL_MM = (2.0, 5.0)
+COMPLETE_RESPONSE: tuple[int, int] = (9, 61)
+COMPLETE_RESPONSE_BY_VOLUME_SCORE: tuple[int, int] = (3, 61)
+BEST_OVERALL_RESPONSE_AT_22_MONTHS = {"RECIST": 0.53, "tumour volume score": 0.64}
+RESPONSES_PERSIST = ("no responder had progressed at six months; median duration of response not "
+                     "reached at 22 months by RECIST (range 0+ to 25+ months) or by volume score "
+                     "(0+ to 28+ months)")
+
+
+def kill_implied_by_the_complete_responses() -> tuple[float, float]:
+    """The depth the COMPLETE responses license, over the same 25-week window, as a range."""
+    out = []
+    for floor_mm in MRI_DETECTS_RESIDUAL_MM:
+        logs = -math.log10((floor_mm / MINIMUM_ELIGIBLE_LESION_MM) ** 3)
+        out.append(logs * math.log(10.0) / ASSESSMENT_DAYS)
+    return (min(out), max(out))
+
+
+def re_read_in_full(marrow_requirement_per_day: float = 0.1345) -> dict:
+    """What the whole paper changes, and what it does not."""
+    from . import metabolic as met
+
+    lo, hi = kill_implied_by_the_complete_responses()
+    threshold = kill_implied_by_the_response()
+    rows = met.the_three_open_rows_on_a_depletion(n=8_000)["by_site"]
+    covers = {}
+    for site, v in rows.items():
+        if "marrow" in site:
+            continue
+        for reading, cell in v["by_cells_lost_reading"].items():
+            need = cell["rate_still_needed_per_day"]
+            covers[f"{site} at cells-lost {reading}"] = {
+                "needs_per_day": round(need, 4),
+                "covered_at_the_low_end": lo >= need,
+                "covered_at_the_high_end": hi >= need,
+            }
+    return {
+        "as_derived_from_the_partial_response_threshold": round(threshold, 5),
+        "as_derived_from_the_complete_responses": (round(lo, 4), round(hi, 4)),
+        "understated_by": round(lo / threshold, 1),
+        "best_overall_response_at_22_months": BEST_OVERALL_RESPONSE_AT_22_MONTHS,
+        "and_they_persist": RESPONSES_PERSIST,
+        "complete_responses": f"{COMPLETE_RESPONSE[0]} of {COMPLETE_RESPONSE[1]} by RECIST, "
+                              f"{COMPLETE_RESPONSE_BY_VOLUME_SCORE[0]} of "
+                              f"{COMPLETE_RESPONSE_BY_VOLUME_SCORE[1]} by volume score",
+        "marrow_requirement_per_day": marrow_requirement_per_day,
+        "still_short_of_the_marrow": hi < marrow_requirement_per_day,
+        "what_it_would_cover_instead": covers,
+        "the_liver_conflict_now_quantified": {
+            "grade_3_or_4_AST": "6 of 61", "grade_3_or_4_ALT": "6 of 61",
+            "grade_3_or_4_alkaline_phosphatase": "4 of 61",
+            "discontinued_for_an_adverse_event": "8 of 61, seven of them liver-related",
+            "mixed_and_cholestatic": "3 of 61, one lasting seven months with biopsy-confirmed "
+                                     "ductopenia; in the wider programme one liver transplant and "
+                                     "one death",
+            "the_dose_axis_the_trial_itself_found": "patients starting at 800 mg/d rather than "
+                                                    "1000 mg/d had fewer liver enzyme rises and no "
+                                                    "bilirubin rise or cholestatic signal at all, "
+                                                    "with a comparable response rate",
+        },
+        "why_it_stays_out_of_the_catalogue": (
+            "in this tumour a minority of cells are neoplastic and CSF1 recruits the histiocytoid "
+            "bulk, so the measured shrinkage is largely loss of RECRUITED cells of our tumour's "
+            "lineage rather than of a clone: the right cell type, the wrong clonality. The rate is "
+            "therefore carried on the FORWARD track as a labelled transfer and swept, never summed "
+            "into the in-hand catalogue"),
+        "verdict": (
+            "THE REFUSAL STANDS AND THE FIGURE DOES NOT. Read from the complete responses the agent "
+            f"supplies {lo:.3f} to {hi:.3f}/day against {marrow_requirement_per_day}/day for the "
+            f"marrow, so the marrow still does not close on it - but that is {lo / threshold:.0f} to "
+            f"{hi / threshold:.0f} times the figure the threshold reading produced. That is enough "
+            "to cover the SOFT-ORGAN requirement at the two favourable cells-lost readings and at "
+            "the top of the range at the strict one. So the line gains a licensed, obtainable agent "
+            "on the forward track for a row the depletion was carrying alone, and the binding "
+            "constraint there becomes the LIVER rather than the depth, since this programme's "
+            "tablets already load that organ."),
+        "the_fluid_row_is_NOT_claimed": (
+            "the arithmetic covers it, and access does not: this agent's concentration in the fluid "
+            "inside the skull is unmeasured in any species here, and the brain-penetrant compound in "
+            "this class is a DIFFERENT molecule. A rate that clears a row it cannot reach is the "
+            "reached-is-not-engaged fault, so the fluid row keeps the depletion as its closer"),
+    }

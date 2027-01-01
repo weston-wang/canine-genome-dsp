@@ -32,3 +32,23 @@ def test_the_control_arm_is_read_and_is_what_makes_the_response_attributable():
     assert a["placebo_responses"] == 0
     assert "attributable" in a["why_it_matters"]
     assert lr.against_the_marrow_requirement()["attribution"]["placebo_responses"] == 0
+
+
+def test_the_refusal_survives_a_full_read_but_the_figure_does_not():
+    r = lr.re_read_in_full()
+    # the direction holds: still short of the marrow
+    assert r["still_short_of_the_marrow"] is True
+    # and the threshold reading understated the depth several-fold, because of the COMPLETE responses
+    lo, hi = r["as_derived_from_the_complete_responses"]
+    assert lo > 3 * r["as_derived_from_the_partial_response_threshold"]
+    assert lr.COMPLETE_RESPONSE == (9, 61)
+    # the rate stays out of the in-hand catalogue for a stated reason, not by omission
+    assert "wrong clonality" in r["why_it_stays_out_of_the_catalogue"]
+    # and a row it cannot reach is not claimed
+    assert "reached-is-not-engaged" in r["the_fluid_row_is_NOT_claimed"]
+
+
+def test_the_complete_response_depth_rests_on_a_declared_detection_floor():
+    lo, hi = lr.kill_implied_by_the_complete_responses()
+    assert lo < hi, "a detection floor that is not measured is a range, not a point"
+    assert lr.MRI_DETECTS_RESIDUAL_MM[0] < lr.MINIMUM_ELIGIBLE_LESION_MM

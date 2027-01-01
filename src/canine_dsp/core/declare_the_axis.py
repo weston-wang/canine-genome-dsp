@@ -83,6 +83,7 @@ DECLARED: dict[str, str] = {
     "metabolic.does_the_antibody_ceiling_bite": "POTENCY_AND_EXPOSURE",
     "metabolic.the_marrow_under_the_length_prior": "POTENCY_AND_EXPOSURE",
     "metabolic.the_forward_half_after_the_antibody_question": "POTENCY_AND_EXPOSURE",
+    "lineage_receptor.re_read_in_full": "POTENCY_AND_EXPOSURE",
     "select_on_reaching_zero.the_test_every_line_runs": "POTENCY_AND_EXPOSURE",
     "select_on_reaching_zero.does_the_chosen_point_move": "POTENCY_AND_EXPOSURE",
     "select_on_reaching_zero.chance_constrained_clearing": "RADIOSENSITIVITY",

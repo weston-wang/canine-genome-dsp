@@ -29,6 +29,10 @@ CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
 #: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
 #: reporting horizon) needs only to say so.
 DECLARED: dict[str, str] = {
+    "lineage_receptor.re_read_in_full.marrow_requirement_per_day": "0.1345/day, the marrow's "
+        "requirement under the seven-site model (burden over the window PLUS the site's growth bar, "
+        "because the drugs supply no margin there), so the re-read is graded against the current "
+        "figure and not the 0.0582 the original refusal used",
     "select_on_reaching_zero.chance_constrained_clearing.required": "0.90, a share of the PRIOR on "
         "radiosensitivity and never of dogs: the robustness the selection is required to hold at, "
         "the same share this project's other lines chance-constrain at",

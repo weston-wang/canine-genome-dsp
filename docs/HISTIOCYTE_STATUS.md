@@ -6810,3 +6810,43 @@ is the result, not a reason to have skipped the correction. One guard fix along 
 not instant, so zero cannot be reached before the last fraction — without that the solver reported a
 day of zero of nought, which is an artefact and not an answer. Wes's entry condition pins the
 resection anyway, so this is a finding about the objective and not a proposal to skip the operation.
+
+## 2027-01-01 — the CSF1R refusal re-read in full, and the figure was understated four to six fold
+
+The refusal stood on the abstract's response share and the RECIST partial-response threshold: a 30%
+fall in diameter over 175 days is 0.0061/day, a tenth of what the marrow needs. The full text
+(PMC6860022, DOI 10.1016/S0140-6736(19)30764-0) carries three things that reading could not see.
+
+1. **Complete responses exist.** 9 of 61 were complete by RECIST at week 25 and 3 of 61 by tumour
+   volume score. A complete response is not a 30% fall; it is target lesions no longer detectable.
+   Against the trial's own 20 mm minimum eligible lesion and an MRI detection floor swept at 2–5 mm,
+   that is 1.8–3.0 logs over the same window: **0.024 to 0.040/day**, four to six times the figure
+   the threshold reading produced.
+2. **The responses deepen after week 25**, 39% to 53% by RECIST and 56% to 64% by volume score at 22
+   months, which the paper attributes to further tumour shrinkage on longer treatment. A
+   single-timepoint threshold assumes the opposite.
+3. **The responses persist.** No responder had progressed at six months and median duration was not
+   reached at 22 months by either measure — a statement about the clock this agent never had.
+
+**What does not change: the direction.** Even read from the complete responses it supplies less than
+the marrow's 0.1345/day, so the marrow still does not close on it, and the line now holds a documented
+rejection rather than an inherited one.
+
+**What does change.** 0.024–0.040/day covers the **soft-organ** requirement at both favourable
+cells-lost readings and at the top of the range at the strict one — a row the depletion was carrying
+alone. So a licensed, obtainable agent joins the forward track there and the binding constraint
+becomes the liver, which this programme's tablets already load. The trial supplies the dose axis for
+exactly that: patients starting at 800 mg/d rather than 1000 had fewer enzyme rises and no bilirubin
+rise or cholestatic signal at all, at a comparable response rate. The liver cost is now quantified
+rather than gestured at — grade 3/4 AST 6 of 61, ALT 6 of 61, alkaline phosphatase 4 of 61, 8 of 61
+discontinued with seven of those liver-related, three mixed and cholestatic cases with one lasting
+seven months and biopsy-confirmed ductopenia, and in the wider programme one transplant and one death.
+
+**The fluid row is not claimed**, although the arithmetic covers it: this agent's level in the fluid
+inside the skull is unmeasured in any species and the brain-penetrant compound in the class is a
+different molecule. A rate that clears a row it cannot reach is the reached-is-not-engaged fault.
+
+**Why the rate stays out of the in-hand catalogue.** In that tumour a minority of cells are neoplastic
+and CSF1 recruits the histiocytoid bulk, so the measured shrinkage is largely loss of *recruited*
+cells of our tumour's lineage rather than of a clone — the right cell type, the wrong clonality. It is
+carried on the forward track as a labelled transfer and swept.
