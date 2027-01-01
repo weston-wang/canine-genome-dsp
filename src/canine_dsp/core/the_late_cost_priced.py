@@ -541,3 +541,31 @@ def the_anchored_schedule_scored(logs_needed: float = 6.5) -> dict:
             "any finer fraction size strong enough to displace a randomised trial. Neither exists, "
             "and the gap is now a stated one rather than an assumed advantage."),
     }
+
+
+def a_schedule_at_the_ceiling_is_not_a_protocol() -> dict:
+    """The defect that produced three wrong answers in one place tonight, stated so a guard can hold
+    it. A solver handed a constraint returns the point ON the constraint; no series delivers that
+    point. The gap between the two is not a rounding error here -- it is most of the reported gain."""
+    at_the_ceiling = the_fractionation_solved()["rows"]["2.5 Gy per fraction"]
+    as_delivered = the_anchored_schedule_scored()["readings"][
+        "20 x 2.5 Gy, the 56-dog comparator arm"]
+    record = the_anchored_schedule_scored()["readings"]["10 x 4 Gy, the course of record"]
+    return {
+        "fractions_the_ceiling_allows": at_the_ceiling["fractions_the_ceiling_allows"],
+        "fractions_the_series_delivers": sum(n for n, _ in COURSE_AT_THE_CANINE_ANCHOR),
+        "net_survival_at_the_ceiling": at_the_ceiling["net_survival"],
+        "net_survival_as_delivered": as_delivered["net_survival"],
+        "net_survival_of_the_course_of_record": record["net_survival"],
+        "share_of_the_reported_gain_that_was_the_ceiling_artefact": round(
+            1.0 - (as_delivered["net_survival"] - record["net_survival"])
+            / (at_the_ceiling["net_survival"] - record["net_survival"]), 3),
+        "the_rule": (
+            "SCORE THE PROTOCOL SOMEBODY DELIVERS, NOT THE POINT ON THE CONSTRAINT. An optimiser "
+            "handed a ceiling returns the ceiling, and a published series stops short of it, runs "
+            "longer, and pays its own per-session charges. Here the point on the constraint was 21.3 "
+            "fractions against a delivered 20, and the difference plus the longer course accounted "
+            "for roughly three quarters of the gain reported from it. The same shape as crediting a "
+            "delivery gain for more hours than it lasts: a figure that is true of the arithmetic and "
+            "of nothing anybody does."),
+    }

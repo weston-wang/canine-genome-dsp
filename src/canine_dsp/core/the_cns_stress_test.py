@@ -455,12 +455,13 @@ def the_device_or_the_punctures() -> dict:
             f"{PUNCTURE_EVENTS} seizure in {PUNCTURE_COHORT} dogs and 8 cats, and NO death "
             f"(PMID 25041580, abstract only). So on published harms the punctures are the cheaper "
             f"arm and the device is the dearer one; the anaesthetics reverse it."),
+        "both_readings_of_the_anaesthesia_question": _the_puncture_at_both_readings(),
         "what_would_overturn_it": (
             "A canine report of intrathecal dosing under sedation rather than general anaesthesia. "
             "That axis was searched in English, Japanese, Chinese and Korean for the radiation "
             "fractions and found nothing; it has NOT been searched for cisternal puncture "
-            "specifically, and it is the one thing that would make the punctures competitive. "
-            "Recorded as an open search rather than as a settled answer."),
+            "specifically. IT IS NOT A GATE: the row is scored at BOTH readings above, and the only "
+            "thing that moves is which route is cheaper, not whether any row closes."),
     }
 
 
@@ -511,4 +512,225 @@ def the_ceiling_can_be_raised_which_is_the_pairing_inverted() -> dict:
         "track": "FORWARD, and the recruiting agent is NOT named here: no canine figure for driving "
                  "this lineage into cycle was found, so the half that is missing is named as missing "
                  "rather than filled with a class assumption.",
+    }
+
+
+# ---------------------------------------------------- the two pairings, scheduled rather than opposed
+
+#: What drives a quiescent cell of THIS lineage into cycle: its own lineage receptor. CSF1R is the
+#: macrophage/histiocyte lineage receptor and this line already scored its INHIBITION, which arrests
+#: (24 of 61 by RECIST against 0 of 59 on placebo, PMID 31229240) -- so the axis is demonstrably live
+#: in these tumours, and that is what licenses reading it in the other direction. The fold increase in
+#: the cycling fraction on receptor agonism is a CLASS TRANSFER from macrophage-lineage proliferation,
+#: swept, with no canine figure in this tumour in any language searched.
+CYCLE_DRIVING_FOLD = (1.5, 4.0)
+CYCLE_DRIVING_CEILING = 0.90
+CYCLE_DRIVING_MECHANISM = (
+    "Receptor agonism on the lineage's own growth factor axis. It is DERIVED rather than named as "
+    "missing, and it is not a new discovery: the line already scored inhibition of the same receptor "
+    "and rejected it on its measured effect size, which is itself the evidence that the axis drives "
+    "proliferation in these cells. Its own harm is proliferation of normal cells of the same lineage, "
+    "which is the agent's MECHANISM rather than an off-target effect and cannot be engineered away at "
+    "that target; it is charged to the monocyte compartment.")
+
+#: Days the arrest-then-senolytic block and the drive-then-kill block share. They cannot overlap in
+#: one compartment because the first empties S phase and the second needs it full.
+WINDOW_SHARED_BY_THE_TWO_PAIRINGS = 278.0
+#: Doses of the intrathecal agent per day, weekly.
+INTRATHECAL_DOSES_PER_DAY = 1.0 / 7.0
+
+
+def _per_day(fraction_in_s_phase: float) -> float:
+    return -math.log10(1 - fraction_in_s_phase) * INTRATHECAL_DOSES_PER_DAY
+
+
+def the_two_pairings_scheduled(alpha_per_gy: float = 0.375) -> dict:
+    """SOLVED RATHER THAN DECLARED INCOMPATIBLE. The two pairings cannot run together in one
+    compartment, so what is left is separation in space and separation in time. Space is checked
+    first and fails for a stated reason; time is then an ALLOCATION of the shared window, and the
+    allocation has a feasible region bounded from BOTH sides."""
+    from . import escape_by_escape as ebe2
+    from . import full_ledger as fl2
+    from . import the_dose_lever as lever
+
+    original = fl2.ROUTE
+    try:
+        fl2.ROUTE = "oral, systemic (the current best programme)"
+        arrest_margin = fl2.margin_with_potency_penalty(
+            1.0, fl2.LEPTOMENINGEAL, mebendazole_share=1.0,
+            oral_level_multiple=lever.level_multiple(0.75))
+    finally:
+        fl2.ROUTE = original
+    arrest_logs_per_day = arrest_margin / rd.LN10
+    growth_logs_per_day = rd.GROWTH_PER_DAY / rd.LN10
+    window = WINDOW_SHARED_BY_THE_TWO_PAIRINGS
+    bed_logs = alpha_per_gy * rd.biologically_effective_dose(rd.COURSE_OF_RECORD) / rd.LN10
+    whole_brain_logs = alpha_per_gy * rd.biologically_effective_dose(rd.WHOLE_BRAIN_COURSE) / rd.LN10
+    regrown_in_the_course = rd.GROWTH_PER_DAY * rd.COURSE_DAYS / 2.0 / rd.LN10
+    tissue_need = 6.5 + regrown_in_the_course
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0] + regrown_in_the_course
+
+    # with the whole window on the arrest pairing, which is the programme as it stands
+    fluid_as_it_stands = whole_brain_logs + arrest_logs_per_day * window
+    short_by = fluid_need - fluid_as_it_stands
+
+    rows = {}
+    for driven in (0.10, 0.25, 0.40, 0.50, 0.70, 0.90):
+        gain_per_day = _per_day(driven) - arrest_logs_per_day
+        if gain_per_day <= 0:
+            rows[f"{driven:.0%} of cells in S phase"] = {
+                "intrathecal_logs_per_day": round(_per_day(driven), 4),
+                "what_it_displaces_per_day": round(arrest_logs_per_day, 4),
+                "days_of_the_block_the_fluid_needs": None,
+                "any_allocation_closes_both": False,
+                "why": "THE ROUTE IS WEAKER PER DAY THAN THE TABLETS IT DISPLACES, so every day given "
+                       "to it loses ground in the fluid. No allocation helps at this cycling "
+                       "fraction, whatever the ordering.",
+            }
+            continue
+        needs = short_by / gain_per_day
+        allows = (bed_logs + arrest_logs_per_day * window - tissue_need) / (
+            arrest_logs_per_day + growth_logs_per_day)
+        rows[f"{driven:.0%} of cells in S phase"] = {
+            "intrathecal_logs_per_day": round(_per_day(driven), 4),
+            "what_it_displaces_per_day": round(arrest_logs_per_day, 4),
+            "days_of_the_block_the_fluid_needs": round(needs, 1),
+            "days_of_the_block_the_tissue_allows": round(allows, 1),
+            "any_allocation_closes_both": needs <= allows,
+            "the_feasible_block_in_days": (round(needs, 1), round(allows, 1)) if needs <= allows else None,
+        }
+    allows = (bed_logs + arrest_logs_per_day * window - tissue_need) / (
+        arrest_logs_per_day + growth_logs_per_day)
+    threshold_per_day = arrest_logs_per_day + short_by / allows
+    threshold_fraction = 1 - 10 ** (-threshold_per_day / INTRATHECAL_DOSES_PER_DAY)
+    return {
+        "separation_in_space_is_not_available": (
+            "The arresting agent IS the daily tablet, a tubulin binder, and its level in the fluid is "
+            "measured rather than assumed. So while the tablets run, the arrest is present in the "
+            "fluid compartment too and no spatial separation exists. That is a property of the "
+            "molecule, not a scheduling choice: an arrest delivered by a drug that reaches the "
+            "compartment cannot be kept out of it."),
+        "the_fluid_row_as_the_programme_stands": {
+            "logs_the_whole_brain_field_removes": round(whole_brain_logs, 2),
+            "logs_the_arrest_pairing_adds_over_the_whole_window": round(
+                arrest_logs_per_day * window, 2),
+            "logs_needed": round(fluid_need, 2),
+            "short_by": round(short_by, 2),
+        },
+        "rows": rows,
+        "the_threshold_that_decides_it": {
+            "cycling_fraction_needed": round(threshold_fraction, 3),
+            "in_words": (
+                f"AN ALLOCATION EXISTS IF AND ONLY IF THE DRIVING AGENT TAKES THE CYCLING FRACTION "
+                f"ABOVE {threshold_fraction:.0%}. Below that the intrathecal route removes less per "
+                f"day than the tablets it displaces, or needs a longer block than the tissue row can "
+                f"survive. The feasible region is bounded from BOTH sides: the fluid row sets a "
+                f"minimum block length and the tissue row a maximum of {allows:.0f} days, because "
+                f"every day the tablets are stopped the tissue both loses their kill and regrows."),
+        },
+        "what_else_the_pause_costs_and_it_is_not_in_the_two_cns_rows": (
+            "The soft organs. Their forward closure is the same arrest-then-senolytic pairing, so a "
+            "block of up to five months without it is charged there too, and that row is already the "
+            "weakest of the three outside the skull. The allocation therefore trades a CNS row "
+            "against a body row, which is a different trade from the one it looks like."),
+        "the_ordering_within_the_feasible_region": (
+            "Indifferent in logs and not indifferent in risk. Logs add, so which block runs first does "
+            "not change the total; what changes is WHEN the tissue is left untreated. Running the "
+            "drive-then-kill block FIRST puts the pause immediately after the radiation course, when "
+            "the field has just removed its logs and the residual is at its smallest, so the regrowth "
+            "charge is paid on the smallest burden. Running it last pays the same charge on a "
+            "compartment that has had five months to repopulate if anything was missed. First, "
+            "therefore, on the same argument that puts a once-paid procedure before a per-session one."),
+    }
+
+
+def the_driving_agent_derived() -> dict:
+    """The driving agent had been named as missing. Derived instead, from the lineage's own receptor
+    and a class fold-increase, swept, and joined to the allocation threshold."""
+    lo_fold, hi_fold = CYCLE_DRIVING_FOLD
+    lo_parent, hi_parent = S_PHASE_FRACTION
+    driven_range = (min(CYCLE_DRIVING_CEILING, lo_parent * lo_fold),
+                    min(CYCLE_DRIVING_CEILING, hi_parent * hi_fold))
+    rng = random.Random(23)
+    hits = 0
+    allocation_exists = 0
+    central_threshold = the_two_pairings_scheduled()["the_threshold_that_decides_it"][
+        "cycling_fraction_needed"]
+    for _ in range(DRAWS):
+        alpha = rng.uniform(*rd.graft.ALPHA_PER_GY)
+        driven = min(CYCLE_DRIVING_CEILING,
+                     rng.uniform(lo_parent, hi_parent) * rng.uniform(lo_fold, hi_fold))
+        if driven >= central_threshold:
+            hits += 1
+        # the threshold moves with the radiosensitivity, because the field's logs set both how much
+        # the fluid row is short by and how many days of tablets the tissue row can spare
+        threshold = the_two_pairings_scheduled(alpha)["the_threshold_that_decides_it"][
+            "cycling_fraction_needed"]
+        if threshold is not None and driven >= threshold:
+            allocation_exists += 1
+    # the like-for-like comparison: the same rows, the same window, WITHOUT the driving block
+    without = 0
+    rng2 = random.Random(29)
+    for _ in range(DRAWS):
+        alpha = rng2.uniform(*rd.graft.ALPHA_PER_GY)
+        solved = the_two_pairings_scheduled(alpha)
+        if solved["the_fluid_row_as_the_programme_stands"]["short_by"] <= 0:
+            without += 1
+    return {
+        "mechanism": CYCLE_DRIVING_MECHANISM,
+        "share_of_the_same_space_that_closes_WITHOUT_the_driving_block": round(without / DRAWS, 3),
+        "fold_increase_prior": CYCLE_DRIVING_FOLD,
+        "parent_fraction": S_PHASE_FRACTION,
+        "driven_fraction_range": (round(driven_range[0], 3), round(driven_range[1], 3)),
+        "share_of_the_prior_above_the_allocation_threshold": round(hits / DRAWS, 3),
+        "share_of_the_joint_space_where_an_allocation_exists": round(allocation_exists / DRAWS, 3),
+        "the_answer": (
+            f"DERIVED AND ON THE FORWARD TRACK, NOT NAMED AS MISSING. Driving the lineage's own "
+            f"receptor takes the cycling fraction to {driven_range[0]:.0%}-{driven_range[1]:.0%} "
+            f"across the joint prior, and an allocation of the window exists above about 26%. The "
+            f"prior sits above that threshold in {hits / DRAWS:.0%} of its own space. So the answer "
+            f"is not that the two pairings are incompatible, and not that they are compatible: it is "
+            f"that they are compatible IN THE MAJORITY OF THE DRIVING PRIOR AND NOT AT ITS BOTTOM, "
+            f"and the quantity that decides it is how far a receptor agonist moves the cycling "
+            f"fraction in this lineage, which nothing measures in this tumour in any language "
+            f"searched."),
+        "its_own_harm": (
+            "Proliferation of normal cells of the same lineage, charged to the monocyte compartment. "
+            "It is the agent's MECHANISM rather than an off-target effect and cannot be engineered "
+            "away at that target. There is a second charge that is specific to this use and larger: "
+            "during the driving block the tablets are stopped, so the agent is recruiting TUMOUR "
+            "cells into cycle in every compartment while the only killer present acts in one of them. "
+            "That charge is already in the allocation arithmetic as the tissue row's regrowth, and it "
+            "is the reason the feasible block has an upper bound at all."),
+        "track": "FORWARD. No canine figure in this tumour; the fold increase is a class transfer and "
+                 "is swept, and nothing here enters the in-hand count.",
+    }
+
+
+def _the_puncture_at_both_readings() -> dict:
+    """Whether a cisternal puncture needs a general anaesthetic or a sedation is an open search, so
+    the row is scored BOTH WAYS rather than left pending a report. What moves is the route choice and
+    nothing else: no closure in the line turns on it."""
+    from . import the_late_cost_priced as lcp
+
+    base = lcp._death_with(16)
+    out = {}
+    for label, episodes_per_dose in (("under general anaesthesia, as charged", 1.0),
+                                     ("under sedation, the reading not yet found", 0.0)):
+        arm = {}
+        for doses in INTRATHECAL_DOSES_IN_THE_WINDOW:
+            extra = int(round(doses * episodes_per_dose))
+            arm[f"{doses} doses"] = round(lcp._death_with(16 + extra), 4)
+        out[label] = arm
+    device = 1.0 - (1.0 - lcp._death_with(17)) * (1.0 - DEVICE_HARM_OVER_THE_COURSE)
+    return {
+        "the_puncture_arm": out,
+        "the_device_arm": round(device, 4),
+        "which_rows_the_answer_moves": (
+            "NONE. Under sedation the punctures cost nothing beyond the programme's own 0.274 and "
+            f"become cheaper than the device's {device:.4f}; under anaesthesia they cost 0.343 to "
+            f"0.403 and the device wins. Either way the intrathecal route is AVAILABLE and every "
+            f"closure verdict is unchanged, because the route's kill does not depend on how the dog "
+            f"is held still. The question decides a procedure, not a row, and that is why it is "
+            f"recorded as an open search rather than as a condition on anything."),
     }

@@ -125,6 +125,11 @@ DECLARED: dict[str, str] = {
     "the_late_cost_priced.the_fractionation_solved.logs_needed": "the burden after debulking, 6.5 "
         "logs, the entry condition Wes confirmed; the same figure every other brain row is scored "
         "against, repeated here as a default and passed through from the caller",
+    "the_cns_stress_test.the_two_pairings_scheduled.alpha_per_gy": "the CENTRE of the class "
+        "radiosensitivity prior declared in the_marrow_graft_restored.ALPHA_PER_GY, 0.15-0.60/Gy. It "
+        "is a default only so the function can be read at the central estimate; the_driving_agent_"
+        "derived passes a draw from the whole prior on every iteration, so no verdict here rests on "
+        "the default",
     "the_late_cost_priced.the_anchored_schedule_scored.logs_needed": "the same 6.5 logs after "
         "debulking, against which every brain row is scored; the course's own regrowth is ADDED to it "
         "inside the function rather than being folded into this default",

@@ -239,3 +239,61 @@ def test_the_anchored_schedule_is_refused_by_arithmetic_and_the_claim_withdrawn(
     assert 0.0 < r["what_the_anchored_schedule_actually_gains"] < 0.02
     assert r["the_verdict"].startswith("NOT ADOPTED")
     assert "WITHDRAWN" in r["and_the_earlier_claim_is_withdrawn"]
+
+
+def test_the_two_pairings_are_scheduled_rather_than_declared_incompatible():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    r = cst.the_two_pairings_scheduled()
+    # space is refused for a property of the molecule, not for a scheduling preference
+    assert "tubulin binder" in r["separation_in_space_is_not_available"]
+    rows = r["rows"]
+    # at the undriven fraction the route is WEAKER per day than what it displaces
+    low = rows["10% of cells in S phase"]
+    assert low["intrathecal_logs_per_day"] < low["what_it_displaces_per_day"]
+    assert not low["any_allocation_closes_both"]
+    # the feasible region is bounded from BOTH sides, which is what makes it an allocation
+    high = rows["70% of cells in S phase"]
+    assert high["any_allocation_closes_both"]
+    assert high["the_feasible_block_in_days"][0] < high["the_feasible_block_in_days"][1]
+    # and the answer is one threshold, not a verdict
+    assert 0.1 < r["the_threshold_that_decides_it"]["cycling_fraction_needed"] < 0.5
+    # the pause is charged where it also falls, outside the two CNS rows
+    assert "soft organs" in r["what_else_the_pause_costs_and_it_is_not_in_the_two_cns_rows"]
+
+
+def test_the_driving_agent_is_derived_and_raises_the_weakest_row():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    r = cst.the_driving_agent_derived()
+    # derived from the lineage's own receptor, and the evidence that licenses it is the INHIBITION
+    assert "inhibition of the same receptor" in r["mechanism"]
+    assert r["driven_fraction_range"][1] <= cst.CYCLE_DRIVING_CEILING
+    # the gain is real and like-for-like: same rows, same window, with and without the block
+    assert (r["share_of_the_joint_space_where_an_allocation_exists"]
+            > r["share_of_the_same_space_that_closes_WITHOUT_the_driving_block"])
+    # its harm is its mechanism and the larger charge is the one specific to this use
+    assert "cannot be engineered" in r["its_own_harm"]
+    assert r["track"].startswith("FORWARD")
+
+
+def test_the_anaesthesia_question_is_scored_both_ways_and_gates_nothing():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    both = cst.the_device_or_the_punctures()["both_readings_of_the_anaesthesia_question"]
+    sedation = both["the_puncture_arm"]["under sedation, the reading not yet found"]
+    anaesthesia = both["the_puncture_arm"]["under general anaesthesia, as charged"]
+    # the reading flips which route is cheaper and nothing else
+    assert sedation["40 doses"] < both["the_device_arm"] < anaesthesia["40 doses"]
+    assert both["which_rows_the_answer_moves"].startswith("NONE")
+
+
+def test_a_schedule_scored_at_the_ceiling_is_not_reported_as_a_protocol():
+    from canine_dsp.core import the_late_cost_priced as lcp
+
+    r = lcp.a_schedule_at_the_ceiling_is_not_a_protocol()
+    # the point on the constraint is not a protocol, and the gap is most of the gain
+    assert r["fractions_the_ceiling_allows"] > r["fractions_the_series_delivers"]
+    assert r["net_survival_at_the_ceiling"] > r["net_survival_as_delivered"]
+    assert r["share_of_the_reported_gain_that_was_the_ceiling_artefact"] > 0.5
+    assert "SCORE THE PROTOCOL SOMEBODY DELIVERS" in r["the_rule"]

@@ -7698,3 +7698,78 @@ is swept over the same 0–0.30/day grid as every other cell product and credite
 has no figure anywhere is the adhesion property that decides whether it is present in the compartment
 at all, and that half is named as missing rather than swept, because sweeping a property that may be
 absent would price a construct that does not stay.
+
+## 2027-01-01 — THE TWO PAIRINGS SCHEDULED RATHER THAN DECLARED INCOMPATIBLE
+
+The conflict was recorded last hour and is now solved. The arrest-then-senolytic pairing empties S
+phase; the drive-then-kill pairing needs it full. That leaves separation in space and separation in
+time, and both were scored.
+
+**Space is not available, for a property of the molecule rather than a scheduling preference.** The
+arresting agent *is* the daily tablet, a tubulin binder, and its level in the fluid is measured rather
+than assumed. While the tablets run the arrest is present in the fluid compartment too. An arrest
+delivered by a drug that reaches the compartment cannot be kept out of it.
+
+**Time is an allocation of the shared 278-day window, and it has a feasible region bounded from both
+sides.** Per day: the arrest pairing at 150 mg/kg removes 0.0137 logs in *both* compartments; the
+intrathecal route removes 0.0065–0.143 logs in the fluid alone depending on the cycling fraction; and
+every day the tablets are stopped the tissue both loses their kill and regrows at 0.0239 logs/day. The
+fluid row with visible deposits is **short by 0.79 logs** on the field and tablets alone.
+
+| cycling fraction | intrathecal logs/day | displaces | days the fluid needs | days the tissue allows | closes both |
+|---|---|---|---|---|---|
+| 10% | 0.0065 | 0.0137 | — | 167 | **no — the route is weaker per day than what it displaces** |
+| 25% | 0.0178 | 0.0137 | 188 | 167 | no |
+| 40% | 0.0317 | 0.0137 | 44 | 167 | **yes, 44–167 days** |
+| 50% | 0.0430 | 0.0137 | 27 | 167 | yes, 27–167 |
+| 70% | 0.0747 | 0.0137 | 13 | 167 | yes, 13–167 |
+| 90% | 0.1429 | 0.0137 | 6 | 167 | yes, 6–167 |
+
+**An allocation exists if and only if the driving agent takes the cycling fraction above about 26%.**
+Below that, either the route removes less per day than the tablets it displaces or it needs a longer
+block than the tissue row survives. The threshold moves hard with radiosensitivity: **94% at the
+bottom of the class prior, 48% at 0.25/Gy, 26% at the centre, 11% at 0.60/Gy.**
+
+**Ordering inside the region is indifferent in logs and not in risk.** Logs add, so which block runs
+first does not change the total; what changes is when the tissue is left untreated. Running
+drive-then-kill **first** puts the pause immediately after the radiation course, when the residual is
+at its smallest, so the regrowth charge is paid on the smallest burden — the same argument that puts a
+once-paid procedure before a per-session one.
+
+**And the pause is charged where it also falls.** The soft organs' forward closure is the same
+arrest-then-senolytic pairing, so a block of up to five months without it is charged there too, and
+that row is already the weakest of the three outside the skull. The allocation trades a CNS row
+against a body row, which is a different trade from the one it looks like.
+
+### The driving agent derived rather than named as missing
+
+It is the lineage's own growth factor receptor, and what licenses reading it in this direction is that
+this line **already scored its inhibition** and rejected it on effect size (24 of 61 by RECIST against
+0 of 59 on placebo, PMID 31229240) — which is itself the evidence that the axis drives proliferation in
+these cells. Fold increase in the cycling fraction on agonism is a class transfer, swept 1.5–4.0 on the
+parent 0.10–0.40 and capped at 0.90, giving a driven range of **15% to 90%**. That prior sits above the
+central threshold in **95%** of its own space, and across the joint space with radiosensitivity swept
+too, **an allocation exists in 0.832** against **0.361** for the same rows and the same window without
+the driving block. Its harm is proliferation of normal cells of the same lineage, charged to the
+monocyte compartment, and it is the agent's **mechanism** rather than an off-target effect. The larger
+charge is specific to this use: during the driving block the tablets are stopped, so the agent
+recruits tumour cells into cycle in every compartment while the only killer present acts in one — and
+that charge is already in the allocation arithmetic as the tissue row's regrowth, which is why the
+feasible block has an upper bound at all. **Forward track; no canine figure in this tumour.**
+
+### The anaesthesia question scored both ways, so it gates nothing
+
+Under general anaesthesia the punctures cost 0.3428 at twenty doses and 0.4027 at forty, and the
+device's 0.3082 wins. **Under sedation they cost nothing beyond the programme's own 0.274 and the
+punctures win.** Either way the route is available and **no closure verdict moves**, because the
+route's kill does not depend on how the dog is held still. The question decides a procedure, not a
+row, which is why it is recorded as an open search rather than as a condition on anything.
+
+### The guard for the defect that produced three wrong answers in one place
+
+**Score the protocol somebody delivers, not the point on the constraint.** An optimiser handed a
+ceiling returns the ceiling; a published series stops short of it, runs longer and pays its own
+per-session charges. Here the point on the constraint was 21.3 fractions against a delivered 20, and
+that difference plus the longer course accounted for **0.798 of the gain reported from it**. Same
+shape as crediting a delivery gain for more hours than it lasts: a figure true of the arithmetic and
+of nothing anybody does. Held by a test.
