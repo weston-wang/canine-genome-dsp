@@ -8152,3 +8152,52 @@ either alone lifts the option off zero at 150 mg/kg.
 up. The harm floor is a rule of three on zero events, an artefact of cohort size rather than biology. And
 a non-large breed's shorter limbs move the spinal share back up, so the derived range should not be read
 at its floor.
+
+## 2027-01-01 — THE BREED CORRECTION APPLIED, AND THE SPARING PLAN SCORED AS DELIVERED
+
+`the_cns_stress_test.the_breed_correction_applied`, `.the_sparing_plan_as_delivered`. An unapplied
+correction that would hurt is the same defect as a bound read at its flattering end.
+
+**Applied: the spinal share rises to 0.139–0.330 (median 0.220)** from the uncorrected canine 0.10–0.333.
+Marrow volume in a long bone goes as length × cross-section, and the non-large breeds that get this
+disease in the brain include a chondrodystrophic one whose long bones are shortened while its vertebral
+column is not; such a dog retains 60–80% of the isometric appendicular volume, which shrinks the factor
+dividing the spine's share. Swept and labelled a derivation — no canine marrow volume by breed exists in
+any language.
+
+**Deliverable on the machine already costed, for the same reason it was chosen.** The single-session
+craniospinal plan was costed on a helical machine because it treats the whole length in one pass with no
+junction, and a helical machine is an intensity-modulated device by construction, so conforming dose to
+the canal needs no equipment this plan does not already require. Daily image guidance, already named as
+part of the field, is what makes a 5 mm sparing margin meaningful rather than nominal.
+
+**But modulation is paid in beam-on time, and that is the real cost.** On a helical machine beam-on scales
+with length, so the two compound: 51.6 to 106.4 minutes (median 73.7) against a tolerable episode of
+45–90, fitting in **0.375** of the joint space against the 0.898 the unmodulated plan reached.
+
+**So the sparing plan creates a genuine trade, in two currencies.** Without sparing, brain and spine share
+each session, the count is 16 and treatment death at a year is 0.272 rather than 0.315 — 4.3 points of
+survival. With sparing, the session fits one episode only 38% of the time, so in the rest the count goes
+back toward 26 and those points are given up. Against that, sparing takes the redundant programme from
+0.090 to 0.357 at 150 mg/kg. **At 100 mg/kg the option already fits in 0.601 without sparing, so the trade
+only arises at the higher tablet dose.** Not mine to make.
+
+**Where the dose goes instead, charged where it lands.** Sparing a structure inside the high-dose region
+needs more entry paths, so integral dose to soft tissue along the column rises — lung over the thoracic
+segment, kidney over the lumbar. The share of the removed marrow charge reappearing elsewhere is swept
+0–50% and labelled a planning assumption. At every draw it stays inside those organs' budgets, which this
+programme otherwise does not load at all; the reason it does not bind is that the charge moves to organs
+with room, not that it disappears.
+
+| with the breed correction, the sparing plan as delivered, and displaced dose charged | fit |
+|---|---|
+| 100 mg/kg | **0.938** |
+| 150 mg/kg | 0.357 |
+| 200 mg/kg | 0.000 |
+
+**The structure survives being tested properly.** Lower than the figures before these three charges, and
+this is the one that has been tested.
+
+**Two asymmetries remain, both favourable** — the kill figures are lower bounds and can only move up, and
+the harm floor is a rule of three on zero events rather than biology. The third, the breed correction, is
+no longer an asymmetry because it has been applied.

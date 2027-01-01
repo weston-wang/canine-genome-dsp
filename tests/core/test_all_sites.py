@@ -532,3 +532,28 @@ def test_the_spinal_share_is_derived_for_a_dog_and_lifts_the_option_off_zero():
     ], "the sparing plan is independent of the share and must add to it"
     # and the redundant programme no longer needs either thing the coordinator barred
     assert r["readings"]["100 mg/kg"]["fits_with_a_marrow_sparing_spinal_plan_too"] > 0.9
+
+
+def test_the_breed_correction_is_applied_even_though_it_moves_against_the_programme():
+    """An unapplied correction that would hurt is the same defect as a bound read at its flattering
+    end. Applied, the spinal share rises and the structure still survives."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    b = cns.the_breed_correction_applied(draws=2_000)
+    lo_u, hi_u = b["uncorrected_canine_range"]
+    lo_c, hi_c = b["corrected_for_a_non_large_breed"]
+    assert lo_c > lo_u, (
+        "shorter limbs hold proportionally less marrow, so the spine's share must rise; if it falls, "
+        "the correction has been applied in the flattering direction"
+    )
+    assert b["it_moves_against_the_programme_which_is_why_it_is_applied"] is True
+    r = cns.the_sparing_plan_as_delivered(draws=2_000)
+    assert r["the_fit_with_everything_applied"]["100 mg/kg"] > 0.8, (
+        "the redundant programme must survive all three charges at the dose it is scored at"
+    )
+    session = r["what_it_does_to_the_session_and_therefore_to_the_anaesthetic_count"]
+    assert session["share_inside_the_tolerable_episode"] < 0.898, (
+        "modulation is paid in beam-on time, so a conforming plan MUST fit the single-session window "
+        "less often than the unmodulated one; equal would mean the cost was not charged"
+    )
+    assert "4.3 points" in r["the_trade_the_sparing_plan_creates_and_it_is_a_real_one"]

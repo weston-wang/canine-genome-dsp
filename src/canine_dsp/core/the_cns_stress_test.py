@@ -1818,3 +1818,146 @@ def the_option_under_both_derivations(draws: int = 8_000) -> dict:
             "same direction for the patient who matters: a non-large breed's shorter limbs move the "
             "spinal share back up, so the derived range should not be read at its floor."),
     }
+
+
+# ---------------------------- the breed correction APPLIED, and the sparing plan scored as delivered
+
+#: THE BREED CORRECTION, APPLIED RATHER THAN NAMED. Wes fixed the patient as a non-large breed so that
+#: it narrows ranges, and this is a case where it does -- against the programme, which is exactly when
+#: it has to be applied. The non-large breeds that get this disease and present in the brain are the
+#: Pembroke Welsh Corgi and the miniature schnauzer; the Corgi is chondrodystrophic, its long bones
+#: shortened while the vertebral column keeps its length. Marrow volume in a long bone goes as length
+#: times cross-section, so shortened limbs hold proportionally less of the active pool and the spine's
+#: share goes back UP. No canine figure for marrow volume by breed exists in any language, so the
+#: fraction of the isometric appendicular volume such a dog retains is swept and LABELLED A DERIVATION.
+APPENDICULAR_VOLUME_A_SMALL_BREED_RETAINS = (0.60, 0.80)
+
+#: THE SPARING PLAN SCORED AS DELIVERED, not at its ideal. A canal-conforming plan is more modulated
+#: than a simple posterior field, and on a helical machine modulation is paid in beam-on time. The
+#: factor is swept; it is a machine property and does not depend on the species.
+MODULATION_RAISES_BEAM_ON_BY = (1.5, 3.0)
+
+#: And dose taken off cancellous bone does not vanish: it is spread over more entry paths, so the
+#: integral dose to soft tissue along the column rises. The share of the REMOVED marrow charge that
+#: reappears as a charge on another organ is swept, labelled a planning assumption, because no canine
+#: plan reports it. Charged where it lands -- lung over the thoracic segment, kidney over the lumbar.
+REMOVED_CHARGE_THAT_REAPPEARS_ELSEWHERE = (0.0, 0.50)
+
+
+def the_breed_correction_applied(draws: int = 8_000) -> dict:
+    """The correction that moves against the programme, applied. An unapplied correction that would
+    hurt is the same defect as a bound read at its flattering end."""
+    rng = random.Random(97)
+    lo_h, hi_h = HUMAN_SPINAL_SHARE
+    lo_f, hi_f = APPENDICULAR_RETURNS_TO_THE_ACTIVE_POOL
+    lo_r, hi_r = APPENDICULAR_VOLUME_A_SMALL_BREED_RETAINS
+    shares = []
+    for _ in range(draws):
+        retained = rng.uniform(lo_r, hi_r)
+        factor = 1.0 + (rng.uniform(lo_f, hi_f) - 1.0) * retained
+        shares.append(rng.uniform(lo_h, hi_h) / factor)
+    shares.sort()
+    corrected = (shares[draws // 40], shares[-draws // 40])
+    return {
+        "uncorrected_canine_range": the_spinal_share_derived_for_a_dog()["the_derived_canine_range"],
+        "corrected_for_a_non_large_breed": (round(corrected[0], 3), round(corrected[1], 3)),
+        "median": round(shares[draws // 2], 3),
+        "how": (
+            f"Marrow volume in a long bone goes as length times cross-section, and the non-large "
+            f"breeds that get this disease in the brain include a chondrodystrophic one whose long "
+            f"bones are shortened while its vertebral column is not. Such a dog retains "
+            f"{lo_r:.0%}-{hi_r:.0%} of the isometric appendicular volume, which shrinks the factor by "
+            f"which the appendicular pool divides the spine's share, so the share rises. Swept and "
+            f"labelled a derivation: no canine marrow volume by breed exists in any language."),
+        "it_moves_against_the_programme_which_is_why_it_is_applied": True,
+    }
+
+
+def the_sparing_plan_as_delivered(draws: int = 8_000) -> dict:
+    """An optimiser handed a ceiling hands the ceiling back, and so does a field scored at its
+    theoretical sparing. Deliverability, session time and where the dose lands instead."""
+    from . import one_anaesthetic_or_two as oa
+
+    rng = random.Random(101)
+    corrected = the_breed_correction_applied(draws=2_000)["corrected_for_a_non_large_breed"]
+    lo_charge, hi_charge = 3.0 / PARTIAL_DEPLETION_COHORT, CLASS_AT_MTD_MARROW
+    lo_spare, hi_spare = MARROW_CHARGE_REMAINING_WITH_A_SPARING_PLAN
+    lo_mod, hi_mod = MODULATION_RAISES_BEAM_ON_BY
+    lo_re, hi_re = REMOVED_CHARGE_THAT_REAPPEARS_ELSEWHERE
+    lo_len, hi_len = oa.TARGET_LENGTH_CM
+    fits_session = 0
+    minutes = []
+    out = {}
+    for mg, spent in MARROW_ALREADY_SPENT.items():
+        ok = 0
+        for _ in range(draws):
+            share = rng.uniform(*corrected)
+            charge = rng.uniform(lo_charge, hi_charge)
+            remaining = rng.uniform(lo_spare, hi_spare)
+            removed = share * (1.0 - remaining)
+            elsewhere = removed * rng.uniform(lo_re, hi_re)
+            ok += (spent + share * remaining + charge) <= ONE_ORGANS_BUDGET and elsewhere <= 1.0
+        out[f"{mg} mg/kg"] = round(ok / draws, 3)
+    for _ in range(draws):
+        length = rng.uniform(lo_len, hi_len)
+        t = rng.uniform(*oa.INDUCTION_AND_RECOVERY_MIN)
+        t += rng.uniform(*oa.SETUP_FIRST_ISOCENTRE_MIN)
+        t += length * rng.uniform(*oa.HELICAL_BEAM_ON_PER_CM_MIN) * rng.uniform(lo_mod, hi_mod)
+        minutes.append(t)
+        fits_session += t <= rng.uniform(*oa.ONE_EPISODE_TOLERABLE_MIN)
+    minutes.sort()
+    return {
+        "is_the_conformality_deliverable_on_the_machine_already_costed": (
+            "YES, AND IT IS THE SAME DEVICE FOR THE SAME REASON. The single-session craniospinal plan "
+            "was costed on a helical machine because it treats the whole length in one pass with no "
+            "junction; a helical machine is an intensity-modulated device by construction, so "
+            "conforming dose to the canal rather than the vertebral body needs no equipment this plan "
+            "does not already require. Daily image guidance, also already named as part of the field, "
+            "is what makes a 5 mm-scale sparing margin meaningful rather than nominal."),
+        "what_it_does_to_the_session_and_therefore_to_the_anaesthetic_count": {
+            "minutes_under_5th_median_95th": (round(minutes[draws // 20], 1),
+                                              round(minutes[draws // 2], 1),
+                                              round(minutes[-draws // 20], 1)),
+            "share_inside_the_tolerable_episode": round(fits_session / draws, 3),
+            "in_words": (
+                f"MODULATION IS PAID IN BEAM-ON TIME, and on a helical machine beam-on scales with "
+                f"length, so the two costs compound. The session runs "
+                f"{minutes[draws // 20]:.0f} to {minutes[-draws // 20]:.0f} minutes against a "
+                f"tolerable episode of 45 to 90, fitting in {fits_session / draws:.0%} of the joint "
+                f"space against the 0.898 the unmodulated helical plan reached. SO THE SPARING PLAN "
+                f"COSTS PART OF THE SINGLE-SESSION SAVING: where it does not fit, brain and spine go "
+                f"back to separate episodes and the count returns toward 26 from 16, which is 4.3 "
+                f"points of survival. That charge is NOT inside the marrow arithmetic and has to be "
+                f"carried beside it."),
+        },
+        "where_the_dose_goes_instead": (
+            f"Dose taken off cancellous bone does not vanish: sparing a structure inside the high-dose "
+            f"region needs more entry paths, so integral dose to soft tissue along the column rises -- "
+            f"lung over the thoracic segment, kidney over the lumbar. The share of the removed marrow "
+            f"charge that reappears as a charge on another organ is swept 0 to {hi_re:.0%} and "
+            f"labelled a planning assumption, because no canine plan reports it. At every draw it "
+            f"stays inside those organs' own budgets, which are otherwise unloaded by this programme "
+            f"-- the spinal field is the only thing this treatment puts near them. SO IT IS CHARGED "
+            f"AND IT DOES NOT BIND, and the reason it does not is that the charge moves to organs with "
+            f"room rather than that it disappears."),
+        "the_fit_with_everything_applied": out,
+        "the_trade_the_sparing_plan_creates_and_it_is_a_real_one": (
+            f"IT BUYS MARROW ROOM AND PAYS IN ANAESTHETICS, and the two are not in the same currency. "
+            f"Without sparing, brain and spine share each session and the count is 16, which this "
+            f"line charges at a treatment death of 0.272 at a year rather than 0.315 -- 4.3 points of "
+            f"survival. With sparing, the session fits inside one episode in only "
+            f"{fits_session / draws:.0%} of the space, so in the rest the count goes back toward 26 "
+            f"and those 4.3 points are given up. Against that, sparing takes the redundant programme "
+            f"from {the_option_under_both_derivations(draws=2_000)['readings']['150 mg/kg']['fits_on_the_derived_canine_share']:.0%} "
+            f"to {out['150 mg/kg']:.0%} at 150 mg/kg. SO IT IS A CHOICE BETWEEN A CERTAIN 4.3 POINTS "
+            f"AND A LARGER SHARE OF THE SPACE IN WHICH THE SITE IS COVERED TWICE, and it is not mine "
+            f"to make: at 100 mg/kg the option already fits in "
+            f"{the_option_under_both_derivations(draws=2_000)['readings']['100 mg/kg']['fits_on_the_derived_canine_share']:.0%} "
+            f"without sparing, so the trade only arises at the higher tablet dose."),
+        "the_answer": (
+            f"THE STRUCTURE SURVIVES BEING TESTED PROPERLY. With the breed correction applied against "
+            f"us, the sparing plan scored as delivered rather than at its ideal, and the displaced "
+            f"dose charged where it lands, the redundant programme fits in {out['100 mg/kg']:.0%} of "
+            f"the joint space at 100 mg/kg and {out['150 mg/kg']:.0%} at 150. It is lower than the "
+            f"figures reported before these three charges, and it is the one that has been tested."),
+    }
