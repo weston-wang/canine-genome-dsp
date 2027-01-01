@@ -3672,3 +3672,67 @@ that does not load MARROW or CNS_LOCAL -- which is the same requirement the both
 search rather than two.
 
 **In-hand count unchanged: B body and T body close; both brain rows open on depth; the no-donor stratum open.**
+
+## M.103 - the species factor DERIVED, replacing the convention. It moves the verdict AGAINST the route, and the corner is now a number
+
+M.100's `SPECIES_INFLATION = (1.0, 2.0)` log-uniform was a stated convention carrying 87% of the spread, and naming the
+canine experiment that would narrow it is the barred stopping point. So it is derived.
+
+**The mechanism, and the modern schedule is not the one the 1986 canine series tested.** High-dose cyclophosphamide on
+**days +3 and +4 only**: the alloreactive cells are proliferating in that window, the drug kills proliferating cells, and
+stem cells and regulatory T cells survive because they are aldehyde-dehydrogenase-high and detoxify its active
+metabolite. Each part, with its canine status:
+
+1. **The alloreactive expansion happens in the dog, on that timescale.** Not transferred -- **measured, and measured by
+   the very series that is this route's negative.** PMID 3332131: DLA-nonidentical canine marrow with no postgrafting
+   immunosuppression gives acute GvHD in every dog and **death within three weeks**. A lethal alloreactive expansion
+   inside 21 days requires those cells to be dividing in the first week, which is the window the schedule targets. **The
+   negative study supplies the positive premise.**
+2. **Cyclophosphamide kills dividing lymphoid cells in the dog.** Measured and already in this catalogue: canine potency
+   0.0283/day (PMID 20691026), represented as division-gated. Corroborated in beagles -- PMID 23433850
+   (doi 10.1016/j.biopha.2012.11.002) reports cyclophosphamide neutropenia in beagle dogs, so the drug reaches
+   marrow-lethal exposure in this species.
+3. **Progenitors are spared because they are ALDH-high.** Same paper attributes survival to "hematopoietic progenitor
+   cells which expressed high level of aldehyde dehydrogenase", with beagles in the same study. Conserved enzyme; graded
+   TRANSFERRED for canine progenitors rather than MEASURED in them.
+
+**So all three parts have canine support. What is unknown is their OVERLAP** -- the fraction of the alloreactive pool in
+cycle during the active metabolite's window, times the kill on a cycling cell. Call the dog's product relative to man's
+**r**, and anchor man's from randomised evidence: PMID 42097206 (doi 10.1016/j.jtct.2026.05.004), a network meta-analysis
+of randomised trials, gives post-transplant cyclophosphamide against conventional prophylaxis **grade III-IV acute GvHD
+RR 0.36 (0.16-0.81)**, so the schedule removes about 64% of the severe acute burden and the surviving fraction is 0.36.
+
+    S_dog = 1 - 0.64 r        species factor = S_dog / 0.36
+
+**The identity is what makes this a derivation and not a guess: at r = 1 the factor is 1.0, the human result transferring
+exactly; at r = 0 it is 2.78, which is the 1986 observation of no useful prophylaxis.** The convention's floor at 1.0 is
+recovered as the **cap at r = 1**, now for a stated reason -- the dog cannot beat the benchmark the schedule itself sets.
+Prior on r: **Beta(2, 2) on [0, 1]**, wide on purpose, because the 1986 series tested cyclophosphamide as **continuous**
+prophylaxis, which delayed GvHD without preventing it, and so bounds a low r **for that schedule only**.
+
+**RESULT, and it moves the verdict AGAINST the route:**
+
+| | median multiple | share inside 2.16 | share inside 1.67 |
+|---|---|---|---|
+| M.100's convention | 2.164 | **0.501** | 0.143 |
+| **M.103's derivation** | **2.872** | **0.156** | **0.019** |
+
+Derived species factor: median 1.889 (p5 1.241, p95 2.537). Phase-1 SKIN median **1.327**, outside. The overlap is still
+the dominant unknown (89.2% of the log spread), but it is now a **named physical quantity with a measured human
+benchmark** instead of a convention.
+
+**THE CORNER, NAMED WITH THE COMPUTATION, which is the acceptable end point rather than a proposed experiment:**
+
+> **The no-donor stratum closes only if the dog gets at least about 77% of the benefit the two-day schedule gives a human
+> (r >= 0.767 at the median human ratio; 0.608 to 0.900 across its range). Under the Beta(2,2) prior that is 13.8% of the
+> space. On the conservative whole-profile threshold the dog needs r >= 0.950, which is 0.7% of the space, and is
+> outright impossible -- r > 1 -- in 22.2% of draws.**
+
+So the corner is not "an unmeasured factor". It is: **the dog must match the human schedule to within about a quarter of
+its effect.** Nothing in the record says it cannot; the derivation says the route needs near-parity and the prior gives
+near-parity little room.
+
+**VERDICT, no-donor stratum: OPEN, forward track, tier NEAR-FUTURE, with the corner stated as above.** This supersedes
+M.100's "coin flip": the coin flip was the convention's answer and the derivation is harsher. **Nothing here moves the
+in-hand count.** The mortality finding of M.101(b) stands unchanged and still favours the route -- 86.9% of the prior
+below the comparator -- so this stratum is tight on **graft-versus-host organ load**, not on deaths.

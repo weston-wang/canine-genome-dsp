@@ -158,3 +158,112 @@ def the_extra_mortality_is_charged_separately() -> Dict[str, object]:
             "matched row is (M.95). THAT, not the organ load, is where this stratum is tight."
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# M.103: the species factor DERIVED, replacing the stated convention above.
+# ---------------------------------------------------------------------------
+#
+# SPECIES_INFLATION = (1.0, 2.0) log-uniform was a convention, and M.100 showed it carried 87% of
+# the spread. Naming the canine experiment that would narrow it is the barred stopping point. So the
+# factor is derived here from the mechanism, whose three parts each have canine support; only their
+# quantitative OVERLAP does not, and that is where the prior goes.
+#
+# THE MECHANISM, and the modern schedule is not the one the 1986 canine series tested. High-dose
+# cyclophosphamide on days +3 and +4 only, after the graft, works because the alloreactive cells are
+# proliferating in that window, the drug kills proliferating cells, and stem cells and regulatory T
+# cells survive because they are aldehyde-dehydrogenase-high and detoxify its active metabolite.
+#
+# PART 1 -- THE ALLOREACTIVE EXPANSION HAPPENS IN THE DOG, ON THAT TIMESCALE. Not transferred:
+# MEASURED, and measured by the very series that is this route's negative. PMID 3332131 reports that
+# DLA-nonidentical canine marrow with NO postgrafting immunosuppression gives acute GvHD in every dog
+# and death WITHIN THREE WEEKS. A lethal alloreactive expansion inside 21 days requires those cells
+# to be dividing in the first week, which is the window the schedule targets. The negative study
+# supplies the positive premise.
+#
+# PART 2 -- CYCLOPHOSPHAMIDE KILLS DIVIDING LYMPHOID CELLS IN THE DOG. MEASURED, and already in this
+# catalogue: canine potency 0.0283/day (PMID 20691026), represented as division-gated. Corroborated
+# in beagles: PMID 23433850 (doi 10.1016/j.biopha.2012.11.002) reports cyclophosphamide neutropenia
+# in beagle dogs, i.e. the drug does reach marrow-lethal exposure in this species.
+#
+# PART 3 -- THE PROGENITORS ARE SPARED BECAUSE THEY ARE ALDH-HIGH. Same paper, which attributes
+# survival to "hematopoietic progenitor cells which expressed high level of aldehyde dehydrogenase",
+# with beagle dogs in the same study. The enzyme is conserved; graded TRANSFERRED for canine
+# progenitors rather than MEASURED in them.
+#
+# WHAT IS NOT KNOWN IS THE OVERLAP: the fraction of the alloreactive pool in cycle during the active
+# metabolite's window, times the kill on a cycling cell. Call the dog's product relative to man's r.
+#
+# THE HUMAN BENCHMARK for that product. PMID 42097206 (doi 10.1016/j.jtct.2026.05.004), a network
+# meta-analysis of randomised trials: post-transplant cyclophosphamide against conventional
+# prophylaxis gives grade III-IV acute GvHD RR 0.36 (0.16-0.81). So in man the schedule removes about
+# 64% of the severe acute burden, and the surviving fraction is S_human = 0.36.
+#
+#     S_dog = 1 - 0.64 * r        species factor = S_dog / S_human
+#
+# The identity is what makes this a derivation rather than a guess: at r = 1 the factor is 1.0, which
+# is the human result transferring exactly; at r = 0 it is 2.78, which is the 1986 observation of no
+# useful prophylaxis. The convention's floor at 1.0 is recovered as the CAP at r = 1, now for a
+# stated reason -- the dog cannot beat the benchmark the schedule itself sets.
+#
+# PRIOR ON r: Beta(2, 2) on [0, 1]. Symmetric, centred at parity-halved, no mass above parity. The
+# spread is wide on purpose and the reason is in the record: the 1986 series tested cyclophosphamide
+# as CONTINUOUS prophylaxis, which delayed GvHD without preventing it, so it bounds a LOW effective r
+# for that schedule and says nothing about the burst. A drug tested on one schedule does not bound
+# the same drug on another.
+
+HUMAN_PTCY_SEVERE_RR = 0.36            # PMID 42097206, network meta-analysis of randomised trials
+HUMAN_PTCY_SEVERE_RR_CI = (0.16, 0.81)
+R_PRIOR = (2.0, 2.0)                   # Beta shape for the dog-to-man overlap ratio, on [0, 1]
+
+
+def derive_species_factor(*, n: int = 200_000, seed: int = 20270103) -> Dict[str, object]:
+    """The species factor, derived from the mechanism instead of assumed."""
+    rng = np.random.default_rng(seed)
+    r = rng.beta(*R_PRIOR, n)
+    removed = 1.0 - HUMAN_PTCY_SEVERE_RR          # 0.64, what the schedule removes in man
+    s_dog = 1.0 - removed * r
+    factor = s_dog / HUMAN_PTCY_SEVERE_RR
+    return {
+        "factor": {
+            "p5": float(np.percentile(factor, 5)),
+            "median": float(np.median(factor)),
+            "p95": float(np.percentile(factor, 95)),
+        },
+        "at_r_equals_1_the_human_result_transfers": 1.0,
+        "at_r_equals_0_the_1986_observation": float(1.0 / HUMAN_PTCY_SEVERE_RR),
+        "share_factor_at_or_below_2": float(np.mean(factor <= 2.0)),
+    }
+
+
+def closure_with_the_derived_factor(*, n: int = 200_000, seed: int = 20270103) -> Dict[str, object]:
+    """The no-donor stratum, with the species factor derived rather than conventional."""
+    rng = np.random.default_rng(seed)
+    mu, sigma = _lognormal_from_ci(HUMAN_ACUTE_HR, HUMAN_ACUTE_CI)
+    human = rng.lognormal(mu, sigma, n)
+    r = rng.beta(*R_PRIOR, n)
+    factor = (1.0 - (1.0 - HUMAN_PTCY_SEVERE_RR) * r) / HUMAN_PTCY_SEVERE_RR
+    multiple = human * factor
+    skin = MATCHED_SKIN * multiple
+    full = float(np.std(np.log(multiple)))
+    return {
+        "multiple": {
+            "p5": float(np.percentile(multiple, 5)),
+            "median": float(np.median(multiple)),
+            "p95": float(np.percentile(multiple, 95)),
+        },
+        "share_within_reactivity_threshold": float(np.mean(multiple <= THRESHOLD_REACTIVITY_ONLY)),
+        "share_within_whole_profile_threshold": float(np.mean(multiple <= THRESHOLD_WHOLE_PROFILE)),
+        "phase_1_skin_median": float(np.median(skin)),
+        "share_phase_1_skin_inside": float(np.mean(skin <= 1.0)),
+        "dominant_unknown": {
+            "log_spread_full": full,
+            "share_remaining_if_human_ratio_frozen": float(np.std(np.log(factor))) / full,
+            "share_remaining_if_overlap_frozen": float(np.std(np.log(human))) / full,
+        },
+        "versus_the_convention": (
+            "The convention (1.0-2.0 log-uniform) gave a median multiple of 2.164 and a share of "
+            "0.501 inside the threshold. This derivation replaces it; compare the two and say which "
+            "way the derivation moved the verdict."
+        ),
+    }
