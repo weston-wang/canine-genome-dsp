@@ -56,22 +56,35 @@ def score(ip: str, comp: str, doses: dict, kill: float, *, burden: float = 1e8):
     return (uncleared, day)
 
 
+_BUDGET_CACHE: dict = {}
+
+
 def budget_ok(ip: str, comp: str, doses: dict, *, level: float = 0.90, n: int = 4000, seed: int = 20261230):
     """True when every organ total is inside its budget under BOTH the `level` quantile of each agent's own posterior and the
     stored rule-of-three bound (the M.45 element-wise maximum).  Returns (ok, worst_axis, worst_value)."""
     live = {k: v for k, v in doses.items() if v > 1e-9}
     if not live:
         return True, None, 0.0
+    # The selection evaluates the same dose vector many times over (the swap pass alone is agents x candidates x backoffs), and
+    # each evaluation draws `n` toxicity samples at a fixed seed, so the answer is a pure function of its arguments. Without
+    # this cache the swap pass does not finish.
+    ck = (ip, comp, level, n, seed, tuple(sorted(live.items())))
+    if ck in _BUDGET_CACHE:
+        return _BUDGET_CACHE[ck]
     try:
         b = M._build(ip, (), agents=list(live), derived_loads=True, comp=comp)
     except KeyError as exc:                                    # an agent with no harm entry cannot be priced
-        return False, "no harm entry: %s" % exc, float("inf")
+        out = (False, "no harm entry: %s" % exc, float("inf"))
+        _BUDGET_CACHE[ck] = out
+        return out
     rng = np.random.default_rng(seed)
     q = np.maximum(np.quantile(M._tox_draws(rng, n, b, "derived"), level, axis=0)[:, None], 1.0)
     d = np.array([live[nm] for nm in b["names"]]).reshape(-1, 1)
     tot = (b["load"] * q * d).sum(axis=0)
     j = int(np.argmax(tot))
-    return bool(tot[j] <= 1.0), b["axis_order"][j], float(tot[j])
+    out = (bool(tot[j] <= 1.0), b["axis_order"][j], float(tot[j]))
+    _BUDGET_CACHE[ck] = out
+    return out
 
 
 def select_on_clearing(ip: str, comp: str, kill: float, *, candidates=None, level: float = 0.90,
@@ -155,3 +168,52 @@ def the_solver_keeps_an_agent_that_works_by_ending(ip: str = "B", comp: str = SY
     return {"offered": graft, "kept_by_the_clearing_objective": out.get("doses", {}).get(graft, 0.0) > 0.0,
             "clear_day": out.get("clear_day"), "doses": out.get("doses", {}),
             "note": "chance_constrained assigns this agent 0.000 because its value is on the clock, not the margin (M.81)."}
+
+
+def solve_around_a_pinned_agent(ip: str, comp: str, agents, pinned: str, *, dose: float = 1.0, level: float = 0.90,
+                                kill: float = 0.20, n: int = 8000, seed: int = 20261230) -> dict:
+    """Pin one agent's dose and solve the rest of the programme around it, inside the SAME chance constraint.
+
+    This is the repair section M.81 itself named ("pin the agent's dose and solve around it"), and it is what the greedy
+    forward selection above cannot do: greedy moves one agent at a time at one of four doses and never re-reduces an agent it
+    has already placed, so on the B-cell systemic row it spends the marrow budget on rabacfosadine and can then afford the
+    allogeneic graft at no dose at all.  The LP handles continuous doses and the budget exactly; the only thing it cannot do
+    is value an agent that earns its keep on the clock.  Pinning separates the two concerns: the clock agent's dose is a
+    DECISION, and the LP optimises everything else against what is left of each organ's budget.
+    """
+    from . import lymphoma_optimization as OPT
+    rng = np.random.default_rng(seed)
+    b = M._build(ip, (), agents=[pinned], derived_loads=True, comp=comp)
+    q = np.maximum(np.quantile(M._tox_draws(rng, n, b, "derived"), level, axis=0)[:, None], 1.0)
+    reserved = {getattr(ax, "name", ax): float(v) for ax, v in zip(b["axis_order"], (b["load"] * q * dose).sum(axis=0))}
+    rest = [a for a in agents if a != pinned]
+    left = {k: max(0.0, 1.0 - v) for k, v in reserved.items()}
+    lp = OPT.chance_constrained(ip, rest, level=level, site=comp, budget=left)
+    if not lp.get("doses"):
+        return {"pinned": pinned, "status": lp.get("status", "infeasible"), "clears": False}
+    doses = {**lp["doses"], pinned: dose}
+    s = score(ip, comp, doses, kill)
+    return {"pinned": pinned, "pinned_dose": dose, "organ_budget_reserved": {k: round(v, 3) for k, v in reserved.items() if v > 1e-9},
+            "doses": {k: v for k, v in doses.items() if v > 1e-6}, "uncleared_lineages": s[0],
+            "clear_day": s[1] if s[0] == 0 else None, "clears": s[0] == 0,
+            "worst_margin_of_the_rest": lp.get("worst_margin")}
+
+
+def pinning_beats_the_margin_objective(ip: str = "B", comp: str = SYSTEMIC, kill: float = 0.20,
+                                       pinned: str = "allogeneic DLA-identical HCT (graft-versus-lymphoma)") -> dict:
+    """The guard M.81 asked for, in its decidable form: the margin objective gives the clock agent a dose of zero; pinning it
+    and solving around it must keep it AND clear at a kill rate the margin answer does not clear at."""
+    from . import lymphoma_optimization as OPT
+    from . import lymphoma_sustained as S
+    agents = list(S.REPORTED_PROGRAMME[(ip, comp)]) + [pinned]
+    margin = OPT.chance_constrained(ip, agents, site=comp)
+    pin = solve_around_a_pinned_agent(ip, comp, agents, pinned, kill=kill)
+    md = margin.get("doses", {}).get(pinned, 0.0)
+    return {"agent_whose_value_is_on_the_clock": pinned,
+            "dose_under_the_margin_objective": round(md, 4),
+            "dose_under_pinning": pin.get("pinned_dose"),
+            "margin_objective_discards_it": md <= 1e-6,
+            "pinned_programme_clears": pin.get("clears"),
+            "pinned_clear_day": pin.get("clear_day"),
+            "margin_programme_clears": score(ip, comp, margin.get("doses", {}), kill)[0] == 0,
+            "doses_under_pinning": pin.get("doses")}

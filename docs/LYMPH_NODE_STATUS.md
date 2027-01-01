@@ -2923,3 +2923,49 @@ than as passing one.
 **Not yet done, and owed**: the same in-and-out scoring per presentation and per named stratum rather than per row. The nine
 sites in `lymphoma_sites.py` do not all arrive at the same burden, and the eye in particular is treated locally, so the
 induction's value is not uniform across them.
+
+## M.88 - the objective repaired: select on reaching zero, and the repair is pinning, not a better greedy
+
+M.81 found that `chance_constrained` maximises the worst route's MARGIN, so an agent earning its keep on the CLOCK takes a
+dose of zero and vanishes. M.83-M.85 then found four such agents by hand. Re-scoring candidates by hand does not fix the
+objective, so `lymphoma_clearing_objective.py` replaces it. Two designs were tried and the first one failed, which is worth
+recording because the failure is instructive.
+
+**What did not work: greedy forward selection on the clearing day.** Three problems, each needing a fix, and the third fatal.
+(a) The objective has **no gradient out of the empty set** -- no single agent clears, so the clearing day is undefined for
+every one-agent programme. Repaired by making the objective lexicographic: first how many escape lineages are not cleared,
+then the day the last reaches zero. (b) It **stalls on a plateau** -- a third agent often removes no lineage by itself while
+making the fourth decisive. Repaired by taking the best available move even when it does not improve, and remembering the
+best programme seen. (c) **Fatal: it is order-dependent and cannot re-reduce an agent it has already placed.** On the
+B-cell systemic row it spends the marrow budget on rabacfosadine at full dose and can then afford the allogeneic graft at no
+dose at all -- MARROW reads 1.148 even with the graft at a quarter dose. A swap pass did not rescue it. The selector stopped
+at two agents and did not clear. **That is a failure of the search, not of the budget**, and reporting it as "the graft is
+unaffordable" would have been wrong.
+
+**What works, and M.81 had already named it: pin the clock agent's dose and solve the rest around it.** The LP is good at
+exactly what greedy is bad at -- continuous doses and an exact budget -- and bad at exactly one thing, valuing an agent whose
+contribution is in time. Pinning separates the two: the clock agent's dose is a DECISION, its organ load is reserved out of
+each budget, and `chance_constrained` optimises everything else against what is left. `dose_lp` already accepted a reduced
+`budget`, so no new solver was needed.
+
+**The result, at CAR-T kill 0.20/day on the B-cell systemic row:**
+
+| | margin objective | pinned |
+|---|---|---|
+| graft dose | **0.000** | 1.000 |
+| programme clears | **no** | **yes, day 86** |
+| other doses | - | rabacfosadine 0.918, tandem CAR-T 0.657, APAVAC vaccine 1.000, dTERT 0.507 |
+
+The rest of the programme **is re-solved**, not left alone: cyclophosphamide and oral cytarabine go to zero and three agents
+come back at reduced doses. That is the move greedy could not make and the reason the graft is affordable after all. Runs in
+55 seconds.
+
+**Guard**: `test_the_objective_selects_on_reaching_zero_and_keeps_an_agent_that_works_by_ending`, asserting both halves --
+that the margin objective discards the agent and fails to clear, and that pinning keeps it and clears -- plus that at least
+one other agent returns at a reduced dose, so the test fails if the repair degenerates into leaving the programme alone.
+Written to assert why rather than what a number equals. Passes.
+
+**What this does not yet do**, stated rather than implied: pinning requires knowing WHICH agent to pin. Here the candidates
+came from the M.83-M.85 hand re-score. A complete fix would search over which agents to pin, and that search is the thing
+still owed. Until then the honest description is that the objective is repaired for a NAMED clock agent, not that the
+programme is now clearing-optimal.

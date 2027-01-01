@@ -2597,3 +2597,24 @@ def test_the_forward_path_cannot_empty_or_lose_a_candidate_without_a_recorded_re
 
     # The in-hand track is unaffected by any of this: no forward candidate carries a catalogued rate.
     assert P.nothing_here_carries_a_rate()
+
+
+def test_the_objective_selects_on_reaching_zero_and_keeps_an_agent_that_works_by_ending():
+    """Section M.88. The guard M.81 asked for, written to assert WHY rather than what a number equals.
+
+    The margin objective must be shown to discard an agent whose value is on the clock, and the repair -- pinning that
+    agent's dose and solving the rest around what is left of each organ's budget -- must keep it AND clear at a kill rate the
+    margin answer does not clear at. Both halves are asserted, so the test fails if the defect is reintroduced and also if the
+    repair silently stops working."""
+    from canine_dsp import lymphoma_clearing_objective as CO
+
+    r = CO.pinning_beats_the_margin_objective()
+    assert r["margin_objective_discards_it"], r          # the defect itself: dose 0.000 for a clock agent
+    assert r["dose_under_the_margin_objective"] == 0.0, r
+    assert not r["margin_programme_clears"], r           # and the margin answer does not reach zero at this rate
+    assert r["pinned_programme_clears"], r               # the repair does
+    assert r["pinned_clear_day"] is not None and r["pinned_clear_day"] > 0.0, r
+    # The rest of the programme must have been RE-SOLVED around the pinned agent, not merely left alone: at least one other
+    # agent comes back at a reduced dose, which is the thing greedy forward selection cannot do and the LP can.
+    others = {k: v for k, v in r["doses_under_pinning"].items() if k != r["agent_whose_value_is_on_the_clock"]}
+    assert any(0.0 < v < 1.0 for v in others.values()), others
