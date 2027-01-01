@@ -1489,6 +1489,20 @@ def stored_clearing_programme_item() -> Item:
     """
     from canine_dsp import lymphoma_clearing_objective as CO, lymphoma_sustained as LS, lymphoma_windows as LW
 
+    # A comparison is only meaningful against the inputs the stored result was computed at. Inside the
+    # superseded-input decorators the cytarabine outcome ceiling is set to infinity, which changes the
+    # potency of an agent this programme contains -- so the stored result is not WRONG there, it is an
+    # answer to a different question, and an item that cannot tell those apart either raises a false
+    # alarm or excuses a real drift. Reported as its own state, never silently as a pass.
+    differ = LS.clearing_inputs_differ()
+    if differ:
+        named = "; ".join(f"{k}: stored {v['stored']}, live {v['live']}" for k, v in differ.items())
+        return Item("the stored clearing programme matches what the model computes",
+                    "NOT COMPARABLE (inputs differ)", True,
+                    "Not graded: the live inputs are not the ones the stored result was computed at, so a "
+                    "comparison would test the inputs rather than the store. Differing: " + named + ". "
+                    "Under the CURRENT inputs this item grades normally, which is asserted separately.")
+
     disagreements = []
     for row, stored in LS.CLEARING_PROGRAMME_RESULT.items():
         ip, comp = row

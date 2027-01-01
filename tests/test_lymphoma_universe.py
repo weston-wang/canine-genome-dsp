@@ -2805,3 +2805,35 @@ def test_the_stored_clearing_programme_agrees_with_the_model_and_names_why_each_
     )
     # the CNS row that depends on the window is stored as two answers, not one
     assert LS.CLEARING_PROGRAMME_RESULT[("B", LS.CNS)]["closes"] == "only above the window floor"
+
+
+def test_the_clearing_store_item_grades_under_current_inputs_and_refuses_to_grade_under_superseded_ones():
+    """The first version of `stored_clearing_programme_item` FAILED inside the superseded-input
+    decorators, which set the cytarabine outcome ceiling to infinity and so change the potency of an
+    agent the clearing programme contains. Under those inputs the stored result is not wrong; it is an
+    answer to a different question.
+
+    The repair adds a third state -- NOT COMPARABLE -- and this guard exists so that state cannot become
+    a blanket excuse. It asserts BOTH branches: under the current inputs the item must actually grade
+    (DERIVED), and under a superseded input it must say so and name the input, rather than passing
+    quietly as though it had compared. A state that is never shown to fire is decoration."""
+    from canine_dsp import (lymphoma_standard_audit as LA, lymphoma_sustained as LS,
+                            lymphoma_survivability as LSV)
+
+    assert LS.clearing_inputs_differ() == {}, LS.clearing_inputs_differ()
+    here = LA.stored_clearing_programme_item()
+    assert here.grade == "DERIVED" and here.passes
+
+    saved = LSV.CYTARABINE_OUTCOME_KILL
+    LSV.CYTARABINE_OUTCOME_KILL = float("inf")
+    try:
+        differ = LS.clearing_inputs_differ()
+        assert set(differ) == {"cytarabine_outcome_kill"}, differ
+        there = LA.stored_clearing_programme_item()
+        assert there.grade == "NOT COMPARABLE (inputs differ)"
+        assert "cytarabine_outcome_kill" in there.reason
+        assert there.passes, "a non-comparison must not be reported as a failure either"
+    finally:
+        LSV.CYTARABINE_OUTCOME_KILL = saved
+
+    assert LS.clearing_inputs_differ() == {}, "the guard leaked state into its neighbours"

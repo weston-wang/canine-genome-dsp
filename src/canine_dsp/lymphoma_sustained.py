@@ -424,6 +424,35 @@ CLEARING_PROGRAMME_RESULT = {
 }
 
 
+#: THE INPUTS THE STORED RESULT WAS COMPUTED AT, so that a reader can tell a drift from a different question.
+#: This exists because the first version of the audit item FAILED inside the superseded-input decorators, which set the
+#: cytarabine outcome ceiling to infinity: under those inputs the stored result is not wrong, it is an answer to another
+#: question. An item that cannot tell those apart either raises a false alarm or excuses a real drift.
+CLEARING_PROGRAMME_INPUTS = {
+    "central_kill": 0.35,
+    "central_duty": 0.4,
+    "cytarabine_outcome_kill": 0.063,     # the canine OUTCOME anchor, PMID 19178667 (M.41)
+    "cns_seed_fraction": 0.0012,
+}
+
+
+def clearing_inputs_live() -> dict:
+    """The same four inputs read from wherever the model keeps them now."""
+    from canine_dsp import lymphoma_survivability as SV
+    from canine_dsp.core import lymphoma_grounded as _G
+    return {"central_kill": J.CENTRAL["kill"],
+            "central_duty": J.CENTRAL["duty"],
+            "cytarabine_outcome_kill": SV.CYTARABINE_OUTCOME_KILL,
+            "cns_seed_fraction": _G.CNS_SEED_FRACTION}
+
+
+def clearing_inputs_differ() -> dict:
+    """Which of those inputs are not what the stored result was computed at, and what they are instead."""
+    live = clearing_inputs_live()
+    return {k: {"stored": v, "live": live[k]} for k, v in CLEARING_PROGRAMME_INPUTS.items()
+            if live[k] != v}
+
+
 def clearing_regimen(ip: str, comp: str = SYSTEMIC) -> list:
     """The stored CLEARING programme as Agent objects at their stored doses. The counterpart of `reported_regimen`."""
     from dataclasses import replace
