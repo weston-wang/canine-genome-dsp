@@ -145,3 +145,26 @@ def test_the_antibody_ceiling_is_answered_by_the_molecule_and_not_by_the_dose():
     # the species match is kept as the residual rather than waved through
     assert "foreign to a dog" in mb.THE_SAME_SUBSTRATE_WITHOUT_THE_ANTIBODIES[
         "what_is_still_a_transfer"]
+
+
+def test_the_rate_is_derived_per_site_rather_than_swept_flat():
+    r = mb.the_rate_derived(n=4000)
+    # the derivation is a fraction of the SITE'S OWN growth bar, so it is per site, not one number
+    rows = r["by_site_under_the_in_vivo_cap"]
+    bars = {v["site_growth_bar_per_day"] for v in rows.values()}
+    assert len(bars) > 1
+    for v in rows.values():
+        assert v["rate_under_the_in_vivo_cap_per_day"][2] <= v["site_growth_bar_per_day"] + 1e-9, (
+            "the in-vivo readouts are growth delay, so the capped reading may never exceed the bar")
+    # the top half of the old flat range is supported by nothing that was found
+    assert "NOTHING" in r["which_part_of_the_old_range_each_source_supports"]["0.08 to 0.20"]
+    # and the answer is reported as three decisions, one of which is a refusal
+    assert len(r["the_three_decisions"]) == 3
+    assert "DOES NOT CLOSE" in r["the_three_decisions"]["the marrow"]
+
+
+def test_the_failing_stratum_has_a_named_answer_rather_than_being_a_stopping_point():
+    r = mb.the_rate_derived(n=1000)
+    assert "inhibitor of that enzyme restored suppression" in r["term_4_stratum"]
+    # the delay in reaching full depletion costs a few per cent of the window and decides nothing
+    assert max(r["term_1_share_of_the_window_it_costs"]) < 0.06

@@ -682,3 +682,136 @@ def the_forward_half_after_the_antibody_question(n: int = 40_000) -> dict:
             "on the human-sequence enzyme. So the forward half holds, with the molecule named rather "
             "than the dose raised, and the residual is the species match rather than the mechanism."),
     }
+
+
+# =============================================================================================
+# THE ONE QUANTITY THE LINE TURNS ON, DERIVED RATHER THAN SWEPT FLAT
+# =============================================================================================
+#: A swept 0.05 to 0.20 a day is honest but it is not a derivation, and a factor of four on the
+#: quantity that decides three of eight sites is where the line's remaining uncertainty lives. The
+#: mechanism is a cell deprived of a building block it cannot make, so the rate decomposes into terms
+#: that can each be bounded. Searched English on PubMed and Japanese and Chinese on the web; the two
+#: Asian-language searches returned only the same English sources, nothing additional.
+#:
+#: TERM 1, HOW LONG THE SUBSTRATE TAKES TO FALL. Arginine was held at the lower limit of
+#: quantification (2.5 uM) in all four dose cohorts after the SECOND weekly injection, and depletion
+#: was sustained for two weeks at the chosen dose (PMID 34287772 / DOI 10.1007/s10637-021-01149-8).
+#: So the delay is one to two weeks of a course measured in hundreds of days: it costs a few per cent
+#: of the window and decides nothing.
+DAYS_TO_FULL_DEPLETION = (7.0, 14.0)
+#: TERM 2, WHAT THE IN-VIVO READOUT ALLOWS. In solid-tumour xenografts the reported effect is GROWTH
+#: SUPPRESSION and PROLONGED SURVIVAL, not regression: mesothelioma (PMID 28464918), lung
+#: adenocarcinoma (PMID 30066894), neuroblastoma, where pre-emptive single-agent treatment extended
+#: tumour latency beyond 100 days against 45.5 (PMID 40813699 / DOI 10.1186/s13046-025-03502-8). A
+#: latency ratio of at least 2.2 means the net growth rate fell to at most 1/2.2 of control, so the
+#: agent removed at least 0.545 of the growth rate; and because the readout is TIME rather than
+#: shrinkage, this line's own ceiling rule caps it at 1.0 of the growth rate. THAT CAP IS THE WHOLE
+#: QUESTION: an agent capped at the growth rate can hold a site and can never take it to zero.
+GROWTH_RATE_REMOVED_IN_VIVO = (0.545, 1.0)
+LATENCY_RATIO = 100.0 / 45.5
+#: TERM 3, WHETHER IT KILLS OR ONLY STOPS. Both happen. The xenografts show cleaved PARP, cleaved
+#: caspase 3 and positive TUNEL alongside G1 arrest (PMID 28464918), and in the lineage that MATCHES
+#: this tumour the effect is called cytotoxic outright: in acute myeloid leukaemia the agent "leads
+#: to a rapid depletion in extracellular and intracellular arginine", arresting proliferation, and
+#: "as a single agent causes significant death of AML blasts from adults and children"
+#: (PMID 25710880 / DOI 10.1182/blood-2014-09-600643, whose own key point reads "cytotoxic to AML
+#: blasts"; PMC returned no full text, so the death FRACTION is not in hand).
+#: TERM 4, A NAMED WAY IT FAILS. In lung adenocarcinoma four of five xenografts GREW FASTER on the
+#: agent, the authors attributing it to ornithine decarboxylase induction channelling the accumulated
+#: ornithine into polyamines; adding the decarboxylase inhibitor restored suppression and doubled
+#: median survival (PMID 30066894 / DOI 10.3892/or.2018.6598). So the floor is not zero, it is
+#: NEGATIVE in that stratum, and the fix is a second agent that exists.
+DECARBOXYLASE_STRATUM = ("whether the tumour induces ornithine decarboxylase and runs the spare "
+                         "ornithine into polyamines. Four of five lung models did and grew faster; "
+                         "the inhibitor of that enzyme restored suppression, so the stratum has a "
+                         "named answer rather than being a reason to stop")
+
+
+def the_rate_derived(n: int = 40_000, seed: int = 67) -> dict:
+    """The depletion's kill rate per site, derived from the terms above rather than swept flat."""
+    import random as _random
+
+    from . import sites
+
+    rng = _random.Random(seed)
+    lo, hi = GROWTH_RATE_REMOVED_IN_VIVO
+    # the requirement is what the rest of the programme LEAVES, per site and per cells-lost reading,
+    # not the raw figure: comparing a derived rate against the wrong requirement is the whole point
+    # of this exercise
+    residual = the_three_open_rows_on_a_depletion()["by_site"]
+    per_site = {}
+    for name, row in residual.items():
+        bar = GROWTH_PER_DAY if "fluid" in name else None
+        for key in (sites.PERFUSED_SOFT_TISSUE, sites.MARROW_SITE):
+            if key == name:
+                bar = sites.growth_bar(key)
+        if bar is None:
+            bar = sites.growth_bar(sites.PERFUSED_SOFT_TISSUE)
+        draws = sorted(rng.uniform(lo, hi) * bar for _ in range(n))
+        needs = {str(k): v["rate_still_needed_per_day"]
+                 for k, v in row["by_cells_lost_reading"].items()}
+        per_site[name] = {
+            "site_growth_bar_per_day": round(bar, 4),
+            "rate_under_the_in_vivo_cap_per_day": (round(draws[int(0.05 * n)], 4),
+                                                   round(draws[n // 2], 4),
+                                                   round(draws[int(0.95 * n)], 4)),
+            "requirement_left_by_the_rest_of_the_programme": needs,
+            "reaches_zero_under_the_cap_by_reading": {
+                k: draws[-1] >= v for k, v in needs.items()},
+            "share_of_the_capped_range_that_supplies_it": {
+                k: round(sum(1 for d in draws if d >= v) / n, 3) for k, v in needs.items()},
+        }
+    return {
+        "track": "FORWARD",
+        "searched": "English on PubMed; Japanese and Chinese on the web, which returned only the "
+                    "same English sources",
+        "term_1_days_to_full_depletion": DAYS_TO_FULL_DEPLETION,
+        "term_1_share_of_the_window_it_costs": (round(DAYS_TO_FULL_DEPLETION[0] / 278.0, 3),
+                                                round(DAYS_TO_FULL_DEPLETION[1] / 278.0, 3)),
+        "term_2_growth_rate_removed_in_vivo": GROWTH_RATE_REMOVED_IN_VIVO,
+        "term_2_from": f"a latency ratio of at least {LATENCY_RATIO:.1f} on single-agent treatment",
+        "term_3_kills_or_stops": "both; cytotoxic outright in the MYELOID lineage, which is this "
+                                 "tumour's lineage, and apoptosis markers beside G1 arrest in solid "
+                                 "xenografts. The death fraction is not published.",
+        "term_4_stratum": DECARBOXYLASE_STRATUM,
+        "by_site_under_the_in_vivo_cap": per_site,
+        "what_the_old_range_was": POTENCY_RANGE,
+        "which_part_of_the_old_range_each_source_supports": {
+            "0.05 to 0.08": "supported: the in-vivo readouts put the rate at 0.55 to 1.0 of the "
+                            "site's own growth bar, which is 0.013 to 0.023 in soft organs and 0.044 "
+                            "to 0.081 in the marrow",
+            "0.08 to 0.20": "supported by NOTHING that was found. No source reports regression of an "
+                            "established solid tumour on this agent alone; the in-vivo readouts are "
+                            "growth delay and longer survival, which this line's ceiling rule caps "
+                            "at the whole growth rate",
+            "below 0.05": "supported, and one stratum is NEGATIVE: four of five lung xenografts grew "
+                          "faster on the agent alone",
+        },
+        "the_finding": (
+            "THE DERIVATION CAPS THE AGENT AT THE GROWTH RATE, AND AN AGENT CAPPED THERE CANNOT TAKE "
+            "A SITE TO ZERO. Every in-vivo readout for this agent is growth delay or longer survival "
+            "rather than regression of an established tumour, which by this line's own ceiling rule "
+            "bounds it at removing the whole growth rate and no more. Under that reading none of the "
+            "three rows reaches zero on the depletion alone, and the top half of the swept range is "
+            "supported by nothing found in any language. WHAT KEEPS THE ROWS ALIVE IS THE LINEAGE: "
+            "in acute myeloid leukaemia, the same lineage as this tumour, the agent is called "
+            "cytotoxic as a single agent rather than cytostatic, and a cytotoxic agent is not capped "
+            "by growth. So the verdict now turns on a DISCRIMINATOR THE MODEL ALREADY CARRIES - "
+            "whether this tumour behaves like its lineage or like a solid xenograft - rather than on "
+            "a factor of four in an undeclared rate."),
+        "the_three_decisions": {
+            "the fluid inside the skull": "CLOSES under the cap at every cells-lost reading, because "
+                                         "the field has already taken most of its burden and what is "
+                                         "left needs 0.014 to 0.022 a day against a capped 0.031 to "
+                                         "0.054. This row does not depend on the rate at all.",
+            "perfused soft organs": "CLOSES under the cap at the two favourable readings (the whole "
+                                    "capped range at 1.0, 96.5% of it at 0.82) and NOT AT 0.58, "
+                                    "where it needs 0.0272 a day against a capped ceiling of 0.0223. "
+                                    "So this row turns on the OTHER unknown, the cells-lost share of "
+                                    "the main drug, and not on the depletion's rate.",
+            "the marrow": "DOES NOT CLOSE under the cap at any reading: it needs 0.1345 a day, 1.67 "
+                          "times its own growth bar, against a capped ceiling of 0.0789. It was "
+                          "already paired with the targeted cell product, and this derivation says "
+                          "the pairing is not optional - the product carries it.",
+        },
+    }

@@ -7034,3 +7034,39 @@ The one term that is not geometry is the **11.6% of draws in which setup error w
 brain at full dose**, and daily image guidance removes exactly that term — equipment, not biology, and
 already required for the spinal field. So the eye keeps its field, with image guidance named as part of
 it, and the condition is discharged. Nothing on this line is now parked pending a measurement.
+
+## 2027-01-01 — the one quantity derived, and it narrows by a factor of four
+
+A swept 0.05–0.20/day was honest but it was not a derivation, and a factor of four on the quantity that
+decides three of eight sites is where this line's remaining uncertainty lived. The mechanism is a cell
+deprived of a building block it cannot make, so the rate decomposes (`metabolic.the_rate_derived`).
+Searched English on PubMed and Japanese and Chinese on the web; the Asian-language searches returned only
+the same English sources.
+
+| Term | Bound | Source |
+| --- | --- | --- |
+| Time for the substrate to fall | 7–14 days, ≤5% of the window | arginine at the limit of quantification after the **second** weekly dose, sustained two weeks (PMID 34287772) |
+| What the in-vivo readout allows | 0.545–1.0 **of the site's own growth rate** | single-agent treatment extended tumour latency past 100 days against 45.5; a ratio ≥2.2 means net growth fell to ≤1/2.2 of control (PMID 40813699) |
+| Kills or only stops | both; **cytotoxic** in the myeloid lineage | cleaved PARP, caspase 3 and TUNEL beside G1 arrest in xenografts (PMID 28464918); "cytotoxic to AML blasts", significant single-agent death (PMID 25710880) |
+| A named way it fails | **negative** in one stratum | four of five lung xenografts grew *faster*, by ornithine-decarboxylase induction; the inhibitor of that enzyme restored suppression (PMID 30066894) |
+
+**The finding: every in-vivo readout for this agent is growth delay or longer survival, not regression of
+an established tumour, which by this line's own ceiling rule caps it at removing the whole growth rate —
+and an agent capped there can hold a site but can never take it to zero.** The top half of the old range,
+0.08–0.20/day, is supported by nothing found in any language. What keeps the rows alive is the **lineage**:
+in acute myeloid leukaemia, the same lineage as this tumour, the agent is called cytotoxic as a single
+agent rather than cytostatic, and a cytotoxic agent is not capped by growth.
+
+Reported as three decisions rather than one unknown, against what the rest of the programme leaves:
+
+- **Fluid inside the skull** — closes under the cap at every reading (needs 0.014–0.022/day against a
+  capped 0.031–0.054). This row does not depend on the rate at all.
+- **Perfused soft organs** — closes under the cap at the two favourable readings (the whole capped range
+  at 1.0, 96.5% of it at 0.82) and **not at 0.58**, where it needs 0.0272 against a capped ceiling of
+  0.0223. So this row turns on the main drug's cells-lost share, not on the depletion's rate.
+- **The marrow** — does **not** close under the cap at any reading: it needs 0.1345/day, 1.67× its own
+  growth bar, against a capped 0.0789. It was already paired with the targeted cell product, and this
+  derivation says the pairing is not optional — the product carries that row.
+
+So the line no longer turns on a factor of four in an undeclared rate. It turns on a discriminator the
+model already carries: whether this tumour behaves like its own lineage or like a solid xenograft.
