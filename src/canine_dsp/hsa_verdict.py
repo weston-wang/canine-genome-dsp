@@ -259,6 +259,30 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
 
 
 #: WHAT WAS REPORTED to the user on 2027-01-01. `disagreements()` compares this with `verdict()`.
+#: ADD, DO NOT EDIT (2027-01-01). Adopted from the histiocyte line, which stayed immune to the
+#: correction-against-itself fault because every correction there was a NEW entry. A superseded
+#: figure keeps its value here with the date and the reason, so no later reader has to guess what a
+#: "before" was, and so a baseline cannot quietly become its own corrected value.
+SUPERSEDED_FIGURES = {
+    "icv_share_needing_under_10_percent_infiltration": {
+        "was": 0.854, "now": 0.962, "on": "2027-01-01",
+        "why": "the old figure charged the one-cell requirement to the 98.6% of deposits the "
+               "radiation had already cleared, so it answered the wrong question. FAVOURABLE, and "
+               "labelled as a correction to a bound rather than progress in the medicine.",
+    },
+    "requirement_saturates_in_deposit_size": {
+        "was": True, "now": False, "on": "2027-01-01",
+        "why": "reported as a saturation within the hour and withdrawn: the identity of the "
+               "centiles was a CLAMP at one cell, not a sweep.",
+    },
+    "marrow_budget_the_solver_uses": {
+        "was": 0.33, "now": 0.1826, "on": "2027-01-01",
+        "why": "harms filed on a mechanism axis charged to the organs they injured. A DEFAULT, "
+               "which is the one kind of figure that cannot be added beside itself -- which is why "
+               "every bare caller of solve() had to be re-read, and three of them were wrong.",
+    },
+}
+
 STORED = {
     "in_hand": {
         "body_sites": {"slow": "OPEN", "band": "NOT RESOLVED", "fast": "CLOSED"},

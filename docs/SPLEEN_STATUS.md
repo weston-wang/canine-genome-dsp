@@ -6946,3 +6946,111 @@ contains that charge -- which `refile_by_injured_organ` itself says ("charging b
 counting"). All three now name the uncorrected budget explicitly where they need it, and the
 single-agent figure is recorded as superseded by the refiling rather than stackable with it.
 **Suite: 1,541 of 1,544 passed; those 3 were the failures and all pass now.**
+
+### The unconnected-repair hole, and why every one-column agent is a mechanism axis (2027-01-01)
+
+Three relayed checks from the histiocyte line, which found this line's unconnected-repair defect
+independently and within the hour, in its own eye charge.
+
+**1. DOES THIS LINE'S GUARD HAVE THE SAME HOLE? A DIFFERENT ONE, AND IT WAS REAL.** The relayed hole
+is that a computed-versus-stored guard checks every name *the report cites* has a caller, so a repair
+nothing cites passes silently. `hsa_horizon_and_guards.guard_census()` enumerates from the **code**
+rather than from the report, so it does not have that hole -- **but it covers only functions that
+raise**, and `refile_by_injured_organ` does not raise. It computed a budget that broke the gate in
+every draw, said so in its own text, and no production path called it. **It was invisible to every
+census this line had.**
+
+*Repair, and why it is a snapshot rather than a threshold.* 167 of this line's 363 public functions
+have no production caller, because most modules **are** audit and report functions; reporting 167
+defects would repeat the mistake `guard_census` already warns against. So `hsa_uncalled_census`
+records the snapshot as **data** and the guard bites on **additions**: a newly uncalled public
+function must be declared, with a reason, before the suite passes. Nobody would have declared
+"computes a correction that breaks the budget in every draw" as deliberately uncalled, which is the
+point.
+
+**2. THE STRUCTURAL CAUSE, AND HERE IT IS THE WHOLE OF IT.** A treatment needs a column for each organ
+it reaches, not one per treatment. Censused per agent: **every agent with exactly one harm column has
+that column on a mechanism axis, and every agent whose columns name real organs has two or three.**
+
+| agent | columns |
+|---|---|
+| checkpoint antibody | immune |
+| macrophage activator | inflammation |
+| vaccine | immune |
+| eBAT | circulation, liver |
+| doxorubicin | heart, marrow |
+| lomustine | liver, marrow |
+| chlorambucil tablets | gut, marrow |
+| temozolomide | gut, marrow |
+| cyclophosphamide tablets with furosemide | bladder, kidney, marrow |
+
+So on this line the mechanism-named column is not merely correlated with the organ hole, it **is** the
+hole. Status of the three, each stated rather than quietly allowed: the checkpoint antibody and the
+macrophage activator are both refiled to the organs they injure and both now reach the solver through
+`MARROW_ROOM_AFTER_REFILING`; the vaccine has **nothing to refile**, and that is an evidence statement
+and not an exemption -- zero systemic vaccine-related events in 23 dogs over a median 235 days, so its
+charge is a posterior on zero events and no organ is undercharged relative to what was observed. And
+**this is why the whole-brain field had no entry**: it reaches one organ, that organ is the target,
+and nothing in the table is keyed to make a field declare its organs at all.
+
+**3. ADD, DO NOT EDIT.** The histiocyte line stayed immune to the correction-against-itself fault
+because every correction there was a **new entry** rather than an edit in place. This line edited in
+place and paid for it within the hour: three guards compared the correction with itself and one read
+the old budget on one side of a comparison and the new one on the other. Adopted here as
+`hsa_verdict.SUPERSEDED_FIGURES`, which keeps each superseded value beside its replacement with the
+date and the reason. **The exception is a default**, which is the one kind of figure that cannot be
+added beside itself -- so when a default moves, every bare call of that function has to be re-read,
+which is exactly the step that was missed.
+
+**And the mapping-free argument is confirmed in the same words on both lines: where a column reads
+zero there is nothing to argue about, because zero is the smallest charge any accounting can produce.**
+
+### The cache census, and the conditions measured rather than asserted (2027-01-01)
+
+Relayed from the lymph node line, whose budget cache was keyed on the dose vector and **not** on the
+toxicity profiles, so every call after an in-process edit returned the pre-change answer -- a
+confident **false negative** against the audit this project runs most.
+
+**NO CACHE EXISTS ON THIS LINE.** No `lru_cache`, no `functools.cache`, no memo dict, checked by AST
+walk rather than recalled. **And the other half of the defect, which needs no cache:** every
+module-level assignment whose value is a call was enumerated; all are dataclass constructors, unit
+conversions of literals, or arrays of literals, and **none reads the harm ledger, the schedule or the
+priors**, so none can go stale when those change.
+
+**BUT THE CONSEQUENCE APPLIES HERE AND IS NOW RE-CHECKED RATHER THAN ASSUMED.** This line's
+mortality-gate verification *is* the rig-and-re-run pattern, and the marrow budget moved today, so it
+was re-run: both deliberately bad programmes are still rejected against standard care (-0.0121 and
+-0.0816) and the recorded programme still passes (+0.4396). **The gate still bites.**
+
+**THE CONDITION FLIP, RUN IN FRESH SUBPROCESSES, AND THE ANSWER IS NONE.** Turning each of the eight
+named conditions to NOT MET leaves the worst-clone margin and all three body rows **byte-identical**.
+With respect to the verdict the conditions are **prose**. This line already knew the general fact --
+`hsa_flag_consumers` tracks that readers which *discount* a number from a grade stay at zero, with the
+site-occupancy judgement as the one exception -- but **the per-condition experiment had never been
+run, and a general fact is not a measurement.**
+
+*What is not the repair:* wiring eight multipliers so each condition bites. Every one would be a number
+nobody measured, which this line's standing rule forbids more strongly than it objects to an unenforced
+qualification. *The repair:* name the code path each condition would have to enter and state on the
+face of the verdict that they are unenforced. The one with a real dependency is the checkpoint
+condition -- if the antibody does not stay active across its three months, its **kill term** falls --
+and that is a term, not a status, so the honest form is a prior on the term rather than a flag on the
+condition.
+
+**A NOTE AGAINST MYSELF.** The first version of the cache guard searched the source text for
+"lru_cache" and fired on this module's own sentence saying there are none. Keyed on text, inside the
+guard against another defect, in a project with a written rule against exactly that. It is keyed on the
+AST now.
+
+**THE DEFAULT-ARGUMENT CENSUS.** Relayed detail worth more than the cache result: a module constant
+used as a **default argument** is frozen at definition time, so a guard that flips it and re-calls the
+function gets the old value and passes vacuously -- the same false negative as a cache whose key omits
+the model. Censused: **52 functions** on this line take a module constant as a default. **It has
+produced no false negative here**, checked rather than assumed: no test flips one of them and
+re-calls, and today's two rig-and-re-run guards flip a stored dictionary entry and monkeypatch a
+function, neither of which is a default. The rule going forward is recorded in code: a constant a
+guard will flip is read **inside the function body**, and the flip is exercised in a **subprocess**.
+The list is kept rather than the absence asserted, because most of the 52 are molecular weights and
+horizons and are harmless today -- the list stays true, "none of them matters" would not.
+
+**Suite after these repairs: 1,547 passed, 0 failed.**

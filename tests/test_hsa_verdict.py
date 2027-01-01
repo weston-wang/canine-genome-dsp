@@ -678,3 +678,125 @@ def test_the_irradiated_organ_is_the_target_so_the_free_repair_is_unavailable():
     assert "THE ORGAN IS THE TARGET" in e["here"]
     # the reason must be the occultness, not an absence of searching
     assert "occult" in e["here"] and "WHERE the deposit is" in e["so"]
+
+
+def test_a_newly_uncalled_function_must_be_declared():
+    """The relayed hole: a repair nothing cites passes a guard keyed on what the report cites.
+
+    This line's census enumerates from the CODE, so it does not have that hole -- but it covered
+    only functions that RAISE, and refile_by_injured_organ does not raise. Hence this snapshot.
+    """
+    from canine_dsp import hsa_uncalled_census as U
+
+    now = set(U.uncalled_public_functions())
+    undeclared = sorted(now - U.UNCALLED_AT_THE_SNAPSHOT)
+    assert undeclared == [], (
+        "these public functions have no production caller and are not declared in the snapshot. "
+        "A function that computes a correction and is called by nothing is the defect this guard "
+        f"exists for: {undeclared}")
+    # the snapshot is data, not a threshold: it must not be used to claim the count is fine
+    assert len(U.UNCALLED_AT_THE_SNAPSHOT) > 100
+    assert "bites on" in U.__doc__ and "ADDITIONS" in U.__doc__
+
+
+def test_every_one_column_agent_is_a_mechanism_axis_and_says_what_was_done():
+    """A treatment needs a column per organ it reaches, not one per treatment."""
+    from canine_dsp import hsa_uncalled_census as U
+
+    cols = U.harm_columns_by_agent()
+    one_column = {a: v for a, v in cols.items() if len(v["columns"]) == 1}
+    # the structural finding: every single-column agent is on a mechanism axis
+    assert one_column, cols
+    for agent, row in one_column.items():
+        assert row["every_column_is_a_mechanism_not_an_organ"] is True, agent
+        assert row["status"], f"{agent} has one mechanism column and no stated status"
+    # and no agent whose columns name real organs may have only one
+    for agent, row in cols.items():
+        if not row["every_column_is_a_mechanism_not_an_organ"]:
+            assert len(row["columns"]) >= 2, agent
+    assert "is the whole of it" in U.THE_FINDING
+
+
+def test_a_superseded_figure_keeps_its_old_value_beside_the_new_one():
+    from canine_dsp import hsa_verdict as V
+
+    for name, row in V.SUPERSEDED_FIGURES.items():
+        assert row["was"] != row["now"], name
+        assert row["on"] and row["why"], name
+    # the default is called out as the kind that cannot be added beside itself
+    assert "cannot be added beside itself" in \
+        V.SUPERSEDED_FIGURES["marrow_budget_the_solver_uses"]["why"]
+
+
+def test_no_cache_or_import_time_table_reads_a_model_it_does_not_key_on():
+    """Relayed: a budget cache keyed on the dose vector but not on the toxicity profiles lies to
+    exactly the rig-and-re-run audit written to catch it."""
+    import ast
+    import pathlib
+
+    import canine_dsp
+    from canine_dsp import hsa_uncalled_census as U
+
+    root = pathlib.Path(canine_dsp.__file__).parent
+    # KEYED ON THE AST, NOT ON TEXT. The first version of this guard searched the source for the
+    # string "lru_cache" and fired on this module's own prose saying there are none -- the
+    # text-keying defect this project has a written rule against, committed inside the guard
+    # against another defect.
+    cached = []
+    for f in sorted(root.glob("hsa_*.py")):
+        for node in ast.walk(ast.parse(f.read_text())):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                for d in node.decorator_list:
+                    base = d.func if isinstance(d, ast.Call) else d
+                    nm = base.attr if isinstance(base, ast.Attribute) else getattr(base, "id", "")
+                    if "cache" in nm:
+                        cached.append(f"{f.name}:{node.name}")
+    assert cached == [], f"a memoised function appeared; key it on everything it reads: {cached}"
+    # the other half: a module-level value computed from a mutable model
+    safe = {"frozenset", "set", "dict", "tuple", "list", "range", "round", "float", "int", "str",
+            "len", "sorted", "log", "log10", "array", "eye", "Schedule", "Phase", "Condition",
+            "ConditionClosure", "ng_per_ml_to_nM"}
+    for f in sorted(root.glob("hsa_*.py")):
+        for node in ast.parse(f.read_text()).body:
+            if isinstance(node, (ast.Assign, ast.AnnAssign)) and isinstance(node.value, ast.Call):
+                fn = node.value.func
+                nm = fn.attr if isinstance(fn, ast.Attribute) else getattr(fn, "id", "?")
+                assert nm in safe, (
+                    f"{f.name}:{node.lineno} computes a module-level value with {nm}(); if it reads "
+                    "the ledger, the schedule or the priors it will not rebuild when those change")
+    assert U.THE_CACHE_CENSUS["caches_on_this_line"].startswith("NONE")
+
+
+def test_the_mortality_gate_still_bites_after_the_marrow_budget_moved():
+    """Rig-and-re-run, re-run because the budget it is computed against changed today."""
+    from canine_dsp import hsa_net_survival as NS
+
+    r = NS.the_gate_bites()["results"]
+    for bad in ("twenty embolization sessions", "two operations and almost no tumour control"):
+        assert r[bad]["standard_of_care"][1] is False, bad
+    assert r["the recorded programme"]["standard_of_care"][1] is True
+
+
+def test_turning_a_condition_off_is_measured_rather_than_asserted():
+    from canine_dsp import hsa_uncalled_census as U
+
+    r = U.conditions_whose_flip_moves_a_verdict()
+    assert len(r["conditions_tested"]) >= 8, r["conditions_tested"]
+    # the finding is that none moves anything; if one ever does, this guard must be re-read
+    assert r["conditions_whose_flip_moves_a_computed_verdict"] == []
+    assert "PROSE" in r["finding"]
+    # and the repair must not be to invent eight multipliers
+    assert "number nobody measured" in r["what_is_NOT_the_repair"]
+
+
+def test_no_guard_flips_a_constant_that_is_frozen_as_a_default_argument():
+    """Relayed: a flippable constant in a default argument freezes at definition time, so the guard
+    that flips it passes vacuously -- the same false negative as a cache that hides its model."""
+    from canine_dsp import hsa_uncalled_census as U
+
+    r = U.constants_frozen_as_function_defaults()
+    assert r["count"] > 0, "the census found nothing; it has stopped working"
+    assert r["has_it_produced_a_false_negative_here"].startswith("NO")
+    assert "SUBPROCESS" in r["the_rule_going_forward"]
+    # the markers are listed, not the absence asserted
+    assert "lru_cache" in U.CACHE_MARKERS_SEARCHED
