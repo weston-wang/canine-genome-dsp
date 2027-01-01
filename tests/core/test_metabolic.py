@@ -277,3 +277,22 @@ def test_the_sparing_variant_lifts_the_limit_past_the_allowance_the_row_needed()
     assert r["does_concurrency_restrict_the_schedule"]["answer"].startswith("NO")
     # and the gap at the low allowance is stated in dog-measurable terms
     assert "platelet count" in r["the_answer_asked_for"]
+
+
+def test_the_sparing_variant_does_not_move_the_in_hand_count():
+    """The newest thing on the forward side is doing real work there, so the two tracks are checked
+    again: the row's whole-range closure is attributed to a FORWARD agent and the in-hand total is
+    unchanged by it."""
+    from canine_dsp.core import escape_by_escape as ebe
+
+    lift = mb.the_dose_limit_raised(n=2_000)
+    c = ebe.the_count_by_lever()
+    assert lift["candidate_1_the_platelet_sparing_variant"]["track"].startswith("FORWARD")
+    assert c["reach_zero_on_agents_in_hand"] == 5 and c["wait_on_a_forward_agent"] == 3
+    assert c["places"] == c["reach_zero_on_agents_in_hand"] + c["wait_on_a_forward_agent"]
+    # and the in-hand reading of the soft-organ row is the CENTRAL allowance, not the whole range
+    soft = mb.the_soft_organs_closed(n=2_000)["candidate_B_the_senolytic_pairing"][
+        "by_dose_intensity_the_marrow_budget_allows"]
+    assert soft["50th"]["share_of_the_capped_depletion_range_that_supplies_it"] < 1.0
+    assert lift["candidate_1_the_platelet_sparing_variant"][
+        "share_of_the_capped_depletion_range_that_supplies_it"] == 1.0

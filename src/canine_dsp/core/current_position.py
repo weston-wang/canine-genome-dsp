@@ -58,11 +58,32 @@ def live_claims() -> dict:
         "clearing_endpoint_admissible": we.clearing_is_admissible()["clearing_admissible"],
         "age_is_not_a_factor": "barred" in ns.AGE_IS_NOT_A_FACTOR_IN_THE_SEARCH,
         **_where_every_place_stands(),
+        **_what_each_forward_row_turns_on(),
         "rows_clearing_on_cells_lost_evidence_alone":
             strict["rows_clearing_ON_CELLS_LOST_EVIDENCE_ALONE"],
         "how_far_short_the_best_strict_row_is": strict["how_far_short_the_best_row_is"],
         "what_the_response_rate_contributes": strict["what_the_response_rate_contributes_per_day"],
         **_the_brain(),
+    }
+
+
+def _what_each_forward_row_turns_on() -> dict:
+    """The three rows that wait, each with the one quantity it now turns on. Computed, because the
+    answer changed three times in one night and a typed paragraph would already be wrong."""
+    from . import metabolic as met
+
+    soft = met.the_soft_organs_closed(n=2_000)
+    lift = met.the_dose_limit_raised(n=2_000)
+    pairing = soft["candidate_B_the_senolytic_pairing"][
+        "by_dose_intensity_the_marrow_budget_allows"]
+    return {
+        "soft_closes_at_the_low_allowance": pairing["5th"]["reaches_zero"],
+        "soft_range_at_the_central_allowance":
+            pairing["50th"]["share_of_the_capped_depletion_range_that_supplies_it"],
+        "soft_range_on_the_sparing_variant":
+            lift["candidate_1_the_platelet_sparing_variant"][
+                "share_of_the_capped_depletion_range_that_supplies_it"],
+        "cells_lost_reading_derived_for_this_tumour": met.WHERE_THIS_LINEAGE_SITS,
     }
 
 
@@ -185,6 +206,27 @@ def render() -> str:
         f"{c['survives_presenting_in_the_brain']}. See `core/escape_by_escape.py` and\n"
         "`core/one_anaesthetic_or_two.py`. Every bullet below this one was written against the earlier\n"
         "two-compartment, drugs-only position and is kept as the record of how it got here.\n"
+        "\n"
+        "**WHAT EACH ROW THAT WAITS NOW TURNS ON, and the three answers are different.** The MARROW "
+        "turns on an EXPOSURE CONDITION rather than a rate: the depleting enzyme held at the assay's "
+        "floor across the days the canine time course requires, in a site where plasma IS the "
+        "extracellular fluid, which marrow is because its sinusoids are discontinuous. The FLUID "
+        "INSIDE THE SKULL is carried by the radiation field for most of its burden and the remainder "
+        "is supplied across the whole capped range, so it turns on nothing further; putting the enzyme "
+        "into the fluid through an implanted access device is scored and affordable, and is an upgrade "
+        "rather than a necessity. THE SOFT ORGANS ARE THE WEAK ROW OF THE EIGHT and the only one whose "
+        "closure rests on anything else: the cells-lost share of the tablets' effect is now DERIVED "
+        f"for this tumour rather than swept, at {c['cells_lost_reading_derived_for_this_tumour']}, the "
+        "bottom of its range, from the macrophage lineage's normal multinucleation and from this "
+        "tumour's own CDKN2A deletion. At that reading the depletion alone supplies none of the "
+        "requirement, the senolytic pairing carries it, and that pairing "
+        f"{'closes' if c['soft_closes_at_the_low_allowance'] else 'DOES NOT CLOSE'} the row at the "
+        "lowest dose intensity the marrow budget allows, supplies it across "
+        f"{c['soft_range_at_the_central_allowance']} of the capped range at the central allowance, and "
+        f"across {c['soft_range_on_the_sparing_variant']} of it on the platelet-sparing variant, which "
+        "is FORWARD and therefore does not move the in-hand count. So the row reads: needs the central "
+        "allowance in hand, closes across the whole range only on a forward agent. See "
+        "`core/metabolic.the_soft_organs_closed` and `.the_dose_limit_raised`.\n"
         "\n"
         "**WHAT CLOSED MEANS ON THIS LINE.** The bar is the disease REMOVED AS A FAILURE MODE,\n"
         "permanently, with the dog surviving the treatment. Cells reaching zero on or before the last\n"
