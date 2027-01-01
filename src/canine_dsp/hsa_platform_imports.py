@@ -202,7 +202,12 @@ CHECKPOINT_HARM = {
 def checkpoint_marrow_recharge() -> dict:
     """Re-solve the programme once the checkpoint antibody is also charged to marrow."""
     p = (1 + 1) / (12 + 2)          # Beta posterior on 1 event in 12 dogs
-    before = opt.solve()
+    # 2027-01-01: a bare solve() now returns the REFILED marrow budget, which already contains this
+    # agent's marrow charge -- hsa_no_gates.refile_by_injured_organ says so in terms
+    # ("supersedes_not_stacks ... charging both would be double counting"). So the before/after pair
+    # here has to name the uncorrected budget explicitly, or it compares the correction with itself
+    # and reports the charge as an IMPROVEMENT.
+    before = opt.solve(budgets={"marrow": opt.BUDGET})
     room = 1.0 - (1.0 - opt.BUDGET) / (1.0 - p)
     after = opt.solve(budgets={"marrow": room})
     return {
@@ -217,6 +222,11 @@ def checkpoint_marrow_recharge() -> dict:
         "margin_lost": round(before["worst_margin"] - after["worst_margin"], 4),
         "epigenetic_dose_before": before["dose_fraction_epigenetic"],
         "epigenetic_dose_after": after["dose_fraction_epigenetic"],
+        "superseded_by_the_refiling": (
+            "this per-agent figure is CONTAINED IN hsa_optimize.MARROW_ROOM_AFTER_REFILING, which "
+            "charges the whole misfiled immune axis to the organs it injured. Reported here as the "
+            "single-agent reading; the programme is solved against the refiled budget, never both."
+        ),
         "does_the_verdict_flip": False,
         "reading": "charging the antibody where its measured harm actually lands costs 0.107 of "
                    "margin and takes the closing agent's dose from 0.43 to 0.39 of the maximum "

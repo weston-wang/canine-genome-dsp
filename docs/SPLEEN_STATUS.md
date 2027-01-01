@@ -6826,3 +6826,123 @@ patch re-pointed, with a note that it is keyed on source text, which this projec
 because the counterfactual has no declared field to key on yet.
 
 **Suite: 1,535 of 1,538 passed before these repairs; the 3 failures were these, and all pass now.**
+
+### P32/P33: the per-organ ledger census, and the third way a saturation can be false (2027-01-01)
+
+Relayed from the lymph node line's eye pass, where one of thirteen agents was charged for eye damage
+and it was the smallest risk while the largest was charged nothing. Run here per organ, against the
+agents the recorded programme actually gives.
+
+**THE AGENT-NAME CHECK THIS LINE ALREADY HAD CANNOT CATCH THIS.** `cumulative_toxicity` raises both
+ways on agent NAMES, so an agent that is in the ledger through one organ while injuring a second
+passes it silently. The census is per organ.
+
+**FINDING 1, AND THE DEFECT IS NOT THE MISFILING.** The checkpoint antibody is filed entirely under
+"immune", which is the mechanism of injury and not an organ, and is charged **exactly zero** on
+marrow and liver, the two organs its own canine series names (one grade 4 thrombocytopenia, one grade
+3 transaminase rise; Maekawa 2023, PMID 37792729). *The misfiling was already on the record.*
+`hsa_no_gates.refile_by_injured_organ()` computes the consequence -- marrow to a median **0.451**,
+breaking the 0.33 limit in **every draw**, which its own text calls "a real failure of the table, not
+a quibble about bookkeeping" -- and **nothing in production called that function.** Tests called it,
+and `hsa_senolytic` copied its result as the literal `0.183`. So the failure and its repair were both
+written down and neither reached the solver. **Computing a correction is not storing it.**
+
+*Now wired:* `hsa_optimize.MARROW_ROOM_AFTER_REFILING = 0.1826`, a bare `solve()` can no longer read
+the uncorrected 0.33, and `hsa_senolytic` reads the constant instead of transcribing it. **What it
+costs is dose, not the verdict:** the closing agent falls from 0.43 to 0.37 of its maximum tolerated
+dose, margin 0.9307, and the deciding clone still shrinks with none of that agent at all.
+
+*The ordinal argument, mapping-independent as relayed but in the form this case needs.* The relayed
+version compares two agents in one organ and needs a rate-to-fraction mapping. Here it is one agent
+in two organs with different denominators, so no ratio exists. The argument instead: **zero is the
+smallest charge any mapping can produce**, so under every admissible mapping the ledger charged the
+minimum on both injured organs. No fractions, and no ratio.
+
+**FINDING 2: AN ORGAN WITH NO CHARGE AT ALL.** The gut axis exists and **no agent the programme gives
+is charged on it**, because both gut rows belong to agents the recorded schedule does not give
+(chlorambucil tablets, temozolomide). An axis whose every charge belongs to an absent agent reads as
+a passing organ. Named, not invented: no canine gut count for this programme's own agents has been
+sought on this branch yet.
+
+**FINDING 3, WHICH IS THE RELAYED SECOND DEFECT EXACTLY.** Whole-brain radiation has **no row in
+`LOADS` and no field in `Schedule`**, so no schedule can give it and the whole-course gate charges it
+nothing; its harm is accounted only inside the brain-row proofs. A budget verified on one row does
+not licence the agent on another. **Does it change the gate? No, and that is computed rather than
+assumed:** brain is not one of the gate's axes, so the field adds a new axis whose only agent carries
+0.056 against 0.33. What is wrong is that the gate could not have caught it had the number been larger.
+
+**THE THIRD WAY A SATURATION CAN BE FALSE, AND THE REBUILT TABLE SURVIVES IT.** Clamp (found here,
+withdrawn), restatement (histiocyte), and **grid step** -- equal entries because distinct thresholds
+fall inside one cell. Re-checked: the deposit prior is continuous, so the only grid here is the
+**integer** number of affordable infusions, and adjacent integers give distinct requirements (0.0829,
+0.0414, 0.0276, 0.0207). At **a hundred times the resolution** the figures agree to three significant
+digits (q median 0.02724 / 0.02762 / 0.02747 at 20k / 200k / 2M draws).
+
+**THE DOSE-RATE QUESTION, ANSWERED YES AND THEN CLOSED BY AN INEQUALITY.** Dose rate is unstated
+anywhere on this line; the late-brain-injury load is a probit on a 12-of-83 anchor at 38 Gy, priced by
+total dose and fraction size. **But the relayed repair does not transfer, and P1 already says why:**
+cataract is dose-rate decided, while late CNS injury turns on total dose and dose per fraction, and on
+this tumour the alpha/beta is 0.098 Gy against the brain's 2 Gy, so **large fractions are the
+favourable corner here** and protracting delivery would cost kill rather than be free. Real lever
+there, closed here by an inequality already proved. What is owed is the **premise**: these figures
+assume conventional external-beam delivery, and a low-dose-rate regime would need its own anchor.
+
+### P34: the argmax sweep and the min/max census, run against each other (2027-01-01)
+
+Relayed from the histiocyte line, where the **pairing** is the lesson: an argmax proof that rests on a
+parameter, combined with a silent flattering read of that same parameter, looks exactly like an
+unconditional proof. So the two audits run together.
+
+**IS ANY VERDICT HERE A MAX OR MIN OVER ROWS? Yes, two, and they pull opposite ways on purpose.** The
+closure requirement is a **max** over the three growth strata (you must beat the hardest row); the
+impossibility threshold is a **min** over them (if even the easiest row is unreachable, every row is).
+Each direction is the conservative one for the claim it serves.
+
+**DOES THE ARGMAX MOVE? NO, AND BY AN INEQUALITY RATHER THAN BY A SWEEP.** The required differential
+is R* = sqrt(logs needed / 3.747) and the logs needed rise with the growth rate, so R* is **monotone
+increasing in growth** across the whole admissible range (0.010 to 0.200/day, checked on 400 points
+and structural in the formula). The hardest row is therefore always the fast stratum (1.4144 at one
+fraction) and the easiest always the slow one (1.3659). **No reading of any parameter can move either
+argmax, because growth is the only argument.** That is stronger than a swept argmax and is the form
+worth looking for first.
+
+**THE MIN/MAX CENSUS.** Physical floors and ceilings correctly used: a probability capped at one; the
+course length as the max of the body and brain requirements (the binding row governs); an evidence
+bound capping a prior's upper end; and the one-cell floor on a deposit count -- which is the one that
+produced the withdrawn saturation, repaired by splitting what it collapsed rather than by removing it.
+Every max over strata is taken on a **requirement**, so it selects the hardest row. **The one min that
+would be flattering if misused** is the lowest requirement across strata, 1.366: taking the lowest bar
+is the flattering read *if* used to assert a closure, and it is used only to assert an impossibility
+(R <= 1.27 falls short even of the easiest row), which is the single use for which a min is
+conservative. Checked rather than assumed.
+
+**ONE LATENT FLATTERING READ FOUND, AND IT WAS CORRECT BY ACCIDENT.** In `p25`, `max(int(k), 1)`
+forces at least one affordable infusion. It binds in **zero** draws today, because the computed count
+is at least 1 with the radiation kept and at least 2 without it. It is still wrong: a draw affording
+no infusion means the route **fails** for that draw, and rewriting it as one affordable infusion would
+report a requirement instead of a failure. It now raises, with a test that plants the fault.
+
+**RUN AGAINST EACH OTHER, THE PAIRING DOES NOT BITE HERE, AND THE REASON IS STRUCTURAL.** The argmax
+proof rests on growth rate; growth rate is not a parameter the census flags, because it is swept as a
+stratum in its own right and its maxima are taken on the conservative side. The parameter the census
+did flag, the affordable infusion count, appears in no argmax. **The two audits have no parameter in
+common on this line.**
+
+**IS THE IRRADIATED ORGAN IN THE TARGET OR IN FRONT OF IT? In the target, so the free repair is
+unavailable.** The only organ charged on the whole-brain field is late brain injury, and the brain is
+what the field treats, because the deposit is **occult and its location unknown** -- which is the whole
+reason the field is whole-brain rather than focal. No collimation, block or arc can spare the volume
+that has to be treated. The relayed lever is real and is closed here for a stated reason: the free
+repair on this row would require knowing where the deposit is, and the row exists because nobody does.
+
+**WHAT WIRING THE CORRECTION BROKE, AND IT IS THE SAME DEFECT ONE LEVEL UP.** Three guards failed on
+the full suite, all for one reason: each used a bare `opt.solve()` as its "before" or "without"
+baseline, and that call now returns the corrected budget. So each was silently comparing the
+correction against itself. `hsa_marrow_axis` inverted its own finding (the marrow price read 0.91
+against 6.645 instead of rising); `hsa_objective` was **half-corrected**, constraining marrow at 0.33
+on one side of a comparison while reading the refiled budget on the other; and `hsa_platform_imports`
+reported charging the antibody on marrow as an **improvement**, because the refiled default already
+contains that charge -- which `refile_by_injured_organ` itself says ("charging both would be double
+counting"). All three now name the uncorrected budget explicitly where they need it, and the
+single-agent figure is recorded as superseded by the refiling rather than stackable with it.
+**Suite: 1,541 of 1,544 passed; those 3 were the failures and all pass now.**

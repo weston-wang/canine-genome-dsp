@@ -35,7 +35,13 @@ def the_margin_solver_cannot_see_a_time_buying_agent() -> dict:
         out = O._loads(x[:6])
         out["marrow"] = 1 - (1 - out["marrow"]) * (1 - 0.147 * x[6])
         return out
-    cons = [{"type": "ineq", "fun": (lambda x, a=a: O.BUDGET - loads(x)[a])} for a in O.AXES]
+    # HALF-CORRECTED COMPARISON, FIXED 2027-01-01: this local solve constrained marrow at the
+    # uncorrected 0.33 while margin_without_it below reads a bare O.solve(), which now returns the
+    # refiled budget. One side of the comparison followed the correction and the other did not.
+    def _budget(axis: str) -> float:
+        return O.MARROW_ROOM_AFTER_REFILING if axis == "marrow" else O.BUDGET
+
+    cons = [{"type": "ineq", "fun": (lambda x, a=a: _budget(a) - loads(x)[a])} for a in O.AXES]
     r = minimize(lambda x: -O._worst_margin(x[:6]), x0, method="SLSQP", bounds=bounds,
                  constraints=cons, options={"maxiter": 400, "ftol": 1e-10})
     if not r.success:

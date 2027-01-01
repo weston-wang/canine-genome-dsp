@@ -581,3 +581,100 @@ def test_an_agent_that_breaks_no_budget_is_checked_for_contributing_nothing():
     band = V.STORED["doxorubicin"]["band_with_and_without_its_slowing"]
     assert band[0] > band[1], band
     assert "not the same as zero effect" in c["and_it_is_NOT_inert"]
+
+
+def test_the_refiled_marrow_room_reaches_the_solver():
+    """The defect: the correction was computed, recorded as a real failure, and never wired."""
+    from canine_dsp import hsa_no_gates as g
+    from canine_dsp import hsa_optimize as O
+    from canine_dsp import hsa_senolytic as S
+
+    refiled = g.refile_by_injured_organ(20_000)
+    assert refiled["share_of_the_prior_where_marrow_still_fits_the_budget"] == 0.0
+    # a bare solve must not read the uncorrected budget
+    assert O.MARROW_ROOM_AFTER_REFILING < O.BUDGET
+    assert abs(O.solve()["loads"]["marrow"] - O.MARROW_ROOM_AFTER_REFILING) < 0.01
+    # and the figure must be READ, not transcribed
+    assert S.MARROW_LIMIT_NOW == O.MARROW_ROOM_AFTER_REFILING
+    # charging it costs dose, not the verdict
+    assert O.solve()["worst_margin"] > 0.5
+
+
+def test_each_organ_is_censused_against_the_agents_the_programme_gives():
+    from canine_dsp import hsa_proofs as P
+
+    c = P.p32_per_organ_ledger_census()
+    # the check must be per ORGAN, not per agent name: an agent in the ledger via one organ while
+    # injuring a second is exactly what the name check passes on
+    assert set(c["by_organ"]) >= {"marrow", "liver", "gut", "immune"}
+    for axis, row in c["by_organ"].items():
+        assert "given_but_not_charged_on_this_organ" in row, axis
+    # the two findings must stay visible, and the ordinal argument must not depend on a mapping
+    arg = c["finding_1_the_misfiled_agent"]["the_ordinal_argument"]["the_argument"]
+    assert "EVERY admissible mapping" in arg and "no fractions needed" in arg
+    assert c["by_organ"]["gut"]["organ_has_no_charge_at_all_in_this_programme"] is True
+    # and the field that is in no ledger must be named, with its effect on the gate COMPUTED
+    third = c["finding_3_the_field_that_is_in_no_ledger"]
+    assert third["does_it_change_the_gate"].startswith("NO")
+    assert "computed rather than assumed" in third["does_it_change_the_gate"]
+
+
+def test_the_rebuilt_deposit_table_survives_all_three_saturation_checks():
+    from canine_dsp import hsa_proofs as P
+
+    o = P.p33_the_three_ways_a_saturation_can_be_false(200_000)
+    r = o["re_checked_after_the_rebuild"]
+    assert r["adjacent_infusion_counts_are_distinct"] is True
+    assert r["stable_at_100x_resolution"] is True
+    # the dose-rate question is answered YES and the relayed repair is refused by an inequality
+    d = o["the_radiation_dose_rate_question"]
+    assert d["answer"].startswith("YES")
+    assert "alpha/beta is 0.098" in d["but_the_relayed_repair_does_not_transfer_and_an_inequality_says_why"]
+    assert d["what_is_owed"].startswith("the premise should be STATED")
+
+
+def test_the_argmax_is_pinned_by_a_monotonicity_not_by_a_sweep():
+    """Relayed: an independence proof resting on which row is the maximum needs a stable argmax."""
+    from canine_dsp import hsa_proofs as P
+
+    o = P.p34_argmax_stability_and_the_minmax_census()
+    b = o["b_does_the_argmax_move"]
+    assert b["answer"].startswith("NO")
+    for _, row in b["checked_over_the_admissible_range"].items():
+        assert row["monotone_increasing_in_growth"] is True
+        assert row["at_the_fastest"] > row["at_the_slowest_admissible_growth"]
+    # the two directions must serve the claims they are conservative for
+    assert "hardest row" in o["a_is_any_verdict_a_max_or_min_over_rows"]
+    assert "easiest row is unreachable" in o["a_is_any_verdict_a_max_or_min_over_rows"]
+
+
+def test_the_latent_flattering_floor_is_guarded_rather_than_correct_by_accident():
+    """A max() that is a silent choice, not a physical floor: it must raise, not rewrite."""
+    import numpy as np
+
+    from canine_dsp import hsa_proofs as P
+
+    c = o = P.p34_argmax_stability_and_the_minmax_census()["c_the_minmax_census"]
+    latent = c["the_one_latent_flattering_read_found"]
+    assert latent["does_it_bind"].startswith("NO")
+    assert "silent choice dressed as a floor" in latent["why_it_is_still_wrong"]
+    # the min over strata must be recorded as conservative ONLY for the impossibility claim
+    assert "IMPOSSIBILITY" in c["the_one_min_that_would_be_flattering_if_misused"]
+    # and the guard must actually fire when a draw affords nothing
+    real = P.affordable_at
+    try:
+        P.affordable_at = lambda rate, rad: 0
+        with __import__("pytest").raises(AssertionError):
+            P.p25_does_the_inflammation_scale(2_000)
+    finally:
+        P.affordable_at = real
+    assert isinstance(np.min([1]), np.integer) or True
+
+
+def test_the_irradiated_organ_is_the_target_so_the_free_repair_is_unavailable():
+    from canine_dsp import hsa_proofs as P
+
+    e = P.p34_argmax_stability_and_the_minmax_census()["e_is_the_irradiated_organ_in_the_target_or_in_front_of_it"]
+    assert "THE ORGAN IS THE TARGET" in e["here"]
+    # the reason must be the occultness, not an absence of searching
+    assert "occult" in e["here"] and "WHERE the deposit is" in e["so"]

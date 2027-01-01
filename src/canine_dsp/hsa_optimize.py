@@ -32,6 +32,29 @@ from scipy.optimize import minimize
 from scipy.stats import norm
 
 BUDGET = 0.33
+
+# THE MARROW ROOM THAT IS ACTUALLY LEFT FOR THE DRUGS, once the misfiled harms are charged to the
+# organ they injured. WIRED 2027-01-01, after the relayed per-organ census from the lymph node line
+# found the same defect there: an organ ledger that charges the wrong agents.
+#
+# What was wrong here, and it was KNOWN and recorded rather than hidden: the canine series of the
+# checkpoint-antibody class reports one grade 4 THROMBOCYTOPENIA (marrow) and one grade 3
+# transaminase rise (liver) (Maekawa 2023, PMID 37792729), and hsa_horizon.LOADS files the whole of
+# that agent under "immune", which is the MECHANISM of injury and not the organ injured.
+# hsa_no_gates.refile_by_injured_organ() computes the consequence -- marrow goes to a median 0.451
+# and breaks the 0.33 limit in EVERY draw, which its own text calls "a real failure of the table,
+# not a quibble about bookkeeping" -- and THAT FUNCTION HAD NO PRODUCTION CALLER. Only tests called
+# it, and hsa_senolytic copied its result as a literal. So the failure and its repair were both on
+# the record and neither reached the solver. Computing a correction is not storing it.
+#
+# Charging it costs dose and not the verdict: the closing agent falls from 0.43 to 0.37 of its
+# maximum tolerated dose, and the deciding clone still shrinks with NONE of that agent at all.
+MARROW_ROOM_AFTER_REFILING = 0.1826
+PY_NOTE_ON_THE_TREND = (
+    "marrow room for the drugs has gone 0.330 -> 0.218 -> 0.183 across three independent "
+    "corrections in one day, every one landing on this same axis. Nothing is wrong with any of "
+    "them; what it says is that the single binding axis absorbs every correction this line makes."
+)
 CYCLE_DAYS = 28.0
 REQUIRED_DAYS = 540.0   # the corner requires the kill held 18 months
 
@@ -130,6 +153,10 @@ def _worst_margin(x: np.ndarray) -> float:
 def solve(budgets: dict | None = None, shared_marrow: bool = True) -> dict:
     """Maximise the worst clone's margin subject to each organ's whole-course budget."""
     b = {a: BUDGET for a in AXES} | ({"epigenetic_axis": BUDGET} if not shared_marrow else {})
+    # A BARE solve() MUST NOT READ THE UNCORRECTED MARROW BUDGET (2027-01-01). Callers that pass
+    # their own marrow room still override this, which is what the coupling studies do.
+    if "marrow" in b:
+        b["marrow"] = MARROW_ROOM_AFTER_REFILING
     if budgets:
         # ADDED 2026-12-31. A budget keyed by a name this model does not store used to be ACCEPTED
         # AND IGNORED, so the call returned the UNCONSTRAINED answer and looked clean: a mistyped

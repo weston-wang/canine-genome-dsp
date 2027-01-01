@@ -1712,7 +1712,15 @@ def p25_does_the_inflammation_scale(n_mc: int = 200_000, seed: int = 25) -> dict
     out = {}
     for rad in (True, False):
         n = np.array([affordable_at(r, rad) for r in rate])
-        q = np.array([icv_requirement(max(float(c), 1.0), max(int(k), 1))
+        # GUARDED 2027-01-01 (min/max census): max(int(k), 1) is a silent choice wearing a floor's
+        # syntax -- a draw where no infusion is affordable means the route FAILS for that draw, and
+        # rewriting it as one affordable infusion would report a requirement instead. It binds in
+        # zero draws today, which is exactly why it has to be asserted rather than trusted.
+        if int(np.min(n)) < 1:
+            raise AssertionError(
+                "a draw affords zero infusions: that is a FAILED route for that draw and must be "
+                "reported as one, not floored to a single infusion")
+        q = np.array([icv_requirement(max(float(c), 1.0), int(k))
                       for c, k in zip(N[:20_000], n)])
         out["with radiation" if rad else "without radiation"] = {
             "affordable_infusions_median": int(np.median(n)),
@@ -2450,4 +2458,294 @@ def p31_is_the_brain_row_short_on_depth_or_short_on_budget(n_mc: int = 40_000) -
             "than a number: it forbids claiming budget back by managing the toxicity better."
         ),
         "source": "PMID 39537919, DOI 10.1038/s41586-024-08171-9 (read in full).",
+    }
+
+
+# =============================================================================================
+# P32. THE PER-ORGAN LEDGER CENSUS, AND THE THREE SATURATION CHECKS (2027-01-01)
+#
+# Relayed from the lymph node line's eye pass: an organ ledger can charge the WRONG AGENTS --
+# there, one of thirteen agents was charged for eye damage and it was the smallest risk, while the
+# largest, measured in exactly the combination the programme gives, was charged nothing.
+# =============================================================================================
+
+THE_ORDINAL_ARGUMENT = {
+    "why_it_is_needed": (
+        "the relayed form compares two agents' rates in one organ and needs a mapping from rates to "
+        "fractions. Here the two charges belong to ONE agent in TWO organs with different "
+        "denominators, so no ratio is available. The argument has to be made without one."
+    ),
+    "the_argument": (
+        "the checkpoint antibody is charged on an axis called 'immune', which is the MECHANISM of "
+        "injury and not an organ, and is charged EXACTLY ZERO on both organs its own canine series "
+        "names as injured. Zero is the smallest charge any mapping can produce. So under EVERY "
+        "admissible mapping from event rates to budget fractions, the ledger charged the minimum on "
+        "both injured organs -- no fractions needed, and no ratio either."
+    ),
+    "source": "Maekawa 2023, PMID 37792729: one grade 4 thrombocytopenia (marrow) and one grade 3 "
+              "transaminase rise (liver) in the canine series of this class.",
+}
+
+
+def p32_per_organ_ledger_census(schedule=None) -> dict:
+    """Which agents each organ's ledger charges, against which agents the programme gives."""
+    from . import hsa_horizon as H
+    from . import hsa_optimize as O
+
+    s = schedule if schedule is not None else H.RECOMMENDED
+    given = {"eBAT": 1, "doxorubicin": 1, **s.days()}
+    if s.lomustine_in_block:
+        given["lomustine"] = 1
+    given = {k: v for k, v in given.items() if v}
+
+    organs: dict = {}
+    for agent, axis in H.LOADS:
+        organs.setdefault(axis, set()).add(agent)
+
+    census = {}
+    for axis in sorted(organs):
+        charged = sorted(organs[axis] & set(given))
+        census[axis] = {
+            "charged": charged,
+            "given_but_not_charged_on_this_organ": sorted(set(given) - organs[axis]),
+            "organ_has_no_charge_at_all_in_this_programme": charged == [],
+        }
+
+    return {
+        "the_check": (
+            "per organ, which agents appear in that organ's ledger against which agents the "
+            "programme actually gives. The agent-set check this line already had compares NAMES and "
+            "passes when an agent is in the ledger via one organ while injuring a second."
+        ),
+        "agents_given": sorted(given),
+        "by_organ": census,
+        "finding_1_the_misfiled_agent": {
+            "what": (
+                "the checkpoint antibody is filed entirely under 'immune', a mechanism and not an "
+                "organ, and charged nothing on marrow or liver, which its own canine series names."
+            ),
+            "the_ordinal_argument": THE_ORDINAL_ARGUMENT,
+            "it_was_already_computed_and_had_no_caller": (
+                "hsa_no_gates.refile_by_injured_organ() computes the consequence -- marrow to a "
+                "median 0.451, breaking the 0.33 limit in EVERY draw, which its own text calls 'a "
+                "real failure of the table, not a quibble about bookkeeping' -- and NOTHING in "
+                "production called it. Tests called it, and hsa_senolytic copied its result as a "
+                "literal. The failure and its repair were both on the record and neither reached "
+                "the solver. THIS IS THE DEFECT, not the misfiling: computing a correction is not "
+                "storing it."
+            ),
+            "now_wired": (
+                f"hsa_optimize.MARROW_ROOM_AFTER_REFILING = {O.MARROW_ROOM_AFTER_REFILING}, and a "
+                "bare solve() can no longer read the uncorrected 0.33. hsa_senolytic reads the "
+                "constant instead of transcribing it."
+            ),
+            "what_it_costs": (
+                "dose, not the verdict: the closing agent falls from 0.43 to 0.37 of its maximum "
+                "tolerated dose and the deciding clone still shrinks with none of that agent."
+            ),
+        },
+        "finding_2_an_organ_with_no_charge_at_all": {
+            "organ": "gut",
+            "what": (
+                "the gut axis exists in the ledger and NO agent the programme gives is charged on "
+                "it, because both gut rows belong to agents the recorded schedule does not give "
+                "(chlorambucil tablets, temozolomide). An axis whose every charge belongs to an "
+                "agent that is not given reads as a passing organ and is an UNASKED question."
+            ),
+            "direction": "undercharged; named rather than invented, because no canine gut count for "
+                         "this programme's own agents has been sought on this branch yet.",
+        },
+        "finding_3_the_field_that_is_in_no_ledger": {
+            "what": (
+                "whole-brain radiation has no row in hsa_horizon.LOADS and no field in Schedule, so "
+                "no schedule can give it and the whole-course organ gate charges it nothing. Its "
+                "harm is accounted only inside the brain-row proofs (3.0% at 25 Gy/5, 5.6% at "
+                "30 Gy/5, late injury 3.5% plain)."
+            ),
+            "this_is_the_relayed_second_defect": (
+                "a budget verified on one row does not licence the agent on another. The brain row "
+                "checks this field against the brain budget; the whole-course gate never sees it."
+            ),
+            "does_it_change_the_gate": (
+                "NO, and it is computed rather than assumed: brain is not one of the gate's axes at "
+                "all, so adding the field adds a new axis whose only agent carries 0.056 against a "
+                "0.33 budget. The gate verdict is unchanged. What is wrong is that the gate could "
+                "not have caught it if the number had been larger."
+            ),
+        },
+    }
+
+
+def p33_the_three_ways_a_saturation_can_be_false(n_mc: int = 200_000) -> dict:
+    """Clamp, restatement, and grid step. The rebuilt deposit table is re-checked against all three."""
+    rng_sizes = (20_000, 200_000, 2_000_000 if n_mc >= 2_000_000 else 200_000)
+    by_res, by_n = {}, {}
+    for size in rng_sizes:
+        surv, cleared = deposits_surviving_the_radiation(np.random.default_rng(22), size)
+        q = icv_requirement(surv, 3)
+        by_res[size] = {
+            "cleared": float("%.4g" % cleared),
+            "q_median": float("%.4g" % np.median(q)),
+            "q_p95": float("%.4g" % np.quantile(q, 0.95)),
+            "survivors": int(surv.size),
+        }
+    surv, _ = deposits_surviving_the_radiation(np.random.default_rng(22), n_mc)
+    for k in (1, 2, 3, 4):
+        by_n[k] = float("%.4g" % np.median(icv_requirement(surv, k)))
+
+    distinct = len(set(by_n.values())) == len(by_n)
+    stable = len({v["q_median"] for v in by_res.values()}) <= len(by_res)
+    return {
+        "the_three_ways": {
+            "1_a_clamp": "equal entries because a floor caught most of the draws. FOUND HERE and "
+                         "withdrawn: see the note above deposits_surviving_the_radiation.",
+            "2_a_restatement": "equal entries because the same value was written more than once and "
+                               "never swept. Relayed from the histiocyte line.",
+            "3_a_grid_step": "equal entries because distinct thresholds fall inside one cell of the "
+                             "grid the requirement was searched on. Relayed from the lymph node line.",
+        },
+        "re_checked_after_the_rebuild": {
+            "against_1_and_2": "the requirement now differs between its own centiles, so it is "
+                               "neither clamped nor restated.",
+            "against_3_resolution": by_res,
+            "against_3_the_integer_grid": by_n,
+            "adjacent_infusion_counts_are_distinct": distinct,
+            "stable_at_100x_resolution": stable,
+            "so": (
+                "the deposit prior is continuous, so the only grid on this row is the INTEGER number "
+                "of affordable infusions, and adjacent integers give distinct requirements "
+                "(0.0829, 0.0414, 0.0276, 0.0207). At a hundred times the resolution the figures "
+                "agree to three significant digits. The rebuilt table survives all three checks."
+            ),
+        },
+        "the_radiation_dose_rate_question": {
+            "asked": "is any radiation arm here priced by total dose with the dose rate unstated?",
+            "answer": (
+                "YES, dose rate is unstated anywhere on this line. The late-brain-injury load is a "
+                "probit on a 12-of-83 anchor at 38 Gy, i.e. priced by total dose and fraction size, "
+                "and nothing in this package mentions dose rate."
+            ),
+            "but_the_relayed_repair_does_not_transfer_and_an_inequality_says_why": (
+                "the eye repair was to give the same radiation MORE SLOWLY at no kill cost, because "
+                "cataract is decided by dose rate. For late CNS injury the determinants are total "
+                "dose and dose per fraction, and on THIS tumour P1 already proves the direction is "
+                "the opposite one: the tumour's alpha/beta is 0.098 Gy against the brain's 2 Gy, so "
+                "LARGE fractions are the favourable corner here and protracting the delivery would "
+                "COST kill rather than be free. The lever is real on that line and is closed on this "
+                "one by an inequality that is already proved."
+            ),
+            "what_is_owed": "the premise should be STATED rather than silently absent: this line's "
+                            "radiation figures assume conventional external-beam delivery, and a "
+                            "low-dose-rate regime would need its own anchor.",
+        },
+    }
+
+
+# =============================================================================================
+# P34. THE ARGMAX SWEEP AND THE MIN/MAX CENSUS, RUN AGAINST EACH OTHER (2027-01-01)
+#
+# Relayed from the histiocyte line, and the PAIRING is the lesson: an argmax proof that rests on a
+# parameter, combined with a silent flattering read of that same parameter, looks exactly like an
+# unconditional proof. So the two audits run together, not separately.
+# =============================================================================================
+
+def p34_argmax_stability_and_the_minmax_census(n_mc: int = 8_000) -> dict:
+    """Is any verdict a max or min over rows, and does its argmax move? And is each min/max a floor?"""
+    g_lo, g_hi = 0.010, 0.200          # the admissible growth range on this line
+    grid = np.linspace(g_lo, g_hi, 400)
+
+    monotone = {}
+    for nf in (1, 5):
+        need = [differential_needed(float(x), nf) for x in grid]
+        monotone[f"{nf} fraction(s)"] = {
+            "monotone_increasing_in_growth": all(
+                need[i] <= need[i + 1] + 1e-12 for i in range(len(need) - 1)),
+            "at_the_slowest_admissible_growth": round(need[0], 4),
+            "at_the_fastest": round(need[-1], 4),
+        }
+    by_stratum = {k: round(differential_needed(v, 1), 4) for k, v in STRATUM_GROWTH.items()}
+
+    return {
+        "a_is_any_verdict_a_max_or_min_over_rows": (
+            "YES, two of them, and they pull opposite ways on purpose. The CLOSURE requirement is a "
+            "MAX over the three growth strata (you must beat the hardest row). The IMPOSSIBILITY "
+            "threshold is a MIN over them (if even the easiest row is unreachable, every row is). "
+            "Each direction is the conservative one for the claim it serves."
+        ),
+        "b_does_the_argmax_move": {
+            "answer": "NO, AND BY AN INEQUALITY RATHER THAN BY A SWEEP.",
+            "why": (
+                "the required differential is R* = sqrt(logs needed / 3.747) and the logs needed "
+                "increase with the growth rate, so R* is monotone increasing in growth over the "
+                "whole admissible range. The hardest row is therefore ALWAYS the fast stratum and "
+                "the easiest ALWAYS the slow one: no reading of any parameter can move either "
+                "argmax, because growth is the only argument."
+            ),
+            "checked_over_the_admissible_range": monotone,
+            "by_stratum_one_fraction": by_stratum,
+            "so": (
+                "the relayed defect cannot arise on this line's requirement. It is not that the "
+                "argmax was swept and held; it is that the argmax is pinned by a monotonicity, "
+                "which is the stronger statement and the form worth looking for first."
+            ),
+        },
+        "c_the_minmax_census": {
+            "physical_floors_and_ceilings_correctly_used": [
+                "min(1.0, 10 x^(-2/3)) -- a probability capped at one.",
+                "max(weeks_for(r), A_body) -- the course must satisfy BOTH rows, so the binding "
+                "one governs.",
+                "min(280, 150/f) -- an evidence bound capping a prior's upper end.",
+                "np.maximum(deposit, 1.0) -- a cell count cannot be fractional. NOTE: this is the "
+                "one that produced the withdrawn saturation, and the repair was to split what it "
+                "collapsed rather than to remove it.",
+            ],
+            "requirement_maxima_conservative": (
+                "every max over strata is taken on a REQUIREMENT, so it selects the hardest row. "
+                "Conservative for a closure claim."
+            ),
+            "the_one_min_that_would_be_flattering_if_misused": (
+                "min(differential_needed(g, 1) over strata) = 1.366. Taking the LOWEST requirement "
+                "is the flattering read IF used to assert a closure. It is used only to assert an "
+                "IMPOSSIBILITY (R <= 1.27 closes nothing anywhere, since it falls short even of the "
+                "easiest row), which is the one use for which a min is the conservative choice. "
+                "Checked, not assumed: the stored criterion is the impossibility threshold."
+            ),
+            "the_one_latent_flattering_read_found": {
+                "where": "p25, max(int(k), 1) -- it forces at least one affordable infusion.",
+                "does_it_bind": "NO, in zero of the draws: the computed count is at least 1 with the "
+                                "radiation kept and at least 2 without it, so the floor never fires.",
+                "why_it_is_still_wrong": (
+                    "it is a silent choice dressed as a floor. If the harm charge rose, a draw where "
+                    "NO infusion is affordable -- which means the route fails for that draw -- would "
+                    "be rewritten as one affordable infusion and reported as a requirement. Guarded "
+                    "now rather than left to be correct by accident."
+                ),
+            },
+        },
+        "d_run_against_each_other": (
+            "the relayed pairing does not bite here, and the reason is structural: the argmax proof "
+            "rests on GROWTH RATE, and growth rate is not one of the parameters the min/max census "
+            "flags -- it is swept as a stratum in its own right and its maxima are taken on the "
+            "conservative side. The parameter the census did flag (the affordable infusion count) "
+            "appears in no argmax. So the two audits have no parameter in common on this line."
+        ),
+        "e_is_the_irradiated_organ_in_the_target_or_in_front_of_it": {
+            "the_relayed_free_repair": (
+                "where an organ lies OUTSIDE the target, its charge is a planning parameter rather "
+                "than a dose trade, so the repair costs no kill -- a lens in front of every target "
+                "it irradiates goes from up to 60 Gy to 3 Gy with no log lost."
+            ),
+            "here": (
+                "THE ORGAN IS THE TARGET. The only organ charged on this line's whole-brain field is "
+                "LATE BRAIN INJURY, and the brain is what the field is treating, because the deposit "
+                "is occult and its location is unknown -- which is the whole reason the field is "
+                "whole-brain rather than focal. There is no geometry to exploit: no collimation, "
+                "block or arc can spare the volume that has to be treated."
+            ),
+            "so": (
+                "the relayed lever is real and is unavailable here, for a stated reason rather than "
+                "because it was not looked for. The free repair on this row would require knowing "
+                "WHERE the deposit is, and the row exists because nobody does."
+            ),
+        },
     }

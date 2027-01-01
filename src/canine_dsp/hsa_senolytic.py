@@ -75,7 +75,9 @@ DOXORUBICIN_CYCLES_IN_THE_BLOCK = 5
 # anthracycline's own platelet nadir (a labelled assumption: 1x none, 3x full overlap).
 PLATELET_EVENTS = (2, 46)
 OVERLAP_MULTIPLIER_ASSUMPTION = (1.0, 3.0)
-MARROW_LIMIT_NOW = 0.183          # hsa_no_gates.refile_by_injured_organ
+# READ, not copied (2027-01-01): this was a literal transcription of a figure computed elsewhere,
+# which is how a correction stops propagating.
+from .hsa_optimize import MARROW_ROOM_AFTER_REFILING as MARROW_LIMIT_NOW
 MARROW_LIMIT_BEFORE_REFILING = 0.33
 MARROW_LOAD_NOW = 0.172           # hsa_horizon STORED whole_course_loads
 

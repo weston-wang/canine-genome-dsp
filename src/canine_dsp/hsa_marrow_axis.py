@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from . import hsa_optimize as opt
 
-MARROW_ROOM_AFTER_REFILING = 0.1826
+# READ, not copied (2027-01-01): this was a transcription of a figure computed in hsa_no_gates,
+# which is how a correction stops propagating.
+from .hsa_optimize import MARROW_ROOM_AFTER_REFILING
 
 
 def reprice_marrow_protection(step: float = 0.02) -> dict:
@@ -24,7 +26,10 @@ def reprice_marrow_protection(step: float = 0.02) -> dict:
     up = opt.solve(budgets={"marrow": room + step})
     price_now = (up["worst_margin"] - base["worst_margin"]) / step
 
-    old = opt.solve()
+    # THE UNCORRECTED BASELINE MUST NOW BE ASKED FOR EXPLICITLY (2027-01-01). A bare solve() used
+    # to return it; it now returns the refiled budget, so leaving this as solve() silently compared
+    # the corrected budget against itself and inverted the finding.
+    old = opt.solve(budgets={"marrow": opt.BUDGET})
     old_up = opt.solve(budgets={"marrow": opt.BUDGET + step})
     price_then = (old_up["worst_margin"] - old["worst_margin"]) / step
 
