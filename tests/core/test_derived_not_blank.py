@@ -50,3 +50,11 @@ def test_the_primed_donor_is_charged_for_its_own_mechanism_in_the_same_run():
     assert worst < known < 1.0
     # the abstract-only series can only be a floor; the full-text series decides the rate
     assert g["rate_per_day"]["host cells, abstract, a floor"][0] < g["marrow_growth_bar_per_day"]
+
+
+def test_the_measured_class_ratio_replaces_the_entry_prior_and_says_which_way_it_points():
+    r = d.the_second_drug_reaches_the_fluid_or_not()
+    assert r["measured_ratio_total_drug"] < d.ENTRY_TO_THE_FLUID[0]   # the prior was generous
+    assert not r["reaches_it_anywhere_in_the_range"]
+    lo, hi = r["short_by_a_factor_of"]
+    assert 1.0 < lo <= hi

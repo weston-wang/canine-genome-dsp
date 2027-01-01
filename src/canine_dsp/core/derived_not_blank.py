@@ -256,3 +256,38 @@ def the_primed_donor_on_the_marrow_row(n: int = 8_000, seed: int = 67) -> dict:
         "not_shown": "that the tumour keeps the antigens the donor is primed to; a cell that drops its "
                      "presenting molecules escapes this and is the recorded antigen-loss route",
     }
+
+
+#: THE ENTRY PRIOR REPLACED BY A MEASUREMENT OF THE SAME CLASS (2027-01-01). ENTRY_TO_THE_FLUID above
+#: was a declared prior, 0.1 to 1.0 of the free level in blood. Venetoclax, the licensed BCL-2
+#: inhibitor of the same chemical class and the same protein-binding problem, has been measured in the
+#: fluid beside plasma in the same people: median 16.7 ng/mL in the fluid against 2,030 in plasma, a
+#: ratio of 0.74%, in 13 patients with paired samples (PMID 39286959, full text); a separate case
+#: reported the fluid level near the in-dish IC50 (PMID 34590164, abstract). The figure is of TOTAL
+#: drug on both sides, so it already carries the binding. A class transfer, labelled, and it replaces
+#: a prior rather than adding a claim.
+FLUID_OVER_PLASMA_MEASURED = 0.0074
+FLUID_OVER_PLASMA_SOURCE = "13 paired samples, median 16.7 against 2,030 ng/mL (PMID 39286959)"
+
+
+def the_second_drug_reaches_the_fluid_or_not() -> dict:
+    """Does an oral BCL-2-family drug reach, in the fluid, what it needs in a dish? Solved, not sampled."""
+    need_lo = DISH_TOTAL_UM[0] * SERUM_DILUTION_IN_THE_DISH
+    need_hi = DISH_TOTAL_UM[1] * SERUM_DILUTION_IN_THE_DISH
+    got_lo = PLASMA_TOTAL_UM[0] * FLUID_OVER_PLASMA_MEASURED
+    got_hi = PLASMA_TOTAL_UM[1] * FLUID_OVER_PLASMA_MEASURED
+    return {
+        "track": "FORWARD",
+        "what_it_replaces": "the declared prior ENTRY_TO_THE_FLUID, which spanned a factor of ten",
+        "measured_ratio_total_drug": FLUID_OVER_PLASMA_MEASURED,
+        "source": FLUID_OVER_PLASMA_SOURCE,
+        "level_in_the_fluid_um": (round(got_lo, 4), round(got_hi, 4)),
+        "level_the_dish_effect_needs_um": (need_lo, need_hi),
+        "short_by_a_factor_of": (round(need_lo / got_hi, 1), round(need_hi / got_lo, 1)),
+        "reaches_it_anywhere_in_the_range": got_hi >= need_lo,
+        "what_this_settles": (
+            "By mouth this drug class does not reach the fluid at the level its own dish effect was "
+            "measured at, by a factor of 27 to 1,350. So the senolytic pairing cannot be credited in the "
+            "fluid from oral dosing at any tablet dose, and the fluid row's senolytic answer is only "
+            "available by injecting into the fluid, which no product of this class is made for."),
+    }
