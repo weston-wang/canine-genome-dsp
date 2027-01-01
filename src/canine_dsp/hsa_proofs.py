@@ -516,3 +516,194 @@ def corner_propositions() -> dict:
             "P9 activator reach": p9_activator_reach(),
             "P10 unreadable is induced": p10_unreadable_is_an_induced_state(),
             "kept against a forward option": KEPT_AGAINST_A_FORWARD_OPTION}
+
+
+# =============================================================================================
+# P11-P13. WHAT R ACTUALLY IS: A MECHANISM RATIO TIMES A DELIVERY RATIO (2027-01-01, fifth pass)
+# Asked of this line: does the computed R contain the delivery term? It does NOT, and the answer
+# changes one of this line's own claims. Recorded as a correction, not as a new result.
+# =============================================================================================
+NOSE_TO_BRAIN_ANCHOR = {
+    "what_is_measured": "drug targeting efficiency = (brain/plasma exposure ratio after nasal) / "
+                        "(same ratio after intravenous). It is a RATIO OF RATIOS, not a share of "
+                        "the dose, so it is exactly the multiplier a reach figure takes.",
+    "values": {"tacrine solution, mice": "DTE 207%, direct transport 52% (Jogani 2007, PMID "
+                                         "17883890, DOI 10.1211/jpp.59.9.0003)",
+               "levetiracetam gel, mice": "DTE 182%, direct transport 46% (Goncalves 2019, PMID "
+                                          "31015006, DOI 10.1016/j.ijpharm.2019.04.047)",
+               "rotigotine in lecithin-chitosan nanoparticles, rats": "7.9x brain availability "
+                                                                     "over nasal suspension, "
+                                                                     "direct transport 97% (Saha "
+                                                                     "2023, PMID 36986712, DOI "
+                                                                     "10.3390/pharmaceutics15030851)"},
+    "transfer_written_out__rule_15": "all three are SMALL MOLECULES in rodents; the agent here is a "
+                                     "liposome whose effector is an activated monocyte. The "
+                                     "olfactory and trigeminal routes carry small molecules and, "
+                                     "with difficulty, nanoparticles; a multi-lamellar liposome is "
+                                     "larger still. So 1.8x to 2.1x is a CEILING for this agent, "
+                                     "transferred as a ceiling on EXPOSURE (reach), never on kill. "
+                                     "Rodent nasal surface per body mass is far above a dog's, "
+                                     "which pushes the same way.",
+    "the_1985_paper": "Fogler 1985 (PMID 4008926) reported that labelled muramyl tripeptide "
+                      "accumulated in mouse brain after nasal instillation. NOT IN PMC and no DOI "
+                      "is on record, so only its abstract was read; it is the reason the route is "
+                      "on the forward list and it carries NO number here. The class anchor above "
+                      "stands in for the number, with a prior and a sweep.",
+}
+
+
+def p11_R_is_a_product(n_mc: int = 200_000, seed: int = 73) -> dict:
+    """R = R_mech x R_deliv. State which term the line's computed R held, and what changes."""
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.3, 1.0, n_mc)
+    parp = 1 + f * (r.uniform(1.0, 1.4, n_mc) - 1)
+    need = {s: {n: differential_needed(g, n) for n in (1, 2, 3, 5)}
+            for s, g in STRATUM_GROWTH.items()}
+    worst1 = max(need[s][1] for s in need)
+    worst5 = max(need[s][5] for s in need)
+    return {
+        "premises": {
+            "1": "the dose the tumour feels is S_t = S_mech,t x (unbound drug in the deposit / "
+                 "the concentration the mechanism figure was measured at); likewise for brain.",
+            "2": "so R = R_mech x R_deliv with R_deliv = unbound in the deposit / unbound in "
+                 "irradiated normal brain.",
+        },
+        "what_the_line_computed": "MECHANISM ONLY, and with the tumour side DEFLATED: the f in "
+                                  "(1 + f (S - 1)) is the share of the measured effect reached at "
+                                  "brain concentration, applied to the tumour and not to the "
+                                  "brain. So the computed quantity is R_mech x (a delivery term "
+                                  "pinned at or below 1), i.e. a LOWER BOUND on R.",
+        "consequence_for_the_impossibility_threshold": "R <= %.2f is impossible BY P8 whatever the "
+                                                       "quantity, so that threshold is safe. What "
+                                                       "is NOT safe is the claim that a PARP "
+                                                       "inhibitor alone is PROVED open: that used "
+                                                       "the lower bound." % math.sqrt(OCCULT_LOGS / p1_radiation_ceiling()["supremum_logs"]),
+        "the_correction": {
+            "claim_as_made": "a PARP inhibitor alone is proved open for every admissible value "
+                             "(range to 1.4, against R* 1.47 to 1.53 in five fractions).",
+            "claim_as_it_stands": "PROVED OPEN ONLY IF R_deliv <= %.3f in five fractions and "
+                                  "<= %.3f in one. The second is the binding one: it is barely "
+                                  "above parity, so the proof rests on the deposit being no "
+                                  "better perfused than irradiated normal brain."
+                                  % (worst5 / 1.4, worst1 / 1.4),
+            "R_deliv_that_would_close_it": {f"{n} fractions": round(max(need[s][n] for s in need) / 1.4, 3)
+                                            for n in (1, 2, 3, 5)},
+            "the_exact_reading_at_PARITY_delivery": {
+                "what_parity_means": "the agent reaches its assay concentration in the deposit AND "
+                                     "in normal brain, i.e. f = 1 on both sides, R = R_mech.",
+                "at_the_top_of_the_class_range_R_1.4__one_fraction": {
+                    st: ("CLOSES" if 1.4 >= need[st][1] else "still open")
+                    for st in need},
+                "so": "the proved-open claim does NOT survive parity delivery at the top of the "
+                      "class range for the slow and middle strata, where R* in one fraction is "
+                      "%.3f and %.3f against 1.4. It survives for the fast stratum (%.3f) and for "
+                      "every stratum in five fractions (%.3f to %.3f)."
+                      % (need["slow"][1], need["band"][1], need["fast"][1],
+                         need["slow"][5], need["fast"][5])},
+            "share_of_the_joint_prior_closing__one_fraction_fast": round(float(
+                (parp * r.uniform(1.0, 1.3, n_mc) >= worst1).mean()), 3),
+        },
+        "where_this_leaves_the_row": "OPEN still, and for a sharper reason: the row now turns on "
+                                      "ONE number, the unbound ratio between a non-enhancing "
+                                      "deposit and irradiated normal brain, which P12 bounds at or "
+                                      "below 1 for any barrier-limited agent. At that bound the "
+                                      "five-fraction course stays open everywhere; a one- or "
+                                      "two-fraction course would close the slow and middle strata "
+                                      "if the class range reached its top, which is a CLASS "
+                                      "ASSUMPTION and not a measurement.",
+        "needs_data": "R_deliv for one agent in a non-enhancing deposit. Nothing else moves it.",
+    }
+
+
+def p12_selectivity_by_delivery() -> dict:
+    """Can the delivery term be engineered? Not at THIS lesion, and the reason is its definition."""
+    return {
+        "premises": {
+            "1": "this row is the OCCULT deposit: under a millimetre, behind an intact barrier "
+                 "(the line's own definition, and why the activator's reach prior sits near zero). "
+                 "Operationally that is a lesion that does not enhance on contrast.",
+            "2": "a drug reaching cells inside such a deposit crosses the same barrier as the drug "
+                 "reaching the normal brain in the radiation field, because there is no other way "
+                 "in and the field contains both.",
+        },
+        "theorem": "for a barrier-limited agent at a NON-ENHANCING deposit, R_deliv <= 1. Proof: "
+                   "numerator and denominator are fed through the same intact barrier from the "
+                   "same plasma, and the deposit adds diffusion distance and interstitial "
+                   "pressure, both of which lower the numerator.",
+        "corollary_that_kills_the_obvious_fix": "an agent selective BECAUSE it only enters where "
+                                                "the barrier is broken (a liposome, a nanoparticle, "
+                                                "an antibody-drug conjugate) has R_deliv near ZERO "
+                                                "here, not above one. Selectivity by barrier and "
+                                                "reach behind an intact barrier are the SAME "
+                                                "property with opposite signs: an agent cannot have "
+                                                "both. This is why the line's delivery axis kept "
+                                                "returning nothing for this row while returning "
+                                                "real options for every other site.",
+        "what_is_left_and_it_is_engineerable": {
+            "cell-intrinsic retention": "selectivity that does not read the barrier at all: the "
+                                        "drug distributes equally and is RETAINED only by the "
+                                        "tumour cell (target-mediated trapping, a transporter the "
+                                        "tumour expresses, metabolic activation inside the cell). "
+                                        "R_deliv is then bounded by the expression ratio between "
+                                        "tumour and neuron, which is a property of the construct "
+                                        "and of the target, not of the vessel. FORWARD.",
+            "what_this_tumour_offers_as_a_handle": "it is a vessel-lining tumour, so its candidate "
+                                                   "handles are endothelial rather than neural. "
+                                                   "NOT SCORED: no measured unbound ratio for any "
+                                                   "such construct in a non-enhancing deposit "
+                                                   "exists on this line's record, and inventing "
+                                                   "one would be the tuning this line forbids. It "
+                                                   "stays on the forward list with this reason.",
+            "locally_at_the_lesion": "RULED OUT BY GEOMETRY, not by a bar: the deposit is occult, "
+                                      "so there is no place to put the needle. Unchanged.",
+        },
+        "so": "the mechanism cap of 1.2 for a p53-intact clone cannot be lifted by swapping the "
+              "molecule (P8), and the delivery term cannot be lifted by swapping the formulation "
+              "(here). What remains is a different mechanism (PARP, shown) or retention inside the "
+              "cell (forward, unscored).",
+    }
+
+
+def p13_nasal_route_and_whether_any_route_suffices(n_mc: int = 200_000, seed: int = 79) -> dict:
+    r9 = p9_activator_reach()
+    r = np.random.default_rng(seed)
+    iv = r.beta(1.0, 3.0, n_mc)                       # the line's existing reach prior
+    mult = r.uniform(1.0, 2.1, n_mc)                  # class anchor as a CEILING; 1 = no gain
+    nasal = np.minimum(iv * mult, 1.0)
+    out = {}
+    for s in STRATUM_GROWTH:
+        star = r9["r_star"][s]["72 weeks"]["phi 1"]
+        out[s] = {
+            "r_star_72wk_phi1": star,
+            "share_of_the_nasal_prior_meeting_it": round(float((nasal >= star).mean()), 4),
+            "share_of_the_intravenous_prior_meeting_it": round(float((iv >= star).mean()), 4),
+        }
+    return {
+        "anchor": NOSE_TO_BRAIN_ANCHOR,
+        "prior": "reach by the nasal route = intravenous reach x U(1.0, 2.1), capped at 1. The "
+                 "multiplier is the drug-targeting-efficiency ceiling; its low end is 'no gain', "
+                 "because the transfer is from small molecules to a liposome.",
+        "by_stratum": out,
+        "the_route_independent_answer": "where r* > 1 NO route can satisfy it, and the reason is "
+                                        "not the route: r is the share of the agent's own body "
+                                        "kill that arrives, so r <= 1 by construction. Raising the "
+                                        "kill itself is what the whole-course toxicity gate "
+                                        "forbids. That is the slow stratum at phi = 1 on the "
+                                        "recorded 72-week course (r* = %.2f); at 144 weeks r* "
+                                        "falls to %.2f and the question returns to delivery."
+                                        % (r9["r_star"]["slow"]["72 weeks"]["phi 1"],
+                                           r9["r_star"]["slow"]["144 weeks"]["phi 1"]),
+        "so_the_nasal_route": "does not close the row in any stratum: a doubling of a reach whose "
+                              "prior mean is 0.25 does not reach 0.83. It is kept on the forward "
+                              "list because it raises reach at no added organ load, and because "
+                              "the only paper on this agent by this route was never read in full.",
+        "what_would_have_to_be_true": "reach above the r* values above. For the fast stratum that "
+                                      "is 0.83, which the class anchor cannot deliver from a prior "
+                                      "mean of 0.25 even at its ceiling.",
+    }
+
+
+def delivery_propositions() -> dict:
+    return {"P11 R is a product": p11_R_is_a_product(),
+            "P12 selectivity by delivery": p12_selectivity_by_delivery(),
+            "P13 nasal route": p13_nasal_route_and_whether_any_route_suffices()}

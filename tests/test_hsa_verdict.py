@@ -140,9 +140,38 @@ def test_the_differential_bound_holds_for_every_schedule_and_ratio():
 
 def test_the_corner_is_read_from_the_store_and_the_negative_result_is_kept(line):
     c = line["verdict"]["corner"]
-    assert c["parp_alone_proved_open"] and c["stack_crosses_the_threshold"]
+    # WITHDRAWN 2027-01-01 the same session: this line asserted parp_alone_proved_open is True,
+    # which was the claim the delivery decomposition corrected. A test pinned to a conclusion
+    # defends that conclusion, so it is re-pointed at the reason instead of the verdict.
+    assert c["stack_crosses_the_threshold"]
     assert c["activator_reach_needed_72_weeks_phi_1"]["slow"] > 1.0      # WHY no delivery closes it there
     assert c["activator_reach_needed_72_weeks_phi_1"]["fast"] < 1.0      # and why delivery is the lever here
     assert c["sensitised_course_is_not_an_upgrade_on_the_joint_prior"] is True
     hi, lo = c["deposit_tail_bound_above_1602_and_4472_cells"]
     assert lo < hi < 0.1                                                 # a tail, not an evenly filled range
+
+
+def test_the_selectivity_ratio_is_a_product_and_the_corrected_claim_is_the_stored_one(line):
+    from canine_dsp import hsa_proofs as P
+    c = line["verdict"]["corner"]
+    # the withdrawn claim may not come back: PARP alone is open only under a delivery ratio near 1
+    assert c["parp_alone_proved_open"] is False
+    assert 1.0 < c["parp_alone_open_only_if_delivery_ratio_at_most"] < 1.05
+    assert c["nasal_route_meets_the_reach_requirement"] is False
+    # fewer fractions demand less of delivery, which is why the one-fraction reading binds
+    d = c["R_deliv_that_would_close_it"]
+    assert d["1 fractions"] < d["2 fractions"] < d["3 fractions"] < d["5 fractions"]
+    # and the impossibility threshold, which does NOT depend on the decomposition, still holds
+    assert "1.27" in P.p11_R_is_a_product()["consequence_for_the_impossibility_threshold"]
+
+
+def test_no_route_can_satisfy_a_reach_requirement_above_one(line):
+    from canine_dsp import hsa_proofs as P
+    p13 = P.p13_nasal_route_and_whether_any_route_suffices()
+    assert p13["by_stratum"]["slow"]["r_star_72wk_phi1"] > 1.0
+    assert p13["by_stratum"]["slow"]["share_of_the_nasal_prior_meeting_it"] == 0.0
+    # the nasal route is a real gain and still not enough: it must not be dropped OR credited
+    for s in ("band", "fast"):
+        v = p13["by_stratum"][s]
+        assert v["share_of_the_nasal_prior_meeting_it"] > v["share_of_the_intravenous_prior_meeting_it"]
+        assert v["share_of_the_nasal_prior_meeting_it"] < 0.5

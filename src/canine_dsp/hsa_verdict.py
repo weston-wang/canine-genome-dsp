@@ -150,6 +150,14 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "unreadable_at_the_operation_bound": p10["bound"]["N0 = 10^6 (the scan limit), x = 173"],
         "sensitised_course_is_not_an_upgrade_on_the_joint_prior": P.KEPT_AGAINST_A_FORWARD_OPTION["do_not_drop"],
     }
+    p11 = P.p11_R_is_a_product()
+    out["corner"]["R_deliv_that_would_close_it"] = p11["the_correction"]["R_deliv_that_would_close_it"]
+    out["corner"]["parp_alone_proved_open"] = False      # CORRECTED: only under R_deliv <= ~1.01
+    out["corner"]["parp_alone_open_only_if_delivery_ratio_at_most"] = \
+        p11["the_correction"]["R_deliv_that_would_close_it"]["1 fractions"]
+    out["corner"]["nasal_route_meets_the_reach_requirement"] = any(
+        v["share_of_the_nasal_prior_meeting_it"] > 0.5
+        for v in P.p13_nasal_route_and_whether_any_route_suffices()["by_stratum"].values())
     if robustness:                                  # ~45 s; input uncertainty, never a share of dogs
         out["robustness_course_x_scaling"] = R.joint_sweep_derived()["t_cell"]
         j = R.open_rows_joint()
@@ -196,7 +204,11 @@ STORED["proofs"] = {
 STORED["corner"] = {
     "deposit_tail_bound_above_1602_and_4472_cells": (0.073, 0.0368),
     "differential_needed_five_fractions": {"slow": 1.474, "band": 1.49, "fast": 1.527},
-    "parp_alone_proved_open": True,
+    "parp_alone_proved_open": False,
+    "parp_alone_open_only_if_delivery_ratio_at_most": 1.01,
+    "R_deliv_that_would_close_it": {"1 fractions": 1.01, "2 fractions": 1.037,
+                                    "3 fractions": 1.057, "5 fractions": 1.091},
+    "nasal_route_meets_the_reach_requirement": False,
     "stack_crosses_the_threshold": True,
     "activator_reach_needed_72_weeks_phi_1": {"slow": 1.09, "band": 0.93, "fast": 0.83},
     "unreadable_at_the_operation_bound": 0.00019,

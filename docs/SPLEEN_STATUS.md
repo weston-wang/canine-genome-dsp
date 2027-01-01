@@ -6074,3 +6074,47 @@ the stratum above the plain-radiation size only.
 THE CORNER NOW: p53-intact clone, above about 1,600 to 4,500 cells (at most 4% to 7% of the deposit
 prior), in a slow tumour at phi near 1 (where no delivery of the activator suffices), or elsewhere
 with reach below the P9 value. Reachable, not deep enough.
+
+## The selectivity ratio is a product, and that corrects one of this line's own claims (2027-01-01)
+
+P11. R = R_mech x R_deliv, with R_deliv = unbound drug in the deposit / unbound drug in irradiated
+normal brain. THE LINE'S COMPUTED R HELD THE MECHANISM TERM ONLY, and with the tumour side deflated
+(the f in 1 + f(S - 1) is the share of the measured effect reached at brain concentration, applied
+to the tumour and not to the brain). So the computed quantity is a LOWER BOUND on R.
+- The impossibility threshold (R <= 1.27 can never close the row) is SAFE: it follows from P1
+  whatever quantity R names.
+- The claim "a PARP inhibitor alone is PROVED OPEN" is NOT safe and is WITHDRAWN as stated. It
+  holds only if R_deliv <= 1.01 (one fraction), 1.04 (two), 1.06 (three), 1.09 (five).
+- At PARITY delivery and the top of the class range (R = 1.4), one fraction CLOSES the slow and
+  middle strata (R* 1.366 and 1.380) and leaves the fast stratum open (1.414). Five fractions stay
+  open everywhere. The top of that range is a class assumption, not a measurement.
+- The test that asserted the withdrawn claim was re-pointed at the reason.
+
+P12. For a NON-ENHANCING deposit, R_deliv <= 1 for any barrier-limited agent: the drug reaching the
+deposit and the drug reaching normal brain in the same field come through the same intact barrier
+from the same plasma, and the deposit adds diffusion distance and interstitial pressure. Corollary
+that kills the obvious fix: an agent selective because it only enters where the barrier is broken
+(liposome, nanoparticle, antibody conjugate) has R_deliv near ZERO here, not above one. Selectivity
+by barrier and reach behind an intact barrier are the same property with opposite signs. That is why
+the delivery axis kept returning nothing for this row and real options for every other site. What
+remains and IS engineerable: selectivity by retention inside the cell (target-mediated trapping, a
+transporter, metabolic activation), whose ratio is a property of the construct and the target rather
+than of the vessel. FORWARD, UNSCORED: no measured unbound ratio for such a construct in a
+non-enhancing deposit exists on this record, and inventing one is the tuning this line forbids.
+
+P13. The nasal route, with a class anchor in place of the unread 1985 paper. Drug targeting
+efficiency (a ratio of brain-to-plasma ratios, which is exactly the multiplier a reach figure takes)
+is 182% to 207% for small molecules in rodents (Jogani 2007, PMID 17883890, DOI
+10.1211/jpp.59.9.0003; Goncalves 2019, PMID 31015006, DOI 10.1016/j.ijpharm.2019.04.047), and a
+nanoparticle reached 97% direct transport (Saha 2023, PMID 36986712, DOI
+10.3390/pharmaceutics15030851). Transfer written out: small molecules in rodents to a liposome whose
+effector is a monocyte, so 1.8x to 2.1x is a CEILING, on exposure only, never on kill. Applied to the
+reach prior: the nasal route raises the share of the prior meeting r* from 0.5% to 10% (fast) and
+0.04% to 7% (band), and 0 to 0 (slow). IT DOES NOT CLOSE THE ROW IN ANY STRATUM, and is kept on the
+forward list because it raises reach at no added organ load. Fogler 1985 (PMID 4008926) is not in PMC
+and has no DOI on record, so it carries no number; the class anchor stands in its place.
+
+ROUTE-INDEPENDENT: where r* > 1 no route can satisfy it, because r is the share of the agent's own
+body kill that arrives and is at most 1 by construction, and raising the kill is what the
+whole-course toxicity gate forbids. That is the slow stratum at phi = 1 on the recorded 72-week
+course (r* = 1.09); at 144 weeks r* falls to 0.91 and the question returns to delivery.
