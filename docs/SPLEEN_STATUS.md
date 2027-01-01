@@ -5983,3 +5983,49 @@ Still uncalled, deliberately: `hsa_senolytic`, `hsa_marrow_graft` (scored and re
 `hsa_objective` (the 104-week alternative), `hsa_closed_means_zero` (superseded: its headline is a
 share of dogs). Forward results (sensitised radiation, the p53 two-ended answer) are in the verdict
 on the forward track and, by design, not in the in-hand programme. Activator length stays a sweep.
+
+## Every row as a proposition, then its failure region, then the sweep (2027-01-01)
+
+Wes: "what I'm looking for is as if you are proving a math theorem - don't necessarily need all the
+data although it would help." Module `hsa_proofs` (read by `hsa_verdict.verdict()`, so by the audit).
+Order of reporting from now on: the proof, the exact region where it fails, the swept share last.
+
+P1. No fractionation of whole-brain radiation exceeds 2 x 120 x beta / ln10 = 3.75 logs. Proof:
+kill = alpha D + beta Q, tolerance D + Q/2 <= 120, so kill < 240 beta. Independent of alpha, fraction
+number and dose. Six logs are needed for the occult bound. Holds for every schedule.
+
+P2. Brain deposit. Closed iff log10 N0 <= L - (1 - kappa) g T / ln10 when the brain-reaching kill
+kappa (in units of growth) is at most 1, and iff log10 N0 <= L + (kappa - 1) g A / ln10 above 1.
+So a deposit a T cell cannot read, with no activator in brain, of 10^3.75 cells or more is OPEN for
+every fractionation, growth rate and course length. In hand: closed up to 484 / 357 / 173 cells.
+Every occult deposit closes iff kappa >= 1.50 / 1.28 / 1.14 (slow / band / fast).
+
+P3 (forward). Sensitised radiation closes every occult deposit iff S_eff >= S* = 1.47 / 1.49 / 1.53.
+p53-intact clone, one sensitiser: the whole admissible range (<= 1.2) is below S*, so OPEN for every
+admissible value. p53-lost clone: failure region f (S - 1) < S* - 1; closed for every delivery share
+once S >= 2.58 / 2.63 / 2.76; at the weakest measured S (1.9) it needs f >= 0.53 / 0.54 / 0.59.
+
+P4. A kill below growth never reaches zero at any dose or duration (N(t) >= N0). Covers the
+anthracycline block, the brain alkylators, the tablet brake, arginine depletion, the PI3K candidate.
+
+P5. A depleting enzyme cannot lower the fluid around the cell below the floor its neighbours keep,
+at any systemic dose. Needs one observation only: in vivo the tumours slowed and did not regress.
+
+P6. Body sites at phi = 1: closed iff g >= g*(A) = ln N_left / [(kappa + b - 1)(A - 112) - (rho -
+kappa_block) 112]. A THRESHOLD IN GROWTH: g* = 0.059 / 0.035 / 0.026 / 0.020 per day at 36 / 72 /
+104 / 140 weeks. The "unresolved band" is the spread of N_left in that inequality, not chance. The
+inequality brackets the simulation to within 0.4% of draws. Weeks needed: 91 for the median slow
+tumour, 155 at the slowest admissible growth, 180 with the burden also at its 95th centile, against
+a harm cap of 150 weeks / (the activator's own share of its harm).
+
+STORED VERDICTS. Closed: body sites, every tumour with g >= g*(A, N_left). Brain deposits up to
+484 / 357 / 173 cells. Open, all REACHABLE BUT NOT DEEP ENOUGH (none is unreachable): body sites
+below g*; brain deposits above those sizes with kappa <= 1. Forward track, separate: p53-lost brain
+clone closed outside the weak-delivery corner; p53-intact proved open for one sensitiser.
+
+Robustness beneath (hsa_reapproach.open_rows_joint, body_rows_joint): brain row at zero inside a
+survivable course in 0.97 to 0.99 of the joint prior in hand, dominant unknown deposit size; forward
+0.72 (one sensitiser) and 0.53 (two), dominant unknown the gut and mouth charge, which is a class
+assumption, so the forward course LOSES to plain radiation on the joint prior because its harm fails
+the gate more often than its depth is needed. Corner no real combination closes: p53-intact,
+unreadable, above about 1,600 to 4,500 cells, activator reach below about 0.4.

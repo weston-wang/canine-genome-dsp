@@ -34,7 +34,7 @@ IN_HAND_DRUG_ROWS = ("targeted toxin, one cycle", "macrophage activator")
 BRAIN_COURSE = "30 Gy in 5"     # whole-brain, day R.RT_DAY; in hand
 
 #: Modules the status file cites for the current answer. Each must be reachable from the audit.
-MODULES_THE_REPORT_CITES = ("hsa_verdict", "hsa_reapproach", "hsa_strata", "hsa_brain_prophylaxis",
+MODULES_THE_REPORT_CITES = ("hsa_verdict", "hsa_proofs", "hsa_reapproach", "hsa_strata", "hsa_brain_prophylaxis",
                             "hsa_net_survival", "hsa_horizon")
 
 
@@ -118,8 +118,30 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
             "every_organ_inside_the_gate_share_of_prior": harm["every_organ_inside_the_gate"],
         },
     }
-    if robustness:                                  # ~25 s; input uncertainty, never a share of dogs
+    from . import hsa_proofs as P                    # the verdict's FORM: proof, region, then sweep
+    p1, p2, p3, p6 = (P.p1_radiation_ceiling(), P.p2_brain_deposit(),
+                      P.p3_sensitised_radiation(), P.p6_body_sites())
+    out["proofs"] = {
+        "radiation_supremum_logs": p1["supremum_logs"],
+        "brain_in_hand_closes_up_to_cells": {s: p2["by_stratum"][s]["cells"] for s in STRATA},
+        "brain_kill_multiple_needed_for_every_occult_deposit": {
+            s: p2["by_stratum"][s]["kappa_needed_for_every_occult_deposit"] for s in STRATA},
+        "sensitiser_threshold": {s: p3["by_stratum"][s]["S_star"] for s in STRATA},
+        "p53_intact_one_sensitiser_open_for_every_admissible_value": all(
+            1.2 < p3["by_stratum"][s]["S_star"] for s in STRATA),
+        "body_growth_threshold_at_72_weeks": p6["g_star_per_day"]["72 weeks"],
+        "body_weeks_needed_at_the_unfavourable_end":
+            p6["unfavourable_end_of_everything_at_once"]["weeks_needed"],
+        "inequality_vs_simulation_worst_disagreement": max(
+            max(v.values()) for v in p6["the_inequality_against_the_simulation"].values()),
+    }
+    if robustness:                                  # ~45 s; input uncertainty, never a share of dogs
         out["robustness_course_x_scaling"] = R.joint_sweep_derived()["t_cell"]
+        j = R.open_rows_joint()
+        out["robustness_brain_joint"] = {
+            row: {t: v["share_of_joint_prior_at_zero_inside_a_survivable_course"]
+                  for t, v in tr.items()} for row, tr in j["brain"].items()}
+        out["corner_no_real_combination_closes"] = j["the_corner_no_real_combination_closes"]
     return out
 
 
@@ -147,6 +169,14 @@ STORED = {
         "binding_organ_gut_and_mouth": 0.228,
         "every_organ_inside_the_gate_share_of_prior": 0.732,
     },
+}
+STORED["proofs"] = {
+    "radiation_supremum_logs": 3.747,
+    "brain_in_hand_closes_up_to_cells": {"slow": 484, "band": 357, "fast": 173},
+    "brain_kill_multiple_needed_for_every_occult_deposit": {"slow": 1.5, "band": 1.284, "fast": 1.141},
+    "sensitiser_threshold": {"slow": 1.474, "band": 1.49, "fast": 1.527},
+    "p53_intact_one_sensitiser_open_for_every_admissible_value": True,
+    "body_growth_threshold_at_72_weeks": 0.0349,
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 

@@ -1203,3 +1203,201 @@ BRAIN_VERDICT.update({
                    "6.9% (was charged at the plain 3.5%), gut and mouth at class MTD 0.23, all "
                    "organs inside the gate in 0.73 of the prior.",
 })
+
+
+# ---------------------------------------------------------------------------------------------
+# EVERY OPEN ROW AS A COMPUTED VERDICT OVER ITS JOINT PRIOR (2027-01-01)
+# Wes: "Did you forget the computational aspect again". The open rows had been reported one
+# unknown at a time, or as forward work. Here every bounded unknown a row rests on is drawn
+# TOGETHER, the row is scored as "cells at zero inside a course every organ survives", the
+# dominant unknown is named, and the row is also read with every prior at its bad end at once.
+# Shares below are ROBUSTNESS over inputs (never a share of dogs) EXCEPT deposit size, which is
+# between-dog variation and is therefore also reported as the size each draw closes up to.
+# ---------------------------------------------------------------------------------------------
+def _limit_v(g, gref, phi, r, visible, m, v, logs, weeks=72.0, rt_day=RT_DAY):
+    """_deposit_limit for arrays (same piecewise arithmetic; a test holds the two equal)."""
+    sc = (gref / g) ** (1 - phi)
+    act_end, vac0 = weeks * 7.0, 30.0
+    vac_end = 30.0 + H.RECOMMENDED.vaccine_years * 365
+    ts = sorted({0.0, vac0, rt_day, act_end, vac_end})
+    ln, best = np.zeros_like(g), np.zeros_like(g)
+    for t0, t1 in zip(ts[:-1], ts[1:]):
+        if t0 == rt_day:
+            ln = ln - logs * np.log(10)
+            best = np.minimum(best, ln)
+        k = r * m * g * sc * (t0 < act_end) + visible * v * g * sc * (vac0 <= t0 < vac_end)
+        ln = ln + (g - k) * (t1 - t0)
+        best = np.minimum(best, ln)
+    return np.minimum(np.exp(-best), 1e30)
+
+
+OPEN_ROW_PRIORS = {
+    "largest deposit at the operation": "DEPOSIT_PRIOR (rho U(0.67,1.5), 1-10 deposits), kept to "
+                                        "the occult range; BETWEEN-DOG variation.",
+    "radiation depth": "N(2.86, 0.17) logs at 30 Gy in 5 (hsa_brain_prophylaxis, 5-95% 2.57-3.14).",
+    "phi": "PHI_DERIVED, T-cell exponent.",
+    "activator reach into brain": "Beta(1, 3); never had an entry, mass near zero.",
+    "activator and vaccine strength": "the line's own draws (H.draw), not medians.",
+    "p53 lost in the deposit's clone": "Bernoulli on p53_prior (median weight 0.30).",
+    "sensitiser enhancement": "lost U(1.9, 3.0); intact U(1.0, 1.2); second sensitiser U(1.0, 1.4) "
+                              "stacked between the larger and the product; share of the effect "
+                              "reached at brain concentration U(0.3, 1.0).",
+    "late brain injury": "probit on the 12-of-83 anchor, slope U(0.5, 2.0); sensitised brain "
+                         "factor U(1.0, 1.2).",
+    "gut and mouth, marrow": "CLASS AT MTD, Beta on 1 of 6, one charge per sensitiser, each to "
+                             "its own organ.",
+    "anaesthesia": "five episodes, log-uniform between the healthy and sick dog rates.",
+}
+
+
+def open_rows_joint(n: int = 200_000, seed: int = 61) -> dict:
+    from scipy.stats import norm
+    from .hsa_net_survival import (HEALTHY_DOG_ANAESTHETIC_RISK as LO,
+                                   SICK_DOG_ANAESTHETIC_RISK as HI)
+    r = np.random.default_rng(seed)
+    base = S._patient(H.draw(n, seed), seed + 7)
+    g_all, lo, hi = base["g"], *S.BOUNDARIES[72]
+    gref = float(np.median(g_all))
+    m, v = base["m0"], base["vaccine"]
+    # --- the unknowns, drawn together
+    rho, cnt = r.uniform(0.67, 1.5, n), np.exp(r.uniform(0, np.log(10), n))
+    n0 = (1 - r.uniform(0, 1, n) ** (1 / cnt)) ** (-rho)
+    occult = n0 <= OCCULT_CEILING_CELLS
+    rt = r.normal(2.86, 0.17, n)
+    phi, reach = phi_prior(n, seed + 1), r.beta(1.0, 3.0, n)
+    lost = r.uniform(0, 1, n) < r.uniform(0.30, 0.66, n) * r.uniform(0.3, 1.0, n)
+    f = r.uniform(0.3, 1.0, n)
+    s_k = np.where(lost, r.uniform(1.9, 3.0, n), r.uniform(1.0, 1.2, n))
+    s_d = r.uniform(1.0, 1.4, n)
+    both = np.maximum(s_k, s_d) + r.uniform(0, 1, n) * (s_k * s_d - np.maximum(s_k, s_d))
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+
+    def logs(s):
+        se = 1 + f * (s - 1)
+        return rt / 2.86 * 5 * (a * se * 6.0 + b * se ** 2 * 36.0) / np.log(10)
+    an = WBRT_LATE_INJURY_ANCHOR
+    z0 = norm.ppf(r.beta(an["events"] + 0.5, an["dogs"] - an["events"] + 0.5, n))
+    slope, sb = r.uniform(0.5, 2.0, n), r.uniform(1.0, 1.2, n)
+    late_plain = norm.cdf(z0 - slope * np.log2(an["bed2"] / 120.0))
+    d = 6.0 * sb
+    late_sens = norm.cdf(z0 - slope * np.log2(an["bed2"] / (5 * d * (1 + d / 2.0))))
+    gut, marrow = r.beta(2.0, 6.0, n), r.beta(2.0, 6.0, n)
+    anaes = 1 - (1 - np.exp(r.uniform(np.log(LO), np.log(HI), n))) ** 5
+    B = H.BUDGET
+    tracks = {
+        "in hand: whole-brain radiation": (rt, (late_plain < B) & (anaes < B)),
+        "forward: radiation + repair-kinase inhibitor": (
+            logs(s_k), (late_sens < B) & (gut < B) & (anaes < B)),
+        "forward: radiation + both sensitisers": (
+            logs(both), (late_sens < B) & (gut < B) & (marrow < B) & (anaes < B)),
+    }
+    unknowns = {"largest deposit": np.log(n0), "radiation depth": rt, "phi": phi,
+                "activator reach into brain": reach, "activator strength": m,
+                "p53 lost": lost.astype(float), "sensitiser enhancement": s_k,
+                "share of the effect at brain concentration": f,
+                "gut and mouth charge": gut, "late brain injury": late_sens}
+    out = {"priors": OPEN_ROW_PRIORS, "brain": {}}
+    for sname, smask in (("slow", g_all < lo), ("band", (g_all >= lo) & (g_all < hi)),
+                         ("fast", g_all >= hi)):
+        for vis in (1, 0):
+            row = {}
+            sel = smask & occult
+            for tname, (lg, ok) in tracks.items():
+                lim = _limit_v(g_all, gref, phi, reach, vis, m, v, lg)
+                depth, closed = lim >= n0, (lim >= n0) & ok
+                c = closed[sel]
+                dom = {}
+                for uname, u in unknowns.items():
+                    us = u[sel]
+                    if np.ptp(us) == 0:
+                        continue
+                    hi_half = us > np.median(us) if uname != "p53 lost" else us > 0.5
+                    if hi_half.all() or (~hi_half).all():
+                        continue
+                    dom[uname] = round(float(abs(c[hi_half].mean() - c[~hi_half].mean())), 3)
+                top = sorted(dom, key=dom.get, reverse=True)[:2]
+                whole = _limit_v(g_all, gref, phi, reach, vis, m, v, lg) >= OCCULT_CEILING_CELLS
+                row[tname] = {
+                    "share_of_joint_prior_at_zero_inside_a_survivable_course": round(float(c.mean()), 3),
+                    "of_which_depth_alone": round(float(depth[sel].mean()), 3),
+                    "survivable_alone": round(float(ok[sel].mean()), 3),
+                    "share_where_EVERY_occult_deposit_closes_and_survivable":
+                        round(float((whole & ok)[sel].mean()), 3),
+                    "dominant_unknown": top[0], "second": top[1],
+                    "swing_of_the_dominant_unknown": dom[top[0]],
+                }
+                if tname.startswith("forward"):
+                    for nm, pm in (("if_p53_lost", lost), ("if_p53_intact", ~lost)):
+                        row[tname][nm] = round(float(closed[sel & pm].mean()), 3)
+            out["brain"][f"{sname} / {'readable by a T cell' if vis else 'unreadable (routes 4, 14)'}"] = row
+    # --- every prior at its unfavourable end AT ONCE
+    gm = {"slow": 0.0287, "band": 0.0505, "fast": 0.102}
+    worst = {}
+    for sname, gs in gm.items():
+        ph = 1.0 if gs < gref else 0.0               # the end of phi that is bad for THIS stratum
+        one = lambda x: np.array([x], float)         # noqa: E731
+        se = 1 + 0.3 * (1.0 - 1)                     # intact clone, weakest enhancement: no gain
+        lg = (2.86 - 1.645 * 0.17) * 5 * (a * se * 6 + b * se ** 2 * 36) / np.log(10) / 2.86
+        lim = float(_limit_v(one(gs), gref, one(ph), one(0.0), 0, one(float(np.quantile(m, .05))),
+                             one(float(np.quantile(v, .05))), one(lg))[0])
+        worst[sname] = {"closes_a_largest_deposit_up_to_cells": int(lim),
+                        "against_the_bound": int(OCCULT_CEILING_CELLS),
+                        "verdict": "OPEN", "logs_short": round(float(np.log10(1e6 / lim)), 2)}
+    out["brain_at_the_unfavourable_end_of_every_prior_at_once"] = {
+        "the_end_taken": "largest deposit at the scan limit, unreadable by a T cell, p53 intact, "
+                         "enhancement 1.0, radiation at its 5th centile, activator reach 0, harm "
+                         "at its 95th centile (inside the gate for radiation alone)",
+        **worst}
+    # --- the corner no real combination closes, with its computation
+    best_lg, best_ok = tracks["forward: radiation + both sensitisers"]
+    corner = {}
+    for sname, smask in (("slow", g_all < lo), ("band", (g_all >= lo) & (g_all < hi)),
+                         ("fast", g_all >= hi)):
+        sel = smask & occult & ~lost
+        lim0 = _limit_v(g_all, gref, phi, np.zeros(n), 0, m, v, best_lg)[sel]
+        lim_r = _limit_v(g_all, gref, phi, reach, 0, m, v, best_lg)[sel]
+        corner[sname] = {
+            "deposit_size_above_which_it_is_open_at_reach_0_median_cells": int(np.median(lim0)),
+            "p5_p95_cells": [int(q) for q in np.quantile(lim0, [0.05, 0.95])],
+            "share_of_joint_prior_inside_the_corner":
+                round(float((lim_r < n0[sel]).mean() * (~lost)[smask & occult].mean()), 4),
+            "activator_reach_that_would_empty_it_median": round(float(np.median(
+                reach[sel][lim_r >= OCCULT_CEILING_CELLS])) if (lim_r >= OCCULT_CEILING_CELLS).any()
+                else float("nan"), 2),
+        }
+    out["the_corner_no_real_combination_closes"] = {
+        "what_it_is": "a brain deposit whose clone kept p53, that a T cell cannot read, larger "
+                      "than the size below, in a dog where too little of the macrophage "
+                      "activator's kill arrives in brain.",
+        "why_nothing_closes_it": "radiation is capped at 3.75 logs by the brain; both sensitisers "
+                                 "stacked give a p53-intact clone 3.8 logs at the median; nothing "
+                                 "else in the catalogue both reaches it and removes cells.",
+        "kind": "REACHABLE BUT NOT DEEP ENOUGH",
+        **corner}
+    return out
+
+
+def body_rows_joint(table: np.ndarray | None = None, n: int = 200_000, seed: int = 23) -> dict:
+    """The slow and middle growth strata at body sites: course length, scaling and the share of
+    the harm that is the activator's own, drawn together. Survivable by construction: the course
+    is capped where the activator's own harm meets the gate (150 weeks / attributable share)."""
+    from scipy.interpolate import RegularGridInterpolator
+    table = grid() if table is None else table
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.17, 1.0, n)
+    weeks = r.uniform(36.0, np.minimum(280.0, 150.0 / f))
+    phi = phi_prior(n, seed + 1)
+    out = {}
+    for k, name in enumerate(("slow", "band", "fast")):
+        c = RegularGridInterpolator((WEEKS, PHIS), table[:, :, k])(np.c_[weeks, phi]) >= 0.995
+        sw = {u: round(float(abs(c[x > np.median(x)].mean() - c[x <= np.median(x)].mean())), 3)
+              for u, x in (("phi", phi), ("course length", weeks))}
+        out[name] = {
+            "share_of_joint_prior_where_every_dog_of_the_stratum_reaches_zero": round(float(c.mean()), 3),
+            "dominant_unknown": max(sw, key=sw.get), "swings": sw,
+            "at_the_unfavourable_end_of_both_at_once__36_weeks_phi_1":
+                round(float(table[0, -1, k]), 3),
+            "at_the_recorded_point__72_weeks_phi_1": round(float(table[WEEKS.index(72), -1, k]), 3),
+        }
+    return out

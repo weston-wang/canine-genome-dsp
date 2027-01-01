@@ -77,3 +77,43 @@ def test_nothing_is_credited_to_an_agent_recorded_as_closing_nothing(line):
     assert line["verdict"]["operations"]["spleen_removal_moves_a_tumour_verdict"] is False
     a, b = line["verdict"]["doxorubicin"]["band_with_and_without_its_slowing"]
     assert a > b            # not inert, and still zero toward closure: a slowing earns nothing
+
+
+# ---- 2027-01-01: verdicts as propositions ----------------------------------------------------------
+def test_no_fractionation_exceeds_the_radiation_supremum():
+    import numpy as np
+    from canine_dsp import hsa_brain_prophylaxis as BP
+    from canine_dsp import hsa_proofs as P
+    sup = P.p1_radiation_ceiling()["supremum_logs"]
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+    for n in (1, 2, 3, 5, 10, 20, 40, 400):            # the bound is approached from below, never met
+        d = -1 + np.sqrt(1 + 2 * P.BRAIN_TOLERANCE_BED / n)
+        assert abs(n * d * (1 + d / 2) - P.BRAIN_TOLERANCE_BED) < 1e-6
+        assert n * (a * d + b * d * d) / np.log(10) < sup
+    assert sup < P.OCCULT_LOGS                          # WHY the in-hand brain row is open
+
+
+def test_the_closed_form_is_the_brain_arithmetic_it_replaces():
+    import numpy as np
+    from canine_dsp import hsa_proofs as P
+    from canine_dsp import hsa_reapproach as R
+    for g in (0.0287, 0.0505, 0.102):
+        for r_, L in ((0.0, 2.86), (0.5, 2.86), (0.9, 3.3), (1.0, 5.0)):
+            sim = R._deposit_limit(g, 0.0923, 1.0, r_, 0, 1.3, 0.5, L)
+            assert np.isclose(np.log10(sim), P.brain_limit_logs(L, g, r_ * 1.3), atol=1e-6)
+
+
+def test_the_p53_intact_proof_rests_on_the_range_not_on_a_value():
+    from canine_dsp import hsa_proofs as P
+    for g in P.GROWTH_ADMISSIBLE + tuple(P.STRATUM_GROWTH.values()):
+        assert P.sensitiser_threshold(g) > 1.2          # the whole admissible range is below it
+    # and the lost-p53 end is NOT proved for every value: the weak corner fails
+    assert 1 + 0.3 * (1.9 - 1) < P.sensitiser_threshold(0.102) < 1 + 1.0 * (1.9 - 1)
+
+
+def test_the_body_inequality_brackets_the_simulation(line):
+    from canine_dsp import hsa_proofs as P
+    assert line["verdict"]["proofs"]["inequality_vs_simulation_worst_disagreement"] <= 0.01
+    lo, hi = P.R.S.BOUNDARIES[72]
+    assert lo <= line["verdict"]["proofs"]["body_growth_threshold_at_72_weeks"] <= hi
