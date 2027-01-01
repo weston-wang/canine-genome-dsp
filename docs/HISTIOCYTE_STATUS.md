@@ -8535,3 +8535,64 @@ ApoE-peptide-decorated red-cell-membrane dextran nanoparticle carrying ABT-263 w
 crossed into orthotopic glioblastoma and suppressed it in mice (PMID 35353498). Its parts are demonstrated,
 so it stays on the forward list, as a **vehicle** question, the category this line keeps separate from
 molecule and mechanism.
+
+## 2027-01-01 — THE VEHICLE SCORED, AND THE HIDDEN ROWS CHECKED AGAINST WHAT EACH MECHANISM NEEDS
+
+**The vehicle is scored rather than listed, because its parts are demonstrated.** It must deliver 0.33–0.66
+of the in-dish effect against a free-drug reach of 0.001–0.05, so it needs a **7-fold** enhancement at the
+favourable end of that reach and **660-fold** at the unfavourable one. The targeted-nanocarrier class has
+shown 2–20-fold over free or untargeted drug, **labelled a class transfer**. It clears iff reach ×
+enhancement ≥ 0.33: at the top of the enhancement prior that needs a reach of 0.0165, which is inside the
+prior; at the bottom it needs 0.165, which is outside it. **So the clearing set is a corner requiring both
+parameters in their upper parts — 6.9% of the joint prior at the easier end of the requirement and 1.0% at
+the harder.** Charges: platelet harm stays with the molecule; the carrier adds complement activation and
+infusion reactions to the immune axis; and the co-loaded Mcl-1 inhibitor is a **second molecule** carrying
+the class's cardiac liability, charged to a heart this programme otherwise leaves unloaded. The
+demonstration was in orthotopic glioblastoma, **whose barrier the tumour itself disrupts**, so the prior is
+not shifted upward for it — the efficacy shown was in the easier compartment. It stays on the forward list
+with that reason and out of the in-hand count.
+
+**THE FULL STATEMENT FOR THIS SITE: one closer, no second in hand, and the forward route bounded too. That
+is the end of the search rather than a gap in it.**
+
+### The property an agent works by can be the property that being hidden takes away
+
+Relayed from the spleen line as reasoning, not numbers, and run against every row defined by a burden below
+imaging. **One real instance found.** The microtubule tablets kill a cell that is dividing, and a deposit
+below imaging resolution is small and largely out of cycle — the CNS growth bar is a bulk doubling rate and
+does not describe a hundred quiescent cells. So the 0.98 logs the tablets contribute to the clear-fluid row
+are **credited in the wrong state**. It opens no row the field closes alone; it removes the tablet term
+exactly where the field is already short, which is the upper part of that stratum — **the same row the lower
+dose opened**. The defect and the dose finding land together, and that term was never worth what it was
+credited.
+
+The starvation course is **partly** in the wrong state and it matters more, being the forward closer for
+three rows: its depth was measured on proliferating lines, so against a quiet deposit the honest reading is
+the bottom of the depth prior. That tightens the forward rows rather than reversing them.
+
+The radiation field is **not** caught by the check: in the linear-quadratic form used here the kill is DNA
+double-strand breakage and does not wait for mitosis. Two corrections do oppose each other — quiescence
+raises the repair-capable fraction and lowers the effective α, while a quiet deposit behaves more like a
+late-responding tissue, α/β near 3, which at 4 Gy a fraction *raises* the biologically effective dose by
+about 1.66× — and they are **named rather than netted, because netting them would be inventing a
+cancellation.**
+
+### Two more answers
+
+**The marrow product's limit is an arrival chance, not a ceiling.** Nothing caps the kill per encounter; the
+requirement is a statement about how many encounters happen per day, which is the effector-to-target ratio
+times trafficking, and both multiply once met. That is the opposite of the senolytic, whose brain limit *is*
+a ceiling no dose passes. **So what to build is a construct homing to the compartment rather than to the
+lesion** — marrow is an address an effector can be sent to whether or not a deposit there has inflamed
+anything, and the once-paid-procedure logic that made the ventricular port cheap applies to direct
+intraosseous delivery.
+
+**A cell delivered into the fluid is not covered by the interstitial proof**, which is about the passive
+concentration of a soluble agent; a cell is not a concentration and can migrate. What bounds it is
+**distance**: penetration from a fluid surface is a shell of fractions of a millimetre to a few millimetres,
+not the brain. **After a craniotomy the resection bed usually communicates with the fluid spaces, so the
+margin is the one piece of parenchyma plausibly inside that shell — and the margin is exactly where this
+programme's residual is.** That is a real candidate for the independence those three rows lack, and a
+different construct from the vehicle because it is a cell rather than a particle. Its failure region is
+exactly where a deposit lies deeper than cells migrate, and nothing on this branch measures that distance in
+a dog, so it is named as the next quantity to derive rather than assumed either way.

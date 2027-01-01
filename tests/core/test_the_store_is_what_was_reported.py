@@ -215,3 +215,62 @@ def test_the_senolytics_brain_reach_is_derived_and_not_left_pending():
     assert r["the_forward_construct_that_addresses_exactly_this"], (
         "the forward list may not empty: a vehicle that addresses the blocker stays on it"
     )
+
+
+def test_the_vehicle_is_scored_not_listed_and_stays_off_the_in_hand_count():
+    """A buildable construct with demonstrated parts is scored. Its clearing set must be reported as the
+    corner it is, and the flattering model must be named rather than used."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    v = thm.the_vehicle_scored(draws=4000)
+    assert v["kept_out_of_the_in_hand_count"] is True
+    assert "CORNER" in v["the_failure_region"]
+    easier = v["share_of_the_joint_prior_that_clears"]["at the easier end of the requirement"]
+    harder = v["share_of_the_joint_prior_that_clears"]["at the harder end"]
+    assert 0.0 < harder < easier < 0.5, (
+        "it must clear in a corner rather than in a region, and the harder requirement must clear in less "
+        "of the space than the easier one"
+    )
+    assert thm.THE_MODELS_BARRIER_WAS_NOT_INTACT is True
+    assert "NOT shifted upward" in v["the_flattering_model_named_rather_than_used"]
+    assert "heart" in v["the_charge_where_it_lands"], (
+        "the co-loaded second molecule's cardiac liability lands on an organ the programme otherwise "
+        "leaves unloaded and must be charged there"
+    )
+
+
+def test_the_hidden_rows_are_checked_against_what_each_mechanism_requires():
+    """The relayed trap: the property an agent works by can be the property that being hidden takes away.
+    One real instance was found here and it must stay named."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.are_the_hidden_rows_closed_in_the_wrong_state()
+    assert "WRONG STATE" in r["the_microtubule_tablets"]["the_verdict"]
+    assert "NOT CREDITED IN THE WRONG STATE" in r["the_radiation_field"]["the_verdict"], (
+        "the field's kill does not require cycling and must not be caught by the same check"
+    )
+    assert "netting them would be inventing" in r["the_radiation_field"]["the_verdict"]
+
+
+def test_the_two_limits_are_told_apart_because_they_say_different_things_to_build():
+    """A ceiling can never be passed however you dose; an arrival chance multiplies once met."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    product = thm.is_the_cell_products_limit_a_ceiling_or_an_arrival_chance()
+    senolytic = thm.the_senolytics_brain_reach_derived()
+    assert "ARRIVAL CHANCE, NOT A CEILING" in product["the_answer"]
+    assert any("ceiling" in k for k in senolytic), (
+        "the senolytic's limit is a ceiling and the record must hold it under that word, because the "
+        "distinction decides what there is to build"
+    )
+    assert "says nothing about a CELL" in product["the_inherited_warning_reasoning_not_numbers"]
+
+
+def test_the_interstitial_proof_is_not_stretched_to_cover_a_migrating_cell():
+    """The proof is about the passive concentration of a soluble agent. A cell is not a concentration."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
+    assert "can migrate" in r["what_the_interstitial_proof_does_not_settle"]
+    assert r["kept_out_of_the_in_hand_count"] is True
+    assert "named as the quantity to derive next" in r["the_failure_region"]

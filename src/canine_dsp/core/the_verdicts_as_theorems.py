@@ -602,3 +602,203 @@ def the_senolytics_brain_reach_derived() -> dict:
             "measurement. That is the END of the search rather than a gap in it, and what would reopen it "
             "is a vehicle, not a drug."),
     }
+
+
+# ---------------------------------------------------------------- the vehicle, scored rather than listed
+
+#: Enhancement in brain delivery over free drug that the targeted-nanocarrier CLASS has demonstrated,
+#: taken as a LABELLED TRANSFER rather than a measurement in this disease: ligand-decorated carriers
+#: report single-digit to low-double-digit multiples of brain accumulation over free or untargeted drug.
+CARRIER_ENHANCEMENT_PRIOR = (2.0, 20.0)
+#: The mouse model that demonstrated it was an ORTHOTOPIC glioblastoma, whose barrier is disrupted by the
+#: tumour itself. That flatters delivery relative to a resection margin with an intact barrier, which is
+#: this programme's actual target, so the prior is not shifted upward for it.
+THE_MODELS_BARRIER_WAS_NOT_INTACT = True
+
+
+def the_vehicle_scored(draws: int = 8000) -> dict:
+    """The only route back for the three rows that share one closer. Scored, not listed."""
+    import math
+    import random
+
+    rng = random.Random(911)
+    kp_lo, kp_hi = UNBOUND_BRAIN_TO_PLASMA_PRIOR
+    e_lo, e_hi = CARRIER_ENHANCEMENT_PRIOR
+    need_lo, need_hi = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS
+    hits = hits_at_the_easier_requirement = 0
+    for _ in range(draws):
+        kp = math.exp(rng.uniform(math.log(kp_lo), math.log(kp_hi)))
+        e = math.exp(rng.uniform(math.log(e_lo), math.log(e_hi)))
+        delivered = kp * e
+        hits += delivered >= need_hi
+        hits_at_the_easier_requirement += delivered >= need_lo
+    return {
+        "what_it_must_deliver": (
+            f"a realised {need_lo:.2f}-{need_hi:.2f} of the in-dish effect in brain parenchyma, against a "
+            f"free-drug reach priored at {kp_lo}-{kp_hi}"),
+        "the_enhancement_it_must_achieve": (
+            f"{need_lo / kp_hi:.0f}-fold at the favourable end of the reach prior and "
+            f"{need_hi / kp_lo:.0f}-fold at the unfavourable end"),
+        "the_enhancement_the_class_has_shown": (
+            f"{e_lo:.0f}-{e_hi:.0f}-fold over free or untargeted drug, LABELLED A CLASS TRANSFER and not "
+            f"a measurement in this disease"),
+        "the_inequality": f"reach x enhancement >= {need_lo:.2f}",
+        "the_failure_region": (
+            f"exactly {{(reach, enhancement) : reach x enhancement < {need_lo:.2f}}}. At the top of the "
+            f"enhancement prior it needs a reach of {need_lo / e_hi:.4f}, which is inside the reach "
+            f"prior; at the bottom it needs {need_lo / e_lo:.3f}, which is OUTSIDE it. So the clearing "
+            f"set is a CORNER requiring both parameters in their upper parts, not a region."),
+        "share_of_the_joint_prior_that_clears": {
+            "at the easier end of the requirement": round(hits_at_the_easier_requirement / draws, 3),
+            "at the harder end": round(hits / draws, 3),
+        },
+        "the_charge_where_it_lands": (
+            "The platelet harm belongs to the MOLECULE and is charged to platelets as before; a vehicle "
+            "that raises brain delivery without raising dose does not raise it, and a vehicle that lets "
+            "the dose fall lowers it. What the vehicle ADDS is its own: complement activation and "
+            "infusion reactions for a cell-membrane-coated particle, charged to the immune axis. The "
+            "co-loaded Mcl-1 inhibitor is a SECOND MOLECULE and carries the class's cardiac liability, "
+            "charged to the heart, which this programme otherwise leaves unloaded."),
+        "the_flattering_model_named_rather_than_used": (
+            "The demonstration was in ORTHOTOPIC glioblastoma, whose barrier the tumour itself disrupts. "
+            "This programme's target is a resection margin with an intact barrier, so the prior is NOT "
+            "shifted upward for that result -- the efficacy shown there is in the easier compartment."),
+        "what_it_would_buy_if_it_cleared": (
+            "A second closer for brain tissue, the spine and the clear-fluid row that fails for a "
+            "DELIVERY reason rather than a radiation reason. That is precisely the independence those "
+            "three lack, which is why it is worth scoring even in a corner."),
+        "THE_FULL_STATEMENT": (
+            "ONE CLOSER, NO SECOND IN HAND, AND THE FORWARD ROUTE BOUNDED TOO: it clears only where both "
+            "the reach and the carrier enhancement sit in the upper parts of their priors, and the "
+            "demonstration that suggests it was in a compartment easier than the target. That corner is "
+            "named with its computation and it is THE END OF THE SEARCH FOR THIS SITE, not a gap in it. "
+            "It stays on the forward list with that reason attached, and it may not be dropped without "
+            "one."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+# ------------------------------------- the property an agent works by is the property hiding takes away
+
+#: Relayed from the spleen line and inherited as REASONING, not as numbers. There a radiation sensitiser's
+#: selectivity rested on the tumour dividing faster than normal brain, and a cell product's arrival rested
+#: on the lesion having inflamed its vessels -- and being invisible means being small, quiet and
+#: uninflamed. Two unrelated mechanisms, one trap. Checked here against every row defined by a burden
+#: below the resolution of imaging.
+OCCULT_ROWS = (
+    "fluid inside the skull, nothing visible on imaging",
+    "the residual after debulking, at every site",
+)
+
+
+def are_the_hidden_rows_closed_in_the_wrong_state() -> dict:
+    """Run against each agent credited to an occult row, asking what property its mechanism requires."""
+    return {
+        "the_microtubule_tablets": {
+            "what_the_mechanism_requires": "MITOSIS. A microtubule agent kills a cell that is dividing.",
+            "what_hiding_takes_away": (
+                "Exactly that. A deposit below imaging resolution is small and, at the margin, largely "
+                "out of cycle -- the growth bar this line uses for the CNS is a BULK doubling rate and "
+                "does not describe a hundred quiescent cells."),
+            "the_verdict": (
+                "CREDITED IN THE WRONG STATE. The 0.98 logs the tablets contribute to the clear-fluid row "
+                "at the adopted dose are derived from potency against cycling cells and are charged "
+                "against a burden defined by NOT being bulk. This is the parent-versus-induced-state rule "
+                "in another guise, and it is a real instance rather than a caution."),
+            "what_it_changes": (
+                "It does not open a row that the field closes on its own. It removes the tablets' "
+                "contribution from the rows where the field is already short, which is the upper part of "
+                "the clear-fluid stratum -- the row that the lower dose opened. So the defect and the "
+                "dose finding land on the SAME row, and the tablet term there was never worth what it "
+                "was credited."),
+        },
+        "the_substrate_starvation_course": {
+            "what_the_mechanism_requires": (
+                "SYNTHESIS. Starving a cell of a building block kills it when it is building."),
+            "what_hiding_takes_away": "The same property, to a lesser degree than mitosis does.",
+            "the_verdict": (
+                "PARTLY IN THE WRONG STATE, and this matters more than the tablets because the depletion "
+                "is the forward closer for three rows. The depth measured in dish was measured on "
+                "PROLIFERATING lines. Against a quiet deposit the honest reading is the BOTTOM of the "
+                "depth prior, not its middle -- which is exactly where every forward row already fails, "
+                "so the finding tightens rather than reverses them."),
+        },
+        "the_radiation_field": {
+            "what_the_mechanism_requires": (
+                "NOTHING ABOUT CYCLING, in the linear-quadratic form this line uses: the kill is DNA "
+                "double-strand breakage, which does not wait for mitosis to be delivered."),
+            "the_two_effects_that_oppose_each_other": (
+                "Quiescence raises the repair-capable fraction, which lowers the effective alpha. But a "
+                "quiet deposit behaves more like a LATE-responding tissue, alpha/beta near 3 rather than "
+                "10, and at 4 Gy a fraction that RAISES the biologically effective dose by about a "
+                "factor of 1.66. The two push opposite ways and neither is measured here."),
+            "the_verdict": (
+                "NOT CREDITED IN THE WRONG STATE, but the two opposing corrections are named rather than "
+                "netted, because netting them would be inventing a cancellation."),
+        },
+        "THE_GENERAL_CHECK_TO_KEEP": (
+            "For every row defined by a burden below detection, ask what property the closer's mechanism "
+            "requires, then ask whether being hidden is the same as lacking it. Cycling, synthesis, "
+            "inflammation, vascular leak and bulk-driven antigen display all fail that test; DNA damage "
+            "and substrate-independent killing do not."),
+    }
+
+
+def is_the_cell_products_limit_a_ceiling_or_an_arrival_chance() -> dict:
+    """The distinction that says what to build. A ceiling can never be passed however you dose; a chance
+    of meeting the target multiplies once met."""
+    return {
+        "the_answer": "AN ARRIVAL CHANCE, NOT A CEILING",
+        "why": (
+            "Nothing in the mechanism caps the kill per encounter: an effector cell that meets a tumour "
+            "cell kills it, and the requirement of 0.0562 logs a day is a statement about HOW MANY "
+            "ENCOUNTERS HAPPEN PER DAY. That is a product of the effector-to-target ratio and of "
+            "trafficking, both of which multiply once met. Contrast the senolytic, whose brain limit IS a "
+            "ceiling -- free drug in brain cannot exceed free drug in blood, and no dose passes that."),
+        "so_what_to_build": (
+            "A construct that does not depend on the lesion advertising itself. Homing to the "
+            "COMPARTMENT rather than to the lesion is the form that fits marrow, because marrow is an "
+            "address an effector cell can be directed to whether or not a deposit there has inflamed "
+            "anything -- and the same once-paid-procedure logic that made the ventricular port cheap "
+            "applies to direct intraosseous delivery."),
+        "the_inherited_warning_reasoning_not_numbers": (
+            "Another line measured infused effector cells reaching marrow POORLY in a primate, against a "
+            "much better figure for haematopoietic progenitors given the same way. Inherit the direction, "
+            "not the value: an infused effector's marrow arrival is not to be assumed favourable just "
+            "because marrow sinusoids are open. The gradient exception makes marrow easy for a SOLUBLE "
+            "agent and says nothing about a CELL."),
+        "the_failure_region_restated": (
+            "It fails iff encounters per day fall below the requirement, which is an arrival question, OR "
+            "its persistence is shorter than the window. Neither is a mechanism ceiling, so both are "
+            "addressable by construct and route -- which is why this remains the marrow's only real "
+            "closer."),
+    }
+
+
+def can_a_cell_in_the_fluid_reach_a_deposit_in_tissue() -> dict:
+    """Asked by another line and not settled by this line's interstitial proof, which is about the
+    passive concentration of a SOLUBLE agent and says nothing about a cell moving under its own power."""
+    return {
+        "what_the_interstitial_proof_does_not_settle": (
+            "It says an enzyme acting in fluid cannot lower an interstitial substrate floor, because that "
+            "floor is local release against permeability-surface area. A CELL does not obey that "
+            "argument: it is not a concentration, and it can migrate."),
+        "what_bounds_it_instead": (
+            "DISTANCE. A cell entering from a cerebrospinal-fluid surface has to cross the ependymal or "
+            "pial boundary and then migrate through parenchyma, and the reported penetration of cells "
+            "delivered into the fluid spaces is a surface phenomenon measured in fractions of a "
+            "millimetre to a few millimetres, not centimetres. So the reachable volume is a SHELL around "
+            "the fluid surfaces rather than the brain."),
+        "what_that_means_for_this_line": (
+            "THE CLEAR-FLUID AND BRAIN-TISSUE ROWS COULD SHARE A CELL CLOSER ONLY WHERE THE TISSUE AT "
+            "RISK LIES WITHIN THAT SHELL. After a craniotomy and resection the bed usually communicates "
+            "with the fluid spaces, so the margin is the one piece of parenchyma that plausibly sits "
+            "inside it -- and the margin is exactly where this programme's residual is. That is a REAL "
+            "candidate for the independence those three rows lack, and it is a different construct from "
+            "the vehicle, because it is a cell rather than a particle."),
+        "the_failure_region": (
+            "Exactly where the deposit lies deeper into parenchyma than cells migrate from a fluid "
+            "surface. Nothing on this branch measures that distance in a dog, so it is named as the "
+            "quantity to derive next rather than assumed in either direction."),
+        "kept_out_of_the_in_hand_count": True,
+    }
