@@ -8977,3 +8977,65 @@ unifying it would change no number and hide that the halves were written apart.
 This line has one: free drug in brain cannot exceed free drug in plasma without active uptake, and the
 molecule is an efflux substrate, so the unbound ratio is bounded above by one **by construction** — no
 sweep, no table, no clamp to hide in.
+
+## 2027-01-01 — THE EYE WAS NOT CHARGED FOR THE RADIATION, AND THE TRIO'S PROOF IS TRUE BY A HAIR
+
+### An organ ledger can charge the wrong agents
+
+**Exactly one agent on this line is charged to the eye** — the dry-eye risk of a ferroptosis tablet the
+programme does not even give — **while the programme delivers 60 Gy to the head across three fields and none
+of them is charged to the eye at all.** The lens is the most radiosensitive tissue in the body. This line's
+own late-cost module already states the rule it broke here: *an absent charge is not a zero charge, and it
+silently favours whatever it would have counted against.*
+
+| | |
+|---|---|
+| prescribed to the head | 60 Gy |
+| lens dose across the planning range | **3.0 – 60.0 Gy** |
+| fractionated lens tolerance (class figure, labelled) | 5 – 12 Gy |
+
+No canine dose-response for therapeutic radiation cataract exists in English, Japanese, Chinese or Korean —
+searched — which is why the lens dose is bounded **by geometry** rather than fitted.
+
+**The dose-rate question, answered directly: no, not here.** Dose rate decides cataract where the exposure is
+*protracted*, because the lens epithelium repairs between events. Every field here is conventional
+fractionated external beam, where lens dose is set by beam arrangement and fraction size, and the within-
+fraction rate is already at the clinical value the anaesthetic module records. **But there is a free repair
+of the same shape, and it is geometric.**
+
+**The free repair.** The lens is not in the target — brain tissue, the spine and the fluid spaces are, and
+the lens sits rostral to all of them. A planning constraint holding the lens at the bottom of its range takes
+it to **3.0 Gy, under tolerance, and removes not one log from any row**, because no row's burden lies where
+the constraint acts. Same class as a rinse during infusion or the same beam given more slowly: **a delivery
+change that costs no dose.** It was available only because the charge was looked for.
+
+**What it does not do.** It does not break the survival gate either way — a cataract is a vision harm, not a
+death. **It matters because the eye is a tumour site on this line whose removal is barred in the user's own
+words**, so a programme that blinds the eye it is forbidden to remove has taken the same thing by another
+route. That is why the charge belongs, not the arithmetic.
+
+**On the second defect class:** a budget verified on one row does not licence the agent on another. Checked —
+the tablets' marrow charge is *not* per-row here; `whole_course` sums one marrow load for the programme and
+every row is graded against that sum, which is the form required. What is per-row is the spinal field's
+marrow share, and the spine row is the only row that pays it. No row credits the tablets at a dose the
+whole-course gate does not also pass at.
+
+### The trio's requirement restated as an argmax, and it is conditional
+
+The preferred form is a maximum over rows whose argmax the drug cannot reach — a proof rather than a table.
+Run on the three rows that share one closer:
+
+| reading | brain tissue | spine | clear fluid, bottom | argmax |
+|---|---|---|---|---|
+| favourable cells-lost | 0.279 | 0.279 | 0.272 | **brain tissue** — carries no drug term, so the requirement is independent of drug access *by construction* |
+| least favourable | 0.279 | 0.279 | **0.353** | **the fluid row** — carries a drug term, so independence **fails** and the requirement rises |
+
+**The crossover stated exactly:** the argmax is brain tissue if and only if the tablets supply at least
+**0.894 logs** in the fluid. The adopted dose supplies 0.98 at the favourable cells-lost share and **zero** at
+both lower shares — a margin of **0.086 logs**. *The independence argument is true, and it is true by a hair.*
+
+**So report neither the saturation table nor the bare argmax.** The trio's requirement is **0.279 where the
+tablets' fluid term clears a named threshold and 0.353 where it does not**, and the quantity deciding which
+is the **cells-lost share** — already this line's named dominant unknown for the drug. The radiosensitivity
+and the cells-lost share are therefore not independent questions for this trio: *the second decides which row
+the first is asked about.*

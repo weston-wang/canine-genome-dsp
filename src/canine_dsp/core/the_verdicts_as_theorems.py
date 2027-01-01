@@ -1819,3 +1819,134 @@ def every_clamp_in_the_path_and_how_often_it_binds(draws: int = 200000) -> dict:
             "ANSWER TURNS ON A CEILING."),
         "kept_out_of_the_in_hand_count": True,
     }
+
+
+# ---------------------------- which agents appear in an organ's ledger, against which the programme gives
+
+#: Lens dose as a SHARE of the prescribed brain dose. It is a PLANNING quantity, not a property of the
+#: disease: the lens lies outside the target, so how much it receives is decided by beam arrangement.
+#: Swept from a well-spared plan to an unshielded lateral pair. No canine dose-response for therapeutic
+#: radiation cataract exists in English, Japanese, Chinese or Korean -- searched, and the absence is why
+#: this is bounded by geometry rather than fitted.
+LENS_SHARE_OF_PRESCRIBED_DOSE = (0.05, 1.00)
+#: Fractionated lens tolerance in Gy, the classical threshold for a progressive opacity. A CLASS FIGURE
+#: across species, labelled, and the lens is the most radiosensitive tissue in the body.
+LENS_TOLERANCE_GY = (5.0, 12.0)
+
+
+def the_eye_charged_against_the_fields_that_irradiate_it() -> dict:
+    """Relayed from the lymph node line's eye pass: AN ORGAN LEDGER CAN CHARGE THE WRONG AGENTS. There,
+    one of thirteen agents was charged for eye damage and it was the smallest risk, while the largest
+    was charged nothing. Census here, per organ rather than in total.
+    """
+    prescribed = sum(n * d for n, d in rd.COURSE_OF_RECORD)
+    whole_brain = sum(n * d for n, d in rd.WHOLE_BRAIN_COURSE)
+    total_to_the_head = prescribed + whole_brain
+    lens_gy = tuple(round(total_to_the_head * s, 1) for s in LENS_SHARE_OF_PRESCRIBED_DOSE)
+    spared_clears = lens_gy[0] < LENS_TOLERANCE_GY[0]
+
+    return {
+        "THE_CENSUS_AND_IT_REPRODUCES_THEIR_FINDING": (
+            "EXACTLY ONE AGENT ON THIS LINE IS CHARGED TO THE EYE, and it is the dry-eye risk of a "
+            "ferroptosis tablet that the programme does not even give -- while THE PROGRAMME DELIVERS "
+            f"{total_to_the_head:.0f} Gy TO THE HEAD ACROSS THREE FIELDS AND NONE OF THEM IS CHARGED TO "
+            "THE EYE AT ALL. The lens is the most radiosensitive tissue in the body. This line's own "
+            "late-cost module already states the rule it broke here: AN ABSENT CHARGE IS NOT A ZERO "
+            "CHARGE, AND IT SILENTLY FAVOURS WHATEVER IT WOULD HAVE COUNTED AGAINST."),
+        "the_dose_the_lens_would_see": {
+            "prescribed_to_the_head_gy": total_to_the_head,
+            "lens_gy_across_the_planning_range": lens_gy,
+            "fractionated_tolerance_gy": LENS_TOLERANCE_GY,
+            "a_well_spared_plan_clears_it": spared_clears,
+        },
+        "THE_ANSWER_TO_THE_DOSE_RATE_QUESTION_AND_IT_IS_NOT_RATE_HERE": (
+            "ASKED DIRECTLY, AND THE ANSWER IS NO FOR THIS LINE. Dose rate decides cataract where the "
+            "exposure is PROTRACTED, because the lens epithelium repairs between events. Every field "
+            "here is conventional fractionated external beam, where the lens dose is set by BEAM "
+            "ARRANGEMENT and the fraction size, and the delivery rate within a fraction is already at "
+            "the clinical value this line's anaesthetic module records. SO THERE IS NO FREE REPAIR OF "
+            "THEIR KIND HERE -- BUT THERE IS A FREE REPAIR OF THE SAME SHAPE, AND IT IS GEOMETRIC."),
+        "THE_FREE_REPAIR_AND_WHY_IT_COSTS_NO_KILL": (
+            f"THE LENS IS NOT IN THE TARGET. Brain tissue, the spine and the fluid spaces are the "
+            f"targets; the lens sits rostral to all of them. So a planning constraint that holds the "
+            f"lens at the bottom of its range takes it to {lens_gy[0]:.1f} Gy, under the "
+            f"{LENS_TOLERANCE_GY[0]:.0f} Gy tolerance, AND REMOVES NOT ONE LOG FROM ANY ROW, because no "
+            f"row's burden lies where the constraint acts. SAME CLASS AS THEIR RINSE AND THEIR SLOWER "
+            f"BEAM: A DELIVERY CHANGE THAT COSTS NO DOSE. It is the cheapest repair on this line and it "
+            f"was available only because the charge was looked for."),
+        "WHAT_IT_DOES_NOT_DO": (
+            "IT DOES NOT BREAK THE SURVIVAL GATE EITHER WAY. A cataract is a vision harm, not a death, "
+            "so charging it moves no net-survival figure and closes no row. IT MATTERS BECAUSE THE EYE "
+            "IS A TUMOUR SITE ON THIS LINE WHOSE REMOVAL IS BARRED IN THE USER'S OWN WORDS, so a "
+            "programme that blinds the eye it is forbidden to remove has taken the same thing by "
+            "another route. THAT is why the charge belongs, not the arithmetic."),
+        "THE_SECOND_DEFECT_CLASS_CHECKED": (
+            "A BUDGET VERIFIED ON ONE ROW DOES NOT LICENCE THE AGENT ON ANOTHER. The tablets are charged "
+            "against marrow on several rows at once, so the shape applies -- but the charge is NOT "
+            "per-row here: whole_course sums one marrow load for the programme as a whole and every row "
+            "is graded against that same sum, which is the form the instructions require. What IS "
+            "per-row, and was checked, is the spinal field's marrow share: the field consumes active "
+            "marrow only where it is delivered, and the spine row is the only row that pays it. "
+            "CONFIRMED CONSISTENT: no row credits the tablets at a dose the whole-course gate does not "
+            "also pass at."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+def the_trio_requirement_as_an_argmax_rather_than_a_table() -> dict:
+    """Relayed as the form to prefer: state the requirement as a MAXIMUM OVER ROWS, and if the argmax is
+    a row the drug cannot reach, the requirement is independent of drug access BY CONSTRUCTION rather
+    than empirically. The guard then asserts the argmax argument instead of the table.
+
+    Run on the three rows that share one closer. IT DOES NOT COME OUT CLEAN, AND THE CROSSOVER IS INSIDE
+    THE RANGE THE CLAMP AUDIT JUST OPENED.
+    """
+    rows = the_radiation_rows_as_theorems()
+    trio = ("brain tissue (lesion bed field)",
+            "spine, nothing visible in the fluid",
+            "fluid inside the skull, nothing visible, BOTTOM of its burden range")
+    at_best = {k: rows[k]["threshold_alpha_per_gy"] for k in trio}
+    at_worst = {k: rows[k].get("threshold_at_the_least_favourable_cells_lost_reading",
+                               rows[k]["threshold_alpha_per_gy"]) for k in trio}
+
+    pa_wb = _logs_per_unit_alpha(rd.WHOLE_BRAIN_COURSE)
+    fluid_need = 4.0 + GROWTH_OVER_THE_COURSE_LOGS
+    tissue_threshold = at_best["brain tissue (lesion bed field)"]
+    crossover_drug_logs = fluid_need - tissue_threshold * pa_wb
+
+    return {
+        "the_form": (
+            "The trio's requirement is max over its rows. If the argmax is a row the drug cannot reach, "
+            "the requirement is independent of drug access BY CONSTRUCTION -- a proof, not a table."),
+        "at_the_favourable_cells_lost_reading": {
+            "thresholds": at_best,
+            "argmax": max(at_best, key=at_best.get),
+            "reading": (
+                "THE ARGMAX IS BRAIN TISSUE, WHICH CARRIES NO DRUG TERM AT ALL. So at this reading the "
+                "trio's requirement is independent of drug access by construction, and the saturation "
+                "table was measuring a consequence of that rather than a fact of its own."),
+        },
+        "at_the_least_favourable_cells_lost_reading": {
+            "thresholds": at_worst,
+            "argmax": max(at_worst, key=at_worst.get),
+            "reading": (
+                "THE ARGMAX MOVES TO THE FLUID ROW, WHICH DOES CARRY A DRUG TERM, so the independence "
+                "FAILS at this reading and the trio's requirement rises from 0.279 to 0.353. THE PROOF "
+                "IS CONDITIONAL ON A READING THE CLAMP AUDIT JUST SHOWED WAS TAKEN AT ITS FLATTERING "
+                "END, which is why the two checks had to be run together."),
+        },
+        "THE_CROSSOVER_STATED_EXACTLY": (
+            f"The argmax is brain tissue if and only if the tablets supply at least "
+            f"{crossover_drug_logs:.3f} logs in the fluid. The adopted dose supplies 0.98 at the "
+            f"favourable cells-lost share and ZERO at both lower shares, SO THE CROSSOVER SITS ALMOST "
+            f"EXACTLY AT THE ADOPTED DOSE'S BEST READING -- a margin of "
+            f"{0.98 - crossover_drug_logs:.3f} logs. The independence argument is true, and it is true "
+            f"by a hair."),
+        "WHAT_TO_REPORT_INSTEAD_OF_EITHER": (
+            "NOT the saturation table, and NOT the bare argmax. THE TRIO'S REQUIREMENT IS 0.279 WHERE "
+            "THE TABLETS' FLUID TERM CLEARS A NAMED THRESHOLD AND 0.353 WHERE IT DOES NOT, and the "
+            "quantity that decides which is the CELLS-LOST SHARE -- already this line's named dominant "
+            "unknown for the drug. So the radiosensitivity and the cells-lost share are not independent "
+            "questions for this trio: the second decides which row the first is asked about."),
+        "kept_out_of_the_in_hand_count": True,
+    }

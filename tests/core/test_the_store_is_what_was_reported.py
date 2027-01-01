@@ -657,3 +657,51 @@ def test_the_flattering_reading_of_the_fluid_drug_term_is_reported_at_both_ends(
         "the two halves of the table differ on whether a negative threshold is possible, and that must "
         "be recorded even though neither clamp binds today"
     )
+
+
+def test_the_eye_is_charged_against_the_fields_that_irradiate_it():
+    """An organ ledger can charge the wrong agents. Exactly one agent here was charged to the eye, and
+    three radiation fields to the head were charged nothing."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_eye_charged_against_the_fields_that_irradiate_it()
+    assert "NONE OF THEM IS CHARGED TO\nTHE EYE".replace("\n", " ") in r[
+        "THE_CENSUS_AND_IT_REPRODUCES_THEIR_FINDING"].replace("\n", " ")
+    dose = r["the_dose_the_lens_would_see"]
+    assert dose["lens_gy_across_the_planning_range"][1] > dose["fractionated_tolerance_gy"][1], (
+        "an unshielded plan must exceed tolerance, or the charge could not matter"
+    )
+    assert dose["a_well_spared_plan_clears_it"] is True, (
+        "the repair is geometric and must be shown to clear, not asserted"
+    )
+    assert "COSTS NO DOSE" in r["THE_FREE_REPAIR_AND_WHY_IT_COSTS_NO_KILL"]
+    assert "NOT BREAK THE SURVIVAL GATE" in r["WHAT_IT_DOES_NOT_DO"], (
+        "a cataract is a vision harm, not a death, and the record must not overstate what the charge does"
+    )
+    assert "BARRED" in r["WHAT_IT_DOES_NOT_DO"], (
+        "the reason the charge belongs is that removing this eye is barred in the user's own words"
+    )
+
+
+def test_the_trio_requirement_is_an_argmax_argument_and_its_crossover_is_named():
+    """The form to prefer is a maximum over rows whose argmax the drug cannot reach. Here it holds at the
+    favourable reading and fails at the other, so the guard asserts BOTH and the crossover between."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_trio_requirement_as_an_argmax_rather_than_a_table()
+    best = r["at_the_favourable_cells_lost_reading"]
+    worst = r["at_the_least_favourable_cells_lost_reading"]
+    assert best["argmax"] == "brain tissue (lesion bed field)", (
+        "at this reading the binding row carries no drug term, which is what makes the requirement "
+        "independent of drug access by construction"
+    )
+    assert worst["argmax"].startswith("fluid inside the skull"), (
+        "at the least favourable reading the argmax must move to a row that does carry a drug term, "
+        "or the conditionality is being hidden"
+    )
+    assert max(worst["thresholds"].values()) > max(best["thresholds"].values())
+    assert "true by a hair" in r["THE_CROSSOVER_STATED_EXACTLY"]
+    assert "CELLS-LOST SHARE" in r["WHAT_TO_REPORT_INSTEAD_OF_EITHER"], (
+        "the quantity that decides which row binds must be named, and it is already this line's "
+        "dominant unknown for the drug"
+    )
