@@ -130,3 +130,62 @@ def the_multiplier_axis_was_searched_and_closed_then_withdrawn() -> dict:
 def every_effluxing_escape_has_a_recorded_reason() -> bool:
     """The repair: no escape is excluded from the reverser by object identity alone."""
     return all(len(v["reason"]) > 80 for v in REVERSER_SCOPE.values())
+
+
+# === M.126: THE RADIATION SENSITISER, THE OTHER HALF OF M.120'S QUESTION, ANSWERED AS A CEILING AND NOT A SEARCH ===
+#
+# The relayed note that opened M.120 named TWO categories charged differently from a kill-adder: a replicating agent
+# (answered in lymphoma_replicating_agents, M.121) and A RADIATION SENSITISER, which has no contribution of its own
+# and multiplies what an existing modality kills. M.120 answered the multiplier class through the one multiplier in
+# the catalogue, a P-gp chemosensitiser. The radiation sensitiser needs no search at all: its ceiling follows from
+# how this line's radiation kill was measured, whatever the dose and whatever the agent.
+#
+# THE PREMISE, from the store: lymphoma_grounded_inputs.RT_SURVIVAL is "clonogenic survival of canine lymphoid lines
+# after gamma irradiation, SF2 and SF5 from linear-quadratic fits" (PMID 27257868). Every radiation term this line
+# carries -- craniospinal radiotherapy, half-body irradiation and total body irradiation + transplant -- is priced
+# from that curve through rt_efolds() and rt_kill_per_day().
+#
+# THE PROOF. A radiation sensitiser works by mimicking oxygen: it fixes the radical damage that, in a HYPOXIC cell,
+# would otherwise be chemically repaired. Its entire gain is the oxygen enhancement a hypoxic cell is missing. A
+# CLONOGENIC ASSAY IS RUN IN A DISH, AND A DISH IS FULL OF AIR, so the measured curve already embodies maximal
+# oxygen enhancement. A figure taken from it therefore GRANTS FULL OXYGENATION THROUGHOUT THE TUMOUR, and a
+# sensitiser has nothing left to add on top of it. Its multiplier against this line's radiation terms is EXACTLY 1.
+#
+# NO DOSE, SCHEDULE, FIELD OR AGENT CHANGES THAT, which is what makes it a ceiling rather than a search result, and
+# it is the proof form rule 12 asks for: the bound follows from the measurement's own conditions.
+#
+# THE SAME PREMISE CUTS THE OTHER WAY TOO, AND IT IS THE UNFLATTERING HALF, SO IT IS STATED. Applying a
+# fully-oxygenated in-vitro curve to a real tumour OVER-CREDITS the radiation itself, because the hypoxic fraction
+# of a real deposit is more radioresistant than anything in that dish. So this line's radiation kill is already read
+# at its flattering end. Two consequences, both recorded rather than acted on: no sensitiser may be credited
+# anywhere here, and the radiation terms carry an unquantified optimism in the direction of closing.
+# NOT CORRECTED, deliberately: correcting it needs a hypoxic fraction for canine nodal and CNS lymphoma deposits,
+# which this line does not have, and inventing one would be tuning. Recorded as a named direction instead.
+# (Relayed from spleen, which reached the identical ceiling, and from histiocyte before it.)
+
+RADIATION_SENSITISER_CEILING = 1.0
+
+RADIATION_SENSITISER = {
+    "why_the_ceiling_is_one": "every radiation term here is priced off a CLONOGENIC SURVIVAL CURVE of canine "
+                              "lymphoid cell lines (lymphoma_grounded_inputs.RT_SURVIVAL, PMID 27257868). A dish "
+                              "is fully oxygenated, so the curve already embodies maximal oxygen enhancement, and "
+                              "a sensitiser's whole mechanism is to supply the oxygen enhancement a HYPOXIC cell "
+                              "lacks. There is none left to supply.",
+    "holds_for": "any dose, schedule, field or sensitising agent -- it is a property of the measurement, not of "
+                 "the drug, so no later revision of a sensitiser's potency can overturn it",
+    "the_unflattering_half": "the same premise means the radiation kill itself is OVER-CREDITED, since a real "
+                             "deposit has a hypoxic fraction more radioresistant than anything in that dish. This "
+                             "line's radiation terms are therefore read at their flattering end.",
+    "not_corrected_because": "correcting it needs a hypoxic fraction for canine nodal and CNS lymphoma deposits, "
+                             "which this line does not have; inventing one would be tuning. Recorded as a named "
+                             "direction rather than a number.",
+    "affected_terms": ("craniospinal radiotherapy", "half-body irradiation (low-dose-rate)",
+                       "total body irradiation + transplant"),
+}
+
+
+def the_radiation_sensitiser_adds_nothing_here() -> dict:
+    """The second half of M.120's question, answered as a ceiling rather than by searching for an agent."""
+    return {"ceiling": RADIATION_SENSITISER_CEILING,
+            "corner_status": "OPEN, 0.17/day share 0.694, unchanged -- a sensitiser cannot relieve it",
+            "detail": RADIATION_SENSITISER}

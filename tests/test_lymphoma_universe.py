@@ -3407,3 +3407,21 @@ def test_the_gated_inputs_are_resolved_at_call_time_and_rigging_them_bites():
             "rigging IRREVERSIBLE_WEIGHT does not reach whole_course() -- frozen default again")
     finally:
         MO.IRREVERSIBLE_WEIGHT = oldw
+
+
+def test_a_radiation_sensitiser_has_a_ceiling_of_one_because_the_curve_is_in_vitro():
+    """M.126. The premise must stay true of the store: if the radiation kill ever stops being priced off an
+    in-vitro clonogenic curve, the ceiling argument dissolves and a sensitiser would have to be scored. So this
+    asserts the premise, not just the conclusion -- and that every radiation term named is one the store prices
+    that way."""
+    from canine_dsp import lymphoma_multiplier_axis as MX
+    from canine_dsp import lymphoma_grounded_inputs as gi
+
+    assert MX.RADIATION_SENSITISER_CEILING == 1.0
+    # the premise: the curve is clonogenic survival of CELL LINES
+    assert gi.RT_SURVIVAL and all(len(v) == 2 for v in gi.RT_SURVIVAL.values())
+    for term in MX.RADIATION_SENSITISER["affected_terms"]:
+        assert term in gi.RT_COURSES, term
+        assert gi.rt_kill_per_day(term) > 0.0, term
+    # and the unflattering half must still be on the record, since it is the part that runs against closing
+    assert "OVER-CREDITED" in MX.RADIATION_SENSITISER["the_unflattering_half"]

@@ -4805,3 +4805,30 @@ tightening a cap a programme already breaches proves nothing, since a failing ca
 be able to change the answer, so the guard loosens.
 
 No verdict moves. The gates return what they returned; what changes is that an audit of them now works.
+
+## M.126 -- the radiation sensitiser: answered as a ceiling, not by searching for an agent
+
+The relayed note that opened M.120 named two categories charged differently from a kill-adder. M.121 answered the
+replicating agent. M.120 answered the multiplier class through the one multiplier in the catalogue, a P-gp
+chemosensitiser. **The radiation sensitiser needs no search at all.**
+
+Premise, from the store: `lymphoma_grounded_inputs.RT_SURVIVAL` is *"clonogenic survival of canine lymphoid lines
+after gamma irradiation"* (PMID 27257868), and every radiation term this line carries -- craniospinal radiotherapy,
+half-body irradiation, total body irradiation + transplant -- is priced from that curve.
+
+Proof: a sensitiser works by mimicking oxygen, fixing radical damage that a **hypoxic** cell would chemically
+repair. Its entire gain is the oxygen enhancement a hypoxic cell is missing. A clonogenic assay runs in a dish and a
+dish is full of air, so the curve already embodies maximal oxygen enhancement -- full oxygenation is granted
+throughout the tumour before any sensitiser is added. **Its multiplier is exactly 1, at any dose, schedule, field or
+agent.** A property of the measurement rather than of the drug, so no revision of a sensitiser's potency overturns
+it. Relayed from spleen, which reached the identical ceiling, and histiocyte before it.
+
+**The same premise cuts the other way, and that half runs against closing, so it is stated.** Applying a
+fully-oxygenated in-vitro curve to a real deposit **over-credits the radiation itself**, because a real deposit's
+hypoxic fraction is more radioresistant than anything in that dish. This line's radiation terms are read at their
+flattering end. Not corrected: correcting it needs a hypoxic fraction for canine nodal and CNS lymphoma deposits,
+which this line does not have, and inventing one would be tuning. Recorded as a named direction.
+
+Guarded by `test_a_radiation_sensitiser_has_a_ceiling_of_one_because_the_curve_is_in_vitro`, which asserts the
+PREMISE and not only the conclusion -- if the radiation kill ever stops being priced off an in-vitro curve the
+ceiling argument dissolves and a sensitiser would have to be scored.
