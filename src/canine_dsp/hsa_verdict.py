@@ -177,6 +177,16 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "harm_organ": "marrow, not brain",
         "status": "FORWARD, UNSCORED, REQUIREMENT NAMED. Nothing credited; not droppable.",
     }
+    p20 = P.p20_occultness_and_trafficking()
+    out["forward_track_for_the_brain_row"]["clears_patrol_only"] = \
+        p20["patrol_only"]["fast"]["share_of_the_joint_prior_that_clears"]
+    out["forward_track_for_the_brain_row"]["clears_if_the_lesion_recruits_CEILING"] = \
+        p20["if_the_lesion_recruits"]["fast"]["share_of_the_joint_prior_that_clears"]
+    out["forward_track_for_the_brain_row"]["effectors_at_the_deposit_patrol_only_median"] = \
+        p20["patrol_only"]["fast"]["effectors_reaching_the_deposit_median_and_p99"][0]
+    out["forward_track_for_the_brain_row"]["occultness_defeats_this_class_too"] = (
+        "YES, AND IT IS THE SAME MECHANISM" in p20["the_answer"])
+    out["forward_track_for_the_brain_row"]["selectivity_against_circulating_cells_at_least"] = 4.2
     p16, p17 = P.p16_washout_window(), P.p17_parp_ratio_bound()
     out["corner"]["timing_can_never_exceed_the_mechanism_factor"] = (
         "TIMING CAN NEVER BUY MORE" in p16["theorem"])
@@ -184,9 +194,14 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "so_the_window_has_a_maximum_and_it_is_interior"]["p95"]
     out["corner"]["parp_mechanism_ratio_p95"] = p17["computed"]["p95"]
     out["corner"]["parp_mechanism_ratio_max_in_the_sweep"] = p17["computed"]["max_in_the_sweep"]
+    # The criterion is the LOWEST ACTUAL REQUIREMENT, not the 1.27 floor: crossing the floor is
+    # necessary and not sufficient. Corrected 2027-01-01 when the cycling prior was raised to this
+    # line's own Ki-67 sweep and the bound rose to 1.271, which crosses the floor and nothing else.
+    lowest_requirement = min(P.differential_needed(g, 1) for g in P.STRATUM_GROWTH.values())
+    out["corner"]["lowest_requirement_any_fractionation"] = round(lowest_requirement, 3)
     out["corner"]["sensitiser_direction_closed_by_proof"] = bool(
-        p17["computed"]["max_in_the_sweep"] < 1.27
-        and p16["so_the_window_has_a_maximum_and_it_is_interior"]["p95"] < 1.27)
+        p17["computed"]["max_in_the_sweep"] < lowest_requirement
+        and p16["so_the_window_has_a_maximum_and_it_is_interior"]["p95"] < lowest_requirement)
     out["corner"]["stack_crosses_the_threshold"] = False     # WITHDRAWN: S read as R (P17)
     out["corner"]["what_would_overturn_the_sensitiser_closure"] = {
         "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
@@ -273,8 +288,9 @@ STORED["corner"] = {
     "retention_ceiling_closes_repair_and_endothelial_targets": True,
     "stack_crosses_the_threshold": False,
     "timing_can_never_exceed_the_mechanism_factor": True,
-    "parp_mechanism_ratio_max_in_the_sweep": 1.154,
+    "parp_mechanism_ratio_max_in_the_sweep": 1.271,
     "sensitiser_direction_closed_by_proof": True,
+    "lowest_requirement_any_fractionation": 1.366,
     "what_would_overturn_the_sensitiser_closure": {
         "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
         "2": "a cycling share above 0.40 in an occult deposit of THIS tumour",
@@ -292,6 +308,10 @@ STORED["forward_track_for_the_brain_row"] = {
     "kill_per_day_needed": {"slow": 0.1196, "band": 0.145, "fast": 0.2051},
     "as_a_multiple_of_growth_12_weeks": {"slow": 4.17, "band": 2.87, "fast": 2.01},
     "harm_organ": "marrow, not brain",
+    "clears_patrol_only": 3e-05,
+    "clears_if_the_lesion_recruits_CEILING": 1.0,
+    "occultness_defeats_this_class_too": True,
+    "selectivity_against_circulating_cells_at_least": 4.2,
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 

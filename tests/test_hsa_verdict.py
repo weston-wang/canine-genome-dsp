@@ -211,7 +211,11 @@ def test_neither_timing_nor_the_parp_mechanism_can_reach_the_impossibility_floor
     c = line["verdict"]["corner"]
     assert c["timing_can_never_exceed_the_mechanism_factor"]
     assert c["washout_window_largest_ratio_p95"] < 1.27
-    assert c["parp_mechanism_ratio_max_in_the_sweep"] < 1.27      # the WHOLE sweep, not its centre
+    # RE-POINTED 2027-01-01: the bound rose to 1.271 when the cycling prior was corrected to this
+    # line's own Ki-67 sweep, so it now crosses the 1.27 floor. The floor was never the criterion:
+    # the row needs R >= R*(n), lowest 1.366. Asserted against that, which is what decides.
+    assert c["parp_mechanism_ratio_max_in_the_sweep"] < c["lowest_requirement_any_fractionation"]
+    assert c["parp_mechanism_ratio_max_in_the_sweep"] > 1.27      # and the floor IS crossed
     assert c["sensitiser_direction_closed_by_proof"] is True
     # the measured 4.2 ratio must stay attached to the state it was measured in
     a = P.PARP_RATIO_ANCHOR
@@ -254,3 +258,44 @@ def test_what_would_overturn_the_sensitiser_closure_is_recorded_as_this_tumours_
     w = line["verdict"]["corner"]["what_would_overturn_the_sensitiser_closure"]
     assert "THIS tumour" in w["1"] and "THIS tumour" in w["2"]
     assert "class range" in w["why_no_class_anchor_can_supply_either"]
+
+
+def test_the_recognition_kill_is_swept_and_never_enters_the_catalogue():
+    import ast
+    import pathlib
+    import canine_dsp
+    from canine_dsp import hsa_proofs as P
+    root = pathlib.Path(canine_dsp.__file__).parent
+    # no module outside hsa_proofs may import the derived recognition figures
+    for f in root.glob("hsa_*.py"):
+        if f.name == "hsa_proofs.py":
+            continue
+        src = f.read_text()
+        assert "p19_recognition_kill_derived" not in src and "RECOGNITION_PRIORS" not in src, f.name
+    # every input is a range, not a point
+    assert all(" to " in v or "law" in v or "ENCOUNTER" in v for v in P.RECOGNITION_PRIORS.values())
+    p19 = P.p19_recognition_kill_derived(20_000)
+    assert p19["status"].startswith("FORWARD ONLY")
+
+
+def test_occultness_defeats_the_recognition_class_by_the_same_mechanism(line):
+    from canine_dsp import hsa_proofs as P
+    f = line["verdict"]["forward_track_for_the_brain_row"]
+    assert f["occultness_defeats_this_class_too"] is True
+    # the binary dominates: patrol-only and homing differ by orders of magnitude, not by a margin
+    assert f["clears_patrol_only"] < 0.001 < 0.5 < f["clears_if_the_lesion_recruits_CEILING"]
+    assert f["effectors_at_the_deposit_patrol_only_median"] < 1.0      # not even one cell arrives
+    p20 = P.p20_occultness_and_trafficking(20_000)
+    # and the difference from the sensitiser case must stay stated: a ceiling vs a probability
+    assert "CEILING it can never pass" in p20["but_the_two_are_not_equally_fatal"]
+    assert "upper end of the binary" in p20["the_homing_row_is_a_CEILING"]
+
+
+def test_the_abstract_only_sources_carry_the_forward_entry_and_not_a_closure():
+    from canine_dsp import hsa_proofs as P
+    p21 = P.p21_sources_and_the_density_bound()
+    assert "NO PMC record" in p21["neither_full_text_is_reachable"]
+    assert "may not carry a closure" in p21["consequence_for_the_row"]
+    b = p21["the_density_bound_that_replaces_the_unread_text"]
+    assert "FROM BELOW" in b["against_circulating_cells_MEASURED"]     # the direction, rule 15
+    assert "CLASS ASSUMPTION" in b["against_brain_endothelium_DERIVED"]

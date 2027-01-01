@@ -6248,3 +6248,61 @@ WHAT WOULD OVERTURN THE SENSITISER CLOSURE: a measured enhancement above 1.53 in
 THIS tumour, or a cycling share above 0.40 in an occult deposit of THIS tumour. Both are measurements
 of this tumour in this state, which is why no class anchor can supply either: a transfer from another
 tumour bounds the class range, and the class range is the quantity already swept.
+
+## The recognition kill derived, and occultness defeating it by the same mechanism (2027-01-01)
+
+CORRECTION FIRST. P17's cycling prior (0.05 to 0.40) sat BELOW a measurement already on this branch:
+Ki-67 median 51% in 31 canine splenic tumours of this type (Brigandi 2024, PMID 38214328), swept
+0.3 to 0.7 elsewhere here. A class assumption may not sit below the line's own measurement. Corrected
+to 0.30 to 0.70: the bound rises from 1.15 to 1.271, which CROSSES the 1.27 impossibility floor in a
+sliver of the sweep. THE VERDICT SURVIVES, with a smaller margin and on the right criterion: crossing
+the floor is necessary, not sufficient, and the lowest actual requirement is R*(one fraction) = 1.366,
+which the bound does not reach at any fraction number. The stored criterion and the test that asserted
+"below 1.27" are both re-pointed at the requirement.
+
+P19. THE RECOGNITION KILL, DERIVED AND SWEPT (forward only; a test forbids any of these figures from
+entering the catalogue or an in-hand count, which is the trap the sister line hit). Priors, all class
+assumptions and all ranges: per-effector killing 0.1 to 5 targets per day; dose 1e7 to 1e9 cells;
+share entering brain parenchyma 1e-4 to 1e-2; local expansion on antigen 0.2 to 1.0 per day; deposit
+size by the P7 law. Clears iff (dose x crossing x encounter fraction) >= 1 AND expansion > growth AND
+ln[(g N / r) / encounters] / expansion <= 365 days.
+WHAT NO DRUG HAS: the agent multiplies at the lesion, so one arriving cell can become enough. That is
+why the first condition is an ENCOUNTER and not a concentration, and it is the only place on this row
+where an agent escapes the concentration arguments entirely.
+
+P20. IS OCCULTNESS THE WORST CASE HERE TOO? YES, AND BY THE SAME MECHANISM. Entry to brain parenchyma
+has a constitutive surveillance term and an inflammation-dependent term that needs the lesion's
+vessels to display adhesion molecules. A deposit below the imaging threshold has not inflamed its
+vessels, which is P12's premise stated the other way, so only the constitutive term applies and a
+patrolling cell finds the deposit in proportion to the volume it occupies.
+- PATROL ONLY: median effectors reaching the deposit 1e-4, 99th centile 5e-3 — not one cell arrives.
+  Clears in 0.003% of the joint prior, and every failure is failure to ARRIVE.
+- IF THE LESION RECRUITS (a CEILING: it credits every brain-entering cell to this deposit): about 1e5
+  effectors, clears across the prior.
+THE PARALLEL IS THE RESULT. For the sensitiser, selectivity came from replication and was bought back
+by the share of the deposit that is not cycling. Here, entry comes from inflammation and is bought
+back by the deposit being too small to inflame anything. Occultness is not one obstacle among several
+on this row: it is the same obstacle wearing the mechanism of whichever agent is tried.
+BUT THE TWO ARE NOT EQUALLY FATAL: a sensitiser's loss is a ceiling it can never pass; an effector's
+loss is a probability of ENCOUNTER, and the agent multiplies once it has one. So the sensitiser
+direction closes and this one does not. The forward requirement is therefore not "a stronger product"
+but "a product that does not depend on the lesion advertising itself": a receptor whose ligand sits on
+the deposit's own vessel wall, or administration that places the cells in brain rather than in blood.
+
+P21. THE TWO ABSTRACT-ONLY SOURCES. PubMed's converter returns NO PMC record for either PMID 16797414
+or PMID 34920793, so neither is reachable from here: unreachable, not unread by choice.
+- The marker SET, and the only quantities (0.5 to 1.25% of blood cells coexpressing in affected dogs,
+  under 0.3% in unaffected), rest on Lamerato-Kozicki 2006 (abstract).
+- "Better trafficking after locoregional administration" rests on Leruste 2021 (abstract, a review);
+  it carries no number and supports no step.
+THE BOUND THAT REPLACES THE UNREAD TEXT: against circulating cells the measured ratio is at least 4.2,
+and because the denominator is a detection floor this bounds selectivity FROM BELOW — the true ratio
+can only be larger (rule 15 direction, written out). Against brain endothelium it is DERIVED: the
+endothelial determinants are carried by brain microvessels and CD34 by normal endothelium, so what
+survives P15 is requiring a LEUKOCYTE mark together with an ENDOTHELIAL one, a pair normal tissue
+separates by lineage. Class assumption about marker distribution; no canine brain-endothelium panel is
+on this record. CONSEQUENCE: the double-marker argument may carry the FORWARD entry and its
+requirement, and may not carry a closure.
+
+HARM, KEPT: marrow, not brain; a different axis from the one the radiation course loads; and the
+autologous graft rescues ONE PULSE, not a daily budget.

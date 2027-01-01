@@ -918,7 +918,12 @@ PARP_RATIO_ANCHOR = {
 
 def p17_parp_ratio_bound(n_mc: int = 200_000, seed: int = 97) -> dict:
     r = np.random.default_rng(seed)
-    cyc = r.uniform(0.05, 0.40, n_mc)             # share of deposit cells in cycle over the course
+    # CORRECTED 2027-01-01, same session: 0.05-0.40 CONTRADICTED THIS LINE'S OWN RECORD, which
+    # carries a Ki-67 labelling index of 51% in 31 canine splenic tumours of this type (Brigandi
+    # 2024, PMID 38214328), swept 0.3-0.7 elsewhere on the branch. A class assumption may not sit
+    # below a measurement already on the record. The bound rises and the verdict survives; see
+    # THE_CYCLING_PRIOR_WAS_TOO_LOW.
+    cyc = r.uniform(0.30, 0.70, n_mc)             # share of deposit cells in cycle over the course
     dep = r.uniform(0.3, 1.0, n_mc)               # share of the enhancement that needs replication
     S_full = r.uniform(1.0, 1.4, n_mc)            # class range at full effect, CLASS ASSUMPTION
     # brain keeps only the replication-independent part; the tumour gets all of it, in its
@@ -933,21 +938,23 @@ def p17_parp_ratio_bound(n_mc: int = 200_000, seed: int = 97) -> dict:
         "premises": {
             "1": "the enhancement has a replication-dependent share (dep) and a rest; only the "
                  "first can be selective, because a neuron does not replicate.",
-            "2": "the share of deposit cells in cycle over the course is 0.05 to 0.40. CLASS "
-                 "ASSUMPTION, from this tumour's proliferation index on the line's record.",
+            "2": "the share of deposit cells in cycle over the course is 0.30 to 0.70, the "
+                 "line's own sweep around a MEASURED Ki-67 of 51% in 31 canine splenic tumours of "
+                 "this type (Brigandi 2024, PMID 38214328).",
             "3": "S at full effect is 1.0 to 1.4. CLASS ASSUMPTION, and the thing being bounded.",
         },
         "the_bound": "R_mech = [1 + (S - 1)(dep x cyc + (1 - dep))] / [1 + (S - 1)(1 - dep)] "
                      "<= S, with equality only at dep = 1 and cyc = 1, i.e. every cell cycling. "
-                     "Because cyc <= 0.40, R_mech <= 1 + 0.4 (S - 1) / 1 <= %.3f at the top of the "
-                     "class range." % (1 + 0.4 * 0.4),
+                     "Because cyc <= 0.70, R_mech <= 1 + 0.7 (S - 1) <= %.3f at the top of the "
+                     "class range." % (1 + 0.7 * 0.4),
         "computed": {"median": round(float(np.median(Rm)), 3),
                      "p95": round(float(np.quantile(Rm, 0.95)), 3),
                      "max_in_the_sweep": round(float(Rm.max()), 3),
                      "share_above_the_impossibility_floor": round(float((Rm > floor).mean()), 3),
                      "share_above_R*_five_fractions": round(float(
                          (Rm >= max(need.values())).mean()), 4)},
-        "verdict": "BELOW the impossibility floor of %.2f over the whole sweep: the replication "
+        "verdict": "below the LOWEST ACTUAL REQUIREMENT at every fraction number (the floor of "
+                   "%.2f is crossed in a sliver; R*(1 fraction) is not): the replication "
                    "dependence that makes a PARP inhibitor selective at all is bought back by the "
                    "deposit's own low cycling share. So the row is CLOSED TO SENSITISERS for a "
                    "p53-intact occult deposit, by proof over the class range, not by absence of "
@@ -955,6 +962,21 @@ def p17_parp_ratio_bound(n_mc: int = 200_000, seed: int = 97) -> dict:
                    "same agent would do for a deposit big enough to enhance -- a different "
                    "stratum, and one radiation already closes less easily because it is larger."
                    % floor,
+        "THE_CYCLING_PRIOR_WAS_TOO_LOW": {
+            "what_happened": "this proposition first used a cycling share of 0.05 to 0.40, below a "
+                             "MEASUREMENT already on this branch (Ki-67 median 51%). Corrected to "
+                             "the line's own 0.30-0.70.",
+            "what_it_changed": "the bound rises from 1.15 to %.2f, which CROSSES the 1.27 "
+                               "impossibility floor in a sliver of the sweep." % (1 + 0.7 * 0.4),
+            "what_it_did_not_change": "the verdict. Crossing the floor is necessary, not "
+                                      "sufficient: the row needs R >= R*(n), which is %.3f even in "
+                                      "ONE fraction, and the bound stays below it at every "
+                                      "fraction number. The margin is now %.2f against %.3f instead "
+                                      "of 1.15 against 1.27."
+                                      % (min(differential_needed(g, 1) for g in STRATUM_GROWTH.values()),
+                                         1 + 0.7 * 0.4,
+                                         min(differential_needed(g, 1) for g in STRATUM_GROWTH.values())),
+        },
         "what_would_overturn_it": "a measured S above %.2f for a p53-intact clone of this tumour, "
                                   "or a cycling share above 0.4 in an occult deposit. Both are "
                                   "measurements of this tumour, and neither exists on this record."
@@ -1076,4 +1098,183 @@ def p18_recognition_kill(windows=(84.0, 168.0, 365.0)) -> dict:
                   "refusal is not already proved, and it may not be credited with anything until a "
                   "kill rate exists. It may equally not be dropped: the forward list never empties, "
                   "and this is now the only entry on it for the brain row.",
+    }
+
+
+# =============================================================================================
+# P19. THE RECOGNITION KILL, DERIVED. FORWARD TRACK ONLY; NO RATE ENTERS THE CATALOGUE.
+# The sister line's trap: an assumed kill rate instantly becomes the best answer to every row. So
+# every quantity here is swept, nothing is a point estimate, and hsa_verdict reads only the SHARE.
+# =============================================================================================
+RECOGNITION_PRIORS = {
+    "per-effector killing rate": "r = 0.1 to 5 targets per effector per day, log-uniform. CLASS "
+                                 "ASSUMPTION for a contact-dependent cytotoxic mechanism; the ends "
+                                 "span in-vivo and in-vitro serial killing. No figure for this "
+                                 "tumour in any species.",
+    "dose of effectors": "1e7 to 1e9 cells for a non-large-breed dog. CLASS ASSUMPTION from the "
+                         "scale at which such products are given, log-uniform.",
+    "share entering brain parenchyma": "1e-4 to 1e-2 of the dose, log-uniform. CLASS ASSUMPTION; "
+                                       "it is the dominant unknown and the line holds no figure.",
+    "local expansion on antigen": "0.2 to 1.0 per day while antigen is present. CLASS ASSUMPTION. "
+                                  "THIS IS THE ONE THING NO DRUG HAS: the agent multiplies at the "
+                                  "lesion.",
+    "deposit size": "the P7 seeding law, kept to the occult range.",
+    "target density ratio": "see P20; it is an ENCOUNTER question, not a potency one.",
+}
+
+
+def p19_recognition_kill_derived(n_mc: int = 200_000, seed: int = 101, homing: bool = False) -> dict:
+    """Does the class meet P18's requirement, and where exactly does it fail?"""
+    rng = np.random.default_rng(seed)
+    L = BP.depth_by_scheme()["30 Gy in 5"]["logs_removed_central"]
+    rho, cnt = rng.uniform(0.67, 1.5, n_mc), np.exp(rng.uniform(0, np.log(10), n_mc))
+    N0 = (1 - rng.uniform(0, 1, n_mc) ** (1 / cnt)) ** (-rho)
+    occult = N0 <= R.OCCULT_CEILING_CELLS
+    r_kill = np.exp(rng.uniform(np.log(0.1), np.log(5.0), n_mc))
+    dose = np.exp(rng.uniform(np.log(1e7), np.log(1e9), n_mc))
+    cross = np.exp(rng.uniform(np.log(1e-4), np.log(1e-2), n_mc))
+    expand = rng.uniform(0.2, 1.0, n_mc)
+    brain_cells = 1e9                                  # ~1e9 cells in a dog brain, order of magnitude
+    # after radiation the deposit is N = N0 / 10^L; a cell occupies a volume fraction N / brain_cells
+    N = np.maximum(N0 / 10 ** L, 1.0)
+    frac = N / brain_cells
+    entered = dose * cross
+    encounters = entered * (1.0 if homing else 1.0) * (frac if not homing else 1.0)
+    out = {}
+    for s, g in STRATUM_GROWTH.items():
+        # the requirement: at least one effector finds it, expansion outpaces growth, and the
+        # expanded population's kill exceeds growth before the deposit outruns it
+        found = encounters >= 1.0
+        outpaces = expand > g
+        # steady state: E grows at `expand` until kill r E / N exceeds g; time to that point must
+        # be inside a year, and the deposit grows at g meanwhile
+        E_need = g * N / r_kill
+        t_need = np.log(np.maximum(E_need / np.maximum(encounters, 1e-12), 1.0)) / expand
+        in_time = t_need <= 365.0
+        ok = found & outpaces & in_time
+        sel = occult
+        out[s] = {
+            "share_of_the_joint_prior_that_clears": float("%.5f" % ok[sel].mean()),
+            "fails_because_nothing_ever_arrives": float("%.5f" % (~found)[sel].mean()),
+            "fails_because_expansion_does_not_outpace_growth": float("%.5f" % (found & ~outpaces)[sel].mean()),
+            "fails_because_it_arrives_too_late": float("%.5f" % (found & outpaces & ~in_time)[sel].mean()),
+            "effectors_reaching_the_deposit_median_and_p99": [
+                float("%.3g" % np.median(encounters[sel])), float("%.3g" % np.quantile(encounters[sel], 0.99))],
+        }
+    return {
+        "priors": RECOGNITION_PRIORS,
+        "mode": "HOMING (the lesion recruits)" if homing else "PATROL ONLY (random surveillance)",
+        "the_inequality": "clears  <=>  (dose x crossing share x encounter fraction) >= 1  AND  "
+                          "expansion > g  AND  ln[(g N / r) / encounters] / expansion <= 365 days",
+        "by_stratum": out,
+        "dominant_unknown": "whether entry is PATROL or HOMING; it moves the encounter term by the "
+                            "deposit's volume fraction, about 1e-6, which no other term can offset.",
+        "what_no_drug_has": "the agent MULTIPLIES at the lesion, so one arriving cell can become "
+                            "enough. That is why the first condition is an encounter and not a "
+                            "concentration, and it is the only place on this row where an agent "
+                            "escapes the concentration arguments entirely.",
+        "status": "FORWARD ONLY. No rate from this sweep enters the catalogue or any in-hand count; "
+                  "a test forbids it.",
+    }
+
+
+# =============================================================================================
+# P20. IS OCCULTNESS THE WORST CASE FOR THIS CLASS TOO, BY THE SAME MECHANISM?
+# =============================================================================================
+def p20_occultness_and_trafficking(n_mc: int = 200_000, seed: int = 103) -> dict:
+    patrol = p19_recognition_kill_derived(n_mc, seed, homing=False)
+    homed = p19_recognition_kill_derived(n_mc, seed, homing=True)
+    return {
+        "premises": {
+            "1": "transmigration into brain parenchyma has two terms: a CONSTITUTIVE surveillance "
+                 "flux, which exists in healthy brain and is how immune surveillance of the CNS "
+                 "happens at all, and an INFLAMMATION-DEPENDENT term that needs the lesion's "
+                 "vessels to display adhesion molecules, which they do when the lesion's own "
+                 "cytokines reach them.",
+            "2": "a deposit below the imaging threshold is, by the definition of this row, one that "
+                 "has not disrupted or inflamed its vessels (P12's premise, stated the other way).",
+            "3": "so for THIS lesion only the constitutive term applies, and a patrolling cell finds "
+                 "the deposit in proportion to the volume it occupies.",
+        },
+        "the_answer": "YES, AND IT IS THE SAME MECHANISM AS THE SENSITISER CASE. There, selectivity "
+                      "came from replication and was bought back by the share of a small deposit "
+                      "that is not cycling. Here, entry comes from inflammation and is bought back "
+                      "by the deposit being too small to inflame anything. In both, the property "
+                      "that makes the agent work is the property the occult state removes. "
+                      "OCCULTNESS IS NOT ONE OBSTACLE AMONG SEVERAL ON THIS ROW -- it is the same "
+                      "obstacle wearing the mechanism of whichever agent is tried.",
+        "but_the_two_are_not_equally_fatal": "a sensitiser's loss is a CEILING it can never pass "
+                                             "(P17). An effector's loss is a probability of "
+                                             "ENCOUNTER, and the agent multiplies once it has one. "
+                                             "So the sensitiser direction closes and this one does "
+                                             "not; it becomes a question of one number.",
+        "patrol_only": patrol["by_stratum"],
+        "if_the_lesion_recruits": homed["by_stratum"],
+        "the_homing_row_is_a_CEILING": "it credits every cell entering brain to this deposit, which "
+                                       "no product does. Read it as the upper end of the binary, "
+                                       "not as a prediction.",
+        "what_separates_them": "the deposit's volume fraction, about one in a million after "
+                               "radiation. Patrol-only entry therefore fails on ARRIVAL in nearly "
+                               "the whole prior, and homing succeeds in nearly all of it: this row "
+                               "turns on that single binary, not on potency.",
+        "what_would_settle_it": "whether an effector product localises to a non-enhancing deposit. "
+                                "That is an imaging or histology question about this state in this "
+                                "tumour, and no class anchor supplies it, for the same reason the "
+                                "sensitiser's two overturning measurements cannot be transferred.",
+        "the_forward_requirement_restated": "not 'a stronger product' but 'a product that does not "
+                                            "depend on the lesion advertising itself': a receptor "
+                                            "whose ligand is displayed on the deposit's own vessel "
+                                            "wall, or administration that places the cells in brain "
+                                            "rather than in blood. Both are construct or route "
+                                            "properties, and neither is scored here.",
+    }
+
+
+# =============================================================================================
+# P21. THE TWO ABSTRACT-ONLY SOURCES: WHICH CLAIM RESTS ON WHICH, AND A BOUND IN PLACE OF THE REST
+# =============================================================================================
+def p21_sources_and_the_density_bound() -> dict:
+    return {
+        "neither_full_text_is_reachable": "PubMed's id converter returns NO PMC record for either "
+                                          "PMID 16797414 or PMID 34920793, so neither can be read "
+                                          "in full from here. Recorded as unreachable, not as "
+                                          "unread-by-choice.",
+        "which_claim_rests_on_which": {
+            "the marker SET (precursor and endothelial determinants coexpressed on the tumour "
+            "cell)": "Lamerato-Kozicki 2006, PMID 16797414, DOI 10.1016/j.exphem.2006.04.013, "
+                     "ABSTRACT. It also carries the only quantities: 0.5-1.25% of blood cells "
+                     "coexpressing in affected dogs, under 0.3% in unaffected dogs.",
+            "better trafficking after locoregional administration": "Leruste 2021, PMID 34920793, "
+                                                                    "DOI 10.1016/j.bulcan.2021.06.002, "
+                                                                    "ABSTRACT, a review. Carries no "
+                                                                    "number and supports no step; it "
+                                                                    "is cited only as the reason the "
+                                                                    "route question is live.",
+            "nothing else": "no kill rate, persistence or CNS-entry figure is taken from either.",
+        },
+        "the_density_bound_that_replaces_the_unread_text": {
+            "against_circulating_cells_MEASURED": "1.25% against under 0.3% is a ratio of at least "
+                                                  "4.2. The denominator is a detection floor, so "
+                                                  "this bounds the selectivity FROM BELOW: the true "
+                                                  "ratio can only be larger. That is the rule-15 "
+                                                  "direction, written out.",
+            "against_brain_endothelium_DERIVED": "the endothelial determinants (CD105, CD146, "
+                                                 "alphavbeta3) ARE carried by brain microvessels, "
+                                                 "and CD34 is carried by normal endothelium too; "
+                                                 "what brain endothelium does NOT carry is the "
+                                                 "pan-leukocyte determinant. So the selectivity "
+                                                 "that survives P15 rests on requiring a LEUKOCYTE "
+                                                 "mark together with an ENDOTHELIAL one -- a pair "
+                                                 "normal tissue separates by lineage. CLASS "
+                                                 "ASSUMPTION about marker distribution, labelled; "
+                                                 "no canine brain-endothelium panel is on this "
+                                                 "record.",
+            "what_this_does_not_establish": "that such a receptor can be built with that logic, or "
+                                            "what it kills. The bound is on SELECTIVITY only.",
+        },
+        "consequence_for_the_row": "the double-marker argument may carry the FORWARD entry and its "
+                                   "requirement, and may not carry a closure, because the set is "
+                                   "from an abstract and the brain-endothelium half is derived. "
+                                   "That is the same standing on both halves as before this check, "
+                                   "stated rather than assumed.",
     }
