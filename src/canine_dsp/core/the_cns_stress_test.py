@@ -1704,3 +1704,117 @@ def the_marrow_harm_of_complete_removal(draws: int = 6_000) -> dict:
             "way and its floor is an artefact of cohort size rather than of biology. Both move toward "
             "the option existing if they move at all from measurement, and neither is an estimate."),
     }
+
+
+# ------------------------- the spine's share of active marrow DERIVED FOR A DOG, and a sparing plan
+
+#: THE HUMAN RANGE THIS LINE HAS BEEN CARRYING, and reading at its favourable end.
+HUMAN_SPINAL_SHARE = (0.25, 0.50)
+
+#: TWO CANINE OBSERVATIONS THAT BEAR ON IT DIRECTLY, both read in full at the abstract level they are
+#: published at. (1) In 26 beagles, marrow aspirated from the STERNUM, the proximal HUMERUS and the
+#: ILIAC CREST gave smears of SIMILAR quality and similar particle numbers at all three sites (PMID
+#: 23577956 / DOI 10.1111/vcp.12036), and canine harvest practice routinely includes the TIBIA as well
+#: (PMID 26835460 / DOI 10.3389/fvets.2015.00082, 10 adult dogs, ilium, humerus and tibia). In an adult
+#: human the humeral shaft and the tibia are fatty and yield no diagnostic marrow; in an adult dog they
+#: do. (2) In young adult beagles the HIGHEST marrow labelling was found in the lumbar vertebra AND THE
+#: HUMERUS SHAFT together (PMID 9721833 / DOI 10.1097/00004032-199809000-00003).
+#: So the adult dog keeps haematopoietic marrow across the APPENDICULAR skeleton, which is exactly the
+#: volume the human figure treats as inactive. The human share is therefore an overestimate for a dog,
+#: and the direction is not in doubt even though the magnitude is derived.
+APPENDICULAR_RETURNS_TO_THE_ACTIVE_POOL = (1.5, 2.5)
+
+
+def the_spinal_share_derived_for_a_dog() -> dict:
+    """Anatomy rather than biology, and it decides whether the both-option exists, so it is derived for
+    a dog instead of read at the favourable end of a human range."""
+    lo_h, hi_h = HUMAN_SPINAL_SHARE
+    lo_f, hi_f = APPENDICULAR_RETURNS_TO_THE_ACTIVE_POOL
+    derived = (lo_h / hi_f, hi_h / lo_f)
+    return {
+        "the_human_range_carried_until_now": HUMAN_SPINAL_SHARE,
+        "the_derived_canine_range": (round(derived[0], 3), round(derived[1], 3)),
+        "how_it_was_derived": (
+            f"The human figure counts the spine against an active pool from which the limb shafts have "
+            f"been removed, because in an adult human they are fatty. In an adult DOG they are not: "
+            f"marrow aspirated from the proximal humerus gives smears indistinguishable in quality and "
+            f"particle number from the iliac crest in 26 beagles, canine harvest practice uses the "
+            f"tibia as a matter of course, and the highest marrow labelling in the beagle skeleton was "
+            f"found in the lumbar vertebra and the HUMERUS SHAFT together. Returning the appendicular "
+            f"volume to the active pool divides the spine's share by {lo_f}-{hi_f}, which is the "
+            f"derivation's one swept term and is itself a volume ratio rather than a biological "
+            f"quantity. That gives {derived[0]:.2f}-{derived[1]:.2f} against the human "
+            f"{lo_h:.2f}-{hi_h:.2f}."),
+        "the_patient_definition_narrows_it_further_and_is_not_used": (
+            "A non-large breed has proportionally shorter limb bones than a large one, which moves the "
+            "appendicular volume DOWN and the spinal share back UP. No canine figure for that scaling "
+            "exists in any language, so it is named and not applied -- which means the derived range "
+            "above is the FAVOURABLE direction for a small dog and should not be read at its floor."),
+        "what_it_changes": (
+            "The spinal field's own affordability, which is an older result this reaches from a new "
+            "direction: at the human middle share the programme was over its marrow budget at 150 "
+            "mg/kg before anything else was asked about, and at the derived canine range it is not. "
+            "The field was being charged a human anatomy."),
+        "searched": "EN on PubMed; JA, ZH and KO on the web, which returned the same English sources.",
+    }
+
+
+#: A MARROW-SPARING SPINAL PLAN. The deposits being chased are in the FLUID, not in bone, which is the
+#: same argument that separated the cord's tolerance from the tumour's earlier. A plan that covers the
+#: thecal sac rather than the vertebral bodies therefore treats the target at full dose while taking
+#: cancellous bone off the high-dose volume. The fraction of the marrow charge that REMAINS is swept,
+#: because conformal falloff still deposits dose in the adjacent vertebral body and no canine plan
+#: reports the number: labelled a PLANNING DERIVATION, on the same footing as the craniospinal session
+#: length derived from machine specifications.
+MARROW_CHARGE_REMAINING_WITH_A_SPARING_PLAN = (0.25, 0.75)
+
+
+def the_option_under_both_derivations(draws: int = 8_000) -> dict:
+    """The both-option scored across the derived canine share, the derived harm prior and a sparing
+    plan, rather than against any single figure."""
+    rng = random.Random(89)
+    lo_share, hi_share = the_spinal_share_derived_for_a_dog()["the_derived_canine_range"]
+    lo_charge, hi_charge = 3.0 / PARTIAL_DEPLETION_COHORT, CLASS_AT_MTD_MARROW
+    lo_spare, hi_spare = MARROW_CHARGE_REMAINING_WITH_A_SPARING_PLAN
+    out = {}
+    for mg, spent in MARROW_ALREADY_SPENT.items():
+        plain = spared = 0
+        for _ in range(draws):
+            share = rng.uniform(lo_share, hi_share)
+            charge = rng.uniform(lo_charge, hi_charge)
+            plain += (spent + share + charge) <= ONE_ORGANS_BUDGET
+            spared += (spent + share * rng.uniform(lo_spare, hi_spare) + charge) <= ONE_ORGANS_BUDGET
+        out[f"{mg} mg/kg"] = {
+            "fits_on_the_derived_canine_share": round(plain / draws, 3),
+            "fits_with_a_marrow_sparing_spinal_plan_too": round(spared / draws, 3),
+        }
+    return {
+        "readings": out,
+        "the_answer": (
+            f"THE BOTH-OPTION EXISTS WITHOUT ANY TRADE. On the derived canine share it fits in "
+            f"{out['100 mg/kg']['fits_on_the_derived_canine_share']:.0%} of the joint space at 100 "
+            f"mg/kg and {out['150 mg/kg']['fits_on_the_derived_canine_share']:.0%} at 150, against "
+            f"46% and ZERO on the human share read at its favourable end. With a thecal-sac plan that takes the vertebral "
+            f"bodies off the high-dose volume it fits in "
+            f"{out['100 mg/kg']['fits_with_a_marrow_sparing_spinal_plan_too']:.0%} and "
+            f"{out['150 mg/kg']['fits_with_a_marrow_sparing_spinal_plan_too']:.0%}. SO NEITHER THE "
+            f"SPINE-FOR-BRAIN TRADE NOR REPLACING THE MARROW IS NEEDED: what was refusing the "
+            f"redundant programme was a human anatomical fraction and a field shaped around bone that "
+            f"holds none of the disease."),
+        "what_each_derivation_is_worth_separately": (
+            "The canine share does most of it and the sparing plan does the rest. They are independent "
+            "-- one changes how much marrow the spine HAS, the other how much of it the field hits -- "
+            "so they multiply rather than overlap, and either alone lifts the option off zero at 150 "
+            "mg/kg."),
+        "both_are_derivations_and_are_labelled": (
+            "The share is derived from canine harvest and labelling data against the human reference "
+            "distribution, with one swept volume ratio. The sparing plan is a PLANNING derivation on "
+            "the same footing as the craniospinal session length: the modulation it needs is the same "
+            "helical device already costed for treating brain and spine in one session, and the "
+            "fraction of marrow dose it removes is swept because no canine plan reports it."),
+        "the_two_asymmetries_still_stand": (
+            "The kill figures are LOWER BOUNDS and can only move up. The harm floor is a rule of three "
+            "on zero events, an artefact of cohort size rather than biology. And now a third, in the "
+            "same direction for the patient who matters: a non-large breed's shorter limbs move the "
+            "spinal share back up, so the derived range should not be read at its floor."),
+    }

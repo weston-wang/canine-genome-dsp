@@ -76,7 +76,9 @@ AXES: dict[str, Axis] = {
 
 #: Every swept share this line publishes, and the axis it is a share of. A share absent from here is
 #: undeclared and the guard fails on it.
-DECLARED: dict[str, str] = {
+DECLARED: dict[str, str] = {    "the_cns_stress_test.the_spinal_share_derived_for_a_dog": "TOXICITY",
+    "the_cns_stress_test.the_option_under_both_derivations": "TOXICITY",
+
     "the_cns_stress_test.the_marrow_harm_of_complete_removal": "TOXICITY",
 
     "the_cns_stress_test.both_closers_at_once": "TOXICITY",

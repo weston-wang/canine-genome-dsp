@@ -505,3 +505,30 @@ def test_the_marrow_harm_is_derived_from_the_partial_anchor_and_not_swept_flat()
         "cannot be engineered away at this target"
     )
     assert max(r["the_liver_does_not_bind_and_nothing_had_charged_it"]["hepatic_load"]) < 1.0
+
+
+def test_the_spinal_share_is_derived_for_a_dog_and_lifts_the_option_off_zero():
+    """Anatomy, not biology, and it was deciding the answer while being read at the favourable end of a
+    human range. Derived from canine harvest and labelling data, it moves DOWN, which helps."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    d = cns.the_spinal_share_derived_for_a_dog()
+    lo, hi = d["the_derived_canine_range"]
+    assert hi < cns.HUMAN_SPINAL_SHARE[1] and lo < cns.HUMAN_SPINAL_SHARE[0], (
+        "the adult dog keeps marrow in the limb shafts that the human figure treats as inactive, so "
+        "the canine share must come out below the human one"
+    )
+    assert "not used" in d["the_patient_definition_narrows_it_further_and_is_not_used"] or (
+        "named and not applied" in d["the_patient_definition_narrows_it_further_and_is_not_used"]
+    )
+    r = cns.the_option_under_both_derivations(draws=2_000)
+    at150 = r["readings"]["150 mg/kg"]
+    assert at150["fits_on_the_derived_canine_share"] > 0, (
+        "on the human share read favourably this was zero at every dose; the derivation is what lifts "
+        "it, and if it returns to zero the derivation has been reverted"
+    )
+    assert at150["fits_with_a_marrow_sparing_spinal_plan_too"] > at150[
+        "fits_on_the_derived_canine_share"
+    ], "the sparing plan is independent of the share and must add to it"
+    # and the redundant programme no longer needs either thing the coordinator barred
+    assert r["readings"]["100 mg/kg"]["fits_with_a_marrow_sparing_spinal_plan_too"] > 0.9

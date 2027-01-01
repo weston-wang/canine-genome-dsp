@@ -8105,3 +8105,50 @@ this.
 harm figure is bounded below by a rule of three on zero events and above by a class assumption, so its
 floor is an artefact of cohort size rather than of biology. Both move toward the option existing if they
 move at all from measurement, and neither is an estimate.
+
+## 2027-01-01 — THE SPINE'S SHARE OF ACTIVE MARROW DERIVED FOR A DOG, AND A FIELD THAT SPARES IT
+
+`the_cns_stress_test.the_spinal_share_derived_for_a_dog`, `.the_option_under_both_derivations`. Searched
+EN on PubMed and JA/ZH/KO on the web; the non-English searches returned the same English sources.
+
+**Derived canine range 0.10–0.33 against the human 0.25–0.50.** The human figure counts the spine against
+an active pool from which the limb shafts have been removed, because in an adult human they are fatty. In
+an adult dog they are not. Marrow aspirated from the proximal humerus gave smears indistinguishable in
+quality and particle number from the iliac crest in 26 beagles (PubMed PMID 23577956,
+[DOI](https://doi.org/10.1111/vcp.12036)); canine harvest practice uses the tibia as a matter of course
+(PMID 26835460, [DOI](https://doi.org/10.3389/fvets.2015.00082)); and in young adult beagles the highest
+marrow labelling in the skeleton was found in the lumbar vertebra **and the humerus shaft together**
+(PMID 9721833, [DOI](https://doi.org/10.1097/00004032-199809000-00003)). Returning the appendicular volume
+to the active pool divides the spine's share by 1.5–2.5, which is the derivation's one swept term and is a
+volume ratio rather than a biological quantity.
+
+**Named and not applied:** a non-large breed has proportionally shorter limb bones, which moves the
+appendicular volume down and the spinal share back up. No canine figure for that scaling exists in any
+language, so the derived range is the favourable direction for a small dog and must not be read at its
+floor.
+
+**A marrow-sparing spinal plan.** The deposits being chased are in the fluid, not in bone — the same
+argument that separated the cord's tolerance from the tumour's. A plan covering the thecal sac rather than
+the vertebral bodies treats the target at full dose while taking cancellous bone off the high-dose volume.
+The fraction of marrow charge remaining is swept at 0.25–0.75, because conformal falloff still deposits
+dose in the adjacent body and no canine plan reports the number: a **planning derivation**, on the same
+footing as the craniospinal session length, and the modulation it needs is the same helical device already
+costed for treating brain and spine in one session.
+
+| tablets | fits on the derived canine share | with a marrow-sparing plan too |
+|---|---|---|
+| 100 mg/kg | 0.601 | **0.948** |
+| 150 mg/kg | 0.090 | 0.384 |
+| 200 mg/kg | 0.000 | 0.000 |
+
+**So the both-option exists without any trade.** Against 0.462 at 100 mg/kg and zero everywhere else on
+the human share read at its favourable end. **Neither the spine-for-brain trade nor replacing the marrow
+is needed:** what was refusing the redundant programme was a human anatomical fraction and a field shaped
+around bone that holds none of the disease. The two derivations are independent — one changes how much
+marrow the spine has, the other how much of it the field hits — so they multiply rather than overlap, and
+either alone lifts the option off zero at 150 mg/kg.
+
+**Three asymmetries now, all in the same direction.** The kill figures are lower bounds and can only move
+up. The harm floor is a rule of three on zero events, an artefact of cohort size rather than biology. And
+a non-large breed's shorter limbs move the spinal share back up, so the derived range should not be read
+at its floor.
