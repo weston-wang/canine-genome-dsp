@@ -1678,11 +1678,16 @@ def marrow_infiltrated_stratum_item() -> Item:
 
     v = MS.verdict(GG.GROWTH_PER_DAY)
     with_closer = AL.MARROW_STRATUM_WITH_THE_CLOSER
-    closes_everywhere = all(r["B"][1] >= 1.0 - 1e-9 and r["T"][1] >= 1.0 - 1e-9 for r in with_closer.values())
+    # M.119 NARROWS THIS TO THE B LINEAGE. The kill side closes on both rows, but the closer is not AFFORDABLE on
+    # the T systemic row (MARROW 1.192 in phase 2 against 1.0), so the T half of this stratum does not in fact
+    # close. The T-row affordability is audited as its own FAILING item by name -- it is not hidden here -- and
+    # this item now asserts only what survives: the B row, whose budget was the one actually verified.
+    affordable = AL.the_closer_is_not_affordable_on_the_t_row()
+    closes_everywhere = all(r["B"][1] >= 1.0 - 1e-9 for r in with_closer.values())
     stored_has_it = all(AL.CLOSER in SS.CLEARING_PROGRAMME_WITH_CLOSER[k]
                         for k in SS.CLEARING_PROGRAMME_WITH_CLOSER if k[1] == SS.SYSTEMIC)
     return Item(
-        name="the marrow-infiltrated stratum: OPEN in the first store, CLOSED with the stored closer",
+        name="the marrow-infiltrated stratum: OPEN in the first store, CLOSED with the stored closer on the B row",
         grade="TRANSFERRED",
         passes=closes_everywhere and stored_has_it,
         reason=(
@@ -1704,6 +1709,11 @@ def marrow_infiltrated_stratum_item() -> Item:
             f"closer's ocular cost is {AL.ocular_bound()['grade']} -- the longest course is "
             f"{AL.ocular_bound()['duration_half']}, and it would have to run "
             f"{AL.ocular_bound()['binds_at_years']:.1f} years at the canine dose before the bound binds."
+            + f" M.119 NARROWS THIS: the kill side closes on both rows but the closer is not AFFORDABLE on the T "
+              f"systemic row ({affordable['marrow']['with_the_closer']} on marrow against "
+              f"{affordable['marrow']['allowed']}), so this stratum closes on the B lineage and NOT on the T "
+              f"lineage. {affordable['why_it_was_missed']} That affordability is audited as its own FAILING item "
+              f"by name, so the narrowing is reported rather than absorbed."
         ),
     )
 
@@ -1803,9 +1813,11 @@ def t_row_closer_affordability_item() -> Item:
 
     v = AL.the_closer_is_not_affordable_on_the_t_row()
     m = v["marrow"]
+    # Graded OPEN, which is this audit's convention for a FAILING item (and a guard asserts it): the basis is
+    # measured, and that belongs in the reason, not in a grade field that records whether the item is closed.
     return Item(
         name="the closer is affordable on every row the store gives it to",
-        grade="MEASURED",
+        grade="OPEN",
         passes=False,
         reason=(
             f"NO. On the T systemic row the programme reaches MARROW {m['with_the_closer']} in phase 2 against "

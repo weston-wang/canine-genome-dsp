@@ -98,6 +98,30 @@ SATURATION_IS_STRUCTURAL = {
                   "from, so no increase in its brain access can move the row"),
     "why_the_table_is_not_constant": "below the crossover an HCQ-reachable lineage is the argmax again, which is "
                                      "what the 0.11 entry shows",
+    # M.119, THIRD CHECK, relayed from histiocyte: AN ARGMAX-BASED INDEPENDENCE PROOF IS ONLY AS STRONG AS THE
+    # ARGMAX BEING STABLE OVER THE WHOLE ADMISSIBLE SET. Histiocyte built this same form and found its argmax
+    # MOVES -- at the least favourable reading of one parameter the argmax became a row that DOES carry the drug
+    # term, and its requirement rose from 0.279 to 0.353. So the argmax was swept here rather than asserted, over
+    # the two parameters the row depends on, and it does not move:
+    #   burden 1e8 and 1e9 (ten-fold), window at half, stored and double (25 / 50 / 100 days) -- six combinations,
+    #   and in EVERY ONE the argmax is E5 and the requirement is identical across access 0.30, 0.66 and 1.00.
+    #   The requirement itself moves with burden (0.17 -> 0.19) and not at all with the window, which is the
+    #   evidence that the sweep is live rather than decorative.
+    "argmax_swept_not_asserted": {
+        "burdens": (1e8, 1e9), "windows": (25.0, 50.0, 100.0),
+        "argmax_everywhere": "E5 quiescent efflux-high lymphoid progenitor",
+        "requirement_by_burden": {1e8: 0.17, 1e9: 0.19},
+        "access_saturates_in_all_six": True,
+    },
+    # AND THE PAIRED CHECK, because a proof conditional on a parameter plus a silent flattering read of that
+    # parameter looks exactly like an unconditional proof. Census of every min/max in this section's modules, each
+    # asked whether it is a physical floor or a choice of the flattering reading. Clean, directions VERIFIED rather
+    # than read off the comment beside them: max(COURSE_DAYS) takes the LONGEST course, so the most cumulative
+    # exposure and the pessimistic end for the ocular bound; min(break-even thresholds) takes the SHORTEST window,
+    # hence the LOWEST coverage a focal route would need, which is the end most favourable to the route being
+    # argued against; max(MARROW_CUTOFFS) takes the HIGHER cut-off, so the most marrow consumed and the hardest
+    # test of the headroom claim. All three run against the argument they appear in.
+    "min_max_census": "3 calls, all conservative, directions verified not assumed",
 }
 
 

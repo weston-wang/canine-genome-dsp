@@ -133,6 +133,24 @@ EYE_RINSE = {
                                  "applied to the eye, and its effect size is MEASURED rather than assumed.",
 }
 
+#: A THIRD LEVER, unclaimed, surfaced by asking whether the organ is IN the target or IN FRONT of it (relayed from
+#: histiocyte, where a lens sitting in front of brain and spine targets is held under tolerance by a planning
+#: constraint that removes no log from any row). For the infusion toxicity the eye is neither -- cytarabine is
+#: secreted in tears and there is no field. But for the CONDITIONING it applies squarely: total body irradiation
+#: puts the lens in the beam while the TARGET is marrow and lymphoid tissue, so the lens is in front of the target
+#: rather than in it, and LENS SHIELDING removes no kill at all. The 1993 cohort that established the fractionation
+#: comparison ends by recommending exactly this ("preventive measures, such as lens shielding during TBI, should be
+#: considered", PMID 8239248). NOT TAKEN INTO THE CHARGE and recorded as headroom the programme has and is not
+#: claiming, because no series quantifies the residual risk with shielding in place -- taking an unquantified
+#: reduction would be reading a bound at its flattering end, which is the thing these rules bar.
+LENS_SHIELDING = {
+    "applies_because": "for TBI the lens is IN FRONT OF the target (marrow and lymphoid tissue), not in it",
+    "does_not_apply_to": "the cytarabine surface toxicity, which comes from tears rather than from a field",
+    "kill_cost": 0.0,
+    "source": "Tichelli et al. 1993, PMID 8239248, doi 10.7326/0003-4819-119-12-199312150-00004",
+    "status": "UNCLAIMED HEADROOM -- no series quantifies the residual risk with shielding, so it is not charged",
+}
+
 #: The ruling point, and it is the M.80 shape again. Wes barred REMOVING the eye.
 CATARACT_IS_NOT_ENUCLEATION = (
     "A radiation cataract is irreversible WITHOUT SURGERY and routinely correctable WITH IT: phacoemulsification "

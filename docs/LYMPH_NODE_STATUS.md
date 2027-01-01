@@ -4556,3 +4556,35 @@ distinct thresholds inside one grid cell. Both are excluded:
    the argmax again, which is why the 0.11 entry differs and why the table is not constant.
 
 Guard extended to assert the structural reason and the fine-grid result, not the table.
+
+### M.119 second addendum — the argmax swept, and the min/max census run against it
+
+Histiocyte built the same argmax-independence form and found **its argmax moves**: at the least favourable reading
+of one parameter the argmax became a row that does carry the drug term, and the requirement rose from 0.279 to
+0.353. So an argmax proof is only as strong as the argmax being stable over the whole admissible set, and this one
+was swept rather than asserted — burden at 1e8 and 1e9, window at half, stored and double (25/50/100 days), six
+combinations. **In every one the argmax is E5 and the requirement is identical across access 0.30, 0.66 and 1.00.**
+The requirement does move with burden (0.17 → 0.19) and not at all with the window, which is the evidence that the
+sweep is live rather than decorative.
+
+**Run against the min/max census, not separately**, because a proof conditional on a parameter plus a silent
+flattering read of that parameter looks exactly like an unconditional proof. Three calls in this section's modules,
+each asked whether it is a physical floor or a choice of the flattering reading, and each direction **verified
+rather than read off the comment beside it**: `max(COURSE_DAYS)` takes the longest course, so the most cumulative
+exposure and the pessimistic end for the ocular bound; `min(break-even thresholds)` takes the shortest window and
+therefore the *lowest* coverage a focal route would need, the end most favourable to the route being argued
+against; `max(MARROW_CUTOFFS)` takes the higher cut-off, so the most marrow consumed and the hardest test of the
+headroom claim. All three run against the argument they appear in. Census clean.
+
+**And a third lever, left unclaimed.** Asking of each organ charge whether the organ is *in* the target or *in
+front of* it: for the cytarabine surface toxicity it is neither, since that comes from tears and there is no field.
+But for the conditioning it applies squarely — total body irradiation puts the lens in the beam while the target is
+marrow and lymphoid tissue, so **lens shielding removes no kill at all**, and the 1993 cohort that established the
+fractionation comparison ends by recommending exactly that (PMID 8239248). Not taken into the charge and recorded
+as headroom the programme has and is not claiming, because no series quantifies the residual risk with shielding in
+place, and taking an unquantified reduction would be reading a bound at its flattering end.
+
+Also in this commit: `t_row_closer_affordability_item()` is graded **OPEN**, this audit's convention for a failing
+item (a guard asserts it), with the measured basis in the reason where it belongs; and
+`marrow_infiltrated_stratum_item()` is **narrowed to the B row** in its name and its reason, so the record does not
+claim a T-row closure the budget refuses while the narrowing is audited as a failure by name.
