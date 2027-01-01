@@ -3949,3 +3949,73 @@ changed -- B brain now closes (M.106), the both-targets-lost row moved from unre
 correction the suite must be searched for assertions encoding what was just withdrawn, and "nothing is wrong" replaced by
 "this named thing is wrong and only this". **That search has not been done for the 67, so any of them may be defending a
 conclusion this session changed.** It is the next task on this line, ahead of new modelling.
+
+## M.108-M.109 - the guard sweep. No guard is stale, BECAUSE THE MODEL NEVER MOVED -- and that is the finding
+
+### M.108: two guards for the two defect classes this session produced
+
+Both are written to assert **why** a figure holds, and both **discriminate**, which is the only thing that makes a guard
+worth having.
+
+1. **`test_a_never_result_must_pass_its_positive_control_and_the_rigged_standin_fails_it`.** A sweep that returns "never,
+   on every setting" must offer an agent that *should* pass and confirm that it does -- the same shape as proving the
+   mortality gate bites by building a programme that should fail. The guard asserts the honest control (overwhelming,
+   reads no antigen, needs no division, carries no vulnerability) **clears** the row, **and that M.104's rigged stand-in
+   still fails at the same rate**. Measured: honest control closes on both lineages at 1.5/day; the M.104 stand-in does
+   **not** close at 1.5/day. If both passed the guard would be decoration; if both failed it would be measuring the
+   harness.
+2. **`test_the_inherited_car_t_window_is_stored_as_a_floor_and_never_as_a_measurement`**, with the new
+   `lymphoma_windows.py`. **The repair is deliberately not a more generous stored number**, which would be a reading at a
+   bound chosen because it flatters the answer. The scalar stays at the conservative floor; the prior (50-365 d) lives
+   beside its reason, so any verdict depending on it must be reported across the range.
+
+### M.109: M.106(b) WAS FALSE, AND THE SAME DEFECT RUNS THROUGH THE WHOLE SESSION
+
+M.106 said the window correction was "applied, not merely recorded". **It was not.** It was applied inside a throwaway
+computation and the stored profile still reads 50.0 days -- so **M.106(c)'s closure of the B brain row was computed
+against a value this repository does not hold.** A computation is not a change, and saying "applied" when only the
+computation ran is the same class as writing a guard and not running it.
+
+Checking how far that goes, by `git diff` over the session rather than by recollection, **everything this session changed
+in `src/` is:**
+
+| file | change |
+|---|---|
+| `lymphoma_clearing_objective.py` | **new module** |
+| `lymphoma_haplo.py` | **new module** |
+| `lymphoma_nk.py` | **new module** |
+| `lymphoma_mortality.py` | 9 lines: an `induction=True` parameter whose default preserves the old behaviour |
+| `lymphoma_ungated.py` | 22 lines: the NK rescue class, `answers` False -> True |
+
+**No stored programme, potency, window, organ budget or audit function changed.** And:
+
+- **The allogeneic graft is in NO stored programme.** All four `REPORTED_PROGRAMME` entries are exactly as they were.
+- **`two_phase_budget`** -- called the session's most useful structural idea -- **is called by nothing but its own module
+  and my test.**
+- **`solve_around_a_pinned_agent`, `derive_species_factor` and `closure_with_the_derived_factor` are called by nothing at
+  all.**
+- **The audit module imports none of the new modules.**
+
+**So the answer to "which guards defend conclusions tonight withdrew" is: none of them, because the model's stored answer
+never moved.** `failing()` and every stored verdict still describe the pre-session state. That is not a reprieve, it is
+the finding:
+
+> **The three closures reported this session -- B body, T body and B brain -- are not in this repository's model. They are
+> computations written up in a status document.** Every one of them needs the graft, which no stored programme contains,
+> and the two-phase marrow charge that made them affordable, which nothing in the model calls.
+
+That is the project's own named failure in a new costume: **computing the closure is not storing the closure.**
+
+**And why I have not simply wired it in.** Adding the graft to the stored programmes changes stored verdicts, which is
+exactly what the 12 audit guards calling `A.failing()` exist to catch -- and **those are among the guards that cannot be
+run in this container at all**, each running sixteen beam searches. Making a model change I cannot run the regression
+guards against would be the same failure again, one layer up. So the wiring is named as **the blocking next task, with its
+precondition: a run long enough to execute the audit guards.**
+
+### Which guards cannot be run here, stated rather than implied
+
+**40 of 107 run and pass (38 from M.107 plus the two new ones); 0 failures.** The 67 not run are the audit tests: **12
+call `A.failing()` directly**, each executing sixteen beam searches, and the file as a whole exceeds what one command can
+finish in this container (it was killed at 590 s three times, and one single test,
+`test_the_model_does_not_contradict_the_canine_maintenance_null`, takes 198 s on its own). **"40 of 107 passed and none
+failed" is the honest statement; the suite is not green and is not claimed to be.**

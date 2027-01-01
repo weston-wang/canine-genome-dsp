@@ -307,3 +307,63 @@ def every_replacing_name_exists() -> dict:
             % missing)
     return {"checked": len(COMPARTMENT_REPLACING), "all_present": True,
             "names": {k: COMPARTMENT_REPLACING[k] for k in sorted(COMPARTMENT_REPLACING)}}
+
+
+# ---------------------------------------------------------------------------
+# M.108: the positive control a "never, on every setting" sweep has to pass.
+# ---------------------------------------------------------------------------
+#
+# Twice on this line a tool has embodied the defect it was used to test for. M.89:
+# `required_rescue_kill` modelled the rescue as defeated by the generic-independence escape of its own
+# axis -- the very rejection M.89 overturned -- so it returned zero coverage at every rate BY
+# CONSTRUCTION. M.104(b): the target-free stand-in was cloned from the allogeneic graft, which carries
+# `vulnerable_to = {'antigen_presentation'}`, and the surviving escape defeats exactly that tag, so the
+# sweep could not have passed on ANY axis and the axis was never what was being tested.
+#
+# Both produced a confident NEVER. So the general rule, and it is a guard and not a note:
+#
+#     WHEN A SWEEP RETURNS "NEVER, ON EVERY SETTING", THE STAND-IN IS THE FIRST SUSPECT.
+#
+# The check is the same shape as proving the mortality gate bites by building a programme that should
+# fail: offer the solver an agent that SHOULD pass and confirm that it does. A sweep whose positive
+# control also fails is measuring its own stand-in, not the catalogue.
+
+def positive_control_for_a_never_result(ip, comp, surviving, escapes, *, burden=1e8, rate=1.5):
+    """Does an agent that SHOULD close this row actually close it?
+
+    `surviving` is the agent list the sweep was run against; `escapes` its escape set. The control is a
+    deliberately overwhelming agent carrying none of the properties any escape in the set defeats: it
+    reads no antigen, needs no division, is no pump substrate and has an empty `vulnerable_to`. If even
+    that does not clear, the sweep's NEVER is a statement about the stand-in or the harness, not about
+    the candidates, and must not be reported as a property of the catalogue.
+    """
+    from dataclasses import replace
+    from canine_dsp.core import lymphoma_grounded as _G
+
+    # Any member serves as a template: every property an escape could defeat is overridden below, so
+    # the choice cannot decide the answer. That is the point -- M.104's stand-in failed precisely
+    # because it INHERITED one.
+    base = list(surviving)[0]
+    control = replace(
+        base,
+        potency=rate,
+        antigen_targets=(),
+        division_gated=False,
+        efflux_substrate=False,
+        vulnerable_to=frozenset(),
+    )
+    h = _G.evaluate_best_schedule(
+        list(surviving) + [control], escapes, compartment=comp, burden=burden
+    ).horizon_strict
+    uncleared = [o.name for o in h.outcomes if o.outcome != "cleared"]
+    return {
+        "control_rate": rate,
+        "control_closes": bool(h.cure_inside_window),
+        "uncleared_with_the_control": uncleared,
+        "verdict": (
+            "the sweep is measuring the candidates"
+            if h.cure_inside_window
+            else "THE SWEEP IS MEASURING ITS OWN STAND-IN OR THE HARNESS -- do not report its NEVER as "
+                 "a property of the catalogue"
+        ),
+    }

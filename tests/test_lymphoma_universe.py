@@ -2644,3 +2644,78 @@ def test_a_compartment_replacing_name_that_matches_no_agent_fails_loudly():
     # And the guard must agree with what two_phase_budget actually keys on, not merely with a copy of the list.
     from canine_dsp import lymphoma_sustained as S
     assert S.THIOTEPA in CO.COMPARTMENT_REPLACING, sorted(CO.COMPARTMENT_REPLACING)
+
+
+# --- M.108: guards for the two defect classes this session produced -------------------------------
+
+
+def test_a_never_result_must_pass_its_positive_control_and_the_rigged_standin_fails_it():
+    """M.104(b) reported the both-targets-lost row unreachable on all nine axes. The sweep could not
+    have passed on ANY axis: its stand-in was cloned from the allogeneic graft, which carries
+    `vulnerable_to = {'antigen_presentation'}`, and the surviving escape defeats exactly that tag, so
+    the axis was never what was being tested. That is the second time on this line a tool embodied the
+    defect it was used to test for (the first was `required_rescue_kill`, M.89).
+
+    This asserts the guard DISCRIMINATES, which is the only thing that makes it worth having: an honest
+    control -- overwhelming, reading no antigen, needing no division, carrying no vulnerability -- must
+    clear the row, and the rigged stand-in must fail it at the same rate. If both passed, the guard
+    would be decoration; if both failed, it would be measuring the harness."""
+    from dataclasses import replace
+    from canine_dsp import lymphoma_clearing_objective as CO, lymphoma_sustained as LS, lymphoma_joint as LJ
+    from canine_dsp.core import lymphoma_grounded as LG
+
+    graft = "allogeneic DLA-identical HCT (graft-versus-lymphoma)"
+    for ip, drop in (("B", ("CD19", "CD20")), ("T", ("CD5", "CD7"))):
+        base = dict(LS.REPORTED_PROGRAMME[(ip, CO.SYSTEMIC)])
+        prog = {**{k: v for k, v in base.items() if k != "rabacfosadine"}, graft: 1.0}
+        escapes = LJ._escapes(ip)
+        pool = LJ._pools(ip, 0.20, 0.4)[CO.SYSTEMIC]
+        surviving = []
+        for name, dose in prog.items():
+            agent = pool[name]
+            kept = tuple(t for t in (agent.antigen_targets or ()) if t not in drop)
+            if (agent.antigen_targets or ()) and not kept:
+                continue
+            surviving.append(replace(agent, potency=agent.potency * dose, antigen_targets=kept))
+
+        control = CO.positive_control_for_a_never_result(ip, CO.SYSTEMIC, surviving, escapes)
+        assert control["control_closes"], (ip, control)
+        assert "measuring the candidates" in control["verdict"]
+
+        rigged = replace(pool[graft], potency=control["control_rate"],
+                         antigen_targets=(), division_gated=False)
+        rigged_run = LG.evaluate_best_schedule(
+            surviving + [rigged], escapes, compartment=CO.SYSTEMIC, burden=1e8
+        ).horizon_strict
+        assert not rigged_run.cure_inside_window, (
+            f"{ip}: the M.104 stand-in now clears, so this guard no longer discriminates and the "
+            "defect it was written for would pass unnoticed"
+        )
+
+
+def test_the_inherited_car_t_window_is_stored_as_a_floor_and_never_as_a_measurement():
+    """M.105 found the line's most load-bearing divisor is the tandem CAR-T's 50-day HARD CAP, whose own
+    fields say it is in-vitro-only and inherited from a mouse-binder construct, and which gates three of
+    the four rows. M.106 then said the correction was "applied"; it was not -- it was applied inside a
+    throwaway computation while the stored profile still read 50.0, so a closure was reported against a
+    value this repository does not hold. A COMPUTATION IS NOT A CHANGE.
+
+    The repair is deliberately NOT a more generous stored number, which would be a reading at a bound
+    chosen because it flatters the answer. The scalar stays at the conservative floor and the prior is
+    carried beside its reason, so any verdict depending on it has to be reported across the range.
+
+    Asserts why the figure holds, not what it equals: that the stored value IS the prior's floor, that
+    it is not marked measured, and that the report points exist."""
+    from canine_dsp import lymphoma_windows as LW
+
+    state = LW.the_stored_value_is_the_floor_not_a_measurement()
+    assert state["stored_equals_the_prior_floor"], state
+    assert state["measured_in_dogs"] is False
+    assert state["evidence_kind"] == "where the reports stop"
+    assert "mouse-binder" in state["why"].lower() or "mouse binder" in state["why"].lower()
+
+    points = state["a_verdict_that_depends_on_this_must_be_reported_at"]
+    assert set(points) == {"floor (stored, conservative)", "geometric mean", "ceiling"}
+    assert points["floor (stored, conservative)"] < points["geometric mean"] < points["ceiling"]
+    # the ceiling may not exceed the longest window this catalogue already tolerates
+    assert points["ceiling"] == 365.0
