@@ -37,12 +37,61 @@ def _measured_level(mg_kg: int) -> float:
     return math.sqrt(lo * hi)
 
 
-def level_multiple(dose_fraction: float) -> float:
-    """Spinal-fluid level relative to the level at 100 mg/kg, on the measured segment only."""
+#: WHERE THE DEFAULT SITS IN THE BOUNDS. The measured fluid level rises 3.15-fold between 100 and
+#: 200 mg/kg while unbound plasma rises only 1.12-fold, which is possible only at the top of the
+#: 3-7% free fraction, so level_multiple_bounds brackets the rise between a free-level cap and the
+#: measurement. The default used to be the MEASURED end, which is the flattering one, and every
+#: figure computed at 125 mg/kg or more inherited it. It is now the geometric middle of the bracket:
+#: the ends remain available and are reported beside it, never instead of it.
+WHERE_THE_DEFAULT_SITS = "middle"
+
+
+def level_multiple(dose_fraction: float, at: str | None = None) -> float:
+    """Spinal-fluid level relative to the level at 100 mg/kg, on the measured segment only.
+
+    `at` selects where in the bracket to read: "low" the free-level cap, "measured" the reported
+    rise, "middle" (the default) their geometric mean."""
+    # read at call time, not bound as a default, so that moving the default actually moves the figures
+    at = at or WHERE_THE_DEFAULT_SITS
     if not 0.5 <= dose_fraction <= 1.0:
         raise ValueError("no spinal-fluid level is measured outside 100 to 200 mg/kg")
-    exponent = math.log(_measured_level(200) / _measured_level(100)) / math.log(2.0)
-    return (dose_fraction / 0.5) ** exponent
+    low, measured = level_multiple_bounds(dose_fraction)
+    if at == "low":
+        return low
+    if at == "measured":
+        return measured
+    if at != "middle":
+        raise ValueError("read the bracket at its low end, its measured end, or the middle")
+    return math.sqrt(low * measured)
+
+
+def what_the_default_moves() -> dict:
+    """What reading the bracket in the middle rather than at the measured end does to the row that
+    depends on the tablet dose. Reported because moving a default moves figures."""
+    from . import radiation_depth as rd
+
+    out = {}
+    for where in ("low", "middle", "measured"):
+        saved = globals()["WHERE_THE_DEFAULT_SITS"]
+        globals()["WHERE_THE_DEFAULT_SITS"] = where
+        try:
+            rows = rd.the_fluid_inside_the_skull_with_a_whole_brain_field()["rows"]
+            key = next(k for k in rows if "nothing visible" in k and "150" in k
+                       and "share 1.0" in k)
+            out[where] = {
+                "level_multiple_at_150": round(level_multiple(0.75, where), 2),
+                "level_multiple_at_200": round(level_multiple(1.0, where), 2),
+                "the_row_it_touches": key,
+                "alpha_needed_per_gy": rows[key]}
+        finally:
+            globals()["WHERE_THE_DEFAULT_SITS"] = saved
+    return {"by_where_the_bracket_is_read": out,
+            "default": WHERE_THE_DEFAULT_SITS,
+            "why": ("the measured end is the flattering one and was the default; the middle is now "
+                    "the figure and the ends are reported beside it"),
+            "which_rows_it_touches": ("only rows that raise the tablets above 100 mg/kg, which are "
+                                      "the fluid inside the skull and the spine; at 100 mg/kg the "
+                                      "multiple is one by construction and nothing moves")}
 
 
 def _x(dose_fraction: float) -> dict:

@@ -28,3 +28,20 @@ def test_more_dose_buys_margin_and_costs_survivability_and_the_two_never_meet():
     assert [r["measured_dose"] for r in rows] == [True, False, False, False, True]
     assert "INTERPOLATION" in v["how_the_level_is_read"]
     assert "not deep enough" in v["why_open"]
+
+
+def test_the_default_reading_is_not_the_flattering_end_and_moving_it_moves_figures():
+    # the bracket's ends are a free-level cap and the measurement; the default is neither
+    low, measured = d.level_multiple_bounds(0.75)
+    mid = d.level_multiple(0.75)
+    assert low < mid < measured
+    assert d.WHERE_THE_DEFAULT_SITS == "middle"
+    # and the default is read at call time: a default bound at definition time cannot be moved,
+    # which is how this one sat at the measured end while reporting a bracket
+    moved = d.what_the_default_moves()["by_where_the_bracket_is_read"]
+    logs = [moved[w]["alpha_needed_per_gy"]["logs_the_tablets_remove"]
+            for w in ("low", "middle", "measured")]
+    assert logs[0] < logs[1] < logs[2], "moving the default changed nothing, so it is still bound early"
+    # the figures reported at the measured end were the favourable ones
+    assert (moved["measured"]["alpha_needed_per_gy"]["robustness_in_the_class_prior"]
+            > moved["middle"]["alpha_needed_per_gy"]["robustness_in_the_class_prior"])

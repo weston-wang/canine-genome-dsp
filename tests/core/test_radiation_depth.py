@@ -43,7 +43,16 @@ def test_brain_tissue_reaches_zero_at_the_central_radiosensitivity_and_the_cross
     assert lo < at_100[0]["alpha_needed_per_gy"] < (lo + hi) / 2
     assert all(v["reaches_zero_at_the_central_radiosensitivity"] for v in rows.values())
     at_200 = [v["alpha_needed_per_gy"] for k, v in rows.items() if k.startswith("200")]
-    assert at_200 == sorted(at_200) and at_200[-1] < at_100[0]["alpha_needed_per_gy"]
+    # WHY, rather than what: a higher tablet dose can never ASK MORE of the radiation, and it asks
+    # strictly less wherever the drug's effect is cell death. At the least favourable reading, with
+    # the fluid level read off the flattering end of its bracket, it buys nothing and the two rows
+    # coincide - that is the honest consequence of moving that default, not a regression.
+    assert at_200 == sorted(at_200)
+    assert all(a <= at_100[0]["alpha_needed_per_gy"] for a in at_200)
+    assert at_200[0] < at_100[0]["alpha_needed_per_gy"], "the higher dose must help at share 1.0"
+    assert at_200[-1] == at_100[0]["alpha_needed_per_gy"], (
+        "at the least favourable cells-lost reading the tablets remove nothing at either dose, so "
+        "the two rows must coincide rather than differ")
     assert 0.5 < at_100[0]["robustness_in_the_class_prior"] < 1.0      # not robust on radiation alone
     assert "radiosensitivity" in b["dominant_unknown"]
 

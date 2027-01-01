@@ -20,8 +20,13 @@ DOCS = pathlib.Path(canine_dsp.__file__).parents[2] / "docs"
 
 
 def _block(path: pathlib.Path) -> str:
+    """Located by the GENERATOR'S OWN heading rather than by a literal date, so the guard does not
+    have to be edited - and therefore cannot be quietly pinned to a stale block - when the block is
+    regenerated on a later day. Earlier generations of the block are retitled as superseded in the
+    document, so only one heading can match."""
     lines = path.read_text().split("\n")
-    start = next(i for i, l in enumerate(lines) if l.startswith("## CURRENT POSITION, LATE"))
+    heading = cp.render().split("\n")[0]
+    start = next(i for i, l in enumerate(lines) if l == heading)
     end = next(i for i, l in enumerate(lines[start + 1:], start + 1)
                if l.startswith("<details>") or l.startswith("## "))
     return "\n".join(lines[start:end])
