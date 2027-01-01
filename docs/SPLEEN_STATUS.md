@@ -5920,3 +5920,22 @@ Heart mass in the fast stratum: the credit is a kill (cell counts to zero), in a
 simulation, not site-resolved; the day-0 drain is charged at about 3% (0 of 21), in place of 15.1%.
 Subtracting agents (depleting enzymes) are refilled by normal neighbours: weakest in brain, liver
 and marrow.
+
+## p53 is a prior, not a stratum; the p53-intact search; harm by organ (2027-01-01, fourth pass)
+
+`hsa_reapproach`: `P53_CONDITIONING`, `p53_prior`, `P53_INTACT_SEARCH`, `p53_intact_depth`,
+`SENSITISED_HARM`, `sensitised_harm`.
+
+- p53 cannot be read in the cell that seeds the brain (the tumour branches; the deposit's clone is
+  unsampled). No row is gated on reading it. The sensitised course goes to every dog. Prior that
+  the deposit is p53-lost: median 0.30 (0.14 to 0.54), from a canine frequency of 30% to 66%
+  (according to PubMed: Wong 2022, PMID 35867969, DOI 10.1371/journal.pone.0264986; Wang 2020,
+  PMID 32210430, DOI 10.1371/journal.pone.0229728, abstract only) times a class prior on the loss
+  being in every clone. Forward verdict at the two ends: CLOSED if lost, OPEN if intact.
+- p53-intact search, mechanisms that do not read p53: demethylase inhibitor 3.6 logs; both
+  sensitisers stacked 3.8 logs (six logs in 0.01 of the prior), closing deposits up to about 1,500
+  to 4,300 cells; activator only at 36% to 97% reach; a senolytic after radiation adds nothing
+  (arrested cells are already counted dead). REACHABLE BUT NOT DEEP ENOUGH.
+- Harm of the sensitised course by organ: late brain injury 6.9% (it had been left at the plain
+  3.5%; corrected), gut and mouth lining at class maximum tolerated dose 0.23 (binding organ),
+  anaesthesia 1.3%. Every organ inside the gate in 0.73 of the prior.

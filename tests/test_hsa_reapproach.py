@@ -172,3 +172,30 @@ def test_spleen_removal_closes_no_route_and_the_drain_is_charged():
     assert "KILL" in h["the_credit"] and "CHARGED" in h["the_drain_on_day_0"]
     assert "NOT site-resolved" in h["what_that_credit_assumes"]
     assert len(R.SUBTRACTING_AGENTS["rows_it_leaves_weakest"]) == 3
+
+
+# ---- 2027-01-01, fourth pass: p53 as a prior, the intact search, harm by organ --------------------
+def test_p53_is_a_prior_with_both_ends_and_never_a_gate():
+    c = R.P53_CONDITIONING
+    assert c["observable"].startswith("NOT") and "NO row is gated" in c["so"]
+    assert "35867969" in c["share_of_tumours_carrying_the_loss"]
+    assert "32210430" in c["share_of_tumours_carrying_the_loss"]
+    p = R.p53_prior(50_000)
+    assert 0.1 < p["p5_p95"][0] < p["prior_that_the_brain_deposit_is_p53_lost_median"] < p["p5_p95"][1] < 0.66
+    assert "CLOSED" in p["verdict_if_lost"] and "OPEN" in p["verdict_if_intact"]
+
+
+def test_the_p53_intact_group_is_open_because_not_deep_enough():
+    d = R.p53_intact_depth(50_000)
+    assert all(v["share_of_prior_reaching_6_logs"] < 0.05 for v in d.values())
+    assert d["both sensitisers"]["logs_median"] >= d["demethylase inhibitor"]["logs_median"] > 2.86
+    assert R.P53_INTACT_SEARCH["verdict"].startswith("REACHABLE BUT NOT DEEP ENOUGH")
+    assert "ZERO" in R.P53_INTACT_SEARCH["candidates"]["senolytic after radiation"]
+
+
+def test_the_sensitiser_raises_the_brain_charge_and_gut_is_the_binding_organ():
+    h = R.sensitised_harm(50_000)
+    # WHY: a sensitiser raises exactly the late-brain term; it may not sit at the plain figure
+    assert h["brain (late injury), sensitised"]["median"] > h["brain (late injury), plain radiation"]["median"] > 0
+    assert h["gut and mouth lining (class at MTD)"]["share_of_prior_inside_the_gate"] < 1.0
+    assert "CLASS AT THE MAXIMUM TOLERATED DOSE" in R.SENSITISED_HARM["gut and mouth lining"]

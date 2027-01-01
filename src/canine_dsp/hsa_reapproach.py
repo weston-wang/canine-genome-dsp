@@ -1070,3 +1070,136 @@ BRAIN_VERDICT.update({
     "still_open": "in hand: a largest brain deposit above a few hundred cells, every growth "
                   "stratum. Forward: the same, for a p53-intact clone only.",
 })
+
+
+# ---------------------------------------------------------------------------------------------
+# p53: CAN IT BE CONDITIONED ON? NO. So it is a prior, both ends reported (2027-01-01, 4th pass)
+# ---------------------------------------------------------------------------------------------
+P53_CONDITIONING = {
+    "observable": "NOT for the cell that matters. The removed spleen can be read, but this "
+                  "tumour branches (three regions of one tumour differ, Wong 2022), and the "
+                  "brain deposit is seeded by one clone nobody sampled. A stratum nothing can "
+                  "name in the dog is not a stratum.",
+    "so": "NO row is gated on reading p53. The sensitised course is given to every dog, and the "
+          "verdict is reported at both ends with a prior between them.",
+    "share_of_tumours_carrying_the_loss": "U(0.30, 0.66): 30% of 27 splenic tumours (Wong 2022, "
+                                          "PMID 35867969, DOI 10.1371/journal.pone.0264986) and "
+                                          "66% of 50 (Wang 2020, PMID 32210430, DOI "
+                                          "10.1371/journal.pone.0229728; abstract only, used "
+                                          "only as the upper end).",
+    "share_of_those_where_every_clone_has_it": "U(0.3, 1.0), CLASS ASSUMPTION for a branched "
+                                               "tumour.",
+    "functional_loss_counts": "a p53-intact graft with its p53 brake amplified responded like a "
+                              "lost one (Chen 2024), so gene status understates the group; not "
+                              "added to the prior, direction stated.",
+}
+
+
+def p53_prior(n: int = 200_000, seed: int = 47) -> dict:
+    r = np.random.default_rng(seed)
+    p = r.uniform(0.30, 0.66, n) * r.uniform(0.3, 1.0, n)
+    return {"prior_that_the_brain_deposit_is_p53_lost_median": round(float(np.median(p)), 2),
+            "p5_p95": [round(float(q), 2) for q in np.quantile(p, [0.05, 0.95])],
+            "verdict_if_lost": "forward: CLOSED, every occult deposit",
+            "verdict_if_intact": "forward: OPEN above a few hundred to a few thousand cells",
+            "what_this_is": "uncertainty about ONE unobservable property of the deposit. Reported "
+                            "as the weight on each end, never as a closure."}
+
+
+P53_INTACT_SEARCH = {
+    "by_construction": "the repair-kinase block earns 1.0 to 1.2 here, so depth must come from "
+                       "a mechanism that does not read p53.",
+    "candidates": {
+        "demethylase inhibitor": "1.0 to 1.4; its three responding lines include p53-intact "
+                                 "and p53-lost ones, so not p53-dependent (class knowledge of "
+                                 "those lines, not stated in the paper).",
+        "both sensitisers together": "different steps (chromatin opening vs the repair "
+                                     "kinase). Combined factor swept between the larger of the "
+                                     "two and their product. CLASS ASSUMPTION.",
+        "macrophage activator": "does not read p53 or what a T cell reads. Closes the row if "
+                                "36% to 97% of its body kill arrives; reach prior Beta(1, 3).",
+        "vaccine": "does not read p53; only for a deposit a T cell can read, and only deep "
+                   "enough in the slow stratum at low phi.",
+        "senolytic after radiation": "ZERO extra depth: a cell radiation has arrested is "
+                                     "already counted dead in a colony assay, so killing it "
+                                     "again adds nothing to the logs.",
+        "arginine depletion": "a slowing; zero depth (ARGININE).",
+        "more radiation": "capped at 3.75 logs by the brain (radiation_fractionation_ceiling).",
+    },
+    "verdict": "REACHABLE BUT NOT DEEP ENOUGH. Every p53-independent lever reaches the deposit; "
+               "none, alone or stacked, reaches six logs across its prior.",
+}
+
+
+def p53_intact_depth(n: int = 200_000, seed: int = 53) -> dict:
+    lq = BP.linear_quadratic()
+    a, b = lq["alpha_per_Gy"], lq["beta_per_Gy2"]
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.3, 1.0, n)
+    k, d = r.uniform(1.0, 1.2, n), r.uniform(1.0, 1.4, n)
+    mix = r.uniform(0.0, 1.0, n)
+    both = np.maximum(k, d) + mix * (k * d - np.maximum(k, d))
+    out = {}
+    for name, s in (("demethylase inhibitor", d), ("both sensitisers", both)):
+        se = 1 + f * (s - 1)
+        logs = 5 * (a * se * 6.0 + b * se ** 2 * 36.0) / np.log(10)
+        out[name] = {"logs_median": round(float(np.median(logs)), 2),
+                     "p95": round(float(np.quantile(logs, 0.95)), 2),
+                     "share_of_prior_reaching_6_logs": round(float((logs >= 6.0).mean()), 3),
+                     "largest_deposit_closed_median_cells": {
+                         nm: int(np.median(10 ** logs * np.exp(-g_ * RT_DAY)))
+                         for nm, g_ in (("slow", 0.0287), ("band", 0.0505), ("fast", 0.102))}}
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# HARM OF THE SENSITISED COURSE, CHARGED TO THE ORGAN INJURED
+# ---------------------------------------------------------------------------------------------
+SENSITISED_HARM = {
+    "brain": "late injury WAS charged for plain radiation (wbrt_harm, 3.5% at 30 Gy in 5) and "
+             "was NOT raised for the sensitiser: the third pass set the brain factor to exactly "
+             "1.0 on one mouse experiment. Corrected: brain factor U(1.0, 1.2), CLASS ASSUMPTION "
+             "(the experiment found no difference at 15 months, so the mass is near 1, but a "
+             "small group bounds it weakly). The factor multiplies the dose the brain feels.",
+    "gut and mouth lining": "the organ the paper shows injured (14% weight loss with the mouth "
+                            "in the field). CLASS AT THE MAXIMUM TOLERATED DOSE, Beta on 1 of 6 "
+                            "by the 3+3 rule, one course. Labelled a class assumption; not swept "
+                            "flat.",
+    "anaesthesia": "five episodes, per fraction.",
+}
+
+
+def sensitised_harm(n: int = 200_000, seed: int = 59) -> dict:
+    from scipy.stats import norm
+    from .hsa_net_survival import (HEALTHY_DOG_ANAESTHETIC_RISK as LO,
+                                   SICK_DOG_ANAESTHETIC_RISK as HI)
+    r = np.random.default_rng(seed)
+    an = WBRT_LATE_INJURY_ANCHOR
+    z0 = norm.ppf(r.beta(an["events"] + 0.5, an["dogs"] - an["events"] + 0.5, n))
+    slope = r.uniform(0.5, 2.0, n)
+    sb = r.uniform(1.0, 1.2, n)
+    d = 6.0 * sb
+    brain = norm.cdf(z0 - slope * np.log2(an["bed2"] / (5 * d * (1 + d / 2.0))))
+    plain = norm.cdf(z0 - slope * np.log2(an["bed2"] / 120.0))
+    gut = r.beta(2.0, 6.0, n)                        # CLASS ASSUMPTION: class at MTD, 1 of 6
+    anaes = 1 - (1 - np.exp(r.uniform(np.log(LO), np.log(HI), n))) ** 5
+
+    def row(x):
+        return {"median": round(float(np.median(x)), 3), "p95": round(float(np.quantile(x, .95)), 3),
+                "share_of_prior_inside_the_gate": round(float((x < H.BUDGET).mean()), 3)}
+    return {"brain (late injury), sensitised": row(brain),
+            "brain (late injury), plain radiation": row(plain),
+            "gut and mouth lining (class at MTD)": row(gut),
+            "anaesthesia": row(anaes),
+            "every_organ_inside_the_gate": round(float(((brain < H.BUDGET) & (gut < H.BUDGET)).mean()), 3)}
+
+
+BRAIN_VERDICT.update({
+    "fourth_pass": "p53 cannot be read in the cell that seeds the brain, so it is a prior, not "
+                   "a stratum: weight on 'lost' median 0.30 (0.14 to 0.54). Forward verdict "
+                   "CLOSED if lost, OPEN if intact; no row waits on reading it. p53-intact "
+                   "search: reachable, not deep enough (both sensitisers stacked, median 3.8 "
+                   "logs, six logs in 0.01 of the prior). Sensitised course: late brain injury "
+                   "6.9% (was charged at the plain 3.5%), gut and mouth at class MTD 0.23, all "
+                   "organs inside the gate in 0.73 of the prior.",
+})
