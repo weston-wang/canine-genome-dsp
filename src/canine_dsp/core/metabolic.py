@@ -363,3 +363,46 @@ def the_three_open_rows_on_a_depletion(n: int = 40_000, seed: int = 37) -> dict:
         "what_it_turns_on": "the kill rate at full depletion, which has no measurement in any canine "
                             "line of this tumour and is swept over 0.05 to 0.20 a day",
     }
+
+
+def the_marrow_on_a_depletion_and_a_targeted_product(n: int = 40_000, seed: int = 43) -> dict:
+    """The marrow is the one row a depletion alone does not carry. Scored as a conjunction.
+
+    The two parts fail in different ways, which is why they are worth pairing: a depletion needs no
+    delivery and is weakest where the burden is largest, a transferred cell needs to reach and bind
+    and is limited by a rate no canine construct has yet produced. Both are FORWARD; neither is in
+    the in-hand catalogue and neither moves its total.
+    """
+    from . import all_sites
+    from . import buildable
+    from . import log_kill as lk
+    from . import sites as site_mod
+
+    row = all_sites.every_site()["bone marrow as a TUMOUR site"]
+    bar = site_mod.growth_bar(site_mod.MARROW_SITE)
+    need = row["logs_to_remove"] * lk.LN10 / 278.0 + bar
+    lo, hi = SITE_ACCESS_OF_A_DEPLETION["bone marrow as a TUMOUR site"]
+    grid = buildable.CAR_POTENCY_GRID
+    out = {}
+    for p in grid:
+        rng = random.Random(seed)
+        ok = sum(1 for _ in range(n)
+                 if rng.uniform(*POTENCY_RANGE) * rng.uniform(lo, hi) + p >= need)
+        out[p] = round(ok / n, 3)
+    enough = min((p for p in grid if out[p] >= 0.95), default=None)
+    return {
+        "track": "FORWARD",
+        "rate_needed_per_day": round(need, 4),
+        "share_that_closes_by_product_kill_per_day": out,
+        "product_kill_at_which_it_closes_in_95_percent": enough,
+        "reading": (
+            "A depletion alone carries the marrow in a third of its swept space. Adding a targeted "
+            f"cell product at {enough}/day, a third of the top of the range declared for that class, "
+            "takes the row to 95% of the joint space, and half that product rate already takes it to "
+            "71%. The pairing asks "
+            "much less of the construct than the construct asks alone, because the depletion is "
+            "already supplying most of the rate."),
+        "what_is_still_unmeasured": ("both rates. The depletion has no canine potency in this tumour "
+                                     "and no canine construct against this target has produced a kill "
+                                     "rate. The row is OPEN on measurement, not on arithmetic."),
+    }

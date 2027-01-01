@@ -6519,3 +6519,12 @@ margin, which is the marrow.
 Turns on the kill rate at full depletion, swept 0.05-0.20/day, with no measurement in any canine line
 of this tumour. The escape is measured and already on the ledger: the silenced enzyme returns at
 progression (PMID 35466524). The immune arm of the radiation paper stays scored at zero.
+
+## 2027-01-01: the marrow as a depletion plus a targeted product
+
+`metabolic.the_marrow_on_a_depletion_and_a_targeted_product`. The two parts fail differently, which is
+why they pair: the depletion needs no delivery and is weakest where the burden is largest, the
+transferred cell needs to reach and bind. Against 0.1345/day: depletion alone 33.5%; with a product at
+0.05/day 70.9%; at 0.10/day 100% of the joint space, a third of the top of that class's declared range,
+against the 0.135 the product needs when it carries the row alone. Both rates are unmeasured, so the
+row is OPEN on measurement and not on arithmetic.

@@ -86,3 +86,13 @@ def test_the_depletion_is_rescored_against_todays_rows_and_charges_growth_where_
     assert marrow["rate_still_needed_per_day"] > 0.12 > soft["rate_still_needed_per_day"]
     assert "never has to arrive" in r["no_delivery_condition"] or "destroys the substrate" in r["no_delivery_condition"]
     assert r["track"] == "FORWARD"
+
+
+def test_the_marrow_pairing_asks_less_of_the_construct_than_the_construct_alone():
+    from canine_dsp.core import the_marrow_graft_restored as graft
+    pair = mb.the_marrow_on_a_depletion_and_a_targeted_product(n=4000)
+    alone = graft.the_graft_for_budget_and_a_targeted_product_for_depth()
+    assert pair["product_kill_at_which_it_closes_in_95_percent"] < alone["kill_per_day_the_product_must_reach"]
+    shares = list(pair["share_that_closes_by_product_kill_per_day"].values())
+    assert shares == sorted(shares)          # more product kill never closes less
+    assert "OPEN on measurement" in pair["what_is_still_unmeasured"]
