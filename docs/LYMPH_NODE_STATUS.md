@@ -4176,3 +4176,52 @@ every previous count (higher required rates, tighter windows, the binding toxici
 **robust** one; the B lineage's closure looks comfortable at 0.11/day and is in fact the **fragile** one. Any
 future correction to any of the six B agents reopens that row, and the two that matter most are the two with no
 canine efficacy measurement at all.
+
+## M.114 — the marrow-infiltrated stratum, given its own verdict: BOTH body rows are OPEN in it (2027-01-01)
+
+M.112 named this stratum; carrying it as a qualification on the existing rows would have been a share hiding a
+stratum, so it gets its own route-by-site verdict. It has two sides and only the second bites.
+
+**The toxicity side survives, and for a reason that inverts M.113's fragility reading.** Marrow disease consumes
+marrow capacity, so it competes with drug myelosuppression. But the stored programmes contain the allogeneic
+graft, and `two_phase_budget` charges a compartment-replacing agent in two phases: phase 1 is conditioning and
+pre-engraftment (the graft alone, MARROW 0.600, so **headroom 0.400**) and phase 2's marrow limit is **re-derived
+because the compartment is new**, so disease present at diagnosis does not charge it. At the established
+infiltration cut-off (3% large CD21+ cells) the disease consumes of the order of 0.03 against 0.400 of headroom,
+an order of magnitude inside. So the graft — whose loss M.113 showed is catastrophic to the B row — is *also*
+what makes this stratum affordable. The fragility and the stratum coincide in the row's **favour**.
+
+**The kill side does not survive, and this is the finding.** The entry condition is a remission burden of 1e8.
+Raising it:
+
+| residual burden | B systemic | T systemic |
+|---|---|---|
+| 1e8 (stored) | 0.11/day, share **1.000** | 0.11/day, share **1.000** |
+| 3e8 | 0.13/day, share 0.979 | 0.13/day, share 0.979 |
+| 1e9 | 0.16/day, share 0.783 | 0.15/day, share 0.864 |
+| 1e10 | 0.20/day, share 0.427 | 0.16/day, share 0.783 |
+
+**Both closures break at a threefold higher residual.** So the question for this stratum is whether a
+marrow-infiltrated dog in complete remission carries more than three times the residual of a non-infiltrated one,
+and the staged cohort answers it from its own outcomes. Marconato et al. 2013 (PMID 23735731,
+[doi](https://doi.org/10.1016/j.tvjl.2013.05.003)) reports median time to progression **69 days infiltrated
+against 149 days not** at the 3% cut-off, an 80-day gap. If relapse is declared at the same detectable burden `D`
+and both strata regrow at the growth bar `g` = 0.0903/day, then residual `N0 = D·exp(-g·TTP)` and the residual
+ratio between strata is `exp(g·ΔTTP)`. Attributing the whole gap to residual gives **1372×**; attributing it
+wholly to faster regrowth gives 1×. Inverting for the 3× break point:
+
+> The infiltrated stratum closes only if **at most 15.2% of the 80-day gap is extra residual** — at most 12.2
+> days of it — and the other 67.8 days are faster regrowth rather than more disease left behind.
+
+Nothing in the record supports that split, and the paper points the other way: infiltration correlated with
+**substage b and high LDH**, both markers of tumour burden, which is the residual reading rather than the growth
+reading. So the verdict for this stratum is **B systemic OPEN and T systemic OPEN**, and the reason is recorded
+as *reachable but not deep enough inside the window* rather than unreachable — the requirement rises from 0.11 to
+0.13/day, which is a near-miss, not a collapse.
+
+**What this changes about the line's headline.** The two closing rows close **in the non-infiltrated stratum
+only**. Since marrow infiltration is a staged, cut-off-defined finding in this disease rather than a rarity, that
+is not a corner: it is a named stratum with an open route in it, which under the standing rule is exactly what a
+verdict may not hide inside a share. The B systemic row, which M.113 showed has exactly one closer and a
+0.9998 near-miss rather than slack, **does not survive this stratum**, and neither does the T row that M.113
+showed was the robust one — the robustness was redundancy among agents, not headroom against burden.
