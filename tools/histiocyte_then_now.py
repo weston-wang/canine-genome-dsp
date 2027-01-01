@@ -322,11 +322,20 @@ def where_it_stands() -> str:
   <p><b>What it all turns on.</b> One number: how fast that starvation kills these cells once the
   block is gone. Nothing in this disease measures it yet, so it is carried as a range and every
   forward answer moves with it.</p>
-  <p><b>The cheapest thing anyone could do next.</b> Publish one radiation plan for a dog treated over
-  the brain and the spine together, saying whether the two were treated in the same session. No trial,
-  no outcome, no group of dogs. It is worth {(sp['death_at_a_year'][0] - sp['death_at_a_year'][1]) * 100:.1f}
-  points of survival at a year on this programme, because the anaesthetics would fall from
-  {sp['episodes'][0]} to {sp['episodes'][1]}. Until someone does, the higher count is the one charged.</p>
+  <p><b>The brain and the spine are treated in one go.</b> Whether a dog can have its head and its
+  whole spine irradiated under a single anaesthetic was worked out from the machines' own
+  specifications rather than waited for: a session is setup, imaging and beam time, and the length a
+  machine can treat at once does not depend on whether the patient is a person or a dog. The answer is
+  that it fits, in 90 to 99 per cent of the range depending on the machine, at about 41 to 48 minutes
+  under. So the anaesthetics are counted at sixteen rather than twenty-six and a dog presenting in the
+  brain now comes through the treatment 72% of the time rather than 69%. The part that does not come
+  from a specification, and the only real unknown left here, is how long a dog may safely be held
+  under for one session.</p>
+  <p><b>The cheapest thing anyone could do next.</b> Measure how long one radiation session may safely
+  keep a dog under anaesthetic. Everything else in the session calculation above comes from a machine's
+  specification; that one number does not, and it is what the
+  {(sp['death_at_a_year'][0] - sp['death_at_a_year'][1]) * 100:.1f} points of survival now resting on
+  the shorter count depend on.</p>
   <p>The eye's own sessions, by contrast, cost nothing extra:
   {fields['episodes_if_the_eye_nests_in_the_bed_sessions']} sessions either way, because the eye and
   the bed both want ten, so one plan can cover both at full dose.</p>
