@@ -6547,3 +6547,27 @@ for a CD204-directed product in any species, so the class is taken at its maximu
 a class assumption: 5% to 25% over the course, charged to the immune compartment and not to the
 marrow. The gate passes at both ends. The line's one remaining quantity is the depletion's kill rate at
 full depletion.
+
+## 2027-01-01: the window, split and re-derived (core/the_window.py)
+
+The divisor every requirement on this line uses, 278 days, is THE DOSING DURATION OF LOW-DOSE
+LOMUSTINE in one Japanese case (PMID 39761568), and lomustine is not in this programme. A figure
+credited to a departed agent, sitting in the divisor rather than in a kill, which is why every audit of
+the kill terms walked past it. It is also not one number: a radiation course, a daily tablet and a
+once-given operation do not share a limit.
+  radiation, three fields   14 days, bound by DOSE not time; lengthening removes nothing more
+  the operation             one day, paid once
+  mebendazole, the tablets  820 days, bound by FOLLOW-UP: 8 people took 1.5 g/day for an average of
+                            27 months with no serious harm but one reversible fall in white cells
+                            (PMID 6383765), and 448 took repeated 3-6 month cycles with no increase in
+                            toxicity (PMID 10476732). Neither stopped for harm. Class and indication
+                            transfer, labelled; the canine liver budget is charged elsewhere
+  the substrate depletion   365 days, bound by FOLLOW-UP (PMIDs 34841717, 34415578)
+  low-dose lomustine        278 days, bound by NOBODY TRYING LONGER, one dog, NOT IN THE PROGRAMME
+Every open row read at 139 / 278 / 556 / 820 days, strict reading, share of the swept space:
+  soft organs   0.054 (93%) / 0.027 (100%) / 0.014 (100%) / 0.009 (100%)
+  fluid         0.044 (82%) / 0.022 (99%)  / 0.011 (100%) / 0.008 (100%)
+  marrow        0.188 (1%)  / 0.135 (34%)  / 0.108 (54%)  / 0.099 (60%)
+So the two soft rows hold even at half the old divisor, and the marrow is the row the window decides:
+it is the one site whose verdict moves with this figure. No longer course is documented in this disease
+in English, Japanese, Chinese or Korean.

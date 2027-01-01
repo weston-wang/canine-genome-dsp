@@ -72,6 +72,12 @@ DECLARED: dict[str, str] = {
         "own definition rather than an estimate",
     "lineage_receptor.against_the_marrow_requirement.requirement_per_day": "the marrow's computed "
         "requirement, 0.0582/day, derived in marrow_rescue.THE_OPEN_REQUIREMENT",
+    "the_window.the_requirement_is_one_over_the_window.logs":
+        "the burden a site outside the skull carries after the operation, 6.5 logs, from "
+        "log_kill's swept residual; the figure is shown varying with the window, not with itself",
+    "metabolic.the_three_open_rows_on_a_depletion.window_days":
+        "the same measured window, 278 days, and the one input this function is also used to "
+        "vary in core/the_window.py",
     "the_marrow_graft_restored.the_graft_for_budget_and_a_targeted_product_for_depth.window_days":
         "the same measured window as does_it_reach_zero, 278 days (PMID 39761568)",
     "the_marrow_graft_restored.does_it_reach_zero.window_days": "the longest documented dosing "

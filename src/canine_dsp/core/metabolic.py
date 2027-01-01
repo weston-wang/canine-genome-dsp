@@ -308,7 +308,8 @@ WHY_EACH_ACCESS = {
 }
 
 
-def the_three_open_rows_on_a_depletion(n: int = 40_000, seed: int = 37) -> dict:
+def the_three_open_rows_on_a_depletion(n: int = 40_000, seed: int = 37,
+                                       window_days: float = 278.0) -> dict:
     """The only axis whose agent never has to arrive, against the three rows that are open."""
     import math
 
@@ -331,10 +332,10 @@ def the_three_open_rows_on_a_depletion(n: int = 40_000, seed: int = 37) -> dict:
             # Where the drugs supply no margin at all, as in the marrow, the new agent must cover the
             # site's growth as well as the burden. Where they beat growth already, its kill adds.
             floor = site_mod.growth_bar(site) if cell["logs_from_the_drugs"] <= 0.0 else 0.0
-            need[(key, reading)] = left * lk.LN10 / 278.0 + floor
+            need[(key, reading)] = left * lk.LN10 / window_days + floor
     for reading, cleared in fluid_cleared.items():
         left = max(0.0, b2e.UNSEEN_BURDEN_LOGS[1] - cleared)
-        need[("the fluid inside the skull", reading)] = left * lk.LN10 / 278.0
+        need[("the fluid inside the skull", reading)] = left * lk.LN10 / window_days
 
     out = {}
     for (key, reading), r in need.items():

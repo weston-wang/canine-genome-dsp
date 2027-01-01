@@ -1,0 +1,29 @@
+"""The window that divides into every requirement, split by modality and read at four lengths."""
+
+from canine_dsp.core import the_window as w
+
+
+def test_the_divisor_belonged_to_an_agent_the_programme_does_not_give():
+    s = w.what_binds_each_length()
+    assert s["whose_length_that_was"].startswith("low-dose lomustine")
+    assert "NOT IN THIS PROGRAMME" in s["by_modality"]["low-dose lomustine"]["source"]
+    # and the longest length supported for an agent that IS given is longer than the divisor
+    assert s["longest_supported_for_an_agent_the_programme_does_give"] > s["the_divisor_in_use_until_now"]
+
+
+def test_each_length_says_whether_harm_follow_up_or_nobody_trying_binds_it():
+    for name, row in w.BY_MODALITY.items():
+        assert row["binds"].replace(",", " ").replace(".", " ").split()[0] in {"HARM", "FOLLOW-UP", "NOBODY"}, name
+
+
+def test_the_requirement_falls_exactly_as_one_over_the_window():
+    r = w.the_requirement_is_one_over_the_window()
+    assert abs(r["139 days"] / r["278 days"] - 2.0) < 0.01
+    assert abs(r["556 days"] / r["278 days"] - 0.5) < 0.01
+
+
+def test_the_open_rows_are_read_at_every_window_and_nothing_closes_by_lengthening_alone():
+    t = w.every_open_row_across_the_window(n=3000)["by_window"]
+    marrow = "bone marrow as a TUMOUR site"
+    assert t[139][marrow]["rate_needed_at_the_strict_reading"] > t[556][marrow]["rate_needed_at_the_strict_reading"]
+    assert t[139][marrow]["share_that_supplies_it"] <= t[556][marrow]["share_that_supplies_it"]
