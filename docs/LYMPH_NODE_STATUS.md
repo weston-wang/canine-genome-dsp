@@ -3398,3 +3398,43 @@ catalogue that is both affordable and able to reach the dormant cell.
 whole-course treatment mortality from 0.2090 to 0.0101 **only where the graft replaces its killing**. Without a donor the
 same removal takes the requirement from 0.30/day to 0.36/day and makes the row worse. **This is a dependency between two
 choices, not a free improvement**: drop rabacfosadine if and only if the graft is given.
+
+## M.98 - the no-donor stratum: alloreactivity without a matched donor, searched as a property rather than a product
+
+The no-donor stratum's reason for being open is now precise: what reaches E5 is **donor alloreactivity**, and that is exactly
+what this dog lacks. So the search is for the property, not the product.
+
+**Haploidentical transplantation is demonstrated in the dog, and from a littermate.** PMID 21784536
+(doi 10.1016/j.vetimm.2011.06.036, Helmholtz Zentrum München / Kolb): **DLA-haploidentical** bone-marrow transplantation from
+haploidentical **littermate** donors, conditioned with cyclophosphamide and anti-thymocyte globulin after a donor buffy-coat
+transfusion and 1-3 x 3.3 Gy total body irradiation, with post-grafting immunosuppression limited to 30 days of ciclosporin
+and methotrexate. Engraftment and chimerism were achieved, best at 2 x 3.3 Gy. **The stated negative is explicit and is not
+softened here: CD6-depleted peripheral blood stem cells given after unmodified marrow COULD NOT PREVENT GvHD.**
+
+**Why this matters for the stratum.** A DLA-identical donor is rare; a **haploidentical littermate is not**, and for a
+breed dog a littermate is often obtainable. So this converts the stratum from "dogs with a matched donor" to something much
+closer to "dogs with any littermate", which is a far larger share -- and it does so with a protocol run in this species
+rather than a construct.
+
+**What it costs, and the requirement it has to meet.** In this model the graft's harm is charged where it injures (M.45):
+**MARROW 0.600** (the conditioning), **SKIN 0.462** and **IMMUNE_MEDIATED 0.300** (the graft-versus-host reactivity). A
+haploidentical graft carries **more reactivity in both directions** -- more graft-versus-lymphoma and more graft-versus-host --
+and the two cannot be separated because they are the same reaction. Taking the conditioning as unchanged and scaling only the
+reactivity axes, phase 1 binds when SKIN reaches 1.0, so:
+
+> **A haploidentical graft closes this stratum if its graft-versus-host burden is at most about 2.2x that of a matched graft**
+> (SKIN 0.462 x 2.16 = 1.0; the immune axis does not bind until 3.3x, and the marrow axis is conditioning and unchanged).
+
+That is a **requirement**, not a claim, and it is the honest output: the stratum is not closed, and what would close it is a
+single quantity with a threshold. Scaling the graft's whole profile instead -- conditioning included -- gives a tighter
+ceiling of about **1.6x**, which is the conservative reading if the haploidentical protocol's total body irradiation is
+counted as additional marrow load rather than as the same conditioning.
+
+**Tier and track.** NEAR-FUTURE, on the **forward track**, and **nothing here moves the in-hand count**: the no-donor stratum
+still has **no in-hand closer**, and that is unchanged by this section. What the section adds is that the forward option is a
+protocol demonstrated in the target species with a named, quantified obstacle, rather than a construct to be built.
+
+**Not yet scored, and named so it is not mistaken for done**: donor lymphocyte infusion without replacing the marrow, which
+would carry the reactivity without the conditioning and so would be charged on SKIN and IMMUNE only; and off-the-shelf
+allogeneic products, which this line has already shown are attacked by the recipient's own NK cells precisely because they
+are mismatched (M.89, PMID 39856752) -- so the reactivity is real in both directions and the open question is how to aim it.
