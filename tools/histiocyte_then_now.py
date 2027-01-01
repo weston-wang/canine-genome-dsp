@@ -295,6 +295,53 @@ def three_closures_side_by_side() -> str:
   October's. The window is.</p></div>"""
 
 
+def the_antibody_section() -> str:
+    """The one real drug-own ceiling on the forward half, and what answers it."""
+    r = met.the_forward_half_after_the_antibody_question(n=20_000)
+    names = {"perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)": "Soft organs",
+             "the fluid inside the skull": "Fluid inside the skull",
+             "bone marrow as a TUMOUR site": "Marrow"}
+    rows = "".join(
+        f"<tr><td><b>{label}</b></td>"
+        f"<td>{r['by_site'][k]['worst_clearing_day_at_the_middle_of_the_rate']:.0f} days</td>"
+        f"<td>{'yes' if r['by_site'][k]['needs_dosing_past_the_fourth_week'] else 'no'}</td>"
+        f"<td>{'yes' if r['by_site'][k]['inside_the_course_run_without_immunogenicity'] else 'no'}</td></tr>"
+        for k, label in names.items())
+    m = r["marrow_under_the_length_prior"]
+    mrows = "".join(
+        f"<tr><td>{d} days</td><td>{v['rate_needed_per_day']:.4f}/day</td>"
+        f"<td>{v['share_on_the_depletion_alone']:.0%}</td>"
+        f"<td>{v['share_with_the_targeted_product']:.0%}</td></tr>"
+        for d, v in sorted(m.items()))
+    return f"""<div class="verdict now"><h2>The one ceiling that belongs to a drug, and how it is answered</h2>
+  <p>Three of the eight sites on the forward half are carried by starving the tumour of a building
+  block it cannot make. That agent is a <b>bacterial</b> enzyme, and the body learns to recognise it:
+  antibodies against it appeared from the fourth week in ten of fifteen patients. That is the only
+  stopping point found anywhere in this programme that is really about the drug rather than about
+  where a report ended.</p>
+  <p>The cheapest way out would be to finish before the fourth week. That works only for soft organs
+  and only at the favourable reading of how much of the drug's effect is cells actually dying:</p>
+  <table><thead><tr><th>Site</th><th>Days to clear, middle of the range</th>
+  <th>Needs dosing past week 4</th><th>Inside a course already run without this problem</th></tr></thead>
+  <tbody>{rows}</tbody></table>
+  <p><b>So the answer is a different molecule, not a bigger dose.</b> A human version of the same
+  enzyme starves the tumour of the same building block. One patient has taken it weekly for more than
+  two years, in complete remission at every site, with the published record stating no drug-limiting
+  toxicity and no immune reaction to it in that time, and the block held down throughout. The same
+  paper sets the two side by side: the bacterial enzyme starved patients only briefly and draws
+  blocking antibodies. Every clearing day above, including the marrow's 333, fits inside those two
+  years. What still does not transfer is the species: a human enzyme is foreign to a dog, so the thing
+  to build is the dog's own version on the same platform, every part of which already exists.</p>
+  <p>The marrow read at each course length its own evidence supports:</p>
+  <table><thead><tr><th>Course length</th><th>Killing rate needed</th><th>Starvation alone</th>
+  <th>With the targeted cell product</th></tr></thead><tbody>{mrows}</tbody></table>
+  <p>The length changes how much of the uncertainty still clears, not whether it clears. The other
+  seven sites were re-read and are unchanged: radiation and the tablets are limited by dose, which a
+  longer course cannot stretch, and the two soft sites finish between five and eighty-two days.</p>
+  </div>
+"""
+
+
 def the_window_section() -> str:
     """The one figure every requirement on this page divides by."""
     b = twin.what_binds_each_length()
@@ -354,7 +401,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
