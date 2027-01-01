@@ -3298,3 +3298,33 @@ def test_every_effluxing_escape_is_excluded_from_the_reverser_for_a_recorded_rea
     e5 = MX.REVERSER_SCOPE["E5 quiescent efflux-high lymphoid progenitor"]["reason"]
     assert "verapamil" in e5 and "valspodar" in e5 and "23167606" in e5
     assert MX.WITHDRAWN_CLOSURE["status"].startswith("WITHDRAWN")
+
+
+def test_the_replicating_axis_is_searched_and_no_member_is_excluded_for_missing_canine_data():
+    """M.121. Rule 13: a class may be excluded only because its kill is contradicted, it is defeated by a named
+    escape, or its harm cannot be afforded -- never for absence of canine data. This asserts every excluded member
+    names one of those, that the VSV candidate stays on the forward track, and that the in vitro infected fraction
+    is NOT converted into a coverage (a ceiling flatters a coverage, M.111)."""
+    from canine_dsp import lymphoma_replicating_agents as R
+    from canine_dsp import lymphoma_persistence as P
+
+    assert len(R.CANDIDATES) >= 4
+    for name, d in R.CANDIDATES.items():
+        assert "PMID" in d["source"], name
+        if d["status"].startswith(("EXCLUDED", "REFUSED")):
+            # the reason must rest on a measurement, not on an absence
+            assert any(w in d["reason"] for w in ("measured", "MEASURED", "confirmed", "found", "susceptible")), name
+            assert "no canine" not in d["reason"].lower(), name
+
+    # The forward list may never empty, and this candidate must be on it with its reason for not being scored.
+    vsv = P.FORWARD_TRACK["oncolytic VSV-IFN-beta-NIS, intravenous"]
+    assert "29158470" in vsv["parts_demonstrated"]
+    assert vsv["enters_as"].startswith("NOT SCORED")
+
+    # The in vitro fraction stays a ceiling.
+    assert R.no_replicating_agent_carries_a_dose()
+    assert R.CDV_INFECTED_FRACTION_IS_A_CEILING["derived_coverage"] is None
+    assert "flatters" in R.CDV_INFECTED_FRACTION_IS_A_CEILING["why_inadmissible"].lower()
+
+    # And the structural limit must still be recorded, since it is why nothing here is scored.
+    assert "LINEAR" in R.THE_GATE_CANNOT_CHARGE_A_REPLICATING_AGENT["how_the_gate_charges"]

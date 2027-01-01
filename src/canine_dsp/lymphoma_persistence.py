@@ -203,3 +203,27 @@ def forward_track_is_intact() -> dict:
             problems.append(f"{name}: retired for absence of canine data, which rule 13 forbids")
     return {"intact": not problems, "problems": problems, "candidates": sorted(FORWARD_TRACK),
             "retired": sorted(RETIRED_FROM_THE_FORWARD_TRACK)}
+
+
+# M.121: the replicating-agent axis.  VSV-IFN-beta-NIS is the only member of that class with an in-dog remission in
+# THIS lineage, so it belongs on the forward track rather than being dropped for lacking a catalogued rate.  It is
+# recorded here WITHOUT a rate on purpose: the toxicity gate charges load x dose linearly and therefore cannot
+# represent an agent that amplifies in the tissue (lymphoma_replicating_agents.THE_GATE_CANNOT_CHARGE_A_REPLICATING_
+# AGENT), so a scored verdict would come from a formalism that does not apply.
+FORWARD_TRACK["oncolytic VSV-IFN-beta-NIS, intravenous"] = {
+    "tier": "NEAR-FUTURE",
+    "parts_demonstrated": "Given intravenously to nine dogs with spontaneous cancer as a single dose. TWO DOGS WITH "
+                          "HIGH-GRADE PERIPHERAL T-CELL LYMPHOMA had rapid remission of disseminated disease, with "
+                          "transient self-resolving hepatotoxicity and NO shedding of infectious virus; VSV RNA in "
+                          "blood tracked with remission (PMID 29158470). Right species, right lineage, in vivo.",
+    "property_transferred": "None yet. The remission is an OUTCOME in the target lineage, not a kill rate, and it is "
+                            "not converted into one here.",
+    "direction": "The remission was expressly TRANSIENT, which under this project's bar is HOLDING and earns nothing "
+                 "toward clearing. So the outcome bounds the agent's activity from BELOW and says nothing about "
+                 "whether it can finish a clearing.",
+    "enters_as": "NOT SCORED. Two independent blockers: the gate cannot charge a replicating agent's harm (see "
+                 "above), and there are no CNS data of any kind, so it cannot be offered to the row that is open.",
+    "what_would_quantify_it": "A harm model for a self-amplifying agent -- i.e. a charge that is not linear in the "
+                              "inoculum -- and any measurement of CNS entry. The first is a change to this project's "
+                              "toxicity formalism, not a number.",
+}

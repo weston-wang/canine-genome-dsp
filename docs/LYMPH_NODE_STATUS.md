@@ -4705,3 +4705,43 @@ flag driving both an efficacy and a harm term cannot be used to model an interve
 Stored as `lymphoma_multiplier_axis.py`; guarded by
 `test_every_effluxing_escape_is_excluded_from_the_reverser_for_a_recorded_reason`, which asserts the scope against
 `_effective_agents_for` itself rather than against the table.
+
+## M.121 -- the replicating-agent axis: searched across four classes, and the headline is a modelling limit
+
+The second half of the relayed question. Every agent this line scores is DELIVERED, so its reach is an `access`
+multiplier and for the CNS sanctuary that multiplier is what binds. A REPLICATING agent inverts that: seeded once,
+its offspring made in the tissue, so depth stops being the obstacle. Nothing of the kind was in the catalogue.
+Languages: English (PubMed) and Japanese (web -- only clinical distemper material; the Japanese group working on
+this, Yamaguchi, publishes in English and is cited below).
+
+| class | verdict | why |
+|---|---|---|
+| reovirus | EXCLUDED | measured negative in this disease: 4 of 10 canine lymphoma lines susceptible, authors state lymphoma is less susceptible than mast cell tumour (PMID 25319493) |
+| Newcastle disease virus | EXCLUDED for CNS, retained for body | 1e12 TCID50 IV in a dog with T-CELL lymphoma localised to kidney, salivary gland, lung, stomach and NONE in CNS; kills canine B-cell lymphoma cells 34%±12% sparing healthy PBMC (PMID 26703717) |
+| VSV-IFN-β-NIS | CANDIDATE, body rows, NOT SCORED | two dogs with high-grade peripheral T-cell lymphoma, rapid remission of disseminated disease on one IV dose, transient hepatotoxicity, no shedding (PMID 29158470). Remission TRANSIENT = holding, earns nothing; no CNS data |
+| canine distemper virus | REFUSED | infects 50-90% of neoplastic canine B and T lymphocytes, and measles does not infect canine cells so CDV is the species-correct member (PMID 15746063, 24921409) -- but see below |
+
+**CDV fails on its own mechanism.** It reaches brain by being neurotropic, and neurotropic CDV demyelinates. Not a
+worry about wild virus: the ATTENUATED VACCINE STRAIN itself was confirmed by immunohistochemistry and by CDV RNA
+in encephalitis lesions, two of five puppies with neurological signs months post-vaccination (PMID 38142559). The
+harm lands on CNS_LOCAL, which this row carries at 0.991 of 1.0, and it cannot be engineered away at this target
+because the property that delivers the agent is the property that injures the compartment.
+
+**And that paper's own caveat points the wrong way for safety** -- the authors cannot exclude an inherited
+immunodeficiency in the affected litters. Ordinarily that weakens a transfer. Here it strengthens it, because this
+programme's patient is profoundly immunosuppressed on purpose (TBI, allogeneic graft, pan-T depletion). Check the
+direction of every caveat against the patient the programme builds, not against a normal animal.
+
+**The 50-90% is inadmissible in the shape it would be used.** It is a fraction of cells reached, i.e. a COVERAGE,
+which by M.111 caps a total and enters as −log10(1−c); and a ceiling FLATTERS a coverage. An in vitro figure is a
+ceiling. Recorded as a ceiling, no coverage derived.
+
+**THE HEADLINE. A replicating agent's "dose" is not a dose, and this gate cannot charge one.** Every budget here is
+`load × dose`, linear in the amount given -- right for a molecule or a fixed cell number, wrong for something that
+amplifies in tissue. Halving the inoculum of an agent that replicates to the same titre does not halve its harm, so
+the optimiser's only lever for buying headroom does not exist for this class. A harm term that silently does not
+apply RETURNS A PASS. So no replicating agent carries a dose in this store and the limit is recorded rather than
+worked around. Same family as M.81 -- a formalism blind to a kind of value -- but on the harm side, which is worse.
+
+**Corner unchanged: OPEN at 0.17/day, share 0.694.** Stored as `lymphoma_replicating_agents.py`, VSV added to
+`FORWARD_TRACK`, guarded by `test_the_replicating_axis_is_searched_and_no_member_is_excluded_for_missing_canine_data`.
