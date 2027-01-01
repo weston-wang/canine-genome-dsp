@@ -3265,3 +3265,36 @@ def test_the_eye_repair_is_read_by_the_computation_and_not_only_described() -> N
         f"turning the eye rinse off does not breach the ocular axis, so the charge does not actually depend on "
         f"the component it is named for: {out.stdout!r}"
     )
+
+
+def test_every_effluxing_escape_is_excluded_from_the_reverser_for_a_recorded_reason():
+    """M.120. The reverser was scoped by `escape is PGP`, so two of the three effluxing escapes were excluded by
+    not being the same Python object. For E5 the exclusion is MEASURED (two P-gp inhibitors tried, neither shifted
+    the population); for BCRP it is pharmacological (different transporter). Both reasons are now recorded, and
+    this asserts the SET is complete -- a new effluxing escape with no recorded reason breaks the suite."""
+    from canine_dsp import lymphoma_multiplier_axis as MX
+    from canine_dsp.core import lymphoma_grounded as G
+    from canine_dsp import lymphoma_joint as J
+
+    effluxing = {e.name for e in J._escapes("T") if getattr(e, "effluxes_substrates", False)}
+    assert effluxing == set(MX.REVERSER_SCOPE), (
+        "an effluxing escape has no recorded reverser reason: %s" % (effluxing ^ set(MX.REVERSER_SCOPE)))
+    assert MX.every_effluxing_escape_has_a_recorded_reason()
+
+    # Exactly one is reached, and it is the pump itself -- asserted against the CODE, not against the table.
+    for e in J._escapes("T"):
+        if e.name not in MX.REVERSER_SCOPE:
+            continue
+        pool = J._pools("T", 0.2, 0.4)["CNS sanctuary (behind the blood-brain barrier)"]
+        probe = [a for a in pool.values() if a.efflux_substrate]
+        assert probe, "no pump substrate in the pool to probe with"
+        with_rev = G._effective_agents_for(
+            probe + [a for a in pool.values() if a.name == MX.THE_MULTIPLIER], e)
+        rescued = any(not a.efflux_substrate for a in with_rev[:len(probe)])
+        assert rescued == MX.REVERSER_SCOPE[e.name]["reverser_applies"], (
+            "reverser scope for %r disagrees with the code: rescued=%s" % (e.name, rescued))
+
+    # And the E5 reason must still cite the measurements that withdrew the closure, not merely assert a flag.
+    e5 = MX.REVERSER_SCOPE["E5 quiescent efflux-high lymphoid progenitor"]["reason"]
+    assert "verapamil" in e5 and "valspodar" in e5 and "23167606" in e5
+    assert MX.WITHDRAWN_CLOSURE["status"].startswith("WITHDRAWN")

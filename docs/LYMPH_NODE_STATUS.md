@@ -4666,3 +4666,42 @@ rate. **On the immunity worth adopting:** every correction in M.119 was made by 
 than by editing an existing value in place, so nothing's "before" quietly became its "after" — except the two
 ocular literals, which were replaced by calls to the functions that compute them, and the guard above pins that by
 comparing the off state against the on state rather than against itself.
+
+## M.120 -- the multiplier axis on the T CNS corner: searched, it closed, and the closure is withdrawn
+
+A relayed note asked the question M.118 never had. Every candidate offered against the T CNS corner ADDS its own
+kill, hence its own immune load, which is why closure needed the dual-target construct at >= 0.95 while the central
+immune budget needed it at <= 0.70. An agent that MULTIPLIES another's kill contributes none of its own and is
+charged on entirely different axes, so it may sit outside that disjoint interval. The catalogue holds exactly one:
+`P-gp / TGF-beta-inhibitor chemosensitiser`, POTENCY 0.0. The corner search had never offered it, because a search
+ranked on kill cannot rank an agent whose kill is zero -- the same blindness as M.81, one level down.
+
+**It worked, and then it did not.** The row's binding lineage is E5, the quiescent efflux-high progenitor, and the
+closer is a pump substrate, which is exactly why M.118 proved the row saturates in brain access. Block the pump and
+that premise falls: the row clears at 0.11/day on day 94.0, the argmax moves off E5 to the drug-sensitive bulk, and
+it clears at every dual-target dose down to 0.50 with the budget passing throughout. The corner dissolves.
+
+**Withdrawn on evidence already in the store.** E5's own `evidence` field records that side-population efflux was
+NOT shifted by verapamil (PMID 23167606, 23820219) and that valspodar did not change progenitor counts
+(PMID 28357033). Both are P-gp inhibitors -- the chemosensitiser's own class -- tried against this population, both
+negative. The closure rested on a mechanic those papers contradict. **The corner stands OPEN at 0.17/day, share
+0.694.**
+
+**This strengthens the saturation proof.** M.118 justified E5's unreachability by a modelling choice, which a later
+revision could overturn. What is now on the record is that the one intervention which would overturn it HAS BEEN
+TRIED AGAINST THIS POPULATION AND DID NOT WORK. The premise is upgraded from a flag to a measurement.
+
+**The one defect that survives.** `_effective_agents_for` applies the reverser by OBJECT IDENTITY (`if escape is
+PGP`) while three escapes set `effluxes_substrates=True`. For E5 the exclusion is now measured; for BCRP/ABCG2 there
+was no reason at all -- excluded for not being the same Python object. It is probably right (different transporter,
+different inhibitor pharmacology) but "right for a reason nobody wrote" is this project's recurring shape, so the
+reason is recorded and a guard asserts the set of effluxing escapes is covered.
+
+**A trap for every line.** `efflux_substrate` drives BOTH coverage and the harm multiplier. Flipping it to model a
+blocked pump grants the benefit and removes the harm charge in one edit, both flattering. My first run did exactly
+that, and was saved only by plumbing: `budget_ok` rebuilds from names, so the flip never reached the budget. Any
+flag driving both an efficacy and a harm term cannot be used to model an intervention; it needs its own field.
+
+Stored as `lymphoma_multiplier_axis.py`; guarded by
+`test_every_effluxing_escape_is_excluded_from_the_reverser_for_a_recorded_reason`, which asserts the scope against
+`_effective_agents_for` itself rather than against the table.
