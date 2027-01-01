@@ -86,6 +86,7 @@ def _conditions() -> str:
     from canine_dsp import lymphoma_coverage as CV
     from canine_dsp import lymphoma_marrow_stratum as MS
     from canine_dsp import lymphoma_sustained as S
+    from canine_dsp import lymphoma_t_cns_corner as TC
     from canine_dsp.core import lymphoma_grounded as GR
 
     strata = "".join(
@@ -120,6 +121,15 @@ def _conditions() -> str:
         "<p class=w>%s On the kill side both body rows are OPEN in the first store, and the closer closes both "
         "at every residual tested to 1e10 &mdash; B %s, T %s at that burden &mdash; so the openness was a "
         "property of the stored programme, not of the stratum.</p>"
+        "<h3>The one row that does not close, as a corner rather than a residue</h3>"
+        "<p class=w>The T-lineage brain row. Its closure needs a second T-cell-directed construct, and every "
+        "such construct loads the immune budget as its OWN ON-TARGET MECHANISM &mdash; CD5 and CD7 are pan-T "
+        "antigens, so depleting the tumour depletes normal T cells, which a better construct against either "
+        "antigen cannot fix. The two requirements are intervals in one dose and they do not overlap: closure "
+        "needs the dual-target construct at %.2f or more, the immune budget needs it at %.2f or less. The gap "
+        "is %.2fx in dose, or %.3f on that budget. Both loads rest on zero-event rule-of-three bounds, which "
+        "over-charge by construction, so one canine series reporting real immune-mediated event rates for "
+        "either construct would move this either way.</p>"
         "<h3>The one cost that is bounded rather than closed</h3>"
         "<p class=w>The closer's ocular risk. Longest course %s. %s On a cumulative-dose equivalence that is "
         "%s of the exposure at which human risk is still under 1%%, and the course would have to run %.1f years "
@@ -129,6 +139,9 @@ def _conditions() -> str:
             100 * CV.the_intralesional_nk_route_cannot_be_the_systemic_closer()["weakest_requirement"],
             CV.B_CNS_COVERAGE_FLOOR,
             E(marrow["toxicity_side"]), with_closer[1e10]["B"], with_closer[1e10]["T"],
+            TC.CLOSURE_NEEDS_DUAL_DOSE_AT_LEAST, TC.BUDGET_NEEDS_DUAL_DOSE_AT_MOST,
+            TC.the_intervals_are_disjoint()["gap_in_dose"],
+            TC.the_intervals_are_disjoint()["gap_on_the_immune_budget"],
             E(ocular["duration_half"]), E(ocular["daily_dose_half"]),
             E(ocular["cumulative_equivalence"]), ocular["binds_at_years"],
             E(ocular["equivalence_is_an_assumption"])))

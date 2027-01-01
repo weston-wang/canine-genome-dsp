@@ -32,8 +32,16 @@ GROWTH_BAR_BASIS = {
 
 #: Access / duty numbers used by the programs that have no measured source of their own. Each is checked for whether any
 #: program depends on it (drop-one and halving). A number with no source that nothing depends on is inert, not a gap.
-UNSOURCED_ACCESS = {
-    "hydroxychloroquine": "brain access 0.3 (no source; tumour level measured in dogs, brain not)",
+UNSOURCED_ACCESS: dict[str, str] = {
+    # M.118: hydroxychloroquine's brain access 0.3 WAS here, with "no source; tumour level measured in dogs,
+    # brain not". It is now DERIVED and the entry is removed rather than reworded: rat tissue-to-plasma
+    # chloroquine ratios put brain in the 11-66 bracket (PMID 33277347) against the measured canine tumour
+    # ratio of about 100 (PMID 24991836), so brain-to-tumour exposure is 0.11-0.66 and the stored 0.3 sits
+    # inside it. Direction written down per the cross-compound rule: HCQ is slightly less lipophilic than
+    # chloroquine, so the chloroquine ratio is a CEILING for HCQ, and because the figure enters as an ACCESS
+    # multiplier on kill -- where a ceiling FLATTERS -- the floor 0.11 is the admissible end. It makes no
+    # difference to any verdict: see lymphoma_t_cns_corner.brain_exposure_is_not_what_binds(), where the row
+    # saturates from 0.3 upward.
 }
 
 
@@ -1727,6 +1735,36 @@ def antigen_loss_strata_item() -> Item:
     )
 
 
+def t_cns_corner_item() -> Item:
+    """The T CNS row is a NAMED CORNER with its computation, which is the acceptable end point (M.118).
+
+    Passes. The standing rule is that the only acceptable end point short of a verdict is a corner of the joint
+    space that no real combination closes, named with the computation behind it. This is that: two requirements
+    that are disjoint intervals in one dose, with the reason the gap cannot be engineered away and the single
+    measurement that would move it. It does NOT make the row closed -- the open-route item still fails, by name.
+    """
+    from canine_dsp import lymphoma_t_cns_corner as TC
+
+    c = TC.the_intervals_are_disjoint()
+    access = TC.brain_exposure_is_not_what_binds()
+    return Item(
+        name="the T-lineage CNS row is a named corner, with the computation and the measurement that moves it",
+        grade="DERIVED",
+        passes=c["disjoint"] and len(TC.DUAL_DOSE_SWEEP) >= 5,
+        reason=(
+            f"Three propositions, in order. (1) NOT the closer's brain exposure: {access['conclusion']} -- and "
+            f"that figure is no longer unsourced, being derived from {access['source']}, with the direction "
+            f"written down ({access['direction']}). (2) The refusals concentrate on one organ, and both additions "
+            f"reaching share 1.000 are CD7-directed constructs breaching at the CENTRAL estimate as well as the "
+            f"90th percentile, so they are real refusals and not M.101's over-charging reading. (3) THE CORNER: "
+            f"closure needs the dual-target construct at dose >= {c['closure_needs_at_least']} while the central "
+            f"immune budget needs it at <= {c['budget_needs_at_most']}, AND THOSE INTERVALS ARE DISJOINT -- a gap "
+            f"of {c['gap_in_dose']:.2f}x in dose, or {c['gap_on_the_immune_budget']:.3f} on the immune budget. "
+            f"Not engineerable: {c['why_not_engineerable']}. What would move it: {c['what_would_move_it']}."
+        ),
+    )
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1741,7 +1779,7 @@ def failing() -> list:
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item(),
                   coverage_is_a_logarithm_item(), marrow_infiltrated_stratum_item(),
-                  antigen_loss_strata_item()):
+                  antigen_loss_strata_item(), t_cns_corner_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):

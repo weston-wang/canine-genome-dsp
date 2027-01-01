@@ -4371,3 +4371,72 @@ been run: `test_the_graft_is_rejected_on_risk_and_benefit_in_the_same_currency` 
 0.1 s). Method worth keeping for a file this slow: collect node IDs, strip the slow audit guards, split into
 chunks, and feed each chunk with `xargs -d '\n'` because parametrised IDs contain spaces and break both `-k`
 and shell word-splitting.
+
+## M.118 — the T-lineage CNS row, finished as a named corner
+
+The last open row on this line. Under the standing rule the only acceptable end point short of a verdict is *a corner
+of the joint space that no real combination closes, named with the computation behind it*. This is that corner, reached
+by disposing of two candidate explanations first. `src/canine_dsp/lymphoma_t_cns_corner.py`.
+
+**Stored row.** 0.23/day, share of the transfer prior 0.213, clear day 228, all 22 lineages reached, budget OK,
+phase-2 CNS_LOCAL 0.991. Reachable, not deep enough inside the window.
+
+**(1) The closer helps, and its brain exposure is NOT what binds.** Adding hydroxychloroquine moves the row to
+0.17/day, share 0.694, day 176.9, budget still OK (CNS_LOCAL 0.990). **This contradicts M.102**, which refused HCQ on
+this row for a MARROW load of 1.184 — that refusal was computed on a flat whole-course charge, and under the two-phase
+charge the load is affordable. The brain access figure was the obvious suspect, and it is not: the row **saturates**.
+At access 0.11 → 0.20/day share 0.427; at 0.30, 0.66 and 1.00 → 0.17/day share 0.694, *identically*. So no revision of
+that figure upward can close the row, and the figure is no longer unsourced either — rat tissue-to-plasma chloroquine
+ratios put brain at 11–66 (PMID 33277347, Liu & Jusko, doi 10.1124/jpet.120.000385) against the measured canine tumour
+ratio of ~100 (PMID 24991836), so brain-to-tumour is 0.11–0.66 and the stored 0.30 sits inside it. Direction written
+down per the cross-compound rule: HCQ is slightly less lipophilic than chloroquine, so the chloroquine ratio is a
+**ceiling**; the figure enters as an **access multiplier on a rate**, where a ceiling flatters, so 0.11 is the
+admissible end — and at 0.11 the row is worse, not better. `lymphoma_standard_audit.UNSOURCED_ACCESS` is now empty.
+
+**(2) The refusals concentrate on ONE ORGAN, and they are real at the central estimate.** Four catalogue additions
+improve on share 0.694; two reach 1.000. Every one breaches a budget, and the breaches are **not** M.101's
+over-charging artefact — they hold at the central estimate as well as the 90th percentile:
+
+| addition | requirement | share | what breaks |
+|---|---|---|---|
+| CD7 CAR-T, systemic | 0.12/day | **1.000** | IMMUNE_MEDIATED 1.538, central 1.179 |
+| CD7 CAR-T, intraventricular | 0.10/day | **1.000** | CNS_LOCAL 1.513, central 1.159 |
+| craniospinal radiotherapy | — | 0.783 | CNS_LOCAL 2.034 |
+| allogeneic graft | — | 0.783 | — |
+
+Three constructs load IMMUNE_MEDIATED: the dual-target CAR-T at 0.55, CD7 systemic at 0.50, CD7 intraventricular at
+0.50. So the binding constraint on this row is harm, on the immune axis, wearing a depth problem's clothes.
+
+**(3) THE CORNER: two requirements that are intervals in one dose, and they do not overlap.** Reducing the **CD7**
+construct does not work — the share falls at every step (0.90 → 0.979, 0.75 → 0.931, 0.60 → 0.864) while the central
+load only reaches 0.976 at 0.60, so it is never simultaneously closing and affordable. Reducing the **dual-target**
+construct with CD7 at full dose gives the frontier:
+
+| dual-target dose | share | central immune load |
+|---|---|---|
+| 0.99 | 1.000 | 1.179 |
+| 0.95 | **1.000** | 1.152 |
+| 0.90 | 0.979 | 1.119 |
+| 0.80 | 0.979 | 1.052 |
+| 0.70 | 0.931 | **0.986** |
+| 0.60 | 0.864 | 0.919 |
+
+Closure needs dose ≥ 0.95. The central immune budget needs dose ≤ 0.70. **Disjoint** — a gap of 1.36× in dose, or
+0.152 on the immune budget. Dropping thiotepa closes (0.12/day, 1.000, day 92, 22 of 22) but leaves IMMUNE_MEDIATED at
+1.538 / central 1.179, so it does not bridge it. Dropping the dual-target construct makes the budget fine (MARROW
+0.901, central 0.600) and returns the share to 0.694.
+
+**Why the gap cannot be engineered away.** CD5 and CD7 are pan-T antigens, so the immune load is the construct's **own
+on-target mechanism** and not an off-target effect: depleting the tumour depletes normal T cells. A better construct
+against either antigen does not help. Only a different target, or a kill that is not T-directed, would.
+
+**What would move it, and it is a measurement rather than a drug.** Both loads rest on zero-event rule-of-three bounds,
+which over-charge by construction. One canine series reporting actual immune-mediated event rates for either construct
+would move this in either direction. That is a statement about the evidence, not a row waiting on an assay: the verdict
+stands at the admissible end today, which is OPEN.
+
+Audited as `standard_audit.t_cns_corner_item()` (DERIVED, passes — naming a corner is the acceptable end point and does
+**not** make the row closed; `failing()` still returns the open-route item by name). Guard:
+`test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_residue`, which asserts the sweep contains both
+a closing dose and an affordable dose and that `min(closing) > max(affordable)` — so if a future edit makes the
+intervals overlap, the guard breaks and the row must be re-scored rather than kept as a corner.

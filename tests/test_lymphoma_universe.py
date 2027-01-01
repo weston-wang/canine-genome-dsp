@@ -3096,3 +3096,46 @@ def test_no_agent_is_served_with_an_assumed_potency_and_the_placeholders_say_the
         assert 'potency_evidence="ASSUMED"' not in text, (
             "a bare ASSUMED literal has come back; use the sentinel so it cannot be read as a finding"
         )
+
+
+def test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_residue() -> None:
+    """M.118. The last open row, stated as a corner rather than left over.
+
+    Asserts the STRUCTURE of the argument, not its numbers: that the two requirements are intervals in the same
+    variable and that they do not overlap, that the closer's brain exposure saturates (so the candidate
+    explanation is genuinely disposed of rather than waved past), and that the reason the gap cannot be closed by
+    a better construct is recorded as the agent's OWN MECHANISM. If a future edit made the intervals overlap, the
+    row would close and this breaks -- which is the point, since a corner that has quietly become closable must
+    not keep being reported as a corner.
+    """
+    from canine_dsp import lymphoma_standard_audit as A
+    from canine_dsp import lymphoma_t_cns_corner as TC
+
+    corner = TC.the_intervals_are_disjoint()
+    assert corner["disjoint"], "the intervals now overlap: the row may be closable and must be re-scored"
+    assert TC.CLOSURE_NEEDS_DUAL_DOSE_AT_LEAST > TC.BUDGET_NEEDS_DUAL_DOSE_AT_MOST
+    # the sweep must actually show both sides of each boundary, or the intervals are asserted rather than found.
+    closing = [d for d, (_, share, _) in TC.DUAL_DOSE_SWEEP.items() if share >= 1.0 - 1e-9]
+    affordable = [d for d, (_, _, load) in TC.DUAL_DOSE_SWEEP.items() if load <= 1.0]
+    assert closing and affordable, "the sweep must contain a closing dose and an affordable dose"
+    assert min(closing) > max(affordable), (
+        "a dose both closes and is affordable; the corner has dissolved and the row must be re-scored"
+    )
+
+    # the candidate explanation is disposed of, not waved past: the row saturates in brain access.
+    access = TC.brain_exposure_is_not_what_binds()
+    saturated = {v for k, v in TC.BY_BRAIN_ACCESS.items() if k >= TC.BRAIN_ACCESS_STORED}
+    assert len(saturated) == 1, f"the row does not saturate in brain access: {TC.BY_BRAIN_ACCESS}"
+    assert TC.BRAIN_ACCESS_BRACKET[0] <= TC.BRAIN_ACCESS_STORED <= TC.BRAIN_ACCESS_BRACKET[1]
+    assert "PMID" in access["source"] and "CEILING" in access["direction"]
+
+    # the gap is not engineerable, and the recorded reason must say WHY in mechanism terms.
+    assert "on-target mechanism" in corner["why_not_engineerable"]
+    assert "rule-of-three" in corner["what_would_move_it"]
+
+    # and naming the corner does NOT make the row closed: the open-route item still fails, by name.
+    item = A.t_cns_corner_item()
+    assert item.passes and item.grade == "DERIVED"
+    assert THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS in {i.name for i in A.failing()}, (
+        "the corner is recorded but the open route has stopped being reported as open"
+    )
