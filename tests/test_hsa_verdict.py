@@ -360,3 +360,19 @@ def test_the_inflammation_scaling_is_derived_and_the_exponent_is_shown_irrelevan
     assert len(r["refused_by_proof_so_far"]) >= 5
     assert all(v.startswith("P") for v in r["refused_by_proof_so_far"].values())
     assert "NAMED CORNER" in r["honest_end_point"]
+
+
+def test_coverage_enters_the_log_and_no_row_here_is_credited_the_wrong_way(line):
+    from canine_dsp import hsa_proofs as P
+    p27 = P.p27_coverage_audit()
+    # the cap contains no depth term: ten times the depth buys nothing once coverage binds
+    assert P.coverage_capped_logs(6.0, 0.7) == pytest.approx(P.coverage_capped_logs(60.0, 0.7), abs=1e-4)
+    assert P.coverage_capped_logs(6.0, 0.7) < 0.6 < 4.2          # against the wrong form, h x c
+    # every row states why the cap does or does not reach it, and the live route names the exception
+    assert len(p27["by_row"]) >= 6
+    assert "EXCEPTION" in p27["by_row"]["the ventricular cell product (P22, P25)"]
+    assert p27["does_it_change_a_verdict_here"].startswith("NO")
+    # the fractionation direction is this tumour's own, not the other line's
+    assert "OPPOSITE" in "".join(p27["fractionation_as_an_axis"])
+    # below the brain's, so large fractions are the FAVOURABLE corner here and P1 reads it there
+    assert "is below the brain's" in P.p1_radiation_ceiling()["premises"]["3"]

@@ -1745,3 +1745,87 @@ def p26_what_remains_if_the_scaling_resolves_against_us() -> dict:
                            "about 12% that no measurement supports or refutes. That is the "
                            "acceptable stopping point, and it is one fraction wide.",
     }
+
+
+# =============================================================================================
+# P27. COVERAGE ENTERS A LOG REQUIREMENT AS A LOGARITHM. AUDIT OF EVERY ROW ON THIS LINE
+# =============================================================================================
+# Relayed from the histiocyte line as reasoning, not as numbers. If an agent reaches only a
+# fraction c of the target, the survivors are (1 - c) + c 10^-h, so
+#       logs removed = -log10[(1 - c) + c 10^-h]  <=  -log10(1 - c)
+# for ANY depth h. The cap contains no h: a better potency, a longer course or a bigger dose cannot
+# pass it. Multiplying a log depth by a coverage fraction -- h c -- is the wrong form and is
+# generous by orders of magnitude where h is large.
+def coverage_capped_logs(h: float, c: float) -> float:
+    return -math.log10((1.0 - c) + c * 10.0 ** (-h))
+
+
+def p27_coverage_audit() -> dict:
+    caps = {f"coverage {int(c * 100)}%": round(-math.log10(1 - c), 3)
+            for c in (0.40, 0.70, 0.94, 0.99)}
+    rows = {
+        "whole-brain radiation": "UNAFFECTED, and this is why it is the only closer: the field "
+                                 "covers the whole brain, so c = 1 and the cap is infinite. Its "
+                                 "limit is the tolerance ceiling of P1, not coverage.",
+        "a radiosensitiser added to that field": "UNAFFECTED by coverage, because it rides the same "
+                                                 "field. It is refused on the RATIO (P15, P16, "
+                                                 "P17), which is a different bound entirely.",
+        "the nasal route (P13)": "NOT a coverage fraction. It multiplies REACH, the share of the "
+                                 "plasma concentration that appears at the deposit, which is a "
+                                 "concentration at one site rather than the share of cells an agent "
+                                 "meets. A single occult deposit is reached or it is not; there is "
+                                 "no fraction of it to miss. The row is refused because r* exceeds "
+                                 "1 in the slow stratum, which no route can supply.",
+        "the ventricular cell product (P22, P25)": "THE EXCEPTION, AND IT IS THE REASON THIS ROUTE "
+                                                   "SURVIVED WHERE THE SENSITISER DIED. The cap "
+                                                   "applies to an agent that removes a fixed "
+                                                   "fraction on contact. This one needs ONE "
+                                                   "encounter and then multiplies at the lesion, so "
+                                                   "its requirement is already written as an "
+                                                   "encounter and not as a depth. Coverage cannot "
+                                                   "enter its logarithm because there is no depth "
+                                                   "term to cap.",
+        "the vaccine's partial antigen expression": "ALREADY RIGHT on this line, by luck or by care: "
+                                                    "hsa_antigen_adequacy separates UNIFORM dimming "
+                                                    "(every cell expresses less, which really does "
+                                                    "reduce a rate and is handled as height x "
+                                                    "coverage, correctly, because height there is a "
+                                                    "per-day rate and not a log) from HETEROGENEOUS "
+                                                    "expression (a share of cells never display it), "
+                                                    "whose own note says it 'is NOT a height "
+                                                    "reduction and no amount of extra height fixes "
+                                                    "it' and which is carried as a separate "
+                                                    "antigen-null compartment. That is the "
+                                                    "coverage-in-the-log form, implemented.",
+        "intracavitary and chemoembolization": "already refused on GEOMETRY, which is this argument "
+                                               "in its crude form: one arterial bed or one surface "
+                                               "against blood-borne spread. The cap restates why "
+                                               "that refusal cannot be repaired by a better "
+                                               "catheter.",
+    }
+    return {
+        "theorem": "logs removed <= -log10(1 - c), independent of depth.",
+        "the_caps": caps,
+        "worked": {"h = 6.0, c = 0.70": round(coverage_capped_logs(6.0, 0.70), 3),
+                   "the wrong form h c": round(6.0 * 0.70, 3)},
+        "by_row": rows,
+        "does_it_change_a_verdict_here": "NO. It changes no number on this line, and that is the "
+                                         "report: every partial-coverage route here was already "
+                                         "refused on a bound of its own, and the one route still "
+                                         "live is the single class the cap does not reach. Reported "
+                                         "as a correction to a BOUND that turned out not to bite, "
+                                         "never as progress.",
+        "what_it_does_add": "a standing test. Any future partner credited for REACHING the lesion "
+                            "must state its coverage fraction and take -log10(1 - c) as its "
+                            "ceiling, unless it is self-amplifying, in which case it must say so.",
+        "fractionation_as_an_axis": {
+            "already_closed_here": "P1, and in the same form: the ceiling follows from which of two "
+                                   "ratios is larger, so no schedule can escape it.",
+            "BUT THE DIRECTION IS OPPOSITE ON THIS LINE": "that line's tumour is LESS "
+                "fraction-size-sensitive than brain, so rearranging dose per fraction cannot help "
+                "it. This tumour's alpha/beta is BELOW the brain's, so large fractions are the "
+                "FAVOURABLE corner here, and P1 already reads the bound there: the supremum 240 "
+                "beta is the single-fraction limit and it still falls short of 6 logs. Inheriting "
+                "their conclusion rather than their reasoning would have been wrong.",
+        },
+    }

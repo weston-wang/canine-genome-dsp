@@ -6428,3 +6428,44 @@ no measurement supports or refutes. The two other exits are named and both fail 
 nothing moves the harm off brain, because the radiation, the device and the inflammation are brain by
 construction; and the one mechanism that reads no state the deposit lacks, a metabolic dependency,
 was assessed on this line and only SLOWS, because normal neighbours refill the missing nutrient.
+
+## Coverage enters a log requirement as a logarithm: audit of every row (2027-01-01)
+
+Relayed from the histiocyte line as REASONING, not as numbers. If an agent reaches only a fraction c
+of the target, survivors are (1 - c) + c 10^-h, so logs removed <= -log10(1 - c) for ANY depth h. The
+cap contains no h, so no potency, dose or course length passes it: 40% coverage caps at 0.22 logs,
+70% at 0.52, 94% at 1.22, 99% at 2.00. The wrong form, depth times coverage, gives 4.2 where the truth
+is 0.52 at h = 6 and c = 0.7.
+
+IT CHANGES NO NUMBER ON THIS LINE, AND THAT IS THE REPORT. Audited row by row, with the reason each is
+or is not reached:
+- Whole-brain radiation: UNAFFECTED, and this is exactly why it is the only closer on the row. The
+  field covers the whole brain, c = 1, the cap is infinite, and its limit is P1's tolerance ceiling.
+- A radiosensitiser in that field: unaffected by coverage, since it rides the same field. It is
+  refused on the RATIO (P15, P16, P17), a different bound.
+- The nasal route (P13): not a coverage fraction at all. It multiplies REACH, a concentration at one
+  site, not the share of cells met; a single occult deposit is reached or it is not and there is no
+  fraction of it to miss. Refused because r* exceeds 1 in the slow stratum.
+- The ventricular cell product (P22, P25): THE EXCEPTION, AND THE REASON IT SURVIVED WHERE THE
+  SENSITISER DIED. The cap applies to an agent removing a fixed fraction on contact. This one needs
+  ONE encounter and then multiplies at the lesion, so its requirement was already written as an
+  encounter rather than a depth, and there is no depth term for coverage to cap.
+- The vaccine's partial antigen expression: ALREADY IMPLEMENTED CORRECTLY here. hsa_antigen_adequacy
+  separates UNIFORM dimming, where height x coverage is right because that height is a per-day rate
+  and not a log, from HETEROGENEOUS expression, whose own note reads "this is NOT a height reduction
+  and no amount of extra height fixes it" and which is carried as a separate antigen-null
+  compartment. That is the coverage-in-the-log form.
+- Intracavitary and chemoembolization: already refused on GEOMETRY, which is this argument in crude
+  form. The cap restates why no better catheter repairs it.
+
+WHAT IT ADDS IS A STANDING TEST, not a number: any future partner credited for REACHING the lesion
+must state its coverage fraction and take -log10(1 - c) as its ceiling, unless it is self-amplifying,
+in which case it must say so.
+
+FRACTIONATION AS AN AXIS IS ALREADY CLOSED HERE, IN THE SAME FORM (P1: the ceiling follows from which
+of two ratios is larger, so no schedule escapes it) -- BUT THE DIRECTION IS OPPOSITE. That line's
+tumour is LESS fraction-size-sensitive than brain, so rearranging dose per fraction cannot help it.
+This tumour's alpha/beta is 0.098 Gy, BELOW the brain's 2 Gy, so large fractions are the FAVOURABLE
+corner here and P1 already reads the bound there: the supremum 240 beta IS the single-fraction limit,
+and it still falls short of 6 logs. Inheriting their conclusion rather than their reasoning would have
+been wrong on this line.
