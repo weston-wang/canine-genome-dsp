@@ -755,3 +755,48 @@ def test_the_harm_table_is_censused_in_both_directions():
     assert "FAILED THE CHECK" in r["AND_THE_REPAIR_HAD_NOT_REACHED_ANYTHING"], (
         "the wiring check must be recorded as having fired on this line's own work"
     )
+
+
+def test_the_multiplying_axis_is_not_capped_by_coverage_and_shrinks_the_failure_region():
+    """A sensitiser adds no logs of its own, so the coverage cap -- which bounds an agent's own
+    contribution -- does not apply to it. That is the structural reason it is a different axis."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_axis_that_multiplies_rather_than_adds(draws=20000)
+    assert "HAS NONE" in r["WHY_THE_COVERAGE_THEOREM_DOES_NOT_APPLY_TO_IT"], (
+        "the record must say WHY the cap does not bind, not merely that it does not"
+    )
+    shrink = r["the_failure_region_shrinks"]
+    assert shrink["share_failing_with_the_best_class_ratio"] < shrink[
+        "share_of_the_interval_failing_without_it"], (
+        "the axis must reduce the failure region or it is not worth the name"
+    )
+    assert any("MECHANISM_NOT_DELIVERY" in k for k in r), (
+        "the selectivity must be mechanistic, since a sensitiser that raised normal brain equally buys "
+        "nothing"
+    )
+    assert "PERIPHERAL NEUROPATHY" in r["THE_HONEST_LIMIT"], (
+        "where it would fail is a shared budget, and that must be named rather than left to be found"
+    )
+
+
+def test_the_amplifying_axis_fails_on_clearance_rather_than_on_depth():
+    """The first candidate for this row whose limit is neither reach nor coverage nor depth."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_axis_that_arrives_once_and_amplifies(draws=20000)
+    arith = r["the_amplification_arithmetic"]
+    assert arith["share_reaching_the_burden_inside_four_weeks"] > 0.9, (
+        "exponential amplification against a fixed log requirement must meet the burden, or the "
+        "arithmetic is wrong"
+    )
+    assert "THE BURDEN IS NOT THE OBSTACLE" in arith["the_reading"]
+    assert "CORE VACCINE" in r["WHAT_ACTUALLY_FAILS_ON" if "WHAT_ACTUALLY_FAILS_ON" in r
+                               else "WHAT_IT_ACTUALLY_FAILS_ON"], (
+        "pre-existing immunity from a vaccine every dog receives is a clearance rate, not a delivery "
+        "problem a carrier solves"
+    )
+    assert "THREE SUBJECTS SUPPORT NO RATE" in r["WHAT_IS_CHARGED"], (
+        "the same rule this line applied to its own one-dog window applies to a three-dog safety series"
+    )
+    assert "MACROPHAGE" in r["WHY_THIS_TUMOUR_IS_THE_FAVOURABLE_CASE"]

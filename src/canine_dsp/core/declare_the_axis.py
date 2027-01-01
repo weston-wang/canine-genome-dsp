@@ -76,7 +76,9 @@ AXES: dict[str, Axis] = {
 
 #: Every swept share this line publishes, and the axis it is a share of. A share absent from here is
 #: undeclared and the guard fails on it.
-DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_ocular_charge_as_a_verdict": "RESIDUAL_BURDEN",
+DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_axis_that_multiplies_rather_than_adds": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.the_axis_that_arrives_once_and_amplifies": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.the_ocular_charge_as_a_verdict": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.no_memoised_verdict_hides_the_model_it_reads": "RESIDUAL_BURDEN",
     "current_position._the_charges_that_had_no_column": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.the_harm_table_censused_both_directions": "RESIDUAL_BURDEN",

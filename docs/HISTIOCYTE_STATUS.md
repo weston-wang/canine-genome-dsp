@@ -9142,3 +9142,81 @@ at definition time), and which `current_position` carries:
 
 **The guard runs in a subprocess**, each way in a fresh interpreter, because a value captured at import
 cannot be moved in process — an in-process guard would test nothing, which is the defect itself.
+
+## 2027-01-01 — THE BROAD SEARCH FOUND TWO AXES MISSED ENTIRELY
+
+Wes asked whether an axis had been missed for the outer brain and the spine. **Two were**, and both sit in
+shapes the coverage theorem does not reach. Searched in English, Japanese, Chinese and Korean, plus German
+and French veterinary oncology; the relevant literature is English.
+
+### 1. An agent that multiplies rather than adds
+
+Everything scored for this row so far **adds** logs, and the coverage theorem caps anything that adds logs
+over part of the tissue. **A radiosensitiser adds none.** It multiplies the kill per Gray of a field that
+already covers the whole target — so the cap, which bounds *an agent's own contribution*, does not apply: the
+part it fails to reach is not untreated, it is treated at the unsensitised rate, which is the rate the row
+was already graded at. **It cannot make a row worse and it is not bounded by −log10(1 − c).**
+
+The row closes iff α × r ≥ 0.279. At the bottom of the admissible range that needs **r ≥ 2.33**; at the top
+of the class range it closes from **α ≥ 0.140**.
+
+| | |
+|---|---|
+| share of the interval failing without it | **0.442** |
+| share failing with the best class ratio | **0.054** |
+| share of the joint prior that closes | 0.817 |
+
+**This is the first thing on the line that touches the bottom of the radiosensitivity range.**
+
+**Its selectivity is mechanism, not delivery.** A sensitiser raising normal brain equally would buy nothing,
+because the late charge is what limits the dose. The hypoxic-cell class substitutes for oxygen at damaged DNA
+and therefore acts **only where oxygen is absent** — normal brain is perfused; a residual deposit at a
+resection margin is the tissue most likely to be hypoxic. The selectivity cannot be engineered away or lost.
+
+**And its harm is small for a structural reason:** it is given only on the days the field is delivered — 12
+days, not the 278-day window every other agent is charged over, about 4.3% of a continuous agent's exposure.
+*The tablet dose could not be raised because marrow is paid over the whole course; a sensitiser is paid over
+twelve days.* **Where it would fail** is not reach and not coverage: the class's dose-limiting toxicity is
+peripheral neuropathy, an axis this programme already loads through the microtubule tablets, so the two
+compete for one budget.
+
+### 2. An agent that arrives once and amplifies
+
+A replicating agent is **not delivered to a fraction, it is seeded** — its progeny are produced inside the
+tissue and spread cell to cell, so what matters is whether replication outruns clearance, not what share the
+injection reached.
+
+According to PubMed, oncolytic virotherapy exists in dogs with **spontaneous** intracranial tumours:
+intrathecal Zika virus in three dogs, no clinical side effects, tumour reduction, destroying tumour cells
+while **sparing normal neurons** ([DOI](https://doi.org/10.1016/j.ymthe.2020.03.004), PMID 32220305);
+cell-carried oncolytic adenovirus in ten dogs with high-grade glioma, partial responses of 76% and 86%, three
+stable, virus recovered from tumour tissue ([DOI](https://doi.org/10.1136/jitc-2022-005669), PMID 36600663);
+a single peripheral mRNA lipid-particle dose localising to the brain tumour microenvironment in ten dogs
+([DOI](https://doi.org/10.1136/jitc-2025-011817), PMID 41218853); an IL-12-expressing herpesvirus canine
+phase I (PMID 33005623).
+
+**The burden is not the obstacle.** At any burst size in the class range, amplification covers the 6.79 logs
+in a median of 5.3 days (2.8–8.7 at the 5th and 95th), and reaches it inside four weeks in **every** draw.
+Exponential growth against a fixed log requirement is the one arithmetic on this line where the requirement is
+trivially met — **every other agent here is short on depth; this one is not.**
+
+**What it actually fails on is the antiviral response, and for one candidate a vaccine the dog has already
+had.** The adenovirus trial recovered virus from only three of nine tumours and found particle counts tracking
+anti-adenovirus antibody — and **canine adenovirus is in the core vaccine every dog receives**, which is why
+that trial carried the virus inside cells and recorded vaccination status. Pre-existing immunity is not a
+delivery problem a carrier solves; it is a clearance rate. The Zika candidate carries no such liability in
+dogs and was given by the **intrathecal route this line already has a port for**.
+
+**Why this tumour is the favourable case:** the tumour cell is a macrophage — a professional phagocyte whose
+business is engulfing particles, the same property this line already uses to credit the depleting liposome and
+to argue it is not division-gated. That is a property of the **lineage**, not an antigen, so antigen loss does
+not defeat it.
+
+**Charged:** intrathecal administration at this line's own port figures. Meningeal inflammation from a
+replicating agent in the fluid is **not** the same charge as an enzyme infusion and is named as unpriced
+rather than assumed zero. The three-dog safety series bounds nothing — **three subjects support no rate**, the
+same rule this line applied to its own one-dog starvation window.
+
+**Verdict: a real axis, missed entirely, and the first candidate for this row whose limit is neither reach nor
+coverage nor depth.** Forward track, parts demonstrated in dogs with spontaneous intracranial tumours; what it
+needs is a clearance rate rather than a better molecule.

@@ -2096,3 +2096,168 @@ def no_memoised_verdict_hides_the_model_it_reads() -> dict:
             "inputs that are not arguments. Prefer no cache to a partial key."),
         "kept_out_of_the_in_hand_count": True,
     }
+
+
+# ================= THE BROAD SEARCH FOR A MISSED AXIS ON THE OUTER BRAIN AND THE SPINE =================
+
+#: Sensitiser enhancement ratio: the factor by which an agent present during irradiation multiplies the
+#: cell kill per Gray. A CLASS TRANSFER, labelled -- the range spanned by real sensitisers rather than a
+#: figure for any one of them, and deliberately not the best single report.
+SENSITISER_ENHANCEMENT_RATIO = (1.1, 2.0)
+#: Oncolytic burst size: infectious particles released per infected cell per cycle, and the cycle length
+#: in days. CLASS FIGURES for a replicating DNA virus, labelled.
+ONCOLYTIC_BURST = (10.0, 1000.0)
+ONCOLYTIC_CYCLE_DAYS = (1.0, 3.0)
+
+
+def the_axis_that_multiplies_rather_than_adds(draws: int = 200000) -> dict:
+    """WES ASKED FOR A BROAD SEARCH FOR AN AXIS MISSED ENTIRELY, and there is one.
+
+    Everything this line has scored for the outer brain ADDS logs, and the coverage theorem caps anything
+    that adds logs over part of the tissue. A RADIOSENSITISER DOES NOT ADD LOGS. It MULTIPLIES the one
+    term that already covers the whole target, so the coverage theorem does not touch it: the cap applies
+    to an agent's own contribution, and a sensitiser has none of its own.
+
+    Searched in English, Japanese, Chinese and Korean, plus German and French veterinary oncology for the
+    hypoxic-sensitiser literature, which is largely English and 1980s-90s.
+    """
+    import random
+
+    per_alpha = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    threshold = the_radiation_rows_as_theorems()["brain tissue (lesion bed field)"][
+        "threshold_alpha_per_gy"]
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+
+    rng = random.Random(20270101)
+    closes = 0
+    for _ in range(draws):
+        alpha = rng.uniform(lo, hi)
+        ratio = rng.uniform(*SENSITISER_ENHANCEMENT_RATIO)
+        if alpha * ratio >= threshold:
+            closes += 1
+
+    needed_at_the_bottom = threshold / lo
+    alpha_floor_with_the_best_ratio = threshold / SENSITISER_ENHANCEMENT_RATIO[1]
+    failure_before = (threshold - lo) / (hi - lo)
+    failure_after = max(0.0, (alpha_floor_with_the_best_ratio - lo)) / (hi - lo)
+
+    return {
+        "WHY_THE_COVERAGE_THEOREM_DOES_NOT_APPLY_TO_IT": (
+            "THE CAP IS ON AN AGENT'S OWN CONTRIBUTION, AND A SENSITISER HAS NONE. It removes no cells "
+            "by itself; it multiplies the kill per Gray of a field that already covers the whole target. "
+            "So the part it fails to reach is not a part left untreated -- it is a part treated at the "
+            "unsensitised rate, which is the rate the row was already graded at. IT CANNOT MAKE A ROW "
+            "WORSE AND IT IS NOT BOUNDED BY -log10(1 - c). That is the structural reason this axis is "
+            "different from every delivery route the enumeration refused."),
+        "the_inequality": (
+            f"The row closes iff alpha * r >= {threshold:.3f}, where r is the enhancement ratio. At the "
+            f"bottom of the admissible radiosensitivity that needs r >= {needed_at_the_bottom:.2f}; at "
+            f"the top of the class range it closes from alpha >= {alpha_floor_with_the_best_ratio:.3f}."),
+        "required_ratio_at_the_bottom_of_the_range": round(needed_at_the_bottom, 2),
+        "class_range_of_the_ratio": SENSITISER_ENHANCEMENT_RATIO,
+        "the_failure_region_shrinks": {
+            "share_of_the_interval_failing_without_it": round(failure_before, 3),
+            "share_failing_with_the_best_class_ratio": round(failure_after, 3),
+            "share_of_the_joint_prior_that_closes": round(closes / draws, 3),
+        },
+        "WHAT_MAKES_IT_SELECTIVE_AND_IT_IS_MECHANISM_NOT_DELIVERY": (
+            "A sensitiser that raised normal brain's sensitivity equally would buy nothing, because the "
+            "late charge is what limits the dose. THE HYPOXIC-CELL CLASS IS SELECTIVE BY MECHANISM: it "
+            "substitutes for oxygen at the damaged DNA and therefore acts ONLY where oxygen is absent. "
+            "Normal brain is perfused and oxygenated; a residual deposit at the margin of a resection "
+            "bed is the tissue most likely to be hypoxic. SO THE SELECTIVITY IS A PROPERTY OF THE "
+            "MECHANISM AND CANNOT BE ENGINEERED AWAY OR LOST, which is the form this line prefers."),
+        "WHY_ITS_HARM_IS_SMALL_AND_THIS_IS_THE_SECOND_SURPRISE": (
+            f"It is given ONLY ON THE DAYS THE FIELD IS DELIVERED -- {rd.COURSE_DAYS:.0f} days, not the "
+            f"278-day window every other agent is charged over. The budget exposure is therefore about "
+            f"{rd.COURSE_DAYS / 278.0:.1%} of a continuous agent's, which is why this axis is cheap "
+            f"exactly where the line is most constrained. THE TABLET DOSE COULD NOT BE RAISED BECAUSE "
+            f"MARROW IS PAID OVER THE WHOLE COURSE; A SENSITISER IS PAID OVER TWELVE DAYS."),
+        "THE_HONEST_LIMIT": (
+            "NO CANINE ENHANCEMENT RATIO FOR THIS DISEASE EXISTS, and the class range is a transfer, "
+            "labelled and swept rather than quoted. The class's own history is the reason for caution: "
+            "the hypoxic sensitisers were extensively trialled and their dose-limiting toxicity is "
+            "PERIPHERAL NEUROPATHY, which is an axis this programme already loads through the "
+            "microtubule tablets -- SO THE TWO COMPETE FOR ONE BUDGET AND THAT IS WHERE IT WOULD FAIL, "
+            "not on reach and not on coverage."),
+        "kept_out_of_the_in_hand_count": True,
+    }
+
+
+def the_axis_that_arrives_once_and_amplifies(draws: int = 200000) -> dict:
+    """The second shape the coverage theorem leaves open: an agent that need arrive only once and then
+    multiplies. ONCOLYTIC VIROTHERAPY, AND IT EXISTS IN DOGS WITH SPONTANEOUS BRAIN TUMOURS.
+
+    According to PubMed: intrathecal Zika virus in three dogs with spontaneous CNS tumours, no clinical
+    side effects, tumour reduction, destroying tumour cells while SPARING NORMAL NEURONS (PMID 32220305,
+    DOI 10.1016/j.ymthe.2020.03.004); cell-carried oncolytic adenovirus in ten dogs with high-grade
+    glioma, two partial responses of 76% and 86%, three stable, virus recovered from tumour tissue
+    (PMID 36600663, DOI 10.1136/jitc-2022-005669); a single peripheral mRNA lipid-particle dose
+    localising to the brain tumour microenvironment in ten dogs (PMID 41218853,
+    DOI 10.1136/jitc-2025-011817); an IL-12-expressing herpesvirus canine phase I (PMID 33005623).
+    """
+    import math
+    import random
+
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    rng = random.Random(20270102)
+    cycles_needed, cleared = [], 0
+    for _ in range(draws):
+        burst = rng.uniform(*ONCOLYTIC_BURST)
+        cycle = rng.uniform(*ONCOLYTIC_CYCLE_DAYS)
+        # cells killed after n cycles from one founder = burst^n; logs = n * log10(burst)
+        n = need / math.log10(burst)
+        cycles_needed.append(n * cycle)
+        if n * cycle <= 28.0:
+            cleared += 1
+    days = sorted(cycles_needed)
+
+    return {
+        "WHY_COVERAGE_DOES_NOT_CAP_IT": (
+            "A REPLICATING AGENT IS NOT DELIVERED TO A FRACTION, IT IS SEEDED. Its progeny are produced "
+            "inside the tissue and spread cell to cell, so the quantity that matters is not what share "
+            "of the target the injection reached but whether replication outruns clearance. The "
+            f"coverage cap of -log10(1 - c) does not apply, which is why this is the second shape worth "
+            f"searching."),
+        "the_amplification_arithmetic": {
+            "logs_required": round(need, 2),
+            "days_to_cover_the_burden_median": round(days[len(days) // 2], 1),
+            "days_5th_to_95th": (round(days[int(0.05 * len(days))], 1),
+                                 round(days[int(0.95 * len(days))], 1)),
+            "share_reaching_the_burden_inside_four_weeks": round(cleared / draws, 3),
+            "the_reading": (
+                "THE BURDEN IS NOT THE OBSTACLE. At any burst size in the class range the amplification "
+                "covers 6.79 logs in days to a few weeks, because exponential growth against a fixed "
+                "log requirement is the one arithmetic on this line where the requirement is trivially "
+                "met. EVERY OTHER AGENT HERE IS SHORT ON DEPTH; THIS ONE IS NOT."),
+        },
+        "WHAT_IT_ACTUALLY_FAILS_ON": (
+            "THE ANTIVIRAL RESPONSE, AND FOR ONE CANDIDATE A VACCINE THE DOG HAS ALREADY HAD. The canine "
+            "adenovirus trial recovered virus from only three of nine tumours and found particle counts "
+            "correlating with anti-adenovirus antibody -- AND CANINE ADENOVIRUS IS IN THE CORE VACCINE "
+            "EVERY DOG RECEIVES, which is why that trial carried the virus inside cells and recorded "
+            "vaccination status. PRE-EXISTING IMMUNITY IS NOT A DELIVERY PROBLEM A CARRIER SOLVES; IT "
+            "IS A CLEARANCE RATE. The Zika candidate carries no such liability in dogs and was given by "
+            "the intrathecal route THIS LINE ALREADY HAS A PORT FOR."),
+        "WHY_THIS_TUMOUR_IS_THE_FAVOURABLE_CASE": (
+            "THE TUMOUR CELL IS A MACROPHAGE -- a professional phagocyte whose business is engulfing "
+            "particles. That is the same property this line already uses to credit the depleting "
+            "liposome and to argue the liposome is not division-gated. A replicating particle meeting a "
+            "professional phagocyte is the most favourable uptake geometry in oncology, and it is a "
+            "property of the LINEAGE rather than of an antigen, so antigen loss does not defeat it. The "
+            "adenovirus trial's responders showed INCREASED MONOCYTE AND MACROPHAGE LINEAGE INFILTRATION, "
+            "which is consistent rather than decisive."),
+        "WHAT_IS_CHARGED": (
+            "Intrathecal administration is charged at this line's own port figures, already derived. "
+            "Meningeal inflammation from a replicating agent in the fluid is NOT the same charge as an "
+            "enzyme infusion and is not yet derived -- named as the unpriced term rather than assumed "
+            "zero, because an absent charge is not a zero charge. The Zika series reported no clinical "
+            "side effects in three dogs, which bounds nothing: THREE SUBJECTS SUPPORT NO RATE, the same "
+            "rule this line applied to its own one-dog starvation window."),
+        "VERDICT": (
+            "A REAL AXIS, MISSED ENTIRELY, AND THE FIRST CANDIDATE FOR THIS ROW WHOSE LIMIT IS NEITHER "
+            "REACH NOR COVERAGE NOR DEPTH. It goes on the forward track with its parts demonstrated in "
+            "dogs with spontaneous intracranial tumours, and what it needs is a clearance rate rather "
+            "than a better molecule."),
+        "kept_out_of_the_in_hand_count": True,
+    }
