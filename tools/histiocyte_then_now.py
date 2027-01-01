@@ -323,6 +323,43 @@ def the_rate_it_all_turns_on() -> str:
 """
 
 
+def the_time_course_found() -> str:
+    """The canine time course, which settles what the rate section above could only bound."""
+    from canine_dsp.core import metabolic as met
+
+    t = met.the_canine_time_course()  # read for its figures below
+    q = met.the_polyamine_partner()
+    return f"""<section>
+  <h2>And then a dog experiment turned up that settles it</h2>
+  <p>Searching in Korean rather than only English found the study this whole question needed: twelve
+  canine tumour cell lines and a healthy dog's marrow, each starved of the building block for a set
+  number of days and then given it back, to see whether the cells came back.</p>
+  <p><b>Starvation alone is not enough and the enzyme is.</b> After six days without the building
+  block, eight of the twelve lines recovered completely — which is exactly the stalling the animal
+  results show. Add the enzyme that destroys the last traces, and <i>none</i> of them recovered; five,
+  every remaining line of this tumour's own cell family, were past saving after three days. A healthy
+  dog's marrow, given the same dose, recovered fully after nine.</p>
+  <p><b>Why the two kinds of result disagreed.</b> The authors name it: traces of the building block
+  too small to detect were what had been rescuing the cells. So this treatment stops cells or kills
+  them depending on whether the last trace is gone — and every human trial so far has held the level at
+  the smallest amount its test can see, which is a trace, not nothing. The question was never how
+  strong the drug is. It is how completely the blood is emptied and for how long, and that is a
+  question about dosing rather than about the molecule.</p>
+  <p><b>What it is worth.</b> Cells that cannot come back from a well of ten thousand have lost at
+  least four powers of ten, so three days implies removal of about three powers of ten per day and
+  eight days about one — against the fastest of the eight places needing a seventh of one. The healthy
+  marrow sat below that, measured in a dog rather than assumed.</p>
+  <p><b>The one way it goes wrong now has its own answer.</b> Some of these tumours run the leftovers
+  down a side path and grow <i>faster</i> on starvation alone. An old, oral, long-used drug blocks that
+  side path, and the tumours that do it are the ones missing a particular gene — the same gene that sits
+  beside the one this tumour is already known to lose, in most dogs with this disease. Scored honestly,
+  that drug removes a way of failing rather than adding killing power: {q["so_does_the_marrow_row_move"][:118]}…</p>
+  <p class="src">Sources: the canine time course (PubMed PMID 23365669, DOI 10.1371/journal.pone.0054464); the side path and its blocker
+  (PMIDs 30066894, 15534104); the blocker's safety over two continuous years (PMID 35355452).</p>
+</section>
+"""
+
+
 def every_place_and_what_carries_it() -> str:
     """The eight places, each with the thing that does the work. The account further down this page
     was written when drugs were the only lever, and says so."""
@@ -510,7 +547,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + where_it_stands() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + where_it_stands() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_time_course_found() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
