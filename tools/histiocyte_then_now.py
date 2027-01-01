@@ -183,30 +183,40 @@ def every_site_now() -> str:
     r = all_sites.every_site()
     soft = all_sites.soft_organs()
     whole = b2e.the_whole_programme()
-    donor = dnb.donor_immune_effect_on_the_marrow_row()
+    pair = graft.the_graft_for_budget_and_a_targeted_product_for_depth()
+    engulf = all_sites.soft_organs_by_stratum()
+    into = all_sites.clodronate_into_the_fluid()["by_number_of_injections"]
+    entry = dnb.the_second_drug_reaches_the_fluid_or_not()
     death = b2e.where_the_treatment_death_comes_from()
 
     def rob(key):
         v = [c["robustness_in_the_class_prior"] for c in r[key]["by_dose"][100].values()]
         return f"{min(v):.0%}" if round(min(v), 2) == round(max(v), 2) else f"{min(v):.0%} to {max(v):.0%}"
 
-    clod = soft["forward"]["liposomal clodronate every two weeks"]["by_cells_lost_reading"]
+    clod = engulf[all_sites.ENGULFS_PARTICLES[0]]["by_cells_lost_reading"]
     short = soft["in_hand"]["logs_from_the_drugs_at_100_mg_per_kg"]
     fluid = whole["by_whole_brain_sessions"][6]["fluid_inside_the_skull_clears_up_to_logs_by_cells_lost_reading"]
     rows = [
         ("Brain tissue", "Closes", "operation, then ten radiation sessions to the surgery site"),
         ("Spine", "Closes when nothing is visible on imaging", "ten radiation sessions to the spine"),
-        ("Fluid inside the skull", "Open in part",
-         f"six whole-brain sessions clear {fluid[0.82]:.1f} to {fluid[1.0]:.1f} logs; a dog with nothing visible could carry up to 8"),
+        ("Fluid inside the skull", "Open",
+         f"six whole-brain sessions clear {fluid[0.82]:.1f} to {fluid[1.0]:.1f} logs; a dog with nothing visible could carry up to 8. "
+         f"Forward: twenty injections of clodronate into the fluid need {into[20]['by_cells_lost_reading'][0.82]['killed_per_dose_needed']:.0%} "
+         f"killed per dose, but stripping the fluid's own scavenger cells is the treatment itself and its infection cost is unpriced. "
+         f"A stop-then-kill drug by mouth is ruled out: its class reaches the fluid at "
+         f"{entry['measured_ratio_total_drug']:.2%} of blood, short by {entry['short_by_a_factor_of'][0]:.0f} to "
+         f"{entry['short_by_a_factor_of'][1]:,.0f} fold"),
         ("Joint", "Closes", f"ten sessions to the joint; holds across {rob(site_mod.SYNOVIAL)} of the radiation range"),
         ("Bone", "Closes", f"ten sessions to the lesion; holds across {rob(site_mod.BONE)}"),
         ("Eye", "Closes, eye kept", f"ten sessions to the globe; holds across {rob(site_mod.UVEAL)}; costs sight in that eye"),
         ("Soft organs", "Open",
          f"no single target for a beam; drugs remove {short[0.82]:.1f} to {short[1.0]:.1f} of 6.5 logs. Forward: liposomal clodronate "
-         f"closes it across {clod[0.82]['robustness_in_the_per_dose_prior']:.0%} to {clod[1.0]['robustness_in_the_per_dose_prior']:.0%} of its derived range"),
+         f"reaches zero across {clod[0.58]['robustness_in_the_per_dose_prior']:.0%} to {clod[1.0]['robustness_in_the_per_dose_prior']:.0%} of its "
+         f"range, and only where the tumour cell still engulfs particles; nothing known tells which dogs those are"),
         ("Marrow", "Open",
-         f"drugs do nothing there. Forward: a marrow graft, whose donor cells beat marrow growth across "
-         f"{donor['robustness_across_the_derived_range']:.0%} of the derived range"),
+         f"drugs do nothing there. Forward: a marrow graft credited with no killing, taken for the replaced compartment, "
+         f"paired with a targeted cell product that must reach {pair['kill_per_day_the_product_must_reach']:.3f} a day, "
+         f"inside {pair['robustness_across_the_declared_grid']:.0%} of the range declared for that class"),
     ]
     body = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
     return f"""<div class="verdict now"><p><b>Every site, as of 1 January 2027.</b> Tablets at the current dose.
@@ -225,7 +235,7 @@ def main(src: str, out: str) -> None:
         "<h1>Histiocyte: how each escape is modelled and closed</h1>",
         "<h1>Histiocyte: each escape, what closed it before, and where it stands now</h1>")
     start = head.index('<p class="lede">')
-    head = head[:start] + ('<p class="lede">Updated late on 31 December 2026 from the model code on '
+    head = head[:start] + ('<p class="lede">Updated 1 January 2027 from the model code on '
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
