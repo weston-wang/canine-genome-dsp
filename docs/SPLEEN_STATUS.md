@@ -8066,3 +8066,33 @@ extended — an assumption about **the drug holding its effect**, not about the 
 **What the window does NOT decide: the brain row.** P14 proves the brain is not a course-length question at
 all — it needs reach above 1/m first, and no A supplies that. Extending the course moves the body row and
 leaves the brain row where it was, which is why the two are reported apart.
+
+### Two items the histiocyte line's reply added, both applied
+
+**1. Enhancement is a measurement of PS itself, not a correlate of it.** Contrast appears only where
+the barrier passes it, so the enhancement census measures the permeability-surface-area product
+directly. That is the quantity every barrier-limited delivery argument on this row divides by — so
+the measurement and the premise contradicting it were sitting in different files, on both lines at
+once. Recorded in P49 premise 1. It also makes P11's condition **contradicted rather than merely
+unverified**: P11 said the proved-open claim "rests on the deposit being no better perfused than
+irradiated normal brain", and it is better perfused. `parp_alone_proved_open` was already False; what
+changes is the reason, which is what the guard now keys on.
+
+**2. `hsa_delivery` is imported by nothing in `src/`.** Their check — does the work sit inside the
+layer that computes the verdicts — fires here too. Every reference to the module across
+`hsa_routes`, `hsa_citation_audit`, `hsa_uncalled_census` and `hsa_net_survival` is **prose or an
+audit pointer**, so this line's whole delivery arithmetic is read only by its own tests. Two of its
+functions were already in the uncalled census and its `MORTALITY_CAP` is withdrawn as a gate, so most
+of it is superseded rather than lost. It matters now because **P49 has just reopened the delivery
+axis and the module holding the delivery arithmetic reaches no verdict.** Recorded and not repaired:
+the reopened direction is forward and unscored, so there is nothing yet for it to carry. Guarded by
+`test_the_delivery_module_is_not_silently_wired_back_in`, which breaks if a later session wires it
+back in, so those figures must be graded before they reach a verdict.
+
+**And the guard caught itself.** The first version of that check keyed on the text
+`"import hsa_delivery"` and **matched its own source**, reporting an importer that did not exist. The
+report-versus-store guard caught it within a minute. Rewritten as an AST walk; kept in the docstring
+as this line's own rule — key a guard on a declared fact, never on wording — failing on the session
+that wrote the rule's newest instance.
+
+**Suite: 1,607 passed, 0 failed** (was 1,599), then 115 in the two affected files after these two items.

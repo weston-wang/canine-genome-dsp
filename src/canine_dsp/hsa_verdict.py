@@ -38,6 +38,30 @@ MODULES_THE_REPORT_CITES = ("hsa_verdict", "hsa_proofs", "hsa_reapproach", "hsa_
                             "hsa_net_survival", "hsa_horizon")
 
 
+
+def modules_importing(target: str) -> list[str]:
+    """Which modules of this package actually IMPORT target, by AST and not by substring.
+
+    Written with ast because the first version of this check keyed on the text "import hsa_delivery"
+    and MATCHED ITS OWN SOURCE, reporting an importer that did not exist. That is this line's
+    own rule -- key a guard on a declared fact, never on wording -- caught by the report-versus-store
+    guard within a minute of being written. Kept as the example.
+    """
+    import ast
+    import pathlib
+    here = pathlib.Path(__file__).parent
+    found = []
+    for f in sorted(here.glob("*.py")):
+        if f.stem == target:
+            continue
+        for nd in ast.walk(ast.parse(f.read_text())):
+            if isinstance(nd, ast.ImportFrom) and any(a.name == target for a in nd.names):
+                found.append(f.stem)
+            elif isinstance(nd, ast.Import) and any(target in a.name for a in nd.names):
+                found.append(f.stem)
+    return sorted(set(found))
+
+
 def programme(stratum: str, heart_mass: bool, ruptured: bool) -> dict:
     """What this dog is given. Operations are OPTIONS scored on net survival (Wes, 2027-01-01:
     'Debulking is not a hard condition, if it harms more than helps then ignore it')."""
@@ -427,6 +451,21 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["corner"]["parp_alone_proved_open"] = False      # CORRECTED: only under R_deliv <= ~1.01
     out["corner"]["parp_alone_open_only_if_delivery_ratio_at_most"] = \
         p11["the_correction"]["R_deliv_that_would_close_it"]["1 fractions"]
+    # 2027-01-01 SECOND PASS: that condition is now CONTRADICTED, not merely unverified. P11 said
+    # the proved-open claim "rests on the deposit being no better perfused than irradiated normal
+    # brain", and P49 shows it is better perfused. The stored flag was already False; what changes
+    # is the REASON, and the reason is what a guard should key on.
+    out["corner"]["the_delivery_condition_is_contradicted_not_unmet"] = True
+    # FOUND BY A CHECK RELAYED FROM THE HISTIOCYTE LINE (does the work sit inside the layer that
+    # computes the verdicts): NOTHING IN src/ IMPORTS hsa_delivery. Every reference to it across
+    # hsa_routes, hsa_citation_audit, hsa_uncalled_census and hsa_net_survival is PROSE or an audit
+    # pointer, so the line's whole delivery arithmetic is read only by its own tests. Two of its
+    # functions are already in the uncalled census and its MORTALITY_CAP is withdrawn as a gate, so
+    # most of it is superseded rather than lost -- but P49 has just reopened the delivery axis, and
+    # the module holding this line's delivery arithmetic reaches no verdict. Recorded, not repaired:
+    # the reopened direction is forward and unscored, so there is nothing yet for it to carry.
+    out["corner"]["the_delivery_module_reaches_no_verdict"] = \
+        modules_importing("hsa_delivery") == []
     p14 = P.p14_course_length_and_reach()
     out["corner"]["slow_body_closes_from_weeks"] = float(
         P.p6_body_sites()["weeks_needed"][f"g = {P.STRATUM_GROWTH['slow']}"])
@@ -515,6 +554,8 @@ STORED["corner"] = {
     "differential_needed_five_fractions": {"slow": 1.474, "band": 1.49, "fast": 1.527},
     "parp_alone_proved_open": False,
     "parp_alone_open_only_if_delivery_ratio_at_most": 1.01,
+    "the_delivery_condition_is_contradicted_not_unmet": True,
+    "the_delivery_module_reaches_no_verdict": True,
     "R_deliv_that_would_close_it": {"1 fractions": 1.01, "2 fractions": 1.037,
                                     "3 fractions": 1.057, "5 fractions": 1.091},
     "nasal_route_meets_the_reach_requirement": False,

@@ -1609,3 +1609,33 @@ def test_the_favourable_correction_was_applied_and_not_recorded_as_a_caveat():
     assert set(fwd["R_deliv_needed_and_the_agent_threshold"]) == {"slow", "band", "fast"}
     body = V.STORED["body_rows"]
     assert body["the_body_window_critical_doubling_days"] > 0
+
+
+def test_the_delivery_module_is_not_silently_wired_back_in():
+    """Relayed check from the histiocyte line: does the work sit inside the layer that computes the
+    verdicts? On this branch hsa_delivery is imported by NOTHING in src -- every reference to it is
+    prose or an audit pointer -- so its arithmetic is read only by its own tests. The guard asserts
+    the FACT and its direction: if a later session wires it in, this breaks and the figures it
+    carries must be graded before they reach a verdict."""
+    assert V.modules_importing("hsa_delivery") == []
+    assert V.STORED["corner"]["the_delivery_module_reaches_no_verdict"] is True
+    # the check itself must be an AST check, not a text search: the first version matched its own
+    # source and reported an importer that did not exist
+    import inspect
+    src = inspect.getsource(V.modules_importing)
+    assert "ast" in src and "MATCHED ITS OWN SOURCE" in src
+    # and hsa_proofs, which the new work lives in, DOES reach the verdict
+    assert "hsa_verdict" in V.modules_importing("hsa_proofs")
+
+
+def test_the_delivery_condition_is_contradicted_rather_than_merely_unmet():
+    """P11 made the proved-open claim conditional on the deposit being no better perfused than
+    irradiated normal brain. P49 shows it is better perfused, so the condition is CONTRADICTED.
+    The guard keys on the reason, because the flag was already False for the weaker reason."""
+    assert V.STORED["corner"]["parp_alone_proved_open"] is False
+    assert V.STORED["corner"]["the_delivery_condition_is_contradicted_not_unmet"] is True
+    p11 = P.p11_R_is_a_product()
+    assert "no better perfused" in p11["the_correction"]["claim_as_it_stands"]
+    # enhancement is a measurement of PS itself, which is what makes the contradiction direct
+    prem = P.p49_is_the_barrier_intact_at_the_occult_deposit()["premises"]["1"]
+    assert "measurement of PS" in prem

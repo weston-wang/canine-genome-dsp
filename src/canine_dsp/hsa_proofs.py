@@ -4705,7 +4705,13 @@ def p49_is_the_barrier_intact_at_the_occult_deposit() -> dict:
             "1": "gadolinium and iodinated contrast are small hydrophilic chelates that do not "
                  "cross an intact blood-brain barrier, which is why normal brain does not enhance. "
                  "So enhancement IS the operational assay for barrier permeability in the "
-                 "compartment at issue, in the patient, at the lesion -- rule 14's proxy.",
+                 "compartment at issue, in the patient, at the lesion -- rule 14's proxy. SHARPER "
+                 "FORM, relayed back from the histiocyte line after it re-derived this: contrast "
+                 "appears only where the barrier passes it, so enhancement is a measurement of PS, "
+                 "the permeability-surface-area product ITSELF, and not merely a correlate of it. "
+                 "That matters because PS is the quantity every barrier-limited delivery argument "
+                 "on this row divides by, so the measurement and the premise contradicting it were "
+                 "sitting in different files on both lines at once.",
             "2": "in the only series reporting imaging characteristics for this tumour's brain "
                  "deposits in dogs, 25 of 25 enhanced and 18 of 25 intensely "
                  "(ENHANCEMENT_AT_THE_DEPOSIT).",
