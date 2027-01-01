@@ -6476,3 +6476,16 @@ at every horizon; 0.30-0.31 if every event is fatal (8 of 16), FAILS at 30 and 6
 OPEN on the forward track: rate shown against normal cells only, and the harm range straddles the gate.
 Clodronate into the fluid: research-grade only; rodent and rabbit depletion data, no dog, no repeated
 dosing, and the mouse infection result means the needle count matters. Row open, harm unpriced.
+
+## 2027-01-01: the marrow, paired rather than primed
+
+`the_marrow_graft_restored.the_graft_for_budget_and_a_targeted_product_for_depth`. Keeping the primed
+donor's effect while losing graft-versus-host disease is one alloreactivity read twice, and the one
+canine attempt found by name (depleting a T-cell subset before infusion, PMID 21784536, abstract) did
+not prevent it. So the graft is credited with NO kill and taken only for the replaced compartment that
+lifts the dose limit, and the depth comes from the CD204 cell product. No donor is primed, so none of
+the primed series' harm is charged and none of its kill is credited. The product must reach 0.135/day
+against 6.5 logs in the 278-day window: inside the declared 0-0.30/day grid at 0.15, 0.20 and 0.30, so
+55% of it. Graft death once paid 0.203 without a brain mass, 0.427 with one and the gate passes there.
+Row stays OPEN: no canine construct has produced a kill rate, and CD204 sits on normal macrophages,
+which is still unpriced.

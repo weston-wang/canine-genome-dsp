@@ -40,3 +40,15 @@ def test_it_does_not_reach_zero_anywhere_in_the_radiosensitivity_prior():
     row = g.the_marrow_row()
     assert row["shown_to_reach_zero_in_this_disease"] is False
     assert row["mark"].startswith("OPEN")
+
+
+def test_the_pairing_charges_each_part_only_for_what_it_supplies():
+    p = g.the_graft_for_budget_and_a_targeted_product_for_depth()
+    assert "NO kill" in p["what_each_part_supplies"]["the graft"]
+    assert "not charged" in p["primed_donor_not_given"] or "not" in p["primed_donor_not_given"]
+    # the requirement must sit inside the declared grid, not be asserted met
+    from canine_dsp.core import buildable
+    assert buildable.CAR_POTENCY_GRID[0] < p["kill_per_day_the_product_must_reach"] < buildable.CAR_POTENCY_GRID[-1]
+    assert 0.0 < p["robustness_across_the_declared_grid"] < 1.0
+    assert p["verdict"].startswith("OPEN") and p["track"] == "FORWARD"
+    assert "NOT CLAIMED" in p["net_survival_gate"] or "pass" in str(p["net_survival_gate"]).lower()

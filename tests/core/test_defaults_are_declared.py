@@ -72,6 +72,8 @@ DECLARED: dict[str, str] = {
         "own definition rather than an estimate",
     "lineage_receptor.against_the_marrow_requirement.requirement_per_day": "the marrow's computed "
         "requirement, 0.0582/day, derived in marrow_rescue.THE_OPEN_REQUIREMENT",
+    "the_marrow_graft_restored.the_graft_for_budget_and_a_targeted_product_for_depth.window_days":
+        "the same measured window as does_it_reach_zero, 278 days (PMID 39761568)",
     "the_marrow_graft_restored.does_it_reach_zero.window_days": "the longest documented dosing "
         "window in this disease, 278 days (PMID 39761568), the same figure log_kill uses",
     "the_marrow_graft_restored.the_gate.control_share": "1.0 scores the dog as controlled, so the "

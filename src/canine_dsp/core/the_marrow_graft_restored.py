@@ -228,3 +228,53 @@ def the_marrow_row() -> dict:
             "the leading candidate for this site."),
         "retracted": "the statement that the marrow is closed by nothing at any strength",
     }
+
+
+#: THE PAIRING THAT DOES NOT USE ALLOREACTIVITY AS THE MECHANISM (forward; 2027-01-01).
+#: Keeping the donor effect while losing graft-versus-host disease is the same alloreactivity read
+#: twice, so it is not a search this line can win: the one canine attempt found by name, depleting a
+#: T-cell subset before infusion, did NOT prevent the disease (PMID 21784536, abstract). So the graft
+#: is taken for what it unambiguously gives, a replaced marrow compartment that lifts the dose limit
+#: the rest of the programme binds on, and the killing comes from the targeted cell product already
+#: on the forward list. Neither is charged with the other's harm: the graft carries its own once-paid
+#: death from the in-remission cohort and NO primed-donor harm, because no donor is primed.
+CELLS_HOME_TO_THE_MARROW = 1.0   # it is a blood-filled compartment; a transferred cell reaches it natively
+PRIMED_DONOR_NOT_GIVEN = ("no donor lymphocyte is primed to the recipient, so the graft-versus-host "
+                          "harm of the primed series is not charged and its kill is not credited")
+
+
+def the_graft_for_budget_and_a_targeted_product_for_depth(window_days: float = 278.0) -> dict:
+    """Marrow row as a conjunction: the graft buys the dose limit, the CD204 product buys the depth."""
+    from . import all_sites
+    from . import buildable
+    from . import sites
+
+    need_logs = all_sites.every_site()["bone marrow as a TUMOUR site"]["logs_to_remove"]
+    bar = sites.growth_bar(sites.MARROW_SITE)
+    crossover = need_logs * lk.LN10 / window_days + bar
+    grid = buildable.CAR_POTENCY_GRID
+    reached = tuple(p for p in grid if p * CELLS_HOME_TO_THE_MARROW >= crossover)
+    share = max(0.0, (grid[-1] - crossover) / (grid[-1] - grid[0]))
+    gate = the_gate()["in remission at transplant"]
+    return {
+        "track": "FORWARD",
+        "route_to_the_bar": "(a) zero by the last dose",
+        "what_each_part_supplies": {
+            "the graft": "a replaced marrow compartment, which lifts the dose limit the programme "
+                         "binds on; credited with NO kill of this tumour",
+            "the targeted cell product": "the whole depth, by lysis, which is cells lost by mechanism "
+                                         "and is not marrow-toxic by chemistry",
+        },
+        "logs_to_remove": need_logs,
+        "marrow_growth_bar_per_day": round(bar, 4),
+        "kill_per_day_the_product_must_reach": round(crossover, 4),
+        "grid_points_that_reach_it": reached,
+        "robustness_across_the_declared_grid": round(share, 3),
+        "graft_death_once_paid": gate["without_a_brain_mass"]["treatment_death_at_a_year"],
+        "net_survival_gate": gate["without_a_brain_mass"]["gate"],
+        "with_a_brain_mass_too": gate["with_a_brain_mass_too"],
+        "primed_donor_not_given": PRIMED_DONOR_NOT_GIVEN,
+        "verdict": ("OPEN: the requirement is inside the declared grid but no canine construct has "
+                    "produced a kill rate, and CD204 sits on normal macrophages, which is unpriced."),
+        "what_it_turns_on": "the product's own kill rate, swept, and the harm of hitting normal macrophages",
+    }
