@@ -212,10 +212,17 @@ def test_unassessed_classes_are_labelled_unassessed_rather_than_excluded_or_clos
     # broke it. A guard defending a gap. It now asserts the PROPERTY that makes "unassessed" the
     # right label -- no exclusion reason claimed, a named path recorded, and never the forbidden
     # reason -- and that anything since assessed has left the list with its module named.
+    # RE-POINTED TWICE. The second version asserted the list was NON-EMPTY, to catch the category
+    # being dropped rather than filled -- and within the hour the last class was assessed and that
+    # guard fired. Asserting a gap is non-empty is the same defect one step smaller. What must hold
+    # is that the CATEGORY is accounted for: every ledger entry still carrying the unassessed status
+    # is either in the list or in ASSESSED_SINCE with the module that assessed it named.
     unassessed = at.unassessed_classes()
-    assert unassessed, "an empty list would mean the category was dropped, not that it was filled"
-    assert {c.modality_class for c in unassessed} <= {c.modality_class for c in at.CLASS_LEDGER}
-    assert not {c.modality_class for c in unassessed} & set(at.assessed_since_the_ledger())
+    since = at.assessed_since_the_ledger()
+    carried = {c.modality_class for c in at.CLASS_LEDGER if c.status == at.NOT_YET_ASSESSED}
+    assert carried, "the category itself must still exist in the ledger"
+    assert carried == {c.modality_class for c in unassessed} | set(since)
+    assert not {c.modality_class for c in unassessed} & set(since)
     for c in unassessed:
         assert c.reason_kind == ""                      # no exclusion reason is claimed
         assert "named path" in c.the_evidence or "path to assessment" in c.the_evidence

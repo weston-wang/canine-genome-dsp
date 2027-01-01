@@ -1857,3 +1857,282 @@ def whole_target_rate_that_beats_coverage(c: float, days: float) -> float:
 
 def whole_target_beats_coverage(r: float, days: float, c: float) -> bool:
     return r * days > -math.log10(1.0 - c)
+
+
+# =============================================================================================
+# P28. THE CYTOKINE CLASS, DERIVED. THE LAST THING ON THIS LINE THAT WAS WAITING ON AN ABSENCE
+# =============================================================================================
+# Sources. BOTH ABSTRACT-ONLY: PubMed returns no PMC record for either, so no closure may rest on
+# them and each carries a bounded transfer with its state labelled.
+#   A. Khanna and colleagues 1997, PMID 9083164, DOI
+#      10.1002/(sici)1097-0142(19970401)79:7<1409::aid-cncr19>3.0.co;2-3 -- inhaled interleukin-2
+#      liposomes in dogs with NATURALLY OCCURRING pulmonary metastases. 2 of 4 dogs with metastatic
+#      pulmonary osteosarcoma had COMPLETE regression, stable beyond 12 and beyond 20 months.
+#      Toxicity minimal. Lavage effector lytic activity rose by day 15 and had DECAYED by day 30 to
+#      no longer above pre-treatment. Canine antibodies against the human protein in ALL dogs.
+#   B. Khanna and colleagues 1997, PMID 9364403, DOI 10.1111/j.2042-7158.1997.tb06024.x -- even
+#      deposition through the lung, central-to-peripheral 1.12 +/- 0.03, 90% still entrapped after
+#      nebulisation, retained in lung over about 24 hours.
+#   C. Already on this line's record, and it is the negative: NK augmentation given to dogs made
+#      outcomes WORSE. That bounds systemic effector augmentation, not the class.
+CYTOKINE_SOURCES = {"A": "PMID 9083164, abstract only", "B": "PMID 9364403, abstract only",
+                    "C": "the canine NK augmentation trial already in hsa_agent_tiers"}
+
+
+def p28_cytokine_class() -> dict:
+    # B measures the coverage term directly, and it is the reason the P27 cap does not bite here.
+    coverage_cap_in_lung = "not binding: deposition was EVEN through the lung (1.12 central to " \
+                           "peripheral), so within that compartment c is about 1 and -log10(1 - c) " \
+                           "is not a ceiling. This is the one route on this line with a MEASURED " \
+                           "coverage fraction rather than an assumed one."
+    return {
+        "sources": CYTOKINE_SOURCES,
+        "the_mechanism_fixes_the_shape_of_the_answer": "a cytokine does not kill. It raises the "
+            "number or the activity of effectors that kill. So wherever it cannot be delivered INTO "
+            "the compartment, its effect is still carried by effectors that must ARRIVE, and its "
+            "ceiling is the arrival bound of P20 and P24. IT INHERITS THAT BOUND RATHER THAN NEEDING "
+            "ONE OF ITS OWN. Where it CAN be delivered into the compartment it has a reach of its "
+            "own and the inheritance does not apply.",
+        "at_the_brain_row": {
+            "verdict": "ZERO, with a reason, by inheritance. There is no inhaled or otherwise local "
+                       "route to an occult brain deposit, so a cytokine acts only by multiplying "
+                       "effectors whose arrival P20 bounds and P24 re-derives. Multiplying a "
+                       "population whose expected arrivals are 0.04 per dog does not produce an "
+                       "encounter; the bound is on arrival, not on number.",
+            "not_an_absence": "this is a derived zero, not an unassessed row. It would change only "
+                              "if the class acquired a route into brain, at which point it becomes "
+                              "P22's question and not its own.",
+        },
+        "at_the_lung_row": {
+            "what_is_measured": "complete regression of MACROSCOPIC spontaneous metastases in 2 of 4 "
+                                "dogs, durable beyond 12 and 20 months, in ANOTHER TUMOUR "
+                                "(osteosarcoma), read from an abstract.",
+            "what_that_licenses": "a PARTNER, not a closer. The depth is a radiographic response, "
+                                  "which bounds the removal from below only to the detection limit, "
+                                  "and this line does not close a row on a response in another "
+                                  "tumour from an abstract. No rate from it enters the catalogue.",
+            "coverage": coverage_cap_in_lung,
+            "the_ceiling_ON_ITS_OWN_EVIDENCE": "the lavage effector activity had DECAYED BY DAY 30 "
+                                               "to no better than pre-treatment, which is a measured "
+                                               "ceiling on the persistence of the very mechanism. So "
+                                               "route 2 of the bar, a mechanism that keeps killing "
+                                               "after dosing stops, is CONTRADICTED BY ITS OWN "
+                                               "SOURCE for this agent, while the durable responses "
+                                               "sit beside it. That tension is the finding: the "
+                                               "durability cannot be explained by the activity that "
+                                               "was measured, so it rests on something unmeasured.",
+        },
+        "what_ends_the_course": "IMMUNOGENICITY, and it is the right kind of end point to name: "
+                               "canine antibodies against the HUMAN protein appeared in every dog. "
+                               "That bounds repeat dosing. It is a property of giving a dog a human "
+                               "cytokine and not of the class, so a species-matched cytokine "
+                               "relieves it -- the prior therefore has its mass on the side the "
+                               "evidence does not exclude, rather than being read at the bound.",
+        "harm_and_which_organ": "minimal in the source, and charged to the AIRWAY, on eosinophilic "
+                                "and lymphocytic infiltration. THAT IS A FREE AXIS ON THIS LINE: it "
+                                "is neither marrow, which the cytotoxics load, nor brain, which the "
+                                "radiation, the port and the infusion inflammation load. A partner "
+                                "on a free organ is worth more than potency on a loaded one.",
+        "the_inequality": "at any site the class clears nothing on its own, since it has no kill "
+                          "term; it multiplies an effector population E, so its contribution is "
+                          "bounded by (arrivals >= 1) AND (expanded kill > growth). The first "
+                          "conjunct is P20's and is not improved by any dose of cytokine.",
+        "failure_region": "it fails wherever arrivals are below one, which on the brain row is 93% "
+                          "of the joint prior; at the lung, where delivery is local and coverage "
+                          "measured at about 1, it fails only on persistence, and its own source "
+                          "measures that persistence decaying inside 30 days.",
+        "verdict": "PARTNER at the lung on a free organ axis, ZERO at the brain by inheritance with "
+                   "the reason recorded, CLOSER NOWHERE. Not unassessed, and never again to be "
+                   "reported as waiting on a measurement.",
+    }
+
+
+# =============================================================================================
+# P29. EVERY ROW IN PROOF FORM, WITH HOW MANY CLOSERS IT HAS AND WHAT EACH OTHER AGENT FAILS FOR
+# =============================================================================================
+def p29_rows_with_their_closer_counts() -> dict:
+    from . import hsa_verdict as V
+    st = V.STORED
+    body_fails = {
+        "the anthracycline block": "ZERO to closure and not inert. It slows, and slowing earns "
+                                   "nothing under this bar (P4); it makes the partners' target "
+                                   "0.7 to 2.5 logs smaller. Kept, credited nothing.",
+        "the tablet brake": "ARREST, not kill. An arrested population is not a shrinking one, so "
+                            "it cannot take any population to zero alone.",
+        "the vaccine": "carries kill, but only against the clone that displays the target; the "
+                       "antigen-null share is carried as its own compartment and the vaccine "
+                       "reaches none of it.",
+        "lomustine and temozolomide": "no kill figure on this branch. Used only as a CEILING, and "
+                                      "in this tumour adding lomustine to an anthracycline gave no "
+                                      "increment.",
+        "cytokine agents": "PARTNER at the lung on a free organ axis, never a closer (P28).",
+    }
+    brain_fails = {
+        "every radiosensitiser": "refused on the RATIO, not on potency: P15 (the only engineerable "
+                                 "selectivity is retention, whose ceiling is a target-density ratio "
+                                 "of about 1 in brain), P16 (timing can never buy more than the "
+                                 "mechanism's own factor) and P17 (a replication-based differential "
+                                 "is capped by the deposit's cycling share).",
+        "growth-scaled immunity": "P4 and P14: below the reach at which the brain kill exceeds "
+                                  "growth, no course length closes it, and the required reach "
+                                  "exceeds 1 in the slow stratum, which no route can supply.",
+        "a systemic cell product": "P20 with P24: entry needs the lesion to inflame its vessels and "
+                                   "being occult is being too small to do that. 93% of the joint "
+                                   "prior fails on arrival.",
+        "a vessel-wall handle": "P23: below the diffusion distance the deposit grows no vessel of "
+                                "its own, so the handle reads brain endothelium.",
+        "a cytokine": "P28: no kill term, so it inherits the arrival bound it cannot improve.",
+        "intrathecal, barrier opening, depot": "geometry and no target, already on the record.",
+    }
+    return {
+        "body_sites": {
+            "verdict_by_stratum": st["in_hand"]["body_sites"],
+            "the_inequality": "closed iff g >= g*(A, N_left) = ln N_left / [(kappa + b - 1)(A - 112) "
+                              "- (rho - kappa_block) 112]; g* = 0.0349 per day at 72 weeks (P6).",
+            "route_of_the_bar": "route 1, cells at zero on or before the last dose.",
+            "closers_in_hand": 1,
+            "which": "the macrophage activator. It is the only agent in the programme whose kill "
+                     "reaches the clearing threshold, which is why this row is ONE CORRECTION FROM "
+                     "OPENING and why its course length is the divisor every verdict moves with.",
+            "what_every_other_agent_fails_for": body_fails,
+            "the_slow_stratum": "CLOSED from 91 weeks of activator, inside the harm cap across 71% "
+                                "of the window prior (P14). That half is answerable by course "
+                                "length; the brain half is not.",
+        },
+        "brain_deposit": {
+            "verdict": st["in_hand"]["brain"],
+            "closes_up_to_cells": st["proofs"]["brain_in_hand_closes_up_to_cells"],
+            "the_inequality": "closed iff log10 N0 <= L - (1 - kappa) g T / ln10, with L the logs "
+                              "the field removes; and L itself is capped at 240 beta / ln10 = "
+                              "%.3f logs for EVERY fractionation (P1) against the 6 the occult "
+                              "range needs." % st["proofs"]["radiation_supremum_logs"],
+            "route_of_the_bar": "route 1 below that deposit size; nothing on route 2 or 3 here.",
+            "closers_in_hand": 1,
+            "which": "whole-brain radiation, and P27 says why it is the only one: it is the only "
+                     "modality covering the whole target, so no coverage ceiling applies to it. "
+                     "Every partial-coverage method is bounded by what it misses.",
+            "what_every_other_agent_fails_for": brain_fails,
+            "forward_closers": 1,
+            "which_forward": "a ventricular cell product (P22, P25). It is the only candidate the "
+                             "coverage cap cannot reach, because it needs ONE encounter and then "
+                             "multiplies, so it has no depth term to cap.",
+            "the_corner_if_that_fails": "named in P26 and one fraction wide.",
+        },
+        "the_quantity_being_asked_for": "TWO rows, ONE closer each in hand, and one forward "
+                                        "candidate on the brain row. A row with a single closer is "
+                                        "one correction from opening, and on both rows the single "
+                                        "closer is the agent with the most evidence behind it, not "
+                                        "the least: the activator has a randomised trial in this "
+                                        "tumour, and the radiation has this tumour's own clonogenic "
+                                        "curve. The fragility is structural, not evidential.",
+    }
+
+
+# =============================================================================================
+# P30. WHICH OBJECT IS EACH REACH FIGURE: DOES IT MULTIPLY A RATE OR CAP A TOTAL?
+# =============================================================================================
+# Relayed from the lymph node line, and it is a DIFFERENT sweep from P27. P27 asked whether a
+# coverage ceiling applies to each row. This asks, of every fraction already in the model, which of
+# the two objects it is. Reach of 1/2 halves the speed and still reaches zero given time; coverage
+# of 1/2 caps the total and no time, dose or potency recovers it.
+def p30_which_object_is_each_fraction(n_mc: int = 200_000, seed: int = 30) -> dict:
+    rng = np.random.default_rng(seed)
+    # the arrival share decomposed: how much of it is a STRATUM (deposit size, which differs between
+    # dogs) and how much is uncertainty in inputs that do not differ between dogs
+    N = np.maximum(_deposit_draw(rng, n_mc) / (10 ** 2.86), 1.0)
+    entered = rng.uniform(1e7, 1e9, n_mc) * np.exp(rng.uniform(np.log(1e-4), np.log(1e-2), n_mc))
+    speed, days = rng.uniform(1.0, 7.7, n_mc), rng.uniform(7.0, 60.0, n_mc)
+    rec, brain = rng.uniform(0.1, 1.0, n_mc), rng.uniform(60.0, 100.0, n_mc)
+    one = np.ones(n_mc)
+    full = swept_encounters(entered, N, speed, days, rec, brain) >= 1.0
+    size_only = swept_encounters(np.median(entered) * one, N, np.median(speed) * one,
+                                 np.median(days) * one, np.median(rec) * one,
+                                 np.median(brain) * one) >= 1.0
+    inputs_only = swept_encounters(entered, np.median(N) * one, speed, days, rec, brain) >= 1.0
+    return {
+        "the_distinction": "access multiplies a RATE; coverage caps a TOTAL. A catalogue that holds "
+                           "only the first credits every focal, depot, ported or image-guided agent "
+                           "in the wrong shape until its coverage is stated.",
+        "by_figure": {
+            "brain reach r (P9, P14)": "RATE. It is the share of the plasma concentration appearing "
+                                       "at the deposit, and a concentration multiplies a kill rate. "
+                                       "It is not a coverage fraction because a 100 to 200 "
+                                       "micrometre deposit has no interior the drug fails to reach: "
+                                       "the diffusion gradient across it is negligible. CORRECTLY "
+                                       "SHAPED.",
+            "the nasal transfer factor (P13, 1.0 to 2.1)": "RATE, and the same argument: it "
+                                                           "multiplies r. CORRECTLY SHAPED, and the "
+                                                           "row is refused anyway because r* exceeds "
+                                                           "1 in the slow stratum, which is already "
+                                                           "a floor statement and not a share.",
+            "the alpha radioligand's dose (3 to 12 Gy, swept)": "RATE AT THE OCCULT SIZE, CAP AT A "
+                "MACROSCOPIC ONE, AND THE MODEL SHOULD SAY WHICH. An alpha particle travels about 50 "
+                "to 100 micrometres, five to ten cell diameters, so from any bound cell the crossfire "
+                "covers a deposit of 100 to 200 micrometres entirely: coverage is about 1 and the "
+                "target-negative share is irradiated anyway. At a lesion larger than the crossfire "
+                "radius the unbound fraction beyond it is NOT covered and caps the total at "
+                "-log10(1 - c). THE FIGURE IS THE SAME; THE OBJECT CHANGES WITH LESION SIZE. On this "
+                "line it is used for micrometastatic residual, where the first reading holds, and "
+                "that condition is now written down rather than assumed.",
+            "the ventricular entry fraction q (P22, P25)": "RATE, and already expressed as a FLOOR, "
+                "which is the stronger form. It multiplies arrivals, and arrivals enter a THRESHOLD "
+                "(one encounter) after which the agent multiplies, so it cannot cap a total: one "
+                "arrived cell can clear the deposit. CORRECTLY SHAPED.",
+            "the inhaled cytokine's deposition (P28)": "CAP, and MEASURED at about 1 within the lung "
+                                                       "(even deposition, 1.12 central to "
+                                                       "peripheral), so the cap is not binding. The "
+                                                       "only route on this line whose coverage is "
+                                                       "measured rather than assumed.",
+            "the vaccine's antigen-null share": "CAP, and implemented as one: a separate "
+                                                "antigen-null compartment, not a height reduction.",
+            "the whole-brain field": "coverage 1 by construction, which is why it is the row's only "
+                                     "closer (P27).",
+        },
+        "nothing_was_in_the_wrong_shape": "no figure on this line is multiplying a rate where it "
+                                          "physically caps a total. One, the radioligand, is "
+                                          "shape-dependent on lesion size and its condition is now "
+                                          "recorded.",
+        "the_arrival_share_decomposed": {
+            "share_arriving_over_the_whole_prior": float("%.3f" % full.mean()),
+            "with_every_input_but_deposit_size_at_its_median": float("%.3f" % size_only.mean()),
+            "with_deposit_size_at_its_median_and_inputs_swept": float("%.3f" % inputs_only.mean()),
+            "so": "THE COMPUTATION CONTRADICTED WHAT I WAS ABOUT TO WRITE, AND THE COMPUTATION "
+                  "WINS. I expected deposit size, which differs between dogs, to carry the spread "
+                  "and therefore to be a STRATUM that had to be named. It does not: holding the "
+                  "inputs at their medians and varying only deposit size leaves almost nobody "
+                  "arriving, while holding deposit size at its median and sweeping the inputs "
+                  "reproduces essentially the whole share. So the arrival figure is ROBUSTNESS of "
+                  "the verdict and not a share of dogs, and the verdict it qualifies is OPEN FOR "
+                  "EVERY DOG -- which is the stronger statement and the one the rules require.",
+            "what_actually_carries_it": "the crossing fraction, swept over two orders of magnitude, "
+                                        "with the dose over two more. Those are properties of a "
+                                        "product nobody has built, not properties of a dog, so they "
+                                        "cannot be a stratum however wide their range.",
+        },
+    }
+
+
+THE_MIGRATION_SPEED_TRANSFER = {
+    "the_disagreement": "the lymph node line DECLINED this transfer, which runs in its favour, "
+                        "because the canine speed does not exist and the inherited figure is a "
+                        "ceiling from six cells in an acutely inflamed mouse brain. This line took "
+                        "it and the histiocyte line took it on its marrow row. Three lines must not "
+                        "hold three positions on one transfer without saying why.",
+    "what_makes_it_admissible_HERE": "on this row the transfer is used to compute arrivals in a "
+                                     "direction that still FAILS: with the flattering value taken at "
+                                     "its ceiling, 93% of the prior still fails on arrival. A "
+                                     "self-flattering input used to reach a FAILURE cannot "
+                                     "manufacture a closure -- it can only make the failure harder "
+                                     "to claim. That is the whole of the argument, and it does not "
+                                     "extend one row further.",
+    "where_it_is_NOT_admissible_and_this_line_uses_it_there": "the ventricular route's requirement q "
+        "is computed with the same speed, and there it supports a ROUTE REMAINING LIVE. So the "
+        "reported q is a LOWER BOUND on the requirement: a slower cell sweeps less, and the "
+        "infiltration needed rises. Every q figure on this line is therefore a floor on a floor, and "
+        "must be read as 'at least this much infiltration', never as 'this much suffices'.",
+    "what_would_withdraw_it": "any closure claim that depends on it. If the ventricular route were "
+                             "ever reported as CLOSING the row, the speed would have to come from a "
+                             "dog, or from a quiet brain rather than an infected one, before that "
+                             "claim could stand. Reporting the route as live with a floor does not "
+                             "need that; reporting it as closed does.",
+}

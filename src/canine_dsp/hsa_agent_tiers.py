@@ -455,6 +455,14 @@ ASSESSED_SINCE: dict[str, str] = {
         "hsa_horizon.oncolytic_virus_bound, bounded from the canine osteosarcoma trial as a "
         "CEILING on the fraction moved to long-term survival (median 0.123, upper 0.377) against "
         "the 0.9 the corner needs: FAILS on evidence, not for want of canine data.",
+    "cytokine agents":
+        "hsa_proofs.p28_cytokine_class, derived 2027-01-01. A cytokine has no kill term; it "
+        "multiplies effectors, so where it cannot be delivered into the compartment it INHERITS the "
+        "arrival bound of P20/P24 and is ZERO at the brain row with a reason. At the lung it has a "
+        "local route with a MEASURED coverage of about 1, and is a PARTNER on a free organ axis "
+        "(airway, not marrow, not brain). Closer nowhere: its depth evidence is a radiographic "
+        "response in another tumour from an abstract, and its own source measures the effector "
+        "activity decaying by day 30.",
     "innate immune activators -- macrophage activation (L-MTP-PE / mifamurtide)":
         "it is the programme's own macrophage activator and carries the corner; its course length "
         "is the single divisor every verdict moves with, swept in hsa_horizon and hsa_reapproach.",
@@ -655,7 +663,8 @@ VERDICT = {
                                 "on UNAFFORDABLE TOXICITY plus wrong shape -- it is a "
                                 "finite-course log-remover, and route 8 needs a permanent floor.",
     "classes_left_unassessed_and_named_as_such":
-        "ONE as of 2027-01-01: cytokine agents. The prose used to read two and the suite "
+        "NONE as of 2027-01-01: the last class, cytokine agents, was derived that day. The "
+        "prose used to read two and the suite "
         "asserted four; both were hard-coded, they disagreed with each other, and three of "
         "the four had since been worked on this branch (see ASSESSED_SINCE). The count is "
         "now computed by unassessed_classes(). It is not excluded; it has "

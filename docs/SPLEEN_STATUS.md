@@ -6510,3 +6510,97 @@ method at r logs a day over T days beats coverage c iff r T > -log10(1 - c). Two
 Break-even daily rates over a 278-day course: 0.0008 at 40% coverage, 0.0019 at 70%, 0.0044 at 94%.
 That is why a rate an order of magnitude below a catheter's still beats the catheter, and it applies
 to anything added later, including whichever arrival-independent route this row ends with.
+
+## The last unassessed class, every reach figure sorted, and both rows in proof form (2027-01-01)
+
+P28. THE CYTOKINE CLASS, DERIVED. Nothing on this line now waits on an absence; unassessed_classes()
+returns the empty list and a test holds it. Sources, BOTH ABSTRACT-ONLY (no PMC record for either, so
+no closure rests on them): inhaled interleukin-2 liposomes in dogs with naturally occurring pulmonary
+metastases, 2 of 4 dogs with metastatic osteosarcoma in complete regression stable beyond 12 and 20
+months, minimal toxicity, lavage effector activity up at day 15 and DECAYED BY DAY 30, canine
+antibodies against the human protein in every dog (PMID 9083164, DOI
+10.1002/(sici)1097-0142(19970401)79:7<1409::aid-cncr19>3.0.co;2-3); and even deposition through the
+lung, 1.12 central to peripheral, 90% still entrapped after nebulisation (PMID 9364403, DOI
+10.1111/j.2042-7158.1997.tb06024.x).
+THE MECHANISM FIXES THE SHAPE OF THE ANSWER. A cytokine has no kill term; it multiplies effectors. So
+wherever it cannot be delivered INTO the compartment, its effect is carried by effectors that must
+arrive, and IT INHERITS P20 and P24's arrival bound rather than needing one of its own.
+- AT THE BRAIN: ZERO, by inheritance, with the reason. Multiplying a population whose expected
+  arrivals are 0.04 per dog does not produce an encounter. A DERIVED zero, not an unassessed row.
+- AT THE LUNG: PARTNER, never a closer. Its depth evidence is a radiographic response in ANOTHER
+  tumour read from an abstract. Its coverage is the one MEASURED fraction on this line and is about 1
+  within the lung, so P27's cap does not bind. Its harm lands on the AIRWAY, which is a FREE AXIS
+  here: not marrow, which the cytotoxics load, and not brain, which the radiation, the port and the
+  infusion inflammation load.
+- ROUTE 2 IS CONTRADICTED BY ITS OWN SOURCE for this agent: the effector activity had decayed by day
+  30 to no better than baseline, while the durable responses sit beside it. The durability cannot be
+  explained by the activity that was measured, so it rests on something unmeasured, and that tension
+  is reported rather than smoothed.
+- WHAT ENDS THE COURSE: immunogenicity. Antibodies against the human protein in every dog bound
+  repeat dosing, but that is a property of giving a dog a HUMAN cytokine and not of the class, so the
+  prior has its mass on the side the evidence does not exclude rather than being read at the bound.
+
+P30. WHICH OBJECT IS EACH FRACTION -- a different sweep from P27, which asked only whether a coverage
+ceiling applies. Access multiplies a RATE; coverage caps a TOTAL. Reach of one half halves the speed
+and still reaches zero given time; coverage of one half caps the total and no dose recovers it.
+- brain reach r, and the nasal transfer factor: RATE. A concentration multiplies a kill rate, and a
+  100 to 200 micrometre deposit has no interior the drug fails to reach. Correctly shaped.
+- the alpha radioligand's dose: RATE AT THE OCCULT SIZE, CAP AT A MACROSCOPIC ONE, AND THE MODEL NOW
+  SAYS WHICH. An alpha particle travels 50 to 100 micrometres, five to ten cell diameters, so from any
+  bound cell the crossfire covers a deposit of that size entirely and the target-negative share is
+  irradiated anyway. Beyond the crossfire radius it is not covered and caps the total. The figure is
+  the same; the object changes with lesion size. Used here for micrometastatic residual, where the
+  first reading holds, and that condition is now written down instead of assumed.
+- the ventricular entry fraction q: RATE, and already stated as a FLOOR, which is the stronger form.
+  It multiplies arrivals, and arrivals enter a THRESHOLD of one encounter after which the agent
+  multiplies, so it cannot cap a total.
+- the inhaled cytokine's deposition: CAP, measured at about 1, not binding.
+- the vaccine's antigen-null share: CAP, and implemented as a separate compartment.
+- the whole-brain field: coverage 1 by construction, which is why it is the row's only closer.
+NOTHING WAS IN THE WRONG SHAPE. One figure is shape-dependent and now carries its condition.
+
+THE ARRIVAL SHARE DECOMPOSED, AND THE COMPUTATION CONTRADICTED WHAT I WAS ABOUT TO WRITE. I expected
+deposit size, which differs between dogs, to carry the spread and therefore to need naming as a
+stratum. It does not: with the inputs at their medians and only deposit size varying, 0.1% arrive;
+with deposit size at its median and the inputs swept, 16.3% do, which is essentially the whole 16.5%.
+So the arrival figure is ROBUSTNESS of the verdict and not a share of dogs, and the verdict it
+qualifies is OPEN FOR EVERY DOG. What carries it is the crossing fraction over two orders of magnitude
+and the dose over two more, which are properties of a product nobody has built, not properties of a
+dog, and so cannot be a stratum however wide their range.
+
+THE MIGRATION-SPEED TRANSFER, AND WHY THREE LINES HOLD DIFFERENT POSITIONS ON IT. The lymph node line
+DECLINED it, although it runs in their favour, because no canine speed exists and the inherited figure
+is a ceiling from six cells in an acutely inflamed mouse brain. This line took it.
+WHAT MAKES IT ADMISSIBLE HERE: on the arrival question the transfer is used in a direction that still
+FAILS. With the flattering value at its ceiling, 83.5% of the prior still fails to arrive. A
+self-flattering input used to reach a FAILURE cannot manufacture a closure; it can only make the
+failure harder to claim. That argument does not extend one row further.
+WHERE IT IS NOT ADMISSIBLE AND THIS LINE USES IT THERE: the ventricular route's requirement q is
+computed with the same speed and there it supports a route REMAINING LIVE. So every q figure on this
+line is a LOWER BOUND on the requirement -- a slower cell sweeps less and the infiltration needed
+rises -- and must be read as "at least this much infiltration", never as "this much suffices".
+WHAT WOULD WITHDRAW IT: any closure claim that depends on it. Reporting the route as live with a floor
+does not need a canine speed; reporting it as CLOSED would.
+
+P29. BOTH ROWS IN PROOF FORM, WITH CLOSER COUNTS.
+BODY SITES. Closed iff g >= g*(A, N_left), g* = 0.0349 per day at 72 weeks. Route 1. Fast CLOSED, band
+NOT RESOLVED (0.838 cleared at the recorded course), slow OPEN in hand and CLOSED from 91 weeks of
+activator inside the harm cap across 71% of the window prior. CLOSERS IN HAND: ONE, the macrophage
+activator, the only agent whose kill reaches the clearing threshold. Every other agent and what it
+fails for: the anthracycline block contributes ZERO to closure and is not inert (it makes the
+partners' target 0.7 to 2.5 logs smaller); the tablet brake is ARREST, not kill; the vaccine reaches
+only the clone that displays the target; lomustine and temozolomide have no kill figure on this branch
+and are used as a ceiling; the cytokine class is a partner at the lung and a closer nowhere.
+BRAIN DEPOSIT. Closed iff log10 N0 <= L - (1 - kappa) g T / ln10, and L itself is capped at 240 beta /
+ln10 = 3.747 logs for EVERY fractionation against the 6 the occult range needs. Closes up to 484 / 357
+/ 173 cells. CLOSERS IN HAND: ONE, whole-brain radiation, and P27 says why it is the only one: it is
+the only modality covering the whole target. FORWARD CLOSERS: ONE, the ventricular cell product, the
+only candidate the coverage cap cannot reach because it needs one encounter and has no depth term to
+cap. Every other agent and what it fails for: radiosensitisers on the RATIO (P15, P16, P17); growth-
+scaled immunity on P4 and P14; a systemic cell product on P20 with P24; a vessel-wall handle on P23; a
+cytokine on P28; intrathecal, barrier opening and depot on geometry and no target.
+THE QUANTITY BEING ASKED FOR: two rows, ONE closer each in hand, one forward candidate on the brain
+row. A row with a single closer is one correction from opening -- and on both rows the single closer
+is the agent with the MOST evidence behind it, not the least: the activator has a randomised trial in
+this tumour, the radiation has this tumour's own clonogenic curve. The fragility is structural, not
+evidential.

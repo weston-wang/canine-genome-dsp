@@ -399,6 +399,54 @@ def test_no_guard_in_this_file_defends_a_gap_by_its_size():
     # assessing a class must not break a test: the list is computed, and what moved names its module
     since = at.assessed_since_the_ledger()
     assert since and not set(since) & {c.modality_class for c in at.unassessed_classes()}
+    # and nothing on this line is now unassessed, which a count-based guard could not have expressed
+    assert at.unassessed_classes() == []
     # and the stored prose must not carry its own count
     v = at.VERDICT["classes_left_unassessed_and_named_as_such"]
     assert "computed by unassessed_classes()" in v
+
+
+def test_every_reach_fraction_says_which_object_it_is(line):
+    from canine_dsp import hsa_proofs as P
+    p30 = P.p30_which_object_is_each_fraction(20_000)
+    for name, what in p30["by_figure"].items():
+        assert what.startswith(("RATE", "CAP", "coverage 1")), name
+    # the one shape-dependent figure must carry its condition, not just its value
+    assert "CHANGES WITH LESION SIZE" in p30["by_figure"][
+        "the alpha radioligand's dose (3 to 12 Gy, swept)"]
+    # the arrival share is robustness, and the test asserts WHY: inputs carry it, not the dog
+    d = p30["the_arrival_share_decomposed"]
+    assert d["with_deposit_size_at_its_median_and_inputs_swept"] > \
+        10 * d["with_every_input_but_deposit_size_at_its_median"]
+    # and the self-flattering transfer is admissible only where it supports a failure
+    t = P.THE_MIGRATION_SPEED_TRANSFER
+    assert "still FAILS" in t["what_makes_it_admissible_HERE"]
+    assert "LOWER BOUND" in t["where_it_is_NOT_admissible_and_this_line_uses_it_there"]
+    assert "closure claim that depends on it" in t["what_would_withdraw_it"]
+
+
+def test_the_cytokine_class_is_derived_and_nothing_waits_on_an_absence(line):
+    from canine_dsp import hsa_proofs as P
+    from canine_dsp import hsa_agent_tiers as at
+    p28 = P.p28_cytokine_class()
+    assert at.unassessed_classes() == []
+    assert p28["at_the_brain_row"]["verdict"].startswith("ZERO")
+    assert "inherit" in p28["the_mechanism_fixes_the_shape_of_the_answer"].lower()
+    # a partner on a free organ, and the organ is named
+    assert "AIRWAY" in p28["harm_and_which_organ"]
+    # its own source contradicts route 2 for it, and that is reported rather than smoothed
+    assert "CONTRADICTED BY ITS OWN" in p28["at_the_lung_row"]["the_ceiling_ON_ITS_OWN_EVIDENCE"]
+    # and both sources are abstract-only, so no closure may rest on them
+    assert all("abstract only" in v for v in list(P.CYTOKINE_SOURCES.values())[:2])
+    assert "closer" in p28["verdict"].lower() and "NOWHERE" in p28["verdict"]
+
+
+def test_each_row_reports_how_many_closers_it_has(line):
+    from canine_dsp import hsa_proofs as P
+    r = P.p29_rows_with_their_closer_counts()
+    for row in ("body_sites", "brain_deposit"):
+        assert r[row]["closers_in_hand"] == 1
+        assert r[row]["which"]
+        assert len(r[row]["what_every_other_agent_fails_for"]) >= 5
+    # the brain row's forward list must never be empty
+    assert r["brain_deposit"]["forward_closers"] >= 1
