@@ -6579,3 +6579,29 @@ A test now reads all four and fails if they disagree. And a SECOND window from a
 `log_kill.NEUROPATHY_WINDOW_DAYS` is 84 days, four cycles before an epothilone's neuropathy binds, and
 no epothilone is in this programme. It decides nothing today, so it is recorded rather than removed and
 goes live if a future programme adds that class.
+
+## 2027-01-01: why each course stopped, on the four-way test
+
+A fourth category was added: the stopping point may have nothing to do with the drug. Each source was
+re-read for its own account of why dosing ended rather than for its length.
+  radiation, the operation  HARM, and both are DOSE limits paid in days, not lengths that can be
+                            traded for more killing. The only real limits in the programme.
+  the tablets, 820 days     NOTHING TO DO WITH THE DRUG. The 8 patients were still taking 1.5 g a day
+                            at an average of 27 months when the paper was written; the one death was
+                            bleeding oesophageal varices, which is their liver disease (PMID 6383765).
+                            The 448-patient series gave fixed 3-6 month cycles BY PROTOCOL and
+                            repeated them with no increase in toxicity (PMID 10476732).
+  the depletion, 623 days   NOTHING TO DO WITH THE DRUG. Dosing ran until the tumour progressed, the
+                            patient withdrew or was lost to follow-up; 9 of 15 died of disease, none
+                            of an adverse event; longest exposures 14.9 and 20.5 months with no
+                            meaningful cardiac change (PMID 34841717, full text). The phase 2 stopped
+                            EARLY FOR LACK OF EFFECT (PMID 34415578).
+  lomustine, 278 days       NOTHING TO DO WITH THE DRUG: the dog died of its disease at 359 days.
+  the 84-day window         NOTHING TO DO WITH THE DRUG: four cycles is a protocol's length.
+ONE REAL DRUG-OWN CEILING found in the same read, and it is not a toxicity: the depletion is a
+bacterial enzyme and antibodies appeared from week 4 in 10 of 15 patients, with arginine still
+depleted at every time point measured. Recorded as that agent's own limit.
+CONSEQUENCE: not one window in this programme is ended by a documented harm of the drug that sets it,
+so the length is a prior with its mass ABOVE the longest reported exposure (`LENGTH_PRIOR_DAYS`,
+278-820 for the tablets and 278-623 for the depletion) rather than a number read at the bound. The
+table is read across that prior and no verdict is restated at the longer end.

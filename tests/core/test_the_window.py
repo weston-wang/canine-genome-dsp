@@ -13,7 +13,7 @@ def test_the_divisor_belonged_to_an_agent_the_programme_does_not_give():
 
 def test_each_length_says_whether_harm_follow_up_or_nobody_trying_binds_it():
     for name, row in w.BY_MODALITY.items():
-        assert row["binds"].replace(",", " ").replace(".", " ").split()[0] in {"HARM", "FOLLOW-UP", "NOBODY"}, name
+        assert row["binds"].replace(",", " ").replace(".", " ").split()[0] in {"HARM", "FOLLOW-UP", "NOBODY", "NOTHING"}, name
 
 
 def test_the_requirement_falls_exactly_as_one_over_the_window():
@@ -35,3 +35,16 @@ def test_the_four_definitions_of_the_divisor_agree_and_the_second_departed_windo
     assert set(d["values"]) == set(w.WHERE_IT_IS_WRITTEN)
     name, days, why = d["a_second_departed_window"]
     assert days == 84.0 and "not given here" in why
+
+
+def test_every_window_is_classified_four_ways_and_only_dose_limits_are_the_drugs_own():
+    s = w.what_binds_each_length()
+    assert set(s["by_what_binds_it"]) <= {"HARM", "FOLLOW-UP", "NOBODY TRIED", "NOTHING TO DO WITH THE DRUG"}
+    # the two agents that run long are both ended by something other than the drug
+    for name in w.LENGTH_PRIOR_DAYS:
+        assert w.BY_MODALITY[name]["kind"] == "NOTHING TO DO WITH THE DRUG"
+        lo, hi, why = w.LENGTH_PRIOR_DAYS[name]
+        assert lo < hi and why
+    # the only limited parts are the ones paid as dose
+    assert s["by_what_binds_it"]["HARM"] == ["radiation, three fields", "the operation"]
+    assert "protocol" in w.A_SECOND_DEPARTED_WINDOW_KIND

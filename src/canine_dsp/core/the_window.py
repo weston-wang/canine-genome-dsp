@@ -19,6 +19,29 @@ WHAT BINDS EACH LENGTH, which is three different things and only the first is a 
                rule such a figure gets a prior with its mass on the side the evidence does not
                exclude, rather than being read at the bound.
   NOBODY TRIED  the longest anyone happened to dose. Not a limit at all.
+  NOTHING TO DO WITH THE DRUG (the user's addition, 1 January 2027): a protocol's fixed length, a
+               study closing, funding ending, an owner stopping, the disease advancing, or the dog
+               dying of something else. These bound the evidence and say nothing about the drug.
+
+RE-READ IN FULL AFTER THAT RULING. Each window below now names which of the four ended the course,
+taken from the paper's own account of why dosing stopped rather than from its length:
+  the tablets       the 8-patient series reports dosing CONTINUING at an average of 27 months, with
+                    the one death from bleeding oesophageal varices, which is the disease's portal
+                    hypertension and not the drug (PMID 6383765). So 820 days is a REPORT WRITTEN UP,
+                    not a limit. The 448-patient series gave fixed 3-to-6-month cycles by PROTOCOL
+                    and repeated them without more toxicity (PMID 10476732): a protocol length.
+  the depletion     the phase 1 record says patients continued "until experiencing tumor progression
+                    or prohibitive toxic effects or withdrawing"; nine died of their disease, none of
+                    an adverse event, six were lost to follow-up, and the two longest exposures ran
+                    14.9 and 20.5 months, about 623 days, with no meaningful cardiac change (PMID
+                    34841717, read in full). The phase 2 stopped EARLY FOR LACK OF EFFECT (PMID
+                    34415578). Both are progression or a trial ending, not the drug.
+  lomustine         the dog died at 359 days of its disease, so even that 278 is a death from the
+                    tumour and not a dose limit.
+ONE REAL DRUG LIMIT DID TURN UP IN THE SAME READ, and it is the only one: the depletion is a
+bacterial enzyme and antibodies against it appeared from week 4 in 10 of 15 patients. Arginine stayed
+depleted at every time point measured, so the antibodies did not undo the effect in that series, but
+this is a mechanism-based ceiling on a long course and it is recorded as the depletion's own.
 """
 
 from __future__ import annotations
@@ -29,36 +52,48 @@ from . import log_kill as lk
 #: and in Japanese, Chinese and Korean on the web; no longer course is documented in this disease.
 BY_MODALITY = {
     "radiation, three fields": {
+        "kind": "HARM",
         "days": 14.0,
         "binds": "HARM, and it is a dose limit rather than a time limit: the course is delivered in "
                  "ten sessions over two weeks and cannot be lengthened to remove more cells",
         "source": "the fractionation this programme gives",
     },
     "the operation": {
+        "kind": "HARM",
         "days": 1.0,
         "binds": "HARM, paid once on the day",
         "source": "craniotomy mortality, 21 of 160 by day 30 (PMID 30668253)",
     },
     "mebendazole, daily tablets": {
+        "kind": "NOTHING TO DO WITH THE DRUG",
         "days": 820.0,
-        "binds": "FOLLOW-UP. Eight people with inoperable echinococcosis took 1.5 g a day for an "
-                 "average of 27 months with no serious side effect but one reversible fall in white "
-                 "cells (PMID 6383765); 448 patients took repeated 3-to-6-month cycles and the later "
-                 "cycles were no more toxic than the first (PMID 10476732). Neither study stopped "
-                 "for harm, so 820 days is where the reports end",
+        "binds": "NOTHING TO DO WITH THE DRUG. Eight people took 1.5 g a day for an average of 27 "
+                 "months and were still taking it when the paper was written, with no serious side "
+                 "effect but one reversible fall in white cells; the one death was bleeding "
+                 "oesophageal varices, which is their liver disease (PMID 6383765). The 448-patient "
+                 "series gave fixed 3-to-6-month cycles BY PROTOCOL and repeated them with no "
+                 "increase in toxicity (PMID 10476732). So 820 days is a report being written up",
         "source": "a CLASS AND INDICATION TRANSFER, labelled: same drug, different disease, people "
                   "rather than dogs. The canine liver budget still applies and is charged elsewhere",
     },
     "low-dose lomustine": {
+        "kind": "NOTHING TO DO WITH THE DRUG",
         "days": 278.0,
-        "binds": "NOBODY TRIED LONGER, in one dog, in one case report, and the dog died at 359 days",
+        "binds": "NOTHING TO DO WITH THE DRUG: the dog died of its disease at 359 days, so even this "
+                 "number is a death from the tumour rather than a dose limit",
         "source": "PMID 39761568. NOT IN THIS PROGRAMME, which is the whole point",
     },
     "the substrate depletion, weekly": {
+        "kind": "NOTHING TO DO WITH THE DRUG",
         "days": 365.0,
-        "binds": "FOLLOW-UP. Given weekly in people alongside chemotherapy with depletion maintained "
-                 "throughout and no treatment-related death in 15, and in 140 more in a second trial "
-                 "that stopped for lack of effect, not for harm (PMIDs 34841717, 34415578)",
+        "days_longest_single_exposure": 623.0,
+        "binds": "NOTHING TO DO WITH THE DRUG. Dosing ran until the tumour progressed, the patient "
+                 "withdrew or was lost to follow-up; nine of fifteen died of their disease and none "
+                 "of an adverse event, and the two longest exposures were 14.9 and 20.5 months with "
+                 "no meaningful cardiac change (PMID 34841717, read in full). The phase 2 stopped "
+                 "EARLY FOR LACK OF EFFECT (PMID 34415578). Its OWN limit is different and is "
+                 "recorded separately: antibodies against the enzyme from week 4 in 10 of 15, with "
+                 "arginine still depleted at every time point",
         "source": "a class transfer, labelled; no canine exposure",
     },
 }
@@ -70,9 +105,9 @@ WINDOWS_READ_AT = (139.0, 278.0, 556.0, 820.0)
 
 def what_binds_each_length() -> dict:
     """Split the one divisor into the modalities that do not share a limit."""
-    kinds = {}
+    kinds: dict[str, list[str]] = {}
     for name, row in BY_MODALITY.items():
-        kinds.setdefault(row["binds"].split(".")[0].split(",")[0], []).append(name)
+        kinds.setdefault(row["kind"], []).append(name)
     longest_in_the_programme = max(v["days"] for k, v in BY_MODALITY.items()
                                    if "NOT IN THIS PROGRAMME" not in v["source"])
     return {
@@ -129,6 +164,20 @@ WHERE_IT_IS_WRITTEN = (
 #: programme either. It is reported beside the others in log_kill's own tables and decides nothing,
 #: so it is recorded rather than removed; a future programme that adds that class makes it live.
 A_SECOND_DEPARTED_WINDOW = ("log_kill.NEUROPATHY_WINDOW_DAYS", 84.0, "an epothilone, not given here")
+#: And its kind, under the same four-way test: four cycles is a PROTOCOL's length, so even for the
+#: agent it belongs to it is not a harm limit. It decides nothing here either way.
+A_SECOND_DEPARTED_WINDOW_KIND = "NOTHING TO DO WITH THE DRUG: four cycles is a protocol's length"
+
+#: WHAT FOLLOWS FROM THE CLASSIFICATION. Not one window in this programme is ended by a documented
+#: harm of the drug that sets it. Radiation and the operation are limited, and both are limits on
+#: DOSE paid in days rather than lengths that can be traded for more killing. For the two agents that
+#: run long, the evidence does not exclude a longer course, so the length is a prior with its mass
+#: ABOVE the longest reported exposure rather than a number read at it. The prior is stated and the
+#: table is read across it; no verdict here is restated at the longer end.
+LENGTH_PRIOR_DAYS = {"mebendazole, daily tablets": (278.0, 820.0, "unbounded above by any reported harm"),
+                     "the substrate depletion, weekly": (278.0, 623.0, "its own ceiling is immunogenicity, "
+                                                         "not a toxicity: antibodies from week 4 in 10 of 15, "
+                                                         "with arginine still depleted throughout")}
 
 
 def the_divisor_has_four_definitions() -> dict:
