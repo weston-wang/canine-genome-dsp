@@ -3549,3 +3549,68 @@ Forward track, tier NEAR-FUTURE, with its reason carried: the derivation puts it
 evidence pushes it to the unfavourable side, it fails the mortality gate at the 95th percentile, and the one thing that
 would move it is the modern post-transplant cyclophosphamide schedule in the dog. **Nothing here moves the in-hand
 count.**
+
+## M.101 - TWO CORRECTIONS OF MY OWN, both against my last two sections. The brain rows do NOT bind on harm, and the haploidentical mortality was multiplied wrongly
+
+### (a) M.99's brain headline is WITHDRAWN. The brain rows bind on DEPTH, not on harm.
+
+M.99 reported both brain rows as "over budget" and concluded "the brain is now the binding site on both lineages, and it
+binds on **harm, not on potency** ... that is a delivery problem". **That is wrong, and the check that shows it is three
+lines.**
+
+**At the reported doses no axis is over 1.0 at the central estimate.** The refusal came entirely from `budget_ok`'s
+deliberately over-charging M.45 reading (element-wise max of the posterior 90th percentile and the stored rule-of-three
+bound), and the breach there is **MARROW 1.003 on the B row and CNS_LOCAL 1.000 on the T row** -- 0.3% and 0.0% over.
+
+**A 1% dose reduction puts both rows inside the budget at no cost to the requirement:**
+
+| row | doses | worst axis | clears at | share of prior | day |
+|---|---|---|---|---|---|
+| B brain | reported | MARROW 1.003, refused | 0.30/day | 0.009 | 75 |
+| B brain | **x0.99** | **MARROW 0.993, inside** | 0.31/day | 0.004 | 59 |
+| T brain | reported | CNS_LOCAL 1.000, refused | 0.23/day | 0.213 | 207 |
+| T brain | **x0.99** | **CNS_LOCAL 0.990, inside** | **0.23/day, unchanged** | **0.213, unchanged** | 228 |
+
+So the toxicity budget is **not** what holds these rows open. What holds them open is the **requirement**: the B brain row
+needs 0.31/day, which 0.4% of the transfer prior supports, and the T brain row needs 0.23/day at 21.3%. That is a depth
+problem.
+
+**Both brain rows are therefore REACHABLE AND NOT DEEP ENOUGH, and that is computed rather than asserted**: offered the
+whole CNS catalogue at full dose (30 agents for B, 29 for T), **every lineage clears -- 23 of 23 and 22 of 22, all inside
+their windows.** The agents reach the compartment. No affordable combination of them kills deep enough at a rate the
+evidence supports.
+
+**What this does to the next search.** Delivery was the right lever on the histiocyte line because the budget failed
+there; here it does not, so **buying organ-budget headroom buys nothing on these rows**. Delivery still matters, but for
+a different reason and it must be argued that way: a route that raises the local concentration raises the effective kill,
+which is the quantity that binds. A ventricular port versus repeated punctures is then an argument about anaesthetic
+episodes and about sustaining a concentration, not about relieving a budget -- and on this row the anaesthetic arithmetic
+cannot be the deciding one, because nothing is over.
+
+### (b) The haploidentical mortality was multiplied wrongly, and the verdict changes.
+
+M.100 said "1.90 times a point estimate of zero is still zero, so the point estimate does not move", then reported the
+row failing at its 95th percentile. **That is the flat-zero error this line already fixed once tonight.** The matched
+graft's mortality is not zero; it is a zero numerator on ten dogs, which M.95 had correctly replaced with Beta(0.5, 10.5).
+**Multiply the distribution, not the point.**
+
+Done properly, sampling the graft risk and the hazard ratio jointly (200,000 draws):
+
+| | graft-only median | graft-only p95 | whole-course median | p90 | p95 | p99 | **share below 0.2090** |
+|---|---|---|---|---|---|---|---|
+| matched graft | 0.0219 | 0.1718 | 0.0318 | 0.1328 | 0.1802 | 0.2846 | **0.9673** |
+| **haploidentical** | 0.0416 | 0.3323 | **0.0512** | 0.2454 | 0.3390 | 0.5501 | **0.8688** |
+
+**So the haploidentical row kills fewer dogs than the reported programme in 86.9% of the prior, with a median of 0.0512
+against 0.2090.** It is not "fails the mortality gate"; it **passes across most of the prior and fails above roughly the
+88th percentile.** Both of the answers M.100 gave -- "the point estimate does not move" and "not survivable at its 95th
+percentile" -- are superseded by this one. The comparison the verdict needs is the share, not either tail.
+
+### (c) And the species-transfer factor is named for what it is.
+
+`SPECIES_INFLATION = (1.0, 2.0)` log-uniform is **a stated convention, not a measurement**, and M.100 showed it carries
+87.4% of the log spread -- so it is **the dominant unknown on this stratum** and is recorded as such. What would narrow
+it from canine data rather than from preference: a canine mismatched graft given the modern days +3/+4 post-transplant
+cyclophosphamide schedule, reporting acute GvHD incidence against a matched canine arm. That is the measurement the
+factor stands in for, and nothing in the 1986 series supplies it, because that series gave cyclophosphamide as continuing
+prophylaxis rather than as the burst.
