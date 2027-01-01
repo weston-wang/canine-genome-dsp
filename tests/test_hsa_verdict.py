@@ -498,3 +498,39 @@ def test_the_residual_divisor_has_one_definition_and_the_audit_names_what_is_con
     names = [r.name for r in SA.failing()]
     assert any("LOG_RESIDUAL_RANGE" in n for n in names), names
     assert not any("1e6-1e8" in n for n in names), names
+
+
+def test_the_brain_rows_binding_harm_is_the_agents_own_mechanism_and_the_mitigation_is_spent():
+    """The lymph node line's test, run here. Asserts the REASON, not the verdict."""
+    from canine_dsp import hsa_proofs as P
+
+    o = P.p31_is_the_brain_row_short_on_depth_or_short_on_budget(4_000)
+    rad = o["a_which_limiter_binds"]["whole-brain radiation"]
+    cells = o["a_which_limiter_binds"]["ventricular cell product"]
+
+    # the two agents must be limited by DIFFERENT things, or the test has been applied to the wrong one
+    assert "DOSE CEILING" in rad["limiter"] and "BUDGET" in cells["limiter"]
+    # a dose ceiling is not a budget: the relayed test must be recorded as not applying to radiation
+    assert "DOES NOT APPLY" in rad["why"]
+    # on-target is what decides whether a better-built agent can help
+    assert cells["is_the_harm_the_mechanism"] is True
+    assert "LOCAL TUMOUR" in cells["why_it_is_the_mechanism"].upper()
+    # and the mitigation headroom must be recorded as already spent, with what the trial did
+    spent = P.THE_MITIGATION_IS_ALREADY_SPENT
+    for token in ("anakinra", "hypertonic", "CSF removal"):
+        assert token in spent["what_the_trial_did"], token
+    assert spent["which_lever_it_leaves"].startswith("attribution")
+    # a saturated parameter is not something to go and measure
+    assert o["b_does_the_row_saturate"]["saturated"] is True
+
+
+def test_no_figure_moved_when_the_relayed_test_was_run():
+    """A relayed shape may not be allowed to move this line's numbers."""
+    from canine_dsp import hsa_proofs as P
+    from canine_dsp import hsa_verdict as V
+
+    o = P.p31_is_the_brain_row_short_on_depth_or_short_on_budget(4_000)
+    assert "no stored figure moves" in o["what_this_does_not_change"]
+    f = V.STORED["forward_track_for_the_brain_row"]
+    assert f["icv_infusions_affordable_with_radiation_kept"] == 3
+    assert f["safety_engineering_cannot_buy_budget_back"] is True

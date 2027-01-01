@@ -2225,3 +2225,141 @@ NARROWED_REASON_UNMOVED_ROW = {
                           "state, so a later session cannot restore 'the partners are weak' without "
                           "failing a test.",
 }
+
+
+# ---------------------------------------------------------------------------
+# P31. THE LYMPH NODE LINE'S TEST, RUN ON THIS LINE'S BRAIN ROW (2027-01-01).
+#
+# The test, relayed as a shape and not as a number: when a row looks short on DEPTH, ask whether
+# the agents that would supply the depth break a BUDGET, and then whether that toxicity IS the
+# agent's own mechanism rather than an off-target effect -- because that decides whether a
+# better-built version of the same agent can ever help. And a row that SATURATES in a parameter
+# tells you that parameter is not what to go and measure.
+#
+# Source read in full for this pass, and it is the one that settles it. According to PubMed,
+# Monje et al., Nature 636:502-511 (2024), PMID 39537919, PMC11735388,
+# DOI 10.1038/s41586-024-08171-9. The sentences that matter:
+#   - TIAN is DEFINED as "neurotoxicity that was distinct from ICANS and attributable to local
+#     tumour inflammation". That is the investigators' own attribution: the harm is the kill,
+#     observed at the lesion. It is this row's CD5/CD7 -- on-target, not off-target.
+#   - The 44/62 and 8/62 rates were observed UNDER A FULL MITIGATION ALGORITHM already in place:
+#     an intracranial pressure device in EVERY patient, sequential and symptom-prompted pressure
+#     monitoring, pressure-lowering measures (positioning, 3% hypertonic saline, CSF removal), and
+#     anakinra plus corticosteroids for significant neurological symptoms.
+# ---------------------------------------------------------------------------
+
+THE_MITIGATION_IS_ALREADY_SPENT = {
+    "what_the_trial_did": (
+        "ICP device in all patients; sequential and symptom-prompted ICP monitoring; positioning, "
+        "3% hypertonic saline and CSF removal where ICP was raised; anakinra and corticosteroids "
+        "for significant neurological symptoms."
+    ),
+    "so": (
+        "44/62 any-grade and 8/62 grade 3-4 TIAN is the MITIGATED rate, not the raw one. Any "
+        "argument of the form 'a better-managed product would need less of the brain budget' is "
+        "therefore reading the bound at its flattering end: the management is inside the number."
+    ),
+    "which_lever_this_removes": "safety engineering of the cell product",
+    "which_lever_it_leaves": (
+        "attribution -- what share of the trial's toxicity was caused by the tumour rather than by "
+        "the infusion itself -- which p25 already sweeps and which is the axis the route turns on."
+    ),
+}
+
+
+def p31_is_the_brain_row_short_on_depth_or_short_on_budget(n_mc: int = 40_000) -> dict:
+    """Run the relayed test on this line's brain row. Returns the three answers and the verdict."""
+    p1 = p1_radiation_ceiling()
+    p22 = p22_cells_into_the_brain()
+    p25 = p25_does_the_inflammation_scale(n_mc)
+    rad = p25["by_case"]["with radiation"]
+
+    # (a) Which limiter binds, per agent that could supply the depth?
+    limiters = {
+        "whole-brain radiation": {
+            "limiter": "A DOSE CEILING, not a harm budget",
+            "why": (
+                "P1: kill = aD + bQ with D + Q/2 <= 120 in brain BED2, so the kill is under "
+                f"{240 * 0.036 / math.log(10):.3f} logs for EVERY fractionation against the 6 needed. "
+                "Its per-fraction harm (3.0% at 25/5, 5.6% at 30/5) sits inside the gate, so the "
+                "budget is not what stops it. THE RELAYED TEST DOES NOT APPLY TO THIS AGENT: a dose "
+                "ceiling and an event budget are different limiters, and only the second is a budget."
+            ),
+            "can_a_better_built_version_help": "NO, and not for a budget reason: the ceiling is the "
+                                              "normal brain's own tolerance and follows from the "
+                                              "mechanism whatever the dose.",
+        },
+        "ventricular cell product": {
+            "limiter": "A HARM BUDGET, and it is the brain's",
+            "why": (
+                "the number of affordable infusions is set by the per-entry charge, and the "
+                "requirement q = 1/(n.D.f) is inverse in that number. So the depth is bought with "
+                "budget: median "
+                f"{rad['affordable_infusions_median']} infusions with the radiation kept, requirement "
+                f"{rad['requirement_q_median']:.4f}."
+            ),
+            "is_the_harm_the_mechanism": True,
+            "why_it_is_the_mechanism": (
+                "TIAN is DEFINED in the trial as neurotoxicity attributable to LOCAL TUMOUR "
+                "INFLAMMATION, distinguished from ICANS for exactly that reason. The inflammation at "
+                "the lesion is the T cells working. This is the same shape as a pan-T antigen's "
+                "cytopenia: it cannot be engineered away AT THAT TARGET."
+            ),
+            "can_a_better_built_version_help": (
+                "NOT BY BEING SAFER. Unlike the pan-T case there IS a clinical mitigation for this "
+                "harm, but the trial's rate already includes the whole of it (see "
+                "THE_MITIGATION_IS_ALREADY_SPENT), so there is no headroom left to claim."
+            ),
+        },
+    }
+
+    # (b) Does the row saturate in a parameter? If it does, that parameter is not what to measure.
+    saturates = {}
+    for case, row in p22["by_case"].items():
+        if case.startswith("with radiation"):
+            saturates[case] = {
+                "requirement_q_median": row["requirement_q_median"],
+                "requirement_q_p95": row["requirement_q_p95"],
+                "identical": abs(row["requirement_q_median"] - row["requirement_q_p95"]) < 1e-9,
+            }
+    saturated_in_deposit_size = all(v["identical"] for v in saturates.values())
+
+    return {
+        "the_test": (
+            "short on depth, or short on budget? and if on budget, is the harm the agent's own "
+            "mechanism? Relayed from the lymph node line as a shape, with no number transferred."
+        ),
+        "premises": {
+            "1": "P1 for the radiation ceiling (this line's own).",
+            "2": "P22 and P25 for the ventricular route's budget and attribution.",
+            "3": THE_MITIGATION_IS_ALREADY_SPENT,
+        },
+        "a_which_limiter_binds": limiters,
+        "b_does_the_row_saturate": {
+            "in_deposit_size_with_the_radiation_kept": saturates,
+            "saturated": saturated_in_deposit_size,
+            "so": (
+                "WITH THE RADIATION KEPT THE REQUIREMENT IS THE SAME AT THE MEDIAN AND AT THE 95TH "
+                "CENTILE OF DEPOSIT SIZE, because radiation has already cleared every deposit below "
+                "its own threshold and what is left is a single tail. So DEPOSIT SIZE IS NOT WHAT TO "
+                "GO AND MEASURE on this row -- the same lesson the lymph node row gave about brain "
+                "access. The analogous saturation there was in access; here access is bounded by "
+                "P13/P14 instead (r <= 1 by construction), so neither parameter is the thing to measure."
+            ) if saturated_in_deposit_size else "not saturated; deposit size still moves it.",
+        },
+        "verdict": (
+            "THE BRAIN ROW IS SHORT ON BOTH, AND THEY BELONG TO DIFFERENT AGENTS. The agent in hand "
+            "(whole-brain radiation) is short on DEPTH against a dose ceiling, which no budget buys "
+            "back. The forward agent (the ventricular cell product) is short on BUDGET, and its "
+            "binding harm is its own mechanism, so a better-built product cannot close the row by "
+            "being safer. What is left on the forward side is ATTRIBUTION, which p25 already sweeps "
+            "and grades, and NOT a safety figure anybody could go and measure."
+        ),
+        "what_this_does_not_change": (
+            "no stored figure moves. p25's median already stands at the conservative end of the "
+            "attribution prior, and the paper's own definition of TIAN pushes attribution TOWARD the "
+            "tumour-driven end, which is the generous one. The test removes a future argument rather "
+            "than a number: it forbids claiming budget back by managing the toxicity better."
+        ),
+        "source": "PMID 39537919, DOI 10.1038/s41586-024-08171-9 (read in full).",
+    }

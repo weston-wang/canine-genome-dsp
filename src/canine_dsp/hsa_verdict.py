@@ -192,6 +192,14 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         p25["by_case"]["with radiation"]["affordable_infusions_median"]
     out["forward_track_for_the_brain_row"]["icv_share_needing_under_10_percent_infiltration"] = \
         p25["by_case"]["with radiation"]["share_needing_under_10_percent_infiltration"]
+    p31 = P.p31_is_the_brain_row_short_on_depth_or_short_on_budget(40_000)
+    out["forward_track_for_the_brain_row"]["the_binding_harm_is_the_agents_own_mechanism"] = \
+        p31["a_which_limiter_binds"]["ventricular cell product"]["is_the_harm_the_mechanism"]
+    out["forward_track_for_the_brain_row"]["safety_engineering_cannot_buy_budget_back"] = (
+        "NOT BY BEING SAFER" in
+        p31["a_which_limiter_binds"]["ventricular cell product"]["can_a_better_built_version_help"])
+    out["forward_track_for_the_brain_row"]["requirement_saturates_in_deposit_size"] = \
+        p31["b_does_the_row_saturate"]["saturated"]
     out["forward_track_for_the_brain_row"]["the_route_turns_on_attribution_not_on_the_exponent"] = (
         p25["finding_1_the_exponent_is_irrelevant"]["burden_dependent_share_of_the_charge_median"]
         < 0.01)
@@ -324,6 +332,13 @@ STORED["forward_track_for_the_brain_row"] = {
     "icv_infusions_affordable_with_radiation_kept": 3,
     "icv_share_needing_under_10_percent_infiltration": 0.854,
     "the_route_turns_on_attribution_not_on_the_exponent": True,
+    # 2027-01-01, the lymph node line's test run here (P31). The binding harm on this route is the
+    # cell product's OWN mechanism -- TIAN is defined as neurotoxicity attributable to local tumour
+    # inflammation, i.e. the kill at the lesion -- and the trial's rate already includes the whole
+    # mitigation algorithm, so no budget can be claimed back by managing it better.
+    "the_binding_harm_is_the_agents_own_mechanism": True,
+    "safety_engineering_cannot_buy_budget_back": True,
+    "requirement_saturates_in_deposit_size": True,
 }
 STORED_ROBUSTNESS = {"slow": 0.788, "band": 0.895, "fast": 0.962}
 

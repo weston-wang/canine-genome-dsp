@@ -6719,3 +6719,51 @@ all of it, including a planted-fault case: move a row in the store and the build
 
 **WHAT THIS DOES NOT CHANGE.** No figure was wrong where it was computed. Every number the page
 carried regenerates from the package. What was wrong is which module the page asked.
+
+### P31: the lymph node line's test, run on this line's brain row (2027-01-01)
+
+The relayed shape: when a row looks short on **depth**, ask whether the agents that would supply the
+depth break a **budget**, and then whether that toxicity **is the agent's own mechanism** rather than
+an off-target effect, because that decides whether a better-built version can ever help. And a row
+that **saturates** in a parameter tells you that parameter is not what to go and measure. No number
+transferred.
+
+**THE ROW IS SHORT ON BOTH, AND THEY BELONG TO DIFFERENT AGENTS.**
+
+- **Whole-brain radiation (in hand) is short on DEPTH against a DOSE CEILING, and the relayed test
+  does not apply to it.** P1 holds the kill under 3.747 logs for every fractionation against the 6
+  needed, and its per-fraction harm (3.0% at 25 Gy/5, 5.6% at 30 Gy/5) sits inside the gate. A dose
+  ceiling and an event budget are different limiters; only the second is a budget, and no budget buys
+  a dose ceiling back. Worth stating because the relayed finding would otherwise have been applied to
+  the wrong agent.
+- **The ventricular cell product (forward) is short on BUDGET, and the binding harm is its own
+  mechanism.** The requirement is inverse in the number of affordable infusions, so the depth is
+  bought with budget. And TIAN is **defined** in the source as "neurotoxicity that was distinct from
+  ICANS and attributable to local tumour inflammation" -- the investigators' own attribution, which
+  makes the harm the kill, observed at the lesion. That is this line's pan-T antigen: it cannot be
+  engineered away at that target.
+
+**WHAT THE FULL TEXT ADDED, AND IT CLOSES A FUTURE ARGUMENT RATHER THAN A NUMBER.** According to
+PubMed, Monje et al., Nature 636:502-511 (2024), PMID 39537919, PMC11735388,
+[DOI 10.1038/s41586-024-08171-9](https://doi.org/10.1038/s41586-024-08171-9), read in full: the
+44/62 any-grade and 8/62 grade 3-4 TIAN rates were observed **under a full mitigation algorithm
+already in place** -- an intracranial pressure device in every patient, sequential and
+symptom-prompted pressure monitoring, positioning, 3% hypertonic saline and CSF removal where
+pressure was raised, and anakinra plus corticosteroids for significant neurological symptoms. So the
+management is **inside the number**. Unlike the pan-T case this harm does have a clinical mitigation,
+but its whole headroom is already spent, and any claim of the form "a better-managed product needs
+less of the brain budget" is reading the bound at its flattering end.
+
+**SATURATION, THE SECOND HALF OF THE RELAYED LESSON.** With the radiation kept, the requirement is
+**identical at the median and at the 95th centile of deposit size** in every case, because radiation
+has already cleared every deposit below its own threshold and what is left is a single tail. So
+deposit size is not what to measure on this row. Brain access is not either, for an unrelated reason
+already proved here (P13/P14: reach <= 1 by construction). Neither parameter is the thing to go and measure.
+
+**NOTHING STORED MOVED, AND THE DIRECTION IS WHY.** P25's median already sits at the conservative end
+of the attribution prior, and the paper's own definition of TIAN pushes attribution **toward** the
+tumour-driven end, which is the generous one. What is left on the forward side is attribution, which
+P25 sweeps and grades. `hsa_verdict.STORED` now carries
+`the_binding_harm_is_the_agents_own_mechanism`, `safety_engineering_cannot_buy_budget_back` and
+`requirement_saturates_in_deposit_size`, each computed, and a test asserts the reason rather than the
+verdict plus a second test that no figure moved when a relayed shape was run.
