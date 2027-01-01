@@ -1193,3 +1193,54 @@ def test_the_census_reaches_methods_inside_classes():
     defs = _U._definitions(root)
     for m in methods:
         assert m in defs, f"{m} is a public method the census never examined"
+
+
+def test_p40_replaces_two_inadmissible_verdict_forms():
+    """'Not resolved' was robustness in one input reported as a verdict; the slow row's 'open' was a
+    reading at a bound on the evidence. The guard asserts the row is now stated as the inequality
+    and computed at half, at and double the window."""
+    r = P.p40_body_rows_as_an_inequality()
+    t = r["at_half_at_and_at_double_the_window"]
+    assert len(t) == 3
+    keys = sorted(t, key=lambda k: float(k.split("(")[1].split(" ")[0]))
+    thr = [t[k]["closed_for_EVERY_residual_if_g_at_least"] for k in keys]
+    # a longer course lowers the growth rate needed: the monotonicity is the proof, not the numbers
+    assert thr[0] > thr[1] > thr[2]
+    for k in keys:
+        assert t[k]["closed_for_EVERY_residual_if_g_at_least"] > \
+            t[k]["open_for_every_residual_if_g_at_most"]
+
+
+def test_p40_names_the_band_and_the_failing_input_as_one_quantity():
+    """The finding: g* depends on the residual burden, which is the single item failing() returns, so
+    the band was never resolvable by a better agent."""
+    r = P.p40_body_rows_as_an_inequality()
+    assert "same quantity" in r["the_band_and_the_failing_input_are_the_same_quantity"].lower() \
+        or "N_left is the one item" in r["the_band_and_the_failing_input_are_the_same_quantity"]
+    assert tuple(A.RESIDUAL_RANGE_CONSUMED) == tuple(
+        __import__("canine_dsp.hsa_horizon", fromlist=["x"]).LOG_RESIDUAL_RANGE), (
+        "the failing audit item must name the value the model consumes")
+
+
+def test_every_duration_observation_states_both_directions():
+    """Relayed: a remission that happens fast and fades bounds the kill from below and the
+    persistence from above, and the number such a paper reports is the bad half. The guard requires
+    both directions on every entry, so a half-form entry fails."""
+    d = P.DURATION_OBSERVATIONS_AND_WHAT_THEY_BOUND
+    entries = [v for k, v in d.items() if isinstance(v, dict)]
+    assert entries
+    for e in entries:
+        assert "FROM BELOW" in e["bounds_the_kill"]
+        assert "FROM ABOVE" in e["bounds_the_persistence"]
+        assert e["how_it_is_consumed_here"]
+
+
+def test_the_body_closure_credits_no_post_dosing_persistence():
+    """Why the slow row is not flattered: the closure is computed from kills while dosing only. The
+    guard walks the source of the term-builder and fails if a post-dosing term is ever added."""
+    import inspect
+    src = inspect.getsource(P._body_terms)
+    for forbidden in ("persist", "after_dosing", "memory_decay", "post_course"):
+        assert forbidden not in src.lower(), (
+            f"_body_terms now carries a post-dosing term ({forbidden}); the slow row's closure at a "
+            "longer course would then credit persistence rather than dosing time")

@@ -3449,3 +3449,168 @@ def p39_the_rescue_under_a_packing_sweep() -> dict:
                                "is a histology question rather than a physiology one and is the "
                                "cheaper of the two constants to close.",
     }
+
+
+# =============================================================================================
+# P40. THE BODY ROWS AS AN INEQUALITY IN TWO PARAMETERS. "NOT RESOLVED" AND THE SLOW ROW'S "OPEN"
+#      WERE BOTH INADMISSIBLE VERDICT FORMS, AND THE EXACT REGION IS CLEANER THAN EITHER
+# ---------------------------------------------------------------------------------------------
+# Two objections relayed on 2027-01-01, both against this line's own rules and both correct.
+#
+# (1) "NOT RESOLVED" IS NOT A VERDICT. The band row was reported as not resolved with 0.838 beside
+#     it, while this line's own note already said the thing that makes that inadmissible: the
+#     residue is the spread of N_left, an INPUT, not variation between dogs. Uncertainty in an input
+#     is ROBUSTNESS of a verdict, never the verdict, so the row is owed a computed verdict at BOTH
+#     ENDS of that prior.
+#
+# (2) THE SLOW ROW WAS READ AT A BOUND ON THE EVIDENCE. It was reported open because 36 weeks is the
+#     longest activator course reported in any species. That is the category "where the reports
+#     stop": no documented harm ends it and no dose ceiling ends it. The rule for that category is a
+#     prior with its mass on the side the evidence does not exclude and a verdict at both ends, with
+#     the window reported at half, at and double -- never a reading taken at the bound.
+#
+# BOTH ARE ANSWERED BY THE SAME INEQUALITY, WHICH P6 ALREADY PROVED AND WHICH NOTHING HERE CHANGES:
+#       closed  <=>  g >= g*(A, N_left) = ln N_left / [ (kappa + b - 1)(A - 112) - (rho - k_block) 112 ]
+# At phi = 1 every term but ln N_left is proportional to g, so closure is a THRESHOLD IN GROWTH RATE
+# and the only other quantity in it is the residual burden -- which is the single item
+# standard_audit.failing() returns. The "unresolved band" and the one failing input are THE SAME
+# QUANTITY, seen twice. That is the finding, and it is why the row could never be resolved by a
+# better agent.
+#
+# WHAT THE EXACT REGION SAYS, and it is better than either reported verdict:
+#   at the recorded 72 weeks, g* spans 0.0258 to 0.0408 per day across the whole residual prior, so
+#       g >= 0.0408/day (doubling 17.0 d or faster): CLOSED for EVERY value of the residual
+#       g <= 0.0258/day (doubling 26.9 d or slower): OPEN for every value
+#       between: decided by the residual alone, and by nothing else in the model
+#   at DOUBLE the window (144 weeks) every stratum median closes at every residual value, including
+#   the slow one. At HALF (36 weeks) only the fast stratum closes, at every residual value.
+# So the slow row is not open, it is OPEN AT 72 WEEKS AND CLOSED AT 144, and the band stratum is not
+# unresolved, it is CLOSED AT ITS MEDIAN FOR EVERY RESIDUAL AND OPEN AT ITS LOWER EDGE FOR A HIGH
+# ONE -- which means the stratum boundary I drew straddles the threshold and the stratum was the
+# wrong cut, not the verdict.
+# =============================================================================================
+def body_threshold(weeks: float, log_left: float) -> float:
+    """g*(A, N_left): the growth rate at or above which the body rows close. P6's inequality."""
+    pc, g, _ = R._setup(8000, 41)
+    one = {k: (float(np.median(v)) if hasattr(v, "size") else v) for k, v in pc.items()}
+    _, kv, rho, kblock = _body_terms(one, 1.0, 1.0, 1.0)
+    b = one["brake"]
+    return (log_left * LN10) / ((kv + b - 1) * (weeks * 7.0 - H.BLOCK_DAYS)
+                                - (rho - kblock) * H.BLOCK_DAYS)
+
+
+def p40_body_rows_as_an_inequality(recorded_weeks: float = 72.0) -> dict:
+    lo, hi = H.LOG_RESIDUAL_RANGE
+    mid = (lo + hi) / 2.0
+    windows = {"half the recorded window": recorded_weeks / 2.0,
+               "the recorded window": recorded_weeks,
+               "double the recorded window": recorded_weeks * 2.0}
+    table = {}
+    for label, w in windows.items():
+        ends = {f"residual 10^{L}": round(body_threshold(w, L), 4) for L in (lo, mid, hi)}
+        worst = body_threshold(w, hi)
+        best = body_threshold(w, lo)
+        table[f"{label} ({w:.0f} weeks)"] = {
+            "g_star_per_day_at_both_ends_of_the_residual_prior": ends,
+            "closed_for_EVERY_residual_if_g_at_least": round(worst, 4),
+            "open_for_every_residual_if_g_at_most": round(best, 4),
+            "doubling_time_days_at_those_two_bounds": [round(math.log(2) / worst, 1),
+                                                       round(math.log(2) / best, 1)],
+            "verdict_by_stratum_median": {
+                s: ("CLOSED at every residual" if gr >= worst else
+                    "OPEN at every residual" if gr <= best else
+                    "decided by the residual alone")
+                for s, gr in STRATUM_GROWTH.items()},
+        }
+    return {
+        "what_is_withdrawn": "two VERDICT FORMS, not numbers. 'NOT RESOLVED' for the band (it was "
+                             "robustness in one input, reported as a verdict) and 'OPEN' for the "
+                             "slow row (it was a reading taken at a bound on the evidence).",
+        "the_inequality": "closed <=> g >= g*(A, N_left) = ln N_left / "
+                          "[(kappa + b - 1)(A - 112) - (rho - kappa_block) 112]. P6's, unchanged.",
+        "why_there_are_exactly_two_parameters": "at phi = 1 every term but ln N_left is proportional "
+                                                "to g, so the agents' strengths cancel out of the "
+                                                "DIRECTION and only the course length A and the "
+                                                "residual N_left remain. Nothing about how strong "
+                                                "the activator is can move a row across this "
+                                                "boundary; it can only move where the boundary sits.",
+        "the_band_and_the_failing_input_are_the_same_quantity": "g* depends on ln N_left, and "
+                                                                "N_left is the one item "
+                                                                "standard_audit.failing() returns. "
+                                                                "So the band was never resolvable by "
+                                                                "a better agent, and the single "
+                                                                "unsupported input is exactly what "
+                                                                "decides it.",
+        "at_half_at_and_at_double_the_window": table,
+        "the_verdicts_restated": {
+            "fast": "CLOSED at the recorded window for every value of the residual prior, and at "
+                    "half the window too.",
+            "band": "CLOSED at the recorded window for every value of the residual prior AT ITS "
+                    "MEDIAN. Its lower edge (g = 0.033) sits below the threshold at a high "
+                    "residual, so THE STRATUM BOUNDARY STRADDLES THE THRESHOLD: the cut was wrong, "
+                    "not the verdict. The admissible cut is the threshold itself.",
+            "slow": "OPEN at the recorded window except at the bottom of the residual prior, and "
+                    "CLOSED at double the window for every value of it. Reported at both ends "
+                    "because the course length is bounded by where the reports stop, not by harm "
+                    "or by a dose ceiling.",
+        },
+        "the_admissible_stratification": "by GROWTH RATE against g*, not by the slow/band/fast "
+                                         "labels. At the recorded window: closed above 0.0408/day "
+                                         "(doubling 17.0 days or faster) for every residual, open "
+                                         "below 0.0258/day (doubling 26.9 days or slower) for every "
+                                         "residual, and decided by the residual in between.",
+        "what_the_0_838_was": "a share of a JOINT sweep over course length, scaling and attributable "
+                              "share, i.e. robustness of the verdict against input uncertainty. It "
+                              "is reported beneath the verdict and never as one.",
+    }
+
+
+#: WHICH QUANTITY EACH DURATION-REPORTING OBSERVATION BOUNDS, AND IN WHICH DIRECTION.
+#: Relayed from the lymph node line, whose suite rejected a catalogue entry for not stating the
+#: direction and thereby exposed two OPPOSITE findings bundled under one heading: a remission that
+#: happens fast and then fades bounds the agent's KILL from BELOW and its PERSISTENCE from ABOVE,
+#: and the single number such a paper reports -- how long the remission lasted -- is the bad half.
+#: Checked here because the slow-growth body row now turns on COURSE LENGTH, so a duration figure
+#: entering as persistence is exactly the error that would flatter it.
+#: RESULT: no duration figure on this line enters as persistence, and the one observation of that
+#: shape already had its contradiction recorded. But only one of the two directions was written
+#: down, which is the half-form the relay warns about.
+DURATION_OBSERVATIONS_AND_WHAT_THEY_BOUND = {
+    "inhaled IL-2 liposomes, 2 of 4 dogs in complete regression past 12 and 20 months (PMID 9083164)": {
+        "bounds_the_kill": "FROM BELOW. Established lung deposits disappeared completely in a "
+                           "living dog, so the mechanism's killing power is at least that. This "
+                           "direction was NOT written down before and is the useful half.",
+        "bounds_the_persistence": "FROM ABOVE. The paper's own lavage effector activity was up at "
+                                  "day 15 and DECAYED BY DAY 30, while the durable responses sit "
+                                  "beside it, so the durability rests on something the paper did "
+                                  "not measure. Already on the record as a contradiction by its own "
+                                  "source.",
+        "how_it_is_consumed_here": "as a PARTNER at the lung and a CLOSER NOWHERE, with a DERIVED "
+                                   "zero at the brain. No persistence figure is taken from it, so "
+                                   "the bad half never entered.",
+    },
+    "the macrophage activator's randomised trial, 8-week course, HR 0.449 (PMID 9815908)": {
+        "bounds_the_kill": "FROM BELOW, and only through a written attribution: the survival gain "
+                           "is attributed to the 56-day dosing window, which is the generous end of "
+                           "the attribution parameter and is swept (hsa_horizon.draw(attribution=)).",
+        "bounds_the_persistence": "FROM ABOVE. The dogs eventually died; the trial reports a median "
+                                  "survival, not a cure. So the benefit did not persist "
+                                  "indefinitely after dosing stopped.",
+        "how_it_is_consumed_here": "persistence is SWEPT, never read from the trial's duration, and "
+                                   "the course length is swept rather than stored as one number "
+                                   "(coordinator ruling, 2027-01-01).",
+    },
+    "why_the_slow_row_is_not_flattered_by_any_of_this": "the body closure is computed from kills "
+                                                        "WHILE DOSING only -- _body_terms carries no "
+                                                        "post-dosing term of any kind -- so closing "
+                                                        "at 144 weeks is this project's FIRST route "
+                                                        "(cells to zero inside the dosing window) "
+                                                        "and credits no persistence. A longer course "
+                                                        "buys depth by running longer, not by "
+                                                        "lasting after it stops.",
+    "the_general_form": "a duration figure is the answer to 'how long did it last', which is a "
+                        "CEILING on persistence. It is never evidence of persistence. Where an "
+                        "observation reports both a response and its duration, the response bounds "
+                        "the kill from below and the duration bounds the persistence from above, "
+                        "and an entry that records only one of the two is the half-form.",
+}

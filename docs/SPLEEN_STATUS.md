@@ -7435,3 +7435,68 @@ walk covered module level only. Checked here rather than assumed: `ast.walk` rec
 bodies, so the three public methods in `hsa_*` modules are candidates and resolve as called. A guard
 now fails if the walk is ever narrowed. Between the three lines a census has now been blind by scope,
 by name resolution, by keying, by self-reference and by nesting.
+
+## The body rows restated as an inequality; two verdict forms withdrawn (2027-01-01, P40)
+
+Two objections relayed against the status I reported, both against this line's own rules, both
+correct, and neither a request to change a number.
+
+**"Not resolved" is not a verdict.** The band row was reported that way with 0.838 beside it, while
+this line's own note already said what makes that inadmissible: the residue is the spread of
+`N_left`, an input, not variation between dogs. Uncertainty in an input is robustness of a verdict,
+never the verdict.
+
+**The slow row was read at a bound on the evidence.** It was reported open because 36 weeks is the
+longest activator course reported in any species. That is the category "where the reports stop" —
+no documented harm ends it, no dose ceiling ends it — and the rule for that category is a prior with
+its mass on the side the evidence does not exclude, with the verdict at both ends and the window at
+half, at and double.
+
+Both are answered by the inequality P6 already proved, unchanged:
+
+    closed ⟺ g ≥ g*(A, N_left) = ln N_left / [(κ + b − 1)(A − 112) − (ρ − κ_block)·112]
+
+At φ = 1 every term but ln N_left is proportional to g, so closure is a threshold in growth rate and
+the only other quantity in it is the residual burden. **Nothing about how strong the activator is can
+move a row across this boundary; it can only move where the boundary sits.**
+
+| window | closed for every residual if g ≥ | open for every residual if g ≤ | doubling times |
+|---|---|---|---|
+| 36 weeks (half) | 0.0692/day | 0.0437/day | 10.0 to 15.8 d |
+| 72 weeks (recorded) | 0.0408/day | 0.0258/day | 17.0 to 26.9 d |
+| 144 weeks (double) | 0.0224/day | 0.0142/day | 30.9 to 48.9 d |
+
+Restated verdicts: **fast** closes at the recorded window and at half it, for every residual.
+**Band** closes at the recorded window for every residual at its median, but its lower edge
+(g = 0.033) sits below the threshold at a high residual — so the stratum boundary straddles the
+threshold and **the cut was wrong, not the verdict**. The admissible cut is the threshold itself.
+**Slow** is open at the recorded window except at the bottom of the residual prior, and closed at
+double the window for every value of it.
+
+**The finding underneath.** g\* depends on ln N_left, and N_left is the single item
+`standard_audit.failing()` returns. The unresolved band and the one unsupported input are the same
+quantity seen twice, which is why the row could never have been resolved by a better agent. Confirmed
+this pass that the failing item names the value the model now consumes: `RESIDUAL_RANGE_CONSUMED`
+equals `hsa_horizon.LOG_RESIDUAL_RANGE`, both (6.0, 9.5), after last night's three-literal repair.
+
+### Which quantity each duration observation bounds
+
+Relayed from the lymph node line, whose suite rejected a catalogue entry for not stating a direction
+and thereby found two opposite findings under one heading: a remission that happens fast and then
+fades bounds the kill **from below** and the persistence **from above**, and the single number such a
+paper reports — how long it lasted — is the bad half. Checked here because the slow row now turns on
+course length, so a duration figure entering as persistence is exactly what would flatter it.
+
+- **Inhaled IL-2, 2 of 4 dogs in complete regression past 12 and 20 months (PMID 9083164).** Bounds
+  the kill from below: established lung deposits disappeared in a living dog. Bounds persistence from
+  above: the paper's own effector activity decayed by day 30. Only the second direction was written
+  down before, which is the half-form the relay warns about. Consumed as a partner at the lung and a
+  closer nowhere, so the bad half never entered.
+- **The macrophage activator's 8-week randomised trial (PMID 9815908).** Bounds the kill from below,
+  through a written attribution to the 56-day window that is swept. Bounds persistence from above:
+  the dogs eventually died and the trial reports a median survival, not a cure.
+
+**Why the slow row is not flattered.** `_body_terms` carries no post-dosing term of any kind, so
+closing at 144 weeks is this project's first route — cells to zero inside the dosing window — and
+credits no persistence. A longer course buys depth by running longer, not by lasting after it stops.
+A guard walks that function's source and fails if a post-dosing term is ever added.

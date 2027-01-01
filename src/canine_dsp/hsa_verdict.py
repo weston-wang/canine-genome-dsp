@@ -280,6 +280,19 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["corner"]["the_margin_is_a_property_of_the_recorded_course_not_of_the_row"] = True
     p39 = P.p39_the_rescue_under_a_packing_sweep()
     out["corner"]["no_closed_cell_moves_is_withdrawn_as_a_general_claim"] = True
+    # P40: the body rows restated as the inequality, replacing two inadmissible verdict forms.
+    p40 = P.p40_body_rows_as_an_inequality()
+    out["body_rows"] = {
+        "the_inequality": p40["the_inequality"],
+        "by_window": {k: {"closed_for_every_residual_if_g_at_least":
+                          v["closed_for_EVERY_residual_if_g_at_least"],
+                          "open_for_every_residual_if_g_at_most":
+                          v["open_for_every_residual_if_g_at_most"],
+                          "verdict_by_stratum_median": v["verdict_by_stratum_median"]}
+                      for k, v in p40["at_half_at_and_at_double_the_window"].items()},
+        "the_band_and_the_failing_input_are_the_same_quantity": True,
+        "not_resolved_is_withdrawn_as_a_verdict_form": True,
+    }
     out["corner"]["rescue_corners_holding_of_nine"] = p39["corners_holding"]
     out["corner"]["the_sensitiser_refusal_is_unaffected_by_the_packing_sweep"] = True
     out["corner"]["best_real_schedule_crosses_into_the_hypoxic_region"] = p37[
@@ -439,6 +452,21 @@ STORED["corner"] = {
     "activator_reach_needed_72_weeks_phi_1": {"slow": 1.09, "band": 0.93, "fast": 0.83},
     "unreadable_at_the_operation_bound": 0.00019,
     "sensitised_course_is_not_an_upgrade_on_the_joint_prior": True,
+}
+STORED["body_rows"] = {
+    "by_window": {
+        "half the recorded window (36 weeks)": {
+            "closed_for_every_residual_if_g_at_least": 0.0692,
+            "open_for_every_residual_if_g_at_most": 0.0437},
+        "the recorded window (72 weeks)": {
+            "closed_for_every_residual_if_g_at_least": 0.0408,
+            "open_for_every_residual_if_g_at_most": 0.0258},
+        "double the recorded window (144 weeks)": {
+            "closed_for_every_residual_if_g_at_least": 0.0224,
+            "open_for_every_residual_if_g_at_most": 0.0142},
+    },
+    "the_band_and_the_failing_input_are_the_same_quantity": True,
+    "not_resolved_is_withdrawn_as_a_verdict_form": True,
 }
 STORED["bone_row"] = {
     "status": "OPEN, reachable and cleared where the programme works",
