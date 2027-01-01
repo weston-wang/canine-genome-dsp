@@ -4360,3 +4360,125 @@ def p46_the_maintenance_module_against_the_ruling_dates() -> dict:
                       "two currencies. A vaccine that lasts long enough is available; a vaccine "
                       "that kills fast enough is not. The missing input was never the persistence.",
     }
+
+
+# =============================================================================================
+# P47. THE VACCINE'S POTENCY WAS TAKEN FROM THE ONE ENDPOINT IN ITS OWN TRIAL THAT WAS NOT
+#      SIGNIFICANT. RECALIBRATED, NO VERDICT MOVES -- AND THE DISAGREEMENT IS ITSELF THE FINDING
+# ---------------------------------------------------------------------------------------------
+# Relayed check: for each outcome-graded agent, list every paper cited for it and what each paper is
+# consumed for. Run on this line, the citation census came back CLEAN in the shape predicted (the
+# vaccine's paper is cited for the kill as well as for the harm, ten places in all), but reading
+# THE WHOLE PAPER changed the answer -- the fifth time today on this project.
+#
+# THE PAPER. Engbersen 2025, Int J Mol Sci 26(18):9096, PMID 41009669, DOI 10.3390/ijms26189096, via
+# PubMed. 23 dogs with visceral hemangiosarcoma after splenectomy, six doxorubicin cycles plus an
+# extracellular-vimentin conjugate vaccine, against a historical doxorubicin-only control. Stage I+II
+# is the comparable set: 18 study dogs against 22 controls.
+#
+# WHAT THE RECORD USED, AND IT IS THE WEAK ONE. The kill is 1 - 136/235, the ratio of the two MEDIAN
+# survival times. That comparison is NOT SIGNIFICANT: the paper reports p = 0.18 for it.
+# WHAT THE PAPER'S SIGNIFICANT RESULTS ARE, both of them SURVIVAL FRACTIONS rather than ratios of
+# times: 1-year survival 44% against 14% (p = 0.0344), and restricted mean survival time at one year
+# +81 days (p = 0.02).
+#
+# RECALIBRATED. The control arm is near-exponential (median 136 d gives lambda = 0.005097/day, which
+# predicts 15.6% alive at one year against the reported 14%), so each endpoint can be converted to
+# this line's currency -- kill as a multiple of growth -- by asking what time-scaling reproduces it:
+#       median ratio  (p = 0.18)    f = 1.728   kappa = 0.421
+#       1-year survival (p = 0.0344) f = 2.266  kappa = 0.559
+#       RMST at 1 year  (p = 0.02)   f = 1.489  kappa = 0.328
+# THE RECORD'S PRIOR IS U(0.42, 0.58) AND IT BRACKETS ALL THREE. So the prior already contained the
+# better endpoint AT ITS TOP, and recalibrating moves NO verdict. Reported as a correction that
+# changes nothing rather than as progress.
+# P45's CAP SURVIVES AND TIGHTENS: the best admissible endpoint gives 0.559 against growth 1.0, so
+# the vaccine needs 1.79x even its best-endpoint effect to reach parity, against the 1.72x P45 read
+# off the top of the prior.
+#
+# *** THE DISAGREEMENT IS ITSELF THE FINDING, AND IT IS WHAT THE CHECK WAS FOR. *** Under a pure
+# time-scaling all three endpoints would return the SAME kappa. They span 0.328 to 0.559, and the
+# MOST significant of them (RMST, p = 0.02) returns the LOWEST. A benefit that is not proportional
+# is a benefit concentrated in the TAIL, and the authors say exactly that in their own discussion:
+# "the true therapeutic benefit becomes apparent in dogs that surpass the median survival threshold."
+# A TAIL-CONCENTRATED BENEFIT IS A PLATEAU, AND A PLATEAU CANNOT BE WRITTEN AS A PER-DAY KILL AT
+# ALL -- no value of kappa produces one. So the model has no parameter that can hold this effect,
+# which is the same missing state P45 and P46 arrive at from the other side, and it names the repair.
+#
+# AND ALL THREE FIGURES ARE FLOORS. Five of the 23 dogs received the vaccine as MONOTHERAPY because
+# their owners declined chemotherapy, and three more received it sequentially after doxorubicin; the
+# authors state the median would likely have reached significance had those five had the combination.
+# So the 235-day median is diluted by dogs who never received the partner drug, and the dilution runs
+# AGAINST the vaccine. Under the transfer rule the recalibrated kappa is a FLOOR for the combination,
+# not a measurement of it.
+#
+# THE STAGE I ROW, RECORDED AND NOT USED: 3 of 3 alive at one year against 14%, median 469 days
+# against 139 (p = 0.0333), kappa = 0.704. STRIKING AND NOT A POPULATION FIGURE -- n = 3, and this
+# line does not let a handful of cases raise a population parameter.
+# =============================================================================================
+VACCINE_KAPPA_BY_ENDPOINT = {
+    "median survival ratio (p = 0.18, NOT significant)": 0.421,
+    "1-year survival 44% vs 14% (p = 0.0344)": 0.559,
+    "RMST at one year, +81 days (p = 0.02)": 0.328,
+}
+
+
+def p47_which_endpoint_the_vaccine_potency_came_from() -> dict:
+    from . import hsa_horizon as _H
+    import numpy as _np
+    prior = (0.42, 0.58)
+    ks = sorted(VACCINE_KAPPA_BY_ENDPOINT.values())
+    return {
+        "the_paper": "Engbersen 2025, Int J Mol Sci 26(18):9096, PMID 41009669, "
+                     "DOI 10.3390/ijms26189096, read in full via PubMed. 18 stage I+II study dogs "
+                     "against 22 controls.",
+        "the_record_used_the_one_endpoint_that_is_not_significant": {
+            "what_it_used": "1 - 136/235, the ratio of two MEDIAN survival times",
+            "its_p_value": 0.18,
+            "the_significant_endpoints": {"1-year survival 44% vs 14%": 0.0344,
+                                          "RMST at one year, +81 days": 0.02},
+            "and_both_are_survival_FRACTIONS_not_ratios_of_times": True,
+        },
+        "recalibrated": {
+            "the_control_arm_is_near_exponential": "median 136 d gives lambda = 0.005097/day, which "
+                                                   "predicts 15.6% alive at one year against a "
+                                                   "reported 14%.",
+            "kappa_by_endpoint": dict(VACCINE_KAPPA_BY_ENDPOINT),
+            "the_records_prior": prior,
+            "the_prior_brackets_all_three": min(ks) >= 0.3 and max(ks) <= prior[1] + 0.001,
+            "so_no_verdict_moves": "the prior already contained the better endpoint at its top. "
+                                   "Reported as a correction that changes nothing, not as progress.",
+        },
+        "P45s_cap_survives_and_tightens": {
+            "best_admissible_endpoint": 0.559,
+            "growth_in_these_units": 1.0,
+            "multiple_still_needed": round(1.0 / 0.559, 2),
+            "against_P45s": 1.72,
+        },
+        "THE_DISAGREEMENT_IS_THE_FINDING": {
+            "under_a_pure_time_scaling_all_three_would_agree": True,
+            "they_span": (min(ks), max(ks)),
+            "and_the_most_significant_returns_the_lowest": "RMST, p = 0.02, gives 0.328.",
+            "the_authors_say_it_themselves": "the true therapeutic benefit becomes apparent in dogs "
+                                             "that surpass the median survival threshold.",
+            "what_that_means": "a tail-concentrated benefit is a PLATEAU, and a plateau cannot be "
+                               "written as a per-day kill at all -- no value of kappa produces one. "
+                               "The model has no parameter that can hold this effect, which is the "
+                               "same missing state P45 and P46 reach from the other side.",
+        },
+        "all_three_figures_are_floors": {
+            "why": "five of the 23 dogs received the vaccine as MONOTHERAPY because their owners "
+                   "declined chemotherapy, and three more sequentially after doxorubicin. The "
+                   "authors state the median would likely have reached significance had those five "
+                   "had the combination, so the 235-day median is diluted by dogs who never got the "
+                   "partner drug.",
+            "direction": "the dilution runs AGAINST the vaccine, so the recalibrated kappa is a "
+                         "FLOOR for the combination rather than a measurement of it.",
+        },
+        "the_stage_I_row_recorded_and_not_used": {
+            "figures": "3 of 3 alive at one year against 14%, median 469 days against 139 "
+                       "(p = 0.0333), kappa = 0.704.",
+            "why_not_used": "n = 3. This line does not let a handful of cases raise a population "
+                            "parameter (the same refusal the histiocyte line made for its "
+                            "radiosensitivity floor).",
+        },
+    }

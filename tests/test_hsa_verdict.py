@@ -1445,3 +1445,25 @@ def test_p46_the_two_derivations_of_the_vaccine_cap_agree():
     assert r["so_P45_re_derived_it"]["reported_as_already_covered_not_as_a_finding"] is True
     # The persistence half must stay closed, or the answer's two halves collapse into one.
     assert "TRANSFERRED" in r["the_persistence_half_is_already_closed"]["graded"]
+
+
+def test_p47_the_recalibrated_endpoints_stay_inside_the_prior_and_below_growth():
+    r = P.p47_which_endpoint_the_vaccine_potency_came_from()
+    ks = P.VACCINE_KAPPA_BY_ENDPOINT
+    # The guard is on the REASON the correction changes nothing: the prior must still bracket the
+    # best endpoint. If an endpoint ever lands outside it, the prior is wrong and must be re-derived
+    # rather than the verdict re-read.
+    lo, hi = r["recalibrated"]["the_records_prior"]
+    assert max(ks.values()) <= hi + 1e-9, (
+        "an endpoint now exceeds the top of the vaccine prior; re-derive the prior, do not re-read "
+        "the verdict")
+    # And the cap must hold: every endpoint below growth, which is 1.0 in these units.
+    assert max(ks.values()) < 1.0
+    assert r["P45s_cap_survives_and_tightens"]["multiple_still_needed"] > 1.0
+    # The endpoints must DISAGREE, because the disagreement is the evidence of a plateau.
+    assert len(set(ks.values())) == len(ks), "identical endpoints would mean no plateau evidence"
+    span = r["THE_DISAGREEMENT_IS_THE_FINDING"]["they_span"]
+    assert span[1] - span[0] > 0.1, (
+        "if the endpoints converge, the non-proportionality argument is withdrawn")
+    # The floors must stay floors.
+    assert "FLOOR" in r["all_three_figures_are_floors"]["direction"]

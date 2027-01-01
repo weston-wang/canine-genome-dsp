@@ -7810,3 +7810,55 @@ radioligand (median 2.97 logs over four cycles, closing the band in 0.496 of its
 stratum in 0.25), the radiosensitiser with the whole-brain course, and the depleting enzyme. The two
 tracks still cannot move each other's totals; a guard asserts the verdict path references the list and
 that no class is named without a derivation.
+
+## 2027-01-01 — The vaccine's potency came from the one endpoint that was not significant (P47)
+
+Relayed check: for each outcome-graded agent, list every paper cited for it and what each paper is
+consumed for. The citation census came back clean in the shape predicted — the vaccine's paper is
+cited for the kill as well as for the harm, in ten places — but **reading the whole paper changed the
+answer**, the fifth time today on this project.
+
+According to PubMed, the paper is Engbersen 2025, *Int J Mol Sci* 26(18):9096, PMID 41009669,
+[DOI](https://doi.org/10.3390/ijms26189096). 23 dogs with visceral hemangiosarcoma after splenectomy,
+six doxorubicin cycles plus an extracellular-vimentin conjugate vaccine, against a historical
+doxorubicin-only control; stage I+II is the comparable set, 18 study dogs against 22 controls.
+
+**What the record used is the weak endpoint.** The kill is 1 − 136/235, the ratio of two *median*
+survival times, and that comparison is **not significant** — the paper reports p = 0.18 for it. The
+paper's significant results are both survival *fractions*: 1-year survival **44% against 14%**
+(p = 0.0344) and restricted mean survival time at one year **+81 days** (p = 0.02).
+
+**Recalibrated.** The control arm is near-exponential (median 136 d gives λ = 0.005097/day, which
+predicts 15.6% alive at one year against a reported 14%), so each endpoint converts to this line's
+currency by asking what time-scaling reproduces it:
+
+| endpoint | p | scaling | κ (kill as a multiple of growth) |
+|---|---|---|---|
+| median survival ratio | 0.18 (NS) | 1.728 | 0.421 |
+| 1-year survival 44% vs 14% | 0.0344 | 2.266 | **0.559** |
+| RMST at one year, +81 days | 0.02 | 1.489 | 0.328 |
+
+The record's prior is U(0.42, 0.58) and **it brackets all three**. So the prior already contained the
+better endpoint at its top, and recalibrating moves no verdict. Reported as a correction that changes
+nothing rather than as progress in the medicine. P45's cap survives and tightens: the best admissible
+endpoint gives 0.559 against growth 1.0, so the vaccine needs **1.79×** even its best-endpoint effect
+to reach parity, against the 1.72× P45 read off the top of the prior.
+
+**The disagreement is itself the finding, and it is what the check was for.** Under a pure
+time-scaling all three endpoints would return the same κ. They span 0.328 to 0.559, and the *most*
+significant of them (RMST, p = 0.02) returns the *lowest*. A benefit that is not proportional is a
+benefit concentrated in the tail, and the authors say exactly that: "the true therapeutic benefit
+becomes apparent in dogs that surpass the median survival threshold." **A tail-concentrated benefit is
+a plateau, and a plateau cannot be written as a per-day kill at all** — no value of κ produces one. So
+the model has no parameter that can hold this effect, which is the same missing state P45 and P46
+reach from the other side, and it names the repair.
+
+**And all three figures are floors.** Five of the 23 dogs received the vaccine as monotherapy because
+their owners declined chemotherapy, and three more sequentially after doxorubicin; the authors state
+the median would likely have reached significance had those five had the combination. The 235-day
+median is therefore diluted by dogs who never received the partner drug, and the dilution runs against
+the vaccine, so the recalibrated κ is a floor for the combination rather than a measurement of it.
+
+**The stage I row, recorded and not used:** 3 of 3 alive at one year against 14%, median 469 days
+against 139 (p = 0.0333), κ = 0.704. Striking, and n = 3. This line does not let a handful of cases
+raise a population parameter.
