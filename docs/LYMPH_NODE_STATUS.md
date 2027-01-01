@@ -4588,3 +4588,49 @@ Also in this commit: `t_row_closer_affordability_item()` is graded **OPEN**, thi
 item (a guard asserts it), with the measured basis in the reason where it belongs; and
 `marrow_infiltrated_stratum_item()` is **narrowed to the B row** in its name and its reason, so the record does not
 claim a T-row closure the budget refuses while the narrowing is audited as a failure by name.
+
+### M.119 third addendum — the organ census, and the defect it nearly hid
+
+Spleen's organ census found this line's eye defect in a worse form, and relayed four checks. All four run.
+
+**The wiring check almost went the other way, and that is the finding.** Rigging hydroxychloroquine's ocular load
+to 99 and re-running the stored B systemic budget returned `ok=True` with `IMMUNE_MEDIATED 0.997` unchanged — i.e.
+it said the eye charge was **decorative**. That was false. `budget_ok`'s cache was keyed on
+`(ip, comp, level, n, seed, doses)` and **not on the profiles**, so every budget call after any in-process profile
+edit was reading the pre-change answer. The axis is in fact gated correctly: with the cache cleared, the rigged
+load fails at `OCULAR 99.351`. Fixed by fingerprinting the agents' loads into the cache key
+(`_profile_fingerprint`), so an edit to any budget fraction, secondary axis or extra load invalidates the entry.
+**That defect is aimed squarely at this project's most-used audit — rig an input, re-run, confirm the gate bites —
+and a verification that silently reads a stale answer is worse than none, because it returns a confident wrong
+one.** Guarded by `test_the_organ_budget_gate_actually_reads_the_ocular_axis_and_the_cache_tracks_profiles`, which
+runs the rig **without** clearing the cache, so dropping the fingerprint breaks it.
+
+**Census, direction B — an axis with nothing charged on it, reading as passing unasked.** None, on all four rows.
+`axis_order` is built *from* the agents' loads rather than from the organ enum, so an unloaded axis does not appear
+at all instead of appearing and passing. That is the right shape, and it is why adding an enum member is inert
+until something loads it.
+
+**Census, direction A — an agent whose own evidence names an organ nothing charges.** Three found, resolving three
+different ways:
+
+- **Cyclosporine diabetes, 1 of 15 dogs, in the graft's own study — CHARGED NOW.** There was **no `ENDOCRINE` axis
+  at all**, which is the other half of the same defect: an agent the programme gives, with a *measured canine*
+  harm, and no column to carry it, so nothing in the model ever asked. 0.067/(1/3) = 0.20. **Changes no verdict** —
+  nothing else loads that axis — and is reported as inert rather than as a closure.
+- **Presumed TBI pulmonary fibrosis, ~8 months — NAMED, LEFT UNCHARGED, with the reason.** It sits in the *sibling*
+  entry (`total body irradiation + transplant`) and not in the entry the programme uses, although that entry's own
+  2 × 4 Gy conditioning should carry it — **the same shape as the eye defect**. Uncharged because "presumed" is not
+  a rate and deriving one would be tuning; `PULMONARY` is unloaded by every other agent here, so it is inert either
+  way. Recorded so it is not quietly dropped.
+- **Thiotepa pulmonary embolism — CORRECTLY UNCHARGED,** and the census flagging it was the census working. The
+  embolism is one of the causes *inside* the 3–8% treatment-related mortality that the mortality ledger already
+  carries, so a `PULMONARY` charge would double-count it.
+
+**Mechanism-versus-organ, checked on the binding corner** because `IMMUNE_MEDIATED` is a mechanism name and spleen
+found a checkpoint antibody filed under it while two organs its own dog study named went uncharged. Here the label
+survives the check rather than passing by default: the constructs breaching that budget are CD5- and CD7-directed
+and their injury **is** the immune compartment — depletion of normal T cells, the on-target effect itself. The
+graft's skin GVHD is separately on `SKIN`, and its endocrine injury is now on `ENDOCRINE`.
+
+All four rows re-run after the charge: unchanged (B systemic `IMMUNE_MEDIATED` 0.997, T systemic `MARROW` 1.192
+still failing, B CNS 0.956, T CNS `CNS_LOCAL` 0.991).

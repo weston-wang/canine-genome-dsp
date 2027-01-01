@@ -3176,3 +3176,46 @@ def test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_resid
     assert THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS in {i.name for i in A.failing()}, (
         "the corner is recorded but the open route has stopped being reported as open"
     )
+
+
+def test_the_organ_budget_gate_actually_reads_the_ocular_axis_and_the_cache_tracks_profiles() -> None:
+    """M.119. Verify the gate BITES, which the project's own rules require of any new constraint.
+
+    Two assertions in one, because the second is what made the first necessary. Rigging an ocular load must fail
+    the budget and NAME the ocular axis -- and it must do so WITHOUT clearing the cache, because the cache was
+    keyed on the dose vector alone, so any in-process profile edit was silently ignored and this very check
+    returned a confident false negative. If the fingerprint is ever dropped from the key, this test fails.
+    """
+    import dataclasses
+
+    from canine_dsp import lymphoma_clearing_objective as CO
+    from canine_dsp import lymphoma_sustained as S
+    from canine_dsp.core import lymphoma_toxicity as TX
+    from canine_dsp.core.lymphoma_toxicity import Organ as O
+
+    TX.profile_for("hydroxychloroquine")                      # force the lazy load
+    key = next(k for k in S.CLEARING_PROGRAMME_WITH_CLOSER if k[0] == "B" and "systemic" in k[1])
+    doses = S.CLEARING_PROGRAMME_WITH_CLOSER[key]
+
+    def run():
+        r = CO.two_phase_budget(key[0], key[1], doses, level=0.90)
+        p2 = r.get("phase_2_after_engraftment", r)
+        return r.get("ok"), str(p2.get("worst_axis"))
+
+    before_ok, before_axis = run()                            # populates the cache on purpose
+    assert before_ok is True and "OCULAR" not in before_axis.upper()
+
+    orig = TX.PROFILES["hydroxychloroquine"]
+    try:
+        TX.PROFILES["hydroxychloroquine"] = dataclasses.replace(orig, extra_loads=((O.OCULAR, 99.0),))
+        rigged_ok, rigged_axis = run()                        # deliberately NOT clearing the cache
+    finally:
+        TX.PROFILES["hydroxychloroquine"] = orig
+    assert rigged_ok is False, "an absurd ocular load does not fail the budget: the gate does not read that axis"
+    assert "OCULAR" in rigged_axis.upper(), f"the breach is not attributed to the ocular axis: {rigged_axis}"
+
+    after_ok, after_axis = run()
+    assert (after_ok, after_axis) == (before_ok, before_axis), (
+        "restoring the profile did not restore the verdict, so the cache is not tracking profile contents in "
+        "both directions"
+    )

@@ -398,3 +398,57 @@ if __name__ == "__main__":  # pragma: no cover
     import json
 
     print(json.dumps(verdict(), indent=2, default=str))
+
+#: M.119, THE ORGAN CENSUS, run in both directions after spleen found this line's eye defect in a worse form.
+#: Direction A: for each of the thirteen agents, does its OWN evidence name an organ it is not charged on?
+#: Direction B: does any axis the model carries have no programme agent charged on it, so that it reads as
+#: passing without ever being asked? Both were run mechanically over the profile text and the load matrix.
+ORGAN_CENSUS = {
+    "direction_B_empty_columns": "NONE, on all four rows. Every axis the model builds for these programmes has "
+                                 "at least one agent charged on it, because `axis_order` is constructed FROM the "
+                                 "agents' loads rather than from the organ enum -- so an unloaded axis does not "
+                                 "appear at all rather than appearing and passing unasked. That is the right "
+                                 "shape, and it is why adding an enum member is inert until something loads it.",
+    "direction_A_named_but_uncharged": {
+        "cyclosporine diabetes, 1 of 15 dogs (the graft's own study, PMID 35789057)":
+            "CHARGED NOW. There was no ENDOCRINE axis at all, which is the other half of the same defect: an "
+            "agent the programme gives, with a MEASURED canine harm, and no column to carry it, so nothing in "
+            "the model ever asked. 0.067/(1/3) = 0.20. CHANGES NO VERDICT -- nothing else loads that axis, so "
+            "it cannot breach, and it is reported as inert rather than as a closure.",
+        "presumed TBI pulmonary fibrosis ~8 months":
+            "NAMED AND LEFT UNCHARGED, with the reason. It sits in the SIBLING entry (total body irradiation + "
+            "transplant) and not in the entry the programme actually uses, although that entry's own 2 x 4 Gy "
+            "conditioning should carry it -- the same shape as the eye defect. Uncharged because 'presumed' is "
+            "not a rate and deriving one would be tuning; PULMONARY is unloaded by every other agent here, so "
+            "it is inert either way. Recorded so it is not quietly dropped.",
+        "thiotepa pulmonary embolism":
+            "CORRECTLY UNCHARGED, and the census flagging it was the census working. The text reads 'treatment-"
+            "related mortality 3-8% in humans (infection, pulmonary embolism)' -- the embolism is one of the "
+            "causes INSIDE that mortality figure, which the mortality ledger already carries. Charging it to "
+            "PULMONARY as well would double-count it.",
+    },
+    "mechanism_vs_organ": (
+        "Checked on the binding corner, because IMMUNE_MEDIATED is a MECHANISM name and spleen found a "
+        "checkpoint antibody filed under it while two organs its own dog study named went uncharged. Here the "
+        "mechanism label is the right one: the constructs breaching that budget are CD5- and CD7-directed, and "
+        "their injury IS the immune compartment -- depletion of normal T cells, which is the on-target effect "
+        "itself. The graft's skin GVHD is separately on SKIN, and its endocrine injury is now on ENDOCRINE. So "
+        "the label survives the check rather than passing it by default."
+    ),
+}
+
+#: M.119: and the WIRING, which is the check that nearly went the other way. The budget cache was keyed on the
+#: dose vector and NOT on the profiles, so rigging a profile and re-running returned the PRE-CHANGE answer --
+#: which made the ocular axis look unwired when it is gated correctly. Fixed by fingerprinting the loads into the
+#: cache key (`lymphoma_clearing_objective._profile_fingerprint`). A verification that silently reads a stale
+#: answer is worse than none, because it returns a confident wrong one.
+GATE_IS_WIRED = {
+    "test": "rig hydroxychloroquine's ocular load to 99 and re-run the stored B systemic budget",
+    "result": "ok=False, worst axis OCULAR at 99.351, and restoring the profile returns ok=True",
+    "what_it_nearly_hid": "a stale cache entry reported ok=True with IMMUNE_MEDIATED 0.997 unchanged, i.e. that "
+                          "the eye charge was decorative, which was false",
+    "the_real_defect_it_found": "every budget call after any in-process profile edit was reading a stale answer, "
+                                "which is aimed squarely at this project's most-used audit: rig an input, "
+                                "re-run, confirm the gate bites",
+}
+

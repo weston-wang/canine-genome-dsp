@@ -400,7 +400,16 @@ PROFILES["allogeneic DLA-identical HCT (graft-versus-lymphoma)"] = P(
     # mechanism (lens epithelium is the target cell in both species; dose-rate sparing of a late-responding tissue
     # is general radiobiology). NOT charged as loss of the eye: 38 of 42 such cataracts were corrected by lens
     # implantation with 10% late opacification, so it is a procedure -- Wes barred removing the eye, not operating.
-    extra_loads=((O.OCULAR, 0.105),),
+    # M.119 -- THE ENDOCRINE COLUMN, from the organ census. This entry's own dog study names cyclosporine
+    # diabetes in 1 of 15, a MEASURED canine harm that had no axis at all to be charged on, so nothing in the
+    # model ever asked about it. 0.067 / (1/3) = 0.20. Charged because it is correct and free, and it CHANGES NO
+    # VERDICT: no other agent in any programme loads this axis, so it cannot breach. Reported as inert.
+    # NOT CHARGED, and recorded rather than quietly dropped: the sibling entry "total body irradiation +
+    # transplant" names "presumed TBI pulmonary fibrosis ~8 months", which this entry's own 2 x 4 Gy conditioning
+    # should carry -- the same shape as the eye defect, a harm recorded in one entry and absent from the one in
+    # use. It stays uncharged because "presumed" is not a rate and inventing one would be tuning; PULMONARY is
+    # likewise unloaded by every other agent here, so it is inert either way. Named in lymphoma_eye.ORGAN_CENSUS.
+    extra_loads=((O.OCULAR, 0.105), (O.ENDOCRINE, 0.20)),
     sustainable_days=166.0, hard_cap_days=166.0, reversible=False)
 PROFILES["dTERT genetic vaccine (Tel-eVax-type)"] = P(
     O.IMMUNE_MEDIATED, 0.05, True,

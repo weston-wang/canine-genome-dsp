@@ -59,6 +59,26 @@ def score(ip: str, comp: str, doses: dict, kill: float, *, burden: float = 1e8):
 _BUDGET_CACHE: dict = {}
 
 
+def _profile_fingerprint(live) -> tuple:
+    """Every organ load the named agents carry, so a profile edit invalidates the budget cache (M.119)."""
+    from .core import lymphoma_toxicity as _TX
+
+    out = []
+    for nm in sorted(live):
+        try:
+            pr = _TX.profile_for(nm)
+        except Exception:
+            out.append((nm, None))
+            continue
+        out.append((nm, tuple(sorted((str(a), round(float(v), 6)) for a, v in pr.loads().items()))
+                    if hasattr(pr, "loads") else
+                    (str(getattr(pr, "axis", None)), round(float(getattr(pr, "budget_fraction", 0.0)), 6),
+                     str(getattr(pr, "secondary_axis", None)),
+                     round(float(getattr(pr, "secondary_fraction", 0.0) or 0.0), 6),
+                     tuple(sorted((str(a), round(float(v), 6)) for a, v in (getattr(pr, "extra_loads", ()) or ()))))))
+    return tuple(out)
+
+
 def budget_ok(ip: str, comp: str, doses: dict, *, level: float = 0.90, n: int = 4000, seed: int = 20261230):
     """True when every organ total is inside its budget under BOTH the `level` quantile of each agent's own posterior and the
     stored rule-of-three bound (the M.45 element-wise maximum).  Returns (ok, worst_axis, worst_value)."""
@@ -68,7 +88,15 @@ def budget_ok(ip: str, comp: str, doses: dict, *, level: float = 0.90, n: int = 
     # The selection evaluates the same dose vector many times over (the swap pass alone is agents x candidates x backoffs), and
     # each evaluation draws `n` toxicity samples at a fixed seed, so the answer is a pure function of its arguments. Without
     # this cache the swap pass does not finish.
-    ck = (ip, comp, level, n, seed, tuple(sorted(live.items())))
+    # M.119: THE KEY MUST INCLUDE THE PROFILES, NOT ONLY THE DOSES. Until this fix the key was
+    # (ip, comp, level, n, seed, doses), so ANY change to a toxicity profile made in-process was silently ignored
+    # by every later call -- the cache returned the pre-change answer. That is a trap aimed squarely at the audit
+    # this project runs most often: rig an input, re-run, confirm the gate bites. It made the OCULAR axis look
+    # UNWIRED when the axis is in fact gated correctly (rigging hydroxychloroquine to 99 does fail the budget and
+    # does name OCULAR, once the cache is cleared). A verification that silently reads a stale answer is worse
+    # than no verification, because it returns a confident wrong one. Fingerprint is the loads themselves, so any
+    # edit to a budget fraction, a secondary axis or an extra load invalidates the entry.
+    ck = (ip, comp, level, n, seed, tuple(sorted(live.items())), _profile_fingerprint(live))
     if ck in _BUDGET_CACHE:
         return _BUDGET_CACHE[ck]
     try:

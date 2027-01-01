@@ -58,6 +58,11 @@ class Organ(Enum):
     IMMUNE_MEDIATED = "cytokine release / immune-mediated / on-target B-cell aplasia"
     OCULAR = "ocular"
     SKIN = "dermatologic"
+    #: M.119. Added because the organ census found a MEASURED canine harm with no column to carry it: cyclosporine
+    #: diabetes in 1 of 15 dogs in the graft's own study. An agent the programme gives with no axis for its named
+    #: injury is charged nothing, and nothing in the model ever asks. A new member is inert until something loads
+    #: it, because `axis_order` is built from the axes actually charged and not from this enum.
+    ENDOCRINE = "endocrine (drug-induced diabetes)"
     PROCEDURAL = "conditioning, transplant, anaesthesia and procedure-related mortality"
     NONE = "no dose-limiting toxicity identified"
 
